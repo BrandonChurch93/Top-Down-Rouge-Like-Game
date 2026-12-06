@@ -6,7 +6,11 @@
 // 2:35 PM MT; game-plan/BALANCE-feel.md l.233 to l.242 give a class one drawn length, the body as it stands).
 //   node src/world/bodies/big/tops.mjs           writes src/world/bodies/big/tops.json
 //   node src/world/bodies/big/tops.mjs --check   exit 1 when the kept file differs from the parts
-// A part's frames are whole canvases with the ground point at the part's anchor. A pixel counts where it is not
+// A part's frames are whole canvases with the ground point at the part's anchor; a frame of a key that stands on
+// a larger canvas of its own (part.json: the frame's `canvas`, the clip's name in the part's keys.json, and its
+// own `anchor`, that canvas's foot) has its ground point at its own anchor (`groundOf`). A frame that hangs by an
+// anchor of its own and names no canvas is a layer cut on the body's canvas, read from the part's ground point
+// as it lies there (the Brigand Quarrelmaster's crossbow). A pixel counts where it is not
 // fully clear. `topPx`: from the anchor's row up to the upper edge of the highest such pixel; `sidePx`: from the
 // anchor's column out to the outer edge of the farthest. In L by the part's own size (`L` for `px` of part.json,
 // which tests/world/bodies/big/keys.test.ts holds to the plan). The code's stretch and lean are not in the file:
@@ -15,8 +19,8 @@
 // frames, each `[up, out]` in L: how high a frame reaches and how far to a side, the highest first; a frame that
 // another of its key reaches at least as far both up and out is left out (one corner a key, where the outline
 // or the rim holds the rest). top.ts stretches and leans each corner by what the painter gives that key.
-// `framesSha256` marks what was read: the part's anchor and size and every frame's name and bytes, in the part's
-// order. tests/world/bodies/big/top.test.ts makes the mark again from the files (no picture is decoded for it)
+// `framesSha256` marks what was read: the part's anchor and size and every frame's name and bytes (and the
+// ground point of a frame that has its own), in the part's order. tests/world/bodies/big/top.test.ts makes the mark again from the files (no picture is decoded for it)
 // and goes red when a part changed and this file did not; the whole reading again is `--check`.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -24,6 +28,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodePng } from '../../../../tools/lib/png.mjs';
 import { PARTS } from './keys.mjs';
+import { wholePart } from './whole-part.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 const OUT = 'src/world/bodies/big/tops.json';
@@ -73,6 +78,16 @@ export function textOf(tops) {
   return JSON.stringify(tops, null, 1).replace(/\[\n\s+(-?[\d.]+),\n\s+(-?[\d.]+)\n\s+\]/g, '[$1, $2]').replace(/\[\n\s+(\[[^\]\n]*\](?:,\n\s+\[[^\]\n]*\])*)\n\s+\]/g, (_, rows) => `[${rows.replace(/,\n\s+/g, ', ')}]`) + '\n';
 }
 
+/**
+ * The ground point a frame is read from: its own anchor where it stands on a canvas of its own, else the part's.
+ * @param {{ anchor: readonly number[] }} part
+ * @param {{ canvas?: string, anchor?: unknown }} frame
+ * @returns {readonly number[]}
+ */
+export function groundOf(part, frame) {
+  return frame.canvas !== undefined && Array.isArray(frame.anchor) ? frame.anchor : part.anchor;
+}
+
 /** The reach of one frame file of a part. */
 export function reachOfFile(root, part, file, anchor) {
   return reach(decodePng(readFileSync(join(root, 'assets-src', part, file))), anchor);
@@ -82,19 +97,32 @@ export function reachOfFile(root, part, file, anchor) {
  * The mark of what a part's reading stands on: its anchor, its size and every frame, by name and by the sha256
  * of its file, in the part's order.
  * @param {{ anchor: readonly number[], size: { px: number, L: number } }} part
- * @param {readonly (readonly [string, string])[]} frames each frame's name and its file's sha256
+ * @param {readonly (readonly [string, string, (readonly number[])?])[]} frames each frame's name and its file's
+ *   sha256, and its ground point where it is not the part's (groundOf)
  */
 export function markOf(part, frames) {
   const hash = createHash('sha256');
   hash.update(`anchor ${part.anchor[0]} ${part.anchor[1]} size ${part.size.px} px ${part.size.L} L\n`);
-  for (const [name, sha] of frames) hash.update(`${name} ${sha}\n`);
+  for (const [name, sha, ground] of frames) hash.update(ground ? `${name} ${sha} ground ${ground[0]} ${ground[1]}\n` : `${name} ${sha}\n`);
   return hash.digest('hex');
 }
 
-/** The mark of a part as its files are now (part.json and every frame file; nothing is decoded). */
+/**
+ * A frame's entry of the mark: its name, its file's sha256 and, where it is not the part's, its ground point.
+ * @param {{ anchor: readonly number[] }} part
+ * @param {{ name: string, canvas?: string, anchor?: unknown }} frame
+ * @param {string} sha the sha256 of the frame's file
+ * @returns {readonly [string, string, (readonly number[])?]}
+ */
+export function entryOf(part, frame, sha) {
+  const ground = groundOf(part, frame);
+  return ground === part.anchor ? [frame.name, sha] : [frame.name, sha, ground];
+}
+
+/** The mark of a part as its files are now (part.json, further.json where it holds one, and every frame file; nothing is decoded). */
 export function mark(name, root = ROOT) {
-  const part = JSON.parse(readFileSync(join(root, 'assets-src', name, 'part.json'), 'utf8'));
-  return markOf(part, part.frames.map((f) => [f.name, createHash('sha256').update(readFileSync(join(root, 'assets-src', name, f.file))).digest('hex')]));
+  const part = wholePart(name, root);
+  return markOf(part, part.frames.map((f) => entryOf(part, f, createHash('sha256').update(readFileSync(join(root, 'assets-src', name, f.file))).digest('hex'))));
 }
 
 export function read(root = ROOT) {
@@ -102,12 +130,12 @@ export function read(root = ROOT) {
   for (const name of PARTS) {
     const file = join(root, 'assets-src', name, 'part.json');
     if (!existsSync(file)) continue;
-    const part = JSON.parse(readFileSync(file, 'utf8'));
+    const part = wholePart(name, root);   // with the frames of a further picture, which stand beside part.json (whole-part.mjs)
     if (part.looks.length !== 1) throw new Error(`tops: ${name} holds ${part.looks.length} looks; one is read`);
     let topPx = 0, topFrame = '', sidePx = 0, sideFrame = '';
     const byKey = new Map();
     for (const f of part.frames) {
-      const r = reachOfFile(root, name, f.file, part.anchor);
+      const r = reachOfFile(root, name, f.file, groundOf(part, f));
       if (r === null) throw new Error(`tops: ${name}: the frame ${f.name} is clear all over`);
       if (r.topPx > topPx) { topPx = r.topPx; topFrame = f.name; }
       if (r.sidePx > sidePx) { sidePx = r.sidePx; sideFrame = f.name; }

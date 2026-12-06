@@ -10,10 +10,10 @@ import { eliteCards, eliteHas, eliteNumber, named } from '../../../../src/sim/en
 import { hostOf } from '../../../../src/sim/enemies/index';
 import { childClass } from '../../../../src/sim/enemies/splitter';
 import { hazardsOf, makeBed } from '../driver';
-import { gaitWord, half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
+import { atWindowItself, gaitWord, half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
 import type { EliteBed } from './bed';
 
-const probe = makeBed();
+const probe = atWindowItself(makeBed());
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
 const CAPTAIN = 'Shield-Wall Rally, Ironclad Captain';
 
@@ -26,7 +26,7 @@ describe('the Captain\'s Rally on LA1.1, in the real module (ENEMIES-elites.md l
     const card = all.find((c) => c.heading === CAPTAIN)!;
     const cards = all.filter((c) => c.elite === card.elite);
     const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     expect(bed.state.meta.start.level).toBe('LA1.1');
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + far, y: rider.y });
@@ -310,7 +310,7 @@ describe('Pack Snarl, Alpha Dire Wolf (l.119): the three bodies of its brackets 
     const cards = all.filter((c) => c.elite === card.elite);
     const at = cards.indexOf(card);
     const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + far + far, y: rider.y });
     const side = half(card.rally!.reach);
@@ -361,7 +361,7 @@ describe('Harmonic Cadence, Chime Caller (l.551), in the real module: every walk
    */
   const ride = (names: string[], shards = 0): { laid: boolean; linked: string[]; byOther: string[]; taken: boolean; shardLinked: boolean } => {
     const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + far + far, y: rider.y });
     const reach = card.rally!.reach;
@@ -547,7 +547,7 @@ describe('CaptainBraceKnockback (l.45): the Captain\'s Rally hands its push cap 
     const card = all.find((c) => c.heading === CAPTAIN)!;
     const cards = all.filter((c) => c.elite === card.elite);
     const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + far, y: rider.y });
     const side = half(card.rally!.reach);
@@ -594,7 +594,7 @@ describe('Run stays Run (l.25, l.122): Pack Snarl in the real module', () => {
     const cards = all.filter((c) => c.elite === card.elite);
     const at = cards.indexOf(card);
     const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     const rider = bed.state.rider.pos;
     // The Alpha stands past the reach of its other card, so the Snarl is the card it may begin.
     const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + far + far, y: rider.y });

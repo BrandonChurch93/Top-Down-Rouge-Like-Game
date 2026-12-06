@@ -16,7 +16,7 @@
 //  3. the calm frame has no Skip, so a Skip that falls on it cuts nothing (rules 8 and 10);
 //  4. Reduce Motion turned on in mid show: the calm frame begins on that step, its sound is sent only where
 //     the lid's moment had not sent it, the sounds of the moving part fade as at a Skip, and a count cut so
-//     sounds no end (rules 10 and 11);
+//     sounds no end: it is ended by the moment `cut`, which starts no cue (rules 10 and 11);
 //  5. rows that would flash faster than the measure allows: the flash that would be one too many is left
 //     out and counted in `leftOut` (rule 11);
 //  6. a moment whose row has no length is no moment: it stops here by name (rule 2).
@@ -94,7 +94,10 @@ export interface Show {
   leftOut: number;
   /** Whether the wheel of rays stands on the peak. */
   rays: boolean;
-  /** A part cut short: the step, what the app sends on it, and the cues still sounding there, which fade. */
+  /**
+   * A part cut short: the step, what the app sends on it, and the cues still sounding there, which fade. A
+   * count that ran is ended by what is sent: by the Skip's cue, or by `cut` where Reduce Motion cut it.
+   */
   cut: { at: number; cues: Cue[]; fades: Cue[] } | null;
   then: { by: 'skip' | 'own' | 'none'; shows: 'choice' | 'summary' | 'reveal'; cues: Cue[]; arm: number | null };
 }
@@ -109,6 +112,12 @@ const LOCK = said('lock');
 const SUMMARY = said('summary');
 const READY = said('ready');
 const SKIP = said('skip');
+/**
+ * A count cut with no Skip and no end of its own: the third end of the count's loop in the data
+ * (src/data/sound-ends.json, the row of `app.goldCount` `run`; the sound's builder's line of Dec 5, 2026,
+ * 1:57 PM MT). It starts no cue.
+ */
+const CUT = said('cut');
 const RUN: Cue = { trigger: 'app.goldCount', key: 'run' };
 const END: Cue = { trigger: 'app.goldCount', key: 'end' };
 /**
@@ -296,8 +305,11 @@ export function chestShow(ask: Ask, data: ShowData): Show {
   // PICK 4 (rule 11, "under Reduce Motion turned on in mid show the moving part ends there and the chest goes
   // to its next decision as rule 10 has it"; no line says what sounds there): the frame begins on that step;
   // its sound is sent with it only where the lid's moment had not sent it already; the sounds of the moving
-  // part fade as at a Skip, with no R004; and a count cut so sounds no end.
-  const cut = cutOn(calmAt, []);
+  // part fade as at a Skip, with no R004; and a count cut so sounds no end: where the count's loop still
+  // sounds on that step the app sends the moment `cut`, the loop's third end in the data, which starts no cue
+  // (the lead's word of Dec 5, 2026, 2:29 PM MT); where no count runs nothing is sent.
+  const counting = sounding(moments, calmAt, data).some((cue) => same(cue, RUN));
+  const cut = cutOn(calmAt, counting ? [CUT] : []);
   const calm: Show = { ...cut, cut: calmAt === 0 ? null : cut.cut };
   if (ask.chosen === 'notNow') return calm;
   const fade = stepsOf(data.fadeS, 'chest_reduce_motion_fade_s');

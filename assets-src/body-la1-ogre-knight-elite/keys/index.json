@@ -168,7 +168,7 @@
    ],
    "setBy": "stance"
   },
-  "recovery-1": {
+  "recovery-2": {
    "sheet": "original/t1_recovery.png",
    "sheetSha256": "93397fd28a7337356864c9a85f008547e6fdf1945718afeff5ac2345085ea657",
    "sheetBox": [
@@ -186,7 +186,7 @@
    ],
    "setBy": "rear heel"
   },
-  "recovery-2": {
+  "recovery-1": {
    "sheet": "original/t1_recovery.png",
    "sheetSha256": "93397fd28a7337356864c9a85f008547e6fdf1945718afeff5ac2345085ea657",
    "sheetBox": [

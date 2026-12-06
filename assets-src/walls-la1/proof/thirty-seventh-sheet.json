@@ -1,0 +1,484 @@
+{
+ "made": "python3 assets-src/walls-la1/proof37.py",
+ "tree": "deaeaf55f54408350c84f20dedc4b713ece40baa",
+ "main": "c2535c667522c30a533a7c697ab913909764f26d",
+ "mine": "d4f1fa75d169fc5c071669c4a0a242c5757a4473",
+ "scene": "f58369b810eed3802ad4f40a2295a1e0617b539b",
+ "windows": {
+  "wide": {
+   "level": "LA1.4",
+   "px_per_L": 64.918,
+   "stills": 93,
+   "the_mark_as_the_rules_hold_it": {
+    "id": 924,
+    "phase": "tell",
+    "liveAt": 45209,
+    "endAt": 45218,
+    "x": 1.0193235895361774,
+    "y": 4.45070767665505,
+    "r": 1.6
+   },
+   "the_block": 1,
+   "the_fall_ticks": 9,
+   "the_tell": {
+    "-60": 0,
+    "-54": 0,
+    "-48": 0,
+    "-42": 0,
+    "-36": 0,
+    "-30": 0,
+    "-24": 0,
+    "-18": 0,
+    "-12": 0,
+    "-6": 0,
+    "-1": 0
+   },
+   "the_fall": {
+    "+0": {
+     "tick": 45209,
+     "the_share_drawn": "1 of 9",
+     "px_that_differ_from_the_bare_still": 2969,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 192.9,
+     "in_L": 2.97,
+     "the_shadows_px_on_the_boss_round": 598,
+     "of_them_darker_than_the_bare_still": 598,
+     "of_100_px_of_the_round": 7.1
+    },
+    "+1": {
+     "tick": 45210,
+     "the_share_drawn": "2 of 9",
+     "px_that_differ_from_the_bare_still": 3099,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 185.6,
+     "in_L": 2.86,
+     "came_down_this_tick_L": 0.11,
+     "the_shadows_px_on_the_boss_round": 678,
+     "of_them_darker_than_the_bare_still": 678,
+     "of_100_px_of_the_round": 8.0
+    },
+    "+2": {
+     "tick": 45211,
+     "the_share_drawn": "3 of 9",
+     "px_that_differ_from_the_bare_still": 3202,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 173.5,
+     "in_L": 2.67,
+     "came_down_this_tick_L": 0.19,
+     "the_shadows_px_on_the_boss_round": 775,
+     "of_them_darker_than_the_bare_still": 775,
+     "of_100_px_of_the_round": 9.1
+    },
+    "+3": {
+     "tick": 45212,
+     "the_share_drawn": "4 of 9",
+     "px_that_differ_from_the_bare_still": 3289,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 156.2,
+     "in_L": 2.41,
+     "came_down_this_tick_L": 0.27,
+     "the_shadows_px_on_the_boss_round": 872,
+     "of_them_darker_than_the_bare_still": 872,
+     "of_100_px_of_the_round": 10.3
+    },
+    "+4": {
+     "tick": 45213,
+     "the_share_drawn": "5 of 9",
+     "px_that_differ_from_the_bare_still": 3377,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 134.6,
+     "in_L": 2.07,
+     "came_down_this_tick_L": 0.33,
+     "the_shadows_px_on_the_boss_round": 971,
+     "of_them_darker_than_the_bare_still": 971,
+     "of_100_px_of_the_round": 11.5
+    },
+    "+5": {
+     "tick": 45214,
+     "the_share_drawn": "6 of 9",
+     "px_that_differ_from_the_bare_still": 3505,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 108.1,
+     "in_L": 1.66,
+     "came_down_this_tick_L": 0.41,
+     "the_shadows_px_on_the_boss_round": 1076,
+     "of_them_darker_than_the_bare_still": 1075,
+     "of_100_px_of_the_round": 12.7
+    },
+    "+6": {
+     "tick": 45215,
+     "the_share_drawn": "7 of 9",
+     "px_that_differ_from_the_bare_still": 3551,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 76.4,
+     "in_L": 1.18,
+     "came_down_this_tick_L": 0.49,
+     "the_shadows_px_on_the_boss_round": 1194,
+     "of_them_darker_than_the_bare_still": 1188,
+     "of_100_px_of_the_round": 14.1
+    },
+    "+7": {
+     "tick": 45216,
+     "the_share_drawn": "8 of 9",
+     "px_that_differ_from_the_bare_still": 3660,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 41.2,
+     "in_L": 0.63,
+     "came_down_this_tick_L": 0.54
+    },
+    "+8": {
+     "tick": 45217,
+     "the_share_drawn": "9 of 9",
+     "px_that_differ_from_the_bare_still": 0
+    }
+   },
+   "after_the_landing": {
+    "+0": {
+     "tick": 45218,
+     "px_of_the_block_seen": 0,
+     "of_100_of_the_most_seen": 0.0,
+     "the_boss_from_the_place_L_by_the_rules": 0.05,
+     "the_boss": "air"
+    },
+    "+6": {
+     "tick": 45224,
+     "px_of_the_block_seen": 48,
+     "of_100_of_the_most_seen": 1.7,
+     "the_boss_from_the_place_L_by_the_rules": 0.37,
+     "the_boss": "air"
+    },
+    "+12": {
+     "tick": 45230,
+     "px_of_the_block_seen": 897,
+     "of_100_of_the_most_seen": 32.7,
+     "the_boss_from_the_place_L_by_the_rules": 0.69,
+     "the_boss": "air"
+    },
+    "+18": {
+     "tick": 45236,
+     "px_of_the_block_seen": 2250,
+     "of_100_of_the_most_seen": 81.9,
+     "the_boss_from_the_place_L_by_the_rules": 1.01,
+     "the_boss": "air"
+    },
+    "+36": {
+     "tick": 45254,
+     "px_of_the_block_seen": 2649,
+     "of_100_of_the_most_seen": 96.5,
+     "the_boss_from_the_place_L_by_the_rules": 1.97,
+     "the_boss": "air"
+    },
+    "+120": {
+     "tick": 45338,
+     "px_of_the_block_seen": 2746,
+     "of_100_of_the_most_seen": 100.0,
+     "the_boss_from_the_place_L_by_the_rules": 3.7,
+     "the_boss": "out"
+    }
+   },
+   "the_place_checked_on_the_stills": {
+    "stills_with_the_lying_block_whole": 2,
+    "its_upper_edge_over_the_place_px": [
+     39.2,
+     39.2
+    ],
+    "spread_px": 0.0
+   },
+   "the_boss_at_the_fall": {
+    "from_the_marks_middle_L_by_the_rules": 0.0,
+    "hurt_radius_L": 0.8,
+    "aloft": "air"
+   },
+   "the_block_that_lies": {
+    "whole": {
+     "tick": 45338,
+     "block": 1,
+     "x": 1.0193235895361774,
+     "y": 4.45070767665505,
+     "nearer": {
+      "block_whole": 9.82,
+      "block_cracked": 18.35,
+      "px_where_the_two_frames_differ": 497
+     },
+     "box": {
+      "px": 2746,
+      "wide_L": 1.14,
+      "tall_L": 0.89,
+      "upper_edge_over_the_place_L": 0.6,
+      "lower_edge_under_the_place_L": 0.29
+     }
+    },
+    "cracked": {
+     "tick": 45651,
+     "block": 2,
+     "x": 0.49576367687949874,
+     "y": 8.198491480156594,
+     "ticks_after_the_lane_ended_at_it": 24,
+     "nearer": {
+      "block_whole": 26.31,
+      "block_cracked": 23.84,
+      "px_where_the_two_frames_differ": 491
+     },
+     "box": {
+      "px": 2726,
+      "wide_L": 1.14,
+      "tall_L": 0.88,
+      "upper_edge_over_the_place_L": 0.59,
+      "lower_edge_under_the_place_L": 0.28
+     },
+     "the_rules_solid_across_L": 1.0
+    }
+   }
+  },
+  "phoneUpright": {
+   "level": "LA1.4",
+   "px_per_L": 96.442,
+   "stills": 93,
+   "the_mark_as_the_rules_hold_it": {
+    "id": 842,
+    "phase": "tell",
+    "liveAt": 45155,
+    "endAt": 45164,
+    "x": -0.8834270264774714,
+    "y": 3.861995801351995,
+    "r": 1.6
+   },
+   "the_block": 1,
+   "the_fall_ticks": 9,
+   "the_tell": {
+    "-60": 0,
+    "-54": 0,
+    "-48": 0,
+    "-42": 0,
+    "-36": 0,
+    "-30": 0,
+    "-24": 0,
+    "-18": 0,
+    "-12": 0,
+    "-6": 0,
+    "-1": 0
+   },
+   "the_fall": {
+    "+0": {
+     "tick": 45155,
+     "the_share_drawn": "1 of 9",
+     "px_that_differ_from_the_bare_still": 6530,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 286.2,
+     "in_L": 2.97,
+     "the_shadows_px_on_the_boss_round": 1299,
+     "of_them_darker_than_the_bare_still": 1299,
+     "of_100_px_of_the_round": 6.9
+    },
+    "+1": {
+     "tick": 45156,
+     "the_share_drawn": "2 of 9",
+     "px_that_differ_from_the_bare_still": 6844,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 275.3,
+     "in_L": 2.85,
+     "came_down_this_tick_L": 0.11,
+     "the_shadows_px_on_the_boss_round": 1488,
+     "of_them_darker_than_the_bare_still": 1488,
+     "of_100_px_of_the_round": 8.0
+    },
+    "+2": {
+     "tick": 45157,
+     "the_share_drawn": "3 of 9",
+     "px_that_differ_from_the_bare_still": 7120,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 257.8,
+     "in_L": 2.67,
+     "came_down_this_tick_L": 0.18,
+     "the_shadows_px_on_the_boss_round": 1702,
+     "of_them_darker_than_the_bare_still": 1702,
+     "of_100_px_of_the_round": 9.1
+    },
+    "+3": {
+     "tick": 45158,
+     "the_share_drawn": "4 of 9",
+     "px_that_differ_from_the_bare_still": 7314,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 232.6,
+     "in_L": 2.41,
+     "came_down_this_tick_L": 0.26,
+     "the_shadows_px_on_the_boss_round": 1896,
+     "of_them_darker_than_the_bare_still": 1896,
+     "of_100_px_of_the_round": 10.1
+    },
+    "+4": {
+     "tick": 45159,
+     "the_share_drawn": "5 of 9",
+     "px_that_differ_from_the_bare_still": 7572,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 201.1,
+     "in_L": 2.09,
+     "came_down_this_tick_L": 0.33,
+     "the_shadows_px_on_the_boss_round": 2150,
+     "of_them_darker_than_the_bare_still": 2148,
+     "of_100_px_of_the_round": 11.5
+    },
+    "+5": {
+     "tick": 45160,
+     "the_share_drawn": "6 of 9",
+     "px_that_differ_from_the_bare_still": 7231,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 161.6,
+     "in_L": 1.68,
+     "came_down_this_tick_L": 0.41,
+     "the_shadows_px_on_the_boss_round": 2384,
+     "of_them_darker_than_the_bare_still": 2376,
+     "of_100_px_of_the_round": 12.8
+    },
+    "+6": {
+     "tick": 45161,
+     "the_share_drawn": "7 of 9",
+     "px_that_differ_from_the_bare_still": 7979,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 114.7,
+     "in_L": 1.19,
+     "came_down_this_tick_L": 0.49,
+     "the_shadows_px_on_the_boss_round": 2634,
+     "of_them_darker_than_the_bare_still": 2611,
+     "of_100_px_of_the_round": 14.1
+    },
+    "+7": {
+     "tick": 45162,
+     "the_share_drawn": "8 of 9",
+     "px_that_differ_from_the_bare_still": 8218,
+     "the_blocks_upper_edge_over_the_lying_blocks_px": 61.5,
+     "in_L": 0.64,
+     "came_down_this_tick_L": 0.55
+    },
+    "+8": {
+     "tick": 45163,
+     "the_share_drawn": "9 of 9",
+     "px_that_differ_from_the_bare_still": 0
+    }
+   },
+   "after_the_landing": {
+    "+0": {
+     "tick": 45164,
+     "px_of_the_block_seen": 0,
+     "of_100_of_the_most_seen": 0.0,
+     "the_boss_from_the_place_L_by_the_rules": 0.05,
+     "the_boss": "air"
+    },
+    "+6": {
+     "tick": 45170,
+     "px_of_the_block_seen": 123,
+     "of_100_of_the_most_seen": 2.0,
+     "the_boss_from_the_place_L_by_the_rules": 0.37,
+     "the_boss": "air"
+    },
+    "+12": {
+     "tick": 45176,
+     "px_of_the_block_seen": 1939,
+     "of_100_of_the_most_seen": 32.2,
+     "the_boss_from_the_place_L_by_the_rules": 0.69,
+     "the_boss": "air"
+    },
+    "+18": {
+     "tick": 45182,
+     "px_of_the_block_seen": 4949,
+     "of_100_of_the_most_seen": 82.1,
+     "the_boss_from_the_place_L_by_the_rules": 1.01,
+     "the_boss": "air"
+    },
+    "+36": {
+     "tick": 45200,
+     "px_of_the_block_seen": 5827,
+     "of_100_of_the_most_seen": 96.6,
+     "the_boss_from_the_place_L_by_the_rules": 1.97,
+     "the_boss": "air"
+    },
+    "+120": {
+     "tick": 45284,
+     "px_of_the_block_seen": 6030,
+     "of_100_of_the_most_seen": 100.0,
+     "the_boss_from_the_place_L_by_the_rules": 3.7,
+     "the_boss": "out"
+    }
+   },
+   "the_place_checked_on_the_stills": {
+    "stills_with_the_lying_block_whole": 2,
+    "its_upper_edge_over_the_place_px": [
+     58.6,
+     57.8
+    ],
+    "spread_px": 0.76
+   },
+   "the_boss_at_the_fall": {
+    "from_the_marks_middle_L_by_the_rules": 0.0,
+    "hurt_radius_L": 0.8,
+    "aloft": "air"
+   },
+   "the_block_that_lies": {
+    "whole": {
+     "tick": 45284,
+     "block": 1,
+     "x": -0.8834270264774714,
+     "y": 3.861995801351995,
+     "nearer": {
+      "block_whole": 14.94,
+      "block_cracked": 27.92,
+      "px_where_the_two_frames_differ": 951
+     },
+     "box": {
+      "px": 6030,
+      "wide_L": 1.14,
+      "tall_L": 0.89,
+      "upper_edge_over_the_place_L": 0.6,
+      "lower_edge_under_the_place_L": 0.29
+     }
+    },
+    "cracked": {
+     "tick": 45597,
+     "block": 2,
+     "x": -1.4081021355850205,
+     "y": 7.6062966383986925,
+     "ticks_after_the_lane_ended_at_it": 24,
+     "nearer": {
+      "block_whole": 18.7,
+      "block_cracked": 13.25,
+      "px_where_the_two_frames_differ": 967
+     },
+     "box": {
+      "px": 6004,
+      "wide_L": 1.15,
+      "tall_L": 0.88,
+      "upper_edge_over_the_place_L": 0.6,
+      "lower_edge_under_the_place_L": 0.28
+     },
+     "the_rules_solid_across_L": 1.0
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The Gargoyle's Block Drop laid by the game, the block falling, three faults as built, main c2535c66 with the scene's T49 - thirty-seventh sheet, page 1 of 4 - 1826x3831.jpg",
+   "bytes": 2708507,
+   "quality": 92,
+   "size": [
+    1826,
+    3831
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The Gargoyle's Block Drop laid by the game, the block falling, three faults as built, main c2535c66 with the scene's T49 - thirty-seventh sheet, page 2 of 4 - 2024x2142.jpg",
+   "bytes": 1114964,
+   "quality": 92,
+   "size": [
+    2024,
+    2142
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The Gargoyle's Block Drop laid by the game, the block falling, three faults as built, main c2535c66 with the scene's T49 - thirty-seventh sheet, page 3 of 4 - 2675x1672.jpg",
+   "bytes": 1438653,
+   "quality": 92,
+   "size": [
+    2675,
+    1672
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The Gargoyle's Block Drop laid by the game, the block falling, three faults as built, main c2535c66 with the scene's T49 - thirty-seventh sheet, page 4 of 4 - 3002x2688.jpg",
+   "bytes": 1755056,
+   "quality": 92,
+   "size": [
+    3002,
+    2688
+   ]
+  }
+ ],
+ "fault": "(1) ONE THING READS AS ANOTHER, and PARTS PASS THROUGH EACH OTHER: the block comes out of the empty air three L over its place, among the pickups, not out of claws (the Gargoyle's stand-in round holds nothing); it comes down over his round and at the landing it is gone: of the block that lies nothing is seen at the landing, a sliver six ticks on, a third at twelve, most at eighteen, as he slides off it. By the eye: a block falls into the Gargoyle and vanishes, and a block is found where he was. (2) PARTS PASS THROUGH EACH OTHER: the fall's shadow is a grey oval ON the Gargoyle's round, since it is laid with the block, over the bodies; it would lie on the knight as well where he stands under the mark. (3) FLICKER OR POP: the whole fall is nine ticks, a streak by the eye; and through the sixty ticks of the tell nothing of the block is drawn: no block in the claws, no shadow growing in the ring (the plan, l.442, l.443). (4) MOTION THAT FLOATS: the faint block of the first ticks reads as a ghost of a wall on the grass above the ring, where the eye is not; and the fall is the lying picture slid straight down, one view, no turn. (5) EMPTY OR UNFINISHED AREA: nothing is drawn at the landing (no dust, no stone thrown) though the card says \"Heavy\"; a shake of the view, if there is one, no still can show. (6) ONE THING READS AS ANOTHER: at 100 percent the cracked block is not told from the whole one by the eye in either window; its cracks show at 300 percent alone. (7) THE BLOCK SITS HIGH IN ITS SOLID AND STANDS LOW: its drawn lower edge is 0.29 L under the place where the rules' solid reaches 0.5 L, so a knight who comes from below is stopped a fifth of an L short of anything seen (no still here shows him held: STATED from the measure); and beside the mounted knight it reaches the horse's belly: rubble a horse would step over, yet it stops him. (8) the scene's numbers are drawn over the falling block, and the lane's mark and its edge over the cracked block that lies (the marks' and the scene's rows, said here as seen). (9) the Gargoyle is a stand-in (he has no picture yet): faults 1 and 2 are judged against a round drawn on the ground, not against a flier.",
+ "cures": "FAULT 1, the block out of the air over the hovering Gargoyle, and under him until he flies off. MY PICK: THE CURE IS THE GARGOYLE'S, NOT THE BLOCK'S: the plan has him hover over the rider and lift the block in both claws (game-plan/ENEMIES-bosses.md l.443), so a Gargoyle aloft is drawn lifted up the screen over his own ground shadow (as a shot is: src/scenes/level/kinds.ts, shotLiftL), his height handed on his item; the block hangs under the claws, falls that height and lies in sight under a body that is in the air. The scene's row and the bodies' builder's; of mine one number then: the fall's first height (look.ts l.411, `fromL`, a PICK) becomes the scene's. Nothing of the block changes until his picture stands. Not picked: moving the block's place off his round (the place is the rules'), or laying the lying block over him (he is aloft: the scene's order is right). FAULT 2, the fall's shadow on the bodies. MY PICK: THE SHADOW LEAVES THE FALLING ITEM AND IS LAID ON THE GROUND, UNDER EVERY BODY: the scene lists one item more for the drop, a solid of the look `barrier` in the form `foot` with the state `falling` (the form a row of pikes has under the bodies already: src/scenes/level/wall-foot.ts, BARRIER_FOOT_FORM), over the ring's fill; my foot painter lays the shadow there and the item over the bodies lays the block alone. It needs the scene's listing: one line for kit/REQUESTS.md, in the mail. Until the scene lists it, mine alone: nothing changes (a fall with no shadow says less than this one). FAULT 3, nine ticks a streak. MY PICK: THE NINE TICKS STAY (they are the plan's strike, l.444, a number of the game); WHAT IS ADDED STANDS BEFORE THEM: the scene lists the foot item from the tell's first tick, with the tick the tell began, and my painter grows the shadow through the tell from nothing to the lying block's own (the plan, l.442: \"the block's shadow grows inside it as the fill closes\"), so the eye learns where and when in sixty ticks and nothing jumps at the landing: the one ask of the scene serves faults 2 and 3. The block itself is in sight before the strike once the Gargoyle has a picture to hold it (a block hung over a stand-in round would be a fault more). And the faint first ticks go: the block is whole from the fall's first tick (look.ts l.411, `faint` and `fadeIn`, PICKS of mine), since a block that is let go does not fade in. I build the painter's side red first on the lead's yes. THE PIVOT (the question kept from the thirty-sixth sheet: a lower pivot or a taller standing picture). MY PICK: A LOWER PIVOT, by script, no new take: the block's picture is set lower on its place, so that its body's lowest row lies near the lower edge of the rules' solid (a new marked PICK in assets-src/walls-la1/block.py), judged on a still of the knight held by the block from below and from above, on the next sheet. A taller picture is not picked: scaled up it stands wider than its solid (it is 1.14 L wide on a solid of 1.0 L now), and a new take of a working picture waits on the Gargoyle's picture, which may change the block again; fault 7's second half (low beside the horse) stays said. FAULT 6, the cracked block: MY PICK: the cracks are made to read at 100 percent by script (block.py: the cracks' px darker and a px wider, a look value of a working picture), red first, on the next sheet; no new take.",
+ "seen": "Looked at whole, every page at its full size. THE TELL: the landing ring fills and the Gargoyle's round sits on its middle, the knight inside the ring; no block and no shadow of one. THE FALL: the block stands faint high over the ring among the pickups, is whole by the third tick and comes down faster with each tick onto the Gargoyle's round, the grey oval on the round growing under it; at the last still no block (the whole tick, said in the proof). AFTER THE LANDING: the place is the Gargoyle's round and nothing else; he slides off towards the knight and the block is uncovered from its upper edge. THE BLOCK THAT LIES: a tilted piece of battlement with moss on the grass, three loose stones at its foot, sharp at 100 percent, no lip of earth, no seam; cracked, it is the same block with fine dark lines, told at 300 percent; beside the knight it stands as high as the horse's belly. Nothing here is a cure: a cure is shown when it is ruled and built."
+}

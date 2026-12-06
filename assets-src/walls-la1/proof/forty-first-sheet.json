@@ -1,0 +1,391 @@
+{
+ "made": "python3 assets-src/walls-la1/proof41.py",
+ "tree": "f7d806798122829fd01394581e26c3257c6f1617",
+ "main": "c2535c667522c30a533a7c697ab913909764f26d",
+ "windows": {
+  "wide": {
+   "boss": {
+    "level": "LA1.3",
+    "the_fight": "Siege-Breaker Ogre fight",
+    "stills": 23,
+    "the_ring_as_the_rules_held_it": {
+     "x": 0,
+     "y": 0,
+     "r": 6
+    },
+    "the_fight_ended_at_tick": 14734,
+    "how_it_ended_by_the_rules_own_list": "killed",
+    "the_bands_fade_ticks": 48,
+    "the_wall_standing": {
+     "px_that_differ_from_the_bare_still": 87588,
+     "px_per_L": 64.918,
+     "the_mean_of_the_px_greatest_difference_of_255": 63.6,
+     "from_the_rings_line_L": [
+      0.08,
+      1.27
+     ]
+    },
+    "after_the_fights_end": {
+     "+0": {
+      "px_that_differ_from_the_bare_still": 86369,
+      "px_per_L": 64.918,
+      "the_mean_of_the_px_greatest_difference_of_255": 61.5,
+      "from_the_rings_line_L": [
+       0.05,
+       1.28
+      ]
+     },
+     "+6": {
+      "px_that_differ_from_the_bare_still": 81740,
+      "px_per_L": 65.074,
+      "the_mean_of_the_px_greatest_difference_of_255": 51.4,
+      "from_the_rings_line_L": [
+       0.04,
+       1.28
+      ]
+     },
+     "+12": {
+      "px_that_differ_from_the_bare_still": 74415,
+      "px_per_L": 65.518,
+      "the_mean_of_the_px_greatest_difference_of_255": 43.3,
+      "from_the_rings_line_L": [
+       0.03,
+       1.27
+      ]
+     },
+     "+18": {
+      "px_that_differ_from_the_bare_still": 61551,
+      "px_per_L": 66.216,
+      "the_mean_of_the_px_greatest_difference_of_255": 35.7,
+      "from_the_rings_line_L": [
+       0.03,
+       1.24
+      ]
+     },
+     "+24": {
+      "px_that_differ_from_the_bare_still": 52207,
+      "px_per_L": 67.138,
+      "the_mean_of_the_px_greatest_difference_of_255": 39.6,
+      "from_the_rings_line_L": [
+       0.03,
+       1.03
+      ]
+     },
+     "+30": {
+      "px_that_differ_from_the_bare_still": 53279,
+      "px_per_L": 68.254,
+      "the_mean_of_the_px_greatest_difference_of_255": 30.5,
+      "from_the_rings_line_L": [
+       0.03,
+       1.02
+      ]
+     },
+     "+36": {
+      "px_that_differ_from_the_bare_still": 54576,
+      "px_per_L": 69.532,
+      "the_mean_of_the_px_greatest_difference_of_255": 21.7,
+      "from_the_rings_line_L": [
+       0.03,
+       1.03
+      ]
+     },
+     "+42": {
+      "px_that_differ_from_the_bare_still": 53857,
+      "px_per_L": 70.937,
+      "the_mean_of_the_px_greatest_difference_of_255": 11.4,
+      "from_the_rings_line_L": [
+       0.02,
+       1.02
+      ]
+     },
+     "+48": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 72.427
+     },
+     "+49": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 72.68
+     },
+     "+78": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 79.107
+     }
+    },
+    "the_panels_place": {
+     "x": -0.48429792436150854,
+     "y": 5.980422687441008,
+     "the_knight_from_the_rings_middle_L": 5.64
+    }
+   },
+   "runner": {
+    "level": "LA1.6",
+    "the_fight": "Fox Plunder-Rider fight",
+    "stills": 20,
+    "the_ring_as_the_rules_held_it": {
+     "x": 0,
+     "y": 0,
+     "r": 9
+    },
+    "the_fight_ended_at_tick": 14858,
+    "how_it_ended_by_the_rules_own_list": "got away",
+    "the_bands_fade_ticks": 48,
+    "the_wall_standing": {
+     "px_that_differ_from_the_bare_still": 76292,
+     "px_per_L": 64,
+     "the_mean_of_the_px_greatest_difference_of_255": 60.0,
+     "from_the_rings_line_L": [
+      0.09,
+      1.52
+     ]
+    },
+    "after_the_fights_end": {
+     "+0": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 64
+     },
+     "+12": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 64.628
+     },
+     "+24": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 66.327
+     },
+     "+36": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 68.847
+     },
+     "+48": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 71.909
+     },
+     "+49": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 72.178
+     },
+     "+78": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 79.04
+     }
+    },
+    "one_tick_before_the_end": {
+     "px_that_differ_from_the_bare_still": 73764,
+     "px_per_L": 64,
+     "the_mean_of_the_px_greatest_difference_of_255": 62.8,
+     "from_the_rings_line_L": [
+      0.08,
+      1.61
+     ]
+    },
+    "the_panels_place": {
+     "x": -0.8045893734011941,
+     "y": 8.963963182667023,
+     "the_knight_from_the_rings_middle_L": 7.73
+    }
+   }
+  },
+  "phoneUpright": {
+   "boss": {
+    "level": "LA1.3",
+    "the_fight": "Siege-Breaker Ogre fight",
+    "stills": 23,
+    "the_ring_as_the_rules_held_it": {
+     "x": 0,
+     "y": 0,
+     "r": 6
+    },
+    "the_fight_ended_at_tick": 14850,
+    "how_it_ended_by_the_rules_own_list": "killed",
+    "the_bands_fade_ticks": 48,
+    "the_wall_standing": {
+     "px_that_differ_from_the_bare_still": 201205,
+     "px_per_L": 96.442,
+     "the_mean_of_the_px_greatest_difference_of_255": 61.8,
+     "from_the_rings_line_L": [
+      0.09,
+      1.28
+     ]
+    },
+    "after_the_fights_end": {
+     "+0": {
+      "px_that_differ_from_the_bare_still": 198052,
+      "px_per_L": 96.442,
+      "the_mean_of_the_px_greatest_difference_of_255": 60.2,
+      "from_the_rings_line_L": [
+       0.05,
+       1.28
+      ]
+     },
+     "+6": {
+      "px_that_differ_from_the_bare_still": 180106,
+      "px_per_L": 96.442,
+      "the_mean_of_the_px_greatest_difference_of_255": 48.0,
+      "from_the_rings_line_L": [
+       0.04,
+       1.27
+      ]
+     },
+     "+12": {
+      "px_that_differ_from_the_bare_still": 153432,
+      "px_per_L": 96.442,
+      "the_mean_of_the_px_greatest_difference_of_255": 41.0,
+      "from_the_rings_line_L": [
+       0.03,
+       1.26
+      ]
+     },
+     "+18": {
+      "px_that_differ_from_the_bare_still": 114858,
+      "px_per_L": 96.442,
+      "the_mean_of_the_px_greatest_difference_of_255": 33.0,
+      "from_the_rings_line_L": [
+       0.03,
+       1.25
+      ]
+     },
+     "+24": {
+      "px_that_differ_from_the_bare_still": 93034,
+      "px_per_L": 96.442,
+      "the_mean_of_the_px_greatest_difference_of_255": 37.4,
+      "from_the_rings_line_L": [
+       0.03,
+       1.03
+      ]
+     },
+     "+30": {
+      "px_that_differ_from_the_bare_still": 91644,
+      "px_per_L": 96.442,
+      "the_mean_of_the_px_greatest_difference_of_255": 28.6,
+      "from_the_rings_line_L": [
+       0.03,
+       1.03
+      ]
+     },
+     "+36": {
+      "px_that_differ_from_the_bare_still": 90362,
+      "px_per_L": 96.442,
+      "the_mean_of_the_px_greatest_difference_of_255": 19.8,
+      "from_the_rings_line_L": [
+       0.03,
+       1.03
+      ]
+     },
+     "+42": {
+      "px_that_differ_from_the_bare_still": 88666,
+      "px_per_L": 96.442,
+      "the_mean_of_the_px_greatest_difference_of_255": 10.1,
+      "from_the_rings_line_L": [
+       0.03,
+       1.03
+      ]
+     },
+     "+48": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 96.442
+     },
+     "+49": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 96.442
+     },
+     "+78": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 96.442
+     }
+    },
+    "the_panels_place": {
+     "x": 0.3488986516838489,
+     "y": 5.989847220994305,
+     "the_knight_from_the_rings_middle_L": 5.64
+    }
+   },
+   "runner": {
+    "level": "LA1.6",
+    "the_fight": "Fox Plunder-Rider fight",
+    "stills": 20,
+    "the_ring_as_the_rules_held_it": {
+     "x": 0,
+     "y": 0,
+     "r": 9
+    },
+    "the_fight_ended_at_tick": 14858,
+    "how_it_ended_by_the_rules_own_list": "got away",
+    "the_bands_fade_ticks": 48,
+    "the_wall_standing": {
+     "px_that_differ_from_the_bare_still": 119309,
+     "px_per_L": 96.442,
+     "the_mean_of_the_px_greatest_difference_of_255": 57.4,
+     "from_the_rings_line_L": [
+      0.09,
+      1.51
+     ]
+    },
+    "after_the_fights_end": {
+     "+0": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 96.442
+     },
+     "+12": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 96.442
+     },
+     "+24": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 96.442
+     },
+     "+36": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 96.442
+     },
+     "+48": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 96.442
+     },
+     "+49": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 96.442
+     },
+     "+78": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 96.442
+     }
+    },
+    "one_tick_before_the_end": {
+     "px_that_differ_from_the_bare_still": 84330,
+     "px_per_L": 96.442,
+     "the_mean_of_the_px_greatest_difference_of_255": 61.8,
+     "from_the_rings_line_L": [
+      0.09,
+      1.62
+     ]
+    },
+    "the_panels_place": {
+     "x": -0.8047305643443537,
+     "y": 8.963950508498472,
+     "the_knight_from_the_rings_middle_L": 7.73
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The ring's wall at a fight's end laid by the game, a boss killed and a Runner got away, main c2535c66 - forty-first sheet, page 1 of 2 - 2170x3456.jpg",
+   "bytes": 2322492,
+   "quality": 92,
+   "size": [
+    2170,
+    3456
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The ring's wall at a fight's end laid by the game, a boss killed and a Runner got away, main c2535c66 - forty-first sheet, page 2 of 2 - 3184x2768.jpg",
+   "bytes": 2106128,
+   "quality": 92,
+   "size": [
+    3184,
+    2768
+   ]
+  }
+ ],
+ "fault": "(1) WHERE A RUNNER GETS AWAY THE WALL IS GONE AT ONE TICK: one tick before the end the wall, its gate and its banners stand whole; at the end's tick and after it every still equals the bare one: no break and no fade (flicker or pop; picture and sound out of step: the sound hears the ring fall, the picture shows nothing; does not match the plan: kit/addenda/012 rule 10, \"The ring breaks into ... gems\"). The gems the rules lay on the circle are seen at end+0 with nothing of a wall they came from. NOT MINE TO CURE: from that tick the scene lists no ring (it begins the fade at the event `bossKilled` alone) and my painter lays what is listed. Whether a player meets it in the first ten minutes: UNKNOWN (it is LA1.6). (2) AT A BOSS'S DEATH THE STAKES FALL WHERE THEY STOOD, LIE AND THIN OUT: nothing of the wall is seen to become a gem or to scatter inward (the plan's l.86 as a picture: the gems are the rules' own and lie apart from the wall's break). (3) THE BANNERS do not fall: they thin in place to see-through cloth by end+12 and are gone by end+18 (one thing reads as another: the ghost of a banner; motion that floats). (4) From end+24 what is left is low pale rubble and the ring's pale band, thinning evenly: at 100 percent no stake reads as wood any more (flat material). (5) How far the wall's px stand from the bare still does not lessen at every step: it rises from end+18 to end+24 in both windows (MEASURED; the cause UNKNOWN); I see no pop between those two stills. (6) NOT MINE, seen on the panels: a red lane with cloud marks lies over the knight and over the rubble from end+12 on and after the fade (it stands in the bare stills alike, so it is not the wall's; whose mark it is: UNKNOWN to me); the bosses are stand-ins; the wide window's end+0 panel is short because the wall stands at the window's lower edge there.",
+ "seen": "A BOSS KILLED (the Ogre, LA1.3): at the death's tick the wall stands whole with its banners; by end+12 the stakes lean and thin and the banners are see-through; by end+24 the stakes lie as low rubble along the line beside the ring's pale band; they thin evenly to end+42; from end+48 the still is the bare one. THE BREAK IS LAID BY THE GAME in both windows, over the band's fade. A RUNNER GOT AWAY (the Fox, LA1.6): one tick before the end the wall stands whole about its gate; at the end's tick the wall, the gate and the banners are gone at once and the gems lie where it stood. THE CURE IS THE SCENE'S, one line for kit/REQUESTS.md, MY PICK: the scene begins the ring's fade (the item `arena` in the form `dead` with its wall, over the band's fade) at the event `ringFell`, which the rules tell at every end of a ring (src/sim/boss/index.ts l.3414, l.3538, l.3559; src/sim/boss/lords/frame.ts l.1519), not at `bossKilled` alone; my painter then breaks the wall at an escape as at a death, with no change of mine. No line of src/scenes names `ringFell` or `bossEscaped` on this tree (searched). Nothing of mine changes on this sheet; no take was made."
+}

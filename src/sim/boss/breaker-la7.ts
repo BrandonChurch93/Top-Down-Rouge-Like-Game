@@ -153,7 +153,7 @@ export function standingStone(): BreakerSignature {
     // can name, and this signature takes it off. A knight or a body that stands where it is driven in
     // passes it until once clear (the contract's S1), the Boggart too. To undo: `looped` below.
     own.solid = ctx.modules.field.raise?.(state, ctx, {
-      shape: solidCircle(own.x, own.y, r), until: Number.MAX_SAFE_INTEGER, owner: 'boss', ownerId: boss.id, passUntilClear: true,
+      shape: solidCircle(own.x, own.y, r), until: Number.MAX_SAFE_INTEGER, owner: 'boss', ownerId: boss.id, passUntilClear: true, what: 'stone',
     }) ?? -1;
     // The signature's tell (the cue B284, game-plan/sound/cues.tsv: "stone_spiral_glint, warning (tell) of
     // Standing Stone"), a beat of no hazard: the stone hurts nobody.

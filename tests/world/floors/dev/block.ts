@@ -246,7 +246,7 @@ const blockDev = {
    * THE FIGHT AS THE RULES HOLD IT, read only (the sheet of the pike row laid by the game; the lead's order of Dec
    * 5, 2026, 9:02 AM MT): the boss's stage, phase, card and step, his body, and every raised solid of the field.
    */
-  fight(): { tick: number; stage: string | null; phase: number | null; card: string | null; step: string | null; lord: { x: number; y: number; hp: number; maxHp: number; r: number } | null; ring: { x: number; y: number; r: number } | null; barriers: { id: number; x: number; y: number; hx: number; hy: number; r: number; until: number; passing: number[] }[]; rider: { x: number; y: number }; hp: number } {
+  fight(): { tick: number; ended: ('killed' | 'got away')[]; stage: string | null; phase: number | null; card: string | null; step: string | null; lord: { x: number; y: number; hp: number; maxHp: number; r: number } | null; ring: { x: number; y: number; r: number } | null; barriers: { id: number; x: number; y: number; hx: number; hy: number; r: number; until: number; passing: number[] }[]; rider: { x: number; y: number }; hp: number } {
     const st = need().state;
     const b = st.boss;
     const body = b ? st.enemies.find((e) => e.id === b.enemyId) : undefined;
@@ -257,20 +257,26 @@ const blockDev = {
       ring: b?.ring ? { x: b.ring.x, y: b.ring.y, r: b.ring.r } : null,
       barriers: (st.field.barriers ?? []).map((q) => ({ id: q.id, x: q.shape.x, y: q.shape.y, hx: q.shape.kind === 'capsule' ? q.shape.hx : 0, hy: q.shape.kind === 'capsule' ? q.shape.hy : 0, r: q.shape.r, until: q.until, passing: [...(q.passing ?? [])] })),
       rider: { x: st.rider.pos.x, y: st.rider.pos.y }, hp: st.rider.hp,
+      // How each fight of this run ended, in their order: the rules' own list holds a tick for a boss killed and no
+      // tick for one that got away (src/sim/boss/index.ts, `die` and `leave`).
+      ended: st.stats.bossKillTicks.map((t) => (t < 0 ? 'got away' : 'killed')),
     };
   },
   /**
    * THE RING AS THE RULES HOLD IT, read only (the sheet of the ring's wall laid by the game): its place, whether
    * it is locked, the tick the warning ends (the scene's wall rises from it: src/scenes/level/model.ts), the ticks
-   * the plan's rise of the wall takes (game-plan/ENEMIES-bosses.md l.83, by the data's own number) and its gates.
+   * the plan's rise of the wall takes (game-plan/ENEMIES-bosses.md l.83, by the data's own number), the ticks the
+   * band's fade takes once the boss is dead (the same line's `boss_arena_band_fades_s`: the scene breaks the wall
+   * over it) and its gates. The fight's `stage` says `dead` from the tick the boss died.
    */
-  ringNow(): { tick: number; stage: string; x: number; y: number; r: number; locked: boolean; warningUntil: number; riseTicks: number; gates: { dir: number; open: boolean }[] } | null {
+  ringNow(): { tick: number; stage: string; x: number; y: number; r: number; locked: boolean; warningUntil: number; riseTicks: number; fadeTicks: number; gates: { dir: number; open: boolean }[] } | null {
     const st = need().state;
     const b = st.boss;
     if (!b || !b.ring) return null;
     return {
       tick: st.clock.tick, stage: b.stage, x: b.ring.x, y: b.ring.y, r: b.ring.r, locked: b.ring.locked, warningUntil: b.warningUntil,
       riseTicks: Math.round(proseNumber('boss_arena_wall_rises_s') * settingNumber('sim_step_hz')),
+      fadeTicks: Math.round(proseNumber('boss_arena_band_fades_s') * settingNumber('sim_step_hz')),
       gates: (b.ring.gates ?? []).map((g) => ({ dir: g.dir, open: g.open })),
     };
   },
@@ -321,6 +327,30 @@ const blockDev = {
     }
     shown = null;
     return { end, ran };
+  },
+  /**
+   * THE KNIGHT RIDDEN AT A PLACE OF THE FIELD, by inputs alone (the sheet of the block that holds him; my pick on
+   * the thirty-seventh sheet, "THE PIVOT"): for `n` ticks at most he steers straight at (x, y); it ends sooner when
+   * he is within `nearL` of it (`near`) or the run is over. Ridden at a solid's own place he is held by it: the
+   * rules stop him, the page sets nothing. `nearL` is the rider's way, no number of the game.
+   */
+  rideAt(x: number, y: number, n: number, nearL: number): { end: string; ran: number; rider: { x: number; y: number } } {
+    const sim = need();
+    let end = 'ticks';
+    let ran = 0;
+    while (ran < n) {
+      const st = sim.state;
+      if (st.run.end !== null) { end = 'runOver'; break; }
+      const gx = x - st.rider.pos.x, gy = y - st.rider.pos.y;
+      const left = Math.hypot(gx, gy);
+      if (left <= nearL) { end = 'near'; break; }
+      const steer: InputBody[] = [{ type: 'steer', x: Math.round((gx / left) * STEER_GRID) + 0, y: Math.round((gy / left) * STEER_GRID) + 0 }];
+      const made = sim.step(overlayInputs(st) ?? steer);
+      scene.tick(sim.state, made.events);
+      ran++;
+    }
+    shown = null;
+    return { end, ran, rider: { x: sim.state.rider.pos.x, y: sim.state.rider.pos.y } };
   },
   solidsAll(): { class: string; x: number; y: number; reach: number }[] {
     return (need().state.field.solids ?? []).map((s) => ({ class: s.class, x: s.shape.x, y: s.shape.y, reach: s.shape.r + (s.shape.kind === 'capsule' ? Math.hypot(s.shape.hx, s.shape.hy) : 0) }));

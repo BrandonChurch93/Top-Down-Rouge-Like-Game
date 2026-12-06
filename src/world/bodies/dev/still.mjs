@@ -63,6 +63,7 @@
 //   --tell                 with --play: the card's stills stop at the release (a part with no key of the strike)
 //   --cell 2.4             with --play: the least width of a still in L (a strike that reaches past the page's cell)
 //   --clips walk,idle      with --play: only those of its clips (walk, card, death, hit, arrival, idle); all where none
+//   --tick walk,burst      with --play: those clips are stilled at every tick; `burst` is the clip of a body that bursts (its walk at the burst gait's rate)
 //                          is given. For a part whose other clips are not cut yet (an elite's first sheet of the walk)
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
@@ -183,11 +184,15 @@ try {
       const b = (await page.evaluate(() => window.bodiesDev.bodies)).find((x) => x.part === a.part);
       if (!b) throw new Error(`--play: "${a.part}" is no painted body`);
       const win = { widthPx: width, heightPx: height, capRow: row };
-      const steps = (total) => Array.from({ length: Math.ceil(total / every) }, (_, i) => i * every);
+      // --tick walk,burst: those clips are stilled at every tick (a gait judged tick by tick), the others every --every
+      const byTick = typeof a.tick === 'string' ? a.tick.split(',') : [];
+      const steps = (total, clip) => { const e = byTick.includes(clip) ? 1 : every; return Array.from({ length: Math.ceil(total / e) }, (_, i) => i * e); };
       const card = b.hook.tell + b.hook.strike + b.hook.recovery;
       const snap = [b.hook.tell - 2, b.hook.tell - 1, b.hook.tell, b.hook.tell + 1];
       const CLIPS = {
-        walk: [...steps(b.clips.move), b.clips.move].map((t) => ({ walk: t })),
+        walk: [...steps(b.clips.move, 'walk'), b.clips.move].map((t) => ({ walk: t })),
+        // a body that bursts (the Camp Looter's Sprint): its walk's keys at the burst gait's rate, one turn and its first key again
+        ...(b.clips.burst > 0 ? { burst: [...steps(b.clips.burst, 'burst'), b.clips.burst].map((t) => ({ burst: t })) } : {}),
         // --tell: the card's stills stop at the release (a body whose part holds no key of the strike: the Siege
         // Sapper, whose body is gone at the blast; tests/world/bodies/keys.test.ts, BLAST_OWED)
         card: [...new Set(a.tell === true ? [...steps(b.hook.tell), b.hook.tell - 2, b.hook.tell - 1] : [...steps(card), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),

@@ -13,4 +13,5 @@ export * from './tracks';
 export * from './count';
 export * from './session';
 export * from './loops';
+export * from './budget';
 export * from './engine';

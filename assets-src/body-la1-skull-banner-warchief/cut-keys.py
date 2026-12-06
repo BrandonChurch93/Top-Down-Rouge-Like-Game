@@ -21,6 +21,9 @@ What it does, and nothing else:
      names `steady` (the walk) stand by their upper body where it stands over the boots on the mean of the clip's keys;
      a key keys.json names in `like` (one boot in the air) stands by its upper body as the named key of its sheet does;
   5. writes keys/<name>.png and keys/index.json (the box of the paint, the factor, the sheet, its sha256).
+A clip whose keys do not fit the part's canvas stands on a larger one of its own, named in keys.json (`canvases`, by
+the clip's name): its keys' index lines say that canvas, and make-part.py gives their frames its foot as their
+anchor, so no key of the part's own canvas moves by a byte when a taller or a longer key is added.
 No colour is changed and nothing is painted in; the only paint left out is a stray mark of the tool that is no part
 of a figure, named by its box in keys.json (`leaveOut`).
 """
@@ -86,7 +89,7 @@ def upper(pa):
 
 def main():
     spec = json.load(open(os.path.join(HERE, 'keys.json')))
-    cv = spec['canvas']
+    larger = spec.get('canvases', {})
     ref_h = spec['reference']['heightPx']
     os.makedirs(os.path.join(HERE, 'keys'), exist_ok=True)
     index = {}
@@ -152,6 +155,7 @@ def main():
         for name, ((x0, y0, x1, y1), part) in zip(names, parts):
             if name == 'cal' or name == 'unused':
                 continue
+            cv = larger.get(name.rsplit('-', 1)[0], spec['canvas'])
             w, h = max(1, round(part.width * factor)), max(1, round(part.height * factor))
             part = part.resize((w, h), Image.LANCZOS)
             # A pose the tool painted facing the other way is turned over (keys.json `mirror`): the game turns a
@@ -201,7 +205,9 @@ def main():
                            'factor': round(factor, 5), 'calBodyPx': int(cal_body), 'calPx': int(cal[3] - cal[1]), 'box': [ox, oy, w, h], 'stance': round(float(stance), 1)}
             if turned:
                 index[name]['mirrored'] = True
-    json.dump({'canvas': cv, 'keys': index}, open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
+            if cv is not spec['canvas']:
+                index[name]['canvas'] = cv
+    json.dump({'canvas': spec['canvas'], 'keys': index}, open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
     print(f'{len(index)} keys written')
     sys.exit(1 if bad else 0)
 
