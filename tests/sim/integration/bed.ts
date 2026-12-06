@@ -669,6 +669,11 @@ class Answers {
   }
 }
 
+/** How far the bed's rider looks: a quarter of the view's width (the reading before the lead's ruling of Dec 6, 2026, 1:58 AM MT). */
+export function lookOf(state: State): number {
+  return state.view.w / 4;
+}
+
 /** The steers a rider who looks for a way weighs: sixteen, even round the compass. */
 export const COMPASS: readonly (readonly [number, number])[] = Array.from({ length: 16 }, (_, k) => [cos((k * TAU) / 16), sin((k * TAU) / 16)] as const);
 
