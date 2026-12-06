@@ -28,6 +28,7 @@ WHY, as far as reading goes (STATED, measured by no one yet):
 - Castellan Vane's marks lock at the tell and never track (game-plan/ENEMIES-lords.md l.28 "Marks never track after lock"). His fallback and the card of every phase is V2, a lane 1.0 L wide and 3.5 L long with a tell of 1.05 s (l.77); V1 and V5, the fans, come only with the rider within 2.6 L and 2.5 L (l.63, l.107); V6 does no damage. A rider who keeps moving is out of a lane 1 L wide in a quarter of a second, seen or not.
 - So of the lord's strikes far fewer than 12 in 100 land on this rider. In the model's own terms (the model run with `dodge_lord` alone moved): 0.92 gives 64.8%, 0.95 gives 78.0%, 0.97 gives 84.2%, 0.99 gives 89.2% clear, the lord killing 28.6, 14.1, 7.3 and 1.8% of those who reach him. The ride's 75% with no death to the lord sits at 0.95 and above.
 - The first boss: the model run with `dodge_boss` alone moved gives 19.8% dead in the two boss fights at 0.80 and 34.7% at 0.75 (plan 0.86: 6.0%). The ride's 25% in the Warlord's fight alone sits between. Why his strikes land more often than the model's I did not read (his cards, not the lord's).
+- THE WARLORD'S CARDS, read after the mail of 2:22 PM (game-plan/ENEMIES-bosses.md l.473 to 527; STATED, a reading): the stronger form adds W4, Muster Line (l.519): a row 1.2 L deep that "reaches from wall to wall of the ring" (l.522) with one gap 2.1 L wide and marches across the whole ring, a Hit; and up to 6 guards ride with him (l.477), hasted by the Roar. A strike that crosses the whole ring lands on a rider whose draw failed, as the model's does; a guard's touch is drawn at 0.80. So the two halves agree: where a strike covers the ring a failed draw costs what the model says or more (the Warlord in the stronger form; the Bombardier's Powder Ring of LA1.5, 68% of the health taken there by his report); where it is a thin lane locked at the tell (Vane) a failed draw costs next to nothing. The gap between the ride and the model is the SHAPE of each boss's strikes met by this rider's rule, not one number of the level.
 - WHAT DECIDES IT: the riders builder's table of health by fight. If the lord takes under about a third of the rider's most in his fight (the model: 87%), the cause is this one and no number of the game's is wrong by it. If he takes much and the rider still lives, it is healing or the kill's speed, and the lord's kill seconds say which.
 
 ### (b) ONE lever, by the model
@@ -63,7 +64,7 @@ MY PICK: `lord_hp_land_mult`, land 1, 1.096 to 1.25, if a number is to move at a
 
 Gold after the land, 14,497 against the model's 15,584: not read by me (the ride's attempts and what each banked are in his record, not in his block). UNKNOWN.
 
-NOT DONE: nothing built (the lead's word). No ride of mine. The Warlord's cards not read. The scratch scripts are not committed (research/ is the planning record and not mine).
+NOT DONE: nothing built (the lead's word). No ride of mine. The scratch scripts are not committed (research/ is the planning record and not mine).
 
 ## Dec 6, 2026, 1:25 PM MT: DV-T54h, the measure of the chest's reward tile, `chest_reward_weapon_laid_on_side_ratio_min` (the lead's word of 1:07 PM; the second helper's line). src/data/MANIFEST.json MOVES AND THE DATA SET MOVES: 47095e6e... to eb5ba5d5ea4a6f16df8d5f1efca5f99e04f3d759947861bbb3d15926eee1a80f
 
