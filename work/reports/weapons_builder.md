@@ -2,6 +2,46 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE AIM PROOF: the forward weapons on the direction last ridden (a proof, NOT a hand-in) (Dec 5, 2026)
+
+Written at 17:26 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. The order: the lead's mail of 4:46 PM MT on Brandon's word of 4:36 PM MT ("the rider only ever faces left and right ... it was hard to determine where some of my weapons were going to hit").
+
+- THE SHA: branch agent/weapons-aim-proof `c6b6d5ce321809124206c828ad8329ebd89d6322` = main `c2535c667522c30a533a7c697ab913909764f26d` + ONE commit. Five files: src/sim/weapons/frame.ts, knight_lance.ts, unbroken_charge.ts, mutation.ts; tests/sim/weapons/aim_proof.test.ts (new). It is not in agent/weapons. NO WHOLE RUN, no replay tool run, no cure of any red.
+- WHAT IT DOES: frame.ts `facingDir(state)`: where the player tells a side (rider.faceTold), that side as before; else the direction last ridden as the rider keeps it, `rider.own.dirX`, `dirY` (THE DOOR OF THE PROOF ALONE: the rider module's private state, no word of the contract); where a state holds none (a fixture no rider module made), the side as before. `facingAngle` is its angle (along the width 0 or half a turn, bit for bit as before). The Lance's lane and its tell, the Charge's three lanes, and the Storm line's "forward travel" (mutation.ts) read the same direction; the Sunderlance ends where its line leaves the SHOWN rectangle on any direction (`toViewEdge`). Through `facingAngle`, with no line of theirs moved: Greatsword, Hatchets, Frost Horn, Rune Stones, Saint's Ray, Flail, Snares, Cathedral, Fireball's children, the falcons' ring, the Wild Hunt's standing dive, the Frost line's breath. rider.facing (the picture's side) is not written.
+- MEASURED, the witness (aim_proof.test.ts, the real loop by made_loop.ts): 14 of 14 on the proof (16:50:30 MT); on main's src 11 red of 14 (16:50:47). Greatsword and Lance ridden left, up, down and two ways aslant: the first shape is the ride to the right's, turned by the ride's own angle; kept while standing; riding up the picture's side stays the start's; a body put on an upward lane is struck. tsc exit 0.
+
+### The reds (a count by file, no cure)
+
+MEASURED: `npx vitest run` of 406 files (the 82 of tests/sim/weapons, and the 324 outside it that name sim/weapons, facing, buildModules, createSim or replay: my reading of "the narrow list", /tmp/aim.list), 16:51:10 to 17:25:19 MT, 2,049 s, exit 1; beside it only reads of source and the plan. 9,099 tests: 9,042 passed, 24 FAILED in 10 files, 33 skipped or todo. No red is a time limit.
+
+- tests/sim/weapons: 82 files, 2,400 passed, 0 RED. (STATED why: the folder's fixtures make a state with no rider module, so the side stands; its rides on the real loop ride along the width or ask nothing of a side.)
+- A STORED RIDE NO LONGER PLAYS EQUAL (19 reds, 6 files; every stored ride of the tree, 4 of replays/ and 6 of judged/): tests/capture/players-ride.test.ts 11 of 22; tests/ui/ride-list.test.ts 2 of 20; tests/ui/words-made.test.ts 2 of 4; tests/scenes/level/marks-under-rider.test.ts 2 of 7; tests/sim/director/walls-ride.test.ts 1 of 5; tests/sim/integration/stored-rides.test.ts 1 of 2. The cure of a hand-in is the recording of every stored ride anew.
+- A RIDE OF A BED'S SEED WHOSE WITNESS MOVED (5 reds, 4 files; a ride's fact, no rule read as failed, each UNKNOWN until its owner reads it): tests/sim/boss/elites-t0.test.ts 2 of 5; tests/sim/field/keg-staff.test.ts 1 of 2; tests/sim/enemies/sapper-boss-ride.test.ts 1 of 18; tests/ui/binders/results-line-row.test.ts 1 of 2.
+- NOT RUN: the other 970 files of the tree; `npm run build`; `node tools/replay.mjs`.
+
+### The plan's own lines a test can hold now (BALANCE-weapons.md l.120 to l.139; STATED by reading the rules, none held by a test of the proof but the two of aim_proof)
+
+- l.120 "Angles are measured from the facing, positive to the knight's left": on two sides the left of the facing was only ever the screen's up or down.
+- l.134 the Snares, "a line straight behind the knight": riding up or down the line lay to his SIDE, not on his trail (a fault a player meets). Evolved, "at 45, 135, 225 and 315 deg from the facing": the same four places on either side, so the turn could not be seen; it shows on a ride aslant.
+- The Cathedral (l.1129, l.1130; setting l.1626 "first on the facing", every 60 deg): half a turn is three steps, so the six beams were one set on both sides; "turned with the facing" was held by no test and could not be.
+- l.125 the Lance, "a straight lane on the facing", with l.193 (riding straight is by the HEADING inside 25 deg): a couch earned riding up thrust sideways.
+- l.126 the Flail and l.138 the Ray ("starts on the facing"), l.124 the Greatsword's sides and its round "starting on the facing", l.129 the Hatchets' fan, l.131 the Horn's cone, l.136 the Rune Stones: each now on any direction.
+
+### What the scene needs (STATED by reading src/scenes/level/model.ts and src/world/effects; the capture's clip is the measure)
+
+- Every weapon shape is drawn from the shape's own ends or angle (model.ts `shapeInto`: capsule x2,y2; sector `dir`; box atan2 of its half length): a lane, a cone, a fan, a beam and a sweep lie at any angle with no new picture.
+- DRAWN FOR TWO SIDES ONLY: (1) model.ts `sweepSense` (l.3101, read at l.875 and l.2571): the sense of the Greatsword's sweep is worked against 0 or half a turn of rider.facing, so off the width a cut may sweep the wrong way; it wants the facing's angle. (2) model.ts l.2604: the Charge's block spark, `angle` 0 or half a turn. (3) model.ts l.1013 and l.3013: fallbacks to a side where no direction is known. (4) The knight himself: one painted side, mirrored (FEEL l.263): stays, by the lead's pick; so the picture does not say where a forward weapon goes when he rides up or down: the weapon's own tell does.
+- NOT LOOKED AT: the HUD and the edge markers (src/ui).
+
+### My reading of the plan against the lead's
+
+The same as the lead's, plainly: SYS l.92 is a DIRECTION, not a side. "Facing is the last direction ridden"; D3 (l.731) "Last ridden direction, kept when still"; WPN l.120 measures angles from it; WPN l.193 couches by the heading; FEEL l.263 names the two sides as the "Visual facing" and keeps the heading apart from it. The two sides came from the contract's `Rider.facing: 1 | -1`, which holds the VISUAL facing of FEEL l.263 and was read by the weapons as the facing of SYS l.92. One thing l.92 leaves open: D4's told facing ("point the lance at a boss") is a side too in the contract (`face`, side 1 or -1); the proof leaves it a side. Also not mine: Brandon's "really move far to the left or the right" is `facing_flip_deadzone` = 0.15 of the steering (FEEL l.263), the rider's and the touch stick's.
+
+### Two guesses (GUESSES, nothing measured)
+
+- THE RIDERS' TABLES: STATED, bots/policy.ts l.726 to l.727 pulls the playing program toward foes on the SIDE he will face (`(f.x - x) * facing > 0`). GUESS: with the proof that pull points beside the weapon on any ride off the width, so the programs' damage from forward weapons falls or scatters until policy.ts reads the direction, and every table of theirs moves.
+- THE BALANCE SUMS: GUESS: the check's own columns (One target, Crowd) stand, their foes being laid on the facing in a fixture. On a ride, the Lance's couched share RISES (a straight ride of any heading now thrusts along itself, where three headings of four thrust beside it), and the Hatchets' fan and the Horn against a LONE chasing foe FALL for a knight who flees along the height (the foe is behind him; before, a side sometimes met it), while a knight who rides AT the foe meets it always.
+
 ## O1590: the wall of a locked ring, a made case on the real loop (Dec 5, 2026)
 
 Written at 14:42 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. The order: the mapper's row O1590 (its mail of 1:51 PM MT: "the wall's witness of the Steel Pulse's ride stands on one body of one ride: a made case is yours"); the lead's yes of 2:36 PM MT.
