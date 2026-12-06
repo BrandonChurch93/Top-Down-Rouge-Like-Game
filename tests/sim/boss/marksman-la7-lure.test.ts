@@ -21,7 +21,7 @@ import type { Bounds, Hazard, Vec } from '../../../src/sim/contract/index';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Flown, MarksmanKit, MarksmanSeams, Shot } from '../../../src/sim/boss/marksman';
 import { LINE_SHAPE, lureArc, lureLines, lurePieces } from '../../../src/sim/boss/marksman-la7-lure';
-import { mayLand, wordsBegin, wordsLanded } from '../../../src/sim/rider/words';
+import { mayLand, ofSpentGroup, wordsBegin, wordsLanded } from '../../../src/sim/rider/words';
 import type { WordsOwn } from '../../../src/sim/rider/words';
 import { at, fightOf, hazardById, inside, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
@@ -217,11 +217,12 @@ describe('the Lure Bolts (LA7-gloaming-glade.md l.76): the Tracking Burst\'s lin
 
     it(`${form}: the card's count of lines, each ONE bolt of several pieces end to end from the bow's mouth, each locked in world space when it appears`, () => {
       const f = fixture(strong);
-      const checks = f.calls.wayOut.length;
       const shown = show(f);
       const all = bolts(f);
       expect(all).toHaveLength(f.kit.burst.count);
-      const tell = f.ctx.ticks(n(f, 'marksman.burst.tell_s') + (own(f).loop === 0 && !strong ? n(f, 'boss_first_loop_extra_tell_s') : 0));
+      // The first loop of a boss's first fight plays every tell longer (ENEMIES-bosses.md l.146).
+      expect(own(f).loop).toBe(0);
+      const tell = f.ctx.ticks(n(f, 'marksman.burst.tell_s') + n(f, 'boss_first_loop_extra_tell_s'));
       const strike = f.ctx.ticks(kitCardNumber(CARD, 'Strike', 'time_s'));
       all.forEach((pieces, k) => {
         expect(pieces.length).toBeGreaterThan(1);
@@ -252,7 +253,8 @@ describe('the Lure Bolts (LA7-gloaming-glade.md l.76): the Tracking Burst\'s lin
         expect(pieces[pieces.length - 1]!.hazard.endAt).toBe(shown[k]!.tick + tell + strike);
       });
       // Each line had its own way-out check when it showed (l.158), asked of all its pieces together.
-      expect(f.calls.wayOut.slice(checks).map((c) => c.marks.length)).toEqual(all.map((pieces) => pieces.length));
+      expect(f.calls.wayOut.slice(-all.length).map((c) => c.marks.length)).toEqual(all.map((pieces) => pieces.length));
+      expect(f.calls.wayOut.slice(-all.length).every((c) => c.answer)).toBe(true);
       // "each locked in world space when it appears": the first line stands as it was laid while the rider rides on.
       expect(far(shown[0]!.rider, shown[shown.length - 1]!.rider)).toBeGreaterThan(wide());
     });
@@ -346,11 +348,9 @@ describe('the Lure Bolts (LA7-gloaming-glade.md l.76): the Tracking Burst\'s lin
 
     it(`${form}: a bolt covers its whole bent line in the card's strike time, mouth to wall, one bolt in flight at a time`, () => {
       const f = fixture(strong);
-      const shown = show(f);
+      show(f);
       const strike = f.ctx.ticks(kitCardNumber(CARD, 'Strike', 'time_s'));
-      const half = wide() / 2;
       const all = bolts(f);
-      const riders = shown.map((s) => s.rider);
       all.forEach((pieces, k) => {
         const lines = pieces.map((p) => ({ ...p.shot }));
         const whole = lengthOf(lines);
@@ -386,9 +386,7 @@ describe('the Lure Bolts (LA7-gloaming-glade.md l.76): the Tracking Burst\'s lin
         expect(f.state.clock.tick).toBe(from + strike);
         for (const p of pieces) expect(p.hazard.phase).toBe('spent');
         expect(own(f).shots.filter((s) => s.nth === k)).toEqual([]);
-        void half;
       });
-      void riders;
       // The recovery starts when the last has flown.
       expect(own(f)).toMatchObject({ phase: 'recovery', attack: 'burst' });
       expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(kitCardDurationS(CARD, 'Recovery')));
@@ -398,30 +396,57 @@ describe('the Lure Bolts (LA7-gloaming-glade.md l.76): the Tracking Burst\'s lin
 
   it('one hit a bolt (ENEMIES-bosses.md l.156): a knight who stands on the line through its whole flight is hit once, the rest of that bolt is spent, and the next bolt may hit again', () => {
     const told: Flown[] = [];
-    const f = fixture(false, { flown: (_s, _c, _f, _b, bolt) => (told.push({ ...bolt }), null) });
+    const f = fixture(false, { flown: (_s, _c, _f, _b, bolt) => (bolt.attack === 'burst' && told.push({ ...bolt }), null) });
     show(f);
     const all = bolts(f);
     const ends = all.map((pieces) => ({ mouth: first(pieces[0]!.shot), end: last(pieces[pieces.length - 1]!.shot) }));
     const words: WordsOwn = {};
     const landed: { tick: number; bolt: number; piece: number }[] = [];
-    // He stands where two pieces of the first bolt meet, in the reach of both.
-    const joint = last(all[0]![Math.floor(all[0]!.length / 2)]!.shot);
+    // He stands where two pieces of the first bolt meet, at a joint the bolt comes over in one tick's step
+    // from beyond its own reach: both pieces are live and on him on the tick it first touches him.
+    const strike = f.ctx.ticks(kitCardNumber(CARD, 'Strike', 'time_s'));
+    const lines = all[0]!.map((p) => p.shot);
+    const whole = lengthOf(lines);
+    let reach = 0;
+    const meet = lines.slice(0, -1).find((l) => {
+      reach += far(first(l), last(l));
+      const step = Math.floor((reach * strike) / whole);
+      return reach - (whole * step) / strike > wide() && (whole * (step + 1)) / strike - reach > 0;
+    });
+    expect(meet).toBeDefined();
+    const joint = last(meet!);
     const lastEnd = Math.max(...all.flat().map((p) => p.hazard.endAt));
     let both = 0;
+    /** The rider's step 10 as rider/index.ts plays it with rider/words.ts: what lands on a body of no size at a place. */
+    const step10 = (): Hazard[] => {
+      const now = f.state.clock.tick;
+      wordsBegin(words, f.state.hazards, now);
+      const touched: Hazard[] = [];
+      for (const h of f.state.hazards) {
+        if (h.phase === 'spent') continue;
+        // A mark of a cast whose one hit has landed is spent from its first tick, in its tell too.
+        if (ofSpentGroup(words, h)) h.phase = 'spent';
+        else if (h.phase === 'live' && inside(h.shape, joint)) touched.push(h);
+      }
+      const hits: Hazard[] = [];
+      for (const h of touched) {
+        if (h.phase !== 'live' || !mayLand(words, h)) continue;
+        if (h.once) h.phase = 'spent';
+        wordsLanded(words, f.state.hazards, h, now);
+        for (const o of f.state.hazards) if (o.phase !== 'spent' && ofSpentGroup(words, o)) o.phase = 'spent';
+        hits.push(h);
+      }
+      if (touched.length > 1) both += 1;
+      return hits;
+    };
     while (f.state.clock.tick < lastEnd) {
       tick(f);
-      // The rider's step 10 (rider/words.ts): each live hazard he touches lands where its words let it.
-      wordsBegin(words, f.state.hazards, f.state.clock.tick);
-      const touched = f.state.hazards.filter((h) => h.phase === 'live' && inside(h.shape, joint));
-      if (touched.length > 1) both += 1;
-      for (const h of touched) {
-        if (!mayLand(words, h)) continue;
+      for (const h of step10()) {
         const bolt = all.findIndex((pieces) => pieces.some((p) => p.hazard === h));
-        wordsLanded(words, f.state.hazards, h, f.state.clock.tick);
         landed.push({ tick: f.state.clock.tick, bolt, piece: all[bolt]!.findIndex((p) => p.hazard === h) });
-        // On the next tick nothing of that bolt is told or flies.
+        // Nothing of that bolt is told or flies after it: the rider's hand spent its cast, and the role lays none of it again.
         tick(f);
-        wordsBegin(words, f.state.hazards, f.state.clock.tick);
+        expect(step10()).toEqual([]);
         for (const p of all[bolt]!) expect(p.hazard.phase).toBe('spent');
       }
     }
@@ -464,6 +489,35 @@ describe('the Lure Bolts (LA7-gloaming-glade.md l.76): the Tracking Burst\'s lin
     expect(flying[flying.length - 1]!.hazard.endAt).toBe(f.state.clock.tick);
     for (const p of flying) expect(p.hazard.phase).toBe('spent');
     expect(own(f).shots).toEqual([]);
+  });
+
+  it('a line the signature drops in its tell (MarksmanSeams.drops) is asked of once a tick as one bolt and cleared whole; the others fly', () => {
+    const asked: { tick: number; nth: number; from: Vec }[] = [];
+    const told: Flown[] = [];
+    let armed = false;
+    const f = fixture(false, {
+      drops: (state, _c, _f, _b, shot) => (shot.attack === 'burst' && asked.push({ tick: state.clock.tick, nth: shot.nth, from: { x: shot.x0, y: shot.y0 } }), armed && shot.attack === 'burst' && shot.nth === 1),
+      flown: (_s, _c, _f, _b, bolt) => (bolt.attack === 'burst' && told.push({ ...bolt }), null),
+    });
+    show(f);
+    const all = bolts(f);
+    expect(all).toHaveLength(f.kit.burst.count);
+    const mouths = all.map((pieces) => first(pieces[0]!.shot));
+    for (const pieces of all) expect(pieces.length).toBeGreaterThan(1);
+    asked.length = 0;
+    armed = true;
+    tick(f);
+    // One asking a bolt still in its tell, by its first piece: the second answered true and is gone, every piece of it.
+    expect(asked.map((a) => a.nth)).toEqual(all.map((_, k) => k));
+    asked.forEach((a) => expect(a.from).toEqual(mouths[a.nth]));
+    for (const p of all[1]!) expect(p.hazard.phase).toBe('spent');
+    expect(own(f).shots.some((s) => s.nth === 1)).toBe(false);
+    for (const k of [0, 2]) for (const p of all[k]!) expect(p.hazard.phase).toBe('tell');
+    // The others fly, and no `flown` is told of the one dropped.
+    until(f, () => own(f).phase === 'recovery', 'the burst\'s recovery');
+    expect(told.map((b) => b.nth)).toEqual([0, 2]);
+    // A bolt in flight is asked of no more: the last asking of each is before its release.
+    for (const k of [0, 2]) expect(Math.max(...asked.filter((a) => a.nth === k).map((a) => a.tick))).toBe(all[k]![0]!.hazard.liveAt - 1);
   });
 
   it('no way out of a bent line (l.158): nothing of it is laid, it and the lines after it are cancelled', () => {
