@@ -88,6 +88,12 @@ const shadeLifts: string[] = [];
 /** The words on a tail's line whose tail stands nearer than 2 rows to its plate's inner rim though its capitals could rise and stay on the plate's ground. */
 const nearRim: string[] = [];
 let rimWords = 0;
+/** The plates too low for their letters on which a tail still keeps 2 rows from the inner rim (src/ui/tail-plates.json `rim`; the lead's ruling (B) of 10:35 AM MT: the boss's name plate). */
+const RIM = new Set((tailPlates as unknown as { rim: string[] }).rim);
+/** Counted, not held: the words on every other plate whose tail stands nearer than 2 rows to the inner rim with room to rise (they keep main's line: the lead's ruling 163). */
+const rimOpen = new Map<string, number>();
+/** On the plates so named: the rows of the plate's ground between a word's tail and the inner rim, by the word as told. */
+const toRimOf = new Map<string, number>();
 let shadeWords = 0;
 /** A piece of the kit that is a plate (a button, a tab, a pill, a strip, a bar's track), by the register's own word; or such a frame. */
 const isPlate = (it: Thing): boolean => it.kind !== 'text' && it.piece !== undefined && (rowOf(COMMITTED, it.piece)?.row.kind === 'plate' || LINE_FRAMES.has(it.piece.part));
@@ -293,7 +299,9 @@ beforeAll(async () => {
         const ground = { top: Math.max(plate.rect.y, laid.y) + edge.face[1]! * scale, foot: Math.min(plate.rect.y + plate.rect.height, laid.y + (laid.kind === 'slices' ? laid.height * scale : laid.height)) - edge.face[3]! * scale };
         const toRim = Math.ceil(ground.foot - ROW_SHARE - HAIR) - WHOLE_PX - tailRow;
         const rise = base - Math.round(caps) - Math.ceil(ground.top - HAIR);
-        if (word.judged) {
+        if (RIM.has(plate.piece.part)) toRimOf.set(told, toRim);
+        if (word.judged && toRim < CLEAR_PX && rise > 0 && !RIM.has(plate.piece.part)) rimOpen.set(plate.piece.part, (rimOpen.get(plate.piece.part) ?? 0) + 1);
+        if (word.judged && RIM.has(plate.piece.part)) {
           rimWords += 1;
           if (toRim < CLEAR_PX && rise > 0) nearRim.push(`${told} on ${plate.piece.part}: its tail ${toRim} rows from the inner rim, and ${rise} rows of the ground over its capitals`);
         }
@@ -352,8 +360,9 @@ beforeAll(async () => {
           }
           // A LIFT WITH NO NEED: lifted, and more than 2 rows clear under a tail.
           if (w === nearest && w.lift > 0 && w.line.clear > CLEAR_PX) highs.push(`${w.told} on ${w.part}: lifted ${w.lift} px, ${w.line.clear} clear rows under a tail`);
-          // On a plate too low: past the face's first row and past main's line.
-          if (w === nearest && w.lift > 0 && tooLow && w.line.over < 0 && w.base < w.main - HAIR) highs.push(`${w.told} on ${w.part}: lifted ${w.lift} px past the face's first row and past main's line (y ${w.main}): the capitals' first row ${w.line.over} under the face's first, ${w.line.clear} rows clear under a tail`);
+          // On a plate too low: past the face's first row and past main's line. A PLATE NAMED FOR THE INNER RIM (the lead's ruling (B) of 10:35 AM MT: the boss's name keeps T52's row, over main's)
+          // may stand over main's line as far as its tail then keeps exactly the 2 rows to the inner rim, and no farther.
+          if (w === nearest && w.lift > 0 && tooLow && w.line.over < 0 && w.base < w.main - HAIR && toRimOf.get(w.told) !== CLEAR_PX) highs.push(`${w.told} on ${w.part}: lifted ${w.lift} px past the face's first row and past main's line (y ${w.main}): the capitals' first row ${w.line.over} under the face's first, ${w.line.clear} rows clear under a tail`);
         }
       }
       rowsOf.clear();
@@ -388,7 +397,7 @@ describe('a word is set up and down by its capitals only where it stands alone i
     expect(told(unmarked)).toEqual(told([]));
   }, CAPS_MS);
 
-  it('(i) and (ii) ONE PLATE, ONE LINE, of a word with a tail: 2 rows of the lit flat face or more are clear under the tail with the capitals in the middle, exactly 2 where the word is lifted; on a plate too low for its letters the capitals\' top stands on the face\'s first row, or the word on main\'s line', () => {
+  it('(i) and (ii) ONE PLATE, ONE LINE, of a word with a tail: 2 rows of the lit flat face or more are clear under the tail with the capitals in the middle, exactly 2 where the word is lifted; on a plate too low for its letters the capitals\' top stands on the face\'s first row, or the word on main\'s line, or (on a plate named for the inner rim) on the line that leaves its tail exactly 2 rows to that rim', () => {
     console.log(`caps-on-plates: words lifted to leave a tail 2 clear rows, by their plate: ${[...lifted.entries()].sort().map(([part, count]) => `${part} ${count} (at most ${farthest.get(part)!.toFixed(1)} px)`).join(', ') || 'none'}`);
     console.log(`caps-on-plates: THE PLATES THAT BREAK THE RULE: under 2 clear rows on a plate that is not too low: ${low.length}; lifted with no need: ${high.length}${[...low, ...high].slice(0, SHOWN).map((f) => `\n  ${f}`).join('')}`);
     console.log(`caps-on-plates: THE KIT'S ROWS, a plate too low for its letters (under 2 clear rows with the capitals on the face's first row or over it): ${[...short.entries()].sort().map(([part, count]) => `${part} ${count} (${[...(lacks.get(part) ?? new Map<number, number>()).entries()].sort((a, b) => a[0] - b[0]).map(([rows, n]) => `${rows} short: ${n}`).join(', ')})`).join(', ') || 'none'}`);
@@ -460,8 +469,8 @@ describe('a word is set up and down by its capitals only where it stands alone i
     expect(told(uneven)).toEqual(told([]));
   }, CAPS_MS);
 
-  it('A TAIL COMES NO NEARER THAN 2 ROWS TO THE INNER RIM (the lead\'s ruling of 4:09 AM MT; his ruling (B) of 10:35 AM MT on the sixth reader\'s sixteenth table, the boss name on the computer: "T52\'s row stays", the base one row higher than main\'s and 2 clear rows under the tail): on a plate too low for its letters too, a word on a tail\'s line keeps 2 rows of the plate\'s ground under its tail wherever its capitals can rise and stay on that ground', () => {
-    console.log(`caps-on-plates: words on a tail's line, by the inner rim: ${rimWords}; nearer than 2 rows to it with room to rise: ${nearRim.length}`);
+  it('A TAIL COMES NO NEARER THAN 2 ROWS TO THE INNER RIM (the lead\'s ruling of 4:09 AM MT; his ruling (B) of 10:35 AM MT on the sixth reader\'s sixteenth table, the boss name on the computer: "T52\'s row stays", the base one row higher than main\'s and 2 clear rows under the tail): on the plates so named (src/ui/tail-plates.json `rim`: the boss\'s name plate), too low for their letters, a word on a tail\'s line keeps 2 rows of the plate\'s ground under its tail wherever its capitals can rise and stay on that ground', () => {
+    console.log(`caps-on-plates: words on a tail's line on the plates named for the inner rim: ${rimWords}; nearer than 2 rows to it with room to rise: ${nearRim.length}; on the other plates (main's line kept, not held here): ${[...rimOpen.entries()].sort().map(([part, n]) => `${part} ${n}`).join(', ') || 'none'}`);
     expect(rimWords).toBeGreaterThan(0);
     expect(told(nearRim)).toEqual(told([]));
   }, CAPS_MS);

@@ -743,6 +743,8 @@ export function lineBase(item: { rect: Rect; sizePx: number; lineHeight: number;
  * THE PLATES WHOSE WORD CHANGES IN PLACE under the player's eye, as "screen part" (src/ui/tail-plates.json
  * `turning`; the lead's bound (2) of Dec 6, 2026, 10:11 AM MT; held by tests/ui/caps-on-plates.test.ts).
  */
+/** The plates too low for their letters on which a tail still keeps 2 rows from the inner rim (src/ui/tail-plates.json `rim`; the lead's ruling (B) of Dec 6, 2026, 10:35 AM MT). */
+const RIM_PLATES = new Set((tailPlates as unknown as { rim: string[] }).rim);
 const TURNING_PLATES = new Set(Object.entries((tailPlates as unknown as { turning: Record<string, string[]> }).turning).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
 /**
  * Whether a tail can come into a word when it changes in place: it holds a small letter (one that has a capital
@@ -906,7 +908,11 @@ export interface PlateWords {
  * 163 of 8:05 AM MT: no ink of a capital outside the lit flat face),
  * OR, where that is higher, on the line main draws the word on (`lineBase`: the lead's rule of the round,
  * "nothing rides that makes a thing worse than main"), and never past what the tail needs. Such a row is the
- * kit's (the plate is too low). A plate whose face the table does not tell lifts nothing. A word wider than
+ * kit's (the plate is too low). ON THE PLATES SO NAMED (`RIM_PLATES`: the boss's name plate) A TAIL STILL COMES NO NEARER THAN 2 ROWS TO THE INNER RIM (his
+ * ruling of 4:09 AM MT; his ruling (B) of 10:35 AM MT on the sixth reader's sixteenth table: the boss name on
+ * the computer keeps "T52's row", one over main's, with 2 clear rows under its tail): the word rises until its
+ * tail keeps 2 rows of the plate's whole ground (`ground`) under it, as far as its capitals stay on that ground.
+ * A plate whose face the table does not tell lifts nothing. A word wider than
  * its room is counted as the painter draws it, smaller (`fit`, by the widths' table).
  * ONE BASELINE IN A ROW (the lead's ruling of Dec 6, 2026, 5:37 AM MT: "words that stand on like plates in one
  * row share ONE baseline, as main had them [...] a lift for a tail is the ROW's and not the word's"): the
@@ -1019,7 +1025,12 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     // ... or, NOTHING WORSE THAN MAIN, the line main draws the word on where that is higher.
     const main = lineBase(item, fit);
     const kept = main === null ? 0 : Math.max(0, base - main);
-    of.lift = Math.max(of.lift, Math.min(need, Math.max(room, kept)));
+    // ... and, on the plates so named (`RIM_PLATES`), A TAIL COMES NO NEARER THAN 2 ROWS TO THE INNER RIM (the lead's ruling of 4:09 AM MT; his ruling (B) of 10:35 AM MT, the boss name on the computer: "T52's row
+    // stays", one row over main's): the word rises until its tail keeps 2 rows of the plate's whole ground under it, as far as its capitals stay on that ground.
+    const whole = plate.kind !== 'text' && plate.piece !== undefined && RIM_PLATES.has(plate.piece.part) ? kit.ground(plate) : null;
+    const rim = whole === null ? null : litRows(whole);
+    const clear = rim === null ? 0 : Math.max(0, Math.min(tailRow(base, tail) + TAIL_CLEAR_PX - rim.last, top - rim.first));
+    of.lift = Math.max(of.lift, Math.min(need, Math.max(room, kept)), clear);
   });
   for (const { words, lift } of rows.values()) if (lift > 0) for (const word of words) word.lift = lift;
   // A LIT PLATE AND ITS EMPTY TWIN: the word on a piece that is no plate takes the line of a marked word on a plate of the same size, or loses its mark.
