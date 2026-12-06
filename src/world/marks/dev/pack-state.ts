@@ -38,6 +38,24 @@ export function placeHound(state: State, x: number, y: number, form: EnemyForm =
 }
 
 /**
+ * The Siege-Breaker Ogre in the tell of its Breaker Charge (the lay `lane`, the lane `breaker`): the body of
+ * the catalogue's name with a boss's radii, laid as the fight lays its body (src/sim/boss/index.ts: the form
+ * `boss`, the owner `boss`), and its act as the fight's frame writes it on every tick (the same file,
+ * `body.act`): the tell from the tick it began to the tick it goes live, the card's code, the locked aim.
+ * No fight stands in the state: the page runs no rules. Its health is not the data's (no rule reads it here).
+ */
+export function placeOgre(state: State, x: number, y: number): Enemy {
+  const hp = settingNumber('hp_light');
+  return addEnemy(state, {
+    body: 'enemy_la1_siege_breaker_ogre', role: 'Breaker', hpClass: 'Boss', form: 'boss', owner: 'boss',
+    pos: { x, y }, prev: { x, y }, vel: { x: 0, y: 0 },
+    radius: settingNumber('enemy_boss_body_radius_L'), hurtRadius: settingNumber('enemy_boss_hurt_radius_L'),
+    hp, maxHp: hp, spawnTick: 0, onScreenTick: 0, targetable: true, contact: false, contactClass: 'Hit',
+    slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: {},
+  });
+}
+
+/**
  * The densest pack's body: the Boar Raider, a plain one (work/PHASE-1-MAP.md, 1.3: a Swarmer of the Fodder
  * class), laid the same way.
  */
@@ -202,6 +220,12 @@ export interface Asked {
    * painter as the game hands it today (way B's band); else with the word of the chevrons.
    */
   lane?: LaneWhich;
+  /**
+   * Of the lay `lane` alone, read by the page and not the state (dev/breaker-hand.ts): true, the page lays two
+   * chevrons at the front of way B's band over each lane in its tell, by hand (the sheet of the Breaker's
+   * lane: asked with `word` false, so that the lane itself is the game's as built).
+   */
+  band?: boolean;
 }
 
 /**
@@ -428,30 +452,47 @@ export function packState(asked: Asked, aspect: number): PackState {
     // leaves it, found below, once the window is set. (Until Dec 5, 2026, 9 PM MT the page laid it from
     // beyond one edge to beyond the other: the strip's stills showed the first chevrons out of the window
     // for the tell's first ticks, and with Reduce Motion for its first half, which the game's lane is not.)
-    let long = which === 'charge' ? card.reachL : 0;
+    let long = which === 'stampede' ? 0 : card.reachL;
     // The rider stays where the fixture put him, and the lane is laid by him: a Cut-in's far end beside him
     // (it locks toward him and he rides sideways out), a crossing's middle beside him.
     const painted = card.wideL / 2 + settingNumber('mark_paint_outset_L');
     const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
     const near = { x: rider.x + u.y * painted * LANE.riderAside, y: rider.y - u.x * painted * LANE.riderAside };
-    const mid = which === 'charge' ? { x: near.x - u.x * long / 2, y: near.y - u.y * long / 2 } : near;
+    // A Breaker's lane lies with its middle on the place asked (a pale or a dark piece of the floor), and the
+    // rider is put beside its far end, as far aside as beside a Cut-in's.
+    const placed = which === 'breaker' && asked.place !== undefined ? asked.place : null;
+    const mid = placed ?? (which === 'stampede' ? near : { x: near.x - u.x * long / 2, y: near.y - u.y * long / 2 });
+    if (placed) {
+      rider.x = placed.x + u.x * long / 2 - u.y * painted * LANE.riderAside;
+      rider.y = placed.y + u.y * long / 2 + u.x * painted * LANE.riderAside;
+      state.rider.pos = { ...rider };
+      state.rider.prev = { ...rider };
+    }
     // The window: the lane's middle at the lay's own place in it.
     state.view.x = mid.x - LANE.middle.x * short;
     state.view.y = mid.y - LANE.middle.y * short;
     let from = { x: mid.x - u.x * long / 2, y: mid.y - u.y * long / 2 };
-    if (which !== 'charge') {
+    if (which === 'stampede') {
       const cut = throughView(state.view, mid, u);
       if (cut === null) throw new Error('The lay lane: the crossing\'s middle line misses the window');
       from = { x: mid.x + u.x * cut.enter, y: mid.y + u.y * cut.enter };
       long = cut.leave - cut.enter;
     }
-    const maker = which === 'charge' && asked.pack !== 'none' ? placeHound(state, from.x, from.y, 'elite') : null;
+    // A Cut-in's maker stands on its first end; the Ogre stands its hurt radius behind his lane's (the lane
+    // begins at his front: src/sim/boss/index.ts, front).
+    const ogreAt = { x: from.x - u.x * card.wideL / 2, y: from.y - u.y * card.wideL / 2 };
+    const maker = asked.pack === 'none' || which === 'stampede' ? null : which === 'charge' ? placeHound(state, from.x, from.y, 'elite') : placeOgre(state, ogreAt.x, ogreAt.y);
     if (maker) hold(maker);
-    if (asked.marks !== 'none') layLane(state, { which, from, way, long, tick, live, share: asked.share ?? 0, maker: maker ? maker.id : -1 });
+    const laid = asked.marks !== 'none' ? layLane(state, { which, from, way, long, tick, live, share: asked.share ?? 0, maker: maker ? maker.id : -1 }) : null;
+    // The Ogre's act, as the fight's frame writes it: the tell, or the strike's first tick, along the locked aim.
+    if (maker && which === 'breaker' && laid) {
+      const h = laid.hazard;
+      maker.act = { state: live ? 'strike' : 'tell', since: live ? h.liveAt : h.tellAt ?? h.liveAt, until: live ? h.endAt : h.liveAt, card: h.card ?? '', dir: { x: u.x, y: u.y } };
+    }
     const bodies: { x: number; y: number }[] = [];
     if (asked.pack !== 'none') {
       if (which === 'charge') bodies.push({ x: from.x + u.x * long * LANE.on, y: from.y + u.y * long * LANE.on });
-      else for (const [along, aside] of LANE.crossing) bodies.push({ x: mid.x + u.x * along * Math.max(v.w, v.h) - u.y * aside * card.wideL / 2, y: mid.y + u.y * along * Math.max(v.w, v.h) + u.x * aside * card.wideL / 2 });
+      else if (which === 'stampede') for (const [along, aside] of LANE.crossing) bodies.push({ x: mid.x + u.x * along * Math.max(v.w, v.h) - u.y * aside * card.wideL / 2, y: mid.y + u.y * along * Math.max(v.w, v.h) + u.x * aside * card.wideL / 2 });
       bodies.forEach((b, k) => hold(which === 'charge' || k % 2 === 0 ? placeHound(state, b.x, b.y) : placeBoar(state, b.x, b.y)));
     }
     // The lane's middle, its first end, the rider's place, then every body on it: the sheet reads the picture there.

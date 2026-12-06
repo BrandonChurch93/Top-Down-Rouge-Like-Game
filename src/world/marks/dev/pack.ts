@@ -31,6 +31,7 @@ import { trailOver, trailsHanded } from './trail-hand';
 import { entriesHanded, entryOver } from './entry-hand';
 import { gustOver, gustsHanded } from './gust-hand';
 import { chevronsHanded, chevronsOver } from './chevron-hand';
+import { bandLaid, bandOver } from './breaker-hand';
 import { laneCardOf } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
 import { aidFacts, aidOver, aidTurn } from './aid-hand';
@@ -88,6 +89,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   gustOver(asked.lay === 'gust' && asked.gust === true ? state : null);
   // The lane's chevrons by hand (dev/chevron-hand.ts): asked of the lay `lane` alone, and not with `word` false.
   chevronsOver(asked.lay === 'lane' && asked.word !== false, asked.chevrons, asked.reduce === true);
+  // Two chevrons at the front of way B's band by hand (dev/breaker-hand.ts): asked of the lay `lane` alone, with `band`.
+  bandOver(asked.lay === 'lane' && asked.band === true);
   // The facing aid by hand (dev/aid-hand.ts): asked of the lay `aid` alone; its row is the state's first hazard.
   aidOver(asked.lay === 'aid' && asked.aid ? { row: state.hazards[0]!.id, way: (asked.aid.way * Math.PI) / 180, look: asked.aid.look as AidWay, orbit: (asked.aid.orbit ?? 'feet') as AidOrbit, tone: (asked.aid.tone ?? 'steel') as AidTone, x: at[0]!.x, y: at[0]!.y, bar: asked.aid.bar ?? null, knight: asked.aid.knight !== false, barLook: (asked.aid.barLook ?? 'enemy') as BarLook, far: asked.aid.far ?? null } : null);
   const v = state.view;
@@ -155,6 +158,8 @@ const packDev = {
   gustsHanded,
   /** How many lanes the page handed the painter with the chevrons' word since it began (dev/chevron-hand.ts). */
   chevronsHanded,
+  /** How many chevrons the page laid at the front of a band by hand since it began (dev/breaker-hand.ts). */
+  bandLaid,
   /** What the page laid of the facing aid since it began, and where the knight's item stood (dev/aid-hand.ts). */
   aidFacts,
   /**
@@ -185,6 +190,10 @@ const packDev = {
     const share = gustSettleStepOf();
     const settle = Math.ceil(((gustSettleReachL() ?? to) - to) / (((to - kitCardNumber('W2', 'Tell', 'from_L')) / strike) * share) - 1e-9);
     return { hz, tell: Math.max(1, Math.round(kitCardNumber('W2', 'Tell', 'time_s') * hz)), strike, settle, share };
+  },
+  /** Of the lay `lane` (dev/lane-lay.ts): half a lane's width, in L, as its card holds it. */
+  laneHalfL(which: LaneWhich): number {
+    return laneCardOf(which).wideL / 2;
   },
   /** Of the lay `lane` (dev/lane-lay.ts): the rules' ticks in a second, and how many a lane's tell and its strike last. */
   laneTicks(which: LaneWhich): { hz: number; tell: number; strike: number } {
