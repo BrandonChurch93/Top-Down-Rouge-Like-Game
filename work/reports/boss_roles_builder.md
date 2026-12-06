@@ -76,6 +76,158 @@ signature's own key (SIGNS B's Lost in the Dust key 3); it says the moment for t
 types the cue at one place of the folder. `Role.entry?(state, ctx, fight, body)` (`role.ts`): a tick of the
 entry, optional, called by the frame (the boss builder's one line) on every tick of the entry.
 
+## FOR T49, ONE sha: main c2535c66 joined; the gates from the lock; the fuse; the pose word; the whole run as it is (Dec 5, 2026, 3:40 PM MT)
+
+THE HAND-IN is the sha of the commit that carries this section (a report alone over
+e1320166dae3f690eb8a0d02748f4e3b85562f73, which every run below was measured on). It holds main
+c2535c667522c30a533a7c697ab913909764f26d (T48 landed) by the merge 3574f4d877a938cbeb64dbc0625971351571d276.
+The section below this one (11:49 AM MT) is of the same hand-in: the standard's side (a9ea851e) and the
+round block's footprint (b0e28ff1).
+
+**THE MERGE.** 3574f4d8, 1:19 PM MT. A first try with GIT_NO_LAZY_FETCH=1 failed for a missing blob and was
+made again without the flag, nothing running beside it. No conflict.
+
+**A RUNNER'S TWO GATES STAND IN THE RING FROM THE LOCK ON (the floors builder's row, by the lead, 1:19 PM MT:
+no gate through the whole rise of the wall on LA1.6, two at +60 steps).** It was mine.
+- CAUSE: `sayFight` (runner.ts) wrote `ring.gates` and was called from `move` alone; the frame plays no loop
+  through the entry, so the gates came with the first tick of the loop.
+- MEND c574de767cee60f6bf44e2e4667c2e157f04e316: `sayGates(fight, gate)` cut out of `sayFight`; `begin`
+  (called by the frame on the lock's tick) calls `sayGates(fight, null)`. `fight.escapeLeft` is NOT moved:
+  the lead's word of 2:30 PM MT, the escape bar does not stand full from the lock.
+- RED FIRST 21bfe1a8, tests/sim/boss/runner-gates-from-lock.test.ts (new; the boss's own module; the first
+  Runner fight of each of the eight lands): MEASURED 8 failed, 1 passed. After: 9 of 9;
+  tests/sim/boss/runner*: 18 files, 452 passed, 2 todo.
+- State moves from the lock's tick of a Runner's fight. The stored rides are LA1.1 (a Giant, the Breaker):
+  none moves, MEASURED by the replay below.
+
+**THE GREAT BARREL'S LANDING RING CARRIES THE PRINTED WORD `fuse` (the lead's ruling of 11:02 AM MT; the word
+stands in DANGER_MARK_KINDS on main by the contract's 461e781b).**
+- MEND e5a1ca30dd64d587581f2c3a774b9b108b4bd717, bombardier.ts `lock`: a ring laid for the attack `barrel`
+  carries `mark: { kind: 'fuse', shape: the ring's circle, from: the lock's tick }` and `tellAt`. One PICK,
+  marked in the file with its plan line: the signature's rings of the barrel carry it too.
+- RED FIRST be0cc9b4, three tests in tests/sim/boss/bombardier.test.ts (Bo4): MEASURED 2 failed, 66 passed
+  of 68. After: tests/sim/boss/bombardier* with tests/scenes/level and tests/world/marks: 166 files, 2,226
+  passed, 0 failed. The scene builder was told at 1:37 PM MT.
+
+**THE POSE WORD OF THREE STRETCHES OF A RUNNER (the giants painter's ask; the boss builder's YES of 1:20 PM MT).**
+- e1320166, role.ts: `LoopOwn.pose?: string` (in THE SEAMS' LIST's sense, a word of the bag, JSON-safe).
+  runner.ts: `gored` through the opening that follows a gore's strike, `shied` through a shy, `spilled`
+  through the rest that follows the Caltrop Spill; deleted when its phase ends. One PICK, marked: those very
+  stretches and no other.
+- RED FIRST c6fd36af, six tests at the end of tests/sim/boss/runner.test.ts: MEASURED 4 failed, 75 passed,
+  1 todo of 80. After: runner* with pose.test.ts: 19 files, 468 passed, 2 todo.
+- NOT MINE, NOT BUILT: the frame's one line, `fight.pose = bag.pose ?? bag.phase` in showFight
+  (src/sim/boss/index.ts), the boss builder's; he writes it red first on this sha. Until then no reader sees
+  the word.
+
+**THE KNIFE FLICK (the lead's two questions of 12:27 PM MT; his rulings of 12:39 and 2:30 PM MT).**
+- THE BREADTH is as the plan asks, closed: hurt 0.25 L (ENEMIES-bosses.md l.568), painted wider by
+  mark_paint_outset_L each side. MEASURED on the lead's still: ring radius 588.6 px, 65.4 px to the L, the
+  band 75.7 px, 1.16 L.
+- THE BOAR RUNS ON THROUGH THE FLICK: now a PICK of the lead (12:39 PM MT), marked in `startFlick`'s comment
+  in e1320166. My cure (the boar holds through tell and strike) was NOT taken and is not built.
+- A KNIFE FLIES ITS LANE IN 15 STEPS whatever its length (the strike's time at the engine's rate): the rule
+  today by the lead. THE PLAN NAMES NO SPEED FOR A SHOT, only the time: game-plan/ENEMIES-bosses.md l.156,
+  "a shot covers its whole line in the card's strike time", and l.570, "Strike, 0.25 s: the knives fly."
+- THE LEG FROM THE FOX'S HAND TO THE LOCKED ROOT (2.9 to 3.7 L behind him by the release, STATED from the
+  run speed and the card's times; no test holds the figure): drawn by the effects painter, way (a). His
+  four questions were answered at about 2:43 PM MT: the lanes in fight.own.runner.knives, root x0,y0, read
+  while the attack is `flick`; the release is the hazards' liveAt; the rules hold no word of the hand's
+  point and no breadth for the leg.
+
+**MEASURED on e1320166, nothing else on the machine but as said.**
+- THE WHOLE `npm test`, niced 15, 1:36:44 to 2:48:40 PM MT, EXIT 1: Test Files 4 failed, 1,372 passed
+  (1,376); Tests 4 failed, 22,382 passed, 6 expected fail, 101 skipped, 15 todo (22,508); 4,305.54 s.
+  plan-values --check and tsc --noEmit passed before it (0 errors). Beside it by my record: mails, and at
+  2:47 PM MT two small reads (a grep of the log, `ps` and `uptime`).
+- THE FOUR REDS ARE TIME LIMITS, none in a folder of mine; each file ran again ALONE, niced 15, one at a
+  time, 3:28:36 to 3:32:20 PM MT, and each was green:
+
+  | test | limit | in the whole run | alone | the file alone |
+  |---|---|---|---|---|
+  | tests/app/card-fit.test.ts, "computer at 1.5: every weapon and relic at every rank, in every place of every moment" | 240,000 ms | 249,919 ms | 1,268 ms | 29 of 29 |
+  | tests/app/road-walk.test.ts, "phoneUpright, nothing earned: every live control ..." | 120,000 ms | 253,094 ms | 4,716 ms | 16 of 16 |
+  | tests/sound/count.test.ts, "the rider who steers every tick: no cue fires ..." | 300,000 ms | 329,316 ms | 74,766 ms | 14 of 14 |
+  | tests/app/save/hiding.test.ts, "(e) a taking cut after each of its writes in turn ..." | 240,000 ms | 251,590 ms | 3,375 ms | 40 of 40 |
+
+  Each took between 248 and 255 s more than alone (248.7, 248.4, 254.6, 248.2 s). STATED, my reading: one
+  halt of the machine of about 248 s met the four files that were open then. Its cause is UNKNOWN; the load
+  read 1.62, 3.06, 5.11 at 2:47 PM MT with nothing of mine beside the run, and the run took 72 minutes
+  where the ones before took about 63. NOT RUN: a second whole run (my pick; the lead's to overrule).
+- `npm run build`, niced 15, ended 2:49:03 PM MT: EXIT 0.
+- `npm run replay`, niced 15, 2:49:04 to 3:28:28 PM MT, EXIT 0: PASS, 10 of 10 replays equal at every
+  checkpoint and at the end, and at 30, 60 and 120 pictures a second. No stored ride moved.
+- Picks: 2,217 in 469 files by tools/picks.mjs (work/PICKS.md put back); 149 lines of it name my files
+  (role.ts 10, beat.ts 4, bombardier.ts 30, marksman.ts 11, runner.ts 30, warlord.ts 22, skylord.ts 23, the
+  role files of land 1 19).
+- tests/sound/owed.json by the sound's own tool: 4 of 4, the file NOT moved.
+- The probe (never committed): 7 errors, none in src/sim/boss.
+- Free disk 6.5 G of 25 G at 3:39 PM MT.
+
+**NOT DONE.**
+- The frame's one line for the pose (the boss builder's).
+- The contract's words of T49 (Barrier.what `block` and `bramble`, `shattered`, Hazard.mouth and flown,
+  BossFight.entryMarks): they wait for the contract builder's one sha on main; origin/agent/contract-t49 is
+  no hand-in and nothing here is built on it.
+- NOT RUN on this sha: the quick list by itself (the whole run holds its files), the played check, any film.
+
+**SLIPS OF MINE, said.** The mail to the effects painter stamped 12:33 PM MT was stamped without a read of
+the clock (it stood near 12:31). The mails of 1:37 PM MT said the clock was read; the reading was 1:36:44.
+The replay holds 10 rides, where my notes said nine.
+
+## FOR T49, IN HAND, NOT HANDED IN: the standard's way; the round block's footprint; asks that wait (Dec 5, 2026, 11:49 AM MT)
+
+Children of 1b78035d (taken for T48) on agent/boss-2. NOT a hand-in: no whole run yet; the one sha comes after
+T48's main is joined, with the fuse of the Great Barrel (the lead's ruling of 11:02 AM MT) and one whole run
+and `npm run replay` for all of it.
+
+**THE STANDARD KEEPS THE SIDE IT HAD WHEN IT WAS PLANTED (the giants painter's ask of 11:15 AM MT; the lead's
+YES of 11:09 AM MT as the painter says it: I hold no mail of the lead's on it, built as a pick of small cost).**
+- src/sim/boss/warlord.ts, `tend`: the standard part's `facing` (Enemy.facing, E4) is written on the tick it
+  comes to stand planted: the Warlord's own `facing` where told, else the side the rider stands on from him
+  (his aim where the two are one place). Held on every other tick, in his hands and lying toppled too. One
+  word in the part's own bag, `stands`. No rule reads either; no number typed.
+- ONE PICK beyond the ask's line (it names the tick the body is made; the body lives on through the Roar,
+  the Muster Line and a topple): the side is taken EACH time it comes to stand planted (the body made, a
+  planting after it was held up, standing again after it lay). Told to the painter, 11:19 AM MT.
+- RED FIRST: 225b27a9, tests/sim/boss/warlord-standard-facing.test.ts (new), MEASURED 6
+  failed of 6. MEND a9ea851e: 6 of 6; tests/sim/boss/warlord*: 17 files, 384 passed, 0 failed. A fault of the
+  test's own mended with it and said in the commit: two sign checks asked a sine at a half turn to be nought.
+- MEASURED, the quick list on a9ea851e, 11:19:01 to 11:44:38 AM MT, exit 0: 327 files, 6,633 passed, 0
+  failed, 22 skipped, 11 todo.
+- It is state (a body's facing and bag): a stored ride that meets a Warlord with a standard moves. The nine
+  are LA1.1 (a Giant, the Breaker): none, by reading; MEASURED by the replay at the hand-in.
+
+**THE ROUND BLOCK'S FOOTPRINT (the scene builder's ask of 11:39 AM MT).**
+- src/sim/boss/skylord.ts: the bag of a Block Drop's hazard holds `footprint` for every block, the very
+  shape of the block that then lies (`blockShape`): the circle for a round one, the capsule for a long one
+  as before.
+- ONE EXPECTATION CHANGED, by the ask: tests/sim/boss/skylord-log.test.ts asked the bag of a round block's
+  ring to be `{}`; it now asks the circle, and that the block that then lies has that very shape.
+- RED FIRST: 0440e19f, MEASURED 1 failed, 6 passed of 7. MEND b0e28ff1: tests/sim/boss/
+  skylord*, tests/scenes/level, tests/world/marks: 141 files, 2,014 passed, 0 failed, 1 todo.
+- It is state (a hazard's bag): a stored ride that meets a Block Drop moves; none of the nine, by reading.
+- TOLD: the scene builder, 11:49 AM MT.
+
+**THE LEAD'S QUESTION OF 11:19 AM MT (a hazard of effect none that is live on main today and that the
+Warlord of land 8 must still see): I know none; silence was my yes.** By reading main 1fe21cdc, STATED: the
+enemies' makers of an `effect: 'none'` hazard (banner.ts l.254, summoner.ts l.165, sapper.ts l.218,
+landrule.ts l.214) lay it with `liveAt` equal to `endAt`, and enemies/index.ts l.2175 to l.2176 turns it
+live and spent in the same pass, before the boss's step; skirmisher.ts l.79, glamour.ts l.550 and
+landrule.ts l.393 lay it with `liveAt` never. The Briar Snag (landrule.ts l.288) is `slow`, which still
+holds the side. lords/frame.ts l.354 is a lord's fight.
+
+**ASKS THAT WAIT.**
+- The Fox Plunder-Rider's three words (the giants painter, 11:41 AM MT): `gored`, `shied`, `spilled` as the
+  word the scene reads (fight.pose). fight.pose is written in the boss builder's file (index.ts showFight
+  l.3656, `fight.pose = bag.phase`). MY PICK: LoopOwn gains `pose?: string` (role.ts), runner.ts writes and
+  clears it; ONE line of the boss builder's, `bag.pose ?? bag.phase`. Asked of him 11:50 AM MT; NOT built.
+- The contract's T49 words (agent/contract-t49 727df096, not a hand-in yet): mine to write when it is on
+  main, each red first: Barrier.what 'block' (skylord.ts) and 'bramble' (runner.ts; my word in the place of
+  'caltrops', taken), Hazard.mouth and flown of my roles' shots, BossFight.entryMarks of the Warlord's and
+  the Skylord's calls.
+- The fuse (Hazard.mark.kind 'fuse' on the Great Barrel's Landing ring): after 461e781b is on main.
+
 ## THE ROLLING KEG'S TWO FACTS; inLiveMark skips a harmless hazard; the checkpoint reading; ONE sha on T47's main, for T48 (Dec 5, 2026, 11:01 AM MT)
 
 Branch agent/boss-2. THE CODE'S SHA: 9123f012656e98cb8a70bee90eda8abe5e2826a7; the hand-in is the commit of

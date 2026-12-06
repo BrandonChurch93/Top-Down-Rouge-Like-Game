@@ -86,3 +86,43 @@ export function changeFaults({ from, to, samples, peakBytes, grainBytes = 0 }) {
   else if (peakBytes > told.limitBytes + grainBytes) faults.push(`${road}: the page's peak through the change, ${peakBytes} bytes, passes the most held beside the land at a picture (${told.besideBytes} bytes, at ${told.besideAt}) with the heavier of the two levels' list (${told.heavierBytes} bytes): ${told.limitBytes} bytes${grainBytes > 0 ? `, and the grain of the count, ${grainBytes}` : ''}: more than one level's list was held between two pictures`);
   return faults;
 }
+
+/**
+ * A ROAD THAT LEAVES THE LAND: A LORD'S VICTORY AND ITS CONTINUE (the lead's ruling of Dec 5, 2026, 9:52 AM MT:
+ * "a lord's Victory is a second test AFTER T48"; of an earlier mail: "a let-go of a land's pictures hangs on
+ * Defeat and Victory by name alone"). A lord's Victory offers no Next: Continue leaves the land for the World
+ * map. The played check rides it and hands in `from` (the ride left: its `level`, the bytes it `heldBytes` in
+ * all and those its land's own sheets, `landBytes`), `samples` (what the page held after each picture and
+ * press, in their order), `peakBytes` and `grainBytes`, as for `changeFaults`.
+ * THE FAULTS, by name: a picture at which the land's own sheets weigh more than the level's list (it is held
+ * twice); the land's own sheets still held at the last picture read (the land is not let go: one let go a
+ * picture late passes, the clause is the last picture's); and a peak that passes, by more than the grain, the
+ * most held beside the land at a picture with the level's list (the list was held twice between two
+ * pictures). WHAT IS NOT JUDGED IS NO PASS, as in `changeFaults`: no picture read, a ride that holds nothing
+ * of its land, a list too light to tell a second one from the screens' own pictures.
+ */
+export function leaveFaults({ from, samples, peakBytes, grainBytes = 0 }) {
+  const road = `from ${from.level} out of its land`;
+  if (samples.length === 0) return [`${road}: no picture was read through it: nothing is judged`];
+  if (!(from.landBytes > 0)) return [`${road}: the ride of ${from.level} holds nothing of its land: nothing is judged`];
+  const told = changeTold({ from, to: from, samples, peakBytes });
+  const faults = [];
+  for (const s of samples) if (s.landBytes > from.landBytes) faults.push(`${road}: at ${s.at} the land's own sheets hold ${s.landBytes} bytes, more than the level's list (${from.landBytes}): the list is held twice`);
+  const last = samples[samples.length - 1];
+  if (last.landBytes > 0) faults.push(`${road}: at ${last.at}, the last picture read, the land's own sheets still hold ${last.landBytes} bytes: the land is not let go`);
+  const least = Math.min(besideOf(from), ...samples.filter((s) => s.landBytes <= from.landBytes).map(besideOf));
+  if (from.landBytes <= told.besideBytes - least + grainBytes) faults.push(`${road}: the clause cannot tell a second list: the level's list weighs ${from.landBytes} bytes, and what is held beside the land differs by ${told.besideBytes - least} bytes across the pictures${grainBytes > 0 ? ` (the grain of the count, ${grainBytes})` : ''}: nothing is judged of the peak`);
+  else if (peakBytes > told.limitBytes + grainBytes) faults.push(`${road}: the page's peak through it, ${peakBytes} bytes, passes the most held beside the land at a picture (${told.besideBytes} bytes, at ${told.besideAt}) with the level's list (${from.landBytes} bytes): ${told.limitBytes} bytes${grainBytes > 0 ? `, and the grain of the count, ${grainBytes}` : ''}: the list was held twice between two pictures`);
+  return faults;
+}
+
+/**
+ * The lord's levels of a land among those the table names: `levels` is the table (`levelsOf`) or null (none:
+ * an empty list); `land` the land's code; `isLord(level)` the data's own word of a level (its last fight is a
+ * lord's: bots/command.ts, `levelFactsOf`). In the table's order. A land whose lord's level the table does
+ * not name gives an empty list: nothing of it is ridden, and the check says so.
+ */
+export function lordLevels(levels, land, isLord) {
+  if (levels === null || levels === undefined) return [];
+  return [...levels.keys()].filter((level) => level.startsWith(`${land}.`) && isLord(level));
+}

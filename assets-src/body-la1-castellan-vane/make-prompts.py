@@ -663,6 +663,237 @@ WHOLE['t1_p3thrustmid.png'] = sheet('p3', 4,
     halberd=SHORT3)
 
 
+# THE RETAKE OF PHASE III'S REST (the lead's ruling of Dec 5, 2026, 12:11 PM MT, on the strip of his heads: `his bare head grows by a fifth each time he halts
+# and shrinks as he steps off`; `the heads width within 5 percent of the walks middle (20.5 px) by your own measure, its height within 5 percent of the walks; the
+# body under it not changed in size`; `up to 3 takes for this one key`). The row is HIS OWN KEYS (rest-row.py): the walk's two keys, asked unchanged, and the rest
+# as it was cut, twice; the take paints the rest's head anew at the walk's size and leaves the body. Two figures of the rest in one take: two tries at one key.
+REST_HEAD = ("Image 1 is a sprite sheet on a transparent background that shows the same man four times in one row, all four drawn at one scale: a grizzled old knight, "
+    "bare-headed, with cropped grey hair and a grey beard, in a battered blue-grey steel breastplate trimmed with brass over a long chain-mail shirt with mail sleeves, "
+    "mail leggings, steel knee plates and boots, a short torn dark-blue cloth at his hips, and a torn blue cloth with a white castle tower wrapped round his forward "
+    "upper arm. He wears no helmet and no cloak. In FIGURES 1 AND 2, the two on the left, he trudges to the right, stooped, a short broken halberd held low in both "
+    "hands. In FIGURES 3 AND 4, the two on the right, he stands upright at rest, the short broken halberd in his forward hand.\n\n"
+    "THE FAULT TO MEND: in figures 3 and 4 his HEAD is drawn too large: it is broader than his head in figures 1 and 2, as if it belonged to a bigger man. He is one man, "
+    "and his head must be the same size in all four figures.\n\n"
+    "Redraw this sheet with exactly four figures in one row, each in the place where it stands in image 1, with clear empty space between them.\n\n"
+    "FIGURES 1 AND 2 STAY EXACTLY AS THEY ARE IN IMAGE 1: the same place, the same size, the same pose, nothing changed.\n\n"
+    "FIGURES 3 AND 4 KEEP THEIR BODY EXACTLY AS IT IS IN IMAGE 1: the same place, the shoulders at the same height, the same breastplate, mail, belt, blue cloth, knee "
+    "plates and boots at the same size, the same stance with both boots on the same line, the same arms and hands, the same short broken halberd in the forward hand at "
+    "the same slant, the same blue tower cloth on the forward upper arm. Do not make the body smaller or larger and do not move it. ONLY THE HEAD AND THE NECK of "
+    "figures 3 and 4 are painted anew.\n\n"
+    "THE NEW HEAD of figures 3 and 4 is exactly the head of figures 1 and 2 and exactly as large. Measure the head on figure 1, from the back of his hair to the tip of "
+    "his nose and from the top of his hair to the tip of his beard, and paint the head of figures 3 and 4 to exactly those two measures: not broader and not taller. It "
+    "has the same cropped grey hair lying close to the skull, the same lean lined face seen from the same side view facing right, the same short grey beard, the same "
+    "colours. It sits upright on a short neck inside the mail collar, over the middle of his shoulders. Standing upright he is a tall, heavy man: his shoulders are "
+    "broad and his head is small on them.\n\n"
+    "3. At rest: the head upright, his eyes level to the right, his mouth shut.\n"
+    "4. At rest, the breath out: the very same figure as figure 3, the head tipped down a very little, the chin nearer the collar.\n\n"
+    "Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same battered "
+    "blue steel and brass, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.\n\n"
+    "Fully transparent background. No ground, no floor, no cast shadow, no dust, no sparks, no motion lines, no speed streaks, no swing trail, no glow, no sparkle stars, "
+    "no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.\n\n"
+    "COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glints are amber, orange or gold.")
+TAKES['t3_p3rest.png'] = 'passed-in/p3-rest.png'
+WHOLE['t3_p3rest.png'] = REST_HEAD
+
+
+# THE SECOND TAKE of the rest: the first (t3_p3rest.png) brought the head down by a part only, so the row now CARRIES the size (rest-row.py, p3-rest-2: the walk's
+# head laid on the rest's body by code) and the take is asked to mend the paste, not to measure.
+REST_MEND = ("Image 1 is a sprite sheet on a transparent background that shows the same man four times in one row, all four drawn at one scale: a grizzled old knight, "
+    "bare-headed, with cropped grey hair and a grey beard, in a battered blue-grey steel breastplate trimmed with brass over a long chain-mail shirt with mail sleeves, "
+    "mail leggings, steel knee plates and boots, a short torn dark-blue cloth at his hips, and a torn blue cloth with a white castle tower wrapped round his forward "
+    "upper arm. He wears no helmet and no cloak. In FIGURES 1 AND 2, the two on the left, he trudges to the right, stooped, a short broken halberd held low in both "
+    "hands. In FIGURES 3 AND 4, the two on the right, he stands upright at rest, the short broken halberd in his forward hand.\n\n"
+    "FIGURES 3 AND 4 ARE A ROUGH PASTE-UP: the head of figure 1 has been cut out and laid on the standing body of figure 3, and the head of figure 2 on the standing "
+    "body of figure 4. Each pasted head is exactly the right size and sits in exactly the right place. But the paste is rough: round the head there are cut edges, "
+    "faint leftover bits of an older head, and the neck, the beard's tip and the mail collar do not join cleanly.\n\n"
+    "Redraw this sheet with exactly four figures in one row, each in the place where it stands in image 1, with clear empty space between them.\n\n"
+    "FIGURES 1 AND 2 STAY EXACTLY AS THEY ARE IN IMAGE 1: the same place, the same size, the same pose, nothing changed.\n\n"
+    "FIGURES 3 AND 4: paint each as one clean finished painting of the paste-up. THE HEAD KEEPS EXACTLY THE SIZE AND THE PLACE IT HAS IN IMAGE 1: do not make it "
+    "larger, do not make it broader, do not move it; the top of his hair, the back of his hair, the tip of his nose and the tip of his beard stay where they are in "
+    "image 1. It keeps the same cropped grey hair lying close to the skull, the same lean lined face in side view facing right, the same short grey beard. Mend only "
+    "the join: clean away the cut edges and the leftover bits round the head, so that outside his hair there is only empty transparent background, and paint a short "
+    "neck that sits naturally inside the mail collar. THE BODY STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the shoulders at the same height, the same "
+    "breastplate, mail, belt, blue cloth, knee plates and boots at the same size, the same stance with both boots on the same line, the same arms and hands, the same "
+    "short broken halberd in the forward hand at the same slant, the same blue tower cloth on the forward upper arm. Standing upright he is a tall, heavy man: his "
+    "shoulders are broad and his head is small on them, just as in image 1.\n\n"
+    "Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same battered "
+    "blue steel and brass, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.\n\n"
+    "Fully transparent background. No ground, no floor, no cast shadow, no dust, no sparks, no motion lines, no speed streaks, no swing trail, no glow, no sparkle stars, "
+    "no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.\n\n"
+    "COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glints are amber, orange or gold.")
+TAKES['t4_p3rest.png'] = 'passed-in/p3-rest-2.png'
+WHOLE['t4_p3rest.png'] = REST_MEND
+
+
+# THE THIRD TAKE of the rest, the last the ruling allows: the second (t4_p3rest.png) painted the laid head broader again (a deeper skull behind the ear), so the row
+# lays it smaller (rest-row.py, p3-rest-3) and the words name the skull and the collar.
+_AT = "It keeps the same cropped grey hair"
+assert REST_MEND.count(_AT) == 1
+REST_SNUG = REST_MEND.replace(_AT,
+    "THE BACK OF HIS SKULL lies close behind his ear, exactly as pasted: add no hair and no skull behind it or above it, and do not turn his face toward the viewer. "
+    "Where the paste leaves a gap between the head and the mail collar, it is THE COLLAR that is painted closer and snug round his neck, never the head that is "
+    "painted larger. " + _AT)
+TAKES['t5_p3rest.png'] = 'passed-in/p3-rest-3.png'
+WHOLE['t5_p3rest.png'] = REST_SNUG
+
+
+# THE HEADS OF THE THRUST'S TELL (the lead's ruling of Dec 5, 2026, 12:47 PM MT: the six by the rest's road, p3-v2-tell-1 and -2 first): the row is head-row.py's
+# `p3-thrust-tell` (his walk's first key, the tell's first two keys with the walk's head laid on by code a little smaller, the tell's third key as it is).
+# The words on the face are new: the rest's take came softer in the face and with a smoother cap of hair, and a take softer than that one is thrown.
+TELL_MEND = ("Image 1 is a sprite sheet on a transparent background that shows the same man four times in one row, all four drawn at one scale: a grizzled old knight, "
+    "bare-headed, with cropped grey hair and a grey beard, in a battered blue-grey steel breastplate trimmed with brass over a long chain-mail shirt with mail sleeves, "
+    "mail leggings, steel knee plates and boots, a short torn dark-blue cloth at his hips, and a torn blue cloth with a white castle tower wrapped round his forward "
+    "upper arm. He wears no helmet and no cloak, and in both hands he holds a short broken halberd like a short spear. In FIGURE 1, the leftmost, he trudges to the "
+    "right, stooped, the broken halberd held low. In FIGURE 2 he stands braced with the broken halberd slanted across his breastplate, its hooked blade up beside his "
+    "forward shoulder. In FIGURE 3 he leans forward in a wide stance with the broken halberd nearly level, its blade pointing right. In FIGURE 4, the rightmost, he is "
+    "crouched low in a wide stance with the broken halberd level in both hands.\n\n"
+    "FIGURES 2 AND 3 ARE A ROUGH PASTE-UP: the head of figure 1 has been cut out and laid on the body of figure 2 and on the body of figure 3. Each pasted head is "
+    "exactly the right size and sits in exactly the right place. But the paste is rough: round the head there are cut edges and faint leftover bits of an older, "
+    "larger head, and the neck, the beard's tip and the mail collar do not join cleanly.\n\n"
+    "Redraw this sheet with exactly four figures in one row, each in the place where it stands in image 1, with clear empty space between them.\n\n"
+    "FIGURES 1 AND 4 STAY EXACTLY AS THEY ARE IN IMAGE 1: the same place, the same size, the same pose, nothing changed.\n\n"
+    "FIGURES 2 AND 3: paint each as one clean finished painting of the paste-up. THE HEAD KEEPS EXACTLY THE SIZE AND THE PLACE IT HAS IN IMAGE 1: do not make it "
+    "larger, do not make it broader, do not move it; the top of his hair, the back of his hair, the tip of his nose and the tip of his beard stay where they are in "
+    "image 1. THE BACK OF HIS SKULL lies close behind his ear, exactly as pasted: add no hair and no skull behind it or above it, and do not turn his face toward the "
+    "viewer: it stays in side view facing right. Where the paste leaves a gap between the head and the mail collar, it is THE COLLAR that is painted closer and snug "
+    "round his neck, never the head that is painted larger. THE HEAD IS PAINTED AS SHARP AS THE HEAD OF FIGURE 1 AND IN THE SAME HAND: the same rough tufts of cropped "
+    "grey hair, not a smooth cap; the same thin dark outline round the hair, the brow, the nose and the beard, as thin as in figure 1; the same hard small "
+    "brush strokes in the lean lined face and the short grey beard; nothing soft, nothing blurred. Mend only the join: clean away the cut edges and the leftover bits "
+    "round the head, so that outside his hair there is only empty transparent background, and paint a short neck that sits naturally inside the mail collar. THE BODY "
+    "STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the shoulders at the same height, the same breastplate, mail, belt, blue cloth, knee plates and boots at the "
+    "same size, the same stance with the boots where they are, the same arms and hands, the same short broken halberd in both hands at the same slant and the same "
+    "length, the same blue tower cloth on the forward upper arm. He is a tall, heavy man: his shoulders are broad and his head is small on them, just as in image 1.\n\n"
+    "Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same battered "
+    "blue steel and brass, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.\n\n"
+    "Fully transparent background. No ground, no floor, no cast shadow, no dust, no sparks, no motion lines, no speed streaks, no swing trail, no glow, no sparkle stars, "
+    "no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.\n\n"
+    "COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glints are amber, orange or gold.")
+TAKES['t1_p3tellhead.png'] = 'passed-in/p3-thrust-tell.png'
+WHOLE['t1_p3tellhead.png'] = TELL_MEND
+
+
+# THE HEAD OF THE THRUST'S OPEN RECOVERY (the lead's word of Dec 5, 2026, 1:04 PM MT: `p3-v2-recopen-1 alone next`): the row is head-row.py's `p3-thrust-recopen`
+# (his walk's two keys at the ends, the open recovery twice between them, once with each walk key's head laid on by code a little smaller). The words are
+# TELL_MEND's, but for the lines that say what each figure does; each swap is checked to have found its line.
+def swapped(text, pairs):
+    for old, new in pairs:
+        if text.count(old) != 1:
+            raise SystemExit(f'make-prompts.py: a line to swap was found {text.count(old)} times: {old[:60]}')
+        text = text.replace(old, new)
+    return text
+
+
+RECOPEN_MEND = swapped(TELL_MEND, [
+    ("In FIGURE 2 he stands braced with the broken halberd slanted across his breastplate, its hooked blade up beside his "
+     "forward shoulder. In FIGURE 3 he leans forward in a wide stance with the broken halberd nearly level, its blade pointing right. In FIGURE 4, the rightmost, he is "
+     "crouched low in a wide stance with the broken halberd level in both hands.",
+     "In FIGURE 2 and in FIGURE 3, which show one and the same pose, he stands upright and spent with his feet apart, the broken halberd hanging low in his rear hand, "
+     "its hooked blade down near the ground on the right, his forward hand empty and open at his side. In FIGURE 4, the rightmost, he trudges to the right again, "
+     "stooped, the broken halberd held low in both hands."),
+    ("the same short broken halberd in both hands at the same slant and the same length,", "the same short broken halberd hanging in his rear hand at the same slant and the same length, the same empty forward hand,"),
+])
+TAKES['t1_p3recopenhead.png'] = 'passed-in/p3-thrust-recopen.png'
+WHOLE['t1_p3recopenhead.png'] = RECOPEN_MEND
+# the second take: the row with the old head taken off whole (head-row.py, `p3-thrust-recopen-2`); the first painted the head out to a ring the first row left,
+# with a gold streak over the hair
+RECOPEN_MEND_2 = swapped(RECOPEN_MEND, [
+    ("nothing soft, nothing blurred.", "nothing soft, nothing blurred. His hair is grey all over: no band, no ring, no circlet and no gold or orange line in it or over it."),
+])
+TAKES['t2_p3recopenhead.png'] = 'passed-in/p3-thrust-recopen-2.png'
+WHOLE['t2_p3recopenhead.png'] = RECOPEN_MEND_2
+# the third take: the same words, the row with the heads laid smaller still (head-row.py, `p3-thrust-recopen-3`)
+TAKES['t3_p3recopenhead.png'] = 'passed-in/p3-thrust-recopen-3.png'
+WHOLE['t3_p3recopenhead.png'] = RECOPEN_MEND_2
+
+
+# THE HEADS OF PHASE II'S THREE (the lead's word of Dec 5, 2026, 1:04 PM MT: `then Phase IIs three on one row and one sheet`): the row is head-row.py's `p2-heads`
+# (his walk's first key; the lunge's first tell key with the walk's helmed head laid on by code a little smaller; the banner's two keys with their own heads made
+# larger by code). New words: he wears the open helm here, and the two banner keys keep their own look and their own shout.
+P2_HEADS_MEND = (
+    "Image 1 is a sprite sheet on a transparent background that shows the same man four times in one row, all four drawn at one scale: a grizzled knight in battered "
+    "blue-grey steel plate armour trimmed with brass over chain mail. He wears an open-faced half helmet of blue-grey steel with brass edges, a brass band over its "
+    "crown, a small round brass ring at the ear and a short tuft of black horsehair at the back of the crown; his lean lined face and short grey beard are bare under "
+    "the helmet's brow. He has brass-edged shoulder plates, mail sleeves, a short tattered dark-blue cloak torn off at his hips, a blue tabard with a ragged pale hem "
+    "down his front, steel gauntlets, leg plates and boots. In FIGURE 1, the leftmost, he marches to the right, stooped, a tall halberd held low in both hands with its "
+    "crescent blade low on the right, and a short pole with a ragged blue banner slung on his back. In FIGURE 2 he leans back in a wide stance with the halberd slanted "
+    "upward in both hands, its blade high on the right, the banner pole still slung on his back. In FIGURE 3 he stands upright facing right, the halberd planted "
+    "upright on the ground in one hand, his other hand reaching up over his shoulder to grip the banner pole behind him. In FIGURE 4, the rightmost, he stands "
+    "upright with the halberd planted upright in one hand and his other arm thrust high, holding the blue banner with its white castle tower aloft, his head thrown "
+    "back and his mouth wide open in a shout.\n\n"
+    "FIGURES 2, 3 AND 4 ARE ROUGH PASTE-UPS OF THE HEAD ALONE. In figure 2 the helmeted head of figure 1 has been cut out and laid on the body. In figure 3 and in "
+    "figure 4 the figure's own helmeted head has been cut out and laid back at its right size. Each pasted head is exactly the right size and sits in exactly the "
+    "right place. But the paste is rough: round the head there are cut edges, gaps and faint leftover bits, and the neck, the beard's tip, the collar and the "
+    "shoulder plates do not join the head cleanly.\n\n"
+    "Redraw this sheet with exactly four figures in one row, each in the place where it stands in image 1, with clear empty space between them.\n\n"
+    "FIGURE 1 STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the same size, the same pose, nothing changed.\n\n"
+    "FIGURES 2, 3 AND 4: paint each as one clean finished painting of the paste-up. THE HELMETED HEAD KEEPS EXACTLY THE SIZE AND THE PLACE IT HAS IN IMAGE 1: do not "
+    "make it larger, do not make it smaller, do not make it broader, do not move it; the top of the helmet, the back of the helmet, the tip of his nose and the tip of "
+    "his beard stay where they are in image 1. The helmet in all four figures is the same helmet at the same size as in figure 1. THE HEAD KEEPS ITS TURN AND ITS "
+    "LOOK: in figure 2 it is bowed a little, in side view facing right, the mouth shut and grim; in figure 3 it is held up, looking ahead to the right, the mouth a "
+    "little open; in figure 4 it is thrown back with the mouth wide open in a shout, exactly as in image 1. Do not turn any face toward the viewer. Where the paste "
+    "leaves a gap between the head and the collar, it is THE COLLAR AND THE NECK that are painted closer and snug, never the head that is painted larger. THE HEAD IS "
+    "PAINTED AS SHARP AS THE HEAD OF FIGURE 1 AND IN THE SAME HAND: the same thin dark outline round the helmet, the brow, the nose and the beard, as thin as in "
+    "figure 1; the same hard small brush strokes in the steel, the brass, the lean lined face and the short grey beard; the same black tuft of horsehair, no longer "
+    "and no fuller; nothing soft, nothing blurred. Mend only the join: clean away the cut edges and the leftover bits round the head, so that outside the helmet and "
+    "its tuft there is only empty transparent background, and paint a short neck that sits naturally inside the collar. THE BODY STAYS EXACTLY AS IT IS IN IMAGE 1: "
+    "the same place, the shoulders at the same height, the same breastplate, shoulder plates, mail, belt, tabard, cloak, leg plates and boots at the same size, the "
+    "same stance with the boots where they are, the same arms and hands, the same halberd at the same place, the same slant and the same length, the same banner and "
+    "banner pole where they are. He is a tall, heavy man: his shoulders are broad and his head is small on them, just as in figure 1.\n\n"
+    "Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same battered "
+    "blue steel and brass, the same colours, the same soft top-left light. Nothing is cut off by the picture's edge, and no figure touches another.\n\n"
+    "Fully transparent background. No ground, no floor, no cast shadow, no dust, no sparks, no motion lines, no speed streaks, no swing trail, no glow, no sparkle stars, "
+    "no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.\n\n"
+    "COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glints are amber, orange or gold.")
+TAKES['t1_p2heads.png'] = 'passed-in/p2-heads.png'
+WHOLE['t1_p2heads.png'] = P2_HEADS_MEND
+
+# the second take, for the lunge's first tell key alone (head-row.py, `p2-tell-2nd`): the first take kept the laid head's size, 0.85 of the walk's, so the row lays
+# the walk's head on at the walk's own size and a hair under, twice in one take, between the walk's two keys
+P2_TELL_MEND = swapped(P2_HEADS_MEND, [
+    ("In FIGURE 2 he leans back in a wide stance with the halberd slanted "
+     "upward in both hands, its blade high on the right, the banner pole still slung on his back. In FIGURE 3 he stands upright facing right, the halberd planted "
+     "upright on the ground in one hand, his other hand reaching up over his shoulder to grip the banner pole behind him. In FIGURE 4, the rightmost, he stands "
+     "upright with the halberd planted upright in one hand and his other arm thrust high, holding the blue banner with its white castle tower aloft, his head thrown "
+     "back and his mouth wide open in a shout.",
+     "In FIGURE 2 and in FIGURE 3, which show one and the same pose, he leans back in a wide stance with the halberd slanted upward in both hands, its blade high "
+     "on the right, the banner pole still slung on his back. In FIGURE 4, the rightmost, he marches to the right again, stooped, the halberd held low in both hands."),
+    ("FIGURES 2, 3 AND 4 ARE ROUGH PASTE-UPS OF THE HEAD ALONE. In figure 2 the helmeted head of figure 1 has been cut out and laid on the body. In figure 3 and in "
+     "figure 4 the figure's own helmeted head has been cut out and laid back at its right size.",
+     "FIGURES 2 AND 3 ARE ROUGH PASTE-UPS OF THE HEAD ALONE: the helmeted head of a marching figure has been cut out and laid on the body of figure 2 and on the "
+     "body of figure 3."),
+    ("FIGURE 1 STAYS EXACTLY AS IT IS IN IMAGE 1:", "FIGURES 1 AND 4 STAY EXACTLY AS THEY ARE IN IMAGE 1:"),
+    ("FIGURES 2, 3 AND 4: paint each as one clean finished painting", "FIGURES 2 AND 3: paint each as one clean finished painting"),
+    ("in figure 2 it is bowed a little, in side view facing right, the mouth shut and grim; in figure 3 it is held up, looking ahead to the right, the mouth a "
+     "little open; in figure 4 it is thrown back with the mouth wide open in a shout, exactly as in image 1.",
+     "it is bowed a little, in side view facing right, the mouth shut and grim, exactly as in image 1."),
+])
+TAKES['t2_p2heads.png'] = 'passed-in/p2-tell-2nd.png'
+WHOLE['t2_p2heads.png'] = P2_TELL_MEND
+
+# the second take, for the banner's strike alone (head-row.py, `p2-strike-2nd`): the first take kept its own head as large as it was laid, at the bound's lower
+# edge, so the row lays it larger, twice in one take, between the walk's two keys
+P2_STRIKE_MEND = swapped(P2_HEADS_MEND, [
+    ("In FIGURE 2 he leans back in a wide stance with the halberd slanted "
+     "upward in both hands, its blade high on the right, the banner pole still slung on his back. In FIGURE 3 he stands upright facing right, the halberd planted "
+     "upright on the ground in one hand, his other hand reaching up over his shoulder to grip the banner pole behind him. In FIGURE 4, the rightmost, he stands "
+     "upright with the halberd planted upright in one hand and his other arm thrust high, holding the blue banner with its white castle tower aloft, his head thrown "
+     "back and his mouth wide open in a shout.",
+     "In FIGURE 2 and in FIGURE 3, which show one and the same pose, he stands upright with the halberd planted upright in one hand and his other arm thrust high, "
+     "holding the blue banner with its white castle tower aloft, his head thrown back and his mouth wide open in a shout. In FIGURE 4, the rightmost, he marches to "
+     "the right again, stooped, the halberd held low in both hands, the banner slung on his back."),
+    ("FIGURES 2, 3 AND 4 ARE ROUGH PASTE-UPS OF THE HEAD ALONE. In figure 2 the helmeted head of figure 1 has been cut out and laid on the body. In figure 3 and in "
+     "figure 4 the figure's own helmeted head has been cut out and laid back at its right size.",
+     "FIGURES 2 AND 3 ARE ROUGH PASTE-UPS OF THE HEAD ALONE: the figure's own helmeted head has been cut out and laid back at its right size."),
+    ("FIGURE 1 STAYS EXACTLY AS IT IS IN IMAGE 1:", "FIGURES 1 AND 4 STAY EXACTLY AS THEY ARE IN IMAGE 1:"),
+    ("FIGURES 2, 3 AND 4: paint each as one clean finished painting", "FIGURES 2 AND 3: paint each as one clean finished painting"),
+    ("in figure 2 it is bowed a little, in side view facing right, the mouth shut and grim; in figure 3 it is held up, looking ahead to the right, the mouth a "
+     "little open; in figure 4 it is thrown back with the mouth wide open in a shout, exactly as in image 1.",
+     "it is thrown back with the mouth wide open in a shout, exactly as in image 1."),
+])
+TAKES['t3_p2heads.png'] = 'passed-in/p2-strike-2nd.png'
+WHOLE['t3_p2heads.png'] = P2_STRIKE_MEND
+
+
 def main():
     path = os.path.join(HERE, 'original', 'prompts.json')
     have = json.load(open(path)) if os.path.exists(path) else {}

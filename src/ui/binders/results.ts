@@ -6,7 +6,8 @@ import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars,
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
 import { ITEM_IDS, showItem, shownItem } from '../item-art';
-import type { LayoutElement } from '../layouts';
+import type { LayoutElement, LayoutFile } from '../layouts';
+import { growOwnWords, wordWidth } from '../own-words';
 import { nameOf } from '../words';
 import { ITEMS } from './store';
 
@@ -47,7 +48,54 @@ export function goldLines(state: State): Record<string, number> | null {
   };
 }
 
-function bindResults(elements: LayoutElement[], state: State, ui: RunUi): void {
+/** A box's left side and its width, by their places in `box`: not numbers of the game. */
+const [X, W] = [0, 2] as const;
+/** The composed boxes stand on halves of a unit of the layout (src/ui/own-words.ts, HALF). */
+const HALF = 2;
+const isAmount = (el: LayoutElement | undefined): el is LayoutElement => el !== undefined && / amount$/.test(el.name);
+
+/**
+ * Room for the amounts of one list of gold lines (LEAD-RULINGS.md LR363: rows and text never shrink;
+ * game-plan/GAME-PLAN-text.md l.34, "never smaller type"; the lead's order of Dec 5, 2026, 3:10 PM MT). A carried
+ * file gives a line's amount a box as wide as its sample's words (60: 20 units on the phones), and the painter
+ * draws a word wider than its box smaller (src/ui/paint.ts, `fit`): an amount with more digits than its sample
+ * stood smaller than its neighbours.
+ * PICK (the lead's lean in the same order, "an amount is laid from its right edge in a box as wide as the row
+ * allows"; no line of the plan lays the amount's box): each amount's box runs from the end of its line's words'
+ * box to its own right edge, which stands where the file has it. Where the amount's own words, with the least
+ * room the file leaves between a line's words and its amount, would meet the words' box, that box gives way to
+ * the left by what is asked (down to a half unit), and is given back among those that gave way: where its words
+ * then ask another line, the binder grows the row by the rule of own words (src/ui/own-words.ts, `growOwnWords`;
+ * GAME-PLAN-text.md l.34, "a row or card grows in height"), the lines under it moving down in their list, which
+ * scrolls. So the amount's box is wider than its words by that room at the least, whatever the amount. Before
+ * the table of widths has come nothing is measured and the list stands as composed: the app lays the screen
+ * again when it has (src/ui/own-words.ts, `widthsOwed`).
+ */
+export function roomForAmounts(list: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): LayoutElement[] {
+  const gave: LayoutElement[] = [];
+  const lines = list.flatMap((label, i) => {
+    const amount = list[i + 1];
+    return isAmount(amount) && label.box !== undefined && amount.box !== undefined ? [{ label, amount }] : [];
+  });
+  if (lines.length === 0) return gave;
+  const room = Math.max(0, Math.min(...lines.map(({ label, amount }) => amount.box![X]! - (label.box![X]! + label.box![W]!))));
+  for (const { label, amount } of lines) {
+    const need = wordWidth(amount, file);
+    if (need === null) continue;
+    const [words, sum] = [label.box!, amount.box!];
+    const right = sum[X]! + sum[W]!;
+    const end = Math.max(words[X]!, Math.min(words[X]! + words[W]!, Math.floor((right - need - room) * HALF) / HALF));
+    if (end < words[X]! + words[W]!) gave.push(label);
+    label.box = [...words];
+    label.box[W] = end - words[X]!;
+    amount.box = [...sum];
+    amount.box[X] = end;
+    amount.box[W] = right - end;
+  }
+  return gave;
+}
+
+function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: Pick<LayoutFile, 'shape' | 'text_scale'>): void {
   const end = state.run.end;
   if (end === null) return;
   setText(named(elements, 'stat TIME value'), clockText(state.clock.wave));
@@ -55,6 +103,7 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi): void {
   setText(named(elements, 'stat LEVEL value'), count(end.runLevel));
   const receipt = receiptOf(state);
   const lines = goldLines(state) ?? {};
+  const gave = new Set<LayoutElement>();
   for (const strip of each(elements)) {
     const list = kids(strip);
     list.forEach((el, i) => {
@@ -62,9 +111,13 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi): void {
       if (el.text_key === 'run.result.survival_bonus') el.vars = { n: receipt?.quarters ?? state.gold.quarters };
       const amount = lines[el.text_key];
       const value = list[i + 1];
-      if (value !== undefined && / amount$/.test(value.name)) setText(value, amount === undefined ? NO_VALUE : count(amount));
+      if (isAmount(value)) setText(value, amount === undefined ? NO_VALUE : count(amount));
     });
+    // Every amount of the list has the room of its own words (roomForAmounts).
+    if (list.some((el, i) => el.text_key !== undefined && el.text_key in lines && el.name.startsWith('line ') && isAmount(list[i + 1]))) for (const label of roomForAmounts(list, file)) gave.add(label);
   }
+  // A line's words that gave way and now ask another line: the row grows, what stands under it moves down.
+  if (gave.size > 0) growOwnWords(elements, file, (el) => gave.has(el));
   const total = named(elements, 'total gold amount');
   if (total) { delete total.text; total.text_key = 'run.chest.gold'; total.vars = { amount: count(receipt?.total ?? end.bankedGold) }; }
   // Damage by weapon: the sample's rows are the places, the run's weapons fill them, the most damage first.
@@ -135,9 +188,9 @@ export const ART_OF: Readonly<Record<string, string>> = {
 };
 /** The dim Victory's layout lays over the field (src/data/ui/styles.json, `dim_layer_victory`, P2-14). */
 const FIELD_DIM = 'victory';
-export const bind: Binder = (elements, { state, ui }) => {
+export const bind: Binder = (elements, { state, ui, file }) => {
   if (state === null) return;
-  bindResults(elements, state, ui);
+  bindResults(elements, state, ui, file);
   // The run has ended and still stands under the screen (Victory's layout lays its panel over the field, dimmed).
   // STAND-IN (art owed: LR75's Defeat background, "PLACEHOLDER backdrop owed: Defeat background (LR75)", and the
   // left column's Defeat art, "PLACEHOLDER Defeat art", on the upright phone "PLACEHOLDER Defeat background: the

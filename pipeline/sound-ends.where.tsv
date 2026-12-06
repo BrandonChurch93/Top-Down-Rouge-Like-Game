@@ -19,3 +19,5 @@ weaponLast	W058	Plague Mire: the pools seethe		332
 riderStops	X007	Ember Hooves: flame trail behind the mount		365
 riderStops	X008	Blazing Hooves: wider flame trail		366
 riderStops	X009	Scorched Earth: broad lasting flame trail		367
+endedAtShow	R017	Gold counts up	skip	1535
+endedAtShow	R017	Gold counts up	cut	1535

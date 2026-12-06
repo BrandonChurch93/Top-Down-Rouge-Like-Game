@@ -233,22 +233,38 @@ const SEAT_ICONS = ['icon.crossed_swords', 'icon.castle'];
  * with NO note on 1,200 more buttons, and a seat there is astray: a plate of `on` AND an icon of `icons` is the
  * notes' set), and holds the words to their kinds and to their order along the plate: the seat inside the plate
  * from its tip, the rule after the seat.
+ *
+ * KIT 41 (the third screens helper's ask of Dec 5, 2026, 10:28 AM MT, of what the lead saw on the wide window's
+ * one-line plate): `across_least`, the seat's least width as a share of the plate's drawn WIDTH (UI5-1 paints one
+ * socket down a column of plates of two heights), by which a seat GROWS (`seatGrows`); `rule_edge`, a paint laid
+ * under the rule, `rule_edge_thick` of the plate's height wide, so that the gold rule is read on a gold plate.
  */
-export const SEAT_SHARES = ['across', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'gap'];
+export const SEAT_SHARES = ['across', 'across_least', 'in', 'icon', 'rule_in', 'rule_tall', 'rule_thick', 'rule_edge_thick', 'gap'];
 export const SEAT_PAINT = 'rule_fill';
+export const SEAT_EDGE = 'rule_edge';
+/**
+ * How much a seat grows on a plate drawn `wide` by `high`: 1, or the share that makes the socket `across_least` of
+ * the plate's width where that is more than `across` of its height. EVERY LENGTH OF THE SEAT ALONG THE PLATE is
+ * laid by it from the plate's left tip (`across`, `in`, `rule_in`, `rule_thick`, `rule_edge_thick`, `gap`: each
+ * times the plate's height times this share); `rule_tall` is not: the rule's height is the plate's.
+ */
+export function seatGrows(seat, wide, high) {
+  return Math.max(1, (seat.across_least * wide) / (seat.across * high));
+}
 export const SEAT_ON = 'on';
 export const SEAT_FOR = 'icons';
 export function seatOf(name, seat) {
   const fault = (why) => new Error(`${BINDS}: ${name}: its seat ${why}`);
   if (seat === null || typeof seat !== 'object' || Array.isArray(seat)) throw fault('is no row of words');
-  const known = [...SEAT_SHARES, SEAT_PAINT];
+  const known = [...SEAT_SHARES, SEAT_PAINT, SEAT_EDGE];
   for (const word of Object.keys(seat)) if (!known.includes(word)) throw fault(`says ${word}, no word of a seat (${known.join(', ')})`);
   for (const word of SEAT_SHARES) if (!(typeof seat[word] === 'number' && seat[word] > 0 && Number.isFinite(seat[word]))) throw fault(`gives no ${word} that is a share over nothing`);
-  if (!(typeof seat[SEAT_PAINT] === 'string' && seat[SEAT_PAINT].length > 0)) throw fault(`gives no ${SEAT_PAINT}`);
+  for (const word of [SEAT_PAINT, SEAT_EDGE]) if (!(typeof seat[word] === 'string' && seat[word].length > 0)) throw fault(`gives no ${word}`);
   // Along the plate from its left tip: the seat whole inside the plate, the rule clear of the seat; the icon inside the seat; the rule no taller than the plate.
   if (!(seat.in - seat.across / 2 > 0)) throw fault('reaches left of the plate\'s tip');
-  if (!(seat.rule_in - seat.rule_thick / 2 > seat.in + seat.across / 2)) throw fault('has its rule on the seat, not after it');
-  if (!(seat.icon < 1 && seat.across < 1 && seat.rule_tall < 1)) throw fault('is larger than what holds it (the icon in the seat; the seat and the rule in the plate\'s height)');
+  if (!(seat.rule_edge_thick > seat.rule_thick)) throw fault('has a rule whose edge is no wider than the rule');
+  if (!(seat.rule_in - seat.rule_edge_thick / 2 > seat.in + seat.across / 2)) throw fault('has its rule on the seat, not after it');
+  if (!(seat.icon < 1 && seat.across < 1 && seat.rule_tall < 1 && seat.across_least < 1)) throw fault('is larger than what holds it (the icon in the seat; the seat and the rule in the plate\'s height; the seat in the plate\'s width)');
   return { [SEAT_ON]: [...SEATED], [SEAT_FOR]: [...SEAT_ICONS].sort(), ...seat };
 }
 /**
@@ -322,6 +338,21 @@ export function placedAt(e, mark, screen) {
   if (mark.crop === true) return Array.isArray(e.crop);
   return e.crop === undefined && typeof e.name === 'string' && mark.named.some((n) => e.name.startsWith(n));
 }
+/**
+ * NAMES A BINDER LAYS BY CODE (KIT 42): a picture no layout of the planning record names and none will, since
+ * the screen's binder makes the element that draws it. Each name with the screens whose binder lays it, and
+ * what says so. The row of the register says `awaited_by` with those screens, holds its picture as they will
+ * (see HOLDS), and is bound in binds.json. A carried layout that names it after all asks it like every other.
+ * `icon.chevrons.danger`: the attack-entry chevrons at the window's border (game-plan/BALANCE-feel.md l.127:
+ * "pulsing danger-coloured attack-entry chevrons at the HUD-safe edge where any off-screen telegraphed lane
+ * enters the screen"; the lead's order of Dec 5, 2026, 12:32 PM MT: "drawn from the kits icon.chevrons, the
+ * double chevron, in the styles danger colour ... with a dark edge and no box"). The screens are those of live
+ * play, on each of which the chevrons are laid (src/ui/flow.ts l.60, `LIVE_SCREENS`; the app builder's word of
+ * Dec 5, 2026, 1:06 PM MT: "name the seven"); tests/world/kit/ui_kit.chevrons.test.ts holds this list to that one.
+ */
+export const LAID_BY_CODE = {
+  'icon.chevrons.danger': { screens: ['hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules'], by: 'src/ui/flow.ts LIVE_SCREENS; game-plan/BALANCE-feel.md l.127' },
+};
 /**
  * THE KIT'S OWN CAPS OVER THE RECORD'S (the lead's yes of Dec 5, 2026, 5:12 AM MT: "THE PILLS: YES, equal caps
  * (44 and 44, 98 and 98), the kit's word over the record's, said in the register, WITH the test that lists every
@@ -633,7 +664,9 @@ export function overSide(files, side = SIDE_MOST) {
  * cut of 145 px holds that draw with no enlarging. Easy to undo: one line of this table and `--take`.
  */
 export const LARGER_CUT = { 'plate.level': 'plate.level.h145' };
-const CARRIED = [WINDOW_KEY, 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row'];
+/** The word of a bound row whose picture is painted in a style's colour (KIT 42): the name of a treatment of STYLES, whose `color` the face is. */
+export const FILL_OF = 'fill_of';
+const CARRIED = [WINDOW_KEY, 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', FILL_OF];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -876,6 +909,12 @@ export function asksOf(root = ROOT) {
     a.awaited = [awaitedScreen(layout)];
     asks.set(name, a);
   }
+  // The names a binder lays by code (LAID_BY_CODE): awaited by the screens whose binder lays them.
+  for (const [name, laid] of Object.entries(LAID_BY_CODE)) {
+    const a = asks.get(name) ?? { name, what: 'icon', states: [], screens: [] };
+    a.awaited = [...laid.screens];
+    asks.set(name, a);
+  }
   // The names offered ahead of the layouts that will name them (OFFERED): awaited by the screens whose layouts
   // hold the stand-in, until a carried layout names the part.
   for (const name of [...Object.keys(OFFERED), ...Object.keys(PLACED)]) {
@@ -1032,6 +1071,11 @@ export function take(root = ROOT, rev = 'origin/main') {
     if (boundKind === 'frame' && b.middle !== undefined) row.middle = b.middle;
     // The words the painter lays a seat by (`seatOf`): its numbers as the bind writes them, the plates as the script names them.
     if (b.seat !== undefined) row.seat = seatOf(bound, b.seat);
+    // The style whose colour the picture's face is painted in (FILL_OF): a treatment of STYLES that gives a colour.
+    if (b[FILL_OF] !== undefined) {
+      if (typeof readJson(join(root, STYLES)).treatments?.[b[FILL_OF]]?.color !== 'string') throw new Error(`${BINDS}: ${bound} says its fill is of ${JSON.stringify(b[FILL_OF])}, no treatment of ${STYLES} that gives a colour`);
+      row[FILL_OF] = b[FILL_OF];
+    }
     // The head of a portrait (`head`): its box [x, y, w, h] in px of the piece, as assets-src/ui-kit/portraits/portraits.json reads it on the layouts' crops.
     if (b.head !== undefined) {
       if (!Array.isArray(b.head) || b.head.length !== ['x', 'y', 'w', 'h'].length || !b.head.every((n) => Number.isInteger(n) && n >= 0)) throw new Error(`${BINDS}: ${bound} says a head that is no box of whole px`);
@@ -1619,6 +1663,12 @@ export function build(root = ROOT, given = {}) {
     const held = kit.awaited?.[name];
     const row = parts[name] ?? byCode[name];
     if (!held || held.layout !== AWAITED[name] || !row) { faults.push(`${name}: taken ahead of its layouts (AWAITED), and kit.json holds no row of it or another layout than ${AWAITED[name]} (run --take)`); continue; }
+    if (asks.get(name).screens.length === 0) row.awaited_by = asks.get(name).awaited;
+  }
+  // A name a binder lays by code (LAID_BY_CODE) says who waits for it the same way: the screens whose binder lays it.
+  for (const name of Object.keys(LAID_BY_CODE)) {
+    const row = parts[name];
+    if (!row) { faults.push(`${name}: laid by a binder's code (LAID_BY_CODE), and the kit holds no row of it (bind it in ${SRC}/${BINDS} and run --take)`); continue; }
     if (asks.get(name).screens.length === 0) row.awaited_by = asks.get(name).awaited;
   }
   // A name offered ahead of its layouts (OFFERED) says who waits for it the same way: the screens that hold its stand-in.
