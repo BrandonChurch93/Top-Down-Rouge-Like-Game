@@ -12,6 +12,69 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## T53 ROW C: THE BUILD'S SCRIPTS CUT BY THE FOLDERS' SEAMS; THE LAYOUTS ONE SCRIPT A FAMILY, TEXT SIZE AND SCREEN (the lead's rulings of 6:58 AM C, 8:52 AM and 9:29 AM MT, Dec 6; the apps builder's proposal of 8:43 AM; written 09:50 AM MT)
+
+**agent/world-sheets-chunks ff64c3b71993aaf6087edb461435861d7b68aa5f** (pushed) = agent/world-sheets-bytes 4869b55a1 (pushed with it: the land's bytes for the bar under RIDE, the row below) + RED df016705c + GREEN ebd09309f + RED c1a299e1d + GREEN ff64c3b71. Main was still fe55e8f6 when this was written (T52 not landed): NOTHING here is measured on landed main yet; every before and after below is the same base with and without the rule.
+
+WHAT IT HOLDS
+- pipeline/art/boot-list.mjs: `SCRIPT_MOST` (1,000,000 B, the ruling C), `layoutScript(id)`, `scripts()`: the groups the bundler is given. vite.config.ts: the ONE import line now names `scripts` too, and one line `rollupOptions: { output: scripts() }` in `build` (the lend of 8:28/8:52 AM). No other line.
+- The groups: each layout by `layouts-<family>[_tNNN]-<screen>`; `library` (node_modules, apart by which entries ask for it); `layouts` (src/ui/layouts.ts, the map, with src/ui/window-rule.ts, the one file of code it reads); `world` (src/world, src/scenes; apart by entries); `data` (every other .json, apart by entries, in pieces near 700,000 B: PICK, boot-list.mjs `PIECE`).
+- tests/page/boot-mark-scripts.test.ts (9 tests, on the game's real build to /dev/shm): 1 no script over the most; 2 the layouts' scripts are exactly the tree's families, sizes and screens, and layouts lie in no other; 3 the seams (world asks nothing of the game; library only library; lists no code; the map nothing of game or world); 4 the page's list names the first scripts by bytes, none a layout's; 5 the page's own script waits for no more than one script may be.
+- pipeline/art/dev/files-asked-probe.mjs: what a played page asks for, by stretch and kind, with compressed bytes.
+
+A FAULT OF MY FIRST GREEN, FOUND BY THE BOOT CHECK AND CURED BEFORE ANY MAIL: with the whole world in ONE script (ebd09309f) the page's own script, which reads a few files of src/world, waited for 41 scripts of 6,899,272 B before its first line; the mark was not watched and the fill stood 6.9 to 7.0 s at 0.2 in 100 at 1,000,000 B/s (the check passed its rows; its NOTE said it). Cure ff64c3b71: world and library apart by entries, the library with the bundler's own way of taking a file's dependencies (without it the engine's first script asked at once for the parts meant for later). Test 5 holds it. The page's script now waits for 15 scripts of 574,621 B (before the rule 11 of 571,916 B).
+
+MEASURED (Chromium 156.0.8078.48, software drawing; builds in /dev/shm, none on disk)
+- The build: 593 scripts (before 3,436); 546 layouts' scripts, the largest 639,992 B; the largest script 800,784 B (`data~rules~game`, src/data/sound.json alone; before: game 2,212,498 B on this base, 2,235,442 B on the joined head 797e7172); rules 737,678; the map 704,494; world 477,387 + 15,991; game 423,576. index.html 18,850 B (before 16,951): the list names 42 first files, 8,536,490 B (before 21 files).
+- Boot check (tests/page/boot-mark-check.mjs 1000000, four windows): 58 PASS, 0 FAIL, 8 NOTE. The fill moves 41 to 43 times, longest stand 1.0 to 1.2 s at 30.3 in 100; the Title after 10.3 to 10.6 s. (The joined head 797e7172, another base: 26 to 29 moves, 2.4 to 3.2 s, the Title after 10.3 to 11.2 s.)
+- hostcheck --dir on the build: PASS, 938 files, 145,039,070 B, 4,022 loaded paths checked, 0 outside (before: 3,781 files, 144,856,991 B, PASS).
+- The list: 259 files passed, 3,894 passed, 0 failed, 53 skipped, 8 expected fail (tests/page tests/doorways tests/world/sheets tests/world/bodies tests/world/rider tests/world/effects tests/data/assets-rows.test.ts tests/scenes/level/no-wait.test.ts tests/app); tsc 0.
+- What the played page asks for (files, bytes with scripts and lists gzip'd; pictures and the font as they lie), before to after:
+
+| stretch | wide before | wide after | upright phone before | upright phone after |
+|---|---|---|---|---|
+| to the Title | 71, 4,877,706 | 88, 4,859,792 | 74, 4,724,639 | 90, 4,761,851 |
+| of them scripts | 49, 1,990,694 | 68, 2,031,645 | 52, 1,994,679 | 68, 2,031,508 |
+| while the Title stands | 313, 29,403,165 | 209, 29,243,740 | 310, 29,399,174 | 207, 29,184,492 |
+| of them scripts | 106, 218,673 | 0, 0 | 103, 214,682 | 0, 0 |
+| RIDE to the first step | 162, 19,560,211 | 78, 19,361,675 | 167, 19,547,916 | 78, 19,356,220 |
+| of them scripts | 109, 361,111 | 25, 162,575 | 114, 348,816 | 25, 157,120 |
+| the level playing, to quiet | 7, 7,268,702 | 7, 7,268,702 | 7, 7,268,702 | 7, 7,268,702 |
+| all four | 553, 61,109,784 | 382, 60,733,909 | 558, 60,940,431 | 382, 60,571,265 |
+
+  Scripts before the Title: 40,951 B more (wide), 36,829 B more (phone), compressed. A stretch's edge moves a picture or two between runs (17 or 19 pictures before the Title), so read the scripts' rows and the sum. One run a window.
+- THE HOST'S CACHE: one layout changed (src/ui/layouts/title/first_ride_cannot_save_ipad.json, changed in memory by a probe's plug-in; no file of the tree touched): BEFORE the rule 3 names change, 2,257,338 B (542,026 gzip'd): the layout's own script, game, index. AFTER 5 names change, 1,180,674 B (202,408 gzip'd): layouts-ipad-title, the map, game, index, world~index. So yes, a file's name still changes when one layout changes: the map's and the game's with it, since each names the script it asks for.
+
+NOT DONE, NOT RUN
+- The same before and after on LANDED main (T52 is not on main); the merge of main; the probe with G's `world.warm` at the Title (only in the joined head).
+- The sideways phone and the iPad by the files-asked probe; a second run a window; a real device; a real host.
+- The apps builder's own red test (he named tests/app); mine stands in tests/page.
+- No pack, no picture, no public/assets change: the ledger and the peak are as at the T52 cut.
+
+## T53 FIRST ROW: THE DOOR SAYS THE BYTES OF A LEVEL'S FILES (the lead's order of 7:54 AM and word of 8:28 AM MT, Dec 6; the apps builder's ask of 7:42 AM; written 09:50 AM MT)
+
+**agent/world-sheets-bytes 4869b55a12 (pushed)** = the T52 cut 926d1607 + the red 9367ba0d2 + the green e308d2887 + the merge of the boot list's cure 906c0f09. MEASURED on it 8:52 to 8:58 AM: tsc 0; the list 258 files passed, 3,885 passed, 0 failed, 53 skipped, 8 expected fail. NOT a T52 thing: it waits for T53 and for the joined head.
+
+- WHAT THE DOOR SAYS NOW: `coming(level)` answers `{ asked, come, askedBytes, comeBytes }`. `asked` and `come` are the files, as before, to the number. `askedBytes`: the bytes the packs' own lists name (`sheets[i].bytes` of pack.json) of every sheet the enter asks for. `comeBytes`: how many of them have come. Both whole numbers, `comeBytes` never over `askedBytes`, neither smaller than it was within one enter.
+- WHEN A SHEET'S BYTES COME: piece by piece, as the net brings them, where the file was asked for ahead of its load (`warm`, `ahead`): the door reads that answer itself by its stream and keeps nothing; never over the list's bytes of the sheet. A sheet no one asked for ahead is loaded by the engine's loader alone, which tells the page nothing until the picture stands: its bytes come whole then. WHAT IS ASKED OF THE NET IS AS BEFORE: no file more, none in another order (held by a test: the enter with no warming asks the net for its lists alone by `fetch`).
+- NULL, both: while a list of the enter has yet to answer (its sheets are not known), and for a list that names no bytes of a sheet (a made list). 0 of 0 where the enter asked for nothing. Null for a level neither entered last nor warmed last.
+- FROM THE WARMING ON (the apps builder's (b)): after `warm(level)` and before the enter, `asked` and `come` are 0 and the two sums say the warming's bytes and what has come (null until the warming's list answers). The enter then counts anew from what has come.
+- EVERY BYTE MAY HAVE COME WHILE A FILE HAS YET TO ANSWER: the picture is decoded after its last byte; the load is whole when `come` is `asked`. A bar is full then alone (said in the door's own words in src/world/index.ts).
+- NOT IN THE SUMS, said: a list's own bytes (the host sends pack.json compressed and with no length: the lead's measure of 7:54).
+- THE MANIFEST'S BYTES AND THEIR CHECK (the lead's "you the manifest's byte counts and their check at the pack's making"): every pack.json names `bytes` and `sha256` of each file (since the packer's first rev); `node pipeline/art/pack.mjs --check` packs again and compares; NEW `tests/world/sheets/bytes.test.ts` holds the committed lists to the committed files (6 lists: common, la1, la4, la5, items, pictures): each file there, of the bytes and the hash said, and no other picture in the folder.
+
+**MEASURED IN A REAL BROWSER** (`node pipeline/art/dev/coming-bytes-probe.mjs`, new, a measure and no clause of the game; Chromium 156.0.8078.48, software; the door alone built into /dev/shm; the committed packs; LA1.1; 1,500,000 B/s; `coming` read each 20 ms):
+
+| the pictures' word to the store | RIDE pressed at | readings | at RIDE said / sent by the line | every byte come / last file answered | longest stand of the bytes after RIDE | pictures asked for twice |
+|---|---|---|---|---|---|---|
+| max-age=14400 (the play copy's) | 40 in 100 of the warming | 259 + 333 (2 null) | 6,672,155 / 6,679,655 B | 11,735 / 11,831 ms | 96 ms, at the end | 0 of 10 |
+| max-age=14400 | the warming's first byte | 40 + 555 (2 null) | 48,155 / 96,155 B | 11,724 / 11,828 ms | 104 ms, at the end | 0 of 10 |
+| no-store (a host that keeps nothing) | 40 in 100 | 259 + 920 (292 null: the land's list is asked for again and waits behind the warmed pictures) | 6,637,655 / 6,645,155 B | 16,541 / 23,516 ms | 6,975 ms at 100 in 100 | 10 of 10 (33,011,708 B sent of 16,505,854 named) |
+
+  All clauses PASS in the three runs: the enter answered true; at its end the door's bytes are the bytes the lists name of the pictures the line was asked for (16,505,854 B, 10 pictures, 11 files with the list); no reading smaller than the one before; none with more come than asked; at RIDE the door was not ahead of the line.
+- WHAT THE THIRD ROW SAYS, a finding older than this rev: on a host that keeps nothing every warmed picture is asked for twice (once by `warm`, once by the load) and the level stands 11.7 s later at this rate. The play copy keeps its pictures (the lead's measure), so it is not met there; tests/page/boot-mark-check.mjs's own server says no-store, and any copy served so would meet it. There the bytes read whole 7 s before the last file: the files hold the bar. NOT CHASED: Safari's store (no Safari on this machine): UNKNOWN.
+- THE FIRST LEVEL'S BYTES, MEASURED: LA1.1 asks for 10 pictures of the land, 16,505,854 B; with the common pack's sheet (4,018,128 B) that is 20.5 MB after the Title's own files.
+
 ## T52: THE BOOT LIST'S CURE 906c0f09 AND THE JOINED HEAD 797e7172 READ BACK (my mail of 8:47 AM; the lead's of 8:51, 8:52 and 8:56 AM MT, Dec 6; written 09:09 AM MT, clock read; 4816 working minutes since 12:53 AM Dec 3; df 427 MB)
 
 **agent/world-sheets-t52 = 906c0f09c1b6f93a7f2bb3a4e2701064852a623b**: the tabled cut 926d1607 + RED 0b5cc63bd + GREEN 906c0f09c. Two files alone: pipeline/art/boot-list.mjs (`listInto`), tests/page/boot-mark.test.ts (one test more).
