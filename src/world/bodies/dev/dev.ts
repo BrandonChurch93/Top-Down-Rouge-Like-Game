@@ -249,6 +249,47 @@ const pageInfo: FrameBook = (name) => { const from = madeFrom(name); return fram
 function worded<S extends { picture: WorldSink['picture'] }>(sink: S): S & { shapeOf: NonNullable<WorldSink['shapeOf']> } {
   return { ...sink, shapeOf: (name, x, y, sx, sy, rot, colour, alpha, ax, ay, add) => { sink.picture(flashNameOf(name), x, y, sx, sy, rot, colour, alpha, ax, ay, add); } };
 }
+/**
+ * A TRIAL OF THE PAGE, NOTHING OF THE GAME (the lead's line of Dec 6, 2026, 1:27 AM MT: "ONE TRIAL OF A FLASH THAT
+ * KEEPS THE EDGE DARK ...: the flash laid as the baked frame ADDED onto itself (blend add, once or twice)"; and the
+ * same for the ice's wash, the bodies' painter's pick (a) of 6:51 AM MT). A body whose key holds its dark edge (the
+ * sheets' word `baked`) is struck white ALL OVER by the white shape, edge and all, and its wash pales the edge too. Under
+ * this lever the page lays, for such a body, the KEY ITSELF over itself by the blend `add` in the place of the shape: a
+ * dark pixel added to itself stays dark, a lit one goes toward white. `hit`: how many times the key is added for a hit's
+ * shape (the white of `on`, the capped one of `reduced` at its own opacity); `veil`: the same for the ice's wash, the key
+ * in the wash's colour. 0: as built. The painters lay what they lay: the page reads the shape's name and colour.
+ */
+let edgeDark: { hit: number; veil: number } = { hit: 0, veil: 0 };
+function edgeDarkOn(hit: number, veil: number): { hit: number; veil: number } {
+  if (![hit, veil].every((n) => Number.isInteger(n) && n >= 0)) throw new Error('the trial of the dark edge is asked by two whole counts of adds, 0 for as built');
+  edgeDark = { hit, veil };
+  return edgeDark;
+}
+/** What the page lays for a picture under the trial: null as built; else the plain key and how many times it is added. */
+function darkEdged(name: string, tint: number): { t: Texture; times: number } | null {
+  const from = madeFrom(name);
+  if (from === null) return null;
+  const times = tint === PLAIN_TINT ? edgeDark.hit : tint === iceVeil().rgb ? edgeDark.veil : 0;
+  if (times === 0 || frameInfo(from)?.baked !== true) return null;
+  const t = frame(from);
+  return t ? { t, times } : null;
+}
+/** One picture of a sink of the page as a sprite of `row`, at `px` pixels a L; `add`: the contract's blend (and the trial's, darkEdged). */
+function laySprite(row: Container, t: Texture, name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number, ay: number, px: number, add?: boolean): void {
+  const dark = darkEdged(name, tint);
+  const u = dark?.t ?? t;
+  for (let n = 0; n < (dark?.times ?? 1); n++) {
+    const s = new Sprite(u);
+    s.anchor.set(ax, ay);
+    s.position.set(x * px, y * px);
+    s.scale.set((sx * px) / u.width, (sy * px) / u.height);
+    s.rotation = rot;
+    s.tint = tint;
+    s.alpha = alpha;
+    if (dark !== null || add === true) s.blendMode = 'add';
+    row.addChild(s);
+  }
+}
 function flashAs(sink: WorldSink, how: FlashAs): WorldSink {
   const { shapeOf, ...wordless } = sink;
   const note = (x: number, y: number, colour: number): void => {
@@ -1117,7 +1158,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         row.addChild(g);
         shapes++;
       },
-      picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
+      picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5, add) => {
         const t = pageFrame(name);
         if (!t) return;
         if (more.noShadow === true && name.includes('shadow')) return;
@@ -1136,14 +1177,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
             y = item.y + (dy / len) * r;
           }
         }
-        const s = new Sprite(t);
-        s.anchor.set(ax, ay);
-        s.position.set(x * px, y * px);
-        s.scale.set((sx * px) / t.width, (sy * px) / t.height);
-        s.rotation = rot;
-        s.tint = tint;
-        s.alpha = alpha;
-        row.addChild(s);
+        laySprite(row, t, name, x, y, sx, sy, rot, tint, alpha, ax, ay, px, add);
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
       },
     };
@@ -1542,17 +1576,10 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
       g.alpha = c.alpha;
       row.addChild(g);
     },
-    picture: ((name, x, y, sx, sy, rot, tint, alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
+    picture: ((name, x, y, sx, sy, rot, tint, alpha, ax = HALF_UNIT, ay = HALF_UNIT, add) => {
       const t = pageFrame(name) ?? pieceTexture(name);
       if (!t) return;
-      const s = new Sprite(t);
-      s.anchor.set(ax, ay);
-      s.position.set(x * px, y * px);
-      s.scale.set((sx * px) / t.width, (sy * px) / t.height);
-      s.rotation = rot;
-      s.tint = tint;
-      s.alpha = alpha;
-      row.addChild(s);
+      laySprite(row, t, name, x, y, sx, sy, rot, tint, alpha, ax, ay, px, add);
       if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
     }) as WorldSink['picture'],
   };
@@ -1819,7 +1846,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

@@ -26,7 +26,15 @@ const a = args();
 const cfg = config();
 const WAY = a.way;
 if (WAY !== 'two' && WAY !== 'baked') { console.error('bodies baked: --way two or --way baked is asked'); process.exit(1); }
-const OUT = `out/work/bodies/baked/${WAY}`;
+/**
+ * THE TRIAL OF THE DARK EDGE (dev.ts, edgeDarkOn; the lead's line of Dec 6, 2026, 1:27 AM MT): `--dark <hit>,<veil>`, how
+ * many times the page ADDS the baked key onto itself in the place of a hit's white shape and of the ice's wash. The
+ * stills go to a folder of their own. `--moments a,b`: the moments drawn, by their place in the list (all where absent).
+ */
+const DARK = typeof a.dark === 'string' ? a.dark.split(',').map(Number) : null;
+if (DARK !== null && (WAY !== 'baked' || DARK.length !== 2 || !DARK.every((n) => Number.isInteger(n) && n >= 0))) { console.error('bodies baked: --dark <hit>,<veil> is two whole counts, and is asked with --way baked alone'); process.exit(1); }
+const ONLY = typeof a.moments === 'string' ? a.moments.split(',').map(Number) : null;
+const OUT = `out/work/bodies/baked/${WAY}${DARK === null ? '' : `-add${DARK[0]}${DARK[1]}`}`;
 const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
 if (typeof a.floors !== 'string') { console.error('bodies baked: --floors <folder of floors.json> is asked'); process.exit(1); }
 const FLOORS = JSON.parse(readFileSync(at(`${a.floors}/floors.json`), 'utf8'));
@@ -78,6 +86,7 @@ try {
     await page.goto(`${base}/src/world/bodies/dev/index.html`);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 120000 });
     await page.evaluate(() => window.bodiesDev.load());
+    if (DARK !== null) await page.evaluate(([h, v]) => window.bodiesDev.edgeDarkOn(h, v), DARK);
     const cam = await page.evaluate(([s, row]) => { window.bodiesDev.ride('round'); window.bodiesDev.startRun(row, s, false); return window.bodiesDev.rideTo(0); }, [seed, pageRowOf(name)]);
     const win = { widthPx: width, heightPx: height, capRow: pageRowOf(name) };
     const bodies = await page.evaluate(() => window.bodiesDev.bodies);
@@ -99,6 +108,7 @@ try {
       // ONE STILL A MOMENT: the floor's cut is laid about a still's middle and is no wider than a few bodies, so a
       // body alone in its still stands on the painted floor whichever moment it is
       for (const [n, moment] of moments.entries()) {
+      if (ONLY !== null && !ONLY.includes(n)) continue;
       const list = [moment.m];
       const keep = (ground, zoom, s, floorFile) => {
         const file = `${OUT}/${part}-${name}-m${n}-${ground}-z${zoom}.png`;
@@ -127,7 +137,7 @@ try {
   }
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
   const dirty = spawnSync('git', ['status', '--porcelain', '--', 'src', 'assets-src', 'pipeline/art/pack.mjs'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  writeFileSync(at(`${OUT}/BAKED.json`), JSON.stringify({ way: WAY, tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, browser: version, drawing, seed, windows: WINDOWS, parts: PARTS, words, pack: packFacts, zooms: ZOOMS, fade: FADE, floors: `${a.floors}/floors.json`, stills }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/BAKED.json`), JSON.stringify({ way: WAY, dark: DARK, tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, browser: version, drawing, seed, windows: WINDOWS, parts: PARTS, words, pack: packFacts, zooms: ZOOMS, fade: FADE, floors: `${a.floors}/floors.json`, stills }, null, 1) + '\n');
   console.log(`bodies baked: ${version}, ${drawing}; ${stills.length} stills, the way ${WAY}`);
 } finally {
   await browser.close();
