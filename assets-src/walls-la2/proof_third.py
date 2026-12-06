@@ -104,8 +104,11 @@ def lay(bare, bodies, make, pxl, along_x, along_y, line_x, line_y, what, above):
     return st.convert('RGB')
 
 
-def measure(make, which=None):
-    """The stills of `which` (STILLS), laid and PROVED: (stills, read, the data's start, the overscan)."""
+def measure(make, which=None, mirrored=False):
+    """The stills of `which` (STILLS), laid and PROVED: (stills, read, the data's start, the overscan).
+    `mirrored`: THE RIGHT WALL. The window is the camera's at the right wall (the test's row of it); the still is
+    laid and proved left for right (the ground and the bodies turned over, `make` holding pieces turned over), and
+    turned back at the end: what is read stands in the turned still's columns, the right line's own column beside it."""
     shown_at = os.path.join(ROOT, 'out/work/floors/rim-shown/RIM_SHOWN.json')
     shown = json.load(open(shown_at))
     start = p25.setting('field_zoom_start'); body = p25.setting('rider_body_radius_L'); over = p25.setting('camera_wall_overscan_L')
@@ -119,12 +122,18 @@ def measure(make, which=None):
         Wn, Hn = cfg[win]['width'], cfg[win]['height']
         row = next(r for r in shown['rows'] if r['shape'] == SHAPE and r['window'] == name and r['start'] == start and r['at'] == at)
         pxl = Wn / row['w']
-        line_x, line_y = round(row['left'] * pxl), round(row['up'] * pxl)
+        line_x, line_y = round(row['right' if mirrored else 'left'] * pxl), round(row['up'] * pxl)
         kx, ky = p4.KNIGHT_AT
         knight = (line_x + body * pxl, (line_y + body * pxl) if line_y else Hn / 2)
         x0_L, y0_L = kx - knight[0] / pxl, ky - knight[1] / pxl
-        bare = g4.compose(tile, (x0_L, y0_L, x0_L + Wn / pxl, y0_L + Hn / pxl), cut, kit).resize((Wn, Hn), Image.LANCZOS)
-        bodies = p1.bodies_on((Wn, Hn), pxl, knight)
+        if mirrored:      # the ground and the bodies as they are at the right wall, then turned over
+            x1_L = kx + knight[0] / pxl
+            bare = g4.compose(tile, (x1_L - Wn / pxl, y0_L, x1_L, y0_L + Hn / pxl), cut, kit).resize((Wn, Hn), Image.LANCZOS).transpose(Image.FLIP_LEFT_RIGHT)
+            keep = p1.BODIES; p1.BODIES = tuple((part, key, (-dx, dy)) for part, key, (dx, dy) in keep)
+            bodies = p1.bodies_on((Wn, Hn), pxl, (Wn - knight[0], knight[1])).transpose(Image.FLIP_LEFT_RIGHT); p1.BODIES = keep
+        else:
+            bare = g4.compose(tile, (x0_L, y0_L, x0_L + Wn / pxl, y0_L + Hn / pxl), cut, kit).resize((Wn, Hn), Image.LANCZOS)
+            bodies = p1.bodies_on((Wn, Hn), pxl, knight)
         along_y = -(knight[1] / pxl + seam_down)            # a join `seam_down` under the knight
         along_x = -(knight[0] / pxl + ps.SEAM_RIGHT_L)
         s = {w: lay(bare, bodies, make, pxl, along_x, along_y, line_x, line_y, w, above) for w in ('none', 'dark', 'run')}
@@ -158,6 +167,7 @@ def measure(make, which=None):
         assert line_x < reach <= line_x + foot_most + NEAR_PX, (win, 'the left foot reaches further than its pieces', reach, line_x, foot_most)
         ground_read = (Wn - left_read) * (Hn - up_read) / (Wn * Hn)
         assert abs(ground_read - row['ground']) <= 2 * NEAR_PX / min(Wn, Hn), (win, 'the ground\'s share as drawn is not the test\'s', ground_read, row['ground'])
+        if mirrored: s = {w: im.transpose(Image.FLIP_LEFT_RIGHT) for w, im in s.items()}
         stills[win] = (s, line_x, line_y, round(line_x - deep_px), pxl, knight, seam_down)
         read[win] = {'window': [Wn, Hn], 'at': at, 'px_to_one_L': round(pxl, 3), 'the_tests_row': {k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()},
                      'the_left_lines_column_asked': line_x, 'the_left_lines_column_read': left_read, 'the_first_column_that_shows_ground_with_the_runs_laid': first_col,
@@ -166,7 +176,8 @@ def measure(make, which=None):
                      'the_left_runs_depth_L': left['the_run']['depth_L'], 'the_left_foots_rightmost_column_read': reach, 'the_left_foots_reach_read_L': round((reach - left_read) / pxl, 3),
                      'the_grounds_share_of_the_window_read_on_the_still': round(ground_read, 4), 'the_grounds_share_by_the_test': round(row['ground'], 4),
                      'share_of_px_that_differ_from_the_still_without_the_rim': round(float((np.abs(R - N).max(2) > 0).mean()), 3), 'the_knight_at_px': [round(v, 1) for v in knight],
-                     'a_join_of_the_left_run_lies_under_the_knight_L': seam_down, 'the_piece_that_ends_at_it': left['pieces'][above]['name']}
+                     'a_join_of_the_left_run_lies_under_the_knight_L': seam_down, 'the_piece_that_ends_at_it': left['pieces'][above]['name'],
+                     **({'read_on_the_still_turned_over': True, 'the_right_lines_column_asked': Wn - line_x, 'the_right_lines_column_read': Wn - left_read} if mirrored else {})}
     return stills, read, start, over
 
 

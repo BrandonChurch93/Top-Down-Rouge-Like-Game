@@ -20,8 +20,24 @@ Dec 4, 2026, 1:25 PM MT, tests/world/floors/wall-foot.test.ts):
                              upright (the wood to the left, the ground to the right): read with its columns as rows
                              and written turned back; "row" below is then a column of the take. Its dark is the
                              upper run's, so that the whole rim goes into one dark.
+ - run_side_left_<a|b>.png, run_side_left_<a|b>_foot.png   THE LEFT SIDE IN THE GAME'S OWN VIEW, of
+                             original/rim_side_upright_t1.png (the lead's rulings of 4:25 and 4:34 AM MT: "this side is
+                             the working side. Cut it next: the foot cut by script to the leaves' depth; every root
+                             inside the line that is thick or lit is DROPPED; a thin tip may stay only as flat paint at
+                             the ground's own lightness ... One row more, by script, no take: the side's bark is brought
+                             toward the upper run's"). Its two strips are read as the left run's are. Then, by script:
+                             THE HAZE the tool laid beside each strip (px under SOLID_FROM) is left out; THE FOOT: in each
+                             stretch of SIDE_DROP (where a root, a trunk or a stone crosses the line: read by eye on the
+                             take at twice its size) all that lies inside the line is thrown away, thick or thin, and the
+                             take's own leaves of a stretch without one are laid there (lay_leaves: the one whose foot
+                             reaches as far as the take's own where the two meet), from OVER px past the line on, so
+                             that a root ends under leaves and the foot is leaves alone; no
+                             tip is kept as paint; THE BARK: the side goes into the dark as far from the line as the
+                             upper run does (its lit depth is the upper run's), and every px is taken times one figure
+                             a channel, found so that the bark AS CUT (the boxes of BARK, read back from the written
+                             runs) has the upper run's median colour as cut, within BARK_NEAR.
  - make.json                 what was read and cut: the rows, the line, the depths, the dark, the picks; the left
-                             run under `left`.
+                             run under `left`, the left side under `side_left`.
 The pieces keep the take's own px (no resize): one px of the take is one px of the cut (PX_AS_CUT), the cut the
 lead ruled for land 2 (2:34 AM MT, (1): the packer's own, as land 1's floor). There is NO part.json here: the
 packer takes a folder by its part.json, so nothing of this is packed (no pack until land 2 is back on the
@@ -29,7 +45,7 @@ game's list: the same mail, (4)).
 """
 import hashlib, json, os, subprocess
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -43,6 +59,22 @@ END_IN = 2           # px taken off each end of a strip (the tool's soft ends)
 TOP_SHARE = 0.4      # of the run's depth, from its upper edge: over it the run goes into the dark
 TOP_ROWS = 6         # the dark is the median colour of this many of each strip's uppermost solid rows
 NAMES = ('a', 'b', 'c')
+SRC_SIDE = 'original/rim_side_upright_t1.png'  # take 4: the left side in the game's own view, two columns (the lead's ruling of 4:34 AM MT, (1): the working side)
+# where a root, a trunk or a stone crosses the line of the left side's take: rows of the take, from and to, read by
+# eye on the take at twice its size with the line drawn in; a strip's name, then its stretches
+SIDE_DROP = {'a': ((236, 450), (762, 842), (1186, 1486), (1825, 2032)),
+             'b': ((245, 455), (985, 1635))}
+OVER = 22            # px past the line from which the leaves of another stretch are laid over a dropped root's end
+JOIN = 24            # px outside either end of a stretch within which the laid leaves and the take's own may meet
+RAG = 0.8            # how far the lightness of the laid leaves moves the edge at which they begin (of OVER): a ragged edge, no ramp
+SOFT = 2             # px: the lightness is read over a box of this radius, so that the edge follows whole leaves
+NEAR = 2             # px: two feet that differ by no more at a join meet well enough; among such the stretch with fewer flowers, then the snuggest
+BLOOM = 40           # px of violet flower in the laid band that count as one step worse
+BARK_NEAR = 2        # of 255, a channel: the side's bark as cut is the upper run's within this
+TWIN = 1000          # what a stretch laid once before costs against one not yet laid (px of difference at the joins)
+# the bark: boxes (left, top, right, bottom) of each take that hold trunk alone, read by eye on the take with a grid
+BARK = {'upper': ((520, 40, 620, 120), (360, 290, 410, 340), (320, 530, 380, 590), (1010, 560, 1090, 620)),
+        'side_left': ((100, 230, 170, 340), (110, 570, 170, 690), (480, 120, 550, 250), (490, 840, 590, 1080))}
 
 
 def cut_px():
@@ -54,13 +86,90 @@ def smooth(t):
     t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
 
 
-def cut_take(src, prefix, turned, cut, dark=None):
-    """One take of three strips into three runs and three feet. `turned`: the strips stand upright (a side run):
-    the take is read with its columns as rows, so that `top` is the wood's side and the line lies toward the ground,
-    and the pieces are written turned back."""
+def bark_of(src, boxes):
+    """The median colour and the median lightness of a take's solid px in `boxes`."""
+    a = np.asarray(Image.open(os.path.join(HERE, src)))
+    p = np.concatenate([a[y0:y1, x0:x1].reshape(-1, 4) for (x0, y0, x1, y1) in boxes]); p = p[p[:, 3] >= SOLID_FROM][:, :3].astype(float)
+    return {'px': int(len(p)), 'median': [float(v) for v in np.median(p, 0)], 'median_lightness': round(float(np.median(p @ [0.299, 0.587, 0.114])), 1)}
+
+
+def lay_leaves(blocks, depth, x0, drop):
+    """THE FOOT OF A SIDE. `blocks`: a strip's name to its px from `depth` rows past the line to the deepest foot's
+    end (float, RGBA), the columns the take's rows from x0 on. In each stretch of `drop` the take's own px of a
+    stretch that is free of every drop (of either strip) are laid: inside the line all of them, so that what lay
+    there, root, trunk or stone, is thrown away whole; past the line from OVER px on, beginning at a ragged edge.
+    WHICH stretch, and where the two meet: of all free stretches the one whose foot, within JOIN px outside either
+    end, reaches as far inside the line as the take's own does there (the least sum of the two differences; a
+    stretch laid once before only if no other is as near); the two meet at those rows, so that the foot's outline
+    takes no step. A stretch longer than any free one is laid in parts, each meeting the one before it the same way."""
+    src = {k: v.copy() for k, v in blocks.items()}
+    n = next(iter(blocks.values())).shape[1]
+    reach = {k: np.where((v[depth:, :, 3] > 0).any(0), v.shape[0] - depth - np.argmax((v[depth:, :, 3] > 0)[::-1], 0), 0) for k, v in src.items()}
+    busy = {k: np.zeros(n, bool) for k in blocks}
+    for k, d in drop.items():
+        for (s0, s1) in d: busy[k][s0 - x0:s1 - x0] = True
+    used = {k: np.zeros(n, bool) for k in blocks}
+    laid = {k: [] for k in blocks}
+
+    def lay(k, s0, s1, start, end, to_the_end):
+        """Lay over [start, end) of strip k: the left join within JOIN before `start`; the right one within JOIN
+        after `end`, or, if not `to_the_end`, none (the next part of a long stretch meets this one)."""
+        tail = JOIN if to_the_end else 0
+        best = None
+        for dk in sorted(blocks):
+            for d in range(-(start - JOIN), n - (end + tail) + 1):
+                if busy[dk][start - JOIN + d:end + tail + d].any(): continue
+                da = np.abs(now[k][start - JOIN:start + 1] - reach[dk][start - JOIN + d:start + 1 + d])
+                ja = int(np.argmin(da[::-1])); cost = int(da[::-1][ja]); jb = 0            # the join nearest the stretch
+                if to_the_end:
+                    db = np.abs(now[k][end - 1:end + JOIN] - reach[dk][end - 1 + d:end + JOIN + d]); jb = int(np.argmin(db)); cost += int(db[jb])
+                a0, a1 = start - ja + d, end + jb + d                      # the rows of the strip whose leaves would be laid
+                gap = min(int(np.argmax(shut[dk][a0::-1])), int(np.argmax(shut[dk][a1 - 1:])))     # how far from the nearer end of its free, unlaid stretch: a snug place leaves the rest whole
+                cost = (max(cost - NEAR, 0) + (TWIN if used[dk][a0:a1].any() else 0), int(bloom[dk][a0:a1].sum()) // BLOOM, cost, gap)
+                if best is None or cost < best[0]: best = (cost, dk, d, start - ja, end + jb)
+        assert best is not None, ('no stretch free of roots is as long as this one', k, start, end)
+        cost, dk, d, jl, jr = best
+        used[dk][jl + d:jr + d] = True; shut[dk][jl + d:jr + d] = True
+        new = src[dk][:, jl + d:jr + d]; old = blocks[k][:, jl:jr]
+        lum = new[..., :3] @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+        light = np.clip(lum / (2 * max(float(np.median(lum[new[..., 3] > 0])), 1.0)), 0, 1)
+        light = np.asarray(Image.fromarray((light * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(SOFT))).astype(np.float32) / 255     # whole leaves, no single px
+        ramp = np.clip((np.arange(old.shape[0]) - (depth - OVER)) / OVER, 0, 1)[:, None]      # 0 at OVER past the line, 1 from the line on
+        w = np.where(ramp >= 1, True, (ramp + RAG * (light - 0.5) > 0.5) & (new[..., 3] >= 255))   # past the line a px is laid only where the laid stretch is solid: the run loses none
+        blocks[k][:, jl:jr] = np.where(w[..., None], new, old)
+        now[k][jl:jr] = reach[dk][jl + d:jr + d]
+        laid[k].append({'rows_of_the_take': [s0, s1], 'laid_from_to': [jl + x0, jr + x0], 'the_leaves_are_those_of': dk, 'of_its_rows': [jl + d + x0, jr + d + x0],
+                        'the_feet_differ_at_the_joins_px': cost[2], 'violet_px_laid_with_them': int(bloom[dk][jl + d:jr + d].sum()), 'laid_once_before': cost[0] >= TWIN})
+
+    now = {k: v.copy() for k, v in reach.items()}       # how far the foot reaches as it is laid so far
+    shut = {k: np.concatenate([[True], busy[k][1:-1], [True]]) for k in blocks}     # a row that is a drop's, laid already, or the strip's end
+    # violet flowers in the band that would be laid, a row of the take: a stretch with fewer is laid first, so that no flower stands twice
+    band = {k: v[depth - OVER:] for k, v in src.items()}
+    bloom = {k: ((v[..., 2] > v[..., 1] + 25) & (v[..., 0] > v[..., 1] + 8) & (v[..., 3] > 0)).sum(0) for k, v in band.items()}
+    for k, (s0, s1) in sorted(((k, st) for k in drop for st in drop[k]), key=lambda e: e[1][0] - e[1][1]):       # the longest first
+            lo, hi = s0 - x0, s1 - x0
+            assert lo - JOIN >= 0 and hi + JOIN <= n and not busy[k][lo - JOIN:lo].any() and not busy[k][hi:hi + JOIN].any(), (k, s0, s1, 'two stretches stand nearer than JOIN')
+            parts = 1
+            free = max(len(run) for q in blocks for run in ''.join('x' if v else ' ' for v in shut[q]).split('x'))     # the longest stretch free of every drop and not yet laid
+            while (hi - lo) / parts + 2 * JOIN > free: parts += 1          # a stretch longer than any such is laid in parts, one meeting the next
+            at = lo
+            for i in range(parts):
+                end = hi if i == parts - 1 else lo + round((hi - lo) * (i + 1) / parts) + JOIN
+                lay(k, s0, s1, at, end, i == parts - 1); at = end
+    return laid
+
+
+def cut_take(src, prefix, turned, cut, dark=None, names=None, top_share=TOP_SHARE, soft_out=False, drop=None, gains=None):
+    """One take of strips into runs and feet. `turned`: the strips stand upright (a side run): the take is read with
+    its columns as rows, so that `top` is the wood's side and the line lies toward the ground, and the pieces are
+    written turned back. For a side in the game's own view: `soft_out` (the tool's haze, px under SOLID_FROM, left
+    out), `drop` (lay_leaves), `gains` (a figure a channel on every px), `top_share` (how much of the depth goes
+    into the dark)."""
+    names = names or NAMES
     raw = open(os.path.join(HERE, src), 'rb').read()
     im = Image.open(os.path.join(HERE, src)); assert im.mode == 'RGBA', im.mode
     a = np.asarray(im).copy()
+    if soft_out: a[a[..., 3] < SOLID_FROM] = 0
     if turned: a = a.transpose(1, 0, 2).copy()
     solid = a[..., 3] >= SOLID_FROM
     on = solid.mean(1) > ROW_ON
@@ -68,7 +177,7 @@ def cut_take(src, prefix, turned, cut, dark=None):
     for y, v in enumerate(list(on) + [False]):
         if v and s is None: s = y
         if not v and s is not None: strips.append((s, y)); s = None
-    assert len(strips) == len(NAMES), strips
+    assert len(strips) == len(names), strips
     cols = np.nonzero(solid.any(0))[0]; x0, x1 = int(cols.min()) + END_IN, int(cols.max()) + 1 - END_IN
     read = []
     for (r0, r1) in strips:
@@ -87,12 +196,23 @@ def cut_take(src, prefix, turned, cut, dark=None):
     depth = min(r['line'] - r['top'] for r in read)
     own = np.median(np.concatenate([a[r['line'] - depth:r['line'] - depth + TOP_ROWS, x0:x1][solid[r['line'] - depth:r['line'] - depth + TOP_ROWS, x0:x1]] for r in read])[:, :3], 0)
     if dark is None: dark = own
-    ramp = smooth(1 - np.arange(depth) / (TOP_SHARE * depth))[:, None, None]     # 1 at the wood's edge, 0 from TOP_SHARE on
+    ramp = smooth(1 - np.arange(depth) / (top_share * depth))[:, None, None]     # 1 at the wood's edge, 0 from top_share on
     back = (lambda q: q.transpose(1, 0, 2)) if turned else (lambda q: q)
     out = {'source': {'file': f'assets-src/walls-la2/{src}', 'sha256': hashlib.sha256(raw).hexdigest(), 'px': list(im.size)}, 'turned': turned,
            'columns_of_the_take': [x0, x1], 'the_run': {'depth_px': depth, 'depth_L': round(depth / cut, 4), 'length_px': x1 - x0, 'length_L': round((x1 - x0) / cut, 4)},
            'the_dark': [int(round(c)) for c in dark], 'the_takes_own_dark': [int(round(c)) for c in own], 'pieces': []}
-    for name, r in zip(NAMES, read):
+    laid = {}
+    if drop:
+        deep = max(r['foot_to'] - r['line'] for r in read)
+        a = a.astype(np.float32); a[..., 3] = np.where(a[..., 3] >= SOLID_FROM, 255, a[..., 3])
+        blocks = {name: a[r['line'] - depth:r['line'] + deep, x0:x1].copy() for name, r in zip(names, read)}
+        laid = lay_leaves(blocks, depth, x0, drop)
+        for name, r in zip(names, read):
+            block = blocks[name]
+            if gains is not None: block[..., :3] = np.clip(block[..., :3] * np.asarray(gains, dtype=np.float32), 0, 255)
+            r['foot_to'] = r['line'] + int(np.nonzero((block[depth:, :, 3] > 0).any(1))[0].max()) + 1
+            a[r['line'] - depth:r['line'] + deep, x0:x1] = block
+    for name, r in zip(names, read):
         run = a[r['line'] - depth:r['line'], x0:x1].astype(np.float32)
         run[..., 3] = np.where(run[..., 3] >= SOLID_FROM, 255, run[..., 3])
         run[..., :3] = run[..., :3] * (1 - ramp) + np.asarray(dark, dtype=np.float32) * ramp
@@ -104,7 +224,7 @@ def cut_take(src, prefix, turned, cut, dark=None):
         Image.fromarray(np.ascontiguousarray(back(np.clip(foot + 0.5, 0, 255).astype(np.uint8))), 'RGBA').save(os.path.join(HERE, ff))
         on_line = float((run[-1, :, 3] == 255).mean())
         reach = np.nonzero((foot[..., 3] >= SOLID_FROM).any(1))[0]
-        out['pieces'].append({'name': name, **r, 'run': fr, 'foot': ff,
+        out['pieces'].append({'name': name, **r, 'run': fr, 'foot': ff, **({'the_leaves_laid': laid[name]} if name in laid else {}),
                               'the_runs_lowest_row_share_solid': round(on_line, 4), 'the_runs_px_share_solid': round(float((run[..., 3] == 255).mean()), 4),
                               'foot_depth_px': int(foot.shape[0]), 'foot_depth_L': round(foot.shape[0] / cut, 4), 'foot_solid_reach_L': round((int(reach.max()) + 1) / cut, 4),
                               'foot_px_share_solid': round(float((foot[..., 3] == 255).mean()), 4),
@@ -113,15 +233,73 @@ def cut_take(src, prefix, turned, cut, dark=None):
     return out
 
 
+def bark_as_cut(d, boxes, turned):
+    """The median colour and lightness of the bark AS CUT: the take's `boxes` read back from the written runs of `d`."""
+    px = []
+    for (x0, y0, x1, y1) in boxes:
+        across, along = ((x0, x1), (y0, y1)) if turned else ((y0, y1), (x0, x1))        # across the strip, and along it
+        p = next(p for p in d['pieces'] if p['rows_of_the_take'][0] <= across[0] < p['rows_of_the_take'][1])
+        top = p['line'] - d['the_run']['depth_px']; c0 = d['columns_of_the_take'][0]
+        run = np.asarray(Image.open(os.path.join(HERE, p['run'])))
+        if turned: run = run.transpose(1, 0, 2)
+        q = run[max(across[0] - top, 0):max(across[1] - top, 0), along[0] - c0:along[1] - c0].reshape(-1, 4)
+        px.append(q[q[:, 3] == 255][:, :3].astype(float))
+    px = np.concatenate(px)
+    return {'px': int(len(px)), 'median': [round(float(v), 1) for v in np.median(px, 0)], 'median_lightness': round(float(np.median(px @ [0.299, 0.587, 0.114])), 1)}
+
+
+def side_of(src, prefix, key, cut, top, drop=None):
+    """A side in the game's own view: cut, its foot leaves alone, its bark the upper run's AS CUT."""
+    names = tuple(sorted(SIDE_DROP if drop is None else drop))
+    # read once as it comes, for the line and the depth alone: the side is lit as deep as the upper run is, the rest of it goes into the dark
+    plain = cut_take(src, prefix, True, cut, top['the_dark'], names=names, soft_out=True)
+    here = plain['the_run']['depth_px']
+    share = round(1 - (1 - TOP_SHARE) * top['the_run']['depth_px'] / here, 4)
+    up, own = bark_of(SRC, BARK['upper']), bark_of(src, BARK[key])
+    up_cut = bark_as_cut(top, BARK['upper'], False)
+    # the figure a channel: the one with which this take's bark, gone into the dark as the cut takes it, has the upper run's median as cut
+    a = np.asarray(Image.open(os.path.join(HERE, src))).astype(float); dark = np.asarray(top['the_dark'], dtype=float)
+    px, w = [], []
+    for (x0, y0, x1, y1) in BARK[key]:
+        p = next(p for p in plain['pieces'] if p['rows_of_the_take'][0] <= x0 < p['rows_of_the_take'][1])
+        for x in range(x0, x1):
+            row = x - (p['line'] - here)                 # 0 at the wood's edge
+            if not 0 <= row < here: continue
+            q = a[y0:y1, x]; q = q[q[:, 3] >= SOLID_FROM][:, :3]
+            px.append(q); w.append(np.full(len(q), float(smooth(1 - row / (share * here)))))
+    px, w = np.concatenate(px), np.concatenate(w)
+    gains = []
+    for c in range(3):
+        lo, hi = 0.25, 2.0
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            if np.median(np.clip(px[:, c] * mid, 0, 255) * (1 - w) + dark[c] * w) < up_cut['median'][c]: lo = mid
+            else: hi = mid
+        gains.append(round((lo + hi) / 2, 4))
+    before_cut = bark_as_cut(cut_take(src, prefix, True, cut, top['the_dark'], names=names, top_share=share, soft_out=True), BARK[key], True)
+    side = cut_take(src, prefix, True, cut, top['the_dark'], names=names, top_share=share, soft_out=True, drop=SIDE_DROP if drop is None else drop, gains=gains)
+    after_cut = bark_as_cut(side, BARK[key], True)
+    assert max(abs(u - v) for u, v in zip(up_cut['median'], after_cut['median'])) <= BARK_NEAR, ('the side\'s bark as cut is not the upper run\'s', up_cut, after_cut)
+    side['the_bark'] = {'as_the_tool_gave_it': {'the_upper_takes': up, 'this_takes': own},
+                        'as_cut': {'the_upper_runs': up_cut, 'this_before_the_figures': before_cut, 'this_after': after_cut},
+                        'a_figure_a_channel_on_every_px': gains,
+                        'into_the_dark_over_this_share_of_the_depth': share, 'the_upper_runs_share': TOP_SHARE,
+                        'lit_depth_L': {'upper': round((1 - TOP_SHARE) * top['the_run']['depth_px'] / cut, 4), 'this_before': round((1 - TOP_SHARE) * here / cut, 4), 'this_after': round((1 - share) * here / cut, 4)}}
+    return side
+
+
 def main():
     cut = cut_px()
     top = cut_take(SRC, 'run_top', False, cut)
     left = cut_take(SRC_LEFT, 'run_left', True, cut, top['the_dark'])     # one dark for the whole rim: the upper run's
+    side = side_of(SRC_SIDE, 'run_side_left', 'side_left', cut, top)
     out = {'made': 'python3 assets-src/walls-la2/make.py', 'px_to_one_L': cut,
-           'picks': {'SOLID_FROM': SOLID_FROM, 'ROW_ON': ROW_ON, 'FULL': FULL, 'END_IN': END_IN, 'TOP_SHARE': TOP_SHARE, 'TOP_ROWS': TOP_ROWS, 'PX_AS_CUT': True},
-           **top, 'left': left}
+           'picks': {'SOLID_FROM': SOLID_FROM, 'ROW_ON': ROW_ON, 'FULL': FULL, 'END_IN': END_IN, 'TOP_SHARE': TOP_SHARE, 'TOP_ROWS': TOP_ROWS, 'PX_AS_CUT': True,
+                     'SIDE_DROP': {k: [list(v) for v in d] for k, d in SIDE_DROP.items()}, 'OVER': OVER, 'JOIN': JOIN, 'RAG': RAG, 'SOFT': SOFT, 'NEAR': NEAR, 'BLOOM': BLOOM, 'TWIN': TWIN, 'BARK_NEAR': BARK_NEAR, 'BARK': {k: [list(v) for v in d] for k, d in BARK.items()}},
+           **top, 'left': left, 'side_left': side}
     json.dump(out, open(os.path.join(HERE, 'make.json'), 'w'), indent=1)
-    for what, o in (('THE UPPER RUN', top), ('THE LEFT RUN', left)):
+    print('THE LEFT SIDE, ITS BARK', json.dumps(side['the_bark']))
+    for what, o in (('THE UPPER RUN', top), ('THE LEFT RUN', left), ('THE LEFT SIDE', side)):
         print(what, json.dumps({k: v for k, v in o.items() if k != 'pieces'}))
         for p in o['pieces']: print({k: p[k] for k in ('name', 'top', 'line', 'foot_to', 'the_runs_lowest_row_share_solid', 'foot_depth_L', 'foot_solid_reach_L', 'foot_px_share_solid')})
 
