@@ -146,6 +146,100 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: FOR T53, ONE SHA: the two clauses turned, the one watch, J2b's three rows joined, main 7e5612b0 merged (Dec 6, 2026, 11:25 AM MT)
+
+Signed J2. The head measured is `55b4fab9e2ecc28ad28ed53b6c08e78661a175ac` (the merge of the landed main
+7e5612b0, tree 197f8405, into the seat's T53 work); this block rides one commit over it and moves no other
+file. Against main the head differs in 7 paths, all tests of `tests/sim/boss/` and this report (by git);
+no file of src; `src/data/MANIFEST.json` is main's, not moved.
+
+**WHAT IT HOLDS**
+
+1. `tests/sim/boss/skylord-block-what.test.ts`: T52's cure (5843f180, taken for T52's second head, on main
+   now) and, new here, the file asks `word-watch.ts` in the place of its own copy of the watch (ba0ad980).
+   Seven clauses as before; none taken away.
+2. `tests/sim/boss/runner-wall-what.test.ts`, clause 4 turned as the Skylord's was (the lead's ruling of
+   9:25 AM MT, his order of 9:34 AM MT): red first be0f3341, cure cd42ec7a. Clause 4 is now a fight of the
+   Hart's ridden on the real loop in both forms under the watch (the rider seeks the inside of the bend, so
+   a wall is raised); clause 5 is a ride made in the test, played anew from its file under the watch, and
+   every stored ride that starts in a level with a Runner's fight, a test a ride.
+3. `tests/sim/boss/word-watch.ts`, new, no test of its own: the watch of a barrier's word in a play on the
+   real loop (THERE: each solid the role's bag holds has a barrier; RIGHT: that barrier and its end carry
+   the role's word and no other does), the stored rides, and the skip by name for a ride of another data
+   set (the lead took that pick at 9:24 AM MT).
+4. J2b's three rows, each read and run by J2 before it went to the lead, joined by merge (f711d471):
+   `beat-ground-tell.test.ts` (112e0865), `role-walled-way.test.ts` (79d3c938),
+   `runner-chase.measure.test.ts` (693c7210, a measure run only with the word `RUNNER_CHASE`). His blocks
+   below say them; my lines stand in them word for word.
+
+**MEASURED on 55b4fab9** (my machine, nothing beside the run):
+
+- `npx tsc --noEmit`: exit 0 (11:17 AM MT).
+- `nice -n 10 npx vitest run tests/sim/boss`, 11:17:52 to 11:24:33 AM MT: EXIT 0. 266 files: 264 passed, 2
+  skipped (`marks-in-window.measure`, `runner-chase.measure`, both run only when asked); 4,473 passed, 0
+  failed, 23 skipped, 11 todo; 398.38 s.
+- In it `skylord-block-what.test.ts` 11 of 11, 0 skipped: the four judged LA1.5 rides are of main's data
+  set now and RUN. `runner-wall-what.test.ts` 6 of 6.
+- Free disk 3.7 GB of 25 at 11:24 AM MT.
+
+**MEASURED before the merge, on the heads named** (each alone):
+
+| Head | What | Result |
+|---|---|---|
+| 797e7172 (T52's first head) | `npm run replay`, 8:56 AM MT | EXIT 1: 0 of 14, each REFUSED by name (the old data set) |
+| 5843f180 (the cure, one commit over it) | the folder, 9:16:49 to 9:23:16 AM MT | EXIT 0: 263 files (262 + 1 skipped), 4,462 passed, 0 failed, 26 skipped, 11 todo; tsc 0. THE BITE: `what` out of skylord.ts's raise: "tick 322: the block's barrier -1 carries undefined" |
+| ccf2bd12 (T52's second head, tree 538d4cb9 said back) | the Skylord's file, 9:55:36 to 9:56:39 AM MT | EXIT 0: 11 passed, 0 skipped: the four LA1.5 rides ridden |
+| be0f3341 (the Runner's red) | the file, 9:36 AM MT | 3 passed, 1 failed: "expected [ 'made here: LA2.3' ] to deeply equal []" |
+| cd42ec7a (its cure) | the folder, 9:38:59 to 9:45:22 AM MT | EXIT 0: 263 files (262 + 1 skipped), 4,464 passed, 0 failed, 26 skipped, 11 todo; tsc 0. THE BITE: `what` out of runner.ts's raiseWall: "tick 750: the role's barrier -5 carries undefined" |
+| ba0ad980 (the one watch) | the two files, 10:00 AM MT | 13 passed, 4 skipped (the old rides), tsc 0. THE BITE again through word-watch.ts: clauses 1 to 6 red, "tick 322: the role's barrier -1 carries undefined" |
+
+**THE FOUR LA1.5 RIDES, what they hold and what they do not.** Their ends (read from the files on ccf2bd12):
+ipad death at tick 18026, phone-sideways 16685, phone-upright 17844, wide 15721. All four die in the
+level's fight 0, the Bombardier (Powder-Badger, at 210 s), before the Skylord's fight at 420 s. STATED (my
+probe, never committed, 9:56:55 to 9:57:57 AM MT): 0 barriers and 0 ends in each. So clause 7 is green on
+them with no block ever raised; the word on a ridden block is held by clause 6 alone (2 blocks, 2 ends in
+1,472 ticks). The lead ordered a stored ride that reaches the Skylord's fight of the capture builder for
+T53 (9:59 AM MT), and sent the four deaths to the riders' builder as a question.
+
+**STATED, a probe's and no test's**: on 797e7172 the 14 stored rides played with their own data-set word
+came EQUAL at every checkpoint and end, and 42 of 42 rate plays to the SAME END (8:57 to 9:14 AM MT): the
+head moved no ride. On the Runner: the plain bed rider gets a wall in 1 of 4 rides; the rider who seeks the
+inside of the bend gets 13 to 20 discs.
+
+**NOT RUN on 55b4fab9**: the whole `npm test` (the lead's rule of 3:36 AM MT), the quick list, the build,
+`npm run replay`, Chromium, any folder but `tests/sim/boss`. J2b's measure with its word on this head (his
+96 rides were on 79d3c938's tree; I ran LA1.7 alone on e9445810 and 693c7210, the same four lines).
+
+**UNKNOWN**: whether a knight on the real loop can hold the plain Bombardier of land 1 in its own blasts
+(J2b saw it stand blasted at every rest before a fixture's rider who keeps within 1.8 L; ENEMIES-bosses.md
+l.362 gives the share and the stun, and the stun in the rest's place is a PICK of bombardier.ts). Whether
+the capture's rider or the fight is why all four LA1.5 rides die at the Bombardier.
+
+**PICKS** (none new since the lead took them; said again so the landing has them):
+
+1. `tests/sim/boss/word-watch.ts`: a stored ride of another data set is skipped by name, never passed in
+   silence (taken 9:24 AM MT, as `tests/sim/integration/stored-rides.test.ts`).
+2. `tests/sim/boss/runner-wall-what.test.ts`: the rider of clause 4 seeks the inside of the bend (no line
+   of the plan names a rider for a test; the bed's rider raises a wall in 1 ride of 4, which shows nothing).
+
+**OPEN ROWS OF THE SEAT**
+
+- NOT BUILT: the Courtier's Lure Bolts are straight. LA7-gloaming-glade.md l.76: "Three curved Bolt lines
+  ... each passing through the rider's position at its lock and bowing `courtier.lure_bulge_L` = 1.0 L to
+  one side at mid-length, left, right, left", `marksman.burst.line_shape` = arc. MEASURED by rg: no file of
+  src/sim, src/scenes or src/world reads either name; marksman.ts says it under WAITS. The role's seam
+  `lines` can hand several capsules in a line's place. The data builder asked (10:28 AM MT) and has this
+  answer. Asked of the lead with my pick in the hand-in.
+- O703, two sends that do not stand (J2b's finding of 11:04 AM MT, my rg agrees): no file of
+  `src/sim/boss` says an attackBeat `lock` or `end`, and `src/data/sound-ends.json` keys eight loop-ends to
+  them (the Mosquito Queen's Swoop and Cross Swoop `lock`; six Bombardiers' Fuse Roll `end`). J2b builds it,
+  red first; `skylord.ts` and `bombardier.ts` are his for that row, one writer.
+- Clause 7 of the Skylord's file bites on a ridden block only when a stored ride reaches the Skylord's
+  fight: the capture builder's row.
+
+**A FAULT OF MINE**: my answer to the data builder was stamped 10:38 AM MT before I read the clock; the
+clock read 10:37:03 AM MT a moment after it went.
+
 ## J2b: A MEASURE, NO CURE: the all-upgrades rider who chases, and the Runner (O426; Dec 6, 2026, 10:37 AM MT; the file cured 10:58 AM MT)
 
 Signed J2b. The lead's order of 9:29 AM MT (the first open row of the mapper's list) and his YES of 9:58 AM
