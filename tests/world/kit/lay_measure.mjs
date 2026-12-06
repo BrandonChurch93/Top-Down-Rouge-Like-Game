@@ -53,6 +53,11 @@ const SMOOTH = 2;
 /** The share of a face's rows a painted thing must stand on to end the face's room (a stud does; a dent of hammered gold does not). */
 const RUN_SHARE = 0.12;
 const BYTES = 4;
+/** Levels of 255: a row is of the lit flat face where its light is within this many of the face's own (the lead's
+ * rule of Dec 6, 2026, 6:41 AM MT: "a row counts as the lit flat face when its light is within 4 of the face's own"). */
+const FACE_LIT = 4;
+/** Rows of the lit flat face that stay clear under a tail (the same mail: "would leave 2 clear rows of the face under it"). */
+const TAIL_CLEAR = 2;
 /** The shares of the fullest row's ink that a row of the capitals' top and a row of the baseline hold (the sixth reader's). */
 const CAP_SHARE = 0.08;
 const BASE_SHARE = 0.35;
@@ -248,6 +253,26 @@ const crowned = (word, by) => (dir, cell, text) => {
   return { off: Math.abs(mine - its), says: `head ink x${ink[0]}..${ink[2]} (middle ${round1(mine)}), the ${by(cell)} x${box[0]}..${box[2]} (middle ${round1(its)}): ${round1(Math.abs(mine - its))} px ${mine < its ? 'left' : 'right'} of it` };
 };
 /**
+ * (r): A WORD WITH A TAIL STANDS WITHIN ITS PLATE'S LIT FLAT FACE (the lead's row of Dec 6, 2026, 6:41 AM MT, on the
+ * gate clock's "Escaping": "the capitals stand on the lit face's first row and the ink fills the face, 0 clear
+ * rows: no line of words cures it, the plate is too low for its words"). The lit flat face is read on the wordless
+ * still under the word's own columns: the rows about the ink's middle whose light (the mean of the three channels
+ * over those columns) is within FACE_LIT of the middle row's. The letters are the ink's box, its shadow left out
+ * (`inkOf`): the figure is the lesser of the rows clear over the letters' top and of the rows clear under their
+ * lowest row less TAIL_CLEAR, and holds at 0 or more.
+ */
+const tailRoom = (word) => (dir, cell, text) => {
+  const r = read(dir, cell, text);
+  const { ink } = r.word(word(cell));
+  const rowLight = (y) => { let sum = 0; for (let x = ink[0]; x <= ink[2]; x++) sum += light(at(r.bare, x, y)); return sum / (ink[2] - ink[0] + 1) / 3; };
+  const mid = Math.round((ink[1] + ink[3]) / 2), own = rowLight(mid);
+  let top = mid, foot = mid;
+  while (top > 0 && Math.abs(rowLight(top - 1) - own) <= FACE_LIT) top--;
+  while (foot < r.bare.height - 1 && Math.abs(rowLight(foot + 1) - own) <= FACE_LIT) foot++;
+  const over = ink[1] - top, under = foot - ink[3];
+  return { off: Math.min(over, under - TAIL_CLEAR), least: true, says: `letters y${ink[1]}..${ink[3]}, the lit flat face y${top}..${foot} (${foot - top + 1} rows): ${over < 0 ? `${-over} rows of the letters over the face's top` : `${over} rows clear over the letters`}, ${under < 0 ? `${-under} rows of a tail under the face's foot` : `${under} rows clear under the tail`} of ${TAIL_CLEAR} asked` };
+};
+/**
  * (p): ONE PANEL, ONE MIDDLE (the lead's ruling of Dec 6, 2026, 2:47 AM MT: "the title stands on the window's
  * middle with or without the pill; the pill stands beside it (or under it) and moves nothing"). The title's ink
  * against the middle of the still, with the "1 of 3" pill beside the plate and without it.
@@ -375,6 +400,8 @@ export const ROWS = [
     cells: four('codex_armoury/early'), measure: inBox(() => 'entry name') },
   { row: 'l', what: 'the foot of a list that is cut through a painted thing (the first reader\'s P24; the phone held sideways)', rule: `no more than ${WITHIN_PX} px of the cut thing stand on the list's last row, and it stands one soft end's length above (the register's \`list_fade\`)`,
     cells: [['list_not_approved', 'Move Left slot 1'], ['after_reset_not_approved', 'Move Left slot 1'], ['swap_not_approved', 'Hold slot 1']].map(([moment, cut]) => ({ moment: `remap_keys/${moment}`, window: 'phoneSideways', list: 'action list', cut })), measure: softEnd },
+  { row: 'r', what: 'the gate clock\'s word "Escaping" within its strip\'s lit flat face (the lead\'s row of 6:41 AM)', rule: `no letter over the lit flat face's top, and ${TAIL_CLEAR} rows of it clear under the tail`,
+    cells: four('boss_bar/bar_runner_escaping'), measure: tailRoom(() => 'Escaping') },
   { row: 'g', what: 'the TREASURE plate\'s seal and the experience bar (the phone held sideways)', rule: 'the seal\'s wax clear of a painted experience bar',
     cells: [{ moment: 'chest/chest_summary_one', window: 'phoneSideways', seal: 'title banner crest seal', bar: 'experience bar' }], measure: clear },
 ];

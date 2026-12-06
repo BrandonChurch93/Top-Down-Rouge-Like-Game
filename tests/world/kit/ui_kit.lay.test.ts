@@ -36,6 +36,10 @@
 // (l), KIT 63: the first reader's P24 (the Remap list cut through its binding buttons, the phone held sideways)
 // and the lead's ruling of 4:27 AM MT on the soft end of a cut list: the painter's rule, the kit names the length
 // (the register's `list_fade`, tests/world/kit/ui_kit.fade.test.ts) and holds this row. MEASURED 5:59 AM MT.
+// (r), KIT 64: the lead's row of 6:41 AM MT on the gate clock's word "Escaping" ("the ink fills the face, 0 clear
+// rows: no line of words cures it, the plate is too low for its words"): the letters within the strip's lit flat
+// face ("a row counts as the lit flat face when its light is within 4 of the face's own") with 2 rows clear under
+// the tail, in the four windows. MEASURED 7:15 AM MT, on a child of main 06f459f6: a fault in all four.
 //
 // A BROWSER STANDS BEHIND THIS FILE. Before its tests the stills tool (tests/world/kit/stills.mjs --source) draws
 // the rows' moments in the four windows at Text 100, with their words and without (--wordless), and the level
@@ -109,6 +113,7 @@ const TODAY: Record<string, string> = {
   q: 'on the upright phone the heading stands 132 px left of the window\'s middle with the pill and 1.5 without; on the phone held sideways, in the right rail, 863.5 px right of it with the pill and 864 without',
   n: 'the capitals stand under the middle of the name\'s box: 27 px (wide), 39.5 (iPad), 78.3 (upright phone), 34 (sideways phone)',
   l: 'on the phone held sideways 29 px of the binding button\'s rims stand on the Remap list\'s last row, in each of the three moments: a hard cut, no soft end',
+  r: 'the letters of "Escaping" stand 2 rows over the lit flat face\'s top (wide), 1 (iPad), 5 (upright phone) and 5 (sideways phone); under the tail 0, 1, 3 and 0 rows are clear',
   g: 'on the phone held sideways 28 px of the seal stand on the painted experience bar',
 };
 
