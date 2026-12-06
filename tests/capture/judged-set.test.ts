@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { FIRST_SCREEN, FOLDER, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, landOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
-import { CHEST_DROPPED, DEATH_MOMENT, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, endScreen, dropMeasures, factsOf, fallMeasures, fileWord, firstMomentOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fileWord, firstMomentOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
@@ -553,7 +553,7 @@ describe('what a state gives the finders', () => {
       enemies: [enemy(0, 0), enemy(2.4, 0), enemy(2.6, 0), enemy(0, -1.5), enemy(0, 1.6), enemy(-3, 0, 1)],
       hazards: [{ owner: 'boss', phase: 'tell' }, { owner: 'boss', phase: 'live' }, { owner: 'enemies', phase: 'tell' }, { owner: 'boss', phase: 'tell' }],
     }), 7);
-    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '', mutation: '', mutationFinal: '', pickupsInView: 0, statusInView: 0, barriers: '', barriersInView: 0, named: '', chests: '', drops: '', bare: '' });
+    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '', mutation: '', mutationFinal: '', pickupsInView: 0, statusInView: 0, barriers: '', barriersInView: 0, named: '', namedWhole: '', chests: '', drops: '', bare: '' });
   });
 
   it('says what stops the world and which fight the boss is in', () => {
@@ -630,7 +630,7 @@ describe('what a state and its step\'s events give the rule of a named elite wit
 // picture is half a unit across, a body drawn twice its radius high, a knight on a mount one unit long.
 describe('whether a chest lies bare in the picture', () => {
   type Rect = { part: string; x: number; y: number; w: number; h: number };
-  const picture = { chestHalf: 0.25, drawnHigh: (r: number) => 2 * r, riderRadius: 0.5, mountHalf: 0.5, hudOver: (_: unknown): Rect[] => [] };
+  const picture = { chestHalf: 0.25, drawnHigh: (r: number) => 2 * r, riderRadius: 0.5, mountHalf: 0.5, hudOver: (_: unknown): Rect[] => [], deadSteps: (form: string) => (form === 'boss' ? 10 : 4) };
   const view = { x: 0, y: 0, w: 8, h: 6, zoom: 1, base: { w: 8, h: 6, hudTop: 1 } };
   const FAR = { x: 3, y: 2 };
   const body = (x: number, y: number, radius = 0.5) => ({ id: 1, body: 'a_raider', form: 'regular', pos: { x, y }, radius });
@@ -659,6 +659,37 @@ describe('whether a chest lies bare in the picture', () => {
     expect(bareChests(state({ enemies: [body(1.2, 2, 1)] }), picture)).toEqual([]);
     // One body over it among many clear of it is enough.
     expect(bareChests(state({ enemies: [body(2, 2), body(-2, 1), body(0, 0.5)] }), picture)).toEqual([]);
+  });
+
+  it('says no of a chest under a body that is dying there, for as long as the scene lists the dead', () => {
+    // Step 25085 of the ride of Dec 6, 2026: the boss's chest lay under the boss as he fell.
+    const dying = [{ pos: { x: 0, y: 0.5 }, radius: 0.5, until: 9 }];
+    expect(bareChests(state(), picture, dying)).toEqual([]);
+    expect(bareChests(state(), picture, [{ ...dying[0]!, pos: { x: 0.75, y: 0.5 } }])).toEqual([1]);
+    expect(bareChests(state(), picture, [])).toEqual([1]);
+  });
+
+  it('keeps the dying of a step from its kills: where each stood, how wide it was when it lived, and the step its death is spent by its form', () => {
+    const killed = (id: number, form: string, x: number, y: number) => ({ type: ENEMY_KILLED, id, body: 'a_body', form, weapon: null, credit: true, pos: { x, y } });
+    const radii = new Map([[3, 0.5], [4, 1.5]]);
+    const first = dyingOf([], [killed(3, 'regular', 1, 2), { type: CHEST_DROPPED, id: 1, pos: { x: 1, y: 2 } }, killed(4, 'boss', 0, 0), killed(9, 'regular', 5, 5)], 7, radii, picture);
+    // A regular's death is 4 steps, a boss's 10: listed through steps 10 and 16; a body never seen alive has no width.
+    expect(first).toEqual([{ pos: { x: 1, y: 2 }, radius: 0.5, until: 11 }, { pos: { x: 0, y: 0 }, radius: 1.5, until: 17 }, { pos: { x: 5, y: 5 }, radius: 0, until: 11 }]);
+    // The spent are dropped: at step 11 the regulars' deaths are over.
+    expect(dyingOf(first, [], 10, radii, picture)).toEqual(first);
+    expect(dyingOf(first, [], 11, radii, picture)).toEqual([first[1]]);
+    expect(dyingOf(first, [], 17, radii, picture)).toEqual([]);
+  });
+
+  it('names the named elites whose picture stands whole in the view, under the strip and under no part of the interface, beside those that touch it', () => {
+    const elite = (name: string, x: number, y: number) => ({ id: 1, body: name, form: NAMED_ELITE, pos: { x, y }, radius: 0.5 });
+    // A picture 1 high and 1 wide over the feet. The view's sides at x -4 and 4, its foot at y 3, the strip's foot at y -2.
+    const enemies = [elite('a_whole', 0, 0), elite('at_the_side', 3.6, 0), elite('at_the_corner', -3.5, 3), elite('under_the_strip', 0, -1.1), elite('at_the_strip', 0, -1), elite('below_the_foot', 2, 3.1), { ...elite('a_raider', 1, 0), form: 'elite' }];
+    expect(factsOf(state({ enemies }), 0, { picture })).toMatchObject({ named: 'a_whole,at_the_side,at_the_corner,under_the_strip,at_the_strip,below_the_foot', namedWhole: 'a_whole,at_the_corner,at_the_strip' });
+    const tray: Rect = { part: 'tray', x: -0.5, y: -0.5, w: 0.25, h: 0.25 };
+    expect(factsOf(state({ enemies }), 0, { picture: { ...picture, hudOver: () => [tray] } }).namedWhole).toBe('at_the_corner,at_the_strip');
+    // With no sizes of the scene handed none is said to stand whole.
+    expect(factsOf(state({ enemies }), 0)).toMatchObject({ named: 'a_whole,at_the_side,at_the_corner,under_the_strip,at_the_strip,below_the_foot', namedWhole: '' });
   });
 
   it('says no of a chest under the knight: as wide as his mount is long or as he is drawn high, the wider; as high over his feet as he is drawn, and his radius under them', () => {
@@ -707,6 +738,7 @@ describe('whether a chest lies bare in the picture', () => {
     const chests = [chest(1, 0, 0), chest(2, 2, 1), chest(3, -2, 1)];
     const more = { enemies: [body(2, 1.5)], field: { chests } };
     expect(factsOf(state(more), 0, { picture })).toMatchObject({ chests: '1,2,3', bare: '1,3' });
+    expect(factsOf(state(more), 0, { picture }, [], [{ pos: { x: -2, y: 1.5 }, radius: 0.5, until: 4 }])).toMatchObject({ chests: '1,2,3', bare: '1' });
     expect(factsOf(state(more), 0)).toMatchObject({ chests: '1,2,3', bare: '' });
     expect(factsOf(state(more), 0, { finalStage: 3 }).bare).toBe('');
   });
@@ -731,6 +763,10 @@ describe('whether a chest lies bare in the picture', () => {
     const some = { view: { x: 1, y: 2, w: 8, h: 6, zoom: 1, base: { w: 8, h: 6, hudTop: 1, hudOver: [{ part: 'tray', x: 0, y: 1, w: 2, h: 1 }] } } };
     expect(measures.hudOver(some)).toEqual(viewState.hudOverGround(some as unknown as sim.State));
     expect(measures.hudOver(some)).toHaveLength(1);
+    // How long the scene lists a dead body, by its form (bodies.ts, deadBodyListedTicks).
+    for (const form of ['regular', 'elite', NAMED_ELITE, 'giant', 'boss'] as sim.EnemyForm[]) expect(measures.deadSteps(form), form).toBe(bodies.deadBodyListedTicks(form));
+    expect(measures.deadSteps('regular')).toBeGreaterThan(0);
+    expect(sim.EVENT_TYPES).toContain(ENEMY_KILLED);
     for (const lacks of [SCENE_LIVES, SCENE_KINDS, SCENE_BODIES, VIEW_STATE]) {
       await expect(pictureMeasures({ load: async (file: string) => (file === lacks ? {} : modules[file]!) }), lacks).rejects.toThrow(new RegExp(`${lacks.replace(/[.]/g, '\\.')} gives no `));
     }
