@@ -16,14 +16,22 @@
 //  (6) a window that changes its sides is held under its new foot on the same step (no ease: he would lie
 //      under a deeper strip for the ease's whole time);
 //  (7) Reduce motion: the held edge steps to the new foot at once.
+// THE TURN AT A CLOSER VIEW (the lead's order of Dec 5, 2026, 7:55 PM MT, on the scratch run at a start of 0.75:
+// "his paint 0.081 lengths under the trays new foot on a phones turn, level 3: a player turning his phone at the
+// closer view meets it"), at every row of the data's list field_zoom_start_choices, the ride giving the row:
+//  (8) at the top wall and in the open, no part of the painted knight is under the new foot on the turn's own
+//      step or on any step after it;
+//  (9) under 1.00 the field camera stands at the new window's rest place on the turn's own step: the
+//      rectangle is the one of a run begun in the new window;
+//  (10) the window's sides are kept only while the field's value is: at 1.00 no key of it stands.
 // No number is typed: every foot is the layout's, every length a setting's.
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { planTable, settingNumber } from '../../../src/data/index';
-import { STEER_GRID, VIEW_UNITS_PER_L, levelId, makeFixture, setViewBase, ticksOf } from '../../../src/sim/contract/index';
-import type { Fixture, RunStart, ViewSize } from '../../../src/sim/contract/index';
+import { STEER_GRID, VIEW_UNITS_PER_L, ZOOM_NONE, fieldZoomChoices, levelId, makeFixture, setViewBase, ticksOf } from '../../../src/sim/contract/index';
+import type { BossFight, Fixture, RunStart, ViewSize } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
-import { WALLED_COURTYARD } from '../../../src/sim/field/maps';
+import { OPEN_FIELD, WALLED_COURTYARD } from '../../../src/sim/field/maps';
 import { rider } from '../../../src/sim/rider/index';
 import { BAR_KINDS, barMemoAtStart, barOwedNow, viewInputOf, windowView } from '../../../src/ui/hud-top';
 import type { BarKind } from '../../../src/ui/hud-top';
@@ -59,6 +67,10 @@ const levelOf = (shape: string): number => {
 };
 /** LA1.3: the first land's level of the Walled Courtyard. */
 const LEVEL = levelId({ land: 1, level: levelOf(WALLED_COURTYARD) });
+/** The first land's level of the Open Field: a map with no wall, where nothing holds the rectangle. */
+const OPEN = levelId({ land: 1, level: levelOf(OPEN_FIELD) });
+/** The rows of the data's list of start values (kit/addenda/032): the window itself is one of them. */
+const VALUES: readonly number[] = fieldZoomChoices(MADE);
 
 /**
  * A view as an input `view` carries it to the rules (src/sim/loop/sim.ts, case 'view'): the app's input
@@ -113,20 +125,28 @@ function told(): { start: BarKind; after: BarKind[] } {
   return { start, after };
 }
 
-function on(view: ViewSize, options?: RunStart['options']): Fixture {
-  return makeFixture({ seed: BED_SEEDS[0], start: { level: LEVEL, view: { ...view }, ...(options ? { options } : {}) }, modules: { rider, field } });
+/** A run under a view; `value`: the row of the list the ride gives (RunStart.fieldZoomStart), else the data's own. */
+function on(view: ViewSize, options?: RunStart['options'], value?: number, level = LEVEL): Fixture {
+  return makeFixture({ seed: BED_SEEDS[0], start: { level, view: { ...view }, ...(options ? { options } : {}), ...(value === undefined ? {} : { fieldZoomStart: value }) }, modules: { rider, field } });
 }
 function tick(f: Fixture): void {
   f.state.clock.tick += 1;
   rider.move(f.state, f.ctx);
 }
 /** He is put two bodies off the top wall and ridden up into it, and held there steering on. */
-function held(view: ViewSize, options?: RunStart['options']): Fixture {
-  const f = on(view, options);
+function held(view: ViewSize, options?: RunStart['options'], value?: number): Fixture {
+  const f = on(view, options, value);
   const at = { x: 0, y: -(HALF - BODY - BODY) };
   f.state.rider.pos = { ...at };
   f.state.rider.prev = { ...at };
   rider.steer(f.state, f.ctx, { type: 'steer', x: 0, y: -STEER_GRID, tick: f.state.run.gateTick });
+  for (let i = 0; i < STRETCH; i++) tick(f);
+  return f;
+}
+/** In the open, from the level's first place: standing where `ride` is false, else riding down and across, through the same stretch. */
+function open(view: ViewSize, value: number, ride: boolean): Fixture {
+  const f = on(view, undefined, value, OPEN);
+  if (ride) rider.steer(f.state, f.ctx, { type: 'steer', x: STEER_GRID, y: STEER_GRID, tick: f.state.run.gateTick });
   for (let i = 0; i < STRETCH; i++) tick(f);
   return f;
 }
@@ -232,6 +252,108 @@ describe('the held edge eases to the strip\'s new foot (LA1.3, the showcase\'s w
         expect(wallUnder(f, foot), `${a.name} to ${b.name}: the wall under the new foot`).toBeLessThanOrEqual(OVER + SMALL);
         expect(under(f, REACH, foot), `${a.name} to ${b.name}: his paint under the new foot`).toBeGreaterThanOrEqual(-SMALL);
       }
+    }
+  });
+  // THE TURN AT A CLOSER VIEW. The stretch before the turn and the steps after it end inside the rule's hold
+  // (field_zoom_hold_s), so the field's value is the row itself on every step read here.
+  it('(8), (9), (10) the bed: the list holds the window itself and a closer row, and the steps read lie in the rule\'s hold', () => {
+    expect(VALUES).toContain(ZOOM_NONE);
+    expect(VALUES.some((v) => v < ZOOM_NONE)).toBe(true);
+    expect(STRETCH + EASE).toBeLessThan(ticksOf(settingNumber('field_zoom_hold_s')));
+    expect(on(WINDOWS[0]!.views[TOLD.start], undefined, undefined, OPEN).state.field.bounds).toBeUndefined();
+  });
+
+  for (const value of VALUES) {
+    it(`(8) a start of ${value}, held at the top wall: from every window to every other, no part of the painted knight is under the new foot on the turn's own step or after it`, () => {
+      for (const a of WINDOWS) {
+        for (const b of WINDOWS) {
+          if (a === b) continue;
+          const f = held(a.views[TOLD.start], undefined, value);
+          expect(f.state.view.zoom, `${a.name}: the view before the turn`).toBe(value);
+          const foot = footOf(b.told[TOLD.start]);
+          tell(f, b.told[TOLD.start]);
+          for (let i = 0; i < EASE; i++) {
+            tick(f);
+            expect(wallUnder(f, foot), `${a.name} to ${b.name}, step ${i}: the wall under the new foot`).toBeLessThanOrEqual(OVER + SMALL);
+            expect(under(f, REACH, foot), `${a.name} to ${b.name}, step ${i}: his paint under the new foot`).toBeGreaterThanOrEqual(-SMALL);
+          }
+        }
+      }
+    });
+
+    for (const ride of [false, true]) {
+      it(`(8) a start of ${value}, in the open, ${ride ? 'riding down and across' : 'standing'}: from every window to every other, no part of the painted knight is under the new foot on the turn's own step or after it`, () => {
+        for (const a of WINDOWS) {
+          for (const b of WINDOWS) {
+            if (a === b) continue;
+            const f = open(a.views[TOLD.start], value, ride);
+            expect(f.state.view.zoom, `${a.name}: the view before the turn`).toBe(value);
+            const foot = footOf(b.told[TOLD.start]);
+            tell(f, b.told[TOLD.start]);
+            for (let i = 0; i < EASE; i++) {
+              tick(f);
+              expect(under(f, REACH, foot), `${a.name} to ${b.name}, step ${i}: his paint under the new foot`).toBeGreaterThanOrEqual(-SMALL);
+            }
+          }
+        }
+      });
+    }
+  }
+
+  for (const value of VALUES.filter((v) => v < ZOOM_NONE)) {
+    for (const ride of [false, true]) {
+      it(`(9) a start of ${value}, in the open, ${ride ? 'riding down and across' : 'standing'}: on the turn's own step the rectangle is the one of a run begun in the new window, and on every step after it`, () => {
+        for (const a of WINDOWS) {
+          for (const b of WINDOWS) {
+            if (a === b) continue;
+            const f = open(a.views[TOLD.start], value, ride);
+            // The same ride begun in the new window, told its own view again at the same step (the input's grid).
+            const fresh = open(b.views[TOLD.start], value, ride);
+            tell(f, b.told[TOLD.start]);
+            tell(fresh, b.told[TOLD.start]);
+            for (let i = 0; i < EASE; i++) {
+              tick(f);
+              tick(fresh);
+              const at = `${a.name} to ${b.name}, step ${i}`;
+              expect(f.state.rider.pos, `${at}: he rides the same ride`).toEqual(fresh.state.rider.pos);
+              expect(f.state.view.w, `${at}: w`).toBe(fresh.state.view.w);
+              expect(f.state.view.h, `${at}: h`).toBe(fresh.state.view.h);
+              expect(Math.abs(f.state.view.x - fresh.state.view.x), `${at}: x`).toBeLessThanOrEqual(SMALL);
+              expect(Math.abs(f.state.view.y - fresh.state.view.y), `${at}: y`).toBeLessThanOrEqual(SMALL);
+            }
+          }
+        }
+      });
+    }
+  }
+
+  it('(10) the window\'s sides are a key of the camera\'s part only while the field\'s value is kept: none at a start of 1.00, through a turn too; one at a closer start, gone with the value at a ring', () => {
+    const camOf = (f: Fixture): Record<string, unknown> => (f.state.rider.own as { cam: Record<string, unknown> }).cam;
+    const a = WINDOWS[0]!;
+    const b = WINDOWS[WINDOWS.length - 1]!;
+    const plain = open(a.views[TOLD.start], ZOOM_NONE, false);
+    const before = Object.keys(camOf(plain)).sort();
+    tell(plain, b.told[TOLD.start]);
+    for (let i = 0; i < EASE; i++) tick(plain);
+    expect(Object.keys(camOf(plain)).sort()).toEqual(before);
+    expect('field' in camOf(plain)).toBe(false);
+    for (const value of VALUES.filter((v) => v < ZOOM_NONE)) {
+      const f = open(a.views[TOLD.start], value, false);
+      expect('field' in camOf(f)).toBe(true);
+      expect(Object.keys(camOf(f)).sort()).toEqual([...before, 'crowd', 'field', 'sides'].sort());
+      expect(camOf(f).sides).toEqual({ w: f.state.view.base.w, h: f.state.view.base.h });
+      tell(f, b.told[TOLD.start]);
+      tick(f);
+      expect(camOf(f).sides).toEqual({ w: f.state.view.base.w, h: f.state.view.base.h });
+      // A ring ends the close view (addendum 033): what the rule kept goes, the sides with it.
+      const fight: BossFight = {
+        fight: 0, last: false, card: 'test-card', enemyId: -1, stage: 'warning', warningUntil: f.state.clock.tick + ticksOf(settingNumber('boss_warning_s')),
+        ring: { x: f.state.rider.pos.x, y: f.state.rider.pos.y, r: settingNumber('boss_arena_radius_L'), locked: false }, open: false, openUntil: 0, own: {},
+      };
+      f.state.boss = fight;
+      tick(f);
+      expect('field' in camOf(f)).toBe(false);
+      expect('sides' in camOf(f)).toBe(false);
     }
   });
 });

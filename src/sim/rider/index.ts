@@ -106,6 +106,8 @@ interface CameraOwn {
   /** The field's zoom while it is under 1.00, and the crowd's smoothed count (field-zoom.ts, FieldZoomKept). */
   field?: number;
   crowd?: number;
+  /** The window's sides the last step saw, while the field's value is kept (camera: a turned window at the close view). */
+  sides?: { w: number; h: number };
 }
 
 /**
@@ -425,6 +427,33 @@ function camera(state: State, ctx: Ctx, rides = true): void {
 
   // The field camera: his rest place, the lead ahead of him, the catch-up.
   const rest = restOffset(ctx, base, w, h);
+  // A TURNED WINDOW AT THE CLOSE VIEW (the lead's order of Dec 5, 2026, 7:55 PM MT, on the scratch run at a
+  // start of 0.75: "his paint 0.081 lengths under the trays new foot on a phones turn, level 3: a player
+  // turning his phone at the closer view meets it"). The field camera's centre holds his rest place in it
+  // (fx, fy), and the rest place is a share of the window: when the window changes its sides the centre
+  // stood at the old window's rest and came to the new one's only by the catch-up, and for those steps he was
+  // shown higher than his rest. At 1.00 the showcase's windows have the room for it (his paint stays clear
+  // of the new foot); at a closer view the room is less and a phone turned from upright to sideways laid his
+  // paint under the tray for two steps at 0.75, four at 0.67, at a wall and in the open alike. So, while the
+  // field's value is kept, the camera keeps the window's sides it last saw (`sides`, gone with the value:
+  // field-zoom.ts), and on a step whose window has other sides the centre is moved by what the new window's
+  // rest place differs from the old one's, both at this step's zoom: he stands at the new window's rest at
+  // once, and what the centre lagged its aim by (the lead it is catching up with) stays as it was.
+  // PICK (the order names the fault and not its cure; BALANCE-feel.md l.172, the rest place, names no change
+  // of the window): the rest place is taken at once, with no ease, as the hold takes a turned window's foot
+  // at once (heldFoot); and only while the value is kept, so that at 1.00 the camera's part holds no new
+  // key and no state of a ride at the window itself moves (kit/addenda/031, rule 6). To undo: these lines
+  // and the key gone.
+  if (cam.field === undefined) delete cam.sides;
+  else {
+    const seen = cam.sides;
+    if (seen !== undefined && (seen.w !== base.w || seen.h !== base.h)) {
+      const was = restOffset(ctx, seen, seen.w * zoom, seen.h * zoom);
+      cam.fx += rest.x - was.x;
+      cam.fy += rest.y - was.y;
+    }
+    cam.sides = { w: base.w, h: base.h };
+  }
   // The lead and its cap are multiplied by the lesser of 1.00 and this tick's zoom. In the field that is
   // the FIELD's value to the bit (the zoom shown there is the value), so that their share of the window in
   // the field stays (kit/addenda/031, rule 7); at a ring's zoom and on the way back from it, which are
@@ -594,7 +623,7 @@ function blended(to: number, from: number, now: number): number {
  * shown camera_rest_x across the rectangle and camera_rest_y_landscape (camera_rest_y_portrait in a window
  * taller than wide) down it.
  */
-function restOffset(ctx: Ctx, base: CameraWindow, w: number, h: number): { x: number; y: number } {
+function restOffset(ctx: Ctx, base: { w: number; h: number }, w: number, h: number): { x: number; y: number } {
   const restY = ctx.data.number(base.h > base.w ? 'camera_rest_y_portrait' : 'camera_rest_y_landscape');
   return { x: w / 2 - ctx.data.number('camera_rest_x') * w, y: h / 2 - restY * h };
 }
