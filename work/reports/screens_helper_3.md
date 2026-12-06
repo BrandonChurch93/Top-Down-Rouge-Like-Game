@@ -2,6 +2,41 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+
+## T53 FIRST ROWS, ONE SHA: (a) the eight back on main's lines, (b) the icon and its word as one group by their ink, (c) the lesson's plate, with rows 161, 162, 163, D1, D3 and the chest's names; over T52's joined head 797e7172 and G2's c688bbde (written 9:43 AM MT, Dec 6, 2026, clock read)
+
+Branch `agent/screens-3-ink`. The sha is in the mail; this entry is in it. The measure of the whole run is in the mail too (it is taken on the sha that holds this entry).
+
+THE JOINED HEAD, said back: fetched by its sha 797e71729274bd59c1f731250efa93e05b2f2d06, tree 810cb2678973854ca7ef8126934790d49d2be636 (read by `git rev-parse 797e7172^{tree}`); merged, not rebased (35b7d103d). G2's c688bbde29f9ed494d686cf07968b63395b6faff (his size test of the table, in T52's second head by the lead's word of 9:32) merged over it (b96064549); the table in that merge is settled by my script on the merged tree.
+
+MY RUN ON THE JOINED HEAD ITSELF (797e7172, detached, no file changed; MEASURED, alone, niced, 08:57:33 to 09:19:15): tsc 0; build 0; quick list (tests/ui, tests/app, tests/packs, tests/doorways, tests/world/kit, tests/world/sheets, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/scenes/level/seam-18.test.ts): 372 files, 369 passed, 3 failed; tests 4,616 passed, 10 failed, 23 expected fail, 4 skipped, 1 todo. The 10: tests/ui/ride-list.test.ts 4 and tests/ui/words-made.test.ts 4 (the four stored iPad rides of the old data set: "expected '7cfd53ae…' to be 'de035cc1…'"); tests/world/kit/ui_kit.lay.test.ts (c) and (e), "Expect test to fail" (the kit builder's expected fails that hold since e0731ec4; his cure 5c27cc5a, the lead says).
+
+WHAT THE SHA HOLDS, a row a line (each cure after a commit that shows it red):
+- Row 161 (ef3b4134e): BUY, its coin and its price are one group on their plate and the word stands by its capitals as a word alone.
+- Rows 162, 163, D1, D3 (1a8cd41fb): the faces' rows are read from the kit's own pictures by the kit builder's one way (a row is the face's while its light is within 4 levels of the face's light where the walk stands); on a plate too low the word comes down until its capitals' top is on the face's first row; a counted plate ("1 of 3") stands by its capitals in the middle.
+- The table on the joined head (55bc59aef): `src/ui/part-edges.json` made anew (KIT 64's section.strip at 1896 x 198, chest.front.open, the new plate.boss_name.tall). This is what brings the chest's names back: G2 found the stale sizes.
+- (c), C12, P12 (2e88576ff red, fed72bf59): the lesson's plate is a frame in the register, so the rule of a word alone on a plate never reached it. `src/ui/tail-plates.json` `lines` names it a plate of one line; its word is set by its capitals in the frame's middle row, and the pieces on both sides of the word (key caps or the mouse or the ring, the trail) move with the word as one group so that the group's ink has its middle at the frame's. tests/ui/line-frames.test.ts: 80 words unmarked and 41 groups off before, 0 and 0 after.
+- (a) the upright Escaping (3d50615ae red, e89154606): the face's last row is one of which MORE than the share (0.4) is the face's. The upright strip's last row held exactly the share (light 26 beside the face's 31: no row of the face by the 4 levels). 12 words were short by that count: Escaping at Text 100, 125, 150 and nine section pills of the phones at Text 125; each goes up 1 px.
+- (b) (4fecd6597 red, 922606533): an icon and its word that stand alone in the middle of a plate are moved as one group so that their ink has its middle at the room's. `src/ui/part-edges.json` gains `ends` (a piece's farthest paint, read from the picture); `besideInk` tells the painter how far. tests/ui/beside-ink.test.ts: 2,143 of 3,630 groups stood over a pixel off before, 0 after. An icon of a plate's seat (the socket) is left alone.
+
+WHAT I MEASURED ON STILLS OF THIS TREE (my own probe: STATED until a reader reads it; the build before the merge of c688bbde, whose table is byte for byte this one's):
+- The chest summary's names: last row of the capitals y509 on the computer, y719 on the iPad: main's rows. Overflow: y503 and y747: main's rows. The iPad row is 1 px over reader 6's y720: by the picture the ribbon's face ends at y731, 2 rows before the row he counts on the still (y733); the lead ruled the picture's measure.
+- The upright Escaping: the same count of lit pixels in every row as on main fe55e8f6.
+- Across, ink's middle against the plate's middle (main, then this tree): Cancel +6.25, +0.25; Hold 1 -1.75, +0.25; Reroll 2 -1.75, -0.25; Banish 1 -1.25, +0.25; SETTINGS -0.5, +0.5.
+- SETTINGS, a reading for reader 7: the ink stands x584 to x980 on main (middle 782.5) and the iron plate's inner dark line stands at x251/252 and at x1312/1313 on the word's rows (y774), middle 782. His L322 R332 takes the left end at x262: that line is the stud's bracket, seen only on the studs' rows (y740, y810), and its twin on the right is x1302 to x1306. By either pair the word was within 1 px of the middle; it moves 1 px right with the rule and is not 5 px off.
+- The lesson's plate, sideways phone "Press Collect to take it.": capitals y1011 to y1044 on a face y990 to y1065: 21 over, 21 under (main: 14 and 28). Computer and iPad: looked at in the four windows on a sheet made by a script that proved each pair of stills differs.
+- The counter "1 of 3" (C19), by the lay: computer capitals y192 to y214 on a face y184 to y222 (8 and 8); iPad y309 to y338 on y297 to y350 (12 and 12).
+
+THE PLATES WHOSE FACE ROW MOVES BY THE PICTURE'S MEASURE (against the readers' stills): section.strip (iPad ribbon: last row y731, the still's count y733); stepper.plate (last row 780, reader 779); bar.escape.track upright (last row 586, as the reader, once the share is "more than").
+
+NOT MINE, NAMED TO THE KIT BUILDER (D2; the counting script's line "THE KIT'S ROWS", words short of 2 clear rows with the capitals on the face's first row): bar.escape.track 9 (1 to 3 rows short), chip 268 (3 and 5), key.wide 500 (1 to 8), pill.dark 3, pill.dark.plain 14 (1 and 2), pill.pale 75 (1 and 2: C21 "Holy" is one, its tail on the face's last row with the capitals on its first), plate.boss_name 126 (5 and 6), section.pill 123 (1 to 4), section.strip 152 (1 to 8), stepper.plate 112 (2 to 5).
+
+RULED AND LEFT: "+550" on the iPad war chest (the lead, 9:21: leave it; only the flag of the 5 rises over the figures).
+
+NOT DONE in this sha: H1 (a head's title on the window's middle), H2 (Skip of two lines), H3 (a boss name of two lines: the tall plate has no take yet), words_tall of the Escaping strip, reader 7's ten plates (his file did not reach my machine; asked of him), the two-line iron chip Evolved Forms, codex_bestiary's LAND RULE badge and Briar Snags under the panel's edge.
+
+FILES OUTSIDE MY OWN: src/ui/compose.ts and src/ui/paint.ts (lent by the lead). MANIFEST.json and CARRY.json not moved; no carried layout file moved. No ride's hash moves by this (only where words and icons are drawn).
+
 ## T52 CUT: the merge of main fe55e8f6 (round T51) over 46a3f3e0e, its whole run, the nine crops, and what two readers found on it (written 8:08 AM MT, Dec 6, 2026, clock read)
 
 THE SHA'S CODE: merge `c80739de7` (parents 46a3f3e0e and fe55e8f66; no conflict; git merged `src/ui/compose.ts` and `src/ui/paint.ts` by itself). No code of mine changed after c7100559c. This commit adds this entry only.
