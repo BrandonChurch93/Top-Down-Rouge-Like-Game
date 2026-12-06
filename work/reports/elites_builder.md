@@ -16,7 +16,7 @@ RED FIRST: 30643a3014bc205f9e35f5d52c92911a747a64f5 (the test alone). MEASURED o
 
 TESTS
 - lane-chevrons.test.ts, 5 new: the cards of way A, found by the code their Tell names, are the lash and the two rush cards the file names (a plan that gives another card the code turns it red); the Wolf below the veteran's level lays as many rushes as his Tell counts (the data's count of the mark) and each prints 'chevrons' on a box from the tick its tell began; the veteran lays one more and all print it; the Huntsman, plain and veteran, lays one, on the card's rectangle from his boots. The two older "no other card" tests now skip the three and hold 'lane' for every other rush.
-- lanes.test.ts moved with them: a rush of the two cards is expected to print the lash's word. MEASURED (the file as it stood at 30643a30 on the code of 61c04c81, 3:27 AM, then put back): 2 failed, 22 passed ("expected 'chevrons' to be 'lane'": Triple Briar Lunge, Glamour Spear-Vault), so that file was the second line that moves.
+- lanes.test.ts moved with them: a rush of the two cards is expected to print the lash's word. MEASURED (the file as it stood at 30643a30 on the code of 61c04c81, 3:26 AM, then put back): 2 failed, 22 passed ("expected 'chevrons' to be 'lane'": Triple Briar Lunge, Glamour Spear-Vault), so that file was the second line that moves.
 
 MEASURED on 61c04c81 (nothing else running on my machine; times by my clock)
 - The folder, tests/sim/enemies/elites, start 0.75: 49 files, 2,542 passed, 1 skipped, 0 failed. At start 1.00 (an overlay on src/data/settings.json, committed nowhere, put back): 49 files, 2,540 passed, 1 skipped, 0 failed.
@@ -30,7 +30,7 @@ DOES A STORED RIDE MOVE
 
 SEEN, one still (wide, LA2.1, step 5812, the first lunge's tell, the same ride before and after): before, the lane with a line across it; after, the same lane with two arrowheads along it. The two pictures differ inside a box of 151 by 217 px about the lane and nowhere else.
 
-READERS OF THE WORD (READ on this tree, not mine): src/scenes/level/footprint.ts `CUT_BEHIND` lists 'chevrons' beside 'lane' and 'stampede' (the scene builder's 3:09 AM mail: on his branch since 1ea9539d; main 054cb0ea reads ['lane', 'stampede'] by his word, STATED). src/sim/enemies/formation.ts `downAxis` asks `mark.kind === 'lane'` (l.202); by my reading of 3:20 AM it is asked of no elite's lane, and I did not run it against one. src/world/marks/numbers.ts holds the painter's row for the word. I found no bot that reads it (rg over src and tools for `mark.kind`).
+READERS OF THE WORD (READ on this tree, not mine): src/scenes/level/footprint.ts `CUT_BEHIND` lists 'chevrons' beside 'lane' and 'stampede' (the scene builder's 3:09 AM mail: on his branch since 1ea9539d; main 054cb0ea reads ['lane', 'stampede'] by his word, STATED). src/sim/enemies/formation.ts `downAxis` asks `mark.kind === 'lane'` (l.202); by my reading it is asked of no elite's lane, and I did not run it against one. src/world/marks/numbers.ts holds the painter's row for the word. I found no bot that reads it (rg over src and tools for `mark.kind`).
 
 PICKS: 83 (play.ts 57, cards.ts 24, reads.ts 1, way.ts 1), one more than ELITES 41.
 NOT DONE: lands 5 and 6 of the looking row (next); the whole run; a still of the Huntsman's lane (land 7 not ridden).
