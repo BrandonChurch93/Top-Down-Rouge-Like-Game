@@ -382,9 +382,44 @@ export function densestSpot(f: Fire, radius: number, skipSpots: readonly Vec[] =
   return best?.spot;
 }
 
-/** The knight's facing as an angle. */
+/**
+ * A PROOF, NOT A HAND-IN (the lead's order of Dec 5, 2026, 4:46 PM MT; Brandon's word of 4:36 PM MT): the
+ * direction the knight's forward weapons take, of length 1. GAME-PLAN-systems.md l.92: "Facing is the last
+ * direction ridden; he keeps it while standing still. Forward weapons use it." Until this proof it was one
+ * of two sides (rider.facing, the side his PICTURE shows: BALANCE-feel.md l.263).
+ *  - Where the player tells a side (rider.faceTold, R101; SYS l.93), that side, as before.
+ *  - Else the direction last ridden, as the rider keeps it: rider.own.dirX and dirY. THIS IS THE DOOR OF THE
+ *    PROOF ALONE: those two are the rider module's private state and no word of the contract; a hand-in
+ *    asks the contract for the word.
+ *  - Where the rider keeps none (a state no rider module made), the side as before.
+ * At a run's start the rider keeps (1, 0): to the right.
+ */
+export function facingDir(state: State): Vec {
+  const r = state.rider;
+  if (r.faceTold === undefined) {
+    const x = r.own['dirX'];
+    const y = r.own['dirY'];
+    if (typeof x === 'number' && typeof y === 'number' && (x !== 0 || y !== 0)) return { x, y };
+  }
+  return { x: r.facing, y: 0 };
+}
+
+/** The knight's facing as an angle: of facingDir. A direction along the field's width is 0 or half a turn, bit for bit as before the proof. */
 export function facingAngle(state: State): number {
-  return state.rider.facing === 1 ? 0 : Math.PI;
+  const d = facingDir(state);
+  if (d.y === 0) return d.x > 0 ? 0 : Math.PI;
+  return atan2(d.y, d.x);
+}
+
+/**
+ * How far from a place, along a direction of length 1, the view's rectangle ends (the proof: the Sunderlance's
+ * line "ends where it leaves the view", on any facing). Along the field's width it is the sum it was.
+ */
+export function toViewEdge(state: State, from: Vec, d: Vec): number {
+  const v = state.view;
+  const alongX = d.x > 0 ? (v.x + v.w / 2 - from.x) / d.x : d.x < 0 ? (v.x - v.w / 2 - from.x) / d.x : Infinity;
+  const alongY = d.y > 0 ? (v.y + v.h / 2 - from.y) / d.y : d.y < 0 ? (v.y - v.h / 2 - from.y) / d.y : Infinity;
+  return Math.min(alongX, alongY);
 }
 
 // ---------------------------------------------------------------------------------------------------

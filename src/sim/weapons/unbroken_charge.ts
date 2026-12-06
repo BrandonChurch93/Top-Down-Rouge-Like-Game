@@ -6,7 +6,7 @@
 import { proseNumber } from '../../data/index';
 import type { AnyShape, Json } from '../contract/index';
 import {
-  animScale, beat, byNearThenOld, cycle, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList,
+  animScale, beat, byNearThenOld, cycle, dist, facingDir, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList,
   ownNumber, periodS, push, row, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -28,6 +28,8 @@ function rideClock(f: Fire, couchFrom: number): number {
 
 function tick(f: Fire): void {
   const r = f.state.rider;
+  // THE PROOF (frame.ts, facingDir): the lanes lie on the direction last ridden, not on one of two sides.
+  const way = facingDir(f.state);
   const couch = couchClock(f);
   rideClock(f, couch.from);
   const cooldown = row(f, 'cooldown_s');
@@ -63,7 +65,7 @@ function tick(f: Fire): void {
     const reach = sized(f, row(f, 'couch_length_L'));
     show(
       f, `couched@${since}`,
-      { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + r.facing * reach, y1: r.pos.y, r: sized(f, num('w_lance_lane_width_L')) / 2 },
+      { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + way.x * reach, y1: r.pos.y + way.y * reach, r: sized(f, num('w_lance_lane_width_L')) / 2 },
       { from: since, until: f.now, phase: 'armed' },
     );
   }
@@ -76,7 +78,7 @@ function tick(f: Fire): void {
   const scale = animScale(periodS(f, cooldown), times.end);
   const half = sized(f, num('w_lance_lane_width_L')) / 2;
   const length = sized(f, couched ? row(f, 'couch_length_L') : nums('w_lance_jab_length_L').at(-1)!);
-  const lane: AnyShape = { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + r.facing * length, y1: r.pos.y, r: half };
+  const lane: AnyShape = { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + way.x * length, y1: r.pos.y + way.y * length, r: half };
   const hitFrom = startAt + f.ctx.ticks(times.from * scale);
   if (f.now < hitFrom) {
     // The manager's BUILD-37, 9 (a), of Dec 3, 2026: "the fusion shows its wind-up as its parents do"
@@ -94,8 +96,8 @@ function tick(f: Fire): void {
     const taken = ownList<number>(f.own, 'hitIds');
     // For the scene (contract 3, W1): the lane while the thrust hits, from the knight to its end, as the Lance's.
     show(f, `lane@${startAt}`, lane, { from: hitFrom, until: startAt + f.ctx.ticks(times.to * scale) - 1 });
-    const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half)).sort(byNearThenOld(r.pos));
-    strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half));
+    const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, r.pos.x + way.x * length, r.pos.y + way.y * length, half)).sort(byNearThenOld(r.pos));
+    strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, r.pos.x + way.x * length, r.pos.y + way.y * length, half));
     const most = couched ? Infinity : 1 + num('w_lance_jab_pierce');
     for (const e of inLane) {
       if (taken.length >= most) break;

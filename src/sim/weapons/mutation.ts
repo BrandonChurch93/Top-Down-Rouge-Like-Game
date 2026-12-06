@@ -13,7 +13,7 @@ import { fusions, weapons as weaponRows } from '../../data/index';
 import { clipWalls, cutFrom, shapeBox, stepSeconds } from '../contract/index';
 import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, Solid, State, Vec } from '../contract/index';
 import {
-  addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, foes,
+  addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, facingDir, foes,
   freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, mutationId, nearestFirst, num,
   noteSmite, nums, ownList, ownNumber, push, pushEnd, show, smites,
 } from './frame';
@@ -431,7 +431,9 @@ function storm(m: M, stage: number, own: JsonObject): void {
   const at = m.state.rider.pos;
   // The gallop: forward travel at the threshold or over, unbroken for gallopS.
   const r = m.state.rider;
-  const forward = ((r.pos.x - r.prev.x) * r.facing) / stepSeconds();
+  // THE PROOF (frame.ts, facingDir): forward is along the direction last ridden, not along one of two sides.
+  const way = facingDir(m.state);
+  const forward = ((r.pos.x - r.prev.x) * way.x + (r.pos.y - r.prev.y) * way.y) / stepSeconds();
   if (forward < minSpeed!) delete own['gallopFrom'];
   else own['gallopFrom'] = ownNumber(own, 'gallopFrom', m.now);
   const galloping = typeof own['gallopFrom'] === 'number' && m.now - own['gallopFrom'] >= m.ctx.ticks(gallopS!);
