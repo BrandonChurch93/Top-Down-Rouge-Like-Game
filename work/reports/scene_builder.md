@@ -3,6 +3,76 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## T51 rev 3: the elite's bar a few pixels over his drawn body at every view (Dec 6, 2026, 3:08 AM MT by my clock)
+
+Branch `agent/scene-line-wall`, HEAD `faab4bd031569c7bf9d6a611c91b4f79d317e77e`, over rev 2 (a2024e62, taken 2:10 AM). It holds main 054cb0ea (`git merge-base --is-ancestor`: 0; `git ls-remote` reads main at 054cb0ea at 3:08 AM) and `agent/contract-t51` 6b6654e5 as rev 2 did; no merge in this rev. `src/data/MANIFEST.json` is not moved. Order: the lead's ruling of 12:57 AM point 3, forwarded by the elites builder at 2:10 AM ("the bar sits a few pixels over the top of his drawn body at every view").
+
+### What it holds (red first: f8f3e72f; cures 27b8d0bd, 87fc38f7; the test's print faab4bd0)
+
+1. THE BAR'S REST. An elite's, a giant's or a boss's bar stands one gap (the mark's own fill-height, what it has always kept over a top) over the highest the body is DRAWN while it walks and while it stands. The painter is asked once a look, form, radius and painter: a second of whole steps walking and a second standing (`model.ts` `restTopOf`, `REST_SPEEDS`; `measure.ts` `drawnTopOver`, class `Drawn`). Where a painter lays nothing the old one top stands (`bodyTopL`, then the class's length).
+2. IT HOLDS STILL over a walk and a rest: no hop with the stride.
+3. IT IS LIFTED only where a pose is drawn nearer the mark's lower edge than the mark's dark rim (`bodies.ts` `paintedHealthBarRim`), and then stands the gap over him as drawn. The mark's lower edge is read off the painter (`measure.ts` `lowUnder`): the painted mark's lower edge is not its top mirrored (a pose touched it by 0.006 L before that).
+4. The damage numbers and the cues of such a body start over the resting bar, as before over the one top.
+5. The moment the painter is asked for in the draw is `state.clock.tick + shareOf` (the view's `sink.now`): no machine clock.
+
+### MEASURED
+
+- `npx tsc --noEmit -p .` on faab4bd0: exit 0.
+- `BAR_SAY=1 npx vitest run tests/scenes/level/bar-over-body.test.ts` on faab4bd0, alone, the data as it stands: 1 file passed, 3 tests passed. Its print (the stored ride `replays/la1-1-none-seed-0.json` laid at ZOOM_NONE by name, 80 px a length, the real painters of the packs la1 and common):
+  - Ironclad Captain (namedElite, body 276, radius 0.43 L, 5152 steps, 3428 walking): walking, the mark stands 7.1 to 30.7 px over him (steps 5540 and 7622, the world's ticks 5420 and 7462); nearest of all steps 2.8 px; pushed off its rest on 235 steps, the most 41.1 px at step 5939 (tick 5819, the strike of Shield-Wall Rally).
+  - Boar Raider (elite, body 655, 60 steps, all walking): 7.7 to 26.2 px; pushed off its rest on 0 steps.
+  - The gap is 0.101 L = 8.1 px. On the old model.ts (the red, f8f3e72f) the Captain walked at least 0.603 L = 48 px under the mark.
+- `nice -n 15 npx vitest run tests/scenes` whole on 87fc38f7 at a view of 1.00: 157 files passed, 841 tests passed, 0 failed (2:51:58 to 2:55:41 AM). Alone on my machine.
+- The same with `field_zoom_start` 0.75 laid over `src/data/settings.json` (committed nowhere, put back; `git status --short` empty), on the code of 87fc38f7 before its commit: 156 files passed, 1 failed; 839 tests passed, 2 failed, both the two stored rides of `marks-under-rider.test.ts` that are red at 0.75 since rev 1 (rule 10 of addendum 036: the rides are stored anew on the T50 trial) (2:49:01 to 2:51:43 AM).
+- The quick list on 87fc38f7: 355 files passed; 4897 passed, 1 expected fail, 44 skipped, 0 failed (2:56:12 to 3:04:31 AM). Alone.
+- `npm run build` on 87fc38f7: exit 0; dist/ 3727 files, 137,124,292 B; outside addresses 0; paths not relative 0.
+- faab4bd0 over 87fc38f7 changes `tests/scenes/level/bar-over-body.test.ts` alone (two words more in its print: the world's tick and the body's id); that file and tsc were run on it, the three runs above were not run again.
+- PICKS of `src/scenes/level` and `tests/scenes/level` by `node tools/picks.mjs`: 205 (202 before this rev). `work/PICKS.md` put back.
+- Free disk: 3,216 MB (`df -m /home/user`, 3:08 AM).
+- NOT RUN: the whole `npm test` (by the gate ruled for T50: tsc, tests/scenes whole, the quick list, build). No ride (`npm run bots`, the play proof).
+
+### The stills (out/work/scene/bar/, main 054cb0ea in each name; none committed)
+
+Made by `node src/scenes/level/dev/turn-strip.mjs --ride replays/la1-1-none-seed-0.json --window wide --id 276 --tick T --still --main 054cb0ea --out out/work/scene/bar`: the dev page with the game's packs entered plays the stored ride's inputs on the real rules, 1920 by 1080, 80 px a length. STATED of the door: it draws by the page's `png(0, …)`, the picture of the tick's beginning; and the page does not hold the ride's checkpoints (`tools/view.mjs --replay` refuses this ride on this tree, "1 of 18 equal": the stored rides are stale until rule 10), so it is the ride the test rides, not the one recorded.
+
+- `captain-bar-t5420-wide-{100,400}` (sha256 26b4bf67…, 41c47cff…): the Captain walking at the right edge of the window, shield forward, sword low. The bar stands close over his plume, clear of it, whole and red. Read off the picture: 14 px from the last red row of the fill to the first near-black row under it (the mark's lower rim and the body's gold outline lie inside those 14). FAULT SEEN: none of the bar; the 400 crop is cut by the window's edge because he stands at it.
+- `captain-bar-t7462-wide-{100,400}` (3d3ef00c…, 37a93c10…): the Captain in a low stride of his walk in a crowd of hounds, a shock ring at his feet. The bar is higher over him here (27 px read the same way): this is the far end of the walk, the price of a bar that does not hop. FAULTS SEEN: a hit spark and a hound and a grey heap lie in the space between bar and head, and the spark is drawn over the bar's middle; a second bar (another elite's) stands left of it at the same height over a horseman.
+- `captain-bar-t5819-wide-{100,400}` (7b2f1789…, b8310ed3…): the strike of Shield-Wall Rally, sword raised over his head, the ring of the rally about him. The bar is lifted and stands clear over the sword's tip (18 px read the same way); it does not lie on the weapon. Against t5420 it is 41 px higher over his feet: that is the hop.
+- STATED: the three readings in px are a script's reading of one column band of each still (red rows, then near-black rows), a probe of mine and no test; the test's figures above are the MEASURED ones.
+- NOT MADE: a still on the upright phone and one of the Houndmaster (the elites builder's two sightings); the test holds every view by `windowPx` of the three Phase 1 windows on the demo state.
+
+### PICKS (205; new in this rev, all in `src/scenes/level/model.ts` and `bodies.ts`)
+
+- "a few pixels" = the gap the mark has always kept: one fill-height of the mark (0.101 L at radius 0.43 L).
+- "the top of his drawn body" = the highest he is drawn walking and standing; a pose is read alone only where it reaches the mark.
+- The rest is asked over one second of whole steps a speed (`2 × ticksOf(1)` askings a look, once).
+- The threshold of a lift is the mark's dark rim.
+- The rest's speeds: undefined (he walks) and 0 (he stands).
+
+### QUESTION, with my pick
+
+BUILD-37 point 5 (the manager: "one number a body (its highest drawn top over all its poses), the bar above it, the same for every pose", "neither lies on a raised weapon nor hops") and the ruling of 12:57 AM cannot both hold: over all poses the Captain's one top is 1.964 L, 48 px over his walking head. MY PICK, built: the bar never lies on a raised weapon and hops only in a raised pose (235 of the Captain's 5152 steps, up to 41 px). The other way (never lift: the bar holds still always and the raised sword is drawn across it) is one line of `model.ts` (`healthLift` returns the rest alone).
+
+### TOLD to other parts
+
+- BODY PAINTERS are now asked OUTSIDE the draw too, on a measuring sink (`measure.ts` `drawnTopOver`; a test tells it by `measuresTop(sink)`), with an item that is no body of the state (id 0, no moments) and with `now` 0 to `ticksOf(1)`. STATED (grep of `src/world/bodies`, not run): the world's body painters keep no memory between askings.
+- `tests/world/bodies/big/mark.test.ts` (the world's) still holds `paintedHealthBarLiftOver` over the ONE top; the scene now uses that only where a painter lays nothing. The test is green and not mine to change.
+- Three spy painters of my own tests now count the draw's askings alone (`seam.test.ts`, `seam-bodies.test.ts`, `mark-line.test.ts`).
+- The elites builder's line of 3:07 AM ('chevrons' for three more cards; his pick: list 'chevrons' beside 'lane' in `footprint.ts`): it is listed since 1ea9539d on this branch (`CUT_BEHIND = ['lane', 'stampede', 'chevrons']`); main's file has not got it yet. Answered to him.
+- The contract builder's clause on a show (03962d7b, 3:01 AM): it stands as he wrote it. Answered to him.
+
+### CORRECTION, mine
+
+My line of 2:48 AM to the sixth reader ("the dim 164 and 96 are the field's damage numbers, mine") was STATED from a crop and was wrong: I had not read the layout files. The lead's reading of 3:02 AM is right (pieces of the layouts' stand-in field). Told to the sixth reader.
+
+### NOT DONE, in my order
+
+1. The lead's row of 3:02 AM (2): the test on a real ride whether a number of the field is drawn under a halting screen (Level Up hand, chest, evolution reveal, evolve or fuse choice, banish prompt, lost-controller prompt). Next.
+2. Pyre Nova's ring on the ground (the effects painter, 2:18 AM).
+3. Rune Stones: `stoneBounce` and the way of a flying circle (the effects painter, 2:47 AM).
+4. `WeaponShape.show` read by the scene (when 03962d7b is on main); Hazard.mouth and Hazard.flown (when J2b's are on main).
+5. The pennant's size with the effects painter; 6/7/8 px by 1 of 255; O1693; the lords' bolt still; the Skylord block row; the spent rows; the rest of R95.
+
 ## T51 rev 2: a short show runs out where the world stands, the Level Up ring on the ground, level.ground named a fallback (Dec 6, 2026, 2:07 AM MT by my clock)
 
 Branch `agent/scene-line-wall`, HEAD `a2024e62f607eada13ef4641bc0d187d3a30b495`, over rev 1 (220e9ff7). It holds main 054cb0ea and `agent/contract-t51` 6b6654e5, as rev 1 did; no merge in this rev. `src/data/MANIFEST.json` not moved.
