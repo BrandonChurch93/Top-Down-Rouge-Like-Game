@@ -2,6 +2,64 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 6, 2026, 4:13 AM MT: T51 HAND-IN: the merge of the landed main 06f459f6, measured on the landed data (0.75)
+
+Branch `agent/rider-field-pike`. Over B T51 1 (646460d9, taken by the lead 3:04 AM for the round after T50):
+- 449228ee: three more open loops of my tests bounded, each failing by name past its bound
+  (tests/sim/rider/walls.test.ts, tests/sim/rider/face-told.test.ts, tests/sim/field/contract3.test.ts, the last
+  by `food_field_cap`); no rule moved.
+- e2625d99: the merge of origin/main 06f459f606e86668a4520d2e1f8d8023a53359e4 (the landing of T50, the lead's
+  mail of 3:29 AM), clean, no conflict, with the trailer; never rebased, never forced.
+- ea696f25: src/sim/rider/field-zoom.ts, two comments say the data as it landed (field_zoom_start is 0.75 and is
+  read plainly); no code moved.
+- this report.
+src/data untouched in every commit of mine; src/data/MANIFEST.json not moved by me (it moved by the merge of main
+alone). Nothing of work/PICKS.md in my commits.
+
+WHAT THE HAND-IN HOLDS FOR T51 (the detail of each in the entry below): the bound of the loop of
+tests/sim/rider/camera.test.ts; B PIKE 1 (`within()` of src/sim/field/barriers.ts); THE BAND OF A RING IS CLEAR
+(`clearBand` of src/sim/field/index.ts, tests/sim/field/ring-band.test.ts); the three loops above; the two
+comments; the merge.
+
+MEASURED on ea696f25c1ac0403aa08bb9cfec5bfac21a02597, in my first clone, each run alone and niced (nice -n 15),
+GIT_NO_LAZY_FETCH=1, the data as landed (the level's view starts at 0.75, no overlay laid):
+- `npx tsc --noEmit`: exit 0 (3:31:18 to 3:31:32 AM).
+- my folders and the neighbours of the band, `npx vitest run tests/sim/rider tests/sim/field tests/sim/chests
+  tests/sim/integration tests/sim/loop`, 3:31:32 to 3:47:09 AM: 141 files passed, 0 failed; 2,414 passed,
+  6 expected fail, 33 skipped, 4 todo (2,457); 935.09 s; exit 0.
+- `npm run build`: exit 0 (3:47:09 to 3:47:29 AM).
+- the stored rides, `node tools/replay.mjs replays/*.json judged/*.json`, 3:47:29 to 3:54:28 AM: "10 of 10
+  replays equal at every checkpoint and at the end"; exit 0. NO STORED RIDE'S HASH MOVES by the bound, the pike's
+  `within()` or the band: replays/la1-1-all-seed-0 (92507e1495889185), la1-1-death-revive (a405d6f7aae0be0e),
+  la1-1-death (d2503c8b05b5477c), la1-1-none-seed-0 (45b4f32ef2b7a506); judged/la1-1-none-seed-20261202-ipad
+  (87006cd6c5feafad), -phone-sideways (9671c322c657ee23), -phone-upright (d7495056dbfcf593), -wide
+  (bb58bf45e5357b23), la1-1-none-seed-20261203-phone-upright (66cfa7a721cd5f58), -wide (9e74c482a3d864f5).
+- the rest of the lead's quick list (work/INTEGRATION.md l.1059; tests/sim/integration, tests/sim/loop and
+  tests/sim/rider/walls-clip.test.ts rode in the run above), `npx vitest run tests/sim/contract tests/sound
+  tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts`, 3:55:09 to 4:00:55 AM: 87 files
+  passed, 0 failed; 671 passed; 342.63 s; exit 0.
+- where a locked ring is raised beside my band, `npx vitest run tests/sim/boss tests/scenes/level tests/bots`,
+  4:00:55 to 4:12:47 AM: 417 files passed, 0 failed; 5,465 passed, 21 skipped, 11 todo (5,497); 710.69 s; exit 0.
+Both git statuses after the runs: clean.
+
+The contract builder's word of 2:51 AM (the bed's rider looks a quarter of the view's narrower side, on
+agent/contract-t51 220c1f14): not on this tree (it is not on main 06f459f6); my four files it named
+(field-zoom-level-ipad, -phone-sideways, -wide, field-zoom-ring-ride) are green here on the bed as landed, and
+UNKNOWN by me over its sha. A number of mine that goes red on the round's tree is mine to mend as a child over it.
+
+PICKS: nine marks, unchanged since B T51 1: src/sim/field/barriers.ts 1 (`within`); src/sim/field/index.ts 8
+(clearBand; the seven of my mail of 12:52 AM, approved 12:53 AM, and the centre of a pickup and a chest, approved
+3:04 AM).
+
+NOT RUN: the whole `npm test` on the merge (the lead's ruling of 3:31 AM and 3:36 AM: no owner runs it before
+the hand-in; the quarters ride it on the cut's head); `npm run bots`; the play proof; no still or film made.
+The last whole run of mine is 832499f9's, before the merge, on the old main's data (the entry below).
+
+DISK: 1.6 GB free of 25 after the runs (df, 4:12 AM; said to the lead 3:31 AM, answered: merge in the first
+clone, no new clone). Thrown away for room: my old stills (dk-screens) and the second clone's dist/ and out/; no
+file of the repo. All runs of this entry rode in the first clone.
+
+
 ## Dec 6, 2026, 3:03 AM MT: B T51 1: the bound of the loop, B PIKE 1, and THE BAND OF A RING IS CLEAR
 
 (First written 1:44 AM, while the whole run rode; its figures and the last lines were set in at 3:03 AM.)
