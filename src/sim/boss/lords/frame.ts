@@ -10,7 +10,7 @@
 // `bossOpen`), the same payment through the cards, the same record of a body that left. What a lord needs and
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, hitKindTold, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
 import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
@@ -1760,6 +1760,9 @@ function moveLord(state: State, ctx: Ctx): void {
  * place of the event's own, never the request's object. Absent when the hit has no place of its own, and on
  * every hit whose source is not an enemy, whatever its request holds"): a foe's blow that names its place has
  * it copied into a place of the event's own; the knight's hit says none, so no event of his moves.
+ * And `kind` (T51; events.ts, enemyHit; game-plan/SOUND.md l.166 "no sound for a tick of damage"): the
+ * request's own word on the event only where it says 'status', absent on every blow, by the contract's one
+ * reading (hits.ts, hitKindTold).
  */
 function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
   if (dealt <= 0) return;
@@ -1769,6 +1772,7 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
     ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
     ...(hit.source === 'enemy' ? { source: 'enemy' as const } : {}),
     ...(hit.source === 'enemy' && hit.from !== undefined ? { from: { x: hit.from.x, y: hit.from.y } } : {}),
+    ...hitKindTold(hit),
   });
 }
 

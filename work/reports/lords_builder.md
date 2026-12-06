@@ -3,6 +3,46 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 52, ONE LINE (frame.ts, emitHit) AND ITS TEST: a hit on a lord says when it is a tick of a status
+
+Written 2:20 AM MT, Dec 6 (clock read). Over LORD 51 eb405745644b0aa991a62e1509d1b3ab3c7340d2 and the contract's
+agent/contract-t51 07facf730d531c23977046f0152289fd1a2c9d80; main is 054cb0eab64119687111e5304adfd9751b198574
+still by ls-remote at 2:20 AM MT (T50 not landed).
+
+THE ROW: the contract builder's mail of 1:57 AM MT (the lead's order to build of 1:48 AM, on his yes of Dec 5,
+10:05 PM to the sound builder): the event enemyHit carries `kind: 'status'` on a tick of a status, absent on
+every blow; "YOURS, one place: the event of src/sim/boss/lords/frame.ts"; "Red first, one line, in your T51
+rev over this sha". The plan: game-plan/SOUND.md l.166.
+
+- THE MERGE: agent/contract-t51 07facf730d531c23977046f0152289fd1a2c9d80 into agent/lords-held over LORD 51
+  eb405745 (merge f3e5e8e7, the trailer once). It brings the contract's T50 line too (51 commits over main
+  054cb0ea, 47 files). No conflict.
+- RED FIRST, MEASURED on that merge, tests/sim/boss/lords/hit-kind-told.test.ts (10 tests): 9 of 10 red.
+  Clause 1, by the door (boss.damage), each of the eight lords: "kind 'status': expected [ 'amount', 'crit',
+  'id', 'pos', ...(3) ] to deeply equal [ Array(8) ]". Clause 2, the real loop, Vane of LA1.10 with a Bleed
+  and a Burn laid by the weapons' own words and no weapon in the knight's hand, 195 ticks: 48 hits on him (36
+  of the greatsword's Bleed, 12 of the fireball's Burn), with kind 'status' 0.
+- THE CURE, src/sim/boss/lords/frame.ts, emitHit: one line, "...hitKindTold(hit)", the contract's one reading
+  (src/sim/contract/hits.ts), and its import. GREEN: 10 of 10; on the real loop 48 of 48 with kind 'status',
+  0 strays by the contract's guard (hitKindStrays); a request that says 'direct', 'area' or no kind sends no
+  key `kind`. TEETH (by hand, laid back from a kept copy): the word copied whatever it says: 8 of 10 red,
+  "kind 'direct': expected [ Array(8) ] to deeply equal [ 'amount', 'crit', 'id', 'pos', ...(3) ]".
+  hit-flags.test.ts and hit-from.test.ts (the event's other keys, "nothing else is added") green beside it.
+- NO PICK: the key, its word and its one reading are the contract's.
+- MEASURED on this tree: tsc --noEmit exit 0; my folder with the ridges' and shards' tests, 86 files, 1350
+  passed, 0 failed, 11 skipped, 123.76 s; the four whole rides ALONE 2:07 to 2:20 AM MT: 63 passed, 14
+  skipped, 0 failed, 773 s; their 84 lines equal to LORD 51's, sorted, 84 of 84 (so the contract's line of
+  T50 moved none of them, and no tick of a played fight moved by the key).
+- THE WHOLE RUN OF LORD 51 (eb405745, before this merge), ALONE, 12:48:51 to 2:02:08 AM MT: npm test exit 0,
+  1464 files passed, 0 failed; 23584 passed, 10 expected fail, 102 skipped, 15 todo (23711); 4387.97 s;
+  npm run build exit 0, dist 3727 files, 137094532 bytes.
+- NOT RUN at the time of this writing: the whole `npm test` and `npm run build` on this sha (they follow,
+  alone); tests/sound/ticks.test.ts (the sound's, agent/sound 19b78267, not on this branch: STATED by its
+  owner to be green only with the enemies', the boss's and the lords' senders in one round); the bed's
+  asking of hitKindStrays over the whole rides other than by the whole run to come; nothing at
+  field_zoom_start 0.75; a browser.
+- PICKS: 0.
+
 ## LORD 51, ONE CURE (frame.ts) AND ITS TEST: the pike rows of a lord HELD in his recovery stand with it
 
 Written 12:47 AM MT, Dec 6 (clock read). On b4f3b956a4215184bfff7ef867d5e235cb1e8467 (LORD 50, which holds
