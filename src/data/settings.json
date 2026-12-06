@@ -3935,6 +3935,20 @@
     "unitInValue": "s",
     "value": 0.15
   },
+  "level_up_pip_breath_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 s",
+    "unitInValue": "s",
+    "value": 1.2
+  },
+  "level_up_rays_turn_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "48 s",
+    "unitInValue": "s",
+    "value": 48
+  },
   "level_up_reduce_motion_fade_s": {
     "kind": "number",
     "parsed": true,
@@ -3959,9 +3973,9 @@
   "level_up_sparks_from_s": {
     "kind": "number",
     "parsed": true,
-    "raw": "0.08 s",
+    "raw": "0.28 s",
     "unitInValue": "s",
-    "value": 0.08
+    "value": 0.28
   },
   "level_up_sparks_most": {
     "kind": "number",
@@ -3972,9 +3986,9 @@
   "level_up_sparks_s": {
     "kind": "number",
     "parsed": true,
-    "raw": "0.70 s",
+    "raw": "0.50 s",
     "unitInValue": "s",
-    "value": 0.7
+    "value": 0.5
   },
   "level_up_tools_fade_s": {
     "kind": "number",

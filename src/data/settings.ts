@@ -588,6 +588,8 @@ export type SettingName =
   | "level_up_long_press_s"
   | "level_up_number_roll_from_s"
   | "level_up_number_roll_s"
+  | "level_up_pip_breath_s"
+  | "level_up_rays_turn_s"
   | "level_up_reduce_motion_fade_s"
   | "level_up_reduce_motion_input_opens_s"
   | "level_up_ring_s"

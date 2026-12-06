@@ -15,7 +15,8 @@
       "kit/addenda/038-level-up-keeps-one-margin.md",
       "kit/addenda/039-a-small-bar-lifts-over-a-long-pose.md",
       "kit/addenda/041-a-marker-for-a-hidden-danger-mark.md",
-      "kit/addenda/043-a-results-screen-rises.md"
+      "kit/addenda/043-a-results-screen-rises.md",
+      "kit/addenda/044-the-level-up-paint-keeps-time.md"
     ],
     "addendaSetAnew": [
       {
@@ -26,6 +27,24 @@
         "file": "kit/addenda/031-the-fields-view-starts-closer.md",
         "line": 11,
         "name": "field_zoom_start"
+      },
+      {
+        "by": {
+          "file": "kit/addenda/044-the-level-up-paint-keeps-time.md",
+          "line": 13
+        },
+        "file": "kit/addenda/037-level-up-is-a-moment.md",
+        "line": 18,
+        "name": "level_up_sparks_from_s"
+      },
+      {
+        "by": {
+          "file": "kit/addenda/044-the-level-up-paint-keeps-time.md",
+          "line": 14
+        },
+        "file": "kit/addenda/037-level-up-is-a-moment.md",
+        "line": 19,
+        "name": "level_up_sparks_s"
       }
     ],
     "addendaWordsRead": [
@@ -132,7 +151,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 77,
+    "planFilesRead": 78,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -141,7 +160,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1353,
+    "settings": 1355,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 129,
@@ -176,18 +195,19 @@
       "kit/addenda/034-the-review-copy-opens-closer.md": 1,
       "kit/addenda/035-the-start-value-is-three-quarters.md": 1,
       "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md": 11,
-      "kit/addenda/037-level-up-is-a-moment.md": 30,
+      "kit/addenda/037-level-up-is-a-moment.md": 28,
       "kit/addenda/038-level-up-keeps-one-margin.md": 1,
       "kit/addenda/039-a-small-bar-lifts-over-a-long-pose.md": 2,
       "kit/addenda/041-a-marker-for-a-hidden-danger-mark.md": 2,
-      "kit/addenda/043-a-results-screen-rises.md": 3
+      "kit/addenda/043-a-results-screen-rises.md": 3,
+      "kit/addenda/044-the-level-up-paint-keeps-time.md": 4
     },
-    "settingsFromAddenda": 72,
+    "settingsFromAddenda": 74,
     "settingsFromProse": 167,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1329,
+    "settingsParsed": 1331,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 16,
@@ -342,7 +362,7 @@
     },
     "wordOverrideRows": 1
   },
-  "dataSetHash": "24c5e9318fd13985ad20f2c309c146836ef51f9a9a81809f97af5bb84e2da6fe",
+  "dataSetHash": "133022e5c3c785c4268157044180b2667a52f00a4d95a51affffc7837d3a38de",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -395,7 +415,7 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "60fb246a8ca65cb018e8093df5d036874cd17cddd5f2b0699e31411fdfa7a64c",
+    "provenance/settings.json": "70603e3811c6d374c2cc17dcb5631b342465e58145ada90bed237b87eacd9b63",
     "provenance/sound-ends.json": "e3b00f69c8ac909c71fc1a1d70b30153848811c466e80a63a8ac664b05302455",
     "provenance/sound-triggers.json": "1948f78befd898d3e4697ccb137de3b04816aa8903728de269b4dc0ee90edd43",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
@@ -406,7 +426,7 @@
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "f7015ff8a5a7f413c71bd939c0335eac34d49310b1e541f221a0ddf1502cc0f3",
+    "settings.json": "86b180e78f27d530151db162e9c7c6b1f4cef7ceb018531e8702df2a37bfb706",
     "sound-ends.json": "213c94c81e00c782ad8564eea6b08bc958c74c0ededfb5f71799edf9a12c235c",
     "sound-triggers.json": "ef06c461202ca98a29371d4439ec8bcdfc5d6fc6f5ca01c44c3d38e909ef810b",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -436,7 +456,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "1a83827faa7b16f11a28f20f6e7d73b8130ec744ef130d7bf99639c30eab901f",
+  "provenanceHash": "80aafa8b7ab9f505114a2a46e96ee24120640045ce03f4fdd0f688ef8668ab24",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -773,6 +793,11 @@
       "bytes": 6196,
       "sha256": "99b2366dfb7cfa859c8735148a0925db3928f949048e8caf1e5238fe4d37e98f"
     },
+    "kit/addenda/044-the-level-up-paint-keeps-time.md": {
+      "atPlanCommit": false,
+      "bytes": 6341,
+      "sha256": "4bd49acbfb555ad8bab4e3312feac7d2628b7f67ca7c5f55859917ca30efc656"
+    },
     "references/kit/kit_parts.json": {
       "atPlanCommit": true,
       "bytes": 144020,
@@ -838,7 +863,7 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "3c83a5ec2731634d7d853415f218295832d9092e2679001542e23ab91b484eef",
+    "settings.ts": "31d9ac4465214cd6d1c2ad58508f7857c4d06038474f76ceebd85a8113881c15",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "784650bb76474f18a13ecd3bc989efe0beca7ddf141e784797d7bcc5eb1ea2e2",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",

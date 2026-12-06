@@ -1,7 +1,7 @@
 // How a test of tests/data reads the list of settings an addendum of the kit lays, by the addendum's own row of
 // pipeline/addenda.where.tsv: its file, its heading, every line `name` = value under it, and the made data's
 // entry and source for each. Shared by the tests of the addenda's own settings (level-up-settings.test.ts for 037
-// and 038, bar-lift-and-marker-settings.test.ts for 039 and 041, results-settings.test.ts for 043). No name and no number of an addendum is typed
+// and 038, bar-lift-and-marker-settings.test.ts for 039 and 041, results-settings.test.ts for 043, level-up-paint-settings.test.ts for 044). No name and no number of an addendum is typed
 // here: a test names the addendum by the number its file's name opens with, and reads the rest.
 import { readFileSync } from 'node:fs';
 import { expect } from 'vitest';

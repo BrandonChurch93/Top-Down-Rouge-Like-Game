@@ -2,6 +2,37 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 11:59 AM MT: DV-T53m, THE FOUR SETTINGS OF ADDENDUM 044 (the Level Up paint keeps time), RED FIRST: two new, two of 037 set anew; THE DATA SET MOVES to 133022e5
+
+src/data/MANIFEST.json MOVED. Data set 133022e5c3c785c4268157044180b2667a52f00a4d95a51affffc7837d3a38de (before: 24c5e931…a6fe). Settings 1,355 (were 1,353); strings 813, unmoved. This sha replaces 36c2dbd8 as my one T53 sha (it holds it whole).
+
+THE MERGE: origin/lead/addenda-044 293628d021cfa3f2c2fcdb73f24dd10549765842, the head the lead's mail of 11:54 AM MT names (a1e2811a under it), fetched first, merged with no clash (15fda001, with the trailer): kit/addenda/044-the-level-up-paint-keeps-time.md and one row of the README, byte for byte, no other path. Main was not merged again (7e5612b0 lies under the head as before).
+
+addendum 044: FOUR settings, one row of `pipeline/addenda.where.tsv` for its heading "## The settings":
+- NEW: `level_up_rays_turn_s` = 48 s (l.11), `level_up_pip_breath_s` = 1.2 s (l.12).
+- SET ANEW, of addendum 037: `level_up_sparks_from_s` 0.08 s (037 l.18) -> 0.28 s (044 l.13); `level_up_sparks_s` 0.70 s (037 l.19) -> 0.50 s (044 l.14). The run prints both lines of each (MEASURED in the run's own words); kind and unit kept; 037's lines unedited.
+- In settings.json (MEASURED by the diff): two entries added; of the two set anew only `raw` and `value` changed; no kind, no shape, no name moved.
+
+RED FIRST (MEASURED): `tests/data/level-up-paint-settings.test.ts` alone, 11:55:45 to 11:55:48 AM MT: 5 of 5 failed (no row of 044). Then the row and `npm run data`: green.
+
+ITS OWN COUNT READING (the lead's order): the test reads the addendum's sentence "Four, each a length in seconds. Two are new. Two are settings of addendum 037, set anew here" and holds: four lines in the list; two that the manifest lists as set anew by this file, each a line of the addendum the sentence names; two that no older addendum laid. It also holds the older values the addendum says ("0.08 s in addendum 037", "0.70 s in addendum 037") against the older lines' own writing, and "the last spark dies at 0.78 s, as it did": start and length give that sum before and after. No name and no number is typed in the test.
+
+THE SHARED READER ON A REAL LIST, NOW MEASURED (it was NOT MEASURED in DV-T53l): tests/data/level-up-settings.test.ts (037's own list of thirty, two of them now held under 044) is green in the list below, by `standsAt`.
+
+MEASURED on this head, alone on the machine (the list of running tsc, vitest, vite, npm and git was empty before each; one shell waited on the status file and ran nothing):
+- `npm run data`, 11:56:00 to 11:56:37 AM MT: exit 0; 254 node tests passed, 0 failed; 0 differing settings; data set 133022e5…38de.
+- my own list, 11:56:44 to 11:57:42 AM MT: data:check 0; plan-values 0; tsc 0; vitest (tests/data, engine-math, no-clock) 80 files, 375 passed, 0 failed, 0 skipped; build 0.
+- after the README paragraph and the rows of the readings: data:check 0 (99 files); the readings' 6 node tests.
+- NOT RUN: the whole npm test; the page check; any test of the hand-moment or the schedule (no file outside src/data names `level_up_sparks_from_s` or `level_up_sparks_s` in full, MEASURED by search of src, tests, bots, tools: no test of another seat holds the old 0.08 or 0.70 by those names).
+
+THE LIST OF SETTINGS NO CODE NAMES, on this head (MEASURED): 132 unplaced (45 by no file, 40 in the record alone, 47 in a view alone), all 132 with a row, all stand; not built 31 (the two new of 044 with them; the two sparks' rows say 044).
+
+TWO MOVES OF THE DATA SET INSIDE ONE HOUR (11:19 AM for 043, 11:56 AM for 044), against the wave rule "at most one rev an hour moves the data set": by the lead's own order of 11:54 AM MT ("YOURS: the where-file's row and the four settings, red first ... Your new sha over 36c2dbd8 replaces it when green"); both moves ride the one T53 sha and no head between them was joined.
+
+FILES: pipeline/addenda.where.tsv (1 row), pipeline/README.md (1 paragraph), pipeline/settings-unread.read.tsv (2 rows new, 2 notes), tests/data/level-up-paint-settings.test.ts (new, 5 tests, each with its named 60,000 ms), tests/data/addendum-list.ts (one comment line), src/data/ (MANIFEST.json, settings.json, settings.ts, provenance/settings.json; made by the script). PICKS: 0 new.
+
+NOT DONE: the readers of the four (rule 7 of the addendum: the schedule, the drawers, the wiring and the test of rule 3; their builders told the names and the sha).
+
 ## Dec 6, 2026, 11:48 AM MT: DV-T53l, A LATER ADDENDUM'S VALUE OVER AN EARLIER ONE'S: what stood, and the two things built red first before addendum 044; THE SCENE BUILDER'S ANSWERS INTO THE ROWS
 
 src/data/MANIFEST.json did NOT move in this rev. Data set 24c5e9318fd13985ad20f2c309c146836ef51f9a9a81809f97af5bb84e2da6fe, as DV-T53k left it. This sha replaces f55165a1 as my one T53 sha (it holds it whole).
