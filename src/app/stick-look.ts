@@ -10,7 +10,10 @@
 // The lead's order of Dec 5, 2026, 7:49 PM MT (a row of the first ten minutes for a player by touch).
 //
 // This file says WHAT is drawn, as circles in the canvas's px; src/app/game.ts draws them. It holds no state.
+import { touchStickPlace } from '../data/views';
 import styles from '../data/ui/styles.json';
+import type { WindowLayout } from '../ui/window-rule';
+import { stickZoneTop } from './inputs/touch';
 
 /**
  * STAND-IN (the data holds no row for these numbers: they stand in the plan's two sentences alone; asked of the
@@ -105,4 +108,23 @@ export function stickDrawn(now: StickNow): StickCircle[] {
   if (now.middle !== null) return stickCircles(now.middle, now.finger, now.reachPx, now.pxPerPt);
   if (now.mode !== FIXED || !now.touch) return [];
   return stickCircles(now.rest, null, now.reachPx, now.pxPerPt);
+}
+
+/**
+ * Where the fixed stick's centre stands, in the canvas's px (LEAD-RULINGS.md LR338, as the data holds it:
+ * `touchStickPlace`): the plan's pt inside the design box's bottom edge, and across in the middle of the box or
+ * the plan's pt inside its left edge, by the window's family. "The centre does not move when the size changes":
+ * no size is read here. One reading for the finger's landing (src/app/game.ts) and for the ring drawn at rest.
+ * PICK (LR338 names the upright phone, the sideways phone and the iPad, and no other family): in a window of a
+ * family it names no place for (the computer's, with a touch screen), the middle of the stick's zone, as the
+ * stick rested everywhere before this. To undo: the first line.
+ */
+export function stickRest(win: { width: number; height: number; deviceScale: number }, lay: WindowLayout): { x: number; y: number } {
+  const place = touchStickPlace(lay.family);
+  if (place === null) return { x: win.width / HALF, y: (stickZoneTop(win.height) + win.height) / HALF };
+  const pxPerPt = lay.scale * win.deviceScale;
+  return {
+    x: place.fromLeft_pt === undefined ? lay.block.x + lay.block.width / HALF : lay.block.x + place.fromLeft_pt * pxPerPt,
+    y: lay.block.y + lay.block.height - place.fromBottom_pt * pxPerPt,
+  };
 }

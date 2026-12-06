@@ -57,7 +57,7 @@ import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, m
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { playerStick, STICK_MODE, stickZoneTop } from './inputs/touch';
-import { stickDrawn } from './stick-look';
+import { stickDrawn, stickRest } from './stick-look';
 import type { StickCircle } from './stick-look';
 import { TapWatch } from './inputs/tap';
 import { createLevelScene } from './scene';
@@ -627,11 +627,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     stage.renderer.render(root);
   }
 
-  /** Where the fixed stick stands at rest, in the canvas's px: the middle of the stick's zone. One reading for the finger's landing and for the ring drawn at rest. */
-  function stickRest(): { x: number; y: number } {
-    const win = core.window();
-    return { x: win.width / 2, y: (stickZoneTop(win.height) + win.height) / 2 };
-  }
   /** The stick as it is drawn now (LR338; src/app/stick-look.ts): nothing off the ride, nothing floating with no finger on it. */
   function stickNow(): StickCircle[] {
     const win = core.window();
@@ -640,7 +635,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (stick.pointer === null) stick.fit(pxPerPt);
     return stickDrawn({
       riding: core.state() !== null && ground() === 'ride', touch: win.touch, mode: String(core.store.setting(STICK_MODE)),
-      middle: stick.middle(), finger: stick.finger(), rest: stickRest(), reachPx: stick.reach(), pxPerPt,
+      middle: stick.middle(), finger: stick.finger(), rest: stickRest(core.window(), core.layout()), reachPx: stick.reach(), pxPerPt,
     });
   }
   /** What the Graphics holds, and the same as a word: it is drawn anew only when the stick moved. */
@@ -836,7 +831,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
       // The size is the one that stands as the finger lands: a row of Controls set since the window was last fitted counts.
       stick.fit(core.layout().scale * win.deviceScale);
-      stick.begin(e.pointerId, p.x, p.y, stickRest());
+      stick.begin(e.pointerId, p.x, p.y, stickRest(core.window(), core.layout()));
       core.steer(0, 0);
     }
   };
