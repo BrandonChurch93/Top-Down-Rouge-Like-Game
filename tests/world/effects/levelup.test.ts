@@ -205,6 +205,29 @@ describe('the rays behind the words', () => {
     expect(LEVEL_UP.rays.count * 2 * LEVEL_UP.rays.half[1]).toBeLessThan((2 * Math.PI) / 3);
     expect(LEVEL_UP.rays.count).toBeGreaterThanOrEqual(7);
   });
+  // MEASURED BY EYE on the sweep's sheet of Dec 6, 2026 (assets-src/fx-levelup/proof/, every tile): the rays met in a
+  // hub of thin lines behind the middle letters, the ruling's "(c) ... a smudge behind the middle letters" in a new
+  // form. A ray was lit most at its root. Now it has no light at the words' middle and comes up along its first part.
+  it('no hub: at the words\' middle no ray has light, and no ray is at its most nearer the middle than the root\'s share of its length', () => {
+    expect(LEVEL_UP.rays.root).toBeGreaterThan(0);
+    expect(LEVEL_UP.rays.root).toBeLessThan(0.5);
+    for (const turn of [0, 0.13, 0.5]) {
+      const l = levelUpRays('turning', turn, 1, WORDS)!;
+      const per = l.strength.length / LEVEL_UP.rays.count;
+      for (let r = 0; r < LEVEL_UP.rays.count; r++) {
+        const line = Array.from({ length: per / 3 }, (_, st) => r * per + 3 * st + 1);   // the ray's middle line, station by station
+        const reach = far(l, mid, line[line.length - 1]!);
+        expect(far(l, mid, line[0]!)).toBeLessThan(1e-9);
+        expect(l.strength[line[0]!]).toBe(0);
+        const best = line.reduce((a, b) => (l.strength[b]! > l.strength[a]! ? b : a));
+        expect(l.strength[best]).toBeGreaterThan(0);
+        expect(far(l, mid, best)).toBeGreaterThanOrEqual(LEVEL_UP.rays.root * reach - 1e-9);
+        // within the root nothing is brighter than at the root's end, and it only rises
+        const inRoot = line.filter((v) => far(l, mid, v) <= LEVEL_UP.rays.root * reach + 1e-9);
+        for (let i = 1; i < inRoot.length; i++) expect(l.strength[inRoot[i]!]).toBeGreaterThanOrEqual(l.strength[inRoot[i - 1]!]!);
+      }
+    }
+  });
   it('turn by the share that goes round, and stand still under Reduce Motion whatever the share', () => {
     expect(levelUpRays('turning', 0.25, 1, WORDS)).not.toEqual(levelUpRays('turning', 0.26, 1, WORDS));
     const a = levelUpRays('turning', 0, 1, WORDS)!, b = levelUpRays('turning', 1, 1, WORDS)!;
