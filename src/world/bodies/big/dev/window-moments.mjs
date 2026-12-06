@@ -289,7 +289,7 @@ try {
           const due = hand.from + Math.floor((hand.until - hand.from) * share);
           if (!hand.noted && now >= due && (!flash || now >= hand.until - 1)) {
             hand.noted = true;
-            times[m.words].push({ ...seenOf(st, e, body, s, strip), flash, said: `${body.said}${body.elite ? ` (enemy ${e.id})` : ''}: ${tell.said}, ${Math.round(share * 100)} percent through${now > due ? ` and ${now - due} ticks on` : ''}${flash ? ', IN ITS FLASH OF A HIT to the tell\'s end' : now > due ? ', its flash of a hit ended' : ''} (tell from tick ${hand.from} to ${hand.until})` });
+            times[m.words].push({ ...seenOf(st, e, body, s, strip), flash, said: `${body.said}${body.elite ? ` (enemy ${e.id})` : ''}: ${tell.said}, ${Math.round(share * 100)} percent through${now > due ? ` and ${now - due} ticks on` : ''}${flash ? ', IN ITS FLASH OF A HIT to the tell\'s end' : now > due ? ', its flash of a hit ended' : ''} (${body.elite ? m.hand ?? 'tell' : m.phase ?? 'tell'} from tick ${hand.from} to ${hand.until})` });
           }
         }
       }
