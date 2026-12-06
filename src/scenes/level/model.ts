@@ -11,7 +11,7 @@ import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, g
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
@@ -1927,6 +1927,58 @@ export class SceneModel {
     return fx;
   }
 
+  /**
+   * HOW FAR OVER ITS REST A BODY'S HEALTH MARK STANDS IN THE PICTURE AT THE MOMENT `p`, in L (the lead's
+   * ruling of Dec 6, 2026, 4:21 AM MT; kinds.ts, BAR_LIFT_POSE_STEPS and BAR_LIFT_EASE_STEPS): 0 while he is
+   * drawn clear under it, and for a pose that reaches it for fewer steps than the ruling's count; for a pose
+   * of the count or more, what stands the mark its gap over him as drawn, eased in from the pose's first
+   * step and out to its last.
+   * NOTHING IS KEPT from picture to picture: how long the pose stands is asked of his painter, with his own
+   * item, at the whole steps before and after this picture's moment (measure.ts, drawnTopOver: the painter
+   * draws by the item and the moment, src/world/bodies/clip.ts, Moment), within the state of his card that
+   * the item tells (Enemy.act: its first tick and its end; a body with no act, or moving, is asked freely).
+   * So one state listed twice gives one place, and no step of the rules is moved.
+   *  - `rest`: the mark's lift at its rest; `edge`: the top he must be drawn over to reach it.
+   *  - THE LEVEL: the most the mark must rise within the count of steps on either side, each step's need
+   *    falling off over the ease's steps toward the far end of that reach, so that a taller key coming into
+   *    reach raises the mark by an eighth a step at the most.
+   *  - THE EASE: an eighth more a step from the pose's first step, an eighth less a step to its last.
+   *  - A HELD BODY (the rules' Enemy.stunUntil past the tick: a stun, a Freeze) stands in one picture for
+   *    the whole hold: the hold is its pose, from the first tick the scene saw it held (bodies.ts,
+   *    heldSinceOf; this tick where the scene was not ticked with the state) to the rules' own end of it,
+   *    and the pose of his card that the hold stopped is asked beside it with the hold's bit off his item;
+   *    the mark stands at the higher of the two.
+   * PICKS (the ruling names the counts and no more): (1) "a pose" is the steps he is drawn up to the mark's
+   * rest in, one after another, within one state of his card: what the scene can ask his painter of truly;
+   * (2) the ease lies INSIDE the pose, so the mark is at its rest on the step before he rises and on the
+   * step after he comes down, and no bar moves in the first steps of the strike that follows a raised tell;
+   * the mark lies on his weapon for part of the pose's first and last steps (the ruling: "the tip over the
+   * bar for six frames is no fault"); (3) a pose longer than the reach is asked for the count of steps on
+   * either side and no farther, so a body is asked at most twice the count and one a picture, and only while
+   * it is drawn up to the mark. To undo (2): ease on the scene's own memory of the pose's end.
+   */
+  private barRise(painter: WorldPainter, own: DrawItem, e: Enemy, now: number, p: number, pixelL: number, rest: number, edge: number): number {
+    const need = (m: number): number => {
+      const top = drawnTopOver(painter, own, m, pixelL);
+      return top > edge ? Math.max(0, paintedHealthBarLiftOver(top, e.radius) - rest) : 0;
+    };
+    const here = need(p);
+    if (e.stunUntil <= now) return here > 0 ? barPoseRise(need, here, p, e.act) : 0;
+    // Held: the hold as a pose of its own, and the pose it stopped, asked with the hold's bit off.
+    const since = this.moments.heldSinceOf(e.id) ?? now;
+    const hold = e.stunUntil - since >= BAR_LIFT_POSE_STEPS ? here * clamp01(Math.min((p - since + 1) / BAR_LIFT_EASE_STEPS, (e.stunUntil - p) / BAR_LIFT_EASE_STEPS)) : 0;
+    const flags = own.flags;
+    own.flags &= ~FLAG.stunned;
+    let pose = 0;
+    try {
+      const free = need(p);
+      if (free > 0) pose = barPoseRise(need, free, p, e.act);
+    } finally {
+      own.flags = flags;
+    }
+    return Math.max(hold, pose);
+  }
+
   // -------------------------------------------------------------------------------------------------
   // The list: changes nothing a later picture depends on
 
@@ -3423,10 +3475,15 @@ export class SceneModel {
       // holds still in every pose and lies on a raised weapon).
       const own = this.barBodies.get(e.id);
       const painter = own ? lookFor('enemy', look, e.form) : null;
-      let lift = healthLift(look, e.form, e.radius);
+      // EASED, AND NONE FOR A SHORT POSE (the lead's ruling of Dec 6, 2026, 4:21 AM MT; kinds.ts,
+      // BAR_LIFT_POSE_STEPS: "NO LIFT for a pose that stands fewer than 20 steps ... A lift for a pose of 20
+      // steps or more is kept ..., and it EASES: up over 8 steps, down over 8 steps, never in one step; the
+      // frozen body's lift the same"): barRise, below.
+      const rest = healthLift(look, e.form, e.radius);
+      let lift = rest;
       if (own && painter && !this.barHeldDev) {
-        const top = drawnTopOver(painter, own, now + a, pixelL);
-        if (top > lift - healthLow(look, e.form, e.radius) - paintedHealthBarRim(e.radius)) lift = paintedHealthBarLiftOver(top, e.radius);
+        const edge = rest - healthLow(look, e.form, e.radius) - paintedHealthBarRim(e.radius);
+        lift += this.barRise(painter, own, e, now, now + a, pixelL, rest, edge);
       }
       const it = this.item('health', e.id, x, y - lift, e.radius);
       it.look = look;
@@ -4501,6 +4558,40 @@ function healthLift(look: string, form: EnemyForm, r: number): number {
   if (rest > 0) return paintedHealthBarLiftOver(rest, r);
   const top = bodyTopL(look, form);
   return top !== undefined ? paintedHealthBarLiftOver(top, r) : paintedHealthBarLift(r);
+}
+
+/**
+ * The rise of a health mark over a pose asked of the body's painter (SceneModel.barRise): `need(m)` is what
+ * the mark must rise at the moment `m`, 0 where he is clear under it; `here` is the need at `p`, over 0.
+ * The pose is the steps about `p`, one after another, at which he needs a rise, within the state of his
+ * card (`act`, absent or moving: no bound), asked for the ruling's count of steps on either side.
+ */
+function barPoseRise(need: (m: number) => number, here: number, p: number, act: Enemy['act']): number {
+  const bound = act !== undefined && act.state !== 'move';
+  const first = bound ? act.since : -Infinity;
+  const end = bound ? act.until : Infinity;
+  let level = here;
+  let back = 0;
+  let ahead = 0;
+  for (let k = 1; k <= BAR_LIFT_POSE_STEPS && p - k >= first; k++) {
+    const n = need(p - k);
+    if (n <= 0) break;
+    back = k;
+    level = Math.max(level, n * barReachShare(k));
+  }
+  for (let k = 1; k <= BAR_LIFT_POSE_STEPS && p + k < end; k++) {
+    const n = need(p + k);
+    if (n <= 0) break;
+    ahead = k;
+    level = Math.max(level, n * barReachShare(k));
+  }
+  if (back + 1 + ahead < BAR_LIFT_POSE_STEPS) return 0;
+  return level * Math.min(1, (back + 1) / BAR_LIFT_EASE_STEPS, (ahead + 1) / BAR_LIFT_EASE_STEPS);
+}
+
+/** How much of a need `k` steps off counts at this picture: whole, and falling to nothing over the ease's steps at the end of the reach. */
+function barReachShare(k: number): number {
+  return clamp01((BAR_LIFT_POSE_STEPS - k) / BAR_LIFT_EASE_STEPS);
 }
 
 /** A body's resting top as it was last measured, and by which painter. */

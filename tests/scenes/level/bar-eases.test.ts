@@ -12,9 +12,10 @@
 //     chooses (the body's own painter asked with his item laid higher: every picture and the scene's measure
 //     see the same body): a raise one step short of the ruling's count moves the bar at no step; a raise of
 //     the count and more lifts it by an eighth more a step, holds it clear of him in the middle, and lets it
-//     down by an eighth a step, back at its rest on the step the raise ends. At the window itself, by name,
-//     and at the data's `field_zoom_start`: the same in L at both (the rule reads the picture's pixel only
-//     through the painter).
+//     down by an eighth a step, back at its rest on the step the raise ends. The same of a HOLD of the rules
+//     (Enemy.stunUntil) in which he is drawn higher, by the hold's own length. At the window itself, by name,
+//     and at the data's `field_zoom_start`: the same in L at both, within a device pixel (the rule reads
+//     the picture's pixel only through the painter).
 //  2. On the stored ride of land 1 with the real painters and packs: a bar leaves its rest for no spell
 //     shorter than the ruling's count; within a spell it never moves more in one step than the ease allows;
 //     and where he is drawn up to its rest for the count or more within one state of his card, not held, the
@@ -27,7 +28,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE } from '../../../src/sim/contract/index';
 import { paintedHealthBarLiftOver, paintedHealthBarRim } from '../../../src/scenes/level/bodies';
-import { BAR_LIFT_EASE_STEPS, BAR_LIFT_POSE_STEPS, ELITE_FORMS, bodyLook } from '../../../src/scenes/level/kinds';
+import { BAR_LIFT_EASE_STEPS, BAR_LIFT_POSE_STEPS, ELITE_FORMS, FLAG, bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel, shareOf } from '../../../src/scenes/level/model';
@@ -110,11 +111,13 @@ describe('the small health bar\'s lift over a raised pose', () => {
   it('on the demo state, at the window itself and at the data\'s closer start: a raise one step short of the ruling\'s count moves the bar at no step; a raise of the count is eased up an eighth a step, stands clear of him in its middle, and is eased down to its rest', () => {
     const name = PHASE_1_WINDOWS[0];
     const win = windowPx(name);
-    /** The rises of the long raise, step by step, as shares of the body's radius: one list a view. */
+    /** The rises of the long raise, step by step, in L: one list a view; and the longest device pixel of the pictures read. */
     const shares: number[][] = [];
+    let pixel = 0;
     // The window itself, by name, and the view the data starts a ride at.
     for (const zoom of [ZOOM_NONE, settingNumber('field_zoom_start')]) {
-      for (const long of [false, true]) {
+      // A raise of his own (no card, not held), and a hold of the rules in which he is drawn higher (the ice of a Freeze): each short and long.
+      for (const [long, held] of [[false, false], [true, false], [false, true], [true, true]] as const) {
         const dev = demoScene(aspectOf(name), undefined, zoom);
         expect(dev.state.view.zoom).toBe(zoom);
         const elite = dev.state.enemies.find((e) => !e.gone && ELITE_FORMS.includes(e.form))!;
@@ -125,7 +128,7 @@ describe('the small health bar\'s lift over a raised pose', () => {
         const look = bodyLook(elite.body).id;
         const real = lookFor('enemy', look, elite.form)!;
         expect(real).not.toBeNull();
-        const where = `view ${zoom}, ${look}, a raise of ${long ? 'the count' : 'one step under the count'}`;
+        const where = `view ${zoom}, ${look}, ${held ? 'a hold' : 'a raise'} of ${long ? 'the count' : 'one step under the count'}`;
         // The raise: his own radius higher, from a step after the bed's rest has been read, for `count` steps.
         const count = long ? POSE : POSE - 1;
         const from = dev.state.clock.tick + POSE + EASE;
@@ -133,7 +136,8 @@ describe('the small health bar\'s lift over a raised pose', () => {
         const raised = (now: number): boolean => now >= from && now < until;
         try {
           register('enemy', look, elite.form, (item, sink) => {
-            if (item.id !== elite.id || !raised(sink.now ?? NaN)) real(item, sink);
+            // Held: he is drawn higher by the hold's own bit of his item, at whatever moment he is asked.
+            if (item.id !== elite.id || !(held ? (item.flags & FLAG.stunned) !== 0 : raised(sink.now ?? NaN))) real(item, sink);
             else real({ ...item, y: item.y - elite.radius }, sink);
           });
           const model = new SceneModel();
@@ -145,6 +149,7 @@ describe('the small health bar\'s lift over a raised pose', () => {
             const list = copy(model.list(dev.state, 0));
             const cam = model.camera;
             const pixelL = 1 / Math.max(win.width / cam.w, win.height / cam.h);
+            pixel = Math.max(pixel, pixelL);
             const now = dev.state.clock.tick + shareOf(dev.state, 0);
             const bar = list.find((o) => o.kind === 'health' && o.id === elite.id)!;
             const body = list.find((o) => o.kind === 'enemy' && o.id === elite.id && o.windPart !== true)!;
@@ -156,6 +161,8 @@ describe('the small health bar\'s lift over a raised pose', () => {
             expect(mark.pictures, where).toBeGreaterThan(0);
             steps.push({ lift: body.y - bar.y, top: body.y - drawn.top, half: mark.low - bar.y, held: false, act: '', tick: dev.state.clock.tick });
             dev.state.clock.tick++;
+            // The hold is laid on its first tick, with the rules' own end of it.
+            if (held && dev.state.clock.tick === from) elite.stunUntil = until;
             model.tick(dev.state, []);
           }
           const rest = steps[0]!.lift;
@@ -190,7 +197,7 @@ describe('the small health bar\'s lift over a raised pose', () => {
             expect(rise, `${where}, step ${k} of the raise: no more than its share ${share} of the most lift`).toBeLessThan(share * most + SAME);
             // In the middle the bar is clear of him as drawn, by the mark's own rim or more: the cure of BUILD-37 stands.
             if (share === 1) expect(s.lift - s.half - s.top, `${where}, step ${k} of the raise: clear of him`).toBeGreaterThan(rim - SAME);
-            rises.push(rise / elite.radius);
+            rises.push(rise);
           }
           shares.push(rises);
         } finally {
@@ -198,10 +205,15 @@ describe('the small health bar\'s lift over a raised pose', () => {
         }
       }
     }
-    // One length of the ground at both views: the same shares of his radius, step by step.
-    expect(shares.length).toBe(2);
-    expect(shares[1]!.length).toBe(shares[0]!.length);
-    shares[0]!.forEach((share, k) => expect(shares[1]![k], `step ${k + 1} of the raise`).toBeCloseTo(share, 9));
+    // One length of the ground at both views, step by step, within a device pixel of the picture (his painter lays him by the picture's pixel).
+    // Two long cases a view (the raise, the hold), in one order.
+    const half = shares.length / 2;
+    expect(half).toBeGreaterThan(1);
+    shares.slice(0, half).forEach((first, c) => {
+      const second = shares[half + c]!;
+      expect(second.length).toBe(first.length);
+      first.forEach((share, k) => expect(Math.abs(second[k]! - share), `case ${c}, step ${k + 1} of the raise`).toBeLessThan(pixel));
+    });
   }, TEST_MS);
 
   it('on the stored ride of land 1: an elite\'s bar leaves its rest for no spell shorter than the ruling\'s count, never moves more in a step than the ease allows, and stands clear of a pose that reaches it for the count or more', () => {
