@@ -3,6 +3,82 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AM: A AND B ANEW ON T52'S JOINED HEAD (Dec 6, 2026, 9:37 AM MT): the table of LA1.1 and the four stored rides on the new data set
+
+The head: trial/t52 = 797e71729274bd59c1f731250efa93e05b2f2d06, tree 810cb2678973854ca7ef8126934790d49d2be636
+(MEASURED 8:56:12 AM: `git fetch origin 797e7172…`, `git rev-parse FETCH_HEAD FETCH_HEAD^{tree}` gave both; it holds
+main fe55e8f6 and my T52 hand-in cb4cdd4f, and not the report commit 4bddfed9, which rides T53). The branch is made
+from that sha alone; nothing is merged over it and nothing rebased. This commit adds to the head bots/out/LA1.1.md,
+the four files of replays/, replays/README.md and this report, and changes no other file
+(`git diff --name-status 797e7172 HEAD`). Every measure below was run on the head with the made files in the tree.
+
+### Why they are made anew
+
+The data set moved: 7cfd53ae… to de035cc18080cfb57d9adc65008cc0a5c0430f35b69ea288c248c359568ff364 (STATED, read by
+`git diff cb4cdd4f 797e7172 -- src/data`: settings.json gains settings, among them `bar_lift_ease_steps`,
+`bar_lift_pose_steps`, `hidden_hazard_marker_reach_L`, `hidden_hazard_marker_share`; text.json moves). A stored ride
+names its data set and is refused on another.
+
+### MEASURED, by my clock (Mountain Time)
+
+- A, 8:56:34 to 9:30:15 AM (2,021 s): `GIT_NO_LAZY_FETCH=1 node bots/run.mjs --level LA1.1 --seeds 20 --out
+  bots/out/LA1.1.md`, exit 0, last line "bots: PASS  60 of 60 rides reached an end without error". Clears: none 19 of
+  20, expected 19 of 20, all 20 of 20; the one ride that does not clear is seed 1 of none and of expected (death,
+  13,039 steps). The table words 15 met, 10 not met, 1 at the edge.
+- B, 8:56:34 to 9:00:54 AM (260 s): `GIT_NO_LAZY_FETCH=1 node bots/run.mjs --record replays`, exit 0, "4 of 4 replays
+  recorded". 9:00:54 to 9:11:07 AM (613 s): `node tools/replay.mjs --twice --all-rates` on the four, exit 0, "PASS  4
+  of 4 replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second". B did not fail by
+  name: seed 1 of the bare rider still dies, so no seed was taken from A's record.
+- A and B rode side by side, each one process on its own core of four, and nothing else rode beside them. Neither
+  command has a time limit.
+- The checks, alone, 9:30:32 to 9:35:08 AM (276 s): `npx vitest run tests/bots tests/capture/players-ride.test.ts
+  tests/sim/cards/outside-rides.test.ts tests/sim/integration/stored-rides.test.ts`: 30 files, 419 tests, 408 passed,
+  11 failed, exit 1. A one-second read of two JSON records was made at its start; no time-limit red is among the
+  fails.
+  - tests/bots: 27 files, 347 tests, all green; tests/bots/table-data.test.ts 2 of 2 (the table's data set is the
+    one here).
+  - tests/sim/integration/stored-rides.test.ts: 2 of 2 green.
+  - tests/capture/players-ride.test.ts: 16 of 26 green, my four stored rides among them. THE 10 REDS ARE NOT MINE:
+    the ten files of judged/ (la1-1-none-seed-20261202 in four windows, la1-1-none-seed-20261203 in two, la1-5-none-
+    seed-20261202 in four), each "refused (ReplayDataSetError): This replay was made on the data set 7cfd53ae…; the
+    data set here is de035cc1…". They are the capture builder's to make anew, as the lead's mail of 8:56 AM names.
+  - tests/sim/cards/outside-rides.test.ts: 43 of 44 green. THE 1 RED IS NOT MINE: "pipeline/drawn-over-cut.mjs:
+    bare: a ride outside the players' way with no row in tests/sim/cards/outside-rides.list.ts". I take it for the
+    expected fail the lead named (the walk's braces case); UNKNOWN whether it is that one, I did not read the file.
+- 9:35:08 to 9:35:19 AM: `npx tsc --noEmit -p .` exit 0. 9:35:19 to 9:35:40 AM: `npm run build` exit 0, "outside
+  addresses in dist/: 0 that could be loaded", "paths in dist/index.html that are not relative: 0".
+
+### What moved: steps and ends (a hash moves by the build's name alone and is not compared)
+
+- The four stored rides against those of my T52 hand-in cb4cdd4f (same rider, the old data set): NOTHING moved. Seed,
+  start, every input, the steps and the whole end (route, tick, banked gold, run level, kills) are equal in all four:
+  la1-1-none-seed-0 41,266 steps, clear at tick 40,497; la1-1-all-seed-0 39,142 steps, clear at tick 38,212;
+  la1-1-death (seed 1) 13,039 steps, death at tick 12,799; la1-1-death-revive (seed 1) 14,652 steps, death at tick
+  13,612.
+- The four against main fe55e8f6's (T51's rider): all four moved, by the rider's change of T52 and not by the data.
+  none-seed-0: 41,859 to 41,266 steps, clear both; all-seed-0: 39,137 to 39,142 steps, clear both; death: seed 3
+  (9,458 steps) to seed 1 (13,039 steps), death both; death-revive: seed 3 (11,069 steps) to seed 1 (14,652 steps),
+  death both.
+- The sixty rides of the table against my probe of this round's rider on the old data set (the record of the
+  scratch commit 2a790e8b, whose bots/ and src/sim/ equal cb4cdd4f's by `git diff --stat`; it lies under out/work/
+  and is never committed; a builder's own probe): 0 of 60 moved in steps, 0 of 60 in end; the two tables differ in two lines of the
+  heading (the data set and build; main and the modules' last commits) and in no figure.
+- The table against main fe55e8f6's (T51's rider), cell by cell: clears 19, 19, 20 of 20 in both; of the cells that
+  carry a 95% interval and differ, 26 lie inside both intervals and 0 outside one; no word (met, not met, at the
+  edge) moved: 15, 10 and 1 in both. Main's record of its sixty rides is not in the repo, so its rides are not
+  compared seed by seed: UNKNOWN which of main's seeds died beyond what its replays say (seed 3 of none).
+
+### STATED
+
+- The data set did not reach a ride of LA1.1: the settings that moved are read by no step these rides take (so the
+  equal steps say; I did not read the new settings' readers).
+
+### NOT RUN
+
+- The whole `npm test`; `node bots/run.mjs --check`; `node bots/levels.mjs` and its held table (the capture
+  builder's); the campaign of land 1 (next, alone, on the head the lead names); bots/stand.mjs on this head (it lives
+  on agent/riders-t53, c8ff71df, for T53).
+
 ## RIDERS-AK: THE T52 CUT (Dec 6, 2026, 8:12 AM MT): the rider's body rule, the campaign's door, the full-build interval, the four stored rides anew
 
 The hand-in is this commit: 709ba6b5c182b5c46af1edbec96d18753d756629 and, over it, this report alone. Every measure
