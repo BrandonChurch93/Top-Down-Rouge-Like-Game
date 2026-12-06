@@ -1117,10 +1117,10 @@
         1098,
         906
       ],
-      "scale": 0.5938189845474614,
+      "scale": 0.7428256070640177,
       "widest": {
         "window": "3840 x 2160",
-        "layout": "chest/chest_summary_one_computer",
+        "layout": "chest/chest_burst_computer",
         "how": "composed"
       },
       "by": "the longer side of a whole picture",
@@ -1131,7 +1131,7 @@
         ],
         [
           1098,
-          653
+          816
         ]
       ],
       "y": [
@@ -1141,12 +1141,12 @@
         ],
         [
           906,
-          539
+          674
         ]
       ],
       "size": [
-        653,
-        539
+        816,
+        674
       ],
       "rows": {
         "chest.front.open": {}
@@ -2379,10 +2379,10 @@
         2048,
         214
       ],
-      "scale": 0.7429906542056075,
+      "scale": 0.9252336448598131,
       "widest": {
-        "window": "3840 x 2160",
-        "layout": "chest/chest_overflow_computer_t150",
+        "window": "2556 x 1179",
+        "layout": "chest/chest_peak_three_sideways_phone_t150",
         "how": "composed"
       },
       "by": "the height of a plate",
@@ -2393,15 +2393,15 @@
         ],
         [
           165,
-          123
+          153
         ],
         [
           1883,
-          1400
+          1743
         ],
         [
           2048,
-          1523
+          1896
         ]
       ],
       "y": [
@@ -2411,35 +2411,35 @@
         ],
         [
           214,
-          159
+          198
         ]
       ],
       "size": [
-        1523,
-        159
+        1896,
+        198
       ],
       "rows": {
         "section.strip": {
           "caps": [
-            123,
-            123
+            153,
+            153
           ],
           "clear_from": [
-            81,
-            80
+            100,
+            99
           ],
-          "run": 1277
+          "run": 1590
         },
         "section.strip.iron": {
           "caps": [
-            123,
-            123
+            153,
+            153
           ],
           "clear_from": [
-            81,
-            80
+            100,
+            99
           ],
-          "run": 1277
+          "run": 1590
         }
       }
     },
