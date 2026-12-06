@@ -287,16 +287,27 @@ const PER_CENT = 100;
 const COLOUR = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})(?:\s+([\d.]+)%)?$/;
 const OWN_ELLIPSE = /^ellipse\s+([\d.]+)px\s+([\d.]+)px\s+at\s+([\d.]+)px\s+([\d.]+)px$/;
 const SHARE_ELLIPSE = /^ellipse\s+([\d.]+)%\s+([\d.]+)%\s+at\s+([\d.]+)%\s+([\d.]+)%$/;
-const TO_SIDES = 'closest-side';
+/**
+ * An ellipse told by a named reach: out to the NEARER or the FARTHER of the box's sides each way, round the box's
+ * middle or round a point named in shares of the box ("closest-side", "ellipse farthest-side at 50% 100%"). The
+ * word "ellipse" may stand before it and changes nothing (a reach to the sides of a box is an ellipse).
+ */
+const NAMED_ELLIPSE = /^(?:ellipse\s+)?(closest|farthest)-side(?:\s+at\s+([\d.]+)%\s+([\d.]+)%)?$/;
+const FARTHER = 'farthest';
+/** The share of a box at its middle: where a reach with no point named stands (half, the middle's own meaning). */
+const MIDDLE = PER_CENT / 2;
 
 /**
  * A fill that is one radial gradient of a form the layouts' grounds use, as the ellipse and the stops a painter
- * draws: "closest-side" (the ellipse that touches the box's sides, round its middle) or "ellipse RXpx RYpx at
- * Xpx Ypx" (in the element's own units, from its corner) or "ellipse RX% RY% at X% Y%" (shares of the box's
- * width and height). `box` is the element's box as drawn, `units` its
+ * draws: "closest-side" (the ellipse that touches the box's sides, round its middle), the same and
+ * "farthest-side" round a point named in shares of the box (`NAMED_ELLIPSE`: out to the nearer or the farther
+ * side each way), or "ellipse RXpx RYpx at Xpx Ypx" (in the element's own units, from its corner) or "ellipse
+ * RX% RY% at X% Y%" (shares of the box's width and height). `box` is the element's box as drawn, `units` its
  * width and height as composed. A stop with no place is the first at the middle or the last at the rim. Null
- * for every other fill (more gradients than one, another form, a stop with no place between two): it stays its
- * first solid colour.
+ * for every other fill (more gradients than one, a reach to a corner, a circle, a stop with no place between
+ * two): such a fill stays its first solid colour, and NO CARRIED LAYOUT HOLDS ONE (tests/ui/radial-named.test.ts
+ * goes through every file: the lead's order of Dec 6, 2026, 2:36 AM MT, which ends the pick of Dec 3, "stays its
+ * first solid colour", for the aura of the safety after a revive).
  */
 export function radialOf(css: string, box: Rect, units: { width: number; height: number }): Radial | null {
   const whole = /^radial-gradient\((.*)\)$/.exec(css.trim());
@@ -310,9 +321,12 @@ export function radialOf(css: string, box: Rect, units: { width: number; height:
   let radii: Radial['radii'];
   const own = OWN_ELLIPSE.exec(head!);
   const shares = SHARE_ELLIPSE.exec(head!);
-  if (head === TO_SIDES) {
-    radii = { x: box.width / 2, y: box.height / 2 };
-    centre = { x: box.x + radii.x, y: box.y + radii.y };
+  const named = NAMED_ELLIPSE.exec(head!);
+  if (named !== null) {
+    const reach = named[1] === FARTHER ? Math.max : Math.min;
+    const [atX, atY] = [(Number(named[2] ?? MIDDLE) / PER_CENT) * box.width, (Number(named[3] ?? MIDDLE) / PER_CENT) * box.height];
+    radii = { x: reach(atX, box.width - atX), y: reach(atY, box.height - atY) };
+    centre = { x: box.x + atX, y: box.y + atY };
   } else if (own !== null) {
     radii = { x: Number(own[1]) * sx, y: Number(own[2]) * sy };
     centre = { x: box.x + Number(own[3]) * sx, y: box.y + Number(own[4]) * sy };
