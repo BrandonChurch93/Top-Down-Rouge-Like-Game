@@ -1,6 +1,9 @@
 // The Skull-Banner Warchief's standard (src/world/bodies/big/standard.ts): a part of the boss, painted apart and
 // laid as an item of its own. Its size, its ripple and its shadow are read from the data and the part; what its
 // painter lays, call for call; and what it does not read (the facing, the flag `untargetable`).
+// HOW IT STANDS AND HOW IT DIES (the second block): the words a boss's part is to carry (kit/REQUESTS.md, the row
+// the lead took on Dec 5, 2026, 10:55 PM MT: `state` lie with `stateSince`, `until`, and `deadAt`), handed here by
+// the test; no rules and no scene hand them on the tree this was written on.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
@@ -18,7 +21,8 @@ import { BODIES, FURTHER, LINES, TOPS, WAITING, bigDeathBoxL, bigTopL } from '..
 import { partKeys } from '../../../../src/world/bodies/big/plan';
 import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
 import { partPaintedTopL, partReach } from '../../../../src/world/bodies/big/top';
-import { WARCHIEF_PART } from '../../../../src/world/bodies/big/warchief';
+import { WARCHIEF_PART, warchiefBody } from '../../../../src/world/bodies/big/warchief';
+import { STRONGER_PICTURE, deathTicks } from '../../../../src/world/bodies/big/big';
 
 const ROOT = join(__dirname, '..', '..', '..', '..');
 const P = STANDARD_PART;
@@ -174,5 +178,198 @@ describe('the Warchief\'s standard: a part of the boss with a painter of its own
     standardPainter(body, () => null)(itemOf(), sink);
     expect(calls).toEqual([]);
     expect(bigDeathBoxL(keys.look, keys.form, undefined, book)).toBeNull();
+  });
+});
+
+// The words are handed by this test: the tree it was written on (over main 054cb0ea) has no rules and no scene that
+// say them, so nothing here is a claim at play.
+describe('the Warchief\'s standard: how it stands, by the word of its item, and how it dies with its boss', () => {
+  const quick = ticksOf(settingNumber('boss_flinch_s'));
+  const QUARTER = Math.PI / 2;
+  const x = 3 + body.radiusL;
+  const lay = (over: Record<string, unknown>, now: number, held: FrameBook = book): Call[] => { const s = sinkOf(now); standardPainter(body, held)(itemOf(over), s.sink); return s.calls; };
+  const rot = (c: Call): number => c.numbers[4]!;
+  const strength = (c: Call): number => c.numbers[6]!;
+  /** A call with its turn and its strength taken out: what must stay as it stood. */
+  const rest = (c: Call): Call => ({ ...c, numbers: c.numbers.map((n, i) => (i === 4 || i === 6 ? 0 : n)) });
+  const down = (now: number): Call[] => lay({ state: 'lie' }, now);
+  const chief = warchiefBody();
+
+  it('lies in the painted toppled key where the item says `lie` and no more: no shadow under a thing that lies, the key and its edge on the pole\'s foot', () => {
+    expect(quick).toBeGreaterThan(2);
+    expect(down(0)).toEqual([
+      { by: 'picture', frame: `${P}/lie-1`, numbers: [x, 4, 2, 4, 0, 0xffffff, 1, 0.5, 0.875] },
+      { by: 'picture', frame: `${P}/edge-lie-1`, numbers: [x, 4, 2.25, 4.25, 0, 0xffffff, 1, 0.5, 0.9375] },
+    ]);
+    // it lies still: the same at every tick
+    expect(down(7 * body.hold + 3)).toEqual(down(0));
+    // every key it shows is a file of the part
+    for (const key of ['lie-1']) expect(existsSync(join(ROOT, 'assets-src', P, 'keys', `${key}.png`)), key).toBe(true);
+    // held up, planted, or a word it does not know: as it stands today
+    for (const state of ['held', 'stand', 'planted', '']) expect(lay({ state, stateSince: 5 }, 40), state).toEqual(lay({}, 40));
+  });
+
+  it('tips over about its foot toward the side it faces from the tick the item says it fell, through the time of a flinch; then it lies, the skull bouncing once', () => {
+    const T0 = 3 * body.hold + 2, lie = { state: 'lie', stateSince: T0 };
+    // the tick it fell: upright still, as it stood
+    expect(lay(lie, T0)).toEqual(lay({}, T0));
+    let last = 0;
+    for (let t = 1; t < quick; t++) {
+      const c = lay(lie, T0 + t), plain = lay({}, T0 + t);
+      expect(c).toHaveLength(3);
+      // the planted key of that tick, its edge with it, turned further each tick and never a quarter turn
+      expect(c.map(rest)).toEqual(plain.map(rest));
+      expect(rot(c[1]!)).toBeGreaterThan(last);
+      expect(rot(c[1]!)).toBeLessThan(QUARTER);
+      expect(rot(c[2]!)).toBe(rot(c[1]!));
+      expect([strength(c[1]!), strength(c[2]!)]).toEqual([1, 1]);
+      // the shadow does not turn; it pales as the pole comes down
+      expect(rot(c[0]!)).toBe(0);
+      expect(strength(c[0]!)).toBeLessThan(t === 1 ? strength(plain[0]!) : strength(lay(lie, T0 + t - 1)[0]!));
+      expect(strength(c[0]!)).toBeGreaterThan(0);
+      last = rot(c[1]!);
+    }
+    // a falling thing: slower at its start than at its end
+    expect(rot(lay(lie, T0 + 1)[1]!)).toBeLessThan(QUARTER / quick);
+    // down: the toppled key, and the skull bounces once: the pole lifts off the ground about its foot and comes back
+    expect(lay(lie, T0 + quick)).toEqual(down(0));
+    const lifts: number[] = [];
+    for (let t = quick + 1; t < 2 * quick; t++) {
+      const c = lay(lie, T0 + t);
+      expect(c.map(rest)).toEqual(down(0).map(rest));
+      expect(rot(c[0]!)).toBeLessThan(0);
+      expect(rot(c[1]!)).toBe(rot(c[0]!));
+      lifts.push(-rot(c[0]!));
+    }
+    const top = lifts.indexOf(Math.max(...lifts));
+    expect(Math.max(...lifts)).toBeLessThan(last);
+    lifts.forEach((v, i) => { if (i > 0) expect(i <= top ? v > lifts[i - 1]! : v < lifts[i - 1]!, `lift ${i}`).toBe(true); });
+    expect(top).toBeGreaterThan(0);
+    expect(top).toBeLessThan(lifts.length - 1);
+    for (const t of [2 * quick, 2 * quick + 1, 100_000]) expect(lay(lie, T0 + t), `tick ${t}`).toEqual(down(0));
+    // facing the other way it falls the other way: every picture mirrored, every turn the other way round
+    for (const t of [0, 1, quick - 1, quick, quick + 2, 2 * quick]) {
+      const right = lay(lie, T0 + t), left = lay({ ...lie, facing: -1 }, T0 + t);
+      expect(left.map((c) => c.frame)).toEqual(right.map((c) => c.frame));
+      left.forEach((c, i) => {
+        const shadow = right[i]!.frame === SHADOW_FRAME;
+        expect(c.numbers[0]! - 3).toBeCloseTo(-(right[i]!.numbers[0]! - 3), 9);
+        expect(c.numbers[2]).toBeCloseTo((shadow ? 1 : -1) * right[i]!.numbers[2]!, 9);
+        expect(rot(c)).toBeCloseTo(-rot(right[i]!), 12);
+        expect([c.numbers[1], c.numbers[3], ...c.numbers.slice(5)]).toEqual([right[i]!.numbers[1], right[i]!.numbers[3], ...right[i]!.numbers.slice(5)]);
+      });
+    }
+  });
+
+  it('is heaved upright in time for his stamp where the item says when it stands again: upright in exactly the ticks the Warchief shows the key that plants it', () => {
+    const raise = ticksOf(buildData().number('warchief.raise_open_s'));
+    // he stood by it when it fell; he ran to it first
+    for (const run of [0, 40]) {
+      const T0 = 100, begun = T0 + 1 + run, until = begun + raise;
+      const lie = { state: 'lie', stateSince: T0, until };
+      const his = (now: number): string => chief.poseAt!({ id: 0, open: true, speed: 0, state: 'raise', stateSince: begun, until }, now).frame;
+      let stamped = 0;
+      for (let now = begun; now < until; now++) {
+        const c = lay(lie, now);
+        const upright = c.length === 3 && c[1]!.frame.startsWith(`${P}/stand-`) && rot(c[1]!) === 0;
+        expect(upright, `run ${run}, tick ${now - begun} of the raising`).toBe(his(now) === 'heave-2');
+        if (upright) { expect(c).toEqual(lay({}, now)); stamped += 1; }
+      }
+      expect(stamped).toBe(quick);
+      // the heave: through a flinch's time before the stamp the planted key swings up from the ground about its foot, less turned each tick
+      const from = until - 2 * quick;
+      let last = QUARTER + 1e-9;
+      for (let now = from; now < until - quick; now++) {
+        const c = lay(lie, now), plain = lay({}, now);
+        // on its first tick it is flat on the ground still, a quarter turn, and casts no shadow yet
+        expect(c.map(rest)).toEqual((now === from ? plain.slice(1) : plain).map(rest));
+        const key = c[c.length - 2]!, edge = c[c.length - 1]!;
+        if (now === from) expect(rot(key)).toBe(QUARTER);
+        expect(rot(key)).toBeLessThan(last);
+        expect(rot(key)).toBeGreaterThan(0);
+        expect(rot(edge)).toBe(rot(key));
+        last = rot(key);
+      }
+      // it rises as a heaved thing does: quicker at its start than at its end
+      expect(QUARTER - rot(lay(lie, from + 1)[1]!)).toBeGreaterThan(QUARTER / quick);
+      // and it lay until then
+      for (const now of [T0 + 2 * quick, begun + 2 * quick, from - 1]) expect(lay(lie, now), `tick ${now}`).toEqual(down(0));
+      // the word still `lie` on the tick it stands: it stands
+      expect(lay(lie, until)).toEqual(lay({}, until));
+    }
+    // no word of when: it lies until the word changes
+    expect(lay({ state: 'lie', stateSince: 100 }, 100 + 50 * raise)).toEqual(down(0));
+  });
+
+  it('falls with its dying boss: held in the hitstop, upright while he drops the scimitar, tilting while he clutches the pole, down when he is down, and as strong as he is to the end of his fall', () => {
+    const times = chief.clips.times, whole = deathTicks(chief.clips), lastKey = `death-${chief.clips.deathKeys}`;
+    // the tick he died is the last of a ripple key: a standard that rippled on through the hitstop would show the next
+    const D = body.hold - 1, dead = { deadAt: D };
+    expect(times.deathHitstop).toBeGreaterThan(1);
+    expect(chief.clips.deathKeys).toBeGreaterThan(2);
+    expect(standardKeyAt(body, D + 1)).not.toBe(standardKeyAt(body, D));
+    const his = (now: number) => chief.poseAt!({ id: 0, open: false, speed: 0, deadAt: D }, now);
+    const stood = lay({}, D);
+    const seen = { hitstop: 0, upright: 0, tilting: 0, lying: 0, fading: 0 };
+    let last = 0;
+    for (let now = D; now < D + whole; now++) {
+      const c = lay(dead, now), p = his(now);
+      if (p.clip === 'hitstop') { expect(c, `tick ${now - D}`).toEqual(stood); seen.hitstop += 1; continue; }
+      expect(p.alpha).toBeGreaterThan(0);
+      if (p.frame === lastKey) {
+        // down with him, as strong as he is
+        expect(c.map((k) => k.frame), `tick ${now - D}`).toEqual([`${P}/lie-1`, `${P}/edge-lie-1`]);
+        for (const k of c) expect(strength(k)).toBeCloseTo(p.alpha, 12);
+        seen.lying += 1;
+        if (p.alpha < 1) seen.fading += 1;
+        continue;
+      }
+      // standing or tilting: the planted key of the tick he died, whole
+      expect(c.map((k) => k.frame), `tick ${now - D}`).toEqual(stood.map((k) => k.frame));
+      expect([strength(c[1]!), strength(c[2]!)]).toEqual([1, 1]);
+      expect(rot(c[1]!)).toBeLessThan(QUARTER);
+      if (p.frame === 'death-1') { expect(c).toEqual(stood); seen.upright += 1; continue; }
+      expect(rot(c[1]!)).toBeGreaterThanOrEqual(last);
+      if (seen.tilting > 0) expect(rot(c[1]!)).toBeGreaterThan(last);
+      last = rot(c[1]!);
+      seen.tilting += 1;
+    }
+    expect(seen.hitstop).toBe(times.deathHitstop);
+    for (const [what, n] of Object.entries(seen)) expect(n, what).toBeGreaterThan(1);
+    expect(last).toBeGreaterThan(QUARTER / 2);
+    // nothing of it once his fall is spent
+    for (const t of [whole, whole + 1, whole + 100_000]) expect(lay(dead, D + t), `tick ${t}`).toEqual([]);
+    // he died while it lay: it lies on, and pales with him
+    for (let now = D; now < D + whole; now++) {
+      const c = lay({ state: 'lie', deadAt: D }, now), p = his(now);
+      expect(c.map((k) => k.frame)).toEqual([`${P}/lie-1`, `${P}/edge-lie-1`]);
+      for (const k of c) expect(strength(k)).toBeCloseTo(p.clip === 'hitstop' ? 1 : p.alpha, 12);
+    }
+    expect(lay({ state: 'lie', deadAt: D }, D + whole)).toEqual([]);
+  });
+
+  it('lies as the stronger form\'s three-tier standard where the item says the stronger picture and the book holds that key; else as the plain one', () => {
+    const frames = (c: Call[]): string[] => c.map((k) => k.frame);
+    expect(keys.clips['dreadlie']).toBe(keys.clips['lie']);
+    expect(frames(lay({ state: 'lie', picture: STRONGER_PICTURE }, 0))).toEqual([`${P}/dreadlie-1`, `${P}/edge-dreadlie-1`]);
+    expect(frames(lay({ state: 'lie' }, 0))).toEqual([`${P}/lie-1`, `${P}/edge-lie-1`]);
+    // a pack made before the stronger standard was painted
+    const older: FrameBook = (name) => (name.includes('dread') ? null : book(name));
+    expect(frames(lay({ state: 'lie', picture: STRONGER_PICTURE }, 0, older))).toEqual([`${P}/lie-1`, `${P}/edge-lie-1`]);
+    // falling and dying it is the stronger standard's planted key that turns
+    const T0 = 2 * body.hold;
+    expect(frames(lay({ state: 'lie', stateSince: T0, picture: STRONGER_PICTURE }, T0 + 1))).toEqual(frames(lay({ picture: STRONGER_PICTURE }, T0 + 1)));
+    expect(frames(lay({ state: 'lie', stateSince: T0, picture: STRONGER_PICTURE }, T0 + 1))[1]).toBe(`${P}/${standardKeyAt(body, T0 + 1, true)}`);
+  });
+
+  it('lays the hit on the key it shows, turned as it is turned', () => {
+    const T0 = body.hold, run = (over: Record<string, unknown>, now: number): Call[] => { const s = sinkOf(now); standardPainter(body, book)(itemOf({ flags: FLAG.flash, ...over }), s.sink); return s.calls; };
+    const falling = run({ state: 'lie', stateSince: T0 }, T0 + 2);
+    expect(falling).toHaveLength(4);
+    expect(falling[3]).toEqual({ ...falling[1]!, by: 'shapeOf' });
+    expect(rot(falling[3]!)).toBeGreaterThan(0);
+    const lying = run({ state: 'lie' }, 0);
+    expect(lying).toHaveLength(3);
+    expect(lying[2]).toEqual({ ...lying[0]!, by: 'shapeOf' });
   });
 });

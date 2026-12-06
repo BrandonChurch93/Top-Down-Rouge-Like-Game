@@ -10,12 +10,24 @@
 // radius), the flash of a hit and whether it is a target now. A part has no word of its state: the item does
 // not say whether the standard is planted, held up or lying toppled (asked of the contract's builder through
 // the lead, Dec 5, 2026; the lead's answer of 6:31 AM MT: "until then it is drawn standing where the rules put
-// it, your pick"). So:
+// it, your pick"). SEEN AT PLAY on Dec 5, 2026 (assets-src/body-la1-warchief-standard/proof/, two sheets of a
+// rider's own ride made from main 054cb0ea): the rules topple it and hold it lying through the whole raising
+// while it stands upright in the game's frames, and at his death it is gone in one picture. THE WORDS ASKED
+// (kit/REQUESTS.md, the row the lead took on Dec 5, 2026, 10:55 PM MT: "a bosss part says how it stands and
+// dies with its boss"), which this painter reads from the day an item carries them (`standardPoseAt`):
+//   - `state` 'lie' with `stateSince`, the tick it fell, and `until`, the tick it stands again, from the step
+//     the raising begins: it tips over, lies in the toppled key, and is heaved upright for his stamp;
+//   - `deadAt`, the tick its boss died, on a part listed as long as its boss: it falls with him and pales with
+//     him;
+//   - `state` 'held' (he holds it up) and every other word: as it stands today, until the carried keys are
+//     painted.
+// NO RULES AND NO SCENE SAY THEM on the tree this was written on (over main 054cb0ea): the tests and the dev
+// page hand them, and nothing of it is a claim at play. Without the words, as before:
 //   - it STANDS, wherever the rules put it, and its banner ripples through the three planted keys;
 //   - its pole is drawn BESIDE the rules' place and not on it (`standardPainter`): the rules plant it on the very
 //     spot the Warchief stands on and hold it at his place through the Roar, so a pole drawn on that spot stands
 //     through his middle and its banner hides his head (SEEN Dec 5, 2026, on the clips of his fight);
-//   - the toppled key (`lie-1` of the part) is painted and in the part, and no state of the game shows it today;
+//   - the toppled key (`lie-1` of the part) is painted and in the pack, and no state of the game shows it today;
 //   - it is drawn WHOLE while it is no target (the flag `untargetable`): the big bodies' painter fades such a
 //     body to the contour's strength (./painter.ts), and the standard is no target for most of a fight (held
 //     up, toppled, after it fell in this loop), so that reading would show a pale standard the fight long.
@@ -28,15 +40,19 @@
 // child and a part say nothing"): asked of the lead with the stronger form's own asking.
 // It keeps no memory and reads no clock but the sink's: the same run gives the same pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import { settingNumber } from '../../../data/index';
 import { buildData } from '../../../sim/contract/data';
+import { ticksOf } from '../../../sim/contract/ticks';
 import { FLAG } from '../../index';
+import { easeOut } from '../clip';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
-import { STRONGER_PICTURE } from './big';
+import { STRONGER_PICTURE, deathShares, deathStrength } from './big';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { PartName } from './plan';
 import { bigTimes, landOf, partKeys } from './plan';
 import { layShape } from './shape';
+import { WARCHIEF_PART } from './warchief';
 
 /** The part of assets-src/ that holds its keys. Its pack, look and form are the part's own (keys.json). */
 export const STANDARD_PART: PartName = 'body-la1-warchief-standard';
@@ -44,6 +60,11 @@ export const STANDARD_PART: PartName = 'body-la1-warchief-standard';
 /** The clip of the planted standard, as the part names it, and the stronger form's (the three-tier standard). */
 const STAND = 'stand';
 const STRONGER_STAND = 'dreadstand';
+/** The clip of the toppled standard, and the stronger form's. */
+const LIE = 'lie';
+const STRONGER_LIE = 'dreadlie';
+/** The word of an item whose standard lies toppled (the row asked for kit/REQUESTS.md, above). */
+const LIES = 'lie';
 /** What every key of the stronger form's standard wears before its name (`dreadstand-1`, `dreadlie-1`). */
 const STRONGER_KEY = 'dread';
 
@@ -66,6 +87,14 @@ export interface StandardBody {
   readonly shadowShare: number;
   /** The part holds the stronger form's planted standard, key for key the plain one's. */
   readonly stronger: boolean;
+  /** The part holds the toppled key. */
+  readonly lies: boolean;
+  /** The ticks it takes to tip over, and to be heaved up again. */
+  readonly fall: number;
+  /** Its boss's death, in ticks: the hitstop; from its end, the tick it begins to tilt and the tick it is down; the whole fall and fade. */
+  readonly death: { readonly hitstop: number; readonly tiltFrom: number; readonly down: number; readonly fall: number };
+  /** How strong it is drawn `u` ticks into its boss's fall: as he is (./big.ts, deathStrength). */
+  readonly strengthAt: (u: number) => number;
 }
 
 /**
@@ -89,20 +118,37 @@ export function rippleOf(keys: number): readonly number[] {
  *    gives each of its keys). To undo: another time here.
  *  - Its shadow. PICK (game-plan/BALANCE-feel.md l.222 gives the one shadow of every enemy and no size for a
  *    thing that is no body): as wide as its target circle. To undo: another share here.
+ *  - Its fall and its rising. PICK (the card, l.152: "1, the standard topples, the skull bouncing"; "3, back to
+ *    the rider, heaving the pole up with both arms"; no time for either): each takes `boss_flinch_s`, "the
+ *    plan's one time of a body off its feet", the time the Warchief's own raising gives the stamp that plants
+ *    it (./warchief.ts, heaveClip). To undo: another time here.
+ *  - Its death, by its boss's own times and the count of his painted death keys (`boss`, his part). PICK (the
+ *    card, l.138: "Death: 1, the scimitar drops; 2, it clutches the pole; 3, the standard tilts and falls with
+ *    it; 4, a short dark-red spray, the banner settling last"; three keys are painted, the fourth an effect):
+ *    it stands through his first key, tilts from his second, and is down on the tick his last key shows, where
+ *    he lies. A boss of two keys: it tilts through the first; of one: it is down at once.
  */
-export function standardBody(part: PartName): StandardBody {
+export function standardBody(part: PartName, boss: PartName = WARCHIEF_PART): StandardBody {
   const keys = partKeys(part);
   const radiusL = buildData().number('warchief.standard_radius_L');
   const further = keys.clips[STRONGER_STAND];
   if (further !== undefined && further !== keys.clips[STAND]) throw new Error(`The part ${part} holds ${further} keys of the clip ${STRONGER_STAND}; the stronger form's standard ripples through the plain one's ${keys.clips[STAND] ?? 0} of ${STAND}`);
+  if (keys.clips[STRONGER_LIE] !== undefined && keys.clips[STRONGER_LIE] !== keys.clips[LIE]) throw new Error(`The part ${part} holds ${keys.clips[STRONGER_LIE]} keys of the clip ${STRONGER_LIE}; the stronger form's standard lies in the plain one's ${keys.clips[LIE] ?? 0} of ${LIE}`);
+  const times = bigTimes(landOf(keys.look));
+  const dying = { times, deathKeys: partKeys(boss).clips['death'] ?? 0 };
+  const n = Math.max(dying.deathKeys, 1), stand = deathShares(dying)[0];
   return {
     id: keys.look,
     part,
     radiusL,
     ripple: rippleOf(keys.clips[STAND] ?? 0),
-    hold: bigTimes(landOf(keys.look)).hold,
+    hold: times.hold,
     shadowShare: (2 * radiusL) / edgeAndShadow().shadowWL,
     stronger: further !== undefined,
+    lies: (keys.clips[LIE] ?? 0) > 0,
+    fall: ticksOf(settingNumber('boss_flinch_s')),
+    death: { hitstop: times.deathHitstop, tiltFrom: n > 2 ? stand : 0, down: (n - 1) * stand, fall: times.deathFall },
+    strengthAt: (u) => deathStrength(dying, u),
   };
 }
 
@@ -115,6 +161,88 @@ export function standardKeyAt(body: StandardBody, now: number, strong = false): 
   if (n === 0) return null;
   const step = body.hold > 0 ? Math.floor(Math.max(0, now) / body.hold) : 0;
   return `${strong && body.stronger ? STRONGER_STAND : STAND}-${body.ripple[step % n]!}`;
+}
+
+/** The toppled key: `lie-1`, or `dreadlie-1` where `strong` asks the stronger form's standard and the part holds it. */
+export function standardLieKey(body: StandardBody, strong = false): string {
+  return `${strong && body.stronger ? STRONGER_LIE : LIE}-1`;
+}
+
+/** A quarter turn: the pole from upright to the ground. */
+const QUARTER = Math.PI / 2;
+/**
+ * How far the lying pole lifts off the ground when the skull bounces, as a share of the quarter turn. PICK (the
+ * card names the bounce and no size): a twentieth, the skull's end of the pole lifted by less than the skull is
+ * tall. To undo: 0, and it lies still from the tick it lands.
+ */
+const BOUNCE_SHARE = 1 / 20;
+
+/** How the standard is shown at a moment. */
+export interface StandardPose {
+  /** It shows the toppled key; else a planted key of the ripple. */
+  readonly lying: boolean;
+  /** The tick whose key of the ripple a planted standard shows. */
+  readonly at: number;
+  /** The turn about the pole's foot in radians: toward the side it faces above 0, lifted off the ground under 0. */
+  readonly turn: number;
+  /** How strong it is drawn, 0 to 1. */
+  readonly alpha: number;
+  /** The share of its shadow it casts: whole upright, none on the ground. */
+  readonly shadow: number;
+}
+
+/** What of an item the pose reads (src/contracts/world.ts, WorldItem). */
+export type StandardMoment = Pick<WorldItem, 'state' | 'stateSince' | 'until' | 'deadAt'>;
+
+/** The planted standard turned by `turn` from upright, toward the ground. */
+const turned = (at: number, turn: number): StandardPose => ({ lying: false, at, turn, alpha: 1, shadow: 1 - turn / QUARTER });
+
+/**
+ * A living standard at the moment `now`.
+ *  - No word that it lies (or a part without the toppled key): it stands, rippling.
+ *  - `state` 'lie': from `stateSince` it tips over about its foot through `body.fall`, slow at first as a
+ *    falling thing is, then lies in the toppled key and the skull bounces once through as long again (quick up,
+ *    slow to settle). No `stateSince`: it lies.
+ *  - `until`, the tick it stands again: it stands upright through the last `body.fall` before it, the ticks the
+ *    Warchief shows the key that plants it (./warchief.ts, heaveClip), and is heaved up from the ground
+ *    through the `body.fall` before that, quick at first as a heaved thing is. No `until`: it lies until the
+ *    word changes.
+ */
+function living(body: StandardBody, item: StandardMoment, now: number): StandardPose {
+  if (item.state !== LIES || !body.lies) return turned(now, 0);
+  const fall = body.fall, down: StandardPose = { lying: true, at: now, turn: 0, alpha: 1, shadow: 0 };
+  if (item.until !== undefined) {
+    if (now >= item.until - fall) return turned(now, 0);
+    if (now >= item.until - 2 * fall) return turned(now, QUARTER * (1 - easeOut((now - (item.until - 2 * fall)) / fall)));
+  }
+  if (item.stateSince === undefined) return down;
+  const t = now - item.stateSince;
+  if (t <= 0) return turned(now, 0);
+  if (t < fall) return turned(now, QUARTER * (t / fall) * (t / fall));
+  const b = t - fall;
+  return b > 0 && b < fall ? { ...down, turn: -QUARTER * BOUNCE_SHARE * Math.sin(Math.PI * Math.sqrt(b / fall)) } : down;
+}
+
+/**
+ * The standard at the moment `now`; null where nothing of it is drawn (its boss's fall is spent).
+ * A DEAD BOSS'S STANDARD (`deadAt`): through the hitstop the picture of the tick he died, held ("a tiny
+ * freeze", game-plan/ENEMIES-bosses.md l.223; ./big.ts). Then, where it stood (planted or in his hands): upright
+ * through his first key, tilting from `death.tiltFrom`, down at `death.down`, the skull bouncing; where it lay
+ * already, it lies on, and no one raises it. It is as strong as he is (./big.ts, deathStrength) and gone with
+ * him.
+ */
+export function standardPoseAt(body: StandardBody, item: StandardMoment, now: number): StandardPose | null {
+  if (item.deadAt === undefined) return living(body, item, now);
+  const dead = item.deadAt, d = body.death, t = Math.max(now - dead, 0);
+  const lay = item.state === LIES && body.lies;
+  if (t < d.hitstop) return living(body, { ...item, deadAt: undefined }, dead);
+  const u = t - d.hitstop, alpha = body.strengthAt(u);
+  if (u >= d.fall || alpha <= 0) return null;
+  if (lay) return { ...living(body, { state: item.state, stateSince: item.stateSince, until: undefined, deadAt: undefined }, dead + u), alpha };
+  if (!body.lies || u < d.tiltFrom) return { ...turned(dead, 0), alpha };
+  if (u < d.down) { const p = (u - d.tiltFrom) / (d.down - d.tiltFrom); return { ...turned(dead, QUARTER * p * p), alpha }; }
+  // down: the fall's end and the bounce, as a living standard's from the tick it landed
+  return { ...living(body, { state: LIES, stateSince: -body.fall, until: undefined, deadAt: undefined }, u - d.down), alpha };
 }
 
 const WHITE = 0xffffff;
@@ -136,26 +264,30 @@ export function standardPainter(body: StandardBody, frames: FrameBook): WorldPai
   const look = edgeAndShadow(), tint = reducedHitTint();
   return (item: WorldItem, sink: WorldSink): void => {
     const now = sink.now ?? 0;
-    const plain = standardKeyAt(body, now);
+    const pose = standardPoseAt(body, item, now);
+    if (pose === null) return;
+    const plain = pose.lying ? standardLieKey(body) : standardKeyAt(body, pose.at);
     if (plain === null) return;
     // the stronger form's standard where the item says the stronger picture and the book holds its key: else the plain one's key
-    const further = item.picture === STRONGER_PICTURE ? standardKeyAt(body, now, true) : null;
+    const further = item.picture !== STRONGER_PICTURE ? null : pose.lying ? standardLieKey(body, true) : standardKeyAt(body, pose.at, true);
     const key = further !== null && frames(`${body.part}/${further}`) ? further : plain;
     const f = frames(`${body.part}/${key}`);
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
     const side = item.facing < 0 ? -1 : 1;
     const x = item.x + side * body.radiusL * scale;
-    const shadow = frames(SHADOW_FRAME);
-    if (shadow) sink.picture(SHADOW_FRAME, x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha, shadow.ax, shadow.ay);
-    sink.picture(`${body.part}/${key}`, x, item.y, f.wL * scale * side, f.hL * scale, 0, WHITE, 1, f.ax, f.ay);
+    // the turn about the pole's foot (the key's anchor), toward the side it faces, as the big bodies lean (./painter.ts)
+    const rot = pose.turn === 0 ? 0 : pose.turn * side;
+    const shadow = pose.shadow > 0 ? frames(SHADOW_FRAME) : null;
+    if (shadow) sink.picture(SHADOW_FRAME, x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * pose.shadow * pose.alpha, shadow.ax, shadow.ay);
+    sink.picture(`${body.part}/${key}`, x, item.y, f.wL * scale * side, f.hL * scale, rot, WHITE, pose.alpha, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${key}`);
-    if (edge) sink.picture(`${body.part}/edge-${key}`, x, item.y, edge.wL * scale * side, edge.hL * scale, 0, WHITE, 1, edge.ax, edge.ay);
+    if (edge) sink.picture(`${body.part}/edge-${key}`, x, item.y, edge.wL * scale * side, edge.hL * scale, rot, WHITE, pose.alpha, edge.ax, edge.ay);
     // the hit, as the big bodies' painter lays it (./painter.ts): the white shape; under `reduced` the tint for its own time; under `off` nothing
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
       const shown = hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks));
-      if (shown) layShape(sink, frames, body.part, key, f, (p) => [p.wL * scale * side, p.hL * scale], x, item.y, 0, hit === 'tint' ? tint.rgb : WHITE, hit === 'tint' ? tint.alpha : 1);
+      if (shown) layShape(sink, frames, body.part, key, f, (p) => [p.wL * scale * side, p.hL * scale], x, item.y, rot, hit === 'tint' ? tint.rgb : WHITE, (hit === 'tint' ? tint.alpha : 1) * pose.alpha);
     }
   };
 }
