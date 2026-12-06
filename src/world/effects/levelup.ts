@@ -104,11 +104,11 @@ export const LEVEL_UP = {
     /** RULED, Flashing reduced or off: struck over this share of their life, a rain and not a burst. */
     spreadCalm: 1 / 5,
     /**
-     * A spark's strongest corner. BOUND, "nothing brighter than the words LEVEL UP": at 0.9 the paint added 212 of 255 to a pixel where sparks
-     * cross, the letters' brightest pixel being 181 (MEASURED on the film's stills, the computer, step 18, assets-src/fx-levelup/film_check.py);
-     * a spark and a half must stay within the paint's whole (tests/world/effects/levelup.test.ts).
+     * A spark's strongest corner. BOUND, "nothing brighter than the words LEVEL UP": one spark at this is no brighter than the letters' gold
+     * (tests/world/effects/levelup.test.ts), and the sparks are drawn as the lighter of the two, never as a sum (src/app/level-up-show.ts,
+     * the blend `max`): drawn as added light, sparks that cross summed past the letters (MEASURED on the films' stills, the computer, step 18).
      */
-    light: 0.6,
+    light: 0.9,
   },
   rays: {
     count: 11,

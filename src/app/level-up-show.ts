@@ -124,7 +124,9 @@ const kept = new WeakMap<LevelUpShowLayers, Kept>();
 function held(into: Container, name: LevelUpPart): Held {
   const mesh = new Mesh({ geometry: new MeshGeometry({ positions: new Float32Array(0), uvs: new Float32Array(0), indices: new Uint32Array(0) }), texture: lightPicture(name === 'sweep' ? 'glint' : 'paint') });
   mesh.label = name;
-  mesh.blendMode = 'add';
+  // Light that only lightens. The sparks alone are not added: where they cross each other (and where they lie on the rays) the picture takes
+  // the lighter of the two, so no crossing is brighter than one spark ("nothing brighter than the words LEVEL UP").
+  mesh.blendMode = name === 'sparks' ? 'max' : 'add';
   mesh.visible = false;
   into.addChild(mesh);
   return { mesh, lights: null };
