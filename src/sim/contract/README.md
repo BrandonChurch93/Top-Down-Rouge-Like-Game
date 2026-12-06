@@ -1015,6 +1015,15 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - `tests/world/marks/footprints.test.ts` l.20 (the marks' painter's) is red at tsc on a tree that holds the two words without its two rows, as it was built to be: this rev stands on the marks' painter's sha that holds them.
 - Held by `tests/sim/contract/mark-patch-fuse.test.ts` (5 tests).
 
+### One word more of a hazard's footprint: `chevrons` (T50; Dec 5, 2026, 9:10 PM MT; the lead's row of 5:15 PM MT and his yes of 8:05 PM MT; agreed by the scene's builder and the marks' painter at 5:06 PM MT)
+
+- `chevrons` stands at the end of `DANGER_MARK_KINDS` (so in `HAZARD_MARK_KINDS`): a lane whose tell is the plan's way A, travelling chevrons (`game-plan/ENEMIES-behaviours.md` l.48, l.131). It says the way of the tell and neither a count nor a fill: those are the painter's.
+- Its maker writes it in place of `lane`, on the lanes the plan gives way A alone: the Quick Cut-in used by an elite, a giant, a boss or a lord (l.131, l.142, l.153), the elite's Charge lane (`ENEMIES-elites.md` l.86), the giant's Pounce Chain (`ENEMIES-bosses.md` l.638). A lane of way B (the Heavy Ram, a boss's Stampede lane) keeps `lane`; the Crow Sweep keeps `stampede`; the Breaker's charge (`ENEMIES-bosses.md` l.260) stays way B and carries no word in T50 (the lead's ruling of 8:05 PM MT).
+- Such a lane no longer says `lane`: a reader that asks a mark whether it is a lane takes `chevrons` with it (`src/scenes/level/footprint.ts`, `CUT_BEHIND`: the scene's one line, in the round the word rides). No rule of `src/sim/` reads `kind === 'lane'` (STATED from a search of `src/sim/`: makers only).
+- Nobody writes it in this cut. A mark is state: the rev of a maker that writes it moves the hash of the rides that hold such a lane.
+- `tests/world/marks/footprints.test.ts` l.24 (the marks' painter's) is red at tsc on a tree that holds the word without its row, as it was built to be: this rev stands on the marks' painter's sha that holds the row.
+- Held by `tests/sim/contract/mark-chevrons.test.ts` (5 tests).
+
 ### Words of `src/contracts/world.ts` for T48: `cast`, `gates`, the kind `arenaWall`, the marks `patch` and `fuse`, the flag `leaving` (Dec 5, 2026, 7:11 AM MT; lent by the lead by name, 4:45 and 6:15 AM MT; the scene's builder's words written as sent)
 
 - `WorldItem.cast?`: on a live patch that shares its group with another live patch, the printed discs of every live patch of the cast, the same array on each item and each line, so a painter lays one wash.
