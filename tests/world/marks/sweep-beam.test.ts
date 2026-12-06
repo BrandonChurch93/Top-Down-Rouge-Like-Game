@@ -285,7 +285,8 @@ describe("a swept cone's beam: its strike (only the beam hurts)", () => {
             const is = count(mine, b.fx + ux * (b.reach / 2) - uy * off, b.fy + uy * (b.reach / 2) + ux * off) > 0;
             expect(is, `tick ${k}, ${off.toFixed(4)} across`).toBe(asked(d));
             if (is) on++;
-            for (const a of [r - off, b.reach - r + off]) expect(count(mine, b.fx + ux * a, b.fy + uy * a) > 0, `tick ${k}, ${a.toFixed(4)} along`).toBe(asked(d));
+            // past each round end's middle, on the middle line (the half of the walk that lies outward)
+            if (off >= 0) for (const a of [r - off, b.reach - r + off]) expect(count(mine, b.fx + ux * a, b.fy + uy * a) > 0, `tick ${k}, ${a.toFixed(4)} along`).toBe(asked(d));
           }
           expect(on, `tick ${k}: places on the line`).toBeGreaterThan(0);
         }

@@ -91,9 +91,25 @@
 //     once on the beam's own shape where the rules hold it (`part.angle`, its middle line): only the beam hurts.
 //     PICK (no line says what the live beam's ground wears): the strike's look of the thin edge's, on the
 //     beam alone.
+//
+// THE BOUND OF THE LIVE PART (the lead's ruling of Dec 6, 2026, 10:16 AM MT on the swept cone as hand-set:
+// "THE PART THAT HURTS NOW is the strongest thing in the mark ... in the strike the live part wears the live
+// look a lane has when it strikes (its fill and its pale line), and its difference in light from the fan's
+// wash is no less than a live lane's from its own tell"). A live lane wears the core once on its whole
+// footprint over its wash, and its pale edge line along its outline (paint.ts, paintDanger). So in the
+// strike the live part of a swept cone, the beam (F1) and the head's wedge (A6), wears beside its core:
+//   - THE BEAM: a pale line of the rim's pale breadth inward from the beam's own outline, round its two
+//     ends too, over the core (GAME-PLAN-settings.md l.146 "Do not widen the hitbox": inside the breadth the
+//     rules' beam hurts in);
+//   - THE HEAD'S WEDGE: that line inward from each of its two sides, from where the two fit side by side
+//     (nearer the apex the wedge is narrower than two lines) to under the rim; its rim is the fan's own
+//     pale edge, which stands.
+// PICK (the ruling names the fill and the pale line): no dark line beside it; a live lane's dark edge lies
+// outside its footprint, and here that is the fan's own wash. To undo: the two blocks named THE BOUND below.
+// THE TWO FIGURES OF LIGHT are a sheet's, read from drawn pictures: UNKNOWN until the first built sheet.
 // Static shapes alone (a box and two halves of a disc, for the surround, the stripe and the core each): no made shape at all.
 import { SWEEP, chevronStep } from './numbers';
-import { fill, type Card, type Lay } from './shapes';
+import { fill, stroke, type Card, type Lay } from './shapes';
 
 /** The widths of a mark's paint that the edge reads, in L (paint.ts, Widths). */
 interface Lines { readonly pale: number; readonly surround: number }
@@ -330,7 +346,7 @@ export function sweepPart(it: unknown): SweepPart | null {
  * where the cone can hold none, or where the part does not begin at the side the blade enters at (the
  * strike is then laid as without the word).
  */
-export function sweepStrike(card: Extract<Card, { kind: 'wedge' }>, part: SweepPart, core: Lay, under: number, w: Lines, ask: SweepAsk): boolean {
+export function sweepStrike(card: Extract<Card, { kind: 'wedge' }>, part: SweepPart, core: Lay, under: number, w: Lines, ask: SweepAsk, pale?: Lay): boolean {
   const { x, y, r, half, dir } = card;
   if (!(half > 0) || !(half <= HALF) || !(r > 0) || !Number.isFinite(x + y + dir + r + under) || !(under >= 0)) return false;
   if (ask.head) {
@@ -344,6 +360,17 @@ export function sweepStrike(card: Extract<Card, { kind: 'wedge' }>, part: SweepP
     const hole = holeOf(card, under);
     const most = r + under;
     core('sector', x, y, most, most, part.angle, part.arc, hole > 0 ? (hole - under) / most : 0);
+    // THE BOUND (the head of this file): the pale line of a live lane on the wedge's two sides, inward from
+    // each, over the core; its rim is the fan's own pale edge. From where the two lines fit side by side (or
+    // from under the hole's line) to under the rim.
+    const from = Math.max(hole > 0 ? hole - under : 0, w.pale / Math.tan(part.arc));
+    if (pale && w.pale > 0 && most - from > NOTHING) {
+      for (const side of [-1, 1]) {
+        const e = part.angle + side * part.arc;
+        const mid = (from + most) / 2;
+        pale('box', x + Math.cos(e) * mid + Math.cos(e - side * HALF) * (w.pale / 2), y + Math.sin(e) * mid + Math.sin(e - side * HALF) * (w.pale / 2), most - from, w.pale, e);
+      }
+    }
     return true;
   }
   if (!ask.filled) return false;
@@ -409,16 +436,20 @@ export function beamFront(card: Extract<Card, { kind: 'wedge' }>, p: number, dar
 }
 
 /**
- * The strike of a beam (the head of this file): the core once on the beam's box at its middle line `angle`.
+ * The strike of a beam (the head of this file): the core once on the beam's box at its middle line `angle`,
+ * and over it, where the pale layer and the lines' widths are handed, the pale line of a live lane.
  * Says whether it laid it: false where the fan can hold no such beam or the line lies outside the fan's two
  * sides (the strike is then laid as without the word).
  */
-export function beamStrike(card: Extract<Card, { kind: 'wedge' }>, angle: number, core: Lay, wide: number): boolean {
+export function beamStrike(card: Extract<Card, { kind: 'wedge' }>, angle: number, core: Lay, wide: number, pale?: Lay, w?: Lines): boolean {
   const beam = beamIn(card, wide);
   if (beam === null || !Number.isFinite(angle)) return false;
   let off = angle - card.dir;
   off -= Math.round(off / (Math.PI * 2)) * Math.PI * 2;
   if (Math.abs(off) > card.half + BEGINS) return false;
-  fill(core, capsule(beam, angle, wide), 0);
+  const live = capsule(beam, angle, wide);
+  fill(core, live, 0);
+  // THE BOUND (the head of this file): the pale line of a live lane inward from the beam's own outline, over the core.
+  if (pale && w) stroke(pale, live, 0, Math.min(w.pale, wide / 2));
   return true;
 }
