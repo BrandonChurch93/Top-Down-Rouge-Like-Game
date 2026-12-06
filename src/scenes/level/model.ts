@@ -16,7 +16,7 @@ import {
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import type { BlastBody, DeadBody } from './bodies';
-import { BLAST_RECOVER, BLAST_STRIKE, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
+import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { figureTopOver, laidBoxOf, laidStrongest, topOver, turnedBoxOf } from './measure';
 import type { LaidBox } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
@@ -2245,6 +2245,7 @@ export class SceneModel {
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined;
     it.line = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined;
+    it.pose = undefined; it.poseSince = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
     // lead's row of Dec 5, 2026, 4:11 PM MT, MARKS 27), as on the rider's item and on every spark and ring.
@@ -3019,6 +3020,17 @@ export class SceneModel {
       if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
       it.flags |= this.veteranBit(state, e.form);
       it.picture = this.pictureOf(state, e.form, e.id, fight);
+      // WHERE A BOSS'S BODY IS (the lead's row of Dec 5, 2026, 6:57 PM MT, on the bodies' builder's ask: "a
+      // boss's item says where its body is (the body's own word: air, out, or nothing for the ground) and
+      // the step that word began"): the owner's word as it stands, and the scene's memory of its first tick.
+      // PICKS (the row names "a boss's item" and three words): a body of the form `boss` alone (a giant, a
+      // part and a helper say neither: one condition to widen); the word 'under' is handed on as the owner
+      // wrote it; the step is given for the ground too (the tick he came down, or the first the scene saw
+      // him), so that a landing has its own first tick.
+      if (e.form === BOSS_FORM) {
+        it.pose = poseWord(e.pose);
+        it.poseSince = this.moments.poseSinceOf(e.id, it.pose);
+      }
       // What it does now (kit/REQUESTS.md R7, R19): the fight's pose for a body of the fight, else its own act.
       const act = e.act;
       if (act) {

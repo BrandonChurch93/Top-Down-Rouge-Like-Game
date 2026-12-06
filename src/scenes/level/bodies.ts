@@ -248,9 +248,29 @@ interface Memo {
   frozenSince: number | undefined;
   /** Whether its owner said it aloft (Enemy.pose, 'air') at the tick it was last seen alive. */
   air: boolean;
+  /**
+   * Where its owner said it is at the tick it was last seen alive (Enemy.pose; undefined on the ground, the
+   * word 'ground' and no word being one), and the first tick the scene saw it with that word.
+   */
+  pose: EnemyPose | undefined;
+  poseSince: number;
   /** The card of its act at the tick it was last seen alive ('' with no act), and the act's aim as an item says it (0 with none). */
   card: string;
   aim: number;
+}
+
+/** The form of a boss (src/sim/contract/types.ts, EnemyForm): the bodies whose items say where they are (poseWord). */
+export const BOSS_FORM: EnemyForm = 'boss';
+
+/** The pose of a body on the ground, where its owner writes the word (EnemyPose: "'ground' as every body is today"). */
+export const POSE_GROUND: EnemyPose = 'ground';
+
+/**
+ * Where a body is, as an item says it (the lead's row of Dec 5, 2026, 6:57 PM MT: "the body's own word: air,
+ * out, or nothing for the ground"): the owner's word, and undefined for 'ground' and for no word.
+ */
+export function poseWord(pose: EnemyPose | undefined): EnemyPose | undefined {
+  return pose === POSE_GROUND ? undefined : pose;
 }
 
 /**
@@ -366,7 +386,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined, air: false, card: '', aim: 0 };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined, air: false, pose: undefined, poseSince: tick, card: '', aim: 0 };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -405,7 +425,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined, air: false, card: '', aim: 0 };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined, air: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0 };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -415,6 +435,12 @@ export class BodyMoments {
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
       m.air = e.pose === POSE_ALOFT;
+      // Where it is: a word that changed began on this tick (the ground's too).
+      const pose = poseWord(e.pose);
+      if (pose !== m.pose) {
+        m.pose = pose;
+        m.poseSince = now;
+      }
       m.card = e.act !== undefined ? e.act.card : '';
       m.aim = e.act !== undefined && (e.act.dir.x !== 0 || e.act.dir.y !== 0) ? Math.atan2(e.act.dir.y, e.act.dir.x) : 0;
       // A hold begins on the first tick the rules show it and ends on the first tick they do not: a hold
@@ -481,6 +507,16 @@ export class BodyMoments {
    */
   frozenSinceOf(id: number): number | undefined {
     return this.memo.get(id)?.frozenSince;
+  }
+
+  /**
+   * The first tick the scene saw a living body with the word `pose` (poseWord), where that is the word it
+   * was last looked at with; undefined where the scene has not looked at it, or saw another word (a state
+   * the scene was not ticked with).
+   */
+  poseSinceOf(id: number, pose: EnemyPose | undefined): number | undefined {
+    const m = this.memo.get(id);
+    return m && m.pose === pose ? m.poseSince : undefined;
   }
 
   /** The tick of the body's last hit, where it was hit. */

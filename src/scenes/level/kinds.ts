@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds } from '../../sim/contract/index';
-import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -168,6 +168,15 @@ export interface DrawItem {
   stateSince: number | undefined;
   until: number | undefined;
   card: string | undefined;
+  /**
+   * kind enemy, a living body of the form `boss`: where its body is, the body's own word (src/sim/contract/
+   * types.ts, Enemy.pose: 'air' aloft, 'out' of the view, 'under' the ground), and nothing on the ground; and
+   * in `poseSince` the first tick the scene saw the body with the word it has now, the ground's too (the
+   * lead's row of Dec 5, 2026, 6:57 PM MT, on the bodies' builder's ask). Undefined on every other item, and
+   * `poseSince` in a state the scene was not ticked with. Not yet a word of src/contracts/world.ts.
+   */
+  pose: EnemyPose | undefined;
+  poseSince: number | undefined;
   /** kind shape: the kind of its geometry (src/contracts/world.ts, WorldItem.shape; kit/REQUESTS.md R24). */
   shape: string | undefined;
   /** kinds hazard and warning: the kind of the printed footprint it is drawn from (src/contracts/world.ts, WorldItem.mark). */
@@ -350,6 +359,7 @@ export function blankItem(): DrawItem {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
+    pose: undefined, poseSince: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
   };
 }
