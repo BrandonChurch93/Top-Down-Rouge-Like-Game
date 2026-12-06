@@ -166,9 +166,10 @@ describe('the wing buzz of the Mosquito Queen and its cut', () => {
       // The loop ended once a lane at the least: each cut found it sounding.
       expect(counter.ended()[BUZZ] ?? 0, titleOf(ride)).toBeGreaterThanOrEqual(seen.tell);
       expect(undoneOf(events, ride.start), titleOf(ride)).toEqual([]);
-      said.push(`${titleOf(ride)}: ${seen.tell} tells of a lane (${seen.cross} of the Cross Swoop), ${seen.strike} strikes, ${made === 0 ? 'the locks the rules\' own' : `${made} locks made by the test (a stand-in)`}, the buzz ended ${counter.ended()[BUZZ] ?? 0} times`);
+      said.push(`${titleOf(ride)}: tells of a lane ${seen.tell} (of the Cross Swoop ${seen.cross}), strikes ${seen.strike}, ${made === 0 ? 'the locks the rules\' own' : `locks made by the test, a stand-in, ${made}`}, ends of the buzz ${counter.ended()[BUZZ] ?? 0}`);
     }
-    expect(RIDES.filter((ride) => ride.strong).every((ride) => ride.events.some((event) => isLane(event, TELL) && event.attack === CROSS))).toBe(true);
+    // The Cross Swoop is the stronger form's: a ride of it says both its lanes.
+    expect(RIDES.some((ride) => ride.strong && ride.events.filter((event) => isLane(event, TELL) && event.attack === CROSS).length > 1)).toBe(true);
     console.log(`sound buzz, ${BUZZ} on ${RIDES.length} rides of ${QUEEN}: ${said.join('; ')}`);
   });
 

@@ -1,1 +1,3 @@
-{}
+{
+  "B137": [{"trigger":"attackBeat","key":"enemy_la3_bloodfen_mosquito_queen|Swoop|strike"},{"trigger":"attackBeat","key":"enemy_la3_bloodfen_mosquito_queen|Cross Swoop|strike"},{"trigger":"enemySpawned.body","key":"enemy_la3_bloodfen_mosquito_queen"}]
+}
