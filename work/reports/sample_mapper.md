@@ -6,25 +6,53 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
-## LANDRULES rev 30 IN WORK over main bb9f84f1: the whole run under way (Dec 5, 2026, 8:08 PM MT)
+## LANDRULES rev 30, handed in FOR T50 with a whole run that is NOT green as one run: the swept weapon and the giant's Ram down the axis (Dec 5, 2026, 9:51 PM MT)
 
-`src/data/MANIFEST.json` not moved by me. Branch `agent/land-rules-swept`, head
-b7998d10dd0d046425025a9e06d41744a914099b = the merge of main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49
-landed 7:31 PM MT, the lead's mail of 7:33 PM) into b5e0c9df7c1a41f198400b60397b8c5f1802b415; pushed (MEASURED
-by ls-remote). Not handed in: the whole `npm test` on the merged tree started 7:38:57 PM MT, alone.
+`src/data/MANIFEST.json` not moved by me. Branch `agent/land-rules-swept`, ONE sha
+34a7493288ebe3362b61469fd07503bcabd35a11 = the merge of main 054cb0eab64119687111e5304adfd9751b198574 (the
+stick round landed) into b7998d10dd0d046425025a9e06d41744a914099b (the merge of main
+bb9f84f150ca31cc1bc0f703a460adb27c46fc08, T49, into b5e0c9df7c1a41f198400b60397b8c5f1802b415). Pushed
+(MEASURED by ls-remote). Against main: six files, all mine (`src/sim/enemies/glamour.ts`, `formation.ts`,
+`ruleland.ts`; `tests/sim/enemies/glamour.weapon.test.ts`, `formation.giant.test.ts`,
+`formation.giant.loop.test.ts`). Mailed to the lead 9:51 PM MT.
 
 - O1506, a failing test first: 799d9307012f15b293c76307c30a642bd48bca84 (tests only, 3 red by design), then
-  8b6cac6b73a4583f08f00e1ca360c9db753384d8 (`src/sim/enemies/glamour.ts`).
+  8b6cac6b73a4583f08f00e1ca360c9db753384d8: Fae Glamour reads a rider weapon's circle that hits under one id on
+  two ticks as the capsule between its two middles. PICK: ENEMIES-behaviours.md l.597 "a swept rider weapon
+  hitbox" (l.594). NEW HASHED STATE: `own.ways` on a copy's hazard; the stored rides (all LA1.1) stayed equal.
+  The figures of my probe (the ball's step per tick, the strip missed) are STATED: no test holds them.
 - O1509, a failing test first: a15039a5a39b8b351d148e14f2bc818445b8ca0e (tests only, 8 red by design: 7 on the
-  bed, 1 in the real loop), then 6e0798f894261d3a18f5f9a1f62a52a1f96c1f8d (`formation.ts`, `ruleland.ts`).
+  bed, 1 in the real loop), then 6e0798f894261d3a18f5f9a1f62a52a1f96c1f8d: a giant's Ram is counted only where
+  the lane the boss printed runs down the note's axis; a later card closes the axis. PICKS: l.605 "each
+  announced or travelling axis Bolt or Ram", l.609 "a denied formation may fall back to the fully warned plain
+  parent move"; a hazard with no lane box is read as before (PICK, no line). MEASURED in the real loop (LA8.2):
+  ticks counted with no Ram of an axis open, 113 before, 0 after. The plain Ram in the turned one's place is
+  held ON THE BED ONLY: it was not met in five probe rides. One earlier expectation of mine turned (a card
+  told a tick after the axis is not counted).
 - A RED OF MY OWN, found by the whole run and mended: the whole `npm test` on 6e0798f8 (alone, 6:11:54 to
   7:17:37 PM MT): 1,374 files, 1 failed, 22,382 passed, 3,934 s; the one red `tests/engine-math.test.ts`,
-  `formation.ts` `Math.hypot` (the ban on engine-dependent mathematics in the rules). Mended in b5e0c9df:
-  the squared sine against the machine's grain, no root taken. A second whole run on b5e0c9df was stopped
-  by me at 7:34 PM MT, 15 minutes in, when main moved: it would have judged a tree that is not handed in.
-- MEASURED on the merged tree b7998d10: tsc exit 0; tests/engine-math, tests/sim/enemies, tests/sim/contract
-  215 files, 4,289 passed, 1 skipped, exit 0 (7:38 PM MT).
-- NOT RUN yet on the merged tree: the whole `npm test` (under way), `npm run build`.
+  `formation.ts` `Math.hypot`. Mended in b5e0c9df7c1a41f198400b60397b8c5f1802b415.
+- THE WHOLE `npm test` IS NOT GREEN AS ONE RUN. On b7998d10 (the handed-in tree less the stick round's 20
+  paths), alone, 7:38:57 to 9:07:12 PM MT: 1,451 files, 6 failed, 1,445 passed; tests 6 failed, 23,502 passed,
+  8 expected fail, 102 skipped, 15 todo; 5,282 s. All six `TestTimeoutError`, none mine:
+  `tests/app/land-rule-ride.test.ts`, `tests/app/no-dead-control.test.ts`, `tests/ui/words-made.test.ts`,
+  `tests/sim/weapons/frost_horn.real.test.ts`, `tests/sim/weapons/rune_stones.real.test.ts` (240,000 ms each),
+  `tests/app/map-focus.test.ts` (45,000 ms). The six alone after, one file at a time (9:09 to 9:20 PM MT):
+  6 files passed, 34 tests, exit 0, 616 s. Cause of the timeouts: UNKNOWN.
+- MEASURED on 34a74932 (9:45 to 9:49 PM MT): tsc exit 0; `tests/engine-math.test.ts`, `tests/sim/enemies`,
+  `tests/sim/contract` and the stick round's seven new test files: 222 files, 4,347 passed, 2 expected fail,
+  1 skipped, exit 0; `npm run build` exit 0.
+- THE CLOSER VIEW (`field_zoom_start` 0.75 laid over `src/data/settings.json` in the working tree, then put
+  back; never committed), MEASURED: my rev's three test files green, 86 tests. On my tree, which does not
+  hold the enemies builder's change: `glamour.test.ts` 7 red, `glamour.hounds.test.ts` 1 red,
+  `formation.share.test.ts` 1 red, `land-rules-ride.test.ts` 1 red, and `glamour.hold.test.ts` did not end in
+  18 minutes (148 ms at 1.00; killed by me). STATED by reading: a `while` of mine with no bound waits for a
+  body laid past the closer view's edge, and no test limit stops a loop that never yields. The enemies
+  builder's hand-in (the files lent by the lead) lays the view of one in those files.
+- NOT RUN: the whole `npm test` on 34a74932 (started 9:51 PM MT, alone); the gate; a browser.
+- OPEN: O1627 unchanged. NEXT, my pick: bound that loop once the enemies builder's change lands; then the
+  files that marched unseen at the closer view on LA8.3 and LA8.4 (the enemies builder's probe, STATED;
+  cause UNKNOWN).
 
 ## UPDATE 29 made ready for T50: the lead's one edit and main merged, handed in (Dec 5, 2026, 7:36 PM MT)
 
