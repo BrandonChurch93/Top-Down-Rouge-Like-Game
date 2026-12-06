@@ -113,7 +113,11 @@ async function load(base: string = PACK_BASE): Promise<{ named: number; entered:
   // the stand-in for the pack's word (BAKED_PARTS): each body's own part.json, as the page's server gives it
   for (const b of BODIES) {
     const said = await fetch(`/assets-src/${b.part}/part.json`);
-    if (said.ok && ((await said.json()) as { edge?: string }).edge === 'baked') BAKED_PARTS.add(b.part);
+    if (!said.ok) continue;
+    // a tree that holds no such part (a sparse one) is answered with the page itself, which is no JSON: no word then
+    let edge: string | undefined;
+    try { edge = (JSON.parse(await said.text()) as { edge?: string }).edge; } catch { edge = undefined; }
+    if (edge === 'baked') BAKED_PARTS.add(b.part);
   }
   const json = (await (await fetch(`${base}${BOAR.pack}/pack.json`)).json()) as { pxPerL: number; frames: Record<string, unknown> };
   // how many flash frames the draw can make this pack holds for the bodies of this page (0 since the lead's ruling of Dec 4, 2026, 11:12 PM MT)
