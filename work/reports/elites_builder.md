@@ -2,6 +2,32 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## The elites of land 2 looked at in the four windows (Dec 6, 2026, 2:38 AM MT), branch agent/elites, code rev 0b587f56db849bbb74a55cab951ceddb88243ab9
+
+The row I named at 2:12 AM MT: lands 2 to 6 the way land 1 was. No code and no test changed; nothing committed but this file. The sheet and the stills lie under out/work/elites-lands/la2/ on my machine (untracked): elites-la2-sheet.jpg (2.3 MB, 16 rows, four windows across) and la2-patch-crops.png.
+
+HOW (all on head 4aaf6b36, the trial's data, field_zoom_start 0.75; scratch tools under /tmp/el, committed nowhere):
+- Own rides of LA2.1 (Alpha Dire Wolf, slot 0) and LA2.2 (Elder Briar Witch, slot 0) in wide, ipad, phoneUpright, phoneSideways; bot `none`, rider kept alive, seed 20261202. MEASURED: 8 rides, each ends `clear`, none thrown. The rides were made twice; the replays of the two I compared (LA2.1 wide, LA2.2 ipad) are the same file byte for byte.
+- Stills by `npm run view` at each card's first tell (its middle), three steps past its first live tick, and for each first patch at its tell, live and 45 steps on: MEASURED 64 asked, 64 PASS. Three were taken at a time; none failed.
+- NOT RUN: npm test, the folder's tests, tsc, build (no file of the game changed). The view's start of 1.00 was not ridden for this land.
+
+THE VIEW AT THE CARDS (STATED, my probe): 0.778 to 0.789 at the first cards (steps 5552 to 5974, about 1:32 on the clock); 1.00 by the time the second elite of LA2.2 stands (slot 3, step 24385).
+
+SEEN, in all four windows unless said:
+- Rim whole and over the crowd; pennant on the elite; his bar far over his head on iPad and the phones (the scene's row of T51, nothing new).
+- Triple Briar Lunge: the lane as a rose box in its tell, deeper when live, from his body along the locked way.
+- Crossed Hex-Wands: two lines from left and right of her that cross; two bolts fly.
+- Pack Snarl: the broken ivory ring, whole on wide, iPad and upright; small white flags over the hasted bodies after the strike. On phoneSideways the wolf stood off the top of the window for this card (below).
+- Briar Ring Call: three spots on wide, two in the other three windows (the card: "1 to 3", clamped by sites 1.50 L from the rider); thralls rise.
+
+FAULTS AND READINGS BY OWNER
+- MINE, no fault of a rule seen. STATED (probe, whole rides): of 148 tells of the two cards that hurt (Lunge 68, Hex-Wands 80), 0 begin with the elite's middle off the window or the top of his body under the strip.
+- MINE, a reading with my pick: the cards that hurt nothing begin wherever he stands. STATED, of 146 such tells (Briar Snags 48, Pack Snarl 51, Briar Ring Call 47): his middle off the window 4 (Pack Snarl: iPad 1, upright 1, sideways 2); his middle under the strip 15 (Briar Snags 6 on sideways; Pack Snarl 4 iPad, 1 upright, 2 sideways; Ring Call 2 sideways). `shown` (play.ts) asks the shapes that hurt, as ENEMIES-behaviours.md l.37 words it ("the full hurt shape"; "No regular attack may start with its source off screen"). PICK: it stands; the strip going see-through over an elite in his tell (the lead's ruling of 12:57 AM, T51) answers the strip. To undo: hold a call until his body is whole on the window and below the strip.
+- THE MARKS' PAINTER and THE CONTRACT: the Briar Snags and the Hex-Cross Root Glyph are painted alike, a broken ring of three off-white pieces with a graphite edge: no amber, no crossed X (ENEMIES-elites.md l.111 "warned neutral amber root patch"; l.143 "distinct crossed-X neutral broken thorn-amber root glyph, visually distinct from regular circular LA2 Briar Snags"). READ: both carry the one word 'patch' (the lead's ruling of Dec 5, 7:52 AM), and src/scenes, src/world and src/contracts hold no word of the glyph, so the painter cannot tell them apart today. The spot of Briar Ring Call is a broken off-white ring too (0.35 L against 0.45 L).
+- THE PLAN'S, a reading: the wolf's Briar Snags lies under his own body and rim for its whole tell (0.90 L across under a body 0.86 L across, laid "at the final completed lunge stop", l.111); the first a player sees of it is when he steps off. SEEN in all four windows.
+- THE SCENE'S, readings: a patch is ground and lies under bodies; the Witch's glyph was hidden whole by a crowd on phoneUpright (steps 5734, 5776), and lay under the clock on wide (5687) and under the strip on phoneSideways (5645).
+- NOT A FAULT, READ: the Witch's tell is sent once a hazard (two on one step for the wands, two or three for the call), as play.ts says of its beats; src/sound/count.ts fires a cue that two signals of one moment name once.
+
 ## ELITES 41, Mire Grasp reads rider.dir for a rider who stands; the trial head of T50 merged (Dec 6, 2026, 1:42 AM MT), branch agent/elites, code rev 0b587f56db849bbb74a55cab951ceddb88243ab9
 
 On the lead's mail of 1:37 AM MT ("begin it at once on the trial head trial/t50 b3531f06"). Over ELITES 40 (84498ee0), in the order of the branch:
