@@ -23,12 +23,18 @@
 //                                      scratch under out/ and never proof of what that window shows (the lead's
 //                                      ruling of Dec 3, 2026, 5:21 PM MT: the capture agent's rides show the others)
 //   --probe 20                      only says the fight's phases, tick by tick, for that many seconds from the warning
+//   --keys whole                    no still: the fight played from its warning to the step no fight stands (`--keys 30`:
+//                                      that many seconds), every step drawn and no picture kept, and for each step what
+//                                      the rules said and the key the body's code named for the item its painter was
+//                                      handed (dev.ts, painted), written to <out>/KEYS-fight<n>-<window>.json; read by keys-seen.py
 //   --clip 5 --lead 1               also the frames of that many seconds at the wide window, from `lead` seconds
 //                                      before the moment's phase began, the rules telling the body (<out>/clip/)
 //   --clip-box 640x460:320:330      the clip's frames are written cut to a box of that size round the body (its feet
 //                                      that many px from the box's left and top), cut in the page from the game's
 //                                      own pixels: a clip of whole frames of the wide window is 5 MB a frame, and
 //                                      two of 240 frames filled the disk on Dec 5, 2026
+//   --reduce-motion on              the game drawn with Reduce Motion on: the browser says the device asks for it and the
+//                                      game's option at `auto` reads that (the clip's facts say what the game then held: `calm`)
 //   --interface off                 the clip's frames are the field alone, the interface over it not drawn (the
 //                                      game's own call: src/capture/game-interface.ts, gamePng, `interface`)
 //   --elite enemy_la1_ironclad_captain   in place of a fight: the named elite of that id, from the step the
@@ -118,12 +124,16 @@ const clipFace = a.interface !== 'off';
 const clipBox = typeof a['clip-box'] === 'string' ? (([size, left, above]) => { const [w, h] = size.split('x').map(Number); return { w, h, left: Number(left), above: Number(above) }; })(a['clip-box'].split(':')) : null;
 if (clipBox && !(clipBox.w > 0 && clipBox.h > 0 && clipBox.left >= 0 && clipBox.above >= 0)) { console.error(`big still: --clip-box takes WxH:left:above in px, not "${a['clip-box']}"`); process.exit(1); }
 const probeS = typeof a.probe === 'string' ? Number(a.probe) : 0;
+/** `--keys whole` or `--keys 30`: no still; every step of the fight (or that many seconds of it) from its warning, with the key the body's code named. */
+const keysS = a.keys === 'whole' ? -1 : typeof a.keys === 'string' ? Number(a.keys) : 0;
 const ELITE = typeof a.elite === 'string' ? a.elite : '';
 /** `--beside`: the bodies drawn beside the fight's body, with where and in which state. */
 const BESIDE = typeof a.beside === 'string' ? a.beside.split(',').map((b) => { const [look, dx, dy, state, card, share] = b.split(':'); return { look, dx: Number(dx), dy: Number(dy ?? 0), state: state || (typeof a['beside-state'] === 'string' ? a['beside-state'] : 'rest'), card: Number(card ?? 0), share: Number(share ?? 0) }; }) : [];
 /** The page's call that says the body's moment: the fight's, or the picked elite's in the same words. */
 const SAYS = ELITE ? 'elite' : 'fight';
 /** The name of what this run writes: the fight's number, or the elite's moment. */
+// --reduce-motion on: the browser says the device asks for reduced motion, which the game's `reduce_motion` at `auto` reads before its first frame (src/app/game.ts)
+const CALM = a['reduce-motion'] === 'on';
 const TAG = ELITE ? `elite-${M_PHASE}` : `fight${FIGHT}`;
 /** The ground of the strips: the page's own flat colour (the median of FX7-1's grass, as /root/bodies_builder's strips have it). */
 const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
@@ -177,7 +187,7 @@ try {
   mkdirSync(at(OUT), { recursive: true });
   for (const name of names) {
     const { width, height } = cfg.windows[name];
-    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, ...(CALM ? { reducedMotion: 'reduce' } : {}) });
     const page = await context.newPage();
     const outside = [];
     const errors = [];
@@ -220,6 +230,35 @@ try {
         return out;
       }, [Math.round(probeS * 60), SAYS]);
       for (const l of lines) console.log(`  ${l}`);
+      await context.close();
+      continue;
+    }
+    if (keysS !== 0) {
+      // --keys: every step of the fight from its warning, drawn (no picture kept) so that the painter is handed its item, and the key the body's code named in it
+      // the fight's body is picked as the stills pick it (from the first step it stands), its painter told by the rules, and the ride goes to the warning's step again
+      const stands = await until(page, info.steps, (f) => f !== null && !!f.body);
+      if (stands === null) { failed = true; console.error(`big still: ${name}: fight ${FIGHT} of ${REPLAY} never has a body`); await context.close(); continue; }
+      await page.evaluate(([id, s]) => { window.bigDev.pick(id); window.bigDev.says('rules'); window.showcase.toTick(s); }, [stands.body.id, warning.step]);
+      const rows = [], most = keysS > 0 ? Math.round(keysS * 60) : info.steps;
+      let over = false;
+      while (!over && rows.length < most) {
+        const part = await page.evaluate(async ([n, says]) => {
+          const out = [];
+          for (let i = 0; i < n; i++) {
+            window.showcase.advance(1);
+            const f = window.bigDev[says]();
+            if (f === null) return { out, over: true };
+            await window.showcase.renderGame({ alpha: 1, interface: false });
+            const l = window.bigDev.painted();
+            out.push({ step: window.showcase.run().step, says: `${f.stage} ${f.phase} ${f.attack}`.trim(), key: l && l.key ? (l.over ? `${l.key} + ${l.over}` : l.key) : null, now: l ? l.now : null, hitAt: l ? l.hitAt : null, word: l ? l.word : null, speed: l ? l.speed : null });
+          }
+          return { out, over: false };
+        }, [Math.min(600, most - rows.length), SAYS]);
+        rows.push(...part.out);
+        over = part.over;
+      }
+      writeFileSync(at(`${OUT}/KEYS-${TAG}-${name}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, pack: PACK_DIR, fight: FIGHT, window: name, warningStep: warning.step, steps: rows.length, toTheFightsEnd: over, rows }));
+      console.log(`big still: ${name}: fight ${FIGHT}: ${rows.length} steps from the warning${over ? ', to the step no fight stands' : ''}; the key named in each: ${OUT}/KEYS-${TAG}-${name}.json`);
       await context.close();
       continue;
     }
@@ -304,6 +343,7 @@ try {
       let stood = 0, lastTick = -2;
       const track = [];
       const boxes = [];
+      const keys = [];
       for (let i = 0; i < clipS * 60; i++) {
         const shot = await page.evaluate(async ([says, box, px, w, h, face]) => {
           window.showcase.advance(1);
@@ -331,17 +371,22 @@ try {
           // the words the page handed a boss's part (dev.ts, partFromRules; under a painter told by the rules alone), where it handed any
           const p0 = w0 && w0.part;
           const part = p0 && (p0.state || p0.deadAt !== null) ? `; part: ${[p0.state ? `state ${p0.state}` : '', p0.until !== null ? 'until' : '', p0.deadAt !== null ? 'deadAt' : ''].filter(Boolean).join(', ')}` : '';
-          return { url, now: `${f ? `${f.phase} ${f.attack}` : 'no fight'}${part}`, tick: f ? f.tick : w0 ? w0.tick : -1, at, cut };
+          // the key the body's code named for the item its painter was handed in this frame (dev.ts, painted); null where it was not painted
+          const l0 = window.bigDev.painted();
+          // with the sink's own `now` of that call: a frame in which the body was not painted carries the `now` of the frame before
+          const key = l0 && l0.key ? { key: l0.over ? `${l0.key} + ${l0.over}` : l0.key, now: l0.now } : null;
+          return { url, now: `${f ? `${f.phase} ${f.attack}` : 'no fight'}${part}`, tick: f ? f.tick : w0 ? w0.tick : -1, at, cut, key };
         }, [SAYS, clipBox, pxPerL, width, height, clipFace]);
         // where the body stands in each frame (the window follows the knight): the proof's strip is cut about it
         track.push(shot.at);
+        keys.push(shot.key);
         if (shot.cut) boxes.push(shot.cut);
         writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(shot.url));
         if (said[said.length - 1]?.now !== shot.now) said.push({ frame: i, now: shot.now });
         if (shot.tick === lastTick) stood++;
         lastTick = shot.tick;
       }
-      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', interface: clipFace, phases: said, stepsTheRulesStood: stood, track, ...(clipBox ? { box: clipBox, boxes } : {}) });
+      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', interface: clipFace, calm: await page.evaluate(() => window.bigDev.calm()), phases: said, stepsTheRulesStood: stood, track, keys, ...(clipBox ? { box: clipBox, boxes } : {}) });
       console.log(`big still: ${dir}: ${clipS * 60} frames, one a step, from step ${from}, the rules stood still in ${stood} of them: ${said.map((s) => `${s.frame} ${s.now}`).join('; ')}`);
     }
     if (errors.length) { failed = true; console.error(`big still: errors of the page at ${name}: ${errors.join(' | ')}`); }
@@ -351,7 +396,7 @@ try {
     if (outside.length) failed = true;
     await context.close();
   }
-  if (probeS <= 0) {
+  if (probeS <= 0 && keysS === 0) {
     const pack = JSON.parse(readFileSync(at(`${PACK_DIR}/la1/pack.json`), 'utf8'));
     writeFileSync(at(`${OUT}/FACTS-${TAG}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, pack: PACK_DIR, fight: ELITE ? null : FIGHT, elite: ELITE || null, moment: [M_PHASE, M_ATTACK, M_SHARE], nth: NTH, seen: seenSaid, topStrip: SEEN ? TOP : null, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
   }
