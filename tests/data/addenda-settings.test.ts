@@ -15,7 +15,7 @@ const files = [...new Set(laid.map((n) => prov[n]!.file))];
 // stands on vitest's 5,000 ms. These read the addenda and the where file from the disk.
 const READS_CARRIED_FILES_MS = 60_000;
 // A line of an addendum's list: one number with at most one unit, or (since addendum 032) a list by commas in the
-// form of the plan's own cards, each part a number. Neither a name nor a number is typed: both are the line's.
+// form of the plan's own cards, each part a number, or (since addendum 036) one colour of six signs. Neither a name nor a number is typed: both are the line's.
 type Line = { name: string; number?: string; unit?: string; parts?: number[]; written: string };
 const lineOf = (text: string): Line | null => {
   const many = /^- `([^`]+)` = ([^,\s]+(?:, [^,\s]+)+)$/.exec(text);
@@ -44,6 +44,12 @@ const holds = (l: Line): void => {
     expect(s.of, l.name).toBe('number');
     expect(s.value, l.name).toEqual(l.parts);
     expect(s.raw, l.name).toBe(l.written);
+  } else if (/^#[0-9A-Fa-f]{6}$/.test(l.number!)) {
+    // a colour, in the form of the plan's own cards (addendum 036): the six signs as written, and no unit
+    expect(s.kind, l.name).toBe('colour');
+    expect(s.value, l.name).toBe(l.number);
+    expect(s.raw, l.name).toBe(l.written);
+    expect(l.unit, l.name).toBeUndefined();
   } else {
     expect(settingNumber(l.name as SettingName), l.name).toBe(Number(l.number));
   }

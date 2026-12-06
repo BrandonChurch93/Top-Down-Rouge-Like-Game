@@ -9,7 +9,8 @@
       "kit/addenda/031-the-fields-view-starts-closer.md",
       "kit/addenda/032-the-start-values-a-ride-may-carry.md",
       "kit/addenda/034-the-review-copy-opens-closer.md",
-      "kit/addenda/035-the-start-value-is-three-quarters.md"
+      "kit/addenda/035-the-start-value-is-three-quarters.md",
+      "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md"
     ],
     "addendaSetAnew": [
       {
@@ -121,7 +122,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 70,
+    "planFilesRead": 71,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -130,7 +131,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1295,
+    "settings": 1306,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 129,
@@ -163,14 +164,15 @@
       "kit/addenda/031-the-fields-view-starts-closer.md": 6,
       "kit/addenda/032-the-start-values-a-ride-may-carry.md": 1,
       "kit/addenda/034-the-review-copy-opens-closer.md": 1,
-      "kit/addenda/035-the-start-value-is-three-quarters.md": 1
+      "kit/addenda/035-the-start-value-is-three-quarters.md": 1,
+      "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md": 11
     },
-    "settingsFromAddenda": 23,
+    "settingsFromAddenda": 34,
     "settingsFromProse": 158,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1271,
+    "settingsParsed": 1282,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 16,
@@ -323,7 +325,7 @@
       "views": 54
     }
   },
-  "dataSetHash": "01421f6c143555108bbe3574a64ead9a12a4a104be5d84371ebd6efbddcab7e7",
+  "dataSetHash": "dda77d72c031a061eeff027b8efa88cdabf6fb64db7f79ebcce783117062521b",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -376,7 +378,7 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "4f20d89a018b4bb53822a6846d0b8020852e7f23a84dd1d4a9114f7a787578fc",
+    "provenance/settings.json": "a06429f01b2d69865cf9db5266fa68f9c3bbbcb89390828abb85e7e7636b5a1f",
     "provenance/sound-ends.json": "e3b00f69c8ac909c71fc1a1d70b30153848811c466e80a63a8ac664b05302455",
     "provenance/sound-triggers.json": "1948f78befd898d3e4697ccb137de3b04816aa8903728de269b4dc0ee90edd43",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
@@ -387,7 +389,7 @@
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "fc61fbe41d428711e485a783d6056c4db8a22783948b0ea09574e1e01ffcd801",
+    "settings.json": "2ae0e26dc4ebc041fa16277188b8ace9a6b02df32342cebdb0483bf645271357",
     "sound-ends.json": "213c94c81e00c782ad8564eea6b08bc958c74c0ededfb5f71799edf9a12c235c",
     "sound-triggers.json": "ef06c461202ca98a29371d4439ec8bcdfc5d6fc6f5ca01c44c3d38e909ef810b",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -417,7 +419,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "630d8b7f6d056659fb7733494c367388631838fea035b920418fa8d7662fe5b1",
+  "provenanceHash": "eb30f884cfb09052739f496ca505636be19f0c2b66c6d9076ffc4e9c931a0ae6",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -719,6 +721,11 @@
       "bytes": 6636,
       "sha256": "bb4cd88af96be40bd62638d8f4998f1f973a71ff8ae7de8abe47bb82d73b645d"
     },
+    "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md": {
+      "atPlanCommit": false,
+      "bytes": 16637,
+      "sha256": "023a8bb93ffd1e6426ecc257db48fa4460991a5fef1415ce60f184bfe3b0bd2f"
+    },
     "references/kit/kit_parts.json": {
       "atPlanCommit": true,
       "bytes": 144020,
@@ -784,7 +791,7 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "163f0473d6e6df47fb97f2301d0ef88eab4c0902b6080f654dc924936645598a",
+    "settings.ts": "f34bc90eb998ea76473bdfa7196f173e817a60aa8f243c1ad70c0cf4e1d6c19e",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "784650bb76474f18a13ecd3bc989efe0beca7ddf141e784797d7bcc5eb1ea2e2",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",

@@ -2,6 +2,33 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 10:51 PM MT: DV70, the eleven settings of the quiet mark (addendum 036), red first
+
+Ordered by the lead at 10:44 PM MT: merge lead/addenda-036 476a1553d3fb7c7946a7c39a6cceb7cd85fc89e2 (one child of 348beb8c, two paths), one row of pipeline/addenda.where.tsv, the data made anew, ONE sha in the place of DV69; then the whole run alone on THAT sha.
+
+What it holds:
+- merge 69b6e06f of lead/addenda-036 (kit/addenda/036-forward-weapons-strike-the-way-he-rides.md and kit/addenda/README.md, byte for byte, unedited).
+- row 11 of pipeline/addenda.where.tsv: the file, the heading "## The settings", why.
+- eleven settings, each from its own line of the addendum: facing_blade_length_L 0.48 L (l.11), facing_blade_width_L 0.13 L (l.12), facing_blade_near_L 0.52 L (l.13), facing_blade_clear_gap_L 0.06 L (l.14), facing_blade_clear_up_L 0.60 L (l.15), facing_blade_clear_half_w_L 0.78 L (l.16), facing_blade_clear_half_h_L 0.84 L (l.17), facing_blade_strength 0.78 (l.18), facing_blade_hair_L 0.022 L (l.19), facing_blade_hair_rgb #C6CED8 (l.20, kind colour, the first colour an addendum lays), facing_blade_hair_strength 0.70 (l.21). Lengths carry unitInValue "L".
+- the reader (pipeline/lib/addenda.mjs) is unchanged: it already parses a line's value by pipeline/lib/value.mjs. Two tests of mine held every single value of an addendum to be a number; both now hold a line of six signs as a colour of the line's own writing (pipeline/tests/addenda.test.mjs, tests/data/addenda-settings.test.ts).
+- new test tests/data/facing-blade-settings.test.ts (3 tests): no name and no value typed; it reads the row, the list and the count the addendum says ("Eleven, all new") and holds lengths in L above 0, strengths shares of 1, one colour, a blade longer than broad, a hair thinner than the core, the foot farther riding up than riding down (rule 7), and the core's colour a setting of the plan the data already holds.
+- pipeline/README.md: one paragraph.
+
+Red first, MEASURED: with the row laid and the addendum's file absent, node --test pipeline/tests/addenda.test.mjs: 5 of 6 red. With the file merged and the data not yet made, tests/data/facing-blade-settings.test.ts: 3 of 3 red (facing_blade_length_L: expected undefined to be defined). After the first make, node test 1 red by name (facing_blade_hair_rgb: 'colour' against 'number'): the test's own narrowness, mended as above. One clause of my new test was wrong and is gone: I had held that the addendum's prose names every setting in code marks; it names the length and the width in words only.
+
+MEASURED on the tree of this commit:
+- npm run data: exit 0, 208 node tests passed, 0 failed, 0 settings that differ from the plan plus the overrides.
+- data set sha256 dda77d72c031a061eeff027b8efa88cdabf6fb64db7f79ebcce783117062521b (before: 01421f6c143555108bbe3574a64ead9a12a4a104be5d84371ebd6efbddcab7e7). src/data/MANIFEST.json MOVES.
+- additive: settings 1,295 to 1,306, added 11, gone 0, changed 0, order kept; provenance the same; src/data/views.json byte for byte the same; manifest counts moved: settings, settingsParsed 1,271 to 1,282, settingsFromAddenda 23 to 34, planFilesRead 70 to 71, addendaRead (one file more), settingsByFile.
+- npm run data:check: equals a fresh build, 99 files. tools/plan-values.mjs --check: passes. touch-wordings --check: current. tsc: 0.
+- tests/data + tests/sound/plan-budget.test.ts + tests/engine-math.test.ts + tests/no-clock.test.ts, 10:50:47 to 10:50:59 PM: 67 files, 66 passed, 1 red (the wrong clause above); after the mend the three addenda tests alone: 3 files, 14 passed.
+
+Thrown away, as the lead ordered the 036 child first: the whole run begun on DV69 e03e2bbc at 10:38:40 PM was stopped at 10:47:33 PM; no figure of it is used.
+
+One line for the lead: the addendum calls contact_shadow_rgb "of the plan". The VALUE is the plan's (game-plan/BALANCE-feel.md l.216); the NAME is the data's pick (the plan gives the value no name; provenance nameIsAPick). Nothing to change in the data.
+
+NOT DONE: the whole run, build and hostcheck on this sha (begun alone at once after the push); the fixed stick's strength at rest (waits for its addendum).
+
 ## Dec 5, 2026, 10:38 PM MT: DV69: step 2 of addendum 031: `field_zoom_start` = 0.75 by addendum 035, the newest addendum's line read; main 054cb0ea merged in; for T50
 
 MOVES src/data/MANIFEST.json: data set 1979bb2f70aea059a79e12b371797ad6b9b0113bda0c37e1e22b81eb9a2c62e0 (DV68) to 01421f6c143555108bbe3574a64ead9a12a4a104be5d84371ebd6efbddcab7e7. Over DV68's whole-run report 89d31426: the merge 2db83687 of main 054cb0eab64119687111e5304adfd9751b198574, the merge c0a855b5 of the lead's addendum 035 (lead/addenda-035 348beb8c, his mail of 10:18 PM MT: two paths, kit/addenda/035-the-start-value-is-three-quarters.md and one line of kit/addenda/README.md, laid by the merge and not touched by me), and this commit.

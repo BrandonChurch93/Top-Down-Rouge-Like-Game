@@ -45,6 +45,12 @@ test('addenda: every line of a list under the heading of a row is a setting of t
         assert.equal(settings[name].of, 'number', name);
         assert.deepEqual(settings[name].value, parts, name);
         assert.equal(settings[name].raw, number, name);
+      } else if (/^#[0-9A-Fa-f]{6}$/.test(number)) {
+        // a colour, in the form of the plan's own cards (addendum 036): the six signs as written, and no unit
+        assert.equal(settings[name].kind, 'colour', name);
+        assert.equal(settings[name].value, number, name);
+        assert.equal(settings[name].raw, number, name);
+        assert.equal(unit, undefined, name);
       } else {
         assert.equal(settings[name].kind, 'number', name);
         assert.equal(settings[name].value, Number(number), name);
