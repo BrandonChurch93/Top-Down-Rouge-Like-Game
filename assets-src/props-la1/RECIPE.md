@@ -432,3 +432,11 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - IN THIS PART: `crate` and `food_barrel` say `lies: 'stands'` with their `top` (K 46 each, read on the source's px); the gems, the gold, the keg and the chests say nothing, and their marked pick stays.
 - NAMED AS IT IS: these two are packed SMALLER than their source (about 0.3 of it), so a strip of the list is about 2.4 px of the packed frame, and the list is read on the source, not on the packed px. The test holds the baked top between the rule read 1 px narrower at alpha 128 and 1 px wider at the hiding alpha on the packer's px, with 2 px of slack (`SCALED_SLACK_PX`), the two side strips free of the upper bound.
 - THE TEST: `tests/world/floors/stand.test.ts`.
+
+## The word of the closer cut (Dec 6, 2026, 3:39 AM MT)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- `part.json`'s size names the start of the view: `"closer": "field_zoom_start"` (written by `make.py`, CLOSER). By the lead's ruling of Dec 6, 2026, 2:03 AM MT as the sheets builder mailed it at 3:32 AM (land 1's props take the word; the floor and the walls do not). STATED by the sheets builder, not measured here: the packer of his branch `agent/world-sheets-t51` then cuts the part at the lesser of the made files' own px to one L and the pack's px to one L times one over that setting's value, and the cost on the ledger is 0.20 MB more (his dry measure of 1:52 AM on the trial).
+- No picture changed: `python3 assets-src/props-la1/make.py` wrote `part.json` anew with that one line more and nothing else of the folder moved (MEASURED: `git diff --stat`, two files, `make.py` and `part.json`); `--check` passes.
+- The pack is the sheets builder's alone: nothing was packed here. On this tree the packer does not read the word (it is on his branch); `tests/world/floors/props.test.ts` and `stand.test.ts`, 2 files, 15 passed, 0 failed, 0 skipped, with the word in.

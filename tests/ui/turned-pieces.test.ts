@@ -21,10 +21,16 @@ import { at, middle, roundAt, turnedOf, upright } from './turned-kit';
 
 /** The test's own patience, not a number of the game: a screen's files are composed three times for each turned element. */
 const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
-/** The elements of the carried files that carry a turn (G2's count of Dec 5, 2026, held here by the lead's order). */
-const TURNED = 3539;
+/**
+ * The elements of the carried files that carry a turn (G2's count of Dec 5, 2026, held here by the lead's order).
+ * Counted anew by G2 on Dec 6, 2026 with the carry of the five moments of the chest's show (the lead's ROW 2 of
+ * Dec 5, 8:30 PM MT; src/ui/layouts/CARRY.json): their sixty files hold 216 more, 12 of them with children.
+ * Counted anew by G2 on Dec 6, 2026 with chest_lock_in out of the carry (the lead's ruling of 4:21 AM MT): its
+ * twelve files held 36 of them (the four corner tiles of the field in nine files), none with children.
+ */
+const TURNED = 3719;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
-const GROUPS = 134;
+const GROUPS = 146;
 
 describe('the composer tells the turn of a piece that stands alone', () => {
   const seen = { turned: 0, groups: 0, alone: 0 };

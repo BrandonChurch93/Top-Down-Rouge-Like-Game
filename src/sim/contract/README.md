@@ -1136,6 +1136,7 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - THE RULE is the rider and field builder's (`src/sim/rider/field-zoom.ts`; kit/addenda/031, rule 1: in the field the value never falls; rule 5: it goes toward the wider "by no more than `field_zoom_rate_per_s` a second"). Nothing of it is moved here.
 - THE GUARD (`state.ts`): `fieldZoomRateStrays(was, now, data)` is true when the view's zoom of one world tick lies under the zoom of the tick before, or over it and one tick of the rate, summed as the rule sums it (the value and the rate times `stepSeconds()`), or when either is no number. The rate is read from the data by its name; no hair is laid on it.
 - THE BED'S ROW (`tests/sim/integration/bed.ts`, `stateFaults`): asked of every world tick of every ride before the ride's first fight, where the view's zoom is the field's value itself. From the first fight on the row rests: the ease into a ring and back goes by the camera's own time and is the rider and field builder's to hold.
+- THE BED'S RIDER'S LOOK (`tests/sim/integration/bed.ts`, `lookOf(state)`; the lead's ruling of Dec 6, 2026, 1:58 AM MT): a quarter of the NARROWER side of the view as the state holds it after the zoom. The one function of the share: the kiter's turning, the look round a solid, and any test or probe that needs it read it and keep no copy. Held by `tests/sim/integration/bed-look.test.ts`; the rides that moved are in `work/INTEGRATION.md`.
 - Held by `tests/sim/contract/field-zoom-rate.test.ts` (6 tests: every row of the data's list) and `tests/sim/integration/field-zoom-rate.test.ts` (5 tests: a ride of the real modules to the first quarter mark at every row of the list a ride may carry, the closest row among them). Red first: 10 of 11 and tsc 2 lines.
 
 ### T51: `WorldItem.stand`, the item of a part says how the part stands (Dec 6, 2026, 1:05 AM MT; `src/contracts/world.ts` lent by the lead at 12:48 AM MT for this one word)
@@ -1160,3 +1161,14 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - `hitKindStrays(event)` (`hits.ts`): an `enemyHit` that carries the key with anything but 'status'. A row of the bed's `eventFaults`.
 - Who: the three senders copy it, each in its own rev: the enemies (`src/sim/enemies/index.ts`, the two places of `damage`), the boss (`src/sim/boss/index.ts`), the lords (`src/sim/boss/lords/frame.ts`). The sound reads it (`src/sound/signals.ts`); its `tests/sound/ticks.test.ts` is green only with all three senders in one round (the sound builder's word, STATED).
 - Held by `tests/sim/contract/enemy-hit-kind.test.ts` (6 tests; red first: 5 of 6 and tsc 7 lines).
+
+### T51: `WeaponShape.show`, a show or a thing that stands (Dec 6, 2026, 2:53 AM MT; the lead's rulings of 2:10 and 2:34 AM MT on the scene builder's finding)
+
+- The fault a player meets: while the world stands (a Level Up hand, a pause, a chest) a show of ONE step that is no mutation flash (a burst, a thread, a beam's flash) hangs on the screen through the whole stand. The scene runs a short show out on its own clock, but a show whose `from` and `until` are both the tick it was made could not be told from a standing thing's first step.
+- THE KEY (`types.ts`): `show?: true` on `WeaponShape`, beside `flight?: true`. True on a shape that is a show; absent on a thing that stands. A show is never listed again with a later `until`, says the word on every tick it is listed, and is no `flight`. Absent on every shape reads as before the word.
+- `shapeShowStrays(was, now)` (`shapes.ts`): the guard, the list of the tick before against this tick's. A row of the bed's `stateFaults` (the watch keeps a copy of the last list).
+- THE HASH: the word is hashed with its shape (`hash.ts`, rule 9, as it stands; the lead: "no word of the state is left out of the hash for a look's sake"). The rev in which the weapons fill it moves the end hash of every ride that lays such a shape; the stored and the judged rides are recorded anew in that round.
+- Who: the weapons builder fills it for his shapes that are a show of one step; the scene builder reads it.
+- THE SCENE'S SENTENCE (`src/contracts/world.ts`, at the item's `shape`; the file lent by the lead by name for it at 2:34 AM MT): while the world stands the scene gives `stateSince`, `until`, `endAt` and `keptUntil` of a show and of a kept shape earlier by the gate's ticks the world has stood, and a thing that stands as the rules say it.
+- Held by `tests/sim/contract/shape-show.test.ts` (7 tests; red first: 5 of 7 and tsc 4 lines).
+

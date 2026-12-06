@@ -368,6 +368,18 @@ export interface WorldItem {
    * ticks a burst born on its tick is, ticksOf(LIFE_S.burst)), with `endAt` the last tick it was in the
    * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
    * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
+   * WHILE THE WORLD STANDS (a hand, a pause, a chest: the gate's tick goes on, the world's does not, and
+   * `sink.now` stands with the world; T51, the lead's ruling of Dec 6, 2026, 2:10 AM MT) the scene runs a
+   * show of the rules and every kept shape out on the gate's ticks: `stateSince`, `until`, `endAt` and
+   * `keptUntil` are then EARLIER than the rules' ticks by the gate's ticks the world has stood since the
+   * scene first saw the show, and `t` by the same count, so that `sink.now` less `endAt` and `sink.now`
+   * less `stateSince` read as if the world's time had gone on; a show that ran out under a stand is listed
+   * kept (`t` 1, `endAt`, `keptUntil`) though the rules still list it, then no more, and does not come back
+   * when the world goes on. A show is a shape that says so (WeaponShape.show of
+   * src/sim/contract/types.ts) and, where it does not say the word, a shape of no flight whose told life
+   * is under the scene's short time (kinds.ts, shortShowTicks). A thing that stands in the world (a
+   * flight, a shape of a longer told life, one whose end the rules rewrite each tick) is given as the rules
+   * say it.
    */
   readonly shape?: string | undefined;
   /**

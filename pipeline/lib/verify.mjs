@@ -101,8 +101,25 @@ export function verifyData(dataDir, root, overridesFile) {
       if (cells[0] !== key || cells[1] !== value || cells[2] !== p.fills || cells[3] !== p.pick || !String(p.pick).startsWith('PICK: ') || String(p.file).startsWith('game-plan/')) differ.push({ name: key, why: 'the row of the picks does not hold the key, the words, what they fill and the mark' });
       continue;
     }
+    // A string a ruling changed (pipeline/WORDS-OVERRIDES.tsv) is the plan plus its row: the plan's line still holds
+    // the key and the words the row was written against, and the row holds the key, the plan's place, both words.
+    if (p?.overridden) {
+      const o = p.overridden;
+      const cells = (lineOf(o.overridesFile, o.overridesLine) ?? '').split('\t');
+      if (!line || !line.includes('`' + key + '`') || !line.includes('`' + o.plan_words + '`')) differ.push({ name: key, why: `the words were changed against ${p.file}:${p.line} = ${o.plan_words}; the plan line does not hold the key and those words any more` });
+      else if (cells[0] !== key || cells[1] !== p.file || cells[2] !== String(p.line) || cells[3] !== o.plan_words || cells[4] !== value || o.new_words !== value || String(o.overridesFile).startsWith('game-plan/')) differ.push({ name: key, why: 'the data holds changed words and the row of the changed words does not hold the key, the plan\'s place, the plan\'s words and the new words' });
+      continue;
+    }
     if (!line || !line.includes('`' + key + '`') || !line.includes('`' + value + '`')) differ.push({ name: key, why: 'the plan line does not hold the key and the string' });
   }
+  // and the other way: every row of the changed words is a string of the data that says the row changed it
+  const WORD_OVERRIDES = 'pipeline/WORDS-OVERRIDES.tsv';
+  fs.readFileSync(path.join(root, WORD_OVERRIDES), 'utf8').split('\n').forEach((l, i) => {
+    if (i === 0 || l === '') return;
+    const key = l.split('\t')[0];
+    const o = textProv[key]?.overridden;
+    if (!o || o.overridesFile !== WORD_OVERRIDES || o.overridesLine !== i + 1) differ.push({ name: key, why: `${WORD_OVERRIDES}:${i + 1} changes the words and the data does not say so` });
+  });
   for (const key of Object.keys(text.rankCards)) {
     const p = textProv[key];
     const line = p ? lineOf(p.file, p.line) : undefined;

@@ -10,11 +10,11 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { stripWords, type Inked } from './strip-words';
+import { capsOf, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
 import { LINE_HEIGHT } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
-import { clearOf, COMMITTED, plateRooms } from './kit-register';
+import { clearOf, COMMITTED, lay as layPart, plateRooms } from './kit-register';
 import type { Piece, PlateRooms } from './kit-register';
 import type { Family, Pin, Rect, WindowLayout } from './window-rule';
 
@@ -122,7 +122,7 @@ export interface Line { from: { x: number; y: number }; to: { x: number; y: numb
 
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -274,20 +274,40 @@ export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; 
   return bands;
 }
 /** A share written as a percent, not a number of the game. */
+/**
+ * What the name of a SAMPLE HIT's pieces begins with: the number and its shade the composing laid on a layout's
+ * stand-in of the field ("damage number 164", "damage number 164 shade"). They are the painting's, not the
+ * run's, and are drawn on no screen (the lead's ruling of Dec 6, 2026, 3:02 AM MT: "the children named "damage
+ * number ..." of a layout's stand-in field are hidden on EVERY screen ... by one rule in one place"). Here and
+ * not in a binder: a screen opened at a fixed moment runs no binder (src/ui/bound.ts). Over a ride the whole
+ * stand-in field is left out (`overScene`), these with it.
+ */
+const SAMPLE_HIT = 'damage number';
 const PER_CENT = 100;
 const COLOUR = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})(?:\s+([\d.]+)%)?$/;
 const OWN_ELLIPSE = /^ellipse\s+([\d.]+)px\s+([\d.]+)px\s+at\s+([\d.]+)px\s+([\d.]+)px$/;
 const SHARE_ELLIPSE = /^ellipse\s+([\d.]+)%\s+([\d.]+)%\s+at\s+([\d.]+)%\s+([\d.]+)%$/;
-const TO_SIDES = 'closest-side';
+/**
+ * An ellipse told by a named reach: out to the NEARER or the FARTHER of the box's sides each way, round the box's
+ * middle or round a point named in shares of the box ("closest-side", "ellipse farthest-side at 50% 100%"). The
+ * word "ellipse" may stand before it and changes nothing (a reach to the sides of a box is an ellipse).
+ */
+const NAMED_ELLIPSE = /^(?:ellipse\s+)?(closest|farthest)-side(?:\s+at\s+([\d.]+)%\s+([\d.]+)%)?$/;
+const FARTHER = 'farthest';
+/** The share of a box at its middle: where a reach with no point named stands (half, the middle's own meaning). */
+const MIDDLE = PER_CENT / 2;
 
 /**
  * A fill that is one radial gradient of a form the layouts' grounds use, as the ellipse and the stops a painter
- * draws: "closest-side" (the ellipse that touches the box's sides, round its middle) or "ellipse RXpx RYpx at
- * Xpx Ypx" (in the element's own units, from its corner) or "ellipse RX% RY% at X% Y%" (shares of the box's
- * width and height). `box` is the element's box as drawn, `units` its
+ * draws: "closest-side" (the ellipse that touches the box's sides, round its middle), the same and
+ * "farthest-side" round a point named in shares of the box (`NAMED_ELLIPSE`: out to the nearer or the farther
+ * side each way), or "ellipse RXpx RYpx at Xpx Ypx" (in the element's own units, from its corner) or "ellipse
+ * RX% RY% at X% Y%" (shares of the box's width and height). `box` is the element's box as drawn, `units` its
  * width and height as composed. A stop with no place is the first at the middle or the last at the rim. Null
- * for every other fill (more gradients than one, another form, a stop with no place between two): it stays its
- * first solid colour.
+ * for every other fill (more gradients than one, a reach to a corner, a circle, a stop with no place between
+ * two): such a fill stays its first solid colour, and NO CARRIED LAYOUT HOLDS ONE (tests/ui/radial-named.test.ts
+ * goes through every file: the lead's order of Dec 6, 2026, 2:36 AM MT, which ends the pick of Dec 3, "stays its
+ * first solid colour", for the aura of the safety after a revive).
  */
 export function radialOf(css: string, box: Rect, units: { width: number; height: number }): Radial | null {
   const whole = /^radial-gradient\((.*)\)$/.exec(css.trim());
@@ -301,9 +321,12 @@ export function radialOf(css: string, box: Rect, units: { width: number; height:
   let radii: Radial['radii'];
   const own = OWN_ELLIPSE.exec(head!);
   const shares = SHARE_ELLIPSE.exec(head!);
-  if (head === TO_SIDES) {
-    radii = { x: box.width / 2, y: box.height / 2 };
-    centre = { x: box.x + radii.x, y: box.y + radii.y };
+  const named = NAMED_ELLIPSE.exec(head!);
+  if (named !== null) {
+    const reach = named[1] === FARTHER ? Math.max : Math.min;
+    const [atX, atY] = [(Number(named[2] ?? MIDDLE) / PER_CENT) * box.width, (Number(named[3] ?? MIDDLE) / PER_CENT) * box.height];
+    radii = { x: reach(atX, box.width - atX), y: reach(atY, box.height - atY) };
+    centre = { x: box.x + atX, y: box.y + atY };
   } else if (own !== null) {
     radii = { x: Number(own[1]) * sx, y: Number(own[2]) * sy };
     centre = { x: box.x + Number(own[3]) * sx, y: box.y + Number(own[4]) * sy };
@@ -968,7 +991,16 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
     (el, box) => roomsOf({ part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box),
   );
-  const file = stripWords(plated, (el, box) => clearOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box));
+  const clearIn = (el: LayoutElement, box: Rect) => clearOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box);
+  // The strip's rooms end where the PAINT ends (the lead's rule of Dec 6, 2026, 1:48 AM MT; `paintedClear`): the part as the register lays it on its box.
+  const paintedIn = (el: LayoutElement, box: Rect, on?: string) => paintedClear(layPart(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box), box, clearIn(el, box), on);
+  const stripped = stripWords(plated, paintedIn, (el) => (el.size === undefined ? null : capsOf(sizeAt(el, plated), textPaint(el.style).weight)));
+  // Then the label and the figure of a stat's plate stand, as one, in the middle of the room right of its icon
+  // (the lead's ruling of Dec 5, 2026, 11:52 PM MT, (2); `statWords`): by their ink, in the file's own units.
+  const file = statWords(stripped, clearIn, (el) => {
+    const said = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
+    return said === null || el.size === undefined ? null : wordInk(said, sizeAt(el, stripped), textPaint(el.style).weight);
+  });
   const items: Item[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
@@ -1248,6 +1280,12 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           ...(told !== null ? { told } : {}),
           // A word of the run's top strip: set by its ink in its clear room (`stripWords`).
           ...((el as Inked).ink === true ? { ink: true as const } : {}),
+          // UP AND DOWN BY THE CAPITALS IS NOT LAID FOR T51 (the lead's order of Dec 6, 2026, 4:09 AM MT, on the
+          // seventh reader's rows 139, 141, 100, 84 and 70: "nothing rides that makes a thing worse than main";
+          // "the up-and-down cure waits for T52"): the ink rev marked every one-line word in the middle of its
+          // box (`caps`), and a heading with no plate was pushed onto its ornament, a pill's tails onto its rim.
+          // No word is marked here now: each keeps main's baseline to the pixel. The painter still reads the
+          // mark (src/ui/paint.ts, `inkRow`); the rule of T52 sets it for a word on a plate's lit face alone.
           // The words of another colour (the found weapon's name in its banner). A dead label is its state's ink, whole: it tells none.
           ...(ink === null && highlit(el, paint.plain) !== null ? { hl: highlit(el, paint.plain)! } : {}),
           // The room between letters, in em of the word's size: the element's own, else its style's (styles.json
@@ -1273,7 +1311,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const foundFrom = found.length;
     const dim = state !== undefined && DIM_STATES.includes(state);
     const dead = dim ? deadInk(state) : null;
-    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
+    // The sample hits of a made-up field are never drawn (`SAMPLE_HIT`).
+    const madeUpField = top && el.bleed === true && el.dim === undefined && el.children !== undefined;
+    for (const child of el.children ?? []) if (!(madeUpField && child.name.startsWith(SAMPLE_HIT))) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
