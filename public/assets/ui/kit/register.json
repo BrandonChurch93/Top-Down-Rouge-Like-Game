@@ -2103,14 +2103,14 @@
     "card.frame.default": {
       "file": "kit/card.frame.default.png",
       "size": [
-        1075,
-        374
+        146,
+        127
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1075,
-        "h": 374
+        "w": 146,
+        "h": 127
       },
       "kind": "frame",
       "slice": {
@@ -2124,8 +2124,8 @@
       "floor_inset_pt": 3.3,
       "inner_shadow_pt": 9.9,
       "run": [
-        993,
-        311
+        64,
+        64
       ],
       "status": "not judged",
       "band_pt": [
@@ -2141,6 +2141,39 @@
         17
       ],
       "band_from": "picture",
+      "trimmed": {
+        "from": [
+          1075,
+          374
+        ],
+        "of": "assets-src/ui-kit/original/redraw/card.frame.default.frame.png",
+        "scale": 1.7058666666666666,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "banish_confirm/banish_carried_computer",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "slice": {
+            "left": 43,
+            "top": 30,
+            "right": 39,
+            "bottom": 33
+          },
+          "band_px": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "run": [
+            993,
+            311
+          ]
+        },
+        "says": "made of 1075 x 374 px at 146 x 127: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/card.frame.default.frame.png",
       "asked_by": [
         "level_up"
