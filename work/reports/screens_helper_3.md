@@ -4,6 +4,13 @@ Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/
 
 
 
+## Dec 6, 2026, 3:06 PM MT: the table of part edges made anew on the kit's join b2f35fec (the first head of T53 + b00cdd7e4 + KIT 86)
+
+- The kit builder's row of 2:55 PM: src/ui/part-edges.json still held bar.escape.track at [1271, 80]; the kit ships it 1651 x 104 since KIT 83 (his 9a564e74, in trial/t53 1d699623). My branch is fast-forwarded to his join b2f35fec7fcfb1ab1ec533dc6efac48a84b4b432 (1d699623 + my b00cdd7e4 + the inset made anew; he resolved the three kit files my scratch merge conflicted in: public/assets/ui/pack.json, assets-src/ui-kit/BASE-TABLE.md, work/reports/kit_builder.md) and `python3 tests/ui/fit/part-edges.py` is run on it: 214 parts, ONE row moves, bar.escape.track: size [1271, 80] to [1651, 104], flat [20, 14] to [26, 17], face [26, 12, 24, 13] to [34, 15, 31, 16], flat_ends [27, 26] to [37, 33].
+- WHY my child conflicted with the first head: b00cdd7e4 holds the kit's eb582fea, 1adf5a5a and 3e3a19f6 (merged for the tall ribbon and his measure), which are not in 1d699623. I wrote "lands with nothing else" at 2:48 PM: that was wrong, it lands with the kit's join.
+- The stamp of the entry under this one reads 2:24 PM; the clock read 2:23 PM when it was committed (a stamp reckoned, not read: my fault).
+- Disk: 4,030 MB free before the fetch of 1d699623, 3,513 MB before the fetch of b2f35fec (under 4 GB, said in the mail after and not before: my fault), 3,506 MB after.
+
 ## Dec 6, 2026, 2:24 PM MT: the child of 239bda98 for the second head of T53: the grown plates PUT BACK as on f957cb44
 
 The lead's orders of 2:14 and 2:20 PM MT (reader 6: R1, R2; reader 7, nineteenth table: rows 386, 387, 388, 310, 311 reopened).
