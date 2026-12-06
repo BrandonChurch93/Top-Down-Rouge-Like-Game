@@ -1,3 +1,42 @@
+## T51 ROW 1: THE FIVE DISPLAY DOORS (the lead's order of Dec 5, 11:56 PM MT: "a player who turns Screen shake, Blood, Brightness, Damage numbers or the Health bar under the mount in Settings sees no change on the field"). Written 12:39 AM MT, Dec 6, 2026 (clock read).
+
+src/data/MANIFEST.json does NOT move. The sha holds main 054cb0ea by a merge, the contract's c5486939 and, NEW AND TO BE KNOWN, the scene's agent/scene-cap 816f2b91 (87 commits of the scene over main, 79 files, none of mine; whether the scene's builder has handed it in is UNKNOWN to me). It came in with the contract builder's join 89bf1b87, because his one test reads the field through the real scene and main's scene has two of the five doors only. THE SHA OF MINE WITHOUT THE SCENE is b9d0cf57ba3abb6dc1b8e3a962d862513e213190 (measured whole below), should the join not be wanted.
+
+THE LINE OF COMMITS over 6dcfb9dc:
+- 6a338a88 RED: tests/app/display-doors.test.ts (red: the module is not there, game.ts tells none of the five).
+- b9d0cf57 the cure: src/app/display-doors.ts (new), src/app/game.ts, tests/app/page-check.mjs.
+- 7d700b18 (the contract's builder) RED: tests/sim/integration/display-settings-field.test.ts, his ONE test of the five (8 tests).
+- 89bf1b87 (the contract's builder) the merge of the scene's 816f2b91 under his test. Laid on my branch as it is (a fast-forward: no commit of mine between).
+- this report.
+
+WHAT IT HOLDS:
+- `DISPLAY_DOORS`: five rows, a setting of the plan with the contract's member that takes it: damage_numbers -> setDamageNumbers (the stored word), screen_shake_pct -> setScreenShake and vfx_brightness_pct -> setBrightness (the stored number, as the setting writes it), blood_effects -> setBlood and show_mount_health_bar -> setMountHealthBar (true where the stored word is the flag's on, `flagWords()` of src/ui/settings-rows.ts). No number and no rule is typed: what Reduce Motion does to the shake stays the scene's (the contract, src/contracts/level-scene.ts l.74 to l.84).
+- `DisplayDoors.tell(scene, read)`: each is handed at the first telling and at each change, not between; a door the scene lacks is told nothing and tried at the next telling; a word the scene refuses is not kept as told. `report(read)`: what the scene took and what the Settings hold.
+- src/app/game.ts: `tellDisplay()` after `tellArrows()`, at boot before the first drawing and in every `paint()`. `window.game.displayDoors()` for the page's check.
+- The page's check: every window sets each of the five to every value its row can take (`valuesOf`: a stepper's choices, a slider's two ends) and to its first again, and reads what the scene took after the next drawing. A door a scene lacks is said OWED, as the Guide arrows' case does.
+
+MEASURED on b9d0cf57 (mine alone; the chain alone on the machine, nothing beside it, 12:01 to 12:14 AM MT):
+- `npx tsc --noEmit`: 0.
+- `node tests/app/page-check.mjs only=doors`: 60 PASS, 0 FAIL; setBlood and setBrightness told at each change in the four windows; the three others said OWED (main's scene has no such door).
+- `nice -n 15 npx vitest run tests/ui tests/app`: 246 files, 2 failed, 244 passed; 3,253 tests, 8 failed, 3,243 passed, 2 expected fail; 637.62 s. The 8: tests/ui/ride-list.test.ts 4 and tests/ui/words-made.test.ts 4, the stored rides refused under DV65/DV66 (recorded anew once on the trial by the captures builder; the same 8 as on d53d7c1d).
+- `npm run build`: 0. `npm run hostcheck -- --no-build`: PASS.
+
+MEASURED on the join 89bf1b87 (the chain alone on the machine, 12:14 to 12:36 AM MT):
+- `npx tsc --noEmit`: 0.
+- `node tests/app/page-check.mjs only=doors`: 60 PASS, 0 FAIL, 0 OWED: ALL FIVE told at each change in the four windows (with the scene's 816f2b91 the three doors are there).
+- `nice -n 15 npx vitest run tests/ui tests/app tests/sim/integration tests/scenes`: 430 files, 2 failed, 428 passed; 4,419 tests, 8 failed, 4,371 passed, 2 expected fail, 34 skipped, 4 todo; 1,208.73 s. The 8 are the same stored rides (tests/ui/ride-list.test.ts 4, tests/ui/words-made.test.ts 4). The contract builder's tests/sim/integration/display-settings-field.test.ts (8 tests) and the scene's own tests of the doors are among the passed.
+- `npm run build`: 0. `npm run hostcheck -- --no-build`: PASS. Free space after: 4.6 G of 25 G.
+- Beside the run on my machine: reads of under a second, two mails, and a file written under /tmp; no other run.
+
+PICKS: 0 marked `PICK` (nothing the plan leaves open is settled here). Two readings said: (1) a slider is turned to its two ends in the checks, not to every step; (2) the five are told in every `paint()`, the cost a read of five settings a drawing, as the three before them are.
+
+NOT DONE, NOT MEASURED:
+- THE WHOLE PAGE CHECK is not run on this sha (my pick, said at 11:58 PM MT); its case `doors` alone is. It runs whole on my next rev.
+- `npm test` whole is not run; the narrow list with tests/sim/integration and tests/scenes is.
+- No still was made of the field under each setting: that the picture changes is held by the contract builder's test (a hit ticked, a picture drawn, the field read) and the scene's own, not by a still of mine.
+- STATED by the contract's builder at 12:13 AM MT for his test on 89bf1b87: red first on 7d700b18 (7 of 8 red without the scene's doors); with the telling at a change left out, the five rows red.
+- My picks of the Level Up as the lead ruled at 11:56 PM MT (the fit's A to D; the moment's four), named again here as asked; since Brandon's word of 12:18 AM MT the cards' face is open and A to D are working picks for the icon look alone.
+
 ## LEVEL UP, THE MEASURE OF FIT (addendum 037, rule 8; addendum 038, rules 2 and 9; the Take 2 widths of the planning chat's mail of Dec 5, 11:07 PM MT). Written 11:53 PM MT, Dec 5, 2026 (clock read). Branch agent/screens-t51, begun on d53d7c1d (the T50 sha, taken 11:52 PM); this section alone moves.
 
 A MEASURE, NOTHING BUILT: no layout written, no form drawn, no file of src or tests moved. The script is NOT committed (it types the sketch's numbers, which addendum 038, rule 4 gives to the layout script's own table of inputs, not yet made); it and its figures went to the lead as two files with the mail. MEASURED by `npx vitest run --config out/work/fit/vitest.config.ts` on d53d7c1d's src: 1 passed; every word through the game's own doors (`nameOf`, `words`, `bodyLines`, `relicTags`, `tagsOf` of src/ui/binders/level_up.ts l.314), every width the face's own (`lineMeasure`, src/ui/face-widths.json), every line count the breaker's (`lineCount`).
