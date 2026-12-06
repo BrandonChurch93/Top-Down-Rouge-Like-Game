@@ -10,7 +10,7 @@ import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
   EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, fieldZoomStart, firstHit, firstRideStart, hashState, killKind, moveRound,
-  resumeSim, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
+  resumeSim, riderDirStrays, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
@@ -303,8 +303,11 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   for (const hazard of state.hazards) if (shotStrays(hazard)) faults.push(`hazard ${hazard.id} (${hazard.attack}) says a way flown of ${String(hazard.flown)}`);
   // T49, Barrier.from: a barrier was raised at or before this tick and before its own end.
   for (const barrier of state.field.barriers ?? []) if (barrierStrays(barrier, state.clock.tick)) faults.push(`barrier ${barrier.id} says it was raised at tick ${String(barrier.from)}, at the world tick ${state.clock.tick}, with its end at ${barrier.until}`);
-  // T49, BossFight.entryMarks: a call's marks hold a point and their ticks never run backwards.
-  if (entryMarksStray(state.boss)) faults.push(`the fight's entry marks stray: ${state.boss!.entryMarks!.marks.length} points, from ${state.boss!.entryMarks!.from}, live at ${state.boss!.entryMarks!.liveAt}, end at ${state.boss!.entryMarks!.endAt}`);
+  // T49, BossFight.entryMarks: a call's marks hold a point and their ticks never run backwards. T50: and
+  // no state holds marks whose end is the tick it holds or behind it (the key goes in the step of the tick endAt).
+  if (entryMarksStray(state.boss, state.clock.tick)) faults.push(`the fight's entry marks stray: ${state.boss!.entryMarks!.marks.length} points, from ${state.boss!.entryMarks!.from}, live at ${state.boss!.entryMarks!.liveAt}, end at ${state.boss!.entryMarks!.endAt}, at the world tick ${state.clock.tick}`);
+  // T50, Rider.dir: the last direction ridden is a pair of length 1 in every state (GAME-PLAN-systems.md l.92).
+  if (riderDirStrays(state)) faults.push(`the rider's last direction ridden is no pair of length 1: ${JSON.stringify(state.rider.dir)}`);
   // The contract's revision 1: state.departed holds the last tick's leavings and this one's, in the order they left.
   let leftAt = state.clock.tick - 1;
   for (const d of state.departed) {
