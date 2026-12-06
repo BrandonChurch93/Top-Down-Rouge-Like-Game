@@ -58,6 +58,12 @@ costs (two more to nine more than a ride's picture), so they are a guard alone. 
 entry below, not held by a test: a picture worked out in script cost 6 to 12 ms here; the words' textures 27 to
 47 ms for about 43; the measuring 13 to 21 ms for about 242.
 
+THE WHOLE RUN, MEASURED on 1605e56a (6292364d and this file), alone, niced, nothing beside it on this machine,
+10:18:41 to 11:32:49 PM: 1460 files, 23,564 passed, 0 failed, 102 skipped, 13 expected fail, 15 todo; 4436 s; exit
+0. After it, on the same head: build 0; the ledger --check PASS; tsc 0 (in the run). Two starts of the run at
+10:18 PM stood beside each other for some seconds by my own slip (a start I took for killed still ran); both were
+killed and thrown away, and the run named here began after them, alone. Free disk 5.8 GB.
+
 NOT DONE, NOT RUN: the second hand's first picture (a card is not pressed by the control's door in the driven
 drive: `pressControl('card:0')` gave false at the hand); the same count in the page's own loop (STATED alike: one
 `paint` of src/app/game.ts draws both); the texts measured are counted and not judged; a real card. The check is
