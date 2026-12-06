@@ -19,7 +19,8 @@
 // With --set clip no still is kept: for each window and card one film, <land>-<window>-<card>.mp4, at the
 // rules' own rate, a picture a tick: the lord alone, the tell from its first tick to its last, the strike
 // from its first tick to its last, the lord alone. The pictures go straight to ffmpeg; none is written.
-// --lord: the lord stands at the apex in the sheet's set too.
+// --lord: the lord stands at the apex in the sheet's set too. --shares 0,3,97,100: the sheet's set at those
+// hundredths of the tell in the place of its five.
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The PNGs go to out/work/marks/sweep/ (git ignores it), with FACTS.json beside them: for each still the
 // window, the pixels to one L, the places on the screen of the apex, the rider, the far end of the fan's
@@ -41,7 +42,7 @@ const cards = typeof a.cards === 'string' ? a.cards.split(',') : ['V1', 'V5'];
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/sweep';
 const PAGE = '/src/world/marks/dev/pack.html';
 // The shares of the tell and of the strike the sheet shows.
-const SHARES = [0, 25, 50, 75, 100];
+const SHARES = typeof a.shares === 'string' ? a.shares.split(',').map(Number) : [0, 25, 50, 75, 100];
 const SPENT = [0, 50, 100];
 const SET = typeof a.set === 'string' ? a.set : 'sheet';
 if (!['sheet', 'look', 'clip'].includes(SET)) { console.error(`sweep still: there is no set "${SET}": sheet, look, clip`); process.exit(1); }
