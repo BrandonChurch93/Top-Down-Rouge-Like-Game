@@ -140,8 +140,6 @@ export interface Mind {
   tally: Record<AttackKind, AttackTally>;
   /** The steering last given, on the grid. */
   steer: Vec;
-  /** The direction he last rode in, of length 1, as the state's own steering told it (steerOf); null before any ride. */
-  faced: Vec | null;
   /** The way he rides round a boss: 1 a quarter turn on, -1 a quarter turn back (goalOf turns it at a locked ring's wall). */
   round: 1 | -1;
   /** The reach in L of a weapon by rank (the plan's w_<weapon>_radius_L); an empty list for a weapon with no such row. */
@@ -180,7 +178,6 @@ export function makeMind(options: MindOptions): Mind {
     bodies: new Map(),
     tally: { contact: { met: 0, reacted: 0 }, tell: { met: 0, reacted: 0 }, boss: { met: 0, reacted: 0 } },
     steer: { x: 0, y: 0 },
-    faced: null,
     round: 1,
     strikeOf: strikes(options.data),
     holds: options.holds ?? null,
@@ -616,6 +613,37 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
 }
 
 /**
+ * The least gap in L between him and a body over the look ahead, he riding straight from a place to another
+ * and the body holding the course it rides now: the nearest the two come, wherever on the way it falls (under
+ * zero where they overlap). It is the reckoning see() makes for a touch, on the way to a place.
+ *
+ * The stretch read runs from his next thought (1 / OWN.thinksPerS: till then he holds the heading he chose, and
+ * a body that is near him now is near him on every heading) to the end of the look ahead. While his grace runs
+ * no body holds him and none can hurt him: the stretch then begins where the grace is over, and the place at
+ * the end of the look ahead counts whatever the grace is.
+ *
+ * PICK (the plan gives the rider no rule for a body on his way; game-plan/BALANCE.md l.45 is the share it is
+ * measured by): the nearest pass itself. Till this rule a body was read at OWN.pathSamples places of the way
+ * alone, the first of them 7.5 ticks on, and a body whose course crossed his own before it was charged as one
+ * that passes him by: the bare rider of LA1.1, seed 3, turned into a hound that way at tick 12,117 of the ride
+ * stored then and died of its touch (work/reports/riders_builder.md, RIDERS-AG). Every read place lies in
+ * the stretch, so no body is charged less than it was. To undo: the least of the gaps at the moments
+ * `(i / OWN.pathSamples) * senses.lookS`, i from 1, those before `graceS` left out but the last.
+ */
+export function bodyGap(from: Vec, to: Vec, b: Seen['bodies'][number], senses: Senses, graceS: number): number {
+  const look = senses.lookS;
+  const first = Math.min(look, Math.max(1 / OWN.thinksPerS, graceS));
+  // The body's place against his own, and how it moves against him, in L and L a second.
+  const rx = b.x - from.x;
+  const ry = b.y - from.y;
+  const wx = b.vx - (to.x - from.x) / look;
+  const wy = b.vy - (to.y - from.y) / look;
+  const w2 = wx * wx + wy * wy;
+  const at = w2 > 0 ? Math.min(look, Math.max(first, -(rx * wx + ry * wy) / w2)) : first;
+  return hypot(rx + wx * at, ry + wy * at) - b.r - senses.bodyR;
+}
+
+/**
  * The cost of riding from where he is to a place after the look ahead: the marks on the way there (so that of
  * two ways out of a mark the shorter one costs less), the bodies and the locked ring at the place itself.
  */
@@ -630,20 +658,12 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
       if (d < margin) cost += (OWN.markCost * (1 + (margin - d))) / OWN.pathSamples;
     }
   }
-  // A body is judged along the way too, where it will be at each moment if it holds its course: the nearest counts.
-  // While his grace runs no body holds him and none can hurt him: he rides through the pack, and a body counts
-  // only from the moment the grace is over (the place at the end of the look ahead always counts).
+  // A body is judged along the way too, where it will be at each moment if it holds its course: the nearest the
+  // two come counts (bodyGap). While his grace runs no body holds him and none can hurt him: he rides through
+  // the pack, and a body counts only from the moment the grace is over (the place at the end always counts).
   const grace = OWN.graceUse > 0 ? graceLeftS(state, senses) : 0;
   for (const b of seen.bodies) {
-    let least = Infinity;
-    for (let i = 1; i <= OWN.pathSamples; i++) {
-      const t = i / OWN.pathSamples;
-      const s = t * senses.lookS;
-      if (s < grace && i < OWN.pathSamples) continue;
-      const gap = dist(p.x + (x - p.x) * t, p.y + (y - p.y) * t, b.x + b.vx * s, b.y + b.vy * s) - b.r - senses.bodyR;
-      if (gap < least) least = gap;
-    }
-    least = Math.max(OWN.leastGap, least);
+    const least = Math.max(OWN.leastGap, bodyGap(p, { x, y }, b, senses, grace));
     cost += OWN.bodyWeight / (least * least);
   }
   const ring = state.boss?.ring;
@@ -658,29 +678,26 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
  * The direction his forward weapons take on a heading of the grid, of length 1 (game-plan/GAME-PLAN-systems.md
  * l.92: "Facing is the last direction ridden; he keeps it while standing still. Forward weapons use it."):
  *  - a side the player tells (the contract's Rider.faceTold, R101; SYS l.93) stands over the ride, as in the rules;
- *  - else the heading itself, on any angle: the rider's step turns to it at once (rider_turn_instant);
- *  - else (no heading: he stands) the direction he last rode in, as his memory holds it (Mind.faced);
- *  - else (he has not ridden yet) the side the knight starts on, along the field's width.
- * PICK (the lead's ruling of Dec 5, 2026, 10:10 PM MT gives the state the word rider.dir, and no rev holds its write yet; game-plan/GAME-PLAN-systems.md l.92): the direction kept at a standstill is his own memory of the state's steering (state.rider.steer, read at each
- * choice of a heading), since nothing but the weapons' rule and the scene may read the rider module's private
- * pair. The two differ only while a carry moves him (the carried step turns no heading). To undo: `mind.faced`
- * gives way to `state.rider.dir` once the rider's step writes it.
+ *  - else the heading itself, on any angle: the rider's step turns to it at once (rider_turn_instant), but
+ *    under a carry (the contract's Rider.carry: the carried step reads no steering);
+ *  - else (no heading: he stands, or a carry moves him) the direction the state tells, the last one he rode in
+ *    (the contract's Rider.dir, written by the rider's step alone; (1, 0) at a run's start, the side the knight
+ *    starts on). What is handed back is a copy: a judge that writes it moves nothing of the state.
+ * Till the rider's step wrote that word he kept his own memory of the state's steering, which a stick held
+ * through a carry turned and the weapons' direction did not.
  */
-export function facedOn(state: State, mind: Mind, sx: number, sy: number): Vec {
+export function facedOn(state: State, sx: number, sy: number): Vec {
   const told = state.rider.faceTold;
   if (told !== undefined) return { x: told, y: 0 };
   const len = hypot(sx, sy);
-  if (len > 0) return { x: sx / len, y: sy / len };
-  return mind.faced ?? { x: state.rider.facing, y: 0 };
+  if (len > 0 && state.rider.carry === undefined) return { x: sx / len, y: sy / len };
+  return { x: state.rider.dir.x, y: state.rider.dir.y };
 }
 
 /** The steering of this tick, on the grid of STEER_GRID. */
 export function steerOf(state: State, mind: Mind): Vec {
   const senses = mind.senses;
   const seen = see(state, mind);
-  // The steering the state holds is the one he rides by: its direction is the one he keeps when he stands (facedOn).
-  const ridden = hypot(state.rider.steer.x, state.rider.steer.y);
-  if (ridden > 0) mind.faced = { x: state.rider.steer.x / ridden, y: state.rider.steer.y / ridden };
   const p = state.rider.pos;
   const reach = state.build.derived.mountSpeed * senses.lookS;
   // PICK (the plan gives the rider no fight rule; game-plan/GAME-PLAN-systems.md l.92, "Forward weapons use it", the facing): the reach of the weapon he started with, at its rank (w_<weapon>_radius_L): he fights where bodies are inside it before him, on the direction he faces
@@ -754,7 +771,7 @@ export function steerOf(state: State, mind: Mind): Vec {
       if (d < pile) cost -= OWN.pilePull * (1 - d / pile);
     }
     if (strike > 0) {
-      const faced = facedOn(state, mind, sx, sy);
+      const faced = facedOn(state, sx, sy);
       for (const f of seen.foes) {
         const ahead = (f.x - x) * faced.x + (f.y - y) * faced.y;
         if (ahead > 0 && dist(x, y, f.x, f.y) < strike + f.r) cost -= OWN.fightPull * (f.elite ? OWN.eliteWeight : 1);

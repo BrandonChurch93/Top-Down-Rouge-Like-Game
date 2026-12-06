@@ -1,0 +1,60 @@
+{
+ "original": "assets-src/items/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png",
+ "sha256": "75b2ab77973ddbf216968511e2d08524b34106f1c777c27eff9681183a3ce000",
+ "item": "rime_glaive",
+ "box": [
+  600,
+  227,
+  518,
+  473
+ ],
+ "join": 6,
+ "pieces": 1,
+ "clearedPx": 0,
+ "frame": [
+  518,
+  473
+ ],
+ "solidAreaPx": 50277,
+ "endsPx": [
+  [
+   9,
+   468
+  ],
+  [
+   489,
+   42
+  ]
+ ],
+ "lengthPx": 641.8,
+ "buttPx": [
+  9,
+  468
+ ],
+ "bladePaintPx": 9590,
+ "bladeBoxPx": [
+  324,
+  5,
+  189,
+  237
+ ],
+ "bladeMiddlePx": [
+  453.6,
+  96.6
+ ],
+ "tipPx": [
+  485,
+  45
+ ],
+ "icePaleRgb": [
+  253,
+  255,
+  255
+ ],
+ "iceCyanRgb": [
+  77,
+  208,
+  236
+ ],
+ "paintJustOutsideTheBoxPx": 0
+}

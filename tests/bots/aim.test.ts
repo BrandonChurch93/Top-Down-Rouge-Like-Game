@@ -109,24 +109,47 @@ describe('the fight rule on a facing of any direction (SYS l.92)', () => {
     const state = armed();
     const mind = mindOf();
     // Before any ride: the side the knight starts on, along the field's width.
-    expect(facedOn(state, mind, 0, 0)).toEqual({ x: state.rider.facing, y: 0 });
+    expect(facedOn(state, 0, 0)).toEqual({ x: state.rider.facing, y: 0 });
     // A heading judged: its own direction, of length 1, on any angle.
     for (const [sx, sy] of [[STEER_GRID, 0], [0, STEER_GRID], [0, -STEER_GRID], [-STEER_GRID, STEER_GRID], [STEER_GRID / 2, 0]] as const) {
-      const d = facedOn(state, mind, sx, sy);
+      const d = facedOn(state, sx, sy);
       expect(Math.hypot(d.x, d.y)).toBeCloseTo(1);
       expect(d.x * sy - d.y * sx).toBeCloseTo(0);
       expect(d.x * sx + d.y * sy).toBeGreaterThan(0);
     }
-    // The steering the state holds is the one last ridden: he keeps its direction when he stands still.
+    // The direction the state tells is the one last ridden (the contract's Rider.dir, written by the rider's
+    // step): he keeps it when he stands still.
     state.rider.steer = { x: 0, y: -STEER_GRID };
+    state.rider.dir = { x: 0, y: -1 };
     steerOf(state, mind);
     state.rider.steer = { x: 0, y: 0 };
     steerOf(state, mind);
-    expect(facedOn(state, mind, 0, 0)).toEqual({ x: 0, y: -1 });
+    expect(facedOn(state, 0, 0)).toEqual({ x: 0, y: -1 });
     // A side the player tells stands over both (the contract's Rider.faceTold, R101).
     state.rider.faceTold = -1;
-    expect(facedOn(state, mind, STEER_GRID, 0)).toEqual({ x: -1, y: 0 });
-    expect(facedOn(state, mind, 0, 0)).toEqual({ x: -1, y: 0 });
+    expect(facedOn(state, STEER_GRID, 0)).toEqual({ x: -1, y: 0 });
+    expect(facedOn(state, 0, 0)).toEqual({ x: -1, y: 0 });
+  }, LOOP_MS);
+
+  it('at a standstill faces the direction the state tells (rider.dir), not the stick held while a carry moved him', () => {
+    // A carry's step turns no heading (the rider's step returns before it reads the steering), and the stick is
+    // read all the same: the state's steering then points one way and the direction his weapons take another.
+    const state = armed();
+    const mind = mindOf();
+    state.rider.dir = { x: 0, y: -1 };
+    state.rider.steer = { x: STEER_GRID, y: 0 };
+    steerOf(state, mind);
+    state.rider.steer = { x: 0, y: 0 };
+    steerOf(state, mind);
+    expect(facedOn(state, 0, 0)).toEqual(state.rider.dir);
+    // What he is handed is his own copy: a judge that writes it moves nothing of the state.
+    facedOn(state, 0, 0).x = STEER_GRID;
+    expect(state.rider.dir).toEqual({ x: 0, y: -1 });
+    // While the carry moves him a heading turns nothing either: the direction the state tells stands over it.
+    state.rider.carry = { to: { ...state.rider.pos }, from: { ...state.rider.pos }, at: state.clock.tick, safeUntil: state.clock.tick, by: body(state, state.rider.pos).id, source: 'test' };
+    expect(facedOn(state, STEER_GRID, 0)).toEqual(state.rider.dir);
+    delete state.rider.carry;
+    expect(facedOn(state, STEER_GRID, 0)).toEqual({ x: 1, y: 0 });
   }, LOOP_MS);
 
   it('counts a pack behind the heading for nothing: he does not ride from a pack to fight it', () => {
@@ -141,7 +164,7 @@ describe('the fight rule on a facing of any direction (SYS l.92)', () => {
     for (let i = 0; i < Math.ceil((2 * OWN.goalPull * reach) / OWN.fightPull) + 1; i++) body(state, pack);
     const steer = steerOf(state, mind);
     const to = { x: state.rider.pos.x + (steer.x / STEER_GRID) * reach, y: state.rider.pos.y + (steer.y / STEER_GRID) * reach };
-    const d = facedOn(state, mind, steer.x, steer.y);
+    const d = facedOn(state, steer.x, steer.y);
     expect((pack.x - to.x) * d.x + (pack.y - to.y) * d.y).toBeGreaterThan(0);
     expect(Math.hypot(pack.x - to.x, pack.y - to.y)).toBeLessThan(strike + data.number('rider_body_radius_L'));
   }, LOOP_MS);

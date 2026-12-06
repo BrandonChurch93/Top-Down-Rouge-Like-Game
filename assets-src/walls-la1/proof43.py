@@ -43,11 +43,13 @@ import proof35 as p35  # noqa: E402
 import proof41 as p41  # noqa: E402
 
 WINDOWS = p41.WINDOWS
-NOW, BARE = 'out/work/floors/esc2-now', 'out/work/floors/esc2-bare'
+NOW, BARE = 'out/work/floors/esc3-now', 'out/work/floors/esc3-bare'
 MODEL = p41.MODEL
-MAIN = p41.MAIN
-MINE = '1f75382ddcaaf351ae28938c7de3139e23578bd6'
-SCENE = '1de7166e8fcb1c1603d4fdb831abdd19fcc1dcb7'
+# AGAIN (the lead's order of Dec 5, 2026: "again on the main that holds the scenes fade when that lands (T50)"): the first
+# making stood on a merge on my machine of my branch (1f75382d) with the scene's (1de7166e) over main c2535c66; its pages
+# stay beside these. MAIN is the landing of round T50, which holds the scene's fade.
+MAIN = '06f459f606e86668a4520d2e1f8d8023a53359e4'
+FIRST = 'forty-third-sheet.json'
 # The script's own, none a number of the game.
 HOLD = 0.8                         # of the px one tick before the end
 SHOWN = (0, 6, 12, 18, 24, 36, 42, 48)
@@ -62,7 +64,7 @@ def main():
     fault, seen = sys.argv[1], sys.argv[2]
     here = p25.git('rev-parse', 'HEAD').stdout.strip()
     was = json.load(open(os.path.join(p35.OUT, 'forty-first-sheet.json')))
-    numbers = {'made': 'python3 assets-src/walls-la1/proof43.py', 'tree': here, 'main': MAIN, 'mine': MINE, 'scene': SCENE, 'windows': {}, 'pages': [], 'fault': fault, 'seen': seen}
+    numbers = {'made': 'python3 assets-src/walls-la1/proof43.py', 'tree': here, 'main': MAIN, 'windows': {}, 'pages': [], 'fault': fault, 'seen': seen}
     rides = {}
     for win in WINDOWS:
         now, bare = rides[win] = (p41.Ride(NOW, 'runner', win), p41.Ride(BARE, 'runner', win))
@@ -116,14 +118,17 @@ def main():
                 + ', '.join(f"{k} {v} px" for k, v in w0['after_the_fights_end_px'].items()) + ".")
 
     f0 = rides['wide'][0].facts
+    assert p25.git('merge-base', '--is-ancestor', MAIN, f0['tree']).returncode == 0, 'the stills\' tree does not hold the main named'
+    first = json.load(open(os.path.join(p35.OUT, FIRST)))
+    numbers['the_first_making'] = {'tree_of_its_script': first['tree'], 'the_fight_ended_at_tick': {w: first['windows'][w]['the_fight_ended_at_tick'] for w in WINDOWS}}
     legend = [
         ('A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number), MY OWN LIST FIRST', fault),
-        ('WHAT THIS IS', "THE FORTY-FIRST SHEET'S RUNNER MADE AGAIN WITH THE SCENE'S CURE: a Runner that gets away (LA1.6, the Fox Plunder-Rider). The scene now begins the ring's fade at every end of a ring (the rules' event `ringFell`; agent/scene-t50 49d3498c, the lead's ruling of Dec 5, 2026, 5:23 PM MT), "
+        ('WHAT THIS IS', "THE FORTY-THIRD SHEET MADE AGAIN ON THE MAIN THAT HOLDS THE SCENE'S FADE (the lead's order: \"again on the main that holds the scenes fade when that lands (T50)\"; the first making stood on a merge on my machine and its pages stay beside these): a Runner that gets away (LA1.6, the Fox Plunder-Rider). The scene begins the ring's fade at every end of a ring (the rules' event `ringFell`; the lead's ruling of Dec 5, 2026, 5:23 PM MT; landed with round T50), "
          "listing the ring and its wall in the form `dead` over the band's fade at the place the ring had; my painter breaks the wall as at a boss's death (the stakes fall, lie and fade; the banners come down, f35dc3a3). No line of mine moved for this sheet. "
          "The plan: kit/addenda/012-sizes-and-lengths.md, rule 10: \"The ring breaks into `runner.escape_gem_count` gems. They lie on the circle where the ring's wall stood\". WAS: the forty-first sheet's page 1 and 2 (nothing of the wall from the end's tick); no still of WAS is on these pages. No take was made."),
         ('WHICH PIECE IS A TAKE AND WHICH IS BY SCRIPT', f"THE WALL'S PICTURES (the stakes, the banners, the gate, what lies) ARE CUT BY SCRIPT (assets-src/walls-la1/make.py) FROM TAKES, generated, model {MODEL}; the takes' bytes are untouched; of the walls' takes 12 made, 12 kept as working pictures, 0 approved. "
          "BY CODE: the break and the fade (src/world/floors/ring-wall.ts). The floor, the knight, the gems, the marks and the band are the game's; THE RUNNER IS A STAND-IN where he is seen."),
-        ('THE TREE AND THE RIDE', f"THE STILLS WERE MADE ON THE TREE {f0['tree']}: a merge on my machine, pushed nowhere, of agent/world-floors {MINE} with the scene's branch agent/scene-t50 {SCENE} (it holds 49d3498c; not yet a hand-in); both hold main {MAIN}, which is later than the 9:28 PM main of Dec 4; `tsc --noEmit` 0 on it. "
+        ('THE TREE AND THE RIDE', f"THE STILLS WERE MADE ON THE TREE {f0['tree']} (branch agent/world-floors, pushed; main {MAIN} is in it by a merge: the landing of round T50, later than the 9:28 PM main of Dec 4; the data starts the view at {p25.setting('field_zoom_start')} there). "
          f"This script ran on the tree {here}. THE WALL IS LAID BY THE GAME; the page lays nothing (in the BARE ride alone it switches the wall's painter off). THE STILLS RIDE NO COMMITTED REPLAY: the page's own ride of the real rules by inputs alone, seed {f0['seed']}, the cap row `computer`, "
          f"the knight kept alive by the rules' own test switch, riding at the Runner until the rules hold no fight. Each still is drawn at the whole tick by the page's own scene (alpha 1, not window.game.draw()). {f0['browser']}, {f0['drawing']}."),
         ('PROVED AND MEASURED BY THIS SCRIPT ON THE STILLS (PNG)', "What the game laid of the wall is read back from the DRAWN picture: the px of a still that differ from the bare still of the same tick. " + ' '.join(said(w) for w in WINDOWS)),
@@ -133,7 +138,7 @@ def main():
     ]
     under = "WORKING pictures, not approved: what Brandon has not seen is not approved."
     short = lambda what: [('THIS PAGE', what + f" The faults, the legend and the proof stand on page 1. The wall's pictures are cut by script from takes (model {MODEL}; of the walls' takes 12 made, 12 kept working, 0 approved). "
-                           f"The stills' tree {f0['tree']} (a merge on my machine of agent/world-floors {MINE[:8]} with the scene's agent/scene-t50 {SCENE[:8]}; both hold main {MAIN[:8]}). The wall is laid by the game. Every panel is the still at 100 percent but the tripled row.")]
+                           f"The stills' tree {f0['tree']} (branch agent/world-floors; main {MAIN[:8]} is in it). The wall is laid by the game. Every panel is the still at 100 percent but the tripled row.")]
 
     def blocks(win):
         now, bare = rides[win]
@@ -157,12 +162,12 @@ def main():
         return out
 
     for old in os.listdir(p35.OUT):
-        if 'forty-third sheet' in old: os.remove(os.path.join(p35.OUT, old))
+        if 'forty-third sheet again' in old: os.remove(os.path.join(p35.OUT, old))
     pages = [('wide', blocks('wide')), ('phoneUpright', blocks('phoneUpright'))]
     for i, (win, blks) in enumerate(pages):
-        title = f"Dusk Knight - Working - The ring's wall where a Runner gets away breaks and fades, laid by the game, main c2535c66 with the scene's T50 branch - forty-third sheet, page {i + 1} of {len(pages)}"
+        title = f"Dusk Knight - Working - The ring's wall where a Runner gets away breaks and fades, laid by the game, main {MAIN[:8]} - forty-third sheet again, page {i + 1} of {len(pages)}"
         p35.page(title, under, legend if i == 0 else short(f"{WINDOWS[win]}."), blks, title, numbers)
-    json.dump(numbers, open(os.path.join(p35.OUT, 'forty-third-sheet.json'), 'w'), indent=1)
+    json.dump(numbers, open(os.path.join(p35.OUT, 'forty-third-sheet-again.json'), 'w'), indent=1)
     for w in WINDOWS: print(said(w))
 
 

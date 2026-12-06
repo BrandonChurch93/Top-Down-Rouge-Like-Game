@@ -363,9 +363,17 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
   }
   // PICK (game-plan/ENEMIES-bosses.md l.228: the flinch is "on the body's own layer only" and "never restarts,
   // retargets or delays a tell, a strike or a recovery"; with whole painted keys there is no layer under the
-  // attack's pose): the three flinch keys show where the body rests or walks; in a tell, a strike, a recovery,
+  // attack's pose): the three flinch keys show where the body stands at rest; in a tell, a strike, a recovery,
   // the opening and the entry the key stays the clip's own and the hit shows as the code's recoil and the flash.
-  if (at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.flinch.ticks) {
+  // RULED Dec 6, 2026 (the lead, 5:34 AM MT, for every giant and boss with no code of its own): "where the speed
+  // told is above 0 a hit recoils the move's key by code and the walk's keys go on; the three baked keys only
+  // where he stands." SEEN AT PLAY before it (LA1.1, rider all, seed 20261202, the wide window): the Giant Boar
+  // Raider wore a flinch key in 117 of the 140 steps of his approach and 176 of the 189 of his rest, walking in
+  // every one, and two keys of his walk were named in no step of the fight. He moves where the item's speed is
+  // above 0 (src/contracts/world.ts, `speed`: "0 where it stands"); an item that says no speed stands. The
+  // recoil is the one a tell takes (recoiled). To undo: `moves` false.
+  const moves = at.speed !== undefined && at.speed > 0;
+  if (!moves && at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.flinch.ticks) {
     const c = clips.flinch, t = now - at.hitAt, key = keyAt(c, t), back = 1 - easeOut(t / c.ticks);
     return { frame: `flinch-${key + 1}`, clip: 'flinch', key, t, squash: -sq * RECOIL_SHARE * back, tilt: -tilt * RECOIL_SHARE * back, alpha: 1 };
   }
@@ -373,16 +381,16 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
     // the rest's keys spread evenly over the land's rest (l.229); a rest the rules make longer plays them again
     const c = clips.rest;
     const t = state === 'rest' && left !== undefined ? (((c.ticks - left) % c.ticks) + c.ticks) % c.ticks : phased(now, at.id, c.ticks);
-    return { frame: `rest-${keyAt(c, t) + 1}`, clip: 'rest', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 };
+    return recoiled(clips, { frame: `rest-${keyAt(c, t) + 1}`, clip: 'rest', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 }, at, now);
   }
   // the walk: two bobs to a stride of two steps, leaning where it goes
   const pace = clips.pace;
   if (pace && (at.speed === undefined || at.speed <= pace.maxLs)) {
     const c = pace.clip, t = phased(now, at.id, c.ticks), shown = keyAt(c, t), key = pace.keys?.[shown] ?? shown;
-    return { frame: `${pace.prefix}-${key + 1}`, clip: pace.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+    return recoiled(clips, { frame: `${pace.prefix}-${key + 1}`, clip: pace.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 }, at, now);
   }
   const c = clips.move, t = phased(now, at.id, c.ticks);
-  return { frame: `move-${keyAt(c, t) + 1}`, clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+  return recoiled(clips, { frame: `move-${keyAt(c, t) + 1}`, clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 }, at, now);
 }
 
 /** The ticks a dead big body is drawn: the hitstop and the fall and fade. */

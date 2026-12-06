@@ -135,6 +135,12 @@ STATE (Dec 5, 2026, 7:39 AM MT): THE WHOLE PART STANDS (FOX 7): 24 takes made (2
 - THE RESCALE AT THE CUT (`keys.json`, `rescale`; PICK, mine, because the ruler is coarse: a key is rescaled only where TWO measures call it off on the same side): `gore-tell-3` by 0.928 (both cuts of the ruler: 1.070 and 1.085); `rider-rest-2` by 0.95 and `rider-knife-tell-1` by 1.045 (the ruler's mean, 1.062 and 0.955, and the cut's own fit of the chest, `keys/fit-<sheet>.json`: 1.043 and 0.960 of the sheet's middle). A rider's key is rescaled about the middle of its lowest line, a baked key keeps its ground line and middle column. `ruler.py --check` stops if a rescaled key is still off; all three read within afterwards. NOT rescaled, named: `rider-caltrop-recovery-2` and `-3` (117.8 and 117.2 px), `rider-knife-tell-2` (115.9 px), `headoff-2` (98.4 px, the boar turned to the viewer): one measure alone calls each off.
 - THE PART: `part.json` is committed with this rev (the lead, 4:27 AM: not before the whole part stands). `make-part.py`: 108 frames (54 keys, 54 edges) in 18 sets, 1.85 L, 521 px, the anchor 600, 900.
 
+## The Fox's sheets AT PLAY (asked by the giants' painter on the lead's word of Dec 6, 2026, 4:46 AM MT; his line, word for word)
+
+The Fox's sheets AT PLAY (the game's own frames, by the giants' painter) lie under assets-src/body-la1-powder-badger/proof/: 'The Fox of the Plunder Riders at play from the committed pack' (t51-packed.json), '... at play, gored' (play-sheet-fox-gored.json), '... at play, spilled' (play-sheet-fox-spilled.json); agent/world-giants 5a1a374422a42060bf5ba99b162247700594b6de.
+
+STATED by him, not measured here: none of those sheets nor that sha was opened by me.
+
 ## The prompts, whole
 
 ### `original/t1_move.png`

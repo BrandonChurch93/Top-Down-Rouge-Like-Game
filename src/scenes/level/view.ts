@@ -254,6 +254,8 @@ export class LevelView implements LevelScene {
   private height = 0;
   /** The gate's tick at which this view first drew an ended run whose log holds no checkpoint of the end; -1: none. */
   private endGate = -1;
+  /** The steps of the app's loop since the run's end, as the app tells them (setSinceEnd); null: not told. */
+  private toldSinceEnd: number | null = null;
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
   private pxPerPt = 1;
@@ -553,6 +555,22 @@ export class LevelView implements LevelScene {
     this.model.setDamageNumbers(word);
   }
 
+  /**
+   * The steps of the app's loop since the step that ended the run, as the app counts them (the lead's order
+   * of Dec 6, 2026, 7:39 AM MT; agreed with the apps builder at 7:41 AM MT): 0 on the picture of the ending
+   * step itself, one more at each call of its loop that took no step of the rules, counting on under Defeat
+   * and Victory; null where it is not told (while a run lives, no run, a state handed in already ended).
+   * WHY: the app takes no step of the rules after the end (src/app/core.ts), so on the page the gate does
+   * not count on and a `sinceEnd` read from it never passed one tick: the knight's fall held its first
+   * picture through the death moment and under Defeat. Where a count is told, `sinceEnd` is that count with
+   * the loop's share (draw); where none is, the gate's as before (a ride the rules step past its end: the
+   * tools, a replay). Nothing of the state is read or written by it. A count under zero or not finite throws.
+   */
+  setSinceEnd(steps: number | null): void {
+    if (steps !== null && !(steps >= 0 && Number.isFinite(steps))) throw new Error(`setSinceEnd: the steps since the end are a number of zero or more, or null; got ${steps}.`);
+    this.toldSinceEnd = steps;
+  }
+
   /** The word of the Damage numbers in force (setDamageNumbers; the setting's start where none was handed): for a test that sets it in Settings and reads it on the field. */
   fieldDamageNumbers(): string {
     return this.model.damageNumbers();
@@ -667,7 +685,9 @@ export class LevelView implements LevelScene {
     } else {
       const at = endGateTick(state);
       if (at === undefined && this.endGate < 0) this.endGate = state.run.gateTick;
-      this.sink.sinceEnd = state.run.gateTick - (at ?? this.endGate) + alpha;
+      // The app's own count where it tells one (setSinceEnd: on the page the rules take no step after the
+      // end and the gate stands); else the gate's.
+      this.sink.sinceEnd = (this.toldSinceEnd ?? state.run.gateTick - (at ?? this.endGate)) + alpha;
     }
     // The run's cap row (kit/REQUESTS.md R77).
     // PICK (R77 names "the word of src/core/window.ts"; the scene is handed no window, only its size in

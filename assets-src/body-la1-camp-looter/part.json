@@ -4,6 +4,7 @@
   "size": {
     "px": 401,
     "L": 0.7,
+    "closer": "field_zoom_start",
     "pick": "game-plan/BALANCE-feel.md l.236: Light, drawn length 0.70 L, and no setting holds it; l.244: among `Size: 1x` regulars the health class picks the row, and the Camp Looter is of Light health (game-plan/ENEMIES-rosters.md l.115). Laid along his HEIGHT with his ears and his chest inside (the lead's ruling of Dec 5, 2026, 1:52 PM MT, B). 401 px is EN2-5's height on the approved sheet by the cutter's own rule, to which cut-keys.py scales the first figure of every sheet. tests/world/bodies/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
   },
   "anchor": [
