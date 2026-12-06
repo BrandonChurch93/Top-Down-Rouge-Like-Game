@@ -345,7 +345,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // dark"): a wash laid over a key that holds its dark edge pales the edge with the body, and a held body without an
     // edge over a danger mark is the fault the ice's allowance forbids. Such a body held in its ice is DRAWN IN THE
     // ICE'S COLOUR (ice.ts, iceTint: the colour times the key, so a dark pixel stays dark) and no wash is laid on it
-    // below; it is laid once more there, added (the fifth way). The trial and its measures: assets-src/body-common/proof/edge-dark.json.
+    // below; over a danger mark it is laid once more there, added (the fifth way). The trial and its measures: assets-src/body-common/proof/edge-dark.json.
     const tinted = baked && !shift && within;
     if (!shift) {
       lay('', gx, iy, tinted ? iceTint() : WHITE, alpha);
@@ -377,15 +377,19 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       if (within) {
         // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
         // over a danger mark, where the cluster gives way, at the whole strength (GLASS.washOnMark): the one answer a body a tick
-        const veil = iceVeil(frames, glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id));
+        const overMark = glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id);
+        const veil = iceVeil(frames, overMark);
         if (!tinted) lay('flash-', gx, iy, veil.rgb, veil.alpha * alpha);
         // THE FIFTH WAY of the trial (the lead's order of Dec 6, 2026, 7:53 AM MT: "the tint AND the key added at the
         // wash's opacity"): a baked body wears its veil as its own colour, above, and no wash; the colour alone reads
-        // as shaded, not iced. So it is laid ONCE MORE, ADDED, in the same colour at the opacity its wash had (at half
-        // clear of a mark, whole over one, where its cluster gives way: ice.ts, iceVeil): frost on its lit parts, and
-        // a dark pixel added to itself stays dark. It ends a batch before and after it: up to two draw calls a held
-        // baked body, none for any other.
-        else one(key, gx, iy, iceTint(), veil.alpha * alpha, 0, 0, true);
+        // as shaded, not iced. So it is laid ONCE MORE, ADDED, in the same colour at the opacity its wash had: frost
+        // on its lit parts, and a dark pixel added to itself stays dark. It ends a batch before and after it: two draw
+        // calls a held baked body. OVER A DANGER MARK ALONE (his order of 8:18 AM MT: "if it costs more than a tenth of
+        // the frame, the added lay only over a mark"; MEASURED in the real level at a Phial's Freeze, laid on every
+        // held body it cost more: assets-src/body-ice/proof/phial-measures.json, tests/world/bodies/ice-phial.test.ts):
+        // there, where its cluster gives way, at the wash's whole strength (ice.ts, iceVeil); clear of a mark a held
+        // baked body is its one picture in the ice's colour and adds no draw.
+        else if (overMark) one(key, gx, iy, iceTint(), veil.alpha * alpha, 0, 0, true);
         layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
     }

@@ -7,7 +7,7 @@
 // Stillwater Phial (src/sim/field/index.ts: every ordinary body on screen is asked the Freeze once), touched in a
 // STORED RIDE of the repo that the page plays step for step (dev.ts, startReplay, replayTo). Nothing is written.
 //   node src/world/bodies/dev/ice-phial.mjs [--cases wide,phoneUpright,cap] [--into 12] [--pictures 120] [--out out/work/bodies/phial]
-// WHICH RIDES (CASES, below). MEASURED Dec 6, 2026, 8:55 AM MT on main fe55e8f6 by playing every committed ride with
+// WHICH RIDES (CASES, below). MEASURED Dec 6, 2026, 8:37 AM MT on main fe55e8f6 by playing every committed ride with
 // the rules alone (each step: the Phials on the field and the bodies held, before and after): the fullest Freeze a
 // committed ride gives is, on the computer, 103 held in view of 103 (replays/la1-1-none-seed-0.json, step 35200); on
 // the upright phone 52 of 52 (judged/la1-1-none-seed-20261202-phone-upright.json, step 40992). The judged ride of the
@@ -16,10 +16,11 @@
 // wherever its figures stand: the judged ride of the computer at the step of its fullest view (142 bodies in view,
 // step 41166), every living body shown frozen in a copy of the state (dev.ts, standInAll); it is timed, not shown.
 // Of each case's tick (`--into` steps after the touch, so that the ice stands whole):
-//  - THE STILLS (PNG; not of `cap`): the veil's ways (dev.ts, veilWay): `built` (the fifth way: the body in the ice's
-//    colour and the same picture added), `tint` (the colour alone), `shape` (the frame's shape in the ice's colour
-//    added in the added picture's place); and `floor`: no body, no ice, no health mark, no mark of danger (dev.ts,
-//    hold), for the floor under each held body.
+//  - THE STILLS (PNG; not of `cap`): the veil's ways (dev.ts, veilWay): `built` (the game: the body in the ice's
+//    colour, and the same picture added over a danger mark alone), `tint` (the colour alone), `all` (the fifth way on
+//    every held baked body: the same picture added), `shape` (the trial: the frame's shape in the ice's colour added
+//    in that picture's place); and `floor`: no body, no ice, no health mark, no mark of danger (dev.ts, hold), for
+//    the floor under each held body.
 //  - THE DRAW CALLS of one picture in each way and in `game` (no wrap of the page at all), counted on the canvas'
 //    own context.
 //  - THE TIME of one picture in each way, each picture one call timed from outside the page (the page reads no clock),
@@ -49,7 +50,7 @@ const NAMES = typeof a.cases === 'string' ? a.cases.split(',') : Object.keys(CAS
 const INTO = num(a.into, 12), PICTURES = num(a.pictures, 120);
 /** How many pictures of one way are timed before the next way's turn. The page's own, no number of the game. */
 const TURN = 10;
-const WAYS = ['game', 'built', 'tint', 'shape'];
+const WAYS = ['game', 'built', 'tint', 'all', 'shape'];
 
 const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
@@ -108,7 +109,7 @@ try {
     if (heldInView.length === 0) { failed = true; console.error(`bodies ice phial: ${name}: no body is held in view`); await context.close(); continue; }
     // THE STILLS
     w.stills = {};
-    for (const [what, way, held] of c.standIn ? [] : [['built', 'built', []], ['tint', 'tint', []], ['shape', 'shape', []], ['floor', 'game', ['bodies', 'ice', 'health', 'danger']]]) {
+    for (const [what, way, held] of c.standIn ? [] : [['built', 'built', []], ['tint', 'tint', []], ['all', 'all', []], ['shape', 'shape', []], ['floor', 'game', ['bodies', 'ice', 'health', 'danger']]]) {
       const shot = await page.evaluate(([wy, h]) => { window.bodiesDev.hold([]); const wrapped = window.bodiesDev.veilWay(wy); const off = window.bodiesDev.hold(h); window.bodiesDev.glCalls(true); const url = window.bodiesDev.png(0); const calls = window.bodiesDev.glCalls(true); window.bodiesDev.hold([]); return { url, off, wrapped, calls }; }, [way, held]);
       const bytes = pngBytes(shot.url);
       const file = `${OUT}/phial-${name}-${what}.png`;
@@ -145,14 +146,14 @@ try {
       const s = sorted(times[way]);
       w.timeMs[way] = { pictures: s.length, median: round(mid(s) - call), ninetyFifth: round(s[Math.floor(s.length * 0.95)] - call), worst: round(s[s.length - 1] - call) };
     }
-    w.timeMs.builtOverTint = { median: round(w.timeMs.built.median / w.timeMs.tint.median), ninetyFifth: round(w.timeMs.built.ninetyFifth / w.timeMs.tint.ninetyFifth) };
-    w.timeMs.shapeOverTint = { median: round(w.timeMs.shape.median / w.timeMs.tint.median), ninetyFifth: round(w.timeMs.shape.ninetyFifth / w.timeMs.tint.ninetyFifth) };
+    for (const way of ['built', 'all', 'shape']) w.timeMs[`${way}OverTint`] = { median: round(w.timeMs[way].median / w.timeMs.tint.median), ninetyFifth: round(w.timeMs[way].ninetyFifth / w.timeMs.tint.ninetyFifth) };
     console.log(`bodies ice phial: ${name}: draw calls a picture: ${WAYS.map((m) => `${m} ${w.drawCalls[m].draws} (${w.drawCalls[m].frost} added pictures)`).join(', ')}`);
-    console.log(`bodies ice phial: ${name}: a picture, median / 95th ms: ${WAYS.map((m) => `${m} ${w.timeMs[m].median} / ${w.timeMs[m].ninetyFifth}`).join(', ')}; built over tint ${w.timeMs.builtOverTint.median} / ${w.timeMs.builtOverTint.ninetyFifth}; shape over tint ${w.timeMs.shapeOverTint.median} / ${w.timeMs.shapeOverTint.ninetyFifth}`);
+    console.log(`bodies ice phial: ${name}: a picture, median / 95th ms: ${WAYS.map((m) => `${m} ${w.timeMs[m].median} / ${w.timeMs[m].ninetyFifth}`).join(', ')}; built over tint ${w.timeMs.builtOverTint.median} / ${w.timeMs.builtOverTint.ninetyFifth}; all over tint ${w.timeMs.allOverTint.median} / ${w.timeMs.allOverTint.ninetyFifth}; shape over tint ${w.timeMs.shapeOverTint.median} / ${w.timeMs.shapeOverTint.ninetyFifth}`);
     if (errors.length) { failed = true; console.error(`bodies ice phial: the page said: ${errors.join(' | ')}`); }
     await context.close();
+    // after each case, so that a case that stops loses no other's facts
+    writeFileSync(at(`${OUT}/PHIAL.json`), JSON.stringify(facts, null, 1) + '\n');
   }
-  writeFileSync(at(`${OUT}/PHIAL.json`), JSON.stringify(facts, null, 1) + '\n');
   console.log(`bodies ice phial: ${version}, ${drawing}`);
 } finally {
   await browser.close();

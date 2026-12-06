@@ -983,15 +983,19 @@ function standInAll(on: boolean): void { stagedAll = on; }
  * THE WAYS OF THE VEIL ON A HELD BAKED BODY, for a measure of what the added lay costs and a trial beside it (the lead's
  * order of Dec 6, 2026, 8:18 AM MT). The painter of every body the run holds is wrapped by the page; the wrap hands the
  * painter a sink that is the scene's own but for `picture`:
- *   'built'  every picture goes on as the painter laid it (the fifth way as built: the body in the ice's colour, and
- *            the same picture ADDED at the wash's strength);
- *   'tint'   the added picture is dropped (the colour alone: the way of T52);
- *   'shape'  in the added picture's place the frame's SHAPE in the ice's colour, added at the same strength (the sink's
- *            `shapeOf`): the ice's colour and not the body's own;
+ *   'built'  every picture goes on as the painter laid it (the game: the body in the ice's colour, and over a danger
+ *            mark alone the same picture ADDED: ../regular.ts);
+ *   'tint'   the painter's added picture is dropped (the colour alone on every body);
+ *   'all'    THE FIFTH WAY ON EVERY HELD BAKED BODY, as it was built before its cost was measured: the painter's own
+ *            added picture is dropped, and after each held baked body's picture the same picture is laid ADDED at
+ *            the wash's strength clear of a mark (../ice.ts, iceVeil);
+ *   'shape'  the trial: as 'all', but what is added is the frame's SHAPE in the ice's colour (the sink's `shapeOf`):
+ *            the ice's colour and not the body's own; a sink that makes no shape (the scene's measuring one, which
+ *            draws nothing) is handed the picture;
  *   'game'   no wrap at all: the painters as they were named.
  * The wrap's own cost is 'built' beside 'game'. Nothing of the run or of the painters is changed.
  */
-type VeilWay = 'game' | 'built' | 'tint' | 'shape';
+type VeilWay = 'game' | 'built' | 'tint' | 'all' | 'shape';
 let veilWrapped: { look: string; form: string; was: WorldPainter }[] = [];
 function veilWay(way: VeilWay): { wrapped: number; frost: number } {
   for (const w of veilWrapped) register('enemy', w.look, w.form, w.was);
@@ -999,17 +1003,22 @@ function veilWay(way: VeilWay): { wrapped: number; frost: number } {
   veilFrost = 0;
   if (way === 'game') return { wrapped: 0, frost: 0 };
   const sinks = new WeakMap<WorldSink, WorldSink>();
+  const share = iceVeil(frameInfo, false).alpha;
   const of = (sink: WorldSink): WorldSink => {
     let made = sinks.get(sink);
     if (made) return made;
     made = Object.create(sink) as WorldSink;
     (made as { picture: WorldSink['picture'] }).picture = (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
       if (isFrost(name, tint, add)) {
-        veilFrost++;
-        if (way === 'tint') return;
-        if (way === 'shape') { if (!sink.shapeOf) throw new Error('the scene\'s sink makes no shape of a frame'); sink.shapeOf(name, x, y, sx, sy, rot, tint, alpha, ax, ay, true); return; }
+        if (way === 'built') { veilFrost++; sink.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot); }
+        return;
       }
       sink.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+      if ((way === 'all' || way === 'shape') && add !== true && isTinted(name, tint)) {
+        veilFrost++;
+        if (way === 'shape' && sink.shapeOf) sink.shapeOf(name, x, y, sx, sy, rot, tint, alpha * share, ax, ay, true);
+        else sink.picture(name, x, y, sx, sy, rot, tint, alpha * share, ax, ay, true, cutFoot);
+      }
     };
     sinks.set(sink, made);
     return made;
@@ -1023,7 +1032,7 @@ function veilWay(way: VeilWay): { wrapped: number; frost: number } {
   }
   return { wrapped: veilWrapped.length, frost: 0 };
 }
-/** The added pictures of the veil the wrap met since veilWay was last called. */
+/** The added pictures of the veil laid since veilWay was last called: the painter's own ('built') or the wrap's ('all', 'shape'). */
 let veilFrost = 0;
 
 /**

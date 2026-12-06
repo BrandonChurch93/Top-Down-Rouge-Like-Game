@@ -96,7 +96,7 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
     }
     // a baked elite: its lines by code as they are, its key in the ice's colour, and no wash
     const e = heldOf(baked, 'elite');
-    expect(keyOf(e).map((l) => [l.tint, l.add])).toEqual([[ice, false], [ice, true]]);
+    expect(keyOf(e).map((l) => [l.tint, l.add])).toEqual([[ice, false]]);
     expect(washOf(e)).toHaveLength(0);
     expect(e.filter((l) => l.frame.includes('/flash-')).length).toBeGreaterThan(0);
     // a baked body that is not held is drawn plain
@@ -108,7 +108,7 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
     expect(h.filter((l) => !l.add).map((l) => [l.frame.includes('/flash-'), l.tint])).toEqual([[false, ice], [true, WHITE]]);
   });
 
-  it('THE FIFTH WAY (the lead\'s order of Dec 6, 2026, 7:53 AM MT: "the tint AND the key added at the wash\'s opacity"): a held baked body is laid once more, ADDED, in the ice\'s colour at the opacity its wash had: at half clear of a mark, whole over one', () => {
+  it('THE FIFTH WAY (the lead\'s order of Dec 6, 2026, 7:53 AM MT: "the tint AND the key added at the wash\'s opacity") OVER A MARK ALONE (his order of 8:18 AM MT: "if it costs more than a tenth of the frame, the added lay only over a mark"): a held baked body over a danger mark is laid once more, ADDED, in the ice\'s colour at the opacity its wash had; clear of a mark it is its one picture in the ice\'s colour', () => {
     const ice = iceVeil().rgb;
     const heldOn = (book: FrameBook, over: boolean, flags: number = FLAG.stunned): Laid[] => {
       const s = sink(0, { markOver: () => over });
@@ -118,9 +118,10 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
     for (const over of [false, true]) {
       const wash = iceVeil(baked, over).alpha;
       expect(wash).toBe(ICE.fill * (over ? GLASS.washOnMark : GLASS.wash));
-      // the key in the ice's colour, then the same key added at the same place, last of the body's pictures
+      // the key in the ice's colour; over a mark the same key added at the same place, last of the body's pictures;
+      // clear of a mark NOTHING ADDED: one picture a held body, and no batch ended (the measure: ice-phial.test.ts)
       const on = heldOn(baked, over);
-      expect(on.map((l) => [l.frame, l.x, l.y, l.tint, l.alpha, l.add])).toEqual([[on[0]!.frame, 3, 4, ice, 1, false], [on[0]!.frame, 3, 4, ice, wash, true]]);
+      expect(on.map((l) => [l.frame, l.x, l.y, l.tint, l.alpha, l.add])).toEqual(over ? [[on[0]!.frame, 3, 4, ice, 1, false], [on[0]!.frame, 3, 4, ice, wash, true]] : [[on[0]!.frame, 3, 4, ice, 1, false]]);
       expect(on[0]!.frame.includes('/flash-')).toBe(false);
       // RED CONTROL: a body whose edge is a frame of its own: the wash at that opacity, laid over, and nothing added
       const plain = heldOn(two, over);
@@ -128,8 +129,9 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
       expect(plain.filter((l) => l.frame.includes('/flash-') && l.tint === ice).map((l) => l.alpha)).toEqual([wash]);
     }
     // at a hit the added key is the last picture still, over the hit's white shape (white added to stays white)
-    const hit = heldOn(baked, false, FLAG.stunned | FLAG.flash);
+    const hit = heldOn(baked, true, FLAG.stunned | FLAG.flash);
     expect(hit.map((l) => [l.frame.includes('/flash-'), l.tint, l.add])).toEqual([[false, ice, false], [true, WHITE, false], [false, ice, true]]);
+    expect(heldOn(baked, false, FLAG.stunned | FLAG.flash).map((l) => [l.frame.includes('/flash-'), l.tint, l.add])).toEqual([[false, ice, false], [true, WHITE, false]]);
     // RED CONTROL: a baked body that is not held lays nothing added
     const free = sink(0, { markOver: () => true });
     regularPainter(body, baked)(item(BOAR.id, 'regular'), free.sink);
