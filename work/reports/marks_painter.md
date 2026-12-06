@@ -4,6 +4,94 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 77: THE STRIKE OF A SWEPT CONE THAT KEEPS THE TELL'S FILL, A LOOK BY NAME ON A DEV LAY (Dec 6, 2026; written 4:07 PM MT, clock read)
+
+Branch `agent/world-marks-sweep-strike`, on MARKS 76 70f6fe82 with MARKS 78 4795ad93 merged in (2c57bb88).
+The lead's order of 3:19 PM MT: "a cure on a dev lay, red first, a sheet to me first, after the row with
+over: the part swept takes the live colour at full, the rest stays at the strength of the last tick of the
+tell, and the fill does NOT fall back at the tick the danger begins. Nothing of it in the game before my
+look." NOTHING OF IT IS IN THE GAME: the lever `SWEEP.strikeInGame` stands on `crossed`, the look of today,
+and no builder writes the word `kept`.
+
+Revs, each its own:
+- RED d29e031a99f4873becd3df3ba764d08afc44e19b: `tests/world/marks/sweep-strike-kept.test.ts`. MEASURED
+  3:35 PM MT: 41 failed / 0 passed; tsc 0.
+- CURE d669ed861adadc899ecbd3b73c6b592f3bab3e57: `numbers.ts` SWEEP gains `asKept`, `asCrossed`,
+  `strikeInGame` (the lever) and `liveOf`; `sweep.ts` reads the two words and, asked `kept`, lays the tell's
+  last fill on the whole painted fan and the core's colour at `liveOf` on the part crossed over it;
+  `paint.ts` makes that layer where it is asked alone. MEASURED 3:38 to 3:40 PM MT: the test 41 passed; my
+  list 159 files, 2,800 passed / 2 failed (ring-fence-wired, the two clauses that wait on the scene) /
+  0 skipped, 3 expected fail; tsc 0.
+- THE DEV LAY AND THE SHEETS 7702689b3a64a30168dd8d0bccecfcd4f4aa14e6 (tree 19bb8f4d): `dev/sweep-hand.ts`
+  (`more.strike`), `dev/pack-state.ts` and `dev/pack.ts` (`strike`, and `still`: the picture held still),
+  `dev/sweep-still.mjs --set kept`, `dev/sweep-kept-sheet.py`, four sheets.
+
+MEASURED on 7702689b's own line (4:00 to 4:03 PM MT, alone, niced): my list with tests/tools/mark-floor.test.ts
+159 files, 2,800 passed / 2 failed (tests/world/marks/ring-fence-wired.test.ts, the clauses "a boss's mark
+... carries paintCut.ring" and "the painter lays ... nothing beyond the face") / 0 skipped, 3 expected fail;
+tsc 0. MEASURED OVER T53'S SECOND HEAD bb603347 (a merge of 7702689b, clean, not committed, aborted after;
+4:04 to 4:06 PM MT, alone, niced): 159 files, 2,813 passed / 0 failed / 0 skipped, 3 expected fail; tsc 0.
+NOT RUN: the whole npm test; the build (no code the game runs changed in the dev lay; the painter's cure
+changes what the game runs only behind a lever that stands on today's look, held by the test). Free 16.4 GB.
+
+THE SHEETS (HAND-SET on the marks' dev page, drawn in software, each picture at its own pixels; made by
+`dev/sweep-kept-sheet.py`, under assets-src/marks/proof/):
+- `Dusk Knight - swept cone strike that keeps the fill V1 LA1 computer hand-set - 1812x1545.png`
+- `Dusk Knight - swept cone strike that keeps the fill V1 LA1 upright phone hand-set - 2980x1369.png`
+- `Dusk Knight - swept cone strike that keeps the fill W2 LA2 computer hand-set - 1768x1433.png`
+- `Dusk Knight - swept cone strike that keeps the fill W2 LA2 upright phone hand-set - 2708x1345.png`
+Each: row 1 the look of today, row 2 the look that keeps the fill; the tell's last tick, then the strike
+0, 50 and 100 hundredths run.
+MEASURED by the tool on each sheet (differ.py): the 15 pairs of the pictures it draws differ, each from
+each (the least: V1 computer 26,749 of 261,048 px; V1 phone 38,936 of 385,440 px; W2 computer 20,605 of
+230,580 px). MEASURED by the tool: IN THE LOOK OF TODAY THE STRIKE AT 100 IS THE TELL'S LAST TICK, pixel
+for pixel over the whole still, on all four; the tool does not draw it twice and says so in its place.
+MEASURED by the tool: the picture stood still (no still differs from the bare floor beyond the box the
+tell's last tick differs in, 4 px more).
+STATED by the tool (read from the stills at two round places of the fan, differences in colour CIE76 of
+the places' means; no test holds them):
+| sheet | the far place, tell's last tick to the strike at 0: today | kept | the part crossed against the rest, the strike at 50: today | kept |
+|---|---|---|---|---|
+| V1 LA1 computer | 16.4 | 0.0 | 16.0 | 25.0 |
+| V1 LA1 upright phone | 17.3 | 0.0 | 19.8 | 27.1 |
+| W2 LA2 computer | 15.2 | 0.0 | 15.3 | 28.7 |
+| W2 LA2 upright phone | 14.0 | 0.0 | 17.4 | 32.0 |
+So today the fill falls back at the tick the danger begins and climbs again as the blade crosses, to end in
+the tell's own last picture; kept, it does not fall back and the part crossed stands farther from the rest.
+
+SEEN BY ME: the two V1 sheets and the W2 computer sheet whole (at about two thirds, a half and two thirds
+of their size) and the V1 computer's strike at 50 and 100 of the kept row at true size. The W2 phone sheet
+NOT SEEN by me. FAULTS a fresh eye sees, by the kinds of kit/FAULTS.md:
+- FLAT OR PLASTIC MATERIAL: the part crossed, at full, is a slab of one colour; no floor shows through it.
+  At 100 the whole fan is the slab.
+- ONE THING READS AS ANOTHER / hidden: under the slab the rider's shadow and the small dark pennant on the
+  floor at his feet are gone (both show in the look of today and in the rest of the kept fan).
+- VISIBLE SEAM OR EDGE: the slab ends in a hard straight line at the blade, with no line of its own; at the
+  apex the fade about the lord's feet shows as a dark smudge on the slab.
+- FLICKER OR POP (STATED from the stills, no film made): the rim is pale and thick on the first step and
+  dark from the next (the accent the lead ruled stays, 1:38 PM MT (c)); kept, the fill itself no longer pops.
+- LA2's floor and its lord are STAND-INS of the dev page (a flat grey floor); every mark here is hand-set.
+
+PICKS (working, the lead's to rule):
+- "the live colour at full" is `Core stroke` at the whole of its strength, `SWEEP.liveOf` (the plan's filled
+  part of a front is `Core stroke` at 0.82: game-plan/GAME-PLAN-settings.md l.137; the tell's fill of today
+  is the softer stripe the lead let stand at 3:04 PM MT). If the slab is too much, the lever is that one
+  name, and the plan's 0.82 is the next step down; a strength under it is a number the plan does not give.
+- With Reduce Motion the rest is the WHOLE fan (no part crossed is handed): the tell's last fill, held.
+- The head's (A6) and the beam's (F1) strikes and every tell are untouched.
+
+OWNED: THE DEV PAGE `pack.html` DID NOT HOLD THE PICTURE STILL. A strike that hits the rider shakes and
+rolls the picture (the scene's own Screen shake), and `dev/cut.ts` hands it as none since MARKS 60 but
+`dev/pack.ts` did not. MEASURED here on the first stills of this set: the strike's stills stood about 11 px
+(computer) and 12 to 15 px (upright phone) aside of the tell's, floor and mark together, while FACTS.json
+gave one place for both. So in my earlier sheets made on that page that set a tell beside a strike with
+the rider in the mark, the strike's pictures were moved against the tell's: which sheets, UNKNOWN (not
+measured). Cured for this set alone by the word `still`; the other sets of `sweep-still.mjs` are as they
+were, so that their stills stay what the mailed sheets hold. NOT DONE: `still` on the other sets.
+
+NOT DONE: V5 by a ride of play; the look of a spent strike; a film of the strike. Real GPU UNKNOWN.
+Takes 0 made, 0 kept. Working minutes: 4,850 at 2:20 PM MT + one a clock minute.
+
 ## MARKS 78: THE ROWS OF A THING OVER A MARK COPY THE HEAP THE GAME DRAWS (Dec 6, 2026; written 3:49 PM MT, clock read)
 
 Branch `agent/world-marks-over`, on MARKS 76 70f6fe8211196b58a86103357fc12c80fe772ed2; it takes MARKS 76's
