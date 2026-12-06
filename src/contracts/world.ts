@@ -726,10 +726,23 @@ export interface WorldItem {
    * its two outer places out by the half breadth along the outer pieces' own ways, to the mouth and to
    * the tip: a capsule's round ends reach half its breadth past its middle line's ends, and the rules'
    * Hazard.flown counts from the mouth.
-   * The name: not `path`, which the fox's dust trail already reads off the type as another list, the
-   * places { x, y } the Runner will stand on (src/world/marks/trail.ts); that word stays as it was.
+   * The name: not `path`, which is the fox's dust trail's word, another list (the next word).
    */
   readonly boltPath?: readonly number[] | undefined;
+  /**
+   * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
+   * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
+   * row `warning` with the look `trail` alone: the places the Runner will stand on, in L of the world,
+   * nearest first, as the rules hold them (src/sim/boss/runner-la1.ts, fight.own['runner.la1'].trail);
+   * `x`, `y` are the Runner's shown place and `size` its body's radius. A place once on it stays; it
+   * loses places at its near end and grows at its far end alone. Absent or fewer than two places: the
+   * painter lays nothing.
+   * Its reader is src/world/marks/trail.ts, which read it before this line typed it and still takes
+   * whatever it finds there as it comes (a list that is no list of places lays nothing). No builder
+   * of the scene lists such an item yet. It is not `boltPath`: that is one bent line of numbers, x
+   * then y; this is a list of places a body will stand on.
+   */
+  readonly path?: readonly { readonly x: number; readonly y: number }[] | undefined;
   /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
