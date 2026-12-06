@@ -1,5 +1,28 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 7:42 AM MT: T52, THE ONE CHILD ON MAIN fe55e8f6 (T51 landed): the word of the closer cut, the bound at the game's own start, R193
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 7:42 AM MT (clock read 7:42 AM). Start 2:32 AM MT, Dec 3. Takes: 36 made in all (STATED from my own notes), none new.
+
+THE ORDER (the lead, 5:29, 5:47 and 6:58 AM MT): d165ce16 taken as the T52 hand-in; "one child after T51 lands"; the sliver rides in it with my cure of its fault 1; the Dead Fuse rides as built (red 00696b86, green fbb6f2e0); "the bound is held at field_zoom_start (0.75, the game's own start) ... the 0.67 test stays an expected fail under its name until Brandon picks a start under 0.75"; "yes, the name thread_swings_per_s, begin 5; write the line into kit/REQUESTS.md in your child".
+
+WHAT THE CHILD HOLDS over d165ce16:
+- The glaive's trace as slivers (790925e3 and before), the Dead Fuse's pop (fbb6f2e0), as reported below.
+- THE MERGE of main fe55e8f662cc799016622cd89effe24964f967b4 (8d6d2100): no conflict; it moved no file of `src/world/effects/`, `tests/world/effects/`, `assets-src/fx-*` or this report (MEASURED: `git diff 4f7a932e 8d6d2100` on those paths is empty).
+- RED 16cee7bbfde618c9a18182d92c9010147eb7e464: the two bound tests turned from expected fail to tests at `field_zoom_start`. MEASURED: 2 files failed; 45 passed, 2 failed, 0 skipped, 2 expected fail (49); the reds: `glaive.test.ts` and `hatchets.test.ts`, "is never drawn larger than the frame the pack makes of it, at the game's own start of the view" (the glaive drawn 75.8 px on a frame of 57; the hatchet 56.7 on 43).
+- GREEN 62731c0efd9707b5dac5501fcac93785329f2b38: `"closer": "field_zoom_start"` in `size` of `assets-src/fx-hatchet/part.json` and `assets-src/fx-glaive/part.json`. MEASURED by the packer's own `buildPart` (pipeline/art/pack.mjs): `fx-hatchet/flight` 57 by 50 px, `fx-glaive/flight` 76 by 64 px, at 131.38 px a L (the pack's over the start of the view); as pixels in memory 11,400 B and 19,456 B, 0.03 MB together. The pack itself is the sheets builder's to make and count.
+- PICK of the two tests (`ROUNDED`, half a pixel): the packer rounds a frame to whole pixels (`Math.round(c.img.width * k)`), so the glaive's frame of 64 px is drawn at 64.07: the bound is held within that rounding and no more. Without it the glaive's test is red by 0.07 px.
+- The least of `field_zoom_start_choices` stays an expected fail under its name in both files ("EXPECTED FAIL until Brandon picks a start under field_zoom_start").
+- `kit/REQUESTS.md` R193: the setting `thread_swings_per_s`, begin 5, written by me at the lead's word (not by the scribe). If another seat's row took R193 on its own branch, the scribe renumbers.
+
+MEASURED on 62731c0e: `npx tsc --noEmit -p .` 0; `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 34 files passed; 569 passed, 0 failed, 0 skipped, 5 expected fail (574); `npm run build` 0; `npm run marks` PASS. `src/data/MANIFEST.json` is main's own (`git diff origin/main HEAD` on it is empty): my commits do not move it.
+NOT RUN: the whole npm test (the lead's order of 3:36 AM); the page check; programs; no still or film of the game on this main.
+UNKNOWN: the pack's count and land 1's peak after the two frames at the closer cut on this main (the sheets builder STATED at 5:11 AM: common 238 frames, 14,876,672 B; land 1's peak 298,424,876 B; I have not measured it).
+
+NOT DONE: the Dead Fuse's peak (waits on the lead's look at the film of nineteen); the Pyre's fault 2 build (waits on his look at the sheet of 7:36 AM); the look `stoneBounce` and the Rune Stones' register (wait on agent/contract-t52 and the scene's T52 rev); R192's two halves; the thread; the film with the interface.
+
 ## Dec 6, 2026, 7:36 AM MT: PYRE NOVA, THE SEAM'S INNER EDGE MADE ROUND BY CODE: a sheet of a trial, NOT BUILT
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
