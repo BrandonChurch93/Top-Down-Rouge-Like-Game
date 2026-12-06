@@ -1,5 +1,85 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 5, 2026, 8:54 PM MT. D T50, the closer view: eleven rows hold at 0.75 and at 1.00 (agent/enemies-t50)
+
+THE CODE is the commit 1f829dd424f19a4a0bf8b794352937c28e901436 (tests only, 15 files, no src file moved) on
+fd0ce2cf (my T49 head 7cf5203b merged with main bb9f84f1, a merge, never a rebase). This report is its child
+and the sha handed in. src/data/MANIFEST.json does not move.
+
+WHAT IT HOLDS (the lead's rule of 7:55 PM MT, ruled 8:06 PM MT):
+- tests/sim/enemies/driver.ts, handbed.ts: VIEW_OF_ONE (the contract's ZOOM_NONE), closerViews(data) (every
+  row of field_zoom_start_choices under 1: 0.67, 0.75, 0.83), makeBed(seed, view), makeHandBed(hands, seed,
+  view).
+- Not about the view, laid at a view of 1 BY NAME: glamour, glamour.hounds, glamour.hold (its loop bounded:
+  grace + 1 ticks, then it throws with the place and the view), tests/sound/glamour (lent), the one red test
+  of briar-snags, the one red test of plunderer, the hooked ride of formation.share (lent).
+- About the view, reckoned from the data: director/stampede-ring (the lanes ridden at every row of the
+  choices, the window's half and the row's time reckoned by the view), director/file (the corner file: its
+  head is laid onto the view's own span, so "one radius off the ring" is asked only of a head set from the
+  ring), plunderer's edge test (it.each over 1 and every closer view).
+- ONE test of the rule at the closer view: tests/sim/enemies/closer-view.test.ts (31 tests: at each closer
+  view a body out of sight begins no tell, one just inside does; the Fae Glamour's copy is shown in sight
+  alone for each carrier; its cap is counted on the carriers in sight).
+- The lead's 3 (b): tests/sim/director/lesson-closer-view.test.ts (5 tests): the real loop of LA4.5, the
+  knight stands and fights, two seeds, every view of the choices.
+- land-rules-ride (lent): the arrows block rides SEED, SEED + 1, SEED + 2 in order until an arrow ends on a
+  crest (the rider unchanged).
+- A named limit on the three files of mine that stood on vitest's 5,000 (closer-view 60,000; file and
+  stampede-ring 240,000).
+
+MEASURED, each run alone (nothing beside it on this machine), the same command both times:
+npx vitest run tests/sim/enemies tests/sim/director tests/sound/glamour.test.ts
+- AS THE DATA STANDS (1.00), 8:32:23 to 8:41:34 PM MT: EXIT 0. 193 files of 193; 4,392 tests passed, 0
+  failed, 1 skipped.
+- WITH THE ONE LINE field_zoom_start 0.75 LAID (uncommitted, put back; git status clean of it), 8:41:59 to
+  8:51:51 PM MT: EXIT 1. 193 files: 182 passed, 11 failed; 3,976 tests passed, 17 failed, 4 skipped. The
+  count is lower than at 1.00 because elites/cards-window fails as it loads and its tests are not counted.
+  The eleven red files, NONE of my eleven rows:
+  (a) director/walls-ride (1 test, l.284): the stored ride, "nothing now" by the rule (v);
+  (b) director/lesson-late-tell (l.148, its three tests skipped): the weapons helper's, cured by him on
+      agent/helper-rows2 65b6c282 (his mail of 8:42 PM MT; NOT in this sha, not run by me);
+  (c) nine of tests/sim/enemies/elites/ (the elites builder's): bile-belly-troll 1, cards-window (file
+      error, l.352), finality-clear 5, mire-rings 1, module 5, obsidian-scarab-guard 1, trims-marks 1,
+      walls-clip 1, way-out 1. Not read to their cause by me.
+- Before any mend, 0.75 laid, 8:18:26 to 8:28:34 PM MT: 193 files, 12 failed; 3,975 passed, 21 failed, 1
+  skipped (the twelfth was director/file, mine, mended since).
+- After the two runs the three limits were added (closer-view, file, stampede-ring): those 3 files run again,
+  116 of 116 at 1.00 and 116 of 116 with 0.75 laid. tsc --noEmit exit 0 on the tree of 1f829dd4.
+- NOT RUN: npm test whole and npm run build (no src file moved). Disk 5.1 GB free.
+
+THE READINGS (MEASURED where a test of this sha holds it, else STATED):
+- THE LESSON (3 b), MEASURED by lesson-closer-view: the beat of the Splitter's lesson of LA4.5 runs from tick
+  3,600 to 4,680. With a knight who stands and fights the first Splitter tell begins at tick 3,853 at a view
+  of 1 (both seeds), 3,802 and 3,795 at 0.83, 3,788 and 3,778 at 0.75, 3,772 and 3,775 at 0.67: inside the
+  beat at every view, sooner the closer. NO fault shown. STATED only (my probe, no test): with the bot that
+  flees, the first tell at 0.75 came 84.2 s in.
+- THE STAMPEDE, MEASURED by stampede-ring's log (Computer 16:9; the plan's row at a view of 1 says 2.85 s,
+  the tell 1.5 s): the head row is where the knight stood, after the warning's start, at a view of 1: 3.433 s
+  from the top, 3.067 s from the bottom; 0.83: 3.150, 2.833; 0.75: 3.000, 2.733; 0.67: 2.867, 2.617. From
+  the bottom at 0.75 that is 0.117 s under the row's 2.85 s; the plan's own pass (BALANCE-feel.md l.107,
+  tell_s >= dodge_need_from_rest, 1.50 against 0.75) reads no view and holds. Put to the lead as a question.
+- THE FILE: a file's first place is laid BY THE VIEW (spawnPlace: the view's edge + spawn_ring_margin_L +
+  the radius; fileHead moves a corner place onto the view's own span); the bodies behind it by the card's
+  fixed gap (filePlace). STATED from the code (src/sim/director/index.ts l.269, file.ts l.76, l.82).
+- formation.share, STATED (my probe): its red at 0.75 is the Hooks' share (l.231); the files come. With the
+  bot that flees no Hook is asked in the first minute at 0.75.
+- land-rules-ride, MEASURED by its own log with 0.75 laid: seed 20261203 no arrow of 5,097 stretches ended on
+  a crest; seed 20261204 four (the first on tick 6,196). At 1.00 the first seed serves.
+- STATED (my probes): the Plunderer reaches the camera's edge sooner at a closer view and turns along it; at
+  0.67 a Will-o'-Wisp has no place in sight on the knight's own line that is out of its Bolt's reach with
+  room for its copy (closer-view lays it off that line).
+- THE FILES THAT MARCHED UNSEEN, STATED (my probe, mailed to the mapper 8:10 PM MT): seed 20261202, the first
+  minute, with 0.75 laid: LA8.4 late 2 unseen of 8 entered, LA8.3 late 3 of 19, LA8.3 new 1 of 13; 0 at 1.00.
+
+PICKS of this rev (4, all in tests): land-rules-ride.test.ts (count over three seeds, the rider unchanged);
+the three limits (closer-view.test.ts, file.test.ts, stampede-ring.test.ts). Readings taken without a mark:
+only the RED tests were laid at a view of 1 by name where a file's other tests hold at both views; "the
+closer view" is every choice under 1.
+
+NOT DONE: no Hook test at the closer view on the real loop; walls-ride (the stored ride, the round the data
+moves); the nine elites files; the unseen files unread to their cause; the chevrons row (waits on the
+contract builder's sha).
+
 ## Dec 5, 2026, 4:52 PM MT. D T49, the second cure on the rides' head: the ONE sha 8bce0685 (agent/enemies-t49)
 
 THE SHA handed in at 4:40 PM MT: 8bce0685a2a7aa8156440817e7fc422bf6ef9b0f. This report is a later child of it
