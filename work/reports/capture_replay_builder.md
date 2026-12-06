@@ -7,6 +7,25 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## THE SECOND STILLS OF THE FIVE SCREENS, FROM STORED RIDES OF MAIN 06f459f6 (the lead's row of 2:00 AM, "if it costs little"); written Dec 6, 2026, 4:00 AM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
+
+- WHICH FIVE, STATED: the five run screens of my walk answers of 2:22 AM: pause, level_up, chest, boss_bar, defeat. If the lead meant others, the probe takes any screen a stored ride reaches (it also kept boss_warning, revive_prompt and victory).
+- HOW, STATED (a probe under out/work/second/, git-ignored, no test holds it, no file of the repo moved): the built page of 05bae4b5 (dist sha256 6596bbf3…, = main 06f459f6's), wide window, the driven drive; `window.showcase.loadReplay(<the file of replays/>)`, then `advanceUntil` step by step; at the first step where each screen stands, one still by `window.showcase.gamePng()` (one picture at alpha 1, the canvas's own pixels). The page said `fixed: false` of each: a run stands under it. No page fault, no outside address; each ride was played to its last step (13,974 of 13,974; 41,833 of 41,833).
+- THE STILLS (step = the ride's own step):
+
+| screen / moment | ride of replays/ | step | world tick |
+|---|---|---|---|
+| pause / pause_build | la1-1-death-revive | 181 | 180 |
+| level_up / hand_standard | la1-1-none-seed-0 | 490 | 490 |
+| chest / chest_lands | la1-1-death-revive | 10,112 | 9,292 |
+| boss_bar / bar_giant | la1-1-none-seed-0 | 18,440 | 18,180 |
+| defeat / defeat_standard | la1-1-death-revive | 13,974 | 12,893 |
+
+- THE SHEET, five rows, the walk's fixed moment at the left and the ride's still at the right (out/work/second/five-screens-walk-left-stored-ride-right-main-06f459f6-wide.png, mailed to the lead). MEASURED BY THE SCRIPT THAT MADE IT, before it was written: each pair differs by its sha256 and by its pixels (of 2,073,600 each: pause 1,200,071; level_up 1,230,234; chest 1,702,410; boss_bar 1,921,328; defeat 876,689 differ by more than 8 of 255 in a channel); the script stops where a pair does not differ (out/work/second/five-screens-proof.json).
+- WHAT THE PAIRS SHOW, by eye: the walk's left stills stand on a black or purple ground with the sample's values (Level 21, 79 / 100, 07:42; boss_bar a dash for every value and "Giant Battering Rammer"; Defeat's art a purple box "Defeat art"); the ride's right stills stand over the live field with the ride's own values (boss_bar: "Giant Boar Raider", level 14, 110 / 110).
+- NOT DONE: no `--ride` word of tools/walk.mjs writes these into the walk's page yet. It is a row for T52 if the lead wants the second stills in the record and not as a sheet: about an hour with its tests.
+- A clock I guessed, corrected: my one line to the seven readers was headed "3:58 AM"; the clock read after it showed 3:57 AM.
+
 ## T51: THE WALK'S RECORD SAYS WHAT IS MADE UP IN EVERY STILL (the lead's ruling of 2:22 AM), code 05bae4b5 over main 06f459f6; written Dec 6, 2026, 3:55 AM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
 
 - THE CODE: 05bae4b577b1a1bfece49541050f2d59106bdf69 on origin agent/capture-t51, ONE commit over main 06f459f606e86668a4520d2e1f8d8023a53359e4 (main was taken by a fast-forward: my 8d2f262a is in it). Three paths, all mine: tools/walk.mjs, tools/lib/walk-list.mjs, tests/capture/walk-made-up.test.ts (new). No file of src/, no data, src/data/MANIFEST.json not moved. The hand-in's head holds this report over it and nothing else.
