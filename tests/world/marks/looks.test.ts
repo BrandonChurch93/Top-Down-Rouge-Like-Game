@@ -13,7 +13,7 @@ import { HAZARD_SHAPES, RING_GOING, RING_LOOKS, WARNING_LOOKS, type ItemKind } f
 import { casesOf } from '../../../src/scenes/level/table';
 import { ANY } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, painterFaults, paintNumbers, unknownLooks } from '../../../src/world/marks/index';
-import { AURA, BRACKET, CUE, NEUTRAL, SOLID, SPARK, SPOT } from '../../../src/world/marks/numbers';
+import { AURA, BRACKET, CUE, NEUTRAL, SOLID, SPARK, SPOT, STRIP } from '../../../src/world/marks/numbers';
 import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, NEUTRAL_WORDS, SOLID_LOOK, WARNING_CASES, hazard, warning, widths } from '../../../src/world/marks/paint';
 import type { WorldItem } from '../../../src/contracts/world';
 import { count, item, recorder, type Part } from './raster';
@@ -510,7 +510,8 @@ describe('the neutral families of the contract (spark, aura, spot, bracket): eac
           expect(cue.has(p.colour)).toBe(true);
           expect(dangers.has(p.colour)).toBe(false);
           expect(p.alpha).toBe(1);
-          expect(p.shape).toBe('box');
+          // a spark's ray is a lozenge of two triangles (the lead's ruling of Dec 6, 2026, 9:58 AM MT); the others are the cue's bars
+          expect(p.shape).toBe(word === 'spark' ? 'tri' : 'box');
           // not grown (GAME-PLAN-settings.md l.138): a chord's corners stand off the rim by less than a hair of the line
           expect(far(p)).toBeLessThanOrEqual(AT.size + widths(n, 1 / 32, false).dark * CUE.widthInDarks / 4);
           expect([NEUTRAL.outer, paleOf(word)]).toContain(p.colour);
@@ -523,8 +524,11 @@ describe('the neutral families of the contract (spark, aura, spot, bracket): eac
     it(`${word}: nothing at its centre and never a closed ring: on every circle about the centre some floor is bare`, () => {
       for (const m of MOMENTS) {
         const parts = paint(of(word, m));
-        // no point at the origin (LEAD-RULINGS.md l.377, LR290 (2)): a quarter of the radius about it is bare
-        for (const p of parts) expect(near(p), `${word} at ${JSON.stringify(m)}`).toBeGreaterThan(AT.size / 4);
+        // no point at the origin (LEAD-RULINGS.md l.377, LR290 (2)): a quarter of the radius about it is bare; about a
+        // spark, which is drawn in to the death point (ENEMIES-behaviours.md l.303; the ruling of 9:58 AM MT), the
+        // share its rays begin at (numbers.ts, SPARK.from), and that is a share of some floor
+        expect(SPARK.from).toBeGreaterThan(0);
+        for (const p of parts) expect(near(p), `${word} at ${JSON.stringify(m)}`).toBeGreaterThan(word === 'spark' ? AT.size * SPARK.from * (1 - 1e-9) : AT.size / 4);
         expect(count(parts, AT.x, AT.y)).toBe(0);
         const steps = 720;
         for (let k = 1; k <= 40; k++) {
@@ -541,27 +545,130 @@ describe('the neutral families of the contract (spark, aura, spot, bracket): eac
     });
   }
 
-  it('spark: separate strokes on a star\'s bearings, long and short by turns, that grow over the tell and are whole in the strike', () => {
+  // THE SPARK (the lead's ruling of Dec 6, 2026, 9:58 AM MT, after his look at the sheet of MARKS 57: as built it
+  // "reads as dominoes"; "CURE 2 (the lozenges, the star half as large): YES"; "Each star turned by its place
+  // ONLY if the plan's line (ENEMIES-behaviours.md l.303) names no bearing": it names none).
+  /** The point of a laid triangle, and the middle of its base. */
+  const tip = (p: Part): [number, number] => [p.x + (Math.cos(p.rot) * p.sx) / 2, p.y + (Math.sin(p.rot) * p.sx) / 2];
+  const foot = (p: Part): [number, number] => [p.x - (Math.cos(p.rot) * p.sx) / 2, p.y - (Math.sin(p.rot) * p.sx) / 2];
+  /** The rays of a spark's dark paint about a place, in the order laid: each the triangle that points out and the one that points in. */
+  const raysOf = (parts: readonly Part[], x: number, y: number): { out: Part; back: Part; bearing: number; from: number; to: number }[] => {
+    const dark = parts.filter((p) => p.colour === NEUTRAL.outer);
+    const rays: { out: Part; back: Part; bearing: number; from: number; to: number }[] = [];
+    for (let i = 0; i + 1 < dark.length; i += 2) {
+      const [out, back] = [dark[i]!, dark[i + 1]!];
+      const [ox, oy] = tip(out);
+      const [bx, by] = tip(back);
+      rays.push({ out, back, bearing: Math.atan2(oy - y, ox - x), from: Math.hypot(bx - x, by - y), to: Math.hypot(ox - x, oy - y) });
+    }
+    return rays;
+  };
+
+  it('spark: separate lozenges on a star\'s bearings, pointed at both ends, long and short by turns, that grow over the tell and are whole in the strike', () => {
     const dark = (m: Partial<WorldItem>): Part[] => paint(of('spark', m)).filter((p) => p.colour === NEUTRAL.outer);
     const whole = dark({ form: 'live', t: 1 });
-    expect(whole).toHaveLength(SPARK.rays);
-    expect(touching(whole)).toBe(0);
-    // each stroke lies along its bearing from the centre, and they run out to two lengths by turns
-    whole.forEach((p, i) => {
-      const bearing = Math.atan2(p.y - AT.y, p.x - AT.x);
-      expect(Math.abs(Math.sin(bearing - p.rot))).toBeLessThan(1e-9);
-      expect(near(p)).toBeGreaterThanOrEqual(AT.size * SPARK.from - 1e-9);
-      expect(p.sx / 2 + Math.hypot(p.x - AT.x, p.y - AT.y)).toBeCloseTo(AT.size * (i % 2 === 0 ? SPARK.long : SPARK.short), 9);
+    // each ray two triangles, base to base: no piece of a spark has a square end
+    expect(whole.map((p) => p.shape)).toEqual(Array.from({ length: SPARK.rays * 2 }, () => 'tri'));
+    const rays = raysOf(whole, AT.x, AT.y);
+    expect(rays).toHaveLength(SPARK.rays);
+    // no ray touches another: of the pairs of triangles that touch, each is the two of one ray
+    expect(touching(whole)).toBe(SPARK.rays);
+    rays.forEach((r, i) => {
+      // the one points out along its bearing from the centre and the other back along it, on one line
+      expect(Math.cos(r.out.rot - r.bearing)).toBeCloseTo(1, 9);
+      expect(Math.cos(r.back.rot - r.bearing)).toBeCloseTo(-1, 9);
+      const [fx, fy] = foot(r.out);
+      const [gx, gy] = foot(r.back);
+      expect(Math.hypot(fx - gx, fy - gy)).toBeLessThan(1e-9);
+      // as broad the one as the other where they meet: a lozenge, no arrow head
+      expect(r.out.sy).toBeCloseTo(r.back.sy, 9);
+      // and as long: its broadest place is its middle
+      expect(r.out.sx).toBeCloseTo(r.back.sx, 9);
+      // from the share the rays begin at out to two lengths by turns
+      expect(r.from).toBeCloseTo(AT.size * SPARK.from, 9);
+      expect(r.to).toBeCloseTo(AT.size * (i % 2 === 0 ? SPARK.long : SPARK.short), 9);
+      // the bearings of a star: the turn's share between each two
+      const next = rays[(i + 1) % rays.length]!;
+      expect(Math.cos(next.bearing - r.bearing)).toBeCloseTo(Math.cos((Math.PI * 2) / SPARK.rays), 9);
     });
     // growing (ENEMIES-behaviours.md l.303): on the floor from the first step, longer at every later one
-    const at = [0, 0.2, 0.6, 1].map((t) => reach(dark({ t })));
-    expect(dark({ t: 0 })).toHaveLength(SPARK.rays);
+    const reachOf = (m: Partial<WorldItem>): number => Math.max(...raysOf(dark(m), AT.x, AT.y).map((r) => r.to));
+    const at = [0, 0.2, 0.6, 1].map((t) => reachOf({ t }));
+    expect(raysOf(dark({ t: 0 }), AT.x, AT.y)).toHaveLength(SPARK.rays);
     for (let i = 1; i < at.length; i++) expect(at[i]!).toBeGreaterThan(at[i - 1]!);
-    expect(at[at.length - 1]).toBeCloseTo(reach(whole), 9);
+    expect(at[at.length - 1]).toBeCloseTo(reachOf({ form: 'live', t: 1 }), 9);
     // the inner ends stand still: it grows outward, it does not fly
-    for (const t of [0, 0.5]) expect(Math.min(...dark({ t }).map(near))).toBeCloseTo(Math.min(...whole.map(near)), 9);
+    for (const t of [0, 0.5]) for (const r of raysOf(dark({ t }), AT.x, AT.y)) expect(r.from).toBeCloseTo(AT.size * SPARK.from, 9);
     // it has no clock of its own: the same paint at any moment of the page
     expect(paint(of('spark', { t: 0.5 }), 7.3)).toEqual(paint(of('spark', { t: 0.5 }), 0));
+  });
+
+  it('spark: the star is half as large as it stood, drawn in to the death point', () => {
+    // "the star half as large" (the ruling of 9:58 AM MT): the longest ray ends within half the footprint's radius,
+    // so that the sparks of a heap stand apart (MARKS 57, measured on the stills: as built 1.60 of the radius across)
+    const rays = raysOf(paint(of('spark', { form: 'live', t: 1 })), AT.x, AT.y);
+    expect(rays.length).toBeGreaterThan(0);
+    for (const r of rays) expect(r.to).toBeLessThanOrEqual(AT.size / 2);
+    expect(SPARK.short).toBeLessThan(SPARK.long);
+    expect(SPARK.from).toBeLessThan(SPARK.short);
+  });
+
+  it('spark: the pale within each lozenge is a lozenge of its own, a dark edge short of every side', () => {
+    for (const m of MOMENTS) {
+      const parts = paint(of('spark', m));
+      const pale = parts.filter((p) => p.colour === NEUTRAL.inner);
+      const dark = parts.filter((p) => p.colour === NEUTRAL.outer);
+      expect(pale.length, JSON.stringify(m)).toBeGreaterThan(0);
+      for (const p of pale) {
+        expect(p.shape).toBe('tri');
+        // its point and the two ends of its base lie within the dark paint
+        const c = Math.cos(p.rot);
+        const s = Math.sin(p.rot);
+        const hair = 1 - 1e-6;
+        for (const [u, v] of [[0.5, 0], [-0.5, 0.5], [-0.5, -0.5]] as const) {
+          expect(count(dark, p.x + u * hair * p.sx * c - v * hair * p.sy * s, p.y + u * hair * p.sx * s + v * hair * p.sy * c), JSON.stringify(m)).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it('spark: where the sink says a device pixel, the two triangles of a lozenge lie over each other and its points stand', () => {
+    const rec = recorder(1 / 32, 0);
+    const pixelL = 1 / 64;
+    warning(of('spark', { form: 'live', t: 1 }), { ...rec.sink, pixelL });
+    const rays = raysOf(rec.parts, AT.x, AT.y);
+    expect(rays).toHaveLength(SPARK.rays);
+    rays.forEach((r, i) => {
+      // each base lies beyond the lozenge's middle by the lap (numbers.ts, STRIP.lap, a share of a pixel): no bare line across it
+      const mid = (r.from + r.to) / 2;
+      const [fx, fy] = foot(r.out);
+      const [gx, gy] = foot(r.back);
+      const way = (x: number, y: number): number => (x - AT.x) * Math.cos(r.bearing) + (y - AT.y) * Math.sin(r.bearing);
+      expect(way(fx, fy)).toBeCloseTo(mid - pixelL * STRIP.lap, 9);
+      expect(way(gx, gy)).toBeCloseTo(mid + pixelL * STRIP.lap, 9);
+      // the points are where they were
+      expect(r.from).toBeCloseTo(AT.size * SPARK.from, 9);
+      expect(r.to).toBeCloseTo(AT.size * (i % 2 === 0 ? SPARK.long : SPARK.short), 9);
+    });
+  });
+
+  it('spark: each star is turned by its own place, the same at every moment, and a heap is no one star laid many times', () => {
+    const first = (x: number, y: number, m: Partial<WorldItem>): number => raysOf(paint(of('spark', { x, y, ...m })), x, y)[0]!.bearing;
+    // the same place: one bearing through the tell and in the strike (it grows, it does not turn)
+    const stood = MOMENTS.map((m) => first(AT.x, AT.y, m));
+    for (const b of stood) expect(b).toBeCloseTo(stood[0]!, 9);
+    // a heap (the test's own: a first pop and a ring of six about it): the first long rays stand on more than half as many bearings, a degree apart, as there are pops
+    const places: [number, number][] = [[AT.x, AT.y], ...Array.from({ length: 6 }, (_, k): [number, number] => [AT.x + Math.cos((Math.PI * k) / 3) * AT.size, AT.y + Math.sin((Math.PI * k) / 3) * AT.size])];
+    const degrees = new Set(places.map(([x, y]) => Math.round((first(x, y, { form: 'live', t: 1 }) * 180) / Math.PI)));
+    expect(degrees.size).toBeGreaterThan(places.length / 2);
+    // the long rays and the short come round every second ray: no turn is more than that
+    const base = (CUE.firstDeg * Math.PI) / 180;
+    for (const [x, y] of places) {
+      const turned = first(x, y, { form: 'live', t: 1 }) - base;
+      const span = (Math.PI * 4) / SPARK.rays;
+      expect(turned).toBeGreaterThanOrEqual(-1e-9);
+      expect(turned).toBeLessThan(span);
+    }
   });
 
   it('aura: short segments with bare notches between them, the rim running out to its radius over the tell, whole in the strike', () => {
