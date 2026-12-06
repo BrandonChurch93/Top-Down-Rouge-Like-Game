@@ -38,6 +38,8 @@ import { backOf, sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
 import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
+import { sparkOver, sparksHanded } from './spark-hand';
+import { sparkCard } from './spark-lay';
 import { gustSettleReachL, gustSettleStepOf } from '../gust';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -86,6 +88,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // `wired`: the word stands in the state and nothing is handed by hand; Reduce Motion is then the scene's own.
   teethOver(asked.lay === 'teeth' && asked.word !== false && asked.wired !== true, asked.reduce === true);
   scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
+  // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
+  sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;
@@ -181,6 +185,13 @@ const packDev = {
     const hz = settingNumber('sim_step_hz');
     const card = teethCardOf();
     return { name: card.name, gap: card.gap, wide: card.wide, hz, tell: Math.max(1, Math.round(card.tellS * hz)), stamp: Math.round(card.stampS * hz) };
+  },
+  /** How many sparks the page laid in a cure since it began (dev/spark-hand.ts). */
+  sparksHanded,
+  /** Of the lay `spark` (dev/spark-lay.ts): the pop's radius in L, the rules' ticks in a second, how many a link's delay and a pop's strike last. */
+  sparkCard(): { name: string; radius: number; hz: number; delay: number; strike: number } {
+    const card = sparkCard();
+    return { name: card.name, radius: card.radiusL, hz: card.hz, delay: card.delayTicks, strike: card.strikeTicks };
   },
   /** How many second items of a danger mark (R123) reached the page while a view was set. */
   linesSeen,

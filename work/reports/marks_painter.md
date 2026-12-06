@@ -4,6 +4,111 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 57: THE DEAD FUSE'S NEUTRAL SPARK, AS BUILT BESIDE TWO CURES: A SHEET, HAND-SET, NOTHING WIRED (Dec 6, 2026; written 9:35 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's ruling of 6:58 AM MT: the Dead Fuse's neutral spark "reads
+as dominoes": "a sheet first: the spark as built beside one or two cures at 100 and 300 percent on the palest
+and darkest floor, nothing wired"; and of 9:14 AM MT: "your sheet is the SPARK and the warning alone" (the
+puffs and the grit are the effects painter's). NO FILE OF THE GAME IS CHANGED: paint.ts, numbers.ts and
+shapes.ts are as MARKS 56 left them. Dev files alone:
+
+- src/world/marks/dev/spark-lay.ts (new): the Dead Fuse's pops laid as the Sapper's rules lay them
+  (src/sim/enemies/sapper.ts, died: a hazard of the enemies that is never live, effect 'none', the mark
+  `spark` on the pop's own disk from the tick of the death; a link waits the chain's delay), with the
+  card's numbers read by the names the rules read them by (radius_L, chainDelay_s, strike_s); and a heap
+  (the page's own: about a first pop a ring of 6 links and a ring of 12).
+- src/world/marks/dev/spark-hand.ts (new): the two cures by hand. The page's painter stands on the register's
+  line of the neutral marks (row `warning`, look `neutral`) and, asked a cure, lays a mark that carries the
+  word `spark` in the cure's piece through the same sink; everything else goes to the game's painter.
+- src/world/marks/dev/pack-state.ts, pack.ts: the lay `spark` (`place`, `step`, `link`, `heap`, `washed`,
+  `cure`), `level`, the page's `sparkCard()` and `sparksHanded()`.
+- src/world/marks/dev/spark-still.mjs (new), spark-sheet.py (new): the stills and the sheets. The sheet's
+  tool REFUSES to write where two cells it lays side by side are one picture (dev/differ.py, refuse_equal)
+  and where a look left the floor as it was; it measures on the stills the size its words claim.
+
+MEASURED alone, niced, nothing beside: tsc 0 (9:33 AM MT); the marks' list 147 files, 2,573 passed,
+4 failed, 0 skipped (9:33 to 9:35 AM MT), the four of tests/world/marks/sweep-beam-wired.test.ts as before
+(they wait for the three wirings of T53). NOT RUN: the whole
+npm test, the build (no file of the game changed; dist/ was thrown away for room at about 9:02 AM MT).
+
+THE FLOORS. The effects painter holds (his mail of 9:17 AM MT) the darkest place on LA1.1 (grass, 118.86 of
+255) and the palest on LA1.5 (paving, 143.97), as offsets from the knight on tick 40 of his own page's ride;
+"the two sheets need the same two FLOORS, not the same pixel". My dev page lays the land's field with no
+level's own map: LA1.1 and LA1.5 give one and the same floor still there (MEASURED: one sha256,
+a5bf04ad85037883, for both). So my two places are the darkest and the palest disk of a pop's size on that
+field, found as he found his (mean lightness of the disk, a grid of 12 px, the rider's place left out; the
+tool's own figures, STATED): the darkest, grass, 115.93 of 255, at 5.6344, 2.8219 L of the world; the
+palest, worn earth with a group of paving, 133.43, at -7.3031, 0.9094 L. THE SAME KINDS OF FLOOR AS HIS, NOT
+HIS PLACES, and my palest is less pale than his by 10.5 of 255 (a paved court of level 5 is not on my page).
+THE SIZE: my page shows the view the contract's viewOf gives a window (106.67 px to one L on the computer,
+128.59 on the upright phone); his ride stood at 90.80 px to one L on the computer (STATED, his facts of
+8:31 AM MT), so a pop on his sheet is 0.85 of the size of mine. Which of the two the game shows in play I
+have not read: UNKNOWN.
+
+THE STEPS (read from the data by name: 60 ticks a second, the chain's delay 6 ticks, the strike 6 ticks, the
+radius 1.35 L): a link on tick 0 (its Sapper died), tick 6 (it goes off), tick 11 (its last); the heap 9
+ticks after its first pop died (the first pop is spent; the ring of 6 in its strike, the ring of 12 in its
+delay: 18 pops stand), bare and with a danger ring in its tell laid after the pops over its right half.
+
+THE TWO CURES (shares of paint, the page's own; the cue's two colours, the eight rays, their bearings and
+their growth from a third are the game's in both):
+- CURE 1: each ray a dart, its foot where the bar's inner end is and its point where the bar's outer end
+  is. PICK (game-plan/ENEMIES-behaviours.md l.303, "a neutral broken spark at the death point", names no
+  piece): the foot 1.3 of the cue's line broad.
+- CURE 2: each ray a lozenge, pointed at both ends, on a star half as large, drawn in to the death point.
+  PICK (the same line: "at the death point"; the mark's shape stays the pop's own disk): the star from 0.12
+  to 0.42 (long rays) and 0.28 (short rays) of the pop's radius, where the game's is 0.3 to 0.8 and 0.55.
+MEASURED on the stills (the box of the pixels a look changed against the bare floor, the link's last tick):
+computer, built 230 x 230 px = 1.60 of the pop's radius, cure 1 224 x 224 px = 1.56, cure 2 118 x 118 px =
+0.82; upright phone, built 277 x 278 px = 1.60, cure 1 269 x 272 px = 1.55 x 1.57, cure 2 141 x 144 px =
+0.81 x 0.83. PROVED before each sheet was written: 42 pairs of the cells of its place and window differ
+pixel for pixel (every two looks of a shot, the three ticks of a look, the heap bare and washed, each
+against the bare floor), on each of the 6 sheets, none equal.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, the kinds of rule 40; no picture gets a number):
+- AS BUILT. One thing reads as another: eight oblongs with square ends, a pale bar in a dark one: dominoes,
+  as ruled; in a heap a spilt box of them. Parts pass through each other: the bars of neighbouring pops lie
+  across one another (the pops of a heap stand 0.8 of a radius apart and a spark spans 1.6).
+- CURE 1. One thing reads as another: no domino, but a dart is mostly dark (the short ones hold a speck of
+  pale), and a heap of them is a thicket of thorns: it may read as caltrops, a thing that hurts, which a
+  neutral mark must not. Parts pass through each other: as built, the darts of neighbours cross.
+- CURE 2. Each spark stands apart in the heap and reads as a small burst. Faults: under a danger ring's wash
+  the small stars are nearly lost (thin dark, tinted pale); on the computer at 100 percent a short lozenge's
+  pale is a few px across (by eye); a ring of them may read as a sparkle of something to pick up.
+- ALL THREE. Every spark has the same bearings, so a heap is one star laid 18 times on a lattice. The growth
+  from tick 0 to tick 11 is slight in all three (the rays begin at a third of their length). The tint under
+  the danger ring is this page's order (the ring laid after the pops); the game's order between a pop and a
+  danger mark is the scene's listing, which I have not read: UNKNOWN.
+- THE DRAWING: SwiftShader on every still (browser 159.0.8154.6). A real GPU: UNKNOWN.
+
+NOT DONE: nothing is wired and no test holds a cure (a sheet first, by the ruling); the puff and the grit are
+not mine and not on the sheet; the elite's radius (1.80 L) was not shot; the lone first pop (no wait) was not
+shot apart from a link (the same spark, grown over the strike alone).
+
+THE SHEETS (assets-src/marks/proof/, each under 3,000,000 B; the stills were scratch and are thrown away):
+- Dusk Knight - Dead Fuse neutral spark as built beside two cures hand-set, the darkest floor, computer - 2566x3676.png (2,670,056 B)
+- ... the palest floor, computer - 2566x3676.png (2,775,857 B)
+- ... the darkest floor, upright phone, a link and the heap's middle - 3070x2584.png (903,528 B)
+- ... the darkest floor, upright phone, the heap - 3070x1920.png (2,661,166 B)
+- ... the palest floor, upright phone, a link and the heap's middle - 3070x2584.png (961,025 B)
+- ... the palest floor, upright phone, the heap - 3070x1920.png (2,757,873 B)
+
+THE DISK: 1.2 GB free at 9:14 AM MT; 2.1 GB after node_modules/.vitest-cache (915 MB, the list's own cache,
+made anew by each run) and my stills of this sheet were thrown away; 2.1 GB at the hand-in (9:35 AM MT).
+
+QUESTIONS, each with my pick:
+1. Which cure goes into paint.ts (red first, a rev of its own, after your look)? MY PICK: CURE 2.
+2. A spark under a danger mark's wash: MY PICK: it stays under, tinted (BUILD-56: "the mark itself is never
+   dimmed"; the neutral one gives way).
+3. One star laid many times: MY PICK: leave the bearings as they are unless you fault the lattice; turning
+   each star by its own place is a few lines in paint.ts and no ask of the scene.
+
+THE CAPTAIN'S BAR (your 9:28 AM MT; STATED, read from the code): the ring's dash is laid twice. Under the
+bodies the whole mark; then its pale line once more after the last body and BEFORE the first health mark
+(addendum 029 rule 5, src/scenes/level/model.ts l.3420), and for a mark with a maker that second laying is
+cut by the maker's own laid box (paint.ts, lineOf: the sink's laidBox). So the bar is drawn over the dash by
+rule, and whether the dash shows beside the bar turns on what box the scene says for the Captain.
+
 ## MARKS 56: WHAT THE PARTED FILL COSTS A STEP, MEASURED; MY LIST ON THE TRIAL OF T52 (Dec 6, 2026; written 9:13 AM MT, clock read)
 
 Branch `agent/world-marks-vane` (T53). The lead's order of 8:52 AM MT: "the time of a drawn step with one

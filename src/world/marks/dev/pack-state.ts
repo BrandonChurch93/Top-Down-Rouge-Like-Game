@@ -3,7 +3,7 @@
 // (dev/rides-cover.mjs --dense) reads the same state under Node and holds its geometry against the page's
 // drawn stills. It reads no clock and types no number of the game.
 import { levels, settingNumber } from '../../../data/index';
-import { addEnemy, addHazard, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
+import { addEnemy, addHazard, levelId, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
 import type { AnyShape, DamageClass, Enemy, EnemyForm, HazardShape, State } from '../../../sim/contract/index';
 import { landCodeOf } from '../../../scenes/level/lands';
 import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
@@ -21,6 +21,7 @@ import type { LaneWhich } from './lane-lay';
 import { backOf, beamLine, headAt, layLord, laySweep, sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
 import { layTeeth, teethCardOf } from './teeth-lay';
+import { heapOf, layPops, sparkCard } from './spark-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -71,6 +72,8 @@ const BLOCK = { aside: 0.9, bodies: [3 / 8, 5 / 8], out: 1, inside: [1 / 8], in:
 export interface Asked {
   /** The land whose floor is shown, by its code. */
   land: string;
+  /** The land's level whose floor is shown, by its number (left out: the fixture's own). */
+  level?: number;
   /** The bodies: none, free, or held under the Freeze's ice. */
   pack: 'none' | 'free' | 'held';
   /** The marks: none, in their tell (half run) or in their strike. */
@@ -90,7 +93,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -204,6 +207,21 @@ export interface Asked {
    */
   lord?: boolean;
   /**
+   * Of the lay `spark` alone (dev/spark-lay.ts: the Dead Fuse's pop at `place`, in L of the world (left out:
+   * its origin), which the window then looks at, with no body and nothing else of danger): `step`, the ticks gone since the
+   * Sapper died (0 where left out); `link`, the pop is a chain's link (it waits the chain's delay; false: the
+   * rider's own kill, no wait); `heap`, the pop is the first of a heap (a first ring of links about it and a
+   * second: dev/spark-lay.ts, heapOf), `step` then counted from the first pop's death; `washed`, a danger
+   * ring in its tell is laid after the pops, half over them (the page's own, of the pop's radius: no card's).
+   * `marks` 'none': the floor alone. Read by the page and not the state (dev/spark-hand.ts): `cure`, the
+   * spark is laid in the cure of that name (left out: as the game paints it).
+   */
+  step?: number;
+  link?: boolean;
+  heap?: boolean;
+  washed?: boolean;
+  cure?: 'pointed' | 'small';
+  /**
    * Of the lay `sweep`, a card with no disk alone, for the measure of a step's time (dev/sweep-cost.mjs) and
    * no picture of the game: the cone is laid this many times about one apex, each a quarter turn on from the
    * last and one tick of the strike (or of the tell) further run, so that no two are one shape. 1 where left out.
@@ -304,6 +322,10 @@ export function packState(asked: Asked, aspect: number): PackState {
   const { state, data } = makeFixture({ start: { view: viewOf(aspect) } });
   const start = state.meta.start;
   start.level = start.level.replace(landCodeOf(parseLevelId(start.level).land), asked.land) as typeof start.level;
+  if (asked.level !== undefined) {
+    const ref = parseLevelId(start.level);
+    start.level = levelId({ land: ref.land, level: asked.level });
+  }
   // The moment of the still: one second of the rules in; the marks' tells began at tick 0 and are half run.
   const tick = settingNumber('sim_step_hz');
   const v = state.view;
@@ -537,6 +559,20 @@ export function packState(asked: Asked, aspect: number): PackState {
     const point = { x: apex.x - u.x * back, y: apex.y - u.y * back };
     const end = (a: number): { x: number; y: number } => ({ x: point.x + Math.cos(a) * (card.reach + back), y: point.y + Math.sin(a) * (card.reach + back) });
     return { state, tick, at: [point, rider, end(aim), end(aim - card.turn * card.full / 2), end(aim + card.turn * card.full / 2)] };
+  } else if (asked.lay === 'spark') {
+    const card = sparkCard();
+    const mid = asked.place ?? { x: 0, y: 0 };
+    // The window looks at the pop: the rider stands where the level began, in the picture or out of it.
+    state.view.x = mid.x;
+    state.view.y = mid.y;
+    if (asked.marks !== 'none') {
+      const born = tick - Math.max(0, Math.round(asked.step ?? 0));
+      const pops = asked.heap === true ? heapOf(card, mid, born) : [{ x: mid.x, y: mid.y, born, link: asked.link !== false }];
+      layPops(state, card, pops, tick);
+      // A danger ring laid after the pops, its middle a radius aside: half over the heap.
+      if (asked.washed === true) lay({ kind: 'circle', x: mid.x + card.radiusL, y: mid.y, r: card.radiusL }, 'Heavy', 'a danger ring over the pops');
+    }
+    return { state, tick, at: [mid] };
   } else if (asked.lay === 'teeth') {
     const card = teethCardOf();
     // The rider stays where the fixture put him: the gap's middle lies a little up the screen from him.
