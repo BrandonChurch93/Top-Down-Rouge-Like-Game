@@ -932,8 +932,8 @@ function halfHidden(elements: LayoutElement[], chest: LayoutElement): boolean {
  * cards lifted together clear of the chest, no card out of its window, no word smaller", built in the binder:
  * the carried files of research/round7/compose/ are not edited). The composer laid the cards' foot on the top of
  * a chest it drew smaller on the peaks; at its one size and on its one foot line the chest reaches up under
- * them. Where more than the half of it lies under the cards, the cards are lifted together, by halves of a
- * unit and no further than it takes, toward what stands over them (the title's banner).
+ * them. Where more than the half of it lies under the cards, the cards are lifted together toward what stands
+ * over them (the title's banner), as far as the room goes and no further than wholly clear of the chest.
  * PICK (the row names the lift alone; on the upright phone the banner leaves five cards too little room for
  * it): a gap is never closed under the gap two cards of a row keep between them, or the half of the composed
  * gap where no two stand in a row; where the lift alone does not reach, the rows close the gaps between them
@@ -958,9 +958,14 @@ function clearOfChest(elements: LayoutElement[], chest: LayoutElement, cards: La
   const stood = new Map(cards.map((card) => [card, boxOf(card)[Y]!] as const));
   const place = (up: number, closer: number): void => groups.forEach((row, i) => { for (const card of row) card.box = [boxOf(card)[X]!, stood.get(card)! - up - i * closer, boxOf(card)[W]!, boxOf(card)[H]!]; });
   const step = 1 / HALF;
-  // Lifted together, as little as clears the chest; then, with the whole lift, the rows closer.
-  for (let up = step; up <= lift + HAIR; up += step) { place(up, 0); if (!halfHidden(elements, chest)) return; }
-  if (groups.length > 1 && Number.isFinite(close)) for (let closer = step; closer <= close + HAIR; closer += step) { place(onHalf(lift - step / HALF), closer); if (!halfHidden(elements, chest)) return; }
+  // Lifted together as far as the room goes, and no further than wholly clear of the chest: a chest just under
+  // the half would still read as a chest without its lid. Then, where the half of it is still under them, the
+  // rows closer, as little as clears it.
+  const whole = Math.max(...cards.map(bottom)) - boxOf(chest)[Y]!;
+  const up = Math.floor(Math.min(lift, Math.max(0, whole)) * HALF + HAIR) / HALF;
+  place(up, 0);
+  if (!halfHidden(elements, chest)) return;
+  if (groups.length > 1 && Number.isFinite(close)) for (let closer = step; closer <= close + HAIR; closer += step) { place(up, closer); if (!halfHidden(elements, chest)) return; }
   place(0, 0);
 }
 
