@@ -12,7 +12,7 @@ import type { State } from '../../../src/sim/contract/index';
 import { each } from '../../../src/ui/bind';
 import type { RunUi } from '../../../src/ui/flow';
 import { handCards, handHeading, handParts, wordsEased } from '../../../src/ui/binders/hand-parts';
-import type { CardShare, HandShares, StageShares, WordsShare } from '../../../src/ui/binders/hand-parts';
+import type { CardShare, HandFrame, HandShares, WordsShare } from '../../../src/ui/binders/hand-parts';
 import { bind } from '../../../src/ui/binders/level_up';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { makeCore, toHand } from '../../app/helpers';
@@ -74,7 +74,8 @@ const midY = (b: Rect4): number => b[Y] + b[H] / 2;
 /** The pieces of the top strip that stay through the moment (rule 7: health, gold, kills and Pause "stay where they are"): pinned, and not of the centre. */
 const stays = (elements: readonly LayoutElement[]): LayoutElement[] => elements.filter((el) => el.hidden !== true && el.pin !== undefined && el.pin !== CENTRE_PIN && el.box !== undefined);
 const centre = (elements: readonly LayoutElement[]): LayoutElement[] => elements.filter((el) => el.hidden !== true && el.pin === CENTRE_PIN);
-const stage = (words: WordsShare | null, mid: number = WHOLE): StageShares => ({ words, centre: mid });
+/** A frame told its stage alone: the words and the light of the strip's centre. */
+const stage = (words: WordsShare | null, mid: number = WHOLE): HandFrame => ({ stage: { words, centre: mid } });
 
 /** The frames of an entrance as the schedule says them, first to last. */
 function entrance(reduceMotion: boolean): Stage[] {
@@ -170,7 +171,7 @@ describe('the words LEVEL UP on a frame of the Level Up moment, by the schedule\
       let lift = Number.POSITIVE_INFINITY;
       let began = false;
       frames.forEach((frame, step) => {
-        const drawn = handParts(h.elements, atRest(h.cards), false, { words: frame.words, centre: WHOLE });
+        const drawn = handParts(h.elements, atRest(h.cards), false, stage(frame.words));
         const now = sameIn(h.elements, drawn, word);
         if (frame.words === null) { expect([h.at, step, now.hidden, began]).toEqual([h.at, step, true, false]); return; }
         began = true;
@@ -204,7 +205,7 @@ describe('the words LEVEL UP on a frame of the Level Up moment, by the schedule\
       const texts = (elements: LayoutElement[]): { sizePx: number; rect: { width: number; height: number } }[] =>
         composedOf(h.of.file, elements).items.flatMap((item) => (item.kind === 'text' && item.text === words ? [{ sizePx: item.sizePx, rect: item.rect }] : []));
       const before = texts(h.elements);
-      const after = texts(handParts(h.elements, atRest(h.cards), false, { words: frame.words, centre: WHOLE }));
+      const after = texts(handParts(h.elements, atRest(h.cards), false, stage(frame.words)));
       expect([h.at, before.length, after.length]).toEqual([h.at, WHOLE, WHOLE]);
       const grew = wordsEased(frame.words!).scale / OWN;
       expect([h.at, Math.abs(after[0]!.sizePx / before[0]!.sizePx - grew) < DUST, Math.abs(after[0]!.rect.width / before[0]!.rect.width - grew) < DUST]).toEqual([h.at, true, true]);
@@ -217,7 +218,7 @@ describe('the words LEVEL UP on a frame of the Level Up moment, by the schedule\
     for (const h of worded) {
       const word = h.heading[0]!;
       for (const frame of frames) {
-        const drawn = handParts(h.elements, atRest(h.cards), false, { words: frame.words, centre: WHOLE });
+        const drawn = handParts(h.elements, atRest(h.cards), false, stage(frame.words));
         const now = sameIn(h.elements, drawn, word);
         if (frame.words === null) { expect([h.at, now.hidden]).toEqual([h.at, true]); continue; }
         expect([h.at, frame.words.fall, frame.words.scale]).toEqual([h.at, WHOLE, OWN]);
