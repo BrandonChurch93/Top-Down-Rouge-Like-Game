@@ -16,7 +16,7 @@ src/data/MANIFEST.json not moved.
   9:14:31 PM MT: plan-values check passed, tsc 0, vitest **1,476 files passed of 1,476; 23,571 tests passed,
   0 failed, 103 skipped, 8 expected fail, 15 todo** (4,319 s); `npm run build` exit 0 (dist 3,727 files,
   137,108,994 B, 0 paths not relative, 0 outside addresses that could be loaded). Beside it I did only light
-  work and say so plainly: reading files, writing scratch files under out/work (git ignores it), three mails,
+  work and say so plainly: reading files, writing scratch files under out/work (git ignores it), two mails (8:20 and 8:30 PM),
   two `git fetch` of main. No vitest, no browser, no build beside it. Nothing under src/ or tests/ was edited.
 - A whole run A, 7:13 to 7:17 PM, was thrown away (I worked beside it and cut it; both times named).
 - The quick list on the same tree before it, 7:53 to 8:01 PM: 335 files, 4,305 passed, 44 skipped, 1 expected
