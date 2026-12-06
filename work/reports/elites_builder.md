@@ -2,6 +2,30 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## The elites of land 8 looked at in the four windows; lands 1 to 8 done (Dec 6, 2026, 4:22 AM MT), branch agent/elites, rides on the tree of 22781b29bd5a49e42a914bab4e386a8524e309c8
+
+By the lead's yes of 4:06 AM MT. Judicator of the Gate (LA8.1, ENEMIES-elites.md l.496) and Chime Caller (LA8.2, l.529), each level ridden once per window (wide, ipad, phoneUpright, phoneSideways; the kept-alive rider, seed 20261202) by my scratch tools, committed nowhere. The rides and stills ran 4:13 to 4:20 AM on the tree of 22781b29 (the T51 hand-in 59e286af and three report commits). No code of mine changed.
+
+MEASURED: 8 of 8 rides end clear; 32 of 32 stills PASS.
+MEASURED by my probe on the kept rides: the March's mark (LA8.1 ipad, step 5779) says 'lane' on a box 3.40 L by 1.15 L along one axis of the ground (l.508, FX6-3); the Halberd-Cross's four marks (LA8.1 wide, step 7551) say 'fissure' on boxes 2.60 L by 0.65 L pointing up, down, left and right from his boots (l.519); the Chime-Staff's shape (LA8.2 ipad, step 5699) is a sector of 2.60 L with a half angle of 120 degrees, so 240 degrees filled and 120 open (l.541).
+
+STATED (my probe's counts over the 8 rides, no test holds them):
+- hurting cards, 227 tells (Cardinal Bastion March 101, Judgement Halberd-Cross 33, Resonant Chime-Staff 93): on the step the tell begins the elite's middle is off the window 0 times, under the top strip 0, his top under the strip 0. Least view at a tell 0.781.
+- Harmonic Cadence (hurts nothing, l.552 "No red danger mark"), 105 tells: middle off the window 8, middle under the strip 8, top under the strip 16 (the sideways phone holds 6, 3 and 8 of them). No fault of a rule by the lead's yes on ENEMIES-behaviours.md l.37.
+
+SEEN (the sheet out/work/elites-lands/la8/elites-la8-sheet.jpg, 1950 by 3316, read in four parts):
+- Cardinal Bastion March: one broad lane straight up, down or sideways with the band way's cross line.
+- Judgement Halberd-Cross: four arms as a cross about him, the four corners between them clear, each arm with lines across it.
+- Resonant Chime-Staff: a filled round about the planted staff with an open wedge; the staff stands as a small grey body with its own bar. On one live still (upright phone, step 5640) no mark is left and the staff is struck: the rider broke it in the tell and the arc is gone, the card's first outcome (l.543).
+- Harmonic Cadence: a round of broken pale dashes about her, no red.
+- Both elites are the grey stand-in body with the gold ring, flag and bar.
+- 7 of the 32 stills carry my sheet's flag (the elite's middle past the window's edge or under the strip on the still's step): three of the March (one tell still 28 steps in, wide, under the strip; two live), four of the Cadence. As in land 7 the count holds him inside on the step each hurting tell began.
+
+READINGS FOR THE MARKS PAINTER (his row, one low line mailed): the Cadence's aura is a round of dashes where l.552 says "octagonal broken bone-gold aura"; the Halberd-Cross's arms carry lines across them where l.519 says "lengthwise faults race outward" (land 4's reading of the Fissure again); no thread from the staff to the Caller is seen where l.541 names "a thin neutral bone-gold harmonic thread" (I did not look for which seat's row that is).
+
+THE ROW, WHOLE: lands 1 to 8, the sixteen named elites, each ridden in the four windows and looked at. No fault of a rule of mine was seen in any. What stands for a look of the lead: land 3's Toll "most times seems to do nothing" (ruled, Phase 3 look list); land 7's Huntsman is often carried past the window's edge within half a second of a tell that began in sight.
+NOT RUN: any test for this block. Disk: 6.0 GB free.
+
 ## The elites of land 7 looked at in the four windows; the Huntsman's chevrons seen (Dec 6, 2026, 4:14 AM MT), branch agent/elites, rides on the tree of 0a3cf0c08a514d992b6a9cd42fc30205ba47fe68
 
 By the lead's yes of 4:06 AM MT ("lands 7 and 8 the same way, reports only, no code"). Huntsman of the Glade (LA7.1, ENEMIES-elites.md l.428) and Armillary Countess (LA7.2, l.461), each level ridden once per window (wide, ipad, phoneUpright, phoneSideways; the kept-alive rider, seed 20261202) by my scratch tools, committed nowhere. The rides and stills ran 4:05 to 4:12 AM on the tree of 0a3cf0c0 (the T51 hand-in 59e286af and two report commits). No code of mine changed.
