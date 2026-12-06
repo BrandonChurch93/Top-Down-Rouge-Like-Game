@@ -2,6 +2,87 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 9:25 PM MT: THE FIRST HAND'S FIRST PAINT, profiled (the lead's row of 9:05 PM), and the sideways phone and the computer window through the first hand
+
+NO HAND-IN: this entry moves this file alone; nothing built. Mailed 9:23 PM (the profile) and after this entry (the two windows).
+
+MEASURED 9:06 to 9:24 PM, each ride alone: main bb9f84f1, the page's own loop (no capture mode), a fresh save, the
+switch Pause on focus loss turned OFF by its row (the card is software here and pauses a ride by itself, the entry
+below), RIDE and the cards pressed by a finger (CDP touch; the computer window by the mouse). The profile is of a build
+of the same tree made unminified with source maps (`npx vite build --minify false --sourcemap --outDir /tmp/dist-prof`),
+V8's sampler at one sample a ms, the samples laid on the page's clock by a marked busy loop; the page's tasks by its
+PerformanceObserver (it tells tasks of 50 ms and more). Tooling `/tmp/paused/prof.mjs`, `analyse.mjs`, `incl.mjs` on my
+machine. Headless Chrome 159, SwiftShader, 4 CPUs, a shared host.
+
+The task about each hand's opening (ms), full upright window 1179x2556:
+
+| ride | build | the knight | hand 1 | hand 2 | hand 3 |
+| --- | --- | --- | --- | --- | --- |
+| 8:58 PM (the entry below, ride 4) | plain dist | stands | 231 (step 473) | not ridden | not ridden |
+| profiled 1 | unminified, the profiler on | a held stick | 166 (step 1682) | 65 (step 4299) | not reached in 420 s |
+| profiled 2 | the same | stands | 152 (step 473) | 66 (step 1198) | died at step 1972 before it |
+| profiled 3 | the same | a stick turned each second | 195 (step 506) | 77 (step 964) | under 50 (step 1810) |
+| plain | plain dist, no profiler | a stick turned each second | 127 (step 492) | 53 (step 897) | 128 (step 1725) |
+
+Hand 1's task in the three profiled rides, WITH WHAT EACH ENTRY CALLS (ms; ride 1, 2, 3):
+
+| entry | file and line | ride 1 | ride 2 | ride 3 |
+| --- | --- | --- | --- | --- |
+| the task | | 166 | 152 | 195 |
+| showScreen, under paint (l.577) and loop (l.876) | src/app/game.ts l.597 | 133.5 | 121.2 | 161.1 |
+| lay, under show (l.1090) | src/ui/paint.ts l.1140 | 98.3 | 80.9 | 90.9 |
+| glow | src/ui/paint.ts l.1420 | 65.6 | 47.4 | 44.0 |
+| washBytes (in glow) | src/ui/paint.ts l.838 | 46.5 | 29.5 | 22.5 |
+| word | src/ui/paint.ts l.1749 | 21.8 | 19.9 | 33.2 |
+| PixiJS's draw (render) | node_modules/pixi.js, AbstractRenderer.mjs l.76 | 35.2 | 39.6 | 70.2 |
+| the words' textures in it (getTexture) | pixi.js, AbstractTextSystem.mjs l.14, from CanvasTextPipe.mjs l.40 | 26.5 | 27.1 | 46.7 |
+| texImage2D | the browser | 15.4 | 18.4 | 23.1 |
+| measureText | the browser | 18.2 | 13.4 | 20.6 |
+| the garbage collector | the browser | 1.6 | 27.7 | 5.8 |
+| idle inside the task | the browser | 19.1 | none | 26.4 |
+
+BY ITS OWN TIME (ms; ride 1, 2, 3): washBytes 43.3, 27.9, 14.6; glow 18.4, 17.9, 15.0; texImage2D 15.4, 18.4, 23.1;
+measureText 15.0, 11.3, 18.5; the garbage collector 1.6, 27.7, 5.8; getContext 3.3, 3.9, 8.9; encode (the browser) 10.6
+in ride 1 alone. By file, own time: src/ui/paint.ts 68.4, 54.2, 43.0 (CORRECTION of my mail of 9:23 PM, which said 54
+to 68: it is 43 to 68); the browser's own 70.0, 65.8, 96.1.
+
+Hand 2's task in the same rides: showScreen 35.3, 44.2, 48.8; lay 16.0, 22.7, 31.8; glow 5.6, 12.0, 15.6; the words'
+textures 13.3, 16.0, 10.5.
+
+What it says:
+
+- The task is ONE CALL of the loop: the screen of the hand shown the first time. Six tenths of it is the painter's
+  laying (src/ui/paint.ts): the fading grounds of the cards, each a picture of 256 by 256 dots worked out dot by dot
+  in script (`washBytes`, `GLOW_SIDE`), and the measuring of the words; the rest is the words' textures made at
+  PixiJS's draw (a canvas made, measured, laid on the card) and, one ride in three, the garbage collector.
+- PAID MOSTLY ONCE, NOT WHOLLY: the second hand costs 53 to 77 ms (four rides), the third under 50 ms in one ride
+  and 128 ms in another (the plain dist, not profiled: what it held is UNKNOWN; STATED guess: cards whose grounds
+  and words were not yet made). The grounds are kept by rect and look and let go when a screen no longer uses them
+  (`drain`, paint.ts l.1130).
+- THE SPREAD: the same task read 127, 152, 166, 195, 231 ms over five rides. The unminified build and the profiler
+  do not explain it (the plain dist holds both ends).
+- THE OWNER BY THE PROFILE: src/ui/paint.ts (last moved by agent/screens-2 and agent/screens-3-seat).
+- THE LINE (the lead's working pick of 125 ms at the full upright window on this machine): as a JUDGED test it flaps
+  here (the spread above). PICK: the test holds counted work, red first (in the frame a hand opens no fading ground
+  is worked out in script, and the words' textures made in it are counted against a named number), and the 125 ms
+  stands as a MEASURED row of a probe, three rides, the middle one read.
+
+The sideways phone and the computer window through the first hand (one ride each, plain dist, the knight stands, the
+switch off; the upright's ride beside them):
+
+| window | the first hand | its task | other tasks of the page over 50 ms after the first step | a frame of the ride (median) | frames of the ride over 0.50 s (the card's) | the land's tasks before the first step |
+| --- | --- | --- | --- | --- | --- | --- |
+| sideways phone 2556x1179 | step 603 | 106 ms | none | 367 ms | 1 (733 ms) | 334, 600 ms |
+| computer 1920x1080 | step 603 | 145 ms | 53 ms | 250 ms | 2 (533, 550 ms) | 358, 481 ms |
+| upright phone 1179x2556 (the plain ride above) | step 492 | 127 ms | 51 ms | 350 ms | 1 (717 ms) | 302, 532 ms |
+
+In every window the first hand's first paint is the page's longest task between the first step and the hand, and
+no frame over the line holds a task of the page's own: with the switch on each of those frames would have paused
+the ride on this card.
+
+NOT RUN: the count of grounds and of words' textures made at the first hand; the iPad profiled; the third hand
+profiled when it is heavy; a second ride of the two windows; a real card or device.
+
 ## Dec 5, 2026, 9:02 PM MT: the PAUSED row (which rule pauses the page at a new player's first steps), the draw cost on landed main bb9f84f1, three cures weighed for the forecast
 
 NO HAND-IN: this entry moves this file alone; nothing built. The head handed in for T50 stays f594c308 (the entry below).
