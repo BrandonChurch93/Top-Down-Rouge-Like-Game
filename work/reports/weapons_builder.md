@@ -2,6 +2,39 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## A READING, no build: the reach of the forward weapons at rank 1 against what is drawn (the lead's order of 9:13 AM MT; Dec 6, 2026)
+
+Written at 09:26 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. Read on the head trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06 (tree 810cb2678973854ca7ef8126934790d49d2be636), tree clean, no file of the repo written by the script. This commit is the report alone over 7422de14.
+
+### How it was read (MEASURED unless marked)
+
+- Script 1, /tmp/reach/reach.test.ts (outside the repo; run by path with a config of its own: `npx vitest run --config /tmp/reach/vitest.config.ts /tmp/reach/reach.test.ts`, 1 passed): per weapon a bed of tests/sim/weapons/helper.ts (`weaponFixture(id, 1, 'base')`, the view the data starts at, 0.75), 12 s of step 7 alone; after every tick `SceneModel.tick` and `SceneModel.list`, each item of the kind `shape` laid by `layItem` into a sink that writes down every `add` and `picture`. The painters are the game's own (`weaponLines(frameInfo)` without WAITS_ON_A_LOOK, the pack public/assets/common/pack.json held by `hold`). No foe on the bed for the weapons that aim by the way forward; one still body 0.8 x aim_reach_nearest_L ahead for the Longbow and the Glaive.
+- Script 2, /tmp/reach/an.py: on a grid of 0.025 L, the live hit shapes of a tick against the paint of that tick. A picture's paint is the frame's own alpha, decoded from public/assets/common/common-0.webp (PIL), times the call's alpha, laid over each other; "seen" is 0.25 or more (the script's own number; 0.10 and 0.50 run beside it).
+- The same dump at view 1.00 (the one line of the bed changed in a copy of the script, no file of the repo): identical for all ten weapons, so every length below holds at both views; at 0.75 a length is 1/0.75 as large on the glass.
+- NOT RUN / UNKNOWN: the knight's own body and sword arm (the rider's painter) were not laid, only the weapons' shapes; no still was made and nothing was judged by eye; tints, `add` and `cutFoot` were not weighed; the edge of a real window against a reach was not measured (the bed's view is 13.5 L square at 0.75); Effect brightness at its default.
+
+### One line a weapon (lengths in L; 60 ticks a second)
+
+| Weapon | Hit shape (rules) | Drawn | Seen share of the hit, a tick (0.10 / 0.25 / 0.50) | Reach, drawn minus hit |
+|---|---|---|---|---|
+| Greatsword (the starter: catalogue order[0], STATED) | a wedge of 110 degrees from his middle (rInner 0) to 2.00, whole at once for 9 ticks, its middle 45 degrees left, then 45 degrees right of the way forward, by turns | an arc band from 1.0 to 1.9, sweeping in over the first 2 ticks; 9 ticks | 0.43 / 0.30 / 0.14; over both cuts 0.61 / 0.47 / 0.34 | rim -0.10 to -0.03; NOTHING drawn within 1.0 of him (1.74 of 6.97 L2 of the two cuts); nothing drawn outside the wedge |
+| Knight's Lance | a lane from -0.30 to 2.50 ahead, 0.60 across; told 6 ticks, live 8 ticks | nothing in the tell (the painter's PICK, weapons.ts notTell); the thrust 8 ticks and 1 tick of after-light | 0.39 / 0.29 / 0.15; whole 0.35 | tip -0.03; across: the middle 0.2 is 67% painted, the next 0.1 each side 29%, the outer 0.1 each side 6% |
+| Cinder Hatchets | three capsules of radius 0.25 (0.50 across), a fan that is 1.79 aside at the range 6.25; 36 ticks | a picture 0.43 x 0.38 at the tick's START place, lifted 0.19 up the glass; a shadow 0.52 x 0.27 on that place; a flame trail; 42 ticks | 0.49 / 0.45 / 0.20; whole 0.79 | front -0.33 to -0.15 (one step of 0.167 behind and lifted); 2.7 L2 of trail drawn where nothing hits (hit 8.43 L2) |
+| Frost Horn | a wedge of 60 degrees to 3.00; 15 ticks | the gust to 3.01, 15 ticks and 3 of after-light | 0.91 / 0.76 / 0.29; whole 0.88 | +0.03; 0.02 L2 outside. READS TRUE |
+| Rune Stones | a circle of radius 0.25 (0.50 across) that flies to 5.23 either way (the box) | a picture 0.34 x 0.35 lifted 0.19; a shadow 0.52 x 0.27 on its place | 0.72 / 0.69 / 0.30 | front 0.00; the stone is drawn 0.34 across for a hit 0.50 across |
+
+Beside them, not forward by aim: Saint's Ray has no painter and is drawn by the scene's stand-in, the rules' own box (drawn minus hit 0.00); the Longbow's arrow tip is 0.03 short of the hit's front (hit radius 0.12); the Flail's ball is 0.04 past its hit circle.
+
+### The three worst, and my pick of a cure for each (none of the three files is mine)
+
+1. GREATSWORD. A new player sees a thin arc at arm's length and is hit-true only at the rim: the inner 1.0 L that also hits shows nothing, and nothing says that a cut covers one side only. PICK: the painter lays the rules' own wedge (the item's size, angle and arc; the unit shape `sector` is in WorldShape) as a faint fill under the cut for the ticks the shape is live. No number of the rules moves. To undo: one call.
+2. KNIGHT'S LANCE. The lane is in force for 14 ticks and a picture is up for 9, a third of the lane's width. PICK: the after-light (fx-lance/after, the whole lane's length) holds as long as the thrust was live, in place of one tick; nothing is drawn before the blow, so LR290 (1) stands. Second choice, the lead's own words of Dec 3, 2:35 PM ("as a tell or not at all"): the tell as a faint lane.
+3. CINDER HATCHETS (a far third; the Stones are close behind). PICK: the painter reads the capsule's far end, as the arrow's line does (arrowOf), so the picture's front is the hit's front, and the shadow stays under it.
+
+### What is not done
+
+No build, no test, no change of a file of the game: a reading. The T53 hand-in (the test of the second pick, 7422de14, with main merged) waits on the landing notice.
+
 ## THE WAY OF A BOUNCE: the Rune Stones tell the way a stone leaves a bounce by (weaponFired.way; T52 CUT; Dec 6, 2026)
 
 Written at 08:38 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. ONE sha: the head of origin agent/weapons, code 384ef209fbabd6ab3d940f3edf202bd9c505ea34 and this report on it. It holds by merge: main fe55e8f662cc799016622cd89effe24964f967b4 (T51 landed), the contract's T52 head 62420992ce1b7cccd53c4ffcb503878b03b1719c (the key `way` on weaponFired; tsc 0 with the marks painter's row 2b9ccc01), the helper's T52 head 6513e2bdee8ac036e613bfad4a3273502ee558e4 (the Rune Stones turn at a map wall's inner face, whole and untouched).
