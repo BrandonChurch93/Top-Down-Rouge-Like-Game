@@ -714,6 +714,47 @@ try {
     }
     say(seen !== null && faults.length === 0 && Object.values(seen.ok).every((v) => v === true),
       `stick: the stick is drawn as the page's last picture says (the ring and the knob by code, LR338): ${JSON.stringify(seen === null ? { set } : { ok: seen.ok, planned: seen.planned, rest: seen.rest, chased: seen.chased, faults }).slice(0, 1700)}`);
+    // ONE PLACE (the lead's word of Dec 5, 2026, 8:48 PM MT: "the place the fixed stick steers from and the place
+    // it is drawn are read from the same row of the data, and a test holds them equal in the three touch
+    // windows"). In every judged window that has touch, on a fresh page: the mode fixed, a ride, the ring at rest
+    // read; then a finger lands elsewhere in the stick's zone and the stick's own middle is read. Both are the
+    // plan's place (LR338; src/data/views.json `touchStickPlace`) in that window's px.
+    const place = JSON.parse(readFileSync(at('src', 'data', 'views.json'), 'utf8')).touchStickPlace;
+    for (const [n] of windows) {
+      await page.goto(`${site.url}?mode=capture&window=${n}&scene=game`);
+      if ((await run(async () => { await window.showcase.ready; return window.game.core.window().touch; })) !== true) continue;
+      const rode = await run(async ({ row, fixed }) => {
+        const g = window.game;
+        g.core.store.setSetting(row, fixed);
+        g.openScreen('title', 'first_ride');
+        await g.draw();
+        g.pressControl('menu.title.ride');
+        const limit = g.handLimitSteps();
+        for (let i = 0; g.screen().id !== 'level_up' && i < limit; i++) g.advance(1);
+        for (let i = 0; g.state().run.overlay !== null && g.state().run.gateTick < g.state().run.overlay.inputFrom && i < limit; i++) g.advance(1);
+        await g.draw();
+        g.pressControl('card:0');
+        g.advance(3);
+        await g.draw();
+        const c = document.getElementById('stage');
+        return { riding: g.screen().id, canvas: [c.width, c.height], lay: { ...g.core.layout(), deviceScale: g.core.window().deviceScale }, rest: g.stick() };
+      }, { row: MODE, fixed: place.mode });
+      let one = null;
+      if (!rode.fault && rode.riding === 'hud') {
+        const across = place.across[rode.lay.family] ?? null;
+        const k = rode.lay.scale * rode.lay.deviceScale;
+        const planned = across === null ? null : { x: across.fromLeft_pt === undefined ? rode.lay.block.x + rode.lay.block.width / 2 : rode.lay.block.x + across.fromLeft_pt * k, y: rode.lay.block.y + rode.lay.block.height - place.fromBottom_pt * k };
+        // The finger lands three quarters across the stick's zone: not on the stick's place in any family.
+        const land = { x: (rode.canvas[0] * 3) / 4, y: (rode.canvas[1] * 9) / 10 };
+        const down = await finger('pointerdown', land);
+        await finger('pointerup', land);
+        const ring = (rode.rest.drawn ?? []).find((c) => c.part === 'line') ?? null;
+        one = { family: rode.lay.family, planned, drawn: ring === null ? null : { x: ring.x, y: ring.y }, steersFrom: down.middle ?? null, land };
+      }
+      const same = (a, b) => a !== null && b !== null && Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6;
+      say(one !== null && faults.length === 0 && same(one.drawn, one.planned) && same(one.steersFrom, one.planned) && !same(one.land, one.planned),
+        `${n}: stick: fixed, the ring is drawn at rest and the stick steers from one place, the plan's for the family (LR338): ${JSON.stringify(one === null ? { rode } : { ...one, faults }).slice(0, 600)}`);
+    }
     await context.close();
   }
   // Defeat acts on a fresh press alone (the lead's ruling of Dec 3, 2026, on BUILD-31; tests/app/defeat-fresh.test.ts
