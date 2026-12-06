@@ -1,0 +1,72 @@
+{
+ "pxPerL": 64.91815476190476,
+ "drawnL": 1.85,
+ "planPx": 120.1,
+ "approvedHoodToBootsPx": {
+  "EN4-2": 120,
+  "EN9-2": 121
+ },
+ "formsDifferPx": 5127,
+ "aimsDeg": [
+  -45.0,
+  0.0,
+  30.0,
+  60.0,
+  90.0
+ ],
+ "bowFramesLaid": [
+  "dreadbow-1",
+  "dreadbow-2",
+  "dreadbow-3",
+  "dreadbow-4",
+  "dreadbowdown-1"
+ ],
+ "crankFrames": [
+  "dreadbow-1",
+  "dreadbow-2",
+  "dreadbow-3",
+  "dreadbow-4"
+ ],
+ "takes": {
+  "t1_dread_aim_down.png": "6af02f78b20c774d64553b7b2bd08945b0230ec8f6d2ae77a0b261b1e93de668",
+  "t1_dread_death.png": "fee070cfad15d6a5f8cf52bf614bf6edb19a12d80340e5a9f33301869be52bf3",
+  "t1_dread_open.png": "ffc4236d430c2a74e82492dad319f5b38694c54adf87718ab47bb84a38e14f3d",
+  "t3_dread_arms.png": "524156084519b5d8c3fd0f8c8eece37ca7c1e69797d057c91a7942e1a8ab7963"
+ },
+ "still": {
+  "file": "out/work/giants/qmc/fight0-wide-off.png",
+  "sha256": "b0b679f54952dd8a326a4b9d60aa33deb832374b2e5779d81760323ce5a7dc8d",
+  "said": "the floor of a still of the game's own wide window, level 4 of land 1, seed 20261202, tick 13060, made Dec 5, 2026, 2:11 PM MT on this branch as it stood on main c2535c667522c30a533a7c697ab913909764f26d (its merge c75e9afe2 of 2:02 PM MT; by the commits' times, the still's record names no sha)"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    1683,
+    642
+   ],
+   "luminance": 0.24063194601629168
+  },
+  "darkest": {
+   "atPx": [
+    1479,
+    540
+   ],
+   "luminance": 0.20152368021583628
+  }
+ },
+ "cutsSearched": 44,
+ "main": "main c2535c66",
+ "tree": "TREE: 269acaf78b0f7c861dbefbb7ba1e480488682840, with 65 uncommitted file(s) of src/ or assets-src/",
+ "sheets": [
+  {
+   "file": "Dusk Knight - Work In Progress - Brigand Quarrelmaster stronger form EN9-2, the look and the aims, wide window, at the game size on the painted floor of land 1 of main c2535c66, 100 percent and 300 - 3480x3086.jpg",
+   "bytes": 2599135,
+   "sha256": "4ced9fae1b08debb758e1f66e85361df19161e2a74be0ee6bdb02d7e8f72b648"
+  },
+  {
+   "file": "Dusk Knight - Work In Progress - Brigand Quarrelmaster stronger form EN9-2, the crank and the whole keys, wide window, at the game size on the painted floor of land 1 of main c2535c66, 100 percent and 300 - 3480x3044.jpg",
+   "bytes": 2574582,
+   "sha256": "cac140e99f03e1c18cd183646bc15210b5f55c27191ade1122d5502e2b28d7bf"
+  }
+ ]
+}

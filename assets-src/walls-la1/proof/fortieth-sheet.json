@@ -1,0 +1,487 @@
+{
+ "made": "python3 assets-src/walls-la1/proof40.py",
+ "tree": "4ed1e8935a035862e6840b61497b2606d0c4692c",
+ "main": "c2535c667522c30a533a7c697ab913909764f26d",
+ "mine": "eb299c5dd4c1764ffd4c824951e537d0a58b7a02",
+ "scene": "cc6008d9fded3eb8de436ac3a671bff4f3c0aeaf",
+ "windows": {
+  "wide": {
+   "level": "LA1.4",
+   "px_per_L": 64.918,
+   "stills": 21,
+   "the_mark_as_the_rules_hold_it": {
+    "id": 924,
+    "phase": "tell",
+    "liveAt": 45209,
+    "endAt": 45218,
+    "x": 1.0193235895361774,
+    "y": 4.45070767665505,
+    "r": 1.6
+   },
+   "the_block": 1,
+   "the_fall_ticks": 9,
+   "the_tell": {
+    "-60": {
+     "tick": 45149,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 24,
+     "the_boss_from_the_place_L_by_the_rules": 1.8,
+     "all_darker": true,
+     "their_box_px": [
+      16,
+      4
+     ],
+     "the_farthest_from_the_place_L": 0.13
+    },
+    "-54": {
+     "tick": 45155,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 53,
+     "the_boss_from_the_place_L_by_the_rules": 1.48,
+     "all_darker": true,
+     "their_box_px": [
+      18,
+      6
+     ],
+     "the_farthest_from_the_place_L": 0.14
+    },
+    "-48": {
+     "tick": 45161,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 133,
+     "the_boss_from_the_place_L_by_the_rules": 1.16,
+     "all_darker": true,
+     "their_box_px": [
+      21,
+      8
+     ],
+     "the_farthest_from_the_place_L": 0.18
+    },
+    "-42": {
+     "tick": 45167,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.84
+    },
+    "-36": {
+     "tick": 45173,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.52
+    },
+    "-30": {
+     "tick": 45179,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.2
+    },
+    "-24": {
+     "tick": 45185,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.0
+    },
+    "-18": {
+     "tick": 45191,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.0
+    },
+    "-12": {
+     "tick": 45197,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.0
+    },
+    "-6": {
+     "tick": 45203,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.0
+    },
+    "-1": {
+     "tick": 45208,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.0
+    }
+   },
+   "the_fall": {
+    "+0": {
+     "tick": 45209,
+     "the_share_drawn": "1 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 2431,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      65,
+      58
+     ],
+     "its_lower_edge_over_the_place_L": 2.5,
+     "the_mean_of_the_px_greatest_difference_of_255": 52.7
+    },
+    "+1": {
+     "tick": 45210,
+     "the_share_drawn": "2 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 2439,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      66,
+      58
+     ],
+     "its_lower_edge_over_the_place_L": 2.39,
+     "the_mean_of_the_px_greatest_difference_of_255": 52.9
+    },
+    "+2": {
+     "tick": 45211,
+     "the_share_drawn": "3 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 2434,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      66,
+      58
+     ],
+     "its_lower_edge_over_the_place_L": 2.2,
+     "the_mean_of_the_px_greatest_difference_of_255": 52.0
+    },
+    "+3": {
+     "tick": 45212,
+     "the_share_drawn": "4 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 2409,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      65,
+      58
+     ],
+     "its_lower_edge_over_the_place_L": 1.93,
+     "the_mean_of_the_px_greatest_difference_of_255": 59.2
+    },
+    "+4": {
+     "tick": 45213,
+     "the_share_drawn": "5 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 2381,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      65,
+      58
+     ],
+     "its_lower_edge_over_the_place_L": 1.6,
+     "the_mean_of_the_px_greatest_difference_of_255": 59.0
+    },
+    "+5": {
+     "tick": 45214,
+     "the_share_drawn": "6 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 2445,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      66,
+      58
+     ],
+     "its_lower_edge_over_the_place_L": 1.19,
+     "the_mean_of_the_px_greatest_difference_of_255": 52.9
+    },
+    "+6": {
+     "tick": 45215,
+     "the_share_drawn": "7 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 2446,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      65,
+      58
+     ],
+     "its_lower_edge_over_the_place_L": 0.7,
+     "the_mean_of_the_px_greatest_difference_of_255": 79.2
+    },
+    "+7": {
+     "tick": 45216,
+     "the_share_drawn": "8 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 2362,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      66,
+      58
+     ],
+     "its_lower_edge_over_the_place_L": 0.16,
+     "the_mean_of_the_px_greatest_difference_of_255": 83.0
+    },
+    "+8": {
+     "tick": 45217,
+     "the_share_drawn": "9 of 9",
+     "parts_more_than_the_bare_picture": 0,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.0
+    }
+   },
+   "unseen_from": "-42",
+   "the_block_whole_from_the_first_tick": {
+    "the_first_tick": 52.7,
+    "the_median_of_the_other_ticks": 59.0,
+    "the_box_px": [
+     65,
+     58
+    ],
+    "in_L": [
+     1.0,
+     0.89
+    ]
+   }
+  },
+  "phoneUpright": {
+   "level": "LA1.4",
+   "px_per_L": 96.442,
+   "stills": 21,
+   "the_mark_as_the_rules_hold_it": {
+    "id": 842,
+    "phase": "tell",
+    "liveAt": 45155,
+    "endAt": 45164,
+    "x": -0.8834270264774714,
+    "y": 3.861995801351995,
+    "r": 1.6
+   },
+   "the_block": 1,
+   "the_fall_ticks": 9,
+   "the_tell": {
+    "-60": {
+     "tick": 45095,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 54,
+     "the_boss_from_the_place_L_by_the_rules": 1.81,
+     "all_darker": true,
+     "their_box_px": [
+      22,
+      7
+     ],
+     "the_farthest_from_the_place_L": 0.12
+    },
+    "-54": {
+     "tick": 45101,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 120,
+     "the_boss_from_the_place_L_by_the_rules": 1.49,
+     "all_darker": true,
+     "their_box_px": [
+      28,
+      9
+     ],
+     "the_farthest_from_the_place_L": 0.15
+    },
+    "-48": {
+     "tick": 45107,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 297,
+     "the_boss_from_the_place_L_by_the_rules": 1.17,
+     "all_darker": true,
+     "their_box_px": [
+      31,
+      13
+     ],
+     "the_farthest_from_the_place_L": 0.19
+    },
+    "-42": {
+     "tick": 45113,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.85
+    },
+    "-36": {
+     "tick": 45119,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.53
+    },
+    "-30": {
+     "tick": 45125,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.21
+    },
+    "-24": {
+     "tick": 45131,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.0
+    },
+    "-18": {
+     "tick": 45137,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.0
+    },
+    "-12": {
+     "tick": 45143,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.0
+    },
+    "-6": {
+     "tick": 45149,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.0
+    },
+    "-1": {
+     "tick": 45154,
+     "parts_more_than_the_bare_picture": 1,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.0
+    }
+   },
+   "the_fall": {
+    "+0": {
+     "tick": 45155,
+     "the_share_drawn": "1 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 5409,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      97,
+      87
+     ],
+     "its_lower_edge_over_the_place_L": 2.48,
+     "the_mean_of_the_px_greatest_difference_of_255": 55.4
+    },
+    "+1": {
+     "tick": 45156,
+     "the_share_drawn": "2 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 5409,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      97,
+      87
+     ],
+     "its_lower_edge_over_the_place_L": 2.36,
+     "the_mean_of_the_px_greatest_difference_of_255": 56.0
+    },
+    "+2": {
+     "tick": 45157,
+     "the_share_drawn": "3 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 5387,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      97,
+      86
+     ],
+     "its_lower_edge_over_the_place_L": 2.18,
+     "the_mean_of_the_px_greatest_difference_of_255": 56.8
+    },
+    "+3": {
+     "tick": 45158,
+     "the_share_drawn": "4 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 5346,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      97,
+      86
+     ],
+     "its_lower_edge_over_the_place_L": 1.93,
+     "the_mean_of_the_px_greatest_difference_of_255": 59.7
+    },
+    "+4": {
+     "tick": 45159,
+     "the_share_drawn": "5 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 5024,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      97,
+      86
+     ],
+     "its_lower_edge_over_the_place_L": 1.6,
+     "the_mean_of_the_px_greatest_difference_of_255": 66.1
+    },
+    "+5": {
+     "tick": 45160,
+     "the_share_drawn": "6 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 4839,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      98,
+      86
+     ],
+     "its_lower_edge_over_the_place_L": 1.19,
+     "the_mean_of_the_px_greatest_difference_of_255": 56.1
+    },
+    "+6": {
+     "tick": 45161,
+     "the_share_drawn": "7 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 5476,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      97,
+      87
+     ],
+     "its_lower_edge_over_the_place_L": 0.7,
+     "the_mean_of_the_px_greatest_difference_of_255": 81.0
+    },
+    "+7": {
+     "tick": 45162,
+     "the_share_drawn": "8 of 9",
+     "parts_more_than_the_bare_picture": 2,
+     "px_that_differ_from_the_bare_still": 5427,
+     "the_boss_from_the_place_L_by_the_rules": 0.0,
+     "the_box_of_the_px_that_differ": [
+      97,
+      86
+     ],
+     "its_lower_edge_over_the_place_L": 0.15,
+     "the_mean_of_the_px_greatest_difference_of_255": 95.2
+    },
+    "+8": {
+     "tick": 45163,
+     "the_share_drawn": "9 of 9",
+     "parts_more_than_the_bare_picture": 0,
+     "px_that_differ_from_the_bare_still": 0,
+     "the_boss_from_the_place_L_by_the_rules": 0.0
+    }
+   },
+   "unseen_from": "-42",
+   "the_block_whole_from_the_first_tick": {
+    "the_first_tick": 55.4,
+    "the_median_of_the_other_ticks": 59.7,
+    "the_box_px": [
+     97,
+     87
+    ],
+    "in_L": [
+     1.01,
+     0.9
+    ]
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The falling block's shadow under every body from the tell, the block whole from the fall's first tick, laid by the game, main c2535c66 with the scene's T50 branch - fortieth sheet, page 1 of 2 - 1673x3367.jpg",
+   "bytes": 2115027,
+   "quality": 92,
+   "size": [
+    1673,
+    3367
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The falling block's shadow under every body from the tell, the block whole from the fall's first tick, laid by the game, main c2535c66 with the scene's T50 branch - fortieth sheet, page 2 of 2 - 2415x1933.jpg",
+   "bytes": 1412924,
+   "quality": 92,
+   "size": [
+    2415,
+    1933
+   ]
+  }
+ ],
+ "fault": "(1) EMPTY OR UNFINISHED AREA, ONE THING READS AS ANOTHER: the shadow the plan says grows inside the mark is laid at every tick of the tell and a player sees almost none of it. The drop is aimed at the knight, so he stands on the place and his horse covers most of it at the first stills; then the Gargoyle's stand-in comes to stand on the place and from 42 ticks before the strike not one px of the shadow is seen, through the rest of the tell and the whole fall. It lies under the bodies as ruled; what hides it is the Gargoyle drawn on the ground where he should hover (the thirty-seventh sheet's FAULT 1, waiting on his picture). Until he is drawn lifted the plan's line is not met to the eye. (2) THE SAME: where it is seen the shadow is a small dark smear under the horse's hooves on the mark's red fill, 16 px across in the wide window at the first still; a fresh eye does not read it as a block's shadow. (3) FLICKER OR POP: the block is whole from the fall's first tick as ruled, and so it is plainly there from one still to the next, whole, in the air well over the Gargoyle with nothing carrying it (FAULT 1 again), and with no shadow of its own to be seen on the ground it reads as a picture laid on the screen until its last ticks. (4) MOTION THAT STUTTERS: nine ticks, as ruled; its last whole tick shows no block (drawn at the whole tick; in play a frame between two ticks holds it: the thirty-seventh sheet says why). (5) EMPTY: nothing at the landing (a Phase 3 look row, the lead's). (6) PARTS PASS THROUGH EACH OTHER: at its last ticks the block lies over the Gargoyle's stand-in and under the knight's hit spark: the order as ruled, said as it is seen.",
+ "seen": "THE TELL (first row): the mark's ring and its small inner ring, the knight on the place, the Gargoyle's stand-in coming down the screen to stand on it; the shadow is seen at the first three stills only, as a dark smear under the horse, and it grows (second row, as built beside the bare still at 300 percent: the two differ at each). THE FALL (third row): the block whole at its first tick, the same picture at every tick, coming down faster tick by tick onto the Gargoyle's stand-in; no dark px on the stand-in any more (the thirty-seventh sheet's FAULT 2). The knight white at the fall's first ticks is the game's own hit flash, not mine. QUESTION, with my pick: Q1 THE SHADOW HIDDEN BY THE GARGOYLE ON THE GROUND: my pick is to leave the painter as it is and to judge the shadow's first share (look.ts, FALLEN_BLOCK.fall.shadowFrom, a PICK) on the first sheet that holds the Gargoyle's picture lifted over the place; nothing of mine cures it before that."
+}

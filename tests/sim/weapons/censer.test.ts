@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber, weapons as weaponRows } from '../../../src/data/index';
 import { stubRider } from '../../../src/sim/contract/index';
 import type { Enemy, RiderModule } from '../../../src/sim/contract/index';
-import { checkRows, checkTolerance, crowdReads, dps, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, crowdReads, dataView, dps, rowSetting, run, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 const ID = 'censer';
@@ -129,11 +129,13 @@ describe('the Censer: the smoke, its tick, Smite, Area', () => {
   });
 
   it('Area scales the radius', () => {
-    const fx = weaponFixture(ID, r.rank, r.form);
+    // A test about the view: on the view the data starts a ride at (helper.ts, dataView).
+    const fx = weaponFixture(ID, r.rank, r.form, { start: { fieldZoomStart: dataView() } });
     const area = settingNumber('area_mult_cap');
     fx.state.build.derived.areaMult = area;
-    // The rider-centred cap of BALANCE-build.md l.36, from its own setting and the view.
-    const most = Math.max(radius(r), settingNumber('area_local_short_side_share') * Math.min(fx.state.view.w, fx.state.view.h));
+    // The rider-centred cap of BALANCE-build.md l.36, from its own setting and the window at 1.00x (shapes.ts,
+    // radial: state.view.base, not the rectangle shown).
+    const most = Math.max(radius(r), settingNumber('area_local_short_side_share') * Math.min(fx.state.view.base.w, fx.state.view.base.h));
     const grown = Math.min(radius(r) * area, most);
     expect(grown).toBeGreaterThan(radius(r));
     const far = still(fx, (radius(r) + grown) / 2, 0);

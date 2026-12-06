@@ -48,6 +48,7 @@ import { mutationId, pulsedName } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
+import { BED_VIEW } from './helper';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
 // least 240,000 for a test that rides the real loop; none stands on vitest's own 5,000). The first test that
@@ -102,8 +103,18 @@ function theLevel(): LevelId {
  *   LA5.10 seed 20261202: 172; 1; 0; 2.       LA6.10 seed 20261202: 101; 0; 0; 2.
  *   LA8.10 seed 20261202: 132; 6; 0; 0.
  * (and the red that asked for the picking, LA2.10 seed 20261202: 25; 21; 0; 0.) To undo: the land of theLevel().
+ * PICKED AGAIN, Dec 5, 2026, 10:43 PM MT (the facing is the last direction ridden: GAME-PLAN-systems.md l.92,
+ * the lead's order of 10:01 PM MT). That rule moved this ride as the note above foresaw, no rule failed: on
+ * land 7 the ring kept its bodies and the air lost its one (the red: "a body in the air", 0). Ridden again
+ * on the rule, the last level of each of the eight lands with the bed's first seed; each: capsules; in a
+ * locked ring; in the air (a probe's figures, the scratch files deleted; this file's own ride holds the land
+ * picked):
+ *   LA1.10: 55; 5; 0.   LA2.10: 52; 5; 2.   LA3.10: 12; 8; 1.   LA4.10: 66; 25; 0.
+ *   LA5.10: 109; 4; 6.  LA6.10: 76; 1; 1.   LA7.10: 69; 26; 0.  LA8.10: 74; 6; 0.
+ * (land 7 with the weapons of main 054cb0ea, the same seed: 110; 19; 1.) The land with the most bodies in the
+ * air of those that show both is taken. To undo: this one number.
  */
-const RING_LAND = 7;
+const RING_LAND = 5;
 
 /** The last level of a land by the data: its boss locks a ring. */
 function lastLevelOf(land: number): LevelId {
@@ -235,7 +246,7 @@ class RingHand {
 function ride(probed: boolean, level: LevelId, seed: number = SEED, hand = false): Ridden {
   const modules: Modules = { ...buildModules(), weapons: carrying() };
   const row = data.level(level);
-  const sim = createSim({ ...start, level, firstRun: false }, seed, 'computer', modules);
+  const sim = createSim({ ...start, level, firstRun: false, fieldZoomStart: BED_VIEW }, seed, 'computer', modules);
   const state = sim.state;
   const bed = hand ? new RingHand(seed) : new EveryTickRider(seed);
   const out: Ridden = { level, seed, shoves: [], pulses: 0, capsules: 0, stray: 0, end: '', hash: '', threw: null };

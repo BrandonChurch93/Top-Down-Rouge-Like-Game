@@ -106,6 +106,8 @@ interface CameraOwn {
   /** The field's zoom while it is under 1.00, and the crowd's smoothed count (field-zoom.ts, FieldZoomKept). */
   field?: number;
   crowd?: number;
+  /** The window's sides the last step saw, while the zoom shown is under 1.00 (camera: a turned window at a close view). */
+  sides?: { w: number; h: number };
 }
 
 /**
@@ -307,10 +309,19 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   // stood on it then (zoomTo outside a ring; zoomFrom at a level's start and on the way into a ring) is an
   // end "at the field", and it goes on with the value, so that a drift of the field starts no ease anew and
   // an ease from the field or to it ends on the value of its last tick, to the bit. The way back from a ring
-  // (the lead's ruling of Dec 5, 2026, 12:45 PM MT) so goes to the field's value, not to 1.00. Where the
-  // field's value is 1.00 (always, under a start of 1.00) all of this is the camera of before the rule.
+  // (the lead's ruling of Dec 5, 2026, 12:45 PM MT) so goes to the field's value, which a level's first
+  // ring has put at 1.00 (addendum 033, below). Where the field's value is 1.00 (always, under a start of
+  // 1.00) all of this is the camera of before the rule.
+  // A RING ENDS THE CLOSE VIEW (kit/addenda/033-a-ring-ends-the-close-view.md; the lead's ruling C of Dec 5,
+  // 2026, 5:35 PM MT): on the first tick this camera stands on a ring the field's value becomes 1.00 for the
+  // rest of the level (field-zoom.ts). Rule 3: "Nothing jumps. The view shown does not step with the field
+  // value: the ease into the ring starts from the zoom shown on the tick before the warning". That is kept
+  // by the ring's block below as it stood: while a value is kept, the end the camera goes to is that value,
+  // under 1.00, and a ring's zoom is never under 1.00 (ringFit), so the ring's first tick always finds a new
+  // end and starts the ease from cam.zoom, the zoom the tick before showed, whatever this line made of
+  // zoomFrom. The way back then finds 1.00 (rule 4), by the lines that were here before.
   const wasField = cam.field ?? ZOOM_NONE;
-  const fieldZoom = fieldZoomStep(state, ctx, cam);
+  const fieldZoom = fieldZoomStep(state, ctx, cam, ring !== null);
   if (cam.zoomFrom === wasField) cam.zoomFrom = fieldZoom;
   if (ring === null && cam.zoomTo === wasField) cam.zoomTo = fieldZoom;
   let zoomTo = fieldZoom;
@@ -416,14 +427,50 @@ function camera(state: State, ctx: Ctx, rides = true): void {
 
   // The field camera: his rest place, the lead ahead of him, the catch-up.
   const rest = restOffset(ctx, base, w, h);
-  // The lead and its cap are multiplied by the FIELD's value, so that their share of the window in the
-  // field stays; not by this tick's zoom, so that a ring's picture is the one of before the rule (the
-  // lead's ruling of Dec 5, 2026, 12:45 PM MT).
-  const leadS = !rides || still ? 0 : ctx.data.number('camera_lead_s') * fieldZoom;
+  // A TURNED WINDOW AT A CLOSE VIEW (the lead's order of Dec 5, 2026, 7:55 PM MT, on the scratch run at a
+  // start of 0.75: "his paint 0.081 lengths under the trays new foot on a phones turn, level 3: a player
+  // turning his phone at the closer view meets it"). The field camera's centre holds his rest place in it
+  // (fx, fy), and the rest place is a share of the window: when the window changes its sides the centre
+  // stood at the old window's rest and came to the new one's only by the catch-up, and for those steps he was
+  // shown higher than his rest. At 1.00 the showcase's windows have the room for it (his paint stays clear
+  // of the new foot); at a closer view the room is less and a phone turned from upright to sideways laid his
+  // paint under the tray for two steps at 0.75, four at 0.67, at a wall and in the open alike, and in the
+  // first steps of a ring's warning too, where the zoom shown is still on its way up from the field's value.
+  // So, while the zoom shown is under 1.00, the camera keeps the window's sides it last saw (`sides`), and
+  // on a step whose window has other sides the centre is moved by what the new window's rest place differs
+  // from the old one's, both at this step's zoom: he stands at the new window's rest at once, and what the
+  // centre lagged its aim by (the lead it is catching up with) stays as it was.
+  // PICK (the order names the fault and not its cure; BALANCE-feel.md l.172, the rest place, names no change
+  // of the window): the rest place is taken at once, with no ease, as the hold takes a turned window's foot
+  // at once (heldFoot); and only while the zoom shown is under 1.00, so that at 1.00 the camera's part
+  // holds no new key and no state of a ride at the window itself moves (kit/addenda/031, rule 6). To undo:
+  // these lines and the key gone.
+  if (zoom >= ZOOM_NONE) delete cam.sides;
+  else {
+    const seen = cam.sides;
+    if (seen !== undefined && (seen.w !== base.w || seen.h !== base.h)) {
+      const was = restOffset(ctx, seen, seen.w * zoom, seen.h * zoom);
+      cam.fx += rest.x - was.x;
+      cam.fy += rest.y - was.y;
+    }
+    cam.sides = { w: base.w, h: base.h };
+  }
+  // The lead and its cap are multiplied by the lesser of 1.00 and this tick's zoom. In the field that is
+  // the FIELD's value to the bit (the zoom shown there is the value), so that their share of the window in
+  // the field stays (kit/addenda/031, rule 7); at a ring's zoom and on the way back from it, which are
+  // never under 1.00 once a ring has ended the close view, it is 1.00, so that a ring's picture is the one
+  // of before the rule (the lead's ruling of Dec 5, 2026, 12:45 PM MT). And on the tick a ring ends the
+  // close view, where the field's value steps to 1.00 free of the rate, the lead does not step with it
+  // (kit/addenda/033, rule 3: "What else reads the field value (the lead of rule 7 of addendum 031) does not
+  // move the rectangle shown by a jump on that tick; how that is kept is the rider field builder's"): it
+  // grows with the view through the ring's ease, by the ease's own curve, while the ring's weight takes it
+  // away as before. At a start of 1.00 the factor is 1.00 on every tick, as it was.
+  const leadZoom = Math.min(ZOOM_NONE, zoom);
+  const leadS = !rides || still ? 0 : ctx.data.number('camera_lead_s') * leadZoom;
   let leadX = r.vel.x * leadS;
   let leadY = r.vel.y * leadS;
   const lead = Math.sqrt(leadX * leadX + leadY * leadY);
-  const leadMost = ctx.data.number('camera_lead_max_L') * fieldZoom;
+  const leadMost = ctx.data.number('camera_lead_max_L') * leadZoom;
   if (lead > leadMost) {
     leadX *= leadMost / lead;
     leadY *= leadMost / lead;
@@ -577,7 +624,7 @@ function blended(to: number, from: number, now: number): number {
  * shown camera_rest_x across the rectangle and camera_rest_y_landscape (camera_rest_y_portrait in a window
  * taller than wide) down it.
  */
-function restOffset(ctx: Ctx, base: CameraWindow, w: number, h: number): { x: number; y: number } {
+function restOffset(ctx: Ctx, base: { w: number; h: number }, w: number, h: number): { x: number; y: number } {
   const restY = ctx.data.number(base.h > base.w ? 'camera_rest_y_portrait' : 'camera_rest_y_landscape');
   return { x: w / 2 - ctx.data.number('camera_rest_x') * w, y: h / 2 - restY * h };
 }
@@ -1734,6 +1781,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, graceUntil: 0, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() },
       cam: { fx: 0, fy: 0, zoom: ZOOM_NONE, onX: 0, onY: 0, zoomFrom: ZOOM_NONE, zoomTo: ZOOM_NONE, onXFrom: 0, onXTo: 0, onYFrom: 0, onYTo: 0, easeAt: 0, ax: 0, ay: 0 },
     };
+    // Rider.dir (the contract's word): the direction a run starts with, the private pair's own.
+    r.dir = { x: own.dirX, y: own.dirY };
     // THE FIELD'S ZOOM (kit/addenda/031; field-zoom.ts): the level starts at the field's start value, the
     // contract's fieldZoomStart: the row the ride gave, else the setting, else 1.00. makeState has laid the
     // view of tick 0 at it (zoom, and w and h the window's sides times it), so that no reader of the first
@@ -1798,6 +1847,13 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       own.dirX = tx / len;
       own.dirY = ty / len;
     }
+    // THE FACING AS A DIRECTION (the lead's ruling of Dec 5, 2026, 10:10 PM MT; GAME-PLAN-systems.md l.92;
+    // src/sim/contract/types.ts, Rider.dir): the state tells the last direction ridden, of length 1, as
+    // rider.dir. It is the private pair, written here and at the start alone: kept at a standstill (the pair
+    // moves only where he steers) and through a carry (the carry's step returns above). The weapons and the
+    // scene read rider.dir; no reader reads the pair.
+    r.dir.x = own.dirX;
+    r.dir.y = own.dirY;
     const accelTicks = ctx.ticks(ctx.data.number('rider_accel_s'));
     const stopTicks = ctx.ticks(ctx.data.number('rider_stop_s'));
     const fullUnits = accelTicks * stopTicks;

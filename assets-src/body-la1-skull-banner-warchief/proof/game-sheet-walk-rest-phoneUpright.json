@@ -1,0 +1,96 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Skull-Banner Warchief, his walk and his rest by his standard, at play in the game itself, upright phone, 100 and 300 percent - 2100x2641.jpg",
+ "bytes": 1697982,
+ "madeFrom": "origin trial/t49c c95ca20446fd6522cb96f7d7aa1019deab13071d, the T49 trial with the Warchief and his standard out of WAITING (main is c2535c667522c30a533a7c697ab913909764f26d); the stills were drawn in the build of 5b5155ad, which is c95ca204 with four dev tools under src/world/bodies/big/dev/ and nothing else",
+ "tree": "5b5155ad9165a3fe0fba537e29429aaa09f388d1",
+ "window": "phoneUpright",
+ "ride": {
+  "name": "la1-8-none-seed-20261202-phone-upright.json",
+  "path": "out/work/giants/wcw-seed-20261202/la1-8-none-seed-20261202-phone-upright.json",
+  "sha256": "e830c84c87df96617c9bb8fdf91c07f668b1771874b24fd9940cea7827ac8e32",
+  "steps": 17418,
+  "capRow": "phone"
+ },
+ "rows": [
+  {
+   "moment": "Warchief walks back to his standard",
+   "file": "la1-8-none-seed-20261202-phone-upright-s14581-phoneUpright.png",
+   "sha256": "f067e9c4eda93cbf21a1f3bf1721d861861d153700d943458284014cebf9d001",
+   "step": 14581,
+   "tick": 14461,
+   "view": {
+    "w": 12.225,
+    "h": 26.503,
+    "x": 39.401,
+    "y": -0.752,
+    "hudTop": 5.957
+   },
+   "body": {
+    "x": 38.682,
+    "y": 7.758
+   },
+   "rider": {
+    "x": 39.646,
+    "y": 5.142
+   },
+   "whole": true,
+   "covered": true,
+   "said": "Skull-Banner Warchief: back of no attack, loop 0 step 0, going since tick 14448, 13 ticks"
+  },
+  {
+   "moment": "Warchief rests by his standard",
+   "file": "la1-8-none-seed-20261202-phone-upright-s15022-phoneUpright.png",
+   "sha256": "289492f1070364663a202e532cc7c13be3c5d977f925e29a7479a673c1ce7c94",
+   "step": 15022,
+   "tick": 14902,
+   "view": {
+    "w": 12.225,
+    "h": 26.503,
+    "x": 43.355,
+    "y": -0.752,
+    "hudTop": 5.957
+   },
+   "body": {
+    "x": 38.637,
+    "y": 6.089
+   },
+   "rider": {
+    "x": 43.107,
+    "y": 2.594
+   },
+   "whole": true,
+   "covered": false,
+   "said": "Skull-Banner Warchief: rest of no attack, loop 0 step 0, standing since tick 14887, 15 ticks"
+  }
+ ],
+ "feetPxOfTheWindow": [
+  [
+   520,
+   2099
+  ],
+  [
+   134,
+   1938
+  ]
+ ],
+ "cellAt100": [
+  684,
+  858
+ ],
+ "cellAt300": [
+  342,
+  429
+ ],
+ "wideCellTimesTheClose": 2,
+ "movedInside": [
+  [
+   false,
+   false
+  ],
+  [
+   true,
+   true
+  ]
+ ],
+ "pack": "the committed pack la1 of trial/t49c c95ca204 under public/assets/, loaded by the game as it enters the level; no pack of mine, no dev page"
+}

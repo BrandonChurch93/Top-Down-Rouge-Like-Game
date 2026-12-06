@@ -2,8 +2,8 @@
 // what the painter lays and in which order, where the bow points, how it hands over to its second picture, and
 // that his clips run on the rules' own times. Every number here is read by name from the data, from the kit,
 // from the part or from the layers' file; an angle typed here is an angle of the test's own asking.
-import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { settingNumber } from '../../../../src/data';
@@ -13,7 +13,7 @@ import { marksmanKit } from '../../../../src/sim/boss/marksman';
 import { FLAG } from '../../../../src/world/index';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { attackOf } from '../../../../src/world/bodies/big/big';
+import { STRONGER_PICTURE, attackOf } from '../../../../src/world/bodies/big/big';
 import type { BigMoment } from '../../../../src/world/bodies/big/big';
 import { BRACE_FRAME, DOWN_FRAME, HOOD_FRAME, aimMarginRad, aimOf, bowAt, layeredPainter, layeredPoseAt, layeredTopL, layersOf, mouthOf, shoulderOf } from '../../../../src/world/bodies/big/layered';
 import { bigTimes, codeMotionOfBig, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
@@ -35,7 +35,7 @@ const EPS = 1e-9;
 const deg = (d: number): number => (d * Math.PI) / 180;
 
 interface Frame { name: string; file: string; anchor?: number[] }
-const part = JSON.parse(readFileSync(join(ROOT, 'assets-src', P, 'part.json'), 'utf8')) as { anchor: number[]; size: { px: number; L: number }; frames: Frame[] };
+const part = wholePart(P, ROOT) as { anchor: number[]; size: { px: number; L: number }; frames: Frame[] };
 const PX_L = part.size.px / part.size.L;
 const sizes = new Map<string, [number, number]>();
 function sizeOf(f: Frame): [number, number] {
@@ -377,10 +377,11 @@ describe('the painter of a body in layers', () => {
     }
   });
 
-  it('asks no frame the part does not hold, in any state, and shows every frame the part holds', () => {
+  it('asks no frame the part does not hold, in any state, and shows every frame the part holds, his plain form and his stronger between them', () => {
     const asked = new Set<string>();
+    // each state in his first picture and in his stronger form's (WorldItem.picture; ./stronger.test.ts)
     const run = (state: string, card: string, ticks: number, more: Record<string, unknown> = {}): void => {
-      for (let now = 0; now < ticks; now++) for (const angle of [deg(-90), 0, deg(80)]) for (const p of laidBy(now, item({ state, stateSince: 0, until: ticks, card, angle, ...more }))) asked.add(p.frame);
+      for (const form of [{}, { picture: STRONGER_PICTURE }]) for (let now = 0; now < ticks; now++) for (const angle of [deg(-90), 0, deg(80)]) for (const p of laidBy(now, item({ state, stateSince: 0, until: ticks, card, angle, ...more, ...form }))) asked.add(p.frame);
     };
     run('entry', '', clips.entry.ticks);
     run('start', '', 4);

@@ -20,6 +20,9 @@ const FEEL = 'game-plan/BALANCE-feel.md';
 const RULINGS = 'game-plan/LEAD-RULINGS.md';
 const SETTINGS = 'game-plan/GAME-PLAN-settings.md';
 const LORDS = 'game-plan/ENEMIES-lords.md';
+const BEHAVIOURS = 'game-plan/ENEMIES-behaviours.md';
+/** The Crow Sweep's own count of keys (its card's `Frames to draw`: the clip table's columns name no event's flock). */
+const SWEEP_KEYS = /\*\*Frames to draw\*\*: (\d+) \/ (\d+) \/ (\d+) flock key poses/;
 /** LR175's sentence of the elite rim: its two lines, and the two proofs it was drawn on, each the px of a body of the Elite's length. */
 const RIM = /use the LR70 elite rim as LR202 draws it by code: a (\d+) px gold `(#[0-9A-Fa-f]{6})` line round the body with a (\d+) px dark `(#[0-9A-Fa-f]{6})` line outside it\. The two proofs measure (\d+) desktop and (\d+) upright phone px before the rim/;
 
@@ -67,6 +70,10 @@ const READS = [
   ['lord_open_key_2_pct', LORDS, /breathe through its second key at (\d+)%, and pick up toward guard at \d+%/, '%'],
   ['lord_open_guard_pct', LORDS, /breathe through its second key at \d+%, and pick up toward guard at (\d+)%/, '%'],
   ['enemy_contact_shadow_w_L', FEEL, /apply the same neutral dark edge .* soft contact shadow \(([\d.]+) L × [\d.]+ L, up to \d+%, [\d.]+ L feather\) in code/, 'L'],
+  // the keys of a sweep's flock (ENEMIES-behaviours.md, Crow Sweep, Frames to draw): clip.ts, sweepClipsOf
+  ['crow_sweep_tell_keys', BEHAVIOURS, SWEEP_KEYS, 'keys', false, 1],
+  ['crow_sweep_strike_keys', BEHAVIOURS, SWEEP_KEYS, 'keys', false, 2],
+  ['crow_sweep_recovery_keys', BEHAVIOURS, SWEEP_KEYS, 'keys', false, 3],
 ];
 
 export function read(root = ROOT) {

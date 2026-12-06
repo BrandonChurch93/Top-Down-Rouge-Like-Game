@@ -23,7 +23,7 @@ import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { BigMoment, BigPose } from './big';
-import { bigMomentOf, bigPoseAt } from './big';
+import { STRONGER_PICTURE, bigMomentOf, bigPoseAt } from './big';
 import type { BigBody } from './painter';
 import { boxOf } from './painter';
 import { layShape } from './shape';
@@ -33,6 +33,13 @@ export type LayeredPart = keyof typeof layersJson.parts;
 
 /** One layer of the weapon as it was painted: the aim it was painted at, and its mouth from the shoulder, in L. */
 export interface BowLayer { readonly paintedRad: number; readonly mouthL: readonly number[] }
+
+/** The pictures of one form's weapon: its level layer, its layer of a steep aim down, the frames of one turn of its crank. */
+export interface BowForm {
+  readonly level: BowLayer;
+  readonly down: BowLayer;
+  readonly crankTurn: readonly string[];
+}
 
 /** What layers.json keeps of a part (the part's make-part.py says each). */
 export interface Layers {
@@ -47,8 +54,10 @@ export interface Layers {
   readonly dipRad: number;
   readonly tipRad: number;
   readonly crankTurn: readonly string[];
-  /** How far the weapon ever reaches from the shoulder, in L, whatever its angle. */
+  /** How far the weapon ever reaches from the shoulder, in L, whatever its angle and whichever its form. */
   readonly reachL: number;
+  /** The weapon of the body's stronger form, where the part holds one: every other number is the plain form's. */
+  readonly stronger?: BowForm | undefined;
 }
 export function layersOf(part: LayeredPart): Layers {
   return layersJson.parts[part];
@@ -56,6 +65,11 @@ export function layersOf(part: LayeredPart): Layers {
 
 /** The frames of the layers within a part (the part's make-part.py names them). */
 export const DOWN_FRAME = 'bowdown-1';
+/** The stronger form's layer of a steep aim down, and what its whole keys wear before the plain key's name. */
+export const STRONGER_DOWN_FRAME = 'dreadbowdown-1';
+export const STRONGER_KEY = 'dread';
+/** Whether a frame of a layered part is of its stronger form's pictures: its own whole keys and layers, and their edges. */
+export const isStrongerFrame = (name: string): boolean => name.startsWith(STRONGER_KEY) || name.startsWith(EDGE + STRONGER_KEY);
 export const HOOD_FRAME = 'hood-1';
 /** The body key the hood was cut from: the hood is laid over the bow on this key alone. */
 export const BRACE_FRAME = 'brace-1';
@@ -70,8 +84,9 @@ export interface Laid {
    * has turned, in turns (its whole part is dropped); `of`, the aim whose picture it shows where that is not
    * `rad` (a kick lifts the bow off its locked aim and must not change the picture for those few ticks).
    * Absent: the key holds the weapon itself (a death, an opening), and nothing is laid over it.
+   * `strong`: the weapon of the stronger form (Layers.stronger), where the part holds one.
    */
-  readonly bow?: { readonly rad: number; readonly turn: number; readonly of?: number | undefined } | undefined;
+  readonly bow?: { readonly rad: number; readonly turn: number; readonly of?: number | undefined; readonly strong?: boolean | undefined } | undefined;
 }
 
 export interface LayeredBody extends BigBody {
@@ -131,18 +146,35 @@ export interface BowLay { readonly frame: string; readonly rot: number; readonly
  * kick off a locked aim keeps the picture of that aim (`of`), so it crosses nothing.
  * `mouth`: where the mouth lies from the shoulder, in L.
  */
-export function bowAt(l: Layers, rad: number, turn: number, of: number = rad): BowLay {
+export function bowAt(l: Layers, rad: number, turn: number, of: number = rad, strong = false): BowLay {
+  // the stronger form's weapon, where the part holds one: its own pictures, the plain form's hand-over and ease
+  const form: BowForm = strong && l.stronger ? l.stronger : l, steep = form === l ? DOWN_FRAME : STRONGER_DOWN_FRAME;
   if (of <= l.handOverRad) {
-    const n = l.crankTurn.length, at = Math.floor((turn - Math.floor(turn)) * n);
-    const frame = l.crankTurn[clamp(at, 0, n - 1)] ?? DOWN_FRAME;
-    return { frame, rot: rad - l.level.paintedRad, dx: 0, dy: 0, mouth: turned(l.level.mouthL, rad - l.level.paintedRad) };
+    const n = form.crankTurn.length, at = Math.floor((turn - Math.floor(turn)) * n);
+    const frame = form.crankTurn[clamp(at, 0, n - 1)] ?? steep;
+    return { frame, rot: rad - form.level.paintedRad, dx: 0, dy: 0, mouth: turned(form.level.mouthL, rad - form.level.paintedRad) };
   }
-  const levelMouth = turned(l.level.mouthL, l.handOverRad - l.level.paintedRad);
-  const downMouth = turned(l.down.mouthL, l.handOverRad - l.down.paintedRad);
+  const levelMouth = turned(form.level.mouthL, l.handOverRad - form.level.paintedRad);
+  const downMouth = turned(form.down.mouthL, l.handOverRad - form.down.paintedRad);
   const left = l.easeRad > 0 ? clamp(1 - (rad - l.handOverRad) / l.easeRad, 0, 1) : 0;
   const dx = (levelMouth[0] - downMouth[0]) * left, dy = (levelMouth[1] - downMouth[1]) * left;
-  const mouth = turned(l.down.mouthL, rad - l.down.paintedRad);
-  return { frame: DOWN_FRAME, rot: rad - l.down.paintedRad, dx, dy, mouth: [mouth[0] + dx, mouth[1] + dy] };
+  const mouth = turned(form.down.mouthL, rad - form.down.paintedRad);
+  return { frame: steep, rot: rad - form.down.paintedRad, dx, dy, mouth: [mouth[0] + dx, mouth[1] + dy] };
+}
+
+/**
+ * What a layered body's stronger form shows where its plain form shows `laid` (the item's picture is the
+ * stronger form's, STRONGER_PICTURE): the same body key under the stronger form's weapon; a whole key (no
+ * weapon is laid over it) is the stronger form's own key of the same clip and number (STRONGER_KEY before its
+ * name). Frame by frame, a picture the book does not hold is the plain form's ("A painter that has no further
+ * picture of a body draws its first", src/contracts/world.ts, WorldItem.picture): a pack made before the
+ * stronger form was painted shows the plain form whole, never a body without its bow.
+ */
+export function strongerLaid(laid: Laid, l: Layers, held: (frame: string) => boolean): Laid {
+  if (!l.stronger) return laid;
+  if (!laid.bow) return held(STRONGER_KEY + laid.body) ? { body: STRONGER_KEY + laid.body } : laid;
+  const bow = bowAt(l, laid.bow.rad, laid.bow.turn, laid.bow.of, true);
+  return held(bow.frame) ? { body: laid.body, bow: { ...laid.bow, strong: true } } : laid;
 }
 
 /** The shoulder of a body key from the feet, in L of the picture's own space: the braced stance's, moved by the key's own. */
@@ -175,7 +207,8 @@ export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (it
     const at = moment(item), now = sink.now ?? 0;
     const pose = layeredPoseAt(body, at, now);
     if (pose.alpha <= 0) return;
-    const laid = body.lay(pose, at, aimOf(item.angle, item.facing, margin), now);
+    const plain = body.lay(pose, at, aimOf(item.angle, item.facing, margin), now);
+    const laid = at.picture === STRONGER_PICTURE ? strongerLaid(plain, l, (name) => !!frames(`${body.part}/${name}`)) : plain;
     const f = frames(`${body.part}/${laid.body}`);
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
@@ -197,7 +230,7 @@ export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (it
     put(laid.body, item.x, item.y, rot, tall, true);
     put(EDGE + laid.body, item.x, item.y, rot, tall, false);
     if (laid.bow) {
-      const bow = bowAt(l, laid.bow.rad, laid.bow.turn, laid.bow.of);
+      const bow = bowAt(l, laid.bow.rad, laid.bow.turn, laid.bow.of, laid.bow.strong === true);
       // The shoulder: from the feet as the key stands, lowered or raised by the squash with the body and leaned
       // about the feet with the body. The bow hangs on it by its own anchor and turns about it to its angle:
       // it takes neither the squash nor the lean, so that it points where the rules' lines go.
@@ -208,7 +241,7 @@ export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (it
       put(EDGE + bow.frame, x, y, r, 1, false);
       // the hood over the bow, where the body is the key it was cut from and the bow is the level layer; it
       // lies inside the body's own shape, so the flash needs no shape of it
-      if (laid.body === BRACE_FRAME && bow.frame !== DOWN_FRAME) {
+      if (laid.body === BRACE_FRAME && bow.frame !== DOWN_FRAME && bow.frame !== STRONGER_DOWN_FRAME) {
         put(HOOD_FRAME, item.x, item.y, rot, tall, false);
         put(EDGE + HOOD_FRAME, item.x, item.y, rot, tall, false);
       }
@@ -233,8 +266,8 @@ export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (it
  * effects' painter is told (the lead's ruling of 4:17 AM MT: "the bolt leaves by a release point measured from
  * the cut key").
  */
-export function mouthOf(l: Layers, rad: number): readonly [number, number] {
-  const s = shoulderOf(l, BRACE_FRAME), m = bowAt(l, rad, 0).mouth;
+export function mouthOf(l: Layers, rad: number, strong = false): readonly [number, number] {
+  const s = shoulderOf(l, BRACE_FRAME), m = bowAt(l, rad, 0, rad, strong).mouth;
   return [s[0] + m[0], s[1] + m[1]];
 }
 

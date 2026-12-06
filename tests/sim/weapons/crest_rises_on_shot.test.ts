@@ -21,7 +21,7 @@ import type { Enemy, SimEvent, SolidShape, Vec, WeaponShape } from '../../../src
 import { ridgeMeasures } from '../../../src/sim/enemies/ridges';
 import { TURN } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
-import { checkRows, fusionRow, rowSetting, still, weaponFixture } from './helper';
+import { checkRows, forward, fusionRow, rowSetting, still, weaponFixture } from './helper';
 import type { WeaponFixture } from './helper';
 
 /**
@@ -75,7 +75,7 @@ const named = (fx: WeaponFixture) => fx.slot.own['named'] as number | undefined;
 const beats = (seen: Seen, beat: Fired['beat'], tick?: number) => seen.fired.filter((b) => b.beat === beat && (tick === undefined || b.tick === tick));
 const flying = (seen: Seen, tick: number, kind: WeaponShape['shape']['kind']) => (seen.shapes.get(tick) ?? []).filter((s) => s.flight === true && s.shape.kind === kind);
 /** How far ahead of the knight a place stands, along his facing. */
-const ahead = (fx: WeaponFixture, x: number) => (x - fx.state.rider.pos.x) * fx.state.rider.facing;
+const ahead = (fx: WeaponFixture, x: number) => (x - fx.state.rider.pos.x) * forward(fx).x;
 
 describe('rime_glaive: a crest that rises on a glaive in flight ends it where it stood', () => {
   const r = checkRows('rime_glaive')[0]!;
@@ -85,7 +85,7 @@ describe('rime_glaive: a crest that rises on a glaive in flight ends it where it
   /** The knight with the first row's one glaive and a foe three quarters of the throw ahead, which it is thrown at. */
   function thrown() {
     const fx = weaponFixture('rime_glaive', r.rank, r.form);
-    const far = still(fx, (out - quarter) * fx.state.rider.facing, 0);
+    const far = still(fx, (out - quarter) * forward(fx).x, 0);
     return { fx, far, seen: seenNothing() };
   }
   const placeOf = (seen: Seen, tick: number): Vec | null => {
@@ -111,7 +111,7 @@ describe('rime_glaive: a crest that rises on a glaive in flight ends it where it
     const wet = thrown();
     watch(wet.fx, at + 1, wet.seen);
     const place = placeOf(wet.seen, at)!;
-    const shape = crest(place, { x: wet.fx.state.rider.facing, y: 0 });
+    const shape = crest(place, forward(wet.fx));
     standsClear(wet.fx, shape);
     rise(wet.fx, shape);
     watch(wet.fx, caughtAt - at, wet.seen);
@@ -160,7 +160,7 @@ describe('the_wild_hunt: a crest that rises on an arrow in flight ends it where 
   /** As stops_shots.test.ts's volley: a foe a quarter of the reach ahead, which the arrows home on, and one past the falcons' reach. */
   function volley() {
     const fx = weaponFixture('the_wild_hunt', r.rank, r.form);
-    const facing = fx.state.rider.facing;
+    const facing = forward(fx).x;
     still(fx, half(half(reach)) * facing, 0);
     still(fx, half(strongest + range) * facing, 0);
     return { fx, seen: seenNothing() };
@@ -225,7 +225,7 @@ describe('rune_stones: a crest that rises on a stone in flight ends it where it 
   function cast(struck: boolean) {
     const fx = weaponFixture('rune_stones', r.rank, r.form);
     const seen = seenNothing();
-    const facing = fx.state.rider.facing;
+    const facing = forward(fx).x;
     const stones = () => (fx.slot.own['stones'] as unknown as Flying[]).filter((s) => s.back < 0);
     for (let i = span(fx); i > 0 && named(fx) === undefined; i--) watch(fx, 1, seen);
     const first = struck ? still(fx, half(bounceReach) * facing, 0) : undefined;
@@ -285,7 +285,7 @@ describe('rune_stones: a crest that rises on a stone in flight ends it where it 
       expect(bounceReach).toBeLessThan(half(side));
       const stone = toTheMiddle(c);
       expect(stone.taken).toEqual(struck ? [c.first!.id] : []);
-      expect([stone.dx, stone.dy]).toEqual([c.fx.state.rider.facing, 0]);
+      expect([stone.dx, stone.dy]).toEqual([forward(c.fx).x, forward(c.fx).y]);
       expect(ahead(c.fx, stone.x)).toBeLessThan(bounceReach - half(m.thick) - c.behind.radius);
       expect(hitsOn(c.fx, c.behind)).toBe(0);
       watch(c.fx, span(c.fx), c.seen);

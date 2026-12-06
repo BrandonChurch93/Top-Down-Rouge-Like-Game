@@ -19,7 +19,7 @@ import { bulwarkBlock } from '../../../src/sim/weapons/iron_bulwark';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { planWord, planWords } from '../../../src/sim/weapons/plan_words';
 import { factsOf } from '../../../src/sim/weapons/recipes';
-import { checkRows, fusionRow, rideStraight, rowSetting, still, weaponFixture } from './helper';
+import { checkRows, forward, fusionRow, rideStraight, rowSetting, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 describe('the events the weapons send are the contract\'s', () => {
@@ -93,7 +93,7 @@ const body = settingNumber('rider_body_radius_L');
  * `behind` and `jaw`).
  */
 function field(fx: Fixture, form: Enemy['form'] = 'regular'): Enemy[] {
-  const facing = fx.state.rider.facing;
+  const facing = forward(fx).x;
   const jaw = facingAngle(fx.state) + LEFT * planWords('w_snares_ring_deg_evolved')[0]! * DEG;
   const ring = planWord('w_snares_ring_L_evolved');
   return [
@@ -558,7 +558,7 @@ describe('contract 3: the weapons the helper built', () => {
     const fx = weaponFixture('unbroken_charge', r.rank, r.form);
     field(fx);
     const at = { ...fx.state.rider.pos };
-    const facing = fx.state.rider.facing;
+    const facing = forward(fx).x;
     const seen = watch(fx, span(fx));
     const lanes = seen.shapes.flat().filter((s) => s.shape.kind === 'capsule');
     // BUILD-37, 9 (a): the fusion shows its wind-up as its parents do, so a wind-up's shape stands beside the
@@ -664,7 +664,7 @@ describe('contract 3: a barrier that stops shots (Barrier.stopsShots; ENEMIES-be
   function shoot(r: CheckRow, stopsShots: boolean | undefined) {
     const fx = weaponFixture('longbow', r.rank, r.form);
     const at = { ...fx.state.rider.pos };
-    const facing = fx.state.rider.facing;
+    const facing = forward(fx).x;
     const near = still(fx, quarter * facing, 0);
     const far = still(fx, (reach - quarter) * facing, 0);
     // The barrier touches neither body.
@@ -707,7 +707,7 @@ describe('contract 3: a barrier that stops shots and the Cinder Hatchets', () =>
   function volley(r: CheckRow, stopsShots: boolean | undefined) {
     const fx = weaponFixture('cinder_hatchets', r.rank, r.form);
     const at = { ...fx.state.rider.pos };
-    const facing = fx.state.rider.facing;
+    const facing = forward(fx).x;
     // The fan's first hatchet (BALANCE-weapons.md l.129): on the facing when the row has one, else on the fan's left edge.
     const edge = rowSetting('w_hatchets_count', r) > 1 ? (rowSetting('w_hatchets_fan_deg', r) / 2) * DEG : 0;
     const way = facingAngle(fx.state) + LEFT * edge;
@@ -749,7 +749,7 @@ describe('contract 3A2: a hit that spends a Shock says so (EnemyHit.shockSpent, 
   function cuts(shocked: boolean) {
     const r = checkRows('greatsword')[0]!;
     const fx = weaponFixture('greatsword', r.rank, r.form);
-    const foe = still(fx, (body + body) * fx.state.rider.facing, 0);
+    const foe = still(fx, (body + body) * forward(fx).x, 0);
     // The body outlives every cut of the ride.
     foe.maxHp = Number.MAX_SAFE_INTEGER;
     foe.hp = foe.maxHp;
@@ -842,7 +842,7 @@ describe('contract 3: the Blight Curse shows each strike of a curse as a thread 
 
     it(`blight_curse, ${r.label}: on a lone body every return's thread has both ends on the body (LR78), with a \`jump\` said there on its tick`, () => {
       const fx = weaponFixture('blight_curse', r.rank, r.form);
-      const lone = still(fx, body * fx.state.rider.facing, 0);
+      const lone = still(fx, body * forward(fx).x, 0);
       const seen = watch(fx, span(fx));
       const threads = threadsOf(seen);
       expect(threads.length).toBe(fx.hits.length);
@@ -864,7 +864,7 @@ describe('contract 3: the Blight Curse shows each strike of a curse as a thread 
     // the one that dies, the bodies the burst strikes, and one more.
     const step = settingNumber('w_curse_jump_range_L') / 2;
     const bodies: Enemy[] = [];
-    while (bodies.length <= 2 + pestJumps) bodies.push(still(fx, (bodies.length + 1) * step * fx.state.rider.facing, 0));
+    while (bodies.length <= 2 + pestJumps) bodies.push(still(fx, (bodies.length + 1) * step * forward(fx).x, 0));
     const place = new Map(bodies.map((e) => [e.id, at(e.pos)]));
     const seen = nothing();
     // Until the first strike; then the body it struck dies by another hand (blight_curse.test.ts, slay).
@@ -882,7 +882,8 @@ describe('contract 3: the Blight Curse shows each strike of a curse as a thread 
     const threads = threadsOf(seen);
     const chain = threads.filter((t) => t.tick === said[0]!.tick + gap(fx) && t.leaves === place.get(dead.id));
     expect(chain.length).toBe(said.length);
-    for (;;) {
+    // The loop's bound: a chain holds no more threads than were seen.
+    for (let turn = 0; turn < threads.length; turn++) {
       const last = chain.at(-1)!;
       const next = threads.find((t) => t.tick === last.tick + gap(fx) && t.leaves === last.strikes);
       if (!next) break;
@@ -908,7 +909,7 @@ describe('a body no weapon has marked', () => {
       const fx = weaponFixture(c.id, c.row.rank, c.row.form);
       field(fx);
       // Behind the rider and to his side, two views off: no weapon aims there and no shape reaches it.
-      const far = still(fx, -(fx.state.view.w + fx.state.view.w) * fx.state.rider.facing, fx.state.view.h + fx.state.view.h);
+      const far = still(fx, -(fx.state.view.w + fx.state.view.w) * forward(fx).x, fx.state.view.h + fx.state.view.h);
       const hp = far.hp;
       const untouched = (): void => {
         expect(far.slowMult, id).toBe(1);
@@ -980,7 +981,7 @@ describe('contract 3: the wind-up of a thrust and of a wave is shown as a tell (
       const fx = weaponFixture('knight_lance', r.rank, r.form);
       field(fx);
       const at = { ...fx.state.rider.pos };
-      const facing = fx.state.rider.facing;
+      const facing = forward(fx).x;
       const seen = watch(fx, span(fx));
       const tells = tellsOf(seen);
       const scale = scaleOf(rowSetting('w_lance_cooldown_s', r), settingNumber('w_lance_anim_s'));
@@ -999,7 +1000,7 @@ describe('contract 3: the wind-up of a thrust and of a wave is shown as a tell (
     it(`knight_lance, ${r.label}: a couched thrust's wind-up shows its lane from where the knight is on each tick, for the couched wind-up's ticks`, () => {
       const fx = weaponFixture('knight_lance', r.rank, r.form);
       field(fx);
-      const facing = fx.state.rider.facing;
+      const facing = forward(fx).x;
       const place = new Map<number, { x: number; y: number }>();
       const seen = watch(fx, span(fx), (f) => {
         rideStraight(f);
@@ -1070,7 +1071,7 @@ describe('contract 3: the wind-up of a thrust and of a wave is shown as a tell (
     const fx = weaponFixture('unbroken_charge', r.rank, r.form);
     field(fx);
     const at = { ...fx.state.rider.pos };
-    const facing = fx.state.rider.facing;
+    const facing = forward(fx).x;
     const seen = watch(fx, span(fx));
     const tells = tellsOf(seen).filter((l) => l[0]!.s.shape.kind === 'capsule');
     const scale = scaleOf(settingNumber('f_unbroken_cooldown_s'), settingNumber('w_lance_anim_s'));
@@ -1095,7 +1096,7 @@ describe('contract 3: the wind-up of a thrust and of a wave is shown as a tell (
     const fx = weaponFixture('unbroken_charge', r.rank, r.form);
     field(fx);
     const at = { ...fx.state.rider.pos };
-    const facing = fx.state.rider.facing;
+    const facing = forward(fx).x;
     const seen = watch(fx, span(fx));
     const tells = tellsOf(seen).filter((l) => l[0]!.s.shape.kind === 'circle');
     // A wave is called on the tick an attack's first hit lands (`land`), and told from that tick.

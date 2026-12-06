@@ -37,7 +37,7 @@ import { addBleed, addBurn } from '../../../src/sim/weapons/frame';
 import type { Fire } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
-import { checkRows, rowSetting } from './helper';
+import { BED_VIEW, checkRows, rowSetting } from './helper';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
 // least 240,000 for a test that rides the real loop; none stands on vitest's own 5,000). No number of the game.
@@ -127,7 +127,7 @@ interface Ridden {
 function ride(where: Where, dot: Dot, until: (r: Ridden, tick: number) => boolean, killAt = -1): Ridden {
   const modules: Modules = { ...buildModules(), weapons: bare() };
   const row = data.level(where.level);
-  const sim = createSim({ ...start, level: where.level, firstRun: false }, SEED, 'computer', modules);
+  const sim = createSim({ ...start, level: where.level, firstRun: false, fieldZoomStart: BED_VIEW }, SEED, 'computer', modules);
   const state = sim.state;
   state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < where.fight);
   state.clock.wave = ticksOf(row.fights[where.fight]!.atS) - 1;

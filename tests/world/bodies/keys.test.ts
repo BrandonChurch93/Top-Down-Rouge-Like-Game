@@ -9,6 +9,7 @@ import { planTable } from '../../../src/data/plan-tables';
 import { attackAt, frameOf, poseAt } from '../../../src/world/bodies/clip';
 import { regularBody } from '../../../src/world/bodies/regular';
 import { BODY_TEST_LIMIT_MS } from './limit';
+import { readPng } from './png';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
@@ -106,7 +107,16 @@ const part = read<Part>('part.json');
 const index = read<Index>('keys/index.json');
 const spec = read<Spec>('keys.json');
 /** The elite's own sheets and the clips they hold (own.json); none for a regular. */
-const own = B.of === '' ? { sheets: {} as Record<string, string[]> } : read<{ sheets: Record<string, string[]> }>('own.json');
+const own: { sheets: Record<string, string[]>; order?: Record<string, number[]> } = B.of === '' ? { sheets: {} } : read('own.json');
+/** THE ORDER OF A SHARED CLIP (own.json, `order`; the lead's ruling E of Dec 5, 2026, 4:02 PM MT, on the elite
+ *  Ogre-Knight's recovery: "YES, the order 2, 1, 3 into the game, NO take ... the elites shared keys no longer
+ *  byte for byte its regulars there: say so in the test"): the elite's key i of a clip named there is its
+ *  regular's key order[i - 1] of that clip, the same bytes under another name. Of every other clip a shared key
+ *  is the regular's key of its own name. */
+const theirs = (k: string): string => {
+  const clip = clipOf(k), order = own.order?.[clip];
+  return order === undefined ? k : `${clip}-${order[Number(k.slice(clip.length + 1)) - 1]}`;
+};
 const clipOf = (key: string): string => key.slice(0, key.lastIndexOf('-'));
 const ownClips = new Set(Object.values(own.sheets).flat().filter((k) => k !== 'cal' && k !== 'unused').map(clipOf));
 
@@ -276,9 +286,49 @@ describe(`the ${B.name}'s keys`, () => {
     // a toned part's shared key is its regular's file AS CUT (the step's record says which bytes it toned);
     // the tool's files are the regular's byte for byte either way
     const toned = TONED.includes(B.part) ? read<Toned>('toned.json') : undefined;
-    for (const k of shared) expect(toned ? toned.keys[k]?.cut : sha(join(PART, `keys/${k}.png`)), k).toBe(sha(join('assets-src', B.of, `keys/${k}.png`)));
+    // A REGULAR LIFTED AFTER THE CUT (the knight's painter's lift.py: his keys brought to the lightness of his
+    // approved picture by code, one curve a clip, recorded key by key in keys/lift.json): a TONED elite keeps
+    // the shared key AS CUT, before the lift, so that its recovery is of one lightness with the clips of its own
+    // (MEASURED Dec 5, 2026 on b4f8abcc: the elite Brigand Crossbowman's own keys stand at a mean lightness of
+    // 20.4 to 23.7 as cut, the regular's lifted recovery at 23.6 to 25.2, its recovery as cut at 19.8 to 21.3).
+    // There the bytes cannot be one, and the hold is the shape: the elite's key and the regular's lifted key are
+    // one alpha, pixel for pixel (the lift and the tone both leave the alpha as cut), cut from one file of the
+    // tool at one place (the two lines below). An elite that is not toned holds the lifted file itself.
+    const liftFile = join('assets-src', B.of, 'keys/lift.json');
+    const lift = existsSync(liftFile) ? (JSON.parse(readFileSync(liftFile, 'utf8')) as { keys: Record<string, { sha256: string }> }) : undefined;
+    for (const k of shared) {
+      const mine = join(PART, `keys/${k}.png`), his = join('assets-src', B.of, `keys/${theirs(k)}.png`);
+      // lifted: the regular's record names the key (its sha256 there is the key's as lifted; a script of his
+      // after the lift may still mend it, as quarrel.py puts a quarrel's head back, so the file is not held to it)
+      const lifted = toned !== undefined && lift?.keys[theirs(k)] !== undefined && toned.keys[k]?.cut !== sha(his);
+      if (!lifted) { expect(toned ? toned.keys[k]?.cut : sha(mine), k).toBe(sha(his)); continue; }
+      expect(toned.keys[k]?.toned, k).toBe(sha(mine));
+      const a = readPng(mine), b = readPng(his);
+      expect([a.width, a.height], k).toEqual([b.width, b.height]);
+      let moved = 0;
+      for (let i = 3; i < a.rgba.length; i += 4) if (a.rgba[i] !== b.rgba[i]) moved += 1;
+      expect(moved, `${k}: pixels whose alpha is not the lifted key's`).toBe(0);
+    }
     for (const f of new Set(shared.map((k) => index.keys[k]!.sheet))) expect(sha(join(PART, f)), f).toBe(sha(join('assets-src', B.of, f)));
-    for (const k of shared) expect(index.keys[k], k).toEqual(regular.keys[k]);
+    for (const k of shared) expect(index.keys[k], k).toEqual(regular.keys[theirs(k)]);
+    // an order names a clip the elite shares, each of its regular's keys once and no other
+    for (const [clip, order] of Object.entries(own.order ?? {})) {
+      expect(ownClips.has(clip), clip).toBe(false);
+      expect(order.slice().sort(), clip).toEqual(Object.keys(regular.keys).filter((k) => clipOf(k) === clip).map((k) => Number(k.slice(clip.length + 1))).sort());
+    }
+  });
+
+  it.skipIf(B.part !== 'body-la1-ogre-knight-elite')('THE ELITE OGRE-KNIGHT RISES FROM HIS BLOW IN THE ORDER 2, 1, 3 of his regular\'s recovery (ruling E): the head only rises', () => {
+    // MEASURED on the order's sheet of Dec 5, 2026 (the game's own stills, wide, the bodies' painter's
+    // order-proof.py): in the regular's order the elite stood 86, 110, 95, 108 px tall from the strike's last
+    // key through the recovery, up and down again; in this order 86, 98, 107, 108, never down.
+    expect(own.order).toEqual({ recovery: [2, 1, 3] });
+    const sha = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex');
+    const his = (k: string): string => sha(join('assets-src', B.of, `keys/${k}.png`));
+    expect(sha(join(PART, 'keys/recovery-1.png'))).toBe(his('recovery-2'));
+    expect(sha(join(PART, 'keys/recovery-2.png'))).toBe(his('recovery-1'));
+    expect(sha(join(PART, 'keys/recovery-3.png'))).toBe(his('recovery-3'));
+    expect(his('recovery-1')).not.toBe(his('recovery-2'));
     // its own keys come from its own sheets, which the regular does not hold
     for (const [k, key] of Object.entries(index.keys)) {
       if (!ownClips.has(clipOf(k))) continue;
