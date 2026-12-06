@@ -6,6 +6,51 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## The paperwork of T50 as cut and on trial, and the first T51 row (Dec 6, 2026, 1:18 AM MT)
+
+`src/data/MANIFEST.json` not moved by me. Two things, both mailed.
+
+THE PAPERWORK OF T50 (the lead's order of 12:57 AM MT; mailed 1:14 AM MT). ONE sha
+4e721c27d4067c3baabffd85063c59df726be42f on `agent/lead-u30` (pushed, MEASURED by ls-remote), one child of
+the merge c05b9f003f5c6eea2f76bba45652e8a2fd1b005b of `trial/t50` b3531f0640d31f2642c75d8a277eb87457a5992a
+into the draft of update 30, 9c48080e59f6ae3f3001464a2f4bf3c5624846b2.
+
+- MEASURED by git: the merge had no conflict; the child moves five paths: `kit/PROGRESS.md`,
+  `kit/REQUESTS.md`, `work/lead/ledger-dec5-e.txt`, and adds `work/lead/statuses-dec5/status-75.md` and
+  `work/lead/statuses-dec6/status-76.md`. The 15 attached ledger blocks are byte-equal after the 72 that
+  stood (87 blocks); both statuses byte-equal to the files sent. No file of src, tests, data or assets.
+- WHAT: Decision 291, the lead's rulings from 10:24 PM Dec 5 to 12:52 AM Dec 6, 82 lines lettered (a) to
+  (cd) (PICK: one Decision with letters, as 288); Decision 292, 10 faults or corrections of the lead's own;
+  Decision 293, the round as cut, 44 rows; Brandon's words of 10:26 PM, 12:16 AM and 12:18 AM; addenda 033
+  to 038 named as written and waiting on the lead's lines, none copied; Open items 181; R185 to R191 (R188
+  and R189 my PICKS; R190 and R191 the lead's two rows of 1:12 AM MT). The one line that changes when the
+  round lands is the single bullet under Running jobs.
+- CHANGES OF EARLIER RULINGS as I read them: none of the manager's; LR494 (2)(h) (the lead's own reading);
+  six more of the lead's own words of this build, each marked in its line for the lead to strike.
+- NOT PLACED, written UNKNOWN: the hour and mail of four rulings told only in status 76; two of the five
+  mails of 11:09 PM; which mail the weapons helper's 71 minutes means; bytes and sha256 of the seven
+  pictures; Brandon's words of 12:16 and 12:18 AM word for word; which ruling the capture's builder's
+  "ruling (a)" is; a Vane picture the block of 11:37 PM names for status 76 that the status does not hold.
+- RUN, MEASURED: tests/tools with the child's five files laid, 21 files, 459 tests passed; the clone put
+  back clean. NOT RUN: the whole npm test and the build (docs only).
+- NOT IN IT: the lead's two rulings of 1:08 AM MT (door.coming(level) alone from 0; the words never over the
+  top strip above a quarter of its strength): update 31 holds them.
+
+THE FIRST T51 ROW (the enemies' builder's mail of 1:11 AM MT). Branch `agent/land-rules-t51`, sha
+777bfc508a3bd79cc0450b899e85b1ba945f0550 (pushed, MEASURED by ls-remote), one child of the merge
+315574b523980f6cf13eea28e2450c2beb762002 of the rider.dir writer f8ab88035a60cc5f78e7ba4847dc473c26dbd195
+into rev 30 34a7493288ebe3362b61469fd07503bcabd35a11 (no conflict, no file by hand).
+
+- WHAT: `tests/sim/enemies/glamour.test.ts`, the Gloam Hound's real loop test (l.595 of the behaviours):
+  the test turned the rider by `rider.facing` alone; by addendum 036, rule 6, the Pack Flanker's line
+  against a rider who stands is `rider.dir`. The test now turns both. One line and its comment; no src.
+- PICK, the base: main's Rider has no `dir` (READ on rev 30), and npm test types the tests, so the line
+  needs a base that holds the word; the smallest such base of mine is rev 30 plus f8ab8803.
+- MEASURED on 777bfc50: tsc --noEmit exit 0; glamour.test.ts 62 of 62. STATED by the enemies' builder: 62
+  of 62 on his T51 tree with the line, red without it.
+- THE WHOLE npm test AND THE BUILD on 777bfc50: begun ALONE 1:16:45 AM MT; result UNKNOWN at this entry,
+  told in the next.
+
 ## The bound of the hold test, handed in FOR T50, and rev 30's whole run GREEN (Dec 5, 2026, 11:09 PM MT)
 
 `src/data/MANIFEST.json` not moved by me. Branch `agent/land-rules-hold-bound`, ONE sha
