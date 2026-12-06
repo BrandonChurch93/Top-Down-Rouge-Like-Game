@@ -63,6 +63,17 @@ const linesIn = (width: number, room: number, may: number): number => Math.min(M
 const FIT_PASSES = 8;
 /** Less than this of a layout's unit under the room is the rounding of the sums, not a line that left the card. */
 const HAIR = 1 / 100;
+/**
+ * The step of the fitting: the share a card's lines are set at lies less than this under a share at which they
+ * do not hold (a hundredth of the lines' own size). Not a value of the game.
+ */
+export const FIT_STEP = 1 / 100;
+/**
+ * What the fitting of a card's lines came to: the card's name as bound, the share of their size its lines are
+ * set at, and whether the lines would hold in the card's room at another share. A door for the tests and the
+ * measures (`handFits`); the page reads it nowhere.
+ */
+export interface CardFit { card: string; share: number; holds(share: number): boolean }
 
 /**
  * What the hand's file tells of a card's form, from any card of it that carries the thing: the height of one
@@ -436,7 +447,7 @@ function layPill(card: LayoutElement, p: ReturnType<typeof cardParts>, key: stri
   return { pill, under };
 }
 
-function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm, found: boolean, told: CardTold): void {
+function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm, found: boolean, told: CardTold, seen?: CardFit[]): void {
   const p = cardParts(card);
   card.name = `card ${c.item ?? c.kind}`;
   const lines = bodyLines(c.kind, c.item, c.rank, land);
@@ -452,11 +463,19 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   // composing is not carried into the build, only its files are): where a card's lines end under the room its
   // file gives it, the card's lines are set smaller together until they hold, so nothing leaves the card.
   const room = (card.box?.[HEIGHT] ?? Infinity) - form.pad;
+  /** The lines end under the room, and a smaller share could bring them into it. */
+  const over = (laid: Lower): boolean => laid.end > room + HAIR && room > laid.from;
+  // The card as the file holds it, kept for the door of the fitting before a line of it is changed.
+  const asFiled = seen === undefined ? undefined : structuredClone(card);
   let share = 1;
   let lower = layLower(card, p, lines, partner, mount, form, share);
-  for (let pass = 0; pass < FIT_PASSES && lower.end > room + HAIR && room > lower.from; pass++) {
+  for (let pass = 0; pass < FIT_PASSES && over(lower); pass++) {
     share *= (room - lower.from) / (lower.end - lower.from);
     lower = layLower(card, p, lines, partner, mount, form, share);
+  }
+  if (seen !== undefined && asFiled !== undefined) {
+    const parts = cardParts(asFiled);
+    seen.push({ card: card.name, share, holds: (at) => !over(layLower(asFiled, parts, lines, partner, mount, form, at)) });
   }
   card.children = [...kids(card).filter((k) => !p.body.includes(k) && !p.pictures.includes(k)), ...lower.lines];
   const foot = lower.foot === null ? undefined : p.feet.find((el) => el.text_key?.startsWith('run.card.partner_'));
@@ -548,14 +567,14 @@ function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContex
   strip.children = [...kids(strip).filter((el) => !slots.includes(el)), ...made];
 }
 
-function bindHand(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }): void {
+function bindHand(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') return;
   const cards = [...each(elements)].filter(isCard);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
-  cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), cardTold(state, c)); });
+  cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
   if (state.xp.handQueue.length === 0) for (const el of byKey(elements, 'run.card.queue')) el.hidden = true;
@@ -578,6 +597,16 @@ function bindBanish(elements: LayoutElement[], { state, file }: BindContext & { 
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
   const card = [...each(elements)].find(isCard);
   if (card) bindCard(card, c, state.meta.level.land, formOf([card], file, [...each(elements)].filter(isCard)), isLoan(state, c), cardTold(state, c));
+}
+/**
+ * The hand bound as `bind` binds it, and what the fitting of each card shown came to, in the cards' order. `tell`
+ * is what a pick tells (the rules' door, unless a test hands another to lay a line the build on hand does not
+ * give). A door for the tests and the measures; the page binds by `bind`.
+ */
+export function handFits(elements: LayoutElement[], ctx: BindContext, tell: (state: State, card: HandCard) => CardTold = cardTold): CardFit[] {
+  const seen: CardFit[] = [];
+  if (ctx.state !== null) bindHand(elements, { ...ctx, state: ctx.state }, tell, seen);
+  return seen;
 }
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;
