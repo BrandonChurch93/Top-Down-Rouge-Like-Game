@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 9:00 PM MT, Dec 5: T50 HAND-IN: agent/world-floors on the landed main bb9f84f1 (T49), by a merge; a whole run alone, green.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHAT WAS ASKED: the lead, 7:33 PM MT: "A hand-in for T50 holds this main: git fetch, git merge origin/main (never rebase, never force), your checks, then ONE sha by mail."; 7:45 PM MT: "07d3ab28 stands for T50 until your merge of main bb9f84f1 has its whole run; mail the ONE sha then."
+- WHAT IT HOLDS: the merge 8cac52250d5d45c7abe6c972e50c1a1345479427 of 39ba2a2a (the sheets 44 and 45) with main bb9f84f150ca31cc1bc0f703a460adb27c46fc08; no file of the floors moved by the merge; src/data/MANIFEST.json moves by main's own change alone. On top of it this report block alone.
+- MEASURED ON 8cac5225, THE WHOLE RUN ALONE (nothing beside it on my machine, 7:44 PM to 9:00 PM MT): `nice -n 10 npx tsc --noEmit -p .` no line of output (before the run); `npm run art` 0; `nice -n 15 npm test`: 1,452 files passed, 0 failed; 23,501 tests passed, 0 failed, 102 skipped, 8 expected fail, 15 todo (4,327 s); `nice -n 15 npm run build` 0. `public/assets/la1` put back by `git checkout` after it. Free space after it: 5.1 GB.
+- PICKS: 11, none new. TAKES: none made.
+- NOT DONE: the lead's row of 7:56 PM MT (tests/world/floors/courtyard.test.ts at field_zoom_start 0.75: next); O1671; the forty-third sheet again on the main with the scene's fade; the sheet of the Gargoyle lifted (on the lead's word).
+
 ## 7:42 PM MT, Dec 5: T50, THE FORTY-FOURTH AND FORTY-FIFTH SHEETS: the ring's wall at a fight's end and the Gargoyle's Block Drop in the iPad and the sideways phone: both as in the wide and the upright windows; at its landing the block lies under the Gargoyle's stand-in.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
