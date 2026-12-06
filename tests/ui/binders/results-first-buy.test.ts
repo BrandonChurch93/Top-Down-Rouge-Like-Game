@@ -23,7 +23,8 @@
 //   the form's box; the three buttons stand in the form's boxes at the form's sizes, their foot and the line's
 //   where the ring's own buttons had theirs; the line stands under the plate of UPGRADES, of its width, outside
 //   it, and meets nothing; nothing that stood over the buttons meets them, and every window that scrolls over
-//   them still holds a row's worth of room, with the build of the ride and with one of as many weapons as the
+//   them still holds a row's worth of room and cuts no words through at rest (the damage's own window rests by
+//   its own rule), with the build of the ride and with one of as many weapons as the
 //   file has rows; with the line not shown, or no form at hand, the ring's file is
 //   bound as it was;
 //   a ride on the first level holds no loan, so no weapon is revealed on it and the moment of a weapon revealed
@@ -64,6 +65,8 @@ const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
 /** A row of Damage by weapon, by the composed files' own name of it. */
 const ROW = /^damage row [^,]*$/;
+/** The composed files' own name of the window of the damage's rows. */
+const ROWS_WINDOW = 'damage rows list';
 
 type FirstBuy = { firstDefeat: boolean; covers: readonly string[] };
 type Ui = RunUi & { firstBuy?: FirstBuy };
@@ -228,6 +231,19 @@ describe('The hint of the first defeat', () => {
         const [na, nb] = [elements.find((el) => el.name === a.name), elements.find((el) => el.name === b.name)];
         if (na?.box === undefined || nb?.box === undefined || na.hidden === true || nb.hidden === true) continue;
         expect(meets(na.box, nb.box), `${c.name}: ${a.name} meets ${b.name}`).toBe(false);
+      }
+      // No window but the damage's own (whose rows rest by their own rule, layRing) cuts a thing through its words at rest.
+      for (const pane of panesOf(elements)) {
+        if (pane.box === undefined || pane.hidden === true || pane.name === ROWS_WINDOW) continue;
+        const walk = (list: LayoutElement[], top: number): void => {
+          for (const k of list) {
+            if (k.box === undefined || k.hidden === true) continue;
+            const [from, to] = [top + k.box[Y]!, top + k.box[Y]! + k.box[H]!];
+            if (k.text_key !== undefined || k.text !== undefined || k.name_id !== undefined) expect(from < pane.box![H]! - NEAR && to > pane.box![H]! + NEAR, `${c.name}, ${n}: the foot of ${pane.name} cuts ${k.name}`).toBe(false);
+            walk(kids(k), from);
+          }
+        };
+        walk(kids(pane), Number(false));
       }
       // A window that scrolls still holds the room of its first row.
       for (const pane of panesOf(elements)) {
