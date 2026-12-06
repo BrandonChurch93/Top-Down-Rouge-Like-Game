@@ -2,6 +2,87 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 9:02 PM MT: the PAUSED row (which rule pauses the page at a new player's first steps), the draw cost on landed main bb9f84f1, three cures weighed for the forecast
+
+NO HAND-IN: this entry moves this file alone; nothing built. The head handed in for T50 stays f594c308 (the entry below).
+
+### The PAUSED row (the lead's mails of 8:37 and 8:56 PM)
+
+THE RULE (read): game-plan/BALANCE-feel.md l.412, "Any single frame stall longer than 0.50 s ... triggers
+pause_on_focus_loss = on". In the page: `src/app/core.ts` l.1658 (`if (f.stalled) focusLost()`), which pauses where the
+player's switch Pause on focus loss is on (its start value); `src/app/frame-clock.ts` leaves the land's first picture
+alone out. My stills of 8:31 PM were such frames: a still of the full window holds the page longer than the line.
+
+MEASURED 8:51 to 9:01 PM, each ride alone: the plain build of main bb9f84f1 (`npm run build`), the page's own loop
+(no capture mode), a fresh save, RIDE pressed by a real finger (CDP touch), then NOTHING asked of the page while it
+rides (a timer of Node's; the frames logged by a rAF of the page's, the tasks by its PerformanceObserver). Tooling
+`/tmp/paused/paused.mjs` on my machine. Headless Chrome 159, the card in software (SwiftShader), 4 CPUs.
+
+| ride | window, processor, the switch | first step after the press | a frame of the ride (median) | PAUSED | the frame that did it | the page's own longest task after the first step |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | upright phone 1179x2556, plain, on | 2,841 ms | 350 ms | never in 313 steps (18 s) | longest 433 ms | not read |
+| 2 | the same | 3,285 ms | 367 ms | at step 26, 2.25 s after the first step | 767 ms | 116 ms (the pause screen's own paint) |
+| 3 | the same | 2,815 ms | 350 ms | at step 79, 5.3 s after the first step | 683 ms | 109 ms (the same) |
+| 4 | the same, the switch turned OFF by its row | 2,521 ms | 367 ms | never (to the first hand, step 473) | longest of the ride 467 ms | 231 ms: the first hand's first paint |
+| 5 | iPad 2048x1536, plain, OFF | 3,254 ms | 383 ms | never (to the first hand, step 674) | 4 frames of the ride over the line (783, 733, 683, 533 ms) | 104 ms: the first hand's first paint |
+| 6 | 393x852 (the phone's own CSS size), plain, on | 1,785 ms | about 50 ms riding | never (to the hand, step 473) | longest of the ride 117 ms; the hand's 117 ms | 104 ms: the hand's first paint |
+| 7 | 393x852, the processor slowed fourfold, on | 2,787 ms | about 67 ms riding | never | the frame after the hand opened 467 ms | 460 ms: the hand's first paint |
+| 8 | 393x852, slowed sixfold, on | 4,059 ms | 67 ms | at step 473, OVER THE FIRST HAND | 600 ms | 607 ms: the hand's first paint |
+
+What it says:
+
+- YES, a page with no still taken can stand PAUSED at a new player's first steps: 2 of 3 rides at the full upright
+  window (steps 26 and 79). On this machine that is THE CARD: a plain frame of the ride is 350 to 400 ms in software,
+  100 ms under the line, and the frames that paused it (767, 683 ms) hold no task of the page's script over 116 ms.
+  STATED: a hiccup of a software card, not a cost of the first steps. UNKNOWN on a real card.
+- No file is asked after the first step, no blur, no hidden page, no resize in any ride; the land's two long tasks
+  (416 to 621 ms and 503 to 519 ms at the full windows) lie before the first step, as ruled.
+- THE PAGE'S OWN WORK NEAREST THE LINE IN THE FIRST STEPS IS THE FIRST HAND'S FIRST PAINT (0:07 on the upright phone):
+  one task of 231 ms at the full upright window, 104 ms on the iPad and at the small window; no other task of the
+  first steps is over 116 ms. It grows with the processor (460 ms slowed fourfold, 607 ms sixfold at the small
+  window), and slowed sixfold it paused the page OVER ITS FIRST HAND. By these figures a processor about 2.2 times
+  slower than this machine's would stall there at the upright phone's full size (500 of 231). How this machine's
+  processor stands to a phone's is UNKNOWN. What the 231 ms are made of was not probed.
+- AFTER SUCH A PAUSE a new player sees the plain PAUSED screen (Time, Gold so far, Hits taken, Kills; BUILD and STATS;
+  RESUME, SETTINGS, RESTART, LEAVE) and no word of why it paused. ONE press of RESUME brings the hand or the ride back,
+  no count-in (the hand stood 133 ms after the press at the small window; the ride stepped again in the next frame at
+  the full one, and there, on the software card, stood PAUSED again half a second later).
+
+NOT RUN: a second ride of each row but the upright's; the sideways phone and the wide; a ride past the first hand; a
+real card or a real device; what the hand's first paint is made of.
+
+### The draw cost on the landed main of T49 (the owed row)
+
+MEASURED, 8:38:57 to 8:51:34 PM (`node tests/doorways/draw-cost-check.mjs`, exit 0 in 757 s; its own build), on main
+bb9f84f150ca31cc1bc0f703a460adb27c46fc08, detached; beside it text read and a script written, nothing run. Headless
+Chrome 159, software drawing, 4 CPUs; the iPad's window. THE DENSEST STORED RIDE IS ANOTHER THAN T48'S (the judged
+ride of the iPad was recorded again in T49): judged/la1-1-none-seed-20261202-ipad.json, 154 bodies at step 38722, the
+hundred steps 38,672 to 38,771, 107 to 154 bodies; so the rows below are NOT like for like. The state equal to Node's
+at the last step in all 3 runs. Disk 5.9 GB free of 25.
+
+| tree | the hundred | draw calls a frame | the frame at the 95th (3 runs; the middle) | the mean of the measures | by the body | the frame, mean | the step, mean of each run | the step: median, 95th, worst | over the step's own time, of 300 |
+|---|---|---|---|---|---|---|---|---|---|
+| main bb9f84f1, T49 | steps 38,672 to 38,771, 107 to 154 bodies | 28.38 (21 to 39) | 480.30, 495.80, 507.70; 495.80 ms | 494.60 ms | 3.80 ms | 432.43, 436.45, 432.92 ms | 2.59, 2.88, 2.85 ms (2.77) | 2.50, 4.20, 24.90 ms | 2 (runs 2 and 3; 0 in run 1) |
+| main c2535c66, T48 (the entry of 1:33 PM) | steps 30,898 to 30,997, 164 to 172 bodies | 30.22 (20 to 45) | 573.00, 537.30, 554.30; 554.30 ms | 554.87 ms | 3.30 ms | 471.42, 453.16, 455.67 ms | 3.78, 3.42, 3.52 ms (3.57) | 3.20, 5.70, 23.70 ms | 1 |
+
+By the lead's ruling of 8:13 AM the row is recorded as it was and holds no landing. NOT RUN: `--ride` on T48's
+hundred for a like-for-like row; `--slow`; `--gpu`; `--beside`.
+
+### Three cures weighed for the forecast's level 10 (the lead's mail of 8:39 PM; nothing built)
+
+The row: with the ten tougher forms FORECAST, level 10 beside the 151.0 MB the ledger counts beside a land reads
+305.8 to 313.9 MB of 300 as sheets. The 151.0 are the base 71.5, the kept bytes of the let-go files 19.7, the pictures
+marked over 21.4 and asked 36.3, the page's own textures 2.0. The played tripwire's forecast holds: 267.1 to 275.1 of 290.
+
+| cure | what it takes off level 10 | the row then | what it costs | whose |
+| --- | --- | --- | --- | --- |
+| 1. the fetched bytes of the let-go files go with their pictures and are read again from the browser's cache when the menus stand | 19.7 MB | 286.1 to 294.2 | the loader's change; the wait at the return to the menus measured (a played row); UNKNOWN what a cleared cache does offline | the kit's loader, not K1 |
+| 2. the flash made at the draw (the forecast's own column) | 5.6 to 5.7 MB | 300.2 to 308.2 | the draw of a hit from the plain frame; every part made again without its flash frames; the hit's stills judged again; the draw cost measured again | the scenes builder, the painters' packs |
+| 3. the lord's part at a scale of its own (a part's pxPerL stands in the pack) | Castellan Vane is 28.5 MB of frames, about 34.7 as sheets: 6.6 MB at nine tenths of the side, 12.5 at eight tenths | 293.3 to 307.3 | no code, `npm run art`; a softer lord on the iPad, a look for Brandon's eye | the knight's painter, the sheets |
+
+MY PICK: 1 and 2 together, 280.5 to 288.5 of 300; 3 held back (it costs the look of the land's last fight). Each
+figure is FORECAST from the pack's sums; none is judged until the ten tougher forms are made.
+
 ## Dec 5, 2026, 8:37 PM MT: T50 HAND-IN: main bb9f84f1 merged, the ledger made again, the join with two tougher parts probed
 
 Branch `agent/packs-t50`. The head handed in is the commit of this report; under it:
