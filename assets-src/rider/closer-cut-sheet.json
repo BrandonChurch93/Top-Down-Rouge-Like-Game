@@ -13,6 +13,7 @@
  "cost": [
   "MEASURED by the packer's own cutter (pipeline/art/pack.mjs, read and not changed; its cut at today's size equals the pack's {frames} frames of his two parts, one for one):",
   "his frames today {t_px} px, {t_mb} MB loaded.   {rows}",
+  "THE SHEET, which is what the ledger of picture memory counts (MEASURED by the packer's own packing of the shared pack with his two parts alone cut for the row {row}): {sheet_a} becomes {sheet_b}, {sheet_more} MB more loaded.",
   "The download (STATED, by the shared pack's own ratio of file to loaded bytes today, {ratio}): today about {t_dl} MB of him; then {dl}",
   "His painted source is {src} px a L (the horse's {src2}): NO TAKE and no new painting; the keys are cut again by code.",
   "MEASURED on these two stills inside his cut: {differ} pixels differ; STATED (this sheet's own probe, the mean step from a pixel to its neighbour on his pixels): today {s_a}, the larger cut {s_b}."

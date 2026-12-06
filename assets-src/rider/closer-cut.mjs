@@ -79,5 +79,32 @@ for (const [n, [w, h]] of Object.entries(want)) if (!got[n] || got[n][0] !== w |
 facts.scratch = { row, pxPerL: scratch.pxPerL, hisFramesAsMeasured: true,
   sharedPackToday: { sheets: pack.sheets.map((s) => [s.width, s.height]), bytesLoaded: pack.memoryBytes },
   sharedPackWholeAtThatSize: { sheets: scratch.sheets.map((s) => [s.width, s.height]), bytesLoaded: scratch.memoryBytes } };
+
+// (3) THE SHARED PACK WITH HIS TWO PARTS ALONE CUT LARGER: the sheets' size, which is what the ledger of picture memory
+//     counts. The packer has no factor for one part, so a scratch root holds a copy of his two folders whose part.json
+//     says `size.px` times the row (fewer source pixels a L: the frames come out the very pixels of the larger cut; the
+//     sizes in L of that scratch are wrong and nothing is drawn from it). Proven frame for frame against (1). Not written.
+const root3 = join(work, 'root-his');
+mkdirSync(join(root3, 'src/data'), { recursive: true });
+mkdirSync(join(root3, 'assets-src'), { recursive: true });
+for (const dir of ['config', 'pipeline']) symlinkSync(join(ROOT, dir), join(root3, dir));
+symlinkSync(join(ROOT, 'src/data/settings.json'), join(root3, 'src/data/settings.json'));
+for (const name of Object.keys(pack.parts)) {
+  const from = join(ROOT, 'assets-src', name), to = join(root3, 'assets-src', name);
+  if (!PARTS.includes(name)) { symlinkSync(from, to); continue; }
+  mkdirSync(to);
+  for (const f of readdirSync(from)) if (f !== 'part.json') symlinkSync(join(from, f), join(to, f));
+  const m = JSON.parse(readFileSync(join(from, 'part.json'), 'utf8'));
+  m.size.px = m.size.px * row;
+  writeFileSync(join(to, 'part.json'), JSON.stringify(m));
+}
+const built3 = buildAll({ src: join(root3, 'assets-src'), root: root3 });
+if (built3.faults.length) stop(built3.faults.join('; '));
+const his3 = built3.packs.get(SHARED_PACK).json;
+const got3 = Object.fromEntries(Object.entries(his3.frames).filter(([n]) => his(n)).map(([n, f]) => [n, [f.w, f.h]]));
+for (const [n, [w, h]] of Object.entries(want)) if (!got3[n] || got3[n][0] !== w || got3[n][1] !== h) stop(`${n}: the pack of his parts alone holds ${got3[n]}, the measure ${w},${h}`);
+for (const [n, f] of Object.entries(his3.frames)) if (!his(n) && (pack.frames[n]?.w !== f.w || pack.frames[n]?.h !== f.h)) stop(`${n} is not as in the pack of today`);
+facts.scratch.sharedPackHisPartsAlone = { sheets: his3.sheets.map((s) => [s.width, s.height]), bytesLoaded: his3.memoryBytes, more: his3.memoryBytes - pack.memoryBytes };
+rmSync(root3, { recursive: true, force: true });
 writeFileSync(join(work, 'cut.json'), JSON.stringify(facts, null, 1));
 console.log(JSON.stringify(facts, null, 1));

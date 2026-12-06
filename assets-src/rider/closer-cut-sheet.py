@@ -83,6 +83,9 @@ def main():
         fill.update(frames=CUT['frames'], t_px=format(CUT['today']['px'], ','), t_mb=mb(CUT['today']['bytesLoaded']), rows=rows,
                     ratio='%.2f' % ratio, t_dl=mb(CUT['today']['bytesLoaded'] * ratio), dl=dl, src=CUT['sourcePxPerL']['rider'],
                     src2=CUT['sourcePxPerL']['mount-destrier'], differ=format(n, ','), s_a='%.2f' % s_a, s_b='%.2f' % s_b)
+        alone = CUT['scratch']['sharedPackHisPartsAlone']
+        by = lambda sheets: ' and '.join('%dx%d' % tuple(x) for x in sheets)
+        fill.update(sheet_a=by(common['sheets']), sheet_b=by(alone['sheets']), sheet_more=mb(alone['more']))
         text = [(WORDS['head'], W.FH)] + [(l, W.F) for l in W.wrap(WORDS['sub'].format(**fill), W.F, width - 2 * M)]
         foot = [l for c in WORDS['cost'] for l in W.wrap(c.format(**fill), W.F, width - 2 * M)] + W.wrap(W.STATUS, W.F, width - 2 * M)
         top = M + 28 + 20 * (len(text) - 1) + 10

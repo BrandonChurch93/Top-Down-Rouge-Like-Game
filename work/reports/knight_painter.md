@@ -1,5 +1,14 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 6, 2026, 1:57 AM MT (clock read 1:57:21 AM before this was written): THE CLOSER CUT IS ORDERED; the sheet's size measured; what waits on whom
+
+- THE LEAD'S WORD (1:53 AM MT): `YES, BUILD IT: one larger cut of your two parts at 131.38 px a L in every window, ONE sha for the next round over the main tonight's round lands as (wait for my landing mail), red first where a test holds a size.` Nothing of the game is built before that landing mail.
+- THE LEVER (ruled 1:56 AM MT): a word of part.json, `"size": { ..., "closer": "field_zoom_start" }`, written by the sheets' builder in his packer with its test; he mails me branch and sha, I merge it, my one sha carries both. I do not write in his file.
+- THE LEDGER (ruled 1:56 AM MT): the packs checker is `/root/sandbox_prober`; I mail him branch and sha when the cut is built, he makes `pipeline/PICTURE-MEMORY.tsv` anew on his branch and says the peak; under 300 megabytes it rides, at or over I say so before the hand-in.
+- MEASURED by `closer-cut.mjs` (the packer's own packing, a scratch, nothing written): with my two parts alone cut for the row 0.75 the shared pack's one sheet goes from 2048x1608 to 2048x1804, 1.61 MB more loaded (the frames' sum is 1.39; the sheet's rows take the rest). By sum on the lead's 295.4 that is 297.0: STATED until the tool is run on the built tree. Measured on 04a67629's tree.
+- THE BAKE of my four folders (both regulars, both tougher forms): my pick stands (the lead, 1:53 AM MT): on my own branch after the bodies' builder's hand-in.
+- This commit: `closer-cut.mjs` (the third measure), the sheet's line of it, the two sheets made anew (their heights changed by that line), `proof/closer-cut.json`, RECIPE. TAKES: 0.
+
 ## Dec 6, 2026, 1:35 AM MT (clock read 1:35:13 AM before this was written): THE KNIGHT AT THE CLOSER VIEW ON THE IPAD, WHAT A SECOND CUT OF HIS KEYS WOULD COST: a measure and a sheet, nothing built, no take
 
 Ordered by the lead at 1:25 AM MT. `agent/knight-closer`: this commit, a child of 04a67629 (main is not merged into a handed sha). Nothing of the game is changed but one comment of my dev page.

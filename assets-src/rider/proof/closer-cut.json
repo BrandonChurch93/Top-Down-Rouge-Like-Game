@@ -8,8 +8,8 @@
  "floors": [
   {
    "floor": "the palest floor",
-   "file": "proof/Dusk Knight - The knight at the closer view on the iPad, today beside his keys cut at that size, the palest floor, 100 and 300 percent - 2422x1500.jpg",
-   "bytes": 947945,
+   "file": "proof/Dusk Knight - The knight at the closer view on the iPad, today beside his keys cut at that size, the palest floor, 100 and 300 percent - 2422x1520.jpg",
+   "bytes": 968646,
    "drawnPxPerL": 131.37926125559483,
    "cutTodayPxPerL": 98.53444594169613,
    "pixelsThatDiffer": 9187,
@@ -20,8 +20,8 @@
   },
   {
    "floor": "the darkest floor",
-   "file": "proof/Dusk Knight - The knight at the closer view on the iPad, today beside his keys cut at that size, the darkest floor, 100 and 300 percent - 2422x1496.jpg",
-   "bytes": 966281,
+   "file": "proof/Dusk Knight - The knight at the closer view on the iPad, today beside his keys cut at that size, the darkest floor, 100 and 300 percent - 2422x1516.jpg",
+   "bytes": 989665,
    "drawnPxPerL": 131.37926125559483,
    "cutTodayPxPerL": 98.53444594169613,
    "pixelsThatDiffer": 7772,
@@ -111,6 +111,16 @@
      ]
     ],
     "bytesLoaded": 23134208
+   },
+   "sharedPackHisPartsAlone": {
+    "sheets": [
+     [
+      2048,
+      1804
+     ]
+    ],
+    "bytesLoaded": 14778368,
+    "more": 1605632
    }
   }
  }
