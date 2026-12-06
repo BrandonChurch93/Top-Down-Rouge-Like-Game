@@ -6,7 +6,7 @@
 // Who is stopped by a PROP (l.326): ground bodies only: the knight, ground enemies and bosses. Never a shot,
 // a danger mark, a weapon of the player or a flier. A body's owner knows its fliers and asks nothing for them.
 // Who is stopped by each class, a map's wall among them: SOLID_STOPS below, the walls' seam (the lead's order
-// of Dec 3, 2026, 10:42 PM MT), and its words stopsGround, stopsFlier, stopsShot, fliersSolids.
+// of Dec 3, 2026, 10:42 PM MT), and its words stopsGround, stopsFlier, stopsShot, stopsWeapon, fliersSolids.
 // A body in the air is said by its owner in Enemy.pose, 'air' (contract 3, E3 of types.ts: "a Flier, a boss
 // aloft: a body in the air passes over solids and over the ring wall"); absent = the ground. That is the
 // word a reader takes that must know a flier (the scene, for BUILD-57 9 (e): a flier is drawn over every
@@ -43,6 +43,8 @@ export interface SolidStops {
   shots: boolean;
   /** A mark that carries `Hazard.clip`: it is cut at the solid (clip.ts). A mark with no key is cut by none. */
   clips: boolean;
+  /** A thing of the player's weapon that flies or is laid along the floor: it stops at the solid's face (T53, below). */
+  weapons: boolean;
 }
 
 /**
@@ -66,17 +68,36 @@ export interface SolidStops {
  *    ENEMIES-behaviours.md l.564), which stopsShot reads; never a mark's clip.
  * A MARK with no key is stopped by none: only a hazard that carries `Hazard.clip` is cut, by the cards' own
  * words (ENEMIES-elites.md l.20), at the solids whose row says `clips` (clip.ts reads clipsMark): a map's
- * wall, and a gate as the wall; "never at field pillars", a prop or a barrier. A weapon of the player is
- * stopped by none: no card names a wall for one.
+ * wall, and a gate as the wall; "never at field pillars", a prop or a barrier.
+ * A WEAPON OF THE PLAYER (T53; the lead's ruling of Dec 6, 2026, 9:58 AM MT on the weapons' helper's list;
+ * the plan is silent: no card names a wall for a weapon, and until this ruling the table said a weapon was
+ * stopped by none): the column `weapons`, read by stopsWeapon. What stops a thing of a weapon that flies or
+ * is laid along the floor: a map's wall, and a gate as the wall (the gate's row is the wall's, its PICK
+ * above: else 2.0 L of the perimeter lets an arrow out); a prop and a pillar never (the plan's own words,
+ * BALANCE-feel.md l.326, "never block shots, danger marks, player weapons, or flyers"); a barrier by its
+ * own word alone (`Barrier.stopsShots`), the word that ends an enemy's shot and, since the weapons read it
+ * (src/sim/weapons/frame.ts, shotStop; ENEMIES-behaviours.md l.564, "including the rider's arrows"), the
+ * rider's floor shots too. The table says WHAT is stopped and nothing of how: by the ruling a snare's jaw
+ * is laid at the wall's face, an arrow and a hatchet end at it, the glaive turns back; a beam, a swing and
+ * a falcon stay as they were, and the scene cuts their picture. Which thing does which is the weapons'
+ * own, by the helper's list, and no word of this table.
+ * THE WALL'S FACE FOR A THING THAT FLIES FAR: state.field.solids is a window about the view (solidsReach),
+ * so a thing that outflies the window meets no solid of the wall there; state.field.bounds is the ONE
+ * statement of the inner faces (types.ts, Field), whole on every side that has a wall, and a weapon reads
+ * the face from it, as the Rune Stones do. A reader stops a thing by the solid or by the bounds, never by
+ * both.
+ * PICK (the ruling names the wall and three weapons, and no row for a gate, a barrier or a prop): the rows
+ * as said above, each the reading that moves least: the gate as the wall it stands in, the barrier as the
+ * weapons read it today, the props as the plan says. To undo: turn a row's `weapons`.
  */
 export const SOLID_STOPS = {
-  small: { ground: true, fliers: false, shots: false, clips: false },
-  medium: { ground: true, fliers: false, shots: false, clips: false },
-  long: { ground: true, fliers: false, shots: false, clips: false },
-  pillar: { ground: true, fliers: false, shots: false, clips: false },
-  wall: { ground: true, fliers: true, shots: true, clips: true },
-  gate: { ground: true, fliers: true, shots: true, clips: true },
-  barrier: { ground: true, fliers: false, shots: false, clips: false },
+  small: { ground: true, fliers: false, shots: false, clips: false, weapons: false },
+  medium: { ground: true, fliers: false, shots: false, clips: false, weapons: false },
+  long: { ground: true, fliers: false, shots: false, clips: false, weapons: false },
+  pillar: { ground: true, fliers: false, shots: false, clips: false, weapons: false },
+  wall: { ground: true, fliers: true, shots: true, clips: true, weapons: true },
+  gate: { ground: true, fliers: true, shots: true, clips: true, weapons: true },
+  barrier: { ground: true, fliers: false, shots: false, clips: false, weapons: false },
 } as const satisfies Record<SolidClass, SolidStops>;
 
 /**
@@ -110,6 +131,15 @@ export function stopsFlier(solid: Solid): boolean {
  */
 export function stopsShot(solid: Solid): boolean {
   return SOLID_STOPS[solid.class].shots || (solid.class === 'barrier' && (solid as Barrier).stopsShots === true);
+}
+
+/**
+ * True when a thing of the player's weapon that flies or is laid along the floor stops at the solid (T53,
+ * the lead's ruling of Dec 6, 2026, 9:58 AM MT): its class's row, or a barrier that stops shots by its own
+ * word. What it does there (ends, turns back, is laid at the face) is its weapon's own.
+ */
+export function stopsWeapon(solid: Solid): boolean {
+  return SOLID_STOPS[solid.class].weapons || (solid.class === 'barrier' && (solid as Barrier).stopsShots === true);
 }
 
 /** True when a mark that carries `Hazard.clip` is cut at the solid: a map's wall, and a gate as the wall. */
