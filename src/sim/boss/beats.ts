@@ -109,6 +109,29 @@ const MOMENTS: ReadonlySet<string> = /* @__PURE__ */ (() => {
   return out;
 })();
 
+/**
+ * The bodies, cards and beats the data pairs under `attackBeat`, as the data joins them (body, the kit's own
+ * name of the card, the beat): the lines that start a cue and the lines that end a loop.
+ */
+const BEATS: ReadonlySet<string> = /* @__PURE__ */ (() => {
+  const out = new Set<string>();
+  for (const lines of Object.values(soundTriggers.cues)) for (const l of lines) if (l.trigger === 'attackBeat') out.add(l.key);
+  for (const lines of Object.values(soundEnds.ends)) for (const l of lines) if (l.trigger === 'attackBeat') out.add(l.key);
+  return out;
+})();
+
+/**
+ * Whether the data keys a line to this beat of this card for this body: by the body or by every body, by
+ * the card or by every card (the data's word for any in a part of a key). `attack` is the kit's own name of
+ * the card, as Hazard.attack carries it.
+ */
+export function keyedBeat(body: DataId, attack: string, beat: AttackBeat): boolean {
+  for (const who of [body, SOUND_KEY_ANY]) {
+    for (const what of [attack, SOUND_KEY_ANY]) if (BEATS.has(who + SOUND_KEY_JOIN + what + SOUND_KEY_JOIN + beat)) return true;
+  }
+  return false;
+}
+
 /** The kit's own name of a card by its code; '' where the code is no kit card's (a giant's inherited move: the frame names it). */
 export function kitNameOf(code: string): string {
   return (kitCards as Record<string, { name: string } | undefined>)[code]?.name ?? '';
@@ -139,6 +162,18 @@ export function sayBeat(ctx: Ctx, body: { id: number; body: DataId }, attack: st
     type: 'attackBeat', id: body.id, hazard: -1, body: body.body, attack, class: cls, beat, pos: { x: pos.x, y: pos.y },
     ...(liveAt === undefined ? {} : { liveAt }),
   });
+}
+
+/**
+ * A beat that is sent only where a cue needs it (events.ts l.14: "'lock' and 'end' are sent only by a card
+ * whose cue needs them"): said as sayBeat says it where the data keys a line to this body, card and beat
+ * (keyedBeat), and not at all where it does not. Says whether it was sent. The ONE place a role's file asks
+ * the data for a beat of its own; the beats of a hazard the looking says are not said here.
+ */
+export function sayKeyedBeat(ctx: Ctx, body: { id: number; body: DataId }, attack: string, cls: DamageClass | 'none', beat: AttackBeat, pos: Vec, liveAt?: Tick): boolean {
+  if (!keyedBeat(body.body, attack, beat)) return false;
+  sayBeat(ctx, body, attack, cls, beat, pos, liveAt);
+  return true;
 }
 
 /**

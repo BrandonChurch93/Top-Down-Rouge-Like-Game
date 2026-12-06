@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, bossSignature, kitCards, levels, soundCues, soundEnds, soundTriggers } from '../../../src/data/index';
 import * as beatsFile from '../../../src/sim/boss/beats';
-import { beatsBegin, kitNameOf, laysNoMark, sayAct, sayBeat, sayMarks, sayMoment } from '../../../src/sim/boss/beats';
+import { beatsBegin, keyedBeat, kitNameOf, laysNoMark, sayAct, sayBeat, sayKeyedBeat, sayMarks, sayMoment } from '../../../src/sim/boss/beats';
 import type { BeatsOwn, Playing } from '../../../src/sim/boss/beats';
 import { boss } from '../../../src/sim/boss/index';
 import { bodyIdOf } from '../../../src/sim/boss/kit';
@@ -16,7 +16,8 @@ import { placeOf } from '../../../src/sim/boss/lords/beats';
 import { addPart } from '../../../src/sim/boss/role';
 import type { LoopOwn } from '../../../src/sim/boss/role';
 import { addHazard, wholeOf } from '../../../src/sim/contract/index';
-import type { Ctx, DataId, Hazard, LevelId, SimEvent } from '../../../src/sim/contract/index';
+import { ATTACK_BEATS } from '../../../src/sim/contract/index';
+import type { AttackBeat, Ctx, DataId, Hazard, LevelId, SimEvent } from '../../../src/sim/contract/index';
 import { NEAR, bossBody, bossFixture, enter, hit, own, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 import { enter as lordEnter, lordFixture } from './lords/helpers';
@@ -129,6 +130,73 @@ function owed(seen: Seen): { beat: string; tick: number }[] {
 function holdsMarks(marks: Map<number, Seen>): void {
   for (const seen of marks.values()) expect(seen.said).toEqual(owed(seen));
 }
+
+describe('keyedBeat and sayKeyedBeat: a beat that is sent only where the data keys it (events.ts l.14: "\'lock\' and \'end\' are sent only by a card whose cue needs them")', () => {
+  /** The data's lines under attackBeat, those that start a cue and those that end a loop, each in its three parts. */
+  const lines = [...Object.values(soundTriggers.cues), ...Object.values(soundEnds.ends)].flat()
+    .filter((l) => l.trigger === 'attackBeat')
+    .map((l) => {
+      const [body, attack, beat] = l.key.split(SOUND_KEY_JOIN);
+      return { body: body!, attack: attack!, beat: beat! as AttackBeat };
+    });
+  const stranger = 'no-body-of-the-data' as DataId;
+  /** The two beats the contract says are sent only where a cue needs them. */
+  const NEEDED: readonly AttackBeat[] = ['lock', 'end'];
+
+  it('the data holds such lines, of beats the contract names, and of each of the two beats sent only on need', () => {
+    expect(lines.length).toBeGreaterThan(0);
+    for (const l of lines) expect(ATTACK_BEATS).toContain(l.beat);
+    for (const beat of NEEDED) expect(lines.some((l) => l.beat === beat), beat).toBe(true);
+  });
+
+  it('every line of the data is keyed for its own body; a line of every body is keyed for any', () => {
+    for (const l of lines) {
+      if (l.body === SOUND_KEY_ANY) expect(keyedBeat(stranger, l.attack, l.beat), `${l.attack} ${l.beat}`).toBe(true);
+      else expect(keyedBeat(l.body, l.attack, l.beat), `${l.body} ${l.attack} ${l.beat}`).toBe(true);
+    }
+  });
+
+  it('a beat sent only on need is keyed for no body, card or beat but those of its lines', () => {
+    const key = (body: string, attack: string, beat: string): string => [body, attack, beat].join(SOUND_KEY_JOIN);
+    const held = new Set(lines.map((l) => key(l.body, l.attack, l.beat)));
+    const bodies = [...new Set(lines.map((l) => l.body))].filter((b) => b !== SOUND_KEY_ANY);
+    const needed = lines.filter((l) => NEEDED.includes(l.beat));
+    for (const l of needed) {
+      // A body the data does not hold; and every body of the data's lines that has no line of this card and beat.
+      expect(keyedBeat(stranger, l.attack, l.beat), `${l.attack} ${l.beat}`).toBe(held.has(key(SOUND_KEY_ANY, l.attack, l.beat)));
+      for (const b of bodies) {
+        const want = held.has(key(b, l.attack, l.beat)) || held.has(key(SOUND_KEY_ANY, l.attack, l.beat)) || held.has(key(b, SOUND_KEY_ANY, l.beat)) || held.has(key(SOUND_KEY_ANY, SOUND_KEY_ANY, l.beat));
+        expect(keyedBeat(b, l.attack, l.beat), `${b} ${l.attack} ${l.beat}`).toBe(want);
+      }
+      // The same body and card, the other beat sent only on need: keyed only where a line of its own says so.
+      for (const other of NEEDED) {
+        if (other === l.beat) continue;
+        const want = held.has(key(l.body, l.attack, other)) || held.has(key(SOUND_KEY_ANY, l.attack, other)) || held.has(key(l.body, SOUND_KEY_ANY, other)) || held.has(key(SOUND_KEY_ANY, SOUND_KEY_ANY, other));
+        expect(keyedBeat(l.body, l.attack, other), `${l.body} ${l.attack} ${other}`).toBe(want);
+      }
+      // A card of no line.
+      expect(keyedBeat(l.body, l.attack + l.attack, l.beat)).toBe(false);
+    }
+  });
+
+  it('sayKeyedBeat says the beat as sayBeat does where the data keys it, and says so; it says nothing where it does not', () => {
+    const needed = lines.filter((l) => NEEDED.includes(l.beat) && l.body !== SOUND_KEY_ANY);
+    expect(needed.length).toBeGreaterThan(0);
+    for (const l of needed) {
+      const { ctx, events } = bareCtx();
+      const said = bareCtx();
+      expect(sayKeyedBeat(ctx, { id: 3, body: l.body }, l.attack, 'none', l.beat, { x: 4, y: 5 })).toBe(true);
+      expect(sayKeyedBeat(ctx, { id: 3, body: l.body }, l.attack, 'Heavy', l.beat, { x: 4, y: 5 }, 9)).toBe(true);
+      sayBeat(said.ctx, { id: 3, body: l.body }, l.attack, 'none', l.beat, { x: 4, y: 5 });
+      sayBeat(said.ctx, { id: 3, body: l.body }, l.attack, 'Heavy', l.beat, { x: 4, y: 5 }, 9);
+      expect(events).toEqual(said.events);
+      expect(events).toHaveLength(1 + 1);
+      expect(sayKeyedBeat(ctx, { id: 4, body: stranger }, l.attack, 'none', l.beat, { x: 4, y: 5 })).toBe(false);
+      expect(sayKeyedBeat(ctx, { id: 3, body: l.body }, l.attack + l.attack, 'none', l.beat, { x: 4, y: 5 })).toBe(false);
+      expect(events).toHaveLength(1 + 1);
+    }
+  });
+});
 
 /** A ctx that only keeps what is emitted, for the sender's calls that read nothing else. */
 function bareCtx(): { ctx: Ctx; events: SimEvent[] } {
