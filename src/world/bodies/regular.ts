@@ -10,7 +10,7 @@ import type { BodyClips, Moment } from './clip';
 import { APART_SHARE, clipsOf, frameOf, poseAt, sweepClipsOf } from './clip';
 import { mixRgb } from './colour';
 import { FLASH, flashFrom } from './flash';
-import { glassStands, iceOverMark, iceTint, iceVeil, layIce, noteBody } from './ice';
+import { glassStands, iceOverMark, GLASS, iceTint, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
@@ -288,13 +288,14 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // asked of the sink by the plain frame's own numbers (flash.ts: a made flash's box, size and anchor are its
     // plain frame's), in the flash's place of the order. A SINK WITHOUT THE WORD LAYS NO SUCH FLASH: there is no
     // stored frame to lay in its stead. The layers of FLASH.stored are laid by `picture`, as before.
-    const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0): void => {
+    const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0, add = false): void => {
       const frame = `${body.part}/${name}`;
       const from = name.startsWith(FLASH.prefix) ? madeOf(frame) : null;
       const p = frames(from ?? frame);
       if (!p) return;
       const w = p.wL * scale * facing, h = p.hL * scale * (1 + pose.squash), ax = p.ax - sx / p.wL, ay = p.ay - sy / p.hL;
-      if (from === null) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
+      if (from === null && add) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay, true);
+      else if (from === null) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
       else if (sink.shapeOf !== undefined) sink.shapeOf(from, x, y, w, h, rot, rgb, a, ax, ay);
     };
     // One layer of the key (`kind` empty, `edge-` or `flash-`): the whole key's, or, while the head travels,
@@ -376,10 +377,18 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       if (within) {
         // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
         // over a danger mark, where the cluster gives way, at the whole strength (GLASS.washOnMark): the one answer a body a tick
-        // (a baked body wears its veil as its own colour, above: no wash, and nothing of it to ask of the marks)
+        const overMark = glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id);
         if (!tinted) {
-          const veil = iceVeil(frames, glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id));
+          const veil = iceVeil(frames, overMark);
           lay('flash-', gx, iy, veil.rgb, veil.alpha * alpha);
+        } else if (overMark) {
+          // A baked body wears its veil as its own colour, above, and no wash. OVER A DANGER MARK its cluster gives
+          // way and it would read as set free (the fault the wash at the whole strength cured, the lead's ruling of
+          // Dec 4, 2026, 4:12 PM MT; SEEN again on the marks' stills of Dec 6, 7:49 AM MT, with the colour alone):
+          // there it is laid once more, ADDED, in the same colour: frost on its lit parts, and a dark pixel added to
+          // itself stays dark. PICK: at the wash's own share over a mark (ice.ts, GLASS.washOnMark). It ends a batch
+          // before and after it: a draw call or two a held body over a mark, none for any other body.
+          one(key, gx, iy, iceTint(), GLASS.washOnMark * alpha, 0, 0, true);
         }
         layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);

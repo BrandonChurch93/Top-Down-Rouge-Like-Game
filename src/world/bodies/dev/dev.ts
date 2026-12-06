@@ -370,6 +370,8 @@ const isVeil = (name: string, tint: number): boolean => name.includes('/flash-')
  */
 const isTinted = (name: string, tint: number): boolean => tint === iceTint() && !name.includes('/flash-') && !isGlass(name) && frameInfo(name)?.baked === true;
 const plainOf = (name: string, tint: number): number => (isTinted(name, tint) ? PLAIN_TINT : tint);
+/** The same body laid once more, ADDED, over a danger mark (../regular.ts): a part of its veil, off wherever the veil is off. */
+const isFrost = (name: string, tint: number, add?: boolean): boolean => add === true && isTinted(name, tint);
 /**
  * A sink that lays nothing of the ice: no shape (a body lays shapes for its ice alone) and no veil; and where the
  * sink makes a frame's shape at the draw (the contract's `shapeOf`: the flash, ../flash.ts), no shape in the
@@ -378,7 +380,7 @@ const plainOf = (name: string, tint: number): number => (isTinted(name, tint) ? 
 const noIce = (sink: WorldSink): WorldSink => ({
   ...sink,
   add: () => {},
-  picture: (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (!isVeil(name, tint) && !isGlass(name)) sink.picture(name, x, y, sx, sy, rot, plainOf(name, tint), alpha, ax, ay, add); },
+  picture: (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (!isVeil(name, tint) && !isGlass(name) && !isFrost(name, tint, add)) sink.picture(name, x, y, sx, sy, rot, plainOf(name, tint), alpha, ax, ay, add); },
   ...(sink.shapeOf === undefined ? {} : { shapeOf: (name: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, ax?: number, ay?: number, add?: boolean) => { if (colour !== iceVeil().rgb) sink.shapeOf!(name, x, y, sx, sy, rot, colour, alpha, ax, ay, add); } }),
 });
 let iceHeld = false;
@@ -1420,7 +1422,8 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
           // the wash at a share of its strength
           if (lever.wash !== undefined && isVeil(name, tint)) alpha *= lever.wash;
           // (a baked body's veil is its colour: the same share of the way from plain to the ice's)
-          if (lever.wash !== undefined && isTinted(name, tint)) tint = mixRgb(PLAIN_TINT, tint, lever.wash);
+          if (lever.wash !== undefined && isFrost(name, tint, add)) alpha *= lever.wash;
+          else if (lever.wash !== undefined && isTinted(name, tint)) tint = mixRgb(PLAIN_TINT, tint, lever.wash);
           // a column for the eye, what the game laid before the lead's ruling of 4:12 PM MT: the wash at half, as on a body clear of
           // every mark, on a body whose cluster gave way; the cluster is laid before the body, so none counted here is one that gave way
           if (lever.washOnMark === 'half' && isVeil(name, tint) && clusters === 0) alpha *= GLASS.wash / GLASS.washOnMark;
@@ -1445,10 +1448,10 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
         }
         const withVeil = as === 'built' || as === 'code' || as === 'wash' || as === 'held' || as === 'glass';
         if (isVeil(name, tint)) veiled = true;
-        else if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) own = { name, x: x0, y: y0, sx, sy, rot, alpha };
-        // a baked body wears its veil as its colour: it is veiled, and with no veil asked it is drawn plain
+        else if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow') && !isFrost(name, tint, add)) own = { name, x: x0, y: y0, sx, sy, rot, alpha };
+        // a baked body wears its veil as its colour: it is veiled, and with no veil asked it is drawn plain (and not laid once more)
         if (isTinted(name, tint)) veiled = true;
-        if (withVeil || !isVeil(name, tint)) out.picture(taken && as === 'built' ? takeName(name) : name, x0, y0, sx, sy, rot, withVeil ? tint : plainOf(name, tint), alpha, ax, ay, add);
+        if (withVeil || !(isVeil(name, tint) || isFrost(name, tint, add))) out.picture(taken && as === 'built' ? takeName(name) : name, x0, y0, sx, sy, rot, withVeil ? tint : plainOf(name, tint), alpha, ax, ay, add);
       },
     } as unknown as WorldSink;
     const item = { kind: 'enemy', id, x, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: FLAG.stunned, speed: 0 } as WorldItem;
