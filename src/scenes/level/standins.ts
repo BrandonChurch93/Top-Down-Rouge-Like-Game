@@ -7,11 +7,14 @@ import { LAND_STAND_INS } from './lands';
 
 export const STAND_IN = true as const;
 
+/** The word a fallback's line says in what ends it (FALLBACKS, below). */
+export const FALLBACK_WORD = 'FALLBACK';
+
 const PAINTED = 'the painted part of src/world/ (the quality team) swaps in at this kind\'s row of src/scenes/level/table.ts';
 
 /** The stand-ins of every level: each a line of this file. The floors of the lands after the first follow them (lands.ts). */
 const OF_EVERY_LEVEL: readonly SceneStandIn[] = [
-  { id: 'level.ground', what: 'the ground of Open Field: a flat field with a pattern of tufts and pebbles fixed to the world, endless, with no edge', endsWhen: `the painted floor of LA1; ${PAINTED}` },
+  { id: 'level.ground', what: 'the ground of Open Field: a flat field with a pattern of tufts and pebbles fixed to the world, endless, with no edge', endsWhen: `${FALLBACK_WORD}: ended by the painted floor of LA1 (src/world/floors), which lays the ground of every level of the first land wherever its pack stands; this line is drawn only where that pack does not stand` },
   { id: 'level.rider', what: 'the knight on his mount: a pale mount seen from the side, 1 L from rump to muzzle: a long barrel, a rising neck with a mane, a head with an ear, a tail, four legs apart with hooves, a rider with a blue cape, a helm and a lance, each mass on a dark rim, over a white ground ring of separated dashes, facing left or right', endsWhen: `the painted knight and mount with their motion; ${PAINTED}` },
   { id: 'level.enemy', what: 'each enemy body: one of five silhouettes by its role in the bestiary (upright with tusks, low with wings, round with a shield, wide with a club, a plain disc for roles of later lands), at the radius the rules give it, each mass on a dark rim so that two bodies side by side stay two, with a contact shadow; through a tell the rules write on a regular or an elite the body is drawn back along the locked aim off its shadow, a point in the colour of a warning growing ahead of it over the rider, and at the strike it is let go ahead of its place', endsWhen: `the painted body of each enemy; ${PAINTED}` },
   { id: 'level.enemy.form', what: 'the mark of a form under the body: a gold ring and three points for an elite, two rings and a banner for a named elite, an orange ring of six spikes for a giant, two violet rings of ten spikes for a boss (pale blue while it is open), a thin ring for a helper, a dashed ring for an event body', endsWhen: `the painted elite, giant and boss forms; ${PAINTED}` },
@@ -34,7 +37,7 @@ const OF_EVERY_LEVEL: readonly SceneStandIn[] = [
   { id: 'level.weapon.spark', what: 'a small white cross at the place of each hit on an enemy; at a hit that took the Smite bonus (the look `smite`, kit/REQUESTS.md R76) the cross and an upright cross over it, pale gold', endsWhen: `the painted hit effects; ${PAINTED}` },
   { id: 'level.guard.spark', what: 'a shield spark at a hit a guard halved: a small steel-blue upright cross in a ring of separated dashes, in place of the white cross and of the body\'s flash', endsWhen: `the painted shield spark; ${PAINTED}` },
   { id: 'level.burst', what: 'a ring of separated dashes that opens and fades where an enemy died', endsWhen: `the painted death effects; ${PAINTED}` },
-  { id: 'level.ring', what: 'a thin ring of separated dashes that opens and fades at a pickup taken, a chest dropped, and round the rider when he is healed, revived (on the floor, under every body and under him) or earns a level (none at his hit: the hurt is drawn on the knight\'s own picture)', endsWhen: `the painted pickup, heal and level effects; ${PAINTED}` },
+  { id: 'level.ring', what: 'a thin ring of separated dashes that opens and fades at a pickup taken, a chest dropped, and round the rider when he is healed, revived (on the floor, under every body and under him) or earns a level (on the floor, under every mark and every body) (none at his hit: the hurt is drawn on the knight\'s own picture)', endsWhen: `the painted pickup, heal and level effects; ${PAINTED}` },
   { id: 'level.number', what: 'damage numbers: digits of seven strokes drawn by code (no typeface; the one a stem with a flag and a foot), rising and fading; a big hit (a crit, a Smite hit, an evolved hit, a boss hit) larger and gold, the others smaller and light', endsWhen: 'the painted digits of the interface kit' },
 ];
 
@@ -45,14 +48,18 @@ const OF_EVERY_LEVEL: readonly SceneStandIn[] = [
  */
 export const STAND_INS: readonly SceneStandIn[] = /* @__PURE__ */ (() => [...OF_EVERY_LEVEL, ...LAND_STAND_INS])();
 
-/** The word a fallback's line says in what ends it. */
-export const FALLBACK_WORD = 'FALLBACK';
-
 /**
  * The stand-ins that are FALLBACKS, by id, a line an id for a reader of this file (the register's state
- * `fallback`, pipeline/parts.mjs, STATES): empty until the test holds one.
+ * `fallback`, pipeline/parts.mjs, STATES; the lead's row of Dec 6, 2026, 1:04 AM MT): a painter of src/world/
+ * lays every case such a line can be laid for wherever its pack stands, so no player sees the line but
+ * where that pack did not load, or on a page with no pack. Its words say FALLBACK_WORD in what ends it.
+ * A line is named here only where a test holds it (tests/scenes/level/fallbacks.test.ts: with the painter
+ * named as its pack names it, the stand-in lays no part and the id has left the scene's live list,
+ * table.ts, standInIdsLeft). The scene's live list was true already; this is the word for a reader of the
+ * file, who names no painter.
  */
 export const FALLBACKS: readonly string[] = [
+  'level.ground',
 ];
 
 /** The list as the text of STAND-INS.md, which the lead carries into parts/PARTS.json. */
@@ -67,6 +74,13 @@ export function standInsMarkdown(): string {
     '| id | what it stands for | what ends it |',
     '| --- | --- | --- |',
     ...STAND_INS.map((s) => `| \`${s.id}\` | ${s.what} | ${s.endsWhen} |`),
+    '',
+    '## Fallbacks',
+    '',
+    'A stand-in a painter of `src/world/` answers for wholly wherever its pack stands (`FALLBACKS` of `standins.ts`,',
+    'held by `tests/scenes/level/fallbacks.test.ts`): drawn only where that pack does not stand. For the register\'s state `fallback`.',
+    '',
+    ...FALLBACKS.map((id) => `- \`${id}\``),
     '',
   ];
   return lines.join('\n');

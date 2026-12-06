@@ -65,10 +65,18 @@ describe('the stand-ins that are fallbacks', () => {
       // The floors' painter named as its pack names it: the painter lays the ground, the stand-in no part.
       registerFloors();
       named = true;
+      // What is laid while the painter is at work is the painter's (table.ts, layItem, `painting`); what is
+      // laid outside it would be a stand-in's.
       const painted = recorder();
-      expect(layItem(ground, painted.sink), window).toBe(true);
-      expect(painted.parts, window).toEqual([]);
+      let painting = false;
+      let ownAtStart = -1;
+      let ownAtEnd = -1;
+      const count = (): number => painted.parts.length + painted.pictures.length;
+      expect(layItem(ground, painted.sink, (on) => { painting = on; if (on) ownAtStart = count(); else ownAtEnd = count(); }), window).toBe(true);
+      expect(painting, window).toBe(false);
+      expect([ownAtStart, ownAtEnd], `${window}: nothing before the painter and nothing after it`).toEqual([0, count()]);
       expect(painted.pictures.length, window).toBeGreaterThan(0);
+      expect(bare.pictures, window).toEqual([]);
       const after = standInIdsLeft(FIRST_LAND);
       expect([...before].filter((id) => !after.has(id)).sort(), window).toEqual([...FALLBACKS].sort());
       unregisterFloors();
