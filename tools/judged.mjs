@@ -59,6 +59,10 @@ const SECOND_PLACES = 3;
 
 /** The word of a plan's `level` for the middle level of the first land. */
 export const MIDDLE_OF_LAND = 'middleOfFirstLand';
+/** The word of a plan's `level` for the level of the first land that ends with the land's lord. */
+export const LORD_OF_LAND = 'lordOfFirstLand';
+/** The words a plan may name a level by. */
+export const LEVEL_WORDS = [MIDDLE_OF_LAND, LORD_OF_LAND];
 
 /**
  * Which rider rides each unit's views, which rule finds each view, and how long each clip is.
@@ -133,9 +137,16 @@ export const MIDDLE_OF_LAND = 'middleOfFirstLand';
  * data's first level: the rider who has bought nothing dies on the level of the word before he fells an
  * elite, so no chest drops there (MEASURED Dec 6, 2026, 10:58 AM MT, on the four rides of seed 20261202), and
  * on the first level he clears it (namedEliteChestDrop, with its own PICK of the picture and the lead's
- * ruling of 12:16 PM that the chest's body is seen bare in it). Still 3, the lord
- * in a later phase, waits: the config says on what. To undo: take the three views out of the plan, write
- * their `waitsOn` back in the config and set `land-1` again.
+ * ruling of 12:16 PM that the chest's body is seen bare in it). To undo: take the three views out of the
+ * plan, write their `waitsOn` back in the config and set `land-1` again.
+ * PICK (kit/07-QUALITY-BAR.md l.102, "the land's lord in a later phase"; the config's `waitsOn` of the view
+ * until this plan: "a ride by a rider of the plan that meets the land's lord in a later phase, and a rule that
+ * finds that phase"): still 3 rides the level of the first land that ends with its lord (`level`,
+ * LORD_OF_LAND), apart from the one seed, with the rider who has bought all (`apart`): the rider who has
+ * bought nothing and the rider of the expected purchases die on that level before the lord stands (MEASURED
+ * Dec 6, 2026, 1:45 PM MT, the expected on seed 20261202 in the iPad: death at step 22123, in the level's
+ * first fight). The rule is tools/lib/judged-find.mjs, lordLaterPhase, with its own PICK of the picture. To
+ * undo: take the view out of `views`, `level` and `apart`, write its `waitsOn` back and set `land-1` again.
  */
 export const PLAN = {
   sample: {
@@ -178,25 +189,35 @@ export const PLAN = {
   'screens-menus': { rider: 'none', views: { still1: 'screen:main_menu', still2: 'screen:world_map', still3: 'screen:loadout', still4: 'screen:store' } },
   'land-1': {
     rider: 'none',
-    views: { still1: 'densestCrowd', still2: 'firstBossMarks', still4: 'namedEliteChestDrop', clip: 'firstBossWarning' },
-    level: { still1: MIDDLE_OF_LAND, still2: MIDDLE_OF_LAND, clip: MIDDLE_OF_LAND },
+    views: { still1: 'densestCrowd', still2: 'firstBossMarks', still3: 'lordLaterPhase', still4: 'namedEliteChestDrop', clip: 'firstBossWarning' },
+    level: { still1: MIDDLE_OF_LAND, still2: MIDDLE_OF_LAND, still3: LORD_OF_LAND, clip: MIDDLE_OF_LAND },
     clipSeconds: 20,
+    apart: { still3: { rider: 'all' } },
+    apartSaid: 'the lead\'s ruling of Dec 4, 2026, 3:27 PM MT (the land\'s lord in a later phase: "a ride by a rider of the plan that meets the land\'s lord in a later phase")',
   },
 };
 
 /**
  * The level a planned view rides: the data's first level, a new save's first Ride, unless the plan gives the
- * view a word (`level`); MIDDLE_OF_LAND is, of the levels of the first level's land in the data's order, the
- * middle one, the earlier of the two where the count is even. No level is typed: a word the plan does not
- * know is refused, and so is a land that does not hold the first level.
+ * view a word (`level`). MIDDLE_OF_LAND is, of the levels of the first level's land in the data's order, the
+ * middle one, the earlier of the two where the count is even. LORD_OF_LAND is the first of them that ends
+ * with a lord, as `lordOf` reads a level (the riders' own reading: bots/command.ts, levelFactsOf). No level
+ * is typed: a word the plan does not know is refused, and so is a land that does not hold the first level.
  * @param {string | undefined} word the plan's word for the view, or none
  * @param {string} first the data's first level
  * @param {string[]} land the levels of the first level's land, in the data's order
+ * @param {(level: string) => boolean} [lordOf] whether a level ends with a lord; asked for LORD_OF_LAND alone
  */
-export function levelOfWord(word, first, land) {
+export function levelOfWord(word, first, land, lordOf) {
   if (word === undefined) return first;
-  if (word !== MIDDLE_OF_LAND) throw new Error(`The plan names a level by the word "${word}", and the one word there is for a level beyond the first is "${MIDDLE_OF_LAND}".`);
+  if (!LEVEL_WORDS.includes(word)) throw new Error(`The plan names a level by the word "${word}", and the words there are for a level beyond the first are ${LEVEL_WORDS.join(', ')}.`);
   if (!Array.isArray(land) || !land.includes(first)) throw new Error(`The levels of the first land (${Array.isArray(land) ? land.join(', ') : 'none'}) do not hold the data's first level ${first}.`);
+  if (word === LORD_OF_LAND) {
+    if (typeof lordOf !== 'function') throw new Error(`The word "${LORD_OF_LAND}" is asked with no reader of a level's lord.`);
+    const lords = land.find((level) => lordOf(level) === true);
+    if (lords === undefined) throw new Error(`No level of the first land (${land.join(', ')}) ends with a lord.`);
+    return lords;
+  }
   return land[Math.floor((land.length - 1) / 2)];
 }
 
@@ -382,8 +403,9 @@ async function ride(units, cfg, rules, ask) {
   // The first level of the first land, as the data gives a new save's first Ride; a view the plan gives a
   // word of its own rides the level the word names (levelOfWord).
   const level = rules.sim.firstRideStart(rules.data).level;
-  const land = landOf(rules.data, (await rules.load(BOTS)).everyLevel, level);
-  const levelOf = (unit, view) => levelOfWord(levelWordOf(unit, view), level, land);
+  const bots = await rules.load(BOTS);
+  const land = landOf(rules.data, bots.everyLevel, level);
+  const levelOf = (unit, view) => levelOfWord(levelWordOf(unit, view), level, land, (l) => bots.levelFactsOf(l, rules.data).lord);
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const measures = { ...(await traceMeasures(rules)), picture: await pictureMeasures(rules) };
   // What the rule of the knight thrown is asked with: the death moment and the call of his flight, of the data and the rig.

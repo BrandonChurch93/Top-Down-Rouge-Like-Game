@@ -5,7 +5,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { FIRST_SCREEN, FOLDER, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, landOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import { FIRST_SCREEN, FOLDER, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, landOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
 import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fileWord, firstMomentOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
@@ -15,7 +15,7 @@ import * as windowRule from '../../src/ui/window-rule';
 import * as hudTop from '../../src/ui/hud-top';
 import * as dataIndex from '../../src/data/index';
 import * as flow from '../../src/ui/flow';
-import { CAP_ROW, WINDOW_NAME } from '../../bots/command';
+import { CAP_ROW, WINDOW_NAME, levelFactsOf } from '../../bots/command';
 import { RIDER_NAMES } from '../../bots/plan';
 import { everyLevel } from '../../bots/levels-ride';
 
@@ -169,25 +169,59 @@ describe('the level a planned view rides', () => {
     expect([0, 1]).toContain(after - before);
   });
 
+  it('is, for the word of the lord, the level of the first land whose last fight is its lord', () => {
+    // Made-up lands: the reader of a lord is this file's own.
+    expect(levelOfWord(LORD_OF_LAND, 'a', ['a', 'b', 'c'], (l: string) => l === 'c')).toBe('c');
+    expect(levelOfWord(LORD_OF_LAND, 'a', ['a', 'b', 'c'], (l: string) => l !== 'a')).toBe('b');
+    expect(() => levelOfWord(LORD_OF_LAND, 'a', ['a', 'b'], () => false)).toThrow(/No level of the first land \(a, b\) ends with a lord/);
+    expect(() => levelOfWord(LORD_OF_LAND, 'a', ['a', 'b'])).toThrow(/asked with no reader of a level's lord/);
+    // On the data, by the riders' own reading of a level (bots/command.ts, levelFactsOf): a level of the first land that ends with a lord, and none before it does.
+    const lordOf = (l: string) => levelFactsOf(l as Parameters<typeof levelFactsOf>[0], data).lord;
+    const lords = levelOfWord(LORD_OF_LAND, level, land, lordOf) as string;
+    expect(land).toContain(lords);
+    expect(lordOf(lords)).toBe(true);
+    for (const before of land.slice(0, land.indexOf(lords))) expect(lordOf(before), before).toBe(false);
+    // The words that ask no lord go on with no reader.
+    expect(levelOfWord(MIDDLE_OF_LAND, level, land, lordOf)).toBe(levelOfWord(MIDDLE_OF_LAND, level, land));
+  });
+
   it('refuses a word it does not know and a land that does not hold the first level', () => {
     expect(() => levelOfWord('someLevel', level, land)).toThrow(/names a level by the word "someLevel"/);
+    expect(() => levelOfWord('someLevel', level, land)).toThrow(new RegExp(`the words there are for a level beyond the first are ${LEVEL_WORDS.join(', ')}`));
+    expect(LEVEL_WORDS).toEqual([MIDDLE_OF_LAND, LORD_OF_LAND]);
     expect(() => levelOfWord(MIDDLE_OF_LAND, 'elsewhere', land)).toThrow(/do not hold the data's first level elsewhere/);
   });
 
-  it('gives a word to planned views alone, and the word is the one there is', () => {
+  it('gives a word to planned views alone, and the word is one of those there are', () => {
     let worded = 0;
     for (const [unit, p] of Object.entries(plan)) {
       for (const [view, word] of Object.entries(p.level ?? {})) {
         worded += 1;
         expect(Object.keys(p.views), `${unit}.${view}`).toContain(view);
-        expect(word, `${unit}.${view}`).toBe(MIDDLE_OF_LAND);
+        expect(LEVEL_WORDS, `${unit}.${view}`).toContain(word);
         expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(word);
-        // A view of a screen rides nothing, and a view that rides apart rides the first level's seeds: neither takes a word.
+        // A view of a screen rides nothing and takes no word. A view that rides apart takes the lord's word alone: the rider
+        // of the unit's other views does not reach the lord, so that view has a rider and a seed of its own.
         expect(isScreenRule(p.views[view]!), `${unit}.${view}`).toBe(false);
-        expect(apartOf(unit, view), `${unit}.${view}`).toBeNull();
+        expect(apartOf(unit, view) !== null, `${unit}.${view}`).toBe(word === LORD_OF_LAND);
       }
     }
     expect(worded).toBeGreaterThan(0);
+  });
+
+  it('plans the first land\'s lord in a later phase on the level of the lord\'s word, apart, with a rider of the plan, in the config\'s window', () => {
+    // kit/07-QUALITY-BAR.md l.102, the third still of a land: "the land's lord in a later phase".
+    const land1 = plan['land-1']!;
+    expect(land1.views.still3).toBe('lordLaterPhase');
+    expect(Object.keys(FINDERS)).toContain('lordLaterPhase');
+    expect(levelWordOf('land-1', 'still3')).toBe(LORD_OF_LAND);
+    const line = apartOf('land-1', 'still3') as { rider: string } | null;
+    expect(line).not.toBeNull();
+    expect(RIDER_NAMES).toContain(line!.rider);
+    // The rider of the land's other views is another: he does not reach the lord.
+    expect(line!.rider).not.toBe(land1.rider);
+    expect(land1.apartSaid).toEqual(expect.stringMatching(/\S/));
+    expect((windowsOfUnit('land-1', real()) as Record<string, string>).still3).toBe((real().units['land-1']!.views.still3 as { window: string }).window);
   });
 
   it('plans the Defeat inside a ring once a window, in every window of the config, as it first stands; and once more in a window only with its list turned', () => {
@@ -421,7 +455,7 @@ describe('the views that ride apart from the one seed', () => {
         const view = cfg.units[unit]!.views[name] as { seed: number; level: string; window: string; replay: string };
         const line = p.apart?.[name];
         // The level the view rides: the data's first, or the one the plan's word names (levelOfWord).
-        const ridden = levelOfWord(p.level?.[name], level, landOf(data, everyLevel, level)) as string;
+        const ridden = levelOfWord(p.level?.[name], level, landOf(data, everyLevel, level), (l: string) => levelFactsOf(l as Parameters<typeof levelFactsOf>[0], data).lord) as string;
         expect(view.level, `${unit}.${name}`).toBe(ridden);
         if (line === undefined) {
           expect(view.seed, `${unit}.${name}`).toBe(cfg.seed);
