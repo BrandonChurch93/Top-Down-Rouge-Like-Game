@@ -19,20 +19,12 @@
  * from its first step on every real module, on the window of each judged ride (judged/*.json of the least
  * seed: its view with the HUD's strip, its cap row, its seed), with the field's start value the data's own
  * (`field_zoom_start`; none is given by the start).
- * THE RIDER is the bed's every-tick rider (tests/sim/integration/bed.ts) WITH ONE THING OF HIS EYES CHANGED
- * (NarrowEyes below): he turns away from every body within a quarter of the window's NARROWER side at
- * 1.00x, on every window alike. The bed's own line reads a quarter of the width of the view shown, which in
- * a ring on the sideways phone is near three times the upright phone's, and holds him at the far wall out
- * of his weapons' reach (measured Dec 6, 2026, 1:54 AM MT: no hit on the Marksman in 59,221 steps), so the
- * boss ahead is never killed and the window is measured from one place. The rules are untouched: he sends
- * the same kind of input, and nothing but the rider reads the copy.
- * PICK, "at 1.00x" and not "after the zoom" (the lead's mail of Dec 6, 2026, 1:58 AM MT leaves it to this
- * file): the reach is read from the window itself, so it is one length through a whole ride and does not
- * grow when a ring's view widens; a measure of what a wider view would show must not move the rider it
- * measures with. To undo: the one line of NarrowEyes that reads base.
- * RIDDEN BEFORE the contract builder's mend of the bed's line (his rider to read the narrower side of the
- * view after the zoom, ruled the same mail): every figure of this file's rows in work/reports/boss_builder.md
- * (J 63) is NarrowEyes'. When his sha is in main this file reads his function and keeps no copy.
+ * THE RIDER is the bed's every-tick rider as it stands (tests/sim/integration/bed.ts, EveryTickRider): he
+ * turns away from every body within a look, a quarter of the NARROWER side of the view after the zoom (the
+ * bed's lookOf: the lead's ruling of Dec 6, 2026, 1:58 AM MT, in main since round T51). This file keeps no
+ * copy of that share and lays no hand on what he reads. BEFORE lookOf was in main the measure rode with a
+ * copy of its own (NarrowEyes: the narrower side at 1.00x): every figure of J 63 to J 66 in
+ * work/reports/boss_builder.md is that rider's; from J 67 on, the bed's.
  * THE ONE SWITCH OF A TEST: RunStart.keptAlive (the contract's: "the knight's health never falls under 1"),
  * so that a ride reaches a fight that lies behind another and rides it to the boss's end; a hit still lands
  * and pushes as it does. The ride ends when the last fight it was sent to is over (the boss killed or
@@ -103,8 +95,8 @@
  * in a ring fight, on every step a fight stands, the warning's steps too. To undo: one line of
  * windowUnderStrip.
  * PICK (the lead's row asks "a bed that brings the Giant Charger and the Runner to their tells on the
- * sideways phone" and names none): the rider above, the same on every window, and no hand laid on the
- * state. To undo: NarrowEyes.
+ * sideways phone" and names none): the bed's every-tick rider, the same on every window, and no hand laid
+ * on the state. To undo: the one line of `ride` that makes him.
  *
  * No number of the game is typed.
  */
@@ -113,7 +105,7 @@ import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { levels, proseNumber } from '../../../src/data/index';
 import { buildModules, createSim, ticksOf } from '../../../src/sim/index';
-import type { AnyShape, CapRowName, Hazard, InputBody, LevelId, ReplayFile, RunStart, State } from '../../../src/sim/index';
+import type { AnyShape, CapRowName, Hazard, LevelId, ReplayFile, RunStart, State } from '../../../src/sim/index';
 import { ringFit } from '../../../src/sim/rider/index';
 import { CHEVRON_SOURCE, bossMarker, bossMarkerForm, entryChevrons, markerSource } from '../../../src/ui/edge-marker';
 import type { LayoutElement } from '../../../src/ui/layouts';
@@ -186,25 +178,6 @@ function judgedWindows(): Judged[] {
       return { name: NAMED.exec(f)![2]!, start: ride.start, capRow: ride.capRow, seed: ride.seed };
     })
     .sort((a, b) => (a.name < b.name ? -1 : 1));
-}
-
-/**
- * The bed's every-tick rider, his eyes narrowed: the state he reads is a copy whose view is as wide as the
- * window's narrower side at 1.00x, so that the bed's "away from every body within a quarter of the view's
- * width" is one reach on every window. Nothing else of the copy differs, and the rules never see it.
- */
-class NarrowEyes {
-  private readonly bed: EveryTickRider;
-
-  constructor(seed: number) {
-    this.bed = new EveryTickRider(seed);
-  }
-
-  inputs(state: State): InputBody[] {
-    const side = Math.min(state.view.base.w, state.view.base.h);
-    const eyes = Object.assign(Object.create(Object.getPrototypeOf(state) as object) as State, state, { view: { ...state.view, w: side } });
-    return this.bed.inputs(eyes);
-  }
 }
 
 /**
@@ -351,7 +324,7 @@ function newTell(): Tell {
 function ride(level: LevelId, list: readonly Want[], j: Judged, lay: WindowLayout, seed: number): { counts: Map<number, Count>; steps: number; cap: number; ended: string; zoomStart: string } {
   const sim = createSim({ ...j.start, level, firstRun: false, keptAlive: true }, seed, j.capRow, buildModules());
   const state = sim.state;
-  const rider = new NarrowEyes(seed);
+  const rider = new EveryTickRider(seed);
   const bodyR = sim.data.number('rider_body_radius_L');
   const band = proseNumber('boss_arena_band_L');
   const last = Math.max(...list.map((w) => w.fight));
