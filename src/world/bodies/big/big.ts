@@ -221,6 +221,13 @@ export interface BigPose {
    * takes the first key's squash, lean, strength and hit (./painter.ts). Absent: one key.
    */
   readonly over?: { readonly frame: string; readonly dy: number } | undefined;
+  /**
+   * The plain form's key of this pose, where `frame` is a further picture's (a boss's stronger form): the
+   * painter shows it where the book holds no `frame` ("A painter that has no further picture of a body draws
+   * its first", src/contracts/world.ts, WorldItem.picture), so that a pack made before the further picture was
+   * painted shows the body whole, frame by frame. Absent: `frame` alone.
+   */
+  readonly plain?: string | undefined;
 }
 
 // ---- the shares of the plan's two limits that the code motion uses ----

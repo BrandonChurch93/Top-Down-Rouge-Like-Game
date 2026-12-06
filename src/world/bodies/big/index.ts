@@ -33,9 +33,9 @@ import { codeMotionOfBig, partKeys } from './plan';
 import type { PartName } from './plan';
 import { QUARRELMASTER_PART, quarrelmasterBody } from './quarrelmaster';
 import type { StandardBody } from './standard';
-import { STANDARD_PART, standardBody, standardPainter } from './standard';
-import { partReach, partTopL, partWholeTopL } from './top';
-import { WARCHIEF_PART, warchiefBody } from './warchief';
+import { STANDARD_PART, standardBody, standardPainter, strongerStandardKey } from './standard';
+import { partPaintedTopL, partTopL, partWholeTopL } from './top';
+import { WARCHIEF_PART, strongerKey, warchiefBody } from './warchief';
 
 let giant: BigBody | null = null;
 /** The giant's body, made at the first asking: the data is read then and not when the file is loaded. */
@@ -194,14 +194,21 @@ export interface FurtherFrames { readonly look: string; readonly form: string; r
  * The lines whose part holds a FURTHER PICTURE of the body (a boss's stronger form; src/contracts/world.ts,
  * WorldItem.picture) that the pack on disk does not hold yet. Such a line does NOT wait: its painter lays a
  * further picture only where the book holds it and the body's first picture otherwise, frame by frame
- * (./layered.ts, strongerLaid; the contract: "A painter that has no further picture of a body draws its
- * first"), so the body is seen at play with the pack as it stands, in its first picture.
+ * (./layered.ts, strongerLaid; ./painter.ts with ./big.ts, BigPose.plain; ./standard.ts; the contract: "A
+ * painter that has no further picture of a body draws its first"), so the body is seen at play with the pack
+ * as it stands, in its first picture.
  * tests/world/bodies/big/packed.test.ts asks of the pack every OTHER frame of the part, holds the painter to
  * that fallback, and fails where a row stands here whose pack holds the further frames: a row leaves this list
  * in the rev that follows the pack that holds them.
  */
+/** A frame's key: its name without the word of a baked edge before it (the painters ask `edge-<key>` beside `<key>`). */
+const EDGE_WORD = 'edge-';
+const keyOfFrame = (frame: string): string => (frame.startsWith(EDGE_WORD) ? frame.slice(EDGE_WORD.length) : frame);
+
 export const FURTHER: readonly FurtherFrames[] = [
   { look: QUARRELMASTER.look, form: QUARRELMASTER.form, is: isStrongerFrame, why: 'the pack la1 on disk was made before his stronger form (EN9-2, the doubled crossbow) was painted: it holds none of its frames' },
+  { look: WARCHIEF.look, form: WARCHIEF.form, is: (frame) => strongerKey(keyOfFrame(frame)), why: 'the pack la1 on disk was made before his stronger form (EN10-2, the three-tier standard in his arrival and in the Muster Line) was painted: it holds none of its frames' },
+  { look: STANDARD.look, form: STANDARD.form, is: (frame) => strongerStandardKey(keyOfFrame(frame)), why: 'the pack la1 on disk was made before the stronger form\'s standard (EN10-2, three crossbars and three banners) was painted: it holds none of its frames' },
 ];
 
 /** The lines the game names (src/world/bodies/index.ts reads this list): every line of LINES that does not wait. */
@@ -240,9 +247,15 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   // he shows a key outside its own clip (./badger.ts, SHOWN): every key with both limits whole
   { part: BADGER_PART, keys: BADGER, radiusL: () => badgerOnce().radiusL, deathTicks: () => deathTicks(badgerOnce().clips), topL: () => partWholeTopL(BADGER_PART) },
   // he shows a key outside its own clip (./warchief.ts, SHOWN): every key with both limits whole
-  { part: WARCHIEF_PART, keys: WARCHIEF, radiusL: () => warchiefOnce().radiusL, deathTicks: () => deathTicks(warchiefOnce().clips), topL: () => partWholeTopL(WARCHIEF_PART) },
+  // THE PLAIN FORM'S TOP, for both forms. PICK (the scene asks a top by the look, the form and the size, and by no
+  // picture: bigTopL): the keys the stronger form alone shows are left out, the three-tier standard lifted in its
+  // arrival and in the Muster Line, so that the plain Warchief's top is the top of what he shows. WHAT A FRESH EYE
+  // WOULD FAULT: in the stronger form a thing the scene lifts by this top lies on the taller standard while he
+  // holds it up. To undo: no `keep` here, and the plain form's top rises with the stronger form's keys.
+  { part: WARCHIEF_PART, keys: WARCHIEF, radiusL: () => warchiefOnce().radiusL, deathTicks: () => deathTicks(warchiefOnce().clips), topL: () => partWholeTopL(WARCHIEF_PART, (key) => !strongerKey(key)) },
   // the standard stands as painted, by no squash and no lean (./standard.ts); it has no death of its own: no death key, no death box
-  { part: STANDARD_PART, keys: STANDARD, radiusL: () => standardOnce().radiusL, deathTicks: () => 0, topL: () => partReach(STANDARD_PART).topL },
+  // the plain standard's top, as painted, for both forms (the Warchief's line above: the same pick and the same undo)
+  { part: STANDARD_PART, keys: STANDARD, radiusL: () => standardOnce().radiusL, deathTicks: () => 0, topL: () => partPaintedTopL(STANDARD_PART, (key) => !strongerStandardKey(key)) },
   // the rider's keys ride over the boar's by the saddle (./fox.ts): every key with both limits whole, and over it the saddle's highest rise, stretched by the whole squash limit
   {
     part: FOX_PART, keys: FOX, radiusL: () => foxOnce().radiusL, deathTicks: () => deathTicks(foxOnce().clips),

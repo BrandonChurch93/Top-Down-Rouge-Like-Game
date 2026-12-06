@@ -42,14 +42,16 @@ interface Part {
   pack: string;
   size: { px: number; L: number; pick: string };
   anchor: [number, number];
-  frames: { name: string; file: string }[];
+  frames: { name: string; file: string; canvas?: string; anchor?: [number, number] }[];
   looks: { kind: string; look: string; form: string; sets: Record<string, string[]> }[];
 }
+interface Canvas { width: number; height: number; footX: number; footY: number }
 interface Index {
-  canvas: { width: number; height: number; footX: number; footY: number };
+  canvas: Canvas;
   /** A part cut by src/world/bodies/big/dev/build.py: the approved painting's cut and the side of it that stands for the drawn length. */
   reference?: { file: string; measure: string; px: number };
-  keys: Record<string, { sheet: string; sheetSha256: string; box: [number, number, number, number]; factor: number }>;
+  /** `canvas`: a key that stands on a larger canvas of its own (a clip whose paint the part's canvas would cut). */
+  keys: Record<string, { sheet: string; sheetSha256: string; box: [number, number, number, number]; factor: number; canvas?: Canvas }>;
 }
 interface Spec { reference: { key: string; heightPx: number }; sheets: Record<string, string[]>; ground?: Record<string, number> }
 /** The plan of a part cut by src/world/bodies/big/dev/build.py (prepared.json): the sheets its keys are cut from. */
@@ -132,11 +134,16 @@ for (const B of BODIES) {
       expect(part.size.pick).toContain('tests/world/bodies/big/keys.test.ts');
     });
 
-    it('stands every key on one canvas and one foot point, none cut by the canvas', () => {
-      const { width, height, footX, footY } = index.canvas;
-      expect(part.anchor).toEqual([footX, footY]);
-      expect(footY).toBeLessThan(height);
+    it('stands every key on one canvas and one foot point (a key of a clip with a canvas of its own on that one, its frames saying its foot), none cut by the canvas', () => {
+      expect(part.anchor).toEqual([index.canvas.footX, index.canvas.footY]);
+      expect(index.canvas.footY).toBeLessThan(index.canvas.height);
       for (const [name, key] of Object.entries(index.keys)) {
+        const { width, height, footX, footY } = key.canvas ?? index.canvas;
+        expect(footY, name).toBeLessThan(height);
+        // the key's frame and its edge hang by the foot of the canvas they stand on
+        const hung = part.frames.filter((f) => f.name === name || f.name === `edge-${name}`);
+        expect(hung.length, name).toBeGreaterThan(0);
+        for (const f of hung) expect(f.canvas !== undefined && f.anchor !== undefined ? f.anchor : part.anchor, f.name).toEqual([footX, footY]);
         const [x, y, w, h] = key.box;
         expect(x, name).toBeGreaterThan(0);
         expect(y, name).toBeGreaterThan(0);
