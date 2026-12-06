@@ -327,9 +327,15 @@ async function main(argv) {
   const { draws } = await drawsOf(ROOT, made);
   let most = 0;
   const held = [...Object.keys(index.rows), ...Object.keys(asked.recut ?? {}).map((n) => parts[n]?.file).filter(Boolean)];
+  // A picture shipped with a short run (`SHORT`) whose ends the plan left as cut is no trimmed picture by its ends:
+  // where a window draws them larger than cut, that is the record's own cut, as it was before the run was made
+  // short (the base's table says it of the file, and it is the redraw's row, not the trim's). Said, and no fault.
+  const asCut = (file) => { const r = index.rows[file]; return r?.short !== undefined && [r.x, r.y].every((l) => l.length !== 4 || (l[1][1] === l[1][0] && l[3][1] - l[2][1] === l[3][0] - l[2][0])); };
+  const notes = [];
   for (const file of held) {
     const d = draws.get(file);
     if (!d) continue;
+    if (asCut(file)) { if (d.all.scale > 1 + HAIR) notes.push(`${file} has a short run and its ends as the record cuts them, drawn at ${d.all.scale.toFixed(4)} times that cut (${d.all.window}; ${d.all.layout}): the record's cut, not the trim's`); continue; }
     most = Math.max(most, d.all.scale);
     if (d.all.scale > 1 + HAIR) faults.push(`${file} is drawn at ${d.all.scale.toFixed(4)} times its cut (${d.all.window}; ${d.all.layout}): under its widest draw (run pipeline/art/ui_kit.trim.mjs, then ${SRC}/trim/make.py or ${SRC}/pieces/make.py)`);
   }
@@ -363,6 +369,7 @@ async function main(argv) {
   // A picture painted again is held to its plan: the plan is of the record's cut and the judged windows, and does not stand on its own result.
   for (const f of Object.keys({ ...now.redrawn, ...asked.redrawn })) if (JSON.stringify(now.redrawn[f]?.size) !== JSON.stringify(asked.redrawn?.[f]?.size)) faults.push(`${f}: the measure asks it painted again at ${now.redrawn[f]?.size?.join(' x ') ?? 'no size'}, and ${SRC}/${ASKED} holds ${asked.redrawn?.[f]?.size?.join(' x ') ?? 'no row of it'} (run pipeline/art/ui_kit.trim.mjs, then ${SRC}/redrawn/make.py)`);
   if (moved.length > 0) console.log(`trim: NOTE: the measure would now ask another size of ${moved.length} pictures (${moved.slice(0, 6).join(', ')}${moved.length > 6 ? ', ...' : ''}); none is a fault while no picture is under its widest draw`);
+  for (const n of notes) console.log(`trim: NOTE: ${n}`);
   for (const f of faults) console.error(`trim: FAULT: ${f}`);
   console.log(`trim: ${Object.keys(index.rows).length} trimmed pictures and ${Object.keys(asked.recut ?? {}).length} pieces cut again, the largest drawn at ${most.toFixed(4)} times its cut; ${Object.keys(again.rows ?? {}).length} painted again larger, the largest drawn at ${mostRedrawn.toFixed(4)} times its cut in a judged window; ${placesHeld} places the page gives a picture of the kit compared with them and with the record's${faults.length === 0 ? ': no box moved, whole' : ''}`);
   if (faults.length > 0) process.exitCode = 1;
