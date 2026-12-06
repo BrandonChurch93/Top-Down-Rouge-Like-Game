@@ -78,6 +78,21 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     expect(M.picturesTimed).toBeGreaterThanOrEqual(100);
   });
 
+  it('THE TRIAL BESIDE IT, in the pixels the added picture changes on the bodies shown (the palest and the darkest floor of each window): the ice\'s colour added makes them colder than the body\'s own picture added does, by more than that makes them over the colour alone; and paler, the dark edge with them', () => {
+    for (const name of REAL) {
+      const shown = M.cases[name]!.bodies!;
+      expect(Object.keys(shown).sort()).toEqual(['darkest', 'palest']);
+      for (const b of Object.values(shown)) {
+        // the sheet sets no two cuts side by side that are one picture
+        expect(b.pairsLeastPx).toBeGreaterThan(0);
+        const f = b.figures;
+        expect(f.shape.blueLessRed - f.all.blueLessRed).toBeGreaterThan(Math.abs(f.all.blueLessRed - f.tint.blueLessRed));
+        expect(f.shape.luminance).toBeGreaterThan(f.all.luminance);
+        expect(f.all.luminance).toBeGreaterThan(f.tint.luminance);
+      }
+    }
+  });
+
   it('THE GAME AS BUILT (the added picture over a danger mark alone): its draw calls are the game\'s with no wrap, two a held body over a mark and none for any other, and its picture costs less than a tenth more than the colour alone in every case', () => {
     for (const name of ALL) {
       const c = M.cases[name]!, d = c.drawCalls;

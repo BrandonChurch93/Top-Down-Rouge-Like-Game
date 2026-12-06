@@ -15,7 +15,7 @@ Reads out/work/bodies/phial/PHIAL.json and its stills (the real level of land 1 
 the rules hold the screen by the Stillwater Phial; the game's own picture `built`, the three ways of the veil and the
 floor alone, each the whole window). The game lays the fifth way's added picture over a danger mark alone
 (src/world/bodies/regular.ts), by the measure this script records: `all` and `shape` are the page's levers. In each window THE BODY ON THE PALEST AND ON THE DARKEST FLOOR is found, not picked by eye: of the held
-bodies of a baked part whose cut lies whole inside the still, the one over the palest and the one over the darkest
+bodies of a baked part whose cut lies whole inside the still and shows them (SEEN), the one over the palest and the one over the darkest
 floor (the mean luminance of the floor's own still in the square FOOT_L a side about its ground point). Each is cut
 by ONE box in the three ways, shown at 100 percent and at 300 (nearest pixel). The script STOPS where two cuts set side
 by side are one picture. MEASURED on the cuts, in the pixels the added lay changes (where `all` differs from `tint`):
@@ -49,6 +49,7 @@ CUT_L = 2.4     # a cut is this many L a side
 UP_L = 0.5      # and its middle this many L above the body's ground point
 FOOT_L = 1.0    # the floor under a body: the square this many L a side about its ground point
 ZOOM = 3
+SEEN = 0.1      # the share of a cut's pixels the added lay must change for its body to be shown
 WAYS = {
     'tint': "THE COLOUR ALONE (the game, clear of a mark): the body's own picture in the ice's colour",
     'all': "THE FIFTH WAY ON EVERY HELD BODY: the same, and the body's own picture ADDED at the wash's strength",
@@ -104,6 +105,10 @@ def main():
             x0, y0 = round(b['px'] - side / 2), round(b['py'] - UP_L * k - side / 2)
             if x0 < 0 or y0 < 0 or x0 + side > W or y0 + side > H:
                 continue
+            # a body the level hides (under an effect's light, behind its neighbours) shows nothing of its veil: its cut
+            # must change in SEEN of its pixels between the colour alone and the fifth way
+            if (np.abs(pics['all'][y0:y0 + side, x0:x0 + side].astype(np.int16) - pics['tint'][y0:y0 + side, x0:x0 + side].astype(np.int16)).max(axis=2) > 0).mean() < SEEN:
+                continue
             fx, fy = round(b['px'] - foot / 2), round(b['py'] - foot / 2)
             found.append((float(floor_l[fy:fy + foot, fx:fx + foot].mean()), b['id'], b, x0, y0))
         if len(found) < 2:
@@ -131,7 +136,7 @@ def main():
                 words = f"{WAYS[w]}. In the {int(touched.sum())} px the added lay changes: luminance {fig[w]['luminance']:.3f}, blue less red {fig[w]['blueLessRed']:+.1f} of 255"
                 cells.append(P.under([P.label(words, colour=S.TITLE, width=im.width * ZOOM), P.beside([P.big(im, ZOOM)])], gap=3))
             small = P.under([P.captioned(Image.fromarray(cuts[w]), '100 percent: ' + w) for w in WAYS], gap=6)
-            head = P.label(f"{FLOORS[floor]} ({b['part']}, {b['form']}; the floor under it of luminance {f[0]:.3f}; {len(found)} held bodies of baked parts were searched): the three ways at 100 percent in a column, then each at 300 percent", width=small.width + len(cells) * (side * ZOOM + P.PAD))
+            head = P.label(f"{FLOORS[floor]} ({b['part']}, {b['form']}; the floor under it of luminance {f[0]:.3f}; {len(found)} held bodies of baked parts, each seen in its cut, were searched): the three ways at 100 percent in a column, then each at 300 percent", width=small.width + len(cells) * (side * ZOOM + P.PAD))
             rows.append(P.under([head, P.beside([small] + cells)], gap=3))
         t = c['timeMs']
         d = c['drawCalls']
