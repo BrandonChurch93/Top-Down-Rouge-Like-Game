@@ -444,11 +444,40 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
       ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, list, kit: kit.tally?.().come ?? 0 } : null;
-    const asked = Promise.all([world.ask(level), formed, pictured]).then(([stands, held]) => core.landAnswer(stands && held));
+    // THE DOOR INTO A RIDE WAITS FOR THE REST OF THE KIT (the lead's order of Dec 6, 2026, 5:32 AM MT: "the door
+    // into a ride waits until the menus' fetch is whole or is stopped, so that no menus' file is asked from a
+    // ride's beginning on and no frame holds both; the loading bar tells the wait"; MEASURED by the trial of T51,
+    // tests/doorways/stand-in-check.mjs, the four windows, the first ride: 73 files of the menus asked from the
+    // ride's beginning on, and the menus' pictures held with the land's for 406 to 874 ms). The rest of a kit in
+    // two parts is asked when the first screen stands (`kitHolds`), a few files at once, and a press on RIDE can
+    // come before it has; the ride's telling to the kit stands in its queue behind the rest (src/ui/paint.ts
+    // `Kit.rest`), so a ride begun before the kit was whole held the menus until the rest had come. So the
+    // answer waits for the rest with the land: the ride begins on a whole kit, as it does from every menu after
+    // the first. `rest` told again is the same coming, and on a kit not in two parts it is the kit's `ready`.
+    // The wait is on the bar already (`takenParts`, the kit's line). A picture that failed has answered.
+    // PICK (the order names the wait, not its order; kit/03-METHOD.md l.184 names no order either): the land is
+    // asked when the rest has come, not beside it, so the whole kit as it stands before the menus' telling lets
+    // the ride's rows go and a land's sheets are not on their way into the card together. Where the kit is
+    // whole, as at every press after the first screens, the land is asked in the press's own step, as before.
+    const whole = twoParts && kit.whole?.() === false ? (kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
+    const land = whole === null ? world.ask(level) : whole.then(() => world.ask(level));
+    const asked = Promise.all([land, formed, pictured]).then(([stands, held]) => core.landAnswer(stands && held));
     pending.add(asked);
     void asked.finally(() => pending.delete(asked));
   };
   if (dev.standIns !== true) core.onLandAsk = asksLand;
+  /**
+   * A TOOL'S PRESS THAT BEGINS A RIDE WHILE THE REST OF A KIT IN TWO PARTS COMES (`pressControl`; the lead's order
+   * of Dec 6, 2026, 5:32 AM MT; MEASURED 5:40 AM MT on the built page, the computer's window: the tool's door
+   * began the first ride 345 ms after the press with 9 of the kit's 224 pictures come, and 73 files of the
+   * menus were asked in the ride). The ride begins when the kit is whole; it waits for no land, as a tool's
+   * press waits for none (the pick at `pressControl`), so from there it goes as from every menu after.
+   */
+  const toolWaits = (): void => {
+    const whole = (kit.rest?.() ?? Promise.resolve()).catch(() => undefined).then(() => core.landAnswer(true));
+    pending.add(whole);
+    void whole.finally(() => pending.delete(whole));
+  };
   core.onRun = () => {
     scene.reset(); calmTold = null; tellCalm();
     // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
@@ -1349,7 +1378,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       refresh();
       if (!core.pressed()) return false;
       const ask = core.onLandAsk;
-      if (core.refused() === null) core.onLandAsk = null;
+      // While the rest of a kit in two parts comes the ride such a press begins stands when the kit is whole,
+      // not when the call returns (`toolWaits`); a driven page's kit is never in two parts.
+      if (core.refused() === null) core.onLandAsk = early() ? toolWaits : null;
       try { return core.act(id) !== 'none'; } finally { core.onLandAsk = ask; }
     },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
