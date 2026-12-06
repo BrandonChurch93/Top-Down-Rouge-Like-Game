@@ -51,10 +51,10 @@ import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { entriesOf, gitReadList, holdBlobs, layBlobs, offTheList, tracedReads } from './lib/git-hold.mjs';
-import { BINARY_NAME, KEYS_READ, TEXT_LIMIT_BYTES, gitBlobOf, holdUnheld, keysReadOf, readWords, searchUnheld, standingOf, trackedOf, unheldWords } from './lib/gate-keys.mjs';
 import { RECORD_KINDS, RIDDEN_WITH, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 import { MARKS } from './marks.mjs';
 import { pictureFacts } from './lib/png.mjs';
+import { BINARY_NAME, KEYS_READ, TEXT_LIMIT_BYTES, gitBlobOf, holdUnheld, keysReadOf, readWords, searchUnheld, standingOf, trackedOf, unheldWords } from './lib/gate-keys.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS, firstLaunchInput, routesOf, windowSpecs } from './playproof.mjs';
 import {
   CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, keysIn, levelsOfData, packTests, printedBy, readGroundMarks, readHeld, readJudged, readLands, screenViews,
@@ -1088,6 +1088,10 @@ for (const kind of RECORD_KINDS) {
   log.push(`===== ${note}`);
 }
 
+// What the first minutes held for M15's search for a key: the text files this clone did not check out
+// (tools/lib/gate-keys.mjs). Null where every tracked file is checked out, or where they could not be listed.
+let firstKeys = /** @type {ReturnType<typeof holdUnheld> | null} */ (null);
+
 // ---- The gate's first minutes: everything it asks of the remote and of the host, asked now.
 // A gate of phase 2 runs for hours and cannot count on the remote in its last one (Dec 5, 2026, 12:46 AM
 // MT: every call answered 407 in the fifth hour, and M7 and MARKS read FAIL by the clone alone). So, before
@@ -1095,7 +1099,7 @@ for (const kind of RECORD_KINDS) {
 // out, are fetched by name; and the host's listing of the tree is read for M15. Each is said in a note
 // before the lines (no line of its own: the gate's lines are the plan's), and each line then reads what was
 // got here. (The lead's ruling of Dec 5, 2026, 1:06 AM MT, (a).)
-const first = { m7: null, marks: null, listing: null, keys: /** @type {ReturnType<typeof holdUnheld> | null} */ (null), reads: /** @type {any[]} */ ([]) };
+const first = { m7: null, marks: null, listing: null, reads: /** @type {any[]} */ ([]) };
 {
   const note = (text) => { console.log(`gate: (first minutes, ${mt()}) ${text}`); log.push(`===== first minutes, ${mt()}: ${text}`); };
   if (two) {
@@ -1121,10 +1125,10 @@ const first = { m7: null, marks: null, listing: null, keys: /** @type {ReturnTyp
   if (absent) {
     const tracked = trackedOf(at('.'));
     const sizes = first.listing && !first.listing.fault ? first.listing.sizes : null;
-    first.keys = tracked.fault ? null : holdUnheld({ root: at('.'), entries: tracked.entries, checkedOut: (path) => existsSync(at(path)), sizes, fetch: !a['no-remote'] && sizes !== null });
-    note(`the text files not checked out, for M15's search: ${first.keys === null ? `NOT LISTED: ${tracked.fault}` : (sizes === null ? `the host's listing was not read, so no size is known: ${first.keys.unsized.length} of ${first.keys.absent} are text by name and are not fetched`
-      : `${first.keys.text.length} of ${first.keys.absent} are text by name and no larger than ${TEXT_LIMIT_BYTES / 1024 / 1024} MiB by the host's listing${first.keys.unsized.length ? ` (${first.keys.unsized.length} more have no size there and are not fetched)` : ''}`) + `; ${first.keys.missing} of their ${first.keys.asked} blobs were not in this clone, ${first.keys.fetched} fetched by name` +
-      `${a['no-remote'] ? ' (--no-remote: nothing is asked of the remote)' : ''}${first.keys.fault ? `; NOT HELD: ${first.keys.fault}` : ''}`}`);
+    firstKeys = tracked.fault ? null : holdUnheld({ root: at('.'), entries: tracked.entries, checkedOut: (path) => existsSync(at(path)), sizes, fetch: !a['no-remote'] && sizes !== null });
+    note(`the text files not checked out, for M15's search: ${firstKeys === null ? `NOT LISTED: ${tracked.fault}` : (sizes === null ? `the host's listing was not read, so no size is known: ${firstKeys.unsized.length} of ${firstKeys.absent} are text by name and are not fetched`
+      : `${firstKeys.text.length} of ${firstKeys.absent} are text by name and no larger than ${TEXT_LIMIT_BYTES / 1024 / 1024} MiB by the host's listing${firstKeys.unsized.length ? ` (${firstKeys.unsized.length} more have no size there and are not fetched)` : ''}`) + `; ${firstKeys.missing} of their ${firstKeys.asked} blobs were not in this clone, ${firstKeys.fetched} fetched by name` +
+      `${a['no-remote'] ? ' (--no-remote: nothing is asked of the remote)' : ''}${firstKeys.fault ? `; NOT HELD: ${firstKeys.fault}` : ''}`}`);
   }
 }
 
@@ -1548,9 +1552,9 @@ if (two) {
   // held by name. Nothing is fetched here. What could not be searched is said, and is red unless --no-remote.
   let unheld = null;
   if (absent) {
-    const want = first.keys?.want ?? null;
+    const want = firstKeys?.want ?? null;
     const found = want === null ? null : searchUnheld({ root: at('.'), want, names });
-    unheld = { held: first.keys, found, fault: want === null ? 'the tracked files were not listed in the gate\'s first minutes' : null };
+    unheld = { held: firstKeys, found, fault: want === null ? 'the tracked files were not listed in the gate\'s first minutes' : null };
     if (found) for (const h of found.hits) hits.push(h);
   }
   const unsearched = unheld === null ? 0 : unheld.found === null ? absent : unheld.found.notHeld;
