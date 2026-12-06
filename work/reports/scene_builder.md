@@ -3,15 +3,17 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## T50, THE CHILD FOR no-wait: THE GROUND LOOK BY A MADE RIDE (ceaa4843) (written Dec 6, 12:14 AM MT by my clock; a hand-in)
+## T50, THE CHILD FOR no-wait: THE GROUND LOOK BY A MADE RIDE (6161514b) (written Dec 6, 12:14 AM MT by my clock; a hand-in)
 
-Branch agent/scene-cap, sha ceaa484377da54097236d3059fa5702bf6ae3907: 816f2b91 and one commit, of
-tests/scenes/level/no-wait.test.ts alone. No src. MANIFEST not moved.
+Branch agent/scene-cap, sha 6161514b769035cfe114a085611911032ec1365c: 816f2b91 and two commits, of
+tests/scenes/level/no-wait.test.ts alone (ceaa4843 the cure; 6161514b one comment of it, which said more of
+the stored ride than was measured). No src. MANIFEST not moved.
 
 - WHAT IT WAS: "the ground cap" played replays/la1-1-all-seed-0.json to its first ground look. On the union
   of the trial (816f2b91 + weapons e31796fc + marks e2cf0d99 with DV70) the stored inputs play another ride:
-  it stops at tick 23,705 in a hand of cards no stored input answers and shows no ground look in its 39,365
-  steps (MEASURED, 12:07 AM, a line of the test's own printed and taken out again): l.286, `expected null
+  it shows no ground look in its 39,365 steps, and after them a hand of cards is up and its clock stands at
+  tick 23,705 (MEASURED, 12:07 AM, a line of the test's own printed and taken out again; WHY it plays so is
+  UNKNOWN): l.286, `expected null
   not to be null`.
 - WHAT IT IS: the ride is begun anew: the stored ride's start, seed and cap row, with the first weapon of
   GROUND_SHAPE_LOOKS that is no mutation line (the Censer) carried from the start, stepped by the real rules
@@ -25,9 +27,10 @@ tests/scenes/level/no-wait.test.ts alone. No src. MANIFEST not moved.
 - MEASURED: `npx tsc --noEmit -p .` exit 0. The file on the union (0.75 by DV70): 1 file, 5 passed, 12:09
   AM, 4 s (it was 1 failed, 4 passed there). The file on scene-cap as the data stands: 5 passed; with the
   one line of 0.75 laid over src/data/settings.json, committed nowhere, put back: 5 passed.
-  `nice -n 15 npx vitest run tests/scenes` on ceaa4843, alone, 12:10:32 to 12:14:06 AM: 151 files, 810
-  passed, 0 failed, 0 skipped. Disk 3,329 MB free.
-- NOT RUN on ceaa4843: the quick list, the build, the whole npm test (a test file alone moved; their figures
+  `nice -n 15 npx vitest run tests/scenes` on 6161514b, alone, 12:15:03 to 12:18:38 AM: 151 files, 810
+  passed, 0 failed, 0 skipped (and the same figures on ceaa4843, 12:10:32 to 12:14:06 AM). The file's run on
+  the union was of ceaa4843's code; 6161514b differs from it by the comment. Disk 3,329 MB free.
+- NOT RUN on 6161514b: the quick list, the build, the whole npm test (a test file alone moved; their figures
   stand as measured on af213ec0).
 - RED FIRST: the red is the test as it stood, on the union and on the lead's dry join d951385d; on scene-cap
   alone it was green, so no red commit stands on the branch.
