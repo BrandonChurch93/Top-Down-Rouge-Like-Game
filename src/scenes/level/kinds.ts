@@ -1406,6 +1406,34 @@ export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: A
  */
 export const BREATH_FROM_THE_MUZZLE: readonly [look: string, shape: 'sector'] = ['mutation_frost', 'sector'];
 
+/** The Pyre Nova: the look of its shapes, the weapon's id (src/sim/weapons/pyre_nova.ts), plain and evolved alike. */
+export const PYRE_LOOK = 'pyre_nova';
+
+/**
+ * The knight's weapons' shapes that lie ON THE GROUND UNDER THE DANGER MARKS, each by its look and the kind
+ * of its shape (the effects' painter's ask of Dec 6, 2026, 2:18 AM MT, next in the scene's order by the
+ * lead's mail of 3:15 AM MT: the Pyre Nova's ring "ON THE GROUND ... after the floor and before the first
+ * mark's fill, so under every hazard's fill and under every body, the knight's too"): the Pyre Nova's ring,
+ * the band the rules show for its whole growth (pyre_nova.ts, `show`), plain and evolved alike (one look),
+ * live and kept alike. It is listed where the Level Up ring is (RINGS_UNDER_THE_MARKS): no danger mark is
+ * ever under it.
+ * It is NOT of the ground looks' one capped layer (GROUND_SHAPE_LOOKS; view.ts, isGroundLook): that layer
+ * lies over the marks, and the ask is under them.
+ * PICK (no plan line names the ring's place: game-plan/BALANCE-weapons.md l.422 to l.465 gives its rules and
+ * l.1211 the ground effects' cap): the ask as it is worded; the row is the look WITH its kind, so a shape of
+ * another kind under that look (the rules lay none) stays over the bodies as every other shape. The fusion's
+ * ring (frostfire_maelstrom, which reads the same band) is not asked and not moved. To undo: drop the row.
+ */
+export const SHAPES_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [PYRE_LOOK, 'ring'],
+];
+
+/** True for a weapon's shape of that look and kind that is listed on the ground under the marks (SHAPES_UNDER_THE_MARKS). */
+export function isShapeUnderTheMarks(look: string, shape: string | undefined): boolean {
+  for (const [l, s] of SHAPES_UNDER_THE_MARKS) if (l === look && s === shape) return true;
+  return false;
+}
+
 /** True for a weapon's shape of that look and kind that is listed under the knight (SHAPES_UNDER_THE_KNIGHT). */
 export function isShapeUnderTheKnight(look: string, shape: string | undefined): boolean {
   for (const [l, s] of SHAPES_UNDER_THE_KNIGHT) if (l === look && s === shape) return true;
