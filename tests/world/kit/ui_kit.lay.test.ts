@@ -127,7 +127,11 @@ const TODAY: Record<string, string> = {
 // (c) and (e), Dec 6, 2026, 9:12 AM MT: on the joined head of T52 (trial/t52 797e7172) both rows hold in every
 // cell: the composer's rules that rode that round lay the word between a strip's two studs and the group on its
 // face's middle. The red that said so: assets-src/ui-kit/red/, KIT 67.
-const CURED: string[] = ['c', 'e'];
+// (r), Dec 6, 2026, 11:10 AM MT (the builder of the composer's rule, G3, by the lead's word of 3:36 AM MT that the
+// letter is added in the curing commit): the strip "Escaping" stands 2 times its word's size high (the register's
+// `words_tall` on bar.escape.track, read by the composer: src/ui/strip-words.ts `tallPlates`, commit 446d9fc13), and
+// the row holds in every cell at Text 100 and 150. The red that said so: tests/ui/words-tall.test.ts.
+const CURED: string[] = ['c', 'e', 'r'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   const measured = new Map<string, Measured>();
