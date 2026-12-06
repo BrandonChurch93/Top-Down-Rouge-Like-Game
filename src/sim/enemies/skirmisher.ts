@@ -4,8 +4,9 @@
 // The LA8 Cantor's cardinal ray (l.603) and the land rules that hang on a Bolt's end (l.537, l.570, l.592)
 // are not built: a body whose card they are plays the plain card of its form.
 // A shot ends at the first wall and at a standing Sand Ridge (shotStops, openLen: l.246, l.257, l.268, l.564).
-// NOT BUILT of the pool: "Recheck the safe route at that lock" (l.266: the way out rule, l.39); the ring
-// "clipped against solid terrain" (l.266); "A boss boundary cancels both"
+// The pool's ring is "clipped against solid terrain" (l.266) by the contract's key of the walls (poolsFollow).
+// NOT BUILT of the pool: "Recheck the safe route at that lock" (l.266: the way out rule, l.39);
+// "A boss boundary cancels both"
 // (l.269); "A regular reveal teaches one pool before mixing it" (l.272). The other two carriers of the
 // Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse) are landrule.ts's; the three share one cap.
 import { atan2, cos, hypot, sin } from '../../core/math';
@@ -299,6 +300,12 @@ function poolsFollow(state: State, ctx: Ctx, host: Host): void {
       // of the hazard writes the word"; the contract's DANGER_MARK_KINDS, 'patch'): the pool's own disc,
       // from the tick it is warned. No Hazard.group: it is its cast alone.
       mark: { kind: 'patch', shape: { ...pool }, from: state.clock.tick },
+      // "Clipped against solid terrain" (l.266): the contract's key on a circle; its middle is where the
+      // glob stopped, clear of the wall that stopped it by the glob's own half width (openLen).
+      // PICK (ENEMIES-behaviours.md l.266 says "solid terrain" and names no class of a solid): the solids
+      // the contract's key is cut by, a map's wall and a gate as the wall (clip.ts, clipWalls), as the
+      // Sapper's blast. To undo: this one line, and another word of Hazard.clip when the contract holds one.
+      clip: 'walls',
       own: { hand: POOL, rule: DEPOSIT, stays: true },
     });
     restSite(state, ctx, { id: held.ownerId }, DEPOSIT, undefined, pool, endAt, ring.id);
