@@ -8,6 +8,7 @@ import type { HandCard, State } from '../../sim/contract/index';
 import { bindHud, byKey, each, kids, setPips, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
+import type { RunUiFacts } from '../run-moments';
 import { needOf } from '../own-words';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
@@ -652,8 +653,25 @@ export function handFits(elements: LayoutElement[], ctx: BindContext, tell: (sta
   if (ctx.state !== null) bindHand(elements, { ...ctx, state: ctx.state }, tell, seen);
   return seen;
 }
+/** The dim layer over live play, by its word in a layout file (src/data/ui/styles.json `dim_layer_play`). */
+const PLAY_DIM = 'play';
+/**
+ * THE FIELD'S LIGHT UNDER THE HAND (kit/addenda/037 rule 11, "the field dims to 40%"; the ruling mailed by the
+ * cards and chests builder, Dec 6, 2026, 10:22 AM MT: "UNDER LEVEL UP THE FIELD KEEPS level_up_field_light ...
+ * OF ITS LIGHT ... styles.json dim_layer_play ... STAYS for every other overlay"). The hand's dim layer is told
+ * the light of this picture: the moment's own share where the app counts one (`RunFacts.handMoment`, its
+ * `parts.field`: whole on the hand's first step, coming down through the entrance, returning in the choice),
+ * and the setting itself where none is counted (a driven page, a still, a tool), so that the hand at rest is
+ * one picture on every page. No rule is worked out here: a share is laid, or a setting read by its name.
+ * The Banish prompt stands over the same hand and keeps the hand's layer as it is under the prompt's own.
+ */
+function dimHand(elements: LayoutElement[], ui: BindContext['ui']): void {
+  const light = (ui as RunUiFacts).handMoment?.parts.field ?? settingNumber('level_up_field_light');
+  for (const el of elements) if (el.dim === PLAY_DIM) el.light = light;
+}
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;
+  dimHand(elements, ctx.ui);
   if (state === null) return;
   if (ctx.screen === 'banish_confirm') bindBanish(elements, { ...ctx, state }); else bindHand(elements, { ...ctx, state });
 };

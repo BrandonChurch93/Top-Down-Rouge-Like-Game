@@ -1120,7 +1120,10 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
       const key = el.dim === true ? 'dim_layer' : `dim_layer_${el.dim}`;
       const row = st[key] as { color: string } | undefined;
       if (!row) throw new Error(`The layout asks for the dim layer "${key}", which styles.json does not hold.`);
-      items.push({ kind: 'rect', rect: whole, fill: must(row.color), stroke: null, strokeW: 0, radius: 0, alpha: a });
+      // A layer told the light its ground keeps (`light`, a binder's word on a frame of a moment) is its style's
+      // colour as strong as the light that is gone; told none, it is the style's own.
+      const paint = must(row.color);
+      items.push({ kind: 'rect', rect: whole, fill: el.light === undefined ? paint : { color: paint.color, alpha: 1 - el.light }, stroke: null, strokeW: 0, radius: 0, alpha: a });
       for (const f of found) f.covered = true;
     } else {
       const shape = el.shape === 'ellipse' ? 'ellipse' : el.shape === 'ring' ? 'ring' : 'rect';
