@@ -1,5 +1,85 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 61: TWO TESTS OF THE FRAME FOR T51: A RIDE INTO THE GIANT PACK FLANKER ON THE REAL LOOP; A BOSS'S PART LEAVES WITH ITS BOSS (Dec 6, 2026, 12:57 AM MT)
+
+HEAD OF THE CODE: agent/boss-39 ff4d32d75e8bb6714f32be6f76d2fcf8c0b9a128. It holds main
+054cb0eab64119687111e5304adfd9751b198574 (the stick round) and the contract's agent/contract-t50 f9681fcd, each
+by a merge (MEASURED 12:57 AM, `git merge-base --is-ancestor` of each, exit 0). Main had not moved at
+12:55 AM (MEASURED, git fetch origin main). IT DOES NOT HOLD THE TRIAL'S HEAD of T50 (origin trial/t50
+b3531f06, the lead's mail of 12:54 AM): nobody builds on a trial's branch; the main of T50 is merged when
+the lead says it moved.
+This report is one commit on top and moves no code. NO RULE MOVES: no file of src/ differs from my T50 sha
+e36a51a2 by a commit of mine (MEASURED: `git diff --quiet e36a51a2 ff4d32d7 -- src`, exit 0). src/data/MANIFEST.json
+not moved by me. Two new files, both tests of my folder (commit ff4d32d7).
+
+THE LEAD'S ROWS (mail of 12:21 AM MT Dec 6): (a) the first item of my own NOT DONE list that needs no T50 on
+main: "no ride with a Giant Pack Flanker played across the word but the tests of my folder" (J 59); (b) the
+giants painter's line, a boss's part says how it stands and dies with its boss.
+
+(a) tests/sim/boss/giant-flanker-ride.test.ts, 2 tests (the bed's two seeds):
+- The level is found in the data: the first land's first level whose list holds a giant made of the Pack
+  Flanker. It is ridden FROM ITS FIRST STEP on every real module (createSim on buildModules) by the bed's
+  every-tick rider, with no switch of a test: no clock set, no health filled, no body placed. The wave clock
+  brings the warning and the ring.
+- HELD on every step of the fight: no hazard of the boss's says 'lane'; every hazard whose attack is the
+  kit's name of the Giant Cut-in or of the Pounce Chain says 'chevrons'; the bed's eventFaults finds nothing.
+  HELD at the end: the ride came to the fight, not before the tick of the fight's atS; each of the two cards
+  told at least one lane.
+- NOT HELD: the bed's faults of the STATE (its function is not exported; eventFaults alone is); that the giant
+  dies; a count of the lanes.
+- MEASURED 12:29 AM, `nice -n 10 npx vitest run tests/sim/boss/giant-flanker-ride.test.ts`: 2 passed, 48.95 s
+  (/tmp/g102-green.log). SHOWN RED with `WAY_A` of src/sim/boss/index.ts turned back to 'lane', uncommitted:
+  2 failed of 2, "tick 18423: hazard 105 (Giant Cut-in) says lane" (seed 20261202), "tick 18381: hazard 85
+  (Giant Cut-in) says lane" (seed 20261203) (/tmp/g102-red.log); the line was then restored by git checkout.
+- STATED, a probe of mine that no test holds (the probe file is deleted): on those two seeds the fight began
+  at tick 18,180 and the giant was killed at ticks 22,313 and 29,091; 4 and 13 lanes of the Cut-in, 16 and
+  43 of the Pounce Chain were laid. The file's time limit is its own named number, REAL_LOOP_MS 240,000 ms.
+
+(b) A BOSS'S PART. What is whose, as I read it and as the lead ruled it at 12:27 AM MT ("your picks of lines 1
+to 4 stand"); mailed to the giants painter and the lead at 12:26 AM, lines 1 to 3 to the contract builder and
+the roles' builder at 12:27 AM:
+1. THE WORD is the contract's: Enemy.stand?: { how: 'planted' | 'held' | 'lie'; since: Tick; until?: Tick },
+   absent on a body that is no part and on a part whose maker says nothing, hashed where given. STATED (the
+   contract builder's mail of 12:41 AM): laid on origin agent/contract-t51 2f517e2d, with his pick that the
+   tick `until` is the first that holds it planted. Not merged here; not read by me.
+2. WRITING IT is the roles' builder's (src/sim/boss/warlord.ts): every part is made by a role (addPart,
+   role.ts l.1451; the standard at warlord.ts l.1122) and what the word says lives in the Warlord's bag
+   (planted l.352, toppled l.357, raiseS l.359); the role writes part.facing there already (l.1152).
+3. `until` is absent while he runs to the standard (toBanner), given through the raise (from the tick the
+   heave begins, warlord.ts l.1351), absent on planted and held.
+4. ITS DEATH needs no new word of the rules: the frame's kill already writes the part's own record in
+   state.departed on the kill's tick. The scene reads it on the tick of bossKilled, as it does
+   Departure.blast (src/scenes/level/model.ts l.794 to l.799), and keeps the last word of line 1 it was
+   handed. The scene's part is the lead's to hand.
+MY PART, tests/sim/boss/part-death.test.ts, 6 tests (a middle boss and the level's last; the standard
+planted, lying, held up): on the kill's tick ONE record of the part, whole ({enemyId, body, form 'part',
+owner 'boss', tick, credit false, helper false, weapon null, pos where it stood}, the place a copy); the
+boss's record of the same tick, a kill; the part handed to enemies.remove as 'faded' once and never to
+enemies.kill; no enemyKilled of the part; bossKilled once, of that tick.
+- IT IS A WITNESS, NOT A CURE: the frame held all of it already and no line of src moved. Its first run was 6
+  red of 6 (12:24 AM) for two mistakes OF THE TEST: it looked for the middle boss's enemyKilled among the
+  events (the fixture's enemies.kill is a stub that says none: the call is counted instead), and it asked
+  state.boss null after the last boss (the last boss's fight stays in the state with the clock held
+  'cleared'). Both were wrong readings of mine, mended in the test; no finding of the rules was moved away.
+- MEASURED 12:25 AM, `npx vitest run tests/sim/boss/part-death.test.ts`: 6 passed.
+
+MEASURED ON ff4d32d7 (before its commit, the same files), 12:31 to 12:37 AM MT, nothing of mine beside it:
+`nice -n 10 npx tsc --noEmit` exit 0; `nice -n 10 npx vitest run tests/sim/boss`: 238 files passed, 0 failed;
+4,311 tests passed, 0 failed, 21 skipped, 11 todo (4,343); 344.47 s (/tmp/g103.log). 4.7 GB free.
+OVER THE WEAPONS' AIM PROOF (agent/weapons-aim-proof c6b6d5ce, the forward weapons on the direction last
+ridden: the rule of T50 most likely to move the bed's ride), merged here UNCOMMITTED and then aborted:
+MEASURED 12:56 to 12:57 AM, tsc exit 0; `nice -n 10 npx vitest run` of the two new files: 2 files, 8 passed.
+NOT MEASURED over the trial's head itself: a scratch merge of it asked for blobs I do not hold (2,008 objects
+missing, MEASURED by git rev-list --missing=print), and I did not fetch them beside the trial with 4.7 GB
+free. So: the real-loop test is UNKNOWN on the joined tree of T50 until that main is merged here.
+NOT RUN: the whole `npm test` and `npm run build` on this head: no file of src moved since my whole run of T50
+(dee740d0, 22 reds, none of my folder: J 59 and J 60 above).
+
+PICKS: 0 new (MEASURED: `git diff origin/main HEAD -- src/sim/boss tests/sim/boss | grep -c "^+.*PICK"`, 0).
+
+NOT DONE: no pixel of the word 'chevrons' run by me; the word `stand` is not read or written by the frame
+(not the frame's); the rows of J 58's NOT DONE list below stand as they are.
+
 ## J 59 and J 60: THE WORD CHEVRONS ON A GIANT'S LANES OF WAY A; elites-t0.test.ts BY THE WORLD'S CLOCK (Dec 5, 2026, 11:07 PM MT)
 
 HEAD OF THE CODE: agent/boss-39 5726f6c84e415f0078d1a6aa31578a989f761d2c. It holds main
