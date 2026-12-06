@@ -2,6 +2,30 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WHERE EACH WEAPON STRIKES AGAINST THE WAY HE RIDES: the ten of a first run and the Unbroken Charge (for Brandon; Dec 6, 2026)
+
+Written at 00:22 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No line of src or tests in this rev. The order: the lead's mail of 12:21 AM MT. The ten: work/SAMPLE-MAP.md l.57 (`greatsword, knight_lance, spiked_flail, longbow, fireball, frost_horn, iron_bulwark, thunder_bell, censer, blight_curse`).
+
+READ from the plan (STATED) and MEASURED on my tree `5bdf3e339b325cdd3fe8aa28f9b184d9a28afcde`, as the data stands, 00:22:03 to 00:22:12 MT, alone: `npx vitest run` of greatsword, knight_lance, spiked_flail, longbow, fireball, frost_horn, iron_bulwark, thunder_bell, censer, blight_curse, fusions, facing_turned and aim_proof (.test.ts of tests/sim/weapons): 13 files, 510 tests, 510 passed, 0 failed. Each test named below is one of the 510 and green. "The way he rides" is the last direction ridden, kept while he stands, to the right at a run's start (SYS l.92).
+
+| the weapon | where it strikes | in plain words | the plan | the test that holds it |
+|---|---|---|---|---|
+| Greatsword | FORWARD | two cuts across his front, the left side first, then the right; evolved, every third cut is a full circle round him | SYS l.144; WPN l.124 | facing_turned (greatsword, rank 1 and evolved, five directions); greatsword.test.ts l.91 |
+| Knight's Lance | FORWARD | a straight lane ahead; after riding straight it couches and pierces the whole lane | SYS l.145; WPN l.125 | facing_turned (knight_lance); aim_proof (ridden on the real loop); knight_lance.test.ts l.52, l.61 |
+| Spiked Flail | AROUND HIM | a ball that circles him without stopping and hits whatever stands on its circle, on any side; the way he rides sets only where the ball starts | SYS l.146; WPN l.126 | spiked_flail.test.ts l.38; facing_turned (spiked_flail) |
+| Longbow | AT THE NEAREST FOE | the arrow flies at the nearest foe wherever it stands, ahead of him or not | SYS l.147; WPN l.127 | longbow.test.ts l.52 |
+| Fireball | AT THE DENSEST GROUP | the ball lands where the foes stand thickest in reach, not on the nearest and not ahead; the blast stays where it lands | SYS l.148; WPN l.128 | fireball.test.ts l.55 |
+| Frost Horn | FORWARD | a cone of wind that opens ahead, half its angle to each side | SYS l.151; WPN l.131 | frost_horn.test.ts l.86, l.98; facing_turned (frost_horn) |
+| Iron Bulwark | AROUND HIM | a wave that grows outward from him to every side and pushes foes away from him | SYS l.153; WPN l.133 | iron_bulwark.test.ts l.85, l.101 |
+| Thunder Bell | AT THE NEAREST FOES | one bolt on each of the nearest foes, working outward from him | SYS l.155; WPN l.135 | thunder_bell.test.ts l.94 |
+| Censer | AROUND HIM | a ring of smoke close round him that goes with him and hits what stands inside | SYS l.158; WPN l.138 | censer.test.ts l.94, l.121 |
+| Blight Curse | AT THE NEAREST FOE | strikes the nearest foe, then jumps from foe to the next nearest | SYS l.160; WPN l.140 | blight_curse.test.ts l.115, l.160 |
+| Unbroken Charge | FORWARD and AROUND HIM | the Lance's jab and couched lane ahead; every attack that hits sends one wave out round him | SYS l.223; WPN l.1099 to l.1101 | facing_turned (unbroken_charge); fusions.test.ts l.63 |
+
+- BEHIND HIM and WHERE IT WAS LAID: none of these eleven. Of the weapons found later, the Iron Snares are laid behind him and stay where they were laid (SYS l.154).
+- ONE THING A PLAYER MAY READ AS HIS WEAPON AND IS NOT: carrying any Fire weapon (the Fireball is the one of the ten) opens the Fire line's first stage, a burning trail laid behind him where he has ridden (SYS l.317; BALANCE-build.md l.149). It is the mutation line's, by its own rule.
+- So of the ten, three strike the way he rides (Greatsword, Lance, Frost Horn), three strike all round him (Flail, Bulwark, Censer) and four pick their own target (Longbow, Thunder Bell and Blight Curse the nearest; Fireball the thickest group).
+
 ## THE WAY FORWARD: the forward weapons take the last direction ridden (the aim proof handed in for T50; Dec 5 to 6, 2026)
 
 Written at 23:36 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. The orders: the lead's mails of 10:01 PM, 10:05 PM and 10:44 PM MT (addendum 036). Brandon's words of 9:31 PM MT: "I have no way to know where my attack is coming from". The plan's own line: GAME-PLAN-systems.md l.92, "Facing is the last direction ridden; he keeps it while standing still. Forward weapons use it. Each run starts facing right".
