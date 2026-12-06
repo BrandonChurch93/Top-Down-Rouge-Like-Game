@@ -3,6 +3,154 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## T53: my one sha, d297c198 on main 7e5612b0 (12:56 PM MT by my clock, December 6)
+
+The sha: **d297c198ae6c12e2779d4cb82067726e8283450e** (agent/scene-line-wall). Merged in it, each by `git merge` (no rebase, no
+force; every merge commit ends with the trailer): main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (since 8f2011fd), the
+contract builder's 1a559bc9525187d6a3c7cbbd7ebf84b1bd32a194, the effects painter's 07cdd9917888deb598a009297fe3491cb09aabc4
+(over his c4e61a97, by the lead's word of 12:16 PM), the marks painter's MARKS 67 53f92b12b37a737718528bb884295e61abe4da33
+(over 164e09ab and 25065972, by the lead's words of 12:10, 12:16 and 12:29 PM), the sheets builder's pack
+97e6985bc9447791e22abff5673c2fee8d951f6a (the lead's 12:29 PM; with it bodies fb7aa504, knight 89f93902, floors 111bb7b3). src/data/MANIFEST.json: not moved by me.
+
+### What it holds (a line a thing)
+- Way A, the aura of a held enemy's bar (the lead's 10:23 and 10:56 AM): built; its sheet TAKEN AS BUILT (11:54 AM),
+  the one dash that meets a neighbour's bar on the computer's steps 0 to 2 a NAMED LIMIT of the lead.
+- The effects painter's two rows (handed in earlier, on d3af5865 and before).
+- Addendum 041, the scene's half (c8a370b3 red, 8 of 10 failed; ee6dbd24 cure, 10 passed): `hiddenDangers()` on
+  the view names, step by step, the danger marks whose marker shows; `setDrawnOver(rects | null)` tells the scene
+  where the interface is drawn over the window. See "041" below.
+- paintCut.ring (cc1eee81 red, 4 of 5 failed; e0eec44b cure): a ground mark whose grown reach passes the locked
+  ring's face carries the rules' ring on its first listing and on its line's listing (beside the walls' boxes).
+- The five words of a mark kept whole (da7fcdda red, 4 of 5 failed; 383f3d58 cure): sweep.beam, sweep.head,
+  sweep.against.head, cone.front, ring.front, read by the contract's markFrontOf; the front in WorldItem.part with
+  the keys of its word and no other.
+- The data builder's row 1 (cf4d5e3c): `bar_lift_pose_steps`, `bar_lift_ease_steps` read by settingNumber; the
+  typed PICK gone; one test holds the names.
+
+### MEASURED on d297c198 (by my clock; whole runs niced, one at a time)
+- tsc: `npx tsc --noEmit -p .` exit 0, on the merged tree before the commit (12:32 PM) and again after the runs (12:54 PM).
+- The quick (union) list as the data stands (view 0.75), 12:32:49 to 12:46:25 PM: **506 files passed, 0 failed;
+  8,095 passed, 0 failed, 8 expected fail, 56 skipped.** The list: tests/scenes, tests/no-clock.test.ts,
+  tests/world/floors, tests/sim/contract, tests/world/sheets, tests/world/marks, tests/ui/programs-made.test.ts,
+  tests/ui/ride-list.test.ts, tests/world/effects, tests/sim/boss/lords/neutral-marks.test.ts, tests/world/rider,
+  tests/world/bodies, tests/sim/integration/box-readers.test.ts, tests/sim/enemies/elites/cards-window.test.ts,
+  tests/sim/enemies/elites/cleave-window.test.ts, tests/tools/picture-helpers.test.ts,
+  tests/sim/boss/role-kill.test.ts, tests/tools/parts.test.ts, tests/app/death-moment.test.ts,
+  tests/sim/rider/death-moment.test.ts. Beside it: mail read and answered, the log polled; nothing else. Green.
+- With the view of 1.00 laid over src/data/settings.json (`sh /tmp/lay100.sh`; committed nowhere; put back with
+  `git checkout -- src/data/settings.json`, `git status --short` empty after), 12:46:25 to 12:54:09 PM:
+  tests/scenes, tests/no-clock.test.ts, tests/world/marks, tests/world/effects: **276 files passed, 0 failed;
+  3,513 passed, 0 failed, 8 expected fail, 3 skipped.** Beside it: one mail read; nothing else. Green.
+- `npm run build`: exit 0 (12:54:09 to 12:54:24 PM); dist 942 files, 144,807,731 B; 0 outside addresses that
+  could be loaded. (The build's check of the approved pictures says NOT CHECKED in a sparse clone: 172 of 172
+  files of references/approved are not checked out here; the check is not weakened, it is not run by me.)
+- Picks: `node tools/picks.mjs` 2,638 picks in 564 files in the whole tree (work/PICKS.md put back with
+  `git checkout -- work/PICKS.md`); in my two folders 244 lines with the word in 42 files (`rg -c`).
+- Free disk: 1,773 MB after the runs (2,155 MB before the sheets builder's pack was fetched by its full sha at
+  12:31 PM, before the lead's disk rule of 12:32 PM reached me; no temp pack left). Under 3 GB: no new clone
+  or tree; I stop under 1 GB.
+- THROWN AWAY, both times named: a union run on 5c3884ff (12:12:04 to 12:24:54 PM: 499 files, 3 failed; 5
+  failed tests: sweep-beam-wired 3, sheets held 1, sheets passed 1), made before the shas changed; and a union
+  run on 89ff59ad begun 12:26:00 PM and killed by me at 12:31 PM to join the pack. Neither is the hand-in's.
+
+### NOT RUN
+- The whole `npm test` (by the lead's rule: no owner runs it before handing in), bots, the play proof, the gate.
+- No still and no sheet was made on this head.
+
+### NOT DONE, each with its reason
+- The fifth row (the bodies builder's WorldSink row): kit/REQUESTS.md ends at R199 and holds no such row (STATED,
+  read), and the contract's `picture(frame, x, y, sx, sy, rot, tint, alpha, ax?, ay?, add?, cutFoot?)` has no
+  word for it. It waits on the row and the word.
+- The sixth row, `steel_blood_fade_s`: HELD by the effects painter's word of 11:56 AM (his Steel death's shares are
+  tuned for 18 steps; his law "lasts no longer than the death" would go red at 30). My pick stands: ONE life of
+  its own for the death's burst, exported by name, read from the data, when he mails "go 30". Until then the
+  typed `burst: 0.3` of standin-style.ts stands (it is also the line's flash and the chest ring: those keep it).
+- 041's sheet of the phone held sideways: NOT MADE. The marker is laid by the interface ("drawn as the plan's
+  entry chevron is drawn", rule 5), and nobody lays it yet: the scene names the marks, no chevron is drawn. A
+  sheet of the window without the marker would show nothing the addendum asks. It is owed when the app builder
+  reads `hiddenDangers()`.
+- The Lance's kept band under the bodies (the lead's 12:16 PM): a row of the short round, nothing now.
+- The picture of beam, swing and falcon cut at a map wall's inner face; `weaponFired.way`; the dead fuse's pop
+  (R195); the older backlog rows (Hung Chain A6, pennant size, O1693, the lords' bolt still, the Skylord block
+  row, land 2's O1737, O1741, O1742).
+
+### Reds on the head that are not mine
+None. The three sentences of tests/world/marks/sweep-beam-wired.test.ts that wait on the Sovereign's word
+`sweep.beam` are `it.fails` in MARKS 67 (EXPECTED FAIL until the lords print the word with the widened print; the
+lead's order of 12:16 PM: the word rides the short round after T53). The two reds of tests/world/sheets
+(held.test.ts, passed.test.ts: `fx-keg/puff-soft` not in land 1's pack), which came with the effects painter's
+1abc8480 and which I MEASURED on 5c3884ff, are cured by the sheets builder's pack 97e6985b, merged here on the
+lead's word of 12:29 PM. That merge also brought the code of bodies fb7aa504, knight 89f93902 and floors 111bb7b3
+that his pack stands on: measured here by the list above and by nothing more.
+
+### 041: what is built, and rule 6 in my words
+- Which marks (rule 2): an item of the kind `hazard` on the ground (never a `warning`, never a `shot`), of a
+  strike that hurts (no neutral cue, none that is spent), of no family that has its own entry chevron.
+- Hidden as drawn (rule 3): the share is counted on the middles of a lattice of HIDDEN_GRID by HIDDEN_GRID laid in
+  the mark's own frame, over the paint AS PAINTED (in-mark.ts, inPaintedMark: the card's shape grown by
+  `mark_paint_outset_L`, cut at the walls, its hole read). A place is hidden where it lies outside the rectangle
+  the rules show (State.view) or under a rectangle told by `setDrawnOver`.
+- When (rule 4): share at or over `hidden_hazard_marker_share` AND the true gap from the knight's place to the
+  paint at or under `hidden_hazard_marker_reach_L`; both read from the data, neither typed.
+- RULE 6, WHAT KEEPS IT FROM FLICKERING: NOTHING IS HELD OVER. The marker stands on the step rule 4 names and
+  on no other (rule 8). What is steady is what the two halves are read on: (a) once a step, at the rules' tick
+  (model.ts, tick, after decideGives), never once a picture; (b) on State.view, which no shake moves; (c) on
+  places fixed to the MARK, so a window that slides over a standing mark hides one place after another and never
+  one place twice; (d) on the true gap, so a steady ride away crosses the reach once. Held by the test "rule 6:
+  on a steady ride away the marker comes once and goes once, and no picture between two steps moves it"
+  (tests/scenes/level/hidden-mark.test.ts). A hold of some steps would want a named setting and breaks "on no
+  other": none is laid.
+- NAMED LIMIT: a rider who weaves across the bound crosses it as often as he weaves; nothing damps that.
+
+### paintCut.ring: the cost, as the lead asked (STATED, read in the code; not timed)
+While a ring stands locked: one hypot and one compare a ground mark a picture. One ring object and one cut object
+for the whole model; nothing is made a picture. For a line that the walls cut too, a Map of at most 16 cuts
+(ring and boxes together). With no locked ring: one read of state.boss a picture.
+The word is on EVERY ground mark, any owner, hazard and warning alike (the marks painter's 12:10 PM: "no fewer").
+
+### The lead's question of 11:54 AM (3): the rider's bar and facing mark under the reward card
+YES, inside what the scene already hears; no new door. `state.run.overlay.kind` is in the state, and
+`mountBarHidden` (model.ts) is the ONE rule of the bar and of the facing mark (addendum 036, rule 8). Today it
+rests them in the death moment and under the Revive prompt, and LISTS them under a level-up hand and a chest's
+panel by my PICK (mount-bar.ts l.16 to l.22: a bar that went out and came back would blink at every level). To
+rest them under a chest's panel is one condition and one test. MY PICK: under the chest's panel alone; the
+level-up hand as it stands. Not built: it waits on the lead's word.
+
+### PICKS of this stretch
+2,638 in 564 files in the whole tree; 244 lines in 42 files of mine. New in this stretch:
+- HIDDEN_GRID = 24 (hidden-mark.ts): the fineness of the share's count; the scene's own, no number of the game.
+- `hasEntryChevron`: a family that has a chevron has it on ANY step of the mark (the interface's own list,
+  src/ui/edge-marker.ts eventMarks, read by a test).
+- `setDrawnOver(rects | null)` takes shares of the window (as the contract's HudRect), null where not told.
+- No hold in rule 6 (above).
+- paintCut.ring on every ground mark (any owner, hazard and warning).
+- A beam with a printed mark is a ground mark and no missile (footprint.ts isShot, as it stood; said again).
+- FORMS_OF_KIND stays a PICK (the lead's standing word).
+
+### NEEDS (what the scene cannot see or do alone)
+- The top strip's drawn pieces are counted only once the app calls `setDrawnOver` each time they change; until
+  then a mark under the strip is counted as seen. QUESTION: who lays the chevron? MY PICK: the app builder reads
+  `hiddenDangers()` and lays it where the plan's entry chevron is laid; I build on that.
+- The paint outside a locked ring's fence still counts as paint in the hidden-mark share: not accounted. MY
+  PICK: leave it (a boss's ring is on screen; the cut paint lies outside the ring where no rider rides).
+- A bent bolt of several hazards (the second boss roles' builder's question of 12:20 PM): the scene lists each
+  piece as a shot of its own; one drawn bolt wants a word of the CONTRACT on Hazard (my pick `pieceOf`), not the
+  bag. Answered to him 12:26 PM; a row of T54 if the lead gives it.
+
+### Open QUESTIONS carried, each with my pick (named again as ordered)
+- The damage figure on a lifted bar: later.
+- The first picture of a hold shows two eighths: leave.
+- The neighbour's bar touched by the aura's dash: NAMED LIMIT by the lead (closed).
+
+### Slips of mine in this stretch (said plainly)
+- Three mails stamped with a time I had not just read: the 9:59 AM mail stamped 10:02; the 11:27 AM mail to
+  the data builder stamped 11:29, unread; the 11:38 AM mail stamped a minute after the last read.
+- c8a370b3 (the red of 041) made `decideHidden` not private so that tsc held while nothing called it; the
+  cure made it private again.
+- My line of 12:11 PM to the lead named the three of sweep-beam-wired as waiting on the lords' builder; by the
+  lead's order of 11:59 AM to him (not known to me then) the word is not printed in T53: no debt of his.
+
+
 ## The film of the death moment on T52's joined head, and my tests on it (9:29 AM MT by my clock, December 6)
 
 The joined head: trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06, tree 810cb2678973854ca7ef8126934790d49d2be636
