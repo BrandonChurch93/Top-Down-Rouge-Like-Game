@@ -21,7 +21,7 @@
 //  P2. Quick Chests turned on in mid show is a Skip on that step (rule 9);
 //  P3. Reduce Motion turned off again in mid show brings no moving moment back (rules 10 and 11);
 //  P4. asked after its end the player answers nothing more: the end is told once.
-import { chestShow } from './index';
+import { chestShow, momentAt } from './index';
 import type { Ask, Chosen, Cue, GoldWord, MomentName, Show, ShowData } from './index';
 
 /** What the app knows as a part begins: at `chestOpened` (`chosen` none) and at a `chestChoice`. */
@@ -153,11 +153,43 @@ export function moved(player: Player, settings: Settings): Player {
   };
 }
 
+/** The gold on a step (rule 3). */
+function goldOn(show: Show, word: GoldWord, step: number, whole: number): Now['gold'] {
+  if (word === 'none') return { word, figure: null };
+  const first = show.gold.first, last = show.gold.whole;
+  if (word === 'stops' || first === null || last === null || step >= last) return { word, figure: whole };
+  // PICK P1 (kit/addenda/030, rule 3: "The figure counts from 0 through moment 4 and stands at the chest's
+  // whole gold ... at the last lock's end"; no line says how it climbs between): evenly by the steps, rounded
+  // down: 0 on the first lock's first step, and the whole on the step after the last lock's last.
+  return { word, figure: Math.floor((whole * (step - first)) / (last - first)) };
+}
+
 /**
- * STAND-IN, RED FIRST (the lead's order of Dec 5, 2026, 8:27 PM MT): the player is not built. Each asking
- * answers nothing and ends nothing, so tests/app/chest-show/player.test.ts is red on it.
+ * One counted step asked: what it shows and sends, and the player to keep for the next. The app asks once a
+ * step that counts and never on a step Pause or a lost controller holds. The step whose answer carries `end`
+ * is the part's last asking.
  */
 export function asked(player: Player, data: ShowData): { player: Player; now: Now } {
-  chestShow(player.ask, data);
-  return { player: { ...player, over: true }, now: { step: player.step, moment: null, cues: [], fades: [], gold: { word: 'none', figure: null }, flash: false, rays: false, end: null } };
+  const show = chestShow(player.ask, data);
+  const step = player.step;
+  const drawn: GoldWord = show.gold.whole === null ? 'none' : 'stops';
+  // PICK P4 (the lead's order of Dec 5, 2026, 8:27 PM MT, "asked each counted step"; no line says what an
+  // asking after the end answers): nothing more. The end and its cues are told once, so an asking too many
+  // sends no cue twice and stops nothing.
+  if (player.over) return { player, now: { step, moment: null, cues: [], fades: [], gold: goldOn(show, drawn, step, player.gold), flash: false, rays: false, end: null } };
+  const moment = step < show.steps ? momentAt(show, step) : null;
+  if (step < show.steps && moment === null) throw new Error(`The chest's show holds no moment at step ${step} of ${show.steps}`);
+  const cut = show.cut !== null && show.cut.at === step ? show.cut : null;
+  const begins = moment !== null && moment.first === step ? moment.cues : [];
+  const now: Now = {
+    step,
+    moment: moment === null ? null : { name: moment.name, place: moment.place, step: step - moment.first, steps: moment.steps },
+    cues: [...(cut === null ? [] : cut.cues), ...begins],
+    fades: cut === null ? [] : [...cut.fades],
+    gold: goldOn(show, moment === null ? drawn : moment.gold, step, player.gold),
+    flash: show.flashes.includes(step),
+    rays: show.rays && moment !== null && moment.name === 'peak',
+    end: moment === null ? { ...show.then, cues: [...show.then.cues] } : null,
+  };
+  return { player: moment === null ? { ...player, over: true } : { ...player, step: step + 1 }, now };
 }
