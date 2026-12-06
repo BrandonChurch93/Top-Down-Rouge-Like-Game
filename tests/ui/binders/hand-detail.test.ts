@@ -18,7 +18,7 @@ import type { HandDetail } from '../../../src/ui/binders/hand-detail';
 import { bind } from '../../../src/ui/binders/level_up';
 import { LINES } from '../../../src/ui/binders/stable';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { needOf, widths } from '../../../src/ui/own-words';
+import { LINE_HEIGHT, needOf, widths } from '../../../src/ui/own-words';
 import { nameOf, words } from '../../../src/ui/words';
 import { makeCore, toHand } from '../../app/helpers';
 import { carried, FAMILIES, G2_READS_FILES_MS, importsOf, laps, said } from './g2-kit';
@@ -220,27 +220,33 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     }
   }, G2_READS_FILES_MS);
 
-  it('A TOOL\'S PLATE RESTS AS THE SHEET DOES, as far as it may give (its foot by a line of its words, its top by their height): its top and its foot cut through no row of words and no other tool of the hand under it where such a rest lies within that, and through the fewest where none does; its foot rests as near over its tool as that lets it, then its top as near its lines; its words stand together in its middle', () => {
+  it('A TOOL\'S PLATE RESTS AS THE SHEET DOES, as far as it may give (its foot by a line of its words, its top by their height): its top and its foot cut through no row of letters, no small picture and no other tool of the hand under it where such a rest lies within that, and through the fewest where none does; its foot rests as near over its tool as that lets it, then its top as near its lines; its words stand together in its middle', () => {
     // The lead's ruling of Dec 6, 2026, 2:16 PM MT on the fault "the tool's caption lies over the last line of
     // the card above it": "it rests as the sheet does, its top on a border of a line of the card above; red first".
     interface Span { name: string; x: number; right: number; top: number; foot: number }
     const spanOf = (el: LayoutElement, x = NONE, y = NONE): Span => ({ name: el.name, x: x + el.box![X]!, right: x + el.box![X]! + el.box![W]!, top: y + el.box![Y]!, foot: y + el.box![Y]! + el.box![H]! });
     const shownKids = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => k.hidden !== true && k.box !== undefined);
-    /** The rows of words of a thing: each a line high, as many as its words need in its width, set in its box as the composer sets them. */
-    const rowsOf = (el: LayoutElement, x: number, y: number, file: Carried['file']): Span[] => {
+    /**
+     * What a thing shows that an edge may not cut. Its rows of words: as many as its words need in its width, set
+     * in its box as the composer sets them, each as high as its letters (the leading between two rows is air, and
+     * an edge may stand in it). A small picture (a pip, a picture beside a line: no taller than `tall`, a tool), whole.
+     */
+    const rowsOf = (el: LayoutElement, x: number, y: number, file: Carried['file'], tall: number): Span[] => {
       const own: Span[] = [];
+      const whole = spanOf(el, x, y);
       if (said(el) !== '' || el.name_id !== undefined) {
-        const whole = spanOf(el, x, y);
         // Where the rows are not sure (words beside an icon, words that ask more than their box), the whole box stands for them.
         const need = el.icon === undefined ? needOf(el, file) : null;
         if (need === null || need.lines < ONE || need.height > whole.foot - whole.top + DUST) own.push(whole);
         else {
           const air = whole.foot - whole.top - need.height;
           const first = whole.top + (el.valign === 'top' ? NONE : el.valign === 'bottom' ? air : air / (ONE + ONE));
-          for (let n = NONE; n < need.lines; n++) own.push({ ...whole, name: `${el.name} row ${n + ONE}`, top: first + (n * need.height) / need.lines, foot: first + ((n + ONE) * need.height) / need.lines });
+          const high = need.height / need.lines;
+          const lead = Math.max(NONE, high - high / (el.line_height ?? LINE_HEIGHT)) / (ONE + ONE);
+          for (let n = NONE; n < need.lines; n++) own.push({ ...whole, name: `${el.name} row ${n + ONE}`, top: first + n * high + lead, foot: first + (n + ONE) * high - lead });
         }
-      }
-      return [...own, ...shownKids(el).flatMap((k) => rowsOf(k, x + el.box![X]!, y + el.box![Y]!, file))];
+      } else if (shownKids(el).length === NONE && (el.picture !== undefined || el.part !== undefined) && whole.foot - whole.top <= tall + DUST) own.push(whole);
+      return [...own, ...shownKids(el).flatMap((k) => rowsOf(k, x + el.box![X]!, y + el.box![Y]!, file, tall))];
     };
     const faults: string[] = [];
     let moved = NONE;
@@ -250,8 +256,8 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     for (const h of hands) {
       const over = h.elements.slice(h.elements.findIndex((el) => el.name === PAGE) + ONE).filter((el) => el.hidden !== true && el.box !== undefined);
       for (const tool of h.tools) {
-        // What the hand lays under a tool's plate: every other tool, whole, and every row of words.
-        const things: Span[] = over.filter((el) => el.name !== tool.name).flatMap((el) => (isTool(el) ? [spanOf(el)] : rowsOf(el, NONE, NONE, h.of.file)));
+        // What the hand lays under a tool's plate: every other tool, whole, every row of words and every small picture.
+        const things: Span[] = over.filter((el) => el.name !== tool.name).flatMap((el) => (isTool(el) ? [spanOf(el)] : rowsOf(el, NONE, NONE, h.of.file, tool.box![H]!)));
         for (const off of [false, true]) {
           const dimmed: Laid = { ...h, elements: structuredClone(h.elements) };
           const mine = dimmed.elements.find((el) => el.name === tool.name)!;
