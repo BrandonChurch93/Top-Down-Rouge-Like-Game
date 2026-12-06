@@ -4,6 +4,115 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 44 (A SWEPT CONE'S EDGE for Castellan Vane's V1 and V5; the mapper's row O1474; HAND-SET sheets first, nothing wired) (Dec 6, 2026, 3:10 AM MT)
+
+The lead, 2:39 AM MT Dec 6: "do not wait: take the first OPEN row of the mapper's rev 142 ... in your own area
+that needs no landed main, no take beyond your leave and no file of another owner, and begin it." TAKEN: O1474
+(Castellan Vane's marks are drawn as the generic mark), its first piece: the cones of V1 Gate Sweep and V5 Banner
+Reversal. One low line named the row to the lead at 2:42 AM.
+
+Branch `agent/world-marks-vane`, off the ONE sha's branch (agent/world-marks-weight 200d59ac, which holds the
+trial's head b3531f06 by merge 6b54d222). IT DOES NOT RIDE THE ONE SHA of the soft edge and the weight cure: a
+sheet to the lead first (his ruling of Dec 5, 3:56 AM), and nobody builds on it.
+
+THE PLAN (read in the tree, each line checked against the file):
+- game-plan/ENEMIES-lords.md l.64 (V1): "Tell: Cone, 1.25 s. A bright edge sweeps through the fill in the blade's
+  direction"; l.108 (V5): "A pale stripe sweeps in the opposite direction to V1"; l.58: "Expect ... the arc fill
+  to show which side he sweeps"; l.113: "Stay out until the moving fill makes the reversal clear"; l.28: "A swept
+  cone advances its leading edge across the arc"; l.31: "a pale progress front shows time and direction".
+- AGAINST IT: l.32 of the same file: "Cone marks V1/V5/W2/F1 and the A1 and A6 cones ... use a crescent", and
+  GAME-PLAN-settings.md l.135 (one front for every cone, the thin arc about the apex, "accepted as built").
+  Today every cone wears that crescent; it travels OUT from the apex and says nothing of the side.
+
+PICK 75 (mine until ruled; numbers.ts `SWEEP`, with the plan's lines over it): a word of an item's `mark`
+(`sweep`, with `.against` for V5) asks, in the TELL of a cone with no hole and no wider than a half turn, the
+swept edge in the crescent's place: one pale line in its dark surround from the apex to the front's stop, at the
+card's angle from the entering side, turning to the far side with the tell's share; behind it (the lever
+`SWEEP.filled`, true; `.bare` and `.filled` ask a look by name for the sheet) the fill in the core's colour at
+the data's strength, laid once on every place. Reduce Motion: the chevrons' three steps. In the strike and on
+every other shape, and without the word: nothing moves. NO BUILDER WRITES THE WORD: no picture of the game moves.
+
+COMMITS (each a rev):
+- 3f8e5c52d RED: numbers.ts `SWEEP`, tests/world/marks/sweep.test.ts. MEASURED alone: 42 tests, 28 failed, 14 passed.
+- fd02c0e75 GREEN: src/world/marks/sweep.ts, the hook in paint.ts, reduce-motion.test.ts restated (the painter
+  names the bit a third time). MEASURED alone, niced: tsc 0; the marks' list (tests/world/marks,
+  tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts) 62 files, 1,680 passed, 0 failed,
+  0 skipped.
+- e3dbfe48b the dev lay (dev/sweep-lay.ts, dev/sweep-hand.ts, the page's hooks), the still tool
+  (dev/sweep-still.mjs), the sheet tool (dev/sweep-sheet.py), six sheets.
+NOT RUN on any sha of this branch: the whole `npm test`, `npm run build`. The marks' list and tsc were run once,
+after the last edit of every file of the three commits, on the tree as it stood before they were cut.
+
+THE SHEETS (assets-src/marks/proof/, each under 3,000,000 bytes, each LOOKED AT by me before the mail). HAND-SET:
+the word is written by the dev page's hand on a cone the dev lay puts into the state as cards.ts lays a fan; the
+floor and the rider are land 1's as packed on this tree (the trial's head b3531f06 merged under it). No lord
+stands at the apex. Closer view; every cell at the game's size.
+1. `Dusk Knight - a swept cone's edge on V1 Gate Sweep, hand-set, today beside the edge with its fill, computer closer view - 1985x1457.png`
+2. `Dusk Knight - a swept cone's edge on V1 Gate Sweep, hand-set, the edge alone, the strike and close, computer closer view - 1985x1843.png`
+3. `Dusk Knight - a swept cone's edge on V5 Banner Reversal, hand-set, today beside the edge with its fill, computer closer view - 2035x1533.png`
+4. `Dusk Knight - a swept cone's edge on V5 Banner Reversal, hand-set, the edge alone, the strike and close, computer closer view - 2035x1919.png`
+5. `Dusk Knight - a swept cone's edge on V1 Gate Sweep, hand-set, today beside the edge with its fill, upright phone closer view - 2110x1277.png`
+6. `Dusk Knight - a swept cone's edge on V5 Banner Reversal, hand-set, today beside the edge with its fill, upright phone closer view - 2254x1240.png`
+A whole sheet of one card at the game's size weighed 3,885,194 bytes and was refused by the tool; so a card's
+computer sheet is cut in two, and the phone's shows three shares of the tell, not five.
+
+MEASURED by the sheet tool on the DRAWN stills (differ.py; the tool refuses the sheet otherwise):
+- every two cells of a row differ, the three looks (today, edge alone, edge with fill) differ at every share, the
+  strike's two stills differ from each other and from the tell's end: 48 pairs on a computer sheet, 21 on a phone's.
+- the edge's place about the apex, as a share of the angle between the fan's two sides, against the tell's ticks
+  run of its 75 (the dev lay rounds the share to a tick): computer V1 0 / 0.5%, 19 / 25.8%, 38 / 51.3%,
+  56 / 75.4%, 75 / 100.1%; computer V5 0 / 0.5%, 19 / 26.0%, 38 / 51.4%, 56 / 75.5%, 75 / 100.2%; it runs on
+  with every share. (19, 38 and 56 ticks of 75 are 25.3, 50.7 and 74.7 hundredths, of 74: 25.7, 51.4, 75.7; I
+  have NOT read which of the two the scene hands as the share: UNKNOWN, and the test holds the painter's angle
+  at a share, not the scene's share.)
+- the fill, in px the still with it and the still without differ in, and of them ahead of the edge: computer V1
+  12,119 / 37,293 / 58,208 / 77,706 / 102,490, 0 ahead at each; computer V5 11,646 / 41,819 / 67,469 / 90,753 /
+  119,837, 0 ahead at each.
+STATED (my own probes, held by no test): the fill's strength read from the stills is 0.317 of the core's colour,
+even; no px of another shade on any join of two slices; along the ENTERING side's join only, 1 to 5 single px
+bare or laid twice (computer V1 2 bare; computer V5 2 bare; phone V1 5 laid twice; phone V5 1), the kind of
+join the cone's own wash has between its sector and its side boxes. No cure found yet.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- one thing reads as another: a straight pale line from the foot reads as a clock's hand or a spear, and on the
+  sheet it runs through the rider's lance; with the edge ALONE (sheets 2 and 4) nothing says which side is spent.
+- flicker or pop: at the strike's first tick the tell's fill, whole at the tell's end, is gone, and the outline
+  falls from the whole fan to a sliver at the entering side that grows across again (the rules' own fan in the
+  strike, cards.ts; today's cone pops the same way; not this piece's, shown on sheets 2 and 4).
+- empty or unfinished area: the strip outside the FAR side is never filled (the edge ends on the card's far
+  side), so at the tell's end a pale band stays along it (plainest on sheet 6, top); the strip outside the
+  ENTERING side is filled from the first frame, before the edge has moved; half the round apex is filled, a step.
+- flat or plastic material: the fill is faint on V1 at the first shares (the core at the data's 0.32 over a wash
+  that climbs), and it is one flat tone.
+- visible seam or edge: the fill's bare leading edge runs on past the line's end for the cone's inset; the
+  single px along the entering side's join (above).
+- does not match the approved picture: no approved picture of a swept cone exists; l.32 names a crescent.
+- NOT SHOWN: the lord's body over the apex; Reduce Motion's steps; another land's floor; motion (no film).
+
+QUESTIONS, each with my pick:
+1. The edge alone or with its fill? MY PICK: with the fill (l.58 and l.113 ask the FILL to show the side).
+2. l.32's crescent against l.64 and l.108's swept edge? MY PICK: the swept edge takes the crescent's place on V1
+   and V5 alone; every other cone keeps its crescent.
+3. Who writes the word? The rules know the turn (src/sim/boss/lords/vane.ts: `sweepCard('V1', ..., 1)`,
+   `sweepCard('V5', ..., -1)`); the cone's item must carry `mark: 'sweep'` or `'sweep.against'`. MY PICK: one
+   line for kit/REQUESTS.md after his look, not before.
+
+NOT DONE of O1474: the cones of W2, F1, A1 and A6; V2 and V4's chevrons (they wait on O1630's ruling); V3's
+teeth; V6 (O1475); the wiring. Takes: 0 made, 0 kept.
+
+FOR MY LOOK LIST (the elites' builder, 3:07 and 3:09 AM MT Dec 6, low, nothing asked tonight; his readings of
+game-plan/ENEMIES-elites.md, SEEN on his sheets, not looked at by me yet):
+- three cards will print the kind `chevrons` where they print `lane` today: l.109 Triple Briar Lunge, l.115 the
+  veteran's Fourth Snapping Lunge (Alpha Dire Wolf, land 2), l.440 Glamour Spear-Vault (land 7); not built yet.
+- the Drowned Toll's aura (l.207 "one broken bone-green aura circle") and the Solar Standard's ring (l.273
+  "Broken warm bone-gold sunburst ring") are painted as the same off-white broken ring as the howl (l.120
+  "warm-ivory").
+- Horn-Toss Fissure is painted with a line that CROSSES it; l.252 "bright lengthwise fault races from brow to
+  far tip".
+- the Sand Ridge's brackets are dark grey; l.243 and l.254 "neutral broken tan bracket".
+- the Sunburst Split-Orb in flight is the small dart of any shot; l.283 "single glowing crimson orb" (the shot's
+  body may be the effects' or the bodies' and not mine: UNKNOWN).
+
 ## MARKS 43 RULED: it rides the soft edge's ONE sha (Dec 6, 2026, 1:54 AM MT)
 
 The lead, 1:53 AM MT Dec 6: "MARKS 43 LOOKED AT ... with the cure the side line is 2 px again on both sides and
