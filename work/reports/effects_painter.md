@@ -1,5 +1,42 @@
 # effects_painter: report (newest on top)
 
+## THE LEVEL UP MOMENT, THE STRONGER SECOND PAIR OF FILMS BESIDE THE FIRST (NO FILE OF THE GAME MOVED)
+
+Written 1:09 AM MT, Dec 6, 2026 (clock read 1:09 AM). Start 2:32 AM MT, Dec 3; 4237 working minutes at the reading. Takes: 35 made, none new; none in this work. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 12:51 AM MT: "YES: cut the second pair of films, and make it the stronger moment, inside the addendum (its sizes, times and its one soft gold pulse stand; never the whole screen, never white): (1) YOUR PICK, taken ... (2) THE FIRST FIVE STEPS tell the reward before the dark: the ring is born at the knight as a broad bright gold band ... (3) The sparks burst FROM the strike outward and fall, not a haze behind the words. (4) The stroke caught on the step of the level ... say who owns it ... Send the pair with a sheet of the same eight frames beside the first pair, and your own faults again."
+
+WHAT WAS MADE.
+- TWO FILMS, mailed, committed nowhere. MEASURED by ffprobe: `Dusk Knight - Level Up moment clip 2 the stronger moment, computer, true speed then a quarter - main bb9f84f1 - 1280x720.mp4`: h264, yuv420p, 60 a second, 1110 frames, 2,582,933 B, sha256 ce33ff6de9a99ec95a5d7d39522ce1365007d13e221738614f465bb9bafa70d4; `... upright phone ... - 590x1278.mp4`: h264, yuv420p, 60 a second, 1110 frames, 2,630,143 B, sha256 c7fdb5e076298f605d6cf05d5da76f3732c607f64a0aa12849e949f3b1c5080f. The same stills, steps, choice and caption as the first pair; the caption adds THE STRONGER MOMENT and names the stand-ins on every frame.
+- `assets-src/fx-levelup/strong.py`: the stronger moment laid over `sheet.py` in the process alone (its picks at its top; none a number of the game). `clip.py` takes `DK_FORM=strong` and `DK_FRAMES=jpg`; without them it cuts the first pair as before.
+- THE SHEET: `assets-src/fx-levelup/proof/Dusk Knight - Level Up clip the stronger second pair beside the first, eight frames a window - main bb9f84f1 - 3324x5108.jpg` (2,889,544 B), by `clip_sheet2.py`: the same eight frames of each window, first pair over second; the ring's steps 0 to 6 and the strike's six steps at the film's own size, first pair over second; every picture decoded from the films. Numbers in `proof/level-up-clip2-measures.json`.
+
+WHAT IS STRONGER (three makes; the first two were looked at and changed).
+1. The words fall from above the window and are struck on their line at 0.32 s (the step the sparks burst), by the plan's three sizes; the rays open from the strike; the one sweep runs from the strike. The stand-in plate darkens as the words near it (the second make showed an empty dark plate before the words came).
+2. The ring is born as a broad band with a flat top and thins as it runs out; the field darkens by the square of its time, so the first five steps are still in daylight (0.93 of the light at step 5 against 0.80). The first make's band was almost cream (the bone colour through its middle): made gold. The second make's crest was DIMMER than the first pair's line (180.9 against 194.9): made a flat-topped band, three quarters of the way to the bone colour at its middle.
+3. The sparks: all struck within two steps of the strike, on the letters' foot, each a head and the streak of its way, up and out and then down, in front of the words.
+
+MEASURED by the script.
+- Of the eight frames, on the PNG frames that went to the coder, above the caption line: frames 2, 3, 4, 5 differ in both windows (783,850, 788,271, 65,902, 13,712 px on the computer); frames 1, 6, 7, 8 are one picture in both (0 px): the ride, the hand at rest and the choice are not touched.
+- The ring on the computer's film (1280x720), steps 1 to 5, its crest's radius and whole width at half of its crest: first pair 46/7, 62/7, 78/7, 92/6, 107/7 px; second pair 48/30, 62/22, 75/22, 92/15, 106/15 px. The light it adds across its width: 4.1, 2.9, 3.0, 2.2, 1.9 times the first pair's. Its crest's light (of 255): 194.9, 194.5, 191.1, 193.3, 192.2 against the first pair's 194.9, 193.7, 192.8, 187.8, 189.5; the field's mean 120.8 to 113.0, its brightest thousandth 214.3 to 206.3, the top strip's 252.3 to 241.0. So the ring is the brightest thing the paint drew, not the brightest pixel of the window: the paint goes no paler than the pennant's bone colour.
+- The words' place read back from the drawn frames (computer, 1920x1080): first pair 40.5 px in all, 5.5 at most in a step; second pair 98.5 px, 19.0 px in step 19; at rest 0.0 px apart (0 wanted). Sparks alive at most 40 and 40 (`level_up_sparks_most` 40).
+- The films' crf: 27 and 25 gave 3,158,540 B and 3,208,204 B (over the cap); 28.5 and 26.5 are sent. STATED: a little softer than the first pair; not measured.
+
+THE STROKE CAUGHT ON THE STEP OF THE LEVEL: not the paint's and not the marks painter's (the stroke is drawn as the state says). READ: the rules stop on that step; `src/scenes/level/model.ts` goes on laying the rules' short show into the picture, and the stopped clock never ends it. The owner is the scene. MY PICK: the scene lets such a show run out on the scene's own clock while the hand is open.
+
+MY FAULTS (whole on the sheet and in `assets-src/fx-levelup/faults/clip2.txt`). STATED: I cannot play a film; no eye has seen it run.
+1. Flat material: the ring at birth is a flat pale-gold hoop with soft edges; broad and 1.9 to 4.1 times the light, but its crest no brighter than the first pair's line.
+2. Parts pass through each other: on steps 1 and 2 the ring lies over the knight and his horse.
+3. Not the brightest pixel of the window (the field's palest stones, the strip's white figures).
+4. Parts pass through each other: the falling words cross the top strip while it fades (steps 10 to 19).
+5. One thing reads as another: on the strike's first two steps the sparks stand as a row of lights under the letters; their fall is barely seen before they die.
+6. Flicker or pop: the sparks sit on the letters' rim for about six steps; the strike is one step, with no sound and no shake.
+7. The stroke behind the cards (the scene's). 8. The cards are blank, the hand at rest is still (stand-ins). 9. The second films a little softer. 10. No sound; the strike is the frame a chime would fall on.
+
+MY PICK: the second pair goes to Brandon in place of the first. The one thing I would do next, not drawn: the ring under the bodies, on the ground, hard on its inner edge and soft on its outer, so that the knight stands in his own light. The layer is the scene's to give: only on the lead's word.
+
+NOT DONE: the pick's next thing; the films on the main of T50 (remade when it lands, with the Level Up stills); Pyre Nova's sheet (next, now).
+
 ## THE LEVEL UP MOMENT AS A CLIP FOR BRANDON: TWO FILMS, A SHEET OF EIGHT FRAMES A WINDOW, MY FAULTS IN MOTION, MY PICK OF ONE THING DRAWN (NO FILE OF THE GAME MOVED)
 
 Written 12:49 AM MT, Dec 6, 2026 (clock read 12:48 AM). Start 2:32 AM MT, Dec 3; 4216 working minutes at the reading. Takes: 35 made, none new; none in this work. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

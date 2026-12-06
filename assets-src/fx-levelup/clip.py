@@ -11,6 +11,7 @@ Nothing here is a number of the game: the times are the addendum's settings by n
 """
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -29,7 +30,9 @@ L = CLIP['L']
 CHOICE_AT_S = 2.5 - CLIP['pre'] / HZ
 STAND_INS = ('STAND-INS, none the game\'s: the three cards, their pips, the four tools, the pill; the words are the script\'s, in the game\'s typeface; '
              'no icon flies to its slot yet; the field is the built page of main %s.' % sh.MAIN)
-SPEEDS = {'true': 'TRUE SPEED.', 'quarter': 'A QUARTER OF THE SPEED.'}
+FORM = os.environ.get('DK_FORM', '')          # '' the first pair of films; 'strong' the second (strong.py)
+SPEEDS = {'true': ('THE STRONGER MOMENT. ' if FORM == 'strong' else '') + 'TRUE SPEED.', 'quarter': ('THE STRONGER MOMENT. ' if FORM == 'strong' else '') + 'A QUARTER OF THE SPEED.'}
+EXT = os.environ.get('DK_FRAMES', 'png')      # jpg: a tenth of the disk (the film is cut from them; the eight keys stay PNG)
 KEYS_S = (-0.25, 0.05, 0.20, 0.40, 0.64, 1.40, CHOICE_AT_S + 0.10, CHOICE_AT_S + 0.70)   # the eight frames of the sheet, in seconds after the level
 
 
@@ -49,7 +52,13 @@ def caption(im, speed):
 
 
 def main():
+    strong = None
+    if FORM == 'strong':
+        import strong as strong_look
+        strong = strong_look.apply(sh, HZ)
     g = sh.Ground(WINDOW, L)
+    if strong:
+        strong.g = g
     whole = sh.moment
 
     def held(phase, t, form):
@@ -99,12 +108,15 @@ def main():
         for s in SPEEDS:
             im = small.copy()
             cap_h = caption(im, s)
-            im.save(OUTDIR / WINDOW / s / f'{i:04d}.png', compress_level=1)
+            if EXT == 'jpg':
+                im.save(OUTDIR / WINDOW / s / f'{i:04d}.jpg', quality=96, subsampling=0)
+            else:
+                im.save(OUTDIR / WINDOW / s / f'{i:04d}.png', compress_level=1)
         if i % 30 == 0:
             print(f'{WINDOW}: frame {i} of {len(plan)} ({part}, {at:+.3f} s)', flush=True)
     seam = {p: next(r for r in said if r['part'] == p) for p in ('in', 'out', 'after')}
     ride = [r['moved_mean'] for r in said if r['part'] in ('before', 'after') and 'moved_mean' in r and r is not seam['after']]
-    out = {'window': WINDOW, 'clip': [CW, CH], 'main': sh.MAIN, 'hz': HZ, 'L': L, 'choice_at_s': CHOICE_AT_S, 'frames': len(plan),
+    out = {'window': WINDOW, 'form': FORM or 'first', 'clip': [CW, CH], 'main': sh.MAIN, 'hz': HZ, 'L': L, 'choice_at_s': CHOICE_AT_S, 'frames': len(plan),
            'counts': {p: sum(1 for r in said if r['part'] == p) for p in ('before', 'in', 'out', 'after')}, 'caption_px': cap_h,
            'keys': {str(n): {'frame': i, 'at_s': said[i]['at_s'], 'part': said[i]['part']} for i, n in keys.items()},
            'ride_moved_mean': [round(min(ride), 3), round(float(np.median(ride)), 3), round(max(ride), 3)],
