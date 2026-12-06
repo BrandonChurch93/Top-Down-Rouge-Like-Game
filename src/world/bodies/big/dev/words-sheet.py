@@ -13,8 +13,8 @@ in a browser, the ride played again there, the painter told by the rules (`says(
 cut in the page to a box round the boss's place.
 
 NO CLAIM AT PLAY. Under `rules` the dev page hands a boss's part the words asked for it in kit/REQUESTS.md (dev.ts,
-partFromRules: `state` lie with `stateSince`, `until`, and `deadAt` once its boss is dead). No rules and no scene
-say those words yet. The sheet says so in its title and its legend.
+partFromRules: the contract's `stand`, `how` lie with `since` and `until`, and `deadAt` once its boss is dead; the
+page's record of it, read here, names them `state`, `stateSince`, `until`). No rules and no scene say those words yet. The sheet says so in its title and its legend.
 
 This script lays NOTHING over the frames: a cell is a part of the page's frame, at 100 percent, or each pixel three
 times (nearest) at 300, cut round the boss's place as still.mjs wrote it for that frame.
