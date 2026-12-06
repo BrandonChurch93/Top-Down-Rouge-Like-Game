@@ -33,7 +33,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'press' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -2748,6 +2748,67 @@ try {
       say(p.faults.length === 0, `${name}: net: page faults: ${p.faults.length}${p.faults.length ? ` ${p.faults.join(' | ').slice(0, 300)}` : ''}`);
       await p.context.close();
 
+    }
+  }
+  // THE RIDE'S OWN PICTURES ARE ASKED AT THE PRESS, BESIDE THE LAND (the lead's ruling of Dec 5, 2026, 9:10 PM
+  // MT, row (c), on the sheets builder's measure: the item pictures the first step waits for "are asked only
+  // after the land stands"; "RULED: [...] (c) the icons are asked at the press beside the land"). The page by
+  // the clock, a fresh profile: every file of a land's pack is held on its way after the press, and while not
+  // one of them has answered the page has asked for the ride's single pictures; when the land is let through
+  // the ride takes its first step and no single picture more was asked for after the land.
+  if (only === null || only === 'press') {
+    const name = 'live';
+    const RIDE = 'menu.title.ride';
+    /** The check's own patience, in ms: the Title, the asking, the first step. No number of the game. */
+    const [TITLE_MS, ASK_MS, STEP_MS] = [20000, 30000, 60000];
+    const lands = packs.filter((pack) => pack !== 'ui' && pack !== 'common');
+    if (lands.length === 0) {
+      console.log(`page-check: NOTE  ${name}: press: the built site holds no land's pack, so no land is waited for (OWED on this machine)`);
+    } else {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
+      const landFile = new RegExp(`assets/(${lands.join('|')})/`);
+      /** The packs' files held on their way from the press on, and whether they are still held. */
+      const held = [];
+      let holding = false;
+      /** Every single picture the page asks for, and whether the land was still held then. */
+      const singles = [];
+      page.on('request', (r) => { const m = /assets\/items\/([^/?]+)/.exec(r.url()); if (m) singles.push({ file: m[1], beside: holding }); });
+      await page.route(landFile, (route) => { if (holding) held.push(route); else void route.continue(); });
+      await page.goto(`${site.url}?mode=live`);
+      await run(async () => { await window.showcase.ready; });
+      const titled = await until((id) => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === id && c.enabled), TITLE_MS, RIDE);
+      const atTitle = singles.length;
+      const middle = await run((id) => {
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const k = window.game.controls().find((b) => b.id === id && b.enabled);
+        return k ? { x: r.left + ((k.x + k.width / 2) / c.width) * r.width, y: r.top + ((k.y + k.height / 2) / c.height) * r.height } : null;
+      }, RIDE);
+      holding = true;
+      if (middle && !middle.fault) await page.mouse.click(middle.x, middle.y);
+      // The land is asked for and its first file is held; two pictures of the page later the asks of the press are out.
+      const askedLand = await until(() => window.game.core.asking() === true, ASK_MS);
+      for (const end = Date.now() + ASK_MS; held.length === 0 && Date.now() < end;) await page.waitForTimeout(50);
+      await run(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(true)))));
+      const beside = singles.length - atTitle;
+      const stood = await run(() => ({ asking: window.game.core.asking(), tick: window.game.state()?.clock.tick ?? null, runs: window.game.core.store.runsStarted() }));
+      say(titled && askedLand && held.length > 0 && stood.asking === true && stood.tick === null && beside > 0,
+        `${name}: press: while the land's files are held on their way (${held.length} held, none answered, no ride begun) the page has asked for the ride's single pictures: ${beside} asked beside the land ${JSON.stringify({ titled, askedLand, stood, atTitle })}`);
+      // The land is let through: the ride takes its first step, and no single picture was asked for after the land.
+      holding = false;
+      for (const route of held.splice(0)) await route.continue().catch(() => undefined);
+      const stepped = await until(() => (window.game.state()?.clock.tick ?? 0) > 0, STEP_MS);
+      const after = singles.filter((s) => !s.beside);
+      const late = await run(() => window.game.lateAsks());
+      say(stepped && after.length === 0 && Array.isArray(late) && late.length === 0,
+        `${name}: press: the land let through, the ride takes its first step, and no single picture is asked for after the land: ${JSON.stringify({ stepped, beside, after: after.map((s) => s.file).slice(0, 8), afterCount: after.length, late })}`);
+      say(faults.length === 0, `${name}: press: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      await context.close();
     }
   }
 } finally {
