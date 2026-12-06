@@ -20,7 +20,7 @@ import { settingNumber } from '../../../../src/data/index';
 import { ANY, install, lookFor, packOf, register } from '../../../../src/world/index';
 import type { WorldDoor } from '../../../../src/world/index';
 import { LANDS, paintGround } from '../../../../src/world/floors/index';
-import { PART, TILE_L } from '../../../../src/world/floors/layout';
+import { PAINTED_L, PART, TILE_L } from '../../../../src/world/floors/layout';
 import { PARTS, PILLAR, partOf, pillarsOf, rideToCrowd, rideToward, startCourtyard } from './courtyard-ride';
 import type { Crowd, CrowdWay, Part, PillarAt, Ridden } from './courtyard-ride';
 
@@ -55,14 +55,18 @@ const laidBefore = <T>(draw: () => T): T => laidBy(groundBefore, draw);
  * THE BASE LAID DENSER, A DRY LOOK (the lead's ruling of Dec 6, 2026, 6:58 AM MT, on the sum for the closer view:
  * "the take in hand laid as an 8.33 L tile beside today's 11.10 L"; no take, no pack, no file of the game). The
  * game's own ground painter, handed a sink that hands every call on but the base's tiles: in their place, at
- * the first of them, the SAME frame is laid side by side at the side `TILE_L` times the data's start of the
+ * the first of them, the SAME frame is laid side by side at the side `PAINTED_L` times the data's start of the
  * view (`field_zoom_start`, read by name): the tile's px then meet the sharpest window's px one to one where
  * the field starts closer. The box under the tiles, the wear, the paving and all else are the game's own calls
  * in the game's own order. For one drawing; the run's state is read and not changed.
+ * SINCE THE RULING OF Dec 6, 2026, 7:23 AM MT the game itself lays the base so (look.ts, BASE_LAY): this lay is
+ * the painted side (PAINTED_L) times the data's start, as the dry sheet showed it, and is today's own while the
+ * data's start is the lay's figure; assets-src/floor-la1/proof_dense.py proves its two lays differ and so runs
+ * only on the tree of its sheet.
  */
 const BASE = `${PART}/base`;
 const groundDense: WorldPainter = (item, sink) => {
-  const t = TILE_L * settingNumber('field_zoom_start');
+  const t = PAINTED_L * settingNumber('field_zoom_start');
   let laid = false;
   const picture: WorldSink['picture'] = (frame, x, y, sx, sy, rot, tint, alpha, ...more) => {
     if (frame !== BASE) { sink.picture(frame, x, y, sx, sy, rot, tint, alpha, ...more); return; }
@@ -174,7 +178,7 @@ const courtyardDev = {
   },
   /** The side of the base tile in L as the game lays it, and as pngDense lays it. */
   tileL(): { today: number; dense: number } {
-    return { today: TILE_L, dense: TILE_L * settingNumber('field_zoom_start') };
+    return { today: TILE_L, dense: PAINTED_L * settingNumber('field_zoom_start') };
   },
 };
 declare global { interface Window { courtyardDev: typeof courtyardDev } }

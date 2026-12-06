@@ -5,14 +5,16 @@
 // The base tile repeats by itself (assets-src/floor-la1/ground.py joins the painting's far edges to its
 // near ones along a line of least difference): it is laid plainly side by side in one layer, never
 // mirrored, never stretched (LR330 point 1), one crisp picture and each pixel of the view filled once by
-// it (floor pass 3; before, two mirrored layers, the second half clear). Over it lie the land's decals,
+// it (floor pass 3; before, two mirrored layers, the second half clear). It is laid DENSER than it was painted
+// (look.ts, BASE_LAY; the lead's ruling of Dec 6, 2026, 7:23 AM MT): its pixels meet the screen's where the field
+// starts closer, and are drawn smaller than painted with the whole field in view. Over it lie the land's decals,
 // each in a cell of its own kind's grid, so that no group of paving repeats with the tile.
 import { mix32 } from '../../core/rng';
 import { settingNumber } from '../../data/settings';
 import { courtyardPillars } from '../../data/views';
 import { planPoint } from '../../sim/contract/ground';
 import meta from './frames.json';
-import { DECALS, DECK, KEEP, type DecalKind } from './look';
+import { BASE_LAY, DECALS, DECK, KEEP, type DecalKind } from './look';
 import made from './solids.json';
 
 /** One picture to lay: the words of `WorldSink.picture`. */
@@ -30,8 +32,10 @@ export interface FloorPart {
 export const PART = meta.part;
 /** The pack its frames go to (assets-src/floor-la1/part.json). */
 export const PACK = meta.pack;
-/** The side of the base tile in L: its pixels at the sharpest window's pixels a L (frames.json). */
-export const TILE_L = meta.tileL;
+/** The side the base tile was painted for, in L: its pixels at the sharpest window's pixels a L with the whole field in view (frames.json). */
+export const PAINTED_L = meta.tileL;
+/** The side of the base tile as it is laid, in L: the painted side by the lay's one figure (look.ts, BASE_LAY). */
+export const TILE_L = PAINTED_L * BASE_LAY.side;
 /** The mean colour of the base, laid as one box under the tiles. */
 export const UNDER = parseInt(meta.under.slice(1), 16);
 const SIZES = meta.frames as Readonly<Record<string, { readonly wL: number; readonly hL: number }>>;
@@ -48,9 +52,12 @@ const share8 = (n: number, bit: number): number => ((n >>> bit) & 0xff) / 256;
 /** The layers of the base: where each one's grid starts, in L, and its alpha. One, whole. */
 export const LAYERS: readonly { readonly ox: number; readonly oy: number; readonly alpha: number }[] = [{ ox: 0, oy: 0, alpha: 1 }];
 
-/** The base tiles that cover the box of centre (cx, cy), width w and height h, in L: plain, side by side. */
-export function tiles(cx: number, cy: number, w: number, h: number, out: FloorPart[] = []): FloorPart[] {
-  const t = TILE_L;
+/**
+ * The base tiles that cover the box of centre (cx, cy), width w and height h, in L: plain, side by side.
+ * `side`: the tile's side in L; the game gives none and lays it at TILE_L (a record of an older lay gives its own).
+ */
+export function tiles(cx: number, cy: number, w: number, h: number, out: FloorPart[] = [], side: number = TILE_L): FloorPart[] {
+  const t = side;
   const frame = frameName('base');
   for (const layer of LAYERS) {
     const x0 = Math.floor((cx - w / 2 - layer.ox) / t);

@@ -12,6 +12,22 @@
 // never one group on another; what was MEASURED for it stands at each pick below and in
 // assets-src/floor-la1/RECIPE.md (floor pass 5), read by assets-src/floor-la1/look_measure.py.
 
+/**
+ * THE LAY OF THE BASE: the side of the tile as it is laid, as a share of the side it was painted for (frames.json,
+ * `tileL`: its pixels at the sharpest window's pixels a L when the whole field is in view).
+ * PICK (the lead's ruling of Dec 6, 2026, 7:23 AM MT, on the dry sheet of the base at 8.33 L: "THE DENSER LAY ...
+ * GOES INTO THE GAME as the working lay, your one figure of the lay, a named figure with its pick line"; Brandon
+ * of the closer view: "You really don't get to see the beautiful quality of the assets"). Three quarters: with it
+ * the tile's pixels meet the sharpest window's one to one where the field starts closer (src/data/settings.json
+ * l.2706, `field_zoom_start`, 0.75 today; game-plan addendum 035), so the grass is no longer drawn larger than
+ * it was painted beside a rider drawn sharp, and with the whole field in view it is drawn at three quarters of
+ * its pixels. A look's figure and no reading of the data: were it read from the start of the view, the lay and
+ * every stored picture of it would move with a player's choice of start. tests/world/floors/floor.test.ts holds
+ * it to the data: at the data's start no window draws the tile larger than it was painted. The picture is not
+ * made again and no byte of picture memory is added: the same frame, laid closer.
+ */
+export const BASE_LAY = { side: 0.75 } as const;
+
 /** One kind of decal: the frames it draws from and how it lies. */
 export interface DecalKind {
   readonly name: string;
