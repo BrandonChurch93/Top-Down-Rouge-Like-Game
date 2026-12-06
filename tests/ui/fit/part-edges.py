@@ -240,10 +240,10 @@ def flat_ends(im, face, row):
     the dimmed plate of the computer's tool row 3 px further in than `face`, on the gold one at the first column
     after the dark hairline). The light of a column is the middle value of its pixels over the middle third of the
     plate's rows. At each end, in the columns from `face`'s end inward as far as a share FLAT_REACH of the plate's
-    height (where a rim's shade lies), the shade's last column is the innermost that is darker by more than
-    FLAT_LEVELS (D1's measure: "within 4 levels of the face's light") than the face's own light there, the middle
-    value of the columns of the next such run inward; the flat face begins after it, at `face`'s end where no column
-    is so. [left, right], each from its own side of the picture; None where the face is too short for the runs or
+    height (where a rim's shade lies), first the columns still lighter than the face's own light by more than
+    FLAT_LEVELS are passed (what is left of the rim), then the columns darker by more than FLAT_LEVELS (the shade;
+    D1's measure: "within 4 levels of the face's light"), and the flat face begins after them: at `face`'s end where
+    no column is so (one column between the two may pass through the face's light on its way down). The face's own light there is the middle value of the columns of the next such run inward. [left, right], each from its own side of the picture; None where the face is too short for the runs or
     the two ends' shades differ by more than FLAT_EVEN (a face lit from one side: no reading)."""
     w, h = im.size
     head, foot = h // THIRD, h - h // THIRD - 1
@@ -258,8 +258,12 @@ def flat_ends(im, face, row):
 
     def end(start, step):
         own = median([light(start + step * (reach + k)) for k in range(reach)])
-        shade = [k for k in range(reach) if own - light(start + step * k) > FLAT_LEVELS]
-        return (shade[-1] + 1) if shade else 0
+        k = 0
+        while k < reach and light(start + step * k) - own > FLAT_LEVELS: k += 1     # what is left of the rim's own light
+        # One column between the two may pass through the face's light on its way from the rim's light down to its shade.
+        if 0 < k < reach - 1 and own - light(start + step * (k + 1)) > FLAT_LEVELS: k += 1
+        while k < reach and own - light(start + step * k) > FLAT_LEVELS: k += 1     # the shade it throws
+        return k
     ends = [face[0] + end(face[0], 1), face[2] + end(w - 1 - face[2], -1)]
     if abs((ends[0] - face[0]) - (ends[1] - face[2])) > FLAT_EVEN: return None
     return ends

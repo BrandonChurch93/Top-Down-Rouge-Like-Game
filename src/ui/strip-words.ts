@@ -49,7 +49,7 @@ export interface Sides { left: number; top: number; right: number; foot: number 
 
 type Four = [number, number, number, number];
 type Bands = [number, number][];
-const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; ends?: [number, number]; paint?: Four; paint_rows?: Bands; flat?: [number, number]; lit?: Four; lit_rows?: Bands; lit_on?: Record<string, { lit: Four; lit_rows?: Bands } | undefined>; face?: Four; face_rows?: Bands } | undefined> }).parts;
+const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; ends?: [number, number]; paint?: Four; paint_rows?: Bands; flat?: [number, number]; flat_ends?: [number, number]; lit?: Four; lit_rows?: Bands; lit_on?: Record<string, { lit: Four; lit_rows?: Bands } | undefined>; face?: Four; face_rows?: Bands } | undefined> }).parts;
 /** The rows of a word a shape's ends are read at: an odd count, so the middle one is one of them. */
 const SAMPLES = 45;
 const middleOf = (list: number[]): number => [...list].sort((a, b) => a - b)[Math.floor(list.length / HALF)]!;
@@ -835,6 +835,22 @@ export function faceRows(drawn: Drawn, box: Rect, ground: boolean = false): { to
   return { top: Math.max(box.y, drawn.y) + topIn * sy, foot: Math.min(box.y + box.height, drawn.y + high) - footIn * sy };
 }
 
+/**
+ * The LIT FLAT FACE of a plate as the part is laid on `box`, ACROSS, at the rows where a word stands
+ * (src/ui/part-edges.json `flat_ends`: where the shade its rim throws on the face ends; `face` where the table
+ * tells no such columns): its inner rims, in the window's pixels; null where the table does not tell the face.
+ */
+export function faceEnds(drawn: Drawn, box: Rect): { left: number; right: number } | null {
+  if (!('part' in drawn)) return null;
+  const row = EDGES[drawn.part];
+  if (row?.face === undefined) return null;
+  const [leftIn, rightIn] = row.flat_ends ?? [row.face[0], row.face[2]];
+  const whole = drawn.kind === 'whole';
+  const sx = whole ? drawn.width / row.size[0] : (drawn as { scale: number }).scale;
+  const wide = whole ? drawn.width : drawn.width * sx;
+  return { left: Math.max(box.x, drawn.x) + leftIn * sx, right: Math.min(box.x + box.width, drawn.x + wide) - rightIn * sx };
+}
+
 /** What `capsOnPlates` asks of the kit about a thing that is drawn. */
 export interface PlateWords {
   /** The screen the words are of (the carried file's own `screen_id`). */
@@ -849,6 +865,10 @@ export interface PlateWords {
   face(item: Item): { top: number; foot: number } | null;
   /** The plate's whole ground as laid, up and down, from under its top rim to the last row before its gold line; null where the table does not tell it. */
   ground(item: Item): { top: number; foot: number } | null;
+  /** The plate's lit flat face as laid, across: its inner rims (`faceEnds`); null where the table does not tell it. */
+  ends(item: Item): { left: number; right: number } | null;
+  /** Where a piece's picture is drawn across, as the register lays it in its box. */
+  across(item: Item): { left: number; right: number };
 }
 
 /**
@@ -1010,6 +1030,48 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     if (like === undefined) { delete twin.word.caps; delete twin.word.fit; continue; }
     if (like.row.lift > 0) twin.word.lift = like.row.lift;
   }
+}
+
+/** The kit's key caps, by the beginnings of their parts' names (src/ui/tail-plates.json `caps`). */
+const KEY_CAPS = (tailPlates as unknown as { caps: string[] }).caps;
+
+/**
+ * A KEY CAP ON THE PLATE ENDS THE WORD'S ROOM (the lead's ruling (A) of Dec 6, 2026, 10:35 AM MT on the sixth
+ * reader's sixteenth table: "THE TOOL ROW ON THE COMPUTER: the room is the lit face from the inner rim to the key
+ * cap, NEVER the plate's outer box [...] within 1.0, lit and dimmed alike"). The files lay the word's box from
+ * the plate's outer box to the cap, one pad at both ends; the rim of the plate is no room, and a dead plate's rim
+ * is wider than a lit one's, so the words stood 2 to 5 px left of what the eye takes for the middle. Here a word
+ * of one line that keeps the mark for its capitals (alone in the middle of a plate of the kit, or of a piece
+ * painted as a plate's dead form), set in the middle across, with a key cap (`KEY_CAPS`) on its plate beside it
+ * at its own rows, has its box moved, as wide as laid, so that the box's middle is the middle of the room from
+ * the inner rim of the plate's lit flat face (`ends`) to the cap's near edge (to the other inner rim on a side
+ * with no cap). The painter sets the word, or the group of its icon and it, in the box's middle, and
+ * `besideInk` tells the group's ink from there. Left as laid: a word on a plate with no cap beside it (its box
+ * stands in the middle of its plate as the file lays it), a plate whose face the table does not tell.
+ * Called after `capsOnPlates`. The boxes are changed in `items` in place.
+ */
+export function capRooms(items: Item[], kit: PlateWords): void {
+  items.forEach((item, n) => {
+    if (item.kind !== 'text' || item.caps !== true || item.align !== 'center' || item.lines !== 1 || item.alpha <= 0) return;
+    const [mx, my] = [item.rect.x + item.rect.width / HALF, item.rect.y + item.rect.height / HALF];
+    const holds = (r: Rect): boolean => mx >= r.x && mx <= r.x + r.width && my >= r.y && my <= r.y + r.height;
+    let on = n - 1;
+    while (on >= 0 && (items[on]!.kind === 'text' || ((items[on] as { piece?: unknown }).piece === undefined && (items[on] as { fill?: unknown }).fill === null) || !holds(items[on]!.rect))) on -= 1;
+    const plate = on < 0 ? null : items[on]!;
+    if (plate === null || !(kit.plate(plate) || kit.dead(plate))) return;
+    const caps = items.filter((it, i) => i > on && it.kind !== 'text' && it.piece !== undefined && KEY_CAPS.some((cap) => it.piece!.part.startsWith(cap)) && it.alpha > 0
+      && my >= it.rect.y && my <= it.rect.y + it.rect.height && (mx < it.rect.x || mx > it.rect.x + it.rect.width)
+      && it.rect.x >= plate.rect.x - FILL_HAIR_PX && it.rect.x + it.rect.width <= plate.rect.x + plate.rect.width + FILL_HAIR_PX && it.rect.y >= plate.rect.y - FILL_HAIR_PX && it.rect.y + it.rect.height <= plate.rect.y + plate.rect.height + FILL_HAIR_PX);
+    const room = caps.length === 0 ? null : kit.ends(plate);
+    if (room === null) return;
+    for (const cap of caps) {
+      const drawn = kit.across(cap);
+      if ((drawn.left + drawn.right) / HALF > mx) room.right = Math.min(room.right, drawn.left);
+      else room.left = Math.max(room.left, drawn.right);
+    }
+    const by = (room.left + room.right) / HALF - mx;
+    if (by !== 0) item.rect = { ...item.rect, x: item.rect.x + by };
+  });
 }
 
 /**

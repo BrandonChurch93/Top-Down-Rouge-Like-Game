@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, capsOf, capsOnPlates, faceRows, headWords, lineGroups, pairWords, paintedClear, slotsClear, statWords, stripWords, tallPlates, wordInk, type Inked } from './strip-words';
+import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, pairWords, paintedClear, slotsClear, statWords, stripWords, tallPlates, wordInk, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
@@ -1504,14 +1504,23 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT; src/ui/strip-words.ts `capsOnPlates`), and a word
   // on a tail's line is lifted clear of the foot of its plate's lit face (his ruling of 6:41 AM MT, ONE PLATE, ONE
   // LINE); the word on a lit plate's empty twin (a plate painted dead) stands on the lit plate's line.
-  capsOnPlates(items, {
+  const plateWords: PlateWords = {
     screen: carried.screen_id,
     plate: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
     well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
     dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),
     face: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
     ground: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect, true) : null),
-  });
+    ends: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceEnds(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    across: (item) => {
+      const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;
+      return drawn !== null && drawn.kind === 'whole' ? { left: drawn.x, right: drawn.x + drawn.width } : { left: item.rect.x, right: item.rect.x + item.rect.width };
+    },
+  };
+  capsOnPlates(items, plateWords);
+  // A key cap on the plate ends the word's room: the word stands in the middle between the inner rim of the plate's lit
+  // flat face and the cap (the lead's ruling (A) of Dec 6, 2026, 10:35 AM MT, the computer's tool row; `capRooms`).
+  capRooms(items, plateWords);
   // Then an icon and its word that stand alone in the middle of a plate are one group by their ink (the lead's
   // rule of a word in its box, point 2; his order of Dec 6, 2026, 9:11 AM MT, (b); `besideInk`): by the kit's
   // whole picture of the icon. An icon of a plate's seat stands in its socket (src/ui/seat.ts) and is no group.
