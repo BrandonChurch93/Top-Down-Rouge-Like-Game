@@ -4,6 +4,7 @@
   "size": {
     "px": 480,
     "L": 0.55,
+    "closer": "field_zoom_start",
     "pick": "game-plan/BALANCE-feel.md l.235: Fodder, drawn length 0.55 L, and no setting holds it; the Carrion Crow-Swarm is of Fodder health (game-plan/ENEMIES-rosters.md l.107) and its card writes \"Fodder size per flock unit\" (game-plan/ENEMIES-behaviours.md l.112 to l.121). ONE CROW A BODY (the lead's ruling of Dec 5, 2026, 4:05 PM MT): the length is laid along the one crow's own length, beak tip to tail tip, the one length of every key (cut-keys.py; keys/index.json, `lengthPx`), whatever its wings do. tests/world/bodies/sweep.test.ts reads the plan's table in src/data and fails if this number parts from it."
   },
   "anchor": [

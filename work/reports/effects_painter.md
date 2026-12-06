@@ -1,5 +1,349 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 7:56 AM MT: T52 CUT, THE SECOND SHA: the Dead Fuse's puffs peak at 0.6 (the lead's ruling of 7:53 AM MT), red first
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 7:56 AM MT (clock read 7:56 AM). Start 2:32 AM MT, Dec 3. Takes: 36 made in all (STATED from my own notes), none new, none in this work.
+
+THE ORDER (the lead, 7:53 AM MT): "The puffs' peak 0.6: YES, red first, a named pick in your look"; his taking of 4e80a7d2 stands until a later "T52 CUT" mail names another head ("Successive revs go as one head").
+
+WHAT THE HEAD HOLDS over 4e80a7d2:
+- 6d144183: the report alone.
+- RED 6275a995abf6399b1aae6238143e94215aaae1bc: `tests/world/effects/deadfuse.test.ts`, change 3's test asks 0.6. MEASURED: 1 file failed; 17 passed, 1 failed (18): "CHANGE 3, RULED AGAIN on the heap of a long chain ...", expected 0.8 to be 0.6.
+- GREEN 790eaac69e37109d3a401a820843f58b9985846d: `DEAD_FUSE.puffPeak` 0.6 in `src/world/effects/deadfuse.ts` (l.106), its line naming the ruling and the heap's measures. PICK, named: the peak, 0.6.
+
+MEASURED on 790eaac6 (7:54 to 7:56 AM MT): `npx tsc --noEmit -p .` 0; `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 34 files passed; 569 passed, 0 failed, 0 skipped, 5 expected fail (574); `npm run build` 0; `npm run marks` PASS. `src/data/MANIFEST.json` is main's own. No `part.json` and no picture moved after 4e80a7d2: the packs made from 4e80a7d2 are the packs of this head.
+NOT RUN: the whole npm test, the page check, programs. No still of the game at the built 0.6 on this tree yet (the trial's stills of 7:28 AM at 0.6 are of main 06f459f6): the sheet ordered at 7:53 AM makes them.
+UNKNOWN: the sheets builder's count after the two new frames (asked 7:43 AM).
+
+THE LINE FOR kit/REQUESTS.md (the lead: "The bars over the smoke: YES, your line ... word for word in your next mail; the scribe lays it"): the scene agent, `src/scenes/level/`: "The enemies' health bars are listed after the Dead Fuse's smoke (the items of the look `dead_fuse_smoke`), so that they are drawn over it: no puff lies over a bar." Seen: on the heap's stills of 7:28 AM MT an elite's bar lies under the puffs of a chain.
+
+NOT DONE, ORDERED AT 7:53 AM: the sheet of the keg's older puff in the heap at 0.6 beside the built puff at 0.6 and 0.8 (nothing built); the floor of the marks' second count, agreed with the marks painter; the Pyre's round seam built red first with the hoop at half the trial's strength and its sheet (T53); the interface film when the scene's row is on a main.
+
+## Dec 6, 2026, 7:53 AM MT: T52 CUT: the one sha measured again on itself; the heap under the keg's rule of the smoke TRIED AND NOT OFFERED
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 7:53 AM MT (clock read 7:53 AM). Start 2:32 AM MT, Dec 3; 4640 working minutes at 7:52 AM. Takes: 36 made in all (STATED from my own notes), none new, none in this work.
+
+THE ORDER (the lead to every builder, 7:49 AM MT): one mail headed "T52 CUT" by 8:45 AM with one sha, measured on exactly that sha. Sent 7:52 AM.
+
+THE SHA: 4e80a7d285b36ddc4aca67dbb30635226db67e5e (the head of agent/world-effects when the mail went; main fe55e8f662cc799016622cd89effe24964f967b4 merged in it by 8d6d2100). This section is written after it and rides in a later commit that holds this report alone: nothing the game loads moves after 62731c0e.
+
+MEASURED on exactly 4e80a7d2, the tree clean (`git status --short` empty), 7:49 to 7:51 AM MT:
+- `npx tsc --noEmit -p .`: 0.
+- `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 34 files passed; 569 passed, 0 failed, 0 skipped, 5 expected fail (574).
+- `npm run build`: 0. `npm run marks`: PASS.
+- `git diff origin/main HEAD -- src/data/MANIFEST.json`: empty.
+- The trailer: once in each of the 32 commits of `origin/main..HEAD` (counted by script on the commit texts).
+- Files outside my folders that differ from main: `kit/REQUESTS.md` (one line, R193, by the lead's word of 5:47 AM), `ASSETS.md` (four rows added at its end), this report.
+NOT RUN: the whole npm test (the lead's order of 3:36 AM), the page check, programs, a still or film of the game on this main.
+UNKNOWN: the sheets builder's count after the two new frames of the common pack (`fx-hatchet/flight` 57 by 50 px, `fx-glaive/flight` 76 by 64 px); asked 7:43 AM, not answered when the mail went.
+
+THE LEAD'S RULING OF 7:48 AM, noted: a frame drawn at most half a pixel over its whole-pixel cut is inside "never drawn larger than its file"; `ROUNDED` stays named once; if the sheets builder later rounds a frame up, the pick leaves.
+
+TRIED AND NOT OFFERED: THE HEAP'S SMOKE UNDER THE KEG'S RULE (the fault of the heap's sheets: a warning's edge two fifths to a half covered).
+- What it was: every pop going on handed together, its puffs cut by `smokeUnderRule` of `src/world/effects/great.ts` so that no point lies under more than a given most of smoke. In the working tree alone (`deadfuse.ts`, `dev/dev.ts`, a flag of `dev/still.mjs`), taken out again before the measure above; nothing of it is committed.
+- Stills: the same rides and ticks as the heap's sheets, the stand-in mark under the heap (`out/work/heap_<w|p>_rule80`, `_rule65`, `_rule`; not committed). On this tree (main fe55e8f6); the built and the 0.6 stills beside them are of main 06f459f6.
+- STATED by the dev page's own count (not recounted by a script, so no sheet): the dark edge read through its nearest pale pixel at 3:1, computer then upright phone: built 68.5 and 59.4 percent; peak 0.6: 76.3 and 77.1; the rule at most 0.8: 97.1 and 94.8; at 0.65: 100.0 and 99.6; at 0.5: 100.0 and 100.0 (the phone's at tick 7093, the others at 7088). The heap's share of the window, computer: 3.08, 3.03, 2.78, 2.48, 2.10 percent.
+- The marks' judge: PASS as built, at 0.6 and at the rule's 0.8; FAIL on the phone at 0.65 (94.2 percent of the dark edge has its pale edge within 12 px, at least 95 wanted) and on both windows at 0.5 (93.7 and 85.1). My reading, not proved: the judge counts only pixels of the mark's exact colours, and a thin veil takes the pale edge off its colour where a thick puff took dark and pale out together.
+- WHAT A FRESH EYE WOULD FAULT (looked at 100 percent, the four states side by side): EMPTY OR UNFINISHED AREA: under the rule the smoke of a chain is a ghost, at 0.65 and 0.5 nearly gone, while a lone pop keeps its full puff: the bigger the chain, the less smoke. FLICKER OR POP, not judged on stills: each new pop born in the heap cuts every older puff on one tick. And the build would need the scene to hand a chain's pops together, since a painter sees one item.
+- MY PICK stands: the lower peak, 0.6, built red first on the lead's word.
+
+CORRECTION of my question 2 of 7:28 AM (two greys by the pop's count), sent in the T52 CUT mail: a tint can only darken a picture, so a paler grey for a heap is not to be had by code. By code there is the lower peak, or the keg's older, softer puff picture (`fx-keg/puff-2`, in land 1's pack).
+
+NOT DONE: as in the section below.
+
+## Dec 6, 2026, 7:42 AM MT: T52, THE ONE CHILD ON MAIN fe55e8f6 (T51 landed): the word of the closer cut, the bound at the game's own start, R193
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 7:42 AM MT (clock read 7:42 AM). Start 2:32 AM MT, Dec 3. Takes: 36 made in all (STATED from my own notes), none new.
+
+THE ORDER (the lead, 5:29, 5:47 and 6:58 AM MT): d165ce16 taken as the T52 hand-in; "one child after T51 lands"; the sliver rides in it with my cure of its fault 1; the Dead Fuse rides as built (red 00696b86, green fbb6f2e0); "the bound is held at field_zoom_start (0.75, the game's own start) ... the 0.67 test stays an expected fail under its name until Brandon picks a start under 0.75"; "yes, the name thread_swings_per_s, begin 5; write the line into kit/REQUESTS.md in your child".
+
+WHAT THE CHILD HOLDS over d165ce16:
+- The glaive's trace as slivers (790925e3 and before), the Dead Fuse's pop (fbb6f2e0), as reported below.
+- THE MERGE of main fe55e8f662cc799016622cd89effe24964f967b4 (8d6d2100): no conflict; it moved no file of `src/world/effects/`, `tests/world/effects/`, `assets-src/fx-*` or this report (MEASURED: `git diff 4f7a932e 8d6d2100` on those paths is empty).
+- RED 16cee7bbfde618c9a18182d92c9010147eb7e464: the two bound tests turned from expected fail to tests at `field_zoom_start`. MEASURED: 2 files failed; 45 passed, 2 failed, 0 skipped, 2 expected fail (49); the reds: `glaive.test.ts` and `hatchets.test.ts`, "is never drawn larger than the frame the pack makes of it, at the game's own start of the view" (the glaive drawn 75.8 px on a frame of 57; the hatchet 56.7 on 43).
+- GREEN 62731c0efd9707b5dac5501fcac93785329f2b38: `"closer": "field_zoom_start"` in `size` of `assets-src/fx-hatchet/part.json` and `assets-src/fx-glaive/part.json`. MEASURED by the packer's own `buildPart` (pipeline/art/pack.mjs): `fx-hatchet/flight` 57 by 50 px, `fx-glaive/flight` 76 by 64 px, at 131.38 px a L (the pack's over the start of the view); as pixels in memory 11,400 B and 19,456 B, 0.03 MB together. The pack itself is the sheets builder's to make and count.
+- PICK of the two tests (`ROUNDED`, half a pixel): the packer rounds a frame to whole pixels (`Math.round(c.img.width * k)`), so the glaive's frame of 64 px is drawn at 64.07: the bound is held within that rounding and no more. Without it the glaive's test is red by 0.07 px.
+- The least of `field_zoom_start_choices` stays an expected fail under its name in both files ("EXPECTED FAIL until Brandon picks a start under field_zoom_start").
+- `kit/REQUESTS.md` R193: the setting `thread_swings_per_s`, begin 5, written by me at the lead's word (not by the scribe). If another seat's row took R193 on its own branch, the scribe renumbers.
+
+MEASURED on 62731c0e: `npx tsc --noEmit -p .` 0; `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 34 files passed; 569 passed, 0 failed, 0 skipped, 5 expected fail (574); `npm run build` 0; `npm run marks` PASS. `src/data/MANIFEST.json` is main's own (`git diff origin/main HEAD` on it is empty): my commits do not move it.
+NOT RUN: the whole npm test (the lead's order of 3:36 AM); the page check; programs; no still or film of the game on this main.
+UNKNOWN: the pack's count and land 1's peak after the two frames at the closer cut on this main (the sheets builder STATED at 5:11 AM: common 238 frames, 14,876,672 B; land 1's peak 298,424,876 B; I have not measured it).
+
+NOT DONE: the Dead Fuse's peak (waits on the lead's look at the film of nineteen); the Pyre's fault 2 build (waits on his look at the sheet of 7:36 AM); the look `stoneBounce` and the Rune Stones' register (wait on agent/contract-t52 and the scene's T52 rev); R192's two halves; the thread; the film with the interface.
+
+## Dec 6, 2026, 7:36 AM MT: PYRE NOVA, THE SEAM'S INNER EDGE MADE ROUND BY CODE: a sheet of a trial, NOT BUILT
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 7:36 AM MT (clock read 7:36 AM). Start 2:32 AM MT, Dec 3; 4624 working minutes at the reading. Takes: 36 made in all (STATED from my own notes), none new, none in this work.
+
+THE ORDER (the lead, on the third sheet's fault 2, "the white seam's inner edge is a many-sided line on steps 16 to 24"): cured by code, no take; no hand-in before his look; the Pyre Nova stays out of the register until his look.
+
+WHAT WAS MADE (nothing the game loads moved; `src/world/effects/pyre.ts` is as it was: the trial stood in the working tree alone while the stills were made and is taken out again):
+- `assets-src/fx-trail/seam_read.py` and its `pieces/front-seam.json`: the picture's own two colours, read by script from `pieces/front.png` (sha256 in the json): the seam's row 170, 0xfefad6; the row half way down the soft foot, row 182, 0xf9b43b. No picture written.
+- THE TRIAL: after the chords, six soft rings laid by code along the seam (`sink.add('annulus', ...)`), each from 0.005 of the flame's reach outside the seam to 0.10, 0.086, 0.072, 0.058, 0.044 and 0.03 of it inside, in colours stepped from the foot's to the seam's, at 0.25 to 0.9 of the ring's own strength. These six rows are PICKS of the trial; they get their lines in `pyre.ts` when it is built.
+- `assets-src/fx-pyre/sheet_round.py`, `faults/round.txt`, `proof/pyre-round-measures.json` and two sheets under `assets-src/fx-pyre/proof/`:
+  - `Dusk Knight - Pyre Nova the seam's inner edge made round by code, a trial beside the build, computer at the closer view - main 06f459f6 - 1858x5301.jpg` (2,320,315 B, sha256 4d2ea209d05c782921581a977d3b4042cafb982e059de5ab4d9344bd0101259d)
+  - `Dusk Knight - Pyre Nova the seam's inner edge made round by code, a trial beside the build, upright phone at the closer view - main 06f459f6 - 1938x5733.jpg` (2,615,419 B, sha256 36232f1be7a32a3796f51c42e49a577d996d3c3369f291697b42c670c57638a8)
+- THE STILLS: the dev page on land 1 level 5, seed 20261202, the closer view 0.75, tick 900, the knight in the saddle, the page's own rider (not a stored ride), each against a twin of the same tick with nothing laid: `out/work/pyrer_<w|p>_old`, `_new`, `_bare` (not committed).
+
+MEASURED by the script before the sheets were written, on the drawn stills: every still differs from its twin (the least by 12,911 px); the build and the trial differ pixel for pixel at every step shown. THE SEAM'S INNER EDGE, read along rays from the ring's middle (on each ray the radius where the least of red, green and blue falls under 136.5, half way between the seam's and the foot's own colours): the width that holds 90 in 100 of the rays' radii, the build then the trial (0 is a true circle):
+- computer: step 16: 6.62 then 0.95 px; step 20: 6.81 then 1.03; step 24: 6.56 then 1.16 (rms 1.93, 1.94, 1.89 then 0.28, 0.63, 0.47).
+- upright phone: step 16: 7.93 then 1.19 px; step 20: 8.19 then 1.30; step 24: 7.70 then 1.48 (rms 2.34, 2.29, 2.28 then 0.35, 0.76, 0.68).
+- The paint begins no further in: 118, 147, 177 px then the same on the computer; 142, 178, 214 then 142, 177, 213 on the phone (1 px, where the rule's band begins at 178.6 and 214.3).
+
+MY FAULTS OF THE TRIAL (the sheet's own text, `faults/round.txt`, written after looking): 1 the fault it was made for is gone at three times its size; 2 FLAT OR PLASTIC, NEW: the seam is a pale hoop of one width and one brightness, plainest at 100 percent on steps 8 and 31; 3 VISIBLE EDGE, NEW: a cream band 3 to 4 px wide inside the white reads as a second ring at three times its size; 4 ONE THING AS ANOTHER: a burning hoop more than a wave of fire; 5 the third sheet's faults 1 and 3 stand.
+
+TRIED AND NOT OFFERED (stills `out/work/pyrer_<w|p>_e` and `_f`, not on the sheet): the round lines half as wide, and three fainter ones: both leave a thin dark gap between the flame's foot and the pale line (two lines), and hold the edge within 3.1 to 5.0 px only.
+
+MY PICK: the trial as shown, built red first, the hoop's strength one named pick of the painter. If on the lead's look the hoop is the worse of the two, the build stands and the fault goes to the Phase 3 list. NOT BUILT until his word: a thing that waits on his look does not ride before it.
+
+NOT DONE: the red test and the build; the iPad and the sideways phone; the ring in motion; ranks 2 to 5; the evolved ring.
+
+## Dec 6, 2026, 7:27 AM MT: THE HEAP OF A CHAIN OF NINETEEN: two films, its brightest step MEASURED, a danger mark under it, and whose picture the dashes are
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 7:27 AM MT (clock read 7:27 AM). Start 2:32 AM MT, Dec 3; 4615 working minutes at the reading. Takes: 36 made in all (STATED from my own notes), none new, none in this work.
+
+THE ORDER (the lead, 6:58 AM MT): the chain's heap rides AS BUILT into T52 as a working look; "YES, the film of the chain of nineteen: the computer and the upright phone, true speed then a quarter, the interface on; with it ONE still at the heap's brightest step with the share of the window it covers MEASURED, and one where a danger mark in its tell lies under the heap (nothing may hide a warning: say by the marks' own judge whether the mark is still read). The peak is ruled on that film."
+
+WHAT WAS MADE (nothing the game loads moved; `src/world/effects/dev/dev.ts` and `dev/still.mjs` gained doors for the stills; no take):
+
+- TWO FILMS (never committed; `out/work/films/`), true speed then a quarter, 60 a second, 20.03 s each: `Dusk Knight - Dead Fuse a chain of nineteen, true speed then a quarter, computer - main 06f459f6 - 1920x1080.mp4` (42,018,709 B; from tick 6340, pops at ticks 6372 to 6390) and `Dusk Knight - Dead Fuse a chain of twenty-two, true speed then a quarter, upright phone - main 06f459f6 - 1180x2556.mp4` (36,016,379 B after a second coding at crf 21 to pass the mail's bound; from tick 7045, pops at ticks 7075 to 7087; the phone's ride holds no chain of nineteen, its long one is of twenty-two).
+- "THE INTERFACE ON" IS NOT DONE: the dev page has no interface, and the scene of this main lists no Dead Fuse, so a film of the game itself (the capture tool) would hold no pop. MY PICK: that film when the scene's row is on a main (T52).
+- TWO SHEETS under `assets-src/fx-keg/proof/`, made by `assets-src/fx-keg/heap_sheet.py`, with `heap-measures.json`: `Dusk Knight - Dead Fuse the heap of a chain of nineteen, its brightest step measured and a danger mark under it, computer - main 06f459f6 - 2146x2788.jpg` (2,412,038 B) and `... of a chain of twenty-two ..., upright phone - main 06f459f6 - 1678x3870.jpg` (2,761,225 B).
+
+MEASURED on the drawn pictures (the page counts, the sheet's script counts again on the kept pictures and dies where the two differ):
+
+- THE HEAP is the pixels that differ from the twin of the same tick with no pop told by over 24 of 765 (PICK of the script). THE BRIGHTEST STEP is the step on which it covers most (PICK).
+- COMPUTER 1920x1080: 3.08 percent of the window (63,883 px) at tick 6390, 19 pops going on; its box 517 by 329 px (5.7 by 3.6 L at the page's 90.8 px a L, STATED by the page); at half of that or more for 23 ticks (0.38 s), some of it for 39 ticks (0.65 s). CUT BY THE WINDOW'S BOTTOM EDGE: the chain went off there on this ride, so the share is the share the window holds.
+- UPRIGHT PHONE 1179x2556: 2.15 percent (64,766 px) at tick 7093, 22 pops going on; box 448 by 503 px (4.0 by 4.5 L at 111.0 px a L, STATED); at half or more for 26 ticks (0.43 s), some of it for 39 ticks. CUT BY THE WINDOW'S LEFT EDGE.
+- THE RIDE'S OWN MARKS UNDER THE HEAP: on both rides the danger marks at the chain are the Sappers' own Lit Fuse; each ends with its Sapper's death, so they are gone before the heap has grown (the page's rows: on the computer no pixel of a mark from tick 6374 to 6415). The most of their paint under the heap: computer tick 6373 (1 pop going on), 38 of the dark edge's 3,897 px under the heap; phone tick 7076 (4 pops), 143 of 9,907.
+- THE WORST PLACE, A STAND-IN (a copy of the ride's last Lit Fuse mark, 51 percent of its tell spent, its middle on the middle of the pops going on at the brightest step; read back from the drawn picture: its outer dark edge fits a circle whose middle lies +3.2, -5.1 px from where the page laid it on the computer and +5.6, +4.4 px on the phone, 0 wanted; a point of the floor moves -3, +5 and -5, -6 px a tick in the window on those ticks, and a still drawn at the tick's start shows the view one tick late: that cause is STATED, the offsets MEASURED):
+  - THE MARKS' OWN JUDGE (`tools/lib/mark-floor.mjs`, `screenOf`): PASS with the heap and PASS without, in both windows (computer with the heap: dark edge 2,392 px, 10th percentile 3.65:1 in colour, 3.62:1 in grey, 98.5 percent paired; without: 4,688 px, 3.68:1, 3.67:1, 99.4 percent. Phone with: 3,269 px, 3.49:1, 3.46:1, 96.7 percent; without: 6,032 px, 3.58:1, 3.57:1, 100 percent). THE JUDGE CANNOT FAIL A COVERED EDGE: it counts only pixels still of the mark's two colours, so what the heap covers falls out of it. Its PASS is not the answer to "is the warning hidden".
+  - COUNTED: computer, 1,921 of the dark edge's 4,688 px (41 percent) and 1,284 of the pale edge's 2,621 px (49 percent) lie under the heap, and none of those keeps its colour; phone, 2,332 of 6,032 (39 percent) and 1,569 of 3,189 (49 percent).
+  - READ THROUGH (PICK of the script: every pixel of the dark edge with its nearest pale pixel within the plan's 12 px; the pair counts where, read on the picture WITH the heap, their contrast is at least the plan's 3:1): computer 3,193 of 4,660 pairs (69 percent), phone 3,580 of 6,032 (59 percent); with no heap every pair reads.
+  - A TRIAL, NOT BUILT, the puffs' peak at 0.6 (built: 0.8): computer 3,557 of 4,660 pairs read through (76 percent), phone 4,649 of 6,032 (77 percent); the judge PASS.
+- WHOSE PICTURE THE DARK DASHES ARE (my fault 4 of the films; the lead's word: "settle between you whose picture it is"): four pictures of one tick. With no pop told to the Dead Fuse painter the dashes stand; with the enemies' danger marks left out and the pops' own hazards kept they stand; with the pops' own hazards left out too they are gone (pixels of the neutral cue's graphite `neutral_cue_outer_rgb` in the whole still: computer tick 6373, 3,010, 3,454, 8,264 and 11; phone tick 7080, 8,073, 11,509, 15,188 and 17). They are drawn on the pop's own hazard by the marks' painter (`src/world/marks/paint.ts`, the neutral form `spark`). The orange sparks and the bodies in white stand in all four: they are not the pop's either.
+
+WHAT THIS CHANGES IN WHAT THE LEAD SAW at 6:58 AM ("a cluster of ten or so orange sparks with pale oblongs ... then grey smoke and the gems"): of those, the orange sparks and the pale oblongs are not drawn by the Dead Fuse painter (they stand with no pop told). The Dead Fuse painter's own are the warm-white flash on the ground (3 ticks), the grit and the grey puffs. The peak (0.8 or 0.6) is the puffs' alone.
+
+MY FAULTS (whole in `assets-src/fx-keg/faults/heap.txt`, written after looking at every row at 100 percent and at the films frame by frame): (1) a warning's edge is covered by two fifths to a half under the heap's middle; (2) thirty or more puffs of one dark grey read as a pile of boulders; (3) the elite's health bar and the gems lie under puffs; (4) the dashes, which are the marks' painter's; (5) not shown: the interface, a heap whole in the window, the iPad, the sideways phone, sound. MY PICK: the peak down to 0.6; the build held for the lead's ruling.
+
+THE NEW DOORS OF THE DEV PAGE (dev only): `dev.ts` `fusesShown`, `dangerShown(on, popsToo)`, `popsNow`; `still.mjs` `--heap <ticks>`, `--heapmarkat <tick>`, `--heapmark`, `--heapmarkshare`, `--heapnone <tick>`. MEASURED after them: `npx tsc --noEmit -p .` 0; `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 34 files passed; 567 passed, 0 failed, 0 skipped, 5 expected fail (572). The whole npm test NOT run; no build run (no file the game loads moved).
+
+THE DISK: 2.1 GB free at 7:01 AM; my own worktree /tmp/wr (trial/t51c, its tests mailed at 6:08 AM) removed, 4.6 GB free after.
+
+PARKED for this order, next: the Pyre Nova's fault 2 by code (the stills of the built ring and of trial D are made; the sheet is not), then the one child after T51 lands (origin/main is still 06f459f6 at 7:28 AM).
+
+## Dec 6, 2026, 6:47 AM MT: THE DEAD FUSE'S POP BUILT, red first, and its four films; the hours since 5:11 AM (the tongue, the sliver, the wake that dies, the way read from size2, the thread's ruling, T51's third head)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 6:47 AM MT (clock read 6:46 AM; the first writing of this line said 6:49 and 4576 minutes, typed before the clock was read: corrected). Start 2:32 AM MT, Dec 3; 4574 working minutes at the reading. Takes: 36 made in all (STATED from my own notes), none new since 2:48 AM, none in this work.
+
+THE SHAS since the last section (origin agent/world-effects, on main 06f459f6; NONE IS A HAND-IN but d165ce16, which the lead took at 5:29 AM as my T52 hand-in "one child after T51 lands"):
+
+- d165ce160eb176ddf68529fba4733fd401810317: the Chime Caller's thread on a sheet (two drafts by script, nothing built). TAKEN 5:29 AM as the T52 hand-in. IT HOLDS A FAULT OF MINE, found after: the glaive's painter read the way from `size2` equal to 1, and the contract's line (B) as written on agent/contract-t52 tells the last step's LENGTH in `size2`. The child cures it (79d7ec5c).
+- THE TONGUE (ruled 5:22 AM: two thirds as long, under the hatchet): RED 124ea2ce, GREEN 6e77c162.
+- THE SLIVER (ruled 5:22 AM): RED 4b7e16a8, GREEN and its one sheet 790925e367fc413fbcad1124431b29ca5b12ab4b. The blade's deep blue is read by `assets-src/fx-glaive/deep.py` (0x126295).
+- THE WAKE THAT DIES (ruled 5:47 AM, my own cure of fault 1 by code: the newest sliver whole, the oldest at half its length and half its breadth, even steps between): RED e2b7f66d, GREEN 27decd36.
+- THE WAY READ FROM size2 (any length over none): RED 44ef2eeb, GREEN 79d7ec5c2510861836b10e198419c16ac24d3a5f.
+- THE DEAD FUSE'S POP (ruled 5:39 AM): RED 00696b861e2746d53ba22c5cd787fd07bdcb8045 (MEASURED `npx vitest run tests/world/effects/deadfuse.test.ts`: 1 file failed, no test run: the module was not there). GREEN fbb6f2e0d70433c790794acfd0eef76e83ecc86f.
+- MEASURED on fbb6f2e0 (6:26 AM and after): `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 34 files passed; 567 passed, 5 expected fail (572), 0 failed, 0 skipped; `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm run marks` PASS. The whole npm test NOT run (the lead's rule of 3:36 AM).
+- src/data/MANIFEST.json does not move: no data edit made.
+
+THE DEAD FUSE'S POP AS BUILT (`src/world/effects/deadfuse.ts`; every pick at the top of that file with its words):
+
+- TWO LOOKS on the kind `burst`, for the two places of the ruled order: `dead_fuse` (the flash and the grit, on the ground under the bodies' feet) and `dead_fuse_smoke` (the puffs, over the bodies). On both the item's `id` is the pop's hazard id (the pop's own count), `x`, `y` the death point, `size` the pop's radius in L, `t` the share spent of the pop's life from the tick it goes off.
+- THE LIFE is the card's strike and recovery, read by name (`deadFuseFacts()`, `deadFuseLifeTicks()` of `src/world/effects/index.ts`: 6 and 21 ticks on this data). No number of the game is typed.
+- THE THREE CHANGES BY CODE (the ruling's words): (1) the puffs are born at 0.6 of their size at the flash and are whole at the strike's end, travelling the while; (2) five sizes in even steps from 0.7 to 1.1 of the drawn size and five gaps 14 degrees apart (44, 58, 72, 86, 100 degrees: no two alike, none under 40), both dealt by a whole-number hash of the pop's id, as the turn is; (3) the peak strength is 0.8.
+- AS DRAWN: the warm-white flash by discs (3 ticks), the grit (five streaks), the radius, the 6 and 21 steps, no red fill.
+- NO NEW FRAME: the puff is `fx-keg/puff-1` (land 1's pack), the grit `fx-steel/grit` (the common pack). Where a pack holds no puff the smoke's painter lays nothing: lands 2 to 8 show the flash and the grit alone until the puff rides the common pack (ruled 4:37 AM). The room of land 1 is not moved by this work.
+- THE BOUND "never larger than its file", MEASURED by test: the elite's pop at `field_zoom_start` in the sharpest window draws the puff and the grit no larger than their files.
+- MY PICKS beyond the ruling's words (each costs little; said in the mail): the flash is laid at 0.2 of its paint under reduced motion; the whole pop is dimmed by Effect brightness as the keg's blast is; the puffs travel from the flash's own tick (the draft began one tick later); the recovery's spread (0.36 to 0.44 of the radius) is kept as drawn after "full size by the strike's end"; a grit streak lies between two puffs and is turned along its own way (the draft's mirrored streaks were not: corrected, `assets-src/fx-keg/grit_axis.py`); the grit's middle stays inside the radius, its tip may pass it by about 3 percent at the farthest, as drawn.
+- THE SCENE LISTS NO SUCH ITEM YET on main, on trial/t51c or on agent/scene-line-wall (c9a028f5; read, STATED): the words for the scene's one row went to the scene builder at 6:29 AM and to the lead for kit/REQUESTS.md. The pop's hazard lives only to the strike's end, so the scene holds the two items through the recovery.
+
+THE FOUR FILMS (never committed; out/work/films; 4 seconds at true speed, then the same at a quarter; 60 a second; level 3 of land 1, the closer view 0.75, seed 20261202, the default starter; the dev page lists the pops to the scene as the scene will; a real ride, real deaths):
+
+- `Dusk Knight - Dead Fuse one pop, true speed then a quarter, computer - main 06f459f6 - 1920x1080.mp4` (43,366,848 B): from tick 6900; the knight's own kill pops at tick 6933.
+- `Dusk Knight - Dead Fuse a chain of five, true speed then a quarter, computer - main 06f459f6 - 1920x1080.mp4` (42,046,825 B): from tick 5550; five pops at ticks 5585 to 5591.
+- `Dusk Knight - Dead Fuse one pop, true speed then a quarter, upright phone - main 06f459f6 - 1180x2556.mp4` (37,153,568 B; first coded at crf 18 as 54,338,367 B, coded a second time at crf 21 to pass the mail's bound of 50 MiB): from tick 6070; the knight's own kill pops at tick 6106, and he rides through it.
+- `Dusk Knight - Dead Fuse a chain of three, true speed then a quarter, upright phone - main 06f459f6 - 1180x2556.mp4` (35,921,110 B; first 52,568,641 B, coded a second time at crf 21 for the same bound): from tick 6250; three pops at ticks 6286 to 6298, the knight's kill first.
+- The phone's films are 1180 wide: the window is 1179 and the film's coder wants an even width; one black column is added at the right, no picture is scaled.
+- The ticks and places are MEASURED by the page's own list (`effectsDev.pops()`, `--pops true`), a figure of my own probe: STATED until a test holds it.
+- MY FAULTS AND MY PICK: `assets-src/fx-keg/faults/pop-built-films.txt` (eight; the first three are the ones a fresh eye meets).
+
+A FIND OF THE PROBES (my own page's, STATED): on this ride no chain of exactly three falls on the computer before tick 7200. The chains there are 6 (ticks 5285 to 5297), 5 (5585 to 5591), 7 (5816 to 5828), 19 (6372 to 6390), 9 (6696 to 6704) and 2 (6799 to 6805); on the upright phone 22 fall at ticks 7075 to 7087. A Sapper's own live blast fells its neighbours and each of them pops, so the chain a player meets is 5 to 22 pops in 12 to 24 ticks, not three. The ride differs by window.
+
+THE CHIME CALLER'S THREAD (ruled 5:39 AM: B, the harmonic; A, taut, under reduced motion; bone-gold with the dark edge as drawn; the swing at the widest inside 0.10 L of the straight line; the rate a setting, `thread_swings_per_s`, begin 5, by the lead's word of 5:47 AM; under the bodies and over the danger marks' fill; it rides no round before her body does). NOT BUILT. The line for kit/REQUESTS.md is written in the child, as the lead's mail of 5:47 AM says.
+
+T51's THIRD HEAD (trial/t51c ebe45feb, tree d01f2a86cc81c353ff029bbb73a707a4fc19a144, read back equal): my folder's tests there, mailed 6:08 AM: 31 files; 504 passed, 0 failed, 0 skipped, 3 expected fail.
+
+THE THREE FILMS OF 6:11 AM (mailed; never committed): the glaive's flight on the computer and on the upright phone, the hatchets' fan on the computer; land 1's grass, true speed then a quarter. Their faults went in that mail.
+
+THE HAFT RULE is used by: Cinder Hatchets, Rime Glaive (unchanged).
+
+NOT DONE: the child sha (it waits on T51's landing: origin/main was still 06f459f6 at 6:43 AM); the `closer` word in the two part.json and the two bound tests turned from expected fail; the thread; the look `stoneBounce` and the Rune Stones (they wait on agent/contract-t52 and the scene's T52 rev); the Pyre's fault 2; iPad and sideways phone films.
+
+THE DISK: 2.4 GB free at 6:44 AM; it fell to 1.2 GB twice while two films' lossless pieces stood (said here; the pieces are deleted as each film is coded).
+
+## Dec 6, 2026, 5:11 AM MT: THE CINDER HATCHETS AND THE RIME GLAIVE BUILT, red first, and their sheets; the trial's head read; the Dead Fuse's routing; a new row (the Chime Caller's thread)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 5:11 AM MT (clock read 5:10 AM). Start 2:32 AM MT, Dec 3; 4478 working minutes at the reading. Takes: 36 made in all (STATED from my own notes; the kept ones are not counted anew from ASSETS.md), none since 2:48 AM, none in this work.
+
+THE SHAS (origin agent/world-effects; NONE IS A HAND-IN: the lead names the hour for T52):
+
+- RED: cf8191a6cd78cd290beef36b89946edab193e04b. MEASURED `npx vitest run tests/world/effects/hatchets.test.ts tests/world/effects/glaive.test.ts`: 2 files, 41 tests, 35 failed, 4 passed, 2 expected fail (hatchets 19 tests, 16 red; glaive 22 tests, 19 red). The painters were stubs that lay nothing, named by no line.
+- GREEN: 3948d9f5af461a93b451e7db6cce80ec453f224d. MEASURED: the same two files 42 tests (one more written with the painter: "near the knight a stroke climbs"), 40 passed, 2 expected fail, 0 failed; `npx tsc --noEmit` 0; `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts` 33 files, 544 passed, 5 expected fail (549), 0 failed, 0 skipped; `npm run build` 0; `npm run marks` PASS. The whole npm test NOT run (the lead's rule of 3:36 AM).
+- THE SHEETS: 1bc4ee55a3cdfbeea2dd1a265b434bf0ff200c0b (the game loads no file it moved but the dev page; tsc 0 and the same 33 files green after it).
+- src/data/MANIFEST.json does not move: no data edit made.
+
+WHAT IS BUILT:
+
+- `src/world/effects/hatchets.ts`, look `cinder_hatchets`, the rules' capsule: the frame `fx-hatchet/flight` (the short-haft cut) turning 3 turns a second about its middle over the plan's shadow of a shot, at half the plan's flight height; BORN AT THE SADDLE and eased to its lane over the first 1.0 L; mirrored top to bottom where it flies left; a tongue and three sparks of the Fireball's ball (`fx-fireball/ball`, a frame the common pack holds: no frame more); each hatchet of a fan begins its turn apart from its neighbour by its id. A hatchet the rules let go thins away where it ended over the scene's kept time. NOT BUILT: the evolved burst.
+- `src/world/effects/glaive.ts`, look `rime_glaive`, the rules' circle: the frame `fx-glaive/flight` (B, the short haft), turning, over the plan's shadow, leaving and reaching the saddle eased by its distance from the knight; THE TRACE on the way out (strokes 0.06 L across, twice the sheet's, over 1 device px of the plan's dark edge, in the blade's two colours) and THE CHIPS on the way back, BOTH ONLY WHERE THE SCENE TELLS THE WAY (`size2` 1 and `angle` on a flown circle: the contract's line (B) of T52). On the main of T51 no way is told: the glaive and its shadow alone.
+- THE HAFT RULE (the lead's point 3) is used by: Cinder Hatchets, Rime Glaive. `assets-src/fx-hatchet/cut_flight.py` and `assets-src/fx-glaive/cut_flight.py` make the frames and stop if a pixel of the head moved (MEASURED: 0 of 39159 and 0 of the glaive's; see each `pieces/flight.json`). The cards' icons are not touched.
+- PICKS (none a number of the game; each at the top of its file with its source): the saddle = the seat of the first key of the gallop (`src/world/rider/rig.json`, read and not written; the painter is not handed the pose); the lift half of `shot_flight_height_L` as the stones'; 3 turns a second (game-plan/sound/cues.tsv l.44); the ease over 1.0 L; the tongue 1.5 hit radii, 3 sparks every 4 ticks; the glaive NOT mirrored by its side (a mirror would flip it mid flight); the trace's strokes every 3 ticks, 1.5 long, gone in 18; the chips every 3 ticks, gone in 20, FLAT TRIANGLES of the two colours (not corners of the blade's paint as on the ruled sheet: a painter lays whole frames and the pack has no room).
+- THE PHASE 3 ROW (the lead's point 4, NOT BUILT): the glaive's broad arc of ice of the plan's draft picture WE4-2 against the thin trace.
+
+THE SHEETS OF THE BUILT LOOKS (made by `assets-src/fx-hatchet/sheet_built.py` from the dev page's stills and their bare twins; both looked at; faults in each part's `faults/built.txt`):
+
+- `assets-src/fx-hatchet/proof/Dusk Knight - Cinder Hatchets BUILT the short haft and the fan born at the saddle, by the game's painter, computer and upright phone at the closer view - main 06f459f6 - 2466x1562.png` (694866 B). MEASURED on the drawn stills: 6 bodies a window; shadows within 0.43 px (computer) and 0.73 px (upright phone) of the place the shape was laid at (0 wanted, 1.5 allowed); the farthest paint of a body 0.998 and 0.986 of the hit radius from its wanted middle.
+- `assets-src/fx-glaive/proof/Dusk Knight - Rime Glaive BUILT the short haft, the trace twice as wide over a dark edge, the chips on the way back, by the game's painter, computer and upright phone at the closer view - main 06f459f6 - 3064x1471.png` (807192 B). MEASURED: 3 bodies a window; shadows within 0.87 and 0.44 px; the farthest paint 0.984 and 0.985 of the hit radius; the trace's first stroke 9 px across on the computer (8.4 wanted) and 9 on the phone (9.7 wanted); with no way told 0 px of paint where a trace would stand; chips' paint behind the glaive on the way back 276 and 404 px, on the way out 0.
+- THE STAND-INS are the dev page's (keys `hatchets<rank>t<age><R|L>`, `glaive<O|B|N>t<age><R|L>`): the rules' shapes with the data's numbers in a copy of the list; the glaive's way is written by the page as the scene will from T52. What is measured is read from the drawn stills.
+- THE FIRST FAULT OF BOTH, A BOUND NOT KEPT: the pack makes the hatchet 43x37 px and the glaive 57x48 px (the packer's 98.534446 px a L) and the game draws them 1.08 times their file on the computer and 1.302 times on the upright phone at the closer view (MEASURED). "A picture is never drawn larger than its file" (the lead, 2:37 AM) waits on the sheets builder's `upToTimes` (ruled YES for T52, his own sha, not yet in the packer); my two tests of the bound are `it.fails` until then.
+- A FAULT OF MINE FOUND AND MENDED ON THE WAY: the dev page's first stills showed no hatchet at all (the page did not keep its stand-ins standing for the picture, as it does the Pyre's and the stones'); mended in dev.ts, the stills made again. The game was not touched by it.
+
+THE PACK'S MEMORY (the sheets builder, 4:47 AM, ALL DRY AND STATED by him: the packer's buildAll on a scratch folder of fd29068b):
+
+- The common pack today 14,843,904 B (14.84 MB), 2048x1812. With the hatchet and the glaive: 238 frames, 2048x1840, 15,073,280 B (15.07 MB): +229,376 B (+0.23 MB) beside every land and the menus. His frame sizes were guesses (96x70 and 178x162); the real part.json was sent to him at 5:09 AM (sha 1bc4ee55) with three asks; his answer is owed into the hand-in.
+- THE ROOM at land 1's peak (LA1.10) is 18,912 B on the handed tree: by his word the two frames "ride no landing until the checker's tool reads room on the landed tree".
+- THE KEG'S PUFF TO THE COMMON PACK (the lead's YES in principle of 4:37 AM, after the cost is known): a part goes to ONE pack, so the puff must be a new part of its own in common (his pick: `fx-puff` with puff-1, 143x143 px as packed, and its smoke record), fx-keg keeping the rest in la1: common +131,072 B beside every land, la1 -196,608 B, land 1's peak -65,536 B (about 296.92 MB against the 297.0 line); lands 4 and 5 +0.13 MB each. With the puff, the hatchet and the glaive together: 239 frames, 2048x1840, 15,073,280 B, so land 1's peak +32,768 B net (my arithmetic from his figures, STATED), 13,856 B over today's room.
+
+THE TRIAL'S HEAD (the lead's mail of 4:58 AM): origin trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d, tree c01620155e5d6e0cff38b903f608abf34ac85bcb (read on my checkout of it in /tmp/wr). MEASURED there: `npx vitest run tests/world/effects`: 29 files, 488 passed, 3 expected fail (491), 0 failed. Mailed 5:00 AM. CORRECTION of that mail: I wrote that the 3 expected fails are "of the order files"; two are (great-order.test.ts l.92, strays-order.test.ts l.82), the third is the control of mutations.test.ts l.262 (an assertion meant to be red).
+
+CORRECTION of my mail of 5:11 AM (the sheets of the built looks): I wrote "PICKS: 12, in hatchets.ts l.44-68 and glaive.ts l.46-80" without counting. COUNTED after it was sent: hatchets.ts holds 10 picks at l.46-68 (`HATCHETS`) and the saddle at l.77; glaive.ts holds 17 at l.47-83 (`GLAIVE`): 28 named values, none a number of the game. Owed to the lead in my next mail.
+
+CORRECTION: my mail to the lead on the REQUESTS line stamped "4:42 AM MT (clock read)" was sent at about 4:39 AM and the clock was not read for it (said to the lead at 5:00 AM).
+
+THE DEAD FUSE (the lead, 4:37 and 4:39 AM): the two sheets received and NOT looked at; nothing of its look is ruled or built before his look (about 6:15 AM). The line for kit/REQUESTS.md (the scene to hand the pop as an item of look `dead_fuse`) went from the lead to the scribe, /root/sample_mapper, word for word; nothing more owed by me. FIND to settle: my stills held no Sapper. The bodies builder (4:41 AM, STATED by his probe, headless, seed 20261202, rider standing still and kept alive): a Siege Sapper first stands in LA1.3 at tick 3600 (second 60 of the wave clock); before it only the Boar Raider; the pack of land 1 holds `body-la1-siege-sapper`. The next pop sheet lays the pop on him. Until the puff is in the common pack the pop on lands 2 to 8 is the flash and the grit.
+
+A NEW ROW OF MINE (the lead, 5:06 AM; for the Phase 3 look list, not for T51 or the second cut): THE CHIME CALLER'S THREAD, game-plan/ENEMIES-elites.md l.541 "a thin neutral bone-gold harmonic thread" from her planted staff to her; none is drawn (STATED by the elites builder). A drawing first (one sheet at 100 and 300 percent, pale and dark ground); nothing built before the lead's look. Where the two places are read (the elites builder, 5:08 AM): the staff is a body of state.enemies of form 'part', body `enemy_la8_chime_caller`, its `parent` the Caller's id, its `pos` the staff's foot; the Caller the enemy of that id (form 'namedElite'); MEASURED by him on one ride (LA8.2, step 5699): 1.80 L apart; the thread lives from the part's first tick until it is gone.
+
+NOT DONE: the hand-in itself (waits on the hour and the round's head: a merge, never a rebase); the sheets builder's count after the two frames; `upToTimes` in both part.json; a film of either weapon (motion not judged); the iPad and the sideways phone; the evolved burst; the Dead Fuse's painter and its next sheet on a Sapper; the Chime Caller's thread on a sheet; the Pyre's fault 2 cure; the dev page's three reads of `st.rider.facing`; the Level Up stills on main 06f459f6; the Rune Stones' trace, flash and tick.
+
+## Dec 6, 2026, 4:35 AM MT: THE LEAD'S RULING ON THE GLAIVE AND THE HATCHETS (both by my picks, one sha for T52); THE DEAD FUSE'S POP ON A SHEET
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 4:30 AM (looked at the two computer sheets; the phone sheets not looked at). RULED for T52:
+
+- RIME GLAIVE: B, the short haft (169 px of the haft out, the head untouched), built red first; the trace twice as wide over a 1 px dark edge; the chips stay as drawn; the icon on a card stays the whole cut.
+- CINDER HATCHETS: the other (148 px of the wrapped haft out, the head 1.3 times as large) and the fan born at the saddle, built red first, no take.
+- ONE RULE FOR BOTH: "a thrown weapon's body in flight may be cut shorter in the haft by script so its head reads at 100 percent in the closer view; the head's pixels are never touched and the card's icon is never touched. Say in your report which weapons use it." THE WEAPONS THAT USE IT: Cinder Hatchets, Rime Glaive (two; none other yet).
+- NOT RULED, owed to the Phase 3 look list (a row of mine, not built): the glaive's broad arc of ice in the plan's draft picture WE4-2 against the thin trace; the draft picture is no approved picture; the trace as ruled stands for the blockout.
+- My own faults lists on both sheets are rows of mine for T52. Both handed in as ONE sha for T52 (by the hour the lead names after T51 lands, about 8:30 AM), each with its red test first and the pack's memory said in megabytes.
+
+THE DEAD FUSE'S POP (the lead's order of 12:30 AM; assets-src/fx-keg/pop_sheet.py, by script, NO TAKE, nothing built):
+
+- THE SHEETS (bare stills of 4:29 AM, level 3 of land 1, the knight and land 1's own ground in view, looked at): `assets-src/fx-keg/proof/Dusk Knight - Dead Fuse pop the plan's words and the draft laid by script from kept pieces, computer at the closer view - main 06f459f6 - 3006x3141.png` (2,107,174 B); `assets-src/fx-keg/proof/Dusk Knight - Dead Fuse pop the plan's words and the draft laid by script from kept pieces, upright phone at the closer view - main 06f459f6 - 3598x2956.png` (2,480,318 B). Numbers: `assets-src/fx-keg/proof/deadfuse-pop-measures.json`.
+- THE DRAFT: S1 a warm-white flash by code ([98, 78] px on the computer), S2 five of the keg's young puff and five streaks of the steel part's grit thrown apart, gone with the recovery; a chain of three, a link the strike's time apart; under reduced flashing the flash at a fifth under the smoke. S3 and the residue are NOT drawn.
+- MEASURED on the drawn picture: the pop's farthest paint 136.1 px of its radius 143.7 on the computer, 167.6 of 173.4 on the upright phone; the flash off its place by [-0.5, -0.5] and [-0.5, -0.5] px (0 wanted); nothing left at the last tick; every two pictures of a row differ.
+- FINDS: no Sapper stood in the stills of level 1.3 at tick 1500 nor 3300, so the pop is laid on a Boar Raider of the crowd; the keg's puff rides land 1's pack ALONE and a Sapper is on every land's roster.
+- THE FAULTS (eight, assets-src/fx-keg/faults/pop.txt) and MY PICK: build as drawn, red first, no take, when the scene hands the pop as an item.
+- NO FILE THE GAME LOADS MOVED. Takes: none since 2:48 AM.
+- NEXT: the build of the hatchets and the glaive, red first, one sha for T52.
+
+## Dec 6, 2026, 4:24 AM MT: THE RIME GLAIVE ON A SHEET (the plan's words, the plan's picture, a draft laid by script; no take, nothing built); the sheets builder's word on upToTimes
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 4:14 AM: the hatchets' column received, not looked at; the ruling A or the other rides T52; "build nothing of the hatchets; the next of your list that needs no ruling". The next of the lead's order of 12:30 AM that needs none is the Rime Glaive's sheet (hand 1 of level 3 of land 5).
+
+- THE SHEETS (assets-src/fx-glaive/sheet.py; bare stills of 4:17 to 4:20 AM on level 5.3, the branch holding main 06f459f6, the knight in the saddle and land 5's own ground in view, looked at): `assets-src/fx-glaive/proof/Dusk Knight - Rime Glaive the plan's words and the draft laid by script, computer at the closer view - main 06f459f6 - 3180x5067.png` (1,288,054 B); `assets-src/fx-glaive/proof/Dusk Knight - Rime Glaive the plan's words and the draft laid by script, upright phone at the closer view - main 06f459f6 - 3380x4449.png` (1,000,819 B). Numbers: `assets-src/fx-glaive/proof/glaive-sheet-measures.json`.
+- THE PIECE: `assets-src/fx-glaive/pieces/glaive.png`, 518x473, cut by `cut.py` from the items' own original by the items' recipe (no copy, no take); its row is the last of ASSETS.md.
+- A is the icon whole; B, THE DRAFT, has the head 1.3 times A's and 169 of 642 px of the haft taken out under the upper band ("A short haft with a long hooked blade", the picture's words).
+- MEASURED on the drawn picture: computer, A [58, 53] px, farthest paint 36.2 of the hit radius 37.2; B [61, 52] px, 36.2, off the place asked by [0.39, 0.21] px (0 wanted). Upright phone: A [70, 64], 43.8 of 44.9; B [74, 63], 43.8, off by [0.35, -0.06]. The largest the game can ask of B (the closest start view and Area at its cap, arithmetic): [144.3, 131.8] px on the computer, [177.7, 162.3] on the iPad, against the shorter picture's file; in no window larger than its file. Every picture differs from its bare still and every two of a row differ (the script dies otherwise).
+- THE FAULTS (nine, assets-src/fx-glaive/faults/sheet.txt): the picture's wide loop and thick ribbon against the rules' straight line and the words' thin broken line; the trace barely seen on land 5's pale floor; A reads as a long-hafted axe; the flat turn; the glaive on the knight's waist at the birth and the catch with no hand; the evolved second glaive over the land's stone on this still; small chips, no flash, no Chill mark; motion NOT JUDGED; other ways of the throw NOT SHOWN.
+- MY PICK: B, red first, no take; for the trace 2 times as wide over a 1 px dark edge, on a sheet before it is built. One frame for the common pack (about 150x130 px), its count asked of the sheets builder before any hand-in; T52.
+- THE SHEETS BUILDER, 4:23 AM: my word `upToTimes` is ruled YES by the lead for T52 as a sha of his own; I write it into no part.json until he mails that sha. His dry sum (STATED): fx-stone +35,490 B, fx-bell +191,900 B; the rings' and the horn's sources do not hold the pixels and would have to be painted larger first.
+- NO FILE THE GAME LOADS MOVED: the T51 hand-in fd60f19d stands. Takes: none since 2:48 AM.
+- NOT DONE: the Dead Fuse's pop on a sheet (next); the hatchets (wait on the ruling); the Pyre's joints' cure and its second listing (T52); the dev page's reads of rider.facing; the Level Up stills on this main; the stones' trace, flash and tick; iPad and sideways phone for the pennant, the Pyre and the stones.
+
+## Dec 6, 2026, 4:11 AM MT: THE HATCHETS' ONE MORE COLUMN (the head 1.3 times as large within the hit circle, the fan born at the saddle); the lead's word on the Pyre's listing
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 4:06 AM: the Pyre's two sheets with the knight and the stone's sheet received, not looked at yet; my finding of the ground taken as written; MY PICK STANDS AS A REQUEST (the scene lists the Pyre Nova's ring twice, under and over, with a word that tells the two; the scribe writes the line into kit/REQUESTS.md; the scene builder builds it in T52; the Pyre stays out of the register until his look); the stone's shadow to the Phase 3 look list; say at once if the disk comes within 1 GB again.
+
+- THE COLUMN (assets-src/fx-hatchet/sheet_column.py, by script, NO TAKE, nothing built): `assets-src/fx-hatchet/proof/Dusk Knight - Cinder Hatchets A as mailed beside the head 1.3 times as large and the fan born at the saddle, laid by script, computer at the closer view - main 06f459f6 - 2542x3945.png` (1,050,175 B); `assets-src/fx-hatchet/proof/Dusk Knight - Cinder Hatchets A as mailed beside the head 1.3 times as large and the fan born at the saddle, laid by script, upright phone at the closer view - main 06f459f6 - 2542x4359.png` (1,039,381 B).
+- MEASURED on the drawn picture: computer, A [44, 43] px, farthest paint 27.4 of the hit radius 26.6, head [25, 27]; the other [46, 40] px, farthest paint 25.6, head [33, 34]: 1.263 times by the root of its paint's count, 1.29 by its box. Upright phone: A [53, 51], 32.5 of 32.1, head [31, 32]; the other [56, 49], 31.5, head [40, 42]: 1.29 and 1.301. Every picture differs from the bare still; every two of a row differ.
+- HOW: a hatchet 1.3 times as large cannot be whole within the hit circle (A is already as long as the circle is wide), so the script takes 148 of the 557 px of its length out of the wrapped haft; the head is not touched.
+- A FIND ABOUT A: its farthest paint stands 0.8 px past the hit radius on the computer and 0.4 on the phone; the other is laid with a rim and stays within.
+- MY PICK: the other, for the head and for the birth at the saddle, red first, no take; its eight faults are in assets-src/fx-hatchet/faults/column.txt. NOTHING IS BUILT before the lead rules A or that.
+- NOT DONE: as below, less the column.
+
+## Dec 6, 2026, 4:02 AM MT: THE PYRE WITH THE KNIGHT (a new fault: the ring hides him); the stone beside him; land 1's ground on my sheets was NOT the game's; the disk at 0
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 3:50 AM: the empty saddle owned and taken; yes to the Pyre's built sheets again with the knight before his look, then one still of the built stone beside him, then the still that says whether land 1's ground was the game's, each MEASURED; the hurt's pale line stands as built (addendum 027); the hatchets: nothing built before his look, and with the look ONE more column by script, no take: the head 1.3 times as large within the hit radius measured (never past it), and the fan born at the saddle. THE SHEETS BUILDER, 3:55 AM: fd60f19d is packed on agent/world-sheets-t51 0b458d65 (common 236 frames; the ledger 297.0 of 300, 18,912 B under the lead's 297 line): no frame more rides T51.
+
+- LAND 1'S GROUND, MEASURED: my clone had also left `assets-src/floor-la1/` and `walls-la1/` out. A patch of bare ground on the third stone sheet's still holds 1 colour; the same patch with the pack whole holds 8,260 (cobbles and grass). So every sheet of mine made on level 1.5 tonight with that clone (the Pyre's four, the stones' three) showed a flat ground that is not the game's. Land 2's ground is the same on both stills (2 colours in the patch).
+- THE PYRE, THE FIFTH SHEET (assets-src/fx-pyre/sheet_knight.py; stills 3:50 to 3:56 AM on main 06f459f6): `assets-src/fx-pyre/proof/Dusk Knight - Pyre Nova as built with the knight in the saddle on land 1's ground, computer at the closer view - main 06f459f6 - 2486x4096.jpg` (1,953,015 B); `assets-src/fx-pyre/proof/Dusk Knight - Pyre Nova as built with the knight in the saddle on land 1's ground, upright phone at the closer view - main 06f459f6 - 2892x4469.jpg` (2,363,556 B). MEASURED: every still with a ring differs from its twin (the least by 3682 px); every two of a row differ. THE NEW FAULT (faults/knight.txt, 1): the ring is laid over the knight; the paint inside the circle round him and his horse, computer: step 10: 9,974 px, step 12: 7,034 px, step 1: 2,681 px, step 4: 5,048 px, step 5: 6,002 px, step 7: 13,531 px, step 16: 1,722 px, step 20: 0 px, step 28: 0 px, step 36: 0 px. At steps 7 to 10 he is gone behind the flame but for the horse's legs. My pick: one line for kit/REQUESTS.md (the scene lists the ring a first time under the bodies and the knight, as R123 does a hazard's line, with a word that tells the two; the painter lays the far half on the under item and the near half on the over one); the Pyre stays out of the register until then.
+- THE STONE BESIDE THE KNIGHT (assets-src/fx-stone/knight_still.py): `assets-src/fx-stone/proof/Dusk Knight - Rune Stones the built stone beside the knight on the game's own ground, beside the stills of the sheets before, computer at the closer view - main 06f459f6 - 1378x1610.png` (864,510 B). NEW on land 1's own ground: the plan's shadow is far weaker on the cobbles than on the flat ground the lead judged it on; my pick: no cure now, the Phase 3 look list.
+- THE DISK, said: 0 B free at 3:56 AM (my own stills: 104 PNGs of land 1's ground and four copies of the pack). Thrown away: the packs' copies under out/work, old looks under /tmp/lvl, and the proofs' pictures from the checkout of my own worktree /tmp/wr (sparse patterns of that worktree alone; no file of the repo, no other seat's file). 2.5 GB free at 3:57 AM. Whether another seat on this machine met the full disk in that minute is UNKNOWN.
+- NOT DONE: the hatchets' one more column (next); the scene's line; all else as below.
+
+## Dec 6, 2026, 3:47 AM MT: THE EMPTY SADDLE WAS MY CLONE'S, NOT THE GAME'S; the hatchets' sheets made again on main 06f459f6 with the knight in view
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE CAUSE, MEASURED: my sparse list held `!/assets-src/rider/` (left out by me for the disk); `src/world/effects/dev/still.mjs` packs `assets-src/` anew for every still, so its pack held no `rider/` frame and the knight's painter laid the horse alone. The pack of main holds `rider/knight` (public/assets/common/pack.json). No fault of the game; no line to the lead as a fault. WHICH OF MY EARLIER SHEETS OF TONIGHT SHOW IT: UNKNOWN until I look at each (the section below says "every still of my dev page made tonight on the branch holding main 054cb0ea"; that was said of the stills I had on the disk then: the hatchets' two and the Rune Stones' built ones).
+- THE CURE: the list now reads `!/assets-src/rider/proof/` (the folder less its proofs, about 11 MB). Four bare stills shot anew 3:43 to 3:46 AM on the branch holding main 06f459f6, level 4.3, all four windows (`out/work/hat2_*_bare`); the knight sits in the saddle on each (looked at: computer and upright phone).
+- THE SHEETS MADE AGAIN (the first pair, of main 054cb0ea, was mailed to no one and is removed from proof/): `assets-src/fx-hatchet/proof/Dusk Knight - Cinder Hatchets the plan's words and the draft laid by script, computer at the closer view - main 06f459f6 - 2632x4754.png` (1,159,456 B); `assets-src/fx-hatchet/proof/Dusk Knight - Cinder Hatchets the plan's words and the draft laid by script, upright phone at the closer view - main 06f459f6 - 2006x4028.png` (834,660 B).
+- MEASURED by the script on the new stills: the hatchet alone as drawn 44x43 px (wide; farthest paint 27.4 of a hit radius of 26.6 px; off -0.06 and -0.5 px, 0 wanted), 54x52 px (ipad; farthest paint 33.1 of a hit radius of 32.8 px; off -0.02 and +0.16 px, 0 wanted), 53x51 px (phoneUpright; farthest paint 32.5 of a hit radius of 32.1 px; off +0.1 and -0.47 px, 0 wanted), 53x51 px (phoneSideways; farthest paint 32.9 of a hit radius of 32.1 px; off -0.37 and +0.5 px, 0 wanted); the lift and the shadow as in the section below (the same windows, the same places: 20 px of 20.2 and 56 px of 53.3 on the computer, 25 of 24.4 and 68 of 64.2 on the upright phone, read again on the new stills); every still differs from its bare still; every two of a row differ.
+- THE FAULTS: line 10 is new, seen only with the knight in view: the fan is born at the knight's place on the ground, so at 5 ticks the hatchets come out between the horse's forelegs, not "from the saddle". My pick: the build eases the first ticks from the knight's hand (the knight painter's `aimAt`, src/world/rider/index.ts) to the rules' place.
+- SEEN ON THE UPRIGHT PHONE'S STILL, NOT MINE: at tick 900 the knight wears a pale line round the whole rig (the hurt's outline of src/world/rider/index.ts, the dark line then the pale one). The lead's rule reads "dark outline alone on bodies"; whether the hurt's pale line was ruled is UNKNOWN to me; said to the lead in the sheet's mail as one line.
+- THE CONTRACT BUILDER, 3:46 AM: my (A) and (B) are written red first for T52 on agent/contract-t52 61c11396 (the look `stoneBounce` on a ring; a flown circle's `angle` and `size2`; read `size2` first). Not read by him: whether the evolved stones' event carries another id than `rune_stones`. The stones' trace, flash and tick wait on the scene's items and on that sha landing.
+
+## Dec 6, 2026, 3:40 AM MT: T51 HAND-IN fd60f19d (no whole run, by the lead's ruling); CINDER HATCHETS, THE FIRST SHEET (the plan's words and a draft laid by script; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD: 3:23 AM, the Rune Stones' built sheet looked at ("THE PLAN'S SHADOW STANDS, as built"; faults 1 and 3 to the Phase 3 look list; "Cinder Hatchets' sheet of the plan's words and a code-drawn draft, no take before my look"). 3:29 AM, the landing of T50: main 06f459f606e86668a4520d2e1f8d8023a53359e4; merge, own folder and quick list, ONE sha by 4:45 AM; "A thing I said waits on a look of mine does not ride before that look". 3:36 AM: no owner runs the whole npm test; a run begun is stopped; quick list, tsc and build MEASURED on the merge; the whole run named NOT RUN.
+
+THE HAND-IN, mailed 3:39 AM: `fd60f19dc702823a2c261b7693c13592e939ba55` (agent/world-effects, pushed), holding the merge 8a5e0b70 of main 06f459f6 (a merge, no rebase, no force); `src/data/MANIFEST.json` does not move.
+- What rides: the pennant's cloth half way to gold (`shots.ts`, `status.ts`); the Rune Stones' stone (`stones.ts`, the register's line, part fx-stone with `above-a`, `above-b`); the frame `fx-trail/front`.
+- What does not ride: THE PYRE NOVA. PICK: `WAITS_ON_A_LOOK = ['pyre_nova']` in `src/world/effects/index.ts` (the lead's words of 2:27 and 3:29 AM): `weaponLines` keeps the Pyre's line (its 17 tests and the dev page read it there); `installEffects` leaves it out, so the game draws the look as main does. RED FIRST: `tests/world/effects/weapons.test.ts`, 2 failed of 24 before the line of index.ts; then 24 of 24.
+- MEASURED on fd60f19d in the old thrown-away tree /tmp/wr (moved to the sha; no new tree) after `npm run art` (exit 0; "pack: common: 236 frames"), alone: `nice npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts` 31 files, 504 passed, 0 failed, 0 skipped, 3 expected fails, 3:38:10 to 3:38:20 AM; `npx tsc --noEmit` exit 0 at 3:37:59; `npm run build` exit 0, 3:38:20 to 3:38:33 (dist 3,734 files, 133.57 MiB; 0 paths not relative; 0 outside addresses that could be loaded); `npm run marks` PASS, 3:38:53 to 3:39:02 (993 pictures read, 984 named by a row, 9 with no row). THE WHOLE RUN: NOT RUN (`/tmp/whole2.sh` begun 3:34:05 AM, its shell killed on the lead's ruling while `npm run art` ran; the packer was let finish; `npm test` never began).
+- The sheets builder, 3:37 AM: the common pack 233 frames on main 06f459f6 (MEASURED by him), 236 with my three; the ledger 295.4 of 300 MB, about 295.5 after the three, room 4.5 MB (STATED until he packs fd60f19d at 4:00 AM); `pack --check` is red on a head that holds my parts until his pack.
+- DISK: 839 MB free after the merge's fetch; I threw away my own old stills of landed rounds under out/work (the cloth, the kegs, the flash, the older Pyre stills), the old copy /tmp/jobs and two old pack trials: 1.2 GB free at 3:39 AM (MEASURED).
+- MY LAPSES: the low line to the lead on the disk says "MEASURED 3:36 AM MT, clock read"; no read stood behind that stamp, and the clock stood near 3:34. The first run of the quick list on /tmp/wr (3:37:38 to 3:37:50) was cut by my own `tail` and its files line was not kept; the run named above is the second.
+
+CINDER HATCHETS, THE FIRST SHEET (assets-src/fx-hatchet/; not in the hand-in; nothing the game loads):
+- The plan's words by file and line (the script dies if a line does not hold them): GAME-PLAN-catalogue.md l.25; BALANCE-weapons.md l.379, l.129, l.392, l.407, l.409; sound/cues.tsv l.38; references/drafts/round-3/prompts/WE4_t1.txt l.12 (the words the draft picture WE4-1 was made from; not approved).
+- NO TAKE. The hatchet is the weapon's own icon cut by `cut.py` (460x445 px; 557.3 px from end to end); the tongue and the sparks are the Fireball's kept ball; the shadow is the plan's (BALANCE-feel.md l.200) by its names.
+- The stills under it: bare stills of the dev page on level 4.3 (level 3 of land 4, where the catalogue reveals the weapon), computer and upright phone at the closer view, made 3:24 to 3:26 AM on the branch while it held main 054cb0ea (the sheets' names say so); the iPad's and the sideways phone's size line is laid on the Rune Stones' bare stills of level 1.5.
+- MEASURED by `sheet.py` before it wrote (proof/hatchet-sheet-measures.json): the hatchet alone as drawn 44x43 px (wide; its farthest paint 27.4 px of a hit radius of 26.6; off -0.06 and -0.5 px, 0 wanted), 54x52 px (ipad; its farthest paint 32.7 px of a hit radius of 32.8; off +0.05 and +0.34 px, 0 wanted), 53x51 px (phoneUpright; its farthest paint 32.5 px of a hit radius of 32.1; off +0.1 and -0.47 px, 0 wanted), 53x51 px (phoneSideways; its farthest paint 32.0 px of a hit radius of 32.1; off -0.34 and -0.18 px, 0 wanted); the lift 20 px of 20.2 (wide), 25 px of 24.4 (phoneUpright); the shadow's width 56 px of 53.3 (wide), 68 px of 64.2 (phoneUpright); every still differs from the bare still it was laid on and every two of a row differ pixel for pixel.
+- The fans at 3 L: RANK 1 3 in 30 deg, neighbours 83.4 px apart, a hit circle 53.3 px wide (wide); RANK 5 5 in 32 deg, neighbours 44.6 px apart, a hit circle 53.3 px wide (wide); EVOLVED 6 in 40 deg, neighbours 44.6 px apart, a hit circle 53.3 px wide (wide); RANK 1 3 in 30 deg, neighbours 100.6 px apart, a hit circle 64.2 px wide (phoneUpright); RANK 5 5 in 32 deg, neighbours 53.7 px apart, a hit circle 64.2 px wide (phoneUpright); EVOLVED 6 in 40 deg, neighbours 53.7 px apart, a hit circle 64.2 px wide (phoneUpright).
+- THE SHEETS: `assets-src/fx-hatchet/proof/Dusk Knight - Cinder Hatchets the plan's words and the draft laid by script, computer at the closer view - main 054cb0ea - 2632x4694.png` (1,130,740 B); `assets-src/fx-hatchet/proof/Dusk Knight - Cinder Hatchets the plan's words and the draft laid by script, upright phone at the closer view - main 054cb0ea - 2006x3988.png` (791,966 B).
+- MY FAULTS AND MY PICK: `assets-src/fx-hatchet/faults/sheet.txt`, word for word on the sheets (nine lines: a hatchet across its flight reads as a mace or a torch; hafts cross in the larger fans; the tumble is a flat turn; the haft is 5 to 6 px; smaller and shorter-tongued than the plan's draft picture; the tongue hides the heel; sparks barely seen and no burst; motion not judged; the upright phone's window ends at about 4.6 L of the 6 L). PICK: build as drawn (A: turned about the middle of its length, its length the hit circle's width; 3 turns a second; lifted half a shot's height over the plan's shadow; the Fireball's ball as tongue and sparks), NO TAKE asked now; nothing asked of the contract or the scene; one frame more for the common pack.
+- SEEN AND NOT LOOKED INTO: on every still of my dev page made tonight on the branch holding main 054cb0ea the horse runs with an empty saddle (levels 1.5, 2.1 and 4.3, tick 900, bare and not). Whether that is the page, the tick or the game on that main is UNKNOWN; the first still on main 06f459f6 says.
+
+NOT DONE: the hatchets' build (after the lead's look); the evolved burst; Rime Glaive; the Dead Fuse's pop; the Pyre's fault 2; the stones' trace, flash and tick; the dev page's two reads of `st.rider.facing`; the Level Up stills on main 06f459f6; `it.fails` to `it` in the two order files. TAKES: 36 made (STATED), none since 2:48 AM; kept in whole UNKNOWN.
+
 ## Dec 6, 2026, 3:20 AM MT: RUNE STONES, THE STONE BUILT (red first) AND THE THIRD SHEET: the game's painter, the plan's shadow beside the round disc (NOT a hand-in: no whole run)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

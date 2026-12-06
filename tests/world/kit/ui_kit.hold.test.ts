@@ -15,7 +15,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, PLACED, RIDE_OVER, ROOT, SRC, asksOver, build, holdsOf, picturesOf } from '../../../pipeline/art/ui_kit.mjs';
+import { AWAITED, HALVES, HOLDS, LAID_BY_CODE, LAYOUTS, OFFERED, OVER_A_RUN, PLACED, RIDE_OVER, ROOT, SRC, asksOver, build, holdsOf, picturesOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -195,7 +195,9 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
       if (waits.length > 0) {
         awaited += 1;
         // (KIT 24: but where the row lays another row's picture, `copy_of`: the one file is that row's too, and a layout may name that one.)
-        if (row.copy_of === undefined) expect(held.askedBy.has(row.file), `${name}: awaited and named by a carried layout`).toBe(false);
+        // KIT 64: a row may be asked by the carried layouts of one screen and laid by a binder's code on others (the
+        // elements' marks: the Stable names them, the results' binder lays them): no screen that WAITS for it names it.
+        if (row.copy_of === undefined) for (const s of waits) expect((held.askedBy.get(row.file) ?? []).includes(s), `${name}: awaited by ${s}, whose carried layout names it`).toBe(false);
         const byWaiters = waits.some((s) => ride.has(s)) ? RUN : waits.some((s) => whole.has(s)) ? OVER : MENUS;
         // KIT 51 (the chest's lock-in names `well.art.chosen` on its tiles; `well.art.field.chosen` lays that ONE file and is awaited by menus alone):
         // a file has one word. Where a carried layout names the file through the row it is a copy of, the row holds as that row does,
@@ -228,7 +230,8 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
       expect(row, name).toBeDefined();
       expect((row!.awaited_by ?? []).length > 0 || (row!.asked_by ?? []).length > 0, name).toBe(true);
     }
-    expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length + Object.keys(OFFERED).length + Object.keys(PLACED).length);
+    // (KIT 64: and the names a binder lays by code, LAID_BY_CODE, which say who waits for them the same way.)
+    expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length + Object.keys(OFFERED).length + Object.keys(PLACED).length + Object.keys(LAID_BY_CODE).length);
   });
 });
 

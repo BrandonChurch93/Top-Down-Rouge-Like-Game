@@ -4,9 +4,15 @@
 far from the face's painted ends or the nearest painted thing"; his word of 2:02 AM MT: the kit's for such a row
 are "the rows of the painted faces in assets-src/ui-kit/kit.json").
 
-This script MEASURES the face on the picture the kit ships (public/assets/ui/kit/<file>) and writes the rows of
-faces.json; `node pipeline/art/ui_kit.mjs` lays each on its row of the register as `face`, px IN from the shipped
-picture's left, top, right and bottom (so it holds at any run), and holds it to the shipped file's sha256.
+This script MEASURES the face on the picture the kit ships and writes the rows of faces.json;
+`node pipeline/art/ui_kit.mjs` lays each on its row of the register as `face`, px IN from the shipped picture's
+left, top, right and bottom (so it holds at any run), and holds it to the shipped file's sha256.
+
+WHERE THE PICTURES ARE READ (T52, Dec 6, 2026, the cure of a lock): not in the shipped pack's folder. The kit
+refuses to write that folder while faces.json names another size of a picture than it has, so a picture with a face
+that is cut again could never be measured there. `node pipeline/art/ui_kit.faces.mjs --out <folder>` writes the
+asked rows' pictures as the kit builds them with no face laid (the very bytes it ships) into a folder of the
+machine's own for the length of this run, and they are measured there.
 
 HOW A FACE IS READ, no number of a picture typed: from the picture's middle a walk goes out along a row (or a
 column) while the paint stays the ground's: it ends where the paint steps by more than STEP levels of 255 against
@@ -23,14 +29,23 @@ plate's corners are cut).
   python3 assets-src/ui-kit/faces/make.py --check    measure again and hold faces.json to it
   python3 assets-src/ui-kit/faces/make.py --sheet <file>   draw the faces over their pictures (a proof)
 """
-import hashlib, json, os, sys
+import hashlib, json, os, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 TABLE = os.path.join(HERE, 'faces.json')
-KIT = os.path.join(ROOT, 'public', 'assets', 'ui')
+HELPER = 'pipeline/art/ui_kit.faces.mjs'
+KIT = None     # the folder of this run's pictures, set by main()
+
+
+def pictures(folder):
+    """The asked rows' pictures as the kit builds them with no face laid, written into `folder` by the helper."""
+    got = subprocess.run(['node', os.path.join(ROOT, *HELPER.split('/')), '--out', folder], cwd=ROOT, capture_output=True, text=True)
+    if got.returncode != 0:
+        sys.stderr.write(got.stderr)
+        raise SystemExit(f'{HELPER} gave no pictures: the kit does not build (its faults above)')
 STEP = 40      # levels of 255: a rim, a stud or a point against the ground behind the walk
 WINDOW = 12    # px of ground behind the walk whose mean the next px is held to
 HOLDS = 1      # px in a row that must step: a speck of the ground's grain ends no face
@@ -141,13 +156,21 @@ def sheet(rows, out):
 
 
 def main():
+    global KIT
+    with tempfile.TemporaryDirectory() as folder:
+        KIT = folder
+        pictures(folder)
+        return run()
+
+
+def run():
     table, rows = measure()
     if '--sheet' in sys.argv:
         sheet(rows, sys.argv[sys.argv.index('--sheet') + 1]); return 0
     if '--check' in sys.argv:
         faults = [name for name in set(rows) | set(table.get('rows', {})) if rows.get(name) != table.get('rows', {}).get(name)]
         for name in sorted(faults):
-            print(f'FAULT {name}: faces.json says {json.dumps(table.get("rows", {}).get(name))}, the shipped picture gives {json.dumps(rows.get(name))} (run assets-src/ui-kit/faces/make.py)')
+            print(f'FAULT {name}: faces.json says {json.dumps(table.get("rows", {}).get(name))}, the picture of the kit gives {json.dumps(rows.get(name))} (run assets-src/ui-kit/faces/make.py)')
         print(f'{len(rows)} faces checked, {len(faults)} faults')
         return 1 if faults else 0
     table['rows'] = rows
