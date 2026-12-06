@@ -80,6 +80,14 @@ BESIDE_L = 1.0
 # ground point at every place of a finer grid (TOUCH_STEP_L apart) that lies outside the grown solid by less than one step
 # of it, where the body's box lies in the still. That is the body pressed against the prop, from every side. The judge's own.
 TOUCH_STEP_L = 0.25
+# THE SEARCH FOR THE INK, IN LENGTHS (the lead's ruling of Dec 6, 2026, 2:37 AM MT, on the sheet of the bodies under the bar):
+# the plan gives the dark edge and the search in lengths (game-plan/BALANCE-feel.md l.214: `0.0207 L` across, "2 px at
+# 96.4 px/L"; l.217: "the best actual rendered ink within 2 px", "at 91 px full rig height"). So the search is the data's
+# edge_dark_L (read by name from src/data/settings.json), turned into whole pixels by the px a L the page drew each window's
+# stills with: no window's figure is typed, and the judge's test computes each again from the window's size and the rules'
+# view. FOR ONE ROUND the old reading (the 2 px of outline-proof.py's REACH at every view) is summed beside the new at every
+# place and written beside it (`at2px`), so that what the change moved is seen; the gate's number does not move.
+SEARCH = 'edge_dark_L'
 # THE STILLS THE WALK IS MADE ON (the lead, Dec 6, 2026, 1:59 AM MT: "a still that holds a solid at the closer view"): at the
 # closer view of T50 no solid of the level stands in the window of the run's first tick, so beside that still its maker
 # writes, of the SAME tick, one picture more for each class of solid the level holds, the picture's view set with its middle
@@ -166,6 +174,7 @@ def main():
     under_gate, under_line, worst_check, count, sweeps, besides, under_whole, forbidden, forbidden_under, touches, under_touch, behinds, behind_under = [], [], 0, 0, 0, 0, [], 0, 0, 0, [], 0, 0
     # the whole still of each window's painted floor, the picture its cuts were taken from, by its sha256
     stills, beside, solids, walks = {}, {}, {}, {}
+    search_l, search_px, old_under = settings[SEARCH]['value'], {}, {'underGate': [], 'underGateWhole': [], 'underGateTouching': []}
     for window in said['windows']:
         one = floors[window][O.FLOORS[0]]
         raw = open(os.path.join(ROOT, one['picture']), 'rb').read()
@@ -250,24 +259,34 @@ def main():
             w_rec = {'pxPerL': ones[(body, 'pair', 'sbe', window, 'black')]['pxPerL'], 'contourPx': int(contour.sum()), 'edgeFrames': ones[(body, 'pair', 'sbe', window, 'black')]['edges']}
             if w_rec['edgeFrames'] < 1:
                 sys.exit(f'STOPPED: {body}, {window}: the painter laid no frame of the outline')
+            reach = max(1, round(search_l * w_rec['pxPerL']))
+            if search_px.setdefault(window, {'px': reach, 'pxPerL': w_rec['pxPerL']}) != {'px': reach, 'pxPerL': w_rec['pxPerL']}:
+                sys.exit(f"STOPPED: {body}, {window}: its stills are of {w_rec['pxPerL']} px a L, the window's others of {search_px[window]['pxPerL']}")
+
             def number(under, y, x):
-                """The plan's sum for the body laid with its box's corner at (y, x) of the picture `under`: what is laid, and the 10th of 100 of its contour's contrasts."""
+                """The plan's sum for the body laid with its box's corner at (y, x) of the picture `under`: what is laid, the 10th of 100
+                of its contour's contrasts with the ink searched within the plan's length (the window's own pixels), and the same
+                with the ink searched within the old 2 px."""
                 laid = np.clip(np.round(k + under[y:y + a.shape[0], x:x + a.shape[1]] * (1 - a[..., None])), 0, 255)
                 L = O.lum(laid)
-                hi = ndimage.maximum_filter(np.where(ink, L, -1.0), size=2 * O.REACH + 1)
-                lo = ndimage.minimum_filter(np.where(ink, L, 9.0), size=2 * O.REACH + 1)
-                c = np.maximum(O.ratio(hi, L[iy, ix]), O.ratio(lo, L[iy, ix]))[contour]
-                return laid, float(np.percentile(c, 10))
+
+                def p10(r):
+                    hi = ndimage.maximum_filter(np.where(ink, L, -1.0), size=2 * r + 1)
+                    lo = ndimage.minimum_filter(np.where(ink, L, 9.0), size=2 * r + 1)
+                    return float(np.percentile(np.maximum(O.ratio(hi, L[iy, ix]), O.ratio(lo, L[iy, ix]))[contour], 10))
+                new = p10(reach)
+                return laid, new, new if reach == O.REACH else p10(O.REACH)
 
             for floor in O.FLOORS:
                 whole = np.asarray(Image.open(os.path.join(ROOT, floors[window][floor]['file'])).convert('RGB'), dtype=np.float64)
                 h, w = a.shape
                 cy, cx = (whole.shape[0] - h) // 2, (whole.shape[1] - w) // 2
-                p10s = []
+                p10s, olds = [], []
                 for gy in range(O.GRID):
                     for gx in range(O.GRID):
                         y, x = round(gy * (whole.shape[0] - h) / (O.GRID - 1)), round(gx * (whole.shape[1] - w) / (O.GRID - 1))
-                        laid, p10 = number(whole, y, x)
+                        laid, p10, old = number(whole, y, x)
+                        olds.append(old)
                         if (y, x) == (cy, cx):
                             here = float(np.abs(laid - pic(ones[(body, 'pair', 'sbe', window, floor)])).max())
                             if here > worst_check:
@@ -279,20 +298,26 @@ def main():
                         p10s.append(p10)
                 worst = min(p10s)
                 count += 1
-                w_rec[floor] = {'worst': worst, 'best': max(p10s), 'patches': p10s}
+                w_rec[floor] = {'worst': worst, 'best': max(p10s), 'patches': p10s, 'at2px': {'worst': min(olds), 'patches': olds}}
+                if min(olds) < GATE:
+                    old_under['underGate'].append(f'{body}, {S.WINDOWS[window]}, the {floor} place: {min(olds):.2f}')
                 if worst < GATE:
                     under_gate.append(f'{body}, {S.WINDOWS[window]}, the {floor} place: {worst:.2f}')
                 if worst < LINE:
                     under_line.append(f'{body}, {window}, {floor}')
             # the cut a L smaller and a L larger, by the same search of the same still: the nine patches on each, the worst
-            w_rec['beside'] = {}
+            w_rec['beside'], w_rec['beside2px'] = {}, {}
             for name, cut in beside[window].items():
-                w_rec['beside'][name] = {}
+                w_rec['beside'][name], w_rec['beside2px'][name] = {}, {}
                 for floor in O.FLOORS:
                     under = cut['cuts'][floor]['px']
                     h, w = a.shape
-                    nine = [number(under, round(gy * (under.shape[0] - h) / (O.GRID - 1)), round(gx * (under.shape[1] - w) / (O.GRID - 1)))[1] for gy in range(O.GRID) for gx in range(O.GRID)]
+                    both = [number(under, round(gy * (under.shape[0] - h) / (O.GRID - 1)), round(gx * (under.shape[1] - w) / (O.GRID - 1)))[1:] for gy in range(O.GRID) for gx in range(O.GRID)]
+                    nine = [n for n, _ in both]
                     w_rec['beside'][name][floor] = min(nine)
+                    w_rec['beside2px'][name][floor] = min(o for _, o in both)
+                    if min(o for _, o in both) < GATE:
+                        old_under['underGate'].append(f"{body}, {S.WINDOWS[window]}, the {floor} place of the cut a L {name} ({cut['sideL']:g} L): {min(o for _, o in both):.2f}")
                     besides += 1
                     if min(nine) < GATE:
                         under_gate.append(f"{body}, {S.WINDOWS[window]}, the {floor} place of the cut a L {name} ({cut['sideL']:g} L): {min(nine):.2f}")
@@ -318,12 +343,15 @@ def main():
                     if x < W / 2 + clear and x + w > W / 2 - clear and y < H / 2 + clear and y + h > H / 2 - clear:
                         continue
                     near = nearest(x, y)
-                    (barred if near is not None and near['gapL'] < 0 else found).append((number(still, y, x)[1], x, y, near))
+                    n = number(still, y, x)
+                    (barred if near is not None and near['gapL'] < 0 else found).append((n[1], x, y, near, n[2]))
             if not found:
                 sys.exit(f'STOPPED: {body}, {window}: no place of the whole floor holds its box')
             found.sort(key=lambda f: f[:3])
             barred.sort(key=lambda f: f[:3])
-            w_rec['whole'] = {'worst': found[0][0], 'atPx': [found[0][1], found[0][2]], 'boxPx': [w, h], 'footPx': [foot['x'], foot['y']], 'radiusL': b['radiusL'], 'places': len(found), 'under': sum(1 for f in found if f[0] < GATE), 'best': found[-1][0],
+            if min(f[4] for f in found) < GATE:
+                old_under['underGateWhole'].append(f'{body}, {window}')
+            w_rec['whole'] = {'at2px': {'worst': min(f[4] for f in found), 'under': sum(1 for f in found if f[4] < GATE)}, 'worst': found[0][0], 'atPx': [found[0][1], found[0][2]], 'boxPx': [w, h], 'footPx': [foot['x'], foot['y']], 'radiusL': b['radiusL'], 'places': len(found), 'under': sum(1 for f in found if f[0] < GATE), 'best': found[-1][0],
                               'forbidden': len(barred), 'forbiddenUnder': sum(1 for f in barred if f[0] < GATE), 'forbiddenWorst': barred[0][0] if barred else None}
             sweeps += 1
             forbidden += len(barred)
@@ -349,7 +377,8 @@ def main():
                             continue
                         if x < rx + clear and x + w > rx - clear and y < ry + clear and y + h > ry - clear:
                             continue
-                        (touch if gy >= o['px']['y'] else behind).append((number(wk['px'], y, x)[1], x, y, {'id': o['id'], 'class': o['class'], 'gapL': solid_gap(o, gx, gy, r_px) / pxl, 'still': wk['name']}))
+                        n = number(wk['px'], y, x)
+                        (touch if gy >= o['px']['y'] else behind).append((n[1], x, y, {'id': o['id'], 'class': o['class'], 'gapL': solid_gap(o, gx, gy, r_px) / pxl, 'still': wk['name']}, n[2]))
             touch.sort(key=lambda f: f[:3])
             behind.sort(key=lambda f: f[:3])
             behinds += len(behind)
@@ -358,10 +387,12 @@ def main():
             for f in touch:
                 by_class.setdefault(f[3]['class'], f)
             touches += len(touch)
-            w_rec['touching'] = {'stepL': TOUCH_STEP_L, 'places': len(touch), 'worst': touch[0][0] if touch else None, 'atPx': [touch[0][1], touch[0][2]] if touch else None, 'solid': touch[0][3] if touch else None,
+            if touch and min(f[4] for f in touch) < GATE:
+                old_under['underGateTouching'].append(f'{body}, {window}')
+            w_rec['touching'] = {'at2px': {'worst': min(f[4] for f in touch) if touch else None, 'under': sum(1 for f in touch if f[4] < GATE)}, 'stepL': TOUCH_STEP_L, 'places': len(touch), 'worst': touch[0][0] if touch else None, 'atPx': [touch[0][1], touch[0][2]] if touch else None, 'solid': touch[0][3] if touch else None,
                                  'byClass': {c: {'worst': f[0], 'atPx': [f[1], f[2]], 'solid': f[3], 'places': sum(1 for g in touch if g[3]['class'] == c), 'under': sum(1 for g in touch if g[3]['class'] == c and g[0] < GATE)} for c, f in sorted(by_class.items())},
                                  'behind': {'places': len(behind), 'worst': behind[0][0] if behind else None, 'under': sum(1 for f in behind if f[0] < GATE), 'what': 'above the solid\'s middle: the game draws the solid over the body there; this laying is not its picture; held against nothing'},
-                                 'under': sum(1 for f in touch if f[0] < GATE), 'underAt': [{'atPx': [f[1], f[2]], 'p10': f[0], 'solid': f[3]} for f in touch if f[0] < GATE]}
+                                 'under': sum(1 for f in touch if f[0] < GATE), 'underAt': [{'atPx': [f[1], f[2]], 'p10': f[0], 'at2px': f[4], 'solid': f[3]} for f in touch if f[0] < GATE]}
             if touch and touch[0][0] < GATE:
                 under_touch.append(f'{body}, {window}')
                 print(f"NAMED {body}, {S.WINDOWS[window]}, the body against a solid: {touch[0][0]:.2f} at ({touch[0][1]}, {touch[0][2]}) of the still, against {touch[0][3]['class']} {touch[0][3]['id']} on the still {touch[0][3]['still']}; {w_rec['touching']['under']} of {len(touch)} places round the solids under the gate")
@@ -384,6 +415,9 @@ def main():
     M['lowestWhole'] = {'worst': lw[0], 'body': lw[1], 'window': lw[2], 'atPx': M['bodies'][lw[1]]['windows'][lw[2]]['whole']['atPx']}
     M['sweeps'], M['besides'], M['underGateWhole'], M['forbidden'], M['forbiddenUnder'] = sweeps, besides, under_whole, forbidden, forbidden_under
     M['touches'], M['underGateTouching'], M['touchStepL'] = touches, under_touch, TOUCH_STEP_L
+    M['search'] = {'L': search_l, 'setting': SEARCH, 'oldPx': O.REACH, 'px': {w: search_px[w]['px'] for w in said['windows']}, 'pxPerL': {w: search_px[w]['pxPerL'] for w in said['windows']},
+                   'what': "the ink is searched within the data's edge_dark_L of each contour pixel (game-plan/BALANCE-feel.md l.214, l.217), in whole pixels of the window's own px a L; `at2px` beside a number is the same sum with the search of 2 px at every view (the reading before Dec 6, 2026), written for one round"}
+    M['at2px'] = old_under
     M['behind'], M['behindUnder'] = behinds, behind_under
     lb = min((r['windows'][w]['beside'][n][f], b, w, n, f) for b, r in M['bodies'].items() for w in said['windows'] for n in ('smaller', 'larger') for f in O.FLOORS)
     M['lowestBeside'] = {'worst': lb[0], 'body': lb[1], 'window': lb[2], 'cut': lb[3], 'floor': lb[4]}
@@ -391,6 +425,10 @@ def main():
     with open(os.path.join(HERE, 'proof', 'outline-judge.json'), 'w') as f:
         json.dump(M, f, indent=1)
         f.write('\n')
+    print('SEARCH: ' + '; '.join(f"{S.WINDOWS[w]} {search_px[w]['px']} px ({search_l:g} L at {search_px[w]['pxPerL']:.2f} px a L)" for w in said['windows']) + f"; the old reading {O.REACH} px at every view")
+    olds = [(r['windows'][w][f]['at2px']['worst'], b, w, f) for b, r in M['bodies'].items() for w in said['windows'] for f in O.FLOORS]
+    oldw = [(r['windows'][w]['whole']['at2px']['worst'], b, w) for b, r in M['bodies'].items() for w in said['windows']]
+    print(f"MEASURED, THE OLD READING BESIDE (2 px): the nine patches, the lowest {min(olds)[0]:.2f} ({min(olds)[1]}, {S.WINDOWS[min(olds)[2]]}, the {min(olds)[3]} place), {len(old_under['underGate'])} under the gate; the whole floor, the lowest {min(oldw)[0]:.2f} ({min(oldw)[1]}, {S.WINDOWS[min(oldw)[2]]}), {len(old_under['underGateWhole'])} (a body, a window) under; in front of a solid {len(old_under['underGateTouching'])} (a body, a window) under")
     print(f"MEASURED, the standing pale line at the strength {strength}: {len(M['bodies'])} bodies, {count} numbers (a body, a window, a place of the floor; each the worst of {O.GRID * O.GRID} patches); "
           f"the lowest {low[0]:.2f} ({low[1]}, {S.WINDOWS[low[2]]}, the {low[3]} place); under the reported line {LINE:g}: {len(under_line)}; under the gate {GATE:g}: {len(under_gate)}; "
           f"the laying against the game's own still: at most {worst_check:.0f} of 255")

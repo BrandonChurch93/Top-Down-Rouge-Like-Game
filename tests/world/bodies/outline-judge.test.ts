@@ -12,6 +12,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { BODY_TEST_LIMIT_MS } from './limit';
+import { viewOf } from '../../../src/sim/contract/fixture';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
@@ -36,15 +37,17 @@ const MINE: [string, string][] = [
 ];
 /** The bodies with a painter of their own that the bodies' painter hands in: the look, the form, the part. */
 const OWN: [string, string, string][] = [['enemy_la1_battlement_gargoyle', 'boss', 'body-la1-battlement-gargoyle']];
-interface Place { worst: number; best: number; patches: number[] }
+interface Place { worst: number; best: number; patches: number[]; at2px: { worst: number; patches: number[] } }
 interface Cut { sidePx: number; sideL: number; midPx: number; placePx: [number, number] }
 interface At { atPx: [number, number]; p10: number; solid: { id: number; class: string; gapL: number; still?: string } | null }
-interface Whole { worst: number; atPx: [number, number]; places: number; under: number; underAt: At[]; forbidden: number; forbiddenUnder: number; forbiddenUnderAt: At[]; radiusL: number }
-interface Touching { places: number; worst: number | null; under: number; underAt: At[]; behind: { places: number; worst: number | null; under: number }; byClass: Record<string, { worst: number; places: number; under: number }> }
-interface InWindow { pxPerL: number; palest: Place; darkest: Place; beside: Record<string, Record<string, number>>; whole: Whole; touching: Touching }
+interface Whole { at2px: { worst: number; under: number }; worst: number; atPx: [number, number]; places: number; under: number; underAt: At[]; forbidden: number; forbiddenUnder: number; forbiddenUnderAt: At[]; radiusL: number }
+interface Touching { at2px: { worst: number | null; under: number }; places: number; worst: number | null; under: number; underAt: At[]; behind: { places: number; worst: number | null; under: number }; byClass: Record<string, { worst: number; places: number; under: number }> }
+interface InWindow { pxPerL: number; palest: Place; darkest: Place; beside: Record<string, Record<string, number>>; beside2px: Record<string, Record<string, number>>; whole: Whole; touching: Touching }
 interface Judge {
   strength: number; line: number; gate: number; patches: number; windows: string[]; floors: string[]; underGate: string[]; checkWorst: number;
-  underGateTouching: string[]; touches: number; behind: number; behindUnder: number;
+  underGateTouching: string[]; touches: number; behind: number; behindUnder: number; reachPx: number;
+  search: { L: number; setting: string; oldPx: number; px: Record<string, number>; pxPerL: Record<string, number> };
+  at2px: { underGate: string[]; underGateWhole: string[]; underGateTouching: string[] };
   walk: Record<string, { still: string; file: string; sha256: string; over: { id: number; class: string } | null; walked: number[] }[]>;
   tick: number; besideL: number; cuts: Record<string, Record<string, Cut>>; underGateWhole: string[]; forbidden: number; forbiddenUnder: number;
   solids: Record<string, { tick: number; solids: { id: number; class: string; cleared: boolean }[] }>;
@@ -237,6 +240,52 @@ describe('the judge of the outline as baked', () => {
     // the solids are the rules' own list of the tick the floor's still was read at, a window a list
     for (const w of judge!.windows) expect(judge!.solids[w]!.tick).toBe(judge!.tick);
     expect(Object.values(judge!.bodies).reduce((n, b) => n + judge!.windows.reduce((m, w) => m + b.windows[w]!.whole.forbidden, 0), 0)).toBe(judge!.forbidden);
+  });
+
+  // THE BAR'S READING (the lead's ruling of Dec 6, 2026, 2:37 AM MT, on the judge's sheet of the bodies under the bar): the
+  // plan gives the dark edge and the search for its ink in LENGTHS (game-plan/BALANCE-feel.md l.214: `0.0207 L` across,
+  // "2 px at 96.4 px/L"; l.217 "the best actual rendered ink within 2 px" at 91 px of rig height), so the judge searches
+  // the data's edge_dark_L, turned into pixels by each window's own px a L. (1) "The pixels are COMPUTED from the same px a
+  // length the scene draws that window with, never typed, and a test is red if a window's figure is typed": held here from
+  // the window's size (config/showcase.json), the rules' own view of it (viewOf, view_area_L2) and field_zoom_start.
+  // (2) "For ONE round the record prints BOTH readings beside each other for every body and window": held here. The gate's
+  // number does not move.
+  it('searches the ink within the plan\'s length of the dark edge in the pixels of each window\'s own size, never typed, and says the old reading of 2 px beside it for every body and window', () => {
+    const L = settings['edge_dark_L']!.value as number;
+    expect(judge!.search.setting).toBe('edge_dark_L');
+    expect(judge!.search.L).toBe(L);
+    expect(judge!.search.oldPx).toBe(judge!.reachPx);
+    const windows = config.windows as Record<string, { width: number; height: number }>;
+    for (const w of judge!.windows) {
+      // the px a L the scene draws the window with at the judge's tick: the window's width over the rules' view of its
+      // shape, over the zoom a ride starts at
+      const drawn = windows[w]!.width / viewOf(windows[w]!.width / windows[w]!.height).w / (settings['field_zoom_start']!.value as number);
+      expect(judge!.search.pxPerL[w]).toBeCloseTo(drawn, 9);
+      expect(judge!.search.px[w], `${w}: the search in px is the plan's length times the window's px a L, rounded`).toBe(Math.max(1, Math.round(L * drawn)));
+      const same = judge!.search.px[w] === judge!.search.oldPx;
+      for (const [name, b] of Object.entries(judge!.bodies)) {
+        const x = b.windows[w]!;
+        expect(x.pxPerL, `${name}, ${w}`).toBe(judge!.search.pxPerL[w]);
+        for (const f of judge!.floors) {
+          const place = x[f as 'palest' | 'darkest'];
+          expect(place.at2px.patches.length).toBe(judge!.patches);
+          expect(place.at2px.worst).toBe(Math.min(...place.at2px.patches));
+          if (same) expect(place.at2px.patches).toEqual(place.patches);
+          for (const cut of Object.keys(x.beside)) expect(typeof x.beside2px[cut]![f], `${name}, ${w}, ${cut}, ${f}`).toBe('number');
+        }
+        expect(typeof x.whole.at2px.worst).toBe('number');
+        expect(x.touching.at2px.worst === null).toBe(x.touching.places === 0);
+        if (same) {
+          expect(x.whole.at2px.worst).toBe(x.whole.worst);
+          expect(x.touching.at2px.worst).toBe(x.touching.worst);
+          expect(x.beside2px).toEqual(x.beside);
+        }
+      }
+    }
+    // what the reading moved, by the record's own lists: no (body, window) is under the gate by the new reading that held it by the old
+    expect(judge!.underGate.filter((n) => !judge!.at2px.underGate.includes(n))).toEqual([]);
+    expect(judge!.underGateWhole.filter((n) => !judge!.at2px.underGateWhole.includes(n))).toEqual([]);
+    expect(judge!.underGateTouching.filter((n) => !judge!.at2px.underGateTouching.includes(n))).toEqual([]);
   });
 
   it('walks round every solid of the stills with every body, and names under the gate there no (body, window) but those named to the lead', () => {

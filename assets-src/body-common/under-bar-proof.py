@@ -104,10 +104,11 @@ def main():
             return laid, float(np.percentile(c[contour], 10)), c
 
         laid, as_is, c = number(floor, O.REACH)
-        if abs(as_is - was) > 1e-9:
-            sys.exit(f'STOPPED: {body}, {window}: this laying gives {as_is}, the judge\'s record {was}: not the same stills')
-        reach = max(1, round(O.REACH * px_l / plan_px))
+        # a record made after the ruling of Dec 6, 2026, 2:37 AM MT says the search of each window (`search`) and holds the new reading
+        reach = M['search']['px'][window] if 'search' in M else max(1, round(O.REACH * px_l / plan_px))
         _, read, _ = number(floor, reach)
+        if abs((read if 'search' in M else as_is) - was) > 1e-9:
+            sys.exit(f'STOPPED: {body}, {window}: this laying gives {read if "search" in M else as_is}, the judge\'s record {was}: not the same stills')
         more = {}
         for g in TRIED:
             more[g] = number(ke * g + floor * (1 - g * ae[..., None]), O.REACH)
