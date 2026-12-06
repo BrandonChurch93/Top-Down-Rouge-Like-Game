@@ -330,6 +330,10 @@ export const KINDS = [
  * `<the head of the kit register's rows>|<the head the icon's own name drops>`.
  */
 const RULE_TEST = 'tests/tools/parts-rule.test.ts';
+/** The screens' table, piece by piece, as tests/tools/parts-screens.test.ts makes and holds it. */
+export const SCREENS_FILE = 'parts/SCREENS.md';
+/** The word at the head of that table (the lead's mail of Dec 6, 2026, 1:24 AM MT): what BUILT says of a screen, and what it does not. */
+export const SCREENS_HEAD = 'BUILT here means "every listed piece is a painted piece of the pack": every item of the screen that carries a part, in every carried file of it, is laid by the kit as a picture that is in the site. It says nothing of the lay, the words\' fit or Brandon\'s eye: a screen whose pieces are all painted may still be laid wrong. A word and a plain shape name no part and are counted on neither side; the lines of screen_stand_in are not ruled and stay stand-ins.';
 export const RULED = [
   { kind: 'body', table: `${PACKS_DIR}/<pack>/pack.json: the parts and the looks of each pack (paintedBodies)`, test: 'tests/tools/parts-painted.test.ts' },
   { kind: 'attack', table: 'src/world/bodies/big (a body\'s clips.attacks); src/world/bodies/lord.ts with src/sim/boss/lords/numbers.ts', test: 'tests/tools/parts-attacks.test.ts' },
@@ -337,6 +341,7 @@ export const RULED = [
   { kind: 'mount', table: 'src/world/rider/index.ts, MOUNT, with the keys of src/world/rider/rig.json', test: RULE_TEST },
   { kind: 'weapon_effect', table: 'src/world/effects/weapons.ts, shapeLines: a line a weapon, by its id of the data', test: RULE_TEST },
   { kind: 'kit_piece', table: 'public/assets/ui/kit/register.json, parts (src/ui/kit-register.ts, COMMITTED and lay)', test: RULE_TEST },
+  { kind: 'screen', table: 'src/ui/layouts/<screen>/, composed by src/ui/compose.ts, each piece asked of public/assets/ui/kit/register.json (src/ui/kit-register.ts, lay)', test: 'tests/tools/parts-screens.test.ts' },
   { kind: 'icon', table: 'src/ui/item-art.ts, ITEM_IDS (an item\'s single picture); public/assets/ui/kit/register.json, the rows icon.achievement.* and icon.element.*', test: RULE_TEST,
     classes: { evolved_weapons: 'item', fused_weapons: 'item', base_weapons: 'item', relics: 'item', achievement_medals: 'icon.achievement.|achievement_', mutation_elements: 'icon.element.|' } },
 ];
@@ -370,6 +375,7 @@ export function ruleLines(register) {
   const parts = silent.reduce((n, s) => n + s.parts, 0);
   return [
     `parts: RULED (a part of these kinds is built by its rule alone, each held by its test): ${RULED.map((r) => r.kind).join(', ')}`,
+    `parts: of a screen, ${SCREENS_HEAD.split(':')[0]} and no more (${SCREENS_FILE})`,
     `parts: NOT RULED YET, ${whole.length} kinds${classes.length ? ` and ${classes.length} classes of the icons` : ''}, ${parts} parts: no rule says what builds them, so each stands a stand-in whatever is painted, and none is to be read as built or as owed: ${whole.map((s) => `${s.kind} ${s.parts}`).join(', ')}${classes.length ? `; of the icons: ${classes.map((s) => `${s.of} ${s.parts}`).join(', ')}` : ''}`,
   ];
 }
