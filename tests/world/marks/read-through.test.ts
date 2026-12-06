@@ -30,6 +30,7 @@
 // WHERE IT LIVES: src/world/marks/dev/read-through.mjs, pure (pictures in, numbers out), beside the judge's
 // own file, which is the tools' (not the marks' folder; the judge reads this count by the lead's hand).
 // Written BEFORE the count (red first). The pictures are the test's own, laid px by px; no picture is read.
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -213,5 +214,52 @@ describe("the judge's second count: the share of the edge's pairs read through",
     expect(none.faults).toHaveLength(1);
     const small = blank(SIDE - 1, SIDE, [...FLOOR, 255]) as Picture;
     expect(() => built().readThroughOf(small, OFF, BARE, how)).toThrow();
+  });
+});
+
+// THE MEASURE BEHIND THE FLOOR, the part of it a test can hold: the judge's own pairs lie in the tree
+// (src/world/marks/dev/screens.json), the effects painter's heap does not (his cuts are of his branch, so
+// the figures over them stay STATED in the report until they land). The two tools are run as they are run by
+// hand, each a process of its own.
+describe("the judge's second count: the tools, over the judge's own pairs", () => {
+  const node = (file: string, args: string[]): { out: string; code: number } => {
+    const r = spawnSync(process.execPath, [join(ROOT, 'src/world/marks/dev', file), ...args], { cwd: ROOT, encoding: 'utf8' });
+    return { out: `${r.stdout}${r.stderr}`, code: r.status ?? -1 };
+  };
+  const screens = (JSON.parse(readFileSync(join(ROOT, 'src/world/marks/dev/screens.json'), 'utf8')) as { screens: { land: string; marked: string; bare: string }[] }).screens;
+
+  it('the measure: every pair of the judge is read whole with nothing over it, and under a flat veil the count turns over in one step', () => {
+    const { out, code } = node('read-through-measure.mjs', []);
+    expect(code, out).toBe(0);
+    const rows = out.split('\n').filter((l) => l.startsWith('C '));
+    expect(rows.map((l) => /^C (\S+):/.exec(l)?.[1])).toEqual(screens.map((s) => s.land));
+    for (const row of rows) {
+      const m = /nothing over it: (\d+) of (\d+) pairs, share 100\.0;/.exec(row);
+      expect(m, row).not.toBeNull();
+      expect(Number(m![1])).toBe(Number(m![2]));
+      expect(Number(m![2])).toBeGreaterThan(0);
+      // A flat veil dims every pair alike, so each strength reads all of them or none: never a share between.
+      const shares = [...row.matchAll(/\d\.\d: (\d+\.\d)/g)].map((x) => x[1]);
+      expect(shares.length).toBeGreaterThan(2);
+      expect(new Set(shares)).toEqual(new Set(['100.0', '0.0']));
+      expect(shares[0]).toBe('100.0');
+      expect(shares.at(-1)).toBe('0.0');
+      expect(shares.join(' ')).toBe([...shares].sort((a, b) => Number(b) - Number(a)).join(' '));
+    }
+  });
+  it("the measure: every palette of the plan's table has its dark rim and its bright line further apart than the plan's ratio", () => {
+    const { out } = node('read-through-measure.mjs', []);
+    const rows = [...out.matchAll(/^D palette (\S+): dark rim against bright line (\d+\.\d+):1/gm)];
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) expect(Number(row[2]), row[1]).toBeGreaterThan(law.least);
+  });
+  it('the count by hand: one line, PASS and no fault with nothing over the mark; FAIL and an end of 1 where the mark is not in the still', () => {
+    const s = screens.find((x) => x.land === 'LA2')!;
+    const whole = node('read-through-of.mjs', ['--on', s.marked, '--off', s.marked, '--bare', s.bare, '--name', 'land 2']);
+    expect(whole.code, whole.out).toBe(0);
+    expect(whole.out).toMatch(/^read-through: PASS {2}land 2: (\d+) of \1 pairs read through/);
+    const gone = node('read-through-of.mjs', ['--on', s.bare, '--off', s.marked, '--bare', s.bare, '--name', 'land 2']);
+    expect(gone.code, gone.out).toBe(1);
+    expect(gone.out).toMatch(/^read-through: FAIL/);
   });
 });
