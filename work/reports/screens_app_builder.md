@@ -1,3 +1,55 @@
+## THE JOINED HEAD OF T52 (trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06): MY PROOFS, THE WAIT AFTER RIDE, THE HEALTH MARK, THE BARS (Dec 6, 2026, 8:57 to 9:49 AM MT; clock read 9:49 AM)
+
+THE TREE SAID BACK: 810cb2678973854ca7ef8126934790d49d2be636 (MEASURED, `git rev-parse 797e7172^{tree}`; fetched by its sha, checked out detached, no file changed, nothing merged into it by me; my b1fee03f is an ancestor of it). src/data/MANIFEST.json: not touched by me. NO SHA OF A CURE: no red on it is mine.
+
+THE PROOFS, each ALONE on my machine and niced (nice -n 15), nothing beside them (log /tmp/t52/proofsJ.log, the steps' own logs out/work/chase/t52j-proof-<name>.log):
+| the proof | hours MT | MEASURED |
+|---|---|---|
+| `npx tsc --noEmit` | 8:57:44 to 8:57:52 | exit 0 |
+| the quick list (`npx vitest run tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`) | 8:57:52 to 9:27:26 (1,772 s) | Test Files 2 failed, 496 passed (498); Tests 8 failed, 5,234 passed, 6 expected fail, 43 skipped, 5 todo (5,296) |
+| `npm run build` | 9:27:26 to 9:27:41 | exit 0; dist 3,785 files, 145,953,573 B |
+| `npm run hostcheck -- --no-build` | to 9:27:43 | PASS |
+| `node tests/app/page-check.mjs only=taken` | 9:27:43 to 9:28:27 | exit 0; 35 PASS, 0 FAIL |
+| `node tests/doorways/stand-in-check.mjs` | to 9:30:47 | PASS |
+| `node tests/doorways/lost-context-check.mjs` | to 9:31:37 | PASS |
+| `node tests/app/pointer-ride-check.mjs --window=` wide, ipad, phoneUpright, phoneSideways | to 9:32:29 | PASS in all four |
+THE 8 REDS, NAMED APART: all eight by the stored rides' old data set alone, as the lead named before the start (AssertionError: expected '7cfd53ae...' to be 'de035cc1...', the ride's data hash against this tree's): tests/ui/ride-list.test.ts, 4 ("... in the window ipad > is of this tree's data and is played whole", the rides la1-1-all-seed-0, la1-1-death-revive, la1-1-death, la1-1-none-seed-0) and tests/ui/words-made.test.ts, 4 (the same four rides, "the words new on the stage, a picture"). No other red. The 6 expected fails: the five of my table of T53 and the walk's braces case (its cure is my first row of T53).
+NOT RUN, by name: the whole `npm test`; the whole page check (only=taken was ordered); tests/doorways' vitest files outside the quick list; a warm (second) visit of the wait; a real phone or a real GPU.
+FREE DISK: 2.9 G after the runs (MEASURED, df): under 3 GB, said here once and worked with.
+
+THE WAIT AFTER RIDE (`nice -n 15 node tests/app/title-line-measure.mjs dist=dist runs=1 ride=1 store=1 window=wide,phoneUpright rate=<B/s> [read=30000] [back=5000] [shot=<folder>]`; 9:32 to 9:47:38 AM, alone; ONE run a cell; a COLD visit each (a fresh context), the answers kept `max-age=600`; software Chromium on this machine; the times are from the pointer's press to the rules' first step; logs out/work/chase/t52j-wait-<tag>.log):
+| the line, B a second | RIDE pressed | the computer's window (1920 by 1080) | the upright phone's (1179 by 2556) | the Title stood, s |
+|---|---|---|---|---|
+| 1,500,000 | at once | 37.0 s | 37.1 s | 6.8 / 6.7 |
+| 1,500,000 | after 30 s on the Title | 7.5 s | 7.0 s | 6.8 / 6.6 |
+| 1,500,000 | at once, BACK after 5 s, RIDE again 8.2 / 8.5 s after the first press | 37.6 s from the first press | 37.0 s from the first press | 6.8 / 6.7 |
+| 500,000 | at once | 110.1 s | 108.0 s | 20.0 / 19.6 |
+| 500,000 | after 30 s on the Title | 80.3 s | 78.3 s | 20.0 / 19.6 |
+WHAT THE BAR READS THROUGH IT (`window.game.taken().share`, read every picture; the share at the first reading, then at 10, 25, 50, 75, 90 % of the wait, then the last before the step):
+| the cell | computer | upright phone |
+|---|---|---|
+| 1.5M at once | 0.032; 0.231, 0.481, 0.511, 0.742, 0.944; 0.997 | 0.031; 0.241, 0.482, 0.513, 0.754, 0.953; 0.997 |
+| 1.5M after 30 s | 0.064; 0.112, 0.186, 0.559, 0.995, 0.995; 0.995 | 0.062; 0.109, 0.166, 0.518, 0.995, 0.995; 0.995 |
+| 1.5M after BACK, the second press | 0.449; 0.449, 0.474, 0.601, 0.886, 0.983; 0.997 | 0.461; 0.461, 0.475, 0.602, 0.881, 0.978; 0.997 |
+| 500k at once | 0.058; 0.469, 0.472, 0.536, 0.769, 0.981; 0.997 | 0.058; 0.476, 0.479, 0.542, 0.762, 0.966; 0.997 |
+| 500k after 30 s | 0.036; 0.042, 0.042, 0.339, 0.871, 0.970; 0.997 | 0.035; 0.041, 0.041, 0.274, 0.853, 0.944; 0.997 |
+READ of the bar: it never steps backward (0 in all ten runs) and never reads whole before the step (never 1). It is NOT even, being by files: at 500,000 pressed at once it stands at 0.47 from a tenth to a quarter of the wait (16 s without moving); after 30 s on the Title at 500,000 it BEGINS at 0.04 and stands there for the first quarter (20 s), though the land had been coming for 30 s; at 1,500,000 after 30 s it reads 0.995 for the last quarter (about 2 s). That is row (b), the bar by bytes, which waits on the sheets builder's `askedBytes` / `comeBytes` on main. The word under it read "Loading the land 5%" in the still of 3 s after the press at 500,000 (SEEN, out/work/chase/t52j-shots/).
+WHETHER A PRESS GOES BACK: YES in both windows (MEASURED, 1,500,000, 5 s after the press; Escape in the computer's window, a tap where the cog stood on the upright phone): before it `asking` true, RIDE taken, 0 live controls; after it `asking` false, not taken, the Title with its 2 live controls, no ride begun in the 3 s held (3 and 4 files came behind in them); RIDE again began the bar at 0.449 / 0.461 and the first step came 37.6 / 37.0 s after the FIRST press: the way back costs nothing of what had come.
+WHETHER THE GAME PAUSES ITSELF: YES, in 7 of the 10 runs, inside the first 5 s of the level (the measure watched the first 10 s after the first step, no key and no pointer moved, the window never hidden):
+| the cell | computer: paused after, at tick; the longest picture | upright phone |
+|---|---|---|
+| 1.5M at once | 4,671 ms, tick 91; 600 ms | 3,246 ms, tick 43; 967 ms |
+| 1.5M after 30 s | 2,525 ms, tick 44; 683 ms | NOT paused; 417 ms (tick 176 at 10 s) |
+| 1.5M after BACK | NOT paused; 483 ms (tick 232 at 10 s) | 3,724 ms, tick 50; 933 ms |
+| 500k at once | NOT paused; 467 ms (tick 225 at 10 s) | 1,476 ms, tick 13; 1,017 ms |
+| 500k after 30 s | 3,944 ms, tick 80; 600 ms | 2,721 ms, tick 25; 783 ms |
+READ: every run whose longest picture was 600 ms or more paused itself and every run under 484 ms did not: it is the stalled frame's Pause (src/app/core.ts l.1745, a stalled frame is a focus lost), laid by the level's first pictures, not by the line (it comes at either rate, pressed at once or late). The pictures of those 10 s: 18 to 40. `cause` is null in all: the joined head does not hold my 24a41113 (RunFacts.selfPause, T53) nor G2's line 817b4f72. UNKNOWN: whether a real phone or a computer with a GPU makes a picture that long in the level's first seconds; software Chromium draws slower than either, so this is the worst case measured, not the player's. It is a first-ten-minutes fault where it does happen (the mapper's O1759), and the cure is not the line under Pause but that the level's first pictures are not long: row (d) (what the first five seconds' pictures cost and which one is the long one) is the row that finds it.
+FILES ASKED TWICE: one file of 1,129,345 B (la1) in the computer's window in 4 of its 5 runs, none on the upright phone; 0 on my cut's tree in the same measure. NOT traced yet (UNKNOWN whose asking: the warm and the enter of the land, by the look of it).
+
+THE HEALTH MARK WITHOUT THE KNIGHT (the lead's question of 9:17 AM, the reader's title/first_ride_starting): IT IS THE WALK'S STAND-IN ALONE. MEASURED by one still of the real page 3 s after the press of RIDE at 500,000 B a second in the computer's window (out/work/chase/t52j-shots/05-r0--500000--wide--3000ms-after-press.png, 1920 by 1080): 0 red pixels in x919..1000 y587..591; the only reds of the picture are the painted knight's cloak, plume and the banners (the longest red run of a row is 127 px at y495, the cloak). SEEN in it: the Title undimmed, RIDE pressed, the thin bar with "Loading the land 5%" under it, the Back arrow at the cog's place, no bar of the field and no dimming. The same in the upright phone's still. READ: `src/ui/layouts/title/first_ride_starting_computer.json` is a carried composed moment whose stand-in field holds 'mount health bar track' [918, 585.5, 84, 7] and 'mount health bar fill' [919, 586.5, 82, 5] of '#c8262a' under 'rider on the Destrier' (the picture art/cache/mount_destrier.webp): the reader's bar to the pixel (why the rider's picture is not over it in the walk: UNKNOWN, not looked at). No code of src/ lays that moment (MEASURED, `rg -l first_ride_starting src` outside src/ui/layouts: src/data/ui/screens_menus.json alone; `TitleMoment` of src/ui/binders/title.ts does not name it): between the press and the field the real page shows first_ride with RIDE pressed and the bar. So nothing to cure in the app; the walk's sheet of that moment either gets its rider's picture or is dropped from the walk as a moment the game never shows (the composer's and the walk's owner's, not mine to edit).
+
+MUST THE APP HOLD EVERY BAR FROM THE START (the lead's question of 9:29 AM; READ, no build): NO. `everyBar` (src/app/game.ts l.351 to 353, `holdAllBars` of src/ui/hud-top.ts l.45 to 56) holds the boss bar's and the HUD's layouts of all 4 families and 3 Text sizes, and RIDE's asking waits on it (`formed`, l.440); `barsStand()` already holds the window's own family and size. They are all held so that a Text size changed in Settings over Pause, or a window turned, lays the top bars at once even with the net cut (the page check's case `net`). The chosen family's and size's bars alone would do for RIDE; the others asked behind the ride after the level's first step and again at the Settings change or the turn. COST: one rev, red first, of src/app/game.ts and src/ui/hud-top.ts only; one PICK (a change with the net cut before the others came: the old bars stand until they come). TESTS THAT HOLD IT: tests/ui/hud-top.test.ts, tests/ui/bar-paths-once.test.ts, tests/app/page-check.mjs cases `net` and `bar`.
+
 ## T52 CUT: THE LAND ASKED WHEN THE TITLE STANDS, THE KNIGHT'S FALL COUNTED, THE WAIT'S WAY BACK AND WORD (Dec 6, 2026, 7:05 to 8:28 AM MT; clock read at each line)
 
 src/data/MANIFEST.json does NOT move. No ride's hash moves (nothing of src/sim, src/contracts or src/data is touched; MEASURED in tests/app/since-end.test.ts: the state's hash, the replay's steps and run.gateTick are the same through the count). No stored or judged ride is made anew for this head.
