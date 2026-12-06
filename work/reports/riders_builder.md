@@ -3,6 +3,78 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AR: WHY THE GATE THRUST AND THE GATE SWEEP NEVER LAND ON A FAILED DRAW; THE ROW FOR PHASE 3; THE TAPE FOR THE EYE (Dec 6, 2026, 4:11 PM MT)
+
+The lead's rulings of 3:56 PM. All figures STATED: my own probe (scratch /tmp/t53h/lord3.mjs, never committed), held
+by no test. The ride of RIDERS-AQ a third time on bb603347 (data 133022e5), 3:58:32 to 4:10:10 PM, four side by
+side, nothing else running; the 20 rides end at the same steps as before. For every hazard of a boss in a fight, tick
+by tick before the step: the rider's distance to its shape (bots/policy.ts, shapeDistance: under nought is inside),
+the tick and the phase of his draw, the way he rode from his draw to the hazard's first hurting tick, and whether he
+ever stood within his hurt radius (`rider_hurt_radius_L`, 0.32 L) of it while it hurt.
+
+THE TEST RIDER IS BLIND TO A WIND-UP THAT LAYS NO MARK (RIDERS-AQ): every count of harm below and in RIDERS-AP and AQ
+holds for that rider.
+
+### The trace of the 27, and the other strikes beside them
+
+| Strike | What is told (the shape of the tell) | Tell, ticks | What hurts, and for how many ticks | Failed draws; hit | On a failed draw: L he rode from the draw to the first hurting tick (median); the straight way between the two places (least; median; most) | His distance to the hurting shape at its first tick (least; median; most) | Ever within his hurt radius while it hurt |
+|---|---|---|---|---|---|---|---|
+| Gate Thrust (the lord, V2) | a lane 1.0 L wide, 3.5 L long, through the rider | 63 (75 in the first loop) | the moving head alone, a capsule 0.81 L long and 0.19 L wide; 18 | 17; 0 | 4.46; 1.85; 3.81; 4.09 | 1.42; 2.40; 2.70 | 0 of 17 |
+| Gate Sweep (the lord, V1) | a fan of 115 degrees out to 2.6 L | 75 (87) | the blade's edge alone, a fan of 5.5 degrees that crosses the told fan; 21 | 10; 0 | 5.55; 3.68; 4.24; 5.82 | 2.94; 3.13; 6.75 | 0 of 10 |
+| Banner Reversal (the lord, V5) | a fan of 145 degrees out to 2.5 L | 75 | the hook's edge alone, a fan of 6 degrees; 24 | 6; 2 | 5.26; 0.32; 4.03; 4.36 | 1.01; 2.76; 3.11 | 1 of 6 (the two hit rode 0.32 and 0.62 L straight) |
+| Last Gate (the lord, V4) | a lane 1.5 L wide, up to 5 L long | 87 | the moving front alone, a capsule 1.33 L long and 0.17 L wide; 30 | 6; 2 | 6.26; 0.68; 4.40; 4.77 | 1.18; 2.88; 3.10 | 0 of 5 before the step (the two hit rode 0.68 and 0.78 L straight) |
+| Scimitar Reave (the Warchief, W3) | a fan of 130 degrees out to 2.5 L | 54 (66) | THE WHOLE FAN; 12 | 4; 4 | 3.65; 0.83; 1.56; 2.15 | -0.98; -0.39; 0.22 | 4 of 4 |
+| Muster Line (the Warchief stronger, W4) | the ring's whole floor but one aisle 2.1 L wide | 72 (84) | a row that marches over the whole floor; 225 | 22; 17 | 4.99; 0.27; 2.13; 3.53 | (the row starts at the far wall) | 16 of 22 |
+
+- WHERE HE STOOD: at his draw he stood inside the told shape in all 27 (on the Thrust's lane 0.35 to 0.50 L inside its
+  edge, which is on or beside its middle line; in the Sweep's fan a median of 1.05 L inside its nearest edge).
+- WHAT HE DID ON A FAILED DRAW: he rode on, never slower than 4.1 L a second (median 4.3; the data's
+  `knight_ride_speed_L_s` is 4, his ranks add to it), and so left it by his own way. In the 61 to 87 ticks of the tell
+  he rode 4.2 to 6.1 L, and at the first hurting tick he was 1.4 to 6.8 L from what hurts. In none of the 27 did he
+  come within his hurt radius while it hurt. On a draw MADE he ends no farther off (Thrust: 2.41 L median against
+  2.40): seen or not seen, the strike finds the place empty.
+- THE WIDTH AGAINST HIS SPEED: from the middle line of the Thrust's lane to clear of it with his hurt radius is
+  0.5 + 0.32 = 0.82 L: 12 ticks at 4.3 L a second, of a tell of 63. Last Gate: 0.75 + 0.32 = 1.07 L, 15 ticks of 87.
+  The Sweep: 1.05 + 0.32 L to the nearest edge, 20 ticks of 75. Each tell is four to six times as long as the ride
+  out of it.
+- WHY THE WARCHIEF'S LAND AND THE LORD'S DO NOT: (a) the Muster Line hurts the whole floor but one aisle for 225
+  ticks: a rider who does not see it cannot leave it by chance; (b) the Scimitar Reave hurts its whole fan for 12
+  ticks, 54 ticks after it is told, and in that fight the rider rode 3.65 L and came only 0.83 to 2.15 L away in a
+  straight line (he circles in the crowd of Ogre Knights); (c) the lord's four strikes hurt a moving edge or head
+  alone, after 63 to 87 ticks, and in the lord's fight nothing holds the rider: no crowd (two Rammers at the most).
+  The four that did land (RIDERS-AQ) are the four where his own way brought him back: he rode 5.2 to 6.3 L of path
+  and ended 0.32 to 0.78 L from where he drew.
+- MY READING: the lord's marked strikes cost a rider who keeps riding nothing, whether he reads them or not; they cost
+  only a rider who stands, turns back, or is held. The model's lord costs 87% of the rider's health (the data
+  builder's figure): if a failed dodge is a hit there, the model and the game part exactly here. It is a FINDING, no
+  fault of the rules that I can name: the cards say "only the forward moving steel head hits" (ENEMIES-lords.md l.76),
+  "Only the moving front hits" (l.98), and the fans are crossed by a blade (l.65, l.109).
+- ASKED OF THE LORDS BUILDER (through the lead): (1) is it meant that the Gate Sweep and the Banner Reversal hurt at
+  the blade's edge alone (a fan of 5.5 to 6 degrees that crosses the told fan in 21 to 24 ticks), and not the whole
+  told fan from the strike's first tick, as the Warchief's Scimitar Reave does? (2) the Pike Wall: 116 marks in 15
+  fights, hurting 1 tick each, and the rider never came within his own width of one: is that as meant?
+- NOT RUN: riders none and all; a second set of seeds; a rider that stands still through a tell (the plain proof that
+  each strike does hurt where it is told).
+
+### The row for the balance pass of Phase 3 (the lead's ruling of 3:56 PM: not built now)
+
+| Row | What | Why not now | What it moves |
+|---|---|---|---|
+| RIDERS-P3-1 | A rider that draws for a tell that lays no mark: the wind-up of a regular's or a helper's Hook, Cut-in and Shield Shove (ENEMIES-behaviours.md l.81, l.130, l.168), read from Enemy.act (state `tell`, since, until, card, dir) and the card's cone | it moves the table of sixty and the five stored rides | every table of harm: in LA1.10's fight 1 the Shield Shove is 24% of the health taken, 24 of its 30 hits with no draw made |
+
+Until it is built, every table of mine that counts harm says in one line that the test rider is blind to a wind-up
+that lays no mark. The table bots/out/LA1.1.md is made by bots/command.ts: the line goes into it at the next record
+(with the wrong word of its head, "main fe55e8f6"); it is NOT in the table of 527e8a53.
+
+### The tape for the eye (the lead's point (2))
+
+One ride named to the capture builder with a tape: LA1.10, expected rider with the campaign's bank (12,581.9 gold,
+13 ranks), seed 9, wide, ridden on bb603347 (data 133022e5): 24,152 steps, death in fight 1 (the fight begins at step
+18180). The tape played back against the run: equal, 61 of 61 checkpoints (src/sim checkReplay). It is no stored
+ride (the stored rides' recorder gives the expected rider no bank): it went to him by mail, a file of 136,838 bytes,
+and is in no commit. Four Shield Shoves of helper Ogre Knights landed in it with no draw made; their wind-ups begin at
+steps 18700, 19760, 21730 and 23698, and each lands 50 steps later.
+
 ## RIDERS-AQ: LA1.10 AGAIN: THE DRAWS IN THE LORD'S FIGHT, AND EACH SHIELD SHOVE THAT LANDED WITH NO DRAW (Dec 6, 2026, 3:52 PM MT)
 
 The lead's ruling of 3:35 PM, points (1) and (2). First, MEASURED on the second head trial/t53
