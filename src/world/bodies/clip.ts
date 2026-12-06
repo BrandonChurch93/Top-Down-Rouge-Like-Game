@@ -469,9 +469,9 @@ function flightOf(clips: BodyClips, at: Moment, pose: Pose): Pose {
 /**
  * THE HEIGHT OF A BODY THAT FLIES LEVEL (a sweep's bird: `banking together in level flight`,
  * game-plan/ENEMIES-rosters.md l.108). The plan gives it no height. THE LEAD'S RULING of Dec 5, 2026, 4:05 PM
- * MT, 2, on the sheet of both hangs over a lane: `THE HANG: half the drawn length, YES` (LEVEL_HANG): half its
- * own drawn length over its ground point in every clip, and down evenly to the last key of its death, as a
- * Flier's. `high`: its share of that flight, for its shadow's strength.
+ * MT, 2, on the sheet of both hangs over a lane: `THE HANG: half the drawn length, YES`. It hangs LEVEL_HANG of
+ * its own drawn length over its ground point in every clip (see there why that is no longer the half), and down
+ * evenly to the last key of its death, as a Flier's. `high`: its share of that flight, for its shadow's strength.
  */
 function levelOf(clips: BodyClips, pose: Pose): Pose {
   if (pose.clip !== 'death') return { ...pose, lift: LEVEL_HANG, high: 1 };
@@ -481,11 +481,18 @@ function levelOf(clips: BodyClips, pose: Pose): Pose {
 }
 
 /**
- * How high a body that flies level hangs over its ground point, as a share of its own drawn length: the lead's
- * ruling of Dec 5, 2026, 4:05 PM MT, 2 (`THE HANG: half the drawn length, YES`). A share of the plan's length
- * read by name, no length of its own.
+ * How high a body that flies level hangs over its ground point, as a share of its own drawn length. A share of
+ * the plan's length read by name, no length of its own.
+ * THE LEAD RULED THE HALF (Dec 5, 2026, 4:05 PM MT, 2: `THE HANG: half the drawn length, YES`). PICK of the
+ * bodies' painter, marked, Dec 5, 2026, 10:10 PM MT, TO BE RULED: three quarters. At the half a bird that heads
+ * right or left lies with its lower wing over its own shadow, where its dark edge stands against the shadow and
+ * not against the floor, and the outline's judge stops on it (MEASURED, assets-src/body-common/outline-judge.py:
+ * under the gate at one cut of the sideways phone and on the whole floor of all four windows; at three quarters
+ * under it nowhere; both runs' numbers: assets-src/body-la1-carrion-crow-swarm/proof/hang-measures.json, and
+ * tests/world/bodies/sweep.test.ts holds the hang in force to them). The gate's own rule is to mend at the body
+ * (the lead's ruling of Dec 4, 2026, 2:47 PM MT, THE OUTLINE). To undo: this one line.
  */
-export const LEVEL_HANG = 1 / 2;
+export const LEVEL_HANG = 3 / 4;
 
 /** The key and the code motion of a pose, before any layer's travel. */
 function keyPose(clips: BodyClips, at: Moment, now: number): Pose {

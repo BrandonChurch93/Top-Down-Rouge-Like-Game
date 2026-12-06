@@ -1,6 +1,6 @@
 // The stills of A SWEEP AT PLAY IN ITS OWN LEVEL, from the bodies' dev page (dev/index.html): the real rules of
 // the level named, the seed, the game's own painted floor and marks, the page's meeting rider kept alive (dev.ts,
-// ride 'meet'), and each bird as its painter lays it (../regular.ts) from the pack the page makes of
+// ride 'meet'), the knight, his weapons and the spark of a hit by the game's own painters (dev.ts, gameOn), and each bird as its painter lays it (../regular.ts) from the pack the page makes of
 // assets-src/. The page rides the level a second at a time until the rules hold a body of the look named, then
 // a tick at a time for as long as they hold one: that is one sweep (the rules form a flock at once and take it
 // off when its crossing and its recovery are over). The sweeps are counted from the level's first; of each the
@@ -16,7 +16,7 @@
 // --within: the most seconds of the rules' clock ridden.
 // Writes <out>/sweep-<window>-<sweep>-<nnn>.png and <out>/SWEEPS.json.
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -33,6 +33,10 @@ const COUNT = num(a.count, 4), EVERY = num(a.every, 6), WITHIN = num(a.within, 9
 const STILL = (typeof a.still === 'string' ? a.still : '1').split(',').map(Number).filter((n) => n > 0);
 const WINDOWS = typeof a.windows === 'string' ? a.windows.split(',') : ['wide', 'phoneUpright'];
 for (const n of WINDOWS) if (!cfg.windows[n]) { console.error(`bodies crow still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
+
+// the hang of a bird that flies level, in the words of its own line (../clip.ts, LEVEL_HANG): said in SWEEPS.json, typed nowhere
+const HANG = /^export const LEVEL_HANG = ([^;]+);/m.exec(readFileSync(at('src/world/bodies/clip.ts'), 'utf8'))?.[1];
+if (!HANG) { console.error('bodies crow still: src/world/bodies/clip.ts names no LEVEL_HANG'); process.exit(1); }
 
 if (!a.nopack) {
   const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
@@ -65,7 +69,8 @@ try {
     await page.goto(`${base}/src/world/bodies/dev/index.html`);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 120000 });
     await page.evaluate(() => window.bodiesDev.load());
-    await page.evaluate(() => { window.bodiesDev.floorOn(); window.bodiesDev.marksOn(); });
+    const game = await page.evaluate(() => { window.bodiesDev.floorOn(); window.bodiesDev.marksOn(); return window.bodiesDev.gameOn(); });
+    if (!game.painted.rider || !game.painted.spark) throw new Error(`the game's own painters did not come (${JSON.stringify(game)})`);
     const hz = await page.evaluate(() => window.bodiesDev.setting('sim_step_hz'));
     await page.evaluate(([s, r, l]) => { window.bodiesDev.ride('meet'); window.bodiesDev.startRun(r, s, true, null, l); window.bodiesDev.paint('on'); }, [seed, row, level]);
     let found = 0, second = 0, over = false;
@@ -123,7 +128,7 @@ try {
     if (errors.length) { failed = true; console.error(`bodies crow still: the page said: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/SWEEPS.json`), JSON.stringify({ browser: version, drawing, seed, level, look: LOOK, rider: 'meet', keptAlive: true, every: EVERY, count: COUNT, stilled: STILL, sweeps }, null, 1));
+  writeFileSync(at(`${OUT}/SWEEPS.json`), JSON.stringify({ browser: version, drawing, seed, level, look: LOOK, rider: 'meet', keptAlive: true, hang: HANG, every: EVERY, count: COUNT, stilled: STILL, sweeps }, null, 1));
   console.log(`bodies crow still: ${version}, ${drawing}`);
 } finally {
   await browser.close();

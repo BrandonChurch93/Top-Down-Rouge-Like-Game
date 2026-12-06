@@ -21,7 +21,7 @@ describe('deathBoxL: a dying body\'s own picture on the tick of its death', () =
       const box = deathBoxL(b.id, form, only(`${b.part}/death-1`));
       const body = regularBody(b.id, b.part, b.elite === true);
       // a Flier dies in the air: its picture stands its drawn length over its place, and its box ends at the place;
-      // a sweep's bird dies at its own hang, half its drawn length (the lead's ruling of Dec 5, 2026, 4:05 PM MT, 2)
+      // a sweep's bird dies at its own hang, a share of its drawn length (clip.ts, LEVEL_HANG)
       const lift = body.clips.aloft === true ? body.drawnL : body.clips.level === true ? LEVEL_HANG * body.drawnL : 0;
       expect(box, `${b.part} ${form}`).toEqual({ left: 1, right: 3, up: 1.75 + lift, down: Math.max(0, 0.25 - lift), ticks: body.clips.death.ticks });
       expect(box!.ticks).toBeGreaterThan(0);

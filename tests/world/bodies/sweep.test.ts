@@ -4,8 +4,8 @@
 // the pose at each state the rules give a bird (src/sim/enemies/crow.ts: tell, strike, recover), its level
 // flight, and how a picture painted facing right is laid for each of the four headings of a sweep
 // (src/sim/director/sweep.ts).
-// THE LEAD'S RULINGS OF Dec 5, 2026, 4:05 PM MT, held below: (1) one crow a body; (2) the hang is half the drawn
-// length; (3) each body drawn loose off its place by its id, a body radius at the most, the shadow with the body,
+// THE LEAD'S RULINGS OF Dec 5, 2026, 4:05 PM MT, held below: (1) one crow a body; (2) the hang, ruled half the drawn
+// length and since a PICK of three quarters after the outline's judge (clip.ts, LEVEL_HANG: to be ruled); (3) each body drawn loose off its place by its id, a body radius at the most, the shadow with the body,
 // "a bodys drawn place is a function of its id alone and never of the frame"; (4) keys 5 / 3 / 3, hit 2, death 3
 // of the one crow. Its part (assets-src/body-la1-carrion-crow-swarm/) is read as files; nothing here reads a pack.
 import { createHash } from 'node:crypto';
@@ -132,8 +132,28 @@ describe('the clips of a sweep\'s bird', () => {
   // THE HANG (the lead's ruling of Dec 5, 2026, 4:05 PM MT, 2: "THE HANG: half the drawn length, YES"; before it
   // the bird flew its whole drawn length up, as a Flier). `high` is its share of that flight, by which its shadow
   // wears the shot shadow's strength (regular.ts; flier.test.ts holds the strength).
-  it('hangs half its own drawn length over its ground point in every state and falls to the ground over its death', () => {
-    expect(LEVEL_HANG).toBe(1 / 2);
+  // THE HANG IN FORCE IS ONE THE OUTLINE'S JUDGE MEASURED CLEAR OF ITS GATE (the lead's ruling of Dec 4, 2026,
+  // 2:47 PM MT, THE OUTLINE: a body under its gate is mended at the body). The painter's PICK of Dec 5, 2026,
+  // 10:10 PM MT, to be ruled: three quarters. The half the lead ruled lays the bird's lower wing over its own
+  // shadow and falls under the gate; the two runs of the judge are said in the part's proof/hang-measures.json
+  // (hang-proof.py), which this holds the constant to: a hang the judge has not measured, or one it stopped on, is red.
+  it('hangs by a share of its drawn length that the outline\'s judge measured clear of the gate (red control: the half the judge stopped on)', () => {
+    const said = JSON.parse(readFileSync(join(process.cwd(), 'assets-src', CROW.part, 'proof', 'hang-measures.json'), 'utf8')) as {
+      hangs: string[]; judge: Record<string, { gate: number; underGate: string[]; windows: Record<string, { lowestCut: number }> }>;
+    };
+    const share = (words: string): number => { const [a, b] = words.split(' / ').map(Number); return a! / b!; };
+    const clear = (words: string): boolean => said.judge[words]!.underGate.length === 0 && Object.values(said.judge[words]!.windows).every((w) => w.lowestCut >= said.judge[words]!.gate);
+    const inForce = said.hangs.filter((h) => share(h) === LEVEL_HANG);
+    expect(inForce, 'the judge has not measured the hang in force: run it and hang-proof.py again').toHaveLength(1);
+    expect(clear(inForce[0]!)).toBe(true);
+    expect(Object.keys(said.judge[inForce[0]!]!.windows).sort()).toEqual(['ipad', 'phoneSideways', 'phoneUpright', 'wide']);
+    // the control: the half was measured too, and the judge stopped on it
+    const half = said.hangs.filter((h) => share(h) === 1 / 2);
+    expect(half).toHaveLength(1);
+    expect(clear(half[0]!)).toBe(false);
+  });
+
+  it('hangs that share of its own drawn length over its ground point in every state and falls to the ground over its death', () => {
     for (const state of ['tell', 'strike', 'recover'] as const) {
       const p = poseAt(clips, { id: 0, state, until: 50 }, 40);
       expect(p.lift).toBe(LEVEL_HANG);

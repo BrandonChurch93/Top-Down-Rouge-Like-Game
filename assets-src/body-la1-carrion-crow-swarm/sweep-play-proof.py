@@ -48,7 +48,9 @@ MOST = (900, 620)                              # the most a cut at 100 percent i
 
 
 def captioned(cell, words, font):
-    out = Image.new('RGB', (cell.width, cell.height + round(font.size * 1.4) * len(words)), S.BAND)
+    # a caption is never cut: the cell's band is as wide as its longest line
+    wide = max([cell.width] + [4 + round(ImageDraw.Draw(Image.new('RGB', (8, 8))).textlength(w, font=font)) for w in words])
+    out = Image.new('RGB', (wide, cell.height + round(font.size * 1.4) * len(words)), S.BAND)
     out.paste(cell, (0, 0))
     d = ImageDraw.Draw(out)
     for i, w in enumerate(words):
@@ -164,17 +166,18 @@ def main():
     every = [(s['window'], s['sweep'], s['size']) for s in run['sweeps']]
     sizes = sorted({s['size'] for s in run['sweeps']})
     common = [
-        f'THE GAME\'S OWN WINDOW: every picture but the approved one is a cut of a still of the level {run["level"]} as the real rules play the seed {run["seed"]} on the bodies\' dev page (src/world/bodies/dev/crow-still.mjs: the page\'s meeting rider kept alive, the game\'s painted floor and marks, every body by its painter from the pack made of assets-src/). The sheet lays nothing on them.',
-        'ONE CROW A BODY, DRAWN LOOSE BY ITS ID, HUNG HALF ITS DRAWN LENGTH, THE SHADOW WITH THE BODY (the lead\'s rulings of Dec 5, 2026, 4:05 PM MT): the rules place the bodies in ranks; the painter draws each bird and its shadow off its place by its id alone, a body radius at the most, the same at every tick. No rule is changed: the band alone hurts.',
+        f'THE GAME\'S OWN WINDOW: every picture but the approved one is a cut of a still of the level {run["level"]} as the real rules play the seed {run["seed"]} on the bodies\' dev page (src/world/bodies/dev/crow-still.mjs: the page\'s meeting rider kept alive, the game\'s painted floor and marks, every body by its painter from the pack made of assets-src/, the knight, his weapons and the spark of a hit by the game\'s own painters: dev.ts, gameOn). The sheet lays nothing on them.',
+        f'ONE CROW A BODY, DRAWN LOOSE BY ITS ID, HUNG {run["hang"]} OF ITS DRAWN LENGTH (src/world/bodies/clip.ts, LEVEL_HANG), THE SHADOW WITH THE BODY (the lead\'s rulings of Dec 5, 2026, 4:05 PM MT; the hang ruled there is 1 / 2: another is the painter\'s PICK after the outline\'s judge, to be ruled): the rules place the bodies in ranks; the painter draws each bird and its shadow off its place by its id alone, a body radius at the most, the same at every tick. No rule is changed: the band alone hurts.',
         'THE HEADING is laid by code (right as painted, left mirrored, down and up turned a quarter); the shadow is never turned and lies at the strength of a body aloft. THE KEYS: 5 of the tell, 3 of the strike, 3 of the recovery, 2 of the hit, 3 of the death, of the one crow.',
         f'THE SWEEPS THE LEVEL GAVE in the ride: {"; ".join(f"{S.WINDOWS[w]} no. {n}: {size} bodies" for w, n, size in every)}. The sizes met: {", ".join(str(s) for s in sizes)}.',
         'MEASURED: ' + '. '.join(said) + '. Before a sheet was written: every two stills set side by side differ.',
+        'The red lane, the bars, the gold numbers, the gems and the white flash of a hit are the game\'s own marks, not the painter\'s.',
         'NOT ON THIS SHEET: the iPad and the sideways phone; a bird hit or dying, unless a cut above names it; the nine a body of the approved picture (ruled out).',
         f'THE CROW\'S KEYS are generated working pictures, NOT APPROVED (assets-src/body-la1-carrion-crow-swarm/RECIPE.md says each take\'s model). Made on main {MAIN}.',
         STATUS,
     ]
     folder = os.path.join(HERE, 'proof')
-    stem = f'Dusk Knight - {NAME} sweep at play in its own level {run["level"]}, one crow a body drawn loose (main {MAIN})'
+    stem = f'Dusk Knight - {NAME} sweep at play in its own level {run["level"]}, one crow a body drawn loose, hung {run["hang"].replace(" / ", " in ")} of its length (main {MAIN})'
     for f in os.listdir(folder):
         if f.startswith(stem):
             os.remove(os.path.join(folder, f))
