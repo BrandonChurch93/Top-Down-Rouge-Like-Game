@@ -695,6 +695,23 @@ describe('whether a chest lies bare in the picture', () => {
     expect(factsOf(state({ enemies }), 0)).toMatchObject({ named: 'a_whole,at_the_side,at_the_corner,under_the_strip,at_the_strip,below_the_foot', namedWhole: '' });
   });
 
+  it('says of a fight its phase of its phases, and whether the fight\'s own body stands whole in the view', () => {
+    const fighter = (x: number, y: number) => ({ id: 7, body: 'a_lord', form: 'boss', pos: { x, y }, radius: 0.5 });
+    const fight = (more: Record<string, unknown> = {}) => ({ fight: 2, last: true, stage: 'fight', enemyId: 7, ...more });
+    // A boss or a giant writes no phase: 1 of 1 (src/sim/contract/types.ts, BossFight.phase: "Absent = 1 and 1").
+    expect(factsOf(state({ boss: fight(), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toEqual({ fight: 2, last: true, stage: 'fight', phase: 1, phases: 1, whole: true });
+    expect(factsOf(state({ boss: fight({ phase: 2, phases: 3 }), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toEqual({ fight: 2, last: true, stage: 'fight', phase: 2, phases: 3, whole: true });
+    // His picture 1 high and 1 wide over his feet: at the view's side, under the strip, and under a part of the interface he is not whole.
+    expect(factsOf(state({ boss: fight(), enemies: [fighter(3.6, 0)] }), 0, { picture }).boss).toMatchObject({ whole: false });
+    expect(factsOf(state({ boss: fight(), enemies: [fighter(0, -1.1)] }), 0, { picture }).boss).toMatchObject({ whole: false });
+    const tray: Rect = { part: 'tray', x: -0.5, y: -0.5, w: 0.25, h: 0.25 };
+    expect(factsOf(state({ boss: fight(), enemies: [fighter(0, 0)] }), 0, { picture: { ...picture, hudOver: () => [tray] } }).boss).toMatchObject({ whole: false });
+    // In a warning no body stands yet (enemyId -1); a body of another id is not the fight's; with no sizes of the scene none is said whole.
+    expect(factsOf(state({ boss: fight({ enemyId: -1 }), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toMatchObject({ whole: false });
+    expect(factsOf(state({ boss: fight({ enemyId: 8 }), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toMatchObject({ whole: false });
+    expect(factsOf(state({ boss: fight(), enemies: [fighter(0, 0)] }), 0).boss).toMatchObject({ phase: 1, phases: 1, whole: false });
+  });
+
   it('says no of a chest under the knight: as wide as his mount is long or as he is drawn high, the wider; as high over his feet as he is drawn, and his radius under them', () => {
     const riding = (x: number, y: number) => state({ rider: { pos: { x, y }, vel: { x: 0, y: 0 } } });
     expect(bareChests(riding(0, 0), picture)).toEqual([]);
