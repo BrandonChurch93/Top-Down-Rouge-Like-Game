@@ -65,6 +65,8 @@ const FROZEN = 'frozen';
 const SEEN_RIDER = { side: 0.75, below: 1 };
 /** The page's own: the ice is looked at from this many steps into a frozen span. */
 const FROZEN_IN = 3;
+/** The page's own: a body's going or standing is looked at from this many steps into it (a stride under way, a rest settled). */
+const GOING_IN = 12;
 /** The page's own: how far through a tell the still is taken (the capture agent's table has the same two). */
 const SHARE_FIGHT = 0.85;
 const SHARE_ELITE = 0.9;
@@ -136,6 +138,13 @@ const MOMENTS = [
   { words: 'Warchief W3 tell', body: 'warchief', attack: 'W3', loop: (n) => true, loopWords: 'any loop' },
   { words: 'Warchief W3 strike', body: 'warchief', attack: 'W3', phase: 'strike', loop: (n) => true, loopWords: 'any loop' },
   { words: 'Warchief raises the standard', body: 'warchief', attack: null, phase: 'raise', loop: (n) => true, loopWords: 'any loop' },
+  // his walk and his rest (the lead's row of Dec 5, 2026, 6:19 PM MT: "two stills of his WALK and his REST by the
+  // standard"): the phases in which the rules walk him (to the one place of his standard before his loop, back
+  // toward the banner after a Reave) while he goes, and his rest while he stands; `going` is the rules' own word
+  // of it, his velocity, which the scene hands the painter as the item's speed (src/scenes/level/model.ts)
+  { words: 'Warchief walks to his place', body: 'warchief', attack: null, phase: 'toPlace', going: true, loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief walks back to his standard', body: 'warchief', attack: null, phase: 'back', going: true, loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Warchief rests by his standard', body: 'warchief', attack: null, phase: 'rest', going: false, loop: (n) => true, loopWords: 'any loop' },
 ].filter((m) => (a.hits !== undefined || !m.hit) && (typeof a.moments !== 'string' || a.moments.split(',').some((w) => m.words.includes(w.trim()))));
 if (MOMENTS.length === 0) { console.error(`window moments: no moment holds one of "${a.moments}"${a.hits === undefined ? ' (the hits are made with --hits)' : ''}`); process.exit(1); }
 /** The words of the player's `flashing` a hit is drawn under, the setting's start first (tools/view.mjs draws under it where no word is given). */
@@ -278,12 +287,21 @@ try {
             loops[m.body] = Math.max(loops[m.body] ?? 0, own.loop ?? 0);
             (said[m.body] ??= new Set()).add(`${own.phase}${own.attack ? ` of ${own.attack}` : ''}`);
             // a moment that names a phase of the fight is taken in that phase; a tell where none is named
-            if (own.phase === (m.phase ?? 'tell') && (m.attack === null || own.attack === m.attack) && m.loop(own.loop ?? 0)) tell = { until: own.until, said: `${m.phase ?? 'tell'} of ${own.attack === '' ? 'no attack' : own.attack}, loop ${own.loop} step ${own.step}${own.rose ? ', risen' : ''}` };
+            const goes = Math.hypot(e.vel?.x ?? 0, e.vel?.y ?? 0) > 0;
+            if (own.phase === (m.phase ?? 'tell') && (m.attack === null || own.attack === m.attack) && m.loop(own.loop ?? 0) && (m.going === undefined || m.going === goes)) tell = { until: own.until, said: `${m.phase ?? 'tell'} of ${own.attack === '' ? 'no attack' : own.attack}, loop ${own.loop} step ${own.step}${own.rose ? ', risen' : ''}` };
           }
           const key = `${m.words}\n${e.id}`;
           if (tell === null) { tells.delete(key); continue; }
           let hand = tells.get(key);
           if (!hand || hand.until !== tell.until) { hand = { from: now, until: tell.until, noted: false }; tells.set(key, hand); }
+          // a moment of his going or his standing is taken once he has gone or stood so for GOING_IN steps, outside a flash of a hit
+          if (m.going !== undefined) {
+            if (!hand.noted && now >= hand.from + GOING_IN && !flash) {
+              hand.noted = true;
+              times[m.words].push({ ...seenOf(st, e, body, s, strip), flash, said: `${body.said}: ${tell.said}, ${m.going ? 'going' : 'standing'} since tick ${hand.from}, ${now - hand.from} ticks` });
+            }
+            continue;
+          }
           // a moment that names a key is taken in the middle of that key's share of the hand (the keys of a clip share its time evenly)
           const share = m.key ? (m.key.nth - 0.5) / m.key.of : body.elite ? SHARE_ELITE : SHARE_FIGHT;
           const due = hand.from + Math.floor((hand.until - hand.from) * share);
