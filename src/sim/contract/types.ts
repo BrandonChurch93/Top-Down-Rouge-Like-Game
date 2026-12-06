@@ -1048,8 +1048,24 @@ export type HazardShape = AnyShape | HoledShape;
  * (ENEMIES-lords.md l.231, a ring's "Foam teeth advance inward"; l.442, an arc's "FX6-8 teeth run inward").
  * Nobody writes it in this cut: the lords' builder writes it in his own rev (src/sim/boss/lords/vane.ts),
  * and the hash moves with it there.
+ * T52, the glyph (the mapper's row O1728; the elites' builder's finding of Dec 6, 2026, 2:39 AM MT: the
+ * glyph and the snags both said 'patch' and were painted alike):
+ *  - 'patch.cross': a patch laid as a crossed X (game-plan/ENEMIES-elites.md l.143, the Elder Briar Witch's
+ *    Hex-Cross Root Glyph: a "distinct crossed-X neutral broken thorn-amber root glyph, visually distinct
+ *    from regular circular LA2 `Briar Snags`"). The word says the footprint's form and nothing of its look:
+ *    colour, breaks and keys are the painter's. Its MAKER writes it in place of 'patch', on the Hex-Cross
+ *    Root Glyph alone (src/sim/enemies/elites/play.ts); the Briar Snags keep 'patch'. Hazard.shape and
+ *    mark.shape stay the disc they were: where the glyph slows is not moved by the word. It is the patch's
+ *    word, a point and one word more, as 'sweep.against' is the sweep's: a reader that asks whether a mark
+ *    is a patch asks markFamilyOf of marks.ts, which gives the word before the point, and a painter that
+ *    knows the family alone paints the patch it painted before.
+ * PICK (ENEMIES-elites.md l.143 says the glyph is distinct and names no word for it): a word of this list,
+ * in a patch's family, behind 'fuse' (so 'patch' and 'fuse' stand side by side as their test reads them and
+ * 'chevrons' stays the last). To undo: take the word out; its maker writes 'patch' again.
+ * Nobody writes it in this cut: its maker writes it in his own rev, after the painter and the scene read the
+ * family, and the hash moves with it there.
  */
-export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'chevrons'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**
