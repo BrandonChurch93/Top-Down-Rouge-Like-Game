@@ -143,3 +143,40 @@ describe('the start values a ride may carry for the field\'s view (addendum 032)
     expect(shown![1]!.split(',').map((s) => Number(s.trim())), name).toEqual(written.map((v) => Math.round(v * 100)));
   }, READS_CARRIED_FILES_MS);
 });
+
+// The start value the review copy carries before Brandon has picked (kit/addenda/034; the lead's order of Dec 5,
+// 2026, 5:35 PM MT): one setting, one number, read from the addendum's own line by its row of
+// pipeline/addenda.where.tsv. Neither its name nor its number nor the list's name is typed here: the name and the
+// number are the line's, and the list it must be a row of is the setting the addendum's own paragraph under the
+// heading names in code marks ("a share of today's view ... and a row of" that list).
+describe('the start value the review copy carries (addendum 034)', () => {
+  const FILE_OF_REVIEW = /^kit\/addenda\/034-[^/]+\.md$/;
+
+  it('holds the addendum\'s one line as one number: a share of today\'s view and a row of the list its own paragraph names; a numbered rule names it', () => {
+    const of = Object.keys(prov).filter((n) => FILE_OF_REVIEW.test(prov[n]!.file));
+    expect(of, 'the settings of addendum 034').toHaveLength(1);
+    const name = of[0]!, at = prov[name]!;
+    expect(at.source, name).toBe('addendum');
+    const text = lines(at.file);
+    const m = /^- `([^`]+)` = (\S+)$/.exec(text[at.line - 1]!);
+    expect(m, text[at.line - 1]).not.toBeNull();
+    expect(m![1], name).toBe(name);
+    const h = held[name]!;
+    expect(h.kind, name).toBe('number');
+    expect(h.raw, name).toBe(m![2]);
+    expect(num(name), name).toBe(Number(m![2]));
+    // a share of today's view: above 0 and not over the whole
+    expect(num(name) > 0 && num(name) <= 1, `${name}: ${num(name)}`).toBe(true);
+    // the paragraph between the heading and the line: the settings it names in code marks, other than itself
+    const start = text.findIndex((l) => l.trim() === at.heading);
+    expect(start, at.heading).toBeGreaterThanOrEqual(0);
+    const above = text.slice(start + 1, at.line - 1).join('\n');
+    const lists = [...above.matchAll(/`([^`]+)`/g)].map((x) => x[1]!).filter((n) => n !== name && held[n]?.kind === 'list');
+    expect(lists, `${at.file}: the list the paragraph under ${at.heading} names`).toHaveLength(1);
+    expect(prov[lists[0]!]!.source, lists[0]).toBe('addendum');
+    expect(held[lists[0]!]!.value, `${name} a row of ${lists[0]!}`).toContain(num(name));
+    // a numbered rule names the setting in code marks
+    const rules = text.filter((l) => /^\d+\. /.test(l));
+    expect(rules.some((l) => l.includes(`\`${name}\``)), `${at.file}: a rule that names ${name}`).toBe(true);
+  }, READS_CARRIED_FILES_MS);
+});

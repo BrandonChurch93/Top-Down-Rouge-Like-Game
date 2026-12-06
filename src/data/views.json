@@ -12482,6 +12482,12 @@
       "unit": "",
       "value": 1
     },
+    "touch_stick_chase_beyond_radii": {
+      "raw": "the anchor softly chases the thumb if dragged beyond `1.35x` radius",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1.35
+    },
     "travelling_band_thick_L": {
       "raw": "Travelling bands are 0.6 L thick unless the card says otherwise",
       "readFromProse": true,

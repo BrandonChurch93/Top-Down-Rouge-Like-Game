@@ -147,6 +147,7 @@ export type ProseValueName =
   | "tell_last_key_curve_x2"
   | "tell_last_key_curve_y1"
   | "tell_last_key_curve_y2"
+  | "touch_stick_chase_beyond_radii"
   | "travelling_band_thick_L"
   | "w_bell_chain_jump_later_s"
   | "w_bulwark_wave_from_L"

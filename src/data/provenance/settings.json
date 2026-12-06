@@ -5823,6 +5823,17 @@
       "line": 7
     }
   },
+  "field_zoom_review_start": {
+    "file": "kit/addenda/034-the-review-copy-opens-closer.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 9
+    }
+  },
   "field_zoom_start": {
     "file": "kit/addenda/031-the-fields-view-starts-closer.md",
     "heading": "## The settings",
