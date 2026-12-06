@@ -4,6 +4,7 @@
   "size": {
     "px": 337,
     "L": 1,
+    "closer": "field_zoom_start",
     "pick": "game-plan/BALANCE-feel.md l.19: the horse body, rump to muzzle, is 1 L, and no setting holds it; 337 px is the standing horse (key halt-1) from rump to muzzle on the tool's sheet, measured by assets-src/rider/build-rig.py; mane and tail are scaled to it there."
   },
   "frames": [

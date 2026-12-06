@@ -23,6 +23,7 @@ import { hazardsOf, inMark, markOver } from '../../../src/scenes/level/in-mark';
 import { MARK_LINE_LISTED, isLined } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { LaidBoxes } from '../../../src/scenes/level/laid-box';
+import { measuresTop } from '../../../src/scenes/level/measure';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ALPHA, COLOUR } from '../../../src/scenes/level/standin-style';
 import { layItem, rowOf } from '../../../src/scenes/level/table';
@@ -433,7 +434,9 @@ describe('R123, laidBox: the box about every picture laid so far for a body', ()
       const want = new Map<number, LaidBox>();
       const wholeWide = new Map<number, number>();
       paint('enemy', (item, sink) => {
-        wholeWide.set(item.id, WIDE * item.size);
+        // The askings of the draw alone: a body's top is measured with a sink of its own, the body laid at nought (measure.ts, measuresTop).
+        const measure = measuresTop(sink);
+        if (!measure) wholeWide.set(item.id, WIDE * item.size);
         // The body over its feet, and the same frame once more, mirrored, half the size, off to its side.
         const lays: [number, number, number, number][] = [
           [item.x, item.y, WIDE * item.size, HIGH * item.size],
@@ -441,6 +444,7 @@ describe('R123, laidBox: the box about every picture laid so far for a body', ()
         ];
         for (const [x, y, sx, sy] of lays) {
           sink.picture(FRAME, x, y, sx, sy, 0, WHITE, 1, 1 / 2, 1);
+          if (measure) continue;
           const xa = x + ((TRIM.x - WHOLE.w / 2) * sx) / WHOLE.w;
           const xb = x + ((TRIM.x + TRIM.w - WHOLE.w / 2) * sx) / WHOLE.w;
           const ya = y + ((TRIM.y - WHOLE.h) * sy) / WHOLE.h;

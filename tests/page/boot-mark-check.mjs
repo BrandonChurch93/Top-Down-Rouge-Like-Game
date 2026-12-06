@@ -11,6 +11,8 @@
 //   2. the mark is as wide as RIDE is drawn when the Title stands (the page's own `controls()`), and as high
 //      as the family's groove at the layout's scale: the page's CSS chose the family the window rule chose;
 //   3. at the step the Title stands the mark is gone and the picture is the Title's;
+//   5. the game's name stands over the bar from the first still: as wide as the bar, one bar's height over it,
+//      painted in the bar's gold; it goes with the mark (point 3);
 //   4. the files the page counted before it stood are the count index.html says (`data-files`): the bar ended
 //      full and no earlier. A count that moved is said with the figure to type (FAIL: the page's word is stale).
 // THE LINE is this command's own: one bucket of bytes a second for every answer, no added latency (megabytes
@@ -49,6 +51,9 @@ const SAID = Number(/<div id="boot"[^>]* data-files="(\d+)"/.exec(page0)?.[1] ??
 /** The colour of the fill, as the page's own CSS says it. */
 const FILL = /--fill:\s*#([0-9a-f]{6})/i.exec(page0)?.[1] ?? null;
 const fillRgb = FILL ? [0, 2, 4].map((i) => Number.parseInt(FILL.slice(i, i + 2), 16)) : null;
+/** The two ends of the name's gold, as the page's own mark says them (the stops of its gradient). */
+const GOLD = [...page0.matchAll(/<stop\b[^>]*stop-color="#([0-9a-f]{6})"/gi)].map((m) => m[1]);
+const goldRgb = GOLD.length === 2 ? GOLD.map((h) => [0, 2, 4].map((i) => Number.parseInt(h.slice(i, i + 2), 16))) : null;
 
 // The line: one bucket for every answer. Each 5 ms the bucket gains RATE * dt bytes and hands them out in slices, one answer after another.
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
@@ -81,15 +86,22 @@ await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const url = `http://127.0.0.1:${server.address().port}/`;
 
 /** A still's colours: how many there are (two at most are counted apart from "more"), and how many pixels are the fill's colour. */
-function read(png) {
+function read(png, nameBox = null, dpr = 1) {
   const p = decodePng(png);
-  const seen = new Set(); let fill = 0;
+  const seen = new Set(); let fill = 0; let gold = 0;
+  // the name's gold: pixels inside the name's box whose every channel lies between the two ends of its gradient
+  if (nameBox && goldRgb) {
+    const [a, b] = goldRgb; const lo = a.map((v, i) => Math.min(v, b[i])); const hi = a.map((v, i) => Math.max(v, b[i]));
+    const x0 = Math.max(0, Math.floor(nameBox.x * dpr)); const x1 = Math.min(p.width, Math.ceil((nameBox.x + nameBox.width) * dpr));
+    const y0 = Math.max(0, Math.floor(nameBox.y * dpr)); const y1 = Math.min(p.height, Math.ceil((nameBox.y + nameBox.height) * dpr));
+    for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) { const i = (y * p.width + x) * 4; if ([0, 1, 2].every((c) => p.data[i + c] >= lo[c] && p.data[i + c] <= hi[c])) gold += 1; }
+  }
   for (let i = 0; i < p.data.length; i += 4) {
     const r = p.data[i]; const g = p.data[i + 1]; const b = p.data[i + 2];
     if (seen.size < 64) seen.add((r << 16) | (g << 8) | b);
     if (fillRgb && r === fillRgb[0] && g === fillRgb[1] && b === fillRgb[2]) fill += 1;
   }
-  return { width: p.width, height: p.height, colours: seen.size, fill };
+  return { width: p.width, height: p.height, colours: seen.size, fill, gold };
 }
 
 const { browser, version, drawing } = await launch({});
@@ -121,12 +133,13 @@ for (const name of ['wide', 'ipad', 'phoneUpright', 'phoneSideways']) {
     if (stood !== null) { say(false, `${name}: the page stood before the still at ${sec} s: the line is too fast for this check (give a slower rate)`); break; }
     const seen = await page.evaluate(() => {
       const mark = document.getElementById('boot');
-      const track = mark?.firstElementChild ?? null; const fill = track?.firstElementChild ?? null;
+      const track = mark?.querySelector(':scope > div') ?? null; const fill = track?.firstElementChild ?? null;
+      const name = mark?.querySelector(':scope > svg') ?? null;
       const box = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; };
-      return { mark: mark !== null && getComputedStyle(mark).display !== 'none', track: box(track), fill: box(fill), set: fill?.style.width ?? null };
+      return { mark: mark !== null && getComputedStyle(mark).display !== 'none', track: box(track), fill: box(fill), name: box(name), set: fill?.style.width ?? null };
     }).catch(() => null);
     const png = await page.screenshot();
-    const got = read(png);
+    const got = read(png, seen?.name ?? null, shape.px_per_pt);
     if (OUT) writeFileSync(join(OUT, `${name}-${sec}s.png`), png);
     row.stills.push({ sec, ...got, seen });
   }
@@ -135,6 +148,15 @@ for (const name of ['wide', 'ipad', 'phoneUpright', 'phoneSideways']) {
     say(row.stills.every((s) => s.seen?.mark === true), `${name}: the mark stands while the files come (${row.stills.map((s) => `${s.sec} s: ${s.seen?.mark === true ? 'stands' : 'not there'}`).join('; ')})`, 'stands');
     say(row.stills.every((s) => s.colours > 1), `${name}: no still is one colour (${row.stills.map((s) => `${s.sec} s: ${s.colours >= 64 ? '64 or more' : s.colours} colours`).join('; ')})`, 'colours');
     say(late.fill > 0 && late.fill > early.fill, `${name}: the fill grows as the files come: ${early.fill} px of #${FILL} at ${early.sec} s, ${late.fill} px at ${late.sec} s (the fill's width as set: ${early.seen?.set || 'none'}, then ${late.seen?.set || 'none'})`, 'fill');
+  }
+  if (early && late) {
+    // THE NAME OVER THE BAR (the lead's ruling of Dec 6, 2026, 12:49 AM MT): it stands in the first still, as wide as
+    // the bar and over it by one bar's height, and its gold is painted (the top of the ramp is on the picture)
+    const close = (a, b) => Math.abs(a - b) <= 0.5;
+    const stands = row.stills.every((st) => { const n = st.seen?.name; const t = st.seen?.track; return n && t && n.height > t.height && close(n.width, t.width) && close(n.x, t.x) && close(n.y + n.height + t.height, t.y); });
+    const n = early.seen?.name; const t = early.seen?.track;
+    say(stands, `${name}: the game's name stands over the bar from the first still: ${n ? `${n.width.toFixed(2)} by ${n.height.toFixed(2)} px` : 'none'} over a bar of ${t ? `${t.width.toFixed(2)} by ${t.height.toFixed(2)} px` : 'none'}, ${n && t ? (t.y - n.y - n.height).toFixed(2) : 'no'} px between`, 'name');
+    say(row.stills.every((st) => st.gold > 0), `${name}: the name is painted in the bar's gold (${row.stills.map((st) => `${st.sec} s: ${st.gold} px between #${GOLD?.[0]} and #${GOLD?.[1]} in the name's box`).join('; ')})`, 'name');
   }
   const s = await stoodP;
   const titleMs = Date.now() - from;

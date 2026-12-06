@@ -3,6 +3,135 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 53, THE T51 HAND-IN: LORD 51 and LORD 52 on main 06f459f6 (T50 landed), no new line of code
+
+Written 3:52 AM MT, Dec 6 (clock read). The merge 303f1f1e of main 06f459f606e86668a4520d2e1f8d8023a53359e4 into
+agent/lords-held over LORD 52 7fced692ce8e042b1ac358d8d57c10a096ceb930 (no conflict; the trailer once); this
+report's block is the one thing over it.
+
+- WHAT IT HOLDS: LORD 51 (frame.ts, holdProps: the pike rows of a held lord stand with his recovery;
+  pikes-held-recovery.test.ts; barrier-sides.test.ts clause 1), LORD 52 (frame.ts, emitHit: hitKindTold;
+  hit-kind-told.test.ts) with the contract's agent/contract-t51 07facf73 under it, and main.
+- MEASURED on the merge, each alone: tsc --noEmit exit 0; my folder with the ridges' and shards' tests (my
+  quick list), 3:36 to 3:38 AM MT: 86 files, 1350 passed, 0 failed, 11 skipped, 128.91 s; the four whole
+  rides, 3:38 to 3:51 AM MT: 63 passed, 14 skipped, 0 failed, 751 s; npm run build exit 0, dist 3734 files,
+  140013883 bytes.
+- THE WHOLE RIDES AT THE CLOSER START (field_zoom_start 0.75 by the data of this main, and the weapons by
+  rider.dir), MEASURED for the first time: all four windows end 'clear', "faults none" and "steps off the
+  boss's bar 0" in each, by play and short. 37 of 84 lines moved against LORD 52's (the played level before
+  him runs otherwise: the lock comes at tick 60072 wide, 60881 ipad, 60894 phone sideways, 60861 phone
+  upright; zoom at the lock 1.25, 1.25, 1.25, 1). The lines are in /tmp/scratch/ride53.lines, not the repo.
+- THE WHOLE RUN OF LORD 52 (7fced692, before this merge), ALONE, 2:20:58 to 3:34:44 AM MT: npm test exit 0,
+  1480 files passed, 0 failed; 23681 passed, 10 expected fail, 102 skipped, 15 todo (23808); 4414.92 s;
+  npm run build exit 0, dist 3727 files, 137094880 bytes.
+- NOT RUN on this sha: the whole `npm test` (the lead's rule of 3:31 AM MT: the cut's head is run in
+  quarters); tests/sound/ticks.test.ts (not on this branch); a browser; the scene.
+- PICKS: 1 in all (LORD 51, src/sim/boss/lords/frame.ts, holdProps).
+
+## LORD 52, ONE LINE (frame.ts, emitHit) AND ITS TEST: a hit on a lord says when it is a tick of a status
+
+Written 2:20 AM MT, Dec 6 (clock read). Over LORD 51 eb405745644b0aa991a62e1509d1b3ab3c7340d2 and the contract's
+agent/contract-t51 07facf730d531c23977046f0152289fd1a2c9d80; main is 054cb0eab64119687111e5304adfd9751b198574
+still by ls-remote at 2:20 AM MT (T50 not landed).
+
+THE ROW: the contract builder's mail of 1:57 AM MT (the lead's order to build of 1:48 AM, on his yes of Dec 5,
+10:05 PM to the sound builder): the event enemyHit carries `kind: 'status'` on a tick of a status, absent on
+every blow; "YOURS, one place: the event of src/sim/boss/lords/frame.ts"; "Red first, one line, in your T51
+rev over this sha". The plan: game-plan/SOUND.md l.166.
+
+- THE MERGE: agent/contract-t51 07facf730d531c23977046f0152289fd1a2c9d80 into agent/lords-held over LORD 51
+  eb405745 (merge f3e5e8e7, the trailer once). It brings the contract's T50 line too (51 commits over main
+  054cb0ea, 47 files). No conflict.
+- RED FIRST, MEASURED on that merge, tests/sim/boss/lords/hit-kind-told.test.ts (10 tests): 9 of 10 red.
+  Clause 1, by the door (boss.damage), each of the eight lords: "kind 'status': expected [ 'amount', 'crit',
+  'id', 'pos', ...(3) ] to deeply equal [ Array(8) ]". Clause 2, the real loop, Vane of LA1.10 with a Bleed
+  and a Burn laid by the weapons' own words and no weapon in the knight's hand, 195 ticks: 48 hits on him (36
+  of the greatsword's Bleed, 12 of the fireball's Burn), with kind 'status' 0.
+- THE CURE, src/sim/boss/lords/frame.ts, emitHit: one line, "...hitKindTold(hit)", the contract's one reading
+  (src/sim/contract/hits.ts), and its import. GREEN: 10 of 10; on the real loop 48 of 48 with kind 'status',
+  0 strays by the contract's guard (hitKindStrays); a request that says 'direct', 'area' or no kind sends no
+  key `kind`. TEETH (by hand, laid back from a kept copy): the word copied whatever it says: 8 of 10 red,
+  "kind 'direct': expected [ Array(8) ] to deeply equal [ 'amount', 'crit', 'id', 'pos', ...(3) ]".
+  hit-flags.test.ts and hit-from.test.ts (the event's other keys, "nothing else is added") green beside it.
+- NO PICK: the key, its word and its one reading are the contract's.
+- MEASURED on this tree: tsc --noEmit exit 0; my folder with the ridges' and shards' tests, 86 files, 1350
+  passed, 0 failed, 11 skipped, 123.76 s; the four whole rides ALONE 2:07 to 2:20 AM MT: 63 passed, 14
+  skipped, 0 failed, 773 s; their 84 lines equal to LORD 51's, sorted, 84 of 84 (so the contract's line of
+  T50 moved none of them, and no tick of a played fight moved by the key).
+- THE WHOLE RUN OF LORD 51 (eb405745, before this merge), ALONE, 12:48:51 to 2:02:08 AM MT: npm test exit 0,
+  1464 files passed, 0 failed; 23584 passed, 10 expected fail, 102 skipped, 15 todo (23711); 4387.97 s;
+  npm run build exit 0, dist 3727 files, 137094532 bytes.
+- NOT RUN at the time of this writing: the whole `npm test` and `npm run build` on this sha (they follow,
+  alone); tests/sound/ticks.test.ts (the sound's, agent/sound 19b78267, not on this branch: STATED by its
+  owner to be green only with the enemies', the boss's and the lords' senders in one round); the bed's
+  asking of hitKindStrays over the whole rides other than by the whole run to come; nothing at
+  field_zoom_start 0.75; a browser.
+- PICKS: 0.
+
+## LORD 51, ONE CURE (frame.ts) AND ITS TEST: the pike rows of a lord HELD in his recovery stand with it
+
+Written 12:47 AM MT, Dec 6 (clock read). On b4f3b956a4215184bfff7ef867d5e235cb1e8467 (LORD 50, which holds
+main 054cb0eab64119687111e5304adfd9751b198574; main is still that by ls-remote at 12:47 AM MT).
+
+THE ROW: the lead's mail of 12:21 AM MT ("the first item of your own NOT DONE list that needs no T50 on
+main, red first"); my pick of 12:23 AM MT, the lead's yes of 12:26 AM MT ("the lords frame moves the until of
+its own solid prop and of that props barrier by one on each held step, no file but yours").
+
+- THE FAULT, MEASURED RED FIRST on b4f3b956 (tests/sim/boss/lords/pikes-held-recovery.test.ts, the real
+  loop, Vane of LA1.10, Phase II, his first V3; the hold laid as the weapons lay it, on the body's stunUntil,
+  on the first tick of the recovery, for as many ticks as the recovery was to last): the recovery began at
+  tick 397 with the rows' `until` 455; held 58 ticks he left it at tick 513; the field took both rows off by
+  itself, told 'spent', on 455; 58 ticks of his recovery stood without the rows, his own list still holding
+  the two props (the picture's list named barriers the field no longer held). Tests 1 and 2 red:
+  "expected { bare: 58, orphans: 58 } to deeply equal { bare: +0, orphans: +0 }" and "expected { type:
+  'barrierEnded', id: -2, ... } to match object { how: 'lowered', what: 'pikes' }".
+  THE PLAN: game-plan/ENEMIES-lords.md l.88, l.89 (the rows stand, "the pikes sink before the next tell");
+  l.40 (a Freeze "can hold locomotion, rest or recovery").
+  WHO MEETS IT: a knight with a freezing weapon at Castellan Vane in Phase II. Not a first-ten-minutes fault.
+- THE CURE, src/sim/boss/lords/frame.ts, holdProps (called by frozen on a held tick alone): each prop of his
+  that was laid with the field as a barrier, and that barrier (found in the state's list by the id the raise
+  gave, owner 'boss', his own body), has its `until` moved by the one tick his own clock is moved. No file
+  but the frame; no door of the field or the contract. ONE PICK, marked in the code with its plan lines
+  (l.40, l.89; the contract's Barrier, types.ts) and its undo (a door of the field that lengthens a barrier).
+  MEASURED after it: 0 ticks of the held recovery without both rows, 0 with a prop whose barrier the field
+  does not hold, 0 with the three ends (his prop's, the barrier's, his recovery's) apart; both rows told
+  'lowered' with 'pikes' on tick 513, the tick his recovery ends; 3 of 3 green.
+  TEETH (frame.ts by hand, laid back from a kept copy; git diff shows the cure alone): (A) the prop's own
+  `until` not moved: test 3 red, "expected 115 to be +0"; tests 1, 2 green. (B) the barrier's `until` not
+  moved: 3 of 3 red, the red-first numbers again.
+  UNHELD, nothing moves: holdProps is reached on a held tick alone; tests/sim/boss/lords/pikes-end-tick.test.ts
+  (the plain end ON 455, the early end by a gate) green in the folder run.
+- AN EXPECT OF MY OWN TEST MOVED, and why: tests/sim/boss/lords/barrier-sides.test.ts, clause 1 (the census
+  by the files' text) held "no line of the lords reads field.barriers". The cure reads it on one line. The
+  clause now holds: no barrier is MADE past the field (class: 'barrier', raiseBarrier: none); field.barriers
+  is read on ONE line of frame.ts, written out whole in the test; and the one write through it is
+  "standing.until += 1", written out whole. A second reader or a second write fails there.
+- FOR THE SCENE (STATED, I did not run the scene): a barrier's `until` of a held lord's row now grows while it
+  stands; its end is told 'lowered' ON its last `until`, as the plain end is (LORD 50). A reader that keeps
+  the `until` it read at the raise would be early by the ticks he was held. Mailed to the scene builder.
+- THE FOUR WHOLE RIDES, ALONE, 12:30 to 12:43 AM MT (LORD_RIDE=all, tests/sim/boss/lords/lord-ride-by-play.test.ts):
+  63 passed, 14 skipped, 0 failed, 777 s. Their 84 lines against LORD 50's, sorted: 75 equal, 9 NOT EQUAL, all
+  nine of the upright phone's ride by play, none before Phase II. WHY, MEASURED by a second ride of that
+  window alone with a print by hand in holdProps (laid back; cmp says the file is the kept one): in that ride
+  the knight's own weapons hold Vane in the recovery of V3 three times, 22 ticks each (ticks 68551 to 68572,
+  71965 to 71986, 76121 to 76142; Phase II runs 67774 to 80553). So the fault WAS in a played ride: before
+  the cure his rows went 'spent' 22 ticks before his recovery's end, three times. With the cure the rows
+  stand those ticks, and the fight after the first hold runs otherwise: Phase III from 80553 (was 80599),
+  dead at 87585 (was 87730), 88721 steps (was 88866); the nine lines are in /tmp/scratch/ride51.diff, not in
+  the repo. The other three windows' knights never hold him with a prop standing: their lines are equal.
+- MEASURED on this tree: tsc --noEmit exit 0; my folder with the ridges' and shards' tests, 85 files, 1340
+  passed, 0 failed, 11 skipped, 125.87 s (tests/sim/boss/lords alone holds 81 files).
+- NOT RUN at the time of this writing: the whole `npm test` and `npm run build` on this sha (they follow,
+  alone, and their line is mailed); nothing at field_zoom_start 0.75; nothing with rider.dir; the scene; a
+  browser. UNKNOWN: whether any other owner's test reads the ticks of the upright phone's played fight (the
+  whole run tells).
+- PICKS: 1 (src/sim/boss/lords/frame.ts, holdProps).
+- A CHILD of e9c7ed4e819b3cb15958e617d82427d53d159bc8, 12:48 AM MT (clock read): one comment of the new test alone.
+  Its stamp of the red run, "12:22 AM MT", was typed and not read: the run lay between my clock reads of 12:23
+  and 12:25 AM MT, and says so now. No line of code moved. MEASURED on the child: the three pike tests
+  (pikes-held-recovery, pikes-end-tick, barrier-sides) 3 files, 9 passed; tsc --noEmit exit 0. The folder run
+  and the four rides above are of the parent's tree, the same code.
+
 ## LORD 50, TWO TESTS (no src) AND FOUR READINGS: the tick a pike row's end is told on; no hit through a lord's death with the knight's own weapons; the scene's words lord by lord; the rides' beds against a start at 0.75 and against rider.dir. Branch agent/lords-sides, ONE child of LORD 49 (8a4f9cc3), then main 054cb0ea merged in.
 
 Written 10:24 PM MT, Dec 5 (clock read). THE ROWS: the lead's mails of 9:18 PM (the scene's words), 10:05 PM (the

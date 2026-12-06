@@ -663,8 +663,11 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
             tick(moving, EASE);
             steer(moving, 0, 0);
             how.end(moving);
+            // The loop is bounded by the ease's own length: a view that does not come to ZOOM_NONE in it leaves
+            // `ends` past EASE and the expect below says so, where an unbounded loop would hang the whole run
+            // (the data builder's fault of Dec 6, 2026, 12:22 AM MT: main's file at a start of 0.75).
             let ends = 0;
-            while (moving.state.view.zoom !== ZOOM_NONE) {
+            while (moving.state.view.zoom !== ZOOM_NONE && ends <= EASE) {
               how.step(moving);
               ends += 1;
             }

@@ -196,8 +196,12 @@ describe('R102 (f): while a carry stands his facing stands as it was at the ask'
     const ask: RiderCarry = { to: { x, y: y + settingNumber('rider_body_radius_L') }, at: now + wait, safeUntil: now + wait, by: -1, source: 'test-carry' };
     expect(rider.carry!(f.state, f.ctx, ask)).toBe(true);
     tell(f, OTHER);
+    // The carry lands at its own tick: the loop is bounded by the wait it was asked with, fails by name and never hangs.
+    let waited = 0;
     while (f.state.rider.carry !== undefined) {
       tick(f);
+      waited += 1;
+      expect(waited, 'the ticks the carry was held').toBeLessThanOrEqual(wait + 1);
       expect(f.state.rider.facing).toBe(START);
     }
     tick(f);
