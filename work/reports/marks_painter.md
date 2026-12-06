@@ -4,6 +4,24 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## ON T51's SECOND AND THIRD HEADS (Dec 6, 2026; mailed 6:10 AM MT, logged 6:11 AM MT)
+
+- The lead, 6:06 AM: the second head trial/t51b f009e439cdb2571cb7eb4a32e594b95fdc5c91ea (tree fdac4e90); my
+  folder's tests on it by 6:30 AM. Laid by path (a first try broke on a 503 of the remote; the second held);
+  tsc 0 at 6:07 AM; the tests were STOPPED at his word of 6:07 AM (the head moved), no figure kept.
+- The lead, 6:07 AM: the third head trial/t51c ebe45feb9a429af5d879d4f8982cd0c675acf792, tree
+  d01f2a86cc81c353ff029bbb73a707a4fc19a144 (f009e439 and one join; src/ui/binders/results.ts and
+  tests/ui/binders/results-ring-rows.test.ts differ, READ by git diff). MEASURED alone, niced, 6:08 to 6:09 AM
+  MT: tsc 0; tests/world/marks, tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts:
+  61 files, 1,638 passed, 0 failed, 0 skipped. outside-rides, red on the first head, passes. How laid: the head's
+  files by path into my clone (git checkout --no-overlay), 0 files differing from the head outside assets-src;
+  of assets-src only marks/, ui-kit/ and every .json; my branch put back whole (clean, 3c0c578e).
+  NOT RUN: the whole npm test, npm run build, the gate, any ride. Free disk 1.2 GB.
+- The lords builder, 6:02 AM (low): both words are written by their maker on agent/lords-held 62913c4e (for T52,
+  over the contract's 1fb0a78e): V1 `sweep`, V5 `sweep.against`, the mark's shape the WHOLE fan from the tell's
+  first tick, Hazard.shape the part that hurts; W2 prints no mark; V3's two rows say `teeth`, each box's first end
+  the gap's (his figures, STATED here). He mails the sha of a test rider who stays within V1's reach.
+
 ## THE LEAD'S WORD ON MARKS 48 (Dec 6, 2026, 5:47 AM MT; logged 5:48 AM MT)
 
 - "MARKS 48 4ddb60966d44dfb50d068d88c5d9fc70b70034e4 IS YOUR T52 HAND-IN (the teeth wired, on the contract's
