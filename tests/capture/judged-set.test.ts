@@ -669,14 +669,17 @@ describe('whether a chest lies bare in the picture', () => {
     expect(bareChests(state(), picture, [])).toEqual([1]);
   });
 
-  it('keeps the dying of a step from its kills: where each stood, how wide it was when it lived, and the step its death is spent by its form', () => {
-    const killed = (id: number, form: string, x: number, y: number) => ({ type: ENEMY_KILLED, id, body: 'a_body', form, weapon: null, credit: true, pos: { x, y } });
+  it('keeps the dying of a step from its kills: where each stood, how wide it was when it lived, and the world tick its death is spent by its form', () => {
+    // The scene counts a death in world ticks (bodies.ts: listed while the tick is under the kill's tick and the form's time), which stand while a screen holds the world: so the kill's own tick, never the step.
+    const killed = (id: number, form: string, x: number, y: number, tick: number) => ({ type: ENEMY_KILLED, tick, id, body: 'a_body', form, weapon: null, credit: true, pos: { x, y } });
     const radii = new Map([[3, 0.5], [4, 1.5]]);
-    const first = dyingOf([], [killed(3, 'regular', 1, 2), { type: CHEST_DROPPED, id: 1, pos: { x: 1, y: 2 } }, killed(4, 'boss', 0, 0), killed(9, 'regular', 5, 5)], 7, radii, picture);
-    // A regular's death is 4 steps, a boss's 10: listed through steps 10 and 16; a body never seen alive has no width.
-    expect(first).toEqual([{ pos: { x: 1, y: 2 }, radius: 0.5, until: 11 }, { pos: { x: 0, y: 0 }, radius: 1.5, until: 17 }, { pos: { x: 5, y: 5 }, radius: 0, until: 11 }]);
-    // The spent are dropped: at step 11 the regulars' deaths are over.
-    expect(dyingOf(first, [], 10, radii, picture)).toEqual(first);
+    const first = dyingOf([], [killed(3, 'regular', 1, 2, 7), { type: CHEST_DROPPED, tick: 7, id: 1, pos: { x: 1, y: 2 } }, killed(4, 'boss', 0, 0, 7), killed(9, 'regular', 5, 5, 6)], 7, radii, picture);
+    // A regular's death is 4 ticks, a boss's 10; a body never seen alive has no width.
+    expect(first).toEqual([{ pos: { x: 1, y: 2 }, radius: 0.5, until: 11 }, { pos: { x: 0, y: 0 }, radius: 1.5, until: 17 }, { pos: { x: 5, y: 5 }, radius: 0, until: 10 }]);
+    // The spent are dropped as the world's tick comes to their end, and none while the tick stands.
+    expect(dyingOf(first, [], 9, radii, picture)).toEqual(first);
+    expect(dyingOf(first, [], 9, radii, picture)).toEqual(first);
+    expect(dyingOf(first, [], 10, radii, picture)).toEqual([first[0], first[1]]);
     expect(dyingOf(first, [], 11, radii, picture)).toEqual([first[1]]);
     expect(dyingOf(first, [], 17, radii, picture)).toEqual([]);
   });

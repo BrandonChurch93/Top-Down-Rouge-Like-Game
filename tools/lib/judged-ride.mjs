@@ -186,7 +186,7 @@ export function traceOf(rules, replay, measures = {}) {
     if (measures.picture) for (const e of run.state.enemies) radii.set(e.id, e.radius);
     const told = run.step(inputs.get(step) ?? []);
     if (measures.picture) {
-      dying = dyingOf(dying, told.events, step + 1, radii, measures.picture);
+      dying = dyingOf(dying, told.events, run.state.clock.tick, radii, measures.picture);
       for (const e of told.events) if (e.type === ENEMY_KILLED) radii.delete(e.id);
     }
     trace.push(factsOf(run.state, step + 1, measures, told.events, dying));
@@ -287,7 +287,7 @@ export async function dropMeasures(rules) {
  *  - `riderRadius`, `mountHalf`: the knight's body radius and half his mount's length (kinds.ts).
  *  - `hudOver(state)`: the interface's parts that lie over the field, on the ground now (the contract's
  *    hudOverGround).
- *  - `deadSteps(form)`: how many steps the scene lists a dead body of that form, so long may its death be
+ *  - `deadSteps(form)`: how many world ticks the scene lists a dead body of that form, so long may its death be
  *    painted where it stood (bodies.ts, deadBodyListedTicks).
  * @param {{ load: (file: string) => Promise<object> }} rules
  */
@@ -308,15 +308,21 @@ export async function pictureMeasures(rules) {
 
 /**
  * The dying of a step, for bareChests: the bodies the scene may still paint as they die. `before` is the list
- * of the step before, `events` what this step sent, `step` its number, `radii` the radius each living body
- * had by its id before the step (a body never seen alive has none: 0). A body killed on step n is listed
- * while the step is less than n + deadSteps(its form), as the scene lists it.
+ * of the step before, `events` what this step sent, `tick` the WORLD tick the step left (state.clock.tick),
+ * `radii` the radius each living body had by its id before the step (a body never seen alive has none: 0).
+ * A body killed on world tick n is listed while the world's tick is under n + deadSteps(its form), as the
+ * scene lists it (src/scenes/level/bodies.ts: `until: tick + deadBodyListedTicks(form)`, kept while
+ * `now < until`). World ticks, never steps: under a hand of cards or a chest's screen no world tick runs and
+ * the dead body stands painted (step 25115 of the ride of Dec 6, 2026: 70 steps after the boss's death, his
+ * fall still over the chest).
  * @returns {{ pos: { x: number, y: number }, radius: number, until: number }[]}
  */
-export function dyingOf(before, events, step, radii, picture) {
-  const dying = before.filter((d) => d.until > step);
+export function dyingOf(before, events, tick, radii, picture) {
+  const dying = before.filter((d) => d.until > tick);
   for (const e of events) {
-    if (e.type === ENEMY_KILLED && e.pos) dying.push({ pos: { x: e.pos.x, y: e.pos.y }, radius: radii.get(e.id) ?? 0, until: step + picture.deadSteps(e.form) });
+    if (e.type !== ENEMY_KILLED || !e.pos) continue;
+    const until = e.tick + picture.deadSteps(e.form);
+    if (until > tick) dying.push({ pos: { x: e.pos.x, y: e.pos.y }, radius: radii.get(e.id) ?? 0, until });
   }
   return dying;
 }
