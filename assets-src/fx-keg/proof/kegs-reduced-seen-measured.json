@@ -1,0 +1,187 @@
+{
+ "main": "c2535c66",
+ "windows": {
+  "ipad": {
+   "pxPerL": 98.53444594169613,
+   "blasts": [
+    {
+     "agoTicks": 0,
+     "strikeTicks": 9,
+     "ringRPx": 137.95,
+     "reduced": {
+      "px": 40118,
+      "ofTheRingsDisc": 0.829,
+      "lumOffMean": 4.2,
+      "lumOffMiddle": 4.6,
+      "lumOff95": 6.5,
+      "lumOffMost": 15.5,
+      "channelOffMiddle": 6,
+      "channelOffMost": 18,
+      "pxOverTheMiddleOfOn": 0,
+      "boxPx": [
+       249,
+       217
+      ],
+      "middleOffTheRingPx": [
+       -0.1,
+       -13.5
+      ],
+      "ofOnMean": 0.08
+     },
+     "on": {
+      "px": 42808,
+      "ofTheRingsDisc": 0.884,
+      "lumOffMean": 53.8,
+      "lumOffMiddle": 26.0,
+      "lumOff95": 187.1,
+      "lumOffMost": 246.9,
+      "channelOffMiddle": 31,
+      "channelOffMost": 247,
+      "boxPx": [
+       249,
+       217
+      ],
+      "middleOffTheRingPx": [
+       -0.1,
+       -13.5
+      ]
+     }
+    },
+    {
+     "agoTicks": 3,
+     "strikeTicks": 9,
+     "ringRPx": 137.95,
+     "reduced": {
+      "px": 39733,
+      "ofTheRingsDisc": 0.821,
+      "lumOffMean": 3.9,
+      "lumOffMiddle": 4.1,
+      "lumOff95": 6.5,
+      "lumOffMost": 15.5,
+      "channelOffMiddle": 6,
+      "channelOffMost": 18,
+      "pxOverTheMiddleOfOn": 0,
+      "boxPx": [
+       249,
+       224
+      ],
+      "middleOffTheRingPx": [
+       0.1,
+       -12.0
+      ],
+      "ofOnMean": 0.08
+     },
+     "on": {
+      "px": 43491,
+      "ofTheRingsDisc": 0.898,
+      "lumOffMean": 50.9,
+      "lumOffMiddle": 18.3,
+      "lumOff95": 188.3,
+      "lumOffMost": 242.3,
+      "channelOffMiddle": 28,
+      "channelOffMost": 244,
+      "boxPx": [
+       249,
+       227
+      ],
+      "middleOffTheRingPx": [
+       0.1,
+       -10.5
+      ]
+     }
+    }
+   ]
+  },
+  "phoneSideways": {
+   "pxPerL": 96.44169222903547,
+   "blasts": [
+    {
+     "agoTicks": 0,
+     "strikeTicks": 9,
+     "ringRPx": 135.02,
+     "reduced": {
+      "px": 38451,
+      "ofTheRingsDisc": 0.829,
+      "lumOffMean": 4.2,
+      "lumOffMiddle": 4.6,
+      "lumOff95": 6.5,
+      "lumOffMost": 15.5,
+      "channelOffMiddle": 6,
+      "channelOffMost": 18,
+      "pxOverTheMiddleOfOn": 0,
+      "boxPx": [
+       243,
+       212
+      ],
+      "middleOffTheRingPx": [
+       -0.2,
+       -13.5
+      ],
+      "ofOnMean": 0.08
+     },
+     "on": {
+      "px": 41026,
+      "ofTheRingsDisc": 0.884,
+      "lumOffMean": 53.8,
+      "lumOffMiddle": 26.0,
+      "lumOff95": 187.2,
+      "lumOffMost": 247.9,
+      "channelOffMiddle": 31,
+      "channelOffMost": 248,
+      "boxPx": [
+       243,
+       212
+      ],
+      "middleOffTheRingPx": [
+       -0.2,
+       -13.5
+      ]
+     }
+    },
+    {
+     "agoTicks": 3,
+     "strikeTicks": 9,
+     "ringRPx": 135.02,
+     "reduced": {
+      "px": 38143,
+      "ofTheRingsDisc": 0.822,
+      "lumOffMean": 3.9,
+      "lumOffMiddle": 4.1,
+      "lumOff95": 6.5,
+      "lumOffMost": 15.5,
+      "channelOffMiddle": 6,
+      "channelOffMost": 18,
+      "pxOverTheMiddleOfOn": 0,
+      "boxPx": [
+       243,
+       220
+      ],
+      "middleOffTheRingPx": [
+       0.2,
+       -11.5
+      ],
+      "ofOnMean": 0.08
+     },
+     "on": {
+      "px": 41675,
+      "ofTheRingsDisc": 0.898,
+      "lumOffMean": 50.9,
+      "lumOffMiddle": 18.3,
+      "lumOff95": 188.6,
+      "lumOffMost": 242.3,
+      "channelOffMiddle": 28,
+      "channelOffMost": 244,
+      "boxPx": [
+       243,
+       222
+      ],
+      "middleOffTheRingPx": [
+       0.2,
+       -10.5
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -140,6 +140,88 @@
   "wholeManTallerThanScaleFigureByBow": 0.9538,
   "touchesTheSheetsEdge": false
  },
+ "dreadBow": {
+  "sheet": "original/t3_dread_arms.png",
+  "sheetSha256": "524156084519b5d8c3fd0f8c8eece37ca7c1e69797d057c91a7942e1a8ab7963",
+  "sheetBox": [
+   928,
+   178,
+   1657,
+   560
+  ],
+  "factor": 0.66841,
+  "box": [
+   500,
+   386,
+   487,
+   255
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capMiddle": [
+   612.1,
+   484.0
+  ],
+  "capPixels": 6765,
+  "matchOffRms": 71.1,
+  "matchAtInWholeMan": [
+   47,
+   54
+  ],
+  "lineFrom": [
+   814.2,
+   507.7
+  ],
+  "mouth": [
+   979.9,
+   497.0
+  ],
+  "wholeManTallerThanScaleFigureByBow": 1.0,
+  "touchesTheSheetsEdge": false
+ },
+ "dreadBowDown": {
+  "sheet": "original/t1_dread_aim_down.png",
+  "sheetSha256": "6af02f78b20c774d64553b7b2bd08945b0230ec8f6d2ae77a0b261b1e93de668",
+  "sheetBox": [
+   1203,
+   288,
+   1634,
+   697
+  ],
+  "factor": 0.88889,
+  "box": [
+   553,
+   449,
+   383,
+   364
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capMiddle": [
+   632.9,
+   490.6
+  ],
+  "capPixels": 2349,
+  "matchOffRms": 71.2,
+  "matchAtInWholeMan": [
+   78,
+   34
+  ],
+  "lineFrom": [
+   806.3,
+   671.2
+  ],
+  "mouth": [
+   904.1,
+   750.3
+  ],
+  "wholeManTallerThanScaleFigureByBow": 0.884,
+  "touchesTheSheetsEdge": false
+ },
  "crank": {
   "handlePixels": 2045,
   "shaftDeg": -19.2,
@@ -163,6 +245,40 @@
     "file": "layers/bow-4.png",
     "across": -1,
     "differs": 3315
+   }
+  },
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
+ },
+ "dreadCrank": {
+  "handlePixels": 3027,
+  "shaftDeg": -24.4,
+  "frames": {
+   "dreadbow-1": {
+    "file": "layers/dreadbow.png",
+    "across": 1,
+    "differs": 0
+   },
+   "dreadbow-2": {
+    "file": "layers/dreadbow-2.png",
+    "across": 0.5,
+    "differs": 3999
+   },
+   "dreadbow-3": {
+    "file": "layers/dreadbow-3.png",
+    "across": -0.5,
+    "differs": 4275
+   },
+   "dreadbow-4": {
+    "file": "layers/dreadbow-4.png",
+    "across": -1,
+    "differs": 4867
    }
   },
   "turn": [

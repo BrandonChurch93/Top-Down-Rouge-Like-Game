@@ -390,10 +390,29 @@ export interface Rider {
    * `facing`; the key is absent where none is told (a run that never tells holds none, and is hashed as
    * before the word). Written by the loop alone, at once, under a closed gate too (setFaceTold of state.ts).
    * R102, the rider's: its step 5 sets `facing` to this side where it stands, and to the riding direction
-   * as before where it is absent. `facing` stays the one facing every reader reads: no reader but the
-   * rider's step reads this key.
+   * as before where it is absent. `facing` stays the side his picture shows.
+   * Addendum 036, rule 5 (T50): two readers more read this key, each beside `dir`, for THE WAY FORWARD
+   * (the told side level while one is told, else `dir`): the weapons' one function (facingDir) and one
+   * line of the scene. No other reader reads it.
    */
   faceTold?: 1 | -1;
+  /**
+   * T50 (the lead's mail of Dec 5, 2026, 10:05 PM MT on the weapons builder's ask of 10:03 PM MT; addendum
+   * 036; game-plan/GAME-PLAN-systems.md l.92, D3: "Facing is the last direction ridden; he keeps it while
+   * standing still. Forward weapons use it." and "Each run starts facing right"): the direction the knight
+   * last rode, of length 1, y down the screen as every place of the state; (1, 0) at a run's start, laid by
+   * makeState. Written by the rider's step alone, on every tick he steers (his own bag's dirX, dirY told to
+   * the state), and kept while he stands still and while he is carried.
+   * `facing` stays the side his picture shows (BALANCE-feel.md l.263: one gallop facing, mirrored for left
+   * travel) and the side an input `face` tells (faceTold): this word is the way he rode, not the way he
+   * looks, and no input but the steering moves it.
+   * Readers: the forward weapons, the scene's quiet mark on the ground and the Lance's beam, a bot. No
+   * reader reads the rider's own bag for it. riderDirStrays(state) of state.ts says when the pair is not
+   * of length 1 (the bed asks it of every state of every ride).
+   * Hashed by rule 10 of hash.ts: left out while it stands at the start's (1, 0), so the word alone moves
+   * no hash; the rider's write moves the hash of every ride that steers another way than right.
+   */
+  dir: Vec;
   /** The steering of the last `steer` input, on the grid of STEER_GRID. */
   steer: Vec;
   hp: number;
@@ -1586,8 +1605,9 @@ export interface BossFight {
    * ring's wall (ENEMIES-bosses.md l.490, l.628), written by the boss module on the tick the call's tell
    * starts and taken off (the key deleted) in the boss module's own step of the tick `endAt`, as a hazard is
    * spent on its `endAt` and taken out in that tick's clean-up: no state after that step holds the key, so
-   * a state holds it only while `endAt` is not behind the world's tick (entryMarksStray of state.ts, asked
-   * with the tick). A role's call (`endAt` equal to `liveAt`) loses it on the tick its helpers step in. A
+   * a state holds it only while `endAt` is ahead of the world's tick (entryMarksStray of state.ts, asked
+   * with the tick; a state between two steps holds the tick last stepped, since the loop moves the clock
+   * first, so the state of the tick `endAt` is the first without the key). A role's call (`endAt` equal to `liveAt`) loses it on the tick its helpers step in. A
    * call given up before its end (a Rise again, the death, the fight's end) loses it at once, on that tick.
    * Absent: no call is told; never empty, never null.
    * Read it with entryMarksOf(fight) of state.ts. The marks hurt nobody: helpers enter there.

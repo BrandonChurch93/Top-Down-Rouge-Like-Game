@@ -1735,7 +1735,7 @@ def build():
     part = {
         'part': 'walls-la1',
         'pack': json.load(open(os.path.join(HERE, '..', 'floor-la1', 'part.json')))['pack'],
-        'working': 'WORKING pictures made by script, not approved: the third sheet\'s look, confirmed by the manager as a working look (BUILD-47, Dec 4, 2026, 6:05 AM MT) and in the game since the switch (the lead\'s order of 6:15 AM MT). Whether generated pictures may ship in the game that is sold is open until Brandon names the account\'s plan.',
+        'working': 'WORKING pictures made by script, not approved: the third sheet\'s look, confirmed by the manager as a working look (BUILD-47, Dec 4, 2026, 6:05 AM MT) and in the game since the switch (the lead\'s order of 6:15 AM MT). Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing.',
         'size': {'px': run_px, 'setting': RUN_SETTING},
         'alpha': 'asis',
         'anchor': 'centre',

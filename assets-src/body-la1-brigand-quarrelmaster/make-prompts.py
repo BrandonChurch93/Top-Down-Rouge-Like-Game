@@ -398,6 +398,17 @@ PROMPTS = {
     't1_bare_entry.png': '\n\n'.join([WHO, layers(4), WHY_BARE, BARE_ENTRY, SCALE_BARE]),
 }
 
+# HIS STRONGER FORM (EN9-2, the doubled crossbow; the card, l.48 and l.70). Each prompt is kept whole as it was sent,
+# one file a call under prompts-stronger/, in the order the calls were made. The second call of the level layer
+# was blocked by the tool ("Content blocked by OpenAI moderation") and gave no picture: its prompt is kept beside
+# the others under its own name, which is no file of original/.
+STRONGER = (('t1_dread_arms', 't1_dread_arms.png'), ('t2_dread_arms', 't2_dread_arms (blocked by the tool, no picture)'),
+            ('t3_dread_arms', 't3_dread_arms.png'), ('t1_dread_aim_down', 't1_dread_aim_down.png'),
+            ('t1_dread_death', 't1_dread_death.png'), ('t1_dread_open', 't1_dread_open.png'))
+for _file, _name in STRONGER:
+    with open(os.path.join(HERE, 'prompts-stronger', _file + '.txt'), encoding='utf8') as _f:
+        PROMPTS[_name] = _f.read()
+
 if __name__ == '__main__':
     os.makedirs(os.path.join(HERE, 'original'), exist_ok=True)
     with open(os.path.join(HERE, 'original', 'prompts.json'), 'w', encoding='utf8') as f:

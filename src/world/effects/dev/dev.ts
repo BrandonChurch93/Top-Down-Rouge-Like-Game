@@ -38,7 +38,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unre
 import type { WorldDoor } from '../../index';
 import { PAINTED, bodyLines } from '../../bodies/index';
 import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
-import { bodyBoxOf, deathPainter, kegFacts, pennantFacts, pulseRadiusL } from '../index';
+import { bodyBoxOf, deathPainter, greatFacts, kegFacts, pennantFacts, pulseRadiusL } from '../index';
 import { QUARREL as GAME_QUARREL } from '../shots';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
@@ -69,7 +69,14 @@ import type { BombardierOwn } from '../../../sim/boss/bombardier';
 import type { KegBlast, KegFlight, KegRoll, KegView } from './kegs';
 import { KEG_FLASH as GAME_KEG_FLASH, KEG_LOOKS as GAME_KEG_LOOKS, blastSplinters as gameBlastSplinters, kegBlastLife as gameKegBlastLife, kegLobAt as gameKegLobAt, kegPainter as gameKegPainter, kegRollAt as gameKegRollAt } from '../kegs';
 import type { KegLook as GameKegLook } from '../kegs';
-import { kitCard, kitCardNumber, kitNumber } from '../../../data/index';
+import { kitCard, kitCardDurationS, kitCardNumber, kitNumber } from '../../../data/index';
+import { laneTold } from '../../../sim/boss/role';
+import { COIN, coinAt, coinDropTicks, coinLifeTicks, coinStray, flickLeg, legAt, legPieceOf } from './strays';
+import type { LegLook } from './strays';
+import { greatBurst, greatBurstLife } from './great';
+import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
+import { KEG_PUFFS } from '../kegs';
+import type { GreatLook } from './great';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
 import { codeMotionOfRegular, regularClipTable, stepHz } from '../../bodies/plan';
 
@@ -303,6 +310,10 @@ type Kegged = {
   props?: unknown[];
   /** Frames of the pack laid as pictures (`frames` of kegsHere, by the game's painters alone): the carrier's id to the frame and its place. */
   frames?: Map<number, { frame: string; x: number; y: number }>;
+  /** Drafts of dev/strays.ts (`coins`, `legs` of kegsHere), each on its carrier: laid by the page alone, nothing of them in the game. */
+  strays?: Map<number, (sink: WorldSink) => void>;
+  /** Stand-in coins of the rules (`gold` of kegsHere): coins of the field in the copy of the state the scene is shown, so the scene's own painter draws each as land 1's pickup. */
+  gold?: unknown[];
   flights: Map<number, KegFlight>; blasts: Map<number, KegBlast>; rolls: Map<number, KegRoll>; views?: Map<number, KegView>;
   /** By the GAME's painters (`kegsAs('game')`): the item the scene will hand for the carrier's id, and its look. */
   game?: Map<number, { look: GameKegLook; item: KegItemOfScene }>;
@@ -327,6 +338,8 @@ function kegsByGame(q: Kegged): WorldPainter {
     // a frame of the pack laid as a picture at the pack's own size and anchor (the Badger's key beside a set keg: no body of the rules)
     const fr = q.frames?.get(item.id);
     if (fr) { const f = frameInfo(fr.frame); if (f) sink.picture(fr.frame, fr.x, fr.y, f.wL, f.hL, 0, 0xffffff, 1, f.ax, f.ay); return; }
+    const stray = q.strays?.get(item.id);
+    if (stray) { if (q.kegs) stray(sink); return; }
     const g = q.game?.get(item.id);
     if (!g) { q.shotWas?.(item, sink); return; }
     if (!q.kegs) return;
@@ -335,6 +348,15 @@ function kegsByGame(q: Kegged): WorldPainter {
 }
 /** PICK of the sheet (no body is painted for the Badger): the paw that throws stands this many of a boss's body radii over his ground point. */
 const KEG_PAW_RADII = 2;
+/** A measuring still's flat panel, in the Great Barrel's ring radii a side: the page's own, wide enough for all of the burst's smoke (the script reads its place back from the picture). */
+const PANEL_OF_RING = 3.2;
+/** A sink that lets through the smoke's two pictures and nothing else (a measuring still: the game's burst, its other pieces held back). */
+function smokeAlone(sink: WorldSink): WorldSink {
+  const o = Object.create(sink) as WorldSink;
+  o.add = () => undefined;
+  o.picture = (frame, ...rest) => { if ((KEG_PUFFS as readonly string[]).includes(frame)) sink.picture(frame, ...rest); };
+  return o;
+}
 
 /**
  * THE KEGS OF A REAL FIGHT (the kegs' sheet 2): what the page saw of the Powder-Badger's bag while it rode, read
@@ -377,7 +399,7 @@ let shotsHidden = false;
 function shownState(): State {
   const st000 = shownState0();
   const st00 = shotsHidden ? ({ ...st000, hazards: st000.hazards.filter((h) => !isShot(h)) } as unknown as State) : st000;
-  const st = kegged && kegged.tick === st00.clock.tick ? ({ ...st00, hazards: [...st00.hazards, ...kegged.hazards], ...(kegged.props?.length ? { field: { ...st00.field, props: [...st00.field.props, ...kegged.props] } } : {}) } as unknown as State) : st00;
+  const st = kegged && kegged.tick === st00.clock.tick ? ({ ...st00, hazards: [...st00.hazards, ...kegged.hazards], ...(kegged.props?.length || kegged.gold?.length ? { field: { ...st00.field, props: [...st00.field.props, ...(kegged.props ?? [])], coins: [...st00.field.coins, ...(kegged.gold ?? [])] } } : {}) } as unknown as State) : st00;
   const q = quarrelled;
   if (!q || q.tick !== st.clock.tick) return st;
   const pose = q.pose;
@@ -1258,7 +1280,7 @@ const effectsDev = {
    * spent (its ring live while the strike lasts). `rolls`: a rolling keg each, `rolled` L along `way`. `rings`
    * false: no ring; `kegs` false: the rings alone (a still to cut the kegs' pixels by). null: taken off again.
    */
-  kegsHere(opts: null | { from?: { dx: number; dy: number }; lobs?: { dx: number; dy: number; share: number }[]; sets?: { dx: number; dy: number; share?: number; ring?: boolean }[]; barrels?: { dx: number; dy: number }[]; frames?: { frame: string; dx: number; dy: number }[]; blasts?: { dx: number; dy: number; share: number; id?: number }[]; rolls?: { dx: number; dy: number; way: number; rolled: number }[]; rings?: boolean; kegs?: boolean; alone?: boolean }): Record<string, unknown> {
+  kegsHere(opts: null | { from?: { dx: number; dy: number }; lobs?: { dx: number; dy: number; share: number }[]; sets?: { dx: number; dy: number; share?: number; ring?: boolean }[]; barrels?: { dx: number; dy: number }[]; frames?: { frame: string; dx: number; dy: number }[]; coins?: { dx: number; dy: number; way: number; share: number; id?: number }[]; trails?: { dx: number; dy: number; way: number; spent: number; id?: number }[]; gold?: { dx: number; dy: number }[]; legs?: { root: { dx: number; dy: number }; aim: number; flee: number; share: number; look?: LegLook; lanes?: boolean; knives?: boolean; piece?: string }[]; greats?: { dx: number; dy: number; share: number; barrel?: boolean }[]; bursts?: { dx: number; dy: number; share: number; ago?: number; id?: number; look?: GreatLook; ring?: boolean; only?: 'smoke'; panel?: number }[]; blasts?: { dx: number; dy: number; share: number; id?: number }[]; rolls?: { dx: number; dy: number; way: number; rolled: number }[]; rings?: boolean; kegs?: boolean; alone?: boolean }): Record<string, unknown> {
     if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
     kegged = null;
     if (!opts) return {};
@@ -1328,6 +1350,123 @@ const effectsDev = {
       const id = carrier(to.x, to.y);
       (q.frames ??= new Map()).set(id, { frame: f0.frame, x: to.x, y: to.y });
       said.push({ what: 'frame', frame: f0.frame, held: info !== undefined, groundPx: px(to.x, to.y), sizePx: info ? [Math.round(info.wL * k * 100) / 100, Math.round(info.hL * k * 100) / 100] : null, anchor: info ? [info.ax, info.ay] : null });
+    }
+    // THE CAMP LOOTER'S STRAY COINS (dev/strays.ts, a draft): each on a carrier at the ground point he dropped it, his radius the data's Light body's
+    const lightL = settingNumber('enemy_light_body_radius_L');
+    const coinSaid = (coin: { id: number; x: number; y: number; size: number; angle: number; t: number }, more: Record<string, unknown>): void => {
+      const d = coinAt(coin);
+      said.push({ what: 'coin', id: coin.id, share: coin.t, way: coin.angle, dropPx: px(coin.x, coin.y), groundPx: px(d.x, d.y), middlePx: px(d.x, d.y - d.height - (d.lying ? d.h / 2 : 0)), sizePx: [Math.round(d.w * k * 100) / 100, Math.round(d.h * k * 100) / 100], heightPx: Math.round(d.height * k * 100) / 100, alpha: d.alpha, lying: d.lying, radiusPx: Math.round(coin.size * k * 100) / 100, acrossL: coin.size * COIN.across, ...more });
+    };
+    if (game) for (const c0 of opts.coins ?? []) {
+      const to = { x: at.x + c0.dx, y: at.y + c0.dy };
+      const id = carrier(to.x, to.y);
+      const coin = { id: c0.id ?? id, x: to.x, y: to.y, size: lightL, angle: c0.way, t: c0.share };
+      (q.strays ??= new Map()).set(id, (sink: WorldSink) => coinStray(sink, coin));
+      coinSaid(coin, {});
+    }
+    // a Looter's trail: he is at (dx, dy) now, `spent` of his Sprint burst run on the straight way `way` at the data's Sprint speed; a coin
+    // on each tick of dev/strays.ts, coinDropTicks, where he then was, its share its age of coinLifeTicks
+    if (game) for (const t0 of opts.trails ?? []) {
+      const burst = ticksOf(settingNumber('plunderer_burst_s')), life = coinLifeTicks(burst);
+      const perTick = (settingNumber('speed_sprint') * settingNumber('knight_ride_speed_L_s')) / ticksOf(1);
+      const spentTicks = Math.round(t0.spent * burst);
+      const head = { x: at.x + t0.dx, y: at.y + t0.dy };
+      said.push({ what: 'looter', headPx: px(head.x, head.y), way: t0.way, burstTicks: burst, lifeTicks: life, spentTicks, perTickPx: Math.round(perTick * k * 100) / 100, radiusPx: Math.round(lightL * k * 100) / 100, dropTicks: coinDropTicks(burst) });
+      coinDropTicks(burst).forEach((drop, i) => {
+        const age = spentTicks - drop;
+        if (age < 0 || age > life) return;
+        const to = { x: head.x - Math.cos(t0.way) * perTick * age, y: head.y - Math.sin(t0.way) * perTick * age };
+        const id = carrier(to.x, to.y);
+        const coin = { id: (t0.id ?? 0) + i + 1, x: to.x, y: to.y, size: lightL, angle: t0.way, t: age / life };
+        (q.strays ??= new Map()).set(id, (sink: WorldSink) => coinStray(sink, coin));
+        coinSaid(coin, { ageTicks: age, trail: t0.id ?? 0 });
+      });
+    }
+    // a stand-in coin of the rules (the least gold: the look `coin`), drawn by the scene's own painter as land 1's pickup
+    for (const g0 of opts.gold ?? []) {
+      const to = { x: at.x + g0.dx, y: at.y + g0.dy };
+      (q.gold ??= []).push({ id: Number.MAX_SAFE_INTEGER - 600 - n++, pos: to, gold: 1, line: 'coin' });
+      said.push({ what: 'gold', groundPx: px(to.x, to.y) });
+    }
+    // THE RUNNER'S KNIVES ON THEIR LEG (dev/strays.ts, a draft): the three lanes of kit card R2 told from the root as the rules lay them
+    // (src/sim/boss/runner.ts, startFlick), `share` of the leg spent; the leg on one carrier at the root
+    if (game) for (const l0 of opts.legs ?? []) {
+      const root = { x: at.x + l0.root.dx, y: at.y + l0.root.dy };
+      const count = kitNumber('R2', 'Tell', 'count'), fan = (kitNumber('R2', 'Tell', 'fan_deg') * Math.PI) / 180, wideL = kitCardNumber('R2', 'Tell', 'wide_L');
+      const flickTell = ticksOf(kitCardNumber('R2', 'Tell', 'time_s')), flickStrike = Math.max(1, ticksOf(kitCardDurationS('R2', 'Strike')));
+      const laneL = behaviourAttackNumber(BOLT_CARD, 'shotReach_L');
+      // the leg ends on the release: its share 1 is the tick the lanes go live; a still shows the tell, so the release is never before the next tick
+      const legTicks = flickStrike;
+      // the Fox: at the lock his hurt radius behind the root against the aim (runner.ts, startFlick), then he flees at his Run speed on the way
+      // `flee` off straight away; the hand today his place, kept from the leg's first tick; where he is in this picture is said for the sheet
+      const hurtL = settingNumber('enemy_boss_hurt_radius_L'), runPerTick = (settingNumber('speed_run') * settingNumber('knight_ride_speed_L_s')) / ticksOf(1);
+      const start = { x: root.x - Math.cos(l0.aim) * hurtL, y: root.y - Math.sin(l0.aim) * hurtL }, fleeWay = l0.aim + Math.PI + l0.flee;
+      const foxAt = (ticks: number): { x: number; y: number } => ({ x: start.x + Math.cos(fleeWay) * runPerTick * ticks, y: start.y + Math.sin(fleeWay) * runPerTick * ticks });
+      const hand = foxAt(flickTell - legTicks), fox = foxAt(flickTell - legTicks + l0.share * legTicks);
+      const toRelease = Math.max(1, Math.round((1 - l0.share) * legTicks));
+      const lanes: number[] = [];
+      for (let i = 0; i < count; i++) {
+        const a = l0.aim + (count > 1 ? i / (count - 1) - 1 / 2 : 0) * fan;
+        lanes.push(a);
+        if (l0.lanes !== false) q.hazards.push({
+          id: Number.MAX_SAFE_INTEGER - 600 - n++, ownerId: -1, owner: 'boss', attack: kitCard('R2').name, class: 'Hit', phase: 'tell',
+          shape: laneTold({ x0: root.x, y0: root.y, x1: root.x + Math.cos(a) * laneL, y1: root.y + Math.sin(a) * laneL, length: laneL }, wideL),
+          tellAt: now + toRelease - flickTell, liveAt: now + toRelease, endAt: now + toRelease + flickStrike, once: true, raw: 0, own: {},
+        });
+      }
+      const id = carrier(root.x, root.y);
+      const leg = { id, x: hand.x, y: hand.y, x2: root.x, y2: root.y, t: l0.share, size: wideL / 2, count, flightL: settingNumber('shot_flight_height_L') };
+      if (l0.knives !== false) (q.strays ??= new Map()).set(id, (sink: WorldSink) => flickLeg(sink, frameInfo, leg, l0.look ?? 'both', l0.piece ?? legPieceOf(frameInfo)));
+      const piece = frameInfo(l0.piece ?? legPieceOf(frameInfo));
+      said.push({ what: 'leg', look: l0.look ?? 'both', share: l0.share, legTicks, toReleaseTicks: toRelease, tellTicks: flickTell, strikeTicks: flickStrike, count, fanDeg: kitNumber('R2', 'Tell', 'fan_deg'), wideL, widePx: Math.round(wideL * k * 100) / 100, laneL, lanes, handPx: px(hand.x, hand.y), foxPx: px(fox.x, fox.y), foxRadiusPx: Math.round(settingNumber('enemy_boss_body_radius_L') * k * 100) / 100, legPx: Math.round(Math.hypot(root.x - hand.x, root.y - hand.y) * k * 100) / 100, flee: l0.flee, aim: l0.aim, rootPx: px(root.x, root.y), flightPx: Math.round(leg.flightL * k * 100) / 100, piece: piece ? (l0.piece ?? legPieceOf(frameInfo)) : null, piecePx: piece ? [Math.round(piece.wL * k * 100) / 100, Math.round(piece.hL * k * 100) / 100] : null, knives: legAt(leg).map((d) => ({ groundPx: px(d.x, d.y), middlePx: px(d.x, d.y - leg.flightL), way: d.way, flownPx: Math.round(d.flown * k * 100) / 100 })) });
+    }
+    // THE GREAT BARREL (dev/great.ts, a draft): its ring of kit card Bo4 told as the rules lay it (src/sim/boss/bombardier.ts, startBarrel),
+    // `share` of the tell spent; the burst on one carrier in a ring's middle, `share` of its life spent
+    if (game && ((opts.greats?.length ?? 0) > 0 || (opts.bursts?.length ?? 0) > 0)) {
+      const bo4 = kitCard('Bo4');
+      const greatR = kitCardNumber('Bo4', 'Tell', 'radius_L');
+      const greatTell = ticksOf(settingNumber('bombardier.barrel.tell_s')), greatStrike = Math.max(1, ticksOf(kitCardDurationS('Bo4', 'Strike')));
+      const windUp = ticksOf(kitCardDurationS('Bo4', 'Wind-up'));
+      const greatRing = (x: number, y: number, tellAt: number): void => {
+        const liveAt = tellAt + greatTell;
+        if (opts.rings === false || now >= liveAt + greatStrike) return;
+        q.hazards.push({
+          id: Number.MAX_SAFE_INTEGER - 600 - n++, ownerId: -1, owner: 'boss', attack: bo4.name, class: 'Heavy', phase: now >= liveAt ? 'live' : 'tell',
+          shape: { kind: 'circle', x, y, r: greatR }, tellAt, liveAt, endAt: liveAt + greatStrike, once: true, raw: 0, own: {},
+        });
+      };
+      // the ring alone at a share of its tell: the barrel's own picture is the giants painter's and in no pack yet (the sheet's script lays it)
+      for (const g0 of opts.greats ?? []) {
+        const to = { x: at.x + g0.dx, y: at.y + g0.dy };
+        const spent = Math.round(g0.share * greatTell);
+        greatRing(to.x, to.y, now - spent);
+        // THE STANDING BARREL, the game's own (great.ts, greatBarrel), from the tick the rules let it go (the wind-up spent): the keg's
+        // standing picture where the pack holds no barrel. It lies on a carrier of the page: its place in the scene's order is NOT shown here
+        const stands = g0.barrel === true && spent >= windUp;
+        if (stands) {
+          const cid = carrier(to.x, to.y);
+          const standing = { id: cid, at: to, share: spent / greatTell };
+          (q.strays ??= new Map()).set(cid, (sink: WorldSink) => { greatBarrel(sink, frameInfo, standing, greatFacts().shadowAlpha); });
+        }
+        said.push({ what: 'great', stands, fuse: greatBarrelFuse(spent / greatTell), inPack: Boolean(frameInfo(`${GREAT_BARREL_PART}/${greatBarrelFuse(spent / greatTell)}`)), share: spent / greatTell, tellTicks: greatTell, windUpTicks: windUp, strikeTicks: greatStrike, groundPx: px(to.x, to.y), ringRPx: Math.round(greatR * k * 100) / 100 });
+      }
+      for (const b0 of opts.bursts ?? []) {
+        const to = { x: at.x + b0.dx, y: at.y + b0.dy };
+        const life = greatBurstLife(greatStrike);
+        const ago = b0.ago ?? Math.round(b0.share * life);
+        if (b0.ring !== false) greatRing(to.x, to.y, now - ago - greatTell);
+        const cid = carrier(to.x, to.y);
+        const own = b0.id ?? cid;
+        const burst = { id: own, at: to, ringL: greatR, ago, strikeTicks: greatStrike, bright: effects().brightness };
+        // A MEASURING STILL (`only: 'smoke'`, `panel`): a flat panel of the page's over the ring's whole box, then the game's burst with
+        // every piece but its smoke held back: the smoke's cover is read from the drawn picture over a black and a white panel
+        const side = greatR * PANEL_OF_RING;
+        (q.strays ??= new Map()).set(cid, (sink: WorldSink) => {
+          if (b0.panel !== undefined) sink.add('box', to.x, to.y, side, side, 0, b0.panel, 1);
+          greatBurst(b0.only === 'smoke' ? smokeAlone(sink) : sink, frameInfo, burst, ringL, b0.look ?? 'great');
+        });
+        said.push({ what: 'burst', look: b0.look ?? 'great', id: own, only: b0.only ?? null, panel: b0.panel ?? null, panelPx: Math.round(side * k * 100) / 100, agoTicks: ago, lifeTicks: life, strikeTicks: greatStrike, ringPx: px(to.x, to.y), ringRPx: Math.round(greatR * k * 100) / 100, kegRingRPx: Math.round(ringL * k * 100) / 100, ring: b0.ring !== false });
+      }
     }
     // a stand-in food barrel: a prop of the rules' kind `food` at the data's own radius, drawn by the scene's own painter of a prop
     for (const b0 of opts.barrels ?? []) {

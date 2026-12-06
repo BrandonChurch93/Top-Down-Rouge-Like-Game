@@ -13,7 +13,7 @@ import { FIRST_LAND, LAND_FLOORS, landCodeOf } from '../../../src/scenes/level/l
 import { SceneModel } from '../../../src/scenes/level/model';
 import { STAND_INS } from '../../../src/scenes/level/standins';
 import { DRAW_TABLE, casesOf, layItem, painterOf, standInCases, standInIdsLeft, standInsWhy, wholeKindPainted } from '../../../src/scenes/level/table';
-import { parseLevelId } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, parseLevelId } from '../../../src/sim/contract/index';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { ANY, FLAG as WORLD_FLAG, frame, lookFor, register, unregister } from '../../../src/world/index';
@@ -306,7 +306,8 @@ describe('the picture seam of a level\'s scene', () => {
   it('draws a picture part as a pooled sprite in the order the parts were laid, and nothing of it once the painter is gone', () => {
     const name = PHASE_1_WINDOWS[0];
     const px = windowPx(name);
-    const dev = demoScene(aspectOf(name));
+    // Not about the view: the bed is laid at the window itself, by name (the lead's rule of Dec 5, 2026, 7:56 PM MT).
+    const dev = demoScene(aspectOf(name), undefined, ZOOM_NONE);
     const texture: Texture = pixi.Texture.WHITE;
     expect(texture.width).toBeGreaterThan(0);
     const draw = (scene: InstanceType<ViewModule['LevelView']>, alpha: number): Container[] => {

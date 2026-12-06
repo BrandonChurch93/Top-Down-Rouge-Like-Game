@@ -11,6 +11,10 @@
 //                    same state drawn in parts (...-crowd-part-bare, -pillars, -higher, -lower: the bare
 //                    field, the pillars with no body, the bodies higher on the screen than the pillar's
 //                    foot, those lower), from which proof_crowd.py measures what lies over the pillar.
+//   --crowd closer   the same still where the data starts the field at a CLOSER view than the whole window:
+//                    the run is started at the data's own start (not at the page's bed) and rides the way of
+//                    courtyard-crowd-closer.json, a low window by the ring that way names for it. Its stills
+//                    are named ...-crowd-closer-...; it fails where the data's start is the whole window.
 // It packs assets-src/ into out/work/floors/assets/ first (never public/assets/). The stills go to
 // out/work/floors/courtyard/ (git ignores it), with FACTS.json: each file's sha256 and what it holds. For each
 // window: the level on its stand-ins (no pack), then through the door.
@@ -30,8 +34,11 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed ?? 1;
 const toward = typeof a.toward === 'string' ? a.toward.split(',').map(Number) : [0, 1];
 const share = typeof a.share === 'string' ? Number(a.share) : 0.5;
 const seconds = typeof a.seconds === 'string' ? Number(a.seconds) : 20;
-/** The way of the crowd's still, where --crowd asks for it (courtyard-crowd.json). */
-const way = a.crowd ? JSON.parse(readFileSync(at('tests/world/floors/dev/courtyard-crowd.json'), 'utf8')) : null;
+/** The way of the crowd's still, where --crowd asks for it (courtyard-crowd.json; with `--crowd closer`, courtyard-crowd-closer.json). */
+const CLOSER = a.crowd === 'closer';
+const wayAll = a.crowd ? JSON.parse(readFileSync(at(`tests/world/floors/dev/courtyard-crowd${CLOSER ? '-closer' : ''}.json`), 'utf8')) : null;
+/** The stills' word for the crowd's kind in a file's name. */
+const CROWD = CLOSER ? '-crowd-closer' : '-crowd';
 const PACK_OUT = 'out/work/floors/assets';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/courtyard';
 const PAGE = '/tests/world/floors/dev/courtyard.html';
@@ -71,7 +78,10 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.courtyardDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the courtyard page did not start: ${errors.join(' | ') || 'no error was given'}`); });
-    const started = await page.evaluate(([s]) => window.courtyardDev.startRun('computer', s), [seed]);
+    const started = await page.evaluate(([s, v]) => window.courtyardDev.startRun('computer', s, v), [seed, CLOSER ? 'data' : 'one']);
+    if (CLOSER && !started.closer) { failed = true; console.error(`courtyard still: ${name}: --crowd closer, but the data starts the field at the whole window (view ${started.view.zoom})`); }
+    // The way as this window rides it: the ring the way names for the window where it names one (courtyard-ride.ts, wayIn).
+    const way = wayAll && wayAll.rings && wayAll.rings[name] ? { ...wayAll, ring: wayAll.rings[name] } : wayAll;
     let got, crowd = null;
     if (way) {
       const rode = await page.evaluate(([w]) => window.courtyardDev.rideToCrowd(w), [way]);
@@ -91,7 +101,7 @@ try {
     if (before.counts.pictures || !after.counts.pictures) { failed = true; console.error(`courtyard still: ${name}: pictures before ${before.counts.pictures}, after ${after.counts.pictures}`); }
     for (const [kind, shot] of [['stand-ins', before], ['through the door', after]]) {
       const bytes = pngBytes(shot.url);
-      const file = `${OUT}/courtyard-${name}${way ? '-crowd' : ''}-${kind.replace(/ /g, '-')}.png`;
+      const file = `${OUT}/courtyard-${name}${way ? CROWD : ''}-${kind.replace(/ /g, '-')}.png`;
       writeFileSync(at(file), bytes);
       facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view: got.view, crowd, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standInIds, door: kind === 'stand-ins' ? null : door, pillars: kind === 'stand-ins' ? null : after.pillars, sha256: createHash('sha256').update(bytes).digest('hex') });
       console.log(`courtyard still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, of them pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standInIds.join(' ')}${crowd ? `; about pillar ${crowd.pillar} within ${way.reachL} L: ${crowd.within} bodies (${crowd.left} left, ${crowd.right} right, ${crowd.over} lower on the screen, ${crowd.under} higher; the nearest ${crowd.nearestL.toFixed(2)} L), in view ${crowd.inView}` : ''}`);
@@ -103,7 +113,7 @@ try {
       for (const part of PARTS) {
         const url = await page.evaluate(([p, id]) => window.courtyardDev.pngOf(0.5, p, id), [part, way.pillar]);
         const bytes = pngBytes(url);
-        const file = `${OUT}/courtyard-${name}-crowd-part-${part}.png`;
+        const file = `${OUT}/courtyard-${name}${CROWD}-part-${part}.png`;
         writeFileSync(at(file), bytes);
         facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, view: got.view, kind: `part: ${part}`, pillar: way.pillar, sha256: createHash('sha256').update(bytes).digest('hex') });
         console.log(`courtyard still: ${file}  ${width}x${height}  the part "${part}" of tick ${got.tick}`);
@@ -119,7 +129,7 @@ try {
     if (outside.length) failed = true;
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} ${way ? '--crowd' : `--toward ${toward.join(',')} --share ${share} --seconds ${seconds}`}`, way, browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} ${wayAll ? (CLOSER ? '--crowd closer' : '--crowd') : `--toward ${toward.join(',')} --share ${share} --seconds ${seconds}`}`, way: wayAll, browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
   console.log(`courtyard still: ${version}, ${drawing}`);
 } catch (e) {
   failed = true;

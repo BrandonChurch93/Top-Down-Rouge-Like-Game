@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber, settingNumbers, weapons as weaponRows } from '../../../src/data/index';
 import { stepSeconds } from '../../../src/sim/contract/index';
 import { PERCENT } from '../../../src/sim/weapons/frame';
-import { checkRows, checkTolerance, crowdReads, liftMarks, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, crowdReads, liftMarks, rowSetting, run, runWhile, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 import type { Enemy } from '../../../src/sim/contract/index';
 
@@ -129,7 +129,7 @@ describe('the Storm Falcons: the hold, the dives, the aim', () => {
     it(`${r.label}: ${shocks(r) ? 'a dive lays a Shock charge and the next dive on that body spends it' : 'no Shock'}`, () => {
       const fx = weaponFixture(ID, r.rank, r.form);
       const foe = close(fx);
-      while (fx.hits.length === 0) run(fx, 1);
+      runWhile(fx, () => fx.hits.length === 0);
       expect(foe.status['shock'] !== undefined).toBe(shocks(r));
       // A dive's own lightning does not spend the dive's charge.
       expect(fx.hits.map((h) => h.amount)).toEqual(bolt(r) > 0 ? [damage(r), damage(r) * bolt(r)] : [damage(r)]);

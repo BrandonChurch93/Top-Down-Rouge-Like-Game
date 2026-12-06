@@ -2,6 +2,586 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 10:18 PM MT: main 054cb0ea merged (the T50 hand-in 2ced2aef), and THE COUNTED WORK OF A HAND'S FIRST PAINT (the lead's row of 10:05 PM)
+
+THE MERGE: main 054cb0ea (the stick round) merged into agent/packs-t50 as 2ced2aef, a merge commit, no conflict,
+nothing mended after it. MEASURED on 2ced2aef, 10:07 to 10:08 PM: the quick list 32 files, 205 passed; tsc 0; build
+0; the ledger --check PASS (peak 291.3 of 300 MB; played ipad 112.2, with LA1.10 252.6 of 290). Handed in 10:09 PM,
+taken 10:14 PM. READ for the lead's one line before the cut: no test or check of tests/doorways, tests/packs,
+src/app/doorways or src/packs lays a view by a typed number (the played check takes its start from the data by
+tools/lib/judged-ride.mjs `windowStart`) and none reads the side the knight faces. What ADDENDUM 035 moves of
+mine: the ledger's played row (ridden at the start of 1.00) is stale the moment the data says 0.75; no test turns
+red by it, so the `--write` ride on the trial's head is a step of the cut (the lead: YES).
+
+THE TEST OF COUNTED WORK, commit 6292364d (five files under tests/doorways/, none elsewhere):
+
+- `hand-paint-check.mjs` rides the built page in its driven drive (`?mode=capture`), a window of the rule at a
+  time, the knight standing: a first page steps to the first hand drawing nothing and tells its step; a second,
+  fresh page rides to the step before it with a picture a second of the run, makes one step, and the work of the
+  next picture, the hand's first, is read at a count laid under the page before its scripts (createTexture; the
+  layings on the card by where their dots come from: an array worked out in script, a canvas of words, a decoded
+  picture, room alone; measureText; fillText and strokeText; the draws). `--write` writes
+  `tests/doorways/hand-paint.row.json`. About 75 s for the four windows here.
+- `hand-paint.mjs`: the count's script, the lines, the judging. `hand-paint.test.ts`: 16 tests; the script held
+  on a made card and a made pen, the judging on made numbers with red controls, and the row of the tree judged.
+- RED FIRST, MEASURED 10:16 PM: as plain tests the three counts of today's hand were red (3 failed, 13 passed);
+  they stand as `it.fails` OWED for the new hand. When the new hand's row is within a line its `it.fails` turns
+  red and is made a plain test.
+
+TODAY'S HAND, MEASURED 10:14 PM on the build of 2ced2aef (the same counts in a ride of 10:12 PM: the count does
+not move from ride to ride):
+
+| window | the hand's step | textures made | worked out in script (dots) | canvases of words laid (dots) | room alone | texts measured | texts written | draws (the ride's picture before, the picture after) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| wide | 603 | 45 | 2 (131,072) | 55 (829,440) | 4 | 269 | 218 | 24 (15, 24) |
+| ipad | 674 | 45 | 2 (131,072) | 47 (1,720,320) | 4 | 256 | 203 | 22 (17, 22) |
+| phoneUpright | 473 | 44 | 4 (262,144) | 43 (1,712,128) | 4 | 242 | 187 | 23 (19, 23) |
+| phoneSideways | 603 | 39 | 2 (131,072) | 42 (1,548,288) | 4 | 245 | 186 | 21 (15, 21) |
+
+The picture after the opening one makes no texture, lays nothing and writes no text, in every window.
+
+THE LINES (PICKS, each typed once in `LINES` of hand-paint.mjs; the lead's mail of 10:05 PM names the three counts
+and no number; game-plan/BALANCE-feel.md l.412 names the stall and no share of it for one picture):
+
+| count | the line | today | judged as |
+| --- | --- | --- | --- |
+| pictures worked out in script and laid on the card | none | 2 to 4 | OWED (it.fails) |
+| textures made | 20 at most | 39 to 45 | OWED (it.fails) |
+| texts written on a canvas | 100 at most | 186 to 218 | OWED (it.fails) |
+| draws | twice the ride's picture before it at most | 21 to 24 of 30 to 38 | a plain test, green; red control on made numbers |
+| the picture after it: textures made, layings, texts written | none | none | a plain test, green; red control on made numbers |
+
+WHY THESE: the two numbers are about a half of the least of today's four windows, so the new hand is held to
+half of today's counted work of words; none worked out in script because that work can be made before the ride's
+clock begins, in the land's first picture, which the plan's line leaves out. The draws are not what the picture
+costs (two more to nine more than a ride's picture), so they are a guard alone. STATED, from the profile of the
+entry below, not held by a test: a picture worked out in script cost 6 to 12 ms here; the words' textures 27 to
+47 ms for about 43; the measuring 13 to 21 ms for about 242.
+
+THE WHOLE RUN, MEASURED on 1605e56a (6292364d and this file), alone, niced, nothing beside it on this machine,
+10:18:41 to 11:32:49 PM: 1460 files, 23,564 passed, 0 failed, 102 skipped, 13 expected fail, 15 todo; 4436 s; exit
+0. After it, on the same head: build 0; the ledger --check PASS; tsc 0 (in the run). Two starts of the run at
+10:18 PM stood beside each other for some seconds by my own slip (a start I took for killed still ran); both were
+killed and thrown away, and the run named here began after them, alone. Free disk 5.8 GB.
+
+NOT DONE, NOT RUN: the second hand's first picture (a card is not pressed by the control's door in the driven
+drive: `pressControl('card:0')` gave false at the hand); the same count in the page's own loop (STATED alike: one
+`paint` of src/app/game.ts draws both); the texts measured are counted and not judged; a real card. The check is
+in no seams list; its row is mine to write again when the new hand is in.
+
+## Dec 5, 2026, 9:25 PM MT: THE FIRST HAND'S FIRST PAINT, profiled (the lead's row of 9:05 PM), and the sideways phone and the computer window through the first hand
+
+NO HAND-IN: this entry moves this file alone; nothing built. Mailed 9:23 PM (the profile) and after this entry (the two windows).
+
+MEASURED 9:06 to 9:24 PM, each ride alone: main bb9f84f1, the page's own loop (no capture mode), a fresh save, the
+switch Pause on focus loss turned OFF by its row (the card is software here and pauses a ride by itself, the entry
+below), RIDE and the cards pressed by a finger (CDP touch; the computer window by the mouse). The profile is of a build
+of the same tree made unminified with source maps (`npx vite build --minify false --sourcemap --outDir /tmp/dist-prof`),
+V8's sampler at one sample a ms, the samples laid on the page's clock by a marked busy loop; the page's tasks by its
+PerformanceObserver (it tells tasks of 50 ms and more). Tooling `/tmp/paused/prof.mjs`, `analyse.mjs`, `incl.mjs` on my
+machine. Headless Chrome 159, SwiftShader, 4 CPUs, a shared host.
+
+The task about each hand's opening (ms), full upright window 1179x2556:
+
+| ride | build | the knight | hand 1 | hand 2 | hand 3 |
+| --- | --- | --- | --- | --- | --- |
+| 8:58 PM (the entry below, ride 4) | plain dist | stands | 231 (step 473) | not ridden | not ridden |
+| profiled 1 | unminified, the profiler on | a held stick | 166 (step 1682) | 65 (step 4299) | not reached in 420 s |
+| profiled 2 | the same | stands | 152 (step 473) | 66 (step 1198) | died at step 1972 before it |
+| profiled 3 | the same | a stick turned each second | 195 (step 506) | 77 (step 964) | under 50 (step 1810) |
+| plain | plain dist, no profiler | a stick turned each second | 127 (step 492) | 53 (step 897) | 128 (step 1725) |
+
+Hand 1's task in the three profiled rides, WITH WHAT EACH ENTRY CALLS (ms; ride 1, 2, 3):
+
+| entry | file and line | ride 1 | ride 2 | ride 3 |
+| --- | --- | --- | --- | --- |
+| the task | | 166 | 152 | 195 |
+| showScreen, under paint (l.577) and loop (l.876) | src/app/game.ts l.597 | 133.5 | 121.2 | 161.1 |
+| lay, under show (l.1090) | src/ui/paint.ts l.1140 | 98.3 | 80.9 | 90.9 |
+| glow | src/ui/paint.ts l.1420 | 65.6 | 47.4 | 44.0 |
+| washBytes (in glow) | src/ui/paint.ts l.838 | 46.5 | 29.5 | 22.5 |
+| word | src/ui/paint.ts l.1749 | 21.8 | 19.9 | 33.2 |
+| PixiJS's draw (render) | node_modules/pixi.js, AbstractRenderer.mjs l.76 | 35.2 | 39.6 | 70.2 |
+| the words' textures in it (getTexture) | pixi.js, AbstractTextSystem.mjs l.14, from CanvasTextPipe.mjs l.40 | 26.5 | 27.1 | 46.7 |
+| texImage2D | the browser | 15.4 | 18.4 | 23.1 |
+| measureText | the browser | 18.2 | 13.4 | 20.6 |
+| the garbage collector | the browser | 1.6 | 27.7 | 5.8 |
+| idle inside the task | the browser | 19.1 | none | 26.4 |
+
+BY ITS OWN TIME (ms; ride 1, 2, 3): washBytes 43.3, 27.9, 14.6; glow 18.4, 17.9, 15.0; texImage2D 15.4, 18.4, 23.1;
+measureText 15.0, 11.3, 18.5; the garbage collector 1.6, 27.7, 5.8; getContext 3.3, 3.9, 8.9; encode (the browser) 10.6
+in ride 1 alone. By file, own time: src/ui/paint.ts 68.4, 54.2, 43.0 (CORRECTION of my mail of 9:23 PM, which said 54
+to 68: it is 43 to 68); the browser's own 70.0, 65.8, 96.1.
+
+Hand 2's task in the same rides: showScreen 35.3, 44.2, 48.8; lay 16.0, 22.7, 31.8; glow 5.6, 12.0, 15.6; the words'
+textures 13.3, 16.0, 10.5.
+
+What it says:
+
+- The task is ONE CALL of the loop: the screen of the hand shown the first time. About half of it (47 to 59 in a hundred) is the
+  painter's laying (src/ui/paint.ts): the fading grounds of the cards, each a picture of 256 by 256 dots worked out dot by dot
+  in script (`washBytes`, `GLOW_SIDE`), and the measuring of the words; the rest is the words' textures made at
+  PixiJS's draw (a canvas made, measured, laid on the card) and, one ride in three, the garbage collector.
+- PAID MOSTLY ONCE, NOT WHOLLY: the second hand costs 53 to 77 ms (four rides), the third under 50 ms in one ride
+  and 128 ms in another (the plain dist, not profiled: what it held is UNKNOWN; STATED guess: cards whose grounds
+  and words were not yet made). The grounds are kept by rect and look and let go when a screen no longer uses them
+  (`drain`, paint.ts l.1130).
+- THE SPREAD: the same task read 127, 152, 166, 195, 231 ms over five rides. The unminified build and the profiler
+  do not explain it (the plain dist holds both ends).
+- THE OWNER BY THE PROFILE: src/ui/paint.ts (last moved by agent/screens-2 and agent/screens-3-seat).
+- THE LINE (the lead's working pick of 125 ms at the full upright window on this machine): as a JUDGED test it flaps
+  here (the spread above). PICK: the test holds counted work, red first (in the frame a hand opens no fading ground
+  is worked out in script, and the words' textures made in it are counted against a named number), and the 125 ms
+  stands as a MEASURED row of a probe, three rides, the middle one read.
+
+The sideways phone and the computer window through the first hand (one ride each, plain dist, the knight stands, the
+switch off; the upright's ride beside them):
+
+| window | the first hand | its task | other tasks of the page over 50 ms after the first step | a frame of the ride (median) | frames of the ride over 0.50 s (the card's) | the land's tasks before the first step |
+| --- | --- | --- | --- | --- | --- | --- |
+| sideways phone 2556x1179 | step 603 | 106 ms | none | 367 ms | 1 (733 ms) | 334, 600 ms |
+| computer 1920x1080 | step 603 | 145 ms | 53 ms | 250 ms | 2 (533, 550 ms) | 358, 481 ms |
+| upright phone 1179x2556 (the plain ride above) | step 492 | 127 ms | 51 ms | 350 ms | 1 (717 ms) | 302, 532 ms |
+
+In every window the first hand's first paint is the page's longest task between the first step and the hand, and
+no frame over the line holds a task of the page's own: with the switch on each of those frames would have paused
+the ride on this card.
+
+NOT RUN: the count of grounds and of words' textures made at the first hand; the iPad profiled; the third hand
+profiled when it is heavy; a second ride of the two windows; a real card or device.
+
+## Dec 5, 2026, 9:02 PM MT: the PAUSED row (which rule pauses the page at a new player's first steps), the draw cost on landed main bb9f84f1, three cures weighed for the forecast
+
+NO HAND-IN: this entry moves this file alone; nothing built. The head handed in for T50 stays f594c308 (the entry below).
+
+### The PAUSED row (the lead's mails of 8:37 and 8:56 PM)
+
+THE RULE (read): game-plan/BALANCE-feel.md l.412, "Any single frame stall longer than 0.50 s ... triggers
+pause_on_focus_loss = on". In the page: `src/app/core.ts` l.1658 (`if (f.stalled) focusLost()`), which pauses where the
+player's switch Pause on focus loss is on (its start value); `src/app/frame-clock.ts` leaves the land's first picture
+alone out. My stills of 8:31 PM were such frames: a still of the full window holds the page longer than the line.
+
+MEASURED 8:51 to 9:01 PM, each ride alone: the plain build of main bb9f84f1 (`npm run build`), the page's own loop
+(no capture mode), a fresh save, RIDE pressed by a real finger (CDP touch), then NOTHING asked of the page while it
+rides (a timer of Node's; the frames logged by a rAF of the page's, the tasks by its PerformanceObserver). Tooling
+`/tmp/paused/paused.mjs` on my machine. Headless Chrome 159, the card in software (SwiftShader), 4 CPUs.
+
+| ride | window, processor, the switch | first step after the press | a frame of the ride (median) | PAUSED | the frame that did it | the page's own longest task after the first step |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | upright phone 1179x2556, plain, on | 2,841 ms | 350 ms | never in 313 steps (18 s) | longest 433 ms | not read |
+| 2 | the same | 3,285 ms | 367 ms | at step 26, 2.25 s after the first step | 767 ms | 116 ms (the pause screen's own paint) |
+| 3 | the same | 2,815 ms | 350 ms | at step 79, 5.3 s after the first step | 683 ms | 109 ms (the same) |
+| 4 | the same, the switch turned OFF by its row | 2,521 ms | 367 ms | never (to the first hand, step 473) | longest of the ride 467 ms | 231 ms: the first hand's first paint |
+| 5 | iPad 2048x1536, plain, OFF | 3,254 ms | 383 ms | never (to the first hand, step 674) | 4 frames of the ride over the line (783, 733, 683, 533 ms) | 104 ms: the first hand's first paint |
+| 6 | 393x852 (the phone's own CSS size), plain, on | 1,785 ms | about 50 ms riding | never (to the hand, step 473) | longest of the ride 117 ms; the hand's 117 ms | 104 ms: the hand's first paint |
+| 7 | 393x852, the processor slowed fourfold, on | 2,787 ms | about 67 ms riding | never | the frame after the hand opened 467 ms | 460 ms: the hand's first paint |
+| 8 | 393x852, slowed sixfold, on | 4,059 ms | 67 ms | at step 473, OVER THE FIRST HAND | 600 ms | 607 ms: the hand's first paint |
+
+What it says:
+
+- YES, a page with no still taken can stand PAUSED at a new player's first steps: 2 of 3 rides at the full upright
+  window (steps 26 and 79). On this machine that is THE CARD: a plain frame of the ride is 350 to 400 ms in software,
+  100 ms under the line, and the frames that paused it (767, 683 ms) hold no task of the page's script over 116 ms.
+  STATED: a hiccup of a software card, not a cost of the first steps. UNKNOWN on a real card.
+- No file is asked after the first step, no blur, no hidden page, no resize in any ride; the land's two long tasks
+  (416 to 621 ms and 503 to 519 ms at the full windows) lie before the first step, as ruled.
+- THE PAGE'S OWN WORK NEAREST THE LINE IN THE FIRST STEPS IS THE FIRST HAND'S FIRST PAINT (0:07 on the upright phone):
+  one task of 231 ms at the full upright window, 104 ms on the iPad and at the small window; no other task of the
+  first steps is over 116 ms. It grows with the processor (460 ms slowed fourfold, 607 ms sixfold at the small
+  window), and slowed sixfold it paused the page OVER ITS FIRST HAND. By these figures a processor about 2.2 times
+  slower than this machine's would stall there at the upright phone's full size (500 of 231). How this machine's
+  processor stands to a phone's is UNKNOWN. What the 231 ms are made of was not probed.
+- AFTER SUCH A PAUSE a new player sees the plain PAUSED screen (Time, Gold so far, Hits taken, Kills; BUILD and STATS;
+  RESUME, SETTINGS, RESTART, LEAVE) and no word of why it paused. ONE press of RESUME brings the hand or the ride back,
+  no count-in (the hand stood 133 ms after the press at the small window; the ride stepped again in the next frame at
+  the full one, and there, on the software card, stood PAUSED again half a second later).
+
+NOT RUN: a second ride of each row but the upright's; the sideways phone and the wide; a ride past the first hand; a
+real card or a real device; what the hand's first paint is made of.
+
+### The draw cost on the landed main of T49 (the owed row)
+
+MEASURED, 8:38:57 to 8:51:34 PM (`node tests/doorways/draw-cost-check.mjs`, exit 0 in 757 s; its own build), on main
+bb9f84f150ca31cc1bc0f703a460adb27c46fc08, detached; beside it text read and a script written, nothing run. Headless
+Chrome 159, software drawing, 4 CPUs; the iPad's window. THE DENSEST STORED RIDE IS ANOTHER THAN T48'S (the judged
+ride of the iPad was recorded again in T49): judged/la1-1-none-seed-20261202-ipad.json, 154 bodies at step 38722, the
+hundred steps 38,672 to 38,771, 107 to 154 bodies; so the rows below are NOT like for like. The state equal to Node's
+at the last step in all 3 runs. Disk 5.9 GB free of 25.
+
+| tree | the hundred | draw calls a frame | the frame at the 95th (3 runs; the middle) | the mean of the measures | by the body | the frame, mean | the step, mean of each run | the step: median, 95th, worst | over the step's own time, of 300 |
+|---|---|---|---|---|---|---|---|---|---|
+| main bb9f84f1, T49 | steps 38,672 to 38,771, 107 to 154 bodies | 28.38 (21 to 39) | 480.30, 495.80, 507.70; 495.80 ms | 494.60 ms | 3.80 ms | 432.43, 436.45, 432.92 ms | 2.59, 2.88, 2.85 ms (2.77) | 2.50, 4.20, 24.90 ms | 2 (runs 2 and 3; 0 in run 1) |
+| main c2535c66, T48 (the entry of 1:33 PM) | steps 30,898 to 30,997, 164 to 172 bodies | 30.22 (20 to 45) | 573.00, 537.30, 554.30; 554.30 ms | 554.87 ms | 3.30 ms | 471.42, 453.16, 455.67 ms | 3.78, 3.42, 3.52 ms (3.57) | 3.20, 5.70, 23.70 ms | 1 |
+
+By the lead's ruling of 8:13 AM the row is recorded as it was and holds no landing. NOT RUN: `--ride` on T48's
+hundred for a like-for-like row; `--slow`; `--gpu`; `--beside`.
+
+### Three cures weighed for the forecast's level 10 (the lead's mail of 8:39 PM; nothing built)
+
+The row: with the ten tougher forms FORECAST, level 10 beside the 151.0 MB the ledger counts beside a land reads
+305.8 to 313.9 MB of 300 as sheets. The 151.0 are the base 71.5, the kept bytes of the let-go files 19.7, the pictures
+marked over 21.4 and asked 36.3, the page's own textures 2.0. The played tripwire's forecast holds: 267.1 to 275.1 of 290.
+
+| cure | what it takes off level 10 | the row then | what it costs | whose |
+| --- | --- | --- | --- | --- |
+| 1. the fetched bytes of the let-go files go with their pictures and are read again from the browser's cache when the menus stand | 19.7 MB | 286.1 to 294.2 | the loader's change; the wait at the return to the menus measured (a played row); UNKNOWN what a cleared cache does offline | the kit's loader, not K1 |
+| 2. the flash made at the draw (the forecast's own column) | 5.6 to 5.7 MB | 300.2 to 308.2 | the draw of a hit from the plain frame; every part made again without its flash frames; the hit's stills judged again; the draw cost measured again | the scenes builder, the painters' packs |
+| 3. the lord's part at a scale of its own (a part's pxPerL stands in the pack) | Castellan Vane is 28.5 MB of frames, about 34.7 as sheets: 6.6 MB at nine tenths of the side, 12.5 at eight tenths | 293.3 to 307.3 | no code, `npm run art`; a softer lord on the iPad, a look for Brandon's eye | the knight's painter, the sheets |
+
+MY PICK: 1 and 2 together, 280.5 to 288.5 of 300; 3 held back (it costs the look of the land's last fight). Each
+figure is FORECAST from the pack's sums; none is judged until the ten tougher forms are made.
+
+## Dec 5, 2026, 8:37 PM MT: T50 HAND-IN: main bb9f84f1 merged, the ledger made again, the join with two tougher parts probed
+
+Branch `agent/packs-t50`. The head handed in is the commit of this report; under it:
+
+- `afab6d07` the forecast holds a regular's tougher form (the entry of 4:07 PM below), `0d7b24c7`, `9ea96995` (reports).
+- `2163bd27` the merge of main `bb9f84f150ca31cc1bc0f703a460adb27c46fc08` (T49 landed 7:31 PM MT), `--no-ff`, never
+  rebased. ONE CONFLICT: `pipeline/PICTURE-MEMORY.tsv` (the forecast's rows, written by the ledger's maker on both
+  sides). Main's side taken whole in the merge.
+- `ad90cf4f` a commit of its own after the merge: the ledger made again by `node src/app/doorways/picture-memory.mjs`,
+  no hand's edit (48 lines in, 18 out: the forecast's rows of this branch over main's measured rows).
+
+MEASURED on `ad90cf4f` (8:35 PM MT, nothing beside):
+
+| check | result |
+| --- | --- |
+| quick list (tests/doorways, tests/packs, tests/tools/seams.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts) | 32 files passed, 205 passed, 0 failed, 0 skipped, 12.29 s |
+| `npx tsc --noEmit` | exit 0 |
+| `npm run build` (plain, not the review copy) | exit 0, 4657 modules |
+| `node src/app/doorways/picture-memory.mjs --check` | PASS: 316 pictures, peak 291.3 MB of 300 MB; LA1 by its heaviest level LA1.10 140.4 MB; played: ipad 112.2 MB beside its land, 252.6 MB of the tripwire of 290 MB |
+
+THE WHOLE RUN is of the head BEFORE the merge, `9ea96995c0ca9092b4d32298e02503be359caf1f` (MEASURED, `nice -n 15 npm test`,
+START 7:03:03 PM, EXIT 0 at 8:04:23 PM MT): 1375 files passed of 1375; 22,369 passed, 0 failed, 101 skipped, 6 expected
+fail, 15 todo (22,491); 3660.21 s. Alone but for one `git fetch` at 7:54 PM and reading of text. Free disk 6.4 GB then,
+5.9 GB of 25 GB now. NO WHOLE RUN ON THE MERGED HEAD: the trial in a fresh clone is the judge.
+
+The forecast's rows on the merged head (they judge nothing; FORECAST but where named MEASURED):
+
+| row | reads |
+| --- | --- |
+| LA1 whole | the frames 169.5 to 185.2 MB, 144.8 MB of them MEASURED; as sheets 206.6 to 225.7 MB |
+| the land's own pack (the ground, the regulars, their elite forms and tougher forms, the named elites) | as sheets 98.0 to 106.0 MB |
+| level 1 | as sheets 117.1 to 125.1 MB; with the flash made at the draw 111.4 to 119.5 MB |
+| level 10, the heaviest | as sheets 154.9 to 162.9 MB; with the flash made at the draw 149.2 to 157.3 MB |
+| level 10 beside the 151.0 MB the ledger counts beside a land | 305.8 to 313.9 MB of 300 MB; with the flash made at the draw 300.2 to 308.2 MB |
+| level 10 beside the 112.2 MB the played ride held beside its land (ipad) | 267.1 to 275.1 MB of the tripwire of 290 MB; with the flash made at the draw 261.4 to 269.5 MB |
+
+The ten tougher forms are FORECAST rows (0.3 to 2.2 MB each, 47 frames, from the eight regulars); main's own rows
+stood at 298.8 to 299.8 of 300 without them. So with every tougher form made the ledgers sum is FORECAST over its
+300 line at level 10 by 5.8 to 13.9 MB as sheets; the played tripwire holds with 14.9 MB to spare at the high end.
+PICK (PACK.md l.150): the tougher forms stand in the land's own pack beside the plain forms.
+
+THE JOIN OF THE BODIES BUILDER'S Q3 CHILD (the lead's mail of 8:26 PM, row 1). STATED, a probe of mine
+(`/tmp/join-probe.mjs`, no file in the tree, his child is not on the remote so its real pack was not read): main's
+`public/assets/la1/pack.json` with two rows added as the lead names them (`body-la1-brigand-crossbowman-tougher` and
+`body-la1-warhorn-herald-tougher`, form regular, picture 2, the plain part's frames), through `forecastOfLand` and
+the clause of the test that refused it on main:
+
+| pack | looks of kind enemy | MEASURED | unlisted | each look once | a listed form among the unlisted |
+| --- | --- | --- | --- | --- | --- |
+| main bb9f84f1 | 22 | 21 | 1 (body-la1-warchief-standard) | yes | none |
+| with the two tougher rows | 24 | 23 | 1 (body-la1-warchief-standard) | yes | none |
+
+Both tougher parts are MEASURED as bodies of kind tougherForm. So afab6d07 reads as the cure; UNKNOWN until his join
+of this head is run (his mail, about 9:05 PM). The test holds the case by a made pack (tests/doorways/picture-forecast.test.ts
+l.116 to 148).
+
+NOT RUN on this head: the whole run (above); the played check (`tests/doorways/picture-memory-check.mjs`, its row is
+the T49 child's, at start 100); the draw cost (owed on landed main bb9f84f1, next); `npm run seams` (7 of 7 on afab6d07
+earlier, not again after the merge); a pack made by `npm run art` with the knight's 696a8146 parts.
+
+## Dec 5, 2026, 8:34 PM MT: THE STICK ROUND'S LOOK: trial/t49s c8f36946, upright phone and iPad (the lead's order of 7:49 PM), and O1666
+
+NO HAND-IN, no file in the tree: a look for the lead, mailed 8:34 PM with nine stills and the list. Tooling in
+`/tmp/look2` of my machine (look2.mjs, stick.mjs, results.mjs, results2.mjs, net.mjs, net2.mjs).
+
+What was ridden (MEASURED): the built review page (`VITE_REVIEW_COPY=1 npm run build`, exit 0) of `origin/trial/t49s`
+`c8f36946c6196fdd75bf828f536925a984f7409f` (tree 546afed1), fresh save, Title, RIDE, the copy's own start (no zoom
+pressed), seed 20261202. Level 1 won: upright phone 1179x2556 in 46,104 steps, iPad 2048x1536 in 44,279. 18 of 18
+ride stills hold the rules' state hash; 0 page errors.
+
+| window | Giant's warning | Giant's fight | Boss's warning | Boss's fight |
+| --- | --- | --- | --- | --- |
+| upright phone | step 18180 (5:00) | 18380 to 24971 | step 43440 (10:00) | 43620 to 46104 |
+| iPad | step 18200 | 18400 to 23793 | step 42242 | 42422 to 44279 |
+
+PASS on (a) to (d):
+
+- (a) the hands at 0:09, 0:21, 0:35 (upright) and 0:09, 0:18, 0:32 (iPad): every card's lines at one size.
+- (b) "GIANT BOAR RAIDER / GIANT" at 5:00 and "SIEGE-BREAKER OGRE / BOSS" at 10:00 whole in both windows.
+- (c) the stick, by a real touch (CDP) and `window.game.stick()`: the floating middle is left 1.35 radii behind
+  (1.352 and 1.353 by pixels); after a drag of 3 radii a reversal turns at 1.5 radii of travel back and the knight's
+  speed turns in the same step; the fixed middle stays (590,2045 upright; 1024,1229 iPad), reversal at 3.25. The rows
+  tapped by a finger: mode floating to fixed; size medium to large (217.2 to 260.7 px; iPad 144.8 to 173.8); dead zone
+  0.14 to 0.24 (first steer at 0.25 radii, before at 0.15); sensitivity 1 to 1.4 (full lean at 0.8, before at 1).
+- (d) Damage by weapon: the amounts at the rows' size on Victory (both windows) and on Defeat inside the Giant's ring
+  (the knight stands from step 18500 / 18520, dies at step 20051 / 20124; on the upright phone after a finger's drag
+  of the list).
+
+FAULTS named, ranked (UNKNOWN whether they stand on main):
+
+1. After RIDE the Title stands unchanged while the land's files come: on a line throttled to 1.5 MB/s with 150 ms,
+   15.5 s; the stills at 0.7 s and 4.8 s are the same picture. No word, no bar.
+2. No stick is drawn under the thumb in either mode.
+3. iPad Defeat: the fallen knight's picture stands alone at the field's left edge.
+4. Defeat's damage rows carry no icon and no DPS (Victory's carry both); on the upright phone Defeat's list lies under the fold.
+5. iPad hand 1: "Knight's Lance" on two lines against the tags.
+
+O1666 (the rider of 8:13 PM), MEASURED 8:31 PM on the page's own loop (not capture mode), a local server, upright
+phone, fresh save, RIDE pressed by a real finger. Before the press the Title had asked 391 files. After the press:
+172 rows of the log: 169 files of the net, 28,638,159 bytes, and 3 rows of one `blob:` address the page made itself
+(nothing of the net). EVERY ONE asked 642 to 1,896 ms after the press and BEFORE the ride's first step (the first
+step stood 3,462 ms after the press); none asked from step 1 on. CORRECTION of my mail of 8:34 PM, which said "172
+files": the bytes were right, the count of files of the net is 169.
+
+| files | count | bytes |
+| --- | --- | --- |
+| assets/la1/pack.json | 1 | 921,183 |
+| the land's sheets assets/la1/la1-*.webp | 17 | 23,790,500 |
+| the screens' chunks `*_upright_phone-*.js` | 109 | 1,439,612 |
+| item icons | 42 | 2,486,864 |
+| a `blob:` address of the page's own making (not of the net) | 3 rows | none |
+
+The pack and the sheets, as they were asked and came (ms after the press):
+
+| file | bytes | asked | came |
+| --- | --- | --- | --- |
+| assets/la1/pack.json | 921,183 | 642 | 818 |
+| la1-0.webp | 4,686,865 | 878 | 968 |
+| la1-4.webp | 138,524 | 978 | 980 |
+| la1-1.webp | 2,161,185 | 978 | 998 |
+| la1-2.webp | 1,672,059 | 1013 | 1032 |
+| la1-22.webp | 1,881,305 | 1013 | 1026 |
+| la1-18.webp | 1,384,369 | 1179 | 1183 |
+| la1-15.webp | 1,693,257 | 1244 | 1260 |
+| la1-13.webp | 1,047,912 | 1246 | 1261 |
+| la1-12.webp | 126,026 | 1314 | 1316 |
+| la1-5.webp | 1,742,011 | 1326 | 1338 |
+| la1-6.webp | 202,570 | 1895 | 2228 |
+| la1-7.webp | 835,004 | 1895 | 2228 |
+| la1-8.webp | 831,502 | 1895 | 2228 |
+| la1-16.webp | 1,096,267 | 1895 | 2228 |
+| la1-17.webp | 1,595,281 | 1896 | 2228 |
+| la1-19.webp | 618,572 | 1896 | 2228 |
+| la1-20.webp | 2,077,791 | 1896 | 2228 |
+
+The field did not stand still for a file: none was asked once the ride stepped. The wait is before the first step, on
+the Title (fault 1). The phone seat's "7 files, 7,256,886 bytes at step 1" was not met here: UNKNOWN whether its count
+began after the first sheets came. UNKNOWN, not judged: the live page stood in its own PAUSED at steps 2 and 4 beside
+my stills.
+
+NOT LOOKED AT: the sideways phone and the wide; the ride ridden by a finger; cards pressed by a finger; a live Defeat
+past the death step (the page showed the boss's bar with Pause alone; the Defeat stills are played back); Next level,
+Retry; other Text sizes; a real device; sound.
+
+## Dec 5, 2026, 7:02 PM MT: THE LOOK: the review copy opened with 75 chosen, four windows (the lead's order of 5:35 PM)
+
+NO HAND-IN, no file in the tree: a look for the lead. Sheets by mail (6:52 PM the upright phone and the iPad;
+7:02 PM the wide and the sideways phone); a first-ten-minutes fault by one mail at once (6:50 PM).
+
+HOW (the lead's yes and conditions of 5:41 PM). The BUILT page of origin trial/t49 06dea629 (the tree of its
+played child bb486fc9: two pipeline files further, no code), built with VITE_REVIEW_COPY=1; at its capture door
+(`?mode=capture&window=<name>&scene=game`), a fresh page and a fresh save for every ride, the window's own size,
+one dot a dot. Presses are the controls' own ids: the doors row 75 (found by the value in settings
+`field_zoom_start_choices`, no number typed but the lead's 75), RIDE; for level 3: Main Menu, Level Select, the
+land, Enter, seal 3, Start, Ride Out. The page then holds a start (level, firstRun, fieldZoomStart 0.75) and a
+seed of its own; the knight is ridden under the rules by the riders' test rider with that start and seed, and
+the ride's inputs are fed to the LIVE page (a played-back ride shows no lesson: src/app/core.ts l.1600), which
+steps and draws (every 10 steps within 300 of a still, every 60 further off). At every still of a ride the
+page's state hash was read against the rules' own at that step: 12 of 12 in each window. The page's own seed,
+20261202, came through the ring on all eight rides: none was ridden again. NO FRAME TIME OF THIS LOOK IS A
+MEASURE: the page is shown step by step, on a software GL, four pages at once.
+
+STILLS (14 a window, PNG at their own size; the sheets JPEG): the Title with 75 chosen; the first lesson (as
+RIDE is pressed, before a step); five seconds in; the first level-up hand; 2:00; the first tick of the warning
+(5:00); the middle of the ring fight; one second and five seconds after the ring has ended; level 3: 3:25; the
+first tick of the warning (3:30); the ring fight; one and five seconds after.
+
+PLAYED ROWS ON THESE RIDES, MEASURED on the page's count (window.__pictureMemory; the land's own by the
+textures' sizes, tests/doorways/land-held.mjs), MB:
+
+| window | the played row (T49 child) | stills over the row | most at a still | most at any moment (peak less the land) |
+|---|---|---|---|---|
+| wide | 106.4 | 9 of 12 | 111.6 (level 1, ring + 5 s) | 111.9 |
+| ipad | 112.2 | 10 of 12 | 121.1 (level 3, warning) | 127.5 |
+| phoneUpright | 117.5 | 3 of 12 | 121.5 (level 3, warning) | 121.5 |
+| phoneSideways | 114.5 | 5 of 12 | 118.1 (level 3, ring) | 123.0 |
+
+- The tripwire PASS: the iPad's 127.5 with LA1.10's 140.4 is 267.9 of 290 (a sum; LA1.10 was not ridden at 75).
+- The played row FAIL as "the most a ride holds beside its land": every window holds more on these rides.
+- 75 HAS A HAND IN IT. MEASURED (iPad, level 1, the same page and seed ridden to 5:00 at the door's row 100
+  and at 75; /tmp/look/held.mjs, a probe, no test): at 100 the most beside the land is 111.9 MB, under the
+  row; at 75 it is 119.0. By the textures' sizes: at 75 the page makes textures of no ledger row, 1024x1024,
+  512x1024 and 512x512, between 0:10 and 1:00, which the ride at 100 never makes; and its textures of no row
+  stand 17.5 MB at 5:00 against 5.9 at 100 (15.7 against 9.4 at 2:00). The ledger counts 2.0 MB of the page's
+  own textures. The played check rides the start of today (100).
+- STATED, by reading and not measured: the likely maker of the three is the ground looks' cap of the level's
+  view (src/scenes/level/view.ts l.767, the engine's AlphaFilter on the ground looks' layer): the engine keeps
+  a texture the size of the layer on the screen, rounded up to a power of two, and at 0.75 a length is drawn a
+  third longer, so a layer that fitted 512 dots no longer does. UNKNOWN until a probe names the maker.
+- QUESTION to the lead, my pick: from T50 on the played check rides the start the copy opens with (75), its
+  row and the ledger made again by `--write`.
+
+FAULTS A PLAYER WOULD NAME (my eye on the stills at their own size; none is a row of mine):
+1. The first level-up hand, upright phone, 0:07 of the first ride: the middle card, Blight Curse, is written
+   far smaller than its neighbours (its text line about 17 dots tall and two lines about 13, beside about 40
+   on Knight's Lance and Troll's Heart); the card's middle stands empty. Less so on the sideways phone; on the
+   iPad and the wide the three cards read alike. MAILED AT ONCE (6:50 PM).
+2. Level 3, the first tick of the warning: the banner's name "SIEGE-BREAKER OGRE" breaks in two on the upright
+   phone and on the wide; its first line stands out over the banner's top edge and BOSS is drawn over OGRE.
+   Whole on the iPad and the sideways phone, and on level 1 ("GIANT BOAR RAIDER") everywhere.
+3. A lesson over a body: iPad level 3 at 3:30 the lesson's bar covers a regular's feet; upright level 1 at
+   5:00 its right end covers the upper half of an elite; the boss banner stands over the crowd (iPad, wide,
+   sideways, level 3) and on the iPad over a red strike mark.
+4. A mark cut by the window's edge: iPad level 3, one second after the ring, a lane's two chevrons at the
+   right edge, the outer one cut; upright level 1 at 5:00 one chevron cut at the right edge. The edge pointers
+   stand whole in every still.
+5. Sideways phone, the Title: the review line "Field view at a level start: 75 chosen" sits off to the right
+   of the line over it (the review copy only).
+- A body born in sight: none but the ring fight's own. STATED (a probe of the rules, /tmp/look/born.mjs, iPad
+  and upright phone, every body's place at its birth against the view of that step, to the last still): of 898
+  and 734 bodies (iPad, level 1 and 3) those born inside the view are the giant and its helpers and the boss,
+  inside the ring.
+- Soft pictures: none I would name; the knight and the bodies read clean at 0.75 on the iPad and the upright
+  phone. The view opens by itself (the rules' view, read at the stills): 0.75 at the start, 0.80 at 2:00, 1.00
+  at 5:00 on level 1; 0.91 at 3:25 on level 3 (iPad).
+
+NOT RUN: the births probe on the wide and the sideways phone; any still at 67 or 83; LA1.10 at 75; the two
+faults 1 and 2 at 100 (both are laid by the window, so my guess is that 75 has no hand in them: STATED).
+The scripts and stills stand in /tmp/look (look.mjs, held.mjs, born.mjs, sheet.py; out/<window>/), not in the tree.
+
+## Dec 5, 2026, 5:17 PM MT: the T49 child: the played row written on the trial's head
+
+HAND-IN bb486fc9722b0e69a310a58116c9da125898185f (branch agent/packs-t49-played), a plain child of origin
+trial/t49 06dea629de9dc0b458430ffc3a456b318d511d94; two files: pipeline/PICTURE-MEMORY.page.json (written by
+the check) and pipeline/PICTURE-MEMORY.tsv (made again by the tool). Taken by the lead (5:41 PM: it is in the
+children's head e4294116).
+
+MEASURED, alone: the played check WITH `--write` on 06dea629, four windows, 4:52:50 to 5:15:32 PM: 110 PASS,
+0 FAIL. The played row beside the land, B: wide 106,438,424; ipad 112,201,496 (at chest/chest_lands);
+phoneUpright 117,497,608; phoneSideways 114,450,184; each about 1.1 MB under T48's. The iPad with LA1.10
+(140,352,656 B): 252.6 MB of the tripwire of 290. The Lord's Victory (LA1.10, 64,245 steps): peak 251.0 MB by
+Retry and Continue; the card's peak 271.6; the ledger's peak 291.3 of 300. On bb486fc9: the quick list 32
+files, 204 passed, 0 failed; tsc 0; the ledger's `--check` PASS; the check WITHOUT `--write`, alone, 5:16:59 to
+5:39:07 PM: 119 PASS, 0 FAIL. NOT RUN on it: the whole run, the seams, the draw cost.
+
+## Dec 5, 2026, 4:07 PM MT: T50 begun: the forecast holds a regular's tougher form; seams on the child; F6 answered
+
+NOT A HAND-IN. afab6d071e94a8997d05bc60f316aa3594650444 (branch agent/packs-t50, pushed) is a child of the T49
+hand-in's report commit 4d011571 and holds main c2535c66 (T48), not the main T49 will land. Its whole run is
+owed after T49 lands and that main is merged.
+
+THE ORDER (the lead, 3:31 PM): the tougher cure is T50, written against the knight's painter's b4f8abcc, whose
+two tougher parts say the regular's form in the tougher tier's picture. THE WORD, agreed with the knight's
+painter (my mail 3:37 PM, his yes 3:39 PM): a kind of its own, found by the look, the form `regular` and a
+`picture` further than the plain row's.
+
+WHAT IT HOLDS:
+- src/app/doorways/picture-forecast.mjs: the kind `tougherForm` of the plan's list, one for every regular whose
+  row of the roster holds a line that begins with the roster's word of the tougher tier (`TOUGHER_LINE`;
+  game-plan/GAME-PLAN-systems.md l.453), drawn as long as its regular; a named elite's line gives none. In a
+  pack the plain row of a look and form is the one without the word `picture`, or with the least; the tougher
+  form is the first row of a picture further than it. Where no pack holds one it is forecast from the regulars.
+- PICK (pipeline/art/PACK.md l.150; the lead's yes of 3:27 PM): the tougher forms stand in the land's own pack
+  beside the plain forms. A level shows one of the two, so the land's sum errs to the heavier.
+- tests/doorways/picture-forecast.test.ts: two clauses, RED FIRST (2 failed of 13 before the code, 13 of 13
+  after): on made packs (forecast from the regulars; MEASURED by its own part with the tougher row laid before
+  the plain one; a list without the kind leaves the part unlisted; a lone row with a picture is the plain
+  form), and the plan's list read from the carried roster, with its red control (no line, no tougher form).
+- pipeline/PICTURE-MEMORY.tsv made again by the tool: forecast lines alone move; no row that judges, no sum,
+  no peak. `--check` PASS.
+
+MEASURED on afab6d07: the quick list 32 files, 205 tests, 0 failed (3:39 PM); tsc 0; `npm run build` exit 0;
+the ledger's `--check` PASS; `npm run seams`, niced, 3:40:50 to 4:05:47 PM: 7 commands, 7 passed, 0 failed,
+1,496.5 s. Beside the seams: text read, two mails, no run and nothing written in the tree. Free disk 7.0 GB.
+NOT RUN: the whole run; the played check; the draw cost; the forecast on a pack MADE from b4f8abcc's parts
+(the trial's to judge).
+
+THE FORECAST WITH TEN TOUGHER FORMS (lines of the ledger, FORECAST, they judge nothing), LA1 on main's pack,
+where none is painted: the land's own pack 103.3 to 112.5 MB as sheets (before: 95.8 to 97.5); the heaviest
+level, 10, 159.1 to 168.6 MB (before: 151.6 to 153.5); beside the 113.3 MB the played iPad ride held, 272.4 to
+281.8 MB of the tripwire of 290 (before: 264.9 to 266.8). It errs high: a level shows the plain form or the
+tougher one, and the forecast counts both.
+STATED (a probe of mine in /tmp, no test holds it): on the pack of trial/t49-dry d9953bac with its two tougher
+rows rewritten to the form `regular` and the picture levels.ts names, 22 looks of kind enemy, 22 MEASURED, none
+unlisted; the two tougher parts hold 46 frames each as their regulars do (Crossbowman 765,240 B beside 774,928;
+Herald 1,146,076 B beside 1,171,724), their drawn lengths equal their regulars'; the land's own pack 108.7 to
+111.7 MB, level 10 164.5 to 167.8 MB.
+
+F6 (the lead's order of 4:01 PM): mailed the apps builder at 4:06 PM with a copy line to the lead. READ from
+tests/doorways/level-change.mjs and the check: the lord's Continue was pressed on a new page of a new context
+(`?mode=capture&window=ipad&scene=game`), LA1.10, after a ride played back (loadReplay, toTick to its end,
+setPlayback(false)), four pictures and no step of the game after Victory. Whether that page holds a save is
+UNKNOWN. The check does not measure the mount's reveal.
+
+## Dec 5, 2026, 3:35 PM MT: T49: a lord's Victory in the played check; the forecast's test and a boss's part of its own; the whole run on 55c830f3
+
+THE SHA: 55c830f390fee7a03c8887b480b12c1fcfa0a882 (branch agent/packs-t49), a child of main c2535c66. It holds
+8fc307ff (a lord's Victory) and the merge of 55a21855 (the forecast's test; branch agent/packs-t49-forecast, a
+child of main with that file alone, made for the sheets' builder to merge).
+
+MEASURED on it:
+- The whole run, `nice -n 15 npm test`, 2:31:36 to 3:34:49 PM (3,783.51 s): 1,375 files passed, none failed;
+  22,368 tests passed, 0 failed, 101 skipped, 6 expected fail, 15 todo (22,490). BESIDE IT, said as it is: no
+  run and no build; four sums of about a second each (node reading a pack.json and the forecast), a fetch of
+  trial/t49-dry and the reading of eight of its files by `git show` into /tmp, mails. Nothing was written in
+  the tree while it ran.
+- tsc 0 (3:35 PM). `npm run build` exit 0 (2:31 PM). Free disk 7.0 GB of 25.
+- The played check, `node tests/doorways/picture-memory-check.mjs` without --write, alone 2:02:27 to 2:25:42
+  PM, on the tree of 8fc307ff less comment lines added to the check's file after it (no line of code): 119
+  PASS, 0 FAIL, of them seven of the lord's Victory. Beside it: text read and written, two mails; no run.
+- NOT RUN: `npm run seams`; the draw cost (no pack and no scenes listing moved); the enemies' cure by its own
+  check; the whole run on 55a21855 alone (its one file is measured in this run).
+
+A LORD'S VICTORY (the lead's ruling of 9:52 AM: "a lord's Victory is a second test AFTER T48"; of 2:04 PM: the
+played row is not moved, the check tells it as lines and judges it against the card's peak and the tripwire).
+game-plan/GAME-PLAN-exact-rules.md l.89 (F6): a lord's Victory offers no Next; Continue never opens a level.
+- Red first: tests/doorways/lord-change.test.ts, 5 of 6 failed before the code (`leaveFaults`, `lordLevels`,
+  `CHANGE.continue` did not stand), 6 of 6 after. Both ends of each clause on made loaders.
+- The check makes the ride itself on the tripwire's window: the land's lord's level by the data's own word
+  among the levels of pipeline/art/LEVELS.tsv, ridden under the rules by tools/lib/judged-ride.mjs
+  `recordRide` in the iPad's own start, the stored won ride's seed, the knight NOT kept alive. PICK (the
+  ruling names no rider): the rider the riders' own test rider thinks as (bots/levels-ride.ts,
+  `TEST_RIDER_AS`). A ride that does not end won is a FAIL by name: nothing is ridden then.
+- MEASURED by the check (iPad): the ride of LA1.10 ends clear after 64,699 steps (about 131 s under Node).
+  Victory offers 4 controls, no run.victory.next. Held at Victory 247,611,652 bytes (the land's own sheets
+  135,871,632; beside the land 111,740,020), which is also the page's peak by both roads; 0 bytes between two
+  pictures. Retry: Loadout, then a ride of LA1.10, 237.0 MB, the list never twice. Continue: World map,
+  103.6 MB, the land's own sheets 0: the land is let go. 247.6 MB stands under the card's 268.3 and the
+  tripwire's 290, and under the iPad's played row (113,264,640 beside the land, 249.1 of 290).
+- A FAULT OF MINE, mailed 2:01 PM: my 1:54 PM figure (115.1 MB beside the land, 251.0 of 290) was of a ride
+  made for the wide window played on the iPad's page, a ride no iPad makes. The question that stood on it is
+  withdrawn; the row is not moved.
+- UNKNOWN, seen and not chased: F6 says "On the first defeat of a lord other than the Dawn Archon, Next plays
+  the mount reveal, then opens the revealed land on the World Map". By Continue the page showed world_map at
+  the first picture after the press. Whether the reveal is built, or whether a played-back ride is no first
+  defeat, I did not read.
+
+THE FORECAST'S TEST (the sheets' builder's mail of 2:08 PM: the Warchief's standard is a part of its own, a
+look of kind enemy of the form of a boss's part; the test counted every look of kind enemy as a MEASURED body
+of the plan's list, 21 against 20). 55a21855: a look of kind enemy is a body of the plan's list, MEASURED, or,
+where its form is one no kind of the plan's list carries, its part is one the forecast names unlisted; each
+look once. Not loosened: a look of a form of the plan's list that the list does not name is refused. Red first
+on a made pack (the old clause, 19 against 20). STATED (a probe): on the sheets' pack of 9112b759, 21 looks,
+20 measured, 1 unlisted.
+- A FAULT OF MINE while making it: `git write-tree` on an index of the whole tree began to fetch every blob
+  the clone does not hold (35,068 objects; a temp pack of 5.4 GB, the disk at 2.0 GB free). Killed, the temp
+  pack deleted, the disk back at 7.0 GB; done again with `--missing-ok` under GIT_NO_LAZY_FETCH=1. Nothing
+  of references/, research/ or prompts/ was checked out.
+- A time of mine written before the clock was read: a mail to the sheets' builder stamped 2:10 PM, sent 2:08.
+
+THE REHEARSAL JOIN's red (the lead's mail of 3:17 PM; trial/t49-dry d9953bac: 22 looks, 20 found). STATED (a
+probe): the two looks are enemy_la1_brigand_crossbowman and enemy_la1_warhorn_herald, each of the form
+`tougher` on a part of its own. MINE: the roster names "Tougher tier from level 6" for each of the land's ten
+regulars and the forecast's reading of the plan's list holds no tougher form. RULED at 3:31 PM: the two
+tougher parts leave T49; THE CURE IS T50, against the knight painter's b4f8abcc (the tougher parts say the
+regular's form in the tougher tier's picture), the word agreed with him. NOT BUILT. A draft of mine in /tmp
+(not committed; STATED): with a tougher form of every regular forecast from the regulars, main's land's own
+pack reads 103.3 to 112.5 MB as sheets (today 95.8 to 97.5) and the heaviest level 159.1 to 168.6 MB (today
+151.6 to 153.5): beside the iPad's played 113.3 MB that is up to 281.9 MB of the tripwire's 290, a forecast
+that errs high (a level loads one of the two forms, PACK.md l.150).
+
 ## Dec 5, 2026, 1:39 PM MT: the six more draw calls of T48 named: the two bars of the HUD, three each
 
 A probe of mine (not committed), MEASURED once, alone 1:34 to 1:38 PM: the draw-cost check's own hundred

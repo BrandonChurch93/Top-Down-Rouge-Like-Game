@@ -307,8 +307,9 @@ export const RING_GATE = {
  *    spar over `banner` of the share once its stakes are half up.
  *  - `fall`: THE BREAK over the item's share (the scene's, over the plan's `boss_arena_band_fades_s`): each
  *    stake breaks at a moment of its own before `by` of the share and a picture of a broken stake lies at its
- *    foot from then; the banners fade out by `by`; what lies and the gates fade from `fadeFrom` to nothing at
- *    the share's end.
+ *    foot from then; a banner falls with its stakes (the lead's ruling of Dec 5, 2026, 5:23 PM MT): from a
+ *    moment of its own it comes down over `banner` of the share, and all are down by `by`; what lies and the
+ *    gates fade from `fadeFrom` to nothing at the share's end.
  */
 export const RING_WALL = {
   part: 'walls-la1',
@@ -329,7 +330,7 @@ export const RING_WALL = {
   shade: { colour: 0x141008, alpha: 0.3, wide: 0.75, deep: 0.3 },
   gateGap: 0.2,
   rise: { each: 0.4, banner: 0.25 },
-  fall: { by: 0.4, fadeFrom: 0.5 },
+  fall: { by: 0.4, fadeFrom: 0.5, banner: 0.2 },
 } as const;
 
 /**
@@ -394,11 +395,13 @@ export const PIKE_ROW = {
  *    taken by a signature drawn as spent"): it crumbles, no burst: stones, then grit.
  *  - `fadeFrom`: the share of that show from which what lies fades to nothing at its end.
  *  - `fall`: the block while it falls (game-plan/ENEMIES-bosses.md l.444, card S2: "Strike, 0.15 s: the block
- *    lands. Heavy."; l.442: "the block's shadow grows inside it"; the plan names no height and no fade). `fromL`:
- *    how far over its place the block stands at the fall's first tick; it comes down as a thing let go, faster
- *    with every step. `faint`, `fadeIn`: how much of it is there at that first tick, and the share of the fall
- *    from which it is wholly there. `shadowFrom`: the share of the lying block's shadow, in width and in
- *    darkness, that lies on the ground at the first tick; it grows evenly to the whole as the block lands.
+ *    lands. Heavy."; l.442: "the block's shadow grows inside it as the fill closes"; the plan names no height and
+ *    no share). `fromL`: how far over its place the block stands at the fall's first tick; it comes down as a
+ *    thing let go, faster with every step, and is whole from that first tick (the lead's ruling of Dec 5, 2026,
+ *    4:11 PM MT: "the faint first ticks go"). `shadowFrom`: the share of the lying block's shadow, in width and
+ *    in darkness, that lies on the ground at THE TELL'S first tick (the same ruling: "the foot item is listed
+ *    from the tells first tick ..., your painter grows the shadow through the tell"); it grows evenly to the
+ *    whole as the block lands. A PICK of the floors: a small dark spot at first, so that it is seen to grow.
  */
 export const FALLEN_BLOCK = {
   part: 'walls-la1',
@@ -408,5 +411,5 @@ export const FALLEN_BLOCK = {
   shattered: [{ heap: 0, until: 1 / 3 }, { heap: 1, until: 2 / 3 }, { heap: 2, until: 1 }],
   spent: [{ heap: 1, until: 1 / 2 }, { heap: 2, until: 1 }],
   fadeFrom: 0.8,
-  fall: { fromL: 3, faint: 0.35, fadeIn: 0.3, shadowFrom: 0.6 },
+  fall: { fromL: 3, shadowFrom: 0.2 },
 } as const;

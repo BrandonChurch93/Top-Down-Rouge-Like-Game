@@ -98,6 +98,13 @@ export interface Asked {
   spent?: number;
   word?: boolean;
   /**
+   * Of the lay `lane` alone: the look of the chevrons the page hands each lane in its tell (dev/chevron-hand.ts,
+   * chevronWordOf: `two`, `two.open`, `two.filled`, `train`, `train.open`, `train.filled`, `train.threes`,
+   * `train.lead`). Left
+   * out: the lane's two in the look the lever names. Not read with `word` false.
+   */
+  chevrons?: string;
+  /**
    * Of the lay `patch` alone: where the row's middle lies on the ground, in L from the window's middle (left
    * out: where the first pack would stand, as before), so that a sheet can show the patches on a pale and
    * on a dark piece of a land's floor; and two words the page reads, not the state (dev/patch-cast.ts):

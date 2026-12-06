@@ -1323,6 +1323,28 @@ FIVE ROWS MORE, each red first:
 - `LevelScene.setMountHealthBar?(on: boolean | null)` (`src/contracts/level-scene.ts`; the scene's words of 4:43 PM MT, the lead's ruling of 4:23 PM MT): `game-plan/GAME-PLAN-settings.md` l.32, `show_mount_health_bar`. `tests/sim/integration/level-scene-mount-bar.test.ts` (3). It is the fifth word of the player's settings on the scene.
 - `WorldItem.pose?` and `poseSince?` (`src/contracts/world.ts`, lent by the lead's row of 6:57 PM MT; the scene's ask of 7:08 PM MT): where a living body of the form `boss` is, in its owner's word, and since which tick. `pose` is a string as `state` is (the seam imports no type of the rules); the rules' `EnemyPose` fits it, held by tsc.
 - `WorldItem.state` on a dead body: the word `aloft` (the lead's row of 6:00 PM MT; the scene's ask of 6:06 PM MT). The sentence alone moved. Both in `tests/sim/contract/world-boss-pose.test.ts` (4).
-- `BossFight.entryMarks` goes in the step of the tick `endAt` (the boss roles' builder's question of 8:30 PM MT): the sentence, `entryMarksStray(fight, tick?)` and the bed's row. A PICK of the contract: the plan names no tick (`game-plan/ENEMIES-bosses.md` l.490, l.628).
+- `BossFight.entryMarks` goes in the step of the tick `endAt` (the boss roles' builder's question of 8:30 PM MT): the sentence, `entryMarksStray(fight, tick?)` and the bed's row. A PICK of the contract: the plan names no tick (`game-plan/ENEMIES-bosses.md` l.490, l.628). MEASURED 9:27 PM MT on a trial merge with the boss builder's `948f885c` (never pushed; the rides of `run-every-tick` and `run-away`, 56 calls): a giant's key is gone in the state of the tick `endAt`, as the sentence says; the helper first judged a tick late (a state holds the tick last stepped, not the one after) and was mended red first.
 
 NOT BUILT at this line: the ONE test that sets each of the five in Settings and reads it on the field (mine by the lead's ruling of 4:32 PM MT, at the join where the scene's and the app's code stand in one tree); the bed's row for the zoom's rate; the nine rows of the lead's rule of 7:56 PM MT (every test at `field_zoom_start` 0.75 and at 1.00).
+
+### The rule of 0.75 and 1.00 (the lead's rule of Dec 5, 2026, 7:56 PM MT; written 9:52 PM MT)
+
+Every test of `tests/sim/contract`, `tests/sim/loop` and `tests/sim/integration` holds with `field_zoom_start` at 0.75 and at 1.00, but for the stored rides, which are recorded anew on the trial of the round in which the data moves. MEASURED with the one line laid over `src/data/settings.json` (committed nowhere, put back) and as the data stands. No code of the game moved: each row was read to its cause first and each was the test's own bed.
+
+| the row | its cause | what holds now |
+|---|---|---|
+| `contract/crowd-in-base` | the "wide" bed was the data as it stands, asked wider than a closer row | the wide bed is laid at a view of 1 by name (`atViewOfOne` of `tests/sim/contract/field-zoom-data.ts`), and every closer row of the data's list is asked |
+| `contract/field-zoom` | the test of a state with no setting | gone with the guard (above); green at both as it stands |
+| `contract/hud-over` | a zoom of 1 asked of the data's start | that bed is laid at a view of 1 by name; ONE more test at a closer row, with no hand on the zoom (the rule reads the view) |
+| `contract/state` | the start asked 1; rest asked of the data's start | the start is read from the data; the hash's rest is laid at a view of 1 by name |
+| `integration/bed-riders` | THE DOUBT, read: the far solid's edge stood exactly a look (`view.w / 4`) from the knight's body, a tangent of two rounded lengths, which fell one way at 18 L and the other at 13.5 L. The test's place; the bed's rider is as it was | the solid stands a look and a body's breadth away |
+| `integration/field-zoom-same` | the ride with no setting | gone with the guard; green at both |
+| `integration/stored-rides` | a stored ride of the data at 1.00 | NOT mended: recorded anew later, by the lead's word. The one red at 0.75 |
+| `integration/window-own-ride` | first bodies judged against the window at 1 | judged against the rectangle shown (`state.view`), as BALANCE.md l.340 says "inside the screen"; no body of any window was inside it at 0.75 or at 1.00 |
+| `loop/gate` | a changed window asked of the view | the window is read from the base, the rectangle shown is its sides times the start read from the data |
+
+A loop in a test has a bound: three that rode a sim with none got one (`integration/settle-camera`, `loop/gate` the held clock, `contract/hazard-effect`). No fault of the RULES at 0.75 was found in these rows.
+
+### T50: the word `rider.dir` (the lead's mail of 10:05 PM MT (his ruling stamped 10:10 PM MT); written 10:08 PM MT)
+
+`Rider.dir: Vec`, the last direction ridden (`game-plan/GAME-PLAN-systems.md` l.92; addendum 036): of length 1, `(1, 0)` at a run's start, laid by `makeState`; the rider's step writes it (the rider field builder's rev), the forward weapons and the scene read it (theirs). `src/sim/contract/README.md`, its last section, says the whole of it. `riderDirStrays` is a row of the bed. The hash's rule 10 leaves the pair out while it is `(1, 0)` (a PICK), so no hash moved by this commit: the stored rides hold as they stood.

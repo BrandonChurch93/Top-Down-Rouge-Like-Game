@@ -38,3 +38,12 @@ export function withFieldZoom(given: FieldZoomGiven, data: SimData = buildData()
     tables: { ...data.tables, settings: rows as SimData['tables']['settings'] },
   };
 }
+
+/**
+ * The made data with the field's start value at the window itself (ZOOM_NONE): the bed of a test that is
+ * not about the start (the lead's rule of Dec 5, 2026, 7:56 PM MT: such a test "lays its bed at a view of 1
+ * BY NAME", so that it holds whatever the data's start value is).
+ */
+export function atViewOfOne(data: SimData = buildData()): SimData {
+  return withFieldZoom({ start: ZOOM_NONE }, data);
+}
