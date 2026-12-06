@@ -68,6 +68,8 @@ const HAIR = 1 / 100;
  * do not hold (a hundredth of the lines' own size). Not a value of the game.
  */
 export const FIT_STEP = 1 / 100;
+/** The parts a search halves by. Not a value of the game. */
+const HALVES = 2;
 /**
  * What the fitting of a card's lines came to: the card's name as bound, the share of their size its lines are
  * set at, and whether the lines would hold in the card's room at another share. A door for the tests and the
@@ -469,9 +471,33 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   const asFiled = seen === undefined ? undefined : structuredClone(card);
   let share = 1;
   let lower = layLower(card, p, lines, partner, mount, form, share);
+  // The largest share that holds (the lead's order of Dec 5, 2026, 6:56 PM MT). The lines take fewer lines as
+  // they are set smaller, and a picture, a rule and a word's least height are not set smaller with them: so the
+  // room's own proportion lands far under the largest share that holds, or creeps and never comes to one. It
+  // only FINDS a share that holds here (then halves, where it has crept); the share kept is searched between
+  // the last share that failed and the first that held, to within `FIT_STEP`.
+  let failed = share;
   for (let pass = 0; pass < FIT_PASSES && over(lower); pass++) {
+    failed = share;
     share *= (room - lower.from) / (lower.end - lower.from);
     lower = layLower(card, p, lines, partner, mount, form, share);
+  }
+  if (over(lower)) {
+    // Crept: halves, as many times at the most. Where none holds, the share stays what the proportion came to.
+    let half = share;
+    for (let pass = 0; pass < FIT_PASSES; pass++) {
+      const last = half;
+      half /= HALVES;
+      const tried = layLower(card, p, lines, partner, mount, form, half);
+      if (over(tried)) continue;
+      [failed, share, lower] = [last, half, tried];
+      break;
+    }
+  }
+  while (!over(lower) && failed - share > FIT_STEP) {
+    const between = (failed + share) / HALVES;
+    const tried = layLower(card, p, lines, partner, mount, form, between);
+    if (over(tried)) failed = between; else [share, lower] = [between, tried];
   }
   if (seen !== undefined && asFiled !== undefined) {
     const parts = cardParts(asFiled);
