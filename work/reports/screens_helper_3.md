@@ -2,6 +2,50 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## T52 FIRST ROW: (C) WHOLE, the ink rev back for a word ALONE IN THE MIDDLE OF A PLATE, with the tail rule in whole rows, the dash, the bar's fill and (iv) the seated plates (the lead's orders of 4:25, 4:47 and 4:58 AM MT, Dec 6, 2026; branch `agent/screens-3-ink`, a line of nine commits over the handed 313d6b4ff; measured sha 460ba6cb6e59ca86df4aee37ea022df91669b4db)
+
+WHY IT DID NOT RIDE T51's SECOND CUT: 870c50b92 (the first four commits) was RED in my own run: tests/ui + tests/app 4:44:43 to 4:57:04 AM, exit 1, 264 files: 263 passed, 1 failed; 3,472 tests: 3,461 passed, 4 failed (tests/ui/bar-amount.test.ts in the four windows), 2 skipped, 5 expected fail. WHAT I DID NOT RUN before I pushed 870c50b92 and told the readers: tests/ui whole on the tail rule (only its own two files). The readers 6 and 7 then measured three more faults on it, each cured below.
+
+THE ORDER: "(C) the ink rev back, with, each red first: (i) a heading that stands on an ornament keeps main's baseline [...]; (ii) the tail rule [...]; (iii) row 100: GIANT's last row no nearer its rim than on main; (iv) UPGRADES on the sideways phone moves as the upright one did"; 4:58 AM: "the cure red first: a bar's fill and a piece of the plate's own are no second word; (iv) with a painter that measures through a made pen and a made document; then ONE run of tests/ui + tests/app whole before any push".
+
+FILES OUTSIDE MY OWN IT MOVES: `src/ui/compose.ts` (lent: the mark back, the field `lift` of a text item, one call at the end of `compose`) and `src/ui/paint.ts` (lent: three sites: `- (item.lift ?? 0)` where a marked word's row is set in `word` and `beside`, and the capitals' row in `after`, the seated plate's word).
+
+WHAT IT HOLDS (a line a thing):
+- fb81e5e50 (RED): the composer's `caps` mark back as it stood in bb71e1407, and `tests/ui/caps-on-plates.test.ts` (new, mine): every carried file composed; a marked word (i) stands on a plate of the kit (the register's row of kind `plate`), in the plate's middle row to half a point, (iii) alone on it. RED, MEASURED: 28,659 marked words on no plate, 1,509 not alone, 3,026 with a tail.
+- 7913535cf (cure of (i), (iii)): `capsOnPlates` in `src/ui/strip-words.ts`, called once at the end of `compose`: the mark is taken off every word but one that stands alone in the middle of a kit plate. A heading on an ornament or on nothing, a word on a card, a box or a panel, and two words on one plate are drawn as main draws them.
+- 8d8810852 (RED) and 870c50b92 (cure): the tail rule's first make (the face's table gains `tails`: `tests/ui/fit/face-ink.py`, `src/ui/face-ink.json`); superseded by the next two.
+- eddfd6b71 (RED): the three faults of 870c50b92 as clauses: the tail rule COUNTED IN WHOLE ROWS as a reader counts them on the still (1,358 words under 2 clear rows), a dash carries the mark (619), a bar's fill takes the mark off the figure on its track.
+- the cure of the three (one commit): (a) A BAR'S FILL IS NO SECOND PLATE: a thing that is no plate and lies inside a plate with a well (the register's `well`: a bar's track) is looked through; 718 marked words stand on a track over its fill; tests/ui/bar-amount.test.ts is green again. (b) A DASH IS NOT MARKED (a word with no letter and no figure): it keeps main's line. (c) THE TAIL RULE IN WHOLE ROWS: the baseline's row as the painter rounds it, the tail's last row its outline's deepest and one faint row more (`TAIL_SOFT_PX`), the face's last whole row; under 2 clear rows the word carries a `lift` that leaves just 2. ON A PLATE TOO LOW FOR ITS LETTERS the lift ends where the word's ink (capitals' top to tail's end) stands in the middle of the face (PICK, below). The cap "never higher than main's baseline" of 870c50b92 is gone: it was reckoned wrong (the sixth and seventh readers measured the word 1 to 3 px UNDER main).
+- the RED of (iv): `tests/ui/seated-caps.test.ts` (new, mine): THE PAINTER'S REAL `word`, `seated` and `after` run in Node through A MADE PEN: PixiJS's measuring canvas (`DOMAdapter`'s `createCanvas`) and the painter's own asker of the face's line (a made `document`) both get a pen that tells the face's `rise` and `fall` (src/ui/face-ink.json) and a made width. RED, MEASURED: 219 marked words after a seat's rule drawn by their line (UPGRADES 4 px high on the computer, 5 on the iPad, 8 on the sideways phone), in 378 files of abandon_confirm, main_menu, resume_panel, save_notices.
+- the cure of (iv): `after()` of `src/ui/paint.ts` sets a marked one-line word by its capitals, less its lift, as `word` and `beside` do.
+- 460ba6cb6: the note over the expected-fail clause of `tests/ui/ink-middle.test.ts`.
+
+THE RULED EXCEPTION, the rows named (the lead, 4:09 AM: "the word is lifted just enough to clear 2 px and the row is named as that exception, no fault"). MEASURED by the test over every carried file (the lay's sums in whole rows, NOT the stills): lifted, by the plate's part: badge 11 (at most 5 px), bar.escape.track 12 (7), chip 248 (9), key.wide 8 (7), pill.dark 10 (9), pill.dark.plain 503 (8), pill.pale 62 (5), plate.boss_name 21 (7), section.pill 151 (9), section.strip 85 (7), stepper.plate 32 (7), strip.parchment 1 (1), tab 267 (2).
+A PLATE TOO LOW FOR ITS LETTERS (the ink in the middle of the face, under 2 clear rows; the KIT'S row), MEASURED by the same test: badge 3, bar.escape.track 9, chip 137, key.wide 2, pill.dark 2, pill.dark.plain 135, pill.pale 18, plate.boss_name 9, section.pill 86, stepper.plate 14.
+
+PICKS (3):
+1. A plate too low for its letters: the ink stands in the middle of the face (the lead's ruling of 4:09 AM names the lift "just enough to clear 2 px" and no case where the face cannot give it). `src/ui/strip-words.ts` `capsOnPlates`.
+2. The tail's soft row: one row under the outline's last is counted as the tail's (`TAIL_SOFT_PX`; the sixth reader's method, "faint last row counted"). Same file.
+3. A dash on a plate keeps main's line up and down: it is not marked. RULED since (the lead's ruling of 5:14 AM as the sixth reader passed it to me at 5:16: "A plate whose whole word is a dash, or any mark with no capital and no tail, is centred by its own ink, in the plate's middle; the rule of capitals to baseline is for words."). What is built is "as main has it", which both readers measured in the middle (the world map's wallet T28 B31, the strip's pills T18 B19); no rule of the dash's own ink is built, so a dash that main sets off the middle stays off. Same file.
+
+STATED, not measured on a still by me: every pixel claim above. The lay's sums are what the test holds; the readers 6 and 7 measure the stills.
+
+NOT DONE, each named:
+- a marked word is centred in its plate's BOX, not its LIT FLAT FACE. The sixth reader measured the B rows by the lit face on 870c50b92: B1 to B8, B10 to B13, B15 to B17, B19, B20 closed (0 to 2 high) with the box's middle; so no face rule is built.
+- two words on one plate (B9 BUY and its price, B14 LEVEL SELECT, B21 Skip and "+18 XP", row 100), words on cards and boxes, plateless headings, square key caps (the register calls `key.square` no plate): main's baseline.
+- B22 (BUY 280 on the computer 11.5 px left), B23 (GOLD in its head plate), row P (the XP bar under Pause on the computer): mine for T52, not begun.
+- a word made smaller to fit its room is lifted as at its whole size.
+
+UNKNOWN, a risk I name: where a binder lays a second seen word or a shape that is no bar's fill on a plate while a state shows, the plate's label is no longer alone and loses the mark for that state (a jump of a few pixels between two states). The bar's fill was such a case and is cured; no other is met in the carried files' tests; not walked on the live page.
+
+MEASURED ON 460ba6cb6 (each run alone on the machine, niced):
+- tsc --noEmit: exit 0 (5:08 AM).
+- npm run build: 5:08:33 to 5:08:47 AM, exit 0.
+- tests/ui + tests/app whole: 5:08:47 to 5:21:12 AM (742.99 s), exit 0; 265 files: 265 passed; 3,475 tests: 3,468 passed, 0 failed, 2 skipped, 5 expected fail.
+- the strip's still (`node tests/ui/strip-still.mjs`): 5:21:12 to 5:23:24 AM, exit 0: judged 198 in 4 windows at 3 Text sizes; faults 0.
+- free disk after the runs: 5,788 MB.
+NOT RUN on this sha: the whole `npm test` (plan-values --check, the folders beside tests/ui and tests/app), the page check, the join with trial/t51 586bae19.
+
 ## T51 HAND-IN, PICK (B): ONE STRIP ONE STATE, the strip left to right, Pause at one place, and no word set up and down by its capitals (the lead's rulings of 3:20, 3:23, 3:31, 4:05 and 4:09 AM MT, Dec 6, 2026; branch `agent/screens-3-ink`, code sha a75dd9911, over the merge cbe018b29 of the landed main 06f459f6 into bb71e1407)
 
 WHICH OF THE TWO: (B). The lead, 4:09 AM: "(B) the left-to-right cure of the strip and the plates WITHOUT the ink rev (the up-and-down cure waits for T52)"; "nothing rides that makes a thing worse than main". FILES OUTSIDE MY OWN IT MOVES: `src/ui/compose.ts` (G's, lent) and `src/ui/paint.ts` (lent); no carried layout, no register, no CARRY.json, no MANIFEST.json.
