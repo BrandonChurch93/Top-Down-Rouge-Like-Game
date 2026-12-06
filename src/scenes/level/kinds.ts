@@ -267,13 +267,11 @@ export interface DrawItem {
    * state's own object, read at the picture and not kept; on a dead part (`deadAt`) the word as it stood at
    * the last tick the scene saw the part alive. Undefined on a part whose maker says nothing (its painter
    * shows it as before the word) and on every other item.
-   * The contract's key for it: src/contracts/world.ts, WorldItem.stand (the contract's builder's a11d416a).
-   * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.138, "the standard tilts and falls with it", names
-   * no word of a part that lay; that key's own PICK says a dead part's item carries no `stand`, "To undo: the scene keeps the last
-   * word on the dead item"; the contract's builder asked for the scene's no): the dead part keeps its last
-   * word, for a painter "keeps no memory of how it stood" and a standard that LAY on the step its boss was
-   * killed would else be drawn standing, to tilt and fall a second time. Said to the contract's builder and
-   * the lead, Dec 6, 2026. To undo: model.ts, layDead, the one line that hands it on.
+   * The contract's key for it: src/contracts/world.ts, WorldItem.stand (the contract's builder's a11d416a,
+   * and 6b6654e5 for the dead part: "a dead part's item keeps the word of its last living tick", the scene's
+   * no of Dec 6, 2026, 1:08 AM MT to the first reading, for a painter "keeps no memory of how it stood" and
+   * a standard that LAY on the step its boss was killed would else be drawn standing, to fall a second
+   * time). To undo that half: model.ts, layDead, the one line that hands it on, and the contract's sentence.
    */
   stand: WorldItem['stand'];
   /**
