@@ -6,6 +6,84 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 LENT ROWS OF THE LEVEL UP MOMENT: the drop of the words, the flight, the detail on demand (Dec 6, 2026, 1:16 PM MT)
+
+The lead's order of 12:16 PM MT ("LENT TO YOU BY THE APPS BUILDER [...] Red first, each alone, one sha when all
+three are measured; a sheet of the built moment in the four windows with your own list of faults") and his ruling
+of 12:19 PM MT (the stage card whole on the detail on demand). Branch `agent/screens-2-lent-hand`, over my T53
+sha 21aa95ce. Files of mine: `src/ui/binders/hand-parts.ts`, `src/ui/binders/hand-detail.ts` (new), their tests.
+No line of level_up.ts, compose.ts or src/app was written.
+
+ROW A, THE DROP OF THE WORDS. RED 7d4f8a1c (tests/ui/binders/hand-words.test.ts, 8 of 9 failed). CURE 3415c92f:
+`handParts(elements, shares, steady, frame)` draws the frame's `stage`: the words LEVEL UP (the element of
+`run.card.title`) come down and pass through the sizes of `level_up_heading_scales` (read from the data), eased
+by `wordsEased` (exported: the cards builder's test of rule 3 reads it); `stage.centre` lights the top strip's
+centre. The size is the element's own `size` and its box grown about its middle: NO line of compose.ts was needed.
+ROW B, THE FLIGHT. RED a9a56544 (tests/ui/binders/hand-flight.test.ts). CURE 8e733018: by `shares.flight` one
+picture more goes from the chosen card to the slot that holds its item, else the first empty slot of its side
+(a weapon left of the strip's rule); Heal to the health bar, Gold to the gold figure; `shares.slotLit` lays the
+kit's gold ring (`styles.focus_ring`) about the slot. The fourth argument is the moment itself (`HandFrame
+{ stage?, chosen?, before? }`, which the app's `HandMomentNow` fits): a chain and Reduce Motion need who was
+chosen. The call as it stands today (three arguments) still flies a plain choice, found by the shares.
+ROW C, THE DETAIL ON DEMAND. RED 9670f71f (tests/ui/binders/hand-detail.test.ts, 3 of 6 failed) and 24fb82cb
+(1 of 6). CURES d57ad1bb, 2bda14b5, 0c3ac65e, in the new `src/ui/binders/hand-detail.ts`:
+`handDetail(elements, ctx, ui.handDetail, tell = cardTold)`, the fact as the apps builder ruled it
+(`{ card: number } | { tool: string } | null`). A CARD: a sheet laid last, over its card and its tags, in the
+card's own frame, never shorter than the card: its name, `New` or `Rank {from} to {to}`, its element, every
+stat line (src/ui/card-lines.ts), the STAGE CARD WHOLE where the rules' door (`cardTold(...).mount`) says the
+pick brings a stage (a rule, `card.mutation.stage`, the stage's name, its one line; no figure in name or line),
+the evolve line. A TOOL: the kit's `tooltip` over the tool's top edge: `run.card.help_<tool>` and, where the tool
+is `off`, `run.card.tool_dim_used`. Every line is set as the bound card sets its own; no size is typed.
+
+WHAT THE APPS BUILDER WRITES (two lines of level_up.ts, his): `handParts(elements, moment?.parts, steady, moment)`
+and `handDetail(elements, ctx, ui.handDetail)` after it. Told him at 12:53 PM MT (the first); the second is in
+this hand-in.
+
+MEASURED on 0c3ac65e (the code of this head; the commit over it holds this file only):
+`npx vitest run tests/ui/binders`: 89 files, 89 passed; 728 passed, 5 expected fail, 2 skipped, 0 failed (run on
+2bda14b5; after it only hand-detail.ts and its test moved, and on 0c3ac65e hand-detail, hand-flight, hand-words
+and hand-parts ran again: 4 files, 35 passed). `npx tsc --noEmit`: exit 0. `node tools/plan-values.mjs --check`:
+exit 0. `npm run build`: exit 0. NOT RUN: the whole `npm test` (the lead's rule of the disk), tests/ui outside
+binders, tests/app.
+
+THE SHEETS (scratch, not committed; mailed): /tmp/one/hand/sheet-{wide,ipad,phoneUpright,phoneSideways}.jpg,
+six stills a window (the hand at rest, the entrance at the words' drop, the choice with the icon in flight,
+Reduce Motion's lit slot, the sheet of a card with the stage card, the caption of Skip), made by
+/tmp/one/sheet-hand.py, which PROVES that each still differs from the hand at rest and that no two are the same.
+STATED, NOT THE APP'S: the stills are of a SCRATCH build (level_up.ts with the two call lines above, built to
+/tmp, the file restored; the committed tree never held them), the shares set by the probe's hand (the schedule
+is on the apps builder's head, not this one), the stage card by a fact the probe said (Fire, stage 1).
+
+PICKS (10): W1 the easing (`wordsEased`), W2 the room of the drop, W3 only the word drops, W4 the size by the
+element's own size; F1 who is chosen, F2 where it lands, F3 the card keeps its picture, F4 the straight way,
+soft; D2 the sheet as wide as its card, from its tags down, never shorter; D3 the stage card stands in the place
+of `run.card.mutation_line` on the sheet; D4 before the widths have come a line stands as its pattern; D5 the
+dimmed reason is the spent charge's alone; D6 the caption over the tool's top edge.
+
+MY LIST OF FAULTS (seen in the sheets and known of the code):
+1. The sheet says its lines plainly, at the left, with no picture, no pips, no evolve partners' icons: it reads
+   as a note, not as a card. On today's layout the card already says all of it, so the sheet adds only the stage
+   card; its worth comes with 037's cards of one line.
+2. The stage card's name is set no larger than its line, and its word no smaller: the plan's rooms (11, 16, 13)
+   are in src/data/provenance only, and I typed none.
+3. On 037's narrow cards (113 pt upright) a sheet of the card's width will be too narrow: a row for the day
+   those layouts stand.
+4. The sheet of a short card (the phones' rows) is taller than its card and lies over the next card's top.
+5. `run.card.tool_dim_hold`, `_banish`, `_skip` (a tool that cannot act) are not said: no fact of the rules
+   gives it; the binder works out no rule.
+6. The detail STRIP (focus of a mouse, keys, a controller; rule 4, rule 8) is not drawn: the order named the
+   sheet from `ui.handDetail`. No fact of the focus is given.
+7. The flight's way is straight: on the phones it passes over the picture of the card above it.
+8. The chosen card keeps its own picture while a copy flies (F3).
+9. In a chain the slot already shows the item before the icon lands; from the flight's end to the choice's end
+   nothing flies.
+10. The computer's files at Text size 125% and 150% lay no build strip: nothing flies there.
+11. Only the word drops; the banner's plate, crest and counter stand as laid (W3). The drop is counted in the
+    file's units and is exact in the four reference windows.
+12. The caption of a tool lies over the foot of the card above it (computer, iPad) or over the tool beside it
+    (upright phone).
+13. The sweep of light, the rays and the sparks are not in these rows. The layout is still the old one.
+
 ### G2 T53, ONE head: 4d6be7c2 + the third helper's f957cb44 + the calm frame without Skip (Dec 6, 2026, 12:33 PM MT)
 
 The lead's words of 11:54 AM MT ("the calm frame of the chest's show (Reduce Motion, 21 steps) draws the Skip of
