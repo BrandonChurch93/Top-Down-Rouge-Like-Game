@@ -32,7 +32,7 @@ const lands = typeof a.lands === 'string' ? a.lands.split(',') : ['LA1'];
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/teeth';
 const PAGE = '/src/world/marks/dev/pack.html';
 const SET = typeof a.set === 'string' ? a.set : 'sheet';
-if (!['sheet', 'clip'].includes(SET)) { console.error(`teeth still: there is no set "${SET}": sheet, clip`); process.exit(1); }
+if (!['sheet', 'clip', 'wired'].includes(SET)) { console.error(`teeth still: there is no set "${SET}": sheet, clip, wired`); process.exit(1); }
 // The shares of the tell the sheet shows; those it shows at a row's far end; those inside Reduce Motion's steps.
 const SHARES = [0, 10, 25, 50, 75, 100];
 const ENDS = [75, 90, 100];
@@ -52,6 +52,14 @@ for (const pc of STEPS) {
   SHOTS.push([`plain-${nn(pc)}`, { marks: 'tell', share: pc / 100 }]);
   SHOTS.push([`reduce-${nn(pc)}`, { marks: 'tell', share: pc / 100, reduce: true }]);
 }
+// The set `wired` (round T52): each still twice, the word handed BY HAND on the page (what the sheets show)
+// and the word IN THE STATE with nothing handed (what the game draws once the maker writes it), and the two
+// must be one picture byte for byte; `today` beside them must be another.
+const PAIRS = [];
+for (const pc of [25, 50, 100]) PAIRS.push([`tell-${nn(pc)}`, { marks: 'tell', share: pc / 100 }]);
+PAIRS.push(['end-90', { marks: 'tell', share: 0.9, end: true }]);
+PAIRS.push(['reduce-70', { marks: 'tell', share: 0.7, reduce: true }]);
+PAIRS.push(['live', { marks: 'live' }]);
 // The film's pictures of the lord alone, before the tell and after the rows hurt.
 const BEFORE = 24;
 const AFTER = 30;
@@ -115,6 +123,31 @@ try {
         const size = statSync(at(file)).size;
         facts.push({ file, land, window: name, width, height, name: said.name, hz, tellTicks: said.tell, stampTicks: said.stamp, before: BEFORE, after: AFTER, pictures: asks.length, seconds: asks.length / hz, enemies, bytes: size });
         console.log(`teeth still: ${file} ${width}x${height}, ${asks.length} pictures at ${hz} a second (${BEFORE} before, ${said.tell} of the tell, ${said.stamp} held, 1 live, ${AFTER} after), ${enemies} bodies, ${size} bytes`);
+        continue;
+      }
+      if (SET === 'wired') {
+        const still = async (ask) => {
+          const before = await page.evaluate(() => window.packDev.teethHanded());
+          await page.evaluate((q) => window.packDev.load(q), { land, lay: 'teeth', pack: 'none', lord: true, ...ask });
+          const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
+          const handed = (await page.evaluate(() => window.packDev.teethHanded())) - before;
+          return { bytes, handed, sha: createHash('sha256').update(bytes).digest('hex') };
+        };
+        for (const [shot, ask] of PAIRS) {
+          const hand = await still(ask);
+          const wired = await still({ ...ask, wired: true });
+          const today = await still({ ...ask, word: false });
+          if (wired.handed !== 0) throw new Error(`${shot}: the page handed ${wired.handed} lanes by hand on the wired still`);
+          if (ask.marks === 'tell' && hand.handed === 0) throw new Error(`${shot}: the page handed no lane by hand`);
+          if (hand.sha !== wired.sha) throw new Error(`${shot}: the word in the state draws another picture than the word by hand (${wired.sha.slice(0, 16)}, ${hand.sha.slice(0, 16)})`);
+          const differs = today.sha !== wired.sha;
+          // In the tell the teeth must show; the strike wears none.
+          if (ask.marks === 'tell' ? !differs : differs) throw new Error(`${shot}: the wired still ${differs ? 'differs from' : 'is'} today's`);
+          const file = `${OUT}/${land}-${name}-wired-${shot}.png`;
+          writeFileSync(at(file), wired.bytes);
+          facts.push({ file, land, window: name, width, height, shot, wiredIsByHand: true, differsFromToday: differs, bytes: wired.bytes.length, sha256: wired.sha.slice(0, 16), todaySha256: today.sha.slice(0, 16) });
+          console.log(`teeth still: ${file} ${width}x${height}: the word in the state and the word by hand are one picture (sha256 ${wired.sha.slice(0, 16)}); today's ${differs ? 'is another' : 'is the same'} (${today.sha.slice(0, 16)})`);
+        }
         continue;
       }
       for (const [shot, ask] of SHOTS) {

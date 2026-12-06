@@ -82,7 +82,9 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   const swept = asked.lay === 'sweep' && asked.word !== false ? sweepCardOf(asked.sweep ?? 'V1') : null;
   sweepsOver(swept ? swept.turn : null, asked.edge, swept ? { ...(asked.part === true ? { full: swept.full } : {}), reduce: asked.reduce === true } : {});
   // A lane's teeth by hand (dev/teeth-hand.ts): asked of the lay `teeth` alone, and not with `word` false.
-  teethOver(asked.lay === 'teeth' && asked.word !== false, asked.reduce === true);
+  // `wired`: the word stands in the state and nothing is handed by hand; Reduce Motion is then the scene's own.
+  teethOver(asked.lay === 'teeth' && asked.word !== false && asked.wired !== true, asked.reduce === true);
+  scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;

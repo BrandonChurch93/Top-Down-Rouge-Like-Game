@@ -209,8 +209,12 @@ export interface Asked {
    * `end` true: the window looks at the far end of the row at the screen's right, where the ring's rim would
    * be. Read by the page and not the state (dev/teeth-hand.ts): with `word` false the rows are handed as the
    * game hands them today (the fill alone); `reduce` true, with Reduce Motion's bit.
+   * `wired` true (round T52; the lead's ruling of Dec 6, 2026, 5:23 AM MT: "THE WORD teeth IS WIRED"): the
+   * rows carry the contract's word `teeth` in the STATE, as their maker writes it from that round, the page
+   * hands nothing by hand, and `reduce` true turns the scene's own Reduce Motion on.
    */
   end?: boolean;
+  wired?: boolean;
 }
 
 /**
@@ -480,7 +484,7 @@ export function packState(asked: Asked, aspect: number): PackState {
     // The rider stays where the fixture put him: the gap's middle lies a little up the screen from him.
     const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
     const middle = { x: rider.x, y: rider.y - card.gap * TEETH_LAY.rider };
-    const laid = layTeeth(state, data, parseLevelId(state.meta.start.level).land, card, { middle, tick, live: asked.marks === 'live', share: asked.share ?? 0 });
+    const laid = layTeeth(state, data, parseLevelId(state.meta.start.level).land, card, { middle, tick, live: asked.marks === 'live', share: asked.share ?? 0 }, asked.wired === true ? 'teeth' : undefined);
     if (asked.marks === 'none') state.hazards.length = 0;
     // The row at the screen's right, and the lord up the gate line from the gap, facing down it.
     const right = laid.ends[0]!.x > laid.ends[1]!.x ? laid.ends[0]! : laid.ends[1]!;
