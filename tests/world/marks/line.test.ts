@@ -40,6 +40,11 @@ const STEP_SHARE = 1 / 5;
 const DEEP_SHARE = 0.3;
 const REACH = 0.25;
 const TELL_T = 0.4;
+// A map's wall of the test's own, in L: how far over the mark's middle its near side lies, half its depth and
+// half its length.
+const WALL_OVER = 0.2;
+const WALL_DEEP = 3;
+const WALL_LONG = 30;
 
 const N = paintNumbers();
 const W = widths(N, POINT_L, true);
@@ -332,6 +337,36 @@ describe('the line of a mark that is cut (addendum 029 rule 7; WorldItem.hole an
       }
       expect(faults).toEqual([]);
       expect(past).toBeGreaterThan(0);
+    });
+
+    // The lead's ruling of Dec 6, 2026, 12:02 and 12:04 AM MT (a Demolition Sapper's fuse circle past the upper
+    // wall of land 1's level 3, its pale line running on over the wall's face): "the pale line is cut at a maps
+    // wall as the paint is"; "the scene hands the map walls as boxes in WorldItem.paintCut.boxes on the LINES
+    // item alone". The painter's half: a line's item with such a box lays nothing in the wall's body.
+    it(`${shape} with a map's wall among paintCut.boxes: nothing of the line lies in the wall's body, and beside it the line is the whole line's`, () => {
+      const bare = { ...base, form: 'live', t: 1, liveAt: LIVE_AT } as WorldItem;
+      const c = cardOf(bare);
+      // The test's own: a wall along x whose near side crosses the mark a little above its middle; its body
+      // lies up the screen from there, deeper than the mark reaches, and longer than the mark is wide.
+      const side = c.y - WALL_OVER;
+      const paintCut = { boxes: [{ x: c.x - WALL_LONG, y: side - WALL_DEEP, x2: c.x + WALL_LONG, y2: side - WALL_DEEP, size: WALL_DEEP, size2: WALL_LONG + WALL_DEEP, angle: 0 }] };
+      const mark = { ...bare, paintCut } as WorldItem;
+      const line = lineOf(mark, LATER);
+      const whole = lineOf(bare, LATER);
+      expect(line).not.toEqual(whole);
+      // Between its round ends, which lie far off the mark, the wall's body is this box (the capsule's two long sides).
+      const body: LaidBox = { x0: c.x - WALL_LONG, y0: side - WALL_DEEP * 2, x1: c.x + WALL_LONG, y1: side };
+      const seen = held(mark, whole, line, body);
+      expect(seen.inside, 'places in the wall\'s body were asked').toBeGreaterThan(0);
+      expect(seen.deep, 'places of the line beside the wall were asked').toBeGreaterThan(0);
+      expect(seen.clear).toBeGreaterThan(0);
+      // The whole line did run on into the wall's body: the test would hold nothing of a mark that never reached it.
+      const was = reader(whole);
+      let ranOn = 0;
+      for (const [x, y] of grid(c, REACH, W.pale * STEP_SHARE)) if (inBox(body, x, y, BESIDE) && was(x, y) > 0) ranOn++;
+      expect(ranOn).toBeGreaterThan(0);
+      // And the first listing with the same word ends its pale edge there too: the line is that edge, part for part.
+      expect(line).toEqual(lastOf(laid(hazard, mark, LATER).parts, N.edge));
     });
 
     it(`${shape} with a hole and a maker's box: both lines end at the box`, () => {
