@@ -10,8 +10,9 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { capsOf, capsOnPlates, faceRows, headWords, pairWords, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, pairWords, paintedClear, slotsClear, statWords, stripWords, tallPlates, wordInk, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
+import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
@@ -123,7 +124,7 @@ export interface Line { from: { x: number; y: number }; to: { x: number; y: numb
 
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -845,6 +846,13 @@ function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
 
 /** A hair of a layout point: what a sum of floats may lose, not a number of the game. */
 const HAIR = 1e-3;
+/**
+ * THE BAND OF A CUT EDGE FOLLOWS THE SCROLL (the lead's word of Dec 6, 2026, 10:44 AM MT, by the mail of the builder
+ * of Victory and Defeat): the ending of the name of a band laid over a window's cut edge. An element named
+ * `<name>` + this ending whose list holds a window named `<name>` (a list cut at its top and foot, `clip: "y"`), laid
+ * after that window, is drawn only while rows lie under the window.
+ */
+export const FADE_OF = ' fade';
 
 /**
  * An item carried with the list or the window that holds it: its box, the part of it in sight, the point it is
@@ -1004,11 +1012,17 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // taller plate where the name needs two lines (the lead's order of Dec 5, 2026, 7:55 PM MT; `platedWords`):
   // a copy of the file's top row, in the file's own units, before anything is laid. Every other file is as carried.
   const roomsOf = options.rooms ?? ((piece: Piece, rect: Rect): PlateRooms | null => plateRooms(COMMITTED, piece, rect));
+  // Before anything else: where a card or its seal would lie on a slot of the top strip, no slot of the strip is laid
+  // (the lead's order of Dec 6, 2026, 10:06 AM MT; src/ui/strip-words.ts `slotsClear`): the carry's own way at that window's other Text sizes.
   // Then the words of the run's top strip take the clear rooms of their plates and are set by their ink (the
   // lead's rule of Dec 5, 2026, 10:01 PM MT; src/ui/strip-words.ts `stripWords`): the plates' inner edges are
   // the committed register's (`clearOf`), as the rooms above; a file with no word of the strip is as it was.
+  // A plate whose row of the register names how many times its word's size it stands high is laid so, its top edge kept
+  // (the lead's rulings of Dec 6, 2026, 7:21 AM MT on the strip "Escaping"; src/ui/strip-words.ts `tallPlates`): the figure is the row's `words_tall`, read here and typed nowhere.
+  const tallOf = (el: LayoutElement): number | null => (rowOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 })?.row as { words_tall?: number } | undefined)?.words_tall ?? null;
+  const tall = tallPlates(slotsClear(carried), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
   const plated = platedWords(
-    carried,
+    tall,
     (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
     (el, box) => roomsOf({ part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box),
   );
@@ -1027,14 +1041,24 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // Then a word and the figure after it with its icon stand, as one group, in the middle of their plate (the
   // lead's rule of a word in its box, Dec 6, 2026, 1:50 AM MT, point 2; the sixth reader's row B22; `pairWords`):
   // by their ink, the letters' width by the widths' table, the icon as the committed register shapes it.
-  const paired = pairWords(stats, (el) => {
+  const wideIn = (el: LayoutElement): number | null => {
     const said = saidOf(el);
     const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
     return said === null || el.size === undefined || measure === null ? null : measure(said, sizeAt(el, stripped));
-  }, sidesIn, (el) => (el.icon === undefined || el.icon_h === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: 1 }, el.icon_h)));
+  };
+  const paired = pairWords(stats, wideIn, sidesIn, (el) => (el.icon === undefined || el.icon_h === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: 1 }, el.icon_h)));
   // Then a plate's own word that keeps the same room at both ends stands in the middle of the plate (the same
   // rule, points 1, 5 and 6; the sixth reader's row B23; `headWords`): by its ink.
-  const file = headWords(paired, sidesIn);
+  // Then the pieces on both sides of a line frame's word stand with it, as one group, in the middle of the frame
+  // (the same rule, point 2, on the lesson's plate; the lead's order of Dec 6, 2026, 8:40 AM MT, row (4); `lineGroups`).
+  // An icon alone in its box is laid in a square of its `icon_h` (else half its box's height) about the box's middle, as drawn below, and is as
+  // wide there as the register lays its picture (a tall picture does not fill the square across: the lesson's mouse; the lead's ruling (C) of
+  // Dec 6, 2026, 10:35 AM MT on the sixth reader's row C12, the mouse plates 2.0 px right of the middle between the frame's inner rims).
+  const aloneWide = (part: string, side: number): number => {
+    const drawn = layPart(COMMITTED, { part, pt: 1 }, { x: 0, y: 0, width: side, height: side });
+    return drawn.kind === 'whole' ? drawn.width : side;
+  };
+  const file = lineGroups(headWords(paired, sidesIn), wideIn, sidesIn, (el) => (el.icon === undefined || saidOf(el) !== null || !Array.isArray(el.box) ? null : { part: iconPart(el.icon), side: aloneWide(iconPart(el.icon), el.icon_h ?? el.box[3]! / 2) }));
   const items: Item[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
@@ -1060,6 +1084,15 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     return inner;
   };
 
+  // THE BAND OF A CUT EDGE FOLLOWS THE SCROLL (`FADE_OF`): a band named for a window of its own list, laid after it, is spent (not drawn) when no row
+  // lies under that window: the window does not scroll (it laid no `Scroll`), or it stands at its end (what is left of its way is under a hair).
+  function spentFade(el: LayoutElement, home: readonly LayoutElement[]): boolean {
+    if (!el.name.endsWith(FADE_OF)) return false;
+    const of = el.name.slice(0, -FADE_OF.length);
+    if (!home.some((other) => other !== el && other.name === of && other.clip === 'y')) return false;
+    const list = scrolls.find((sc) => sc.name === of && sc.place !== true);
+    return list === undefined || list.over - list.at < HAIR;
+  }
   function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null; words: boolean } = { ink: null, label: null, grey: false, piece: null, words: false }): void {
     if (el.hidden === true) return;
     const first = items.length;
@@ -1349,7 +1382,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const dead = dim ? deadInk(state) : null;
     // The sample hits of a made-up field are never drawn (`SAMPLE_HIT`).
     const madeUpField = top && el.bleed === true && el.dim === undefined && el.children !== undefined;
-    for (const child of el.children ?? []) if (!(madeUpField && child.name.startsWith(SAMPLE_HIT))) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
+    for (const child of el.children ?? []) if (!(madeUpField && child.name.startsWith(SAMPLE_HIT)) && !spentFade(child, el.children!)) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
@@ -1461,7 +1494,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     if (el.rotate !== undefined && el.rotate !== 0) tellTurn(items, first, el.rotate, { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 });
   }
 
-  for (const el of file.elements) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
+  for (const el of file.elements) if (!spentFade(el, file.elements)) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
   readFaces(items, plainFaces);
   // A stepper at an end: the arrow of that end takes no press (its id ends in the end's name, STEPPER_ENDS).
   const spent = (f: { el: LayoutElement; id: string }): boolean => f.el.role === 'stepper' && ((f.el.at_start === true && f.id.endsWith(`:${STEPPER_ENDS[0]}`)) || (f.el.at_end === true && f.id.endsWith(`:${STEPPER_ENDS[STEPPER_ENDS.length - 1]}`)));
@@ -1487,11 +1520,30 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT; src/ui/strip-words.ts `capsOnPlates`), and a word
   // on a tail's line is lifted clear of the foot of its plate's lit face (his ruling of 6:41 AM MT, ONE PLATE, ONE
   // LINE); the word on a lit plate's empty twin (a plate painted dead) stands on the lit plate's line.
-  capsOnPlates(items, {
+  const plateWords: PlateWords = {
+    screen: carried.screen_id,
     plate: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
     well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
     dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),
     face: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    ground: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect, true) : null),
+    ends: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceEnds(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    across: (item) => {
+      const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;
+      return drawn !== null && drawn.kind === 'whole' ? { left: drawn.x, right: drawn.x + drawn.width } : { left: item.rect.x, right: item.rect.x + item.rect.width };
+    },
+  };
+  capsOnPlates(items, plateWords);
+  // A key cap on the plate ends the word's room: the word stands in the middle between the inner rim of the plate's lit
+  // flat face and the cap (the lead's ruling (A) of Dec 6, 2026, 10:35 AM MT, the computer's tool row; `capRooms`).
+  capRooms(items, plateWords);
+  // Then an icon and its word that stand alone in the middle of a plate are one group by their ink (the lead's
+  // rule of a word in its box, point 2; his order of Dec 6, 2026, 9:11 AM MT, (b); `besideInk`): by the kit's
+  // whole picture of the icon. An icon of a plate's seat stands in its socket (src/ui/seat.ts) and is no group.
+  const seat = seatOf(COMMITTED)?.seat.icons ?? [];
+  besideInk(items, (icon) => {
+    const row = rowOf(COMMITTED, icon.piece)?.row;
+    return row === undefined || row.bleed !== undefined || row.turned === true || seat.includes(icon.piece.part) ? null : iconWidth(COMMITTED, icon.piece, icon.h);
   });
   return { items, controls, scrolls };
 }
