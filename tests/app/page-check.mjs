@@ -33,7 +33,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'press' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'press' || only === 'taken' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -2836,6 +2836,129 @@ try {
         `${name}: press: files of the land's pack are asked for at or after the ride's first step (the level after, fetched ahead), and the land's own before it: ${JSON.stringify(ahead)}`);
       say(faults.length === 0, `${name}: press: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
       await context.close();
+    }
+  }
+  // THE PRESS WAS TAKEN (the lead's rulings of Dec 5, 2026, 8:37 and 8:39 PM MT, ROW A: "a mark that the press
+  // was taken, in the kits language, from the first frame after the press until the field stands (the pressed
+  // RIDE held down and a quiet line that fills as the files come, no new screen)"; "Add to its test: the mark
+  // stands on the first frame after the press and never goes backward"). The built page in the four windows,
+  // driven (it draws when asked), the press a mouse's own through the page's listeners: every file of a land's
+  // pack is held on its way from the press on, the picture is drawn as it stands, and the mark is read from
+  // the page (`window.game.taken()`) and from the picture's own pixels; then the files are let through one by
+  // one. And once by the clock in the page's own window: the mark is on the picture two pictures after the press.
+  if (only === null || only === 'taken') {
+    const RIDE = 'menu.title.ride';
+    /** The check's own patience, in ms: the Title, the asking, the ride. No number of the game. */
+    const [TITLE_MS, ASK_MS, RIDE_MS] = [20000, 30000, 60000];
+    /** The folders of the built site that hold a pack.json and are no land's: the kit, the shared pack, the single pictures. */
+    const NOT_LANDS = ['ui', 'common', 'items', 'pictures'];
+    const lands = packs.filter((pack) => !NOT_LANDS.includes(pack));
+    const landFile = new RegExp(`assets/(${lands.join('|')})/`);
+    /** How many px of a box differ between two pictures of one size. */
+    const differ = (a, b, box) => {
+      let n = 0;
+      const [x0, y0] = [Math.max(0, Math.floor(box.x)), Math.max(0, Math.floor(box.y))];
+      const [x1, y1] = [Math.min(a.width, Math.ceil(box.x + box.width)), Math.min(a.height, Math.ceil(box.y + box.height))];
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        const i = (y * a.width + x) * 4;
+        if (a.data[i] !== b.data[i] || a.data[i + 1] !== b.data[i + 1] || a.data[i + 2] !== b.data[i + 2]) n += 1;
+      }
+      return n;
+    };
+    const shot = async (page, file) => { const bytes = await page.screenshot(file === null ? {} : { path: file }); return decodePng(new Uint8Array(bytes)); };
+    const hits = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+    if (lands.length === 0) {
+      console.log('page-check: NOTE  taken: the built site holds no land\'s pack, so no press waits for a land (OWED on this machine)');
+    } else {
+      for (const [name, size] of [...windows, ['live', null]]) {
+        const driven = size !== null;
+        const view = driven ? { width: size.width, height: size.height } : { width: 1280, height: 720 };
+        const context = await browser.newContext({ viewport: view, deviceScaleFactor: 1 });
+        const page = await context.newPage();
+        const faults = [];
+        page.on('pageerror', (e) => faults.push(String(e.message)));
+        const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+        const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
+        const held = [];
+        let holding = false;
+        await page.route(landFile, (route) => { if (holding) held.push(route); else void route.continue(); });
+        // By the clock: what the mark showed at every picture of the page, a change a line.
+        if (!driven) await page.addInitScript(() => {
+          window.__taken = [];
+          const look = () => {
+            const g = window.game;
+            if (g !== undefined && typeof g.taken === 'function') {
+              const t = g.taken();
+              const line = t === null ? null : t.share;
+              if (window.__taken.length === 0 || window.__taken.at(-1) !== line) window.__taken.push(line);
+            }
+            requestAnimationFrame(look);
+          };
+          requestAnimationFrame(look);
+        });
+        await page.goto(driven ? `${site.url}?mode=capture&scene=game&window=${name}` : `${site.url}?mode=live`);
+        await run(async () => { await window.showcase.ready; });
+        if (driven) await run(async () => { await window.game.draw(); });
+        const titled = await until((id) => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === id && c.enabled), TITLE_MS, RIDE);
+        // The Title as it stands before the press: its controls in the page's own px, and its picture.
+        const title = await run(() => {
+          const c = document.getElementById('stage');
+          const r = c.getBoundingClientRect();
+          const [kx, ky] = [r.width / c.width, r.height / c.height];
+          return { kx, ky, left: r.left, top: r.top, controls: window.game.controls().filter((k) => k.enabled).map((k) => ({ id: k.id, x: r.left + k.x * kx, y: r.top + k.y * ky, width: k.width * kx, height: k.height * ky })) };
+        });
+        const ride = title.fault ? undefined : title.controls.find((k) => k.id === RIDE);
+        if (!titled || ride === undefined) { say(false, `${name}: taken: the Title stands with RIDE: ${JSON.stringify({ titled, title }).slice(0, 300)}`); await context.close(); continue; }
+        const before = await shot(page, stills ? `${out}/taken--${name}--before.png` : null);
+        holding = true;
+        await page.mouse.click(ride.x + ride.width / 2, ride.y + ride.height / 2);
+        const asking = await until(() => window.game.core.asking() === true, ASK_MS);
+        // THE FIRST PICTURE AFTER THE PRESS: driven, it is drawn here and now; by the clock, the page's own second picture.
+        const first = driven
+          ? await run(() => { window.game.drawNow(); return { taken: window.game.taken(), screen: window.game.screen().id, live: window.game.controls().filter((k) => k.enabled).length, tick: window.game.state()?.clock.tick ?? null }; })
+          : await run(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done({ taken: window.game.taken(), screen: window.game.screen().id, live: window.game.controls().filter((k) => k.enabled).length, tick: window.game.state()?.clock.tick ?? null })))));
+        const after = await shot(page, stills ? `${out}/taken--${name}--first.png` : null);
+        const t = first.fault ? null : first.taken;
+        const bar = t === null || t.bar === null ? null : { x: title.left + t.bar.x * title.kx, y: title.top + t.bar.y * title.ky, width: t.bar.width * title.kx, height: t.bar.height * title.ky };
+        say(asking && t !== null && t.control === RIDE && t.pressed === true && bar !== null && first.screen === 'title' && first.live === 0 && first.tick === null,
+          `${name}: taken: on the first picture after the press the mark stands: RIDE in the kit's pressed state and the bar under it, the Title still the screen, nothing of it to be pressed, no ride begun: ${JSON.stringify({ asking, first }).slice(0, 420)}`);
+        if (bar !== null) {
+          const inside = bar.x >= 0 && bar.y >= 0 && bar.x + bar.width <= view.width && bar.y + bar.height <= view.height;
+          const under = bar.y >= ride.y + ride.height && bar.x >= ride.x && bar.x + bar.width <= ride.x + ride.width;
+          const on = title.controls.filter((k) => hits(bar, k)).map((k) => k.id);
+          say(inside && under && on.length === 0,
+            `${name}: taken: the bar stands whole in the window, under RIDE's foot inside RIDE's width, and on no control of the Title: ${JSON.stringify({ bar, ride, inside, under, on })}`);
+          const [inBar, inRide] = [differ(before, after, bar), differ(before, after, ride)];
+          say(inBar > 0 && inRide > 0,
+            `${name}: taken: the picture itself shows it: px that differ from the Title before the press, in the bar's box ${inBar}, in RIDE's box ${inRide}, on the whole picture ${differ(before, after, { x: 0, y: 0, width: before.width, height: before.height })}`);
+        }
+        // THE FILES COME, one let through at a time: the share the bar shows and the width of its fill never go backward.
+        const shares = t === null ? [] : [{ share: t.share, fill: t.fill }];
+        holding = false;
+        let ended = false;
+        for (const end = Date.now() + RIDE_MS; !ended && Date.now() < end;) {
+          const route = held.shift();
+          if (route !== undefined) await route.continue().catch(() => undefined);
+          await page.waitForTimeout(route === undefined ? 100 : 20);
+          const now = await run((driven) => { if (driven) window.game.drawNow(); const t = window.game.taken(); return t === null ? null : { share: t.share, fill: t.fill }; }, driven);
+          if (now === null) ended = true;
+          else if (!now.fault && (shares.length === 0 || shares.at(-1).share !== now.share)) shares.push(now);
+        }
+        if (stills && shares.length > 1) await page.screenshot({ path: `${out}/taken--${name}--come.png` }).catch(() => undefined);
+        const forward = shares.every((s, i) => i === 0 || (s.share >= shares[i - 1].share && s.fill >= shares[i - 1].fill));
+        const within = shares.every((s) => s.share >= 0 && s.share <= 1 && (bar === null || s.fill <= t.bar.width));
+        say(shares.length > 0 && forward && within,
+          `${name}: taken: as the land's files are let through the share shown never goes backward, nor the fill's width, and neither passes the whole: ${JSON.stringify(shares.map((s) => [Number(s.share.toFixed(4)), Number(s.fill.toFixed(2))]))}`);
+        // THE FIELD STANDS: the mark is gone and the ride has begun.
+        if (driven) await run(async () => { await window.game.draw(); });
+        const begun = await until(() => window.game.state() !== null && window.game.taken() === null, RIDE_MS);
+        const seen = driven ? null : await run(() => window.__taken);
+        const live = driven || (Array.isArray(seen) && seen.every((line, i) => i === 0 || line === null || seen[i - 1] === null || line >= seen[i - 1]) && seen.some((line) => line !== null) && seen.at(-1) === null);
+        say(ended && begun && live,
+          `${name}: taken: the mark is gone when the field stands${driven ? '' : `, and by the page's own pictures it went forward only and ended: ${JSON.stringify(seen).slice(0, 200)}`}: ${JSON.stringify({ ended, begun, screen: await run(() => window.game.screen().id) })}`);
+        say(faults.length === 0, `${name}: taken: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+        await context.close();
+      }
     }
   }
 } finally {
