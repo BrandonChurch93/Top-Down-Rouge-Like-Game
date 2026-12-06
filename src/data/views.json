@@ -12371,6 +12371,66 @@
       "unit": "",
       "value": 1
     },
+    "sound_attack_once_window_s": {
+      "raw": "one play for an attack inside 0.05 s however many bodies it strikes",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.05
+    },
+    "sound_cleared_fade_ms": {
+      "raw": "a tell sound whose attack is cleared fades out in about 80 ms and is not cut",
+      "readFromProse": true,
+      "unit": "ms",
+      "value": 80
+    },
+    "sound_effect_voices_max": {
+      "raw": "at most 16 effect voices beside the music and one ambience bed",
+      "readFromProse": true,
+      "unit": "",
+      "value": 16
+    },
+    "sound_gem_ticks_per_s_max": {
+      "raw": "the gem tick is held to about ten a second",
+      "readFromProse": true,
+      "unit": "",
+      "value": 10
+    },
+    "sound_hit_row_voices_max": {
+      "raw": "at most 3 voices for a hit row",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
+    },
+    "sound_mount_effects_max": {
+      "raw": "About three mount effects sound at once",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
+    },
+    "sound_same_enemy_family_voices_max": {
+      "raw": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound",
+      "readFromProse": true,
+      "unit": "",
+      "value": 2
+    },
+    "sound_same_interface_voices_max": {
+      "raw": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
+    "sound_same_weapon_voices_max": {
+      "raw": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
+    },
+    "sound_skipped_fade_ms": {
+      "raw": "the sounds of the Moments skipped fade out in about 80 ms and are not cut",
+      "readFromProse": true,
+      "unit": "ms",
+      "value": 80
+    },
     "stampede_lane_wide_L": {
       "raw": "Fodder or Light, lane 2 L wide",
       "readFromProse": true,

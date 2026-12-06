@@ -2,6 +2,32 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 5:57 PM MT: DV67: the numbers of the sound's rules on how many sounds play at once, as ten values of the prose, one child over DV66, for T50
+
+MOVES src/data/MANIFEST.json: data set 649de8013197f27347f17d14a93a499d3dc5302326ee6bfc0334902f260072d5 (DV66) to 19a839cb560990fe0ff0e4f6bab99e86ecf9a2cc052b668738cfc6863c59640d. One child over DV66 0b5f1a50a41141398737c7489da72d489703569f, a rev that moves the data alone, by the lead's orders of Dec 5, 2026, 2:00 PM and 5:44 PM MT; asked by the sound builder (3:01 PM MT).
+
+- THE TEN VALUES (MEASURED in src/data/views.json, `prose`; each read by `proseNumber(name)`; provenance game-plan/SOUND.md at the line named, by rows 132 to 139 of `pipeline/views.where.tsv`):
+  1. `sound_effect_voices_max` = 16 (l.164, "at most 16 effect voices beside the music and one ambience bed")
+  2. `sound_same_weapon_voices_max` = 3 (l.165)
+  3. `sound_same_enemy_family_voices_max` = 2 (l.165)
+  4. `sound_same_interface_voices_max` = 1 (l.165; one row of three names: "at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound")
+  5. `sound_hit_row_voices_max` = 3 (l.166)
+  6. `sound_attack_once_window_s` = 0.05, unit s (l.166)
+  7. `sound_cleared_fade_ms` = 80, unit ms (l.167, "a tell sound whose attack is cleared fades out in about 80 ms and is not cut")
+  8. `sound_gem_ticks_per_s_max` = 10 (l.170, the plan's word "ten")
+  9. `sound_mount_effects_max` = 3 (l.170, the plan's word "three")
+  10. `sound_skipped_fade_ms` = 80, unit ms (l.1543, the row R025 of the sound list: "the sounds of the Moments skipped fade out in about 80 ms and are not cut")
+- THE NAMES are the where file's: the plan gives these numbers no name in code marks. Nine are the sound builder's stand-ins, kept, but for ONE CHANGE: the fade is `sound_cleared_fade_ms`, not `_s`, because the plan writes 80 ms and the data never turns a unit by hand (the reader divides, as src/app/open.ts does for `window_rest_ms`).
+- A DECISION (what, why, file and line): the sound builder asked ONE row for l.167 "and l.1543". I made TWO values. Why: the two lines are two rules of the plan (a tell sound whose attack is cleared, game-plan/SOUND.md l.167; the sounds of skipped Moments, l.1543) that write the same length; no line of the plan says they are one number, so nothing ties them (no `agrees_with`), and a change of one in the plan moves one value and stops nothing. A wrong pick costs one name.
+- RED FIRST, MEASURED before the rows: `tests/data/sound-voice-budget.test.ts`: 3 failed of 3 ("pipeline/views.where.tsv: rows that read the sound file: expected 0 to be greater than 0").
+- GREEN, MEASURED after the rows: `npm run data` exit 0, 206 node tests pass, 0 fail, 0 settings that differ; ADDITIVE: the values of the prose 168 to 178, 10 added, 0 gone, 0 changed; no other view changed and the views' keys the same; settings.json byte for byte the same (1,295); data:check 0; plan-values 0; touch-wordings 0; tsc 0; measure-places 747 rows, 0 moved; assets-rows 834 rows, 0 twice.
+- THE TEST types neither a name nor a number: the names are the where file's rows of the sound file; each value is one number that the plan's words at its line write (in digits or as a word), above 0; a value with a unit is named by that unit, a value without is a whole number of at least one; the list lines the values come from stand under one heading and open with one label of the plan.
+- MY NARROW LIST WITH tests/sound, MEASURED 5:51:01 to 5:57:14 PM MT, nothing beside it (tests/tools, tests/data, tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/ui/line-break.test.ts): 105 files, 104 passed, 1 failed; 930 tests passed, 1 failed, 1 skipped. The one red is the trial head's own (tests/tools/parts-painted.test.ts, as in DV65's block). tests/sound on this tree is green whole.
+- NO CODE reads the ten (STATED by the sound builder: SOUND 36 reads them by name; until then his tests hold made numbers).
+- NOT IN THE DATA, said so that no one looks for them: the rest of the part's rules hold no number (which sound wins, the seven groups of priority by their order, "one tick a step", "a flood of gems is one sound"). The seven groups are a list of words, not asked.
+- NOT RUN yet (UNKNOWN): the whole suite, the build, the host check: a whole run alone on this sha follows this push.
+- Free disk at this stamp: 7.1G of 25 GB.
+
 ## Dec 5, 2026, 5:47 PM MT: DV66: the chase of the floating touch stick as a value of the prose (`touch_stick_chase_beyond_radii`), one child over DV65
 
 MOVES src/data/MANIFEST.json: data set 935d04c05f8abc43f229c342408f84e1187ce38062397a750dfaea64da2fe77d (DV65) to 649de8013197f27347f17d14a93a499d3dc5302326ee6bfc0334902f260072d5. One child over DV65 de0833ada12c9783b90a8f6e29762fb195bd8fa5, apart from the voice rows, by the lead's order of Dec 5, 2026, 5:44 PM MT; asked by the apps builder (5:09 PM MT).
