@@ -6,6 +6,62 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T52 row 1: THE WIDER ROWS BY THE BINDER, red first (Dec 6, 2026, 5:59 AM MT)
+
+RULED (the lead, Dec 6, 2026, 5:37 AM MT): "THE WIDER ROWS BY THE BINDER (the ring's two boxes take their left
+edge and width from the standard file of the same family and Text size), red first, T52; no file of the composer."
+
+Commits over 2d520126 (the table's report on 034351b2):
+- abc1205a7e RED FIRST: tests/ui/binders/results-ring-wide.test.ts alone. MEASURED on 2d520126's code: 3 failed,
+  2 passed of 5 (294 parts not at the form's left edge and width in 42 lists; 80 out of place, the first a
+  hairline reaching out of its row in a window; 20 of 42 lists in a window the binder made, 10 faults of the
+  case "only where the form's own rows ask a name another line too").
+- fb6d3cba3e THE CURE: src/ui/binders/results.ts alone (`boxesOfTheForm`, called at the head of `bindResults`;
+  one line of `layRing`). MEASURED: 5 passed of 5.
+
+WHAT IT DOES. Where a file of the ring composes no window about a part of its two boxes (the computer's and the
+iPad's at Text 100: READ by the test, 2 files, 42 lists of 252) and its form's file (defeat_standard of the same
+family and Text size) holds the same parts in the same shapes with no window either: the gold box, its strip,
+its lines, its total, the damage box and its head take the left edge and the width of the form's part, down to
+their last part, and keep their top and height; the rows' list takes the form's left edge and width, and each
+row grows as wide (its name's box by what the row grew, its damage moved right by it, the lit line and the
+hairline as wide; the rule stays). The panel, the stats and the buttons stand as the ring's file has them.
+READ in the two files: the computer's rows 614 to 673.5 units wide, its gold box 636.5 to 577; the iPad's rows
+364 to 379, its gold box 380 to 365.
+
+MEASURED by the two tests (tests/ui/binders/results-ring-wide + results-ring-rows, 11 passed of 11):
+- the lists of the ring in a window the binder made: 20 of 252 before, 8 of 252 now, all at Text 100: the
+  computer's at 7 digits 2; the iPad's at 5 digits 1, at 6 digits 2, at 7 digits 3. These are the 8 of the ONE
+  TABLE below: the short form (c), ruled 5:45 AM MT, is their cure (T52 row 3, not built: addendum 040 first).
+- 0 parts out of place; 0 lists scroll where the form's own rows ask no name another line;
+- CONTROL: the 10 files of the ring that compose a window (210 lists, 1,071 parts): 0 moved.
+
+PICKS (3; none in work/PICKS.md, the lead writes it at the landing):
+1. WHICH FILES (the ruling names none): a file of the ring that composes no window about a part of its two
+   boxes, whose form composes none either and holds every part in the same shapes. LR494 (2)(h) "At 100% nothing
+   scrolls" is the ruling's ground; above Text 100 the composer's windows are laid for the file's own widths
+   (the iPad's at Text 125 holds its gold lines in a window): those 10 files stay as composed.
+2. THE ROW IN THE WIDER LIST (no line of the plan lays it): the name's box takes all the row grew, the damage
+   moves right by it, the row's grounds that span it grow as wide, the rule stays; `layRing` then lays the row
+   about its own words as before.
+3. A HAIRLINE IN A WINDOW (found by the red test: the row's hairline kept its width where the row gave the bar
+   its room, and reached out of its row): a ground that spans the row is narrower by what the row is; the rule
+   is none (one line of `layRing`).
+
+THE STILLS (not committed: two sheets by mail, 323,560 B and 505,601 B). /tmp/ring/stills.mjs rides seed 1 to
+the defeat inside the first boss's ring in the built game, in the computer's and the iPad's windows; before is
+the build of 2d520126's code, after of fb6d3cba. /tmp/wide/sheet.py PROVES the two differ before it writes
+(STATED by its own line, no test holds it: wide 473,070 px differ in the box (556, 465, 1839, 897); iPad
+762,407 px in (422, 651, 1950, 1250)). SEEN on both sheets: the gold box narrower, the damage box wider and
+further left, its rows, lit line and figures to the same right edge; the buttons and the stats where they were.
+
+MEASURED on fb6d3cba3e (this clone, Dec 6, 5:47 to 5:59 AM MT): `npx tsc --noEmit` 0; `npm run build` 0;
+`npx vitest run tests/ui tests/app`: 264 files passed, 3,512 passed, 0 failed, 4 expected fail, 4 skipped
+(715 s). The whole `npm test` NOT RUN (the lead's rule of the disk).
+
+NOT DONE: the short form (row 3, after addendum 040); the standard's rows laid as the ring's (row 2, next, red
+first); ONE CHEST (i) (row 4). C's move between two sizes of the chest is dropped, not owed (the lead, 4:31 AM MT).
+
 ### G2 ONE TABLE for the lead: the short form of a weapon's total, by script, NOT BUILT (Dec 6, 2026, 5:41 AM MT)
 
 ASKED (the lead, 5:37 AM MT): for each of the 8 lists the wider rows leave and both windows, does it close (a) with
