@@ -175,11 +175,24 @@ describe('the hatchet on its lane', () => {
     }
   });
 
-  // WAITS ON THE SHEETS BUILDER'S WORD `upToTimes` (ruled yes by the lead at 4:21 AM MT for T52, as a sha of his
-  // own: "write the word into no part.json yet"): the packer of this main makes a frame at the sharpest window's
-  // px for 1 L with the view not drawn in, so at the closer start views the frame is drawn larger than itself.
-  // The day the part says the word this test passes, `it.fails` turns red, and the word `fails` goes.
-  it.fails('is never drawn larger than the frame the pack makes of it, at the closest start view in the sharpest window, with the Area a knight starts with', () => {
+  // THE WORD OF THE CLOSER CUT (pipeline/art/PACK.md, The closer view; on main since T51): this part's manifest says
+  // `"size": { ..., "closer": "field_zoom_start" }`, so the packer cuts the frame at the pack's size over the game's
+  // own start of the view and that view draws it at its own pixels. THE LEAD, Dec 6, 2026, 5:29 AM MT: "the bound
+  // is held at field_zoom_start (0.75, the game's own start) ... the 0.67 test stays an expected fail under its
+  // name until Brandon picks a start under 0.75."
+  const PX_AT_START = sharpest().pxPerL / settingNumber('field_zoom_start');
+
+  it('is never drawn larger than the frame the pack makes of it, at the game\'s own start of the view (field_zoom_start) in the sharpest window, with the Area a knight starts with', () => {
+    const p = body(lay(ON_LANE));
+    expect(p.sx * PX_AT_START).toBeLessThanOrEqual(F!.wPx);
+    expect(Math.abs(p.sy) * PX_AT_START).toBeLessThanOrEqual(F!.hPx);
+    expect(CLOSEST).toBeLessThanOrEqual(settingNumber('field_zoom_start'));
+  });
+
+  // AN EXPECTED FAIL UNDER ITS NAME (the lead's ruling above): at the least of the start views a player may be
+  // given (field_zoom_start_choices) the frame is drawn larger than itself. The day Brandon picks a start under
+  // field_zoom_start's, the part's word names it, this passes, `it.fails` turns red, and the word `fails` goes.
+  it.fails('EXPECTED FAIL until Brandon picks a start under field_zoom_start: is never drawn larger than the frame the pack makes of it at the least of field_zoom_start_choices in the sharpest window, with the Area a knight starts with', () => {
     const p = body(lay(ON_LANE));
     expect(p.sx * PX_AT_CLOSEST).toBeLessThanOrEqual(F!.wPx);
     expect(Math.abs(p.sy) * PX_AT_CLOSEST).toBeLessThanOrEqual(F!.hPx);

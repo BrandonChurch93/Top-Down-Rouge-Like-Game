@@ -166,9 +166,18 @@ describe('the glaive on its lane', () => {
     expect(p.sy * PX_AT_CLOSEST).toBeLessThanOrEqual(flight.size[1]!);
   });
 
-  // WAITS ON THE SHEETS BUILDER'S WORD `upToTimes` (ruled yes by the lead at 4:21 AM MT for T52, as a sha of his
-  // own: "write the word into no part.json yet"): see the same test of the hatchet (hatchets.test.ts).
-  it.fails('is never drawn larger than the frame the pack makes of it, at the closest start view in the sharpest window, with the Area a knight starts with', () => {
+  // THE WORD OF THE CLOSER CUT (`"closer": "field_zoom_start"` in this part's manifest) and the lead's ruling of
+  // Dec 6, 2026, 5:29 AM MT: see the same two tests of the hatchet (hatchets.test.ts).
+  const PX_AT_START = sharpest().pxPerL / settingNumber('field_zoom_start');
+
+  it('is never drawn larger than the frame the pack makes of it, at the game\'s own start of the view (field_zoom_start) in the sharpest window, with the Area a knight starts with', () => {
+    const p = body(lay(item(FAR)));
+    expect(p.sx * PX_AT_START).toBeLessThanOrEqual(F!.wPx);
+    expect(p.sy * PX_AT_START).toBeLessThanOrEqual(F!.hPx);
+    expect(CLOSEST).toBeLessThanOrEqual(settingNumber('field_zoom_start'));
+  });
+
+  it.fails('EXPECTED FAIL until Brandon picks a start under field_zoom_start: is never drawn larger than the frame the pack makes of it at the least of field_zoom_start_choices in the sharpest window, with the Area a knight starts with', () => {
     const p = body(lay(item(FAR)));
     expect(p.sx * PX_AT_CLOSEST).toBeLessThanOrEqual(F!.wPx);
     expect(p.sy * PX_AT_CLOSEST).toBeLessThanOrEqual(F!.hPx);
