@@ -5,6 +5,36 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 75: A SHEET, NO REV. THE FALLEN KNIGHT ON DEFEAT CUT FREE OF HIS OWN GROUND, WITH A SHADOW OF HIS OWN, BESIDE TODAY'S MATTE; FOUR WINDOWS ON PAVING AND ON GRASS (written 12:50 PM MT by the clock, Dec 6, 2026); stills from the build of agent/world-kit a5a07c9c, which holds main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee. NOTHING WIRED, NOTHING OF THE PACK MOVED
+
+By the lead's row of 11:42 AM MT. A sheet rides in no round.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the fallen knight on Defeat today and cut free of his own ground with a shadow of his own, the four windows on paving and on grass, not approved, main 7e5612b0 - 2635x4686.webp (1,816,008 B). Script: assets-src/ui-kit/proof_defeat_free.py. RECIPE.md, KIT 75.
+
+- THE CUT. Every colour is a px of the picture Brandon picked, not scaled, not painted. The alpha alone is new: whole where the knight (cloak, armour, plume, both hands) and his sword stand, nothing where the picture's grass, the horse and the fallen foe stand. NO PICTURE WAS GENERATED AND NO TAKE WAS MADE: the outline is the answer of a net that tells a thing from its ground (IS-Net, isnet-general-use.onnx, sha256 60920e99..., run on this machine; not in the repo). The two answers are committed (assets-src/ui-kit/free/knight.matte.png, sword.matte.png), so the pieces are made again with no net.
+- THE SHADOW is no px of the picture: the knight's own outline blurred by 5 px, dropped 2 px right and 4 down, dark 0.55 at its darkest; it goes to nothing 6 px before a piece's side. All four measures are MINE.
+- THE MEGABYTES (MEASURED by `pieces`): the cut with the sword stays 410 x 194: 318,160 B loaded, as today (the same box of the picked picture, so the layouts lay it where they lay it today). The upright phone's cut: today 410 x 141 (231,240 B), and its box ends 4 px over the foot of the knight's hand (the knight stands in the picked picture from y 425 to 563, the box ends at 559); cut free 410 x 153 (250,920 B, 19,680 B more), which holds the hand and the shadow whole. THIS IS HOW I READ "a larger cut for the upright phone".
+- MEASURED by the script before the sheet was written (today's still against the cut-free one, a row a floor and a window; the two differ in each of the 8):
+  paving, LA1.5's ring: the computer 74,112 px in x 2 to 502, y 422 to 658; the iPad 30,611 in x 21 to 343, y 699 to 851; the upright phone 197,920 in x 205 to 974, y 182 to 444; the sideways phone 24,495 in x 178 to 465, y 504 to 639.
+  grass, LA1.1: the computer 73,956; the iPad 30,484; the upright phone 198,234; the sideways phone 24,371; in the same boxes.
+- THE STILLS: `node tools/views.mjs screens-run --only still5,still6,still7,still8` and `npm run view -- --replay replays/la1-1-death.json --tick 13039 --window all` (the replay's last step on this main; the page said the screen defeat/defeat_standard in the four windows). A FIRST SET at tick 9458 (KIT 68's tick) showed the ride's HUD and no Defeat: my script refused the sheet ("do not differ"), and the set was made again. Exits 0.
+- LOOKED (my eye, the sheet at its own px): on the paving no green patch and no straight edge is left; on the grass the knight reads as lying in it. No green rim on his outline at 200 percent.
+- MY FAULT LIST, in the rows of kit/FAULTS.md (I grade nothing and close nothing):
+
+| # | View | Place | Kind | Grave | Crop | Seen on | State | Note |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Defeat in LA1.5's ring, upright phone, cut free | the knight whole | parts pass through each other | not graded | the sheet, row 3 | a5a07c9c with the trial pieces | open | with no ground of his own the knight lies over the ring's wall, its palisade and a banner of the field: a man as long as a wall. The place is the layout's; the green patch hid it |
+| 2 | Defeat on LA1.1, computer and iPad, cut free | under the sword's hilt and at the cloak's foot | parts pass through each other | not graded | the sheet, rows 5 and 6 | the same | open | pickups of the stilled field (blue gems) show where the picture's grass covered them |
+| 3 | Defeat, upright phone, cut free | the knight whole | does not match the approved picture | not graded | the sheet, rows 3 and 7 | the same | open | the higher cut is laid whole in the same place, so the knight is drawn about a twelfth smaller than today (141 of 153); with the sword about a quarter smaller (141 of 194) |
+| 4 | Defeat in LA1.5's ring, every window, cut free | under the knight | effect too weak | not graded | the sheet, rows 1 to 4 | the same | open | the shadow is faint on the dimmed dark paving; on the grass it reads |
+| 5 | Defeat, every window, cut free | about the knight | empty or unfinished area | not graded | the sheet, every row | the same | open | the horse and the fallen foe of the picked picture are gone with its ground: he lies alone with his sword |
+
+  Looked for and NOT FOUND: a px of the picture's ground left on the outline; a hard side of the piece's box; a change of the panel, a word or the seal.
+- QUESTIONS, each with my pick (I build nothing on them before the lead's look): (a) the upright phone's cut: the knight alone, 410 x 153 (my pick), or the cut with the sword (drawn a quarter smaller in today's place); (b) the shadow as drawn (my pick) or darker for the paving.
+- WIRING, WHEN RULED: the two pieces made by a kind of assets-src/ui-kit/pieces/make.py from the two committed answers, red first in tests/world/kit/ui_kit.test.ts, the pack a commit of its own; the upright phone's cut changes its size, so its row of the register and the fit's record move (250,920 B against 231,240).
+- NOT RUN for this commit: any test, tsc, the build, the 21 checks. RUN: npm run marks, exit 0, last line "marks: PASS  1015 pictures read of this tree (1006 named by a row of ASSETS.md, 9 with no row) ..." (the two grey answers and the sheet are not among the pictures it reads). PICK: no row of ASSETS.md for the two answers until a piece made of them is in the pack (they ship nowhere).
+
+
 ## KIT 74: A SHEET, NO REV. THE TALL NAME PLATE OF A BOSS WHOLE AND WITH A SHORT RUN, BESIDE TODAY, FOUR WINDOWS (written 12:33 PM MT by the clock, Dec 6, 2026); stills made on agent/world-kit aef01078, which holds main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee. NOTHING MADE, NOTHING WIRED, NOTHING OF THE PACK MOVED
 
 By the lead's order of 11:42 AM MT ("NEXT: YES, the short cut of the tall name plate (megabytes), a sheet beside today first") under the ruling of 5:18 AM MT (THE BOUND) and of 5:47 AM MT.
