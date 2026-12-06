@@ -1170,8 +1170,13 @@ try {
     // window needs 11"; src/ui/hud-top.ts): of the files of the boss's bar's layouts and the HUD's own, those
     // asked for before the Title stood are this window's family's at the page's Text size, and no other's.
     const family = await run(() => window.game.layout().family);
-    const barFiles = others.filter((o) => o.after <= first).map((o) => o.url.split('/').pop()).filter((file) => /^(bar_[a-z_]+|hud_wave)_(computer|ipad|sideways_phone|upright_phone)(_t\d+)?-[^.]*\.js$/.test(file));
-    const notMine = barFiles.filter((file) => !new RegExp(`^(bar_[a-z_]+|hud_wave)_${family}-[^.]*\\.js$`).test(file));
+    // The build names a script of the layouts by the seam it is cut at (vite.config.ts): one a layout file
+    // (`bar_giant_computer-<hash>.js`), or one a family, Text size and screen (`layouts-computer-boss_bar-<hash>.js`,
+    // the sheets builder's cut of Dec 6, 2026). Both are read, so the line holds on either cut.
+    const FAMILIES = '(computer|ipad|sideways_phone|upright_phone)';
+    const barFile = (family, sized) => new RegExp(`^((bar_[a-z_]+|hud_wave)_${family}${sized}|layouts-${family}${sized}-(boss_bar|hud))-[^.]*\\.js$`);
+    const barFiles = others.filter((o) => o.after <= first).map((o) => o.url.split('/').pop()).filter((file) => barFile(FAMILIES, '(_t\\d+)?').test(file));
+    const notMine = barFiles.filter((file) => !barFile(family, '').test(file));
     say(typeof family === 'string' && barFiles.length > 0 && notMine.length === 0,
       `parts: of the layouts of the top bars ${barFiles.length} were asked for before the Title stood (${bytesOf(barFiles.map((file) => `assets/${file}`))} bytes), each of the ${family} at the page's Text size; of another family or size: ${notMine.length}${notMine.length ? ` (${notMine.slice(0, 4).join(', ')} ...)` : ''}`);
     const SAMPLED = 30;
