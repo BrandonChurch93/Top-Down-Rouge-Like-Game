@@ -61,25 +61,6 @@ const MOMENT_PX = 2;
 const LINE = ink as unknown as { rise: number; fall: number };
 const FACES = (ink as unknown as { weights: Record<string, { caps: number; tails: Record<string, number> } | undefined> }).weights;
 const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; face?: [number, number, number, number]; flat?: [number, number] } | undefined> }).parts;
-/** The plates of the kit a word with a tail stands on at some moment of the carried files (src/ui/tail-plates.json), by their part. */
-const TAIL_PLATES = new Set((tailPlates as unknown as { parts: string[] }).parts);
-/** A word a tail can stand in: it holds a small letter (one with a capital of its own). */
-const canTail = (text: string): boolean => [...text].some((ch) => ch !== ch.toUpperCase());
-/**
- * A COUNTED WORD (the lead's ruling D3 of 8:08 AM MT: "a plate whose every word is known to carry no tail (a counted pill "N of M", "Level N") stands by its capitals in the face's
- * middle, over and under equal within 1 px: no lift for a tail it never shows"): a word that holds a figure and no letter with a tail. Its letters are its count's own, the same at every moment.
- */
-const FIGURE = /\p{N}/u;
-/**
- * THE COUNTED PLATES, by screen (the carried file's own `screen_id`) and part (src/ui/tail-plates.json `counted`): the plates of a screen whose every word of small letters, at every moment of the carried files, is a counted word.
- * (The pill of a boss's tags holds a count at one moment and a tag's own word at another, and a tag may hold a tail: it is no counted plate and keeps its one line.)
- */
-const COUNTED = new Set(Object.entries((tailPlates as unknown as { counted: Record<string, string[]> }).counted).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
-/** By screen and part, of the plates a tail stands on at some moment: whether every word of small letters seen on it holds a figure and no tail. */
-const smalls = new Map<string, boolean>();
-/** The counted words of small letters on plates a tail stands on at some moment, alone in their rows; and those of them that are lifted. */
-let counted = 0;
-const countedLifted: string[] = [];
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 const midY = (r: { y: number; height: number }): number => r.y + r.height / HALF;
 
@@ -136,9 +117,6 @@ let overFill = 0;
 const low: string[] = [];
 /** (ii) a lift with no need: lifted, and more than 2 rows clear under a tail (or past the face's first row and past main's line on a plate too low). */
 const high: string[] = [];
-/** (iii) the same two faults of a word that holds no tail itself: it does not stand on the line a word with a tail would. */
-const lowBare: string[] = [];
-const highBare: string[] = [];
 /** The words lifted, by their plate's part; and those of them that hold no tail themselves. */
 const lifted = new Map<string, number>();
 let liftedBare = 0;
@@ -149,13 +127,13 @@ const lacks = new Map<string, Map<number, number>>();
 /** The most a word on each is lifted, in the window's pixels. */
 const farthest = new Map<string, number>();
 /** A LIT PLATE AND ITS EMPTY TWIN: the words alone in the middle of a piece that is no plate, of the size and in the box of a marked word on a plate of the kit of that size; and those of them not on that word's line. */
-/** The plates a marked word with a tail stands on, by part: what src/ui/tail-plates.json must hold. */
-const tailed = new Set<string>();
-/** Words lifted in a row where no word can hold a tail: a lift with no need. */
+/** Words lifted in a row where no word holds a tail: a lift with no need (the lead's ruling of 9:11 AM MT). */
+/** The marked words that hold no letter with a tail, alone in their rows or with their like. */
+let tailless = 0;
 const needless: string[] = [];
-/** Words in capitals and figures only, or on a plate no tail stands on at any moment, that keep the middle where a tail would be short of 2 rows, by plate. */
+/** Words with no tail that keep the middle where a tail, had they one, would be short of 2 rows, by plate. */
 const spared = new Map<string, number>();
-/** By window, plate as laid and letters' size: a word that stands on a tail's line and a word that keeps the middle (capitals and figures), where one plate and size holds both at two moments. */
+/** By window, plate as laid and letters' size: a word that holds a tail and a word that holds none, where one plate and size holds both at two moments. */
 const both = new Map<string, { judged: string; kept: string }>();
 let twins = 0;
 const twinless: string[] = [];
@@ -163,10 +141,8 @@ const twinless: string[] = [];
 const moments = new Map<string, { least: number; most: number; at: string; files: Set<string> }>();
 let tails = 0;
 /** A marked word alone on its plate, as its row is judged: its baseline's row after its lift; whether it holds a tail itself; and by the face's deepest tail at its size, where the plate's face is told: the rows clear under that tail, and the rows of the face over the capitals' first. */
-interface InRow { told: string; part: string; /** Whether the word stands on its plate's line of a tail: it holds a tail, or it holds a small letter and its plate carries a tail at some moment. */ judged: boolean; base: number; /** The baseline's row on the line main draws the word on (the painter's `lineBox` and `wordPlace`, the face's rise and fall). */ main: number; lift: number; own: boolean; line: { clear: number; over: number } | null }
+interface InRow { told: string; part: string; /** Whether the word stands on its plate's line of a tail: it holds a letter with a tail itself (the lead's ruling of 9:11 AM MT). */ judged: boolean; base: number; /** The baseline's row on the line main draws the word on (the painter's `lineBox` and `wordPlace`, the face's rise and fall). */ main: number; lift: number; own: boolean; line: { clear: number; over: number } | null }
 const rowsOf = new Map<string, InRow[]>();
-/** The words of the file in hand that are counted words on a plate a tail stands on at some moment (D3). */
-const rowsCounted = new Set<InRow>();
 /** The rows of two words or more, counted; and those whose baselines are not one row. */
 let evenRows = 0;
 const uneven: string[] = [];
@@ -235,7 +211,7 @@ beforeAll(async () => {
         const caps = face.caps * item.sizePx * fit;
         const base = Math.round(midY(item.rect) + caps / HALF) - lift;
         const own = [...item.text].some((ch) => face.tails[ch] !== undefined);
-        if (own) { tails += 1; tailed.add(plate.piece.part); }
+        if (own) tails += 1; else tailless += 1;
         if (lift > 0) {
           lifted.set(plate.piece.part, (lifted.get(plate.piece.part) ?? 0) + 1);
           farthest.set(plate.piece.part, Math.max(farthest.get(plate.piece.part) ?? 0, lift));
@@ -250,11 +226,7 @@ beforeAll(async () => {
         const unit = item.unit ?? 1;
         const line = item.sizePx * Math.max(item.lineHeight, 1);
         const main = paint.wordPlace(item.rect, 'center', 'middle', 0, paint.lineBox(line, 1, { ascent: 0, content: line }, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit }), fit).y;
-        const word: InRow = { told, part: plate.piece.part, judged: own || (canTail(item.text) && TAIL_PLATES.has(plate.piece.part) && !COUNTED.has(`${file.screen_id} ${plate.piece.part}`)), base, main, lift, own, line: null };
-        if (canTail(item.text) && TAIL_PLATES.has(plate.piece.part)) {
-          smalls.set(`${file.screen_id} ${plate.piece.part}`, (smalls.get(`${file.screen_id} ${plate.piece.part}`) ?? true) && !own && FIGURE.test(item.text));
-          if (COUNTED.has(`${file.screen_id} ${plate.piece.part}`)) rowsCounted.add(word);
-        }
+        const word: InRow = { told, part: plate.piece.part, judged: own, base, main, lift, own, line: null };
         row.push(word);
         // ONE PLATE AT TWO MOMENTS: how far under its plate's top the baseline stands, by window, plate and letters' size.
         const like = [file.shape, word.judged ? 'on a tail\'s line' : 'in the middle', plate.piece.part, plate.piece.state ?? '', plate.rect.height, item.rect.y - plate.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ');
@@ -308,11 +280,10 @@ beforeAll(async () => {
           if (Math.max(...bases) !== Math.min(...bases)) uneven.push(`${row.map((w) => `${w.told} at y ${w.base}`).join(', ')} on ${row[0]!.part}: ${Math.max(...bases) - Math.min(...bases)} px between baselines`);
         }
         const lined = row.filter((w): w is InRow & { line: NonNullable<InRow['line']> } => w.line !== null && w.judged);
-        // A row with no word on a tail's line: capitals and figures, or plates no tail ever stands on. It keeps the middle; where a tail would be short there, it is counted by plate.
+        // A row with no word that holds a tail: it keeps the middle; where a tail would be short there, it is counted by plate.
         if (lined.length === 0) {
           for (const w of row) {
-            if (rowsCounted.has(w)) { counted += 1; if (w.lift > 0) countedLifted.push(`${w.told} on ${w.part}: lifted ${w.lift} px`); }
-            if (w.lift > 0) needless.push(`${w.told} on ${w.part}: lifted ${w.lift} px, and no word of its row can hold a tail`);
+            if (w.lift > 0) needless.push(`${w.told} on ${w.part}: lifted ${w.lift} px, and no word of its row holds a tail`);
             if (w.line !== null && w.line.clear < CLEAR_PX) spared.set(w.part, (spared.get(w.part) ?? 0) + 1);
           }
           continue;
@@ -325,7 +296,7 @@ beforeAll(async () => {
         // until the capitals' top is on the face's first row": on such a plate the capitals' first row is the face's first (or, unlifted, over it already), or the word stands on main's line where that is higher.
         const onFirst = nearest.line.over === 0 || (nearest.lift === 0 && nearest.line.over < 0);
         for (const w of lined) {
-          const [lows, highs] = w.own ? [low, high] : [lowBare, highBare];
+          const [lows, highs] = [low, high];
           if (w.line.clear < CLEAR_PX) {
             // NOTHING WORSE THAN MAIN: a tail short of its 2 rows hangs no lower than on main's line.
             if (w.own && w.base > w.main + HAIR) lower.push(`${w.told} on ${w.part}: ${w.line.clear} clear rows under its tail, its baseline at y ${w.base}, on main's line at y ${w.main}`);
@@ -344,7 +315,6 @@ beforeAll(async () => {
         }
       }
       rowsOf.clear();
-      rowsCounted.clear();
     }
   }
 }, CAPS_MS);
@@ -378,26 +348,17 @@ describe('a word is set up and down by its capitals only where it stands alone i
 
   it('(i) and (ii) ONE PLATE, ONE LINE, of a word with a tail: 2 rows of the lit flat face or more are clear under the tail with the capitals in the middle, exactly 2 where the word is lifted; on a plate too low for its letters the capitals\' top stands on the face\'s first row, or the word on main\'s line', () => {
     console.log(`caps-on-plates: words lifted to leave a tail 2 clear rows, by their plate: ${[...lifted.entries()].sort().map(([part, count]) => `${part} ${count} (at most ${farthest.get(part)!.toFixed(1)} px)`).join(', ') || 'none'}`);
-    console.log(`caps-on-plates: THE PLATES THAT BREAK THE RULE: under 2 clear rows on a plate that is not too low: ${low.length + lowBare.length}; lifted with no need: ${high.length + highBare.length}${[...low, ...lowBare, ...high, ...highBare].slice(0, SHOWN).map((f) => `\n  ${f}`).join('')}`);
+    console.log(`caps-on-plates: THE PLATES THAT BREAK THE RULE: under 2 clear rows on a plate that is not too low: ${low.length}; lifted with no need: ${high.length}${[...low, ...high].slice(0, SHOWN).map((f) => `\n  ${f}`).join('')}`);
     console.log(`caps-on-plates: THE KIT'S ROWS, a plate too low for its letters (under 2 clear rows with the capitals on the face's first row or over it): ${[...short.entries()].sort().map(([part, count]) => `${part} ${count} (${[...(lacks.get(part) ?? new Map<number, number>()).entries()].sort((a, b) => a[0] - b[0]).map(([rows, n]) => `${rows} short: ${n}`).join(', ')})`).join(', ') || 'none'}`);
     expect(told(low)).toEqual(told([]));
     expect(told(high)).toEqual(told([]));
   }, CAPS_MS);
 
-  it('(iii) a word with no tail, on a plate a tail stands on at some moment, stands on the line a word with a tail would: by the face\'s deepest tail at its size 2 rows or more are clear with the capitals in the middle, exactly 2 where it is lifted', () => {
-    console.log(`caps-on-plates: words with no tail of their own lifted onto their plate's line: ${liftedBare}`);
-    expect(liftedBare).toBeGreaterThan(0);
-    expect(told(lowBare)).toEqual(told([]));
-    expect(told(highBare)).toEqual(told([]));
-  }, CAPS_MS);
-
-  it('a lift with no need comes back: a word in capitals and figures only, or on a plate no tail stands on at any moment, keeps the middle unless a word of its row is lifted', () => {
-    console.log(`caps-on-plates: words that keep the middle where a tail, could one come, would be short of 2 rows (capitals and figures, or a plate no tail stands on), by plate: ${[...spared.entries()].sort().map(([part, count]) => `${part} ${count}`).join(', ') || 'none'}`);
+  it('A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead\'s ruling of 9:11 AM MT: "line (ii) binds a plate only where the word carries a letter with a tail"; the seventh reader\'s rows 310 and 311, the one large strip\'s name 3 px over the middle): it is lifted only where a word of its row holds a tail', () => {
+    console.log(`caps-on-plates: marked words with no tail of their own: ${tailless}; of them lifted with a word of their row that holds one: ${liftedBare}`);
+    console.log(`caps-on-plates: words that keep the middle where a tail, had they one, would be short of 2 rows, by plate: ${[...spared.entries()].sort().map(([part, count]) => `${part} ${count}`).join(', ') || 'none'}`);
+    expect(tailless).toBeGreaterThan(shapes.size);
     expect(told(needless)).toEqual(told([]));
-  }, CAPS_MS);
-
-  it('the plates a tail stands on at some moment are told by the table (src/ui/tail-plates.json): what the carried files give', () => {
-    expect([...TAIL_PLATES].sort()).toEqual([...tailed].sort());
   }, CAPS_MS);
 
   it('(iii) a lit plate and its empty twin are like plates: a word alone in the middle of a piece that is no plate, of the size and in the box of a marked word on a plate of that size, stands on that word\'s line', () => {
@@ -408,7 +369,7 @@ describe('a word is set up and down by its capitals only where it stands alone i
 
   it('(iii) one plate at two moments: in one window the words of one size and kind on one plate stand as far under the plate\'s top, to the rows the plate itself falls on', () => {
     const mixed = [...both.values()].filter((k) => k.judged !== '' && k.kept !== '');
-    console.log(`caps-on-plates: a plate and letters' size that hold a word on a tail's line at one moment and a word of capitals or figures in the middle at another (PICK: a lift with no need): ${mixed.length}${mixed.slice(0, SHOWN).map((k) => `\n  ${k.judged} and ${k.kept}`).join('')}`);
+    console.log(`caps-on-plates: a plate and letters' size that hold a word with a tail at one moment and a word with none, in the middle, at another (the lead's ruling of 9:11 AM MT): ${mixed.length}${mixed.slice(0, SHOWN).map((k) => `\n  ${k.judged} and ${k.kept}`).join('')}`);
     const shared = [...moments.entries()].filter(([, m]) => m.files.size > 1);
     const apart = shared.filter(([, m]) => m.most - m.least >= MOMENT_PX - HAIR).map(([key, m]) => `${m.at} (${key}): ${(m.most - m.least).toFixed(1)} px between its lines in ${m.files.size} files`);
     console.log(`caps-on-plates: plates that carry words of one size in two files or more of one window: ${shared.length}; the farthest apart ${Math.max(0, ...shared.map(([, m]) => m.most - m.least)).toFixed(1)} px`);
@@ -423,18 +384,6 @@ describe('a word is set up and down by its capitals only where it stands alone i
   it('THE BOUND OF A PLATE THAT FADES (the lead\'s D1 of 8:08 AM MT): the carried table of the faces\' rows is what the script reads from the kit\'s own pictures, a row of the face while its light is within 4 levels of the face\'s light beside the word', () => {
     const said = spawnSync('python3', [fileURLToPath(new URL('./fit/part-edges.py', import.meta.url)), '--check'], { encoding: 'utf8' });
     expect(`${said.status} ${said.stdout.trim()}`).toMatch(/^0 part-edges: \d+ parts, as carried$/);
-  }, CAPS_MS);
-
-  it('D3, A COUNTED PLATE (every word of small letters on it, at every moment of the carried files, holds a figure and no tail: "N of M"): its word is not lifted for a tail it never shows', () => {
-    expect(counted).toBeGreaterThan(shapes.size);
-    expect(told(countedLifted)).toEqual(told([]));
-  }, CAPS_MS);
-
-  it('D3: every counted plate of the table is one in the carried files: on it, in its screen, no word of small letters without a figure and no tail at any moment', () => {
-    const seen = [...smalls.entries()].filter(([, all]) => all).map(([key]) => key).sort();
-    console.log(`caps-on-plates: plates whose small words are all counts in their own screen and that the table does not list (a plate that holds other words on another screen): ${seen.filter((key) => !COUNTED.has(key)).join(', ') || 'none'}`);
-    expect([...COUNTED].filter((key) => !seen.includes(key)).sort()).toEqual([]);
-    expect(COUNTED.size).toBeGreaterThan(0);
   }, CAPS_MS);
 
   it('ONE BASELINE IN A ROW: the marked words that stand alone on plates of one row, their letters of one size, stand on one baseline (a lift is the row\'s)', () => {
