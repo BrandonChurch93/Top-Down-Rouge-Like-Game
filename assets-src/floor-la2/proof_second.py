@@ -5,7 +5,7 @@ sheet's four questions). Nothing packed, nothing in src/.
                                                          lengths, read from the rules; out/work/marks-paint/ticks.json)
   python3 assets-src/floor-la2/proof_second.py          (runs tests/world/floors/dev/mark-on-floor.ts itself, by vitest)
 
-Two pages a window (the wide window, the upright phone) into assets-src/floor-la2/proof/, JPEG, and
+Two pages for the wide window and three for the upright phone (a page stays under its limit of bytes) into assets-src/floor-la2/proof/, JPEG, and
 second-sheet.json beside them. All of it is laid BY THIS SCRIPT (ground2.py beside it) and nothing by the game:
   - THE BED: the tile of TWO takes (original/floor2_base_t2.png over floor2_base_t3.png, the tool's files, bytes
     untouched), their colours sent to their common colour, joined to each other and made to repeat by land 1's
@@ -15,6 +15,8 @@ second-sheet.json beside them. All of it is laid BY THIS SCRIPT (ground2.py besi
     original/floor2_paving_t1.png), moss beds (boxes of original/floor2_moss_t1.png with a seeded alpha), single
     leaves and the small growth (the cut-outs of original/floor2_bits_t1.png);
   - the knight and two bodies of land 1 as on the first sheet;
+  - THE QUESTION OF THE OUTLINE, shown and not built: the Boar Raider at the far view on the ground as laid and on
+    the same ground with one gain more (LIFTS);
   - A DANGER MARK'S RED: a lane and a ring laid by the marks' own painter (tests/world/floors/dev/mark-on-floor.ts:
     what the mark lets through of the floor and what it adds, a pixel at a time), on the far view's ground at
     its palest and its darkest place.
@@ -51,6 +53,10 @@ THIRD = 3
 KNIGHT_AT = (24.0, 17.0)
 LANE_SHOWN_L = 6.5
 MARK_T = 0.5
+# A QUESTION SHOWN, NOT BUILT: the Boar Raider at the far view on the ground as laid and on the same ground with one
+# gain more, at these shares of the way from the bed's median luminance to land 1's; and the piece shown about him, in L.
+LIFTS = (0.0, 0.5, 1.0)
+LIFT_L = (2.4, 1.5)
 WORK = os.path.join(ROOT, 'out/work/floors/la2')
 FAULT = os.path.join(HERE, 'second-sheet-faults.txt')
 
@@ -161,7 +167,7 @@ def main():
         cfg = json.load(open(os.path.join(ROOT, 'config/showcase.json')))['windows'][win]
         assert (cfg['width'], cfg['height']) == (Wn, Hn)
         base = pk['windows'][win]
-        got = {}
+        got = {}; layer_far = {}; win_key = win
         for view in (closer, FAR):
             pxl = base / view
             corner = (KNIGHT_AT[0] - Wn / 2 / pxl, KNIGHT_AT[1] - Hn / 2 / pxl)
@@ -188,6 +194,7 @@ def main():
                                'contrast_at_the_darkest_twentieth': round(ratio(float(np.percentile(g, 5)), e), 2), 'px_read': int(g.size)}
             kb = p1.box_of(diff[int(Hn / 2 - 1.3 * pxl):int(Hn / 2 + 0.6 * pxl), int(Wn / 2 - 0.85 * pxl):int(Wn / 2 + 0.85 * pxl)])
             sizes['the knight on his horse'] = {'wide_px': kb[2] - kb[0], 'wide_L': round((kb[2] - kb[0]) / pxl, 3)}
+            if view == FAR: layer_far[win_key] = layer
             got[view] = {'pxl': pxl, 'corner': corner, 'bare': bare, 'only': only, 'still': still, 'cols': cols, 'rows': rows, 'sizes': sizes, 'about': about, 'whole': read(np.asarray(bare))}
         a, bfar = got[closer], got[FAR]
         assert not np.array_equal(np.asarray(a['still']), np.asarray(bfar['still'])), (win, 'the two views are equal px for px')
@@ -209,6 +216,27 @@ def main():
             ab = g['about']['body-la1-boar-raider']
             strips.append((f"{name}: the three bodies, 300 percent, nearest px. On this still: the Ogre-Knight {g['sizes']['body-la1-ogre-knight']['tall_px']} px tall with his outline, the Boar Raider {g['sizes']['body-la1-boar-raider']['tall_px']} px, "
                            f"the knight on his horse {g['sizes']['the knight on his horse']['wide_px']} px across. The ground within a fifth of a L of the Boar Raider, read off this still without him: its median {ab['contrast_at_the_median']} to 1 against his outline, its darkest twentieth {ab['contrast_at_the_darkest_twentieth']} to 1.", st, []))
+        # THE QUESTION OF THE OUTLINE: the Boar Raider at the far view on the ground as laid and on the same ground lifted.
+        fv = got[FAR]; part, key, (dx, dy) = p1.BODIES[1]
+        man = json.load(open(os.path.join(ROOT, 'assets-src', part, 'part.json')))
+        bx_, by_ = Wn / 2 + dx * fv['pxl'], Hn / 2 + dy * fv['pxl']
+        lw, lh = int(LIFT_L[0] * fv['pxl']), int(LIFT_L[1] * fv['pxl'])
+        lx, ly = int(bx_ - lw / 2), int(by_ - 0.66 * lh)
+        la1_med = g2.median_luminance(la1_base); lift_cells, lift_facts, seen = [], [], []
+        for share in LIFTS:
+            want_l = target + share * (la1_med - target)
+            k = 1.0 if share == 0 else g2.gain_to(tile, want_l)[1]
+            ground = Image.fromarray(np.clip(np.asarray(fv['bare']).astype(np.float32) * k + 0.5, 0, 255).astype(np.uint8))
+            st_ = p1.over(ground, layer_far[win_key])
+            g = around(st_, ground, fv['pxl'], bx_, by_ - 0.3 * man['size']['L'] * fv['pxl'], man['size']['L'] * 0.9, 0.2)
+            f = {'share_of_the_way_to_land_1s_median_luminance': share, 'gain': round(k, 3), 'the_beds_median_luminance': round(want_l, 4),
+                 'about_the_boar_raider': {'contrast_at_the_median': round(ratio(float(np.median(g)), e), 2), 'contrast_at_the_darkest_twentieth': round(ratio(float(np.percentile(g, 5)), e), 2)}}
+            lift_facts.append(f)
+            piece = st_.crop((lx, ly, lx + lw, ly + lh)); seen.append(np.asarray(piece))
+            both = Image.new('RGB', (lw + 12 + lw * 3, lh * 3), p25.PAPER); both.paste(piece, (0, 0)); both.paste(piece.resize((lw * 3, lh * 3), Image.NEAREST), (lw + 12, 0))
+            what = 'THE GROUND AS LAID (the approved open ground\'s median luminance)' if share == 0 else (f"THE SAME STILL'S GROUND WITH ONE GAIN MORE, {k:.2f}: " + ('half the way to' if share == 0.5 else 'at') + " land 1's median luminance. NOT BUILT: shown for the question")
+            lift_cells.append((f"{what}. The Boar Raider at the far view, 100 percent and 300 percent (nearest px). The ground within a fifth of a L of him, off the still without him: {f['about_the_boar_raider']['contrast_at_the_median']} and {f['about_the_boar_raider']['contrast_at_the_darkest_twentieth']} to 1 against his outline (land 1's tile {numbers['the_outline']['land_1_base_tile']['contrast_at_the_median']} and {numbers['the_outline']['land_1_base_tile']['contrast_at_the_darkest_twentieth']}).", both, []))
+        for i in range(1, len(seen)): assert not np.array_equal(seen[i], seen[i - 1]), (win, 'two lifts are equal px for px')
         # THE REPEAT: the far view whole. The wide window at a third; the upright phone at 100 percent.
         far = got[FAR]
         times = f"The bed's tile repeats every {tl:.2f} L: {Wn / far['pxl'] / tl:.1f} times across this window, {Hn / far['pxl'] / tl:.1f} times down; what the hash lays does not repeat with it."
@@ -278,7 +306,7 @@ def main():
         page1 = [
             ('A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number), MY OWN LIST FIRST, WORST FIRST', fault),
             ('WHAT THIS IS', f"The lead's rulings of Dec 6, 2026, 1:25 AM MT on the first sheet's four questions, built: (a) the bed's tile from two takes, {tile.shape[0]} px, {tl:.2f} L (land 1's comes round every {la1_base.shape[0] / la1_px:.2f} L); (b) the approved picture's large shapes placed by a hash: slanting roads of sunk slabs from a take of their own, moss beds, single leaves, the small growth; "
-             f"(c) the bed cooler and a little lighter, aimed at the approved open ground; (d) cut at {cut:.2f} px to one L. {WORD}. Page 1 of 2: the ground and the three bodies at 100 percent. Page 2: a danger mark's red, the tile line" + ("" if win == 'wide' else ", the three bodies at 300 percent") + ". WORKING pictures, not approved: what Brandon has not seen is not approved."),
+             f"(c) the bed cooler and a little lighter, aimed at the approved open ground; (d) cut at {cut:.2f} px to one L. {WORD}. " + ("Page 1 of 2: the ground and the three bodies, at 100 and at 300 percent. Page 2: a danger mark's red, the tile line, the question of the outline." if win == 'wide' else "Page 1 of 3: the ground and the three bodies at 100 percent. Page 2: a danger mark's red, the tile line. Page 3: the three bodies at 300 percent, the question of the outline.") + " WORKING pictures, not approved: what Brandon has not seen is not approved."),
         ] + common[:2] + [
             ('MEASURED BY THIS SCRIPT', f"THE PX TO ONE L (the packer's own sum, parted by the view): this window {base:.2f} at the far view and {base / closer:.2f} at the closer start; the tile is cut at {cut:.2f} and is drawn at {pk['windows']['ipad'] / closer / cut:.3f} of its cut size on the iPad at the closer start, {d_['phoneUpright'] / closer / cut:.3f} on the phones, {d_['wide'] / closer / cut:.3f} in the wide window: never above it. "
              f"THE BED'S COLOUR: the approved open ground (the picture's box of shares {g2.OPEN_GROUND}) has a median luminance of {target:.4f} and a median colour of {tuple(int(v) for v in numbers['the_approved_open_ground']['median_colour'])}; the two takes joined {bed_facts['median_luminance_before_the_gain']} and {tuple(int(v) for v in bed_facts['median_colour_of_the_joined_takes'])}; the bed as laid {bed_facts['median_luminance_after']} and {tuple(int(v) for v in bed_facts['median_colour_of_the_bed'])}. "
@@ -293,32 +321,36 @@ def main():
         mf = mark_facts
         page2 = [
             ('A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number), MY OWN LIST FIRST, WORST FIRST', fault),
-            ('WHAT THIS IS', f"Page 2 of 2, {WORD}: A DANGER MARK'S RED ON LAND 2'S GROUND at the far view, {far['pxl']:.2f} px to one L: a ring ({mf['ring']['attack']}, the rules' own ring of a ride of LA1.1) and a lane ({mf['lane']['attack']}, the Boar Raider's), each at {MARK_T} of its tell, each on the palest and on the darkest ground of this window (the place found by this script: the mean luminance under the mark at every place it lies whole in the window). And the tile line. WORKING pictures, not approved."),
+            ('WHAT THIS IS', f"Page 2 of {2 if win == 'wide' else 3}, {WORD}: A DANGER MARK'S RED ON LAND 2'S GROUND at the far view, {far['pxl']:.2f} px to one L: a ring ({mf['ring']['attack']}, the rules' own ring of a ride of LA1.1) and a lane ({mf['lane']['attack']}, the Boar Raider's), each at {MARK_T} of its tell, each on the palest and on the darkest ground of this window (the place found by this script: the mean luminance under the mark at every place it lies whole in the window). And the tile line" + ("; and the Boar Raider at the far view on the ground as laid and on the same ground lifted (a question, not built)" if win == 'wide' else "") + ". WORKING pictures, not approved."),
         ] + common[:2] + [
             ('MEASURED BY THIS SCRIPT', "A STILL WITH A MARK IS NOT THE STILL WITHOUT IT px for px (asserted, each of the four), and the mark's size is read off their difference and stands within 3 px of the size the painter laid (asserted; the figures stand over each cell). "
              f"THE RED: on the palest ground the ring's red over its green is {mf['ring']['palest']['red_over_green_with_the_mark']} (the ground's {mf['ring']['palest']['red_over_green_without']}) and the lane's {mf['lane']['palest']['red_over_green_with_the_mark']} ({mf['lane']['palest']['red_over_green_without']}); on the darkest the ring's {mf['ring']['darkest']['red_over_green_with_the_mark']} ({mf['ring']['darkest']['red_over_green_without']}) and the lane's {mf['lane']['darkest']['red_over_green_with_the_mark']} ({mf['lane']['darkest']['red_over_green_without']}). "
              f"THE MARK'S LUMINANCE TO ITS GROUND'S: ring {mf['ring']['palest']['contrast_of_the_mark_to_its_ground']} (palest) and {mf['ring']['darkest']['contrast_of_the_mark_to_its_ground']} (darkest) to 1; lane {mf['lane']['palest']['contrast_of_the_mark_to_its_ground']} and {mf['lane']['darkest']['contrast_of_the_mark_to_its_ground']}. "
-             f"THE TILE LINE of the bed alone: the step across the upright line {seam['step_across_the_upright_line']} beside {seam['step_between_two_columns_elsewhere']} elsewhere; across the level line {seam['step_across_the_level_line']} beside {seam['step_between_two_rows_elsewhere']}."),
+             f"THE TILE LINE of the bed alone: the step across the upright line {seam['step_across_the_upright_line']} beside {seam['step_between_two_columns_elsewhere']} elsewhere; across the level line {seam['step_across_the_level_line']} beside {seam['step_between_two_rows_elsewhere']}. "
+             f"THE BOAR RAIDER ON THE GROUND LIFTED (three stills of one place, not equal px for px, asserted): as laid {lift_facts[0]['about_the_boar_raider']['contrast_at_the_median']} and {lift_facts[0]['about_the_boar_raider']['contrast_at_the_darkest_twentieth']} to 1; half the way to land 1's luminance {lift_facts[1]['about_the_boar_raider']['contrast_at_the_median']} and {lift_facts[1]['about_the_boar_raider']['contrast_at_the_darkest_twentieth']}; at land 1's {lift_facts[2]['about_the_boar_raider']['contrast_at_the_median']} and {lift_facts[2]['about_the_boar_raider']['contrast_at_the_darkest_twentieth']}."),
             common[2],
         ]
-        title = lambda n, what: f"Dusk Knight - Working - Land 2 Blackwood Weald, its ground, the second sheet, {what}, {word}, by script and not the game, the bodies as on main {MAIN[:8]} - second sheet page {n} of 2"
+        M = 2 if win == 'wide' else 3
+        title = lambda n, what: f"Dusk Knight - Working - Land 2 Blackwood Weald, its ground, the second sheet, {what}, {word}, by script and not the game, the bodies as on main {MAIN[:8]} - second sheet page {n} of {M}"
+        name = lambda n, what: f"Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page {n} of {M}, {what}, {word}, by script and not the game, the bodies as on main {MAIN[:8]}"
         under = f"WORKING pictures, not approved. Model {MODEL}; takes of this sheet 5 made, 5 kept as working. Tree {here}."
+        lift_block = ('THE QUESTION OF THE OUTLINE: THE BOAR RAIDER AT THE FAR VIEW ON THE GROUND AS LAID AND LIFTED (the lift is not built)', [lift_cells])
+        strip_block = ('THE THREE BODIES AT 300 PERCENT', [strips])
         if win == 'wide':
-            blocks1 = [(f"{WORD}: LAND 2'S GROUND AT THE GAME'S TWO VIEWS, 100 percent, beside the approved picture", [[cells[closer], appr_cell], [cells[FAR], rep]]),
-                       ('THE THREE BODIES AT 300 PERCENT', [strips])]
+            blocks1 = [(f"{WORD}: LAND 2'S GROUND AT THE GAME'S TWO VIEWS, 100 percent, beside the approved picture", [[cells[closer], appr_cell], [cells[FAR], rep]]), strip_block]
         else:
             blocks1 = [(f"{WORD}: THE FAR VIEW WHOLE AT 100 PERCENT (the repeat), THE CLOSER START, THE APPROVED PICTURE", [[rep, cells[closer], appr_cell]])]
-        t1 = title(1, 'the cooler bed of two takes and the large shapes by a hash, the closer start and the far view beside the approved picture')
-        name = lambda n, what: f"Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page {n} of 2, {what}, {word}, by script and not the game, the bodies as on main {MAIN[:8]}"
-        p35.page(t1, under, page1, blocks1, name(1, 'the cooler bed and the large shapes at the two views'), numbers)
+        p35.page(title(1, 'the cooler bed of two takes and the large shapes by a hash, the closer start and the far view beside the approved picture'), under, page1, blocks1, name(1, 'the cooler bed and the large shapes at the two views'), numbers)
         blocks2 = [(f"{WORD}: A DANGER MARK'S RED AT THE FAR VIEW, 100 percent: THE RING", [mark_cells[:2]]),
                    ('THE LANE, AND THE TILE LINE', [mark_cells[2:] + [line_cell]])]
-        if win != 'wide': blocks2.append(('THE THREE BODIES AT 300 PERCENT (a sheet stays under its limit of bytes: they stand on this page)', [strips]))
-        t2 = title(2, 'a danger mark\'s red, a ring and a lane of the game\'s own painter, on its palest and darkest ground at the far view')
-        p35.page(t2, under, page2, blocks2, name(2, 'a danger mark\'s red, a ring and a lane, at the far view'), numbers)
+        if win == 'wide': blocks2.append(lift_block)
+        p35.page(title(2, 'a danger mark\'s red, a ring and a lane of the game\'s own painter, on its palest and darkest ground at the far view'), under, page2, blocks2, name(2, 'a danger mark\'s red, a ring and a lane, at the far view'), numbers)
+        if win != 'wide':
+            page3 = [page2[0], ('WHAT THIS IS', f"Page 3 of 3, {WORD}: the three bodies at 300 percent at the two views, and THE QUESTION OF THE OUTLINE: the Boar Raider at the far view on the ground as laid and on the same ground with one gain more (not built). A sheet stays under its limit of bytes: these stand on a page of their own. WORKING pictures, not approved.")] + common[:2] + [page2[-2], common[2]]
+            p35.page(title(3, 'the three bodies at 300 percent, and the Boar Raider at the far view on the ground as laid and lifted'), under, page3, [strip_block, lift_block], name(3, 'the three bodies at 300 percent and the Boar Raider on the ground lifted'), numbers)
         numbers['windows'][win] = {'views': {f'{v:.2f}': {'px_to_one_L': round(g['pxl'], 3), 'sizes_on_the_still': g['sizes'], 'the_ground_about_each_body': g['about'], 'the_whole_windows_ground': g['whole'],
                                                          'lines_of_the_tile_px': {'cols': g['cols'], 'rows': g['rows']}} for v, g in got.items()},
-                                   'times_larger_at_the_closer_start': ratios, 'the_two_views_differ_px_for_px': True, 'the_tile_line': seam, 'the_marks': mark_facts}
+                                   'times_larger_at_the_closer_start': ratios, 'the_two_views_differ_px_for_px': True, 'the_tile_line': seam, 'the_marks': mark_facts, 'the_boar_raider_at_the_far_view_on_the_ground_lifted': lift_facts}
     json.dump(numbers, open(os.path.join(OUT, 'second-sheet.json'), 'w'), indent=1)
 
 
