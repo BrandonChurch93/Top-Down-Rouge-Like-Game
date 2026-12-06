@@ -360,7 +360,7 @@ describe('the small health bar\'s lift over a raised pose', () => {
   // ride or said plainly not met"): every stored ride of replays/ to its end, each at the view it was
   // recorded at; of every elite, the runs of steps he is drawn up to his bar's rest in (by the state of his
   // card, held or not) with the most the bar is off its rest in each, and the steps the rules hold him. What
-  // is met is written to out/work/scene/bar/ride-poses.json for dev/bar-strip.py; nothing is held here but
+  // is met is written to out/work/scene/bar/ride-poses.json for tests/scenes/level/dev/bar-strip.py; nothing is held here but
   // that the measure saw an elite.
   it.skipIf(!process.env['BAR_SAY'])('a measure: the poses at the bar\'s rest and the held steps of every elite on every stored ride', () => {
     const out: Record<string, unknown>[] = [];

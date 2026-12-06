@@ -5,7 +5,7 @@
 # wave; the strip with a giant's bar standing); it is written in cells of CELL px
 # (a cell is covered where half of its pixels or more are) for tests/scenes/level/warning-seen.test.ts.
 #
-#   python3 src/scenes/level/dev/hud-mask.py --ride la1-1-none-seed-0 --steps 6816:wave,20000:giant
+#   python3 tests/scenes/level/dev/hud-mask.py --ride la1-1-none-seed-0 --steps 6816:wave,20000:giant
 # In: out/work/scene/t52/on/<ride>-s<step>-<window>.png and off/<...>-plain.png. Out: out/work/scene/t52/hud-mask.json.
 import argparse
 import json

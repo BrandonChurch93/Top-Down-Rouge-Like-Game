@@ -20,7 +20,7 @@
 //
 //   node src/scenes/level/dev/bar-clip.mjs --window wide --main <sha> [--seed 1] [--from 60] [--lead 90] [--tail 90] [--body <id>] [--card <part of its name>] [--edge 9] [--name <word>] [--keep]
 // Out: out/work/scene/bar/bar-clip-<window>[-name]-main-<sha>.mp4 and -FACTS.json (git ignores out/). The
-// frames are encoded by the machine's ffmpeg and deleted (kept with --keep, for bar-strip.py). The page is served by the pinned Vite from the
+// frames are encoded by the machine's ffmpeg and deleted (kept with --keep, for tests/scenes/level/dev/bar-strip.py). The page is served by the pinned Vite from the
 // source, with no build; the browser is the machine's own Chromium through playwright-core, headless.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';

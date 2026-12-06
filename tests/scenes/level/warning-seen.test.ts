@@ -155,7 +155,7 @@ const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') 
 const harmOf = (bed: EliteBed, heading: string): Hazard[] => bed.hazards().filter((h) => h.card === heading && h.own['harm'] === true);
 
 /**
- * Where the interface is DRAWN over a window, read from the game's own stills by src/scenes/level/dev/hud-mask.py
+ * Where the interface is DRAWN over a window, read from the game's own stills by tests/scenes/level/dev/hud-mask.py
  * (the lead's order of Dec 6, 5:45 AM MT: the strip's drawn pieces counted, not its open depth): cells of the
  * window, a row a string, '1' where a piece is drawn. Read only for the written measure; absent, no piece is counted.
  */

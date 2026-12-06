@@ -17,7 +17,7 @@
 # The script STOPS where a case shows nothing (no pixel of the mark covered) or where two panels set side
 # by side do not differ.
 #
-#   python3 src/scenes/level/dev/warning-sheet.py --main <sha8 of main> --scene <sha8 of this branch>
+#   python3 tests/scenes/level/dev/warning-sheet.py --main <sha8 of main> --scene <sha8 of this branch>
 import argparse
 import hashlib
 import json

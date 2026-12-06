@@ -27,7 +27,7 @@
 # --wide: the cell's half width in the body's radii (narrower keeps a long strip under 3,000,000 B);
 # --covered n: with --lifted, so many pictures may hide the bar under a figure or a spark (not read, a dot).
 #
-#   python3 src/scenes/level/dev/bar-strip.py --ride la1-1-all-seed-0.json --run 5820 --frames <dir> --first <world tick of frame 0> --main <sha8> --lifted | --rests [--row 14] [--wide 1.8] [--covered 0]
+#   python3 tests/scenes/level/dev/bar-strip.py --ride la1-1-all-seed-0.json --run 5820 --frames <dir> --first <world tick of frame 0> --main <sha8> --lifted | --rests [--row 14] [--wide 1.8] [--covered 0]
 import argparse
 import hashlib
 import json
