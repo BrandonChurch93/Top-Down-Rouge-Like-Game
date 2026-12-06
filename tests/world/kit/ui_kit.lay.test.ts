@@ -26,6 +26,13 @@
 // the "1 of 3" pill beside it and without it. It is measured in the two windows whose carried lay holds the
 // plate today (wide, iPad): on the upright phone the planning's Level up has no head, and on the phone held
 // sideways it has a head word in the right rail and no plate; the cells of the phones come with the Level Up rev.
+// (q), KIT 63: the phones' cells of (p), a row of their own (the lead's ruling of Dec 6, 2026, 3:23 AM MT, Q4: "the
+// phones' cells come with the Level Up rev, the title on the window's middle on both phones"): the heading the
+// carried lay of each phone holds today (the panel's head word on the upright phone, the head word of the right
+// rail on the phone held sideways), with the pill and without. (p) keeps its four cells and its figure.
+// (n), KIT 63: the first reader's row 44 (the lead, 3:23 AM MT: "ROW 44: yes, the one-line name on the box's
+// middle, a red row in the next rev"): the armoury's entry name, one line in a box cut for three and laid at its
+// foot. Both MEASURED Dec 6, 2026, 5:46 AM MT, on a child of main 06f459f6.
 //
 // A BROWSER STANDS BEHIND THIS FILE. Before its tests the stills tool (tests/world/kit/stills.mjs --source) draws
 // the rows' moments in the four windows at Text 100, with their words and without (--wordless), and the level
@@ -96,6 +103,8 @@ const TODAY: Record<string, string> = {
   t: 'T and B stand apart: "+550" 18 px (iPad), UPGRADES 9, RIDE 29, the boss\'s name 11, "Level clear" 11, the grey tab "Display" 8 (wide); every word high',
   s: 'L and R stand apart, the gold: 39 px (wide), 50 (iPad), 55 (upright phone), 48.5 (sideways phone); the kills: 7, 10, 18, 11; the figure left, hard by its icon',
   p: 'with the pill the title stands 79.5 px (wide) and 107 (iPad) left of the window\'s middle; without it 1 and 2',
+  q: 'on the upright phone the heading stands 132 px left of the window\'s middle with the pill and 1.5 without; on the phone held sideways, in the right rail, 863.5 px right of it with the pill and 864 without',
+  n: 'the capitals stand under the middle of the name\'s box: 27 px (wide), 39.5 (iPad), 78.3 (upright phone), 34 (sideways phone)',
   g: 'on the phone held sideways 28 px of the seal stand on the painted experience bar',
 };
 

@@ -252,6 +252,20 @@ const onWindow = (word) => (dir, cell, text) => {
   const mine = (ink[0] + ink[2]) / 2, its = r.worded.width / 2;
   return { off: Math.abs(mine - its), says: `${cell.pill ? 'with' : 'without'} the pill: title ink x${ink[0]}..${ink[2]} (middle ${round1(mine)}), the window's middle ${round1(its)}: ${round1(Math.abs(mine - its))} px ${mine < its ? 'left' : 'right'} of it` };
 };
+/**
+ * (n): A NAME ON ONE LINE STANDS ON THE MIDDLE OF ITS BOX (the first reader's row 44; the lead's word of Dec 6, 2026,
+ * 3:23 AM MT: "ROW 44: yes, the one-line name on the box's middle, a red row in the next rev"). The carried layout
+ * cuts the name's box for three lines and lays the word at its foot (`valign: bottom`), so a name of one line hangs
+ * low beside the picture it names. The capitals' middle (the rows of `cap` and `base`) against the middle of the
+ * element's own box, up and down. A name that takes more than one line is no cell of this row.
+ */
+const inBox = (word) => (dir, cell, text) => {
+  const r = read(dir, cell, text);
+  const { ink } = r.word(word(cell));
+  const box = named(r.els, word(cell)).px;
+  const mine = (ink.cap + ink.base) / 2, its = (box[1] + box[3]) / 2;
+  return { off: Math.abs(mine - its), says: `capitals y${ink.cap}..${ink.base} (middle ${round1(mine)}), the name's box y${round1(box[1])}..${round1(box[3])} (middle ${round1(its)}): ${round1(Math.abs(mine - its))} px ${mine < its ? 'above' : 'under'} it` };
+};
 /** (g): the seal of a head plate stands clear of a painted experience bar: its wax's top at or under the bar's foot, or no bar painted beside it. */
 const clear = (dir, cell, text) => {
   const r = read(dir, cell, text);
@@ -318,6 +332,10 @@ export const ROWS = [
     cells: [...four('hud/hud_wave', { name: 'gold' }), ...four('hud/hud_wave', { name: 'kills' })], measure: across((cell) => cell.name) },
   { row: 'p', what: 'the LEVEL UP plate on the window\'s middle, with the "1 of 3" pill and without it', rule: `the title's middle within ${WITHIN_PX} px of the window's middle, with the pill beside it and without`,
     cells: ['wide', 'ipad'].flatMap((window) => [{ moment: 'level_up/hand_standard', window, pill: true }, { moment: 'level_up/hand_pick_banish', window, pill: false }]), measure: onWindow(() => 'title banner word') },
+  { row: 'q', what: 'the Level up heading on the window\'s middle on the two phones, with the "1 of 3" pill and without it', rule: `the heading's middle within ${WITHIN_PX} px of the window's middle on both phones, with the pill and without`,
+    cells: [['phoneUpright', 'panel head word'], ['phoneSideways', 'head word']].flatMap(([window, name]) => [{ moment: 'level_up/hand_standard', window, name, pill: true }, { moment: 'level_up/hand_pick_banish', window, name, pill: false }]), measure: onWindow((cell) => cell.name) },
+  { row: 'n', what: 'the armoury\'s entry name of one line on the middle of its box (the first reader\'s row 44)', rule: `the capitals' middle within ${WITHIN_PX} px of the middle of the name's box, up and down`,
+    cells: four('codex_armoury/early'), measure: inBox(() => 'entry name') },
   { row: 'g', what: 'the TREASURE plate\'s seal and the experience bar (the phone held sideways)', rule: 'the seal\'s wax clear of a painted experience bar',
     cells: [{ moment: 'chest/chest_summary_one', window: 'phoneSideways', seal: 'title banner crest seal', bar: 'experience bar' }], measure: clear },
 ];
