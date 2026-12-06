@@ -5,6 +5,39 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 79: A SHEET, NO REV. THE UPRIGHT PHONE'S DEFEAT IN A RING, THE WHOLE WINDOW: TODAY, THE CUT FREE BY HAND AT TWO LOWER PLACES, AND SMALLER (written 1:46 PM MT by the clock, Dec 6, 2026); stills from the build of 2327b1e4 over main 7e5612b0
+
+By the lead's ruling of 1:15 PM MT. A sheet rides in no round. Nothing built, no layout moved or read by the script.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the fallen knight on Defeat in a ring, the upright phone whole, today and the cut free laid by hand at two lower places and smaller, not approved, nothing built, main 7e5612b0 - 4820x2216.webp (1,517,626 B). Script: assets-src/ui-kit/proof_defeat_upright.py. Recipe: RECIPE.md, KIT 79.
+
+THE ROOM, the second helper's (STATED by him, 1:20 PM MT, read in src/ui/layouts/defeat/defeat_boss_ring_upright_phone{,_t125,_t150}.json): the picture's box [16, 60, 361, 88.5] of 393 x 852 units; lowest top 68.0 without meeting the crest; 91.0 without meeting the panel's frame, across the crest's upper 23 units; lower it is inside the panel; no free band of that height in the panel or under MAIN MENU at any Text size.
+
+MEASURED by the script before it wrote: each way differs from today (210,820 px; 251,672; 198,025) and from the cell at its left.
+
+WHAT I SEE (the field under his place in this view: an outer wall with a gate across rows 195 to 300, then a strip of ground, then the ring's palisade rising from the lower left to the upper right, a banner on it):
+- TODAY: the patch covers the wall and the gate; a green field with a soft rim over stone.
+- (i) AT 68.0: 24 px lower. He still lies across the wall's foot and over the palisade. Little gained.
+- (i) AT 91.0: he lies clear of the wall and of the dark above it, on the ground before it; his cloak and body lie over the palisade and one banner; the seal stands over his cloak's lower hem, which reads as the crest before him, not as a fault to my eye.
+- (ii) SMALLER, 390 px wide (today 772): clear of the wall, but under the wall at the box's middle stands the palisade, so he lies across it all the same, and at half his size he reads as a thing of the field, not as the screen's picture.
+
+MY LIST OF FAULTS (the trial's categories):
+
+| # | Where | What | Category | Grade | Seen on | Status |
+|---|---|---|---|---|---|---|
+| 1 | today | the patch of grass with its soft rim over the wall, the gate and the paving | does not match the approved picture | not graded | cell 1 | open |
+| 2 | (i) at 68.0 | he lies across the outer wall's foot and the palisade | parts pass through each other | not graded | cell 2 | open |
+| 3 | (i) at 91.0 | his cloak and body lie over the ring's palisade and a banner | parts pass through each other | not graded | cell 3 | open |
+| 4 | (i) at 91.0 | the seal covers the lower hem of his cloak | parts pass through each other | not graded | cell 3 | open; to my eye it reads as meant |
+| 5 | (ii) smaller | he lies across the palisade, and is half his size | parts pass through each other | not graded | cell 4 | open |
+| 6 | every way by hand | he is 8 percent smaller than today in the same box (his cut is 153 px high against 141) | does not match the approved picture | not graded | cells 2 to 4 | open |
+
+MY PICK: (i) AT 91.0 with the cut free, as the best of the three, and SAID PLAINLY: NO PLACE CURES IT. The field under his place is whatever the ride left there; in another ring or at another place of death another wall or fence lies under any box. What would carry it on every ground is not a place: the field darkened under the whole Defeat screen (a dusk over the scene, so that he and the panel stand out and a wall under him falls back), which is the scene's or the app's and is not drawn here because I cannot tell the field from the panel on a still by hand without a second trial.
+
+NOT DONE: nothing built; Text 125 and 150 not drawn (the helper: the box is the same at all three); the other windows not drawn (wired by KIT 78).
+
+KIT 78's MEASURES, written here as promised (on exactly 2327b1e4b0e5136cca410f5c25b663ddb5b0d489, 1:27:28 to 1:42:41 PM MT, alone but for my polling reads and one 1-second crop of an old still at 1:28 PM): 21 checks, 0 faults; tsc 0; my list 42 files, 479 passed, 0 failed, 17 expected fail, 600.59 s; npm run marks PASS, 0 faults; build 0. NOT RUN: the whole npm test. Handed in by mail at 1:43 PM MT.
+
 ## KIT 78: THE FALLEN KNIGHT WITH HIS SWORD CUT FREE OF HIS OWN GROUND, WIRED FOR THE COMPUTER, THE IPAD AND THE SIDEWAYS PHONE; RED FIRST; THE UPRIGHT PHONE'S PICTURE UNTOUCHED (written 1:27 PM MT by the clock, Dec 6, 2026); holds main 7e5612b0
 
 By the lead's rulings of 12:56 PM, 1:00 PM and 1:15 PM MT. For the round after T53. The measures of the handed sha are in the hand-in's mail (they are run on the sha this section is committed in, so they cannot stand in it); they are written here in the next commit.

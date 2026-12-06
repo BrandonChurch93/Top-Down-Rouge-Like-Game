@@ -1605,6 +1605,15 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 79: the fallen knight on Defeat in a ring on the upright phone, the whole window, today and the cut free laid by hand at two lower places and smaller; a sheet, nothing built, no layout moved, nothing generated
+
+Written 1:46 PM MT by the clock, Dec 6, 2026. By the lead's ruling of 1:15 PM MT.
+
+- THE STILLS: `node tools/views.mjs screens-run --only still7` on the build of 2327b1e4 (over main 7e5612b0): once as it is (today), once with `dist/assets/ui/kit/art.defeat.knight.png` answered by a clear picture of its size (410 x 141, alpha 0) for the time of the still and set back from `public/` (`cmp`, `diff -rq public/assets/ui dist/assets/ui` clean): the window with no knight's picture.
+- BY HAND (`proof_defeat_upright.py`): the knight alone cut free (`free/cut.py`: the hand-set outline, shadow 0.80, pool 0.45; the box x 50 to 460, y 421 to 574 of the picked picture, 410 x 153) reduced once (Lanczos, on colour times alpha) and laid over the bare still, contained and centred in a box of the layout's units at 3 px a unit: [16, 68.0, 361, 88.5] and [16, 91.0, 361, 88.5] (the second helper's two lower tops, STATED by him at 1:20 PM MT; today [16, 60, 361, 88.5]): 711 x 266 px; and smaller at today's place, from the wall's foot (row 300 of the still, READ by me on the bare still) to the box's foot: 390 x 146 px. At 91 the crest's seal is laid back over him by a mask of its red read off the bare still.
+- MEASURED by the script before it wrote: each way differs from today (210,820 px; 251,672; 198,025) and from the cell at its left (210,820; 208,409; 163,571).
+- THE SHEET: `proof/Dusk Knight - the fallen knight on Defeat in a ring, the upright phone whole, today and the cut free laid by hand at two lower places and smaller, not approved, nothing built, main 7e5612b0 - 4820x2216.webp` (1,517,626 B, WebP at quality 92). Not approved; nothing built.
+
 ## KIT 78: the fallen knight with his sword cut free of his own ground, WIRED for the computer, the iPad and the sideways phone; nothing generated, no take, no model
 
 Written 1:27 PM MT by the clock, Dec 6, 2026. By the lead's rulings of 12:56 PM, 1:00 PM and 1:15 PM MT.
