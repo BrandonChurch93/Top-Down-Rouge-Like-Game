@@ -6,6 +6,67 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T52 row 4: ONE CHEST, ONE SIZE (way B), red first (Dec 6, 2026, 7:18 AM MT)
+
+RULED (the lead, Dec 6, 2:52 AM MT, on O1496): "ONE CHEST, ONE SIZE: the open chest's body is drawn at the closed
+chest's width in every window, its base where the closed one's stood, the lid rising above it; the buttons stand
+clear under its foot by the kit's own gap". On the sheet of the three ways he ruled B ("the landing size kept,
+the cards over the open top, the buttons clear by the pair's gap") and (i) for the upright phone with three items.
+
+Commits over 5261607b (row 2):
+- c76f6e277d RED FIRST: tests/ui/binders/chest-one-size.test.ts alone. MEASURED: 2 failed, 3 passed of 5 (ONE
+  WIDTH 204 faults of 204 chests; ONE FOOT 47 faults).
+- 9c191b9ff3 THE CURE: src/ui/binders/chest.ts. MEASURED: 5 passed of 5.
+
+THE CAUSE (READ). The kit's two pieces are painted on one canvas width with the body at one scale and are each
+made smaller once to their own widest draw (closed 860 x 537, open 653 x 539). The painter lays a piece whole in
+the file's box, as large as the box holds. The composed boxes are 430 x 286.5 closed and 430 x 336.5 open on the
+computer: the open piece is held by the box's height and is drawn 407.7 wide, so the body shrank as the lid
+opened; under a peak and a summary the box is smaller again (301, 344).
+
+WHAT THE BINDER DOES NOW (`oneChest`, `halfHidden`). The chest of every file is laid as wide as the landing's
+and where the landing's stands across, its box of its piece's own shape, on ONE foot line for the window and the
+Text size: the lowest line every file that holds a chest lets it end on, a button under the chest standing the
+pair's gap clear of it. Said last, when the cards are laid: the chest is not drawn where the half of its box or
+more lies under a card, the note, the gold or a button. The binder asks the page for the screen's other files
+(`BindContext.sibling`), as the results' and the store's binders do; the page waits for them as it does for those.
+
+MEASURED by the test (36 shows = 4 windows x 3 Text sizes x the data's 3 counts; 276 files bound):
+- foot lines: computer 919 at every Text size (COLLECT's top 930 less the pair's 11); iPad 641 (649 less 8);
+  upright phone 661 / 682 / 652.5 at Text 100 / 125 / 150; sideways phone 369.
+- 204 chests held, 200 drawn, 4 NOT DRAWN: iPad chest_peak_five at Text 100 and at 125 (58 in 100 of the box
+  under the cards), iPad chest_peak_one at Text 150 (55), upright phone chest_peak_five at Text 100 (73).
+- 72 files hold no chest and are given none ((i): the upright phone with three items among them).
+- tsc 0; build 0; tests/ui/binders 75 files, 663 passed, 0 failed, 4 expected fail, 2 skipped;
+  tests/ui + tests/app 266 files, 3,524 passed, 0 failed, 4 expected fail, 4 skipped (732 s).
+  No clause of an older test amended.
+
+SEEN (two sheets, before above and after below, mailed and not committed; stills of the built page, a ride of
+seed 1, its first chest; each pair PROVEN different by the script, in pixels): the landing, the summary of three
+and the summary of one, in the four windows. Computer and iPad: the chest keeps the landing's size on the
+summary, the cards lie over the open lid, COLLECT stands clear. Upright phone: three items draw no chest, before
+and after (0 px differ); the landing and the summary of one stand 63 and 21 units higher than before. Sideways
+phone: its summaries hold no chest (0 px differ); the landing's chest stands 9 units lower (its box had room
+over and under the piece).
+NOT SEEN ON A PAGE: the open lid, the burst and the peaks. This branch's page goes from the landing to the summary
+at Skip; the show's own clock is not wired here. Those files are held by the test alone.
+
+PICKS (4):
+1. ONE FOOT LINE FOR A WINDOW AT ONE TEXT SIZE, WHATEVER THE CHEST HOLDS (the ruling: "its base where the closed
+   one's stood"; the files stand the chest on unlike lines). So the upright phone at Text 100 stands every chest
+   on 661, the war chest's line, not on the 682 of my sheet of the three ways. A line for each count would give
+   682 to a chest of one and of three.
+2. HALF: the chest is not drawn where half of its box or more is covered (RULES.md rule 21: "it is never drawn
+   half hidden"; no line gives the share). The four files above lose it. On the iPad at Text 150 a chest of one
+   is therefore gone at its peak and back on the calm frame and the summary.
+3. THE GAP UNDER THE FOOT is the room the same family's composed pair of Redraw and COLLECT keeps (computer 11,
+   iPad 8); src/data names no gap.
+4. NOTHING ELSE MOVES: the risers and the burst's stand-in keep the file's places; the stand-in's own words
+   ("ART light burst") hide no chest.
+
+NOT DONE: the stand-ins named PLACEHOLDER still drawn (next, red first); chest_lock_in not carried, PARTS.lock
+names it still (next); row 3 (the short form) waits on the data builder's row of addendum 040.
+
 ### G2 T52 row 2: THE STANDARD'S ROWS LAID ABOUT THEIR OWN WORDS, red first; the hairline cure under it (Dec 6, 2026, 6:46 AM MT)
 
 ORDERED (the lead, Dec 6, 5:45 AM MT): "(2) the standard's rows laid about their own words as the ring's (the
