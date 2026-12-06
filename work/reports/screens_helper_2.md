@@ -6,6 +6,250 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T50, the sweep's tests: the HUD, the words with gold, the figures that fit (Dec 5, 2026, 8:56 PM MT)
+
+Three children over the wallet's head `1b6ec5c2`, each a test alone (no file of src/ is touched), by the lead's
+order of the sweep (4:48 PM MT: "each is a child with its red test first"; 7:06 PM MT: "the T50 sweep as
+ordered"). The ring child (the results' damage, TIME, KILLS and LEVEL) is on its own branch, the section under
+this one.
+
+1. `0f9b68c6a` tests/ui/binders/hud-figures.test.ts: THE HUD's level, gold and kills, on the HUD's own binding
+   (`bindHud`), in every carried file that holds the three keys. MEASURED: 570 files of 19 screens, 8,550
+   figures laid. RED as first written (a level of one digit up to three, gold and kills up to six): 4,560
+   tellings, every one at the last digit (level 1,140, gold 1,710, kills 1,710; a telling is a figure as laid
+   or as composed, and gold and kills of one text are told for each other too); on the computer a level of
+   three digits stands at 0.87 of its size, gold and kills of six at 0.85. With a level of one digit or two and
+   gold and kills of up to five: 0 narrower, 0 edges moved, 0 new meetings. As committed: 2 passed, 1 expected
+   fail named OWED (the one digit more).
+   NOT CURED, AND WHY: the cure by the gold lines' way would stand in `bindHud` (src/ui/bind.ts), a file that
+   is not mine (the frame's), called by the binders of 19 screens. No ride seen reaches the digit: the first
+   level ridden to its Clear by a knight no one steers ends at level 30 or 31 with 6,290 to 6,981 kills (the
+   ring child's stills, MEASURED on those rides); gold of six digits in one ride is not reached by the data
+   (STATED). QUESTION to the lead, MY PICK: it stays OWED and is a row for the frame's owner only if a ride of
+   a later land shows a level of three digits.
+2. `7c5021fea` tests/ui/binders/words-with-gold.test.ts: THE WORDS THAT WRAP AND HOLD GOLD (the red test the
+   lead asked before any cure): `menu.abandon.body`, `run.pause.leave_end_desc`, `run.pause.restart_desc`,
+   `menu.upgrades.refund_body`, `menu.upgrades.short`, on the carried files' own boxes (no binder of theirs lays
+   a box anew). MEASURED: 156 files, 1,092 words laid. RED as first written (a figure of one digit up to the
+   seven of `wallet_gold_max`): 94 words in 94 files ask a second line and would be drawn at about half their
+   size, every one with a figure of seven digits and none with fewer (abandon's body 21, end and leave 11,
+   restart 7, "short by" 55; the refund's body 0). As committed: 2 passed, 1 expected fail named OWED (the
+   seventh digit).
+   NO CURE PROPOSED: a ride's kept gold of a million is not reached, and the gold a price is short by is under
+   the largest price of src/data (STATED). MY PICK: it stays OWED.
+3. `be7d67300` tests/ui/binders/sweep-held.test.ts: THE FIGURES THAT FIT, HELD (a guard, green as written).
+   MEASURED: Pause's Gold so far, Kills and Hits taken hold every count of digits up to the wallet's seven (72
+   files, 1,512 figures laid, 0 narrower); the HUD's health holds three digits each side (737 places), the
+   chest's gold four (108 places), the results' total gold five (60 places): 2,943 figures laid, 0 narrower.
+   STATED by a scratch probe of the same shape (not committed): one digit more is drawn smaller: the health
+   of four digits on the upright phone alone (0.79), the chest's gold of five (0.86 to 0.88), the total of six
+   (0.88 to 0.89); the war chest's gold holds six.
+
+MEASURED before the hand-in, on `ff7fcf9beb77727a474a054461a81e1bf19c3868` (clean tree, niced, alone):
+- merged first: origin/main `bb9f84f150ca31cc1bc0f703a460adb27c46fc08` (T49, landed 7:31 PM MT) into `be7d6730`
+  by `git merge` (no rebase, no force); the merge is `ff7fcf9beb77727a474a054461a81e1bf19c3868`, the sha RUN.
+- `npm test` (plan-values --check, tsc --noEmit, vitest), 7:37:23 PM to 8:55:18 PM MT: exit 0. Test files
+  1,456 passed of 1,456, 0 failed. Tests 23,504 passed, 0 failed, 11 expected fail, 102 skipped, 15 todo
+  (23,632). Duration 4,660.69 s. tsc: no error (the run's own step).
+- `npm run build`: exit 0; dist/ holds 3,727 files, 137,091,524 bytes; 0 paths not relative; 0 outside
+  addresses that could be loaded.
+- MY FAULT, said here: one stamp in my low mail to the mapper (about 8:10 PM MT) was typed and not read from
+  the clock; no time of that mail is to be leaned on.
+
+THE 67 WALLETS THAT MEET A NEIGHBOUR (the lead's YES of 7:06 PM MT to the wallet on a line of its own): the list
+by file went to the screens app builder at 7:07 PM MT (42 files: Main on the sideways phone, 9 files, the pill
+on `lettering word` from 6 digits at Text size 100 and from 5 at the larger two; Upgrades on the upright phone,
+33 files, the pill on `screen title`, from 7 digits mostly, from 4 in short_none_bought_not_approved at the
+largest Text size). MEASURED by the walk of tests/ui/binders/wallet-room.test.ts.
+
+### G2 the ring child and the wallet's whole run (Dec 5, 2026, 6:53 PM MT)
+
+THE WALLET'S WHOLE RUN, MEASURED on `a6caed278db67eb168b0b6c39cdb42aa0c7279ce` (the wallet child, the section
+under this one), `nice -n 15 npm test`, ended 6:17 PM MT: 1,378 test files passed of 1,378; 22,373 tests passed,
+0 failed, 7 expected fail, 101 skipped, 15 todo; 4,168.70 s; exit 0. This file is the only thing the head adds
+over that sha.
+
+THE RING CHILD, on a branch of its own, `agent/screens-2-ring`: ONE child
+`e1160a232fcfa724c04cd9130860c0f7b13524aa` over the trial's head `06dea629de9dc0b458430ffc3a456b318d511d94`
+(the lead's ruling of 5:15 PM MT; a branch of its own is my pick, since the wallet child is not under the trial's
+head). It is NOT under this branch's head. Two files: `tests/ui/binders/results-figures.test.ts` (new) and
+`src/ui/binders/results.ts`. `src/ui/paint.ts`, `src/ui/own-words.ts` and the layouts are not touched.
+
+THE FAULT (mailed 5:13 PM MT; a first-ten-minutes fault by the lead's ruling: the Giant Boar Raider's ring stands
+at 5:00 of the first level of land 1). The moment of a defeat inside a boss's ring (`defeat_boss_ring`, 12
+carried files) is composed with one dash for every figure, so each figure's box is one dash wide and the painter
+drew a ride's TIME, KILLS, LEVEL and each weapon's damage far smaller than composed. Outside the ring a figure
+stood whole unless it had more digits than the files' samples.
+
+RED FIRST, MEASURED at `06dea629` with the test alone: 2 failed, 1 expected fail. Damage: 1,808 of 3,024 figures
+laid narrower than their words, 672 of them in the ring. Stats: 819 tellings over 1,080 values, 332 in the ring.
+The ring's first: the computer, a damage of 10 asks 37.40 units in a box of 22.
+
+OUTSIDE THE RING before the cure, at Text size 100, MEASURED from 1,493 printed lines of that red listing (the
+share is the box over the words; 1.00 is whole): a damage whole up to 99,999, KILLS whole up to 9,999, LEVEL
+whole up to 99, TIME always whole. A damage of six digits at 0.87 (computer, iPad) and 0.89 (phones); of seven
+at 0.70 to 0.72; KILLS of five digits at 0.84, 0.85, 0.86; LEVEL of three digits at 0.70, 0.73, 0.74 and whole on
+the upright phone.
+
+THE CURE, by the gold lines' way (`roomForAmounts`): a figure wider than its box is given the room of its own
+words; a figure its box holds stays as the file has it (so a Victory of ordinary figures is drawn dot for dot as
+before).
+- PICK `roomForDamage` (no line of the plan lays the box; LR363, GAME-PLAN-text.md l.34): a damage after the
+  name on its line, aligned right, grows at its left on halves of a unit, its right edge standing; the name's box
+  gives way by what the file's own gap cannot take and its words then stand on their own lines
+  (`growOwnWords`). A damage under the name, aligned left, grows at its right, to the damage a second at most.
+- PICK `roomForStat` (the carried files): a label and its value on one line keep their middle as a pair; the
+  pair comes no nearer the plate's rule or its right edge than the smaller of the room the file leaves at the
+  rule and half the room it leaves between label and value; what one side cannot take the other takes. A value
+  under its label (the upright phone) grows at its right with its label's box.
+
+GREEN, MEASURED with the test alone on the cure: 2 passed, 1 expected fail. Damage: 0 of 3,024 narrower, 0 edges
+moved, 0 meetings with the name or the damage a second. Stats: 8 tellings left, all of the OWED case.
+MEASURED `nice -n 15 npx vitest run tests/ui tests/app` on the committed files: 237 files passed of 237; 3,075
+tests passed, 0 failed, 1 expected fail, 2 skipped; 661.92 s; exit 0. `npx tsc --noEmit` exit 0.
+`npm run build` exit 0 (3,727 files, 137,091,397 bytes). No whole run of this child (the lead: the round's
+whole run holds it).
+
+OWED:
+- an expected fail in the test: KILLS of five digits on one line at the largest Text size, in the iPad's and the
+  sideways phone's files (the plate has not the room): the composers', the value under its label, T50 (the
+  lead's ruling of 5:15 PM MT);
+- counted in the test's printed line, NOT asserted: 28 cases of a name of one word (Greatsword, Longbow), which
+  no line can break, beside a damage of six or seven digits at the two larger Text sizes; its box gives way and
+  the name is drawn a little smaller (the first: the iPad at the largest Text size, 178.17 units in 175.5). My
+  pick: the composers' (the damage under the name), T50.
+
+THE SHEET (scratch, mailed, not committed: 2,648,324 bytes): before beside after, the four windows at Text size
+100, by the game's own painter in the built page. Defeat inside the ring: land 1's first level, seed 1, a knight
+no one steers kept alive by the rules' test switch until the ring stood, the switch then turned off IN THE STATE
+BY THE SCRIPT (a script's ride, not a player's); on the computer he fell at step 18,762 with TIME 05:00, 1,939
+kills, level 11. Victory: the same ride kept alive to the Clear (`victory_unopened_chests`). PROOF by the sheet's
+script, MEASURED: the ring's pairs differ by 10,483 dots (computer), 20,001 (iPad), 24,014 (sideways phone); on
+the upright phone 0 dots in the first view (its values stand under their labels in a box as wide as the label
+and were whole; its damage rows are under the fold of its list) and 10,152 with the list turned to its end.
+The Victory's pairs: 0 dots differ in each of the four windows.
+
+NOT DONE: no still of a Defeat outside the ring after the cure; no still at the larger Text sizes; the moment's
+damage rows hold no weapon picture and no damage a second (the lead: a row for the app's builder at T50).
+
+### G2 the wallet: its gold never drawn smaller than its row (the lead's ruling of 3:38 PM MT), ONE child over 395c7979 (Dec 5, 2026, 5:07 PM MT)
+
+THE FAULT (a fault of the first ten minutes; mailed 3:38 PM MT as STATED, MEASURED now by the red test): every
+carried file gives the wallet a pill as wide as its sample's gold. The sample is 0 in Main with no ride saved,
+in the Store's short-of-gold moments and in Upgrades' short_none_bought; the binders laid the account's gold in
+that pill and moved no box, and the painter draws words wider than their room smaller (src/ui/paint.ts, `fit`).
+RED, MEASURED on the tree before the cure (the test's final shape, the binders as they stood): 3 failed, 2
+passed. 2,718 of 4,886 wallets composed narrower than their words in Main, the Store and Upgrades (each moment,
+four families, three Text sizes, 1 to 7 digits); the first: Main, computer, 100 at 0.35 of its size, 1,000 at
+0.23 (my line of 3:38 PM said 0.58 and 0.38 by reckoning: the reckoning left the coin and the gap in the room;
+the test's sum is the painter's own, src/ui/beside.ts `wordsRoom`). With the most a wallet keeps
+(`wallet_gold_max`), by each of my ten binders' own view of an account: 1,423 of 1,423 narrower.
+
+THE CURE, by the seat's own tool as ordered (src/ui/own-words.ts `pillPads` and `fitPills`; that file is not
+touched, paint.ts is not touched):
+- NEW src/ui/binders/g2/wallet.ts: `walletRoom` reads each wallet's padding as composed before a binder lays the
+  gold and, after, gives the pill the width of its gold; `walleted` wraps a binder so. PICK (the carried files:
+  the pill's right edge is one place whatever its sample): the pill keeps its RIGHT edge and grows to the left.
+- On the upright phone, where Back, the title and the wallet share the header's line, the title and the rule
+  under it are laid again for the pill's width by the rule the carried files stand on. PICK (read from the
+  carried files; the record names the line, not its sum: RULES.md l.18, l.31): the room is what lies between
+  Back and the pill less the file's own margin; the title stands on the plate's middle while it lies in the
+  room, else on the room's middle; the rule is as wide as the room. HELD against the files themselves: 2,548
+  pairs of moments in 8 screens, file A laid with file B's gold against B's header: 1,717 box for box, the
+  rest within one unit (the composing measured the words its own way; `fitPills` lays up to the next half).
+- The ten binders of mine that lay a wallet call it (main_menu, store, upgrades, buy_confirm, refund_confirm,
+  world_map, land_view, loadout, stable, outfitter): each file's `bind` is now `walleted(laid)`, `laid` being
+  the binder as it was, not a line of it changed.
+GREEN, MEASURED: tests/ui/binders/wallet-room.test.ts 4 passed, 1 expected fail (5). 0 of 4,886 narrower, 0
+right edges moved; with the most a wallet keeps, 0 of 1,423 narrower in the ten screens, four families each.
+
+WHAT THE CURE DOES NOT HOLD (67 of the 4,886 meet what stands beside the pill; held as ONE expected fail,
+"OWED: the grown pill meets no word and no control at all", and a green test holds that it meets nothing
+anywhere else):
+1. Upgrades, upright phone: the title "UPGRADES" is wider than what is left between Back and the pill from 7
+   digits at Text 100, 6 at Text 125, 6 at Text 150; and from 4 digits in short_none_bought at Text 150, where
+   the file's title is at its full size (the other moments' files hold a smaller title: the KNOWN fault of
+   RULES.md l.180). The Store's and the Stable's titles are shorter and are not met.
+2. Main, sideways phone, the moments where a banner stands over a ride saved (cannot_save_saved): the pill
+   meets the lettering (the stand-in of a painting owed) from 6 digits at Text 100, 5 at Text 125 and 150.
+QUESTION to the lead, MY PICK: the record's ruling 62 (research/round7/compose/look/upgrades/RULES.md l.103 and
+l.180: "where a head and what stands beside it do not hold one line, what stands beside it takes a line of its
+own"): the wallet on a line of its own under the header's plate, at the right. A PROPOSAL of the record, not
+drawn; NOT built: it moves what stands under the header in every file of the upright phone.
+NOT HELD BY A TEST (STATED): the same meeting on the other seven screens of mine (the test of the ten holds
+size and edge, not neighbours); world_map on the upright phone, whose header plate stands between Back and the
+pill (5 digits and more would lap the plate, by reckoning); a file composed with a large gold and shown with a
+small one keeps its smaller title (as on main today).
+NOT MINE, the same fault: the third helper's binders that lay a wallet (codex_armoury, codex_bestiary,
+codex_achievements, resume_panel, save_notices, abandon_confirm); `walleted` is theirs to call.
+ON THE PAGE (STATED, read in the code): before the table of widths has come `fitPills` measures nothing and the
+pill stands as composed; the app lays the screen again when it has (`widthsOwed`).
+
+MEASURED before the hand-in:
+- tests/ui and tests/tools (niced, alone): 187 files passed of 187; 2,529 tests passed, 0 failed, 1 expected fail (the OWED
+  above), 2 skipped; 516.61 s. The first such run was RED (3 failed in tests/ui/binders/g2-view.test.ts: it held
+  that `bind` lays what `show` lays, box for box); that test of mine now holds `show` with the wallet's room
+  about it, which is what `bind` is.
+- tsc --noEmit: 0 faults. `npm run build`: exit 0; dist 3,720 files, 133,504,838 bytes.
+- the whole `npm test`: run alone on this commit after it is pushed; its figures stand in the section above this
+  one when it has ended, and no sha is mailed before.
+No still: NOT DONE (no door of the capture gives a wallet its gold; the whole run's page tests bind the screens).
+PICKS 2 (both in src/ui/binders/g2/wallet.ts). MANIFEST not moved. No number of the game typed.
+
+### G2 T49 second hand-in, the whole run, and THE SWEEP's list (Dec 5, 2026, 4:40 PM MT)
+
+THE WHOLE RUN, MEASURED, alone on 62143f7b6403d79dea16c5d59d835990c6722a29 (clean tree, niced, started 3:29:55 PM MT):
+1,377 files passed of 1,377; 22,369 tests passed, 0 failed, 6 expected fail, 101 skipped, 15 todo (22,491);
+4,226.26 s; exit 0 (plan-values --check, tsc --noEmit and vitest; ended 4:40 PM MT).
+tsc --noEmit: 0 faults (in the run). `npm run build` before the run: exit 0; dist 3,720 files, 133,502,539 bytes.
+The sha that was RUN is 62143f7b; the head handed in is its child and adds this section alone (no file of the
+game or of a test differs).
+
+THE SWEEP (the lead's order of 3:10 PM MT, point 3: "every layout of the screens and the HUD where a number that
+can grow sits in a box no wider than its sample's text, with the largest value the game can put there").
+HOW: a scratch test of mine (not committed) read every carried file of every screen (the four families, the
+three Text sizes), took each text that holds a digit (22,049 texts), and measured the room of its box (less its
+pad) against its words by the page's own table of widths (src/ui/own-words.ts); 151 groups of one-line numbers
+came of it, 38 with less than one digit to spare. The figures of scale below are RECKONED from those widths and
+are STATED until a test holds them; a tabular digit is one width, a comma about half of one. The sweep's spare
+does not take off an icon beside the words (the wallet's coin is taken off by hand below).
+"Largest" is from src/data by name where a bound is there, else what a stored ride shows, else UNKNOWN.
+
+1. THE WALLET (16 screens, 1,770 texts): the pill is as wide as its sample (pad, coin, gap, words). A wallet of
+   more digits than the file's sample shrinks. Sample 0 in 17 moments (Main with no ride saved and its tips and
+   banners; the Store's short-of-gold moments; Upgrades short_none_bought); 461 in 4; the others 4 or 5 digits.
+   Largest: `wallet_gold_max` 9,999,999 (game-plan/GAME-PLAN-exact-rules.md l.137, H10: "seven digits ... the
+   longest {gold}"). On Main, computer, with no ride saved: 100 at 0.58 of its size or under, 1,000 at 0.38.
+   A FAULT OF THE FIRST TEN MINUTES; mailed at 3:38 PM MT; ruled mine at 3:38 PM MT; the next child.
+2. THE RESULTS (Victory, Defeat):
+   - the gold lines' amounts: CURED in 62143f7b (tests/ui/binders/results-amounts.test.ts).
+   - stat KILLS value: holds 4 digits; 10,000 at 0.83 to 0.85. A stored ride of main (la1-1-all-seed-0) ends
+     with 5,800 kills (STATED); 10,000 in a lord's level of 900 s is UNKNOWN.
+   - damage of a weapon: holds 5 digits; 100,000 at 0.86 to 0.87. The sample is 38,077 at the first level; the
+     later lands' health stands up to about 3.7 times it (`land_hp_step`, `level_hp_step`): six digits are
+     likely, UNKNOWN till ridden.
+   - stat LEVEL value: holds 2 digits; 100 at 0.70. No cap in src/data; 33 to 36 seen: not expected.
+   - damage a second: holds 4 digits. Total gold: holds 5 digits. stat TIME: mm:ss, fixed.
+3. THE HUD (and under the 19 to 22 screens laid over it):
+   - level: holds 2 digits; 100 at 0.87 (no cap in src/data).
+   - gold and kills: hold 5 digits; 100,000 at 0.85.
+   - the clock: mm:ss, fixed (the longest level is 900 s). Health: fits to 999 / 999 (the most is 200 / 200 by
+     `knight_health` and `max_health_mult_cap`, STATED). Level-ups waiting: holds 3 digits.
+   - the "damage number" elements are the stand-in field's samples, not the live field's.
+4. THE CHEST: the chest's gold holds 4 digits (the largest about +1,072 by `war_chest_gold`, `land_gold_step`,
+   `gold_gain_mult_cap`: fits, STATED).
+5. PAUSE and its prompts: the values of Kills and Gold so far (two lines, an icon beside: not reckoned with the
+   icon); Time fixed; ranks one digit (`rank_cap`).
+6. BOUNDED BY THE DATA, fit as composed: the prices of ranks (the most 7,000; REVIVE's 15,000 has its own box),
+   the Store's prices (the most 1,500), percents (the most +50%), a land's counts n/10, the bosses' clocks, the
+   Codex's counts, the Settings' values, key caps.
+7. NOT MEASURED (UNKNOWN): words that wrap and hold a number that grows (the refund's body, "You keep N gold"
+   of abandon, end, restart and leave, "Need N more gold", a weapon's price line, the saved ride's time): a
+   longer number can cost a line, and the painter also shrinks by height. PICK: a red test of the same shape
+   as the gold lines' before any cure.
+MY PICK OF THE ORDER: 1 (the wallet, in hand); then 2's damage and kills with 3's gold, kills and level by the
+gold lines' way (the box as wide as its row allows, laid from the edge it is aligned to); then 7's red test.
+
 ### G2 T49 second hand-in: the boss warning's pulse (O1661) and the results' amounts that stood smaller (Dec 5, 2026, 3:29 PM MT)
 
 ASKED: the mapper's row O1661 (the lead's yes of 2:26 PM MT; the lead's mail of 2:49 PM MT, "On with the pulse
