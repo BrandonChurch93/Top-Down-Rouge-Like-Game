@@ -4136,14 +4136,16 @@ export class SceneModel {
       // THE RULES' OWN WORDS where its maker writes them (T49: src/sim/contract/types.ts, Hazard.mouth and
       // Hazard.flown) stand over the scene's memory, each for itself: the mouth as written; the way flown
       // behind the head of this picture.
-      // PICK (types.ts, Hazard.flown: "nought at the release, and its maker adds each tick's step on the
-      // tick it lays the shot again" names the way at the tick and none between two): the word is the way
-      // behind the place the shot IS at this tick (its capsule's second end), so the head of a picture
-      // between two ticks has that less the part of this tick's step still before it, never under nought.
+      // WHICH END (T51, types.ts, Hazard.flown, on the second boss roles' builder's question of Dec 6, 2026,
+      // 1:36 AM MT): "`flown` is the way from the mouth to the first end of the piece laid on that tick (the
+      // place of `prev`), not to the shot's place now ... the count the scene kept in the word's place
+      // (shot-flights.ts), which adds the share of the tick's piece for the head in a picture". So the head
+      // of a picture has the word and the picture's share of this tick's piece, as the scene's memory does.
+      // (Before T51 the word named no end and this read it as the way to the shot's place now: a PICK, gone.)
       const stepL = Math.hypot(stepX, stepY);
       if (h.mouth !== undefined) it.from = h.mouth;
       else if (flight !== undefined) it.from = flight.mouth;
-      if (h.flown !== undefined) it.flown = Math.max(0, h.flown - (1 - alpha) * stepL);
+      if (h.flown !== undefined) it.flown = Math.max(0, h.flown) + alpha * stepL;
       else if (flight !== undefined) it.flown = flight.behind + alpha * stepL;
       shape = s.kind;
     } else if (s.kind === 'capsule' || s.kind === 'box') {
