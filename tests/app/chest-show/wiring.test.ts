@@ -13,8 +13,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Core } from '../../../src/app/core';
 import { showData } from '../../../src/app/chest-show/data';
-import { asked, begin, skipped } from '../../../src/app/chest-show/player';
+import { asked, begin, moved, skipped } from '../../../src/app/chest-show/player';
 import type { Now, Opening, Player } from '../../../src/app/chest-show/player';
+import { chestShow } from '../../../src/app/chest-show/index';
 import type { Cue } from '../../../src/app/chest-show/index';
 import { fusions, settingNumber } from '../../../src/data/index';
 import { ALWAYS_OPEN } from '../../../src/sim/cards/pool';
@@ -122,17 +123,20 @@ const SHOW_CUES = (() => {
 
 /**
  * The part ridden to its end beside the player: each step the core's word and file are held to the player's.
+ * `skip`: Skip is pressed before that step and told to the player. `dead`: a press before that step that must
+ * be taken by nothing. `on`: the player is in mid part, so the first asking follows a step of its own.
  * Returns the cues the player sent and the step its end was told on.
  */
-function along(r: Ride, player: Player, press?: { at: number; control: string }): { cues: Cue[]; end: NonNullable<Now['end']>; steps: number } {
+function along(r: Ride, player: Player, how: { skip?: number; dead?: { at: number; control: string }; on?: boolean } = {}): { cues: Cue[]; end: NonNullable<Now['end']>; steps: number } {
   const { core } = r;
   const places = chest(core).count;
   const whole = wholeGold(core);
   const cues: Cue[] = [];
   let p = player;
   for (let n = 0; n < handLimit(); n++) {
-    if (press !== undefined && n === press.at) { expect(core.act(press.control), `the press on step ${n}`).not.toBe('none'); p = skipped(p); }
-    if (n > 0) r.step();
+    if (n === how.dead?.at) expect(core.act(how.dead.control), `${how.dead.control} pressed before step ${n}`).toBe('none');
+    if (n === how.skip) { expect(core.act(SKIP), `Skip pressed before step ${n}`).not.toBe('none'); p = skipped(p); }
+    if (n > 0 || how.on === true) r.step();
     const answer = asked(p, DATA);
     p = answer.player;
     cues.push(...answer.now.cues);
@@ -175,7 +179,7 @@ describe('the chest\'s show, wired into the app (kit/addenda/030; the lead\'s ru
     const r = ride('elite', false);
     const before = r.core.soundCounts();
     until(r, 'chestOpened');
-    const { cues, end, steps } = along(r, mirror(r.core, 'none'), { at: GUARD + GUARD, control: SKIP });
+    const { cues, end, steps } = along(r, mirror(r.core, 'none'), { skip: GUARD + GUARD });
     expect(steps).toBe(GUARD + GUARD);
     expect(end).toMatchObject({ by: 'skip', shows: 'summary' });
     expect(chest(r.core).stage).toBe('summary');
@@ -205,7 +209,7 @@ describe('the chest\'s show, wired into the app (kit/addenda/030; the lead\'s ru
     const player = mirror(r.core, 'notNow');
     // No press on the show reaches the rules, on its first step and past the rules' guard alike.
     expect(r.core.act(COLLECT)).toBe('none');
-    const second = along(r, player);
+    const second = along(r, player, { dead: { at: GUARD + GUARD, control: COLLECT } });
     expect(second.end).toMatchObject({ by: 'own', shows: 'summary' });
     expect(second.steps).toBeGreaterThan(GUARD);
     expect(r.core.replay()!.inputs.length).toBe(sent);
@@ -231,7 +235,7 @@ describe('the chest\'s show, wired into the app (kit/addenda/030; the lead\'s ru
     r.core.act(NOT_NOW);
     until(r, 'chestChoice');
     const sent = r.core.replay()!.inputs.length;
-    const { end, steps } = along(r, mirror(r.core, 'notNow'), { at: GUARD + GUARD, control: SKIP });
+    const { end, steps } = along(r, mirror(r.core, 'notNow'), { skip: GUARD + GUARD });
     expect(steps).toBe(GUARD + GUARD);
     expect(end).toMatchObject({ by: 'own', shows: 'summary' });
     expect(given(r.core)).toBeNull();
@@ -240,31 +244,33 @@ describe('the chest\'s show, wired into the app (kit/addenda/030; the lead\'s ru
     expect(chestOf(r.core.state()!)).not.toBeNull();
   });
 
-  it('Pause over the show holds its count, and it goes on from where it stood', () => {
+  it('Pause over the show holds its count, and it goes on from where it stood to its end', () => {
     const r = ride('elite', false);
     until(r, 'chestOpened');
     let player = mirror(r.core, 'none');
     const places = chest(r.core).count;
     const whole = wholeGold(r.core);
-    let last: Given | null = null;
+    const ask = (): Given | null => { const answer = asked(player, DATA); player = answer.player; return shown(answer.now, places, whole); };
     for (let n = 0; n <= GUARD; n++) {
       if (n > 0) r.step();
-      const answer = asked(player, DATA);
-      player = answer.player;
-      last = shown(answer.now, places, whole);
-      expect(given(r.core)).toEqual(last);
+      expect(given(r.core)).toEqual(ask());
     }
+    // The step that takes the Pause is counted (the count is asked before the rules' step); then it stands.
     expect(r.core.act('pause')).toBe('input');
     r.step();
     expect(r.core.state()!.run.pause).not.toBeNull();
-    for (let n = 0; n < GUARD; n++) r.step();
+    const stood = ask();
+    expect(given(r.core)).toEqual(stood);
+    for (let n = 0; n < GUARD; n++) { r.step(); expect(given(r.core)).toEqual(stood); }
     expect(r.core.act('run.pause.resume')).toBe('input');
     r.step();
     expect(r.core.state()!.run.pause).toBeNull();
-    // What stood through the Pause: one step of the count at most went with the step that took it.
-    const after = given(r.core);
-    const next = shown(asked(player, DATA).now, places, whole);
-    expect([last, next]).toContainEqual(after);
+    expect(given(r.core)).toEqual(stood);
+    // On from where it stood: the rest of the part, step for step, and the summary on the step it ends.
+    const { end } = along(r, player, { on: true });
+    expect(end).toMatchObject({ by: 'skip', shows: 'summary' });
+    expect(chest(r.core).stage).toBe('summary');
+    expect(skipsSent(r.core)).toBe(FIRST);
   });
 
   it('under Reduce Motion the calm frame stands for its fade and no longer than the rules\' guard asks; then the summary', () => {
@@ -283,6 +289,101 @@ describe('the chest\'s show, wired into the app (kit/addenda/030; the lead\'s ru
     expect(given(r.core)).toBeNull();
     expect(skipsSent(r.core)).toBe(FIRST);
     expect(r.core.screen()).toEqual({ id: 'chest', moment: summaryMoment(r.core.state()!, chest(r.core)) });
+  });
+
+  it('a chest that stands on its reveal with no event told (a ride restored, 030 rule 1) begins the show at moment 1', () => {
+    const core = makeCore();
+    core.act('menu.title.ride');
+    core.step();
+    const state = core.state()!;
+    // Laid on the state as the chests module lays it (tests/app/skip.test.ts lays its own so): a chest of the least count.
+    const overlay: ChestOverlay = { kind: 'chest', chestId: state.field.chests.length, stage: 'reveal', count: DATA.counts[0]!, choices: [], places: [{ kind: 'gold', item: null, rank: 0, gold: state.gold.collected }], redraws: 0, inputFrom: state.run.gateTick + GUARD };
+    state.run.overlay = overlay;
+    expect(given(core)).toBeNull();
+    const whole = (state.field.chests.find((c) => c.id === overlay.chestId)?.baseGold ?? 0) + spareGold(overlay);
+    let player = begin({ places: overlay.count, ready: false, chosen: 'none', gold: whole, quickChests: false, reduceMotion: core.options().reduceMotion, flashing: flashing(core) }, DATA);
+    for (let n = 0; n <= GUARD; n++) {
+      core.step();
+      const answer = asked(player, DATA);
+      player = answer.player;
+      expect(given(core), `step ${n} of the show begun anew`).toEqual(shown(answer.now, overlay.count, whole));
+      expect(core.screen()).toEqual({ id: 'chest', moment: showMoment(answer.now.moment!.name, overlay) });
+    }
+  });
+
+  it('a press of the ride\'s own that ends the rules\' reveal in mid show is a Skip of the show: R004 once, what follows drawn on that step, no skip of the app\'s', () => {
+    const r = ride('elite', false);
+    const before = r.core.soundCounts();
+    until(r, 'chestOpened');
+    let player = mirror(r.core, 'none');
+    const cues: Cue[] = [];
+    const ask = (): Now => { const answer = asked(player, DATA); player = answer.player; cues.push(...answer.now.cues, ...(answer.now.end?.cues ?? [])); return answer.now; };
+    for (let n = 0; n <= GUARD + GUARD; n++) { if (n > 0) r.step(); ask(); }
+    // The rules take `confirm` on a reveal as its press (src/sim/chests/index.ts); the app is told of no Skip.
+    r.core.press({ type: 'confirm' });
+    r.step();
+    expect(chest(r.core).stage).toBe('summary');
+    // The count had gone one step on before the rules' step; the Skip is the show's on the step after.
+    ask();
+    player = skipped(player);
+    expect(ask().end).toMatchObject({ shows: 'summary' });
+    expect(given(r.core)).toBeNull();
+    expect(r.core.screen()).toEqual({ id: 'chest', moment: summaryMoment(r.core.state()!, chest(r.core)) });
+    expect(skipsSent(r.core)).toBe(0);
+    expect(rose(before, r.core.soundCounts(), SHOW_CUES)).toEqual(tally(cues));
+    expect(tally(cues)[movesOf([{ trigger: 'app.chestShow', key: 'skip' }]).fire[0]!]).toBe(FIRST);
+  });
+
+  it('a ride played back is sent no skip by the show: at its end the peak stands until the ride\'s own press, and the summary\'s cue sounds then', () => {
+    const r = ride('war', false);
+    r.core.setPlayback(true);
+    const before = r.core.soundCounts();
+    until(r, 'chestOpened');
+    const sent = r.core.replay()!.inputs.length;
+    const { cues, end } = along(r, mirror(r.core, 'none'));
+    expect(end).toMatchObject({ by: 'skip', shows: 'summary' });
+    const ending = tally(end.cues);
+    const played = rose(before, r.core.soundCounts(), SHOW_CUES);
+    for (let n = 0; n <= GUARD; n++) {
+      expect(chest(r.core).stage).toBe('reveal');
+      expect(given(r.core)).toMatchObject({ part: 'peak', locked: chest(r.core).count, gold: FIRST });
+      expect(r.core.screen()).toEqual({ id: 'chest', moment: showMoment('peak', chest(r.core)) });
+      r.step();
+    }
+    expect(r.core.replay()!.inputs.length).toBe(sent);
+    // What sounded so far is the show's less the cue of the summary, which is not drawn yet.
+    for (const id of Object.keys(ending)) expect((played[id] ?? 0) + ending[id]!).toBe(tally(cues)[id]);
+    r.core.queueInputs([{ type: 'skip', tick: r.core.state()!.run.gateTick }]);
+    r.step();
+    expect(chest(r.core).stage).toBe('summary');
+    expect(given(r.core)).toBeNull();
+    expect(rose(before, r.core.soundCounts(), SHOW_CUES)).toEqual(tally(cues));
+  });
+
+  it('Reduce Motion turned on in mid show holds from the step after the one that tells the rules (030, rule 11): the moving part ends there and the summary follows', () => {
+    const r = ride('war', false);
+    until(r, 'chestOpened');
+    let player = mirror(r.core, 'none');
+    /** The steps the part would hold with nothing moved. */
+    const full = chestShow(player.ask, DATA).steps;
+    const places = chest(r.core).count;
+    const whole = wholeGold(r.core);
+    const ask = (): Given | null => { const answer = asked(player, DATA); player = answer.player; return shown(answer.now, places, whole); };
+    for (let n = 0; n <= GUARD + GUARD; n++) {
+      if (n > 0) r.step();
+      expect(given(r.core)).toEqual(ask());
+    }
+    r.core.setReduceMotion('on');
+    // The step that tells the rules: the count was asked before it, on the word as it stood.
+    r.step();
+    expect(given(r.core)).toEqual(ask());
+    const moving = player.step;
+    player = moved(player, { quickChests: r.core.options().quickChests, reduceMotion: r.core.options().reduceMotion, flashing: flashing(r.core) });
+    const { end, steps } = along(r, player, { on: true });
+    expect(end).toMatchObject({ by: 'skip', shows: 'summary' });
+    expect(moving + steps).toBeLessThan(full);
+    expect(chest(r.core).stage).toBe('summary');
+    expect(given(r.core)).toBeNull();
   });
 
   it('with Quick Chests on no show is given: the summary stands at once, R004 once beside its own cue', () => {
