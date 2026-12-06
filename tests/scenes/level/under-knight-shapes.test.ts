@@ -15,7 +15,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { CHARGE_LOOK, GROUND_SHAPE_LOOKS, HORN_LOOK, LANCE_LOOK, RINGS_OF_A_TAKE, SHAPES_UNDER_THE_KNIGHT, isKnight, isShapeUnderTheKnight, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, firsts } from './run';
 
 /** Places a picture is asked at between two ticks: no number of the game. */
 const ALPHAS = [0, 0.5, 1] as const;
@@ -98,7 +98,8 @@ describe('the pulse\'s circle and the breath\'s sector are listed under the knig
     for (const name of PHASE_1_WINDOWS) {
       const { state, model } = begin(name);
       for (const alpha of ALPHAS) {
-        const list = copy(model.list(state, alpha));
+        // Each thing's first listing: the Lance's lane is listed once more as its reach (lance-band-ground.test.ts).
+        const list = firsts(copy(model.list(state, alpha)));
         const where = `${name}, alpha ${alpha}`;
         held(list, where);
         // No shape of these is kept yet: each is of the rules' list.
@@ -120,7 +121,8 @@ describe('the pulse\'s circle and the breath\'s sector are listed under the knig
       state.run.gateTick++;
       model.tick(state, []);
       for (const alpha of ALPHAS) {
-        const list = copy(model.list(state, alpha));
+        // Each thing's first listing: the Lance's lane is listed once more as its reach (lance-band-ground.test.ts).
+        const list = firsts(copy(model.list(state, alpha)));
         const where = `${name}, kept, alpha ${alpha}`;
         held(list, where);
         for (const it of list) if (it.kind === 'shape') expect(it.keptUntil, where).toBeGreaterThanOrEqual(state.clock.tick);

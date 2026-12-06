@@ -333,6 +333,14 @@ export interface DrawItem {
    */
   from: { readonly x: number; readonly y: number } | undefined;
   flown: number | undefined;
+  /**
+   * kinds shot and hazard (src/contracts/world.ts, WorldItem.boltPath; bolt-paths.ts): the middle line of a
+   * bolt the rules lay as several pieces (src/sim/contract/types.ts, Hazard.pieceOf), x then y in L: the
+   * bow's mouth, each joint once, the far tip. The same array on every piece of the thing told on the
+   * ground and on its one shot, the scene's own, kept from the tell. Undefined on a thing of one piece, on
+   * a bolt the scene never saw told, and on every other kind. A reader reads it and never writes it.
+   */
+  boltPath: readonly number[] | undefined;
 }
 
 /** A gate of a boss's ring (DrawItem.gates): the angle of its middle from the ring's centre, and whether it is open. */
@@ -409,7 +417,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined, boltPath: undefined,
   };
 }
 
@@ -1541,9 +1549,21 @@ export const SHAPE_REACH = 'reach';
  * says SHAPE_REACH. It is listed on the pictures the first is listed on and on no other.
  * PICK (no plan line names a reach on the ground for the sword: game-plan/BALANCE-weapons.md gives its
  * rules alone): the ask as it is worded; the row is the look WITH its kind. To undo: drop the row.
+ *
+ * AND THE LANCE'S LANE (the lead's row of Dec 6, 2026, 12:16 PM MT, for the short round after T53, with the
+ * effects' painter: "the kept band of the Lance ... lies OVER the bodies in the lane and greys them; it goes
+ * on the ground under the bodies and the marks, as the reach of the Greatsword is listed; the live thrust
+ * stays where it is"): the Lance's capsule, plain and evolved alike (one look), live and kept alike, as the
+ * sword's sector is. The first listing stays under the knight and over the enemies (SHAPES_UNDER_THE_KNIGHT);
+ * the second carries its every word but `state` and lies where it lay on its last live tick for the kept
+ * steps, as the first does (the lead's bound of 10:35 AM MT: the band "does NOT turn or travel with him").
+ * Which of the two the band is laid for is the painter's (src/world/effects/weapons.ts).
+ * PICK (the row names the Lance; no plan line): the Unbroken Charge's capsule is NOT of the row, though it
+ * is under the knight with the Lance's: no band is ruled for the fusion's lane. To undo: its row here.
  */
 export const SHAPES_REACH_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   [SWORD_LOOK, 'sector'],
+  [LANCE_LOOK, 'capsule'],
 ];
 
 /** True for a weapon's shape of that look and kind that is listed once more as its reach under the marks (SHAPES_REACH_UNDER_THE_MARKS). */
