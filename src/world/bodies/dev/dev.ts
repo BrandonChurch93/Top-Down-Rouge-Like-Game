@@ -65,12 +65,15 @@ import { LORDS as LORD_ROWS, LORD_FORM, lordBody, lordPainter } from '../lord';
 
 /**
  * The bodies with a painter of their own that the page lays as it lays a big one (by look and form, from the
- * register's own line): the giants' painter's (../big/index.ts) and the boss that flies (../battlement.ts), so
- * the outline judge and the ice read him as they read the others.
+ * register's own line): the giants' painter's (../big/index.ts), the boss that flies (../battlement.ts) and the
+ * lords (../lord.ts), so the outline judge and the ice read them as they read the others.
  */
 const BIG_LINES: readonly BodyLine[] = [
   ...GIANT_LINES,
   { pack: BATTLEMENT.pack, look: BATTLEMENT.id, form: BATTLEMENT.form, painter: (frames) => battlementPainter(frames) },
+  // THE LORDS (../lord.ts; the lead's order for T53: "Castellan Vane ... into the judge"): each by the register's own
+  // line (../index.ts, bodyLines), so the outline judge lays him as the game does, at the first tick of his first phase
+  ...LORD_ROWS.map((l): BodyLine => { const body = lordBody(l.id, l.part, l.land); return { pack: l.pack, look: l.id, form: LORD_FORM, painter: (frames) => lordPainter(body, frames) }; }),
 ];
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
@@ -1152,6 +1155,8 @@ function viewOver(id: number | null): { id: number; class: string; x: number; y:
  */
 function groundRadius(id: string, form: string): number {
   if (form === 'giant') return settingNumber('enemy_giant_body_radius_L');
+  // a lord's body is of the scene's form `boss` and of a radius of its own (src/sim/field/solids.ts l.587: enemy_lord_body_radius_L)
+  if (form === LORD_FORM && LORD_ROWS.some((l) => l.id === id)) return settingNumber('enemy_lord_body_radius_L');
   if (form === 'boss') return settingNumber('enemy_boss_body_radius_L');
   return bodyDef(buildData(), id as Parameters<typeof bodyDef>[1], form as EnemyForm).radius;
 }
