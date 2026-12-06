@@ -8,6 +8,38 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 6, 2026, 8:03 AM MT, T52 CUT: STEP 2 OF THE BAKED EDGE WITH THE VEIL CURED, on the merge of main fe55e8f6. Branch agent/world-bodies-flier. No take (0 made, 0 kept).
+
+MEASURED sha 56eb7f0e640ea0d5a4551c094d9ef19e0d2c3a01 (tree 282c6bcb); the head handed in is that sha and this report file alone.
+
+WHAT IT HOLDS
+- Step 2 of the bake (the entry below): the dark edge baked into the key of my eleven parts of land 1 (seven regulars, four elite forms), the word `"edge": "baked"` in their part.json, no `edge-` frame; the painter lays one picture of such a body.
+- THE VEIL OF A BAKED BODY (the lead's ruling of 6:58 AM MT, (a): "the veil laid so that the edge stays dark"), red first (ec515331, then 8e51d995): a held body whose key holds its dark edge lays NO WASH; its own picture is drawn in the ice's colour (src/world/bodies/ice.ts, `iceTint`: THE ONE NAMED PICK THAT HOLDS THE VEIL'S STRENGTH; today the plan's ice whole, clear of a mark and over one). A body whose edge is a frame of its own keeps its wash as it was. The page's levers that take the wash off or lay it at a share do the same to the colour.
+- The marks' sheet and measure follow: the wash-at-half column and lay are out (no wash on these bodies); the old sheet is in the history.
+- The pin of the ice's probe held as a share (the lead's word of 7:49 AM MT): hidden x 290 at most 10 x patches.
+- The trial of a flash that keeps the edge dark: a lever of the dev page (`edgeDarkOn`), six sheets, assets-src/body-common/proof/edge-dark.json. The lead's rulings of 7:53 AM MT: a hit stays white all over; reduced stays as named; the fade's second step stays named. SINCE THE VEIL IS BUILT the veil's part of the lever finds no wash of a baked body and its stills cannot be made again from this page; the hit's part works.
+- The merge of main fe55e8f6 (a12b376c): no conflict; the merge touched no file of mine.
+
+MEASURED on 56eb7f0e, alone, niced, in a full tree, after `npm run art` on that tree (7:56 to 8:03 AM MT; free disk 2.1 GB before, 2.0 GB after)
+- npm run art 0. tsc --noEmit 0. npm run build 0.
+- The quick list (tests/world/bodies, tests/world/sheets, tests/engine-math.test.ts, tests/no-clock.test.ts): 89 files, 1,520 passed, 1 FAILED, 53 skipped.
+- THE ONE RED, word for word: `tests/world/sheets/groups.test.ts > the table of what each level loads (pipeline/art/LEVELS.tsv) > is the one the packs on disk and the made data give today`: "Run: node pipeline/art/dev/levels.mjs --write". The table is the sheets builder's (I commit neither it nor the packs); it is red on any tree whose packs are made anew before the table is. Its first row moves from 213,255,312 to 202,012,816 bytes for land 1.
+- THE MARKS' JUDGE (assets-src/body-ice/proof/mark-measures.json, stills made anew on a12b376c; ice.ts and regular.ts unchanged since): the game's lay hides 0 of 464 patches by a box and 0 of 464 by places, in all eight cases; every cluster 174; the probe (no cluster, every row whole) 11 of 464, 2.37 in 100 against the pin's 3.45. 24 pairs of stills set side by side each differ.
+NOT RUN: the whole npm test; plan-values --check; the outline judge on this pack (owed on the sheets builder's packed sha, with top.json); the ledger of megabytes anew (the figure above is the table's own row); the game's real level with a Freeze in it; any ride; the three other windows of the marks' stills (wide and upright phone alone); the draws of a crowd.
+STATED, not measured: no rule, state or datum is touched, so no ride's hash moves and src/data/MANIFEST.json does not move.
+
+WHAT A FRESH EYE WOULD FAULT (assets-src/body-ice/mark-faults.txt, the top entry)
+- Over a danger mark, where the cluster gives way, the held six read as dark bodies with shards at the feet: the state is not read (the fault of Dec 4, 4:07 PM MT, back in part; the whole wash that cured it went with the wash).
+- The lead's own look (7:53 AM MT): the held body is two fifths darker than under the wash and reads as shaded, not iced; on the darkest floor the regular is nearly lost in its ice.
+- The hit of a held baked body is white all over with no veil on it for the flash's length (before: the wash lay over the white).
+
+ORDERED FOR T53 (the lead, 7:53 AM MT), red first: the fifth way of the trial (the body in the ice's colour AND its key added at the wash's opacity) measured by the same judge on the same eight cases; 0 of 464 and it is the pick; any hidden and the count goes to the lead and way (ii) stands. One named pick holds the strength either way.
+A LOOK NOT ASKED, KEPT OFF THIS HEAD (branch agent/world-bodies-frost, local, 0f7ddae0 and its measure): over a mark alone the body laid once more, added, at the whole strength: the marks' judge 0 of 464 by a box and by places; SEEN: the six over the lane go bright and warm (the gold of the shield), lit and not frosted. It tells T53 that an add over a mark wants the wash's opacity and no more.
+DRAWS, STATED by reading (flat-picture.ts, view.ts l.1317), not measured: the colour costs no draw and a held baked body is one picture fewer; a picture laid by blend add ends a batch before and after it, so the fifth way costs up to two draw calls a held body (278 for 139 held at once).
+
+LANDS TOGETHER WITH: the sheets builder's join, the packs and tables made anew there (`npm run art`, `node pipeline/art/dev/levels.mjs --write`, and his own list). The closer word (agent/world-bodies-closer 08879727, seven part.json) rides only inside his join and is NOT on this head. The knight's painter and the giants' painter bake their own folders after this; their baked bodies get the same veil by the same code with no edit (they call `regularPainter`) or name their own.
+FILES OUTSIDE MY FOLDERS: none.
+
 ## Dec 6, 2026, 6:50 AM MT, T52, STEP 2 OF THE BAKED EDGE: THE PROOF, AND A FAULT IT FOUND (the frozen veil over a danger mark). Branch agent/world-bodies-flier. No picture is painted anew; no take.
 
 STATE: PROOF FOR THE LEAD'S LOOK, NOT A LANDING HAND-IN: one test is red by the fault itself (ice-mark-proof (b)), and one by the sheets builder's table that he makes anew when he packs over this sha. The branch holds main 06f459f6 and my T51 child 155747d0; T51 had not landed when this was written, so the measure is on a LOCAL merge with T51's third head ebe45feb (5c3c06fc, tree 0f370d2c, not pushed).
