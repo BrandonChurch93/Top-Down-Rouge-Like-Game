@@ -37,8 +37,27 @@
 //    and until it answers the life is the strike's own ticks as the card names them. No painter of these
 //    looks answers on that main, so nothing is listed there; the day the painters land, their lives land
 //    with them and no line here moves. To undo: import the two by name.
-//  - Each of the three items is listed only where a painter of its look answers (lookFor): the stand-in has no
+//  - Each of the items is listed only where a painter of its look answers (lookFor): the stand-in has no
 //    picture of a keg, and a burst with no painter would be laid as a death's burst.
+//
+// THE KEG IN THE AIR AND THE KEG SET ON THE GROUND (l.379, Card Bo1: "Also to be drawn: the keg in flight,
+// tumbling"; l.398, Card Bo3: "it drops the ground keg and the three kegs from its frame around itself, one
+// each side"; the lead's ruling of Dec 5, 2026, 8:21 AM MT: "the lob and the blast are built on kept pieces
+// once the scene hands the items"). The effects' painter's words (src/world/effects/kegs.ts on his branch,
+// kegPainter): "`keg_lob`: x, y the ring's middle, x2, y2 where his body stood at the lock, size the ring's
+// radius, t the share of the tell that is spent. `keg_set`: x, y where it stands."
+// PICKS:
+//  - A KEG IN THE AIR is each ring of the Keg Lob (Bo1) while it is told: l.375 has each ring laid "where the
+//    rider is at the moment of its throw" and filled "as the keg's shadow grows in the ring", so the tell is
+//    the flight. WHERE HIS BODY STOOD is the place of the hazard's owner on the tick the scene first saw the
+//    ring (the scene's own memory: a hazard names no such place); a ring first seen with no owner in the
+//    state flies from its own middle. It is laid over every body (it is in the air), with the scene's own
+//    marks and under the numbers. To undo: isLobRing and the two lines of model.ts that list it.
+//  - A KEG SET ON THE GROUND is each ring of the Powder Ring (Bo3) while it is told, FROM THE TELL'S FIRST
+//    TICK: the card's wind-up is "0.8 s inside the tell" in a note of the data and no named number, and the
+//    rules run no clock of it (bombardier.ts has no wind-up of the ring), so no tick says when a keg leaves
+//    the frame. It is laid among the bodies by its foot, as the Great Barrel is. To undo: kegStandsFrom.
+//    The end ring of a Fuse Roll (Bo2) holds no keg before the rolling one arrives: none is set there.
 import { ticksOf } from '../../sim/contract/index';
 import type { AttackBeat, Hazard } from '../../sim/contract/index';
 import { kitCard, kitCardDurationS, kitCardNumber } from '../../data/index';
@@ -50,10 +69,13 @@ export const KEG_KIND = 'burst';
 export const KEG_BLAST = 'keg_blast';
 export const GREAT_BARREL = 'great_barrel';
 export const GREAT_BURST = 'great_burst';
+/** The keg in the air and the keg set on the ground (the effects' painter's two other looks). */
+export const KEG_LOB = 'keg_lob';
+export const KEG_SET = 'keg_set';
 
 /** True for a look of this file's bursts: listed only where its painter answers (the PICK above). */
 export function isKegLook(look: string): boolean {
-  return look === KEG_BLAST || look === GREAT_BURST || look === GREAT_BARREL;
+  return look === KEG_BLAST || look === GREAT_BURST || look === GREAT_BARREL || look === KEG_LOB || look === KEG_SET;
 }
 
 /** The rules' beat a strike is said with (src/sim/contract/events.ts, ATTACK_BEATS). */
@@ -77,6 +99,22 @@ export function isGreatBarrel(h: Hazard): boolean {
 /** True for a keg's ring: a round mark under one of the three cards' names (the PICK above). */
 export function isKegRing(h: Hazard): boolean {
   return h.owner === 'boss' && h.shape.kind === 'circle' && kegAttacks().includes(h.attack);
+}
+
+/** True for a ring of the Keg Lob: a keg is in the air over it while it is told (the PICK above). */
+export function isLobRing(h: Hazard): boolean {
+  return h.owner === 'boss' && h.shape.kind === 'circle' && h.attack === kitCard('Bo1').name;
+}
+
+/** The look of the keg that stands on a told ring's middle among the bodies, or null: the Great Barrel, a keg of the Powder Ring, none. */
+export function standingKegOf(h: Hazard): typeof GREAT_BARREL | typeof KEG_SET | null {
+  if (h.owner !== 'boss' || h.shape.kind !== 'circle') return null;
+  return h.attack === greatBarrelAttack() ? GREAT_BARREL : h.attack === kitCard('Bo3').name ? KEG_SET : null;
+}
+
+/** The tick a standing keg of the look stands from, where its tell began at `began` (the PICKS above). */
+export function kegStandsFrom(look: typeof GREAT_BARREL | typeof KEG_SET, began: number): number {
+  return look === GREAT_BARREL ? greatBarrelStandsFrom(began) : began;
 }
 
 /** The look of the burst a strike of this hazard lays, or null: the Great Barrel's, a keg's, none. */

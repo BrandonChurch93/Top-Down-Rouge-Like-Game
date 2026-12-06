@@ -30,7 +30,7 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
-import { BEAT_STRIKE, GREAT_BARREL, KEG_KIND, burstLifeTicks, burstOf, greatBarrelStandsFrom, isGreatBarrel, isKegLook } from './kegs';
+import { BEAT_STRIKE, KEG_KIND, KEG_LOB, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
@@ -372,7 +372,7 @@ export class SceneModel {
   /** A hazard's id to the tick the scene first saw it: where its tell began. */
   private readonly hazardSeen = new Map<number, number>();
   /** The rings of the kegs and of the Great Barrel as the state held them after the last tick (kegs.ts): id to look of its burst, middle and radius. */
-  private readonly kegRings = new Map<number, { look: NonNullable<ReturnType<typeof burstOf>>; x: number; y: number; r: number }>();
+  private readonly kegRings = new Map<number, { look: NonNullable<ReturnType<typeof burstOf>>; x: number; y: number; r: number; fromX: number; fromY: number }>();
   /** The Great Barrels that stand on their spots in the picture being listed (kegs.ts), by their feet. */
   private readonly barrels: Hazard[] = [];
   /**
@@ -995,7 +995,11 @@ export class SceneModel {
       if (look === null) continue;
       const kept = this.kegRings.get(h.id);
       if (kept) { kept.look = look; kept.x = h.shape.x; kept.y = h.shape.y; kept.r = h.shape.r; }
-      else this.kegRings.set(h.id, { look, x: h.shape.x, y: h.shape.y, r: h.shape.r });
+      else {
+        // Where the body that laid it stands on the tick it is first seen: a lobbed keg flies from there (kegs.ts).
+        const owner = enemyById(state, h.ownerId);
+        this.kegRings.set(h.id, { look, x: h.shape.x, y: h.shape.y, r: h.shape.r, fromX: owner ? owner.pos.x : h.shape.x, fromY: owner ? owner.pos.y : h.shape.y });
+      }
     }
     this.followBodies(state);
     this.stackNumbers(state, flashTick);
@@ -2836,25 +2840,28 @@ export class SceneModel {
     // of the tell spent), IN THE BODIES DEPTH ORDER BY ITS FOOT"): the told ring of each, from the tick its
     // wind-up ends, laid as a standing solid is by its anchor, its foot the ring's middle; after the solids
     // of the same place in the order. Only where a painter of the look answers.
+    // The kegs the Powder Ring sets on the ground stand the same way, each on its ring's middle (kegs.ts).
     const barrels = this.barrels;
     barrels.length = 0;
-    if (lookFor(KEG_KIND, GREAT_BARREL, '') !== null) {
-      for (const h of state.hazards) {
-        if (h.phase !== 'tell' || !isGreatBarrel(h) || h.shape.kind !== 'circle') continue;
-        if (now < greatBarrelStandsFrom(h.tellAt ?? this.hazardSeen.get(h.id) ?? now)) continue;
-        if (seen(h.shape.x, h.shape.y, h.shape.r)) barrels.push(h);
-      }
-      barrels.sort((p, q) => (p.shape as { y: number }).y - (q.shape as { y: number }).y || p.id - q.id);
+    for (const h of state.hazards) {
+      if (h.phase !== 'tell' || h.shape.kind !== 'circle') continue;
+      const look = standingKegOf(h);
+      if (look === null || lookFor(KEG_KIND, look, '') === null) continue;
+      if (now < kegStandsFrom(look, h.tellAt ?? this.hazardSeen.get(h.id) ?? now)) continue;
+      if (seen(h.shape.x, h.shape.y, h.shape.r)) barrels.push(h);
     }
+    if (barrels.length > 1) barrels.sort((p, q) => (p.shape as { y: number }).y - (q.shape as { y: number }).y || p.id - q.id);
     let barrelsLaid = 0;
     const layBarrel = (h: Hazard): void => {
-      if (h.shape.kind !== 'circle') return;
+      const look = standingKegOf(h);
+      if (h.shape.kind !== 'circle' || look === null) return;
       const began = h.tellAt ?? this.hazardSeen.get(h.id) ?? now;
       const it = this.item(KEG_KIND, h.id, h.shape.x, h.shape.y, h.shape.r);
-      it.look = GREAT_BARREL;
+      it.look = look;
       it.t = h.liveAt > began ? clamp01((now + a - began) / (h.liveAt - began)) : 0;
       it.stateSince = began;
       it.until = h.liveAt;
+      if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
     };
     const layUpTo = (windsUp: boolean, y: number): void => {
       while (stood < standing.length && (windsUp || standing[stood]!.anchor <= y)) {
@@ -3283,6 +3290,24 @@ export class SceneModel {
       it.facing = side !== 0 ? side : facingAtFirst(e, rx, x);
       it.angle = Math.atan2(c.dy, c.dx);
       it.t = clamp01(spent);
+    }
+
+    // THE KEG IN THE AIR over each told ring of the Keg Lob (kegs.ts): from where his body stood when the
+    // ring was first seen to the ring's middle, over every body, where its painter answers.
+    if (lookFor(KEG_KIND, KEG_LOB, '') !== null) {
+      for (const h of state.hazards) {
+        if (h.phase !== 'tell' || h.shape.kind !== 'circle' || !isLobRing(h)) continue;
+        const began = h.tellAt ?? this.hazardSeen.get(h.id) ?? now;
+        const kept = this.kegRings.get(h.id);
+        const it = this.item(KEG_KIND, h.id, h.shape.x, h.shape.y, h.shape.r);
+        it.look = KEG_LOB;
+        it.x2 = kept ? kept.fromX : h.shape.x;
+        it.y2 = kept ? kept.fromY : h.shape.y;
+        it.t = h.liveAt > began ? clamp01((now + a - began) / (h.liveAt - began)) : 0;
+        it.stateSince = began;
+        it.until = h.liveAt;
+        if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+      }
     }
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
