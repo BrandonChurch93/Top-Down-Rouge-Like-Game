@@ -195,6 +195,25 @@ describe("the Greatsword's reach: the rules' own wedge, filled, for the item the
     }
     expect(before).toBe(REACH.layers);
   });
+  // The same ruling, the second half: MEASURED on stills of Dec 6, 2026, 2:50 to 2:54 PM MT (the computer, the palest paving, the fill at 0.5, the
+  // layers' points set forward as above, looked at at 300 and 400 percent): with `softRad` at 0.06 the upright side behind his plume still read as a
+  // ruled line, at 0.12 as a faint one, at 0.15 and 0.2 as none. So `softRad` is widened as ruled, to the least of those.
+  it('no ruled line FURTHER OUT: `softRad` is widened; at half the radius, walking in across either side, the layers are not all gathered before a sixth of the radius', () => {
+    const l = run(greatswordReach(lightLeft), item({ ...WEDGE, state: REACH_STATE }), 103).shapes;
+    const pace = WEDGE.size / 200;
+    for (const sign of [-1, 1]) {
+      const a = WEDGE.angle + sign * WEDGE.arc;
+      const sx = WEDGE.x + Math.cos(a) * WEDGE.size * 0.5, sy = WEDGE.y + Math.sin(a) * WEDGE.size * 0.5;
+      const ix = sign * Math.sin(a), iy = -sign * Math.cos(a);
+      let all = 0;
+      for (let k = 1; k <= 120 && all === 0; k++) if (l.filter((s) => inLayer(s, sx + ix * pace * k, sy + iy * pace * k)).length === l.length) all = k;
+      expect(all).toBeGreaterThan(0);
+      expect(all * pace).toBeGreaterThanOrEqual(WEDGE.size / 6);
+    }
+    expect(REACH.softRad).toBeGreaterThanOrEqual(0.15);
+    // the wedge is still a wedge: the sides' soft bands leave over a third of the half angle whole in the middle
+    expect(2 * REACH.softRad).toBeLessThan((2 * WEDGE.arc) / 3);
+  });
   // MEASURED on the stills of Dec 6, 2026 (out/work/build_*, step 10 of the cut): sixteen layers of a fading fill were each so weak that the glass's
   // 256 levels rounded their red and green away and kept their blue: the fill went out BLUE. So a fading fill wears fewer layers, none weaker than `least`.
   it('fading, no layer is weaker than `least` (a weaker one is lost in the rounding of the glass and the steel turns blue): fewer layers, the same strength, the same soft band', () => {
