@@ -20,6 +20,15 @@ Branch `agent/world-sheets-t51`, tip `1dbae34f049dd723d56fe5ca45f426feb5b28209`,
 
 The mail to the apps builder on the door's word was stamped 12:57 AM without the clock read; it was sent at about 12:51 AM. Told to the lead and to him at 1:08 AM. The rule stands: the clock is read by command before every stamp.
 
+A SECOND FAULT OF THE SAME KIND (written 02:20 AM MT, clock read): three mails were stamped ahead without the clock read: my answer to the lead on items.test.ts ("2:21 AM", sent about 2:18), the same to the second screens helper ("2:21", about 2:18), and the room of land 2 to the floors builder ("2:24", about 2:19). Told to the lead and to the floors builder at 2:20 AM. Nothing in them changes.
+
+### Four answers given after 2:14 AM (written 02:20 AM MT)
+
+1. THE ITEMS AND THE CHEST'S BURST (the second screens helper's red of 2:16 AM on `tests/world/sheets/items.test.ts`: three rising items in boxes of 149 pt, 447 px on the upright phone, from files of 432 px). RULED by the lead at 2:17 AM: `max.px` is NOT raised, the 56 items are NOT made again; no picture is ever drawn larger than its file, and where a carried layout's box is larger the picture stands at its file's size in the middle of its box. MY ANSWER: yes, my test can read the DRAWN size, if the drawer's sum is one named function of src/ui (`artSize(box, file)`, the only sum `art()` of src/ui/paint.ts lays by; today it is a line inside a private method, l.1215). The function is the screens', the test mine, red first, in T51. NOT BUILT: I wait for his sha.
+2. ONE FRAME MORE IN THE COMMON PACK, MEASURED DRY (the effects painter's 57f1e578, `fx-trail/front`, laid over the trial head b3531f06, common built in memory, 0 faults): the frame packs as 148 x 93 px; 233 frames to 234; ONE sheet 2048x1608 to 2048x1620; loaded 13,172,736 to 13,271,040 B (+98,304 B); the file 3,691,554 to 3,720,266 B (+28,712 B on the first load). My figure of 2:03 AM, "at most about 1.0 MB", was the worst case STATED.
+3. THE ROOM OF LAND 2 (the floors builder's question of 2:17 AM): the packer has no count of frames and no ceiling for a pack (land 1: 2,245 frames, 32 sheets, 190.9 MB whole on the trial); the ceilings are a sheet's side (2048 px by name), a file under 50 MB and the ledger's two limits; the peak counts the heaviest level of the heaviest land (LA1.10, 143.5 MB: the base 30.7, the bodies' groups 112.7), so land 2 moves nothing while no level of it weighs more. His sums were at 131.38 px a L; the floor is cut at 98.53 (the closer cut is ruled NOT for the floor and the walls), so they stand at 9/16 (STATED): about 12.4 MB with each slab a frame. A tile that repeats packs as land 1's (`alone`, `opaque`, `repeat`). Land 2 stays off the game's list until the lead says otherwise.
+4. THE LEAD'S FIGURE on the regulars and his ruling of 2:03 AM: below.
+
 ### What stands on the branch, a commit a row, each red first
 
 | Commit | What | MEASURED |
