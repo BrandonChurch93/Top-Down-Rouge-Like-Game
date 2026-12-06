@@ -14,14 +14,20 @@
 // the marked fan at the closest side before it sweeps" (l.392); "Every card marks its exact reachable danger"
 // (l.31); "Marks never track after lock" (l.28).
 //
-// WHAT IS HELD, and what is not: that the hazard prints a footprint of a danger family, that its shape is the
-// whole fan as laid at the lock, from the tell's first tick, and that neither moves through the tell and the
-// strike while Hazard.shape, the part that hurts, is the beam. WHICH word of the danger families it says is
-// not held here: the contract builder names it (his R-SWEEP-3, not ruled yet).
+// WHAT IS HELD: that the hazard prints a footprint, that its shape is the plan's whole fan from the tell's
+// first tick, and that neither moves through the tell and the strike while Hazard.shape, the part that hurts,
+// is the beam.
+//
+// THE WORD (T53; the lead's yes to R-SWEEP-3 of Dec 6, 2026, 10:16 AM MT: "when his sha stands, F1's 'cone'
+// turns to sweep.beam, red first"; the contract's DANGER_MARK_KINDS, src/sim/contract/types.ts): the mark says
+// 'sweep.beam', carries the beam's whole breadth (HazardMark.wide) from the lock, and its fan is drawn from
+// the point the beam starts at, so that the contract's rule of a kept mark (frontStrays) is broken on no tick.
+// The plan's own fan is that one: "80-degree Cone to 6.5 L" (l.387), "sweeps the marked angle" (l.389).
+// In the tell Hazard.shape is not ruled by the contract and is not held here.
 //
 // No number of the game is typed here: the measures are the plan's own lines (plan-lords.ts).
 import { describe, expect, it, vi } from 'vitest';
-import { DANGER_MARK_KINDS } from '../../../../src/sim/contract/index';
+import { frontStrays, markFrontOf } from '../../../../src/sim/contract/index';
 import type { Hazard, Shape } from '../../../../src/sim/contract/index';
 import { enter, hazards, lordFixture, own, radians, tick, until } from './helpers';
 import type { LordFixture } from './helpers';
@@ -37,8 +43,11 @@ const LAND = 5;
 
 type Fan = Shape & { kind: 'sector' };
 
-const [full] = take(F1, 'Tell', '^NUM-degree Cone to NUM L, NUM s\\.');
-const DANGER: readonly string[] = DANGER_MARK_KINDS;
+/** The contract's word of a fan a beam turns across (src/sim/contract/types.ts, DANGER_MARK_KINDS). */
+const WORD = 'sweep.beam';
+
+const [full, reach] = take(F1, 'Tell', '^NUM-degree Cone to NUM L, NUM s\\.');
+const [broad] = take(F1, 'Strike', 'A NUM L wide fixed-length beam sweeps the marked angle');
 
 /** The Winter Sovereign at the first tick of F1's tell: his first card as the ring locks. */
 function atF1(): { f: LordFixture; h: Hazard } {
@@ -65,20 +74,43 @@ function through(f: LordFixture, step: 'tell' | 'strike', see: (h: Hazard, t: nu
   return seen;
 }
 
-describe('F1 Boreal Sweep prints its fan: a footprint of a danger family from the tell\'s first tick', () => {
-  it('at the lock the hazard carries a mark of a danger family, no word of it held here', () => {
+describe('F1 Boreal Sweep prints its fan under the word of a beam that turns across it', () => {
+  it('at the lock the hazard carries the mark sweep.beam', () => {
     const { h } = atF1();
-    expect(h.mark).toBeDefined();
-    expect(DANGER).toContain(h.mark?.kind);
+    expect(h.mark?.kind).toBe(WORD);
   });
 
-  it('the mark\'s shape is the WHOLE fan as laid at the lock, the plan\'s cone, and no shape shared with the hazard\'s own', () => {
+  it('the word\'s front is a beam, by the contract\'s own function', () => {
+    const { h } = atF1();
+    expect(markFrontOf(h.mark?.kind ?? '')).toBe('beam');
+  });
+
+  it('the mark carries the beam\'s whole breadth from the lock, the plan\'s own', () => {
+    const { h } = atF1();
+    expect(h.mark?.wide).toBe(broad);
+  });
+
+  it('the mark\'s shape is the plan\'s WHOLE fan, its angle and its reach, and no shape shared with the hazard\'s own', () => {
     const { h } = atF1();
     const fan = h.mark?.shape as Fan | undefined;
-    expect(fan).toEqual(h.shape);
+    expect(fan).toBeDefined();
     expect(fan).not.toBe(h.shape);
     expect(fan!.kind).toBe('sector');
     expect(fan!.halfAngle).toBeCloseTo(radians(full!) / 2);
+    expect(fan!.rInner).toBe(0);
+    expect(fan!.rOuter).toBe(reach);
+  });
+
+  it('the fan\'s point is the point the beam starts at on every live tick', () => {
+    const { f, h } = atF1();
+    const fan = h.mark?.shape as Fan | undefined;
+    const off: string[] = [];
+    const seen = through(f, 'strike', (now, t) => {
+      if (now.shape.kind !== 'capsule') off.push(`tick ${t} of the strike: no beam`);
+      else if (now.shape.x0 !== fan?.x || now.shape.y0 !== fan?.y) off.push(`tick ${t} of the strike: the beam starts at (${now.shape.x0}, ${now.shape.y0})`);
+    });
+    expect(seen).toBeGreaterThan(0);
+    expect(off).toEqual([]);
   });
 
   it('the mark is from the tell\'s first tick', () => {
@@ -139,5 +171,21 @@ describe('F1 Boreal Sweep: the part that hurts is the beam, and the beam is grou
     });
     expect(seen).toBeGreaterThan(0);
     expect(missile).toEqual([]);
+  });
+});
+
+describe('F1 Boreal Sweep keeps the contract\'s rule of a mark kept whole while a front hurts inside it', () => {
+  it('on every tick of the tell and of the strike the hazard breaks nothing of the rule (frontStrays), and is asked by it', () => {
+    const { f } = atF1();
+    const faults: string[] = [];
+    let asked = 0;
+    for (const step of ['tell', 'strike'] as const) {
+      through(f, step, (now, t) => {
+        if (markFrontOf(now.mark?.kind ?? '') !== null) asked += 1;
+        for (const fault of frontStrays(now)) faults.push(`tick ${t} of the ${step}: ${fault}`);
+      });
+    }
+    expect(asked).toBeGreaterThan(0);
+    expect(faults).toEqual([]);
   });
 });

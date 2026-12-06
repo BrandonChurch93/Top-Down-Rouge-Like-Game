@@ -63,10 +63,18 @@ function borealSweep(code: string, heading: string): LordCard {
       // by the picture as a missile with nothing on the ground (the lead's ruling of Dec 3, 2026, 7:59 AM MT,
       // point 2; the marks painter's finding of Dec 6, 2026, 7:25 AM MT; the lead's rulings of 8:41 and 8:56
       // AM MT). What hurts on a live tick stays Hazard.shape, the beam alone (l.389 "only the beam hurts").
-      // PICK (l.32 "Cone marks V1/V5/W2/F1 ... use a crescent"; the contract names no word of its own for a
-      // fan a beam crosses yet: the contract builder's R-SWEEP-3 is not ruled): the family is the contract's
-      // `cone`, as the Archon's First Light prints (archon.ts). To undo or to change the word: this line.
-      h.mark = { kind: 'cone', shape: { ...fan }, from: c.state.clock.tick };
+      // THE WORD (T53; the lead's yes to R-SWEEP-3 of Dec 6, 2026, 10:16 AM MT; the contract's
+      // DANGER_MARK_KINDS, src/sim/contract/types.ts): a fan a beam turns across. The contract asks of that
+      // word that the beam begin at the fan's own point and that the mark carry the beam's whole breadth from
+      // the lock (HazardMark.wide; frontStrays), so a reader has the breadth from the tell's first tick.
+      // PICK (l.387 "80-degree Cone to 6.5 L", l.389 "sweeps the marked angle"; the contract's sentence of
+      // 'sweep.beam'): the PRINTED fan is the plan's own cone from the point the beam starts at, his front
+      // foot, to the beam's reach; the hazard's own shape in the tell, which the contract does not rule, stays
+      // the wider cone above, so what the rules call told still holds every place the beam can hurt. Half the
+      // beam's breadth reaches past the printed fan's two sides and past its rim; `wide` says how far.
+      // To undo or to change the word: these lines.
+      const printed: Shape = { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: reach, dir: mid, halfAngle: half };
+      h.mark = { kind: 'sweep.beam', shape: printed, from: c.state.clock.tick, wide };
       return of;
     },
     strike(c, t, of) {
