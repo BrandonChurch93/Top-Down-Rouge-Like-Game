@@ -2,7 +2,7 @@
 // of a bounce with nowhere to go, l.96 to l.110). Aim: Facing, then bounce; fires on every cooldown. The
 // stones leave on the facing in a tight fan, turn at each hit to the nearest foe within
 // w_runestones_bounce_reach_L that the stone has not hit, and turn at the edges of a box of
-// w_runestones_box_L centred on the knight while they fly. Each stone is one strike of LR78 with its own
+// w_runestones_box_L centred on the knight, cut to the window, while they fly. Each stone is one strike of LR78 with its own
 // list: b bounces give b + 1 hits; with no unhit foe in reach the bounces left return to the body last hit,
 // one a jump gap, together w_runestones_lone_return_total_share of the stone's hit on it. Evolved (Wyrd
 // Stones): three stones and Shock. Quiver adds stones at the fan's edges; Fletching's pierce becomes
@@ -96,12 +96,17 @@ function loose(f: Fire, stones: Stone[]): void {
   });
 }
 
-/** One axis of the box: a stone past an edge and flying outward turns back and is set as far inside as it had gone out. */
-function edge(place: number, way: number, centre: number, halfSide: number): { place: number; way: number } {
-  const lo = centre - halfSide;
-  const hi = centre + halfSide;
+/**
+ * One axis of the box, from its edge `lo` to its edge `hi`: a stone past an edge and flying outward turns back
+ * and is set as far inside as it had gone out. `seenLo`, `seenHi`: whether that edge is the window's (the
+ * nearer to the knight than the plan's). A stone the window's edge has passed (it flies inward, or along the
+ * edge, more slowly than the edge goes: the knight outrode it) is set on that edge and keeps its way.
+ */
+function edge(place: number, way: number, lo: number, hi: number, seenLo: boolean, seenHi: boolean): { place: number; way: number } {
   if (place > hi && way > 0) return { place: Math.max(lo, hi + hi - place), way: -way };
   if (place < lo && way < 0) return { place: Math.min(hi, lo + lo - place), way: -way };
+  if (place > hi && seenHi) return { place: hi, way };
+  if (place < lo && seenLo) return { place: lo, way };
   return { place, way };
 }
 
@@ -214,11 +219,33 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   if (stop) return false;
   // The box's edges turn a stone only while it flies (l.718); they are free and unlimited (l.714).
   // PICK (BALANCE-weapons.md l.703, l.714, "a fixed 10.0 x 10.0 L box centred on the knight"): the box's
-  // size is fixed and its centre is the knight's place of each tick, so it goes with him.
+  // size is the plan's and its centre is the knight's place of each tick, so it goes with him.
+  // THE LEAD'S RULING of Dec 6, 2026, 2:51 AM MT (found by the effects painter: on the upright phone at the
+  // closer view the window is narrower than the plan's box, so a stone turned at an edge the player never
+  // saw):
+  // "The box is, on each axis, the SMALLER of the plan's box and the view at that step, centred on the
+  // knight as today; where the view is the larger nothing changes."
+  // His word of 2:54 AM MT on the helper's pick (the window is not centred on the knight: the camera leads
+  // him, rests him off its middle, stops at a map's edge and stands on a ring, src/sim/rider/index.ts): "the
+  // box stays the plan's, centred on the knight, and each of its four edges is the NEARER TO HIM of the box's
+  // edge and the window's edge at that step (state.view.x, y, w, h, the window whole, the top strip not
+  // read)". Where the window holds the whole box nothing changes.
+  // PICK (the ruling's red first: "a stone ... never leaves the window by more than its own radius", and an
+  // edge turns only a stone that flies outward: a stone that flies inward or along an edge more slowly than
+  // the window goes, the knight riding, is passed by the window's edge and no edge turns it: the riding cases
+  // of tests/sim/weapons/rune_stones_box.test.ts are red without this line): a flying stone passed by an edge that is the
+  // WINDOW'S is set on that edge and keeps its way (`edge`, its two lines of `seen`). An edge that is the
+  // plan's holds no stone: a stone it has passed flies on as before, so where the window holds the whole box
+  // nothing changes. To undo: hand `edge` false for both.
   const at = f.state.rider.pos;
+  const v = f.state.view;
   const halfSide = num('w_runestones_box_L') / 2;
-  const x = edge(s.x, s.dx, at.x, halfSide);
-  const y = edge(s.y, s.dy, at.y, halfSide);
+  const left = v.x - v.w / 2;
+  const right = v.x + v.w / 2;
+  const top = v.y - v.h / 2;
+  const foot = v.y + v.h / 2;
+  const x = edge(s.x, s.dx, Math.max(at.x - halfSide, left), Math.min(at.x + halfSide, right), left > at.x - halfSide, right < at.x + halfSide);
+  const y = edge(s.y, s.dy, Math.max(at.y - halfSide, top), Math.min(at.y + halfSide, foot), top > at.y - halfSide, foot < at.y + halfSide);
   // The beat `bounce` (game-plan/SOUND.md l.313, "or turns at the edge of the 10 L box round the knight").
   if (x.way !== s.dx || y.way !== s.dy) beat(f, 'bounce', { x: x.place, y: y.place });
   s.x = x.place;
