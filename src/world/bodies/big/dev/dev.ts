@@ -191,7 +191,8 @@ function aiOf(id: number): { st: string; until: number; card: number } | null {
 
 /** The moment of an elite as the rules say it: what the scene's item is asked to carry (R19). */
 function eliteFromRules(item: WorldItem): EliteMoment {
-  const at = eliteMomentOf(item), ai = aiOf(item.id);
+  // (`hold(false)`: no word of a hold, an elite as he was drawn before he stood held, for a sheet of before beside after)
+  const said = eliteMomentOf(item), at = HOLD ? said : { ...said, held: false }, ai = aiOf(item.id);
   if (ai === null || item.deadAt !== undefined) return at;
   return { ...at, state: ai.st, until: ai.until, card: ai.card < 0 ? undefined : ai.card };
 }
