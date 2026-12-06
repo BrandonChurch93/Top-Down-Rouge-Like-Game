@@ -229,6 +229,8 @@ export interface TurnedBox extends PictureBox { rot: number; pictures: number }
 
 class Turned implements WorldSink {
   any = false;
+  /** Whether every picture the painter lays stands (turnedBoxOf, `all`). */
+  all = false;
   px = 0;
   py = 0;
   cos = 1;
@@ -240,12 +242,15 @@ class Turned implements WorldSink {
   }
 
   picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
-    // Each picture anew: the box is the last one's alone (turnedBoxOf).
-    this.any = false;
     this.box.pictures++;
-    this.box.rot = rot;
-    this.cos = Math.cos(rot);
-    this.sin = Math.sin(rot);
+    if (!this.all || this.box.pictures === 1) {
+      // Each picture anew: the box is the last one's alone (turnedBoxOf). Where all of them stand, the box
+      // holds them all, in the frame of the first one's turn.
+      this.any = false;
+      this.box.rot = rot;
+      this.cos = Math.cos(rot);
+      this.sin = Math.sin(rot);
+    }
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
     const left = -Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
@@ -289,9 +294,13 @@ const turned = new Turned();
  * the painter of the solids lays a painted shadow first and the solid after it, src/world/floors/solids.ts,
  * painterOf): of the pictures a painter lays for a solid the LAST is the solid, and every one before it lies
  * on the ground under it. To undo: a word of the contract for a picture that lies flat, read here.
+ * `all`: EVERY picture the painter lays stands, and the box holds them all, in the frame of the first one's
+ * turn (the caller's to say: model.ts, decideGives, for a raised row, which the floors' painter lays as one
+ * picture a clump of pikes and nothing flat under them; the lead's word of Dec 5, 2026, 7:45 PM MT).
  */
-export function turnedBoxOf(painter: WorldPainter, it: DrawItem): TurnedBox | null {
+export function turnedBoxOf(painter: WorldPainter, it: DrawItem, all = false): TurnedBox | null {
   turned.any = false;
+  turned.all = all;
   turned.box.pictures = 0;
   turned.px = it.x;
   turned.py = it.y;
