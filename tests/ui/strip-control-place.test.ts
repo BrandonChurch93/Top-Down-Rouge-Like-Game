@@ -5,8 +5,8 @@
 // row of the strip's plates" took their middle line, and on the upright phone, where the gold's pill stands over
 // the kills', a file that holds the gold's pill alone read as one row.
 // WHAT IS READ: every carried layout file that holds the strip's boxed control (a pinned part of the family
-// `BOXED_CONTROL` with a role, in a file that holds a pinned word of the strip, and not read as the strip's
-// plates are: the paused tile of a boss's gate clock is the boss bar's). Each is composed twice, as carried and
+// `BOXED_CONTROL` with a role, in a file that holds a pinned word of the strip, and not read as the pinned bars
+// and plates are: the paused tile of a boss's gate clock is the boss bar's). Each is composed twice, as carried and
 // with the control a step fainter: the items that grew fainter are the control's. In every file of one window
 // (the file's `shape`) the control's first item must stand at ONE place: the place it has in play.
 // No word and no number of the game is typed.
@@ -22,7 +22,6 @@ const PLACE_MS = 240_000;
 const SHOWN = 8;
 /** The test's own mark on the control: a step of faintness. */
 const FAINT = 1 / 2;
-const HALF = 2;
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 
 const seen = (el: LayoutElement): boolean => el.box !== undefined && el.hidden !== true && el.box[2]! > 0 && el.box[3]! > 0;
@@ -31,10 +30,8 @@ const isStripWord = (el: LayoutElement): boolean => seen(el) && el.pin !== undef
 /** The strip's boxed control in a file: its place in it, or -1. */
 function controlOf(file: LayoutFile): number {
   if (!file.elements.some(isStripWord)) return -1;
-  // The role of what is read: that of the parts the strip's words stand on.
-  const mid = (el: LayoutElement): [number, number] => [el.box![0]! + el.box![2]! / HALF, el.box![1]! + el.box![3]! / HALF];
-  const holds = (el: LayoutElement, [x, y]: [number, number]): boolean => x >= el.box![0]! && x <= el.box![0]! + el.box![2]! && y >= el.box![1]! && y <= el.box![1]! + el.box![3]!;
-  const read = new Set(file.elements.filter((el, at) => seen(el) && el.part !== undefined && el.role !== undefined && file.elements.some((word, k) => k > at && isStripWord(word) && holds(el, mid(word)))).map((el) => el.role));
+  // The role of what is read: that of the pinned parts that are not of the control's family (the bars, the plates).
+  const read = new Set(file.elements.filter((el) => seen(el) && el.pin !== undefined && el.part !== undefined && !el.part.startsWith(BOXED_CONTROL) && el.role !== undefined).map((el) => el.role));
   return file.elements.findIndex((el) => seen(el) && el.pin !== undefined && el.part !== undefined && el.part.startsWith(BOXED_CONTROL) && el.role !== undefined && !read.has(el.role));
 }
 

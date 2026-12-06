@@ -138,6 +138,12 @@ function stripParts(elements: readonly LayoutElement[]): { el: LayoutElement; in
     .filter((p): p is { el: LayoutElement; index: number; box: Box } => p.el.part !== undefined && p.box !== null && p.el.picture === undefined && !behindAll(p.box));
 }
 
+/**
+ * A dash that stands for a figure of the strip not yet known: a pinned word the file tells itself, with no key
+ * and no letter or figure in it. Its plate is a plate of the strip's row as the figure's is (`onTheRow`: Pause
+ * stood 20 px lower on the computer in the 30 files of the boss's bar that show dashes than in every other).
+ */
+const isStripDash = (el: LayoutElement): boolean => el.pin !== undefined && el.text !== undefined && el.text_key === undefined && !/[\p{L}\p{N}]/u.test(el.text);
 const isStripWord = (el: LayoutElement): boolean => el.text_key !== undefined && el.text_key.startsWith(STRIP_KEYS) && (el.lines ?? 1) === 1;
 
 /**
@@ -299,24 +305,31 @@ export function underTheShade<F extends { elements: LayoutElement[] }>(file: F):
  * control's. Where they all stand on ONE line (the wide window, the iPad, the sideways phone), the control's box
  * is moved up or down so its middle is theirs; where they stand on two (the upright phone: the gold's pill over
  * the kills'), the control is the corner's block beside both and is left as the file lays it.
+ * A row is two plates or more on one line: a file that holds one of them alone tells no row, and the control is
+ * left as laid; a plate that holds a dash for its figure is a plate of the row (`isStripDash`). So the control
+ * stands at ONE place in every file of a window (tests/ui/strip-control-place.test.ts).
  */
 function onTheRow<F extends { elements: LayoutElement[] }>(file: F): F {
-  const plates: Box[] = [];
+  const plates: { box: Box; pin: string | undefined }[] = [];
   const parts = stripParts(file.elements);
   file.elements.forEach((word, at) => {
     const own = boxOf(word);
-    if (own === null || !isStripWord(word)) return;
+    if (own === null || !(isStripWord(word) || isStripDash(word))) return;
     const under = parts.filter((p) => p.index < at && !p.el.part!.startsWith(BOXED_CONTROL) && holds(p.box, midX(own), midY(own)));
     const on = under.find((p) => p.box[2] >= own[2]);
-    if (on !== undefined) plates.push(on.box);
+    if (on !== undefined) plates.push({ box: on.box, pin: on.el.pin });
   });
   let laid: LayoutElement[] | null = null;
   file.elements.forEach((el, at) => {
     const own = boxOf(el);
     if (own === null || el.part === undefined || !el.part.startsWith(BOXED_CONTROL)) return;
-    const row = plates.filter((p) => rowsMeet(p, own));
-    const first = row[0];
-    if (first === undefined || row.some((p) => midY(p) !== midY(first)) || midY(first) === midY(own)) return;
+    // The plates of the control's own corner (they share its pin): the level's plate at the other end of the window is no plate of its row.
+    const row = plates.filter((p) => p.pin === el.pin && rowsMeet(p.box, own)).map((p) => p.box);
+    const [first, second] = row;
+    // ONE PLATE IS NOT A ROW (the seventh reader's row 140, the lead's order of Dec 6, 2026, 4:09 AM MT): on the
+    // upright phone a file that holds the gold's pill and not the kills' under it (Level Up, the chest, three
+    // lessons, the revive prompt) read as one line, and Pause stood 25 px lower there than in play.
+    if (first === undefined || second === undefined || row.some((p) => midY(p) !== midY(first)) || midY(first) === midY(own)) return;
     laid ??= file.elements.slice();
     laid[at] = { ...el, box: [own[0], midY(first) - own[3] / HALF, own[2], own[3]] };
   });

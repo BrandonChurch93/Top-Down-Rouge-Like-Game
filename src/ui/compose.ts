@@ -1257,11 +1257,12 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           ...(told !== null ? { told } : {}),
           // A word of the run's top strip: set by its ink in its clear room (`stripWords`).
           ...((el as Inked).ink === true ? { ink: true as const } : {}),
-          // A word in the middle of its box that may stand on one line: where the painter draws it on one, it
-          // sets it up and down by its capitals' height, not by its line (the lead's ruling of Dec 5, 2026,
-          // 11:52 PM MT, (1); src/ui/strip-words.ts `inkRow`). Not a word told more lines than one, and not a
-          // word under its own icon: the two are placed as one group.
-          ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') ? { caps: true as const } : {}),
+          // UP AND DOWN BY THE CAPITALS IS NOT LAID FOR T51 (the lead's order of Dec 6, 2026, 4:09 AM MT, on the
+          // seventh reader's rows 139, 141, 100, 84 and 70: "nothing rides that makes a thing worse than main";
+          // "the up-and-down cure waits for T52"): the ink rev marked every one-line word in the middle of its
+          // box (`caps`), and a heading with no plate was pushed onto its ornament, a pill's tails onto its rim.
+          // No word is marked here now: each keeps main's baseline to the pixel. The painter still reads the
+          // mark (src/ui/paint.ts, `inkRow`); the rule of T52 sets it for a word on a plate's lit face alone.
           // The words of another colour (the found weapon's name in its banner). A dead label is its state's ink, whole: it tells none.
           ...(ink === null && highlit(el, paint.plain) !== null ? { hl: highlit(el, paint.plain)! } : {}),
           // The room between letters, in em of the word's size: the element's own, else its style's (styles.json

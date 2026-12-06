@@ -202,7 +202,9 @@ describe('a word in the middle of its plate stands there by its ink', () => {
     expect(left.unmeasured).toBe(0);
   }, INK_MS);
 
-  it('up and down: the middle of the capitals\' height of a one-line word is within half a point of the middle of its plate', () => {
+  // NOT LAID FOR T51 (the lead's order of Dec 6, 2026, 4:09 AM MT: the up-and-down cure waits for T52; the composer
+  // marks no word now, src/ui/compose.ts): the clause stands as an expected fail until the rule of T52 is laid.
+  it.fails('up and down: the middle of the capitals\' height of a one-line word is within half a point of the middle of its plate. TODAY: not laid, T52', () => {
     const faults = read.filter((r) => Math.abs(r.offY) > HALF_PT * r.unit + HAIR_PX).sort((a, b) => Math.abs(b.offY / b.unit) - Math.abs(a.offY / a.unit))
       .map((r) => `${r.file}: "${r.text}" on ${r.plate}: ${pt(r.offY, r.unit)} off the middle`);
     expect(told(faults)).toEqual(told([]));
