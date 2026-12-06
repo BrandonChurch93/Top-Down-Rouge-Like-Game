@@ -12,6 +12,73 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## BEFORE THE TITLE: WHAT IS ASKED AND BY WHAT, MY PICK FOR T51, AND THE GAME'S NAME OVER THE BAR AS AN OFFER (the lead's mails of 9:14 PM Dec 5 row (2) and 12:32 AM Dec 6 MT; written 12:42 AM, Dec 6 MT, clock read; 4309 working minutes since 12:53 AM Dec 3; df 1458 MB)
+
+NOTHING OF THE GAME IS BUILT HERE. One commit on `agent/world-sheets-t51`, 403669be0ec8055325dcf035c3ac457798ffaf81 (over the T50 sha 0dd4339a; NOT a rev, no whole run rode on it): the offer sheet, its facts and its maker under `pipeline/art/`. RAN on it: `npx vitest run tests/data/assets-rows.test.ts tests/page tests/doorways/rights.test.ts tests/world/sheets`: 19 files, 185 passed, 0 failed. NOT RUN: the whole `npm test`, tsc, any check on a held line (the probe below has no line limit).
+
+### The probe (MEASURED; the built site of 0dd4339a, the iPad window, no line limit, Chromium 156.0.8078.48, software drawing, SwiftShader; one run a row)
+
+How: `npm run build`, then a server of mine over `dist/` and a page whose every answer is written down with the chunk graph of the build beside it (the `import` lines of each built chunk, static and `import()`), and a hold by pattern (the held answers wait 15 s). Before the Title stands: 381 files, 39,767,567 B.
+
+| what | files | bytes | asked by | does the Title wait for it |
+|---|---|---|---|---|
+| the page | 1 | 3,729 | the address | yes |
+| the entry's code, `index` | 1 | 47,023 | the script line of index.html | yes |
+| 10 chunks (pixi's parts, `window` 150,852, `settings` 114,662, the rng, the runtime) | 10 | 525,388 | 10 preload lines of index.html: the entry's STATIC imports | yes |
+| `game` | 1 | 1,862,677 | `import('./game')`, src/app/main.ts l.26, fired at boot | yes. By source share: src/world 1.24 MB, src/ui 1.10, src/scenes 0.72, src/app 0.30, pixi 0.18 (the sources' bytes, more than the built chunk) |
+| `rules` (src/sim: boss, enemies, weapons, rider, director, field) | 1 | 1,923,852 | a STATIC import of `game` | yes as built; the Title draws nothing of it (STATED by reading) |
+| `contract` (the sim's contract and the data JSON it carries) | 1 | 1,616,454 | a STATIC import of `game` | yes as built |
+| `plan-tables` | 1 | 1,051,599 | a STATIC import of `game` | yes as built |
+| `manifest` (settings.ts, text.ts) | 1 | 282,489 | a STATIC import of `game` | yes |
+| `save` | 1 | 113,500 | a STATIC import of `game` | yes |
+| the HUD's top bars' layouts, `bar_*` and `hud_wave_*` (11 screens x 4 families x 3 text sizes) | 132 | 1,024,136 | STATIC imports of `game`: the eager `import.meta.glob` of src/ui/hud-top.ts l.16 and l.19 and src/ui/bind.ts l.112 | yes as built (MEASURED: with the 132 held, no game at 8 s and the mark still stands). One window needs 11 of them, about 85 KB |
+| `game-interface`, pixi's `browserAll`, the Title's layout `first_ride_ipad` | 3 | 67,445 | `import()` fired at boot (7,104; 58,360; 1,981) | yes |
+| the rest of the 155 chunks | 4 | 22,072 | static imports of the above | yes |
+| the kit's pictures (189 PNG 18,866,592 B, 31 WebP 7,546,872 B) | 220 | 26,413,464 | the game's script: the kit's register, each part by `fetch` | yes as built: the Title waits for the whole register. The Title's own pieces, by reading its layout against the register: about 15 files, 1.37 MB (STATED) |
+| the app's icon `ui/icon/icon-any-512.png`, and the favicon | 2 | 456,899 | the register (454,285) and the page's link (2,614) | the icon: yes as built, and the Title does not draw it |
+| the type `Vollkorn-wght.ttf` | 1 | 577,864 | the game's script | yes |
+| the shared pack: `common/pack.json` and its sheet (the sheet in a worker) | 2 | 3,778,947 | the door's `install()` at boot | NO (MEASURED: with `/assets/common/` held 15 s the mark was gone and the Title stood, RIDE there, the picture looked at, 2.1 s after the address against 3.6 s unheld) |
+
+The build writes 3,388 chunks (56,516,872 B); 155 are asked before the Title; the 3,231 `import()` lines written in `game` are not fired before it.
+
+### (1) What must come before the Title and what can come while he reads it
+
+Seconds below are bytes over 1.5 MB a second: STATED, nothing of it is built and nothing measured on the held line. (The held line itself brought today's 39.8 MB and stood the Title in 24.5 to 25.0 s, MEASURED in T50: the bucket and the boot together ran a little over 1.5 MB/s, so the true figures sit a little under these.) The boot itself (the scripts run, the Title is drawn) is 1.7 to 3.6 s local, MEASURED, and is in none of the byte figures. No byte goes away: only the order changes.
+
+| | MB | s of the line |
+|---|---|---|
+| TODAY before the Title | 39.77 | 26.5 by this sum; 24.5 to 25.0 MEASURED |
+| MUST come before the Title: the page, the code the Title runs (about 2.0: the entry and its preloads 0.57, the ui and app share of `game` about 0.85, `manifest` 0.28, `save` 0.11, the contract's code about 0.15, small ones 0.09), the Title's own kit pieces 1.37, the type 0.58 | about 4.0 | 2.7 |
+| CAN come while he reads the Title and the menus: the kit's rest about 25.0, the shared pack 3.78, `rules` 1.92, the scenes and world share of `game` about 1.0, the contract's data about 1.4, `plan-tables` 1.05, the bars' layouts 0.94, the icon 0.45 | about 35.8 | 23.8 |
+
+What each step wins and costs, in the order of seconds won an hour:
+
+| step | whose | hours (STATED) | MB off the first load | MB left before the Title | s of the line left |
+|---|---|---|---|---|---|
+| 1. the kit in two parts (the Title's pieces first, the rest after it stands) | the apps builder, under way | his | 25.04 | 14.73 | 9.8 |
+| 2. the shared pack asked after the Title stands (the door's `install()` called then, or the door's own ask moved behind a word of the app) | the apps builder's boot line; the door's half is mine | 0.5 | 3.78 | 10.95 | 7.3 |
+| 3. the bars' layouts asked by family and text size, not all 132 | the apps builder (src/ui) | 1 | 0.94 | 10.01 | 6.7 |
+| 3b. the app's icon out of the first part of the kit | the apps builder, with step 1 | 0 | 0.45 | 9.55 | 6.4 |
+| 4. the sim's rules, the level scene and the world by `import()` after the Title | the apps builder; the sim's and the scene's owners look on | 4, with risk: the capture doors import the sim statically | about 2.9 | about 6.65 | 4.4 |
+| 5. the plan tables and the contract's data split from the code the Title runs | the data and sim owners | 3 | about 2.4 | about 4.25 | 2.8 |
+
+MY PICK FOR T51: steps 1, 2, 3 and 3b. The Title then stands after about 9.5 MB: about 6.4 s of the line and the boot, against 24.5 to 25.0 s. Cost beyond the kit's split: about 1.5 h of the apps builder, and mine: the measure before and after on the held line in the four windows and the count of the boot mark typed anew (0.5 h, a late row as ruled). Steps 4 and 5 NOT in T51: 3.5 s for about 7 h and the capture doors at risk; offered for the round after if the Title's wait is still felt.
+While he reads: the kit's second part first (what RIDE and the HUD draw before what the shop and the armory draw), then `warm(level)` for level 1 (the door's word of T50). The bytes after the Title are then about 35.8 MB of the first load's rest and level 1's 28.7 MB (MEASURED in T50: 170 files, 28,722,063 B after the press): on a 1.5 MB/s line a press of RIDE in the first seconds still waits; the order of the second part decides how long, and it is the apps builder's.
+
+### (2) The game's name over the bar: an offer on a sheet, not built
+
+The sheet: `pipeline/art/proof/Dusk Knight - the boot mark bare and with the game's name over it, four windows - 4822x3578.jpg` (612,139 B; the mail carries it as PNG); its facts `pipeline/art/proof/boot-name-offer.json`; its maker `pipeline/art/dev/boot-name-offer.mjs` (it lays the page's own `<style>` of index.html with the name over the bar in a page of its own and takes the four windows as devices; index.html is not changed).
+
+- THE NAME IS DRAWN WITHOUT ANY FILE: the outlines of DUSK KNIGHT in the page's own type (`public/assets/ui/fonts/Vollkorn-wght.ttf` at weight 900, the letters 0.06 em apart, taken out with fontTools 4.69.1) as one inline `<svg>` path of 11,356 B (4,251 B gzipped; weight 700 came to 29,913 B and was dropped). The page is 3,729 B today and is sent `no-store`: about 11 KB more on every visit, under 0.01 s at 1.5 MB/s.
+- LOOKED AT beside the Title's still: the Title's own name is the same type in the same gold, so the mark's name and the Title's name are one shape; the mark's has no shadow and no bevel.
+- LAID: as wide as the bar, three bar heights over it, the two centred as one group; the gold a ramp from #F6AD35 to #D18019 (PICK: taken by eye from the kit's gold; if built it is read by name from src/data/ui as the bar's colours are). MEASURED in CSS px (the name's box; the bar's box): wide 796 x 72.5 at 562, 481.75; bar at 587.25. iPad 456 x 41.53; upright phone 331 x 30.14; sideways phone 303 x 27.59. The fill is shown at 40% on the sheet.
+- NOT DONE: the name traced from the title painting's own lettering (no need seen: same type); a system serif by CSS (0 B, but another shape on every device: not my pick).
+- TO BUILD IT (about 1 h, mine, the boot-mark row's loan of index.html): red first in tests/page/boot-mark.test.ts (the name stands in the first still, is as wide as the bar, goes with the mark); the "no number typed" case worded anew to let the path's line through, the path held equal to `pipeline/art/dev/boot-name-offer.json`; the check's sheet made anew in the four windows.
+
+### The dry join's two reds (the lead's 12:32 AM)
+
+Read the same as the lead: passed.test.ts l.37 and held.test.ts l.83 name sources and frames not in pack.json because a dry join holds the painters' new frames and no pack made from them; the trial's parts step packs them. Not a fault of the join.
+
 ## T50 HANDED IN: ONE SHA 0dd4339a OVER MAIN 054cb0ea: THE BOOT MARK, coming(level), warm(level), PACK.md AT THE CLOSER VIEW (the lead's mails of 9:09, 9:10, 9:14, 10:05, 10:08 and 10:18 PM MT, Dec 5; written 12:22 AM, Dec 6 MT, clock read; 4289 working minutes since 12:53 AM Dec 3; df 1467 MB)
 
 Branch `agent/world-sheets-t50`, `0dd4339a47cd36ed8cd480658fa98c52f9f93736`: main 054cb0eab64119687111e5304adfd9751b198574 merged (218e74d5, a merge) over the boot mark 20500c7e; then one commit, 0dd4339a. Sections below, newest first: this one (the door's two words, PACK.md, the count for 0.75, two faults of the tree), then THE BOOT MARK.
