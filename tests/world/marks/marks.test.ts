@@ -8,7 +8,7 @@ import { casesOf } from '../../../src/scenes/level/table';
 import * as sceneKinds from '../../../src/scenes/level/kinds';
 import { CUT_BEHIND, keptLane, laneOf } from '../../../src/scenes/level/footprint';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
-import { ACCENT_TICKS, COMING, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
+import { ACCENT_TICKS, CHEVRON, COMING, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
 import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, arena, coming, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../../../src/world/bodies/plan';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
@@ -558,7 +558,8 @@ describe('the rows', () => {
   it('registers its rows through the seam, and a second call changes nothing', () => {
     const seen: string[] = [];
     expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(MARK_ROWS.length);
-    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*']);
+    // The facing blade's row (facing.ts; the scene's item of kind warning with the look facing) comes last.
+    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*', 'warning|facing|*']);
     // The ring of a hit on the rider is no row of this part since MARKS 13 (index.ts, MARK_ROWS).
     expect(seen.join(' ')).not.toContain('riderHit');
     try {
@@ -824,7 +825,13 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
     // row's looks and has not that word yet (main from T32 to T33: SCENE 28 alone) lists no `coming`, and the
     // marks' row is then ahead of the scene's list and asked for its own look. Where the scene has the word,
     // its list must hold the look, and a look the list holds not is 0 cases and red.
-    const ahead = isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look);
+    // The facing blade is an item of the scene's own, as the roar's gust (facing.ts; the scene builder's mail
+    // of Dec 5, 2026, 10:32 PM MT: "the look is NOT in my WARNING_LOOKS / casesOf('warning') ...: an item of
+    // the scene's own ... So marks.test.ts should go on asking the row by its own look"; looks.test.ts holds
+    // the scene's list equal to the cases with a card, and this look has none). The row is asked for its own
+    // look wherever the scene's list holds it not, with the scene's switch FACING_MARK or without.
+    const aheadFacing = isList && look === 'facing' && !listed.some(([l]) => l === look);
+    const ahead = aheadFacing || (isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look));
     const cases: [string, string][] = isList && !ahead ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
     it(`the row ${kind}${look === ANY ? '' : ` ${look}`}: the scene names its looks, ${cases.length} cases`, () => {
       expect(cases.length).toBeGreaterThan(0);
@@ -838,7 +845,8 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
         expect(unknownLooks(), `${kind} look "${l}" has a case`).not.toContain(`${kind} ${l}`);
         // The row's painter is guarded: a throw caught there would hide here, so none may have been caught.
         expect(painterFaults().slice(caught), `${kind} look "${l}" form "${form}" threw nothing`).toEqual([]);
-        if ((kind === 'hazard' || kind === 'warning') && l !== ENTRY_LOOK) expect(() => cardOf(it0), `cardOf, ${kind} look "${l}"`).not.toThrow();
+        // The facing blade is no danger mark and has no card (facing.ts).
+        if ((kind === 'hazard' || kind === 'warning') && l !== ENTRY_LOOK && l !== 'facing') expect(() => cardOf(it0), `cardOf, ${kind} look "${l}"`).not.toThrow();
       }
     });
   }
@@ -950,12 +958,19 @@ describe('a live lane of a run is cleared behind the body that runs it', () => {
   };
   const grow = paintNumbers().outsetL;
 
-  it('the scene\'s words of a lane that is cut are the marks\' square lanes', () => {
-    expect([...CUT_BEHIND].sort()).toEqual(['lane', 'stampede']);
-    for (const mark of CUT_BEHIND) expect(cardOf(live(whole, mark)), mark).toMatchObject({ kind: 'lane', square: true });
+  // THE WORDS OF A LANE THAT IS CUT: the scene's list, READ and not typed (the scene builder's mail of Dec 5,
+  // 2026, 9:27 PM MT: the list takes `chevrons` beside lane and stampede in round T50, a Charge lane in way A's
+  // dress), and with it the marks' own dress word of a lane (numbers.ts, CHEVRON.word), so that the word is
+  // held here before the scene lists it and after.
+  const CUT_WORDS: readonly string[] = [...new Set<string>([...CUT_BEHIND, CHEVRON.word])];
+
+  it('the scene\'s words of a lane that is cut are the marks\' square lanes, the two plain ones among them, and so is the lane in way A\'s dress', () => {
+    expect([...CUT_BEHIND]).toEqual(expect.arrayContaining(['lane', 'stampede']));
+    expect(CUT_WORDS).toContain('chevrons');
+    for (const mark of CUT_WORDS) expect(cardOf(live(whole, mark)), mark).toMatchObject({ kind: 'lane', square: true });
   });
 
-  for (const mark of ['lane', 'stampede']) {
+  for (const mark of CUT_WORDS) {
     it(`${mark}: no paint behind the body's back at any place of its run, all of the mark ahead of it`, () => {
       let last = -Infinity;
       for (const along of [0.3, 2, 4.5, 7, 9.5, 11.5]) {

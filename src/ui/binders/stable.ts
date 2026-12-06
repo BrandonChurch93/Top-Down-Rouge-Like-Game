@@ -17,6 +17,7 @@ import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 
 export const screens = ['stable'] as const;
 
@@ -265,7 +266,9 @@ export function newSaveView(): StableView {
   return { gold: null, cleared: {}, mount: null, picked: null, cloth: null, preview: {}, legend: null };
 }
 
-export const bind: Binder = (elements, ctx) => show(elements, viewIn<StableView>(ctx) ?? newSaveView(), (moment) => ctx.sibling?.(moment) ?? null);
+const laid: Binder = (elements, ctx) => show(elements, viewIn<StableView>(ctx) ?? newSaveView(), (moment) => ctx.sibling?.(moment) ?? null);
+/** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
+export const bind: Binder = walleted(laid);
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

@@ -20,7 +20,7 @@ import { DEG, facingAngle, LEFT, TURN } from '../../../src/sim/weapons/frame';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { flailStep } from '../../../src/sim/weapons/spiked_flail';
-import { checkRows, fusionRow, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, fusionRow, ridden, rowSetting, run, still, weaponFixture } from './helper';
 import type { CheckRow, Landed, WeaponFixture } from './helper';
 
 /** One step to the right of the screen, and one step down it, on the state's ground. */
@@ -49,7 +49,7 @@ const way = (facing: number) => (facing > 0 ? 'the screen\'s right' : 'the scree
 describe('the ground the tests stand on', () => {
   it('y grows down the screen: facing the screen\'s right, the left hand is up the screen and the right hand down it', () => {
     const fx = weaponFixture('greatsword', 1);
-    fx.state.rider.facing = 1;
+    ridden(fx, 1, 0);
     const at = fx.state.rider.pos;
     const away = rowSetting('w_greatsword_radius_L', checkRows('greatsword')[0]!);
     expect(onLeft(fx, away, QUARTER).pos.y).toBeLessThan(at.y);
@@ -75,7 +75,7 @@ describe('the Greatsword\'s cut 1 is the knight\'s left, cut 2 his right (BALANC
     for (const facing of FACINGS) {
       it(`${r.label}, facing ${way(facing)}: the foe on his left takes cut 1 as its window opens, the foe on his right cut 2`, () => {
         const fx = weaponFixture('greatsword', r.rank, r.form);
-        fx.state.rider.facing = facing;
+        ridden(fx, facing, 0);
         const left = onLeft(fx, reach(r), half(r));
         const right = onRight(fx, reach(r), half(r));
         // On a ground whose y grows down, the left hand of a knight facing the screen's right is up the screen.
@@ -132,7 +132,7 @@ describe('the Flail\'s ball turns clockwise as the player sees it (BALANCE-weapo
     for (const facing of FACINGS) {
       it(`${r.label}, facing ${way(facing)}: from the facing the ball comes first to the knight's right hand, then to his left`, () => {
         const fx = weaponFixture('spiked_flail', r.rank, r.form);
-        fx.state.rider.facing = facing;
+        ridden(fx, facing, 0);
         const chain = rowSetting('w_flail_chain_L', r);
         const right = onRight(fx, chain, QUARTER);
         const left = onLeft(fx, chain, QUARTER);
@@ -174,7 +174,7 @@ describe('the Saint\'s Ray (BALANCE-weapons.md l.139, "turns one full circle clo
     for (const facing of FACINGS) {
       it(`${r.label}, facing ${way(facing)}: from the facing the beam comes first to the knight's right hand, then to his left`, () => {
         const fx = weaponFixture('saints_ray', r.rank, r.form);
-        fx.state.rider.facing = facing;
+        ridden(fx, facing, 0);
         const away = rowSetting('w_ray_length_L', r) / (1 + 1);
         const right = onRight(fx, away, QUARTER);
         const left = onLeft(fx, away, QUARTER);
