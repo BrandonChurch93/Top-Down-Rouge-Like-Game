@@ -1,5 +1,5 @@
 // node tests/app/hand-finger-check.mjs [--window=<name>] [--stills=<folder>]
-// THE FINGER ON THE OPEN HAND, ON THE REAL PAGE (kit/addenda/037, rule 4: "the sheet over the card, wherever a
+// THE FINGER AND THE FOCUS ON THE OPEN HAND, ON THE REAL PAGE (kit/addenda/037, rule 4: "the sheet over the card, wherever a
 // finger rests on a card for `level_up_long_press_s`, on every shape. A long press never chooses, and lifting
 // the finger closes the sheet"; rule 5: a dimmed tool keeps "their reason on demand"). tests/app/hand-rest.test.ts
 // holds the count step by step on the app's core under Node; this holds that the BUILT PAGE, running by its own
@@ -17,7 +17,11 @@
 //   4. a finger that lands on a card and slides off its landing before it lifts chooses nothing;
 //   5. a finger that rests on a tool is told the tool by its name of the layout, and its lift acts on nothing
 //      (the charges and the cards stand as they were);
-//   6. a tap, down and up at once, chooses: the choice is told.
+//   6. THE FOCUS (rule 4: "the detail strip, wherever a card or a tool has the focus of a mouse, keys or a
+//      controller, on every shape"): the mouse moved over a card, the fact `ui().handFocus` says that card;
+//      moved off every control, it says nothing; a key pressed, it says what the keys' focus is on
+//      (`window.game.focus()`); and none of it chooses;
+//   7. a tap, down and up at once, chooses: the choice is told.
 // Last line: `hand-finger: PASS` or `hand-finger: FAIL`; exit code 0 only on PASS.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -27,6 +31,8 @@ import { config } from '../../tools/lib.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
 const PATIENCE_MS = 240000;
+/** The far limit of a wait for the focus's fact, which comes with the next step of the page or not at all. */
+const FOCUS_MS = 30000;
 const REST_MS = 50;
 /** The steps the watch asks of the page's core on each picture before the first hand opens. */
 const HASTE = 30;
@@ -87,11 +93,11 @@ try {
   const faults = [];
   page.on('pageerror', (e) => faults.push(String(e.message).slice(0, 200)));
   await page.goto(`${site.url}?mode=live&window=${name}`);
-  const until = async (what, test, given) => {
+  const until = async (what, test, given, patience = PATIENCE_MS) => {
     const t0 = Date.now();
     for (;;) {
       if (await page.evaluate(test, given)) return true;
-      if (Date.now() - t0 > PATIENCE_MS) { say(false, `${name}: ${what} did not come in ${PATIENCE_MS} ms`); return false; }
+      if (Date.now() - t0 > patience) { say(false, `${name}: ${what} did not come in ${patience} ms`); return false; }
       await new Promise((r) => setTimeout(r, REST_MS));
     }
   };
@@ -206,7 +212,55 @@ try {
   say(tool !== null && tool.fault === undefined && typeof tool.plain === 'string' && typeof tool.shown === 'string' && !tool.plain.startsWith('fault') && !tool.shown.startsWith('fault') && tool.plain !== tool.shown,
     `${name}: the picture with the tool's caption is not the picture without it (${String(tool?.plain).slice(0, 12)} and ${String(tool?.shown).slice(0, 12)})`);
 
-  // 6. A tap chooses.
+  // 6. The focus of the mouse and of the keys.
+  const LAST_CARD = 'card:1';
+  let focus = null;
+  if (tool !== null && tool.fault === undefined && await atRest()) {
+    const before = await read();
+    /** The middle of a control in the page's own points; and a point of the window that lies on no control. */
+    const places = await page.evaluate((id) => {
+      const canvas = document.getElementById('stage');
+      const r = canvas.getBoundingClientRect();
+      const all = window.game.controls();
+      const k = all.find((b) => b.id === id);
+      const client = (x, y) => ({ x: r.left + r.width * x / canvas.width, y: r.top + r.height * y / canvas.height });
+      const free = [];
+      for (let i = 1; i < 8 && free.length === 0; i++) for (let j = 1; j < 8 && free.length === 0; j++) {
+        const x = canvas.width * i / 8;
+        const y = canvas.height * j / 8;
+        if (!all.some((b) => x >= b.x && y >= b.y && x < b.x + b.width && y < b.y + b.height)) free.push(client(x, y));
+      }
+      return { on: k ? client(k.x + k.width / 2, k.y + k.height / 2) : null, off: free[0] ?? null };
+    }, LAST_CARD);
+    const says = (want) => until(`the focus's fact ${want}`, (w) => JSON.stringify(window.game.core.ui().handFocus ?? null) === w, want, FOCUS_MS);
+    const focusNow = () => page.evaluate(() => window.game.core.ui().handFocus ?? null);
+    focus = { before, places };
+    if (places.on !== null && places.off !== null) {
+      await page.mouse.move(places.on.x, places.on.y);
+      focus.over = await says(JSON.stringify({ card: 1 }));
+      focus.overSaid = await focusNow();
+      await page.mouse.move(places.off.x, places.off.y);
+      focus.off = await says('null');
+      focus.offSaid = await focusNow();
+      await page.keyboard.press('ArrowRight');
+      focus.keys = await until('the keys\' focus told', () => {
+        const id = window.game.focus();
+        const said = window.game.core.ui().handFocus ?? null;
+        if (id === null || said === null) return false;
+        const card = /^card:(\d+)$/.exec(id);
+        return card !== null ? said.card === Number(card[1]) : typeof said.tool === 'string' && said.tool.endsWith(id.slice(id.lastIndexOf('_') + 1));
+      }, undefined, FOCUS_MS);
+      focus.keysOn = await page.evaluate(() => window.game.focus());
+      focus.keysSaid = await focusNow();
+    }
+    focus.after = await read();
+  }
+  say(focus !== null && focus.over === true, `${name}: the mouse over ${LAST_CARD}: the focus's fact says the card (${JSON.stringify(focus?.overSaid ?? null)})`);
+  say(focus !== null && focus.off === true, `${name}: the mouse on no control: the fact says nothing (${JSON.stringify(focus?.offSaid ?? null)})`);
+  say(focus !== null && focus.keys === true, `${name}: a key pressed: the fact says what the keys' focus is on (${focus?.keysOn}: ${JSON.stringify(focus?.keysSaid ?? null)})`);
+  say(focus !== null && focus.after.part === 'rest' && same(focus.before, focus.after), `${name}: the focus chose nothing (${JSON.stringify(focus === null ? null : { part: focus.after.part, hand: focus.after.hand })})`);
+
+  // 7. A tap chooses.
   let tap = null;
   if (tool !== null && tool.fault === undefined && await atRest()) {
     const before = await read();
