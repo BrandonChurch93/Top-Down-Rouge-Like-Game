@@ -1,5 +1,18 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 1:24 PM MT, Dec 6: T53 HAND-IN OF SIGNS B: 6620c329 on agent/signs-b, one test (warlord-la6, the todo of l.135), main 7e5612b0 merged
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN.
+
+- THE WORK: 6620c32927a70465185ac9d1941ac2a2d8d8cc0e. The todo "never triggers Cinder Fall when any called guard dies" (game-plan/boss-cards/LA6-ashen-citadel.md l.135) of tests/sim/boss/warlord-la6.test.ts is a test now, in the real loop (`createSim` with `buildModules()`, land 6's fight of the Warlord stepped to as signs-la1-loop.test.ts steps to its fights, the bed's first seed). Test only; in src/sim/boss/warlord-la6.ts the words of the WAITS list alone (no code line).
+- WHAT IT SAW: his own Call to Arms called 4 guards (Ash Thrall, Hellhound, Obsidian Knight, Ash Thrall, by their ids): 4 of 4 of form `helper`, 0 of 4 carry the land's rule, 2 of 4 are bodies whose death plays Cinder Fall as a regular (the Hellhound, the Obsidian Knight). Each killed by the enemies' own kill (`ctx.modules.enemies.kill`): 4 of 4 died, 0 pulses after each, 0 pulses of a guard through the pulse's whole tell and strike after. The twin (a regular of the Hellhound's body, put where that guard fell, killed the same way): carries the rule, 1 pulse, its own.
+- RED SEEN (a test of standing behaviour has no red commit): with the enemies' rule opened to helpers in my working tree (src/sim/enemies/landrule.ts, `carries`, one word; not committed, restored and compared byte for byte) the test is red, 1 failed, 30 passed. The enemies' file is not mine and is not touched in the commit.
+- MAIN MERGED: 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52) by git merge (fb55cdf4); origin/main read again by ls-remote just before this entry: still 7e5612b0.
+- ON 6620c329, niced, nothing beside: `npx tsc --noEmit` exit 0; my folders and the quick list (tests/sim/boss/skylord-la*, warlord-la*, breaker-la*, marksman-la7*, signs-*; tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways): 95 of 95 files passed, 1,886 tests: 1,882 passed, 3 expected fail (tests/doorways/hand-paint.test.ts, another owner's `it.fails` rows), 1 todo (skylord-la7 l.359, the picture's), 0 failed, 75.6 s, exit 0; `npm run build` exit 0; tree clean after.
+- NOT RUN: the whole npm test (the lead's rule of 3:31 AM), the bots, the levels, the deep rides, the replays, the walk, the page checks.
+- The time limit of the new test is named (RIDE_MS, 240,000 ms, the real loop's); it ran in 0.14 s here.
+- NOT IN THIS HEAD: the join of the Lure Bolts (agent/signs-b-b319 119aa86f, the entry below): T54 at the earliest by the lead's word.
+
 ## 1:19 PM MT, Dec 6: THE JOIN OF THE LURE BOLTS IS MADE (119aa86f, NOT a hand-in: one test of the roles' builder is red by it); what of the 40 lines only the whole gate sees
 
 Every count is MEASURED on this machine unless it says STATED or UNKNOWN.
