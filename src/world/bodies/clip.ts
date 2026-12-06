@@ -250,6 +250,12 @@ export interface Pose {
    * drawn length: 1 in flight, 0 with its feet on the ground. Absent: a body of the ground.
    */
   readonly lift?: number;
+  /**
+   * Of a body whose flight is not its own drawn length high (a sweep's bird, levelOf): its share of that flight,
+   * 1 in flight and 0 on the ground, by which its shadow wears the strength of a body aloft (regular.ts).
+   * Absent: the lift itself is that share (a Flier).
+   */
+  readonly high?: number;
 }
 
 // ---- easings of the plan (ENEMIES-animation.md l.49): CSS cubic-bezier through (x1, y1), (x2, y2) ----
@@ -364,7 +370,7 @@ export function attackOf(clips: BodyClips, card: string | undefined): AttackClip
  * display frames"; the plan sets the rate of a loop and no line of it sets where in the loop a body begins):
  * the rate is the plan's, the place in the loop is the body's id.
  */
-const APART_SHARE = (Math.sqrt(5) - 1) / 2;
+export const APART_SHARE = (Math.sqrt(5) - 1) / 2;
 
 /** The parts of an elite's last death key: its rim goes dark, then the body goes. A count of parts, not a number of the game. */
 const LAST_KEY_PARTS = 2;
@@ -462,15 +468,31 @@ function flightOf(clips: BodyClips, at: Moment, pose: Pose): Pose {
 
 /**
  * THE HEIGHT OF A BODY THAT FLIES LEVEL (a sweep's bird: `banking together in level flight`,
- * game-plan/ENEMIES-rosters.md l.108). PICK (the plan gives it no height; as the Flier's, the lead's yes of
- * Dec 5, 2026, 8:27 AM MT, `its own drawn length read by name ... no new number`): its own drawn length over
- * its ground point in every clip, and down evenly to the last key of its death, as a Flier's.
+ * game-plan/ENEMIES-rosters.md l.108). The plan gives it no height. THE LEAD'S RULING of Dec 5, 2026, 4:05 PM
+ * MT, 2, on the sheet of both hangs over a lane: `THE HANG: half the drawn length, YES`. It hangs LEVEL_HANG of
+ * its own drawn length over its ground point in every clip (see there why that is no longer the half), and down
+ * evenly to the last key of its death, as a Flier's. `high`: its share of that flight, for its shadow's strength.
  */
 function levelOf(clips: BodyClips, pose: Pose): Pose {
-  if (pose.clip !== 'death') return { ...pose, lift: 1 };
+  if (pose.clip !== 'death') return { ...pose, lift: LEVEL_HANG, high: 1 };
   const last = clips.death.starts[clips.death.starts.length - 1]!;
-  return { ...pose, lift: last > 0 ? Math.max(1 - pose.t / last, 0) : 0 };
+  const high = last > 0 ? Math.max(1 - pose.t / last, 0) : 0;
+  return { ...pose, lift: LEVEL_HANG * high, high };
 }
+
+/**
+ * How high a body that flies level hangs over its ground point, as a share of its own drawn length. A share of
+ * the plan's length read by name, no length of its own.
+ * THE LEAD RULED THE HALF (Dec 5, 2026, 4:05 PM MT, 2: `THE HANG: half the drawn length, YES`). PICK of the
+ * bodies' painter, marked, Dec 5, 2026, 10:00 PM MT, TO BE RULED: three quarters. At the half a bird that heads
+ * right or left lies with its lower wing over its own shadow, where its dark edge stands against the shadow and
+ * not against the floor, and the outline's judge stops on it (MEASURED, assets-src/body-common/outline-judge.py:
+ * under the gate at one cut of the sideways phone and on the whole floor of all four windows; at three quarters
+ * under it nowhere; both runs' numbers: assets-src/body-la1-carrion-crow-swarm/proof/hang-measures.json, and
+ * tests/world/bodies/sweep.test.ts holds the hang in force to them). The gate's own rule is to mend at the body
+ * (the lead's ruling of Dec 4, 2026, 2:47 PM MT, THE OUTLINE). To undo: this one line.
+ */
+export const LEVEL_HANG = 3 / 4;
 
 /** The key and the code motion of a pose, before any layer's travel. */
 function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
@@ -489,6 +511,15 @@ function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
     }
     // it lies and goes: the last key fades to nothing by the clip's end
     return { clip: 'death', key, t, squash: 0, tilt: 0, alpha: 1 - easeInOut(into) };
+  }
+  // A body that flies level (a sweep's bird) is in an act its whole life (src/sim/enemies/crow.ts), and the rules
+  // let it be struck in any of them. PICK (the lead's ruling of Dec 5, 2026, 4:05 PM MT, 4, gives it two keys of
+  // a hit; a body of the ground plays no hit over an act, below): it plays its hit's keys over whatever act it
+  // is in, for the hit's own time, knocked off its heading by the lean and with no squash (it is seen from
+  // above: a squash would shorten its wings), and flies on.
+  if (clips.level === true && at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.hit.ticks) {
+    const c = clips.hit, t = now - at.hitAt, back = 1 - easeOut(t / c.ticks);
+    return { clip: 'hit', key: keyAt(c, t), t, squash: 0, tilt: -tilt * back, alpha: 1 };
   }
   if ((at.state === 'tell' || at.state === 'strike' || at.state === 'recover') && at.until !== undefined) {
     const a = attackOf(clips, at.card);
@@ -511,7 +542,8 @@ function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
     const c = clips.hit, t = now - at.hitAt, back = 1 - easeOut(t / c.ticks);
     return { clip: 'hit', key: keyAt(c, t), t, squash: -sq * back, tilt: -tilt * back, alpha: 1 };
   }
-  if (at.since !== undefined && now - at.since >= 0 && now - at.since < clips.arrival.ticks) {
+  // (a sweep's bird plays no arrival: its card paints 5 / 3 / 3 and no key of one, and it comes on screen in its flight)
+  if (clips.level !== true && at.since !== undefined && now - at.since >= 0 && now - at.since < clips.arrival.ticks) {
     const c = clips.arrival, t = now - at.since, share = t / c.ticks;
     // it lands tall and settles: the stretch is gone by the clip's end
     return { clip: 'arrival', key: keyAt(c, t), t, squash: sq * Math.cos(Math.PI * share) * (1 - share), tilt: 0, alpha: 1 };

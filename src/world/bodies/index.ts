@@ -96,6 +96,17 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // In the three forms, as the Ogre-Knight.
   // NOT THIS PAINTER'S: the stray coins he drops (a row of the effects painter, bounded by the lead).
   { id: 'enemy_la1_camp_looter', pack: 'la1', part: 'body-la1-camp-looter', forms: ['regular', 'event', 'helper'] },
+  // THE CARRION CROW-SWARM, after the lines that stood. The lead's order of Dec 5, 2026, 3:44 AM MT and his
+  // rulings of 1:52 PM and 4:05 PM MT: ONE CROW A BODY (the sweep itself is the flock; the rules stay: 12 to 20
+  // bodies, the band alone hurts), seen from above and turned to its heading by code (regular.ts, headingOf),
+  // hung over its ground point by a share of its drawn length (clip.ts, LEVEL_HANG), drawn loose off its place by its id
+  // with its shadow (regular.ts, looseOf). A body of Fodder health and the one card of its event `Crow Sweep,
+  // Carrion Crow-Swarm event only` (game-plan/ENEMIES-behaviours.md l.112 to l.121; plan.ts, sweepClipTable):
+  // the card's 5 / 3 / 3, two keys of a hit and three of a death, and no key of a walk, an idle or an arrival
+  // (clip.ts, sweepClipsOf: outside an act it beats on the strike's loop). No elite of it (l.121).
+  // In the three forms, as the Ogre-Knight (the rules form it as an event's body).
+  // NOT THIS PAINTER'S: the Stampede lane and its arrowheads (marks of the ground).
+  { id: 'enemy_la1_carrion_crow_swarm', pack: 'la1', part: 'body-la1-carrion-crow-swarm', forms: ['regular', 'event', 'helper'] },
 ];
 
 /** One line of the register as a body's folder hands it over: the painter is made once the frames can be asked. */
