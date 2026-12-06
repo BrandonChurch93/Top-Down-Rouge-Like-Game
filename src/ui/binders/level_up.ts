@@ -17,6 +17,7 @@ import { bodyLines, partnerItems, partnerLine } from '../card-lines';
 import { showItem, shownItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
+import { handDetail } from './hand-detail';
 import { handParts, laysNew } from './hand-parts';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
@@ -646,6 +647,10 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: Bind
   // (his word of 12:53 PM MT: the words' drop and the strip's centre by its `stage`; the flight in a chain and
   // Reduce Motion's lit slot by who was `chosen` of the cards `before`).
   elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], moment));
+  // THE DETAIL ON DEMAND (rule 4; the second screens helper's src/ui/binders/hand-detail.ts, his word of
+  // 1:16 PM MT): the sheet over the card or the caption over the tool the finger has rested on, laid last.
+  // Null or absent: nothing changes.
+  handDetail(elements, { state, file }, (ui as RunUiFacts).handDetail);
 }
 
 function bindBanish(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }): void {

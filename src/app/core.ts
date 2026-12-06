@@ -377,6 +377,9 @@ const ELSEWHERE = 'elsewhere';
 const SETTINGS_EXPORT = 'menu.settings.export';
 /** The rules' input of a page out of sight, and the reason of its checkpoint (src/sim/contract/inputs.ts; exact-rules l.121, H2). */
 const BACKGROUND = 'background';
+/** A card of the open hand as a control names it, by its visible position; and what every tool's control begins with. */
+const HAND_CARD = /^card:(\d+)$/;
+const HAND_TOOL = 'run.card.tool_';
 /** The player's setting that governs a focus lost while the page is still seen (GAME-PLAN-settings.md l.56). */
 const PAUSE_ON_FOCUS_LOSS = 'pause_on_focus_loss';
 /** The save's word for a Take over asked of this page (src/app/save/saves.ts, ClaimEvent), and the rules' word for Pause's checkpoint. */
@@ -708,6 +711,7 @@ export function createCore(options: CoreOptions): Core {
     last = { start: structuredClone(start), capRow };
     ui = runUi();
     handPlayer = handStart();
+    resting = null;
     ruleStood = false;
     lessonBefore = lessonShown(sim.state);
     fixed = null;
@@ -1253,7 +1257,7 @@ export function createCore(options: CoreOptions): Core {
         if (control === 'run.card.cancel' || control === 'run.card.tool_banish') { ui.handMode = 'pick'; return send({ type: 'cancel' }); }
         return 'none';
       }
-      const card = /^card:(\d+)$/.exec(control);
+      const card = HAND_CARD.exec(control);
       if (card) {
         const position = Number(card[1]);
         if (position >= overlay.cards.length) return 'none';
@@ -1289,7 +1293,7 @@ export function createCore(options: CoreOptions): Core {
         return 'input';
       }
       if (overlay.stage === 'choice') {
-        const card = /^card:(\d+)$/.exec(control);
+        const card = HAND_CARD.exec(control);
         if (card) {
           const choice = overlay.choices[Number(card[1])];
           return choice === undefined ? 'none' : send({ type: 'prompt', prompt: 'chestChoice', choice });
@@ -1584,6 +1588,8 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function step(): boolean {
+    // The finger's rest on the open hand is counted on every step of the page, whatever the rules take.
+    restStep();
     // The loop threw in a ride: the rules take no more steps on this page.
     if (halted) return false;
     if (sim === null) return false;
@@ -1726,6 +1732,54 @@ export function createCore(options: CoreOptions): Core {
     if (!answer.hold) return answer.send;
     handShows(state);
     return null;
+  }
+
+  /**
+   * THE FINGER'S REST ON THE OPEN HAND (`Core.handRest`; kit/addenda/037, rule 4): what the finger landed on
+   * and the page steps it has rested since. Null: no finger rests.
+   */
+  let resting: { on: { card: number } | { tool: string }; steps: number } | null = null;
+  /**
+   * Whether a finger may rest on the hand for its detail: a hand stands open and takes presses.
+   * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, says "wherever a finger rests on a card" and
+   * names no part of the moment): only while the hand takes a press, so not in the entrance, where the cards
+   * are still rising, nor in the choice (rule 12: "no other press is taken meanwhile"), nor under Pause, the
+   * lost controller's prompt or the Banish's asking, where the hand's own screen does not stand.
+   */
+  function restable(state: State | null): state is State {
+    if (state === null || state.run.end !== null || state.run.pause !== null || ui.controllerLost || playback) return false;
+    const overlay = state.run.overlay;
+    if (overlay === null || overlay.kind !== 'hand' || overlay.banishAsk !== null) return false;
+    return !handShut() && state.run.gateTick >= overlay.inputFrom;
+  }
+  /** The rest, counted once a page step; from the step it is whole the fact says what the finger rests on. */
+  function restStep(): void {
+    if (resting === null) return;
+    if (!restable(sim === null ? null : sim.state)) { resting = null; ui.handDetail = null; return; }
+    resting.steps += 1;
+    if (resting.steps >= ticksOf(data.number('level_up_long_press_s'))) ui.handDetail = resting.on;
+  }
+  /**
+   * PICK (rule 4 names the card; l.131, rule 5: a tool's "reason on demand", and the planning's point 20,
+   * "Phone: a long press shows the caption"): a finger on a TOOL is held back as one on a card is, so a tool
+   * too acts at the lift of a tap and never by a long press.
+   */
+  function handRest(control: { id: string; name: string }): boolean {
+    resting = null;
+    ui.handDetail = null;
+    if (!restable(sim === null ? null : sim.state)) return false;
+    const card = HAND_CARD.exec(control.id);
+    const on = card !== null ? { card: Number(card[1]) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;
+    if (on === null) return false;
+    resting = { on, steps: 0 };
+    return true;
+  }
+  function handLift(): 'tap' | 'read' | 'none' {
+    if (resting === null) return 'none';
+    const read = (ui.handDetail ?? null) !== null;
+    resting = null;
+    ui.handDetail = null;
+    return read ? 'read' : 'tap';
   }
 
   /**
@@ -2041,8 +2095,8 @@ export function createCore(options: CoreOptions): Core {
       if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
     },
     setRideDevice(device) { deviceTold = device; },
-    handRest() { return false; },
-    handLift() { return 'none'; },
+    handRest,
+    handLift,
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;
       ui.controllerLost = lost;
