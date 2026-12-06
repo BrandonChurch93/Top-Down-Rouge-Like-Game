@@ -102,7 +102,14 @@ function endsOfLine(cue: string, start: Pair): Pair[] {
     // "From ring lock to the last hit on a lord" (l.1690).
     case 'ringLocked.lord': return [pair('lordKilled', start.key), RUN_ENDS];
     // "While a gold figure is counting" (l.1535); R018 sounds "as the counting stops".
-    case 'app.goldCount': return [pair('app.goldCount', 'end')];
+    // HIS RULING (the lead's mail of Dec 5, 2026, 1:19 PM MT: "R017 ending at app.goldCount end OR app.chestShow
+    // skip: YES"; game-plan addendum 030, rule 8, read by the cards' builder: a count cut by a Skip stops "with no
+    // count, no R017 and no R018"): the count's own end fires R018, so a count that is cut needs an end of its own.
+    // PICK (the cards' builder's mail of Dec 5, 2026, 1:20 PM MT: Reduce Motion turned on in mid count cuts the
+    // count with no Skip, so no R004 and no R018; game-plan/SOUND.md l.1535, "While a gold figure is counting", names
+    // no moment for it): a moment of the show that starts no cue, `cut`, sent by the show's sender. The data's view
+    // holds the same third line (DV64 26e5bcf2). To undo: the third line, here and in the data's view.
+    case 'app.goldCount': return [pair('app.goldCount', 'end'), pair('app.chestShow', 'skip'), pair('app.chestShow', 'cut')];
     // "while the body moves or rests" (the boss rows), "from its first visible entry until it falls or escapes"
     // (l.420): the last body of the kind is gone, by a kill or a removal.
     // PICK (SOUND.md l.416, E029, names six kinds of flier for one loop, each of its own land): the loop ends with the

@@ -1,0 +1,144 @@
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "open" and the trail at the lift 0.2, "wall": 38161 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "open" and the trail at the lift 0.4, "open": 2828 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "open" and the trail at the lift 0.4, "wall": 38161 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "open" and the trail at the lift 0.6, "open": 2830 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "open" and the trail at the lift 0.6, "wall": 38161 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "open" and the gust at the lift 0.2: 225939 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "open" and the gust at the lift 0.4: 225939 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "open" and the gust at the lift 0.6: 225939 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "open" and no trail, "today": 2830 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "open" and no trail, "wall-today": 36357 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "open" and no gust: 220254 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "wall" and the trail at the lift 0.4, "open": 38161 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "wall" and the trail at the lift 0.4, "wall": 2139 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "wall" and the trail at the lift 0.6, "open": 38161 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "wall" and the trail at the lift 0.6, "wall": 2169 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "wall" and the gust at the lift 0.2: 224549 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "wall" and the gust at the lift 0.4: 224549 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "wall" and the gust at the lift 0.6: 224549 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "wall" and no trail, "today": 37454 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "wall" and no trail, "wall-today": 2165 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.2, "wall" and no gust: 218655 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "open" and the trail at the lift 0.4, "wall": 38161 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "open" and the trail at the lift 0.6, "open": 2826 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "open" and the trail at the lift 0.6, "wall": 38161 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "open" and the gust at the lift 0.2: 225939 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "open" and the gust at the lift 0.4: 225939 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "open" and the gust at the lift 0.6: 225939 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "open" and no trail, "today": 2830 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "open" and no trail, "wall-today": 36357 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "open" and no gust: 220254 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "wall" and the trail at the lift 0.6, "open": 38161 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "wall" and the trail at the lift 0.6, "wall": 2144 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "wall" and the gust at the lift 0.2: 224549 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "wall" and the gust at the lift 0.4: 224549 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "wall" and the gust at the lift 0.6: 224549 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "wall" and no trail, "today": 37454 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "wall" and no trail, "wall-today": 2182 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.4, "wall" and no gust: 218655 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "open" and the trail at the lift 0.6, "wall": 38161 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "open" and the gust at the lift 0.2: 225939 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "open" and the gust at the lift 0.4: 225939 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "open" and the gust at the lift 0.6: 225939 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "open" and no trail, "today": 2831 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "open" and no trail, "wall-today": 36357 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "open" and no gust: 220254 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "wall" and the gust at the lift 0.2: 224549 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "wall" and the gust at the lift 0.4: 224549 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "wall" and the gust at the lift 0.6: 224549 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "wall" and no trail, "today": 37454 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "wall" and no trail, "wall-today": 2190 of 2073600 px differ
+dust sheet: LA1 wide: differ: the trail at the lift 0.6, "wall" and no gust: 218655 of 2073600 px differ
+dust sheet: LA1 wide: differ: the gust at the lift 0.2 and the gust at the lift 0.4: 5443 of 2073600 px differ
+dust sheet: LA1 wide: differ: the gust at the lift 0.2 and the gust at the lift 0.6: 5443 of 2073600 px differ
+dust sheet: LA1 wide: differ: the gust at the lift 0.2 and no trail, "today": 223579 of 2073600 px differ
+dust sheet: LA1 wide: differ: the gust at the lift 0.2 and no trail, "wall-today": 223304 of 2073600 px differ
+dust sheet: LA1 wide: differ: the gust at the lift 0.2 and no gust: 5894 of 2073600 px differ
+dust sheet: LA1 wide: differ: the gust at the lift 0.4 and the gust at the lift 0.6: 5443 of 2073600 px differ
+dust sheet: LA1 wide: differ: the gust at the lift 0.4 and no trail, "today": 223579 of 2073600 px differ
+dust sheet: LA1 wide: differ: the gust at the lift 0.4 and no trail, "wall-today": 223304 of 2073600 px differ
+dust sheet: LA1 wide: differ: the gust at the lift 0.4 and no gust: 5894 of 2073600 px differ
+dust sheet: LA1 wide: differ: the gust at the lift 0.6 and no trail, "today": 223579 of 2073600 px differ
+dust sheet: LA1 wide: differ: the gust at the lift 0.6 and no trail, "wall-today": 223304 of 2073600 px differ
+dust sheet: LA1 wide: differ: the gust at the lift 0.6 and no gust: 5894 of 2073600 px differ
+dust sheet: LA1 wide: differ: no trail, "today" and no trail, "wall-today": 35575 of 2073600 px differ
+dust sheet: LA1 wide: differ: no trail, "today" and no gust: 217894 of 2073600 px differ
+dust sheet: LA1 wide: differ: no trail, "wall-today" and no gust: 217410 of 2073600 px differ
+dust sheet: LA1 wide: READ only the dust moved: the stills with no dust handed (4 of the trail's, 1 of the gust's) differ in no pixel by 6 levels or more between the lifts 0.2, 0.4, 0.6
+dust sheet: LA1 wide: READ the places (the puffs of the lift 0.6): THE BAREST EARTH in "wall" at (1358, 291), its floor's red over green and blue 33 of 255, luminance 0.283; THE PALEST in "open" at (1339, 402), luminance 0.256; THE DARKEST in "open" at (1285, 537), luminance 0.197; THE GUST'S on its barest earth at (1054, 629), red over green and blue 34, luminance 0.291 (51 puffs in the still)
+dust sheet: LA1 wide: READ the lift 0.2: the trail's dust, the middle tone of its pixels (198, 158, 92); against its own floor on THE BAREST EARTH 1.40:1, THE PALEST PLACE 1.51:1, THE DARKEST 1.92:1; the trail's puffs clear of its ends 1.50:1 the least, 1.59:1 the middle one; THE GUST'S puff on its barest earth 1.42:1, its puffs 1.14:1 the least, 1.65:1 the middle one; 1.61 in 100 of the cut's floor is as light as the dust's lightest tenth or lighter
+dust sheet: LA1 wide: READ the lift 0.4: the trail's dust, the middle tone of its pixels (203, 171, 112); against its own floor on THE BAREST EARTH 1.63:1, THE PALEST PLACE 1.78:1, THE DARKEST 2.28:1; the trail's puffs clear of its ends 1.72:1 the least, 1.85:1 the middle one; THE GUST'S puff on its barest earth 1.67:1, its puffs 1.20:1 the least, 1.93:1 the middle one; 1.32 in 100 of the cut's floor is as light as the dust's lightest tenth or lighter
+dust sheet: LA1 wide: READ the lift 0.6: the trail's dust, the middle tone of its pixels (208, 182, 132); against its own floor on THE BAREST EARTH 1.88:1, THE PALEST PLACE 2.07:1, THE DARKEST 2.65:1; the trail's puffs clear of its ends 1.95:1 the least, 2.15:1 the middle one; THE GUST'S puff on its barest earth 1.94:1, its puffs 1.25:1 the least, 2.23:1 the middle one; 1.22 in 100 of the cut's floor is as light as the dust's lightest tenth or lighter
+dust sheet: LA1 wide: wrote /tmp/d-wide.png, 1720 x 2241, 2120767 B
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "open" and the trail at the lift 0.2, "wall": 54843 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "open" and the trail at the lift 0.4, "open": 5579 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "open" and the trail at the lift 0.4, "wall": 56303 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "open" and the trail at the lift 0.6, "open": 5579 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "open" and the trail at the lift 0.6, "wall": 56303 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "open" and the gust at the lift 0.2: 331371 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "open" and the gust at the lift 0.4: 331371 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "open" and the gust at the lift 0.6: 331371 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "open" and no trail, "today": 5579 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "open" and no trail, "wall-today": 53622 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "open" and no gust: 323330 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "wall" and the trail at the lift 0.4, "open": 56303 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "wall" and the trail at the lift 0.4, "wall": 5344 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "wall" and the trail at the lift 0.6, "open": 56303 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "wall" and the trail at the lift 0.6, "wall": 5344 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "wall" and the gust at the lift 0.2: 331161 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "wall" and the gust at the lift 0.4: 331161 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "wall" and the gust at the lift 0.6: 331161 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "wall" and no trail, "today": 55419 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "wall" and no trail, "wall-today": 5344 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.2, "wall" and no gust: 322596 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "open" and the trail at the lift 0.4, "wall": 54843 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "open" and the trail at the lift 0.6, "open": 5579 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "open" and the trail at the lift 0.6, "wall": 56303 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "open" and the gust at the lift 0.2: 331371 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "open" and the gust at the lift 0.4: 331371 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "open" and the gust at the lift 0.6: 331371 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "open" and no trail, "today": 5579 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "open" and no trail, "wall-today": 53622 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "open" and no gust: 323330 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "wall" and the trail at the lift 0.6, "open": 56303 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "wall" and the trail at the lift 0.6, "wall": 5344 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "wall" and the gust at the lift 0.2: 331161 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "wall" and the gust at the lift 0.4: 331161 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "wall" and the gust at the lift 0.6: 331161 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "wall" and no trail, "today": 55419 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "wall" and no trail, "wall-today": 5344 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.4, "wall" and no gust: 322596 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "open" and the trail at the lift 0.6, "wall": 54843 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "open" and the gust at the lift 0.2: 331371 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "open" and the gust at the lift 0.4: 331371 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "open" and the gust at the lift 0.6: 331371 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "open" and no trail, "today": 5579 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "open" and no trail, "wall-today": 53622 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "open" and no gust: 323330 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "wall" and the gust at the lift 0.2: 331161 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "wall" and the gust at the lift 0.4: 331161 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "wall" and the gust at the lift 0.6: 331161 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "wall" and no trail, "today": 55419 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "wall" and no trail, "wall-today": 5344 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the trail at the lift 0.6, "wall" and no gust: 322596 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the gust at the lift 0.2 and the gust at the lift 0.4: 7920 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the gust at the lift 0.2 and the gust at the lift 0.6: 7920 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the gust at the lift 0.2 and no trail, "today": 327423 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the gust at the lift 0.2 and no trail, "wall-today": 327926 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the gust at the lift 0.2 and no gust: 8565 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the gust at the lift 0.4 and the gust at the lift 0.6: 7920 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the gust at the lift 0.4 and no trail, "today": 327423 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the gust at the lift 0.4 and no trail, "wall-today": 327926 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the gust at the lift 0.4 and no gust: 8565 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the gust at the lift 0.6 and no trail, "today": 327423 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the gust at the lift 0.6 and no trail, "wall-today": 327926 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: the gust at the lift 0.6 and no gust: 8565 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: no trail, "today" and no trail, "wall-today": 50877 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: no trail, "today" and no gust: 319382 of 3013524 px differ
+dust sheet: LA1 phoneUpright: differ: no trail, "wall-today" and no gust: 319361 of 3013524 px differ
+dust sheet: LA1 phoneUpright: READ only the dust moved: the stills with no dust handed (4 of the trail's, 1 of the gust's) differ in no pixel by 6 levels or more between the lifts 0.2, 0.4, 0.6
+dust sheet: LA1 phoneUpright: READ the places (the puffs of the lift 0.6): THE BAREST EARTH in "wall" at (890, 1875), its floor's red over green and blue 39 of 255, luminance 0.270; THE PALEST in "open" at (592, 1750), luminance 0.220; THE DARKEST in "open" at (730, 1850), luminance 0.174; THE GUST'S on its barest earth at (159, 1249), red over green and blue 39, luminance 0.273 (54 puffs in the still)
+dust sheet: LA1 phoneUpright: READ the lift 0.2: the trail's dust, the middle tone of its pixels (193, 157, 91); against its own floor on THE BAREST EARTH 1.44:1, THE PALEST PLACE 1.56:1, THE DARKEST 1.88:1; the trail's puffs clear of its ends 1.56:1 the least, 1.79:1 the middle one; THE GUST'S puff on its barest earth 1.44:1, its puffs 1.14:1 the least, 1.65:1 the middle one; 0.85 in 100 of the cut's floor is as light as the dust's lightest tenth or lighter
+dust sheet: LA1 phoneUpright: READ the lift 0.4: the trail's dust, the middle tone of its pixels (199, 169, 109); against its own floor on THE BAREST EARTH 1.67:1, THE PALEST PLACE 1.81:1, THE DARKEST 2.21:1; the trail's puffs clear of its ends 1.81:1 the least, 2.11:1 the middle one; THE GUST'S puff on its barest earth 1.67:1, its puffs 1.19:1 the least, 1.92:1 the middle one; 0.72 in 100 of the cut's floor is as light as the dust's lightest tenth or lighter
+dust sheet: LA1 phoneUpright: READ the lift 0.6: the trail's dust, the middle tone of its pixels (205, 180, 127); against its own floor on THE BAREST EARTH 1.92:1, THE PALEST PLACE 2.07:1, THE DARKEST 2.56:1; the trail's puffs clear of its ends 2.07:1 the least, 2.45:1 the middle one; THE GUST'S puff on its barest earth 1.92:1, its puffs 1.23:1 the least, 2.20:1 the middle one; 0.66 in 100 of the cut's floor is as light as the dust's lightest tenth or lighter
+dust sheet: LA1 phoneUpright: wrote /tmp/d-phoneUpright.png, 2153 x 1740, 2483872 B

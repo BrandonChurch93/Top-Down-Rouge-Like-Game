@@ -1,0 +1,102 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Skull-Banner Warchief of EN5 (EN5-2), standard in hand; the height of its BODY (the mantle's top to the boots, cut-keys.py `body_top`) sets the sheet's scale and it is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose boots the script cannot read alone (the foot of the pole on the ground beside them), the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet under the boots where a pose does not stand on it. 'steady' names the clips whose keys keep one upper body and differ in the legs alone (the walk). The keys hold NO standard but the entry's four, where he carries it in: the standard is a body of its own in the rules and a part of its own here (assets-src/body-la1-warchief-standard/). 'like' names, for a key with one boot in the air, the key of its own sheet whose upper body's place over the boots it takes. The run's lunge (lunge-1) is in the air on one toe: its stance is the middle of the whole figure.",
+ "reference": {
+  "key": "EN5-2 Skull-Banner Warchief, the body (the mantle's top to the boots)",
+  "heightPx": 512
+ },
+ "canvas": {
+  "width": 1800,
+  "height": 1250,
+  "footX": 900,
+  "footY": 1150
+ },
+ "steady": [
+  "move"
+ ],
+ "sheets": {
+  "t1_move.png": [
+   "cal",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4"
+  ],
+  "t1_rest.png": [
+   "cal",
+   "rest-1",
+   "rest-2",
+   "rest-3",
+   "open-1"
+  ],
+  "t1_entry.png": [
+   "cal",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "entry-4"
+  ],
+  "t1_flinch.png": [
+   "cal",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "death-1"
+  ],
+  "t1_death.png": [
+   "cal",
+   "death-2",
+   "death-3"
+  ],
+  "t1_calltell.png": [
+   "cal",
+   "call-tell-1",
+   "call-tell-2",
+   "call-tell-3",
+   "call-strike-1"
+  ],
+  "t1_callrec.png": [
+   "cal",
+   "call-rec-1",
+   "call-rec-2",
+   "call-rec-3",
+   "lunge-1"
+  ],
+  "t1_roartell.png": [
+   "cal",
+   "roar-tell-1",
+   "roar-tell-2",
+   "roar-tell-3",
+   "roar-strike-1"
+  ],
+  "t1_roarrec.png": [
+   "cal",
+   "roar-rec-1",
+   "roar-rec-2",
+   "roar-rec-3",
+   "heave-1"
+  ],
+  "t1_reavetell.png": [
+   "cal",
+   "reave-tell-1",
+   "reave-tell-2",
+   "reave-tell-3",
+   "reave-strike-1"
+  ],
+  "t1_reaverec.png": [
+   "cal",
+   "reave-rec-1",
+   "reave-rec-2",
+   "reave-rec-3",
+   "heave-2"
+  ]
+ },
+ "stance": {
+  "lunge-1": [
+   1281,
+   1666
+  ]
+ },
+ "like": {
+  "call-tell-1": "call-tell-2"
+ }
+}

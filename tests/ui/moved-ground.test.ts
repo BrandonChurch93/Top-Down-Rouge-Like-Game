@@ -15,6 +15,7 @@ import type { Composed, Item } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import type { Rect } from '../../src/ui/window-rule';
 import { composedOf } from './binders/g2-kit';
+import { isEdgeBand } from './fit/edge-band';
 import { RIDES_LOOP_MS } from './fit/patience';
 import { everyElement, layoutsOf, screenFolders, tally } from './fit/walk';
 
@@ -53,8 +54,9 @@ const near = (a: unknown, b: unknown): boolean => {
 function astray(out: Composed, grounds: Ground[]): { grounds: number; astray: number } {
   let all = 0;
   let lost = 0;
+  // A band of an edge (O1624) is its fill's fade from a side to nothing, laid on the band's own box.
   const lies = (rect: Rect, item: Face): boolean => grounds.some((g) =>
-    item.wash !== undefined ? near(washOf(g.fill, rect, g.units, g.round), item.wash) : near(radialOf(g.fill, rect, g.units), item.glow));
+    item.wash !== undefined ? near(washOf(g.fill, rect, g.units, g.round), item.wash) || isEdgeBand([g.fill], rect, item.wash) : near(radialOf(g.fill, rect, g.units), item.glow));
   for (const item of out.items) {
     if (item.kind === 'text' || (item.wash === undefined && item.glow === undefined)) continue;
     all += 1;

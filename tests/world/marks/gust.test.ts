@@ -31,18 +31,31 @@
 // rule is held by gust-wisps.test.ts, red first at 8:15 AM MT: 5 failed, 3 passed of 8), each marked where it
 // stands: (6) a disc is no longer asked to be round; (7) a thing is its parts where they touch AS LAID, and
 // (8) two things' distance is taken between their rims as laid, not between rounds about their parts.
+// EDITS WITH THE HANG (Dec 5, 2026; the lead's ruling of 8:54 AM MT on sheet 10: "a puff may outlive the
+// fronts back, as a look alone ... THE PLANS WORD OF 0.4 L STANDS FOR THE FRONT"; the new rule is held by
+// gust-hang.test.ts, red first at 9:38 AM MT: 8 failed, 6 passed of 14). These edits were made AFTER the
+// painter's hang was built, each marked where it stands: (9) the tests of the FRONT (whole in the card's
+// depth, separated, no thing a band, no long bare stretch, no edge behind, no litter riding the front) ask
+// the front's litter alone: `front(f)` is the picture less what hangs (./gust-read: the dust that reaches
+// behind the band's back, with its head). No bound of them is moved. What hangs has its own bounds in
+// gust-hang.test.ts. The other tests ask the whole picture as before.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { kitCardNumber, settingNumber } from '../../../src/data/index';
 import { paintNumbers } from '../../../src/world/marks/index';
 import { warning } from '../../../src/world/marks/paint';
-import { GUST, gustCard } from '../../../src/world/marks/numbers';
-import { gust } from '../../../src/world/marks/gust';
+import { GUST, gustCard, landDust } from '../../../src/world/marks/numbers';
+import { gust, gustSettleReachL } from '../../../src/world/marks/gust';
 import { inPart, item, outline, recorder, type Part } from './raster';
+import { frontOf } from './gust-read';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
+
+// EDITED Dec 5, 2026, 9:10 AM MT for the lead's ruling of 8:54 AM MT (one dust tone for a land, named once):
+// the gust's two dust tones are read as the land's (numbers.ts, landDust) where they were GUST's own; nothing else.
+const DUST = landDust('LA1');
 
 // The test's own: the length of a point in L, where the banner stands, and a hair for sums of lengths.
 const POINT_L = 1 / 80;
@@ -64,6 +77,8 @@ function paint(it: WorldItem, now = 0): Part[] {
   gust(it, rec.sink);
   return rec.parts;
 }
+/** The front's litter at a front: the picture less what hangs behind the band (edit (9) above). */
+const front = (f: number, more: Partial<WorldItem> = {}): Part[] => frontOf(paint(strike(f, more)), AT, f, DEEP);
 /** How far a part's middle lies from the banner, and how far the part reaches from its middle. */
 const away = (p: Part): number => Math.hypot(p.x - AT.x, p.y - AT.y);
 // CHANGED AFTER THE FIRST GREEN (Dec 5, 2026, 7:41 AM MT): the test as first written read a `box` as half its
@@ -125,7 +140,7 @@ describe('the gust reads the kit by name, and is no danger mark (l.500: "no dang
     expect(washed).toBe(0);
     const danger = [n.edge, ...Object.values(n.palette)];
     for (const p of rec.parts) expect(danger, `colour ${p.colour.toString(16)}`).not.toContain(p.colour);
-    expect([...new Set(rec.parts.map((p) => p.colour))].sort()).toEqual([GUST.dust, GUST.light, GUST.straw].sort());
+    expect([...new Set(rec.parts.map((p) => p.colour))].sort()).toEqual([DUST.dust, DUST.light, GUST.straw].sort());
   });
 
   // CHANGED WITH THE DRAWN-OUT PUFFS (Dec 5, 2026, 8:17 AM MT): as first written a disc was round (its two
@@ -144,7 +159,10 @@ describe('the gust reads the kit by name, and is no danger mark (l.500: "no dang
           expect(p.sy).toBe(GUST.strawThinL);
           expect(p.colour).toBe(GUST.straw);
         }
-        expect(p.alpha).toBeGreaterThanOrEqual(GUST.faint);
+        // RESTATED Dec 5, 2026, 12:56 PM MT, with the settle's last wink (gust-rest.test.ts, NO LAST WINK): it
+        // asked `faint` at every front of FRONTS; past the card's reach a part at rest thins to nothing
+        // and is not cut, so there the least is the table's `restLeast`.
+        expect(p.alpha).toBeGreaterThanOrEqual(f > TO + HAIR ? GUST.restLeast : GUST.faint);
         expect(p.alpha).toBeLessThanOrEqual(1);
       }
     }
@@ -152,12 +170,20 @@ describe('the gust reads the kit by name, and is no danger mark (l.500: "no dang
 });
 
 describe('the front (l.502: "its front of separated puffs is 0.4 L deep and has no line and no edge")', () => {
+  // EDIT (9), with the hang: "none ahead" is asked of every part, hanging or not; "none farther behind than
+  // the card's depth" of the front's litter, as the card says it of the front.
   it('every part lies WHOLE in the front: none ahead of where the rules\' gust is, none farther behind it than the card\'s depth', () => {
     let seen = 0;
     for (const f of FRONTS) {
-      for (const p of paint(strike(f))) {
+      for (const p of paint(strike(f))) expect(away(p) + reach(p), `front ${f}: ahead`).toBeLessThanOrEqual(f + HAIR);
+      // RESTATED Dec 5, 2026, 12:48 PM MT, with the settle's second child (gust-rest.test.ts; the lead's ruling of
+      // 12:11 PM MT: "the bands own dashes rest where they stood at the strikes last tick and thin ... This bends my
+      // cut at the reach of 11:29 AM for the band alone"): "none farther behind" was asked at
+      // every front of FRONTS; past the card's reach there is no front of the rules, and the band's last
+      // litter rests where it lay. "None ahead" is asked at every front as before.
+      if (f > TO + HAIR) continue;
+      for (const p of front(f)) {
         seen++;
-        expect(away(p) + reach(p), `front ${f}: ahead`).toBeLessThanOrEqual(f + HAIR);
         expect(away(p) - reach(p), `front ${f}: behind`).toBeGreaterThanOrEqual(f - DEEP - HAIR);
       }
     }
@@ -166,7 +192,7 @@ describe('the front (l.502: "its front of separated puffs is 0.4 L deep and has 
 
   it('separated puffs: many things, with bare ground between; never a band, never bare (the share of the round under litter)', () => {
     for (const f of [2, 3, 4, 5, TO]) {
-      const parts = paint(strike(f));
+      const parts = front(f);
       const all = things(parts);
       // A thing in so much of the round at the least. CHANGED AFTER THE FIRST GREEN (Dec 5, 2026, 7:41 AM MT):
       // as first written it asked half as many things as the places a row holds (`alongL`); the painter's
@@ -189,7 +215,7 @@ describe('the front (l.502: "its front of separated puffs is 0.4 L deep and has 
   // ADDED AFTER THE RED, with the painter (Dec 5, 2026): two checks the first fifteen did not hold.
   it('SEPARATED: no two things lie nearer than the painter\'s least between them', () => {
     for (const f of [1, 2, 3.3, 4.6, TO]) {
-      const all = things(paint(strike(f)));
+      const all = things(front(f));
       // CHANGED WITH THE DRAWN-OUT PUFFS (Dec 5, 2026, 8:17 AM MT): as first written the distance was taken
       // between the parts' ROUNDS (the cautious side for a round puff). Two drawn-out puffs lie side by side
       // nearer than their lengths, so it is taken between the rims as they are laid (so many points a rim:
@@ -208,7 +234,7 @@ describe('the front (l.502: "its front of separated puffs is 0.4 L deep and has 
 
   it('never a long bare stretch: the round holds litter, at some depth of the front, every so many L at the least', () => {
     for (const f of [2, 3, 4, 5, TO]) {
-      const parts = paint(strike(f));
+      const parts = front(f);
       // Fine enough that no straw slips between two looks: a look in half a straw's thickness of the round.
       const steps = Math.ceil((TURN * f) / (GUST.strawThinL / 2));
       const hit: boolean[] = [];
@@ -228,7 +254,7 @@ describe('the front (l.502: "its front of separated puffs is 0.4 L deep and has 
   });
 
   it('no edge ahead and none behind: the litter is faintest at the front\'s two sides and strongest inside it', () => {
-    const parts = FRONTS.filter((f) => f >= 2 && f <= TO).flatMap((f) => paint(strike(f)).filter((p) => p.colour === GUST.dust).map((p) => ({ q: (f - away(p)) / DEEP, alpha: p.alpha })));
+    const parts = FRONTS.filter((f) => f >= 2 && f <= TO).flatMap((f) => front(f).filter((p) => p.colour === DUST.dust).map((p) => ({ q: (f - away(p)) / DEEP, alpha: p.alpha })));
     const mean = (lo: number, hi: number): number => {
       const of = parts.filter((p) => p.q >= lo && p.q < hi);
       expect(of.length, `dust between ${lo} and ${hi} of the depth`).toBeGreaterThan(0);
@@ -245,8 +271,8 @@ describe('things in motion, never a line or band that travels (LR328 (2), (7))',
     const step = 0.05;
     let followed = 0;
     for (const f of [2, 3.3, 4.6]) {
-      const a = paint(strike(f)).filter((p) => p.colour === GUST.dust);
-      const b = paint(strike(f + step)).filter((p) => p.colour === GUST.dust);
+      const a = paint(strike(f)).filter((p) => p.colour === DUST.dust);
+      const b = paint(strike(f + step)).filter((p) => p.colour === DUST.dust);
       for (const p of a) {
         // The same disc a little later: of its own size, nearest its bearing (a lobe stands beside its puff's
         // middle, so its bearing from the banner moves a hair as the puff is carried out).
@@ -264,8 +290,8 @@ describe('things in motion, never a line or band that travels (LR328 (2), (7))',
 
   it('no litter rides the front all the way: what the front wears two L on is other litter, at other bearings', () => {
     for (const f of [1.5, 2.5, 3.5]) {
-      const a = things(paint(strike(f))).map((t) => bearing(t[0]!).toFixed(4));
-      const b = things(paint(strike(f + 2))).map((t) => bearing(t[0]!).toFixed(4));
+      const a = things(front(f)).map((t) => bearing(t[0]!).toFixed(4));
+      const b = things(front(f + 2)).map((t) => bearing(t[0]!).toFixed(4));
       const kept = a.filter((x) => b.includes(x)).length;
       expect(kept, `front ${f}`).toBeLessThan(a.length / 4);
     }
@@ -277,7 +303,9 @@ describe('things in motion, never a line or band that travels (LR328 (2), (7))',
     expect(paint(strike(0.6)).length).toBeGreaterThan(0);
     expect(paint(strike(TO)).length).toBeGreaterThan(0);
     for (const f of FRONTS) for (const p of paint(strike(f))) expect(away(p) + reach(p), `front ${f}`).toBeLessThanOrEqual(TO + HAIR);
-    expect(paint(strike(TO + DEEP + HAIR))).toEqual([]);
+    // RESTATED Dec 5, 2026, BEFORE the painter's settle (PICK 58, gust-settle.test.ts): it read "past the
+    // card's reach by its depth"; dust that hangs may settle a little longer, within the reach.
+    expect(paint(strike(gustSettleReachL()! + HAIR))).toEqual([]);
   });
 
   it('nothing is laid beyond the ring wall where the scene hands the ring (l.502: "to the ring wall")', () => {

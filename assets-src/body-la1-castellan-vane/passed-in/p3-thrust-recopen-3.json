@@ -1,0 +1,65 @@
+{
+ "file": "passed-in/p3-thrust-recopen-3.png",
+ "from": "references/approved/Dusk Knight - Approved - EN6 - Borderland Keep lord Castellan Vane three phases - 1672x941.png",
+ "figure": 2,
+ "approvedBox": [
+  1168,
+  400,
+  1646,
+  877
+ ],
+ "scale": 0.7677936962750717,
+ "boxes": [
+  [
+   167,
+   234,
+   314,
+   432
+  ],
+  [
+   648,
+   177,
+   363,
+   489
+  ],
+  [
+   1177,
+   179,
+   363,
+   487
+  ],
+  [
+   1707,
+   230,
+   298,
+   436
+  ]
+ ],
+ "keysFactor": 0.88,
+ "figures": [
+  {
+   "key": "p3-move-1",
+   "sha256": "69187c92d44b19c01b9a67a27fa857bc4bf662d1177f8877cd3e86893f7730be"
+  },
+  {
+   "key": "p3-v2-recopen-1",
+   "blob": "a3d63027b1d80551d08b29e385b98303bcd71759",
+   "sha256": "68123848c5eaa5a7b2bcadbcda62b714dabf96fd8999b9b460a8f10e35971699",
+   "headLaidFrom": "p3-move-1",
+   "headLaidAt": 0.83
+  },
+  {
+   "key": "p3-v2-recopen-1",
+   "blob": "a3d63027b1d80551d08b29e385b98303bcd71759",
+   "sha256": "68123848c5eaa5a7b2bcadbcda62b714dabf96fd8999b9b460a8f10e35971699",
+   "headLaidFrom": "p3-move-2",
+   "headLaidAt": 0.8
+  },
+  {
+   "key": "p3-move-2",
+   "sha256": "cb79f9f121bff925190b4a604013ae84fcd45f927f1c90304b5f36321a5f80c4"
+  }
+ ],
+ "sha256": "67b8ad7d0db9c15b12cf3061edbb44e77952204f5e8ed869cfb89eb5501f7534",
+ "say": "made by head-row.py from his cut keys; `scale` is the canvas's factor over the approved picture times keysFactor"
+}
