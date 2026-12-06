@@ -1,5 +1,223 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 70: THE LANDED MAIN 7e5612b0 (ROUND T52) MERGED INTO agent/boss-39 AND MEASURED AGAIN; MY HAND-IN FOR T53 (Dec 6, 2026, 11:49 AM MT)
+
+THE ORDERS: the lead's mails of 10:11 AM ("merge the landed main when the landing is said and mail that sha"),
+11:16 AM (the landing notice: "ONE sha: your T53 work with this main merged in ..., measured again on the
+merged head") and 11:18 AM (O703: no branch of its own for J 69; the second boss roles builder merges my sha
+with the landed main in it).
+
+THE HEAD: 3550731f924838afa6899656b07e78b94c67f356 = my 949bfbdd (J 68, J 69 and their reports) merged with
+main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee; two parents, no clash, the merge's message carries the trailer.
+It differs from the landed main by EIGHT files of mine alone (`git diff --stat HEAD 7e5612b0`):
+src/sim/boss/beats.ts, tests/sim/boss/beats.test.ts (J 69), the five marks files of tests/sim/boss/ (J 68,
+tests alone) and this report. src/data/MANIFEST.json, work/PICKS.md, tests/sound/owed.json: not touched by me
+(they are main's as landed). Mailed to the second boss roles builder at 11:18 AM as the sha he merges.
+
+A SLIP, UNDONE: on the notice of 11:16 I laid J 69 over main on a local branch of its own (08badad9, never
+pushed); the ruling of 11:18 said it is not made, so I deleted it unpushed. Nothing of it is on the remote.
+
+MEASURED on 3550731f, each run ALONE but the measure's two processes, which ran side by side:
+- `nice npx tsc --noEmit` exit 0, before the runs and again after the build.
+- The full marks measure, the J 67 command in two processes (`BOSS_MARKS_MEASURE=all
+  BOSS_MARKS_WINDOWS=phone-upright,phone-sideways BOSS_MARKS_NEAR_L=1.0 BOSS_MARKS_CAP_WHATIF=1.35 nice npx
+  vitest run tests/sim/boss/marks-in-window.measure.test.ts` and the same with `ipad,wide`): 19 passed of 19
+  in each, 0 failed; 1,134.75 s and 1,144.23 s (/tmp/g152a.log, /tmp/g152b.log).
+- The tables made of it equal J 68's to the last figure (`diff /tmp/g132/all6.md /tmp/g132/all7.md` and
+  `diff /tmp/g132/marker6.md /tmp/g132/marker7.md` are both empty): the second head of T52 moved nothing this
+  measure reads. So the clauses stand as in J 68: (1) counted strikes (reached his body + passed within
+  1.0 L, of all) upright phone 158 + 234 of 1,216; sideways phone 217 + 278 of 1,231; iPad 623 + 1,109 of
+  4,007; computer 556 + 1,167 of 3,718; with a warning shorter than its tell 0 on every window; (2) the
+  nearest mark with no part in the window 5.61 L (Pike Wall, upright phone), the reach 3.5 L; unseen marks'
+  steps upright phone 9,196 of 87,239, the other three windows 0. The marker's steps (share 0.33, reach
+  3.5 L): upright phone 1,485 of 87,239; sideways phone 415 of 84,903; iPad 611 of 242,421; computer 128 of
+  226,575. The rides on seed 20261202 that do not come through (LA1.4, LA1.10 upright) ride the next seed,
+  as ruled at 10:11 AM.
+- The folder and the quick list (`nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`, /tmp/g153.log): 266 files:
+  265 passed, 0 failed, 1 skipped; 4,516 passed, 0 failed, 22 skipped, 11 todo; 587.94 s. The 24 reds of
+  J 68 and J 69 (23 of players-ride, skylord-block-what case 6) are GONE on the landed main, as the lead said
+  at 10:11 AM.
+- `nice npm run build` exit 0.
+- Free disk 2.7 GB (under 3 GB, said before; no new clone or tree was made).
+
+PICKS: 0 new (the two of J 67 stand unmoved: the strip = base.hudTop whole; the rider = the bed's kiter).
+NOT DONE: the whole `npm test` NOT RUN (the lead's word of 3:36 AM). The page check NOT RUN (not mine).
+OPEN, ARRIVED 11:48 AM: the boss roles builder asks one seam of sayMarks for a mark laid as several pieces
+(the Courtier's Lure Bolts): next, as a rev of its own.
+
+## J 69: keyedBeat AND sayKeyedBeat IN beats.ts, THE ONE READER OF "DOES THE DATA KEY THIS attackBeat" (O703) (Dec 6, 2026, 11:16 AM MT)
+
+THE ASK: the second boss roles builder's mail of 11:06 AM (O703: no file of src/sim/boss sends an attackBeat
+'lock' or 'end', and the data keys loop-ends to them; he builds the sends in skylord.ts and bombardier.ts
+through sayBeat and asks whether the reader of the data belongs in beats.ts beside MOMENTS). MY ANSWER: YES,
+mailed to him 11:07 AM with the two names; the sha with this report.
+
+THE HEAD: agent/boss-39 = b14cc8bd (J 68, on T52's FIRST head 797e7172) and on it ONE rev,
+0e018f226b4ec2c94765aa5204b22fcbf179e0d4, then this report. TWO FILES: src/sim/boss/beats.ts,
+tests/sim/boss/beats.test.ts. src/data/MANIFEST.json, work/PICKS.md, tests/sound/owed.json: not touched. No
+file of another touched.
+
+WHAT IT HOLDS:
+- beats.ts, a set of the data's keys under `attackBeat`, of soundTriggers.cues and of soundEnds.ends alike,
+  made as MOMENTS is made.
+- `keyedBeat(body, attack, beat)` (beats.ts l.128): true where a line is keyed to the body or to every body,
+  to the card or to every card (the data's own word for any, SOUND_KEY_ANY; the parts joined by
+  SOUND_KEY_JOIN), and to the beat. `attack` is the kit's own name of the card, as Hazard.attack carries it.
+- `sayKeyedBeat(ctx, body, attack, cls, beat, pos, liveAt?)` (beats.ts l.173): sends through sayBeat where
+  keyedBeat is true and nowhere else; returns whether it sent.
+- NO FILE CALLS THEM YET: this rev sends nothing new and moves no rule (STATED: `rg -n "keyedBeat|sayKeyedBeat"
+  src` names beats.ts alone at this sha). The two sends and the lowering of tests/sound/owed.json by its tool
+  in the same sha are the second boss roles builder's.
+- beats.test.ts, four new cases, every expected value read off the data's lines: (1) the data holds lines
+  under attackBeat, of beats the contract names, and of each of 'lock' and 'end'; (2) every line is keyed for
+  its own body, a line of every body for any; (3) a 'lock' or 'end' is keyed for no body, card or beat but
+  those of its lines (a body the data does not hold, every other body of the data's lines, the other of the
+  two beats, a card of no line); (4) sayKeyedBeat says what sayBeat says where keyed, says so, and says
+  nothing where not.
+
+MEASURED:
+- RED FIRST, on the tests alone before the code: `nice npx vitest run tests/sim/boss/beats.test.ts -t
+  "keyedBeat"`: 3 failed, 1 passed, 28 skipped of 32 ("keyedBeat is not a function" twice, "sayKeyedBeat is
+  not a function" once).
+- With the code: `nice npx tsc --noEmit` exit 0; `nice npx vitest run tests/sim/boss/beats.test.ts` 32 passed
+  of 32.
+- The folder and the quick list, ALONE (`nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`, /tmp/g149.log): 266 files:
+  263 passed, 2 failed, 1 skipped; 4,487 passed, 24 failed, 22 skipped, 11 todo; 406.90 s. The 24 reds are
+  the same 24 by name as J 68's on this base (23 of tests/capture/players-ride.test.ts, and
+  tests/sim/boss/skylord-block-what.test.ts case 6): the first joined head's own, cured on T52's second head
+  by the lead's word of 10:11 AM. 4 passed more than J 68's 4,483: the four new cases.
+- `nice npm run build` exit 0; tsc again after it exit 0. tests/sound/owed.test.ts passed (it is in the list;
+  no red of it).
+- Free disk 2.7 GB (under 3 GB, said before: no new clone or tree).
+
+STATED (read in the data, not held by a test of its own count): 9 lines of 'lock' or 'end' under attackBeat,
+all in src/data/sound-ends.json: B137 the Bloodfen Mosquito Queen's Swoop and Cross Swoop 'lock'; Fuse Roll
+'end' of B443 (three bodies), B584, B603, B670; and E096 enemy_la8_marble_acolyte|Geometric Formation|end,
+which is a body of src/sim/enemies/ (Geometric Formation is named in formation.ts and others there), not of
+this folder: the enemies builder's row if it is owed, said to the lead.
+
+PICKS: 0 new. NOT DONE: the whole `npm test` NOT RUN (the lead's word of 3:36 AM); the full marks measure not
+ridden again on this rev (it reads no line of beats.ts's two new calls, and no file calls them); the merge of
+the landed main (awaited). The clones' gc.auto 0 and maintenance.auto false: set in both of mine at 11:07 AM.
+
+## J 68: ON trial/t52 797e7172: THE MEASURE RIDDEN ON THE JOINED HEAD; THE MARKER'S REACH AND SHARE READ FROM THE DATA, THE TYPED LINE GONE (Dec 6, 2026, 10:08 AM MT)
+
+THE ORDERS: the lead's mails of 8:20 AM ("ride the full measure on it ... then your next row, reach and share
+read from the data, on that head, red first"), 8:56 AM (the joined head; "say the tree back"), 9:45 AM (the
+keg row RULED, the plan stands, no riding case from me; "say in J 68 what the bed's rider would need").
+
+THE HEAD: agent/boss-39 = trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06 (its tree
+810cb2678973854ca7ef8126934790d49d2be636, said back; taken as a fast-forward, my 9371d4e6 was in it, so no
+merge commit) and on it ONE rev, aa5355627a1e66c89217b143513db1e8a87e0dc5, then this report. TESTS ALONE, NO
+src: five files of tests/sim/boss/ (marks-in-window.measure.test.ts, marks-seen.ts, marks-seen.test.ts,
+marks-window.ts, marks-window.test.ts). src/data/MANIFEST.json, work/PICKS.md, tests/sound/owed.json: not
+touched. No file of another touched.
+
+A. THE MEASURE ON THE JOINED HEAD AS IT STOOD (797e7172, before any line of mine), 8:57 to 9:37 AM:
+- MEASURED, the J 67 command in two processes (`BOSS_MARKS_MEASURE=all
+  BOSS_MARKS_WINDOWS=phone-upright,phone-sideways BOSS_MARKS_NEAR_L=1.0 BOSS_MARKS_CAP_WHATIF=1.35 nice npx
+  vitest run tests/sim/boss/marks-in-window.measure.test.ts` and the same with `ipad,wide`): 37 passed of 37
+  in each, 0 failed; 2,382.94 s and 2,397.75 s (/tmp/g146a.log, /tmp/g146b.log). 37 and not 19 because every
+  ride ran TWICE: judged/ holds two rides a window name of the least seed since T52 (la1-1 and la1-5, the
+  capture builder's b1a79ee92), and the measure took each for a window. Both gave the same figures.
+- MEASURED: the tables made of it equal J 67's on 9371d4e6 to the last figure (`diff /tmp/g132/all4.md
+  /tmp/g132/all5.md` is empty; the same kill ticks). T52 moved nothing this measure reads.
+- CLAUSE (1): counted strikes (reached his body + passed within 1.0 L, of all): upright phone 158 + 234 of
+  1,216; sideways phone 217 + 278 of 1,231; iPad 623 + 1,109 of 4,007; computer 556 + 1,167 of 3,718; with a
+  warning shorter than its tell 0 on every window. CLAUSE (2): the nearest mark with no part in the window
+  5.61 L from his body's rim (Pike Wall, upright phone), the reach 3.5 L. Marks' steps with no part in the
+  window: upright phone 9,196 of 87,239 (Pike Wall 8,325 of 27,520, 30.3 in 100: named as it is, no cure
+  asked, the lead's word of 7:06 AM); sideways phone, iPad, computer 0.
+
+B. THE REV aa535562, RED FIRST:
+- RED SEEN before the code (the tests written first): the four new cases of marks-seen.test.ts failed, and
+  tsc named the missing members (hiddenMarker, Marker, hidden, markerSteps, markerChevron).
+- THE REACH AND THE SHARE ARE THE DATA'S: marks-seen.ts, `hiddenMarker(data)` reads
+  `hidden_hazard_marker_share` and `hidden_hazard_marker_reach_L` by `data.number`; the measure asks it of
+  the ride's own data. The line `MARKER_REACH_L = 3.5` and its comment are gone; a case of
+  marks-seen.test.ts reads the measure's own text and holds that it asks `hiddenMarker(sim.data)` and types
+  no reach. NO NUMBER OF THE GAME IS TYPED in the five files now.
+- CLAUSE (2) stands as it was, on the data's reach, from his body's rim (the harder reading: the addendum
+  reads from his place).
+- NEW, printed and held by nothing, MEASURE-MARKER, a card: its marks' steps hidden by the share or more, and
+  those on which addendum 041's rule 4 says the marker shows (hidden by the share or more AND the nearest
+  paint within the reach of his PLACE; a mark with an entry chevron of its own counted apart, rule 2).
+  marks-window.ts, `hiddenShare`: the share of the mark's own paint out of the window, read at the middles
+  of a 48 by 48 grid of its rectangle (the measure's fineness, no number of the game); four cases hold it
+  (a disc on the side by half, a lane by a quarter, the paint and not the rectangle, a ring). Hidden HERE is
+  out of the window under the WHOLE strip (my standing pick); the addendum counts the strip's drawn pieces
+  alone, so these steps are at least the scene builder's and may be more.
+- ONE RIDE A WINDOW NAME: the first file by its name is the window's; a second of the name must say the same
+  view and cap row or the measure throws. The four pairs on this head differ in `level` alone (read).
+- PICKS: 2, unmoved (the strip; the rider is the bed's), tests/sim/boss/marks-in-window.measure.test.ts.
+
+MEASURED ON aa535562's files (niced; nothing else of mine beside each but two short probes during the
+measure, named under D):
+- `npx tsc --noEmit` exit 0 (10:08 AM).
+- `npx vitest run tests/sim/boss/marks-window.test.ts tests/sim/boss/marks-seen.test.ts`: 2 files, 31
+  passed of 31 (20 and 11).
+- THE FULL MEASURE, the same command, 9:39 to 9:59 AM: 19 passed of 19 in each, 0 failed (1,128.87 s the
+  phones, 1,170.28 s the iPad and the computer; /tmp/g147a.log, /tmp/g147b.log). The tables equal A's and
+  J 67's to the last figure (`diff /tmp/g132/all5.md /tmp/g132/all6.md` empty): the two clauses hold as in A.
+- THE MARKER'S STEPS (share 0.33, reach 3.5 L, both the data's; every figure the measure's print, held by no
+  test), of the marks' steps of the window:
+  | window | marks' steps | hidden by the share or more | the marker's steps (within the reach, no chevron of its own) | within the reach, its own chevron |
+  |---|---|---|---|---|
+  | upright phone | 87,239 | 21,124 | 1,485 | 285 |
+  | sideways phone | 84,903 | 1,918 | 415 | 0 |
+  | iPad | 242,421 | 611 | 611 | 0 |
+  | computer | 226,575 | 894 | 128 | 0 |
+  The most, a card: upright phone Pike Wall 1,095 of 27,520, Cross Swoop 231 (and 83 with its chevron), Quake
+  Stomp 90, Swoop 54 (126 with its chevron); sideways phone Giant Hook 162, Fuse Roll 117, Rookery Call 81,
+  Knife Flick 40, Last Gate 15; iPad Fuse Roll 383, Quake Stomp 120, Giant Hook 108; computer Fuse Roll 128.
+  Pike Wall on the upright phone: 15,783 of its 27,520 steps hidden by a third or more, 1,095 of them within
+  the reach.
+- `npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`, 9:59 to 10:06 AM: 263 files passed, 2 failed, 1 skipped (266); 4,483
+  tests passed, 24 FAILED, 22 skipped, 11 todo (4,540); 414.10 s; then `npm run build` exit 0
+  (/tmp/g148.log). THE 24 REDS ARE THE JOINED HEAD'S OWN, MEASURED: the same 24 with my five files stashed
+  (the two files alone on 797e7172: 24 failed, 8 passed of 32). Named apart:
+  (i) 23 of tests/capture/players-ride.test.ts (9 of "the guard of a player's ride", 14 of "every stored
+  ride is a player's ride"): the stored and the judged rides carry the old data set (ReplayDataSetError and
+  what follows of it); the lead's word of 8:56 AM names this class.
+  (ii) 1 that is NOT of that class: tests/sim/boss/skylord-block-what.test.ts case 6 (the roles builder's
+  file), "no stored ride starts in a level with a Skylord's fight: the word is written into none of them".
+  It names the four new judged/la1-5-none-seed-20261202-*.json: LA1.5 has a Skylord's fight. Rides made
+  anew do not cure it; the case's own claim no longer holds. The roles builder's to cure by the lead's word;
+  nothing of it touched by me.
+- THE WHOLE npm test: NOT RUN on this sha (the lead's word of 3:36 AM; no src of mine moved). 2.7 GB free.
+
+C. THE KEG ROW: RULED by the lead 9:45 AM, the plan stands (ENEMIES-bosses.md l.375 Keg Lob lands "where the
+rider is at the moment of its throw"; l.397 Powder Ring's four lie "2.5 L from the Bombardier straight
+ahead, behind, left and right of it"); nothing built in the rules; what is seen past the fence is the marks
+painter's and the scene builder's row. No riding case from me, no stored ride moves.
+
+D. NOT MET, WHAT THE BED'S RIDER WOULD NEED (the lead's word of 9:45 AM). Every figure of this part is of my
+own probe, a file made for it and removed, run beside the measure: STATED until a test holds it.
+- LA1.4, iPad, seed 20261202 (the bed's kiter, `new EveryTickRider(seed)`): he comes to the Marksman's fight
+  at tick 12,600 with the greatsword at rank 1 and nothing else, and at tick 48,000 holds the same. He turns
+  from every body within his look, the boss too, and stood 4.85 to 9.26 L from it at the six steps read:
+  hits on the boss 0, its health whole (2,556.4 of 2,556.4) at every one. No cap of steps ends that fight.
+- The same ride on seed 20261203: a fireball taken at tick 12,811; all 186 hits on the boss are the
+  fireball's; killed at tick 41,105 (the measure's own figure too).
+- LA1.10, upright phone, seed 20261202: greatsword rank 1 and a blight curse rank 1 (taken at tick 18,147);
+  the Warlord's health 3,639 at tick 24,000, 3,540 at 30,000, 3,454 at 36,000 of 4,086.5: some 90 in 6,000
+  steps, and the cap of 324,000 steps ends the ride in that first fight. Seed 20261203 with a fireball at
+  rank 2: 3,336, 2,626, 2,061 at the same steps.
+- WHAT HE WOULD NEED: the gems. The kiter "seeks no gem and takes what he rides over" (bed.ts), so on that
+  seed he levels too little to own a weapon that reaches past the distance he keeps. The bed's OTHER rider,
+  the gatherer (`new EveryTickRider(seed, true)`), on LA1.4, iPad, seed 20261202: blight curse, longbow and
+  fireball in hand in the first fight, the Marksman killed at tick 19,042 and the giant at tick 36,526.
+- MY PICK, built on: THE MEASURE STAYS AS IT IS. It needs nothing: where a seed does not come through it
+  rides the next (20261203 came through on all three), and every boss has its numbers. The gatherer is ruled
+  for "the ONE named ride alone" (3:36 AM), so the measure does not take him without the lead's word; and a
+  rider who closes on an open boss would be the contract builder's rider, not mine.
+
+NOT DONE: the whole npm test on this sha; no test holds a figure of D or of the marker's table.
+QUESTIONS: none open. (The roles builder's case 6 is named to the lead under B (ii).)
+
 ## J 67: T52 CUT: MAIN fe55e8f6 MERGED; THE MEASURE RIDES THE BED'S OWN RIDER (lookOf); THE ROWS RIDDEN ONCE MORE (Dec 6, 2026, 8:19 AM MT)
 
 THE ORDERS: the lead's mails of 7:39 AM (merge main fe55e8f6), 7:48 AM (J 66 noted; the pick taken; the cut

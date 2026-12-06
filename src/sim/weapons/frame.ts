@@ -53,6 +53,12 @@ export interface Fire {
   evolved: boolean;
 }
 
+/** A figure of build.derived by its key; a key of `more` by `more.<key>`. */
+export type Figure = Exclude<keyof Derived, 'more'> | `more.${string}`;
+
+/** The figures every weapon reads through this frame: the hit's damage and its crit (`hit`), the attack's rate (`periodS`). */
+export const FRAME_READS: readonly Figure[] = ['damageMult', 'attackRateMult', 'critChancePct'];
+
 /** One weapon: its ids and its tick. A fusion is one too (its settings are f_<key>_<stat>). */
 export interface WeaponDef {
   /** The data id of the slot's item. */
@@ -61,6 +67,14 @@ export interface WeaponDef {
   key: string;
   /** 'w' for a weapon, 'f' for a fusion. */
   prefix: 'w' | 'f';
+  /**
+   * What the weapon reads of build.derived: every figure it gets while it fires, through this frame, a helper
+   * of the folder or a kin weapon's file, in any of its forms. A list of names for the rules that must know
+   * it (the cards' relic no held weapon reads, src/sim/cards/unread.ts): no number, nothing of the state,
+   * nothing hashed. Held to a measure and to the files' text by tests/sim/weapons/reads.test.ts: a weapon
+   * that comes to read a figure, or stops, turns that test red with the row to change.
+   */
+  reads: readonly Figure[];
   /** Step 7 for this weapon: its timers, its aim, its shapes, its hits (through `hit`), its statuses. */
   tick(f: Fire): void;
   /**
@@ -193,6 +207,51 @@ export function shotStop(f: Fire, x0: number, y0: number, x1: number, y1: number
 export function shotMeets(f: Fire, x0: number, y0: number, x1: number, y1: number, r: number): SolidHit | null {
   const stops = (f.state.field.barriers ?? []).filter((b) => b.stopsShots === true);
   return stops.length === 0 ? null : firstHit(stops, x0, y0, x1, y1, r);
+}
+
+/**
+ * A MAP'S WALL AND A SHOT OF THE PLAYER. Where a floor-level shot whose middle flies from (x0, y0) to
+ * (x1, y1) on this tick ends on a wall of the map: the place its MIDDLE meets the wall's inner face
+ * (state.field.bounds, Contract 3 S3: the one statement of the faces; a gate lies on its wall's face and is
+ * the wall to a shot; a side with no wall is null, an Open Field has no bounds); null when the stretch ends
+ * inside the walls or on a face.
+ * PICK, THE LEAD'S RULING of Dec 6, 2026, 9:58 AM MT, THE PLAN SILENT (game-plan/BALANCE-weapons.md has no
+ * word of a map's wall; BALANCE-feel.md l.326 speaks of props): "arrows and hatchets end at the face, the
+ * glaive turns back at it". The callers: the Longbow's and The Wild Hunt's arrows and a hatchet end there, a
+ * glaive on its way out turns back there (each file calls this after shotStop). A stone turns at a wall by its
+ * own rule (rune_stones.ts). What the knight swings, carries or lays, a beam and what comes from above read no
+ * wall. To undo for one weapon: take its call out.
+ * PICK (the ruling names the face and not what of the shot ends at it): the shot's MIDDLE, not its rim. So a
+ * shot leaves the knight's hand whole wherever he stands (his middle is always inside the faces, his body's
+ * radius off them, and a shot's radius grown by Area is over that), and a shot comes to every point of a face
+ * from inside: a body that stands against a wall, or in a gate's mouth with a part of it past the face (the
+ * escaping Plunderer, the one body a gate lets through; no body's middle lies past a face on any step:
+ * measured, work/reports/weapons_helper.md, Dec 6, 2026), is met by the shot's middle on the inner side of
+ * the face or on it. To undo: end the stretch its radius short of the face.
+ * A stretch that begins past a face and flies on outward (none does today) ends where it stands.
+ */
+export function wallStop(f: Fire, x0: number, y0: number, x1: number, y1: number): Vec | null {
+  const b = f.state.field.bounds;
+  if (!b) return null;
+  /** The share of the stretch flown where the middle passes the face `at` along one axis; null when it does not. */
+  const share = (from: number, to: number, at: number | null, out: 1 | -1): number | null => {
+    if (at === null || (to - at) * out <= 0) return null;
+    return (from - at) * out > 0 ? 0 : (at - from) / (to - from);
+  };
+  const xFace = x1 > x0 ? b.x1 : b.x0;
+  const yFace = y1 > y0 ? b.y1 : b.y0;
+  const tx = share(x0, x1, xFace, x1 > x0 ? 1 : -1);
+  const ty = share(y0, y1, yFace, y1 > y0 ? 1 : -1);
+  if (tx === null && ty === null) return null;
+  // The first face met; where the stretch ends on a face the place along that axis is the face itself, and
+  // along the other axis no farther than its own face (a corner, met along both at once, is the corner).
+  if (ty === null || (tx !== null && tx <= ty)) {
+    const t = tx as number;
+    const y = y0 + (y1 - y0) * t;
+    return { x: t > 0 ? (xFace as number) : x0, y: ty === null ? y : y1 > y0 ? Math.min(y, yFace as number) : Math.max(y, yFace as number) };
+  }
+  const x = x0 + (x1 - x0) * ty;
+  return { x: tx === null ? x : x1 > x0 ? Math.min(x, xFace as number) : Math.max(x, xFace as number), y: ty > 0 ? (yFace as number) : y0 };
 }
 
 // ---------------------------------------------------------------------------------------------------

@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildData } from './lib/build.mjs';
 import { verifyData } from './lib/verify.mjs';
+import { setAnewLines } from './lib/addenda.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -55,6 +56,14 @@ console.log(`${config.name} data: the plan at commit ${built.manifest.planCommit
 console.log(`plan files read: ${c.planFilesRead}`);
 console.log(`settings read: ${v.read} (${c.settingsFromTables} from setting tables, ${c.settingsFromSentences} from sentences, ${c.settingsFromProse} from the plan's words by a row of pipeline/settings.prose.tsv, ${c.settingsFromAddenda} from the kit's addenda by a row of pipeline/addenda.where.tsv: ${c.addendaRead.join(', ')})`);
 console.log(`settings that differ from the plan plus the overrides: ${v.differ.length === 0 ? '0 (none)' : v.differ.length}`);
+{
+  // a setting of an addendum that a newer addendum set anew: both lines, as they are written (pipeline/lib/addenda.mjs)
+  const read = (p) => (fs.existsSync(path.join(root, p)) ? fs.readFileSync(path.join(root, p), 'utf8') : null);
+  let said;
+  try { said = setAnewLines(c.addendaSetAnew, read); } catch (e) { console.error(`${config.name} data: FAILED: ${e.message}`); process.exit(1); }
+  console.log(`settings of an addendum that a newer addendum set anew: ${said.length}`);
+  for (const l of said) console.log(`  ${l}`);
+}
 console.log(`rows of ${rel(overridesFile)}: ${v.overrideRows}`);
 for (const o of built.overrides) console.log(`  ${o.setting}: ${o.plan_file}:${o.plan_line} ${o.plan_value} -> ${o.new_value} (${o.reason}; ${o.date}; ${o.who_asked})`);
 console.log(`rows of pipeline/WORDS-OVERRIDES.tsv (the words of the plan a ruling changed): ${built.wordOverrideRows.length}`);

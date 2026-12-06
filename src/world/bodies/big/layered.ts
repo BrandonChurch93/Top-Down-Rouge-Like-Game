@@ -23,7 +23,7 @@ import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { BigMoment, BigPose } from './big';
-import { STRONGER_PICTURE, bigMomentOf, bigPoseAt } from './big';
+import { STRONGER_PICTURE, bigMomentOf, bigPoseAt, holds } from './big';
 import type { BigBody } from './painter';
 import { boxOf } from './painter';
 import { layShape } from './shape';
@@ -191,7 +191,8 @@ export function layeredPoseAt(body: LayeredBody, at: BigMoment, now: number): Bi
     return body.ownPose?.(alive, asked.deadAt) ?? bigPoseAt(body.clips, alive, asked.deadAt);
   }
   if (asked.deadAt === undefined) {
-    const own = body.ownPose?.(asked, now);
+    // held by the rules (./big.ts, `holds`): a pose of its own reads no hit and the whole tick, as the clips' poses do
+    const own = holds(asked) ? body.ownPose?.({ ...asked, hitAt: undefined }, Math.floor(now)) : body.ownPose?.(asked, now);
     if (own) return own;
   }
   return bigPoseAt(body.clips, asked, now);
@@ -201,7 +202,7 @@ export function layeredPoseAt(body: LayeredBody, at: BigMoment, now: number): Bi
  * The painter of a layered body: the shadow, the body's key and its dark edge, the weapon and its dark edge,
  * the hood, the flash of a hit over body and weapon, as bigPainter lays a whole key (painter.ts).
  */
-export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open)): WorldPainter {
+export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned)): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint(), margin = aimMarginRad(), l = body.layers;
   return (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;

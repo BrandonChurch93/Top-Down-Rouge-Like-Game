@@ -1,7 +1,7 @@
 // R71 (the scene's form of Dec 3, 2026, 11:38 AM MT; the lead's order of 12:03 PM MT): the families of a
 // hazard's printed footprint, and the one rule of the neutral ones. The words and the plan's lines stand at
 // NEUTRAL_MARK_KINDS of types.ts. Pure functions: they read a hazard and write nothing.
-import { TAU } from '../../core/math';
+import { TAU, atan2, hypot } from '../../core/math';
 import { DANGER_MARK_KINDS, NEUTRAL_MARK_KINDS } from './types';
 import type { BossFight, DangerMarkKind, Hazard, HazardMarkKind, NeutralMarkKind } from './types';
 
@@ -121,6 +121,106 @@ export function sweepStrays(hazard: Hazard): string[] {
     const off = part.dir - whole.dir;
     const round = off - TAU * Math.round(off / TAU);
     if (Math.abs(round) + part.halfAngle > whole.halfAngle + FAN_HAIR) faults.push(`the live part (middle ${part.dir}, half angle ${part.halfAngle}) reaches past the whole fan (middle ${whole.dir}, half angle ${whole.halfAngle})`);
+  }
+  return faults;
+}
+
+/** What the front of a mark that is kept whole is: a band of it, a head that turns across it, a beam that turns across it. */
+export type MarkFront = 'band' | 'head' | 'beam';
+/** The form a kept mark's whole shape has: a fan's, a ring's. */
+type WholeForm = 'sector' | 'ring';
+/** T53: the five words of a mark kept whole (DANGER_MARK_KINDS of types.ts), each with its whole's form and what its front is. */
+const FRONTS: ReadonlyArray<{ readonly word: DangerMarkKind; readonly whole: WholeForm; readonly front: MarkFront }> = [
+  { word: 'sweep.beam', whole: 'sector', front: 'beam' },
+  { word: 'sweep.head', whole: 'sector', front: 'head' },
+  { word: 'sweep.against.head', whole: 'sector', front: 'head' },
+  { word: 'cone.front', whole: 'sector', front: 'band' },
+  { word: 'ring.front', whole: 'ring', front: 'band' },
+];
+
+/**
+ * T53: what the front of a mark's word is: 'beam' for 'sweep.beam', 'head' for 'sweep.head' and
+ * 'sweep.against.head', 'band' for 'cone.front' and 'ring.front'; null for every other word and for a word
+ * of no list. The one place a word becomes a front: a reader (the scene, which hands the front on in
+ * WorldItem.part; a painter) asks this and compares no pointed word by name.
+ */
+export function markFrontOf(kind: string): MarkFront | null {
+  for (const row of FRONTS) if (row.word === kind) return row.front;
+  return null;
+}
+
+/**
+ * The hair of a beam's bearing: its middle line may stand this far past a side of the fan and is on it all
+ * the same (the far end is a maker's sine and cosine times a length, and the bearing is read back from it).
+ * Not a number of the game.
+ */
+const BEAM_HAIR = Math.sqrt(Number.EPSILON);
+
+/** Whether a sector's middle and half angle lie between the two sides of a whole fan, the angles read round the circle. */
+function pastSide(dir: number, halfAngle: number, whole: { dir: number; halfAngle: number }, hair: number): boolean {
+  const off = dir - whole.dir;
+  const round = off - TAU * Math.round(off / TAU);
+  return Math.abs(round) + halfAngle > whole.halfAngle + hair;
+}
+
+/**
+ * T53, the rule of a mark that is kept whole while a front hurts inside it, as a function: what a hazard
+ * breaks of the sentences at DANGER_MARK_KINDS (types.ts, T53), at HazardMark.wide and at WorldItem.part
+ * (src/contracts/world.ts), one line for each; empty when it breaks none. Asked of a hazard whose mark says
+ * one of the five words (markFrontOf not null); every other hazard breaks nothing but this: a mark of
+ * another word that carries a breadth (`wide`).
+ *  - the mark's shape is the WHOLE of its family, in the tell and in the strike: a sector, and a ring for
+ *    'ring.front';
+ *  - a beam's mark carries its breadth (`wide`, over nought), and no other mark carries one;
+ *  - on a LIVE tick the shape that hurts is the front, and the scene copies it into WorldItem.part:
+ *    a band: of the mark's form about its `x`, `y`, `rInner` under `rOuter` and both inside the mark's; a
+ *    fan's too of a half angle over nought between the fan's two sides;
+ *    a head: a sector with the mark's `x`, `y`, `rInner`, `rOuter`, of a half angle over nought between the
+ *    fan's two sides;
+ *    a beam: a capsule from the fan's point (`x0`, `y0`), of a length over nought and no more than the
+ *    fan's `rOuter`, its middle line between the fan's two sides, and twice its `r` the mark's `wide`.
+ * In the tell the shape is not asked. The bed asks this of every hazard of every ride.
+ */
+export function frontStrays(hazard: Hazard): string[] {
+  const mark = hazard.mark;
+  if (mark === undefined) return [];
+  const row = FRONTS.find((r) => r.word === mark.kind);
+  if (row === undefined) return mark.wide === undefined ? [] : [`the mark says ${mark.kind} and carries a breadth (wide ${mark.wide}), which is a beam's alone`];
+  const whole = mark.shape;
+  if (whole.kind !== row.whole) return [`the mark says ${mark.kind} and its shape is a ${whole.kind}, not the whole ${row.whole}`];
+  const faults: string[] = [];
+  if (row.front === 'beam') {
+    if (!(mark.wide !== undefined && mark.wide > 0)) faults.push(`the mark says ${mark.kind} and its breadth (wide) is ${mark.wide}`);
+  } else if (mark.wide !== undefined) faults.push(`the mark says ${mark.kind} and carries a breadth (wide ${mark.wide}), which is a beam's alone`);
+  if (hazard.phase !== 'live') return faults;
+  const front = hazard.shape;
+  if (row.front === 'beam') {
+    if (front.kind !== 'capsule' || whole.kind !== 'sector') return [...faults, `the mark says ${mark.kind} and the live shape is a ${front.kind}, not a beam (a capsule)`];
+    if (front.x0 !== whole.x || front.y0 !== whole.y) faults.push(`the live beam begins at (${front.x0}, ${front.y0}), not at the fan's point (${whole.x}, ${whole.y})`);
+    const dx = front.x1 - front.x0;
+    const dy = front.y1 - front.y0;
+    const long = hypot(dx, dy);
+    if (!(long > 0)) faults.push('the live beam has no length');
+    else {
+      if (long > whole.rOuter * (1 + BEAM_HAIR)) faults.push(`the live beam is ${long} long, past the fan's rim (${whole.rOuter})`);
+      if (pastSide(atan2(dy, dx), 0, whole, BEAM_HAIR)) faults.push(`the live beam's middle line (${atan2(dy, dx)}) leaves the whole fan (middle ${whole.dir}, half angle ${whole.halfAngle})`);
+    }
+    if (mark.wide !== undefined && front.r + front.r !== mark.wide) faults.push(`the live beam is ${front.r + front.r} broad, the mark says ${mark.wide}`);
+    return faults;
+  }
+  if ((front.kind !== 'sector' && front.kind !== 'ring') || front.kind !== whole.kind) return [...faults, `the mark says ${mark.kind} and the live shape is a ${front.kind}, not a part of the whole ${row.whole}`];
+  if (whole.kind !== 'sector' && whole.kind !== 'ring') return faults;
+  for (const key of ['x', 'y'] as const) if (front[key] !== whole[key]) faults.push(`the live front's ${key} is ${front[key]}, the whole mark's ${whole[key]}`);
+  if (row.front === 'head') {
+    for (const key of ['rInner', 'rOuter'] as const) if (front[key] !== whole[key]) faults.push(`the live head's ${key} is ${front[key]}, the whole fan's ${whole[key]}`);
+  } else {
+    const hair = FAN_HAIR * whole.rOuter;
+    if (!(front.rInner < front.rOuter)) faults.push(`the live front has no depth (rInner ${front.rInner}, rOuter ${front.rOuter})`);
+    else if (front.rInner < whole.rInner - hair || front.rOuter > whole.rOuter + hair) faults.push(`the live front (rInner ${front.rInner}, rOuter ${front.rOuter}) reaches past the whole mark (rInner ${whole.rInner}, rOuter ${whole.rOuter})`);
+  }
+  if (front.kind === 'sector' && whole.kind === 'sector') {
+    if (!(front.halfAngle > 0)) faults.push(`the live front's half angle is ${front.halfAngle}`);
+    else if (pastSide(front.dir, front.halfAngle, whole, FAN_HAIR)) faults.push(`the live front (middle ${front.dir}, half angle ${front.halfAngle}) reaches past the whole fan (middle ${whole.dir}, half angle ${whole.halfAngle})`);
   }
   return faults;
 }
