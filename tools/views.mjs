@@ -23,12 +23,12 @@
 //
 // The command fails (exit 1) when a view is not set, when its replay is refused, not found or not committed,
 // when the page does not meet the replay's checkpoints, or when a file could not be written.
-import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
-import { relative } from 'node:path';
+import { spawn, spawnSync } from 'node:child_process';
+import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
-import { call, keepStill, openGamePage, sha256, windowsAsked } from './lib/game-page.mjs';
+import { SCROLLS, afterEndSaid, call, keepStill, openGamePage, pngSize, sha256, stillBytes, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
 import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
 import { raiseBook, raiseWords } from './lib/judged-ride.mjs';
 import {
@@ -37,7 +37,7 @@ import {
 } from './lib/views-read.mjs';
 
 export const OUT = 'out/work/views';
-const NEEDS = ['loadReplay', 'toTick', 'checkReplay', 'openScreen', 'screen', 'layout', 'run', 'gamePng'];
+const NEEDS = ['loadReplay', 'toTick', 'checkReplay', 'openScreen', 'screen', 'layout', 'run', 'gamePng', 'advance'];
 const FRAMES = 'clip-frames';
 /**
  * The clip's file: H.264 in an MP4, which plays in every browser the review page meets.
@@ -45,10 +45,13 @@ const FRAMES = 'clip-frames';
  * is the encoder's own scale (lower is nearer the pictures); a picture with an odd side gets one line of
  * black, since this format holds even sides only. The pictures themselves are kept with --keep-frames.
  */
-const ENCODER = { program: 'ffmpeg', codec: 'libx264', pixels: 'yuv420p', quality: '18', even: 'pad=ceil(iw/2)*2:ceil(ih/2)*2' };
+export const ENCODER = { program: 'ffmpeg', codec: 'libx264', pixels: 'yuv420p', quality: '18', even: 'pad=ceil(iw/2)*2:ceil(ih/2)*2', picture: 'png', door: 'image2pipe' };
 
 const list = (value) => (typeof value === 'string' ? value.split(',').map((s) => s.trim()).filter(Boolean) : null);
 const fileHash = (path) => sha256(readFileSync(at(path)));
+/** The name of a clip's picture in its folder, by its place in the clip from 0. */
+const frameName = (k) => `frame-${String(k).padStart(5, '0')}.png`;
+const FRAME_NAMES = 'frame-%05d.png';
 
 /** Whether the machine has the encoder; the words of its version when it has. */
 export function encoderFound() {
@@ -56,12 +59,79 @@ export function encoderFound() {
   return r.status === 0 ? r.stdout.split('\n')[0] : null;
 }
 
-/** The pictures of a folder made into the clip. Throws with the encoder's last words when it fails. */
-function encode(framesDir, fps, file) {
-  const r = spawnSync(ENCODER.program, ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', at(framesDir, 'frame-%05d.png'),
-    '-vf', ENCODER.even, '-c:v', ENCODER.codec, '-pix_fmt', ENCODER.pixels, '-crf', ENCODER.quality, '-movflags', '+faststart', at(file)], { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`the encoder failed: ${(r.stderr || r.error?.message || '').trim().split('\n').slice(-2).join(' ')}`);
+/**
+ * The encoder's words for a clip. `from` is where its pictures come from: `{ folder }`, the files of a folder
+ * under the names above, or `{ door: true }`, one picture after another through the encoder's own door (its
+ * standard input). After the source the words are the same, so the clip is the same (held by
+ * tests/capture/clip-encode.test.ts).
+ */
+export function encoderWords(from, fps, file) {
+  const source = typeof from?.folder === 'string' ? ['-start_number', '0', '-i', at(from.folder, FRAME_NAMES)]
+    : from?.door === true ? ['-f', ENCODER.door, '-c:v', ENCODER.picture, '-i', '-'] : null;
+  if (source === null) throw new Error('The encoder\'s pictures come from a folder or the door.');
+  return ['-y', '-loglevel', 'error', '-framerate', String(fps), ...source,
+    '-vf', ENCODER.even, '-c:v', ENCODER.codec, '-pix_fmt', ENCODER.pixels, '-crf', ENCODER.quality, '-movflags', '+faststart', at(file)];
 }
+
+/**
+ * A clip written as its pictures come. `picture(k)` gives the k-th picture's PNG bytes; each is handed to the
+ * encoder before the next is asked for, and none is kept on the disk unless `framesDir` names a folder (then
+ * each lies there as it was given). Gives { width, height, pictures }. When a picture cannot be drawn or the
+ * encoder refuses, the half clip is taken away and the fault is thrown on.
+ *
+ * Why not a folder first, as before: a picture of the upright phone is a PNG of several megabytes and a clip
+ * holds one a step, so the folder of one clip outgrew the disk of the machine that records (the capture
+ * report of Dec 6, 2026, 12:11 PM MT).
+ */
+export async function writeClip(ask) {
+  const { count, fps, file, picture } = ask;
+  const framesDir = typeof ask.framesDir === 'string' ? ask.framesDir : null;
+  if (!(count > 0)) throw new Error('a clip that holds no picture is not written');
+  mkdirSync(dirname(at(file)), { recursive: true });
+  rmSync(at(file), { force: true });
+  if (framesDir !== null) {
+    rmSync(at(framesDir), { recursive: true, force: true });
+    mkdirSync(at(framesDir), { recursive: true });
+  }
+  const child = spawn(ENCODER.program, encoderWords({ door: true }, fps, file), { stdio: ['pipe', 'ignore', 'pipe'] });
+  let said = '';
+  child.stderr.setEncoding('utf8');
+  child.stderr.on('data', (words) => { said = (said + words).slice(-ENCODER_SAID_MOST); });
+  // The encoder's end, whichever way it comes: its exit code, or the fault of starting it.
+  const ended = new Promise((done) => {
+    child.once('error', (e) => done({ code: null, fault: e.message }));
+    child.once('close', (code) => done({ code, fault: null }));
+  });
+  // A door the encoder has shut is its refusal: the write's own fault says less than the encoder's last words.
+  let shut = false;
+  child.stdin.on('error', () => { shut = true; });
+  const refusal = () => `the encoder failed: ${said.trim().split('\n').slice(-2).join(' ') || 'it shut its door'}`;
+  const hand = (bytes) => new Promise((done, fail) => {
+    if (shut || child.stdin.destroyed) { fail(new Error(refusal())); return; }
+    child.stdin.write(bytes, (e) => (e ? fail(new Error(refusal())) : done()));
+  });
+  let size = null;
+  try {
+    for (let k = 0; k < count; k++) {
+      const bytes = await picture(k);
+      size ??= pngSize(bytes);
+      if (framesDir !== null) writeFileSync(at(framesDir, frameName(k)), bytes);
+      await hand(bytes);
+    }
+    child.stdin.end();
+    const end = await ended;
+    if (end.code !== 0) throw new Error(end.fault === null ? refusal() : `the encoder failed: ${end.fault}`);
+    return { ...size, pictures: count };
+  } catch (e) {
+    child.stdin.destroy();
+    child.kill();
+    await ended;
+    rmSync(at(file), { force: true });
+    throw e;
+  }
+}
+/** How much of the encoder's last words is kept for a refusal, in characters: a bound of this tool. */
+const ENCODER_SAID_MOST = 4000;
 
 /** The moments of a replay, printed: its checkpoints and, from one play headless, the second of the fullest field. */
 async function moments(name) {
@@ -213,6 +283,13 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
             flashing = job.flashing;
           } else if (job.flashingMust === true) throw new Error(`the game's page has no call for the setting Flashing (window.showcase.setFlashing): the app's Game has no setFlashing and flashings, so "${job.flashing}" can not be told to the scene`);
         }
+        // A list turned to its end is of a ride's still (tools/lib/game-page.mjs, turnToEnd): a word of SCROLLS.
+        if (view.scroll !== undefined && !SCROLLS.includes(view.scroll)) throw new Error(`the view asks its list at "${view.scroll}": the words are ${SCROLLS.join(', ')}`);
+        if (view.scroll !== undefined && (job.replay === null || kind !== 'still')) throw new Error(`the view asks its list at its ${view.scroll}, and that is of a still of a ride: ${job.replay === null ? 'a screen opened at a fixed moment is laid as its file stands' : 'a clip is the ride as it runs'}`);
+        // Calls of the loop after the ride's last step are of a ride's still too, and never with a list turned.
+        if (view.afterEnd !== undefined && (job.replay === null || kind !== 'still')) throw new Error(`the view asks ${view.afterEnd} calls of the loop after the ride's end, and that is of a still of a ride`);
+        if (view.afterEnd !== undefined && (!Number.isInteger(view.afterEnd) || view.afterEnd < 0)) throw new Error(`the view asks "${view.afterEnd}" calls after the ride's end: a whole number, none or more`);
+        if (view.afterEnd !== undefined && view.scroll !== undefined) throw new Error('the view asks calls after the ride\'s end and a list turned: in the death moment no list stands to be turned');
         if (job.replay === null) {
           await call(opened.page, 'openScreen', view.screen, ...(typeof view.moment === 'string' ? [view.moment] : []));
           loaded = null;
@@ -236,12 +313,47 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         if (step > replay.steps) throw new Error(`second ${view.second} is step ${step}; ${path} has ${replay.steps} steps (${secondOfStep(replay.steps, hz).toFixed(2)} s)`);
         const second = view.second ?? secondOfStep(step, hz);
         const from = { replay: path, replaySha256: fileHash(path), seed: replay.seed, level: replay.start.level, second, step, ownWindow, diagnostic, flashing: job.flashing ?? null, interface: job.interface !== false };
-        if (kind === 'still') {
-          const now = await call(opened.page, 'toTick', step);
+        if (kind === 'still' && view.afterEnd !== undefined) {
+          // A still inside the death moment (the lead's word of Dec 6, 2026, 9:45 AM MT: "a view rule for a call of
+          // the fall"). toTick to a ride's last step passes the moment on to the end's screen (passEnd), so the
+          // page goes to the step before it, takes the last step by the loop's own call, and then the calls asked:
+          // the rules take no step in them, the app counts them and the scene plays the knight's fall.
+          if (step !== replay.steps) throw new Error(`the view asks ${view.afterEnd} calls after the ride's end at step ${step}, and ${path} ends at step ${replay.steps}: the calls are counted from the ride's last step`);
+          if (replay.end?.route !== 'death') throw new Error(`the view asks ${view.afterEnd} calls after the ride's end, and ${path} ends by ${replay.end?.route ?? 'no end'}: the moment after the end is a death's alone`);
+          if (step < 1) throw new Error(`${path} has no step before its last`);
+          await call(opened.page, 'toTick', step - 1);
+          const ended = await call(opened.page, 'advance', 1);
+          if (ended === null || ended.step !== step || ended.end === null || ended.end.route !== 'death') throw new Error(`the run does not end by a death at step ${step} on the page (it stands at ${ended === null ? 'no run' : `step ${ended.step}, ${ended.end === null ? 'not ended' : `ended by ${ended.end.route}`}`})`);
+          const stood = await call(opened.page, 'screen');
+          // The picture at the ending step itself, kept under the view's own name and written over below: what
+          // the still is held against, so that a moment that does not play is a fault and no judged still.
+          const atEnd = view.afterEnd > 0 ? await keepStill(opened.page, file, picture) : null;
+          const now = view.afterEnd > 0 ? await call(opened.page, 'advance', view.afterEnd) : ended;
+          // The replay is loaded anew for the next view: this page stands past the ride's end, where toTick passes no end.
+          loaded = null;
+          if (now === null || now.step !== step) throw new Error(`a call of the loop after the run's end at step ${step} took a step of the rules (the run stands at ${now === null ? 'no run' : `step ${now.step}`})`);
+          const screen = await call(opened.page, 'screen');
+          if (screen.id !== stood.id || screen.moment !== stood.moment) throw new Error(`${view.afterEnd} calls after the ride's end the screen "${screen.id}/${screen.moment}" stands, not the one of the ending step ("${stood.id}/${stood.moment}"): the death moment is over, and the still would be the end's screen`);
           const still = await keepStill(opened.page, file, picture);
+          if (atEnd !== null && still.sha256 === atEnd.sha256) throw new Error(`the picture ${view.afterEnd} calls after the ride's end is the picture of the ending step itself (${still.sha256.slice(0, 12)}): the death moment does not play on this page`);
           const proof = await stateProof(opened.page, path, replay, step, headless);
           const flashingTold = await toldFlashing(opened.page, job.flashing);
-          done.push({ ...base, ...from, flashingTold, run: now, screen: await call(opened.page, 'screen'), ...proof, bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
+          done.push({ ...base, ...from, flashingTold, run: now, screen, ...proof, afterEnd: view.afterEnd, ...(atEnd === null ? {} : { endSha256: atEnd.sha256 }), bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
+          continue;
+        }
+        if (kind === 'still') {
+          const now = await call(opened.page, 'toTick', step);
+          // The list turned as a player's wheel turns it, before the picture is kept; turned back after it, the
+          // picture held against the one before, so that the next still of this page is not a turned one unsaid.
+          const hand = view.scroll === undefined ? null : wheelHand(opened.page, window, picture);
+          const turned = hand === null ? null : await turnToEnd(hand);
+          const still = await keepStill(opened.page, file, picture);
+          if (turned !== null && still.sha256 !== turned.end) throw new Error(`the still kept (${still.sha256.slice(0, 12)}) is not the picture the list ended on (${turned.end.slice(0, 12)}): the page draws two pictures of one standing moment`);
+          const screen = await call(opened.page, 'screen');
+          if (hand !== null) await turnBack(hand, turned);
+          const proof = await stateProof(opened.page, path, replay, step, headless);
+          const flashingTold = await toldFlashing(opened.page, job.flashing);
+          done.push({ ...base, ...from, flashingTold, run: now, screen, ...proof, ...(turned === null ? {} : { scroll: view.scroll, turns: turned.turns, plainSha256: turned.first }), bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
           continue;
         }
         // The clip: its pictures one after another, then the encoder.
@@ -250,22 +362,22 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         if (!last) throw new Error(`a clip of ${view.lengthSeconds} s at ${fps} pictures a second holds no picture`);
         if (last.step > replay.steps) throw new Error(`the clip ends at step ${last.step}; ${path} has ${replay.steps} steps (${secondOfStep(replay.steps, hz).toFixed(2)} s)`);
         const framesDir = `${out}/${job.file ? `${job.file}-frames` : FRAMES}`;
+        // The pictures of a run before are taken away whether or not this run keeps its own.
         rmSync(at(framesDir), { recursive: true, force: true });
-        mkdirSync(at(framesDir), { recursive: true });
-        let size = null;
         let first = null;
         let end = null;
-        for (let k = 0; k < pictures.length; k++) {
-          end = await call(opened.page, 'toTick', pictures[k].step);
-          first ??= end;
-          const still = await keepStill(opened.page, `${framesDir}/frame-${String(k).padStart(5, '0')}.png`, { ...picture, alpha: pictures[k].alpha });
-          size ??= { width: still.width, height: still.height };
-        }
+        const written = await writeClip({
+          count: pictures.length, fps, file, framesDir: keepFrames ? framesDir : null,
+          picture: async (k) => {
+            end = await call(opened.page, 'toTick', pictures[k].step);
+            first ??= end;
+            return (await stillBytes(opened.page, { ...picture, alpha: pictures[k].alpha })).png;
+          },
+        });
+        const size = { width: written.width, height: written.height };
         const picturesSeconds = secondsSince(startedAt);
         const proof = await stateProof(opened.page, path, replay, last.step, headless);
         const flashingTold = await toldFlashing(opened.page, job.flashing);
-        encode(framesDir, fps, file);
-        if (!keepFrames) rmSync(at(framesDir), { recursive: true, force: true });
         done.push({
           ...base, ...from, flashingTold, lengthSeconds: view.lengthSeconds, fps, pictures: pictures.length, firstStep: pictures[0].step, lastStep: last.step,
           firstTick: first.tick, lastTick: end.tick, ...proof, ...size, bytes: statSync(at(file)).size, sha256: fileHash(file),
@@ -380,7 +492,7 @@ export async function main(a = args()) {
   const pass = results.length > 0 && written.length === results.length;
   for (const r of results) {
     if (r.fault) console.log(`views:   FAIL  ${r.name}${r.window ? ` (${r.window})` : ''}: ${r.fault}`);
-    else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
+    else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}${turnedWords(r)}${afterEndSaid(r)}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
     else console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; the screen ${r.screen.id}/${r.screen.moment}`);
   }
   writeJson(`${out}/views.json`, record({ made: mt(), unit, from: where, trial, stepHz: hz, clipFps: fps, encoder, browser: launched?.version ?? null, drawing: launched?.drawing ?? null, pass, views: results }));

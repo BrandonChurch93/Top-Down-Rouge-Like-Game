@@ -13,6 +13,8 @@
  * WHETHER A MARK CAN BE SEEN (the lead's ruling of Dec 6, 2026, 5:13 AM MT: "What a player is owed is not a
  * whole ring but a warning he can see"): partIn, any part of the shape itself in the window; and gapTo, how
  * far a point (the knight) lies from a shape.
+ * HOW MUCH OF A MARK IS HIDDEN (addendum 041, rule 3: "the share of its paint that the player is not shown
+ * on that step"): hiddenShare, the paint itself read on a grid, of the window given.
  */
 import { NEUTRAL_MARK_KINDS } from '../../../src/sim/index';
 import type { AnyShape, Hazard, State } from '../../../src/sim/index';
@@ -281,6 +283,35 @@ export function partIn(s: AnyShape, win: Rect): boolean {
       return arcCrosses(win, s.x, s.y, s.rOuter, s.dir, s.halfAngle) || (s.rInner > 0 && arcCrosses(win, s.x, s.y, s.rInner, s.dir, s.halfAngle));
     }
   }
+}
+
+/** The measure's own fineness, no number of the game: a mark's paint is read at the middles of SHARE_GRID by SHARE_GRID cells of its upright rectangle. */
+export const SHARE_GRID = 48;
+
+/**
+ * The share of a shape's paint that lies out of a window: of the grid's points the shape holds, those the
+ * window does not. Nothing for a shape whose rectangle lies whole in the window, the whole for one with no
+ * part in it; a shape too thin to hold a point of the grid is hidden whole or not at all, by partIn.
+ */
+export function hiddenShare(s: AnyShape, win: Rect): number {
+  const e = extentOf(s);
+  if (outBy(e, win) <= 0) return 0;
+  if (!partIn(s, win)) return 1;
+  const dx = (e.right - e.left) / SHARE_GRID;
+  const dy = (e.bottom - e.top) / SHARE_GRID;
+  const half = 1 / (1 + 1);
+  let paint = 0;
+  let out = 0;
+  for (let i = 0; i < SHARE_GRID; i += 1) {
+    const x = e.left + (i + half) * dx;
+    for (let j = 0; j < SHARE_GRID; j += 1) {
+      const y = e.top + (j + half) * dy;
+      if (!holds(s, x, y)) continue;
+      paint += 1;
+      if (!within(win, x, y)) out += 1;
+    }
+  }
+  return paint > 0 ? out / paint : 0;
 }
 
 /** How far a point lies from a shape, in L: 0 where the shape holds it. */

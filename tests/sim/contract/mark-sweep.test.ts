@@ -146,7 +146,7 @@ describe('`sweep` and `sweep.against`: the words of a cone whose tell a bright e
       'does not move mark.shape in the strike',
       'the part that hurts on a live tick stays Hazard.shape',
       'sweepWordOf',
-      'Nobody writes them in this cut',
+      'WRITER of \'sweep\' and \'sweep.against\':',
     ]) expect(said, bound).toContain(bound);
   });
 });
@@ -173,7 +173,8 @@ describe('WorldItem.mark and WorldItem.part: the swept fan in the picture', () =
       'The scene copies them from the hazard\'s shape that hurts as the rules hold it on that tick (Hazard.shape',
       'its dir and its halfAngle',
       'Nothing is reckoned from ticks and nothing is laid between two ticks',
-      'Absent in the tell, on a hazard of any other mark and on every other kind',
+      'Absent on an item of the two words in the tell',
+      'Absent on a hazard of every other mark and on every other kind',
     ]) expect(said, bound).toContain(bound);
   });
 

@@ -123,14 +123,17 @@ describe('the muzzle\'s point of the mount', () => {
     expect(muzzleAt(item(hit), later)).toEqual(muzzleAt(item(), later));
   });
 
-  it('in the death moment is the point of the key the horse is laid on: the rearing keys while he rears', () => {
+  it('in the death moment is the point of the key the horse is laid on, turned with it about its hind hooves: his riding key for the white\'s length, then the rearing keys while he rears', () => {
     const seen = new Set<string>();
     for (let since = 0; since <= plan.deathTicks; since++) {
       const it = item(fallen()), laid = horse(it, 300, since), got = muzzleAt(it, 300, since)!;
-      expect(got.key).toBe(fallAt(it, since, plan.deathTicks)!.state);
+      const pose = poseAt(it, 300, plan, undefined, since);
+      const fall = fallAt(it, since, plan.deathTicks, plan.flashTicks);
+      expect(got.key).toBe(fall ? fall.state : poseAt(item(), 300).state);
       expect(got.key).toBe(laid.key);
-      expect(got.x).toBeCloseTo(laid.x + point(laid.key)[0]!);
-      expect(got.y).toBeCloseTo(laid.y + point(laid.key)[1]!);
+      const cos = Math.cos(pose.turn), sin = Math.sin(pose.turn), m = point(laid.key);
+      expect(got.x).toBeCloseTo(laid.x + m[0]! * cos - m[1]! * sin);
+      expect(got.y).toBeCloseTo(laid.y + m[0]! * sin + m[1]! * cos);
       seen.add(got.key);
     }
     for (const key of rig.rear) expect(seen, key).toContain(key);

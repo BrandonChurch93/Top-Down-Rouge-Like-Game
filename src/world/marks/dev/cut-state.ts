@@ -4,7 +4,10 @@
 //   - `given`: a state the rules made, handed as it was written (dev/cut-ticks.mjs --dump: a step of a stored
 //     ride; tests/world/marks/cross-swoop.test.ts with MARKS_CUT_DUMP: the Skylord's fixture at the Cross
 //     Swoop's first tell). `view: 'ring'` lays the window's own view about the ring's middle (a fixture's
-//     view is a square of no window); `view: 'own'` leaves the state's view as the ride held it.
+//     view is a square of no window); `view: 'own'` leaves the state's view as the ride held it;
+//     `view: 'at'` lays the window's own view about a place handed with the state (tests/world/marks/
+//     ring-fence-wired.test.ts with MARKS_FENCE_DUMP: the Powder-Badger's fixture, the place on the ring
+//     wall's face a keg's mark crosses; a STAND-IN for the game's camera, which holds the rider).
 //   - `wall`: a map wall. No stored ride has one (the rides are of the data's first level, an Open Field), so
 //     the page lays one: the rules' fixture with the Bridge's legal ground about the start
 //     (game-plan/BALANCE-feel.md l.306, "walled top and bottom at clear interior width bridge_width_L"; the
@@ -39,7 +42,9 @@ export interface CutAsked {
   /** `given`: the state as it was written. */
   state?: State;
   /** `given`: the view. */
-  view?: 'own' | 'ring';
+  view?: 'own' | 'ring' | 'at';
+  /** `given`, the view `at`: the place the window's own view is laid about. */
+  at?: { x: number; y: number };
   /** `wall`: the marks in their tell (half run) or in their strike. */
   marks?: 'tell' | 'live';
   /** `wall`: one disc that carries the walls' clip, in place of the three marks. */
@@ -59,6 +64,11 @@ export function cutState(asked: CutAsked, aspect: number): CutState {
       if (!ring) throw new Error('The view about the ring is asked of a state with no ring');
       const size = viewOf(aspect);
       Object.assign(state.view, { x: ring.x, y: ring.y, w: size.w, h: size.h, zoom: 1, base: { ...state.view.base, w: size.w, h: size.h } });
+    }
+    if (asked.view === 'at') {
+      if (!asked.at) throw new Error('The view about a place is asked with the place');
+      const size = viewOf(aspect);
+      Object.assign(state.view, { x: asked.at.x, y: asked.at.y, w: size.w, h: size.h, zoom: 1, base: { ...state.view.base, w: size.w, h: size.h } });
     }
     return { state, tick: state.clock.tick };
   }

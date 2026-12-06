@@ -1,8 +1,11 @@
 // The Sapper (game-plan/ENEMIES-behaviours.md l.274 to l.309): a body that runs at the rider, roots itself
 // when close and goes off. Its cards: Lit Fuse (the regular), Deep Fuse (the elite) and Dead Fuse (either,
-// killed before its live blast). The LA3 Bloat Corpse's Lingering Bile (l.548) is landrule.ts's. NOT BUILT: "Solid walls stop the hit" (l.283): no solid of the field stops a
-// danger mark (BALANCE-feel.md l.326, the contract's Solid).
-import { addHazard } from '../contract/index';
+// killed before its live blast). The LA3 Bloat Corpse's Lingering Bile (l.548) is landrule.ts's.
+// "Solid walls stop the hit; clip the shown disk at the wall" (l.283; l.292, l.305): every mark of the three
+// cards carries the contract's key of the walls (Hazard.clip 'walls'), so the rider's step, his way out and
+// the scene's picture are cut by the contract's one reading; the bodies the blast strikes are this hand's,
+// and one behind a wall is struck by none (blastBodies).
+import { addHazard, clipWalls, cutFrom } from '../contract/index';
 import type { Ctx, DamageClass, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bodiesIn, dist, enter, faceRider, keysOf, over, spendOwn, takePlace, tierOf } from './hand';
@@ -67,11 +70,22 @@ function mayArm(state: State, ctx: Ctx, e: Enemy): boolean {
 function blastBodies(state: State, ctx: Ctx, host: Host, centre: Vec, by: Enemy | null, but: number, zones: readonly { r: number; cls: DamageClass }[]): void {
   const tick = state.clock.tick;
   const outer = zones[zones.length - 1]!;
+  // "Solid walls stop the hit" (l.283; l.305, "Clip against solid terrain as with the live blast").
+  // PICK (ENEMIES-behaviours.md l.283 says "Solid walls", l.292 "terrain", l.305 "solid terrain", and names no
+  // class of a solid): the solids are those the contract's key of the walls is cut by (clipWalls: a map's
+  // wall, and a gate as the wall; no prop, pillar or barrier), so a body and the rider are shadowed by the
+  // same solids. To undo: another list here and another word of Hazard.clip when the contract holds one.
+  // PICK (the same lines name no point of a body): a body is behind the wall when the line of no width from
+  // the blast's middle to the body's own middle is cut, as the contract reads the rider's place (clip.ts,
+  // cutFrom); its hurt circle is asked of the reach alone. To undo: one line of `shadowed`.
+  const walls = clipWalls(state);
+  const shadowed = (o: Enemy): boolean => cutFrom(walls, centre.x, centre.y, o.pos.x, o.pos.y);
   // "Heavy in core or Hit in outer area, never both" (l.294): the innermost zone a body reaches.
   const zoneOf = (o: Enemy): { r: number; cls: DamageClass } => zones.find((z) => dist(o.pos, centre) <= z.r + o.hurtRadius)!;
   // The boss's bodies in the disk, listed before any body is hurt: a hit may end one and move the list.
-  const struck = state.enemies.filter((o) => o.owner === 'boss' && !o.gone && o.hp > 0 && o.id !== but && dist(o.pos, centre) <= outer.r + o.hurtRadius && o.targetable);
+  const struck = state.enemies.filter((o) => o.owner === 'boss' && !o.gone && o.hp > 0 && o.id !== but && dist(o.pos, centre) <= outer.r + o.hurtRadius && o.targetable && !shadowed(o));
   for (const o of bodiesIn(state, centre, outer.r, but)) {
+    if (shadowed(o)) continue;
     const zone = zoneOf(o);
     // A Sapper this blast kills pops in its turn after the chain's delay (l.302): its hand reads the tick.
     if (o.role === ROLE) playOf(o).blastAt = tick;
@@ -97,7 +111,9 @@ function arm(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): voi
   const attack = heading.split(',')[0]!.trim();
   // The Landing ring is laid at the tell's first tick and stays where the body rooted (l.281, l.292). The
   // elite's two zones are two hazards: the core's class inside, the outer's in the ring round it.
-  const shared = { ownerId: e.id, owner: 'enemies' as const, attack, phase: 'tell' as const, liveAt: k.until, endAt: end, once: true };
+  // "Clip the shown disk at the wall if it intersects" (l.283); "clipped against terrain" (l.292): the
+  // contract's key, on a circle and on a ring, shapes it can cut (clip.ts, clipCentre).
+  const shared = { ownerId: e.id, owner: 'enemies' as const, attack, phase: 'tell' as const, liveAt: k.until, endAt: end, once: true, clip: 'walls' as const };
   if (isElite(e)) {
     const core = num(heading, 'coreRadius_L');
     const inner = addHazard(state, { ...shared, class: classes[0]!, shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: core }, raw: host.raw(classes[0]!), own: { hand: BLAST, stays: true, group: -1, zones: classes.length } });
@@ -254,6 +270,8 @@ export const sapper: Hand = {
       ownerId: e.id, owner: 'enemies', attack: DEAD.split(',')[0]!.trim(), class: cls, phase: 'tell',
       shape, liveAt: end, endAt: end, once: true, raw: host.raw(cls),
       effect: 'none',
+      // "Clip against solid terrain as with the live blast" (l.305): the same key as the live blast's ring.
+      clip: 'walls',
       // "Show a neutral broken spark at the death point ... Chain links show a growing neutral spark during
       // their 0.10 s delay" (l.303): the contract's word of that look (R71, NEUTRAL_MARK_KINDS 'spark'), on a
       // hazard that has an effect, from the tick of the death (the lead's order of Dec 5, 2026, 4:20 AM MT).

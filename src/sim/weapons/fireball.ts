@@ -94,4 +94,7 @@ function tick(f: Fire): void {
   f.own['blasts'] = burst(f, blasts, radius, row(f, 'damage'), row(f, 'push_L'), rowFlag(f, 'burn'));
 }
 
-export const fireball: WeaponDef = { id: 'fireball', key: 'fireball', prefix: 'w', tick };
+export const fireball: WeaponDef = {
+  id: 'fireball', key: 'fireball', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'more.quiverHitShare'],
+};
