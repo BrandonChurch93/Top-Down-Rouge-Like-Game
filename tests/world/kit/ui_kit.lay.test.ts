@@ -107,7 +107,7 @@ const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) =>
  * They are words of a name, held by no test: the row's own assertion is the rule's.
  */
 const TODAY: Record<string, string> = {
-  h: 'at one figure L and R stand 14 px apart (wide), 19 (iPad), 21 (upright phone) and 22.5 (sideways phone), the word left; at two figures 2, 3, 2 and 0.5',
+  h: 'read to the root of the point, L and R stood 6 px apart (wide), 7 (iPad), 3 (upright phone) and 3.5 (sideways phone) at one figure, and 4, 7, 4 and 2.5 at two, the word right; on the capitals\' rows 1, 2, 0 and 0.5, and 1, 2, 1 and 0.5',
   b: 'on the upright phone the head stands 113.5 px (the land\'s name), 84 (UPGRADES) and 82.5 (LOADOUT) left of what it crowns',
   c: 'L and R stand apart, Victory: 168 px (wide), 44 (iPad), 511 (upright phone), 145 (sideways phone); Defeat: 9, 4, 475, 5; the word left',
   e: 'L and R stand 23 px apart (wide), 38 (upright phone), 75 (sideways phone), the group left; on the iPad 1',
@@ -136,7 +136,11 @@ const TODAY: Record<string, string> = {
 // (c) and (e), Dec 6, 2026, 9:12 AM MT: on the joined head of T52 (trial/t52 797e7172) both rows hold in every
 // cell: the composer's rules that rode that round lay the word between a strip's two studs and the group on its
 // face's middle. The red that said so: assets-src/ui-kit/red/, KIT 67.
-const CURED: string[] = ['c', 'e'];
+// (h), Dec 6, 2026, 11:40 AM MT: held by THE MEASURE, not by a rule of the composer. The lead ruled (3:23 AM MT)
+// that the level plate's room is read at the plate's edge over the capitals' rows; the row read it to the root of
+// the point until KIT 73 (lay_measure.mjs, `acrossCapitals`). On the stills of eb582fea (holds main 7e5612b0) every
+// cell holds by that reading. The red that said so: assets-src/ui-kit/red/, KIT 73.
+const CURED: string[] = ['c', 'e', 'h'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   const measured = new Map<string, Measured>();
