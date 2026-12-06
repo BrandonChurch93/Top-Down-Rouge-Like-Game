@@ -18,7 +18,7 @@ import type { EntryHow } from './entry-hand';
 import { layRoar } from './gust-lay';
 import { laneCardOf, layLane } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
-import { backOf, beamLine, layLord, laySweep, sweepCardOf } from './sweep-lay';
+import { backOf, beamLine, headAt, layLord, laySweep, sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
 import { layTeeth, teethCardOf } from './teeth-lay';
 
@@ -203,6 +203,9 @@ export interface Asked {
    * the rules hold it today); `reduce` true, the tell is handed with Reduce Motion's bit.
    */
   lord?: boolean;
+  /** Of the lay `sweep`, read by the page (dev/sweep-hand.ts): `fading` true, the edge is handed with the word of the fading; `notch` false, a card with notches (A6) is handed without them. */
+  fading?: boolean;
+  notch?: boolean;
   part?: boolean;
   reduce?: boolean;
   /**
@@ -233,10 +236,23 @@ const TEETH_LAY = { rider: 0.12, lord: 1.1, end: 0.3 } as const;
  * stands and where the window looks, each a share of the fan's reach; how far beside the aim the rider
  * stands, a share of the reach too.
  */
-const SWEEP_LAY = { aimWide: 0.06, aimTall: 0.2, rider: 0.62, look: 0.5, aside: 0.18, beamWide: 0, beamTall: 0.25 } as const;
+// `gapOfDisk`: of a reverse cone with a disk at the rider (A6), the middle of the lord's body lies so many of the
+// disk's radii from the rider (the two marks stand clear of each other; no line of the card says his standoff).
+const SWEEP_LAY = { aimWide: 0.06, aimTall: 0.2, rider: 0.62, look: 0.5, aside: 0.18, beamWide: 0, beamTall: 0.25, gapOfDisk: 1.85 } as const;
 
 /** The lay `sweep`: the aim of a card's fan in a window (a beam's fan, as broad as it is long, lies along the window's long side). */
-const sweepAim = (wide: number, tall: boolean): number => (wide > 0 ? (tall ? SWEEP_LAY.beamTall : SWEEP_LAY.beamWide) : tall ? SWEEP_LAY.aimTall : SWEEP_LAY.aimWide) * Math.PI * 2;
+const sweepAim = (wide: number, tall: boolean, disk = 0): number => (wide > 0 || disk > 0 ? (tall ? SWEEP_LAY.beamTall : SWEEP_LAY.beamWide) : tall ? SWEEP_LAY.aimTall : SWEEP_LAY.aimWide) * Math.PI * 2;
+
+/**
+ * Of the lay `sweep` and a reverse cone with a disk (A6) in its strike: the head's wedge at the `spent` asked
+ * as the item's `part` (its middle and its half angle), or null before the head enters; in a window of that shape.
+ */
+export function sweepHead(asked: Asked, aspect: number): { angle: number; arc: number } | null {
+  const card = sweepCardOf(asked.sweep ?? 'V1');
+  if (!(card.disk > 0)) return null;
+  const { head } = headAt(card, { x: 0, y: 0 }, sweepAim(card.wide, aspect < 1, card.disk), asked.spent ?? 0);
+  return head ? { angle: head.dir, arc: head.halfAngle } : null;
+}
 
 /** Of the lay `sweep` and a beam's cone in its strike: the beam's middle line at the `spent` asked, in a window of that shape. */
 export function sweepLine(asked: Asked, aspect: number): number {
@@ -478,8 +494,23 @@ export function packState(asked: Asked, aspect: number): PackState {
     return { state, tick, at: [mid, from, rider, ...bodies] };
   } else if (asked.lay === 'sweep') {
     const card = sweepCardOf(asked.sweep ?? 'V1');
-    const aim = sweepAim(card.wide, v.w < v.h);
+    const aim = sweepAim(card.wide, v.w < v.h, card.disk);
     const u = { x: Math.cos(aim), y: Math.sin(aim) };
+    if (card.disk > 0) {
+      // A reverse cone with a disk (A6): the rider stays where the fixture put him, in the disk; the lord's
+      // middle lies up the cone's way from him, and the cone runs on, straight away from the rider.
+      const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
+      const gap = card.disk * SWEEP_LAY.gapOfDisk;
+      const apex = { x: rider.x + u.x * gap, y: rider.y + u.y * gap };
+      const look = (gap + card.reach - card.disk) / 2;
+      state.view.x = rider.x + u.x * look;
+      state.view.y = rider.y + u.y * look;
+      if (asked.marks !== 'none') laySweep(state, card, { at: apex, aim, tick, live: asked.marks === 'live', share: asked.share ?? 0, spent: asked.spent ?? 0, whole: asked.part === true && asked.word !== false, rider });
+      // He faces the locked rider: his back to the cone.
+      if (asked.lord === true) layLord(state, data, apex, aim + Math.PI, true);
+      const end = (a: number): { x: number; y: number } => ({ x: apex.x + Math.cos(a) * card.reach, y: apex.y + Math.sin(a) * card.reach });
+      return { state, tick, at: [apex, rider, end(aim), end(aim - card.turn * card.full / 2), end(aim + card.turn * card.full / 2)] };
+    }
     // The rider stays where the fixture put him, and the fan is laid over him: its apex up the aim from him.
     // (Of a beam's cone `apex` is the lord's front foot, which the beam turns about; the fan's own point lies behind it.)
     const rider = { x: state.rider.pos.x, y: state.rider.pos.y };

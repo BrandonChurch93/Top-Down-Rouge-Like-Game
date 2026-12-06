@@ -23,19 +23,28 @@
 // the seconds of its Strike; the fan of the beam's whole sweep from a point behind his front foot; in the
 // strike the beam alone, a lane from the foot, with the state's growing angle), mirrored here line for line.
 //
+// THE REVERSE CONE WITH ITS DISK (the same ruling: "A6 Hung Chain's cone: SWEPT, the strike's blade decides,
+// the card's two notches kept on it"): the Ashen Monarch's A6, by the same tools, its measures the reads of
+// src/sim/boss/lords/monarch.ts (hungChain: the disk's radius, the cone's angle and reach of its When, the
+// strike's seconds, the keys the disk clears at and the head enters at, the head's angle; the disk at the
+// rider, the cone from the middle of his body straight away from the rider; in the strike the disk live
+// until it clears, the cone in its tell until the head enters and then the head's wedge alone, crossing
+// with the state's growing angle), mirrored here line for line.
+//
 // A dev tool: no file of the game reads it.
 import { levels, settingNumber } from '../../../data/index';
 import { addEnemy, addHazard, parseLevelId } from '../../../sim/contract/index';
 import type { DamageClass, Enemy, Hazard, Shape, SimData, State, Vec } from '../../../sim/contract/index';
 import { bodyIdOf } from '../../../sim/boss/kit';
-import { classOf, nameOf } from '../../../sim/boss/lords/cards';
+import { classOf, nameOf, timesOf } from '../../../sim/boss/lords/cards';
 import { along, fan, lane, rad } from '../../../sim/boss/lords/geometry';
+import { crossing } from '../../../sim/boss/lords/late';
 import { PLACE, lordHealth, lordKit, lordSection, measure, named } from '../../../sim/boss/lords/numbers';
 
-export type SweepWhich = 'V1' | 'V5' | 'W2' | 'F1';
+export type SweepWhich = 'V1' | 'V5' | 'W2' | 'F1' | 'A6';
 
 /** vane.ts, the cards V1 and V5, warden.ts, the card W2, and sovereign.ts, the card F1: the way each blade crosses. */
-const TURN_OF: Readonly<Record<SweepWhich, 1 | -1>> = { V1: 1, V5: -1, W2: 1, F1: 1 };
+const TURN_OF: Readonly<Record<SweepWhich, 1 | -1>> = { V1: 1, V5: -1, W2: 1, F1: 1, A6: 1 };
 
 export interface SweepCard {
   code: SweepWhich;
@@ -48,6 +57,14 @@ export interface SweepCard {
   inner: number;
   /** The beam's breadth in L, of a cone only a beam hurts in; else 0. `reach` is then the beam's length from the foot. */
   wide: number;
+  /**
+   * Of a reverse cone with a disk at the rider (A6), else 0 each: the disk's radius in L, the head's angle in
+   * radians, and the seconds of the strike the disk clears at and the head enters the fan at.
+   */
+  disk: number;
+  wedge: number;
+  diskOffS: number;
+  headOnS: number;
   tellS: number;
   strikeS: number;
   turn: 1 | -1;
@@ -71,7 +88,7 @@ export function sweepCardOf(which: SweepWhich): SweepCard {
       full: rad(named(heading, 'Tell', 'angle_deg')),
       reach: named(heading, 'Tell', 'to_L'),
       inner: measure(heading, 'Tell', 'L', PLACE.FIRST),
-      wide: 0,
+      wide: 0, disk: 0, wedge: 0, diskOffS: 0, headOnS: 0,
       tellS: named(heading, 'Tell', 'time_s'),
       strikeS: named(heading, 'Strike', 'duration_s'),
       turn: TURN_OF[which],
@@ -82,8 +99,22 @@ export function sweepCardOf(which: SweepWhich): SweepCard {
       full: rad(measure(heading, 'Tell', 'degree', PLACE.FIRST)),
       reach: measure(heading, 'Tell', 'L', PLACE.FIRST),
       inner: 0,
-      wide: measure(heading, 'Strike', 'L', PLACE.FIRST),
+      wide: measure(heading, 'Strike', 'L', PLACE.FIRST), disk: 0, wedge: 0, diskOffS: 0, headOnS: 0,
       tellS: named(heading, 'Tell', 'time_s'),
+      strikeS: measure(heading, 'Strike', 's', PLACE.FIRST),
+      turn: TURN_OF[which],
+    };
+    // monarch.ts, hungChain: the same reads of the card's When, Strike and Keys; cards.ts, timesOf: of its Tell's time.
+    if (which === 'A6') return {
+      code: which, name: nameOf(heading), cls,
+      full: rad(measure(heading, 'When', 'degree', PLACE.FIRST)),
+      reach: measure(heading, 'When', 'L', PLACE.SECOND),
+      inner: 0, wide: 0,
+      disk: measure(heading, 'When', 'L', PLACE.FIRST),
+      wedge: rad(measure(heading, 'Strike', 'degree', PLACE.FIRST)),
+      diskOffS: measure(heading, 'Keys', 's', PLACE.SECOND),
+      headOnS: measure(heading, 'Keys', 's', PLACE.THIRD),
+      tellS: timesOf(heading).tellS,
       strikeS: measure(heading, 'Strike', 's', PLACE.FIRST),
       turn: TURN_OF[which],
     };
@@ -93,7 +124,7 @@ export function sweepCardOf(which: SweepWhich): SweepCard {
       full: rad(named(heading, 'Strike', 'angle_deg')),
       reach: named(heading, 'Strike', 'to_L'),
       inner: 0,
-      wide: 0,
+      wide: 0, disk: 0, wedge: 0, diskOffS: 0, headOnS: 0,
       tellS: named(heading, 'Tell', 'time_s'),
       strikeS: named(heading, 'Strike', 'duration_s'),
       turn: TURN_OF[which],
@@ -118,6 +149,8 @@ export interface SweepAsk {
    * for the painter with the word); else it is the beam alone, as the rules hold it today.
    */
   whole?: boolean;
+  /** Of a reverse cone with a disk (A6): the rider's place, where the disk is laid. `at` is then the middle of the lord's body and `aim` the cone's own way, straight away from the rider. */
+  rider?: Vec;
 }
 
 /** The tick of a strike of `of` ticks at `spent` of its time run. */
@@ -130,6 +163,21 @@ export function beamLine(card: SweepCard, aim: number, spent: number): number {
   return aim - (card.turn * card.full) / 2 + card.turn * card.full * Math.min(1, share);
 }
 
+/**
+ * Of a reverse cone with a disk (A6) in its strike at `spent` of its time (monarch.ts, hungChain, strike):
+ * whether the disk is still live, and the head's wedge as the rules hold it then, or null before it enters.
+ */
+export function headAt(card: SweepCard, at: Vec, aim: number, spent: number): { disk: boolean; head: (Shape & { kind: 'sector' }) | null } {
+  const hz = settingNumber('sim_step_hz');
+  const of = Math.max(1, Math.round(card.strikeS * hz));
+  const t = tickOf(of, spent);
+  const on = Math.round(card.headOnS * hz);
+  const disk = t < Math.round(card.diskOffS * hz);
+  if (t < on) return { disk, head: null };
+  const share = of - 1 > on ? (t - on) / (of - 1 - on) : 1;
+  return { disk, head: crossing(at, aim, card.full, card.wedge, card.reach, share, card.turn) };
+}
+
 /** Lay the cone into a state, in its tell at the share asked or in its strike. */
 export function laySweep(state: State, card: SweepCard, ask: SweepAsk): Hazard {
   const hz = settingNumber('sim_step_hz');
@@ -140,6 +188,16 @@ export function laySweep(state: State, card: SweepCard, ask: SweepAsk): Hazard {
   const arc = (dir: number, half: number): Shape => ({ ...fan(ask.at, dir, half, card.reach), rInner: card.inner });
   let shape = arc(ask.aim, card.full / 2);
   let liveAt = ask.tick + run - Math.round(run * held(ask.share));
+  if (card.disk > 0) {
+    // monarch.ts, hungChain: the disk at the rider and the cone, one tell; in the strike the disk live until
+    // it clears (then spent: not laid), the cone in its tell until the head enters, then the head alone.
+    const t = ask.live ? tickOf(of, ask.spent) : 0;
+    if (ask.live) liveAt = ask.tick - t;
+    const now = ask.live ? headAt(card, ask.at, ask.aim, ask.spent) : { disk: true, head: null };
+    const more = { ownerId: -1, owner: 'boss' as const, attack: card.name, class: card.cls, tellAt: liveAt - run, liveAt, endAt: liveAt + of, once: true };
+    if (ask.rider && now.disk) addHazard(state, { ...more, phase: ask.live ? 'live' : 'tell', shape: { kind: 'circle', x: ask.rider.x, y: ask.rider.y, r: card.disk }, own: { card: card.code, part: 'disk' } });
+    return addHazard(state, { ...more, phase: now.head ? 'live' : 'tell', shape: now.head && ask.whole !== true ? now.head : shape, own: { card: card.code, part: 'sweep' } });
+  }
   if (card.wide > 0) {
     // sovereign.ts, borealSweep: the fan of the beam's whole sweep, from a point behind the foot; in the
     // strike the beam alone, a lane from the foot.
@@ -171,10 +229,11 @@ export function laySweep(state: State, card: SweepCard, ask: SweepAsk): Hazard {
  * radii and his health by the data), set where frame.ts frontFoot puts the foot of a body that aims so: his
  * hurt radius back down the aim. He runs no rules here, aims at nobody and hurts nobody.
  */
-export function layLord(state: State, data: SimData, foot: Vec, aim: number): Enemy {
+export function layLord(state: State, data: SimData, foot: Vec, aim: number, middle = false): Enemy {
   const { land, level } = parseLevelId(state.meta.start.level);
   const kit = lordKit(data, land);
-  const pos = { x: foot.x - Math.cos(aim) * kit.hurtR, y: foot.y - Math.sin(aim) * kit.hurtR };
+  // `middle`: `foot` is the middle of his body (A6's cone is drawn from there, monarch.ts) and `aim` the way he faces.
+  const pos = middle ? { x: foot.x, y: foot.y } : { x: foot.x - Math.cos(aim) * kit.hurtR, y: foot.y - Math.sin(aim) * kit.hurtR };
   const hp = lordHealth(data, land, level);
   return addEnemy(state, {
     body: bodyIdOf(data, land, lordSection(data, land).name), role: 'the lord', hpClass: 'Lord', form: 'boss', owner: 'boss',

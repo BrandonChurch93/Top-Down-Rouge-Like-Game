@@ -22,6 +22,16 @@
 // A card with a hole (--cards W2, the Horned Warden's on his own land: --lands LA2) has in the set `look`
 // beside these:
 //   today-NN       the tell NN hundredths run (25, 50, 75), as the game draws such a cone today
+// With --set chain (a reverse cone with a disk at the rider: --cards A6, the Ashen Monarch's on his own land:
+// --lands LA6; the lord stands at the cone's point, his back to it, in every one):
+//   floor          no mark at all
+//   today-NN       the tell NN hundredths run, as the game draws the two marks today (no word)
+//   built-NN       the same tick, the cone handed the words of the sweep and of the head with its two notches,
+//                  the disk its one notch
+//   nonotch-NN     the same, no notch handed
+//   cure-NN        as built-NN with the word of the edge that fades into the rim
+//   live-NN        the strike NN hundredths run, as the rules lay it and the game draws it today
+//   strike-NN      the same tick, the cone handed as the whole fan with the words and the head's wedge beside it
 // --nolord: no lord stands at the apex in the set `look` (a card laid on another lord's land).
 // --only filled-25,filled-50: of the set's shots, these alone (the floor is always shot).
 // --lord: the lord stands at the apex in the sheet's set too. --shares 0,3,97,100: the sheet's set at those
@@ -50,7 +60,7 @@ const PAGE = '/src/world/marks/dev/pack.html';
 const SHARES = typeof a.shares === 'string' ? a.shares.split(',').map(Number) : [0, 25, 50, 75, 100];
 const SPENT = [0, 50, 100];
 const SET = typeof a.set === 'string' ? a.set : 'sheet';
-if (!['sheet', 'look', 'clip'].includes(SET)) { console.error(`sweep still: there is no set "${SET}": sheet, look, clip`); process.exit(1); }
+if (!['sheet', 'look', 'clip', 'chain'].includes(SET)) { console.error(`sweep still: there is no set "${SET}": sheet, look, clip, chain`); process.exit(1); }
 const LORD = (SET !== 'sheet' || Boolean(a.lord)) && !a.nolord;
 const ONLY = typeof a.only === 'string' ? a.only.split(',') : null;
 const nn = (pc) => String(pc).padStart(2, '0');
@@ -72,6 +82,17 @@ if (SET === 'sheet') {
   for (const pc of [25, 70, 95]) {
     SHOTS.push([`plain-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', lord: true }]);
     SHOTS.push([`reduce-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', reduce: true, lord: true }]);
+  }
+}
+if (SET === 'chain') {
+  for (const pc of [0, 25, 50, 75, 100]) SHOTS.push([`today-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, word: false, lord: true }]);
+  for (const pc of [0, 3, 25, 40, 44, 50, 56, 75, 90, 95, 97, 100]) SHOTS.push([`built-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', lord: true }]);
+  for (const pc of [44, 50]) SHOTS.push([`nonotch-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', notch: false, lord: true }]);
+  for (const pc of [90, 95, 97, 100]) SHOTS.push([`cure-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', fading: true, lord: true }]);
+  // The strike: the disk live, the disk cleared and the cone waiting, the head entering, crossing, at the far edge.
+  for (const pc of [0, 15, 45, 65, 80, 100]) {
+    SHOTS.push([`live-${nn(pc)}`, { marks: 'live', pack: 'none', spent: pc / 100, word: false, lord: true }]);
+    SHOTS.push([`strike-${nn(pc)}`, { marks: 'live', pack: 'none', spent: pc / 100, edge: 'filled', part: true, lord: true }]);
   }
 }
 // Of a card with a hole or of a beam's cone, in the set `look`: the tell as the game draws it today.
@@ -157,7 +178,7 @@ try {
           const wanted = ask.word !== false && (ask.marks === 'tell' || (ask.marks === 'live' && ask.part === true));
           if (wanted ? handed === 0 : handed !== 0) throw new Error(`${shot}: the page handed ${handed} cones with the word`);
           const [apex, rider, mid, enters, leaves] = loaded.packs;
-          facts.push({ file, land, window: name, width, height, card, name: said.name, turn: said.turn, hole: said.hole, beamWide: said.wide, beamBack: said.back, beamLong: said.reach, tellTicks: said.tell, strikeTicks: said.strike, shot, share: ask.share ?? null, spent: ask.spent ?? null, edge: wanted ? ask.edge : null, live: ask.marks === 'live', hazards: loaded.hazards, enemies: loaded.enemies, pxPerL: loaded.pxPerL, apex, rider, mid, enters, leaves, handed, sha256_16: sha });
+          facts.push({ file, land, window: name, width, height, card, name: said.name, turn: said.turn, hole: said.hole, beamWide: said.wide, beamBack: said.back, beamLong: said.reach, disk: said.disk, wedge: said.wedge, diskOff: said.diskOff, headOn: said.headOn, hz: said.hz, tellTicks: said.tell, strikeTicks: said.strike, shot, share: ask.share ?? null, spent: ask.spent ?? null, edge: wanted ? ask.edge : null, live: ask.marks === 'live', hazards: loaded.hazards, enemies: loaded.enemies, pxPerL: loaded.pxPerL, apex, rider, mid, enters, leaves, handed, sha256_16: sha });
           console.log(`sweep still: ${file} ${width}x${height}, ${loaded.hazards} hazards, ${handed} handed, ${bytes.length} bytes, sha256 ${sha}`);
         }
       }
