@@ -27,7 +27,7 @@ import { ELITE_FORMS, bodyLook } from '../../../src/scenes/level/kinds';
 import type { PictureSink } from '../../../src/scenes/level/table';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { lookFor, register, unregister } from '../../../src/world/index';
-import { PHASE_1_WINDOWS, aspectOf, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, capShownOf, windowPx } from './run';
 
 vi.mock('../../../src/world/sheets/load', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/world/sheets/load')>();
@@ -240,7 +240,7 @@ describe('no wait inside a ride: the program of a shape in one colour, and the g
       else unregister('enemy', look, spec.form);
     }
   }, PACK_MS);
-  it('the ground cap: before a ride\'s first step one pixel of the canvas stands under a filter that is drawn by the cap\'s own program and lays nothing; from the first step on it is not shown, and the cap of the ride\'s first ground look is drawn by that program', () => {
+  it('the ground cap: before a ride\'s first step one pixel of the canvas stands under a filter of the engine\'s cap class that lays nothing (the cap of the picture before a cut); from the first step on it is not shown, and the ride\'s first ground look stands under no filter at all: it is shown by one picture of the scene\'s own kind, drawn by the batch', () => {
     const sim = createSim(file.start, file.seed, file.capRow, buildModules());
     const px = windowOf(file.start.view);
     const scene = new viewModule.LevelView();
@@ -263,31 +263,37 @@ describe('no wait inside a ride: the program of a shape in one colour, and the g
     expect(warm.alpha).toBe(0);
     const b = before[0]!.getBounds();
     expect(b.width > 0 && b.height > 0 && b.minX >= 0 && b.minY >= 0 && b.maxX <= px.width && b.maxY <= px.height, `the box under the filter at ${b.minX}, ${b.minY} to ${b.maxX}, ${b.maxY} on a canvas of ${px.width} by ${px.height}`).toBe(true);
-    // The ride, to its first ground look: no box stands under a filter until then, and that one is the cap.
+    // The ride, to its first ground look: no box stands under a filter, then or before (ground-cap.ts: the
+    // tick's own picture is drawn into the scene's own texture and shown by a picture, with no filter and
+    // so no program of its own to be made inside the ride).
     const byTick = new Map<number, InputBody[]>();
     for (const input of file.inputs) {
       const list = byTick.get(input.tick);
       if (list) list.push(input as unknown as InputBody);
       else byTick.set(input.tick, [input as unknown as InputBody]);
     }
-    let cap: Cap | null = null;
+    let cap: Container | null = null;
     let steps = 0;
     for (let step = 0; step < file.steps && cap === null; step++) {
       const report = sim.step(byTick.get(sim.state.run.gateTick) ?? []);
       scene.tick(sim.state, report.events);
       scene.draw(sim.state, 1);
       steps++;
-      const now = filtered(scene.root);
-      if (now.length === 0) continue;
-      expect(now.map((n) => n.label)).toEqual([viewModule.GROUND_LAYER]);
-      cap = (now[0]!.filters as unknown as Cap[])[0]!;
+      expect(filtered(scene.root).map((n) => n.label), `step ${steps}`).toEqual([]);
+      const box = scene.root.children[0] as Container;
+      const layer = (box.children as Container[]).find((c) => c.label === viewModule.GROUND_LAYER && c.visible);
+      if (layer) cap = capShownOf(box, layer);
     }
     // The test stands on a ground look: the ride showed one, after its first step.
     expect(cap).not.toBeNull();
     expect(steps).toBeGreaterThan(0);
-    // One program object for the two, of one setting each (a yes or no: a program is no thing to print).
-    expect(cap!.glProgram === warm.glProgram).toBe(true);
-    expect([cap!.resolution, cap!.antialias]).toEqual([warm.resolution, warm.antialias]);
+    // The picture that shows it is one of the scene's own kind: handed to the batch by the scene's pipe, whose
+    // program stands from the scene's first picture (the test above), and it is no shape in one colour.
+    expect(cap!.visible).toBe(true);
+    expect(cap).toBeInstanceOf(flat.FlatPicture);
+    expect((cap as Picture).renderPipeId).toBe(flat.FLAT_PIPE);
+    expect((cap as Picture).flat).toBe(false);
+    expect(scene.groundTexture().now).not.toBeNull();
     // A new ride: it stands again before the first step.
     scene.reset();
     scene.draw(sim.state, 0);

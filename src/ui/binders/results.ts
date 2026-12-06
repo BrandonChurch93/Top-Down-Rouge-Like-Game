@@ -48,10 +48,12 @@ export function goldLines(state: State): Record<string, number> | null {
   };
 }
 
-/** A box's left side and its width, by their places in `box`: not numbers of the game. */
-const [X, W] = [0, 2] as const;
+/** A box's left side, its top, its width and its height, by their places in `box`: not numbers of the game. */
+const [X, Y, W, H] = [0, 1, 2, 3] as const;
 /** The composed boxes stand on halves of a unit of the layout (src/ui/own-words.ts, HALF). */
 const HALF = 2;
+/** Less than this of a unit is the arithmetic's own (src/ui/own-words.ts, HAIR). */
+const HAIR = 1e-3;
 const isAmount = (el: LayoutElement | undefined): el is LayoutElement => el !== undefined && / amount$/.test(el.name);
 
 /**
@@ -95,12 +97,101 @@ export function roomForAmounts(list: LayoutElement[], file: Pick<LayoutFile, 'sh
   return gave;
 }
 
+const isDamage = (el: LayoutElement): boolean => /^damage (?!art |row |name |rule |per second )/.test(el.name) && el.text !== undefined;
+const onOneLine = (a: number[], b: number[]): boolean => a[Y]! < b[Y]! + b[H]! - HAIR && b[Y]! < a[Y]! + a[H]! - HAIR;
+/**
+ * Room for a weapon's damage in the rows of Damage by weapon (LR363; GAME-PLAN-text.md l.34, "never smaller
+ * type"; the lead's rulings of Dec 5, 2026, 4:48 PM and 5:15 PM MT: "by the gold lines' way"). A carried file
+ * gives the damage a box as wide as its sample's words (one dash in the moment of a defeat inside a
+ * boss's ring) and the painter draws a longer figure smaller (src/ui/paint.ts, `fit`).
+ * PICK (no line of the plan lays the box): what the damage's words ask over their box, to a half unit,
+ *   where the damage stands after the weapon's name on its line, aligned right: is given at the box's left, its
+ *   right edge standing where the file has it, as a gold line's amount is laid (`roomForAmounts`); where the box
+ *   then comes nearer the name's box than the file has them, the name's box gives way by the rest and is given
+ *   back among those that gave way (its words then stand on their own lines, `growOwnWords` in a list that
+ *   scrolls);
+ *   where the damage stands under the name, aligned left, the damage a second at the row's right (the upright
+ *   phone, and the larger Text sizes of the iPad and the sideways phone): is given at the box's right, to the
+ *   start of the damage a second at the most.
+ * A damage its box holds stays as the file has it.
+ */
+export function roomForDamage(rows: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): LayoutElement[] {
+  const gave: LayoutElement[] = [];
+  for (const row of rows) {
+    const list = kids(row);
+    const [label, amount] = [list.find((k) => /^damage name /.test(k.name)), list.find(isDamage)];
+    const need = amount === undefined ? null : wordWidth(amount, file);
+    if (need === null || amount?.box === undefined || label?.box === undefined) continue;
+    const more = Math.ceil((need - amount.box[W]!) * HALF - HAIR) / HALF;
+    if (more <= 0) continue;
+    const [words, sum] = [label.box, amount.box];
+    const ends = words[X]! + words[W]!;
+    if (amount.align === 'right' && onOneLine(words, sum) && ends <= sum[X]! + HAIR) {
+      const end = Math.max(words[X]!, Math.min(ends, sum[X]! - more - (sum[X]! - ends)));
+      const left = Math.max(end, sum[X]! - more);
+      amount.box = sum.map((n, i) => (i === X ? left : i === W ? n + (sum[X]! - left) : n));
+      if (end < ends - HAIR) { label.box = words.map((n, i) => (i === W ? end - words[X]! : n)); gave.push(label); }
+      continue;
+    }
+    const next = list.find((k) => /^damage per second /.test(k.name) && k.box !== undefined && onOneLine(k.box, sum) && k.box[X]! >= sum[X]!);
+    const most = (next?.box?.[X] ?? row.box?.[W] ?? Infinity) - (sum[X]! + sum[W]!);
+    amount.box = sum.map((n, i) => (i === W ? n + Math.max(0, Math.min(more, most)) : n));
+  }
+  return gave;
+}
+/**
+ * Room for the value of a stat's plate (TIME, KILLS, LEVEL; the same ruling and lines as `roomForDamage`): a
+ * carried file gives the value a box as wide as its sample's words (one dash in the
+ * moment of a defeat inside a boss's ring, where a ride's figures stood at about a quarter of their size).
+ * PICK (the carried files: a label and its value on one line stand as a pair about one middle in their plate,
+ * the three plates alike; on the upright phone the value stands under its label, the two in one box beside the
+ * plate's rule; no line of the plan lays the boxes): what the value's words ask over its box, to a whole unit,
+ *   on one line: is given to the value's box, half at each side of the pair, so the pair keeps its middle: the
+ *   label moves left by that half. The pair comes no nearer to the plate's rule, nor to the plate's right edge,
+ *   than the room the file leaves between the rule and the label, or half the room it leaves between the label
+ *   and the value, the smaller (the files that hold a ride's figures leave as little at the rule): what one side
+ *   cannot take the other takes;
+ *   under its label: is given to both boxes at their right, to the plate's right edge less the room the file
+ *   leaves between the rule and the words.
+ * Where the plate has not the room, the box takes all there is and the painter draws the figure smaller by the
+ * rest: the composer's to cure (tests/ui/binders/results-figures.test.ts, OWED). A value its box holds stays as
+ * the file has it.
+ */
+function roomForStat(plate: LayoutElement, value: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>): void {
+  const list = kids(plate);
+  const stem = value.name.replace(/ value$/, '');
+  const [label, rule] = [list.find((k) => k.name === `${stem} label`), list.find((k) => k.name === `${stem} rule`)];
+  const need = wordWidth(value, file);
+  if (need === null || value.box === undefined || label?.box === undefined || plate.box === undefined) return;
+  const more = Math.ceil(need - value.box[W]! - HAIR);
+  if (more <= 0) return;
+  const from = rule?.box === undefined ? 0 : rule.box[X]! + rule.box[W]!;
+  const right = plate.box[W]! - (value.box[X]! + value.box[W]!);
+  if (onOneLine(label.box, value.box)) {
+    if (label.box[X]! + label.box[W]! > value.box[X]! + HAIR) return;
+    const least = Math.max(0, Math.min(label.box[X]! - from, (value.box[X]! - (label.box[X]! + label.box[W]!)) / HALF));
+    const [roomLeft, roomRight] = [Math.max(0, label.box[X]! - from - least), Math.max(0, right - least)];
+    const toRight = Math.min(roomRight, Math.max(more / HALF, more - roomLeft));
+    const toLeft = Math.min(roomLeft, more - toRight);
+    value.box = value.box.map((n, i) => (i === X ? n - toLeft : i === W ? n + toLeft + toRight : n));
+    label.box = label.box.map((n, i) => (i === X ? n - toLeft : n));
+    return;
+  }
+  const least = Math.max(0, Math.min(value.box[X]!, label.box[X]!) - from);
+  const wide = value.box[W]! + Math.min(more, Math.max(0, right - least));
+  const same = label.box[X] === value.box[X] && label.box[W] === value.box[W];
+  value.box = value.box.map((n, i) => (i === W ? wide : n));
+  if (same) label.box = label.box.map((n, i) => (i === W ? wide : n));
+}
+
 function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: Pick<LayoutFile, 'shape' | 'text_scale'>): void {
   const end = state.run.end;
   if (end === null) return;
   setText(named(elements, 'stat TIME value'), clockText(state.clock.wave));
   setText(named(elements, 'stat KILLS value'), count(end.kills));
   setText(named(elements, 'stat LEVEL value'), count(end.runLevel));
+  // Each stat's value has the room of its own words (roomForStat).
+  for (const plate of each(elements)) for (const value of kids(plate)) if (/^stat .* value$/.test(value.name)) roomForStat(plate, value, file);
   const receipt = receiptOf(state);
   const lines = goldLines(state) ?? {};
   const gave = new Set<LayoutElement>();
@@ -116,8 +207,6 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
     // Every amount of the list has the room of its own words (roomForAmounts).
     if (list.some((el, i) => el.text_key !== undefined && el.text_key in lines && el.name.startsWith('line ') && isAmount(list[i + 1]))) for (const label of roomForAmounts(list, file)) gave.add(label);
   }
-  // A line's words that gave way and now ask another line: the row grows, what stands under it moves down.
-  if (gave.size > 0) growOwnWords(elements, file, (el) => gave.has(el));
   const total = named(elements, 'total gold amount');
   if (total) { delete total.text; total.text_key = 'run.chest.gold'; total.vars = { amount: count(receipt?.total ?? end.bankedGold) }; }
   // Damage by weapon: the sample's rows are the places, the run's weapons fill them, the most damage first.
@@ -149,6 +238,10 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
       else showItem(k, shown);
     }
   });
+  // Every weapon's damage has the room of its own words (roomForDamage).
+  for (const name of roomForDamage(rows.filter((row) => row.hidden !== true), file)) gave.add(name);
+  // Words that gave way and now ask another line: the row grows, what stands under it moves down.
+  if (gave.size > 0) growOwnWords(elements, file, (el) => gave.has(el));
   // The ring heading of a defeat inside a boss's ring: the boss's shown name and what was left of its health (exact-rules G7).
   const fight = receipt?.fight ?? null;
   if (fight !== null) {

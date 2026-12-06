@@ -63,6 +63,19 @@ const linesIn = (width: number, room: number, may: number): number => Math.min(M
 const FIT_PASSES = 8;
 /** Less than this of a layout's unit under the room is the rounding of the sums, not a line that left the card. */
 const HAIR = 1 / 100;
+/**
+ * The step of the fitting: the share a card's lines are set at lies less than this under a share at which they
+ * do not hold (a hundredth of the lines' own size). Not a value of the game.
+ */
+export const FIT_STEP = 1 / 100;
+/** The parts a search halves by. Not a value of the game. */
+const HALVES = 2;
+/**
+ * What the fitting of a card's lines came to: the card's name as bound, the share of their size its lines are
+ * set at, and whether the lines would hold in the card's room at another share. A door for the tests and the
+ * measures (`handFits`); the page reads it nowhere.
+ */
+export interface CardFit { card: string; share: number; /** `risen`: with the foot rule come up as far as it may. */ holds(share: number, risen?: boolean): boolean }
 
 /**
  * What the hand's file tells of a card's form, from any card of it that carries the thing: the height of one
@@ -140,8 +153,11 @@ interface Lower { lines: LayoutElement[]; rule: number | undefined; foot: { box:
  * that ends lower; the foot is its pictures, then its words, set as the sample sets them (from the left on
  * the phones, one centred group on the iPad and the computer: research/round7/compose/look/level_up/RULES.md
  * l.95, P2C-56 (b)), so the words never stand on a picture.
+ * `rise` is how far the foot rule may come up from where the sample's stands, into the room the body leaves
+ * empty: never higher than the body's own end and the file's own room between a body and its rule. With none
+ * the rule stands where the sample's stands, or under a body that ends lower.
  */
-function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: Line[], partner: Line | null, mount: Line | null, form: CardForm, share: number): Lower {
+function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: Line[], partner: Line | null, mount: Line | null, form: CardForm, share: number, rise = 0): Lower {
   const slots = [...p.body].sort((a, b) => (a.box?.[Y] ?? 0) - (b.box?.[Y] ?? 0));
   const first = boxOf(slots[0]);
   const made: LayoutElement[] = [];
@@ -161,7 +177,11 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
       const takes = linesIn(wide(line, form.drawn(copy, size)), width, may);
       // A description that stands alone has the whole room of the sample's lines, and every line it may take.
       const alone = isDesc && lines.length === 1;
-      const h = alone ? Math.max(lineH * takes, sampleEnd - top) : lineH * takes;
+      // Risen, it gives up the room of the sample's lines its own words do not fill (as the face measures them
+      // where its widths have come, else as the stand-in face tells), and no more of it than the rise. Where the
+      // feet stand beside the body (the sideways phone's row) no rule rises, and it keeps the whole of it.
+      const own = !alone || rise <= 0 || !footsUnderBody(p) ? 0 : Math.max(lineH * takes, form.need({ ...copy, box: [x, y, width, lineH * takes], lines: may, size, text: undefined, text_key: line.key, vars: line.vars })?.height ?? 0);
+      const h = alone ? Math.max(lineH * takes, sampleEnd - top - (footsUnderBody(p) ? rise : 0), own) : lineH * takes;
       copy.box = [x, y, width, h];
       copy.lines = alone ? may : takes;
       if (copy.size !== undefined) copy.size = size;
@@ -183,7 +203,7 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
   const rule = boxOf(p['footRule']);
   // The partner line takes the first foot's place where the sample's card held another line over it.
   const firstTop = Math.min(...p.feet.map((el) => el.box?.[Y] ?? Infinity));
-  if (rule !== undefined) out.rule = under && made.length > 0 ? Math.max(rule[Y], bodyEnd + form.ruleGap) : rule[Y];
+  if (rule !== undefined) out.rule = under && made.length > 0 ? Math.max(rule[Y] - rise, bodyEnd + form.ruleGap) : rule[Y];
   const top = out.rule === undefined || rule === undefined ? Math.max(firstTop, under ? bodyEnd : firstTop) : out.rule + (firstTop - rule[Y]) * share;
   const [areaX, , areaW] = rule ?? footBox;
   // The mount's line stands first, as the file's card that holds both lines has them (the stage's line, then the
@@ -436,7 +456,7 @@ function layPill(card: LayoutElement, p: ReturnType<typeof cardParts>, key: stri
   return { pill, under };
 }
 
-function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm, found: boolean, told: CardTold): void {
+function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm, found: boolean, told: CardTold, seen?: CardFit[]): void {
   const p = cardParts(card);
   card.name = `card ${c.item ?? c.kind}`;
   const lines = bodyLines(c.kind, c.item, c.rank, land);
@@ -452,11 +472,54 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   // composing is not carried into the build, only its files are): where a card's lines end under the room its
   // file gives it, the card's lines are set smaller together until they hold, so nothing leaves the card.
   const room = (card.box?.[HEIGHT] ?? Infinity) - form.pad;
+  /** The lines end under the room, and a smaller share could bring them into it. */
+  const over = (laid: Lower): boolean => laid.end > room + HAIR && room > laid.from;
+  // The card as the file holds it, kept for the door of the fitting before a line of it is changed.
+  const asFiled = seen === undefined ? undefined : structuredClone(card);
   let share = 1;
   let lower = layLower(card, p, lines, partner, mount, form, share);
-  for (let pass = 0; pass < FIT_PASSES && lower.end > room + HAIR && room > lower.from; pass++) {
+  // PICK (the lead's YES of Dec 5, 2026, 7:07 PM MT; game-plan/GAME-PLAN-text.md l.34, never smaller type;
+  // research/round7/compose/look/level_up/RULES.md l.70, l.86, a hand gives way before a line is set smaller):
+  // before any line is set smaller the foot rule RISES into the room the body leaves empty, only as far as the
+  // feet need, never higher than the body's own end and the file's own room under it. Where that is not enough
+  // the rule stands risen as far as it may, and the lines are set smaller under it. To undo: `rise` stays 0.
+  let rise = 0;
+  if (over(lower)) {
+    rise = lower.end - room;
+    lower = layLower(card, p, lines, partner, mount, form, share, rise);
+    if (over(lower)) { rise = Infinity; lower = layLower(card, p, lines, partner, mount, form, share, rise); }
+  }
+  // The largest share that holds (the lead's order of Dec 5, 2026, 6:56 PM MT). The lines take fewer lines as
+  // they are set smaller, and a picture, a rule and a word's least height are not set smaller with them: so the
+  // room's own proportion lands far under the largest share that holds, or creeps and never comes to one. It
+  // only FINDS a share that holds here (then halves, where it has crept); the share kept is searched between
+  // the last share that failed and the first that held, to within `FIT_STEP`.
+  let failed = share;
+  for (let pass = 0; pass < FIT_PASSES && over(lower); pass++) {
+    failed = share;
     share *= (room - lower.from) / (lower.end - lower.from);
-    lower = layLower(card, p, lines, partner, mount, form, share);
+    lower = layLower(card, p, lines, partner, mount, form, share, rise);
+  }
+  if (over(lower)) {
+    // Crept: halves, as many times at the most. Where none holds, the share stays what the proportion came to.
+    let half = share;
+    for (let pass = 0; pass < FIT_PASSES; pass++) {
+      const last = half;
+      half /= HALVES;
+      const tried = layLower(card, p, lines, partner, mount, form, half, rise);
+      if (over(tried)) continue;
+      [failed, share, lower] = [last, half, tried];
+      break;
+    }
+  }
+  while (!over(lower) && failed - share > FIT_STEP) {
+    const between = (failed + share) / HALVES;
+    const tried = layLower(card, p, lines, partner, mount, form, between, rise);
+    if (over(tried)) failed = between; else [share, lower] = [between, tried];
+  }
+  if (seen !== undefined && asFiled !== undefined) {
+    const parts = cardParts(asFiled);
+    seen.push({ card: card.name, share, holds: (at, risen = false) => !over(layLower(asFiled, parts, lines, partner, mount, form, at, risen ? Infinity : 0)) });
   }
   card.children = [...kids(card).filter((k) => !p.body.includes(k) && !p.pictures.includes(k)), ...lower.lines];
   const foot = lower.foot === null ? undefined : p.feet.find((el) => el.text_key?.startsWith('run.card.partner_'));
@@ -548,14 +611,14 @@ function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContex
   strip.children = [...kids(strip).filter((el) => !slots.includes(el)), ...made];
 }
 
-function bindHand(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }): void {
+function bindHand(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') return;
   const cards = [...each(elements)].filter(isCard);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
-  cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), cardTold(state, c)); });
+  cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
   if (state.xp.handQueue.length === 0) for (const el of byKey(elements, 'run.card.queue')) el.hidden = true;
@@ -578,6 +641,16 @@ function bindBanish(elements: LayoutElement[], { state, file }: BindContext & { 
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
   const card = [...each(elements)].find(isCard);
   if (card) bindCard(card, c, state.meta.level.land, formOf([card], file, [...each(elements)].filter(isCard)), isLoan(state, c), cardTold(state, c));
+}
+/**
+ * The hand bound as `bind` binds it, and what the fitting of each card shown came to, in the cards' order. `tell`
+ * is what a pick tells (the rules' door, unless a test hands another to lay a line the build on hand does not
+ * give). A door for the tests and the measures; the page binds by `bind`.
+ */
+export function handFits(elements: LayoutElement[], ctx: BindContext, tell: (state: State, card: HandCard) => CardTold = cardTold): CardFit[] {
+  const seen: CardFit[] = [];
+  if (ctx.state !== null) bindHand(elements, { ...ctx, state: ctx.state }, tell, seen);
+  return seen;
 }
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;

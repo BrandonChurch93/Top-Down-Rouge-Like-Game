@@ -33,9 +33,12 @@ export const GROUND_AND_SHOT: readonly HazardMark['kind'][] = ['boltLine'];
  * hazard is live (keptLane). `lane`: the lead's order of Dec 3, 2026, 7:21 AM MT. `stampede`: his ruling of
  * 8:14 AM MT, "a preview is drawn whole; once its key clears it is cut by your same rule, from the back of
  * the hurt shape; where the hurt shape is the whole lane nothing is cut" (it stands until the lords' builder
- * says what the Stampede's live hurt shape is).
+ * says what the Stampede's live hurt shape is). `chevrons`: the lead's order of Dec 5, 2026, 8:05 PM MT ("a
+ * lane that says chevrons is cut behind as a lane is"; the contract's word, last of DANGER_MARK_KINDS: a
+ * lane told the plan's way A, its shape a lane's). The word is said here beside the type so that the list
+ * holds on a tree whose contract does not name it yet; where the contract names it the two are one.
  */
-export const CUT_BEHIND: readonly HazardMark['kind'][] = ['lane', 'stampede'];
+export const CUT_BEHIND: readonly (HazardMark['kind'] | 'chevrons')[] = ['lane', 'stampede', 'chevrons'];
 
 /** The printed footprint a hazard carries, or null: absent, or `none` ("no mark at all", types.ts l.653). */
 export function printedOf(h: Hazard): HazardMark | null {

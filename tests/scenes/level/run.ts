@@ -2,12 +2,14 @@
 // sink for the parts of the draw table, and a small made-up run (a state moved by hand from tick to tick, with
 // events), the same every time it is made. No module of the rules runs here.
 import config from 'virtual:showcase-config';
+import type { Container } from 'pixi.js';
 import { hashUnit } from '../../../src/core/rng';
 import { settingNumber } from '../../../src/data/index';
 import { addHazard } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DevScene } from '../../../src/scenes/level/dev/demo-state';
+import { CAP_SHOWN, CAP_TURN } from '../../../src/scenes/level/ground-step';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { rowOf } from '../../../src/scenes/level/table';
 import type { PictureSink, ShapeName } from '../../../src/scenes/level/table';
@@ -24,6 +26,24 @@ export function windowPx(name: string): { width: number; height: number } {
 export function aspectOf(name: string): number {
   const w = windowPx(name);
   return w.width / w.height;
+}
+
+/**
+ * The picture that shows the ground looks' one texture (src/scenes/level/ground-cap.ts) for the layer `layer`
+ * of the picture's box `box`: the box's children stand [the cap's turn, the layer, the cap's turn, the cap's
+ * picture]. Throws by name where they stand otherwise.
+ */
+export function capShownOf(box: Container, layer: Container): Container {
+  const kids = box.children as Container[];
+  const at = kids.indexOf(layer);
+  const labels = at < 0 ? [] : [kids[at - 1]?.label, kids[at + 1]?.label, kids[at + 2]?.label];
+  if (labels[0] !== CAP_TURN || labels[1] !== CAP_TURN || labels[2] !== CAP_SHOWN) throw new Error(`About the ground looks' layer the picture's box holds [${labels.join(', ')}], not [${CAP_TURN}, ${CAP_TURN}, ${CAP_SHOWN}]`);
+  return kids[at + 2]!;
+}
+
+/** True for a child of a picture's box that is of the ground looks' cap (its two turns, its picture) and no part of the list. */
+export function ofTheCap(c: Container): boolean {
+  return c.label === CAP_TURN || c.label === CAP_SHOWN;
 }
 
 export interface Part {
