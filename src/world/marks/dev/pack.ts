@@ -72,7 +72,7 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // The Roar's gust by hand (dev/gust-hand.ts): asked of the lay `gust` alone, with `gust`.
   gustOver(asked.lay === 'gust' && asked.gust === true ? state : null);
   // The lane's chevrons by hand (dev/chevron-hand.ts): asked of the lay `lane` alone, and not with `word` false.
-  chevronsOver(asked.lay === 'lane' && asked.word !== false);
+  chevronsOver(asked.lay === 'lane' && asked.word !== false, asked.chevrons);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;

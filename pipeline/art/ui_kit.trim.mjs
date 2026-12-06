@@ -35,6 +35,11 @@
 // a take is not trimmed (that would be a second reduction) and not enlarged: it is made again from the take at
 // the height of its widest draw, which this script gives pieces/make.py under `recut`.
 //
+// A PIECE CUT AGAIN THAT NO LAYOUT LAYS (`RECUT_AS`, KIT 46): a piece a binder lays by code (ui_kit.mjs
+// `LAID_BY_CODE`) in a box as high as another part's has no draw of its own on the page; it is made at the height
+// of that other part's widest draw, in every window the game is shown or recorded in, and its row of `recut`
+// names the part (`as`). So no window lays it in a box larger than its cut.
+//
 // THE PICTURES PAINTED AGAIN LARGER (`REDRAWN`; the lead's ruling of Dec 5, 2026, 5:03 AM MT, (a): "redraw the
 // five met at the page's own Text size (icon.castle, icon.crossed_swords, icon.coin, bar.groove.track with its
 // well mask, bar.escape.track), each at its widest judged draw and no wider"). The reverse of a trim, by the same
@@ -67,6 +72,14 @@ export const RECUT = ['button.seat', 'icon.close', 'icon.guide_arrow', 'icon.qui
 // Until a layout lays it the measure lays it in its stand-in's own box, a button's whole box
 // (ui_kit.base_draws.mjs, HOW `stand-in`), so it is made as high as the tallest of those buttons is drawn: no
 // window can draw it under its cut. From the day a layout lays it, it is made at its own widest draw.)
+/**
+ * The pieces cut again from a take that no layout lays, each with the part beside which its binder lays it, in a
+ * square box as high as that part is drawn. `icon.guide_arrow.elite`, the elite's edge marker (O1629; the lead's
+ * order of Dec 5, 2026, 2:51 PM MT: "at the chest markers height"; src/ui/edge-marker.ts, the elite's marker, a
+ * box as high as the chest's composed marker): the chest's marker's plate, which fills that marker's box
+ * (tests/world/kit/ui_kit.elite_arrow.test.ts holds both).
+ */
+export const RECUT_AS = { 'icon.guide_arrow.elite': 'marker.chest' };
 /**
  * The pictures painted again larger, each with its kept take (the tool's file, untouched, under original/takes/;
  * the words of each call, the model and the measures of each take: assets-src/ui-kit/RECIPE.md, KIT 34).
@@ -189,13 +202,21 @@ export async function planOfKit(root = ROOT) {
     if (row.well_mask) maskOf.set(row.well_mask, { track: name, file: row.file });
   }
   const fileOf = (name) => parts[name]?.file;
-  const recutFiles = new Set(RECUT.map(fileOf));
+  const recutFiles = new Set([...RECUT, ...Object.keys(RECUT_AS)].map(fileOf));
   const recut = {};
   for (const name of RECUT) {
     const row = parts[name];
     const d = row ? draws.get(row.file) : undefined;
     if (!row || !d) throw new Error(`${name}: a piece cut again from its take, and the page draws none of that name`);
     recut[name] = { high: whole(row.size[1] * d.all.scale), scale: d.all.scale, widest: { window: d.all.window, layout: d.all.layout, how: d.all.how } };
+  }
+  // A piece no layout lays: as high as the part it is laid beside is drawn at its widest (the scale is that
+  // part's draw over that part's cut; the piece itself is made at that height, so nothing draws it larger).
+  for (const [name, as] of Object.entries(RECUT_AS)) {
+    const beside = parts[as];
+    const d = beside ? draws.get(beside.file) : undefined;
+    if (!beside || !d) throw new Error(`${name}: a piece cut again as high as ${as} is drawn, and the page draws none of that name`);
+    recut[name] = { high: whole(beside.size[1] * d.all.scale), as, scale: d.all.scale, widest: { window: d.all.window, layout: d.all.layout, how: d.all.how } };
   }
   // The pictures painted again larger: the plan of each, against the record's cut, in the judged windows.
   const redrawn = {};

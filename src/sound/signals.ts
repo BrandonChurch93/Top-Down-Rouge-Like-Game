@@ -6,7 +6,7 @@
 // same order give the same signals, so the riders count a run headless with the table the app counts with.
 import { settingNumbers } from '../data/index';
 import stagesJson from './stages.json';
-import type { DataId, EnemyForm, RunStart, SimEvent } from '../sim/contract/index';
+import type { DataId, EnemyForm, HitKind, RunStart, SimEvent } from '../sim/contract/index';
 import { KEY_JOIN } from './triggers';
 import type { Signal, TriggerName } from './triggers';
 
@@ -51,6 +51,23 @@ const ONE = 1;
 const NONE = 0;
 
 const signal = (trigger: TriggerName, ...parts: string[]): Signal => ({ trigger, key: parts.join(KEY_JOIN) });
+
+/** The word a tick of a status is asked by (src/sim/contract/modules.ts, HitKind: "a tick of a status (Bleed, Burn, Rot and the like)"). */
+const STATUS_TICK: HitKind = 'status';
+
+/**
+ * Whether a hit the rules tell is a tick of a status: "a status sound only when the status takes hold; no
+ * sound for a tick of damage" (game-plan/SOUND.md l.166).
+ * PICK (game-plan/SOUND.md l.166; src/sim/contract/events.ts, enemyHit, which carries no word of the hit's
+ * kind, so a tick of a Bleed or a Burn is told as a blow is): the event is read for the request's own word,
+ * `kind` (EnemyHit.kind of modules.ts), and is a tick when that says 'status'. No sender sets it today, so the
+ * line reads nothing and no cue moves until the contract carries it (the ask is the lead's, the sound's mail
+ * of Dec 5, 2026, 9:00 PM MT). To undo: this function returns false. Should the contract name it otherwise,
+ * the name changes here and nowhere else.
+ */
+export function isTick(event: SimEvent): boolean {
+  return event.type === 'enemyHit' && (event as { kind?: unknown }).kind === STATUS_TICK;
+}
 
 /** A weapon the knight carries for the first time: its loop starts. */
 function carries(memory: SoundMemory, weapon: DataId | null, out: Signal[]): void {
@@ -156,6 +173,8 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       const weapon: DataId | null = event.source === 'enemy' || event.weapon === null ? null : named(memory, event.weapon);
       // A weapon first seen in a hit (a loan, a weapon of a chest) is carried from then.
       carries(memory, weapon, out);
+      // A tick of a status is no blow to the ear (SOUND.md l.166): nothing of a hit is heard in it.
+      if (isTick(event)) break;
       if (event.guarded) {
         // PICK (game-plan/ENEMIES-behaviours.md l.163, and the contract's note on enemyHit: a shield spark and no flinch of
         // the body): a guarded hit sounds as the guard (E050, E051) and not as the body struck.

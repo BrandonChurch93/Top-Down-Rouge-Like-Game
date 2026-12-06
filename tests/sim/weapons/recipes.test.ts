@@ -8,6 +8,7 @@ import type { Fixture } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
+import { BED_VIEW } from './helper';
 
 const cap = settingNumber('rank_cap');
 const pool = catalogue['Armoury and build IDs']!.order.filter((id) => WEAPONS[id] !== undefined);
@@ -15,7 +16,7 @@ const reachable = Object.keys(fusions).filter((id) => WEAPONS[id] !== undefined)
 
 /** A run that carries the given weapons at a rank, and nothing else. */
 function carrying(items: string[], rank: number): Fixture {
-  const fx = makeFixture({ modules: { weapons } });
+  const fx = makeFixture({ start: { fieldZoomStart: BED_VIEW }, modules: { weapons } });
   fx.state.build.weapons = items.map((item) => ({ item, rank, form: 'base' as const, since: fx.state.clock.tick, own: {} }));
   weapons.rebuild(fx.state, fx.ctx);
   fx.ctx.takeEvents();

@@ -7,7 +7,7 @@
 // two walled shapes). Every expected number is read from the data or from the state; none is typed.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { solidCapsule } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, solidCapsule } from '../../../src/sim/contract/index';
 import type { Bounds, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { MAP_GATE, MAP_WALL, MAP_WALL_IDS, mapWallDepthL, shakeNumbers } from '../../../src/scenes/level/kinds';
@@ -46,7 +46,8 @@ interface Laid { window?: string; share?: number; zoom?: number }
 
 /** The demo state with the legal ground given and the view put by its middle. */
 function scene(bounds: Bounds | null, at: (v: State['view']) => { x: number; y: number }, laid: Laid = {}): { state: State; walls: DrawItem[]; list: DrawItem[] } {
-  const dev = demoScene(aspectOf(laid.window ?? PHASE_1_WINDOWS[0]));
+  // The bed is laid at the window itself, by name; a test of a zoom lays its own over it (`laid.zoom`).
+  const dev = demoScene(aspectOf(laid.window ?? PHASE_1_WINDOWS[0]), undefined, ZOOM_NONE);
   const state = dev.state;
   if (bounds) state.field.bounds = bounds;
   else delete state.field.bounds;
