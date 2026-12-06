@@ -67,6 +67,8 @@ export const CLIP_ROUTES = ['returning'];
  * and second; it is then opened as the walk opens it. A clip is of a run, or of a `route` (CLIP_ROUTES): the
  * built page pressed on through the menus into a level, which needs its window, its route, its seed (of the
  * run the route begins) and its length, and names no level, second or replay of its own.
+ * A clip of a route may name a `ride`: the path of a replay by whose tape its level is ridden (tools/views.mjs,
+ * routeSource); with none, nothing is steered in the level.
  * @param {{ name: string, kind: string, view: object | null }} entry
  * @param {string[]} windows the names of the config's windows
  */
@@ -101,8 +103,10 @@ export function viewLacks(entry, windows) {
     for (const word of ['level', 'second', 'replay']) {
       if (view[word] !== undefined && view[word] !== null) lacks.push(`no ${word} (a clip of a route begins at the route's first screen and enters the level the app opens)`);
     }
+    if (view.ride !== undefined && view.ride !== null && typeof view.ride !== 'string') lacks.push('ride as the path of a replay (the ride its level is ridden by), or none');
     return lacks;
   }
+  if (view.ride !== undefined && view.ride !== null) lacks.push('no ride (a ride steers the level of a clip of a route; a view of a replay is its replay as it runs)');
   if (!Number.isInteger(view.seed)) lacks.push('seed');
   if (typeof view.level !== 'string') lacks.push('level');
   if (!isNumber(view.second) || view.second < 0) lacks.push('second');

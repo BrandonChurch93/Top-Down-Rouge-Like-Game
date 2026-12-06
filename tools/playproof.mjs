@@ -849,6 +849,16 @@ function needControl(controls, id, what) {
  * controls) for every picture the proof draws, and a count of its events. `look` gives the screen and its
  * controls afresh; a press gives false when the control went or takes no press by the time the focus is there.
  */
+/**
+ * The finger of the play proof for a tool that rides a page by a tape of its own (the level of a clip of a
+ * route, tools/views.mjs): the touch device below as it stands, with its steer(x, y), press(control) and
+ * rest(). `grid` is the rules' steering grid, `stick` what stickRules gives of them.
+ * @param {{ page: import('playwright-core').Page, cdp: { send: (method: string, params: object) => Promise<unknown> } }} opened
+ */
+export function fingerDevice(opened, grid, stick) {
+  return driver('touch', opened, grid, stick);
+}
+
 function driver(input, { page, cdp }, grid, stick, settle = null) {
   const sent = { events: 0 };
   // The focus of the keys and the controller is read from the page (window.showcase.focus(), a thin call onto

@@ -192,7 +192,7 @@ describe('the level of a route\'s clip, ridden by the tape of a ride', () => {
     const source = routeSource({ count: HOLD + 2 + HAND, hold: HOLD, handHold: HAND, most: MOST, look: page.look, press: page.press, advance: page.advance, ride: rideOf(page, []) });
     expect(await clipOf(source, 100)).toEqual([...times(HOLD, 'menu main'), 'level step 0', ...times(HAND, 'hand h1 step 1'), 'level step 2']);
     expect(page.picks).toEqual([{ step: 1, position: 0 }]);
-    expect(source.ridden().hands).toEqual([{ hand: 'h1', step: 1, stood: 1, added: HAND - 1, pickedAt: 1, position: 0 }]);
+    expect(source.ridden()?.hands).toEqual([{ hand: 'h1', step: 1, stood: 1, added: HAND - 1, pickedAt: 1, position: 0 }]);
   });
 
   it('ends on a hand still held where the clip is full before its time is up, with no pick', async () => {
@@ -200,7 +200,7 @@ describe('the level of a route\'s clip, ridden by the tape of a ride', () => {
     const source = routeSource({ count: HOLD + 3, hold: HOLD, handHold: HAND, most: MOST, look: page.look, press: page.press, advance: page.advance, ride: rideOf(page, []) });
     expect(await clipOf(source, 100)).toEqual([...times(HOLD, 'menu main'), 'level step 0', 'hand h1 step 1', 'hand h1 step 1']);
     expect(page.picks).toEqual([]);
-    expect(source.ridden().hands).toEqual([{ hand: 'h1', step: 1, stood: 1, added: 1, pickedAt: null, position: null }]);
+    expect(source.ridden()?.hands).toEqual([{ hand: 'h1', step: 1, stood: 1, added: 1, pickedAt: null, position: null }]);
   });
 
   it('refuses by name a screen of the level that is neither the ride nor a hand, and a hand hold that is no whole number above 0', async () => {
