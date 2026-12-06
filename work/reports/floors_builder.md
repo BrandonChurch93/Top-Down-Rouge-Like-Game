@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## Dec 6, 2026, 1:44 PM MT: A TWIN IS COUNTED BY THE OUTLINE TOO (the lead's word of 11:59 AM MT: "the test that counts a twin by outline is your row after it, red first"); and how T53's hand-in 111bb7b3 ended. Not in T53
+## Dec 6, 2026, 1:14 PM MT (first written as 1:44 PM, typed before the clock was read; mended 1:15 PM): A TWIN IS COUNTED BY THE OUTLINE TOO (the lead's word of 11:59 AM MT: "the test that counts a twin by outline is your row after it, red first"); and how T53's hand-in 111bb7b3 ended. Not in T53
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
