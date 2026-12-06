@@ -30,6 +30,9 @@ so the stills are asked held still (pack-state.ts, `still`), and the tool holds 
 floor's, pixel for pixel: no still may differ from it anywhere but in the box the tell's last tick differs
 in, `GROW` pixels more. (The painted fan is wider than the card's reach by the rider's body: the box is read
 from the picture, not reckoned.)
+THE FLOOR SEEN THROUGH (STATED): for each picture and place, the spread of brightness in the place (the
+floor's own grain: the standard deviation of the pixels' luma) as hundredths of the bare floor's there: 100,
+the floor's grain whole; 0, a slab of one colour.
 Every number is read from the pictures or from FACTS.json; none is a number of the game.
 Reads PIL and numpy.
 """
@@ -102,6 +105,8 @@ def main():
     ap.add_argument("--tree", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--moments", default="0,50,100")
+    ap.add_argument("--live", default="at the plan's strength of a filled front", help="the words for the strength of the part crossed in the kept look, as the tree lays it")
+    ap.add_argument("--name", default="", help="words set into the file's name after the window")
     a = ap.parse_args()
     facts = json.load(open(os.path.join(a.stills, "FACTS.json")))
     if facts.get("set") != "kept":
@@ -160,6 +165,8 @@ def main():
     if told[0] < box[0] or told[1] < box[1] or told[2] > box[2] or told[3] > box[3]:
         raise SystemExit(f"{WHO}: the cut {box} does not hold the painted fan {told}")
     mean = {shot: {name: pics[shot][mk].mean(axis=0) for name, mk in masks.items()} for shot in shots}
+    luma = lambda px_: px_ @ np.array([0.2126, 0.7152, 0.0722])  # noqa: E731
+    grain = {shot: {name: 100.0 * float(luma(pics[shot][mk].astype(np.float64)).std()) / max(float(luma(pics["floor"][mk].astype(np.float64)).std()), 1e-9) for name, mk in masks.items()} for shot in shots}
     off = {shot: {name: apart(mean[shot][name], mean["floor"][name]) for name in masks} for shot in shots}
     two = {shot: apart(mean[shot]["near"], mean[shot]["far"]) for shot in shots}
 
@@ -181,7 +188,7 @@ def main():
 
     first, half = f"{moments[0]:02d}", f"{moments[len(moments) // 2]:02d}"
     fell = {look: apart(mean["filled-100"]["far"], mean[f"{look}-{first}"]["far"]) for look in ("crossed", "kept")}
-    said_of = {"crossed": "THE LOOK OF TODAY (the core on the part crossed alone)", "kept": "THE LOOK THAT KEEPS THE TELL'S FILL (the tell's last fill on the whole fan, the part crossed at full over it)"}
+    said_of = {"crossed": "THE LOOK OF TODAY (the core on the part crossed alone)", "kept": f"THE LOOK THAT KEEPS THE TELL'S FILL (the tell's last fill on the whole fan, the part crossed {a.live})"}
     head = [
         f"A SWEPT CONE'S STRIKE THAT KEEPS THE TELL'S FILL: {one['name']} ({a.card}), {a.land}, window {a.window} {w} x {h}",
         f"Tree: {a.tree}. HAND-SET on the marks' dev page: no builder writes the word of this look and the game wears the look of today. "
@@ -194,6 +201,8 @@ def main():
         f"DOES THE FILL FALL BACK? The FAR place from the tell's last tick to the strike at {int(first)}: today {fell['crossed']:.1f}, kept {fell['kept']:.1f} (0 is no change).",
         f"HOW FAR THE PART CROSSED STANDS FROM THE REST, the strike at {int(half)}, NEAR against FAR in one picture: today {two['crossed-' + half]:.1f}, kept {two['kept-' + half]:.1f}; "
         f"on the bare floor the two places stand {two['floor']:.1f} apart, at the tell's last tick {two['filled-100']:.1f}.",
+        f"THE FLOOR SEEN THROUGH (the floor's grain kept in a place, hundredths of the bare floor's): at the tell's last tick {grain['filled-100']['near']:.0f}; "
+        f"the strike at {int(half)}, the part crossed: today {grain['crossed-' + half]['near']:.0f}, kept {grain['kept-' + half]['near']:.0f}; the rest: today {grain['crossed-' + half]['far']:.0f}, kept {grain['kept-' + half]['far']:.0f}.",
     ]
     for line in head[5:]:
         print(f"{WHO}: {line}")
@@ -220,7 +229,7 @@ def main():
             else:
                 pastes.append((Image.fromarray(cut(shot)), x, y))
             cy = y + ch + 4
-            for j, c in enumerate([cap, f"from the floor: NEAR {off[shot]['near']:.1f}, FAR {off[shot]['far']:.1f}; NEAR from FAR {two[shot]:.1f}"]):
+            for j, c in enumerate([cap, f"from the floor: NEAR {off[shot]['near']:.1f}, FAR {off[shot]['far']:.1f}; NEAR from FAR {two[shot]:.1f}; floor's grain kept: NEAR {grain[shot]['near']:.0f}, FAR {grain[shot]['far']:.0f}"]):
                 for part in wrap(probe, c, f_s, cw):
                     blocks.append((x, cy, part, f_s, INK if j == 0 else DIM))
                     cy += f_s.size + 4
@@ -235,7 +244,7 @@ def main():
         d.text((x, yy_), text, font=f, fill=ink)
     os.makedirs(a.out, exist_ok=True)
     window = {"wide": "computer", "phoneUpright": "upright phone"}.get(a.window, a.window)
-    out = os.path.join(a.out, f"Dusk Knight - swept cone strike that keeps the fill {a.card} {a.land} {window} hand-set - {sheet.width}x{sheet.height}.png")
+    out = os.path.join(a.out, f"Dusk Knight - swept cone strike that keeps the fill {a.card} {a.land} {window}{' ' + a.name if a.name else ''} hand-set - {sheet.width}x{sheet.height}.png")
     sheet.save(out, optimize=True)
     print(f"{WHO}: wrote {out} ({os.path.getsize(out)} B)")
 
