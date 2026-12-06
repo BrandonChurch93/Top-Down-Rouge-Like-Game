@@ -1,5 +1,71 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 11:50 AM MT: T53 HAND-IN 4: THE REACH BUILT (the Greatsword's fill, the Lance's band; the lead's ruling of 10:35 AM MT), main 7e5612b0 merged in; the build's sheet (eight pages) and four films
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 11:50 AM MT (clock read 11:48 AM). Start 2:32 AM MT, Dec 3; 4,877 working minutes at 11:49 AM. Takes: 36 made in all (STATED from my own notes), none new: the fill and the band are drawn shapes of one colour, no picture of a pack. Free disk 2.7 GB (under 3 GB, said once before; worked with: one film's pictures at a time, each thrown away when its film was set).
+
+- THE SHA: the commit that holds this entry, on `agent/world-effects`; its full sha is in the mail. It is ONE sha over main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee, merged in by `git merge` (aa5b92a9a; no rebase, no force). It holds hand-in 3 (a817a5af) and all after it.
+- `src/data/MANIFEST.json` DOES NOT MOVE (no difference from main's). I commit nothing under public/assets/ and not packs.json. No new frame for any pack: the count of land 1 does not move by this hand-in.
+- WHAT MOVED THAT THE GAME LOADS, since hand-in 3: `src/world/effects/reach.ts` (new: `greatswordReach`, `lanceBand`, `keptLeft`, the picks in `REACH`), `weapons.ts`, `starters.ts`, `index.ts` (the register's lines: the Greatsword's sector in the state `reach`; the Lance's capsule), `dev/dev.ts` and `dev/still.mjs` (the page: the stand-in twin, `--reachstate`, `--reachfilm`). Tests: `tests/world/effects/reach.test.ts` (23, red first: bd150a1f7, then the red of `least`), `weapons.test.ts`.
+- MEASURED on the merged head (aa5b92a9a, and again on the head with the sheet; no file under src/ or tests/ moved between them): `GIT_NO_LAZY_FETCH=1 npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 35 files, 601 passed, 0 failed, 0 skipped, 5 expected fail (the 0.67 start view and its kin, under their names). `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0 (on aa5b92a9a).
+- NOT RUN: the whole `npm test` (the lead's rule of 3:36 AM); my painter on the scene builder's d3af5865 (his rows 1 and 2): the stills and the films list the reach by the page's stand-in, as a Pyre ring is listed.
+- THE ORDER, said again: the scene's row 1 on a main WITHOUT this sha (or fc2a17ef or later) paints the cut a second time under the bodies. This sha rides with or before his. Until his row is on a main the game lays NO fill (nothing lists the state `reach`); the Lance's band is laid today, for the lane's own item, and fades over the 6 steps this main keeps a shape; under his row 2 it fades over 8 or 9 with no change of mine. The stand-in (`withReachTwins`, `effectsDev.reach('ground')`) comes out when his row is on a main.
+
+### What was built, against the ruling
+
+- (a) GREATSWORD: the rules' wedge filled with the cut's pale steel (0xe4ecf6, no rim, no red) at 0.32 where its sixteen layers lie over each other; every layer INSIDE the rules' wedge; the sides come up over 0.12 rad (each layer the wedge narrowed by 0.06 rad and turned a little: the scene makes one shape for each half angle, so the layers of a fill wear ONE half angle), the rim over 0.12 of the radius. Whole from the first live step, it goes out with the cut's light (the same share, `lightLeft`) and is never laid after it. It reads no setting of the player (my PICK: it says where the blow lands; the cut's light is what Effect brightness dims).
+- (b) LANCE: a pale band of the lane's own width from the lane's near end as far as the point has gone, at three quarters of the fill's strength (my PICK, `REACH.band`; the bound is "no stronger"), laid for the lane's own item: where the scene keeps the lane after its last live tick the band lies and fades evenly over the kept steps. Nothing in the wind-up.
+- (c) HATCHETS: untouched.
+- A FAULT FOUND BY MEASURE AND CURED (red first): a fading fill laid in sixteen layers each weaker than the glass can hold went out BLUE and then to nothing (step 10 on the darkest floor: red, green, blue lifted by 0.0, 0.1, 14.7 of 255, where one layer of that strength lifts 4.1, 7.9, 18.0), and the Lance's last kept step laid no paint. Cure: `REACH.least` 0.02, no layer weaker; a fading fill wears fewer layers, down to one. After it, step 10: 3.9, 7.5, 16.8 on the computer's darkest floor (the others in the json).
+
+### The sheet: `assets-src/fx-greatsword/proof/`, by `assets-src/fx-greatsword/build_sheet.py` (numbers: `build-measures.json`)
+
+Eight pages, each BEFORE beside THE BUILD (the Greatsword's also beside the first sheet's ruled fill), a floor and a window a page, 100 percent and 300 percent crops; named `Dusk Knight - Where his weapons strike, the build, <weapon>, before beside the build, <floor>, <window> - main fe55e8f6 - <W>x<H>`:
+
+- Greatsword, darkest floor, computer 1263x3686 png (2,322,291 B); palest floor, computer 1272x3664 png (2,359,028 B); darkest floor, upright phone 1488x4716 jpg (2,584,106 B); palest floor, upright phone 1488x4046 jpg (2,786,629 B).
+- Lance, darkest floor, computer 1380x3050 png (2,304,810 B); palest floor, computer 1380x3002 png (2,493,469 B); darkest floor, upright phone 1446x4403 jpg (2,710,472 B); palest floor, upright phone 1146x4236 jpg (2,357,429 B).
+- The four upright phone pages are JPG (quality 92, one at 88, full colour): as PNG they pass 3,000,000 B. The stills they are cut from are PNG.
+- The stills are of the tree 08496e4f (main fe55e8f6 in it), the same ride and blow as the first sheet's; the merge moved no file of mine. The films and the probe are of the merged tree (main 7e5612b0).
+
+MEASURED by the script before it wrote (it dies otherwise):
+
+- THE STILLS DIFFER: every still set beside another differs from it on the cut shown, by 10,530 px at the least over the eight pages; the pairs that are one picture are named on their rows (the Greatsword once its light is gone; the Lance in its tell).
+- THE WEDGE at step 1, read on the still: radius offset 0.000 to 0.005 L (0 wanted), half angle 55.10 to 55.27 degrees of 55.0, 37 to 100 px changed outside the wedge (the edge's antialiasing, as on the first sheet).
+- ITS STRENGTH where the floor shows clear: 0.3016 and 0.3143 on the computer (darkest, palest), 0.3143 on the phone's palest floor (0.32 wanted; the first sheet's fill reads 0.2995, 0.3121, 0.3121 there by the same reading); 0.175 on the phone's darkest floor, where blood and sparks lie over the place read. The rise on the floor is the first sheet's to half a level of 255.
+- NO RULED LINE: the rim comes up over 20 to 27 px with 0.021 to 0.024 of strength a pixel at the most (the first sheet's: three steps of 0.10). A side near him (0.2 to 0.4 of the radius) over 6 px (computer, palest floor; 0.066 a pixel at the most) and 9 px (phone, darkest; 0.044); far out (0.5 to 0.8) over 17 px (phone, darkest; 0.024). Where bodies, blood or sparks cover the edge the script writes None: the sides on the computer's darkest floor and on the phone's palest are NOT READ.
+- UNDER THE BODIES: in the middles of the bodies that stand in the wedge the build changes as many pixels as the first sheet's fill did (0 on the darkest floor; 47 of 1,148 and 119 of 2,105 on the palest: their soft shadows and the floor between their limbs).
+- GONE WITH THE CUT'S LIGHT: the fill is 0 px at every step where the cut's paint is 0 px (steps 12 and 14 on the darkest floor, where a hand stood the world; step 14 on the palest).
+- WITH NO REACH LISTED THE BUILD IS THE GAME OF BEFORE: the Greatsword's `today` stills are byte for byte the first sheet's (4 of 4 on each page).
+- THE BAND: half width offset -0.001 to 0.005 L (0 wanted) at every step it is drawn; it ends at the lane's far point and the round end past it (the lane's half width), inside the rules' shape; 0 px in the tell; paint at the last kept step (19); 0 px at steps 20 and 22. Its strength where the floor shows: 0.21 at the most (0.24 wanted: three quarters of 0.32), and never over the Greatsword's fill of that floor and window.
+- HELD ON THE FLOOR, read on the pictures (the floor's own travel between two stills found by laying them over each other): among the kept steps the lane's near end lies under 3 px, its far end under 5 px, from where it lay at the first kept still (the numbers of each page are on the page; the far end's rest is the view's roll under the shake, read as the angle the item is drawn at). Against the LAST LIVE still it lies a tick of his ride away (about 7 px on the computer): the stills and films are drawn at the start of the in-between of two ticks, so a body is drawn where it stood a tick before. THE PROBE drawn at the end of the in-between (one window, one floor) shows the kept lane beginning at his drawn place to 0.16 px where he stands where he stood: no step at the hand-over.
+
+### The films (not committed; mailed)
+
+One picture a step of the scene from tick 900, the page's own rider steered at the nearest bodies; set at 60 a second, true speed and then a quarter, two passes to a size (libx264, bt709):
+
+- Greatsword's fill, palest floor, computer 1920x1080: 240 steps (ticks 901 to 1120, six cuts, the world stood 20 of the steps under a hand), 20.0 s, 2,793,318 B.
+- Greatsword's fill, darkest floor, upright phone 1180x2556 (1179 padded by one column of black): 200 steps (ticks 901 to 1080, five cuts, stood 20), 16.7 s, 2,872,313 B.
+- Lance's band, darkest floor, computer 1920x1080: 240 steps (ticks 901 to 1140, three thrusts), 20.0 s, 2,675,703 B.
+- Lance's band, palest floor, upright phone 1180x2556: 200 steps (ticks 901 to 1100, three thrusts), 16.7 s, 2,859,947 B.
+- I CANNOT WATCH A FILM AT SPEED. LOOKED AT: three pictures of the first film and two of the third, cut from the films themselves (the fill and the band are there after the squeeze). Everything of motion is UNKNOWN to me: the whole-at-once start, the fade, whether the band is long enough to be seen. The films are squeezed hard to stay under 3,000,000 B (about 1.1 to 1.4 Mbit a second): fine grain of the floor is lost in them; the pages hold the true pixels.
+
+### My own list of faults (by the kinds of kit/FAULTS.md; no picture gets a number); whole in `faults/build.txt` and on the pages
+
+- Greatsword. Visible seam or edge: no ruled line at 300 percent, but close to the knight a side comes up over 6 to 9 px only and still reads as a soft straight boundary. Empty or unfinished area: on the pale paving the fill lifts the floor little and from step 8 is hard to tell from the cut's own light. One thing reads as another: in a crowd the flashes, sparks and blood of the felled lie over most of the wedge, and what shows between them can read as dust of the fight; I do not read it as a danger mark. Flicker or pop: whole at once on the first step; at speed UNKNOWN. Does not match the approved picture: no approved key shows a reach.
+- Lance. Empty or unfinished area: faint by the bound; on pale paving at 100 percent I find it only beside the picture of before. One thing reads as another: a thin bright thrust over a wide pale strip do not read as one thing. Motion: the step of a tick on the stills is the page's (the probe); what the game's own loop shows is UNKNOWN. Flicker or pop: 6 kept steps on this main, 8 or 9 under the scene's row; long enough at speed UNKNOWN.
+
+### PICKS (each with its file and line)
+
+- `src/world/effects/reach.ts` REACH: `alpha` 0.32 and `colour` 0xe4ecf6 (RULED); `layers` 16, `least` 0.02, `softR` 0.12, `softRad` 0.06, `band` 0.75, `bandLayers` 12, `bandSoft` 0.5 (mine). No length and no time of the game is typed: the radius, the half angle, the lane, its half width and the ticks are the item's own.
+- MY PICK on the look: keep the build as it stands and let the film settle it. If a side near him reads as a line in play: widen `softRad`, one setting. If the band is not found on paving: the bound allows it up to the fill's strength (`band` 1), one setting.
+
+### NOT DONE, UNKNOWN
+
+- NOT DONE: the iPad and the sideways phone; the evolved Greatsword's round cut on a sheet (the code has it: no side, the rim alone softened; held by a test, not looked at); the stand-in's removal (waits on the scene's row on a main); the Level Up drawers (ruled 11:42 AM: next).
+- UNKNOWN: everything at speed; what the game's own loop draws between two ticks at the lane's hand-over; the sheets builder's MEASURED pack answer for hand-in 3 (not yet come).
+
 ## Dec 6, 2026, 11:00 AM MT: THE LEVEL UP SHEET, MY PAINT AGAINST THE SCHEDULE'S SHARES (the lead's order of 10:18 AM MT): two pages, moving beside Reduce Motion (NO FILE THE GAME LOADS MOVED)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
