@@ -157,19 +157,15 @@ function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, 
     partner === null ? [] : [lineOf(text, `${name} evolve line`, partner)],
   ];
   // PICK D2 (rule 4, "the sheet over the card"; point 17 of the planning's mail, "the full text opens over it"):
-  // the sheet is as wide as its card where every line holds in the lines its pattern is set for, else as wide
-  // as the hand (from the first card's left to the last card's right, as the planning's detail strip is as
-  // wide as the row); it begins at the card's top and is as tall as its lines; it stays on the page.
-  const cards = elements.filter(isCard).map((el) => el.box as Box | undefined).filter((b): b is Box => b !== undefined);
-  const handLeft = Math.min(card.box[X]!, ...cards.map((b) => b[X]));
-  const handWide = Math.max(card.box[X]! + card.box[W]!, ...cards.map((b) => b[X] + b[W])) - handLeft;
-  let wide = card.box[W]!;
-  let lines = groups();
-  let laid = stack(lines, wide, p.pad, file);
-  if (laid.over && handWide > wide) { wide = handWide; lines = groups(); laid = stack(lines, wide, p.pad, file); }
+  // the sheet is as wide as its card and each line takes the lines its words need in it; it begins where the
+  // card does with its tags (so no half of a tag shows over it) and is as tall as its lines; it stays on the page.
+  const wide = card.box[W]!;
+  const lines = groups();
+  const laid = stack(lines, wide, p.pad, file);
   const page = pageOf(elements);
-  const x = kept(kept(card.box[X]! + (card.box[W]! - wide) / HALVES, wide, handLeft, handWide), wide, page[X], page[W]);
-  const sheet: LayoutElement = { name, box: [x, kept(card.box[Y]!, laid.height, page[Y], page[H]), wide, laid.height], role: READ, children: lines.flat() };
+  const x = kept(card.box[X]!, wide, page[X], page[W]);
+  const top = card.box[Y]! + Math.min(0, ...kids(card).filter((el) => el.hidden !== true && el.box !== undefined).map((el) => el.box![Y]!));
+  const sheet: LayoutElement = { name, box: [x, kept(top, laid.height, page[Y], page[H]), wide, laid.height], role: READ, children: lines.flat() };
   if (card.part !== undefined) sheet.part = card.part;
   if (card.slice_pt !== undefined) sheet.slice_pt = card.slice_pt;
   return sheet;
