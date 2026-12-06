@@ -12,7 +12,7 @@
 // the scene and the screen read of the hazard (its kind for the edge cue) is not touched.
 // No file of the game reads this one.
 import type { WorldItem, WorldPainter } from '../../../contracts/world';
-import { CHEVRON, REDUCE_MOTION_BIT } from '../numbers';
+import { CHEVRON, REDUCE_MOTION_BIT, TRACK } from '../numbers';
 import { overOwnMark } from './own-mark';
 
 /** The looks a sheet asks by name, and the painter's word of each (numbers.ts, CHEVRON: no word is typed here). */
@@ -25,6 +25,9 @@ const LOOKS: Readonly<Record<string, string>> = {
   'train.filled': `${CHEVRON.train}.${CHEVRON.asFilled}`,
   'train.threes': `${CHEVRON.train}.${CHEVRON.asFilled}.${CHEVRON.asThrees}`,
   'train.lead': `${CHEVRON.train}.${CHEVRON.asFilled}.${CHEVRON.asLead}`,
+  // Not a chevron: a Bolt line asked to wear its track by name (numbers.ts, TRACK; track.ts), for the sheet of
+  // the Bolt's track (the lay `lane`, the lane `fan`): the same hand, the painter's other unasked child.
+  track: `${TRACK.word}.${TRACK.asTrack}`,
 };
 
 /** The painter's word of a look the page is asked by name; a name it does not hold is a fault of the asker. */

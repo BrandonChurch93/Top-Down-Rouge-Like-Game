@@ -20,6 +20,17 @@
 //     runLane and layTell): from the body's front along the locked aim, as wide as the body's hurt radius
 //     twice, the Charge's length long (no ring wall and no solid stands here), the hazard the capsule that
 //     lies in the lane and its mark the card's rectangle (the kind `lane`), its maker the body.
+//   'fan': an elite Skirmisher's Fan Shot (ENEMIES-behaviours.md l.255: "0.92 s for three separate Bolt lines
+//     rising together: centre, 18 degrees left and 18 degrees right"; l.257: "three disks ..., 0.22 L
+//     diameter each, 5.00 L maximum travel"), the first Bolt lines a player of land 1 meets (its Skirmisher
+//     is the Brigand Crossbowman, l.688), for the sheet of the Bolt's track (GAME-PLAN-settings.md l.150 to
+//     l.159; the lead's word of Dec 5, 2026, 1:19 PM MT: "the Bolts track red first, a sheet to me first").
+//     Laid as the Skirmisher's hand lays its lines (src/sim/enemies/skirmisher.ts, startTell and rayShape:
+//     a capsule a ray from its maker's place, as wide as the shot, the shot's reach long; no wall and no
+//     ridge stands here), each a hazard of its own that is spent on the tick its tell ends. HAND-SET, AND
+//     NOT AS THE GAME PRINTS IT TODAY: that hand writes no `mark` and no `tellAt` on its lines, so the scene
+//     tells the painter no kind of them; here each line prints the kind `boltLine` with its own capsule
+//     from the tick its tell began, as an elite's shot does (src/sim/enemies/elites/play.ts).
 // Every size and time is the data's, by the names those read them by. No strength is written and no
 // hand's own bag: the page runs no rules and hurts nobody. The tell is `share` run at the still (the tick
 // its tell began is written: Hazard.tellAt, which the scene reads the share from).
@@ -30,16 +41,18 @@ import { addHazard, shapeBox } from '../../../sim/contract/index';
 import type { DamageClass, Hazard, State, Vec } from '../../../sim/contract/index';
 import { laneBox, laneTold } from '../../../sim/boss/lane';
 import { classOf, num } from '../../../sim/enemies/reads';
+import { rayBearings } from '../../../sim/enemies/skirmisher';
 
 const CUT_IN = 'Cut-in, Pack Flanker';
 const SWEEP = 'Crow Sweep, Carrion Crow-Swarm event only';
+const FAN = 'Fan Shot, elite Skirmisher';
 
-export type LaneWhich = 'charge' | 'stampede' | 'breaker';
+export type LaneWhich = 'charge' | 'stampede' | 'breaker' | 'fan';
 
 /** The Breaker Charge as the fight's kit names it (src/sim/boss/kit.ts, breaker.charge: its name, its code and its class). */
 const BREAKER = { name: 'Breaker Charge', code: 'B1', cls: 'Heavy' as DamageClass } as const;
 
-export interface LaneCard { name: string; cls: DamageClass; wideL: number; tellS: number; strikeS: number; kind: 'lane' | 'stampede' }
+export interface LaneCard { name: string; cls: DamageClass; wideL: number; tellS: number; strikeS: number; kind: 'lane' | 'stampede' | 'boltLine' }
 
 /** The card of a lane, as the data holds it; a Cut-in's and a Breaker Charge's length besides (a crossing's is the window's). */
 export function laneCardOf(which: LaneWhich): LaneCard & { reachL: number } {
@@ -49,6 +62,9 @@ export function laneCardOf(which: LaneWhich): LaneCard & { reachL: number } {
   if (which === 'breaker') {
     const long = settingNumber('breaker.charge.length_L');
     return { name: BREAKER.name, cls: BREAKER.cls, wideL: settingNumber('enemy_boss_hurt_radius_L') * 2, tellS: settingNumber('breaker.charge.tell_s'), strikeS: long / settingNumber('breaker.charge.pace_L_per_s'), reachL: long, kind: 'lane' };
+  }
+  if (which === 'fan') {
+    return { name: FAN.split(',')[0]!.trim(), cls: classOf(FAN), wideL: num(FAN, 'shotDiameter_L'), tellS: num(FAN, 'tell_s'), strikeS: num(FAN, 'shotTravel_s'), reachL: num(FAN, 'shotReach_L'), kind: 'boltLine' };
   }
   return { name: SWEEP.split(',')[0]!.trim(), cls: classOf(SWEEP), wideL: num(SWEEP, 'laneWidth_L'), tellS: settingNumber('ev_stampede_warn_s'), strikeS: 0, reachL: 0, kind: 'stampede' };
 }
@@ -71,7 +87,13 @@ export interface LaneAsk {
   maker: number;
 }
 
-export interface LaneLaid { from: Vec; to: Vec; half: number; hazard: Hazard }
+export interface LaneLaid { from: Vec; to: Vec; half: number; hazard: Hazard; ends?: Vec[] }
+
+/** The far ends of a fan's lines from `from` along `way`, the centre first, as the Skirmisher's hand takes its bearings. */
+export function fanEnds(from: Vec, way: number): Vec[] {
+  const long = num(FAN, 'shotReach_L');
+  return rayBearings(FAN, { x: Math.cos(way), y: Math.sin(way) }).map((d) => ({ x: from.x + d.x * long, y: from.y + d.y * long }));
+}
 
 /** Lay the lane into a state, in its tell at the share asked or in its strike's first tick. */
 export function layLane(state: State, ask: LaneAsk): LaneLaid {
@@ -91,6 +113,18 @@ export function layLane(state: State, ask: LaneAsk): LaneLaid {
       mark: { kind: 'lane', shape: laneBox(lane), from: began },
     });
     return { from: { ...ask.from }, to, half: card.wideL / 2, hazard };
+  }
+  if (ask.which === 'fan') {
+    const ends = fanEnds(ask.from, ask.way);
+    const lines = ends.map((end) => {
+      const line = { kind: 'capsule' as const, x0: ask.from.x, y0: ask.from.y, x1: end.x, y1: end.y, r: card.wideL / 2 };
+      return addHazard(state, {
+        ownerId: ask.maker, owner: 'enemies', attack: card.name, class: card.cls, phase: 'tell',
+        shape: line, tellAt: began, liveAt, endAt: liveAt, once: true, own: {},
+        mark: { kind: 'boltLine', shape: { ...line }, from: began },
+      });
+    });
+    return { from: { ...ask.from }, to: ends[0]!, half: card.wideL / 2, hazard: lines[0]!, ends };
   }
   const shape = shapeBox(ask.from.x, ask.from.y, to.x, to.y, card.wideL / 2);
   const hazard = addHazard(state, {

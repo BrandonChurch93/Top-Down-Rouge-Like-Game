@@ -16,7 +16,7 @@ import { blockCard, layBlock } from './block-lay';
 import { callCard, layCall } from './entry-lay';
 import type { EntryHow } from './entry-hand';
 import { layRoar } from './gust-lay';
-import { laneCardOf, layLane } from './lane-lay';
+import { fanEnds, laneCardOf, layLane } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
 import { layAid } from './aid-lay';
 import { throughView } from '../../../sim/enemies/crow';
@@ -51,6 +51,22 @@ export function placeOgre(state: State, x: number, y: number): Enemy {
     pos: { x, y }, prev: { x, y }, vel: { x: 0, y: 0 },
     radius: settingNumber('enemy_boss_body_radius_L'), hurtRadius: settingNumber('enemy_boss_hurt_radius_L'),
     hp, maxHp: hp, spawnTick: 0, onScreenTick: 0, targetable: true, contact: false, contactClass: 'Hit',
+    slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: {},
+  });
+}
+
+/**
+ * An elite Skirmisher of land 1 in the tell of its Fan Shot (the lay `lane`, the lane `fan`): the Brigand
+ * Crossbowman (game-plan/ENEMIES-behaviours.md l.688), with an elite's radii by name. Its health is not the
+ * data's (no rule reads it here).
+ */
+export function placeCrossbowman(state: State, x: number, y: number): Enemy {
+  const hp = settingNumber('hp_light');
+  return addEnemy(state, {
+    body: 'enemy_la1_brigand_crossbowman', role: 'Skirmisher', hpClass: 'Elite', form: 'elite', owner: 'enemies',
+    pos: { x, y }, prev: { x, y }, vel: { x: 0, y: 0 },
+    radius: settingNumber('enemy_elite_body_radius_L'), hurtRadius: settingNumber('enemy_elite_hurt_radius_L'),
+    hp, maxHp: hp, spawnTick: 0, onScreenTick: 0, targetable: true, contact: false, contactClass: 'Graze',
     slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: {},
   });
 }
@@ -245,7 +261,7 @@ export interface Asked {
  * its half width aside.
  */
 const LANE = {
-  wayWide: 0.04, wayTall: 0.21, middle: { x: -0.08, y: -0.06 }, on: 0.62, riderAside: 3.6,
+  wayWide: 0.04, wayTall: 0.21, middle: { x: -0.08, y: -0.06 }, on: 0.62, riderAside: 3.6, fanAside: 2.4,
   crossing: [[-0.3, 0.3], [-0.05, -0.5], [0.12, 0.1], [0.33, -0.2]],
 } as const;
 
@@ -474,11 +490,16 @@ export function packState(asked: Asked, aspect: number): PackState {
     const near = { x: rider.x + u.y * painted * LANE.riderAside, y: rider.y - u.x * painted * LANE.riderAside };
     // A Breaker's lane lies with its middle on the place asked (a pale or a dark piece of the floor), and the
     // rider is put beside its far end, as far aside as beside a Cut-in's.
-    const placed = which === 'breaker' && asked.place !== undefined ? asked.place : null;
+    // A fan's centre line lies so too, and the rider beside the fan's far end: `fanAside` times as far from the
+    // centre line's as the outer line's end lies (he was aimed at and rode sideways out).
+    const placed = (which === 'breaker' || which === 'fan') && asked.place !== undefined ? asked.place : null;
     const mid = placed ?? (which === 'stampede' ? near : { x: near.x - u.x * long / 2, y: near.y - u.y * long / 2 });
     if (placed) {
-      rider.x = placed.x + u.x * long / 2 - u.y * painted * LANE.riderAside;
-      rider.y = placed.y + u.y * long / 2 + u.x * painted * LANE.riderAside;
+      const far = { x: placed.x + u.x * long / 2, y: placed.y + u.y * long / 2 };
+      const ends = which === 'fan' ? fanEnds({ x: placed.x - u.x * long / 2, y: placed.y - u.y * long / 2 }, way) : [];
+      const aside = which === 'fan' ? Math.max(...ends.map((e) => Math.abs((e.x - far.x) * -u.y + (e.y - far.y) * u.x))) * LANE.fanAside : painted * LANE.riderAside;
+      rider.x = far.x - u.y * aside;
+      rider.y = far.y + u.x * aside;
       state.rider.pos = { ...rider };
       state.rider.prev = { ...rider };
     }
@@ -495,10 +516,15 @@ export function packState(asked: Asked, aspect: number): PackState {
     // A Cut-in's maker stands on its first end; the Ogre stands its hurt radius behind his lane's (the lane
     // begins at his front: src/sim/boss/index.ts, front).
     const ogreAt = { x: from.x - u.x * card.wideL / 2, y: from.y - u.y * card.wideL / 2 };
-    const maker = asked.pack === 'none' || which === 'stampede' ? null : which === 'charge' ? placeHound(state, from.x, from.y, 'elite') : placeOgre(state, ogreAt.x, ogreAt.y);
+    const maker = asked.pack === 'none' || which === 'stampede' ? null : which === 'charge' ? placeHound(state, from.x, from.y, 'elite') : which === 'fan' ? placeCrossbowman(state, from.x, from.y) : placeOgre(state, ogreAt.x, ogreAt.y);
     if (maker) hold(maker);
     const laid = asked.marks !== 'none' ? layLane(state, { which, from, way, long, tick, live, share: asked.share ?? 0, maker: maker ? maker.id : -1 }) : null;
     // The Ogre's act, as the fight's frame writes it: the tell, or the strike's first tick, along the locked aim.
+    if (maker && which === 'fan' && laid) {
+      // The Skirmisher holds its aim through the tell: its facing is the locked centre bearing.
+      const h = laid.hazard;
+      maker.act = { state: 'tell', since: h.tellAt ?? h.liveAt, until: h.liveAt, card: '', dir: { x: u.x, y: u.y } };
+    }
     if (maker && which === 'breaker' && laid) {
       const h = laid.hazard;
       maker.act = { state: live ? 'strike' : 'tell', since: live ? h.liveAt : h.tellAt ?? h.liveAt, until: live ? h.endAt : h.liveAt, card: h.card ?? '', dir: { x: u.x, y: u.y } };
@@ -510,7 +536,8 @@ export function packState(asked: Asked, aspect: number): PackState {
       bodies.forEach((b, k) => hold(which === 'charge' || k % 2 === 0 ? placeHound(state, b.x, b.y) : placeBoar(state, b.x, b.y)));
     }
     // The lane's middle, its first end, the rider's place, then every body on it: the sheet reads the picture there.
-    return { state, tick, at: [mid, from, rider, ...bodies] };
+    // (Of a fan: after the rider the far end of each of its lines, the centre's first.)
+    return { state, tick, at: [mid, from, rider, ...(which === 'fan' ? fanEnds(from, way) : []), ...bodies] };
   } else if (asked.lay === 'trail') {
     const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
     // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.
