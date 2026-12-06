@@ -75,8 +75,9 @@ def main():
             for w in windows:
                 a, b = (Image.open(os.path.join(ROOT, stills[(k, w, floor)]['file'])).convert('RGB') for k in (first, further))
                 D.must_differ(a, b, f'{part}, {S.WINDOWS[w]}, the {floor} floor: the first picture and the tougher')
-                m = D.measure(a, b)
-                facts.append({'part': part, 'window': w, 'floor': floor, 'width': a.width, 'height': a.height, 'differ': m[0], 'differSeen': m[1], 'pxPerL': stills[(first, w, floor)]['pxPerL']})
+                m = D.measure(a, b)   # None where the two stills are of two sizes (the page cuts a still round its body's own picture)
+                facts.append({'part': part, 'window': w, 'floor': floor, 'first': [a.width, a.height], 'tougher': [b.width, b.height],
+                              'differ': None if m is None else m[0], 'differSeen': None if m is None else m[1], 'pxPerL': stills[(first, w, floor)]['pxPerL']})
                 cells += [a, b]
             wide = windows[0]
             for k in (first, further):
@@ -101,7 +102,7 @@ def main():
         'ROWS, from the top: ' + '; '.join(f'{p[len("body-"):]} on the {f} floor' for p in pairs for f in floors) + '.',
         'COLUMNS, in pairs, the FIRST picture then the TOUGHER, at 100 percent of the window: ' + ', '.join(S.WINDOWS[w] for w in windows)
         + f'; then the {S.WINDOWS[windows[0]]} pair {ZOOM} times larger, each pixel a square.',
-        'MEASURED by this script: every pair is of one size and differs (the counts are in the run\'s words and in tougher-measures.json); each still was laid from its own part\'s frames alone.',
+        'MEASURED by this script: every pair differs, by its two sizes or, of one size, by its pixels (the run\'s words and tougher-measures.json say which); each still was laid from its own part\'s frames alone.',
     ]
     out = S.legend(sheet, STEM + ', ' + S.main_of(), lines)
     os.makedirs(PROOF, exist_ok=True)
@@ -110,7 +111,10 @@ def main():
         os.remove(old)
     size = S.write(out, os.path.join(PROOF, file))
     json.dump({'tree': S.tree(), 'sheet': file, 'bytes': size, 'pairs': facts}, open(os.path.join(PROOF, 'tougher-measures.json'), 'w'), indent=1)
-    print(f'WROTE {file}, {size} bytes; {len(facts)} pairs, each differs; the least {min(f["differ"] for f in facts)} px')
+    sized = sum(1 for f in facts if f['differ'] is None)
+    counted = [f['differ'] for f in facts if f['differ'] is not None]
+    print(f'WROTE {file}, {size} bytes; {len(facts)} pairs, each differs: {sized} by two sizes, {len(counted)} of one size by pixels'
+          + (f', the least {min(counted)} px' if counted else ''))
 
 
 if __name__ == '__main__':

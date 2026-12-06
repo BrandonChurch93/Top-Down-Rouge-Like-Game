@@ -1,5 +1,5 @@
 {
- "tree": "TREE: 31f3c642829e8543013837c7dd6b5241cdf944fb, no uncommitted file of src/ or assets-src/",
+ "tree": "TREE: 546f9257e8f7d07967dd5c5fba38d8efefc7fdff, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "seed": 20261202,
@@ -8287,6 +8287,1271 @@
          "id": 3,
          "class": "long",
          "gapL": 0.0030558001269066154,
+         "still": "over-long"
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "body-la1-brigand-crossbowman-tougher.regular": {
+   "part": "body-la1-brigand-crossbowman-tougher",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 0.7,
+    "pxPerL": 98.534446,
+    "baked": true
+   },
+   "edges": "3fe9a0e65a4d3a05a54cccfb37265d037cdf5310998c77ff15358835701f821a",
+   "frames": [
+    "body-la1-brigand-crossbowman-tougher/move-1"
+   ],
+   "check": 2.0,
+   "windows": {
+    "wide": {
+     "pxPerL": 106.66666666666667,
+     "contourPx": 353,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.8727499456692853,
+      "best": 3.5561610827352195,
+      "patches": [
+       3.3887410276381194,
+       3.2019239480333623,
+       3.2416583385494726,
+       3.3439936768502077,
+       2.8727499456692853,
+       3.4795254768461468,
+       3.5429791940419832,
+       3.5561610827352195,
+       3.201871042248162
+      ]
+     },
+     "darkest": {
+      "worst": 2.8755404889907648,
+      "best": 3.5788619329274995,
+      "patches": [
+       3.5788619329274995,
+       3.425874713022884,
+       3.084120640495914,
+       2.908571116792761,
+       3.2176955526389377,
+       3.3217517696039387,
+       3.1167466217025543,
+       3.2280462727828714,
+       2.8755404889907648
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.8499636032782707,
+       "darkest": 2.866665630140972
+      },
+      "larger": {
+       "palest": 2.9132683222881606,
+       "darkest": 2.7198168300161427
+      }
+     },
+     "whole": {
+      "worst": 2.3954258859527857,
+      "atPx": [
+       53,
+       954
+      ],
+      "boxPx": [
+       120,
+       114
+      ],
+      "footPx": [
+       60,
+       88
+      ],
+      "radiusL": 0.24,
+      "places": 536,
+      "under": 0,
+      "best": 4.631463410231583,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 49,
+      "worst": 2.2085899335890047,
+      "atPx": [
+       732,
+       527
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.1882522950272586,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.2085899335890047,
+        "atPx": [
+         732,
+         527
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.1882522950272586,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.8466194798877895,
+        "atPx": [
+         1037,
+         454
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.04451185402276454,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.2740063071972627,
+        "atPx": [
+         815,
+         502
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.13451951203043835,
+         "still": "over-small"
+        },
+        "places": 14,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 52,
+       "worst": 2.3374008684539556,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 0,
+      "underAt": []
+     }
+    },
+    "ipad": {
+     "pxPerL": 131.37926125559483,
+     "contourPx": 434,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.759501378365854,
+      "best": 4.025196822593718,
+      "patches": [
+       3.114562075078145,
+       3.2955267051196646,
+       3.3966042760754385,
+       3.8263655240285823,
+       4.025196822593718,
+       2.759501378365854,
+       3.26549601900876,
+       3.4576630594330835,
+       3.2650797396111537
+      ]
+     },
+     "darkest": {
+      "worst": 2.5874495443811476,
+      "best": 4.1299515391458685,
+      "patches": [
+       3.35405347841003,
+       3.034448699914228,
+       4.1299515391458685,
+       2.88089632938708,
+       2.6597349635789747,
+       3.3311500167295764,
+       2.5874495443811476,
+       2.6349154800474217,
+       2.9438653088843107
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.414739982446787,
+       "darkest": 2.8427711837808904
+      },
+      "larger": {
+       "palest": 2.8570496316582488,
+       "darkest": 2.6758481515755945
+      }
+     },
+     "whole": {
+      "worst": 2.410130907747627,
+      "atPx": [
+       1254,
+       1254
+      ],
+      "boxPx": [
+       148,
+       140
+      ],
+      "footPx": [
+       74,
+       109
+      ],
+      "radiusL": 0.24,
+      "places": 538,
+      "under": 0,
+      "best": 4.43749245128482,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 46,
+      "worst": 2.3034490387374067,
+      "atPx": [
+       879,
+       753
+      ],
+      "solid": {
+       "id": 5,
+       "class": "small",
+       "gapL": 0.10664592409308882,
+       "still": "over-small"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.45410627195895,
+        "atPx": [
+         842,
+         815
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08062349624485009,
+         "still": "over-long"
+        },
+        "places": 15,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.5240161122483733,
+        "atPx": [
+         787,
+         727
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.10431720561530979,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.3034490387374067,
+        "atPx": [
+         879,
+         753
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.10664592409308882,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 47,
+       "worst": 2.6770498459310987,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 0,
+      "underAt": []
+     }
+    },
+    "phoneUpright": {
+     "pxPerL": 128.5889229720473,
+     "contourPx": 429,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 3.0104092020452713,
+      "best": 3.97862584673576,
+      "patches": [
+       3.0577961616990255,
+       3.97862584673576,
+       3.357313382418598,
+       3.501310241864534,
+       3.1217176758934646,
+       3.0104092020452713,
+       3.1206119246168718,
+       3.3258866044385513,
+       3.5146244868020666
+      ]
+     },
+     "darkest": {
+      "worst": 2.9864975489186834,
+      "best": 3.923926315247961,
+      "patches": [
+       3.923926315247961,
+       3.260358789983949,
+       3.79531609117329,
+       3.1416200472791105,
+       3.039629810987342,
+       3.254924835301594,
+       3.069784892638588,
+       2.9864975489186834,
+       3.557165138373268
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 3.0049389889238958,
+       "darkest": 3.022775683596546
+      },
+      "larger": {
+       "palest": 2.961532657289672,
+       "darkest": 2.9201997339226167
+      }
+     },
+     "whole": {
+      "worst": 2.561826194945981,
+      "atPx": [
+       512,
+       1536
+      ],
+      "boxPx": [
+       145,
+       137
+      ],
+      "footPx": [
+       72,
+       107
+      ],
+      "radiusL": 0.24,
+      "places": 536,
+      "under": 0,
+      "best": 4.32868986895998,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 66,
+      "worst": 2.0542182850021975,
+      "atPx": [
+       216,
+       2416
+      ],
+      "solid": {
+       "id": 8,
+       "class": "medium",
+       "gapL": 0.10337082648605898,
+       "still": "over-medium"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.2924800134337353,
+        "atPx": [
+         355,
+         115
+        ],
+        "solid": {
+         "id": 7,
+         "class": "long",
+         "gapL": 0.08569690106102892,
+         "still": "over-long"
+        },
+        "places": 29,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.0542182850021975,
+        "atPx": [
+         216,
+         2416
+        ],
+        "solid": {
+         "id": 8,
+         "class": "medium",
+         "gapL": 0.10337082648605898,
+         "still": "over-medium"
+        },
+        "places": 27,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.5548509025101707,
+        "atPx": [
+         415,
+         1197
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.03235822401002654,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 66,
+       "worst": 2.582747372811466,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 0,
+      "underAt": []
+     }
+    },
+    "phoneSideways": {
+     "pxPerL": 128.58892297204727,
+     "contourPx": 429,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.8172319199334983,
+      "best": 4.116175026849338,
+      "patches": [
+       3.3008097296699703,
+       3.2946922681653956,
+       3.119017433184988,
+       4.116175026849338,
+       3.6704845634211063,
+       2.850845246906899,
+       2.8172319199334983,
+       3.3207893998197737,
+       3.014487942273857
+      ]
+     },
+     "darkest": {
+      "worst": 3.0213141827324406,
+      "best": 4.206387935570326,
+      "patches": [
+       3.5789090376791304,
+       4.206387935570326,
+       3.0213141827324406,
+       3.5041457171176873,
+       3.3768293989013864,
+       3.286200721380942,
+       3.225333275228416,
+       3.231047391807165,
+       3.574151521095539
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.758973981881931,
+       "darkest": 3.0782630080448588
+      },
+      "larger": {
+       "palest": 3.010531060583505,
+       "darkest": 2.8750784790909236
+      }
+     },
+     "whole": {
+      "worst": 2.52148594998559,
+      "atPx": [
+       1280,
+       960
+      ],
+      "boxPx": [
+       145,
+       137
+      ],
+      "footPx": [
+       72,
+       107
+      ],
+      "radiusL": 0.24,
+      "places": 546,
+      "under": 0,
+      "best": 4.514051558180607,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 56,
+      "worst": 2.1814014633980308,
+      "atPx": [
+       2195,
+       715
+      ],
+      "solid": {
+       "id": 10,
+       "class": "small",
+       "gapL": 0.029693386190969694,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.572884097569819,
+        "atPx": [
+         1131,
+         632
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.05730971658276297,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.4653995807650557,
+        "atPx": [
+         1110,
+         611
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.00738800855537907,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.1814014633980308,
+        "atPx": [
+         2195,
+         715
+        ],
+        "solid": {
+         "id": 10,
+         "class": "small",
+         "gapL": 0.029693386190969694,
+         "still": "over-long"
+        },
+        "places": 19,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.141945497941334,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 0,
+      "underAt": []
+     }
+    }
+   }
+  },
+  "body-la1-warhorn-herald-tougher.regular": {
+   "part": "body-la1-warhorn-herald-tougher",
+   "cut": {
+    "pack": "la1",
+    "sizeL": 0.78,
+    "pxPerL": 98.534446,
+    "baked": true
+   },
+   "edges": "9b0f3c7dcec7e541ce16eda0fa8e1f94d31761bcb585599a6e271f45e902a4e0",
+   "frames": [
+    "body-la1-warhorn-herald-tougher/move-1"
+   ],
+   "check": 2.0,
+   "windows": {
+    "wide": {
+     "pxPerL": 106.66666666666667,
+     "contourPx": 495,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.327069257018728,
+      "best": 3.550268059410097,
+      "patches": [
+       3.271766459499283,
+       2.327069257018728,
+       3.0594699822118145,
+       3.373647200318534,
+       2.8901166268918357,
+       3.2562724652158086,
+       3.550268059410097,
+       3.2805491346775897,
+       3.3430006334111946
+      ]
+     },
+     "darkest": {
+      "worst": 2.7473814335170252,
+      "best": 3.428567032502657,
+      "patches": [
+       3.428567032502657,
+       3.366771222331584,
+       2.7473814335170252,
+       3.14332613165382,
+       2.8212965469935805,
+       3.1646975785398164,
+       3.228861365195036,
+       3.2974964473606403,
+       3.289587233205906
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.9043083842550783,
+       "darkest": 2.7380341869499047
+      },
+      "larger": {
+       "palest": 2.810582758049223,
+       "darkest": 2.8302947971809695
+      }
+     },
+     "whole": {
+      "worst": 2.0604686557691227,
+      "atPx": [
+       1590,
+       530
+      ],
+      "boxPx": [
+       114,
+       138
+      ],
+      "footPx": [
+       56.99999999999999,
+       112.00000000000001
+      ],
+      "radiusL": 0.24,
+      "places": 509,
+      "under": 0,
+      "best": 4.234680533769748,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 50,
+      "worst": 1.8552178810568014,
+      "atPx": [
+       1032,
+       449
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.021336246074992137,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.8552178810568014,
+        "atPx": [
+         1032,
+         449
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.021336246074992137,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 2
+       },
+       "medium": {
+        "worst": 2.0090363881370457,
+        "atPx": [
+         878,
+         565
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.06558445963867078,
+         "still": "over-medium"
+        },
+        "places": 19,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.185957497400233,
+        "atPx": [
+         872,
+         532
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.22739269243738916,
+         "still": "over-small"
+        },
+        "places": 15,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 53,
+       "worst": 2.2664982466490815,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 2,
+      "underAt": [
+       {
+        "atPx": [
+         1032,
+         449
+        ],
+        "p10": 1.8552178810568014,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.021336246074992137,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         951,
+         503
+        ],
+        "p10": 1.971542926729566,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.09202231097353586,
+         "still": "over-long"
+        }
+       }
+      ]
+     }
+    },
+    "ipad": {
+     "pxPerL": 131.37926125559483,
+     "contourPx": 617,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.978675978776751,
+      "best": 3.7744525576440133,
+      "patches": [
+       3.0598740058321052,
+       3.125377516379609,
+       2.978675978776751,
+       3.7744525576440133,
+       3.0105369019793793,
+       3.048121031541083,
+       3.38398924506427,
+       3.213563268231041,
+       2.9965776605120586
+      ]
+     },
+     "darkest": {
+      "worst": 2.895698950901573,
+      "best": 3.31407220715996,
+      "patches": [
+       2.9916554595571325,
+       3.2659932766833357,
+       3.31407220715996,
+       2.895698950901573,
+       2.920405149604154,
+       3.1312119960538993,
+       2.9959749333208228,
+       3.139369865076573,
+       2.9481028121871358
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 3.0730147468104874,
+       "darkest": 2.752138807708547
+      },
+      "larger": {
+       "palest": 2.8515562997230055,
+       "darkest": 3.010351237263217
+      }
+     },
+     "whole": {
+      "worst": 2.3128571003666254,
+      "atPx": [
+       1122,
+       1320
+      ],
+      "boxPx": [
+       141,
+       170
+      ],
+      "footPx": [
+       70,
+       137
+      ],
+      "radiusL": 0.24,
+      "places": 509,
+      "under": 0,
+      "best": 4.194452146280067,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 46,
+      "worst": 1.8976131754819465,
+      "atPx": [
+       1044,
+       721
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.18619883254920308,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.8976131754819465,
+        "atPx": [
+         1044,
+         721
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.18619883254920308,
+         "still": "over-long"
+        },
+        "places": 15,
+        "under": 3
+       },
+       "medium": {
+        "worst": 2.3388751185068304,
+        "atPx": [
+         824,
+         732
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.013042618857092785,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 2.273990456656346,
+        "atPx": [
+         1015,
+         725
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.06293538428191142,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 0
+       }
+      },
+      "behind": {
+       "places": 47,
+       "worst": 2.564999660997868,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 3,
+      "underAt": [
+       {
+        "atPx": [
+         1044,
+         721
+        ],
+        "p10": 1.8976131754819465,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.18619883254920308,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         912,
+         787
+        ],
+        "p10": 1.898025744450792,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.1599460362353308,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         1077,
+         688
+        ],
+        "p10": 1.9944846252539223,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.08202787034358378,
+         "still": "over-long"
+        }
+       }
+      ]
+     }
+    },
+    "phoneUpright": {
+     "pxPerL": 128.5889229720473,
+     "contourPx": 601,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.6746607121565527,
+      "best": 3.754235178106449,
+      "patches": [
+       3.5821628919674717,
+       3.6750889310560573,
+       2.774011476243383,
+       2.9668890797279572,
+       3.1512699180838997,
+       2.6746607121565527,
+       3.0412635116817213,
+       3.41039128290084,
+       3.754235178106449
+      ]
+     },
+     "darkest": {
+      "worst": 2.8734155863691213,
+      "best": 4.170331757157471,
+      "patches": [
+       4.170331757157471,
+       3.00751855804821,
+       3.1171671190831964,
+       3.4280691141720014,
+       3.026870821728524,
+       2.8734155863691213,
+       3.3487645047728596,
+       2.879548502030672,
+       3.951550677052935
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 3.135195041031489,
+       "darkest": 2.92561245562448
+      },
+      "larger": {
+       "palest": 2.8857506431816975,
+       "darkest": 2.8357684815644855
+      }
+     },
+     "whole": {
+      "worst": 2.425301165742214,
+      "atPx": [
+       640,
+       1536
+      ],
+      "boxPx": [
+       138,
+       166
+      ],
+      "footPx": [
+       69,
+       135
+      ],
+      "radiusL": 0.24,
+      "places": 546,
+      "under": 0,
+      "best": 4.246254795668802,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 64,
+      "worst": 1.8261435916451558,
+      "atPx": [
+       542,
+       1260
+      ],
+      "solid": {
+       "id": 3,
+       "class": "long",
+       "gapL": 0.14212607391471413,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 1.8261435916451558,
+        "atPx": [
+         542,
+         1260
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.14212607391471413,
+         "still": "over-long"
+        },
+        "places": 27,
+        "under": 1
+       },
+       "medium": {
+        "worst": 1.9503459420162415,
+        "atPx": [
+         553,
+         1303
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.029684937854624283,
+         "still": "over-medium"
+        },
+        "places": 27,
+        "under": 1
+       },
+       "small": {
+        "worst": 1.9266186112654544,
+        "atPx": [
+         578,
+         1233
+        ],
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.040554019335595194,
+         "still": "over-small"
+        },
+        "places": 10,
+        "under": 1
+       }
+      },
+      "behind": {
+       "places": 66,
+       "worst": 2.5890406402821884,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 3,
+      "underAt": [
+       {
+        "atPx": [
+         542,
+         1260
+        ],
+        "p10": 1.8261435916451558,
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.14212607391471413,
+         "still": "over-long"
+        }
+       },
+       {
+        "atPx": [
+         578,
+         1233
+        ],
+        "p10": 1.9266186112654544,
+        "solid": {
+         "id": 5,
+         "class": "small",
+         "gapL": 0.040554019335595194,
+         "still": "over-small"
+        }
+       },
+       {
+        "atPx": [
+         553,
+         1303
+        ],
+        "p10": 1.9503459420162415,
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.029684937854624283,
+         "still": "over-medium"
+        }
+       }
+      ]
+     }
+    },
+    "phoneSideways": {
+     "pxPerL": 128.58892297204727,
+     "contourPx": 601,
+     "edgeFrames": 1,
+     "palest": {
+      "worst": 2.7936343949704163,
+      "best": 3.7045243872252542,
+      "patches": [
+       3.0244453967354614,
+       2.99871192830542,
+       3.1467628525742124,
+       3.7045243872252542,
+       3.219244931416073,
+       2.7936343949704163,
+       2.8322280741303514,
+       3.1637631003276576,
+       3.2080261096877147
+      ]
+     },
+     "darkest": {
+      "worst": 2.85303489249725,
+      "best": 3.954038996686129,
+      "patches": [
+       3.8097265961776787,
+       3.954038996686129,
+       2.85303489249725,
+       3.5981262334333133,
+       3.17460514295511,
+       3.25867571594872,
+       3.4351098720464552,
+       3.238786567053076,
+       3.0025822222861063
+      ]
+     },
+     "beside": {
+      "smaller": {
+       "palest": 2.891288353571506,
+       "darkest": 2.9516106614452915
+      },
+      "larger": {
+       "palest": 3.091457458938555,
+       "darkest": 2.9304879032807056
+      }
+     },
+     "whole": {
+      "worst": 2.1764907250240264,
+      "atPx": [
+       320,
+       128
+      ],
+      "boxPx": [
+       138,
+       166
+      ],
+      "footPx": [
+       69,
+       135
+      ],
+      "radiusL": 0.24,
+      "places": 498,
+      "under": 0,
+      "best": 4.349646392671014,
+      "forbidden": 0,
+      "forbiddenUnder": 0,
+      "forbiddenWorst": null,
+      "underAt": [],
+      "forbiddenUnderAt": []
+     },
+     "touching": {
+      "stepL": 0.25,
+      "places": 56,
+      "worst": 1.9196143293874581,
+      "atPx": [
+       2326,
+       783
+      ],
+      "solid": {
+       "id": 10,
+       "class": "small",
+       "gapL": 0.18234020975899384,
+       "still": "over-long"
+      },
+      "byClass": {
+       "long": {
+        "worst": 2.068582702180316,
+        "atPx": [
+         1070,
+         604
+        ],
+        "solid": {
+         "id": 3,
+         "class": "long",
+         "gapL": 0.13208540295836066,
+         "still": "over-long"
+        },
+        "places": 16,
+        "under": 0
+       },
+       "medium": {
+        "worst": 2.079032027094938,
+        "atPx": [
+         1241,
+         615
+        ],
+        "solid": {
+         "id": 1,
+         "class": "medium",
+         "gapL": 0.032729721709246026,
+         "still": "over-medium"
+        },
+        "places": 21,
+        "under": 0
+       },
+       "small": {
+        "worst": 1.9196143293874581,
+        "atPx": [
+         2326,
+         783
+        ],
+        "solid": {
+         "id": 10,
+         "class": "small",
+         "gapL": 0.18234020975899384,
+         "still": "over-long"
+        },
+        "places": 19,
+        "under": 1
+       }
+      },
+      "behind": {
+       "places": 56,
+       "worst": 2.5720988813667627,
+       "under": 0,
+       "what": "above the solid's middle: the game draws the solid over the body there; this laying is not its picture; held against nothing"
+      },
+      "under": 1,
+      "underAt": [
+       {
+        "atPx": [
+         2326,
+         783
+        ],
+        "p10": 1.9196143293874581,
+        "solid": {
+         "id": 10,
+         "class": "small",
+         "gapL": 0.18234020975899384,
          "still": "over-long"
         }
        }
@@ -16735,7 +18000,7 @@
  "sameMadeRim": 6,
  "checkWorstAt": "body-la1-boar-raider-elite.elite, iPad, the palest place",
  "checkWorst": 5.0,
- "numbers": 208,
+ "numbers": 224,
  "underLine": [
   "body-la1-boar-raider.regular, wide, palest",
   "body-la1-boar-raider.regular, wide, darkest",
@@ -16844,6 +18109,20 @@
   "body-la1-carrion-crow-swarm.regular, phoneUpright, darkest",
   "body-la1-carrion-crow-swarm.regular, phoneSideways, palest",
   "body-la1-carrion-crow-swarm.regular, phoneSideways, darkest",
+  "body-la1-brigand-crossbowman-tougher.regular, wide, palest",
+  "body-la1-brigand-crossbowman-tougher.regular, wide, darkest",
+  "body-la1-brigand-crossbowman-tougher.regular, ipad, palest",
+  "body-la1-brigand-crossbowman-tougher.regular, ipad, darkest",
+  "body-la1-brigand-crossbowman-tougher.regular, phoneUpright, darkest",
+  "body-la1-brigand-crossbowman-tougher.regular, phoneSideways, palest",
+  "body-la1-warhorn-herald-tougher.regular, wide, palest",
+  "body-la1-warhorn-herald-tougher.regular, wide, darkest",
+  "body-la1-warhorn-herald-tougher.regular, ipad, palest",
+  "body-la1-warhorn-herald-tougher.regular, ipad, darkest",
+  "body-la1-warhorn-herald-tougher.regular, phoneUpright, palest",
+  "body-la1-warhorn-herald-tougher.regular, phoneUpright, darkest",
+  "body-la1-warhorn-herald-tougher.regular, phoneSideways, palest",
+  "body-la1-warhorn-herald-tougher.regular, phoneSideways, darkest",
   "enemy_la1_giant_boar_raider.giant, wide, palest",
   "enemy_la1_giant_boar_raider.giant, wide, darkest",
   "enemy_la1_giant_boar_raider.giant, ipad, palest",
@@ -16939,20 +18218,20 @@
   "floor": "darkest"
  },
  "lowestWhole": {
-  "worst": 2.0803194185553116,
-  "body": "body-la1-camp-looter.regular",
-  "window": "phoneUpright",
+  "worst": 2.0604686557691227,
+  "body": "body-la1-warhorn-herald-tougher.regular",
+  "window": "wide",
   "atPx": [
-   448,
-   1856
+   1590,
+   530
   ]
  },
- "sweeps": 104,
- "besides": 416,
+ "sweeps": 112,
+ "besides": 448,
  "underGateWhole": [],
  "forbidden": 0,
  "forbiddenUnder": 0,
- "touches": 6205,
+ "touches": 6638,
  "underGateTouching": [
   "body-la1-warhorn-herald.regular, wide",
   "body-la1-warhorn-herald.regular, ipad",
@@ -16964,6 +18243,10 @@
   "body-la1-carrion-crow-swarm.regular, ipad",
   "body-la1-carrion-crow-swarm.regular, phoneUpright",
   "body-la1-carrion-crow-swarm.regular, phoneSideways",
+  "body-la1-warhorn-herald-tougher.regular, wide",
+  "body-la1-warhorn-herald-tougher.regular, ipad",
+  "body-la1-warhorn-herald-tougher.regular, phoneUpright",
+  "body-la1-warhorn-herald-tougher.regular, phoneSideways",
   "enemy_la1_siege_breaker_ogre.boss, ipad",
   "enemy_la1_brigand_quarrelmaster.boss, phoneUpright",
   "enemy_la1_fox_plunder_rider.boss, wide"
@@ -16986,7 +18269,7 @@
   },
   "what": "the ink is searched within the data's edge_dark_L of each contour pixel (game-plan/BALANCE-feel.md l.214, l.217), in whole pixels of the window's own px a L"
  },
- "behind": 6355,
+ "behind": 6798,
  "behindUnder": 0,
  "lowestBeside": {
   "worst": 2.2384935197534843,

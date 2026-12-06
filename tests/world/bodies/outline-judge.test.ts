@@ -128,6 +128,13 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.95', px: [1188, 599], solid: 'long 3', still: 'over-long' },
   { at: 'enemy_la1_siege_breaker_ogre.boss, ipad', p10: '2.00', px: [963, 659], solid: 'long 3', still: 'over-long' },
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.93', px: [312, 1133], solid: 'small 5', still: 'over-small' },
+  // named to the lead Dec 6, 2026, with the hand-in of T53 on main 7e5612b0: the Herald's tougher form (the knight
+  // painter's part, judged since the further picture is laid: src/world/bodies/further.ts), in front of a solid alone as
+  // the first Herald is; its open floor and its whole floor are over the gate in every window.
+  { at: 'body-la1-warhorn-herald-tougher.regular, wide', p10: '1.86', px: [1032, 449], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald-tougher.regular, ipad', p10: '1.90', px: [1044, 721], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald-tougher.regular, phoneUpright', p10: '1.83', px: [542, 1260], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald-tougher.regular, phoneSideways', p10: '1.92', px: [2326, 783], solid: 'small 10', still: 'over-long' },
   // named to the lead Dec 6, 2026, on T51's first head (586bae19: the Fox Plunder-Rider and the Powder-Badger are counted
   // built there, and the judge measures them): the giants' painter's body, in front of a solid alone; its open floor and
   // its whole floor are over the gate in every window.
