@@ -9,7 +9,7 @@ import { bodyDef, bodyId, gaitSpeed } from '../../../src/sim/enemies/bodies';
 import { onPost, outward, postOf } from '../../../src/sim/enemies/post';
 import type { Post } from '../../../src/sim/enemies/post';
 import { num } from '../../../src/sim/enemies/reads';
-import { hazardsOf, makeBed } from './driver';
+import { hazardsOf, makeBed, wayOf } from './driver';
 import type { Bed } from './driver';
 
 const EAST: Vec = { x: 1, y: 0 };
@@ -220,8 +220,11 @@ describe('a guard\'s post (LA8 card l.170 to l.173; addendum 014)', () => {
   it('a Pack Flanker on its post: its Cut-in goes outward and carries it off; it walks back and stands on the post again', () => {
     const bed = makeBed();
     const e = inRange(bed, 'Pack Flanker');
-    // Its assigned half of the rider's line (l.129): a little to that side of the line, the rider still east of it.
-    e.pos = { x: e.pos.x, y: e.pos.y + (e.ai['side'] as number) * bed.state.rider.facing * e.radius };
+    // Its assigned half of the rider's line (l.129; the line of a rider who stands is the way forward, rider.dir,
+    // addendum 036, rule 6): a little to that side of the line, the rider still east of it.
+    const way = wayOf(bed.state);
+    const aside = (e.ai['side'] as number) * e.radius;
+    e.pos = { x: e.pos.x - way.y * aside, y: e.pos.y + way.x * aside };
     e.prev = { ...e.pos };
     const post: Post = { x: e.pos.x, y: e.pos.y, face: EAST, clear: true };
     give(e, post);

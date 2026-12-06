@@ -32,10 +32,32 @@ function under(b: Barrier, x: number, y: number, radius: number): boolean {
 }
 
 /**
+ * True where a body (an enemy's or the knight's) lies IN a barrier: over it by more than the rounding of the
+ * sums that put a body on an edge (the machine's own step of a number, on the size of the places summed).
+ * This is who passes it (Barrier.passing): at the raise, and in step 15 until he is once clear.
+ * THE FAULT IT CURES (the lead's mail of Dec 5, 2026, 8:44 PM MT, from the lords builder's probe on the real
+ * loop): a knight held against the round end of a standing row rests on its edge but for the last digit
+ * (a gap of -1.11e-16 L); a second row raised on that very place read him as under it by `under` above, noted
+ * him as passing, and he rode through the row's tip at his whole stride.
+ * PICK (src/sim/contract/types.ts, Barrier, "a body or the knight that overlaps it at the raise passes it
+ * until he is once clear of it"; game-plan/ENEMIES-behaviours.md l.562 and ENEMIES-lords.md l.87 lay the
+ * solids and do not say how deep an overlap is one): a body on the edge to the rounding does not overlap it.
+ * The measure is the one the rider's own hold lets through (src/sim/rider/index.ts, freeAt), so "in a
+ * solid" is one thing for his hold and for his pass; a way out of a solid cannot promise a gap of nought or
+ * more to the bit on a round end, where the place is a sum of a square root's parts. The gems, the coins,
+ * the pickups and the props keep `under` (the law of freePlace: what is under a barrier is moved). To undo:
+ * the two callers below read `under` again.
+ */
+function within(b: Barrier, x: number, y: number, radius: number): boolean {
+  const size = Math.abs(x) + Math.abs(y) + b.shape.r + radius;
+  return solidGap(b.shape, x, y, radius) < -(Number.EPSILON * (1 + size) * (1 + size));
+}
+
+/**
  * Lay a barrier as asked and give its id. At the raise the gems, the coins, the pickups and the props under
  * it go to the nearest free place (the field's own freePlace, which counts the new barrier with every
- * other solid and the walls), and with `passUntilClear` the bodies and the knight that overlap it are
- * noted as passing (Barrier.passing: enemy ids in the list's order, then RIDER_PASSING).
+ * other solid and the walls), and with `passUntilClear` the bodies and the knight that lie in it (`within`:
+ * over it by more than a rounding) are noted as passing (Barrier.passing: enemy ids in the list's order, then RIDER_PASSING).
  * T49 (src/sim/contract/types.ts, Barrier.from, Barrier.what): the barrier carries the tick of its raise,
  * written here and never moved, and its maker's word of what it is where the ask says one.
  */
@@ -49,8 +71,8 @@ export function raiseBarrier(state: State, ctx: Ctx, ask: BarrierAsk): number {
     barrier.passUntilClear = ask.passUntilClear;
     if (ask.passUntilClear) {
       const passing: number[] = [];
-      for (const e of state.enemies) if (!e.gone && under(barrier, e.pos.x, e.pos.y, e.radius)) passing.push(e.id);
-      if (under(barrier, state.rider.pos.x, state.rider.pos.y, ctx.data.number('rider_body_radius_L'))) passing.push(RIDER_PASSING);
+      for (const e of state.enemies) if (!e.gone && within(barrier, e.pos.x, e.pos.y, e.radius)) passing.push(e.id);
+      if (within(barrier, state.rider.pos.x, state.rider.pos.y, ctx.data.number('rider_body_radius_L'))) passing.push(RIDER_PASSING);
       barrier.passing = passing;
     }
   }
@@ -110,9 +132,9 @@ export function barriersStep(state: State, ctx: Ctx): void {
   for (const b of state.field.barriers ?? []) {
     if (b.passing === undefined || b.passing.length === 0) continue;
     b.passing = b.passing.filter((who) => {
-      if (who === RIDER_PASSING) return under(b, state.rider.pos.x, state.rider.pos.y, body);
+      if (who === RIDER_PASSING) return within(b, state.rider.pos.x, state.rider.pos.y, body);
       const e = state.enemies.find((x) => x.id === who);
-      return e !== undefined && !e.gone && under(b, e.pos.x, e.pos.y, e.radius);
+      return e !== undefined && !e.gone && within(b, e.pos.x, e.pos.y, e.radius);
     });
   }
 }

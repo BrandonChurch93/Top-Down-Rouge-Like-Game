@@ -951,6 +951,11 @@ export function strikesNow(it: WorldItem, sink: WorldSink): boolean {
   return age >= 0 && age <= ACCENT_TICKS;
 }
 
+/** The widest bar of a danger mark's lines, in L: a box at full strength no wider is cut as a bar of a line (hole.ts, `straight`). */
+function barOf(w: Widths): number {
+  return Math.max(w.dark, w.pale, w.surround);
+}
+
 /** How far a straight piece of a cut is laid out over its neighbours, in L (numbers.ts, PICK 28): 0 on a sink that says no device pixel. */
 function lapOf(sink: WorldSink): number {
   return sink.pixelL !== undefined && sink.pixelL > 0 ? sink.pixelL * STRIP.lap : 0;
@@ -1005,8 +1010,8 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
     return;
   }
   const lap = lapOf(sink);
-  paint(cutSink(sink, allOf(cuts), tol, lap, lap * STRIP.lapMost));
-  if (hole) sideLines(layer(walls.length > 0 ? cutSink(sink, allOf(walls), tol, lap, lap * STRIP.lapMost) : sink, STRIP.line, 1), hole, card, n.outsetL, w.pale);
+  paint(cutSink(sink, allOf(cuts), tol, lap, lap * STRIP.lapMost, barOf(w)));
+  if (hole) sideLines(layer(walls.length > 0 ? cutSink(sink, allOf(walls), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink, STRIP.line, 1), hole, card, n.outsetL, w.pale);
 }
 
 /**
@@ -1057,7 +1062,7 @@ function lineOf(it: WorldItem, sink: WorldSink): void {
   // What cuts the mark under the bodies cuts its line, in the same order; the maker's box after them.
   const less = (cutters: Cutter[]): WorldSink => {
     const by = box || share.length > 0 ? [...cutters, ...share, ...(box ? [box] : [])] : cutters;
-    return by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost) : sink;
+    return by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
   };
   stroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
   if (hole) sideLines(layer(less(walls), STRIP.line, 1), hole, card, n.outsetL, w.pale);
