@@ -19,7 +19,7 @@
 // that lays every piece less what a cutter takes, and `holedSink` is that sink with the hole's rectangle.
 // Met slices that follow one another round are cut as one shape, so a cut costs few pieces.
 import type { WorldItem, WorldShape, WorldSink } from '../../contracts/world';
-import { laneFrame, type Card, type Lay } from './shapes';
+import { laneFrame, type Bands, type Card, type Lay } from './shapes';
 
 /** The hole's rectangle: its middle, the way of its length, half its length and half its width. */
 export interface Hole { readonly x: number; readonly y: number; readonly ux: number; readonly uy: number; readonly half: number; readonly wide: number }
@@ -346,8 +346,11 @@ const TURN = Math.PI * 2;
  * A round piece less what the cutter takes: the part of a circle's ring (inner share `inner` of the radius) within `half`
  * to each side of the way `rot`, about x, y, scaled by sx and sy.
  * Gives false where the cutter does not meet it: the caller lays the piece as it came.
+ * `rings`: the piece is several that lie round one another (`bands`: a true circle's, their radii rising
+ * from the inner share's to the piece's own): a run of slices the cutter does not meet is laid as one true
+ * sector for each of them.
  */
-function round(lay: Lay, x: number, y: number, sx: number, sy: number, rot: number, half: number, inner: number, cutter: Cutter, tol: number, lap: number): boolean {
+function round(lay: Lay, x: number, y: number, sx: number, sy: number, rot: number, half: number, inner: number, cutter: Cutter, tol: number, lap: number, rings: readonly number[] | null = null): boolean {
   const r = Math.max(Math.abs(sx), Math.abs(sy));
   if (!(r > 0) || !(half > 0)) return false;
   const least = r * r * NOTHING;
@@ -410,7 +413,8 @@ function round(lay: Lay, x: number, y: number, sx: number, sy: number, rot: numb
       while (k + run < count && !met[(first + k + run) % count]) run++;
       const a = from(i);
       const wide = each * run;
-      lay('sector', x, y, sx, sy, rot + a + wide / 2, wide / 2, inner);
+      if (rings) for (let b = 1; b < rings.length; b++) lay('sector', x, y, rings[b]!, rings[b]!, rot + a + wide / 2, wide / 2, rings[b - 1]! / rings[b]!);
+      else lay('sector', x, y, sx, sy, rot + a + wide / 2, wide / 2, inner);
       k += run;
       continue;
     }
@@ -554,20 +558,23 @@ export function lapped(shape: 'tri' | 'box', x: number, y: number, sx: number, s
   return [x + Math.cos(rot) * along, y + Math.sin(rot) * along, Math.sign(sx) * (point - foot), Math.sign(sy) * 2 * half];
 }
 
+/** The pieces of a cut laid through `whole`: its straight ones laid over their neighbours by `lap` (0: side by side). */
+function over(whole: Lay, lap: number, most: number): Lay {
+  if (!(lap > 0)) return whole;
+  return (s, px, py, psx, psy, prot, q0, q1) => {
+    if (s !== 'tri' && s !== 'box') return whole(s, px, py, psx, psy, prot, q0, q1);
+    const [gx, gy, gsx, gsy] = lapped(s, px, py, psx, psy, prot, lap, most);
+    whole(s, gx, gy, gsx, gsy, prot, q0, q1);
+  };
+}
+
 /**
  * One unit shape less what `cutter` takes, laid through `whole`. A shape this file has no cut for (the marks lay none) is
  * laid whole: more than hurts, never less.
  */
 export function cut(whole: Lay, cutter: Cutter, tol: number, shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, p0 = 0, p1 = 0, lap = 0, most = 0, bar = 0): void {
   let done = false;
-  // The pieces of the cut: its straight ones laid over their neighbours by `lap` (0: side by side).
-  const lay: Lay = lap > 0
-    ? (s, px, py, psx, psy, prot, q0, q1) => {
-      if (s !== 'tri' && s !== 'box') return whole(s, px, py, psx, psy, prot, q0, q1);
-      const [gx, gy, gsx, gsy] = lapped(s, px, py, psx, psy, prot, lap, most);
-      whole(s, gx, gy, gsx, gsy, prot, q0, q1);
-    }
-    : whole;
+  const lay = over(whole, lap, most);
   if (shape === 'box' || shape === 'tri') {
     const cos = Math.cos(rot);
     const sin = Math.sin(rot);
@@ -609,17 +616,21 @@ export function holedSink(sink: WorldSink, hole: Hole, tol: number, lap = 0, mos
   return cutSink(sink, lessOf(sidesOf(hole)), tol, lap, most, bar);
 }
 
-/** What cuts the paint laid through a sink that cuts (`cutSink`): its own, and those of the sink it stands on. */
-const CUTTERS = new WeakMap<object, readonly Cutter[]>();
+/**
+ * What a sink that cuts (`cutSink`) is made of: the sink under every cut (`base`: one that cuts nothing), all
+ * that cuts between the two (its own first, then those of the sinks it stands on), and its own lengths.
+ */
+interface Cut { readonly base: WorldSink; readonly cutters: readonly Cutter[]; readonly tol: number; readonly lap: number; readonly most: number }
+const CUTS = new WeakMap<object, Cut>();
 /**
  * Whether what is laid through this sink within `reach` of x, y is cut (`cutSink`, and its cutter meets
- * the square about that place). A cone's fill is laid whole through such a one (shapes.ts, fill): a round
- * piece is cut by angle about its own middle, each on its own, so two pieces that share an arc would be cut
- * to different corners along it. A sink that cuts nothing so near lays the cone as a sink that cuts nothing
- * does, number for number. A reach that is no length above 0: every sink that cuts says yes.
+ * the square about that place). A cone's own pieces are laid through such a one as ONE cut (`bandsOf`): a
+ * round piece is cut by angle about its own middle, each on its own, so two pieces that share an arc would
+ * be cut to different corners along it. A sink that cuts nothing so near lays the cone as a sink that cuts
+ * nothing does, number for number. A reach that is no length above 0: every sink that cuts says yes.
  */
 export function cutting(sink: WorldSink, x: number, y: number, reach: number): boolean {
-  const by = CUTTERS.get(sink);
+  const by = CUTS.get(sink)?.cutters;
   if (!by) return false;
   if (!(reach > 0) || !Number.isFinite(reach) || !Number.isFinite(x) || !Number.isFinite(y)) return true;
   const square: Poly = [x - reach, y - reach, x + reach, y - reach, x + reach, y + reach, x - reach, y + reach];
@@ -628,10 +639,52 @@ export function cutting(sink: WorldSink, x: number, y: number, reach: number): b
   return false;
 }
 
+/**
+ * THE PIECES OF ONE CONE THAT LIE ROUND ONE ANOTHER, CUT AS ONE (the cut cone's cure; the lead's word of
+ * Dec 6, 2026, 8:52 AM MT: "the cut learns the three pieces"; tests/world/marks/fill-join.test.ts). The parts
+ * of the circles about x, y between each radius of `radii` and the next (rising; the first may be 0), within
+ * `half` to each side of the way `rot`, less what the cutter takes.
+ * `round` asked of each piece on its own parts each by its own radius and lays a met run's inner side as
+ * one chord: of two pieces that share an arc one would lie straight against the other's true arc, and the
+ * lens between a chord and its arc would be bare, or painted twice. Here they are ONE piece to the cut, from
+ * the first radius to the last: a slice the cutter meets is laid straight from the innermost circle to the
+ * outermost, as the whole cone's was (no chord lies on a circle two pieces share, and a cut costs no more
+ * pieces than it did); the slices it does not meet are laid together as true sectors, one for each piece,
+ * so beside a side the cutter does not reach the side's strip and its corners still share whole sides.
+ * Gives false where the cutter meets none, or the radii are no rising lengths: the caller lays the pieces
+ * as they came.
+ */
+function bands(lay: Lay, x: number, y: number, rot: number, half: number, radii: readonly number[], cutter: Cutter, tol: number, lap: number): boolean {
+  const r = radii[radii.length - 1]!;
+  if (radii.length < 2 || !(r > 0) || !(radii[0]! >= 0)) return false;
+  for (let b = 1; b < radii.length; b++) if (!(radii[b]! > radii[b - 1]!)) return false;
+  return round(lay, x, y, r, r, rot, half, radii[0]! / r, cutter, tol, lap, radii);
+}
+
+/**
+ * How a cone's own pieces are laid through this sink as one cut (`bands`; shapes.ts, fill), in a colour at a
+ * strength: null for a sink that cuts nothing. The pieces go to the sink under every cut, less all that cuts
+ * between, by this sink's own lengths; `wash`: through that sink's `wash` where it has one. Laid over their
+ * neighbours as `cutSink` lays a piece: a wash and a piece at full strength are, a translucent one is not.
+ */
+export function bandsOf(sink: WorldSink, colour: number, alpha: number, wash = false): Bands | null {
+  const c = CUTS.get(sink);
+  if (!c) return null;
+  const washed = wash && c.base.wash !== undefined;
+  const lap = washed || alpha >= 1 ? c.lap : 0;
+  const whole: Lay = washed
+    ? (s, px, py, psx, psy, prot, q0, q1) => c.base.wash!(s, px, py, psx, psy, prot, colour, alpha, q0, q1)
+    : (s, px, py, psx, psy, prot, q0, q1) => c.base.add(s, px, py, psx, psy, prot, colour, alpha, q0, q1);
+  const lay = over(whole, lap, c.most);
+  const cutter = allOf(c.cutters);
+  return (x, y, rot, half, radii) => bands(lay, x, y, rot, half, radii, cutter, c.tol, lap);
+}
+
 /** A sink that lays every shape and every wash less what `cutter` takes, as `holedSink` does for a hole. */
 export function cutSink(sink: WorldSink, cutter: Cutter, tol: number, lap = 0, most = 0, bar = 0): WorldSink {
   const out = Object.create(sink) as { -readonly [K in keyof WorldSink]: WorldSink[K] };
-  CUTTERS.set(out, [cutter, ...(CUTTERS.get(sink) ?? [])]);
+  const below = CUTS.get(sink);
+  CUTS.set(out, { base: below?.base ?? sink, cutters: [cutter, ...(below?.cutters ?? [])], tol, lap, most });
   out.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
     cut((s, px, py, psx, psy, prot, q0, q1) => sink.add(s, px, py, psx, psy, prot, colour, alpha, q0, q1), cutter, tol, shape, x, y, sx, sy, rot, p0, p1, alpha >= 1 ? lap : 0, most, bar);
   };

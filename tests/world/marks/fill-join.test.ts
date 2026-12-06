@@ -139,9 +139,10 @@ describe("a cone's fill: the parted pieces are the same paint", () => {
 
 // THROUGH A SINK THAT CUTS (a standing stone's hole, the walls: hole.ts, cutSink) a round piece is cut by angle
 // about its own middle, each piece on its own, so two that share an arc would be cut to different corners
-// along it (hole.test.ts, "the pieces of a cut where they meet", went red on the parted fill). There the
-// cone's own sector is laid whole, as before: THE JOIN'S SINGLE PIXELS ARE NOT CURED ON A CONE THAT IS CUT.
-describe("a cone's fill: whole where the sink cuts it", () => {
+// along it (hole.test.ts, "the pieces of a cut where they meet", went red on the parted fill laid piece by
+// piece). There the painter hands the cone's three pieces to the cut as one (hole.ts, bandsOf; the law of
+// that cut is the next describe's).
+describe("a cone's fill: which sink cuts it", () => {
   /** The test's own cutter: it meets a shape whose box holds its one place, and takes nothing. */
   const at = (px: number, py: number): Cutter => ({
     meets: (p) => {
@@ -154,12 +155,32 @@ describe("a cone's fill: whole where the sink cuts it", () => {
   const card = CONES['W2, a fan with a hole']!;
   const own = (parts: Part[]): Part[] => parts.filter((p) => p.shape === 'sector' && Math.hypot(p.x - card.x, p.y - card.y) < SAME_END);
 
-  it('asked whole, the cone is one sector with its strips and corners, as before the parting', () => {
-    const { sink, parts } = recorder();
-    fill((shape, x, y, sx, sy, rot, p0, p1) => sink.add(shape, x, y, sx, sy, rot, 0xffffff, 1, p0, p1), card, under, true);
-    expect(own(parts)).toHaveLength(1);
-    expect(own(laid(card, under))).toHaveLength(3);
-    expect(parts.length).toBe(laid(card, under).length - 2);
+  it('the fill hands its three pieces to the one who cuts, innermost first, and lays them itself where that one says nothing cuts them', () => {
+    const lay = (bands: Parameters<typeof fill>[3]): Part[] => {
+      const { sink, parts } = recorder();
+      fill((shape, x, y, sx, sy, rot, p0, p1) => sink.add(shape, x, y, sx, sy, rot, 0xffffff, 1, p0, p1), card, under, bands);
+      return parts;
+    };
+    const asked: number[][] = [];
+    const taken = lay((x, y, rot, half, radii) => {
+      expect([x, y, rot, half]).toEqual([card.x, card.y, card.dir, card.half]);
+      asked.push([...radii]);
+      return true;
+    });
+    expect(asked).toHaveLength(1);
+    expect(asked[0]!.length).toBe(4);
+    expect(asked[0]![0]).toBeCloseTo(card.hole - under, 12);
+    expect(asked[0]!.slice(1)).toEqual([card.hole, card.r, card.r + under]);
+    // The three are not laid twice: what is left is the strips and the corners.
+    expect(own(taken)).toHaveLength(0);
+    expect(taken.length).toBe(laid(card, under).length - 3);
+    // Nothing cuts them: number for number the fill of a sink that cuts nothing.
+    expect(lay(() => false)).toEqual(laid(card, under));
+    // A fan with no hole: two pieces, from the apex.
+    const none: number[][] = [];
+    const v1 = CONES['V1, a fan with no hole']!;
+    fill(() => undefined, v1, under, (_x, _y, _rot, _half, radii) => { none.push([...radii]); return true; });
+    expect(none).toEqual([[0, v1.r, v1.r + under]]);
   });
   it('a sink that cuts nothing is not cutting; one that cuts says so where its cutter reaches, and one laid on it remembers', () => {
     const plain = recorder().sink;
@@ -174,7 +195,7 @@ describe("a cone's fill: whole where the sink cuts it", () => {
     expect(cutting(far, card.x, card.y, Number.NaN)).toBe(true);
     expect(cutting(plain, card.x, card.y, Number.NaN)).toBe(false);
   });
-  it('the painter lays a cone parted through a plain sink and through one that cuts far off, whole through one that cuts it', () => {
+  it('the painter lays a cone through a sink that cuts far off as through a plain one, number for number; through one that cuts it, no piece of the cone whole', () => {
     const it0 = item('hazard', { look: 'sector.Heavy', form: 'tell', t: 0.5, x: card.x, y: card.y, size: card.r, size2: card.hole, angle: card.dir, arc: card.half });
     const washOf = (wrap: (s: WorldSink) => WorldSink): Part[] => {
       const rec = recorder(POINT_L, 0);
@@ -182,12 +203,20 @@ describe("a cone's fill: whole where the sink cuts it", () => {
       const sink = rec.sink as { -readonly [K in keyof WorldSink]: WorldSink[K] };
       sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { washes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
       paintDanger(cardOf(it0), it0.t, false, wrap(sink));
-      return own(washes);
+      return washes;
     };
     const reach = card.r + under;
-    expect(washOf((s) => s)).toHaveLength(3);
-    expect(washOf((s) => cutSink(s, at(card.x + reach * 3, card.y), 0))).toHaveLength(3);
-    expect(washOf((s) => cutSink(s, at(card.x, card.y), 0))).toHaveLength(1);
+    const plain = washOf((s) => s);
+    expect(own(plain)).toHaveLength(3);
+    expect(washOf((s) => cutSink(s, at(card.x + reach * 3, card.y), 0))).toEqual(plain);
+    // A cutter that meets every slice and takes nothing: the cone is laid straight, and no part of it as a
+    // true sector.
+    const every: Cutter = { meets: () => true, parts: (p) => [p] };
+    const none = 0;
+    expect(cutting(cutSink(recorder().sink, every, none), card.x, card.y, reach)).toBe(true);
+    const cutAll = washOf((s) => cutSink(s, every, none));
+    expect(own(cutAll)).toHaveLength(0);
+    expect(cutAll.filter((p) => p.shape === 'tri' || p.shape === 'box').length).toBeGreaterThan(plain.length);
   });
 });
 
@@ -196,9 +225,8 @@ describe("a cone's fill: whole where the sink cuts it", () => {
 // its sides' joins must be the cured ones too. THE LAW, through a sink that cuts the cone: (1) along a
 // straight side the cutter does not reach, the pieces share whole sides, end for end, as through a plain
 // sink; (2) every place of the grown shape that the cutter leaves lies under one piece, and so do the places
-// along the two circles where the cone's three pieces meet: a piece cut straight lies against a piece cut
-// straight, corner on corner, never against a true arc (the lens between a chord and its arc is bare floor,
-// or twice the paint).
+// along the two circles where the cone's three pieces meet: no piece cut straight lies against a true arc
+// (the lens between a chord and its arc is bare floor, or twice the paint).
 describe("a cone's fill through a sink that cuts it: the cut learns the three pieces", () => {
   /** How far a cut piece's round rim may lie off its circle: as the painter says it (paint.ts, dangerOf). */
   const TOL = w.pale * STRIP.rimOff;

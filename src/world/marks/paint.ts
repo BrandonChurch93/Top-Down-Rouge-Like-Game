@@ -15,7 +15,7 @@ import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
-import { allOf, boxHole, cutSink, cutting, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
+import { allOf, bandsOf, boxHole, cutSink, cutting, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
@@ -25,7 +25,7 @@ import { beamFront, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweep
 import { gust } from './gust';
 import { trail } from './trail';
 import { wallsOf } from './wall-cut';
-import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Card, type Lay } from './shapes';
+import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Bands, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
 const HALF = Math.PI / 2;
@@ -47,9 +47,13 @@ function washLayer(sink: WorldSink, colour: number, alpha: number): Lay {
   return (shape, x, y, sx, sy, rot, p0, p1) => sink.wash!(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
 }
 
-/** Whether a cone's fill grown by `g` is cut by the sink it is laid through (hole.ts, cutting): it is then laid whole (shapes.ts, fill). */
-function cutsHere(sink: WorldSink, card: Card, g: number): boolean {
-  return card.kind === 'wedge' && cutting(sink, card.x, card.y, card.r + g);
+/**
+ * How a cone's own pieces are laid where the sink they are laid through cuts the cone's fill grown by `g`
+ * (hole.ts, cutting, bandsOf: the three pieces cut as one), in a colour at a strength, `wash` as `washLayer`
+ * lays; null where nothing cuts it: the fill is then laid as through a sink that cuts nothing (shapes.ts, fill).
+ */
+function cutBands(sink: WorldSink, card: Card, g: number, colour: number, alpha: number, wash: boolean): Bands | null {
+  return card.kind === 'wedge' && cutting(sink, card.x, card.y, card.r + g) ? bandsOf(sink, colour, alpha, wash) : null;
 }
 
 /** The numbers of the paint for this picture: by the two settings the sink hands (kit/REQUESTS.md R30), or their starts. */
@@ -266,7 +270,8 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   const p = live ? 1 : t > 0 ? (t < 1 ? t : 1) : 0;
   // What is translucent ends under the middle of the pale edge, which is laid over it at full strength.
   const under = n.outsetL - w.dark - w.pale / 2;
-  fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under, cutsHere(sink, card, under));
+  const strength = n.washFrom + n.washClimb * p;
+  fill(washLayer(sink, n.palette.fill, strength), card, under, cutBands(sink, card, under, n.palette.fill, strength, true));
   // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
   if (shade) blockShade(card, shade, sink);
   front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth);
@@ -856,7 +861,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   const most = card.r + under;
   if (live) {
     // The strike: the whole footprint is filled.
-    fill(core, card, under, cutsHere(sink, card, under));
+    fill(core, card, under, cutBands(sink, card, under, n.palette.core, n.coreStrength, false));
     return;
   }
   const hole = card.hole - under;
