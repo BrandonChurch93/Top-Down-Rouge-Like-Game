@@ -499,12 +499,19 @@ const PALE_PILLS = ['Knight\'s Lance kind', 'Greatsword kind'].flatMap((name) =>
 /** The chest's name plates that stand upright on the still: the one card of the one-item chest and the middle card
  * of three in every window, and the first card of three on the two phones, where the three stand in rows (on the
  * computer and the iPad the two side cards of the fan are turned, and a turned plate is not read by rows). The
- * first card's name hangs a tail; the middle card's hangs none and is given a tail's room. */
+ * first card's name hangs a tail; the middle card's hangs none and is given a tail's room.
+ * KIT 73: and the names of the Treasure summary and of the chest that overflows (the sixth reader's C25, P25 and
+ * P26 on the landed main 7e5612b0: "the tail stands on the face's last row, 0 clear"), one with a tail and one
+ * without in each: the same ribbon, upright in every window. Not where the carried layout lays the summary as
+ * lines with no ribbon (the phone held sideways at the largest Text size: NO_RIBBON, read from the layouts). */
 const UPRIGHT_ROWS = ['phoneUpright', 'phoneSideways'];
+const ribboned = (cell) => elementsOf(...cell.moment.split('/'), cell.window, cell.text, 1).some((el) => el.name === cell.name);
 const CHEST_NAMES = [
   ...fourAtBoth('chest/chest_peak_one', { name: 'Greatsword name' }),
   ...fourAtBoth('chest/chest_peak_three', { name: 'Greatsword name' }),
   ...fourAtBoth('chest/chest_peak_three', { name: 'Knight\'s Lance name' }).filter((cell) => UPRIGHT_ROWS.includes(cell.window)),
+  ...['Knight\'s Lance name', 'Greatsword name'].flatMap((name) => fourAtBoth('chest/chest_summary_no_redraw', { name })).filter(ribboned),
+  ...['Gilded Spurs name', 'Greatsword name'].flatMap((name) => fourAtBoth('chest/chest_overflow', { name })).filter(ribboned),
 ];
 export const ROWS = [
   { row: 'h', what: 'the level plate: "Level 21" between the seal and the plate\'s edge over the capitals\' rows', rule: `the figure as far from the seal as from the plate's edge on the capitals' rows, to ${WITHIN_PX} px, at two figures and at one`,
