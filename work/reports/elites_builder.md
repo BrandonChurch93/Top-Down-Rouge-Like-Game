@@ -2,6 +2,35 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## The elites of land 5 looked at in the four windows (Dec 6, 2026, 3:57 AM MT), branch agent/elites, rides on code rev 61c04c81deed928a17e2169db0e49f372b8eedfb
+
+The row I named: Frost Giant Jarl (LA5.1, ENEMIES-elites.md l.296) and Blizzard Caller (LA5.2, l.328), each level ridden once per window (wide, ipad, phoneUpright, phoneSideways; the kept-alive rider, seed 20261202) by my scratch tools, committed nowhere. The rides ran 3:26 to 3:33 AM on a65cf3c2 (ELITES 42, before the merge of main 06f459f6); the stills were painted from those rides. No code of mine changed for this block.
+
+MEASURED: 8 of 8 rides end clear; 30 of 30 stills PASS (the first tell and the first live tick of each card per window; Frost-Wake Drag was not played in the sideways phone's rides, so it has 6 stills, the other three cards 8 each). One more still made after the merge, on 59e286af: LA5.1 wide step 6000 (the Jarl's splinters told).
+
+STATED (my probe's counts over the 8 rides, no test holds them):
+- hurting cards, 155 tells (Glacial Cleave 91, Frost-Wake Drag 17, Crystal Hail Fan 47): the elite's middle off the window 0, under the top strip 0, his top under the strip 0. Least view at a tell 0.778.
+- Drift Summon (hurts nothing, l.350 "No red danger mark"), 76 tells: middle off the window 2, middle under the strip 5, top under the strip 7 (the sideways phone holds 4 and 5 of them). By the lead's yes on ENEMIES-behaviours.md l.37 a card that hurts nothing begins wherever she stands: no fault of a rule.
+- one live still of the fan (upright phone, step 6465) shows her at the window's edge; its tell began in the window.
+
+SEEN (the sheet out/work/elites-lands/la5/elites-la5-sheet.jpg, 1950 by 3316, read in four parts, and two stills at full size):
+- Glacial Cleave: a filled middle and a ring about it at the tell, on the spot ahead of his boots; the ring band at the live tick. One live still (wide, step 5913) stands under the level-up hand, which was open on that step.
+- The Jarl's splinters (wide, step 6000): three bands from him, the middle one at the rider, the others to its sides.
+- Frost-Wake Drag: a cone before him, tell and live.
+- Crystal Hail Fan: five bands over a half circle, the middle one toward the rider; at the release five darts leave her.
+- Drift Summon: three broken grey circles beside her, no red; the Draugr stand there after.
+- Both elites are the grey stand-in body with the gold ring, flag and bar; the Draugr are grey stand-ins too.
+
+MEASURED, the rule's shape of a Bolt line (my scratch probe plays the kept ride to the step and prints the elite's hazards): the fan's five marks (LA5.2 ipad, step 5725) and the Jarl's three (LA5.1 wide, step 6000) are 'boltLine' capsules of r 0.09 L, 5.2 L and 2.3 L long, as the cards give (l.339 "each 5.20 L long", l.341 "0.18 L diameter", l.309 "3 narrow 2.30 L ... lines").
+
+READINGS FOR THE MARKS PAINTER (his row, mailed in one line, no fault of a rule):
+- (a) a Bolt line's tell is painted as a band about 1 L wide (by my reading of the stills against the window's L) where the rule's shape is 0.18 L wide; l.309 says "narrow", l.339 "Bolt lines". The fan's five bands meet near her and the wedges between them look narrower than they are. His numbers.ts names the Bolt's track as not wired yet.
+- (b) the Jarl's splinters are plain bands; l.309 says "double-notched crimson frost-ray lines ... distinct from regular Shatter Shards narrow Bolt lines".
+- (c) the fan's shots are darts; l.341 says "crystal shard disks".
+
+NOT RUN: any test for this block; land 6.
+Disk: 6.1 GB free.
+
 ## T51 HAND-IN: ELITES 42 over the landed main 06f459f6; ELITES 41 moves one judged ride (Dec 6, 2026, 3:53 AM MT), branch agent/elites, merge 2eb0b60edc1f82a66de697b9208105d423cae4d7
 
 The lead's landing mail of 3:29 AM MT and the ruling of 3:31 AM ("your own folders, the quick list, tsc and the build MEASURED on the merge of main 06f459f6, and name the whole run NOT RUN"). The merge 2eb0b60e has the parents a65cf3c2 (ELITES 42) and 06f459f6 (main, T50 landed); no conflict; the tree differs from main's in my folder, my tests and this file alone (READ: git diff --stat origin/main HEAD, 9 paths). src/data/MANIFEST.json not moved.
