@@ -1,0 +1,153 @@
+{
+  "note": "MADE BY make-part.py of this folder. The frames and the sets of the stronger form, in part.json's own words. The game's packer reads part.json alone, so these are in no pack (the lead's ruling of Dec 5, 2026, 8:48 PM MT: nothing a player cannot see is packed); src/world/bodies/big/whole-part.mjs reads the two files as one.",
+  "part": "body-la1-skull-banner-warchief",
+  "frames": [
+    {
+      "name": "dreadentry-1",
+      "file": "keys/dreadentry-1.png",
+      "from": "original/t2_dreadentry.png",
+      "canvas": "dreadentry",
+      "anchor": [
+        900,
+        1300
+      ]
+    },
+    {
+      "name": "dreadentry-2",
+      "file": "keys/dreadentry-2.png",
+      "from": "original/t2_dreadentry.png",
+      "canvas": "dreadentry",
+      "anchor": [
+        900,
+        1300
+      ]
+    },
+    {
+      "name": "dreadentry-3",
+      "file": "keys/dreadentry-3.png",
+      "from": "original/t2_dreadentry.png",
+      "canvas": "dreadentry",
+      "anchor": [
+        900,
+        1300
+      ]
+    },
+    {
+      "name": "dreadentry-4",
+      "file": "keys/dreadentry-4.png",
+      "from": "original/t2_dreadentry.png",
+      "canvas": "dreadentry",
+      "anchor": [
+        900,
+        1300
+      ]
+    },
+    {
+      "name": "muster-tell-1",
+      "file": "keys/muster-tell-1.png",
+      "from": "original/t1_mustera.png"
+    },
+    {
+      "name": "muster-tell-2",
+      "file": "keys/muster-tell-2.png",
+      "from": "original/t1_mustera.png"
+    },
+    {
+      "name": "muster-tell-3",
+      "file": "keys/muster-tell-3.png",
+      "from": "original/t1_musterb.png"
+    },
+    {
+      "name": "muster-tell-4",
+      "file": "keys/muster-tell-4.png",
+      "from": "original/t2_musterc.png"
+    },
+    {
+      "name": "muster-strike-1",
+      "file": "keys/muster-strike-1.png",
+      "from": "original/t2_musterd.png"
+    },
+    {
+      "name": "edge-dreadentry-1",
+      "file": "edge/dreadentry-1.png",
+      "from": "original/t2_dreadentry.png",
+      "canvas": "dreadentry",
+      "anchor": [
+        900,
+        1300
+      ]
+    },
+    {
+      "name": "edge-dreadentry-2",
+      "file": "edge/dreadentry-2.png",
+      "from": "original/t2_dreadentry.png",
+      "canvas": "dreadentry",
+      "anchor": [
+        900,
+        1300
+      ]
+    },
+    {
+      "name": "edge-dreadentry-3",
+      "file": "edge/dreadentry-3.png",
+      "from": "original/t2_dreadentry.png",
+      "canvas": "dreadentry",
+      "anchor": [
+        900,
+        1300
+      ]
+    },
+    {
+      "name": "edge-dreadentry-4",
+      "file": "edge/dreadentry-4.png",
+      "from": "original/t2_dreadentry.png",
+      "canvas": "dreadentry",
+      "anchor": [
+        900,
+        1300
+      ]
+    },
+    {
+      "name": "edge-muster-tell-1",
+      "file": "edge/muster-tell-1.png",
+      "from": "original/t1_mustera.png"
+    },
+    {
+      "name": "edge-muster-tell-2",
+      "file": "edge/muster-tell-2.png",
+      "from": "original/t1_mustera.png"
+    },
+    {
+      "name": "edge-muster-tell-3",
+      "file": "edge/muster-tell-3.png",
+      "from": "original/t1_musterb.png"
+    },
+    {
+      "name": "edge-muster-tell-4",
+      "file": "edge/muster-tell-4.png",
+      "from": "original/t2_musterc.png"
+    },
+    {
+      "name": "edge-muster-strike-1",
+      "file": "edge/muster-strike-1.png",
+      "from": "original/t2_musterd.png"
+    }
+  ],
+  "sets": {
+    "dreadentry": [
+      "dreadentry-1",
+      "dreadentry-2",
+      "dreadentry-3",
+      "dreadentry-4"
+    ],
+    "muster-tell": [
+      "muster-tell-1",
+      "muster-tell-2",
+      "muster-tell-3",
+      "muster-tell-4"
+    ],
+    "muster-strike": [
+      "muster-strike-1"
+    ]
+  }
+}

@@ -172,7 +172,17 @@ export interface BigMoment {
   readonly deadAt?: number | undefined;
   /** The body is open (the scene's flag `open`). */
   readonly open: boolean;
+  /** Which picture of its entry the item asks (WorldItem.picture). Absent: the first. */
+  readonly picture?: number | undefined;
 }
+
+/**
+ * The picture of a boss's stronger form: the first further picture inside its entry (src/contracts/world.ts,
+ * WorldItem.picture: "Absent: 1, the body's first picture ... A boss that is no lord: 2 in its stronger form").
+ * The contract's order and no number of the rules; tests/world/bodies/big/stronger.test.ts holds it to the
+ * scene's own word for it (src/scenes/level/kinds.ts, FURTHER_PICTURE).
+ */
+export const STRONGER_PICTURE = 2;
 
 export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
   const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown };
@@ -186,6 +196,7 @@ export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
     run: typeof more.run === 'number' ? more.run : undefined,
     since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt,
     open: (item.flags & openFlag) !== 0,
+    picture: item.picture,
   };
 }
 
@@ -210,6 +221,13 @@ export interface BigPose {
    * takes the first key's squash, lean, strength and hit (./painter.ts). Absent: one key.
    */
   readonly over?: { readonly frame: string; readonly dy: number } | undefined;
+  /**
+   * The plain form's key of this pose, where `frame` is a further picture's (a boss's stronger form): the
+   * painter shows it where the book holds no `frame` ("A painter that has no further picture of a body draws
+   * its first", src/contracts/world.ts, WorldItem.picture), so that a pack made before the further picture was
+   * painted shows the body whole, frame by frame. Absent: `frame` alone.
+   */
+  readonly plain?: string | undefined;
 }
 
 // ---- the shares of the plan's two limits that the code motion uses ----

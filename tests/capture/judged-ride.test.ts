@@ -20,6 +20,7 @@ import * as sim from '../../src/sim/index';
 import type { InputEvent, ReplayFile, RunStart, ViewSize } from '../../src/sim/contract/index';
 import * as hudTop from '../../src/ui/hud-top';
 import * as windowRule from '../../src/ui/window-rule';
+import { withFieldZoom } from '../sim/contract/field-zoom-data';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -72,6 +73,15 @@ describe('the start of a ride in a named window, as the app views it', () => {
   });
 });
 
+/** The view of a run's first tick, as the rules make it. */
+type FirstView = ReturnType<typeof sim.viewAtStart>;
+
+/**
+ * What a view shows and of which window: its sides, its zoom and its base. Its place is left out: the rules'
+ * own first steps set the camera on the knight before a rider is asked, and where it stands is theirs.
+ */
+const shown = (view: FirstView): Pick<FirstView, 'w' | 'h' | 'zoom' | 'base'> => ({ w: view.w, h: view.h, zoom: view.zoom, base: view.base });
+
 describe('what the recorder hands the riders, by doubles', () => {
   /** A made-up window: its view is as wide as its kind's name is long, so the kinds are told apart. */
   const viewOfKind = (kind?: string): ViewSize => ({ w: (kind ?? '').length, h: 1 });
@@ -79,7 +89,7 @@ describe('what the recorder hands the riders, by doubles', () => {
   const ended = { replay: { end: { route: 'clear' } } };
 
   /** The riders' module with the two calls doubled: what barViewOf is asked, and what playRun is handed. */
-  function doubled(teller: (() => unknown) | undefined) {
+  function doubled(teller: (() => unknown) | undefined, withData: typeof data = data) {
     const asked: unknown[][] = [];
     const tellers: unknown[] = [];
     const played: { start: RunStart; options: Record<string, unknown> }[] = [];
@@ -94,7 +104,7 @@ describe('what the recorder hands the riders, by doubles', () => {
         return ended;
       },
     };
-    return { asked, tellers, played, rules: { sim, data, load: async (file: string) => (file === 'bots/index.ts' ? double : modules[file]!) } };
+    return { asked, tellers, played, rules: { sim, data: withData, load: async (file: string) => (file === 'bots/index.ts' ? double : modules[file]!) } };
   }
   const ask = { level, rider: bots.RIDER_NAMES[0]!, seed: cfg.seed, start: { view: viewOfKind(), capRow: bots.CAP_ROW, viewOfKind, hudTop } };
 
@@ -112,8 +122,45 @@ describe('what the recorder hands the riders, by doubles', () => {
     const d = doubled(() => () => null);
     await recordRide(d.rules, io, ask);
     expect(d.played.length).toBe(1);
-    expect(d.played[0]!.start.view.w).toBe(madeStart.w);
-    expect(d.played[0]!.start.view.h).toBe(madeStart.h);
+    // What a run stands on at its first tick is the rules' own (src/sim/contract/state.ts, viewAtStart): the
+    // start's view as the window, shown at the field zoom's start value, which a ride of the recorder does
+    // not give and the rules read from the data (fieldZoomStart: the setting `field_zoom_start`). Both are
+    // asked of the rules here, so the test holds at whatever start value the data holds (the lead's rule of
+    // Dec 5, 2026, 7:56 PM MT: a test about the view reads the start from the data).
+    const zoom = sim.fieldZoomStart({} as RunStart, data);
+    const stood = d.played[0]!.start.view as unknown as FirstView;
+    expect(shown(stood)).toEqual(shown(sim.viewAtStart(madeStart, zoom)));
+    expect(shown(stood)).not.toEqual(shown(sim.viewAtStart(viewOfKind(), zoom)));
+    // The window itself is the riders' start at any zoom.
+    expect(stood.base.w).toBe(madeStart.w);
+    expect(stood.base.h).toBe(madeStart.h);
+  });
+
+  // The same at every start value a ride may stand on (the data's own list `field_zoom_start_choices`), each
+  // laid as the data's start value beside the data as it stands (tests/sim/contract/field-zoom-data.ts,
+  // withFieldZoom: the rules read the start through the data's reader, so a row put in the table alone is
+  // not met; the lead's mail of Dec 5, 2026, 11:55 PM MT): the recorder hands the riders' view to the
+  // rules untouched, and the rules show it at the data's value (the lead's rule of the same mail: where a
+  // rule reads the view, one more test of it at the closer view). No value is typed: the rows are the data's.
+  it('at every start value of the field zoom the data lists, the run stands on the riders\' view shown at that value', async () => {
+    const rows = sim.fieldZoomChoices(data);
+    expect(rows.length).toBeGreaterThan(1);
+    expect(rows.some((row) => row < sim.ZOOM_NONE)).toBe(true);
+    const sizes = new Set<number>();
+    for (const row of rows) {
+      // Laid through both of the data's doors (the contract's own helper: the reader `number` and the table).
+      const laid = withFieldZoom({ start: row }, data);
+      expect(sim.fieldZoomStart({} as RunStart, laid), String(row)).toBe(row);
+      const d = doubled(() => () => null, laid);
+      await recordRide(d.rules, io, ask);
+      const stood = d.played[0]!.start.view as unknown as FirstView;
+      expect(shown(stood), String(row)).toEqual(shown(sim.viewAtStart(madeStart, row)));
+      expect(stood.zoom, String(row)).toBe(row);
+      expect(stood.base.w, String(row)).toBe(madeStart.w);
+      sizes.add(stood.w);
+    }
+    // Each row shows another width of ground: the rows are told apart in the run itself.
+    expect(sizes.size).toBe(new Set(rows).size);
   });
 
   it('hands the ride one teller of its own, and a second ride another', async () => {

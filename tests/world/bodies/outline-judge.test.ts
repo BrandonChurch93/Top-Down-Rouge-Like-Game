@@ -30,8 +30,12 @@ const MINE: [string, string][] = [
   ['body-la1-battering-rammer', 'regular'],
   // the two elites and the Siege Sapper of the hand-in of T48 (the lead's words of Dec 5, 2026, 4:45 AM and
   // 9:15 AM MT: "the outline judge with him (rule 7)", "the outline judge ... before he is packed")
-  ['body-la1-ogre-knight-elite', 'elite'], ['body-la1-brigand-crossbowman-elite', 'elite'], ['body-la1-siege-sapper', 'regular'], ['body-la1-rookery-gargoyle', 'regular'],
+  ['body-la1-ogre-knight-elite', 'elite'], ['body-la1-brigand-crossbowman-elite', 'elite'], ['body-la1-siege-sapper', 'regular'], ['body-la1-rookery-gargoyle', 'regular'], ['body-la1-camp-looter', 'regular'],
+  // the one crow of the Carrion Crow-Swarm (the lead's ruling of Dec 5, 2026, 4:05 PM MT): judged before it is packed
+  ['body-la1-carrion-crow-swarm', 'regular'],
 ];
+/** The bodies with a painter of their own that the bodies' painter hands in: the look, the form, the part. */
+const OWN: [string, string, string][] = [['enemy_la1_battlement_gargoyle', 'boss', 'body-la1-battlement-gargoyle']];
 interface Place { worst: number; best: number; patches: number[] }
 interface Cut { sidePx: number; sideL: number; midPx: number; placePx: [number, number] }
 interface At { atPx: [number, number]; p10: number; solid: { id: number; class: string; gapL: number } | null }
@@ -65,8 +69,13 @@ const NAMED_WHOLE = [
  * Sapper on the upright phone, at one of the 21 places round the level's small solid (id 5), a gap of 0.04 L from
  * it: 1.96 beside the gate 2.0 (MEASURED by the judge on 80a6fc1f, Dec 5, 2026). On the open floor he holds the gate
  * in all four windows (the lowest 2.36). PICK: packed as he is, a row of the Phase 3 look list.
+ * Another, NAMED to the lead by the mail of Dec 5, 2026, 10:21 PM MT (rule 7 again): the Carrion Crow-Swarm's bird hung
+ * three quarters of its drawn length (clip.ts, LEVEL_HANG: the painter's PICK, to be ruled), on the upright phone, at one
+ * of the 20 places round the same small solid (id 5), a gap of 0.03 L from it: 1.97 beside the gate 2.0 (MEASURED by
+ * the judge on 078e7468, Dec 5, 2026). Hung the half the lead ruled the same walk gave 2.06, but the judge STOPPED on
+ * the bird at a cut of the open floor (1.95): assets-src/body-la1-carrion-crow-swarm/proof/hang-measures.json.
  */
-const NAMED_TOUCHING: string[] = ['body-la1-siege-sapper.regular, phoneUpright'];
+const NAMED_TOUCHING: string[] = ['body-la1-siege-sapper.regular, phoneUpright', 'body-la1-carrion-crow-swarm.regular, phoneUpright'];
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;
 const config = JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as { windows: Record<string, unknown> };
 const settings = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8')) as Record<string, { value: unknown }>;
@@ -93,6 +102,23 @@ describe('the judge of the outline as baked', () => {
   it.each(MINE)('%s (%s): the judge measured the edge frames as they lie, and none of its numbers is under the gate', (part, form) => {
     const b = judge?.bodies[`${part}.${form}`];
     expect(b, `the judge names no ${part}.${form}`).toBeDefined();
+    expect(b!.edges, `${part}: baked after the judge's run; run the judge again`).toBe(edgesSha(part));
+    const under: string[] = [];
+    for (const w of judge!.windows) for (const f of judge!.floors) {
+      const place = b!.windows[w]![f as 'palest' | 'darkest'];
+      expect(place.patches.length).toBe(judge!.patches);
+      expect(place.worst).toBe(Math.min(...place.patches));
+      if (place.worst < judge!.gate) under.push(`${w}, ${f}: ${place.worst.toFixed(2)}`);
+    }
+    expect(under, `${part}: under the gate ${judge!.gate}`).toEqual([]);
+  });
+
+  // THE BOSS THAT FLIES (../../../src/world/bodies/battlement.ts): the judge names a body with a painter of its own by its
+  // look and its form, its edge frames by its part (the lead's order of Dec 5, 2026, 4:09 PM MT: "THIS BOSS INTO LAND 1S PACK")
+  it.each(OWN)('%s (%s), of the part %s: the judge measured the edge frames as they lie, and none of its numbers is under the gate', (look, form, part) => {
+    const b = judge?.bodies[`${look}.${form}`];
+    expect(b, `the judge names no ${look}.${form}`).toBeDefined();
+    expect(b!.part).toBe(part);
     expect(b!.edges, `${part}: baked after the judge's run; run the judge again`).toBe(edgesSha(part));
     const under: string[] = [];
     for (const w of judge!.windows) for (const f of judge!.floors) {

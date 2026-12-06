@@ -3,6 +3,223 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AE: T50'S CHILD ON MAIN 054cb0ea: THE RIDERS' FIGHT RULE ON A FACING OF ANY DIRECTION, AND THE SCRATCH TABLES OF THE CLOSER START AND OF THE AIM (Dec 6, 2026, 12:38 AM MT)
+
+ONE child of main 054cb0eab64119687111e5304adfd9751b198574 (the stick round landed; it holds bb9f84f1, T49, by
+ancestry, read by me). src/data/MANIFEST.json does not move. It touches bots/policy.ts, tests/bots/aim.test.ts
+(new) and this report: no stored ride and no table (they are recorded anew on T50's trial, the lead's word of
+10:44 PM MT). Every figure of the scratch tables below is MEASURED by one scratch run and held by no test; the
+scratch files lie under out/work/t49z (untracked) and were attached to the mails named.
+
+THIS CURE BELONGS WITH THE WEAPONS' RULE OF T50 (origin agent/weapons 5b3bff75, the forward weapons on the last
+direction ridden, addendum 036) AND MUST NOT LAND WITHOUT IT: on main alone, where the forward weapons still take
+the picture's side, the rider's model of his own weapon would be the wrong one.
+
+### (a) bots/policy.ts l.726 READ AGAINST A FACING OF ANY DIRECTION (the lead's order of 10:01 PM MT)
+
+WHAT THE LINE DID (READ): for each heading of his sixteen he took the side the knight's PICTURE would face on it
+(left or right, by facing_flip_deadzone, else the side he faces now) and counted every foe on that side of the
+place the heading takes him to, inside his first weapon's reach. Against a facing of any direction that is wrong
+twice: (1) a pack straight above or below him is fought on no heading (its bodies lie on neither side, or on both
+alike), so he never turned his forward weapons at it; (2) a pack behind a slanted heading (he rides up and right,
+the pack lies down and right) was counted as fought, though the weapons now point away from it.
+
+WHAT IT DOES NOW: `facedOn(state, mind, sx, sy)` gives the direction his forward weapons take on a heading: a side
+the player tells (Rider.faceTold) as told; else the heading itself, of length 1, on any angle; else, at a
+standstill, the direction he last rode in; else the side he starts on. A foe counts for a heading when it lies
+AHEAD of the place the heading takes him to, along that direction, inside the reach. No weight moved (OWN.fightPull
+and OWN.eliteWeight stand).
+
+TWO PICKS, both marked in the file with the plan's line (game-plan/GAME-PLAN-systems.md l.92):
+- the fight rule itself (the plan gives the rider none): the old PICK's line, reworded for the direction; to undo,
+  `ahead` back to `(f.x - x) * side`;
+- the direction kept at a standstill is his OWN MEMORY of the state's steering (Mind.faced, set in steerOf from a
+  nonzero state.rider.steer), not the rider module's private pair (the lead's ruling of 10:10 PM MT: only the
+  weapons' rule and the scene read it) and not rider.dir (no rev holds its write yet; main's contract has no such
+  word). The two differ only while a carry moves him. To undo: read state.rider.dir once its write stands.
+
+WHAT A RIDER WHO RIDES AS A PLAYER WOULD STILL NEEDS, NOT BUILT (said, not invented): (1) his goal round a boss
+rides along the ring, so the forward weapons lie across the boss, not on it: a player turns in for a strike; the
+riders do not; (2) the model takes the half field before him; the starting weapon's arc is narrower or wider by
+its rank and form (STATED, read from the data and not run: w_greatsword_arc_deg and w_greatsword_overlap_deg,
+two sweeps that together reach a little past the half field at rank 1), so the count is a little short at the
+edges; (3) he chooses a heading every tick and
+may flick his weapons between two packs; a player holds a line.
+
+RED FIRST (MEASURED): the new test file laid on main 054cb0ea's own bots/policy.ts, 11:25:29 PM MT,
+`npx vitest run tests/bots/aim.test.ts`: exit 1, 5 of 5 failed: three by what he does ("quarter turns 1: the pack
+before him: expected -2000 to be greater than 0", the same at "start 0.67, quarter turns 1", and "quarter turns 1:
+expected { x: -1000, y: +0 } to deeply equal { x: -707, y: 707 }": a pack straight below him, he rides at the lone
+body and the pack lies behind the direction he rides in), two by the word not yet there ("facedOn is not a function"). With the cure,
+11:25:42 PM MT: aim.test.ts 5 of 5 and policy.test.ts 38 of 38 passed.
+
+### MEASURED ON THIS SHA'S TREE (bots/policy.ts and tests/bots/aim.test.ts as committed, on main 054cb0ea; each alone on my machine, nothing beside it but waiting loops and the writing of this entry in /tmp)
+
+- `npx vitest run tests/bots`, AS THE DATA STANDS (field_zoom_start 1.00), 11:25:50 to 11:30:17 PM MT: exit 0,
+  265.4 s, 22 files passed of 22; 302 tests passed, 0 failed, 0 skipped.
+- THE SAME WITH THE ONE LINE 0.75 LAID OVER src/data/settings.json (field_zoom_start: raw "0.75", value 0.75;
+  committed nowhere), 11:30:34 to 11:34:53 PM MT: exit 0, 257.0 s, 22 files passed of 22; 302 tests passed,
+  0 failed, 0 skipped. That the tests read the line: a one-test file of mine, laid and removed, printed
+  `FIELD_ZOOM_START 0.75` from tests/bots/files' data. Put back by `git checkout -- src/data/settings.json`;
+  `git status --short` then named bots/policy.ts and tests/bots/aim.test.ts alone.
+- `npx tsc --noEmit -p .`, 11:35:17 to 11:35:29 PM MT: exit 0.
+- `npm run build`, 11:35:29 to 11:36:04 PM MT: exit 0; "build: dist/ holds 3727 files, 137094307 bytes",
+  "paths in dist/index.html that are not relative: 0", "outside addresses in dist/: 0 that could be loaded".
+- `node tools/picks.mjs --check`: exit 1 on this tree (2,318 picks in 494 files) AND on main 054cb0ea itself
+  (2,317; measured with my two files stashed and put back): the one more is the new PICK of facedOn. Not mine to
+  write (work/PICKS.md is the lead's).
+- THE WHOLE `npm test`, begun 11:36:30 PM MT alone, HAD NOT ENDED AT THE HAND-IN (12:38 AM, the cut of T50 being
+  12:45 AM): of 1,460 test files 1368 had passed and 1 had failed: tests/world/kit/ui_kit.portraits.test.ts, 1 of
+  its 6 tests ("ships each body as portraits/make.py cut it ..."), a file of the kit that reads nothing of bots/
+  (READ: no file of tests/world/kit names bots/); whether it is red on main without my two files I have NOT
+  measured. Passed in that run so far, among others: tests/engine-math.test.ts, and every test file outside
+  tests/bots that names bots/ (tests/capture/judged-ride, judged-set, players-ride; tests/sim/enemies/
+  sapper-boss-wave; tests/sim/integration/box-readers; tests/sim/rider/camera-foot-ease, camera-knight-clear,
+  way-out-door-rides; tests/ui/bar-view; tests/world/rider/page-view, ride-view; tests/tools/gate, gate2,
+  gate-record). The commit, the push and the mail were made BESIDE that run (this entry's writing, three git
+  calls): by the rule of a whole run alone its END is to be read with that said; I mail the end when it comes.
+- The view rule of the lead's 7:56 PM MT word, for the new test: its beds lie at a view of 1 BY NAME (the
+  contract's ZOOM_NONE), and one test more rides the scene at every row of field_zoom_start_choices, read from
+  the data (the fight rule reads no view; what he sees does). No figure of a view is typed.
+- Free disk at the hand-in: 1.7 GB of 25 (df, 12:38 AM MT).
+
+### (b) LA1.1, LA1.5, LA1.10, RIDER NONE, SEEDS 0 TO 99: TODAY, THE CLOSER START, THE AIM, AND THE CURED RIDER
+
+All scratch, MEASURED once each, held by no test. Trees: TODAY and "0.75, the side aim" on trial/t49 06dea629
+(their runs of 6:33 to 9:56 PM MT); THE MERGE is e19006f05e71eb79286d1cd0ad321ea1aa54fd49 (local, never pushed):
+main 054cb0ea merged with origin agent/weapons-aim-proof c6b6d5ce321809124206c828ad8329ebd89d6322, the start given
+to the ride as `fieldZoomStart` 0.75 (the same thing to the rules as the one line in the data: fieldZoomStart of
+the contract reads the ride's value before the setting's); data 19436012. The runner is out/work/t49z/
+run-firstb.mjs: the riders' own command with createSim wrapped; it stops a ride at the 5:00 mark of the wave clock
+(LA1.10: 6:00, so that its first boss fight is ridden). Mailed 10:53 PM MT (the uncured columns) and 11:25 PM
+(the cured rider's and LA1.1 at 1.00) with the whole table; the lead's word of 10:55 PM: nothing moves on it.
+
+Columns: TODAY (1.00, the side aim) / 0.75, the side aim / 1.00, the direction aim (uncured rider) / THE MERGE
+(0.75, the direction aim, uncured rider) / THE MERGE WITH THE CURED RIDER (this commit's bots/policy.ts in a copy
+of the merge's tree). Runs: the merge's uncured lanes 10:07:46 to 10:35:28, 10:37:30, 10:38:41 and 10:52:14 PM
+MT; LA1.1 at 1.00 with the direction aim 10:53:57 to 11:22:30 PM; the cured lanes 10:38:22 to 11:07:12 and
+11:07:42 PM, LA1.10 10:38:53 to 11:24:45 PM; all exit 0, no ride threw. Up to four lanes abreast.
+
+| rider none, 100 seeds | today | 0.75 side | 1.00 direction | merge | merge, cured |
+| --- | --- | --- | --- | --- | --- |
+| LA1.1 ended before 5:00 | 4 | 6 | 5 | 1 | 4 |
+| LA1.1 health taken by 5:00, mean | 67.7 | 70.5 | 62.4 | 60.1 | 62.0 |
+| LA1.1 kills at 5:00, median | 1,374 | 1,468.5 | 1,371 | 1,448 | 1,420.5 |
+| LA1.1 Hound touches a minute | 2.00 | 2.17 | 1.83 | 1.84 | 1.94 |
+| LA1.5 ended before 5:00 | 58 | 57 | 45 | 69 | 60 |
+| LA1.5 ended before the Powder-Badger fell | 44 | 45 | 36 | 50 | 50 |
+| LA1.5 ended in his warning or fight, of those who reached it | 35 of 91 | 40 of 95 | 31 of 95 | 39 of 89 | 40 of 90 |
+| LA1.5 health taken by 5:00, mean | 131.7 | 132.1 | 129.8 | 134.2 | 130.9 |
+| LA1.5 kills at 5:00, median | 1,247 | 1,316 | 1,180 | 1,371 | 1,228.5 |
+| LA1.5 Hound touches a minute | 1.46 | 1.50 | 1.29 | 1.39 | 1.34 |
+| LA1.10 ended before 5:00 | 8 | 4 | not ridden | 6 | 3 |
+| LA1.10 ended before the Warchief fell (to 6:00) | 58 | 64 | not ridden | 67 | 63 |
+| LA1.10 ended in his warning or fight, of those who reached it | 50 of 92 | 60 of 96 | not ridden | 61 of 94 | 60 of 97 |
+| LA1.10 health taken by 5:00, mean | 83.1 | 85.5 | not ridden | 82.9 | 77.6 |
+| LA1.10 kills at 5:00, median | 770 | 792 | not ridden | 748 | 761 |
+| LA1.10 Hound touches a minute | 1.30 | 1.41 | not ridden | 1.36 | 1.24 |
+
+WHAT THE TABLE SAYS, and no more (Fisher's exact test and the sign test, two sides):
+- LA1.1: the uncured merge's 1 of 100 was partly the uncured rider: cured it is 4, against 6 on the side aim
+  (Fisher p 0.748) and 4 today. The health taken still falls with the aim at 0.75: 8.4 points less than on the
+  side aim (less in 59 seeds, more in 34, sign test p 0.012).
+- LA1.5: with the direction aim the closer start ends 69 (uncured) or 60 (cured) of 100 against 45 at 1.00
+  (uncured): Fisher p 0.001 and 0.047; cured against uncured at 0.75 does not differ (p 0.237); the cured merge
+  against today, 60 against 58, does not differ (p 0.886). CAUTION: no cured ride at 1.00 was made, so 60 against
+  45 compares two riders as well as two views.
+- LA1.10: no pair differs (least p 0.063, by seed, today against the cured merge: 5 seeds ended only today, none
+  only on the merge).
+- The cured rider against the uncured on the same tree and start: ended before 5:00 1 to 4, 69 to 60, 6 to 3
+  (Fisher p 0.369, 0.237, 0.498): the cure moves no level by a test of these hundred seeds.
+- The seeds of LA1.1 that die before the first boss on the merge with the CURED rider: 3 (tick 12,121), 20, 69
+  and 81.
+- CONTROL: the uncured rider ridden a second time from a copy tree (seeds 0 to 2 of LA1.1 at 0.75) gives the same
+  marks, hits and ends as the first.
+
+THE SEEDS OF LA1.1 THAT DIE BEFORE THE FIRST BOSS (the lead's question of 10:18 PM MT; mailed 10:38 PM): on the
+merge with the uncured rider, of seeds 0 to 99, seed 3 alone (step 11,228, tick 10,947). Today's four (20, 69, 76,
+91) all live there; seed 20, the stored death of T49, stands at 5:00 with 10.8 points (with the cured rider seeds
+3, 20, 69 and 81 die: the table above). So the two stored rides that must
+end in a fall take a new seed on T50's trial (the lead's ruling of 10:44 PM MT: I find it there, lowest dying seed
+first, seed 3 first).
+
+### ROW 2: THE DEAD JUDGED RIDE (the captures builder's file of 10:03 PM MT; mailed 10:39 PM)
+
+probe-zoom075-la1-1-none-seed-20261203-phone-upright-DEATH.json, replayed in a copy of main's src/sim, src/core
+and src/data with the one line 0.75 laid in the copy (MEASURED: the end's hash 0659e073b7e9ecdb equals the file's;
+step 15,254). What took the health: 17 touches, 100 points, never healed: Gargoyle Hound 65 points in 13 touches,
+Ironclad Captain 30 in 3 (the last two at steps 15,224 and 15,254), Boar Raider 5 in 1. The first touch at tick
+4,162. The build at the end: Greatsword 5, Spiked Flail 3, Thunder Bell 5 evolved.
+
+### THE STORED RIDES PROVED ON T49'S CUT (trial/t49 06dea629de9dc0b458430ffc3a456b318d511d94; the lead's order of 4:52 PM MT; each alone; mailed 4:53, 5:19 and 5:53 PM MT; the lead's word of 5:54 PM: EQUAL is taken, no child)
+
+- The four stored rides replayed, 4:53:36 to 4:55:35 PM MT: exit 0, "replay: PASS  4 of 4 replays equal at every
+  checkpoint and at the end", 330 of 330 checkpoints (118, 130, 39, 43).
+- Every test file that replays a stored ride or reads the riders' tables (60 files, tests/bots/table-data among
+  them), `npx vitest run` on the list, 4:55:52 to 5:09:07 PM MT: exit 0, 792.4 s, 1,001 tests: 1,000 passed,
+  0 failed, 1 todo (tests/sim/boss/run-stop.test.ts).
+- `nice -n 10 node tools/replay.mjs --twice --all-rates` on the four, 5:09:33 to 5:18:50 PM MT: exit 0, 20 of 20,
+  "replay: PASS  4 of 4 replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second".
+- THE SIXTY, `node bots/run.mjs --level LA1.1 --seeds 20 --check`, 5:19:03 to 5:52:23 PM MT: exit 0, 1,999.9 s,
+  "bots: PASS  60 of 60 rides reached an end without error; the table equals bots/out/LA1.1.md, commits apart".
+- Between that tree and main 054cb0ea (MEASURED: `git diff --name-only 06dea629 origin/main`, 28 files) no file
+  of src/sim, src/core, src/data, bots, replays or tests/bots moved.
+
+### THE SCRATCH TABLES OF THE CLOSER START ALONE (the lead's orders of 5:35, 6:32 and 7:06 PM MT; all on 06dea629, data 19436012; nothing committed)
+
+(1) THE TABLE OF THE SIXTY AT START 0.75 beside today's (run-zoom.mjs; two runs abreast, 5:56:52 to 6:29:47 PM MT,
+1,972.0 s and 1,935.9 s, both exit 0; mailed 6:31 PM). Control: the scratch with no value gives the committed
+table in 286 of 287 lines (the head's line apart). none: 20 of 20 clear today, 18 of 20 at 0.75 (seed 4 dies at
+1:55, tick 6,907; seed 3 at 3:33, tick 12,834); all: 20 of 20 at both.
+
+(2) THE FIRST FIVE MINUTES OF LA1.1, none, seeds 0 to 99, starts 1.00, 0.83, 0.75 (run-first5.mjs; three runs
+abreast, 6:33:58 to 7:01:25 PM MT, all exit 0; mailed 7:02 PM). Ended before 5:00: 4, 10, 6 of 100 (Fisher's exact
+test, two sides: 4 against 10 p 0.164; 4 against 6 p 0.748). Kills by 1:00, median: 154.5, 168, 177. Why the kills
+rise, READ: the director bears bodies on the view's rectangle (src/sim/director/index.ts, spawnPlace and
+edgePoint), which a closer start makes smaller, and tops the field up to its least number alive.
+
+(3) THE FIRST FIVE MINUTES OF LA1.5 AND LA1.10, none and all, seeds 0 to 99, starts 1.00 and 0.75 (run-firstb.mjs;
+8 runs of 100 in four lanes abreast, 7:12:24 to 8:53:55 PM MT, all exit 0; mailed 8:55 PM). The second rider is my
+pick: `all`. Ended before 5:00, 1.00 against 0.75: LA1.5 none 58 against 57 of 100; LA1.10 none 8 against 4; all
+0 against 0 at both levels. Health taken in minutes 1 to 5, mean points a run: LA1.5 none 131.7 / 132.1, all
+29.8 / 28.7; LA1.10 none 83.1 / 85.5, all 40.5 / 43.4. When the view comes to 1.00 at a start of 0.75: the
+field's own value at 6:00 of the wave clock in LA1.5 and 9:00 in LA1.10 (the median of every set); the view on
+screen stands at 1.00 or wider within 34 ticks of the first boss warning, by the ring's fit.
+
+(4) THE FIRST BOSS FIGHT OF LA1.10, none, both starts ridden to 6:00 (two runs abreast, 8:55:42 to 9:56:06 PM MT,
+both exit 0; mailed 9:56 PM). Ended in the warning or fight: 50 of 92 at 1.00 against 60 of 96 at 0.75 (Fisher
+p 0.301). Ended before the first boss fell: 58 against 64 of 100 (p 0.469). CONTROL: the same seeds ridden a
+second time, beside other runs, give the same marks to the bit in 100 of 100 rides at each start.
+
+### FAULTS I OWN
+
+- The mail of 6:31 PM MT said the gargoyle hound had killed both riders who die at 0.75: a guess. Measured a
+  minute later and mailed at 6:32 PM: seed 4 lost 80 of 100 points to the Ironclad Captain's touch.
+- Guessed hours that were wrong, each said as a guess: "about 9:05 PM" (ended 8:53:55 PM), "about 9:45 PM" (ended
+  9:56:06 PM), the hour of (b) "11:20 PM" (mailed 10:53 PM).
+- The mail of 8:55 PM MT says the lead's note of 7:56 PM went to the captures builder "at 8:02 PM": that clock was
+  not read; it left between 8:01 and 8:03 PM.
+- A proof lane on main 054cb0ea (begun 9:58:33 PM MT) was killed by me at about 10:05 PM for the order of
+  10:01 PM: thrown away, nothing of it is claimed. So the stored rides are NOT proved by me on main 054cb0ea.
+- The first start of the four lanes of (b), 10:07:16 PM MT, ended at once with exit 1: I had spliced my own word
+  `--stop-any-field` into the wrong list of the scratch runner. Mended and begun again at 10:07:46 PM.
+- The mail of ROW 2 said "one touch about every 12 seconds": measured, 11.2 seconds.
+- The whole npm test was begun at 11:36:30 PM MT on a guess of 37 minutes (the run of an older tree, 987 files);
+  the tree holds 1,460 test files and it had not ended at the cut. I did not read the count before I began.
+
+### NOT DONE, AND PICKS
+
+NOT DONE: the stored rides and bots/out/LA1.1.md are NOT recorded anew here (on T50's trial head, the
+lead's word of 10:44 PM MT: with this rider and the aim every ride moves, and replays/ and the table on this sha
+are the uncured rider's on main's rules); `npm run bots -- --check` on this sha (it would be red by the cure: the
+table is the old rider's; not run); the stored rides proved on main 054cb0ea (the lane was killed); the cured
+rider at a start of 1.00; LA1.10 at 1.00 with the direction aim; reading state.rider.dir (no rev holds its write;
+main's contract has no such word); the three things a player does that the rider does not (above); the levels
+record for the tools builder (on the tree the lead names).
+PICKS in the tree: 2 in bots/policy.ts (one reworded: the fight rule; one new: the kept direction is his own
+memory), both with game-plan/GAME-PLAN-systems.md l.92. In scratch: the second rider `all`; the 6:00 stop of
+LA1.10.
+
 ## RIDERS-AD: T49'S ONE CHILD ON THE RIDES HEAD: THE STORED RIDES AND THE TABLE ANEW, THE DEATH MOVED TO SEED 20 (Dec 5, 2026, 3:21 PM MT)
 
 ONE child of trial/t49-rides a3db69459291116aadddeae0b67a30c84bdf87d4 (tree c76aaba9; it holds main c2535c66, T48,

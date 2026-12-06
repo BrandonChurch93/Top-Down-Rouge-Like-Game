@@ -1,16 +1,10 @@
 // The data of the chest's show, read by name (kit/addenda/030, rule 2: "the length is read by the row's name
-// from the data of the sounds"; no number is typed and no setting is made for a length).
+// from the data of the sounds"; no number is typed and no setting is made for a length). The fade of the calm
+// frame and the most flashes of a light in one second are the addendum's two settings, read by name too.
 import { settingNumber, settings, soundCues } from '../../data/index';
 import { isLoop } from '../../sound/loops';
 import { cuesOf } from '../../sound/pairing';
 import type { Cue, ShowData } from './index';
-
-/**
- * The two numbers the data does not hold yet (addendum 030 lands with the data's builder's child): the fade of
- * the calm frame, `chest_reduce_motion_fade_s`, and the most flashes of a light in one second (rule 11). Until
- * the data has them they are handed in, at one place, by the one that asks.
- */
-export interface Handed { fadeS: number; flashesMost: number }
 
 /**
  * The one cue a sender's words fire.
@@ -31,7 +25,7 @@ function counts(): number[] {
   return Object.keys(value as Record<string, number>).map(Number).sort((a, b) => a - b);
 }
 
-export function showData(handed: Handed): ShowData {
+export function showData(): ShowData {
   return {
     counts: counts(),
     lengthS(cue) {
@@ -41,7 +35,7 @@ export function showData(handed: Handed): ShowData {
     },
     loops: (cue) => isLoop(cueOf(cue)),
     inputDelayS: settingNumber('card_input_delay_s'),
-    fadeS: handed.fadeS,
-    flashesMost: handed.flashesMost,
+    fadeS: settingNumber('chest_reduce_motion_fade_s'),
+    flashesMost: settingNumber('chest_flashes_most_per_s'),
   };
 }

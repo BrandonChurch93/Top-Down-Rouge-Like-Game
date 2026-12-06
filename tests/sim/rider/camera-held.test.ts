@@ -317,6 +317,10 @@ describe('addendum 019: a standard ring held at the cap', () => {
     it('rule 4, a ring of another size stays with l.176: a lord\'s ring in this window is not held on its centre top to bottom', () => {
       const lord = settingNumber('lord_arena_radius_L');
       const f = fight(w, false, lord);
+      // The field camera comes to its place by the catch-up, and what is left of its way after a time is a
+      // share of the way: from a closer start the zoom's way to this ring is longer and so is the rest place's.
+      // One more ease's time standing, and what is left is under this test's closeness from every start.
+      tick(f, EASE);
       const ring = f.state.boss!.ring!;
       expect(ringFit(w.data, baseOf(w), lord).need).toBeGreaterThan(CAP);
       // He stands at the ring's middle: a held view would stand on the ring by rule 2; the blend of l.176
