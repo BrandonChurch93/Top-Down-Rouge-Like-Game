@@ -90,7 +90,8 @@ function read(f: F, w: Watch): void {
   const now = f.state.clock.tick;
   const bag = own(f);
   const key = entryMarksOf(f.fight);
-  expect(entryMarksStray(f.fight), `the key strays, tick ${now}`).toBe(false);
+  // Asked with the world's tick (the contract's T50, state.ts): a key whose end is this tick or behind it strays too.
+  expect(entryMarksStray(f.fight, now), `the key strays, tick ${now}`).toBe(false);
   if (telling(f)) {
     expect(key, `the key through a call's tell, tick ${now} (the bag's tell from ${bag.from} to ${bag.until})`).not.toBeNull();
     const told = key!;

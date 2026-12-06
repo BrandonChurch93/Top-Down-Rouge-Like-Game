@@ -113,7 +113,8 @@ const watchOf = (f: F): Watch => ({ beats: 0, ended: 0, came: 0, first: -1, told
 function read(f: F, bag: Bag, w: Watch, asks: boolean): void {
   const now = f.state.clock.tick;
   const key = entryMarksOf(f.fight);
-  expect(entryMarksStray(f.fight), `the key strays, tick ${now}`).toBe(false);
+  // Asked with the world's tick (the contract's T50, state.ts): a key whose end is this tick or behind it strays too.
+  expect(entryMarksStray(f.fight, now), `the key strays, tick ${now}`).toBe(false);
   if (asks && telling(bag)) {
     const inter = bag.inter!;
     expect(key, `the key through the beat's ${inter.part}, tick ${now} (the beat began at ${inter.began}; the bag's part from ${bag.from} to ${bag.until})`).not.toBeNull();
