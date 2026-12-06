@@ -9,7 +9,7 @@ import { hypot } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
-  addChill, aimable, animScale, beat, byNearThenOld, cycle, facingDir, foes, hit, inCapsule, nameOf, nearestFirst, num, ownList,
+  addChill, aimable, animScale, beat, byNearThenOld, cycle, wayForward, foes, hit, inCapsule, nameOf, nearestFirst, num, ownList,
   ownNumber, periodS, row, rowFlag, shotStop, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -41,8 +41,8 @@ function loose(f: Fire, glaives: Glaive[]): void {
     const aim: Vec = { x: t.pos.x - at.x, y: t.pos.y - at.y };
     const len = hypot(aim.x, aim.y);
     // A foe on the knight himself: the glaive leaves on the facing, the direction last ridden (frame.ts,
-    // facingDir; game-plan/GAME-PLAN-systems.md l.92).
-    return len === 0 ? { ...facingDir(f.state) } : { x: aim.x / len, y: aim.y / len };
+    // wayForward; game-plan/GAME-PLAN-systems.md l.92).
+    return len === 0 ? { ...wayForward(f.state) } : { x: aim.x / len, y: aim.y / len };
   };
   const first = way(targets[0]!);
   for (let i = 0; i < count; i++) {

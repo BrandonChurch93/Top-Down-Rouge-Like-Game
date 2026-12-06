@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fusions, settings, weapons as weaponRows } from '../../../src/data/index';
 import { ZOOM_NONE, buildData, fieldZoomChoices, fieldZoomStart, firstRideStart, makeFixture, noteDeparture, stepSeconds, stubEnemies } from '../../../src/sim/contract/index';
 import type { EnemiesModule, Enemy, EnemyHit, Fixture, FixtureOptions, Slot, Vec } from '../../../src/sim/contract/index';
-import { facingDir } from '../../../src/sim/weapons/frame';
+import { wayForward } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 
 export const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -92,8 +92,8 @@ export function ridden(fx: Fixture, x: number, y: number): void {
   fx.state.rider.dir = { x, y };
 }
 
-/** The way forward of the knight's weapons, as they read it (frame.ts, facingDir): for a test that lays bodies ahead of him. */
-export const forward = (fx: Fixture): Vec => facingDir(fx.state);
+/** The way forward of the knight's weapons, as they read it (frame.ts, wayForward): for a test that lays bodies ahead of him. */
+export const forward = (fx: Fixture): Vec => wayForward(fx.state);
 
 /** A still body that cannot die in a test, at an offset from the knight. */
 export function still(fx: Fixture, dx: number, dy: number, form: Enemy['form'] = 'regular'): Enemy {
