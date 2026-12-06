@@ -22,6 +22,18 @@
 //   - Reduce Motion: the stripe stands at the data's steps as today, at the look's share.
 // A guard: under the beam's word alone the stripe is at full strength (today).
 //
+// THE LOOK OF THE GAME SINCE (the lead's ruling of Dec 6, 2026, 2:14 PM MT, after his look at the sheets of
+// MARKS 71: "(1) SOFTER, 0.3: YES. At 0.6 the stripe still outshouts the live beam on the darkest floor ...;
+// at 0.3 the live beam is the strongest thing in the fan on both floors and the stripe is still found by its
+// line. (2) the surround lowered with the stripe: YES. ... BUILD IT as the look of the game for the tell of
+// every beam (no word of a builder needed), red first"):
+//   - under the word of the beam alone, with or against, the tell is the tell of `softer`, part for part:
+//     SWEEP.stripeInGame names that look;
+//   - full strength, the look of before, is asked by a name of its own, SWEEP.asFull (for a sheet's "before",
+//     and the way back: SWEEP.stripeInGame set to it); the two softer looks are measured against it;
+//   - the strike is not touched under any of the words.
+// The clauses of this ruling were written before its painter, and were red on the painter of MARKS 71.
+//
 // Written BEFORE the painter (red first). The items carry the words by hand: no builder writes them. No
 // picture is read. The cones' places and sizes are the test's own (F1's as the card says them, l.387, l.389).
 import { describe, expect, it, vi } from 'vitest';
@@ -47,9 +59,10 @@ const BEAMS: Record<string, Beam> = {
 };
 
 /** The painter's numbers as asked (not there before the painter is built). */
-const S = SWEEP as unknown as { asSoft?: string; asSofter?: string; stripeOf?: { soft?: number; softer?: number } };
+const S = SWEEP as unknown as { asSoft?: string; asSofter?: string; asFull?: string; stripeInGame?: string; stripeOf?: { full?: number; soft?: number; softer?: number } };
 const SOFT = S.asSoft ?? 'NOT-BUILT-SOFT';
 const SOFTER = S.asSofter ?? 'NOT-BUILT-SOFTER';
+const FULL = S.asFull ?? 'NOT-BUILT-FULL';
 const BEAM = `${SWEEP.word}.${SWEEP.asBeam}`;
 const AGAINST = `${SWEEP.word}.${SWEEP.asAgainst}.${SWEEP.asBeam}`;
 /** Each look: its word's part, and its share of the stripe's strength. */
@@ -71,7 +84,7 @@ const place = (p: Part): string => [p.shape, p.x, p.y, p.sx, p.sy, p.rot, p.colo
 const key = (p: Part): string => `${place(p)} ${p.alpha.toFixed(9)}`;
 
 const n = paintNumbers();
-/** The tell's stripe of today in a beam's tell: the parts that are not there at another share of the tell. */
+/** The stripe in a beam's tell and its surround: the parts that are not there at another share of the tell. */
 function stripeOf(b: Beam, t: number, word: string, more: Record<string, unknown> = {}): { all: Part[]; at: number[] } {
   const all = laid(row(b, t, word, more));
   const other = new Set(laid(row(b, t < 0.5 ? t + 0.37 : t - 0.37, word, more)).map(place));
@@ -80,21 +93,55 @@ function stripeOf(b: Beam, t: number, word: string, more: Record<string, unknown
   return { all, at };
 }
 
-describe("a beam's tell: the two softer looks of its stripe, asked by name", () => {
-  it('the two words are the painter\'s own, apart from each other and from the sweep\'s others, and their shares are under 1, the softer the lower', () => {
+describe("a beam's tell: the look of its stripe in the game, and the three looks asked by name", () => {
+  it('the words of the three looks are the painter\'s own, apart from each other and from the sweep\'s others; full is the whole strength, and the two lower shares are under 1, the softer the lower', () => {
     expect(typeof S.asSoft).toBe('string');
     expect(typeof S.asSofter).toBe('string');
-    expect(new Set([SWEEP.word, SWEEP.asAgainst, SWEEP.asBare, SWEEP.asFilled, SWEEP.asBeam, SWEEP.asHead, SOFT, SOFTER]).size).toBe(8);
-    for (const w of [SOFT, SOFTER]) expect(w).not.toContain('.');
+    expect(typeof S.asFull).toBe('string');
+    expect(new Set([SWEEP.word, SWEEP.asAgainst, SWEEP.asBare, SWEEP.asFilled, SWEEP.asBeam, SWEEP.asHead, SOFT, SOFTER, FULL]).size).toBe(9);
+    for (const w of [SOFT, SOFTER, FULL]) expect(w).not.toContain('.');
+    expect(S.stripeOf?.full).toBe(1);
     const soft = S.stripeOf?.soft ?? Number.NaN;
     const softer = S.stripeOf?.softer ?? Number.NaN;
     expect(soft).toBeLessThan(1);
     expect(softer).toBeLessThan(soft);
     expect(softer).toBeGreaterThan(0);
   });
-  it('a guard against a green for nothing: under the word of the beam alone the stripe and its surround are at full strength, as today', () => {
+  it('THE LOOK OF THE GAME is the softer one: the painter names it, and under the word of the beam alone, with or against, moving or stepped, the tell is the tell of `softer`, part for part', () => {
+    expect(S.stripeInGame).toBe('softer');
     for (const b of Object.values(BEAMS)) {
-      for (const word of [BEAM, AGAINST]) {
+      for (const base of [BEAM, AGAINST]) {
+        for (const more of [{}, { flags: REDUCE_MOTION_BIT }]) {
+          for (let k = 0; k <= 10; k++) {
+            const game = laid(row(b, k / 10, base, more));
+            expect(game.length).toBeGreaterThan(0);
+            expect(game.map(key), `${base}, t ${k / 10}`).toEqual(laid(row(b, k / 10, `${base}.${SOFTER}`, more)).map(key));
+          }
+        }
+      }
+    }
+  });
+  it('the look of the game lowers the stripe and its surround alone: each at the softer share of what `full` lays, and every other part of the tell as `full` lays it', () => {
+    const s = S.stripeOf?.softer ?? Number.NaN;
+    for (const b of Object.values(BEAMS)) {
+      for (const base of [BEAM, AGAINST]) {
+        for (const t of [0, 0.2, 0.5, 0.9, 1]) {
+          const full = stripeOf(b, t, `${base}.${FULL}`);
+          const game = laid(row(b, t, base));
+          expect(game.map(place)).toEqual(full.all.map(place));
+          const stripe = new Set(full.at);
+          expect(stripe.size).toBeGreaterThan(1);
+          game.forEach((p, i) => {
+            const was = full.all[i]!.alpha;
+            expect(Math.abs(p.alpha - (stripe.has(i) ? was * s : was)), `t ${t}, part ${i}: ${key(p)}`).toBeLessThan(EPS);
+          });
+        }
+      }
+    }
+  });
+  it('a guard against a green for nothing: under the name of full strength the stripe and its surround are at full strength, the look of before', () => {
+    for (const b of Object.values(BEAMS)) {
+      for (const word of [`${BEAM}.${FULL}`, `${AGAINST}.${FULL}`]) {
         for (const t of [0, 0.2, 0.5, 0.9, 1]) {
           const { all, at } = stripeOf(b, t, word);
           expect(at.length).toBeGreaterThan(1);
@@ -109,12 +156,12 @@ describe("a beam's tell: the two softer looks of its stripe, asked by name", () 
     for (const [bn, b] of Object.entries(BEAMS)) {
       for (const base of [BEAM, AGAINST]) {
         const word = `${base}.${part}`;
-        it(`${bn}, "${word}": the stripe and its surround in the very shapes, places and order of today, each at the look's share of its strength, and nothing else of the tell moved`, () => {
+        it(`${bn}, "${word}": the stripe and its surround in the very shapes, places and order of full strength, each at the look's share of it, and nothing else of the tell moved`, () => {
           const s = share();
           expect(s).toBeGreaterThan(0);
           for (let k = 0; k <= 10; k++) {
             const t = k / 10;
-            const today = stripeOf(b, t, base);
+            const today = stripeOf(b, t, `${base}.${FULL}`);
             const soft = laid(row(b, t, word));
             expect(soft.map(place), `${name}, t ${t}`).toEqual(today.all.map(place));
             const stripe = new Set(today.at);
@@ -124,20 +171,21 @@ describe("a beam's tell: the two softer looks of its stripe, asked by name", () 
             });
           }
         });
-        it(`${bn}, "${word}": the strike is today's, part for part: the beam is not brightened and not dimmed`, () => {
+        it(`${bn}, "${word}": the strike is the strike of every look, part for part: the beam is not brightened and not dimmed`, () => {
           for (const q of [0, 0.3, 0.5, 1]) {
             const line = b.dir - b.half + 2 * b.half * q;
             const more = { form: 'live', part: { wide: b.wide, angle: line } };
             const soft = laid(row(b, 1, word, more));
             expect(soft.length).toBeGreaterThan(0);
             expect(soft.map(key)).toEqual(laid(row(b, 1, base, more)).map(key));
+            expect(soft.map(key)).toEqual(laid(row(b, 1, `${base}.${FULL}`, more)).map(key));
           }
         });
-        it(`${bn}, "${word}": with Reduce Motion the stripe stands where today's stands, at the look's share`, () => {
+        it(`${bn}, "${word}": with Reduce Motion the stripe stands where full strength's stands, at the look's share`, () => {
           const s = share();
           const more = { flags: REDUCE_MOTION_BIT };
           for (const t of [0.1, 0.6, 0.95]) {
-            const today = stripeOf(b, t, base, more);
+            const today = stripeOf(b, t, `${base}.${FULL}`, more);
             const soft = laid(row(b, t, word, more));
             expect(soft.map(place)).toEqual(today.all.map(place));
             const dimmed = soft.filter((p, i) => Math.abs(p.alpha - today.all[i]!.alpha * s) < EPS && Math.abs(p.alpha - today.all[i]!.alpha) > EPS);
