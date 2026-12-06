@@ -7,6 +7,57 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## THE ROAD FROM VICTORY OF LEVEL 1 TO LEVEL 8 BY A PLAYER'S HANDS (the lead's row of 1:53 AM), AND O1725; a measure, no cure; written Dec 6, 2026, 3:27 AM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
+
+- WHICH TREE, MEASURED: origin/main stood at 054cb0eab64119687111e5304adfd9751b198574 at 2:24 AM and again at 3:22 AM (T50 not landed), so the road was ridden on origin trial/t50b 9bf279aa15e7c344e57459223e459318138f92c0 (it holds my 8d2f262a): build 0, dist 3,734 files, 140,013,261 bytes, sha256 6596bbf371f4fafd8bfa4296f8f17b4bbfbb676cc376c7f9f63d9c44dfe666eb. No file of the repo moved; src/data/MANIFEST.json not moved. Free disk 4.2 GB at 3:22 AM.
+- HOW, STATED (a probe of mine under out/work/ride8/, git-ignored, no test holds it): the built page in headless Chromium, the wide window, opened as `?mode=capture&window=wide&scene=game&save=page` (the driven drive WITH THE PAGE'S OWN SAVE, a new save). Every press is a real mouse click at the middle of the control's box; the ride is steered by keyboard keys chosen by the riders' own policy (`decide`, bots/policy.ts) from the page's state; the page seeds its own runs. No page fault and no outside address in the whole road. Nothing ran beside it.
+- EVERY STILL: `window.showcase.gamePng()` = one picture drawn at alpha 1 in the driven drive, the canvas's own pixels; still 057 alone is the browser's screenshot of the live page (no query). Every still is the wide window on trial/t50b 9bf279aa. 57 + 1 stills under out/work/ride8/run/ (not in the repo).
+- A FAULT OF MY RECORD, said plainly: the first session's log.json was overwritten by a second short session at 3:26 AM. What stands: the stills, the page's own replay files of every ride, and the headless check below. The purchases and the screens walked are therefore STATED from my notes of the session; the rides are MEASURED by their files.
+- MEASURED: `node tools/replay.mjs out/work/ride8/run/*.replay.json` on the same tree: PASS 14 of 14 files equal at every checkpoint and at the end (13 rides; one file is a second copy of L7's third death). The table is that command's record (out/work/ride8/replay-check.json).
+
+| ride of the page | end | tick | gold banked | run level | kills | end hash |
+|---|---|---|---|---|---|---|
+| LA1.1 | clear | 43,853 | 987 | 24 | 3,242 | c249e0e6e2d4677e |
+| LA1.2 | clear | 39,154 | 1,143 | 32 | 5,075 | f014d236fb98729d |
+| LA1.3 | clear | 41,150 | 1,782 | 37 | 6,664 | 2b65c2538af3d0e4 |
+| LA1.4 | clear | 39,264 | 1,375 | 36 | 6,183 | 73e8fd18fba0995d |
+| LA1.5 | clear | 44,980 | 1,537 | 32 | 4,565 | 474fd881b53b7993 |
+| LA1.6 | clear | 44,999 | 1,181 | 30 | 3,740 | 186f92c8fdd7b16b |
+| LA1.7 first | death | 15,829 | 119 | 11 | 557 | c6b94a95d51d3365 |
+| LA1.7 second | death | 21,538 | 203 | 16 | 937 | f4dca4811ce58c2f |
+| LA1.7 third | death | 27,629 | 319 | 24 | 3,046 | b90de039533d8136 |
+| LA1.7 fourth | death | 8,126 | 21 | 9 | 434 | 8e52a59f84036619 |
+| LA1.7 fifth | clear | 47,686 | 1,409 | 34 | 5,329 | 2fa3f1aabfb177c5 |
+| LA1.8 first | death | 10,181 | 97 | 10 | 547 | 2b4099101bea62a0 |
+| LA1.8 second | clear | 46,266 | 1,340 | 32 | 4,267 | e9369269d9b01309 |
+
+- THE ROAD DOES NOT STOP (STATED, by the presses of the session): Title (first_ride) > Ride > LA1.1 > Victory > NEXT LEVEL > Loadout of the next level > RIDE OUT, each time, to Victory of level 8 and the Loadout of LA1.9. Defeat > RETRY > the same level's Loadout. UPGRADES from Victory and from Defeat, and Back, return to the same results screen with the new purse. Loadout Back > Land view > World Map > Main; Main > Upgrades and Store; Level Select > World Map > ENTER > Land view > START > Loadout: all work. The ranks bought are in the start of the next ride (MEASURED: `permanentRanks` in each ride's replay file).
+- WHERE THE RIDER DIES: with the ranks below, the riders' policy died four times on LA1.7 (three of them in the boss ring of the Battlement Gargoyle, ticks 15,829, 21,538, 27,629) and once on LA1.8 before it won each. The mapper's rider with no cards died on 5, 8, 9, 10; mine, buying on the way, won 5 and 6 at the first try. One rider, one seed each: STATED, no rate.
+- WHAT A NEW SAVE'S GOLD BUYS (STATED; the probe's PICK: down the Upgrades list top to bottom, buy what BUY lights, again until nothing lights): after L1 (987): Might 280, Health 240, Armour 280, Speed 180, 7 left. After L2: Healing 220, Attack Speed 280, Area 240, Pickup 160, Experience 200, 50 left. After L3: Speed rank 2 for 1,800. After L4: Gold Gain 180. After L5: Health rank 2 for 2,400. After L6: nothing (1,545 in the purse, the cheapest next rank 1,600). After L7's first death: Pickup rank 2 for 1,600. After L7's win: Experience rank 2 for 2,000. At the end 1,453 gold; ranks: damage 1, health 2, armour 1, speed 2, healing 1, attack speed 1, area 1, pickup 2, experience 2, gold 1. The prices are the plan's (game-plan/BALANCE.md lines 99 to 113: rank 2 costs ten times rank 1). By level 3 every first rank is bought and each further buy takes about one whole level's gold; the three singles (15,000, 6,000, 6,000) are never in reach on this road.
+- WHERE THE ROAD MISLEADS (each with its still):
+  1. THE FOUND WEAPON IS NOT WHERE VICTORY SAYS (stills 027, 052, 054 to 056). Victory of level 5 says "Weapon revealed: Pyre Nova. Buy it in the Store or Loadout for 400 gold." (Defeat of level 8 says the same of Rune Stones, still 048.) The Loadout after it says "Found weapons: No weapons revealed yet." and offers the four starters alone, on levels 6, 7 and 9 (READ: src/ui/binders/loadout.ts l.167, "NOT SHOWN: ... the found weapons row"). The Store does hold them, under the fold of the Weapons tab, BUY 400 lit.
+  2. IN THE STORE, picking a found weapon after the wheel has moved the list throws the list back to its top: the tile just picked is out of sight (still 056).
+  3. LOADOUT AND OUTFITTER: the plinth is empty (no rider, no mount), and the picture wells of the rider, of all nine mounts and of every armour are empty brown squares (stills 008, 013).
+  4. LAND VIEW: no picture of the land; a black ground under grey fog, and the black grows with each level won (stills 014, 053). WORLD MAP: a grey field, a dark brown square for the open land, grey flags (015).
+  5. NO DOOR TO UPGRADES FROM THE LOADOUT: only from Victory, Defeat or Main. A player who went NEXT LEVEL with gold in the purse goes back three screens to spend it.
+  6. DEFEAT: the painting of the fallen knight lies as a hard-edged rectangle over the field at the left, cut by the window's left edge (033, 048); the rows of the mutations ("Holy", "Fire", "Steel", "Storm") carry no picture and no DPS on Victory and on Defeat (002, 027, 048).
+  7. TIME on Victory reads 10:00 (the wave clock) for a ride of about 12 minutes of ticks; on Defeat it reads the tick's time (02:49 at tick 10,181).
+  8. THE LIVE PAGE (no query) opened beside the driven page in the same browser lays Title "Dusk Knight is open in another tab / Take over": both read one save (057, the browser's screenshot). A fact of the probe's two pages, not of a player's one.
+  9. MAIN after one win: STABLE and CODEX are dim; a press on CODEX lays the tip "Defeat your first boss" (061; view `tip: "codex"`, moment main_menu/locked_row_tooltip_codex). So no player of levels 1 to 8 reaches the Codex.
+- UNKNOWN to me: which of 3, 4 and 6 stand on the lead's list already.
+
+### O1725 (the mapper's row; the Bestiary's count pill reads a dash on some moments of the walk)
+
+- READ on 9bf279aa: src/ui/layouts/codex_bestiary/land_page_computer.json and land_page_ipad.json hold, in the file itself, element `count` (text_key menu.codex.bestiary_count) with `vars {met: "–", met_total: "176"}`; land_filter_selected_* and grid_* hold `met: "5"`. The achievements' files hold `done: "–"` in 5 to 7 elements of every moment (list_save_a, list_save_b, list_scrolled, one_done). NO file of codex_bestiary or codex_achievements carries the note "Layout fixture: values not modelled".
+- SO, IN THE WALK: the dash is the layout file's own composed value. The walk lays a fixed moment and a fixed moment runs no binder (READ: src/ui/bound.ts l.24, `if (!live || binder === undefined) return file`). It is a made-up state of the walk, and one the note does not name: the record I owe (made-up kinds read from the layout file) cannot catch it by the note; I will name it by the dash itself (a `vars` value "–" in a file).
+- IN THE GAME: the Bestiary's binder always writes a count into the pill (src/ui/binders/codex_bestiary.ts l.900, `met: count(view.met.length)`), so the pill's dash is not a real state. The achievements' binder DOES write the dash where the view holds no figure for a task (codex_achievements.ts l.182, l.215): that dash can be real. And both read `shownView()` = the lists' fixture Save A, not the player's save (src/app/roads.ts l.91 to 93; "its views are the lists' fixture until the save keeps what they read"): a player who has beaten Vane reads the fixture's counts. That half is the apps builder's.
+
+## THE WALK'S THREE ANSWERS (mailed 2:22 AM MT, the lead's ruling of the same minute); written Dec 6, 2026, 3:27 AM MT
+
+- STATED by a probe over the 3,363 layout files: 372 files of 11 screens carry the note "Layout fixture: values not modelled". Every still of the walk but title/first_ride and title/returning_main is a fixed moment (no ride, no binder).
+- STATED by the same probe: the clock at the middle of title/first_ride_starting is how the page lays 12 files the game never lays; ruled a fault new in T50's round, the cure the apps builder's or the third helper's in T51, red first; my probe becomes their test's list if they ask.
+- RULED, MY PICK STANDS: every line of stills in walk.json and every caption of the walk's page says `madeUp` with its kinds READ FROM THE LAYOUT FILE (values not modelled; placeholder art; stand-in field; not in the plan), and one word over all: every still of the walk is a fixed moment, no ride. OWED, not yet made.
+
 ## T50: THE SIX JUDGED RIDES RECORDED ANEW ONCE ON THE TRIAL HEAD b3531f06, AS 8d2f262a; written Dec 6, 2026, 1:34 AM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
 
 - STATED (the lead's mails, 12:54 AM, 1:03 AM, 1:24 AM): origin trial/t50 = b3531f0640d31f2642c75d8a277eb87457a5992a (tree d0c9838f…), the tree lays the view at 0.75; the trial passed its build; 8d2f262a taken into the children's list of T50.
