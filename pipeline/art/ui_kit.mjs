@@ -642,8 +642,13 @@ export const picturesOf = (row) => [row.file, row.well_mask, ...RIM_FILES.map(([
  * condition of 8:07 AM MT: the swap and the dropping ride one round). A row without a rim keeps its `well_mask`.
  */
 export const MASK_BESIDE_RIM = false;
-/** A row without the words of its rim: what it is in a build given other pictures than the kit ships, which holds no rims. */
-export const withoutRim = (row) => Object.fromEntries(Object.entries(row).filter(([word]) => word !== 'under' && !RIM_FILES.some(([w]) => w === word)));
+/** The words of a painted face on a row of the register (KIT 53): laid, as a rim's, only where the build ships the kit's own pictures. */
+export const FACE_WORDS = ['face', 'face_air', 'band', 'face_point'];
+/**
+ * A row without the words of its rim and of its painted face: what it is in a build given other pictures than the
+ * kit ships, which holds no rims and no faces (both are measured on the pictures as shipped).
+ */
+export const withoutRim = (row) => Object.fromEntries(Object.entries(row).filter(([word]) => word !== 'under' && !RIM_FILES.some(([w]) => w === word) && !FACE_WORDS.includes(word)));
 /** Whether a row of the register has a rim: both of its pictures and `under`. */
 export const rimmed = (row) => typeof row.under === 'number' && RIM_FILES.every(([word]) => typeof row[word] === 'string');
 /**
