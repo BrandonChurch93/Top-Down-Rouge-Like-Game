@@ -47,6 +47,7 @@ import { aimAngle, angleOfWay } from './aim';
 import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
+import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
@@ -3144,6 +3145,13 @@ export class SceneModel {
     marks.sort((p, q) => underMarks(q) - underMarks(p) || q.liveAt - p.liveAt);
     // The walls a clipped mark is cut by, once for this tick's solids (clipOf).
     this.clipsFor(state, now);
+    // The Fox's dust trail (fox-trail.ts; card LA1 l.175: "a faint dust trail (neutral, not the danger
+    // colour)"): the first thing listed over the floor.
+    // PICK (the lead's yes of Dec 6, 2026, 2:14 PM MT to "laid under every danger mark"; the card names no
+    // place among the floor's own things): under a line's splash, the Level Up ring and the knight's own
+    // shapes of the ground too, as dust of the floor itself: nothing that tells a player a thing is ever
+    // veiled by it. To undo: move this one line.
+    if (fight) this.foxTrail(state, fight, a);
     // A line's splash at a death (kit/REQUESTS.md R108; the lead's mail of Dec 4, 2026, 11:16 AM MT: the
     // Rot's splash at a rotted body's death "is listed UNDER the living bodies and OVER the floor"): the
     // death's burst that says a mutation line (isSplash), here on the floor.
@@ -4279,6 +4287,30 @@ export class SceneModel {
       it.x2 = ring.x;
       it.y2 = ring.y;
       it.size2 = ring.r;
+    }
+  }
+
+  /**
+   * THE FOX'S DUST TRAIL (the lead's order of Dec 6, 2026, 1:47 PM MT; card game-plan/boss-cards/
+   * LA1-borderland-keep.md l.175 to l.178): one `warning` of the look `trail`, the marks' painter's row
+   * (src/world/marks/trail.ts), while the fight's bag holds a trail (fox-trail.ts, foxTrailOf: the one reading
+   * of fight.own, by name): `x`, `y` the Runner's shown place in this picture, `size` its body's radius,
+   * `path` the rules' own list. Listed where the Runner's body is not (a body out of the view is not
+   * listed; its dust may lie in it).
+   * WITH NO PAINTER OF THE LOOK NOTHING IS LISTED: the stand-in of a `warning` is a ring of its `size`, a
+   * ring about the Runner that no card names.
+   * PICK (the painter's word is "the Runner's shown place"; a fight whose boss's body is gone from the state
+   * has none): no body, no trail.
+   */
+  private foxTrail(state: State, fight: BossFight, alpha: number): void {
+    const places = foxTrailOf(fight);
+    if (places === null || lookFor('warning', TRAIL_LOOK, '') === null) return;
+    for (const e of state.enemies) {
+      if (e.id !== fight.enemyId) continue;
+      const it = this.item('warning', TRAIL_ID, lerp(e.prev.x, e.pos.x, alpha), lerp(e.prev.y, e.pos.y, alpha), e.radius);
+      it.look = TRAIL_LOOK;
+      it.path = places;
+      return;
     }
   }
 
