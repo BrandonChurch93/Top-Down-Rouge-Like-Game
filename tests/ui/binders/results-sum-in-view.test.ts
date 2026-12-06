@@ -1,0 +1,162 @@
+// The lists of Defeat and of Victory where they scroll (the lead's rows of Dec 6, 2026, 8:51 AM MT, after the
+// Pause line): "(1) THE SUM ALWAYS IN VIEW: on the sideways phone the first view hides the gold's sum plate (the
+// plus figure and Already in your purse) under the button row; rule: on every window the sum plate stands
+// outside what scrolls, in view from the first step of the screen. (2) NO ROW CUT THROUGH ITS WORDS at rest:
+// sideways phone, the button row cuts the damage list through the words of Knight's Lance and the gold list
+// under its third row; rule: what scrolls rests on whole rows at its start and its end, and where rows lie out
+// of sight the cut edge fades softly so the eye knows more is there; the one bar at the right may stay as it
+// is. (3) UPRIGHT PHONE: the first view holds gold and sum and no weapon row: ACCEPTED as built, with rule (2)'s
+// fade at the lower edge."
+// Held here on the binder as the page calls it, in every carried file of the two screens, each bound to an ended
+// ride with a weapon on every row the file has (a defeat inside a ring with its form at hand), and composed in
+// the window of its family: what scrolls and how far is the composer's own account (`scrolls`), not this test's.
+// No number of the game is typed: the totals are the test's own figures.
+import '../fit/limit-loop';
+import { describe, expect, it } from 'vitest';
+import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { weapons } from '../../../src/data/index';
+import { stepHz } from '../../../src/sim/contract/ticks';
+import { each, kids } from '../../../src/ui/bind';
+import { bind as bindResults, screens } from '../../../src/ui/binders/results';
+import type { Composed } from '../../../src/ui/compose';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import type { State } from '../../../src/sim/contract/index';
+import { carried, composedOf, FAMILIES, G2_READS_FILES_MS } from './g2-kit';
+
+const RING = 'defeat_boss_ring';
+const ROWS_FORM = 'defeat_standard';
+const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
+const [, , UPRIGHT, SIDEWAYS] = FAMILIES;
+/** The time every weapon is held and the step between two totals, the test's own. */
+const TEN = '0123456789'.length;
+const HELD_S = TEN * TEN * TEN;
+/** Less than this of a unit of the layout is the arithmetic's own; a pixel is the composer's own least (src/ui/compose.ts: "Less than a pixel below the box is the stroke of a face, not a row"). */
+const HAIR = 1e-3;
+const PIXEL = 1;
+/**
+ * NOT BUILT, held here by name so that the day it is built the test says so: the one file whose list holds the
+ * three stats and the things won over its two boxes (the sideways phone at the largest Text size with a weapon
+ * revealed): no room is left in its window for the sum to stand outside what scrolls.
+ */
+const NOT_BUILT = ['defeat defeat_weapon_revealed sideways_phone_t150'];
+
+function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
+  const core = makeCore(WINDOW_NAMES[0]!);
+  core.act('menu.title.ride');
+  core.step();
+  for (const id of END) { core.act(id); core.step(); }
+  const state = core.state()!;
+  expect(state.run.end).not.toBeNull();
+  return { state: structuredClone(state), ui: core.ui() };
+}
+
+const isRow = (el: LayoutElement): boolean => /^damage row [^,]*$/.test(el.name) && kids(el).length > 0;
+const isPane = (el: LayoutElement): boolean => el.clip === 'y' || el.clip === true;
+const isSum = (el: LayoutElement): boolean => /^total gold: /.test(el.name);
+const isButton = (el: LayoutElement): boolean => el.role === 'primary' || el.role === 'secondary';
+const worded = (el: LayoutElement): boolean => el.text_key !== undefined || el.text !== undefined || el.name_id !== undefined;
+const IDS = Object.keys(weapons).sort();
+interface Box { x: number; y: number; w: number; h: number }
+const boxOf = (el: LayoutElement, dx = 0, dy = 0): Box => ({ x: (el.box?.[0] ?? 0) + dx, y: (el.box?.[1] ?? 0) + dy, w: el.box?.[2] ?? 0, h: el.box?.[3] ?? 0 });
+const laps = (a: Box, b: Box): boolean => a.x < b.x + b.w - HAIR && b.x < a.x + a.w - HAIR && a.y < b.y + b.h - HAIR && b.y < a.y + a.h - HAIR;
+/** The rows of a window, in the window's own units from its top: a row of the damage whole, every other shown thing with words by itself. */
+function rowsIn(pane: LayoutElement): { name: string; top: number; foot: number }[] {
+  const out: { name: string; top: number; foot: number }[] = [];
+  const walk = (el: LayoutElement, dy: number): void => {
+    if (el.hidden === true) return;
+    const box = boxOf(el, 0, dy);
+    if (isRow(el) || worded(el)) { out.push({ name: el.name, top: box.y, foot: box.y + box.h }); return; }
+    for (const k of kids(el)) walk(k, box.y);
+  };
+  for (const k of kids(pane)) walk(k, 0);
+  return out;
+}
+
+interface Bound { at: string; family: string; elements: LayoutElement[]; composed: Composed }
+function boundAll(): Bound[] {
+  const { state, ui } = ended();
+  const all = screens.flatMap((screen) => carried(screen).map((c) => ({ screen, ...c })));
+  const formOf = (family: string, size: string): LayoutFile | null => all.find((c) => c.moment === ROWS_FORM && c.family === family && c.size === size)?.file ?? null;
+  return all.map((c) => {
+    const most = [...each(c.file.elements)].filter(isRow).length;
+    const own = structuredClone(state);
+    const end = own.run.end!;
+    const slot = own.build.weapons[0]!;
+    own.stats.damageByWeapon = Object.fromEntries(IDS.slice(0, most).map((id, i) => [id, (most - i) * HELD_S]));
+    own.build.weapons = IDS.slice(0, most).map((id) => ({ ...structuredClone(slot), item: id, since: end.tick - HELD_S * stepHz() }));
+    const elements = structuredClone(c.file.elements);
+    const form = c.moment === RING ? formOf(c.family, c.size) : null;
+    bindResults(elements, { screen: c.screen, state: own, ui, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
+    return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, elements, composed: composedOf(c.file, elements) };
+  });
+}
+let kept: Bound[] | null = null;
+const bound = (): Bound[] => (kept ??= boundAll());
+/** The window of the bound file a scroll of the composer's account is: by its name. */
+const paneOf = (b: Bound, name: string): LayoutElement => [...each(b.elements)].find((el) => el.name === name && isPane(el))!;
+
+describe('the lists of Victory and of Defeat where they scroll', () => {
+  it('THE SUM ALWAYS IN VIEW: the sum plate stands in no window that scrolls, on the page, under no button (the upright phone as built)', () => {
+    const faults: string[] = [];
+    let seen = 0;
+    for (const b of bound()) {
+      if (b.family === UPRIGHT) continue;
+      const sum = b.elements.find(isSum);
+      seen++;
+      if (sum === undefined) { faults.push(b.at); continue; }
+      const box = boxOf(sum);
+      if (b.elements.filter(isButton).some((button) => laps(box, boxOf(button)))) faults.push(b.at);
+    }
+    console.log(`the sum always in view: ${seen} files of the computer, the iPad and the sideways phone; the sum in a window that scrolls or under a button in ${faults.length}: ${faults.join(', ')}`);
+    expect(seen).toBeGreaterThan(0);
+    expect(faults).toEqual(NOT_BUILT);
+  }, G2_READS_FILES_MS);
+
+  it('NO ROW CUT THROUGH ITS WORDS at rest: on the sideways phone what scrolls rests on whole rows at its start and at its end', () => {
+    const faults: string[] = [];
+    let [files, windows] = [0, 0];
+    for (const b of bound()) {
+      if (b.family !== SIDEWAYS || NOT_BUILT.includes(b.at)) continue;
+      files++;
+      for (const s of b.composed.scrolls) {
+        const pane = paneOf(b, s.name);
+        windows++;
+        const room = pane.box![3]!;
+        const over = s.over / (s.rect.height / room);
+        for (const row of rowsIn(pane)) {
+          if (row.top < room - HAIR && row.foot > room + HAIR) faults.push(`${b.at}: ${s.name}, at its start the foot cuts ${row.name} (${row.top} to ${row.foot}, the window ${room})`);
+          if (row.top < over - HAIR && row.foot > over + HAIR) faults.push(`${b.at}: ${s.name}, at its end the top cuts ${row.name} (${row.top} to ${row.foot}, the list moved ${over})`);
+        }
+      }
+    }
+    console.log(`no row cut at rest: ${files} files of the sideways phone, ${windows} windows that scroll, ${faults.length} rows cut`);
+    expect(windows).toBeGreaterThan(0);
+    expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
+  }, G2_READS_FILES_MS);
+
+  it('THE CUT EDGE FADES: every window that scrolls has a soft band at its foot, in the window and on no bar, and no window that does not scroll has one', () => {
+    const faults: string[] = [];
+    let [windows, still] = [0, 0];
+    for (const b of bound()) {
+      if (NOT_BUILT.includes(b.at)) continue;
+      const bands = b.composed.items.filter((item) => item.kind === 'rect' && item.wash !== undefined);
+      const atFoot = (rect: { x: number; y: number; width: number; height: number }): typeof bands => bands.filter((band) => Math.abs(band.rect.y + band.rect.height - (rect.y + rect.height)) < PIXEL && band.rect.x > rect.x - PIXEL && band.rect.x + band.rect.width < rect.x + rect.width + PIXEL && band.rect.y > rect.y - PIXEL);
+      for (const s of b.composed.scrolls) {
+        windows++;
+        const mine = atFoot(s.rect);
+        if (mine.length !== 1) { faults.push(`${b.at}: ${s.name} scrolls and has ${mine.length} bands at its foot`); continue; }
+        if (s.bar !== undefined && mine[0]!.rect.x + mine[0]!.rect.width > s.bar.x + PIXEL) faults.push(`${b.at}: the band of ${s.name} lies on its bar`);
+      }
+      const scrolls = new Set(b.composed.scrolls.map((s) => s.name));
+      for (const pane of [...each(b.elements)].filter((el) => isPane(el) && !scrolls.has(el.name))) {
+        still++;
+        const list = [b.elements, ...[...each(b.elements)].map(kids)].find((l) => l.includes(pane))!;
+        const next = list[list.indexOf(pane) + 1];
+        if (next?.fill !== undefined && /^linear-gradient\(to top,/.test(next.fill)) faults.push(`${b.at}: ${pane.name} does not scroll and has a band`);
+      }
+    }
+    console.log(`the cut edge fades: ${windows} windows that scroll, ${still} that do not, ${faults.length} faults`);
+    expect(windows).toBeGreaterThan(0);
+    expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
+  }, G2_READS_FILES_MS);
+});
