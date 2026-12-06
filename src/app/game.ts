@@ -434,7 +434,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let landAsk = 0;
   /** The rest of the kit was cut short for a press that began a ride (`Kit.short`), and the asking has not been seen answered yet (`refresh`). */
   let cutShort = false;
-  /** The ride that stands has ended and the bytes of the menus' rows left were asked for (`Kit.bring`). */
+  /** The ride that stands has taken its first step and the bytes of the menus' rows left were asked for (`Kit.bring`). */
   let brought = false;
   const asksLand = (level: string, control: string | null = null): void => {
     // With the land, the layouts the ride can show and the widths' table (O1392, point 1): the ride begins when
@@ -473,8 +473,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // whole, as at every press after the first screens, the land is asked in the press's own step, as before.
     // THE REST IS CUT SHORT FOR THE RIDE (the lead's YES of Dec 6, 2026, 8:13 AM MT: "a ride skipping the menus'
     // rows"; src/ui/paint.ts `Kit.short`): the wait is for the rows a ride and the time over it hold, not for
-    // the menus' own, which the ride's telling would let go again; they are asked from the ride's end on
-    // (`refresh`, `Kit.bring`). Still no menus' file is asked from the ride's beginning on, and no frame holds both.
+    // the menus' own, which the ride's telling would let go again; their BYTES alone are asked from the ride's
+    // first step on (`refresh`, `Kit.bring`). No picture of the menus is made from the ride's beginning on, no
+    // file of them is asked a second time, and no frame holds both.
     const whole = twoParts && kit.whole?.() === false ? (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
     if (whole !== null) cutShort = true;
     // The land is the press's until the layouts and the ride's pictures have answered too (src/app/world.ts
@@ -682,11 +683,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // wait, or a land that did not load) the rows left are asked for again, and until they have come a menu is
     // laid on what it takes (`kitHolds`), as on the first screens. With a ride they stay left until it ends.
     if (cutShort && !core.asking()) { cutShort = false; if (riding === null) void kit.rest?.(); }
-    // THE RIDE HAS ENDED (the lead's ruling of Dec 6, 2026, 9:59 AM MT: "the menus' files are asked from the step
-    // the ride ENDS (the fall begins, or the level is won), not from the player's press, so the reading of the
-    // result screen is the wait"): the bytes of the rows left are asked for, once a ride; no picture is made.
+    // THE BYTES OF THE ROWS LEFT, FROM THE RIDE'S FIRST STEP (the lead's ruling of Dec 6, 2026, 12:29 PM MT:
+    // "the bytes alone from the first step of the ride, a gang of 6, no picture made, nothing to the card"; his
+    // ruling of 9:59 AM MT had them asked from the step the ride ends, and on the slow line of the measure
+    // (tests/doorways/ride-first-measure.mjs; the figures in work/reports/sandbox_prober.md, round T53) the
+    // way back from the result screen then waited longer than his bound). Asked once a ride; no picture is
+    // made, so the ride holds no more on the card, and the way back finds the bytes kept.
     if (riding === null) brought = false;
-    else if (!brought && riding.run.end !== null) { brought = true; void kit.bring?.(); }
+    else if (!brought && riding.clock.tick > 0) { brought = true; void kit.bring?.(); }
     if (riding === null) rideList = null;
     // A ride is on hand: the form of the plate that stands if its loop throws is asked for now, so that the
     // plate waits on no file after a fault (O1168). Nothing waits for it here.

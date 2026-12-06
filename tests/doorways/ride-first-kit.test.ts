@@ -13,8 +13,10 @@
 // - a ride told after it is answered with no menus' row asked, and lets go the menus' rows that had come;
 // - the menus told before the ride (the page tells them at boot; the telling is answered when the rest has
 //   come) ask for no row left either;
-// - `bring` (the ride has ended) asks the loader for the BYTES of the rows left, by its word `keep`: no picture
-//   is made of them, never more than a gang at once, and none before it is told;
+// - `bring` (the page tells it at the ride's first step: the lead's ruling of 12:29 PM MT, "the bytes alone from
+//   the first step of the ride, a gang of 6, no picture made, nothing to the card") asks the loader for the
+//   BYTES of the rows left, by its word `keep`: no picture is made of them, never more than a gang at once, and
+//   none before it is told;
 // - the menus told after the ride load every row of the window, and the kit is whole;
 // - `rest` told after `short` (the way back to the Title out of the wait) asks for the rows left, and the kit
 //   is not whole until they have come;

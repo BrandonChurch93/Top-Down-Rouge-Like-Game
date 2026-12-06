@@ -150,7 +150,8 @@ export interface Kit {
    * from a ride's beginning on ... the menus' files are asked from the step the ride ENDS"; MEASURED by the
    * prober on the landed T52 page, tests/doorways/ride-first-measure.mjs, RIDE pressed as the Title stood: the
    * door into the ride waited for every picture of the window, the menus' too, each made a picture only to be
-   * let go by the ride's telling).
+   * let go by the ride's telling; his ruling of 12:29 PM MT: "the bytes alone from the first step of the ride,
+   * a gang of 6, no picture made, nothing to the card").
    * `short`: from its telling on the rest asks for no row of the menus alone (a row neither a ride nor the time
    * over one holds); the rows of a ride and of the time over it are still asked for, and it settles, and with
    * it `ready` and `whole`, when those and whatever was on its way have come or failed. The menus told before
@@ -158,7 +159,7 @@ export interface Kit {
    * told it begins that short rest itself; on a kit not made `behind` it is `ready`.
    * `rest` told after it (the way back to the Title out of the wait) asks for the rows left: the kit is not
    * `whole` until they have come, and what it gives settles then.
-   * `bring` (the ride has ended): the BYTES of the rows left are asked of the loader by its word `keep`, no
+   * `bring` (the ride has taken its first step): the BYTES of the rows left are asked of the loader by its word `keep`, no
    * more than `REST_AT_ONCE` at once; no picture is made, so nothing is added to what the card or the page
    * holds unpacked beside the land. The menus told after the ride make their pictures of those bytes. Settles
    * when each has come or failed; at once on a loader that keeps no bytes.
