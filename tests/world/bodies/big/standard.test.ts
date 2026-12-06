@@ -425,6 +425,75 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     expect(lying).toHaveLength(3);
     expect(lying[2]).toEqual({ ...lying[0]!, by: 'shapeOf' });
   });
+
+  // THE SIDE IT FALLS TO (the contract's word WorldItem.stand.fall, 1 to the right and -1 to the left as `facing`
+  // names the sides; the lead's ruling of Dec 6, 2026, 3:05 PM MT; the card, l.151: the standard never falls on the
+  // rider). The rules write it on a lying part and do not turn the item's facing. A LYING standard is the picture
+  // of one that faces the side it fell to, whole: its foot on that rim of its circle, so the pole lies away from
+  // the item's place, where the Warchief comes to stand and heave it. Between standing and lying the foot slides
+  // from the one rim to the other as the pole turns, and no tick jumps. Handed here by the test.
+  it('falls to the side its own word names: lying, it is the picture of a standard that faces that side; tipping and heaved, its foot slides between the two rims as the pole turns; no sign, to the side it faces', () => {
+    const T0 = 3 * body.hold + 2, raise = 2 * quick + 40;
+    const said = (facing: number, fall: number | undefined, now: number, until?: number): Call[] =>
+      layItem({ facing, stand: { how: 'lie', since: T0, ...(until === undefined ? {} : { until }), ...(fall === undefined ? {} : { fall }) } }, now);
+    /** The foot of a standard that faces `facing`, falls to `fall` and is turned by `turn`: on the facing's rim upright, on the fall's rim a quarter turn down. */
+    const footAt = (facing: number, fall: number, turn: number): number => 3 + body.radiusL * (facing + (fall - facing) * Math.abs(turn) / QUARTER);
+    let tipped = 0, lain = 0, slid = 0;
+    for (const facing of [1, -1]) for (const fall of [1, -1]) {
+      const ticks = [0, 1, 2, quick - 1, quick, quick + 2, 2 * quick, 100_000].map((t) => ({ now: T0 + t, until: undefined as number | undefined }));
+      // heaved up from the side it fell to, and upright as it stood on the side it faces
+      for (const now of [T0 + raise - 2 * quick, T0 + raise - 2 * quick + 1, T0 + raise - quick - 1, T0 + raise - quick, T0 + raise - 1]) ticks.push({ now, until: T0 + raise });
+      for (const { now, until } of ticks) {
+        const c = said(facing, fall, now, until), faced = said(facing, undefined, now, until), fell = said(fall, undefined, now, until);
+        const what = `facing ${facing}, falls ${fall}, tick ${now - T0}${until === undefined ? '' : ' of a heave'}`;
+        expect(c.length, what).toBeGreaterThan(0);
+        const key = c.find((k) => k.frame !== SHADOW_FRAME)!, turn = rot(key), lies = key.frame.includes('/lie-');
+        if (lies) {
+          // down (and through the skull's bounce): the standard that faces the side it fell to, call for call
+          expect(c, what).toEqual(fell);
+          lain += 1;
+        } else {
+          // standing, tipping or heaved: the planted key of the side it faces, turned toward the side it falls to, the foot between the rims by the turn
+          expect(c.map((k) => k.frame), what).toEqual(faced.map((k) => k.frame));
+          c.forEach((k, i) => {
+            expect(k.numbers[0], what).toBeCloseTo(footAt(facing, fall, turn), 12);
+            expect(rot(k), what).toBe(rot(fell[i]!));
+            expect([k.numbers[1], k.numbers[2], k.numbers[3], ...k.numbers.slice(5)], what).toEqual([faced[i]!.numbers[1], faced[i]!.numbers[2], faced[i]!.numbers[3], ...faced[i]!.numbers.slice(5)]);
+          });
+          if (turn !== 0) tipped += 1;
+          if (turn !== 0 && fall !== facing && Math.abs(key.numbers[0]! - faced[0]!.numbers[0]!) > 1e-9) slid += 1;
+          // upright it stands as it stood
+          if (turn === 0) expect(c, what).toEqual(faced);
+        }
+        // the sign of the side it faces is the picture of no sign at all
+        if (fall === facing) expect(c, what).toEqual(faced);
+      }
+      // no tick jumps: from the tick it is struck to the ground the foot never moves further in a tick than the turn of that tick carries it
+      let last = said(facing, fall, T0)[1]!;
+      for (let t = 1; t <= quick; t++) {
+        const k = said(facing, fall, T0 + t).find((x) => x.frame !== SHADOW_FRAME)!;
+        const turned = k.frame.includes('/lie-') ? QUARTER : Math.abs(rot(k));
+        expect(Math.abs(k.numbers[0]! - last.numbers[0]!), `facing ${facing}, falls ${fall}, tick ${t}`).toBeCloseTo(body.radiusL * Math.abs(fall - facing) * (turned - (last.frame.includes('/lie-') ? QUARTER : Math.abs(rot(last)))) / QUARTER, 9);
+        last = k;
+      }
+    }
+    expect(tipped).toBeGreaterThan(0);
+    expect(lain).toBeGreaterThan(0);
+    expect(slid).toBeGreaterThan(0);
+    // red control: the two signs are two pictures, tipping and lying
+    for (const t of [quick - 1, quick]) expect(said(1, -1, T0 + t)).not.toEqual(said(1, 1, T0 + t));
+    // a part that does not lie has no side to fall to: the word is read on a lying part alone
+    for (const how of ['planted', 'held']) expect(layItem({ stand: { how, since: T0, fall: -1 } }, T0 + 5)).toEqual(layItem({ stand: { how, since: T0 } }, T0 + 5));
+    // the hit's white shape lies with the key
+    const hit = (over: Record<string, unknown>): Call[] => { const s = sinkOf(T0 + quick); standardPainter(body, book)(itemOf({ flags: FLAG.flash, ...over }), s.sink); return s.calls; };
+    expect(hit({ stand: { how: 'lie', since: T0, fall: -1 } })).toHaveLength(3);
+    expect(hit({ stand: { how: 'lie', since: T0, fall: -1 } })).toEqual(hit({ facing: -1, stand: { how: 'lie', since: T0 } }));
+    // its boss killed while it lay: it lies on, on the side it fell to
+    const dead = T0 + 500, after = dead + body.death.hitstop + 1;
+    const gone = layItem({ deadAt: dead, stand: { how: 'lie', since: T0, fall: -1 } }, after);
+    expect(gone.length).toBeGreaterThan(0);
+    expect(gone).toEqual(layItem({ facing: -1, deadAt: dead, stand: { how: 'lie', since: T0 } }, after));
+  });
 });
 
 // THE TOPPLED KEY AS IT IS CUT (assets-src/body-la1-warchief-standard/cut-keys.py, keys.json `reach`): the tool does

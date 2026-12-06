@@ -105,7 +105,9 @@ describe('bigDeathBoxL: the Warchief\'s standard, a part that falls and pales wi
     expect(R).toBeGreaterThan(0);
     // no toppled key in the book: the planted keys swept through the quarter turn, the foot the radius to the side it faces
     const swept = bigDeathBoxL(keys.look, keys.form, undefined, bookOf(null))!;
-    expect(swept.left).toBeCloseTo(Math.max(0, 1 - R), 9);
+    // (to the side it does not face: as far as to the side it faces, for a standard that fell away from its facing lies
+    // from the other rim of its circle)
+    expect(swept.left).toBeCloseTo(far + R, 9);
     expect(swept.right).toBeCloseTo(far + R, 9);
     expect(swept.up).toBeCloseTo(far, 9);
     expect(swept.down).toBeCloseTo(1, 9);
@@ -122,7 +124,7 @@ describe('bigDeathBoxL: the Warchief\'s standard, a part that falls and pales wi
   });
 
   /** Every picture the standard's painter lays through its boss's death, however it stood on the tick he died: how far they reach from the item's place. */
-  function walk(frames: FrameBook): { laid: number; turned: number; lying: number; reach: { left: number; right: number; up: number; down: number } } {
+  function walk(frames: FrameBook, away = true): { laid: number; turned: number; lying: number; reach: { left: number; right: number; up: number; down: number } } {
     const at = { x: 3, y: 4 }, dead = 1000, d = body.death, paint = standardPainter(body, frames);
     const stood: Record<string, unknown>[] = [
       {},                                                                        // planted, no word
@@ -131,6 +133,13 @@ describe('bigDeathBoxL: the Warchief\'s standard, a part that falls and pales wi
       { stand: { how: 'lie', since: dead - 1 } },                                // tipping on the tick he died
       { stand: { how: 'lie', since: dead - body.fall - 1 } },                    // the skull bouncing
       { stand: { how: 'lie', since: 0, until: dead + 2 * body.fall - 1 } },      // being heaved up, the heave just begun
+      // and the same four fallen to the side it does not face (WorldItem.stand.fall): the pole lies the other way, from the other rim
+      ...(away ? [
+        { stand: { how: 'lie', since: 0, fall: -1 } },
+        { stand: { how: 'lie', since: dead - 1, fall: -1 } },
+        { stand: { how: 'lie', since: dead - body.fall - 1, fall: -1 } },
+        { stand: { how: 'lie', since: 0, until: dead + 2 * body.fall - 1, fall: -1 } },
+      ] : []),
     ];
     let laid = 0, turned = 0, lying = 0, reach = { left: 0, right: 0, up: 0, down: 0 };
     for (const how of stood) {
@@ -158,6 +167,10 @@ describe('bigDeathBoxL: the Warchief\'s standard, a part that falls and pales wi
     // and it is no looser than the fall: the pole upright reaches its top, the toppled key lies as far as the pole is tall
     expect(reach.right).toBeGreaterThanOrEqual(4 + R - 1e-9);
     expect(reach.up).toBeGreaterThanOrEqual(4);
+    // fallen to the side it does not face it lies as far the other way, from the other rim of its circle, and the box holds that too
+    expect(reach.left).toBeGreaterThanOrEqual(4 + R - 1e-9);
+    // red control: that reach is of the fall away alone; with no such word the pole never comes so far to that side
+    expect(walk(frames, false).reach.left).toBeLessThan(reach.left);
   });
 
   it('holds the skull\'s bounce: the toppled key alone in the book, its far end lifted over where it lies flat', () => {

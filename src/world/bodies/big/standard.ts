@@ -118,6 +118,26 @@ export function standardInHand(body: StandardBody, item: Pick<WorldItem, 'stand'
   return item.stand?.how === HELD && (item.deadAt === undefined || now - item.deadAt < body.death.hitstop);
 }
 
+/**
+ * The side a lying standard fell to, by its own word: 1 to the right, -1 to the left, as `facing` names the
+ * sides; null where the item names none (it falls to the side it faces, as before the word was).
+ * THE WORD: `fall` of the item's `stand` (src/contracts/world.ts, WorldItem.stand.fall; the lead's ruling of
+ * Dec 6, 2026, 3:05 PM MT, "a sign of the side the standard falls to"; the card,
+ * game-plan/boss-cards/LA1-borderland-keep.md l.151: the standard never falls on the rider). The rules write it
+ * on the tick `how` becomes 'lie' and keep it while it lies, and do NOT turn the item's facing: a standing
+ * standard stands where the facing put it, and where it lies is the painter's (`standardPainter`, WHERE IT
+ * FALLS). Read on a lying part alone: a part that stands or is held has no side to fall to.
+ * A TYPE OF MY OWN, UNTIL THE CONTRACT'S SHA IS MERGED HERE (the second boss roles builder's word of Dec 6,
+ * 2026, 3:09 PM MT; the contract's cure stood on agent/contract-t55, on no main, when this was written):
+ * `FallWord` below and the one cast that reads through it; both go out on that merge, and `item.stand?.fall`
+ * is read plainly.
+ */
+type FallWord = { readonly how?: string; readonly fall?: 1 | -1 | undefined };
+export function standardFallSide(item: Pick<WorldItem, 'stand'>): 1 | -1 | null {
+  const stand = item.stand as FallWord | undefined;
+  return stand?.how === LIES && (stand.fall === 1 || stand.fall === -1) ? stand.fall : null;
+}
+
 /** A key of the part that the stronger form alone shows: no key of the plain standard. */
 export function strongerStandardKey(key: string): boolean {
   return key.startsWith(STRONGER_KEY);
@@ -236,6 +256,10 @@ export function standardLieKey(body: StandardBody, strong = false): string {
  * scale, which the kept sheet holds the px for: then this function answers 1 of itself and nothing is drawn up.
  * NOT CURED BY THIS: the stronger form's toppled key (`dreadlie-1`, in no pack: further.json) lies off its foot
  * on its canvas and is to be cut again before a player sees it; the rule is asked of it all the same.
+ * CUT AGAIN SINCE (Dec 6, 2026: `lie-1` of `original/t2_standard.png`, by the planted figure of its own sheet):
+ * MEASURED on the key, it reaches 721 px from its foot, as the planted key stands over its own; the px and the
+ * cost named above are of the key before it. What this function answers of the keys as cut is held to 1 by the
+ * bound of tests/world/bodies/big/standard.test.ts, THE TOPPLED KEY AS IT IS CUT.
  * 1 where the book lacks either frame or a frame has no length.
  */
 export function standardLieScale(body: StandardBody, frames: FrameBook, strong = false): number {
@@ -370,7 +394,10 @@ function sweptBox(f: FrameFacts, from: number, to: number): { minX: number; maxX
  * about the pole's foot through the whole quarter turn (it tilts and falls with him; where it was tipping or
  * being heaved up on the tick he died it is held so through the hitstop), and the toppled key, at the size it is
  * laid (standardLieScale), lying and lifted by the skull's bounce. The foot stands on the rim of the item's circle on the side it faces, as the painter
- * lays it, so the box reaches further on that side.
+ * lays it. AND THE SAME FALL TO THE OTHER SIDE of the item's place: a standard that lay when its boss was killed
+ * lies on the side its own word names (`standardFallSide`), which need not be the side it faces, from the rim of
+ * its circle on that side (`standardPainter`, WHERE IT FALLS); so the box reaches as far to the side it does not
+ * face as to the side it faces, and the asker need not know the sign.
  * PICK (the big bodies' box is one key's, ./index.ts bigDeathBoxL: "one box answers every death of a body"; the
  * standard's death has no key of its own, it is a turn of the keys it lives in): one box that holds every
  * picture its painter can lay in a death, so the asker need not know whether it stood or lay.
@@ -392,8 +419,10 @@ export function standardDeathBox(body: StandardBody, frames: FrameBook): { left:
   if (body.lies) take(standardLieKey(body), -QUARTER * BOUNCE_SHARE, 0, standardLieScale(body, frames));
   if (!any) return null;
   // the foot stands the painted radius to the side it faces from the item's place (the painter below)
+  // and the fall to the other side (`standardFallSide`): the mirror of the whole about the item's place, the foot on the other rim
   const side = (l: number): number => Math.max(0, l);
-  return { left: side(-(minX + body.radiusL)), right: side(maxX + body.radiusL), up: side(-minY), down: side(maxY), ticks: body.death.hitstop + body.death.fall };
+  const out = side(Math.max(maxX, -minX) + body.radiusL);
+  return { left: out, right: out, up: side(-minY), down: side(maxY), ticks: body.death.hitstop + body.death.fall };
 }
 
 const WHITE = 0xffffff;
@@ -410,6 +439,17 @@ const WHITE = 0xffffff;
  * target. WHAT A FRESH EYE WOULD FAULT: a planted pole that changes sides when the knight rides past it; the
  * cure is the rules' word, the part told to face (Enemy.facing) the way he faced when he planted it, asked of
  * the lead. To undo: `side` 0 below, and the pole stands on the rules' place again.
+ * WHERE IT FALLS (`standardFallSide`): to the side its own word names, else to the side it faces.
+ * PICK (mine; SEEN Dec 6, 2026, on the game's frames with the sign handed by the dev page: with the foot kept on
+ * the facing's rim and the pole fallen the other way, the pole lay across the item's place, under the Warchief
+ * who comes to stand there and heave it, behind him): a LYING standard is the picture of one that faces the side
+ * it fell to, whole, its foot on THAT rim of its circle, so the pole always lies away from the item's place, as
+ * his heave keys are painted. The part's facing is not turned and nothing jumps: the foot slides from the
+ * facing's rim to the fall's as the pole turns down, by the share of the quarter turn it has turned, and back
+ * as it is heaved up. PICK (mine): the planted key keeps the mirror of its facing while it tips and while it is
+ * heaved up, and the toppled key alone is mirrored to the side it fell; so no picture of a standing standard
+ * ever flips on the tick it is struck or on the tick it stands again, and the one change of picture is the
+ * change of key at the ground, as before. To undo: `to` = `side` below.
  */
 export function standardPainter(body: StandardBody, frames: FrameBook): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint();
@@ -430,21 +470,26 @@ export function standardPainter(body: StandardBody, frames: FrameBook): WorldPai
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
     const side = item.facing < 0 ? -1 : 1;
-    const x = item.x + side * body.radiusL * scale;
+    // the side it falls to, and how far down it is: none of the way upright, the whole way on the ground
+    const to = standardFallSide(item) ?? side, down = pose.lying ? 1 : Math.min(1, Math.abs(pose.turn) / QUARTER);
+    // the foot: on the rim of the side it faces while it stands, on the rim of the side it fell to while it lies, between them by the turn
+    const x = item.x + (side + (to - side) * down) * body.radiusL * scale;
     // the toppled key, laid as long as the planted one stands tall (standardLieScale): the key, its edge and its shape alike
     const grow = pose.lying ? scale * standardLieScale(body, frames, key !== plain) : scale;
-    // the turn about the pole's foot (the key's anchor), toward the side it faces, as the big bodies lean (./painter.ts)
-    const rot = pose.turn === 0 ? 0 : pose.turn * side;
+    // the mirror of the key it shows: the toppled key lies to the side it fell, a planted key keeps its facing's
+    const mirror = pose.lying ? to : side;
+    // the turn about the pole's foot (the key's anchor), toward the side it falls to, as the big bodies lean (./painter.ts)
+    const rot = pose.turn === 0 ? 0 : pose.turn * to;
     const shadow = pose.shadow > 0 ? frames(SHADOW_FRAME) : null;
     if (shadow) sink.picture(SHADOW_FRAME, x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * pose.shadow * pose.alpha, shadow.ax, shadow.ay);
-    sink.picture(`${body.part}/${key}`, x, item.y, f.wL * grow * side, f.hL * grow, rot, WHITE, pose.alpha, f.ax, f.ay);
+    sink.picture(`${body.part}/${key}`, x, item.y, f.wL * grow * mirror, f.hL * grow, rot, WHITE, pose.alpha, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${key}`);
-    if (edge) sink.picture(`${body.part}/edge-${key}`, x, item.y, edge.wL * grow * side, edge.hL * grow, rot, WHITE, pose.alpha, edge.ax, edge.ay);
+    if (edge) sink.picture(`${body.part}/edge-${key}`, x, item.y, edge.wL * grow * mirror, edge.hL * grow, rot, WHITE, pose.alpha, edge.ax, edge.ay);
     // the hit, as the big bodies' painter lays it (./painter.ts): the white shape; under `reduced` the tint for its own time; under `off` nothing
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
       const shown = hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks));
-      if (shown) layShape(sink, frames, body.part, key, f, (p) => [p.wL * grow * side, p.hL * grow], x, item.y, rot, hit === 'tint' ? tint.rgb : WHITE, (hit === 'tint' ? tint.alpha : 1) * pose.alpha);
+      if (shown) layShape(sink, frames, body.part, key, f, (p) => [p.wL * grow * mirror, p.hL * grow], x, item.y, rot, hit === 'tint' ? tint.rgb : WHITE, (hit === 'tint' ? tint.alpha : 1) * pose.alpha);
     }
   };
 }
