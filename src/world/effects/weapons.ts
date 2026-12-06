@@ -10,7 +10,6 @@
 // `left` below is set and read within one call).
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { EffectSettings, SettingsOf } from './steel';
-import { REACH_TRIAL, greatswordReach } from './reach';
 
 // PICKS of the fit, every one a share: no length or time of the game stands here.
 export const AFTER = {
@@ -47,8 +46,6 @@ export interface ShapeFacts {
 export interface ShapePainters {
   greatsword(settings: SettingsOf): WorldPainter;
   lance(settings: SettingsOf): WorldPainter;
-  /** TRIAL (reach.ts): the same thrust, holding its own after-light when the rules have let the lane go. */
-  lanceHeld?(settings: SettingsOf): WorldPainter;
   sunder(settings: SettingsOf): WorldPainter;
   flail(settings: SettingsOf): WorldPainter;
   arrow(): WorldPainter;
@@ -101,20 +98,6 @@ function fading(settings: SettingsOf, make: (settings: SettingsOf) => WorldPaint
     if (left > 0) inner(item, sink);
     left = 1;
   };
-}
-
-/** TRIAL (reach.ts): the rules' wedge as a faint fill, laid before the cut so that it lies under it; not where a page lists a twin of the sector on the ground for it. */
-const reachFill = greatswordReach(lightLeft);
-function withReach(cut: WorldPainter): WorldPainter {
-  return (item, sink): void => {
-    if (REACH_TRIAL.great && !REACH_TRIAL.twin) reachFill(item, sink);
-    cut(item, sink);
-  };
-}
-
-/** TRIAL (reach.ts): the Lance's thrust by the painter that holds its own after-light, where one is handed and the trial is on; else the build's. */
-function heldOr(today: WorldPainter, held: WorldPainter | undefined): WorldPainter {
-  return (item, sink): void => { (held && REACH_TRIAL.lance ? held : today)(item, sink); };
 }
 
 /** A painter that answers one geometry only: a weapon whose rules lay another shape under the same id shows nothing wrong for it. */
@@ -264,10 +247,10 @@ export function listed(painter: WorldPainter): WorldPainter {
 export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: ShapeFacts): ShapeLine[] {
   const lines: ShapeLine[] = [
     // one sector a cut, at the knight, for the cut's hit window; the evolved third cut is a whole round
-    { look: 'greatsword', painter: only('sector', withReach(fading(settings, of.greatsword))) },
+    { look: 'greatsword', painter: only('sector', fading(settings, of.greatsword)) },
     // a capsule a thrust; a circle the burst the evolved line ends in
     // (the shape of its wind-up is not drawn: notTell)
-    { look: 'knight_lance', painter: notTell(lanceOf(heldOr(fading(settings, of.lance), of.lanceHeld?.(settings)), of.sunder(settings), facts)) },
+    { look: 'knight_lance', painter: notTell(lanceOf(fading(settings, of.lance), of.sunder(settings), facts)) },
     // a circle a ball, where the ball is, for as long as the weapon is carried; no shape for the chain
     { look: 'spiked_flail', painter: only('circle', whileListed(of.flail(settings))) },
     // the arrow in flight, a capsule from where it was to where it is

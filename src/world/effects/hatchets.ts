@@ -24,7 +24,6 @@ import { settingNumber } from '../../data/index';
 import { edgeAndShadow } from '../bodies/plan';
 import RIG from '../rider/rig.json';
 import { ringLeft } from './pyre';
-import { REACH, REACH_TRIAL } from './reach';
 import type { FrameBook } from './steel';
 import { planShadow } from './stones';
 import type { StoneShadow } from './stones';
@@ -126,9 +125,7 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
     // a hatchet the rules have let go stands where it ended; a live one goes from the capsule's first end to its
     // second by the share between two ticks, so it is never outside the capsule the rules hit with
     const gone = item.endAt !== undefined;
-    // TRIAL (reach.ts): the hatchet on the far end of the capsule the rules hit with on this tick, whatever the share between two ticks
-    const trial = REACH_TRIAL.hatchets;
-    const share = gone || trial !== 'today' ? 1 : now - Math.floor(now);
+    const share = gone ? 1 : now - Math.floor(now);
     const gx = item.x + dx * share, gy = item.y + dy * share;
     const age = Math.max(0, (gone ? item.endAt! : now) - (item.stateSince ?? now));
     const step = Math.max(long, stepL);
@@ -155,10 +152,8 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
     const ball = book(HATCHET_TONGUE);
     if (ball && ball.wL > 0) {
       const ts = (HATCHETS.tongue * r) / ball.wL;
-      // TRIAL (reach.ts): `inside` no spark is shed (a shed spark stays where the hit has left); `thin` a spark is weaker and lives a shorter time
-      const life = HATCHETS.sparks * HATCHETS.sparkEvery * (trial === 'thin' ? REACH.thinLife : 1);
-      const strong = trial === 'thin' ? REACH.thinAlpha : 1;
-      for (let n = trial === 'inside' ? -1 : HATCHETS.sparks - 1; n >= 0; n--) {
+      const life = HATCHETS.sparks * HATCHETS.sparkEvery;
+      for (let n = HATCHETS.sparks - 1; n >= 0; n--) {
         const born = (Math.floor(age / HATCHETS.sparkEvery) - n) * HATCHETS.sparkEvery;
         const old = age - born;
         if (born < 1 || old >= life) continue;
@@ -167,7 +162,7 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
         const bornTurns = turns - old / ticksASecond * HATCHETS.turnsASecond;
         const [hx, hy] = heelAt(rotAt((((bornTurns + stand) % 1) + 1) % 1));
         const fall = (old / life) * (old / life) * lift;
-        sink.picture(HATCHET_TONGUE, then.x + hx, then.y + hy + fall, ball.wL * ts * HATCHETS.sparkShare, ball.hL * ts * HATCHETS.sparkShare, way, WHITE, (1 - old / life) * left * strong, ball.ax, ball.ay, false);
+        sink.picture(HATCHET_TONGUE, then.x + hx, then.y + hy + fall, ball.wL * ts * HATCHETS.sparkShare, ball.hL * ts * HATCHETS.sparkShare, way, WHITE, (1 - old / life) * left, ball.ax, ball.ay, false);
       }
       const [hx, hy] = heelAt(rot);
       sink.picture(HATCHET_TONGUE, at.x + hx, at.y + hy, ball.wL * ts, ball.hL * ts, way, WHITE, left, ball.ax, ball.ay, false);

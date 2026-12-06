@@ -6,7 +6,7 @@ WHERE THE KNIGHT'S OWN WEAPONS STRIKE: THE TRIAL CODE OF ONE SHEET (the lead's o
   python3 assets-src/fx-greatsword/reach_code.py is      says which of the two the tree is
 
 The patch holds src/world/effects/reach.ts (the picks and the switches), the lines of weapons.ts, index.ts, starters.ts and hatchets.ts that read
-them, and the dev page's part (dev.ts: the twin of the Greatsword's sector on the ground, the door `reach`). It was the tree of the commit 36ba617c
+them, and the dev page's part (dev.ts: the twin of the Greatsword's sector on the ground, the door `reach`). It is the tree of the commit 0ab759ed (before it 36ba617c, without the fill's second strength)
 ("TRIAL, NOT A HAND-IN"), which the weapons builder's script weighs; the commits after it hold the build. A trial is laid for the dev page's stills
 alone (src/world/effects/dev/still.mjs, --reach ... --reachstate trial|thin|over): never measured as the build, never handed in.
 """
