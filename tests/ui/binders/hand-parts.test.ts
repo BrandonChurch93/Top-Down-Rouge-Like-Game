@@ -16,6 +16,8 @@ import { carried, composedOf, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 const HAND = 'level_up';
+/** The keys of the tools' helper lines begin so (game-plan/GAME-PLAN-text.md, `run.card.help_reroll` and its three fellows). */
+const HELPER = 'run.card.help_';
 /** Shares: none, the whole, the middle; and how many steps of a share a test walks. Units and the tests' own counts, none of the game's. */
 const NONE = 0;
 const WHOLE = 1;
@@ -43,6 +45,13 @@ function sameIn(from: LayoutElement[], to: LayoutElement[], was: LayoutElement):
 /** Where a child of a card stands in the window: its own place and its card's. */
 const inWindow = (card: LayoutElement, kid: LayoutElement): number[] => [box(card)[X]! + box(kid)[X]!, box(card)[Y]! + box(kid)[Y]!, box(kid)[W]!, box(kid)[H]!];
 
+/** A composed piece without its strength, nor that of the icon beside its words: what is left must be the piece it was. */
+function strengthless(item: object): object {
+  const plain: Record<string, unknown> = { ...(item as Record<string, unknown>), alpha: NONE };
+  const icon = plain['icon'];
+  return icon !== null && typeof icon === 'object' ? { ...plain, icon: { ...icon, alpha: NONE } } : plain;
+}
+
 describe('the hand\'s parts on a frame of the Level Up moment, by shares alone', () => {
   let state: State;
   let ui: RunUi;
@@ -64,16 +73,25 @@ describe('the hand\'s parts on a frame of the Level Up moment, by shares alone',
     expect(hands.length).toBeGreaterThan(0);
     const overlay = state.run.overlay!;
     expect(overlay.kind).toBe('hand');
+    let withHelpers = 0;
     for (const h of hands) {
       expect([h.at, h.cards.length > 0]).toEqual([h.at, true]);
       if (h.at.endsWith('bound') && overlay.kind === 'hand') expect([h.at, h.cards.length <= overlay.cards.length]).toEqual([h.at, true]);
       const tools = handTools(h.elements);
       const pressed = tools.filter((el) => el.kind === 'tool');
       expect([h.at, pressed.length]).toEqual([h.at, new Set(pressed.map((el) => el.name)).size]);
-      expect([h.at, pressed.length > 0, tools.length > pressed.length]).toEqual([h.at, true, true]);
+      expect([h.at, pressed.length > 0]).toEqual([h.at, true]);
+      // What stands by a tool is its helper line, where the file has one: every such line is found with its tool.
+      // (A pick step's caption says a helper's words and is no tool's: it stands as laid.)
+      const helpers = [...each(h.elements)].filter((el) => el.hidden !== true && el.text_key?.startsWith(HELPER) === true && pressed.some((tool) => el.name.startsWith(tool.name)));
+      expect([h.at, helpers.filter((el) => !tools.includes(el)).length]).toEqual([h.at, 0]);
+      // Whatever else is found stands beside a tool and is named by it (a helper's place that says a tool's dimmed reason).
+      expect([h.at, tools.filter((el) => !pressed.some((tool) => el === tool || (h.elements.includes(el) === h.elements.includes(tool) && el.name.startsWith(tool.name)))).length]).toEqual([h.at, 0]);
+      withHelpers += helpers.length > 0 ? 1 : 0;
       // No tool is a card and no card a tool.
       expect([h.at, tools.filter((el) => h.cards.includes(el)).length]).toEqual([h.at, 0]);
     }
+    expect(withHelpers).toBeGreaterThan(0);
   }, G2_READS_FILES_MS);
 
   it('THE WHOLE: the hand at rest is the very elements it was given, none changed, in every carried file as carried and as bound', () => {
@@ -83,6 +101,15 @@ describe('the hand\'s parts on a frame of the Level Up moment, by shares alone',
       expect([h.at, drawn === h.elements]).toEqual([h.at, true]);
       expect(h.elements, h.at).toEqual(before);
     }
+  }, G2_READS_FILES_MS);
+
+  it('NO FRAME (null or absent: no moment is counted, a still\'s page, a core of a test): the hand is the very elements given', () => {
+    for (const h of hands) {
+      const before = structuredClone(h.elements);
+      expect([h.at, handParts(h.elements, null) === h.elements, handParts(h.elements, undefined) === h.elements]).toEqual([h.at, true, true]);
+      expect(h.elements, h.at).toEqual(before);
+    }
+    expect([laysNew(null), laysNew(undefined)]).toEqual([false, false]);
   }, G2_READS_FILES_MS);
 
   it('A SHARE OF NONE: with no card and no tool said, no card and no tool is there, nothing of them is drawn and nothing else moves', () => {
@@ -250,6 +277,30 @@ describe('the hand\'s parts on a frame of the Level Up moment, by shares alone',
     // From the half on the cards laid are the new hand's: the shares of the cards before are not theirs, however many were said.
     const drawn = handParts(h.elements, { cards: [{ ...RESTING, fall: HALF }], tools: WHOLE, swap: HALF + HALF / 2 });
     for (const card of h.cards) expect(Math.abs(light(sameIn(h.elements, drawn, card)) - HALF)).toBeLessThan(DUST);
+  }, G2_READS_FILES_MS);
+
+  it('COMPOSED, as the page draws it: a card at half its light is drawn at half of every piece\'s strength and nothing else changes; a card in its pulse has its words in the same pixels', () => {
+    const bound = hands.filter((h) => h.at.endsWith('bound') && h.of.size === '');
+    expect(bound.length).toBeGreaterThan(0);
+    for (const h of bound) {
+      const rest = composedOf(h.of.file, h.elements).items;
+      const faint = composedOf(h.of.file, handParts(h.elements, withCard(h.cards.length, 0, { light: HALF }))).items;
+      expect([h.at, faint.length]).toEqual([h.at, rest.length]);
+      const dimmed = rest.filter((item, i) => item.alpha !== faint[i]!.alpha);
+      expect([h.at, dimmed.length > kids(h.cards[0]!).length / 2]).toEqual([h.at, true]);
+      rest.forEach((item, i) => {
+        const now = faint[i]!;
+        expect(strengthless(now), h.at).toEqual(strengthless(item));
+        if (now.alpha !== item.alpha) expect(Math.abs(now.alpha - item.alpha * HALF), h.at).toBeLessThan(DUST);
+      });
+      const out = composedOf(h.of.file, handParts(h.elements, withCard(h.cards.length, 0, { pulse: HALF }))).items;
+      expect([h.at, out.length]).toEqual([h.at, rest.length]);
+      const words = rest.map((item, i) => [item, out[i]!] as const).filter(([item]) => item.kind === 'text');
+      expect(words.length).toBeGreaterThan(0);
+      for (const [was, now] of words) for (const side of ['x', 'y', 'width', 'height'] as const) expect(Math.abs(was.rect[side] - now.rect[side]), h.at).toBeLessThan(DUST);
+      // And something of the card stands out: a piece is wider than it was.
+      expect([h.at, rest.some((item, i) => out[i]!.rect.width > item.rect.width + DUST)]).toEqual([h.at, true]);
+    }
   }, G2_READS_FILES_MS);
 
   it('says a share that is none by its name, changes nothing it is given, and reads no setting, no clock and no file of the app', () => {
