@@ -6,6 +6,33 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## The bound of the hold test, handed in FOR T50, and rev 30's whole run GREEN (Dec 5, 2026, 11:09 PM MT)
+
+`src/data/MANIFEST.json` not moved by me. Branch `agent/land-rules-hold-bound`, ONE sha
+cb15fb894b37e1b343b2cd8d77bb3bad7e3f7055, ONE child of the rider and field builder's
+36dd9737111279b2faae777bef6abd90785b1a2d (which is one child of main
+054cb0eab64119687111e5304adfd9751b198574). Pushed (MEASURED by ls-remote). One path, tests only:
+`tests/sim/enemies/glamour.hold.test.ts`. Ordered by the lead (10:05 PM and 10:20 PM MT). Mailed 11:09 PM MT.
+
+- WHAT: the loop that walks a body through its grace takes the grace and one tick, read by name, and then
+  throws. PICK, no plan line: the count is the one `begun` of the same file uses. His view laid by name
+  (`ZOOM_NONE`) is untouched; no expect moved.
+- MEASURED, each run alone, src equal to 36dd9737's (its three src files laid over my tree, the src diff
+  empty): view 1.00, 18 of 18 passed; `field_zoom_start` 0.75 laid, 18 of 18. Over rev 30's src: 18 of 18 at
+  both. tsc 0 with the file laid.
+- MEASURED, the proof (0.75 laid, his three view lines taken out): bounded, the file ends in under a second,
+  6 failed and 12 passed, one of them the throw; the loop as it was did not end and was stopped by timeout(1)
+  at 90 s (exit 124).
+- THE WHOLE `npm test` ON REV 30 34a7493288ebe3362b61469fd07503bcabd35a11, ALONE, 9:51:06 to 11:05:40 PM MT,
+  MEASURED: exit 0; 1,459 files passed of 1,459; 23,572 tests passed, 10 expected fail, 102 skipped, 15 todo;
+  4,462 s. Green as one run: the six timeouts of the run on b7998d10 did not come back.
+- tests/tools, MEASURED: on update 29 1b0fbed5d887cb8637f468482afe36bff75cce20 (its 21 paths laid) 21 files,
+  459 tests passed; the same with the draft of update 30 laid.
+- NOT RUN: the whole `npm test` and `npm run build` on cb15fb89; `npm run build` again on 34a74932; the page
+  check; no checkout of 36dd9737 itself.
+- Update 30 (the paperwork of T50, as the lead's scribe): the draft assembles as one child of 1b0fbed5; NOT
+  pushed at this entry; it waits for the lead's second attachment at the cut of T50.
+
 ## LANDRULES rev 30, handed in FOR T50 with a whole run that is NOT green as one run: the swept weapon and the giant's Ram down the axis (Dec 5, 2026, 9:51 PM MT)
 
 `src/data/MANIFEST.json` not moved by me. Branch `agent/land-rules-swept`, ONE sha
