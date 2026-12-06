@@ -508,24 +508,91 @@ function schedule(state: State, ctx: Ctx): void {
   }
 }
 
-/** A prop breaks: its stored loot falls where it stood. */
-function breakProp(state: State, ctx: Ctx, index: number): void {
+/**
+ * A prop breaks: its stored loot falls where it stood, or at `at` where the caller names another place (the
+ * band of a ring, clearBand). The break itself is always said at the prop's own place.
+ */
+function breakProp(state: State, ctx: Ctx, index: number, at?: Vec): void {
   const prop = state.field.props[index]!;
+  const lay = at ?? prop.pos;
   const own = ownOf(state);
   state.field.props.splice(index, 1);
   // Contract 3 (R7; SOUND.md, P013: "A breakable prop breaks"): before what it held falls.
   ctx.emit({ type: 'propBroken', pos: { x: prop.pos.x, y: prop.pos.y } });
   if (prop.kind === PROP.food) {
-    placePickup(state, ctx, prop.pos, PICKUP.food, ctx.data.number('food_heal'));
+    placePickup(state, ctx, lay, PICKUP.food, ctx.data.number('food_heal'));
   } else {
     const loot = own.propLoot[String(prop.id)];
     delete own.propLoot[String(prop.id)];
-    placeCoin(state, ctx, prop.pos, ctx.data.number(loot === LINE.pouch ? 'pouch' : 'coin'), LINE.breakable);
+    placeCoin(state, ctx, lay, ctx.data.number(loot === LINE.pouch ? 'pouch' : 'coin'), LINE.breakable);
     // Its reserved tactical item, as rolled at its spawn, falls with the gold (BALANCE-build.md l.130, l.132).
     const item = own.propItem[String(prop.id)];
     delete own.propItem[String(prop.id)];
-    if (item !== undefined) placePickup(state, ctx, prop.pos, pickupKind(item), 0, true);
+    if (item !== undefined) placePickup(state, ctx, lay, pickupKind(item), 0, true);
   }
+}
+
+/**
+ * THE BAND OF A RING IS CLEAR. The lead's ruling of Dec 6, 2026, 12:49 AM MT (his, not a pick; seen on the
+ * floors builder's sheet 47, where crates, a barrel and a chest of the map stood on the line of a ring and
+ * its stakes ran through them): "at the raise (a) a prop that can break and whose foot lies in the band of
+ * the wall breaks as if struck, and what it holds is laid at the nearest free place inside the ring; (b) a
+ * pickup or a chest in the band is moved to the nearest free place inside; (c) a solid that cannot break
+ * keeps its place". The solids are not the field's to move here: the floors builder leaves the pieces of
+ * the ring off their feet.
+ * The plan has no line of its own for a thing on the wall's line. The lines it stands on: BALANCE-feel.md
+ * l.132 (the band: "a `0.40 L` outer stake/wall band on each side"); ENEMIES-bosses.md l.83 (the same band);
+ * BALANCE-build.md l.132 ("Breakables exist only while legal on playable floor"), l.130 ("Props and carriers
+ * carry their original rolls; boss arenas, relocation and save/resume never reroll them"); ENEMIES-bosses.md
+ * l.70 (the gems and the coins "stay where they fall").
+ * The seven readings below were sent to the lead before the build and stand by his word of Dec 6, 2026,
+ * 12:53 AM MT; each is still a reading of mine, so each carries its mark:
+ * PICK (the ruling, "the band of the wall"; BALANCE-feel.md l.132): the band lies from ring.r to ring.r and
+ * boss_arena_band_L from the ring's centre.
+ * PICK (the ruling, "whose foot lies in the band"): a prop is in the band where any part of its circle lies
+ * between the two reaches. A pickup and a chest have no size in the data: theirs is their centre.
+ * PICK (the ruling, "breaks as if struck"; BALANCE-build.md l.130): breakProp itself, with the prop's original
+ * roll: the event at the prop's own place, the gold and the reserved item laid inside.
+ * PICK (the ruling, "the nearest free place inside the ring"): straight toward the ring's middle, at the
+ * first place his body can stand (ring.r less rider_body_radius_L from the centre: the touch,
+ * pickup_collect_radius_L, reaches at least so far), and on along that way past a solid by freePlaceAlong.
+ * PICK (the ruling, "a pickup or a chest"): every pickup of every kind, and every ground chest not yet
+ * opened (an opened one is a husk that pays nothing). PICK (ENEMIES-bosses.md l.70): the gems and the coins
+ * stay where they fell; the pull brings them.
+ * PICK (the ruling, "at the raise"): every locked ring alike, a boss's, a giant's, a lord's, and on every
+ * tick it stands locked, not on the tick of the lock alone: a thing laid in the band later (a body's drop,
+ * a rim that moves) is held to the same law, and the rule keeps no state of its own.
+ */
+function clearBand(state: State, ctx: Ctx): void {
+  const ring = state.boss?.ring;
+  if (!ring || !ring.locked) return;
+  const f = state.field;
+  if (f.props.length === 0 && f.pickups.length === 0 && f.chests.length === 0) return;
+  const outer = ring.r + proseNumber('boss_arena_band_L');
+  const stand = Math.max(0, ring.r - ctx.data.number('rider_body_radius_L'));
+  /** Whether a circle at a place reaches between the band's two reaches. */
+  const inBand = (pos: Vec, radius: number): boolean => {
+    const d = Math.sqrt(distSq(pos, ring));
+    return d + radius > ring.r && d - radius < outer;
+  };
+  /** The nearest free place inside the ring for a thing at a place: on its own line to the middle. */
+  const inside = (pos: Vec): Vec => {
+    const dx = pos.x - ring.x;
+    const dy = pos.y - ring.y;
+    const d = Math.sqrt(dx * dx + dy * dy);
+    const ux = d > 0 ? dx / d : 0;
+    const uy = d > 0 ? dy / d : 0;
+    return freePlaceAlong(state, ctx, { x: ring.x + ux * stand, y: ring.y + uy * stand }, 0, -ux, -uy);
+  };
+  // (a) The breakables, oldest first: the ids of what they hold are taken in the order they were laid.
+  for (let i = 0; i < f.props.length;) {
+    const p = f.props[i]!;
+    if (inBand(p.pos, p.radius)) breakProp(state, ctx, i, inside(p.pos));
+    else i++;
+  }
+  // (b) The pickups, those just laid by a break too (they lie inside already), and the chests not yet opened.
+  for (const p of f.pickups) if (inBand(p.pos, 0)) p.pos = inside(p.pos);
+  for (const c of f.chests) if (!c.opened && inBand(c.pos, 0)) c.pos = inside(c.pos);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -807,6 +874,8 @@ export const field: BuiltField = {
       ctx.emit({ type: 'freezeEnded' });
     }
     if (state.rider.hp <= 0) return;
+    // The band of a locked ring is cleared before anything is taken (clearBand; the lead's ruling).
+    clearBand(state, ctx);
     const f = state.field;
     const at = state.rider.pos;
     const reach = state.build.derived.pickupRadius;

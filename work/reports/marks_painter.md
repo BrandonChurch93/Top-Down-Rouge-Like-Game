@@ -4,6 +4,311 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 45, T51 HAND-IN: the soft edge and the cut lane's line, ONE sha over the landed main (Dec 6, 2026, 3:38 AM MT)
+
+The lead's landing mail of 3:29 AM MT (main 06f459f6, T50 landed) and his ruling of 3:36 AM MT ("NO OWNER RUNS THE
+WHOLE npm test BEFORE HANDING IN ... name the whole run NOT RUN ... FOR YOU: ... do not start it after either").
+
+- Fetched; merged origin/main 06f459f606e86668a4520d2e1f8d8023a53359e4 into `agent/world-marks-weight` (200d59ac):
+  merge ceb00640797375a661b23a7c233146fd823d9fc9, no conflict; the scene builder's line at rim.test.ts l.120 stands.
+  MEASURED (git diff --stat against main): 14 files differ from main, all in src/world/marks/, tests/world/marks/,
+  assets-src/marks/proof/ and this report.
+- WHAT IT HOLDS: (1) the facing blade's soft edge, 4 tones, in the game's own painter (ruled 12:32 AM MT; facing.ts,
+  tests/world/marks/facing-soft.test.ts; soft 959a69ec); (2) a cut lane's line keeps its weight (MARKS 43, ruled
+  1:53 AM MT; hole.ts, paint.ts, tests/world/marks/cut-weight.test.ts; green d6be2b86).
+- MEASURED on the merge ceb00640, alone, niced (nothing beside it on this machine), 3:35 to 3:37 AM MT: tsc exit 0
+  (7 s); `npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/sim/cards/outside-rides.test.ts`
+  61 files, 1,637 passed, 0 failed, 0 skipped (67 s); `npm run build` exit 0 (17 s). Free disk 2.0 GB after it.
+- NOT RUN: the whole `npm test` (ruled so); the whole page check; the gate; any ride; no still was made anew on the
+  merge (the sheets are those of 959a69ec and d6be2b86, on trial/t50 b3531f06: the bodies in them are that tree's).
+- NOT IN IT: the swept edge (MARKS 44, `agent/world-marks-vane`), which waits on the lead's next look; the teeth.
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,208 working minutes at the writing.
+- A fresh eye would fault (kit/FAULTS.md): nothing new named on these sheets beyond what MARKS 41 and 43 say; the
+  stepped slanting sides at 300 percent are softened, not gone ("visible seam or edge", small).
+
+## MARKS 43 RULED: it rides the soft edge's ONE sha (Dec 6, 2026, 1:54 AM MT)
+
+The lead, 1:53 AM MT Dec 6: "MARKS 43 LOOKED AT ... with the cure the side line is 2 px again on both sides and
+stops at the wall's face; as built it stood 4 px. YES: d6be2b86 rides the soft edge's ONE sha, as you asked, for
+the next round; the round on trial tonight takes nothing more of yours." And one thing he saw that I had not
+named as a thing to keep: "in all three cells the lane's dark rim and pale line run on UNDER the wall's own shade
+for 24 px ...; that is right for a mark on the ground under a wall's face, keep it." KEPT: nothing of the cure
+moves it (the cut is the scene's box at the wall's face; the shade is the floor's, laid over).
+
+- The ONE sha is cut on `agent/world-marks-weight` (it holds the soft edge 959a69ec and the weight cure d6be2b86).
+- STATED, the order I hold to (the lead, 1:03 AM): T50's landing is mailed, that main is merged in, THEN the whole
+  run alone on the union. MEASURED at 1:53 AM: origin/main is still 054cb0ea (T49), origin/trial/t50 b3531f06;
+  no whole run is started, and none has been run on any soft or weight sha.
+- NOT RUN since d6be2b86: anything (only this report moved).
+
+## MARKS 43 (A CUT LANE'S LINE KEEPS ITS WEIGHT; a row for T51, red first, a sheet first): found by the scene's builder (Dec 6, 2026, 1:31 AM MT)
+
+The scene's builder, 1:00 AM MT Dec 6 (low, no answer owed): "ONE THING OF YOURS TO JUDGE ...: on the ground's
+side the CUT line's rim is not the whole line's raster, 1 px aside ... phoneUpright 919/80 (1-px lines down a
+lane's long sides among them)".
+
+JUDGED, a fault of mine, small, of the kind "flicker or pop" (kit/FAULTS.md): READ on his own stills
+(`node src/scenes/level/dev/line-wall.mjs --windows wide,phoneUpright` on his commit 40432586, run by me alone,
+niced): on the upright phone the lane's pale side line is 2 px across whole and 4 px across once the map's wall
+cuts the lane's far end, down the lane's whole length; a lane that comes to a wall would turn its line twice as
+heavy in one frame. It is NOT his cut: the same stood on main wherever anything cut a danger mark (a strip behind
+a stone, a ring wall's face), in the first listing's edges and in the line.
+
+WHY (READ, hole.ts `cut` and `lapped`; numbers.ts PICK 28): every straight piece of a cut at full strength is
+laid out over its neighbours by an eighth of a device pixel at EVERY side, the sides that are a line's own
+outline too. Along the pixels that eighth is a whole column of them, at one place in eight across a pixel.
+
+RED FIRST (branch agent/world-marks-weight, off agent/world-marks-soft 959a69ec, each a rev):
+- 5353083c RED: tests/world/marks/cut-weight.test.ts, 11 tests, 11 red (worst: 964 px gained of 1,488).
+- bff713d3 RED, sharper: pixel for pixel in all five lays; read about the parts' own corners (10 s, niced).
+- 2fc24af9 RED, the wash apart: a line's px exact; the wash gains none clear of the mark's edges. 11 of 11 red.
+- d6be2b86 GREEN: hole.ts `barIn`, `halved`, `straight(..., bar)`, `cut`/`cutSink`/`holedSink(..., bar)`;
+  paint.ts `barOf` and the danger mark's three cut sinks. No value of the data moves; the renderer, the
+  scene and the contract unmoved.
+
+THE CURE: a box at full strength no wider than the mark's widest line (dark, pale, surround: `barOf`) and longer
+than two of its widths is a BAR OF A LINE: its two long sides are moved IN by the lap before it is cut, and it
+is halved along its length while the cutter meets the half, so its pieces are laid out again to where the whole
+bar's sides lie and no further. Its ends (where its neighbours stand) and the sides the cut makes lie out by the
+lap as before. The wash, the fill, the entry marks and the gaps of the boss's ring are laid as before.
+TWO WAYS TRIED AND LEFT (MEASURED): (1) every straight piece moved in at every side: hole.test.ts "the pieces of
+a cut where they meet" went red in 2 tests (a wash's piece no longer lay over its neighbour: a bare pixel now and
+then); (2) a bar moved in but not halved: a lane's line cut by a ring wall's round face LOST 3 in 100 of its
+px along its whole length (2,251 of 73,314), the cut's long thin triangles lying out by less than the lap.
+
+MEASURED, alone, niced, on d6be2b86: tsc exit 0; the marks list (tests/world/marks, standins, outside-rides)
+61 files, 1,637 passed, 0 failed, 0 skipped; `npm run build` exit 0. NOT RUN: the whole `npm test` (it rides the
+hand-in's whole run on T50's landed main, the lead's mail of 1:03 AM MT).
+
+ON THE PAGE (the scene's tool again, his tree with the green rev's two files laid over it uncommitted, then
+taken off; MEASURED by src/world/marks/dev/weight-sheet.py on the drawn stills, upright phone, view 1): px of the
+line's colour on the ground's side of the wall: whole 7,066; cut as built 7,909 (919 gained, 76 lost); cut with
+the cure 7,221 (231 gained, 76 lost); the lane's two side lines 2, 4, 2 px across. His tool's own count: 919/80
+before, 231/80 now. The computer's window: 166 gained before and after (no lane's line among them there).
+THE SHEET (assets-src/marks/proof/): "Dusk Knight - a cut lane's pale line whole, as built and with the cure,
+upright phone view 1.00 - 1208x1213.png": the game's own page (LA1.1), nothing set by hand; bodies of main
+054cb0ea (T49) with the scene's 40432586. The nine cells differ each from each in their rows (MEASURED, 9 pairs).
+
+NOT CURED, and why: the 231 px still gained and 76 lost on the phone, and the computer's 166, lie along the ROUND
+rims of the two round marks: a cut round rim is laid in straight slices, each out by the lap; READ at 800%:
+single px at the steps of the rim's stair, no run of them. To a fresh eye the round rims are the same in the
+three. A row of its own if the lead wants the round rim exact (not proposed).
+A FRESH EYE WOULD STILL FAULT: nothing new on this sheet; the line's stepped sides stand as everywhere.
+Disk: 2.1 GB free. Takes 0 made, 0 kept.
+
+
+## MARKS 42 (STILLS OWED ON THE TRIAL'S HEAD OF T50): the facing blade as built in T50, the closer view, the four windows (Dec 6, 2026, 1:00 AM MT)
+
+The lead, Dec 5, 10:44 PM MT: "OWED BY YOU on the trials head ...: stills of the BUILT game with the blade drawn by
+your painter, start 0.75, palest and darkest floor of land 1, the four windows, standing and at the gallop, alone
+and in a pack, at 100 percent with one cell at 300." 12:54 AM MT Dec 6: "origin trial/t50 =
+b3531f0640d31f2642c75d8a277eb87457a5992a ... the stills you owe, taken on the built page of that head".
+
+HOW: the tree of b3531f06 checked out whole (detached); over it, uncommitted, the marks' dev folder of MARKS 40
+(7799abce: the stills' tools, which T50 does not hold) with two dev lines stubbed that name things T50 has not
+(aid-hand.ts MOUNT_BAR, breaker-hand.ts bandChevrons: neither is asked by these stills). MEASURED: git status showed
+no path outside src/world/marks/dev; tsc exit 0 on that tree. 132 stills (four windows, view 0.75, two floors, alone
+and in a pack, four ways, with and without the blade's row), Chromium 159 in software (SwiftShader).
+HAND-SET: the state (the marks' dev page: his place, his way as the rules tell it, the pack, the view).
+BUILT: the picture, the scene's own listing and the blade by the game's painter as T50 registers it (not soft: T50).
+
+THE SHEETS (assets-src/marks/proof/, four, 0.8 to 1.1 MB): "Dusk Knight - the facing blade as built, <computer|iPad|
+sideways phone|upright phone> closer view 0.75, standing and at the gallop, alone and in a pack - WxH.png": at a halt
+and riding right; palest and darkest floor, each alone and in a pack (60 bodies of land 1 within 3.4 L); at 100%;
+under them one cell at 300% (darkest floor, alone, at a halt) beside the same state without the blade's row.
+MEASURED by the tool: the 8 cells of each sheet differ each from each (28 pairs); each differs from the same state
+without the blade, every px that differs to the eye lying ahead of his feet on the way; the two cells at 300% differ;
+the 4 parts hold the whole picture's px. STATED (tool's figures): alone shown 99 to 100%; in a pack 91 to 95%;
+reach at a halt 0.48 to 1.04 L, riding right 0.56 to 1.12 L.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- visible seam or edge: the stair of the slanting sides, plain in the cell at 300% (the cure is MARKS 41, T51);
+- one thing reads as another: in a pack at a halt a wolf stands at the blade's foot and the dark blade reads as
+  that wolf's; riding right in a pack a wolf's muzzle lies on the foot and the blade is hardly found (the known
+  fault of the row, shown, not hidden);
+- at a halt the knight's red bar lies between him and the blade: two signs under him, the blade the smaller.
+NOT RUN on that tree: the marks' tests, the build, the whole npm test (the trial's). Disk 2.3 GB free (the trial's
+head fetched and checked out; no new tree made).
+
+## MARKS 41 (BUILT, a T51 row, red first; NOT YET HANDED: the one sha comes over T50's main): the facing blade's soft edge, 4 tones, in the game's own painter (Dec 6, 2026, 12:37 AM MT)
+
+The lead, 12:32 AM MT, on MARKS 40 (the computer's sheet at the closer view): "at 100 percent the built blades
+slanting sides show their steps, plainest riding right and up-left on the palest floor; the 2 tones still step; the
+4 tones read as a clean edge and the blade is no softer for it. RULED: your pick, 4 tones, wired red first in the
+games own painter (no value of the data moves, the renderer, the scene and the contract unmoved, as you say), with a
+test that holds the leaves and their strengths; a row of T51, ONE sha by mail over T50s main when I mail the trials
+head". PICK 74 STANDS.
+
+BRANCH `agent/world-marks-soft`, off MARKS 37 e2cf0d99 (taken for T50; no main merged into it):
+- 38ce0e0436b9c540059312f24cb6cabac48c6c8f RED: tests/world/marks/facing-soft.test.ts, 10 tests; 7 red before the
+  painter (no FACING.tones; two parts where 8 leaves are asked), the 3 green what the built blade held already.
+- 4e787dd6e1c90ce572b417cc1cd84238b0a56bbe GREEN: src/world/marks/facing.ts: FACING.tones 4; paintBlade, on a sink
+  that names its px (pixelL over 0), lays each of the hair and the core as 4 of the seam's `tri` of the leaf's own
+  shape about its middle, their three sides evenly across ONE px about the true side, the outermost first, each
+  at the strength that brings the leaves to an even share of the leaf's own (8 tri for 2). On a sink that names no
+  px, or a px so large that the innermost leaf would be no shape, the two parts as before (facing-blade.test.ts
+  unmoved and green). What it gives back, the clock, the call before, a way that is no number: as before.
+  No value of the data, no file of the renderer, the scene or the contract moved.
+
+MEASURED on 4e787dd6, alone, niced: tsc exit 0; the marks list (tests/world/marks, standins, outside-rides) 60
+files, 1,622 passed, 0 failed, 0 skipped; `npm run build` exit 0. NOT RUN: the whole `npm test` (owed on the union
+with T50's main at the hand-in).
+
+THE PICTURE, MEASURED (on agent/world-marks-dense 1f94ed80, the tools' line with 4e787dd6 merged; 68 stills, the
+computer and the upright phone, views 1.00 and 0.75, palest and darkest floor, four ways, alone; HAND-SET state,
+BUILT picture): each of the 32 stills with the mark is, px for px, the still of the same state that MARKS 40's dev
+painter laid by hand in 4 tones (0 px differ in any); each differs from the blade as built before; the 32 stills
+without the mark are the same as before. So the "BY HAND: 4 tones" cells of MARKS 40's four sheets are what the
+game now draws; no new sheet was made for this section.
+
+WHAT A FRESH EYE WOULD FAULT (as on MARKS 40's 4 tones): the straight foot takes a soft row riding right and up
+(blurry where it should be sharp); the 2 px hair is fainter along the sides at view 1.00 on the darkest floor. NOT
+MEASURED: the blade in motion (no film). The rims of the danger marks keep their stair (another row).
+Disk 3.0 GB free. Takes 0 made, 0 kept.
+
+## MARKS 40 (A SHEET FIRST, a T51 row, NOTHING WIRED): the blade's stepped slanting sides, as built and a soft edge laid by hand (Dec 6, 2026, 12:20 AM MT; the stamp first written a minute ahead of the clock, mended)
+
+The lead, Dec 5, 11:05 PM MT, on MARKS 38: "The stepped slanting sides at 300 percent: a row of yours for T51, your
+pick of the cure, a sheet first."
+
+WHY IT IS STEPPED (READ: src/core/renderer.ts l.23 to l.25, `antialias: false`, `resolution: 1`; the scene's `tri`
+is a plain filled shape, src/scenes/level/shapes.ts l.131): every shape laid by code fills a px wholly or not at
+all. Every code-drawn mark has the stair (a danger mark's rim too); the blade is the one mark that is two slanting
+sides and little else, 5 to 17 px broad, lying still beside him.
+
+THE CURE TRIED, my pick (PICK 74, proposed): the painter's own; nothing of the renderer, the scene or the contract
+moves, no value of the data moves. Each of the blade's two leaves (hair, core) is laid as 4 leaves of the same shape
+about the leaf's own middle, their sides one after another across ONE px about the true side (the sink's `pixelL`),
+each at the strength that brings the leaves to an even share of the whole. 8 of the seam's `tri` instead of 2. The
+4 would be a constant of the look in FACING beside hairLong and hairWide (no size, speed or time of the game).
+
+WHAT IS BUILT (dev only, not the game): `src/world/marks/dev/blade-soft.ts` (paintBladeSoft), the how `soft` of
+`dev/blade-seen.ts`, the ask's `aid.soft` (dev/pack-state.ts, dev/pack.ts), `--soft 2,4` of `dev/blade-still.mjs`,
+the sheet's tool `dev/blade-edge-sheet.py`; `tests/world/marks/blade-soft.test.ts` (5 tests: with one band or no px
+it is the game's blade part for part; 2 x bands of `tri` in the leaf's colour; the three sides of each leaf lie
+evenly across one px about the true side; the strengths come to the leaf's own in even shares; NaN lays nothing).
+The test was written AFTER the dev painter (not red first: a sheet's tool); the game's painter, if ruled, is red first.
+
+THE SHEETS (assets-src/marks/proof/, four, 0.7 to 1.4 MB): "Dusk Knight - the facing blade's sides as built and a
+soft edge by hand, <computer|upright phone> <view 1.00|closer view 0.75> - WxH.png". Rows: riding right, up,
+up-left, at a halt; across: palest and darkest floor, each AS BUILT, BY HAND 2 tones, BY HAND 4 tones; above at
+100% (2.22 L a side), below at 300% (0.74 L a side, every px 3 by 3, none smoothed). HAND-SET: the state (dev page;
+alone, no body, no mark). AS BUILT: the scene's listing and the game's painter. BY HAND: the dev painter.
+MEASURED by the tool on the stills: 24 cells at 100% and 24 at 300% differ each from each (552 pairs a sheet); each
+differs from the same state without the blade's row. STATED (tool's figure): px changed, e.g. computer 0.75 riding
+right 616 built, 640 in 2 tones, 660 in 4 (the outermost leaf stands 3/8 px outside the built side, faintly).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- As built: visible seam or edge: the stair on both slanting sides at every way but worst up-left and at a halt;
+  riding right the hair's point is a 1 px pale tail past the core.
+- 2 tones: the stair is halved, still read at 300% on the up-left and halt blades; at 100% hardly told from built.
+- 4 tones: the slanting sides read as lines at 300%. Blurry where it should be sharp: the straight foot (riding
+  right and up, where the built foot is a clean row) takes a soft row of px; the hair, 2 px broad at view 1.00,
+  is fainter along the sides (on the darkest floor the blade stands a little less clear of the grass).
+- At 100% on a still the three are near one another; the gain is for the eye at the closer view and in motion
+  (the stair crawls as he turns), which no still shows: NOT MEASURED, no film made.
+
+MEASURED on the tree of this rev (agent/world-marks-dense, alone, niced): tsc exit 0; the marks list 62 files,
+1,650 passed, 0 failed, 0 skipped. NOT RUN: `npm run build`, the whole `npm test` (dev files and a test only; no
+game file moved). Stills: 132 (two windows, two views, two floors, four ways, off/built/2/4), Chromium 159 in
+software (SwiftShader). Disk 3.0 GB free. Takes 0 made, 0 kept.
+
+OPEN: the same stair stands on every danger mark's rim; the cure there is another row (a ring's feather costs more
+parts) and is not proposed here.
+
+## MARKS 39 (A TEST, a T51 row): the pale line ends at a map's wall given among paintCut.boxes (Dec 6, 2026, 12:08 AM MT)
+
+The lead, 12:02 AM MT (the floors' builder's find on a still of land 1's level 3: a Demolition Sapper's fuse circle
+0.48 and 0.58 L past the upper wall's line, its pale line running on over the wall's face): "RULED: the pale line is
+cut at a maps wall as the paint is. A T51 row, red first; NOT T50, MARKS 37 e2cf0d99 stands." 12:04 AM MT: "the scene
+hands the map walls as boxes in WorldItem.paintCut.boxes on the LINES item alone (no paint moves) ... Yours: say in
+one line whether your lines painter is cut by paintCut.boxes today (READ or MEASURED, say which)".
+
+WHY IT SHOWS (READ, src/scenes/level/model.ts at the union): the map's walls are listed over every mark (R99), so the
+wall's picture hides the paint; the line is listed after the bodies (R123), over the wall. The scene writes no
+paintCut today (git grep of src/scenes: none), so nothing tells the line where the ground ends.
+
+ANSWER: YES. READ: paint.ts l.1050 and l.1062, lineOf reads the walls of its own item (cutsOf, wall-cut.ts wallsOf,
+boxes as capsules) and strokes the line through them. MEASURED: tests/world/marks/line.test.ts l.346, new, for the
+six shapes: a line's item with a long wall's capsule among paintCut.boxes lays nothing in the wall's body, the whole
+line's beside it (the habit of `held`: deep in the line and clear of it, the rim's slack left out), the whole line
+did run on there, and the line is the first listing's pale edge under the same word, part for part. Green at the
+writing, so NOT red first by the painter: the red is the scene's half. Proved to bite: with the cut taken out of
+lineOf by hand, 6 of the 6 new tests red (and the 6 of the ring wall); restored (git checkout), 104 passed.
+tsc exit 0. NOT RUN: the marks list, build, the whole npm test; no still.
+
+Told to the scene's builder: the box is the contract's capsule (world.ts l.483 to l.493: the spine's two ends and
+the radius), its spine half a depth outside the bound; only the body is cut. Told to the lead: world.ts l.530 to
+l.532 says the second item holds every field of the first, paintCut named; "on the line's item alone" asks a
+sentence there. OWED after the scene's rev: a sheet of the Sapper's circle at the upper wall, before and after.
+
+Also ruled 11:05 PM MT Dec 5 on MARKS 38: "YOUR PICK STANDS, no value moves tonight; the blade rides T50 as built
+with its switch on ... The stepped slanting sides at 300 percent: a row of yours for T51, your pick of the cure, a
+sheet first."
+
+## MARKS 38 (SHEETS): the facing blade AS BUILT, in the game's own picture, the four windows (Dec 5, 2026, 11:03 PM MT)
+
+The lead, 10:01 PM MT: "A sheet of the BUILT mark in the game (not by hand): the four windows at 100 percent, riding
+right, up, up-left and at a halt, on the palest and the darkest floor, in a pack and on a danger mark, at the closer
+view (0.75) and at 1.00. One mail with it." "KNOWN FAULTS TO SHOW, not to hide: in a pack the blade is hardly found;
+on the wash of a Heavy circle it takes the rose; riding straight up it lies at the tip of his lance."
+
+NOT A HAND-IN. On agent/world-marks-dense: the union of MARKS 36 e2f1920a, MARKS 37 e2cf0d99 (the painter on DV70
+846db94d, main 054cb0ea) and the scene builder's agent/scene-cap 6b96135a (his laying of the item, his aim by
+rider.dir, the mark hidden with the bar); both merges automatic but for this report file (both sections kept). His
+line of tests/world/marks/rim.test.ts l.120 is kept: the file is byte the same as his.
+
+WHAT IS BUILT AND WHAT IS HAND-SET (each sheet's head says it): HAND-SET is the state, by the marks' dev page (his
+place, his way as rider.dir, the pack, the Heavy circle, the view's zoom). BUILT is the picture: the scene's own
+listing with its switch FACING_MARK, its item (warning, facing) and the marks' painter as the game registers it.
+blade-still.mjs REFUSES a still where the scene handed the painter no item, where the page laid a px by hand, or
+where the item's angle is not the state's way; each still with the mark is made beside the same state with the
+blade's row out of the register.
+
+THE SHEETS (assets-src/marks/proof/, each "Dusk Knight - the facing blade as built, <window> <view> - WxH.png"):
+computer view 1.00 932x1374 (1,218,120 B) and closer view 0.75 1208x1614 (1,880,207 B); iPad 1124x1527 (1,657,725 B)
+and 1468x1815 (2,584,795 B); sideways phone 1104x1505 (1,615,624 B) and 1436x1784 (2,495,766 B); upright phone
+1104x1505 (1,616,238 B) and 1436x1784 (2,492,280 B). Each: four ways down, across the palest and the darkest floor
+of land 1, each in a pack (60 bodies of land 1 within 3.4 L) and on a Heavy circle's wash; cells at 100 percent.
+
+MEASURED by the sheet's script on the stills (it writes no sheet otherwise): the 16 cells of each sheet differ, each
+from each (120 pairs a sheet, 8 sheets); each still differs from the same state without the blade's row; every px
+that differs to the eye lies ahead of his feet on the cell's way and within 0.5 L of its line; 8 parts hold the whole
+picture's px at their place.
+The tool's figures under the cells (STATED until a test holds them), over the four windows and both views and floors:
+- riding right: in a pack 92 to 95 percent of the blade's shape changed to the eye, by 77 to 86 levels of 255; on the
+  wash 80 to 83 percent, by 50 to 53; it lies 0.56 to 1.12 L from his feet;
+- riding up: in a pack 49 to 51 percent (a body of the pack stands on its foot: read at 400 percent), on the mark 78
+  to 81 percent (the circle's rim lies over its foot); 1.52 to 2.02 L from his feet;
+- riding up-left: 85 to 86 percent in a pack, 73 to 74 on the mark; 1.10 to 1.67 L;
+- at a halt (he rode down-left): 91 to 93 percent in a pack, 85 to 87 on the wash by 49 to 53; 0.48 to 1.04 L.
+
+MEASURED on the union: tsc exit 0 (before the tools' two files changed; they are .mjs and .py); the marks list after
+them, alone, niced, 72 s: 61 files, 1,638 tests passed, 0 failed. NOT RUN: build, the whole npm test; no ride; no
+real phone. The browser is the tools' own (software drawing). Disk 2.9 GB free.
+
+A FRESH EYE (kit/FAULTS.md):
+- one thing reads as another: riding up-left the blade lies at the tip of the painted lance and reads as a second
+  lance head; riding up it stands 1.5 to 2 L over his feet, above his plume, and reads as a thing of the floor more
+  than as his; riding right it lies at the hooves, half an L under the lance's line, so two points show to the right
+  at two heights; his picture keeps its side (he looks right while the blade says up: addendum 036 rule 4);
+- flat material: on the Heavy circle's wash the blade takes the rose and the pale hair is nearly lost: a dull sliver;
+- empty or unfinished: in a pack a body covers a part (riding up half; riding right its point runs under a wolf);
+  the pale foot is what is found;
+- visible edge: at 300 percent the slanting sides are stepped (no smoothing of the seam's `tri`); at 100 percent it
+  reads as a thin pale rim.
+- not seen as faults here: no flicker (stills), no seam, nothing of the blade over a body or a danger mark.
+Approved picture: none exists of the blade; the lead's look at the hand-laid sheets is the measure (036 l.31).
+
+THE TOOLS (src/world/marks/dev/): blade-still.mjs takes --grounds, --ways, --zooms (a ground `alone` added) and
+blade-sheet.py --layout owed, for the stills owed on the trial's head (the lead, 10:44 PM MT: "standing and at the
+gallop, alone and in a pack, at 100 percent with one cell at 300"): the closer view, at a halt and riding right, alone
+and in a pack, both floors, and under them one cell at 300 percent (the darkest floor, alone, at a halt) beside the
+same state without the blade's row. Tried on this union for all four windows (28 pairs differ each); the trial's
+sheets are kept nowhere: the owed ones are made on the trial's head.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
 ## MARKS 37 HAND-IN: THE QUIET MARK, the facing blade's painter on the data's eleven names (Dec 5, 2026, 10:55 PM MT)
 
 The lead, 10:01 PM MT: "THE QUIET MARK IS BUILT ... A THE BLADE, one slim sliver on the way he rides, CLEAR OF HIS
@@ -65,6 +370,361 @@ PICK 73 (the facing blade; each the look's own, no number of the game):
 - a second listing as a pale line lays nothing (kit/addenda/029; 036 l.44: "under every danger mark, every body").
 
 Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+## MARKS 36 (SHEETS): the Bolt's track by hand beside the Bolt lines as built, on an elite Skirmisher's Fan Shot (Dec 5, 2026, 10:50 PM MT)
+
+The lead, 1:19 PM MT: "the Bolts track red first, a sheet to me first"; 5:23 PM MT: PICK 67 unruled until its
+sheet; 10:01 PM MT: the quiet mark is AHEAD of this row (made while the quiet mark waits for the data's sha with
+its eleven names). Branch agent/world-marks-dense (the sheet line). NOTHING IS WIRED and nothing of the game is
+changed: the track is the painter's child behind its lever (src/world/marks/track.ts; numbers.ts, TRACK.inGame
+false; red first at MARKS 31, tests/world/marks/track.test.ts).
+
+THE SHEETS ARE HAND-SET, and each says so in its head: the fan (an elite Skirmisher's Fan Shot: three lines, 18
+degrees apart, each 5.00 L long and 0.22 L wide, the tell 55 ticks at 60 a second; ENEMIES-behaviours.md l.255,
+l.257), its maker (an elite Brigand Crossbowman, land 1's Skirmisher, l.688) and the rider are laid into the
+dev page's state by hand, no rules run; AND each line prints the kind of a Bolt line, which the game's hand does
+not print today (see THE FINDING). Left column: the game's painter on that state (way B's band, as every lane).
+Right column: the same lines handed to the game's painter with the track's name by hand (dev/chevron-hand.ts, the
+look `track`).
+
+THE FINDING (STATED by reading main bb9f84f1, origin/main 054cb0ea, agent/contract-t50, agent/enemies-t50; no
+test of mine holds it): LAND 1'S BOLT LINES PRINT NO KIND. The elite Skirmisher's Fan Shot
+(src/sim/enemies/skirmisher.ts, startTell: `own.hand 'skirmisher.line'`, no `mark`, no `tellAt`) and the land's
+boss, the Brigand Quarrelmaster (role Marksman, src/sim/boss/marksman.ts, `lock`: Fan Volley, Tracking Burst)
+lay their lines as capsules with no printed footprint; the scene then hands the painter `mark` '' and reckons the
+tell from the first tick it saw the mark. `boltLine` is printed only by the elites' shots (elites/play.ts), the
+shards (LA5), breaker-la4 and the lords. So the lever (paint.ts l.691, `TRACK.inGame && it.mark === 'boltLine'`)
+would not reach the first Bolt lines a player meets. Not a fault a player meets today (the lever is false and a
+plain capsule in its tell is drawn as way B's band, as these sheets' left column shows but for the kind's word).
+FOR kit/REQUESTS.md (my pick): the Skirmisher's hand and the Marksman print `mark: { kind: 'boltLine', shape, from }`
+and `tellAt` on each line, as the elites' shots do.
+
+THE SHEETS (committed under assets-src/marks/proof/, each read by eye before the mail; every cell a part of the
+drawn window of the marks' dev page on this tree, at 100 percent; each name begins "Dusk Knight - the Bolt's
+track by hand"):
+- "... beside the Bolt lines as built, computer, pale floor, the first picture and a quarter, on main bb9f84f1 - 1070x1193.png" (879,049 B)
+- "... computer, pale floor, a half and the last step ... - 1070x1193.png" (934,499 B)
+- "... computer, dark floor, the first picture and a quarter ... - 1070x1193.png" (876,787 B)
+- "... computer, dark floor, a half and the last step ... - 1070x1193.png" (929,137 B)
+- "... upright phone, pale floor, the first picture and a quarter ... - 874x1837.png" (1,167,301 B)
+- "... upright phone, pale floor, a half and the last step ... - 874x1837.png" (1,237,675 B)
+- "... upright phone, dark floor, the first picture and a quarter ... - 874x1837.png" (1,166,606 B)
+- "... upright phone, dark floor, a half and the last step ... - 874x1837.png" (1,235,495 B)
+- "..., the root of the fan at 300 percent, computer, on main bb9f84f1 - 2320x1376.png" (477,137 B)
+- "..., the root of the fan at 300 percent, upright phone, on main bb9f84f1 - 2788x1591.png" (640,422 B)
+
+MEASURED by the sheet tool from the drawn stills (dev/track-sheet.py; it writes no sheet where two cells are one
+picture; a tool's figures are STATED until a test holds them):
+- The 4 cells of each of the eight sheets differ, each from each (6 pairs a sheet); the 8 cells of each root
+  sheet differ (28 pairs a sheet); a moment's two stills with no body differ. 4 parts hold the whole picture's px
+  at their place. The page handed 3 lines the track's name at each picture asked so, and none elsewhere.
+- The lit stretch, read on the line painted last (a px is called lit within 8 levels of the lit colour, read
+  from the last step's still): the first picture 0.13 to 0.14 L from the root (a disk: the page's first picture
+  is not the share 0); a quarter 1.40 to 1.41 L; a half 2.67 to 2.69 L; the last step 5.09 L (the line is 5.00 L
+  and its round end half its breadth more).
+- THE TIE IS NOT BUILT, in figures: of the same reach, at a half and at the last step, 1.66 L (computer) and
+  1.71 L (phone) of the centre line's axis and 0.29 L and 0.32 L of the left-hand line's are NOT at the lit colour:
+  the lines are painted whole one after another (the centre first, the right-hand last), so a later line's wash,
+  edges, surround and faint stretch lie across an earlier line's lit stretch.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds):
+- AS BUILT. One thing reads as another: three bands of 1.16 L (the 0.22 L shot and the paint's outset on both
+  sides) lie over one another for the fan's first third and read as one wedge, not as three lines; where two or
+  three lie on one another the wash is a darker red, and the darkest wedge is where no shot flies more than
+  elsewhere. Visible seam or edge: each band's two edges run across the other bands; the three heads' lines cross.
+  The band says nothing of where in its breadth the shot flies.
+- THE TRACK. Parts pass through each other and one thing reads as another: the centre line's lit stretch is a
+  duller pink than the other two for 1.66 L (the two later washes lie on it) and is cut by their dark edges and
+  surrounds; at the root the three lit stretches and their surrounds weave (the root sheets at 300 percent).
+  Flicker or pop: the first picture shows a small dark-ringed disk at the root (the lit stretch's first sight);
+  two of the three are under the maker's body. Blurry where it should be sharp: the faint stretch on the pale
+  wash is weak at the phone's size (strength 0.5, the plan's start value; no data name holds it yet). At the last
+  step the three tracks are the brightest thing on the screen; the band's wash round them says the old breadth.
+- Does not match the approved picture: UNKNOWN (the chosen board is not in my sparse clone; not read).
+- Not shown: a wall's cut of a track (l.157), tracks that land at different times (l.158), Reduce Motion, the
+  other seven lands and palettes, the Marksman's volleys, motion (no clip).
+
+PICK 67 (proposed, unruled): the track is worn by every Bolt line's tell (the lever on) ONLY together with (a)
+the makers' print of the kind (the finding above) and (b) the tie built (game-plan/GAME-PLAN-settings.md l.159).
+Until both, way B's band stays. QUESTION with my pick: how the painter learns a tie. A painter is handed one
+item at a time and cannot lay three passes over a group. My pick: the scene lists the Bolt lines of one cast
+whose shots leave on one tick once more for each later pass, as it lists a mark a second time for its pale line
+(R123, `line`): first every line whole but its lit stretch and surround, then every surround, then every lit
+stretch; the painter lays the pass it is told. The data names `bolt_track_ghost_strength` and `bolt_tie_paint`
+are not in src/data/settings.json (asked before).
+
+RUN (10:41 to 10:49 PM MT, each alone, niced): the stills (node src/world/marks/dev/track-still.mjs --windows
+wide,phoneUpright: exit 0, 92 stills) and the sheets (exit 0); tsc exit 1 with the same 22 errors, all the
+facing blade's eleven names the data does not hold yet (none of this row's files);
+tests/sim/cards/outside-rides.test.ts and tests/scenes/level/standins.test.ts: 2 files, 50 passed, 0 failed.
+NOT RUN: the marks' list, the build, the whole npm test. Disk 2.9 GB free. Takes 0 made, 0 kept. 3,920 working
+minutes at 10:50 PM MT.
+
+## MARKS 35 (SHEETS): the Siege-Breaker Ogre's charge lane, the band as built beside the band with two chevrons (Dec 5, 2026, 10:23 PM MT)
+
+The lead, 8:05 PM MT: "Show the band as built beside the band with two chevrons at its front, at four moments of the
+tell (a quarter, a half, three quarters, the last step), the computer and the upright phone at 100 percent, on the
+palest and the darkest floor of land 1, with the Ogre standing in it. Your pick with it in one line. In T50 the
+Breakers lane stays way B and carries no word; I rule by eye after your sheet." Branch agent/world-marks-dense (the
+sheet line; it holds main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 and the facing blade's row f13b9832, whose eleven
+names the data does not hold yet). NOTHING IS WIRED: no painter calls the child.
+
+REMADE 10:30 PM MT (the sheets mailed at 10:26 PM MT did not say it): THE SHEETS ARE HAND-SET, and each now says
+so in its head: the lane, the Ogre and the rider are laid into the page's state by hand, no rules run; the left
+column is the game's painter on that state. The cells are the same stills; the head's words alone changed (and
+with them each sheet's height and name). SIGNS A's word (cards_chests_builder, 10:29 PM MT): "change the row of
+src/world/marks/dev/pack-state.ts in tests/sim/cards/outside-rides.list.ts IN YOUR OWN COMMIT ...: `sets: ['bare',
+'place']` and your reason line as you wrote it, that one row alone ... a sheet made of it is HAND-SET and says so."
+That one row is changed in this commit; MEASURED 10:29 PM MT, alone: outside-rides.test.ts 1 file, 44 passed, 0
+failed. Not run again after it: tsc, the marks' list, the build (the figures below are of ebd1933b).
+
+WHAT IS BUILT (red first, each a commit):
+- c84730b8: RED, tests/world/marks/band-chevrons.test.ts: 6 failed of 6 (chevrons.ts had no bandChevrons).
+- 6ec1b980: chevrons.ts `bandChevrons(card, head, dark, pale, outsetL, w, fill)`: two filled chevrons tight behind
+  the head's line of way B's band, the second behind the first as near as their surrounds let (numbers.ts, PICK 65);
+  it types no number of its own. 6 of 6. No painter calls it.
+- 9407fdf1 and this commit: dev tools only (dev/lane-lay.ts 'breaker', breaker-hand.ts, breaker-still.mjs,
+  breaker-sheet.py, pack-state.ts, pack.ts).
+
+PICK 72 (proposed, not built into the game): the Breaker's band carries the two filled chevrons at its front, as one
+front with the head's line (game-plan/ENEMIES-bosses.md l.260: the lighter fill sweeping from his feet to the far end
+"with two chevrons running along it"; their shape and their spacing are the Charger's of numbers.ts, PICK 65). Why:
+at the last step the band as built is one whole slab that says where, but not from which end; the chevrons say it
+on every moment. The plan's own word stands behind it.
+
+THE SHEETS (committed under assets-src/marks/proof/, each read by eye before the mail; every cell a part of the
+drawn window of the marks' dev page on this tree; the Ogre's picture is main bb9f84f1's; each name begins "Dusk
+Knight - the Breaker's charge lane as built and with two chevrons by hand,"):
+- "... computer, pale floor, a quarter and a half, on main bb9f84f1 - 1738x1237.png" (1,474,205 B)
+- "... computer, pale floor, three quarters and the last step, on main bb9f84f1 - 1738x1237.png" (1,445,789 B)
+- "... computer, dark floor, a quarter and a half, on main bb9f84f1 - 1738x1237.png" (1,497,808 B)
+- "... computer, dark floor, three quarters and the last step, on main bb9f84f1 - 1738x1237.png" (1,470,432 B)
+- "... upright phone, pale floor, a quarter and a half, on main bb9f84f1 - 1028x2697.png" (2,005,876 B)
+- "... upright phone, pale floor, three quarters and the last step, on main bb9f84f1 - 1028x2697.png" (1,969,695 B)
+- "... upright phone, dark floor, a quarter and a half, on main bb9f84f1 - 1028x2697.png" (2,005,467 B)
+- "... upright phone, dark floor, three quarters and the last step, on main bb9f84f1 - 1028x2697.png" (1,966,588 B)
+
+MEASURED by the sheet tool from the drawn stills (dev/breaker-sheet.py; it writes no sheet where two cells are one
+picture; a tool's figures are STATED until a test holds them):
+- The 4 cells of each sheet differ, each from each (6 pairs a sheet, 48 in all, differ.py). 4 parts hold the whole
+  picture's px at their place.
+- The px that differ between a moment's two stills (the chevrons; stills with no body) lie inside the drawn mark.
+  2 chevrons laid at every moment; 9,075 to 9,088 px on the computer (80 px a L), 13,199 to 13,210 px on the phone
+  (96.44 px a L).
+- They reach, from the lane's first end, both windows and both floors: a quarter 0.01 to 1.86 L; a half 2.14 to
+  3.99 L; three quarters 4.41 to 6.26 L; the last step 6.47 to 8.32 L. The drawn mark reaches from -0.48 to 8.46 L;
+  the rules' lane is 8.00 L long: at the last step the chevrons' point lies 0.32 L past the rules' lane, inside
+  the mark's outset.
+- The head's dark line of the band as built (the darkest place along the lane's middle against the bare floor) lies
+  0.02 to 0.09 L ahead of the chevrons' point at a quarter, a half and three quarters; at the last step no head's
+  line is found: the fill has reached the far end.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds):
+- One thing reads as another: two filled chevrons on a red slab read as a speed pad, "ride this way", as much as
+  "he comes this way"; at a quarter they sit at the head of his maul like a thing he throws.
+- One thing reads as another (the band as built): at the last step it is one whole slab with no front; a player who
+  looks up then cannot tell from which end the charge comes but by the Ogre.
+- One thing reads as another (not my part): on the phone the lane runs down the screen and the Ogre's picture looks
+  right; his picture knows two ways only.
+- Flat or plastic material: the chevrons' pale fill is one flat tone on a band that lets the floor through; on the
+  band's pale front edge the fill and the band come near in tone and the dark edge alone holds them.
+- Does not match the approved picture: the plan's two chevrons "run along" the band; a still shows a place, not the
+  run. No film was made.
+
+- Visible seam or edge (the sheet's, not the game's): at the left edge of the phone's cells a small pale tip is a
+  neighbour's picture cut by the cell (UNKNOWN which; my guess the knight's lance: the lay puts him beside the
+  lane's far end).
+
+MEASURED 10:23 to 10:25 PM MT on this tree, each alone, niced, nothing beside it on the machine:
+- tsc: exit 1, 22 errors, every one a `facing_blade_*` name that the data's SettingName does not hold yet (11 in
+  src/world/marks/facing.ts, 11 in tests/world/marks/facing-blade.test.ts); they wait for addendum 036.
+- The marks' list (tests/world/marks, tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts):
+  61 files, 58 passed, 3 failed; 1,636 tests, 1,630 passed, 6 failed, 0 skipped. The red: facing-blade.test.ts 4 and
+  marks.test.ts 1 (the row warning facing), all five on the eleven names; outside-rides.test.ts 1:
+  dev/pack-state.ts places the rider by hand for the Breaker's lay since 9407fdf1 and its row in SIGNS A's list
+  says ['bare']: the row is asked of cards_chests_builder (10:25 PM MT).
+- npm run build: exit 1, "FAIL at tsc" (the same 22).
+NOT RUN: the whole npm test. Free disk 3.0 GB.
+
+NOT SHOWN, NOT BUILT: the chevrons are laid by hand over the whole picture, so no wall, no ring wall and no body
+covers or cuts them here; Reduce Motion and the first loop of the tell are not shown; the Ogre does not move: he
+stands in his charge's tell at the lane's first end; no word on the lane (T50 carries none).
+
+
+## MARKS 34 (SHEETS): the knight's own bar under his mount, a look of its own; rows (a) and (b) of the facing blade (Dec 5, 2026, 9:50 PM MT)
+
+The lead, 4:23 PM MT: "WANTED: a flag of paintHealth for the knights bar with a look of its own: plain ends, no gold
+points, the red on a dark groove emptying from the right, no number; whether its edge is dark or pale is your pick.
+THE SHEET: the bar as the enemy mark beside your one or two looks, at 100, 50 and 10 of health, over a wolf and beside
+an ELITES own mark in the same cell, wide and upright phone at 100 and 300 percent, palest and darkest floor; say
+whether its red equals the HUDs health red (measure it)." And 6:24 PM MT, rows (a) and (b). Branch
+agent/world-marks-dense (the sheet line; it holds main bb9f84f150ca31cc1bc0f703a460adb27c46fc08). NOTHING IS WIRED.
+
+WHAT IS BUILT (red first, each a commit):
+- 798efec9: RED, tests/world/marks/mount-bar.test.ts: 15 failed of 16 before the painter.
+- 972007ee: the painter: numbers.ts `MOUNT_BAR` (PICK 70), field.ts `mountBar`, `paintHealth(..., look?)`,
+  `paintHealthRow(it, sink, mount = MOUNT_BAR.inGame)`. THE LEVER `MOUNT_BAR.inGame` IS FALSE: the game's row of kind
+  `health` with the look `mount` is laid as an enemy's mark, as today. 16 of 16.
+- 775be6f0, 3574e2f7 and this commit: dev tools only (dev/aid-hand.ts, aid-lay.ts, pack-state.ts, pack.ts,
+  bar-still.mjs, bar-sheet.py).
+
+PICK 70 (stands, built behind the lever): the edge DARK (src/data/ui/kit_parts.json l.424, `made_by_code`: "About 3 pt
+high: a red rectangle with a dark edge"); the red the HUD's `bar.fill.red` (public/assets/ui/kit/register.json,
+`by_code`), not the layout's #c8262a, which no code of the game draws; heights 3 pt of red and 1 pt of edge
+(src/ui/layouts/hud/hud_chest_arrow_upright_phone.json, "mount health bar track" 33.5 by 5, "fill" 3 high).
+
+THE SHEETS (committed under assets-src/marks/proof/, each read by eye before the mail; every cell the marks' dev page
+of a pack on this tree, the bar, the wolf, the elite and the blade laid by hand):
+- "... four bars at 100 50 and 10, wide, on main bb9f84f1 - 3560x2382.png" (1,779,288 B)
+- "... four bars at 100 50 and 10, upright phone, on main bb9f84f1 - 4264x2760.png" (2,392,223 B)
+- "... row a beside the facing blade at 20 and 155 degrees, wide, on main bb9f84f1 - 3560x1415.png" (899,022 B)
+- "... row a beside the facing blade at 20 and 155 degrees, upright phone, on main bb9f84f1 - 4264x1647.png" (1,199,266 B)
+- "... row b riding straight up the blade's reach over his plume, wide and upright phone, on main bb9f84f1 -
+  2444x1837.png" (994,906 B)
+  (each name begins "Dusk Knight - the knight's own bar under his mount by hand,").
+The four bars: (1) as today, an enemy's mark; (2) the look as built, as long as the scene lays it (0.75 L, the data's
+`contact_shadow_w_L`); (3) as the plan's HUD layout draws it, its length and its height (on the computer by hand: the
+painter draws the phones' heights on every window); (4) MY PICK, by hand: the scene's length, as high against the
+world as the computer's layout.
+
+MEASURED by the sheet tool from the drawn stills (dev/bar-sheet.py; it writes no sheet where two cells are one
+picture; a tool's figures are STATED until a test holds them):
+- The cells differ, each from each: 276 pairs on each bars sheet, 120 on each row (a) sheet, 120 on row (b).
+- The bar as drawn (its box against the same still with no bar; the red: px of #E00C08 or #B00806 to the level),
+  at 100 of 100:
+  wide (80 px a L): enemy 60 x 11 px, red 50 x 4; as built 60 x 5, red 58 x 3; layout 84 x 7, red 82 x 5; pick 60 x 7,
+  red 58 x 5.
+  upright phone (96.44 px a L): enemy 73 x 13, red 61 x 5; as built 73 x 15, red 67 x 9; layout 101 x 15, red 95 x 9;
+  pick 73 x 8, red 71 x 6.
+  At 50 and 10 the red is half and a tenth as long (wide, as built: 29 and 6 px; phone: 33 and 7 px); it empties
+  from the right. Pale and dark floor: the same figures.
+- THE RED EQUALS THE HUD'S: yes, to the level. The bar's red px are #E00C08 over #B00806; the HUD's health bar in a
+  still of the built game ("Dusk Knight - Marks still LA1.1 stored ride all seed 0 of main f7c9f80a step 14882 Ring
+  wide window - 1920x1080.png", an OLDER main: no game still of bb9f84f1 was made) is 18 rows of #E00C08 over 18 rows
+  of #B00806 from (225, 60). The enemy's mark is filled with the same two: the three reds are one. By test
+  (mount-bar.test.ts): MOUNT_BAR's top and bottom equal register.json's `bar.fill.red`.
+- ROW (a), the least gap of bar and blade (blade: clear of his picture, the contact shadow's tone; more than 8 of
+  255 levels), at 20 / 155 degrees, the same on both floors:
+  wide: enemy 5.4 / 5.0 px; as built 4.5 / 4.1; pick 4.1 / 3.6; layout 0 / 0: BAR AND BLADE TOUCH, the bar hides up
+  to 33 of the blade's 340 px.
+  upright phone: enemy 5.8 / 5.8 px; as built 5.0 / 2.8; pick 5.1 / 4.5; layout 0 / 0, hides up to 55 of 493 px.
+  So: at the scene's length the plain look keeps bar and blade apart, by about a px less than today's pointed mark;
+  at the plan layout's length (1.05 L) they touch.
+- ROW (b), riding straight up, palest floor: the top of his picture stands 1.375 L over his feet standing (wide;
+  1.379 phone), 1.296 at the gallop (1.298). `seen`, the shadow's tone (steel within a point of it):
+  the blade CLEAR (1.50 to 1.98 L): 100 percent, both poses, both windows;
+  its FAR end at the plume's top (0.90 to 1.38 L): 5.7 percent standing, 21.4 at the gallop (wide); 5.8 and 21.2
+  (phone): NO, far under 86: the blade lies under his own picture;
+  its NEAR end at the plume's top (1.38 to 1.86 L, 0.12 L nearer than `clear`): 96.4 standing, 100 at the gallop
+  (wide); 96.1 and 100 (phone): yes.
+
+WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md):
+1. one thing reads as another: as built, on the upright phone the bar is 15 px high, a black slab heavier than the
+   elite's own mark (13 px); at 10 of 100 it is a black strip across the wolf's back.
+2. empty or unfinished area: as built, on the wide window the bar is 5 px high, a hair; at 10 of 100 its 6 px of red
+   are easy to miss and the empty groove sinks into the wolf's dark back.
+3. one thing reads as another: the plain look cures the shape, not the colour: its red is the enemy mark's red (and
+   the HUD's). Lying on a wolf's back it is still a red bar on a wolf.
+4. parts pass through each other: at the layout's length bar and blade touch at 20 and 155 degrees; every bar lies
+   across the wolf (the lead's ruling: over the bodies).
+5. visible seam or edge: the groove has no pale edge; on a dark body the empty part's far end is not seen, so at 10
+   one cannot read how long the whole bar is. (The pick asked was dark or pale: dark is the kit's word.)
+6. does not match the approved picture: the plan's layouts draw the bar 1.05 L long (84 units on the computer, 33.5
+   pt on the phone) and 7 units high on the computer with a fill of #c8262a; the scene lays 0.75 L; the painter draws
+   the HUD's red.
+
+QUESTIONS, each with my pick:
+- HEIGHT: in points as built (5 px wide, 15 px phone), or against the world as the computer's layout (7 px wide, 8 px
+  phone: the fourth column)? MY PICK: against the world (PICK 71, not built in the painter: by hand on the sheet). It
+  leaves kit_parts.json l.424's "about 3 pt" on phones (6 px of red is 2 pt). With a yes: red first, a rev.
+- LENGTH: the scene's 0.75 L or the layout's 1.05 L? MY PICK: 0.75 L (the longer touches the blade).
+- ROW (b): MY PICK: keep the blade clear (1.50 to 1.98 L); if a shorter reach is wanted, its NEAR end at the plume's
+  top, never its far end.
+ONE LINE FOR kit/REQUESTS.md (only with the lever on): the scene's row of kind `health`, look `mount`, hands HALF THE
+BAR'S LENGTH as `size` (today paintHealth's radius 0.2743 L).
+
+A FAULT OF MY DEV PAGE, MENDED (3574e2f7): dev/pack.ts handed the scene 1 px a point on every window; the game hands
+the window's own (src/app/game.ts l.368). So every earlier upright-phone sheet off the pack page drew point-sized
+parts a third as large as the game does (STATED from the numbers, not measured again: the dark line, the pale line,
+Highlight's widening). No rule and no painter was wrong; the sheets of the pale line on the phone understate it.
+NOT MENDED: dev/cut.ts l.29 still hands 1.
+
+RAN, alone, niced: tsc exit 0; `npx vitest run tests/world/marks tests/scenes/level/standins.test.ts
+tests/sim/cards/outside-rides.test.ts`: 59 files, 1,612 passed, 0 failed, 0 skipped (67.5 s). NOT RUN: the whole
+npm test, npm run build (a sheet, no hand-in; the painter sits behind a lever that is off). No game still of main
+bb9f84f1 was made. Disk: 3.1 GB free. Takes: 0 made, 0 kept.
+
+ALSO: agent/world-marks-word = 2f0fd331e39adb3e431f9c2642b6649f6f496deb (two test-only commits on main bb9f84f1:
+footprints.test.ts takes `chevrons` and the dress words; marks.test.ts l.954 reads the scene's CUT_BEHIND) rides with
+the contract's and the scene's hand-in; it is not in this branch.
+
+## MARKS 33 (SHEETS): the chevrons' strips and clips, moving and with Reduce Motion; and the word's row for the contract (Dec 5, 2026, 9:18 PM MT)
+
+The lead, 4:02 PM MT: "(3) A CLIP: YES, with the reduced-motion build ...: (b) on the crossing and the Cut-ins two,
+the wide window, at the games speed, about 4 seconds each, for Brandons eye; and for mine a strip of each at every
+fifth step." Branch agent/world-marks-dense (the sheet line; it holds MARKS 32's 09a45a20 by merge 5f39ba3d, and so
+main bb9f84f150ca31cc1bc0f703a460adb27c46fc08). NOTHING IS WIRED: every picture is the dev lay, the word handed by hand,
+no body on it.
+
+THE STRIPS (committed under assets-src/marks/proof/, each read by eye before the mail):
+- "Dusk Knight - the crossing's train in threes at every fifth step of its tell, moving and with Reduce Motion, wide
+  window, on main bb9f84f1 - 996x4838.png" (2,462,915 B, 128 colours, each row turned level and laid at 50 percent).
+- "Dusk Knight - the Cut-in's filled two at every fifth step of its tell, moving and with Reduce Motion, wide window, on
+  main bb9f84f1 - 2324x1546.png" (879,020 B, each still's own pixels laid twice).
+THE CLIPS (NOT committed: no film is; in out/work/marks/chevron-clip/, mailed): 1920x1080, 60 pictures a second, by
+ffprobe: the crossing 272 pictures (2 turns of 30 bare + 91 tell + 15 strike), the Cut-in 270 pictures (3 turns of
+30 + 44 + 16), each moving and with Reduce Motion. Unlike pictures by the clip tool: 93 and 31 (crossing), 46 and
+28 (Cut-in).
+
+MEASURED by the strip tool from the stills (src/world/marks/dev/chevron-strip.py; it refuses a sheet whose moving
+rows do not differ; "plainly" is more than 8 of 255 in a channel):
+- MOVING: every row differs plainly from the row above (the crossing 7,483 to 63,288 px, the Cut-in 2,465 to
+  3,426 px).
+- REDUCE MOTION: the crossing changes plainly only between ticks 40 and 45 (22,323 px) and 80 and 85 (58,533 px)
+  of 90; the Cut-in only between 20 and 25 (6,003 px) and 35 and 40 (5,168 px) of 43. Between the steps only the
+  fill's slow climb is left (2 of 255 or less a fifth tick: numbers.ts washFrom and washClimb, the data's
+  mark_fill_from_pct), which Reduce Motion does not stop: STATED as what a still shows; no eye of mine saw the film
+  run (I read stills).
+These are figures of my own tool: STATED until a test holds them (the lead, 2:20 AM MT). The steps themselves
+(0, 50 and 90 of 100) are held by tests/world/marks (the chevrons' tests, green below).
+
+A FAULT OF MY EARLIER SHEETS, mended in the dev lay: src/world/marks/dev/pack-state.ts laid the crossing beyond both
+edges of the window, so its first chevrons stood outside the picture. It now lays the lane as the rules lock it
+(src/sim/enemies/crow.ts, throughView: from the view's edge to the view's edge). Sheets before 9 PM MT of Dec 5
+showed the crossing's train further on than the game will.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds), from the strips:
+- CUT OFF: with Reduce Motion the crossing shows, for the whole first half of its tell (ticks 0 to 44 of 90, 0.73 s),
+  ONE chevron only, and that one half cut by the window's edge, since the lane begins where its middle line enters
+  the view and it enters aslant. The moving lane has the same first picture but leaves it at once.
+- READS AS STILL: with Reduce Motion the Cut-in's two stand in two places only (one move at tick 22, one at 39);
+  that is the rule (three steps), named so that nobody takes it for a stuck clip.
+- The moving crossing at its last step holds 7 threes in the window: busy beside the Cut-in's one pair; ruled so
+  (threes with a gap), named for the eye.
+QUESTION with my pick: the Reduce Motion crossing's half-cut first step. MY PICK: keep it (the plan's edge marker
+stands at that edge throughout, game-plan/ENEMIES-behaviours.md l.115, and it is what tells the side), and I build
+on it unless the lead says no; the other way is a first step one chevron's length inside the view.
+
+THE WORD'S ROW FOR THE CONTRACT (the contract builder's mail, 9:11 PM MT): branch agent/world-marks-word,
+3ca2ff6efd40382b72adc8589b311ad8f42d889c, ONE commit, a child of main bb9f84f1, ONE file
+(tests/world/marks/footprints.test.ts): chevrons: true in KINDS; RED FIRST 9:13 PM MT with the row alone (1 failed of
+5: the kind has no shape); then the word joins the dress words (PATCH.word, FUSE.word, CHEVRON.word), and a new
+test holds that a lane carrying it keeps the Charge lane's square ends. MEASURED on it: the file 6 of 6, tsc 0;
+on a trial merge with agent/contract-t50 e8803bd6 (never committed): tsc 0, tests/world/marks plus
+tests/sim/contract/mark-chevrons.test.ts 47 files, 1,338 passed, 0 failed. Mailed to the contract builder in full
+9:16 PM MT; he merges it before his whole run. It is NOT on this branch yet (it comes with main after T50).
+
+ALSO ON THIS BRANCH since MARKS 32: c99b108a, my one row in tests/sim/cards/outside-rides.list.ts for
+src/world/marks/dev/aid-lay.ts (the cards builder's yes, 8:15 PM MT; nothing else of the file touched);
+f0421a5b, the dev tools above.
+
+MEASURED on this branch's tree, 9:17 PM MT, alone, niced: tsc exit 0; tests/world/marks,
+tests/scenes/level/standins.test.ts and tests/sim/cards/outside-rides.test.ts: 58 files, 1,595 tests passed, 0 failed.
+NOT RUN: the whole npm test and npm run build (a sheet rev: no code of the game is new since MARKS 32's whole run;
+dev tools and proofs only); no real phone; no upright window in this mail (the lead asked the wide one).
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 3,828 working minutes at this writing.
+THE HOURS, STATED, later than I guessed at 8:54 PM: the knight's bar sheet about 12:15 AM, the Breaker's lane sheet
+about 2 AM, the Bolt's track about 3:30 AM.
+
 
 ## MARKS 32 HAND-IN: MARKS 31 with main bb9f84f1 (T49 landed), for the T50 cut (Dec 5, 2026, 8:53 PM MT)
 
@@ -145,6 +805,109 @@ parts laid. NOT RUN: a browser, the game's own crossing (T50 wires the row), a r
 work/PICKS.md is not written anew here (the lead, 5:23 PM: from T50 on the trial writes it on the joined tree).
 Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 3,716 working minutes at 7:26 PM MT.
 
+
+## MARKS 30 CLIP: the facing aid in motion, by hand (Dec 5, 2026, 6:20 PM MT)
+
+A SHEET REV, NOT A HAND-IN: nothing built, nothing wired, no painter of the game touched, no take. The lead, 6:03 PM
+MT: "THE CLIP: YES, and FIRST, before the threes ... About 4 s on the upright phone, the pick turning with the stick
+through a full turn and a halt, beside the Greatswords cut; and the SAME ride twice side by side, steel left and the
+contact shadows tone right, on the palest and on the darkest floor ... Say how many minutes it takes".
+
+HOW LONG: 6:04 PM to 6:20 PM MT by the clock: 16 minutes with the looking and this report (under the 40 of the order,
+so no stills went ahead). The frames took about 8 of them (960 pictures, software GL), the films and strips about 2.
+
+WHAT THE REV HOLDS (a child of e1597f18, MARKS 29; main not merged into it):
+- dev tools, reached by no game file: aid-lay.ts `rideAid` (the rider moved a tick by hand at the data's mount speed,
+  the aid's row held at his shown feet, the Greatsword's two side cuts listed about the way every
+  `w_greatsword_cooldown_s`, each for its `w_greatsword_cut<n>_hit_from_s` to `_to_s`, unscaled), aid-hand.ts
+  `aidTurn`, pack.ts `packDev.aidRide`, aid-clip.mjs (the frames: 4 rides of 240 ticks, one clock tick and one
+  scene tick a picture, so no still is drawn by draw() alone), aid-clip.py (the films and the strips).
+- 2 strips in assets-src/marks/proof/: `Dusk Knight - facing aid by hand, stills of the clip, steel over shadow
+  tone, upright phone, <palest|darkest> floor on main c2535c66 - 2046x768.png` (8 ticks, at 100 percent, each cell cut
+  out about his feet). The 2 films (.mp4, 1124x624, 4.00 s at 60 a second, about 4.5 MB each) are mailed, committed
+  nowhere.
+
+THE RIDE (my picks, a dev page's, nothing of the game): the blade, clear of his picture (the ruled offer); the way
+goes once round with the clock from right in 3 s while he gallops a ring of 1.91 L (the mount speed over that turn),
+then he stands 1 s with the aid as it last pointed; upright phone at 100 percent, the 559x579 px about him; his bar
+under the mount at 70 of 100; the palest and the darkest place of land 1's floor as on the MARKS 29 sheets.
+
+MEASURED by aid-clip.py on the pictures (tool figures: STATED until a test holds them):
+- at every one of the 240 ticks the two tones differ (405 px at the least on the pale floor, 402 on the dark): the
+  tool refuses a film where they do not; the 16 cells of each strip differ, each from each (120 pairs).
+- 226 of the 240 pictures of a ride are unlike each other (the alike ones stand in the halt); a cut is listed in 72.
+- the aid's middle moves 2.3 px a tick at the middle and 7.2 px (0.075 L) at the most, into tick 143 at 287 degrees;
+  it is over twice the middle speed in 55 of the 239 steps. So no jump of more than 0.075 L a tick, but at its
+  fastest (going up past his picture) it runs about three times its middle speed.
+
+WHAT I SEE ON THE STILLS (I read stills, I cannot watch a film: the motion itself is UNSEEN by me):
+- STEEL IS LOST IN THE GREATSWORD'S CUT: the cut is drawn over the aid and is white; at 287 degrees (tick
+  143) the steel blade inside it is all but gone and at 321 it is weak at the cut's edge; the shadow tone reads
+  through it at both. kit/FAULTS kind: a mark that
+  cannot be read against what lies on it.
+- the shadow tone reads as HIS (his contact shadow's family) on both floors and is never taken for the cut; its
+  fault: on the darkest grass it is the quieter of the two at 100 percent, and it is a dark spike near his horse.
+- BOTH: beside the ends of his bar (about 20 and 155 degrees) the blade's butt comes within a few px of the bar's
+  point and the two can be read as one arrow-ended bar: the bar's look of its own (plain ends, the 4:23 PM row)
+  would part them; so would a wider gap of the oval below him.
+- BOTH: straight up it stands about 2 L over his feet, above the plume: read alone it is a thing in the air.
+- his picture flips left and right as the way crosses up and down: the aid then is the only thing that says up.
+MY PICK, changed by the clip: THE SHADOW TONE, because the forward weapons' own white would hide the steel just when
+he strikes. The lead rules the tone.
+
+MEASURED 6:18 to 6:19 PM MT, alone, niced: tsc exit 0; the marks' quick list (tests/world/marks, standins, walls,
+outside-rides): 58 files, 57 passed, 1 failed; 1,596 tests, 1,595 passed, 1 failed: tests/sim/cards/outside-rides
+(`src/world/marks/dev/aid-lay.ts: place` has no row in SIGNS A's list; the row is with the cards' builder since 6:00
+PM MT, no answer yet). NOT RUN: the whole npm test, the build (a sheet rev), a real phone, hardware GL.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 3,650 working minutes at 6:20 PM MT. Disk: 3.7 GB free (the frames
+deleted).
+
+
+## MARKS 29 SHEET: the facing aid, by hand, for Brandon (Dec 5, 2026, 6:00 PM MT)
+
+A SHEET REV, NOT A HAND-IN: nothing built, nothing wired, no painter of the game touched, no take. The lead, 4:54 PM
+MT, on Brandon's word of 4:36 PM (the rider only faces left and right; he cannot tell where the forward weapons
+will strike): "ONE AID shown to him on a sheet first: a quiet mark on the ground at the horses feet that points
+where the forward weapons will strike ... WANTED: your three best ways of that mark, laid by hand on the games own
+stills (main c2535c66) ...".
+
+WHAT THE REV HOLDS (a child of e923bb1f, the MARKS 28 hand-in; main not merged into it):
+- dev tools, reached by no game file (tests/scenes/level/standins.test.ts green): src/world/marks/dev/aid-lay.ts
+  (the lay: rider, way, gallop at the data's mount speed, pack of 60, a Heavy circle's tell, the Greatsword's side
+  cuts turned to the way), aid-hand.ts (the three looks, the two orbits, the two tones, the bar under the mount by
+  the scene's builder's figures of 4:58 PM), aid-still.mjs (1,516 stills, wide and upright phone, software GL),
+  aid-sheet.py (the sheets; refuses a sheet where two cells are one), and the lay `aid` in pack-state.ts, pack.ts.
+- 12 sheets and their reading in assets-src/marks/proof/: `Dusk Knight - facing aid by hand, ... on main c2535c66
+  - WxH.png` and `facing-aid-sheet-read.txt` (the three ways, every measure, the pick, the faults, painted or code).
+
+THE THREE WAYS: A the blade (one slim solid sliver on the way), B the bow (an arc across the way with a bead), C the
+studs (three studs on the way). Steel grey with a dark hair; the contact shadow's tone as the quieter second.
+
+MEASURED ON THE STILLS (tool figures of aid-sheet.py: STATED until a test holds them; all in the read file):
+- the cells of every sheet differ, each from each (1,225 to 1,431 pairs a sheet of nine ways, 28 in the pack, 91
+  beside the sweep); 3 or 4 cells a sheet about his feet are HIDDEN (at most 3 of 255 levels from the bare cell).
+- about his feet (the order's 1 L) his own picture hides the mark when he rides up: blade 0 percent seen, studs 0,
+  bow 10 standing and 21 at the gallop; up and a little aside 10 to 59. Clear of his picture: 86 at the least.
+- his picture and bar reach 1.38 L up, 0.91 right, 0.74 left, 0.25 down of his feet (standing, side right, wide).
+- steel as drawn (#B7BDC2 pale floor, #B3BAC1 dark) lies 55 (CIE76) from the floor, 13 to 18 from the neutral cue
+  and the edge ivory, 24 from ice, 61 from elite gold.
+- A FINDING FOR A BUILD: the scene lays every row of kind hazard twice (once more through its stencil sink), so a
+  built aid cannot be a hazard row: it wants a ground line of its own from the scene.
+
+THE RULE NOT KEPT AS WRITTEN: "within about 1 L of his feet" and "under every body" cannot both hold when he
+rides up (his picture stands 1.38 L over his feet). Both are on the sheets: the order's word, and my cure (the mark
+slides out along the way to just clear of his picture: up to 2 L from his feet riding up, as before elsewhere).
+
+MY PICK: A THE BLADE, CLEAR OF HIS PICTURE, STEEL; by code, not painted. Faults: nine, by kind, in the read file
+(the gravest: at up-left and up-right the blade reads as his lance's head; a solid point is of the arrow family
+though it is no chevron and never crimson; steel is near the neutral cue's off-white; in a pack a third to a half
+of it lies under a hound; riding up it lies past his plume).
+
+RAN (alone, niced, 5:57 to 5:59 PM MT): tsc exit 0; the marks' quick list (tests/world/marks, standins, walls,
+outside-rides): 58 files, 57 passed, 1 failed; 1,596 tests, 1,595 passed, 1 failed. THE RED: tests/sim/cards/
+outside-rides.test.ts, "a file of the walk that ... sets a state by hand, is listed": aid-lay.ts places the rider
+by hand and has no row in SIGNS A's list yet; the row is mailed to cards_chests_builder (6:00 PM MT) with my pick.
+NOT RUN: the whole npm test, npm run build, any ride, any clip, a real phone. Takes: 0 made, 0 kept.
 
 ## MARKS 28 HAND-IN: the chevrons' reduced-motion step, the lever at filled in threes, work/PICKS.md (Dec 5, 2026, 5:17 PM MT)
 

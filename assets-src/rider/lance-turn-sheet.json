@@ -1,0 +1,30 @@
+{
+ "title": "THE LANCE THAT TURNS. A SHEET, NOTHING BUILT, NOTHING IN THE PACK. {window} {w}x{h} at the closer view (the row {row} of field_zoom_start_choices: {px} px a L), at the gallop, {z}00 percent, {floor}.",
+ "file": "Dusk Knight - The lance that turns, {window}, {z} percent, {floor} - {w}x{h}.jpg",
+ "ways": {
+  "up": "RIDING UP",
+  "up-right": "UP AND RIGHT",
+  "down-right": "DOWN AND RIGHT",
+  "down": "RIDING DOWN",
+  "down-left": "DOWN AND LEFT",
+  "up-left": "UP AND LEFT"
+ },
+ "rows": [
+  "(a) AS BUILT IN T50",
+  "(b) THE LANCE AS A PIECE OF ITS OWN"
+ ],
+ "under": [
+  "the game's own still: his painted side, the blade on the ground",
+  "a working lay by the sheet's script: turned in his fist to the way he rides"
+ ],
+ "floor": "mean lightness {luma} of 255",
+ "foot": [
+  "ROW (a) is the game's own still: the proof page lays his picture at the gallop on that piece of the field, on the side the way has, and the blade on the ground along the way by its own painter. THE TREE of the stills: {tree}. ROW (b) is NOT the game's draw: on the game's own still of the same piece with the blade alone, the sheet's script lays the plan's contact shadow and the rig from the same keys of this tick (horse, mane, tail, cape, each with its edge), at the pack's {packPx} px a L brought to the still's size as the game brings a packed frame, with ONE layer changed: in the knight's place, the knight WITHOUT his lance (one take, a working picture, set on the painted key by the helm's top and the foot) and THE LANCE AS A PIECE OF ITS OWN, made by the script from his own painted key (no take; the shaft under his hands filled from the shaft that lies free), {lanceL} L long, its grip {gripShare} percent from the butt, turned about his fist to the way he rides. What points up the screen lies under him, what points down lies over him, his fist is laid again over the shaft. HOW NEAR THIS LAY IS TO THE GAME'S DRAW, MEASURED by the script: laid with the PAINTED knight on the first cut, {samePx} of {sameOf} pixels differ from the game's still by more than {levels} levels (mean {sameMean} of 255): contours, not places."
+ ],
+ "cost": [
+  "WHAT HAPPENS TO THE CAPE, THE ARM AND THE GOLD TIP. THE CAPE is not touched: it streams behind his painted side in every way, also riding up, where the wind would lay it down the screen. THE ARM does not follow: fist and elbow stay as painted before his hip, and only the lance turns in the closed fist. THE GOLD TIP turns with the lance: riding up it stands {tipUp} L over his ground point, past the plume and ON the blade of the ground; riding down it ends {tipDown} L from his ground point, under the horse's belly between the forelegs. By the script's own probe (STATED until a test holds it): the turned tip lies {tipLeast} to {tipMost} L from the point `aimAt` gives today in these six ways.",
+  "WHAT IT COSTS. KEYS: 2 in the place of 1: the knight without his lance (painted anew; this take could be its start, his seat and collar measured anew) and the lance (by script from his own key, no take); made by script from them: an edge and a gold rim each. The fall keeps its own pictures (the lance falls with him as painted); his table of {painted} painted keys grows by one. MEGABYTES, MEASURED on the pack as packed ({packPx} px a L): the knight, his edge and his rim are {pxToday} px, {mbToday} megabytes of loaded picture today. STATED: the two pieces with edge and rim, by their boxes on this sheet ({knW}x{knH} and {laW}x{laH} px and the edge's room): {pxThen} px, {mbThen} megabytes: LESS than today, since the box of today is his body with the whole lance's length of air. MY HOURS, STATED: 5 to 7 (the key and its marks, the lance's part and grip point, the order under and over him, `lanceAt` and `aimAt` on the turned tip, edge, rim, the contrast pass, tests red first, the proofs in four windows, a whole run); the scene's share is one value, the way, handed to my painter each tick. AN ARM THAT FOLLOWS, STATED: 3 small keys more (the near arm raised, level, lowered, joined at the shoulder) and 3 to 4 hours more; megabytes then about as today.",
+  "WHAT A FRESH EYE WOULD FAULT IN ROW (b), worst first. PARTS PASS THROUGH EACH OTHER: the arm does not follow. Riding up the shaft runs behind his chest and helm and its butt lies over his thigh and the saddle; riding down it lies over his leg and the horse's shoulder and stands in the ground under the horse. ONE THING READS AS ANOTHER: riding up, the upright lance beside the plume reads as a lance carried at rest, not a charge, and its gold tip and the blade are two marks on one spot; riding down, at 100 percent the lance is nearly lost on the dark horse; in all six his body and his horse still show their side, so the lance says one way and the rider another. DOES NOT MATCH THE APPROVED PICTURE: KN1-1 couches the lance level in two hands; here one fist holds it and the far hand is gone. FLICKER OR POP (STATED, a still cannot show it): where the lance passes level, its front goes from over him to under him in one step. WHAT READS WELL: the four aslant, up and right the best: there (a) shows lance and blade an eighth of a turn apart and (b) shows them agree; and a piece that turns can turn without steps, which painted ways cannot.",
+  "MY PICK: this round stands as ruled: his two painted sides and the blade on the ground. If Brandon's eye refuses the level lance, THE LANCE THAT TURNS before any painted way (2 keys and fewer megabytes against 50 or 100 keys), but not as row (b) shows it straight up and straight down: the lance turned no farther than the slant shown here, with the arm in three keys, and the blade on the ground carrying the rest of the way."
+ ]
+}

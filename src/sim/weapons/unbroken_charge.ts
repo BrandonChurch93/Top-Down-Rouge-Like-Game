@@ -6,7 +6,7 @@
 import { proseNumber } from '../../data/index';
 import type { AnyShape, Json } from '../contract/index';
 import {
-  animScale, beat, byNearThenOld, cycle, dist, facingDir, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList,
+  animScale, beat, byNearThenOld, cycle, dist, wayForward, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList,
   ownNumber, periodS, push, row, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -28,8 +28,8 @@ function rideClock(f: Fire, couchFrom: number): number {
 
 function tick(f: Fire): void {
   const r = f.state.rider;
-  // The facing (frame.ts, facingDir): the lanes lie on the direction last ridden, not on one of two sides.
-  const way = facingDir(f.state);
+  // The facing (frame.ts, wayForward): the lanes lie on the direction last ridden, not on one of two sides.
+  const way = wayForward(f.state);
   const couch = couchClock(f);
   rideClock(f, couch.from);
   const cooldown = row(f, 'cooldown_s');

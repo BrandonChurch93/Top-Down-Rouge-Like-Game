@@ -1,9 +1,12 @@
 // The state at tick 0, and the small helpers every module uses to add a thing to it.
 import { hypot } from '../../core/math';
 import { buildData, parseLevelId } from './data';
+import { STEER_GRID } from './inputs';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
+import { stepSeconds } from './ticks';
 import type { SimEventBody } from './events';
+import { PART_STANDS } from './types';
 import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize, Vec } from './types';
 
 /** The names of the player's options that reach the rules, in the order they are read. */
@@ -108,6 +111,23 @@ export function fieldZoomStart(start: RunStart, data: SimData): number {
   return fieldZoomOf(data.number(FIELD_ZOOM_START), FIELD_ZOOM_START);
 }
 
+const FIELD_ZOOM_RATE = 'field_zoom_rate_per_s';
+
+/**
+ * T51, the field zoom's rate (kit/addenda/031, rule 1: in the field the value never falls; rule 5: it goes
+ * toward the wider "by no more than `field_zoom_rate_per_s` a second"): true when the view's zoom of one
+ * world tick, `now`, lies under the zoom of the tick before, `was`, or over `was` and one tick of the rate,
+ * summed as the rule sums it (src/sim/rider/field-zoom.ts: the value and the rate times the step), or when
+ * either is no number. It judges two zooms and knows nothing of a ring: an ease into a ring fight or back
+ * from one goes by the camera's own time and is not asked of it. The bed asks it of every world tick of a
+ * ride before the ride's first fight, where the view's zoom is the field's value itself.
+ */
+export function fieldZoomRateStrays(was: number, now: number, data: SimData): boolean {
+  if (!Number.isFinite(was) || !Number.isFinite(now)) return true;
+  if (now < was) return true;
+  return now > was + data.number(FIELD_ZOOM_RATE) * stepSeconds();
+}
+
 /**
  * The view of a run's first tick: round the origin, the window at 1.00x in `base` with its top HUD strip
  * (absent is 0), and the rectangle shown the base's sides times `zoom` (the field's start value; with none
@@ -173,12 +193,66 @@ export function riderDirStrays(state: State): boolean {
 }
 
 /**
+ * T51 (kit/addenda/036, rules 2 and 5; game-plan/GAME-PLAN-systems.md l.92 and l.93): THE WAY FORWARD, the
+ * direction the forward weapons take and the scene's quiet mark points; the plan's "facing" of a weapon.
+ * It is `rider.dir`, the last direction ridden, in any direction. Under the option of l.93 (the mouse or
+ * the right stick "sets the facing for forward weapons only"; `rider.faceTold`): "While a side is told, the
+ * way forward is that side, level: (1, 0) or (-1, 0)"; `rider.dir` is not moved by it, and "when the told
+ * side is taken away, the way forward is `rider.dir` again, at once".
+ * The one function for every reader (the addendum's row of T51): the forward weapons, the scene's quiet
+ * mark and the Lance's beam, a rule that reads the plan's facing of the knight (rule 6), a bot. No reader
+ * keeps a copy of this rule. A pair of its own on every asking, so a reader that turns it moves nothing
+ * of the state.
+ */
+export function wayForward(state: State): Vec {
+  const told = state.rider.faceTold;
+  if (told === undefined) return { x: state.rider.dir.x, y: state.rider.dir.y };
+  // Row 2 of T51 (Rider.faceToldDir): the told direction where the telling carried a bearing.
+  const bearing = state.rider.faceToldDir;
+  return bearing === undefined ? { x: told, y: 0 } : { x: bearing.x, y: bearing.y };
+}
+
+/**
+ * A part of a bearing brought onto the grid of STEER_GRID, as the rider's `steer` brings the stick: the
+ * nearest whole number, held within the grid. No number, or none given, is nought.
+ */
+function onSteerGrid(v: number | undefined): number {
+  if (v === undefined || !Number.isFinite(v)) return 0;
+  return Math.max(-STEER_GRID, Math.min(STEER_GRID, Math.round(v)));
+}
+
+/**
  * R101 (types.ts, Rider.faceTold): the loop's write of the input `face`: the told side stands in
  * state.rider.faceTold; with no side the key is taken away, so a rider told none holds none.
+ * T51 (Rider.faceToldDir): a bearing given beside the side (both parts numbers, not both nought once on
+ * the grid) stands over its length in state.rider.faceToldDir; with no side, or with no such bearing, that
+ * key is taken away.
  */
-export function setFaceTold(state: State, side?: 1 | -1): void {
-  if (side === undefined) delete state.rider.faceTold;
-  else state.rider.faceTold = side;
+export function setFaceTold(state: State, side?: 1 | -1, x?: number, y?: number): void {
+  if (side === undefined) {
+    delete state.rider.faceTold;
+    delete state.rider.faceToldDir;
+    return;
+  }
+  state.rider.faceTold = side;
+  const given = x !== undefined && y !== undefined && Number.isFinite(x) && Number.isFinite(y);
+  const bx = given ? onSteerGrid(x) : 0;
+  const by = given ? onSteerGrid(y) : 0;
+  const len = hypot(bx, by);
+  if (len > 0) state.rider.faceToldDir = { x: bx / len, y: by / len };
+  else delete state.rider.faceToldDir;
+}
+
+/**
+ * T51, Rider.faceToldDir: true when a state holds a told direction with no told side beside it, or one
+ * that is not of length 1. False where the key is absent. The bed asks it of every state of every ride.
+ */
+export function faceToldStrays(state: State): boolean {
+  const d = state.rider.faceToldDir;
+  if (d === undefined) return false;
+  if (state.rider.faceTold === undefined) return true;
+  const len = hypot(d.x, d.y);
+  return !(len >= 1 - DIR_HAIR && len <= 1 + DIR_HAIR);
 }
 
 /**
@@ -465,6 +539,35 @@ export function entryMarksStray(fight: BossFight | null, tick?: Tick): boolean {
   if (told === null) return false;
   if (!(told.marks.length > 0 && told.from <= told.liveAt && told.liveAt <= told.endAt)) return true;
   return tick !== undefined && told.endAt <= tick;
+}
+
+const PART_FORM: EnemyForm = 'part';
+
+/** A tick of a state: a whole number, nought or more. */
+function isTick(v: unknown): v is Tick {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0;
+}
+
+/**
+ * T51, Enemy.stand: true when a body of the state says how it stands and is no part, says a word that is
+ * none of PART_STANDS, says a `since` that is no tick or lies ahead of the state's tick, says an `until`
+ * while it does not lie, or lies with an `until` that is no tick or is the state's tick or behind it (the
+ * state of the tick `until` is the first that holds the part planted: the sentence at Enemy.stand). False
+ * where no body says the word. The bed asks it of every state of every ride.
+ */
+export function partStandStrays(state: State): boolean {
+  const now = state.clock.tick;
+  for (const body of state.enemies) {
+    const stand = body.stand;
+    if (stand === undefined) continue;
+    if (body.form !== PART_FORM) return true;
+    if (!(PART_STANDS as readonly string[]).includes(stand.how)) return true;
+    if (!isTick(stand.since) || stand.since > now) return true;
+    if (stand.until === undefined) continue;
+    if (stand.how !== 'lie') return true;
+    if (!isTick(stand.until) || stand.until <= now) return true;
+  }
+  return false;
 }
 
 const HELPER_FORM: EnemyForm = 'helper';
