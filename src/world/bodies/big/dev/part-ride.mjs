@@ -1,12 +1,13 @@
 // A BOSS'S PART AT PLAY, the ride and its steps (a dev tool of the giants' painter; no code of the game).
 //
-//   node src/world/bodies/big/dev/part-ride.mjs [--level LA1.6] [--rider all] [--seed 20261202]
+//   node src/world/bodies/big/dev/part-ride.mjs [--level LA1.6] [--rider all] [--seed 20261202] [--window wide]
 //
 // The Skull-Banner Warchief's standard is a body of its own in the rules (src/sim/boss/role.ts, addPart;
 // src/sim/boss/warlord.ts): this tool says, from the rules alone, what the rules hold of it step by step, so that
 // a sheet of the game's frames can say beside each frame what the rules held there.
 //
-// It records a ride of the level in the wide window with the capture agent's own library, unedited
+// It records a ride of the level in the window named (the wide one where none is; a window of config/showcase.json,
+// each a ride of its own, since the rules' view has the window's shape) with the capture agent's own library, unedited
 // (tools/lib/judged-ride.mjs, recordRide: a rider of bots/, no switch of a test), plays it again from its file and
 // stops unless the two are equal. A ride already kept under out/ that plays again equal on this tree is taken as
 // it lies. Then it reads, step by step, in the fight whose role keeps a standard (the role's own bag, `warlord`:
@@ -14,7 +15,8 @@
 // standard is planted and whether it lies (what the scene is NOT handed), whether the part and the boss are in
 // the state, the `enemyKilled` events of the two, their places and the view (State.view: its middle and size).
 //
-// Written under out/work/giants/part/ (not committed): the ride, and FACTS-part.json (the tree, the ride's end,
+// Written under out/work/giants/part/ (not committed): the ride, and FACTS-part.json (FACTS-part-<window>.json for
+// a window other than the wide one) (the tree, the ride's end,
 // the stretches of one reading with their first and last step, the kills, and a row a step from the fight's
 // first step to the ride's end). The game's own frames of it are made by the capture agent's tool, unedited:
 //   node tools/view.mjs --replay <the ride> --tick <step> --window wide --interface off --clip <s> --fps <n> --keep-frames --no-still --out <dir>
@@ -30,7 +32,8 @@ const OUT = 'out/work/giants/part';
 const SEED = typeof a.seed === 'string' ? Number(a.seed) : 20261202;
 const LEVEL = typeof a.level === 'string' ? a.level : 'LA1.6';
 const RIDER = typeof a.rider === 'string' ? a.rider : 'all';
-const WINDOW = 'wide';
+const WINDOW = typeof a.window === 'string' ? a.window : 'wide';
+const FACTS = WINDOW === 'wide' ? 'FACTS-part.json' : `FACTS-part-${WINDOW}.json`;
 const BAG = 'warlord';   // the bag of the role that keeps a standard (src/sim/boss/warlord.ts)
 const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: at('.'), encoding: 'utf8' }).trim();
 const r3 = (n) => Math.round(n * 1000) / 1000;
@@ -81,8 +84,8 @@ try {
   if (boss === null) throw new Error(`The ride holds no fight whose role keeps a standard (the bag \`${BAG}\`).`);
   const stretches = runs.map((r) => ({ from: r.from, to: r.to, ...JSON.parse(r.w) }));
   const facts = { tree: head, level: LEVEL, rider: RIDER, seed: SEED, window: WINDOW, replay: path, how, steps: replay.steps, end: replay.end, look, kills, stretches, from: rows[0].step, rows };
-  writeFileSync(at(`${OUT}/FACTS-part.json`), JSON.stringify(facts) + '\n');
-  console.log(`part: ${look}: rows from step ${facts.from}; kills ${JSON.stringify(kills)}; ${OUT}/FACTS-part.json`);
+  writeFileSync(at(`${OUT}/${FACTS}`), JSON.stringify(facts) + '\n');
+  console.log(`part: ${look}: rows from step ${facts.from}; kills ${JSON.stringify(kills)}; ${OUT}/${FACTS}`);
   for (const r of stretches) console.log(`part: steps ${r.from} to ${r.to}: stage ${r.stage}, pose "${r.pose}", card "${r.card}", boss ${r.boss ? 'in' : 'out'}, part ${r.part ? 'in' : 'out'}, planted ${r.planted}, toppled ${r.toppled}, a target ${r.target}, in the fight's ids ${r.inIds}, act ${r.act}`);
 } finally {
   rules.close?.();
