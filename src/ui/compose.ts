@@ -10,7 +10,8 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { capsOf, capsOnPlates, faceRows, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { capsOf, capsOnPlates, faceRows, pairWords, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { iconWidth } from './beside';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
@@ -986,10 +987,20 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   const stripped = stripWords(plated, paintedIn, (el) => (el.size === undefined ? null : capsOf(sizeAt(el, plated), textPaint(el.style).weight)));
   // Then the label and the figure of a stat's plate stand, as one, in the middle of the room right of its icon
   // (the lead's ruling of Dec 5, 2026, 11:52 PM MT, (2); `statWords`): by their ink, in the file's own units.
-  const file = statWords(stripped, clearIn, (el) => {
-    const said = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
+  const saidOf = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null);
+  const sidesIn = (el: LayoutElement) => {
+    const said = saidOf(el);
     return said === null || el.size === undefined ? null : wordInk(said, sizeAt(el, stripped), textPaint(el.style).weight);
-  });
+  };
+  const stats = statWords(stripped, clearIn, sidesIn);
+  // Then a word and the figure after it with its icon stand, as one group, in the middle of their plate (the
+  // lead's rule of a word in its box, Dec 6, 2026, 1:50 AM MT, point 2; the sixth reader's row B22; `pairWords`):
+  // by their ink, the letters' width by the widths' table, the icon as the committed register shapes it.
+  const file = pairWords(stats, (el) => {
+    const said = saidOf(el);
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    return said === null || el.size === undefined || measure === null ? null : measure(said, sizeAt(el, stripped));
+  }, sidesIn, (el) => (el.icon === undefined || el.icon_h === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: 1 }, el.icon_h)));
   const items: Item[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];

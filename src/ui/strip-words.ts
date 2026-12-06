@@ -422,6 +422,60 @@ export function statWords<F extends { elements: LayoutElement[] }>(file: F, clea
   return laid === null ? file : { ...file, elements: laid };
 }
 
+/**
+ * A WORD AND THE FIGURE AFTER IT ARE ONE GROUP IN THE MIDDLE OF THEIR PLATE (the lead's rule of a word in its
+ * box, Dec 6, 2026, 1:50 AM MT, point 2: an icon and its word stand as one group; the sixth reader's row B22:
+ * the buy button's word, its coins and the price 280 stood 11.5 px left of the face's middle on the computer).
+ * The files lay such a button as two words of one plate: a word in the middle of its own box, and after it on
+ * the same rows a word set left with its icon before it; each file moved the pair by the layout tool's measure
+ * of the price, and the price a binder writes is seldom the file's. Here the pair is moved as one, the room
+ * between the two as the file lays it, so that THE INK of the group has its middle at the plate's: from the
+ * first letter's ink of the first word (its letters' width about the middle of its box) to the last letter's
+ * ink of the second (its box's left, the icon, the gap, its letters' width), in the file's own units.
+ * At any depth. Left as laid: a part whose words are not exactly such a pair, a word on more lines than one,
+ * a word wider than its box, a width or an icon not known.
+ */
+export function pairWords<F extends { elements: LayoutElement[] }>(file: F, wideOf: (word: LayoutElement) => number | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null, iconOf: (word: LayoutElement) => number | null): F {
+  const laid = pairsIn(file.elements, wideOf, sidesOf, iconOf);
+  return laid === null ? file : { ...file, elements: laid };
+}
+function pairsIn(elements: readonly LayoutElement[], wideOf: (word: LayoutElement) => number | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null, iconOf: (word: LayoutElement) => number | null): LayoutElement[] | null {
+  let laid: LayoutElement[] | null = null;
+  elements.forEach((plate, at) => {
+    const kids = plate.children;
+    if (kids === undefined) return;
+    const under = pairsIn(kids, wideOf, sidesOf, iconOf);
+    const moved = pairMoved(plate, under ?? kids, wideOf, sidesOf, iconOf);
+    if (under === null && moved === null) return;
+    laid ??= elements.slice();
+    laid[at] = { ...plate, children: moved ?? under! };
+  });
+  return laid;
+}
+function pairMoved(plate: LayoutElement, kids: readonly LayoutElement[], wideOf: (word: LayoutElement) => number | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null, iconOf: (word: LayoutElement) => number | null): LayoutElement[] | null {
+  const own = boxOf(plate);
+  if (own === null || plate.part === undefined) return null;
+  const words = kids.map((kid, index) => ({ kid, index, box: boxOf(kid) })).filter((w): w is { kid: LayoutElement; index: number; box: Box } => isWord(w.kid) && w.kid.size !== undefined && w.box !== null && w.kid.hidden !== true);
+  if (words.length !== HALF) return null;
+  const [a, b] = words.sort((p, q) => p.box[0] - q.box[0]) as [typeof words[number], typeof words[number]];
+  const oneLine = (w: LayoutElement): boolean => (w.lines ?? 1) === 1;
+  if (!oneLine(a.kid) || !oneLine(b.kid) || midY(a.box) !== midY(b.box) || a.box[0] + a.box[2] > b.box[0]) return null;
+  if (a.kid.icon !== undefined || !(a.kid.align === undefined || a.kid.align === 'center') || b.kid.icon === undefined || b.kid.align !== 'left' || b.kid.icon_side !== undefined || (b.kid.pad ?? 0) !== 0) return null;
+  const [wideA, wideB, sidesA, sidesB, icon] = [wideOf(a.kid), wideOf(b.kid), sidesOf(a.kid), sidesOf(b.kid), iconOf(b.kid)];
+  if (wideA === null || wideB === null || sidesA === null || sidesB === null || icon === null || b.kid.gap === undefined) return null;
+  if (wideA > a.box[2] || icon + b.kid.gap + wideB > b.box[2]) return null;
+  const from = midX(a.box) - wideA / HALF + sidesA.left;
+  const to = b.box[0] + icon + b.kid.gap + wideB - sidesB.right;
+  const dx = own[2] / HALF - (from + to) / HALF;
+  if (dx === 0) return null;
+  const moved = kids.slice();
+  moved[a.index] = { ...a.kid, box: [a.box[0] + dx, a.box[1], a.box[2], a.box[3]] };
+  // The second word's box ends with its plate where the group has the room: a box is not pushed out of its plate.
+  const room = own[2] - (b.box[0] + dx);
+  moved[b.index] = { ...b.kid, box: [b.box[0] + dx, b.box[1], room < b.box[2] && room >= icon + b.kid.gap + wideB ? room : b.box[2], b.box[3]] };
+  return moved;
+}
+
 /** Where a word's ink stands in its letters, in px at the word's size: how far after the first letter's start it begins, how far before the last letter's end it ends, and how high its capitals and figures stand over the baseline. */
 export interface WordInk { left: number; right: number; caps: number }
 interface FaceInk { caps: number; sides: Record<string, [number, number] | undefined>; tails?: Record<string, number | undefined> }

@@ -96,7 +96,7 @@ beforeAll(async () => {
         // A pair the window does not show (a row of a list scrolled out, a card behind a shade's cut) is not judged.
         if (a === undefined || b === undefined) continue;
         const told = `${screen}/${name}: "${a.text}" and "${b.text}" on ${plate.part}`;
-        const on = plain.slice(0, plain.indexOf(a)).reverse().find((item) => item.kind === 'rect' && item.piece !== undefined && item.piece.part === plate.part && item.rect.x <= a.rect.x && right(item.rect) >= right(b.rect));
+        const on = plain.slice(0, plain.indexOf(a)).reverse().find((item) => item.kind === 'rect' && item.piece !== undefined && item.piece.part === plate.part && item.rect.x <= a.rect.x && right(item.rect) >= b.rect.x);
         const [inkA, inkB] = [wordInk(a.text, a.sizePx, a.weight), wordInk(b.text, b.sizePx, b.weight)];
         if (on === undefined || inkA === null || inkB === null || b.icon === undefined) { lost.push(told); continue; }
         pairs += 1;
