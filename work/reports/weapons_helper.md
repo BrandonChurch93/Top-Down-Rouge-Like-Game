@@ -2,6 +2,50 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O1451 IS WHOLE: RULE-OFFS 11 AND 12 OF THE WEAPONS' GRID, the name of every red kept (Dec 6, 2026, 4:54 AM MT)
+
+Report alone; no code moved; this commit sits on the T51 hand-in 024496d9 and moves nothing of it. The two
+rule-offs the section below named NOT RUN are run, in the same way and on the same tree as the first ten:
+detached at agent/helper-rows2 c631c55d (the tree of main 054cb0ea in src and tests), one line of
+`src/sim/weapons/fireball.ts` changed in the working tree by /tmp/ro13b.sh, `nice npx vitest run
+tests/sim/weapons/made_7e_grid.test.ts --reporter=json`, `git checkout -- src` after each (`git status` empty
+after each: MEASURED), never committed. Nothing else ran on the machine but a waiting loop and one mail.
+
+| # | the rule taken out | when (AM MT) | failed / passed of the file | vitest |
+|---|---|---|---|---|
+| 11 | the burst's push: the line `push(f, e, b, pushL);` taken out | 4:38:58–4:49:15 | 1 / 627 of 628 | exit 1 |
+| 12 | the burst's push from the rider, not from the burst: `push(f, e, f.state.rider.pos, pushL);` | 4:49:16–4:53:34 | 18 / 624 of 642 | exit 1 |
+
+Both MEASURED and red; every red an AssertionError. Against Dec 5's section (1 / 626 and 18 / 624, STATED
+from it): the reds are the same counts, 1 and 18; rule-off 11 has one passing test more (627 here); why is
+UNKNOWN, not read (the baseline is 643 here). With the eleven of the section below the thirteen
+rule-offs hold 365 red names in all.
+
+Rule-off 11, its one red (the push's cells are no longer made, so the grid names 15 stretches not reached):
+- holds a cell for every control in every state a behaviour shows before a standing rider, and names the stretches no weapon was brought to
+
+Rule-off 12, its 18 reds (the first names 1 stretch not reached; the 17 are the fireball's push cells):
+- holds a cell for every control in every state a behaviour shows before a standing rider, and names the stretches no weapon was brought to
+- LA1 Swarmer (Boar Raider): push by fireball in the state 'walking' (step 57)
+- LA1 Pack Flanker (Gargoyle Hound): push by fireball in the state 'walking' (step 42)
+- LA1 Pack Flanker (Gargoyle Hound): push by fireball in the state 'recovery' (step 131)
+- LA1 Heavy Shieldbearer (Ogre-Knight): push by fireball in the state 'walking' (step 112)
+- LA1 Skirmisher (Brigand Crossbowman): push by fireball in the state 'walking' (step 203)
+- LA1 Skirmisher (Brigand Crossbowman): push by fireball in the state 'recovery' (step 94)
+- LA1 Sapper (Siege Sapper): push by fireball in the state 'walking' (step 42)
+- LA1 Telegraphed Charger (Battering Rammer): push by fireball in the state 'walking' (step 197, the body put 1/8 of the view before the rider)
+- LA1 Flier (Rookery Gargoyle): push by fireball in the state 'tell' (step 52)
+- LA1 Flier (Rookery Gargoyle): push by fireball in the state 'in the air' (step 42)
+- LA1 Swarmer (event) (Carrion Crow-Swarm): push by fireball in the state 'recovery' (step 236, the rider riding away from it)
+- LA1 Plunderer (Camp Looter): push by fireball in the state 'walking' (step 242, the rider riding at it from the grace's end)
+- LA2 Splitter (Bramble Pod): push by fireball in the state 'walking' (step 58)
+- LA2 Summoner (Coven Hexer): push by fireball in the state 'walking' (step 137)
+- LA2 Summoner (Coven Hexer): push by fireball in the state 'tell' (step 53)
+- LA2 Summoner (Coven Hexer): push by fireball in the state 'recovery' (step 95)
+- LA2 Burrower (Root Creeper): push by fireball in the state 'walking' (step 42, the body put 1/8 of the view before the rider)
+
+NOT RUN: anything but that one file under the two changes; the whole npm test.
+
 ## T51 HAND-IN: THE RUNE STONES' BOX IS CUT TO THE WINDOW (Dec 6, 2026, 4:38 AM MT)
 
 Branch agent/helper-box = origin main 06f459f6 (T50 landed) + the test (064dc0f7, red by design) + the src
