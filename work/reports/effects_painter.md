@@ -1,5 +1,19 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 4:55 PM MT: FOR ROUND T54: the line of 0e00abdb with main d76bc4f5 merged, measured again on the merged head
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 4:55 PM MT (clock read 4:55:09 PM). Takes: 36 made in all (STATED), none new. Working minutes since the start (Dec 3, 2:32 AM MT): 5,183 (counted on from 5,178 at 4:50 PM). Free disk 3,970 MB after the fetch of main by its full sha (4,107 MB read before it): under 4 GB, said here once and in the mail.
+
+- WHAT THIS HEAD IS: a71337c4609f74694d9f8c0775257787fc9badfd, the merge of main d76bc4f5fa369c3bba11f42389b0def180772ee1 (round T53 landed, the lead's of 4:46 PM) into `agent/world-effects` at 14e1ca56 (a merge, no rebase, no force), and this report as its child. No file of mine moved since 14e1ca56; the game's code of mine is as at 0e00abdb (`src/world/effects/shots.ts`: `boltLine`, `lineAt`, `bentTail`, the tail of a bolt of several pieces along the line it flew) over the taken ee9a5b38 (the Greatsword's fill, the Lance's band, the four Level Up drawers).
+- WHAT THE GAME DOES NOT LOAD on this line: `src/world/effects/dev/` (the dev page's stand-ins: the reach twins, the bolt of several pieces, the Muster Line's band and its three trial looks), `assets-src/fx-*` (sheets, scripts, faults, proofs).
+- MEASURED on a71337c4 (4:51:22 to 4:55:01 PM MT): `npx tsc --noEmit -p .` 0; `npx vitest run tests/app tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 133 files, 2,304 passed / 0 failed / 0 skipped, 5 expected fail, 1 todo (2,310 in all), no red; `node tools/build.mjs` 0 (paths in dist/index.html not relative: 0; outside addresses that could be loaded: 0), `dist` removed after.
+- THE MANIFEST: `src/data/MANIFEST.json` does NOT move by my files (MEASURED: `git diff d76bc4f5 HEAD -- src/data/MANIFEST.json` is empty). Against main d76bc4f5 this line differs in my folders alone: `assets-src/fx-greatsword|keg|levelup|muster|quarrel`, `src/world/effects` (12 files, 6 of them dev), `tests/world/effects` (3), `src/app/level-up-show.ts`, `tests/app/level-up-show.test.ts`, this report.
+- NOT RUN: the whole `npm test` (the lead's rule of 3:36 AM); no still, no film, no sheet anew (no picture of mine changed).
+- THE LEAD'S RULING of 4:51 PM on the Muster Line's band (one page of four looked at): (1) pale steel KEPT, judged again from a ride with the guards and the ring wall; (2) build B grown, red first; it rides a round after the scene lists the row and after his look at a still of the game with the wall; the straight cut at the gap stays. The build begins after this hand-in, on a child of it, and is NOT in this sha.
+- UNKNOWN: how the bolt's tail and the Lance's band read in the game with the scene's rows (no main lists them yet); the lead's look at the bolt's three pages and the other three pages of the Muster sheet is owed.
+
 ## Dec 6, 2026, 4:49 PM MT: THE PALE BAND OF THE MUSTER LINE: a sheet of four pages before the build (today's stand-in beside three looks); nothing the game loads moved
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
