@@ -10,7 +10,7 @@ import type { BodyClips, Moment } from './clip';
 import { APART_SHARE, clipsOf, frameOf, poseAt, sweepClipsOf } from './clip';
 import { mixRgb } from './colour';
 import { FLASH, flashFrom } from './flash';
-import { glassStands, iceOverMark, iceVeil, layIce, noteBody } from './ice';
+import { glassStands, iceOverMark, iceTint, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
@@ -340,8 +340,14 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
         }
       }
     }
+    // THE VEIL OF A BAKED BODY (the lead's ruling of Dec 6, 2026, 6:58 AM MT: "the veil laid so that the edge stays
+    // dark"): a wash laid over a key that holds its dark edge pales the edge with the body, and a held body without an
+    // edge over a danger mark is the fault the ice's allowance forbids. Such a body held in its ice is DRAWN IN THE
+    // ICE'S COLOUR (ice.ts, iceTint: the colour times the key, so a dark pixel stays dark) and no wash is laid on it
+    // below. The trial and its measures: assets-src/body-common/proof/edge-dark.json.
+    const tinted = baked && !shift && within;
     if (!shift) {
-      lay('', gx, iy, WHITE, alpha);
+      lay('', gx, iy, tinted ? iceTint() : WHITE, alpha);
       if (!baked) lay('edge-', gx, iy, WHITE, alpha);
     } else {
       // what stays, then the head over it: each holds its own share of the outline pair (crest.py)
@@ -370,8 +376,11 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       if (within) {
         // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
         // over a danger mark, where the cluster gives way, at the whole strength (GLASS.washOnMark): the one answer a body a tick
-        const veil = iceVeil(frames, glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id));
-        lay('flash-', gx, iy, veil.rgb, veil.alpha * alpha);
+        // (a baked body wears its veil as its own colour, above: no wash, and nothing of it to ask of the marks)
+        if (!tinted) {
+          const veil = iceVeil(frames, glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id));
+          lay('flash-', gx, iy, veil.rgb, veil.alpha * alpha);
+        }
         layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
     }

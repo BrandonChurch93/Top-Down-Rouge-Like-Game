@@ -55,7 +55,7 @@ import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lin
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FLASH, flashFrom, flashOf } from '../flash';
-import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
+import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceTint, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
 import { BODIES as GIANT_LINES } from '../big/index';
@@ -258,6 +258,8 @@ function worded<S extends { picture: WorldSink['picture'] }>(sink: S): S & { sha
  * dark pixel added to itself stays dark, a lit one goes toward white. `hit`: how many times the key is added for a hit's
  * shape (the white of `on`, the capped one of `reduced` at its own opacity); `veil`: the same for the ice's wash, the key
  * in the wash's colour. 0: as built. The painters lay what they lay: the page reads the shape's name and colour.
+ * SINCE THE TRIAL the veil's way 2 is BUILT (../ice.ts, iceTint: a held baked body lays no wash), so `veil` finds no wash
+ * of a baked body to change and the veil's stills cannot be made again from this page; `hit` works as it did.
  */
 let edgeDark: { hit: number; veil: number } = { hit: 0, veil: 0 };
 function edgeDarkOn(hit: number, veil: number): { hit: number; veil: number } {
@@ -362,6 +364,13 @@ const NONE: WorldPainter = () => {};
 /** The ice's veil over a rimmed body's own shape (../ice.ts, iceVeil): the one picture of a body's shape in the plan's ice. */
 const isVeil = (name: string, tint: number): boolean => name.includes('/flash-') && tint === iceVeil().rgb;
 /**
+ * THE VEIL OF A BAKED BODY (../regular.ts, ../ice.ts: iceTint): a held body whose key holds its dark edge lays no wash;
+ * its own picture is drawn in the ice's colour. The page's levers that take the wash off, or lay it at a share, do the
+ * same to that colour: `plainOf` is the colour a body is drawn in with no veil.
+ */
+const isTinted = (name: string, tint: number): boolean => tint === iceTint() && !name.includes('/flash-') && !isGlass(name) && frameInfo(name)?.baked === true;
+const plainOf = (name: string, tint: number): number => (isTinted(name, tint) ? PLAIN_TINT : tint);
+/**
  * A sink that lays nothing of the ice: no shape (a body lays shapes for its ice alone) and no veil; and where the
  * sink makes a frame's shape at the draw (the contract's `shapeOf`: the flash, ../flash.ts), no shape in the
  * veil's colour, which is the veil made at the draw.
@@ -369,7 +378,7 @@ const isVeil = (name: string, tint: number): boolean => name.includes('/flash-')
 const noIce = (sink: WorldSink): WorldSink => ({
   ...sink,
   add: () => {},
-  picture: (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (!isVeil(name, tint) && !isGlass(name)) sink.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add); },
+  picture: (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (!isVeil(name, tint) && !isGlass(name)) sink.picture(name, x, y, sx, sy, rot, plainOf(name, tint), alpha, ax, ay, add); },
   ...(sink.shapeOf === undefined ? {} : { shapeOf: (name: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, ax?: number, ay?: number, add?: boolean) => { if (colour !== iceVeil().rgb) sink.shapeOf!(name, x, y, sx, sy, rot, colour, alpha, ax, ay, add); } }),
 });
 let iceHeld = false;
@@ -1344,7 +1353,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
         ...(win.capRow === undefined ? {} : { capRow: win.capRow }),
         add: (shape: string, sx0: number, sy0: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => { ice++; to.add({ shape: shape as Call['shape'], x: sx0, y: sy0, sx, sy, rot, colour, alpha }); },
         picture: (name: string, x0: number, y0: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean) => {
-          if (isVeil(name, tint)) throw new Error('a thawed body is drawn free: the page found the wash of the ice on it');
+          if (isVeil(name, tint) || isTinted(name, tint)) throw new Error('a thawed body is drawn free: the page found the wash of the ice on it');
           if (isGlass(name)) ice++;
           to.picture(name, x0, y0, sx, sy, rot, tint, alpha, ax, ay, add);
         },
@@ -1410,6 +1419,8 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
           if (lever.drop !== undefined && lever.drop.some((d) => name.startsWith(`${GLASS.part}/${d}`))) return;
           // the wash at a share of its strength
           if (lever.wash !== undefined && isVeil(name, tint)) alpha *= lever.wash;
+          // (a baked body's veil is its colour: the same share of the way from plain to the ice's)
+          if (lever.wash !== undefined && isTinted(name, tint)) tint = mixRgb(PLAIN_TINT, tint, lever.wash);
           // a column for the eye, what the game laid before the lead's ruling of 4:12 PM MT: the wash at half, as on a body clear of
           // every mark, on a body whose cluster gave way; the cluster is laid before the body, so none counted here is one that gave way
           if (lever.washOnMark === 'half' && isVeil(name, tint) && clusters === 0) alpha *= GLASS.wash / GLASS.washOnMark;
@@ -1432,9 +1443,12 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
             said = { id, piece: name.slice(GLASS.part.length + 1), highL: Math.abs(sy), wideL: Math.abs(sx), boxWL: 0, boxHL: 0, pressed: p !== null && Math.abs(sx) / Math.abs(sy) < (p.wL / p.hL) * (1 - PRESSED_BY) };
           }
         }
+        const withVeil = as === 'built' || as === 'code' || as === 'wash' || as === 'held' || as === 'glass';
         if (isVeil(name, tint)) veiled = true;
         else if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) own = { name, x: x0, y: y0, sx, sy, rot, alpha };
-        if (as === 'built' || as === 'code' || as === 'wash' || as === 'held' || as === 'glass' || !isVeil(name, tint)) out.picture(taken && as === 'built' ? takeName(name) : name, x0, y0, sx, sy, rot, tint, alpha, ax, ay, add);
+        // a baked body wears its veil as its colour: it is veiled, and with no veil asked it is drawn plain
+        if (isTinted(name, tint)) veiled = true;
+        if (withVeil || !isVeil(name, tint)) out.picture(taken && as === 'built' ? takeName(name) : name, x0, y0, sx, sy, rot, withVeil ? tint : plainOf(name, tint), alpha, ax, ay, add);
       },
     } as unknown as WorldSink;
     const item = { kind: 'enemy', id, x, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: FLAG.stunned, speed: 0 } as WorldItem;
