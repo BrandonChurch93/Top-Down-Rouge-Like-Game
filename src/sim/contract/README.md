@@ -1093,3 +1093,10 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - `riderDirStrays(state)` (`state.ts`): true when the pair is not of length 1, by the float's hair (`8 * Number.EPSILON`, a closeness of the float and no number of the game). The bed asks it of every state of every ride.
 - THE HASH, rule 10 (`hash.ts`): the pair is left out while it is `(1, 0)` and hashed whole when it is any other. PICK (the plan names no hash; the ruling says "It moves every hash; the rides are recorded anew in T50 anyway"): so the word alone moves no hash, and the hashes move in the one rev that writes it, the rider's. To undo: hash the rider as it stands.
 - Held by `tests/sim/contract/rider-dir.test.ts` (6 tests).
+
+### T51, row 1: `wayForward(state)`, the one function of the way forward (Dec 5, 2026, 11:52 PM MT; addendum 036, rules 2 and 5; the lead's mail of 10:44 PM MT)
+
+- `wayForward(state): Vec` (`state.ts`): the direction the forward weapons take and the scene's quiet mark points. `rider.dir` in any direction; while `rider.faceTold` stands (the option of `game-plan/GAME-PLAN-systems.md` l.93) that side, level, `(1, 0)` or `(-1, 0)`; `rider.dir` again at once when the told side is taken away. A pair of its own on every asking.
+- READERS: the weapons' `facingDir` and the scene's one line each hold a copy of this rule in T50 (the addendum's rule 5); in T51 each reads this function and its copy goes, in its owner's rev. A rule outside the weapons that reads the plan's facing of the knight (rule 6) reads it too.
+- NOT IN IT: the told facing as a direction (the pointer's bearing, the right stick's own bearing), the second row of T51, with the app's builder and the rider field builder.
+- Held by `tests/sim/contract/way-forward.test.ts` (7 tests).

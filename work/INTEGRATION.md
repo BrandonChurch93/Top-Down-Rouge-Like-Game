@@ -1348,3 +1348,7 @@ A loop in a test has a bound: three that rode a sim with none got one (`integrat
 ### T50: the word `rider.dir` (the lead's mail of 10:05 PM MT (his ruling stamped 10:10 PM MT); written 10:08 PM MT)
 
 `Rider.dir: Vec`, the last direction ridden (`game-plan/GAME-PLAN-systems.md` l.92; addendum 036): of length 1, `(1, 0)` at a run's start, laid by `makeState`; the rider's step writes it (the rider field builder's rev), the forward weapons and the scene read it (theirs). `src/sim/contract/README.md`, its last section, says the whole of it. `riderDirStrays` is a row of the bed. The hash's rule 10 leaves the pair out while it is `(1, 0)` (a PICK), so no hash moved by this commit: the stored rides hold as they stood.
+
+## T51 begun on `agent/contract-t51` (over T50's `c5486939`; Dec 5, 2026, 11:52 PM MT)
+
+Row 1 of the lead's mail of 10:44 PM MT: `wayForward(state)` in `src/sim/contract/state.ts`, the one function of the way forward for every reader (addendum 036, rules 2 and 5). Red first. The copies of the weapons and the scene go in their owners' revs. `src/sim/contract/README.md`, its last section. Not handed in: T50 has not landed at this line.

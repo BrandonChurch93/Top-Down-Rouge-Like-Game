@@ -173,6 +173,23 @@ export function riderDirStrays(state: State): boolean {
 }
 
 /**
+ * T51 (kit/addenda/036, rules 2 and 5; game-plan/GAME-PLAN-systems.md l.92 and l.93): THE WAY FORWARD, the
+ * direction the forward weapons take and the scene's quiet mark points; the plan's "facing" of a weapon.
+ * It is `rider.dir`, the last direction ridden, in any direction. Under the option of l.93 (the mouse or
+ * the right stick "sets the facing for forward weapons only"; `rider.faceTold`): "While a side is told, the
+ * way forward is that side, level: (1, 0) or (-1, 0)"; `rider.dir` is not moved by it, and "when the told
+ * side is taken away, the way forward is `rider.dir` again, at once".
+ * The one function for every reader (the addendum's row of T51): the forward weapons, the scene's quiet
+ * mark and the Lance's beam, a rule that reads the plan's facing of the knight (rule 6), a bot. No reader
+ * keeps a copy of this rule. A pair of its own on every asking, so a reader that turns it moves nothing
+ * of the state.
+ */
+export function wayForward(state: State): Vec {
+  const told = state.rider.faceTold;
+  return told === undefined ? { x: state.rider.dir.x, y: state.rider.dir.y } : { x: told, y: 0 };
+}
+
+/**
  * R101 (types.ts, Rider.faceTold): the loop's write of the input `face`: the told side stands in
  * state.rider.faceTold; with no side the key is taken away, so a rider told none holds none.
  */
