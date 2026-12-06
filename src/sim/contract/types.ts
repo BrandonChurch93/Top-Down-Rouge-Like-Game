@@ -1586,8 +1586,9 @@ export interface BossFight {
    * ring's wall (ENEMIES-bosses.md l.490, l.628), written by the boss module on the tick the call's tell
    * starts and taken off (the key deleted) in the boss module's own step of the tick `endAt`, as a hazard is
    * spent on its `endAt` and taken out in that tick's clean-up: no state after that step holds the key, so
-   * a state holds it only while `endAt` is not behind the world's tick (entryMarksStray of state.ts, asked
-   * with the tick). A role's call (`endAt` equal to `liveAt`) loses it on the tick its helpers step in. A
+   * a state holds it only while `endAt` is ahead of the world's tick (entryMarksStray of state.ts, asked
+   * with the tick; a state between two steps holds the tick last stepped, since the loop moves the clock
+   * first, so the state of the tick `endAt` is the first without the key). A role's call (`endAt` equal to `liveAt`) loses it on the tick its helpers step in. A
    * call given up before its end (a Rise again, the death, the fight's end) loses it at once, on that tick.
    * Absent: no call is told; never empty, never null.
    * Read it with entryMarksOf(fight) of state.ts. The marks hurt nobody: helpers enter there.

@@ -437,16 +437,16 @@ export function entryMarksOf(fight: BossFight | null): EntryMarks | null {
  * T49, BossFight.entryMarks: true when a fight's entry marks hold no point, or their ticks run backwards
  * (the tell's start, then its end, then the marks' end; each may equal the one before). False for a fight
  * that tells no call. The bed asks it of every fight of every ride.
- * T50: asked with the world's tick (state.clock.tick, as a state holds it between two steps), true also
- * when the marks' end is behind it: the key is taken off in the step of the tick `endAt` (the sentence at
- * BossFight.entryMarks), so no state holds marks whose end has been stepped. With no tick the form alone
- * is judged.
+ * T50: asked with the world's tick (state.clock.tick, which between two steps is the tick last stepped:
+ * the loop moves the clock first), true also when the marks' end is that tick or behind it: the key is
+ * taken off in the step of the tick `endAt` (the sentence at BossFight.entryMarks), so the state of the
+ * tick `endAt` is the first without it. With no tick the form alone is judged.
  */
 export function entryMarksStray(fight: BossFight | null, tick?: Tick): boolean {
   const told = entryMarksOf(fight);
   if (told === null) return false;
   if (!(told.marks.length > 0 && told.from <= told.liveAt && told.liveAt <= told.endAt)) return true;
-  return tick !== undefined && told.endAt < tick;
+  return tick !== undefined && told.endAt <= tick;
 }
 
 const HELPER_FORM: EnemyForm = 'helper';
