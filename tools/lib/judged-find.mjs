@@ -381,7 +381,8 @@ export const FINDERS = {
    * named elite in the view; take the step that holds both, the first after the show at which the chest lies
    * bare if need be". So: of the chests that drop in the view, in the ride's order, the first that has such a
    * step, and of its steps the first: past the drop's show (the star is gone), the chest still untaken and bare
-   * (`bare` of the trace: tools/lib/judged-ride.mjs, bareChests), a named elite in the view, the world moving.
+   * (`bare` of the trace: tools/lib/judged-ride.mjs, bareChests: under no body, living or dying, and no part
+   * of the interface), a named elite's picture whole in the view (`namedWhole`), the world moving.
    * PICK (the table names the two and not how they stand to each other): both in one picture. A named elite's
    * own chest drops on the step he is gone from the field, so a picture of it holds no named elite: the chest
    * is therefore any chest of the ride, an elite's, a boss's or a Runner's. To undo: ask of the drop that a
@@ -394,12 +395,12 @@ export const FINDERS = {
     const drops = trace.flatMap((t) => listOf(t.drops).map((id) => ({ id, at: t.step })));
     if (drops.length === 0) throw new Error('no chest drops in the view in this ride');
     for (const [n, drop] of drops.entries()) {
-      const picture = trace.find((t) => t.step >= drop.at + show && moving(t) && listOf(t.named).length > 0 && listOf(t.bare).includes(drop.id));
+      const picture = trace.find((t) => t.step >= drop.at + show && moving(t) && listOf(t.namedWhole).length > 0 && listOf(t.bare).includes(drop.id));
       if (!picture) continue;
-      const named = listOf(picture.named);
-      return { step: picture.step, words: `chest ${drop.id} drops in the view at step ${drop.at} (drop ${n + 1} of ${drops.length} of the ride); the picture is ${picture.step - drop.at} steps after it, the first step after the ${show} steps of the drop's show at which the chest lies bare in the view (no body's picture and no part of the interface over it) while the named elite${named.length === 1 ? '' : 's'} ${named.join(', ')} stand${named.length === 1 ? 's' : ''} in the view` };
+      const named = listOf(picture.namedWhole);
+      return { step: picture.step, words: `chest ${drop.id} drops in the view at step ${drop.at} (drop ${n + 1} of ${drops.length} of the ride); the picture is ${picture.step - drop.at} steps after it, the first step after the ${show} steps of the drop's show at which the chest lies bare in the view (no body's picture and no part of the interface over it) while the named elite${named.length === 1 ? '' : 's'} ${named.join(', ')} stand${named.length === 1 ? 's' : ''} whole in the view` };
     }
-    throw new Error(`no chest of the ride's ${drops.length} drop${drops.length === 1 ? '' : 's'} lies bare in the view after its show while a named elite stands in the view`);
+    throw new Error(`no chest of the ride's ${drops.length} drop${drops.length === 1 ? '' : 's'} lies bare in the view after its show while a named elite stands whole in the view`);
   },
   /**
    * "a stretch of a committed replay of one of the land's middle levels" (kit/07-QUALITY-BAR.md l.102, the
