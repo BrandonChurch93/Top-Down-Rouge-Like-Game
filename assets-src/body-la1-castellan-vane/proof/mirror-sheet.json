@@ -1,6 +1,9 @@
 {
  "made_by": "mirror-sheet.py",
- "tree": "a child of f1a21e59 (KNIGHT T49); no key of it changed",
+ "cut": true,
+ "was": "b4f8abccd8be54ada1d3277c0d79a4e5424aaf2f",
+ "cutIsTheCommitsMirror": "each cut key and its edge frame, pixel for pixel: proven before the sheet was written",
+ "tree": "KNIGHT T50a, a child of b4f8abcc (agent/body-tougher), keys as cut by cut-keys.py; Dec 5, 2026, 3:37 PM MT",
  "window": "wide",
  "pxPerL": 80.0,
  "keyToGame": 0.289,
@@ -66,8 +69,8 @@
     61.0
    ],
    "mirrored:p2-v6-tell-2": [
-    60.8,
-    52.3
+    61.0,
+    51.8
    ],
    "p2-v6-tell-3": [
     59.4,
@@ -82,8 +85,8 @@
     66.2
    ],
    "mirrored:p2-v6-strike-1": [
-    65.8,
-    48.9
+    66.0,
+    48.8
    ],
    "p2-v6-rec-1": [
     55.6,
@@ -97,7 +100,7 @@
   "level": "LA1.4"
  },
  "sheet": {
-  "file": "Dusk Knight - Castellan Vane Phase II, the Banner's clip as it is and with tell 2 and the strike mirrored by script, a trial, wide window at 100 and 300 percent - 4460x2686.jpg",
-  "bytes": 2927453
+  "file": "Dusk Knight - Castellan Vane Phase II, the Banner's clip as it was and as cut with tell 2 and the strike mirrored by code, wide window at 100 and 300 percent - 4460x2686.jpg",
+  "bytes": 2972412
  }
 }

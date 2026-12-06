@@ -11,6 +11,12 @@
 // The item says (src/scenes/level/model.ts): `state`, the word of the role's bag (start, toPlace, tell, strike,
 // recovery, back, rest, opening, toBanner, raise, beat) or the fight's (entry); `stateSince`, `until`; `card`,
 // the code of the card played. SHOWN says which key a pose shows where it is not the key of its own clip.
+//
+// HIS STRONGER FORM (the card, l.131: "Stronger form EN10-2, drawn: the standard with three crossbars and three
+// banners one above the other"; l.153: "Added attack W4 Muster Line"): the item says it by its picture
+// (src/contracts/world.ts, WorldItem.picture; ./big.ts, STRONGER_PICTURE). His body is the plain form's, as
+// EN10-2 draws it; the keys that hold the standard are painted anew with the three-tier standard, and the
+// Muster Line's keys. STRONGER and PLAIN say which.
 import { settingNumber } from '../../../data/index';
 import { warlordKit } from '../../../sim/boss/warlord';
 import { buildData } from '../../../sim/contract/data';
@@ -18,7 +24,7 @@ import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, bigPoseAt, even } from './big';
+import { BIG_SHARES, STRONGER_PICTURE, bigPoseAt, even } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
@@ -27,11 +33,15 @@ import { bigTimes, bossMovePoseRate, bossShadowShare, codeMotionOfBig, landOf, p
 /** The part of assets-src/ that holds his keys. Its id, pack and form are the part's own (keys.json). */
 export const WARCHIEF_PART: PartName = 'body-la1-skull-banner-warchief';
 
-/** The words the Warlord's bag gives the regular form's three attacks, and each one's kit card (src/sim/boss/warlord.ts). */
+/**
+ * The words the Warlord's bag gives his attacks, and each one's kit card (src/sim/boss/warlord.ts): the regular
+ * form's three, and the Muster Line the stronger form's loop adds.
+ */
 const CALL = 'call';
 const ROAR = 'roar';
 const REAVE = 'reave';
-const CODES = { [CALL]: 'W1', [ROAR]: 'W2', [REAVE]: 'W3' } as const;
+const MUSTER = 'muster';
+const CODES = { [CALL]: 'W1', [ROAR]: 'W2', [REAVE]: 'W3', [MUSTER]: 'W4' } as const;
 /** The bag's words of the Warlord's own phases (warlord.ts, WarlordPhase). */
 const START = 'start';
 const TO_PLACE = 'toPlace';
@@ -54,15 +64,50 @@ const HEAVE = 'heave';
  *  - Strike the Standard: "2, the Warchief turns and lunges for the pole" is the run to the standard; "3, back
  *    to the rider, heaving the pole up with both arms" and "4, ... it plants it with a stamp (the opening
  *    ends)" are the raising.
+ *  - Muster Line (W4; the card's table: recovery "3: lowers the standard; plants it; snorts"). PICK (no key of
+ *    this recovery is painted, and the rules plant the standard as the strike ends, warlord.ts: "the standard
+ *    is lowered and planted"): the recovery shows the Rallying Roar's three ("slams the standard down; snorts;
+ *    turns to the rider"), beside the standard that stands again. To undo: three keys of the part and their
+ *    names here.
  */
 const SHOWN: Readonly<Record<string, readonly string[]>> = {
   'call-recovery': ['call-strike-1', 'call-rec-1', 'call-rec-2', 'call-rec-3'],
   'roar-recovery': ['roar-rec-1', 'roar-rec-2', 'roar-rec-3'],
   'reave-recovery': ['reave-rec-1', 'reave-rec-2', 'reave-rec-3'],
+  'muster-recovery': ['roar-rec-1', 'roar-rec-2', 'roar-rec-3'],
   [IN_HAND]: ['entry-4'],
   [LUNGE]: ['lunge-1'],
   [HEAVE]: ['heave-1', 'heave-2'],
 };
+
+/**
+ * THE STRONGER FORM'S KEYS, clip by clip: the plain clip and the clip that shows in its place while the item
+ * says the stronger picture, key for key. The arrival and the bag's first tick (SHOWN, `in-hand`: the entry's
+ * last key) are the keys of the plain form that hold the standard; in the stronger form it is the three-tier
+ * standard of EN10-2.
+ */
+export const STRONGER: Readonly<Record<string, string>> = { entry: 'dreadentry' };
+
+/**
+ * THE CLIPS THE STRONGER FORM ALONE PLAYS, and the plain clip each falls back to. The Muster Line's tell
+ * ("raises the three-tier standard high; swings it back; swings it down to point along the lane; held
+ * pointing, six drum beats") and its strike ("the point as the spectral row starts to march") hold the
+ * three-tier standard in both hands, the scimitar in his belt.
+ * FRAME BY FRAME, a picture the stronger form lacks is the plain form's ("A painter that has no further picture
+ * of a body draws its first", src/contracts/world.ts): each such pose names its plain key (BigPose.plain) and
+ * the painter shows it where the book holds no frame of the stronger one; where the item does not say the
+ * stronger picture, the plain key is the pose. PICK (the plain form has no Muster Line): its plain keys are the
+ * Rallying Roar's, the other attack of his that lifts the standard (warlord.ts holds the standard at his place
+ * through both), so that he is never drawn at rest through an attack; a tell of more keys than the Roar's
+ * holds the Roar's last. To undo: another clip here.
+ */
+export const PLAIN: Readonly<Record<string, string>> = { 'muster-tell': 'roar-tell', 'muster-strike': 'roar-strike' };
+
+/** A key of the part that the stronger form alone shows (`dreadentry-2`, `muster-tell-1`): no key of the plain form. */
+export function strongerKey(key: string): boolean {
+  const clip = key.slice(0, key.lastIndexOf('-'));
+  return Object.values(STRONGER).includes(clip) || clip in PLAIN;
+}
 
 /** Longest holds in one breath of a held pose, as the opening breathes (./big.ts, HOLDS_A_BREATH: the code's own). */
 const HOLDS_A_BREATH = 4;
@@ -100,6 +145,11 @@ export function warchiefBody(part: PartName = WARCHIEF_PART): BigBody {
       if (!(nth >= 1 && nth <= n(of))) throw new Error(`The part ${part} holds no key ${frame}; the Skull-Banner Warchief's pose ${clip} stands on it`);
     }
   }
+  // his stronger form: a key for every key of the plain clip it stands for, and a plain clip under every clip of its own
+  for (const [plain, strong] of Object.entries(STRONGER)) {
+    if (n(strong) !== n(plain)) throw new Error(`The part ${part} holds ${n(strong)} keys of the clip ${strong}; the stronger form stands on the plain form's ${n(plain)} of ${plain}`);
+  }
+  for (const [strong, plain] of Object.entries(PLAIN)) { n(strong); n(plain); }
   /** The poses of a clip: the card's where SHOWN names them, else the part's painted keys. */
   const poses = (clip: string): number => SHOWN[clip]?.length ?? n(clip);
   const card = (word: keyof typeof CODES, c: { name: string; tellS: number; recoveryS: number }, strikeS: number | null): BigAttack =>
@@ -117,6 +167,9 @@ export function warchiefBody(part: PartName = WARCHIEF_PART): BigBody {
       card(CALL, kit.call, null),
       card(ROAR, kit.roar, kit.roar.strikeS),
       card(REAVE, kit.reave, kit.reave.strikeS),
+      // Muster Line (the stronger form's loop alone plays it): its strike lasts as long as the row marches
+      // (warlord.ts: until the row's hazard ends), no time of the card; its one key holds.
+      card(MUSTER, kit.muster, null),
     ],
     own: {
       // PICK (the card orders the two poses of the raising and times neither): the heave holds; the stamp that
@@ -152,7 +205,17 @@ export function warchiefBody(part: PartName = WARCHIEF_PART): BigBody {
     return undefined;
   };
 
-  const living = (at: BigMoment, now: number): BigPose => own(at, now) ?? shown(bigPoseAt(clips, at, now));
+  /** The pose of the form the item asks (STRONGER, PLAIN): `strong`, the item says the stronger picture. */
+  const formed = (pose: BigPose, strong: boolean): BigPose => {
+    const [of, nth] = keyOf(pose.frame);
+    const further = STRONGER[of];
+    if (further !== undefined) return strong ? { ...pose, frame: `${further}-${nth}`, plain: pose.frame } : pose;
+    const first = PLAIN[of];
+    if (first === undefined) return pose;
+    const plain = `${first}-${Math.min(nth, keys.clips[first]!)}`;
+    return strong ? { ...pose, plain } : { ...pose, frame: plain };
+  };
+  const living = (at: BigMoment, now: number): BigPose => formed(own(at, now) ?? shown(bigPoseAt(clips, at, now)), at.picture === STRONGER_PICTURE);
   const poseAt = (item: BigMoment, now: number): BigPose => {
     const at = momentOf(item);
     if (at.deadAt === undefined) return living(at, now);

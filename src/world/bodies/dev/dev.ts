@@ -796,6 +796,8 @@ function rideToTell(seconds: number, into: number, want: 'elite' | 'danger'): { 
  * hold no Freeze there. `null` ends it (standIn). What a proof says of such a picture it reads from the picture.
  */
 let staged: number | null = null;
+/** The middle of the page's own view over a solid, in L (viewOver); null: the rules' view as it stands. */
+let over: { x: number; y: number } | null = null;
 /**
  * Ride on, a tick at a time, from where the run stands, until THE FIGHT'S BODY (state.boss, its `enemyId`) stands
  * in another step of its fight than it stood in (BossFight.pose, the word the scene hands a painter as the
@@ -872,8 +874,12 @@ function flockOf(look: string): { tick: number; pxPerL: number; bodies: { id: nu
 function standIn(id: number | null): void { staged = id; }
 function pictured(): State {
   const state = need().state;
-  if (staged === null) return state;
+  if (staged === null && over === null) return state;
   const copy = structuredClone(state);
+  // the page's view over a solid: the copy's rectangle is moved, the rules' own is not (the scene shows a state
+  // "shown by hand" at its view as it stands, src/scenes/level/model.ts cameraAt)
+  if (over !== null) { copy.view.x = over.x; copy.view.y = over.y; }
+  if (staged === null) return copy;
   const e = copy.enemies.find((x) => x.id === staged);
   if (!e) throw new Error(`the page staged a Freeze on body ${staged}, which the rules do not hold`);
   e.shown = [...(e.shown ?? []).filter((w) => w !== FROZEN_ITEM.look), FROZEN_ITEM.look] as typeof e.shown;
@@ -911,15 +917,36 @@ function where(id: number): { x: number; y: number; px: number; py: number; pxPe
  * inside a solid grown by the body's radius is a place the rules forbid (game-plan/BALANCE-feel.md l.326), and no number
  * of the judge is held against it. A solid a lord's ring cleared (`cleared`) stops no body and is said so.
  */
-function solids(): { tick: number; pxPerL: number; solids: { id: number; class: string; cleared: boolean; shape: NonNullable<State['field']['solids']>[number]['shape']; px: { x: number; y: number; hx: number; hy: number; r: number } }[] } {
-  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+function solids(): { tick: number; pxPerL: number; over: { x: number; y: number } | null; rider: { px: number; py: number }; solids: { id: number; class: string; cleared: boolean; shape: NonNullable<State['field']['solids']>[number]['shape']; px: { x: number; y: number; hx: number; hy: number; r: number } }[] } {
+  const st = need().state, v = over === null ? st.view : { ...st.view, x: over.x, y: over.y }, k = Math.max(width / v.w, height / v.h);
   return {
-    tick: st.clock.tick, pxPerL: k,
+    tick: st.clock.tick, pxPerL: k, over,
+    rider: { px: width / 2 + (st.rider.pos.x - v.x) * k, py: height / 2 + (st.rider.pos.y - v.y) * k },
     solids: (st.field.solids ?? []).map((o) => ({
       id: o.id, class: o.class, cleared: o.clearedAt !== undefined, shape: o.shape,
       px: { x: width / 2 + (o.shape.x - v.x) * k, y: height / 2 + (o.shape.y - v.y) * k, hx: o.shape.kind === 'capsule' ? o.shape.hx * k : 0, hy: o.shape.kind === 'capsule' ? o.shape.hy * k : 0, r: o.shape.r * k },
     })),
   };
+}
+/**
+ * THE PAGE'S VIEW OVER A SOLID (the lead, Dec 6, 2026, 1:59 AM MT: "a still that holds a solid at the closer view"): at the
+ * closer view no solid of the level stands in the window of the run's first tick (MEASURED by the judge on b3531f06), so
+ * the walk round the solids had nothing to walk. This sets the PICTURE's view, same size, with its middle on the middle of
+ * the level's solid of the id asked; the rules' state is read and not written (a copy is shown), the tick stays, and
+ * `solids` says every place in px of that picture. null: the rules' view again. A view that would cross a wall of the
+ * level (state.field.bounds), which the rules' own view may never show so, is refused.
+ */
+function viewOver(id: number | null): { id: number; class: string; x: number; y: number; fromRiderL: number } | null {
+  if (id === null) { over = null; return null; }
+  const st = need().state, v = st.view;
+  const o = (st.field.solids ?? []).find((x) => x.id === id);
+  if (!o) throw new Error(`the level holds no solid ${id}`);
+  const b = st.field.bounds;
+  if (b !== undefined && ((b.x0 !== null && o.shape.x - v.w / 2 < b.x0) || (b.x1 !== null && o.shape.x + v.w / 2 > b.x1) || (b.y0 !== null && o.shape.y - v.h / 2 < b.y0) || (b.y1 !== null && o.shape.y + v.h / 2 > b.y1))) {
+    throw new Error(`a view over solid ${id} would cross a wall of the level`);
+  }
+  over = { x: o.shape.x, y: o.shape.y };
+  return { id: o.id, class: o.class, x: o.shape.x, y: o.shape.y, fromRiderL: Math.hypot(o.shape.x - st.rider.pos.x, o.shape.y - st.rider.pos.y) };
 }
 /**
  * The radius in L the rules stop a ground body of the data's id and form at (the same the rules give it: bodyDef of
@@ -1715,7 +1742,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
+  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

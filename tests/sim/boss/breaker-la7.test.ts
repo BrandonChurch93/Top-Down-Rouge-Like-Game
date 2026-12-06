@@ -11,7 +11,7 @@ import { boss } from '../../../src/sim/boss/index';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { RIDER_PASSING, solidCircle, solidGap } from '../../../src/sim/contract/index';
-import type { Barrier, Hazard, HazardShape, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
+import type { Barrier, BarrierWhat, Hazard, HazardShape, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, events, hazard, held, hit, laneOf, momentOf, moments, own, planNumber, radians, rideTo, tick, tickWithHits, until, untilPhase, untold } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -36,6 +36,9 @@ function boggart(strong = false, land = LAND, rider = false): BossFixture {
 function s(f: BossFixture) {
   return standingStoneOwn(f.state.boss!);
 }
+
+/** T49: the standing stone's word of the contract's closed list (types.ts, BARRIER_WHATS); tsc holds the name. */
+const STONE: BarrierWhat = 'stone';
 
 function barriers(f: BossFixture): Barrier[] {
   return f.state.field.barriers ?? [];
@@ -132,6 +135,8 @@ describe('Standing Stone: the stone the Smash plants (l.48, l.53)', () => {
     expect(hazard(f).phase).toBe('live');
     const b = stone(f);
     expect(b.shape).toEqual({ kind: 'circle', x: landing.x, y: landing.y, r: half(f) });
+    // T49: the maker says what it raises (the contract's BARRIER_WHATS), and the field copies the word.
+    expect(b.what).toBe(STONE);
     expect(b.owner).toBe('boss');
     expect(b.ownerId).toBe(bossBody(f).id);
     expect(b.class).toBe('barrier');

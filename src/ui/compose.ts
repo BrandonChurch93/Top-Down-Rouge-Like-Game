@@ -9,11 +9,13 @@ import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { linesTold, toldMeet } from './line-break';
+import { linesTold, platedWords, toldMeet } from './line-break';
+import { stripWords, type Inked } from './strip-words';
 import { LINE_HEIGHT } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
-import type { Piece } from './kit-register';
+import { clearOf, COMMITTED, plateRooms } from './kit-register';
+import type { Piece, PlateRooms } from './kit-register';
 import type { Family, Pin, Rect, WindowLayout } from './window-rule';
 
 export interface Paint { color: number; alpha: number }
@@ -120,7 +122,7 @@ export interface Line { from: { x: number; y: number }; to: { x: number; y: numb
 
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -196,6 +198,13 @@ export interface ComposeOptions {
    * word is told none and the painter wraps it, as a compose with no page under it does.
    */
   iconWidth?(piece: Piece, h: number): number;
+  /**
+   * The rooms a plate keeps for its words as the painter draws it in `rect` (src/ui/kit-register.ts `plateRooms`),
+   * null for a part that names none: the boss warning's banner, whose name goes on the taller plate where one
+   * line would set it too small (src/ui/line-break.ts `platedWords`). Not given, the rooms are read from the
+   * register committed in the tree, which is the one the page draws by.
+   */
+  rooms?(piece: Piece, rect: Rect): PlateRooms | null;
   /**
    * True for a control, by its id, whose press the app refuses as things stand (src/app/core.ts `shut`): it is
    * drawn dead and takes no press, as one its binder turned off.
@@ -670,6 +679,8 @@ export const SLIDER_FILL = 'bar.fill.gold';
 export const ROUND_KNOB = 'knob.round';
 type RoledSizes = { toggle: { knob: number }; slider: { groove: number; knob: number } };
 const roledSizes = (family: Family): RoledSizes => (rules.shapes as unknown as Record<string, { sizes: RoledSizes }>)[family]!.sizes;
+/** How high the kit's groove is drawn in a family, in the layout's own units (rules.json shapes.<family>.sizes.slider.groove). */
+export const grooveHigh = (family: Family): number => roledSizes(family).slider.groove;
 /**
  * The pieces of a switch or a slider in its box, in the order they are drawn; none for another role. `fills`: the
  * piece is the fill of the piece before it, given here as that track's box as far as the fill reaches; the
@@ -944,7 +955,20 @@ function crosses(part: Rect, box: Rect): boolean {
   return out && on;
 }
 
-export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+export function compose(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+  // A plate that holds a name and its kind word lays them by the rooms its row of the register names, on the
+  // taller plate where the name needs two lines (the lead's order of Dec 5, 2026, 7:55 PM MT; `platedWords`):
+  // a copy of the file's top row, in the file's own units, before anything is laid. Every other file is as carried.
+  const roomsOf = options.rooms ?? ((piece: Piece, rect: Rect): PlateRooms | null => plateRooms(COMMITTED, piece, rect));
+  // Then the words of the run's top strip take the clear rooms of their plates and are set by their ink (the
+  // lead's rule of Dec 5, 2026, 10:01 PM MT; src/ui/strip-words.ts `stripWords`): the plates' inner edges are
+  // the committed register's (`clearOf`), as the rooms above; a file with no word of the strip is as it was.
+  const plated = platedWords(
+    carried,
+    (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
+    (el, box) => roomsOf({ part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box),
+  );
+  const file = stripWords(plated, (el, box) => clearOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box));
   const items: Item[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
@@ -1222,6 +1246,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           lines, lineHeight: el.line_height ?? LINE_HEIGHT, alpha: wordAlpha, unit: scale,
           ...(beside !== null ? { icon: beside } : {}),
           ...(told !== null ? { told } : {}),
+          // A word of the run's top strip: set by its ink in its clear room (`stripWords`).
+          ...((el as Inked).ink === true ? { ink: true as const } : {}),
           // The words of another colour (the found weapon's name in its banner). A dead label is its state's ink, whole: it tells none.
           ...(ink === null && highlit(el, paint.plain) !== null ? { hl: highlit(el, paint.plain)! } : {}),
           // The room between letters, in em of the word's size: the element's own, else its style's (styles.json

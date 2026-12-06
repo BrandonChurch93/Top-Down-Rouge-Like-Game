@@ -9,6 +9,13 @@
 // `WorldBoot.begin`) on doors that are made up: that the word is called, with which level, when and how often,
 // and that a door without the word or with a word that fails leaves the level's beginning as it was. What the
 // word fetches is the door's own (src/world/). No number of the game, no word of it.
+//
+// WHEN, RULED ANEW (the lead, Dec 5, 2026, 9:10 PM MT, row (a), on the sheets builder's measure: "of 17 sheets
+// fetched after RIDE on level 1, 7 (7,256,886 B) are LEVEL 2's, fired by src/app/world.ts l.210 when level 1's
+// land answers"; "RULED: (a) ahead is called at the rides first step, not at the lands answer"): the word is
+// called when the ride of the level takes its FIRST STEP (`WorldBoot.stepped`, which the page calls at every
+// step of a ride), once a level, and no more at the land's answer. The settled word's "in begin's then, after
+// `enter(level)` answered" above is the time before this ruling.
 import '../ui/fit/limit-files';
 import type { Texture } from 'pixi.js';
 import { describe, expect, it } from 'vitest';
@@ -46,39 +53,72 @@ const withAhead = (log: string[]): Words => ({ ahead: (level) => { log.push(`ahe
 const aheads = (log: readonly string[]): string[] => log.filter((line) => line.startsWith('ahead '));
 
 describe('a level\'s groups are fetched ahead while the level before it is played', { timeout: LIMIT_MS }, () => {
-  it('the door\'s word is called once with the level being played, when its land has answered', async () => {
+  it('the door\'s word is called once with the level being played, at the ride\'s first step', async () => {
     const made = madeUp(withAhead);
     const world = new WorldBoot(made.install);
     void world.begin(LAND);
     await made.answer(LAND, true);
+    world.stepped();
     expect(aheads(made.log)).toEqual([`ahead ${LAND}`]);
   });
 
-  it('it is not called before the door has answered', async () => {
+  it('it is NOT called at the land\'s answer: the land has answered, no step is taken, nothing is asked ahead', async () => {
+    const made = madeUp(withAhead);
+    const world = new WorldBoot(made.install);
+    const begun = world.begin(LAND);
+    await made.answer(LAND, true);
+    expect(await begun).toBe(true);
+    expect(aheads(made.log)).toEqual([]);
+  });
+
+  it('the steps after the first ask nothing more', async () => {
+    const made = madeUp(withAhead);
+    const world = new WorldBoot(made.install);
+    void world.begin(LAND);
+    await made.answer(LAND, true);
+    for (let step = 0; step < TURNS; step++) world.stepped();
+    expect(aheads(made.log)).toEqual([`ahead ${LAND}`]);
+  });
+
+  it('a step before the door has answered asks nothing, and the first step after the answer does', async () => {
     const made = madeUp(withAhead);
     const world = new WorldBoot(made.install);
     void world.begin(LAND);
     await turns();
+    world.stepped();
+    expect(aheads(made.log)).toEqual([]);
+    await made.answer(LAND, true);
+    world.stepped();
+    expect(aheads(made.log)).toEqual([`ahead ${LAND}`]);
+  });
+
+  it('a step with no level begun asks nothing', () => {
+    const made = madeUp(withAhead);
+    const world = new WorldBoot(made.install);
+    world.stepped();
     expect(aheads(made.log)).toEqual([]);
   });
 
-  it('it is called after the level\'s sheets went to the card and before the beginning answers', async () => {
+  it('it is called after the level\'s sheets went to the card and after the beginning answered', async () => {
     const made = madeUp(withAhead);
     const world = new WorldBoot(made.install);
     world.card((s) => { made.log.push(nameOf(s)); });
     const begun = world.begin(LAND).then(() => { made.log.push('begun'); });
     await made.answer(LAND, true);
     await begun;
-    expect(made.log).toEqual([SHARED, FIRST, `ahead ${LAND}`, 'begun']);
+    world.stepped();
+    expect(made.log).toEqual([SHARED, FIRST, 'begun', `ahead ${LAND}`]);
   });
 
-  it('the beginning does not wait for what the word starts: it answers while a fetch ahead is still on its way', async () => {
-    let fetched = false;
-    const made = madeUp(() => ({ ahead: () => { void new Promise<void>(() => { /* a fetch that never ends */ }).then(() => { fetched = true; }); } }));
+  it('the step does not wait for what the word starts: it returns while a fetch ahead is still on its way', async () => {
+    let [called, fetched] = [false, false];
+    const made = madeUp(() => ({ ahead: () => { called = true; void new Promise<void>(() => { /* a fetch that never ends */ }).then(() => { fetched = true; }); } }));
     const world = new WorldBoot(made.install);
     const begun = world.begin(LAND);
     await made.answer(LAND, true);
     expect(await begun).toBe(true);
+    world.stepped();
+    expect(called).toBe(true);
     expect(fetched).toBe(false);
   });
 
@@ -88,15 +128,18 @@ describe('a level\'s groups are fetched ahead while the level before it is playe
     const begun = world.begin(LAND);
     await made.answer(LAND, true);
     expect(await begun).toBe(true);
+    expect(() => world.stepped()).not.toThrow();
     expect(world.report().painted).toBe(true);
   });
 
-  it('a word that throws stops neither the level nor what the land answered', async () => {
+  it('a word that throws stops neither the step nor what the land answered, and is not called again', async () => {
     const made = madeUp((log) => ({ ahead: (level) => { log.push(`ahead ${level}`); throw new Error(level); } }));
     const world = new WorldBoot(made.install);
     const begun = world.begin(LAND);
     await made.answer(LAND, true);
     expect(await begun).toBe(true);
+    expect(() => world.stepped()).not.toThrow();
+    expect(() => world.stepped()).not.toThrow();
     expect(world.report().painted).toBe(true);
     expect(aheads(made.log)).toEqual([`ahead ${LAND}`]);
   });
@@ -106,8 +149,10 @@ describe('a level\'s groups are fetched ahead while the level before it is playe
     const world = new WorldBoot(made.install);
     void world.begin(LAND);
     await made.answer(LAND, true);
+    world.stepped();
     await world.begin(LAND);
     await turns();
+    world.stepped();
     expect(aheads(made.log)).toEqual([`ahead ${LAND}`]);
   });
 
@@ -116,9 +161,22 @@ describe('a level\'s groups are fetched ahead while the level before it is playe
     const world = new WorldBoot(made.install);
     void world.begin(LAND);
     await made.answer(LAND, true);
+    world.stepped();
     void world.begin(OTHER);
     await made.answer(OTHER, true);
+    world.stepped();
     expect(aheads(made.log)).toEqual([`ahead ${LAND}`, `ahead ${OTHER}`]);
+  });
+
+  it('a level that took no step (left before its first) asked nothing ahead', async () => {
+    const made = madeUp(withAhead);
+    const world = new WorldBoot(made.install);
+    void world.begin(LAND);
+    await made.answer(LAND, true);
+    void world.begin(OTHER);
+    await made.answer(OTHER, true);
+    world.stepped();
+    expect(aheads(made.log)).toEqual([`ahead ${OTHER}`]);
   });
 
   it('an answer that comes after another level began asks nothing ahead for the level left', async () => {
@@ -127,8 +185,10 @@ describe('a level\'s groups are fetched ahead while the level before it is playe
     void world.begin(LAND);
     void world.begin(OTHER);
     await made.answer(LAND, true);
+    world.stepped();
     expect(aheads(made.log)).toEqual([]);
     await made.answer(OTHER, true);
+    world.stepped();
     expect(aheads(made.log)).toEqual([`ahead ${OTHER}`]);
   });
 
@@ -138,6 +198,7 @@ describe('a level\'s groups are fetched ahead while the level before it is playe
     void world.begin(LAND);
     world.end();
     await made.answer(LAND, true);
+    world.stepped();
     expect(aheads(made.log)).toEqual([]);
   });
 
@@ -148,6 +209,7 @@ describe('a level\'s groups are fetched ahead while the level before it is playe
     await made.answer(LAND, false);
     await made.answer(LAND, false);
     expect(await asked).toBe(false);
+    world.stepped();
     expect(aheads(made.log)).toEqual([]);
   });
 
@@ -157,6 +219,7 @@ describe('a level\'s groups are fetched ahead while the level before it is playe
     const asked = world.ask(LAND);
     await made.answer(LAND, false);
     expect(await asked).toBe(true);
+    world.stepped();
     expect(aheads(made.log)).toEqual([`ahead ${LAND}`]);
   });
 });

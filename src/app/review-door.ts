@@ -27,7 +27,8 @@
 // 5. THE FIELD'S VIEW AT A LEVEL'S START (kit/addenda/032; the lead's orders of Dec 5, 2026, 12:51 PM, 1:35 PM and
 //    2:35 PM MT) is the door's one choice: under the line, a caption and the rows of the data's list
 //    `field_zoom_start_choices` (the contract's `fieldZoomChoices`), each a word that takes a press, shown as
-//    hundredths, the row a start that carries none takes marked `(today)`. The door opens with none chosen; a
+//    hundredths, the row a start that carries none takes marked `(today)`. The door opens with the row of the
+//    setting `field_zoom_review_start` chosen (addendum 034, rule 1), else with none; a
 //    row pressed is chosen and reads in gold, pressed again it is let go; a row no test has ridden (the field's
 //    rule builder's one fact, src/sim/rider/field-zoom-ridden.ts `fieldZoomRidden`) is dim and takes no press.
 //    PICKS: (a) the words are words alone, of the kit's own text styles, on no plate (no new form is drawn);
@@ -286,6 +287,9 @@ function withChoice(file: LayoutFile, zoom: Zoom): LayoutFile {
   }, file.elements.find((el) => el.name === REVIEW_NAME));
 }
 
+/** The setting of addendum 034, by its name: the row the door opens at. The review copy's alone. */
+const REVIEW_START = 'field_zoom_review_start';
+
 /** The door. `packs` is the list of the packs that lie beside the page, `data` the rules' data; by default the game's own. */
 export function reviewDoor(packs: readonly string[] = PACKS, data: SimData = buildData()): ReviewDoor {
   // The door's one choice (pick 5), kept here with the door and nowhere else (addendum 032, rule 5: "no part of
@@ -293,7 +297,13 @@ export function reviewDoor(packs: readonly string[] = PACKS, data: SimData = bui
   const rows = fieldZoomChoices(data);
   const ridden = fieldZoomRidden(data);
   const today = fieldZoomStart({} as RunStart, data);
-  let chosen: number | null = null;
+  // Addendum 034, rule 1 (kit/addenda/034-the-review-copy-opens-closer.md): "The door opens with the working pick
+  // chosen... Where the door may not offer that row (rule 7 of addendum 032: no test has ridden it) or the list
+  // does not hold it, the door opens with none chosen, as before." The pick is the setting's row, read by its name
+  // and nowhere else in src (rule 3: the store build holds no reading of it); it stands anew each time the copy
+  // opens (rule 2), since the choice lives here in memory.
+  const pick = (data.tables.settings as Record<string, { value?: unknown } | undefined>)[REVIEW_START]?.value;
+  let chosen: number | null = typeof pick === 'number' && rows.includes(pick) && ridden.includes(pick) ? pick : null;
   /** A row pressed: chosen, or let go where it was the one chosen; null where the control is no row that takes a press. */
   const pressed = (control: string): boolean | null => {
     const row = rows.findIndex((_, i) => zoomControl(i) === control);

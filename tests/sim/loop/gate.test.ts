@@ -189,15 +189,21 @@ describe('the gate (step 0)', () => {
     expect(sim.state.clock.tick).toBe(tick + 1);
   });
 
-  it('a changed window is written to the view, in L', () => {
+  it('a changed window is written to the view, in L: the base is the window, the rectangle shown its sides times the zoom that stands', () => {
     const sim = testSim(stubModules());
-    const { w, h } = sim.state.view;
+    // The window at 1.00x is the base; the zoom that stands at the first tick is the data's start value.
+    const { w, h } = sim.state.view.base;
+    const zoom = sim.state.view.zoom;
+    expect(zoom).toBe(settingNumber('field_zoom_start'));
     // A window twice as wide and half as high: the same ground, another rectangle.
     const wide = { w: Math.round(w * 2 * VIEW_UNITS_PER_L), h: Math.round((h / 2) * VIEW_UNITS_PER_L) };
     sim.step([{ type: 'view', ...wide }]);
-    expect(sim.state.view.w).toBe(wide.w / VIEW_UNITS_PER_L);
-    expect(sim.state.view.h).toBe(wide.h / VIEW_UNITS_PER_L);
-    expect(sim.state.view.w).toBeCloseTo(w * 2, 2);
+    expect(sim.state.view.base.w).toBe(wide.w / VIEW_UNITS_PER_L);
+    expect(sim.state.view.base.h).toBe(wide.h / VIEW_UNITS_PER_L);
+    expect(sim.state.view.w).toBe((wide.w / VIEW_UNITS_PER_L) * zoom);
+    expect(sim.state.view.h).toBe((wide.h / VIEW_UNITS_PER_L) * zoom);
+    expect(sim.state.view.w).toBeCloseTo(w * 2 * zoom, 2);
+    expect(sim.state.view.zoom).toBe(zoom);
   });
 
   // R82 (the lead's ruling of Dec 4, 2026, 3:35 AM MT): the HUD's parts over the field ride the input `view`
@@ -217,9 +223,12 @@ describe('the gate (step 0)', () => {
 
   it('the camera at a ring: a changed window goes to the base with its top HUD strip, and w and h are the base\'s times the zoom that stands', () => {
     const sim = testSim(stubModules());
-    const { w, h } = sim.state.view;
-    expect(sim.state.view.zoom).toBe(ZOOM_NONE);
+    // The window at 1.00x is the base; the zoom that stands at the first tick is the data's start value.
+    const { w, h } = sim.state.view.base;
+    const start = sim.state.view.zoom;
+    expect(start).toBe(settingNumber('field_zoom_start'));
     expect(sim.state.view.base).toEqual({ w, h, hudTop: 0 });
+    expect([sim.state.view.w, sim.state.view.h]).toEqual([w * start, h * start]);
     // A window twice as wide and half as high, with a top strip of a share of its height.
     const zoom = settingNumber('boss_camera_max_zoom_out');
     const wide = { w: Math.round(w * 2 * VIEW_UNITS_PER_L), h: Math.round((h / 2) * VIEW_UNITS_PER_L) };
@@ -227,7 +236,8 @@ describe('the gate (step 0)', () => {
     expect(strip).toBeGreaterThan(0);
     sim.step([{ type: 'view', ...wide, hudTop: strip }]);
     expect(sim.state.view.base).toEqual({ w: wide.w / VIEW_UNITS_PER_L, h: wide.h / VIEW_UNITS_PER_L, hudTop: strip / VIEW_UNITS_PER_L });
-    expect([sim.state.view.w, sim.state.view.h]).toEqual([wide.w / VIEW_UNITS_PER_L, wide.h / VIEW_UNITS_PER_L]);
+    expect([sim.state.view.w, sim.state.view.h]).toEqual([(wide.w / VIEW_UNITS_PER_L) * start, (wide.h / VIEW_UNITS_PER_L) * start]);
+    expect(sim.state.view.zoom).toBe(start);
     // A zoom that stands (the rider's step writes it in a ring fight) is kept, and the sides follow it. An
     // input without a strip sets the strip to 0.
     sim.state.view.zoom = zoom;
@@ -433,7 +443,10 @@ describe('the clocks and the schedule (steps 2 and 3)', () => {
     expect(sim.state.clock.held).toBe('warning');
     expect(sim.state.clock.wave).toBe(at);
     const held: string[] = [];
+    // The bound of this loop: no hold of the clock is longer than the level itself.
+    const most = ticksOf(level.lengthS);
     while (sim.state.clock.held !== 'none') {
+      if (held.length >= most) throw new Error(`The clock is still held after ${most} calls`);
       sim.step();
       held.push(sim.state.clock.held);
       expect(sim.state.clock.wave).toBe(at);

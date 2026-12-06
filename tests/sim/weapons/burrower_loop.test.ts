@@ -33,7 +33,7 @@ import { addBleed, addBurn } from '../../../src/sim/weapons/frame';
 import type { Fire } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
-import { checkRows, rowSetting } from './helper';
+import { BED_VIEW, checkRows, rowSetting } from './helper';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
 // least 240,000 for a test that rides the real loop; none stands on vitest's own 5,000). No number of the game.
@@ -141,7 +141,7 @@ function ride(dot: Dot, until: (r: Ridden, tick: number) => boolean, killAt = -1
   const level = burrowersLevel();
   const modules: Modules = { ...buildModules(), weapons: bare() };
   const row = data.level(level);
-  const sim = createSim({ ...start, level, firstRun: false }, SEED, 'computer', modules);
+  const sim = createSim({ ...start, level, firstRun: false, fieldZoomStart: BED_VIEW }, SEED, 'computer', modules);
   const state = sim.state;
   const bed = new EveryTickRider(SEED);
   const slot: Slot = { item: dot.weapon, rank: checkRows(dot.weapon)[0]!.rank, form: 'base', since: state.clock.tick, own: {} };

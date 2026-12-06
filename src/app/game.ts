@@ -2,7 +2,7 @@
 // screens, and the three devices. `clock`: the page's own loop steps the rules by the accumulator and draws.
 // `driven`: nothing moves and nothing is drawn until the caller asks.
 import config from 'virtual:showcase-config';
-import { Container } from 'pixi.js';
+import { Container, Graphics } from 'pixi.js';
 import type { ControlBox, CreateGame, Game, GameWindowAsk } from '../contracts/game';
 import type { SceneStandIn } from '../contracts/level-scene';
 import { createStage, finish } from '../core/renderer';
@@ -11,12 +11,13 @@ import { noInsets } from '../core/window';
 import { levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
-import { CODE_MARKS, barDrag, barTo, compose, onBar } from '../ui/compose';
+import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar } from '../ui/compose';
 import { LIVE_SCREENS } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import { barKindOf, barMomentsOf, hudRowShare } from '../ui/hud-top';
+import { thinUnder } from '../ui/slots-thin';
 import type { BarKind } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments } from '../ui/layouts';
@@ -32,7 +33,7 @@ import { wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
 import { nameOf, words } from '../ui/words';
 import { referenceWindow } from '../ui/window-rule';
-import type { Rect } from '../ui/window-rule';
+import type { Family, Rect } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
 import { createCore, SETTINGS } from './core';
@@ -46,6 +47,8 @@ import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
 import { withPaintings } from './title-art';
+import { DisplayDoors, valuesOf } from './display-doors';
+import type { DoorTold, TakesDisplay } from './display-doors';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
@@ -56,13 +59,17 @@ import type { Side } from './inputs/face';
 import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
-import { playerStick, stickZoneTop } from './inputs/touch';
+import { playerStick, STICK_MODE, stickZoneTop } from './inputs/touch';
+import { stickDrawn, stickRest } from './stick-look';
+import type { StickCircle } from './stick-look';
 import { TapWatch } from './inputs/tap';
 import { createLevelScene } from './scene';
 import { watchPageHidden } from './save/index';
 import type { Saved, Saves } from './save/index';
 import { choicesOf } from './store';
-import { ridePictures } from './ride-list';
+import { ridePictures, startPictures } from './ride-list';
+import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
+import type { PressTaken, Tally } from '../ui/press-taken';
 import { cuedOf, failedPacks, timeOf, WorldBoot } from './world';
 import type { NamesCued, TakesFlashing, TakesGuideArrows, TakesQuality, WorldReport } from './world';
 
@@ -98,6 +105,13 @@ export interface AppGame extends Game {
   /** The setting Guide arrows, read and set (the scene is told at the next drawing). */
   guideArrows(): boolean;
   setGuideArrows(on: boolean): void;
+  /**
+   * The five display doors (src/app/display-doors.ts), for a check on the built page: each setting with the
+   * member of the scene that takes it, what the scene took last (null where it has no such part), what the
+   * Settings hold now, and the values its row can take. A setting is set through `core.store.setSetting`; the
+   * scene is told at the next drawing.
+   */
+  displayDoors(): (DoorTold & { values: (string | number)[] })[];
   /** Every screen moment that has a layout, as "id/moment". */
   moments(): string[];
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
@@ -106,7 +120,18 @@ export interface AppGame extends Game {
    * The touch stick as it stands, for a check on the built page: its radius in the canvas's px (the player's
    * size of it), its middle (null with no finger on it) and the steer it reads.
    */
-  stick(): { reachPx: number; middle: { x: number; y: number } | null; steer: { x: number; y: number } };
+  stick(): { reachPx: number; middle: { x: number; y: number } | null; steer: { x: number; y: number }; drawn: StickCircle[] };
+  /**
+   * The mark of a press that waits for its land (src/ui/press-taken.ts), for a check on the built page: the
+   * control held down, the share its bar shows, the bar's track in the canvas's px and how wide its fill is
+   * drawn, and whether a piece stands in the kit's pressed state. Null where no marked press waits.
+   */
+  taken(): { control: string; share: number; bar: { x: number; y: number; width: number; height: number } | null; fill: number; pressed: boolean } | null;
+  /**
+   * The picture as it stands NOW, waiting for nothing (`draw` waits for every file on its way, so it cannot show
+   * a screen that stands only while files come): for a still of the mark on a driven page.
+   */
+  drawNow(): void;
   /**
    * For a check that rides a fight of each kind of the boss's bar (src/ui/hud-top.ts, `BarKind`): the first fight
    * of the plan's levels that shows the kind, in the data's order, as the level's id, the fight's place in the
@@ -205,9 +230,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const tellFlashing = (): void => world.flashing(scene as TakesFlashing, core.flashing());
   // The player's Guide arrows, for the scene's own gold cues of an elite going off and coming on (settings l.39).
   const tellArrows = (): void => world.guideArrows(scene as TakesGuideArrows, core.store.guideArrows());
+  // The five display doors (src/app/display-doors.ts): Damage numbers, Screen shake, Effect brightness, Blood
+  // and the Health bar under the mount, as the Settings store them; at boot before the first drawing and at
+  // each change, as the three above (the lead's order of Dec 5, 2026, 11:56 PM MT).
+  const display = new DisplayDoors();
+  const tellDisplay = (): void => display.tell(scene as TakesDisplay, (name) => core.store.setting(name));
   tellQuality();
   tellFlashing();
   tellArrows();
+  tellDisplay();
   // The kit committed in the tree (src/ui/paint.ts): its pictures load once; the page's `ready` waits for them, so
   // a still taken after it shows the kit as it will stay. A picture that fails stays its stand-in, named in the list.
   // The kit hears the family of the page's window at its first use (src/ui/paint.ts `WindowTeller`; R132): it
@@ -220,7 +251,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const iconWide = (piece: Piece, h: number): number => iconWidth(kit.register, piece, h);
   const painter = new ScreenPainter(kit);
   const root = new Container();
-  root.addChild(scene.root, painter.root);
+  // The touch stick's ring and knob, drawn by code (src/app/stick-look.ts): over the field, under every screen.
+  const stickFace = new Graphics();
+  root.addChild(scene.root, stickFace, painter.root);
   /** The composing's key of the plate of a loop that threw. */
   const RIDE_STOPPED_KEY = 'ride stopped';
   const focus = new Focus();
@@ -269,6 +302,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const pending = new Set<Promise<unknown>>();
   /** The single pictures of the ride on hand (src/app/ride-list.ts), made where it begins: the pool is fixed at Ride. */
   let rideList: string[] | null = null;
+  /**
+   * THE PRESS WAS TAKEN (src/ui/press-taken.ts; the lead's rulings of Dec 5, 2026, 8:37 and 8:39 PM MT: "a mark
+   * that the press was taken, in the kits language, from the first frame after the press until the field
+   * stands [...] no new screen"). `laidNow`: the screen as it was last laid, with the family it was laid for.
+   * `taken`: the press that is marked while its land is asked for: the screen it was pressed on, the level, the
+   * ride's own pictures asked beside the land, and the share its bar shows. Null where no marked press waits.
+   */
+  let laidNow: { laid: LayoutFile; family: Family } | null = null;
+  let taken: { mark: PressTaken; on: LayoutFile; family: Family; level: string; list: readonly string[] } | null = null;
+  const TAKEN_KEY = 'the press taken';
 
   // Reduce motion is one value set in two places (the lead's word of Dec 2, 9:10 PM MT): the rules hold it
   // (RunStart.options and the input `options`, src/app/core.ts), and the scene is told here, at the start of a
@@ -281,15 +324,30 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     scene.setReduceMotion(on);
     calmTold = on;
   };
-  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); };
+  // Every step of a ride is told to the door to the painted world: at a level's first the next level is fetched ahead (src/app/world.ts `stepped`).
+  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); world.stepped(); };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
   // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
   // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
-  const asksLand = (level: string): void => {
+  const asksLand = (level: string, control: string | null = null): void => {
     // With the land, the layouts the ride can show and the widths' table (O1392, point 1): the ride begins when
     // all of it stands, and where the layouts do not come it does not begin (src/app/forms.ts, PICK 3).
     const formed = forms.hold(core.layout().family, core.store.textSizePct(), true) ?? Promise.resolve(forms.state(core.layout().family, core.store.textSizePct()) === 'held');
-    const asked = Promise.all([world.ask(level), formed]).then(([stands, held]) => core.landAnswer(stands && held));
+    // THE RIDE'S OWN PICTURES ARE ASKED AT THE PRESS, BESIDE THE LAND (the lead's ruling of Dec 5, 2026, 9:10 PM
+    // MT, row (c): "the icons are asked at the press beside the land"; MEASURED by the sheets builder: they
+    // were asked only when the land stood, and the first step waited for them after it). The list is the one
+    // the ride is told when it begins (src/app/ride-list.ts `startPictures`), so the telling finds each come
+    // or on its way and fetches none again. The ride begins when they have come or failed, with its land: no
+    // picture of the list is waited for after the land (a picture that failed is the kit's stand-in, as before,
+    // and refuses no ride).
+    const start = core.wantedStart();
+    const list = start === null ? [] : startPictures(start);
+    for (const address of list) kit.ask?.(address);
+    const pictured = kit.asked?.() ?? Promise.resolve();
+    // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
+    taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
+      ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, list } : null;
+    const asked = Promise.all([world.ask(level), formed, pictured]).then(([stands, held]) => core.landAnswer(stands && held));
     pending.add(asked);
     void asked.finally(() => pending.delete(asked));
   };
@@ -401,8 +459,42 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (late !== null && !pending.has(late)) { pending.add(late); void late.finally(() => { pending.delete(late); composedKey = ''; }); }
   }
 
+  /**
+   * The files the marked press waits for, a part a line: the ride's layouts with the widths' table, the land,
+   * and the ride's own pictures asked at the press (one that failed has answered: it is the kit's stand-in and
+   * holds no ride).
+   */
+  function takenParts(at: NonNullable<typeof taken>): Tally[] {
+    const failed = new Set(kit.faults());
+    return [
+      forms.tally(core.layout().family, core.store.textSizePct()),
+      world.landParts(at.level),
+      { asked: at.list.length, come: at.list.filter((address) => kit.texture(address) !== undefined || failed.has(address)).length },
+    ];
+  }
+  /**
+   * The screen the marked press stood on, laid again with the mark: nothing else of it moves, and nothing of it
+   * can be pressed (`stale` stays true). Laid anew only when the share shown has moved.
+   * PICK (the rulings name no turn of the window while the land comes): a window turned to another family ends
+   * the mark, and the picture before stays as it did before the mark was built (the file laid is the old family's).
+   */
+  function layTaken(): void {
+    if (taken === null) return;
+    const lay = core.layout();
+    if (lay.family !== taken.family) { taken = null; return; }
+    const share = taken.mark.count(takenParts(taken));
+    const key = JSON.stringify([TAKEN_KEY, taken.mark.control, lay, share]);
+    if (key === composedKey) return;
+    const view = takenView(taken.on, taken.mark.control, share);
+    if (view === null) return;
+    composedKey = key;
+    composed = compose(view, lay, { overScene: false, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+  }
+
   /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
   function refresh(): void {
+    // The land has answered (the ride begins, or the view of a land that did not load stands): the mark is over.
+    if (taken !== null && !core.asking()) taken = null;
     if (core.halted()) { layPlate(); return; }
     // The ride was left: the kit is told the menus' time before any menu is composed, and until its pictures
     // have come no menu is laid (the lead's ruling of Dec 3, 2026, 3:30 PM MT, O732: a menu's first frame holds
@@ -428,7 +520,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (world.holding()) { stale = true; return; }
     // The land of a level pressed is asked for (R119): the picture that stands stays and nothing of it can be
     // pressed, the look this page has for a screen that has not come (the PICK above).
-    if (core.asking()) { stale = true; return; }
+    // A press that is marked shows that it was taken (`layTaken`): the same screen, its control held down and the
+    // bar under it, from this first laying after the press; still nothing of it can be pressed.
+    if (core.asking()) { stale = true; layTaken(); return; }
     // The view of a land that did not load is a screen of its own (R119, the second ruling of Dec 4, 2026,
     // 6:16 PM MT: "the form's own floor, nothing of the screen before drawn under it, no dim layer"): it is laid
     // from the kit's recovery panel alone (src/ui/land-refused.ts), and no layout is carried under its own name.
@@ -477,6 +571,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
     if (state !== null && LIVE.includes(screen.id)) {
+      // A row of slots a big body stands under is thinned so the body reads through it (src/ui/slots-thin.ts
+      // `thinUnder`; the lead's ruling of Dec 5, 2026, 12:51 PM MT), before the border's markers are laid: they keep their strength.
+      const thin = thinUnder(laid.elements, core.slotsUnder(), screen.id);
+      if (thin !== laid.elements) laid = { ...laid, elements: thin };
       const formFile = (source: { id: string; moment: string }): LayoutFile | null => borrow(source.id, source.moment, pct);
       // The guide arrows to chests and elites show only while the setting is on; the danger marks always.
       const arrows = core.store.guideArrows();
@@ -501,8 +599,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
       // An elite whose coming cue the scene draws has no arrow of the app's: one cue where both would say it.
-      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cuedOf(scene as NamesCued), cut));
-      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row));
+      // An elite whose going cue the scene draws has no square of the app's either, while the scene names him (O1662).
+      const cued = cuedOf(scene as NamesCued);
+      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cued, cut));
+      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row, cued));
       // A danger mark lies on top of a gold one where they meet (inDrawOrder).
       const more = inDrawOrder(danger, gold);
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
@@ -526,6 +626,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (key === composedKey) return;
     composedKey = key;
     composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    laidNow = { laid, family: lay.family };
     // The composer asked the record's line ends of a word before the widths' table had come (src/ui/line-break.ts):
     // the words stand wrapped as before, and the screen is composed again when the table has come. draw() waits for it.
     const late = widthsOwed();
@@ -591,6 +692,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     tellQuality();
     tellFlashing();
     tellArrows();
+    tellDisplay();
     const shown = state !== null && !world.entering();
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
@@ -619,7 +721,36 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
     const ring = on === undefined ? null : ringAt(on.drawn, core.layout().pxPerUnit);
     painter.show(composed, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
+    showStick();
     stage.renderer.render(root);
+  }
+
+  /** The stick as it is drawn now (LR338; src/app/stick-look.ts): nothing off the ride, nothing floating with no finger on it. */
+  function stickNow(): StickCircle[] {
+    const win = core.window();
+    const pxPerPt = core.layout().scale * win.deviceScale;
+    // With no finger on it the stick is as large as the player's row says now: the ring at rest is that size.
+    if (stick.pointer === null) stick.fit(pxPerPt);
+    return stickDrawn({
+      riding: core.state() !== null && ground() === 'ride', touch: win.touch, mode: String(core.store.setting(STICK_MODE)),
+      middle: stick.middle(), finger: stick.finger(), rest: stickRest(core.window(), core.layout()), reachPx: stick.reach(), pxPerPt,
+    });
+  }
+  /** What the Graphics holds, and the same as a word: it is drawn anew only when the stick moved. */
+  let stickShown: StickCircle[] = [];
+  let stickHeld = JSON.stringify(stickShown);
+  function showStick(): void {
+    const circles = stickNow();
+    const word = JSON.stringify(circles);
+    if (word === stickHeld) return;
+    stickHeld = word;
+    stickShown = circles;
+    stickFace.clear();
+    for (const c of circles) {
+      stickFace.circle(c.x, c.y, c.r);
+      if (c.fill !== undefined) stickFace.fill({ color: c.fill.color, alpha: c.fill.alpha });
+      if (c.line !== undefined) stickFace.stroke({ color: c.line.color, alpha: c.line.alpha, width: c.line.width });
+    }
   }
 
   function ground(): KeyGround {
@@ -798,7 +929,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
       // The size is the one that stands as the finger lands: a row of Controls set since the window was last fitted counts.
       stick.fit(core.layout().scale * win.deviceScale);
-      stick.begin(e.pointerId, p.x, p.y, { x: win.width / 2, y: (stickZoneTop(win.height) + win.height) / 2 });
+      stick.begin(e.pointerId, p.x, p.y, stickRest(core.window(), core.layout()));
       core.steer(0, 0);
     }
   };
@@ -1026,6 +1157,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     setFlashing(word) { core.store.setSetting('flashing', word); },
     guideArrows: () => core.store.guideArrows(),
     setGuideArrows(on) { core.store.setGuideArrows(on); },
+    displayDoors: () => display.report((name) => core.store.setting(name)).map((door) => ({ ...door, values: valuesOf(door.setting) })),
     reduceMotion: () => core.options().reduceMotion,
     state: () => core.state(),
     stateHash: () => core.stateHash(),
@@ -1038,6 +1170,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
         { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts.' },
         ...failedPacks(world.report()),
+        { id: 'app.land-parts', what: 'While a land is asked for after RIDE, the bar under RIDE counts the land as one part, come when its door answers: it stands, then jumps, where the land\'s own files would fill it evenly (src/app/world.ts `WorldBoot.landParts`).', endsWhen: 'The door of the lands names its count (`WorldDoor.coming`); no edit of the app then.' },
         ...kit.faults().map((address) => ({ id: 'ui.kit.file', what: `A file of the kit did not load, and what it paints is drawn as its stand-in: ${address}`, endsWhen: 'The file loads from the built site.' })),
         { id: 'ui.marks', what: `The two marks of a PlayStation controller's caps (${CODE_MARKS.cross} and ${CODE_MARKS.ring}) are in no face of the plan: each is drawn by code in its cap, a ring and a cross of squares (src/ui/compose.ts, CODE_MARKS).`, endsWhen: 'The kit\'s cut caps bear the marks.' },
         { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
@@ -1050,7 +1183,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
-    stick: () => ({ reachPx: stick.reach(), middle: stick.middle(), steer: stick.steer() }),
+    stick: () => ({ reachPx: stick.reach(), middle: stick.middle(), steer: stick.steer(), drawn: stickShown }),
+    taken() {
+      refresh();
+      if (taken === null || composed === null) return null;
+      const pieces = composed.items.flatMap((item) => (item.kind !== 'text' && item.piece !== undefined ? [{ piece: item.piece, rect: item.rect }] : []));
+      const track = pieces.find((item) => item.piece.part === SLIDER_TRACK);
+      const fill = pieces.filter((item) => item.piece.part === SLIDER_FILL).reduce((sum, item) => sum + item.rect.width, 0);
+      return { control: taken.mark.control, share: taken.mark.share(), bar: track === undefined ? null : { ...track.rect }, fill, pressed: pieces.some((item) => item.piece.state === PRESSED) };
+    },
+    drawNow() { paint(0); if (stage) finish(stage); },
     ruleLands() {
       return core.data.tables.levels.filter((land) => hasRule(land.number)).map((land) => ({
         land: land.number, level: levelId({ land: land.number, level: land.levels[0]!.level }), moment: ruleMoment(land.number), key: ruleKey(land.number), stay: ruleStayTicks(),
