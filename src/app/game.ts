@@ -16,7 +16,7 @@ import { LIVE_SCREENS } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
-import { barKindOf, barMomentsOf, hudRowShare } from '../ui/hud-top';
+import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
 import type { BarKind } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments } from '../ui/layouts';
@@ -36,7 +36,7 @@ import type { Family, Rect } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
 import { createCore, SETTINGS } from './core';
-import { formsOf } from './forms';
+import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
@@ -318,6 +318,38 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const pace = framePace();
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
+  /**
+   * THE LAYOUTS OF THE TOP BARS BY FAMILY AND TEXT SIZE (src/ui/hud-top.ts `WHOLE`; the lead's ruling of Dec 6,
+   * 2026, 12:48 AM MT, (3)). The rules are told the window's view by a call that does not wait (src/app/core.ts
+   * `viewNow`: at the press that begins a ride, at a Text size or a window changed inside one), and the view is
+   * measured on the bars' layouts. So on a page by the clock:
+   * - no screen is laid, and so nothing pressed, until the bars of the window's family at the page's Text size
+   *   are held (`barsStand`, in `refresh`): they are the first part's, 11 files where all 132 were;
+   * - every other is asked for when the first screen stands, behind it with the rest of the kit (`kitHolds`),
+   *   and a ride's first step waits for them (`asksLand`), so inside a ride every bar is held, as before.
+   * A file that did not come is asked again on the forms' slowing clock (src/app/forms.ts `waitAfter`, PICK 1).
+   * A driven page holds every one before its `ready`, as it holds the kit whole.
+   * PICK (the ruling: "by family and text size"; it names no time for the others): the others come behind and
+   * are not left out, since the core tells the view of a Text size changed inside a ride at the change itself.
+   * To hold the window's own alone, that telling must wait for its layouts: a change of the core, a row of its own.
+   */
+  let barsComing = false;
+  let barsTries = 0;
+  let barsLeft = 0;
+  function barsStand(): boolean {
+    const family = core.layout().family;
+    const pct = core.store.textSizePct();
+    if (barsHeld(family, pct)) return true;
+    if (barsComing || barsLeft > 0) return false;
+    barsComing = true;
+    const coming = holdBars(family, pct).then(() => { barsTries = 0; }, () => { barsTries += 1; barsLeft = waitAfter(barsTries); }).then(() => { barsComing = false; });
+    pending.add(coming);
+    void coming.finally(() => pending.delete(coming));
+    return false;
+  }
+  /** Every bar of every family and Text size, asked for; true when they are held, false where one did not come (asked again at the next asking). */
+  const everyBar = (): Promise<boolean> => holdAllBars().then(() => true, () => false);
+  if (driven) { const bars = everyBar(); pending.add(bars); void bars.finally(() => pending.delete(bars)); }
   /** The single pictures of the ride on hand (src/app/ride-list.ts), made where it begins: the pool is fixed at Ride. */
   let rideList: string[] | null = null;
   /**
@@ -369,6 +401,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       firstLaid = true;
       void kit.rest?.();
       world.common();
+      void everyBar();
       firstUp();
     }
     return true;
@@ -393,7 +426,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const asksLand = (level: string, control: string | null = null): void => {
     // With the land, the layouts the ride can show and the widths' table (O1392, point 1): the ride begins when
     // all of it stands, and where the layouts do not come it does not begin (src/app/forms.ts, PICK 3).
-    const formed = forms.hold(core.layout().family, core.store.textSizePct(), true) ?? Promise.resolve(forms.state(core.layout().family, core.store.textSizePct()) === 'held');
+    const laidOut = forms.hold(core.layout().family, core.store.textSizePct(), true) ?? Promise.resolve(forms.state(core.layout().family, core.store.textSizePct()) === 'held');
+    // With them every layout of the top bars (`barsStand`): on a page by the clock they come behind the first screen.
+    const formed = Promise.all([laidOut, everyBar()]).then(([layouts, bars]) => layouts && bars);
     // THE RIDE'S OWN PICTURES ARE ASKED AT THE PRESS, BESIDE THE LAND (the lead's ruling of Dec 5, 2026, 9:10 PM
     // MT, row (c): "the icons are asked at the press beside the land"; MEASURED by the sheets builder: they
     // were asked only when the land stood, and the first step waited for them after it). The list is the one
@@ -456,6 +491,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** Once a picture: the clocks of the files that did not come run, and what a ride still waits for is asked and read. */
   function tendForms(): void {
     forms.picture();
+    if (barsLeft > 0) barsLeft -= 1;
     if (core.state() === null) { formsOwed = false; keptFor = null; return; }
     const lay = core.layout();
     if (formsOwed) {
@@ -594,6 +630,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // THE KIT IN TWO PARTS (`kitHolds`): while the rest of the kit comes a menu is not held back for the whole of
     // it (the menus told at boot are answered when the kit is whole): it is laid on its own pictures, below.
     if (world.holding() && !(early() && time === 'menus')) { stale = true; return; }
+    // THE TOP BARS' LAYOUTS (`barsStand`): no screen is laid before the bars of this window are held.
+    if (twoParts && core.state() === null && !barsStand()) { stale = true; return; }
     // The land of a level pressed is asked for (R119): the picture that stands stays and nothing of it can be
     // pressed, the look this page has for a screen that has not come (the PICK above).
     // A press that is marked shows that it was taken (`layTaken`): the same screen, its control held down and the

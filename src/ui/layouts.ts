@@ -150,6 +150,26 @@ export function layoutsOf(ids: readonly string[], family: Family, textPct: numbe
   return out.sort((a, b) => (a[0] === b[0] ? (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0) : a[0] < b[0] ? -1 : 1));
 }
 
+/** The carried files of a screen whose moment begins with `head`, of every family and Text size: their paths, sorted. */
+export function layoutPathsOf(id: string, head: string): string[] {
+  const from = `./layouts/${id}/${head}`;
+  return Object.keys(files).filter((path) => path.startsWith(from)).sort();
+}
+
+/** The file of a path where it is held (`loadLayoutPath`), or null. */
+export const heldLayout = (path: string): LayoutFile | null => cache.get(path) ?? null;
+
+/** The file of a path (`layoutPath`, `layoutPathsOf`), asked of the site once and held. */
+export async function loadLayoutPath(path: string): Promise<LayoutFile> {
+  const held = cache.get(path);
+  if (held) return held;
+  const load = files[path];
+  if (!load) throw new Error(`There is no layout at "${path}".`);
+  const file = await load();
+  cache.set(path, file);
+  return file;
+}
+
 export function loadedLayout(id: string, moment: string, family: Family, textPct: number): LayoutFile | null {
   return cache.get(layoutPath(id, moment, family, textPct)) ?? null;
 }

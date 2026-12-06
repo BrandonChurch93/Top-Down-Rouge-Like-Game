@@ -9,15 +9,53 @@ import { bossCards } from '../data/boss-cards';
 import { ticksOf, viewOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
 import type { HudRect, InputBody, SimData, State, ViewSize } from '../sim/contract/index';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { layoutPath } from './layouts';
+import { heldLayout, layoutPath, layoutPathsOf, layoutsOf, loadLayoutPath } from './layouts';
 import { layoutWindow, pinnedRect } from './window-rule';
-import type { Pin, WindowLayout } from './window-rule';
+import type { Family, Pin, WindowLayout } from './window-rule';
 
-const files = import.meta.glob<LayoutFile>('./layouts/boss_bar/bar_*.json', { import: 'default', eager: true });
+/**
+ * THE LAYOUTS OF THE TOP BARS BY FAMILY AND TEXT SIZE (the lead's ruling of Dec 6, 2026, 12:48 AM MT on the
+ * first load, (3): "the layouts of the top bars by family and text size (132 layouts, 1.02 megabytes; one
+ * window needs 11)"; MEASURED by the sheets builder on the built site at 12:44 AM MT: 132 files, 1,024,136 B,
+ * each asked for before the Title).
+ * Under Node (the riders, the capture, the tests: "Pure: no Pixi, no page", above) and on a page of the dev
+ * server (another builder's proof page) every file is here when this module is read, as before: `WHOLE`.
+ * In the built page none is: a file is read where the page holds it (src/ui/layouts.ts `heldLayout`), and the
+ * page holds the bars of its window's family at its Text size before a screen is laid (`holdBars`,
+ * `barsHeld`; src/app/game.ts), and every other before a ride's first step (`holdAllBars`), so that a Text size
+ * or a window changed inside a ride finds its bar as before. The two words of Vite are set when the page is
+ * built, and the lines of the files leave the built page with them.
+ */
+const WHOLE: boolean = import.meta.env.SSR || import.meta.env.DEV;
+const files: Record<string, LayoutFile> = WHOLE ? import.meta.glob<LayoutFile>('./layouts/boss_bar/bar_*.json', { import: 'default', eager: true }) : {};
 const SCREEN = 'boss_bar';
+/** What the name of every moment of the boss's bar's screen that is a bar begins with (the pattern above). */
+const BAR_HEAD = 'bar_';
 /** The HUD's own composed layout of a live field, by family and Text size: where the slots stand through a whole run. */
-const hudFiles = import.meta.glob<LayoutFile>('./layouts/hud/hud_wave_*.json', { import: 'default', eager: true });
+const hudFiles: Record<string, LayoutFile> = WHOLE ? import.meta.glob<LayoutFile>('./layouts/hud/hud_wave_*.json', { import: 'default', eager: true }) : {};
 const HUD: readonly [string, string] = ['hud', 'hud_wave'];
+/** A file of the top bars by its path: here from the first (`WHOLE`), or held by the page. */
+const barAt = (path: string): LayoutFile | undefined => files[path] ?? hudFiles[path] ?? heldLayout(path) ?? undefined;
+/** The paths of a window's own: every bar of the boss's bar's screen and the HUD's own layout, of the family at the Text size. */
+function barPaths(family: Family, textPct: number): string[] {
+  return layoutsOf([SCREEN, HUD[0]], family, textPct).filter(([id, moment]) => (id === SCREEN ? moment.startsWith(BAR_HEAD) : moment === HUD[1])).map(([id, moment]) => layoutPath(id, moment, family, textPct));
+}
+/** The paths of every family's at every Text size. */
+const everyBarPath = (): string[] => [...layoutPathsOf(SCREEN, BAR_HEAD), ...layoutPathsOf(HUD[0], `${HUD[1]}_`)];
+/** True where the top bars of a family at a Text size can be read: always under Node; in the built page when the page holds them. */
+export const barsHeld = (family: Family, textPct: number): boolean => WHOLE || barPaths(family, textPct).every((path) => heldLayout(path) !== null);
+/** The same of every family at every Text size. */
+export const allBarsHeld = (): boolean => WHOLE || everyBarPath().every((path) => heldLayout(path) !== null);
+/** The top bars of a family at a Text size are asked of the site and held; it fails where one did not come (asked again by the caller). */
+export function holdBars(family: Family, textPct: number): Promise<void> {
+  return WHOLE ? Promise.resolve() : Promise.all(barPaths(family, textPct).map((path) => loadLayoutPath(path))).then(() => undefined);
+}
+/** The same of every family at every Text size. */
+export function holdAllBars(): Promise<void> {
+  return WHOLE ? Promise.resolve() : Promise.all(everyBarPath().map((path) => loadLayoutPath(path))).then(() => undefined);
+}
+/** The HUD's own composed files of a live field that can be read: of every family and Text size under Node, those the page holds in the built page. */
+export const hudWaveFiles = (): LayoutFile[] => (WHOLE ? Object.values(hudFiles) : layoutPathsOf(HUD[0], `${HUD[1]}_`).flatMap((path) => heldLayout(path) ?? []));
 /**
  * The kinds of the boss's bar, by what the fight shows while its boss lives (the lead's ruling C of Dec 3,
  * 2026, 5:46 PM MT: "ONE number per window per kind of bar, constant for as long as that bar shows (the
@@ -62,7 +100,7 @@ const partOf = (el: LayoutElement): StripPart => (SLOT.test(el.name) ? 'slots' :
 
 /** A carried layout of the boss's bar: a moment for a family at a text size. */
 export function barMomentFile(lay: WindowLayout, textPct: number, moment: string): LayoutFile {
-  const file = files[layoutPath(SCREEN, moment, lay.family, textPct)];
+  const file = barAt(layoutPath(SCREEN, moment, lay.family, textPct));
   if (!file) throw new Error(`There is no layout "${SCREEN}/${moment}" for ${lay.family} at text size ${textPct}%.`);
   return file;
 }
@@ -98,8 +136,8 @@ const TWIN_NAME = 'boss name';
  */
 export function twinCard(): string {
   // Any file of the moment: every family and Text size is drawn for the same boss (tests/ui/bar-kinds.test.ts).
-  const path = Object.keys(files).find((p) => p.includes(`/${MOMENTS_OF.twin[0]}_`));
-  const name = (path === undefined ? undefined : files[path])?.elements.find((el) => el.name === TWIN_NAME)?.vars?.boss;
+  const path = layoutPathsOf(SCREEN, `${MOMENTS_OF.twin[0]}_`).find((p) => barAt(p) !== undefined);
+  const name = (path === undefined ? undefined : barAt(path))?.elements.find((el) => el.name === TWIN_NAME)?.vars?.boss;
   if (typeof name !== 'string' || name === '') throw new Error(`The layout "${SCREEN}/${MOMENTS_OF.twin[0]}" names no boss in its piece "${TWIN_NAME}".`);
   return name;
 }
@@ -211,7 +249,7 @@ export type HudOverPart = keyof typeof HUD_OVER_PARTS;
  * undo: end the word of `weapons` at the slot's number.
  */
 export function hudOverPx(lay: WindowLayout, textPct: number): HudRect[] {
-  const file = hudFiles[layoutPath(HUD[0], HUD[1], lay.family, textPct)];
+  const file = barAt(layoutPath(HUD[0], HUD[1], lay.family, textPct));
   if (!file) throw new Error(`There is no layout "${HUD[0]}/${HUD[1]}" for ${lay.family} at text size ${textPct}%.`);
   const out: HudRect[] = [];
   for (const [part, word] of Object.entries(HUD_OVER_PARTS)) {
