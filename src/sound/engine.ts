@@ -109,6 +109,8 @@ export class SoundEngine {
   private readonly shots = new Map<string, SourceLike[]>();
   /** The voices of the cues played once that sound, oldest first: kept only where the budget counts voices. */
   private readonly live: Shot[] = [];
+  /** The voices of a flood of gems that sound, where the budget holds the gem ticks. */
+  private readonly floods = new Set<SourceLike>();
   /** The audio context's time at which each cue last started a voice: kept only where the budget holds a time. */
   private readonly last = new Map<string, number>();
   /** The volume of its own of each voice that has one: a loop's, where the budget hands a ramp. It dies with its voice. */
@@ -291,6 +293,24 @@ export class SoundEngine {
     return facts.gem && gemTicksPerS !== undefined && since * gemTicksPerS < ONE_TICK;
   }
 
+  /**
+   * True for a gem tick fired while a flood of gems sounds: "the gem tick is held to about ten a second, and a
+   * flood of gems is one sound" (game-plan/SOUND.md l.170). The many gems that arrive at once are heard as the
+   * flood's one sound and not as that sound with the ticks under it.
+   */
+  // PICK (l.170 says a flood is one sound, not how long a flood lasts, nor what a budget with no gem rule does):
+  // a flood lasts for as long as a voice of its own cue sounds; a tick that sounds when the flood comes sounds
+  // on; the rule is held where the budget hands the gem ticks a second, the other half of the plan's sentence,
+  // and by no budget that leaves that out. To undo: `underFlood` returns false.
+  private underFlood(facts: CueFacts): boolean {
+    return facts.gem && this.floods.size > SILENT;
+  }
+
+  /** True where the budget holds the gem ticks, and so the flood that stands for them. */
+  private get floodHeld(): boolean {
+    return this.budget.gemTicksPerS !== undefined;
+  }
+
   /** A voice that sounds is taken for a new one: it stops at once and holds no place. */
   private take(shot: Shot): void {
     this.forget(shot.source);
@@ -299,6 +319,7 @@ export class SoundEngine {
 
   /** A voice is over (it played out, was cut or was taken): it holds no place among the voices counted. */
   private forget(source: SourceLike): void {
+    this.floods.delete(source);
     const at = this.live.findIndex((shot) => shot.source === source);
     if (at < 0) return;
     const [shot] = this.live.splice(at, 1);
@@ -370,7 +391,7 @@ export class SoundEngine {
     if (this.covered || !this.buses || !this.buffers.has(cue)) return false;
     // With no budget handed a cue is asked nothing: every firing is a voice, as it was.
     const facts = this.counted || this.timed ? factsOf(cue) : null;
-    if (facts && (this.tooSoon(cue, facts) || (this.counted && !this.room(cue, facts)))) return false;
+    if (facts && (this.underFlood(facts) || this.tooSoon(cue, facts) || (this.counted && !this.room(cue, facts)))) return false;
     const voice = this.voice(cue, false, low);
     if (voice === null) return false;
     this.keep(cue, voice, facts);
@@ -392,7 +413,9 @@ export class SoundEngine {
     }
     const counted = facts !== null && this.counted;
     if (counted) this.live.push({ cue, source: voice, facts });
-    if (!list && !counted) return;
+    const flood = facts !== null && facts.flood && this.floodHeld;
+    if (flood) this.floods.add(voice);
+    if (!list && !counted && !flood) return;
     voice.onended = () => {
       const at = list?.indexOf(voice) ?? -1;
       if (at >= 0) list!.splice(at, 1);
