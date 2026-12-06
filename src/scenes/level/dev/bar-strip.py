@@ -1,39 +1,65 @@
-# THE BAR OVER A BODY, STEP BY STEP, AT TRUE SIZE (the lead's order of Dec 6, 2026, 4:58 AM MT: "one strip of
-# the Captain's bar step by step through one long pose and one short pose at true size"). The frames are
-# bar-clip.mjs's own (--keep): each is ONE state of a real ride drawn twice, the game's way at the left and the
-# bar held at its rest at the right. The strip lays the LEFT half of every frame of the act (a few before,
-# a few after), cut to the body's own width about his middle, a step a cell, rows of --row cells; under each
-# cell the band of the act as the clip draws it (grey none, yellow the tell, red the strike, blue the
-# recovery), the tick, and the lift READ BACK FROM THE DRAWN PICTURE (the held half's bar top less the game's,
-# in px; a dot where the bar was not read in both).
-# PROVED before the strip is written, of what bar-clip.mjs read from the drawn pixels: the frames are one
-# after another (a tick a frame); with --lifted the bar is lifted in some frame and its lift never moves by
-# more than --most px from one step to the next (the ease); with --rests the bar is lifted in no frame while
-# the body is drawn up into the bar's row in some frame (the held half's body pixels over the bar's top row).
+# THE BAR OVER A BODY, STEP BY STEP, AT TRUE SIZE, ON A STORED RIDE (the lead's order of Dec 6, 2026, 4:58 AM
+# MT: "one strip of the Captain's bar step by step through one long pose and one short pose at true size, and
+# the held body met on a real ride or said plainly not met").
+# WHAT IT IS MADE OF, nothing drawn by this file but the labels:
+#  - the pictures are the game's own, a step a picture: tools/view.mjs --replay <ride> --tick <t> --clock world
+#    --clip <s> --keep-frames --no-still (the true door: the page's own canvas of a stored ride);
+#  - where the body stands in each picture, the state of his card, whether the rules hold him and whether his
+#    pose reaches the bar's rest are the measure's (BAR_SAY=1 npx vitest run tests/scenes/level/bar-eases.test.ts
+#    -t "a measure": out/work/scene/bar/ride-poses.json, a run of one elite named here by its first tick);
+#  - THE LIFT UNDER EACH CELL IS READ BACK FROM THE DRAWN PICTURE: the highest row of the bar's red fill over
+#    the body's place, against the same row in the strip's first cell (a step before the pose), in px.
+#  - WHICH PICTURE IS WHICH STEP: the page draws a state a whole step on (its share of a step is 1), the
+#    measure lists it at the share 0, so the picture the view names tick T is the measure's step T + 1
+#    (LEAD). Not taken on trust: before the strip is written the GROUND'S SHIFT from picture to picture
+#    (numpy, a patch beside the body) is set against the step to step change of his place in the measure at
+#    that lead, at one less and at one more; the strip stops where the lead named is not the best of the
+#    three or its middle error is over a pixel and a half.
+# PROVED before the strip is written, from the drawn pictures: with --lifted the bar is off its first cell's
+# row in some picture, and from one step to the next it never moves more than the ease's share of its most
+# lift (twice an eighth, up and down together) and a pixel of rounding; with --rests it is on that row in
+# every picture (a pixel of rounding), while the measure says his pose reaches the bar's rest in some.
 #
-#   python3 src/scenes/level/dev/bar-strip.py --name bar-clip-wide-<word>-main-<sha8> --lifted | --rests [--row 24] [--before 6] [--after 14]
+# SEEN ON THE STRIPS OF Dec 6, 2026 (main 06f459f6): a HOLD is not foreseen (a Freeze lands when the knight's
+# weapon lands it), and the page draws the step's end, so the first picture of a hold shows two eighths of
+# the lift at once (8 px of 30 on the land's elite boar raider) where a card's long pose, foreseen, begins
+# with one; the proof above lets it through (twice an eighth) and the strip says the most change of a step.
+# --wide: the cell's half width in the body's radii (narrower keeps a long strip under 3,000,000 B);
+# --covered n: with --lifted, so many pictures may hide the bar under a figure or a spark (not read, a dot).
+#
+#   python3 src/scenes/level/dev/bar-strip.py --ride la1-1-all-seed-0.json --run 5820 --frames <dir> --first <world tick of frame 0> --main <sha8> --lifted | --rests [--row 14] [--wide 1.8] [--covered 0]
 import argparse
 import hashlib
 import json
 import os
 import sys
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..')
 OUT = os.path.join(ROOT, 'out', 'work', 'scene', 'bar')
-GAP = 8      # bar-clip.mjs: the gap between the halves, px
-BAND = 10    # bar-clip.mjs: the band of the act, px
-WIDE = 2.4   # the cell's half width in the body's radii
+WIDE = 2.6    # the cell's half width, in the body's radii
+ROOM = 0.9    # the cell's room over the bar at its highest, in the body's radii
+UNDER = 1.3   # and the cell's depth under his place
+LEAD = 1      # the picture the view names tick T is the measure's step T + LEAD (proved below)
+BAND = 8      # the band of the act under a cell, px
+SHARE = 0.5   # the share of the body's own width a row of the bar's red must fill to be read as the bar (a figure or a spark may lie over the rest)
+NOTE, PAD = 34, 12
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--name', required=True)
+ap.add_argument('--ride', required=True)
+ap.add_argument('--run', type=int, required=True)
+ap.add_argument('--frames', required=True)
+ap.add_argument('--first', type=int, required=True)
+ap.add_argument('--main', required=True)
 ap.add_argument('--lifted', action='store_true')
 ap.add_argument('--rests', action='store_true')
-ap.add_argument('--row', type=int, default=24)
+ap.add_argument('--row', type=int, default=14)
 ap.add_argument('--before', type=int, default=6)
-ap.add_argument('--after', type=int, default=14)
-ap.add_argument('--most', type=float, default=0)
+ap.add_argument('--after', type=int, default=6)
+ap.add_argument('--covered', type=int, default=0)
+ap.add_argument('--wide', type=float, default=WIDE)
 a = ap.parse_args()
 
 
@@ -42,73 +68,152 @@ def stop(why):
     sys.exit(1)
 
 
-facts_path = os.path.join(OUT, a.name + '-STRIP-FACTS.json')
-frames_dir = os.path.join(OUT, a.name + '-frames')
-if not os.path.exists(facts_path) or not os.path.isdir(frames_dir):
-    stop('no kept frames of ' + a.name + ' (bar-clip.mjs --keep)')
-facts = json.load(open(facts_path))
-frames = facts['frames']
-acted = [f['n'] for f in frames if f['state'] != 'none']
-if not acted:
-    stop('no frame of an act')
-first, last = max(0, acted[0] - a.before), min(len(frames) - 1, acted[-1] + a.after)
-cells = frames[first:last + 1]
+if a.lifted == a.rests:
+    stop('one of --lifted and --rests')
+poses = json.load(open(os.path.join(OUT, 'ride-poses.json')))
+found = [(e, r) for e in poses['elites'] if e['ride'] == a.ride for r in e['runs'] if r['from'] == a.run and r.get('track')]
+if len(found) != 1:
+    stop(f"{len(found)} runs of {a.ride} begin at tick {a.run} with a track (the measure's)")
+elite, run = found[0]
+frame_of = lambda t: os.path.join(a.frames, 'frame-%05d.png' % (t['tick'] - LEAD - a.first))
+cells = [t for t in run['track'] if run['from'] - a.before <= t['tick'] < run['from'] + run['steps'] + a.after and t['tick'] - LEAD >= a.first and os.path.exists(frame_of(t))]
+if len(cells) < run['steps']:
+    stop(f"{len(cells)} pictures of the run's {len(run['track'])} steps are in {a.frames}")
 for p, q in zip(cells, cells[1:]):
     if q['tick'] != p['tick'] + 1:
-        stop(f"the frames are not a tick apart at tick {p['tick']}")
-lift = lambda f: (f['barTopHeld'] - f['barTopGame']) if f['barTopGame'] >= 0 and f['barTopHeld'] >= 0 else None
-lifts = [lift(f) for f in cells]
+        stop(f"the steps are not a tick apart at tick {p['tick']}")
+
+# The body's radius in the picture's px (the measure's own px a L at the strip's first step), and the cell:
+# his width about his middle, from over the bar at its highest (the measure's rest and most lift) to under him.
+r = elite['radiusL'] * cells[0]['pxPerL']
+over = int(round(cells[0]['restPx'] + max(t['liftPx'] for t in cells) + ROOM * r))
+cw, ch = int(round(2 * a.wide * r)), over + int(round(UNDER * r))
+half = int(round(r))
+whole = [Image.open(frame_of(t)).convert('RGB') for t in cells]
+for im in whole:
+    if (im.width, im.height) != (elite['width'], elite['height']):
+        stop(f"a picture of {im.width}x{im.height}, the measure's window is {elite['width']}x{elite['height']}")
+
+
+def ground_shift(p, q, cx, cy, R=140, S=9):
+    # How the ground moved from picture p to picture q about (cx, cy): the shift of the least middle difference.
+    cx, cy = min(max(cx, R + S), p.shape[1] - R - S), min(max(cy, R + S), p.shape[0] - R - S)
+    A, best = p[cy - R:cy + R, cx - R:cx + R], None
+    for dy in range(-S, S + 1):
+        for dx in range(-S, S + 1):
+            D = np.abs(A - q[cy - R + dy:cy + R + dy, cx - R + dx:cx + R + dx])
+            v = float(np.median(D)) + float(D.mean()) / 100
+            if best is None or v < best[0]:
+                best = (v, dx, dy)
+    return best[1], best[2]
+
+
+# THE LEAD, PROVED: the ground's shift between pictures against the measure's change of his place, at three leads.
+by_tick = {t['tick']: t for t in run['track']}
+grey = [np.asarray(im.convert('L'), dtype=np.int16) for im in whole]
+shifts = [ground_shift(grey[i], grey[i + 1], int(cells[i]['px']) - int(4.5 * r), int(cells[i]['py']) - int(3 * r)) for i in range(len(cells) - 1)]
+errs = {}
+for lead in (-1, 0, 1):
+    e = []
+    for i, (dx, dy) in enumerate(shifts):
+        p, q = by_tick.get(cells[i]['tick'] + lead), by_tick.get(cells[i + 1]['tick'] + lead)
+        if p and q:
+            e.append(max(abs(q['px'] - p['px'] - dx), abs(q['py'] - p['py'] - dy)))
+    errs[lead] = float(np.median(e)) if e else None
+moved = max(max(abs(dx), abs(dy)) for dx, dy in shifts)
+if errs[0] is None or errs[0] > 1.5:
+    stop(f"the lead is not proved: the ground's shift misses the measure's by {errs[0]} px in the middle (one less {errs[-1]}, one more {errs[1]})")
+if moved >= 2 and any(v is not None and v < errs[0] for k, v in errs.items() if k != 0):
+    stop(f"another lead fits the ground better: {errs}")
+
+
+def cut(i):
+    t = cells[i]
+    x0, y0 = int(round(t['px'])) - cw // 2, int(round(t['py'])) - over
+    return whole[i].crop((x0, y0, x0 + cw, y0 + ch))
+
+
+def bar_top(cell):
+    # The highest row over his place that is mostly the fill's saturated red across the body's own width.
+    px = cell.load()
+    for y in range(0, over - half):
+        red = 0
+        for x in range(cw // 2 - half, cw // 2 + half):
+            c = px[x, y]
+            if c[0] > 150 and c[1] < 60 and c[2] < 60:
+                red += 1
+        if red >= half * SHARE:
+            return y
+    return None
+
+
+pictures = [cut(i) for i in range(len(cells))]
+tops = [bar_top(c) for c in pictures]
+if tops[0] is None:
+    stop('the bar is not read in the first cell')
+lifts = [None if v is None else tops[0] - v for v in tops]
 read = [v for v in lifts if v is not None]
-if not read:
-    stop('the bar was read in no frame')
-lifted = [f['tick'] for f, v in zip(cells, lifts) if v is not None and v > 0]
+most = max(read)
 steps = [abs(q - p) for p, q in zip(lifts, lifts[1:]) if p is not None and q is not None]
+lifted = [t['tick'] for t, v in zip(cells, lifts) if v is not None and v > 1]
+# The picture's lift against the measure's own, a pixel of rounding and one of his place's: said, not a stop.
+apart = max(abs(v - t['liftPx']) for t, v in zip(cells, lifts) if v is not None)
+allowed = most * 2 / poses['ease'] + 2
 if a.lifted:
     if not lifted:
-        stop('--lifted: the bar is lifted in no frame')
-    if a.most > 0 and max(steps) > a.most:
-        stop(f"--lifted: the lift moves {max(steps)} px in one step, over {a.most}")
-if a.rests and lifted:
-    stop(f"--rests: the bar is lifted in {len(lifted)} frames (ticks {lifted[0]} to {lifted[-1]})")
+        stop('--lifted: the bar is off its first row in no picture')
+    if len(read) < len(cells) - a.covered:
+        stop(f"--lifted: the bar is read in {len(read)} of {len(cells)} pictures (--covered {a.covered}: so many may be hidden by a figure or a spark drawn over it)")
+    if max(steps) > allowed:
+        stop(f"--lifted: the bar moves {max(steps)} px in one step, over the ease's {allowed:.2f}")
+if a.rests:
+    if lifted:
+        stop(f"--rests: the bar is off its first row in {len(lifted)} pictures (ticks {lifted[0]} to {lifted[-1]})")
+    if not any(t.get('up') for t in cells):
+        stop('--rests: the measure says his pose reaches the bar\'s rest in no step of the strip')
 
-r = facts['radiusL'] * facts['pxPerL']
-half_w = (facts['frameW'] - GAP) // 2
-cw = int(round(2 * WIDE * r))
-x0 = half_w // 2 - cw // 2
-ch = facts['frameH']
-font = ImageFont.truetype(os.path.join(ROOT, 'public', 'assets', 'ui', 'fonts', 'Vollkorn-wght.ttf'), 13)
-head = ImageFont.truetype(os.path.join(ROOT, 'public', 'assets', 'ui', 'fonts', 'Vollkorn-wght.ttf'), 18)
-NOTE, PAD, HEAD = 34, 12, 58
+fonts = os.path.join(ROOT, 'public', 'assets', 'ui', 'fonts', 'Vollkorn-wght.ttf')
+font, head = ImageFont.truetype(fonts, 13), ImageFont.truetype(fonts, 18)
 rows_n = -(-len(cells) // a.row)
-W = PAD * 2 + a.row * (cw + 2)
-H = HEAD + rows_n * (ch + NOTE) + PAD
+W = max(PAD * 2 + min(a.row, len(cells)) * (cw + 2), 1500)
+kind = 'LIFTED AND EASED' if a.lifted else 'AT ITS REST'
+body = elite['look'].replace('enemy_', '')
+what = ('held by the rules, ' if run['held'] else '') + (f"\"{run['card']}\", {run['state']}" if run['card'] else 'no card')
+title = f"{body} ({elite['form']}), {what}: the bar {kind}. The game's own pictures of {a.ride}, a step a cell, true size ({elite['window']} {elite['width']}x{elite['height']}, view {elite['view']}); ticks {cells[0]['tick']} to {cells[-1]['tick']}; main {a.main}."
+note = f"Under each cell: the act's band (yellow tell, red strike, blue recovery, pale blue held, grey none), the measure's tick ('at the bar': his pose reaches the bar's rest; 'HIT': a hit landed on him; both the measure's), the bar's lift in px READ FROM THE PICTURE against the first cell. The pose: {run['steps']} steps; the most lift {most} px; the most change in one step {max(steps)} px."
+
+
+def wrapped(text, f):
+    # The words of a line laid within the sheet's width, a line a list entry.
+    lines, line = [], ''
+    for word in text.split(' '):
+        if line and f.getlength(line + ' ' + word) > W - 2 * PAD:
+            lines.append(line)
+            line = word
+        else:
+            line = (line + ' ' + word) if line else word
+    return lines + [line]
+
+
+heads = [(l, head, 24, (235, 228, 210)) for l in wrapped(title, head)] + [(l, font, 17, (200, 196, 180)) for l in wrapped(note, font)]
+top = 8 + sum(h for _, _, h, _ in heads) + 6
+H = top + rows_n * (ch + BAND + NOTE) + PAD
 sheet = Image.new('RGB', (W, H), (24, 20, 16))
 d = ImageDraw.Draw(sheet)
-# In the held half: is the body drawn up into the bar's row? Read in --rests from the pictures themselves.
-into = 0
-for i, f in enumerate(cells):
-    im = Image.open(os.path.join(frames_dir, 'f-%05d.png' % f['n'])).convert('RGB')
-    cell = im.crop((x0, 0, x0 + cw, ch))
-    if a.rests and f['barTopGame'] >= 0:
-        # Pixels of the bar's own rows, beside the bar's fill, that are not the ground's of the frame before the act.
-        base = Image.open(os.path.join(frames_dir, 'f-%05d.png' % cells[0]['n'])).convert('RGB').crop((x0, 0, x0 + cw, ch))
-        top = f['barTopGame']
-        diff = sum(1 for x in range(cw) for y in range(max(0, top - 2), min(ch - BAND, top + 6)) if max(abs(c1 - c2) for c1, c2 in zip(cell.getpixel((x, y)), base.getpixel((x, y)))) > 40)
-        if diff > 0 and f['state'] != 'none':
-            into += 1
-    cx, cy = PAD + (i % a.row) * (cw + 2), HEAD + (i // a.row) * (ch + NOTE)
+y = 8
+for l, f, h, colour in heads:
+    d.text((PAD, y), l, font=f, fill=colour)
+    y += h
+BANDS = {'tell': (224, 192, 32), 'strike': (208, 32, 32), 'recover': (32, 96, 208)}
+for i, (t, cell, v) in enumerate(zip(cells, pictures, lifts)):
+    cx, cy = PAD + (i % a.row) * (cw + 2), top + (i // a.row) * (ch + BAND + NOTE)
     sheet.paste(cell, (cx, cy))
-    v = lifts[i]
-    d.text((cx + 2, cy + ch + 1), str(f['tick']), font=font, fill=(200, 196, 180))
-    d.text((cx + 2, cy + ch + 16), '.' if v is None else (f"+{v}" if v > 0 else '0'), font=font, fill=(240, 210, 140) if v else (150, 150, 150))
-if a.rests and into == 0:
-    stop('--rests: in no frame of the act does the picture in the bar\'s rows differ from the frame before the act: no pose is seen at the bar')
-kind = 'LIFTED AND EASED' if a.lifted else 'AT ITS REST (a pose under the count)' if a.rests else ''
-d.text((PAD, 8), f"{facts['body'].replace('enemy_', '')}, \"{facts['card']}\", {kind}: the game's way, a step a cell, true size ({facts['window']} {facts['width']}x{facts['height']}, {facts['pxPerL']:.2f} px a L), ticks {cells[0]['tick']} to {cells[-1]['tick']}; main {facts['main']}, seed {facts['seed']}.", font=head, fill=(235, 228, 210))
-d.text((PAD, 32), f"Under each cell: the act's band (yellow tell, red strike, blue recovery), the tick, the lift in px read back from the drawn picture. Lifted in {len(lifted)} of {len(read)} frames read" + (f", the most {max(read)} px, the most change in one step {max(steps)} px." if lifted else '.'), font=font, fill=(200, 196, 180))
-name = f"Dusk Knight - the bar step by step {facts['body'].replace('enemy_', '')} {facts['card']} {'lifted and eased' if a.lifted else 'at its rest' if a.rests else ''} {facts['window']} true size - main {facts['main']} - {W}x{H}.png".replace('  ', ' ')
+    d.rectangle((cx, cy + ch, cx + cw - 1, cy + ch + BAND - 1), fill=(120, 200, 230) if t['held'] else BANDS.get(t['state'], (80, 80, 80)))
+    d.text((cx + 2, cy + ch + BAND + 1), str(t['tick']) + (' at the bar' if t.get('up') else '') + (' HIT' if t.get('hit') else ''), font=font, fill=(200, 196, 180))
+    d.text((cx + 2, cy + ch + BAND + 16), '.' if v is None else (f"+{v} px" if v > 0 else f"{v} px"), font=font, fill=(240, 210, 140) if v else (150, 150, 150))
+name = f"Dusk Knight - the bar step by step {body} {run['card'].split(',')[0] if run['card'] else 'no card'}{' held' if run['held'] else ''} {run['state'] or 'no act'} {'lifted and eased' if a.lifted else 'at its rest'} {elite['window']} true size - main {a.main} - {W}x{H}.png"
 path = os.path.join(OUT, name)
-sheet.save(path)
-out = {'strip': name, 'bytes': os.path.getsize(path), 'sha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(), 'cells': len(cells), 'ticks': [cells[0]['tick'], cells[-1]['tick']], 'read': len(read), 'lifted': len(lifted), 'liftedTicks': [lifted[0], lifted[-1]] if lifted else None, 'mostLiftPx': max(read), 'mostStepPx': max(steps) if steps else 0, 'actFramesWithAPoseAtTheBar': into if a.rests else None, 'lifts': [[f['tick'], f['state'], v] for f, v in zip(cells, lifts)]}
-json.dump(out, open(os.path.join(OUT, a.name + '-STRIP.json'), 'w'), indent=1)
+sheet.save(path, optimize=True)
+out = {'strip': name, 'bytes': os.path.getsize(path), 'sha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(), 'ride': a.ride, 'body': elite['look'], 'id': elite['id'], 'card': run['card'], 'state': run['state'], 'held': run['held'], 'poseSteps': run['steps'], 'cells': len(cells), 'ticks': [cells[0]['tick'], cells[-1]['tick']], 'read': len(read), 'liftedPictures': len(lifted), 'liftedTicks': [lifted[0], lifted[-1]] if lifted else None, 'mostLiftPx': most, 'mostStepPx': max(steps) if steps else 0, 'easeAllowsPx': allowed, 'atTheBar': sum(1 for t in cells if t.get('up')), 'hits': sum(1 for t in cells if t.get('hit')), 'lead': LEAD, 'leadErrPx': {str(k): v for k, v in errs.items()}, 'groundMovedPx': moved, 'pictureFromMeasureMostPx': apart, 'lifts': [[t['tick'], t['state'], t['held'], v] for t, v in zip(cells, lifts)]}
+json.dump(out, open(os.path.join(OUT, f"strip-{a.ride.replace('.json', '')}-{a.run}.json"), 'w'), indent=1)
 print(json.dumps({k: v for k, v in out.items() if k != 'lifts'}))
