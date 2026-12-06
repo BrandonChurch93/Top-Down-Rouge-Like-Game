@@ -271,6 +271,13 @@ export interface Core {
   /** The page's answer to `onLandAsk`: the land stands and the ride pressed begins, or it does not and the plate stands. */
   landAnswer(stands: boolean): void;
   /**
+   * The start of the ride a press waits to begin, as the ride would have it now; null where no press waits
+   * (none asked, the ride begun, the way back taken). The page asks for the ride's own pictures by it at the
+   * press, beside the land (the lead's ruling of Dec 5, 2026, 9:10 PM MT: "the icons are asked at the press
+   * beside the land"; src/app/ride-list.ts `startPictures`). Nothing is begun, counted or kept by reading it.
+   */
+  wantedStart(): RunStart | null;
+  /**
    * The page's loop has thrown in a ride (src/app/ride-fault.ts; the manager's BUILD-55, point 2, l.14 to l.17 of
    * work/manager/BUILD-55.md; the lead's order of Dec 4, 2026, 9:11 PM MT). From this call on, for good:
    * nothing steps (a frame, a step, the page out of sight, a lost context, a focus lost, a Take over asked);
@@ -624,14 +631,14 @@ export function createCore(options: CoreOptions): Core {
   //    proof, a check and a record are made by them, and they name their own start).
   // 2. Pause's Restart is not asked: the same level begins again, and its land stood for the ride it leaves.
   /** The ride a press began and the land it waits for; null where none waits and no plate stands. */
-  let wanted: { level: string; go: () => void } | null = null;
+  let wanted: { level: string; go: () => void; start: () => RunStart } | null = null;
   let landAsked = false;
   /** The plate stands: the door answered no, and until the land stands or the player goes back. */
   let plate = false;
-  function atPress(level: string, go: () => void): void {
+  function atPress(level: string, go: () => void, start: () => RunStart): void {
     const ask = core.onLandAsk;
     if (ask === null) { go(); return; }
-    wanted = { level, go };
+    wanted = { level, go, start };
     landAsked = true;
     ask(level);
   }
@@ -660,6 +667,18 @@ export function createCore(options: CoreOptions): Core {
   function ride(first: boolean, asked?: Deed, keptAlive = false): void {
     const seed = oneSeed ?? (begun() === 0 ? options.seed : mix32(options.seed + begun()));
     oneSeed = null;
+    begin(startOf(first, asked, keptAlive), seed, capRowOfWindow());
+    // The things of the owned packs as this ride keeps them to its end. NOT DONE: nothing of a ride reads them
+    // yet (RunStart has no place for a pack's thing: the contract's).
+    if (packs !== null) packThings = packs.runStarts();
+    keepRide();
+  }
+  /**
+   * The start of a run a screen begins, as it stands now: read from the screen's deed, the account, the options
+   * and the window, and nothing is begun, counted or written by it (`ride` begins with it; `wantedStart` reads
+   * it at the press, before the land stands).
+   */
+  function startOf(first: boolean, asked?: Deed, keptAlive = false): RunStart {
     // Ruling O1: the level's id is text. The screen names the level, the starter and the mount (the deed `ride`,
     // src/ui/binders/g2/ride.ts); a ride asked with none (Retry of the first ride's results) is the first ride's.
     const base = firstRideStart(data);
@@ -687,11 +706,7 @@ export function createCore(options: CoreOptions): Core {
     review?.atStart(start);
     // Whether the level was won before is the save's to say (the first-clear bonus reads it, exact-rules G3).
     if (saves !== null) start.clearedBefore = clearedBefore(String(start.level));
-    begin(start, seed, capRowOfWindow());
-    // The things of the owned packs as this ride keeps them to its end. NOT DONE: nothing of a ride reads them
-    // yet (RunStart has no place for a pack's thing: the contract's).
-    if (packs !== null) packThings = packs.runStarts();
-    keepRide();
+    return start;
   }
   /** Whether the account holds the level as cleared, by the level as the rules name it. */
   function clearedBefore(level: string): boolean {
@@ -949,7 +964,7 @@ export function createCore(options: CoreOptions): Core {
         if (step.deed.type === DEED.ride) {
           if (readsOnly()) return 'none';
           const deed = step.deed, first = id === 'title';
-          atPress(String(deed.level), () => ride(first, deed));
+          atPress(String(deed.level), () => ride(first, deed), () => startOf(first, deed));
           return 'screen';
         }
         if (!done(step.deed)) return 'none';
@@ -1031,7 +1046,7 @@ export function createCore(options: CoreOptions): Core {
       // only starts no ride (l.129, H6). Where this window's family holds no Loadout, today's road: the ride at once.
       if (control === 'run.result.retry') {
         if (readsOnly()) return 'none';
-        if (land === null || !toLoadout(land, level)) atPress(firstRideStart(data).level, () => { store.setHasSave(true); ride(false); });
+        if (land === null || !toLoadout(land, level)) atPress(firstRideStart(data).level, () => { store.setHasSave(true); ride(false); }, () => startOf(false));
         return 'screen';
       }
       // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6).
@@ -1511,6 +1526,7 @@ export function createCore(options: CoreOptions): Core {
     asking: () => landAsked,
     refused: () => (wanted !== null && plate ? wanted.level : null),
     under: () => beneath(),
+    wantedStart: () => (wanted === null ? null : wanted.start()),
     landAnswer(stands) {
       if (!landAsked || wanted === null) return;
       landAsked = false;

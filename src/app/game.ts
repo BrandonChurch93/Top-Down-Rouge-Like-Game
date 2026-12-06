@@ -64,7 +64,7 @@ import { createLevelScene } from './scene';
 import { watchPageHidden } from './save/index';
 import type { Saved, Saves } from './save/index';
 import { choicesOf } from './store';
-import { ridePictures } from './ride-list';
+import { ridePictures, startPictures } from './ride-list';
 import { cuedOf, failedPacks, timeOf, WorldBoot } from './world';
 import type { NamesCued, TakesFlashing, TakesGuideArrows, TakesQuality, WorldReport } from './world';
 
@@ -293,7 +293,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // With the land, the layouts the ride can show and the widths' table (O1392, point 1): the ride begins when
     // all of it stands, and where the layouts do not come it does not begin (src/app/forms.ts, PICK 3).
     const formed = forms.hold(core.layout().family, core.store.textSizePct(), true) ?? Promise.resolve(forms.state(core.layout().family, core.store.textSizePct()) === 'held');
-    const asked = Promise.all([world.ask(level), formed]).then(([stands, held]) => core.landAnswer(stands && held));
+    // THE RIDE'S OWN PICTURES ARE ASKED AT THE PRESS, BESIDE THE LAND (the lead's ruling of Dec 5, 2026, 9:10 PM
+    // MT, row (c): "the icons are asked at the press beside the land"; MEASURED by the sheets builder: they
+    // were asked only when the land stood, and the first step waited for them after it). The list is the one
+    // the ride is told when it begins (src/app/ride-list.ts `startPictures`), so the telling finds each come
+    // or on its way and fetches none again. The ride begins when they have come or failed, with its land: no
+    // picture of the list is waited for after the land (a picture that failed is the kit's stand-in, as before,
+    // and refuses no ride).
+    const start = core.wantedStart();
+    const list = start === null ? [] : startPictures(start);
+    for (const address of list) kit.ask?.(address);
+    const pictured = kit.asked?.() ?? Promise.resolve();
+    const asked = Promise.all([world.ask(level), formed, pictured]).then(([stands, held]) => core.landAnswer(stands && held));
     pending.add(asked);
     void asked.finally(() => pending.delete(asked));
   };

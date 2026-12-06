@@ -2761,7 +2761,9 @@ try {
     const RIDE = 'menu.title.ride';
     /** The check's own patience, in ms: the Title, the asking, the first step. No number of the game. */
     const [TITLE_MS, ASK_MS, STEP_MS] = [20000, 30000, 60000];
-    const lands = packs.filter((pack) => pack !== 'ui' && pack !== 'common');
+    /** The folders of the built site that hold a pack.json and are no land's: the kit, the shared pack, the single pictures. */
+    const NOT_LANDS = ['ui', 'common', 'items', 'pictures'];
+    const lands = packs.filter((pack) => !NOT_LANDS.includes(pack));
     if (lands.length === 0) {
       console.log(`page-check: NOTE  ${name}: press: the built site holds no land's pack, so no land is waited for (OWED on this machine)`);
     } else {
