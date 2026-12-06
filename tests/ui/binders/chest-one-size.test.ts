@@ -42,7 +42,7 @@ import { rankCards, settings } from '../../../src/data/index';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { ChestOverlay, ChestPlace, DataId, Modules, Sim, State } from '../../../src/sim/index';
 import { find } from '../../../src/ui/bind';
-import { KEY_COLLECT, KEY_REDRAW, bind, chestOf, rewardRows, showMoment } from '../../../src/ui/binders/chest';
+import { KEY_COLLECT, KEY_REDRAW, bind, chestOf, rewardRows, showMoment, summaryMoment } from '../../../src/ui/binders/chest';
 import type { ShowPart } from '../../../src/ui/binders/chest';
 import { standInPart } from '../../../src/ui/compose';
 import { freshRunUi, runScreen } from '../../../src/ui/flow';
@@ -255,6 +255,8 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
         endsOn(state, overlay, way);
         const end = runScreen({ ...state, run: { ...state.run, overlay: { ...overlay, stage: SUMMARY } } }, freshRunUi()).moment ?? '';
         expect(summaries.has(end), `${family}${size}, a chest of ${n}, ${way}: the flow names ${end}`).toBe(true);
+        // The binder names the summary as the flow does.
+        expect(summaryMoment(state, overlay), `${family}${size}, a chest of ${n}, ${way}`).toBe(end);
         reached.add(end);
         showings++;
         const at = `${family}${size || ' at Text 100'}, a chest of ${n} to ${end}`;

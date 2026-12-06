@@ -8,7 +8,7 @@ import rules from '../../data/ui/rules.json';
 import { isRankTarget } from '../../sim/cards/hand';
 import type { ChestOverlay, DataId, State } from '../../sim/contract/index';
 import { bindHud, byKey, count, each, find, kids, setText } from '../bind';
-import type { Binder } from '../bind';
+import type { BindContext, Binder } from '../bind';
 import { bodyLines, relicTags } from '../card-lines';
 import type { Line } from '../card-lines';
 import type { RunUi } from '../flow';
@@ -817,9 +817,10 @@ function bindShowItems(elements: LayoutElement[], overlay: ChestOverlay, rewards
 // piece's own shape, on one foot line, are therefore one chest: the body as wide, the lid rising over it.
 
 /** The summaries' files (src/ui/flow.ts `runScreen` names the one that stands). */
-const SUMMARIES = ['chest_summary_one', 'chest_summary_no_redraw', 'chest_summary_redraw_0', 'chest_summary_redraw_1', 'chest_overflow', 'chest_war_chest'] as const;
+const [SUMMARY_ONE, SUMMARY_PLAIN, SUMMARY_DIM, SUMMARY_PAYS, SUMMARY_MOST] = ['chest_summary_one', 'chest_summary_no_redraw', 'chest_summary_redraw_0', 'chest_overflow', 'chest_war_chest'] as const;
 /** The composed file whose foot holds two buttons side by side: its gap is the gap under the chest's foot. */
 const PAIR_FILE = 'chest_summary_redraw_1';
+const SUMMARIES = [SUMMARY_ONE, SUMMARY_PLAIN, SUMMARY_DIM, PAIR_FILE, SUMMARY_PAYS, SUMMARY_MOST] as const;
 /** Every composed moment a chest may stand on, from its landing to COLLECT. */
 const CHEST_MOMENTS: readonly string[] = [...new Set([...Object.values(PARTS), ...PEAKS, ...SUMMARIES])];
 const LANDING = PARTS.lands;
@@ -897,10 +898,10 @@ function oneChest(elements: LayoutElement[], file: LayoutFile, sibling: ((moment
 /**
  * The opened chest is drawn whole and clear, or not at all (research/round7/compose/look/chest/RULES.md l.125,
  * rule 21: "it is never drawn half hidden"). The cards may lie over the open top (the ruling's way B).
- * PICK (no line says how much of the chest a card may cover): the chest is not drawn where the half of its
+ * PICK (no line says how much of the chest a card may cover): the chest is half hidden where the half of its
  * box or more lies under what is drawn after it with words of the text table (a card, the cards' window, the
- * note, the gold, a button); it is drawn wherever less does. A stand-in for a painting the build does not
- * hold says words of its own and none of the table: it hides no chest.
+ * note, the gold, a button). A stand-in for a painting the build does not hold says words of its own and none
+ * of the table: it hides no chest.
  */
 function halfHidden(elements: LayoutElement[], chest: LayoutElement): boolean {
   const [left, top, wide, high] = boxOf(chest) as [number, number, number, number];
@@ -920,11 +921,56 @@ function halfHidden(elements: LayoutElement[], chest: LayoutElement): boolean {
   return under * HALF >= wide * high - HAIR;
 }
 
-export const bind: Binder = (elements, { state, file, ui, sibling }) => {
-  if (state === null) return;
+/**
+ * The summary a chest's showing ends on, by the words the flow names it with (src/ui/flow.ts `runScreen`, which
+ * is not this builder's file: tests/ui/binders/chest-one-size.test.ts holds the two equal).
+ */
+export function summaryMoment(state: State, overlay: ChestOverlay): string {
+  const form = summaryForm(state, overlay);
+  if (form === 'five') return SUMMARY_MOST;
+  if (form === 'overflow') return SUMMARY_PAYS;
+  const one = overlay.places.length <= 1;
+  if (!state.meta.start.purchases.chestRedraw) return one ? SUMMARY_ONE : SUMMARY_PLAIN;
+  if (redrawDim(state, overlay) !== null) return SUMMARY_DIM;
+  return one ? SUMMARY_ONE : PAIR_FILE;
+}
+
+/**
+ * A CHEST IS DRAWN THROUGH ITS WHOLE SHOWING OR NOT AT ALL (the lead's ruling of Dec 6, 2026, 7:23 AM MT: "A
+ * chest that stands on the calm frame and the summary and is gone at its peak reads as a flicker ...; rule 21
+ * and way B are kept, they are judged once a showing and not a frame. ... the chest KEEPS ITS CALM BOX through
+ * the peak (the burst plays at that box, nothing grows); only if the calm box itself lies half or more under
+ * the cards is the chest not drawn, and then on no frame of that showing").
+ * The chest has one box from its landing to COLLECT (`oneChest`), so the calm box is the peak's and the
+ * summary's too.
+ * PICK (the ruling names no frame to judge on; under a peak's cards the one box lies half hidden in 4 files of
+ * 204, and on a landing nothing lies over it): the showing is judged where the chest rests under its cards, on
+ * the summary the flow names for it, this file's own where it is the summary. The chest is drawn on every file
+ * of the showing that holds one where the summary's file holds none, or has not come yet (the page lays the
+ * screen again when it has).
+ */
+function hiddenAtRest(elements: LayoutElement[], stand: LayoutElement, ctx: BindContext): boolean {
+  if (find(ctx.file.elements, (el) => el.text_key === KEY_COLLECT) !== null) return halfHidden(elements, stand);
+  const overlay = ctx.state === null ? null : chestOf(ctx.state);
+  const end = overlay === null ? null : ctx.sibling?.(summaryMoment(ctx.state!, overlay)) ?? null;
+  if (end === null) return false;
+  const rest = structuredClone(end.elements);
+  const chest = lay(rest, { ...ctx, file: end });
+  return chest !== null && halfHidden(rest, chest);
+}
+
+export const bind: Binder = (elements, ctx) => {
+  const stand = lay(elements, ctx);
+  // Said last, when everything over the chest stands.
+  if (stand !== null) stand.hidden = hiddenAtRest(elements, stand, ctx);
+};
+
+/** The file bound, all but whether its chest is drawn; the chest it holds, or null. */
+function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContext): LayoutElement | null {
+  if (state === null) return null;
   bindHud(elements, state);
   const overlay = chestOf(state);
-  if (overlay === null) return;
+  if (overlay === null) return null;
   // The chest at its one size and on its one foot line, before the cards are laid over it.
   const stand = oneChest(elements, file, sibling);
   const chest = state.field.chests.find((c) => c.id === overlay.chestId);
@@ -989,6 +1035,5 @@ export const bind: Binder = (elements, { state, file, ui, sibling }) => {
   for (const el of [...byKey(elements, REDRAW_DIM_USED), ...byKey(elements, REDRAW_DIM_NONE)]) {
     if (dim === null) el.hidden = true; else el.text_key = dim;
   }
-  // The chest is drawn whole and clear enough, or not at all: said last, when everything over it stands.
-  if (stand !== null) stand.hidden = halfHidden(elements, stand);
-};
+  return stand;
+}
