@@ -360,8 +360,23 @@ export function packOf(level: string): string {
 
 /** What `install` gives the app. */
 export interface WorldDoor {
-  /** The shared pack's load: true once it stands, false where there is none (and under Node). Never rejects. */
+  /**
+   * The shared pack's first asking: true once it stands, false where there is none, where it did not come, and
+   * under Node. Never rejects. A READ OF IT ASKS for the shared pack where no one has (`install` asks nothing
+   * itself, see `common`): the one who awaits it after `install` waits as before the word. One promise.
+   */
   readonly ready: Promise<boolean>;
+  /**
+   * THE WORD FOR THE SHARED PACK (the lead's ruling of Dec 6, 2026, 12:49 AM MT; agreed with the apps builder
+   * by mail, 12:48 to 12:52 AM): ask for the shared pack now. `install` asks nothing of the net: the page's
+   * entry calls this when the Title stands, so the Title does not wait for pictures it does not draw
+   * (MEASURED: 3.8 MB of the first load). True once it stands; false where the door's list holds none, where
+   * it did not come (the fault is named once in `faults()`; the next call asks anew) and under Node. Never
+   * throws, never rejects. One asking however often it is called: a load on its way is joined, a pack that
+   * stands answers true at once. A level's `enter` asks for it where no one has, waits for it and counts its
+   * files in `coming`; `warm` and `ahead` leave it alone, as before.
+   */
+  common?(): Promise<boolean>;
   /**
    * Load the land of a level (`LA1.1`, or the land's code). Answers true once its pictures stand and the scene
    * draws them; false where the land has no pack (no file is asked for then), where the load failed, and under
@@ -425,7 +440,7 @@ export interface WorldDoor {
 
 /**
  * The one call of the app (R8), at boot, before the first level is shown: names the painters of the floor, of
- * the bodies and the giants, of the effects, of the rider and of the marks on the ground, and loads the shared pack. Then `enter(level)` at a level's start, awaited before the scene is
+ * the bodies and the giants, of the effects, of the rider and of the marks on the ground. It asks nothing of the net: the shared pack is asked for by `common()`, by a read of `ready`, or by the first `enter`. Then `enter(level)` at a level's start, awaited before the scene is
  * shown, and `leave(level)` at its end. With no pack on disk nothing is registered and the game plays on its
  * stand-ins. Called twice it names the same lines again and loads nothing twice. `packs` is the list of the
  * packs that lie at `base` (the game's: what `npm run art` wrote); a pack that is not on it is never asked for.
@@ -462,19 +477,33 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   /** The files asked of the net ahead of their load (`warm`, `ahead`), and the packs' lists `warm` asked for, by the pack's folder. */
   const fetched = new Set<string>();
   const lists = new Map<string, Promise<PackJson | null>>();
-  const ready = quiet(SHARED);
-  // the field's painted numbers (the marks' painter, kit/REQUESTS.md R40): named once the shared pack stands,
-  // and only where it holds the kit's digits; else the scene's stand-in digits show
-  void ready.then((stood) => { if (stood) installField(); });
+  /** The first asking of the shared pack (`ready`), and whether the field's numbers are named. */
+  let first: Promise<boolean> | null = null;
+  let field = false;
+  /**
+   * Ask for the shared pack: a load on its way is joined and a pack that stands answers true, so it is one
+   * asking however often it is called; one that did not come is asked for anew. `install` asks nothing itself.
+   */
+  const shared = (tally: Tally | null = null): Promise<boolean> => {
+    const asked = quiet(SHARED, null, null, tally).then((stood) => {
+      // the field's painted numbers (the marks' painter, kit/REQUESTS.md R40): named once the shared pack stands,
+      // and only where it holds the kit's digits; else the scene's stand-in digits show
+      if (stood && !field) { field = true; installField(); }
+      return stood;
+    });
+    first ??= asked;
+    return asked;
+  };
   return {
-    ready,
+    get ready() { return first ?? shared(); },
+    common: () => shared(),
     enter: (level, shown) => {
       const land = packOf(level);
       const parts: { tally: Tally; from: number }[] = [];
       asking = { level, parts };
       // the land's own load asks for its list now: the warming's is let go
       lists.delete(`${base}${land}/`);
-      const common = entered(SHARED) ? true : quiet(SHARED, null, null, countOf(SHARED, parts));
+      const common = entered(SHARED) ? true : shared(countOf(SHARED, parts));
       return Promise.all([common, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts))]).then(([, stood]) => stood);
     },
     leave: (level) => {

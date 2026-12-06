@@ -7,6 +7,15 @@
 //   --in 2           how far inside the wall the goal lies, in L        --lower   the wall of the greater y
 //   --near 0.3       how near the goal the ride ends, in L              --seconds 40   the most seconds of the rules' clock
 //   --wait 0         then stand for so many seconds of the rules' clock (what falls lies where it fell)
+//   --mark [share]   the stand of --wait ends at the first tick at which an enemy's danger mark in its tell reaches
+//                    past the wall's line (O1348: "a still when a danger mark falls on a wall's foot") by --past L
+//                    (default 0.3) or more, once that share of its tell has run (default 0.6; the tell counted
+//                    from the tick the stand first saw the mark) and its middle stands inside the view's width.
+//                    FACTS says which mark (`mark`), or none and the nearest any came (`nearest`).
+//   --round T,R      before the ride to the goal, a ring of radius R L ridden until the rules' clock reads T s (its
+//                    middle R and a length more inside the wall than the goal): the level's later bodies come
+//   --patrol L       the stand of --wait is a ride back and forth along the wall, L to each side of the goal, the
+//                    goal's own length inside it (a knight who stands is dead before a later body's mark falls)
 //   --side           the wall of the least x: the goal lies --in inside it, --along from the start along y
 //   --name <word>    a word in the files' names (two rides of one level)
 //   --seed 20261202  --row computer   --out out/work/floors/game-still   --interface off (the field alone, too)
@@ -35,11 +44,16 @@ const seconds = typeof a.seconds === 'string' ? Number(a.seconds) : 40;
 const lower = Boolean(a.lower);
 const side = Boolean(a.side);
 const wait = typeof a.wait === 'string' ? Number(a.wait) : 0;
+/** --mark: the share of a mark's tell that has run when the stand ends; -1 where no mark is waited for. */
+const markShare = a.mark ? (typeof a.mark === 'string' ? Number(a.mark) : 0.6) : -1;
+const past = typeof a.past === 'string' ? Number(a.past) : 0.3;
+const [roundS, roundL] = typeof a.round === 'string' ? a.round.split(',').map(Number) : [0, 0];
+const patrol = typeof a.patrol === 'string' ? Number(a.patrol) : 0;
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/game-still';
 const NEEDS = ['startRun', 'gameState', 'queueInputs', 'advance', 'gamePng', 'run', 'layout'];
 
 /** The ride, in the page: steer at the goal, a step at a time; the same answers to an open reward as the walls' dev page gives. */
-const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS, sideWall]) => {
+const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS, sideWall, markAt, pastL, ringS, ringL, patrolL]) => {
   const show = window.showcase;
   const answer = (state, overlay) => {
     if (state.run.gateTick < overlay.inputFrom) return [];
@@ -53,31 +67,82 @@ const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS, sideWall]) => {
   const bound = low ? first.field.bounds.y1 : first.field.bounds.y0;
   if (bound === null) throw new Error('the legal ground has no such wall');
   const goal = sideWall ? { x: first.field.bounds.x0 + inY, y: first.rider.pos.y + alongX } : { x: first.rider.pos.x + alongX, y: low ? bound - inY : bound + inY };
+  const steerAt = (gx, gy) => { const d = Math.hypot(gx, gy) || 1; return { type: 'steer', x: Math.round((gx / d) * grid) + 0, y: Math.round((gy / d) * grid) + 0 }; };
+  // --round: a ring by the goal, inside the wall, until the clock reads ringS (the way the clock's hand turns on the screen).
+  if (ringS > 0) {
+    const mid = sideWall ? { x: goal.x + ringL + 1, y: goal.y } : { x: goal.x, y: low ? goal.y - ringL - 1 : goal.y + ringL + 1 };
+    for (let steps = 0; steps < 2 * ringS * hz; steps++) {
+      const state = show.gameState();
+      if (state === null || state.run.end !== null || state.clock.tick >= ringS * hz) break;
+      const p = state.rider.pos;
+      const ahead = Math.atan2(p.y - mid.y, p.x - mid.x) + 0.08 * 2 * Math.PI;
+      const overlay = state.run.overlay;
+      const inputs = overlay === null ? [steerAt(mid.x + ringL * Math.cos(ahead) - p.x, mid.y + ringL * Math.sin(ahead) - p.y)] : answer(state, overlay);
+      show.queueInputs(inputs.map((i) => ({ ...i, tick: 0 })));
+      show.advance(1);
+    }
+  }
   let end = 'stepCap';
-  for (let steps = 0; steps < 2 * maxS * hz; steps++) {
+  for (let steps = 0; steps < 2 * (maxS + ringS) * hz; steps++) {
     const state = show.gameState();
     if (state === null || state.run.end !== null) { end = 'runOver'; break; }
     const p = state.rider.pos;
     const left = Math.hypot(goal.x - p.x, goal.y - p.y);
     if (left <= nearL) { end = 'reached'; break; }
-    if (state.clock.tick >= maxS * hz) { end = 'clock'; break; }
+    if (state.clock.tick >= (maxS + ringS) * hz) { end = 'clock'; break; }
     const overlay = state.run.overlay;
     const inputs = overlay === null ? [{ type: 'steer', x: Math.round(((goal.x - p.x) / left) * grid) + 0, y: Math.round(((goal.y - p.y) / left) * grid) + 0 }] : answer(state, overlay);
     show.queueInputs(inputs.map((i) => ({ ...i, tick: 0 })));
     show.advance(1);
   }
   // Then stand for `waitS` seconds of the rules' clock (no steer), answering an open reward as above: what falls lies where it fell.
+  // How far a hazard's shape reaches past the wall's line, in L (under 0: it does not reach it). A sector is read
+  // at its middle, its two corners and along its arc; a box is not read (no mark of the first land's regulars is one).
+  const reach = (shape) => {
+    const pts = [];
+    if (shape.kind === 'circle') pts.push([shape.x - shape.r, shape.y - shape.r], [shape.x + shape.r, shape.y + shape.r]);
+    else if (shape.kind === 'ring') pts.push([shape.x - shape.rOuter, shape.y - shape.rOuter], [shape.x + shape.rOuter, shape.y + shape.rOuter]);
+    else if (shape.kind === 'capsule') pts.push([Math.min(shape.x0, shape.x1) - shape.r, Math.min(shape.y0, shape.y1) - shape.r], [Math.max(shape.x0, shape.x1) + shape.r, Math.max(shape.y0, shape.y1) + shape.r]);
+    else if (shape.kind === 'sector') { for (let k = 0; k <= 16; k++) { const t = shape.dir - shape.halfAngle + (2 * shape.halfAngle * k) / 16; pts.push([shape.x + shape.rOuter * Math.cos(t), shape.y + shape.rOuter * Math.sin(t)], [shape.x + shape.rInner * Math.cos(t), shape.y + shape.rInner * Math.sin(t)]); } }
+    else return -1;
+    const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+    return sideWall ? first.field.bounds.x0 - Math.min(...xs) : low ? Math.max(...ys) - bound : bound - Math.min(...ys);
+  };
+  const firstSeen = new Map();
+  let turn = 1;
+  let mark = null;
+  /** The farthest any enemy's mark in its tell reached toward (under 0) or past the wall's line during the stand. */
+  let nearest = null;
   const until = show.gameState().clock.tick + waitS * hz;
   for (let steps = 0; steps < 2 * waitS * hz && show.gameState().clock.tick < until && show.gameState().run.end === null; steps++) {
     const state = show.gameState();
+    if (markAt >= 0) {
+      for (const h of state.hazards) {
+        if (!firstSeen.has(h.id)) firstSeen.set(h.id, state.clock.tick);
+        if (h.owner !== 'enemies' || h.phase !== 'tell') continue;
+        const from = firstSeen.get(h.id);
+        const over = reach(h.shape);
+        if (nearest === null || over > nearest.pastTheLineL) nearest = { attack: h.attack, kind: h.shape.kind, tick: state.clock.tick, pastTheLineL: over };
+        const v = state.view;
+        const inWidth = sideWall ? Math.abs(h.shape.y - v.y) < v.h / 2 : Math.abs(h.shape.x - v.x) < v.w / 2;
+        if (over >= pastL && inWidth && h.liveAt > from && (state.clock.tick - from) / (h.liveAt - from) >= markAt) { mark = { id: h.id, attack: h.attack, shape: { ...h.shape }, phase: h.phase, firstSeen: from, liveAt: h.liveAt, endAt: h.endAt, pastTheLineL: over, tellShare: (state.clock.tick - from) / (h.liveAt - from) }; break; }
+      }
+      if (mark !== null) break;
+    }
     const overlay = state.run.overlay;
-    const inputs = overlay === null ? [{ type: 'steer', x: 0, y: 0 }] : answer(state, overlay);
+    // --patrol: back and forth along the wall about the goal, held at the goal's length inside it.
+    const p = state.rider.pos;
+    const s = sideWall ? p.y - goal.y : p.x - goal.x;
+    if (s > patrolL) turn = -1;
+    if (s < -patrolL) turn = 1;
+    const walk = sideWall ? steerAt(goal.x - p.x, turn * 2) : steerAt(turn * 2, goal.y - p.y);
+    const inputs = overlay === null ? [patrolL > 0 ? walk : { type: 'steer', x: 0, y: 0 }] : answer(state, overlay);
     show.queueInputs(inputs.map((i) => ({ ...i, tick: 0 })));
     show.advance(1);
   }
   const s = show.gameState();
   return {
-    end, goal, tick: s.clock.tick, step: s.run.gateTick, clockS: s.clock.tick / hz, enemies: s.enemies.length, overlay: s.run.overlay === null ? null : s.run.overlay.kind,
+    end, goal, mark, nearest, hp: s.rider.hp, runEnd: s.run.end === null ? null : s.run.end.route, tick: s.clock.tick, step: s.run.gateTick, clockS: s.clock.tick / hz, enemies: s.enemies.length, overlay: s.run.overlay === null ? null : s.run.overlay.kind,
     rider: { x: s.rider.pos.x, y: s.rider.pos.y }, view: { x: s.view.x, y: s.view.y, w: s.view.w, h: s.view.h, zoom: s.view.zoom, hudTop: s.view.base.hudTop }, bounds: { ...s.field.bounds },
     gates: (s.field.solids ?? []).filter((q) => q.class === 'gate').map((q) => ({ id: q.id, x: q.shape.x, y: q.shape.y })),
     gems: s.field.gems.map((q) => ({ id: q.id, x: q.pos.x, y: q.pos.y, tier: q.tier })),
@@ -109,7 +174,8 @@ try {
       // (setWindow: the run rests, then the app sends its `view` input with the strip's depth). Without it the
       // camera holds a square at the wall and a wide window never shows the wall at all (MEASURED, Dec 4).
       await p.page.evaluate((name) => window.game.setWindow(name), win.name);
-      const ride = await p.page.evaluate(RIDE, [along, inside, near, seconds, lower, grid, hz, wait, side]);
+      const ride = await p.page.evaluate(RIDE, [along, inside, near, seconds, lower, grid, hz, wait, side, markShare, past, roundS, roundL, patrol]);
+      if (markShare >= 0) console.log(`game still: ${win.name}: ${ride.mark === null ? `NO mark reached past the wall's line within the stand (the nearest: ${JSON.stringify(ride.nearest)})` : `the mark "${ride.mark.attack}" (${ride.mark.shape.kind}) reaches ${ride.mark.pastTheLineL.toFixed(2)} L past the wall's line at ${(ride.mark.tellShare * 100).toFixed(0)} percent of its tell`}; the knight's health ${ride.hp}, the run ${ride.runEnd ?? 'goes on'}`);
       for (const on of a.interface === 'off' ? [true, false] : [true]) {
         const bytes = pngBytes(await p.page.evaluate((o) => window.showcase.gamePng({ interface: o }), on));
         const name = `game-${level}-${typeof a.name === 'string' ? `${a.name}-` : ''}${lower ? 'lower-' : ''}${win.name}${on ? '' : '-plain'}.png`;

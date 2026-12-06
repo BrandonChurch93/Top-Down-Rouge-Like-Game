@@ -4,7 +4,8 @@
   "size": {
     "px": 360,
     "setting": "prop_small_radius_L",
-    "times": 2
+    "times": 2,
+    "closer": "field_zoom_start"
   },
   "anchor": "centre",
   "stand": {

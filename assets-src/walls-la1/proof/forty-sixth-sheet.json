@@ -1,0 +1,162 @@
+{
+ "made": "python3 assets-src/walls-la1/proof46.py",
+ "tree": "83ef2bb8439fadb8f77f2fe34f7c5791d2d353f8",
+ "the_stills_tree": "83ef2bb8439fadb8f77f2fe34f7c5791d2d353f8",
+ "main": "054cb0eab64119687111e5304adfd9751b198574",
+ "the_datas_start_of_the_view": 1,
+ "the_stills_made_by": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright,ipad,phoneSideways --in 0.8 --round 58,5.5 --patrol 8 --wait 25 --mark --name mark --out out/work/floors/mark-foot",
+ "seed": 20261202,
+ "level": "LA1.3",
+ "windows": {
+  "wide": {
+   "file": "game-LA1.3-mark-wide.png",
+   "sha256": "c3d59fa1b150b04dc5895920cca21463c5789fc8d32ed48d4bf633d4a9217b60",
+   "tick": 4148,
+   "clock_s": 69.13,
+   "the_knights_health": 20.5,
+   "the_run_goes_on": true,
+   "the_view": {
+    "x": 4.996365685280797,
+    "y": -16.238,
+    "w": 24,
+    "h": 13.5,
+    "zoom": 1,
+    "hudTop": 2.594
+   },
+   "px_to_one_L": 80.0,
+   "the_walls_line_by_the_pages_view_row": 399.04,
+   "the_band_rows": [
+    303,
+    398
+   ],
+   "pale_px_in_the_band": 472,
+   "pale_px_in_the_band_outside_the_lines_columns": 0,
+   "the_lines_columns": [
+    1157,
+    1341
+   ],
+   "columns_with_paint": 185,
+   "the_paint_begins_at_row": 399,
+   "pale_px_over_the_walls_face": 476,
+   "the_lines_highest_row": 363,
+   "the_line_over_the_walls_face_px": 36,
+   "the_line_over_the_walls_face_L": 0.45,
+   "the_line_over_the_wall_from_col_to_col": [
+    1157,
+    1341
+   ]
+  },
+  "phoneUpright": {
+   "file": "game-LA1.3-mark-phoneUpright.png",
+   "sha256": "22d329674fbb4d7ae9b8805854f0992125278d9b386c487222f1b74d5d7de582",
+   "tick": 4054,
+   "clock_s": 67.57,
+   "the_knights_health": 34.6,
+   "the_run_goes_on": true,
+   "the_view": {
+    "x": 4.643723741057287,
+    "y": -12.2055,
+    "w": 12.225,
+    "h": 26.503,
+    "zoom": 1,
+    "hudTop": 5.957
+   },
+   "px_to_one_L": 96.44,
+   "the_walls_line_by_the_pages_view_row": 719.17,
+   "the_band_rows": [
+    603,
+    718
+   ],
+   "pale_px_in_the_band": 1015,
+   "pale_px_in_the_band_outside_the_lines_columns": 0,
+   "the_lines_columns": [
+    230,
+    513
+   ],
+   "columns_with_paint": 281,
+   "the_paint_begins_at_row": 720,
+   "pale_px_over_the_walls_face": 1023,
+   "the_lines_highest_row": 624,
+   "the_line_over_the_walls_face_px": 96,
+   "the_line_over_the_walls_face_L": 1.0,
+   "the_line_over_the_wall_from_col_to_col": [
+    230,
+    513
+   ]
+  },
+  "ipad": {
+   "file": "game-LA1.3-mark-ipad.png",
+   "sha256": "781be75fb7f1ffb419fc9004bcd613d1d22d38a9c8d41b3ad7ac24e490ce71a8",
+   "tick": 4120,
+   "clock_s": 68.67,
+   "the_knights_health": 45.2,
+   "the_run_goes_on": true,
+   "the_view": {
+    "x": 7.229225429290391,
+    "y": -15.725,
+    "w": 20.785,
+    "h": 15.588,
+    "zoom": 1,
+    "hudTop": 3.207
+   },
+   "px_to_one_L": 98.53,
+   "the_walls_line_by_the_pages_view_row": 543.84,
+   "the_band_rows": [
+    425,
+    542
+   ],
+   "pale_px_in_the_band": 0
+  },
+  "phoneSideways": {
+   "file": "game-LA1.3-mark-phoneSideways.png",
+   "sha256": "15cc01ac02e98992b141a6c7ad0ae631118e137e92937b30b52757ac5fb40ee3",
+   "tick": 3918,
+   "clock_s": 65.3,
+   "the_knights_health": 29.8,
+   "the_run_goes_on": true,
+   "the_view": {
+    "x": -4.249359419693881,
+    "y": -17.0895,
+    "w": 26.503,
+    "h": 12.225,
+    "zoom": 1,
+    "hudTop": 2.94
+   },
+   "px_to_one_L": 96.44,
+   "the_walls_line_by_the_pages_view_row": 501.69,
+   "the_band_rows": [
+    385,
+    500
+   ],
+   "pale_px_in_the_band": 810,
+   "pale_px_in_the_band_outside_the_lines_columns": 0,
+   "the_lines_columns": [
+    983,
+    1225
+   ],
+   "columns_with_paint": 243,
+   "the_paint_begins_at_row": 500,
+   "pale_px_over_the_walls_face": 810,
+   "the_lines_highest_row": 424,
+   "the_line_over_the_walls_face_px": 76,
+   "the_line_over_the_walls_face_L": 0.79,
+   "the_line_over_the_wall_from_col_to_col": [
+    983,
+    1225
+   ]
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - A fault on main - A danger mark's pale line runs over the map's wall, the game's own still, main 054cb0ea - forty-sixth sheet - 1976x3238.jpg",
+   "bytes": 2079330,
+   "quality": 92,
+   "size": [
+    1976,
+    3238
+   ]
+  }
+ ],
+ "fault": "1. VISIBLE SEAM OR EDGE: the mark's thin pale line runs on as an arc over the stone of the wall's face, where no ground is and no knight can stand; the mark's paint and its dark edge end rightly at the wall's foot, so the arc hangs on the wall alone (the fault this sheet is for; not the floors'). 2. VISIBLE SEAM OR EDGE: the mark's paint ends at the wall in one straight row; where the wall's foot holds tufts of grass they lie under the paint and the cut reads as ruled with a ruler. 3. ONE THING READS AS ANOTHER: left of the mark, where the knight fights, pale bars with dark rims fly about him and read as stand-in shapes, not as splinters or sparks (the effects', not mine). 4. EMPTY OR UNFINISHED AREA: the ground beyond the wall is dark and bare above the wall's top but for a few stones. 5. ONE THING READS AS ANOTHER: the mark shown is not the mark my ride's page named: the page waited for a mark whose own circle reaches past the wall's line (a Dead Fuse at the knight, under his effects, not read as a mark on this still); the circle seen is another Sapper's beside him.",
+ "seen": "The wide window at 100 percent and the wall's foot at 300 percent. The mark's red paint, its inner rings and its dark edge stop at the wall's foot; its outer pale line goes on over the wall's lowest courses as a thin pink arc. The same is seen in the upright and the sideways phone (measured above, not shown); in the iPad's still no mark reached the wall at the tick it was made."
+}

@@ -3,7 +3,7 @@
 # sheet side at most	4096 px
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded	bytes_kept
-base	assets/common/common-0.webp	2048	1608	13172736	0
+base	assets/common/common-0.webp	2048	1812	14843904	0
 asked	assets/items/blight_curse.webp	354	432	611712	64140
 asked	assets/items/cathedral_of_dawn.webp	432	432	746496	67142
 asked	assets/items/censer.webp	326	414	539856	53328
@@ -66,26 +66,28 @@ LA1	assets/la1/la1-10.webp	2048	532	4358144	0
 LA1	assets/la1/la1-11.webp	1024	216	884736	0
 LA1	assets/la1/la1-12.webp	64	1608	411648	0
 LA1	assets/la1/la1-13.webp	2048	2036	16678912	0
-LA1	assets/la1/la1-14.webp	2048	2020	16547840	0
+LA1	assets/la1/la1-14.webp	2048	2008	16449536	0
 LA1	assets/la1/la1-15.webp	512	508	1040384	0
-LA1	assets/la1/la1-16.webp	512	332	679936	0
-LA1	assets/la1/la1-17.webp	1024	1340	5488640	0
-LA1	assets/la1/la1-18.webp	2048	1348	11042816	0
-LA1	assets/la1/la1-19.webp	2048	1120	9175040	0
+LA1	assets/la1/la1-16.webp	2048	1488	12189696	0
+LA1	assets/la1/la1-17.webp	512	332	679936	0
+LA1	assets/la1/la1-18.webp	1024	1340	5488640	0
+LA1	assets/la1/la1-19.webp	2048	1348	11042816	0
 LA1	assets/la1/la1-2.webp	1094	1094	4787344	0
-LA1	assets/la1/la1-20.webp	1024	1640	6717440	0
-LA1	assets/la1/la1-21.webp	2048	1240	10158080	0
-LA1	assets/la1/la1-22.webp	2048	1044	8552448	0
-LA1	assets/la1/la1-23.webp	1024	740	3031040	0
-LA1	assets/la1/la1-24.webp	2048	1204	9863168	0
-LA1	assets/la1/la1-25.webp	512	396	811008	0
-LA1	assets/la1/la1-26.webp	2048	1300	10649600	0
-LA1	assets/la1/la1-27.webp	128	1192	610304	0
-LA1	assets/la1/la1-28.webp	2048	1420	11632640	0
-LA1	assets/la1/la1-29.webp	256	912	933888	0
+LA1	assets/la1/la1-20.webp	2048	1120	9175040	0
+LA1	assets/la1/la1-21.webp	1024	1640	6717440	0
+LA1	assets/la1/la1-22.webp	2048	1240	10158080	0
+LA1	assets/la1/la1-23.webp	2048	1044	8552448	0
+LA1	assets/la1/la1-24.webp	1024	740	3031040	0
+LA1	assets/la1/la1-25.webp	2048	1204	9863168	0
+LA1	assets/la1/la1-26.webp	2048	1252	10256384	0
+LA1	assets/la1/la1-27.webp	512	396	811008	0
+LA1	assets/la1/la1-28.webp	2048	1300	10649600	0
+LA1	assets/la1/la1-29.webp	128	1192	610304	0
 LA1	assets/la1/la1-3.webp	512	1104	2260992	0
-LA1	assets/la1/la1-30.webp	512	780	1597440	0
-LA1	assets/la1/la1-31.webp	512	724	1482752	0
+LA1	assets/la1/la1-30.webp	2048	1420	11632640	0
+LA1	assets/la1/la1-31.webp	256	912	933888	0
+LA1	assets/la1/la1-32.webp	512	780	1597440	0
+LA1	assets/la1/la1-33.webp	512	724	1482752	0
 LA1	assets/la1/la1-4.webp	2048	1260	10321920	0
 LA1	assets/la1/la1-5.webp	256	552	565248	0
 LA1	assets/la1/la1-6.webp	2048	964	7897088	0
@@ -341,11 +343,11 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # window	ipad	1 files	12.6 MB	counted: the heaviest
 # window	sideways_phone	1 files	7.7 MB	in no sum
 # window	upright_phone	1 files	7.7 MB	in no sum
-# sum	base	115 files	72.3 MB
+# sum	base	115 files	74.0 MB
 # sum	over	34 files	21.4 MB
 # sum	asked	56 files	36.3 MB
 # sum	menus	77 files	58.9 MB
-# sum	LA1	32 files	190.9 MB
+# sum	LA1	34 files	213.3 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
 # sum	LA4	3 files	23.5 MB
@@ -353,17 +355,17 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
-# level	LA1	LA1.10	143.5 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 190.9 MB whole
+# level	LA1	LA1.10	143.4 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 213.3 MB whole
 # level	LA4	LA4.4	10.1 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 23.5 MB whole
 # level	LA5	LA5.1	9.0 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 22.4 MB whole
 # kept	the files of the menus, as fetched	80 files	13.2 MB
 # kept	the files marked over, as fetched	34 files	3.0 MB
 # kept	the files marked asked, as fetched	56 files	3.5 MB
 # page	the textures the page makes itself, as the played check measured them (pipeline/PICTURE-MEMORY.page.json)	with the menus shown 27.8 MB (ipad)	in a ride 2.2 MB (phoneSideways)
-# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10	295.4 MB	of 300 MB
+# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10	297.0 MB	of 300 MB
 # played	what a ride begun after the menus were shown holds beside its land's own sheets at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 106.9 MB at end_run_confirm/end_run_confirm, ipad 113.4 MB at chest/chest_lands, phoneUpright 118.4 MB at leave_prompt/leave_prompt, phoneSideways 115.2 MB at end_run_confirm/end_run_confirm	NOT COUNTED: the canvas's own buffers, the browser's (wide 1920 by 1080 px, 8.3 MB a buffer, ipad 2048 by 1536 px, 12.6 MB a buffer, phoneUpright 1179 by 2556 px, 12.1 MB a buffer, phoneSideways 2556 by 1179 px, 12.1 MB a buffer, at 4 bytes a pixel; how many of them the browser holds is UNKNOWN)
-# played	judged: ipad 113.4 MB beside its land, with the heaviest land (LA1, its heaviest level LA1.10, 143.5 MB)	256.9 MB	of the tripwire of 290 MB
-# forecast	LA1	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.817 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
+# played	judged: ipad 113.4 MB beside its land, with the heaviest land (LA1, its heaviest level LA1.10, 143.4 MB)	256.8 MB	of the tripwire of 290 MB
+# forecast	LA1	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.815 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA1	MEASURED	ground	body-la1-castellan-vane-pikes, floor-la1, fx-keg, props-la1, walls-la1	156 frames	26.0 MB
 # forecast	LA1	MEASURED	bodies of the pack the plan's list does not name	body-la1-warchief-standard	8 frames	0.6 MB
 # forecast	LA1	MEASURED	regular	Boar Raider	46 frames	0.4 MB	body-la1-boar-raider
@@ -397,24 +399,24 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA1	MEASURED	giant	Giant Battering Rammer	70 frames	8.1 MB	body-la1-giant-battering-rammer
 # forecast	LA1	MEASURED	boss	Siege-Breaker Ogre	106 frames	8.5 MB	body-la1-siege-breaker-ogre
 # forecast	LA1	MEASURED	boss	Brigand Quarrelmaster	46 frames	3.6 MB	body-la1-brigand-quarrelmaster
-# forecast	LA1	FORECAST	boss	Fox Plunder-Rider	79 frames	6.1 to 9.1 MB	as Siege-Breaker Ogre, Brigand Quarrelmaster, Battlement Gargoyle, Skull-Banner Warchief, at 1.85 L
-# forecast	LA1	FORECAST	boss	Powder-Badger	79 frames	6.1 to 9.1 MB	as Siege-Breaker Ogre, Brigand Quarrelmaster, Battlement Gargoyle, Skull-Banner Warchief, at 1.85 L
+# forecast	LA1	MEASURED	boss	Fox Plunder-Rider	108 frames	9.9 MB	body-la1-fox-plunder-rider
+# forecast	LA1	MEASURED	boss	Powder-Badger	90 frames	8.2 MB	body-la1-powder-badger
 # forecast	LA1	MEASURED	boss	Battlement Gargoyle	80 frames	8.4 MB	body-la1-battlement-gargoyle
 # forecast	LA1	MEASURED	boss	Skull-Banner Warchief	84 frames	9.7 MB	body-la1-skull-banner-warchief
-# forecast	LA1	MEASURED	lord	Castellan Vane	186 frames	28.4 MB	body-la1-castellan-vane
-# forecast	LA1	FORECAST	whole	the frames 175.6 to 183.2 MB, 156.0 MB of them MEASURED	as sheets 215.0 to 224.2 MB
-# forecast	LA1	FORECAST	the land's own pack	the ground, the regulars, their elite forms and tougher forms, and the named elites	as sheets 103.1 to 105.0 MB
-# forecast	LA1	FORECAST	level 1	the land's own pack and Giant Boar Raider, Siege-Breaker Ogre	as sheets 122.3 to 124.2 MB	with the flash made at the draw 116.6 to 118.5 MB
-# forecast	LA1	FORECAST	level 2	the land's own pack and Giant Gargoyle Hound, Brigand Quarrelmaster	as sheets 114.0 to 115.9 MB	with the flash made at the draw 108.3 to 110.2 MB
-# forecast	LA1	FORECAST	level 3	the land's own pack and Siege-Breaker Ogre, Fox Plunder-Rider, Powder-Badger	as sheets 128.4 to 137.6 MB	with the flash made at the draw 122.7 to 132.0 MB
-# forecast	LA1	FORECAST	level 4	the land's own pack and Brigand Quarrelmaster, Giant Battering Rammer, Battlement Gargoyle	as sheets 127.7 to 129.6 MB	with the flash made at the draw 122.1 to 123.9 MB
-# forecast	LA1	FORECAST	level 5	the land's own pack and Powder-Badger, Battlement Gargoyle, Siege-Breaker Ogre	as sheets 131.3 to 136.8 MB	with the flash made at the draw 125.6 to 131.2 MB
-# forecast	LA1	FORECAST	level 6	the land's own pack and Fox Plunder-Rider, Brigand Quarrelmaster, Skull-Banner Warchief	as sheets 126.8 to 132.3 MB	with the flash made at the draw 121.1 to 126.7 MB
-# forecast	LA1	FORECAST	level 7	the land's own pack and Battlement Gargoyle, Fox Plunder-Rider, Powder-Badger	as sheets 128.4 to 137.6 MB	with the flash made at the draw 122.7 to 132.0 MB
-# forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 129.7 to 131.5 MB	with the flash made at the draw 124.0 to 125.9 MB
-# forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 132.8 to 138.3 MB	with the flash made at the draw 127.1 to 132.7 MB
+# forecast	LA1	MEASURED	lord	Castellan Vane	186 frames	28.2 MB	body-la1-castellan-vane
+# forecast	LA1	FORECAST	whole	the frames 181.4 to 182.9 MB, 173.9 MB of them MEASURED	as sheets 222.4 to 224.3 MB
+# forecast	LA1	FORECAST	the land's own pack	the ground, the regulars, their elite forms and tougher forms, and the named elites	as sheets 103.3 to 105.2 MB
+# forecast	LA1	FORECAST	level 1	the land's own pack and Giant Boar Raider, Siege-Breaker Ogre	as sheets 122.5 to 124.4 MB	with the flash made at the draw 116.8 to 118.7 MB
+# forecast	LA1	FORECAST	level 2	the land's own pack and Giant Gargoyle Hound, Brigand Quarrelmaster	as sheets 114.2 to 116.1 MB	with the flash made at the draw 108.5 to 110.4 MB
+# forecast	LA1	FORECAST	level 3	the land's own pack and Siege-Breaker Ogre, Fox Plunder-Rider, Powder-Badger	as sheets 136.0 to 137.9 MB	with the flash made at the draw 130.3 to 132.2 MB
+# forecast	LA1	FORECAST	level 4	the land's own pack and Brigand Quarrelmaster, Giant Battering Rammer, Battlement Gargoyle	as sheets 128.0 to 129.8 MB	with the flash made at the draw 122.3 to 124.2 MB
+# forecast	LA1	FORECAST	level 5	the land's own pack and Powder-Badger, Battlement Gargoyle, Siege-Breaker Ogre	as sheets 134.1 to 136.0 MB	with the flash made at the draw 128.5 to 130.3 MB
+# forecast	LA1	FORECAST	level 6	the land's own pack and Fox Plunder-Rider, Brigand Quarrelmaster, Skull-Banner Warchief	as sheets 131.7 to 133.6 MB	with the flash made at the draw 126.1 to 128.0 MB
+# forecast	LA1	FORECAST	level 7	the land's own pack and Battlement Gargoyle, Fox Plunder-Rider, Powder-Badger	as sheets 136.0 to 137.9 MB	with the flash made at the draw 130.3 to 132.2 MB
+# forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 129.9 to 131.8 MB	with the flash made at the draw 124.2 to 126.1 MB
+# forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 135.6 to 137.5 MB	with the flash made at the draw 130.0 to 131.9 MB
 # forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 160.1 to 162.0 MB	with the flash made at the draw 154.4 to 156.3 MB
-# forecast	LA1	FORECAST	the heaviest level, 10, beside the 151.9 MB this ledger counts beside a land	312.0 to 313.9 MB of 300 MB	with the flash made at the draw 306.4 to 308.2 MB of 300 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 153.6 MB this ledger counts beside a land	313.7 to 315.6 MB of 300 MB	with the flash made at the draw 308.0 to 309.9 MB of 300 MB
 # forecast	LA1	FORECAST	the heaviest level, 10, beside the 113.4 MB the played ride held beside its land (ipad)	273.5 to 275.4 MB of the tripwire of 290 MB	with the flash made at the draw 267.8 to 269.7 MB of the tripwire of 290 MB
 # forecast	LA4	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.802 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA4	MEASURED	ground		0 frames	0.0 MB
@@ -466,7 +468,7 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA4	FORECAST	level 8	the land's own pack and Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller
 # forecast	LA4	FORECAST	level 9	the land's own pack and Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals
 # forecast	LA4	FORECAST	level 10	the land's own pack and Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust
-# forecast	LA4	FORECAST	the heaviest level, 4, beside the 151.9 MB this ledger counts beside a land	162.0 MB of 300 MB	with the flash made at the draw 162.0 MB of 300 MB
+# forecast	LA4	FORECAST	the heaviest level, 4, beside the 153.6 MB this ledger counts beside a land	163.7 MB of 300 MB	with the flash made at the draw 163.7 MB of 300 MB
 # forecast	LA4	FORECAST	the heaviest level, 4, beside the 113.4 MB the played ride held beside its land (ipad)	123.5 MB of the tripwire of 290 MB	with the flash made at the draw 123.5 MB of the tripwire of 290 MB
 # forecast	LA5	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.800 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA5	MEASURED	ground		0 frames	0.0 MB
@@ -518,5 +520,5 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # forecast	LA5	FORECAST	level 8	the land's own pack and Icebound Mortarman, Avalanche Ettin, Crag Wyvern Matriarch	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Icebound Mortarman, Avalanche Ettin, Crag Wyvern Matriarch
 # forecast	LA5	FORECAST	level 9	the land's own pack and Mammoth Bull, Frostbow Draugr, Icebound Mortarman	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Mammoth Bull, Frostbow Draugr, Icebound Mortarman
 # forecast	LA5	FORECAST	level 10	the land's own pack and Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign
-# forecast	LA5	FORECAST	the heaviest level, 1, beside the 151.9 MB this ledger counts beside a land	160.9 MB of 300 MB	with the flash made at the draw 160.9 MB of 300 MB
+# forecast	LA5	FORECAST	the heaviest level, 1, beside the 153.6 MB this ledger counts beside a land	162.6 MB of 300 MB	with the flash made at the draw 162.6 MB of 300 MB
 # forecast	LA5	FORECAST	the heaviest level, 1, beside the 113.4 MB the played ride held beside its land (ipad)	122.4 MB of the tripwire of 290 MB	with the flash made at the draw 122.4 MB of the tripwire of 290 MB

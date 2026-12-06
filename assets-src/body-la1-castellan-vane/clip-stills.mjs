@@ -7,7 +7,7 @@
 // (src/world/bodies/lord.ts) from the pack the page makes of assets-src/. Nothing of the rules is touched and no
 // picture is laid by this script.
 //   node assets-src/body-la1-castellan-vane/clip-stills.mjs --out out/work/bodies-q4/vane-cure2/<name>
-//        [--seed 1] [--level LA1.10] [--windows wide,phoneUpright] [--within 1500] [--nopack]
+//        [--seed 1] [--level LA1.10] [--windows wide,phoneUpright] [--within 1500] [--nopack] [--clips <a file of clips>]
 // HOW: it rides from step to step of the fight (the page's rideToPose) and asks the page which key his painter laid
 // (where().key). The latest step that shows a clip's guard key is held as that guard's still; where no step of a
 // phase begins with its guard (the rider's hits keep him flinching between his cards), the guard is stilled as he
@@ -37,8 +37,9 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
 const level = typeof a.level === 'string' ? a.level : 'LA1.10';
 const within = typeof a.within === 'string' ? Number(a.within) : 1500;
 const WINDOWS = typeof a.windows === 'string' ? a.windows.split(',') : ['wide', 'phoneUpright'];
-/** The clips: cure2.json beside this script (each: its name, its guard's key, its card's beginning of a key's name, the keys stilled), names of his part and no number of the game. */
-const CLIPS = JSON.parse(readFileSync(at('assets-src/body-la1-castellan-vane/cure2.json'), 'utf8')).clips;
+/** The clips: cure2.json beside this script, or the file `--clips` names (singles.json, the mapper's row O1705) (each: its name, its guard's key, its card's beginning of a key's name, the keys stilled), names of his part and no number of the game. */
+const CLIPS_FILE = typeof a.clips === 'string' ? a.clips : 'assets-src/body-la1-castellan-vane/cure2.json';
+const CLIPS = JSON.parse(readFileSync(at(CLIPS_FILE), 'utf8')).clips;
 /** The most ticks ridden one by one through one card: the script's own stop, no number of the game. */
 const MOST_TICKS = 2000;
 /** PICKS of this script: the box over his feet that is read for a flash, in L (half its breadth, its top and its bottom over the feet), and the share of wholly white px in it over which he is called flashed. */
@@ -133,7 +134,7 @@ try {
     if (errors.length) { failed = true; console.error(`vane clip stills: the page said: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/CLIPS.json`), JSON.stringify({ browser: version, drawing, seed, level, rider: 'meet', keptAlive: true, windows: WINDOWS, clips: CLIPS, steps: said, stills }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/CLIPS.json`), JSON.stringify({ browser: version, drawing, seed, level, rider: 'meet', keptAlive: true, windows: WINDOWS, clipsFile: CLIPS_FILE, clips: CLIPS, steps: said, stills }, null, 2) + '\n');
   console.log(`vane clip stills: ${version}, ${drawing}`);
 } finally {
   await browser.close();
