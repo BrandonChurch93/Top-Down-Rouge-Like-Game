@@ -989,6 +989,8 @@ export function summaryMoment(state: State, overlay: ChestOverlay): string {
 
 /** The parts of a showing in the order they come; the summary the flow names ends it. */
 const SHOW_ORDER: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'calm', 'peak'];
+/** The frame of Reduce Motion (addendum 030, rule 10). */
+const CALM_PART: ShowPart = 'calm';
 
 /**
  * THE CHEST LEAVES ONCE (the lead's ruling of Dec 6, 2026, 8:38 AM MT, which changes his of 7:23 and 8:25 AM:
@@ -1111,5 +1113,10 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
     const cards = elements.filter((el) => el !== plate && el.hidden !== true && rows.some((row) => row.hidden !== true && find([el], (d) => d === row) !== null));
     if (plate !== null && cards.some((card) => boxOf(plate)[X]! < right(card) - HAIR && boxOf(card)[X]! < right(plate) - HAIR && boxOf(plate)[Y]! < bottom(card) - HAIR && boxOf(card)[Y]! < bottom(plate) - HAIR)) elements.splice(elements.indexOf(plate), 1);
   }
+  // The calm frame of Reduce Motion holds no Skip (addendum 030, rule 10: "No moment moves. The chest stands as
+  // the calm open-chest frame, which fades ... into the next decision"; rule 8 gives Skip to "every moving
+  // moment"): the file is the lid's (chest_open), and its Skip is not shown where the app names the calm part.
+  // The part is the app's word beside its count (`chestShow.part`, as src/ui/flow.ts names it on the cards and chests' wiring).
+  if ((show as (ShowAt & { part?: ShowPart }) | null)?.part === CALM_PART) for (const el of byKey(elements, KEY_SKIP)) el.hidden = true;
   return stand;
 }
