@@ -52,7 +52,7 @@ import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { angleTo, dist, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, fadePart, isTick, seamsOf } from './role';
+import { addPart, fadePart, isTick, keepEntryMarks, seamsOf, tellEntryMarks } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The word of the standard's body, as a part of the Warlord (role.ts, partName). */
@@ -556,6 +556,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       own.trails = { shapes: land.neutral, from, until: from + ctx.ticks(land.trailS) };
     }
     tell(state, ctx, own, 'call', tellS);
+    // T49: the call's entry marks in the contract's word, the kit's or the land's, from this tick, the tick
+    // its tell starts, to the tick the tell ends and the guards step in (role.ts, tellEntryMarks; `move`
+    // keeps the key and takes it off). A call with no mark at all writes none.
+    tellEntryMarks(fight, own.marks, own.from, own.until);
   }
 
   /**
@@ -1518,6 +1522,12 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       hangClapper(state, ctx, fight, body);
       sendGuards(state, own);
       writeGuards(state, ctx, fight, false);
+      // T49: last on every tick, a held one too: the key of a Call to Arms stands while the bag says its tell
+      // is under way and holds a mark, and is gone on the tick the tell ends or is broken off (role.ts,
+      // keepEntryMarks). In a beat the key is the beats' own: a beat that tells its helpers' marks (beat.ts,
+      // keepTold).
+      const telling = own.phase === 'tell' && own.attack === 'call' && own.marks.length > 0;
+      if (own.phase !== 'beat') keepEntryMarks(fight, telling, own.until, state.clock.tick);
     },
 
     /**
@@ -1527,6 +1537,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     rest(state, ctx, fight, body, seconds) {
       const own = warlordOwn(fight);
       const tick = state.clock.tick;
+      // T49: a call given up in its tell is told no more, at once (BossFight.entryMarks).
+      keepEntryMarks(fight, false, tick, tick);
       if (own.phase === 'start') return;
       // PICK (kit/addenda/014-the-hierarchs-standard.md, rule 5, "No attack starts on the walk. Its loop
       // starts on the tick it stands on the place", names no Rise again on the walk): the walk goes on, as
@@ -1605,6 +1617,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     /** The Warlord dies: its standard goes with it, with no kill and no reward. */
     died(state, ctx, fight) {
       const own = warlordOwn(fight);
+      // T49: a call the death breaks off is told no more, at once (BossFight.entryMarks).
+      keepEntryMarks(fight, false, state.clock.tick, state.clock.tick);
       const part = own.standard < 0 ? undefined : enemyById(state, own.standard);
       standLeft(part);
       if (part) fadePart(state, ctx, part);

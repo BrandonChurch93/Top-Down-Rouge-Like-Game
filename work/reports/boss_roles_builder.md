@@ -114,17 +114,16 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
 - **CLOSED (c2ba9348, the block below): THE MERGE FOR T51** (the lead's order of 2:12 AM MT, his landing mail
   of 3:29 AM MT). Origin main 06f459f6 (T50 landed) is merged into `agent/boss-2b`, clean, no conflict; the
   folder, the quick list, tsc and the build are MEASURED on the merged head.
-- **OPEN, RIDES T52: THE WARLORD'S CALL TO ARMS WRITES NO `BossFight.entryMarks`** (row 3's other part). J2's
-  word of 3:46 AM MT: his row 4 (6cf9121f on `agent/boss-2`, STATED by him) is handed in by him for T51 and is
-  NOT merged here before the hand-in; after the cut the Warlord's part is cut over what lands, red first in
-  `tests/sim/boss/warlord-entry-marks.test.ts` (kept out of the tree until then: a red test without its cure).
+- **CLOSED (50ed728b, the block below): THE WARLORD'S CALL TO ARMS WRITES `BossFight.entryMarks`** (row 3's
+  other part), over J2's row 4 eb0af9a3; red first in `tests/sim/boss/warlord-entry-marks.test.ts` (177d65eb).
+  A child for T51's second cut (the lead's mail of 4:58 AM MT); it is T52's if the cut does not take it.
 - **CLOSED (8e10a27b, the block below): `entryMarksStray(fight, tick)`** (the contract's c365001c) is asked
   with the tick by `skylord-entry-marks.test.ts` and `beat-helpers-marks.test.ts`, on the merged head.
 - **CLOSED ON THE SEAT'S SIDE (d3c43276, the block below): LAND 5's FLIERS COME WITH NO ENTRY MARK TOLD**
   (row 3's pick 2, MEASURED). Ruled by the lead at 2:19 AM MT; the beats have the word. OPEN FOR SIGNS A: the
   one line `marks: true` in `src/sim/boss/skylord-la5.ts` l.118, over the seat's sha, with their test.
 - **OPEN: A ROLE WITH NO ENTRY POINTS OF ITS OWN** (`BeatHost.entryPoints`): the Bombardier, the Runner, the
-  Marksman and, until its part lands, the Warlord. A beat of theirs that asks `marks: true` with no `at`
+  Marksman and the Warlord (its part, 50ed728b, built none: no red test asks it). A beat of theirs that asks `marks: true` with no `at`
   THROWS on its first tick (MEASURED, clause 6 of `beat-helpers-marks.test.ts`). No signature asks today
   (STATED, by a search of `src/sim/boss` for `helpers:`). The first caller names its places in `at`, or asks
   the seat for the role's `entryPoints`, red first.
@@ -140,6 +139,48 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
 - **CLOSED BY THE SAME RULING: THE BOMBARDIER'S LOOP-START HELPERS**: "no mark and no key: the plan names
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
+
+## J2b: THE WARLORD'S CALL TO ARMS WRITES `BossFight.entryMarks`; a child over the T51 hand-in (Dec 6, 2026, 5:26 AM MT)
+
+Signed J2b. The lead's mail of 4:58 AM MT (the second cut: ONE sha over the hand-in 65f9c996, red first).
+
+- **51f9d5da**: J2's row 4 eb0af9a3 merged into `agent/boss-2b` (clean; `warlord.ts` has one writer at a time:
+  his first). **177d65eb, RED**: `tests/sim/boss/warlord-entry-marks.test.ts` (new, five clauses), MEASURED 5
+  failed of 5, 5:05:47 to 5:05:49 AM MT ("the key through a call's tell ... expected null not to be null").
+  **50ed728b773aee84696289cde85c3afabc532955, CURE**: `src/sim/boss/warlord.ts` alone, 15 lines in, 1 out.
+  Then J2's report commit 5908ff93 merged in (the report alone) and this block.
+- **WHAT THE CURE IS**: `startCall`, after the tell is set: `tellEntryMarks(fight, own.marks, own.from,
+  own.until)`; `move`, last on every tick and outside a beat: `keepEntryMarks` while the bag says a call's tell
+  is under way and holds a mark; `rest` (before its early return) and `died` (one line before J2's
+  `standLeft`): the key off at once. A call with no mark writes no key; the bag keeps its marks and the
+  guards enter at them as before. It is the Skylord's law (db05b3a7) on the Warlord: no new pick.
+- **THE FIVE CLAUSES**: the plain kit, both forms, on every tick; a call given up in its tell (a Rise again,
+  the death, a stagger, the standard toppled) loses the key at once; a call skipped at the guards' cap
+  writes none; the key's marks are a copy; every land and form with the built signatures.
+- **THE FIRST HEAD OF T51** (trial/t51 586bae19, tree c0162015), my folder, by the lead's order: `npx vitest
+  run tests/sim/boss`, 4:58:43 to 5:05:12 AM MT, exit 0, 257 files passed and 1 skipped (258), 4,425 passed, 0
+  failed, 22 skipped, 11 todo. GREEN, mailed 5:05 AM MT.
+
+MEASURED on 50ed728b, each run alone, the clock from `TZ=America/Boise date`:
+
+- The new file 5 of 5 (5:06:34 to 5:06:46 AM); `npx tsc --noEmit` exit 0.
+- `npx vitest run tests/sim/boss`, 5:07:17 to 5:13:04 AM, exit 0: 251 of 251 files, 4,388 passed, 0 failed, 21
+  skipped, 11 todo (4,420), 345.18 s.
+- THE QUICK LIST (work/INTEGRATION.md l.1059), 5:13:09 to 5:25:15 AM, exit 0: 142 of 142 files, 1,206 passed,
+  0 failed, 33 skipped, 4 todo (1,243), 724.32 s.
+- `tests/scenes/level` shot-flight, entry-mark (two files), role-entry-marks, 5:25:23 to 5:25:26 AM: 4 files,
+  9 of 9. `npm run build`, 5:25:26 to 5:25:41 AM, exit 0: dist holds 3,734 files.
+- MEASURED BY J2 at 50ed728b, his words of 5:16 AM MT: the new file 5 of 5; the red reproduced with
+  `warlord.ts` of 177d65eb, 5 failed of 5; four files 22 of 22; tsc exit 0; `node tools/replay.mjs` alone,
+  5:09:21 to 5:16:12 AM, exit 0, 10 of 10 stored rides equal at every checkpoint and at the end, each played
+  ONCE, on main 06f459f6's data. His YES is on 50ed728b.
+
+NOT RUN: the whole `npm test`; the full replay (twice, at the three rates) on this sha; any replay on the
+first head of T51 (J2's word: its data set moved and the ten stored rides are refused there; the ten are
+run on the second head); `plan-values` and `picks` on this sha; Chromium; no picture taken.
+
+IT IS STATE: a fight's bag gains the key through a Warlord's call. NOT BUILT: `BeatHost.entryPoints` for the
+Warlord (the open row above stands).
 
 ## J2b: FOR T51, THE MERGE OF THE LANDED MAIN 06f459f6; the key's watch asks `entryMarksStray` (Dec 6, 2026, 3:49 AM MT)
 
@@ -708,12 +749,14 @@ with no standard as a body says the word on no body (clause 6).
 - tsc: exit 0, no error line (after the quick list). Build: npm run build EXIT 0 at 4:09:31 AM.
 - NOT RUN: npm test whole (the lead's rule of 3:36 AM MT: no owner runs it for T51), the replay on this sha,
   Chromium, the page check.
-- STATED, not measured: the stored rides that move. The word is hashed where given, so every stored ride
-  in which the Warchief's standard has a body ends on another hash from the tick the body is made. By the
-  lines of the replay on 9d7d8858 (the main before T50) the two death rides end at ticks 12,737 and 13,059
-  and the eight others clear at tick 37,869 or later: I take the eight to reach the fight and the two not
-  to, and have not run it on this main. The replay on
-  this sha is the measure and is run after the hand-in.
+- THE STORED RIDES DO NOT MOVE, MEASURED after the hand-in: replay on eb0af9a3, 4:10:37 to 4:45:06 AM, alone
+  (beside it only log reads, one fetch of agent/boss-2b and a merge-tree at 4:12 AM): EXIT 0, 10 of 10
+  replays equal at every checkpoint and at the end, at 30, 60, 120.
+  A WRONG LINE OF MINE: this block as handed in (eb0af9a3) and my hand-in mail STATED that the eight rides
+  that clear would end on another hash. They do not. MEASURED by reading src/data/levels.json: land 1,
+  level 1 fights the Giant Boar Raider and the Siege-Breaker Ogre and no Warlord, so none of the ten rides
+  holds a standard's body. Told to the lead at 4:41 and 4:46 AM. A ride that does hold a Warchief's
+  standard ends on another hash; which stored rides outside replays/ and judged/ those are is UNKNOWN to me.
 - Free disk at the hand-in: 4.7G free of 25G.
 
 ### 3. The paused run on f59701bc (the lead's rulings of 1:37 and 2:47 AM MT)
@@ -733,8 +776,17 @@ The reds, every one a time limit, none in tests/sim/boss:
 | tests/sim/weapons/cinder_hatchets.real.test.ts | "its replay" | 240,000 ms |
 
 Build after it: EXIT 0 at 2:10:21 AM. Replay after it, 2:10:21 to 2:45:30 AM: EXIT 0, 10 of 10 equal.
-The four red files run again ALONE: NOT YET RUN at this block's writing; they run after the replay of row 4 and come in a
-mail with both times.
+The four red files run again ALONE, MEASURED 4:45:20 to 4:47:41 AM on eb0af9a3 (the landed main with
+row 4, not f59701bc itself): EXIT 0, 4 files of 4, 29 passed, 4 skipped (33), 137.62 s. Both times:
+
+| file | in the paused run | alone |
+| --- | --- | --- |
+| tests/capture/rates.test.ts | beforeAll over 10,000 ms | the file 3,147 ms |
+| tests/sim/integration/run-wide.test.ts | a hook over 600,000 ms | the file 135,854 ms |
+| tests/sim/weapons/censer.real.test.ts, "the ride" (rank 1) | over 240,000 ms | 23,272 ms |
+| tests/sim/weapons/cinder_hatchets.real.test.ts, "its replay" (rank 1) | over 240,000 ms | 23,936 ms |
+
+None is a fault alone: the reds were the paused, shared machine's.
 
 ### 4. Slips of mine, said plainly
 
