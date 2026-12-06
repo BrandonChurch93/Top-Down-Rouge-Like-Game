@@ -3,7 +3,7 @@
 // red. The keys are made up too; no key and no word of the game is typed.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HOW, howNamed, howRead, patternsOf, readTree, standsAsName, standsWhole } from '../lib/wordsunread.mjs';
+import { HOW, howNamed, howRead, patternsOf, readTree, standsAsName, standsWhole, templatesOf } from '../lib/wordsunread.mjs';
 
 const code = (path, text) => ({ path, text, kind: 'code' });
 const carried = (path, text) => ({ path, text, kind: 'carried' });
@@ -73,6 +73,8 @@ test('settings unread: a name stands where no letter of a name touches it; a dot
   assert.equal(standsAsName('some_value_s_more', 'some_value_s'), false);
   assert.equal(standsAsName('a_some_value_s', 'some_value_s'), false);
   assert.equal(standsAsName("read('card.field_L')", 'card.field_L'), true);
+  assert.equal(standsAsName('read(`some_${kind}`)', 'some_'), false, 'a hole after it: a piece of a longer name');
+  assert.equal(standsAsName('read(`${kind}_some`)', '_some'), false, 'a hole before it');
 });
 
 test('settings unread: each name gets the first way it is named: code, carried, by its parts in one file of code, through the data, not named', () => {
@@ -105,4 +107,54 @@ test('the tree: a file gets its kind by its place and ending; a test, a named pa
   const r = readTree(io, { notRead: ['src/data/text.json'], notReadUnder: ['src/data/provenance/'] });
   assert.deepEqual(r.files.map((f) => `${f.path} ${f.kind}`), ['src/a.ts code', 'src/data/views.json data', 'src/data/views.ts data', 'src/ui/layout.json carried']);
   assert.deepEqual(r.left, ['src/big.json (over 8000000 bytes)', 'src/note.json (its own note: no build reads it)']);
+});
+
+test('settings unread: the templates of a file are its backtick names with a hole, kept only with three letters or more around the holes and an underscore or a dot at a hole', () => {
+  const text = "a(`up_${kind}`); b(`${name}_evolved`); c(`enemy_${size}_body_L`); d(`${a}_${b}`); e(`x_${n}`); f(`said ${n} times`); g(`card.${id}.name`); h(`snare${n}`); i(`${what}cloth`);";
+  assert.deepEqual(templatesOf(text), [{ start: 'up_', end: '' }, { start: '', end: '_evolved' }, { start: 'enemy_', end: '_body_L' }, { start: 'card.', end: '.name' }]);
+});
+
+test('settings unread: a name no file holds is named by a template it fits, then by its pieces quoted in one file of code', () => {
+  const files = [
+    { path: 'src/s.ts', kind: 'code', text: "name(`up_${any}`);" },
+    { path: 'src/t.ts', kind: 'code', text: "read(`up_${kind}`); read(`${name}_evolved`); read(`up_${kind}_most`);" },
+    { path: 'src/bell.ts', kind: 'code', text: "export const bell = { key: 'bell', prefix: 'w' }; row(f, 'chain_range_L'); row(f, 'damage');" },
+    { path: 'src/other.ts', kind: 'code', text: "const k = 'horn'; // and far away\n" },
+    { path: 'src/far.ts', kind: 'code', text: "row(f, 'reach_L');" },
+    { path: 'src/drum.ts', kind: 'code', text: "const drum = { key: 'drum' }; row(f, 'beat_s');" },
+    { path: 'src/data/weapons.json', kind: 'data', text: '{"settings":["w_bell_damage","w_horn_reach_L","w_bell_damage_evolved","up_area","w_drum_beat_s"]}' },
+  ];
+  const r = howNamed(['up_area', 'w_bell_damage_evolved', 'w_bell_damage', 'w_bell_chain_range_L', 'w_horn_reach_L', 'w_drum_beat_s', 'up_'], files);
+  assert.deepEqual(r['up_area'], { how: HOW.template, where: ['src/s.ts'], by: 'up_<...>' });
+  assert.deepEqual(r['w_bell_damage_evolved'], { how: HOW.template, where: ['src/t.ts'], by: '<...>_evolved' });
+  assert.deepEqual(howNamed(['up_area_most'], files)['up_area_most'], { how: HOW.template, where: ['src/t.ts'], by: 'up_<...>_most' }, 'of the templates a name fits, the one with the most letters');
+  assert.deepEqual(r['w_bell_damage'], { how: HOW.pieces, where: ['src/bell.ts'], by: "'w', 'bell' and 'damage'" });
+  assert.deepEqual(r['w_bell_chain_range_L'], { how: HOW.pieces, where: ['src/bell.ts'], by: "'w', 'bell' and 'chain_range_L'" });
+  assert.equal(r['w_horn_reach_L'].how, HOW.data, 'the two pieces stand in two files: not by its pieces');
+  assert.equal(r['w_drum_beat_s'].how, HOW.data, 'its key and its stat stand quoted in one file but its first piece does not: two common words are no reading');
+  assert.equal(r['up_'].how, HOW.none, 'a template names only a name longer than its letters');
+});
+
+test('settings unread: a name only the record of the plan names is told apart from one a view of the game names', () => {
+  const files = [
+    { path: 'src/data/first-run.json', kind: 'data', text: '{"settings":["only_listed_s","viewed_s"]}' },
+    { path: 'src/data/views.json', kind: 'data', text: '{"viewed_s": 1}' },
+  ];
+  const record = (p) => p === 'src/data/first-run.json';
+  const r = howNamed(['only_listed_s', 'viewed_s'], files, { record });
+  assert.deepEqual(r['only_listed_s'], { how: HOW.record, where: ['src/data/first-run.json'] });
+  assert.deepEqual(r['viewed_s'], { how: HOW.data, where: ['src/data/views.json'] });
+  assert.equal(howNamed(['only_listed_s'], files)['only_listed_s'].how, HOW.data, 'with no record named, every file of the data is a view');
+});
+
+test('the tree: other folders than src are read when named, with their tests when asked', () => {
+  const tree = { src: ['a.ts'], tools: ['check.mjs', 'check.test.ts', 'note.md'], tests: [{ app: ['page.test.ts'] }] };
+  const at = (rel) => rel.split('/').reduce((d, part) => (Array.isArray(d) ? d.find((e) => typeof e === 'object' && Object.hasOwn(e, part))?.[part] : d[part]), tree);
+  const io = {
+    readdir: (rel) => at(rel).map((e) => (typeof e === 'string' ? { name: e, dir: false } : { name: Object.keys(e)[0], dir: true })),
+    read: () => '', size: () => 10,
+  };
+  assert.deepEqual(readTree(io, { roots: ['tools', 'tests'], tests: true }).files.map((f) => `${f.path} ${f.kind}`), ['tools/check.mjs code', 'tools/check.test.ts code', 'tests/app/page.test.ts code']);
+  assert.deepEqual(readTree(io, { roots: ['tools', 'tests'] }).files.map((f) => f.path), ['tools/check.mjs']);
+  assert.deepEqual(readTree(io).files.map((f) => f.path), ['src/a.ts']);
 });

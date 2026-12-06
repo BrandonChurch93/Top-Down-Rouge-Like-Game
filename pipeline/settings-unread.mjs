@@ -8,17 +8,20 @@
 // It reads every name of src/data/settings.json and every file under src/ (but the settings themselves, their
 // typed list of names, the records of where the data came from, and the tests), and says by
 // pipeline/lib/wordsunread.mjs (howNamed) how each name is named: in the game's code, in a file the game carries,
-// by its two parts in one file of the code, only in a file of the data beside the settings, or by no file. Each
-// name that no file names is listed with the plan's file and line and the value as the plan writes it.
+// by its two parts in one file of the code, by a template with a hole, by its three pieces quoted in one file of
+// the code (a weapon's row: a start, a key and a stat the code joins), only in a view of the data, only in the
+// plan's record in the data (the lists of a first run, the plan's tables, the composed screens), or by no file.
+// Each name that no file names is listed with the plan's file and line and the value as the plan writes it.
 //
 // WHAT THE LIST IS AND IS NOT. It is a reading of letters. "Named" is not "used rightly": a name may stand in a
-// comment. "Not named" is not always "not used": the same value may reach the game through a view of the data
-// under another name (a weapon's form, a card), and the list cannot see that; where only a file of the data names
-// a setting, the file is told. No test stands on the list. It types no name and no number of the game.
+// comment, and three common words quoted in one long file make a chance reading by pieces (the list tells the
+// three words). "Not named" is not always "not used": the same value may reach the game through a view of the
+// data under another name (a card read by place), and the list cannot see that; where only a file of the data
+// names a setting, the file is told. No test stands on the list. It types no name and no number of the game.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HOW, howNamed, readTree } from './lib/wordsunread.mjs';
+import { HOW, howNamed, readTree, standsAsName } from './lib/wordsunread.mjs';
 
 const argv = process.argv.slice(2);
 const arg = (name) => { const i = argv.indexOf(name); return i === -1 ? undefined : argv[i + 1]; };
@@ -37,8 +40,18 @@ const names = Object.keys(settings);
 if (!names.length) stop(`${SETTINGS} holds no setting`);
 
 const { files, left } = readTree(io, { notRead: [SETTINGS, 'src/data/settings.ts'], notReadUnder: ['src/data/provenance/'] });
-const how = howNamed(names, files);
+// The plan's record in the data: the lists of names a first run needs, the plan's tables copied whole, the plan's
+// screens as composed. Every other file of the data is a view the game reads its values from.
+const RECORD = ['src/data/first-run.json'], RECORD_UNDER = ['src/data/plan-tables/', 'src/data/ui/'];
+const record = (p) => RECORD.includes(p) || RECORD_UNDER.some((d) => p.startsWith(d));
+const how = howNamed(names, files, { record });
 const of = (h) => names.filter((n) => how[n].how === h);
+// A limit of the plan is often held by a tool or a test and by no file of the game: for the names no file of
+// the game's code and no view names, the code outside src/ is read too (with its tests), and each such file told.
+const OUTSIDE = ['tools', 'tests', 'bots', 'pipeline'].filter((d) => fs.existsSync(path.join(ROOT, d)));
+const outsideFiles = readTree(io, { roots: OUTSIDE, tests: true }).files.filter((f) => f.kind === 'code');
+const outside = Object.fromEntries([...of(HOW.none), ...of(HOW.record)].map((n) => [n, outsideFiles.filter((f) => f.text.includes(n) && standsAsName(f.text, n)).map((f) => f.path)]));
+const outsideOf = (n) => (outside[n].length ? `${outside[n].slice(0, 4).join(', ')}${outside[n].length > 4 ? ` and ${outside[n].length - 4} more` : ''}` : 'none');
 const cell = (s) => String(s).replaceAll('|', '\\|');
 const place = (n) => `${prov[n]?.file ?? '?'} l.${prov[n]?.line ?? '?'}`;
 const byFile = (list, file) => { const m = new Map(); for (const n of list) { const f = file(n); if (!m.has(f)) m.set(f, []); m.get(f).push(n); } return [...m].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1)); };
@@ -55,27 +68,50 @@ out.push('|---|---|');
 out.push(`| in a file of the game's code | ${of(HOW.code).length} |`);
 out.push(`| in a file the game carries, and in no code | ${of(HOW.carried).length} |`);
 out.push(`| by its two parts in one file of the game's code | ${of(HOW.parts).length} |`);
-out.push(`| only in a file of the data beside the settings | ${of(HOW.data).length} |`);
-out.push(`| BY NO FILE | ${of(HOW.none).length} |`);
+out.push(`| by a template with a hole of the game's code | ${of(HOW.template).length} |`);
+out.push(`| by its three pieces quoted in one file of the game's code (a start, a key and a stat) | ${of(HOW.pieces).length} |`);
+out.push(`| only in a view of the data (a weapon's row, a card, a view) | ${of(HOW.data).length} |`);
+out.push(`| only in the plan's record in the data (${[...RECORD, ...RECORD_UNDER].map((x) => x.replace('src/data/', '')).join(', ')}) | ${of(HOW.record).length} |`);
+out.push(`| BY NO FILE of the game | ${of(HOW.none).length} |`);
 out.push('');
-out.push(`## Named by no file: ${of(HOW.none).length}`);
+out.push(`No code of the game and no view names ${of(HOW.none).length + of(HOW.record).length} (the last two rows); of them ${[...of(HOW.none), ...of(HOW.record)].filter((n) => outside[n].length).length} are named by code outside \`src/\` (a tool, a test, a script of the data), which leaves ${[...of(HOW.none), ...of(HOW.record)].filter((n) => !outside[n].length).length} that no code anywhere names.`);
+out.push('');
+out.push(`## Named by no file of the game: ${of(HOW.none).length}`);
 for (const [f, list] of byFile(of(HOW.none), (n) => prov[n]?.file ?? '?')) {
   out.push('');
   out.push(`### ${f} (${list.length})`);
   out.push('');
-  out.push('| Setting | Line | As the plan writes it |');
-  out.push('|---|---|---|');
-  for (const n of list) out.push(`| \`${n}\` | l.${prov[n]?.line ?? '?'} | ${cell(settings[n]?.raw ?? '')} |`);
+  out.push(`| Setting | Line | As the plan writes it | Code outside src/ that names it (${OUTSIDE.map((d) => `${d}/`).join(', ')}) |`);
+  out.push('|---|---|---|---|');
+  for (const n of list) out.push(`| \`${n}\` | l.${prov[n]?.line ?? '?'} | ${cell(settings[n]?.raw ?? '')} | ${outsideOf(n)} |`);
 }
 out.push('');
-out.push(`## Named only in a file of the data beside the settings: ${of(HOW.data).length}`);
-out.push('');
-out.push('By the file of the data that names it (the first, where more than one does), and under it by the file of the plan the setting is read from. Whether the game reads the file of the data for this value is not said here.');
-for (const [f, list] of byFile(of(HOW.data), (n) => how[n].where[0])) {
+for (const [h, title, note] of [
+  [HOW.record, "Named only in the plan's record in the data", 'No view of the game and no file of its code names these: the record lists them and nothing reads the list by these names. By the file of the record that names it first, and under it by the file of the plan.'],
+  [HOW.data, 'Named only in a view of the data', 'By the view that names it first, and under it by the file of the plan. Whether the game reads the view for this value is not said here.'],
+]) {
   out.push('');
-  out.push(`### ${f} (${list.length})`);
+  out.push(`## ${title}: ${of(h).length}`);
   out.push('');
-  for (const [pf, ns] of byFile(list, (n) => prov[n]?.file ?? '?')) out.push(`- ${pf} (${ns.length}): ${ns.map((n) => `\`${n}\``).join(', ')}`);
+  out.push(note);
+  for (const [f, list] of byFile(of(h), (n) => how[n].where[0])) {
+    out.push('');
+    out.push(`### ${f} (${list.length})`);
+    out.push('');
+    for (const [pf, ns] of byFile(list, (n) => prov[n]?.file ?? '?')) out.push(`- ${pf} (${ns.length}): ${ns.map((n) => `\`${n}\``).join(', ')}`);
+  }
+  if (h === HOW.record) {
+    const held = of(h).filter((n) => outside[n].length);
+    out.push('');
+    out.push(`Of these, named by code outside src/ (${held.length}): ${held.map((n) => `\`${n}\` (${outsideOf(n)})`).join('; ') || 'none'}.`);
+  }
+}
+for (const [h, title] of [[HOW.template, 'Named by a template with a hole'], [HOW.pieces, 'Named by its pieces quoted in one file of the code']]) {
+  out.push('');
+  out.push(`## ${title}: ${of(h).length}`);
+  out.push('');
+  if (h === HOW.template) for (const [f, ns] of byFile(of(h), (n) => `\`${how[n].by}\` in ${how[n].where[0]}`)) out.push(`- ${f} (${ns.length}): ${ns.map((n) => `\`${n}\``).join(', ')}`);
+  else for (const [f, ns] of byFile(of(h), (n) => how[n].where[0])) out.push(`- ${f} (${ns.length}): ${ns.map((n) => `\`${n}\` (${how[n].by})`).join(', ')}`);
 }
 for (const [h, title] of [[HOW.parts, 'Named by its two parts in one file of the code'], [HOW.carried, 'Named in a carried file and in no code']]) {
   out.push('');
