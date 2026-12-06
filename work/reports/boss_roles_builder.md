@@ -146,7 +146,7 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
-## J2b: A MEASURE, NO CURE: the all-upgrades rider who chases, and the Runner (O426; Dec 6, 2026, 10:37 AM MT)
+## J2b: A MEASURE, NO CURE: the all-upgrades rider who chases, and the Runner (O426; Dec 6, 2026, 10:37 AM MT; the file cured 10:58 AM MT)
 
 Signed J2b. The lead's order of 9:29 AM MT (the first open row of the mapper's list) and his YES of 9:58 AM
 MT ("NEXT ROW O426, a measure first"). No file of src and no file of another seat is touched.
@@ -155,7 +155,8 @@ MT ("NEXT ROW O426, a measure first"). No file of src and no file of another sea
 catches the stronger Runner is UNKNOWN and not measured by me". **It is MEASURED now, and the answer is by
 land: yes in lands 1 to 5, in half the rides of lands 6 and 7, and in neither ride of land 8.**
 
-**THE FILE**: `tests/sim/boss/runner-chase.measure.test.ts`, new (f92d5e7d). It runs only when asked
+**THE FILE**: `tests/sim/boss/runner-chase.measure.test.ts`, new (f92d5e7d; cured in 4ca34511, the block
+"J2'S READ" below). It runs only when asked
 (`RUNNER_CHASE=all`, `stronger`, or levels' ids with commas between); without the word it is skipped whole
 and the folder's count moves by one skipped file and one skipped test. With the word it holds only that
 each ride came to the Runner's fight and saw it end; what it prints is the measure.
@@ -228,9 +229,41 @@ short on the other six seventh levels. Here `rides` kills it on LA1.7 and LA2.7 
 are not the same ride (his tree is two days older, his view is the bar's, his window the wide one); I did
 not look into why they differ and claim nothing of it.
 
-**SEEN, NOT EXPLAINED**: the fights the chaser lost stood 39.9 s to 43.8 s, and the ones `rides` lost 35.3
-s to 44.3 s, against a bar of 30 s (`runner.escape_s`): the fight's ticks here hold its entry and its
-leaving too, and I did not take them apart.
+**J2'S READ OF e9445810, AND THE CURE (4ca34511).**
+- THE RED, MEASURED by J2 in his sparse clone at 10:37:45 AM MT and by me after (the file of e9445810 with
+  `research/` moved aside, no word given: exit 1, "Failed Suites 1", ENOENT on
+  `research/round8/model/balance_model_corrected_output.txt`): the file imported `tests/bots/files.ts`,
+  which reads that file on import, before `describe.runIf` is asked. My clone holds it (my tenth sparse
+  line), so my folder was green; in a clone without it the boss folder was red by this file alone.
+- THE CURE: `tests/bots/files.ts` is not imported. The three files the riders' mind is made of are read by
+  `bots/plan.ts`'s own names (MODEL_FILE, SYSTEMS_FILE, BUILD_FILE: all of `game-plan/`), on the first ride
+  and never before; `data` is `buildData()`. MEASURED with `research/` moved aside whole and put back after
+  (tree clean): no word, exit 0, 1 file skipped; `RUNNER_CHASE=LA1.7`, 10:42:48 to 10:45:19 AM MT, exit 0,
+  2 of 2: the four lines of the table to the digit; then LA6.7, LA1.6, LA7.7 and LA8.7 as three runs side
+  by side, 10:45:37 to 10:50:11 AM MT, each exit 0: their sixteen lines to the digit.
+- NO TEST HOLDS THE RED: it is a fact of a clone, not of the game, and the proof is the run above. A PICK,
+  said to J2.
+- The ride's cap is a named count now (`CAP_LENGTHS`, J2's small thing (a)).
+- THE ESCAPE BAR IS COUNTED (J2's small thing (b)): each ride prints how much of the bar ran in its fight,
+  by the role's own word of it (`BossFight.escapeLeft`). **MEASURED on the 20 rides ridden again** (LA1.7,
+  LA1.6, LA6.7, LA7.7, LA8.7): in all 11 fights the Runner got away from, **the bar ran 30.0 s of 30.0 s**,
+  while the fights stood 35.4 s to 43.8 s. So the seconds over 30 are ticks on which the bar does not run
+  (the warning and the entry before it, the ticks its body cannot be hit, the leaving after it): what was
+  SEEN, NOT EXPLAINED in the first writing of this block is explained, and it is no row. The other 76 rides
+  were NOT ridden again: their bar is not counted.
+- **SEEN, no fault claimed**: LA1.7, seed 0, `rides`: the Runner is KILLED in a fight whose bar ran 30.0 s
+  of 30.0 s. So a Runner whose bar has run out can still be killed while it leaves (1 of the 9 kills among
+  the 20 rides; the other 8 ran 12.1 s to 28.7 s). Whether the plan wants that is J2's to read.
+- After the cure: tsc exit 0; the boss folder alone on 4ca34511, nothing worked beside it, 10:50:43 to
+  10:56:50 AM MT, exit 0: 260 files passed and 2 skipped, 4,435 passed, 0 failed, 23 skipped, 11 todo,
+  365.24 s.
+- WHAT J2 RAN ON e9445810 (STATED, his mail of 10:41 AM MT, word for word): "by git two commits over the
+  taken 79d3c938, the trailer once each, 2 paths (the new file 198 lines, the report +104), no file of src.
+  tsc exit 0. With the one research file put into the tree by hand and taken out after (tree clean):
+  RUNNER_CHASE=LA1.7, 10:38:33 to 10:41:10 AM MT, EXIT 0, 2 of 2, 155 s: the four lines equal your table:
+  rides killed 34.6 s and 32.4 s, chases killed 18.1 s and 16.4 s, rider level 26 and 28, the chaser's
+  middle 1.00 and 1.01 L. NOT RUN by me: the other 23 levels (92 of your 96 rides are STATED to me), the
+  folder whole, no-clock, quick list, build, replay, whole npm test."
 
 **NOT RUN**: the quick list, the build, the replays, the whole npm test, Chromium. No third seed, no view
 but the fixture's first, no cap row but `computer`. No chaser who minds the marks (he would come less
