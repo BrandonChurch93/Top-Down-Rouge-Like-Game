@@ -42,10 +42,10 @@ import { dirname } from 'node:path';
 import { args, at, mt, readJson } from './lib.mjs';
 import { ensureBuilt, launch, serveDist } from './browser.mjs';
 import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
-import { CONFIG, configWindows, kindOf, secondOfStep, stepOfSecond } from './lib/views-read.mjs';
+import { CONFIG, configWindows, kindOf, secondOfStep, stepOfSecond, viewLacks } from './lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
-import { BOTS, endScreen, firstMomentOf, keptAlive, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
+import { BOTS, endScreen, fallMeasures, firstMomentOf, keptAlive, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
 export const FOLDER = JUDGED_DIR;
@@ -114,6 +114,14 @@ export const MIDDLE_OF_LAND = 'middleOfFirstLand';
  * the first fight of the wide ride. The four views of `screens-run` are beyond the table's four stills and a
  * clip: kit/PROGRESS.md, Judged list, names them when the lead writes it. To undo: take the four views and
  * `land-1` out of the plan and of the config, and set again.
+ * The lead's rows for T53 (Dec 6, 2026, 8:51 AM MT: "the judged list may then hold a scrolled still of a
+ * ride's end on both phones"; 9:45 AM MT: "a view rule for a call of the fall, one judged still a window at
+ * the moment the knight is thrown (your pick of the call, named in the report), so the fall is in the judged
+ * list") ride the same four rides and take no ride more: `screens-run` still9 and still10 are the Defeat
+ * inside a ring once more on the two phones, where the config asks the list turned to its end (`scroll`), and
+ * still11 to still14 are the knight thrown from the saddle (`knightThrown`), one a window. PICK of the call:
+ * tools/lib/judged-find.mjs, thrownCall. To undo: take the six views out of the plan and of the config, and
+ * set `screens-run` again.
  */
 export const PLAN = {
   sample: {
@@ -136,8 +144,15 @@ export const PLAN = {
   },
   'screens-run': {
     rider: 'none',
-    views: { still1: 'lastBossMidFight', still2: 'lastHand', still3: 'chestSummary', still4: 'results', clip: 'chestIntoEvolution', still5: 'defeatInRing', still6: 'defeatInRing', still7: 'defeatInRing', still8: 'defeatInRing' },
-    level: { still5: MIDDLE_OF_LAND, still6: MIDDLE_OF_LAND, still7: MIDDLE_OF_LAND, still8: MIDDLE_OF_LAND },
+    views: {
+      still1: 'lastBossMidFight', still2: 'lastHand', still3: 'chestSummary', still4: 'results', clip: 'chestIntoEvolution',
+      still5: 'defeatInRing', still6: 'defeatInRing', still7: 'defeatInRing', still8: 'defeatInRing', still9: 'defeatInRing', still10: 'defeatInRing',
+      still11: 'knightThrown', still12: 'knightThrown', still13: 'knightThrown', still14: 'knightThrown',
+    },
+    level: {
+      still5: MIDDLE_OF_LAND, still6: MIDDLE_OF_LAND, still7: MIDDLE_OF_LAND, still8: MIDDLE_OF_LAND, still9: MIDDLE_OF_LAND, still10: MIDDLE_OF_LAND,
+      still11: MIDDLE_OF_LAND, still12: MIDDLE_OF_LAND, still13: MIDDLE_OF_LAND, still14: MIDDLE_OF_LAND,
+    },
     clipSeconds: 20,
     ruled: {
       clip: {
@@ -352,6 +367,8 @@ async function ride(units, cfg, rules, ask) {
   const levelOf = (unit, view) => levelOfWord(levelWordOf(unit, view), level, land);
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const measures = await traceMeasures(rules);
+  // What the rule of the knight thrown is asked with: the death moment and the call of his flight, of the data and the rig.
+  const fall = fallMeasures(rules, io);
   // What each window must show, over the units: [{ unit, view, rule }].
   const wanted = new Map();
   const windows = {};
@@ -385,9 +402,11 @@ async function ride(units, cfg, rules, ask) {
   const say = (r, tail) => console.log(`judged:   ${r.level}, ${r.window}, rider ${r.rider}, seed ${r.seed}: ${r.how}${tail}; ${r.seconds.toFixed(1)} s`);
   // A view's moment in a ride by its rule; a rule that asks a moment of the screen at the ride's end
   // (`endMoment`) is held against the screen the game's page picks there, and a ride that ends elsewhere lacks it.
+  // A rule that asks how the ride ends (`endRoute`) is held against the ride's own end the same way.
   const findIn = (want, made) => {
-    const m = findMoment(want.rule, made.trace, askOf(want.unit, hz, want.view));
+    const m = findMoment(want.rule, made.trace, { ...askOf(want.unit, hz, want.view), ...fall });
     if (typeof m.endMoment === 'string' && made.end.moment !== m.endMoment) throw new Error(`the ride ends on the screen ${made.end.title} at the moment ${made.end.moment}, and the view is the moment ${m.endMoment}`);
+    if (typeof m.endRoute === 'string' && made.replay.end.route !== m.endRoute) throw new Error(`the ride ends by ${made.replay.end.route}, and the view is of a ride that ends by ${m.endRoute}`);
     return m;
   };
   const sayKept = (r) => {
@@ -458,7 +477,7 @@ async function ride(units, cfg, rules, ask) {
   for (const kept of rides) {
     for (const m of kept.moments) {
       const asksMoment = typeof m.endMoment === 'string';
-      found[m.unit][m.view] = { window: kept.window, seed: kept.seed, level: kept.level, step: m.step, second: roundSecond(m.step, hz), ...(Number.isInteger(m.lengthSteps) ? { lengthSeconds: lengthOf(m.lengthSteps, hz) } : {}), ...(typeof m.limit === 'string' ? { limit: m.limit } : {}), words: m.atEnd ? `${m.words}: the screen ${kept.end.title}${asksMoment ? `, the moment ${kept.end.moment}` : ''}` : m.words, rule: m.rule, ride: kept, ...(m.atEnd ? { end: kept.end.title } : {}), ...(asksMoment ? { endMoment: kept.end.moment } : {}) };
+      found[m.unit][m.view] = { window: kept.window, seed: kept.seed, level: kept.level, step: m.step, second: roundSecond(m.step, hz), ...(Number.isInteger(m.lengthSteps) ? { lengthSeconds: lengthOf(m.lengthSteps, hz) } : {}), ...(typeof m.limit === 'string' ? { limit: m.limit } : {}), ...(Number.isInteger(m.afterEnd) ? { afterEnd: m.afterEnd } : {}), words: m.atEnd ? `${m.words}: the screen ${kept.end.title}${asksMoment ? `, the moment ${kept.end.moment}` : ''}` : m.words, rule: m.rule, ride: kept, ...(m.atEnd ? { end: kept.end.title } : {}), ...(asksMoment ? { endMoment: kept.end.moment } : {}) };
     }
   }
   for (const unit of units) {
@@ -472,7 +491,7 @@ async function ride(units, cfg, rules, ask) {
 }
 
 /** The fields of a view that a setting can move, in the order they are said. */
-export const MOVING = ['window', 'seed', 'level', 'second', 'lengthSeconds', 'end', 'endMoment', 'limit', 'screen', 'moment', 'replay'];
+export const MOVING = ['window', 'seed', 'level', 'second', 'lengthSeconds', 'afterEnd', 'end', 'endMoment', 'limit', 'screen', 'moment', 'replay'];
 
 /**
  * The views of a unit that moved between two settings, a line a view: `still1: second 1 to 2`. A view that was
@@ -542,11 +561,12 @@ export function viewsSet(unit, cfg, found, folder) {
   for (const [name, view] of Object.entries(cfg.units[unit].views)) {
     const f = found[name];
     if (!f) { out[name] = view; continue; }
-    // `end`, `endMoment` and `limit` are of the ride that was: each is written anew below where this ride gives it.
-    const { waitsOn: _gone, end: _was, endMoment: _stood, limit: _less, ...kept } = view;
+    // `end`, `endMoment`, `limit` and `afterEnd` are of the ride that was: each is written anew below where this
+    // ride gives it. `scroll` is the config's own word of the view and is kept as it stands.
+    const { waitsOn: _gone, end: _was, endMoment: _stood, limit: _less, afterEnd: _calls, ...kept } = view;
     if (isScreenRule(f.rule)) out[name] = { ...kept, window: f.window, screen: f.screen, ...(f.moment === null ? {} : { moment: f.moment }) };
     else {
-      out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: f.lengthSeconds ?? PLAN[unit].clipSeconds } : {}), ...(typeof f.end === 'string' ? { end: f.end } : {}), ...(typeof f.endMoment === 'string' ? { endMoment: f.endMoment } : {}), ...(typeof f.limit === 'string' ? { limit: f.limit } : {}), replay: `${folder}/${f.ride.name}` };
+      out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: f.lengthSeconds ?? PLAN[unit].clipSeconds } : {}), ...(Number.isInteger(f.afterEnd) ? { afterEnd: f.afterEnd } : {}), ...(typeof f.end === 'string' ? { end: f.end } : {}), ...(typeof f.endMoment === 'string' ? { endMoment: f.endMoment } : {}), ...(typeof f.limit === 'string' ? { limit: f.limit } : {}), replay: `${folder}/${f.ride.name}` };
     }
   }
   return out;
@@ -679,6 +699,7 @@ async function check() {
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const traces = new Map();
   const measures = await traceMeasures(rules);
+  const fall = fallMeasures(rules, io);
   const faults = [];
   let held = 0;
   try {
@@ -694,11 +715,11 @@ async function check() {
             // screen", names no judged view): a judged view shows a run as a screen starts it, so a replay that says
             // `keptAlive` in its start is no judged view. The setter never asks for the switch.
             if (keptAlive(file)) throw new Error(`${view.replay} is a test's ride with the knight kept alive (start.keptAlive), and no run started from a screen is one`);
-            traces.set(view.replay, { ...traceOf(rules, file, measures), level: file.start?.level });
+            traces.set(view.replay, { ...traceOf(rules, file, measures), level: file.start?.level, route: file.end?.route ?? null });
           }
           const played = traces.get(view.replay);
           if (played.level !== view.level) throw new Error(`the config holds the level ${view.level}, and ${view.replay} is a ride of ${played.level}`);
-          const found = findMoment(rule, played.trace, askOf(unit, hz, name));
+          const found = findMoment(rule, played.trace, { ...askOf(unit, hz, name), ...fall });
           const second = roundSecond(found.step, hz);
           if (second !== view.second) throw new Error(`the config holds second ${view.second}, and ${rule} finds second ${second} (step ${found.step}: ${found.words}) in ${view.replay}`);
           if (kindOf(name) === 'clip') {
@@ -706,6 +727,12 @@ async function check() {
             if (length !== view.lengthSeconds) throw new Error(`the config holds a clip of ${view.lengthSeconds} s, and ${rule} gives ${length} s in ${view.replay}`);
           }
           if ((found.limit ?? null) !== (view.limit ?? null)) throw new Error(`the config says of the view's limit "${view.limit ?? 'none'}", and ${rule} says "${found.limit ?? 'none'}" in ${view.replay}`);
+          // The calls of the loop after the ride's last step, where the rule gives them, and the way the ride must end for them.
+          if ((found.afterEnd ?? null) !== (view.afterEnd ?? null)) throw new Error(`the config holds ${view.afterEnd === undefined ? 'no calls' : `${view.afterEnd} calls`} after the ride's end, and ${rule} gives ${found.afterEnd ?? 'none'} in ${view.replay}`);
+          if (typeof found.endRoute === 'string' && played.route !== found.endRoute) throw new Error(`${rule} is of a ride that ends by ${found.endRoute}, and ${view.replay} ends by ${played.route ?? 'no end'}`);
+          // A list turned is the config's own word: one of the list of such words, on a still alone, never with calls after the end.
+          const lacks = view.scroll === undefined && view.afterEnd === undefined ? [] : viewLacks({ name, kind: kindOf(name), view }, Object.keys(configWindows(cfg)));
+          if (lacks.length) throw new Error(`the view lacks ${lacks.join('; ')}`);
           if (found.atEnd) {
             const end = await endScreen(rules, io, played.state);
             if (view.end !== end.title) throw new Error(`the config says the ride ends on ${view.end === undefined ? 'no screen' : `the screen ${view.end}`}, and ${view.replay} ends on the screen ${end.title} (${end.route})`);

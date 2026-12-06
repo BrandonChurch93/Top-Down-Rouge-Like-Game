@@ -9,6 +9,7 @@ import { at, readJson } from '../lib.mjs';
 import { pngBytes } from '../browser.mjs';
 import { SEAM, windowSpecs } from '../playproof.mjs';
 import { windowsOf } from '../../src/core/config.mjs';
+import { SCROLLS } from './views-read.mjs';
 
 /** The names of the game's windows, in the config's order: `formats.game` where it stands, else the keys of `windows`. */
 export function windowNames(cfg = readJson('config/showcase.json')) {
@@ -107,8 +108,8 @@ export async function keepStill(page, file, options = {}) {
 // turn, so no place and no length is typed here. A screen whose list lies elsewhere is refused by name. To
 // undo: a door of the page that names its lists and their boxes, and the wheel is turned over each.
 
-/** The words a still may ask of its list. */
-export const SCROLLS = ['end'];
+/** The words a still may ask of its list: the views' own list (tools/lib/views-read.mjs), given on from here. */
+export { SCROLLS };
 /** The most turns of the wheel before a list is called one that never stands still: a bound of this tool, no number of the game. */
 export const TURNS_MOST = 32;
 /** How long the page is given to hear one turn of the wheel, in milliseconds: a wait of this tool. */

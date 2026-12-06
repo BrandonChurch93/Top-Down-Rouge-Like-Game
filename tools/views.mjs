@@ -37,7 +37,7 @@ import {
 } from './lib/views-read.mjs';
 
 export const OUT = 'out/work/views';
-const NEEDS = ['loadReplay', 'toTick', 'checkReplay', 'openScreen', 'screen', 'layout', 'run', 'gamePng'];
+const NEEDS = ['loadReplay', 'toTick', 'checkReplay', 'openScreen', 'screen', 'layout', 'run', 'gamePng', 'advance'];
 const FRAMES = 'clip-frames';
 /**
  * The clip's file: H.264 in an MP4, which plays in every browser the review page meets.
@@ -216,6 +216,10 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         // A list turned to its end is of a ride's still (tools/lib/game-page.mjs, turnToEnd): a word of SCROLLS.
         if (view.scroll !== undefined && !SCROLLS.includes(view.scroll)) throw new Error(`the view asks its list at "${view.scroll}": the words are ${SCROLLS.join(', ')}`);
         if (view.scroll !== undefined && (job.replay === null || kind !== 'still')) throw new Error(`the view asks its list at its ${view.scroll}, and that is of a still of a ride: ${job.replay === null ? 'a screen opened at a fixed moment is laid as its file stands' : 'a clip is the ride as it runs'}`);
+        // Calls of the loop after the ride's last step are of a ride's still too, and never with a list turned.
+        if (view.afterEnd !== undefined && (job.replay === null || kind !== 'still')) throw new Error(`the view asks ${view.afterEnd} calls of the loop after the ride's end, and that is of a still of a ride`);
+        if (view.afterEnd !== undefined && (!Number.isInteger(view.afterEnd) || view.afterEnd < 0)) throw new Error(`the view asks "${view.afterEnd}" calls after the ride's end: a whole number, none or more`);
+        if (view.afterEnd !== undefined && view.scroll !== undefined) throw new Error('the view asks calls after the ride\'s end and a list turned: in the death moment no list stands to be turned');
         if (job.replay === null) {
           await call(opened.page, 'openScreen', view.screen, ...(typeof view.moment === 'string' ? [view.moment] : []));
           loaded = null;
@@ -239,6 +243,34 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         if (step > replay.steps) throw new Error(`second ${view.second} is step ${step}; ${path} has ${replay.steps} steps (${secondOfStep(replay.steps, hz).toFixed(2)} s)`);
         const second = view.second ?? secondOfStep(step, hz);
         const from = { replay: path, replaySha256: fileHash(path), seed: replay.seed, level: replay.start.level, second, step, ownWindow, diagnostic, flashing: job.flashing ?? null, interface: job.interface !== false };
+        if (kind === 'still' && view.afterEnd !== undefined) {
+          // A still inside the death moment (the lead's word of Dec 6, 2026, 9:45 AM MT: "a view rule for a call of
+          // the fall"). toTick to a ride's last step passes the moment on to the end's screen (passEnd), so the
+          // page goes to the step before it, takes the last step by the loop's own call, and then the calls asked:
+          // the rules take no step in them, the app counts them and the scene plays the knight's fall.
+          if (step !== replay.steps) throw new Error(`the view asks ${view.afterEnd} calls after the ride's end at step ${step}, and ${path} ends at step ${replay.steps}: the calls are counted from the ride's last step`);
+          if (replay.end?.route !== 'death') throw new Error(`the view asks ${view.afterEnd} calls after the ride's end, and ${path} ends by ${replay.end?.route ?? 'no end'}: the moment after the end is a death's alone`);
+          if (step < 1) throw new Error(`${path} has no step before its last`);
+          await call(opened.page, 'toTick', step - 1);
+          const ended = await call(opened.page, 'advance', 1);
+          if (ended === null || ended.step !== step || ended.end === null || ended.end.route !== 'death') throw new Error(`the run does not end by a death at step ${step} on the page (it stands at ${ended === null ? 'no run' : `step ${ended.step}, ${ended.end === null ? 'not ended' : `ended by ${ended.end.route}`}`})`);
+          const stood = await call(opened.page, 'screen');
+          // The picture at the ending step itself, kept under the view's own name and written over below: what
+          // the still is held against, so that a moment that does not play is a fault and no judged still.
+          const atEnd = view.afterEnd > 0 ? await keepStill(opened.page, file, picture) : null;
+          const now = view.afterEnd > 0 ? await call(opened.page, 'advance', view.afterEnd) : ended;
+          // The replay is loaded anew for the next view: this page stands past the ride's end, where toTick passes no end.
+          loaded = null;
+          if (now === null || now.step !== step) throw new Error(`a call of the loop after the run's end at step ${step} took a step of the rules (the run stands at ${now === null ? 'no run' : `step ${now.step}`})`);
+          const screen = await call(opened.page, 'screen');
+          if (screen.id !== stood.id || screen.moment !== stood.moment) throw new Error(`${view.afterEnd} calls after the ride's end the screen "${screen.id}/${screen.moment}" stands, not the one of the ending step ("${stood.id}/${stood.moment}"): the death moment is over, and the still would be the end's screen`);
+          const still = await keepStill(opened.page, file, picture);
+          if (atEnd !== null && still.sha256 === atEnd.sha256) throw new Error(`the picture ${view.afterEnd} calls after the ride's end is the picture of the ending step itself (${still.sha256.slice(0, 12)}): the death moment does not play on this page`);
+          const proof = await stateProof(opened.page, path, replay, step, headless);
+          const flashingTold = await toldFlashing(opened.page, job.flashing);
+          done.push({ ...base, ...from, flashingTold, run: now, screen, ...proof, afterEnd: view.afterEnd, ...(atEnd === null ? {} : { endSha256: atEnd.sha256 }), bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
+          continue;
+        }
         if (kind === 'still') {
           const now = await call(opened.page, 'toTick', step);
           // The list turned as a player's wheel turns it, before the picture is kept; turned back after it, the

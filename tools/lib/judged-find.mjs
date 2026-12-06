@@ -95,6 +95,22 @@ function spans(trace, take) {
 export const RING_DEFEAT = 'defeat_boss_ring';
 
 /**
+ * The call of the loop, counted from the ride's last step, at which the knight is thrown from the saddle: the
+ * middle of his flight. `momentCalls` is the death moment's length in calls of the loop (the data's
+ * `death_moment_s` in steps: kit/addenda/012-sizes-and-lengths.md, rule 4), `fly` the share of the moment the
+ * knight is in the air (src/world/rider/rig.json, `fallPlay.fly`; src/world/rider/index.ts, fallAt).
+ * PICK (the lead's word of Dec 6, 2026, 9:45 AM MT: "one judged still a window at the moment the knight is
+ * thrown (your pick of the call, named in the report)"; game-plan/GAME-PLAN-systems.md l.115 names the knight's
+ * fall and no call of it): half the flight, to the nearest call. Both measures are read, neither is typed.
+ * @param {number} momentCalls @param {number} fly
+ */
+export function thrownCall(momentCalls, fly) {
+  if (!Number.isInteger(momentCalls) || momentCalls <= 0) throw new Error(`the death moment has no length in calls of the loop (${momentCalls}): the knight's fall is not played`);
+  if (!(fly > 0 && fly <= 1)) throw new Error(`the knight's flight is no share of the death moment (${fly}): a share lies over none and up to the whole`);
+  return Math.round((momentCalls * fly) / 2);
+}
+
+/**
  * The rules, by name. Each takes the trace and gives { step, words } (and `atEnd` where the step is the ride's
  * end): the step whose picture the view is, and what stands there in plain words; it throws, by what the ride lacks, when the ride never shows it.
  * A rule of a clip that lays the clip round a moment also takes `ask.clipSteps`, the clip's length in steps,
@@ -202,6 +218,20 @@ export const FINDERS = {
     const last = trace.at(-1);
     if (!last || !last.ended) throw new Error('the ride reaches no end');
     return { step: last.step, words: 'the end of the ride', atEnd: true, endMoment: RING_DEFEAT };
+  },
+  /**
+   * "the moment the knight is thrown" (the lead's word of Dec 6, 2026, 9:45 AM MT: "a view rule for a call of the
+   * fall, one judged still a window at the moment the knight is thrown ... so the fall is in the judged list"):
+   * the ride's last step and `afterEnd` calls of the loop after it, inside the death moment, where the scene
+   * plays the knight's fall and the end's screen does not stand yet. No view of the end's screen, so no `atEnd`;
+   * `endRoute` asks the caller to hold that the ride ends by a death, since no other end has the moment.
+   * `ask.thrownCall` is the call (thrownCall above, of the data and the rig), `ask.momentCalls` the moment's length.
+   */
+  knightThrown(trace, ask = {}) {
+    if (!Number.isInteger(ask.thrownCall) || !Number.isInteger(ask.momentCalls)) throw new Error('the rule is not told the call of the death moment at which the knight is thrown (ask.thrownCall, ask.momentCalls)');
+    const last = trace.at(-1);
+    if (!last || !last.ended) throw new Error('the ride reaches no end');
+    return { step: last.step, afterEnd: ask.thrownCall, endRoute: 'death', words: `the knight thrown from the saddle: call ${ask.thrownCall} of ${ask.momentCalls} of the death moment after the ride's last step` };
   },
   /**
    * "a mutation at its third stage in play": the most enemies in the view while the world moves and a mutation

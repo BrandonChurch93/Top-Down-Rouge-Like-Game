@@ -14,6 +14,9 @@
 //   --no-still                 the clip alone
 //   --scroll end               the still with the list under the window's middle turned to its end, as a
 //                              player's mouse wheel turns it; the list is turned back after the still
+//   --after-end <calls>        the still that many calls of the loop after the ride's last step, inside the
+//                              death moment and before the end's screen stands (the place must be the ride's
+//                              last step, and the ride must end by a death): the knight's fall, call by call
 //   --fps N                    the clip's pictures a second (default: one a step of the rules)
 //   --diagnostic none|standins the scene's diagnostic view
 //   --flashing on|reduced|off  the setting Flashing as the app would tell the scene, handed to the page before
@@ -72,7 +75,7 @@ function amount(value, option, whole) {
  * @param {string[]} windows
  */
 export function askOf(a, windows) {
-  if (typeof a.replay !== 'string') throw new Error('Usage: npm run view -- --replay <file> (--tick <n> | --second <s>) [--window wide|ipad|phoneUpright|phoneSideways|all] [--clip <seconds>] [--scroll end] [--diagnostic none|standins] [--flashing on|reduced|off] [--out <dir>]   or   npm run view -- --unit <id>');
+  if (typeof a.replay !== 'string') throw new Error('Usage: npm run view -- --replay <file> (--tick <n> | --second <s>) [--window wide|ipad|phoneUpright|phoneSideways|all] [--clip <seconds>] [--scroll end] [--after-end <calls>] [--diagnostic none|standins] [--flashing on|reduced|off] [--out <dir>]   or   npm run view -- --unit <id>');
   if ((a.tick === undefined) === (a.second === undefined)) throw new Error('Name the place in the replay once: --tick <n> or --second <s>.');
   const clock = a.clock === undefined ? CLOCKS[0] : a.clock;
   if (!CLOCKS.includes(clock)) throw new Error(`There is no clock "${a.clock}". The clocks are: ${CLOCKS.join(', ')}.`);
@@ -94,8 +97,13 @@ export function askOf(a, windows) {
   // The still's list turned as a player's wheel turns it (tools/lib/game-page.mjs, turnToEnd): a word of SCROLLS.
   if (a.scroll !== undefined && !SCROLLS.includes(a.scroll)) throw new Error(`--scroll takes ${SCROLLS.join(', ')}, got ${a.scroll === true ? 'nothing' : `"${a.scroll}"`}.`);
   if (a.scroll !== undefined && !still) throw new Error('--scroll is of the still: a clip is the ride as it runs, and --no-still leaves no still to turn.');
+  // The still some calls of the loop after the ride's last step, inside the death moment (tools/views.mjs): a whole number.
+  const afterEnd = a['after-end'] === undefined ? null : amount(a['after-end'], '--after-end', true);
+  if (afterEnd !== null && !still) throw new Error('--after-end is of the still: --no-still leaves no still to take.');
+  if (afterEnd !== null && a.scroll !== undefined) throw new Error('--after-end and --scroll do not go together: in the death moment no list stands to be turned.');
+  if (afterEnd !== null && clip !== null) throw new Error('--after-end and --clip do not go together: a clip is the ride as it runs, and it ends with the ride.');
   return {
-    replay: a.replay, place, windows: asked, diagnostic, flashing, clip, still, interface: a.interface !== 'off', scroll: a.scroll === undefined ? null : a.scroll,
+    replay: a.replay, place, windows: asked, diagnostic, flashing, clip, still, interface: a.interface !== 'off', scroll: a.scroll === undefined ? null : a.scroll, afterEnd,
     fps: a.fps === undefined ? null : amount(a.fps, '--fps', false), out: typeof a.out === 'string' ? a.out : OUT, keepFrames: a['keep-frames'] !== undefined,
   };
 }
@@ -106,7 +114,7 @@ export function fileNames(replayPath, place, window, ask) {
   const at_ = place.tick !== undefined ? `${place.clock === CLOCKS[0] ? 's' : place.clock === 'world' ? 't' : 'w'}${place.tick}` : `sec${String(place.second).replace('.', '_')}`;
   const more = `${ask.diagnostic === DIAGNOSTICS[0] ? '' : `-${ask.diagnostic}`}${ask.flashing === FLASHINGS[0] ? '' : `-flashing-${ask.flashing}`}${ask.interface ? '' : '-plain'}`;
   const base = `${stem}-${at_}-${window}${more}`;
-  return { still: `${base}${ask.scroll ? `-scroll-${ask.scroll}` : ''}.png`, clip: ask.clip === null ? null : `${base}-${String(ask.clip).replace('.', '_')}s.mp4` };
+  return { still: `${base}${ask.scroll ? `-scroll-${ask.scroll}` : ''}${Number.isInteger(ask.afterEnd) ? `-after-end-${ask.afterEnd}` : ''}.png`, clip: ask.clip === null ? null : `${base}-${String(ask.clip).replace('.', '_')}s.mp4` };
 }
 
 const seconds = (n) => `${n.toFixed(2)} s`;
@@ -162,7 +170,7 @@ export async function list(a) {
 
 /** The words of a still or a clip of a replay: the ones that take a value, and the ones that are said alone. */
 const REPLAY_WORDS = {
-  replay: 'value', tick: 'value', second: 'value', clock: 'value', window: 'value', clip: 'value', 'no-still': 'alone', fps: 'value', scroll: 'value',
+  replay: 'value', tick: 'value', second: 'value', clock: 'value', window: 'value', clip: 'value', 'no-still': 'alone', fps: 'value', scroll: 'value', 'after-end': 'value',
   diagnostic: 'value', flashing: 'value', interface: 'value', out: 'value', 'keep-frames': 'alone', gpu: 'alone',
 };
 /** The words that go with `--unit`: the ones tools/views.mjs takes for a unit's views (not its `--moments`). */
@@ -231,7 +239,7 @@ async function write(a, cfg, ask, rules, hz, found, since) {
       const names = fileNames(found.path, ask.place, window.name, ask);
       const common = { replay: found, anyWindow: true, diagnostic: ask.diagnostic, flashing: ask.flashing, flashingMust: ask.flashing !== FLASHINGS[0], interface: ask.interface };
       const jobs = [];
-      if (ask.still) jobs.push({ ...common, file: names.still, entry: { name: names.still, kind: 'still', view: { ...ask.place, window: window.name, ...(ask.scroll === null ? {} : { scroll: ask.scroll }) } } });
+      if (ask.still) jobs.push({ ...common, file: names.still, entry: { name: names.still, kind: 'still', view: { ...ask.place, window: window.name, ...(ask.scroll === null ? {} : { scroll: ask.scroll }), ...(ask.afterEnd === null ? {} : { afterEnd: ask.afterEnd }) } } });
       if (ask.clip !== null) jobs.push({ ...common, file: names.clip, entry: { name: names.clip, kind: 'clip', view: { ...ask.place, window: window.name, lengthSeconds: ask.clip } } });
       results.push(...await writeWindow(launched.browser, site.url, window, jobs, hz, fps, ask.out, ask.keepFrames, headless));
     }
@@ -246,7 +254,7 @@ async function write(a, cfg, ask, rules, hz, found, since) {
   for (const r of results) {
     if (r.fault) { console.log(`view:   FAIL  ${r.name} (${r.window}): ${r.fault}`); continue; }
     const own = `; Flashing ${r.flashing}${r.flashingTold === null ? ' (asked; the page does not say what the scene was told)' : ' (the scene was told so)'}${r.ownWindow ? '' : `; NOT this window's own replay: the field's edges are the recording window's`}`;
-    if (r.kind === 'still') console.log(`view:   still ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; step ${r.step} (world tick ${r.run.tick}, second ${r.second.toFixed(2)}), the screen ${r.screen.id}/${r.screen.moment}, ${proofWords(r)}${turnedWords(r)}; cost ${seconds(r.seconds)}${own}`);
+    if (r.kind === 'still') console.log(`view:   still ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; step ${r.step} (world tick ${r.run.tick}, second ${r.second.toFixed(2)}), the screen ${r.screen.id}/${r.screen.moment}, ${proofWords(r)}${turnedWords(r)}${Number.isInteger(r.afterEnd) ? `, ${r.afterEnd} calls of the loop after the ride's last step${r.endSha256 ? ` (the picture at the step itself is another: ${r.endSha256.slice(0, 12)})` : ''}` : ''}; cost ${seconds(r.seconds)}${own}`);
     else console.log(`view:   clip  ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; ${r.pictures} pictures at ${r.fps} a second (${r.lengthSeconds} s), steps ${r.firstStep} to ${r.lastStep} (world ticks ${r.firstTick} to ${r.lastTick}), ${proofWords(r)}; cost ${seconds(r.seconds)} (${seconds(r.picturesSeconds / r.pictures)} a picture)${own}`);
   }
   writeJson(`${ask.out}/view.json`, record({

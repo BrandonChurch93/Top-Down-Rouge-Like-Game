@@ -8,6 +8,7 @@
 // as they are. No number of the game is typed: the view's area is the data's, the HUD strip the app's.
 import { isDeepStrictEqual } from 'node:util';
 import { comparePlay, differenceWords, isRefusal, replayFaults } from './replay-run.mjs';
+import { thrownCall } from './judged-find.mjs';
 
 export const BOTS = 'bots/index.ts';
 const WINDOW_RULE = 'src/ui/window-rule.ts';
@@ -219,6 +220,25 @@ export function firstMomentOf(io, id) {
     return first;
   }
   throw new Error(`there is no screen "${id}" in ${SCREEN_LISTS.join(' or ')}`);
+}
+
+/** The setting that gives the death moment its length (kit/addenda/012-sizes-and-lengths.md, rule 4; src/capture/game-interface.ts reads the same). */
+export const DEATH_MOMENT = 'death_moment_s';
+/** The rider's rig: `fallPlay.fly` is the share of the death moment the knight is in the air (src/world/rider/index.ts, fallAt). */
+export const RIDER_RIG = 'src/world/rider/rig.json';
+
+/**
+ * What the rule of the knight thrown is asked with: the death moment's length in calls of the loop, the share
+ * of it the knight flies, and the call that is the middle of his flight (tools/lib/judged-find.mjs, thrownCall).
+ * Read from the data and the rig, so that no number of the fall is typed here.
+ * @param {{ sim: { ticksOf: (seconds: number) => number }, data: { number: (name: any) => number } }} rules
+ * @param {{ read: (file: string) => string }} io
+ */
+export function fallMeasures(rules, io) {
+  const momentCalls = rules.sim.ticksOf(rules.data.number(DEATH_MOMENT));
+  const fly = JSON.parse(io.read(RIDER_RIG))?.fallPlay?.fly;
+  if (typeof fly !== 'number') throw new Error(`${RIDER_RIG} gives no share of the death moment for the knight's flight (fallPlay.fly).`);
+  return { momentCalls, fly, thrownCall: thrownCall(momentCalls, fly) };
 }
 
 /** The places the knight's pace is kept to: a share of the mount's speed, so that a last bit lost in a sum is no slower ride. A measure of this tool. */

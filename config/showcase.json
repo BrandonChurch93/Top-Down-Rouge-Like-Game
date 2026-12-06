@@ -781,6 +781,50 @@
           "replay": "judged/la1-5-none-seed-20261202-phone-sideways.json",
           "end": "Defeat",
           "endMoment": "defeat_boss_ring"
+        },
+        "still9": {
+          "window": "phoneUpright",
+          "shows": "upright phone: Defeat inside a boss's ring, the list turned to its end",
+          "scroll": "end",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still10": {
+          "window": "phoneSideways",
+          "shows": "sideways phone: Defeat inside a boss's ring, the list turned to its end",
+          "scroll": "end",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still11": {
+          "window": "wide",
+          "shows": "wide screen: the knight thrown from the saddle at his death",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still12": {
+          "window": "ipad",
+          "shows": "iPad: the knight thrown from the saddle at his death",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still13": {
+          "window": "phoneUpright",
+          "shows": "upright phone: the knight thrown from the saddle at his death",
+          "seed": null,
+          "level": null,
+          "second": null
+        },
+        "still14": {
+          "window": "phoneSideways",
+          "shows": "sideways phone: the knight thrown from the saddle at his death",
+          "seed": null,
+          "level": null,
+          "second": null
         }
       },
       "viewsNote": "Set Dec 6, 2026, 9:18 AM MT on the data set de035cc18080 by `node tools/judged.mjs --set screens-run`, recorded again: the data set moved from 7cfd53aeee9e to de035cc18080, the build moved from b2c2c544a to 797e71729; views moved: still1: second 759.467 to 737.75; still2: second 711.033 to 717.667; still3: second 424.467 to 411.617; still4: second 746.817 to 764.933; clip: second 532.85 to 546.6; still5: second 283.567 to 264.35; still6: second 293.133 to 302.767; still7: second 292.567 to 299.733; still8: second 302.433 to 280.75. By the manager's ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT), clip moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling's reason: a clip that shares its twenty seconds with the rider's shows the judge one thing twice; the move is logged as that ruling's. First values: they may move until the unit's first round, not after."
