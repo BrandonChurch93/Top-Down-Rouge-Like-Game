@@ -162,6 +162,46 @@ describe('where a card\'s lines are set smaller, they are set at the largest sha
     }, WALK_MS);
   }
 
+  // SEEN on the still of the sideways phone's first hand (Dec 5, 2026, 7:28 PM MT, my own fault in the rise):
+  // there the feet stand BESIDE the body, the foot rule has nowhere to rise to, and a description that gave up
+  // its box moved to the card's top for nothing.
+  it('where the feet stand beside the body no rule rises: a description that stands alone keeps the whole box of the sample\'s lines', () => {
+    const [X, Y, WIDTH, HEIGHT] = [0, 1, 2, 3] as const;
+    const hair = door.FIT_STEP!;
+    const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ');
+    const cardsOf = (elements: LayoutElement[]): LayoutElement[] => { const out: LayoutElement[] = []; const walk = (el: LayoutElement): void => { if (isCard(el)) out.push(el); for (const k of el.children ?? []) walk(k); }; elements.forEach(walk); return out; };
+    const overlay = state.run.overlay;
+    if (overlay === null || overlay.kind !== 'hand') throw new Error('The overlay is not a hand.');
+    let beside = 0;
+    for (const family of FAMILIES) for (const scale of textScales()) for (const moment of MOMENTS) {
+      const file = layoutFile('level_up', moment, family, scale);
+      const samples = cardsOf(file.elements).map((card) => {
+        const body = (card.children ?? []).filter((k) => / (stat \d+|description)$/.test(k.name) && k.box !== undefined);
+        const rule = (card.children ?? []).find((k) => / foot rule$/.test(k.name));
+        const first = body[0];
+        // The feet stand beside the body where the foot rule does not lie across the body's own columns.
+        const under = first !== undefined && rule?.box !== undefined && rule.box[X]! + rule.box[WIDTH]! > first.box![X]! && rule.box[X]! <= first.box![X]! + first.box![WIDTH]!;
+        return { under, span: body.length === 0 ? 0 : Math.max(...body.map((k) => k.box![Y]! + k.box![HEIGHT]!)) - Math.min(...body.map((k) => k.box![Y]!)) };
+      });
+      for (const c of every) for (const told of tellings(c)) {
+        overlay.cards = [c, c, c];
+        const copy = { ...file, elements: structuredClone(file.elements) };
+        door.handFits!(copy.elements, { screen: 'level_up', state, ui, file: copy }, () => told);
+        cardsOf(copy.elements).forEach((card, i) => {
+          const sample = samples[i]!;
+          const lines = (card.children ?? []).filter((k) => / line \d+$/.test(k.name) && k.hidden !== true);
+          // A description, not a stat: its words are a key of their own and carry no number.
+          const said = lines[0];
+          const description = said !== undefined && said.text_key?.startsWith('card.stat.') !== true && Object.keys(said.vars ?? {}).length === 0;
+          if (sample.under || lines.length !== WHOLE || !description || card.hidden === true) return;
+          beside += 1;
+          expect(lines[0]!.box![HEIGHT]!, `${family} at ${scale}, ${moment} place ${i + WHOLE} ${c.item} rank ${c.rank}`).toBeGreaterThanOrEqual(sample.span - hair);
+        });
+      }
+    }
+    expect(beside).toBeGreaterThan(0);
+  }, WALK_MS);
+
   // The lead's question of 7:07 PM MT, printed: on the upright phone at the first Text size, is any card the
   // rules can deal in the first hands of a fresh save still set smaller, and which. The builds are the ride's
   // own at its first hand and every build a pick or two of any item leaves (the rules' own `place`; legality
