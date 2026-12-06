@@ -15,28 +15,46 @@ const HOLD = 3;
 const MOST = 6;
 
 type Screen = { id: string; moment: string };
-type Seen = { png: Buffer; screen: Screen; step: number | null };
-/** A made-up page: its menus in their order, then a level that counts its steps. */
-const pageOf = (menus: string[], options: { stuckAt?: number } = {}) => {
+type Seen = { png: Buffer; screen: Screen; step: number | null; hand: string | null };
+/**
+ * A made-up page: its menus in their order, then a level that counts its steps. `handAt`: the step at which a
+ * hand opens; it stands, and the page counts its steps on as the app does, until a card is pressed. `other`:
+ * the step from which a screen stands that is neither the ride nor a hand. What a rider's device gave the page
+ * is kept with the step it was given at.
+ */
+const pageOf = (menus: string[], options: { stuckAt?: number; handAt?: number; other?: number } = {}) => {
   let at = 0;
   let step: number | null = null;
+  let hand: string | null = null;
+  let opened = false;
   const pressed: string[] = [];
+  const steers: { step: number; x: number; y: number }[] = [];
+  const picks: { step: number; position: number }[] = [];
   let drawn = 0;
   return {
     pressed,
+    steers,
+    picks,
     drawn: () => drawn,
     look: async (): Promise<Seen> => {
       drawn += 1;
-      return step === null
-        ? { png: Buffer.from(`menu ${menus[at]}`), screen: { id: menus[at] as string, moment: 'm' }, step: null }
-        : { png: Buffer.from(`level step ${step}`), screen: { id: 'hud', moment: 'm' }, step };
+      if (step === null) return { png: Buffer.from(`menu ${menus[at]}`), screen: { id: menus[at] as string, moment: 'm' }, step: null, hand: null };
+      if (hand !== null) return { png: Buffer.from(`hand ${hand} step ${step}`), screen: { id: 'hand', moment: 'm' }, step, hand };
+      if (options.other !== undefined && step >= options.other) return { png: Buffer.from(`other step ${step}`), screen: { id: 'other', moment: 'm' }, step, hand: null };
+      return { png: Buffer.from(`level step ${step}`), screen: { id: 'hud', moment: 'm' }, step, hand: null };
     },
     press: async (screen: Screen): Promise<string> => {
       pressed.push(screen.id);
       if (options.stuckAt !== at) { if (at === menus.length - 1) step = 0; else at += 1; }
       return `lead of ${screen.id}`;
     },
-    advance: async (): Promise<void> => { step = (step as number) + 1; },
+    advance: async (): Promise<void> => {
+      step = (step as number) + 1;
+      if (!opened && options.handAt === step) { hand = 'h1'; opened = true; }
+    },
+    steer: async (x: number, y: number): Promise<void> => { steers.push({ step: step as number, x, y }); },
+    pick: async (position: number): Promise<void> => { picks.push({ step: step as number, position }); hand = null; },
+    runs: (screen: Screen): boolean => screen.id === 'hud',
   };
 };
 const clipOf = async (source: { picture: (k: number) => Promise<Buffer | null> }, most: number): Promise<string[]> => {
@@ -76,6 +94,12 @@ describe('a view that is a clip of a route', () => {
     expect(viewLacks({ name: CLIP, kind: 'clip', view: { ...whole, replay: 'a.json' } }, WINDOWS).join(' ')).toMatch(/replay/);
     expect(viewLacks({ name: CLIP, kind: 'clip', view: { ...whole, second: 3 } }, WINDOWS).join(' ')).toMatch(/second/);
     expect(viewLacks({ name: CLIP, kind: 'clip', view: { ...whole, level: 'L' } }, WINDOWS).join(' ')).toMatch(/level/);
+  });
+
+  it('may name the ride its level is ridden by, as the path of a replay, and a clip of a replay names none', () => {
+    expect(viewLacks({ name: CLIP, kind: 'clip', view: { ...whole, ride: 'judged/a.json' } }, WINDOWS)).toEqual([]);
+    expect(viewLacks({ name: CLIP, kind: 'clip', view: { ...whole, ride: 5 } }, WINDOWS).join(' ')).toMatch(/ride/);
+    expect(viewLacks({ name: CLIP, kind: 'clip', view: { window: 'wide', seed: 1, level: 'L', second: 0, lengthSeconds: 2, replay: 'a.json', ride: 'b.json' } }, WINDOWS).join(' ')).toMatch(/ride/);
   });
 
   it('leaves a clip of a replay as it was', () => {
@@ -130,7 +154,86 @@ describe('the pictures of a route\'s clip', () => {
   });
 });
 
+describe('the level of a route\'s clip, ridden by the tape of a ride', () => {
+  /** The pictures a made-up hand is held: the cases' own, no number of the game. */
+  const HAND = 5;
+  const rideOf = (page: ReturnType<typeof pageOf>, steers: { tick: number; x: number; y: number }[], picks: { tick: number; position: number }[] = []) => ({ steers, picks, runs: page.runs, steer: page.steer, pick: page.pick });
+
+  it('gives each steering when the run stands at its tick, before that step is taken, and gives none twice', async () => {
+    const page = pageOf(['main']);
+    const ride = rideOf(page, [{ tick: 1, x: 5, y: 0 }, { tick: 3, x: 0, y: 5 }, { tick: 3, x: 2, y: 2 }, { tick: 90, x: 9, y: 9 }]);
+    const source = routeSource({ count: HOLD + 6, hold: HOLD, most: MOST, look: page.look, press: page.press, advance: page.advance, ride });
+    expect(await clipOf(source, 100)).toEqual([...times(HOLD, 'menu main'), 'level step 0', 'level step 1', 'level step 2', 'level step 3', 'level step 4', 'level step 5']);
+    // Two steerings of one tick: the last stands, as the rules take them. One after the clip's end is not given.
+    expect(page.steers).toEqual([{ step: 1, x: 5, y: 0 }, { step: 3, x: 2, y: 2 }]);
+    expect(source.ridden()).toEqual({ steers: 3, picks: 0, hands: [] });
+    expect(source.level()).toEqual({ pictures: 6, firstStep: 0, lastStep: 5 });
+  });
+
+  it('lets a hand stand to the rider\'s tick, holds it its time on the same picture, picks as the rider picked, and gives the steering again', async () => {
+    const page = pageOf(['main'], { handAt: 2 });
+    const ride = rideOf(page, [{ tick: 1, x: 5, y: 0 }], [{ tick: 4, position: 1 }]);
+    const source = routeSource({ count: HOLD + 10, hold: HOLD, handHold: HAND, most: MOST, look: page.look, press: page.press, advance: page.advance, ride });
+    expect(await clipOf(source, 100)).toEqual([
+      ...times(HOLD, 'menu main'), 'level step 0', 'level step 1',
+      'hand h1 step 2', 'hand h1 step 3', 'hand h1 step 4', 'hand h1 step 4', 'hand h1 step 4',
+      'level step 5', 'level step 6', 'level step 7',
+    ]);
+    expect(page.picks).toEqual([{ step: 4, position: 1 }]);
+    // The finger left the stick to press: the heading is given again when the ride shows.
+    expect(page.steers).toEqual([{ step: 1, x: 5, y: 0 }, { step: 5, x: 5, y: 0 }]);
+    expect(source.ridden()).toEqual({ steers: 1, picks: 1, hands: [{ hand: 'h1', step: 2, stood: 3, added: 2, pickedAt: 4, position: 1 }] });
+    // The held pictures are of the clip's count: the level's part is 10 pictures of 8 steps.
+    expect(source.level()).toEqual({ pictures: 10, firstStep: 0, lastStep: 7 });
+  });
+
+  it('picks the first card of a hand the rider\'s ride did not have, after its time', async () => {
+    const page = pageOf(['main'], { handAt: 1 });
+    const source = routeSource({ count: HOLD + 2 + HAND, hold: HOLD, handHold: HAND, most: MOST, look: page.look, press: page.press, advance: page.advance, ride: rideOf(page, []) });
+    expect(await clipOf(source, 100)).toEqual([...times(HOLD, 'menu main'), 'level step 0', ...times(HAND, 'hand h1 step 1'), 'level step 2']);
+    expect(page.picks).toEqual([{ step: 1, position: 0 }]);
+    expect(source.ridden().hands).toEqual([{ hand: 'h1', step: 1, stood: 1, added: HAND - 1, pickedAt: 1, position: 0 }]);
+  });
+
+  it('ends on a hand still held where the clip is full before its time is up, with no pick', async () => {
+    const page = pageOf(['main'], { handAt: 1 });
+    const source = routeSource({ count: HOLD + 3, hold: HOLD, handHold: HAND, most: MOST, look: page.look, press: page.press, advance: page.advance, ride: rideOf(page, []) });
+    expect(await clipOf(source, 100)).toEqual([...times(HOLD, 'menu main'), 'level step 0', 'hand h1 step 1', 'hand h1 step 1']);
+    expect(page.picks).toEqual([]);
+    expect(source.ridden().hands).toEqual([{ hand: 'h1', step: 1, stood: 1, added: 1, pickedAt: null, position: null }]);
+  });
+
+  it('refuses by name a screen of the level that is neither the ride nor a hand, and a hand hold that is no whole number above 0', async () => {
+    const page = pageOf(['main'], { other: 2 });
+    const ask = { count: 100, hold: HOLD, handHold: HAND, most: MOST, look: page.look, press: page.press, advance: page.advance, ride: rideOf(page, []) };
+    await expect(clipOf(routeSource(ask), 200)).rejects.toThrow(/other\/m.*no action/);
+    expect(() => routeSource({ ...ask, handHold: 0 })).toThrow(/hand/);
+  });
+
+  it('steers nothing and says so where no ride is given, as before', async () => {
+    const page = pageOf(['main'], { handAt: 1 });
+    const source = routeSource({ count: HOLD + 3, hold: HOLD, most: MOST, look: page.look, press: page.press, advance: page.advance });
+    expect(await clipOf(source, 100)).toEqual([...times(HOLD, 'menu main'), 'level step 0', 'hand h1 step 1', 'hand h1 step 2']);
+    expect(page.steers).toEqual([]);
+    expect(source.ridden()).toBeNull();
+  });
+});
+
 describe('what a route\'s clip says of itself', () => {
+  it('says the ride its level was ridden by, with the steerings and picks given and each hand held', () => {
+    const words = routeWords({
+      route: CLIP_ROUTES[0] as string, fps: HOLD, walked: [], level: { pictures: 10, firstStep: 0, lastStep: 7 }, levelId: 'L1', seed: 7,
+      ride: 'judged/a.json', ridden: { steers: 4, picks: 1, hands: [{ hand: 'h1', step: 2, stood: 3, added: 2, pickedAt: 4, position: 1 }] },
+    });
+    expect(words).toContain('judged/a.json');
+    expect(words).toContain('4 steerings');
+    expect(words).toContain('1 pick');
+    expect(words).toContain('step 2');
+    expect(words).not.toContain('nothing steered');
+    const bare = routeWords({ route: CLIP_ROUTES[0] as string, fps: HOLD, walked: [], level: { pictures: 4, firstStep: 0, lastStep: 3 }, levelId: 'L1', seed: 7 });
+    expect(bare).toContain('nothing steered');
+  });
+
   it('names each menu with its time and the control pressed, and the level with its steps', () => {
     const words = routeWords({
       route: CLIP_ROUTES[0] as string, fps: HOLD,
