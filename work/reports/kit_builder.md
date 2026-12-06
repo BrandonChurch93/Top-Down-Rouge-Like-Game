@@ -5,6 +5,40 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 82: A SHEET, NO REV. THE SEVEN ROWS THE KIT DRAWS BY CODE AS THE GAME DRAWS THEM TODAY, THE LOOK O1712 OWES (written 2:11 PM MT by the clock, Dec 6, 2026); stills from the source of db2060de over main 7e5612b0
+
+WHY NOW: no rev in hand; KIT 79, 80 and 81 wait on the lead's word; work/OWED.md O1712 (l.2384) owes "one sheet from the kit's builder" of the rows by code that are not judged, and the mapper's pick sets the three with no status on the same sheet. Nothing is built, nothing changed: no row of the register, no file of the pack, no line of `pipeline/art/ui_kit.mjs`.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the seven rows the kit draws by code as the game draws them today, computer and upright phone, not approved, nothing built, main 7e5612b0 - 4444x6648.webp (1,264,260 B). Script: assets-src/ui-kit/proof_by_code.py (its head holds the commands). The four the register calls a proposal (`bar.fill.cyan`, `bar.fill.gold`, `bar.fill.steel`, `button.tool.spent`), then the three with no status (`bar.fill.red`, `icon.arrow`, `icon.plus`); beside them, not of the seven, `icon.close` on the dark box.
+
+MEASURED by the script (its own lines; none of it held by a test):
+- Pieces in src/ui/layouts: cyan 842 in 842 files; gold 402 in 54; steel 12 in 12; spent tool 48 in 36; red 1,061 in 917; arrow 102 in 90; plus 78 in 66.
+- The fills on the stills against the register: cyan #AAFFFF (the gloss band) and #06A5EF, as the register; red #E00C08 over #B00806, two flat bands with a hard step at half height, as the register (`flat`); gold on the gate clock #EA9F2C and #D98A1F, inside the register's ramp #F6AD35 to #D18019; steel with the hatch left out #8D959D on the computer, inside its ramp #AEB6BD to #6F7880.
+- The paused clock with the hatch left out differs from the game's still in 7,878 px (the computer) and 8,118 px (the upright phone) of the bar: the pair on the sheet is proven unlike.
+- The two glyphs: 150 and 144 px of ink on the computer, 583 and 572 on the upright phone, and 0 px between ink and ground in each of the four boxes.
+
+MEASURED by hand at 2:11 PM MT (my probe, no test holds it): along row 236 of the computer's paused clock, x 770 to 1065, the game's still holds ONE colour, (209, 201, 183), and the still without the hatch one, (141, 149, 157); 0.4 of the second plus 0.6 of (255, 236, 200) is (209, 201, 183). The layout's element "gate clock hatch (paused, light slanted lines)" asks `repeating-linear-gradient(120deg, rgba(255,236,200,.6) 0 2px, rgba(0,0,0,0) 2px 8.5px)`; what is drawn is its first colour over the whole box.
+
+MY LIST OF FAULTS (SEEN by eye unless a figure stands):
+
+| # | What a fresh eye would say | Category | Whose |
+|---|---|---|---|
+| 1 | The paused clock shows no steel and no hatch: a flat pale bar, the steel at its left 24 px alone. The steel itself, seen with the hatch left out, reads as cold iron and fits the frame | effect drawn wrong | the screens' painter (the hatch); the steel row is the kit's |
+| 2 | The arrow's slants step and the plus has square ends at the computer's size: no soft px at any edge (0 of 150 and of 144), though the register says round caps | soft or stepped edges | the game's painter draws the glyph; UNKNOWN whether the game's own window steps alike (the stills tool's browser) |
+| 3 | On the upright phone the recipe's plus and arrow are cut by the foot of the scrolling detail in every carried moment of the Armoury (their box ends 5 units under the detail's) | cut off | the screens' layouts (a scroll; listed, not asked) |
+| 4 | The Resume panel's arrow (24 pieces) lies under the pop-up and its dim layer in both moments that hold it: this sheet cannot judge it there | not shown | the sheet's limit |
+| 5 | BESIDE: the Resume panel's pop-up has a Close whose cross is dark brown on a dark box and is hard to find (66 layouts of resume_panel hold `icon.close`); on Level up and Banish the same mark lies on gold and reads | unreadable mark | the kit lacks a light close mark (my list of faults under the Level Up forms said so: "a light cross is a row the kit lacks"); the binding is the screens' |
+| 6 | The gold fill is plain orange beside the frame's richer gold and shows no gloss band (the register's gloss is called a guess there) | flat beside its frame | the kit's row |
+| 7 | The Codex bar's carried moment is filled 0.04: a sliver, the gold cannot be judged there | not shown | the sheet's limit |
+| 8 | The spent tool's dashed line is 1 px and its corners step on the computer; it reads as spent | soft or stepped edges | as fault 2 |
+
+WHAT READS WELL AS IT IS (my look): cyan, red and the spent tool. NOT RUN: tsc, any test, marks, build (a sheet, no code of the game or the kit moved). NOT LOOKED AT: the iPad and the sideways phone; Text 150; the gold of the Codex bar at a fuller amount.
+
+QUESTIONS, each with my pick:
+1. The seven's status: cyan, red and the spent tool KEPT as drawn; gold and steel KEPT as working rows until Brandon sees them on a screen; the two glyphs wait on fault 2. PICK: so.
+2. Fault 5: the kit adds `icon.close.light`, a copy by code of `icon.close` in the ink of its three fellows (`assets-src/ui-kit/kit.json`: `icon.hold.light`, `icon.banish.light`, `icon.reroll.light`, "ink": "#f4ecd8"), red first; the screens lay it on the dark box. PICK: YES, on the lead's word (a new row of the kit; nothing built before it).
+3. Fault 2: the two glyphs as pictures of the kit with soft edges, made by script from the register's own strokes in the ink they are drawn in today. PICK: NO for now: one ink in a picture loses "the label's colour"; first the screens' painter is asked why its strokes have no soft px.
+
 ## KIT 81: A SHEET, NO REV. THE TALL CHEST RIBBON ON A TURNED CARD AT 300 PERCENT, THE LOOK KIT 71 LEFT OWING (written 1:57 PM MT by the clock, Dec 6, 2026); stills from the source of 5c7f158e over main 7e5612b0
 
 THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the tall chest ribbon on a turned card at 300 percent beside the kept ribbon, computer and iPad, not approved, nothing built, main 7e5612b0 - 2856x1818.webp (780,580 B). Script: assets-src/ui-kit/proof_tall_turned.py. Recipe: RECIPE.md, KIT 81. The stills tool's trial (`--lay`), NOT a moment of the game.

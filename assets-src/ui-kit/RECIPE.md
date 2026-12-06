@@ -1605,6 +1605,15 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 82: the seven rows the kit draws by code, as the game's painter draws them today; the look O1712 owes; a sheet, nothing built, nothing generated
+
+Written 2:11 PM MT by the clock, Dec 6, 2026.
+
+- THE STILLS (source of db2060de over main 7e5612b0, Text 100, the computer and the upright phone): `node tests/world/kit/stills.mjs --source --windows wide,phoneUpright --out out/work/code hud/hud_wave boss_bar/bar_giant boss_bar/bar_runner_running boss_bar/bar_runner_paused codex_achievements/list_save_a codex_armoury/early resume_panel/incompatible level_up/hand_tools_used_up chest/chest_summary_redraw_0`; and the paused clock once more with its hatch left out, the tool's trial and NOT a moment of the game: the same with `--without hatch --out out/work/code_bare boss_bar/bar_runner_paused`.
+- THE SHEET (`proof_by_code.py "7e5612b0" "the child of the kit's db2060de"`): the rows are the register's own `by_code` (none typed); a row's place is read from the layout; the computer's px 3 x 3 and the upright phone's 2 x 2, none smoothed; a glyph again alone at 9 x 9 and 6 x 6. The colours under a fill are the still's (the median along the filled part at a third and two thirds of its height); the px under a glyph are counted in its box.
+- MEASURED before it wrote: the paused clock with the hatch left out differs from the game's still inside the bar in 7,878 px (the computer) and 8,118 px (the upright phone).
+- `proof/Dusk Knight - the seven rows the kit draws by code as the game draws them today, computer and upright phone, not approved, nothing built, main 7e5612b0 - 4444x6648.webp` (1,264,260 B, WebP at quality 92; sha256 975402ed15d027f3d85daa616d83b998901d154c79d62ac6587ec6f865fa2ebd). Not approved; nothing built.
+
 ## KIT 81: the tall chest ribbon on a turned card at 300 percent beside the kept one; the look KIT 71 left owing; a sheet, nothing built, nothing generated
 
 Written 1:57 PM MT by the clock, Dec 6, 2026.
