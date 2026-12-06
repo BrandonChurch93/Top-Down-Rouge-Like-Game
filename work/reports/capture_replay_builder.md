@@ -7,6 +7,49 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## T52 JOIN: 5acd5185 OVER trial/t52 797e7172 (the judged rides made anew on the joined head's data), ITS TESTS, SEVEN STILLS ANEW AND THE KNIGHT'S FALL CALL BY CALL; written Dec 6, 2026, 9:42 AM MT (sandbox clock by `TZ=America/Boise date`)
+
+The lead's order of 8:56 AM. Handed 9:26 AM to the lead and to the sandbox prober; TAKEN by the lead 9:28 AM for T52's second head.
+
+- MEASURED the head: `trial/t52` fetched by its sha 797e71729274bd59c1f731250efa93e05b2f2d06, tree 810cb2678973854ca7ef8126934790d49d2be636 read back equal. `src/data/MANIFEST.json` sha256 begins bb18fb4d99377168 on it (8b0561b0624e90ba on main fe55e8f6): moved in the round, not by me.
+- MEASURED the sha: 5acd51850df8567647224eaded7e64407a3242e2 on `agent/capture-t52-join`, ONE commit over the head, the trailer once. `git diff --cached --name-status` read before it: 12 files, all M: `config/showcase.json`, `judged/README.md`, ten `judged/*.json`. No src, no test, no tool, no file of another.
+- MEASURED `npm run build` exit 0 (dist 3,785 files); `npx tsc --noEmit` 0 on 5acd5185.
+- MEASURED `node tools/judged.mjs --set all`, ALONE, 8:58:04 to 9:18:12 AM, exit 0: "PASS 7 units set from 10 rides"; the data set 7cfd53aeee9e to de035cc18080, the build b2c2c544a to 797e71729.
+  - No ride changed its end and no seed was taken anew. LA1.1, rider none, clears to Victory: seed 20261202 upright step 46137, wide 45044, iPad 45871, sideways 45896; seed 20261203 wide 38805, upright 38808.
+  - LA1.5, rider none, seed 20261202 dies in the ring in all four windows ("the screen Defeat, the moment defeat_boss_ring"): wide step 15861, iPad 18166, upright 17984, sideways 16845.
+  - The command's own lines: land-1 "every view was found again by its rule where it stood" (still2: second 225.3, step 13518, 4 marks). The six other units "views moved", seconds only, the rules the same: sample 4 views, game 3, rider 3, arsenal 5, screens-run 9 (still5 to still8: 264.35, 302.767, 299.733, 280.75 s).
+  - One to read: the arsenal clip now starts at second 0 and is 577.117 s long (15.233 and 548.133 before); arsenal still3 went from second 688.917 to 224.617.
+- MEASURED `node tools/judged.mjs --check`, ALONE, 9:18 to 9:25:34 AM, exit 0: "PASS 27 views of the config found again at their seconds in their replays; 6 of 6 views of a screen stand on the built page".
+- MEASURED 9:26:32 to 9:32:57 AM, ALONE: `npx vitest run tests/capture tests/tools/gate.test.ts tests/tools/gate2.test.ts tests/sim/integration/stored-rides.test.ts tests/sim/director/walls-ride.test.ts`: 27 files, 549 passed, 1 expected fail (the braces case), 13 FAILED, all in `tests/capture/players-ride.test.ts`. Mailed at once 9:33 AM; read by the lead 9:34 AM ("nothing more owed on it before the second head").
+  - All 13 are the stored rides' old data set (the riders builder's `replays/`, still 7cfd53aeee9e) and nothing else: four cases "replays/la1-1-{all-seed-0,death-revive,death,none-seed-0}.json passes the guard" are refused by ReplayDataSetError; the nine other cases of "the guard of a player's ride" take their sample from the first stored ride, `replays/la1-1-all-seed-0.json`.
+  - MEASURED that it is that alone: a throwaway copy of the file with the sample taken from `judged/` ran those cases 11 of 11 green (the copy deleted, the tree clean).
+  - MEASURED green beside them: the ten `judged/*.json` each pass the guard played whole; judged-ride, judged-set, judged-list, judged-find, barrier-rides, both gate files, stored-rides.test.ts, walls-ride.test.ts.
+  - STATED until run: with `replays/` made anew on the second head the file goes green with no change of mine.
+- NOT RUN on 5acd5185: the whole `npm test`; the whole walk.
+- UNKNOWN: whether tests of others that read `judged/` are green on it.
+
+Eight stills, mailed 9:42 AM, all from the build of 5acd5185, all by `window.showcase.gamePng` at alpha 1, none by `window.game.draw()`; copies as JPG in `out/work/mail/join-send/` (ignored by git):
+
+| Still | How made | PNG sha256 | TIME | The mount's row |
+| --- | --- | --- | --- | --- |
+| Defeat, wide, step 15861 | `npm run view -- --unit screens-run --only still5,…` | 327c52179473 | 04:22 (end.tick 15721) | "Mount: Steel 16", no mark, no DPS word |
+| Defeat, iPad, step 18166 | the same command | 2b69e489f8b3 | 05:00 (end.tick 18026) | "Mount: Steel 4", no mark |
+| Defeat, phone upright, step 17984 | the same command | 2e325ca04743 | 04:57 (end.tick 17844) | under the fold |
+| Defeat, phone sideways, step 16845 | the same command | adc09bd8a34d | 04:38 (end.tick 16685) | under the fold |
+| Powder-Badger, wide, step 13518 | `npm run view -- --unit land-1 --only still2` | 9482e9cb5de2 | the HUD's clock 03:30 | none in this view |
+| Defeat scrolled, phone upright | scout `out/work/scroll-end.mjs`, one wheel turn at the window's middle | 45682b493bb4 | 04:57 | "Mount: Steel 11", no mark |
+| Defeat scrolled, phone sideways | the same scout | e2c47c6279d5 | 04:38 | "Mount: Steel 8", no mark |
+| The fall, wide, 8 crops of 360 by 300 at own pixels | scout `out/work/fall-strip.mjs`: `toTick(steps - 1)`, then `advance(n)`, a `gamePng` after each call | 8 crops, 8 sha | none | none |
+
+- MEASURED: TIME on each of the four windows equals floor(end.tick / 60) of its file as minutes and seconds (the world's tick; the file's steps are 140, 140, 140 and 160 more, the steps the hands paused the world).
+- MEASURED the stills differ: scrolled against first view 530,349 pixels (upright) and 588,924 (sideways) by `magick compare -metric AE`; the strip's neighbours 101,576, 7,683, 5,098, 5,704, 3,719, 4,355, 4,357 pixels.
+- MEASURED the fall plays under `advance()` after the ending step: the stills at calls 0, 10, 20, 30, 40, 75, 90 are seven different pictures; 40, 50 and 60 are one; at 120 and 180 the screen is Defeat and the picture equals the judged still 327c52179473. The replay door's `toTick(steps)` passes the death moment (`passEnd`), so a judged still of a ride's end shows Defeat and never the fall.
+- STATED by eye: call 0 a white flash of knight and horse; calls 10 to 30 the knight thrown from the rearing horse; 40 to 60 he lies; 75 to 90 the horse comes down and stands beside him.
+- STATED by eye, faults seen: the fallen knight's band on Defeat is a hard-edged picture on its own green ground, and on wide its right side is cut; through the whole fall the three bursts and the Badger's glow stand frozen at their brightest; Knight's Lance reads "0 DPS" on iPad (104) and upright (80); on the sideways phone the lists are cut by the buttons' row; two of the Badger's four marks lie across the fence.
+- UNKNOWN: whether the fall plays so under a real browser's frame clock (my calls are `advance()`).
+- Free disk 3.9 GB at 9:42 AM.
+- Picks: none new.
+
 ## T52 CUT, THE CHILD 1a1e7d9b (the brace's case an expected fail, by the lead's word of 8:33 AM) AND FIVE STILLS FROM THE JUDGED LA1.5 RIDES; written Dec 6, 2026, 8:43 AM MT (sandbox clock by `TZ=America/Boise date`)
 
 - The lead, 8:33 AM: b1a79ee9 TABLED, it rides T52, the pick stands; no red on main: one child that makes the brace's case `it.fails`. HANDED 8:34 AM: agent/capture-t52 1a1e7d9b2128d19fd609ef3202c00caefe07499e, one commit over b1a79ee9, one file (tests/capture/walk-braces.test.ts, 5 lines in, 1 out). The lines over the case name the twelve src/ui/layouts/land_view/level_locked_* files, the words "Win Level {level} first", and the apps builder as the owner of the cure for T53. When the cure lands the case turns red by itself and `it.fails` goes back to `it`.
