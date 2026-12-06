@@ -33,10 +33,11 @@ import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './sk
 import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
-import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
+import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
-import { inPaintedMark, markOutsetL } from './in-mark';
+import { markOutsetL } from './in-mark';
+import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
@@ -266,30 +267,6 @@ function bodyHidden(g: GiveWay, x: number, y: number, r: number): boolean {
   columnsAcross(g, b.x0, b.x1, hiddenAcross);
   for (let c = hiddenAcross.from; c <= hiddenAcross.to; c++) if (b.y0 < standTop(g, c)) return false;
   return true;
-}
-
-/**
- * Whether the danger mark `it` (an item of the kind `hazard`), AS PAINTED (in-mark.ts, inPaintedMark: its
- * card's shape grown by `outset`), reaches into a box of the frame of `g` (the ground itself where the
- * solid's picture is not turned). The box is covered by rounds
- * along its longer side, each as wide as the square that fills its shorter side from corner to corner, and
- * the mark is asked for each: never a mark missed that lies under the box, and one that passes a corner
- * nearer than that round's rim is counted too (a solid seen through with no need hides nothing).
- */
-function markUnder(it: DrawItem, g: GiveWay, x0: number, y0: number, x1: number, y1: number, outset: number): boolean {
-  const w = x1 - x0;
-  const h = y1 - y0;
-  if (!(w > 0) || !(h > 0)) return false;
-  const half = Math.min(w, h) / 2;
-  const n = Math.ceil(Math.max(w, h) / (2 * half));
-  const r = half * Math.SQRT2;
-  for (let i = 0; i < n; i++) {
-    const t = n > 1 ? i / (n - 1) : 0.5;
-    const x = w >= h ? lerp(x0 + half, x1 - half, t) : (x0 + x1) / 2;
-    const y = w >= h ? (y0 + y1) / 2 : lerp(y0 + half, y1 - half, t);
-    if (inPaintedMark(it, groundX(g, x, y), groundY(g, x, y), outset + r)) return true;
-  }
-  return false;
 }
 
 /** Nobody (cuedBodies with the cues off). */
