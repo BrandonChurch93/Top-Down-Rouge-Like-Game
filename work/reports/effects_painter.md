@@ -1,5 +1,19 @@
 # effects_painter: report (newest on top)
 
+## A WHOLE RUN OF FX 46 a41fd981 ON THE MAIN THAT STANDS (c2535c66): A MEASURE, NOT THE HAND-IN (written 5:43 PM MT, Dec 5, clock read; no file moved)
+
+Start 2:32 AM MT, Dec 3; 3791 working minutes at this writing. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHY: T49 had not landed (main c2535c66 at 5:42 PM MT), and FX 41, FX 45 and FX 46 had only the quick list. The hand-in stays ONE sha on the main T49 lands on, with its own whole run after the merge; this run is not it and stands for nothing but itself.
+
+RAN, alone and niced, in the thrown-away tree `/tmp/wr` at a41fd98126589a469bff0ac4240616b434a8eb75 (`/tmp/whole2.sh`: `npm run art`, `npm test`, `npm run build`, `npm run marks`), 4:35 PM to 5:42 PM MT. MEASURED:
+- `npm run art` exit 0. It moved four files of the tree, none committed (Q1's alone): `public/assets/common/common-0.webp` and `pack.json` (the knife's frame, `assets-src/fx-knife/part.json` is new on this branch), `public/assets/la1/la1-0.webp` and `pack.json` (as on the run of 213eb4c1).
+- `npm test` exit 1: 1379 files, 1375 passed, 4 failed; tests 22433 passed, 4 failed, 8 expected fail, 101 skipped, 15 todo; 3813 s.
+- THE FOUR THAT FAILED, each on the ledger or the table against the packs `npm run art` had just made, none in my folders: `tests/doorways/level-row.test.ts`, `tests/doorways/picture-memory.test.ts` (both: "pipeline/art/LEVELS.tsv: the whole of LA1 is 173849744 bytes there and 174046352 bytes by this ledger's rows"), `tests/doorways/picture-forecast.test.ts` (the ledger's text), `tests/world/sheets/groups.test.ts` (LEVELS.tsv; LA1's base 31394960 B in the table, 31591568 B by the packs: 196,608 B more). The ledger and the table are the sheets builder's, made when Q1 packs. Whether the same four failed on the run of 213eb4c1: that run's test exit was 1 too with la1's two files moved; I did not keep its list, so UNKNOWN here.
+- `npm run build` exit 0 (dist 3720 files, 133,635,546 B); `npm run marks` exit 0. tsc: not run in this run beside the build; the quick list's tsc on a41fd981 gave no output (4:33 PM).
+- Free disk after it: 2058 MB (no new tree was made).
+- `src/data/MANIFEST.json`: not in the four files the run moved.
+
 ## AFTER FX 46: THE LEAD'S RULINGS OF 4:48 PM MT, THE SCENE'S ITEMS, THE PENNANT'S CLOTH (written 5:03 PM MT, Dec 5, clock read; no file the game loads moved)
 
 Start 2:32 AM MT, Dec 3; 3751 working minutes at this writing. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
