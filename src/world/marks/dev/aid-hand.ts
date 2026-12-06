@@ -22,6 +22,32 @@ import { ANY, lookFor, register } from '../../index';
 import { paintHealth } from '../field';
 import { MOUNT_BAR } from '../numbers';
 import { overOwnMark } from './own-mark';
+import hudComputer from '../../../ui/layouts/hud/hud_chest_arrow_computer.json';
+import hudUpright from '../../../ui/layouts/hud/hud_chest_arrow_upright_phone.json';
+
+/** The length of the track of the bar under the mount in a HUD layout, in the layout's own units. */
+function trackOf(layout: unknown): number {
+  let long = 0;
+  const walk = (o: unknown): void => {
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    if (o === null || typeof o !== 'object') return;
+    const at = o as { name?: string; box?: number[] };
+    if (at.name === 'mount health bar track' && at.box) long = at.box[2]!;
+    Object.values(o).forEach(walk);
+  };
+  walk(layout);
+  if (!(long > 0)) throw new Error('The HUD layout holds no track of the bar under the mount');
+  return long;
+}
+/**
+ * Half the plan's bar in L on this screen: a window with more than one px to a point is the upright phone's
+ * (its layout's units are points), another the computer's (its units are px of its 1920).
+ */
+function layoutHalf(sink: WorldSink): number {
+  const point = sink.pointL ?? 0;
+  const pixel = sink.pixelL ?? 0;
+  return point > pixel * 1.5 ? (trackOf(hudUpright) * point) / 2 : (trackOf(hudComputer) * pixel) / 2;
+}
 
 /** The three ways, by the names the sheet asks them by; `none`: the picture bare of the aid. */
 export type AidWay = 'blade' | 'bow' | 'studs' | 'none';
@@ -61,8 +87,9 @@ const BAR = { down: 0.188, radius: 0.2743 } as const;
  * THE BAR'S LOOK, by hand (the lead's row of Dec 5, 2026, 4:23 PM MT; dev/bar-still.mjs). `enemy`: as the scene
  * laid it, an enemy's mark. `mount`: the look of its own (numbers.ts, MOUNT_BAR, behind its lever), as long
  * as the scene's bar is (the data's `contact_shadow_w_L`, read by its name: the scene builder's figure).
- * `layout`: the same look as long as the plan's HUD layout draws the bar, MOUNT_BAR.longPt points of the
- * screen.
+ * `layout`: the same look as long as the plan's HUD layout draws the bar's track (src/ui/layouts/hud/
+ * hud_chest_arrow_<family>.json, "mount health bar track": 84 units of the computer's 1920, 33.5 points of
+ * the upright phone), read from the layout of the window's family.
  */
 export type BarLook = 'enemy' | 'mount' | 'layout';
 
@@ -164,7 +191,7 @@ const overKnight: WorldPainter = (it: WorldItem, sink) => {
   if (set !== null && set.bar !== null) {
     const look = set.barLook ?? 'enemy';
     // The look of its own is asked BY HAND (MOUNT_BAR.inGame is false: nothing is wired).
-    const half = look === 'mount' ? settingNumber('contact_shadow_w_L') / 2 : look === 'layout' ? (MOUNT_BAR.longPt * (sink.pointL ?? 0)) / 2 : BAR.radius;
+    const half = look === 'mount' ? settingNumber('contact_shadow_w_L') / 2 : look === 'layout' ? layoutHalf(sink) : BAR.radius;
     if (look === 'enemy' ? paintHealth(sink, it.x, it.y + BAR.down, half, set.bar) : paintHealth(sink, it.x, it.y + BAR.down, half, set.bar, 1, MOUNT_BAR.look)) { bars++; barHalf = half; }
   }
   if (knight !== null) knight(it, sink);

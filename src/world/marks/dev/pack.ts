@@ -37,6 +37,7 @@ import { aidFacts, aidOver, aidTurn } from './aid-hand';
 import { rideAid } from './aid-lay';
 import type { AidOrbit, AidTone, AidWay, BarLook } from './aid-hand';
 import { gustSettleReachL, gustSettleStepOf } from '../gust';
+import { referenceWindow } from '../../../ui/window-rule';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -45,7 +46,16 @@ const stage = await createStage(canvas, width, height);
 const top = new Container();
 const scene = createLevelScene();
 top.addChild(scene.root);
-scene.resize(width, height);
+// A POINT OF THE SCREEN, as the game hands it (src/app/game.ts: scene.resize(width, height, win.deviceScale, ...)):
+// a window that is one of the plan's reference shapes has that shape's px to a point (the upright phone 3,
+// the iPad 2, the computer 1). MENDED Dec 5, 2026, 9:35 PM MT: until then this page handed one px to a point
+// on every window, so on a phone's still whatever is sized in points was a third of the game's (the bar
+// under the mount's heights; the marks' line floors: the dark line 5.79 px where the game's is 6, the pale
+// 2.9 where 3, and the Highlight switch's widening 1 px where 3). The field numbers' sizes are not handed
+// (the app's: src/app/field-numbers.ts), as before.
+let pxPerPt = 1;
+try { pxPerPt = referenceWindow('the marks\' dev page', { width, height }).deviceScale; } catch { pxPerPt = 1; }
+scene.resize(width, height, pxPerPt);
 let shown: State | null = null;
 /** The tick the last state was laid at: a ride by hand counts from it (aidRide). */
 let laidAt = 0;
