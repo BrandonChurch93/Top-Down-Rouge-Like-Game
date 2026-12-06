@@ -12,7 +12,7 @@
 // A line is judged by its whole line box, which is more than its ink: where the boxes do not meet, no ink does.
 import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { levels } from '../../src/data/index';
+import { catalogue, levels, strings } from '../../src/data/index';
 import { buildData, levelId } from '../../src/sim/contract/index';
 import type { State } from '../../src/sim/contract/index';
 import { byKey } from '../../src/ui/bind';
@@ -21,7 +21,7 @@ import { clearLines, compose, type Item } from '../../src/ui/compose';
 import { freshRunUi } from '../../src/ui/flow';
 import { COMMITTED, wellOf, type Piece } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
-import { linesFallen } from '../../src/ui/line-break';
+import { linesFallen, linesTold } from '../../src/ui/line-break';
 import { lineMeasure, widths } from '../../src/ui/own-words';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family, Rect } from '../../src/ui/window-rule';
@@ -51,6 +51,9 @@ const right = (r: Rect): number => r.x + r.width;
 const bottom = (r: Rect): number => r.y + r.height;
 const within = (inner: Rect, outer: Rect): boolean => inner.x >= outer.x - WHOLE_PX && inner.y >= outer.y - WHOLE_PX && right(inner) <= right(outer) + WHOLE_PX && bottom(inner) <= bottom(outer) + WHOLE_PX;
 const meets = (a: Rect, b: Rect): boolean => a.x < right(b) && b.x < right(a) && a.y < bottom(b) && b.y < bottom(a);
+/** What two line boxes that only touch may share, in px: a sum's rounding, far under a pixel. */
+const TOUCH_PX = 0.01;
+const meetsBy = (a: Rect, b: Rect): boolean => Math.min(right(a), right(b)) - Math.max(a.x, b.x) > TOUCH_PX && Math.min(bottom(a), bottom(b)) - Math.max(a.y, b.y) > TOUCH_PX;
 const holds = (outer: Rect, inner: Rect): boolean => { const x = inner.x + inner.width / 2; const y = inner.y + inner.height / 2; return x >= outer.x && x <= right(outer) && y >= outer.y && y <= bottom(outer); };
 
 /** The lines a word is drawn on: the lines it is told, the lines the page breaks it in where the page wraps it, else its one line. */
@@ -195,37 +198,98 @@ describe('the name in the boss warning\'s banner, for every fight of every land'
     expect(under).toEqual([]);
   }, NAMES_MS);
 
-  // The same way round `clearLines` on any screen: a word of a screen's own that is given fewer lines than its
-  // own (a word under it starts inside its box) was still told the breaker's lines of its own count. Each such
-  // word is tried as the file has it and said twice over (a longer word than the sample's, none typed).
-  it('no word of any carried screen that is given fewer lines than its own is told more lines than stand clear, as the file has it and said twice over', () => {
+  // THE LEAD'S RULE of Dec 5, 2026, 7:04 PM MT: "a word that stood whole and clear of its neighbours before the
+  // cure is NOT set smaller by it; only a word whose told lines met the piece under it (ink on ink, or out over
+  // its plates edge) is moved", "by their boxes", and to be printed: "every word of every screen whose laying
+  // changes between c95ca204 and your child: screen, window, Text size, lines before and after, share of its
+  // size before and after". Every carried file of every screen is walked for a word given fewer lines than its
+  // own; each is tried with every word it can show: every shown name of the catalogue where it shows a name,
+  // every fight's name where it shows a boss, every text of its key's own family where it shows a fixed text.
+  // BEFORE is the breaker's lines of the element's own count (what c95ca204 told the painter), laid by the
+  // painter's rule; AFTER is the composer's own item.
+  it('only a word whose told lines met the word under it is taken off them, and none that met it is left on them: every word given fewer lines than its own, with every word it can show', () => {
     const textOf = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? words(el.text_key, el.vars) : el.name_id !== undefined ? nameOf(el.name_id) : null);
+    const shownNames = [...new Set(Object.values(catalogue).flatMap((group) => Object.values(group.items as Record<string, Record<string, { raw?: string } | undefined>>).map((row) => row['Shown name']?.raw).filter((name): name is string => name !== undefined)))];
+    const fightNames = [...new Set(everyName().names.map((one) => one.name))];
+    const keys = Object.keys(strings as Record<string, string>);
+    expect(shownNames.length).toBeGreaterThan(1);
+    const lower = (said: string): string => said.toLowerCase();
+    /** Every word the element can show, each as a change to make to the element. */
+    function canShow(el: LayoutElement): ((el: LayoutElement) => void)[] {
+      if (el.name_id !== undefined) return shownNames.map((name) => (one: LayoutElement): void => { one.name_id = name; });
+      const vars = Object.entries(el.vars ?? {}).filter(([, value]) => typeof value === 'string') as [string, string][];
+      for (const [blank, value] of vars) {
+        const pool = fightNames.some((name) => lower(name) === lower(value)) ? fightNames : shownNames.some((name) => lower(name) === lower(value)) ? shownNames : null;
+        if (pool === null) continue;
+        const caps = value === value.toUpperCase();
+        return pool.map((name) => (one: LayoutElement): void => { one.vars = { ...one.vars, [blank]: caps ? name.toUpperCase() : name }; });
+      }
+      if (el.text_key !== undefined && vars.length === 0) {
+        // The key's own family: the keys that begin as it does up to the first joint of its last part (the tabs of a store, the upgrades of a tree).
+        const last = el.text_key.lastIndexOf('.') + 1;
+        const joint = el.text_key.indexOf('_', last);
+        if (joint > 0) return keys.filter((key) => key.startsWith(el.text_key!.slice(0, joint + 1))).map((key) => (one: LayoutElement): void => { one.text_key = key; });
+      }
+      return [(): void => {}];
+    }
     const all: Held[] = screenFolders().flatMap((folder) => layoutsOf(folder));
-    const cut = new Map<string, number>();
-    const over = new Map<string, number>();
     const faults: string[] = [];
+    /** By screen, window, Text size and element: the words tried, the words moved, and the shares before and after. */
+    const rows = new Map<string, { tried: Set<string>; moved: Map<string, { before: number; after: number; from: number; to: number }>; left: number }>();
+    let files = 0;
     for (const held of all) {
       const top = everyElement(held.file).filter(({ outer }) => outer.length === 0).map(({ el }) => el);
       const fewer = top.filter((el) => el.hidden !== true && el.size !== undefined && textOf(el) !== null && clearLines(el, held.file.elements) < (el.lines ?? 1));
       if (fewer.length === 0) continue;
-      cut.set(held.screen, (cut.get(held.screen) ?? 0) + fewer.length);
+      files += 1;
       const at = fewer.map((el) => everyElement(held.file).findIndex((one) => one.el === el));
-      for (const twice of [false, true]) {
+      const shows = fewer.map((el) => canShow(el));
+      for (let turn = 0; turn < Math.max(...shows.map((list) => list.length)); turn += 1) {
         const file = structuredClone(held.file) as LayoutFile;
         const mine = at.map((index) => everyElement(file)[index]!.el);
-        if (twice) for (const el of mine) { const said = textOf(el)!; delete el.text_key; delete el.name_id; delete el.vars; el.text = `${said} ${said}`; }
+        const tried = mine.map((el, i) => { const change = shows[i]![turn]; if (change !== undefined) change(el); return change !== undefined; });
         const items = composed(file);
-        for (const el of mine) {
+        mine.forEach((el, i) => {
+          if (!tried[i]) return;
+          const said = textOf(el)!;
+          const key = `${held.screen} | ${held.file.shape} | Text ${held.file.text_scale} | ${el.name}`;
+          const row = rows.get(key) ?? { tried: new Set<string>(), moved: new Map(), left: 0 };
+          rows.set(key, row);
+          row.tried.add(said);
           const clear = clearLines(el, file.elements);
-          const told = items.filter((item): item is Word => item.kind === 'text' && item.text === textOf(el) && item.lines === clear && (item.told?.length ?? 0) > clear);
-          if (told.length === 0) continue;
-          over.set(held.screen, (over.get(held.screen) ?? 0) + 1);
-          faults.push(`${held.screen}/${held.name}: ${textOf(el)} is told ${told[0]!.told!.length} lines (${told[0]!.told!.join(' / ')}), ${clear} of its ${el.lines} stand clear`);
-        }
+          const broken = linesTold(el, file, said);
+          if (broken === null || broken.length <= clear) return;
+          const item = items.find((one): one is Word => one.kind === 'text' && one.text === said && one.lines === clear);
+          if (item === undefined) return;
+          const before = blockOf({ ...item, told: broken }, el, broken);
+          const [x, y, width, height] = el.box as [number, number, number, number];
+          // The words under it that take lines from it (`clearLines`' own choice of them) and stand on its own
+          // ground: nothing drawn between the two covers the word's whole box (a dim layer under a prompt: the
+          // word behind it stands as it stood before the prompt came, and the prompt's words are not its neighbours).
+          const order = file.elements.indexOf(el);
+          const covers = (other: LayoutElement): boolean => other.box !== undefined && other.hidden !== true && other.box[0]! <= x && other.box[1]! <= y && other.box[0]! + other.box[2]! >= x + width && other.box[1]! + other.box[3]! >= y + height;
+          const under = file.elements.filter((other, index) => other !== el && other.box !== undefined && other.size !== undefined && other.hidden !== true && textOf(other) !== null
+            && other.box[1]! > y && other.box[1]! < y + height && other.box[0]! < x + width && other.box[0]! + other.box[2]! > x
+            && !file.elements.slice(Math.min(order, index) + 1, Math.max(order, index)).some(covers));
+          const met = under.filter((other) => items.some((one) => one.kind === 'text' && one.text === textOf(other) && meetsBy(before.rect, blockOf(one, other, linesOf(one, other, file)).rect)));
+          const moved = item.told === undefined;
+          if (moved && met.length === 0) faults.push(`${held.screen}/${held.name}: ${said} stood on ${broken.length} lines (${broken.join(' / ')}) clear of ${under.map((other) => textOf(other)).join(', ') || 'every word of its own ground'} at ${before.fit.toFixed(3)} of its size, and is taken off them`);
+          if (!moved && met.length > 0) faults.push(`${held.screen}/${held.name}: ${said} is left on ${broken.length} lines (${broken.join(' / ')}) that meet ${met.map((other) => textOf(other)).join(', ')}`);
+          if (!moved) { row.left += 1; return; }
+          const after = blockOf(item, el, linesOf(item, el, file));
+          const was = row.moved.get(said);
+          row.moved.set(said, { before: Math.min(was?.before ?? 1, before.fit), after: Math.min(was?.after ?? 1, after.fit), from: broken.length, to: linesOf(item, el, file).length });
+        });
       }
     }
-    console.log(`round clearLines: ${all.length} carried files; words given fewer lines than their own, by screen: ${[...cut].map(([screen, n]) => `${screen} ${n}`).join(', ') || 'none'}; of them told more lines than stand clear, as the file has them or said twice over: ${[...over].map(([screen, n]) => `${screen} ${n}`).join(', ') || 'none'}`);
-    expect([...cut.keys()].length).toBeGreaterThan(0);
+    const span = (shares: number[]): string => (shares.length === 0 ? 'none' : `${Math.min(...shares).toFixed(3)} to ${Math.max(...shares).toFixed(3)}`);
+    console.log(`the laying that changes: ${files} carried files of ${all.length} hold a word given fewer lines than its own; by screen, window, Text size and word (the words it can show; of them moved; lines before to after; share of its size before; after):`);
+    for (const [key, row] of [...rows].sort()) {
+      const moved = [...row.moved.values()];
+      console.log(`the laying that changes: ${key}: ${row.tried.size} words, ${moved.length} moved${moved.length > 0 ? `, ${[...new Set(moved.map((one) => `${one.from} to ${one.to}`))].join(' and ')} lines, share ${span(moved.map((one) => one.before))} before, ${span(moved.map((one) => one.after))} after` : ''}${row.left > 0 ? `; ${row.left} left on more told lines than stand clear, that meet no word under them` : ''}`);
+    }
+    for (const [key, row] of [...rows].sort()) for (const [said, one] of [...row.moved].sort()) console.log(`the laying that changes, a word: ${key}: ${said}: ${one.from} to ${one.to} lines, ${one.before.toFixed(3)} to ${one.after.toFixed(3)} of its size`);
+    expect(files).toBeGreaterThan(0);
     expect(faults).toEqual([]);
   }, NAMES_MS);
 });
