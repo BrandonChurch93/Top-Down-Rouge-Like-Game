@@ -480,8 +480,11 @@ export interface Muzzle {
  *  - IN THE DEATH MOMENT (`state` 'down'): the point of the key the horse is laid on, the rearing keys while he
  *    rears, high over his place and little ahead of it, then the standing key's. The rules fire nothing then.
  *  - Null for the item of the safety's ring (`form` SAFETY_RING), which lays no horse.
- * The rules root the breath's sector at his place on the ground and aim it by his facing alone
- * (src/sim/weapons/mutation.ts, `frost`); this point is where its paint may begin, and is no part of the hit.
+ * The rules root the breath's sector at his place on the ground (src/sim/weapons/mutation.ts, `frost`). They
+ * aimed it by his facing alone when this was written; since Brandon's word of Dec 5, 2026, 9:31 PM MT a forward
+ * weapon takes the last direction ridden (the state's `rider.dir`, ADDENDUM 036), which may look up, down or
+ * aslant. This point is the muzzle AS PAINTED, on the side he faces, and is no part of the hit; paint that is
+ * aimed by a direction begins at `aimAt`.
  */
 export function muzzleAt(item: WorldItem, now: number, sinceEnd?: number, p: RiderPlan = riderPlan()): Muzzle | null {
   if (item.form === SAFETY_RING) return null;
@@ -534,8 +537,12 @@ export interface Lance {
  *  - Null IN THE DEATH MOMENT (`state` 'down'): he is out of the saddle, his key with the lance is not laid (the
  *    lance falls with him in the fall's own keys), and the rules fire nothing then.
  *  - Null for the item of the safety's ring (`form` SAFETY_RING), which lays no knight.
- * The rules root the lance's lane at his place on the ground and aim it by his facing alone
- * (src/sim/weapons/knight_lance.ts); this point is where the painted lance ends, and is no part of the hit.
+ * The rules root the lance's lane at his place on the ground (src/sim/weapons/knight_lance.ts). They aimed it
+ * by his facing alone when this was written; since Brandon's word of Dec 5, 2026, 9:31 PM MT a forward weapon
+ * takes the last direction ridden (the state's `rider.dir`, ADDENDUM 036), which may look up, down or aslant.
+ * This point is where the PAINTED lance ends, level on the side he faces (he keeps his two sides and his level
+ * lance: the lead's ruling of Dec 5, 2026, 10:08 PM MT), and is no part of the hit; paint that is aimed by a
+ * direction begins at `aimAt`.
  */
 export function lanceAt(item: WorldItem, now: number, sinceEnd?: number, p: RiderPlan = riderPlan()): Lance | null {
   if (item.form === SAFETY_RING) return null;
@@ -551,6 +558,49 @@ export function lanceAt(item: WorldItem, now: number, sinceEnd?: number, p: Ride
     y: item.y + pose.dy + join.seat[1]! - join.rise + ahead * sin + down * cos,
     side, key: pose.state,
   };
+}
+
+/** The painted point a forward weapon's paint leaves from: the point of the knight's lance or the mount's muzzle. */
+export type AimFrom = 'lance' | 'muzzle';
+
+/** Where a forward weapon's paint begins when it is aimed by a direction; see `aimAt`. */
+export interface AimStart {
+  /** The place, in the world's L (y down the screen). */
+  x: number;
+  y: number;
+  /** The painted point it is turned from. */
+  from: AimFrom;
+  /** The key of the horse laid on that tick. */
+  key: string;
+}
+
+/**
+ * Where the paint of a forward weapon (a streak of the lance, the mount's breath) begins when it is AIMED BY A
+ * DIRECTION and not by the side he faces (the lead's order of Dec 5, 2026, 10:08 PM MT, on Brandon's word of 9:31
+ * PM: the forward weapons take the last direction ridden, the state's `rider.dir`, ADDENDUM 036; `so that it does
+ * not start at his side while it flies up or down`). He keeps his two sides and his level lance, so the painted
+ * point (`lanceAt`, `muzzleAt`) stands at his side whatever the direction; this turns that point about his
+ * middle to the direction asked:
+ *  - HIS MIDDLE is his place on the ground, thrown with his picture by a hit, at the height of the painted point;
+ *    THE REACH is how far the painted point stands ahead of it. The answer is the middle and the reach along
+ *    `dir`: a circle about him on which the painted point itself lies.
+ *  - `dir` is a direction on the state's ground (x to the right, y down the screen), as `rider.dir` gives it. Its
+ *    length is not asked to be one: it is brought to one here. A `dir` of no length answers the painted point.
+ *  - AIMED LEVEL TO THE SIDE HE FACES it is the painted point itself, so a level strike begins where it always
+ *    began. Aimed straight up or down it stands over or under his middle, at no side of him. Aimed to the side
+ *    he does not face (a standstill after a turn keeps the last direction) it stands as far on that side.
+ *  - Null where the painted point is null: the item of the safety's ring; for the lance, the death moment.
+ * It reads the item and changes nothing, keeps no memory and reads no clock. It is the picture's alone: the rules
+ * root a forward weapon at his place on the ground, and nothing here is part of a hit.
+ */
+export function aimAt(item: WorldItem, now: number, dir: { readonly x: number; readonly y: number }, from: AimFrom, sinceEnd?: number, p: RiderPlan = riderPlan()): AimStart | null {
+  const painted = from === 'lance' ? lanceAt(item, now, sinceEnd, p) : muzzleAt(item, now, sinceEnd, p);
+  if (!painted) return null;
+  const mid = item.x + poseAt(item, now, p, undefined, sinceEnd).dx;
+  const reach = Math.abs(painted.x - mid);
+  const long = Math.hypot(dir.x, dir.y);
+  const ux = long > 0 ? dir.x / long : painted.x < mid ? -1 : 1, uy = long > 0 ? dir.y / long : 0;
+  return { x: mid + ux * reach, y: painted.y + uy * reach, from, key: painted.key };
 }
 
 export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item), sinceEnd?: number): RiderPose {

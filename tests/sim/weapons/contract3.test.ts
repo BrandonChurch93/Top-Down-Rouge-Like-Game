@@ -882,7 +882,8 @@ describe('contract 3: the Blight Curse shows each strike of a curse as a thread 
     const threads = threadsOf(seen);
     const chain = threads.filter((t) => t.tick === said[0]!.tick + gap(fx) && t.leaves === place.get(dead.id));
     expect(chain.length).toBe(said.length);
-    for (;;) {
+    // The loop's bound: a chain holds no more threads than were seen.
+    for (let turn = 0; turn < threads.length; turn++) {
       const last = chain.at(-1)!;
       const next = threads.find((t) => t.tick === last.tick + gap(fx) && t.leaves === last.strikes);
       if (!next) break;

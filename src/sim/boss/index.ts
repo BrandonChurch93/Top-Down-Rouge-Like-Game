@@ -1676,11 +1676,25 @@ function lungeBody(card: LungeLane, l: LungeTold, s0: number, s1: number): Shape
 }
 
 /**
+ * T50, the word a lunge's lane prints (the contract's DANGER_MARK_KINDS): 'chevrons' for a lane whose tell is
+ * the plan's way A, travelling chevrons, FX6-2: the Giant Cut-in (game-plan/ENEMIES-behaviours.md l.48, "Quick
+ * Cut-in when an elite, a giant, a boss or a lord uses it ... A: travelling chevrons"; LEAD-RULINGS.md LR270,
+ * "The Giant Cut-in is FX6-2 too") and the three lanes of the Pounce Chain (ENEMIES-bosses.md l.638, "three
+ * Charge lanes (FX6-2, way A)"). 'lane' for a lane of way B: the Giant Ram (ENEMIES-behaviours.md l.49, "Heavy
+ * Ram ... B: sweeping band") and the Wall Breaker's lane (ENEMIES-bosses.md l.649, "both fill together").
+ * The word says the way of the tell alone: the shape, the strike and the hurt are a lane's under either.
+ */
+type LungeWord = 'lane' | 'chevrons';
+const WAY_A: LungeWord = 'chevrons';
+const WAY_B: LungeWord = 'lane';
+
+/**
  * A lane of a lunge is told: its mark is laid for the tell and its lunge follows. The hazard is spent by its
  * first landed hit ("Hit once on overlap during travel"; card G2 "Hit each"), and carries the lane as the
- * plan draws it, square-ended from the feet to the lunge's end, as its printed footprint.
+ * plan draws it, square-ended from the feet to the lunge's end, as its printed footprint, under the word of
+ * its way (LungeWord).
  */
-function layLunge(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes & LungeLane, l: { x: number; y: number; aim: number; travel: number }, tellS: number): LungeTold {
+function layLunge(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes & LungeLane, l: { x: number; y: number; aim: number; travel: number }, tellS: number, word: LungeWord): LungeTold {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
   const liveAt = tick + ctx.ticks(tellS);
@@ -1688,7 +1702,7 @@ function layLunge(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: A
   const hazard = addHazard(state, {
     ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape: lungeTold(card, l),
     liveAt, endAt: liveAt + lungeTicks(ctx, card, l.travel), once: true, raw: rawOf(state, ctx, card.class), own: {},
-    tellAt: tick, mark: { kind: 'lane', shape: shapeBox(l.x, l.y, end.x, end.y, card.wideL / 2), from: tick },
+    tellAt: tick, mark: { kind: word, shape: shapeBox(l.x, l.y, end.x, end.y, card.wideL / 2), from: tick },
   });
   const told: LungeTold = { ...l, hazard: hazard.id, liveAt };
   own.chain.push(told);
@@ -1696,13 +1710,13 @@ function layLunge(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: A
 }
 
 /** A giant's lunges begin: the first lane is told and the body winds up along it. */
-function startLunges(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes & LungeLane, l: { x: number; y: number; aim: number; travel: number }, tellS: number): void {
+function startLunges(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes & LungeLane, l: { x: number; y: number; aim: number; travel: number }, tellS: number, word: LungeWord): void {
   const own = bossOwn(fight);
   own.chain = [];
   own.chainAt = state.clock.tick;
   own.chainOff = false;
   own.run = 0;
-  const told = layLunge(state, ctx, fight, boss, card, l, tellS);
+  const told = layLunge(state, ctx, fight, boss, card, l, tellS, word);
   own.hazard = told.hazard;
   own.lane = told.travel;
   own.phase = 'tell';
@@ -2091,7 +2105,7 @@ function showNextLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): vo
     own.chainOff = true;
     return;
   }
-  layLunge(state, ctx, fight, boss, p, l, tellS);
+  layLunge(state, ctx, fight, boss, p, l, tellS, WAY_A);
 }
 
 /**
@@ -2218,7 +2232,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // and the giant rests. A lunge of an inherited slot comes here checked, on this tick and for this lane
       // (inheritedHolds).
       if (l === null || (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(c, l))))) return restInstead(state, ctx, fight);
-      return startLunges(state, ctx, fight, boss, c, l, tellS);
+      return startLunges(state, ctx, fight, boss, c, l, tellS, attack === 'cutin' ? WAY_A : WAY_B);
     }
     case 'pounce': {
       const p = kit.giant.pounce;
@@ -2228,7 +2242,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // PICK (LR29 names a mark that leaves no way out, and no line a first lane that the wall or a solid
       // leaves no run of): the same, the plain attack in its place.
       if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l)))) return startTell(state, ctx, fight, boss, plainOf(own));
-      return startLunges(state, ctx, fight, boss, p, l, tellS);
+      return startLunges(state, ctx, fight, boss, p, l, tellS, WAY_A);
     }
     case 'wallbreaker': {
       const w = kit.giant.wallbreaker;
@@ -2237,7 +2251,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // and the giant plays its plain attack, which is checked in its turn.
       // PICK (as for card G2's first lane): a lane that the wall or a solid leaves no run of is the same.
       if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, marksAsOne([laneMark(lungeLane(w, l)), shapeMark(endRingOf(kit, l))], true))) return startTell(state, ctx, fight, boss, plainOf(own));
-      startLunges(state, ctx, fight, boss, w, l, tellS);
+      startLunges(state, ctx, fight, boss, w, l, tellS, WAY_B);
       return layEndRing(state, ctx, fight, boss, own.chain[0]!);
     }
     case 'bulwark': {
@@ -2372,6 +2386,8 @@ function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: At
   own.phase = 'tell';
   own.until = liveAt;
   own.longer = 0;
+  // T49: the call's entry marks in the contract's word, from the tick its tell starts, the tick its hazard is laid (keepMarks).
+  if (own.attack === 'warcry' && own.marks.length > 0) fight.entryMarks = { marks: own.marks.map((p) => ({ x: p.x, y: p.y })), from: tick, liveAt, endAt };
   if (own.kind === 'breaker') signOf(state)?.seams.locked?.(state, ctx, fight, boss, nowOf(state, ctx, fight, own), hazard);
 }
 
@@ -3360,6 +3376,8 @@ function clearMade(state: State, ctx: Ctx, fight: BossFight, parts: readonly Ene
   }
   for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
   bossOwn(fight).hazard = -1;
+  // T49: no call is told by a fight that is over, a giant's or a role's (keepMarks).
+  delete fight.entryMarks;
   if (bossOwn(fight).kind === 'breaker') signOf(state)?.seams.over?.(state, ctx, fight);
   for (const e of [...state.enemies]) {
     if (e.form !== 'helper' || e.gone) continue;
@@ -3654,6 +3672,32 @@ function actState(phase: string): 'move' | 'tell' | 'strike' | 'recover' {
 }
 
 /**
+ * T49, the contract's word of a call's entry marks (src/sim/contract/types.ts, BossFight.entryMarks, read by
+ * entryMarksOf; the contracts' builder's words as cut, Dec 5, 2026, 11:28 AM MT: "a giant's marks stand
+ * through its strike ... The key is deleted when the marks are over; never an empty list"). A giant's Warcry
+ * Rally (ENEMIES-bosses.md l.628) writes the key on the tick its tell starts (layTell): the points its
+ * helpers enter at, in their order, and the ticks of the call's hazard. Here, on every tick, the key keeps
+ * that hazard's ticks and goes with it: at the strike's end, at a Rise again (boss.rest spends the hazard),
+ * and at the fight's end (clearMade). That is what the scene read in this module's bag before the word
+ * (src/scenes/level/model.ts, wallMarks: `attack` 'warcry', `marks`, and the call's hazard not spent), so a
+ * reader of the word sees the marks no sooner and no later than it did.
+ * A role's call is the role's own to write and to take off (role.ts): showFight asks this of no role's
+ * fight, and the frame takes a role's key off at the fight's end alone.
+ */
+function keepMarks(state: State, fight: BossFight, own: BossOwn): void {
+  const told = fight.entryMarks;
+  if (!told) return;
+  let call: Hazard | undefined;
+  if (own.attack === 'warcry') for (const h of state.hazards) if (h.owner === 'boss' && h.id === own.hazard && h.phase !== 'spent') call = h;
+  if (!call) {
+    delete fight.entryMarks;
+    return;
+  }
+  told.liveAt = call.liveAt;
+  told.endAt = call.endAt;
+}
+
+/**
  * Writes what the scene reads of the fight, on every tick after the loop has run and at a Rise again, so
  * that it need not read `own`:
  *  - BossFight.ringShown and ringShownOff (B12), as glideRing left them. They stay in `own` as well while
@@ -3674,7 +3718,7 @@ function actState(phase: string): 'move' | 'tell' | 'strike' | 'recover' {
  * phase's own, so a rest, an opening and an entry can be drawn by their share played. A giant walking up has
  * no end: its `until` is the tick its inherited slot closes.
  * A role's bag carries its card's code (role.ts, LoopOwn.card): the frame reads it, and '' where its builder
- * writes none.
+ * writes none. A role's bag may say a pose of its own (LoopOwn.pose): the fight shows it in the phase's place.
  */
 function showFight(state: State, ctx: Ctx, fight: BossFight): void {
   const own = bossOwn(fight);
@@ -3688,10 +3732,14 @@ function showFight(state: State, ctx: Ctx, fight: BossFight): void {
   const role = roleFor(state, ctx, fight);
   if (role && own.phase === 'role') {
     const bag = fight.own[role.key] as unknown as LoopOwn;
-    fight.pose = bag.phase;
+    // The role's own word for what its body does where it says one (role.ts, LoopOwn.pose: "absent: the phase
+    // is the pose"; the giants' painter's ask by the roles' builder, Dec 5, 2026, 11:50 AM MT), else its phase.
+    // The act below stays the phase's: its state, its first tick and its end.
+    fight.pose = bag.pose ?? bag.phase;
     body.act = { state: actState(bag.phase), since: bag.from, until: bag.until, card: bag.card ?? '', dir: unitOf(bag.aim) };
     return;
   }
+  if (!role) keepMarks(state, fight, own);
   const sign = own.phase === 'earned' || own.phase === 'sign' ? signOf(state)?.seams.poses : undefined;
   const pose = own.phase === 'earned' ? sign?.earned ?? 'earned' : own.phase === 'sign' ? sign?.beat ?? 'sign' : own.phase;
   // A new phase is told by its words: the phase, its attack, and the run of a Twin Charge. A Rise again

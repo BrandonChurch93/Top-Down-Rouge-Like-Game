@@ -12,9 +12,10 @@ import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED
 import type { KeyMotion } from '../../../../src/world/bodies/big/index';
 import { codeMotionOfBig } from '../../../../src/world/bodies/big/plan';
 import type { PartName } from '../../../../src/world/bodies/big/plan';
-import { corners, keyOf, mark, markOf, reach, reachOfFile } from '../../../../src/world/bodies/big/tops.mjs';
+import { corners, entryOf, groundOf, keyOf, mark, markOf, reach, reachOfFile } from '../../../../src/world/bodies/big/tops.mjs';
+import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 
-interface Part { pack: string; size: { px: number; L: number }; anchor: [number, number]; frames: { name: string; file: string }[] }
+interface Part { pack: string; size: { px: number; L: number }; anchor: [number, number]; frames: { name: string; file: string; canvas?: string; anchor?: [number, number] }[] }
 interface PackFrame { wL: number; hL: number; ax: number; ay: number }
 interface Pack { pxPerL: number; frames: Record<string, PackFrame> }
 
@@ -330,8 +331,8 @@ for (const b of BIG) {
       // and no lower than the tallest frame as the painter may draw it at its lowest
       expect(one).toBeGreaterThan(kept.topL * (1 - m.squashShare) * Math.cos(m.tiltRad));
       // the deciding key's frames, read again pixel by pixel
-      const part = JSON.parse(readFileSync(`assets-src/${b.part}/part.json`, 'utf8')) as Part, perPx = part.size.L / part.size.px;
-      const read = part.frames.filter((f) => keyOf(f.name) === by).map((f): [number, number] => { const r = reachOfFile(process.cwd(), b.part, f.file, part.anchor)!; return [r.topPx, r.sidePx]; });
+      const part = wholePart(b.part) as Part, perPx = part.size.L / part.size.px;
+      const read = part.frames.filter((f) => keyOf(f.name) === by).map((f): [number, number] => { const r = reachOfFile(process.cwd(), b.part, f.file, groundOf(part, f))!; return [r.topPx, r.sidePx]; });
       expect(read.length).toBeGreaterThan(1);
       const again = (corners(read) as [number, number][]).map(([up, out]) => [Number((up * perPx).toFixed(6)), Number((out * perPx).toFixed(6))]);
       expect(kept.keys[by]).toEqual(again);
@@ -348,7 +349,7 @@ for (const b of BIG) {
 
 for (const b of BIG) {
   const kept = partReach(b.part);
-  const part = JSON.parse(readFileSync(`assets-src/${b.part}/part.json`, 'utf8')) as Part;
+  const part = wholePart(b.part) as Part;
   const perPx = part.size.L / part.size.px;
   // The committed sheet is /root/sheets_builder's alone (public/assets/, by `npm run art`): a part it does not hold
   // yet has no sheet to hold to its top, and the three checks of the sheet wait for it. They run by themselves
@@ -357,22 +358,27 @@ for (const b of BIG) {
 
   describe(`the highest drawn top of the ${b.name}`, () => {
     it('tops.json stands on the part as it is now: its anchor, its size and every frame file', () => {
-      const entries = part.frames.map((f): [string, string] => [f.name, createHash('sha256').update(readFileSync(`assets-src/${b.part}/${f.file}`)).digest('hex')]);
+      type Entry = readonly [string, string, (readonly number[])?];
+      const entries = part.frames.map((f): Entry => entryOf(part, f, createHash('sha256').update(readFileSync(`assets-src/${b.part}/${f.file}`)).digest('hex')));
       expect(kept.frames).toBe(part.frames.length);
       expect(markOf(part, entries)).toBe(kept.framesSha256);
       expect(mark(b.part)).toBe(kept.framesSha256);
       // red controls: a frame's bytes changed, a frame gone, the anchor moved, the size changed
-      const other = entries.map((e, k): [string, string] => (k === entries.length - 1 ? [e[0], e[1].split('').reverse().join('')] : e));
+      const other = entries.map((e, k): Entry => (k === entries.length - 1 ? [e[0], e[1].split('').reverse().join(''), e[2]] : e));
       expect(markOf(part, other)).not.toBe(kept.framesSha256);
       expect(markOf(part, entries.slice(1))).not.toBe(kept.framesSha256);
       expect(markOf({ ...part, anchor: [part.anchor[0], part.anchor[1] + 1] }, entries)).not.toBe(kept.framesSha256);
       expect(markOf({ ...part, size: { ...part.size, px: part.size.px + 1 } }, entries)).not.toBe(kept.framesSha256);
+      // and a frame that stands on a canvas of its own, its ground point moved
+      const own = entries.findIndex((e) => e[2] !== undefined);
+      if (own >= 0) expect(markOf(part, entries.map((e, k): Entry => (k === own ? [e[0], e[1], [e[2]![0]!, e[2]![1]! + 1]] : e)))).not.toBe(kept.framesSha256);
     }, FILES_MS);
 
     it('the frames tops.json names reach its numbers, pixel by pixel, and the L are the part\'s', () => {
-      const file = (name: string): string => part.frames.find((f) => f.name === name)!.file;
-      expect(reachOfFile(process.cwd(), b.part, file(kept.topFrame), part.anchor)!.topPx).toBe(kept.topPx);
-      expect(reachOfFile(process.cwd(), b.part, file(kept.sideFrame), part.anchor)!.sidePx).toBe(kept.sidePx);
+      // each read from its own ground point: a frame on a canvas of its own from that canvas's foot (tops.mjs, groundOf)
+      const frame = (name: string): Part['frames'][number] => part.frames.find((f) => f.name === name)!;
+      expect(reachOfFile(process.cwd(), b.part, frame(kept.topFrame).file, groundOf(part, frame(kept.topFrame)))!.topPx).toBe(kept.topPx);
+      expect(reachOfFile(process.cwd(), b.part, frame(kept.sideFrame).file, groundOf(part, frame(kept.sideFrame)))!.sidePx).toBe(kept.sidePx);
       expect(kept.topL).toBeCloseTo(kept.topPx * perPx, 6);
       expect(kept.sideL).toBeCloseTo(kept.sidePx * perPx, 6);
       // the weapon is raised above the body as it stands, which the part's size is; a body painted along the

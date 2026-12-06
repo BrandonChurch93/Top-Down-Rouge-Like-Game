@@ -304,7 +304,9 @@ describe('R96 in the showcase\'s windows: in both upper corners of a walled map,
   }
 
   /** The windows whose tray hangs lower under the strip than the hold's spare room: there a tray left unsaid shows. */
-  const BITTEN = TRAYED.filter((w) => w.view.hudTray! - w.view.hudTop! > SPARE + SMALL);
+  /** The zoom a run of these tests starts at, and rides at through its corner (the window itself, or the data's closer start): a hang on the ground is the hang times it. */
+  const START = on(WALLED_COURTYARD, WINDOWS[0]!.view).state.view.zoom;
+  const BITTEN = TRAYED.filter((w) => (w.view.hudTray! - w.view.hudTop!) * START > SPARE + SMALL);
 
   it('some window\'s tray hangs lower under its strip than the room the hold leaves over his reach: the teeth below ask something', () => {
     expect(SPARE).toBeGreaterThan(0);
@@ -316,7 +318,7 @@ describe('R96 in the showcase\'s windows: in both upper corners of a walled map,
       it(`${shape}, ${w.name}, ${w.kind}: the teeth: handed the same view without the tray's foot, the rules hold him at the strip's, and his paint lies above the tray the window's own layout says`, () => {
         for (const side of SIDES) {
           const ride = cornerRide(shape, w, trayless(w.view), side);
-          const held = OVER + BODY - (w.view.hudTray! - w.view.hudTop!);
+          const held = OVER + BODY - (w.view.hudTray! - w.view.hudTop!) * START;
           for (const least of [ride.ridden, ride.prompt, ride.risen]) {
             expect(least, `corner ${side}`).toBeLessThan(REACH.most);
             expect(least, `corner ${side}`).toBeCloseTo(held, 9);

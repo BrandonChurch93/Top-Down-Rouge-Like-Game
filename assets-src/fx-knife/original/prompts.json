@@ -1,0 +1,34 @@
+{
+ "t1_knife_leaf.png": {
+  "tool": "generate_image",
+  "model": "gpt_image_2_6_flare",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "images": [
+   "references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png (git blob 7bac9d2f, whole)",
+   "assets-src/fx-quarrel/original/t1_quarrel.png (a kept take, for the layout alone)"
+  ],
+  "made": "Dec 5, 2026, 3:43 PM MT",
+  "sha256": "5aea710d63fa374113b52608679f248d19821be95f89c124343dcf65d05d675b",
+  "bytes": 1461628,
+  "kept": true,
+  "why": "KEPT (my pick; the lead's ruling on the sheet open)",
+  "prompt": "Image 1 is an approved painting of three characters from a hand-painted medieval fantasy top-down game. Use image 1 only for its painted style (dark painted outlines, visible brush strokes, warm worn metal, rich but muted colours) and for the colours of the fox raider on the right (deep teal cloth, gold-trimmed brass). Do not draw any character, animal, chest or coin from image 1.\nImage 2 shows the layout wanted: one small object alone, lying perfectly level, pointing to the right, seen flat from directly above, on a transparent background. Use image 2 only for that layout and view; do not draw a crossbow bolt.\n\nDraw exactly one object, alone: a single small throwing knife, lying perfectly level with its point to the right and its pommel to the left, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no hand, no fingers, no sheath, no ground, no shadow, no glow, no trail, no motion streak, no sparks, no blood, no text, no letters, no numbers, no runes, no symbols, no maker's mark, no frame.\n\nThe knife, from left to right:\n- a small round ring pommel of worn brass;\n- a short straight grip, about one third of the knife's length, bound in criss-crossed deep teal cloth cord with two thin brass bands;\n- a very short, stubby brass crossguard, only a little broader than the blade;\n- a broad leaf-shaped blade of bright polished steel, about two thirds of the knife's length, widest a third of the way along and tapering to a sharp point, with a raised middle ridge, one bright highlight along the upper edge, a cool grey shade along the lower edge and a few small dark nicks.\nThe whole knife is stout and easy to read as a knife when drawn very small: about three and a half times as long as it is broad at its widest, symmetrical about its long axis, with a clean dark painted outline of even weight all the way round it.\n\nColours: bright steel, grey shade, worn brass, deep teal cord, dark brown-black outline. No red, no pink, no crimson, no magenta, no purple anywhere. Flat even light, no cast shadow, no reflection of a scene in the blade.\n"
+ },
+ "t2_knife_kite.png": {
+  "tool": "generate_image",
+  "model": "gpt_image_2_6_flare",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "images": [
+   "references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png (git blob 7bac9d2f, whole)",
+   "assets-src/fx-quarrel/original/t1_quarrel.png (a kept take, for the layout alone)"
+  ],
+  "made": "Dec 5, 2026, 3:43 PM MT",
+  "sha256": "a000fee3f86bb40e1ca39a879e2f8a59c215097098b941da32878e21d4b316a8",
+  "bytes": 912380,
+  "kept": false,
+  "why": "not kept: its dark blued flat reads as an arrowhead or a spear's head at the size it is drawn",
+  "prompt": "Image 1 is an approved painting of three characters from a hand-painted medieval fantasy top-down game. Use image 1 only for its painted style (dark painted outlines, visible brush strokes, warm worn metal, rich but muted colours). Do not draw any character, animal, chest or coin from image 1.\nImage 2 shows the layout wanted: one small object alone, lying perfectly level, pointing to the right, seen flat from directly above, on a transparent background. Use image 2 only for that layout and view; do not draw a crossbow bolt.\n\nDraw exactly one object, alone: a single bandit's throwing dagger forged from one piece of iron, lying perfectly level with its point to the right and its tail to the left, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no hand, no fingers, no sheath, no ground, no shadow, no glow, no trail, no motion streak, no sparks, no blood, no text, no letters, no numbers, no runes, no symbols, no maker's mark, no frame.\n\nThe dagger, from left to right:\n- a flat tail with a small round hole through it, of the same dark iron;\n- a short, narrow, flat tang grip, about one third of the dagger's length, wrapped in plain tan-brown leather thong;\n- no crossguard at all: the grip swells straight into the blade with two small square shoulders;\n- a broad kite-shaped blade, about two thirds of the dagger's length, widest right after the shoulders and tapering in two straight edges to a sharp point; the flat of the blade is dark blued forge-black iron with hammer marks, and both cutting edges are a broad band of bright ground steel that shines pale, so the blade reads as a bright arrowhead shape with a dark middle.\nThe whole dagger is stout and easy to read as a blade when drawn very small: about three times as long as it is broad at its widest, symmetrical about its long axis, with a clean dark painted outline of even weight all the way round it.\n\nColours: pale bright steel edges, dark blue-black iron, tan-brown leather, dark brown-black outline. No red, no pink, no crimson, no magenta, no purple anywhere. Flat even light, no cast shadow, no reflection of a scene in the blade.\n"
+ }
+}

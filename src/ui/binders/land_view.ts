@@ -16,6 +16,7 @@ import type { Kept } from './g2/account';
 import { LANDS_KEPT, clearsOf, levelName, openLevel } from './g2/account';
 import { OPENS } from './g2/deeds';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 
 export const screens = ['land_view'] as const;
 
@@ -237,7 +238,7 @@ export function show(elements: LayoutElement[], view: LandView): void {
   lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view));
 }
 
-export const bind: Binder = (elements, ctx) => {
+const laid: Binder = (elements, ctx) => {
   const view = viewIn<LandView>(ctx);
   if (view !== undefined) { show(elements, view); return; }
   // No view of the road: the level of the first ride, with no wallet kept (the layouts' mark of no value).
@@ -246,6 +247,8 @@ export const bind: Binder = (elements, ctx) => {
   const cleared = byKey(elements, 'menu.land.cleared').length > 0;
   lay(elements, level, NO_VALUE, cleared ? level.level + 1 : level.level);
 };
+/** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
+export const bind: Binder = walleted(laid);
 
 /**
  * The view of an account. The opener names the land (`with: { land }`, its code: the World Map's ENTER); a
