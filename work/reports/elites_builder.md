@@ -2,6 +2,32 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 45, for T53: the sixteen named elites on the real loop, held by a test (Dec 6, 2026, 9:53 AM MT)
+
+THE ROW: the mapper's OWED list (rev 147, agent/phase2-map 2b65831a) holds no open row of mine that waits on nothing (O1489, O1490, O1739, O1595 are in main fe55e8f6; O1762 is 80df9fee, in trial/t52), said to the lead and the mapper at 9:36 AM; my pick, and the lead's yes of 9:37 AM MT: "the sixteen named elites on the real loop, held by a test, a new file only over ELITES 44; a card that never begins there mailed in one line, no rule tuned".
+THE CODE SHA: agent/elites 388221552920f804e4c078fad44545b00c08f44f = ELITES 44 (f3b0f721) and ONE new file, tests/sim/enemies/elites/sixteen-loop.test.ts (33 tests, 255 lines). No file of src/ is touched; no hash moves; MANIFEST not moved. This block's commit comes over it and changes this file alone.
+
+WHAT THE NEW FILE HOLDS, of each of the sixteen, plain and in his veteran's trim (the real loop and the real modules, createSim and buildModules; his slot made due on the first tick by the loop's own word, the director bringing him and then the level's regulars by its own hand):
+- a level of his own land brings him: one before `elite_veteran_from_level` for the plain elite, one from it on for the veteran, and the cards he holds are that trim's;
+- against a knight who rides, each of his two cards says its tell within the time his slot would have taken to fall due;
+- on every tick to there: his place is a number; every thing on the ground with his number that the hand laid names one of his two cards; every other thing with his number is the module's for a land's rule one of his cards lays or follows (the rest of its site, or the Fae Glamour's own); every tell said in his name is of his cards or of such a rule; the ride has not ended;
+- killed by the module's own word with a thing of his live, he is gone on that tick, his death is said once in the next step, and for a second nothing with his number is on the ground but what carries `own.stays`; no card of his begins after him.
+It does NOT hold: how often a card begins, how it reads on the page, a whole level's ride, a second seed, his children after him, a knight who stands, or the director's word `eliteArrived.veteran`.
+
+MEASURED alone, 9:37 to 9:52 AM:
+- the file alone on 38822155's tree: 33 passed, 0 failed (10.5 s). THAT IT BITES: with the knight made to stand (scratch edit of the test's `inputs`, put back, tree clean): 2 failed, 31 passed (the plain Scarab-Guard on LA4.1: Horn-Toss Fissure had not begun when the time was up; the plain Brimstone Warlock on LA6.2: nothing of his live after both told).
+- on exactly 38822155: tsc exit 0; tests/sim/enemies/elites at 0.75: 52 files, 2,586 passed, 0 failed, 1 skipped (32 s); at 1.00 (overlay put back): 52 files, 2,584 / 0 / 1 (31 s); the quick list: 246 files, 5,828 / 0 / 1 (272 s); npm run build exit 0.
+- NO CARD FAILED TO BEGIN under the rider who rides: 32 of 32 cases, both cards each, one seed (BED_SEEDS[0]), the data's 0.75 view.
+NOT RUN: the whole npm test, plan-values --check alone, the page check, the gate, judged --check, tests/capture; the new file on trial/t52's head; the new file alone at 1.00 (it rode in the folder there).
+STATED (my scratch probes, no test holds them): the levels the test finds are, plain, LA1.1 Captain, LA1.2 Houndmaster, LA2.1 Wolf, LA2.2 Witch, LA3.1 Troll, LA3.2 Mire-Witch, LA4.1 Scarab-Guard, LA4.2 Sun-Priestess, LA5.1 Jarl, LA5.2 Blizzard Caller, LA6.1 Dread Champion, LA6.2 Warlock, LA7.1 Huntsman, LA7.2 Countess, LA8.1 Judicator, LA8.2 Chime Caller, and each veteran on his land's level 6; with no regulars on the field the four rallies (Shield-Wall Rally, Pack Snarl, Solar Standard, Harmonic Cadence) never begin, there being no body to rally, which is why the test rides with the regulars.
+
+KNOWN, NOT MINE, said and not cured:
+- the director sends no `eliteArrived.veteran` (src/sim/director/index.ts l.972; the mapper's rows O450 and O651): absent on all 16 veteran arrivals of this file's rides (MEASURED in scratch; the file holds no expectation of it, either way). The hand reads the trim off the level's number, so the veteran's cards are his all the same (held).
+- against a knight who STANDS (row O681, ruled) the plain Scarab-Guard's Horn-Toss Fissure does not begin within his slot's time (the bite above; one seed).
+
+PICKS: 1 new, in the test: the rider (a circle through his start as wide as the longest range of the elite's two cards, as soak.test.ts rides on its bed; no plan line names a test's rider). Undo: `inputs` of the file.
+Disk 5.2 GB free.
+
 ## ELITES 44, for T53: the glyph's word on the real loop, held by a test (Dec 6, 2026, 9:18 AM MT)
 
 THE ROW: mine by my pick, the lead's yes of 9:11 AM MT ("YES, your pick (the real-loop test of the Witch's glyph and the Briar Snags at both views), on your own line until the landing").
