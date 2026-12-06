@@ -309,7 +309,7 @@ describe('The hint of the first defeat', () => {
     }
   }, G2_READS_FILES_MS);
 
-  it('inside a ring, the damage\'s window the hint made shorter rests on whole rows, at its start and at its end', () => {
+  it('inside a ring, the damage\'s window the hint made shorter rests on whole rows, at its start and at its end, and a row that grew keeps its words together', () => {
     // The lead's yes of Dec 6, 2026, 2:41 PM MT ("by my rule of 8:50 AM (what scrolls rests on whole rows): the
     // window of the damage rests on whole rows where the hint made it shorter"); his row (2) of 8:51 AM MT: "NO
     // ROW CUT THROUGH ITS WORDS at rest ... what scrolls rests on whole rows at its start and its end".
@@ -317,21 +317,34 @@ describe('The hint of the first defeat', () => {
     const slot = state.build.weapons[0]!;
     const paneOf = (elements: LayoutElement[]): LayoutElement | undefined => panesOf(elements).find((pane) => pane.name === ROWS_WINDOW && pane.box !== undefined && pane.hidden !== true);
     /** The rows of a window and everything drawn in it, each by its top and foot from the window's top. */
-    const laidIn = (pane: LayoutElement): { rows: { name: string; top: number; foot: number }[]; foot: number } => {
-      const rows: { name: string; top: number; foot: number }[] = [];
+    const laidIn = (pane: LayoutElement): { rows: { name: string; top: number; foot: number; el: LayoutElement }[]; foot: number } => {
+      const rows: { name: string; top: number; foot: number; el: LayoutElement }[] = [];
       let foot = Number(false);
       const walk = (list: LayoutElement[], top: number): void => {
         for (const k of list) {
           if (k.box === undefined || k.hidden === true) continue;
           const from = top + k.box[Y]!;
           foot = Math.max(foot, from + k.box[H]!);
-          if (ROW.test(k.name) && kids(k).length > 0) rows.push({ name: k.name, top: from, foot: from + k.box[H]! });
+          if (ROW.test(k.name) && kids(k).length > 0) rows.push({ name: k.name, top: from, foot: from + k.box[H]!, el: k });
           walk(kids(k), from);
         }
       };
       walk(kids(pane), Number(false));
       return { rows, foot };
     };
+    /**
+     * How the words of a row stand in it: the room between each two that stand under one another, and the air
+     * over the first and under the last. A row that grew to bring the window's foot to a whole row keeps its
+     * words together: the name and the figures under it are not drawn apart.
+     */
+    const wordsIn = (row: LayoutElement): { gaps: number[]; over: number; under: number } => {
+      const said = kids(row).filter((k) => k.box !== undefined && k.hidden !== true && (k.text_key !== undefined || k.text !== undefined || k.name_id !== undefined)).sort((a, b) => a.box![Y]! - b.box![Y]!);
+      const gaps: number[] = [];
+      for (const [i, k] of said.entries()) { const next = said.slice(i + 1).find((o) => o.box![Y]! >= footOf(k) - NEAR); if (next !== undefined) gaps.push(next.box![Y]! - footOf(k)); }
+      return { gaps, over: Math.min(...said.map((k) => k.box![Y]!)), under: row.box![H]! - Math.max(...said.map(footOf)) };
+    };
+    /** How far a row's words may stand from its middle: the files' own rows differ by half a unit each way, and a rest's odd half goes one way. */
+    const OFF_MIDDLE = (Number(true) + HALVES) / HALVES;
     const faults: string[] = [];
     const held: string[] = [];
     for (const c of filesOf(RING)) {
@@ -349,6 +362,14 @@ describe('The hint of the first defeat', () => {
         const { rows, foot } = laidIn(pane);
         held.push(`${c.name} x${String(count)}`);
         for (const row of rows) if (row.top < room - NEAR && row.foot > room + NEAR) faults.push(`${c.name}, ${String(count)} weapons, AT ITS START: the foot of the window (${String(room)}) cuts ${row.name} (${String(row.top)} to ${String(row.foot)})`);
+        // The words of every row stand as they stand in the list's last row, which no rest grows: as near one
+        // another, and what a row grew by shared over and under them (OFF_MIDDLE).
+        const last = rows.length > Number(true) ? wordsIn(rows[rows.length - Number(true)]!.el) : null;
+        if (last !== null) for (const row of rows) {
+          const now = wordsIn(row.el);
+          if (now.gaps.length !== last.gaps.length || now.gaps.some((gap, i) => Math.abs(gap - last.gaps[i]!) > NEAR)) faults.push(`${c.name}, ${String(count)} weapons, DRAWN APART: the words of ${row.name} at ${String(row.top)} stand ${now.gaps.join(' ')} from one another, those of the last row ${last.gaps.join(' ')}`);
+          if (Math.abs((now.over - last.over) - (now.under - last.under)) > OFF_MIDDLE + NEAR) faults.push(`${c.name}, ${String(count)} weapons, NOT IN THE MIDDLE: the words of ${row.name} at ${String(row.top)} have ${String(now.over)} over and ${String(now.under)} under them, those of the last row ${String(last.over)} and ${String(last.under)}`);
+        }
         const over = foot - room;
         if (over > NEAR) for (const row of rows) if (row.top < over - NEAR && row.foot > over + NEAR) faults.push(`${c.name}, ${String(count)} weapons, AT ITS END: the top of the window (${String(over)}) cuts ${row.name} (${String(row.top)} to ${String(row.foot)})`);
       }
