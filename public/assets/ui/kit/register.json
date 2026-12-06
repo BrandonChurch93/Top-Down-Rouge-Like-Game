@@ -979,6 +979,10 @@
         29
       ],
       "status": "not approved",
+      "face_inset": [
+        17,
+        14
+      ],
       "words_tall": 2,
       "rim": "kit/bar.escape.track.rim.png",
       "well_under": "kit/bar.escape.track.well.under.png",
@@ -2443,6 +2447,10 @@
         24
       ],
       "status": "not judged",
+      "face_inset": [
+        28,
+        29
+      ],
       "from": "assets-src/ui-kit/original/redraw/chip.unselected.png",
       "states": {
         "selected": "chip.selected",
@@ -2478,6 +2486,10 @@
         25
       ],
       "status": "not judged",
+      "face_inset": [
+        30,
+        29
+      ],
       "from": "assets-src/ui-kit/original/redraw/chip.selected.png",
       "hold": "menus"
     },
@@ -2504,6 +2516,10 @@
         24
       ],
       "status": "not judged",
+      "face_inset": [
+        28,
+        29
+      ],
       "from": "assets-src/ui-kit/original/redraw/chip.unselected.png",
       "hold": "menus"
     },
@@ -5598,6 +5614,10 @@
         37
       ],
       "status": "not judged",
+      "face_inset": [
+        13,
+        13
+      ],
       "from": "assets-src/ui-kit/original/redraw/pill.dark.pill.png",
       "asked_by": [
         "level_up",
@@ -5630,6 +5650,10 @@
         9
       ],
       "status": "not judged",
+      "face_inset": [
+        10,
+        10
+      ],
       "caps_record": [
         44,
         165
@@ -5667,6 +5691,10 @@
         20
       ],
       "status": "not judged",
+      "face_inset": [
+        22,
+        21
+      ],
       "caps_record": [
         98,
         367
@@ -5733,6 +5761,10 @@
         4
       ],
       "status": "not judged",
+      "face_inset": [
+        8,
+        8
+      ],
       "from": "assets-src/ui-kit/original/redraw/pill.pale.pill.png",
       "asked_by": [
         "level_up"
@@ -6014,6 +6046,10 @@
         69
       ],
       "status": "not judged",
+      "face_inset": [
+        35,
+        34
+      ],
       "trimmed": {
         "from": [
           1809,
@@ -7088,6 +7124,10 @@
         48
       ],
       "status": "not judged",
+      "face_inset": [
+        18,
+        18
+      ],
       "from": "assets-src/ui-kit/original/redraw/section.pill.pill.png",
       "asked_by": [
         "hud",
@@ -7407,6 +7447,10 @@
         12
       ],
       "status": "passed",
+      "face_inset": [
+        22,
+        14
+      ],
       "narrowed": {
         "from": [
           2080,
