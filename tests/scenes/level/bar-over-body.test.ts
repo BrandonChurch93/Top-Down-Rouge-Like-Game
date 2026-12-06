@@ -80,7 +80,7 @@ function laid(item: DrawItem, now: number, pixelL: number): { top: number; low: 
 }
 
 /** One step of one elite: how far over his feet the bar's middle is, how far the mark's lower edge is over his body as drawn, and the picture's pixel. */
-interface Seen { lift: number; over: number; half: number; pixelL: number; walks: boolean; step: number }
+interface Seen { lift: number; over: number; half: number; pixelL: number; walks: boolean; step: number; tick: number }
 interface Elite { form: string; look: string; radius: number; steps: Seen[]; acts: Set<string> }
 
 describe('the small health bar over a painted body', () => {
@@ -142,12 +142,12 @@ describe('the small health bar over a painted body', () => {
         const act = e.act ? e.act.state : '';
         elite.acts.add(act);
         // y runs down: the mark's lower edge is over the body's top by the body's top less the edge.
-        elite.steps.push({ lift: body.y - bar.y, over: drawn.top - mark.low, half: mark.low - bar.y, pixelL, walks: act === '' || act === 'move', step: sim.state.run.gateTick });
+        elite.steps.push({ lift: body.y - bar.y, over: drawn.top - mark.low, half: mark.low - bar.y, pixelL, walks: act === '' || act === 'move', step: sim.state.run.gateTick, tick: sim.state.clock.tick });
       }
     }
     expect(enough(), 'the ride holds an elite of every form walking under a bar, and one that tells, strikes and recovers').toBe(true);
     const said: string[] = [];
-    for (const elite of elites.values()) {
+    for (const [id, elite] of elites) {
       const name = `${elite.look} (${elite.form})`;
       const half = elite.steps[0]!.half;
       // The mark's own gap: its lower edge over the top it is lifted over (bodies.ts, paintedHealthBarLiftOver, and the painted mark's half height).
@@ -191,7 +191,7 @@ describe('the small health bar over a painted body', () => {
       if (process.env['BAR_SAY']) {
         const px = (l: number, s: Seen): string => (l / s.pixelL).toFixed(1);
         const far = walking.reduce((a, b) => (b.over > a.over ? b : a)), near = walking.reduce((a, b) => (b.over < a.over ? b : a));
-        said.push(`${name}: radius ${elite.radius} L, ${elite.steps.length} steps (${walking.length} walking, acts ${[...elite.acts].join('/')}), ${views.size} views; gap ${gap.toFixed(3)} L; walking the mark stands ${px(near.over, near)} to ${px(far.over, far)} px over him (steps ${near.step} and ${far.step}); nearest of all steps ${px(Math.min(...elite.steps.map((s) => s.over)), near)} px; pushed off its rest on ${pushed} steps${highest ? `, the most ${px(highest.lift - Math.min(...elite.steps.map((s) => s.lift)), highest)} px at step ${highest.step}` : ''}`);
+        said.push(`${name}: radius ${elite.radius} L, ${elite.steps.length} steps (${walking.length} walking, acts ${[...elite.acts].join('/')}), ${views.size} views; gap ${gap.toFixed(3)} L; walking the mark stands ${px(near.over, near)} to ${px(far.over, far)} px over him (the body ${id}; steps ${near.step} and ${far.step}, the world's ticks ${near.tick} and ${far.tick}); nearest of all steps ${px(Math.min(...elite.steps.map((s) => s.over)), near)} px; pushed off its rest on ${pushed} steps${highest ? `, the most ${px(highest.lift - Math.min(...elite.steps.map((s) => s.lift)), highest)} px at step ${highest.step}, the world's tick ${highest.tick}` : ''}`);
       }
     }
     if (said.length > 0) console.log(said.join('\n'));
