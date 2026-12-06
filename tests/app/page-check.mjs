@@ -2063,6 +2063,11 @@ try {
         const tag = `${name}: refused, a device of ${small} px against sheets of up to ${largest} px`;
         const p = await open({ side: small });
         const before = await p.stands();
+        // THE WARMING'S OWN ASK (the lead's ruling of Dec 6, 2026, 6:58 AM MT; src/app/world.ts `warm`, called when
+        // the Title stands): the land's list asked before any press. What a player needs of it (the lead, Dec 6,
+        // 2026, 10:58 AM MT): "the pack asked no more than once by the warming and no more than the old count by
+        // the press".
+        const warmed = p.asks.filter((pack) => pack !== 'common').length;
         const clicked = await p.click(RIDE);
         // The plate stands when its form has come and its controls are laid.
         const plated = await p.until((id) => window.game.screen().id === id && window.game.controls().some((c) => c.enabled), 30000, PLATE);
@@ -2072,7 +2077,7 @@ try {
         say(JSON.stringify(at.controls) === JSON.stringify([AGAIN, 'back']), `${tag}: the plate's controls are TRY AGAIN and the way back, no third: ${JSON.stringify(at.controls)}`);
         // The land's pack was asked for twice by the one press (the second asking with no word), the common pack as often as it did not stand.
         const land = p.asks.filter((pack) => pack !== 'common').length;
-        say(land === 2, `${tag}: the land's pack was asked for twice by the one press: ${JSON.stringify(p.asks)}`);
+        say(warmed <= 1 && land - warmed === 2, `${tag}: the land's pack was asked for twice by the one press, and no more than once by the warming before it (${warmed}): ${JSON.stringify(p.asks)}`);
         if (stills) await p.page.screenshot({ path: `${out}/refused--${name}--plate.png` });
         // TRY AGAIN asks again, as often as pressed; the plate stays.
         const again = await p.click(AGAIN);
@@ -2195,11 +2200,13 @@ try {
         const tag = `${name}: refused, a device that takes every sheet`;
         const p = await open();
         const before = await p.stands();
+        // The warming's own ask, before the press (above).
+        const warmed = p.asks.filter((pack) => pack !== 'common').length;
         const clicked = await p.click(RIDE);
         const rides = await p.until(() => (window.game.state()?.clock.tick ?? 0) > 0, 30000);
         const at = await p.stands();
-        say(clicked && rides && at.world.painted === true && !at.seen.includes(PLATE) && at.runs === before.runs + 1 && at.world.faults.length === 0 && p.asks.filter((pack) => pack !== 'common').length === 1,
-          `${tag}: the ride begins painted, the land's pack asked for once: ${JSON.stringify({ clicked, rides, screen: at.screen, painted: at.world.painted, runs: [before.runs, at.runs], seen: at.seen, asks: p.asks })}`);
+        say(clicked && rides && at.world.painted === true && !at.seen.includes(PLATE) && at.runs === before.runs + 1 && at.world.faults.length === 0 && warmed <= 1 && p.asks.filter((pack) => pack !== 'common').length - warmed === 1,
+          `${tag}: the ride begins painted, the land's pack asked for once by the press and no more than once by the warming before it (${warmed}): ${JSON.stringify({ clicked, rides, screen: at.screen, painted: at.world.painted, runs: [before.runs, at.runs], seen: at.seen, asks: p.asks })}`);
         say(p.faults.length === 0, `${tag}: page faults: ${p.faults.length}${p.faults.length ? ` ${p.faults.join(' | ').slice(0, 300)}` : ''}`);
         await p.context.close();
       }
