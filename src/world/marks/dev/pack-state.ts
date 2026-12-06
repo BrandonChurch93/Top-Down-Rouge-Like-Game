@@ -105,6 +105,8 @@ export interface Asked {
    * out: the lane's two in the look the lever names. Not read with `word` false.
    */
   chevrons?: string;
+  /** Of the lay `lane` alone, read by the page (dev/chevron-hand.ts): true, each lane handed the word carries the row's Reduce Motion bit too. */
+  reduce?: boolean;
   /**
    * Of the lay `patch` alone: where the row's middle lies on the ground, in L from the window's middle (left
    * out: where the first pack would stand, as before), so that a sheet can show the patches on a pale and

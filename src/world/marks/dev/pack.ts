@@ -77,7 +77,7 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // The Roar's gust by hand (dev/gust-hand.ts): asked of the lay `gust` alone, with `gust`.
   gustOver(asked.lay === 'gust' && asked.gust === true ? state : null);
   // The lane's chevrons by hand (dev/chevron-hand.ts): asked of the lay `lane` alone, and not with `word` false.
-  chevronsOver(asked.lay === 'lane' && asked.word !== false, asked.chevrons);
+  chevronsOver(asked.lay === 'lane' && asked.word !== false, asked.chevrons, asked.reduce === true);
   // The facing aid by hand (dev/aid-hand.ts): asked of the lay `aid` alone; its row is the state's first hazard.
   aidOver(asked.lay === 'aid' && asked.aid ? { row: state.hazards[0]!.id, way: (asked.aid.way * Math.PI) / 180, look: asked.aid.look as AidWay, orbit: (asked.aid.orbit ?? 'feet') as AidOrbit, tone: (asked.aid.tone ?? 'steel') as AidTone, x: at[0]!.x, y: at[0]!.y, bar: asked.aid.bar ?? null, knight: asked.aid.knight !== false } : null);
   const v = state.view;

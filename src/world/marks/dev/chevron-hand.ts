@@ -12,7 +12,7 @@
 // the scene and the screen read of the hazard (its kind for the edge cue) is not touched.
 // No file of the game reads this one.
 import type { WorldItem, WorldPainter } from '../../../contracts/world';
-import { CHEVRON } from '../numbers';
+import { CHEVRON, REDUCE_MOTION_BIT } from '../numbers';
 import { overOwnMark } from './own-mark';
 
 /** The looks a sheet asks by name, and the painter's word of each (numbers.ts, CHEVRON: no word is typed here). */
@@ -37,6 +37,7 @@ export function chevronWordOf(look: string | undefined): string {
 
 let on = false;
 let word: string = CHEVRON.word;
+let reduced = false;
 let built: WorldPainter | null = null;
 let handed = 0;
 
@@ -44,7 +45,7 @@ const over: WorldPainter = (it, sink) => {
   if (built === null) return;
   if (on && it.form === 'tell' && !it.line && it.look.startsWith('capsule')) {
     handed++;
-    built({ ...it, mark: word } as WorldItem, sink);
+    built({ ...it, mark: word, flags: reduced ? it.flags | REDUCE_MOTION_BIT : it.flags } as WorldItem, sink);
     return;
   }
   built(it, sink);
@@ -53,10 +54,13 @@ const over: WorldPainter = (it, sink) => {
 /**
  * From now on hand every lane in its tell a word of the chevrons (false: the game as built, way B's band):
  * `look` by its name (chevronWordOf), the lane's two in the lever's look where it is left out. To be called
- * once the door was, and after the page's other views of a mark: the last put stands.
+ * once the door was, and after the page's other views of a mark: the last put stands. `reduce`: each such
+ * lane is handed with the row's Reduce Motion bit too (numbers.ts, REDUCE_MOTION_BIT; GAME-PLAN-settings.md
+ * l.103), as the scene will hand it while the setting is on: the chevrons stand at the data's steps.
  */
-export function chevronsOver(yes: boolean, look?: string): void {
+export function chevronsOver(yes: boolean, look?: string, reduce = false): void {
   word = chevronWordOf(yes ? look : undefined);
+  reduced = yes && reduce;
   on = yes;
   if (!yes) return;
   const own = overOwnMark(over);

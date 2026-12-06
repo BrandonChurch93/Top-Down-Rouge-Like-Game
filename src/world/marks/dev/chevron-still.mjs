@@ -28,6 +28,15 @@
 //   bodies-<look>-NN, bodies-today-NN   with the bodies, at the tell's first tick (a Charge lane's) and its half
 // With `--clip --look <look>` the film is of that look: clip-<land>-<window>-<lane>-<look>.mp4.
 // The swept look is no more (the lead's ruling of 3:13 PM MT: dropped).
+// THE CLIP FOR BRANDON'S EYE (`--clip --ways --look <way> --seconds <n>`; the lead's ruling of Dec 5, 2026,
+// 4:02 PM MT: "(b) on the crossing and the Cut-ins two, the wide window, at the games speed, about 4 seconds
+// each"): the lane's whole turn (half a second of the field with no mark, the tell, the strike held) again
+// and again, whole turns, to the nearest whole turn of the seconds asked. `--reduce`: the lane is handed
+// with the row's Reduce Motion bit (GAME-PLAN-settings.md l.103); the film's name ends in -reduced.
+// THE STRIP'S STILLS (`--strip --ways --look <way>`, `--every <ticks>`, 5 where none is given; the same
+// ruling: "for mine a strip of each at every fifth step"), to out/work/marks/chevron-strip/ where no `--out`
+// is given: the floor, and for the lane moving and with Reduce Motion a still at every fifth tick of the
+// tell and at its last, no body on the lane: strip-<way>-tNNN and strip-<way>-reduced-tNNN (dev/chevron-strip.py).
 // THE THIRD SHEET'S STILLS (`--ways`; the lead's ruling of Dec 5, 2026, 3:13 PM MT: "THE THIRD SHEET lays on the
 // crossing, in the sharp shape ...: (a) the whole train as built, (b) the train in groups of three with a gap as
 // long as a group, (c) the lead three alone"; and his point (2): "show the Cut-in at tell 0, 50 and 100 so that
@@ -52,7 +61,7 @@ const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`chevron still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
 const lands = typeof a.lands === 'string' ? a.lands.split(',') : ['LA1'];
 const lanes = typeof a.lanes === 'string' ? a.lanes.split(',') : ['charge', 'stampede'];
-const OUT = typeof a.out === 'string' ? a.out : a.ways ? 'out/work/marks/chevron3' : a.looks ? 'out/work/marks/chevron2' : 'out/work/marks/chevron';
+const OUT = typeof a.out === 'string' ? a.out : a.strip ? 'out/work/marks/chevron-strip' : a.ways ? 'out/work/marks/chevron3' : a.looks ? 'out/work/marks/chevron2' : 'out/work/marks/chevron';
 // The second sheet's looks of each lane, and the name the page is asked each by (dev/chevron-hand.ts, chevronWordOf).
 const LOOKS = a.ways
   ? { charge: { open: 'two.open', filled: 'two.filled' }, stampede: { whole: 'train.filled', threes: 'train.threes', lead: 'train.lead' } }
@@ -86,6 +95,19 @@ function looksShots(lane) {
   for (const pc of WITH_BODIES[lane]) {
     for (const [look, name] of Object.entries(LOOKS[lane])) shots.push([`bodies-${look}-${nn(pc)}`, { marks: 'tell', pack: 'free', share: pc / 100, chevrons: name }]);
     shots.push([`bodies-today-${nn(pc)}`, { marks: 'tell', pack: 'free', share: pc / 100, word: false }]);
+  }
+  return shots;
+}
+/** The strip's shots of a lane whose tell runs so many ticks: every `--every`th tick and the last, moving and with Reduce Motion. */
+function stripShots(lane, tell) {
+  if (typeof a.look !== 'string' || !LOOKS[lane][a.look]) throw new Error(`${lane}: the strip asks a look by --look (${Object.keys(LOOKS[lane]).join(', ')})`);
+  const every = Math.max(1, Math.round(Number(a.every ?? 5)));
+  const ticks = [];
+  for (let k = 0; k <= tell; k += every) ticks.push(k);
+  if (ticks[ticks.length - 1] !== tell) ticks.push(tell);
+  const shots = [['floor', { marks: 'none', pack: 'none' }]];
+  for (const reduce of [false, true]) {
+    for (const k of ticks) shots.push([`strip-${a.look}${reduce ? '-reduced' : ''}-t${String(k).padStart(3, '0')}`, { marks: 'tell', pack: 'none', share: k / tell, chevrons: LOOKS[lane][a.look], ...(reduce ? { reduce: true } : {}) }]);
   }
   return shots;
 }
@@ -129,11 +151,17 @@ try {
         if (a.clip) {
           const held = lane === 'stampede' ? Math.round(hz / 4) : strike;
           if (typeof a.look === 'string' && !LOOKS[lane][a.look]) throw new Error(`${lane}: there is no look "${a.look}"`);
-          const word = a.without ? { word: false } : typeof a.look === 'string' ? { chevrons: LOOKS[lane][a.look] } : {};
+          const word = a.without ? { word: false } : { ...(typeof a.look === 'string' ? { chevrons: LOOKS[lane][a.look] } : {}), ...(a.reduce ? { reduce: true } : {}) };
+          // One turn of the lane: with `--seconds`, half a second of the field with no mark before it.
+          const turn = [];
+          const bare = a.seconds ? Math.round(hz / 2) : 0;
+          for (let k = 0; k < bare; k++) turn.push({ marks: 'none', pack: 'free' });
+          for (let k = 0; k <= tell; k++) turn.push({ marks: 'tell', pack: 'free', share: k / tell, ...word });
+          for (let k = 0; k < held; k++) turn.push({ marks: 'live', pack: 'free', ...word });
+          const turns = a.seconds ? Math.max(1, Math.round((Number(a.seconds) * hz) / turn.length)) : 1;
           const frames = [];
-          for (let k = 0; k <= tell; k++) frames.push({ marks: 'tell', pack: 'free', share: k / tell, ...word });
-          for (let k = 0; k < held; k++) frames.push({ marks: 'live', pack: 'free', ...word });
-          const file = `${OUT}/clip-${land}-${name}-${lane}${a.without ? '-today' : typeof a.look === 'string' ? `-${a.look}` : ''}.mp4`;
+          for (let k = 0; k < turns; k++) frames.push(...turn);
+          const file = `${OUT}/clip-${land}-${name}-${lane}${a.without ? '-today' : typeof a.look === 'string' ? `-${a.look}` : ''}${a.reduce && !a.without ? '-reduced' : ''}.mp4`;
           // An even picture for the film's coding: a column or a row of the floor's edge is repeated where the window is odd.
           const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(hz), '-c:v', 'png', '-i', '-', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2:0:0:color=black', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', at(file)], { stdio: ['pipe', 'inherit', 'inherit'] });
           const done = new Promise((yes, no) => { ff.on('close', (code) => (code === 0 ? yes() : no(new Error(`ffmpeg ended with ${code}`)))); ff.on('error', no); });
@@ -146,11 +174,11 @@ try {
           }
           ff.stdin.end();
           await done;
-          facts.push({ file, land, window: name, width, height, lane, clip: true, hz, tellTicks: tell, held, word: !a.without, frames: frames.length, unlike: shas.size });
-          console.log(`chevron clip: ${file} ${width}x${height}, ${frames.length} pictures at ${hz} a second (${tell + 1} of the tell, ${held} of the strike's first tick), ${shas.size} unlike`);
+          facts.push({ file, land, window: name, width, height, lane, clip: true, hz, tellTicks: tell, held, word: !a.without, reduced: Boolean(a.reduce) && !a.without, turns, bare, frames: frames.length, seconds: frames.length / hz, unlike: shas.size });
+          console.log(`chevron clip: ${file} ${width}x${height}, ${frames.length} pictures at ${hz} a second (${turns} turns, each ${bare} of the bare field, ${tell + 1} of the tell, ${held} of the strike's first tick), ${shas.size} unlike`);
           continue;
         }
-        for (const [shot, ask] of a.looks || a.ways ? looksShots(lane) : SHOTS) {
+        for (const [shot, ask] of a.strip ? stripShots(lane, tell) : a.looks || a.ways ? looksShots(lane) : SHOTS) {
           const before = await page.evaluate(() => window.packDev.chevronsHanded());
           const loaded = await page.evaluate((q) => window.packDev.load(q), { land, lay: 'lane', lane, ...ask });
           const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
@@ -161,7 +189,7 @@ try {
           // The page hands the word at each picture of a tell it draws where it is asked, and never elsewhere.
           const wanted = ask.marks === 'tell' && ask.word !== false;
           if (wanted ? handed === 0 : handed !== 0) throw new Error(`${lane} ${shot}: the page handed ${handed} lanes with the word`);
-          facts.push({ file, land, window: name, width, height, lane, shot, marks: ask.marks, share: ask.share ?? 0, hz, tellTicks: tell, word: ask.word !== false, ...(ask.chevrons ? { look: ask.chevrons } : {}), bodies: ask.pack !== 'none', enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, middle: loaded.packs[0], from: loaded.packs[1], rider: loaded.packs[2], bodiesAt: loaded.packs.slice(3), handed, bytes: bytes.length, sha256: sha });
+          facts.push({ file, land, window: name, width, height, lane, shot, marks: ask.marks, share: ask.share ?? 0, hz, tellTicks: tell, word: ask.word !== false, ...(a.strip && shot !== 'floor' ? { strip: true, look: a.look, tick: Math.round((ask.share ?? 0) * tell), reduced: ask.reduce === true } : ask.chevrons ? { look: ask.chevrons } : {}), bodies: ask.pack !== 'none', enemies: loaded.enemies, hazards: loaded.hazards, pxPerL: loaded.pxPerL, middle: loaded.packs[0], from: loaded.packs[1], rider: loaded.packs[2], bodiesAt: loaded.packs.slice(3), handed, bytes: bytes.length, sha256: sha });
           console.log(`chevron still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${loaded.hazards} hazards (${handed} handed), ${bytes.length} bytes, sha256 ${sha}`);
         }
       }
@@ -172,7 +200,7 @@ try {
     if (errors.length) { failed = true; console.error(`chevron still: errors of the page: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/${a.clip ? (a.without ? 'CLIP-FACTS-today' : typeof a.look === 'string' ? `CLIP-FACTS-${a.look}` : 'CLIP-FACTS') : 'FACTS'}.json`), JSON.stringify({ browser: version, drawing, stills: facts }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/${a.clip ? (a.without ? 'CLIP-FACTS-today' : typeof a.look === 'string' ? `CLIP-FACTS-${a.look}${a.reduce ? '-reduced' : ''}` : 'CLIP-FACTS') : 'FACTS'}.json`), JSON.stringify({ browser: version, drawing, stills: facts }, null, 1) + '\n');
   console.log(`chevron still: browser ${version}, drawn in ${drawing}; ${facts.length} stills in ${OUT}/`);
 } catch (e) {
   failed = true;
