@@ -138,7 +138,7 @@ function stats(): { files: number; ring: number; held: number; narrow: Narrow[];
 describe('the results: the figures that grow', () => {
   beforeAll(async () => { await widths(); });
 
-  it('a weapon\'s damage of one digit up to seven is never wider than its box, in every carried file of Victory and of Defeat; the edge it is aligned to stands; it meets neither the weapon\'s name nor the damage a second', () => {
+  it('a weapon\'s damage of one digit up to seven is never wider than its box, in every carried file of Victory and of Defeat; the totals of a list stand at one edge, the one they are aligned to; it meets neither the weapon\'s name nor the damage a second', () => {
     const { state, ui } = ended();
     const weapon = state.build.weapons[0]!.item;
     const lines = dataTableIds('mutations').map((line) => mutationId(line));
@@ -159,17 +159,18 @@ describe('the results: the figures that grow', () => {
         bindResults(elements, { screen, state, ui, file });
         const rows = rowsOf(elements);
         expect(rows.length, name).toBeGreaterThan(0);
-        rows.forEach((row, i) => {
+        rows.forEach((row) => {
           const [title, damage, rate] = [nameIn(row)!, damageIn(row)!, rateIn(row)];
-          // The places are filled in their order: the row is the file's place of the same count.
-          const was = damageIn(sample[i]!)!.box!;
+          // One column (the lead's condition of Dec 6, 2026, 6:06 AM MT: "within one list the totals share ONE
+          // right edge"): the row's damage stands at the edge of the first row's, aligned as it is.
+          const first = damageIn(rows[0]!)!;
           const at = `${name}: ${damage.name} ${count(n)}`;
           expect(damage.text, at).toBe(count(n));
           const need = wordWidth(damage, file)!;
           held += 1;
           if (over(need, damage.box![W]!)) narrow.push(`${at}: ${need.toFixed(2)} units of words in a box of ${damage.box![W]}`);
           const edge = (box: number[]): number => (damage.align === 'right' ? box[X]! + box[W]! : box[X]!);
-          if (Math.abs(edge(damage.box!) - edge(was)) > NEAR) moved.push(`${at}: its ${damage.align ?? 'own'} edge at ${edge(damage.box!)}, composed at ${edge(was)}`);
+          if (damage.align !== first.align || Math.abs(edge(damage.box!) - edge(first.box!)) > NEAR) moved.push(`${at}: its ${damage.align ?? 'own'} edge at ${edge(damage.box!)}, the first row's ${first.align ?? 'own'} edge at ${edge(first.box!)}`);
           if (meets(damage.box!, title.box!)) met.push(`${at}: on the name`);
           if (rate !== undefined && rate.hidden !== true && meets(damage.box!, rate.box!)) met.push(`${at}: on the damage a second`);
           // The weapon's name: on no more lines than its box holds.
@@ -184,7 +185,7 @@ describe('the results: the figures that grow', () => {
         narrow.push(...narrowAsComposed(file as LayoutFile, elements, count(n), damageIn(sample[0]!)!.style).map((line) => `${name}: ${line}`));
       }
     }
-    console.log(`damage by weapon: ${files} files (${ring} of the ring), ${held} figures laid, ${narrow.length} narrower than their words (${narrow.filter(inRing).length} in the ring)${narrow.length > 0 ? `; the first: ${narrow.slice(0, 3).join(' | ')}` : ''}; ${moved.length} with the edge moved; ${met.length} meeting what stands beside${met.length > 0 ? `; the first: ${met.slice(0, 3).join(' | ')}` : ''}; ${wrapped} names on a line more; OWED, a name of one piece drawn smaller beside a figure of more than ${sampled} digits at a larger Text size: ${owed.length}`);
+    console.log(`damage by weapon: ${files} files (${ring} of the ring), ${held} figures laid, ${narrow.length} narrower than their words (${narrow.filter(inRing).length} in the ring)${narrow.length > 0 ? `; the first: ${narrow.slice(0, 3).join(' | ')}` : ''}; ${moved.length} off the list's one edge; ${met.length} meeting what stands beside${met.length > 0 ? `; the first: ${met.slice(0, 3).join(' | ')}` : ''}; ${wrapped} names on a line more; OWED, a name of one piece drawn smaller beside a figure of more than ${sampled} digits at a larger Text size: ${owed.length}`);
     expect(files).toBeGreaterThan(0);
     expect(ring).toBe(FAMILIES.length * SCALES.length);
     expect(held).toBeGreaterThan(files);

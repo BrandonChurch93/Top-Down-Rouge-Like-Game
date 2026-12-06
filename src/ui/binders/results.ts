@@ -213,12 +213,12 @@ interface RowForm {
   /** Between the damage and the damage a second, and between the name's box and the damage; null where the form lays the two under the name. */
   beside: { between: number; before: number } | null;
 }
-/** A row of the ring that took the form's parts, with its boxes as the file has them. */
+/** A row laid about its own words: one of the ring that took the form's parts, or one that holds its own, with its boxes as the file has them. */
 interface RingRow { row: LayoutElement; art: LayoutElement; rate: LayoutElement; name: LayoutElement; damage: LayoutElement; was: Map<LayoutElement, number[]>; lines: number | undefined; align: LayoutElement['align'] }
 interface Ring { form: RowForm; rows: RingRow[] }
 
 /** The form's pattern: the lowest row of the form's file that holds a picture and a damage a second (one whose name stands on one line). */
-function rowForm(like: LayoutFile | null): RowForm | null {
+function rowForm(like: Pick<LayoutFile, 'elements'> | null): RowForm | null {
   if (like === null) return null;
   const forms = [...each(like.elements)].filter(isRow).flatMap((row) => {
     const list = kids(row);
@@ -243,18 +243,22 @@ function rowForm(like: LayoutFile | null): RowForm | null {
  * words are known (`layRing`). A row that holds either already, and a file whose form has not come, stay as
  * they are: null.
  */
-function ringParts(rows: LayoutElement[], shown: number, like: LayoutFile | null): Ring | null {
-  const form = rowForm(like);
+function ringParts(rows: LayoutElement[], shown: number, like: LayoutFile | null, own: RowForm | null): Ring | null {
+  const form = own ?? rowForm(like);
   if (form === null) return null;
   const out: RingRow[] = [];
   for (const row of rows.slice(0, shown)) {
     const list = kids(row);
-    const [name, damage, rule] = [list.find(isName), list.find(isDamage), list.find(isRule)];
-    if (row.box === undefined || name?.box === undefined || damage?.box === undefined || list.some(isArt) || list.some(isRate)) continue;
+    const [name, damage, rule, held, heldRate] = [list.find(isName), list.find(isDamage), list.find(isRule), list.find(isArt), list.find(isRate)];
+    if (row.box === undefined || name?.box === undefined || damage?.box === undefined) continue;
+    const was = new Map<LayoutElement, number[]>([[row, [...row.box]], ...list.flatMap((k): [LayoutElement, number[]][] => (k.box === undefined ? [] : [[k, [...k.box]]]))]);
+    // A row that holds its own picture and damage a second is laid with them (a Victory's, a defeat's outside a ring).
+    if (held?.box !== undefined && heldRate?.box !== undefined) { out.push({ row, art: held, rate: heldRate, name, damage, was, lines: name.lines, align: damage.align }); continue; }
+    // A row that holds one of the two stays as the file has it.
+    if (held !== undefined || heldRate !== undefined) continue;
     const tail = row.name.replace(/^damage row /, '');
     const art: LayoutElement = { ...structuredClone(form.art), name: `damage art ${tail}` };
     const rate: LayoutElement = { ...structuredClone(form.rate), name: `damage per second ${tail}` };
-    const was = new Map<LayoutElement, number[]>([[row, [...row.box]], ...list.flatMap((k): [LayoutElement, number[]][] => (k.box === undefined ? [] : [[k, [...k.box]]]))]);
     list.splice(rule === undefined ? list.indexOf(name) : list.indexOf(rule), 0, art);
     list.push(rate);
     out.push({ row, art, rate, name, damage, was, lines: name.lines, align: damage.align });
@@ -298,6 +302,15 @@ function layRing(elements: LayoutElement[], ring: Ring, file: Pick<LayoutFile, '
   const { form } = ring;
   const side = form.art.box![W]!;
   const rateWide = Math.max(0, ...rows.map((r) => (r.rate.hidden === true ? 0 : upHalf(wordWidth(r.rate, file) ?? form.rate.box![W]!))));
+  /**
+   * The damage a second on the figures' line under the name: at its place, its right end where the others' is;
+   * where a figure past the plan's longest would meet the damage, from where the damage ends (the painter draws
+   * it smaller in what is left, src/ui/paint.ts, `fit`).
+   */
+  const rateUnder = (damage: number[], at: number, top: number, high: number): number[] => {
+    const from = Math.min(at + rateWide, Math.max(at, damage[X]! + damage[W]!));
+    return [from, top, at + rateWide - from, high];
+  };
   /** Lays every row in a width less by `less`, each taller by its `extra`; returns the rows' foot. */
   const lay = (less: number, extra: number[]): number => {
     const wideOf = (r: RingRow): number => r.was.get(r.row)![W]! - less;
@@ -324,6 +337,19 @@ function layRing(elements: LayoutElement[], ring: Ring, file: Pick<LayoutFile, '
         r.name.box[H] = nameWas[H]! + grow;
         r.damage.box = [damageX, damageWas[Y]!, needs[i]!, damageWas[H]! + grow];
         r.rate.box = [rateX, damageWas[Y]!, rateWide, damageWas[H]! + grow];
+      } else if (!onOneLine(nameWas, damageWas)) {
+        // The file lays the figures under the name already (a row that holds its own parts): the name keeps
+        // its box and takes the height of its own lines; the figures keep their line, under the name.
+        const rateWas = r.was.get(r.rate) ?? damageWas;
+        r.name.box = [...nameWas];
+        const need = needOf(r.name, file);
+        const grow = Math.max(0, (need?.height ?? 0) - nameWas[H]!);
+        if (need !== null && need.lines > (r.name.lines ?? 1)) r.name.lines = need.lines;
+        const lift = toHalf(more / HALF);
+        r.name.box = [nameWas[X]!, nameWas[Y]! + lift, nameWas[W]!, nameWas[H]! + grow];
+        r.damage.box = [damageWas[X]!, damageWas[Y]! + lift + grow, needs[i]!, damageWas[H]!];
+        r.rate.box = rateUnder(r.damage.box, rateX, rateWas[Y]! + lift + grow, rateWas[H]!);
+        high = rowWas[H]! + grow + more;
       } else {
         r.name.box = [nameWas[X]!, nameWas[Y]!, rateX + rateWide - nameWas[X]!, nameWas[H]!];
         const need = needOf(r.name, file);
@@ -338,7 +364,7 @@ function layRing(elements: LayoutElement[], ring: Ring, file: Pick<LayoutFile, '
         const at = r.name.box[Y]! + nameHigh;
         r.damage.box = [nameWas[X]!, at, needs[i]!, figures];
         r.damage.align = 'left';
-        r.rate.box = [rateX, at, rateWide, figures];
+        r.rate.box = rateUnder(r.damage.box, rateX, at, figures);
         high = at - lift + figures + slack + (rowWas[H]! - nameWas[Y]! - nameWas[H]!) + more;
       }
       const grew = high - rowWas[H]!;
@@ -349,7 +375,7 @@ function layRing(elements: LayoutElement[], ring: Ring, file: Pick<LayoutFile, '
       // place from the top, one under the middle its place from the foot.
       const middle = rowWas[H]! / HALF;
       for (const [el, box] of r.was) {
-        if (el === r.row || el === r.name || el === r.damage) continue;
+        if (el === r.row || el === r.name || el === r.damage || el === r.art || el === r.rate) continue;
         const [over, under] = [box[Y]! + box[H]! <= middle, box[Y]! >= middle];
         el.box = [box[X]!, under ? box[Y]! + grew : box[Y]!, !isRule(el) && rowWas[W]! - (box[X]! + box[W]!) <= box[X]! + HAIR ? box[W]! - less : box[W]!, over || under ? box[H]! : box[H]! + grew];
       }
@@ -455,6 +481,8 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   // A place is the row itself, which holds its parts: its plate (`damage row plate <name>`) is named alike and is
   // no place of its own (counted as one, every second weapon was handed to a plate and never shown).
   const rows = [...each(elements)].filter((el) => /^damage row [^,]*$/.test(el.name) && kids(el).length > 0);
+  // The form of a file whose rows hold a picture and a damage a second is its own, as the file has it.
+  const own = rowForm({ elements });
   // A file whose rows hold no picture and no damage a second (a defeat inside a ring) stands at the widths of its form (boxesOfTheForm).
   if (like !== null && rowForm(like) !== null && rows.every((row) => !kids(row).some(isArt) && !kids(row).some(isRate))) boxesOfTheForm(elements, rows, like);
   const receipt = receiptOf(state);
@@ -476,8 +504,9 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   if (total) { delete total.text; total.text_key = 'run.chest.gold'; total.vars = { amount: count(receipt?.total ?? end.bankedGold) }; }
   // The run's weapons fill the rows, the most damage first.
   const dealt = Object.entries(state.stats.damageByWeapon).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
-  // A file whose rows hold no picture and no damage a second (a defeat inside a ring) takes them of the form.
-  const ring = ringParts(rows, dealt.length, like);
+  // A file whose rows hold no picture and no damage a second (a defeat inside a ring) takes them of the form;
+  // one whose rows hold them is laid by the same rule, about its own form.
+  const ring = ringParts(rows, dealt.length, like, own);
   rows.forEach((row, i) => {
     const got = dealt[i];
     if (got === undefined) { row.hidden = true; return; }

@@ -22,6 +22,14 @@
 //   ring and of the defeat outside one, with the same weapons and the same damage, are of one width, their
 //   names, their damage and their damage a second at the same left edge and of the same width, their names on
 //   as many lines (the height of a row is its file's: the ring's rows are composed the lower).
+//   ONE COLUMN (the lead's condition of Dec 6, 2026, 6:06 AM MT: "within one list the totals share ONE right
+//   edge and the damage a second shares one right edge (the widest figure of that list sets the column), in
+//   every file of Victory and of Defeat; no row's figures stand ragged against its neighbours"): in every
+//   carried file of the two screens, the ring's with its form at hand, with a list whose rows hold figures of
+//   different lengths: the damage a second of every row ends at one right edge, in a box that holds the widest
+//   of the list; the totals end at one right edge where they stand beside the name, and begin at one left edge
+//   where they stand under it (there they are aligned left, as the composed files of the larger Text sizes lay
+//   them).
 // No number of the game is typed: the damage is the test's own digits (one to seven of the widest digit of the
 // figure's face), the damage a second the longest the plan lays for, read by its name.
 import '../fit/limit-loop';
@@ -120,6 +128,26 @@ function laid(): Laid[] {
   }
   return out;
 }
+/** The digits of the plan's longest damage a second. */
+const RATE_DIGITS = String(RATE_MOST).length;
+/**
+ * A file bound with a list of weapons whose figures differ in length: the first row's damage of the most
+ * digits and a damage a second of one digit, each row under it a digit less of damage (to one) and a digit more
+ * a second (to the plan's longest).
+ */
+function mixed(state: State, ui: ReturnType<typeof ended>['ui'], screen: Screen, file: LayoutFile, ids: string[], sibling?: (moment: string) => LayoutFile | null): LayoutElement[] {
+  const end = state.run.end!;
+  const slot = state.build.weapons[0]!;
+  const sample = rowsOf(file.elements)[0]!;
+  const rateEl = rateIn(sample) ?? damageIn(sample)!;
+  const damages = ids.map((_, i) => figure(damageIn(sample)!, file, Math.max(1, MOST_DIGITS - i)));
+  const rates = ids.map((_, i) => figure(rateEl, file, Math.min(RATE_DIGITS, i + 1)));
+  state.stats.damageByWeapon = Object.fromEntries(ids.map((id, i) => [id, damages[i]!]));
+  state.build.weapons = ids.map((id, i) => ({ ...structuredClone(slot), item: id, since: end.tick - (damages[i]! / rates[i]!) * stepHz() }));
+  const elements = structuredClone(file.elements);
+  bindResults(elements, { screen, state, ui, file, ...(sibling === undefined ? {} : { sibling }) });
+  return elements;
+}
 const tell = (faults: string[]): string => `${faults.length} faults${faults.length > 0 ? ` in ${new Set(faults.map((f) => f.split(' from ')[0])).size} files; the first: ${faults.slice(0, 3).join(' | ')}` : ''}`;
 
 describe('Victory and Defeat outside a ring: the rows of Damage by weapon laid about their own words', () => {
@@ -211,6 +239,51 @@ describe('Victory and Defeat outside a ring: the rows of Damage by weapon laid a
       if (shows <= NEAR && Math.abs(above - room) > NEAR) faults.push(`${at}: a bare band of ${(room - above).toFixed(2)} under the last whole row`);
     }
     console.log(`own rows: ${whole} lists whole in their box, ${made} in a window the binder made (${[...windows].map(([k, n]) => `${k}: ${n}`).join('; ')}); ${tell(faults)}`);
+    expect(faults).toEqual([]);
+  });
+
+  it('ONE COLUMN: in every file of Victory and of Defeat, in a list whose figures differ in length, the damage a second of every row ends at one right edge in a box that holds the widest; the totals end at one right edge beside the name, or begin at one left edge under it', () => {
+    const { state, ui } = ended();
+    const faults: string[] = [];
+    let lists = 0, beside = 0, under = 0, lengths = 0;
+    for (const screen of screens) for (const { name, moment, family, size, file } of carried(screen)) {
+      const places = rowsOf(file.elements).length;
+      if (places === 0) continue;
+      const form = moment === RING ? fileOf(ROWS_FORM, family, size) : null;
+      for (let from = 0; from < IDS.length; from += places) {
+        const ids = IDS.slice(from, from + places);
+        const elements = mixed(state, ui, screen, file, ids, form === null ? undefined : (m) => (m === ROWS_FORM ? form : null));
+        const rows = rowsOf(elements).filter((row) => row.hidden !== true);
+        const at = `${name} from ${ids[0]}`;
+        expect(rows.length, at).toBe(ids.length);
+        lists += 1;
+        const rates = rows.flatMap((row) => { const el = rateIn(row); return el?.box === undefined || el.hidden === true ? [] : [el]; });
+        const totals = rows.map((row) => damageIn(row)!);
+        lengths = Math.max(lengths, new Set(totals.map((el) => el.text!.length)).size);
+        // The damage a second: one right edge, each aligned to it, its box as wide as the widest of the list asks.
+        const widest = Math.max(0, ...rates.map((el) => wordWidth(el, file)!));
+        for (const el of rates) {
+          if (el.align !== 'right') faults.push(`${at}: ${el.name} is aligned ${el.align ?? 'left'}`);
+          if (Math.abs(el.box![X]! + el.box![W]! - (rates[0]!.box![X]! + rates[0]!.box![W]!)) > NEAR) faults.push(`${at}: ${el.name} ends at ${el.box![X]! + el.box![W]!}, the first row's at ${rates[0]!.box![X]! + rates[0]!.box![W]!}`);
+          if (over(widest, el.box![W]!)) faults.push(`${at}: ${el.name} in a box of ${el.box![W]}, the widest of the list asks ${widest.toFixed(2)}`);
+        }
+        // The totals: beside the name one right edge, under it one left edge; one way in the whole list.
+        const sides = new Set(totals.map((el) => el.align ?? 'left'));
+        if (sides.size !== 1) faults.push(`${at}: the totals are aligned ${[...sides].join(' and ')}`);
+        const right = sides.has('right');
+        if (right) beside += 1; else under += 1;
+        const edge = (el: LayoutElement): number => (right ? el.box![X]! + el.box![W]! : el.box![X]!);
+        for (const el of totals) {
+          if (Math.abs(edge(el) - edge(totals[0]!)) > NEAR) faults.push(`${at}: ${el.name} ${el.text} has its ${right ? 'right' : 'left'} edge at ${edge(el)}, the first row's at ${edge(totals[0]!)}`);
+          if (over(wordWidth(el, file)!, el.box![W]!)) faults.push(`${at}: ${el.name} ${el.text}: ${wordWidth(el, file)!.toFixed(2)} units of words in a box of ${el.box![W]}`);
+        }
+      }
+    }
+    console.log(`own rows: one column: ${lists} lists of figures of ${lengths} lengths (${beside} with the totals beside the name, ${under} under it); ${tell(faults)}`);
+    expect(lists).toBeGreaterThan(0);
+    expect(lengths).toBeGreaterThan(1);
+    expect(beside).toBeGreaterThan(0);
+    expect(under).toBeGreaterThan(0);
     expect(faults).toEqual([]);
   });
 

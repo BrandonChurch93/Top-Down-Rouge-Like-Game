@@ -12,8 +12,9 @@
 //   edge and of the width of the same part of the form's file, at the top and of the height the ring's file
 //   gives it; the gold's amounts end at their list's right edge; no part reaches out of its box and the two
 //   boxes do not meet; the rows are as wide as their list (less the bar's room in a window);
-//   a list of the ring scrolls only where the form's own rows, with the same weapons and the same damage, would
-//   ask a name another line too;
+//   a list of the ring scrolls, or a row of it grows, only where the form's own rows, bound with the same
+//   weapons and the same damage, grow or scroll too (the form's rows are laid by the same rule,
+//   tests/ui/binders/results-own-rows.test.ts);
 //   CONTROL: a file of the ring that composes a window about one keeps the left edge and the width of every
 //   part of its two boxes (above Text 100 a list may scroll; the composer's windows are laid for the file's widths).
 // No number of the game is typed: the damage is the test's own digits, the damage a second the plan's longest.
@@ -27,7 +28,7 @@ import { stepHz } from '../../../src/sim/contract/ticks';
 import { count, each, kids } from '../../../src/ui/bind';
 import { bind as bindResults } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
-import { needOf, panesOf, widths, wordWidth } from '../../../src/ui/own-words';
+import { panesOf, widths, wordWidth } from '../../../src/ui/own-words';
 import type { State } from '../../../src/sim/contract/index';
 import { carried, plain } from './g2-kit';
 
@@ -66,7 +67,6 @@ function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui
 
 const isRow = (el: LayoutElement): boolean => /^damage row [^,]*$/.test(el.name) && kids(el).length > 0;
 const rowsOf = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter(isRow);
-const nameIn = (row: LayoutElement): LayoutElement | undefined => kids(row).find((k) => /^damage name /.test(k.name));
 const damageIn = (row: LayoutElement): LayoutElement | undefined => kids(row).find((k) => /^damage (?!art |row |name |rule |per second )/.test(k.name) && k.text !== undefined);
 const holds = (list: LayoutElement[], el: LayoutElement): boolean => list.some((k) => k === el || holds(kids(k), el));
 
@@ -195,22 +195,24 @@ describe('Defeat inside a ring: the two boxes at the widths of a defeat outside 
     expect(faults).toEqual([]);
   });
 
-  it('a list of the ring scrolls, or a row of it grows, only where the form\'s own rows with the same weapons and damage would ask a name another line too', () => {
+  it('a list of the ring scrolls, or a row of it grows, only where the form\'s own rows, bound with the same weapons and damage, grow or scroll too', () => {
     const faults: string[] = [];
     const windows = new Map<string, number>();
     let made = 0, formAsks = 0;
     for (const { at, elements, formBound, rows, file, form, digits } of open) {
-      const asks = rowsOf(formBound).filter((row) => row.hidden !== true).some((row) => (needOf(nameIn(row)!, form)?.lines ?? 1) > 1);
+      const formRows = rowsOf(formBound).filter((row) => row.hidden !== true);
+      const formHigh = rowsOf(form.elements)[0]!.box![H]!;
+      const asks = formRows.some((row) => row.box![H]! > formHigh + NEAR) || panesOf(formBound).some((p) => holds(kids(p), formRows[0]!));
       if (asks) formAsks += 1;
       const pane = [...panesOf(elements)].reverse().find((p) => holds(kids(p), rows[0]!));
       const high = rowsOf(file.elements)[0]!.box![H]!;
       const grew = rows.filter((row) => row.box![H]! > high + NEAR);
       if (pane !== undefined) { made += 1; const key = `${file.shape}, ${digits} digits`; windows.set(key, (windows.get(key) ?? 0) + 1); }
       if (asks) continue;
-      if (pane !== undefined) faults.push(`${at}: the list scrolls, and the form holds every name on one line`);
-      else if (grew.length > 0) faults.push(`${at}: ${grew.length} rows grew (${grew[0]!.name}), and the form holds every name on one line`);
+      if (pane !== undefined) faults.push(`${at}: the list scrolls, and no row of the form grows`);
+      else if (grew.length > 0) faults.push(`${at}: ${grew.length} rows grew (${grew[0]!.name}), and no row of the form grows`);
     }
-    console.log(`ring wide: ${made} of ${open.length} lists in a window the binder made (${[...windows].map(([k, n]) => `${k}: ${n}`).join('; ')}); in ${formAsks} the form's own rows ask a name another line; ${faults.length} faults${faults.length > 0 ? `; the first: ${faults.slice(0, 3).join(' | ')}` : ''}`);
+    console.log(`ring wide: ${made} of ${open.length} lists in a window the binder made (${[...windows].map(([k, n]) => `${k}: ${n}`).join('; ')}); in ${formAsks} the form's own rows grow or scroll; ${faults.length} faults${faults.length > 0 ? `; the first: ${faults.slice(0, 3).join(' | ')}` : ''}`);
     expect(faults).toEqual([]);
   });
 
