@@ -6,6 +6,104 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T52 CUT: the whole showing, the short total, TIME, the mount's name (Dec 6, 2026, 8:08 AM MT)
+
+The head carries main fe55e8f6 (merge 8d41ab40) and the data builder's T52 sha 9246b39c (merges 0158d3cf,
+c4cc2c3e, 19e4ca4d: the keys of addendum 040 and `run.result.damage_mount`). src/data/MANIFEST.json and the data
+set move by HIS commits, not by a file of mine. Every figure below is MEASURED by the named test unless it says
+STATED, READ or NOT RUN. The measure of the head itself (tsc, tests, build, the hours) is in the cut mail: this
+file is part of the head and cannot hold it.
+
+1. ROW 4, THE WHOLE SHOWING (the lead's ruling of 7:23 AM MT: "a chest is drawn through its WHOLE showing or not
+   at all"). Red `2b1f696d` (tests/ui/binders/chest-one-size.test.ts, clause 3: 1 failed of 5, 12 faults: the 4
+   peak files in 12 showings), cure `e5bad738` (src/ui/binders/chest.ts: `summaryMoment`, `hiddenAtRest`).
+   - 5 passed of 5: 120 showings to 6 of 6 summaries, 509 chests held, 509 drawn, 0 showings draw none.
+   - The 4 files that lost their chest at the peak keep it at their calm box, half or more under the peak's
+     cards: iPad chest_peak_five Text 100 58%, Text 125 58%; iPad chest_peak_one Text 150 55%; upright phone
+     chest_peak_five Text 100 73%. Nothing grows; no riser and no burst was moved.
+   - PICK (the ruling names no frame): the showing is judged ONCE, on its summary: the file that stands longest.
+   - FACT, printed by the test and not held: 72 carried files hold no chest at all (ruling (i)). In 68 of 120
+     showings the chest leaves at a file that holds none and stays away; in 6 it leaves and COMES BACK (sideways
+     phone, Text 125 and 150, a chest of one: chest_peak_one holds no chest, the summaries hold one). QUESTION
+     in the mail.
+   - SHEET (scratch, not committed): the 4 peaks before and after, the pairs differ by 58,597, 58,602, 61,593
+     and 46,317 px (proven by the script). The page of this branch walks no show: each peak's carried file was
+     served by hand, so the stills are of the file and the binder, not of a walked show.
+   - THE LEAD'S LOOK (7:59 AM MT), OWED, not built: on the sideways phone the summary's cards run off both edges
+     with no sign that the row moves; the upright landing's "+0" coin plate beside Skip.
+
+2. ROW 3, A WEAPON'S TOTAL WRITTEN SHORT (kit/addenda/040). Red `d7df9f65` (tests/ui/binders/
+   results-short-total.test.ts: 2 failed, 2 passed of 4: the form 2,160 faults in 72 files; nothing scrolls 24
+   faults), cure `f2acc461` (src/ui/binders/results.ts, `totalText`). Lands WITH row 2 (`677b0551`), one head.
+   - THE FORM: 72 files, 360 lists, 792 totals whole and 1,080 short, 0 faults: whole under 10,000; three
+     figures and the key's letter from there; cut, never rounded up; five characters at most; each total by its
+     own size; the damage a second whole; 260 lists with the totals at one right edge, whole and short alike.
+     The test reckons the form from the digits alone (tests/ui/binders/g2-kit.ts, `totalReads`), by no division.
+   - PICK (rules 5 and 6 name no fraction of a point): the total is first the whole number the list wrote till
+     now (the nearest), then cut: 9,999.6 reads "10.0K", not "10,000" of six characters.
+   - REAL WIDTHS at Text 100 (the lead's order of 7:14 AM MT). The figures of the face are of ONE width (the
+     test sorts the ten digits by width and finds none wider), so `1.00M` is as wide as `9.99M`. The narrowest
+     box of a total, in the files whose rows hold a damage a second (a defeat inside a ring takes its form's
+     boxes by the binder):
+
+     | window | box, units | box, px | widest form | its width, px | left, px |
+     | --- | --- | --- | --- | --- | --- |
+     | computer (size 34, 1 px a unit) | 106 | 106.0 | 1.00M, 10.0M | 98.6 | 7.4 |
+     | iPad (size 22, 2 px a unit) | 69 | 138.0 | 1.00M, 10.0M | 127.6 | 10.4 |
+     | upright phone (size 16, 3 px a unit) | 51 | 153.0 | 1.00M, 10.0M | 139.2 | 13.8 |
+     | sideways phone (size 16, 3 px a unit) | 51 | 153.0 | 1.00M, 10.0M | 139.2 | 13.8 |
+
+     The other forms, px (computer / iPad / phones): 10.0K 90.4 / 117.0 / 127.6; 100M 88.9 / 115.1 / 125.6;
+     1,000 84.6 / 109.5 / 119.5; 100K 80.7 / 104.5 / 114.0. NO form fails its box in any window.
+   - NOTHING SCROLLS AT TEXT 100: the computer's and the iPad's, five and six digits of the widest digit (wider
+     than 269,276): 72 lists of six, 0 scroll, no name on a second line. The computer's at seven digits: 18
+     lists, 0 scroll.
+   - OPEN, an expected fail in the test, the lead's: THE iPAD AT SEVEN AND EIGHT DIGITS. Beside `1.00M` or
+     `10.0M` (63.80 units) "Cinder Hatchets" asks 169.57 units and has 168 (it lacks 1.57 units, 3.1 px): it
+     takes a second line, its row grows by 7 units and the list of six scrolls, in 3 files (defeat_boss_ring,
+     defeat_standard, defeat_weapon_revealed of the iPad). `100M` (57.55) closes. By the plan's model no total
+     of a won level reaches seven digits (STATED, addendum 040). Not built round, nothing made smaller.
+   - THE TABLE the lead asked: of the 216 lists (72 files, three lists of every weapon), in a window the binder
+     made, at figures of mixed lengths / at six digits throughout:
+
+     | window | Text 100 | Text 125 | Text 150 |
+     | --- | --- | --- | --- |
+     | computer | 0 / 0 | 0 / 0 | 2 / 2 |
+     | iPad | 0 / 0 | 8 / 4 | 4 / 6 |
+     | upright phone | 0 / 0 | 0 / 0 | 0 / 0 |
+     | sideways phone | 0 / 0 | 0 / 0 | 0 / 0 |
+
+     Before the short form (the red's run): computer 0/0, 0/1, 6/6; iPad 6/6, 12/15, 6/6. The lists that stay
+     are of the larger Text sizes, where LR494 (2)(h) lets a list scroll: computer Text 150; iPad Text 125 and
+     150 (the names of two lines in rows composed for one).
+   - results-figures: the clause that read a total whole reads it whole or by its first figures.
+
+3. (b) TIME (the lead's ruling of 7:25 AM MT). Red `b29c24c9` (tests/ui/binders/results-time.test.ts: 1 failed,
+   1 passed of 2: 72 faults in 72 files), cure `33e24e8c`: TIME is the tick of the ride's end over the step
+   rate, on Victory and Defeat alike (it was the wave clock, which stands through a boss's warning and fight).
+   - WHAT THE TICKS COUNT: under Pause none (MEASURED: a second of steps under Pause, the ticks stand at 61).
+     Under Level up and a chest: READ, src/sim/contract/types.ts l.203, "A tick under a hand, a chest, Pause, a
+     prompt or a freeze is no tick at all"; NOT MEASURED by a test of mine (STATED by the contract).
+   - A LEND: tests/app/flow.test.ts l.347 and l.393 (the apps builder's file, his YES of 8:03 AM MT): the two
+     expectations of TIME read `state.run.end!.tick`. Without them his test is red by one second ("expected
+     '10:01' to be '10:00'": a won level ends a second past its length).
+
+4. ROW (2), THE MOUNT'S ROW, THE NAME ALONE. Red `ee7c60ac` (tests/ui/binders/results-mount-row.test.ts: 1
+   failed of 1, 432 faults in 72 files), cure `25e8db57`: the row of a mutation line reads the words of
+   `run.result.damage_mount` with the word of the line's element. 432 rows of all 6 lines in 72 files, 0 faults,
+   0 names on a second line (all six words held, not the longest alone).
+   - NOT BUILT: the element's mark in the picture's place (the kit's carry row `c7ec222c` first); the picture's
+     place stays empty (K5).
+   - THE DAMAGE A SECOND of a line: READ, src/sim/contract/types.ts l.497 to l.498: the rules' state holds the
+     mount's stage by element and no tick at which a line was taken. So the figure stays hidden, as ruled.
+
+NOT BUILT, the lead's row (1) of 7:54 AM MT: the Pause screen's line of a pause the game laid (the apps
+builder's door `RunFacts.selfPause` is not built: his mail of 8:03 AM MT). Row 4's remainder (the PLACEHOLDER
+parts of a chest, chest_lock_in with its road, PARTS.lock) and Level Up: T53.
+
+PICKS (3; none in work/PICKS.md): the showing judged on its summary; the total rounded to the whole number
+before the cut; the mount's line found by the data's lines after the rules' own head of the id.
+
 ### G2 T52 row 4: ONE CHEST, ONE SIZE (way B), red first (Dec 6, 2026, 7:18 AM MT)
 
 RULED (the lead, Dec 6, 2:52 AM MT, on O1496): "ONE CHEST, ONE SIZE: the open chest's body is drawn at the closed
