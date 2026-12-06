@@ -1162,21 +1162,26 @@ export function trackGhost(land?: string): number {
 // marks' table of land 1, row 33: his cones are drawn as the generic cone). sweep.ts.
 // THE PLAN: game-plan/ENEMIES-lords.md l.64 (V1): "Tell: Cone, 1.25 s. A bright edge sweeps through the fill
 // in the blade's direction"; l.108 (V5): "Cone ... drawn on the side he will strike. A pale stripe sweeps in
-// the opposite direction to V1"; l.112: "Stay out until the moving fill makes the reversal clear"; l.56:
+// the opposite direction to V1"; l.113: "Stay out until the moving fill makes the reversal clear"; l.58:
 // "Expect ... the arc fill to show which side he sweeps"; l.28: "A swept cone advances its leading edge
-// across the arc; an outward cone travels radially"; game-plan/LEAD-RULINGS.md l.361 (LR274): "the band at
-// 26.7% (m2) and 53.3% (m3) of the cone's 110 degrees" with LR167 there: the mark "runs linearly from 0 on
-// tell frame 1 to 1 on the snap frame"; game-plan/GAME-PLAN-settings.md l.136: "an angle is not changed ...
-// every line weight [is] not scaled"; l.137: "The filled part of a band or fill ... [is] Core stroke at 0.82
-// strength. Every pale line is Bright interior motion at full strength, with the dark surround ... All of
-// it lies inside the two edge lines"; l.103 (Reduce Motion): "a steady positional step at 0%, 50% and 90%".
-// AGAINST IT, and why a sheet goes first: l.33 of the lords' file gives V1 and V5 "a crescent" with every
-// other cone (the thin arc that travels out from the apex, built); a crescent that travels out says nothing
-// of the side the blade comes from, which is what both cards and l.56 ask of the mark.
+// across the arc; an outward cone travels radially"; l.31: "a pale progress front shows time and
+// direction"; game-plan/LEAD-RULINGS.md l.361 (LR274, of a cone's front in a reference picture): "the bright
+// crescent is 0% across at W1, 26.7% at W2 ... the band at 26.7% (m2) and 53.3% (m3) of the cone's 110
+// degrees" with LR167 there: the mark "runs linearly from 0 on tell frame 1 to 1 on the snap frame"; game-plan/GAME-PLAN-settings.md l.136: "an angle is not changed ...
+// every line weight [is] not scaled"; l.137: "The filled part of a band or fill, a Fissure's crack and a
+// patch's stripes are `Core stroke` at 0.82 strength. Every pale line is `Bright interior motion` at full
+// strength, with the dark surround ... All of it lies inside the two edge lines" (the strength is read by
+// its name from the data, where a later ruling stands); l.103 (Reduce Motion): "a steady positional step at
+// 0%, 50% and 90% of the authored tell".
+// AGAINST IT, and why a sheet goes first: l.32 of the lords' file: "Cone marks V1/V5/W2/F1 and the A1 and A6
+// cones ... use a crescent", and GAME-PLAN-settings.md l.135 gives every cone one front, "accepted as built
+// on Board A2": "one thin arc, a piece of a circle about the card's apex" whose radius grows (built: the
+// crescent). A crescent that travels out says nothing of the side the blade comes from, which is what both
+// cards and l.58 ask of the mark.
 // PICK 75 (mine until ruled; a sheet to the lead first, NOTHING IS WIRED: no builder writes the word):
 //   `word`: the word of an item's `mark` that asks the swept edge in the tell of a cone with no hole. The
 //     edge crosses WITH the state's growing angle (clockwise on the screen), as the lord's own pick has V1's
-//     blade (src/sim/boss/lords/vane.ts l.96 to l.99); with `asAgainst` after it, against it (V5).
+//     blade (src/sim/boss/lords/vane.ts, the PICK over its card V1); with `asAgainst` after it, against it (V5).
 //   The edge: ONE straight pale line of the rim's pale breadth in its dark surround, from the apex (the
 //     attacker's front foot) out to the cone's own stopping place (`cone_front_inset_L` short of the painted
 //     rim), at the card's entering side at the tell's first frame and at its far side at release: the tell's
@@ -1184,10 +1189,11 @@ export function trackGhost(land?: string): number {
 //   `filled`: the lever of the fill behind the edge. True: from the entering side to the edge the footprint is
 //     filled at the core's strength, laid once on every place, out to under the rim's two lines, with the
 //     grown strip outside the entering side filled from the first frame (the side the blade comes from reads
-//     in ONE still, and in greyscale); the strip outside the far side is filled by the strike. False: the edge
+//     in ONE still, and in greyscale); the strip outside the far side is never filled (the edge ends on the card's far side). False: the edge
 //     alone. `asBare` and `asFilled` ask a look by its name whatever the lever says (the sheet's two).
 //   `sliceRad`: the fill is laid in slices of the static shape `tri` no wider than this about the apex (a
-//     slice's chord lies off the rim's circle by under a fifth of a pixel at 3 L and 129 px an L), so a fill
+//     slice's chord lies off the rim's circle by about a fifth of a pixel at 3 L and 129 px an L, under the
+//     rim's pale line), so a fill
 //     that moves makes no shape of its own (shapes.ts, arcLine: the same care).
 //   Reduce Motion: the edge and its fill stand at the last of the data's three steps the tell has reached
 //     (chevronStep above), as a lane's chevrons do.

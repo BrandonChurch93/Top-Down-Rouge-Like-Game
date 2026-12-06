@@ -4,8 +4,8 @@
 // MT: "red first on a dev lay that hands the word by hand, a sheet each ... TO ME FIRST").
 //
 // THE PLAN (game-plan/ENEMIES-lords.md l.64, V1: "Tell: Cone, 1.25 s. A bright edge sweeps through the fill
-// in the blade's direction"; l.108, V5: "A pale stripe sweeps in the opposite direction to V1"; l.112: "Stay
-// out until the moving fill makes the reversal clear"; l.56: "Expect ... the arc fill to show which side he
+// in the blade's direction"; l.108, V5: "A pale stripe sweeps in the opposite direction to V1"; l.113: "Stay
+// out until the moving fill makes the reversal clear"; l.58: "Expect ... the arc fill to show which side he
 // sweeps"; game-plan/LEAD-RULINGS.md l.361, LR274: "the band at 26.7% (m2) and 53.3% (m3) of the cone's 110
 // degrees", the mark "runs linearly from 0 on tell frame 1 to 1 on the snap frame"; GAME-PLAN-settings.md
 // l.136: "an angle is not changed"; l.137: "Every pale line is Bright interior motion at full strength, with
@@ -19,7 +19,7 @@
 //     state's growing angle for the plain word, against it for the word `against`;
 //   - with the fill asked, the core's colour at the core's strength ONCE on every place of the card's fan
 //     from the entering side to the line, and on the grown strip outside the entering side from the first
-//     frame; none ahead of the line, none on the far side's strip before the strike;
+//     frame; none ahead of the line, none on the far side's strip at any share of the tell;
 //   - nothing outside the two edge lines; no made shape that changes as the tell runs;
 //   - with the row's bit of Reduce Motion, what it lays without the bit at the last of the data's three
 //     steps the tell has reached.
@@ -209,7 +209,7 @@ describe("a swept cone's edge: the fill behind it", () => {
         }
       });
 
-      it(`${name}, "${word}": the strip outside the entering side is filled from the first frame, the far side's not before the strike`, () => {
+      it(`${name}, "${word}": the strip outside the entering side is filled from the first frame, the far side's at no share of the tell`, () => {
         const under = n.outsetL - w.dark - w.pale / 2;
         for (const t of SHARES) {
           const core = swept(c, t, named(word, SWEEP.asFilled)).filter(isCore);
