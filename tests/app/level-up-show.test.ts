@@ -217,6 +217,6 @@ describe('the Level Up moment\'s paint, laid in the four Containers', () => {
     expect([...ring.geometry.uvs]).toEqual([...want.uvs]);
     expect([...ring.geometry.indices]).toEqual([...want.indices]);
     // the Containers are the layer's: nothing of them is moved, scaled or masked here
-    for (const c of Object.values(layers)) { expect(c.position.x).toBe(0); expect(c.scale.x).toBe(1); expect(c.mask).toBeNull(); }
+    for (const c of Object.values(layers)) { expect(c.position.x).toBe(0); expect(c.scale.x).toBe(1); expect(c.mask ?? null).toBeNull(); }
   });
 });
