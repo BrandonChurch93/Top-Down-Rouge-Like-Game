@@ -137,6 +137,15 @@ def main(args):
         return f'THE {body.upper()} AS AN ELITE, with its rim (the line by code)' if elite else f'THE {body.upper()}'
     elite_of = {p['part']: p['elite'] for p in pairs}
     zooms = sorted(said['two']['zooms'], reverse=True)
+    mbs = []
+    for p in said['two']['parts']:
+        a, b = (led['two'] or {}).get('parts', {}).get(p), (led['baked'] or {}).get('parts', {}).get(p)
+        if a and b:
+            mbs.append(f'{named(p, elite_of[p])}: {a["groupMB"]:.2f} MB as sheets two-layered ({a["frames"]} frames, {a["edgeFrames"]} of them edge frames), {b["groupMB"]:.2f} MB baked ({b["frames"]} frames)')
+        else:
+            a, b = said['two']['pack'][p], said['baked']['pack'][p]
+            mbs.append(f'{named(p, elite_of[p])}: frames {a["framesBytes"] / MB:.2f} MB two-layered ({a["frames"]} frames, {a["edgeFrames"]} edge), {b["framesBytes"] / MB:.2f} MB baked ({b["frames"]} frames); the ledger NOT RUN on it')
+    peaks = f'THE LEDGER\'S PEAK: {led["two"]["peak"]["MB"]:.1f} MB two-layered, {led["baked"]["peak"]["MB"]:.1f} MB baked; land 1 whole {led["two"]["la1MB"]:.1f} and {led["baked"]["la1MB"]:.1f} MB (npm run art, the levels and the ledger run on the trees {led["two"]["tree"][:8]} and {led["baked"]["tree"][:8]}).' if led['two'] and led['baked'] else 'THE LEDGER: NOT RUN.'
     WIDTH = 0
     blocks = []
     for window in said['two']['windows']:
@@ -152,15 +161,6 @@ def main(args):
             blocks.append((window, floor, rows))
     WIDTH = max(WIDTH + 2 * PAD, 1500)
 
-    mbs = []
-    for p in said['two']['parts']:
-        a, b = (led['two'] or {}).get('parts', {}).get(p), (led['baked'] or {}).get('parts', {}).get(p)
-        if a and b:
-            mbs.append(f'{p}: {a["groupMB"]:.2f} MB as sheets two-layered ({a["frames"]} frames, {a["edgeFrames"]} of them edge frames), {b["groupMB"]:.2f} MB baked ({b["frames"]} frames)')
-        else:
-            a, b = said['two']['pack'][p], said['baked']['pack'][p]
-            mbs.append(f'{p}: frames {a["framesBytes"] / MB:.2f} MB two-layered ({a["frames"]} frames, {a["edgeFrames"]} edge), {b["framesBytes"] / MB:.2f} MB baked ({b["frames"]} frames); the ledger NOT RUN on it')
-    peaks = f'THE LEDGER\'S PEAK: {led["two"]["peak"]["MB"]:.1f} MB two-layered, {led["baked"]["peak"]["MB"]:.1f} MB baked; land 1 whole {led["two"]["la1MB"]:.1f} and {led["baked"]["la1MB"]:.1f} MB.' if led['two'] and led['baked'] else 'THE LEDGER: NOT RUN.'
     px = {w: next(s['pxPerL'] for s in said['two']['stills'] if s['window'] == w) for w in said['two']['windows']}
     legend = [
         f'MADE BY assets-src/body-common/baked-proof.py from the stills of src/world/bodies/dev/baked-still.mjs (the game\'s own painter and the pack made of each tree\'s sources; seed {said["two"]["seed"]}; {said["two"]["browser"]}). TWO-LAYERED: the tree {said["two"]["tree"]}. BAKED: the tree {said["baked"]["tree"]}. Both hold main {opt["main"]}.',
@@ -168,6 +168,7 @@ def main(args):
         'MEASURED, the megabytes: ' + '; '.join(mbs) + '. ' + peaks,
         f'MEASURED, the differences (on the stills at 100 percent, in each body\'s box): {len(pairs) - same} of {len(pairs)} pairs differ ({len(pairs) - len(shown)} pairs, {", ".join(LEAVE_OUT)}, are measured in baked-edge.json and not drawn here). Under each pair: the pixels that differ at all, those that differ by more than 15 of 255, and the most any channel differs.',
         'WORST FIRST: ' + '; '.join(f'{("the elite" if p["elite"] else "the regular")} {p["moment"]}, {WINDOW_WORDS.get(p["window"], p["window"]).split(",")[0]}, {p["floor"]} floor: {p["pxOver15"]} px over 15, the most {p["most"]}' for p in worst[:4]) + '.',
+        'THE ELITE is a part of its own (its keys, its edge and its head layers); it is baked HERE ONLY so that a body with its rim can be seen both ways: the ruling names the regulars alone. NOT DRAWN on this sheet: a hit with flashing reduced and off, a frozen body, the pale line of a danger mark.',
         'The pictures are generated working pictures, NOT APPROVED. ' + STATUS,
     ]
     title = f'THE DARK EDGE BAKED INTO THE KEY: the Boar Raider two-layered (left of each pair) and baked (right), main {opt["main"]}'
