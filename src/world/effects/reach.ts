@@ -1,0 +1,134 @@
+// WHERE THE KNIGHT'S OWN WEAPONS STRIKE (the lead's ruling of Dec 6, 2026, 10:35 AM MT, on the sheet of
+// assets-src/fx-greatsword/proof/, "Where his weapons strike"):
+// "(a) GREATSWORD: YES, the stronger fill 0.32, under the bodies and under every danger mark, its two sides
+// softened until no ruled line shows at 300 percent, whole from the first live step and gone with the cut's
+// light, never after it. BOUND: it must not read as a danger mark: no rim, no red, the cut's own pale steel.
+// (b) LANCE: YES, the held light as a pale band of the lane's own width, with this BOUND ...: the band lies in
+// the world where the thrust was live at its last live step and does NOT turn or travel with him afterwards;
+// it fades over the kept steps; no stronger than the Greatsword's fill. (c) HATCHETS: YES, leave as today."
+//
+// WHO LISTS WHAT. The scene lists the Greatsword's sector a second time, on the ground under the marks, with
+// the word `reach` for its state and every other number the cut's own (the scene builder's mail of Dec 6,
+// 2026, 10:37 AM MT); the fill is laid for that item and for no other, so where it lies among the bodies and
+// the marks is the scene's. The Lance's band is laid for the lane's own item, which the scene lists under the
+// knight and keeps, where it lay on its last live tick, for the steps after (`endAt`, `keptUntil`).
+//
+// Every number here is a share (of an alpha, of a radius, of a half width), an angle of the softening, a count
+// of layers or a colour: no length and no time of the game. The wedge's radius, its middle and its half angle,
+// the lane's ends and its half width, and the ticks are the item's own.
+import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { lanceOutL } from './starters';
+
+/** The word of the scene for the item that is the reach of a blow, listed on the ground under the marks (the scene builder's mail of Dec 6, 2026, 10:37 AM MT). */
+export const REACH_STATE = 'reach';
+
+/** THE PICKS, each one line. The strength and the colour are ruled; the softening is mine, looked at on the sheet. */
+export const REACH = {
+  /** The fill's colour: the cut's own pale steel, no red in it (the ruling: "no rim, no red, the cut's own pale steel"). */
+  colour: 0xe4ecf6,
+  /** The fill's strength where its layers lie over each other (the ruling: "the stronger fill 0.32"). */
+  alpha: 0.32,
+  /** The fill is laid in this many thin layers of one strength, so that no step of it is a line. */
+  layers: 16,
+  /** The rim: the layers' radii go evenly from the rules' radius down to this share less of it. */
+  softR: 0.12,
+  /** The two sides: each layer is the wedge narrowed by this angle and turned, evenly from this angle one way to this angle the other; so each side comes up over twice this angle, inside the rules' wedge. */
+  softRad: 0.06,
+  /** The Lance's band at its strongest, as a share of the fill's strength (the ruling: "no stronger than the Greatsword's fill"). */
+  band: 0.75,
+  /** The band's layers. */
+  bandLayers: 12,
+  /** The band's two sides and its far end: the layers go evenly from the lane's whole width down to this share less of it, and each is shorter at the far end by the same share of the lane's half width. */
+  bandSoft: 0.5,
+} as const;
+
+/** One layer's strength, for `n` layers of one strength to stand at `whole` where they all lie over each other. */
+function each(whole: number, n: number): number {
+  const a = whole < 0 ? 0 : whole > 1 ? 1 : whole;
+  return 1 - Math.pow(1 - a, 1 / n);
+}
+
+/**
+ * The order the radii are dealt to the layers in: every place once (the stride shares no factor with the
+ * count), so that a layer turned far to one side is not always a short one and the two softenings do not
+ * round the wedge's corners off.
+ */
+function dealOrder(n: number): number[] {
+  const shares = (a: number, b: number): boolean => { while (b) { const r = a % b; a = b; b = r; } return a !== 1; };
+  let stride = Math.floor(n / 2) + 1;
+  while (stride < n && shares(stride, n)) stride++;
+  return Array.from({ length: n }, (_, i) => (i * stride) % n);
+}
+const DEALT: readonly number[] = dealOrder(REACH.layers);
+
+/**
+ * The rules' own wedge of a Greatsword's cut, filled: the item's sector (x, y, size, angle, arc), whole from
+ * its first live tick, going out with the cut's light and never laid after it (`left`: weapons.ts, lightLeft).
+ * Every layer lies INSIDE the rules' wedge; the outermost reaches its rim and both its sides. The layers of a
+ * wedge wear ONE half angle (the scene makes a shape for each half angle asked: view.ts, dynamicShape), turned
+ * a little each way. A cut all the way round (the evolved third cut) has no side: its rim alone is softened.
+ * It reads no setting of the player: it says where the blow lands, and the cut's light is what Effect
+ * brightness dims (my PICK, on the sheet of Dec 6, 2026).
+ */
+export function greatswordReach(left: (item: WorldItem, sink: WorldSink) => number): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0) || !(item.arc > 0)) return;
+    const whole = REACH.alpha * left(item, sink);
+    if (!(whole > 0)) return;
+    const n = REACH.layers;
+    const a = each(whole, n);
+    const round = item.arc >= Math.PI;
+    const soft = round ? 0 : Math.min(REACH.softRad, item.arc / 2);
+    const half = round ? Math.PI : item.arc - soft;
+    for (let i = 0; i < n; i++) {
+      const turn = soft * ((2 * i) / (n - 1) - 1);
+      const r = item.size * (1 - (REACH.softR * DEALT[i]!) / (n - 1));
+      sink.add('sector', item.x, item.y, r, r, item.angle + turn, REACH.colour, a, half, 0);
+    }
+  };
+}
+
+/**
+ * How much of a kept shape's held light stands: 1 while the rules list it and on its last live tick (`endAt`);
+ * then evenly less each step the scene keeps it, to nothing on the step after the last (`keptUntil`). A shape
+ * the scene keeps no step has nothing after its last live tick.
+ */
+export function keptLeft(item: WorldItem, sink: Pick<WorldSink, 'now'>): number {
+  if (item.endAt === undefined) return 1;
+  const spent = (sink.now ?? item.endAt) - item.endAt;
+  if (spent <= 0) return 1;
+  const kept = (item.keptUntil ?? item.endAt) - item.endAt;
+  if (!(kept > 0) || spent > kept) return 0;
+  return 1 - spent / (kept + 1);
+}
+
+/**
+ * The Lance's held light: a pale band of the lane's own width, from the lane's near end as far as the point
+ * has gone (`lanceOutL`: the thrust's own reach, the whole hit once the point is out), whole from the first
+ * live tick, held where the item lies after the last and fading over the kept steps (`keptLeft`). It reads
+ * the item alone: a kept lane is listed where it lay on its last live tick (the scene's), so the band neither
+ * turns nor travels with him. `ready`: whether the thrust's own pictures are in the pack; a band with no
+ * thrust is no weapon and is not laid. Nothing for the wind-up: the line of the register does not call it
+ * (weapons.ts, notTell).
+ */
+export function lanceBand(ready: () => boolean): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    const dx = item.x2 - item.x, dy = item.y2 - item.y;
+    const lane = Math.hypot(dx, dy);
+    if (!(lane > 0) || !(item.size > 0) || !ready()) return;
+    const whole = REACH.alpha * REACH.band * keptLeft(item, sink);
+    if (!(whole > 0)) return;
+    const out = lanceOutL(item);
+    if (!(out > 0)) return;
+    const n = REACH.bandLayers;
+    const a = each(whole, n);
+    const ux = dx / lane, uy = dy / lane;
+    const rot = Math.atan2(dy, dx);
+    for (let i = 0; i < n; i++) {
+      const less = (REACH.bandSoft * i) / (n - 1);
+      const long = out - item.size * less;
+      if (!(long > 0)) continue;
+      sink.add('box', item.x + (ux * long) / 2, item.y + (uy * long) / 2, long, item.size * 2 * (1 - less), rot, REACH.colour, a);
+    }
+  };
+}
