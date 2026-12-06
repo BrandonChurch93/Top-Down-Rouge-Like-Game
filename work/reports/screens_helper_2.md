@@ -6,6 +6,89 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T52 row 2: THE STANDARD'S ROWS LAID ABOUT THEIR OWN WORDS, red first; the hairline cure under it (Dec 6, 2026, 6:46 AM MT)
+
+ORDERED (the lead, Dec 6, 5:45 AM MT): "(2) the standard's rows laid about their own words as the ring's (the
+iPad's name box narrower than "Cinder Hatchets")". CONDITION (the lead, 6:06 AM MT): "within one list the totals
+share ONE right edge and the damage a second shares one right edge (the widest figure of that list sets the
+column), in every file of Victory and of Defeat; no row's figures stand ragged against its neighbours."
+
+Commits over 163533ea (row 1):
+- d1a8c5594e RED FIRST: tests/ui/binders/results-own-rows.test.ts alone. MEASURED on 163533ea's code: 3 failed,
+  2 passed of 5 (548 rows in 27 files narrower than their words; 109 faults of the window in 12 files; 804
+  faults of "as the ring's").
+- 693c8447db the merge of agent/screens-2-hairline (a1d7bb35 red test, b688db7c cure; the same cure the lead
+  joined into trial/t51c): one conflict, in `layRing`'s line of the row's grounds, both rules kept.
+- 677b0551c1 THE CURE: src/ui/binders/results.ts, and the test's sixth case ONE COLUMN. MEASURED: 6 passed of 6.
+
+THE HAIRLINE (my own fault of 034351b2, mailed 6:02 AM MT, cured 6:05 AM MT). In `layRing` every ground of a
+row grew by what the row grew, so the hairline over a row became a band where a name took two lines. The cure
+(PICK 1): a ground that ends over the row's middle keeps its height and its place from the top; one that spans
+the middle grows with the row; one that begins under the middle keeps its place from the foot. Held by the
+seventh case of tests/ui/binders/results-ring-rows.test.ts.
+
+WHAT ROW 2 DOES. A row that holds its own picture and damage a second (every Victory's, a defeat's outside a
+ring) is now laid by `layRing` too, about its own form (`rowForm` of the file itself): the name's box runs to
+the row's own total and takes the lines its words ask, the row growing by them; the totals of a list end at one
+right edge and the damage a second at a second one, as wide as the widest of the list; where the list no longer
+fits its box the binder makes the window the ring's lists have. Where the file lays the figures under the name
+(upright phone at Text 125 and 150, iPad and sideways phone at Text 150) they keep that line: the name takes its
+own lines over them, the totals begin at one LEFT edge (PICK 2) and the damage a second ends at one right edge,
+never meeting the total (a damage a second past the plan's longest is drawn smaller in what is left).
+
+MEASURED by tests/ui/binders/results-own-rows.test.ts (60 files, 1,260 lists, 7,560 rows):
+- 0 rows narrower than their words (548 before); 0 parts out of place; 546 names on more lines than one;
+- ONE COLUMN, all 72 files of Victory and Defeat (the ring's with the form): 216 lists of figures of 6 lengths,
+  155 with the totals beside the name and 61 under it, 0 faults;
+- as the ring's: 42 pairs of lists, 252 rows, 0 faults;
+- 346 lists whole in their box, 95 in a window the binder made. AT TEXT 100 (LR494 (2)(h), "At 100% nothing
+  scrolls"), every weapon of a list dealt the same and the damage a second the plan's longest: the computer's
+  4 lists at 7 digits; the iPad's 2 at 5 digits, 4 at 6, 6 at 7. NOT CLOSED BY THIS ROW: they are the short
+  form's (row 3, after addendum 040).
+
+THREE CLAUSES OF OLDER TESTS AMENDED (each in the commit's own words):
+- results-figures: "the edge it is aligned to stands" (against the carried file) is now "the totals of a list
+  stand at one edge" (the lead's condition);
+- results-line-row: a mutation line's rule, name and total are compared with the weapon's row of the same list
+  (K5: "the row's rule, name and total stand where the others' do"), no longer with the carried boxes;
+- results-ring-wide, case 4: the ring's list scrolls or a row of it grows only where the form's own BOUND rows
+  grow or scroll too (it asked before whether the form's carried box held the name on one line).
+
+PICKS (3; none in work/PICKS.md):
+1. WHICH GROUNDS GROW WITH A ROW: by the row's middle, as above (the lead, 6:07 AM MT: "stands").
+2. FIGURES UNDER THE NAME: the lead's condition names a right edge; where the file lays the total under the
+   name, left aligned at the name's left edge, the totals of the list share that LEFT edge and the damage a
+   second its right one. No line of the plan lays it; the composer's files do.
+3. A ROW THAT HOLDS ONE OF THE TWO PARTS (a picture and no damage a second, or the other way; no carried file
+   has one): left as the file has it.
+
+SEEN, AND SAID PLAINLY (two sheets by mail, not committed: /tmp/std/own-rows-wide.jpg 336,557 B,
+/tmp/std/own-rows-ipad.jpg 512,503 B; before above = 693c8447's binder, after below = 677b0551's).
+/tmp/std/stills.mjs rides seed 1 in the built game and ends the run from the pause (the standard defeat); the
+damage table is SET BY THE SCRIPT to six weapons at the six totals of the ONE TABLE, each held 600 seconds (the
+script's choice): the stills show the laying, not a ride's own figures. /tmp/std/sheet.py PROVES the two differ
+before it writes (STATED by its own line, no test holds it: wide 32,959 px differ in the box (1171, 417, 1713,
+859); iPad 196,095 px in (1184, 624, 1945, 1218)).
+- the computer's: before, "Cinder Hatchets" on two lines reaching out of its row; after, on one line, the
+  totals and the damage a second in two columns, the list whole.
+- the iPad's: before, "Cinder Hatchets" on two lines reaching out of its row (two lines ask 53 units in a row
+  of 46), the list whole; after, the row grown about its two lines, and THE LIST SCROLLS: the grown row no
+  longer fits the list's box, the bar takes its width of every row, and "Storm Falcons" then takes two lines
+  too. So ROW 2 ALONE TRADES A NAME REACHING OUT OF ITS ROW FOR A LIST THAT SCROLLS on the iPad at Text 100
+  from 5-digit totals with a long name in the list. My pick: row 2 lands WITH row 3 (the short form), not
+  before it; whether the short form closes every such list at the plan's longest damage a second is row 3's
+  red test to say (UNKNOWN until it runs; at 4 digits, the nearest this test lays, no iPad list at Text 100
+  scrolls).
+
+MEASURED on 677b0551c1 (this clone, Dec 6, 6:26 to 6:41 AM MT): `npx tsc --noEmit` 0; `npm run build` 0;
+`npx vitest run tests/ui/binders` 74 files passed, 658 passed, 0 failed, 4 expected fail, 2 skipped;
+`npx vitest run tests/ui tests/app` 265 files passed, 3,519 passed, 0 failed, 4 expected fail, 4 skipped
+(726 s). The whole `npm test` NOT RUN (the lead's rule of the disk).
+
+NOT DONE: row 3 (the short form; addendum 040 is not on main: origin/main is 06f459f6 at this fetch); row 4
+(ONE CHEST (i), chest_lock_in with its road, PLACEHOLDER parts hidden); Defeat's knight (the kit's cut);
+Level Up (the lead's plan first).
+
 ### G2 T52 row 1: THE WIDER ROWS BY THE BINDER, red first (Dec 6, 2026, 5:59 AM MT)
 
 RULED (the lead, Dec 6, 2026, 5:37 AM MT): "THE WIDER ROWS BY THE BINDER (the ring's two boxes take their left
