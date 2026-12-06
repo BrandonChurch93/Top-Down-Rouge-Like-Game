@@ -2,6 +2,18 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## T51's first head, my folder's tests on it: green (Dec 6, 2026, 5:04 AM MT); no code of mine changed, no rev
+
+Asked by the lead at 4:58 AM. Head origin trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d, tree c01620155e5d6e0cff38b903f608abf34ac85bcb (MEASURED by git rev-parse), laid detached in my own clone (no new clone), then my branch laid back. My T51 hand-in 59e286af is an ancestor of it and my folder's files on it are those of 59e286af (git diff, 0 lines). Each run alone, 4:58 to 5:04 AM.
+
+MEASURED:
+- tests/sim/enemies/elites at the data's field_zoom_start 0.75: 49 files, 2,542 passed, 0 failed, 1 skipped, 28 s.
+- the same with the start laid 1.00 over src/data/settings.json (raw and value, committed nowhere, put back, tree clean): 49 files, 2,540 passed, 0 failed, 1 skipped, 26 s.
+- the quick list (tests/sim/enemies, tests/sim/contract, tests/sim/rider/walls-clip.test.ts, tests/sim/boss/elites-t0.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts): 236 files, 5,722 passed, 0 failed, 1 skipped, 255 s under a limit of 290 s of my own shell.
+NOT RUN: tsc, the build, the whole npm test, the stored rides, plan-values --check. Disk 5.7 GB free after.
+
+Passed on to the lead with my pick (the effects painter's row, Phase 3 look list): the thread from the Chime-Staff to the Caller of ENEMIES-elites.md l.541 is seen nowhere in land 8's stills and the marks painter says it is not his (his mail of 4:36 AM).
+
 ## The elites of land 8 looked at in the four windows; lands 1 to 8 done (Dec 6, 2026, 4:22 AM MT), branch agent/elites, rides on the tree of 22781b29bd5a49e42a914bab4e386a8524e309c8
 
 By the lead's yes of 4:06 AM MT. Judicator of the Gate (LA8.1, ENEMIES-elites.md l.496) and Chime Caller (LA8.2, l.529), each level ridden once per window (wide, ipad, phoneUpright, phoneSideways; the kept-alive rider, seed 20261202) by my scratch tools, committed nowhere. The rides and stills ran 4:13 to 4:20 AM on the tree of 22781b29 (the T51 hand-in 59e286af and three report commits). No code of mine changed.
