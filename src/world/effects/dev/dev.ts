@@ -85,6 +85,8 @@ import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
 import { planWord } from '../../../sim/weapons/plan_words';
 import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
 import { KEG_PUFFS } from '../kegs';
+import { deadFusePainter } from '../deadfuse';
+import { deadFuseFacts, deadFuseLifeTicks } from '../index';
 import type { GreatLook } from './great';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
 import { codeMotionOfRegular, regularClipTable, stepHz } from '../../bodies/plan';
@@ -420,11 +422,65 @@ function watchKegs(st: State): void {
   for (const [id, k] of rollsSeen) if (!there.has(id) && now < k.endAt) rollsSeen.delete(id);
 }
 
+/**
+ * THE DEAD FUSE'S POPS OF A REAL RIDE (the lead's ruling of Dec 6, 2026, 5:39 AM MT: "THE PROOF is a film ... in the
+ * game ... with a real death"): what the page saw of the rules' pops while it rode, read after each step and never
+ * written (src/sim/enemies/sapper.ts, `died`: a hazard of the hand `sapper.dead`, a circle at the death point, `own.at`
+ * the tick it goes off, `own.waits` true on a chain's link). The scene of this main hands no item for a pop, so the
+ * page remembers what its two items would say, and `tellDeadFuses` shows the scene a COPY of the state with them:
+ * the pop's ground look on the rules' own neutral mark while the hazard stands and on a copy of it after (under the
+ * bodies), its smoke on a carrier among the shots (over the bodies). The rules' state is never written.
+ */
+type PopSeen = { id: number; x: number; y: number; r: number; at: number; link: boolean; seen: number; hazard: State['hazards'][number]; view: { x: number; y: number; w: number; h: number } };
+const popsSeen = new Map<number, PopSeen>();
+let popsWatchedAt = -1;
+let popsTold = false;
+const POP_HAND = 'sapper.dead';
+function watchPops(st: State): void {
+  const now = st.clock.tick;
+  if (now < popsWatchedAt) popsSeen.clear();
+  popsWatchedAt = now;
+  for (const h of st.hazards) {
+    if (h.own['hand'] !== POP_HAND || h.shape.kind !== 'circle' || popsSeen.has(h.id)) continue;
+    popsSeen.set(h.id, { id: h.id, x: h.shape.x, y: h.shape.y, r: h.shape.r, at: h.own['at'] as number, link: h.own['waits'] === true, seen: now, hazard: h, view: { x: st.view.x, y: st.view.y, w: st.view.w, h: st.view.h } });
+  }
+}
+/** The ticks since the pop went off (`own.at`: the tick of the death for a Sapper the rider felled, the chain's delay later for a link; MEASURED on a ride: the page's clock after the step of a death reads the death's own tick). */
+const popAgo = (p: PopSeen, now: number): number => now - p.at;
+const popItem = (p: PopSeen, now: number): WorldItem => ({ id: p.id, x: p.x, y: p.y, x2: 0, y2: 0, size: p.r, angle: 0, t: popAgo(p, now) / deadFuseLifeTicks() }) as unknown as WorldItem;
+/** The carriers of this picture: the id the scene's item wears, and the pop it stands for. */
+const popSmokeOf = new Map<number, PopSeen>();
+const popGroundOf = new Map<number, PopSeen>();
+function withPops(st: State): State {
+  popSmokeOf.clear(); popGroundOf.clear();
+  if (!popsTold) return st;
+  const now = st.clock.tick, life = deadFuseLifeTicks();
+  const more: unknown[] = [];
+  const r = behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
+  let n = 0;
+  for (const p of popsSeen.values()) {
+    const ago = popAgo(p, now);
+    if (ago < 0 || ago >= life) continue;
+    // the smoke: a carrier among the shots in flight (the scene lays a shot over the bodies)
+    const smoke = Number.MAX_SAFE_INTEGER - 900 - n++;
+    more.push({
+      id: smoke, ownerId: -1, owner: 'enemies', attack: BOLT_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'live',
+      shape: { kind: 'capsule', x0: p.x, y0: p.y, x1: p.x, y1: p.y, r }, liveAt: now, endAt: now + 1, once: true, raw: 0,
+      prev: { x: p.x, y: p.y }, own: { hand: BOLT_HAND, vx: 0, vy: 0, group: smoke, rays: 1, stays: false, free: true, ox: p.x, oy: p.y },
+    });
+    popSmokeOf.set(smoke, p);
+    // the ground: the rules' own neutral mark while its hazard stands; after it a copy of that hazard (the mark's own spark is not laid on the copy)
+    if (st.hazards.some((h) => h.id === p.id && h.phase !== 'spent')) popGroundOf.set(p.id, p);
+    else { const ground = Number.MAX_SAFE_INTEGER - 900 - n++; more.push({ ...p.hazard, id: ground, phase: 'tell', liveAt: now + life, endAt: now + life }); popGroundOf.set(ground, p); }
+  }
+  return more.length ? ({ ...st, hazards: [...st.hazards, ...more] } as unknown as State) : st;
+}
+
 /** `shotsHide`: the picture without an enemy's shot in flight (a sheet's bare still of a real ride): the live missiles are left out of the copy the scene is shown, the state itself untouched. */
 let shotsHidden = false;
 
 function shownState(): State {
-  const st000 = shownState0();
+  const st000 = withPops(shownState0());
   const st00 = shotsHidden ? ({ ...st000, hazards: st000.hazards.filter((h) => !isShot(h)) } as unknown as State) : st000;
   const st = kegged && kegged.tick === st00.clock.tick ? ({ ...st00, hazards: [...st00.hazards, ...kegged.hazards], ...(kegged.props?.length || kegged.gold?.length ? { field: { ...st00.field, props: [...st00.field.props, ...(kegged.props ?? [])], coins: [...st00.field.coins, ...(kegged.gold ?? [])] } } : {}) } as unknown as State) : st00;
   const q = quarrelled;
@@ -790,6 +846,7 @@ const effectsDev = {
       const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
       played += 1;
       watchKegs(sim.state);
+      watchPops(sim.state);
       const spreads: { x: number; y: number }[] = [];
       for (const e of report.events) {
         if (e.type === 'enemyKilled') {
@@ -2368,6 +2425,33 @@ const effectsDev = {
         seen.set(item.id, { now, x: item.x, y: item.y, dx, dy });
       }
       game(dx !== 0 || dy !== 0 ? { ...item, size2: Math.hypot(dx, dy), angle: Math.atan2(dy, dx) } : item, sink);
+    });
+  },
+  /**
+   * FOR A FILM OF THE PAGE: the page shows the scene the Dead Fuse's pops OF THE RIDE as the scene will list them when it has its row (two items of
+   * the kind burst a pop, looks `dead_fuse` under the bodies and `dead_fuse_smoke` over them; see `withPops`), each painted by the GAME'S painter
+   * (deadfuse.ts). Called once, before the pictures.
+   */
+  tellDeadFuses(): void {
+    popsTold = true;
+    const ground = deadFusePainter('dead_fuse', frameInfo, deadFuseFacts, effects), smoke = deadFusePainter('dead_fuse_smoke', frameInfo, deadFuseFacts, effects);
+    const markWas = lookFor('warning', NEUTRAL_LOOK, ''), shotWas = lookFor('shot', '', '');
+    register('warning', NEUTRAL_LOOK, ANY, (it, sink) => {
+      const p = popGroundOf.get(it.id);
+      if (!p || p.id === it.id) (markWas ?? marksWarning)(it, sink);
+      if (p) ground(popItem(p, need().state.clock.tick) as never, sink);
+    });
+    register('shot', ANY, ANY, (it, sink) => {
+      const p = popSmokeOf.get(it.id);
+      if (p) smoke(popItem(p, need().state.clock.tick) as never, sink); else shotWas?.(it, sink);
+    });
+  },
+  /** Every pop of a Dead Fuse the page saw of the ride so far (watchPops), each with its place as a point of this window ON THE TICK OF ITS DEATH (the view as it stood then). */
+  pops(): { id: number; at: number; seen: number; link: boolean; r: number; px: number; py: number; inView: boolean }[] {
+    return [...popsSeen.values()].map((p) => {
+      const k = Math.max(width / p.view.w, height / p.view.h);
+      const px = width / 2 + (p.x - p.view.x) * k, py = height / 2 + (p.y - p.view.y) * k;
+      return { id: p.id, at: p.at, seen: p.seen, link: p.link, r: p.r, px: Math.round(px), py: Math.round(py), inView: px >= 0 && px < width && py >= 0 && py < height };
     });
   },
   /** The weapons the page's rider takes where a hand offers one, the first named first; none: the first card of every hand. Said before the run is ridden. */

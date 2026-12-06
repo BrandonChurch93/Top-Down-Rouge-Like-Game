@@ -1631,10 +1631,14 @@ try {
         for (const x of g.begun) (last[x.weapon] ??= []).push(x.tick);
         console.log(`effects still: ${name}: carried ${JSON.stringify(g.build)}; shapes begun, the last ticks by weapon: ${JSON.stringify(Object.fromEntries(Object.entries(last).map(([k, v]) => [k, [...new Set(v)].slice(-8)])))}`);
       }
+      // --pops true: every pop of a Dead Fuse the page saw of the ride up to the tick (to find one, and a chain, for a film)
+      if (a.pops) console.log(`effects still: ${name}: pops of a Dead Fuse up to tick ${tick}: ${JSON.stringify((await w.page.evaluate(() => window.effectsDev.pops())).map((p) => `${p.id} at ${p.at} seen ${p.seen}${p.link ? ' link' : ''} r ${p.r} px ${p.px},${p.py}${p.inView ? '' : ' out'}`))}`);
       // --clip 4 [--ways t52]: the frames of that many seconds from the tick in every window asked (<out>/clip-<window>/), one a tick; --ways t52: the page tells
       // the game's painter the way of the ride's glaives as the scene's T52 rev will (dev.ts, tellGlaiveWays). No film is committed.
       if (clipS > 0) {
         if (a.ways === 't52') await w.page.evaluate(() => window.effectsDev.tellGlaiveWays());
+        // --fuses true: the page shows the scene the Dead Fuse's pops of the ride as the scene will list them (dev.ts, tellDeadFuses)
+        if (a.fuses) await w.page.evaluate(() => window.effectsDev.tellDeadFuses());
         const dir = `${OUT}/clip-${name}`;
         rmSync(at(dir), { recursive: true, force: true });
         mkdirSync(at(dir), { recursive: true });
