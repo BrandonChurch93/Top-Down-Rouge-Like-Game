@@ -1,5 +1,7 @@
 // THE PARTS OF THE LEVEL UP MOMENT, FRAME BY FRAME (kit/addenda/037, rules 11 to 14; RED FIRST; the lead's row
-// of Dec 6, 2026, 9:58 AM MT: 19 of the 30 settings were named by no file of the game).
+// of Dec 6, 2026, 9:58 AM MT: 19 of the 30 settings were named by no file of the game). And the paint's times
+// (kit/addenda/044, rules 1 to 4 and 6; RED FIRST: "the schedule gives no share for the turn and none for the
+// breath"): the two shares that go round, by the steps since the hand's first.
 //
 // HOW IT IS HELD. No length and no share is typed: the lengths are the settings', read by the moment's one
 // reader (src/app/hand-moment/data.ts), and each expectation is counted from them in the steps of the
@@ -51,9 +53,12 @@ const long = (d: PartsData): number => Math.max(
   ends(span(d.choiceFlyFromS, d.choiceFlyS)), steps(d.choiceLiftFromS) + steps(d.choiceLiftS), steps(d.choicePulseS), steps(d.choiceFallS),
 ) + ONE_STEP;
 
-const entrance = (step: number, d: PartsData): Moment<Card> => ({ name: 'entrance', step, steps: long(d) });
-const choice = (step: number, d: PartsData, chosen: number | null, cards = HAND): Moment<Card> => ({ name: 'choice', step, steps: long(d), cards, by: chosen === null ? 'skip' : 'pick', chosen });
-const swap = (step: number, d: PartsData, by: Cause, chosen: number | null): Moment<Card> => ({ name: 'swap', step, steps: long(d), cards: HAND, by, chosen });
+/** A moment at a step of its part; `since` is the steps since the hand's first, the part's own where none is said. */
+const entrance = (step: number, d: PartsData, since = step): Moment<Card> => ({ name: 'entrance', step, steps: long(d), since });
+const choice = (step: number, d: PartsData, chosen: number | null, cards = HAND, since = step): Moment<Card> => ({ name: 'choice', step, steps: long(d), cards, by: chosen === null ? 'skip' : 'pick', chosen, since });
+const swap = (step: number, d: PartsData, by: Cause, chosen: number | null, since = step): Moment<Card> => ({ name: 'swap', step, steps: long(d), cards: HAND, by, chosen, since });
+const settle = (since: number): Moment<Card> => ({ name: 'settle', step: NONE, steps: WHOLE, since });
+const rest = (since: number = NONE): Moment<Card> => ({ name: 'rest', since });
 const at = (moment: Moment<Card> | null, d: PartsData, calm = false, cards = HAND.length): Parts => partsOf(moment, cards, calm, d);
 /** A card at rest: whole in light, risen, with no pulse and no fall. */
 const RESTING: CardPart = { light: WHOLE, rise: WHOLE, pulse: null, fall: NONE };
@@ -78,7 +83,7 @@ function fills(read: (step: number) => number, from: number, length: number, d: 
 }
 
 describe('the reader of the parts', () => {
-  it('gives each length by its setting of kit/addenda/037, over the stage\'s own', () => {
+  it('gives each length by its setting of kit/addenda/037 and 044, over the stage\'s own', () => {
     expect(partsData()).toEqual({
       ...stageData(),
       fieldLight: settingNumber('level_up_field_light'),
@@ -99,6 +104,8 @@ describe('the reader of the parts', () => {
       choiceFallS: settingNumber('level_up_choice_fall_s'),
       choiceFlyFromS: settingNumber('level_up_choice_fly_from_s'),
       choiceFlyS: settingNumber('level_up_choice_fly_s'),
+      raysTurnS: settingNumber('level_up_rays_turn_s'),
+      pipBreathS: settingNumber('level_up_pip_breath_s'),
     });
     expect(partsData()).not.toBe(partsData());
   });
@@ -106,7 +113,7 @@ describe('the reader of the parts', () => {
 
 describe.each(SHAPES)('the parts of the moment on $word', ({ data: d }) => {
   it('says nothing of a ride with no hand: the field whole, no card, no tool, nothing running', () => {
-    expect(at(null, d)).toEqual({ field: WHOLE, ring: null, xpPulse: null, sparks: null, rays: null, roll: WHOLE, cards: [], tools: NONE, flight: null, slotLit: false, swap: null });
+    expect(at(null, d)).toEqual({ field: WHOLE, ring: null, xpPulse: null, sparks: null, rays: null, raysTurn: null, pipBreath: null, roll: WHOLE, cards: [], tools: NONE, flight: null, slotLit: false, swap: null });
   });
 
   it('dims the field from the hand\'s first step to the light the setting leaves it, and no further', () => {
@@ -124,11 +131,16 @@ describe.each(SHAPES)('the parts of the moment on $word', ({ data: d }) => {
     runs((step) => at(entrance(step, d), d).xpPulse, NONE, steps(d.xpPulseS));
   });
 
-  it('lights the sparks for their life, never more than the setting\'s most, with the rays turning from their first step', () => {
+  it('strikes the sparks on their step, 0 at the strike and gone at their life\'s end, never more than the setting\'s most, and nothing of them before (044, rules 3 and 6)', () => {
     const { from, length: life } = span(d.sparksFromS, d.sparksS);
     runs((step) => at(entrance(step, d), d).sparks?.share ?? null, from, life);
     for (let step = from; step < from + life; step += ONE_STEP) expect(at(entrance(step, d), d).sparks!.most).toBe(d.sparksMost);
-    for (let step = NONE; step < long(d); step += ONE_STEP) expect(at(entrance(step, d), d).rays).toBe(step < from ? null : 'turning');
+    for (let step = NONE; step < from; step += ONE_STEP) expect(at(entrance(step, d), d).sparks).toBeNull();
+  });
+
+  it('stands the rays behind the words from the words\' first step, turning: the sparks\' step does not move them (PICK P14)', () => {
+    const words = steps(d.headingFromS);
+    for (let step = NONE; step < long(d); step += ONE_STEP) expect(at(entrance(step, d), d).rays).toBe(step < words ? null : 'turning');
   });
 
   it('rolls the level\'s figure from its step over its length', () => {
@@ -174,11 +186,11 @@ describe.each(SHAPES)('the parts of the moment on $word', ({ data: d }) => {
     runs((step) => at(entrance(step, d), d, true).xpPulse, NONE, steps(d.xpPulseS));
   });
 
-  it.each([{ name: 'rest' as const }, { name: 'settle' as const, step: NONE, steps: WHOLE }])('holds the hand at rest in $name, moving and under Reduce Motion', (moment) => {
+  it.each([rest(), settle(NONE)])('holds the hand at rest in $name, moving and under Reduce Motion', (moment) => {
     for (const calm of [false, true]) {
       for (const hand of HANDS) {
         expect(at(moment, d, calm, hand.length)).toEqual({
-          field: d.fieldLight, ring: null, xpPulse: null, sparks: null, rays: calm ? 'still' : 'turning', roll: WHOLE,
+          field: d.fieldLight, ring: null, xpPulse: null, sparks: null, rays: calm ? 'still' : 'turning', raysTurn: calm ? null : NONE, pipBreath: calm ? null : NONE, roll: WHOLE,
           cards: hand.map(() => RESTING), tools: WHOLE, flight: null, slotLit: false, swap: null,
         });
       }
@@ -267,7 +279,7 @@ describe.each(SHAPES)('the parts of the moment on $word', ({ data: d }) => {
       for (let step = NONE; step < long(d); step += ONE_STEP) {
         const parts = at(swap(step, d, by, by === 'confirm' ? NONE : null), d, calm);
         expect(parts).toEqual({
-          field: d.fieldLight, ring: null, xpPulse: null, sparks: null, rays: calm ? 'still' : 'turning', roll: WHOLE,
+          field: d.fieldLight, ring: null, xpPulse: null, sparks: null, rays: calm ? 'still' : 'turning', raysTurn: calm ? null : at(rest(step), d).raysTurn, pipBreath: calm ? null : at(rest(step), d).pipBreath, roll: WHOLE,
           cards: HAND.map(() => RESTING), tools: WHOLE, flight: null, slotLit: false, swap: step / long(d),
         });
       }
@@ -275,10 +287,99 @@ describe.each(SHAPES)('the parts of the moment on $word', ({ data: d }) => {
   });
 
   it('refuses a length that is none and a light that is no share', () => {
-    expect(() => at({ name: 'rest' }, { ...d, dimS: -d.dimS })).toThrow(/level_up_dim_s/);
-    expect(() => at({ name: 'rest' }, { ...d, cardGapS: Number.NaN })).toThrow(/level_up_card_gap_s/);
-    expect(() => at({ name: 'rest' }, { ...d, fieldLight: WHOLE + d.fieldLight })).toThrow(/level_up_field_light/);
-    expect(() => at({ name: 'rest' }, { ...d, sparksMost: -d.sparksMost })).toThrow(/level_up_sparks_most/);
+    expect(() => at(rest(), { ...d, dimS: -d.dimS })).toThrow(/level_up_dim_s/);
+    expect(() => at(rest(), { ...d, cardGapS: Number.NaN })).toThrow(/level_up_card_gap_s/);
+    expect(() => at(rest(), { ...d, fieldLight: WHOLE + d.fieldLight })).toThrow(/level_up_field_light/);
+    expect(() => at(rest(), { ...d, sparksMost: -d.sparksMost })).toThrow(/level_up_sparks_most/);
+  });
+
+  // THE PAINT KEEPS TIME (kit/addenda/044). Rule 1: "The rays behind the heading turn once in
+  // `level_up_rays_turn_s`, for as long as the hand stands. The schedule gives the turn as a share that goes
+  // round, from 0 to 1 and again". Rule 2: "One breath takes `level_up_pip_breath_s`; a share that goes round".
+  // Rule 6: "each share goes from 0 to 1 once in its setting's time and begins again; under Reduce Motion
+  // neither moves".
+  describe.each([
+    { word: 'the rays\' turn', read: (parts: Parts): number | null => parts.raysTurn, period: steps(d.raysTurnS), drawn: (parts: Parts): boolean => parts.rays === 'turning' },
+    { word: 'the newest pip\'s breath', read: (parts: Parts): number | null => parts.pipBreath, period: steps(d.pipBreathS), drawn: (parts: Parts): boolean => parts.cards.some((card) => card.light > NONE) },
+  ])('$word', ({ read, period, drawn }) => {
+    const share = (since: number): number | null => read(at(rest(since), d));
+
+    it('goes from none toward the whole once in its setting\'s time, evenly, and begins again the same', () => {
+      expect(period).toBeGreaterThan(ONE_STEP);
+      expect(share(NONE)).toBe(NONE);
+      for (let since = ONE_STEP; since < period; since += ONE_STEP) {
+        expect(share(since)!).toBeGreaterThan(share(since - ONE_STEP)!);
+        expect(share(since)!).toBeLessThan(WHOLE);
+        // Evenly: as far from the period's end as its mirror step is from the start.
+        expect(share(since)! + share(period - since)!).toBeCloseTo(WHOLE);
+        // The round after is the same round.
+        expect(share(period + since)).toBe(share(since));
+      }
+      expect(share(period)).toBe(NONE);
+      expect(share(TWICE * period)).toBe(NONE);
+    });
+
+    it('counts from the hand\'s first step and is reset by no part: the entrance, the settle, a swap, a chain and the choice say the same share', () => {
+      // A count that is no part's own step: some whole rounds and a part of one behind every part's steps.
+      const ahead = period + Math.ceil(period / TWICE);
+      let stood = NONE, gone = NONE;
+      for (let step = NONE; step < long(d); step += ONE_STEP) {
+        const since = step + ahead;
+        const frames = [
+          entrance(step, d, since), settle(since), rest(since), swap(step, d, 'reroll', null, since), swap(step, d, 'confirm', NONE, since),
+          swap(step, d, 'pick', NONE, since), swap(step, d, 'skip', null, since), choice(step, d, NONE, HAND, since), choice(step, d, null, HAND, since),
+        ];
+        for (const frame of frames) {
+          const parts = at(frame, d);
+          if (drawn(parts)) { expect(read(parts), `${frame.name} at ${step}`).toBe(share(since)); stood += ONE_STEP; } else { expect(read(parts), `${frame.name} at ${step}`).toBeNull(); gone += ONE_STEP; }
+        }
+      }
+      // Both were met: frames where it is drawn, and frames where it is not.
+      expect(stood).toBeGreaterThan(NONE);
+      expect(gone).toBeGreaterThan(NONE);
+    });
+
+    it('does not move under Reduce Motion: no share is given in any part', () => {
+      for (let step = NONE; step < long(d); step += ONE_STEP) {
+        for (const frame of [entrance(step, d), settle(step), rest(step), swap(step, d, 'reroll', null), swap(step, d, 'pick', NONE), choice(step, d, NONE), choice(step, d, null)]) {
+          expect(read(at(frame, d, true)), `${frame.name} at ${step}`).toBeNull();
+        }
+      }
+    });
+
+    it('is given to a ride with no hand as nothing', () => {
+      expect(read(at(null, d))).toBeNull();
+    });
+  });
+
+  it('turns the rays on every frame they stand turning, and on no other', () => {
+    for (let step = NONE; step < long(d); step += ONE_STEP) {
+      for (const frame of [entrance(step, d), rest(step), swap(step, d, 'pick', NONE), choice(step, d, NONE), choice(step, d, null)]) {
+        const parts = at(frame, d);
+        expect(parts.raysTurn === null, `${frame.name} at ${step}`).toBe(parts.rays !== 'turning');
+      }
+    }
+    // Before the words there are no rays to turn; with the words they turn.
+    const words = steps(d.headingFromS);
+    if (words > NONE) expect(at(entrance(words - ONE_STEP, d), d).raysTurn).toBeNull();
+    expect(at(entrance(words, d), d).raysTurn).not.toBeNull();
+  });
+
+  it('breathes the pip on every frame a card stands, and on no other (PICK P20)', () => {
+    const first = riseOf(d, NONE).from;
+    for (let step = NONE; step < long(d); step += ONE_STEP) {
+      expect(at(entrance(step, d), d).pipBreath === null, `entrance at ${step}`).toBe(step < first);
+      // A Skip drops every card: from the fall's end no card stands.
+      expect(at(choice(step, d, null), d).pipBreath === null, `Skip at ${step}`).toBe(step >= steps(d.choiceFallS));
+      // The chosen card stands until the dim has lifted (PICK P13).
+      expect(at(choice(step, d, NONE), d).pipBreath === null, `choice at ${step}`).toBe(step >= steps(d.choiceLiftFromS) + steps(d.choiceLiftS));
+    }
+  });
+
+  it('refuses a period of no step, by its setting\'s name', () => {
+    expect(() => at(rest(), { ...d, raysTurnS: NONE })).toThrow(/level_up_rays_turn_s/);
+    expect(() => at(rest(), { ...d, pipBreathS: NONE })).toThrow(/level_up_pip_breath_s/);
+    expect(() => at(rest(), { ...d, raysTurnS: Number.NaN })).toThrow(/level_up_rays_turn_s/);
   });
 });
 

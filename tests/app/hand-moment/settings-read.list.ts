@@ -1,4 +1,5 @@
-// THE LIST OF WHO PLAYS EACH SETTING OF THE LEVEL UP MOMENT (kit/addenda/037, "The settings"; the lead's row of
+// THE LIST OF WHO PLAYS EACH SETTING OF THE LEVEL UP MOMENT (kit/addenda/037, "The settings", and kit/addenda/044,
+// "The settings": two new, two of 037 set anew; the lead's row of
 // Dec 6, 2026, 9:58 AM MT: "each of 037's 30 settings is read by the file that plays its part, or stands in a
 // list named OWED with its owner"). tests/app/hand-moment/settings-read.test.ts holds it to the files: a
 // setting with neither a row here nor a row of OWED is red, and so is a row that is no longer true.
@@ -37,7 +38,7 @@ export const PLAYED: Readonly<Record<string, Played>> = {
   level_up_heading_from_s: { part: 'the wait before the words LEVEL UP', by: STAGE, draws: APPS },
   level_up_heading_s: { part: 'the words\' drop', by: STAGE, draws: APPS },
   level_up_heading_scales: { part: 'the sizes the words pass through', by: STAGE, draws: APPS },
-  level_up_sparks_from_s: { part: 'the wait before the sparks and the rays', by: PARTS, draws: EFFECTS },
+  level_up_sparks_from_s: { part: 'the wait before the sparks: the strike of the words (kit/addenda/044, rule 3)', by: PARTS, draws: EFFECTS },
   level_up_sparks_s: { part: 'the sparks\' life', by: PARTS, draws: EFFECTS },
   level_up_sparks_most: { part: 'the most sparks alive at once', by: PARTS, draws: EFFECTS },
   level_up_number_roll_from_s: { part: 'the wait before the level\'s figure rolls', by: PARTS, draws: HUD },
@@ -59,6 +60,9 @@ export const PLAYED: Readonly<Record<string, Played>> = {
   level_up_chain_input_opens_s: { part: 'the app\'s gate after new cards stand', by: PLAYER, draws: NO_DRAWING },
   level_up_reduce_motion_fade_s: { part: 'the calm fade of the words and the cards', by: STAGE, draws: APPS },
   level_up_reduce_motion_input_opens_s: { part: 'the app\'s gate under Reduce Motion', by: PLAYER, draws: NO_DRAWING },
+  // kit/addenda/044, rules 1 and 2: the two periods of the paint, each given out as a share that goes round.
+  level_up_rays_turn_s: { part: 'one whole turn of the rays behind the words', by: PARTS, draws: EFFECTS },
+  level_up_pip_breath_s: { part: 'one breath of the newest pip', by: PARTS, draws: EFFECTS },
 };
 
 /** What `what` says of the one row that is no setting: the page calls the moment. */

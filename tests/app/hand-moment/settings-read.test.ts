@@ -15,7 +15,9 @@ const ROOT = join(import.meta.dirname, '..', '..', '..');
 /** A file's text; a file that is not there holds none. */
 const readText = (rel: string): string => (existsSync(join(ROOT, rel)) ? readFileSync(join(ROOT, rel), 'utf8') : '');
 const LIST = 'tests/app/hand-moment/settings-read.list.ts (SIGNS A\'s, cards_chests_builder: mail it the row)';
-const ADDENDUM = 'kit/addenda/037-level-up-is-a-moment.md';
+/** The addenda that lay the moment's settings: 037 lays the moment, 044 the paint's times (two new, two of 037 set anew). */
+const ADDENDA: readonly string[] = ['kit/addenda/037-level-up-is-a-moment.md', 'kit/addenda/044-the-level-up-paint-keeps-time.md'];
+const ADDENDUM = ADDENDA.join(' and ');
 const OWN = 'level_up_';
 /** The moment's own folder, and the data: neither is the page. */
 const MOMENT = 'src/app/hand-moment';
@@ -24,8 +26,10 @@ const DATA = 'src/data';
 const NONE = 0;
 const ONE = 1;
 
-/** The settings the addendum lays, in its order: each a line `- \`name\` = value`. */
-const named = [...readText(ADDENDUM).matchAll(/^- `(level_up_[a-z_]+)` = /gm)].map((found) => found[ONE]!);
+/** The settings an addendum lays, in its order: each a line `- \`name\` = value`. */
+const laid = (file: string): string[] => [...readText(file).matchAll(/^- `(level_up_[a-z_]+)` = /gm)].map((found) => found[ONE]!);
+/** The settings the addenda lay, each once: a later addendum that sets a setting anew names no new one. */
+const named = ADDENDA.flatMap(laid).filter((name, at, all) => all.indexOf(name) === at);
 /** The settings of the moment the data holds. */
 const held = Object.keys(JSON.parse(readText(`${DATA}/settings.json`)) as Record<string, unknown>).filter((name) => name.startsWith(OWN));
 
@@ -41,9 +45,11 @@ const page = pageFiles('src').map((file) => ({ file, text: readText(file) }));
 const owedOf = (name: string) => OWED.filter((row) => row.settings.includes(name));
 
 describe('the settings of the Level Up moment', () => {
-  it('are the addendum\'s own list, each held by the data and none beside them', () => {
-    expect(named.length).toBeGreaterThan(NONE);
-    expect(new Set(named).size).toBe(named.length);
+  it('are the addenda\'s own lists, each held by the data and none beside them', () => {
+    for (const file of ADDENDA) {
+      expect(laid(file).length, file).toBeGreaterThan(NONE);
+      expect(new Set(laid(file)).size, file).toBe(laid(file).length);
+    }
     expect([...named].sort()).toEqual([...held].sort());
   });
 
