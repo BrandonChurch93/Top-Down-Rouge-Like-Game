@@ -2,6 +2,23 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:11 AM MT: DV-T53f, THE 23 OF THE 42 THAT ARE NOT level_up_* READ BY HAND: two typed figures found (three names), two names not built, four UNKNOWN. A report and no code.
+
+By my NEXT of the 10:09 AM mail. Read on agent/data-views (main fe55e8f6 under it) and, where said, on trial/t52 797e7172 by `git grep` of the named folders. Each line MEASURED by reading the file named, unless it says otherwise.
+
+TYPED IN CODE WHILE THE ROW STANDS IN THE DATA (rows):
+- `touch_stick_rest_strength` (0.5, kit/addenda/038 l.11): src/app/stick-look.ts l.116 `export const REST_STRENGTH = 0.5;`, its own note: "STAND-IN, A ROW OWED TO THE DATA". The row stands since addendum 038. The same line on trial/t52. To the apps' builder: read it by name.
+- `bar_lift_pose_steps` (20), `bar_lift_ease_steps` (8) (kit/addenda/039 l.11, l.12): on trial/t52 src/scenes/level/kinds.ts l.1018 `export const BAR_LIFT_POSE_STEPS = 20;` and l.1019 `export const BAR_LIFT_EASE_STEPS = 8;`, read by src/scenes/level/model.ts (l.2003, l.4623 to l.4641). The addendum: "until that row stands, the two counts stay named"; the rows ride T52 (9246b39c). To the scene's builder after the landing: read both by name.
+NOT BUILT:
+- `hidden_hazard_marker_share` (0.33), `hidden_hazard_marker_reach_L` (3.5 L) (kit/addenda/041): no file of src/scenes, src/world, src/ui or src/app on trial/t52 names the addendum or either word. The addendum: "nothing of this addendum is built before that row stands"; the rows ride T52. To the scene's builder after the landing.
+READ BY PLACE (the lords' reads, ruled to stay through the closing gate): `lord_field_clearing_at_s` (src/sim/boss/lords/numbers.ts l.140), `lord_arena_rider_inside_L` (l.142), `lord_arena_radius_L` (l.143), `lord_first_loop_tell_bonus_s` (l.149), `lord_approach_max_s` (l.155).
+READ UNDER ANOTHER NAME: `sim_max_steps_per_frame` (6): src/sim/contract/ticks.ts l.44 to l.47 works it from `sim_max_frame_dt_s` times `sim_step_hz` (0.10 times 60), by the plan's own note (BALANCE-feel.md l.554). `CURRENT_ACCOUNT_SCHEMA_VERSION`, `CURRENT_RUN_SCHEMA_VERSION` (1, 1): src/app/save/numbers.ts l.13 and l.15 read `account_schema_version` and `run_schema_version` (1, 1). `warlord.guards_per_kind` ("two"): src/sim/boss/warlord.ts l.283 works `perGuard` from the helpers' cap over its three kinds; NOT MEASURED that it gives two on every land.
+HELD BY TOOLS AND TESTS: the four limits (the block of 10:05 AM); `edge_ivory_strength` (the plan writes 0; nine tests name it).
+UNKNOWN (4), for their owners to say in a line:
+- `cone_arc_surround_L` (0.031 L, LEAD-RULINGS.md l.587): `front_surround_L` (the same 0.031 L) is read at src/world/marks/numbers.ts l.235; whether the cone's travelling arc is drawn by it I did not read.
+- `mark_preview_dash_L` (0.30 L), `mark_preview_gap_L` (0.20 L) (l.594): no file of src/world/marks or src/scenes/level names a preview's dash or gap; `mark_preview_close_s` is read (src/scenes/level/kinds.ts l.825) for a prop that gives way. Whether a later mark's preview is drawn at all I did not find.
+- `RUN_REACH` (1.5, l.638, LR479: where a frame of the kit is sliced): no code anywhere names it (src, pipeline, tools, tests).
+
 ## Dec 6, 2026, 10:08 AM MT: DV-T53e, THE 17 PLAYER-FACING NAMES OF THE RECORD READ BY HAND: 14 struck, 1 not read with no effect, 2 UNKNOWN. A report and no code.
 
 By my NEXT of the 10:06 AM mail. Read on agent/data-views 96acd4f5 (main fe55e8f6 under it; not on trial/t52). Each line MEASURED by reading the file named, unless it says otherwise.
