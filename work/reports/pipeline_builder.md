@@ -2,6 +2,19 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 7:42 PM MT: the T50 child of the data: main bb9f84f1 (T49 landed) merged into DV67 and its report; the data set does not move
+
+DOES NOT MOVE src/data/MANIFEST.json beyond DV67: the data set stays 19a839cb560990fe0ff0e4f6bab99e86ecf9a2cc052b668738cfc6863c59640d (MEASURED: the file is byte for byte DV67's after `npm run data` on the merged tree). Against main bb9f84f1 (data set 19436012, DV64) the hand-in moves it by DV65, DV66 and DV67.
+
+- THE MERGE: 6092c10e8c84fe8f94bc48dedeffdfb0732afde4, parents dea21d69 (DV67's whole-run report) and main bb9f84f150ca31cc1bc0f703a460adb27c46fc08. Merged, not rebased; no conflict; fetched first.
+- ADDENDA: none new in this main (kit/addenda ends at 034, which this branch laid in DV65; main itself ends at 032).
+- MEASURED on the merged tree: `npm run data` exit 0, 206 node tests pass, 0 fail, 0 settings that differ; data:check 0; plan-values --check 0; touch-wordings --check 0; tsc 0.
+- MY NARROW LIST, MEASURED 7:34:54 to 7:42:39 PM MT, nothing beside it (tests/tools, tests/data, tests/sound, tests/world/bodies/big/packed.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/ui/line-break.test.ts): 106 files, 106 passed, 0 failed; 935 tests passed, 1 skipped. The two reds of the trial head 06dea629 are cured by this main: tests/tools/parts-painted.test.ts and tests/world/bodies/big/packed.test.ts are green.
+- WHAT THIS CHILD HOLDS OVER MAIN: DV65 (addenda 033 and 034, `field_zoom_review_start` = 0.75), DV66 (`touch_stick_chase_beyond_radii` = 1.35, a value of the prose), DV67 (the ten values of the sound's rules on how many sounds play at once), and the reports.
+- A DECISION (what, why): I do NOT record the stored rides (judged/, replays/) or the riders' table (bots/out) anew: they are not my folders. They are of data set 19436012 and this tree's is 19a839cb, so EXPECTED RED in a whole run of this sha until they are made anew once on the T50 trial: tests/capture/players-ride.test.ts, tests/ui/ride-list.test.ts, tests/ui/words-made.test.ts, tests/bots/table-data.test.ts (STATED from DV67's whole run on the same data set; not yet measured on this sha).
+- NOT RUN yet (UNKNOWN): the whole suite, the build, the host check on this sha: a whole run alone follows this push.
+- Free disk at this stamp: 7.1G of 25 GB.
+
 ## Dec 5, 2026, 7:12 PM MT: the whole run alone on DV67 59bb3979 (the head taken for T50): 6 files red, each named, none of the data's making but by the moved data set
 
 DOES NOT MOVE src/data/MANIFEST.json: this commit is this report alone, a child of DV67 59bb39796806a2e73554ba7d1548817c35a420e2 (data set 19a839cb560990fe0ff0e4f6bab99e86ecf9a2cc052b668738cfc6863c59640d). The tree run holds trial/t49 06dea629 by the merge 50dd087f, and DV65, DV66, DV67 over it.
