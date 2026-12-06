@@ -309,6 +309,55 @@ describe('The hint of the first defeat', () => {
     }
   }, G2_READS_FILES_MS);
 
+  it('inside a ring, the damage\'s window the hint made shorter rests on whole rows, at its start and at its end', () => {
+    // The lead's yes of Dec 6, 2026, 2:41 PM MT ("by my rule of 8:50 AM (what scrolls rests on whole rows): the
+    // window of the damage rests on whole rows where the hint made it shorter"); his row (2) of 8:51 AM MT: "NO
+    // ROW CUT THROUGH ITS WORDS at rest ... what scrolls rests on whole rows at its start and its end".
+    const { state, ui } = fallen();
+    const slot = state.build.weapons[0]!;
+    const paneOf = (elements: LayoutElement[]): LayoutElement | undefined => panesOf(elements).find((pane) => pane.name === ROWS_WINDOW && pane.box !== undefined && pane.hidden !== true);
+    /** The rows of a window and everything drawn in it, each by its top and foot from the window's top. */
+    const laidIn = (pane: LayoutElement): { rows: { name: string; top: number; foot: number }[]; foot: number } => {
+      const rows: { name: string; top: number; foot: number }[] = [];
+      let foot = Number(false);
+      const walk = (list: LayoutElement[], top: number): void => {
+        for (const k of list) {
+          if (k.box === undefined || k.hidden === true) continue;
+          const from = top + k.box[Y]!;
+          foot = Math.max(foot, from + k.box[H]!);
+          if (ROW.test(k.name) && kids(k).length > 0) rows.push({ name: k.name, top: from, foot: from + k.box[H]! });
+          walk(kids(k), from);
+        }
+      };
+      walk(kids(pane), Number(false));
+      return { rows, foot };
+    };
+    const faults: string[] = [];
+    const held: string[] = [];
+    for (const c of filesOf(RING)) {
+      const most = [...each(c.file.elements)].filter((el) => ROW.test(el.name) && kids(el).length > 0).length;
+      // Every build from one weapon to as many as the file has rows (each its own damage, the test's own count).
+      for (let count = Number(true); count <= most; count++) {
+        const ids = Object.keys(weapons).sort().slice(0, count);
+        state.stats.damageByWeapon = Object.fromEntries(ids.map((w, i) => [w, ids.length - i]));
+        state.build.weapons = ids.map((w) => ({ ...structuredClone(slot), item: w }));
+        const plain = paneOf(boundAs(DEFEAT, c, state, ui));
+        const pane = paneOf(boundAs(DEFEAT, c, state, { ...ui, firstBuy: told([KINDS[0]![0]]) }));
+        // The hint made it shorter: the window is lower than the same build's with no line, or stands where none stood.
+        if (pane === undefined || (plain !== undefined && plain.box![H]! <= pane.box![H]! + NEAR)) continue;
+        const room = pane.box![H]!;
+        const { rows, foot } = laidIn(pane);
+        held.push(`${c.name} x${String(count)}`);
+        for (const row of rows) if (row.top < room - NEAR && row.foot > room + NEAR) faults.push(`${c.name}, ${String(count)} weapons, AT ITS START: the foot of the window (${String(room)}) cuts ${row.name} (${String(row.top)} to ${String(row.foot)})`);
+        const over = foot - room;
+        if (over > NEAR) for (const row of rows) if (row.top < over - NEAR && row.foot > over + NEAR) faults.push(`${c.name}, ${String(count)} weapons, AT ITS END: the top of the window (${String(over)}) cuts ${row.name} (${String(row.top)} to ${String(row.foot)})`);
+      }
+    }
+    console.log(`results-first-buy: ${String(held.length)} window(s) of the damage made shorter by the hint; ${String(faults.length)} fault(s)`);
+    expect(held.length).toBeGreaterThan(0);
+    expect(faults, faults.join('\n')).toEqual([]);
+  }, G2_READS_FILES_MS);
+
   it('inside a ring with the line not shown, or with no form at hand, the file is bound as it was', () => {
     const { state, ui } = fallen();
     for (const c of filesOf(RING)) {
