@@ -90,6 +90,8 @@ const high: string[] = [];
 const lifted = new Map<string, number>();
 /** The words on a plate too low for its letters: their ink in the middle of the face and their tail still nearer than 2 rows, by their plate's part. */
 const short = new Map<string, number>();
+/** Of those words by plate: how many rows the face lacks under the tail (2 less the clear rows), and how many words lack so many. */
+const lacks = new Map<string, Map<number, number>>();
 /** The most a word on each is lifted, in the window's pixels. */
 const farthest = new Map<string, number>();
 let tails = 0;
@@ -159,10 +161,10 @@ beforeAll(async () => {
         const key = `${screen}/${name} ${[plate.rect.y, plate.rect.height, item.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ')}`;
         const row = rowsOf.get(key) ?? [];
         rowsOf.set(key, row);
-        // MAIN'S LINE: the word's one line in the middle of its box, its baseline on a whole point, as the painter places a word that is not marked.
+        // MAIN'S LINE: the word's one line in the middle of its box, its baseline on a whole point, as the painter places a word that is not marked (the face's rise and fall in whole points, as the browser tells them).
         const unit = item.unit ?? 1;
         const line = item.sizePx * Math.max(item.lineHeight, 1);
-        const main = paint.wordPlace(item.rect, 'center', 'middle', 0, paint.lineBox(line, 1, { ascent: 0, content: line }, { rise: (LINE.rise * item.sizePx) / unit, fall: (LINE.fall * item.sizePx) / unit, unit }), fit).y;
+        const main = paint.wordPlace(item.rect, 'center', 'middle', 0, paint.lineBox(line, 1, { ascent: 0, content: line }, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit }), fit).y;
         const word: InRow = { told, part: plate.piece.part, base, main, lift, tail: null };
         row.push(word);
         const edge = laid.kind === 'slices' || laid.kind === 'whole' ? EDGES[laid.part] : undefined;
@@ -200,7 +202,12 @@ beforeAll(async () => {
           if (w.tail.clear >= CLEAR_PX) continue;
           // NOTHING WORSE THAN MAIN: a tail short of its 2 rows hangs no lower than on main's line.
           if (w.base > w.main + HAIR) lower.push(`${w.told} on ${w.part}: ${w.tail.clear} clear rows under its tail, its baseline at y ${w.base}, on main's line at y ${w.main}`);
-          if (middled || nearest.base <= nearest.main + HAIR) short.set(w.part, (short.get(w.part) ?? 0) + 1);
+          if (middled || nearest.base <= nearest.main + HAIR) {
+            short.set(w.part, (short.get(w.part) ?? 0) + 1);
+            const by = lacks.get(w.part) ?? new Map<number, number>();
+            lacks.set(w.part, by);
+            by.set(CLEAR_PX - w.tail.clear, (by.get(CLEAR_PX - w.tail.clear) ?? 0) + 1);
+          }
           else low.push(`${w.told} on ${w.part}: ${w.tail.clear} clear rows under its tail (lift ${w.lift}; the capitals ${w.tail.over.toFixed(1)} px under the face's top, the tail ${w.tail.below.toFixed(1)} px over its foot)`);
         }
         if (nearest.lift > 0 && nearest.tail.clear > CLEAR_PX) high.push(`${nearest.told} on ${nearest.part}: lifted ${nearest.lift} px, ${nearest.tail.clear} clear rows under its tail`);
@@ -235,7 +242,7 @@ describe('a word is set up and down by its capitals only where it stands alone i
 
   it('(ii) the tail rule: under the tail of a marked word 2 rows of its plate\'s lit flat face are clear, and its row is lifted no more than its deepest tail needs; on a plate too low for its letters the ink stands in the middle of the face', () => {
     console.log(`caps-on-plates: the ruled exception, words lifted by their plate: ${[...lifted.entries()].sort().map(([part, count]) => `${part} ${count} (at most ${farthest.get(part)!.toFixed(1)} px)`).join(', ') || 'none'}`);
-    console.log(`caps-on-plates: a plate too low for its letters (the ink in the middle of the face, under 2 clear rows): ${[...short.entries()].sort().map(([part, count]) => `${part} ${count}`).join(', ') || 'none'}`);
+    console.log(`caps-on-plates: a plate too low for its letters (the ink in the middle of the face, under 2 clear rows): ${[...short.entries()].sort().map(([part, count]) => `${part} ${count} (${[...(lacks.get(part) ?? new Map<number, number>()).entries()].sort((a, b) => a[0] - b[0]).map(([rows, n]) => `${rows} short: ${n}`).join('; ')})`).join(', ') || 'none'}`);
     expect(told(low)).toEqual(told([]));
     expect(told(high)).toEqual(told([]));
   }, CAPS_MS);

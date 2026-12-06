@@ -42,7 +42,7 @@ import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf,
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
-import { capsOf, inkPlace, inkRow, wordInk } from './strip-words';
+import { baseUnder, capsOf, inkPlace, inkRow, wordInk } from './strip-words';
 import type { Family, Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -545,14 +545,11 @@ const litOf = (item: Item & { kind: 'text' }): Lit | null => {
 export interface LineBox { top: number; height: number; /** What the canvas is wider than its letters, at their right: a shadow's reach. None where not given. */ spare?: number; /** The first line's baseline under the line's top, where the face was told in points: the browser puts a baseline on a whole point. */ base?: number; /** The pixels of a point, told with `base`. */ unit?: number }
 /** A face's rise and fall. With `unit` (the pixels of a point) the two are the face's at the word's size in points, whole as the browser rounds them. */
 export interface FaceLine { rise: number; fall: number; unit?: number }
-/** The browser's layout counts in this many parts of a point; a half that is a whole point but for the arithmetic's last digit stays whole. */
-const LAYOUT_PARTS = 64;
+// The browser's layout counts in parts of a point; a half that is a whole point but for the arithmetic's last digit stays whole (src/ui/strip-words.ts `baseUnder`, `LAYOUT_PARTS`: one sum for the painter and for the composer's reckoning of main's line).
 export function lineBox(line: number, lines: number, laid: { ascent: number; content: number }, face: FaceLine | null): LineBox {
   const more = line * (Math.max(1, lines) - 1);
   if (face === null) return { top: 0, height: Math.max(line, laid.content) + more };
-  const under = face.unit === undefined
-    ? (line + face.rise - face.fall) / 2
-    : (Math.floor(Math.round(((line / face.unit - (face.rise + face.fall)) / 2) * LAYOUT_PARTS) / LAYOUT_PARTS) + face.rise) * face.unit;
+  const under = baseUnder(line, face);
   return { top: laid.ascent + Math.max(0, (line - laid.content) / 2) - under, height: line + more, ...(face.unit !== undefined ? { base: under, unit: face.unit } : {}) };
 }
 

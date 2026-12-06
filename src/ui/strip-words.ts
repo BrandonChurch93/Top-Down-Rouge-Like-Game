@@ -426,6 +426,33 @@ export function inkPlace(room: Rect, of: WordInk, letters: number, baseline: num
   return { x: Math.round(x), y: inkRow(room, of.caps, baseline, fit) };
 }
 
+/** The parts of a point the browser lays a line's leading in. */
+export const LAYOUT_PARTS = 64;
+/**
+ * From the top of a line's box down to its baseline, as the browser lays a line (the painter's `lineBox`): half
+ * the leading over the face's rise; where the pixels of a point are told (`unit`), the half leading in whole
+ * parts of a point floored to a whole point, as the page's layout does, and the answer in pixels.
+ */
+export function baseUnder(line: number, face: { rise: number; fall: number; unit?: number }): number {
+  return face.unit === undefined
+    ? (line + face.rise - face.fall) / HALF
+    : (Math.floor(Math.round(((line / face.unit - (face.rise + face.fall)) / HALF) * LAYOUT_PARTS) / LAYOUT_PARTS) + face.rise) * face.unit;
+}
+const LINE = ink as unknown as { rise: number; fall: number };
+/**
+ * MAIN'S LINE: the baseline's row of a one-line word in the middle of its box where it is NOT set by its
+ * capitals (the painter's `lineBox` and `wordPlace`: the line's box in the middle of the room, the baseline on
+ * a whole point), drawn at `fit` of its size; null where the item does not tell the pixels of a point.
+ */
+export function lineBase(item: { rect: Rect; sizePx: number; lineHeight: number; unit?: number }, fit: number): number | null {
+  const unit = item.unit;
+  if (unit === undefined || !(unit > 0)) return null;
+  const line = item.sizePx * Math.max(item.lineHeight, 1);
+  // The browser tells a face's rise and fall at a size in whole points (src/ui/paint.ts `FaceLine`).
+  const under = baseUnder(line, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit });
+  return Math.round((item.rect.y + (item.rect.height - line * fit) / HALF + under * fit) / unit) * unit;
+}
+
 /** How far a tail keeps from the foot of its plate's face, in the window's own pixels (the lead's ruling of Dec 6, 2026, 4:09 AM MT: "nearer than 2 px to the inner rim"). */
 export const TAIL_CLEAR_PX = 2;
 /** What a sum of laid lengths may add, in px: far under a pixel. */
@@ -499,7 +526,10 @@ export interface PlateWords {
  * (`face`). A marked word with fewer than `TAIL_CLEAR_PX` rows clear under its tail carries a `lift`, in whole
  * pixels, that leaves just so many. ON A PLATE TOO LOW FOR ITS LETTERS (the capitals and the tail and 2 rows
  * each way are more than the face holds) the lift ends where the word's ink, capitals' top to tail's end,
- * stands in the middle of the face: the capitals are not pushed on the plate's top to clear its foot. Such a
+ * stands in the middle of the face: the capitals are not pushed on the plate's top to clear its foot; OR, where
+ * that is higher, on the line main draws the word on (`lineBase`: the lead's rule of the round, "nothing rides
+ * that makes a thing worse than main": on the phones' escape bar and boss's name plate the ink's middle of the
+ * flat face lay 2 px under main's line, the tail on the face's last row). Such a
  * row is the kit's (the plate is too low). A plate whose face the table does not tell lifts nothing. A word
  * wider than its room is counted as the painter draws it, smaller (`fit`, by the widths' table: the first make
  * counted it at its whole size, and "Twin Forge-Wardens" on the upright phone stood a pixel higher than on main
@@ -559,7 +589,10 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     if (need <= 0) return;
     // Where the ink stands in the middle of the face: the capitals' top as far under the face's top as the tail's end over its foot.
     const centred = Math.max(0, Math.round(base - (face.top + face.foot + caps - tail) / HALF));
-    of.lift = Math.max(of.lift, Math.min(need, centred));
+    // NOTHING WORSE THAN MAIN: nor is a tail short of its rows left lower than on the line main draws the word on.
+    const main = lineBase(item, fit);
+    const kept = main === null ? 0 : Math.max(0, base - main);
+    of.lift = Math.max(of.lift, Math.min(need, Math.max(centred, kept)));
   });
   for (const { words, lift } of rows.values()) if (lift > 0) for (const word of words) word.lift = lift;
 }
