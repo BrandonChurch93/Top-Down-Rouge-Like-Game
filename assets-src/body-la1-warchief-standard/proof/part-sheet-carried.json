@@ -1,0 +1,192 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Warchief carries his standard through the Rallying Roar AT PLAY, the game's own frames, wide window, 100 and 300 percent, main 054cb0ea - 3000x2710.jpg",
+ "bytes": 2882880,
+ "sha256": "b67dd1f6443c89fa9254aab8a917f41639684f3efdc39f01e78db279ad082b7e",
+ "main": "main 054cb0ea",
+ "tree": "6127e27584555e1b7edccd634131c4754dfaa9eb",
+ "level": "LA1.6",
+ "rider": "all",
+ "seed": 20261202,
+ "steps": 41549,
+ "end": {
+  "route": "clear",
+  "tick": 40559,
+  "bankedGold": 1307,
+  "runLevel": 35,
+  "kills": 4984
+ },
+ "kills": [
+  {
+   "step": 41477,
+   "tick": 40487,
+   "of": "boss"
+  }
+ ],
+ "clip": {
+  "from": 41034,
+  "to": 41208,
+  "pictures": 30,
+  "every": 6
+ },
+ "said": [
+  {
+   "frame": 0,
+   "step": 41034,
+   "words": "rest; standard planted"
+  },
+  {
+   "frame": 1,
+   "step": 41040,
+   "words": "rest; standard planted"
+  },
+  {
+   "frame": 2,
+   "step": 41046,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 3,
+   "step": 41052,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 4,
+   "step": 41058,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 5,
+   "step": 41064,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 6,
+   "step": 41070,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 7,
+   "step": 41076,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 8,
+   "step": 41082,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 9,
+   "step": 41088,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 10,
+   "step": 41094,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 11,
+   "step": 41100,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 12,
+   "step": 41106,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 13,
+   "step": 41112,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 14,
+   "step": 41118,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 15,
+   "step": 41124,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 16,
+   "step": 41130,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 17,
+   "step": 41136,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 18,
+   "step": 41142,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 19,
+   "step": 41148,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 20,
+   "step": 41154,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 21,
+   "step": 41160,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 22,
+   "step": 41166,
+   "words": "strike W2; standard HELD UP"
+  },
+  {
+   "frame": 23,
+   "step": 41172,
+   "words": "recovery W2; standard planted"
+  },
+  {
+   "frame": 24,
+   "step": 41178,
+   "words": "recovery W2; standard planted"
+  },
+  {
+   "frame": 25,
+   "step": 41184,
+   "words": "recovery W2; standard planted"
+  },
+  {
+   "frame": 26,
+   "step": 41190,
+   "words": "recovery W2; standard planted"
+  },
+  {
+   "frame": 27,
+   "step": 41196,
+   "words": "recovery W2; standard planted"
+  },
+  {
+   "frame": 28,
+   "step": 41202,
+   "words": "recovery W2; standard planted"
+  },
+  {
+   "frame": 29,
+   "step": 41208,
+   "words": "rest; standard planted"
+  }
+ ],
+ "framesAt300": [
+  7,
+  16,
+  24
+ ],
+ "framesMadeOn": "6127e27584555e1b7edccd634131c4754dfaa9eb",
+ "dirty": false,
+ "factsSha256": "507b339b5f47683d446d2f86511d971bd8ecbaed62bc2363638cabe561929bc0",
+ "viewSha256": "de79e3280fcb8c6ac36c6ad80982414730ddeb96fff56dd10cdd2b4b2baeeb2d"
+}

@@ -7,7 +7,7 @@
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
 import { asin, atan2, cos, hypot, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, hitKindTold, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { AnyShape, Barrier, BossFight, BossModule, Bounds, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
@@ -3352,6 +3352,9 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number, guarded =
     // 'enemy'` alone ... copied by whoever lands the hit into a place of the event's own (never the request's
     // object)"): absent on a hit with no place of its own and on every hit whose source is not an enemy.
     ...(hit.source === 'enemy' && hit.from !== undefined ? { from: { x: hit.from.x, y: hit.from.y } } : {}),
+    // T51 (events.ts, `enemyHit`; game-plan/SOUND.md l.166): a tick of a status says so, by the contract's one
+    // reading of the request's kind; the key is absent on every blow and on a request that says no kind.
+    ...hitKindTold(hit),
   });
 }
 

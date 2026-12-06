@@ -775,8 +775,11 @@ describe('Fae Glamour: the card\'s attempt', () => {
   it('goes on approaching with its copy while its feet are in range and the copy\'s point is still too far, then steps and tells from there: a Gloam Hound in the real loop (l.595)', () => {
     const bed = bedAt();
     // The rider looks away from the body: the Hound's half of his line is then the outer side of its way,
-    // where its copy stands, so the point is the farther of the two and fails by range alone.
+    // where its copy stands, so the point is the farther of the two and fails by range alone. His line
+    // against a rider who stands is the way forward (kit/addenda/036, rule 6: rider.dir, the contract's word),
+    // so the test turns both the side and the direction; the bed runs no step of the rider's that writes them.
     bed.state.rider.facing = -1;
+    bed.state.rider.dir = { x: -1, y: 0 };
     const e = put(bed, HOUND);
     const h = shown(bed, e);
     const { hi } = band(bed, e);

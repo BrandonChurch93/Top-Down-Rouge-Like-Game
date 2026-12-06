@@ -3,6 +3,7 @@
 // of the contract that words it, at every tick of a whole run, from the tick the owner first writes it: a
 // thing no owner has written yet is at rest and gives no fault, so the bed stays green until a fill is wrong.
 // Nothing here mends a module. No number of the game is typed here.
+import { PI } from '../../../src/core/math';
 import {
   ATTACK_BEATS, CONTRACT_3_EVENTS, ENEMY_BEATS, LAID_STATUSES, NO_TICK, PROP_CLASSES, WEAPON_BEATS, killKind,
 } from '../../../src/sim/index';
@@ -64,6 +65,8 @@ export function fillFaults(events: readonly SimEvent[], state: State, worldTick:
     if (event.type === 'attackBeat' && !among(ATTACK_BEATS, event.beat)) faults.push(`attackBeat of ${event.attack} carries the beat ${String(event.beat)}, no word of ATTACK_BEATS`);
     if (event.type === 'enemyBeat' && !among(ENEMY_BEATS, event.beat)) faults.push(`enemyBeat of enemy ${event.id} carries the beat ${String(event.beat)}, no word of ENEMY_BEATS`);
     if (event.type === 'weaponFired' && !among(WEAPON_BEATS, event.beat)) faults.push(`weaponFired of ${event.weapon} carries the beat ${String(event.beat)}, no word of WEAPON_BEATS`);
+    // T52: a way told is a number of a sector's dir (events.ts, the sentence beside weaponFired: "from -PI to PI").
+    if (event.type === 'weaponFired' && event.way !== undefined && !(event.way >= -PI && event.way <= PI)) faults.push(`weaponFired of ${event.weapon} on the beat ${String(event.beat)} carries the way ${String(event.way)}, no number from -PI to PI`);
     if (event.type === 'statusLaid' && !among(LAID_STATUSES, event.status)) faults.push(`statusLaid on enemy ${event.id} carries the status ${String(event.status)}, no word of LAID_STATUSES`);
     if (event.type === 'lordPhase') {
       if (!whole(event.phase)) faults.push(`lordPhase carries the phase ${event.phase}`);

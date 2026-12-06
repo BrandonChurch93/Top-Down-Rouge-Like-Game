@@ -61,7 +61,10 @@ def main():
     em = font['head'].unitsPerEm
     cmap = font.getBestCmap()
     subs = single_subs(font, tags)
-    chars = [chr(c) for c in range(0x20, 0x7f)]
+    # Every character the game's table of widths holds (src/ui/face-widths.json, made by face-widths.py from the
+    # game's own words): the dash of "no value" and the sign of a multiplier are words of the game as well.
+    widths = load(os.path.join('src', 'ui', 'face-widths.json'))['faces']['display']
+    chars = sorted({ch for row in widths.values() for ch in row['plain']['adv']} | {chr(c) for c in range(0x20, 0x7f)})
     table = {}
     for weight in weights:
         glyphs = font.getGlyphSet(location={AXIS: weight}) if 'fvar' in font else font.getGlyphSet()

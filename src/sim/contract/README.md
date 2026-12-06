@@ -1044,6 +1044,26 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - Not ruled, and no part of the word: the plan names teeth in two tells that are no lanes (`ENEMIES-lords.md` l.231, a ring; l.442, an arc).
 - Nobody writes it in this cut: the lords' builder writes it in `src/sim/boss/lords/vane.ts` on this rev, and the hash of a ride that holds a Pike Wall moves with it there. `tsc` asks the marks' painter's row first: `tests/world/marks/footprints.test.ts`, `KINDS`.
 
+### `weaponFired.way`: the way a weapon's thing goes after the beat (Dec 6, 2026, 5:18 AM MT; the scene's builder's need of 5:14 AM MT; a PICK built on `agent/contract-asks`; ruled yes by the lead at 7:41 AM MT, as built)
+
+- The need: the Rune Stones' beat `bounce` tells where a stone turned (`pos`) and not which way it goes on, so the scene lays the effects' painter's ring of a bounce with no way (`src/contracts/world.ts`, `look`: `size2` 0).
+- The word: `way?: number` on the event `weaponFired` (`src/sim/contract/events.ts`): the way the thing goes AFTER the beat, in radians as a sector's `dir`, from -PI to PI. Its maker writes it on a beat that turns a thing; absent, no way is told and a reader makes none up. No second event and no word of state: no hash moves by the key.
+- Nobody writes it in this cut: the weapons' builder writes it on the stones' `bounce` in his own rev (`src/sim/weapons/rune_stones.ts` l.124, l.193, l.223), and the scene reads it there after.
+- The bed's watch (`tests/sim/integration/fills.ts`, `fillFaults`) names a way that is no number of that span, at every tick of a whole run. Held by `tests/sim/contract/weapon-fired-way.test.ts` (4) and `tests/sim/integration/weapon-fired-way.test.ts` (10).
+
+### The glyph's word and the family of a word: `patch.cross`, `markFamilyOf` (Dec 6, 2026, 4:52 AM MT; the mapper's row O1728; a PICK built on `agent/contract-glyph`; ruled yes by the lead at 7:41 AM MT)
+
+- The need (the elites' builder's finding of 2:39 AM MT): the Elder Briar Witch's Hex-Cross Root Glyph and the Briar Snags both said `patch` on `Hazard.mark`, so a painter had no word to tell them by, and the plan sets them apart (`game-plan/ENEMIES-elites.md` l.143: a "distinct crossed-X" glyph, "visually distinct from regular circular LA2 `Briar Snags`").
+- The word: `patch.cross` in `DANGER_MARK_KINDS`, behind `fuse` (`chevrons` stays the last word, as three tests read it). It says the footprint's form and nothing of its look. Its maker writes it in place of `patch`, on the glyph alone; the snags keep `patch`; `Hazard.shape` and `mark.shape` stay the disc, so where the glyph slows does not move.
+- The family: `markFamilyOf(kind)` (`src/sim/contract/marks.ts`) gives the word before the point: `patch` for `patch.cross`, `sweep` for `sweep.against`, the word itself where it has no point. A reader that asks whether a mark is a patch asks the family and compares no pointed word by name. The readers that compare to `patch` today, each its owner's to move BEFORE the maker writes the word: `src/scenes/level/model.ts` l.4369 (`MARK_PATCH`), `src/world/marks/paint.ts` l.679 and `src/world/marks/dev/patch-cast.ts` l.30 (`PATCH.word`).
+- Nobody writes the word in this cut, and no hash moves. `tsc` is red in one line until the marks' painter adds his row: `tests/world/marks/footprints.test.ts` l.34, `KINDS`. Held by `tests/sim/contract/mark-patch-cross.test.ts` (10).
+- As ruled: the marks' painter's `KINDS` row and his two readers of the family are his, red first, over this branch's head; the elites' builder writes the word on the Hex-Cross Root Glyph alone, and because his rev moves the hash it rides T52 only together with the recorded rides made anew at the join.
+
+### A painter asked outside the draw, and the Skylord's bag (Dec 6, 2026, 7:41 AM MT; the scene's builder's asks of 5:14 AM MT; the lead's rulings of 7:41 AM MT)
+
+- The sink that measures: one sentence at `WorldPainter` (`src/contracts/world.ts`, the lead's file, lent by name for that one comment and its test), in the scene's builder's words: a painter may be asked outside the draw, into a sink that keeps nothing and only measures what is laid (`src/scenes/level/measure.ts`), with an item that is no body of the state and at a moment that is not the picture's; so a painter keeps no memory between askings and reads nothing but its item and its sink. Held by `tests/sim/contract/world-measuring-sink.test.ts` (3 tests). Red first: 1 of 3.
+- The Skylord's bag: NO word of the contract, as ruled. The contract imports no module; the scene reads the bag by the boss module's own typed reader (`src/sim/boss/skylord.ts`, `SKYLORD_KEY` and `skylordOwn(fight)`), and `tests/scenes/level/skylord-blocks.test.ts` (the scene's) rides the real fight and holds the join. A falling block as a thing of the state is not ordered.
+
 ### Words of `src/contracts/world.ts` for T48: `cast`, `gates`, the kind `arenaWall`, the marks `patch` and `fuse`, the flag `leaving` (Dec 5, 2026, 7:11 AM MT; lent by the lead by name, 4:45 and 6:15 AM MT; the scene's builder's words written as sent)
 
 - `WorldItem.cast?`: on a live patch that shares its group with another live patch, the printed discs of every live patch of the cast, the same array on each item and each line, so a painter lays one wash.

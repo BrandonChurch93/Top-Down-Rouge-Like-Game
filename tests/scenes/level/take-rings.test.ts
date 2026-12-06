@@ -4,12 +4,15 @@
 // (1) "THE CHEST'S RING ALONE LIVES LONGER ... the number is yours, 39 if you see no harm": it lives a
 //     burst's life and a ring's life, by the scene's own names (standin-style.ts, LIFE_S), so that it stands
 //     a whole ring's life clear of the burst of the death that dropped it.
+// (3) The lead's ruling of Dec 6, 2026, 1:12 AM MT, on the effects' painter's ask: "THE RING UNDER THE BODIES
+//     ... the ring is an item on the ground under every body and above the floor; a danger mark is never
+//     covered by it (it lies under every hazard's fill, as the War Banner's rally does)": the Level Up ring.
 // Every length is read by its name; the state is the scene's demo state. No number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { CHEST_SOURCES, RINGS_OF_A_TAKE, RING_LOOKS, RING_REVIVE, RING_REVIVE_FLOOR, isKnight } from '../../../src/scenes/level/kinds';
+import { CHEST_SOURCES, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RING_LOOKS, RING_REVIVE, RING_REVIVE_FLOOR, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
@@ -19,7 +22,11 @@ import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 const ALPHAS = [0, 0.5, 1] as const;
 /** The two rings of a take, and the rings that stay over the knight. */
 const TAKEN = RINGS_OF_A_TAKE;
-const OVER_HIM = ['heal', 'level', 'chest', RING_REVIVE] as const;
+const OVER_HIM = ['heal', 'chest', RING_REVIVE] as const;
+/** The rings on the ground under the marks: the Level Up ring (the lead's ruling of Dec 6, 2026, 1:12 AM MT). */
+const UNDER_MARKS = RINGS_UNDER_THE_MARKS;
+/** What such a ring lies under: every mark's fill and line, every loose thing, every body and what it carries, the knight and his weapons' shapes. */
+const OVER_THE_GROUND_RING: readonly ItemKind[] = ['hazard', 'warning', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'swing', 'health', 'rider', 'shot', 'shape'];
 /** What a take's ring lies over: every body and the marks a body carries. */
 const UNDER_A_TAKE: readonly ItemKind[] = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'swing', 'health'];
 const RING_TICKS = ticksOf(LIFE_S.ring);
@@ -50,12 +57,13 @@ const ringsOf = (list: DrawItem[], look: string): DrawItem[] => list.filter((it)
 
 describe('the rings of a take, and the chest\'s ring', () => {
   it('names every ring asked here among the ring\'s looks, and asks all of them', () => {
-    for (const look of [...TAKEN, ...OVER_HIM, RING_REVIVE_FLOOR]) expect(RING_LOOKS, look).toContain(look);
+    for (const look of [...TAKEN, ...OVER_HIM, ...UNDER_MARKS, RING_REVIVE_FLOOR]) expect(RING_LOOKS, look).toContain(look);
     expect([...RINGS_OF_A_TAKE].sort()).toEqual(['gem', 'pickup']);
-    expect([...TAKEN, ...OVER_HIM, RING_REVIVE_FLOOR].sort()).toEqual([...RING_LOOKS].sort());
+    expect([...UNDER_MARKS]).toEqual(['level']);
+    expect([...TAKEN, ...OVER_HIM, ...UNDER_MARKS, RING_REVIVE_FLOOR].sort()).toEqual([...RING_LOOKS].sort());
   }, RINGS_TEST_MS);
 
-  it('lists the rings gem and pickup under the knight and over every enemy and its marks; the other rings stay over him (RED CONTROL), the floor\'s under all, in every window of Phase 1', () => {
+  it('lists the rings gem and pickup under the knight and over every enemy and its marks; the Level Up ring on the ground under every mark and every body; the other rings stay over him (RED CONTROL), the floor\'s under all, in every window of Phase 1', () => {
     for (const name of PHASE_1_WINDOWS) {
       const { state, model } = begin(name);
       for (const alpha of ALPHAS) {
@@ -81,6 +89,22 @@ describe('the rings of a take, and the chest\'s ring', () => {
           const rings = ringsOf(list, look);
           expect(rings.length, `${where}: ${look}`).toBe(1);
           expect(list.indexOf(rings[0]!), `${where}: ${look} over the knight`).toBeGreaterThan(knight);
+        }
+        // The Level Up ring: one item, over the floor, under every hazard's fill and every warning, every
+        // loose thing, every body and the knight. The picture holds marks of both kinds.
+        for (const kind of ['hazard', 'warning'] as const) expect(list.some((it) => it.kind === kind), `${where}: ${kind}`).toBe(true);
+        for (const look of UNDER_MARKS) {
+          const rings = ringsOf(list, look);
+          expect(rings.length, `${where}: ${look}`).toBe(1);
+          const at = list.indexOf(rings[0]!);
+          const floors = list.filter((i) => i.kind === 'ground');
+          expect(floors.length, where).toBeGreaterThan(0);
+          for (const it of floors) expect(list.indexOf(it), `${where}: ${look} over the floor`).toBeLessThan(at);
+          for (const kind of OVER_THE_GROUND_RING) for (const it of list.filter((i) => i.kind === kind)) {
+            expect(list.indexOf(it), `${where}: ${look} under ${kind} ${it.id}`).toBeGreaterThan(at);
+          }
+          // It follows the knight still, as it did: at his shown place.
+          expect([rings[0]!.x, rings[0]!.y], `${where}: ${look} at the knight`).toEqual([list[knight]!.x, list[knight]!.y]);
         }
         // And the floor's paint of a rise stays under every body.
         const floor = list.indexOf(ringsOf(list, RING_REVIVE_FLOOR)[0]!);
