@@ -4,6 +4,112 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 51: A6 HUNG CHAIN, THE SWEPT CONE WITH A HEAD AND THE ORDER NOTCHES, ON A DEV LAY (Dec 6, 2026; written 7:46 AM MT)
+
+NOTHING WIRED: no builder writes the words; every sheet is HAND-SET on the marks' dev page. The lead's order
+(4:36 AM): "A6 Hung Chain's cone: SWEPT, the strike's blade decides, the card's two notches kept on it; say on
+its sheet how the two notches read beside the moving edge at 100 percent on the upright phone"; (6:58 AM) the
+doubled rim: "offer one cure on the next sheet: the edge's line fades into the rim over the last tenth, or the
+rim yields where the edge stands on it".
+
+- A RULE THAT COULD NOT BE BUILT AS WRITTEN, said before the build round it: "the card's two notches KEPT on
+  it". MEASURED by reading src/world/marks/ and src/sim/boss/lords/monarch.ts (hungChain): no order notch was
+  ever painted or asked in the game; A6's tell today is the disk's closing ring and the cone's crescent, no
+  notch on either. So the notches were BUILT (red first), from the plan's line and the fixture's figures.
+- THE REVS, on agent/world-marks-vane, each a child of the one before (the base is MARKS 50's 2ebf1fc6):
+  - RED 82509a83567d486c09ce898dc5e0f2c8846f488e: tests/world/marks/sweep-notch.test.ts new; 26 of 33 failed.
+  - GREEN 3a9524aae1da1effc74ed449268c6580eeba99b1: numbers.ts, notch.ts (new), sweep.ts, paint.ts;
+    sweep-notch 33 of 33, tsc 0. A FAULT OF MINE ON THIS REV: I committed before I read the list's log. The
+    marks' list on it was 140 files, 139 passed, 1 failed; 2,472 passed, 1 failed:
+    tests/world/marks/entry.test.ts, "nothing of the notch rides: numbers.ts names no NOTCH" (the entry
+    ring's old rule; my new constant's name broke it, no picture did).
+  - 4dc9b615793d116f60e1ce8634abae0fcd624953: the constant is ORDER_NOTCH; no other change.
+  - 90f86ac2b07a4693b7e159a18d7ef81c77455d75: the dev lay only (src/world/marks/dev/: sweep-lay.ts A6 by the
+    reads of monarch.ts hungChain, sweep-hand.ts, pack.ts, pack-state.ts, sweep-still.mjs --set chain,
+    chain-sheet.py new); no file of the painter.
+- HOW IT IS BUILT (STATED, held by the test where the test says so).
+  - THE NOTCHES (notch.ts; numbers.ts ORDER_NOTCH). The words come last in an item's `mark`: `notch.one` on
+    the disk, `sweep.head.notch.two` on the cone. Each notch is a short pale line along the rim's inside in
+    its dark surround, round at both ends; one sits at 12 o'clock of a round mark, two about a cone's middle
+    line with a bare gap between. The same at every share of the tell and with Reduce Motion; none in the
+    strike. Laid after the mark's front (so OVER the moving edge) and under the two rim lines. A mark too
+    small for them, a lane, a ring with a hole, a count the file does not know: nothing, as without the word.
+    PICKS (mine until ruled): the length 22 degrees at 1.11 L and the gap 17 degrees:
+    research/round6/tools/mark_paint.py l.292 (FX6-6's notch arc) and l.294 (its ticks 17 degrees apart);
+    not scaled with the mark: GAME-PLAN-settings.md l.136 ("A glyph's own size ... and every line weight are
+    not scaled"); the breadth and the inset from the rim are the fuse marks' own (FUSE.cordOfPale,
+    FUSE.insetL), so no new figure of a line; pale in dark: l.137. One on the disk, two on the cone:
+    ENEMIES-lords.md l.531 ("One notch marks the disk, two the sweep").
+  - THE HEAD (sweep.ts; SWEEP.asHead). In the strike the item stays the WHOLE fan and carries
+    `part {angle, arc}`, the head's middle line and its breadth; the fan keeps its wash and rim and the core
+    is laid once on the head's wedge alone. No part, or one outside the card's angle: as without the word.
+    PICK: ENEMIES-lords.md l.533 ("its leading head, a 13 degree wedge ..., enters the marked fan. At
+    1.35 s the opposite elbow catches the shaft at the far edge, ending damage").
+  - THE ONE CURE OF THE DOUBLED RIM (SWEEP.asFading, SWEEP.fadeOf): of the lead's two I offer the FIRST: the
+    edge's dark and pale lose strength evenly over the tell's last tenth and are gone at its end. Why not the
+    second: a rim that yields opens the mark's outline where the hit is about to land, and BUILD-57 keeps a
+    danger mark's outline whole.
+- MEASURED on tree 90f86ac2, alone on this machine (nothing beside it), niced, 7:42 to 7:44 AM MT: tsc 0;
+  npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/sim/cards/outside-rides.test.ts
+  tests/sim/contract: 140 files, 2,473 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test (the lead's
+  ruling of 3:36 AM), npm run build, the gate, any ride of the rules, any film; nothing on the union with
+  the landed main fe55e8f6 (this tree holds main 06f459f6; the merge is the next rev). Free disk 1.2 GB
+  (under 3 GB, said before; no new clone or tree).
+- THE FOUR SHEETS (assets-src/marks/proof/, each under 3 MB, made by src/world/marks/dev/chain-sheet.py from
+  72 stills of sweep-still.mjs --set chain, drawn in software (SwiftShader, browser 159.0.8154.6), land 6;
+  whole cells at 1 of the game's size; all four LOOKED AT by me before mailing as drafts with the same
+  cells, the phone's tell closes at full size, the final headers read):
+  - `Dusk Knight - swept cone tell A6 wide - 4585x3144.png`
+  - `Dusk Knight - swept cone tell A6 phoneUpright - 4010x4113.png`
+  - `Dusk Knight - swept cone strike A6 wide - 5500x1516.png`
+  - `Dusk Knight - swept cone strike A6 phoneUpright - 4810x2388.png`
+  MEASURED by the tool that makes them (differ.py, refuse_equal): tell sheets, 77 pairs of pictures laid side
+  by side differ, the least "as built, 100 of 100" against "the cure, 100 of 100" (607 of 31,737 px wide,
+  853 of 46,260 px on the phone: the cure's still was shot on its own page and the floor's motes moved; the
+  mark itself is one there, as it must be: STATED by my look, not held by a test); strike sheets, 66 pairs
+  differ. READ FROM THE DRAWN PICTURE: the floor of land 6 and the lord are STAND-INS of the dev page.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md kinds), my own look:
+  1. One thing reads as another: the notches are pale oblongs in a dark edge, the very form the lead faulted
+     as "dominoes" on the Dead Fuse's spark; two on a rim can read as a rim's broken second line.
+  2. Visible seam or edge: the moving edge passes UNDER the notches; at 44 and 56 of 100 it runs into one and
+     is cut by it; at 50 of 100 it stands in the gap and the three read as one sign.
+  3. One thing reads as another (the strike, hand-set row): the fan stands whole and full through the wait
+     (0.85 s by the card) though nothing in it hurts then; the rules keep the cone in its tell at share 1
+     until the head enters.
+  4. Flicker or pop: when the head enters, the full fan drops to its wash with the wedge in it; today the fan
+     vanishes and the head's wedge alone is the mark.
+  5. Flat material: the head's wedge has no line of its own and is weak on the wash on both windows.
+  6. The cure's own fault: at 95 and 97 of 100 the fading line is a grey ghost (blurry where it should be
+     sharp), and the edge is weakest just before the hit; the fill still reaches the rim at full strength.
+  7. The doubled rim as built: plain at 95 and 97 of 100 on both windows, as on W2.
+  8. No cure asked: the lord's body covers the cone's point; the knight's picture lies over the disk's ring.
+- THE EFFECTS PAINTER'S MAIL (7:29 AM) IS LOGGED: MEASURED by him on four stills of one tick (land 1 level 3,
+  seed 20261202; computer tick 6373, phone tick 7080; his branch 63bb1258, main 06f459f6): the Dead Fuse's
+  dashes stand with no pop told to his painter, stand with the enemies' danger marks left out, and are gone
+  with the pops' own hazards (`sapper.dead`) left out. SETTLED: the picture is mine (paint.ts, the neutral
+  form `spark`). His two faults are rows of the spark's sheet: forty or so dashes heaped at a chain's first
+  ring; tinted under a danger mark's wash. He offers stills (still.mjs --heap). My answer (low): mine, the
+  sheet after A6.
+- THE CONTRACT BUILDER'S MAIL (7:43 AM) IS LOGGED: 'patch.cross' ruled YES by the lead at 7:41 AM (his word;
+  no mail of the lead's to me yet); mine: one small branch over his 2d41bd8e, red first (the KINDS row of
+  footprints.test.ts; paint.ts l.679 and dev/patch-cast.ts l.30 ask markFamilyOf). NEXT, before the merge.
+- THE LEAD'S MAIL (7:39 AM) IS LOGGED: T51 is on main fe55e8f6; merge it and build on; the T52 hand-in
+  4ddb6096 stays named unless the merge touches a file of mine.
+- QUESTIONS, each with my pick:
+  1. The notches' form after the "dominoes" fault. PICK: keep the short line (the plan's notch is a short arc
+     of the rim), and the spark's sheet cures the spark, not the notch.
+  2. The cure of the doubled rim. PICK: YES, the fading, on every swept cone (V1, V5, W2, A6); F1's stripe
+     has no doubled rim.
+  3. The wait. PICK: the lords' rules hand the cone a tell that ends when the head enters (the edge then
+     reaches the far side as the head starts), so no full fan stands 0.85 s without hurting; else it stays.
+  4. The strike with the head needs a request as R-SWEEP: the item stays the whole fan and carries
+     `part {angle, arc}`. PICK: asked after the lead's look, not before.
+- NOT DONE: A1's rear cone (keeps the crescent: nothing to build); the fill() cure; the spark's sheet;
+  'patch.cross'; the merge of main; the rules-ride sheet after T52 lands. A7 (l.542) and the cards of l.353
+  and l.715 also name order notches: not asked.
+- Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,456 working minutes at this writing.
+
+
 ## MARKS 50: F1 BOREAL SWEEP, THE CONE OF A BEAM, ON A DEV LAY (Dec 6, 2026; written 7:24 AM MT)
 
 NOTHING WIRED: no builder writes the word nor the beam's breadth; every sheet is HAND-SET on the marks' dev
