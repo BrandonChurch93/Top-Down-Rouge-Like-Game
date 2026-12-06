@@ -346,6 +346,18 @@ function nearest(ax: number, ay: number, bx: number, by: number): number {
 const NO_SHAPES: readonly WeaponShape[] = [];
 
 /**
+ * THE WAY OF A SHAPE BETWEEN TWO TICKS (the map's row O1506). The key of a copy's own under which it keeps,
+ * for one tick, where each circle of the weapons' list that hit stood when the rule last read the list:
+ * the shape's id, then its middle (WAY), one after another. Kept on the copy and nowhere else, so it is
+ * state, saved and hashed with the copy, and gone with it; a copy that met no circle that hits keeps
+ * nothing. Read and written at `weaponTouched` alone.
+ */
+const WAYS = 'ways';
+/** What is kept of one circle, in this order. */
+const WAY = ['id', 'x', 'y'] as const;
+const NO_WAYS: readonly number[] = [];
+
+/**
  * True for a shape of the list that is a rider weapon's hitbox on its tick (l.597, "a swept rider weapon
  * hitbox"): a carried weapon laid it, and the weapons say it hits.
  * WHICH SHAPE HITS is the weapons' word and no guess of this rule's: the contract's `shapeHits`
@@ -382,10 +394,39 @@ function hitbox(state: State, ctx: Ctx, sh: WeaponShape): boolean {
  * then, and the pop comes one tick after the touch. To undo: a call of the frame's after the weapons' step.
  * A sector is read by the bearing of the circle's centre, as the enemies' hand reads every shape
  * (hand.ts, shapeTouches).
+ * THE WAY A SHAPE WENT (the map's row O1506; l.597, "a SWEPT rider weapon hitbox touching that circle";
+ * l.594, "Check the swept copy on each update"). Some weapons hit by the whole way their ball or shot went
+ * in the tick and say to the list only the circle where it ended (the flails' ball: spiked_flail.ts,
+ * `swing`, the hit is the capsule from the tick's start to its end, the shape "the ball where it is"; the
+ * Rune Stones and the Rime Glaive the same). So a copy that lay between two places of the ball, touched by
+ * neither, stood where a body would have been hit.
+ * PICK (l.597, "swept"; contract 3, W1: the id is "the shape's own for its whole life, so the scene follows
+ * a shot from tick to tick"): a circle that hit when the rule last read the list and hits now under the
+ * same id is read as the capsule between its two middles, with the radius it has now, beside the circle
+ * itself. The rule keeps no list of names and asks nothing of a weapon's own bag: every circle that hits
+ * is read so, and one that stood still is its own circle again. A shape that did not hit on the tick
+ * before (its tell, a bird in flight that hits nothing until it lands) has no way that hits; a shape of
+ * another kind (a capsule, a sector, a ring, a box) is read as it stands, as before. A circle that follows
+ * the knight (a smoke, a wave) is read so too and reaches past its two circles by the thin strip between
+ * them. To undo: `WAYS` and the loop over `was`.
  */
-function weaponTouched(state: State, ctx: Ctx, at: Vec, r: number): boolean {
-  for (const sh of state.shapes ?? NO_SHAPES) if (hitbox(state, ctx, sh) && shapeTouches(sh.shape, at, r)) return true;
-  return false;
+function weaponTouched(state: State, ctx: Ctx, h: Hazard, at: Vec, r: number): boolean {
+  const was = Array.isArray(h.own[WAYS]) ? (h.own[WAYS] as number[]) : NO_WAYS;
+  const now: number[] = [];
+  let touched = false;
+  for (const sh of state.shapes ?? NO_SHAPES) {
+    if (!hitbox(state, ctx, sh)) continue;
+    const s = sh.shape;
+    if (shapeTouches(s, at, r)) touched = true;
+    if (s.kind !== 'circle') continue;
+    now.push(sh.id, s.x, s.y);
+    for (let i = 0; i < was.length && !touched; i += WAY.length) {
+      if (was[i] === sh.id) touched = shapeTouches({ kind: 'capsule', x0: was[i + WAY.indexOf('x')]!, y0: was[i + WAY.indexOf('y')]!, x1: s.x, y1: s.y, r: s.r }, at, r);
+    }
+  }
+  if (now.length > 0) h.own[WAYS] = now;
+  else delete h.own[WAYS];
+  return touched;
 }
 
 /** Drop a body's copy (l.598: "At pop, use, source death or exit, drop the outline and release its cap place immediately") and close its one chance. `how`: what ended it, for whoever counts them (l.532, "Track pop and safe-route failures separately"). */
@@ -395,6 +436,7 @@ function drop(state: State, e: Enemy, how: 'pop' | 'end' | 'used'): void {
   if (h) {
     h.own['out'] = how;
     h.phase = 'spent';
+    delete h.own[WAYS];
   }
   note.st = STAGES.indexOf('over');
   note.left = 0;
@@ -499,7 +541,7 @@ function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
   const r = h.shape.r;
   const from = { x: h.shape.x, y: h.shape.y };
   const to = stage === 'copy' ? { x: e.pos.x + note.ox, y: e.pos.y + note.oy } : from;
-  if (weaponTouched(state, ctx, from, r)) return pop(state, ctx, e);
+  if (weaponTouched(state, ctx, h, from, r)) return pop(state, ctx, e);
   const rider = state.rider;
   if (nearest(rider.prev.x - from.x, rider.prev.y - from.y, rider.pos.x - to.x, rider.pos.y - to.y) <= r + ctx.data.number('rider_body_radius_L')) return pop(state, ctx, e);
   if (wayOf(state, host, { ...e, pos: from }, to.x - from.x, to.y - from.y) < 1) return drop(state, e, 'end');
