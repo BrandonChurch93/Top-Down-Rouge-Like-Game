@@ -2,6 +2,44 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## T52 CUT: the merge of main fe55e8f6 (round T51) over 46a3f3e0e, its whole run, the nine crops, and what two readers found on it (written 8:08 AM MT, Dec 6, 2026, clock read)
+
+THE SHA'S CODE: merge `c80739de7` (parents 46a3f3e0e and fe55e8f66; no conflict; git merged `src/ui/compose.ts` and `src/ui/paint.ts` by itself). No code of mine changed after c7100559c. This commit adds this entry only.
+
+MEASURED, alone on the machine, on c80739de7, 07:40:07 to 07:55:55 AM MT:
+- `tsc --noEmit` exit 0 (07:40:19); `npm run build` exit 0 (07:40:36).
+- `npx vitest run tests/ui tests/app`: 281 files, 281 passed, 0 failed; 3,804 tests: 3,795 passed, 0 failed, 4 skipped, 5 expected fail (ended 07:53:42).
+- `node tests/ui/strip-still.mjs`: judged 198 in 4 windows at 3 Text sizes, faults 0 (07:55:55).
+- Free disk after it 4,852 MB; 4,801 MB at 8:07 AM.
+NOT RUN: the whole `npm test` (plan-values --check and the tests outside tests/ui and tests/app), the page check, any ride. `src/data/MANIFEST.json` not moved. No file of a ride, of src/app, src/scenes or src/data is touched (the diff to main is 15 files: compose.ts, paint.ts, strip-words.ts, three json of mine, six tests of mine, two fit scripts, this report); that no ride's hash moves is STATED from that list, not run.
+
+THE NINE CROPS (the lead's finding sheet of last night against the merge, upright phone, true size; sheet made by `/tmp/b/nine/sheet.py`, not committed, 2300x3947, 1.6 MB; the script fails unless each pair differs or is named NOT CURED; it reads 14/40 for START and 24/58 for RIDE on the finding sheet as the reader did). Figures are px over / under the capitals to the plate's face, by that one script, STATED until a reader measures them:
+1. Strip "Level 21": the merge's pixels are main's (0 differ); moved by T51, 5 px left.
+2. START: 14/40 to 26/28.
+3. BORDERLAND KEEP: NOT MOVED, 89.5 px left of its seal (the reader). No rule built: the title is centred in its room between Back and the wallet, the seal on the window's middle.
+4. Defeat: GOLD 237 px left of its head plate's middle to 0.0; "+461" 20/33 to 28/25.
+5. "Castellan Vane": 1/14 before and after (the tail's line on a plate too low); "Phase 1 of 3" 0/15 to 3/12.
+6. RIDE: 24/58 to 40/43.
+7. LOADOUT: NOT MOVED, 82.5 px left of the line under it (the reader); as 3.
+8. Reroll 2, Hold 1: 37/50 to 43/43; Banish 1 42/50 to 46/43; Skip with "+18 XP" NOT MOVED (two lines; 6/16 the reader).
+9. "Dread Hollow Sentinel": NOT MOVED, the same pixels as main; 8 px over its plate's edge (the reader).
+
+KNOWN ON THIS SHA, FOUND BY THE READERS (their twelfth tables on 46a3f3e0e, 8:04 and 8:06 AM), NOT MENDED, my first rows of T53:
+- Row 161 (reader 7, ruled by the lead 8:05): the group BUY + coin + price stands 9 to 10 px high upright and 5 to 7 sideways beside BUY alone on the same plate. Main's own height (B9); not made worse.
+- Row 162, 1 px WORSE THAN MAIN: the four sideways boss names stand 1 px lower than main (tail y219, main y218; lit face ends y216). Ruled: back to main's line.
+- Row 163, 1 px off main: the four sideways dark pills 1 px higher than main, the capitals' top 1 row off the lit face (T-1 B14). Ruled: THE BOUND: no capital off the lit face; the word comes down to the face's first row and the plate is named to the kit builder.
+- Row 164, 1 px WORSE THAN MAIN: "Escaping" upright 1 px down, 1 clear row under the tail (main 2). Row 165 (main's pixels, 0 clear sideways) waits on words_tall by the lead's 8:06.
+- F1 (reader 6), WORSE THAN MAIN BY HIS BOUND: the iPad chest card names stand 2 px lower than 441a and 3 lower than main (baseline y722; main y719); the tail ends on the face's last row by his count (0 clear), 2 clear by the lay's sum. The plate fades for five or six rows before its gold line: which row is the face's last is for the lead to rule (his D1).
+- F2 (reader 6), WORSE THAN MAIN BY HIS BOUND: the computer Settings stepper plate, "Big hits" baseline y772 (main y768, 441a y770), tail y780 past the face's last row y779 by his count; main had 3 clear. One line on the three plates is met; the line is 3 px too low by his bound.
+- F3 (reader 6): the computer chest card names 1 px lower than 441a, 1 clear row by his bound.
+- M1 not confirmed by reader 6: on chest_peak_five he reads T5 B8 where my T7 B6 is 441a's; chest_peak_one is not on this sha's walk page. UNKNOWN which.
+- Lifts for a tail the plate never shows (his D3): the Level Up title "1 of 3" and the key caps stand 2.5 px above the middle. That is the ruled line (iii); named because the eye sees it.
+CONFIRMED BY THE READERS on this sha: rows 153, 154, 156, 157, "Holy" on both phones and the iPad, the boss name on the computer and the iPad (2 clear), the Settings tab, row P, B22 and B23 closed in all four windows.
+
+WHAT OF MINE RESTS ON A READER'S TAIL FIGURES (the lead's 8:05 question): the tails' depths do not (they are `src/ui/face-ink.json`, read from the font's own glyphs by `tests/ui/fit/`). The FACES' LAST ROWS do in part: `FACE_ROW_SHARE` and the chest plate's last row were set so that the lay's count met the readers' rows of the eleventh tables. If a gold tail was read 2 to 3 rows short there, a face's last row of mine may stand 1 to 2 rows too deep; F1, F2 and F3 are that sum. Which plates: UNKNOWN until the bound of a fading plate is ruled.
+
+(iii) FOLLOW-UP: a lifted word beside an unlifted word on like plates of one row at the same moment: 0 by the counting script (the clause ONE BASELINE IN A ROW, 3,549 rows). NOT levelled: words of two drawn sizes in one row.
+
 ## T52 ONE SHA: ONE PLATE, ONE LINE (the lead's ruling of 6:41 AM MT, Dec 6, 2026: the readers' rows 153, 154, 156, 157, the pale pill "Holy", the boss name), with rows P, B22, B23 and M1; branch `agent/screens-3-ink`, ten commits over the handed 441a7ebf; measured code sha c7100559c
 
 FILES OUTSIDE MY OWN IT MOVES: `src/ui/compose.ts` (lent): the calls `pairWords` and `headWords` after `statWords`, and one line that hands `capsOnPlates` `dead:` (the piece's part is in `PAINTED_DEAD`). No carried layout file, no register, no test of another owner, no MANIFEST.
