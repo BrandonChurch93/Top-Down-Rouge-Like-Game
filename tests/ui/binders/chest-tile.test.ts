@@ -4,22 +4,26 @@
 // WEAPON whose picture is more than a named measure as high as wide is laid on its side in the broad tile; NO
 // relic is ever turned (the Reliquary and the Hourglass stand). [...] no size of the card changes, no chest
 // moves".
-//   1. In every carried file of the chest whose rows hold a picture in a field, bound with a rank of every item
-//      the data can pay: the field is the kit's part, it keeps no fill or line of its own, and its
-//      band is as thick as the file's own line asks, by the kit's own measure (the register's row: its band at
-//      the line of the tile it was held to, tests/world/kit/ui_kit.offered.test.ts).
+//   1. In every carried file of the chest whose rows hold a picture in a field, bound with a rank of an item:
+//      the field is the kit's part, it keeps no fill and no line of its own, and its band is as thick as the
+//      file's own line asks, by the kit's own measure (the register's row: its band at the line of the tile it
+//      was held to, tests/world/kit/ui_kit.offered.test.ts).
 //   2. A picture that is not turned stands in its field as the file lays it: the file's own room about it on
 //      every side, upright.
 //   3. A weapon whose picture's file is more than the named measure as high as wide
-//      (`chest_reward_weapon_laid_on_side_ratio_min`, the data's pick), in a field broader than high: laid on
-//      its side, a quarter turn clockwise about the middle of the room the file gives a picture, in the room
-//      turned, so that on the page it fills the very room an upright picture has.
-//   4. No relic is turned, whatever its picture; no weapon is turned in a field that is not broader than high;
-//      the data holds a weapon that is turned somewhere and a relic as tall that stands.
+//      (`chest_reward_weapon_laid_on_side_ratio_min`, the data's pick), in a room broader than high: laid on its
+//      side, a quarter turn clockwise. Its box is the picture's own shape upright; lying, it is inside the room,
+//      reaches the room on one axis and stands on the room's middle. On a card of the fan (a card that is turned
+//      itself) the picture carries the card's turn too, about the place the card's turn takes its room's middle to.
+//   4. No relic is turned, whatever its picture; no weapon is turned in a room that is not broader than high.
+//      NOT BUILT, and held here as it stands: in a window that cuts, a tall weapon stands too (the composer cuts
+//      a turned item by its upright box).
+//   5. With no picture turned at all (the shapes told as unknown), every box of every file but the picture's own
+//      is where it is with the turn: no card changes its size, nothing moves.
 // No number of the game is typed: the measure is the data's, the pictures' sizes are the items' pack's own.
 import '../fit/limit-loop';
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { pickNumber, rankCards, relics, settingNumber } from '../../../src/data/index';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { ChestPlace, DataId, Modules, Sim } from '../../../src/sim/index';
@@ -29,7 +33,15 @@ import { relicTags } from '../../../src/ui/card-lines';
 import { freshRunUi } from '../../../src/ui/flow';
 import { COMMITTED } from '../../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { widths } from '../../../src/ui/own-words';
 import { carried } from './g2-kit';
+
+/** Told true, no picture has a shape: the binder turns none (test 5). */
+const shapeless = vi.hoisted(() => ({ on: false }));
+vi.mock('../../../src/ui/item-shapes', async (real) => {
+  const shapes = await real<typeof import('../../../src/ui/item-shapes')>();
+  return { ...shapes, tallnessOf: (id: string): number | null => (shapeless.on ? null : shapes.tallnessOf(id)) };
+});
 
 const FIRST = 1;
 const SEED = 1;
@@ -94,7 +106,23 @@ function roomIn(was: Held, field: LayoutElement): number[] {
   return [left, top, field.box![W]! - left - right, field.box![H]! - top - foot];
 }
 
-function boundWith(file: LayoutFile, sim: Sim, item: DataId, rank: number): (Held | null)[] {
+/** The way from a list down to an element: every element that holds it, the outermost first, and itself last. */
+function wayTo(list: readonly LayoutElement[], to: LayoutElement): LayoutElement[] {
+  for (const el of list) {
+    if (el === to) return [el];
+    const under = wayTo(kids(el), to);
+    if (under.length > 0) return [el, ...under];
+  }
+  return [];
+}
+/** A point turned about the origin by degrees clockwise on the page (y grows downward: the layouts' `rotate`). */
+function turnedBy(at: readonly [number, number], degrees: number): [number, number] {
+  const by = (degrees * Math.PI) / (QUARTER_TURN + QUARTER_TURN);
+  return [at[X] * Math.cos(by) - at[Y] * Math.sin(by), at[X] * Math.sin(by) + at[Y] * Math.cos(by)];
+}
+
+interface Bound { elements: LayoutElement[]; held: (Held | null)[] }
+function boundWith(file: LayoutFile, sim: Sim, item: DataId, rank: number): Bound {
   const state = structuredClone(sim.state);
   const overlay = chestOf(state)!;
   const pattern = overlay.places.find((p) => p.kind === 'rank')!;
@@ -103,12 +131,13 @@ function boundWith(file: LayoutFile, sim: Sim, item: DataId, rank: number): (Hel
   overlay.places = Array.from({ length: rows.length }, (): ChestPlace => ({ ...pattern, item, rank }));
   overlay.count = overlay.places.length;
   bind(elements, { screen: SCREEN, state, ui: freshRunUi(), file });
-  return rows.map((row) => (row.hidden === true ? null : heldIn(row)));
+  return { elements, held: rows.map((row) => (row.hidden === true ? null : heldIn(row))) };
 }
 
 describe('the picture\'s field of a chest\'s card', () => {
   const sim = firstChest();
   const all = pays();
+  beforeAll(async () => { await widths(); });
 
   it('the data and the carried files give what this file reads: fields in rows, the kit\'s row of the field, a picture of every item paid', () => {
     expect(FILES.length).toBeGreaterThan(0);
@@ -131,7 +160,7 @@ describe('the picture\'s field of a chest\'s card', () => {
     const told: string[] = [];
     let fields = 0;
     for (const c of FILES) for (const pay of [all[0]!, all[all.length - FIRST]!]) {
-      boundWith(c.file, sim, pay.item, pay.rank).forEach((now, i) => {
+      boundWith(c.file, sim, pay.item, pay.rank).held.forEach((now, i) => {
         const was = c.held[i];
         if (now === null || was === null || was === undefined) return;
         fields += FIRST;
@@ -146,31 +175,81 @@ describe('the picture\'s field of a chest\'s card', () => {
     expect(fields).toBeGreaterThan(0);
   });
 
-  it('A WEAPON WHOSE PICTURE IS TALLER THAN THE MEASURE LIES ON ITS SIDE in a field broader than high, in the very room an upright picture has; every other picture stands as the file lays it; no relic is turned', () => {
+  it('A WEAPON WHOSE PICTURE IS TALLER THAN THE MEASURE LIES ON ITS SIDE in a room broader than high: its own shape, inside the room, on the room\'s middle, with the card\'s turn on a card of the fan; every other picture stands as the file lays it; no relic is turned', () => {
     const told: string[] = [];
-    const turned = new Set<string>();
+    const lain = new Set<string>();
     const stood = new Set<string>();
-    let seen = 0;
+    let [seen, fanned, windowed] = [0, 0, 0];
     for (const c of FILES) for (const pay of all) {
-      boundWith(c.file, sim, pay.item, pay.rank).forEach((now, i) => {
+      const bound = boundWith(c.file, sim, pay.item, pay.rank);
+      bound.held.forEach((now, i) => {
         const was = c.held[i];
         if (now === null || was === null || was === undefined) return;
         seen += FIRST;
         const at = `${c.name}, ${pay.item}, ${now.art.name}`;
         const room = roomIn(was, now.field);
-        const broad = room[W]! > room[H]! + NEAR;
-        const lies = !isRelic(pay.item) && tallness(pay.item) > ON_SIDE && broad;
-        const want = lies ? [room[X]! + (room[W]! - room[H]!) / HALVES, room[Y]! + (room[H]! - room[W]!) / HALVES, room[H]!, room[W]!] : room;
-        if (!want.every((v, n) => Math.abs(v - now.art.box![n]!) < NEAR)) told.push(`${at}: stands at [${now.art.box!.join(', ')}], ${lies ? 'on its side' : 'upright'} it has [${want.join(', ')}]`);
-        if ((now.art.rotate ?? 0) !== (lies ? QUARTER_TURN : 0)) told.push(`${at}: turned by ${String(now.art.rotate)}`);
-        if (lies) turned.add(pay.item);
-        else if (isRelic(pay.item) && tallness(pay.item) > ON_SIDE && broad) stood.add(pay.item);
+        const above = wayTo(bound.elements, now.art).slice(0, -FIRST);
+        const holders = above.filter((el) => el.rotate !== undefined && Math.abs(el.rotate) > NEAR);
+        const cut = above.some((el) => el.clip !== undefined && el.clip !== false);
+        const tall = !isRelic(pay.item) && tallness(pay.item) > ON_SIDE && room[W]! > room[H]! + NEAR;
+        const lies = tall && !cut && holders.length <= FIRST;
+        if (tall && cut) windowed += FIRST;
+        if (isRelic(pay.item) && tallness(pay.item) > ON_SIDE && room[W]! > room[H]! + NEAR) stood.add(pay.item);
+        const box = now.art.box!;
+        if (!lies) {
+          if (!room.every((v, n) => Math.abs(v - box[n]!) < NEAR)) told.push(`${at}: stands at [${box.join(', ')}], the file gives it [${room.join(', ')}]`);
+          if ((now.art.rotate ?? 0) !== 0) told.push(`${at}: turned by ${String(now.art.rotate)}`);
+          return;
+        }
+        lain.add(pay.item);
+        const holder = holders[0];
+        if (holder !== undefined) fanned += FIRST;
+        if (Math.abs((now.art.rotate ?? 0) - (holder?.rotate ?? 0) - QUARTER_TURN) > NEAR) told.push(`${at}: turned by ${String(now.art.rotate)} on a card turned by ${String(holder?.rotate ?? 0)}`);
+        // Lying, the picture is as long as its box is high and as high as its box is wide.
+        const [long, high] = [box[H]!, box[W]!];
+        if (Math.abs(long / high - tallness(pay.item)) > NEAR) told.push(`${at}: a box of ${high} by ${long}, the picture is ${tallness(pay.item)} as high as wide`);
+        if (long > room[W]! + NEAR || high > room[H]! + NEAR) told.push(`${at}: lying it is ${long} by ${high} in a room of ${room[W]!} by ${room[H]!}`);
+        if (Math.abs(long - room[W]!) > NEAR && Math.abs(high - room[H]!) > NEAR) told.push(`${at}: lying it is ${long} by ${high} and reaches the room of ${room[W]!} by ${room[H]!} on no axis`);
+        // The middle: the room's, carried by the card's turn about the card's own middle where the card is turned.
+        const between = holder === undefined ? [] : above.slice(above.indexOf(holder) + FIRST);
+        const corner: [number, number] = holder === undefined ? [0, 0] : [-holder.box![W]! / HALVES, -holder.box![H]! / HALVES];
+        for (const el of between) { corner[X] += el.box![X]!; corner[Y] += el.box![Y]!; }
+        const want = turnedBy([corner[X] + room[X]! + room[W]! / HALVES, corner[Y] + room[Y]! + room[H]! / HALVES], holder?.rotate ?? 0);
+        const has = [corner[X] + box[X]! + box[W]! / HALVES, corner[Y] + box[Y]! + box[H]! / HALVES];
+        if (Math.abs(want[X] - has[X]!) > NEAR || Math.abs(want[Y] - has[Y]!) > NEAR) told.push(`${at}: its middle at [${has.join(', ')}] from the card's, the room's is carried to [${want.join(', ')}]`);
       });
     }
     expect(told.length, told.slice(0, 20).join('\n')).toBe(0);
     expect(seen).toBeGreaterThan(0);
-    // The data holds both: a weapon that lies somewhere, a relic as tall that stands in a broad field.
-    expect(turned.size).toBeGreaterThan(0);
+    // The data and the files hold each case: a weapon that lies, one on a card of the fan, a relic as tall that
+    // stands in a broad room, and a tall weapon in a window that cuts.
+    expect(lain.size).toBeGreaterThan(0);
+    expect(fanned).toBeGreaterThan(0);
     expect(stood.size).toBeGreaterThan(0);
+    expect(windowed).toBeGreaterThan(0);
+  });
+
+  it('NO CARD CHANGES ITS SIZE AND NOTHING MOVES: with no picture turned at all, every box but the picture\'s own is where it is with the turn', () => {
+    const tall = all.filter((pay) => !isRelic(pay.item) && tallness(pay.item) > ON_SIDE);
+    expect(tall.length).toBeGreaterThan(0);
+    const told: string[] = [];
+    let [boxes, moved] = [0, 0];
+    for (const c of FILES) for (const pay of tall) {
+      const turned = boundWith(c.file, sim, pay.item, pay.rank);
+      shapeless.on = true;
+      const plain = ((): Bound => { try { return boundWith(c.file, sim, pay.item, pay.rank); } finally { shapeless.on = false; } })();
+      const arts = new Set(turned.held.filter((h) => h !== null).map((h) => h!.art));
+      const [a, b] = [[...each(turned.elements)], [...each(plain.elements)]];
+      if (a.length !== b.length) { told.push(`${c.name}, ${pay.item}: ${a.length} elements with the turn, ${b.length} without`); continue; }
+      a.forEach((el, n) => {
+        const other = b[n]!;
+        if (arts.has(el)) { if (el.rotate !== undefined) moved += FIRST; return; }
+        boxes += FIRST;
+        if (el.name !== other.name || JSON.stringify(el.box) !== JSON.stringify(other.box) || el.rotate !== other.rotate || el.hidden !== other.hidden) told.push(`${c.name}, ${pay.item}, ${el.name}: [${String(el.box)}] with the turn, ${other.name} [${String(other.box)}] without`);
+      });
+    }
+    expect(told.length, told.slice(0, 20).join('\n')).toBe(0);
+    expect(boxes).toBeGreaterThan(0);
+    expect(moved).toBeGreaterThan(0);
   });
 });
