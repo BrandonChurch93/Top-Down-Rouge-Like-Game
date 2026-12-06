@@ -4,6 +4,7 @@
   "size": {
     "px": 549,
     "L": 0.7,
+    "closer": "field_zoom_start",
     "pick": "game-plan/BALANCE-feel.md l.236: Light, drawn length 0.70 L, and no setting holds it; 549 px is EN1-2's length, nose to tail tip, on the approved sheet, to which cut-keys.py scales every key. A hound is longer than it is tall, so the length is taken and not the height (l.158 words the same 0.70 L as a height); on the approved sheet the Boar Raider's 426 px for 0.55 L give this hound 0.71 L by the same rule. tests/world/bodies/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
   },
   "anchor": [

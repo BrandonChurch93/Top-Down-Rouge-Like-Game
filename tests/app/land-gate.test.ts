@@ -57,10 +57,10 @@ describe('R119: the press that starts a level waits for the land', () => {
     expect(core.asking()).toBe(true);
     expect(core.state()).toBeNull();
     expect(core.store.runsStarted()).toBe(runs);
-    // The screen before stays, and nothing of it takes a press: no second asking, no way back, no step.
+    // The screen before stays, and nothing of it takes a press: no second asking, no step. (The way back out of
+    // the wait is the ruling of Dec 6, 2026, 7:23 AM MT: tests/app/wait-back.test.ts.)
     expect(core.screen()).toEqual(before);
     expect(core.act(RIDE)).toBe('none');
-    expect(core.act(BACK)).toBe('none');
     expect(asked).toHaveLength(1);
     expect(core.frame(1 / stepHz())).toBe(0);
   }, RIDES_LOOP_MS);
@@ -97,10 +97,9 @@ describe('R119: the press that starts a level waits for the land', () => {
       expect(core.act(TRY_AGAIN)).toBe('screen');
       expect(asked).toHaveLength(n);
       expect(asked[n - 1]).toBe(FIRST(core));
-      // While it is asked the plate stays and takes no press.
+      // While it is asked the plate stays and takes no press but the way back (tests/app/wait-back.test.ts).
       expect(core.screen().id).toBe(LAND_REFUSED);
       expect(core.act(TRY_AGAIN)).toBe('none');
-      expect(core.act(BACK)).toBe('none');
       core.landAnswer(false);
       expect(core.screen().id).toBe(LAND_REFUSED);
     }

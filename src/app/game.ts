@@ -8,7 +8,7 @@ import type { SceneStandIn } from '../contracts/level-scene';
 import { createStage, finish } from '../core/renderer';
 import type { Stage } from '../core/renderer';
 import { noInsets } from '../core/window';
-import { levelId, optionOn } from '../sim/contract/index';
+import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar } from '../ui/compose';
@@ -36,7 +36,7 @@ import { referenceWindow } from '../ui/window-rule';
 import type { Family, Rect } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
-import { createCore, SETTINGS } from './core';
+import { BACK, createCore, SETTINGS } from './core';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
@@ -70,8 +70,8 @@ import { choicesOf } from './store';
 import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
-import { cuedOf, failedPacks, timeOf, WorldBoot } from './world';
-import type { NamesCued, TakesFlashing, TakesGuideArrows, TakesQuality, WorldReport } from './world';
+import { cuedOf, failedPacks, tellSinceEnd, timeOf, WorldBoot } from './world';
+import type { NamesCued, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
 export interface AppGame extends Game {
@@ -400,6 +400,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!takes(next, () => { lackingKey = key; }, () => { if (lackingKey === key) lackingKey = null; })) return false;
     if (!firstLaid) {
       firstLaid = true;
+      // THE LAND IS ASKED AS SOON AS THE TITLE STANDS (the lead's ruling of Dec 6, 2026, 6:58 AM MT: "beside the
+      // ride's rows of the kit and before the menus' rows. Which land: the one the save's Resume names, else
+      // land 1"): the door's warming (src/app/world.ts `warm`), before the kit is told to fetch its rest.
+      // PICK (the same ruling; game-plan/GAME-PLAN-exact-rules.md l.145, I3): Resume is on no road yet
+      // (src/app/core.ts `account`), so every save's land is land 1's first level, the level of a first ride.
+      world.warm(firstRideStart(core.data).level);
       void kit.rest?.();
       world.common();
       void everyBar();
@@ -424,6 +430,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
   // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
   // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
+  /** The askings of a land so far: the last is the one whose answer the press that stands waits for. */
+  let landAsk = 0;
   const asksLand = (level: string, control: string | null = null): void => {
     // With the land, the layouts the ride can show and the widths' table (O1392, point 1): the ride begins when
     // all of it stands, and where the layouts do not come it does not begin (src/app/forms.ts, PICK 3).
@@ -460,8 +468,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // the ride's rows go and a land's sheets are not on their way into the card together. Where the kit is
     // whole, as at every press after the first screens, the land is asked in the press's own step, as before.
     const whole = twoParts && kit.whole?.() === false ? (kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
-    const land = whole === null ? world.ask(level) : whole.then(() => world.ask(level));
-    const asked = Promise.all([land, formed, pictured]).then(([stands, held]) => core.landAnswer(stands && held));
+    // The land is the press's until the layouts and the ride's pictures have answered too (src/app/world.ts
+    // `ask`, `beside`): a land that answers first is not let go by the pictures painted meanwhile (`paint`:
+    // no ride stands) and is entered once (the lead's YES of Dec 6, 2026, 5:52 AM MT, finding (2)).
+    const beside = Promise.all([formed, pictured]);
+    const land = whole === null ? world.ask(level, beside) : whole.then(() => world.ask(level, beside));
+    // THE WAY BACK OUT OF THE WAIT (src/app/core.ts `act`; the lead's ruling of Dec 6, 2026, 7:23 AM MT: "Escape
+    // or the back control returning to the Title with the load going on behind"): what was asked for here goes
+    // on coming after the way back, and its answer is no answer to a press made after it: each asking answers
+    // its own press alone (`landAsk`).
+    const mine = ++landAsk;
+    const asked = Promise.all([land, formed, pictured]).then(([stands, held]) => { if (mine === landAsk) core.landAnswer(stands && held); });
     pending.add(asked);
     void asked.finally(() => pending.delete(asked));
   };
@@ -850,6 +867,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     tellFlashing();
     tellArrows();
     tellDisplay();
+    // The steps since the run's end, for the knight's fall (the lead's ruling of Dec 6, 2026, 7:39 AM MT;
+    // src/app/core.ts `sinceEnd`): told before each drawing; null while the run lives or none stands.
+    tellSinceEnd(scene as TakesSinceEnd, core.sinceEnd());
     const shown = state !== null && !world.entering();
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
@@ -1041,6 +1061,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     return null;
   }
+  /** True where the point lies on the way back the marked screen shows while its land is asked for (`layTaken`). */
+  function waitBackAt(p: { x: number; y: number }): boolean {
+    refresh();
+    if (taken === null || !core.asking() || composed === null) return false;
+    return composed.controls.some((c) => c.id === BACK && c.enabled && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height);
+  }
   const onPointerDown = (e: PointerEvent): void => {
     if (!core.pressed()) return;
     lastDevice = 'pointer';
@@ -1054,6 +1080,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (byMouse) { mouse.at = p; mouse.out = false; }
     // A press of the mouse that steers is the ride's device from the press on (the press of Ride itself, on the route by the mouse alone).
     if (byMouse && mouseSteers()) core.setRideDevice(mouseHolds() ? 'mouse_hold' : 'mouse_point');
+    // THE WAY BACK OF THE WAIT, by a finger or the mouse (src/ui/press-taken.ts `TAKEN_BACK`): the arrow laid
+    // where the cog stood is the one thing of the marked screen that takes a press, and only while its land is
+    // asked for. The keys' focus is given nothing there, so a second Enter in the wait still takes nothing.
+    if (waitBackAt(p)) { core.act(BACK); e.preventDefault(); return; }
     const list = scrollUnder(p);
     // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
     // and the list is dragged (LEAD-RULINGS.md l.391, LR304).

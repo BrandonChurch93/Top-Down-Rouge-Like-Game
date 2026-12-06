@@ -1594,7 +1594,10 @@ function seedPatch(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
     // The word of its footprint, its maker's to write: "a patch that slows (an effect) carries 'patch' all the
     // same" (the contract's types.ts, DANGER_MARK_KINDS; the lead's ruling of Dec 5, 2026, 7:52 AM MT: the
     // Briar Snags and the Hex-Cross Root Glyph are patches). One patch is its cast alone: no group.
-    mark: { kind: 'patch', shape: { kind: 'circle', x: p.x, y: p.y, r: patch.r }, from: tick },
+    // T52: the word is the card's own (./cards.ts `Patch.word`): 'patch' for the Briar Snag, 'patch.cross' for
+    // the Witch's glyph alone, a word of the patch's family (the contract's marks.ts, markFamilyOf) on the same
+    // disc, so a reader that knows the family alone reads the patch it read before.
+    mark: { kind: patch.word, shape: { kind: 'circle', x: p.x, y: p.y, r: patch.r }, from: tick },
     own: { elite: true, form: 'patch', harm: false, g: 0, flock: 0, m: { k: 'stand' }, patch: patch.of, stays: true, body: e.body, ...(patch.rule ? { rule: patch.of } : { cast: bag.cast }), ...(follow ? { place: true } : {}) },
   };
   const h = follow ? follow(e, init) : addHazard(state, init);
