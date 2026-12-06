@@ -94,6 +94,49 @@ export function stripWords<F extends { elements: LayoutElement[] }>(file: F, cle
   return laid === null ? file : { ...file, elements: laid };
 }
 
+/** The plate of a stat of Victory and of Defeat (its time, its kills, its level): the part its files name. */
+export const STAT_PLATE = 'plate.stat';
+const isWord = (el: LayoutElement): boolean => el.text !== undefined || el.text_key !== undefined || el.name_id !== undefined;
+
+/**
+ * A file's top row with the words of its stats' plates in the middle of the room right of the icon (the lead's
+ * ruling of Dec 5, 2026, 11:52 PM MT, (2): "the stat plates cured in the same child (label and figure in the
+ * middle of the room right of the icon)"). A stat's plate holds, as its own children, its icon, then its rule,
+ * its label and its figure. THE ROOM: across, from the end of the last child before the words that is not a
+ * word (the icon, or its rule) to the plate's inner right edge (`clearOf`). The words are moved as one, by one
+ * length, so the middle of their ink stands at the room's middle: their ink runs from the first ink of a word
+ * set from the left (`sidesOf`: how far into its letters a word's ink begins and how far before their end it
+ * ends, in the file's units; its box's own edge where that is not told, or the word is not set from that side)
+ * to the last ink of a word set from the right. Where the words stand on one row, each is put with its box's
+ * middle at the plate's middle up and down (the composer then sets it there by its capitals). No word is made
+ * wider or narrower. A plate with no icon of its own, or one the register tells no inner edges of, is as carried.
+ */
+export function statWords<F extends { elements: LayoutElement[] }>(file: F, clearOf: (part: LayoutElement, box: Rect) => Clear | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null): F {
+  let laid: LayoutElement[] | null = null;
+  file.elements.forEach((plate, at) => {
+    const own = boxOf(plate);
+    const kids = plate.children;
+    if (plate.part !== STAT_PLATE || own === null || kids === undefined) return;
+    const words = kids.map((kid, index) => ({ kid, index, box: boxOf(kid) })).filter((w): w is { kid: LayoutElement; index: number; box: Box } => isWord(w.kid) && w.box !== null);
+    const others = kids.filter((kid) => !isWord(kid) && boxOf(kid) !== null);
+    const clear = clearOf(plate, { x: 0, y: 0, width: own[2], height: own[3] });
+    if (words.length === 0 || !others.some((kid) => kid.icon !== undefined) || clear === null || clear.kind !== 'plate') return;
+    const first = Math.min(...words.map((w) => w.box[0]));
+    const start = Math.max(clear.left, ...others.map((kid) => boxOf(kid)!).filter((b) => b[0] + b[2] <= first).map((b) => b[0] + b[2]));
+    const end = own[2] - clear.right;
+    const from = Math.min(...words.map((w) => w.box[0] + (w.kid.align === 'left' ? sidesOf(w.kid)?.left ?? 0 : 0)));
+    const to = Math.max(...words.map((w) => w.box[0] + w.box[2] - (w.kid.align === 'right' ? sidesOf(w.kid)?.right ?? 0 : 0)));
+    if (!(end > start)) return;
+    const dx = (start + end) / HALF - (from + to) / HALF;
+    const oneRow = words.every((w) => words.every((other) => rowsMeet(w.box, other.box)));
+    const moved = kids.slice();
+    for (const w of words) moved[w.index] = { ...w.kid, box: [w.box[0] + dx, oneRow ? (own[3] - w.box[3]) / HALF : w.box[1], w.box[2], w.box[3]] };
+    laid ??= file.elements.slice();
+    laid[at] = { ...plate, children: moved };
+  });
+  return laid === null ? file : { ...file, elements: laid };
+}
+
 /** Where a word's ink stands in its letters, in px at the word's size: how far after the first letter's start it begins, how far before the last letter's end it ends, and how high its capitals and figures stand over the baseline. */
 export interface WordInk { left: number; right: number; caps: number }
 interface FaceInk { caps: number; sides: Record<string, [number, number] | undefined> }

@@ -8,7 +8,7 @@
 // WHAT IS READ: every carried file of the thirteen folders of the interface of a ride, in the four windows at
 // every Text size, as carried (the record's own values).
 // WHAT IS JUDGED: a word drawn on one line, set in the middle of its box, whose box stands in the middle, up and
-// down, of a part drawn under it (its plate: a button, a pill, a tab, a key's cap, a strip, a bar).
+// down, of a part drawn under it (its plate: a button, a pill, a tab, a key's cap, a strip, a bar's track).
 // WHAT IS NOT, each class counted by its name below (`NOT_JUDGED`).
 // HOW THE INK IS READ (Node has no canvas): as tests/ui/strip-centred.test.ts reads it: the composer's own item,
 // the painter's own sums of where a word's canvas is put (src/ui/paint.ts `lineBox`, `wordPlace`;
@@ -140,7 +140,8 @@ beforeAll(async () => {
         if (!/[\p{L}\p{N}]/u.test(item.text)) { left.dash += 1; continue; }
         if (item.valign !== 'middle') { left.edge += 1; continue; }
         if (item.icon?.side === 'top') { left.top += 1; continue; }
-        // The plate: the last part drawn under the word that holds its middle and whose own middle, up and down, the word's box shares.
+        // The plate: of the parts drawn under the word that hold its middle, the one whose own middle, up and down, the
+        // word's box shares most nearly (a figure on a bar stands on the bar's track and on its fill: the track is its plate).
         const unit = item.unit!;
         const mid = { x: midX(item.rect), y: midY(item.rect) };
         let under = -1;
@@ -149,7 +150,8 @@ beforeAll(async () => {
           const it = items[i]!;
           if (it.kind === 'text' || (it.piece === undefined && it.fill === null) || !holds(it.rect, mid.x, mid.y)) continue;
           under = i;
-          if (Math.abs(midY(it.rect) - mid.y) <= QUARTER_PT * unit + HAIR_PX) on = i;
+          const off = Math.abs(midY(it.rect) - mid.y);
+          if (off <= QUARTER_PT * unit + HAIR_PX && (on < 0 || off <= Math.abs(midY(items[on]!.rect) - mid.y))) on = i;
         }
         if (under < 0) { left.bare += 1; continue; }
         const below = items[under]!;
