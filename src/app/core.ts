@@ -8,7 +8,11 @@ import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
 import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
 import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
-import { redrawDim } from '../ui/binders/chest';
+import { redrawDim, spareGold } from '../ui/binders/chest';
+import { showData } from './chest-show/data';
+import { asked as showAsked, begin as showBegin, moved as showMoved, skipped as showSkipped } from './chest-show/player';
+import type { Opening as ShowOpening, Player as ShowPlayer, Settings as ShowSettings } from './chest-show/player';
+import type { Cue as ShowCue } from './chest-show/index';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
 import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
 import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
@@ -441,6 +445,15 @@ export function createCore(options: CoreOptions): Core {
   const formsOf = (family: Family, now: boolean): FormsState => options.forms?.(family, store.textSizePct(), now) ?? 'held';
   /** A Skip pressed on a chest's reveal that the rules have not taken yet. */
   let skipOwed = false;
+  /**
+   * The chest's show (kit/addenda/030, rule 1: "The show is the app's ... The app counts the show in the steps of
+   * the page's loop ... It is in no save"): the part that plays, on the show's own player (./chest-show/player.ts),
+   * held from the step of the rules' event until the chest is gone. `reveal`: it stands over the rules' stage
+   * `reveal`. `owed`: the cues of the decision an end by the rules' skip comes to, sent on the step the rules
+   * take it. `arm`: the steps the summary drawn by the app's own end still takes no press (rule 7).
+   */
+  let chestShow: { chestId: number; reveal: boolean; player: ShowPlayer; owed: readonly ShowCue[]; arm: number } | null = null;
+  const showOf = showData();
   /** While the step of `away` runs: where its checkpoint's reason is kept, in place of the save's `checkpoint`. */
   let leaving: { why: string | null } | null = null;
   /** What `away` gave last, until the rules step again by any other road. */
@@ -629,6 +642,7 @@ export function createCore(options: CoreOptions): Core {
     carry = 0;
     relay = null;
     skipOwed = false;
+    chestShow = null;
     bar = barMemoAtStart(data.level(start.level).fights);
     cues.reset();
     rowsUnder.reset();
@@ -1147,7 +1161,7 @@ export function createCore(options: CoreOptions): Core {
     // card_input_delay_s: the rules take no press on an overlay before its inputFrom; the app sends none.
     if (run.gateTick < overlay.inputFrom) {
       // But the Skip of a chest's reveal is kept for the tick the guard is over (the ruling under the chest's branch below).
-      if (overlay.kind === 'chest' && overlay.stage === 'reveal' && control === 'run.chest.skip') { skipOwed = true; return 'input'; }
+      if (overlay.kind === 'chest' && overlay.stage === 'reveal' && control === 'run.chest.skip') { showSkip(); return 'input'; }
       return 'none';
     }
     // The FALLEN prompt: RISE and FALL are the rules' own input; Back is no control of it (src/ui/binders/revive_prompt.ts).
@@ -1188,7 +1202,9 @@ export function createCore(options: CoreOptions): Core {
       // so the press is kept and sent by step() at the first tick the guard is over.
       if (overlay.stage === 'reveal') {
         if (control !== 'run.chest.skip') return 'none';
-        skipOwed = true;
+        // Addendum 030, rule 8: the Skip is told to the show, which ends on the next step counted and owes the
+        // rules their skip then; with no show counted the skip is owed at once, as before.
+        showSkip();
         return 'input';
       }
       if (overlay.stage === 'choice') {
@@ -1203,6 +1219,20 @@ export function createCore(options: CoreOptions): Core {
       // The reveal of the change the chest made (kit/addenda/012 rule 9; SCREENS-run.md l.633, l.677): Skip lands
       // on the card at rest and CONTINUE there leaves it. Neither is an input of the rules (exact-rules D7:
       // "Continue from the reveal is visual only"), and nothing else is taken while it stands: it never collects.
+      // The part of the show after Not now stands over the rules' summary (addendum 030, rules 6 to 8: "no press
+      // on the show reaches the rules ... On the part after Not now the Skip is the app's own, as on a change's
+      // reveal: it ends the show and sends the rules nothing"), and the summary its own end draws arms only
+      // after card_input_delay_s counted by the app (rule 7).
+      // PICK (rule 8 names no guard for this Skip): as on a change's reveal, a press inside the rules' guard
+      // after the choice is dropped by the line above the overlays, and one after it is taken at once.
+      if (chestShow !== null && chestShow.chestId === overlay.chestId) {
+        if (!chestShow.player.over) {
+          if (control !== 'run.chest.skip') return 'none';
+          chestShow.player = showSkipped(chestShow.player);
+          return 'screen';
+        }
+        if (chestShow.arm > 0) return 'none';
+      }
       const reveal = revealNow(state);
       if (reveal !== null) {
         const next = pressReveal(reveal, control);
@@ -1251,6 +1281,117 @@ export function createCore(options: CoreOptions): Core {
     const length = REVEAL_MOMENTS[next.step];
     ui.reveal = next;
     ui.revealLeft = atRest(next) || length === undefined ? 0 : ticksOf(data.number(length));
+  }
+
+  /** The three settings the chest's show reads, as they stand: the two the rules hold as logged, and Flashing, true for its row's first word alone. */
+  function showSettings(state: State): ShowSettings {
+    const row = settingRow(FLASHING);
+    return {
+      quickChests: optionOn(state, data, 'quickChests'),
+      reduceMotion: optionOn(state, data, 'reduceMotion'),
+      flashing: row !== null && row.kind === 'choice' && choiceAt(row, flashingWord()) === 0,
+    };
+  }
+
+  /** A Skip pressed on a chest's reveal: told to the show that counts; with none, owed to the rules at once. */
+  function showSkip(): void {
+    if (chestShow !== null && !chestShow.player.over) chestShow.player = showSkipped(chestShow.player);
+    else skipOwed = true;
+  }
+
+  /**
+   * One asking of the show's player (kit/addenda/030; ./chest-show/player.ts, "asked once each counted step"):
+   * its cues are sent, the screen is given the part that stands (src/ui/flow.ts, RunUi.chestShow: the binder's
+   * ShowAt and the part its `showMoment` takes), and on the step the part ends what follows is done. An end by
+   * the rules' skip (rule 7: "the app sends the `skip` it sends today for a player's Skip (`skipOwed`), so the
+   * rules go to their next stage and their own guard arms it") owes it, and the cues of the decision it comes
+   * to wait for the step the rules take it. The app's own end (after Not now) draws the summary at once and
+   * arms it by the app's count. An end that sends nothing (Quick Chests, a change picked) sends its cues.
+   * PICK (rule 10: "The rules' guard is longer than the fade ...: no press acts before the guard is over, and
+   * how the two meet is the app's builder's to lay"; and a ride played back, where the app sends no skip): a
+   * part that ended while the rules still stand on their `reveal` keeps its last word, so the last frame stands
+   * (the calm frame at the fade's end, a peak) until the rules go on.
+   */
+  function showAsk(state: State): void {
+    const show = chestShow;
+    if (show === null || show.player.over) return;
+    // The part begins on the settings as they stood at its event; one moved holds from the next step (rule 11).
+    const { player, now } = showAsked(show.player.step === 0 ? show.player : showMoved(show.player, showSettings(state)), showOf);
+    show.player = player;
+    for (const cue of now.cues) sounds.signal(cue);
+    if (now.moment !== null) {
+      const { name, place } = now.moment;
+      const gold = now.gold.word === 'none' ? null : now.gold.word === 'stops' || player.gold <= 0 ? 1 : (now.gold.figure ?? 0) / player.gold;
+      ui.chestShow = { part: name, locked: name === 'lock' && place !== null ? place + 1 : name === 'peak' ? player.ask.places : 0, gold };
+    }
+    const end = now.end;
+    if (end === null) return;
+    if (end.by === 'skip') { skipOwed = true; show.owed = end.cues; return; }
+    for (const cue of end.cues) sounds.signal(cue);
+    ui.chestShow = null;
+    show.arm = end.arm ?? 0;
+  }
+
+  /**
+   * The show's count before the rules' step (rule 1: "While Pause or a lost controller stands over it, its count
+   * stands too"; step() takes no step under a lost controller). A part's step 0 is asked on the step of its
+   * event (chestShowStep); every later step is asked here, before the rules', so that the skip of an end goes
+   * with the very step the part ends on and the next decision is drawn on it.
+   */
+  function showCount(state: State): void {
+    const show = chestShow;
+    if (show === null || state.run.pause !== null) return;
+    if (show.arm > 0) show.arm -= 1;
+    showAsk(state);
+  }
+
+  /**
+   * The chest's show after the rules' step (kit/addenda/030, rules 1 and 6): a part begins at the event
+   * `chestOpened`, and at a `chestChoice` (Not now: the rest of a plain chest, over the rules' summary; a change:
+   * nothing, its reveal plays as built, `revealStep`); it is gone with its chest.
+   * PICK (rule 1: "a ride restored into a chest whose stage is `reveal` begins the show at moment 1"): any chest
+   * that stands on `reveal` with no show held begins one, so a state restored or laid plays it from moment 1.
+   * PICK (exact-rules D7: a tap, Space, Enter, a click and controller A skip; a ride played back holds its own
+   * presses): where the rules leave `reveal` and the show had not ended, the press that did it is a Skip of the
+   * show (rule 8): it is told and asked on that step, so R004 sounds and what was sounding ends.
+   */
+  function chestShowStep(state: State, events: readonly SimEvent[]): void {
+    const open = state.run.overlay;
+    const chest = open !== null && open.kind === 'chest' ? open : null;
+    if (chest === null || (chestShow !== null && chestShow.chestId !== chest.chestId)) { chestShow = null; ui.chestShow = null; }
+    if (chest === null) return;
+    let begun: ShowOpening['chosen'] | null = null;
+    for (const event of events) {
+      if (event.type === 'chestOpened' && event.id === chest.chestId) begun = 'none';
+      if (event.type === 'chestChoice' && event.id === chest.chestId) begun = event.choice === null ? 'notNow' : 'change';
+    }
+    if (begun === null && chestShow === null && chest.stage === 'reveal') begun = 'none';
+    if (begun !== null) {
+      const settings = showSettings(state);
+      const ground = state.field.chests.find((c) => c.id === chest.chestId);
+      const opening: ShowOpening = {
+        places: chest.count,
+        ready: chest.choices.length > 0 || begun !== 'none',
+        chosen: begun,
+        // Rule 3: "the chest's whole gold (its base, and what its places pay where no rank is legal)".
+        gold: (ground?.baseGold ?? 0) + spareGold(chest),
+        ...settings,
+        // Quick Chests is the rules' word at the touch (src/sim/chests/index.ts): the stage the chest opened on says it.
+        quickChests: begun === 'none' ? chest.stage !== 'reveal' : settings.quickChests,
+      };
+      chestShow = { chestId: chest.chestId, reveal: chest.stage === 'reveal', player: showBegin(opening, showOf), owed: [], arm: 0 };
+      ui.chestShow = null;
+      showAsk(state);
+      return;
+    }
+    const show = chestShow;
+    if (show === null || !show.reveal || chest.stage === 'reveal') return;
+    // The rules left their `reveal`: the decision it came to is drawn on this step.
+    if (!show.player.over) { show.player = showSkipped(show.player); showAsk(state); }
+    for (const cue of show.owed) sounds.signal(cue);
+    show.owed = [];
+    show.reveal = false;
+    ui.chestShow = null;
   }
 
   /** The ends of a slider's groove, as shares of it: none and all. */
@@ -1404,6 +1545,8 @@ export function createCore(options: CoreOptions): Core {
       for (const name of OPTION_NAMES) if (optionOn(state, data, name) !== now[name]) changed[name] = now[name];
       if (Object.keys(changed).length > 0) bodies.push({ type: 'options', ...changed });
     }
+    // The chest's show counts this step (kit/addenda/030): its own end owes the rules the same skip, with no R004.
+    showCount(state);
     // A Skip pressed on a chest's reveal: sent when the rules' guard is over, and dropped when the reveal is gone.
     if (skipOwed) {
       const open = state.run.overlay;
@@ -1437,6 +1580,7 @@ export function createCore(options: CoreOptions): Core {
     }
     if (sim !== null && state.run.overlay !== hadOverlay) ui.handMode = 'pick';
     if (sim !== null) revealStep(state, report.events);
+    if (sim !== null) chestShowStep(state, report.events);
     // The Runner that got away is the event's alone (the fight's record is gone with it): kept for its notice.
     if (sim !== null) ui.gotAway = gotAwayOf(report.events, state, ui.gotAway);
     if (sim !== null) revealLoan(state);

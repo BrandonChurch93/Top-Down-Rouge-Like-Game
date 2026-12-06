@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadData } from './helpers.mjs';
-import { readAddendaSettings, AddendumSettingError } from '../lib/addenda.mjs';
+import { spawnSync } from 'node:child_process';
+import { readAddendaSettings, setAnewLines, AddendumSettingError } from '../lib/addenda.mjs';
 
 const settings = loadData('settings.json'), prov = loadData('provenance/settings.json'), manifest = loadData('MANIFEST.json');
 const names = Object.keys(settings).filter((n) => prov[n].source === 'addendum');
@@ -172,4 +173,35 @@ test('addenda: the reader stops by name when an addendum lays a setting again an
   const otherUnit = names.find((n) => settings[n].kind === settings[made.older].kind && settings[n].unitInValue !== settings[made.older].unitInValue);
   assert.ok(otherUnit, 'a setting of the same kind and another unit');
   stops(newer, made.text(made.names_, `- \`${made.older}\` = ${settings[otherUnit].raw}`), /changes its kind/);
+});
+
+// The lead's order of Dec 6, 2026, 11:42 AM MT (his pick: "the row of the later number wins and data:check names
+// both lines"): the run says, for every setting a newer addendum set anew, the older line and the newer line, each
+// with its file, its line and the value written there. The lines are made-up ones here and the manifest's own in
+// the run; no value of the game is typed.
+test('addenda: a setting set anew is said in one line with both files, both lines and both values written there', () => {
+  const files = {
+    'made/007-first.md': ['# first', '', '## The settings', '', '- `made_wait_s` = 1.5 s', '- `made_share` = 0.4'].join('\n'),
+    'made/009-second.md': ['# second, of addendum 007', '', '## The setting', '', '- `made_wait_s` = 2.0 s'].join('\n'),
+  };
+  const readMade = (p) => files[p] ?? null;
+  const anew = [{ name: 'made_wait_s', file: 'made/007-first.md', line: 5, by: { file: 'made/009-second.md', line: 5 } }];
+  assert.deepEqual(setAnewLines(anew, readMade), ['made_wait_s: made/007-first.md:5 1.5 s -> made/009-second.md:5 2.0 s']);
+  assert.deepEqual(setAnewLines([], readMade), []);
+  // a line that no longer reads as the setting's stops by name; nothing is said in its place
+  assert.throws(() => setAnewLines([{ ...anew[0], line: 6 }], readMade), (e) => e instanceof AddendumSettingError && /made\/007-first\.md line 6/.test(e.message) && /made_wait_s/.test(e.message));
+  assert.throws(() => setAnewLines([{ ...anew[0], by: { file: 'made/010-none.md', line: 5 } }], readMade), (e) => e instanceof AddendumSettingError && /made\/010-none\.md/.test(e.message));
+});
+
+test('addenda: node pipeline/data.mjs --check prints that line for every setting the manifest lists as set anew', () => {
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'pipeline/data.mjs'), '--check'], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const said = setAnewLines(manifest.counts.addendaSetAnew, read);
+  assert.equal(said.length, manifest.counts.addendaSetAnew.length);
+  assert.ok(said.length > 0);
+  const out = r.stdout.split('\n');
+  const head = out.findIndex((l) => l.startsWith('settings of an addendum that a newer addendum set anew: '));
+  assert.ok(head >= 0, 'the heading line of the settings set anew');
+  assert.equal(out[head], `settings of an addendum that a newer addendum set anew: ${said.length}`);
+  assert.deepEqual(out.slice(head + 1, head + 1 + said.length), said.map((l) => `  ${l}`));
 });
