@@ -4,6 +4,23 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## THE LEAD'S RULING ON THE TEETH (Dec 6, 2026, 5:23 AM MT; logged 5:25 AM MT)
+
+On MARKS 47b, looked at by him: the computer sheet whole (reduced), its row at 100 of 100 at the sheet's own
+pixels, eight moments of the computer's film; the phone sheet and the phone's film NOT looked at. "it reads at once
+as a line of pikes that will rise with a gap where he may stand; the soft sides hold."
+- (1) THE WORD teeth IS WIRED, T52: the contract builder names the word and its place on a lane's telling; the
+  lords builder writes it for Castellan Vane's Pike Wall alone; my hand-in for T52 follows the contract's sha, red
+  first on a state that carries the word, and a lane without the word is drawn px for px as today.
+- (2) PALE, not iron. (3) THE ROWS FROM THE GAP outward, as filmed. (4) YES: the blade's cure and its four tones
+  for the teeth (PICK 76 and the soft edge stand ruled).
+- My other three faults (the rows' centring, pikes or arrows, no tooth at 25 of 100 with Reduce Motion) go to
+  Phase 3's look sample; nothing more now. `patch.cross` and W2, F1, A6 stay in my order as before.
+- 5:24 AM MT, to the contract builder (low): what my painter reads today (a lane hazard's tell with `mark` exactly
+  'teeth'; 'stampede' on a row of kind hazard asks nothing of my painter); my pick 'teeth' in DANGER_MARK_KINDS; I
+  follow his sha.
+- His mail of 4:58 AM MT: my 78d619b5 is in T51's first head; the second cut about 5:45 AM; no child of mine.
+
 ## MARKS 47b (THE TEETH'S SIDES SOFT: the blade's cure on the teeth; the two sheets and the two films made anew; nothing wired) (Dec 6, 2026, 5:21 AM MT)
 
 The first fault I named on the teeth's sheet (MARKS 47: the slanting sides stepped at 300 percent), cured red first.
