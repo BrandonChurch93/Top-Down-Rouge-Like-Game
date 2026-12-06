@@ -440,6 +440,10 @@ export function createCore(options: CoreOptions): Core {
   // this core counts the moment. A card is the rules' own, kept by reference and never read by the player.
   const moments = options.handMoment === true;
   let handPlayer: HandPlayer<HandCard> = handStart();
+  // A RESULTS SCREEN RISES (kit/addenda/043; `CoreOptions.resultsRise`): the page steps since the first on which
+  // Defeat or Victory stood; null while none stands or this core counts none.
+  const rises = options.resultsRise === true;
+  let riseSteps: number | null = null;
   /** The device the page told last (setRideDevice); null until it has told one. */
   let deviceTold: RideDevice | null = null;
   /**
@@ -656,6 +660,7 @@ export function createCore(options: CoreOptions): Core {
     // A ride begun stands: no land is waited for any more and no plate stands (a tool's door may begin one over either).
     wanted = null; landAsked = false; plate = false;
     sinceEnd = null;
+    riseSteps = null;
     sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     ours = false;
     last = { start: structuredClone(start), capRow };
@@ -1506,6 +1511,28 @@ export function createCore(options: CoreOptions): Core {
     if (changeAsksPause(before, lay, windowSideChangeShare()) && sim.state.run.pause === null) held.push({ type: 'pause' });
   }
 
+  /**
+   * A RESULTS SCREEN RISES (kit/addenda/043, `RunFacts.resultsRise`), counted on every step of an ended run:
+   * rule 1, "counted from the first picture on which the screen stands: for Defeat when the death moment ends,
+   * for Victory where the plan opens it"; rules 2 and 3, the ground over `results_dim_s`, the panel over
+   * `results_panel_s`; rule 6, under Reduce motion both over `results_reduce_motion_fade_s` and no place moved.
+   * The shares are of time gone, none on the first picture, the whole at the length; the easing and the way
+   * are the binder's (src/ui/binders/results.ts `rise`). Both whole: no fact, the screen at rest (rule 4).
+   * PICK (rule 1 names the screen, not what stands over it): counted by the run's own screen (`runScreen`), so
+   * a screen opened from the results and closed again (Upgrades, l.174) comes back to results at rest.
+   */
+  function riseStep(state: State): void {
+    if (!rises) return;
+    const id = runScreen(state, ui).id;
+    if (id !== 'defeat' && id !== 'victory') { riseSteps = null; ui.resultsRise = null; return; }
+    riseSteps = riseSteps === null ? 0 : riseSteps + 1;
+    const calm = optionsNow().reduceMotion;
+    const steps = riseSteps;
+    const gone = (length: Parameters<typeof data.number>[0]): number => Math.min(1, steps / ticksOf(data.number(length)));
+    const [dim, panel] = calm ? [gone('results_reduce_motion_fade_s'), gone('results_reduce_motion_fade_s')] : [gone('results_dim_s'), gone('results_panel_s')];
+    ui.resultsRise = dim >= 1 && panel >= 1 ? null : { dim, panel, moves: !calm };
+  }
+
   /** True in the one step of a page going out of sight or giving its profile away: it passes a lost controller's freeze. */
   let passes = false;
   function stepThrough(): void {
@@ -1525,6 +1552,7 @@ export function createCore(options: CoreOptions): Core {
       if ((ui.deathMomentLeft ?? 0) > 0) ui.deathMomentLeft = ui.deathMomentLeft! - 1;
       // The scene's count (`Core.sinceEnd`): one a call, as the moment's, and on under the results.
       if (sinceEnd !== null) sinceEnd += 1;
+      riseStep(state);
       return false;
     }
     if (relay !== null) {
@@ -1614,6 +1642,8 @@ export function createCore(options: CoreOptions): Core {
         if (event.route === 'death' && sim !== null) ui.deathMomentLeft = Math.max(0, ticksOf(data.number('death_moment_s')) - 1);
       }
     }
+    // The step that ended the run lays Victory's first picture (and Defeat's, where no death moment stands before it).
+    if (sim !== null && state.run.end !== null) riseStep(state);
     if (sim !== null && state.run.overlay !== hadOverlay) ui.handMode = 'pick';
     if (sim !== null) revealStep(state, report.events);
     if (sim !== null) chestShowStep(state, report.events);

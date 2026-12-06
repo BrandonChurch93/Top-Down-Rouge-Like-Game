@@ -216,6 +216,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // moment's end, so no stored still depends on a time"; no line names the driven page): a driven page (a
     // still's, a film's) counts none, so a step its caller asks is a step of the rules and a hand stands at rest.
     handMoment: !driven,
+    // A RESULTS SCREEN RISES (kit/addenda/043): counted by the same page, for the same reason (a still of
+    // Defeat or Victory is the screen at rest, rule 4; `CoreOptions.resultsRise`).
+    resultsRise: !driven,
     ...(saves === undefined ? {} : { saves }), ...(dev.review === undefined ? {} : { review: dev.review }),
   });
   // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
