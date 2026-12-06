@@ -9,7 +9,7 @@
 import * as world from '../index';
 import * as bodies from '../bodies/index';
 import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
-import { behaviourAttackNumber, enemyAttackNumber, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import { behaviourAttackNumber, enemyAttackNumber, enemyCardNumber, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
 import type { BehaviourAttackCard, EnemyAttackCard } from '../../data/index';
 import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
@@ -31,6 +31,8 @@ import { SWING_KIND, hookSwing } from './swing';
 import type { HookLook, SwingFacts } from './swing';
 import { RALLY_LOOK, rallyAura } from './banner';
 import { KEGS, KEG_KIND, KEG_LOOKS, kegBlastLife, kegPainter } from './kegs';
+import { DEAD_FUSE_CARD, DEAD_FUSE_KIND, DEAD_FUSE_LOOKS, deadFuseLife, deadFusePainter } from './deadfuse';
+import type { DeadFuseFacts } from './deadfuse';
 import { STRAY_KIND, STRAY_LOOKS, coinDropTicks, coinLifeTicks, strayPainter } from './strays';
 import { GREAT_KIND, GREAT_LOOKS, greatBurstLife, greatPainter } from './great';
 import type { GreatFacts } from './great';
@@ -38,6 +40,8 @@ import type { StrayFacts } from './strays';
 import type { KegFacts } from './kegs';
 import { shotPainter } from './shots';
 import { pyreRing } from './pyre';
+import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
+import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { STONE_PART_SETTING, runeStone } from './stones';
 import { unbrokenWave } from './unbroken';
 import { shapeLines } from './weapons';
@@ -283,6 +287,8 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     unbrokenWave: (s) => unbrokenWave(book, s, settingNumber(BULWARK_PART_SETTING), proseNumber('w_bulwark_wave_from_L')),
     pyre: (s) => pyreRing(book, s, trailBandL(), settingNumber(FIREBALL_PART_SETTING)),
     stone: () => runeStone(book, settingNumber(STONE_PART_SETTING), ticksOf(1)),
+    hatchet: () => cinderHatchet(book, settingNumber(HATCHET_PART_SETTING), ticksOf(1), settingNumber('w_hatchets_speed_L_s') / ticksOf(1)),
+    glaive: () => rimeGlaive(book, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL()),
   }, effects, shapeFacts());
 }
 
@@ -419,6 +425,22 @@ export function kegBlastLifeTicks(): number {
 }
 
 /**
+ * What the Dead Fuse's pop needs of the game's numbers (deadfuse.ts, DeadFuseFacts), each read by name from the card
+ * (game-plan/ENEMIES-behaviours.md l.305, Strike, and l.307, Recovery: "0.35 s visual only").
+ */
+export function deadFuseFacts(): DeadFuseFacts {
+  return {
+    strikeTicks: Math.max(1, ticksOf(behaviourAttackNumber(DEAD_FUSE_CARD as BehaviourAttackCard, 'strike_s'))),
+    recoverTicks: Math.max(1, ticksOf(enemyCardNumber(DEAD_FUSE_CARD, 'Recovery', 'time_s'))),
+  };
+}
+
+/** The ticks the scene lists a Dead Fuse's pop for, on both of its looks (their `t` is the share of them that is spent, counted from the tick the pop goes off). */
+export function deadFuseLifeTicks(): number {
+  return deadFuseLife(deadFuseFacts());
+}
+
+/**
  * What the Great Barrel's painters need of the game's numbers (great.ts, GreatFacts), each read by name: the plan's
  * shadow of a shot; the ticks of the Great Barrel's strike (game-plan/ENEMIES-bosses.md l.411, Card Bo4 Strike).
  */
@@ -506,6 +528,12 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // and lays nothing, and the rules' own ring and lane stand as the scene draws them. The blast alone reads the
   // player's Effect brightness (kegs.ts, PICK K10); every keg reads the word of `flashing` off the sink itself.
   for (const look of KEG_LOOKS) paint(PACK, KEG_KIND, look, any, kegPainter(look, frameInfo, kegFacts, false, effects) as WorldPainter);
+  // The Dead Fuse's pop (deadfuse.ts; the lead's ruling of Dec 6, 2026, 5:39 AM MT: the flash and the grit under the
+  // bodies' feet, the puffs over the bodies). The two looks are the scene's when it lists them (kit/REQUESTS.md): on a
+  // tree before it no item carries them and the lines answer nothing. Named for the pack every land shares, as the
+  // kegs' lines are and for the same reason: the grit is the shared pack's, and where a land's pack holds no puff
+  // (lands 2 to 8 on this main) the smoke's painter lays nothing and the flash and the grit stand alone.
+  for (const look of DEAD_FUSE_LOOKS) paint(PACK, DEAD_FUSE_KIND, look, any, deadFusePainter(look, frameInfo, deadFuseFacts, effects) as WorldPainter);
   // The Camp Looter's stray coins and the leg of the Runner's knives from the hand to the root (strays.ts; the
   // lead's rulings of Dec 5, 2026, 3:14 PM and 3:36 PM MT). The two looks are the scene's from its T50 on: on a
   // tree before it no item carries them and the lines answer nothing. Named for the pack every land shares: the
@@ -534,7 +562,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
   paint(PACK, 'shot', any, any, shotPainter(frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + KEG_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + KEG_LOOKS.length + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
 }
 
 export { PART };

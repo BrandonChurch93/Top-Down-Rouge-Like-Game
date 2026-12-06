@@ -187,7 +187,11 @@ export function buildData(root, opt = {}) {
   const wordPicksWhere = 'pipeline/words.picks.tsv';
   let wordPicks;
   try {
-    wordPicks = readWordPicks({ path: wordPicksWhere, text: fs.readFileSync(path.join(root, wordPicksWhere), 'utf8') }, { ...words.strings, ...otherWords.strings }, new Set(Object.keys(words.rankCards)));
+    // the plan's own blanks that the game's strings fill (the pack list's blank is the packs' alone, as below)
+    const planBlanks = Object.fromEntries(Object.entries(words.placeholders)
+      .filter(([n]) => !String(words.provenance[`{${n}}`]?.filledFrom ?? '').includes(PACK_LIST_WORDS))
+      .map(([n, v]) => [n, { longest: v.longest, file: words.provenance[`{${n}}`].file, line: words.provenance[`{${n}}`].line }]));
+    wordPicks = readWordPicks({ path: wordPicksWhere, text: fs.readFileSync(path.join(root, wordPicksWhere), 'utf8') }, { ...words.strings, ...otherWords.strings }, new Set(Object.keys(words.rankCards)), planBlanks);
   } catch (e) { if (e instanceof WordPickError) throw new BuildError(e.message); throw e; }
   // The words an addendum of the kit lays (pipeline/addenda-words.where.tsv): one table in the text file's own form
   // under a heading of the addendum, read by the plan's own reader of a table of words. A key the plan or a pick

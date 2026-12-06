@@ -13,7 +13,7 @@ import { lookFor } from '../../../src/world/index';
 import meta from '../../../src/world/floors/frames.json';
 import { LANDS, paintFloors, paintGround, registerFloors, unregisterFloors } from '../../../src/world/floors/index';
 import { LAYERS, PACK, PART, TILE_L, UNDER, decals, deckOf, floor, keepShare, tiles, type FloorPart } from '../../../src/world/floors/layout';
-import { DECALS, DECK, KEEP, QUIET_TWIN } from '../../../src/world/floors/look';
+import { BASE_LAY, DECALS, DECK, KEEP, QUIET_TWIN } from '../../../src/world/floors/look';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { READ_MS, SUMS_MS } from './limits';
 
@@ -79,7 +79,23 @@ describe('the floor of LA1: the pictures and what the code knows of them', () =>
   it('is never drawn larger than it was painted, in any of the four windows', { timeout: SUMS_MS }, () => {
     for (const v of views) expect(meta.pxPerL, v.name).toBeGreaterThanOrEqual(v.pxPerL - 1e-6);
     expect(Math.max(...views.map((v) => v.pxPerL))).toBeCloseTo(meta.pxPerL, 4);
-    expect(TILE_L).toBeCloseTo(meta.frames.base.px[0] / meta.pxPerL, 5);
+    expect(meta.tileL).toBeCloseTo(meta.frames.base.px[0] / meta.pxPerL, 5);
+  });
+
+  // THE DENSER LAY (the lead's ruling of Dec 6, 2026, 7:23 AM MT): the base is laid at BASE_LAY.side (look.ts) of the
+  // side it was painted for. A test about the view: the start is read from the data, no figure of a view typed; it
+  // holds at a start of three quarters (the tile's px meet the sharpest window's one to one) and at a start of one
+  // (the tile is drawn smaller than it was painted).
+  it('the base is laid by the one figure of look.ts, and no window draws it larger than it was painted where the field starts', { timeout: SUMS_MS }, () => {
+    expect(BASE_LAY.side).toBeGreaterThan(0);
+    expect(BASE_LAY.side).toBeLessThanOrEqual(1);
+    expect(TILE_L).toBeCloseTo(BASE_LAY.side * meta.tileL, 9);
+    const start = settingNumber('field_zoom_start');
+    const painted = meta.frames.base.px[0];
+    // the screen's px one tile covers at the start of the field, in each window: no more than the tile's own
+    for (const v of views) expect((TILE_L * v.pxPerL) / start, v.name).toBeLessThanOrEqual(painted + 1e-3);
+    // and the figure is no smaller than that asks: the sharpest window draws the tile at its own px there, or smaller by the start alone
+    expect((TILE_L * Math.max(...views.map((v) => v.pxPerL))) / Math.min(start, 1)).toBeGreaterThanOrEqual(painted * Math.min(1, BASE_LAY.side / Math.min(start, 1)) - 1e-3);
   });
 });
 
@@ -131,7 +147,7 @@ describe('the base: one tile that repeats by itself, laid plainly in one layer, 
     }
     // The second join ends where it began, so the tile's own edge does not cut it.
     expect(Math.abs(join.rows[0]! - join.rows[join.rows.length - 1]!)).toBeLessThanOrEqual(1);
-    expect(TILE_L).toBeCloseTo(w / meta.pxPerL, 5);
+    expect(TILE_L).toBeCloseTo((BASE_LAY.side * w) / meta.pxPerL, 5);
   });
 });
 

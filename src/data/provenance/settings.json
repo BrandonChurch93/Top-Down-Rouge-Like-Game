@@ -626,6 +626,28 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "bar_lift_ease_steps": {
+    "file": "kit/addenda/039-a-small-bar-lifts-over-a-long-pose.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 14
+    }
+  },
+  "bar_lift_pose_steps": {
+    "file": "kit/addenda/039-a-small-bar-lifts-over-a-long-pose.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 14
+    }
+  },
   "behemoth.armour_break_open_s": {
     "also": [
       {
@@ -7271,6 +7293,28 @@
     "line": 166,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "hidden_hazard_marker_reach_L": {
+    "file": "kit/addenda/041-a-marker-for-a-hidden-danger-mark.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 15
+    }
+  },
+  "hidden_hazard_marker_share": {
+    "file": "kit/addenda/041-a-marker-for-a-hidden-danger-mark.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 15
+    }
   },
   "hierarch.align_every_s": {
     "also": [
