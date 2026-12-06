@@ -93,11 +93,19 @@ export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex'
  * `options` are gamePng's (the interface on or off, the alpha of the drawing).
  */
 export async function keepStill(page, file, options = {}) {
-  const bytes = pngBytes(await call(page, 'gamePng', options));
-  const size = pngSize(bytes);
+  const { png, ...still } = await stillBytes(page, options);
   mkdirSync(dirname(at(file)), { recursive: true });
-  writeFileSync(at(file), bytes);
-  return { file, bytes: bytes.length, sha256: sha256(bytes), ...size };
+  writeFileSync(at(file), png);
+  return { file, ...still };
+}
+
+/**
+ * One picture of the game as it stands, as the bytes of a PNG and written nowhere: { png, bytes, sha256,
+ * width, height }. For a clip, whose pictures go to the encoder as they come (tools/views.mjs, writeClip).
+ */
+export async function stillBytes(page, options = {}) {
+  const png = pngBytes(await call(page, 'gamePng', options));
+  return { png, bytes: png.length, sha256: sha256(png), ...pngSize(png) };
 }
 
 // A still with its list turned to its end (the lead's row for T53, Dec 6, 2026, 8:51 AM MT). The list is moved

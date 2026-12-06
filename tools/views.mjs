@@ -23,12 +23,12 @@
 //
 // The command fails (exit 1) when a view is not set, when its replay is refused, not found or not committed,
 // when the page does not meet the replay's checkpoints, or when a file could not be written.
-import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
-import { SCROLLS, afterEndSaid, call, keepStill, openGamePage, sha256, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
+import { SCROLLS, afterEndSaid, call, keepStill, openGamePage, pngSize, sha256, stillBytes, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
 import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
 import { raiseBook, raiseWords } from './lib/judged-ride.mjs';
 import {
@@ -45,10 +45,13 @@ const FRAMES = 'clip-frames';
  * is the encoder's own scale (lower is nearer the pictures); a picture with an odd side gets one line of
  * black, since this format holds even sides only. The pictures themselves are kept with --keep-frames.
  */
-const ENCODER = { program: 'ffmpeg', codec: 'libx264', pixels: 'yuv420p', quality: '18', even: 'pad=ceil(iw/2)*2:ceil(ih/2)*2' };
+export const ENCODER = { program: 'ffmpeg', codec: 'libx264', pixels: 'yuv420p', quality: '18', even: 'pad=ceil(iw/2)*2:ceil(ih/2)*2', picture: 'png', door: 'image2pipe' };
 
 const list = (value) => (typeof value === 'string' ? value.split(',').map((s) => s.trim()).filter(Boolean) : null);
 const fileHash = (path) => sha256(readFileSync(at(path)));
+/** The name of a clip's picture in its folder, by its place in the clip from 0. */
+const frameName = (k) => `frame-${String(k).padStart(5, '0')}.png`;
+const FRAME_NAMES = 'frame-%05d.png';
 
 /** Whether the machine has the encoder; the words of its version when it has. */
 export function encoderFound() {
@@ -56,12 +59,78 @@ export function encoderFound() {
   return r.status === 0 ? r.stdout.split('\n')[0] : null;
 }
 
-/** The pictures of a folder made into the clip. Throws with the encoder's last words when it fails. */
-function encode(framesDir, fps, file) {
-  const r = spawnSync(ENCODER.program, ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', at(framesDir, 'frame-%05d.png'),
-    '-vf', ENCODER.even, '-c:v', ENCODER.codec, '-pix_fmt', ENCODER.pixels, '-crf', ENCODER.quality, '-movflags', '+faststart', at(file)], { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`the encoder failed: ${(r.stderr || r.error?.message || '').trim().split('\n').slice(-2).join(' ')}`);
+/**
+ * The encoder's words for a clip. `from` is where its pictures come from: `{ folder }`, the files of a folder
+ * under the names above, or `{ door: true }`, one picture after another through the encoder's own door (its
+ * standard input). After the source the words are the same, so the clip is the same (held by
+ * tests/capture/clip-encode.test.ts).
+ */
+export function encoderWords(from, fps, file) {
+  const source = typeof from?.folder === 'string' ? ['-start_number', '0', '-i', at(from.folder, FRAME_NAMES)]
+    : from?.door === true ? ['-f', ENCODER.door, '-c:v', ENCODER.picture, '-i', '-'] : null;
+  if (source === null) throw new Error('The encoder\'s pictures come from a folder or the door.');
+  return ['-y', '-loglevel', 'error', '-framerate', String(fps), ...source,
+    '-vf', ENCODER.even, '-c:v', ENCODER.codec, '-pix_fmt', ENCODER.pixels, '-crf', ENCODER.quality, '-movflags', '+faststart', at(file)];
 }
+
+/**
+ * A clip written as its pictures come. `picture(k)` gives the k-th picture's PNG bytes; each is handed to the
+ * encoder before the next is asked for, and none is kept on the disk unless `framesDir` names a folder (then
+ * each lies there as it was given). Gives { width, height, pictures }. When a picture cannot be drawn or the
+ * encoder refuses, the half clip is taken away and the fault is thrown on.
+ *
+ * Why not a folder first, as before: a picture of the upright phone is a PNG of several megabytes and a clip
+ * holds one a step, so the folder of one clip outgrew the disk of the machine that records (the capture
+ * report of Dec 6, 2026, 12:11 PM MT).
+ */
+export async function writeClip(ask) {
+  const { count, fps, file, picture } = ask;
+  const framesDir = typeof ask.framesDir === 'string' ? ask.framesDir : null;
+  if (!(count > 0)) throw new Error('a clip that holds no picture is not written');
+  rmSync(at(file), { force: true });
+  if (framesDir !== null) {
+    rmSync(at(framesDir), { recursive: true, force: true });
+    mkdirSync(at(framesDir), { recursive: true });
+  }
+  const child = spawn(ENCODER.program, encoderWords({ door: true }, fps, file), { stdio: ['pipe', 'ignore', 'pipe'] });
+  let said = '';
+  child.stderr.setEncoding('utf8');
+  child.stderr.on('data', (words) => { said = (said + words).slice(-ENCODER_SAID_MOST); });
+  // The encoder's end, whichever way it comes: its exit code, or the fault of starting it.
+  const ended = new Promise((done) => {
+    child.once('error', (e) => done({ code: null, fault: e.message }));
+    child.once('close', (code) => done({ code, fault: null }));
+  });
+  // A door the encoder has shut is its refusal: the write's own fault says less than the encoder's last words.
+  let shut = false;
+  child.stdin.on('error', () => { shut = true; });
+  const refusal = () => `the encoder failed: ${said.trim().split('\n').slice(-2).join(' ') || 'it shut its door'}`;
+  const hand = (bytes) => new Promise((done, fail) => {
+    if (shut || child.stdin.destroyed) { fail(new Error(refusal())); return; }
+    child.stdin.write(bytes, (e) => (e ? fail(new Error(refusal())) : done()));
+  });
+  let size = null;
+  try {
+    for (let k = 0; k < count; k++) {
+      const bytes = await picture(k);
+      size ??= pngSize(bytes);
+      if (framesDir !== null) writeFileSync(at(framesDir, frameName(k)), bytes);
+      await hand(bytes);
+    }
+    child.stdin.end();
+    const end = await ended;
+    if (end.code !== 0) throw new Error(end.fault === null ? refusal() : `the encoder failed: ${end.fault}`);
+    return { ...size, pictures: count };
+  } catch (e) {
+    child.stdin.destroy();
+    child.kill();
+    await ended;
+    rmSync(at(file), { force: true });
+    throw e;
+  }
+}
+/** How much of the encoder's last words is kept for a refusal, in characters: a bound of this tool. */
+const ENCODER_SAID_MOST = 4000;
 
 /** The moments of a replay, printed: its checkpoints and, from one play headless, the second of the fullest field. */
 async function moments(name) {
@@ -292,22 +361,22 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         if (!last) throw new Error(`a clip of ${view.lengthSeconds} s at ${fps} pictures a second holds no picture`);
         if (last.step > replay.steps) throw new Error(`the clip ends at step ${last.step}; ${path} has ${replay.steps} steps (${secondOfStep(replay.steps, hz).toFixed(2)} s)`);
         const framesDir = `${out}/${job.file ? `${job.file}-frames` : FRAMES}`;
+        // The pictures of a run before are taken away whether or not this run keeps its own.
         rmSync(at(framesDir), { recursive: true, force: true });
-        mkdirSync(at(framesDir), { recursive: true });
-        let size = null;
         let first = null;
         let end = null;
-        for (let k = 0; k < pictures.length; k++) {
-          end = await call(opened.page, 'toTick', pictures[k].step);
-          first ??= end;
-          const still = await keepStill(opened.page, `${framesDir}/frame-${String(k).padStart(5, '0')}.png`, { ...picture, alpha: pictures[k].alpha });
-          size ??= { width: still.width, height: still.height };
-        }
+        const written = await writeClip({
+          count: pictures.length, fps, file, framesDir: keepFrames ? framesDir : null,
+          picture: async (k) => {
+            end = await call(opened.page, 'toTick', pictures[k].step);
+            first ??= end;
+            return (await stillBytes(opened.page, { ...picture, alpha: pictures[k].alpha })).png;
+          },
+        });
+        const size = { width: written.width, height: written.height };
         const picturesSeconds = secondsSince(startedAt);
         const proof = await stateProof(opened.page, path, replay, last.step, headless);
         const flashingTold = await toldFlashing(opened.page, job.flashing);
-        encode(framesDir, fps, file);
-        if (!keepFrames) rmSync(at(framesDir), { recursive: true, force: true });
         done.push({
           ...base, ...from, flashingTold, lengthSeconds: view.lengthSeconds, fps, pictures: pictures.length, firstStep: pictures[0].step, lastStep: last.step,
           firstTick: first.tick, lastTick: end.tick, ...proof, ...size, bytes: statSync(at(file)).size, sha256: fileHash(file),
