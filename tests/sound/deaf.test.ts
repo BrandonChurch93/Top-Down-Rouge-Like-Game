@@ -21,6 +21,12 @@
 // land"). A word sent only on a deep level is so found at the gate, a round later than in `npm test`, and at
 // every rev of the sounds, which runs the switch and names its count.
 //
+// THE OTHER LEVELS. Every level that is neither a land's first nor one the review samples (REST_LEVELS below, a
+// PICK) is ridden the same two ways ONLY UNDER A SWITCH of its own: SOUND_REST=1 npx vitest run
+// tests/sound/deaf.test.ts (and by the tool that makes the lists, which rides all). With the three lists every
+// level of the data is ridden by one switch or by none. Neither `npm test` nor the gate rides them: a word
+// sent only on one of them is found at a rev of the sounds that runs the switch and names its count.
+//
 // THE KEPT RIDES. A rider who falls hears a level only as far as he lives, and on the sampled levels he falls
 // early. So the same levels are ridden once more by a knight who is KEPT ALIVE, the contract's own test switch
 // (src/sim/contract/types.ts, RunStart.keptAlive: "the knight's health never falls under 1 ... and the run ends
@@ -65,7 +71,7 @@
 //    is no fault of the sound;
 //  - a listed word that no ride sends today and that is no word of the contract's lists: the list may hold more than one
 //    day's rides say. The tool drops it;
-//  - a word that is sent only on a level these rides do not ride, later in a level than the rider lives where
+//  - a word that is sent only on a level whose switch is not set, later in a level than the rider lives where
 //    no kept ride rides it (a first level; every level without the kept rides' switch), or only by a rider
 //    these two are not;
 //  - a signal that fits a line of the wrong cue: that side is the owed lists'.
@@ -175,8 +181,14 @@ const DEEP: boolean = process.env[DEEP_SWITCH] !== undefined || process.env.SOUN
  * THE OTHER LEVELS (the map's row O362, what stood open of it after the deep and the kept rides: "levels other
  * than 1, 4, 7, 10"): every level of a land that is neither its first nor one the review samples.
  */
-// THE SEAM of the red rev: none of them is ridden.
-const REST_LEVELS: LevelId[] = [];
+// PICK (the plan names no levels for the sound's rides, as at DEEP_LEVELS): they are ridden as the deep levels
+// are, both ways, by a knight who may fall, ONLY UNDER A SWITCH of their own: they are twice the deep levels'
+// rides, and the lead ruled the gate's time for the deep rides alone (mail of Dec 5, 2026, 3:19 AM MT), so
+// neither `npm test` nor the gate rides them until he gives them time. No knight kept alive rides them
+// (KEPT_LEVELS stays the sampled levels). To undo or to move them under the deep switch: these lines alone.
+const SAMPLED: readonly number[] = views.landRuleTargets.review.sampleLevels.levels;
+const REST_LEVELS: LevelId[] = levels.flatMap((land) =>
+  land.levels.map((row) => row.level).filter((level) => level !== land.levels[0]!.level && !SAMPLED.includes(level)).map((level) => levelId({ land: land.number, level })));
 /** The switch of the other levels' rides: set, they are ridden too. The tool that makes the lists rides them always. */
 const REST_SWITCH = 'SOUND_REST';
 const REST: boolean = process.env[REST_SWITCH] !== undefined || process.env.SOUND_DEAF_WRITE !== undefined;
