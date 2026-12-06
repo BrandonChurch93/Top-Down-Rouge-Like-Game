@@ -100,18 +100,21 @@ const NAMED_WHOLE: string[] = [
 // front of a solid stay named in the test's list, each with its place and figure; they are a row of the Phase 3 look
 // list; no picture is mended now"): each with the lowest figure of its walk (`p10`, to two places), the same by the old
 // reading of 2 px (`was`), the corner of the body's box on the still (`px`), the solid it stands in front of and the still.
+// WITH THE DARK EDGE BAKED INTO THE KEYS of the eleven parts of the baked-edge row (the judge's run of Dec 6, 2026, 3:58 to
+// 4:11 AM MT on d4c2891d): 13. The Gargoyle Hound on the upright phone (1.99 to 2.08) and the Siege Sapper on the computer
+// (1.82 to 2.10) left the list; the Camp Looter on the computer (2.06 to 1.96) entered it, NAMED to the lead with that rev's
+// mail (rule 7 of kit/addenda/027). No other body's figure moved.
 const NAMED_TOUCHING_AT: { at: string; p10: string; was: string; px: [number, number]; solid: string; still: string }[] = [
-  { at: 'body-la1-gargoyle-hound.regular, phoneUpright', p10: '1.99', was: '1.90', px: [613, 1271], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-warhorn-herald.regular, wide', p10: '1.92', was: '1.92', px: [1033, 449], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.90', was: '1.82', px: [1078, 687], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.93', was: '1.82', px: [575, 1228], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.83', was: '1.80', px: [1268, 544], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-siege-sapper.regular, wide', p10: '1.82', was: '1.82', px: [985, 504], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-rookery-gargoyle.regular, wide', p10: '1.92', was: '1.92', px: [870, 506], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.80', was: '1.80', px: [891, 528], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.76', was: '1.75', px: [938, 752], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.90', was: '1.83', px: [412, 114], solid: 'long 7', still: 'over-long' },
-  { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.73', was: '1.73', px: [1193, 572], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-rookery-gargoyle.regular, wide', p10: '1.95', was: '1.95', px: [899, 481], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-camp-looter.regular, wide', p10: '1.96', was: '1.96', px: [1039, 473], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.82', was: '1.82', px: [891, 528], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.75', was: '1.73', px: [938, 752], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.94', was: '1.86', px: [412, 114], solid: 'long 7', still: 'over-long' },
+  { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.72', was: '1.72', px: [1193, 572], solid: 'small 5', still: 'over-small' },
   { at: 'enemy_la1_siege_breaker_ogre.boss, ipad', p10: '1.94', was: '1.91', px: [963, 659], solid: 'long 3', still: 'over-long' },
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.86', was: '1.75', px: [312, 1133], solid: 'small 5', still: 'over-small' },
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.93', was: '1.75', px: [1001, 444], solid: 'small 5', still: 'over-small' },
