@@ -3,6 +3,54 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AH: T51 HAND-IN, THE ONE SHA: RIDERS-AG WITH lane-ride BACK TO ITS STRICT EXPECTS AND SEED 4 IN THE PLACE OF SEED 3 (Dec 6, 2026, 4:03 AM MT)
+
+This sha takes the place of 9535b475 (RIDERS-AG below), WITHDRAWN at 3:57 AM: that one held a weakened expect
+in tests/bots/lane-ride.test.ts (my pick before the lead's ruling of 3:48 AM reached me: "a seed whose premise
+holds, named with its measure; never a weakened expect"). All else of RIDERS-AG stands as written there: Row A,
+Row B, the campaign command, the interval, the fall of seed 3 of LA1.1. src/data/MANIFEST.json does NOT move.
+
+### The seed of lane-ride: 4 in the place of 3 (taken by the lead 3:59 AM on these terms: said in plain words)
+
+- SEED 3 IS RED UNDER RULE 6 of addendum 036 (the enemies' hand-in 9a23aed0). MEASURED by me on that tree as a
+  detached head, a scratch copy of the test of main 06f459f6 riding seeds 3 to 10 with its own strict expects,
+  `npx vitest run tests/bots/lane-probe.scratch.test.ts`, 3:49:52 to 3:52:29 AM, exit 1: 17 tests, 15 passed,
+  2 failed, both seed 3, both expects of the PREMISE: `expect(fight.flown).toBeGreaterThan(0)` and
+  `expect(fight.locked).toBeGreaterThan(0)`, each "expected 0 to be greater than 0". No strike of the first
+  fight flew and its ring never locked because the fight never began: STATED by the enemies' probe, the rider
+  of seed 3 dies at tick 9,160, run level 12, 820 kills, before the first boss's warning. The two expects of
+  the RULE (rodeBack empty, past 0) had nothing to read on that seed. Seeds 4 to 10: green on all four expects.
+- The same scratch copy on my tree over main 06f459f6, 3:52:38 to 3:55:21 AM, exit 0: 17 of 17 (seed 3 green
+  there: rule 6 is not in main).
+- So SEEDS = [0, 1, 2, 4]; the file's PICK says all of this. Whether seed 3's fall is the rule's fault or the
+  ride's luck is the enemies builder's line to the lead; if the rule's, the seed goes back (the lead, 3:59 AM).
+  The scratch copy is deleted; the test's four expects are those of main, to the byte.
+
+MEASURED on this tree, nothing beside it on my machine:
+- `npx vitest run tests/bots`, 3:55:37 to 3:59:56 AM (259 s): 26 files, 338 passed, 0 failed, 0 skipped
+  (339 in RIDERS-AG: the one test of the weakened pick is gone).
+- `npx tsc --noEmit -p .` 3:59:56 to 4:00:08 AM: exit 0. `npm run build` 4:00:08 to 4:00:33 AM: exit 0, 0 paths
+  not relative, 0 outside addresses that could be loaded.
+- After those three the PICK's comment alone was rewritten (the lead's terms); then
+  `npx vitest run tests/bots/lane-ride.test.ts` and tsc, 4:00:55 to 4:02:34 AM: 9 of 9 passed, tsc exit 0.
+- The four stored rides twice at all rates and picks --check: as in RIDERS-AG (3:37 to 3:47 AM), not run
+  again; no file they read moved since.
+
+PICKS in this sha: 6 (bots/play.ts 1, bots/campaign-ride.ts 3, bots/campaign.mjs 1, tests/bots/lane-ride.test.ts 1:
+the seed).
+
+THROWN AWAY: the campaign of land 1 begun 3:48:24 AM, stopped 3:49:14 AM for the lead's order, no attempt ended.
+
+NEXT, as ordered 3:59 AM: the recording of the four stored rides ONCE on trial/t51's first head (5:05 to about
+5:36 AM), their proof, tests/bots and the five files (players-ride, ride-list, words-made,
+integration/stored-rides, director/walls-ride); bots/out/LA1.1.md anew alone after 5:50 AM as a sha of its own
+for T52 (with the full-build interval); the campaign of land 1 after both. Until the table is made anew it is of
+the rules before rule 6 and `run.mjs --check` reads unequal (the lead's order, one round).
+
+NOT RUN: the whole npm test (the lead's ruling of 3:31 AM); run.mjs --check; the campaign of land 1.
+
+Disk: 1307 MB free at 4:03 AM; no new clone or tree.
+
 ## RIDERS-AG: T51 HAND-IN: ROW A (A FIGHT THE BOSS GOT AWAY FROM) AND ROW B (THE EXPECTED RIDER WITH THE CAMPAIGN'S RANKS, THE CAMPAIGN COMMAND) OVER THE LANDED MAIN 06f459f6 (Dec 6, 2026, 3:47 AM MT)
 
 Branch riders-got-away (origin agent/riders-got-away): Row A 494990bc, the merge b3cc9e2a of origin main

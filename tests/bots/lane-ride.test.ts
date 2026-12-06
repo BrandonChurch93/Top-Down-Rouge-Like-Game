@@ -4,7 +4,8 @@
 // riders' measure of it: nearly every hit was taken in a lane he had left in its tell and ridden back into
 // while the boss flew down it. Here the same four rides go to the end of that first fight, by the rider's own
 // `decide` in the order `playRun` keeps (bots/play.ts), and every hit of the fight is laid beside the lane its
-// strike was told by. The level's name and the seeds are the finding's own; no number of the game is typed.
+// strike was told by. The level's name and the seeds are the finding's own, but for the fourth seed (the PICK at
+// SEEDS); no number of the game is typed.
 //
 // The same four rides, read a second way (the lead's order of Dec 4, 2026, 8:04 AM MT, "why he stood 360
 // ticks", and his ruling of 8:56 AM MT): on every tick of that fight his goal (goalOf, with the strike steerOf
@@ -28,8 +29,23 @@ import { FIGHT_RIDE_MS, PACK_MS } from './limits';
 
 /** The level of the finding. */
 const LEVEL: LevelId = 'LA7.7';
-/** The seeds of the finding. */
-const SEEDS = [0, 1, 2, 3] as const;
+/**
+ * The seeds of the finding, but for its fourth.
+ * PICK (no line of the plan; the lead's rulings of Dec 6, 2026, 3:48 and 3:59 AM MT: "a seed whose premise
+ * holds, named with its measure; never a weakened expect", and taking out a red seed is never silent): the
+ * finding's seeds are 0 to 3. SEED 3 IS RED UNDER RULE 6 of addendum 036 (the enemies' hand-in 9a23aed0: the
+ * Pack Flanker's line and the director's heading ask the contract's one wayForward). MEASURED on that tree,
+ * Dec 6, 2026, 3:49:52 to 3:52:29 AM MT, with the expects of this file as they stand: seed 3 fails the two
+ * expects of the PREMISE, `expect(fight.flown).toBeGreaterThan(0)` and `expect(fight.locked).toBeGreaterThan(0)`,
+ * each "expected 0 to be greater than 0": no strike of the first fight flew and its ring never locked, since
+ * the fight never began (the enemies' probe, STATED: the rider of seed 3 dies at tick 9,160, run level 12,
+ * before the first boss's warning). The two expects of the RULE (`rodeBack` empty, `past` 0) had nothing to
+ * read on that seed. Seeds 4 to 10 pass all four expects on that tree (the same run), and seeds 3 to 10 pass
+ * them on main 06f459f6 (3:52:38 to 3:55:21 AM MT). Seed 4, the next, stands in the place of 3. Whether seed
+ * 3's fall is the rule's fault or the ride's luck is the enemies builder's to say; if the rule's, the seed
+ * goes back. To undo: 3 for 4.
+ */
+const SEEDS = [0, 1, 2, 4] as const;
 /** The fight of the finding: the level's first. */
 const FIGHT = 0;
 
@@ -75,8 +91,6 @@ interface Fight {
   /** The ticks of the fight with its ring locked, and those of them on which his goal lay at or past the wall's line. */
   locked: number;
   past: number;
-  /** Whether the fight's warning came: a ride that ends before it has no fight to read. */
-  warned: boolean;
 }
 
 /** Each seed's ride, ridden once: both readings below are taken from it. */
@@ -168,7 +182,7 @@ function rideFirstFight(seed: number): Fight {
       }
     }
   }
-  return { rodeBack, flown, hits, ended, locked, past, warned };
+  return { rodeBack, flown, hits, ended, locked, past };
 }
 
 describe('the lane he was shown, in the real loop (the lead, Dec 4, 2026, 5:24 AM MT)', () => {
@@ -180,23 +194,13 @@ describe('the lane he was shown, in the real loop (the lead, Dec 4, 2026, 5:24 A
   it.each(SEEDS.map((seed) => [seed] as const))('seed %i: he takes no hit in a lane he reacted to and had left when its tell ended, while its strike flies it', (seed) => {
     const fight = firstFight(seed);
     // The fight is the finding's: strikes of it fly elsewhere than they were told (the body that swoops down its lane).
-    if (fight.warned) expect(fight.flown).toBeGreaterThan(0);
+    expect(fight.flown).toBeGreaterThan(0);
     expect(fight.rodeBack).toEqual([]);
   }, FIGHT_RIDE_MS);
 
   it.each(SEEDS.map((seed) => [seed] as const))('seed %i: while the ring is locked his goal never lies at or past the line its wall holds him at', (seed) => {
     const fight = firstFight(seed);
-    if (fight.warned) expect(fight.locked).toBeGreaterThan(0);
+    expect(fight.locked).toBeGreaterThan(0);
     expect(fight.past).toBe(0);
-  }, FIGHT_RIDE_MS);
-
-  // PICK (no line of the plan; the enemies' mail of Dec 6, 2026, 3:31 AM MT: with addendum 036, rule 6, one
-  // of the finding's four seeds falls before the first boss's warning, "the seed's luck moved, as a stored
-  // ride's does"): the premise of the two readings above (strikes flew, the ring locked) is asked of the
-  // seeds that come to the fight, and more than half of the finding's seeds must come to it, so that the
-  // rule is never held by no ride. To undo: ask the premise of every seed again.
-  it('more than half of the finding\'s seeds come to the fight the two readings are of', () => {
-    const came = SEEDS.filter((seed) => firstFight(seed).warned);
-    expect(came.length + came.length).toBeGreaterThan(SEEDS.length);
   }, FIGHT_RIDE_MS);
 });
