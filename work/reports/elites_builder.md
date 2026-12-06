@@ -2,12 +2,12 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## The bite's second red: the plain Brimstone Warlock against a knight who stands (Dec 6, 2026, 11:45 AM MT)
+## The bite's second red: the plain Brimstone Warlock against a knight who stands (Dec 6, 2026, 11:44 AM MT)
 
 My own row, named to the lead at 11:43 AM. MEASURED in scratch on fdcecfda's tree (a probe file beside sixteen-loop.test.ts, removed, tree clean; LA6.2; both seeds of the bed, the knight standing and riding; no test holds it):
 - STANDING, both seeds alike: he plays Tri-Orb Barrage once (three orbs, each told and live) and Cinder Muster once (three rings told, one strike), all before tick 420; by the sample of tick 720 he stands 0.00 L from the knight and from there to his death no card of his begins. The knight's own weapons kill him (tick 2583 by greatsword on the first seed, tick 4267 by fireball on the second). That is why the bite's red reads "a thing of his is live on the ground: false": after both cards had told nothing more of his was laid.
 - WHY, by the plan's own lines: Tri-Orb Barrage begins with the "Rider within 2.20 to 5.20 L" (ENEMIES-elites.md l.404), Cinder Muster needs a site "1.10 L around his hovering robes (each at least 1.50 L from rider" (l.415), and his class words name no band to hold (l.397, against l.331 of the Blizzard Caller, who has one). At 0.00 L neither card may begin; his touch is his Hit (ENEMIES-behaviours.md l.27). The case of row O681, ruled off. NO RULE BROKEN that I can name; no cure.
-- RIDING (the test's rider), for the measure beside it: 20 barrages and 5 musters told on the first seed, 18 and 2 on the second, within his slot's time; he stays 3.8 to 6.6 L from the knight at the samples and is not killed.
+- RIDING (the test's rider), for the measure beside it: 20 orbs of the Barrage told and 6 Musters struck on the first seed, 18 and 2 on the second, within his slot's time; he stays 3.8 to 6.6 L from the knight at the samples and is not killed.
 NOT MEASURED: the veteran; any other elite standing beyond the Scarab-Guard (the block of 9:59 AM).
 
 ## THE T53 HAND-IN, SECOND SHA: the sixteen ride each seed of the bed (Dec 6, 2026, 11:31 AM MT)
