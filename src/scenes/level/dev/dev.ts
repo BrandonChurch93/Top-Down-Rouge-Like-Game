@@ -5,7 +5,7 @@
 import { Container, Point } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber, settingNumbers } from '../../../data/index';
-import { addHazard, solidCapsule, solidCircle } from '../../../sim/contract/index';
+import { STEER_GRID, addHazard, solidCapsule, solidCircle } from '../../../sim/contract/index';
 import type { AnyShape, Enemy, Hazard, InputBody, ReplayFile, Shape, SimEvent, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { fieldNumbersPt } from '../../../app/field-numbers';
@@ -25,6 +25,7 @@ import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, F
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
+import { aimAngle, aimWay } from '../aim';
 import { laidBoxOf, laidStrongest } from '../measure';
 import { MOUNT_BAR_ID, mountBar } from '../mount-bar';
 import type { LaidBox } from '../measure';
@@ -1435,6 +1436,62 @@ function startReplay(file: ReplayFile): { view: { w: number; h: number }; steps:
   return { view: { w: run.state.view.w, h: run.state.view.h }, steps: file.steps };
 }
 
+/**
+ * THE AIM'S RIDE (the lead's order of Dec 5, 2026, 10:01 PM MT: "a still of each forward weapon riding up,
+ * down and aslant"): a run of the real rules on which the knight carries ONE weapon, laid into his build as
+ * the weapons' own tests lay it (tests/sim/weapons/made_loop.ts, `made`: the slot, then the weapons' rebuild),
+ * and is handed ONE steering input, (sx, sy) of -1, 0 or 1 a side, by the steering's grid. `line`: a line of
+ * the mount's mutation instead of a weapon (its stage `stage` laid, as the script asks; the starter kept). The knight is kept
+ * alive (RunStart.keptAlive). The ride goes on to the first tick on which a shape of the weapon (`look`: the
+ * word its shapes carry; `phase` and `kind`: the phase and the shape's kind asked of it, '' for any) stands from its `from` to its `until`,
+ * both counted, and half its time has run, or `linger` ticks of it, whichever is first; or
+ * `most` steps. A hand of cards met on the way is answered by its first card. What it gives: the tick, the
+ * shape's kind and the way it points, the way the scene reads (aim.ts), the side his picture shows, and his
+ * place on the canvas. A page's ride for a still: nothing of it is the game's.
+ */
+function aimRide(row: string, seed: number, weapon: string, form: string, line: string, stage: number, look: string, phase: string, kind: string, sx: number, sy: number, most: number, linger: number): Record<string, number | string | boolean> {
+  const modules = buildModules();
+  replayInputs = null;
+  run = createSim({ ...firstRideStart(), view: viewOf(width / height), keptAlive: true }, seed, capRow(row), modules);
+  const { state, ctx } = run;
+  if (line !== '') {
+    state.build.mutation[line] = stage;
+  } else {
+    const first = state.build.weapons[0];
+    if (!first) throw new Error('aimRide: the first Ride carries no starter weapon');
+    // A base weapon at the starter's own rank; a fusion or an evolved one at the rank cap, as the plan's check carries it.
+    const rank = form === 'base' ? first.rank : settingNumber('rank_cap');
+    state.build.weapons = [{ item: weapon as typeof first.item, rank, form: form as typeof first.form, since: state.clock.tick, own: {} }];
+  }
+  modules.weapons.rebuild(state, ctx);
+  scene.reset();
+  shown = state;
+  let steps = 0;
+  let found: WeaponShape | undefined;
+  for (; steps < most && state.run.end === null; steps++) {
+    const overlay = state.run.overlay;
+    const inputs: InputBody[] = steps === 0 ? [{ type: 'steer', x: sx * STEER_GRID, y: sy * STEER_GRID }]
+      : overlay && overlay.kind === 'hand' && state.run.gateTick >= overlay.inputFrom ? [{ type: 'pick', position: 0 }] : [];
+    const report = run.step(inputs);
+    scene.tick(state, report.events);
+    const now = state.clock.tick;
+    found = state.shapes.find((w) => w.weapon === look && (phase === '' || w.phase === phase) && (kind === '' || w.shape.kind === kind) && w.from <= now && now <= w.until && now - w.from >= Math.min(linger, Math.floor((w.until - w.from) / 2)));
+    if (found) break;
+  }
+  const r = state.rider;
+  const way = aimWay(state);
+  // His place on the canvas at the tick's own picture (alpha 1), for the sheet's cut.
+  const perL = Math.max(width / state.view.w, height / state.view.h);
+  const p = { x: width / 2 + (r.pos.x - state.view.x) * perL, y: height / 2 + (r.pos.y - state.view.y) * perL };
+  const sh = found?.shape;
+  const points = !sh ? NaN : sh.kind === 'sector' ? sh.dir : sh.kind === 'capsule' ? Math.atan2(sh.y1 - sh.y0, sh.x1 - sh.x0) : NaN;
+  return {
+    found: found !== undefined, steps, tick: state.clock.tick, kind: sh ? sh.kind : '', phase: found ? found.phase : '', points,
+    wayX: way.x, wayY: way.y, wayAngle: aimAngle(state), side: r.facing, x: p.x, y: p.y, pxPerL: perL, zoom: state.view.zoom,
+    shapes: state.shapes.filter((w) => w.weapon === look).length, enemies: state.enemies.length, overlay: state.run.overlay ? state.run.overlay.kind : '',
+  };
+}
+
 /** One step of the stored ride in hand with the file's inputs, the scene ticked with its events; nothing of the state is written. */
 function replayOne(sim: Sim): void {
   if (!replayInputs) throw new Error('No stored ride is started: call sceneDev.startReplay first');
@@ -1890,6 +1947,7 @@ const sceneDev = {
   load,
   startRun,
   startReplay,
+  aimRide,
   replayTo,
   replayOn,
   groundNow,

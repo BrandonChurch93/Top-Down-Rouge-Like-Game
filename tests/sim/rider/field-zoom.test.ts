@@ -15,7 +15,8 @@
 //  (g) every reader reads the rectangle really shown: the hold at a wall;
 //  (h) Reduce motion drifts the same;
 //  (i) a window changed keeps the zoom;
-//  (j) at 1.00 the rule keeps nothing in the state: a start of 1.00 is a data without the names, to the bit.
+//  (j) at 1.00 the rule keeps nothing in the state: a start of 1.00 is a data without the rule's other six
+//      names, to the bit (the start's own name stays: the contract refuses a data that lacks it).
 // No number of the game is typed here (tests/sim/rider/field-zoom-bed.ts).
 import { describe, expect, it, vi } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
@@ -314,7 +315,7 @@ for (const t of TRIED) {
           }
         });
 
-        it('(j) at 1.00 the rule keeps nothing in the state: under a start of 1.00 every tick\'s state is that of a data without the names, to the bit', () => {
+        it('(j) at 1.00 the rule keeps nothing in the state: under a start of 1.00 every tick\'s state is that of a data without the rule\'s other six names, to the bit', () => {
           const off = fixtureOf(offOf(t), w);
           const bare = fixtureOf(NAMELESS, w);
           crowd(off, t.n.crowdHi);

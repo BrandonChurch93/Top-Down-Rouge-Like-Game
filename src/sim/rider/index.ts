@@ -1734,6 +1734,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, graceUntil: 0, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() },
       cam: { fx: 0, fy: 0, zoom: ZOOM_NONE, onX: 0, onY: 0, zoomFrom: ZOOM_NONE, zoomTo: ZOOM_NONE, onXFrom: 0, onXTo: 0, onYFrom: 0, onYTo: 0, easeAt: 0, ax: 0, ay: 0 },
     };
+    // Rider.dir (the contract's word): the direction a run starts with, the private pair's own.
+    r.dir = { x: own.dirX, y: own.dirY };
     // THE FIELD'S ZOOM (kit/addenda/031; field-zoom.ts): the level starts at the field's start value, the
     // contract's fieldZoomStart: the row the ride gave, else the setting, else 1.00. makeState has laid the
     // view of tick 0 at it (zoom, and w and h the window's sides times it), so that no reader of the first
@@ -1798,6 +1800,13 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       own.dirX = tx / len;
       own.dirY = ty / len;
     }
+    // THE FACING AS A DIRECTION (the lead's ruling of Dec 5, 2026, 10:10 PM MT; GAME-PLAN-systems.md l.92;
+    // src/sim/contract/types.ts, Rider.dir): the state tells the last direction ridden, of length 1, as
+    // rider.dir. It is the private pair, written here and at the start alone: kept at a standstill (the pair
+    // moves only where he steers) and through a carry (the carry's step returns above). The weapons and the
+    // scene read rider.dir; no reader reads the pair.
+    r.dir.x = own.dirX;
+    r.dir.y = own.dirY;
     const accelTicks = ctx.ticks(ctx.data.number('rider_accel_s'));
     const stopTicks = ctx.ticks(ctx.data.number('rider_stop_s'));
     const fullUnits = accelTicks * stopTicks;

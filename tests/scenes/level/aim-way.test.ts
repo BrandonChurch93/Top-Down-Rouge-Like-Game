@@ -13,8 +13,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { atan2 } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
-import type { AnyShape, SimEvent, State, Vec, WeaponShape } from '../../../src/sim/contract/index';
-import { AIM_FROM_THE_PRIVATE_PAIR, aimAngle, aimWay, angleOfWay } from '../../../src/scenes/level/aim';
+import type { AnyShape, Overlay, SimEvent, State, Vec, WeaponShape } from '../../../src/sim/contract/index';
+import { aimAngle, aimWay, angleOfWay } from '../../../src/scenes/level/aim';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import {
   BREATH_FROM_THE_MUZZLE, CHARGE_BLOCK, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, DAMAGE_CLASSES, FACING_MARK, FACING_MARK_LOOK, SHAPES_UNDER_THE_KNIGHT,
@@ -47,12 +47,19 @@ const NOT_LEVEL = WAYS.filter(([, w]) => w.y !== 0);
 /** What the beam lies over: every body and the marks a body carries. */
 const UNDER_IT: readonly ItemKind[] = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'swing', 'health'];
 
-type Told = 'word' | 'pair' | 'both';
-/** The state told a direction as the rules tell it: by State's word, by the rider's private pair, or by both. His picture's side follows as the rider's step sets it. */
-function ride(state: State, way: Vec, how: Told = 'both'): void {
-  const r = state.rider as State['rider'] & { dir?: Vec };
-  if (how !== 'pair') r.dir = { ...way }; else delete r.dir;
-  if (how !== 'word') { r.own['dirX'] = way.x; r.own['dirY'] = way.y; } else { delete r.own['dirX']; delete r.own['dirY']; }
+/** A direction turned a quarter: another way than `way`, of the same length. */
+const turned = (way: Vec): Vec => ({ x: -way.y, y: way.x });
+/**
+ * The state told a direction as the rules tell it: by State's word `rider.dir` (kit/addenda/036, rule 1). The
+ * rider's private pair is laid ANOTHER way, a quarter turned: no reader reads it, and a reading that did
+ * would be seen. His picture's side follows as the rider's step sets it; no side is told.
+ */
+function ride(state: State, way: Vec): void {
+  const r = state.rider;
+  r.dir = { ...way };
+  const other = turned(way);
+  r.own['dirX'] = other.x;
+  r.own['dirY'] = other.y;
   if (way.x !== 0) r.facing = way.x > 0 ? 1 : -1;
   delete r.faceTold;
 }
@@ -82,39 +89,25 @@ function paintTheMark(): void {
 afterEach(() => { for (const p of painted.splice(0)) unregister(...p); });
 
 describe('the direction the knight\'s forward weapons take, as the scene reads it (aim.ts)', () => {
-  it('reads State\'s word, the rider\'s private pair, and both; a side the player tells stands over them; with none, the side his picture shows', () => {
+  it('reads State\'s word rider.dir and never the rider\'s private pair (addendum 036, rule 1); a side the player tells stands over it, level (rules 2 and 5)', () => {
     for (const [name, way] of WAYS) {
-      for (const how of ['word', 'pair', 'both'] as const) {
-        const { state } = begin();
-        ride(state, way, how);
-        expect(aimWay(state), `${name}, told by ${how}`).toEqual(way);
-        expect(aimAngle(state), `${name}, told by ${how}`).toBe(way.y === 0 ? (way.x > 0 ? 0 : Math.PI) : atan2(way.y, way.x));
-        // The player tells a side (R101): that side, whatever was ridden.
-        for (const side of [1, -1] as const) {
+      const { state } = begin();
+      ride(state, way);
+      // RED CONTROL of the bed: the private pair says another way.
+      expect({ x: state.rider.own['dirX'], y: state.rider.own['dirY'] }, `${name}: the pair`).not.toEqual(way);
+      expect(aimWay(state), name).toEqual(way);
+      expect(aimAngle(state), name).toBe(way.y === 0 ? (way.x > 0 ? 0 : Math.PI) : atan2(way.y, way.x));
+      // The player tells a side (R101; GAME-PLAN-systems.md l.93): that side, level, whatever was ridden and
+      // whichever side his picture shows on this tick.
+      for (const side of [1, -1] as const) {
+        for (const shown of [1, -1] as const) {
           state.rider.faceTold = side;
-          state.rider.facing = side;
-          expect(aimWay(state), `${name}, the side ${side} told`).toEqual({ x: side, y: 0 });
+          state.rider.facing = shown;
+          expect(aimWay(state), `${name}, the side ${side} told, his picture's side ${shown}`).toEqual({ x: side, y: 0 });
+          expect(aimAngle(state), `${name}, the side ${side} told, his picture's side ${shown}`).toBe(side > 0 ? 0 : Math.PI);
         }
       }
     }
-    // A state that tells no direction (no rider's step made it): the side.
-    for (const side of [1, -1] as const) {
-      const { state } = begin();
-      ride(state, { x: side, y: 0 });
-      delete (state.rider as { dir?: Vec }).dir;
-      delete state.rider.own['dirX'];
-      delete state.rider.own['dirY'];
-      expect(aimWay(state)).toEqual({ x: side, y: 0 });
-      expect(aimAngle(state)).toBe(side > 0 ? 0 : Math.PI);
-    }
-  }, AIM_TEST_MS);
-
-  it('where the word and the private pair differ (the write does not stand yet), the pair is read while the switch says so', () => {
-    const { state } = begin();
-    const [, up] = NOT_LEVEL[0]!;
-    ride(state, up, 'pair');
-    (state.rider as State['rider'] & { dir?: Vec }).dir = { x: 1, y: 0 };
-    expect(aimWay(state)).toEqual(AIM_FROM_THE_PRIVATE_PAIR ? up : { x: 1, y: 0 });
   }, AIM_TEST_MS);
 });
 
@@ -350,6 +343,65 @@ describe('(c) the quiet mark of his facing', () => {
     state.rider.faceTold = -1;
     state.rider.facing = -1;
     expect(marks(copy(model.list(state, 0)))[0]!.angle).toBe(Math.PI);
+  }, AIM_TEST_MS);
+
+  it('a told side with a ride straight up: the mark lies level to the told side (the lead\'s order of Dec 5, 2026, 10:44 PM MT; addendum 036, rules 2 and 5)', () => {
+    paintTheMark();
+    const up = WAYS.find(([, w]) => w.x === 0 && w.y < 0)![1];
+    for (const side of [1, -1] as const) {
+      // His picture's side on the tick may be the other one: the mark goes by the side told.
+      for (const shown of [1, -1] as const) {
+        const { state, model, events } = begin();
+        ride(state, up);
+        model.tick(state, events);
+        // RED CONTROL: with no side told the mark points straight up.
+        expect(marks(copy(model.list(state, 0)))[0]!.angle, `no side told`).toBe(angleOfWay(up));
+        state.rider.faceTold = side;
+        state.rider.facing = shown;
+        model.tick(state, []);
+        for (const alpha of ALPHAS) {
+          const mark = marks(copy(model.list(state, alpha)));
+          expect(mark.length, `the side ${side} told, his picture's side ${shown}, alpha ${alpha}`).toBe(1);
+          expect(mark[0]!.angle, `the side ${side} told, his picture's side ${shown}, alpha ${alpha}`).toBe(side > 0 ? 0 : Math.PI);
+        }
+      }
+    }
+  }, AIM_TEST_MS);
+
+  it('is shown where the bar under his mount is shown and hidden where it is hidden (addendum 036, rule 8): none in the death moment, none while the Revive prompt is up, there under a level-up hand; the player\'s choice of the bar does not take it', () => {
+    paintTheMark();
+    const up = NOT_LEVEL[0]![1];
+    const one = (model: SceneModel, state: State): number => marks(copy(model.list(state, 0))).length;
+    // The death moment: the run ended by death (the rules' own word), and no health left.
+    for (const hp of [0, 1] as const) {
+      const { state, model, events } = begin();
+      ride(state, up);
+      state.rider.hp = state.rider.maxHp * hp;
+      model.tick(state, events);
+      expect(one(model, state), `alive, health ${hp}`).toBe(hp > 0 ? 1 : 0);
+      state.run.end = { route: 'death', tick: state.clock.tick, bankedGold: 0, runLevel: state.xp.level, kills: state.stats.kills };
+      expect(one(model, state), `the death moment, health ${hp}`).toBe(0);
+    }
+    const { state, model, events } = begin();
+    ride(state, up);
+    model.tick(state, events);
+    // RED CONTROL: riding, with no overlay, it is there.
+    expect(one(model, state)).toBe(1);
+    // The Revive prompt, as the rider's rules lay it (src/sim/rider/index.ts).
+    const prompt: Overlay = { kind: 'revive', inputFrom: state.run.gateTick };
+    state.run.overlay = prompt;
+    expect(one(model, state), 'the Revive prompt').toBe(0);
+    state.run.overlay = null;
+    expect(one(model, state), 'the prompt closed').toBe(1);
+    // A level-up hand, as the cards' rules lay one, with no card: the field stands under it, the mark with it.
+    const hand: Overlay = { kind: 'hand', handNo: state.xp.level, level: state.xp.level, cost: state.xp.level, cards: [], inputFrom: state.run.gateTick, banishAsk: null, op: state.run.gateTick };
+    state.run.overlay = hand;
+    expect(one(model, state), 'a level-up hand').toBe(1);
+    state.run.overlay = null;
+    // The player's Health bar under mount, off: the bar's own setting, no setting of the mark (rule 8: "No setting for the player is added").
+    model.setMountHealthBar(false);
+    expect(one(model, state), 'the bar off by the player').toBe(1);
+    model.setMountHealthBar(null);
   }, AIM_TEST_MS);
 
   it('RED CONTROL: is not listed where no painter of that very look answers', () => {
