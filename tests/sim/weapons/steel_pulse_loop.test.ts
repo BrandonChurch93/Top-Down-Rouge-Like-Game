@@ -103,8 +103,18 @@ function theLevel(): LevelId {
  *   LA5.10 seed 20261202: 172; 1; 0; 2.       LA6.10 seed 20261202: 101; 0; 0; 2.
  *   LA8.10 seed 20261202: 132; 6; 0; 0.
  * (and the red that asked for the picking, LA2.10 seed 20261202: 25; 21; 0; 0.) To undo: the land of theLevel().
+ * PICKED AGAIN, Dec 5, 2026, 10:43 PM MT (the facing is the last direction ridden: GAME-PLAN-systems.md l.92,
+ * the lead's order of 10:01 PM MT). That rule moved this ride as the note above foresaw, no rule failed: on
+ * land 7 the ring kept its bodies and the air lost its one (the red: "a body in the air", 0). Ridden again
+ * on the rule, the last level of each of the eight lands with the bed's first seed; each: capsules; in a
+ * locked ring; in the air (a probe's figures, the scratch files deleted; this file's own ride holds the land
+ * picked):
+ *   LA1.10: 55; 5; 0.   LA2.10: 52; 5; 2.   LA3.10: 12; 8; 1.   LA4.10: 66; 25; 0.
+ *   LA5.10: 109; 4; 6.  LA6.10: 76; 1; 1.   LA7.10: 69; 26; 0.  LA8.10: 74; 6; 0.
+ * (land 7 with the weapons of main 054cb0ea, the same seed: 110; 19; 1.) The land with the most bodies in the
+ * air of those that show both is taken. To undo: this one number.
  */
-const RING_LAND = 7;
+const RING_LAND = 5;
 
 /** The last level of a land by the data: its boss locks a ring. */
 function lastLevelOf(land: number): LevelId {
