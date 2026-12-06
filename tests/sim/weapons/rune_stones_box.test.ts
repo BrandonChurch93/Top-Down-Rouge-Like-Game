@@ -10,8 +10,9 @@
 //
 // RED FIRST, on the src that knew the plan's box alone: there a stone flew past the window's edge on the
 // upright phone at a closer view, standing, with the camera off the knight, and in the real loop, riding and
-// at a map's edge. THE KEEP (the last describe): on a window that holds the whole box every stone goes step
-// for step as the plan's box alone sends it.
+// at a map's edge. THE KEEP: on a window that holds the whole box every stone goes step for step as the plan's
+// box alone sends it, but for a stone the window's edge has come to, which stands on that edge (the pick of
+// Dec 6, 2026, 8:45 AM MT, below).
 //
 // THE WALL (the lead's ruling of Dec 6, 2026, 4:39 AM MT; found by this file's own wall case: no wall stopped
 // a stone): "a Rune Stone TURNS at a map wall's inner face, as it turns at an edge of the box: the bounce is
@@ -43,7 +44,8 @@
 // A RING (the lead's ruling of Dec 6, 2026, 5:29 AM MT: "A RING'S WALL TURNS NO STONE"): the last describes
 // ride the first fight of the first level in the real loop, the boss's own ring locked, and hold that stones
 // fly whole past the ring's wall and that, where the window holds the plan's box, every stone that hit no foe
-// goes step for step as the plan's box alone sends it. RED on a src whose ring turns a stone.
+// goes step for step as the plan's box alone sends it (and stands on the window's edge where that has come to
+// it). RED on a src whose ring turns a stone.
 //
 // THE WINDOWS are the judged ones, read from the judged rides the repo carries (judged/*.json, the start's
 // view); THE CLOSER VIEWS are the rows of the data's list under the window itself (helper.ts, closerViews),
@@ -536,18 +538,23 @@ describe('the Rune Stones at a land\'s escape gate in the real loop (the real ri
   }
 });
 
-/** One axis of the plan's box alone, round `centre` (the rule before the window was read): a stone past an edge and flying outward turns back, set as far inside as it had gone out. */
-function plain(place: number, way: number, centre: number): { place: number; way: number } {
+/**
+ * One axis of the plan's box alone, round `centre` (the rule before the window was read): a stone past an edge
+ * and flying outward turns back, set as far inside as it had gone out. On a window that holds the box, whose
+ * edges on this axis are `from` and `to`, no more is added to it than this: a stone the plan's edge has passed
+ * (it holds none) and the window's edge has come to stands on the window's edge and keeps its way.
+ */
+function plain(place: number, way: number, centre: number, from: number, to: number): { place: number; way: number } {
   const lo = centre - half;
   const hi = centre + half;
   if (place > hi && way > 0) return { place: Math.max(lo, hi + hi - place), way: -way };
   if (place < lo && way < 0) return { place: Math.min(hi, lo + lo - place), way: -way };
-  return { place, way };
+  return { place: Math.min(Math.max(place, from), to), way };
 }
 
 describe('the Rune Stones in the real loop on the wide window at the view of 1: the window holds the whole box', () => {
   for (const r of loopRows) {
-    it(`${r.label}: he rides right, down, left and up: every stone goes step for step as the plan's box alone sends it`, () => {
+    it(`${r.label}: he rides right, down, left and up: every stone goes step for step as the plan's box alone sends it, but that one the window's edge has come to stands on it`, () => {
       const m = loop(r, WIDE, BED_VIEW);
       const { state, ctx } = m.sim;
       const leg = ctx.ticks(cooldown(r));
@@ -571,8 +578,8 @@ describe('the Rune Stones in the real loop on the wide window at the view of 1: 
             for (const s of now) {
               const was = before.get(s.n);
               if (was === undefined || !holds) continue;
-              const x = plain(was.x + was.dx * was.step, was.dx, at.x);
-              const y = plain(was.y + was.dy * was.step, was.dy, at.y);
+              const x = plain(was.x + was.dx * was.step, was.dx, at.x, v.x - v.w / 2, v.x + v.w / 2);
+              const y = plain(was.y + was.dy * was.step, was.dy, at.y, v.y - v.h / 2, v.y + v.h / 2);
               expect({ x: s.x, y: s.y, dx: s.dx, dy: s.dy }).toEqual({ x: x.place, y: y.place, dx: x.way, dy: y.way });
               judged += 1;
               if (x.way !== was.dx || y.way !== was.dy) turned += 1;
@@ -734,8 +741,8 @@ function inRing(r: CheckRow, view: ViewSize, zoom: number): InRing {
           const old = before.get(s.n);
           // A stone that hit a foe on this step turned to its next (BALANCE-weapons.md l.718): not an edge's step.
           if (old === undefined || !holds || old.taken.length !== s.taken.length) continue;
-          const x = plain(old.x + old.dx * old.step, old.dx, at.x);
-          const y = plain(old.y + old.dy * old.step, old.dy, at.y);
+          const x = plain(old.x + old.dx * old.step, old.dx, at.x, v.x - v.w / 2, v.x + v.w / 2);
+          const y = plain(old.y + old.dy * old.step, old.dy, at.y, v.y - v.h / 2, v.y + v.h / 2);
           expect({ x: s.x, y: s.y, dx: s.dx, dy: s.dy }).toEqual({ x: x.place, y: y.place, dx: x.way, dy: y.way });
           out.judged += 1;
           if (x.way !== old.dx || y.way !== old.dy) out.turned += 1;
@@ -749,7 +756,7 @@ function inRing(r: CheckRow, view: ViewSize, zoom: number): InRing {
 
 describe('the Rune Stones in a boss\'s ring in the real loop (the first fight of the first level, the boss module\'s own ring): a ring\'s wall turns no stone', () => {
   for (const r of loopRows) {
-    it(`${r.label}, the wide window at the view of 1: he rides in the ring to its wall on every side: stones fly whole past the ring's wall, and every stone that hit no foe goes step for step as the plan's box alone sends it`, () => {
+    it(`${r.label}, the wide window at the view of 1: he rides in the ring to its wall on every side: stones fly whole past the ring's wall, and every stone that hit no foe goes step for step as the plan's box alone sends it, but that one the window's edge has come to stands on it`, () => {
       const got = inRing(r, WIDE, BED_VIEW);
       expect(got.seen.flights).toBeGreaterThan(0);
       // The bed is the one named: he stood against the ring's wall on steps of the ride, and no wall of a map is by (an Open Field).
