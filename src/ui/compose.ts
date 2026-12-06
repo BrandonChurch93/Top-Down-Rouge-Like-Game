@@ -702,6 +702,14 @@ export const SLIDER_FILL = 'bar.fill.gold';
 export const ROUND_KNOB = 'knob.round';
 type RoledSizes = { toggle: { knob: number }; slider: { groove: number; knob: number } };
 const roledSizes = (family: Family): RoledSizes => (rules.shapes as unknown as Record<string, { sizes: RoledSizes }>)[family]!.sizes;
+/**
+ * The smallest size the display face is set at in a family, never under the family's floor of text, in the
+ * layout's own units (rules.json shapes.<family>.display_face_min and text_min): the size of a quiet line.
+ */
+export const quietSize = (family: Family): number => {
+  const shape = (rules.shapes as unknown as Record<string, { display_face_min: number; text_min: number }>)[family]!;
+  return Math.max(shape.display_face_min, shape.text_min);
+};
 /** How high the kit's groove is drawn in a family, in the layout's own units (rules.json shapes.<family>.sizes.slider.groove). */
 export const grooveHigh = (family: Family): number => roledSizes(family).slider.groove;
 /**

@@ -1691,8 +1691,23 @@ export function createCore(options: CoreOptions): Core {
         return 'screen';
       }
       if (fixed !== null) return 'none';
-      // The land is asked for: nothing takes a press. The plate stands: its two actions, and nothing under it.
-      if (landAsked) return 'none';
+      // The land is asked for: nothing takes a press but the way back. The plate stands: its two actions, and nothing under it.
+      // THE WAIT HAS A WAY BACK (the lead's ruling of Dec 6, 2026, 7:23 AM MT, on the floor reader's finding that
+      // in the wait "NO press does anything (the cog, RIDE again, Escape, Enter)": "the wait carries a word and a
+      // way back ... Escape or the back control returning to the Title with the load going on behind"): the way
+      // back lets the press go. The screen the press came from stands as it stood and takes presses again;
+      // nothing of a ride was begun, counted or written; the answer that comes afterwards begins nothing and
+      // raises no plate (`landAnswer`); the same press asks again. What the page had asked for goes on coming.
+      // PICK (the ruling names the wait after RIDE; the plate's own asking, Try again, waits the same way and is
+      // not named): the way back out of that asking is the plate's own BACK, to the screen the press came from.
+      // To undo: `&& !plate` here, and the plate takes no press while it asks, as before.
+      if (landAsked) {
+        if (control !== BACK) return 'none';
+        wanted = null;
+        landAsked = false;
+        plate = false;
+        return 'screen';
+      }
       if (wanted !== null) return actOnPlate(control);
       if (playback && sim !== null) return 'none';
       // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.
