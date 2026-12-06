@@ -1084,10 +1084,15 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
         const tail = Math.ceil(deep - FILL_HAIR_PX);
         const ask = stem + tail + HALF * TAIL_CLEAR_PX;
         // A PLATE TOO LOW FOR THE BOX GROWS ABOUT ITS OWN MIDDLE, a row over and a row under at a time, until its face holds the box and 2 clear rows over and under it; nothing else is moved.
+        const runOf = (): number | null => { const ends = kit.ends(plate); return ends === null ? null : ends.right - ends.left; };
+        const run = runOf();
         for (let more = 0; lit.last - lit.first + 1 < ask && more < ask; more += 1) {
           plate.rect = { ...plate.rect, y: plate.rect.y - 1, height: plate.rect.height + HALF };
           lit = rowsOf()!;
         }
+        // ITS FACE'S RUN ACROSS STAYS WHAT IT WAS: the ends of a plate grow with its height, so the plate grows as much wider, half to each side, raised to a whole pixel pair.
+        const less = run === null ? 0 : run - (runOf() ?? run);
+        if (less > FILL_HAIR_PX) { const wider = Math.ceil(less / HALF - FILL_HAIR_PX); plate.rect = { ...plate.rect, x: plate.rect.x - wider, width: plate.rect.width + HALF * wider }; }
         // THE BOX IN THE MIDDLE OF THE FACE: as many rows over the stems as under the tail's room; an odd row is the tail's.
         const over = base - stem - lit.first;
         const below = lit.last - tailRow(base, tail);
