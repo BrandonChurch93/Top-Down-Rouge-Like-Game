@@ -4,6 +4,86 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 79: THE KEPT STRIKE AT THE PLAN'S STRENGTH, 0.82 BY NAME (Dec 6, 2026; written 4:30 PM MT, clock read)
+
+Branch `agent/world-marks-sweep-strike`, on MARKS 77 2dd4be3e. The lead's ruling of 4:12 PM MT on the sheet of
+MARKS 77: "THE PLAN, 0.82 (GAME-PLAN-settings.md l.137, the filled part of a front), not at full ... SWEEP.liveOf
+at 0.82, the fill of the tell kept on the rest (no fall back ...), the shadow of a body and the pennant seen
+through it as through any filled front; the smudge of the fade at the apex cured; whether the blade edge wears
+a line of its own: your pick by what the plan gives a front, said in the hand-in. One sheet more of V1 on the
+computer and the upright phone at 0.82 beside today, then it may be wired by the lords builder."
+NOTHING OF IT IS IN THE GAME: the lever `SWEEP.strikeInGame` stands on `crossed`; the wiring is not mine.
+
+Revs, each its own:
+- RED 88bc6558dd6bf6a4b0bb5b77000a209bd838a0a4: `tests/world/marks/sweep-strike-kept.test.ts` asks the part
+  crossed at the plan's strength (`n.stripeStrength`, the prose's `core_stroke_strength`) and
+  `SWEEP.liveOf` = 'stroke'. MEASURED: 19 failed / 22 passed; tsc 0.
+- CURE 3bec3a2fb110457de532ac24d4ad3bd16c71dec0: `numbers.ts` `SWEEP.liveOf: 'stroke' | 'full'` and
+  `sweepLiveOver(n)`. No number typed: the tell's fill lies on the whole fan at `n.coreStrength`; the layer on
+  the part crossed is as strong as brings the two together to `n.stripeStrength`, so the part STANDS at the
+  plan's strength (it is not 0.82 laid over the fill, which would stand higher). `paint.ts` makes the layer
+  only where it adds; `sweep.ts` lays the rest on the whole fan also when no layer is handed. 'full' stays by
+  name, to undo. MEASURED 4:21 to 4:23 PM MT (alone, niced): my list 159 files, 2,800 passed / 2 failed
+  (tests/world/marks/ring-fence-wired.test.ts, the clauses "a boss's mark ... carries paintCut.ring" and "the
+  painter lays ... nothing beyond the face", waiting on the scene) / 0 skipped, 3 expected fail; tsc 0.
+- THE SHEETS d1b4f0dd3f6e64000d95a09910d9afebe4970649 (tree eca5b0f2f75809269368f15c65e34ee8de768dc0):
+  `dev/sweep-kept-sheet.py` says for each picture how much of the floor's grain a place keeps; `--live`,
+  `--name`. Two sheets in; the four sheets of the first look (the part at full, 7702689b) out of the tree,
+  for the tree no longer lays that look (they stay in git at 7702689b and in the mail of MARKS 77).
+
+MEASURED OVER T53'S SECOND HEAD bb603347 (a merge of d1b4f0dd, clean, not committed, aborted after; 4:26 to
+4:29 PM MT, alone, niced): my list 159 files, 2,813 passed / 0 failed / 0 skipped, 3 expected fail; tsc 0.
+On d1b4f0dd's own line after the sheets: only the test of this row with no-clock and engine-math, 3 files,
+57 passed (the sheet's commit changes one python tool and pictures). NOT RUN: the whole npm test; the build of
+this rev (the last build I made, 0 at 4:11 PM MT, was of bb603347 with MARKS 78 4795ad93, before this row);
+the list on d1b4f0dd's own line (run on 3bec3a2f, as above). Free 16.1 GB. Main was T52 7e5612b0 at 4:26 PM MT.
+
+THE SHEETS (HAND-SET on the marks' dev page, held still, drawn in software, each picture at its own pixels;
+under assets-src/marks/proof/):
+- `Dusk Knight - swept cone strike that keeps the fill V1 LA1 computer at the plan strength hand-set - 1812x1597.png`
+- `Dusk Knight - swept cone strike that keeps the fill V1 LA1 upright phone at the plan strength hand-set - 2980x1389.png`
+MEASURED by the tool (differ.py, refuse_equal): 15 pairs of the pictures drawn differ on each sheet; the least,
+the tell's last tick against kept at 0: 26,749 of 261,048 px (computer), 38,936 of 385,440 px (upright phone).
+Today's strike at 100 is the tell's last tick pixel for pixel and is not drawn twice. The picture stood still.
+STATED by the tool (differences in colour, CIE76, of two round places; the grain in hundredths of the bare
+floor's):
+| | computer | upright phone |
+|---|---|---|
+| the far place, the tell's last tick to the strike at 0: today / kept | 16.4 / 0.0 | 17.3 / 0.0 |
+| the part crossed against the rest at half: today / kept | 16.0 / 19.8 | 19.8 / 22.0 |
+| the same at full (MARKS 77) | 25.0 | 32.0 |
+| the floor's grain kept in the part crossed: the tell's last tick / today / kept | 44 / 44 / 12 | 44 / 44 / 12 |
+| the floor's grain kept in the rest: today / kept | 65 / 44 | 75 / 58 |
+
+LOOKED AT (4:25 to 4:28 PM MT): the computer's sheet whole at about 63 of 100, the upright phone's whole at
+about 53 of 100, and a cut of the rider's feet at three times its size (the floor, the tell's last tick, kept
+100 at the plan's strength, kept 100 at full). What a fresh eye would fault, by kit/FAULTS.md:
+- FLAT OR PLASTIC MATERIAL, less than at full, not gone: at the plan's strength the part crossed is still a
+  crimson with little floor in it. The grass's blades show faintly in the cut at three times; at the sheet's
+  size the part reads as one colour. The figure agrees: 12 hundredths of the floor's grain against 44 in the
+  tell's fill. This IS the plan's strength of a filled front; a front is a narrow band, a whole fan at that
+  strength is a broad face. I do not call it cured.
+- The shadow under the horse IS SEEN on the part crossed, at the plan's strength and at full alike: it is laid
+  over the marks (a body's shadow). The small pennant at the rider's feet lies UNDER the marks' layer: at
+  full it was gone, at the plan's strength it is seen faintly, as under the tell's fill it is seen clearly.
+  To stand whole it would have to be laid over the marks, which is not in my folder. Whose painter draws it:
+  UNKNOWN (six searches by name in src/world found it not; I name no owner).
+- VISIBLE SEAM OR EDGE: the part crossed ends at the blade in a hard straight line. PICK (written at
+  `SWEEP.liveOf` in numbers.ts): the blade's edge wears NO line of its own. GAME-PLAN-settings.md l.137 and
+  ENEMIES-lords.md l.64 give a pale line to a tell's front; the plan gives a strike none; a pale line in the
+  strike would read as the tell's (one thing reads as another).
+- "THE SMUDGE OF THE FADE AT THE APEX" IS NOT THE MARK'S. My words "the apex's fade" in MARKS 77 were wrong.
+  It is the lord's contact shadow at his ground point, which is the fan's apex, laid over the marks by the
+  bodies' painter (src/world/bodies/lord.ts l.304, STATED from reading). MEASURED from a still with no lord
+  (`sweep-still.mjs --nolord`): no smudge. Nothing of it is cured in my folder; my pick: it stays, a body's
+  shadow on a mark as the rider's.
+
+WHICH OLDER SHEETS CARRY THE SHAKE OF THE DEV PAGE (11 to 15 px in a strike that hits the rider): UNKNOWN
+still; not measured in this row. It can be only in stills of a LIVE mark that reaches the rider on the dev
+page; the tells cannot carry it.
+
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
 ## MARKS 77: THE STRIKE OF A SWEPT CONE THAT KEEPS THE TELL'S FILL, A LOOK BY NAME ON A DEV LAY (Dec 6, 2026; written 4:07 PM MT, clock read)
 
 Branch `agent/world-marks-sweep-strike`, on MARKS 76 70f6fe82 with MARKS 78 4795ad93 merged in (2c57bb88).
