@@ -3725,10 +3725,18 @@ export class SceneModel {
       const stepX = s.x1 - s.x0;
       const stepY = s.y1 - s.y0;
       it.angle = stepX !== 0 || stepY !== 0 ? Math.atan2(stepY, stepX) : flight !== undefined ? flight.way : 0;
-      if (flight !== undefined) {
-        it.from = flight.mouth;
-        it.flown = flight.behind + alpha * Math.hypot(stepX, stepY);
-      }
+      // THE RULES' OWN WORDS where its maker writes them (T49: src/sim/contract/types.ts, Hazard.mouth and
+      // Hazard.flown) stand over the scene's memory, each for itself: the mouth as written; the way flown
+      // behind the head of this picture.
+      // PICK (types.ts, Hazard.flown: "nought at the release, and its maker adds each tick's step on the
+      // tick it lays the shot again" names the way at the tick and none between two): the word is the way
+      // behind the place the shot IS at this tick (its capsule's second end), so the head of a picture
+      // between two ticks has that less the part of this tick's step still before it, never under nought.
+      const stepL = Math.hypot(stepX, stepY);
+      if (h.mouth !== undefined) it.from = h.mouth;
+      else if (flight !== undefined) it.from = flight.mouth;
+      if (h.flown !== undefined) it.flown = Math.max(0, h.flown - (1 - alpha) * stepL);
+      else if (flight !== undefined) it.flown = flight.behind + alpha * stepL;
       shape = s.kind;
     } else if (s.kind === 'capsule' || s.kind === 'box') {
       // A lane: a capsule as it is, a box as the capsule that lies in it with its rectangle said (footprint.ts, laneOf).
