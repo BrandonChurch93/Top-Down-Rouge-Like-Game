@@ -49,7 +49,7 @@ import { PICKUP } from '../../../sim/field/index';
 import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt, poseAt } from '../clip';
 import type { Moment } from '../clip';
-import { PAINTED, installBodies } from '../index';
+import { PAINTED, bodyLines, furtherPictures, installBodies } from '../index';
 import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
 import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
@@ -65,12 +65,15 @@ import { LORDS as LORD_ROWS, LORD_FORM, lordBody, lordPainter } from '../lord';
 
 /**
  * The bodies with a painter of their own that the page lays as it lays a big one (by look and form, from the
- * register's own line): the giants' painter's (../big/index.ts) and the boss that flies (../battlement.ts), so
- * the outline judge and the ice read him as they read the others.
+ * register's own line): the giants' painter's (../big/index.ts), the boss that flies (../battlement.ts) and the
+ * lords (../lord.ts), so the outline judge and the ice read them as they read the others.
  */
 const BIG_LINES: readonly BodyLine[] = [
   ...GIANT_LINES,
   { pack: BATTLEMENT.pack, look: BATTLEMENT.id, form: BATTLEMENT.form, painter: (frames) => battlementPainter(frames) },
+  // THE LORDS (../lord.ts; the lead's order for T53: "Castellan Vane ... into the judge"): each by the register's own
+  // line (../index.ts, bodyLines), so the outline judge lays him as the game does, at the first tick of his first phase
+  ...LORD_ROWS.map((l): BodyLine => { const body = lordBody(l.id, l.part, l.land); return { pack: l.pack, look: l.id, form: LORD_FORM, painter: (frames) => lordPainter(body, frames) }; }),
 ];
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
@@ -112,7 +115,8 @@ async function load(base: string = PACK_BASE): Promise<{ named: number; entered:
   const named = installBodies({ paint: worldPaint, frameInfo: pageBook });
   for (const name of PACKS) await enter(name, base);
   // the stand-in for the pack's word (BAKED_PARTS): each body's own part.json, as the page's server gives it
-  for (const b of BODIES) {
+  // (and each further picture's part: a tougher form is a part of its own, FURTHER)
+  for (const b of [...BODIES.map(({ part }) => ({ part })), ...FURTHER.map(({ part }) => ({ part }))]) {
     const said = await fetch(`/assets-src/${b.part}/part.json`);
     if (!said.ok) continue;
     // a tree that holds no such part (a sparse one) is answered with the page itself, which is no JSON: no word then
@@ -170,6 +174,12 @@ function pageBody(b: (typeof PAINTED)[number]) {
   return { ...b, elite: b.elite === true, body, real, bare, code, take, veteran, hook, cycle, hooking };
 }
 const BODIES = PAINTED.map(pageBody);
+/**
+ * The further pictures of the painted bodies (../index.ts, furtherPictures; a regular's tougher form, O1438), by their
+ * part: each is laid by THE GAME'S OWN LINE of its look and form, handed an item of that picture (../further.ts), so
+ * the outline judge reads what the level draws from the tougher tier's level on.
+ */
+const FURTHER = furtherPictures().map((f) => ({ ...f, real: bodyLines().find((l) => l.look === f.id && l.form === f.form)!.painter(pageBook) }));
 /** A body by its part, or by its id (the regular, which stands first). */
 const bodyOf = (id: string) => { const b = BODIES.find((x) => x.part === id) ?? BODIES.find((x) => x.id === id); if (!b) throw new Error(`"${id}" is no painted body: ${BODIES.map((x) => x.id).join(', ')}`); return b; };
 const asked = new Map<string, number>();
@@ -1152,6 +1162,8 @@ function viewOver(id: number | null): { id: number; class: string; x: number; y:
  */
 function groundRadius(id: string, form: string): number {
   if (form === 'giant') return settingNumber('enemy_giant_body_radius_L');
+  // a lord's body is of the scene's form `boss` and of a radius of its own (src/sim/field/solids.ts l.587: enemy_lord_body_radius_L)
+  if (form === LORD_FORM && LORD_ROWS.some((l) => l.id === id)) return settingNumber('enemy_lord_body_radius_L');
   if (form === 'boss') return settingNumber('enemy_boss_body_radius_L');
   return bodyDef(buildData(), id as Parameters<typeof bodyDef>[1], form as EnemyForm).radius;
 }
@@ -1876,8 +1888,11 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
   const painters = bodies.map((b) => {
     const big = BIG_LINES.find((l) => l.look === b.look && l.form === b.form);
     const small = big ? null : BODIES.find((x) => (x.part === b.look || x.id === b.look) && x.forms.includes(b.form)) ?? null;
+    // a further picture, by its part: the game's line of its look, and the item says the picture
+    const further = big || small ? null : FURTHER.find((x) => x.part === b.look && x.form === b.form) ?? null;
+    if (further) return { painter: further.real, look: further.id, picture: further.picture as number | undefined };
     if (!big && !small) throw new Error(`"${b.look}", "${b.form}" is no painted body of the bodies' nor of the giants' painter`);
-    return { painter: big ? big.painter(frameInfo) : small!.real, look: big ? big.look : small!.id };
+    return { painter: big ? big.painter(frameInfo) : small!.real, look: big ? big.look : small!.id, picture: undefined };
   });
   const sinkOf = (picture: WorldSink['picture'], add: (x: number, y: number, r: number) => void): WorldSink => ({
     now: 0, widthPx: win.widthPx, pixelL: 1 / px,
@@ -1890,7 +1905,7 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
   } as unknown as WorldSink);
   const itemOf = (n: number, ox: number, oy: number): WorldItem => {
     const b = bodies[n]!;
-    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: b.veteran === true ? bit : 0 } as WorldItem;
+    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: b.veteran === true ? bit : 0, picture: painters[n]!.picture } as WorldItem;
   };
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   const reach = (x: number, y: number, r: number): void => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); };
@@ -2005,6 +2020,8 @@ const bodiesDev = {
   /** The body radius of a Light body in L, by its name in the data (a pack of the marks' painter stands by it: src/world/marks/dev/pack-places.ts, packRadius). */
   /** The big bodies of the giants' painter, by look and form (../big/index.ts). */
   big: BIG_LINES.map((l) => ({ look: l.look, form: l.form, pack: l.pack })),
+  /** The further pictures of the painted bodies, by their part (../index.ts, furtherPictures): outlineStill lays one by its part and form. */
+  further: FURTHER.map(({ id, form, picture, part }) => ({ id, form, picture, part })),
   lightRadius: (): number => settingNumber('enemy_light_body_radius_L'),
   /** A setting of the data by its name (the marks' densest pack stands by enemy_fodder_body_radius_L, enemy_sep_factor and the window's cap: src/world/marks/dev/pack-places.ts). */
   setting: (name: string): number => settingNumber(name as Parameters<typeof settingNumber>[0]),
