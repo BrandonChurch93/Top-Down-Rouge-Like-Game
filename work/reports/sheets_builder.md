@@ -12,6 +12,47 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## T53 THE PACK: agent/world-sheets-t53 97e6985bc9447791e22abff5673c2fee8d951f6a, TAKEN 12:35 PM (the lead's words of 9:58, 11:16, 11:42, 11:54, 11:59 AM and 12:29, 12:35 PM MT, Dec 6; written 12:56 PM MT, clock read; 5043 working minutes since 12:53 AM Dec 3; df 459M)
+
+The browser of every check below: Chromium 156.0.8078.48 (`/opt/pplx-chromium/chrome`, software drawing, SwiftShader). Every build went to /dev/shm. Nothing installed.
+
+### What it holds
+
+- 4dc96d9d (row C on landed main 7e5612b0).
+- Merges, in this order: the bodies builder's fb7aa504 (64adb3be; it stands in place of f659d808, 208dc38b and the bake b2ab5f53, by the lead's word of 11:42), the knight painter's 89f93902 (3a84a5c9; no file of the pack), the effects painter's a817a5af (80db74dd) and then his hand-in 4 c4e61a97 (24c8e918), the floors builder's 111bb7b3 (68ae9258; way B, YES by the lead at 11:59).
+- ccba4705: land 1's pack made anew WITHOUT the floors. MEASURED: la1 2,076 frames, 34 sheets, 192,469,136 B; `pack --check` whole (67 parts, 4 packs, 41 sheets, 2,712 frames, 50,352,806 B); ledger's peak 280.5 MB of 300; the iPad's played row 244.8 MB of 290.
+- 274115af: the same WITH the floors' 35 paving pieces. MEASURED: la1 2,111 frames, 34 sheets, 192,960,656 B (38,833,232 B in files); `pack --check` whole (67 parts, 4 packs, 41 sheets, 2,747 frames, 50,492,134 B; items 56, 3,476,308 B; the menus' pictures 2, 879,436 B); ledger's peak 281.0 MB of 300, the heaviest level LA1.10 128,882,832 B; the iPad's played row 245.3 MB of 290. la4 206 frames, 3 sheets, 22,790,144 B and la5 192 frames, 3 sheets, 21,463,040 B do not move. Main 7e5612b0 beside it: la1 2,443 frames, 34 sheets, 205,874,320 B.
+- 97e6985b: one word in my row C test (below).
+- The pieces alone: +35 frames, +491,520 B, all on la1-0 (2048x2048), their boxes 105,253 px together (the floors builder measured +425,984 B on his own lay: the difference is the lay of the others' frames beside them).
+- `fx-keg/puff-soft`: packed, 197x213 px on la1-0, the box the effects painter measured on his own pack; fx-keg holds 20 frames. The two reds the effects painter and the scene builder measured on the join (tests/world/sheets held.test.ts and passed.test.ts, three lines of that frame) are green on this sha.
+- Made anew with each pack: pipeline/art/LEVELS.tsv (`levels.mjs --write`), pipeline/PICTURE-MEMORY.tsv (`picture-memory.mjs`, PASS), ASSETS.md's rows (`assets-rows.mjs --write`: 945 rows, nothing to write). src/world/sheets/packs.json and src/data/MANIFEST.json do not move.
+
+### Measured on 97e6985b
+
+- My list (tests/page, tests/doorways, tests/world/sheets, bodies, rider, effects, floors, tests/app, tests/data/assets-rows.test.ts, tests/scenes/level/no-wait.test.ts), 12:18 to 12:26 PM, alone: 284 files passed, 4,447 passed, 0 failed, 53 skipped, 8 expected fail, 1 todo; 474 s. tests/doorways/rights.test.ts is in it.
+- tsc 0. Build exit 0: 593 scripts, the largest 800,784 B (`data~rules~game`), index.html 18,849 B, 140 MB whole.
+- Boot check, three runs: 59 PASS 0 FAIL each. The Title (wide, iPad, upright phone, sideways phone), main 7e5612b0 beside this sha in one sitting: 12.9/10.8/10.6/10.7 s beside 13.0/10.8/10.5/10.5 s; the fill's longest stand 2.5/2.4/2.4/2.4 s beside 1.1/1.2/1.0/1.0 s. A run of this sha alone two minutes earlier, while the push went out, read 16.7/12.1/11.4/11.4 s: the machine, not the page. The 0.2 to 0.4 s the cut cost at 11:33 is not seen in this sitting, so `AT_ONCE` 6 (the lead's YES of 11:42 to try it) is NOT TRIED and the file stands as it is.
+- The largest file before the Title by the boot check's own note: assets/la1/pack.json, 995,125 B (1,129,345 B on main).
+- THE PLAYED CHECK (`node tests/doorways/picture-memory-check.mjs` on the built page, `dist` a link to the build in /dev/shm; ALONE, 12:32 to 12:55 PM MT): exit 0, 119 lines PASS, 0 FAIL, four windows. The iPad: the most the page held in the whole check 240.4 MB of the tripwire of 290 (the lord's Victory of LA1.10 by Retry, 240,421,156 B); the ride of LA1.10 229.9 MB held and 234.9 MB at its peak; beside its land a ride holds 112.7 MB at the highest of its heavy moments (chest/chest_lands), where the ledger's row says 116.4, so the ledger's 245.3 MB is the upper line (112.7 + 128.9 = 241.6). Beside its land in the other windows: wide 106.2, upright phone 117.5, sideways phone 114.6 MB; their rides of LA1.10 peak at 229.5, 231.9 and 231.7 MB. The page record was not written anew (no `--write`).
+
+### A fault of my row C, found and cured in this sha
+
+On 274115af the list read 284 files, 283 passed, 1 failed (12:08 to 12:16 PM): `tests/page/icon.test.ts`, "Found another Vite build process for this project (PID ...)". My new `tests/page/boot-mark-scripts.test.ts` (row C) builds by vite's command line and left a lock while icon.test.ts built in the same seconds. 4dc96d9d, taken at 11:42, carries that chance in any whole run; it did not show there because the two files ran apart. The same fault as of Dec 5 (my boot-mark.test.ts), made again by me in a new file. Cure: `--bypass-lock` in my test's build (it neither looks for a lock nor leaves one; each build has its own outDir). icon.test.ts alone: 10 passed. The list whole again on 97e6985b: green.
+
+### What was dropped, said plainly
+
+- 11:34 to 11:42 AM I built the pack on a local head (4dc96d9d + 208dc38b + b2ab5f53 + a817a5af + 44a276a6) before the lead's order of the pack came; it was never pushed and is not under this sha. Its figures with the floors were the same to the byte as 274115af's (2,111 frames, 192,960,656 B). The local branch `local/t53-withfloors` still lies in my clone.
+- Fetched for this round by full sha: fb7aa504, 89f93902, c4e61a97, 111bb7b3. Free disk 546 MB before, 459 MB after the push.
+- node_modules lies in /dev/shm/nm with a link in the tree (435 MB of room made between 11:34 and 11:40 AM; nothing installed; the lead's word of 12:35 PM: after a restart `npm ci` may be run, and said). `dist` is a link to /dev/shm/t53 for the played check alone (it reads `dist/`); both names stand in .git/info/exclude.
+
+### NOT RUN on this sha
+
+The whole `npm test`; tests/scenes beyond no-wait.test.ts; tools/hostcheck.mjs; the files-asked probe in the two windows; `npm run build` (tools/build.mjs: the build here is vite's own step of it).
+
+### NOT DONE
+
+The Boar Raider and the Gargoyle Hound at the closer cut (the lead's YES of 11:42 "if the peak allows", the peak to be said in megabytes of the 300); my boot check's row under rtt=100 (three FAIL on main, a file under a pixel); the cue's 18; the other rows of the list above this section.
+
 ## T53 ROW C ON LANDED MAIN: agent/world-sheets-chunks 4dc96d9de8eadee58ee8b8989b4b2ccbda845c07 (the lead's landing notice of 11:16 AM and his word of 9:58 AM MT, Dec 6; written 11:33 AM MT)
 
 **4dc96d9de** = ff64c3b71 (row C on the land's bytes, the section below) + a merge of main 7e5612b0 (round T52). No clash; no file of mine changed by the merge beyond what T52 took of me. BEFORE below is landed main 7e5612b0 itself, checked out and built; AFTER is 4dc96d9de. Chromium 156.0.8078.48, software drawing; every build in /dev/shm.
