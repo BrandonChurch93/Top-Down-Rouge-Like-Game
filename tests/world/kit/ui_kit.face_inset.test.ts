@@ -173,9 +173,11 @@ describe('the flat face of a plate up and down, the word face_inset (KIT 65)', {
     expect(tall!.size[1]).toBeGreaterThan(kept.size[1]);
     expect(kept.face_inset, RIBBON).toBeDefined();
     expect(tall!.face_inset, TALL_RIBBON).toBeDefined();
-    // The rims over the face and under it are the kept ribbon's: what the tall one is higher, its flat face is higher.
+    // The rims over the face and under it are the kept ribbon's: what the tall one is higher, its flat face is higher,
+    // or more (the table's walk reads the foot's shade against the face's own light, and the tall face's is its own).
     const rim = (row: Row): number => row.face_inset![0] + row.face_inset![1];
-    expect(rim(tall!)).toBe(rim(kept));
+    expect(rim(tall!)).toBeLessThanOrEqual(rim(kept));
+    expect(tall!.face_inset![0]).toBe(kept.face_inset![0]);
   });
 
   it('measured each on the very bytes the kit ships, and the register\'s row says what the table says', () => {

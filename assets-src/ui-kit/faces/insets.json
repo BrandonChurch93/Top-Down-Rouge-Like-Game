@@ -15,6 +15,7 @@
     "pill.pale",
     "section.strip",
     "section.strip.iron",
+    "section.strip.iron.tall",
     "key.wide",
     "tab",
     "tab.selected",
@@ -203,6 +204,18 @@
       "inset": [
         38,
         39
+      ]
+    },
+    "section.strip.iron.tall": {
+      "file": "kit/section.strip.iron.tall.webp",
+      "sha256": "0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63",
+      "size": [
+        1896,
+        230
+      ],
+      "inset": [
+        38,
+        37
       ]
     },
     "key.wide": {

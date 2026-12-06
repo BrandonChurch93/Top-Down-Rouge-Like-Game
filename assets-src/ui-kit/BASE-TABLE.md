@@ -2,12 +2,12 @@
 
 Made by `node pipeline/art/ui_kit.base_table.mjs` from the kit as built and the carried layouts; never edited by hand. MEASURED on the files; the times a screen stands in a ride are PICKS of the script (its `WHEN`, with their places). A picture costs its width times its height times 4 bytes while it is loaded; MB is 1,000,000 bytes, as in the picture ledger.
 
-THE BASE OF THE KIT: 121 files, 55,511,628 B (55.5 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
+THE BASE OF THE KIT: 122 files, 57,255,948 B (57.3 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
 
 | When it is first needed in a ride | Files | Bytes loaded | MB |
 |---|---:|---:|---:|
 | LIVE: the ride goes on under it | 51 | 14,033,804 | 14.0 |
-| OPENS OUT OF PLAY: in one step, the ride standing still under it | 63 | 38,758,336 | 38.8 |
+| OPENS OUT OF PLAY: in one step, the ride standing still under it | 64 | 40,502,656 | 40.5 |
 | FROM AN OPEN PAUSE only | 1 | 1,241,280 | 1.2 |
 | THE RIDE'S END only | 0 | 0 | 0.0 |
 | OUTSIDE A RIDE ALONE: no moment of a ride names it | 6 | 1,478,208 | 1.5 |
@@ -32,7 +32,7 @@ The widest draw of a file is its own width times the largest scale it is drawn a
 
 CUT WIDER THAN ANY USE: 21 files, 10,249,728 B loaded (10.2 MB). REASONED from the measure, nothing cut: each at its widest draw would load 9,184,504 B, 1,065,224 B less (1.1 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 49 files.
 
-DRAWN LARGER THAN CUT in some window: 51 files; in a judged window: 31. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 10.
+DRAWN LARGER THAN CUT in some window: 51 files; in a judged window: 31. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 11.
 
 The largest free trims, by the bytes a cut to the widest draw would give back:
 
@@ -178,6 +178,7 @@ The 51 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/panel.frame.webp` | 752 x 701 | 2,108,608 | 746 (0.992; 1290 x 2796; abandon_confirm/abandon_and_ride_upright_phone) | 682 | 6 |  | banish_confirm, controller_lost, level_up, pause, revive_prompt, save_notices, teach_captions | credits, end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, defeat, mount_won, refund_confirm, upgrades, victory |  |
 | `kit/box.block.webp` | 2048 x 229 | 1,875,968 | 5340 (2.607; 3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 4038 | -3292 |  | controller_lost, pause | end_run_confirm, leave_prompt, restart_confirm | defeat, victory |  |
 | `kit/chest.front.closed.png` | 860 x 537 | 1,847,280 | 860 (1.000; 3840 x 2160; chest/chest_lands_computer) | 524 | 0 |  | chest (awaited) |  |  |  |
+| `kit/section.strip.iron.tall.webp` | 1896 x 230 | 1,744,320 | not drawn by the page |  |  |  | chest (awaited) |  |  |  |
 | `kit/button.disabled.png` | 2048 x 210 | 1,720,320 | 3160 (1.543; 3840 x 2160; title/first_ride_other_tab_not_approved_computer) | 2517 | -1112 |  | banish_confirm, level_up | save_notices, settings | buy_confirm, upgrades |  |
 | `kit/banner.save.png` | 1337 x 285 | 1,524,180 | 1972 (1.474; 1290 x 2796; main_menu/cannot_save_not_approved_upright_phone_t150) | 1802 | -635 |  | save_notices | save_notices, settings |  |  |
 | `kit/section.strip.iron.webp` | 1896 x 198 | 1,501,632 | 1896 (1.000; 2556 x 1179; chest/chest_peak_three_sideways_phone_t150) | 1896 | 0 |  | chest, teach_captions |  |  |  |

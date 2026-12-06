@@ -544,7 +544,8 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // KIT 46: the elite's edge marker is one more, the guide arrow's kept take in the rim's two colours (ui_kit.elite_arrow.test.ts).
     // KIT 47: the two-line warning plate is one more, the kept warning plate made taller of its own rows; its `take` is the kit's own picture (ui_kit.tall.test.ts).
     // KIT 53: the two-line name plate of a boss is one more, the kept name plate made taller of its own px with its studs at the middle (ui_kit.tall.test.ts).
-    const TALLER = ['banner.danger.tall', 'plate.boss_name.tall'];
+    // KIT 71: the tall chest ribbon is one more, the kept ribbon as shipped made higher of its own px, pieces moved and cut, none mirrored (ui_kit.face_inset.test.ts).
+    const TALLER = ['banner.danger.tall', 'plate.boss_name.tall', 'section.strip.iron.tall'];
     const PORTRAITS = Object.keys(PLACED as Record<string, unknown>);
     const TITLE = ['art.title.computer', 'art.title.ipad', 'art.title.rider', 'art.title.sideways_phone', 'art.title.upright_phone'];
     const PICKED = [...CUT, 'art.title.rider', ...PORTRAITS];

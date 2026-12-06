@@ -368,6 +368,11 @@ export const LAID_BY_CODE = {
   // KIT 53: the two-line name plate of a boss, the kept plate `plate.boss_name` made taller of its own px with its studs at the middle
   // (assets-src/ui-kit/tall/make.py `taller_moved`): laid in the place of `plate.boss_name` where a boss's name takes two lines.
   'plate.boss_name.tall': { screens: ['hud'], what: 'part', by: 'src/ui/compose.ts, where a boss\'s name takes two lines on its plate (the layouts of boss_bar); the lead\'s rule of Dec 6, 2026, 1:50 AM MT, point 4, and his word of 2:05 AM MT' },
+  // KIT 71: the tall chest ribbon, the kept ribbon `section.strip.iron` as the kit ships it made 32 rows higher of its own px
+  // (assets-src/ui-kit/tall/ribbon.py: pieces moved and cut, none mirrored): to be laid in the place of `section.strip.iron`
+  // where a chest's names stand on it. NOT WIRED: the kept ribbon stays until the third screens helper has wired every place,
+  // and nothing is wired before the lead has looked (his word of Dec 6, 2026, 10:42 AM MT).
+  'section.strip.iron.tall': { screens: ['chest'], what: 'part', by: 'src/ui/compose.ts, where a chest\'s names stand on the ribbon (the layouts of chest); the lead\'s row of Dec 6, 2026, 10:17 AM MT, and his word of 10:42 AM MT' },
   // KIT 64: the elements' marks, laid by the results' binder in the picture's place of a mutation line's row of the
   // list "Damage by weapon" (the lead's row of Dec 6, 2026, 7:25 AM MT: "A carry row so that icon.element.<line> ...
   // is also held where the results list draws"; the second screens helper's mail of 7:34 AM MT: the screens are the

@@ -28,7 +28,8 @@
     "header.plate": {
       "band": true
     },
-    "plate.boss_name.tall": {}
+    "plate.boss_name.tall": {},
+    "section.strip.iron.tall": {}
   },
   "rows": {
     "plate.level": {
@@ -210,6 +211,20 @@
         25,
         75,
         28
+      ]
+    },
+    "section.strip.iron.tall": {
+      "file": "kit/section.strip.iron.tall.webp",
+      "sha256": "0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63",
+      "size": [
+        1896,
+        230
+      ],
+      "face": [
+        97,
+        22,
+        97,
+        24
       ]
     }
   }
