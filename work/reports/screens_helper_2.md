@@ -6,6 +6,68 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T54 CAPTION REST rev 1: a tool's plate rests as the sheet does (Dec 6, 2026, 4:34 PM MT)
+
+The lead's ruling of 2:16 PM MT on the fault "the tool's caption lies over the last line of the card above it":
+"it rests as the sheet does, its top on a border of a line of the card above; red first". Branch
+`agent/screens-2-t54-caption-rest`, over 0a3bf342 (the hand sheet, TAKEN). Files of mine only:
+`src/ui/binders/hand-detail.ts`, `tests/ui/binders/hand-detail.test.ts`, this file. No line of level_up.ts,
+compose.ts, paint.ts or src/app was written.
+
+RED FIRST, four times, each red measured over the commit before it (hand-detail.test.ts, 1 failed, 7 passed):
+89a2461f8 (the strict rule: 69 of 96 plates cut a line), 4cfdfd025 (rows of words, bounded by a line: 49 faults)
+with its cure f04f42f7b; 57b68a7be (25 faults) with da339643c; adb083032 (22 faults) with 3b856debb; 8c39252ca
+(15 faults) with a8aa777ed, the head's code. The three later reds each came from a STILL that showed a fault the
+green test did not see:
+- the computer: the plate's top through the upper row of "Your mount gains / Ember Hooves". The line stands
+  beside an icon; the painter breaks it in the room the icon leaves, so the rows my sum gave were not the rows
+  drawn. Now words beside an icon, and words that ask more than their box, stand WHOLE: no edge inside their box.
+- the upright phone: a plate moved up through the pips for half a unit of a line's air under it. Now a row is as
+  high as its letters (the leading is air an edge may stand in) and a small picture (no taller than a tool: a pip,
+  a picture beside a line) is a thing as a row is.
+- the upright phone again: to clear a picture by half a unit the plate grew over whole rows, onto the foot of
+  the card's picture. Now the plate may stand tighter about its words by half the air of a side.
+
+WHAT HOLDS (`restOver`, `thingsUnderPlate`, `rowsIn`; the test of the name "A TOOL'S PLATE RESTS AS THE SHEET
+DOES"): over every tool of the twelve carried hands (four windows, Text 100, 125, 150), with a charge and without,
+the plate's top and foot cut the fewest things any of its places cuts (none where one cuts none); of places that
+cut as little its foot is the nearest to its tool, then its top the nearest to where its lines ask it; its words
+stand together in its middle. Its places: the foot where it was laid or on a border up to a line of its words
+over that; the top where its lines ask, on a border up to the height of its words over that, or lower by half the
+air of a side. The test also holds that it meets both plates that stand as laid and plates that gave, and that
+more plates cut nothing than cut something.
+
+FIGURES (STATED: the test's own counts printed by a line added for the run and taken out again; no test holds the
+numbers themselves): of 96 plates 88 cut nothing (27 on 0a3bf342 by the first, strict count of whole boxes: another sum, not to be set beside this one), 8 cut one thing; 35
+stand as laid, 61 gave: 15 stand tighter, 12 grew by more than a line of their words. The 8: the iPad at Text 125,
+Hold and Banish without a charge (a line beside an icon of the card above, which is whole and taller than the
+give); the sideways phone at Text 125 and 150, six plates of Banish and Skip (a row of the ride's pane or the
+tool Hold). The most grown: the computer at Text 150, Hold and Banish without a charge, 113.5 over 184.75.
+
+STILLS (scratch, not committed: the built game with the two call lines the apps builder writes, in a scratch
+patch of level_up.ts never committed; six plates a window, before = 0a3bf342's code, after = a8aa777ed; the script
+proves every still differs from the hand at rest and that a plate moved in every window). Four sheets mailed.
+MY FAULTS ON THEM, all SEEN, none measured:
+1. Sideways phone, Banish without a charge: to stand clear of the tool Reroll (its foot was cut by the plate's
+   top) the plate grew over Reroll whole: a slab about twice its words high, bare air over and under them. By the
+   rule; my question to the lead is whether a bare slab is better than a cut foot of a tool.
+2. The computer, Reroll and Hold with a charge: the plate hides the row "Your mount gains" whole and stands under
+   the card's rule; the second row of that line ("Ember Hooves") is hidden with it. Nothing is cut, but a line of
+   the card above is unread while the finger rests there (as with a sheet).
+3. The iPad without a charge: the plate hides "Chills." of the row "ahead. Chills." from its side (a plate is
+   narrower than the card it lies over: a row is hidden in part sideways, never cut along its length).
+4. Text 125 and 150 were not shot: the eight plates the count names are known by the sum only.
+
+PICKS (the ruling of 2:16 PM names the top and no bound): D8 the foot rests too, upward only (under it the finger
+rests on the tool); D9 a plate may hide a whole row of anything; D10 the foot gives by a line of its words at the
+most, the top by the height of its words; D11 the plate may stand tighter by half the air of a side; and: its
+words stand together in its middle; a small picture is one no taller than a tool; where rows are not sure the
+whole box stands.
+
+MEASURED on a8aa777ed: tests/ui/binders 89 files, 731 passed, 0 failed, 2 skipped, 5 expected fail
+(the four hand tests among them); tsc 0; plan-values --check 0; npm run build 0.
+NOT RUN: the whole `npm test` (the lead's rule of the disk).
+
 ### G2 LENT ROWS OF THE LEVEL UP MOMENT: the drop of the words, the flight, the detail on demand (Dec 6, 2026, 1:16 PM MT)
 
 The lead's order of 12:16 PM MT ("LENT TO YOU BY THE APPS BUILDER [...] Red first, each alone, one sha when all
