@@ -10,13 +10,20 @@
 // first ...: the part swept takes the live colour at full, the rest stays at the strength of the last tick
 // of the tell, and the fill does NOT fall back at the tick the danger begins. Nothing of it in the game
 // before my look." His bound of 10:16 AM MT: "THE PART THAT HURTS NOW is the strongest thing in the mark."
+// HIS RULING ON THE FIRST SHEET (4:12 PM MT, the part crossed at full: "a flat crimson slab with no floor
+// through it"): "THE PLAN, 0.82 (GAME-PLAN-settings.md l.137, the filled part of a front), not at full: my
+// word of 3:19 PM was looser than the plan and the plan stands. So: SWEEP.liveOf at 0.82, the fill of the
+// tell kept on the rest (no fall back: that part is right and stays)".
 //
 // THE LAW ASKED (src/world/marks/numbers.ts, SWEEP.asKept, SWEEP.asCrossed, SWEEP.strikeInGame; sweep.ts;
 // paint.ts). A swept cone's strike whose item carries, after the sweep's word, the word of this look lays:
 //   - THE REST: the fill of the tell's last tick, piece for piece: the core's colour at the core's strength
 //     once on every place of the whole painted fan, from the strike's first tick to its last;
-//   - THE PART SWEPT: over it, the core's colour AT FULL STRENGTH once on every place the blade has crossed
-//     (the pieces the look of today lays there at the core's strength), none ahead of the blade;
+//   - THE PART SWEPT: over it, the core's colour once on every place the blade has crossed (the pieces the
+//     look of today lays there at the core's strength), none ahead of the blade, AT THE STRENGTH THAT, LAID
+//     OVER THE REST, LEAVES OF THE FLOOR WHAT `Core stroke` AT THE PLAN'S STRENGTH OF A FILLED FRONT LEAVES
+//     (the plan's number read by name, PaintNumbers.stripeStrength; none typed here): the part swept stands
+//     at the plan's strength, neither over it (two fills one on another) nor at full;
 //   - everything else as the look of today: the whole fan's wash, its two edge lines, no line of the tell.
 // The game's own look (the sweep's word alone) is the look of today until the lead has looked: the lever
 // names it. The tell is not touched by either word; nor are the head's strike (A6) and the beam's (F1).
@@ -36,7 +43,7 @@ import { READ_LIMIT_MS } from './limits';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
-/** The test's own: the length of a point in L, how near two numbers are one, "at full". */
+/** The test's own: the length of a point in L, how near two numbers are one, the whole of a strength. */
 const POINT_L = 1 / 96;
 const EPS = 1e-6;
 const DEG = Math.PI / 180;
@@ -54,7 +61,7 @@ const CONES: Record<string, Cone> = {
 
 // The names are read loosely: before the painter knows them the words below name no look, and a cone so
 // named wears its crescent (sweep.ts, sweepAsk), which is the red.
-const LOOKS = SWEEP as unknown as { asKept?: string; asCrossed?: string; strikeInGame?: string };
+const LOOKS = SWEEP as unknown as { asKept?: string; asCrossed?: string; strikeInGame?: string; liveOf?: unknown };
 const WITH = SWEEP.word;
 const AGAINST = `${SWEEP.word}.${SWEEP.asAgainst}`;
 const kept = (word: string): string => `${word}.${String(LOOKS.asKept)}`;
@@ -87,7 +94,11 @@ const n = paintNumbers();
 const shape = (p: Part): string => [p.shape, p.x, p.y, p.sx, p.sy, p.rot, p.p0, p.p1].map((v) => (typeof v === 'number' ? v.toFixed(9) : v)).join(' ');
 const key = (p: Part): string => `${shape(p)} ${p.colour} ${p.alpha.toFixed(9)}`;
 const isCore = (p: Part): boolean => p.colour === n.palette.core && Math.abs(p.alpha - n.coreStrength) < EPS;
-const isLive = (p: Part): boolean => p.colour === n.palette.core && Math.abs(p.alpha - FULL) < EPS;
+/** The plan's strength of a filled front (GAME-PLAN-settings.md l.137), by name. */
+const PLAN = n.stripeStrength;
+/** The strength of the layer laid over the rest on the part swept: with the rest under it, the plan's. */
+const OVER = FULL - (FULL - PLAN) / (FULL - n.coreStrength);
+const isLive = (p: Part): boolean => p.colour === n.palette.core && Math.abs(p.alpha - OVER) < EPS;
 const sorted = (keys: string[]): string[] => [...keys].sort();
 
 describe('the strike of a swept cone that keeps the fill of the tell (a look by name; the lead, Dec 6, 2026, 3:19 PM MT)', () => {
@@ -99,8 +110,15 @@ describe('the strike of a swept cone that keeps the fill of the tell (a look by 
     for (const w of words) expect(w).toMatch(/^[a-z]+$/);
     // "Nothing of it in the game before my look."
     expect(LOOKS.strikeInGame).toBe('crossed');
-    // The core's strength is short of full, so "at full" is a strength of its own.
-    expect(n.coreStrength).toBeLessThan(FULL - EPS);
+    // The name of the strength the part swept stands at: the plan's `Core stroke` of a filled front, not full.
+    expect(LOOKS.liveOf).toBe('stroke');
+    // The rest's strength is short of the plan's, so the part swept is the stronger and a strength of its own.
+    expect(n.coreStrength).toBeLessThan(PLAN - EPS);
+    expect(PLAN).toBeLessThan(FULL - EPS);
+    expect(OVER).toBeGreaterThan(EPS);
+    expect(Math.abs(OVER - n.coreStrength)).toBeGreaterThan(EPS);
+    // The rest and the layer over it together leave of the floor what the plan's strength leaves.
+    expect((FULL - n.coreStrength) * (FULL - OVER)).toBeCloseTo(FULL - PLAN, 9);
   });
 
   for (const [name, c] of Object.entries(CONES)) {
@@ -125,14 +143,14 @@ describe('the strike of a swept cone that keeps the fill of the tell (a look by 
         }
       });
 
-      it(`${name}, "${word}": THE PART SWEPT wears the core's colour at full, on the very pieces the look of today fills, and nowhere else`, () => {
+      it(`${name}, "${word}": THE PART SWEPT wears the core's colour at the plan's strength over the rest, on the very pieces the look of today fills, and nowhere else`, () => {
         for (let i = 0; i < OF; i++) {
           const mine = laid(struck(c, kept(word), turn, i)).parts.filter(isLive);
           const today = laid(struck(c, crossed(word), turn, i)).parts.filter(isCore);
           expect(today.length, `tick ${i}`).toBeGreaterThan(0);
           expect(sorted(mine.map(shape)), `tick ${i}`).toEqual(sorted(today.map(shape)));
         }
-        // The look of today lays nothing in that colour at full.
+        // The look of today lays nothing in that colour at that strength.
         expect(laid(struck(c, crossed(word), turn, 3)).parts.filter(isLive)).toEqual([]);
       });
 
