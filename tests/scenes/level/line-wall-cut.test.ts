@@ -273,6 +273,27 @@ describe('the pale line of a mark at a map\'s wall: the line\'s item carries the
     }
   }, TEST_MS);
 
+  it('the cut\'s switch (the dev page\'s picture before the ruling): it starts on; off, the line is listed as before and carries no cut; on again, the wall', () => {
+    for (const window of JUDGED) {
+      const b = bed(window, ZOOM_NONE);
+      const p = at(b.bounds, b.state.view, 'y0');
+      const id = mark(b.state, { kind: 'circle', x: p.x, y: p.y, r: STRETCH });
+      const model = new SceneModel();
+      expect(model.lineWallCut, window).toBe(true);
+      model.tick(b.state, []);
+      const on = model.list(b.state, 0).map((it) => ({ ...it }));
+      model.lineWallCut = false;
+      const off = model.list(b.state, 0).map((it) => ({ ...it }));
+      expect(lineOf(off, id), window).toBeDefined();
+      expect(lineOf(off, id)!.paintCut, window).toBeUndefined();
+      // Nothing else of the list moves with the switch.
+      expect(off.map((it) => ({ ...it, paintCut: undefined })), window).toEqual(on.map((it) => ({ ...it, paintCut: undefined })));
+      model.lineWallCut = true;
+      const back = model.list(b.state, 0);
+      expect(lineOf(back, id)!.paintCut, window).toEqual({ boxes: [boxOf(wallOf(back, 'y0'))] });
+    }
+  }, TEST_MS);
+
   it('a picture later the cut is said anew: the mark gone from the wall carries none, and the one that came to it carries the wall', () => {
     const window = JUDGED[0]!;
     const b = bed(window, ZOOM_NONE);

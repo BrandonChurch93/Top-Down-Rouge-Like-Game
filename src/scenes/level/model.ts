@@ -465,6 +465,12 @@ export class SceneModel {
    * same without the line").
    */
   markLine: boolean = MARK_LINE_LISTED;
+  /**
+   * Whether a mark's line is handed the map's walls that cut it (lineCutOf; the lead's ruling of Dec 6, 2026,
+   * 12:02 AM MT): the game never turns it. A dev page and a test do, for the picture as it was before the
+   * ruling beside the picture now (dev/line-wall.mjs).
+   */
+  lineWallCut = true;
   /** The rules' view at the last tick shown to the model and at the one before it: a picture lies between the two. */
   private viewNow: ViewAt | null = null;
   private viewBefore: ViewAt | null = null;
@@ -3280,7 +3286,7 @@ export class SceneModel {
       Object.assign(it, first);
       it.line = true;
       // The walls of a walled map that cut the line (lineCutOf): on this listing alone.
-      if (bounds !== undefined) it.paintCut = this.lineCutOf(first);
+      if (bounds !== undefined && this.lineWallCut) it.paintCut = this.lineCutOf(first);
     }
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
