@@ -3,6 +3,82 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## T50, ONE TEST FILE MORE (816f2b91), THE STILLS OF THE FORWARD WEAPONS, AND TWO FORECASTS OF THE TRIAL (written Dec 5, 11:59 PM MT by my clock; a hand-in)
+
+Branch agent/scene-cap, sha 816f2b9192d8b6a840a2d271cd32203188d330f5: af213ec0 and one commit, of
+tests/scenes/level/entry-mark.test.ts alone. Taken by the lead at 11:55 PM. MANIFEST not moved.
+
+### 0. MEASURED
+
+- 816f2b91: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/scenes/level/entry-mark.test.ts` 1 file, 2 passed.
+  tests/scenes whole, the quick list and the build stand as measured on af213ec0 (the section below) and were
+  NOT run again on 816f2b91: it touches no src. The whole npm test: NOT RUN.
+- THE SCRATCH UNION, a local branch never pushed: af213ec0 (then 816f2b91) + the weapons' agent/weapons
+  e31796fcf61f7ee3d382051f9bf4668bd7667dd6 + the marks painter's agent/world-marks-facing
+  e2cf0d9917a64138d1aaea6f9d33a87488e96d5f (which holds DV70 846db94d: field_zoom_start 0.75, the eleven
+  facing_blade settings). Both merges automatic; tsc 0. It is a union of my own making: what it shows is
+  STATED of the trial until the trial holds it.
+  - tests/scenes whole on it (with af213ec0), 11:47:56 to 11:50:49 PM: **3 files failed, 4 tests failed, 806
+    passed**: entry-mark.test.ts l.69 (`expected 'facing' to be 'entry'`: the test took every warning of his
+    radius for an entry mark, and with the facing painter laid the quiet mark is listed too; CURED in 816f2b91,
+    2 passed on the union after); marks-under-rider on la1-1-death.json and la1-1-death-revive.json; and
+    no-wait.test.ts l.286 (`expected null not to be null`: the stored ride la1-1-all-seed-0.json shows no
+    ground look in its steps on the new aim at the closer view; the weapons builder found the same at 11:37
+    PM, and I ran it alone, 11:38:04 to 11:39:10 PM, 1 failed, 4 passed). The last three wait for the rides
+    recorded anew (addendum 036, rule 10). The lead's ruling of 11:55 PM: if no-wait is still red after, its
+    ground look is laid by a made state as a child on the trial.
+  - my quick list on it (with 816f2b91), 11:52:12 to 11:58:45 PM, alone but for two mails: **5 files failed,
+    8 tests failed, 4,625 passed, 44 skipped, 1 expected fail**. Mine: the three above. Not mine:
+    tests/ui/ride-list.test.ts 4 (each stored ride "is of this tree's data"); tests/sim/enemies/elites/
+    cards-window.test.ts ("Mire Grasp, Coven Mire-Witch begins in the open: expected false to be true");
+    tests/world/floors/courtyard.test.ts (phoneSideways, "expected 4.688... to be less than 4.621...").
+- THE STILLS: `node src/scenes/level/dev/aim-stills.mjs --window wide --label
+  union-scene-af213ec0-weapons-e31796fc-marks-e2cf0d99`, exit 0 at 11:28 PM: 13 sheets, each a forward weapon
+  carried alone on LA1.1 (seed 20261202), ridden up | down over aslant up right | aslant down left, 1048 by
+  1048. The script reads every pair of panels of a sheet pixel by pixel and writes the sheet only where all
+  differ: the least a pair differs by is 266,764 of 270,400 pixels (the Cathedral). Sizes 2,266,060 to
+  2,356,000 B. Names: aim-<weapon>-wide-main-054cb0ea-union-scene-af213ec0-weapons-e31796fc-marks-e2cf0d99.
+  They lie in out/work/scene/mail-aim-union/ (git ignores it); mailed to the lead, ten and three.
+- Disk: 3,369 MB free at 11:30 PM (`df -m`).
+
+### 1. WHAT I SEE ON EACH SHEET (looked at, each; faults included)
+
+On every sheet the knight's picture shows right ridden up, down and aslant up right, and left ridden aslant
+down left; his picture's lance stays level. The quiet mark is a dark blade with a pale hairline, standing off
+his body about a length of him, and it points the way ridden wherever a weapon's own picture does not cover it.
+
+- Greatsword: the white arc lies 45 degrees to the left of the way ridden in all four (the first of its two
+  side cuts). Ridden up, the arc's bright end lies over the blade of the mark.
+- Knight's Lance, Unbroken Charge: the fire beam goes the way ridden, listed under his picture: ridden up it
+  rises from behind his plume. The blade is seen at the beam's root ridden down and aslant down left, and is
+  hidden by the beam ridden up and aslant up right.
+- Frost Horn: the cone goes the way ridden from his place on the ground. FAULT: ridden up it is painted OVER
+  him (he is seen through the ice), and aslant up right it crosses his lance and the horse's head. (The lead,
+  11:55 PM: its sector joins the shapes under the knight in T51.)
+- Frost breath (mutation_frost): a pale wedge that begins ahead of him at the mark's place, the way ridden.
+- Spiked Flail: thrown the way ridden; ridden up the chain is drawn over his body. No blade is seen: the ball
+  lies where the mark is.
+- Fireball (tick 102, bodies about): a line of fire lies along the way he rode, BEHIND him on four of four,
+  and its burst ahead of him ridden down. Not judged: asked of the weapons builder.
+- Iron Snares (the tell, tick 13): a pale stand-in circle BEHIND him on four of four. Not judged: the same.
+- Storm Falcons: a white stand-in circle ahead of him the way ridden.
+- Rune Stones: a small white stand-in circle within about half a length of his place on the ground; the still
+  shows no way.
+- Cinder Hatchets (tick 7): two white stand-in circles overlapping at the horse's feet; FACTS.json says the
+  shape points 15 degrees off the way; the still shows no way.
+- Saint's Ray: a white stand-in outline of its box, begun on the way ridden and turning clockwise (tick 16),
+  drawn over him ridden up.
+- Cathedral of Dawn: a thick white stand-in ring about his feet and three beams through him as outlines, over
+  him; the star turns with the way ridden, and being the same turned half round, up and down show one star,
+  as do the two aslant.
+- THE WHITE OUTLINES are looks no painter draws yet (the lead, 11:55 PM: owed looks, to the effects painter).
+
+### 2. NOT DONE
+
+- The whole npm test; tests/scenes whole on 816f2b91 itself (see 0).
+- A still of the upright phone, the iPad or the sideways phone: the sheets are of the wide window alone.
+- The child for no-wait on the trial: waits for the lead's word after the rides are recorded anew.
+
 ## T50, ONE SHA MORE: THE AIM BY THE CONTRACT'S WORD, THE QUIET MARK'S RULES, THE CLOSER VIEW'S ROWS (written Dec 5, 11:26 PM MT by my clock; a hand-in)
 
 Branch agent/scene-cap, sha af213ec016d652aaefc70365887e67369e37c433, over the taken bec6f8fe. It holds main
