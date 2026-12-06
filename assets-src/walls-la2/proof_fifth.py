@@ -184,7 +184,7 @@ def main():
     p35.page(f"{T}: the left side cut by script (its foot leaves alone, its bark brought toward the upper run's), before and after; and one take of the right side, nothing of it cut; laid by script as a mock, the view at the data's start, the bodies as on main {MAIN[:8]}", under_t, legend,
              [(f"THE LEFT SIDE IN THE WIDE WINDOW, THE UPPER LEFT CORNER, 100 percent: before, its left {WIDE_BEFORE} columns; after, its left {WIDE_AFTER}",
                [[("BEFORE (the fourth sheet's): the take's strips as the tool gave them, roots and stones across the line.", wide_l(sb['wide'][0]['run'], WIDE_BEFORE), []),
-                 (f"AFTER, CUT BY SCRIPT: the foot leaves alone; the bark's colour the upper run's; lit as deep from the line as the upper run. The ground {ra['wide']['the_grounds_share_of_the_window_read_on_the_still']} of the window.", wide_l(sw['run'], WIDE_AFTER), [])]]),
+                 (f"AFTER, CUT BY SCRIPT: the foot leaves alone; the bark as dark as the upper run's, its colour kept; lit as deep from the line as the upper run. The ground {ra['wide']['the_grounds_share_of_the_window_read_on_the_still']} of the window.", wide_l(sw['run'], WIDE_AFTER), [])]]),
               (f"THE UPRIGHT PHONE, 100 percent, {PHONE_ROWS} rows by {PHONE_COLS} columns: the left wall before, after; the right wall, take 5; take 5 whole at a third",
                [[("THE LEFT WALL, BEFORE.", ph_l(sb['phoneUpright'][0]['run']), []),
                  ("THE LEFT WALL, AFTER, CUT BY SCRIPT.", ph_l(sp['run']), []),
