@@ -4,6 +4,22 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## THE LEAD'S LOOK AT THE SWEPT CONE (Dec 6, 2026, 6:29 AM MT; logged 6:30 AM MT)
+
+- LOOKED AT by him: the sheets of 4:35 AM: the tell V1 wide whole at 45 percent, the strike and Reduce Motion V1
+  wide whole at 62 percent, the tell V5 upright phone whole at 36 percent, my own close cells at 3 by 3 inside
+  them; the four films and the three other sheets NOT looked at.
+- RULED: "as hand-set it may ride; no fault seen at those sizes: the rim holds on grass and paving, the swept
+  edge reads apart from the rim, the knight and his bar stand over the fill."
+- The lords' 62913c4e (V1 `sweep`, V5 `sweep.against`, V3 `teeth`) goes into T52's list, so my wired cut 4ddb6096
+  rides with it. OWED AFTER T52's LANDING: one sheet from a ride of the rules (not hand-set), the computer and
+  the upright phone, the tell at three moments and the strike at three, at true size.
+- The third head's green (61 files, 1,638 passed) taken.
+- MY READING (STATED): the three questions of MARKS 46 are answered by "as hand-set it may ride": the strike as
+  built (filled), the bare wedge at the apex left, the scene's few pixels at the strike's first tick left. The
+  word that held the four cards (4:36 AM: "Build none of the four cards before that word") is given: W2, F1 and
+  A6 are begun, each red first on a dev lay with the word by hand, a sheet first, nothing wired before his look.
+
 ## ON T51's SECOND AND THIRD HEADS (Dec 6, 2026; mailed and logged 6:10 AM MT)
 
 - The lead, 6:06 AM: the second head trial/t51b f009e439cdb2571cb7eb4a32e594b95fdc5c91ea (tree fdac4e90); my
