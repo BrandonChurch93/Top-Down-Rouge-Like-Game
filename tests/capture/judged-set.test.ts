@@ -38,15 +38,13 @@ const level = sim.firstRideStart(data).level;
 const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number; apart?: Record<string, { rider: string; ask?: Record<string, unknown> }>; apartSaid?: string; level?: Record<string, string>; ruled?: Record<string, { said: string; moved: string }> }>;
 
 /** The units the command sets whole: every view of the config, the one clip among them. */
-const WHOLE = ['sample', 'game', 'arsenal', 'screens-run'];
+const WHOLE = ['sample', 'game', 'arsenal', 'screens-run', 'screens-menus', 'land-1'];
 /**
  * The units it sets in part, each with the views it does not plan: those wait on another agent's part or on a
  * ruling, and the config says of each on what (`waitsOn`).
  */
 const WAITS: Record<string, string[]> = {
   rider: ['still4'],
-  'screens-menus': [CLIP],
-  'land-1': ['still3'],
 };
 
 describe('the plan of the units this command sets', () => {
