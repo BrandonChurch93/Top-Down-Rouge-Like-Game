@@ -2,6 +2,20 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 12:55 PM MT: DV-T54d, a test alone (no data moves): `{upgrade}` and `{class_caps}` have families; a blank without one is found, not named. And a thing of the first ten minutes said to the lead.
+
+A THING OF THE FIRST TEN MINUTES, mailed to the lead in one line at 12:52 PM. MEASURED on main 7e5612b0 by reading: the first defeat's hint `run.defeat.first_buy_hint` ("Your gold can buy {upgrade}.") is hidden always. src/ui/binders/results.ts l.599 to l.600: "The hint of the first buy names an upgrade of the shop: no shop in Phase 1, no hint." then `el.hidden = true` for every element of the key; no other file under src/ui or src/app names the key or fills `upgrade`; the same file's next lines say UPGRADES is live. The plan: game-plan/GAME-PLAN-text.md l.326 ("First defeat only, on its own line beside `UPGRADES` and outside the button's plate (LR318); the build names a rank or a starter the wallet really covers"); game-plan/SCREENS-run.md l.1358; game-plan/SCREENS-menus.md l.553. The nine Defeat layouts carry the element. My words list did not catch it: the key stands in a carried layout and the binder hides it. NOT READ: the T53 heads. Owner as I read it: the second helper (results), with the apps builder for what the wallet covers.
+
+WHAT THE TEST NOW HOLDS (tests/data/blank-fills.test.ts, 5 clauses, was 4). Red first at 12:53:25 PM: the second clause, rewritten to find the blanks a string holds and no family fills, named `class_caps` and `upgrade`.
+- `{upgrade}`: the ten kinds of upgrade (a string `menu.upgrades.up_<kind>` whose last part is the name of a setting) and the starters gold buys (a weapon of the Store whose cell "Opened by" holds the last word of the row's own pair "an upgrade kind or a starter", and whose price is not nothing). MEASURED by a print, taken out: 10 kinds and 3 starters; the Greatsword, owned from the start, is no fill. The plan's named longest, `Knight's Lance`, is one of the family.
+- `{class_caps}`: the three words of every entry of `views.bestiaryClasses`. MEASURED by a print: 14 words (the plan's fifteen: `HEAVY` is a class of health and of damage).
+- `{class}`: no string of the plan holds it, so it has nothing to fit. No name is typed for it: the clause finds the blanks that a string holds and no family fills, and wants none. The day a string holds `{class}` again the clause names it.
+- a new clause: every string that holds `{upgrade}` has a small letter outside the blank. The row says the name stands in mixed case and the data writes the kinds' names in capitals; the model counts letters and treats a string as capitals only when all of it is, so both cases fit alike. NOT DECIDED HERE: which case the game shows; the row of the table of blanks says mixed (game-plan/GAME-PLAN-text.md l.79) and two older lines of the plan show `Your gold can buy MIGHT.` (SCREENS-run.md l.1358, LEAD-RULINGS.md l.405). It is the second helper's to read when he shows the hint; my pick, by the newer row, is mixed case.
+
+NO STRING BREAKS (MEASURED: the test is green). SENSITIVITY, MEASURED at 12:54:02 PM: with a fill of two 40-letter words put into the family of `{upgrade}` by hand the clause of the fit fails and names the string; taken out again, green.
+
+MEASURED, alone (nothing beside it), 12:54:15 to 12:55:08 PM: data:check 0; plan-values 0; tsc 0; tests/data + engine-math + no-clock 80 files, 376 passed, 0 failed, 0 skipped; build 0. NOT RUN: `npm run data` (no file of the pipeline or of the data changed), whole npm test, page check.
+
 ## Dec 6, 2026, 12:50 PM MT: DV-T54c, the 35 rows of words routed to their owners by the lead's order of 12:49 PM; the scene builder's word on the bar's pair. No data moves.
 
 THE LEAD'S ORDER of 12:49 PM (his ruling of 12:16 PM changed: I mail each owner his rows once, and one line to the mapper). DONE at 12:50 PM, five mails, low, each with the keys, the plan lines and my reading (MEASURED on main 7e5612b0; the owners' T53 heads NOT READ):
