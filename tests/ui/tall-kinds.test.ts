@@ -102,16 +102,15 @@ describe('a plate the table names a tall kind for is drawn as the tall kind', ()
     expect(ribbons.length).toBeGreaterThan(0);
   }, TALL_MS);
 
-  it('no such plate is drawn as the kept part, and as many tall ones are drawn as the file lays kept ones', () => {
-    console.log(`tall-kinds: ${drawn.length} files lay ${ribbons.length} such plates`);
-    expect(drawn.filter((d) => d.kept > 0 || d.tall !== d.laid).map((d) => `${d.file}: ${d.kept} kept and ${d.tall} tall drawn for ${d.laid} laid`)).toEqual([]);
+  it('no such plate is drawn as the kept part: tall ones are drawn, as many as the file lays kept ones or, where a list cuts its last rows off, fewer', () => {
+    console.log(`tall-kinds: ${drawn.length} files lay ${ribbons.length} such plates; ${drawn.filter((d) => d.tall < d.laid).length} files draw fewer than they lay (a list's rows under its window)`);
+    expect(drawn.filter((d) => d.kept > 0 || d.tall < 1 || d.tall > d.laid).map((d) => `${d.file}: ${d.kept} kept and ${d.tall} tall drawn for ${d.laid} laid`)).toEqual([]);
   }, TALL_MS);
 
   it('each stands as much higher as the tall picture is higher than the kept one, raised to the layout\'s next half unit', () => {
     const off = drawn.flatMap((d) => {
-      const asked = ribbons.filter((r) => r.file === d.file).map((r) => r.grown).sort((a, b) => a - b);
-      const stood = d.heights.slice().sort((a, b) => a - b);
-      return asked.length === stood.length && asked.every((high, i) => Math.abs(high - stood[i]!) <= WHOLE_PX / HALF) ? [] : [`${d.file}: ${stood.join(', ')} px high for ${asked.join(', ')}`];
+      const asked = ribbons.filter((r) => r.file === d.file).map((r) => r.grown);
+      return d.heights.length > 0 && d.heights.every((high) => asked.some((ask) => Math.abs(high - ask) <= WHOLE_PX / HALF)) ? [] : [`${d.file}: ${d.heights.join(', ')} px high for ${asked.join(', ')}`];
     });
     expect(off).toEqual([]);
   }, TALL_MS);

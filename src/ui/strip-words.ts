@@ -301,6 +301,49 @@ export function tallPlates<F extends { elements: LayoutElement[] }>(file: F, tim
   return laid === null ? file : { ...file, elements: laid };
 }
 
+/** THE PLATES DRAWN AS THEIR TALL KIND (src/ui/tail-plates.json `tall`): by screen, then the kept part and its state, the tall part. */
+const TALL_KINDS = (tailPlates as unknown as { tall: Record<string, Record<string, string>> }).tall;
+
+/**
+ * A PLATE DRAWN AS ITS TALL KIND (the lead's order of Dec 6, 2026, 12:03 PM MT on the chest's ribbon: "section.strip.iron.tall
+ * is taken. Wire it in the four chest moments ... the name's line laid in the taller face by your line rule so that
+ * the capital has its clear rows over and a tail its room under"; the picture and the sheet he looked at are the
+ * kit's, KIT 71: "made as much higher as the tall picture is higher than the kept one (its box's height times the two
+ * pictures' heights, raised to the layout's next half unit) ... IT GROWS ABOUT ITS OWN MIDDLE (the upper half of what
+ * it grows cut down to a half unit) and NOTHING ELSE IS MOVED"). A part of the file, at any depth, that the table
+ * names a tall kind for on the file's screen is laid as the tall part, with no state, so much higher and so far up;
+ * its width, its place across and everything else of the file are as they were. `highOf`: how high a part's picture
+ * stands in the committed register (the kept part with its state, the tall part with none; null where the register
+ * holds no such row): no height stands here. The tall part's face is in src/ui/part-edges.json, and it is no plate of
+ * `SHADE_PLATES`, so `capsOnPlates` lays its name by the rule of every plate. A file of another screen, and one that
+ * lays no such part, is given back as it is.
+ */
+export function tallKinds<F extends { screen_id: string; elements: LayoutElement[] }>(file: F, highOf: (part: string, state?: string) => number | null): F {
+  const kinds = TALL_KINDS[file.screen_id];
+  if (kinds === undefined) return file;
+  const grown = (els: LayoutElement[]): LayoutElement[] => {
+    let laid: LayoutElement[] | null = null;
+    els.forEach((el, at) => {
+      const children = el.children === undefined ? undefined : grown(el.children);
+      const tall = el.part === undefined ? undefined : kinds[el.state === undefined ? el.part : `${el.part} ${el.state}`];
+      const box = tall === undefined ? null : boxOf(el);
+      const [kept, taller] = tall === undefined || box === null ? [null, null] : [highOf(el.part!, el.state), highOf(tall)];
+      if (tall === undefined || box === null || kept === null || taller === null || !(kept > 0)) {
+        if (children !== el.children) (laid ??= els.slice())[at] = { ...el, children: children! };
+        return;
+      }
+      const high = Math.ceil(((box[3] * taller) / kept) * HALF) / HALF;
+      const up = Math.floor(((high - box[3]) / HALF) * HALF) / HALF;
+      const out: LayoutElement = { ...el, part: tall, box: [box[0], box[1] - up, box[2], high], ...(children !== undefined ? { children } : {}) };
+      delete out.state;
+      (laid ??= els.slice())[at] = out;
+    });
+    return laid ?? els;
+  };
+  const elements = grown(file.elements);
+  return elements === file.elements ? file : { ...file, elements };
+}
+
 /** A boxed control of the strip: the part its files name for the Pause box, and any of its family. */
 export const BOXED_CONTROL = 'button.iconbox.';
 /** The wordless pieces of the strip that stand on no plate, by the parts their files name: the experience bar across the window's head, and the clock's flourishes. */
