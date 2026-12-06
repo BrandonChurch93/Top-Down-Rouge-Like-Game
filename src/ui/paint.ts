@@ -1579,7 +1579,10 @@ export class ScreenPainter {
     const fit = text.scale.y;
     const words = { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit };
     const down = groupOf(item.rect, NO_ICON, words, item.align, item.valign).words.y;
-    text.position.set(Math.round(lineFrom(item.rect, from, words.width, item.align, stack.lead)), Math.round(down - lines.top * fit));
+    // After a seat's rule a one-line word the composer marks stands by its capitals as on a plate with no seat
+    // (the lead's order of Dec 6, 2026, 4:25 AM MT, (iv)): the capitals' middle at the middle of its box, less its lift.
+    const caps = item.caps === true && this.oneLine.has(text) && lines.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
+    text.position.set(Math.round(lineFrom(item.rect, from, words.width, item.align, stack.lead)), caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) - (item.lift ?? 0) : Math.round(down - lines.top * fit));
     return text;
   }
 
