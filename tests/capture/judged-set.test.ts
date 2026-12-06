@@ -6,8 +6,8 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { FIRST_SCREEN, FOLDER, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, landOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
-import { FINDERS, RING_DEFEAT, dropCall, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
-import { CHEST_DROPPED, DEATH_MOMENT, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_LIVES, SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, dropMeasures, factsOf, fallMeasures, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
+import { CHEST_DROPPED, DEATH_MOMENT, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, endScreen, dropMeasures, factsOf, fallMeasures, fileWord, firstMomentOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
@@ -553,7 +553,7 @@ describe('what a state gives the finders', () => {
       enemies: [enemy(0, 0), enemy(2.4, 0), enemy(2.6, 0), enemy(0, -1.5), enemy(0, 1.6), enemy(-3, 0, 1)],
       hazards: [{ owner: 'boss', phase: 'tell' }, { owner: 'boss', phase: 'live' }, { owner: 'enemies', phase: 'tell' }, { owner: 'boss', phase: 'tell' }],
     }), 7);
-    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '', mutation: '', mutationFinal: '', pickupsInView: 0, statusInView: 0, barriers: '', barriersInView: 0, named: '', chests: '', drops: '' });
+    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '', mutation: '', mutationFinal: '', pickupsInView: 0, statusInView: 0, barriers: '', barriersInView: 0, named: '', chests: '', drops: '', bare: '' });
   });
 
   it('says what stops the world and which fight the boss is in', () => {
@@ -613,19 +613,127 @@ describe('what a state and its step\'s events give the rule of a named elite wit
     expect(Object.keys(forms)).toContain(NAMED_ELITE);
   });
 
-  it('reads the length of a chest\'s drop from the scene\'s own two lengths, and its picture is the middle of it', async () => {
+  it('reads the length of a chest\'s drop from the scene\'s own two lengths', async () => {
     const lives = await import('../../src/scenes/level/standin-style');
     const rules = { sim, load: async (file: string) => { expect(file).toBe(SCENE_LIVES); return lives; } };
-    const drop = await dropMeasures(rules) as { dropSteps: number; dropCall: number };
+    const drop = await dropMeasures(rules) as { dropSteps: number };
     // src/scenes/level/model.ts, the event chestDropped: the chest's ring lives a burst's life and a ring's life.
-    expect(drop.dropSteps).toBe(sim.ticksOf(lives.LIFE_S.burst) + sim.ticksOf(lives.LIFE_S.ring));
-    expect(drop.dropCall).toBe(dropCall(drop.dropSteps));
-    expect(drop.dropCall).toBeGreaterThan(0);
-    expect(drop.dropCall).toBeLessThan(drop.dropSteps);
-    expect(dropCall(10)).toBe(5);
-    expect(dropCall(7)).toBe(4);
-    for (const bad of [0, -3, 2.5, Number.NaN]) expect(() => dropCall(bad), String(bad)).toThrow(/length of a chest's drop/);
+    expect(drop).toEqual({ dropSteps: sim.ticksOf(lives.LIFE_S.burst) + sim.ticksOf(lives.LIFE_S.ring) });
+    expect(drop.dropSteps).toBeGreaterThan(0);
     await expect(dropMeasures({ sim, load: async () => ({}) })).rejects.toThrow(/gives no length/);
+  });
+});
+
+// The lead's ruling of Dec 6, 2026, 12:16 PM MT: "a still named for a chest dropping must show the chest ... the
+// body of the chest is seen in the picture (not under the star, not under a body)". The sizes below are these
+// cases' own, of no data: a view eight wide and six high with a strip of one under its top, a chest whose
+// picture is half a unit across, a body drawn twice its radius high, a knight on a mount one unit long.
+describe('whether a chest lies bare in the picture', () => {
+  type Rect = { part: string; x: number; y: number; w: number; h: number };
+  const picture = { chestHalf: 0.25, drawnHigh: (r: number) => 2 * r, riderRadius: 0.5, mountHalf: 0.5, hudOver: (_: unknown): Rect[] => [] };
+  const view = { x: 0, y: 0, w: 8, h: 6, zoom: 1, base: { w: 8, h: 6, hudTop: 1 } };
+  const FAR = { x: 3, y: 2 };
+  const body = (x: number, y: number, radius = 0.5) => ({ id: 1, body: 'a_raider', form: 'regular', pos: { x, y }, radius });
+  const chest = (id: number, x: number, y: number, more: Record<string, unknown> = {}) => ({ id, pos: { x, y }, source: 'elite', opened: false, touched: false, ...more });
+  const state = (more: Record<string, unknown> = {}) => ({ view, enemies: [], hazards: [], boss: null, run: { overlay: null, pause: null, end: null }, rider: { pos: FAR, vel: { x: 0, y: 0 } }, build: { derived: { mountSpeed: 1 }, weapons: [] }, field: { chests: [chest(1, 0, 0)] }, ...more });
+
+  it('says so of a chest in the open, and of none that is touched or opened', () => {
+    expect(bareChests(state(), picture)).toEqual([1]);
+    expect(bareChests(state({ field: { chests: [chest(1, 0, 0, { touched: true }), chest(2, 1, 0, { opened: true }), chest(3, -1, 0)] } }), picture)).toEqual([3]);
+    expect(bareChests(state({ field: {} }), picture)).toEqual([]);
+  });
+
+  it('says no of a chest that the picture of a body reaches: as high over the body\'s feet as its class is drawn, as wide as high', () => {
+    // A body of radius 0.5 is drawn 1 high and 1 wide: feet at (0, 0.5), its picture spans x -0.5 to 0.5, y -0.5 to 0.5.
+    expect(bareChests(state({ enemies: [body(0, 0.5)] }), picture)).toEqual([]);
+    // Feet far below: the picture's top still reaches the chest's foot (y 0.25) while the feet are less than 1.25 below.
+    expect(bareChests(state({ enemies: [body(0, 1.2)] }), picture)).toEqual([]);
+    expect(bareChests(state({ enemies: [body(0, 1.25)] }), picture)).toEqual([1]);
+    // Feet above the chest's top: the picture stands over its feet and reaches nothing under them.
+    expect(bareChests(state({ enemies: [body(0, -0.25)] }), picture)).toEqual([1]);
+    expect(bareChests(state({ enemies: [body(0, -0.2)] }), picture)).toEqual([]);
+    // Beside it: clear from where the two boxes only touch.
+    expect(bareChests(state({ enemies: [body(0.75, 0.5)] }), picture)).toEqual([1]);
+    expect(bareChests(state({ enemies: [body(0.7, 0.5)] }), picture)).toEqual([]);
+    // A taller body reaches further: drawn 2 high and 2 wide.
+    expect(bareChests(state({ enemies: [body(1.2, 2, 1)] }), picture)).toEqual([]);
+    // One body over it among many clear of it is enough.
+    expect(bareChests(state({ enemies: [body(2, 2), body(-2, 1), body(0, 0.5)] }), picture)).toEqual([]);
+  });
+
+  it('says no of a chest under the knight: as wide as his mount is long or as he is drawn high, the wider; as high over his feet as he is drawn, and his radius under them', () => {
+    const riding = (x: number, y: number) => state({ rider: { pos: { x, y }, vel: { x: 0, y: 0 } } });
+    expect(bareChests(riding(0, 0), picture)).toEqual([]);
+    // His picture: x -0.5 to 0.5 about him, from 1 over his feet to 0.5 under.
+    expect(bareChests(riding(0, 1.2), picture)).toEqual([]);
+    expect(bareChests(riding(0, 1.25), picture)).toEqual([1]);
+    expect(bareChests(riding(0, -0.7), picture)).toEqual([]);
+    expect(bareChests(riding(0, -0.75), picture)).toEqual([1]);
+    expect(bareChests(riding(0.75, 0), picture)).toEqual([1]);
+    // A longer mount is a wider picture.
+    expect(bareChests(riding(0.75, 0), { ...picture, mountHalf: 0.6 })).toEqual([]);
+  });
+
+  it('says no of a chest whose picture is not whole in the view under the top strip, at the zoom that stands', () => {
+    const at = (x: number, y: number, v = view) => bareChests(state({ view: v, field: { chests: [chest(1, x, y)] } }), picture);
+    // The view's sides at x -4 and 4, its foot at y 3; the strip's foot at y -2.
+    expect(at(3.75, 0)).toEqual([1]);
+    expect(at(3.8, 0)).toEqual([]);
+    expect(at(-3.8, 0)).toEqual([]);
+    expect(at(0, 2.75)).toEqual([1]);
+    expect(at(0, 2.8)).toEqual([]);
+    expect(at(0, -1.75)).toEqual([1]);
+    expect(at(0, -1.8)).toEqual([]);
+    // Zoomed out to twice the ground: the strip is twice as deep on the ground (state.view.base.hudTop times the zoom).
+    const wide = { x: 0, y: 0, w: 16, h: 12, zoom: 2, base: view.base };
+    expect(at(0, -3.75, wide)).toEqual([1]);
+    expect(at(0, -3.8, wide)).toEqual([]);
+    // A window with no strip.
+    expect(at(0, -2.75, { ...view, base: { w: 8, h: 6, hudTop: 0 } })).toEqual([1]);
+  });
+
+  it('says no of a chest under a part of the interface that lies over the field, as the contract lays the parts on the ground', () => {
+    const tray: Rect = { part: 'tray', x: -4, y: -2, w: 2, h: 1 };
+    const under = { ...picture, hudOver: (s: unknown): Rect[] => { expect(s).toMatchObject({ view }); return [tray]; } };
+    const at = (x: number, y: number) => bareChests(state({ field: { chests: [chest(1, x, y)] } }), under);
+    // The tray on the ground: x -4 to -2, y -2 to -1.
+    expect(at(-3, -1.5)).toEqual([]);
+    expect(at(-1.8, -1.5)).toEqual([]);
+    expect(at(-1.75, -1.5)).toEqual([1]);
+    expect(at(-3, -0.75)).toEqual([1]);
+  });
+
+  it('is what the trace says of each step, the ids in the field\'s order, and nothing where the scene\'s measures are not handed', () => {
+    const chests = [chest(1, 0, 0), chest(2, 2, 1), chest(3, -2, 1)];
+    const more = { enemies: [body(2, 1.5)], field: { chests } };
+    expect(factsOf(state(more), 0, { picture })).toMatchObject({ chests: '1,2,3', bare: '1,3' });
+    expect(factsOf(state(more), 0)).toMatchObject({ chests: '1,2,3', bare: '' });
+    expect(factsOf(state(more), 0, { finalStage: 3 }).bare).toBe('');
+  });
+
+  it('reads the pictures\' sizes from the scene\'s own files and the interface\'s parts from the contract\'s', async () => {
+    const style = await import('../../src/scenes/level/standin-style');
+    const kinds = await import('../../src/scenes/level/kinds');
+    const bodies = await import('../../src/scenes/level/bodies');
+    const viewState = await import('../../src/sim/contract/state');
+    const modules: Record<string, object> = { [SCENE_LIVES]: style, [SCENE_KINDS]: kinds, [SCENE_BODIES]: bodies, [VIEW_STATE]: viewState };
+    const asked: string[] = [];
+    const measures = await pictureMeasures({ load: async (file: string) => { asked.push(file); return modules[file]!; } }) as typeof picture;
+    expect(asked.sort()).toEqual(Object.keys(modules).sort());
+    // src/scenes/level/table.ts, the chest's stand-in: `it.size * RATIO.chest`, the size a loose thing's (model.ts, `this.loose`).
+    expect(measures.chestHalf).toBe(kinds.pickupSize() * style.RATIO.chest);
+    expect(measures.chestHalf).toBeGreaterThan(0);
+    expect(measures.riderRadius).toBe(kinds.riderRadius());
+    expect(measures.mountHalf).toBe(kinds.MOUNT_HALF_LENGTH_L);
+    // src/scenes/level/model.ts, bodyBox: as high as its class is drawn.
+    for (const r of [kinds.pickupSize(), kinds.riderRadius(), kinds.riderRadius() + kinds.pickupSize()]) expect(measures.drawnHigh(r), String(r)).toBe(bodies.drawnHeightL(r));
+    expect(measures.drawnHigh(kinds.riderRadius())).toBeGreaterThan(0);
+    const some = { view: { x: 1, y: 2, w: 8, h: 6, zoom: 1, base: { w: 8, h: 6, hudTop: 1, hudOver: [{ part: 'tray', x: 0, y: 1, w: 2, h: 1 }] } } };
+    expect(measures.hudOver(some)).toEqual(viewState.hudOverGround(some as unknown as sim.State));
+    expect(measures.hudOver(some)).toHaveLength(1);
+    for (const lacks of [SCENE_LIVES, SCENE_KINDS, SCENE_BODIES, VIEW_STATE]) {
+      await expect(pictureMeasures({ load: async (file: string) => (file === lacks ? {} : modules[file]!) }), lacks).rejects.toThrow(new RegExp(`${lacks.replace(/[.]/g, '\\.')} gives no `));
+    }
   });
 });
 
