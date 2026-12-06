@@ -7,7 +7,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
-import { clipsOf, frameOf, poseAt } from './clip';
+import { clipsOf, frameOf, poseAt, sweepClipsOf } from './clip';
 import { mixRgb } from './colour';
 import { FLASH, flashFrom } from './flash';
 import { glassStands, iceOverMark, iceVeil, layIce, noteBody } from './ice';
@@ -47,6 +47,24 @@ export interface RegularBody {
    * page of this folder's own; in the level the item's bit says which body is one (`veteranBit`).
    */
   readonly veteran: boolean;
+  /**
+   * It is turned to its heading (a sweep's bird, which crosses the screen from any of four edges:
+   * src/sim/director/sweep.ts): the picture, painted facing right, is turned by the item's `angle` (the way of
+   * its act) and mirrored where that way leads left (`headingOf`). Absent: it faces by the item's `facing`.
+   */
+  readonly turned?: boolean;
+}
+
+/**
+ * How a picture painted facing right is laid for a heading (radians, atan2 on the ground: 0 to the right, a
+ * quarter turn down the screen): mirrored where the heading leads left, so that its back stays up, and turned
+ * by what is left, which is never more than a quarter turn. PICK (no line of the plan says how a flock that
+ * crosses down or up the screen is drawn, and `mirror the flock as one shape`, game-plan/ENEMIES-behaviours.md
+ * l.119, names the mirror alone): straight down and straight up are turned a quarter and not mirrored.
+ */
+export function headingOf(angle: number): { readonly facing: 1 | -1; readonly rot: number } {
+  const x = Math.cos(angle), y = Math.sin(angle);
+  return x < 0 ? { facing: -1, rot: Math.atan2(-y, -x) } : { facing: 1, rot: Math.atan2(y, x) };
 }
 
 /**
@@ -68,8 +86,13 @@ export function regularBody(id: string, part: string, elite = false, veteran = f
   // A Flier plays the Flier column (ENEMIES-behaviours.md l.622); its elite `uses the elite frame counts and the
   // flier poses` (l.620), a table no body is painted for yet: it throws rather than play a walker's.
   if (elite && body.flier) throw new Error(`No elite Flier is built yet (${id}): its clip table is the Elite's counts on the Flier's poses (game-plan/ENEMIES-behaviours.md l.620)`);
-  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true) : clipsOf(body, body.flier ? flierClipTable() : body.heavy ? heavyClipTable() : regularClipTable());
-  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.drawnClass), elite, veteran: elite && veteran };
+  // The body of an event's own card (the Carrion Crow-Swarm of the Crow Sweep) plays that card's keys and is
+  // turned to its heading; the card allows no elite of it (l.121, `No elite or giant crow sweep`).
+  if (elite && body.sweep !== undefined) throw new Error(`No elite of a sweep's body is built (${id}): game-plan/ENEMIES-behaviours.md l.121`);
+  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true)
+    : body.sweep !== undefined ? sweepClipsOf(body)
+    : clipsOf(body, body.flier ? flierClipTable() : body.heavy ? heavyClipTable() : regularClipTable());
+  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.drawnClass), elite, veteran: elite && veteran, ...(body.sweep !== undefined ? { turned: true } : {}) };
 }
 
 /** A colour between two (colour.ts): named here too, where its first readers found it. */
@@ -206,13 +229,22 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     const alpha = pose.alpha * gone;
     const shadow = frames(SHADOW_FRAME);
     if (shadow) {
-      sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * shadowShare * scale, shadow.hL * shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
+      // A body ALOFT wears the plan's shot shadow's strength in place of the contact shadow's (the lead's ruling of
+      // Dec 5, 2026, 1:52 PM MT, D; plan.ts, aloftShadowAlpha). PICK (the plan gives a landing no strength): from
+      // the ground to its own drawn length the strength goes evenly from the one to the other by the pose's lift,
+      // so the shadow does not jump the tick a Flier lands, leaves or falls dead.
+      const high = pose.lift === undefined ? 0 : Math.min(1, Math.max(0, pose.lift));
+      const strength = look.shadowAlpha + (look.aloftShadowAlpha - look.shadowAlpha) * high;
+      sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * shadowShare * scale, shadow.hL * shadowShare * scale, 0, look.shadowRgb, strength * alpha, shadow.ax, shadow.ay);
     }
     // A Flier is drawn over its ground point by its pose's lift of its own drawn length (clip.ts, flightOf); the
     // shadow above stays on the ground. A body of the ground says no lift: `iy` is its ground point.
     const iy = pose.lift === undefined ? item.y : item.y - pose.lift * body.drawnL * scale;
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
-    const rot = pose.tilt * item.facing;
+    // a body turned to its heading faces and turns by the way of its act; any other by the item's facing
+    const heading = body.turned === true ? headingOf(item.angle) : null;
+    const facing = heading ? heading.facing : item.facing;
+    const rot = pose.tilt * facing + (heading ? heading.rot : 0);
     // A body that fades is drawn whole: a head laid over its closed neck would show the neck through it.
     const shift = alpha >= 1 ? headShift(body.part, key, pose.toward, pose.travel, frames, headCapL) : null;
     // One picture of the key, moved by (sx, sy) L of the picture's own space: it moves by its anchor, so the
@@ -228,7 +260,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       const from = name.startsWith(FLASH.prefix) ? madeOf(frame) : null;
       const p = frames(from ?? frame);
       if (!p) return;
-      const w = p.wL * scale * item.facing, h = p.hL * scale * (1 + pose.squash), ax = p.ax - sx / p.wL, ay = p.ay - sy / p.hL;
+      const w = p.wL * scale * facing, h = p.hL * scale * (1 + pose.squash), ax = p.ax - sx / p.wL, ay = p.ay - sy / p.hL;
       if (from === null) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
       else if (sink.shapeOf !== undefined) sink.shapeOf(from, x, y, w, h, rot, rgb, a, ax, ay);
     };
@@ -242,12 +274,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // A frozen body that wears a rim stands IN its crystal (ice.ts, the lead's second hold): the crystal's
     // see-through half under the rim and the body, the veil and its other half over them, below.
     const [mx, my] = middleOf(f);
-    const bx = item.x + mx * scale * item.facing, by = iy + my * scale, bw = f.wL * scale, bh = f.hL * scale;
+    const bx = item.x + mx * scale * facing, by = iy + my * scale, bw = f.wL * scale, bh = f.hL * scale;
     // Under the painted ice (ice.ts, GLASS: the pieces in this painter's book) every held body stands in it:
     // the cluster behind it, the wash over its own shape, the panes and the row before it.
     const within = frozen && (lines !== null || glassStands(frames));
     // the side its back is on: the first pane stands there, away from the face
-    const back = item.facing < 0 ? 1 : -1;
+    const back = facing < 0 ? 1 : -1;
     if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under', frames, back);
     // PICK (game-plan/ENEMIES-elites.md l.20, `a thin steady gold line round the body`): the rim stands while
     // the body is whole; a body that fades (the end of its death, an elite that cannot be struck) wears none,

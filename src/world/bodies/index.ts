@@ -7,6 +7,7 @@ import { poseAt } from './clip';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { FROZEN_ITEM, THAWED_ITEM, frozenMarkOf, thawMarkOf } from './ice';
 import { LORDS, LORD_FORM, lordBody, lordPainter } from './lord';
+import { BATTLEMENT, battlementPainter } from './battlement';
 import type { FrameBook } from './regular';
 import { regularBody, regularPainter } from './regular';
 
@@ -86,6 +87,15 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // In the three forms, as the Ogre-Knight.
   // NOT THIS PAINTER'S: the landing ring of the Dive (a mark of the ground). The shadow under it is the shared one.
   { id: 'enemy_la1_rookery_gargoyle', pack: 'la1', part: 'body-la1-rookery-gargoyle', forms: ['regular', 'event', 'helper'] },
+  // THE CAMP LOOTER, after the lines that stood. The lead's order of Dec 5, 2026, 3:44 AM MT and his yes to the
+  // look of 1:52 PM MT ("Picks 1 to 4 all YES"). A 1x regular of Light health at a Run that bursts into a Sprint
+  // when chased (game-plan/ENEMIES-rosters.md, Land 1, 10. Camp Looter, l.115), on the regular's column of the clip
+  // table with the one card of his role `Back Kick, Plunderer` (game-plan/ENEMIES-behaviours.md l.486 to l.500).
+  // THE SPRINT plays the run's four keys at the Sprint's own rate (plan.ts, bodyOfPlan: `burst`; clip.ts,
+  // BodyClips.burst), read off the speed the scene hands; no key of its own. No coin in the air on any key.
+  // In the three forms, as the Ogre-Knight.
+  // NOT THIS PAINTER'S: the stray coins he drops (a row of the effects painter, bounded by the lead).
+  { id: 'enemy_la1_camp_looter', pack: 'la1', part: 'body-la1-camp-looter', forms: ['regular', 'event', 'helper'] },
 ];
 
 /** One line of the register as a body's folder hands it over: the painter is made once the frames can be asked. */
@@ -105,7 +115,7 @@ const BIG = import.meta.glob<{ BODIES?: readonly BodyLine[] }>('./big/index.ts',
 
 /**
  * Every line `installBodies()` names: the regulars' here, then the lords' (lord.ts: a lord's body in the scene's
- * form of it, by his phase), then the big bodies'.
+ * form of it, by his phase), then the boss that flies (battlement.ts), then the big bodies'.
  */
 export function bodyLines(): BodyLine[] {
   const own = PAINTED.flatMap((b) => {
@@ -116,7 +126,10 @@ export function bodyLines(): BodyLine[] {
     const body = lordBody(l.id, l.part, l.land);
     return { pack: l.pack, look: l.id, form: LORD_FORM, painter: (frames) => lordPainter(body, frames) };
   });
-  return [...own, ...lords, ...Object.values(BIG).flatMap((m) => m.BODIES ?? [])];
+  // THE BATTLEMENT GARGOYLE (battlement.ts: land 1's boss, a flier with a painter of its own; the lead's order of
+  // Dec 5, 2026, 4:09 PM MT: "THIS BOSS INTO LAND 1S PACK").
+  const fliers: BodyLine[] = [{ pack: BATTLEMENT.pack, look: BATTLEMENT.id, form: BATTLEMENT.form, painter: (frames) => battlementPainter(frames) }];
+  return [...own, ...lords, ...fliers, ...Object.values(BIG).flatMap((m) => m.BODIES ?? [])];
 }
 
 /** A dying body's own picture on the tick of its death, in L from its place at facing 1, and how long it dies. */
