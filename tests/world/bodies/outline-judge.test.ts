@@ -118,6 +118,10 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; was: string; px: [number, nu
   { at: 'enemy_la1_siege_breaker_ogre.boss, ipad', p10: '1.94', was: '1.91', px: [963, 659], solid: 'long 3', still: 'over-long' },
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.86', was: '1.75', px: [312, 1133], solid: 'small 5', still: 'over-small' },
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.93', was: '1.75', px: [1001, 444], solid: 'small 5', still: 'over-small' },
+  // named to the lead Dec 6, 2026, on T51's first head (586bae19: the Fox Plunder-Rider and the Powder-Badger are counted
+  // built there, and the judge measures them): the giants' painter's body, in front of a solid alone; its open floor and
+  // its whole floor are over the gate in every window.
+  { at: 'enemy_la1_fox_plunder_rider.boss, wide', p10: '1.89', was: '1.89', px: [859, 473], solid: 'long 3', still: 'over-long' },
 ];
 const NAMED_TOUCHING: string[] = NAMED_TOUCHING_AT.map((n) => n.at);
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;

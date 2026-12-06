@@ -8,6 +8,30 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 6, 2026, 5:18 AM MT, T51, THE JUDGE AGAIN ON THE FIRST HEAD (586bae19): one child over 562431c5. Nothing of a picture is changed; no take.
+
+THE HEAD: origin trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d, tree c01620155e5d6e0cff38b903f608abf34ac85bcb (the lead's mail of 4:58 AM MT).
+
+WHAT WAS RUN ON IT, each alone and niced (MEASURED):
+- 4:59 AM: tests/world/bodies/outline-judge.test.ts with the record as the head holds it: 1 file, 23 passed, 0 failed, 0 skipped. THE CUT'S LINE IS GREEN there: the packs made anew hold the 23 bodies of that record at the cut it names.
+- 4:59:08 to 5:13:50 AM: the judge again (the painted floor's stills, its cuts, the judge's stills, outline-judge.py). It measures 25 BODIES now, not 23: the Fox Plunder-Rider and the Powder-Badger (the giants' painter's) are counted built on this head. Both are cut at 1.85 L, 98.534446 px a L, not baked.
+- 5:13:53 AM, RED: the judge's test on the record made anew: 1 failed, 22 passed. The failed line: "walks round every solid of the stills with every body, and names under the gate there no (body, window) but those named to the lead": the Fox Plunder-Rider, computer window, is under the gate in front of a solid and was not among the 14 named.
+
+THE FIGURES (the record of this run, assets-src/body-common/proof/outline-judge.json):
+- THE FOX PLUNDER-RIDER (boss): open floor, lowest of palest and darkest: computer 2.75, iPad 2.87, upright phone 2.83, sideways phone 2.89. Whole floor: 2.53, 2.56, 2.73, 2.72. IN FRONT OF A SOLID: computer 1.89 (at px 859, 473 of the still over the long solid 3), iPad 2.28, upright phone 2.19, sideways phone 2.42. NAMED by rule 7 of addendum 027: under the gate in front of a solid alone, in one window.
+- THE POWDER-BADGER (boss): open floor lowest 2.42, 2.30, 2.39, 2.51; whole floor 2.30, 2.31, 2.35, 2.30; in front of a solid 2.11, 2.24, 2.15, 2.17. Nothing under the gate.
+- THE 23 OF BEFORE: no figure of the gate's reading moved. By a walk of the two records, key by key, two numbers of the OLD reading (at2px) moved in the third place: the Carrion Crow-Swarm, iPad, palest, patch 6 (3.595 to 3.591) and the Houndmaster, iPad, palest, patch 4 (3.0759 to 3.0762): the packs were made anew. Open floor: no body under the gate. In front of a solid: 15 (body, window) under the gate, the 14 of before and the Fox.
+
+THE CURE, one commit over 562431c5: 5a751a4c95917592a26114f80f4d4d6edd6c0d9e (branch agent/world-bodies-t51-judge): the record of this run, and the Fox's row in NAMED_TOUCHING_AT of tests/world/bodies/outline-judge.test.ts (15 rows).
+
+MEASURED on the merge of the head 586bae19 and 5a751a4c (a local merge, c21e26cf, tree ce3e1052, not pushed), 5:15 to 5:17 AM, alone: tsc 0; the quick list (tests/world/bodies, tests/world/sheets, tests/engine-math.test.ts, tests/no-clock.test.ts): 88 files, 1,498 passed, 0 failed, 53 skipped; npm run build 0. Free disk after it 2.4 GB.
+
+NOT RUN: the whole npm test (the lead's word of 3:36 AM); 5a751a4c ALONE, without the head: its record names two bodies whose parts 562431c5 does not hold, so the cut's line cannot be green there; it is made for the head.
+
+A GAP OF THE JUDGE'S TEST, NOT MENDED HERE (STATED, seen at 4:59 AM): with the old record the test was green on a head where the judge measures two bodies more. No line says "every body the judge would measure is in the record". PICK: a line that reads the painted bodies from the bodies' index and asks each of the record, red first, the round after this cut.
+
+THE STEP 2 OF THE BAKE rides T52 as ruled; nothing of it is in this child.
+
 ## Dec 6, 2026, 3:57 AM MT, T51 HAND-IN: the judge's reading in lengths on the landed main of T50, each body's cut in the record; the nine names of the lords' and the crows' keys read from the data. Nothing of a picture is changed; no take.
 
 TWO SHAS, the second holding the first:

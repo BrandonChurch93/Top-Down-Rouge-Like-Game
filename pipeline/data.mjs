@@ -57,6 +57,8 @@ console.log(`settings read: ${v.read} (${c.settingsFromTables} from setting tabl
 console.log(`settings that differ from the plan plus the overrides: ${v.differ.length === 0 ? '0 (none)' : v.differ.length}`);
 console.log(`rows of ${rel(overridesFile)}: ${v.overrideRows}`);
 for (const o of built.overrides) console.log(`  ${o.setting}: ${o.plan_file}:${o.plan_line} ${o.plan_value} -> ${o.new_value} (${o.reason}; ${o.date}; ${o.who_asked})`);
+console.log(`rows of pipeline/WORDS-OVERRIDES.tsv (the words of the plan a ruling changed): ${built.wordOverrideRows.length}`);
+for (const o of built.wordOverrideRows) console.log(`  ${o.key}: ${o.plan_file}:${o.plan_line} ${JSON.stringify(o.plan_words)} -> ${JSON.stringify(o.new_words)}, judged at ${JSON.stringify(o.fit.longest)}: ${o.fit.lines} of ${o.fit.roomLines} lines (${o.reason}; ${o.date}; ${o.who_asked})`);
 console.log(`lines of ${built.lawful.path} held (the values a setting may not take, by a ruling): ${built.lawful.rows}`);
 console.log(`lines of ${built.lawfulCards.path} held (the values a number of a kit card may not take, by a ruling): ${built.lawfulCards.rows}`);
 console.log(`settings parsed: ${c.settingsParsed}; kept as the plan's text, not parsed: ${c.settingsNotParsed}`);
