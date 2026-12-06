@@ -15,6 +15,8 @@
 //   box holds, and no word of it is wider than the box;
 //   the rows shown stand whole in the box of their list, or the list is a window that scrolls, its rows clear of
 //   the bar and its last row at rest showing a third or nothing;
+//   a ground the file lays over a row's top (the hairline over it) keeps its height and its place from the row's
+//   top where the row grows; one that spans the row's middle (the rule, the lit line) grows by what the row grew;
 //   with no form at hand the row stays as the file has it (the control).
 // No number of the game is typed: the damage is the test's own digits (one to seven of the widest digit of the
 // figure's face), the damage a second the longest the plan lays for, read by its name.
@@ -44,6 +46,8 @@ const RATE = 'run.result.damage_dps';
 const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
+/** A half: of a row's height, its middle. */
+const HALF = 2;
 const DIGITS = '0123456789';
 /**
  * The test's own counts: a damage of the digits a sample of the files holds, and of the most the figures' test
@@ -227,6 +231,37 @@ describe('Defeat inside a ring: the rows of Damage by weapon in the form of a de
       if (shows <= NEAR && Math.abs(above - room) > NEAR) faults.push(`${at}: a bare band of ${(room - above).toFixed(2)} under the last whole row`);
     }
     console.log(`ring rows: ${whole} lists whole in their box, ${made} in a window the binder made (${[...windows].map(([k, n]) => `${k}: ${n}`).join('; ')}); ${faults.length} faults${faults.length > 0 ? `; the first: ${faults.slice(0, 3).join(' | ')}` : ''}`);
+    expect(faults).toEqual([]);
+  });
+
+  it('a ground the file lays over a row\'s top (a hairline) keeps its height and its place from the row\'s top where the row grows; one that spans the row\'s middle grows by what the row grew', () => {
+    const faults: string[] = [];
+    let over = 0, spans = 0, grown = 0;
+    for (const { at, rows, file } of all) {
+      const sample = rowsOf(file.elements);
+      rows.forEach((row, i) => {
+        // The rows shown are the file's first places, in their order.
+        const was = sample[i]!;
+        const grew = row.box![H]! - was.box![H]!;
+        if (grew <= NEAR) return;
+        grown += 1;
+        const middle = was.box![H]! / HALF;
+        for (const k of kids(row)) {
+          const old = kids(was).find((o) => o.name === k.name);
+          if (old?.box === undefined || k.box === undefined || k === nameIn(row) || k === damageIn(row)) continue;
+          if (old.box[Y]! + old.box[H]! <= middle) {
+            over += 1;
+            if (Math.abs(k.box[Y]! - old.box[Y]!) > NEAR || Math.abs(k.box[H]! - old.box[H]!) > NEAR) faults.push(`${at}: row ${i} grew ${grew}: ${k.name} stands at ${k.box[Y]} and is ${k.box[H]} high, the file's at ${old.box[Y]} and ${old.box[H]} high`);
+          } else if (old.box[Y]! < middle) {
+            spans += 1;
+            if (Math.abs(k.box[Y]! - old.box[Y]!) > NEAR || Math.abs(k.box[H]! - (old.box[H]! + grew)) > NEAR) faults.push(`${at}: row ${i} grew ${grew}: ${k.name} stands at ${k.box[Y]} and is ${k.box[H]} high, the file's at ${old.box[Y]} and ${old.box[H]} high`);
+          }
+        }
+      });
+    }
+    console.log(`ring rows: ${grown} rows grew; ${over} grounds over a row's top, ${spans} that span its middle; ${faults.length} faults in ${new Set(faults.map((f) => f.split(' from ')[0])).size} files${faults.length > 0 ? `; the first: ${faults.slice(0, 3).join(' | ')}` : ''}`);
+    expect(over).toBeGreaterThan(0);
+    expect(spans).toBeGreaterThan(0);
     expect(faults).toEqual([]);
   });
 
