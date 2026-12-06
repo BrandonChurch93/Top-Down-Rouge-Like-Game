@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
+import { bootList } from './pipeline/art/boot-list.mjs';
 import { runtimeView } from './src/core/config.mjs';
 import { loadConfig, printResult } from './tools/config-env.mjs';
 import { at } from './tools/lib.mjs';
@@ -54,7 +55,7 @@ function showcaseConfig(): Plugin {
 export default defineConfig({
   // Relative paths: the built site plays from any folder (game-plan/STORES.md, section 4, the first line).
   base: './',
-  plugins: [showcaseConfig()],
+  plugins: [showcaseConfig(), bootList()],
   resolve: { preserveSymlinks: true },
   build: {
     target: 'es2022',

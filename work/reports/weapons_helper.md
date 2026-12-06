@@ -2,6 +2,186 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T52 CUT: THE WALL WITH MAIN fe55e8f6 MERGED (Dec 6, 2026, 8:05 AM MT)
+
+The lead's mails of 7:39 AM and 7:49 AM MT. Branch agent/helper-wall = ce53c9b6 (the wall, the section below) +
+the merge of origin main fe55e8f662cc799016622cd89effe24964f967b4 (T51 landed) = 0edf5f73, + this report.
+Merged, never rebased; no conflict.
+
+- MEASURED: the merge touched no file of mine. `git rev-parse ce53c9b6:<f> 0edf5f73:<f>` gives one blob each
+  for src/sim/weapons/rune_stones.ts (d082802c), and `git diff --stat ce53c9b6 0edf5f73 --
+  src/sim/weapons/rune_stones.ts tests/sim/weapons/rune_stones_box.test.ts tests/sim/weapons/made_loop.ts
+  work/reports/weapons_helper.md` prints nothing. Main's own rune_stones.ts is the T51 hand-in's
+  (fe55e8f6 and 024496d9: one blob, 6000a01f): the wall is the whole of the file's difference from main.
+- MEASURED: against main, the head moves three files and no other (`git diff --stat fe55e8f6 0edf5f73`):
+  src/sim/weapons/rune_stones.ts, tests/sim/weapons/rune_stones_box.test.ts, work/reports/weapons_helper.md.
+  src/data/MANIFEST.json does not move.
+- MEASURED: the trailer stands once on each of the five commits over main
+  (`git log --format=%B fe55e8f6..0edf5f73 | rg -c "Co-authored-by: Perplexity"` = 5).
+
+MEASURED on 0edf5f73 (the head but for this file), alone on the machine, two cores:
+- `npx tsc --noEmit -p .` at 7:47 AM: exit 0, no line.
+- `npx vitest run tests/sim/weapons/rune_stones_box.test.ts tests/sim/weapons/rune_stones.test.ts` at
+  field_zoom_start 0.75 (the data's): 233 of 233; and with 1.00 laid over the data's start (undone after,
+  `git status` clean): 233 of 233. 7:47:15 to 7:47:51 AM.
+- `nice npx vitest run tests/sim/weapons` at 0.75, 7:47:56 to 8:03:21 AM: 93 files, 2,948 tests, 2,947
+  passed, 0 failed, 1 skipped (tests/sim/weapons/blight_curse.real.test.ts, its OWED case, skipped by its
+  own word, not mine).
+- `nice npm run build`, 8:03:29 to 8:03:56 AM: exit 0.
+- The same four on the head that holds this file: in the "T52 CUT" mail, since a file cannot hold the
+  measure of its own commit.
+- NOT RUN: the whole npm test (the lead's rule of 3:31 AM), the weapons folder at 1.00 on the merge (it
+  was run at 1.00 on no wall head; the two files of the stone were), judged --check, any page, any stored ride.
+- A KNOWN RED: none in what was run.
+
+WHAT MOVES AT THE JOIN:
+- STATED: a ride's hash moves where a Rune Stone reaches a map wall's inner face: every stored or judged
+  ride that carries Rune Stones on a land with walls (state.field.bounds set). UNKNOWN which by name: I ran
+  none. A ride on the Open Field does not move by this rev (no bounds, the three-edge box is the two-edge
+  box of T51; held by the 82 cases from before the wall, MEASURED green above).
+- LANDS TOGETHER WITH: nothing. It reads state.field.bounds, which is on main (the rider and field
+  builder's yes of 4:49 AM). The weapons builder's head for T52 has ce53c9b6 merged beneath his change of
+  two beats in rune_stones.ts (my yes of 7:47 AM: the way of a turn in weaponFired); his must not land
+  without this, and holds it.
+- FILES OUTSIDE MY FOLDERS: none. rune_stones.ts and its box test are the row's own, in the weapons folders.
+
+STILL OWED OF MY PART, most needed first:
+- The ring: a ring's wall turns no stone (the lead's ruling of 5:29 AM stands); the probe's figures below are
+  STATED, no test holds them.
+- A gate of a walled land is not read: a stone turns at a gate's place as at the wall beside it (kept as
+  built, the lead's word of 6:06 AM).
+- O1048 and the other rows of the owed list that wait on another's hand: unchanged.
+
+## THE WALL, FOR T52: A RUNE STONE TURNS AT A MAP WALL'S INNER FACE; and what a turning ring would add (Dec 6, 2026, 6:00 AM MT)
+
+Branch agent/helper-wall = the T51 hand-in 024496d9 (main 06f459f6 + the box) + the report commit fde5ffdf +
+the test (c84821bc, red by design) + the src (686e0acc) + this report. The lead's ruling of 4:39 AM MT and
+his three rulings of 5:29 AM MT. T51's main had not landed when this was written (origin main = 06f459f6,
+MEASURED by git ls-remote at 5:59 AM): THE MERGE OF T51'S MAIN IS OWED and is done at its landing mail.
+
+WHAT IS BUILT (src/sim/weapons/rune_stones.ts, `fly`, `walls`, `edge`; 41 lines in, 12 out):
+- Each of the box's four edges is now the nearest to the knight of three: the plan's edge, the window's, and
+  the wall's inner face. The wall is read from the field's own door, `state.field.bounds` (the rider and field
+  builder's yes of 4:49 AM MT: the faces themselves, written once when the state is made; a side with no wall
+  is null; an Open Field has no bounds at all: both guarded). Nothing of maps.ts, of the solids or of the
+  gates is read. The bounce is the box's edge bounce: free, it uses no foe bounce, it never ends the stone.
+- PICK 1, RULED YES: the stone's RIM turns at the face, so its middle's edge is the face with its radius off
+  it (as every body of the field stands off). To undo: hand `walls` a radius of none.
+- PICK 2, RULED YES: a wall's edge HOLDS a stone as the window's does: a stone past it that does not fly
+  outward is set on it and keeps its way. It is needed at the Area's cap alone, where the stone's radius is
+  over the knight's own stand-off from a wall, so a stone leaves his hand with its rim past the face.
+  MEASURED without it: 6 of 170 red, all "the Area at its cap ... throws along the wall", the rim 0.03 to
+  0.05 L in the wall (those two figures are the probe's: STATED).
+- RULED, not built: A RING'S WALL TURNS NO STONE (it is not in bounds). STATED, not built: bounds has no gap
+  at a gate, so a stone turns at a gate's place as at the wall beside it.
+- STATED: a stored ride with Rune Stones on a walled map in which a stone reached a wall moves; the lead has
+  them made anew at the cut. No judged ride was run by me.
+
+THE TEST (tests/sim/weapons/rune_stones_box.test.ts, 88 cases before, 170 now; every wall and window from
+the data or the judged rides, no number of the game typed):
+- 24: the wide window at the view of 1, a wall laid by the test's hand on each of the four sides halfway to
+  the plan's edge, each of the six rows: no rim past the face, the stones turn within one step of it, and at
+  the plan's edge behind him.
+- 16: the Area at its cap, he stands against a wall on each of the four sides and throws at it and along it
+  (the first row and the evolved): no rim in the wall after its step.
+- 18 + 18: the upright phone at each closer view: a wall farther than the plan's edge changes no figure of the
+  bed (a keep, green before and after); a wall nearer than the window's edge and the plan's turns them.
+- 12 (6 before): the real loop, the real rider and his camera, the first level of the data with a wall at the
+  right and the first with a wall at the foot: he rides to it and on against it; no middle past the window, no
+  rim past the face on any step of the ride and the stand, the stones he throws at it turn at it.
+
+MEASURED (commands from the repo's root; the machine held nothing else during the folder run):
+- RED FIRST, c84821bc (the test on the src that knew no wall), `npx vitest run
+  tests/sim/weapons/rune_stones_box.test.ts`, 5:28 AM: 70 of 170 red, 100 passed: 24 wide, 16 Area, 18 phone
+  near wall, 12 real loop. The 18 keeps and the 82 cases of before stand green.
+- 686e0acc, the same file, 5:29 AM: 170 of 170.
+- With tests/sim/weapons/rune_stones.test.ts, 5:29 AM: 233 of 233 as the data stands (0.75), and 233 of 233
+  with 1.00 laid over settings.json in the working tree (put back, status clean).
+- `nice npx vitest run tests/sim/weapons` ALONE at 0.75, 5:30:05 to 5:45:16 AM: 91 files, 2,892 tests, 2,891
+  passed, 0 failed, 1 skipped (blight_curse.real.test.ts, its OWED case, the weapons builder's).
+- `npm run build` 5:45:28 to 5:45:49 AM: exit 0. `npx tsc --noEmit -p .`: exit 0, no line.
+- NOT RUN: the whole npm test (the lead's rule), the folder at 1.00, judged --check, any page.
+
+WHAT A TURNING RING WOULD ADD (the lead's ask of 5:29 AM: by script, not built). EVERY FIGURE HERE IS A
+PROBE'S: STATED until a test holds it. The script is not committed (/tmp/ring on my machine): a scratch test
+that rides the real loop with every real module, and a patch of `fly` in the working tree, taken out again
+(`git checkout -- src`, status clean: MEASURED), which reflects a flying stone at a locked ring's wall by the
+wall's normal, its rim at the wall, when a switch is set.
+- The ring: land 1's first level (LA1.1) to its first fight, the Giant Boar Raider's ring of 6 L
+  (boss_arena_radius_L), its fight begun at tick 18,180 in every ride. The two windows are the judged rides' starts and
+  cap rows (wide = the computer; phone-upright), the view as the data starts it. The knight carries his
+  starter and the Rune Stones from the start (the first row, or the evolved); his health is made whole each
+  tick. Two seeds (the bed's) for each; the fight is ridden to its end; a hit is one enemyHit of the stones on
+  the boss (a return counts). Two riders, because the answer hangs on him:
+  A. he rides straight at the boss (real_ride.ts's rider), about 0.8 to 1 L from it the fight long;
+  B. the bed's every-tick rider, who wanders and turns from bodies near him, about 3 to 6 L from it.
+
+| rider | window | row | hits a second, the ring as it stands | with a turning ring | it adds | turns at the ring |
+|---|---|---|---|---|---|---|
+| A at the boss | computer | Rank 1 | 2.21 (244 in 110.60 s) | 2.18 (243 in 111.30 s) | -0.02 (-1 %) | 7 |
+| A at the boss | computer | Evolved | 11.28 (465 in 41.22 s) | 11.74 (484 in 41.22 s) | +0.46 (+4 %) | 18 |
+| A at the boss | upright phone | Rank 1 | 2.40 (243 in 101.12 s) | 2.36 (237 in 100.50 s) | -0.04 (-2 %) | 9 |
+| A at the boss | upright phone | Evolved | 12.09 (442 in 36.57 s) | 12.09 (442 in 36.57 s) | 0.00 (0 %) | 18 |
+| B wandering | computer | Rank 1 | 0.35 (109 in 309.29 s) | 0.45 (138 in 307.71 s) | +0.10 (+27 %) | 401 |
+| B wandering | computer | Evolved | 2.54 (315 in 123.96 s) | 3.35 (381 in 113.59 s) | +0.81 (+32 %) | 445 |
+| B wandering | upright phone | Rank 1 | 0.55 (127 in 232.88 s) | 1.21 (261 in 215.02 s) | +0.67 (+123 %) | 306 |
+| B wandering | upright phone | Evolved | 3.52 (318 in 90.24 s) | 7.39 (519 in 70.22 s) | +3.87 (+110 %) | 259 |
+
+  (Each cell is the two seeds together: hits over the seconds of the two fights.)
+- THE READING, for the riders' table. (1) Against a knight on the boss a turning ring adds nothing to speak
+  of: his stones hit at once and their bounces are paid as returns. (2) Against a knight who keeps his
+  distance it adds about a quarter to a third on the computer and about doubles the stones' hits on the
+  upright phone: a stone that missed is brought back across a ring of 6 L and not let out to the box's edge.
+  (3) It cannot multiply a stone's hits past its own count: an edge bounce lands no hit, and a stone still
+  ends at its last hit (b bounces, b + 1 hits; STATED from rune_stones.ts): what the ring raises is the share
+  of the thrown stones that land. (4) A weakness of the probe: two seeds, one ring, one level; after the
+  first turn the two rides of a pair part, so a pair's difference holds the ride's own scatter with it (seen
+  in rider A's rows, which go both ways).
+
+## O1451 IS WHOLE: RULE-OFFS 11 AND 12 OF THE WEAPONS' GRID, the name of every red kept (Dec 6, 2026, 4:54 AM MT)
+
+Report alone; no code moved; this commit sits on the T51 hand-in 024496d9 and moves nothing of it. The two
+rule-offs the section below named NOT RUN are run, in the same way and on the same tree as the first ten:
+detached at agent/helper-rows2 c631c55d (the tree of main 054cb0ea in src and tests), one line of
+`src/sim/weapons/fireball.ts` changed in the working tree by /tmp/ro13b.sh, `nice npx vitest run
+tests/sim/weapons/made_7e_grid.test.ts --reporter=json`, `git checkout -- src` after each (`git status` empty
+after each: MEASURED), never committed. Nothing else ran on the machine but a waiting loop and one mail.
+
+| # | the rule taken out | when (AM MT) | failed / passed of the file | vitest |
+|---|---|---|---|---|
+| 11 | the burst's push: the line `push(f, e, b, pushL);` taken out | 4:38:58–4:49:15 | 1 / 627 of 628 | exit 1 |
+| 12 | the burst's push from the rider, not from the burst: `push(f, e, f.state.rider.pos, pushL);` | 4:49:16–4:53:34 | 18 / 624 of 642 | exit 1 |
+
+Both MEASURED and red; every red an AssertionError. Against Dec 5's section (1 / 626 and 18 / 624, STATED
+from it): the reds are the same counts, 1 and 18; rule-off 11 has one passing test more (627 here); why is
+UNKNOWN, not read (the baseline is 643 here). With the eleven of the section below the thirteen
+rule-offs hold 365 red names in all.
+
+Rule-off 11, its one red (the push's cells are no longer made, so the grid names 15 stretches not reached):
+- holds a cell for every control in every state a behaviour shows before a standing rider, and names the stretches no weapon was brought to
+
+Rule-off 12, its 18 reds (the first names 1 stretch not reached; the 17 are the fireball's push cells):
+- holds a cell for every control in every state a behaviour shows before a standing rider, and names the stretches no weapon was brought to
+- LA1 Swarmer (Boar Raider): push by fireball in the state 'walking' (step 57)
+- LA1 Pack Flanker (Gargoyle Hound): push by fireball in the state 'walking' (step 42)
+- LA1 Pack Flanker (Gargoyle Hound): push by fireball in the state 'recovery' (step 131)
+- LA1 Heavy Shieldbearer (Ogre-Knight): push by fireball in the state 'walking' (step 112)
+- LA1 Skirmisher (Brigand Crossbowman): push by fireball in the state 'walking' (step 203)
+- LA1 Skirmisher (Brigand Crossbowman): push by fireball in the state 'recovery' (step 94)
+- LA1 Sapper (Siege Sapper): push by fireball in the state 'walking' (step 42)
+- LA1 Telegraphed Charger (Battering Rammer): push by fireball in the state 'walking' (step 197, the body put 1/8 of the view before the rider)
+- LA1 Flier (Rookery Gargoyle): push by fireball in the state 'tell' (step 52)
+- LA1 Flier (Rookery Gargoyle): push by fireball in the state 'in the air' (step 42)
+- LA1 Swarmer (event) (Carrion Crow-Swarm): push by fireball in the state 'recovery' (step 236, the rider riding away from it)
+- LA1 Plunderer (Camp Looter): push by fireball in the state 'walking' (step 242, the rider riding at it from the grace's end)
+- LA2 Splitter (Bramble Pod): push by fireball in the state 'walking' (step 58)
+- LA2 Summoner (Coven Hexer): push by fireball in the state 'walking' (step 137)
+- LA2 Summoner (Coven Hexer): push by fireball in the state 'tell' (step 53)
+- LA2 Summoner (Coven Hexer): push by fireball in the state 'recovery' (step 95)
+- LA2 Burrower (Root Creeper): push by fireball in the state 'walking' (step 42, the body put 1/8 of the view before the rider)
+
+NOT RUN: anything but that one file under the two changes; the whole npm test.
+
 ## T51 HAND-IN: THE RUNE STONES' BOX IS CUT TO THE WINDOW (Dec 6, 2026, 4:38 AM MT)
 
 Branch agent/helper-box = origin main 06f459f6 (T50 landed) + the test (064dc0f7, red by design) + the src

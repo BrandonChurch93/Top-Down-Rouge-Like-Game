@@ -1005,8 +1005,67 @@ export type HazardShape = AnyShape | HoledShape;
  *    lane's. A reader that asks a mark whether it is a lane takes 'chevrons' with 'lane'
  *    (src/scenes/level/footprint.ts, CUT_BEHIND): the scene's line, in the round the word rides.
  * Nobody writes it in this cut: each maker writes it in his own rev, and the hash moves with it there.
+ * T52 (the lead's ruling of Dec 6, 2026, 3:15 AM MT on the swept cone and his word of 3:29 AM MT; the marks'
+ * painter's lines of 3:24 and 3:48 AM MT, written as sent):
+ *  - 'sweep' and 'sweep.against': a cone whose tell a bright edge crosses (game-plan/ENEMIES-lords.md l.64,
+ *    "A bright edge sweeps through the fill in the blade's direction"; l.108, "A pale stripe sweeps in the
+ *    opposite direction to V1"). 'sweep': through the TELL the edge crosses the cone from its side at dir
+ *    less halfAngle to its side at dir plus halfAngle, WITH the state's growing angle (atan2 on the state's
+ *    ground, y down the screen: clockwise on the screen), evenly with the tell's share, and the fill follows
+ *    behind it. 'sweep.against': the same from dir plus halfAngle to dir less halfAngle, against the growing
+ *    angle. The word says the way and nothing of the look: fill, breadth and steps are the painter's. Its
+ *    MAKER writes it, as 'patch' and 'chevrons', by the turn his blade holds (sweepWordOf of marks.ts; a
+ *    reader asks sweepTurnOf), with mark.shape the WHOLE fan as laid at the lock and mark.from the tell's
+ *    tick; he does not move mark.shape in the strike, and the part that hurts on a live tick stays
+ *    Hazard.shape, as before the words (the picture's seam hands it on: src/contracts/world.ts,
+ *    WorldItem.part). The second word is the first, a point and one word more: a painter splits it there.
+ *    The two stand right behind 'cone', whose swept kind they are, and 'chevrons' stays the list's last word:
+ *    no reader of src reads a word's place, and three tests read 'chevrons' at the end.
+ * Nobody writes them in this cut: the maker writes them in his own rev (src/sim/boss/lords/cards.ts,
+ * fanCard), and the hash moves with it there.
+ * T52, the teeth (the lead's row of Dec 6, 2026, 5:23 AM MT, ruled on the marks' painter's sheets, MARKS
+ * 47b: "a lane hazard may say that teeth stand in it while its tell runs"; the painter's line of 5:24 AM
+ * MT):
+ *  - 'teeth': a lane in whose tell teeth stand (game-plan/ENEMIES-lords.md l.86, Castellan Vane's Pike
+ *    Wall: "The fill slides from the wide gap outward to the rim, with short iron teeth ticking upward
+ *    inside it"). It says the dress of the TELL and neither a count nor a look: rows, colour and steps are
+ *    the painter's. The teeth run with the lane as the fill slides, from its first end (a box's middle less
+ *    its half vector, a capsule's x0, y0) to its far end. The strike wears none: on a live tick the lane is
+ *    drawn as a lane, and the word stays on the mark, which is state. Its MAKER writes it in place of the
+ *    lane's own word ('stampede' on the Pike Wall's two rows), as 'chevrons' stands in place of 'lane'; a
+ *    lane without it is the lane it was. Its bounds, held by teethStrays of marks.ts and asked by the bed of
+ *    every hazard of every ride: the mark's shape is a lane, a box or a capsule; the hazard is the boss
+ *    module's (Hazard.owner 'boss') in a lord's fight (BossFight.phases written). No maker but a lord's
+ *    writes it yet (the lead's row): a scan holds that no file of src/sim outside this folder and
+ *    src/sim/boss/lords names the word (tests/sim/contract/mark-teeth.test.ts).
+ *    What a reader of 'stampede' loses on those two rows: nothing a player sees. The edge's chevron reads a
+ *    lord's lane by Hazard.owner (src/ui/edge-marker.ts, bossLane) and not by the word; the scene cuts a
+ *    live lane of a run behind what hurts (src/scenes/level/footprint.ts, CUT_BEHIND), and the Pike Wall's
+ *    rows hurt whole on one tick (ENEMIES-lords.md l.87, "Heavy once"), so nothing of them is cut.
+ * PICK (the row leaves the "name and field" to the contract): a word of this list, right behind 'stampede',
+ * and no field of its own on the mark. To undo: take the word out; its maker writes 'stampede' again.
+ * Not ruled here, and no part of the word: the plan names teeth in two tells that are no lanes
+ * (ENEMIES-lords.md l.231, a ring's "Foam teeth advance inward"; l.442, an arc's "FX6-8 teeth run inward").
+ * Nobody writes it in this cut: the lords' builder writes it in his own rev (src/sim/boss/lords/vane.ts),
+ * and the hash moves with it there.
+ * T52, the glyph (the mapper's row O1728; the elites' builder's finding of Dec 6, 2026, 2:39 AM MT: the
+ * glyph and the snags both said 'patch' and were painted alike):
+ *  - 'patch.cross': a patch laid as a crossed X (game-plan/ENEMIES-elites.md l.143, the Elder Briar Witch's
+ *    Hex-Cross Root Glyph: a "distinct crossed-X neutral broken thorn-amber root glyph, visually distinct
+ *    from regular circular LA2 `Briar Snags`"). The word says the footprint's form and nothing of its look:
+ *    colour, breaks and keys are the painter's. Its MAKER writes it in place of 'patch', on the Hex-Cross
+ *    Root Glyph alone (src/sim/enemies/elites/play.ts); the Briar Snags keep 'patch'. Hazard.shape and
+ *    mark.shape stay the disc they were: where the glyph slows is not moved by the word. It is the patch's
+ *    word, a point and one word more, as 'sweep.against' is the sweep's: a reader that asks whether a mark
+ *    is a patch asks markFamilyOf of marks.ts, which gives the word before the point, and a painter that
+ *    knows the family alone paints the patch it painted before.
+ * PICK (ENEMIES-elites.md l.143 says the glyph is distinct and names no word for it): a word of this list,
+ * in a patch's family, behind 'fuse' (so 'patch' and 'fuse' stand side by side as their test reads them and
+ * 'chevrons' stays the last). To undo: take the word out; its maker writes 'patch' again.
+ * Nobody writes it in this cut: its maker writes it in his own rev, after the painter and the scene read the
+ * family, and the hash moves with it there.
  */
-export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'patch', 'fuse', 'chevrons'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**

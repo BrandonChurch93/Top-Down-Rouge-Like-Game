@@ -4,6 +4,412 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 52: THE T52 CUT (branch agent/world-marks-t52; Dec 6, 2026; written 8:04 AM MT, clock read)
+
+The lead's mails of 7:39, 7:48, 7:49 and 7:53 AM and the contract builder's of 7:43 and 7:58 AM are LOGGED
+here. ONE head for the round, a child of the T52 hand-in 4ddb6096 (MARKS 48), never rebased:
+
+- THE REVS, each a child of the one before:
+  - agent/world-marks-patch-cross, over the contract's 2d41bd8e (which holds main fe55e8f6):
+    RED 456dd4a3cee8b79c936fc1e0e507bea93d865f60 (the KINDS row `patch.cross` in footprints.test.ts; a glyph
+    laid as a patch in patch.test.ts; tsc 0; 3 failed of 33 in the two files),
+    GREEN 2b9ccc019da409878c4655364b080f29aba2f06a (paint.ts patchWord, asked by patchOf;
+    dev/patch-cast.ts asks the same; 137 files, 2,191 passed, 0 failed). Mailed to the contract builder at
+    7:53 AM; he merged it (his head 62420992).
+  - 7d93d4d233cb99d70f864e7d7ec08447e4ef6424: the merge of 2b9ccc01 into 4ddb6096. ONE CONFLICT, in a file of
+    mine, tests/world/marks/footprints.test.ts: kept this side's list tied to the painter's own words
+    (SWEEP.word, TEETH.word) and the other side's row and test of `patch.cross`. MEASURED 7:53 to 7:56 AM,
+    alone: tsc 0; 141 files, 2,370 passed, 0 failed, 0 skipped; npm run build exit 0 (23 s).
+  - RED e4b1c48269bab3feac27364bb63d7cbfa011a6e6: tests/world/marks/sweep-fade.test.ts new; tsc 0; 9 failed
+    of 22.
+  - GREEN 134e167123641109b08d3680e118776c8491c540: numbers.ts SWEEP.fadeOf, sweep.ts, paint.ts; and
+    sweep.test.ts: 12 tests of the line were red by the ruling's new law (they asked the edge at full
+    strength to the tell's end) and now ask it at the strength it has there, and none at the end.
+- WHAT THE HEAD HOLDS:
+  1. THE TEETH WIRED (MARKS 48, 4ddb6096): a lane whose item carries the contract's word `teeth` wears the
+     teeth in its tell.
+  2. THE SWEPT CONE (MARKS 44 to 47, in 4ddb6096): a cone whose item carries `sweep` or `sweep.against`
+     wears the swept edge with its fill, and in the strike the core on what the blade has crossed
+     (WorldItem.part). Asleep until a maker writes the word (the lead's ruling of 6:29 AM: LORD 55 62913c4e
+     writes it for V1 and V5).
+  3. THE EDGE FADES INTO THE RIM (the lead's ruling of 7:53 AM: "YES on V1, V5, W2 and A6, red first"):
+     over the tell's last tenth the edge's pale line and its surround lose their strength evenly, none at
+     the tell's end; the fill is not touched; with Reduce Motion the edge stands at full strength at each
+     step. PICK: SWEEP.fadeOf, the lead's "last tenth". On this head it holds for every swept cone that can
+     be asked here (`sweep`, `sweep.against`); W2's cone with the hole and A6's head are not on this head.
+     NO PICTURE WAS DRAWN ON THIS TREE: the fade was seen hand-set on the A6 sheets of MARKS 51 (the vane
+     branch), where it stood behind a word; here it is the rule. UNKNOWN: how it reads on V1 in a ride.
+  4. THE PATCH'S FAMILY: `patch.cross` (the Hex-Cross Root Glyph) is laid as a patch until its X is painted;
+     the painter asks markFamilyOf and no pointed word by name.
+- MEASURED on the head named in the mail: see the mail's line and the line under this section's end.
+- NOT RUN: the whole npm test (the lead's ruling of 3:36 AM), the gate, programs, any ride of the rules, any
+  film, any still of this tree.
+- WHAT MOVES: src/data/MANIFEST.json no (no file of src/data touched). A ride's hash no (no file of src/sim
+  touched by me; the head holds the contract's 2d41bd8e by a merge, whose own moves are the contract
+  builder's to say). Pictures: the tell of a lane with `teeth` and of a cone with `sweep` changes where a
+  maker writes the word; whether a stored picture holds one: UNKNOWN to me.
+- SHEETS ALONE, IN NO ROUND (branch agent/world-marks-vane, past 4ddb6096): b6fa58e4 (MARKS 49, W2's cone
+  with the hole), 2ebf1fc6 (MARKS 50, F1's beam), 36415785 (MARKS 51, A6's head and notches). Each holds
+  sheets and painter code behind words no maker writes.
+- THE TWO REQUESTS, for kit/REQUESTS.md after the lead's yes of 7:53 AM:
+  R-SWEEP-3: of F1 Boreal Sweep the rules say the mark's word `sweep.beam` and the scene's item is the WHOLE
+  fan the tell laid, through the tell and the strike; `part` carries `wide` (the beam's breadth in L) from
+  the tell's first tick and in the strike `angle` beside it (the beam's middle line, radians); what hurts
+  stays the rules' lane. PICK: the contract's WorldItem.part widened to `{ angle?, arc?, wide? }`.
+  R-SWEEP-4: of A6 Hung Chain the rules say the cone's mark word `sweep.head` (against the state's growing
+  angle `sweep.against.head`) and the scene's item is the WHOLE fan the tell laid, through the tell, the
+  wait and the strike; in the strike `part` carries `angle` (the head's middle line, radians) and `arc` (the
+  head's half angle, radians), anywhere inside the fan; what hurts stays the rules' head.
+- ORDERED AT 7:53 AM, NOT DONE: the red of F1's strike (a ground mark of the rules' breadth at every step
+  and no missile; T53: the beam's painter is on the vane branch, not on this head); the judge's second count
+  (the share of the edge's pairs read through, a floor as one named pick); the fill() cure; the spark's
+  sheet; the merge of this head into the vane branch.
+- Free disk 1.6 GB (under 3 GB, said; own old stills and caches thrown away at 7:47 AM after a branch switch
+  left 978 MB; no new clone or tree). Takes: 0 made, 0 kept. 4,472 working minutes at this writing.
+
+
+## MARKS 48 (THE TEETH WIRED FOR T52: the painter on the contract's word, a state that carries it; a hand-in) (Dec 6, 2026, 5:46 AM MT)
+
+Branch `agent/world-marks-vane`. It holds main 06f459f6, my T51 hand-in 78d619b5 and, by a merge, the contract's
+`agent/contract-t52` 1fb0a78ebea24c9f2b8d8db5f5e4559410544e8f (the words `sweep`, `sweep.against`, `teeth`;
+WorldItem.part). Working minutes at the writing: 4,336. Takes: 0 made, 0 kept. Free disk 1.2 GB (said; no new
+clone or tree).
+
+BEFORE THE MERGE (5:30 to 5:33 AM MT), the contract builder's two mails:
+- 5:30 AM: the word is cut as I picked, `teeth` in DANGER_MARK_KINDS right behind `stampede`, on
+  agent/contract-t52 47411030; written by its maker in place of `stampede` on the Pike Wall's two rows; "it says
+  the dress of the TELL; the strike wears none"; bounds: teethStrays(hazard, fight) in src/sim/contract/marks.ts.
+  His tsc was red in one line of mine: tests/world/marks/footprints.test.ts, KINDS, `teeth` missing.
+- The row alone, one commit over agent/world-marks-sweep-row e2ee8f87: 10949e6c7cd224b63a86591e783707f77a196455
+  (teeth in KINDS and in the dress words of a Stampede lane; a lane that carries it keeps the Stampede lane's
+  square ends). RED FIRST 5:31 AM: 1 failed of 7; on the commit the file 8 of 8, tsc 0. MEASURED on a local merge
+  of it with 47411030 (never pushed, thrown away), alone, niced, 5:31 to 5:33 AM: tsc 0; tests/world/marks and
+  tests/sim/contract 130 files, 2,094 passed, 0 failed.
+- 5:33 AM: he merged it: agent/contract-t52 1fb0a78e; his tsc 0 (his figure, STATED here). The lords builder has
+  the sha and writes the word in vane.ts l.54.
+
+THE REVS (each its own commit):
+- 306318767: the merge of 1fb0a78e. footprints.test.ts was mine to join: the vane branch's writing kept (the swept
+  cone's two words tied to the painter's SWEEP) with `teeth` in KINDS alone. RED on it, 5:35 AM: 1 failed of 7
+  ("the kind teeth: expected [] to have a length of 1"); tsc 0.
+- b4883a5d0 GREEN: TEETH.word in the dress words and the maker's words (six, no two alike); the Stampede lane's
+  square ends kept. 8 of 8.
+- RED (5:38 AM): tests/world/marks/teeth-wired.test.ts, 4 failed of 7: the Pike Wall's two rows in a state with
+  the word in Hazard.mark.kind, through the scene's model and the game's painter, nothing handed by hand; the
+  dev lay took no word. tsc not run on that commit.
+- 1e47dde7b GREEN, 8 of 8: layTeeth takes the word. What the test holds: the word stands right behind `stampede`;
+  in the tell the scene's items say `teeth` and are the plain rows' items but for the word, and the painter lays
+  every part of the plain row in its order and the teeth besides (none at the first frame); with the SCENE'S OWN
+  Reduce Motion the stepped ones (never more than without, fewer at some share, as many at the end); on the tick
+  the rows hurt the items and the parts are the plain rows' (the strike wears none); teethStrays finds no fault
+  of shape; no other word of HAZARD_MARK_KINDS, no absent one and no word with a part asks the teeth.
+- 1b204f3ac: the dev page's lay `teeth` takes `wired` (the word in the state, nothing by hand, Reduce Motion the
+  scene's own) and teeth-still.mjs the set `wired`, which THROWS unless each wired still is the by-hand still
+  byte for byte, another than today's in the tell and today's on the strike.
+
+MEASURED:
+- On 1b204f3ac, alone (nothing beside it on this machine), niced, 5:44 to 5:45 AM MT: tsc 0; tests/world/marks,
+  tests/sim/contract, tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts: 138 files,
+  2,346 passed, 0 failed, 0 skipped.
+- READ BACK FROM THE DRAWN PICTURE, 5:43 AM MT, LA1, wide 1920x1080 and phoneUpright 1179x2556, software drawing,
+  the dev page (the dev lay's rows; main 06f459f6 under them): 12 of 12 pairs, the word in the state draws the
+  picture the word by hand drew (sha256 equal: the tell at 25, 50 and 100 of 100, the far end at 90, Reduce
+  Motion at 70, the strike); in the 10 stills of the tell today's picture is another, on the 2 of the strike it
+  is the same. So what the lead looked at on MARKS 47b is what the wired word draws.
+- NOT RUN: the whole npm test (ruled Dec 6, 3:36 AM MT), npm run build, the gate, any ride; the real Pike Wall
+  in a fight (the lords builder's row is not on this tree: vane.ts l.54 writes `stampede` here).
+
+A LANE WITHOUT THE WORD: the painter's one door is teethAsk (teeth.ts l.39), exactly TEETH.word; every other word
+of the contract's kinds and none at all return null there (held by the test), and the plain rows' parts are laid
+in their order under the teeth. No other line of the painter reads the word but the ends (square, as a Stampede
+lane's).
+
+WHO ELSE READ `stampede` ON THE PIKE WALL'S ROWS (READ on this tree, STATED but for the first):
+- src/scenes/level/footprint.ts l.41, CUT_BEHIND = lane, stampede, chevrons: a live row saying `teeth` no longer
+  goes through keptLane (model.ts l.3809). No pixel changes: the rows' hurt capsule spans the whole rectangle
+  (geometry.ts, lane), "where the hurt shape is the whole lane nothing is cut", and the lord's body can only move
+  the cut farther back. HELD by teeth-wired.test.ts on the dev lay's rows (the live items equal but for the
+  word). Nothing asked of the scene builder.
+- src/ui/edge-marker.ts l.176 and l.293: a lord's lane (owner boss, a capsule or a box) keeps its chevron whatever
+  its mark; l.183 reads `stampede` only for a hazard that is neither the director's nor a boss's. No loss.
+- paint.ts l.733, CHEVRON.crossing: a row of kind `warning` only; the Pike Wall's are hazards.
+
+THE SWEPT CONE IN THIS SHA: the branch holds the swept cone's painter (sweep.ts; MARKS 44 to 46), which wakes on
+a cone whose mark says `sweep` or `sweep.against` and on nothing else. No maker on this tree writes either word.
+The lead's word of 3:59 AM MT stands ("Nothing of the swept cone rides a round before my look at the clip"):
+whether it rides T52 is decided by the lords builder's row for V1 and V5, not by this sha. PICK: one hand-in.
+
+PROOF (committed): assets-src/marks/proof/Dusk Knight - a lane's teeth wired V3 at 50 of 100 wide - 1920x360.png
+(1,007,848 B): a cut of the wired still at its own pixels. A fresh eye's faults are those of MARKS 47b (sent to
+Phase 3's look sample by the ruling); none new.
+
+## THE LEAD'S RULING ON THE TEETH (Dec 6, 2026, 5:23 AM MT; logged 5:24 AM MT: the stamp first written a minute ahead of the clock, mended)
+
+On MARKS 47b, looked at by him: the computer sheet whole (reduced), its row at 100 of 100 at the sheet's own
+pixels, eight moments of the computer's film; the phone sheet and the phone's film NOT looked at. "it reads at once
+as a line of pikes that will rise with a gap where he may stand; the soft sides hold."
+- (1) THE WORD teeth IS WIRED, T52: the contract builder names the word and its place on a lane's telling; the
+  lords builder writes it for Castellan Vane's Pike Wall alone; my hand-in for T52 follows the contract's sha, red
+  first on a state that carries the word, and a lane without the word is drawn px for px as today.
+- (2) PALE, not iron. (3) THE ROWS FROM THE GAP outward, as filmed. (4) YES: the blade's cure and its four tones
+  for the teeth (PICK 76 and the soft edge stand ruled).
+- My other three faults (the rows' centring, pikes or arrows, no tooth at 25 of 100 with Reduce Motion) go to
+  Phase 3's look sample; nothing more now. `patch.cross` and W2, F1, A6 stay in my order as before.
+- 5:24 AM MT, to the contract builder (low): what my painter reads today (a lane hazard's tell with `mark` exactly
+  'teeth'; 'stampede' on a row of kind hazard asks nothing of my painter); my pick 'teeth' in DANGER_MARK_KINDS; I
+  follow his sha.
+- His mail of 4:58 AM MT: my 78d619b5 is in T51's first head; the second cut about 5:45 AM; no child of mine.
+
+## MARKS 47b (THE TEETH'S SIDES SOFT: the blade's cure on the teeth; the two sheets and the two films made anew; nothing wired) (Dec 6, 2026, 5:21 AM MT)
+
+The first fault I named on the teeth's sheet (MARKS 47: the slanting sides stepped at 300 percent), cured red first.
+Branch `agent/world-marks-vane`, head f5cfcf6eb9a644ee515e4e90b41ea246ecca6205 before this report's commit.
+- RED 423ac366b: tests/world/marks/teeth-soft.test.ts, 36 failed of 40. GREEN c7e7dbb264b2f063284fc98124712380641264d2.
+- WHAT IS BUILT: on a sink that names its px each of a tooth's two triangles (the dark, the pale over it) is laid
+  through the blade's own `leaf` (facing.ts, now exported, with `leafFits`): FACING.tones (4) leaves about the
+  tooth's inner middle, their sides one after another across one px about the true side, strengths in even shares.
+  A tooth still so low as it comes up that its innermost leaf would be no shape, and every tooth on a sink that
+  names no px: one `tri` a colour, as before. paint.ts hands the sink and the two colours.
+- PICK (the lead's ruling of 12:32 AM MT Dec 6 was for the blade: "RULED: your pick, 4 tones"; for the teeth it is
+  my pick, not ruled): the same cure, the same number of tones (one number of the look, FACING.tones).
+- COST (STATED, counted from the code, no test of the cost): a whole tooth is 8 of the seam's `tri` and not 2; V3's
+  two rows at the tell's end on the computer: 14 teeth, 112 `tri` and not 28.
+- MEASURED on c7e7dbb26 alone, niced, 5:13 to 5:15 AM MT: tsc 0; the marks' list 64 files, 1,808 passed, 0 failed,
+  0 skipped. NOT RUN: the whole npm test (ruled), npm run build, the gate, any ride.
+- THE SHEETS, the same two names, made anew on c7e7dbb26 (f5cfcf6eb): 2,405,156 B and 2,763,264 B. MEASURED by the
+  script: 25 pairs of cells differ on each (the least 1,216 of 240,903 px on the computer, 1,755 of 207,913 px on
+  the phone). The sheet's tool now counts the teeth whole in a cell apart from those the cell's edge cuts (on the
+  phone the left row's first tooth has a corner in the cell).
+- THE FILMS made anew on the same tree (not committed): 811,766 B and 880,413 B, 141 pictures at 60 a second.
+- A FRESH EYE WOULD STILL FAULT: every fault of MARKS 47 but the stepped sides; at 300 percent the sides read clean
+  on both windows (looked at: the four closes of each sheet).
+- Disk 1.2 GB free at 5:21 AM MT. Takes 0 made, 0 kept.
+
+## MARKS 47 (A LANE'S TEETH, Castellan Vane's V3 Pike Wall: by code, HAND-SET on a dev lay, a sheet first; nothing wired) (Dec 6, 2026, 5:09 AM MT)
+
+The lead's word of 4:36 AM MT: "V3's teeth green is the right next row", under his rule of 3:56 AM Dec 5 (red first
+on a dev lay that hands the word by hand, a sheet each, to him first). Branch `agent/world-marks-vane`, head
+45370ecbd5e7fcf407139c91302feb1cdb3b277d (it holds main 06f459f6 and the T51 hand-in 78d619b5). NOT handed in for a
+round. No builder writes the word `teeth` today: V3's two rows carry `stampede`, so the game paints as before.
+
+THE PLAN'S LINES: ENEMIES-lords.md l.86 "The fill slides from the wide gap outward to the rim, with short iron teeth
+ticking upward inside it. The gap stays clear."; l.90 "Paint a separate pike row rising, standing and sinking; the
+safe gap has no pike silhouettes." (the pikes are a prop's, so the strike wears no teeth of mine);
+GAME-PLAN-settings.md l.137 (a pale line is Bright interior motion with the dark surround, inside the two edge
+lines); l.103 (Reduce Motion: a steady positional step at 0, 50 and 90 percent may replace smooth travel).
+
+WHAT IS BUILT (src/world/marks/teeth.ts; numbers.ts TEETH; paint.ts front(), a lane's branch, after the lane's own
+fill and glow and under the rim):
+- asked by the mark's word being exactly `teeth`, in a lane's TELL only. A strike, another shape, `teeth.<anything>`
+  or a number that is no number: painted as without the word.
+- a tooth is a pale `tri`, tip up the SCREEN, in a dark `tri` grown as a true offset by the surround.
+- places: a step of TEETH.stepOf (1) of the lane's breadth, the first half a step in from the card's first end (the
+  gap's), count = floor(length / step). Height TEETH.highOf (0.6), base TEETH.baseOf (0.5) of the breadth.
+- a tooth comes up from its foot over TEETH.riseOf (0.5) of a step, and only once the fill's head line and its
+  surround are past the WHOLE tooth (red 16e6f13c5, green 202744e1d: the first sheet's close showed a dark speck of
+  a tooth on the head's line). The lag is capped so every tooth stands whole at the tell's end.
+- no tooth where a whole one would not lie inside the two rim lines.
+- Reduce Motion: only the teeth the plain motion has brought up WHOLE at the step reached stand; no stub (red
+  508879b2d: 2 failed of 35, green dd07ecdae: the first sheet showed a half-risen tooth standing still for a third
+  of the tell). The lane's own fill still slides (it is not the teeth's to step).
+- PICK 76 (the numbers of TEETH; no line of the plan gives a tooth's size or spacing: ENEMIES-lords.md l.86 says
+  only "short"): step 1, height 0.6, base 0.5, rise 0.5 of the lane's breadth.
+- PICK (GAME-PLAN-settings.md l.137 against ENEMIES-lords.md l.86 "iron"): the teeth are PALE, the one pale of the
+  marks, not an iron grey: a grey tooth on the red fill would be a third colour inside a mark.
+
+COMMITS since MARKS 46 (0bfd554bd): 8eb029461 RED (the test's own measure mended: 8 failed of 31) -> 748b86287
+GREEN -> 16e6f13c5 RED (3 failed of 35) + the dev lay -> 202744e1d GREEN -> 508879b2d RED (2 failed of 35) ->
+dd07ecdae GREEN -> 45370ecbd the two sheets. The message of 16e6f13c5 stamps "4:51 AM"; the clock read 4:49 AM.
+
+MEASURED on dd07ecdae (no code of the game moved after it), alone, niced, 4:57 to 4:58 AM MT: tsc 0; the marks'
+list (tests/world/marks, tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts) 63 files,
+1,767 passed, 0 failed, 0 skipped (teeth.test.ts 35 of 35).
+NOT RUN: the whole npm test (the lead's ruling of 3:36 AM), npm run build, the gate, any ride.
+
+THE DEV LAY (no file of the game reads it): dev/teeth-lay.ts (V3's card from the data: the gap, the breadth, the
+tell's ticks; the rows as vane.ts lays them), dev/teeth-hand.ts (hands the word to the two rows), dev/teeth-still.mjs
+(stills and the film), dev/teeth-sheet.py (the sheet; it proves the cells differ and counts the teeth as patches
+that differ from today's still).
+
+THE SHEETS (assets-src/marks/proof/, HAND-SET, said in each sheet's head):
+- `Dusk Knight - a lane's teeth V3 wide - 2090x2340.png` 2,400,904 B (cells at 0.8 of the game's size)
+- `Dusk Knight - a lane's teeth V3 phoneUpright - 2090x3036.png` 2,739,501 B (cells at the game's size)
+Each: today against hand-set at 25, 50 and 100 of 100 of the tell; hand-set at 10 and 75; the row's far end at 75,
+90 and 100; Reduce Motion beside the moving one at 25 and 70; the strike's tick; four closes at 300 percent.
+MEASURED by the sheet's script: 25 pairs of cells differ on each sheet (the least 1,179 of 240,903 px on the
+computer, 1,680 of 207,913 px on the phone); at the tell's first tick the still with the word and today's are one
+picture, px for px; at 95 of 100 the Reduce Motion still and the moving one are one picture (not laid twice).
+STATED (the tool's count, no test holds it): on the computer 0 teeth at 10, 1 at 25, 4 at 50 (one half up), 6 at
+75, 7 at 100 in the right row's cell, 66 to 68 px tall with the surround; on the phone 80 to 82 px.
+THE FILMS (not committed; mailed): out/work/marks/teeth-clip/LA1-wide-V3.mp4 1920x1080 813,441 B and
+LA1-phoneUpright-V3.mp4 1179x2556 880,768 B: 141 pictures at 60 a second (24 before, the tell's 75, 11 held, 1
+live, 30 after), shot on 202744e1d (the plain motion did not move after it: the still at 95 has one sha256 on both
+makes). The body in them is main 06f459f6's painted Castellan Vane.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- visible seam or edge: the slanting sides of every tooth are stepped at 300 percent (the standing row of stepped
+  slanting sides, the lead's of 11:05 PM Dec 5).
+- empty or unfinished area: the rows are not centred: the first tooth stands half a step in from the painted gap
+  end and about 0.95 of a breadth is bare at the rim end (floor(length / step) from the card's first end).
+- empty or unfinished area: with Reduce Motion no tooth stands at 25 of 100 while the fill has slid a quarter of
+  the row; the teeth come in three lots.
+- one thing reads as another: the teeth are pale, not iron; beside the prop's pikes they may read as a second row
+  of pikes. Seven pale triangles in a red lane may read as arrows pointing up the screen and not along the lane.
+- does not match the approved picture: no ring stands on the dev page (the rows end where the rim would be), and
+  the lord stands out of the sheet's cells (he is in the films).
+- a small dark wedge at the right row's gap end is in today's still too (the scene's, not the painter's).
+- the scene's share reads one tick later than the tool's (STATED, the tool's reading).
+
+QUESTIONS for the lead, each with my pick:
+1. Wire it after the look? Pick: yes. What the rules must hand: the word `teeth` on V3's two rows in the tell (a
+   line for kit/REQUESTS.md: the word into the contract's DANGER_MARK_KINDS, the lords builder writes it on V3's
+   rows; today they carry `stampede`).
+2. Pale or iron? Pick: pale (l.137).
+3. Rows centred, or counted from the gap? Pick: from the gap as built (the fill slides from the gap; a tooth's
+   place does not move when a row is cut short by a rim).
+
+ON T51's FIRST HEAD (the lead's mail of 4:58 AM MT; trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d, tree
+c01620155e5d6e0cff38b903f608abf34ac85bcb), mailed 5:08 AM MT: MEASURED alone, niced, 5:06 to 5:07 AM: tsc 0;
+tests/world/marks 59 files, 1,587 passed, 0 failed, 0 skipped; tests/scenes/level/standins.test.ts green;
+tests/sim/cards/outside-rides.test.ts 1 failed of 50, twice: "bots/campaign-ride.ts: start: a ride outside the
+players' way with no row in tests/sim/cards/outside-rides.list.ts" (not my folder's). How it was laid: the head's
+files by path into my clone (git checkout --no-overlay), 0 lines differing from the head outside assets-src; of
+assets-src only marks/, ui-kit/ and every .json (the other pieces' 255 files, 261 MB, not laid: 1.2 GB free); my
+branch put back whole afterwards. A first try broke on a 503 of the remote; its run was thrown away.
+
+RULED AND HEARD since MARKS 46:
+- the lead, 4:36 AM MT: the swept cone's films and sheets are looked at after T51's cut (about 6:15 AM); the three
+  questions of MARKS 46 are ruled then. The four cards, each a sheet first and nothing wired before his look:
+  W2 Crooked Axe SWEPT (a build of its own for the cone with the hole; the pocket under the haft stays unfilled);
+  F1 Boreal Sweep SWEPT, a stripe 0.75 L broad in the thin edge's place and NO fill behind it; A1 Furnace Lance's
+  rear cone KEEPS THE CRESCENT; A6 Hung Chain's cone SWEPT, the card's two notches kept (its sheet says how the
+  notches read beside the moving edge at 100 percent on the upright phone). His mail of 4:58 AM: these are T52's.
+- the contract builder, 4:32 AM: my row e2ee8f87 is merged; T52 handed in as agent/contract-t52 5d0528bb (the words
+  `sweep`, `sweep.against`; `WorldItem.part`).
+- the contract builder, 4:52 and 4:54 AM (row O1728: the Elder Briar Witch's Hex-Cross Root Glyph and the Briar
+  Snags are both `patch`; ENEMIES-elites.md l.143): his pick, NOT ruled: the word `patch.cross` and
+  `markFamilyOf(kind)`; branch agent/contract-glyph f90fcd82. My answer, 4:53 AM: yes; paint.ts l.679 and
+  dev/patch-cast.ts l.30 ask his markFamilyOf; footprints.test.ts KINDS; the row is mine and is cut only after the
+  lead rules, red first, then the X on a dev lay, a sheet first.
+- disk: 1.2 GB free at 5:08 AM MT (the teeth's 52 stills thrown away after the sheets were made).
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+## MARKS 46 (THE SWEPT CONE AFTER THE LEAD'S RULING: three cures, the strike that keeps the fan, films and sheets for the look; nothing wired) (Dec 6, 2026, 4:35 AM MT)
+
+The lead's ruling of 3:15 AM MT on MARKS 44 (WITH the fill; the swept edge takes the crescent's place on V1 and
+V5; three cures before it is wired; a row for the strike; owed for the look: a clip at true speed and Reduce
+Motion's three steps as stills) and his mail of 3:59 AM MT (the two request lines go to the contract builder for
+T52; "Nothing of the swept cone rides a round before my look at the clip").
+Branch `agent/world-marks-vane`, head 5431487f4 at the measure (it holds main 06f459f6 and the T51 hand-in
+78d619b5). It is NOT handed in for a round.
+
+THE THREE CURES (red 7c33e154d: 36 failed of 62; green e664ec4e4: 62 passed), sweep.ts:
+- (a) the edge runs over the PAINTED fan: it lies on the painted entering side at the tell's first frame, slides in
+  to the card's side, turns about the apex across the card's angle, and slides out to the painted far side, at one
+  speed measured at the card's reach. At 0 no fill; at the end the whole painted fan is filled.
+- (b) no single pixels at the entering side's join. Cause (STATED): the old slice ran from the apex to the grown
+  rim along the box's side and the corner's side, one line with three ends. Now a whole slice is two made sectors
+  that never change, the slice the edge stands in is two `tri`s and a `box`, and a round corner is laid whole once
+  the edge is within SWEEP.hideOf (0.6) of half the edge's breadth of the side.
+- (c) the early fill is not fainter: the wash is laid part for part as without the word and every piece of the fill
+  at the core's whole strength (tests).
+
+THE STRIKE (the lead's row; red 03da24647: 12 failed of 92; green 975b61e15: 92 passed), sweep.ts sweepStrike,
+paint.ts: a live cone that carries the word and, beside the WHOLE fan, the part its blade has crossed
+(`WorldItem.part`, middle and half angle of the live fan) wears the whole fan's wash and rim to its end, and the
+core once on the part crossed, in the crescent's place. PICK (no line of the plan says what a strike that crosses
+wears inside): the core at its whole strength, no line (the blade itself is there). With no part, a part that
+cannot be read or one that does not begin at the entering side, the strike is laid as without the word; it never
+throws.
+
+THE NAMES: the contract builder took R-SWEEP-1 and R-SWEEP-2 for T52 (his mails of 4:14, 4:16, 4:32 AM):
+DANGER_MARK_KINDS gains `sweep` and `sweep.against` behind `cone`; `WorldItem.part?: { angle, arc }`. He asked one
+row of mine alone over main: `agent/world-marks-sweep-row` e2ee8f87f1d625b468c827aca8c14fdd5a58b66b
+(tests/world/marks/footprints.test.ts alone: the two words in KINDS and with the dress words; red first 4:15 AM,
+1 failed of 6; then 7 of 7, tsc 0, on main and on a trial merge into his bc66375f). He merged it: agent/contract-t52
+5d0528bb. On this branch the same row is tied to the painter's own words (e60256432); the two meet in that one
+file at a later round and the join is mine.
+
+MEASURED on 5431487f4, alone, niced, 4:32 to 4:33 AM MT: tsc exit 0; `npx vitest run tests/world/marks
+tests/scenes/level/standins.test.ts tests/sim/cards/outside-rides.test.ts` 63 files, 1,755 passed, 8 failed, 0
+skipped. The 8 are all tests/world/marks/teeth.test.ts: the standing RED of V3's teeth (f801d4231), not built.
+NOT RUN: the whole `npm test` (ruled 3:36 AM), `npm run build`, the gate, any ride. Free disk 1.5 GB.
+
+MEASURED on the drawn stills (dev/sweep-holes.py; the tool's own constants; a figure of a tool, no test holds it):
+- on e664ec4e4, no lord, V1 and V5, computer and upright phone, shares 0/25/50/75/100 (20 stills): holes 0,
+  doubles 0.
+- on 9e34ff467, the lord at the apex, shares 0/3/97/100 (16 stills): px of the fill at share 0: 0 in all four; at
+  100: 116,108 / 132,798 / 168,780 / 193,151. Holes 0 at 0, 3 and 100. AT 97 (the far slide) the tool counts 1 or 2
+  px in each of the four, AT THE APEX: seen at 800 percent it is a bare wedge about 15 px long and 5 px wide at its
+  broad end, between the entering half of the apex's round and the far strip, under the lord's front foot. It
+  stands for the far slide (about 3 ticks of 75) until the far half of the round is laid whole. Doubles: 0 on the
+  phone; on the computer 61 to 692 px a still about the apex, where the lord's shadow lies on the fill (STATED:
+  the same stills without the lord had none).
+- the sheets' proof (dev/sweep-look-sheet.py, differ.py): 27 pairs a tell's sheet, 30 a strike's, all differ.
+
+THE LOOK'S FILES (HAND-SET: the page hands the word and the part; no builder writes them yet. The lord is main
+06f459f6's painted Castellan Vane, set with his front foot at the apex; he runs no rules):
+- four films, not committed (out/work/marks/clip/): LA1 V1 and V5, computer 1920x1080 (the closer view: the data's
+  field_zoom_start 0.75, 106.67 px to one L) and upright phone 1179x2556 (the film is 1178 wide: one column cut for
+  the coder); a picture a tick at the rules' 60 a second: 24 of the lord alone, 75 of the tell, 21 (V1) or 24 (V5)
+  of the strike, 36 of the lord alone; 885,158 / 901,511 / 1,085,751 / 1,102,384 B.
+- eight sheets in assets-src/marks/proof/ (5431487f4), each under 3,000,000 B: `Dusk Knight - swept cone tell
+  <card> <window> - WxH.png` (the tell at 0, 3, 25, 50, 75, 97, 100 of 100 at the game's size, and four closes laid
+  3 by 3) and `... strike <card> <window> ...` (today's strike over the hand-set one at its first tick, half and
+  last tick; the tell moving over the same ticks with Reduce Motion's bit, standing at the steps 0, 50, 90).
+- Tools (dev, no file of the game reads them): sweep-lay.ts layLord; sweep-hand.ts (the strike as the whole fan
+  with the part; Reduce Motion's bit); sweep-still.mjs --set look | clip, --shares, --lord; sweep-look-sheet.py;
+  sweep-holes.py.
+
+A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- "flicker or pop": at the strike's first tick the fan that stood wholly filled at the tell's end falls back to its
+  wash and fills a second time in 0.35 s, and its rim turns pale for that tick (the strike's own flash, as today).
+- "flicker or pop": between the tell's last picture and the strike's first the whole picture lies a few px off
+  (the scene's, the same today without the word: no still of the bare floor answers a strike's still px for px).
+- "visible seam or edge", small: the bare wedge at the apex in the far slide (above); and in the entering slide
+  the entering half of the apex's round is bare for about 4 ticks before it is laid whole.
+- "one thing reads as another": on the upright phone the strike's sheets are laid at half size (the weight); read
+  the films for the phone.
+- The edge's angle is not the plain share of the card's angle: each slide takes its share of the tell (at 25 of
+  100 the edge stands about 4 degrees behind a plain turn).
+- The tell's last DRAWN tick is 74 of 75: the far strip is then 0.8 crossed and the far corner bare for that one
+  picture (share 1 is the snap frame, LR274/LR167).
+
+THE CARDS THAT DECIDE (the lead: "Before you build W2, F1, A1, A6 send me one line each with the card's line"),
+game-plan/ENEMIES-lords.md, read in the tree:
+- W2 Crooked Axe, l.153 "A wedge moves left to right through the edge", l.155 "The axe toe hooks through the warned
+  outer arc": a blade crosses: SWEPT. Its cone has a hole (the outer 1.05 L to 2.5 L); sweep.ts fills a cone with no
+  hole today: a build of its own.
+- F1 Boreal Sweep, l.387 "A 0.75 L bright preview stripe turns from the start edge to the stop edge inside the
+  fan", l.389 "only the beam hurts": a beam crosses: SWEPT, and the card words its own front: a stripe 0.75 L broad.
+  PICK: the stripe in the edge's place and NO fill behind it (only the beam hurts; a fill would say the ground
+  behind it does).
+- A1 Furnace Lance's rear cone, l.476 "two reverse crescent ticks mark the delayed censer sparks behind the stop",
+  l.478 "its rear spark fan goes live within the marked cone for 0.22 s": nothing crosses it: KEEPS THE CRESCENT.
+- A6 Hung Chain's cone, l.531 "a separate crescent builds in the fan ... two [notches] the sweep", l.533 "its
+  leading head, a 13 degree wedge ..., enters the marked fan ... catches the shaft at the far edge": a blade
+  crosses, and the card's tell words a crescent. PICK: SWEPT by the lead's rule (the strike decides), the two
+  notches kept; the lead rules.
+
+LOGGED FOR MY ROWS, the elites builder's readings (no round named):
+- 3:57 AM, land 5 (agent/elites 67f0a92e): a `boltLine` tell is painted as a band about 1 L wide where the rule's
+  mark is a capsule of r 0.09 L (Crystal Hail Fan's five; the Jarl's three splinters); the fan's bands meet near
+  the Blizzard Caller and the 45 degree wedges look narrower than they are (ENEMIES-elites.md l.309, l.339). The
+  Jarl's Frost-Splinters are plain bands where l.309 says "double-notched crimson frost-ray lines". The fan's shots
+  are darts where l.341 says "crystal shard disks (0.18 L diameter each)" (a shot is not a mark of mine: STATED).
+- 4:22 AM, lands 6 to 8 (agent/elites ffa7b2e7): land 6 the Tri-Orb's Bolt line and orb as land 5's (l.407). Land 7:
+  the Huntsman's Glamour Spear-Vault prints `chevrons` and the two arrowheads are SEEN in all four windows; the
+  Ring-Volley's two pairs of Bolt lines (r 0.11 L) run into one band a side, so l.484's "44-degree open central
+  archway" looks narrower. Land 8: (a) Harmonic Cadence's aura is a round of broken pale dashes where l.552 says
+  "octagonal broken bone-gold aura"; (b) the Judgement Halberd-Cross's four `fissure` arms carry lines across them
+  where l.519 says "lengthwise faults race outward"; (c) no thread from the planted Chime-Staff to the Caller
+  (l.541 "a thin neutral bone-gold harmonic thread"): whose row it is, is not known to me (UNKNOWN; a thread
+  between two bodies is no footprint on the ground; asked of the lead).
+  The broad Bolt-line band is the row known here as the Bolt's track not wired (numbers.ts).
+
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,265 working minutes at the writing.
+
 ## MARKS 45, T51 HAND-IN: the soft edge and the cut lane's line, ONE sha over the landed main (Dec 6, 2026, 3:38 AM MT)
 
 The lead's landing mail of 3:29 AM MT (main 06f459f6, T50 landed) and his ruling of 3:36 AM MT ("NO OWNER RUNS THE
@@ -25,6 +431,114 @@ WHOLE npm test BEFORE HANDING IN ... name the whole run NOT RUN ... FOR YOU: ...
 - Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,208 working minutes at the writing.
 - A fresh eye would fault (kit/FAULTS.md): nothing new named on these sheets beyond what MARKS 41 and 43 say; the
   stepped slanting sides at 300 percent are softened, not gone ("visible seam or edge", small).
+## MARKS 44 (A SWEPT CONE'S EDGE for Castellan Vane's V1 and V5; the mapper's row O1474; HAND-SET sheets first, nothing wired) (Dec 6, 2026, 3:10 AM MT)
+
+The lead, 2:39 AM MT Dec 6: "do not wait: take the first OPEN row of the mapper's rev 142 ... in your own area
+that needs no landed main, no take beyond your leave and no file of another owner, and begin it." TAKEN: O1474
+(Castellan Vane's marks are drawn as the generic mark), its first piece: the cones of V1 Gate Sweep and V5 Banner
+Reversal. One low line named the row to the lead at 2:42 AM.
+
+Branch `agent/world-marks-vane`, off the ONE sha's branch (agent/world-marks-weight 200d59ac, which holds the
+trial's head b3531f06 by merge 6b54d222). IT DOES NOT RIDE THE ONE SHA of the soft edge and the weight cure: a
+sheet to the lead first (his ruling of Dec 5, 3:56 AM), and nobody builds on it.
+
+THE PLAN (read in the tree, each line checked against the file):
+- game-plan/ENEMIES-lords.md l.64 (V1): "Tell: Cone, 1.25 s. A bright edge sweeps through the fill in the blade's
+  direction"; l.108 (V5): "A pale stripe sweeps in the opposite direction to V1"; l.58: "Expect ... the arc fill
+  to show which side he sweeps"; l.113: "Stay out until the moving fill makes the reversal clear"; l.28: "A swept
+  cone advances its leading edge across the arc"; l.31: "a pale progress front shows time and direction".
+- AGAINST IT: l.32 of the same file: "Cone marks V1/V5/W2/F1 and the A1 and A6 cones ... use a crescent", and
+  GAME-PLAN-settings.md l.135 (one front for every cone, the thin arc about the apex, "accepted as built").
+  Today every cone wears that crescent; it travels OUT from the apex and says nothing of the side.
+
+PICK 75 (mine until ruled; numbers.ts `SWEEP`, with the plan's lines over it): a word of an item's `mark`
+(`sweep`, with `.against` for V5) asks, in the TELL of a cone with no hole and no wider than a half turn, the
+swept edge in the crescent's place: one pale line in its dark surround from the apex to the front's stop, at the
+card's angle from the entering side, turning to the far side with the tell's share; behind it (the lever
+`SWEEP.filled`, true; `.bare` and `.filled` ask a look by name for the sheet) the fill in the core's colour at
+the data's strength, laid once on every place. Reduce Motion: the chevrons' three steps. In the strike and on
+every other shape, and without the word: nothing moves. NO BUILDER WRITES THE WORD: no picture of the game moves.
+
+COMMITS (each a rev):
+- 3f8e5c52d RED: numbers.ts `SWEEP`, tests/world/marks/sweep.test.ts. MEASURED alone: 42 tests, 28 failed, 14 passed.
+- fd02c0e75 GREEN: src/world/marks/sweep.ts, the hook in paint.ts, reduce-motion.test.ts restated (the painter
+  names the bit a third time). MEASURED alone, niced: tsc 0; the marks' list (tests/world/marks,
+  tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts) 62 files, 1,680 passed, 0 failed,
+  0 skipped.
+- e3dbfe48b the dev lay (dev/sweep-lay.ts, dev/sweep-hand.ts, the page's hooks), the still tool
+  (dev/sweep-still.mjs), the sheet tool (dev/sweep-sheet.py), six sheets.
+NOT RUN on any sha of this branch: the whole `npm test`, `npm run build`. The marks' list and tsc were run once,
+after the last edit of every file of the three commits, on the tree as it stood before they were cut.
+
+THE SHEETS (assets-src/marks/proof/, each under 3,000,000 bytes, each LOOKED AT by me before the mail). HAND-SET:
+the word is written by the dev page's hand on a cone the dev lay puts into the state as cards.ts lays a fan; the
+floor and the rider are land 1's as packed on this tree (the trial's head b3531f06 merged under it). No lord
+stands at the apex. Closer view; every cell at the game's size.
+1. `Dusk Knight - a swept cone's edge on V1 Gate Sweep, hand-set, today beside the edge with its fill, computer closer view - 1985x1457.png`
+2. `Dusk Knight - a swept cone's edge on V1 Gate Sweep, hand-set, the edge alone, the strike and close, computer closer view - 1985x1843.png`
+3. `Dusk Knight - a swept cone's edge on V5 Banner Reversal, hand-set, today beside the edge with its fill, computer closer view - 2035x1533.png`
+4. `Dusk Knight - a swept cone's edge on V5 Banner Reversal, hand-set, the edge alone, the strike and close, computer closer view - 2035x1919.png`
+5. `Dusk Knight - a swept cone's edge on V1 Gate Sweep, hand-set, today beside the edge with its fill, upright phone closer view - 2110x1277.png`
+6. `Dusk Knight - a swept cone's edge on V5 Banner Reversal, hand-set, today beside the edge with its fill, upright phone closer view - 2254x1240.png`
+A whole sheet of one card at the game's size weighed 3,885,194 bytes and was refused by the tool; so a card's
+computer sheet is cut in two, and the phone's shows three shares of the tell, not five.
+
+MEASURED by the sheet tool on the DRAWN stills (differ.py; the tool refuses the sheet otherwise):
+- every two cells of a row differ, the three looks (today, edge alone, edge with fill) differ at every share, the
+  strike's two stills differ from each other and from the tell's end: 48 pairs on a computer sheet, 21 on a phone's.
+- the edge's place about the apex, as a share of the angle between the fan's two sides, against the tell's ticks
+  run of its 75 (the dev lay rounds the share to a tick): computer V1 0 / 0.5%, 19 / 25.8%, 38 / 51.3%,
+  56 / 75.4%, 75 / 100.1%; computer V5 0 / 0.5%, 19 / 26.0%, 38 / 51.4%, 56 / 75.5%, 75 / 100.2%; it runs on
+  with every share. (19, 38 and 56 ticks of 75 are 25.3, 50.7 and 74.7 hundredths, of 74: 25.7, 51.4, 75.7; I
+  have NOT read which of the two the scene hands as the share: UNKNOWN, and the test holds the painter's angle
+  at a share, not the scene's share.)
+- the fill, in px the still with it and the still without differ in, and of them ahead of the edge: computer V1
+  12,119 / 37,293 / 58,208 / 77,706 / 102,490, 0 ahead at each; computer V5 11,646 / 41,819 / 67,469 / 90,753 /
+  119,837, 0 ahead at each.
+STATED (my own probes, held by no test): the fill's strength read from the stills is 0.317 of the core's colour,
+even; no px of another shade on any join of two slices; along the ENTERING side's join only, 1 to 5 single px
+bare or laid twice (computer V1 2 bare; computer V5 2 bare; phone V1 5 laid twice; phone V5 1), the kind of
+join the cone's own wash has between its sector and its side boxes. No cure found yet.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- one thing reads as another: a straight pale line from the foot reads as a clock's hand or a spear, and on the
+  sheet it runs through the rider's lance; with the edge ALONE (sheets 2 and 4) nothing says which side is spent.
+- flicker or pop: at the strike's first tick the tell's fill, whole at the tell's end, is gone, and the outline
+  falls from the whole fan to a sliver at the entering side that grows across again (the rules' own fan in the
+  strike, cards.ts; today's cone pops the same way; not this piece's, shown on sheets 2 and 4).
+- empty or unfinished area: the strip outside the FAR side is never filled (the edge ends on the card's far
+  side), so at the tell's end a pale band stays along it (plainest on sheet 6, top); the strip outside the
+  ENTERING side is filled from the first frame, before the edge has moved; half the round apex is filled, a step.
+- flat or plastic material: the fill is faint on V1 at the first shares (the core at the data's 0.32 over a wash
+  that climbs), and it is one flat tone.
+- visible seam or edge: the fill's bare leading edge runs on past the line's end for the cone's inset; the
+  single px along the entering side's join (above).
+- does not match the approved picture: no approved picture of a swept cone exists; l.32 names a crescent.
+- NOT SHOWN: the lord's body over the apex; Reduce Motion's steps; another land's floor; motion (no film).
+
+QUESTIONS, each with my pick:
+1. The edge alone or with its fill? MY PICK: with the fill (l.58 and l.113 ask the FILL to show the side).
+2. l.32's crescent against l.64 and l.108's swept edge? MY PICK: the swept edge takes the crescent's place on V1
+   and V5 alone; every other cone keeps its crescent.
+3. Who writes the word? The rules know the turn (src/sim/boss/lords/vane.ts: `sweepCard('V1', ..., 1)`,
+   `sweepCard('V5', ..., -1)`); the cone's item must carry `mark: 'sweep'` or `'sweep.against'`. MY PICK: one
+   line for kit/REQUESTS.md after his look, not before.
+
+NOT DONE of O1474: the cones of W2, F1, A1 and A6; V2 and V4's chevrons (they wait on O1630's ruling); V3's
+teeth; V6 (O1475); the wiring. Takes: 0 made, 0 kept.
+
+FOR MY LOOK LIST (the elites' builder, 3:07 and 3:09 AM MT Dec 6, low, nothing asked tonight; his readings of
+game-plan/ENEMIES-elites.md, SEEN on his sheets, not looked at by me yet):
+- three cards will print the kind `chevrons` where they print `lane` today: l.109 Triple Briar Lunge, l.115 the
+  veteran's Fourth Snapping Lunge (Alpha Dire Wolf, land 2), l.440 Glamour Spear-Vault (land 7); not built yet.
+- the Drowned Toll's aura (l.207 "one broken bone-green aura circle") and the Solar Standard's ring (l.273
+  "Broken warm bone-gold sunburst ring") are painted as the same off-white broken ring as the howl (l.120
+  "warm-ivory").
+- Horn-Toss Fissure is painted with a line that CROSSES it; l.252 "bright lengthwise fault races from brow to
+  far tip".
+- the Sand Ridge's brackets are dark grey; l.243 and l.254 "neutral broken tan bracket".
+- the Sunburst Split-Orb in flight is the small dart of any shot; l.283 "single glowing crimson orb" (the shot's
+  body may be the effects' or the bodies' and not mine: UNKNOWN).
 
 ## MARKS 43 RULED: it rides the soft edge's ONE sha (Dec 6, 2026, 1:54 AM MT)
 

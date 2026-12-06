@@ -3,6 +3,184 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 57, THE T52 CUT: LORD 54, 55 and 56 as one head over main fe55e8f6 and the contract's 62420992
+
+Written 8:23 AM MT, Dec 6 (clock read). The lead's mail of 7:49 AM MT (the cut of T52 at 8:45 AM MT; one mail
+headed "T52 CUT"); his mail of 7:39 AM MT (T51 on main fe55e8f662cc799016622cd89effe24964f967b4); the
+contract builder's mail of 7:58 AM MT ("Build over this sha": agent/contract-t52
+62420992ce1b7cccd53c4ffcb503878b03b1719c).
+
+- THE MERGES, neither rebased, the trailer once on each: f90997ea0b859da2005c2b67acbf95892562946d = LORD 56
+  68d496c6 + main fe55e8f6 (no conflict; no file of my folders touched by main; src/data/MANIFEST.json comes
+  from main, equal to main's). 2f2c7799ebaed86f7f9aa611cf7cdb4220d86274 = f90997ea + the contract's 62420992
+  (no conflict; no file of my folders touched).
+- WHAT THE HEAD HOLDS OF MINE: LORD 54 (src/sim/boss/lords/cards.ts: V1 and V5 print the swept cone's mark);
+  LORD 55 (src/sim/boss/lords/vane.ts: the Pike Wall's two rows say 'teeth'); LORD 56 (the close rider,
+  tests only). The files of my own commits: src/sim/boss/lords/cards.ts, vane.ts;
+  tests/sim/boss/lords/sweep-mark.test.ts, teeth-word.test.ts, lane-marks.test.ts, close-ride.ts,
+  close-ride.test.ts; this report. Nothing outside my folders by my own hand; the merges carry main and the
+  contract builder's files.
+- MEASURED on f90997ea (main merged), each alone: tsc --noEmit exit 0; my quick list (tests/sim/boss/lords,
+  tests/sim/enemies/ridges, shards, sand-ridges), 7:49 to 7:52 AM MT: 89 files, 1371 passed, 0 failed, 11
+  skipped, 135.42 s; npm run build exit 0, dist 3785 files, 145592220 bytes; the four whole rides, 7:52 to
+  8:05 AM MT: 63 passed, 0 failed, 14 skipped, 785.14 s, 84 lines, 84 of 84 equal to the lines of T51's
+  third head ebe45feb (35 of 84 differ from LORD 55's on the old main: main moved them, as on T51's heads).
+- MEASURED on 2f2c7799 (the contract's head merged too), each alone: tsc --noEmit exit 0; my quick list, 8:06
+  to 8:08 AM MT: 89 files, 1371 passed, 0 failed, 11 skipped, 134.56 s; npm run build exit 0, dist 3785
+  files, 145592284 bytes; the four whole rides, 8:09 to 8:22 AM MT: 63 passed, 0 failed, 14 skipped, 778.72
+  s, 84 lines, 84 of 84 equal to f90997ea's; all four windows end 'clear', faults none on 8 of 8 lines.
+- NOT RUN on either merged sha: the whole npm test; the readers of a mark (tests/sim/contract,
+  tests/sim/integration, tests/scenes/level, tests/world/marks, the three edge tests of tests/ui): last run
+  by me on c9da7a38 over the old main, green there.
+- DOES A RIDE'S HASH MOVE: the state moves. Every state that holds a V1 Gate Sweep or V5 Banner Reversal fan
+  of Castellan Vane holds Hazard.mark ('sweep' or 'sweep.against', the whole fan, from the tell's first
+  tick); every state that holds a Pike Wall row holds 'teeth' where it held 'stampede'. So a stored or judged
+  ride whose hash reads the hazards through LA1.10's fight moves. UNKNOWN which stored or judged files
+  reach that fight: the riders builder and the capture builder were told at 6:02 AM MT and own that list.
+  MEASURED: my own ride lines hold no hash and are equal.
+- KNOWN, not cured here: with a rider who keeps far off, most slots of V1 fall back to the plain V2 by the
+  plan's own approach rule (LORD 54's probe, STATED); the close rider of LORD 56 is the ride that shows the
+  sweep.
+
+## LORD 56, FOR T52: the close rider, one ride of Castellan Vane inside the reach of his swept fans
+
+Written 6:29 AM MT, Dec 6 (clock read). Over LORD 55 62913c4eb8e43f9572c3c6d6cdbd6f34d26231c0; the code is
+5bd28177122493323179b13b83162856793e55d7. main is 06f459f606e86668a4520d2e1f8d8023a53359e4 still by ls-remote
+(T51 not landed).
+
+THE ROW: the lead's mail of 5:34 AM MT ("a test rider that stays within 2.6 lengths for one ride of Castellan
+Vane, so the marks painter can film the sweep; and the same count with that rider"); his word of 6:06 AM MT
+that my pick stands (tests/sim/boss/lords/ alone, the real loop of LA1.10's fight, the count printed). The
+plan: game-plan/ENEMIES-lords.md l.63 (V1, "Rider within 2.6 L, when the slot comes up"), l.107 (V5's reach),
+l.40 (the approach and the plain fallback), l.54 (the order).
+
+- WHAT IT HOLDS: tests only, no line of src. tests/sim/boss/lords/close-ride.ts, the helper
+  closeRide(land, reach): it rides union-ride's lordRide(land, 1) (the real loop, SEED of union-ride,
+  'computer') and gives ride, want(), away(), step(), told[], recoveries[], hurt[], farthest(). The rider
+  keeps at half the way from the lord's own edge to the reach handed in; when a mark of the lord lies over
+  his hurt circle he goes round the lord at that distance, away from the locked aim.
+  tests/sim/boss/lords/close-ride.test.ts, 4 tests, its own limit 240,000 ms: each phase's loop six times,
+  the lord struck to each gate by the ride's own strike(); the count printed as lines "LORD CLOSE RIDE".
+- THE TEST'S OWN NUMBERS (none of the game): the share 1/2 at which he keeps, the slack 1/8, the step round
+  1/16 of a turn, six loops a phase. The reach is read from the plan by name: the lesser of V1's and V5's.
+- RED FIRST: no red of the game. It was green at first write as to the game's clause: a guard, no cure in
+  src. Two reds at first write were flaws of the test itself (the reach asked per card; a count asked equal
+  where at least was meant), mended before the commit.
+- DOES THE GUARD BITE (a probe of mine, STATED: no test holds it; the tree put back, status clean): with
+  three times the reach handed in the rider keeps at 4.290 L and 4 of 4 tests are red; Phase I then reads
+  "V1>V2 FALLBACK after a walk 12; V2>V2 6".
+- THE COUNT, MEASURED (the lines of the file's run, /tmp/scratch/close-ride.txt):
+  Phase I, tells asked>played: V1>V1 12 (1 of them after a walk), V2>V2 6; NO fallback. Recoveries: V1 plain
+  12, V2 open 6. V1's tells begin at ticks 196, 402, 822, 1016, 1412, 1606, 2002, 2196, 2592, 2786, 3182,
+  3376.
+  Phase II: V2>V2 6, V3>V3 7, V6>V6 6. Recoveries: V2 open 6, V3 plain 7, V6 plain 6. No swept fan.
+  Phase III: V2>V2 6, V4>V4 6, V5>V5 7; NO fallback. Recoveries: V2 plain 6, V4 open 6, V5 plain 7. V5's
+  tells begin at ticks 8171, 8783, 9395, 10007, 10619, 11231, 11843.
+  The rider: keeps at 1.790 L of the lord's middle, reach 2.5 L; farthest at a tell 2.573 L (the first V1,
+  inside V1's own reach); farthest outside a break 3.947 L; hurt on 11 ticks; 12000 world ticks at the end.
+  Ticks a swept fan stood with its mark: 'sweep' 1174, 'sweep.against' 693.
+- BESIDE THE DISTANT RIDER (STATED, my probe of LORD 54 on 54cb8cf3, no test holds it): 81 of 98 slots of V1
+  fell back to the plain V2 by the approach running out, V5 played twice. With the close rider: 0 of 12
+  slots of V1 fall back, V5 plays 7 of 7.
+- MEASURED on 5bd28177, each alone: tsc --noEmit exit 0; my quick list (tests/sim/boss/lords,
+  tests/sim/enemies/ridges, shards, sand-ridges), 6:26 to 6:28 AM MT: exit 0, 89 files, 1371 passed, 0
+  failed, 11 skipped, 129.52 s; npm run build exit 0, dist 3734 files, 140014103 bytes (the same bytes as
+  LORD 55's: no line of src moved).
+- DOES A STORED RIDE MOVE: no line of src moved, so none by this rev.
+- NOT RUN: the whole npm test; the four whole rides and the readers of a mark on this sha (no line of src
+  moved since c9da7a38, where they were run).
+- NOT DONE: no film; the marks painter films. The rider is hurt on 11 ticks of the ride: he is not a rider
+  who never takes a blow.
+
+## LORD 55, FOR T52: the Pike Wall's two rows say the word teeth
+
+Written 6:02 AM MT, Dec 6 (clock read). Over LORD 54 f1fa006273efde3a6017dd18d77f535715978478 and the
+contract's agent/contract-t52 1fb0a78ebea24c9f2b8d8db5f5e4559410544e8f (merge 312cb425, no conflict; the trailer
+once). main is 06f459f606e86668a4520d2e1f8d8023a53359e4 still by ls-remote (T51 not landed; trial/t51 586bae19).
+
+THE ROW: the lead's mail of 5:23 AM MT ("Castellan Vane's Pike Wall lanes say the word teeth while their tell
+runs ... the contract builder names the word and its place first and sends you his sha; you write it for the
+Pike Wall alone, red first, and say if any stored ride moves by it"); the contract builder's mail of 5:33 AM
+MT. The plan: game-plan/ENEMIES-lords.md l.86 ("The fill slides from the wide gap outward to the rim, with
+short iron teeth ticking upward inside it").
+
+- WHAT IT HOLDS: src/sim/boss/lords/vane.ts, one word of code: the Pike Wall's two rows are laid with the
+  mark's kind 'teeth' in place of 'stampede' (layLane). Same box, same ticks, same hurt.
+- RED FIRST (a1ba485c):
+  tests/sim/boss/lords/teeth-word.test.ts, 3 of 6 red ('stampede' where 'teeth' is asked; no hazard says the
+  word). The 3 green before the cure: the plan's Tell names the teeth; each row's box runs from the gap (its
+  first end, the middle less the half vector, at half the plan's gap from the ring's middle) to the rim; the
+  bounds teethStrays (asked of nothing that says the word before the cure, of both rows on every tick after
+  it). GREEN after the cure (c9da7a38): 6 of 6.
+- MY OWN TEST MOVED: tests/sim/boss/lords/lane-marks.test.ts read a lane's family by the plan's word
+  ("Stampede" gives 'stampede'); it now gives 'teeth' where the plan's Tell names teeth, and a new test holds
+  that of the lanes of lands 1 to 4 the plan names them in the Pike Wall's alone. No test of another owner
+  touched.
+- MEASURED on c9da7a38, each alone: tsc --noEmit exit 0; my quick list, 5:35 to 5:37 AM MT: 88 files, 1367
+  passed, 0 failed, 11 skipped, 126.20 s; the readers of a mark (tests/sim/contract, tests/sim/integration,
+  tests/scenes/level, tests/world/marks, tests/ui/edge-marker.test.ts, edge-marker-inside.test.ts,
+  edge.test.ts), 5:37 to 5:49 AM MT: exit 0, 322 files, 3321 passed, 0 failed, 37 skipped, 4 todo, 689.11 s;
+  the four whole rides, 5:49 to 6:01 AM MT: 63 passed, 14 skipped, 0 failed, 742.49 s, 84 of 84 lines equal
+  to LORD 54's; npm run build exit 0, dist 3734 files, 140014103 bytes.
+- DOES A STORED RIDE MOVE: none in what I ran (all green, my ride lines equal; they hold no hash of the
+  state). The state itself moves: every state that holds a Pike Wall's row holds the word 'teeth' where it
+  held 'stampede'. UNKNOWN for a stored ride or hash outside the folders named above.
+- STATED by the contract builder, not run by me: a reader of 'stampede' loses nothing a player sees on these
+  two rows; the marks painter reads 'teeth' on agent/world-marks-vane 06d4710d (not on this branch).
+- NOT RUN on this sha: the whole `npm test`; a browser; the picture of the rows.
+- PICKS: none new (1 in all, LORD 51).
+- NEXT (the lead's mail of 5:34 AM MT): a test rider that stays within V1's reach for one ride of Castellan
+  Vane, and the count of his cards with that rider.
+
+## LORD 54, FOR T52: V1 and V5 print the swept cone's mark; W2 prints none
+
+Written 5:32 AM MT, Dec 6 (clock read). Over the T51 hand-in 54cb8cf3c591fd02d57227a32aa9241a2c7efea5 and the
+contract's agent/contract-t52 c58e559539fd61c79b4864513303bdae57b41191 (merged twice: 5d0528bb, then c58e5595;
+no conflict; the trailer once on each). main is 06f459f606e86668a4520d2e1f8d8023a53359e4 still (T51 not landed).
+
+THE ROW: the lead's mail of 3:59 AM MT ("The contract builder gives the two requests their names for T52; you
+build to those names, red first, once they stand; nothing of the swept cone rides a round before my look at the
+clip"); the contract builder's mails of 4:32 and 4:44 AM MT. The plan: game-plan/ENEMIES-lords.md l.64 (V1, "A
+bright edge sweeps through the fill in the blade's direction"), l.108 (V5, "A pale stripe sweeps in the opposite
+direction to V1").
+
+- WHAT IT HOLDS (src/sim/boss/lords/cards.ts, 14 lines): FanMeasures.edge, true on sweepCard (V1, V5) alone; in
+  fanCard's tell, when `edge`, the laid hazard gets `mark = { kind: sweepWordOf(turn), shape: a copy of the
+  whole fan as laid, from: this tick }`. The strike is as it was: it rewrites Hazard.shape, the part that
+  hurts, and never the mark. W2 (warden.ts calls fanCard with no `edge`) prints no mark, by the lead's word.
+- THE SIGN, MEASURED by the test: on the first live tick the part that hurts lies at the fan's side
+  `dir - turn * halfAngle` and not at the other, turn read by sweepTurnOf of the printed word, for V1 ('sweep')
+  and V5 ('sweep.against'). It is the sentence at DANGER_MARK_KINDS.
+- RED FIRST (d0910a00): tests/sim/boss/lords/sweep-mark.test.ts, 8 of 9 red (mark undefined), W2's test green
+  as it must be. GREEN after the cure (ef93caf5): 9 of 9; with the contract's sweepStrays asked on every tick
+  of tell and strike (ac8c99d8): 10 of 10.
+- TEETH, by hand, laid back (tree clean after): the mark's shape made the hazard's own object: 2 red; the
+  strike's turn flipped: 1 red.
+- MEASURED on ac8c99d8, each alone: tsc --noEmit exit 0; my quick list (tests/sim/boss/lords and the ridges',
+  shards', sand-ridges' tests), 4:46 to 4:48 AM MT: 87 files, 1360 passed, 0 failed, 11 skipped, 123.55 s; the
+  four whole rides, 4:48 to 5:01 AM MT: 63 passed, 14 skipped, 0 failed, 750.72 s, 84 of 84 lines equal to
+  LORD 53's (the lines hold no hash of the state); the readers of a mark (tests/sim/contract,
+  tests/sim/integration, tests/scenes/level, tests/world/marks), 5:18 to 5:32 AM MT: exit 0, 317 files, 3240
+  passed, 0 failed, 37 skipped, 4 todo, 798.24 s; npm run build exit 0, dist 3734 files, 140014098 bytes.
+- WHICH STATE MOVES: every state that holds a V1 or a V5 fan now holds its mark, from the tell's first tick to
+  the hazard's end. No test I ran holds a stored hash that moved (all green). UNKNOWN: whether a stored ride
+  outside the folders named above reaches such a fan.
+- WHAT THE PICTURE DOES WITH IT TODAY, STATED (read of src/scenes/level/footprint.ts, not run in a browser): a
+  hazard with a mark is laid from mark.shape, so through the strike the scene lays the WHOLE fan and no
+  longer the growing part, until the scene copies the part (WorldItem.part) and the painter draws it.
+- A PROBE OF MINE, STATED (hand prints in frame.ts, laid back; no test holds it): in the eight rides on
+  54cb8cf3, 81 of 98 V1 slots of Phase I fell back to the plain V2, and V5 was played twice in all. The fits
+  check and the room-to-answer check said no 0 times in the wide ride; the way left is the approach running
+  out (l.40 "Approach at Walk up to 1.2 s if needed; when that fails use the named plain fallback"; V1 l.63
+  "Rider within 2.6 L"). The test's own rider keeps his distance; with a person UNKNOWN. A clip of the swept
+  cone needs a rider who stays inside its reach.
+- ALSO MEASURED, on the first head of T51 586bae19 (tree c0162015), each alone: my quick list 5:02 to 5:04 AM
+  MT: 86 files, 1350 passed, 0 failed, 11 skipped, 131.75 s; the four whole rides 5:04 to 5:17 AM MT: 63
+  passed, 14 skipped, 766.96 s, all four 'clear', faults none; 35 of 84 lines differ from LORD 53's.
+- NOT RUN on this sha: the whole `npm test`; a browser; the scene's picture of the fan; any ride with a rider
+  who stays close.
+- PICKS: none new (1 in all, LORD 51).
+
 ## LORD 53, THE T51 HAND-IN: LORD 51 and LORD 52 on main 06f459f6 (T50 landed), no new line of code
 
 Written 3:52 AM MT, Dec 6 (clock read). The merge 303f1f1e of main 06f459f606e86668a4520d2e1f8d8023a53359e4 into

@@ -1,0 +1,75 @@
+{
+ "film": "Dusk Knight - Work In Progress - The Giant Boar Raider, walking under hits, before beside after, wide window at 100 percent - 1282x1204.mp4",
+ "bytes": 2816584,
+ "sha256": "93699d021b472f6e9e9641766c434dd1925f4b4972f19778651b64b4df692b5e",
+ "width": 1282,
+ "height": 1204,
+ "frames": 180,
+ "perSecond": 60,
+ "coding": "H.264, yuv420p, crf 20",
+ "main": "06f459f6 joined to sheets-t51 0b458d65",
+ "ride": {
+  "file": "out/work/giants/part/la1-1-all-seed-20261202-wide.json",
+  "level": "LA1.1",
+  "seed": 20261202,
+  "buildCommit": "3cacfd1ce6e39bcec456452b7277cac4678238cd",
+  "steps": 39002,
+  "said": "recorded Dec 6, 2026 on the rules of 5a1a3744, rider all, seed 20261202"
+ },
+ "pack": "public/assets",
+ "fromStep": 18726,
+ "box": {
+  "w": 640,
+  "h": 460,
+  "left": 320,
+  "above": 330
+ },
+ "stillFrame": 13,
+ "before": {
+  "tree": "5a1a3744, as built",
+  "clip": "out/work/giants/boar-before-motion",
+  "calm": {
+   "reduceMotion": false,
+   "flashing": "on"
+  },
+  "framesByTheClipOfTheKeyNamed": {
+   "entry": 2,
+   "flinch": 141,
+   "hook-tell": 4,
+   "move": 23,
+   "rest": 10
+  }
+ },
+ "after": {
+  "tree": "ee8743d9: a hit where he moves recoils the walk's key",
+  "clip": "out/work/giants/boar-after-motion",
+  "calm": {
+   "reduceMotion": false,
+   "flashing": "on"
+  },
+  "framesByTheClipOfTheKeyNamed": {
+   "entry": 2,
+   "hook-tell": 4,
+   "move": 126,
+   "rest": 48
+  }
+ },
+ "beforeUnderReduceMotion": {
+  "tree": "5a1a3744, as built",
+  "clip": "out/work/giants/boar-before-calm",
+  "calm": {
+   "reduceMotion": true,
+   "flashing": "reduced"
+  },
+  "key": "flinch-1"
+ },
+ "afterUnderReduceMotion": {
+  "tree": "ee8743d9: a hit where he moves recoils the walk's key",
+  "clip": "out/work/giants/boar-after-calm",
+  "calm": {
+   "reduceMotion": true,
+   "flashing": "reduced"
+  },
+  "key": "move-3"
+ }
+}

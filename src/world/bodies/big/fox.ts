@@ -200,25 +200,39 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
       return recoiled(clips, riding(at, now, 'ride', 0, since), at, now);
     }
     if (word === GONE) return held(`escape-${escape}`, 'escape', escape - 1, since);
-    // The flinch's three baked keys, where he rides or rests (./big.ts: never over a tell, a strike, a recovery,
-    // the opening or the entry).
-    if (at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.flinch.ticks) {
-      const t = now - at.hitAt, key = keyAt(clips.flinch, t);
-      return { frame: `flinch-${key + 1}`, clip: 'flinch', key, t, squash: 0, tilt: 0, alpha: 1 };
-    }
     // The rest that follows Caltrop Spill: the strike's key and the recovery's three, evenly over the rest.
+    // PICK (game-plan/ENEMIES-bosses.md l.228: "A flinch never moves the body and never restarts, retargets or
+    // delays a tell, a strike or a recovery"; ./big.ts, its own pick on that line: in a strike and a recovery
+    // the key stays the clip's own and the hit shows as the code's recoil and the flash): these four are the
+    // card's strike and recovery, so a hit recoils them and the flinch's keys do not take their place. SEEN AT
+    // PLAY, Dec 6, 2026 (LA1.6, rider all, seed 20261202, the wide window): with the flinch laid first, the hits
+    // of one rest left the strike's key in no step of it. To undo: this block below the flinch's.
     if (word === SPILLED && at.stateSince !== undefined && at.until !== undefined && at.until > at.stateSince) {
       const c = even(spill, at.until - at.stateSince), key = keyAt(c, clamp(since, 0, c.ticks)), strikes = n(`${rider}-caltrop-strike`);
       const frame = key < strikes ? `${rider}-caltrop-strike-${key + 1}` : `${rider}-caltrop-recovery-${key - strikes + 1}`;
-      return riding(at, now, key < strikes ? `${rider}-caltrop-strike` : `${rider}-caltrop-recovery`, key < strikes ? key : key - strikes, since, frame);
+      return recoiled(clips, riding(at, now, key < strikes ? `${rider}-caltrop-strike` : `${rider}-caltrop-recovery`, key < strikes ? key : key - strikes, since, frame), at, now);
     }
-    // The rest while running: the riding key, the glance back, the chest.
+    // The flinch's three baked keys (the boar thrown up), only where he STANDS (./big.ts: never over a tell, a
+    // strike, a recovery, the opening or the entry). RULED Dec 6, 2026 (the lead, 4:58 AM MT; working, a
+    // rendering choice, no step of the game moved): "where he RIDES (the run, and a rest ridden at the gallop) a
+    // hit recoils the rider's key as on spilled and the boar's gallop keys go on; the flinch's three baked keys
+    // (the boar thrown up) play only where he STANDS." Why, in the lead's words: the boar is thrown up while the
+    // body goes on at the gallop's speed, and each further hit lays the keys again, so under the knight's steady
+    // hits the gallop would be lost for most of the run. PICK (src/contracts/world.ts, `speed`: "how fast the
+    // rules move it, in L a second; 0 where it stands"): he rides where the item's speed is above 0; an item
+    // that says no speed stands (the dev page's stills of the three keys say none). To undo: `rides` false.
+    const rides = at.speed !== undefined && at.speed > 0;
+    if (!rides && at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.flinch.ticks) {
+      const t = now - at.hitAt, key = keyAt(clips.flinch, t);
+      return { frame: `flinch-${key + 1}`, clip: 'flinch', key, t, squash: 0, tilt: 0, alpha: 1 };
+    }
+    // The rest while running: the riding key, the glance back, the chest; a hit recoils it.
     if ((word === REST || word === SPILLED) && left !== undefined) {
       const c = clips.rest, t = (((c.ticks - left) % c.ticks) + c.ticks) % c.ticks, key = keyAt(c, t);
-      return riding(at, now, REST, key, t, key === 0 ? undefined : `${rider}-rest-${key}`);
+      return recoiled(clips, riding(at, now, REST, key, t, key === 0 ? undefined : `${rider}-rest-${key}`), at, now);
     }
-    // The run (the bag's `run` and `start`, a beat, and a moment that says no state): the riding clip.
-    return riding(at, now, 'ride', 0, since);
+    // The run (the bag's `run` and `start`, a beat, and a moment that says no state): the riding clip; a hit recoils it.
+    return recoiled(clips, riding(at, now, 'ride', 0, since), at, now);
   };
 
   const poseAt = (item: BigMoment, now: number): BigPose => {
