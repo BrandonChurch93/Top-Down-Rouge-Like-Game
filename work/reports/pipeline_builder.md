@@ -2,6 +2,27 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 1:05 PM MT: DV-T54f, `nameInSentence` of src/data/views.ts (the lead's ruling of 1:00 PM). src/data/MANIFEST.json MOVES by the hash of views.ts alone; THE DATA SET DOES NOT MOVE (133022e5...).
+
+THE LEAD, 1:00 PM: mixed case YES by game-plan/GAME-PLAN-text.md l.79; "A ROW OF YOURS, red first, with no new text key and the data set not moved: one named function beside your views that gives the mixed-case name of a kind of upgrade or of a starter from the name the data holds (word by word, the first letter a capital, the rest small, an apostrophe kept ...), with a short list of exceptions in the same file if a name reads wrong by the rule; a test prints all 13 results and holds each by name, so that an eye reads them once." And 1:02 PM: the hint is carried into defeat_boss_ring too, the second helper's; "when his layouts stand your fit test reads them too".
+
+WHAT IS NEW.
+- `nameInSentence(name)` in src/data/views.ts (given again by src/data/index.ts as every name of views): word by word (a space parts two), the first letter a capital, the others small; an apostrophe ends no word. It reads no data file.
+- pipeline/lib/nameinsentence.mjs makes it: it reads the row `{upgrade}` through the text's provenance, stops by name (`NameInSentenceError`) when the row is gone or no longer says "It stands inside a sentence, so it is filled with the name in mixed case", and writes the file and the line into the function's own comment (game-plan/GAME-PLAN-text.md line 79, read, not typed). The rule stands once in the reader; the made module holds the same letters.
+- NO LIST OF EXCEPTIONS: none of the 13 reads wrong by the rule, so none is written. None of the 13 needs a new string of the plan.
+- pipeline/tests/nameinsentence.test.mjs (3 tests): the row and its line, the made function letter for letter, the rule on letters that are no name of the game, the stops.
+- tests/data/name-in-sentence.test.ts (2 tests): prints the 13 and holds each against a list written by hand (the lead's order: "holds each by name"); a name the data adds or changes turns it red until an eye reads it.
+- tests/data/first-buy-fills.ts no longer holds a rule of its own (`mixedCase` is gone); blank-fills.test.ts and first-buy-hint-fit.test.ts read `nameInSentence`.
+- pipeline/README.md: a section.
+
+RED FIRST: tests/data/name-in-sentence.test.ts at 1:01:46 PM ("nameInSentence is not a function", 2 failed); pipeline/tests/nameinsentence.test.mjs at 1:02:40 PM (src/data/views.ts did not hold the function).
+
+THE 13, MEASURED (the test's print, each held by name): AREA reads Area; ARMOUR Armour; ATTACK SPEED Attack Speed; MIGHT Might; GOLD GAIN Gold Gain; HEALING Healing; HEALTH Health; SPEED Speed; PICKUP RANGE Pickup Range; EXPERIENCE Experience; Knight's Lance, Longbow and Spiked Flail as the data writes them.
+
+THE FIT TEST AND THE RING: tests/data/first-buy-hint-fit.test.ts finds the hint in every folder of src/ui/layouts by its key, so the element the second helper carries into defeat_boss_ring is judged with no change of mine the day it stands.
+
+MEASURED, alone (nothing beside either run): `npm run data` 1:02:50 to 1:03:28 PM, exit 0, 262 node tests pass, 0 fail, 0 settings differ, data set sha256 133022e5c3c785c4268157044180b2667a52f00a4d95a51affffc7837d3a38de (unchanged); src/data moved in two files, views.ts (4 lines added) and MANIFEST.json (one line, the hash of views.ts). Then 1:03:43 to 1:04:40 PM: data:check 0; plan-values 0; tsc 0; tests/data + engine-math + no-clock 82 files, 379 passed, 0 failed, 0 skipped; build 0. NOT RUN: whole npm test, page check, touch-wordings (text.json did not change).
+
 ## Dec 6, 2026, 12:59 PM MT: DV-T54e, the first defeat's hint measured in the Defeat layouts with every thing the gold can buy (the lead's order of 12:56 PM). No data moves.
 
 THE LEAD, 12:56 PM: the hint is built for T54 by the second helper (results) with the apps builder; my part: "every fill is proven to fit its line in the ... Defeat layouts before he shows it; name him the longest fill in px for each of the four windows."

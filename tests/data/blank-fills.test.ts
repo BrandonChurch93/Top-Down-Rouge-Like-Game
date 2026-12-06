@@ -20,7 +20,8 @@ import catalogueData from '../../src/data/catalogue.json';
 import relicsData from '../../src/data/relics.json';
 import levelsData from '../../src/data/levels.json';
 import viewsData from '../../src/data/views.json';
-import { firstBuyFills, mixedCase } from './first-buy-fills';
+import { nameInSentence } from '../../src/data/index';
+import { firstBuyFills } from './first-buy-fills';
 
 type Room = { widthPt: number; sizePt: number; lines: number };
 type At = { file: string; line: number; room?: Room; fills?: string; filledFrom?: string; source?: string };
@@ -128,7 +129,7 @@ const FAMILY: Record<string, () => string[]> = {
   class_caps: () => uniq(Object.values(classWords).flatMap((e) => Object.values(e))),
   // "A thing the first defeat's gold can buy: an upgrade kind or a starter" (./first-buy-fills): as the data writes
   // each name and in mixed case, which the row asks for
-  upgrade: () => uniq([...firstBuyFills(), ...firstBuyFills().map(mixedCase)]),
+  upgrade: () => uniq([...firstBuyFills(), ...firstBuyFills().map(nameInSentence)]),
   lord: lords,
   // "A mount's state ...": the keys the row names in code marks; one of them holds the lord
   state: () => keysIn(prov['{state}']?.filledFrom ?? '').flatMap((k) => (strings[k] ?? '').includes('{lord}') ? lords().map((l) => one(k, 'lord', l)) : [strings[k] ?? '']),

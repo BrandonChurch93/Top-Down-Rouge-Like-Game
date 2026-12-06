@@ -64,6 +64,7 @@ import { readEliteNumbers } from './elitenumbers.mjs';
 const PACKS_PLAN_FILE = 'PACKS.md';
 const PACK_LIST_WORDS = 'the pack list';
 import { makeIndexTs } from './indexts.mjs';
+import { readNameInSentence } from './nameinsentence.mjs';
 import { sha256, gitBlobId, stableJson, cmp, withoutAddresses, ADDRESS } from './util.mjs';
 
 export class BuildError extends Error {}
@@ -949,7 +950,7 @@ export function buildData(root, opt = {}) {
     dataSetHashCovers: 'every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines "<name>\\n<sha256 of the file>\\n" in name order',
     provenanceHash: hashOf(provFiles),
   };
-  const typed = makeIndexTs({ soundTriggers: soundTriggers.value, attackCards: attackCards.value, ownTables: ownTables.values, views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values).filter((n) => n !== packsSlug), packs: { slug: packsSlug }, settings, strings: allStrings, rankCards: words.rankCards, cues: cues.order, music: music.order });
+  const typed = makeIndexTs({ soundTriggers: soundTriggers.value, attackCards: attackCards.value, ownTables: ownTables.values, views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values).filter((n) => n !== packsSlug), packs: { slug: packsSlug }, settings, strings: allStrings, rankCards: words.rankCards, cues: cues.order, music: music.order, nameInSentence: readNameInSentence(words.provenance) });
   for (const [n, t] of Object.entries(typed)) { if (Object.hasOwn(files, n)) throw new Error(`data: two made files are named ${n}`); files[n] = t; }
   manifest.indexTsSha256 = sha256(files['index.ts']);
   manifest.onlyThePacksRead = { module: 'packs.ts', files: [`plan-tables/${packsSlug}.json`, 'packs-text.json'], why: `${planDir}/${PACKS_PLAN_FILE}: a build with packs off holds no pack list, no sample list and no plugin name; index.ts and its modules import none of these` };

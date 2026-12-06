@@ -9,6 +9,7 @@
 //   a starter  a weapon of the Store whose cell "Opened by" holds the last word of the row's own pair, and whose
 //              price is not nothing (a weapon owned from the start is bought by no gold).
 // No name of the game is typed: the word of the starters is read from the row, the kinds from the settings.
+// The name as the hint shows it is `nameInSentence` of src/data/views.ts (mixed case, the row's own word).
 import textData from '../../src/data/text.json';
 import textProvenance from '../../src/data/provenance/text.json';
 import catalogueData from '../../src/data/catalogue.json';
@@ -52,9 +53,3 @@ export function firstBuyFills(): string[] {
   if (kinds.length < 2 || starters.length < 2) throw new Error(`{${UPGRADE_BLANK}}: ${kinds.length} kinds of upgrade and ${starters.length} starters to buy were read from the data`);
   return [...new Set([...kinds, ...starters])];
 }
-
-/**
- * A name in mixed case: of each word the first letter as it stands, the others small. The row of the blank says
- * the name "is filled with the name in mixed case"; the data writes a kind's name in capitals alone.
- */
-export const mixedCase = (name: string): string => name.replace(/\p{L}+/gu, (w) => w[0]! + w.slice(1).toLowerCase());

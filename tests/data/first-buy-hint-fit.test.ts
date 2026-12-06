@@ -18,7 +18,8 @@ import { describe, expect, it } from 'vitest';
 import textData from '../../src/data/text.json';
 import { judge } from '../ui/fit/measure';
 import { everyElement, layoutsOf, screenFolders } from '../ui/fit/walk';
-import { UPGRADE_BLANK, firstBuyFills, firstBuyHintKey, mixedCase } from './first-buy-fills';
+import { nameInSentence } from '../../src/data/index';
+import { UPGRADE_BLANK, firstBuyFills, firstBuyHintKey } from './first-buy-fills';
 
 const strings = (textData as unknown as { strings: Record<string, string> }).strings;
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test that reads a carried file names its own time limit.
@@ -29,8 +30,8 @@ describe('the hint of the first buy, with every thing the first defeat\'s gold c
   it('fits its own box in every Defeat layout that holds it, with every name in mixed case; what each window takes is printed', () => {
     const key = firstBuyHintKey();
     const written = firstBuyFills();
-    const mixed = [...new Set(written.map(mixedCase))];
-    const capitals = written.filter((f) => mixedCase(f) !== f);
+    const mixed = [...new Set(written.map(nameInSentence))];
+    const capitals = written.filter((f) => nameInSentence(f) !== f);
     const said = (fill: string): string => strings[key]!.replace(`{${UPGRADE_BLANK}}`, fill);
     const misses: string[] = [];
     const shapes = new Set<string>();
