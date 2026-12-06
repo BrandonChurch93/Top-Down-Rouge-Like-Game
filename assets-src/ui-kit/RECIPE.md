@@ -1605,6 +1605,14 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 65: `face_inset` on 33 rows, panel.frame with a short run of 512; nothing generated, no take, no model
+
+- No picture was generated; no call of a picture tool was made. `face_inset` changes no picture; panel.frame is the kit's own picture, cut by script.
+- The flat face: `python3 assets-src/ui-kit/faces/inset.py` measures the rows named under `asked` in assets-src/ui-kit/faces/insets.json (by hand) and writes its `rows`; it takes the pictures from `node pipeline/art/ui_kit.faces.mjs --insets --out <folder>` (the kit's pictures as it builds them, no face and no inset laid). `--check` compares, `--say` prints the table, `--sheet <file>` draws the proof sheet. `node pipeline/art/ui_kit.mjs` then lays `face_inset` [top, bottom] on the rows of the register.
+- panel.frame: `pipeline/art/ui_kit.trim.mjs` (SHORT: kit/panel.frame.webp at 512) writes the plan, `python3 assets-src/ui-kit/trim/make.py` makes the picture (752x701), `python3 assets-src/ui-kit/faces/make.py`, `python3 assets-src/ui-kit/faces/inset.py`, `node pipeline/art/ui_kit.mjs`, `node pipeline/art/ui_kit.base_table.mjs` in that order.
+- Red first, each written to a file before its cure: assets-src/ui-kit/red/KIT 65 face_inset, the table not yet made.txt; assets-src/ui-kit/red/KIT 65 panel.frame named with a short run of 512, not yet made.txt.
+- The sheet: assets-src/ui-kit/proof/Dusk Knight - KIT 65 the flat face of 33 plates, face_inset - 1632x9446.webp, by `inset.py --sheet`.
+
 ## KIT 64: three card frames short, the two cuts of the trim check, `words_tall`, the carry row of the elements' marks; nothing generated, no take, no model
 
 - No picture was generated; no call of a picture tool was made. Every picture of this rev is the kit's own, made of its original by script.
