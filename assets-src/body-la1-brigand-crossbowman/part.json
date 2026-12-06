@@ -4,6 +4,7 @@
   "size": {
     "px": 405,
     "L": 0.7,
+    "closer": "field_zoom_start",
     "pick": "game-plan/BALANCE-feel.md l.236: Light, drawn length 0.70 L, and no setting holds it (game-plan/ENEMIES-rosters.md l.66 to 72 names the Brigand Crossbowman a Light skirmisher); 405 px is EN1-4's height on the approved sheet, to which cut-keys.py scales every key."
   },
   "anchor": [

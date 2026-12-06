@@ -20,6 +20,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FACES, FACE_KEYS, ROOT, build, facesOf } from '../../../pipeline/art/ui_kit.mjs';
+import { beforeFaces } from '../../../pipeline/art/ui_kit.faces.mjs';
 
 /** Every test of this file reads the built kit or a carried file: a named limit of its own in ms (the lead's rule
  * of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes pictures;
@@ -109,6 +110,36 @@ describe('the painted faces of the label plates (KIT 53)', { timeout: READS_MS }
     // Up and down the room may reach the face's ends (two lines at the name's full size), never past them.
     expect(part.name_words!.name[1], TALL).toBeGreaterThanOrEqual(part.face![1]);
     expect(part.name_words!.name[3], TALL).toBeGreaterThanOrEqual(part.face![3]);
+  });
+
+  // T52, THE LOCK OF A FACED PICTURE CUT AGAIN (found Dec 6, 2026, at the scratch join of the chest's lays: the
+  // iron strip was asked 1.2453 times its cut). The kit refuses to ship while faces.json names another size than
+  // the picture's (rightly: a face of the old cut on the new one is a wrong face), and faces/make.py measured on
+  // the SHIPPED folder, which the kit had refused to write: neither could go first. The cure: the faces are
+  // measured on the pictures of the build GIVEN NO FACES (pipeline/art/ui_kit.faces.mjs), which are the very
+  // bytes the kit ships and are made whether or not faces.json holds.
+  it('refuses to ship a picture whose face was measured at another size, and still gives the measure its pictures (T52)', () => {
+    const name = Object.keys(table.rows)[0]!;
+    const stale = structuredClone(table.rows);
+    stale[name]!.size = [stale[name]!.size[0] + 1, stale[name]!.size[1]];
+    // The refusal stands.
+    const locked = build(ROOT, { faces: stale }) as Built;
+    expect(locked.faults.filter((f) => f.startsWith(`${name}: `) && f.includes(FACES)).length, locked.faults.join('; ')).toBe(1);
+    // The measure's pictures do not wait on the table: with the same stale table on the disk's place, no fault, and the bytes the kit ships.
+    const before = beforeFaces(ROOT) as { faults: string[]; parts: Record<string, { file: string; size: [number, number]; caps: [number, number] }>; files: Map<string, Uint8Array> };
+    expect(before.faults).toEqual([]);
+    expect(Object.keys(before.parts).sort()).toEqual(Object.keys(table.asked).sort());
+    for (const [asked, part] of Object.entries(before.parts)) {
+      expect(part.file, asked).toBe(parts[asked]!.file);
+      expect(part.size, asked).toEqual(parts[asked]!.size);
+      expect(part.caps, asked).toEqual(parts[asked]!.caps);
+      expect(Buffer.from(before.files.get(part.file)!).equals(Buffer.from(made.files.get(part.file)!)), `${asked}: ${part.file}`).toBe(true);
+    }
+    expect([...before.files.keys()].sort()).toEqual([...new Set(Object.values(before.parts).map((p) => p.file))].sort());
+    // And the measuring script reads them there: it names the helper, and no folder of the shipped pack.
+    const script = readFileSync(join(ROOT, SRC, 'faces/make.py'), 'utf8');
+    expect(script).toContain('pipeline/art/ui_kit.faces.mjs');
+    expect(script).not.toMatch(/['"]public['"]/);
   });
 
   it('lays no face in a build given other pictures than the kit ships', () => {
