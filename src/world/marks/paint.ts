@@ -11,7 +11,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
-import { markFamilyOf } from '../../sim/contract/marks';
+import { markFamilyOf, markFrontOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
@@ -22,6 +22,7 @@ import { laneTrack } from './track';
 import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
 import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
+import { frontCard, frontPart, frontStrike } from './front';
 import { gust } from './gust';
 import { grain, trail } from './trail';
 import { wallsOf } from './wall-cut';
@@ -261,8 +262,10 @@ function formOf(it: WorldItem, card: Card): Form {
  * `sweep`: a cone's tell wears a swept edge in place of the crescent, and its strike the fill of the part
  * its blade has crossed, asked so (sweepOf; sweep.ts).
  * `teeth`: a lane's tell wears teeth over its fill, asked so (teethOf; teeth.ts).
+ * `band`: a kept mark's strike wears the live look on the front that hurts alone, the front's own shape,
+ * asked so (frontOf; front.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, band: Card | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -274,7 +277,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   fill(washLayer(sink, n.palette.fill, strength), card, under, cutBands(sink, card, under, n.palette.fill, strength, true));
   // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
   if (shade) blockShade(card, shade, sink);
-  front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth);
+  front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, band);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
@@ -782,6 +785,18 @@ function sweepOf(it: WorldItem, card: Card): Sweep | null {
 }
 
 /**
+ * The front of a kept mark that hurts now (front.ts), as its own shape, or null where the item has none: it
+ * is live, its word's front is a band (src/sim/contract/marks.ts, markFrontOf: `cone.front`, `ring.front`),
+ * and the front it hands beside the whole mark can be read and lies inside the mark. Every other is laid
+ * whole, as its family's.
+ */
+function frontOf(it: WorldItem, card: Card): Card | null {
+  if (it.form !== 'live' || it.mark === undefined || markFrontOf(it.mark) !== 'band') return null;
+  const part = frontPart(it);
+  return part === null ? null : frontCard(card, part);
+}
+
+/**
  * THE PRINT OF A BEAM'S FAN (sweep.ts, the beam, THE FAN; shapes.ts, Card `pad`): the card an item's mark is
  * laid on. Of a cone that wears a beam (sweepOf) the plan's cone with its two sides moved out by half the
  * beam's breadth and round about its point: the wash, the two edges and the second listing's pale line all
@@ -837,7 +852,7 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
-function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null): void {
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, band: Card | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
   const pale = layer(sink, n.palette.bright, 1);
@@ -845,6 +860,12 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   const around = line + w.surround * 2;
   // A swept edge that fades (sweep.ts): its two colours at a share of their strength.
   const faded = (strength: number): { dark: Lay; pale: Lay } => ({ dark: layer(sink, n.edge, strength), pale: layer(sink, n.palette.bright, strength) });
+  if (live && band) {
+    // A kept mark's strike (front.ts): the live look on the front that hurts alone, in the place of the
+    // whole footprint's fill and of a cone's crescent.
+    frontStrike(band, core, pale, under, n.outsetL - w.dark, w.pale, cutBands(sink, band, under, n.palette.core, n.coreStrength, false));
+    return;
+  }
   if (card.kind === 'lane') {
     // Way A (chevrons.ts): the footprint is fixed and chevrons travel it; where the lane cannot hold
     // them whole it wears way B's band, as every lane without a word of them does.
@@ -1113,7 +1134,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const about = cast ? middleOf(cast.discs) : null;
   const paint = (into: WorldSink): void => {
     if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it));
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), frontOf(it, card));
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
   if (cuts.length === 0) {

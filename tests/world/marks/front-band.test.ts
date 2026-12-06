@@ -11,7 +11,8 @@
 // look a lane has when it strikes (its fill and its pale line)"). Of a live item whose word's front is a band
 // (src/sim/contract/marks.ts, markFrontOf) and whose part can be read and lies inside the mark:
 //   - the whole mark keeps its wash and its two edges, as the same item with no part wears them;
-//   - THE CORE lies ONCE on every place of the front's own shape grown by the mark's own growth, and nowhere
+//   - THE CORE lies ONCE on every place of the front's own shape grown by the mark's own growth (a hole of
+//     it that the growth closes painted closed, as a mark's is), and nowhere
 //     beyond (game-plan/GAME-PLAN-settings.md l.132: "painted as the card's shape grown outward ... on every
 //     side, as a true offset with round corners"; l.133: a hit lands only with the rider's pivot inside the
 //     painted edge; game-plan/ENEMIES-lords.md l.28: "painted grown outward by `mark_paint_outset_L` on every
@@ -45,6 +46,9 @@ const DEG = Math.PI / 180;
 /** The test's own: the ticks of a strike it walks; the step of its grid (L). */
 const STRIKE_TICKS = 24;
 const STEP = 0.083;
+/** The test's own: a ring wall's radius (L) and the way from a place on its face to its middle. */
+const RING_R = 3;
+const RING_WAY = 2.4;
 
 type Wedge = Extract<Card, { kind: 'wedge' }>;
 type Round = Extract<Card, { kind: 'round' }>;
@@ -87,10 +91,10 @@ const CASES: Record<string, Case> = {
   })(),
 };
 
-function row(c: Case, form: 'tell' | 'live', part: Record<string, unknown> | undefined, word: string | undefined = c.word, more: Record<string, unknown> = {}): WorldItem {
+function row(c: Case, form: 'tell' | 'live', part: Record<string, unknown> | undefined, word: string | null = c.word, more: Record<string, unknown> = {}): WorldItem {
   const m = c.mark;
   const shape = m.kind === 'wedge' ? { look: 'sector.Heavy', angle: m.dir, arc: m.half } : { look: 'ring.Heavy', angle: 0, arc: 0 };
-  return item('hazard', { ...shape, form, t: form === 'live' ? 1 : 0.6, x: m.x, y: m.y, size: m.r, size2: m.hole, ...(word === undefined ? {} : { mark: word }), ...(part === undefined ? {} : { part }), ...more } as Partial<WorldItem>);
+  return item('hazard', { ...shape, form, t: form === 'live' ? 1 : 0.6, x: m.x, y: m.y, size: m.r, size2: m.hole, ...(word === null ? {} : { mark: word }), ...(part === undefined ? {} : { part }), ...more } as Partial<WorldItem>);
 }
 const live = (c: Case, p: number, more: Record<string, unknown> = {}): WorldItem => row(c, 'live', { ...c.at(p) }, c.word, more);
 
@@ -98,7 +102,6 @@ const live = (c: Case, p: number, more: Record<string, unknown> = {}): WorldItem
 function shapeOf(c: Case, f: Front): Card {
   return c.mark.kind === 'wedge' ? { kind: 'wedge', x: c.mark.x, y: c.mark.y, r: f.outer, hole: f.inner, dir: f.angle!, half: f.arc! } : { kind: 'round', x: c.mark.x, y: c.mark.y, r: f.outer, hole: f.inner };
 }
-
 function laid(it: WorldItem): Part[] {
   const rec = recorder(POINT_L, 0);
   hazard(it, rec.sink);
@@ -109,6 +112,17 @@ const n = paintNumbers();
 const w = widths(n, POINT_L, true);
 /** What is translucent ends here outside a shape (paint.ts, paintDanger). */
 const under = n.outsetL - w.dark - w.pale / 2;
+/**
+ * The shape whose growth is painted: the front's own, and where the growth closes its hole the front with no
+ * hole (game-plan/GAME-PLAN-settings.md l.132: "Holes and safe wedges shrink by the same amount. Where that
+ * closes a hole or a wedge ... the footprint is painted closed there"; shapes.ts, wedgeBuild), as every
+ * mark's is.
+ */
+function grownOf(c: Case, f: Front): Card {
+  const shape = shapeOf(c, f);
+  return f.inner - under > 0 || shape.kind === 'lane' ? shape : { ...shape, hole: 0 };
+}
+
 const isWash = (p: Part): boolean => p.colour === n.palette.fill && p.alpha < 1 - EPS;
 const isPale = (p: Part): boolean => p.colour === n.palette.bright && Math.abs(p.alpha - 1) < EPS;
 const isDark = (p: Part): boolean => p.colour === n.edge && Math.abs(p.alpha - 1) < EPS;
@@ -116,13 +130,16 @@ const isCore = (p: Part): boolean => p.colour === n.palette.core;
 const key = (p: Part): string => [p.shape, p.x, p.y, p.sx, p.sy, p.rot, p.colour, p.p0, p.p1, p.alpha].map((v) => (typeof v === 'number' ? v.toFixed(9) : v)).join(' ');
 const keys = (parts: readonly Part[]): string[] => parts.map(key);
 
-/** The pale edge a mark of a shape wears: the last stroke of a danger mark (paint.ts, paintDanger), as its parts. */
-function paleEdge(card: Card): string[] {
+/** A line of a mark of a shape, as its parts: inward from the outline grown by `g`, of a breadth, in a colour. */
+function edge(card: Card, g: number, broad: number, colour: number): string[] {
   const parts: Part[] = [];
-  const lay: Lay = (shape, x, y, sx, sy, rot, p0 = 0, p1 = 0) => { parts.push({ shape, x, y, sx, sy, rot, colour: n.palette.bright, alpha: 1, p0, p1 }); };
-  stroke(lay, card, n.outsetL - w.dark, w.pale);
+  const lay: Lay = (shape, x, y, sx, sy, rot, p0 = 0, p1 = 0) => { parts.push({ shape, x, y, sx, sy, rot, colour, alpha: 1, p0, p1 }); };
+  stroke(lay, card, g, broad);
   return keys(parts);
 }
+/** The two edges a mark of a shape wears: the last two strokes of a danger mark (paint.ts, paintDanger). */
+const paleEdge = (card: Card): string[] => edge(card, n.outsetL - w.dark, w.pale, n.palette.bright);
+const darkEdge = (card: Card): string[] => edge(card, n.outsetL, w.dark, n.edge);
 
 /** The places about a mark, off every line of the test's own. */
 function* places(c: Case): Generator<[number, number]> {
@@ -143,7 +160,7 @@ describe('the live front of a kept mark: the part that hurts now wears the live 
     it(`${name}: at every tick of a strike of ${STRIKE_TICKS} the core lies ONCE on every place of the front grown as the mark is, and nowhere beyond; every such place lies on the mark's wash`, () => {
       for (let k = 0; k < STRIKE_TICKS; k++) {
         const f = c.at((k + 1) / STRIKE_TICKS);
-        const shape = shapeOf(c, f);
+        const shape = grownOf(c, f);
         const parts = laid(live(c, (k + 1) / STRIKE_TICKS));
         const core = parts.filter(isCore);
         const wash = parts.filter(isWash);
@@ -162,14 +179,15 @@ describe('the live front of a kept mark: the part that hurts now wears the live 
         expect(on, `tick ${k}`).toBeGreaterThan(20);
       }
     });
-    it(`${name}: the wash and the dark edge are the whole mark's, piece for piece, as the same item with no part wears them, at every tick of the strike`, () => {
+    it(`${name}: the wash is the whole mark's, piece for piece, as the same item with no part wears it, and the one dark line is the whole mark's dark edge, at every tick of the strike`, () => {
       const whole = laid(row(c, 'live', undefined));
       expect(whole.filter(isWash).length).toBeGreaterThan(0);
-      expect(whole.filter(isDark).length).toBeGreaterThan(0);
+      const dark = darkEdge(c.mark);
+      expect(dark.length).toBeGreaterThan(0);
       for (let k = 0; k < STRIKE_TICKS; k++) {
         const parts = laid(live(c, (k + 1) / STRIKE_TICKS));
         expect(keys(parts.filter(isWash)), `tick ${k}`).toEqual(keys(whole.filter(isWash)));
-        expect(keys(parts.filter(isDark)), `tick ${k}`).toEqual(keys(whole.filter(isDark)));
+        expect(keys(parts.filter(isDark)), `tick ${k}`).toEqual(dark);
       }
     });
     it(`${name}: the pale lines are two and no more: the mark's own pale edge and a live mark's pale edge about the front's own shape; the core lies under both, over the wash`, () => {
@@ -212,7 +230,7 @@ describe('the live front of a kept mark: the part that hurts now wears the live 
       const plain = c.word === 'cone.front' ? 'cone' : 'ring';
       expect(keys(laid(row(c, 'tell', { ...f }))), 'the tell').toEqual(keys(laid(row(c, 'tell', undefined))));
       expect(keys(laid(row(c, 'live', { ...f }, plain))), 'the plain word').toEqual(keys(laid(row(c, 'live', undefined, plain))));
-      expect(keys(laid(row(c, 'live', { ...f }, undefined))), 'no word').toEqual(keys(laid(row(c, 'live', undefined, undefined))));
+      expect(keys(laid(row(c, 'live', { ...f }, null))), 'no word').toEqual(keys(laid(row(c, 'live', undefined, null))));
       const whole = keys(laid(row(c, 'live', undefined)));
       const bad: Record<string, Record<string, unknown>> = {
         'no outer': { ...f, outer: undefined },
@@ -244,12 +262,15 @@ describe("the live front of a kept mark: a ring wall's face ends it", () => {
   for (const [name, c] of Object.entries(CASES)) {
     it(`${name}: with the ring wall handed no paint lies past its face, and the core inside it is the uncut front's`, () => {
       const m = c.mark;
-      // A ring whose face crosses the mark and the front half run.
-      const ring = { x: m.x + 1.9, y: m.y - 1.4, r: Math.max(2.4, m.r * 0.75) };
+      // A ring whose face runs through the middle of the front half run.
+      const f = c.at(0.5);
+      const way = f.angle ?? 0.8;
+      const mid = (f.inner + f.outer) / 2;
+      const ring = { x: m.x + Math.cos(way) * mid + Math.cos(RING_WAY) * RING_R, y: m.y + Math.sin(way) * mid + Math.sin(RING_WAY) * RING_R, r: RING_R };
       const it = live(c, 0.5);
       const whole = laid(it);
       const cut = laid({ ...it, paintCut: { ring } } as WorldItem);
-      const shape = shapeOf(c, c.at(0.5));
+      const shape = grownOf(c, f);
       let past = 0;
       let kept = 0;
       for (const [x, y] of places(c)) {
