@@ -13,7 +13,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { atan2 } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
-import type { AnyShape, SimEvent, State, Vec, WeaponShape } from '../../../src/sim/contract/index';
+import type { AnyShape, Overlay, SimEvent, State, Vec, WeaponShape } from '../../../src/sim/contract/index';
 import { aimAngle, aimWay, angleOfWay } from '../../../src/scenes/level/aim';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import {
@@ -366,6 +366,42 @@ describe('(c) the quiet mark of his facing', () => {
         }
       }
     }
+  }, AIM_TEST_MS);
+
+  it('is shown where the bar under his mount is shown and hidden where it is hidden (addendum 036, rule 8): none in the death moment, none while the Revive prompt is up, there under a level-up hand; the player\'s choice of the bar does not take it', () => {
+    paintTheMark();
+    const up = NOT_LEVEL[0]![1];
+    const one = (model: SceneModel, state: State): number => marks(copy(model.list(state, 0))).length;
+    // The death moment: the run ended by death (the rules' own word), and no health left.
+    for (const hp of [0, 1] as const) {
+      const { state, model, events } = begin();
+      ride(state, up);
+      state.rider.hp = state.rider.maxHp * hp;
+      model.tick(state, events);
+      expect(one(model, state), `alive, health ${hp}`).toBe(hp > 0 ? 1 : 0);
+      state.run.end = { route: 'death', tick: state.clock.tick, bankedGold: 0, runLevel: state.xp.level, kills: state.stats.kills };
+      expect(one(model, state), `the death moment, health ${hp}`).toBe(0);
+    }
+    const { state, model, events } = begin();
+    ride(state, up);
+    model.tick(state, events);
+    // RED CONTROL: riding, with no overlay, it is there.
+    expect(one(model, state)).toBe(1);
+    // The Revive prompt, as the rider's rules lay it (src/sim/rider/index.ts).
+    const prompt: Overlay = { kind: 'revive', inputFrom: state.run.gateTick };
+    state.run.overlay = prompt;
+    expect(one(model, state), 'the Revive prompt').toBe(0);
+    state.run.overlay = null;
+    expect(one(model, state), 'the prompt closed').toBe(1);
+    // A level-up hand, as the cards' rules lay one, with no card: the field stands under it, the mark with it.
+    const hand: Overlay = { kind: 'hand', handNo: state.xp.level, level: state.xp.level, cost: state.xp.level, cards: [], inputFrom: state.run.gateTick, banishAsk: null, op: state.run.gateTick };
+    state.run.overlay = hand;
+    expect(one(model, state), 'a level-up hand').toBe(1);
+    state.run.overlay = null;
+    // The player's Health bar under mount, off: the bar's own setting, no setting of the mark (rule 8: "No setting for the player is added").
+    model.setMountHealthBar(false);
+    expect(one(model, state), 'the bar off by the player').toBe(1);
+    model.setMountHealthBar(null);
   }, AIM_TEST_MS);
 
   it('RED CONTROL: is not listed where no painter of that very look answers', () => {
