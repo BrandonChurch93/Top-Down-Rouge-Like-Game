@@ -13,7 +13,7 @@ Breakers lane stays way B and carries no word; I rule by eye after your sheet." 
 sheet line; it holds main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 and the facing blade's row f13b9832, whose eleven
 names the data does not hold yet). NOTHING IS WIRED: no painter calls the child.
 
-REMADE 10:31 PM MT (the sheets mailed at 10:26 PM MT did not say it): THE SHEETS ARE HAND-SET, and each now says
+REMADE 10:30 PM MT (the sheets mailed at 10:26 PM MT did not say it): THE SHEETS ARE HAND-SET, and each now says
 so in its head: the lane, the Ogre and the rider are laid into the page's state by hand, no rules run; the left
 column is the game's painter on that state. The cells are the same stills; the head's words alone changed (and
 with them each sheet's height and name). SIGNS A's word (cards_chests_builder, 10:29 PM MT): "change the row of
