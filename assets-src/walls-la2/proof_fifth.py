@@ -55,8 +55,8 @@ SCRATCH_R = os.path.join(ROOT, 'out', 'work', 'floors', 'la2', 'side-right-scrat
 STILLS = side.STILLS                         # the fourth sheet's two windows, so that BEFORE is that sheet's
 STILLS_R = (('wide', 'Computer 16:9', 'the upper right corner', 7.0, 1),
             ('phoneUpright', 'Upright phone 9:19.5', 'the right wall', 5.0, 0))
-PHONE_ROWS, PHONE_UP_L = 1100, side.PHONE_UP_L      # rows of the phone still shown (the fourth sheet showed more; the page must stay under the bound of bytes)
-WIDE_BEFORE, WIDE_AFTER, WIDE_RIGHT, PHONE_COLS = 540, 720, 720, 460     # columns shown of each still, from its wall
+PHONE_ROWS, PHONE_UP_L = 960, side.PHONE_UP_L      # rows of the phone still shown (the fourth sheet showed more; the page must stay under the bound of bytes)
+WIDE_BEFORE, WIDE_AFTER, WIDE_RIGHT, PHONE_COLS = 500, 680, 680, 440     # columns shown of each still, from its wall
 T = "Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, fifth sheet"
 
 
