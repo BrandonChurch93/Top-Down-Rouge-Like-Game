@@ -1,10 +1,14 @@
 // THE PATH OF A BOLT OF SEVERAL PIECES on the picture's seam (the lead's ruling of Dec 6, 2026, 1:00 PM MT,
 // point 5; src/contracts/world.ts lent by name at 1:04 PM MT for this ONE word; the scene builder's
-// sentence of 1:00 PM MT and his (A) of 1:05 PM MT): `WorldItem.path`, the middle line of the one drawn
+// sentence of 1:00 PM MT and his (A) of 1:05 PM MT): `WorldItem.boltPath`, the middle line of the one drawn
 // thing as places on the ground, x then y, from the bow's mouth through each joint once to the bolt's far
 // tip. Held here: the word's form (by tsc too), its sentence, and the raw list the rules' side gives the
 // scene (piecePathOf of src/sim/contract/pieces.ts: the pieces' own ends, each joint once). The scene's
 // fill and the painters' reading are held by their own tests. No number of the game is typed.
+// THE NAME (1:13 PM MT, a fault of mine found by tsc before any hand-in): the word was first typed `path`,
+// the scene builder's name. That name is already read off the type as another list: the fox's dust trail
+// (src/world/marks/trail.ts: `path`, the places { x, y } the Runner will stand on), and two of the trail's
+// tests stopped compiling. So the bolt's word has a name of its own, and `path` stays untyped as it was.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -28,6 +32,10 @@ const PLACE = ['x', 'y'] as const;
 type PathOf = (pieces: readonly Hazard[]) => number[] | null;
 /** The reader this file is about, taken by name so that the file runs where it is not yet. */
 const piecePathOf = (contract as unknown as { piecePathOf: PathOf }).piecePathOf;
+
+/** The word's name, and the name it must not take: the trail's. */
+const WORD = 'boltPath';
+const TAKEN = 'path';
 
 /** A bolt's item as the scene lists it, with no path: a thing of one piece. */
 const bolt: WorldItem = {
@@ -72,34 +80,34 @@ function bent(f: Fixture): Hazard[] {
   return made;
 }
 
-describe('WorldItem.path: the middle line of a bolt of several pieces', () => {
+describe('WorldItem.boltPath: the middle line of a bolt of several pieces', () => {
   it('it is optional: an item of one piece has none and is drawn as it was', () => {
-    expect('path' in bolt).toBe(false);
-    expect(bolt.path).toBeUndefined();
+    expect(WORD in bolt).toBe(false);
+    expect(bolt.boltPath).toBeUndefined();
   });
 
   it('it is a list of places, x then y: n pieces say n + 1 places, and the way flown is a length along it', () => {
     const list = [0, 0, BODY, 0, BODY, BODY, BODY + BODY, BODY];
-    const item: WorldItem = { ...bolt, from: { x: list[0]!, y: list[1]! }, path: list, flown: BODY + BODY };
-    expect(item.path!.length).toBe((PIECES.length + 1) * PLACE.length);
-    expect(item.path!.length % PLACE.length).toBe(0);
-    expect([item.path![0], item.path![1]]).toEqual([item.from!.x, item.from!.y]);
-    expect(lengthOf(item.path!)).toBeCloseTo(BODY * PIECES.length);
-    expect(item.flown!).toBeLessThanOrEqual(lengthOf(item.path!));
+    const item: WorldItem = { ...bolt, from: { x: list[0]!, y: list[1]! }, boltPath: list, flown: BODY + BODY };
+    expect(item.boltPath!.length).toBe((PIECES.length + 1) * PLACE.length);
+    expect(item.boltPath!.length % PLACE.length).toBe(0);
+    expect([item.boltPath![0], item.boltPath![1]]).toEqual([item.from!.x, item.from!.y]);
+    expect(lengthOf(item.boltPath!)).toBeCloseTo(BODY * PIECES.length);
+    expect(item.flown!).toBeLessThanOrEqual(lengthOf(item.boltPath!));
   });
 
   it('a reader neither keeps nor changes it, and it may be absent (held by tsc)', () => {
-    const optional: undefined extends WorldItem['path'] ? true : false = true;
-    const numbers: NonNullable<WorldItem['path']> extends readonly number[] ? true : false = true;
+    const optional: undefined extends WorldItem['boltPath'] ? true : false = true;
+    const numbers: NonNullable<WorldItem['boltPath']> extends readonly number[] ? true : false = true;
     expect([optional, numbers]).toEqual([true, true]);
-    const item: WorldItem = { ...bolt, path: [0, 0, BODY, 0] };
+    const item: WorldItem = { ...bolt, boltPath: [0, 0, BODY, 0] };
     // @ts-expect-error the list is the scene's: a reader reads it and never writes it
-    item.path![0] = BODY;
-    expect(item.path![0]).toBe(BODY);
+    item.boltPath![0] = BODY;
+    expect(item.boltPath![0]).toBe(BODY);
   });
 
   it('the sentence says what the list is, in the scene builder\'s words, and where it comes from', () => {
-    const said = sentenceOver('src/contracts/world.ts', '  readonly path?: readonly number[] | undefined;');
+    const said = sentenceOver('src/contracts/world.ts', `  readonly ${WORD}?: readonly number[] | undefined;`);
     for (const bound of [
       'the middle line of the one drawn thing as places on the ground in L',
       'x then y, in the order the bolt flies it',
@@ -113,6 +121,24 @@ describe('WorldItem.path: the middle line of a bolt of several pieces', () => {
       'piecePathOf',
       'moves its two outer places out by the half breadth',
     ]) expect(said, bound).toContain(bound);
+  });
+
+  it('the name is the bolt\'s own: the seam types no `path`, the name the fox\'s trail reads as a list of places, and no painter or scene reads the bolt\'s word off the type', () => {
+    const seam = fs.readFileSync(path.join(ROOT, 'src/contracts/world.ts'), 'utf8');
+    const typed = (name: string): number => seam.split('\n').filter((line) => line.trimStart().startsWith(`readonly ${name}?:`)).length;
+    expect(typed(WORD), `lines that type ${WORD}`).toBe([WORD].length);
+    expect(typed(TAKEN), `lines that type ${TAKEN}`).toBe(0);
+    const offType = `{ ${WORD}?: unknown }`;
+    const readers: string[] = [];
+    const walk = (dir: string): void => {
+      for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+        const at = `${dir}/${e.name}`;
+        if (e.isDirectory()) walk(at);
+        else if (e.name.endsWith('.ts') && fs.readFileSync(path.join(ROOT, at), 'utf8').includes(offType)) readers.push(at);
+      }
+    };
+    for (const dir of ['src/world', 'src/scenes', 'src/app']) walk(dir);
+    expect(readers).toEqual([]);
   });
 
   it('the raw list of the rules\' side: piecePathOf says the first end of the first piece, then the last end of each piece, each joint once', () => {
