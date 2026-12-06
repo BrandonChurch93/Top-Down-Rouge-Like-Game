@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
-import { checkRows, fusionRow, still, weaponFixture } from './helper';
+import { checkRows, forward, fusionRow, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 type Fired = Extract<SimEvent, { type: 'weaponFired' }>;
@@ -37,7 +37,7 @@ const name = (c: Carried) => `${c.id}, ${c.row.label}`;
 /** The weapon alone, with one still foe ahead inside the aim's reach, for a whole span. */
 function carried(c: Carried): { fx: WeaponFixture; fired: Fired[] } {
   const fx = weaponFixture(c.id, c.row.rank, c.row.form);
-  still(fx, (settingNumber('aim_reach_nearest_L') / 2) * fx.state.rider.facing, 0);
+  still(fx, (settingNumber('aim_reach_nearest_L') / 2) * forward(fx).x, 0);
   return { fx, fired: watch(fx, span(fx)) };
 }
 
