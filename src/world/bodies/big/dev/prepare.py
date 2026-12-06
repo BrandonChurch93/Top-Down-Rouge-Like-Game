@@ -96,7 +96,26 @@ def cut_parent(folder, parent):
         out[kind] = {'file': rel, 'w': im.width, 'h': im.height, 'bytes': len(data), 'sha256': sha256(data)}
     return {'key': parent['key'], 'name': parent['name'], 'where': parent['where'], 'sheet': parent['sheet'],
             'blob': blob, 'seed': list(parent['seed']), 'box': [x0, y0, x1, y1], 'paintPx': int(len(rows)),
-            'margin': MARGIN, **out}
+            'margin': MARGIN, **out, **({'working': working_parent(parent['working'])} if parent.get('working') else {})}
+
+
+def working_parent(w):
+    """`parent.working`: the picture cut is no approved sheet but the plan's own WORKING painting of the giant itself
+    (lands 7 and 8: Round 5 drew their giants, and Brandon has not seen that round one by one). The kit's own lines
+    say what such a picture is and that its clean original is the one passed in; the approved sheet the takes are
+    passed for the style is named with it, and is an approved one."""
+    if not w['style'].startswith('references/approved/Dusk Knight - Approved - '):
+        raise SystemExit('the style sheet of a working parent is an approved sheet')
+    blob = git('rev-parse', 'HEAD:' + w['style']).decode().strip()
+    if blob != w['styleBlob']:
+        raise SystemExit(f"{w['style']} is blob {blob} in HEAD, the giant names {w['styleBlob']}")
+    return {'style': w['style'], 'styleBlob': blob, 'styleIs': w['styleIs'], 'round': w['round'],
+            'rule': quoted(*w['rule']), 'use': quoted(*w['use'])}
+
+
+def style_sheet(parent):
+    """The approved sheet a take is passed second: the parent's own, or a working parent's named style sheet."""
+    return parent['working']['style'] if parent.get('working') else parent['sheet']
 
 
 def sheet_words(n, body):
@@ -119,6 +138,12 @@ def who_words(body):
                 f"comes from (it is the {body['parent']['where']} figure): match its hand-painted "
                 "fantasy game-sprite style exactly, the same dark outline, the same fine painted detail and material textures, the "
                 "same colours and the same soft light from above.")
+    if body['parent'].get('working'):
+        # a giant the plan's working round drew (lands 7 and 8): image 2 is an approved sheet of another land, for the style alone
+        return (f"Image 1 is the character to draw, the {body['name']}: {it['who']} Image 2 is an approved style sheet of this "
+                f"same game ({body['parent']['working']['styleIs']}; draw none of its characters and nothing they wear or carry): "
+                "match its hand-painted fantasy game-sprite style exactly, the same dark outline, the same fine painted detail and "
+                "material textures and the same soft light from above.")
     return (f"Image 1 is the character to draw, the {body['name']}: {it['who']} Image 2 is the approved style sheet its kind "
             f"comes from (the regular {body['parent']['name']} is the {body['parent']['where']} figure): match its hand-painted "
             "fantasy game-sprite style exactly, the same dark outline, the same fine painted detail and material textures, the "
@@ -129,6 +154,23 @@ def look_prompt(body, take=1):
     # `lookAsked`: the words a take of the look was sent with, where the body's words have changed since (a take's
     # prompt stays as it was sent); a take it does not name is asked with the body's words as they stand.
     it = {**body['words'], **body.get('lookAsked', {}).get(take, {})}
+    if body['parent'].get('working'):
+        return '\n\n'.join([
+            f"Image 1 is this game's own working painting of the {body['name']}, a giant enemy of a 2D video game. Image 2 is an "
+            f"approved sheet of the same game ({body['parent']['working']['styleIs']}), and image 3 is one giant cut from it: how "
+            "this game paints its giants, with a heavy build and fine detail, a dark ink outline and a soft light from above. Do "
+            "not copy the characters of images 2 and 3 and nothing they wear or carry.",
+            f"Draw one single figure, alone, on a fully transparent background, in a square picture: the {body['name']}, the same "
+            f"character as image 1, painted anew. {it['look']} It is the same character as image 1: the same kind, the same "
+            "colours and the same materials, with the same fine painted detail everywhere.",
+            f"The whole figure is in the picture from the top of it to {it.get('foot', 'its feet')}, as large as the picture allows with a clear empty "
+            "margin all round; it faces right, in the three-quarter side view of image 1, seen from the game's camera, above and "
+            "looking steeply down. Match the drawing of images 1 and 2 exactly: bold crisp dark ink outline, strong colour blocks, "
+            "fine high-definition painted detail, soft shading lit from above.",
+            it['gear'],
+            "Transparent background everywhere outside the figure: no ground, no floor, no cast shadow, no dust, no glow around the "
+            "figure, no falling leaves, no drops, no second figure, no rider, no text, no letters, no numbers, no labels, no frames, "
+            "no borders."])
     return '\n\n'.join([
         f"Image 1 is the regular {body['parent']['name']} of a 2D video game, cut from its approved sheet, image 2 (it is the "
         f"{body['parent']['where']} figure there). Image 3 is how this same game paints a giant of one of its regulars: a figure "
@@ -224,7 +266,7 @@ def prepare(body, folder):
         raise SystemExit('a gait is one of ' + ', '.join(GAITS))
     prompts, takes, seen, again = {}, [], set(), []
     look = {'file': 't1_look', 'piece': 'look', 'figures': 1, 'keys': [], 'aspect_ratio': '1:1',
-            'passedIn': [parent['crop']['file'], parent['sheet'], EN3_GIANT],
+            'passedIn': [parent['crop']['file'], style_sheet(parent), EN3_GIANT],
             'what': f"the {body['name']}'s own painting, alone: the reference pose of every sheet after it"}
     drawn = bool(body.get('drawn'))
     kept_look = None if drawn else cut_look(folder, body['parent'])
@@ -261,7 +303,7 @@ def prepare(body, folder):
             prompts[later] = text + '\n\n' + words
             again.append({'file': later, 'piece': piece['piece'], 'take': number, 'adds': words})
         takes.append({'file': file, 'piece': piece['piece'], 'figures': n, 'keys': keys, 'aspect_ratio': '16:9',
-                      'passedIn': [parent['crop']['file'] if drawn else kept_look['file'] if kept_look else '<the crop of the kept look>', parent['sheet']],
+                      'passedIn': [parent['crop']['file'] if drawn else kept_look['file'] if kept_look else '<the crop of the kept look>', style_sheet(parent)],
                       'what': piece['what'],
                       'card': [quoted(*c) if len(c) == 3 else quoted(card['file'], *c) for c in piece['card']],
                       **({'calKey': piece['calKey']} if piece.get('calKey') else {}),
@@ -411,20 +453,24 @@ def recipe(body, plan, prompts, folder):
             by_clip.setdefault(re.sub(r'-\d+$', '', k), []).append(k)
     out = []
     a = out.append
-    a(f"# Recipe: the {body['name']} (`{body['id']}`, {p['key'] + ' of the approved sheet' if plan['drawn'] else 'the giant of ' + p['key']}, {body['landName']}), {'prepared up to the take' if not plan['made'] else 'in takes'}\n")
+    # `work`: the parent is the plan's own working painting of the giant itself, not an approved sheet (lands 7 and 8)
+    work = p.get('working')
+    cuts = (f"The two pictures of `passed-in/` cut off {p['key']} are cuts of a WORKING picture of the plan ({work['round']}), not an approved one, by script, not made ones."
+            if work else "The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones.")
+    a(f"# Recipe: the {body['name']} (`{body['id']}`, {p['key'] + ' of the approved sheet' if plan['drawn'] else p['key'] + ' of ' + work['round'] + ', a working picture of the plan' if work else 'the giant of ' + p['key']}, {body['landName']}), {'prepared up to the take' if not plan['made'] else 'in takes'}\n")
     a(f"Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder through `src/world/bodies/big/dev/prepare.py`; edit those, not this file. Every claim below is MEASURED on the files of this folder and on the plan's lines it cites, unless it says otherwise.\n")
     made = plan['made']
     allowed = "Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops."
     if not made:
-        a(f"**STATE: PREPARED UP TO THE TAKE. No picture of this body is generated and no take is made: 0 takes.** {allowed} The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. {SENTENCE}\n")
+        a(f"**STATE: PREPARED UP TO THE TAKE. No picture of this body is generated and no take is made: 0 takes.** {allowed} {cuts} {SENTENCE}\n")
     elif not plan.get('built'):
-        a(f"**STATE: IN TAKES. {len(made)} of the {len(takes)} planned takes made ({', '.join(sorted({m['piece'] for m in made}))}); {sum(1 for m in made if m['kept'])} kept as working pictures, none approved: what Brandon has not seen is not approved. No key is cut and no `part.json` stands, so the game draws the scene's stand-in for this body.** {allowed} The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. {SENTENCE}\n")
+        a(f"**STATE: IN TAKES. {len(made)} of the {len(takes)} planned takes made ({', '.join(sorted({m['piece'] for m in made}))}); {sum(1 for m in made if m['kept'])} kept as working pictures, none approved: what Brandon has not seen is not approved. No key is cut and no `part.json` stands, so the game draws the scene's stand-in for this body.** {allowed} {cuts} {SENTENCE}\n")
     else:
         b = plan['built']
         want = len(plan['keys'])
-        a(f"**STATE: BUILT. {len(made)} takes made, {sum(1 for m in made if m['kept'])} kept; {b['keys']} of the {want} keys cut from {len(b['sheets'])} kept sheets by `src/world/bodies/big/dev/build.py`, and `part.json` stands ({', '.join(f'{c} {n}' for c, n in b['clips'].items())}). WORKING PICTURES, none approved: what Brandon has not seen is not approved.** The reference pose of every sheet is the approved painting; the keys are the tool's. {allowed} The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. {SENTENCE}\n")
+        a(f"**STATE: BUILT. {len(made)} takes made, {sum(1 for m in made if m['kept'])} kept; {b['keys']} of the {want} keys cut from {len(b['sheets'])} kept sheets by `src/world/bodies/big/dev/build.py`, and `part.json` stands ({', '.join(f'{c} {n}' for c, n in b['clips'].items())}). WORKING PICTURES, none approved: what Brandon has not seen is not approved.** The reference pose of every sheet is the approved painting; the keys are the tool's. {allowed} {cuts} {SENTENCE}\n")
     a("## What is here\n")
-    a(f"- `passed-in/{os.path.basename(p['cut']['file'])}` ({p['cut']['w']}x{p['cut']['h']}, {p['cut']['bytes']:,} bytes, sha256 `{p['cut']['sha256']}`): {'the ' + p['name'] + ' itself' if plan['drawn'] else 'the regular ' + p['name']} ({p['key']}, the {p['where']} figure) cut off the approved sheet `{p['sheet']}` (git blob {p['blob']}) by the sheet's own alpha: the one island of paint above alpha {ALPHA_MIN} that holds the point {tuple(p['seed'])}, its box {tuple(p['box'])}, {p['paintPx']:,} px of paint. No colour is changed.")
+    a(f"- `passed-in/{os.path.basename(p['cut']['file'])}` ({p['cut']['w']}x{p['cut']['h']}, {p['cut']['bytes']:,} bytes, sha256 `{p['cut']['sha256']}`): {'the ' + p['name'] + ' itself' if plan['drawn'] or work else 'the regular ' + p['name']} ({p['key']}, the {p['where']} figure) cut off {'the clean original of the plan`s working picture'.replace('`', "'") if work else 'the approved sheet'} `{p['sheet']}` (git blob {p['blob']}) by the sheet's own alpha: the one island of paint above alpha {ALPHA_MIN} that holds the point {tuple(p['seed'])}, its box {tuple(p['box'])}, {p['paintPx']:,} px of paint. No colour is changed.")
     a(f"- `passed-in/{os.path.basename(p['crop']['file'])}` ({p['crop']['w']}x{p['crop']['h']}, {p['crop']['bytes']:,} bytes, sha256 `{p['crop']['sha256']}`): the same cut laid on white with a margin of {MARGIN} px, the first picture passed in on {'every sheet' if plan['drawn'] else 'the take of the look'}.")
     if plan.get('detail'):
         d = plan['detail']
@@ -448,6 +494,8 @@ def recipe(body, plan, prompts, folder):
     a(f"`{plan['card']['file']}` l.{plan['card']['from']} to l.{plan['card']['to']}. The giant of the land's {body['giantOf']}. " + (
         f"Its picture is {p['key']}, approved and drawn ({cite(plan['drawnBy'])}): the look is Brandon's approved painting, no take is made of it, and every sheet is passed that painting, cut off its sheet, as its reference pose.\n"
         if plan['drawn'] else
+        f"The plan's own painting of this giant is {p['key']} of {work['round']}: a WORKING picture, not an approved one ({cite(work['rule'])}; {cite(work['use'])}). The card: \"{plan['toDraw']['quote']}\" (l.{plan['toDraw']['line']}). The first take (the look) paints the giant anew from that painting, and every sheet after it is passed the kept look as its reference pose; whether the plan's painting or the take stands as the look is the lead's to say, on one sheet that shows both.\n"
+        if work else
         f"Parent {p['key']}, approved; the card: \"{plan['toDraw']['quote'] if plan.get('toDraw') else 'parent art is not a drawn giant'}\"{' (l.' + str(plan['toDraw']['line']) + ')' if plan.get('toDraw') else ''}, so the giant's own painting is the first take (the look), and every sheet after it is passed the kept look as its reference pose.\n"))
     a("## The gait\n")
     g = plan['gait']
@@ -480,8 +528,8 @@ def recipe(body, plan, prompts, folder):
     if plan['drawn']:
         a(f"- Every sheet is passed, in this order: (1) `{folder}/{p['crop']['file']}`, the approved painting cut off its sheet and laid on white; (2) the approved sheet `{p['sheet']}`, whole. No rejected direction is passed, and no working picture.\n")
     else:
-        a(f"- The look is passed, in this order: (1) `{folder}/{p['crop']['file']}`; (2) the approved sheet `{p['sheet']}`, whole; (3) `{EN3_GIANT}`, the approved giant of EN3 cut off its sheet, as the one approved picture of a giant of a regular.")
-        a(f"- The look goes to Brandon before a sheet is asked for (a picture he must see). Each sheet is then passed (1) the kept look cut by its alpha and laid on white, " + (f"`{folder}/{plan['look']['file']}` ({plan['look']['w']}x{plan['look']['h']}, sha256 `{plan['look']['sha256']}`, cut of `{plan['look']['of']}`; paint on the tool's canvas edges, in px: " + ', '.join(f'{k} {v}' for k, v in plan['look']['paintOnEdge'].items()) + ')' if plan.get('look') else "as `passed-in/` of this folder will hold it") + f"; (2) the approved sheet. No rejected direction is passed, and no other working picture.\n")
+        a(f"- The look is passed, in this order: (1) `{folder}/{p['crop']['file']}`; (2) the approved sheet `{style_sheet(p)}`, whole{' (' + work['styleIs'] + ': the style alone, since no sheet of this land is approved)' if work else ''}; (3) `{EN3_GIANT}`, the approved giant of EN3 cut off its sheet, as the one approved picture of a giant of a regular.")
+        a(f"- The look goes to Brandon before a sheet is asked for (a picture he must see). Each sheet is then passed (1) the kept look cut by its alpha and laid on white, " + (f"`{folder}/{plan['look']['file']}` ({plan['look']['w']}x{plan['look']['h']}, sha256 `{plan['look']['sha256']}`, cut of `{plan['look']['of']}`; paint on the tool's canvas edges, in px: " + ', '.join(f'{k} {v}' for k, v in plan['look']['paintOnEdge'].items()) + ')' if plan.get('look') else "as `passed-in/` of this folder will hold it") + f"; (2) the approved sheet. No rejected direction is passed, and no other working picture" + (" than the plan's own painting of this giant, on the look" if work else "") + ".\n")
     a("## PICKS\n")
     a("- PICK (`kit/03-METHOD.md`, Bodies: keys by image generation with the body's approved picture passed in, one facing, each key alone on a ground the pack can cut by alpha): one sheet a clip, with the look asked first on every sheet as a figure of known size, so that a script brings every sheet to one scale (the way of the Keep's three big bodies).")
     if plan['drawn']:
@@ -490,7 +538,7 @@ def recipe(body, plan, prompts, folder):
         # a card with its own words that the giant is to be drawn (`toDraw`, lands 4 and 5) is quoted by them
         own = (f"`{plan['toDraw']['file']}` l.{plan['toDraw']['line']}, \"{plan['toDraw']['quote']}\"" if plan.get('toDraw')
                else "this card's \"to be drawn independently at boss size, not upscaled\"")
-        a(f"- PICK (`game-plan/ENEMIES-bosses.md` l.623, \"each giant is a separate painting\"; {own}): the look is painted anew from the parent, and the keys from the look; no key of the regular is enlarged.")
+        a(f"- PICK (`game-plan/ENEMIES-bosses.md` l.623, \"each giant is a separate painting\"; {own}): the look is painted anew from {"the plan's working painting of the giant" if work else "the parent"}, and the keys from the look; no key of the regular is enlarged.")
     a(f"- PICK ({cite(plan['size'])}): {"the approved painting's" if plan['drawn'] else "the look's"} own length will stand for the class Giant's drawn length; the number is the plan's and is read from its table when `part.json` is made, not typed here.")
     a(f"- PICK ({cite(plan['apart'])}): the keys are whole painted keys moved by squash and tilt by code, as the Keep's three big bodies stand today (`kit/03-METHOD.md`, the named fallback, open until Brandon names the account's plan). The parts the card names as painted apart are NOT prepared as layers; that waits on the same answer.")
     for t in sheets:
