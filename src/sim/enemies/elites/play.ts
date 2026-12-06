@@ -12,7 +12,7 @@ import { catalogue, rosterChild } from '../../../data/index';
 import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
 import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, HazardShape, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
-import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
+import { bearing, dist, faceRider, hasRoom, inLesson, keysOf, linked, shapeTouches } from '../hand';
 import { ruleCap, ruleInPlay } from '../landrule';
 import { births, cardsOfElite, flight, lane, rect } from './cards';
 import type { Act, Card, Clear, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
@@ -905,11 +905,26 @@ function strikeBegins(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBa
     let called = false;
     if (body) {
       const child = idOf(card.summon.child, body.land);
+      // "Summoned adds called by an elite follow `ENEMIES-behaviours.md` Raise rules (Fodder, Walk, 0.60 s
+      // `ChildGrace`, zero experience, zero gold, zero chest" (ENEMIES-elites.md l.21; the Houndmaster's card
+      // keeps both, l.77): the module holds a summon's grace and its no pay by the key the Summoner's own hand
+      // sets on the bodies it adds (`ai.summon`: who called it and the tick its grace ends; ../summoner.ts,
+      // `bear`), and reads that key at a kill (paysNothing), at a touch (mayTouch) and in a Freeze (holdSummon).
+      // PICK (l.21 names the rule and no line names who holds it; D's yes of Dec 6, 2026, 11:49 AM MT, "the key
+      // written exactly as summoner.ts `bear` writes it"): the hand sets that key on each child it bears, with
+      // the card's own grace, takes its touch for the birth's tick as `bear` does, and holds the child's own
+      // cards back to the grace's end ("use touch and Hook only after 0.60 s grace on appearance",
+      // ENEMIES-behaviours.md l.369). To undo: the lines of `born` below but the two that were there.
+      const graceUntil = tick + ctx.ticks(eliteNumber(card.heading, 'childGrace_s'));
       for (const p of bag.spots) {
         const born = host.spawnChild(child, p, e);
         if (born) {
           bag.adds.push(born.id);
           called = true;
+          born.ai['summon'] = { by: e.id, graceUntil };
+          born.contact = false;
+          const cds = keysOf(born).cds;
+          if (Array.isArray(cds)) for (const [at, until] of cds.entries()) cds[at] = Math.max(until, graceUntil);
         }
       }
       // The births are over: what is left of the promise is given back (Host.promise, "a new one replaces it").

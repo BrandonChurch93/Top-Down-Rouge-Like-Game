@@ -1,0 +1,36 @@
+KIT 71, RED BEFORE THE CURE. Run alone at 10:53 AM MT, Dec 6, 2026, on agent/world-kit 63b296c84 with the test's new lines alone (no bind, no picture in the pack): npx vitest run tests/world/kit/ui_kit.face_inset.test.ts
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.face_inset.test.ts (8 tests | 1 failed) 9453ms
+   ❯ the flat face of a plate up and down, the word face_inset (KIT 65) (8)
+     ✓ the kit names the table, and it asks the eight plates of the order, each a plate of the register 7ms
+     ✓ asks the tall name plate of a boss as well, and at one width its flat face is higher than the short plate's 0ms
+     × asks the tall chest ribbon as well: the kept ribbon's width and caps, and every row it is higher is a row of its flat face 10ms
+     ✓ measured each on the very bytes the kit ships, and the register's row says what the table says 8ms
+     ✓ the middle of the flat face this file reads on the picture lies no more than 1 px from the middle the table says 1779ms
+     ✓ a table whose inset stands elsewhere than the picture's face fails the same reading 1700ms
+     ✓ refuses to ship a picture whose inset was measured at another size, and still gives the measure its pictures 4034ms
+     ✓ lays no inset in a build given other pictures than the kit ships 1911ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.face_inset.test.ts > the flat face of a plate up and down, the word face_inset (KIT 65) > asks the tall chest ribbon as well: the kept ribbon's width and caps, and every row it is higher is a row of its flat face
+AssertionError: expected [ 'chip', 'chip.selected', …(32) ] to include 'section.strip.iron.tall'
+ ❯ tests/world/kit/ui_kit.face_inset.test.ts:167:26
+    165|   it('asks the tall chest ribbon as well: the kept ribbon\'s width and…
+    166|     expect(table).toBeDefined();
+    167|     expect(table!.asked).toContain(TALL_RIBBON);
+       |                          ^
+    168|     const kept = parts[RIBBON]!;
+    169|     const tall = parts[TALL_RIBBON];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  17:52:50
+   Duration  11.99s (tests 80%, import 19%, transform 1%)
+

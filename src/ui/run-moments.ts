@@ -3,6 +3,7 @@
 // the app must keep. Pure: no page, no clock of the machine.
 import type { SimEvent, State, Tick } from '../sim/contract/index';
 import type { LessonFacts } from './binders/teach_captions';
+import type { HandMomentNow } from './hand-moment';
 import type { RunUi } from './flow';
 
 /**
@@ -41,6 +42,33 @@ export interface RunFacts {
    * Whether the first hand holds the tools' plate is the file's own (the binder reads it) and may be left out.
    */
   lesson?: Omit<LessonFacts, 'seen' | 'firstHandHoldsTools'> & { firstHandHoldsTools?: boolean };
+  /**
+   * THE PAUSE THAT SAYS WHY (the lead's ruling of Dec 6, 2026, 7:39 AM MT: "the loop hands the cause and the
+   * figure to the screen"): the Pause that stands was laid by the game itself for a frame longer than the
+   * plan's stall (game-plan/BALANCE-feel.md l.412), not by the player's press, nor by the window's focus.
+   * `seconds` is that frame's own length as the loop was handed it; `tick` the world's tick it stalled at.
+   * The app's alone (src/app/core.ts `frame`): no state of the rules. Null or absent: the Pause, if one
+   * stands, is not the game's own.
+   */
+  selfPause?: { seconds: number; tick: Tick } | null;
+  /**
+   * THE LEVEL UP MOMENT (kit/addenda/037, rule 9: "The moment ... is the app's ... The app counts the moment
+   * in the steps of the page's loop"): the frame of the open hand's moment, every part's share on it
+   * (./hand-moment.ts). The app's alone (src/app/core.ts): no state of the rules, in no save. Null or absent:
+   * no hand is open, or the app counts no moment (a still's page, a state bound by hand), and an open hand
+   * is drawn at rest, whole, as its layout holds it.
+   */
+  handMoment?: HandMomentNow | null;
+  /**
+   * A RESULTS SCREEN RISES (kit/addenda/043): how far the coming of Defeat or Victory is on this step, as
+   * shares of time gone, none to the whole and not eased: `dim` of `results_dim_s` (the ground between the
+   * field and the panel), `panel` of `results_panel_s` (the panel and all laid with it); under Reduce motion
+   * both of `results_reduce_motion_fade_s`, and `moves` false: no place changes (rule 6). Counted from the
+   * first step on which the screen stands (rule 1). The app's alone (src/app/core.ts): no state of the rules,
+   * in no save. Null or absent: no results screen stands, the rise has ended, or the app counts none (a
+   * still's page): the screen at rest, as its layout holds it. Drawn by src/ui/binders/results.ts `rise`.
+   */
+  resultsRise?: { dim: number; panel: number; moves: boolean } | null;
 }
 export type RunUiFacts = RunUi & RunFacts;
 

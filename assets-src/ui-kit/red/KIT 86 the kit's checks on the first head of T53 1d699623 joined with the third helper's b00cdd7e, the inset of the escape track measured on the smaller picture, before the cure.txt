@@ -1,0 +1,34 @@
+node pipeline/art/ui_kit.trim.mjs --check
+config: the approved pictures: NOT CHECKED. This is a sparse clone and 172 of the 172 files of references/approved/MANIFEST.sha256 are not checked out (0 checked, 0 differ). The hash check has not passed. On a machine that holds references/approved/ it checks every hash.
+config: paths the build has yet to make (3): references/cache/, references/items/, deliver/
+config: paths that are tracked and not checked out in this sparse clone (8): references/approved/contact-sheet-1.jpg, references/approved/contact-sheet-2.jpg, references/approved/contact-sheet-3.jpg, references/approved/contact-sheet-4.jpg, references/approved/contact-sheet-5.jpg, references/approved/contact-sheet-6.jpg, references/working/, references/SHEETS-PLAN.md
+config: files of references/approved/ that references/approved/MANIFEST.sha256 does not name, so no hash of theirs is checked (5): APPROVED.tsv, README.md, REJECTED.tsv, SETTLED-DIFFERENCES.md, keys.json
+config: numbers of the game in the config: searched for 1355 setting names of the plan as keys, none found. They are every setting that src/data/settings.json lists. 1 key shares its name with a setting and holds a word of the kit, no number: stack.language.
+config: the approved pictures: NOT CHECKED. This is a sparse clone and 172 of the 172 files of references/approved/MANIFEST.sha256 are not checked out (0 checked, 0 differ). The hash check has not passed. On a machine that holds references/approved/ it checks every hash.
+config: paths the build has yet to make (3): references/cache/, references/items/, deliver/
+config: paths that are tracked and not checked out in this sparse clone (8): references/approved/contact-sheet-1.jpg, references/approved/contact-sheet-2.jpg, references/approved/contact-sheet-3.jpg, references/approved/contact-sheet-4.jpg, references/approved/contact-sheet-5.jpg, references/approved/contact-sheet-6.jpg, references/working/, references/SHEETS-PLAN.md
+config: files of references/approved/ that references/approved/MANIFEST.sha256 does not name, so no hash of theirs is checked (5): APPROVED.tsv, README.md, REJECTED.tsv, SETTLED-DIFFERENCES.md, keys.json
+config: numbers of the game in the config: searched for 1355 setting names of the plan as keys, none found. They are every setting that src/data/settings.json lists. 1 key shares its name with a setting and holds a word of the kit, no number: stack.language.
+config: the approved pictures: NOT CHECKED. This is a sparse clone and 172 of the 172 files of references/approved/MANIFEST.sha256 are not checked out (0 checked, 0 differ). The hash check has not passed. On a machine that holds references/approved/ it checks every hash.
+config: paths the build has yet to make (3): references/cache/, references/items/, deliver/
+config: paths that are tracked and not checked out in this sparse clone (8): references/approved/contact-sheet-1.jpg, references/approved/contact-sheet-2.jpg, references/approved/contact-sheet-3.jpg, references/approved/contact-sheet-4.jpg, references/approved/contact-sheet-5.jpg, references/approved/contact-sheet-6.jpg, references/working/, references/SHEETS-PLAN.md
+config: files of references/approved/ that references/approved/MANIFEST.sha256 does not name, so no hash of theirs is checked (5): APPROVED.tsv, README.md, REJECTED.tsv, SETTLED-DIFFERENCES.md, keys.json
+config: numbers of the game in the config: searched for 1355 setting names of the plan as keys, none found. They are every setting that src/data/settings.json lists. 1 key shares its name with a setting and holds a word of the kit, no number: stack.language.
+trim: NOTE: kit/card.frame.default.png has a short run and its ends as the record cuts them, drawn at 1.7059 times that cut (3840 x 2160; banish_confirm/banish_carried_computer): the record's cut, not the trim's
+trim: FAULT: bar.escape.track: assets-src/ui-kit/faces/insets.json measured its inset on kit/bar.escape.track.png of 1271 x 80, and the kit ships kit/bar.escape.track.png of 1651 x 104 (run python3 assets-src/ui-kit/faces/inset.py)
+trim: 49 trimmed pictures and 7 pieces cut again, the largest drawn at 1.0000 times its cut; 5 painted again larger, the largest drawn at 1.0000 times its cut in a judged window; 110286 places the page gives a picture of the kit compared with them and with the record's
+exit 1
+
+redrawn/make.py --check; npm run kit -- --check; node pipeline/art/ui_kit.base_table.mjs --check; faces/inset.py --check; rims/make.py --check
+redrawn: 5 pictures, whole
+redrawn exit 0
+ui kit: FAULT: bar.escape.track: assets-src/ui-kit/faces/insets.json measured its inset on kit/bar.escape.track.png of 1271 x 80, and the kit ships kit/bar.escape.track.png of 1651 x 104 (run python3 assets-src/ui-kit/faces/inset.py)
+ui kit: FAULT: public/assets/ui/pack.json is not what the sources give now
+kit exit 1
+
+Node.js v20.20.2
+base exit 1
+FAULT bar.escape.track: insets.json says {"file": "kit/bar.escape.track.png", "sha256": "7503236a8aeef024d401a33243a071d0876ef89fd2179f6238f5144a7eb76d0a", "size": [1271, 80], "inset": [20, 14]}, the picture of the kit gives {"file": "kit/bar.escape.track.png", "sha256": "54f9423e33971283831c948f478
+35 insets checked, 1 faults
+inset exit 1
+pipeline/art/ui_kit.mjs builds with faults, the first: bar.escape.track: assets-src/ui-kit/faces/insets.json measured its inset on kit/bar.escape.track.png of 1271 x 80, and the kit ships kit/bar.esca

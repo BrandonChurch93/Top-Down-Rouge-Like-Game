@@ -1084,6 +1084,12 @@ describe('the last line of phase 2', () => {
     expect(g.summary2([{ id: 'M2', state: 'NOT BUILT' }], words).line).toContain(': NOT BUILT (1 red');
     expect(g.summary2([{ id: 'WALK', state: 'NOT GREEN' }], words).code).toBe(1);
     // A line not run (PLAY, whose proof another makes) is red and is named apart.
+    // A line this host could not measure truthfully is red and is named apart (the lead, Dec 6, 2026, 3:48 AM MT).
+    const unfit = g.summary2([{ id: 'M1', state: 'NOT MEASURED ON THIS HOST' }, { id: 'M3', state: 'PASS' }], words);
+    expect(unfit.code).toBe(1);
+    expect(unfit.line).toContain(': NOT GREEN (1 red of 2 lines); fail: none; not built: none; not green: none; not measured on this host: M1; pass: M3;');
+    expect(g.summary2([{ id: 'M1', state: 'NOT MEASURED ON THIS HOST' }, { id: 'M3', state: 'FAIL' }], words).line).toContain(': FAIL (2 red of 2 lines); fail: M3;');
+    expect(g.summary2([{ id: 'M1', state: 'PASS' }], words).line).not.toContain('not measured on this host');
     const notRun = g.summary2([{ id: 'M1', state: 'PASS' }, { id: 'PLAY', state: 'NOT RUN' }, { id: 'WALK', state: 'NOT GREEN' }], words);
     expect(notRun.code).toBe(1);
     expect(notRun.line).toContain('NOT GREEN (2 red of 3 lines); fail: none; not built: none; not green: WALK; not run: PLAY; pass: M1');
