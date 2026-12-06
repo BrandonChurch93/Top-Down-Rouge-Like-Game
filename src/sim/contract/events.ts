@@ -262,7 +262,10 @@ export type SimEventBody =
    * (the scene lays the ring with `size2` 0). The bed names a way that is no number of that span.
    * PICK (SOUND.md l.313 names the beat and no way): one optional number on this event, no second event
    * and no word of state. To undo: take the key out; nothing is hashed with it.
-   * Nobody writes it in this cut: the weapons' builder writes it in his own rev.
+   * The weapons' builder writes it on a stone's turn at a foe and at the box's edge; a return on a lone
+   * target tells none (his PICK at the beat, src/sim/weapons/rune_stones.ts). Read against the tree by
+   * tests/sim/contract/writers-named.test.ts:
+   * WRITER of weaponFired.way: `beatWay(` in src/sim/weapons/rune_stones.ts.
    */
   | { type: 'weaponFired'; slot: number; weapon: DataId; form: Slot['form']; beat: WeaponBeat; pos: Vec; last?: boolean; way?: number }
   /** W4: a status was laid on a body that did not hold it; sent on that tick only, by the weapons. `weapon` is what laid it. */
