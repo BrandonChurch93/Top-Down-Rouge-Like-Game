@@ -2,7 +2,7 @@
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
-import { CAP_ROW_NAMES, stepSeconds } from '../../sim/contract/index';
+import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
 import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
@@ -244,6 +244,37 @@ export interface DrawItem {
    */
   hole: { x: number; y: number; x2: number; y2: number; size: number; size2: number; angle: number } | undefined;
   /**
+   * kind hazard, ON A MARK'S LINE ALONE (the second listing, `line` true): what cuts the line's paint
+   * (src/contracts/world.ts, WorldItem.paintCut, `boxes`): the walls of a walled map that the grown mark
+   * reaches, each as the scene draws it (model.ts, mapWalls: the wall's own item, its inner side on the
+   * bound's line and all of it outside, as deep as the view shows past its face), said as the contract says a
+   * capsule: `x`, `y` and `x2`, `y2` its spine's two ends, `size` its radius, `size2` half the spine and the
+   * radius, `angle` the spine's way. The lead's ruling of Dec 6, 2026, 12:02 AM MT: "the pale line is cut at
+   * a maps wall as the paint is"; its word of 12:04 AM MT: "the boxes go on the LINES item alone, so no pixel
+   * of any paint moves" (a wall's picture hides the paint past the bound; the line is listed over the walls
+   * and nothing hid it). The contract's clause for it: world.ts, over `line` (the contract's builder's
+   * 479bae98: the second listing may carry the map's walls as more boxes that the first does not).
+   * Undefined: on a first listing, on every other kind, and on a line no wall of the map reaches. No `ring`
+   * and no `wedges` are said: the rest of that word (kit/REQUESTS.md R95) is not filled by the scene yet.
+   * The object and its list are the model's own, used again at the next picture: read, never kept.
+   */
+  paintCut: WorldItem['paintCut'];
+  /**
+   * kind enemy, ON A BOSS'S PART ALONE (the form `part`), living or dead: HOW THE PART STANDS, as the rules
+   * say it (src/sim/contract/types.ts, Enemy.stand, T51: `how` one of 'planted', 'held', 'lie'; `since` the
+   * tick it came to stand so; `until`, on a lying part alone and once known, the tick it stands again). The
+   * lead's order of Dec 6, 2026, 12:48 AM MT: "hand the word on to the painter". On a living part it is the
+   * state's own object, read at the picture and not kept; on a dead part (`deadAt`) the word as it stood at
+   * the last tick the scene saw the part alive. Undefined on a part whose maker says nothing (its painter
+   * shows it as before the word) and on every other item.
+   * The contract's key for it: src/contracts/world.ts, WorldItem.stand (the contract's builder's a11d416a,
+   * and 6b6654e5 for the dead part: "a dead part's item keeps the word of its last living tick", the scene's
+   * no of Dec 6, 2026, 1:08 AM MT to the first reading, for a painter "keeps no memory of how it stood" and
+   * a standard that LAY on the step its boss was killed would else be drawn standing, to fall a second
+   * time). To undo that half: model.ts, layDead, the one line that hands it on, and the contract's sentence.
+   */
+  stand: WorldItem['stand'];
+  /**
    * kind hazard: THE LINE (kit/REQUESTS.md R123; src/contracts/world.ts, WorldItem.line; the lead's rulings
    * of Dec 4, 2026, 4:36 and 4:57 PM MT): true on a danger mark's SECOND item and on it alone, the one the
    * model lists after the last body's things and before the first health mark (model.ts, list; isLined).
@@ -366,7 +397,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
   };
 }
 
@@ -916,6 +947,8 @@ export const WEAPON_SHAPE_PHASES = ['tell', 'armed', 'live'] as const satisfies 
 export const CHARGE_LOOK = 'unbroken_charge';
 /** The Knight's Lance: the look of its shapes, the weapon's id (src/sim/weapons/knight_lance.ts). */
 export const LANCE_LOOK = 'knight_lance';
+/** The Frost Horn: the look of its shapes, the weapon's id (src/sim/weapons/frost_horn.ts), plain and evolved alike. */
+export const HORN_LOOK = 'frost_horn';
 export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
 export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
 export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
@@ -933,6 +966,22 @@ export function isChargeShield(it: { look: string; shape?: string | undefined })
  * one tick, on the very ticks a burst born on its tick is (standin-style.ts, LIFE_S.burst).
  */
 export const SHAPE_KEPT_S = 0.1;
+
+/**
+ * The longest whole life, in ticks, of a weapon's shape that is a SHORT SHOW of the rules: one the scene lets
+ * run out on its own clock where the world stands (model.ts, shapes; the effects' painter's ask of Dec 6,
+ * 2026, 1:13 AM MT, ruled by the lead at 1:12 AM MT: "the scene lets a short show of the rules run out on its
+ * own clock while the hand is open"). A longer shape is a thing that stands in the world (a snare, a pool, a
+ * burning path) and stands with it.
+ * PICK (the ruling says "short" and names no length; game-plan/BALANCE-feel.md l.537, `card_input_delay_s`,
+ * "Guard delay before level-up card buttons accept input"): the time a hand takes no pick in, at the plan's
+ * start value, so a show this short has always run out whole before a hand can close and nothing of it is
+ * left to come back. The data's value is read, never the player's own choice of the setting: no setting of
+ * the player's changes what is drawn. To undo: another named length here.
+ */
+export function shortShowTicks(): number {
+  return ticksOf(settingNumber('card_input_delay_s'));
+}
 
 /**
  * The role word of a lord's fight (src/sim/contract/types.ts, BossFight.role: "a lord fills 'lord'"; the
@@ -1205,6 +1254,15 @@ export type RingLook = (typeof RING_LOOK_WORDS)[number];
  */
 export const RINGS_OF_A_TAKE: readonly RingLook[] = ['gem', 'pickup'];
 /**
+ * The rings that lie on the ground under the marks: the Level Up ring (the event `levelEarned`; the lead's
+ * ruling of Dec 6, 2026, 1:12 AM MT, on the effects' painter's ask: "THE RING UNDER THE BODIES, hard inner
+ * edge and soft outer: YES ... the ring is an item on the ground under every body and above the floor; a
+ * danger mark is never covered by it (it lies under every hazard's fill, as the War Banner's rally does)").
+ * Its kind and look are what they were, `ring` and `level`: its place in the list alone moved (model.ts,
+ * list), from over the knight to the floor, under every hazard's fill and under every body.
+ */
+export const RINGS_UNDER_THE_MARKS: readonly RingLook[] = ['level'];
+/**
  * The list as other parts read it, typed as words. STOPGAP: the effects' painter's test
  * (tests/world/effects/rings.test.ts l.55) compares each word of this list with `riderHit`, the ring this
  * scene laid at the knight's hit until addendum 012's rule 7 took it off the floor; strict tsc refuses that
@@ -1325,12 +1383,19 @@ export function isGroundShape(look: string): boolean {
  * its thrust: the fusion's lane is the Lance's own, rooted at the same place the same way,
  * src/sim/weapons/unbroken_charge.ts). The Sunder's burst and the Charge's wave are circles at the lane's far
  * end and stay over him. To undo: drop the row.
+ *
+ * AND THE FROST HORN'S CONE (the lead's ruling of Dec 5, 2026, 11:55 PM MT: "Frost Horns cone joins the shapes
+ * under the knight in T51, yes"): the Horn's sector, plain and evolved (one look), live and kept alike. The
+ * rules root the cone at his place on the ground (src/sim/weapons/frost_horn.ts) about the way he rides:
+ * ridden up the screen it lay over his whole picture. It rests on that word and on no plan line. To undo:
+ * drop the row.
  */
 export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   ['mutation_steel', 'circle'],
   ['mutation_frost', 'sector'],
   [LANCE_LOOK, 'capsule'],
   [CHARGE_LOOK, 'capsule'],
+  [HORN_LOOK, 'sector'],
 ];
 
 /**

@@ -7,18 +7,20 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
-  STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
+  STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
+import { hazardLookParts } from './kinds';
 import type { BlastBody, DeadBody } from './bodies';
-import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
-import { figureTopOver, laidBoxOf, laidStrongest, topOver, turnedBoxOf } from './measure';
+import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
+import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, lowUnder, topOver, turnedBoxOf } from './measure';
 import type { LaidBox } from './measure';
+import type { WorldPainter } from '../../contracts/world';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
 import { ShotFlights } from './shot-flights';
@@ -37,7 +39,7 @@ import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds,
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
 import { markOutsetL } from './in-mark';
-import { aimAngle, aimWay, angleOfWay } from './aim';
+import { aimAngle, angleOfWay } from './aim';
 import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
@@ -205,6 +207,14 @@ interface Standing { so: Solid; anchor: number; g: GiveWay; laid: boolean }
 /** A box on the ground, in L, y down the screen. */
 interface Box { x0: number; y0: number; x1: number; y1: number }
 
+/** One wall of a walled map as a picture draws it (SceneModel.wallBodies): a long solid's body, its side's id (kinds.ts, MAP_WALL_IDS). */
+interface WallBody { id: number; stands: boolean; shown: boolean; x: number; y: number; hx: number; hy: number; r: number }
+function wallBody(id: number): WallBody {
+  return { id, stands: false, shown: false, x: 0, y: 0, hx: 0, hy: 0, r: 0 };
+}
+/** A box of a mark's paint cut, as the scene fills one (kinds.ts, DrawItem.paintCut, `boxes`). */
+type PaintBox = { x: number; y: number; x2: number; y2: number; size: number; size2: number; angle: number };
+
 /** A box in hand: where bodyBox and knightBox answer (the model's own, used again at the next call). */
 const boxInFrame: Box = { x0: 0, y0: 0, x1: 0, y1: 0 };
 
@@ -279,6 +289,23 @@ const clamp01 = (t: number): number => (t < 0 ? 0 : t > 1 ? 1 : t);
 /** 1 for a mark that is laid under every other mark (the look `neutral`), 0 for the others. */
 function underMarks(h: Hazard): number {
   return isPlainNeutral(h) ? 1 : 0;
+}
+
+/**
+ * True while a screen stands that halts the field: the field's own numbers are cut at the step it opens
+ * (the lead's ruling of Dec 6, 2026, 2:51 AM MT, and his order of 3:02 AM MT, row 2; the red was a number
+ * of a hit listed under the Level Up hand, a chest's reveal, its evolve or fuse choice and its summary on
+ * the stored ride of land 1, for what was left of its life: tests/scenes/level/numbers-cut.test.ts).
+ * PICK (game-plan/systems/exact-rules.md l.193, I5 names the screens that halt the ride; the plan has no
+ * line for a number under one): every screen of the rules (state.run.overlay: the Level Up hand with its
+ * Banish prompt, the chest in every stage, the Revive prompt) and Pause (state.run.pause) are such a
+ * screen; the window rule's freeze is not (no screen stands over the field there). A number cut does not
+ * come back when the field goes on. The lost-controller prompt and the evolution's reveal are the app's
+ * own layers and the state carries no word of them: the scene cannot see them (a need, named to the lead).
+ * To undo: this function gives false.
+ */
+export function numbersCut(state: State): boolean {
+  return state.run.overlay !== null || state.run.pause !== null;
 }
 
 export class SceneModel {
@@ -374,14 +401,40 @@ export class SceneModel {
    */
   private readonly shapesSeen = new Map<number, SeenShape>();
   private readonly shapeKept = ticksOf(SHAPE_KEPT_S);
+  /** The longest whole life of a short show of the rules, in ticks (kinds.ts, shortShowTicks). */
+  private readonly shortShow = shortShowTicks();
   /**
    * How many ticks a shape that left the rules' list is listed on: the scene's short time (SHAPE_KEPT_S); a
    * mutation line's circle of one tick, a burst's life less its own tick, so that it is listed on the very
    * ticks the burst of a death of its tick is (kit/REQUESTS.md R91, the lead's ruling of Dec 4, 2026, 7:51 AM
    * MT, the effects' painter's ask: "the blight's stain on the floor lasts as long as the splash on the dying
-   * body"). Counted in the rules' ticks as every kept shape is: where the world stands at a gate the burst's
-   * life runs on by the gate's ticks (stoodFor) and the kept shape's does not.
+   * body"). Counted on the scene's own clock, as the burst's life is: where the world stands at a gate both
+   * run on by the gate's ticks (shapes, "a short show of the rules").
    */
+  /**
+   * True for a SHORT SHOW of the rules: a weapon's shape that the scene lets run out on its own clock where
+   * the world stands (the effects' painter's ask of Dec 6, 2026, 1:13 AM MT, on the knight's stroke caught on
+   * the step a level is earned and hung behind the cards for the whole hand; the lead's ruling of 1:12 AM MT:
+   * "the scene lets a short show of the rules run out on its own clock while the hand is open"). Its `t`
+   * goes on by the gate's ticks, it ends, it is kept its kept time and is listed no more; when the world goes
+   * on it does not come back, and one the hand closed on halfway goes on from where the picture left it.
+   * A show is one whose END THE RULES HAVE TOLD and whose whole life is short (kinds.ts, shortShowTicks):
+   *  - its `until` lies ahead of the world's tick, or it was such a show a tick ago and its `until` stands
+   *    (its last tick); or it is a mutation line's circle of one tick (isLineFlash, R91, a reading the scene
+   *    holds already);
+   *  - never a shot in flight, and never a shape whose `until` is the world's tick with no word before it: a
+   *    thing that stands in the world (a ball, a smoke, a waiting shield) is written so on every tick, and it
+   *    stands with the world.
+   * PICKS: (a) every stand of the world, not the hand's alone, as the scene's own marks run (Effect): a
+   * pause and a prompt let it run out too; to undo, ask the gate's kind here. (b) NOT TOLD APART, a need of
+   * the contract's and no guess of mine: a show of ONE tick that is no line's circle (a burst, a thread, a
+   * beam's flash) is written `from: now, until: now`, as a standing thing's first tick is, so one caught on
+   * the step the world stops stands for the whole stand still.
+   */
+  private isShortShow(sh: WeaponShape, it: DrawItem, now: number, wasOne: boolean): boolean {
+    if (sh.flight === true || sh.until - sh.from >= this.shortShow) return false;
+    return sh.until > now || wasOne || isLineFlash(it);
+  }
   private keptAfter(it: DrawItem): number {
     // The Charge's shield is not kept on (kinds.ts, CHARGE_ARMED): it ends on the first tick the rules list it no more.
     if (isChargeShield(it)) return 0;
@@ -429,6 +482,21 @@ export class SceneModel {
   private readonly lordRing = { x: 0, y: 0, r: 0 };
   /** The depths of a walled map's four walls for the view that stands (kinds.ts, mapWallDepths): one object, filled anew a picture. */
   private readonly wallDepths = { x0: 0, x1: 0, y0: 0, y1: 0 };
+  /**
+   * The four walls of a walled map as this picture draws them (wallBodiesOf), in the order they are listed
+   * (kinds.ts, MAP_WALL_IDS: x0, x1, y0, y1): each a long solid's body (its middle, its half spine, its
+   * radius), whether the ground has that bound (`stands`) and whether the picture reaches past it (`shown`:
+   * the wall's item is then listed). Filled anew a picture.
+   */
+  private readonly wallBodies: WallBody[] = [wallBody(MAP_WALL_IDS.x0), wallBody(MAP_WALL_IDS.x1), wallBody(MAP_WALL_IDS.y0), wallBody(MAP_WALL_IDS.y1)];
+  /** The same four walls as a mark's line is told of them (kinds.ts, DrawItem.paintCut): each wall's box, filled anew a picture with its body. */
+  private readonly wallBoxes: PaintBox[] = this.wallBodies.map(() => ({ x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0 }));
+  /**
+   * What a line is handed, by WHICH walls cut it (a bit a wall, in the walls' order): one object for each
+   * choice of the four, its list the boxes of those walls in that order, made at its first use and used again
+   * at every picture (the boxes' numbers are the picture's; the lists never change).
+   */
+  private readonly lineCuts: ({ boxes: PaintBox[] } | undefined)[] = [];
   private ringDiedAt = -1;
   /** Where in the list of the picture being made the marks stand that are listed once more as their line (list; R123). */
   private readonly lined: number[] = [];
@@ -441,6 +509,12 @@ export class SceneModel {
    * same without the line").
    */
   markLine: boolean = MARK_LINE_LISTED;
+  /**
+   * Whether a mark's line is handed the map's walls that cut it (lineCutOf; the lead's ruling of Dec 6, 2026,
+   * 12:02 AM MT): the game never turns it. A dev page and a test do, for the picture as it was before the
+   * ruling beside the picture now (dev/line-wall.mjs).
+   */
+  lineWallCut = true;
   /** The rules' view at the last tick shown to the model and at the one before it: a picture lies between the two. */
   private viewNow: ViewAt | null = null;
   private viewBefore: ViewAt | null = null;
@@ -482,6 +556,8 @@ export class SceneModel {
   private used = 0;
   private out: DrawItem[] = [];
   private readonly bodies: Enemy[] = [];
+  /** The items of the bodies with a health mark in the picture being listed (list, the health marks): by a body's id, his own item as his painter is handed it. */
+  private readonly barBodies = new Map<number, DrawItem>();
   /** The parts laid by their bosses in the picture being listed (list, partsUnder): by a part's id, the body that holds it. */
   private readonly heldParts = new Map<number, Enemy>();
   /** The solids that stand in the picture being listed (kinds.ts, STANDING_SOLIDS): laid among the bodies, by their anchors. */
@@ -508,6 +584,13 @@ export class SceneModel {
    * Null, the game: over the bodies. A word of neither throws at the picture.
    */
   mountBarDev: string | null = null;
+  /**
+   * THE OTHER WAY OF A BAR OVER A BODY, for the dev page's clip alone (dev/bar-clip.mjs; the lead's order of
+   * Dec 6, 2026, 3:15 AM MT, point 2: "your pick beside the other way (never lifted, the sword crosses the
+   * bar)"): true, the bar holds its rest in every pose and is lifted for no picture. False, the game: lifted
+   * where a pose is drawn up into it (list, the health marks). Nothing of the game sets it.
+   */
+  barHeldDev = false;
   /** Whether the player shows the health bar under the mount (setMountHealthBar); the setting's start until it is handed. */
   private mountBarOn = mountBarAtStart();
   /** How many numbers the stack's cap let go since reset() (stackNumbers; the ruling's (b) and (d)). */
@@ -1012,6 +1095,9 @@ export class SceneModel {
       const blast = d.blast;
       if (blast) this.moments.blasted(d.enemyId, d.tick, d.pos.x, d.pos.y, blast.strikeUntil, blast.recoverUntil);
     }
+    // A boss's part that left with its killed boss (T51; bodies.ts, partsFell): kept as a dead body by the
+    // frame's record of its leaving, on the step of the kill, before the look below forgets the part.
+    this.moments.partsFell(state.departed);
     this.moments.tick(state);
     // The rider's turn: the tick his facing is another than at the tick before.
     const faces = state.rider.facing;
@@ -1132,7 +1218,10 @@ export class SceneModel {
     // Marks whose life is spent, flashes that ended.
     let kept = 0;
     const markTick = flashTick + this.stoodFor(state);
-    for (const fx of this.effects) if (markTick - fx.born < fx.life) this.effects[kept++] = fx;
+    // The field's own numbers are cut at the step a screen opens that halts the field (numbersCut): those
+    // of the steps before and those of the opening step's own hits. Every other mark runs its length.
+    const cut = numbersCut(state);
+    for (const fx of this.effects) if (markTick - fx.born < fx.life && !(cut && fx.kind === 'number')) this.effects[kept++] = fx;
     this.effects.length = kept;
     for (const [id, at] of this.flashAt) if (flashTick - at >= this.flashEveryLongest) this.flashAt.delete(id);
 
@@ -1156,14 +1245,24 @@ export class SceneModel {
       let seen = this.shapesSeen.get(sh.id);
       const follows = seen !== undefined && seen.tick === now - 1;
       const again = seen !== undefined && seen.tick === now;
+      const fresh = seen === undefined;
       if (!seen) {
-        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem() };
+        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem(), until: sh.until, runs: false, base: 0, left: -1 };
         this.shapesSeen.set(sh.id, seen);
       }
       const it = seen.item;
       const px = it.x;
       const py = it.y;
       shapeInto(it, sh);
+      if (fresh || !again) {
+        // A short show of the rules (shapes): its end is told and its whole life is short. Its clock begins
+        // at what the world has stood by now; a shape whose end the rules move begins anew at each move.
+        const runs = this.isShortShow(sh, it, now, seen.runs && seen.until === sh.until);
+        if (!runs || !seen.runs || seen.until !== sh.until) seen.base = this.stoodBefore + this.stoodFor(state);
+        seen.runs = runs;
+        seen.until = sh.until;
+      }
+      seen.left = -1;
       seen.sense = sweepSense(sh, aimAngle(state));
       if (follows) {
         seen.dx = it.x - px;
@@ -1174,7 +1273,11 @@ export class SceneModel {
       }
       seen.tick = now;
     }
-    for (const [id, seen] of this.shapesSeen) if (seen.tick > now || now - seen.tick > this.keptAfter(seen.item)) this.shapesSeen.delete(id);
+    for (const [id, seen] of this.shapesSeen) {
+      if (seen.tick > now || now - seen.tick > this.keptAfter(seen.item)) this.shapesSeen.delete(id);
+      // What the world had stood when the shape left the rules' list: its kept time is counted from there.
+      else if (seen.tick < now && seen.left < 0) seen.left = this.stoodBefore;
+    }
 
     // Where each hazard's tell began: the tick it was first seen. One that left is forgotten.
     const hazards = state.hazards;
@@ -1337,7 +1440,7 @@ export class SceneModel {
         // the event. To undo: one line.
         this.riderHitSafeUntil = state.rider.safetyUntil;
         // Against the way he rides, of any angle (aim.ts): along the field's width it is the number it was.
-        const way = aimWay(state);
+        const way = wayForward(state);
         this.riderHitAngle = ax !== 0 || ay !== 0 ? Math.atan2(ay, ax) : angleOfWay({ x: -way.x, y: -way.y });
         // By the hit's class, whoever deals it (kinds.ts, riderHitShakeL; game-plan/SOUND.md l.259).
         this.jolt(riderHitShakeL(this.shakeBy, e.class));
@@ -2185,26 +2288,102 @@ export class SceneModel {
    * `form`: the items' form; the walls themselves say none, their feet the foot's (wall-foot.ts, R116).
    */
   private mapWalls(b: Bounds, view: State['view'], cx: number, cy: number, hw: number, hh: number, form: string): void {
+    this.wallBodiesOf(b, view, cx, cy, hw, hh);
+    // The walls along y (a bound of x), then those along x over their ends.
+    for (const w of this.wallBodies) if (w.shown) this.mapWall(w.id, b, form, w.x, w.y, w.hx, w.hy, w.r);
+  }
+
+  /**
+   * The bodies of a walled map's walls for a picture (mapWalls says what each is; `wallBodies`), and each as
+   * a box of a mark's line (`wallBoxes`; src/contracts/world.ts, WorldItem.paintCut, `boxes`: a capsule has
+   * "`x`, `y` and `x2`, `y2` its spine's two ends, `size` = `r`, `size2` = half the spine and `r` ... and
+   * `angle` the spine's way"; the ends in `hole`'s order, the middle less the half spine first).
+   */
+  private wallBodiesOf(b: Bounds, view: State['view'], cx: number, cy: number, hw: number, hh: number): void {
     const d = mapWallDepths(b, view, this.wallDepths);
     const left = cx - hw;
     const right = cx + hw;
     const top = cy - hh;
     const bottom = cy + hh;
-    // The walls along y (a bound of x), then those along x over their ends.
+    const [wx0, wx1, wy0, wy1] = this.wallBodies as [WallBody, WallBody, WallBody, WallBody];
     const y0 = b.y0 ?? top - d.x0;
     const y1 = b.y1 ?? bottom + d.x1;
-    if (b.x0 !== null && left < b.x0) this.mapWall(MAP_WALL_IDS.x0, b, form, b.x0 - d.x0 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x0 / 2);
-    if (b.x1 !== null && right > b.x1) this.mapWall(MAP_WALL_IDS.x1, b, form, b.x1 + d.x1 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x1 / 2);
-    if (b.y0 !== null && top < b.y0) {
+    wx0.stands = b.x0 !== null;
+    wx0.shown = b.x0 !== null && left < b.x0;
+    if (b.x0 !== null) { wx0.x = b.x0 - d.x0 / 2; wx0.y = (y0 + y1) / 2; wx0.hx = 0; wx0.hy = (y1 - y0) / 2; wx0.r = d.x0 / 2; }
+    wx1.stands = b.x1 !== null;
+    wx1.shown = b.x1 !== null && right > b.x1;
+    if (b.x1 !== null) { wx1.x = b.x1 + d.x1 / 2; wx1.y = (y0 + y1) / 2; wx1.hx = 0; wx1.hy = (y1 - y0) / 2; wx1.r = d.x1 / 2; }
+    wy0.stands = b.y0 !== null;
+    wy0.shown = b.y0 !== null && top < b.y0;
+    if (b.y0 !== null) {
       const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y0);
       const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y0);
-      this.mapWall(MAP_WALL_IDS.y0, b, form, (x0 + x1) / 2, b.y0 - d.y0 / 2, (x1 - x0) / 2, 0, d.y0 / 2);
+      wy0.x = (x0 + x1) / 2; wy0.y = b.y0 - d.y0 / 2; wy0.hx = (x1 - x0) / 2; wy0.hy = 0; wy0.r = d.y0 / 2;
     }
-    if (b.y1 !== null && bottom > b.y1) {
+    wy1.stands = b.y1 !== null;
+    wy1.shown = b.y1 !== null && bottom > b.y1;
+    if (b.y1 !== null) {
       const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y1);
       const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y1);
-      this.mapWall(MAP_WALL_IDS.y1, b, form, (x0 + x1) / 2, b.y1 + d.y1 / 2, (x1 - x0) / 2, 0, d.y1 / 2);
+      wy1.x = (x0 + x1) / 2; wy1.y = b.y1 + d.y1 / 2; wy1.hx = (x1 - x0) / 2; wy1.hy = 0; wy1.r = d.y1 / 2;
     }
+    for (let i = 0; i < this.wallBodies.length; i++) {
+      const w = this.wallBodies[i]!;
+      const box = this.wallBoxes[i]!;
+      if (!w.stands) continue;
+      const half = Math.hypot(w.hx, w.hy);
+      box.x = w.x - w.hx;
+      box.y = w.y - w.hy;
+      box.x2 = w.x + w.hx;
+      box.y2 = w.y + w.hy;
+      box.size = w.r;
+      box.size2 = half + w.r;
+      box.angle = half > 0 ? Math.atan2(w.hy, w.hx) : 0;
+    }
+  }
+
+  /**
+   * WHAT CUTS A MARK'S LINE AT A MAP'S WALL (kinds.ts, DrawItem.paintCut; the lead's ruling of Dec 6, 2026,
+   * 12:02 AM MT: "the pale line is cut at a maps wall as the paint is"; its word of 12:04 AM MT: "the boxes
+   * go on the LINES item alone"). `first` is the mark's first listing as it stands; the walls are the
+   * picture's (wallBodiesOf, called by mapWalls before the lines are listed). Undefined where no wall of the
+   * map reaches the grown mark.
+   * Which walls: chosen by THE CIRCLE ABOUT THE GROWN MARK, as the contract's word says it
+   * (src/contracts/world.ts, WorldItem.paintCut: "the circle about the item's `x`, `y` whose radius is the
+   * grown mark's farthest reach from there. What cuts the paint is never left out; what lies clear of that
+   * circle is never listed"): a round mark's, a ring's and a sector's `size` and the plan's outset of the
+   * paint (game-plan/BALANCE-feel.md l.189); a lane's with round ends its length, its `size` and the outset;
+   * a lane's with square ends (its `x`, `y` lies on its middle line, half its spine from its middle) the way
+   * to its farther corners and the outset. Every wall the ground has whose body that circle reaches or
+   * touches, shown in the picture or not.
+   * NOT SAID (the rest of that word, kit/REQUESTS.md R95, its own row): the ring wall's face, the walls'
+   * shadow, a wall that stands among the solids of a field with no legal ground, and any of it on the first
+   * listing.
+   */
+  private lineCutOf(first: DrawItem): DrawItem['paintCut'] {
+    let reach = first.size + this.markOutset;
+    if (hazardLookParts(first.look).shape === 'capsule') {
+      const long = Math.hypot(first.x2 - first.x, first.y2 - first.y);
+      reach = (first.size2 > 0 ? Math.hypot(long / 2 + first.size2, first.size) : long + first.size) + this.markOutset;
+    }
+    let which = 0;
+    for (let i = 0; i < this.wallBodies.length; i++) {
+      const w = this.wallBodies[i]!;
+      if (!w.stands) continue;
+      // How far the mark's place is from the wall's body: from its spine, less its radius.
+      const len2 = w.hx * w.hx + w.hy * w.hy;
+      const along = len2 > 0 ? Math.max(-1, Math.min(1, ((first.x - w.x) * w.hx + (first.y - w.y) * w.hy) / len2)) : 0;
+      const gap = Math.hypot(first.x - (w.x + w.hx * along), first.y - (w.y + w.hy * along)) - w.r;
+      if (gap <= reach) which |= 1 << i;
+    }
+    if (which === 0) return undefined;
+    let cut = this.lineCuts[which];
+    if (!cut) {
+      cut = { boxes: this.wallBoxes.filter((_, i) => (which & (1 << i)) !== 0) };
+      this.lineCuts[which] = cut;
+    }
+    return cut;
   }
 
   private mapWall(id: number, b: Bounds, form: string, x: number, y: number, hx: number, hy: number, r: number): void {
@@ -2253,7 +2432,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined;
-    it.line = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined;
+    it.line = undefined; it.paintCut = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined;
     it.pose = undefined; it.poseSince = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -2326,6 +2505,7 @@ export class SceneModel {
     const flashNow = now + this.stoodBefore + this.stoodFor(state);
     this.used = 0;
     this.out.length = 0;
+    this.barBodies.clear();
     this.fightNow = state.boss;
     this.breaths.length = 0;
     this.listNow = now + a;
@@ -2647,6 +2827,14 @@ export class SceneModel {
     // layer (the manager's BUILD-47, point 4 (b)). The stain that stays is not this item: it is the line's
     // own shape, kept by `keptUntil` among the ground shapes. To undo: move this one line.
     for (const fx of this.effects) if (isSplash(fx)) this.effect(fx, flashNow, a, rx, ry);
+    // The Level Up ring (kinds.ts, RINGS_UNDER_THE_MARKS; the lead's ruling of Dec 6, 2026, 1:12 AM MT: "the
+    // ring is an item on the ground under every body and above the floor; a danger mark is never covered by
+    // it (it lies under every hazard's fill, as the War Banner's rally does)"): here, over the floor and
+    // what lies flat on it, before the first mark's fill. Its kind, look, place, size and time are as they
+    // were; it follows the knight still.
+    // PICK (the ruling names no order with a line's splash, the one other thing listed here): over the
+    // splash, a ring about the knight over a stain of a death. To undo: move this one line above the splash's.
+    for (const fx of this.effects) if (isRingUnderMarks(fx)) this.effect(fx, flashNow, a, rx, ry);
     // Each mark of rule 6 is listed once more as its line, after the bodies (below; R123, addendum 029): where
     // its items stand in the list is kept.
     const lined = this.lined;
@@ -2813,6 +3001,8 @@ export class SceneModel {
       // A body that died aloft says so (bodies.ts, DEAD_ALOFT: the lead's row of Dec 5, 2026, 6:00 PM MT):
       // its painter lets it fall from its flight, and one with no word died on the ground.
       if (d.air) it.state = DEAD_ALOFT;
+      // A part that died with its boss says how it stood (T51; bodies.ts, partsFell).
+      it.stand = d.stand;
       it.picture = this.pictureOf(state, d.form, d.id, fight);
       const flashed = this.flashAt.get(d.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
@@ -3035,6 +3225,10 @@ export class SceneModel {
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
       it.form = e.form;
+      // HOW A PART STANDS (T51; src/sim/contract/types.ts, Enemy.stand; the lead's order of Dec 6, 2026, 12:48
+      // AM MT, "hand the word on to the painter"): the rules' own word on a part's item, and on no other
+      // body's (the contract: "absent on every body that is no part").
+      if (e.form === PART_FORM) it.stand = e.stand;
       // A body faces the way its owner tells (Enemy.facing, src/sim/contract/types.ts l.541 to l.545).
       // PICK (the same lines, "Absent = not told: a reader takes the way it moves"; no line says what a body
       // that stands and is not told faces): not told, it faces the way it moves; one that stands faces the rider.
@@ -3045,7 +3239,10 @@ export class SceneModel {
       it.speed = Math.hypot(e.vel.x, e.vel.y);
       it.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       it.hitAt = this.moments.hitAtOf(e.id);
-      if (FORMS_WITH_HEALTH.includes(e.form)) it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
+      if (FORMS_WITH_HEALTH.includes(e.form)) {
+        it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
+        this.barBodies.set(e.id, it);
+      }
       const flashed = this.flashAt.get(e.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
       if (carries(e, FLAG.stunned, now)) it.flags |= FLAG.stunned;
@@ -3179,6 +3376,8 @@ export class SceneModel {
       const it = this.item('hazard', first.id, first.x, first.y, first.size);
       Object.assign(it, first);
       it.line = true;
+      // The walls of a walled map that cut the line (lineCutOf): on this listing alone.
+      if (bounds !== undefined && this.lineWallCut) it.paintCut = this.lineCutOf(first);
     }
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
@@ -3192,6 +3391,8 @@ export class SceneModel {
     // on the step the prompt closes"): the prompt is the rules' overlay of the kind `revive`, read on every
     // picture, nothing kept.
     const barsHidden = state.run.overlay !== null && state.run.overlay.kind === OVERLAY_REVIVE;
+    // A device pixel of this picture in L, as the view hands it to every painter (view.ts, `sink.pixelL`); 0 for no screen.
+    const pixelL = this.pointLOf(cam) / this.screenPxPerPt;
     for (const e of bodies) {
       if (barsHidden) break;
       if (!FORMS_WITH_HEALTH.includes(e.form) || barAtTopShows(state, e.id)) continue;
@@ -3199,7 +3400,29 @@ export class SceneModel {
       const y = lerp(e.prev.y, e.pos.y, a);
       if (!seen(x, y, e.radius)) continue;
       const look = bodyLook(e.body).id;
-      const it = this.item('health', e.id, x, y - healthLift(look, e.form, e.radius), e.radius);
+      // HOW HIGH (the lead's ruling of Dec 6, 2026, 12:57 AM MT, point 3; healthLift): at its rest the mark is
+      // its own gap over the highest he is drawn as he walks and stands, and it HOLDS STILL there while he
+      // is drawn clear under it. In a picture where his own item is drawn up to the mark's lower edge
+      // (a blade raised in a tell), the mark stands that gap over him as drawn there: never on his body
+      // (BUILD-37, point 5). His top in the picture is his painter's, asked with his own item at the
+      // picture's moment and pixel, into a sink that keeps nothing (measure.ts, drawnTopOver). The moment is
+      // the one the view hands every painter (view.ts, `sink.now`): the rules' tick and the picture's share
+      // of a step, no clock of the machine, so one state listed twice gives one place.
+      // PICK (the ruling does not say what the bar does where a pose is drawn higher than his walk): it is
+      // lifted only where he would otherwise be drawn nearer its lower edge than the mark's own dark rim is
+      // wide (bodies.ts, paintedHealthBarRim: no new length), and not for every picture drawn a little
+      // higher than his rest: a body's stride peaks a pixel or two over what a second of whole steps shows
+      // (land 1's boar raider), and a bar that followed it would twitch at every stride. To undo: lift it
+      // wherever `top` is over his rest (the bar then never nearer than its gap), or never (the bar then
+      // holds still in every pose and lies on a raised weapon).
+      const own = this.barBodies.get(e.id);
+      const painter = own ? lookFor('enemy', look, e.form) : null;
+      let lift = healthLift(look, e.form, e.radius);
+      if (own && painter && !this.barHeldDev) {
+        const top = drawnTopOver(painter, own, now + a, pixelL);
+        if (top > lift - healthLow(look, e.form, e.radius) - paintedHealthBarRim(e.radius)) lift = paintedHealthBarLiftOver(top, e.radius);
+      }
+      const it = this.item('health', e.id, x, y - lift, e.radius);
       it.look = look;
       it.form = e.form;
       it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
@@ -3484,9 +3707,11 @@ export class SceneModel {
     }
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
-    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+    // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
+    const cutNumbers = numbersCut(state);
     for (const fx of this.effects) {
-      if (fx.kind !== 'number') continue;
+      if (fx.kind !== 'number' || cutNumbers) continue;
       const it = this.effect(fx, flashNow, a, rx, ry);
       if (!it) continue;
       // Where the stack laid it at its birth (stackNumbers), before the strip's push.
@@ -3509,11 +3734,20 @@ export class SceneModel {
     const block = this.chargeBlock;
     const blockAge = block.born >= 0 ? now + this.stoodBefore + this.stoodFor(state) - block.born : -1;
     const blocking = blockAge >= 0 && blockAge < this.life.spark;
+    // What the world has stood by this picture, in the gate's ticks: the scene's own clock is the world's
+    // tick and this (Effect, `born`).
+    const stood = this.stoodBefore + this.stoodFor(state);
     for (const sh of state.shapes ?? NO_SHAPES) {
       if (shapeLayer(sh.weapon, sh.shape.kind) !== layer) continue;
       if (blocking && sh.phase === CHARGE_ARMED && sh.weapon === CHARGE_LOOK && sh.shape.kind === CHARGE_SHIELD_SHAPE) continue;
       const seen = this.shapesSeen.get(sh.id);
       const kept = seen !== undefined && seen.tick === now;
+      // A short show of the rules runs on by the scene's own clock: `off` is what that clock is ahead of the
+      // world's tick for it. One that has run out and spent its kept time is listed no more, though the
+      // rules list it still.
+      const off = kept && seen.runs ? stood - seen.base : 0;
+      const ended = off > 0 && now > sh.until - off;
+      if (ended && now - (sh.until - off) > this.keptAfter(seen!.item)) continue;
       const it = this.item('shape', sh.id, 0, 0, 0);
       shapeInto(it, sh);
       if (kept) {
@@ -3532,20 +3766,43 @@ export class SceneModel {
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
       if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
       const span = sh.until - sh.from;
-      it.t = span > 0 ? clamp01((now + a - sh.from) / span) : 1;
+      if (off > 0) {
+        // Every tick the item says is the scene's clock's, laid back into the world's count: a painter reads
+        // `sink.now`, which stands with the world, against them and finds the age the scene's clock gives.
+        it.stateSince = sh.from - off;
+        it.until = sh.until - off;
+      }
+      if (ended) {
+        it.t = 1;
+        it.endAt = sh.until - off;
+        it.keptUntil = it.endAt + this.keptAfter(seen!.item);
+      } else {
+        it.t = span > 0 ? clamp01((now + a - (sh.from - off)) / span) : 1;
+      }
     }
     for (const [id, seen] of this.shapesSeen) {
       if (seen.tick >= now || shapeLayer(seen.item.look, seen.item.shape) !== layer) continue;
       const from = seen.item;
+      // What the world has stood since the shape left the rules' list, and what the scene's clock is ahead
+      // for it: a short show's since its clock began, any other's since it left. Its end by that clock, in
+      // the world's count: a short show's own last tick where that came first.
+      const since = seen.left >= 0 ? stood - seen.left : 0;
+      const off = seen.runs ? Math.max(since, stood - seen.base) : since;
+      const endAt = seen.runs ? Math.min(seen.until - off, seen.tick - since) : seen.tick - since;
+      const keptAfter = this.keptAfter(from);
+      if (now - endAt > keptAfter) continue;
       const it = this.item('shape', id, from.x, from.y, from.size);
       it.x2 = from.x2; it.y2 = from.y2; it.size2 = from.size2; it.angle = from.angle; it.arc = from.arc;
       it.look = from.look; it.form = from.form; it.value = from.value; it.shape = from.shape;
-      it.state = from.state; it.stateSince = from.stateSince; it.until = from.until;
+      it.state = from.state;
+      it.stateSince = from.stateSince === undefined ? undefined : from.stateSince - off;
+      it.until = from.until === undefined ? undefined : from.until - off;
       it.facing = seen.sense;
       it.t = 1;
-      it.endAt = seen.tick;
-      // The last tick it is listed (kit/REQUESTS.md R94): the tick tick() forgets it after (keptAfter).
-      it.keptUntil = seen.tick + this.keptAfter(from);
+      it.endAt = endAt;
+      // The last tick it is listed (kit/REQUESTS.md R94): the tick tick() forgets it after (keptAfter), or
+      // sooner by what the world has stood.
+      it.keptUntil = endAt + keptAfter;
       // A kept circle too (R48): where the knight is shown now, not where he was when it left the list.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
       if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
@@ -4079,7 +4336,13 @@ function isLineFlash(it: DrawItem): boolean {
 }
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
-interface SeenShape { tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem }
+interface SeenShape {
+  tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
+  /** The rules' `until` of it at `tick`, and whether it is a short show of the rules (SceneModel.isShortShow). */
+  until: number; runs: boolean;
+  /** What the world had stood, in the gate's ticks, when its show's clock began; and when it left the rules' list, -1 while it is in it. */
+  base: number; left: number;
+}
 
 /** 1 for a regular or an elite in its tell or its strike (Enemy.act), 0 for every other body: the bodies' order (list). */
 /**
@@ -4206,18 +4469,77 @@ export function shownRing(fight: BossFight): { x: number; y: number } {
 
 /**
  * How far over a body's middle (over its feet, where a painter lays the body) the middle of its health mark
- * lies, in L: clear of the body as drawn over a painted body (bodies.ts, paintedHealthBarLift; R12), and where
- * the stand-in's own top is over a stand-in.
+ * lies AT ITS REST, in L: clear of the body as drawn over a painted body (R12), and where the stand-in's own
+ * top is over a stand-in.
+ * Over a painted body: the mark's own gap, one fill-height, over the highest the body is drawn AS IT WALKS
+ * AND AS IT STANDS (restTopOf), the same in every pose, so that the mark does not bob with his stride (the
+ * lead's ruling of Dec 6, 2026, 12:57 AM MT, point 3: "The elite's bar a body's height over his head ...
+ * the bar sits a few pixels over the top of his drawn body at every view"). The list lifts it higher for a
+ * picture in which he is drawn up into it (list, the health marks), so it lies on no raised weapon.
+ * Before that ruling it stood over the ONE top of a body, its highest over all its poses (BUILD-37, point 5:
+ * src/world/bodies/top.ts, bodyTopL): a blade raised in one key of one attack, most of a body over his head
+ * as he walks. That number is still read where the body's painter lays nothing to measure (a painter whose
+ * pack is not entered), and after it the drawn length of the body's class.
+ * The lines the draw makes round an elite (a few device px) are not in the measure (measure.ts, Drawn); the
+ * mark's gap stands over them, as it did.
+ * PICKS (the ruling names no gap in pixels and no pose): (a) "a few pixels" is the gap the mark has had over
+ * its top since BUILD-37, one fill-height: tests/scenes/level/bar-over-body.test.ts holds it over one device
+ * pixel and under the mark's own height; (b) "the top of his drawn body" is his top as he walks and stands,
+ * and his top in a picture only where that reaches the mark: never his top in each picture alone, which
+ * rises and sinks with every step of his walk. To undo (b): the list's own lift for every picture.
  */
 function healthLift(look: string, form: EnemyForm, r: number): number {
-  if (lookFor('enemy', look, form) === null) return healthBarLift(form === 'namedElite', r);
-  // Over a painted body that says its own top: above that one number, in every pose alike (BUILD-37, point
-  // 5). The lines by code round an elite (a few device px, another length in L in each window: bodyTopOf)
-  // are not in it; the mark's own gap, one fill-height, stands over them. A painted body with no number of
-  // its own keeps the drawn length of its class.
+  const painter = lookFor('enemy', look, form);
+  if (painter === null) return healthBarLift(form === 'namedElite', r);
+  const rest = restTopOf(painter, look, form, r);
+  if (rest > 0) return paintedHealthBarLiftOver(rest, r);
   const top = bodyTopL(look, form);
   return top !== undefined ? paintedHealthBarLiftOver(top, r) : paintedHealthBarLift(r);
 }
+
+/** A body's resting top as it was last measured, and by which painter. */
+interface RestTop { painter: WorldPainter; top: number }
+const restTops = new Map<string, RestTop>();
+const restBody = blankItem();
+
+/**
+ * The highest a painted body is drawn over its place as it walks and as it stands, in L: its painter is
+ * asked to lay a body of this look, form and size that does nothing (no act, no hit, no arrival, no death,
+ * no bit), once moving and once still, at every tick of one second, into a sink that keeps no part and names
+ * no pixel (measure.ts, drawnTopOver). 0 where the painter lays nothing. Kept for the body's look, form and
+ * size, so the painter is asked this once and not in every picture; measured anew where the painter
+ * registered for the body is another (a pack entered since).
+ * PICK (no word of the contract says how long a body's walk or rest is before it comes round): one second
+ * of each, at whole steps. A walk that comes round later, a stride that peaks between two steps, or a body
+ * drawn higher for a bit of its item or a pixel of the picture, is no fault: the mark's gap is over it, and
+ * the list lifts the mark over any picture drawn up to it.
+ */
+function restTopOf(painter: WorldPainter, look: string, form: EnemyForm, r: number): number {
+  const key = `${look}|${form}|${r}`;
+  const kept = restTops.get(key);
+  if (kept && kept.painter === painter) return kept.top;
+  restBody.kind = 'enemy';
+  restBody.look = look;
+  restBody.form = form;
+  restBody.size = r;
+  let top = 0;
+  const ticks = ticksOf(1);
+  for (const speed of REST_SPEEDS) {
+    restBody.speed = speed;
+    for (let now = 0; now < ticks; now++) top = Math.max(top, drawnTopOver(painter, restBody, now, 0));
+  }
+  if (kept) { kept.painter = painter; kept.top = top; }
+  else restTops.set(key, { painter, top });
+  return top;
+}
+
+/**
+ * The two speeds a body that does nothing is asked at (src/contracts/world.ts l.175 to l.176, a body's moment:
+ * "`speed`: how fast the rules move it, in L a second; 0 where it stands", "absent where the scene does not
+ * know it"): standing, and not known, which the bodies' painters draw as a walk (bar-over-body.test.ts holds
+ * the mark's gap over the walk of the ride, so a painter that drew it otherwise would turn that test).
+ */
+const REST_SPEEDS: readonly (number | undefined)[] = [undefined, 0];
 
 const measured = blankItem();
 
@@ -4228,6 +4550,29 @@ const measured = blankItem();
  * painter that lays nothing leaves the stand-in's top.
  */
 function healthTop(look: string, form: EnemyForm, r: number): number {
+  const half = paintedMarkHalf(look, form, r);
+  if (half > 0) return healthLift(look, form, r) + half;
+  return lookFor('enemy', look, form) !== null ? healthLift(look, form, r) + paintedHealthBarHalf(r) : healthBarTop(form === 'namedElite', r);
+}
+
+/** From the middle of the health mark a painter of `health` lays for the body to its top, in L (measure.ts, topOver: a full mark of this radius); 0 where none answers or it lays nothing. */
+function paintedMarkHalf(look: string, form: EnemyForm, r: number): number {
+  const painter = lookFor('health', look, form);
+  if (!painter) return 0;
+  measured.kind = 'health';
+  measured.look = look;
+  measured.form = form;
+  measured.size = r;
+  measured.value = 1;
+  return topOver(painter, measured);
+}
+
+/**
+ * From the middle of a painted body's health mark DOWN to its lower edge, in L: the painted mark's where a
+ * painter of `health` lays one (measure.ts, lowUnder: a full mark of this radius, read off what the painter
+ * lays), else the stand-in mark's over a painted body (bodies.ts, paintedHealthBarHalf).
+ */
+function healthLow(look: string, form: EnemyForm, r: number): number {
   const painter = lookFor('health', look, form);
   if (painter) {
     measured.kind = 'health';
@@ -4235,10 +4580,10 @@ function healthTop(look: string, form: EnemyForm, r: number): number {
     measured.form = form;
     measured.size = r;
     measured.value = 1;
-    const top = topOver(painter, measured);
-    if (top > 0) return healthLift(look, form, r) + top;
+    const low = lowUnder(painter, measured);
+    if (low > 0) return low;
   }
-  return lookFor('enemy', look, form) !== null ? healthLift(look, form, r) + paintedHealthBarHalf(r) : healthBarTop(form === 'namedElite', r);
+  return paintedHealthBarHalf(r);
 }
 
 /**
@@ -4321,6 +4666,11 @@ type ShapeLayer = (typeof SHAPE_LAYER)[keyof typeof SHAPE_LAYER];
 function shapeLayer(look: string, kind: string | undefined): ShapeLayer {
   if (isGroundShape(look)) return SHAPE_LAYER.ground;
   return isShapeUnderTheKnight(look, kind) ? SHAPE_LAYER.underKnight : SHAPE_LAYER.over;
+}
+
+/** True for a ring that lies on the ground under the marks (kinds.ts, RINGS_UNDER_THE_MARKS): the Level Up ring. */
+function isRingUnderMarks(fx: { kind: string; look: string }): boolean {
+  return fx.kind === 'ring' && (RINGS_UNDER_THE_MARKS as readonly string[]).includes(fx.look);
 }
 
 /** True for the ring of a take: listed under the knight and over the enemies (list; kinds.ts, RINGS_OF_A_TAKE). */
