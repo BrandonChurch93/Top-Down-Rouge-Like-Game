@@ -3,6 +3,87 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 59, FOR T53: F1's cure (the word cone), and THE LIST of the nine cards and B4's line
+
+Written 10:13 AM MT, Dec 6 (clock read). The lead's order of 9:34 AM MT. Over b201e94b (LORD 58); main is
+fe55e8f6 still, T52's second head ccf2bd12 is on the lead's trial and is not merged here. IT RIDES NO ROUND
+before the lead's word on R-SWEEP-3.
+
+- THE CURE (e58657db7e48861c59b0cd929d23718d23229fc2), src/sim/boss/lords/sovereign.ts alone: Boreal Sweep's
+  tell prints the whole fan as laid at the lock, from the tell's first tick, under the word 'cone'; the
+  strike rewrites Hazard.shape (the beam that hurts) and never the mark. beam-mark.test.ts: 6 of 7 red
+  before, 7 of 7 green after, MEASURED.
+  PICK 1 (game-plan/ENEMIES-lords.md l.32 "Cone marks V1/V5/W2/F1 ..."; the lead's yes of 9:34 AM MT): the
+  word 'cone' until R-SWEEP-3 is ruled. To undo: the one line of the mark in borealSweep's tell.
+- THE MEASURE (50239250f001c167c6ffdc79b9c13449d2647660), tests/sim/boss/lords/live-shape.measure.test.ts:
+  beside the rules' side it now asks the scene's own list (SceneModel, read and not written) on every tick
+  of the same rides and prints a line "LORD LIVE SEEN" a part. It runs only when asked
+  (LORD_LIVE_SHAPE=all) and holds no rule: ITS FIGURES ARE OF MY OWN PROBE, held by no test, so STATED by
+  the lead's rule; run twice, 8 passed each, 59 + 35 lines equal both times. Of the old 59 lines one moved:
+  F1 "prints no mark ... MISSILE on 637 of 637 live ticks" is now "prints cone ... read live as ground".
+
+MEASURED, each alone (I read source files of my own folder while the rides ran, no other job):
+- tsc --noEmit: exit 0 (on 50239250's tree).
+- my folders and the quick list on 50239250, 9:56 to 9:58 AM: 90 files passed, 1 skipped (the measure,
+  unasked), 1378 passed, 0 failed, 19 skipped, 131.36 s.
+- the four whole rides on e58657db, 9:38 to 9:51 AM: 63 passed, 0 failed, 14 skipped, 771.10 s; 84 of 84
+  lines equal to the joined head 797e7172's: no ride of mine moved a step or an end.
+- the readers of a mark on 50239250, 9:59 to 10:13 AM: 338 files, 3416 passed, 0 failed, 37 skipped, 4
+  todo, 807.34 s.
+- npm run build on e58657db: exit 0, dist 3785 files, 145592348 bytes (src is the same tree in 50239250:
+  the commit over it moves one test file).
+NOT RUN: the whole npm test; no picture filmed, no pixel read. UNKNOWN: which stored or judged rides of
+other seats reach the Winter Sovereign's fight (the hazard there now carries a mark: state moves in land
+5's fight wherever F1 is played; my four rides' lines did not move).
+
+### THE LIST: the nine cards (no build on any; W2 untouched)
+
+What is read: the scene's LIST (model.ts: every hazard not spent that is ground is listed as the kind
+`hazard`, from its printed footprint where it carries one, else from the shape that hurts). "A mark" below
+means: the list holds a ground mark under the hazard's own id, form live, lying exactly on the shape that
+hurts. FOR ALL NINE, on every live tick of every ride: a ground mark on the shape that hurts; a missile on
+0; nothing on 0; the hurt inside the shape the card was told with. So by the lead's test (a hurt from a
+place where nothing at all is drawn) NONE OF THE NINE IS A FAULT AS F1 WAS, at the list. What a painter
+lays for such an item is not read (UNKNOWN: no pixels); body and effect pictures over it are not read.
+
+| card | where the hurt stands on a live tick (my folder's code) | the list there | live ticks | told shape still listed |
+|---|---|---|---|---|
+| W2 Crooked Axe (untouched) | the part of the fan the blade has crossed, from its entry edge; the whole fan on the last tick | a mark, sector.Hit | 189 of 189 | 9 of 189 (each strike's last tick) |
+| B2 Bog Gates | a wall as deep as wide_L of the gapped ring, its inner edge running from the outer radius in | a mark, sector.Heavy | 755 of 755 | 0 |
+| B5 The Toll Returns | a band deep_L deep out from the seal to the reach, then back in; in the drop between, the whole told mark stands again (phase tell) | a mark, sector.Crushing | 552 of 552 | 0 |
+| F6 Avalanche Gate | a front in each of the two banks, from the outer radius to the inner | a mark, sector.Heavy | 973 of 973 | 0 |
+| A2 Iron Thurible | a wedge from his foot to the fan's reach, crossing the fan edge to edge | a mark, sector.Heavy | 384 of 384 | 0 |
+| A3 Bellows Close | a front closing the outer ring, then one closing the inner; the ring not yet live stands told whole | a mark, ring.Heavy | 300 of 300 outer, 270 of 270 inner | 0 |
+| A7 Last Draught | a front running each funnel inward, the first, then the second (which stands told whole till then) | a mark, sector.Crushing | 607 of 607, 561 of 561 | 0 |
+| G1 Thorn Courtesy | a band deep_L deep running from her foot out to the fan's reach, the fan's whole width | a mark, sector.Hit | 612 of 612 | 0 |
+| G8 Last Court | a front running each sector outward from the refuge, the first, then the second (told whole till then) | a mark, sector.Crushing | 472 of 472, 450 of 450 | 0 |
+
+THE OTHER THING THE LIST SHOWS (no fault by the lead's test, a question of the plan): for the eight that
+are not W2, from the strike's first tick the told footprint is no longer listed at all: only the front is.
+The floor AHEAD of the front, where the hurt will come, carries nothing on the list through the strike
+(for W2: the fan ahead of the blade). The plan: l.28 "Mark the world-space footprint that the active area
+will traverse"; l.31 "Marks that outlast the wind-up remain as an active outline until the last damaging
+frame"; l.32 names their moving parts ("moving indicators for ... B2/B5/F6/F7/A3 (FX6-8)", "moving fill
+for V3/A7/R3", "A2/G1/G8/R6/R8, use a crescent").
+
+In part, same lines of the measure (not of the nine, no build): W6, A1's cone, A6's sweep (510 of 510 a
+mark on the hurt, told shape 0), R6 part first (436 of 436, told 16).
+
+### B4 Undertow Mooring's moving mark: one line
+
+NOT ITS PREVIEW AND NOT A TRACKING MARK: its printed box (stampede) is not the first printed on 1561 live
+ticks and on 0 ticks of the tell; on 1561 of 1561 of them it holds the first printed box whole, along the
+same line and no narrower; at the most 15.74 percent wider. It is the piece's own rectangle grown to hold
+the front while that piece carries it (baron.ts, printOf: "the paint at no time shows less than what
+hurts"; printLane sets no `preview`); pieces ahead of the front stand as told. No fault by l.28; whether
+the edge that swells by up to that share reads well is a look, not filmed.
+
+QUESTION, with my pick: the told footprint that leaves the list in the strike (the eight, and W2 when its
+card is ruled). MY PICK: no build now; when R-SWEEP-3 is ruled, the same cure as F1 and V1 (the mark keeps
+the whole told footprint to the last live tick, Hazard.shape stays the front), each card red first, and the
+word for a front that travels inside a kept mark asked of the contract builder, since with a printed mark
+the list shows the mark's shape and no longer the front.
+
 ## LORD 58, FOR T53, THE RED BEFORE THE CURE: the Boreal Sweep's live beam is read as a missile
 
 Written 9:34 AM MT, Dec 6 (clock read). Over my T52 cut b3375da730e3eeb0698d3b05a40c12956b892d22 (main is
