@@ -231,8 +231,8 @@
       ],
       "parts": 85,
       "by_state": {
-        "stand-in": 74,
-        "built": 11
+        "stand-in": 73,
+        "built": 12
       }
     },
     {
@@ -370,8 +370,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 194,
-      "stand-in": 2116
+      "built": 195,
+      "stand-in": 2115
     }
   },
   "parts": [
@@ -701,7 +701,7 @@
     {"id":"plague_mire","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"pyre_nova","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"rime_glaive","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"rune_stones","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"rune_stones","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"saints_ray","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"spiked_flail","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"storm_falcons","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
