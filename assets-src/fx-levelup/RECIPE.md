@@ -90,9 +90,11 @@ Nothing here is a take: no picture was generated. The paint is drawn by the game
    out/work/lu_sweep/<window>.asks.json`.
 6. The sheet: `DK_MAIN=7e5612b0 DK_PARTS=bf1a49a1 DK_OUT=assets-src/fx-levelup/proof python3
    assets-src/fx-levelup/sweep_sheet.py`. It dies before a page is written if a moment's still with the sweep equals
-   its still without it, if any of the sweep's light lies farther than one pixel from a letter, if a still before the
-   strike or after the rest differs, if the steady highlight is missing or moves by more than a rounding, or if Reduce
-   Motion draws either. The faults (`faults/sweep.txt`) were written after the pages were looked at.
+   its still without it, if any of the sweep's light lies farther than one pixel from a letter, if on one of the
+   three moments the band's middle read on the still lies farther from the told place than a tenth of its breadth, if the steady highlight is missing or moves by more than a rounding, or if Reduce
+   Motion draws either. MEASURED and written into `proof/sweep-measures.json`, with no gate on them: the
+   stills one step before the strike, at the strike and from one step after the last lit one are equal with and without. The faults
+   (`faults/sweep.txt`) were written after the pages were looked at.
 
 The bottom row of each page is the FIRST BUILD (the same asks, made before the sweep had a colour of its own and with a
 white cut of the letters as the mask); its stills are not kept in the repo.
