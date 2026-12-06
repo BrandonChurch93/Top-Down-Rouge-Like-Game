@@ -26,6 +26,24 @@
 // the "1 of 3" pill beside it and without it. It is measured in the two windows whose carried lay holds the
 // plate today (wide, iPad): on the upright phone the planning's Level up has no head, and on the phone held
 // sideways it has a head word in the right rail and no plate; the cells of the phones come with the Level Up rev.
+// (q), KIT 63: the phones' cells of (p), a row of their own (the lead's ruling of Dec 6, 2026, 3:23 AM MT, Q4: "the
+// phones' cells come with the Level Up rev, the title on the window's middle on both phones"): the heading the
+// carried lay of each phone holds today (the panel's head word on the upright phone, the head word of the right
+// rail on the phone held sideways), with the pill and without. (p) keeps its four cells and its figure.
+// (n), KIT 63: the first reader's row 44 (the lead, 3:23 AM MT: "ROW 44: yes, the one-line name on the box's
+// middle, a red row in the next rev"): the armoury's entry name, one line in a box cut for three and laid at its
+// foot. Both MEASURED Dec 6, 2026, 5:46 AM MT, on a child of main 06f459f6.
+// (l), KIT 63: the first reader's P24 (the Remap list cut through its binding buttons, the phone held sideways)
+// and the lead's ruling of 4:27 AM MT on the soft end of a cut list: the painter's rule, the kit names the length
+// (the register's `list_fade`, tests/world/kit/ui_kit.fade.test.ts) and holds this row. MEASURED 5:59 AM MT.
+// (r), KIT 64: the lead's row of 6:41 AM MT on the gate clock's word "Escaping" ("the ink fills the face, 0 clear
+// rows: no line of words cures it, the plate is too low for its words"): the letters within the strip's lit flat
+// face ("a row counts as the lit flat face when its light is within 4 of the face's own") with 2 rows clear under
+// the tail, in the four windows. MEASURED 7:15 AM MT, on a child of main 06f459f6: a fault in all four. By his
+// ruling of 7:21 AM MT ("no fewer than 2 clear rows of the face over the capital AS WELL AS under the tail, in
+// every window and at Text 100 and 150") the row asks 2 rows over the capital too, and is asked again at the
+// largest Text size the carried layouts of the moment name (lay_measure.mjs, AT_TEXT): eight cells. The cure is the
+// composer's: the strip at the register's `words_tall` times its word (tests/world/kit/ui_kit.words_tall.test.ts).
 //
 // A BROWSER STANDS BEHIND THIS FILE. Before its tests the stills tool (tests/world/kit/stills.mjs --source) draws
 // the rows' moments in the four windows at Text 100, with their words and without (--wordless), and the level
@@ -43,7 +61,7 @@
 // day every cell of the row holds: the rule has landed, and the row's letter goes into CURED (below), which makes
 // it a plain test. A rule that cures some cells and not all leaves it an expected fail: the test asks every cell.
 //
-// NOT HELD HERE: the Text sizes 125 and 150 (the measure reads them on stills drawn with --text:
+// NOT HELD HERE: the Text sizes 125 and 150 for every row but (r) (the measure reads them on stills drawn with --text:
 // `node tests/world/kit/lay_measure.mjs --from <dir> --text 125,150`; the kit's report says the figures), and a
 // value of every length but the level's two. No size of the game is typed: see lay_measure.mjs.
 import { spawn } from 'node:child_process';
@@ -51,7 +69,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../../tools/browser.mjs';
-import { LEVEL_ONE, MOMENTS, ROOT, ROWS, levelOneLay, measureRow } from './lay_measure.mjs';
+import { AT_TEXT, LEVEL_ONE, MOMENTS, ROOT, ROWS, levelOneLay, measureRow } from './lay_measure.mjs';
 
 /** Every test of this file decodes pictures: a named limit of its own in ms (the lead's rule of Dec 4, 2026,
  * 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes pictures; none stands on
@@ -96,6 +114,10 @@ const TODAY: Record<string, string> = {
   t: 'T and B stand apart: "+550" 18 px (iPad), UPGRADES 9, RIDE 29, the boss\'s name 11, "Level clear" 11, the grey tab "Display" 8 (wide); every word high',
   s: 'L and R stand apart, the gold: 39 px (wide), 50 (iPad), 55 (upright phone), 48.5 (sideways phone); the kills: 7, 10, 18, 11; the figure left, hard by its icon',
   p: 'with the pill the title stands 79.5 px (wide) and 107 (iPad) left of the window\'s middle; without it 1 and 2',
+  q: 'on the upright phone the heading stands 132 px left of the window\'s middle with the pill and 1.5 without; on the phone held sideways, in the right rail, 863.5 px right of it with the pill and 864 without',
+  n: 'the capitals stand under the middle of the name\'s box: 27 px (wide), 39.5 (iPad), 78.3 (upright phone), 34 (sideways phone)',
+  l: 'on the phone held sideways 29 px of the binding button\'s rims stand on the Remap list\'s last row, in each of the three moments: a hard cut, no soft end',
+  r: 'the letters of "Escaping" stand 2 rows over the lit flat face\'s top (wide), 1 (iPad), 5 (upright phone) and 5 (sideways phone); under the tail 0, 1, 3 and 0 rows are clear; the same at the largest Text size',
   g: 'on the phone held sideways 28 px of the seal stand on the painted experience bar',
 };
 
@@ -124,6 +146,8 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
     // Two runs at a time: the moments with their words and without; then the level plate at one figure, both ways.
     await Promise.all([draw(['--out', join(DIR, 'words'), ...MOMENTS]), draw(['--wordless', '--out', join(DIR, 'bare'), ...MOMENTS])]);
     await Promise.all([draw(['--lay', lay, '--out', join(DIR, `words${LEVEL_ONE.variant}`), LEVEL_ONE.moment]), draw(['--wordless', '--lay', lay, '--out', join(DIR, `bare${LEVEL_ONE.variant}`), LEVEL_ONE.moment])]);
+    // The gate clock's word at the largest Text size (row r), both ways.
+    await Promise.all([draw(['--text', AT_TEXT.text, '--out', join(DIR, `words${AT_TEXT.variant}`), AT_TEXT.moment]), draw(['--wordless', '--text', AT_TEXT.text, '--out', join(DIR, `bare${AT_TEXT.variant}`), AT_TEXT.moment])]);
   }, DRAWS_MS);
 
   it('names a figure of today for every row of the table, and no other', () => {

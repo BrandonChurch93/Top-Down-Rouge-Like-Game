@@ -1,0 +1,5 @@
+RED, written 7:42:11 AM MT, Dec 6, 2026, before the cure, on 15b1f6695852fd2b95492b8474782f3f1239c692 (agent/world-kit over main fe55e8f6): node pipeline/art/ui_kit.trim.mjs --check
+trim: FAULT: kit/chest.front.open.png is drawn at 1.2486 times its cut (3840 x 2160; chest/chest_burst_computer): under its widest draw (run pipeline/art/ui_kit.trim.mjs, then assets-src/ui-kit/trim/make.py or assets-src/ui-kit/pieces/make.py)
+trim: FAULT: kit/section.strip.iron.webp is drawn at 1.2453 times its cut (2556 x 1179; chest/chest_peak_three_sideways_phone_t150): under its widest draw (run pipeline/art/ui_kit.trim.mjs, then assets-src/ui-kit/trim/make.py or assets-src/ui-kit/pieces/make.py)
+trim: 49 trimmed pictures and 7 pieces cut again, the largest drawn at 1.2486 times its cut; 5 painted again larger, the largest drawn at 1.0000 times its cut in a judged window; 110289 places the page gives a picture of the kit compared with them and with the record's
+exit 1
