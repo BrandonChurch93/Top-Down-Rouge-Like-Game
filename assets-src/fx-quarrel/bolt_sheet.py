@@ -283,10 +283,12 @@ def main(main_sha, tool, sets):
                 lines = [f'{f} L flown; after differs from before in {differ:,} px',
                          (f'after: {ma["tailPx"]:,} px of tail; to one side {ma["meanToOneSidePx"]:+.2f} px (0 wanted)' if ma else 'after: no tail found'),
                          (f'farthest from the line: after {ma["farthestPx"]:.1f} px, before {mb["farthestPx"]:.1f} px' if ma and mb else ''),
-                         (f'strength along its middle: after {ma["middleLeast"]:.2f} to {ma["middleMost"]:.2f}; anywhere at most {ma["strongest"]:.2f}' if ma else ''),
+                         (f'strength, its middle: after {ma["middleLeast"]:.2f} to {ma["middleMost"]:.2f}, at most {ma["strongest"]:.2f};' if ma else ''),
                          (f'  before {mb["middleLeast"]:.2f} to {mb["middleMost"]:.2f} (the tail\'s first piece by the plan: {first:.2f})' if mb else ''),
-                         f'mark\'s edge read through: {rt["read"]:,} of {rt["pairs"]:,} = {rt["share"] * 100:.1f}; run {rt["run"] * 100:.1f}: {"PASS" if rt["passed"] else "FAIL"}']
-                for n, l in enumerate(lines): dr.text((x, ty + n * 21), l, font=f_s, fill=(214, 210, 200))
+                         f'mark\'s edge read: {rt["read"]:,} of {rt["pairs"]:,} = {rt["share"] * 100:.1f}; run {rt["run"] * 100:.1f}: {"PASS" if rt["passed"] else "FAIL"}']
+                for n, l in enumerate(lines):
+                    assert dr.textlength(l, font=f_s) <= cw, ('a line of a cut is broader than its cut', l)
+                    dr.text((x, ty + n * 21), l, font=f_s, fill=(214, 210, 200))
             y += 2 * ch + 8 + 6 * 21 + 20
         y += 16
         for l in fl_lines: dr.text((20, y), l, font=f_b, fill=(232, 214, 170)); y += 25

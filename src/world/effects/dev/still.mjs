@@ -1380,6 +1380,30 @@ try {
       const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [Number(a.bolt)]);
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${a.bolt} was not reached (${got.end})`); await w.context.close(); continue; }
       const facts = [];
+      // --boltfilm from,to: one picture a tick of the rules of `after` and of `before`, the head flown from `from` L to `to` L along the line at the
+      // step of the page's stand-in flights (the Skirmisher's bolt, by name; the speed of a bolt of several pieces is on no main yet):
+      // <out>/boltfilm-<window>-<after|before>-<0000>.png and <out>/boltfilm-<window>.json
+      if (typeof a.boltfilm === 'string') {
+        const [from, to] = nums(a.boltfilm, '2,6');
+        const film = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, pxPerL: got.pxPerL, from, to, stepL: 0, bolt: null, pictures: [] };
+        for (let n = 0; ; n++) {
+          const flown = from + n * film.stepL;
+          if (n > 0 && (flown > to || !(film.stepL > 0))) break;
+          for (const [what, list] of [['after', true], ['before', false]]) {
+            const opts = { shots: 'game', glint: false, bolt: { at: { dx: mouth[0], dy: mouth[1] }, ways, longs, flown, list, tell: true } };
+            const shot = await w.page.evaluate(([p, o]) => { const laid = window.effectsDev.quarrelsHere(p, o); window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1) }; }, [points, opts]);
+            film.stepL = shot.laid.stepL; if (!film.bolt) film.bolt = shot.laid.bolt;
+            const file = `${OUT}/boltfilm-${name}-${what}-${String(n).padStart(4, '0')}.png`;
+            film.pictures.push({ n, flown, what, file, sha256: save(file, shot.url) });
+          }
+        }
+        await w.page.evaluate(() => window.effectsDev.quarrelsHere(null));
+        writeFileSync(`${OUT}/boltfilm-${name}.json`, JSON.stringify(film, null, 1));
+        console.log(`effects still: ${film.pictures.length} pictures of the bolt's film, ${film.stepL} L a tick, ${from} to ${to} L flown`);
+        if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+        await w.context.close();
+        continue;
+      }
       for (const flown of flowns) {
         for (const [what, given] of [['after', { shots: 'game', list: true, tell: true }], ['before', { shots: 'game', list: false, tell: true }], ['bare', { shots: 'none', list: true, tell: true }], ['none', { shots: 'none', list: true, tell: false }], ['over', { shots: 'game', list: true, tell: 'all' }], ['overBare', { shots: 'none', list: true, tell: 'all' }]]) {
           const opts = { shots: given.shots, glint: false, bolt: { at: { dx: mouth[0], dy: mouth[1] }, ways, longs, flown, list: given.list, tell: given.tell } };
