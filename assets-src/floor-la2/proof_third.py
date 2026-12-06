@@ -332,8 +332,8 @@ def main():
         if win == 'wide':
             blocks1 = [(f"{WORD}: LAND 2'S GROUND AT THE GAME'S TWO VIEWS, 100 percent, beside the approved picture", [[cells[closer], appr_cell], [cells[FAR], rep]])]
         else:
-            blocks1 = [(f"{WORD}: THE FAR VIEW WHOLE AT 100 PERCENT (the repeat); the approved picture stands on the wide window's page 1", [[rep]])]
-        p35.page(title('the bed lifted, roads of whole sunk slabs on two bearings, the growth in clumps, at the closer start and the far view beside the approved picture', f'page 1 of {M}'), under, page1, blocks1, name('the lifted bed, the roads and the clumps at the two views', f'page 1 of {M}'), numbers)
+            blocks1 = [(f"{WORD}: THE FAR VIEW WHOLE, 100 percent", [[rep]])]
+        p35.page(title('the bed lifted, roads of whole sunk slabs on two bearings, the growth in clumps, ' + ('at the closer start and the far view beside the approved picture' if win == 'wide' else 'the far view whole'), f'page 1 of {M}'), under, page1, blocks1, name('the lifted bed, the roads and the clumps ' + ('at the two views' if win == 'wide' else 'at the far view'), f'page 1 of {M}'), numbers)
         blocks2 = [(f"{WORD}: A DANGER MARK'S RED AT THE FAR VIEW, 100 percent: THE RING", [mark_cells[:2]]), ('THE LANE, AND THE TILE LINE', [mark_cells[2:] + [line_cell]])]
         p35.page(title('a danger mark\'s red, a ring and a lane of the game\'s own painter, on the palest and darkest of the lifted ground at the far view', f'page 2 of {M}'), under, page2, blocks2, name('a danger mark\'s red, a ring and a lane, at the far view', f'page 2 of {M}'), numbers)
         if win != 'wide':
