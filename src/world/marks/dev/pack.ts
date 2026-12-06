@@ -81,7 +81,7 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // A swept cone's edge by hand (dev/sweep-hand.ts): asked of the lay `sweep` alone, and not with `word` false.
   const swept = asked.lay === 'sweep' && asked.word !== false ? sweepCardOf(asked.sweep ?? 'V1') : null;
   // Of a beam's cone (F1) the beam's middle line in its strike is the lay's own (dev/pack-state.ts, sweepLine).
-  sweepsOver(swept ? swept.turn : null, asked.edge, swept ? { ...(asked.part === true ? { full: swept.full } : {}), reduce: asked.reduce === true, ...(swept.wide > 0 ? { beam: { wide: swept.wide, line: asked.part === true && asked.marks === 'live' ? sweepLine(asked, width / height) : null } } : {}), ...(swept.disk > 0 ? { head: asked.part === true && asked.marks === 'live' ? sweepHead(asked, width / height) : null, notches: asked.notch !== false, fading: asked.fading === true } : { fading: asked.fading === true }) } : {});
+  sweepsOver(swept ? swept.turn : null, asked.edge, swept ? { ...(asked.part === true ? { full: swept.full } : {}), reduce: asked.reduce === true, ...(swept.wide > 0 ? { beam: { wide: swept.wide, line: asked.part === true && asked.marks === 'live' ? sweepLine(asked, width / height) : null } } : {}), ...(swept.disk > 0 ? { head: asked.part === true && asked.marks === 'live' ? sweepHead(asked, width / height) : null, notches: asked.notch !== false } : {}) } : {});
   // A lane's teeth by hand (dev/teeth-hand.ts): asked of the lay `teeth` alone, and not with `word` false.
   // `wired`: the word stands in the state and nothing is handed by hand; Reduce Motion is then the scene's own.
   teethOver(asked.lay === 'teeth' && asked.word !== false && asked.wired !== true, asked.reduce === true);

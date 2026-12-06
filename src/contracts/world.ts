@@ -924,6 +924,13 @@ export interface LaidBox {
 /**
  * Lays the parts of one thing. The same shape as a row of the scene's draw table: a function, and a bare
  * function is a painter as before.
+ * OUTSIDE THE DRAW (T52; the scene's builder's words of Dec 6, 2026, 5:14 AM MT): A painter may be asked
+ * OUTSIDE the draw, into a sink that keeps nothing and only measures what is laid (the scene's,
+ * src/scenes/level/measure.ts): with an item that is no body of the state (an id the state does not hold,
+ * or a body's own item moved), and at a moment that is not the picture's (whole steps before and after it,
+ * within the body's act). So a painter keeps no memory between askings and reads nothing but its item and
+ * its sink; an asking need not be of a body that stands. Such a sink has no `shapeOf` and no `laidBox`, and
+ * may leave `cutFoot` unread.
  */
 export interface WorldPainter {
   (item: WorldItem, sink: WorldSink): void;

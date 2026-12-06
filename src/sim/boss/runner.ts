@@ -1248,7 +1248,21 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       const before = Math.max(0, (tick - own.from) / Math.max(1, own.until - own.from));
       own.knives.forEach((l, k) => {
         const hazard = state.hazards.find((h) => h.id === own.hazards[k]);
-        if (!hazard || hazard.phase === 'spent' || l.length <= 0) return;
+        if (!hazard || hazard.phase === 'spent') return;
+        // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): the knife's mouth, the place it left
+        // the Runner, is its line's first point (`startFlick`), written once, on the tick of the release, as
+        // a point of the hazard's own; and the way behind it, nought at the release and a tick's step more on
+        // each tick it is laid again. A knife a hit has spent is laid no more and keeps both as they stood.
+        // PICK (src/sim/contract/types.ts l.1129 to 1131, "nought at the release, and its maker adds each
+        // tick's step on the tick it lays the shot again", does not say whether a tick's own step is behind
+        // the shot on that tick; game-plan/ENEMIES-bosses.md l.156, "a shot covers its whole line in the
+        // card's strike time"): `flown` is the way to the near end of this tick's piece, where the knife
+        // stood as the tick began, so on the strike's last tick it is the line less the last step. The
+        // contract's builder's word of Dec 6, 2026, 1:41 AM MT: it stands. To undo: `share` in the place of
+        // `before`, the far end.
+        hazard.mouth ??= { x: l.x0 + 0, y: l.y0 + 0 };
+        hazard.flown = l.length * before + 0;
+        if (l.length <= 0) return;
         // Nothing of it hurts behind the line's start or beyond its end (BUILD-36; role.ts, flownPart).
         hazard.shape = flownPart(l, kit.flick.wideL, l.length * before, l.length * Math.min(1, share));
       });

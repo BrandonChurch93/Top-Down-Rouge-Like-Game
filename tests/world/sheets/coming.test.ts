@@ -185,6 +185,7 @@ describe('the door says how far the files of a level\'s enter have come', () => 
     held = true;
     const door = install('/d/', [SHARED, 'la1']);
     // the boot's load of the shared pack is on its way: its list has not answered
+    void door.common!();
     const run = door.enter(FIRST_LEVEL);
     expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 2, come: 0 });
     await answer('common/pack.json');
@@ -201,6 +202,8 @@ describe('the door says how far the files of a level\'s enter have come', () => 
     leave(SHARED);
     // again, and now the shared pack's list answered before the enter began: its sheet alone is still to come
     const again = install('/d/', [SHARED, 'la1']);
+    void again.common!();
+    await settle();
     await answer('common/pack.json');
     const second = again.enter(FIRST_LEVEL);
     expect(again.coming!(FIRST_LEVEL)).toEqual({ asked: 2, come: 0 });
@@ -451,5 +454,109 @@ describe('the door warms a level before it is entered', () => {
     door.warm!(FIRST_LEVEL);
     await settle();
     expect(fetched).toEqual(['/d/la1/pack.json']);
+  });
+});
+
+// THE DOOR'S WORD FOR THE SHARED PACK (the lead's ruling of Dec 6, 2026, 12:49 AM MT: "door.common(), called
+// by the boot line of the apps builder when the Title stands"; the word agreed with the apps builder by mail,
+// 12:48 to 12:52 AM). MEASURED before it: the shared pack's 3.8 MB were asked for at `install`, among the 381
+// files the page waits for before the Title, though the Title draws nothing of them (work/reports/sheets_builder.md,
+// "BEFORE THE TITLE"). Now `install` asks nothing of the net. The shared pack is asked for at the first of:
+// `common()`, a read of `ready` (so the one who awaits `ready` after `install`, as every page did, waits as
+// before), and a level's `enter`, which asks where no one has, waits for it and counts its files.
+describe('the door asks for the shared pack when it is told to, not at its install', () => {
+  it('install alone asks nothing of the net and makes no texture', async () => {
+    page();
+    const door = install('/d/', [SHARED, 'la1']);
+    await settle();
+    expect(door.common).toBeTypeOf('function');
+    expect([fetched, loaded, made]).toEqual([[], [], 0]);
+    expect(frameInfo('kit/one')).toBeNull();
+  });
+
+  it('common() asks for it once, answers true when it stands, and is one asking however often it is called', async () => {
+    page();
+    held = true;
+    const door = install('/d/', [SHARED, 'la1']);
+    const first = door.common!();
+    const second = door.common!();
+    await settle();
+    expect(fetched).toEqual(['/d/common/pack.json']);
+    await answer('common/pack.json');
+    void door.common!();
+    await answer('common-0.webp');
+    await expect(first).resolves.toBe(true);
+    await expect(second).resolves.toBe(true);
+    expect(frameInfo('kit/one')).not.toBeNull();
+    // it stands: true at once, and the one who reads `ready` after it is told the same; nothing is asked for again
+    held = false;
+    await expect(door.common!()).resolves.toBe(true);
+    await expect(door.ready).resolves.toBe(true);
+    expect([fetched, loaded]).toEqual([['/d/common/pack.json'], ['/d/common/common-0.webp']]);
+    expect(door.faults()).toEqual([]);
+  });
+
+  it('a read of `ready` asks, as the install did before the word, and is one promise', async () => {
+    page();
+    const door = install('/d/', [SHARED, 'la1']);
+    const ready = door.ready;
+    expect(door.ready).toBe(ready);
+    await expect(ready).resolves.toBe(true);
+    expect([fetched, loaded]).toEqual([['/d/common/pack.json'], ['/d/common/common-0.webp']]);
+    await expect(door.common!()).resolves.toBe(true);
+    expect(fetched.length).toBe(1);
+  });
+
+  it('an enter asks for it where no one has, waits for it and counts its files', async () => {
+    page();
+    held = true;
+    const door = install('/d/', [SHARED, 'la1']);
+    let stood: boolean | null = null;
+    const run = door.enter(FIRST_LEVEL).then((s) => { stood = s; return s; });
+    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 2, come: 0 });
+    await settle();
+    expect([...fetched].sort()).toEqual(['/d/common/pack.json', '/d/la1/pack.json']);
+    await answer('la1/pack.json');
+    await answer('land-0.webp');
+    await answer('land-1.webp');
+    // the land has come whole; the enter still waits for the shared pack
+    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 4, come: 3 });
+    expect(stood).toBeNull();
+    await answer('common/pack.json');
+    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 5, come: 4 });
+    expect(stood).toBeNull();
+    await answer('common-0.webp');
+    await expect(run).resolves.toBe(true);
+    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 5, come: 5 });
+    held = false;
+    await expect(door.common!()).resolves.toBe(true);
+    await expect(door.ready).resolves.toBe(true);
+    expect(fetched.length).toBe(2);
+  });
+
+  it('never throws: a shared pack that does not come answers false, is named once, and is asked for anew by the next call', async () => {
+    page();
+    broken.add('common/pack.json');
+    const door = install('/d/', [SHARED, 'la1']);
+    await expect(door.common!()).resolves.toBe(false);
+    await expect(door.common!()).resolves.toBe(false);
+    expect(door.faults().length).toBe(1);
+    expect(door.faults()[0]).toMatch(new RegExp(`^${SHARED}: `));
+    broken.clear();
+    await expect(door.common!()).resolves.toBe(true);
+    expect(frameInfo('kit/one')).not.toBeNull();
+    expect(door.faults().length).toBe(1);
+  });
+
+  it('answers false and asks for nothing under Node, and for a door whose list holds no shared pack', async () => {
+    const node = install('/d/', [SHARED, 'la1']);
+    await expect(node.common!()).resolves.toBe(false);
+    await expect(node.ready).resolves.toBe(false);
+    page();
+    const none = install('/d/', ['la1']);
+    await expect(none.common!()).resolves.toBe(false);
+    await expect(none.ready).resolves.toBe(false);
+    expect(fetched).toEqual([]);
+    expect(none.faults()).toEqual([]);
   });
 });

@@ -104,9 +104,9 @@ interface Lines { readonly pale: number; readonly surround: number }
  * beam's stripe in the edge's place and no fill (the head of this file). `stepped`: Reduce Motion is on
  * (GAME-PLAN-settings.md l.103): the edge and its fill stand at the last of the data's steps the tell has
  * reached (numbers.ts, chevronStep). `head`: the strike lays the core on the head's wedge alone (numbers.ts,
- * SWEEP.asHead). `fading`: the edge fades into the rim over the tell's last share (SWEEP.asFading).
+ * SWEEP.asHead).
  */
-export interface SweepAsk { readonly turn: 1 | -1; readonly filled: boolean; readonly stepped: boolean; readonly beam: boolean; readonly head: boolean; readonly fading: boolean }
+export interface SweepAsk { readonly turn: 1 | -1; readonly filled: boolean; readonly stepped: boolean; readonly beam: boolean; readonly head: boolean }
 
 const HALF = Math.PI / 2;
 const QUARTER = Math.PI / 4;
@@ -126,17 +126,15 @@ export function sweepAsk(mark: string | undefined, stepped: boolean): SweepAsk |
   let filled: boolean = SWEEP.filled;
   let beam = false;
   let head = false;
-  let fading = false;
   for (const part of rest) {
     if (part === SWEEP.asAgainst) turn = -1;
     else if (part === SWEEP.asBeam) beam = true;
     else if (part === SWEEP.asHead) head = true;
-    else if (part === SWEEP.asFading) fading = true;
     else if (part === SWEEP.asBare) filled = false;
     else if (part === SWEEP.asFilled) filled = true;
     else return null;
   }
-  return { turn, filled, stepped, beam, head, fading };
+  return { turn, filled, stepped, beam, head };
 }
 
 /** Where the edge stands: how far outside the entering side (`lam`), the angle crossed (`span`), how far outside the far side (`mu`). */
@@ -255,7 +253,7 @@ function slices(r: number, half: number, under: number, hide: number, cover: num
  * one (the head of this file). `under`: how far outside the card what is translucent ends (under the middle
  * of the rim's pale line). Says whether it laid the edge:
  * false of a cone it cannot be laid on (no angle, no reach, a number that is none), which then wears its
- * crescent.
+ * crescent. `faded`: the edge's two layers at a strength under the whole, for the tell's last share.
  */
 export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, core: Lay, dark: Lay, pale: Lay, under: number, w: Lines, ask: SweepAsk, faded?: (strength: number) => { dark: Lay; pale: Lay }): boolean {
   const { x, y, r, half, dir } = card;
@@ -268,11 +266,11 @@ export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, co
     const { each, count } = slices(r, half, under, hide, SWEEP.hideOf * (w.pale / 2));
     fillTo(core, card, under, ask.turn, st, hide, each, count);
   }
-  // The edge that fades into the rim (numbers.ts, SWEEP.asFading): over the tell's last share its two parts
-  // lose their strength evenly, and at the tell's end none is laid.
+  // The edge fades into the rim (numbers.ts, SWEEP.fadeOf): over the tell's last share its two parts lose
+  // their strength evenly, and at the tell's end none is laid. Where no faded layer is handed: as built.
   let edgeDark = dark;
   let edgePale = pale;
-  if (ask.fading && faded) {
+  if (faded && SWEEP.fadeOf > 0) {
     const strength = (1 - share) / SWEEP.fadeOf;
     if (!(strength > NOTHING)) return true;
     if (strength < 1 - NOTHING) ({ dark: edgeDark, pale: edgePale } = faded(strength));

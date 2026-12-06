@@ -4,6 +4,70 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 52: THE T52 CUT (branch agent/world-marks-t52; Dec 6, 2026; written 8:04 AM MT, clock read)
+
+The lead's mails of 7:39, 7:48, 7:49 and 7:53 AM and the contract builder's of 7:43 and 7:58 AM are LOGGED
+here. ONE head for the round, a child of the T52 hand-in 4ddb6096 (MARKS 48), never rebased:
+
+- THE REVS, each a child of the one before:
+  - agent/world-marks-patch-cross, over the contract's 2d41bd8e (which holds main fe55e8f6):
+    RED 456dd4a3cee8b79c936fc1e0e507bea93d865f60 (the KINDS row `patch.cross` in footprints.test.ts; a glyph
+    laid as a patch in patch.test.ts; tsc 0; 3 failed of 33 in the two files),
+    GREEN 2b9ccc019da409878c4655364b080f29aba2f06a (paint.ts patchWord, asked by patchOf;
+    dev/patch-cast.ts asks the same; 137 files, 2,191 passed, 0 failed). Mailed to the contract builder at
+    7:53 AM; he merged it (his head 62420992).
+  - 7d93d4d233cb99d70f864e7d7ec08447e4ef6424: the merge of 2b9ccc01 into 4ddb6096. ONE CONFLICT, in a file of
+    mine, tests/world/marks/footprints.test.ts: kept this side's list tied to the painter's own words
+    (SWEEP.word, TEETH.word) and the other side's row and test of `patch.cross`. MEASURED 7:53 to 7:56 AM,
+    alone: tsc 0; 141 files, 2,370 passed, 0 failed, 0 skipped; npm run build exit 0 (23 s).
+  - RED e4b1c48269bab3feac27364bb63d7cbfa011a6e6: tests/world/marks/sweep-fade.test.ts new; tsc 0; 9 failed
+    of 22.
+  - GREEN 134e167123641109b08d3680e118776c8491c540: numbers.ts SWEEP.fadeOf, sweep.ts, paint.ts; and
+    sweep.test.ts: 12 tests of the line were red by the ruling's new law (they asked the edge at full
+    strength to the tell's end) and now ask it at the strength it has there, and none at the end.
+- WHAT THE HEAD HOLDS:
+  1. THE TEETH WIRED (MARKS 48, 4ddb6096): a lane whose item carries the contract's word `teeth` wears the
+     teeth in its tell.
+  2. THE SWEPT CONE (MARKS 44 to 47, in 4ddb6096): a cone whose item carries `sweep` or `sweep.against`
+     wears the swept edge with its fill, and in the strike the core on what the blade has crossed
+     (WorldItem.part). Asleep until a maker writes the word (the lead's ruling of 6:29 AM: LORD 55 62913c4e
+     writes it for V1 and V5).
+  3. THE EDGE FADES INTO THE RIM (the lead's ruling of 7:53 AM: "YES on V1, V5, W2 and A6, red first"):
+     over the tell's last tenth the edge's pale line and its surround lose their strength evenly, none at
+     the tell's end; the fill is not touched; with Reduce Motion the edge stands at full strength at each
+     step. PICK: SWEEP.fadeOf, the lead's "last tenth". On this head it holds for every swept cone that can
+     be asked here (`sweep`, `sweep.against`); W2's cone with the hole and A6's head are not on this head.
+     NO PICTURE WAS DRAWN ON THIS TREE: the fade was seen hand-set on the A6 sheets of MARKS 51 (the vane
+     branch), where it stood behind a word; here it is the rule. UNKNOWN: how it reads on V1 in a ride.
+  4. THE PATCH'S FAMILY: `patch.cross` (the Hex-Cross Root Glyph) is laid as a patch until its X is painted;
+     the painter asks markFamilyOf and no pointed word by name.
+- MEASURED on the head named in the mail: see the mail's line and the line under this section's end.
+- NOT RUN: the whole npm test (the lead's ruling of 3:36 AM), the gate, programs, any ride of the rules, any
+  film, any still of this tree.
+- WHAT MOVES: src/data/MANIFEST.json no (no file of src/data touched). A ride's hash no (no file of src/sim
+  touched by me; the head holds the contract's 2d41bd8e by a merge, whose own moves are the contract
+  builder's to say). Pictures: the tell of a lane with `teeth` and of a cone with `sweep` changes where a
+  maker writes the word; whether a stored picture holds one: UNKNOWN to me.
+- SHEETS ALONE, IN NO ROUND (branch agent/world-marks-vane, past 4ddb6096): b6fa58e4 (MARKS 49, W2's cone
+  with the hole), 2ebf1fc6 (MARKS 50, F1's beam), 36415785 (MARKS 51, A6's head and notches). Each holds
+  sheets and painter code behind words no maker writes.
+- THE TWO REQUESTS, for kit/REQUESTS.md after the lead's yes of 7:53 AM:
+  R-SWEEP-3: of F1 Boreal Sweep the rules say the mark's word `sweep.beam` and the scene's item is the WHOLE
+  fan the tell laid, through the tell and the strike; `part` carries `wide` (the beam's breadth in L) from
+  the tell's first tick and in the strike `angle` beside it (the beam's middle line, radians); what hurts
+  stays the rules' lane. PICK: the contract's WorldItem.part widened to `{ angle?, arc?, wide? }`.
+  R-SWEEP-4: of A6 Hung Chain the rules say the cone's mark word `sweep.head` (against the state's growing
+  angle `sweep.against.head`) and the scene's item is the WHOLE fan the tell laid, through the tell, the
+  wait and the strike; in the strike `part` carries `angle` (the head's middle line, radians) and `arc` (the
+  head's half angle, radians), anywhere inside the fan; what hurts stays the rules' head.
+- ORDERED AT 7:53 AM, NOT DONE: the red of F1's strike (a ground mark of the rules' breadth at every step
+  and no missile; T53: the beam's painter is on the vane branch, not on this head); the judge's second count
+  (the share of the edge's pairs read through, a floor as one named pick); the fill() cure; the spark's
+  sheet; the merge of this head into the vane branch.
+- Free disk 1.6 GB (under 3 GB, said; own old stills and caches thrown away at 7:47 AM after a branch switch
+  left 978 MB; no new clone or tree). Takes: 0 made, 0 kept. 4,472 working minutes at this writing.
+
+
 ## MARKS 51: A6 HUNG CHAIN, THE SWEPT CONE WITH A HEAD AND THE ORDER NOTCHES, ON A DEV LAY (Dec 6, 2026; written 7:46 AM MT)
 
 NOTHING WIRED: no builder writes the words; every sheet is HAND-SET on the marks' dev page. The lead's order

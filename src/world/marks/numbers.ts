@@ -1216,6 +1216,13 @@ export function trackGhost(land?: string): number {
 //     palette's `Bright interior motion` colour ... at full strength", l.137 "with the dark surround", l.146
 //     "Do not widen the hitbox"): `Bright interior motion` at full strength in the front's dark surround,
 //     the card's breadth, not grown. A sheet to the lead first, NOTHING IS WIRED: no builder writes the word.
+//   `fadeOf`: THE EDGE FADES INTO THE RIM (the lead's ruling of Dec 6, 2026, 7:53 AM MT, on the swept cones'
+//     sheets: "The fade of the edge's line and its surround into the rim over the last tenth of the tell: YES
+//     on V1, V5, W2 and A6 ... (at 300 percent the doubled rim of today reads as two lines to the end; with
+//     the fade it closes clean)"): over this last share of the tell (his "last tenth") the edge's pale line
+//     and its surround lose their strength evenly, to none at the tell's end, where no edge is laid; the
+//     fill is not touched. With Reduce Motion the edge stands at the data's steps, the last of them at the
+//     share where the fade begins, so at full strength. To undo: take `fadeOf` and its lines of sweep.ts out.
 export const SWEEP = {
   word: 'sweep',
   asAgainst: 'against',
@@ -1223,11 +1230,10 @@ export const SWEEP = {
   asFilled: 'filled',
   asBeam: 'beam',
   asHead: 'head',
-  asFading: 'fading',
-  fadeOf: 0.1,
   filled: true as boolean,
   sliceRad: Math.PI / 48,
   hideOf: 0.6,
+  fadeOf: 0.1,
 } as const;
 
 // THE ORDER NOTCHES (the Ashen Monarch's A6 Hung Chain; notch.ts). game-plan/ENEMIES-lords.md l.531: "One
@@ -1254,12 +1260,11 @@ export const SWEEP = {
 // of a swept cone with this word lays the core ONCE on the head's wedge alone (the item's `part`: its middle
 // and its half angle, anywhere inside the card's angle), on the whole fan's wash and rim. PICK (no line says
 // what a strike that crosses as a wedge wears inside; the beam's rule above: only what hurts wears the core).
-// THE FADING EDGE (SWEEP.asFading, SWEEP.fadeOf above; the lead's word of Dec 6, 2026, 6:58 AM MT on the
-// swept cone's sheet: "the edge's line beside the far rim at 95 of 100 reading as a doubled rim (offer one
-// cure on the next sheet: the edge's line fades into the rim over the last tenth, or the rim yields where
-// the edge stands on it)"). THE ONE CURE OFFERED, behind this word until he rules: over the last share
-// `fadeOf` of the tell (his "last tenth") the edge's pale line and its surround lose their strength evenly,
-// to none at the tell's end; the fill is as without the word. To undo: take the word and `fadeOf` out.
+// THE FADING EDGE (SWEEP.fadeOf above) was first offered behind a word of its own on A6's sheet (the lead's
+// word of Dec 6, 2026, 6:58 AM MT: "offer one cure on the next sheet: the edge's line fades into the rim over
+// the last tenth, or the rim yields where the edge stands on it"); ruled at 7:53 AM MT, it is the rule of every
+// swept cone (the hole's and the head's too) and the word is gone: a cone named with it wears its crescent,
+// as with every part sweep.ts does not know. The beam wears no thin edge and so has none to fade.
 export const ORDER_NOTCH = {
   word: 'notch',
   counts: { one: 1, two: 2 },

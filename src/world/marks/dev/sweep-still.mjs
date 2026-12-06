@@ -29,7 +29,6 @@
 //   built-NN       the same tick, the cone handed the words of the sweep and of the head with its two notches,
 //                  the disk its one notch
 //   nonotch-NN     the same, no notch handed
-//   cure-NN        as built-NN with the word of the edge that fades into the rim
 //   live-NN        the strike NN hundredths run, as the rules lay it and the game draws it today
 //   strike-NN      the same tick, the cone handed as the whole fan with the words and the head's wedge beside it
 // --nolord: no lord stands at the apex in the set `look` (a card laid on another lord's land).
@@ -88,7 +87,6 @@ if (SET === 'chain') {
   for (const pc of [0, 25, 50, 75, 100]) SHOTS.push([`today-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, word: false, lord: true }]);
   for (const pc of [0, 3, 25, 40, 44, 50, 56, 75, 90, 95, 97, 100]) SHOTS.push([`built-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', lord: true }]);
   for (const pc of [44, 50]) SHOTS.push([`nonotch-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', notch: false, lord: true }]);
-  for (const pc of [90, 95, 97, 100]) SHOTS.push([`cure-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', fading: true, lord: true }]);
   // The strike: the disk live, the disk cleared and the cone waiting, the head entering, crossing, at the far edge.
   for (const pc of [0, 15, 45, 65, 80, 100]) {
     SHOTS.push([`live-${nn(pc)}`, { marks: 'live', pack: 'none', spent: pc / 100, word: false, lord: true }]);

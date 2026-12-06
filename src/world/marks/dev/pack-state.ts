@@ -203,8 +203,7 @@ export interface Asked {
    * the rules hold it today); `reduce` true, the tell is handed with Reduce Motion's bit.
    */
   lord?: boolean;
-  /** Of the lay `sweep`, read by the page (dev/sweep-hand.ts): `fading` true, the edge is handed with the word of the fading; `notch` false, a card with notches (A6) is handed without them. */
-  fading?: boolean;
+  /** Of the lay `sweep`, read by the page (dev/sweep-hand.ts): `notch` false, a card with notches (A6) is handed without them. */
   notch?: boolean;
   part?: boolean;
   reduce?: boolean;

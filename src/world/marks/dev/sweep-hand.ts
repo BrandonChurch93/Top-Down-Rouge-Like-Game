@@ -78,7 +78,7 @@ const over: WorldPainter = (it, sink) => {
  * the word, the beam's middle line then (null: the strike goes as the game hands it today); the word is the
  * beam's and no look is read. To be called once the door was, and after the page's other views of a mark.
  */
-export function sweepsOver(turn: 1 | -1 | null, look?: SweepLook, more: { full?: number; reduce?: boolean; beam?: { wide: number; line: number | null }; head?: { angle: number; arc: number } | null; notches?: boolean; fading?: boolean } = {}): void {
+export function sweepsOver(turn: 1 | -1 | null, look?: SweepLook, more: { full?: number; reduce?: boolean; beam?: { wide: number; line: number | null }; head?: { angle: number; arc: number } | null; notches?: boolean } = {}): void {
   headed = turn !== null && more.head !== undefined;
   head = headed ? more.head ?? null : null;
   notched = headed && more.notches === true ? { disk: `${ORDER_NOTCH.word}.one`, cone: `${ORDER_NOTCH.word}.two` } : null;
@@ -96,10 +96,8 @@ export function sweepsOver(turn: 1 | -1 | null, look?: SweepLook, more: { full?:
   else if (look === 'bare') parts.push(SWEEP.asBare);
   else if (look === 'filled') parts.push(SWEEP.asFilled);
   else if (look !== undefined) throw new Error(`There is no look of the sweep named "${String(look)}": bare, filled`);
-  // `more.head` (A6): the word of the head; `more.notches`: its disk and its cone are handed their notches;
-  // `more.fading`: the word of the edge that fades into the rim (the one cure offered of the doubled rim).
+  // `more.head` (A6): the word of the head; `more.notches`: its disk and its cone are handed their notches.
   if (headed) parts.push(SWEEP.asHead);
-  if (more.fading === true && !beam) parts.push(SWEEP.asFading);
   word = parts.join('.');
   const own = overOwnMark(over);
   if (own !== null) built = own;

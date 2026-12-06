@@ -13,6 +13,7 @@ import { shapeBox } from '../../contract/index';
 import type { AnyShape, BoxShape, DamageClass, Enemy, HazardClip, NeutralMarkKind, Shape, State, Vec } from '../../contract/index';
 import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
+import { eliteLaneChevrons } from './way';
 
 /** The form of a card or of a mark, as this folder names it to the data agent (DATA2). */
 export type Form =
@@ -106,6 +107,13 @@ export interface Mark {
    * 'none'. Absent: the mark is laid with no word and is drawn "plain in the neutral family", as before.
    */
   neutral?: NeutralMarkKind;
+  /**
+   * A rush's lane is told the plan's way A, travelling chevrons: its card's line gives the lane a code of that
+   * way (./way.ts, `eliteLaneChevrons`; l.109, l.115, l.440), and ../play `printedOf` prints the contract's
+   * word 'chevrons' in place of 'lane'. Absent: way B or no code, the word 'lane'. Nothing else of the mark
+   * differs: the shape, the ticks and the hurt are a lane's.
+   */
+  chevrons?: boolean;
   make(l: Lock): Laid;
 }
 
@@ -522,6 +530,7 @@ interface MarkInit {
   asks?: boolean;
   clip?: HazardClip;
   neutral?: NeutralMarkKind;
+  chevrons?: boolean;
   make(l: Lock): Laid;
 }
 /** The one word of the walls' clip (the contract's HAZARD_CLIPS). */
@@ -529,7 +538,7 @@ const WALLS: HazardClip = 'walls';
 /** A mark's time of harm that is its impact alone: the hazard is live for the one step it lands on (../play `lay`). */
 const IMPACT = 0;
 function mark(m: MarkInit): Mark {
-  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, ends: m.ends ?? 0, ...(m.asks ? { asks: true } : {}), ...(m.clip ? { clip: m.clip } : {}), ...(m.neutral ? { neutral: m.neutral } : {}), make: m.make };
+  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, ends: m.ends ?? 0, ...(m.asks ? { asks: true } : {}), ...(m.clip ? { clip: m.clip } : {}), ...(m.neutral ? { neutral: m.neutral } : {}), ...(m.chevrons ? { chevrons: true } : {}), make: m.make };
 }
 
 /**
@@ -645,14 +654,15 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   /**
    * A rush: the body travels the lane in the strike; the hurt is the box it leads with (l.111 "leading 0.65 L
    * wide by 0.70 L deep hurtbox clipped inside lane", and so l.177, l.243, l.375, l.442, l.510), swept from
-   * where the body was a tick ago.
+   * where the body was a tick ago. Its lane is told the way its card's Tell gives it: travelling chevrons where
+   * the Tell names a code of the plan's way A (l.109, l.440), else as a lane (./way.ts, `eliteLaneChevrons`).
    */
   const rushAct = (h: string, tellKey: string): Act => {
     const n = (k: string): number => eliteNumber(h, k);
     return {
       tell: ticks(n(tellKey)), strike: ticks(n('strike_s')), rush: n('reach_L'),
       marks: [mark({
-        form: 'rush', cls: cls(h), tell: ticks(n(tellKey)), live: ticks(n('strike_s')),
+        form: 'rush', cls: cls(h), tell: ticks(n(tellKey)), live: ticks(n('strike_s')), chevrons: eliteLaneChevrons(h),
         make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L') } }),
       })],
     };
@@ -789,7 +799,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       tell: ticks(t.n('trimTell_s')), strike: ticks(n('strike_s')), rush: t.n('trimReach_L'), rest: ticks(t.n('trimSettle_s')), recovery: ticks(t.n('trimRecovery_s')),
       gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
       marks: [mark({
-        form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(n('strike_s')),
+        // The fourth lunge is told the way its own line gives it (l.115, "FX6-2 lunge": the card's Changes).
+        form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(n('strike_s')), chevrons: eliteLaneChevrons(h, 'Changes'),
         make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
       })],
     }] : [];
@@ -1001,7 +1012,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       tell: ticks(t.n('trimTell_s')), strike: ticks(eliteNumber(h, 'strike_s')), rush: t.n('trimReach_L'), rest: ticks(t.n('trimTurn_s')), recovery: ticks(t.n('trimRecovery_s')),
       gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
       marks: [mark({
-        form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(eliteNumber(h, 'strike_s')),
+        // The return lane is told the way its own line gives it (l.247, "FX6-3 lane": the card's Changes).
+        form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(eliteNumber(h, 'strike_s')), chevrons: eliteLaneChevrons(h, 'Changes'),
         make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: eliteNumber(h, 'boxWide_L') / 2, lead: eliteNumber(h, 'boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
       })],
     }] : [];

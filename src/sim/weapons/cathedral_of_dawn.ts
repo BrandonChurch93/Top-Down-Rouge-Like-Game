@@ -11,7 +11,7 @@
 import { cos, sin } from '../../core/math';
 import { shapeBox } from '../contract/index';
 import type { JsonObject } from '../contract/index';
-import { cycle, DEG, facingAngle, foes, hit, inCircle, LEFT, num, row, show, strikeProps } from './frame';
+import { cycle, DEG, facingAngle, flash, foes, hit, inCircle, LEFT, num, row, show, strikeProps } from './frame';
 import type { Body, Fire, WeaponDef } from './frame';
 import { inBeam } from './saints_ray';
 import { radial, sized } from './shapes';
@@ -59,7 +59,7 @@ function star(f: Fire): void {
   // For the scene (contract 3, W1): the beams of this flash, each from the knight to its end, on its one tick.
   for (let b = 0; b < beams; b++) {
     const angle = facing + LEFT * b * step;
-    show(f, `beam${b}@${f.now}`, shapeBox(at.x, at.y, at.x + cos(angle) * length, at.y + sin(angle) * length, half), { from: f.now, until: f.now });
+    flash(f, `beam${b}@${f.now}`, shapeBox(at.x, at.y, at.x + cos(angle) * length, at.y + sin(angle) * length, half));
   }
   // PICK (BALANCE-weapons.md l.1129, "for 12 damage on each foe they cross"): a foe that two beams cross,
   // near the knight where they meet, is hit once a flash.

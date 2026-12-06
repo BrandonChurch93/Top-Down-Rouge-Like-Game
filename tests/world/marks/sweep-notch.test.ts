@@ -19,7 +19,7 @@
 //
 // NO ORDER NOTCH IS PAINTED TODAY (READ: no line of src/world/marks lays one), so the card's notches are built here.
 //
-// THE LAW ASKED (src/world/marks/numbers.ts, ORDER_NOTCH, SWEEP.asHead, SWEEP.asFading, SWEEP.fadeOf):
+// THE LAW ASKED (src/world/marks/numbers.ts, ORDER_NOTCH, SWEEP.asHead, SWEEP.fadeOf):
 //   THE NOTCHES. An item whose `mark` carries, after a point where other words stand before it, the word of
 //   the notch and after a point the word of a count (one, two) wears in its TELL that many notches on its
 //   rim, the same at every share of the tell (they say an order, not a time), and none in its strike:
@@ -40,7 +40,8 @@
 //   and its half angle, anywhere inside the card's angle), the whole fan's wash and rim as a swept cone's
 //   strike wears them and the core ONCE on the wedge alone, from the apex to under the rim (only the head
 //   hurts, l.533). A wedge that reaches outside the card's angle: the strike as without the word.
-//   THE FADING EDGE. A swept cone whose word carries the word of the fading wears the sweep's own tell but
+//   THE FADING EDGE (first asked behind a word of its own; the lead's ruling of Dec 6, 2026, 7:53 AM MT made
+//   it the rule of every swept cone, and the word is gone). A swept cone wears the sweep's tell but
 //   for the edge's two parts (its dark surround and its pale line), which over the last share `fadeOf` of
 //   the tell lose their strength evenly, to none at the tell's end, where no edge is laid at all; the fill
 //   is the sweep's own at every share.
@@ -61,9 +62,8 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS });
 /** The words asked, read so that a tree without them is red and not broken. */
 interface NotchWords { word: string; counts: Record<string, number>; spanDeg: number; atL: number; gapDeg: number }
 const ORDER_NOTCH = (numbers as unknown as { ORDER_NOTCH?: NotchWords }).ORDER_NOTCH ?? { word: 'NOT-BUILT', counts: { one: 1, two: 2 }, spanDeg: 0, atL: 0, gapDeg: 0 };
-const S = SWEEP as unknown as { asHead?: string; asFading?: string; fadeOf?: number };
+const S = SWEEP as unknown as { asHead?: string; fadeOf?: number };
 const HEAD = S.asHead ?? 'NOT-BUILT-HEAD';
-const FADING = S.asFading ?? 'NOT-BUILT-FADING';
 const FADE_OF = S.fadeOf ?? 0;
 
 /** The test's own: the length of a point in L, how near two numbers are one, how near a line no place is asked. */
@@ -169,10 +169,8 @@ describe('the order notches: the words', () => {
     expect(ORDER_NOTCH.counts['one']).toBe(1);
     expect(ORDER_NOTCH.counts['two']).toBe(2);
     expect(typeof S.asHead).toBe('string');
-    expect(typeof S.asFading).toBe('string');
-    expect(new Set([ORDER_NOTCH.word, FUSE.word, SWEEP.word, SWEEP.asAgainst, SWEEP.asBare, SWEEP.asFilled, SWEEP.asBeam, HEAD, FADING, ...Object.keys(ORDER_NOTCH.counts)]).size).toBe(9 + Object.keys(ORDER_NOTCH.counts).length);
+    expect(new Set([ORDER_NOTCH.word, FUSE.word, SWEEP.word, SWEEP.asAgainst, SWEEP.asBare, SWEEP.asFilled, SWEEP.asBeam, HEAD, ...Object.keys(ORDER_NOTCH.counts)]).size).toBe(8 + Object.keys(ORDER_NOTCH.counts).length);
     expect(HEAD).not.toContain('.');
-    expect(FADING).not.toContain('.');
     expect(FADE_OF).toBeGreaterThan(0);
     expect(FADE_OF).toBeLessThanOrEqual(0.5);
     expect(long).toBeGreaterThan(cord * 2);
@@ -301,38 +299,38 @@ describe("a swept cone's head: the strike", () => {
 });
 
 describe("a swept cone's edge that fades into the rim", () => {
-  const FADE_WORD = word(SWEEP.word, FADING);
   /** The edge's two parts: what a swept cone lays beside its fill that the cone without the word does not. */
   const edgeOf = (c: Cone, t: number, mark: string, more: Record<string, unknown> = {}): Part[] => own(cone(c, t, mark, more), cone(c, t, undefined, more)).filter((p) => !isCore(p));
   const fillOf = (c: Cone, t: number, mark: string): string[] => laid(cone(c, t, mark)).filter(isCore).map(key);
+  /** The edge's two parts but for their strength: where they stand and what they are painted in. */
+  const placed = (edge: Part[]): string[] => edge.map((p) => key({ ...p, alpha: 1 }));
   for (const [name, c] of Object.entries(CONES)) {
-    it(`${name}: a guard: the sweep's edge is two parts at full strength at every share`, () => {
-      for (const t of [0, 0.5, 0.95, 1]) {
-        const edge = edgeOf(c, t, SWEEP.word);
-        expect(edge).toHaveLength(2);
-        expect(edge.filter(isDark)).toHaveLength(1);
-        expect(edge.filter(isPale)).toHaveLength(1);
-      }
-    });
-    it(`${name}: before the last share it is the sweep's own`, () => {
-      for (const t of [0, 0.2, 0.5, 1 - FADE_OF - 0.01]) expect(keys(cone(c, t, FADE_WORD))).toEqual(keys(cone(c, t, SWEEP.word)));
-    });
-    it(`${name}: over the last share the edge's two parts stand where the sweep's stand and lose their strength evenly; at the tell's end no edge is laid; the fill is the sweep's own`, () => {
-      for (const back of [0.9, 0.75, 0.5, 0.25, 0.1]) {
-        const t = 1 - FADE_OF * back;
-        const plain = edgeOf(c, t, SWEEP.word);
-        const faded = edgeOf(c, t, FADE_WORD);
-        expect(faded, `share ${t}`).toHaveLength(2);
-        for (let i = 0; i < 2; i++) {
-          const a = plain[i]!;
-          const b = faded[i]!;
-          expect(key({ ...b, alpha: 1 })).toBe(key({ ...a, alpha: 1 }));
-          expect(Math.abs(b.alpha - back), `share ${t}: strength ${b.alpha}`).toBeLessThan(1e-6);
+    for (const mark of [SWEEP.word, word(SWEEP.word, HEAD)]) {
+      it(`${name}, "${mark}": before the last share the edge is two parts at full strength`, () => {
+        for (const t of [0, 0.2, 0.5, 1 - FADE_OF - 0.01]) {
+          const edge = edgeOf(c, t, mark);
+          expect(edge, `share ${t}`).toHaveLength(2);
+          expect(edge.filter(isDark)).toHaveLength(1);
+          expect(edge.filter(isPale)).toHaveLength(1);
         }
-        expect(fillOf(c, t, FADE_WORD)).toEqual(fillOf(c, t, SWEEP.word));
-      }
-      expect(edgeOf(c, 1, FADE_WORD)).toHaveLength(0);
-      expect(fillOf(c, 1, FADE_WORD)).toEqual(fillOf(c, 1, SWEEP.word));
-    });
+      });
+      it(`${name}, "${mark}": over the last share the edge's two parts lose their strength evenly; at the tell's end no edge is laid; the fill is there to the end`, () => {
+        for (const back of [0.9, 0.75, 0.5, 0.25, 0.1]) {
+          const t = 1 - FADE_OF * back;
+          const faded = edgeOf(c, t, mark);
+          expect(faded, `share ${t}`).toHaveLength(2);
+          expect(faded.map((p) => p.colour).sort()).toEqual([n.edge, n.palette.bright].sort());
+          for (const part of faded) expect(Math.abs(part.alpha - back), `share ${t}: strength ${part.alpha}`).toBeLessThan(1e-6);
+          expect(fillOf(c, t, mark).length, `share ${t}: the fill`).toBeGreaterThan(0);
+        }
+        expect(edgeOf(c, 1, mark)).toHaveLength(0);
+        expect(fillOf(c, 1, mark).length).toBeGreaterThan(0);
+      });
+      it(`${name}, "${mark}": the fading edge keeps the place it would hold (two shares a breath apart, one before the fade and one in it, lay the same two kinds of part)`, () => {
+        const before = edgeOf(c, 1 - FADE_OF - 1e-7, mark);
+        const within = edgeOf(c, 1 - FADE_OF + 1e-7, mark);
+        expect(placed(within).map((k) => k.split(' ')[0])).toEqual(placed(before).map((k) => k.split(' ')[0]));
+      });
+    }
   }
 });

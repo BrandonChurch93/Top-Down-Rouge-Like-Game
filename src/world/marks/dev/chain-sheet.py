@@ -8,7 +8,7 @@ of the edge's line beside the far rim reading as a doubled rim).
         --sheet tell|strike --tree "<what the tree is>" --out <dir> [--hand "..."] [--body "..."]
 
 `tell`: the tell as the game draws it today and hand-set, whole; the notches beside the moving edge at true
-size; the far rim as built and with the one cure, at true size and three times. `strike`: the strike as the
+size; the far rim, where the edge fades into it, at true size and three times. `strike`: the strike as the
 game draws it today and hand-set. Every set laid side by side is proved to differ first (differ.py,
 refuse_equal): no sheet is written where two of its pictures are one. Every place is read from FACTS.json
 (the stills' own); the sheet types no number of the game. Reads PIL and numpy.
@@ -125,14 +125,9 @@ def main():
         dn = [("the disk, hand-set, 50 of 100", cut(still("built-50"), disk_box)), ("the disk, today, 50 of 100", cut(still("today-50"), disk_box))]
         said += refuse_equal(dn, who)
         sections.append(("THE DISK'S ONE NOTCH, every px as drawn (100 percent), beside the same tick today", dn, 1))
-        asb = [(f"as built, {s} of 100", cut(still(f"built-{s:02d}"), rim_box)) for s in RIM]
-        cure = [(f"the cure, {s} of 100", cut(still(f"cure-{s:02d}"), rim_box)) for s in RIM]
-        said += refuse_equal(asb, who)
-        said += refuse_equal(cure, who)
-        for (na, x), (nb, y) in zip(asb, cure):
-            said += refuse_equal([(na, x), (nb, y)], who)
-        sections.append((f"THE DOUBLED RIM (the far side's middle), AS BUILT: the edge's line stands at full strength to the end; every px laid {TIMES} by {TIMES}, none smoothed", asb, TIMES))
-        sections.append((f"THE ONE CURE OFFERED: the edge's line and its surround fade into the rim over the last tenth of the tell; every px laid {TIMES} by {TIMES}, none smoothed", cure, TIMES))
+        rim = [(f"hand-set, {s} of 100", cut(still(f"built-{s:02d}"), rim_box)) for s in RIM]
+        said += refuse_equal(rim, who)
+        sections.append((f"THE FAR RIM (the far side's middle): the edge's line and its surround fade into the rim over the last tenth of the tell (the lead's ruling of Dec 6, 2026, 7:53 AM MT; the sheet of 7:46 AM showed it beside the edge at full strength to the end); every px laid {TIMES} by {TIMES}, none smoothed", rim, TIMES))
         name = f"Dusk Knight - swept cone tell {a.card} {a.window}"
     else:
         live = [(f"today, {s} of 100 of the strike", cut(still(f"live-{s:02d}"))) for s in SPENT]
