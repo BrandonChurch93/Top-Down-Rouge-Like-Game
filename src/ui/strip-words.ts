@@ -320,7 +320,7 @@ function rowPlates(elements: readonly LayoutElement[]): { box: Box; pin: string 
  * corner ends (the kills' pill); the wide window's files lay it across the whole head, over the control's
  * columns, and the control, set on the pills' middle line (`onTheRow`), stood two rows under its foot. The
  * carried files stay byte for byte, so the composer lays them by this rule: a wordless bar of the strip
- * (`STRIP_BARE`, with a fill) that begins left of a boxed control and runs into its columns ends where the
+ * (`STRIP_BARE`, with a fill: a child laid in its well, or one that shows a share) that begins left of a boxed control and runs into its columns ends where the
  * last plate of that control's corner left of it ends (PICK: the iPad's own lay); its fill is laid in it as in
  * any track. Left as laid where the corner holds no such plate, or the bar already ends left of the control.
  */
@@ -333,7 +333,7 @@ function leftOfTheControl<F extends { elements: LayoutElement[] }>(file: F): F {
   let laid: LayoutElement[] | null = null;
   file.elements.forEach((el, at) => {
     const own = boxOf(el);
-    if (own === null || el.pin === undefined || el.part === undefined || !STRIP_BARE.some((bare) => el.part!.startsWith(bare)) || !(el.children ?? []).some((child) => child.amount !== undefined)) return;
+    if (own === null || el.pin === undefined || el.part === undefined || !STRIP_BARE.some((bare) => el.part!.startsWith(bare)) || !(el.children ?? []).some((child) => child.well === true || child.amount !== undefined)) return;
     let end = own[0] + own[2];
     for (const control of controls) {
       const box = boxOf(control)!;
