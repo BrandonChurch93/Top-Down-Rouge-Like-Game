@@ -1,0 +1,72 @@
+{
+  "part": "body-la1-warchief-standard",
+  "pack": "la1",
+  "size": {
+    "px": 512,
+    "L": 1.85,
+    "pick": "game-plan/BALANCE-feel.md l.241: Boss, drawn length 1.85 L, and no setting holds it; 512 px is the height this part gives the Skull-Banner Warchief's BODY, beside whom the standard is cut at his own scale, as he stands on the approved sheet EN5 (EN5-2, the mantle's top to the boots), so the standard stands as tall beside him as it does there; to that body's height cut-keys.py scales every key. tests/world/bodies/big/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    700,
+    900
+  ],
+  "frames": [
+    {
+      "name": "stand-1",
+      "file": "keys/stand-1.png",
+      "from": "original/t1_standard.png"
+    },
+    {
+      "name": "stand-2",
+      "file": "keys/stand-2.png",
+      "from": "original/t1_standard.png"
+    },
+    {
+      "name": "stand-3",
+      "file": "keys/stand-3.png",
+      "from": "original/t1_standard.png"
+    },
+    {
+      "name": "lie-1",
+      "file": "keys/lie-1.png",
+      "from": "original/t1_standard.png"
+    },
+    {
+      "name": "edge-stand-1",
+      "file": "edge/stand-1.png",
+      "from": "original/t1_standard.png"
+    },
+    {
+      "name": "edge-stand-2",
+      "file": "edge/stand-2.png",
+      "from": "original/t1_standard.png"
+    },
+    {
+      "name": "edge-stand-3",
+      "file": "edge/stand-3.png",
+      "from": "original/t1_standard.png"
+    },
+    {
+      "name": "edge-lie-1",
+      "file": "edge/lie-1.png",
+      "from": "original/t1_standard.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_skull_banner_warchief",
+      "form": "part",
+      "sets": {
+        "stand": [
+          "stand-1",
+          "stand-2",
+          "stand-3"
+        ],
+        "lie": [
+          "lie-1"
+        ]
+      }
+    }
+  ]
+}

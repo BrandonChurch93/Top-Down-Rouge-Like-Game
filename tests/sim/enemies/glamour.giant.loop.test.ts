@@ -12,8 +12,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { DataId, Hazard, LevelId, Modules, WeaponShape } from '../../../src/sim/index';
+import { shapeHits } from '../../../src/sim/contract/index';
+import type { Ctx, State } from '../../../src/sim/contract/index';
 import { levels, weapons as weaponRows } from '../../../src/data/index';
-import { COPY, GLAMOUR_FLIGHT_NO_HIT, GLAMOUR_GIANTS, glamourStage } from '../../../src/sim/enemies/glamour';
+import { COPY, GLAMOUR_GIANTS, glamourStage } from '../../../src/sim/enemies/glamour';
 import { shapeTouches } from '../../../src/sim/enemies/hand';
 
 /**
@@ -43,9 +45,8 @@ function fightOf(): { id: LevelId; fight: number } {
   throw new Error(`no fight of the ${GIANT}`);
 }
 
-/** A shape that hits, as the rule reads one: 'live', a carried weapon's, with a width, no flight that hits nothing. */
-const hitbox = (sh: WeaponShape): boolean =>
-  sh.phase === 'live' && sh.slot >= 0 && !(sh.shape.kind === 'capsule' && sh.shape.r === 0) && !(sh.flight === true && GLAMOUR_FLIGHT_NO_HIT.includes(sh.weapon));
+/** A shape that hits, as the rule asks it: a carried weapon's, and the weapons' own word through the contract's one reader. */
+const hitbox = (state: State, ctx: Ctx, sh: WeaponShape): boolean => sh.slot >= 0 && shapeHits(state, ctx, sh);
 
 interface Ride {
   /** True when the fight was reached and its body stood. */
@@ -98,7 +99,7 @@ function ride(carried: 'first' | 'none' | DataId, harmless = false): Ride {
     for (const h of standing.values()) {
       if (h.shape.kind !== 'circle') continue;
       const c = h.shape;
-      touched ||= state.shapes.some((sh) => hitbox(sh) && shapeTouches(sh.shape, { x: c.x, y: c.y }, c.r));
+      touched ||= state.shapes.some((sh) => hitbox(state, ctx, sh) && shapeTouches(sh.shape, { x: c.x, y: c.y }, c.r));
     }
     sim.step([]);
     if (fight === null || body === undefined) continue;
