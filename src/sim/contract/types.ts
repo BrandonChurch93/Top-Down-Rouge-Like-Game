@@ -397,6 +397,21 @@ export interface Rider {
    */
   faceTold?: 1 | -1;
   /**
+   * T51 (kit/addenda/036, rule 5; game-plan/GAME-PLAN-systems.md l.93, "the mouse or right stick sets the
+   * facing for forward weapons only"): the direction the player's last input `face` told beside its side,
+   * of length 1, y down the screen: the pointer's bearing from the knight, the right stick's own bearing.
+   * The key is absent where no side is told and where the telling carried no bearing. Written by the loop
+   * alone, with `faceTold` (setFaceTold of state.ts). While it stands it is the way forward
+   * (wayForward of state.ts); `faceTold` stays the side his picture shows (R102) and `dir` is not moved.
+   * No reader but wayForward reads this key. faceToldStrays(state) says when it stands with no told side
+   * or is not of length 1 (the bed asks it of every state of every ride).
+   * PICK (addendum 036 rule 5 names the direction and no shape of a state or of an input): a key of its
+   * own beside the side, so that a replay and a page of before the word (a side alone) mean what they
+   * meant, and the picture's side is told by the page as it was. To undo: drop the key and the input's
+   * two parts.
+   */
+  faceToldDir?: Vec;
+  /**
    * T50 (the lead's mail of Dec 5, 2026, 10:05 PM MT on the weapons builder's ask of 10:03 PM MT; addendum
    * 036; game-plan/GAME-PLAN-systems.md l.92, D3: "Facing is the last direction ridden; he keeps it while
    * standing still. Forward weapons use it." and "Each run starts facing right"): the direction the knight

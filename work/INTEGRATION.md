@@ -1352,3 +1352,5 @@ A loop in a test has a bound: three that rode a sim with none got one (`integrat
 ## T51 begun on `agent/contract-t51` (over T50's `c5486939`; Dec 5, 2026, 11:52 PM MT)
 
 Row 1 of the lead's mail of 10:44 PM MT: `wayForward(state)` in `src/sim/contract/state.ts`, the one function of the way forward for every reader (addendum 036, rules 2 and 5). Red first. The copies of the weapons and the scene go in their owners' revs. `src/sim/contract/README.md`, its last section. Not handed in: T50 has not landed at this line.
+
+Row 2, the contract's side (12:03 AM MT, Dec 6): the input `face` may carry a bearing (`x`, `y` on `STEER_GRID`) beside its side; the loop stores it over its length in `rider.faceToldDir`; `wayForward` gives it while it stands; `faceToldStrays` is a row of the bed. A PICK, mailed to the lead 12:02 AM MT. The page's side (the app's builder) is not built: until it sends a bearing nothing changes for a player.

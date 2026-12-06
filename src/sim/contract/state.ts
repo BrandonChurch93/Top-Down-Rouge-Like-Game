@@ -1,6 +1,7 @@
 // The state at tick 0, and the small helpers every module uses to add a thing to it.
 import { hypot } from '../../core/math';
 import { buildData, parseLevelId } from './data';
+import { STEER_GRID } from './inputs';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
 import type { SimEventBody } from './events';
@@ -186,16 +187,53 @@ export function riderDirStrays(state: State): boolean {
  */
 export function wayForward(state: State): Vec {
   const told = state.rider.faceTold;
-  return told === undefined ? { x: state.rider.dir.x, y: state.rider.dir.y } : { x: told, y: 0 };
+  if (told === undefined) return { x: state.rider.dir.x, y: state.rider.dir.y };
+  // Row 2 of T51 (Rider.faceToldDir): the told direction where the telling carried a bearing.
+  const bearing = state.rider.faceToldDir;
+  return bearing === undefined ? { x: told, y: 0 } : { x: bearing.x, y: bearing.y };
+}
+
+/**
+ * A part of a bearing brought onto the grid of STEER_GRID, as the rider's `steer` brings the stick: the
+ * nearest whole number, held within the grid. No number, or none given, is nought.
+ */
+function onSteerGrid(v: number | undefined): number {
+  if (v === undefined || !Number.isFinite(v)) return 0;
+  return Math.max(-STEER_GRID, Math.min(STEER_GRID, Math.round(v)));
 }
 
 /**
  * R101 (types.ts, Rider.faceTold): the loop's write of the input `face`: the told side stands in
  * state.rider.faceTold; with no side the key is taken away, so a rider told none holds none.
+ * T51 (Rider.faceToldDir): a bearing given beside the side (both parts numbers, not both nought once on
+ * the grid) stands over its length in state.rider.faceToldDir; with no side, or with no such bearing, that
+ * key is taken away.
  */
-export function setFaceTold(state: State, side?: 1 | -1): void {
-  if (side === undefined) delete state.rider.faceTold;
-  else state.rider.faceTold = side;
+export function setFaceTold(state: State, side?: 1 | -1, x?: number, y?: number): void {
+  if (side === undefined) {
+    delete state.rider.faceTold;
+    delete state.rider.faceToldDir;
+    return;
+  }
+  state.rider.faceTold = side;
+  const given = x !== undefined && y !== undefined && Number.isFinite(x) && Number.isFinite(y);
+  const bx = given ? onSteerGrid(x) : 0;
+  const by = given ? onSteerGrid(y) : 0;
+  const len = hypot(bx, by);
+  if (len > 0) state.rider.faceToldDir = { x: bx / len, y: by / len };
+  else delete state.rider.faceToldDir;
+}
+
+/**
+ * T51, Rider.faceToldDir: true when a state holds a told direction with no told side beside it, or one
+ * that is not of length 1. False where the key is absent. The bed asks it of every state of every ride.
+ */
+export function faceToldStrays(state: State): boolean {
+  const d = state.rider.faceToldDir;
+  if (d === undefined) return false;
+  if (state.rider.faceTold === undefined) return true;
+  const len = hypot(d.x, d.y);
+  return !(len >= 1 - DIR_HAIR && len <= 1 + DIR_HAIR);
 }
 
 /**

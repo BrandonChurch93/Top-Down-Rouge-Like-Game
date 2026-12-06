@@ -1100,3 +1100,14 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - READERS: the weapons' `facingDir` and the scene's one line each hold a copy of this rule in T50 (the addendum's rule 5); in T51 each reads this function and its copy goes, in its owner's rev. A rule outside the weapons that reads the plan's facing of the knight (rule 6) reads it too.
 - NOT IN IT: the told facing as a direction (the pointer's bearing, the right stick's own bearing), the second row of T51, with the app's builder and the rider field builder.
 - Held by `tests/sim/contract/way-forward.test.ts` (7 tests).
+
+### T51, row 2, the contract's side: the told facing as a direction (Dec 6, 2026, 12:03 AM MT; addendum 036, rule 5; a PICK mailed to the lead 12:02 AM MT)
+
+- THE INPUT (`inputs.ts`): `{ type: 'face'; side?: 1 | -1; x?: number; y?: number }`. `x`, `y` are a bearing on the grid of `STEER_GRID`, as `steer` holds the stick: the pointer's place from the knight on the ground, the right stick's own lean. Given only beside a side. A side with no bearing means what it meant before the keys; a bearing with no side tells nothing.
+- THE STATE (`types.ts`): `Rider.faceToldDir?: Vec`, the bearing over its length; absent where no side is told and where the telling carried no bearing. Written by the loop alone (`setFaceTold(state, side, x, y)`), at once, under a closed gate too. `faceTold` stays the side his picture shows (R102: the rider's step is unchanged) and `dir` is not moved.
+- THE WAY FORWARD: `wayForward(state)` gives `faceToldDir` where it stands, else the told side level, else `dir`. No reader but `wayForward` reads the key.
+- `faceToldStrays(state)`: true where the direction stands with no told side or is not of length 1. A row of the bed.
+- THE HASH: an absent key is not hashed (rule 5), so a ride that tells a side alone, or none, hashes as before; a replay of before the keys plays as before.
+- THE APP'S, not built here: `src/app/inputs/face.ts` and `src/app/core.ts` l.1337 send the side alone today. To tell a direction the page sends the bearing beside the side; how coarse it makes it (the input is logged at each change) is the page's.
+- PICK (addendum 036 rule 5 names the direction and no shape): two optional keys of the input and one optional key of the state, beside the side. To undo: drop them.
+- Held by `tests/sim/loop/face-dir.test.ts` (9 tests).
