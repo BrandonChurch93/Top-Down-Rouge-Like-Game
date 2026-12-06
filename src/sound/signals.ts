@@ -52,6 +52,13 @@ const NONE = 0;
 
 const signal = (trigger: TriggerName, ...parts: string[]): Signal => ({ trigger, key: parts.join(KEY_JOIN) });
 
+/**
+ * Whether a hit the rules tell is a tick of a status. THE SEAM of the red rev: it reads nothing.
+ */
+export function isTick(_event: SimEvent): boolean {
+  return false;
+}
+
 /** A weapon the knight carries for the first time: its loop starts. */
 function carries(memory: SoundMemory, weapon: DataId | null, out: Signal[]): void {
   if (weapon === null || memory.carried.includes(weapon)) return;
