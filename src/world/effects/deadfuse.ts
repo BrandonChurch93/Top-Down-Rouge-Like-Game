@@ -26,7 +26,9 @@
 // pop goes off (the rules' beat `attackBeat`, attack Dead Fuse, beat strike: at once for a Sapper the rider felled,
 // the chain's delay later for a link). The life is deadFuseLife: the card's strike and its recovery.
 //
-// THE PICTURES, no take: the puff is the keg's kept young puff (`fx-keg/puff-1`, land 1's pack), the grit the steel
+// THE PICTURES, no take: the puff is the keg's kept OLDER puff (`fx-keg/puff-2`, land 1's pack; the lead's ruling of
+// Dec 6, 2026, 8:14 AM MT, on the sheet assets-src/fx-keg/puff_sheet.py: under a heap of pops the young puff's hard
+// lit rim read "as a pile of dark boulders, not as smoke after a burst"), the grit the steel
 // part's kept piece (`fx-steel/grit`, the pack every land shares), the flash the code's own discs. S3, the killing
 // element's remnant, is the death's own (the scene's and the remnants' painters'); nothing of it here. The neutral
 // spark at the death point is the marks' painter's.
@@ -49,8 +51,13 @@ export const DEAD_FUSE_CARD = 'Dead Fuse, Sapper killed by the player or by anot
 export const DEAD_FUSE_KIND = 'burst';
 export const DEAD_FUSE_LOOKS = ['dead_fuse', 'dead_fuse_smoke'] as const;
 export type DeadFuseLook = (typeof DEAD_FUSE_LOOKS)[number];
-/** The keg's young puff (assets-src/fx-keg, take 1, cut3.py): in land 1's pack alone on this main. */
-export const DEAD_FUSE_PUFF = 'fx-keg/puff-1';
+/**
+ * The keg's older, softer puff (assets-src/fx-keg, take 1, cut3.py; kegs.ts, KEG_PUFFS[1]): in land 1's pack alone on
+ * this main, at no cost (it is the keg's own). THE LEAD'S RULING of Dec 6, 2026, 8:14 AM MT: "The keg's older puff
+ * (fx-keg/puff-2) as wide as the built one (1.0), at 0.6 ... of the four it alone reads as smoke lying low and not
+ * as a pile of stones".
+ */
+export const DEAD_FUSE_PUFF = 'fx-keg/puff-2';
 /** The steel part's grit (assets-src/fx-steel): in the pack every land shares. */
 export const DEAD_FUSE_GRIT = 'fx-steel/grit';
 
@@ -87,6 +94,14 @@ export const DEAD_FUSE = {
   puffFrom: 0.22, puffTo: 0.62,
   /** l.62: the drawn size, a puff's breadth as a share of the radius at the strike's end. */
   puffSize: 0.36,
+  /**
+   * A PICK OF THIS LOOK, the ruling of 8:14 AM MT: "as wide as the built one (1.0) ... The fifth wider is refused: it costs the warning and turns
+   * olive over grass. The width stays one named pick": the older puff's breadth as a share of the breadth the young puff was drawn at. MEASURED on
+   * the sheet's stills (proof/puff-measures.json): at 1 the dark edge under a heap of nineteen and twenty-two pops lay 36 and 33 percent covered
+   * and was read through at 3:1 on 82 and 83 pairs in 100; at 1.2, 46 and 44 percent and 72 and 72 pairs. The lead raises it only on a still of a
+   * lone pop.
+   */
+  puffWide: 1,
   /** l.62: over the recovery a puff spreads on to this share of the radius while it thins (PICK: the ruling's "full size by the strike's end" is held, and what the draft drew after it stands: smoke that thins spreads). */
   puffLast: 0.44,
   /** l.62 has a puff drift this share of the radius further out over the recovery (pop_sheet.py l.178). */
@@ -232,7 +247,7 @@ export function deadFusePop(sink: WorldSink, book: FrameBook, p: DeadFusePop, pa
     const d = r * (mix(DEAD_FUSE.puffFrom, DEAD_FUSE.puffTo, out) + DEAD_FUSE.puffDrift * rec);
     const up = (r * DEAD_FUSE.puffRise * (out + rec)) / 2;
     for (const puff of popPuffs(p.id)) {
-      const w = r * DEAD_FUSE.puffSize * puff.size * grown;
+      const w = r * DEAD_FUSE.puffSize * DEAD_FUSE.puffWide * puff.size * grown;
       sink.picture(DEAD_FUSE_PUFF, p.at.x + Math.cos(puff.way) * d, p.at.y + Math.sin(puff.way) * d * DEAD_FUSE.flashFlat - up, w, (w * f.hL) / f.wL, puff.turn, WHITE, alpha, 0.5, 0.5);
     }
     return true;
