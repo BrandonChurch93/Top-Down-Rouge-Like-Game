@@ -53,7 +53,7 @@ function toldShape(hazard: Hazard): AnyShape {
  * the last end of every piece (each joint once), as the shapes of the pieces handed in stand (piecesOf, in
  * their tell: pieceStrays holds that they join then). Null where there are fewer than two pieces or one of
  * them has no two ends. The raw list: a reader that wants the tips of round ends moves the two outer
- * places out by half the breadth itself (the scene does, src/contracts/world.ts, WorldItem.path).
+ * places out by half the breadth itself (the scene does, src/contracts/world.ts, WorldItem.boltPath).
  */
 export function piecePathOf(pieces: readonly Hazard[]): number[] | null {
   const ends = pieces.map((hazard) => pieceEndsOf(toldShape(hazard)));

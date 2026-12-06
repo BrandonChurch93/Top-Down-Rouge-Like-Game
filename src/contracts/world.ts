@@ -726,8 +726,10 @@ export interface WorldItem {
    * its two outer places out by the half breadth along the outer pieces' own ways, to the mouth and to
    * the tip: a capsule's round ends reach half its breadth past its middle line's ends, and the rules'
    * Hazard.flown counts from the mouth.
+   * The name: not `path`, which the fox's dust trail already reads off the type as another list, the
+   * places { x, y } the Runner will stand on (src/world/marks/trail.ts); that word stays as it was.
    */
-  readonly path?: readonly number[] | undefined;
+  readonly boltPath?: readonly number[] | undefined;
   /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
