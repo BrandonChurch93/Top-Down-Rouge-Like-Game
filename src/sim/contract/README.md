@@ -1034,6 +1034,13 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - Held by `tests/sim/contract/mark-sweep.test.ts` (11 tests). Red first: 7 of 11 and tsc red.
 - The rule as a function: `sweepStrays(hazard)` (`src/sim/contract/marks.ts`) names what a hazard of the two words breaks: its mark's shape is a sector, the whole fan; on a live tick the shape that hurts is a sector from the fan's point between its two edges, of a half angle over nought, inside the whole fan (the angles read round the circle). In the tell the shape is not asked, and the side the part grows from is its maker's. The bed asks it of every hazard of every ride (`tests/sim/integration/bed.ts`, `stateFaults`). Held by `tests/sim/contract/mark-sweep-part.test.ts` (10 tests). Red first: 10 of 10 and tsc 1 line.
 
+### `weaponFired.way`: the way a weapon's thing goes after the beat (Dec 6, 2026, 5:18 AM MT; the scene's builder's need of 5:14 AM MT; a PICK on `agent/contract-asks`, in no hand-in until the lead rules it)
+
+- The need: the Rune Stones' beat `bounce` tells where a stone turned (`pos`) and not which way it goes on, so the scene lays the effects' painter's ring of a bounce with no way (`src/contracts/world.ts`, `look`: `size2` 0).
+- The word: `way?: number` on the event `weaponFired` (`src/sim/contract/events.ts`): the way the thing goes AFTER the beat, in radians as a sector's `dir`, from -PI to PI. Its maker writes it on a beat that turns a thing; absent, no way is told and a reader makes none up. No second event and no word of state: no hash moves by the key.
+- Nobody writes it in this cut: the weapons' builder writes it on the stones' `bounce` in his own rev (`src/sim/weapons/rune_stones.ts` l.124, l.193, l.223), and the scene reads it there after.
+- The bed's watch (`tests/sim/integration/fills.ts`, `fillFaults`) names a way that is no number of that span, at every tick of a whole run. Held by `tests/sim/contract/weapon-fired-way.test.ts` (4) and `tests/sim/integration/weapon-fired-way.test.ts` (10).
+
 ### Words of `src/contracts/world.ts` for T48: `cast`, `gates`, the kind `arenaWall`, the marks `patch` and `fuse`, the flag `leaving` (Dec 5, 2026, 7:11 AM MT; lent by the lead by name, 4:45 and 6:15 AM MT; the scene's builder's words written as sent)
 
 - `WorldItem.cast?`: on a live patch that shares its group with another live patch, the printed discs of every live patch of the cast, the same array on each item and each line, so a painter lays one wash.
