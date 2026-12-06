@@ -89,7 +89,12 @@ describe('a results screen rises: the dim eases in, the panel settles, by the sh
       first.forEach((el, i) => {
         const was = rest[i]!;
         if (isDim(el)) { if (light(el) > HAIR) faults.push(`${at(c)}: the dim stands at ${light(el)}`); return; }
-        if (isGround(el)) { if (topOf(el) !== topOf(was)) faults.push(`${at(c)}: ${el.name} moved`); return; }
+        // A ground keeps its place; one that is a piece of the kit (the painted knight) has no light yet, the ended field is untouched.
+        if (isGround(el)) {
+          if (topOf(el) !== topOf(was)) faults.push(`${at(c)}: ${el.name} moved`);
+          if (el.part !== undefined ? light(el) > HAIR : light(el) !== light(was)) faults.push(`${at(c)}: ${el.name}, a ground, stands at a light of ${light(el)}`);
+          return;
+        }
         if (light(el) > HAIR) faults.push(`${at(c)}: ${el.name} stands at a light of ${light(el)}`);
         lower.add(Math.round((topOf(el) - topOf(was)) / HAIR));
       });

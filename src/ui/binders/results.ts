@@ -904,4 +904,56 @@ export const bind: Binder = (elements, { state, ui, file, sibling }) => {
     el.dim = FIELD_DIM;
     dimmed = true;
   }
+  rise(elements, resultsRiseOf(ui));
 };
+
+/**
+ * A RESULTS SCREEN RISES (the lead's ruling of Dec 6, 2026, 9:32 AM MT: "a results screen rises: by the plan's
+ * own line for a screen's coming if SCREENS-run.md has one (name it to me); if it has none, the dim eases in over
+ * 0.25 s and the panel settles over 0.3 s, and under Reduce Motion both are a plain fade of 0.15 s. The same for
+ * Victory if it is laid the same way"). game-plan/SCREENS-run.md has no line for the coming of Screen 12 or 13
+ * (said to the lead); Victory is laid the same way (a dim over the ended field, the panel and its parts over it)
+ * and bound here, so the two rise alike.
+ * A binder has no clock and an ended ride counts no tick: how far the coming is, the app tells as shares, none to
+ * the whole and not eased; the three lengths and the reading of Reduce Motion are the app's (under it `moves` is
+ * false: a plain fade). PICK (the field is the app's to give; `RunUi` is the apps builder's file): it is read as
+ * `resultsRise`, by its name, where it is there (asked of the apps builder on Dec 6, 2026, 10:46 AM MT). No word,
+ * a word of none, or every share whole: the screen at rest, not a field of it touched.
+ */
+export interface ResultsRise { dim: number; panel: number; moves: boolean }
+export const resultsRiseOf = (ui: RunUi): ResultsRise | null => (ui as RunUi & { resultsRise?: ResultsRise | null }).resultsRise ?? null;
+/** A share's two ends. */
+const [NO_SHARE, WHOLE_SHARE] = [Number(false), Number(true)];
+/**
+ * PICK (the ruling says "the panel settles" and gives the way no measure; game-plan/SCREENS-run.md has none):
+ * the panel comes from under its rest by this share of its own height.
+ */
+const SETTLES_FROM = 1 / 24;
+/** PICK (the ruling: "eases in", "settles"; no curve is named): fast, then slowing to rest, the bend of a cube. */
+const BEND = 3;
+const settling = (share: number): number => WHOLE_SHARE - (WHOLE_SHARE - Math.min(WHOLE_SHARE, Math.max(NO_SHARE, share))) ** BEND;
+/** The panel's own frame, by the kit's name of it (the composed files' `panel.frame`). */
+const PANEL = 'panel.frame';
+/**
+ * The elements of a bound results screen at the shares of its coming:
+ * - the dim over the ended field at so much of its strength as its share, eased;
+ * - the panel and every thing laid over the dim (its buttons, plates, lists and their bands): so much fainter as
+ *   the panel's share, eased, and, where a place moves, so far under its rest as is left of the way;
+ * - PICK: a painting laid to the window's edge (the kit's knight) gains the panel's light and keeps its place: a
+ *   piece that lies to an edge would show its cut side if it moved;
+ * - the ended field itself, untouched.
+ */
+export function rise(elements: LayoutElement[], shares: ResultsRise | null): void {
+  if (shares === null) return;
+  const [dim, light] = [settling(shares.dim), settling(shares.panel)];
+  if (dim >= WHOLE_SHARE && light >= WHOLE_SHARE) return;
+  const panel = elements.find((el) => el.part === PANEL && el.hidden !== true && el.box !== undefined);
+  const under = shares.moves && panel?.box !== undefined ? panel.box[H]! * SETTLES_FROM * (WHOLE_SHARE - light) : NO_SHARE;
+  for (const el of elements) {
+    if (el.hidden === true) continue;
+    if (el.dim !== undefined && el.dim !== false) { if (dim < WHOLE_SHARE) el.opacity = (el.opacity ?? WHOLE_SHARE) * dim; continue; }
+    if (el.bleed === true && el.part === undefined) continue;
+    if (light < WHOLE_SHARE) el.opacity = (el.opacity ?? WHOLE_SHARE) * light;
+    if (el.bleed !== true && under > NO_SHARE && el.box !== undefined) el.box = [el.box[X]!, el.box[Y]! + under, el.box[W]!, el.box[H]!];
+  }
+}

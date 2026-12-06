@@ -6,6 +6,45 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T53, a results screen rises (Dec 6, 2026, 10:49 AM MT)
+
+The lead's ruling of 9:32 AM MT on "DEFEAT DOES NOT RISE": "the dim eases in over 0.25 s and the panel settles
+over 0.3 s, and under Reduce Motion both are a plain fade of 0.15 s. The same for Victory if it is laid the same
+way". Branch `agent/screens-2-t53-rise`, over 9c9f7143 (Defeat (1)(2)(3)); red first ca4d16ff (4 of 5 failed
+against a binder that reads no coming). Files: `src/ui/binders/results.ts` (`rise`, `resultsRiseOf`,
+`ResultsRise`), `tests/ui/binders/results-rise.test.ts` (new), this file.
+
+THE PLAN'S LINE: game-plan/SCREENS-run.md has none for the coming of Screen 12 or 13 (said to the lead at
+9:58 AM MT), so the lead's figures stand. VICTORY: laid the same way (a dim over the ended field, the panel and
+its parts over it) and bound by the same binder, so it rises alike; the test holds both screens.
+
+THE FACT. A binder has no clock and an ended ride counts no tick. Asked of the apps builder at 10:46 AM MT:
+`RunFacts.resultsRise?: { dim: number; panel: number; moves: boolean } | null`: plain shares of time from none
+to the whole, counted from the first picture on which the screen is laid; the three lengths and the reading of
+Reduce Motion are his (`moves` false under it). No word, a word of none or every share whole: the screen at
+rest, not a field touched. UNTIL HE GIVES IT THE PAGE DOES NOT RISE: this rev is the binder's half.
+
+WHAT `rise` DOES at the shares it is told:
+- the dim over the ended field: so much of its strength as its share, eased (fast, then slowing: a cube);
+- the panel and every thing laid over the dim (buttons, plates, lists, bands): so much fainter as the panel's
+  share, eased, and, where a place moves, under its rest by what is left of the way;
+- the ended field itself: untouched.
+PICKS (3, all in src/ui/binders/results.ts):
+- R1 `SETTLES_FROM`: the panel comes from under its rest by a twenty-fourth of its own height (the ruling says
+  "settles" and gives no measure).
+- R2 `BEND`: the curve of both is a cube, fast then slowing (the ruling: "eases in", "settles"; none is named).
+- R3 the painted knight where it lies to the window's edge gains the panel's light and keeps its place (a
+  piece laid to an edge would show its cut side if it moved); on the upright phone, where it lies inside the
+  window, it rises with the panel.
+
+MEASURED: the row's test 5 of 5 (at rest in every carried file of the two screens; the first picture; the
+coming share by share, never back and never past its rest; Reduce Motion: no place moved; the two shares go
+each by its own).
+STATED (probe, no test holds it): stills of the built page with the fact put into `ui` by the probe at the
+lead's lengths, every 0.05 s from none to 0.30 s, computer and upright phone, moving and under Reduce Motion;
+sheet `defeat-rise-steps.jpg` (1.26 MB, not committed; the script asserts every still differs from the one
+before it until the screen is whole, and none after: under Reduce Motion 0 px from 0.15 s on).
+
 ### G2 T53, Defeat (1) (2) (3): the sum always in view, whole rows at rest, the cut edge fades (Dec 6, 2026, 10:40 AM MT)
 
 The lead's rows of 8:51 and 8:54 AM MT. Branch `agent/screens-2-t53-defeat`, over the red rev f8ad6a53 (the
