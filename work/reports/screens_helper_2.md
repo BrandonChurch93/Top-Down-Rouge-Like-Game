@@ -6,6 +6,63 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T54 rev 2: THE HINT IN A RING ON THE SIDEWAYS PHONE AT TEXT 125 AND 150 (Dec 6, 2026, 2:28 PM MT)
+
+The lead's yes of 2:14 PM MT: "the sideways phone at Text 125 and 150 in a ring keeps its own buttons and the
+line stands under its own UPGRADES; red first, stills SHOT at both sizes." Same branch, three commits over
+61ef7a9c: 48ffcb94 RED (the test, 1 failed 6 passed), e94942f1 (the cure), 6b81c66a (a guard, green at once: every
+fill of the line in its one line). Files of mine: `src/ui/binders/results.ts`,
+`tests/ui/binders/results-first-buy.test.ts`, this report. MANIFEST.json not moved; no layout file touched.
+
+WHAT IT DOES (in `lineOfTheForm`, which now takes the file; and in `sumOutside`, which now takes the windows
+the hint made shorter):
+- A ring's file of the sideways shape at a Text size over the least of `text_scales` (no size typed) keeps its
+  own three buttons, each in its own place across and of its own size. The ring's file leaves no room under
+  them, so the three rise by ONE line's height of the line (`lineOf`), and the line stands in ONE line of words,
+  its foot where the buttons' foot stood. Every other ring's file is laid as rev 1 laid it (the form's boxes).
+- At the largest Text size the gold's sum with its two insets asks exactly the room the file gives (no slack),
+  so a window made shorter by the hint lets the sum stand in its box with what room is left about it, shared
+  over and under; without this the list stayed as composed and showed only its heads, as in rev 1.
+
+FIGURES OF MY OWN PROBE (STATED, a scratch test deleted after; the test holds the rules, not these numbers):
+- Text 125: buttons from y 298 to 277 (by 21), line [184.5, 329, 504.5, 21]; the gold's box and the list from
+  110 to 89 high. Rev 1 left the list 43 high.
+- Text 150: buttons from y 298 to 272.5 (by 25.5), line [184.5, 324.5, 504.5, 25.5]; the gold's box and the
+  list from 98.5 to 73 high; the sum stands 1.5 under its box's top and 1 over its foot. Rev 1 left 38.5.
+
+MEASURED on e94942f1 (the source; 6b81c66a changes the test file alone):
+- `npx vitest run tests/ui/binders`: 90 files passed; 735 passed, 5 expected fail, 2 skipped; exit 0.
+- on 6b81c66a: the hint's test with the results' tests (15 files): 50 passed, 2 expected fail; exit 0.
+- `npx tsc --noEmit -p .`: exit 0 (on 6b81c66a). `node tools/plan-values.mjs --check`: exit 0. `npm run build`:
+  exit 0. The whole `npm test`: NOT RUN (the lead's word on the disk).
+
+STILLS (SHOT on the built page of e94942f1, 2556 x 1179, a real ride into the first ring ended by End the run,
+the fact set by the probe's hand; scratch, not committed): for each of Text 125 and 150 three stills, no line,
+the line as rev 1 laid it (a build of cada06f2), the line as rev 2 lays it. The sheet's script PROVES the three
+differ: at 125 rev 2 differs from no line in 15.00 percent of the pixels and from rev 1 in 17.80; at 150 in
+15.46 and 17.38. LOOKED AT by me, the two sheets reduced and the lower half of each rev 2 still at full pixel.
+
+WHAT I SAW, my own list of faults:
+a. Text 150: the sum's plate stands on the upper border of its box and "Already in your purse" on the lower
+   one, a unit of room each. Whole, legible, and tight. It is the price of the list showing a line.
+b. Both sizes: the line stands close under the plates with no room between (the plates' foot, then the words).
+   The ring's file has none to give.
+c. Both sizes: the list beside the sum shows GOLD and one line (Gold kept) at rest, where it showed two with
+   no hint. Rev 1 showed none.
+d. Both sizes: the line is centred on UPGRADES and its box is far wider than the plate (504.5 against 207.5),
+   so the words run out under RETRY and MAIN MENU: at Text 150 already with Might they are wider than the
+   plate. Seen with Might alone; the longest fill NOT SHOT (the guard holds that all thirteen stand in one
+   line of that box).
+e. NOT SHOT: the iPad, the computer and the upright phone at Text 125 and 150 (they are laid as rev 1, the
+   form's boxes; the test holds them); a ring with a weapon revealed (a first defeat cannot show it).
+f. Kept from rev 1: the sideways standard changes its whole form when the line shows (the lead: a row after).
+
+PICKS (2 new, both marked in `src/ui/binders/results.ts`):
+1. The line in ONE line of words about the middle of UPGRADES, as wide as the buttons' row lets it be on both
+   sides of that middle (no line rules the width of a line under a plate narrower than its words).
+2. The sum whole in a lower box with what room is left about it, rather than the list as composed (no line
+   rules the inset of the sum in a box lower than the composer laid it).
+
 ### G2 T54: THE HINT OF THE FIRST DEFEAT (Dec 6, 2026, 1:51 PM MT)
 
 The lead's row of 12:56 PM MT ("THE FIRST DEFEAT HINT IS HIDDEN ALWAYS"), his rulings of 1:02 PM (carried into
