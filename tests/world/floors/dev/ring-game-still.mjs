@@ -8,8 +8,10 @@
 //   node tests/world/floors/dev/ring-game-still.mjs --windows wide,phoneUpright    --packed  the pack under out/ is kept
 //   --subject boss|runner   which ring (the level is the rider's way, as ring-still.mjs has it)
 //   --at top|bottom|middle  where in the ring the knight rides once it is seen     --out dir  where the stills go
-//   --death    after the standing wall the knight rides at the boss until he is dead: stills of THE BREAK, named
-//              <window>-<subject>-<at>-break+<ticks since the death>, over the band's fade (--every N: one every N ticks)
+//   --death    after the standing wall the knight rides at the boss until the fight ends: stills named
+//              <window>-<subject>-<at>-break+<ticks since the fight's end>, over the band's fade (--every N: one every
+//              N ticks). HOW the fight ended (the boss killed, or got away) is read from the rules' own list and
+//              stands in each still's facts (`fight.ended`): a Runner's fight can end with the Runner gone.
 //   --bare     the same ride with the wall's painter switched off by the page (the sheet's script reads the wall
 //              back as what differs)
 //   --probe    no still: the ride alone, a line whenever the ring's state changes
@@ -49,7 +51,7 @@ const SUBJECTS = { boss: { level: 3 }, runner: { level: 6 } };
  * its end the standing wall is drawn.
  */
 const WAY = { awayL: 1.6, angle: Math.PI / 2, insideL: typeof a.inside === 'string' ? Number(a.inside) : 3.2, untilS: a.death ? 1200 : 400, lineTicks: 600, shares: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1], after: [30, 90],
-  // --death: the knight then rides at the boss until he is dead (`fightTicks` at a time, tick by tick once the boss holds under `nearShare` of his health); a still every `breakEvery` ticks of the band's fade, and `breakAfter` ticks after its end.
+  // --death: the knight then rides at the boss until the fight ends (`fightTicks` at a time, tick by tick once the boss holds under `nearShare` of his health); a still every `breakEvery` ticks of the band's fade, and `breakAfter` ticks after its end.
   fightTicks: 20, nearShare: 0.04, breakEvery: typeof a.every === 'string' ? Number(a.every) : 3, breakAfter: [1, 30] };
 
 function pack(extra) {
@@ -131,8 +133,8 @@ try {
       const q = await ride(1, toOf(r));
       if (q.end !== 'ticks') break;
     }
-    // THE BREAK (--death): the knight rides at the boss until the rules say the fight is dead; from that tick the
-    // scene breaks the wall over the band's fade. A still at the tick of the death and every `breakEvery` after.
+    // THE FIGHT'S END (--death): the knight rides at the boss until the rules hold no fight; at a boss killed the
+    // scene breaks the wall over the band's fade. A still at the tick of the end and every `breakEvery` after.
     if (a.death && r !== null) {
       const fade = r.fadeTicks;
       let diedAt = -1;
@@ -140,7 +142,7 @@ try {
       for (;;) {
         r = await ringNow();
         const f = await fight();
-        if (diedAt < 0 && (r === null || r.stage === 'dead')) { diedAt = f.tick; console.log(`ring game still: the boss is dead at tick ${diedAt}; the band fades in ${fade} ticks; ${line(r, f)}`); }
+        if (diedAt < 0 && (r === null || r.stage === 'dead')) { diedAt = f.tick; console.log(`ring game still: the fight ended at tick ${diedAt} (the boss ${f.ended.at(-1) ?? 'UNKNOWN'}, the rules' own list); the band fades in ${fade} ticks; ${line(r, f)}`); }
         if (diedAt >= 0) {
           const since = f.tick - diedAt;
           // One still a tick: the rules hold the clock still for some frames at a boss's death (the same tick is read again).
@@ -161,7 +163,7 @@ try {
         if (q.end !== 'ticks') { console.log(`ring game still: the ride ended (${q.end}) at tick ${f.tick}`); break; }
         if (diedAt < 0 && f.tick % 1200 < WAY.fightTicks) console.log(`ring game still: ${line(r, f)}`);
       }
-      if (diedAt < 0) throw new Error('the boss did not die');
+      if (diedAt < 0) throw new Error('the fight did not end');
     }
     if (errors.length) { failed = true; console.error(`ring game still: errors of the page at ${name}: ${errors.join(' | ')}`); }
     await context.close();

@@ -246,7 +246,7 @@ const blockDev = {
    * THE FIGHT AS THE RULES HOLD IT, read only (the sheet of the pike row laid by the game; the lead's order of Dec
    * 5, 2026, 9:02 AM MT): the boss's stage, phase, card and step, his body, and every raised solid of the field.
    */
-  fight(): { tick: number; stage: string | null; phase: number | null; card: string | null; step: string | null; lord: { x: number; y: number; hp: number; maxHp: number; r: number } | null; ring: { x: number; y: number; r: number } | null; barriers: { id: number; x: number; y: number; hx: number; hy: number; r: number; until: number; passing: number[] }[]; rider: { x: number; y: number }; hp: number } {
+  fight(): { tick: number; ended: ('killed' | 'got away')[]; stage: string | null; phase: number | null; card: string | null; step: string | null; lord: { x: number; y: number; hp: number; maxHp: number; r: number } | null; ring: { x: number; y: number; r: number } | null; barriers: { id: number; x: number; y: number; hx: number; hy: number; r: number; until: number; passing: number[] }[]; rider: { x: number; y: number }; hp: number } {
     const st = need().state;
     const b = st.boss;
     const body = b ? st.enemies.find((e) => e.id === b.enemyId) : undefined;
@@ -257,6 +257,9 @@ const blockDev = {
       ring: b?.ring ? { x: b.ring.x, y: b.ring.y, r: b.ring.r } : null,
       barriers: (st.field.barriers ?? []).map((q) => ({ id: q.id, x: q.shape.x, y: q.shape.y, hx: q.shape.kind === 'capsule' ? q.shape.hx : 0, hy: q.shape.kind === 'capsule' ? q.shape.hy : 0, r: q.shape.r, until: q.until, passing: [...(q.passing ?? [])] })),
       rider: { x: st.rider.pos.x, y: st.rider.pos.y }, hp: st.rider.hp,
+      // How each fight of this run ended, in their order: the rules' own list holds a tick for a boss killed and no
+      // tick for one that got away (src/sim/boss/index.ts, `die` and `leave`).
+      ended: st.stats.bossKillTicks.map((t) => (t < 0 ? 'got away' : 'killed')),
     };
   },
   /**
