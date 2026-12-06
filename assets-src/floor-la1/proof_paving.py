@@ -278,8 +278,8 @@ def main():
                 rws.append(at)
             blocks.append((f"{WINDOWS[w]}, {said_view[word]}, {r['px_a_L']} px a L, the window {r['the_view_L'][0]:g} by {r['the_view_L'][1]:g} L", rws))
         if word == 'start':
-            blocks.append((f"WAY B'S CUT, BY SCRIPT: each of the six groups whole, and under it the same group with its pieces tinted (from the offer's files at {DIAGRAM:g} times their px)",
-                           [[(f"{cuts}. {o['pieces_px']:,} px in the pieces' boxes against {o['groups_px']:,} in the groups'", cut_diagram(os.path.join(ROOT, offer), o), [])]]))
+            blocks.append(("WAY B'S CUT, BY SCRIPT: each of the six groups whole, and under it the same group with its pieces tinted",
+                           [[(f"From the offer's files at {DIAGRAM:g} times their px. {cuts}. {o['pieces_px']:,} px in the pieces' boxes against {o['groups_px']:,} in the groups'", cut_diagram(os.path.join(ROOT, offer), o), [])]]))
         title = f"Dusk Knight - Working - The paving groups' repeat, two ways to break it, yards by the lay alone and pieces cut by script, LA1.3, page {n + 1} of {len(views)}, {'the whole field' if word == 'whole' else 'the closer start'}, the bodies as on {main_said}"
         p35.page(title, under, legend(word), blocks, title, numbers)
     json.dump(numbers, open(os.path.join(p35.OUT, 'paving-sheet.json'), 'w'), indent=1)
