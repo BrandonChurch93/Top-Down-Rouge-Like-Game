@@ -72,7 +72,10 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(`${base}/src/world/bodies/dev/index.html`);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 120000 });
-    await page.evaluate(() => window.bodiesDev.load());
+    // THE PAGE LOADS THE PACK THIS SCRIPT MADE (`${OUT}/pack`), not the page's own folder: with `--out` the two were not
+    // the same folder, and the page read whatever pack the last still-maker had left there (found Dec 6, 2026, 5:28 AM MT
+    // on the baked edge's proof: the baked run drew a two-layered pack under the word baked, so its bodies had no edge).
+    await page.evaluate((base) => window.bodiesDev.load(base), `/${OUT}/pack/`);
     // the game's own floor and its own marks, as the app's `install` names them
     marks = await page.evaluate(() => { window.bodiesDev.floorOn(); return window.bodiesDev.marksOn(); });
     // `--game`: the knight, his weapons, the effects and the great bodies by the game's own painters too (dev.ts, gameOn)
