@@ -247,7 +247,47 @@ describe("a swept cone's beam: its strike (only the beam hurts)", () => {
         for (const s of [0, 0.4, 1]) {
           const it0 = live(lineAt(b, turn, s));
           expect(washOf(it0)).toEqual(washOf(plain));
-          expect(laid(it0).filter((p) => !isCore(p)).map(key)).toEqual(laid(thin).filter((p) => !isCore(p)).map(key));
+          // but for the live beam's own pale line (the clause below), which the thin edge's strike does not lay
+          const rest = laid(it0).filter((p) => !isCore(p)).map(key);
+          for (const k of own(it0, thin).filter((p) => !isCore(p)).map(key)) rest.splice(rest.indexOf(k), 1);
+          expect(rest).toEqual(laid(thin).filter((p) => !isCore(p)).map(key));
+        }
+      });
+      // THE BOUND (the lead's ruling of Dec 6, 2026, 10:16 AM MT: "THE PART THAT HURTS NOW is the strongest
+      // thing in the mark ... in the strike the live part wears the live look a lane has when it strikes (its
+      // fill and its pale line)"). A live lane's pale line lies inward along its painted outline
+      // (paint.ts, paintDanger); the beam's lies inward from the beam's own outline, the shape the rules'
+      // beam hurts in (GAME-PLAN-settings.md l.146, "Do not widen the hitbox").
+      it(`${name}, "${word}": the live beam wears a live lane's pale line: the rim's pale breadth inward from the beam's own outline, at full strength, over the core, and nothing else of its own`, () => {
+        const r = b.wide / 2;
+        const c = cardOf(b);
+        const thin = row(b, 1, SWEEP.word, { form: 'live', part: { angle: c.dir, arc: c.half } });
+        for (let k = 0; k < 45; k += 11) {
+          const line = lineAt(b, turn, k / 44);
+          const all = laid(live(line));
+          const mine = own(live(line), thin).filter((p) => !isCore(p));
+          expect(mine.length, `tick ${k}: the beam's own line`).toBeGreaterThan(0);
+          for (const p of mine) expect(isPale(p), `tick ${k}: ${key(p)}`).toBe(true);
+          // over the core
+          const names = new Set(mine.map(key));
+          expect(all.findIndex((p) => names.has(key(p))), `tick ${k}`).toBeGreaterThan(all.map(isCore).lastIndexOf(true));
+          const asked = (d: number): boolean => d < r && d > r - w.pale;
+          const clear = (d: number): boolean => Math.abs(d - r) > AWAY / 4 && Math.abs(d - (r - w.pale)) > AWAY / 4;
+          for (const q of about(b, line)) if (clear(q.d)) expect(count(mine, q.x, q.y) > 0, `tick ${k}, at ${q.x.toFixed(3)}, ${q.y.toFixed(3)}`).toBe(asked(q.d));
+          // across the beam's middle, finely, and along its middle line past each round end
+          let on = 0;
+          const ux = Math.cos(line);
+          const uy = Math.sin(line);
+          for (let j = 0; j <= 400; j++) {
+            const off = -(r + 0.05) + ((2 * r + 0.1) * j) / 400;
+            const d = Math.abs(off);
+            if (!clear(d)) continue;
+            const is = count(mine, b.fx + ux * (b.reach / 2) - uy * off, b.fy + uy * (b.reach / 2) + ux * off) > 0;
+            expect(is, `tick ${k}, ${off.toFixed(4)} across`).toBe(asked(d));
+            if (is) on++;
+            for (const a of [r - off, b.reach - r + off]) expect(count(mine, b.fx + ux * a, b.fy + uy * a) > 0, `tick ${k}, ${a.toFixed(4)} along`).toBe(asked(d));
+          }
+          expect(on, `tick ${k}: places on the line`).toBeGreaterThan(0);
         }
       });
       it(`${name}, "${word}": a strike with no middle line handed, or one outside the fan, is laid as the strike without the word`, () => {
