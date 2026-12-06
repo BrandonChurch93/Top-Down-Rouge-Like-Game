@@ -169,9 +169,9 @@ function slices(r: number, half: number, under: number, hide: number, cover: num
  * The swept edge of a cone's tell at the share `p`, and its fill where asked. `under`: how far outside the
  * card what is translucent ends (under the middle of the rim's pale line). Says whether it laid the edge:
  * false of a cone it cannot be laid on (no angle, no reach, a number that is none), which then wears its
- * crescent.
+ * crescent. `faded`: the edge's two layers at a strength under the whole, for the tell's last share.
  */
-export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, core: Lay, dark: Lay, pale: Lay, under: number, w: Lines, ask: SweepAsk): boolean {
+export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, core: Lay, dark: Lay, pale: Lay, under: number, w: Lines, ask: SweepAsk, faded?: (strength: number) => { dark: Lay; pale: Lay }): boolean {
   const { x, y, r, half, dir } = card;
   if (!(half > 0) || !(half <= HALF) || !(r > 0) || !Number.isFinite(x + y + dir + r + under) || !(under >= 0)) return false;
   const share = ask.stepped ? chevronStep(p) : p > 0 ? (p < 1 ? p : 1) : 0;
@@ -181,6 +181,15 @@ export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, co
     const hide = SWEEP.hideOf * band;
     const { each, count } = slices(r, half, under, hide, SWEEP.hideOf * (w.pale / 2));
     fillTo(core, card, under, ask.turn, st, hide, each, count);
+  }
+  // The edge fades into the rim (numbers.ts, SWEEP.fadeOf): over the tell's last share its two parts lose
+  // their strength evenly, and at the tell's end none is laid. Where no faded layer is handed: as built.
+  let edgeDark = dark;
+  let edgePale = pale;
+  if (faded && SWEEP.fadeOf > 0) {
+    const strength = (1 - share) / SWEEP.fadeOf;
+    if (!(strength > NOTHING)) return true;
+    if (strength < 1 - NOTHING) ({ dark: edgeDark, pale: edgePale } = faded(strength));
   }
   // The edge: beside a side, the chord of the painted outline there; turning, from the apex to under the rim.
   let side: Side;
@@ -201,8 +210,8 @@ export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, co
   }
   const mx = x + side.ux * ((near + far) / 2) + side.nx * off;
   const my = y + side.uy * ((near + far) / 2) + side.ny * off;
-  dark('box', mx, my, far - near + w.surround * 2, w.pale + w.surround * 2, side.line);
-  pale('box', mx, my, far - near, w.pale, side.line);
+  edgeDark('box', mx, my, far - near + w.surround * 2, w.pale + w.surround * 2, side.line);
+  edgePale('box', mx, my, far - near, w.pale, side.line);
   return true;
 }
 

@@ -99,6 +99,10 @@ const w = widths(n, POINT_L, true);
 const isPale = (p: Part): boolean => p.colour === n.palette.bright && Math.abs(p.alpha - 1) < EPS;
 const isDark = (p: Part): boolean => p.colour === n.edge && Math.abs(p.alpha - 1) < EPS;
 const isCore = (p: Part): boolean => p.colour === n.palette.core && Math.abs(p.alpha - n.coreStrength) < EPS;
+/** The strength the edge's two parts have at a share of the tell: whole, and over the last share falling evenly to none (numbers.ts, SWEEP.fadeOf). */
+const strengthAt = (t: number): number => Math.min(1, Math.max(0, (1 - t) / SWEEP.fadeOf));
+/** The test's own: a share of the tell so near its end that the edge stands on the far side, and is not yet gone. */
+const LAST_BREATH = 1e-5;
 
 /** Whether a place lies in a part (raster.ts, inPart, for the three shapes a sweep may lay and the made ones). */
 function inPart(p: Part, x: number, y: number): boolean {
@@ -295,11 +299,18 @@ describe("a swept cone's edge: the words", () => {
 describe("a swept cone's edge: the line (cure a)", () => {
   for (const [name, c] of Object.entries(CONES)) {
     for (const [word, turn] of WAYS) {
-      it(`${name}, "${word}": one pale line in its dark surround, from the PAINTED entering side at the tell's first frame to the PAINTED far side at its end, out to under the rim`, () => {
+      it(`${name}, "${word}": one pale line in its dark surround, from the PAINTED entering side at the tell's first frame to the PAINTED far side, out to under the rim; over the tell's last share at the strength the fade leaves it, and none at the end`, () => {
         for (const t of sharesOf(c)) {
           const parts = swept(c, t, word);
-          const pale = parts.filter(isPale);
-          const dark = parts.filter(isDark);
+          // The edge fades into the rim (the lead's ruling of Dec 6, 2026, 7:53 AM MT; sweep-fade.test.ts
+          // holds the strengths): the line is asked where it stands at the strength it has there.
+          const strength = strengthAt(t);
+          const pale = parts.filter((p) => p.colour === n.palette.bright && Math.abs(p.alpha - strength) < EPS);
+          const dark = parts.filter((p) => p.colour === n.edge && Math.abs(p.alpha - strength) < EPS);
+          if (!(strength > 0)) {
+            expect(parts.filter((p) => !isCore(p)), `share ${t}: no edge at the tell's end`).toHaveLength(0);
+            continue;
+          }
           expect(pale.length, `share ${t}`).toBe(1);
           expect(dark.length, `share ${t}`).toBe(1);
           expect(pale[0]!.shape).toBe('box');
@@ -326,14 +337,14 @@ describe("a swept cone's edge: the line (cure a)", () => {
         }
       });
 
-      it(`${name}, "${word}": at the first frame it lies on the painted entering side, at the end on the painted far side, at half the tell on the cone's middle line`, () => {
+      it(`${name}, "${word}": at the first frame it lies on the painted entering side, a breath before the end (faded all but out) on the painted far side, at half the tell on the cone's middle line`, () => {
         const sideAt = (side: 1 | -1, s: number): [number, number] => {
           const e = c.dir + side * c.half;
           return frame(c, e, e + side * (Math.PI / 2))(s * c.r, under);
         };
         for (const s of [0.1, 0.5, 0.9]) {
           expect(on(swept(c, 0, word).filter(isPale), ...sideAt(-turn as 1 | -1, s)), `the entering side at ${s}`).toBe(1);
-          expect(on(swept(c, 1, word).filter(isPale), ...sideAt(turn, s)), `the far side at ${s}`).toBe(1);
+          expect(on(swept(c, 1 - LAST_BREATH, word).filter((p) => p.colour === n.palette.bright && p.alpha > 0 && p.alpha < 1), ...sideAt(turn, s)), `the far side at ${s}`).toBe(1);
           expect(on(swept(c, 0.5, word).filter(isPale), c.x + Math.cos(c.dir) * s * (c.r + under), c.y + Math.sin(c.dir) * s * (c.r + under)), `the middle line at ${s}`).toBe(1);
         }
       });

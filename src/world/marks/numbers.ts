@@ -1204,6 +1204,13 @@ export function trackGhost(land?: string): number {
 //     whole once the edge is that near the card's side. Under 1, so a pixel's rounding shows no seam.
 //   Reduce Motion: the edge and its fill stand at the last of the data's three steps the tell has reached
 //     (chevronStep above), as a lane's chevrons do.
+//   `fadeOf`: THE EDGE FADES INTO THE RIM (the lead's ruling of Dec 6, 2026, 7:53 AM MT, on the swept cones'
+//     sheets: "The fade of the edge's line and its surround into the rim over the last tenth of the tell: YES
+//     on V1, V5, W2 and A6 ... (at 300 percent the doubled rim of today reads as two lines to the end; with
+//     the fade it closes clean)"): over this last share of the tell (his "last tenth") the edge's pale line
+//     and its surround lose their strength evenly, to none at the tell's end, where no edge is laid; the
+//     fill is not touched. With Reduce Motion the edge stands at the data's steps, the last of them at the
+//     share where the fade begins, so at full strength. To undo: take `fadeOf` and its lines of sweep.ts out.
 export const SWEEP = {
   word: 'sweep',
   asAgainst: 'against',
@@ -1212,6 +1219,7 @@ export const SWEEP = {
   filled: true as boolean,
   sliceRad: Math.PI / 48,
   hideOf: 0.6,
+  fadeOf: 0.1,
 } as const;
 
 // A LANE'S TEETH (Castellan Vane's V3 Pike Wall; the mapper's row O1474, the marks' table of land 1, row 33:
