@@ -307,8 +307,9 @@ export const RING_GATE = {
  *    spar over `banner` of the share once its stakes are half up.
  *  - `fall`: THE BREAK over the item's share (the scene's, over the plan's `boss_arena_band_fades_s`): each
  *    stake breaks at a moment of its own before `by` of the share and a picture of a broken stake lies at its
- *    foot from then; the banners fade out by `by`; what lies and the gates fade from `fadeFrom` to nothing at
- *    the share's end.
+ *    foot from then; a banner falls with its stakes (the lead's ruling of Dec 5, 2026, 5:23 PM MT): from a
+ *    moment of its own it comes down over `banner` of the share, and all are down by `by`; what lies and the
+ *    gates fade from `fadeFrom` to nothing at the share's end.
  */
 export const RING_WALL = {
   part: 'walls-la1',
@@ -329,7 +330,7 @@ export const RING_WALL = {
   shade: { colour: 0x141008, alpha: 0.3, wide: 0.75, deep: 0.3 },
   gateGap: 0.2,
   rise: { each: 0.4, banner: 0.25 },
-  fall: { by: 0.4, fadeFrom: 0.5 },
+  fall: { by: 0.4, fadeFrom: 0.5, banner: 0.2 },
 } as const;
 
 /**
