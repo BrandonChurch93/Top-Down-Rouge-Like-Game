@@ -27,6 +27,21 @@ export function neutralMarkStrays(hazard: Hazard): boolean {
   return hazard.mark !== undefined && isNeutralMarkKind(hazard.mark.kind) && hazard.effect === undefined;
 }
 
+/** The point that parts a mark's word from the word of its family ('sweep.against', 'patch.cross'). */
+const FAMILY_POINT = '.';
+
+/**
+ * T52: the family of a mark's word, the word before its first point: 'patch' for 'patch.cross', 'sweep' for
+ * 'sweep.against', and the word itself where it has no point. A reader that asks whether a mark is of a
+ * family (a patch, a sweep) asks this and compares no pointed word by name, so that a word a later round
+ * lays in a family is read by it from the first tick. Every pointed word of the lists has its family in
+ * the same list (held by tests/sim/contract/mark-patch-cross.test.ts).
+ */
+export function markFamilyOf(kind: string): string {
+  const at = kind.indexOf(FAMILY_POINT);
+  return at < 0 ? kind : kind.slice(0, at);
+}
+
 /** The word of a swept fan whose blade crosses with the state's growing angle, and of one that crosses against it. */
 const SWEEP_WITH = 'sweep' satisfies DangerMarkKind;
 const SWEEP_AGAINST = 'sweep.against' satisfies DangerMarkKind;
