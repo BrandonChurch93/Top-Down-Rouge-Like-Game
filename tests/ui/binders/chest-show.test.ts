@@ -115,12 +115,15 @@ function windowOf(elements: LayoutElement[]): LayoutElement {
 const worded = (elements: LayoutElement[]): LayoutElement[] => shown(elements).filter((el) => find([el], (d) => d.text_key?.startsWith(OF_CHEST) === true && d.name_id === undefined) !== null && rewardRows([el]).length === 0);
 const goldOf = (elements: LayoutElement[]): string[] => [...each(elements)].filter((el) => el.text_key === KEY_GOLD).map((el) => String(el.vars?.amount));
 
-function bound(state: State, file: LayoutFile, at?: ShowAt): LayoutElement[] {
+/** A file's elements as the binder leaves them, with its cards: the rows are found as the file lays them, before the binder writes their words. */
+function boundRows(state: State, file: LayoutFile, at?: ShowAt): { elements: LayoutElement[]; rows: LayoutElement[] } {
   const elements = structuredClone(file.elements);
+  const rows = rewardRows(elements);
   const ui = at === undefined ? freshRunUi() : { ...freshRunUi(), chestShow: at };
   bind(elements, { screen: SCREEN, state, ui, file });
-  return elements;
+  return { elements, rows };
 }
+const bound = (state: State, file: LayoutFile, at?: ShowAt): LayoutElement[] => boundRows(state, file, at).elements;
 const filesOf = (moment: string): Carried[] => carried(SCREEN).filter((c) => c.moment === moment);
 /** The chest's whole gold as Collect credits it: its base, and what its places pay where no rank is legal. */
 function wholeGold(state: State, overlay: ChestOverlay): number {
@@ -231,8 +234,7 @@ describe('the chest\'s show', () => {
       const { state, overlay } = chestOfCount(sim, n);
       const rewards = rewardsOf(state, overlay);
       for (const { name, file } of filesOf(showMoment('peak', overlay))) {
-        const elements = bound(state, file);
-        const rows = shown(rewardRows(elements));
+        const rows = shown(boundRows(state, file).rows);
         if (rows.length !== n) { told.push(`${name}: ${rows.length} cards for ${n} ranks`); continue; }
         rows.forEach((row, i) => {
           const reward = rewards[i]!;
@@ -286,9 +288,9 @@ describe('the chest\'s show', () => {
     for (const part of PARTS) {
       if (part === 'peak') continue;
       for (const { name, file } of filesOf(showMoment(part, overlay))) {
-        const elements = bound(state, file, { locked: 0, gold: null });
+        const { elements, rows } = boundRows(state, file, { locked: 0, gold: null });
         if (stands(elements).length > 0) told.push(`${name}: shows ${JSON.stringify(stands(elements).map((s) => s.item))}`);
-        if (shown(rewardRows(elements)).length > 0) told.push(`${name}: shows a card`);
+        if (shown(rows).length > 0) told.push(`${name}: shows a card`);
       }
     }
     expect(told).toEqual([]);

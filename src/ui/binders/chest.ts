@@ -10,6 +10,8 @@ import { bindHud, byKey, count, each, find, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import { bodyLines, relicTags } from '../card-lines';
 import type { Line } from '../card-lines';
+import type { RunUi } from '../flow';
+import { ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { lineCount, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
@@ -417,18 +419,206 @@ function bindRow(row: LayoutElement, reward: Reward, lines: Line[], form: RowFor
   return form.list ? layLine(row, words, lines, form, file) : layCard(row, words, lines, form, file, grows);
 }
 
-export const bind: Binder = (elements, { state, file }) => {
+// ---------------------------------------------------------------------------------------------------------------
+// THE SHOW (kit/addenda/030-the-chests-show.md): the moving moments before the summary, each a composed file of
+// its own. The app counts the show (rule 1: "The show is the app's") and says which part stands; the binder
+// draws that part's file from the open chest: its items as risers (chest_burst), as tiles (chest_lock_in), as
+// cards (the peaks), and the gold figure.
+
+/** The parts of the show by the schedule's own words (src/app/chest-show `MomentName`; src/ui does not import src/app). */
+export type ShowPart = 'lands' | 'lid' | 'rise' | 'lock' | 'peak' | 'calm';
+
+/**
+ * What the binder cannot read from the rules' state: where the app's count of the show stands.
+ * Absent, a file shows its moment at its end: every place locked; the figure whole on the locks and the peaks.
+ */
+export interface ShowAt {
+  /** How many of the chest's places have begun to lock, in the places' order (addendum 030, rule 2). */
+  locked: number;
+  /**
+   * The share of the chest's whole gold the figure shows, 0 to 1 (rule 3: "The figure counts from 0 through
+   * moment 4 and stands at the chest's whole gold ... at the last lock's end"); null before the count begins.
+   * PICK (game-plan/SCREENS-run.md l.447 to l.449, moments 1 to 3: "coin counter reads `+0`", and the composed
+   * files of those moments hold the plate with that figure): before the count the plate stands with the figure
+   * of nothing counted, so null and 0 draw the same.
+   */
+  gold: number | null;
+}
+
+/**
+ * Where the app's count stands, as the app gives it on the run's own words.
+ * PICK (the field is the app's to give, src/ui/flow.ts `RunUi`, the apps builder's file): it is read as
+ * `chestShow`, by its type here, until `RunUi` names it.
+ */
+export const showAt = (ui: RunUi): ShowAt | null => (ui as RunUi & { chestShow?: ShowAt }).chestShow ?? null;
+
+/** The counts of places a chest may hold, rising (the counts of `chest_odds`). */
+export function chestCounts(): number[] {
+  return Object.keys(settings.chest_odds.value as Record<string, number>).map(Number).sort((a, b) => a - b);
+}
+
+/** The peaks' files, in the order of the counts (game-plan/SCREENS-run.md, Screens 6, 7 and 8: one item, three, five). */
+const PEAKS = ['chest_peak_one', 'chest_peak_three', 'chest_peak_five'] as const;
+const PARTS: Record<Exclude<ShowPart, 'peak'>, string> = { lands: 'chest_lands', lid: 'chest_open', calm: 'chest_open', rise: 'chest_burst', lock: 'chest_lock_in' };
+
+/**
+ * The composed moment of a part of the show (SCREENS-run.md l.447 to l.450: the chest lands, `Open`, the light
+ * bursts, each item locks in; addendum 030, rule 10: "The chest stands as the calm open-chest frame"). A peak
+ * is its count's, by the count's place among the data's counts, so no count is typed.
+ */
+export function showMoment(part: ShowPart, overlay: ChestOverlay): string {
+  if (part !== 'peak') return PARTS[part];
+  const counts = chestCounts();
+  const peak = counts.length === PEAKS.length ? PEAKS[counts.indexOf(overlay.count)] : undefined;
+  if (peak === undefined) throw new Error(`No peak is composed for a chest of ${overlay.count} places: the data names ${counts.join(', ')}`);
+  return peak;
+}
+
+/** The item a picture shows, or null. */
+const itemAt = (el: LayoutElement): string | null => {
+  const id = el.picture === undefined ? null : pictureItem(el.picture);
+  return id !== null && ITEM_IDS.has(id) ? id : null;
+};
+
+/** A place of the show's items in a file: the element that stands there and the picture it holds. */
+interface ShowPlace { el: LayoutElement; art: LayoutElement }
+/**
+ * The places a file of the show holds for the chest's items, in the file's order: an item's picture standing
+ * by itself on the page (a riser of chest_burst), or a frame that holds nothing but one (a tile of
+ * chest_lock_in). A card has a name and is a row (rewardRows); a slot of the HUD is pinned to the window.
+ */
+function showPlaces(elements: LayoutElement[]): ShowPlace[] {
+  const out: ShowPlace[] = [];
+  for (const el of elements) {
+    if (el.pin !== undefined) continue;
+    if (itemAt(el) !== null) { out.push({ el, art: el }); continue; }
+    const inside = kids(el);
+    if (inside.length === 1 && itemAt(inside[0]!) !== null) out.push({ el, art: inside[0]! });
+  }
+  return out;
+}
+
+const midX = (el: LayoutElement): number => boxOf(el)[X]! + boxOf(el)[W]! / HALF;
+const midY = (el: LayoutElement): number => boxOf(el)[Y]! + boxOf(el)[H]! / HALF;
+const onHalf = (n: number): number => Math.round(n * HALF) / HALF;
+/** A value on the file's own line through its places: between two of them, and past the outer ones by the outer step. */
+function along(at: number, values: number[]): number {
+  if (values.length === 1) return values[0]!;
+  const last = values.length - 1;
+  const from = Math.max(0, Math.min(last - 1, Math.floor(at)));
+  return values[from]! + (at - from) * (values[from + 1]! - values[from]!);
+}
+function scaleBoxes(list: LayoutElement[], by: number): void {
+  for (const el of list) {
+    if (el.box !== undefined) el.box = el.box.map((n) => n * by);
+    scaleBoxes(kids(el), by);
+  }
+}
+
+/**
+ * The file's places made the places of `n` items. The files compose three (RULES.md l.29: "`burst`: three
+ * items in a fan, the outer two turned 8 degrees. `lock_in`: three tiles ... the middle one 10 higher"), and a
+ * chest holds one, three or five places, of which some may pay gold and show no item.
+ * PICK (no file composes the fan or the tiles of another count; RULES.md l.119, rule 30: "the fan of `burst`
+ * with `rotate` at the painted spread", the tiles "as high as the piece's own proportion gives"): `n` items
+ * stand about the file's middle place on the file's own steps (its step across, its drop and its turn from one
+ * place to the next, each side its own), so three stand as composed, one in the middle and five reach two steps
+ * out; where they would pass the page's side margin (`Skip`'s left edge, mirrored about the middle) they are
+ * made smaller together about the middle, places and pictures alike, until they hold.
+ * Returns the places, in order; a file's place that is not needed is not shown.
+ */
+function spread(elements: LayoutElement[], places: ShowPlace[], n: number): ShowPlace[] {
+  const file = places.length;
+  if (file === 0) return [];
+  for (const p of places.slice(n)) p.el.hidden = true;
+  if (n === 0) return [];
+  const xs = places.map((p) => midX(p.el));
+  const ys = places.map((p) => midY(p.el));
+  const turns = places.map((p) => p.el.rotate ?? 0);
+  const [, , w, h] = boxOf(places[0]!.el) as [number, number, number, number];
+  const mid = (file - 1) / HALF;
+  // The place of the i-th of n on the file's line: the file's middle is the middle of the n.
+  const at = (i: number): number => mid + i - (n - 1) / HALF;
+  const cx = along(mid, xs);
+  const cy = along(mid, ys);
+  const skip = byKey(elements, KEY_SKIP)[0];
+  const margin = skip === undefined ? null : boxOf(skip)[X]!;
+  let by = 1;
+  if (margin !== null && cx > margin) {
+    const reach = Math.max(cx - (along(at(0), xs) - w / HALF), along(at(n - 1), xs) + w / HALF - cx);
+    if (reach > cx - margin + HAIR) by = (cx - margin) / reach;
+  }
+  const last = places[file - 1]!;
+  const out: ShowPlace[] = [];
+  const made: LayoutElement[] = [];
+  for (let i = 0; i < n; i++) {
+    let place = places[i];
+    if (place === undefined) {
+      // One more than the file composed: a copy of its last place, named by its number among the places.
+      const el = structuredClone(last.el);
+      const number = i + 1;
+      el.name = `${last.el.name} ${number}`;
+      for (const k of each(kids(el))) k.name = `${k.name} ${number}`;
+      place = { el, art: last.art === last.el ? el : kids(el)[0]! };
+      made.push(el);
+    }
+    const { el } = place;
+    if (Math.abs(by - 1) > HAIR) scaleBoxes(kids(el), by);
+    const x = cx + (along(at(i), xs) - cx) * by;
+    const y = cy + (along(at(i), ys) - cy) * by;
+    el.box = [onHalf(x - (w * by) / HALF), onHalf(y - (h * by) / HALF), w * by, h * by];
+    const turn = along(at(i), turns);
+    if (Math.abs(turn) > HAIR) el.rotate = turn; else delete el.rotate;
+    delete el.hidden;
+    out.push(place);
+  }
+  if (made.length > 0) elements.splice(elements.indexOf(last.el) + 1, 0, ...made);
+  return out;
+}
+
+/**
+ * The show's items on a file that holds places for them: each rank the chest brings, in the places' order, as
+ * its item's picture. A place that has not begun to lock stands unframed where its tile will stand
+ * (SCREENS-run.md l.449 and l.450: "three unframed item icons ... rising", then "Three framed item tiles");
+ * PICK (no line says what a place shows between the stream and its own lock): its picture, without the frame. A chest with a change ready has no place before the choice and shows no item (addendum 030,
+ * rule 6: "the items are not drawn until the choice is made").
+ */
+function bindShowItems(elements: LayoutElement[], overlay: ChestOverlay, rewards: Reward[], at: ShowAt | null): boolean {
+  const places = showPlaces(elements);
+  if (places.length === 0) return false;
+  const framed = places.some((p) => p.art !== p.el);
+  // The place of the chest each row stands for: a place that pays gold locks as any does and shows no item.
+  const of = overlay.places.map((p, i) => (p.kind === 'gold' || p.item === null ? -1 : i)).filter((i) => i >= 0);
+  const locked = at?.locked ?? overlay.places.length;
+  spread(elements, places, rewards.length).forEach((place, i) => {
+    showItem(place.art, rewards[i]!.item);
+    if (place.art !== place.el && (of[i] ?? i) >= locked) delete place.el.part;
+  });
+  return framed;
+}
+
+export const bind: Binder = (elements, { state, file, ui }) => {
   if (state === null) return;
   bindHud(elements, state);
   const overlay = chestOf(state);
   if (overlay === null) return;
   const chest = state.field.chests.find((c) => c.id === overlay.chestId);
-  // The reveal (the file with Skip) counts the gold up itself: its plate is left as the file has it.
-  const landing = byKey(elements, KEY_SKIP).length > 0;
   // The gold block: the chest's own gold and the gold of the places with no rank to give, each as Collect credits
   // its line (the composed chest_overflow: 175 beside a note of 25 on a chest of 150).
   const spare = spareGold(overlay);
-  if (chest && !landing) for (const el of byKey(elements, KEY_GOLD)) el.vars = { amount: count(credited(state, chest.baseGold) + (spare > 0 ? credited(state, spare) : 0)) };
+  // The ranks the chest brings: the summary's cards, and the show's risers, tiles and cards. A chest with a change
+  // ready has no place before the choice, so it brings none yet (addendum 030, rule 6).
+  const rewards = rewardsOf(state, overlay);
+  const rows = rewardRows(elements);
+  // The show's items, on a file that holds places for them (chest_burst, chest_lock_in).
+  const show = showAt(ui);
+  const tiles = bindShowItems(elements, overlay, rewards, show);
+  // The figure. On the summary it is the chest's whole gold. On a file of the show (a file with Skip) it is the
+  // share the app's count gives (addendum 030, rule 3); with no word of the app the file shows its moment at its
+  // end: the whole where the items stand locked or as cards (chest_lock_in, the peaks), nothing counted before.
+  const moving = byKey(elements, KEY_SKIP).length > 0;
+  const part = !moving ? 1 : show !== null ? (show.gold ?? 0) : tiles || rows.length > 0 ? 1 : 0;
+  if (chest) for (const el of byKey(elements, KEY_GOLD)) el.vars = { amount: count((credited(state, chest.baseGold) + (spare > 0 ? credited(state, spare) : 0)) * part) };
 
   // The war chest's own gold (exact-rules D1: war_chest_gold is added to its base gold), on the files that hold its pill.
   for (const pill of [...each(elements)].filter((el) => find(kids(el), (k) => k.text_key === KEY_WAR) !== null && !kids(el).some((k) => find([k], (d) => d.text_key === KEY_GOLD) !== null))) {
@@ -436,8 +626,6 @@ export const bind: Binder = (elements, { state, file }) => {
   }
   for (const el of byKey(elements, KEY_WAR)) el.vars = { amount: count(credited(state, settingNumber('war_chest_gold'))) };
 
-  const rewards = overlay.stage === 'summary' ? rewardsOf(state, overlay) : [];
-  const rows = rewardRows(elements);
   // The overflow's note, told once (SCREENS-run.md l.590): the sum of the gold of the positions with no rank to
   // give, as Collect credits it; with no such position the note and its plate are not shown.
   const notes = byKey(elements, KEY_OVERFLOW).filter((el) => !rows.some((row) => find([row], (d) => d === el) !== null));
@@ -475,8 +663,3 @@ export const bind: Binder = (elements, { state, file }) => {
     if (dim === null) el.hidden = true; else el.text_key = dim;
   }
 };
-
-// THE SHOW (kit/addenda/030-the-chests-show.md): the names its test reads, before the binder is built (the red rev).
-export type ShowPart = 'lands' | 'lid' | 'rise' | 'lock' | 'peak' | 'calm';
-export interface ShowAt { locked: number; gold: number | null }
-export function showMoment(part: ShowPart, overlay: ChestOverlay): string { throw new Error(`The show's moment ${part} of a chest of ${overlay.count} is not built`); }
