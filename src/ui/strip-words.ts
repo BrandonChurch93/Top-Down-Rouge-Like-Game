@@ -48,7 +48,7 @@ export interface Sides { left: number; top: number; right: number; foot: number 
 
 type Four = [number, number, number, number];
 type Bands = [number, number][];
-const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; paint?: Four; paint_rows?: Bands; lit?: Four; lit_rows?: Bands; lit_on?: Record<string, { lit: Four; lit_rows?: Bands } | undefined>; face?: Four; face_rows?: Bands } | undefined> }).parts;
+const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; paint?: Four; paint_rows?: Bands; flat?: [number, number]; lit?: Four; lit_rows?: Bands; lit_on?: Record<string, { lit: Four; lit_rows?: Bands } | undefined>; face?: Four; face_rows?: Bands } | undefined> }).parts;
 /** The rows of a word a shape's ends are read at: an odd count, so the middle one is one of them. */
 const SAMPLES = 45;
 const middleOf = (list: number[]): number => [...list].sort((a, b) => a - b)[Math.floor(list.length / HALF)]!;
@@ -454,10 +454,12 @@ export function faceRows(drawn: Drawn, box: Rect): { top: number; foot: number }
   if (!('part' in drawn)) return null;
   const row = EDGES[drawn.part];
   if (row?.face === undefined) return null;
+  // Up and down the lit flat face (`flat`: less the shade, the highlight and the hairline inside the gold line); the face where the table tells no such rows.
+  const [topIn, footIn] = row.flat ?? [row.face[1], row.face[3]];
   const whole = drawn.kind === 'whole';
   const sy = whole ? drawn.height / row.size[1] : (drawn as { scale: number }).scale;
   const high = whole ? drawn.height : drawn.height * sy;
-  return { top: Math.max(box.y, drawn.y) + row.face[1] * sy, foot: Math.min(box.y + box.height, drawn.y + high) - row.face[3] * sy };
+  return { top: Math.max(box.y, drawn.y) + topIn * sy, foot: Math.min(box.y + box.height, drawn.y + high) - footIn * sy };
 }
 
 /** What `capsOnPlates` asks of the kit about a thing that is drawn. */
@@ -499,7 +501,16 @@ export interface PlateWords {
  * each way are more than the face holds) the lift ends where the word's ink, capitals' top to tail's end,
  * stands in the middle of the face: the capitals are not pushed on the plate's top to clear its foot. Such a
  * row is the kit's (the plate is too low). A plate whose face the table does not tell lifts nothing. A word
- * made smaller to fit its room is counted at its whole size (the composer does not know the fit).
+ * wider than its room is counted as the painter draws it, smaller (`fit`, by the widths' table: the first make
+ * counted it at its whole size, and "Twin Forge-Wardens" on the upright phone stood a pixel higher than on main
+ * with 6 rows clear, the seventh reader's tenth table).
+ * ONE BASELINE IN A ROW (the lead's ruling of Dec 6, 2026, 5:37 AM MT, on the sixth reader's ninth table: "words
+ * that stand on like plates in one row (the cards' names of one hand or one chest, chips side by side) share
+ * ONE baseline, as main had them. A word is set by its capitals; a lift for a tail is the ROW's and not the
+ * word's: every word of the row is lifted by the most any of them needs, or none is"): the marked words whose
+ * plates stand on the same rows, whose own boxes stand on the same rows, and whose letters are of one size and
+ * weight (so their baselines are one row before any lift) are one row, and each carries the greatest lift of
+ * them, a word with no tail too.
  * The marks are changed in `items` in place.
  */
 export function capsOnPlates(items: Item[], kit: PlateWords): void {
@@ -521,24 +532,34 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
   const stands = items.map((item, n) => (item.kind === 'text' && item.alpha > 0 ? under(n) : -1));
   const count = new Map<number, number>();
   for (const on of stands) if (on >= 0) count.set(on, (count.get(on) ?? 0) + 1);
+  const rows = new Map<string, { words: (Item & { kind: 'text' })[]; lift: number }>();
   items.forEach((item, n) => {
-    if (item.kind !== 'text' || item.caps !== true) return;
+    if (item.kind !== 'text') return;
+    if (item.caps !== true) { delete item.fit; return; }
     const on = item.alpha > 0 ? stands[n]! : under(n);
     const plate = on >= 0 ? items[on]! : null;
     const alone = plate !== null && (count.get(on) ?? 0) <= (item.alpha > 0 ? 1 : 0);
     const middle = plate !== null && Math.abs(midOf(plate.rect).y - midOf(item.rect).y) <= (item.unit ?? 1) / HALF;
-    if (plate === null || !kit.plate(plate) || !alone || !middle || !LETTER.test(item.text)) { delete item.caps; return; }
-    const tail = tailOf(item.text, item.sizePx, item.weight);
-    const caps = capsOf(item.sizePx, item.weight);
-    const face = tail === null || caps === null ? null : kit.face(plate);
-    if (tail === null || caps === null || face === null) return;
+    if (plate === null || !kit.plate(plate) || !alone || !middle || !LETTER.test(item.text)) { delete item.caps; delete item.fit; return; }
+    // As the painter draws it: a word wider than its room is drawn smaller, its capitals and its tail with it.
+    const fit = item.fit ?? 1;
+    const caps = capsOf(item.sizePx * fit, item.weight);
+    if (caps === null) return;
     // The baseline's row with the capitals in the middle of the box, as the painter rounds it.
     const base = Math.round(midOf(item.rect).y + caps / HALF);
+    // ONE BASELINE IN A ROW: the words that stand so on plates of one row (the plates' rows the same, the words' boxes and letters the same).
+    const row = [plate.rect.y, plate.rect.height, item.rect.y, item.rect.height, base, item.weight].join(' ');
+    const of = rows.get(row) ?? { words: [], lift: 0 };
+    of.words.push(item);
+    rows.set(row, of);
+    const tail = tailOf(item.text, item.sizePx * fit, item.weight);
+    const face = tail === null ? null : kit.face(plate);
+    if (tail === null || face === null) return;
     const need = base + Math.ceil(tail) - 1 + TAIL_SOFT_PX + TAIL_CLEAR_PX - (Math.floor(face.foot) - 1);
     if (need <= 0) return;
     // Where the ink stands in the middle of the face: the capitals' top as far under the face's top as the tail's end over its foot.
     const centred = Math.max(0, Math.round(base - (face.top + face.foot + caps - tail) / HALF));
-    const lift = Math.min(need, centred);
-    if (lift > 0) item.lift = lift;
+    of.lift = Math.max(of.lift, Math.min(need, centred));
   });
+  for (const { words, lift } of rows.values()) if (lift > 0) for (const word of words) word.lift = lift;
 }
