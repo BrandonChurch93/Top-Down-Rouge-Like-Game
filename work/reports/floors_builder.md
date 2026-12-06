@@ -2,6 +2,20 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 6, 2026, 9:42 AM MT: LAND 2'S RIM, THE SEVENTH SHEET: the corner's three mends by script, the wave on the whole foot of both sides, the right side as light as the left (the lead's rulings of 7:06 AM MT). No take; rides nothing; 0 MB
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE PAGE: `assets-src/walls-la2/proof/Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, seventh sheet, the corner's three mends by script and both walls as cut now, the bodies as on main fe55e8f6 - 1770x5116.jpg` (2777163 B, JPEG of quality 92) with `proof/seventh-sheet.json`, made by `python3 assets-src/walls-la2/proof_seventh.py` on the tree `1e23fe7360867d7a05dddcfed441c486eb983dc0` (main `fe55e8f662cc799016622cd89effe24964f967b4` in it; the bodies as that main holds them). WORKING, not approved.
+- WHAT IT HOLDS, and the script's proof on the drawn stills: `assets-src/walls-la2/RECIPE.md`, SEVENTH SHEET, whole (the fern dropped, the ivy held to the feet's reach by whole leaves, a little light on the trunk's lower third; both walls as the sixth sheet cut them beside the cut now). EVERY SIDE-BY-SIDE PAIR IS PROVED TO DIFFER before the page is written, and the fern, the hold, the trunk and the sides' lightness are measured on the stills themselves (MEASURED).
+- A TRY NOT KEPT: the held edge drawn back by the leaves' lightness alone cut the leaves on one straight line (seen at 300 percent); the edge is now whole leaves.
+- LOOKED AT at their own px: the wide window's corner (columns 0 to 860, rows 0 to 640), the sixth's and now; its trunk at twice, the held edge at three times; the phone's corner now (columns 0 to 560, rows 260 to 1160); both walls before and after (400 by 880 px each). Scaled only: the phone's corner of the sixth; the page whole in four parts at two thirds.
+- A FRESH EYE WOULD FAULT (word for word on the page, `seventh-sheet-faults.txt`), the worst three: the right wall, as light as the left by measure, reads flatter and greyer than the left; the left foot's edge under the corner is still nearly straight for about three quarters of a L (the wave moves it by a few px only: a take of leaves alone is what would cure it); the light kept on the trunk is one soft box and lights the leaves beside it.
+- MEASURED, RUN BY ME: `RIM_SHOWN_OUT=out/work/floors/rim-shown npx vitest run tests/world/floors/rim-shown.test.ts` 1 file, 160 passed; `python3 assets-src/walls-la2/make.py` (no file of the cut moved); the page's script four times (twice dry, once with the faults, once on the tree that holds it), about 4 min each, one at a time, nothing beside them but text. No file of the game, of a part or of a pack moves: no tsc, no build, no whole run on this rev.
+- TAKES: none made, none kept (the rim: 6 made, 6 kept as working). PICKS: `assets-src/walls-la2/proof_seventh.py` l.66 to l.83, the script's own, none a number of the game.
+- QUESTIONS for the lead, each with my pick: (1) the right wall's flatness: a second figure for its spread of light and dark, by script, shown beside this sheet's right wall; my pick YES, with the take of leaves alone. (2) The take of leaves alone for the feet (ruled to come after the wave on the whole foot): my pick: 2 to 3 takes, a sheet first, after the paving sheet and the new base take's sheet, since the rim rides nothing.
+- Working minutes: 3,908 at 9:42 AM MT.
+
 ## Dec 6, 2026, 9:18 AM MT: the whole run's figures; my list on T52's joined head; THE WHITE RIM ON THE KNIGHT OF SHEET 46, MEASURED: it is the outline of a hit, inside the hit's safety
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
