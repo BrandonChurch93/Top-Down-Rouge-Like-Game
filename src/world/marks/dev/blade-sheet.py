@@ -183,11 +183,11 @@ def sheet(st, window, zoom, floors, trees, trial, hair_area, out):
         t = OWED["times"]
         strip = Image.new("RGB", (w, 24 + side * t + GAP), PAPER)
         ds = ImageDraw.Draw(strip)
-        for k, (c, word) in enumerate(zip(cells, ("AS BUILT", "the same state, the blade's row out of the register"))):
+        for k, (c, word) in enumerate(zip(cells, ("AS BUILT", "the same state without the blade's row"))):
             x = SIDE + k * (side * t + GAP)
-            ds.text((x + 4, 4), f"AT {t * 100}%  ·  {FLOOR_WORDS[fl]}, {GROUND_WORDS[g]}, {WAY_WORDS[way][0]}  ·  {word}", font=bold if k == 0 else small, fill=INK)
+            ds.text((x + 4, 4), f"AT {t * 100}%  ·  {word}", font=bold if k == 0 else small, fill=INK)
             strip.paste(Image.fromarray(np.repeat(np.repeat(c, t, axis=0), t, axis=1)), (x, 24))
-        note = head_of(w, "", [f"The two cells at {t * 100}%: {OWED['side']:.1f} L a side of the drawn window about the blade, every px laid {t} by {t}, none smoothed; MEASURED: they differ."], small, mid, bold, mid)
+        note = head_of(w, "", [f"The two cells at {t * 100}%: {FLOOR_WORDS[fl]}, {GROUND_WORDS[g]}, {WAY_WORDS[way][0]}; {OWED['side']:.1f} L a side of the drawn window about the blade, every px laid {t} by {t}, none smoothed; MEASURED: they differ."], small, mid, bold, mid)
         parts = [head, body, strip, note, foot]
     done = stack(parts)
     floor_word = "" if len(floors) == 2 else f", {floors[0]} floor"
