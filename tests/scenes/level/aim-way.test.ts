@@ -280,11 +280,11 @@ describe('where a forward weapon\'s picture begins: the breath leaves the muzzle
         expect(breath.y2 - breath.y, `${where}: down the screen`).toBeCloseTo(start!.y - knight.y, CLOSE);
         // Along the field's width, to the side he faces: the muzzle as painted, as before.
         const muzzle = muzzleAt(asWorldItem(knight), now)!;
-        if (way.y === 0) {
+        if (way.y === 0 && way.x === knight.facing) {
           expect(start!.x, `${where}: level`).toBeCloseTo(muzzle.x, CLOSE);
           expect(start!.y, `${where}: level`).toBeCloseTo(muzzle.y, CLOSE);
         } else {
-          // RED CONTROL: ridden up, down or aslant it is another place than the muzzle at his side.
+          // RED CONTROL: ridden up, down or aslant, or gone to the side he no longer faces, it is another place than the muzzle at his side.
           expect(Math.hypot(start!.x - muzzle.x, start!.y - muzzle.y), `${where}: not at his side`).toBeGreaterThan(0);
         }
       };

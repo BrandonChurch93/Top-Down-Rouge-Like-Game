@@ -44,7 +44,7 @@ import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot'
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
-import { muzzleAt } from '../../world/rider/index';
+import { aimAt } from '../../world/rider/index';
 import { MOUNT_BAR_ID, MOUNT_BAR_LOOK, mountBar, mountBarAtStart, mountBarWay } from './mount-bar';
 import { bodyTopL } from '../../world/bodies/top';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
@@ -398,6 +398,8 @@ export class SceneModel {
   private listNow = 0;
   /** The breath's items of the picture being listed (kinds.ts, BREATH_FROM_THE_MUZZLE): each takes the muzzle's point once the knight's item stands. */
   private readonly breaths: DrawItem[] = [];
+  /** The direction of the breath being aimed (list): one pair, written anew for each. */
+  private readonly breathWay = { x: 1, y: 0 };
   /** The hazards seen live: one that turns live is new to it. */
   private readonly hazardLive = new Set<number>();
 
@@ -3286,9 +3288,21 @@ export class SceneModel {
     // PICK (no line says it): only where a painter answers for the knight (the stand-in has no horse and
     // so no muzzle), and not after the run's end (the rules fire nothing then, and the point of the fall is
     // the sink's `sinceEnd`, which the list is not handed). To undo: drop the two terms.
+    // TURNED TO THE WAY THE BREATH GOES (the lead's word of Dec 5, 2026, 10:08 PM MT, on the knight's painter's
+    // reading: "lanceAt and muzzleAt answer a point on the side he faces, so a streak or a breath begun there
+    // and aimed by rider.dir starts ahead of him sideways though it flies up or down ... use it where a
+    // forward weapons picture begins"): the knight's painter's `aimAt` for the muzzle and the breath's OWN
+    // direction, the middle of its sector as the rules laid it (the item's `angle`), so that a kept breath
+    // begins where it went and not where he has turned to since. Along the field's width, to the side he
+    // faces, it is the muzzle as painted.
     if (this.breaths.length > 0 && state.run.end === null && lookFor('rider', r.look, r.form) !== null) {
-      const m = muzzleAt(r, now + a);
-      if (m !== null) for (const it of this.breaths) { it.x2 = it.x + (m.x - r.x); it.y2 = it.y + (m.y - r.y); }
+      const way = this.breathWay;
+      for (const it of this.breaths) {
+        way.x = Math.cos(it.angle);
+        way.y = Math.sin(it.angle);
+        const m = aimAt(r, now + a, way, 'muzzle');
+        if (m !== null) { it.x2 = it.x + (m.x - r.x); it.y2 = it.y + (m.y - r.y); }
+      }
     }
 
     // The solids the knight is behind (BUILD-57, point 9 (c): "THE KNIGHT IS NEVER HIDDEN BY A PROP, AND HE
