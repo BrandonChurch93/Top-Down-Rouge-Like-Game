@@ -373,6 +373,13 @@ export const LAID_BY_CODE = {
   // where a chest's names stand on it. NOT WIRED: the kept ribbon stays until the third screens helper has wired every place,
   // and nothing is wired before the lead has looked (his word of Dec 6, 2026, 10:42 AM MT).
   'section.strip.iron.tall': { screens: ['chest'], what: 'part', by: 'src/ui/compose.ts, where a chest\'s names stand on the ribbon (the layouts of chest); the lead\'s row of Dec 6, 2026, 10:17 AM MT, and his word of 10:42 AM MT' },
+  // KIT 85: the close mark in a light ink, the dark mark `icon.close`'s own picture drawn by code in the ink of the kit's other
+  // light copies (kit.json, `copy_of`, `ink`): for the kit's dark icon box, where the dark mark is 1.26 to 1 on the face and is
+  // nearly lost (KIT 82, fault 5; the lead's word of Dec 6, 2026, 2:32 PM MT: "icon.close.light, a copy by code in the light ink
+  // of icon.hold.light ...; the apps builder binds it on dark boxes"). The screens are the two whose carried layouts lay the dark
+  // mark on that box; tests/world/kit/ui_kit.close_light.test.ts holds this list to the layouts. NOT WIRED: the layouts name the
+  // dark mark and stay byte for byte; the apps builder's binding lays this row in its place.
+  'icon.close.light': { screens: ['abandon_confirm', 'resume_panel'], by: 'the apps builder\'s binding, where a carried layout lays icon.close on the kit\'s dark icon box; the lead\'s word of Dec 6, 2026, 2:32 PM MT' },
   // KIT 64: the elements' marks, laid by the results' binder in the picture's place of a mutation line's row of the
   // list "Damage by weapon" (the lead's row of Dec 6, 2026, 7:25 AM MT: "A carry row so that icon.element.<line> ...
   // is also held where the results list draws"; the second screens helper's mail of 7:34 AM MT: the screens are the

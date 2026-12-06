@@ -3135,6 +3135,11 @@
       ],
       "sha256": "ebe700fdeee2ac01a51c0f199d8a1e1a4f80d9d47bcdec720cb8ced985a63abf"
     },
+    "icon.close.light": {
+      "copy_of": "icon.close",
+      "ink": "#f4ecd8",
+      "by_code": true
+    },
     "art.defeat.knight.sword": {
       "kind": "piece",
       "status": "not approved",
