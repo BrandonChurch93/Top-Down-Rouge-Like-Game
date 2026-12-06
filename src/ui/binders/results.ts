@@ -3,6 +3,7 @@ import type { State } from '../../sim/contract/index';
 import { stepHz } from '../../sim/contract/ticks';
 import { dataTableIds } from '../../data/index';
 import rules from '../../data/ui/rules.json';
+import styles from '../../data/ui/styles.json';
 import { receiptOf } from '../../sim/field/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars, share } from '../bind';
 import type { Binder } from '../bind';
@@ -524,6 +525,237 @@ const MOUNT_ROW = 'run.result.damage_mount';
 const MOUNT_LINES = dataTableIds('mutations');
 const mountLineOf = (item: string): string | undefined => (ITEM_IDS.has(item) ? undefined : MOUNT_LINES.find((line) => item === `mutation_${line}`));
 
+/** A window of a list that scrolls up and down (src/ui/layouts/SCHEMA.md, `clip: "y"`: measured by its rows). */
+const isWindow = (el: LayoutElement): boolean => el.clip === 'y';
+const footOf = (el: LayoutElement): number => el.box![Y]! + el.box![H]!;
+const rightOf = (el: LayoutElement): number => el.box![X]! + el.box![W]!;
+const hasWords = (el: LayoutElement): boolean => el.text_key !== undefined || el.text !== undefined || el.name_id !== undefined || kids(el).some(hasWords);
+const isLine = (el: LayoutElement): boolean => /^line /.test(el.name) && !isAmount(el);
+/** The gold's sum plate with its note, and the hairline over it, by the composed files' own names. */
+const SUM_BLOCK = /^total gold: /;
+const SUM_RULE = /^rule above /;
+/** The window of the gold's lines, by the composed files' own name of it (victory_first_clear_sideways_phone). */
+const LINES_WINDOW = 'gold lines list';
+/** The hint of the first buy, by its key (game-plan/GAME-PLAN-text.md). */
+const HINT = 'run.defeat.first_buy_hint';
+/** The sideways phone, by the name of its shape (src/data/ui/rules.json, `shapes`). */
+const SIDEWAYS = 'sideways_phone';
+/** The shade of a cut edge: the record's one named shadow laid inside a thing, and the same at no strength (src/data/ui/styles.json, `inner_shadow`). */
+const SHADE = (styles as unknown as { inner_shadow: string }).inner_shadow;
+const NO_SHADE = SHADE.replace(/[^,]+\)$/, `${String(Number(false))})`);
+const barOf = (file: Pick<LayoutFile, 'shape'>): number => (rules.shapes as unknown as Record<string, { scrollbar_w: number }>)[file.shape]!.scrollbar_w;
+
+/** A row of a window that scrolls: a row of the damage, a line of the gold, or another thing with words; `top` and `foot` from the window's top. */
+interface Thing { el: LayoutElement; holder: LayoutElement | null; top: number; foot: number }
+function thingsOf(pane: LayoutElement): Thing[] {
+  const out: Thing[] = [];
+  for (const k of kids(pane)) {
+    if (k.hidden === true || k.box === undefined) continue;
+    const inner = kids(k).filter((r) => r.hidden !== true && r.box !== undefined && (isRow(r) || isLine(r)));
+    for (const r of inner) out.push({ el: r, holder: k, top: k.box[Y]! + r.box![Y]!, foot: k.box[Y]! + footOf(r) });
+    if (inner.length === 0 && hasWords(k)) out.push({ el: k, holder: null, top: k.box[Y]!, foot: footOf(k) });
+  }
+  return out.sort((a, b) => a.top - b.top);
+}
+
+/** A row of the damage taller by `more`: as `layRing` grows one (what spans its middle grows, what stands under it goes down). */
+function tallerRow(row: LayoutElement, more: number): void {
+  const was = row.box![H]!;
+  row.box = [row.box![X]!, row.box![Y]!, row.box![W]!, was + more];
+  for (const k of kids(row)) {
+    if (k.box === undefined) continue;
+    if (k.box[Y]! >= was / HALF) k.box = [k.box[X]!, k.box[Y]! + more, k.box[W]!, k.box[H]!];
+    else if (footOf(k) > was / HALF) k.box = [k.box[X]!, k.box[Y]!, k.box[W]!, k.box[H]! + more];
+  }
+}
+
+/**
+ * A window that scrolls at rest (the lead's row (2) of Dec 6, 2026, 8:51 AM MT: "NO ROW CUT THROUGH ITS WORDS at
+ * rest ... rule: what scrolls rests on whole rows at its start and its end").
+ * At its start: where the window's foot cuts a row, the rows over it grow alike till the window's foot is the
+ * foot of the last whole one (LR494 (2)(h): "the rows grow by the same amount till the window's foot is a whole
+ * row's foot"; a line of words grows by the room under it), in halves of a unit, the odd halves to the first.
+ * At its end: where the window's top would cut a row, the list is longer by what brings its top to the next
+ * row's top (a bare foot under the last row, at the list's end alone).
+ * A window of two lists side by side is not rested (none is left on the sideways phone but the one not built).
+ */
+function restWhole(pane: LayoutElement): void {
+  const things = thingsOf(pane);
+  if (things.some((t, i) => i > 0 && t.top < things[i - 1]!.foot - HAIR)) return;
+  const room = pane.box![H]!;
+  const cut = things.findIndex((t) => t.foot > room + HAIR);
+  if (cut < 0) return;
+  if (cut > 0 && things[cut]!.top < room - HAIR) {
+    const slack = room - things[cut - 1]!.foot;
+    const alike = Math.floor((slack / cut) * HALF) / HALF;
+    const odd = Math.round((slack - alike * cut) * HALF);
+    const grows = things.map((_, i) => (i < cut ? alike + (i < odd ? 1 / HALF : 0) : 0));
+    const shifts = things.map((_, i) => grows.slice(0, i).reduce((sum, g) => sum + g, 0));
+    const was = things.map((t) => ({ top: t.top, foot: t.foot }));
+    /** What a thing that is no row goes down by: as the row it stands in (the amount of a line, the rule of a head). */
+    const shiftAt = (y: number, among: number[]): number => { const i = among.find((j) => y >= was[j]!.top - HAIR && y < was[j]!.foot - HAIR) ?? among.find((j) => y < was[j]!.top) ?? -1; return i < 0 ? shifts[shifts.length - 1]! + grows[grows.length - 1]! : shifts[i]!; };
+    const all = things.map((_, i) => i);
+    for (const holder of new Set(things.map((t) => t.holder))) {
+      const mine = all.filter((i) => things[i]!.holder === holder);
+      if (holder === null) {
+        const moved = new Set(things.map((t) => t.el));
+        for (const k of kids(pane)) if (k.box !== undefined && !moved.has(k) && !things.some((t) => t.holder === k)) k.box = [k.box[X]!, k.box[Y]! + shiftAt(k.box[Y]!, all), k.box[W]!, k.box[H]!];
+        for (const i of mine) things[i]!.el.box = [things[i]!.el.box![X]!, things[i]!.el.box![Y]! + shifts[i]!, things[i]!.el.box![W]!, things[i]!.el.box![H]!];
+        continue;
+      }
+      const [first, last] = [mine[0]!, mine[mine.length - 1]!];
+      const base = holder.box![Y]!;
+      const rows = new Set(mine.map((i) => things[i]!.el));
+      for (const k of kids(holder)) if (k.box !== undefined && !rows.has(k)) k.box = [k.box[X]!, k.box[Y]! + shiftAt(base + k.box[Y]!, mine) - shifts[first]!, k.box[W]!, k.box[H]!];
+      for (const i of mine) {
+        const row = things[i]!.el;
+        row.box = [row.box![X]!, row.box![Y]! + shifts[i]! - shifts[first]!, row.box![W]!, row.box![H]!];
+        if (isRow(row) && grows[i]! > 0) tallerRow(row, grows[i]!);
+      }
+      holder.box = [holder.box![X]!, base + shifts[first]!, holder.box![W]!, holder.box![H]! + shifts[last]! + grows[last]! - shifts[first]!];
+    }
+  }
+  const laid = thingsOf(pane);
+  const over = Math.max(...laid.map((t) => t.foot)) - room;
+  const cutAtEnd = laid.findIndex((t) => t.top < over - HAIR && t.foot > over + HAIR);
+  const next = cutAtEnd < 0 ? undefined : laid[cutAtEnd + 1];
+  if (next === undefined) return;
+  // What makes the list longer: a thing of no colour at its new foot (the composer measures a list by what is drawn in it).
+  const unit = 1 / HALF;
+  pane.children = [...kids(pane), { name: `${pane.name} foot`, box: [0, next.top + room - unit, unit, unit], fill: NO_SHADE }];
+}
+
+/**
+ * The soft band at the foot of a window with rows out of sight (the lead's row (2): "where rows lie out of sight
+ * the cut edge fades softly so the eye knows more is there"; (3): the upright phone "ACCEPTED as built, with rule
+ * (2)'s fade at the lower edge"): a band over the window's foot, beside its bar, that fades from the record's
+ * shadow at the foot to nothing (the composer draws such a fill as a fade, src/ui/compose.ts, `edgeBands`).
+ * PICK (no line gives the band's depth): a third of the lowest row the window's foot holds or cuts
+ * (`LAST_ROW_SHOWS`, the share of a row LR494 (2)(h) lets a window's foot show).
+ * NOT BUILT, the composer's and the app's (how far a list has been moved is theirs, src/ui/compose.ts,
+ * `options.scroll`; a binder is not told it): the band stands at the foot wherever the list stands, at its end
+ * too, and no band stands at the window's top when rows lie out of sight above it.
+ */
+function fadeAtFoot(home: LayoutElement[], pane: LayoutElement, file: Pick<LayoutFile, 'shape'>): void {
+  const room = pane.box![H]!;
+  const feet: { top: number; foot: number }[] = [];
+  const walk = (el: LayoutElement, dy: number): void => {
+    if (el.hidden === true || el.box === undefined) return;
+    feet.push({ top: dy + el.box[Y]!, foot: dy + footOf(el) });
+    for (const k of kids(el)) walk(k, dy + el.box[Y]!);
+  };
+  for (const k of kids(pane)) walk(k, 0);
+  if (feet.length === 0 || Math.max(...feet.map((f) => f.foot)) <= room + HAIR) return;
+  const things = thingsOf(pane).filter((t) => t.top < room - HAIR);
+  const lowest = things[things.length - 1];
+  if (lowest === undefined) return;
+  const deep = upHalf((lowest.foot - lowest.top) * LAST_ROW_SHOWS);
+  const [x, y, w] = [pane.box![X]!, pane.box![Y]!, pane.box![W]!];
+  home.splice(home.indexOf(pane) + 1, 0, { name: `${pane.name} fade`, box: [x, y + room - deep, w - barOf(file), deep], fill: `linear-gradient(to top, ${SHADE}, ${NO_SHADE} ${deep}px)` });
+}
+
+/**
+ * The gold's sum plate outside what scrolls (the lead's row (1) of Dec 6, 2026, 8:51 AM MT: "THE SUM ALWAYS IN
+ * VIEW ... rule: on every window the sum plate stands outside what scrolls, in view from the first step of the
+ * screen"; (3): the upright phone, whose one list holds the sum in its first view, "ACCEPTED as built").
+ * The computer's and the iPad's files lay the sum outside their windows. The sideways phone's lay the two boxes
+ * in one list that scrolls wherever "the two boxes cannot show two of the gold lines over the total" (the files'
+ * own first proposal), and the sum with them. Laid here, of the file's own parts, each at the size the file
+ * gives it:
+ *   THE TWO BOXES (where two of the gold's lines stand whole over the sum in the room): as the composer lays
+ *   them where it has the room (victory_first_clear_sideways_phone): the gold's box, its strip and the sum stand;
+ *   the lines scroll in a window as high as its whole lines, over the sum; the head of the damage stands and the
+ *   rows scroll in a window under it.
+ *   THE SUM BESIDE THE LIST (everywhere else): the sum stands alone in the gold's box, in its middle, the
+ *   hairline over it not drawn (no line stands over it); the strip and the gold's lines head the damage's list
+ *   at the right, as the upright phone's one list has them, with its one bar where it stood.
+ * PICK (the row names the rule, no form; no form of the record holds the sum outside a window of less room than
+ * the strip, two lines and the sum ask): the second form.
+ * PICK (in it, the room between the last gold line and the head of the damage is ruled nowhere): twice what
+ * the file keeps between that head and its first row. The lines are as wide as the list, their amounts at its
+ * right side, their words' boxes as they were (no line wraps anew).
+ * PICK (the file's sixth proposal: "The first-buy hint alone moves RETRY and UPGRADES, by its own ruling (S10)";
+ * the hint is never shown in Phase 1, bindResults): where the hint is not shown the buttons stand on the hint's
+ * foot, where the files with no hint have them, and the list has the room. On the sideways phone alone, where
+ * the room is asked.
+ * The things a file lays across its list over the two boxes (the stats, at the largest Text size) stand over
+ * them and do not scroll, as at the smaller sizes. NOT BUILT: a file where they leave no room for the sum (the
+ * sideways phone, the largest Text size, a weapon revealed) stays as composed.
+ */
+function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape'>): void {
+  const pane = elements.find((el) => isWindow(el) && el.box !== undefined && kids(el).some((k) => SUM_BLOCK.test(k.name)));
+  if (pane?.box === undefined) return;
+  const list = kids(pane).filter((k) => k.box !== undefined);
+  const part = (name: RegExp): LayoutElement | undefined => list.find((k) => name.test(k.name));
+  const [box, strip, lines, sum, head] = [part(BOX_PARTS[0]!), part(BOX_PARTS[1]!), part(BOX_PARTS[2]!), part(SUM_BLOCK), part(/^head Damage by weapon$/)];
+  const rows = list.find((k) => kids(k).some(isRow));
+  if (box === undefined || strip === undefined || lines === undefined || sum === undefined || head === undefined || rows === undefined) return;
+  if (rows.box![X]! < rightOf(box) - HAIR) return;
+  const left = [box, strip, lines, sum];
+  const boxesTop = Math.min(...[...left, head, rows].map((k) => k.box![Y]!));
+  const across = list.filter((k) => !left.includes(k) && k !== head && k !== rows && footOf(k) <= boxesTop + HAIR);
+  const right = list.filter((k) => !left.includes(k) && !across.includes(k));
+  if (right.some((k) => k.box![X]! < rightOf(box) - HAIR)) return;
+  const lead = across.length === 0 ? 0 : boxesTop;
+  const hint = elements.find((el) => el.text_key === HINT && el.hidden === true && el.box !== undefined);
+  const buttons = elements.filter((el) => el.box !== undefined && (el.role === 'primary' || el.role === 'secondary') && el.box[Y]! >= footOf(pane) - HAIR);
+  const lower = hint === undefined || buttons.length === 0 ? 0 : Math.max(0, footOf(hint) - Math.max(...buttons.map(footOf)));
+  const room = pane.box[H]! + lower - lead;
+  const inset = footOf(box) - footOf(sum);
+  const sumLead = Math.min(...kids(sum).filter((k) => k.box !== undefined && !SUM_RULE.test(k.name)).map((k) => k.box![Y]!));
+  if (room < sum.box![H]! - sumLead + inset + inset) return;
+  const [px, top] = [pane.box[X]!, pane.box[Y]! + lead];
+  for (const b of buttons) b.box = [b.box![X]!, b.box![Y]! + lower, b.box![W]!, b.box![H]!];
+  for (const k of across) k.box = [px + k.box![X]!, pane.box[Y]! + k.box![Y]!, k.box![W]!, k.box![H]!];
+  for (const k of [...left, ...right]) k.box = [k.box![X]!, k.box![Y]! - lead, k.box![W]!, k.box![H]!];
+  const onPage = (k: LayoutElement, y = k.box![Y]!): void => { k.box = [px + k.box![X]!, top + y, k.box![W]!, k.box![H]!]; };
+  const labels = kids(lines).filter((k) => k.hidden !== true && k.box !== undefined && isLine(k)).sort((a, b) => a.box![Y]! - b.box![Y]!);
+  const second = labels[Math.min(1, labels.length - 1)];
+  const sumTop = room - inset - sum.box![H]!;
+  const home = elements;
+  if (second !== undefined && lines.box![Y]! + footOf(second) <= sumTop + HAIR && rows.box![Y]! + Math.min(...kids(rows).filter(isRow).map((r) => r.box![H]!)) <= room + HAIR) {
+    // THE TWO BOXES. The lines' window is as high as the whole lines the room holds over the sum.
+    const whole = labels.filter((l) => lines.box![Y]! + footOf(l) <= sumTop + HAIR);
+    const linesPane: LayoutElement = { name: LINES_WINDOW, clip: 'y', box: [px + lines.box![X]!, top + lines.box![Y]!, Math.min(rightOf(box) - lines.box![X]!, lines.box![W]! + barOf(file) + barOf(file)), footOf(whole[whole.length - 1]!)], children: [lines] };
+    const rowsPane: LayoutElement = { name: ROWS_WINDOW, clip: 'y', box: [px + rows.box![X]!, top + rows.box![Y]!, pane.box[W]! - rows.box![X]!, room - rows.box![Y]!], children: [rows] };
+    box.box = [box.box![X]!, box.box![Y]!, box.box![W]!, room - box.box![Y]!];
+    lines.box = [0, 0, lines.box![W]!, lines.box![H]!];
+    rows.box = [0, 0, rows.box![W]!, rows.box![H]!];
+    for (const k of [box, strip, ...right.filter((k) => k !== rows)]) onPage(k);
+    onPage(sum, sumTop);
+    home.splice(home.indexOf(pane), 1, ...across, ...list.filter((k) => !across.includes(k)).map((k) => (k === lines ? linesPane : k === rows ? rowsPane : k)));
+    return;
+  }
+  // THE SUM BESIDE THE LIST.
+  const wide = rows.box![W]!;
+  const from = rows.box![X]!;
+  const lineInset = lines.box![X]! - box.box![X]!;
+  const more = wide - lineInset - lineInset - lines.box![W]!;
+  const under = rows.box![Y]! - footOf(head);
+  box.box = [box.box![X]!, 0, box.box![W]!, room];
+  onPage(box);
+  for (const k of kids(sum)) if (SUM_RULE.test(k.name)) k.hidden = true;
+  onPage(sum, toHalf((room - (sum.box![H]! - sumLead)) / HALF) - sumLead);
+  strip.box = [toHalf((wide - strip.box![W]!) / HALF), strip.box![Y]!, strip.box![W]!, strip.box![H]!];
+  lines.box = [lineInset, lines.box![Y]!, lines.box![W]! + more, lines.box![H]!];
+  for (const k of kids(lines)) if (isAmount(k) && k.box !== undefined) k.box = [k.box[X]! + more, k.box[Y]!, k.box[W]!, k.box[H]!];
+  const down = footOf(lines) + under + under - Math.min(...right.map((k) => k.box![Y]!));
+  for (const k of right) k.box = [k.box![X]! - from, k.box![Y]! + down, k.box![W]!, k.box![H]!];
+  pane.box = [px + from, top, pane.box[W]! - from, room];
+  pane.children = [strip, lines, ...right];
+  home.splice(home.indexOf(pane), 0, ...across, box, sum);
+}
+
+/** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest on the sideways phone (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
+function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape'>): void {
+  sumOutside(elements, file);
+  const homes = [elements, ...[...each(elements)].map(kids)];
+  for (const pane of [...each(elements)].filter((el) => isWindow(el) && el.box !== undefined)) {
+    if (file.shape === SIDEWAYS) restWhole(pane);
+    fadeAtFoot(homes.find((l) => l.includes(pane))!, pane, file);
+  }
+}
+
 function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: Pick<LayoutFile, 'shape' | 'text_scale'>, like: LayoutFile | null): void {
   const end = state.run.end;
   if (end === null) return;
@@ -619,6 +851,8 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   // button reads CONTINUE and never opens a level (game-plan/GAME-PLAN-exact-rules.md l.89, F6; LR374).
   // What it opens is the app's (src/app/core.ts): the mount's reveal on a first win, then the World Map.
   if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) el.text_key = CONTINUE;
+  // The lists where they scroll: the sum outside them, whole rows at rest, the fade of a cut edge.
+  listsAtRest(elements, file);
 }
 /** A ground of the layout whose painting is owed: the record's own plain floor and the placeholders laid on it. */
 const OWED_GROUND = /^(backdrop$|PLACEHOLDER )/;

@@ -34,11 +34,11 @@ const HELD_S = TEN * TEN * TEN;
 const HAIR = 1e-3;
 const PIXEL = 1;
 /**
- * NOT BUILT, held here by name so that the day it is built the test says so: the one file whose list holds the
+ * NOT BUILT, held here by name so that the day one is built the test says so: the two files whose list holds the
  * three stats and the things won over its two boxes (the sideways phone at the largest Text size with a weapon
- * revealed): no room is left in its window for the sum to stand outside what scrolls.
+ * revealed, of Victory and of Defeat): no room is left in the window for the sum to stand outside what scrolls.
  */
-const NOT_BUILT = ['defeat defeat_weapon_revealed sideways_phone_t150'];
+const NOT_BUILT = ['victory victory_weapon_revealed sideways_phone_t150', 'defeat defeat_weapon_revealed sideways_phone_t150'];
 
 function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
   const core = makeCore(WINDOW_NAMES[0]!);
@@ -94,6 +94,9 @@ let kept: Bound[] | null = null;
 const bound = (): Bound[] => (kept ??= boundAll());
 /** The window of the bound file a scroll of the composer's account is: by its name. */
 const paneOf = (b: Bound, name: string): LayoutElement => [...each(b.elements)].find((el) => el.name === name && isPane(el))!;
+/** The list a window stands in, and the fill of a band that fades up from a foot (src/ui/compose.ts, `edgeBands`). */
+const homeOf = (b: Bound, pane: LayoutElement): LayoutElement[] => [b.elements, ...[...each(b.elements)].map(kids)].find((l) => l.includes(pane))!;
+const BAND = /^linear-gradient\(to top,/;
 
 describe('the lists of Victory and of Defeat where they scroll', () => {
   it('THE SUM ALWAYS IN VIEW: the sum plate stands in no window that scrolls, on the page, under no button (the upright phone as built)', () => {
@@ -139,20 +142,28 @@ describe('the lists of Victory and of Defeat where they scroll', () => {
     let [windows, still] = [0, 0];
     for (const b of bound()) {
       if (NOT_BUILT.includes(b.at)) continue;
-      const bands = b.composed.items.filter((item) => item.kind === 'rect' && item.wash !== undefined);
-      const atFoot = (rect: { x: number; y: number; width: number; height: number }): typeof bands => bands.filter((band) => Math.abs(band.rect.y + band.rect.height - (rect.y + rect.height)) < PIXEL && band.rect.x > rect.x - PIXEL && band.rect.x + band.rect.width < rect.x + rect.width + PIXEL && band.rect.y > rect.y - PIXEL);
+      const washes = b.composed.items.filter((item) => item.kind === 'rect' && item.wash !== undefined);
       for (const s of b.composed.scrolls) {
         windows++;
-        const mine = atFoot(s.rect);
-        if (mine.length !== 1) { faults.push(`${b.at}: ${s.name} scrolls and has ${mine.length} bands at its foot`); continue; }
-        if (s.bar !== undefined && mine[0]!.rect.x + mine[0]!.rect.width > s.bar.x + PIXEL) faults.push(`${b.at}: the band of ${s.name} lies on its bar`);
+        const pane = paneOf(b, s.name);
+        const home = homeOf(b, pane);
+        const band = home[home.indexOf(pane) + 1];
+        if (band?.fill === undefined || !BAND.test(band.fill)) { faults.push(`${b.at}: ${s.name} scrolls and no band stands after it`); continue; }
+        // The band as the composer draws it: the element's box in the window's own pixels, a fade and no flat colour.
+        const scale = s.rect.height / pane.box![3]!;
+        const [mine, its] = [boxOf(band), boxOf(pane)];
+        const want = { x: s.rect.x + (mine.x - its.x) * scale, y: s.rect.y + (mine.y - its.y) * scale, width: mine.w * scale, height: mine.h * scale };
+        const drawn = washes.filter((w) => Math.abs(w.rect.x - want.x) < PIXEL && Math.abs(w.rect.y - want.y) < PIXEL && Math.abs(w.rect.width - want.width) < PIXEL && Math.abs(w.rect.height - want.height) < PIXEL);
+        if (drawn.length !== 1) faults.push(`${b.at}: the band of ${s.name} is drawn as ${drawn.length} fades`);
+        if (Math.abs(want.y + want.height - (s.rect.y + s.rect.height)) >= PIXEL || want.x < s.rect.x - PIXEL || want.height <= 0) faults.push(`${b.at}: the band of ${s.name} does not stand on its foot`);
+        if (want.x + want.width > (s.bar?.x ?? s.rect.x + s.rect.width) + PIXEL) faults.push(`${b.at}: the band of ${s.name} lies on its bar`);
       }
       const scrolls = new Set(b.composed.scrolls.map((s) => s.name));
       for (const pane of [...each(b.elements)].filter((el) => isPane(el) && !scrolls.has(el.name))) {
         still++;
-        const list = [b.elements, ...[...each(b.elements)].map(kids)].find((l) => l.includes(pane))!;
-        const next = list[list.indexOf(pane) + 1];
-        if (next?.fill !== undefined && /^linear-gradient\(to top,/.test(next.fill)) faults.push(`${b.at}: ${pane.name} does not scroll and has a band`);
+        const home = homeOf(b, pane);
+        const next = home[home.indexOf(pane) + 1];
+        if (next?.fill !== undefined && BAND.test(next.fill)) faults.push(`${b.at}: ${pane.name} does not scroll and has a band`);
       }
     }
     console.log(`the cut edge fades: ${windows} windows that scroll, ${still} that do not, ${faults.length} faults`);
