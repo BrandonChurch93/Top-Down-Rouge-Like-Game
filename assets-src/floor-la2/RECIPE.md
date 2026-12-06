@@ -52,7 +52,7 @@ What is by script: the join (land 1's own, `assets-src/floor-la1/ground.py`, `qu
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
-## SECOND SHEET (the lead's rulings of Dec 6, 2026, 1:25 AM MT on the first sheet's four questions; made 1:26 to 2:00 AM MT)
+## SECOND SHEET (the lead's rulings of Dec 6, 2026, 1:25 AM MT on the first sheet's four questions; made 1:26 to 1:55 AM MT)
 
 Nothing packed, nothing in `src/`. WORKING pictures, not approved: what Brandon has not seen is not approved.
 
@@ -85,11 +85,11 @@ Every look value is a PICK of mine at the head of `assets-src/floor-la2/ground2.
 ### The sheet, by script: `proof_second.py`
 
 `node src/world/marks/dev/ticks.mjs` (the marks painter's own tool: the lane's and the ring's lengths, read from the rules of a ride), then `python3 assets-src/floor-la2/proof_second.py`. It runs `tests/world/floors/dev/mark-on-floor.ts` itself (by vitest, `tests/world/floors/dev/mark-on-floor.config.ts`): a dev page of mine that calls the game's own `paintDanger` with the card alone and reads what the mark lets through of the floor and what it adds, a pixel at a time (the marks painter's `on-floor.ts`, made to take a lane and a ring). It writes into `proof/`:
-- `Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 1 of 2, the cooler bed and the large shapes at the two views, the wide window, by script and not the game, the bodies as on main 054cb0ea - 2128x3785.jpg` (2,656,927 B, JPEG quality 92);
-- `Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 2 of 2, a danger mark's red, a ring and a lane, at the far view, the wide window, by script and not the game, the bodies as on main 054cb0ea - 2424x3349.jpg` (2,542,902 B, JPEG quality 92);
-- `Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 1 of 3, the cooler bed and the large shapes at the two views, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 2918x4000.jpg` (2,968,611 B, JPEG quality 92);
-- `Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 2 of 3, a danger mark's red, a ring and a lane, at the far view, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 2302x3097.jpg` (2,460,351 B, JPEG quality 92);
-- `Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 3 of 3, the three bodies at 300 percent and the Boar Raider on the ground lifted, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 2892x2391.jpg` (2,042,622 B, JPEG quality 92);
+- `Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 1 of 2, the cooler bed and the large shapes at the two views, the wide window, by script and not the game, the bodies as on main 054cb0ea - 2128x3785.jpg` (2,657,950 B, JPEG quality 92);
+- `Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 2 of 2, a danger mark's red, a ring and a lane, at the far view, the wide window, by script and not the game, the bodies as on main 054cb0ea - 2424x3349.jpg` (2,543,491 B, JPEG quality 92);
+- `Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 1 of 3, the cooler bed and the large shapes at the two views, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 2918x4000.jpg` (2,969,901 B, JPEG quality 92);
+- `Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 2 of 3, a danger mark's red, a ring and a lane, at the far view, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 2302x3097.jpg` (2,460,811 B, JPEG quality 92);
+- `Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 3 of 3, the three bodies at 300 percent and the Boar Raider on the ground lifted, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 2892x2391.jpg` (2,043,794 B, JPEG quality 92);
 - `second-sheet.json`, every figure of the sheet.
 The fault list on the pages is `second-sheet-faults.txt`, written by me after the dry pages were looked at whole and in parts at full size; the pages were then made again and looked at again.
 
