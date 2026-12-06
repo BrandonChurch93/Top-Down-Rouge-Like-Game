@@ -2,6 +2,93 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 11:03 PM MT: B 075 2: my ten at 0.75 as ONE sha on main 054cb0ea; keg-staff; and what else rode tonight
+
+ONE SHA: the parent of this report commit's own tip is named in the mail; the tests' tip is
+3786732deabf4ff7b5e8244ca0f1c63be0e4e06b on `agent/rider-field-075`: code 75c6d39a (B 075 1, below), the merge of
+main 054cb0eab64119687111e5304adfd9751b198574 with the trailer (56566b13), and one commit of
+tests/sim/field/keg-staff.test.ts. src/data untouched in every commit; src/data/MANIFEST.json not moved.
+
+THE TEN AT 0.75 AND AT 1.00, ON THE UNION WITH MAIN 054cb0ea (MEASURED, first clone, alone, niced, GIT_NO_LAZY_FETCH=1):
+- tsc --noEmit: exit 0.
+- As the data stands (field_zoom_start 1.00): `npx vitest run tests/sim/rider tests/sim/field`, 10:43:18 to
+  10:53:37 PM: 86 files passed; 1,848 passed | 6 expected fail (1,854); 607.82 s.
+- With the one line 0.75 laid over src/data/settings.json in the work tree (never committed; taken back by
+  `git checkout`): the same command, 10:53:37 to 11:03:13 PM: 86 files passed; 1,847 passed | 6 expected fail (1,853); 573.90 s.
+- RED AT THE CUT IN MY FOLDERS: none at 1.00 and none at 0.75 (one line laid). Over rider.dir and the real data of T50 the
+  stored rides are recorded anew; that is not measured here.
+- The six expected fails are the six of B 075 1 (the same count at 1.00 and at 0.75); the count of tests differs
+  by one between the two values, as it did in B 075 1's runs.
+
+THE WHOLE RUN (MEASURED, dk-run, alone, niced) was on the code sha 75c6d39a over the OLD main bb9f84f1, before the
+merge: START 8:47:11 PM; `npm test` ended 9:59:32 PM: plan-values ok, tsc ok, vitest 1,455 files: 1 failed |
+1,454 passed; tests 1 failed | 23,628 passed | 8 expected fail | 103 skipped | 15 todo (23,755); 4,330.65 s. The
+one red is tests/world/kit/ui_kit.portraits.test.ts (ENOENT references/approved/MANIFEST.sha256): the run clone's
+sparse checkout holds no references/, it is the clone's own and no red of the tree (earlier MEASURED 6 of 6 with
+that one file written from HEAD). `npm run build` EXIT 0 (9:59:49 PM). The replay: "10 of 10 replays equal at
+every checkpoint and at the end" (10:06:56 PM). Free disk then 2.1 GB.
+NOT RUN ON THE UNION with 054cb0ea: the whole run, the build, the replay. STATED: main's move bb9f84f1 to 054cb0ea
+touches src/ui, src/scenes/level, src/app, tools and the tests of those; no path of src/sim, src/data or src/core
+(read by `git diff --stat`), so the two narrow runs above are what the union moved for my folders.
+NOT RUN at 0.75: the whole run (the 0.75 runs are narrow: my two folders); the trial on the real data is the judge.
+
+THE LEAD'S FIVE OF 10:01 PM:
+(1) above. (2) tests/sim/enemies/glamour.hold.test.ts, lent: `agent/rider-field-glamour-view`
+36dd9737111279b2faae777bef6abd90785b1a2d over main 054cb0ea: bedAt() lays the view by name at ZOOM_NONE (addendum
+035, rule 3: a bed that lays a body by the view and does not test the view). MEASURED: tsc 0; 18 passed as the
+data stands and 18 passed with 0.75 laid; it ends (no loop left open). Handed in 10:12 PM, taken.
+(3) Rule 7 of addendum 032, the values that stand ridden today: 0.67, 0.75, 0.83 and 1.00, each a whole level on
+each of the four judged windows (tests/sim/rider/field-zoom-level-{ipad,phone-sideways,phone-upright,wide}.test.ts),
+MEASURED green in the whole run above and in both narrow runs.
+(4) The Crystal Hail Fan of the Blizzard Caller at 0.67 in a square window: no cause known to me. UNKNOWN.
+(5) No test of mine reads the side he faces for a weapon. One of mine rides the real loop with the real weapons
+and moved on the weapons' rule: keg-staff, next.
+
+KEG-STAFF (the weapons builder's witness of 10:14 PM; tests/sim/field/keg-staff.test.ts, commit 3786732d):
+- CAUSE, MEASURED by a probe (untracked, removed) on agent/weapons-aim-proof c6b6d5ce alone: seed 20261203 rides
+  another way under the rule of the direction last ridden; a keg of the field's own drops falls on the step of the
+  lay (0.33 from him, in the state's units) and is taken on the step after. The staff takes two hits, each min(max health x the
+  elite's share, the elite's cap). No rule failed; the test read one keg where the ride took two.
+- On the scratch union 054cb0ea + c6b6d5ce (never pushed) the OLD file was green, 2 of 2: there another keg lies
+  2.4 off at the lay and is not taken in the two steps read. The red rode the proof's older base (c2535c66).
+  So the test stood on a chance of the ride either way.
+- THE CURE, in the test only: the kegs taken from the lay on are counted by the loop's own pickupCollected; the
+  staff's keg hits are asked to be that many, each of the elite's pair; the hits on the lay's own step are asked
+  to be the kegs taken on that step; the staff is asked to have stood with more than all of them. The laid keg is
+  still asked by its tick (hitAt = laidAt + 1). Not loosened: a keg that hits twice, or not at all, is another
+  count than the kegs taken.
+- MEASURED: tsc 0; 2 of 2 on this branch (main 054cb0ea); 2 of 2 with the file laid on c6b6d5ce (1 of 2 red
+  there before).
+
+RIDER.DIR (the lead's ruling of 10:10 PM; addendum 036, rule 1): `agent/rider-field-dir`
+f8ab88035a60cc5f78e7ba4847dc473c26dbd195, two commits over the contract's word agent/contract-t50 8f5f535d (NOT in
+this branch: it stands on the contract's sha). Red first (1debf4b31, tests/sim/rider/dir.test.ts, 6 of 7 red),
+then the write in src/sim/rider/index.ts (init, and step 5 after the private pair is made). MEASURED: 7 of 7; tsc
+0; narrow rider + field alone 10:28:53 to 10:38:39 PM: 84 files, 3 failed | 81 passed; 13 failed | 1,706 passed |
+6 expected fail; 584.35 s; the 13 are the guard's end without my seam (next line), none the write's. STATED: it
+moves the hash of every ride that steers another way than right. Handed in 10:39 PM, taken 10:44 PM.
+
+THE SEAM for the contract's guard's end (its ask of 9:57 PM): `agent/rider-field-t50-seam`
+a12f05e902c7207c174257ee532b7c847031874a over its 6243fdc5: four test files of mine (field-zoom-bed.ts NAMELESS
+keeps the start at ZOOM_NONE and lacks the other six; (j) and (a) by their new titles; field-zoom-ridden LISTLESS
+asks the refusal). MEASURED 10:07 to 10:10 PM: tsc 0; 3 files, 174 passed, 137.72 s. Merged by the contract
+builder as f9681fcd (STATED by it).
+
+A FAULT OF MY DISK, TWICE, AND ITS CAUSE (MEASURED): at 10:27 PM the first narrow run of rider.dir died with the
+disk at 0 free, and at 10:42 PM a `git archive <data-views sha> src/data` of mine did the same: each time a
+`tmp_pack_*` of 2.2 to 2.4 GB in .git/objects/pack of my first clone. A lazy fetch of ONE missing object from the
+promisor remote brought a pack of gigabytes (the second time: "could not fetch 037876dd... from promisor
+remote", "No space left on device"). Both packs removed; free 2.3 GB of 25 after. What I do now: every run and
+every git call beside a run carries GIT_NO_LAZY_FETCH=1; a file of another branch is read through the trees I
+hold or not at all. Which call fetched at 10:24 PM beside the run is UNKNOWN (no git call of mine rode then).
+
+PICKS: 1, as in B 075 1: src/sim/rider/index.ts, "A TURNED WINDOW AT A CLOSE VIEW". None new.
+QUESTION WITH MY PICK (as in B 075 1): tests/sim/rider/camera.test.ts stays pinned to the row 1.00 by
+`WINDOW_ITSELF`; the close rows are held by camera-foot-ease, camera-knight-clear and the field-zoom files.
+NOT DONE: the pike-gap row (`agent/rider-field-pike` be20bb82e: the red test only, NOT RUN; the cure is a patch
+on my side): T51 by my pick. The comments of src/sim/rider/field-zoom.ts l.36 to 38 and field-zoom-ridden.ts that
+still say the names are read guarded: after T50 lands.
+
 ## Dec 5, 2026, 8:47 PM MT: B 075 1: my ten at a start of 0.75 (the lead's order of 7:55 PM MT); NARROW RUNS; the whole run rides
 
 Branch `agent/rider-field-075`, made from b1207fa9 (B RING C 2, the T50 sha; main bb9f84f1 is in it). Code sha
