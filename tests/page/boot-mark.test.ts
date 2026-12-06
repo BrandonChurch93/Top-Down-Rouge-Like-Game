@@ -52,13 +52,13 @@
 // file the list does not name is counted when it has come, by its own bytes. The fill never runs backwards.
 // No script in transit can be read by a page: nothing of a file is counted before it has come.
 //
-// THE SHARE HELD BACK, AND THE SCRIPTS BROUGHT ONE AFTER ANOTHER (the lead's rulings of Dec 6, 2026, 6:58 and
+// THE SHARE HELD BACK, AND THE SCRIPTS BROUGHT A FEW AT A TIME (the lead's rulings of Dec 6, 2026, 6:58 and
 // 7:05 AM MT). The fill "may NOT stand full while files still come": the list says the bytes the build foresees
 // beyond its files (`beyond`, from the kit's register: the pictures the first screen's rows name), "each file
 // beyond the list fills by its own bytes as it comes; under 100 until the Title stands; never backwards".
 // MEASURED before the second (tests/page/boot-mark-check.mjs, 1,000,000 bytes a second): the fill stood 3.1 to
 // 3.2 s at 12 in 100 in each of the four windows while the game's four large scripts came side by side. The
-// list's scripts are asked for one after another (`first`), and "a browser without modulepreload must fall
+// list's scripts are asked for a few at a time (`first`, `AT_ONCE`), and "a browser without modulepreload must fall
 // back ... with no stall".
 //
 // THE BUILD IS OF A SMALL MADE PAGE (the lead's YES of 7:05 AM: "your test makes no whole build"): the whole
@@ -288,8 +288,8 @@ describe('the boot mark fills as the files come and goes when the page stands', 
   const LIST = JSON.stringify({ page: 100, first: FIRST_FILES, beyond: 0 });
   /** The same with 200 bytes foreseen beyond the list. */
   const HELD = JSON.stringify({ page: 100, first: FIRST_FILES, beyond: 200 });
-  /** The fill as the watch writes it: the standing itself is one byte of the whole until the page stands. */
-  const pct = (come: number, whole: number): string => `${bootShare(come, whole + 1) * 100}%`;
+  /** The fill as the watch writes it: the standing itself is as many bytes of the whole as the page's own (100 in each made-up list) until the page stands. */
+  const pct = (come: number, whole: number): string => `${bootShare(come, whole + 100) * 100}%`;
   const shares = (widths: readonly string[]): number[] => widths.map((w) => Number.parseFloat(w));
   /** The turns of the watch's own waiting are done. */
   const settle = async (): Promise<void> => { for (let i = 0; i < 8; i += 1) await Promise.resolve(); };
@@ -380,7 +380,8 @@ describe('the boot mark fills as the files come and goes when the page stands', 
         const got = shares(d.widths);
         expect(got).toHaveLength(order.length + 1);
         for (let i = 0; i < got.length; i += 1) {
-          expect(got[i]!, `beyond ${beyond}, telling ${i}`).toBeLessThan(100);
+          // under the whole by the page's own share at least: a width the browser does not write as 100
+          expect(got[i]!, `beyond ${beyond}, telling ${i}`).toBeLessThanOrEqual(100 * (1 - 100 / (1340 + 100)));
           expect(got[i]!).toBeGreaterThan(0);
           if (i > 0) expect(got[i]!, `beyond ${beyond}, telling ${i}`).toBeGreaterThanOrEqual(got[i - 1]!);
         }
@@ -396,7 +397,7 @@ describe('the boot mark fills as the files come and goes when the page stands', 
     expect(e.said()).toEqual({ [BOOT_SAID]: '3', [BOOT_WHOLE]: '4', [BOOT_BYTES]: '1000/1100', [BOOT_BEYOND]: '100/200' });
   });
 
-  it('the list\'s scripts are brought one after another, in the list\'s order, and the face of the words is not asked for', async () => {
+  it('the list\'s scripts are brought a few at a time, in the list\'s order, and the face of the words is not asked for', async () => {
     const list = JSON.stringify({ page: 100, first: { 'a.js': 100, 'big.js': 700, 'face.ttf': 300, 'c.js': 100 }, beyond: 0 });
     const d = double(list, true);
     const boot = watchBoot(d.page);
@@ -461,7 +462,7 @@ describe('the boot mark fills as the files come and goes when the page stands', 
     expect(starts, `${MAIN} starts the watch`).toBeGreaterThan(-1);
     expect(starts).toBeLessThan(main.indexOf('startGame(canvas, address, ask)'));
     expect(main).toMatch(/ready\.then\(boot\.stood, boot\.stood\)/);
-    // the game's code is asked for when the list's scripts have come, one after another: the line before it
+    // the game's code is asked for when the list's scripts have come, a few at a time: the line before it
     const game = main.indexOf('await import(\'./game\')');
     const waits = main.indexOf('await boot.first()');
     expect(waits, `${MAIN} waits for the list's scripts`).toBeGreaterThan(-1);
@@ -506,7 +507,7 @@ describe('the list made at the build', () => {
     const list = listOf(word!.replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
     expect(list).toEqual({ page: Buffer.byteLength(made), first, beyond: 25 });
     // the page's HTML sets the width the watch sets before any file is told: the standing owed, the share held back
-    expect(made).toContain(`<i style="width:${bootShare(list!.page, list!.page + 100 + 25 + 1) * 100}%"></i>`);
+    expect(made).toContain(`<i style="width:${bootShare(list!.page, list!.page + 100 + 25 + list!.page) * 100}%"></i>`);
     // nothing else of the page is touched
     expect(made.replace(/ data-list='[^']*'/, ` ${LIST_WORD}=""`).replace(/<i style="[^"]*">/, '<i>')).toBe(typed);
     // a page with no mark to type it into stops the build; a list with no file too; and bytes that are none
@@ -609,7 +610,7 @@ describe('the build of a small made page', () => {
     // the bytes foreseen: the computer's art and the picture two rows read, once; not the other window's art, not a later screen's picture
     expect(list!.beyond).toBe(540);
     // the fill begins at the page's own share of the whole: above nothing before any script has come
-    const whole = list!.page + names.reduce((n, name) => n + list!.first[name]!, 0) + list!.beyond + 1;
+    const whole = list!.page + names.reduce((n, name) => n + list!.first[name]!, 0) + list!.beyond + list!.page;
     expect(page).toContain(`<i style="width:${bootShare(list!.page, whole) * 100}%"></i>`);
     expect(bootShare(list!.page, whole)).toBeGreaterThan(0);
   }, READ_MS);
