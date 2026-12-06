@@ -25,7 +25,7 @@
 // when the page does not meet the replay's checkpoints, or when a file could not be written.
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { relative } from 'node:path';
+import { dirname, relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { SCROLLS, afterEndSaid, call, keepStill, openGamePage, pngSize, sha256, stillBytes, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
@@ -87,6 +87,7 @@ export async function writeClip(ask) {
   const { count, fps, file, picture } = ask;
   const framesDir = typeof ask.framesDir === 'string' ? ask.framesDir : null;
   if (!(count > 0)) throw new Error('a clip that holds no picture is not written');
+  mkdirSync(dirname(at(file)), { recursive: true });
   rmSync(at(file), { force: true });
   if (framesDir !== null) {
     rmSync(at(framesDir), { recursive: true, force: true });

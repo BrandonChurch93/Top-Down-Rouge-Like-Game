@@ -63,8 +63,8 @@ describe('a clip written as its pictures come', () => {
 
   it.skipIf(!has)('keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', async () => {
     const pictures = frames.get(SHAPES[0].name) as Buffer[];
-    const out = rel('alone');
-    mkdirSync(at(out));
+    // A folder that is not there yet: the clip's own folder is made with it, as a still's is.
+    const out = rel('alone', 'deeper');
     await writeClip({ count: COUNT, fps: FPS, file: `${out}/clip.mp4`, framesDir: null, picture: async (k: number) => pictures[k] });
     expect(readdirSync(at(out))).toEqual(['clip.mp4']);
     await writeClip({ count: COUNT, fps: FPS, file: `${out}/clip.mp4`, framesDir: `${out}/clip-frames`, picture: async (k: number) => pictures[k] });
