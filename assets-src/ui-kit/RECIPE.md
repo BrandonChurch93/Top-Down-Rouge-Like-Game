@@ -2,6 +2,13 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 90: the short last row of the larger groove's well cut from its shape, the rim made anew; nothing generated, no take, no model
+
+Written 4:40 PM MT by the clock, Dec 6, 2026. The same fault as KIT 87's (the escape track's first row) and the same rule; asked of the lead at 4:28 PM with my pick, built on it.
+
+- `assets-src/ui-kit/redrawn/make.py`: `SHORT_ROW` names `bar.groove.track`, `last`. `python3 assets-src/ui-kit/redrawn/make.py` (the well's shape, 16 px cut, the well ends on row 56), `python3 assets-src/ui-kit/rims/make.py` (the rim and the shape under the well), `npm run -s kit` (the pack: 234 parts on 233 pictures, 238 files, 30249000 bytes). The track's own picture is untouched.
+- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - the bar of a task on Codex Achievements on the iPad, the piece of a row at the foot of its well before and after the cure, 100 and 800 percent, not approved, KIT 90 d1d9dafb over the first head of T53 1d699623 - 1628x1170.webp` (196,190 B), by `assets-src/ui-kit/proof_groove_well.py` (its head holds the commands of the two stills: the pack of the red's commit 68b929d8f, then the pack of the head). A WORKING PICTURE: not approved by Brandon.
+
 ## KIT 83, on the cut of T53 (fe7c362f): the escape track painted again larger
 
 No call of a model. `bar.escape.track` is made again at 1651 x 104 from the kept take `original/takes/bar_escape_track_t1.png` by: `node pipeline/art/ui_kit.trim.mjs`, then `python3 assets-src/ui-kit/redrawn/make.py`, then `python3 assets-src/ui-kit/rims/make.py`, then `npm run kit`, then `node pipeline/art/ui_kit.base_table.mjs`; each has its `--check`. The sheet: `python3 assets-src/ui-kit/proof_escape_track.py "<the head in words>"` over stills of `node tests/world/kit/stills.mjs --source --windows ipad --out out/work/t53/{old,new} boss_bar/bar_runner_escaping`.
