@@ -1,5 +1,67 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 71: A MARK LAID AS SEVERAL HAZARDS IS ONE MARK TO THE LOOK (PIECE_OF): ONE TELL, ONE STRIKE, ONE END (Dec 6, 2026, 12:04 PM MT)
+
+THE ASK: the boss roles builder's mail of 11:48 AM (the Courtier's Lure Bolts, the lead's YES to him of
+11:42 AM: the arc laid as several capsules; "a bolt of n pieces would say n tells on one tick and n
+strikes", and `enemy_la7_lantern_courtier|Tracking Burst|tell` and `|strike` are keyed cues). THE LEAD'S
+WORD to me, 11:54 AM: "YOUR PICK YES: build the one line in sayMarks for the pieces of a mark (one tell, one
+strike, one end), red first, on agent/boss-39 above 76f20b8b, hand it as J 71; the cut takes J 70 if J 71
+is not measured in time".
+
+THE HEAD: agent/boss-39 = 76f20b8b (J 70, the landed main 7e5612b0 in it) and on it ONE rev,
+61912407117f861425a55075ef00645635da9afa, then this report. TWO FILES: src/sim/boss/beats.ts,
+tests/sim/boss/beats.test.ts. src/data/MANIFEST.json, work/PICKS.md, tests/sound/owed.json: not touched. No
+file of another touched.
+
+WHAT IT HOLDS:
+- beats.ts l.210, `PIECE_OF` (= 'pieceOf'): the word of Hazard.own by which a file says that a hazard is a
+  further piece of a mark it laid as several hazards; its value is the id of the mark's FIRST hazard, which
+  carries no word. The name is the one the boss roles builder asked.
+- beats.ts l.232, sayMarks folds the pieces into one mark: it stands while ANY of its hazards stands; it is
+  live from the look that finds the first of them live, whichever piece that is; its beats are said under
+  the first of its hazards that stands (the state's list is in id order), so the tell carries the first
+  hazard's place and liveAt. One 'tell', one 'strike', one hazardEnded.
+- WHERE I TURNED HIS PICK: he offered a piece that is merely hushed, the end then said when the FIRST piece
+  is over, "a few ticks before the last", or a second word `pieceLast`. Folding needs no second word and
+  says the end with the last piece.
+- A mark whose first hazard is gone stays live, if it was, while a further piece still in its tell stands:
+  no second strike. This holds only for a hazard that carries the word; a hazard that is its own mark reads
+  as it always did (the same lines as before for it).
+- NO FILE WRITES THE WORD YET (MEASURED: `rg -n "PIECE_OF|pieceOf" src` names beats.ts, and in
+  lords/baron.ts a function of that name that is no word of a hazard): the rev moves nothing that is sent
+  today. The pieces themselves, their shared hit (Hazard.group), the way out and the drawing are the boss
+  roles builder's.
+- beats.test.ts, six new cases, values read off the state: (1) one tell under the first hazard with its
+  liveAt, the memory holds one mark and is plain values; (2) one strike on the look that finds the first
+  live, none as the others go live; (3) a further piece live before the first says the one strike; (4) no
+  end while a piece stands, no second strike from a piece still in its tell after the first is gone, ONE
+  end with the last, as hit or not as the look is told; (5) two marks of pieces are two marks, and a hazard
+  with no number under the word is its own; (6) a piece in `silent` says nothing and holds no mark up. The
+  file's watch of every middle boss (two loops of each fight) now folds pieces the same way, so that the
+  bolts do not turn it red when they come.
+
+PICK, 1 NEW (beats.ts l.227, in the comment, with game-plan/boss-cards/LA7-gloaming-glade.md l.76 and
+events.ts, hazardEnded "a lasting thing is gone"): the end of a mark of pieces is said when the LAST piece is
+gone, not the first; the plan names no moment for it. To undo: end it with its first hazard.
+
+MEASURED on 61912407 (the working tree it was committed from, unchanged between the runs and the commit):
+- RED FIRST, the tests before the code: `nice npx vitest run tests/sim/boss/beats.test.ts -t "ONE mark to
+  the look"`: 5 failed, 1 passed, 32 skipped of 38 (case 6 holds before the code too: `silent` was there).
+- `nice npx tsc --noEmit` exit 0, before the runs and again after the build;
+  `nice npx vitest run tests/sim/boss/beats.test.ts` 38 passed of 38.
+- The folder and the quick list, ALONE (`nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`, /tmp/g154.log): 266 files:
+  265 passed, 0 failed, 1 skipped; 4,522 passed, 0 failed, 22 skipped, 11 todo; 592.11 s. 6 more than
+  J 70's 4,516: the six new cases. The stored rides of players-ride play again as stored.
+- `nice npm run build` exit 0. Free disk 2.7 GB.
+
+NOT DONE: the whole `npm test` NOT RUN (the lead's word of 3:36 AM). The marks measure NOT RIDDEN again on
+this rev: STATED, it reads no attackBeat and no hazardEnded (`rg -n "attackBeat|hazardEnded"` over
+marks-in-window.measure.test.ts, marks-seen.ts and marks-window.ts finds nothing), so J 70's figures on
+3550731f stand for it. The case on the real loop, "one tell and one strike a bent bolt", is the boss roles
+builder's, a `todo` of his until he merges this sha.
+
 ## J 70: THE LANDED MAIN 7e5612b0 (ROUND T52) MERGED INTO agent/boss-39 AND MEASURED AGAIN; MY HAND-IN FOR T53 (Dec 6, 2026, 11:49 AM MT)
 
 THE ORDERS: the lead's mails of 10:11 AM ("merge the landed main when the landing is said and mail that sha"),
