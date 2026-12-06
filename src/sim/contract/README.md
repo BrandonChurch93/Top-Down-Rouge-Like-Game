@@ -1024,6 +1024,15 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - `tests/world/marks/footprints.test.ts` l.24 (the marks' painter's) is red at tsc on a tree that holds the word without its row, as it was built to be: this rev stands on the marks' painter's sha that holds the row.
 - Held by `tests/sim/contract/mark-chevrons.test.ts` (5 tests).
 
+### Two words more of a hazard's footprint, and the part that hurts: `sweep`, `sweep.against`, `WorldItem.part` (T52; Dec 6, 2026, 4:15 AM MT; the lead's ruling of 3:15 AM MT on the swept cone and his words of 3:29 and 3:59 AM MT; the marks' painter's lines R-SWEEP-1 and R-SWEEP-2 of 3:24, 3:48 and 4:00 AM MT)
+
+- `sweep` and `sweep.against` stand in `DANGER_MARK_KINDS` right behind `cone`, whose swept kind they are (`chevrons` stays the list's last word): a cone whose tell a bright edge crosses (`game-plan/ENEMIES-lords.md` l.64, V1; l.108, V5). `sweep`: the edge crosses from `dir` less `halfAngle` to `dir` plus `halfAngle`, with the state's growing angle (clockwise on the screen), evenly with the tell's share; `sweep.against`: the reverse. The word says the way and nothing of the look.
+- Its maker writes it by the turn his blade holds: `sweepWordOf(turn)` gives the word of a turn of 1 or -1, and `sweepTurnOf(kind)` gives a reader the turn of a word, 0 for every other word (`src/sim/contract/marks.ts`). `mark.shape` is the WHOLE fan as laid at the lock, `mark.from` the tell's first tick; neither moves in the strike, and the part that hurts on a live tick stays `Hazard.shape`.
+- The picture's seam: `WorldItem.part?: { angle, arc }` (`src/contracts/world.ts`), the middle and the half angle of the part the blade has crossed so far, copied by the scene from the live `Hazard.shape` (`dir`, `halfAngle`) on LIVE items of the two words alone; absent in the tell and on every other item, and where it is absent on a live item a painter lays the strike as before the word. Nothing new is hashed but `Hazard.mark`.
+- Nobody writes the words in this cut: the lords' builder writes them in his own rev (`src/sim/boss/lords/cards.ts`, `fanCard`), and the hash of a ride that holds such a fan moves with it there. Nothing of the swept cone rides a round before the lead's look at the clip.
+- `tests/world/marks/footprints.test.ts` l.29 (the marks' painter's) is red at tsc on a tree that holds the words without their rows, as it was built to be: this round's hand-in stands on the marks' painter's sha that rows them.
+- Held by `tests/sim/contract/mark-sweep.test.ts` (11 tests). Red first: 7 of 11 and tsc red.
+
 ### Words of `src/contracts/world.ts` for T48: `cast`, `gates`, the kind `arenaWall`, the marks `patch` and `fuse`, the flag `leaving` (Dec 5, 2026, 7:11 AM MT; lent by the lead by name, 4:45 and 6:15 AM MT; the scene's builder's words written as sent)
 
 - `WorldItem.cast?`: on a live patch that shares its group with another live patch, the printed discs of every live patch of the cast, the same array on each item and each line, so a painter lays one wash.
