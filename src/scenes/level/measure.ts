@@ -73,6 +73,72 @@ export function figureTopOver(it: DrawItem, pointL: number, numbersPt: { readonl
   return figure.top;
 }
 
+/** The box about what is laid for an item, about its own place, in L on the ground (y runs down). */
+export interface LaidBox { x0: number; y0: number; x1: number; y1: number }
+
+/** A sink that keeps no part and reads the box the parts reach about (0, 0), with the screen's two words. */
+class Laid implements PictureSink {
+  any = false;
+  readonly box: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  pointL = 0;
+  numbersPt?: { readonly big: number; readonly plain: number };
+
+  add(shape: WorldShape, x: number, y: number, sx: number, sy: number): void {
+    const rx = Math.abs(sx) * over(shape);
+    const ry = Math.abs(sy) * over(shape);
+    this.reach(x - rx, y - ry, x + rx, y + ry);
+  }
+
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, _rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+    const shareX = ax ?? 0.5;
+    const shareY = ay ?? 0.5;
+    const left = x - Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
+    const top = y - Math.abs(sy) * (sy < 0 ? 1 - shareY : shareY);
+    this.reach(left, top, left + Math.abs(sx), top + Math.abs(sy));
+  }
+
+  private reach(x0: number, y0: number, x1: number, y1: number): void {
+    const b = this.box;
+    if (!this.any) {
+      this.any = true;
+      b.x0 = x0; b.y0 = y0; b.x1 = x1; b.y1 = y1;
+      return;
+    }
+    if (x0 < b.x0) b.x0 = x0;
+    if (y0 < b.y0) b.y0 = y0;
+    if (x1 > b.x1) b.x1 = x1;
+    if (y1 > b.y1) b.y1 = y1;
+  }
+}
+
+const laid = new Laid();
+
+/**
+ * The box about every part of an item as it is LAID, about its own place, in L: by the painter registered
+ * for its row, else by the stand-in (table.ts, layItem), sized as the picture sizes it (figureTopOver's two
+ * words). A turned part is measured as if it were not turned; a picture's whole frame counts, its clear rim
+ * with it. Null where nothing is laid. The item is left as it was handed; the box is written into `into`.
+ */
+export function laidBoxOf(it: DrawItem, pointL: number, numbersPt: { readonly big: number; readonly plain: number } | null, into: LaidBox): LaidBox | null {
+  const x = it.x;
+  const y = it.y;
+  it.x = 0;
+  it.y = 0;
+  laid.any = false;
+  laid.pointL = pointL;
+  if (numbersPt) laid.numbersPt = numbersPt;
+  else delete laid.numbersPt;
+  try {
+    layItem(it, laid);
+  } finally {
+    it.x = x;
+    it.y = y;
+  }
+  if (!laid.any) return null;
+  into.x0 = laid.box.x0; into.y0 = laid.box.y0; into.x1 = laid.box.x1; into.y1 = laid.box.y1;
+  return into;
+}
+
 /**
  * How far over the item's place the highest part reaches that `painter` lays for it, in L; 0 where it lays
  * nothing, or nothing over the place. The item is laid at (0, 0) and is the caller's to fill (kind, look,

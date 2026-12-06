@@ -91,11 +91,13 @@ import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
+import { BOTS, recordRide, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { openRules } from '../../tools/lib/replay-run.mjs';
 import { BASE, CHANNELS, CLOCK_DOOR, PACK_FILE, HOLD_FIELD, LEDGER, LEFT_OUT, MENUS, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, SHIPS, TALLY_SCRIPT, TRIPWIRE, browsersOwn, holdsOf, mb, measure, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow } from '../../src/app/doorways/picture-memory.mjs';
 import { DOORS, HEAVY, besideTheLand, heavyRide } from './heavy-ride.mjs';
 import { heldOfFiles } from './land-held.mjs';
 import { CHANGE, DRAWS, RIDE_MS, SECONDS_AFTER, changeRide, levelRide } from './level-change.mjs';
-import { GROUP_FIELD, LEVELS, changeFaults, changeTold, levelFiles, levelsOf } from './level-held.mjs';
+import { GROUP_FIELD, LEVELS, changeFaults, changeTold, leaveFaults, levelFiles, levelsOf, lordLevels } from './level-held.mjs';
 import { liveScreens } from './live-screens.mjs';
 import { SEEN_SHARE, clockScript, givenBack, overLetGo, shortShowing, youngUnder } from './over-let-go.mjs';
 import { madeByThePage, overTheRow } from './page-made.mjs';
@@ -170,6 +172,31 @@ const WON = (existsSync(at(STORED)) ? readdirSync(at(STORED)).filter((n) => n.en
   .map((n) => ({ name: `${STORED}/${n}`, file: JSON.parse(readFileSync(at(STORED, n), 'utf8')) }))
   .filter((r) => r.file?.end?.route === CHANGE.won && Number.isInteger(r.file.steps))
   .sort((a, b) => Number(b.file.capRow === TRIPWIRE.window) - Number(a.file.capRow === TRIPWIRE.window))[0] ?? null;
+// A LORD'S VICTORY (the lead's ruling of Dec 5, 2026, 9:52 AM MT: "a lord's Victory is a second test AFTER T48").
+// The plan's road (game-plan/GAME-PLAN-exact-rules.md l.89, F6): the main button of a lord's Victory reads
+// CONTINUE and "never opens a level"; "Victory Retry opens Loadout on the same level". RULED (the lead's mail
+// of Dec 5, 2026, 2:04 PM MT): "the played row is not moved ... the check tells the Victory of a lord as lines
+// and judges it against the peak of the card and the tripwire"; "the ride made in the iPads own start; Retry
+// and Continue on the window of the tripwire".
+// The tree stores no won ride of a lord's level, so the check makes one: the land's lord's level by the data's
+// own word among the levels the table names (tests/doorways/level-held.mjs, `lordLevels`), ridden under the
+// rules by the riders' own hands (tools/lib/judged-ride.mjs, `recordRide`), in the window asked, as a screen
+// starts a run (the knight is not kept alive: a ride that does not end won is said, and nothing is ridden).
+// PICK (the ruling names no rider and no seed): the rider is the one the riders' own test rider thinks as
+// (bots/levels-ride.ts, `TEST_RIDER_AS`: "who lives longest of the three"), the seed the stored won ride's own.
+// No level, no rider and no seed is typed here.
+async function lordRideOf(land, window, seed) {
+  let rules = null;
+  try {
+    rules = await openRules();
+    const bots = await rules.load(BOTS);
+    const levels = lordLevels(LEVELS_TABLE, land, (level) => bots.levelFactsOf(level, rules.data).lord === true);
+    if (levels.length === 0) return { level: null, fault: `${LEVELS} names no lord's level of ${land}` };
+    const start = await windowStart(rules, cfg, window);
+    const file = await recordRide(rules, { read: (name) => readFileSync(at(name), 'utf8') }, { level: levels[0], rider: bots.TEST_RIDER_AS, seed, start });
+    return { level: levels[0], rider: bots.TEST_RIDER_AS, seed, file };
+  } catch (e) { return { level: null, fault: String(e.message ?? e) }; } finally { await rules?.close(); }
+}
 // A ride of the real loop asked of a page, under its own time limit (RIDE_MS): a ride that outruns it is a fault, by name.
 const within = (ride, what) => { let timer; return Promise.race([ride, new Promise((_, no) => { timer = setTimeout(() => no(new Error(`${what} did not end in ${RIDE_MS} ms`)), RIDE_MS); })]).finally(() => clearTimeout(timer)); };
 
@@ -502,7 +529,10 @@ try {
     // (2) in the tripwire's window ONE change of level is ridden by the game's own road, a stored ride's own
     // Victory and its Next press, and again by Retry: through it the land's own sheets never weigh more than
     // the heavier of the two levels', and the page's peak is one a picture shows (tests/doorways/level-held.mjs,
-    // `changeFaults`). In a tree without the table nothing of this is ridden and the land is counted whole.
+    // `changeFaults`); (3) in the tripwire's window a lord's Victory is ridden too, on a ride the check makes
+    // (`lordRideOf`): it offers no Next; by Retry the same list is loaded again and is never held twice, by
+    // Continue the land is left and let go (`leaveFaults`). In a tree without the table nothing of this is
+    // ridden and the land is counted whole.
     const counted = (written.levels ?? []).find((l) => l.land === landWhole[0]?.group) ?? null;
     if (counted !== null) {
       const fresh = async (ride, ask, what) => {
@@ -552,6 +582,34 @@ try {
           const withHeaviest = c.peakBytes - Math.max(from.landBytes, to.landBytes) + counted.bytes;
           say(road && c.peakBytes <= cardPeak && withHeaviest <= cardPeak && withHeaviest < TRIPWIRE.bytes, `${name}: the peak through the change by ${word}, ${mb(c.peakBytes)} MB, stands under the ledger's peak (${mb(cardPeak)} MB on the card), and with the land's heaviest level ${counted.level} in the place of the heavier of the two ridden it is ${mb(withHeaviest)} MB, under the tripwire of ${TRIPWIRE.mb} MB`);
           (measures[measures.length - 1].changes ??= []).push({ by: word, ride: WON.name, from, to, peakBytes: c.peakBytes, most, least, told, withHeaviest, samples });
+        }
+        // (3) A lord's Victory: no Next is offered; by Retry the same list is loaded again, by Continue the land is left.
+        if (WON !== null) {
+          const lord = await lordRideOf(counted.land, name, WON.file.seed);
+          const won = lord.file?.end?.route === CHANGE.won;
+          say(won, lord.fault ? `${name}: a lord's Victory was not ridden: ${lord.fault}` : `${name}: a ride of ${lord.level}, the lord's level of ${counted.land} by the data's own word, is made by the riders' own hands (rider ${lord.rider}, the seed of ${WON.name}, the window's own start, the knight not kept alive) and ends ${lord.file.end?.route ?? 'nowhere'} after ${lord.file.steps} steps${won ? '' : `: not ${CHANGE.won}, so a lord's Victory was not ridden`}`);
+          if (won) for (const [word, press, rideOut] of [['Retry', CHANGE.retry, CHANGE.rideOut], ['Continue', CHANGE.continue, null]]) {
+            const c = await fresh(changeRide, { file: lord.file, back: STEPS * SECONDS_AFTER, press, rideOut, steps: STEPS, seconds: SECONDS_AFTER, draws: DRAWS }, `${name}: the lord's Victory by ${word}`);
+            const leaves = rideOut === null;
+            if (c.fault || c.from === null || (!leaves && c.to === null)) { say(false, `${name}: the lord's Victory by ${word} (${lord.level}) was not ridden: ${c.fault ?? 'no ride on one side of it'}`); continue; }
+            const side = (snap) => ({ level: snap.level ?? 'no level', heldBytes: snap.liveBytes, landBytes: ofLand(snap).bytes });
+            const [from, to] = [side(c.from), leaves ? null : side(c.to)];
+            const samples = c.samples.map((x) => ({ at: `${x.at} (${x.screen})`, heldBytes: x.liveBytes, landBytes: ofLand(x).bytes }));
+            const faults = leaves ? leaveFaults({ from, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES }) : changeFaults({ from, to, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES });
+            const told = changeTold({ from, to: to ?? from, samples, peakBytes: c.peakBytes });
+            const most = samples.reduce((a, b) => (b.heldBytes > a.heldBytes ? b : a));
+            const last = samples[samples.length - 1];
+            const offered = c.offered ?? [];
+            const road = c.pressed !== false && c.from.level === lord.level && offered.includes(press) && !offered.includes(CHANGE.next) && c.after !== c.result && (leaves || (c.rode !== false && c.runStands && c.to.level === lord.level));
+            say(road, `${name}: a lord's Victory is ridden by the game's own road (${lord.level} to its end, on ${c.result}, which offers ${offered.length} controls${offered.includes(CHANGE.next) ? `, ${CHANGE.next} among them` : `, no ${CHANGE.next} among them`}; ${press} pressed, then ${c.after}${leaves ? ', and no ride after it' : `; ${CHANGE.rideOut} pressed, then a ride of ${c.to.level ?? 'no level'}, the same level`})`);
+            say(road && faults.length === 0, leaves
+              ? `${name}: through the lord's Victory by ${word}, out of ${from.level}, the land is let go and nothing of it is held twice (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(last.landBytes)} MB at the last picture, on ${last.at}; held in all ${mb(from.heldBytes)} MB in the ride left, ${mb(last.heldBytes)} MB at the last; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length > 0 ? `: ${faults.join('; ')}` : ''}`
+              : `${name}: through the lord's Victory by ${word}, from ${from.level} to ${to.level}, the page never holds the level's list twice (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(to.landBytes)} MB in the ride begun; held in all ${mb(from.heldBytes)} MB, then ${mb(to.heldBytes)} MB; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length > 0 ? `: ${faults.join('; ')}` : ''}`);
+            // With the land's heaviest level in the place of the lord's: what the ledger's row stands for.
+            const withHeaviest = c.peakBytes - from.landBytes + counted.bytes;
+            say(road && c.peakBytes <= cardPeak && withHeaviest <= cardPeak && withHeaviest < TRIPWIRE.bytes, `${name}: the peak through the lord's Victory by ${word}, ${mb(c.peakBytes)} MB, stands under the ledger's peak (${mb(cardPeak)} MB on the card), and with the land's heaviest level ${counted.level} in the place of ${from.level} it is ${mb(withHeaviest)} MB, under the tripwire of ${TRIPWIRE.mb} MB`);
+            (measures[measures.length - 1].lord ??= []).push({ by: word, level: lord.level, rider: lord.rider, seed: lord.seed, steps: lord.file.steps, offered, from, to, peakBytes: c.peakBytes, most, last, told, withHeaviest, samples });
+          }
         }
       }
     }

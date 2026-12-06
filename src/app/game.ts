@@ -497,7 +497,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
       // An elite whose coming cue the scene draws has no arrow of the app's: one cue where both would say it.
-      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cuedOf(scene as NamesCued)));
+      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cuedOf(scene as NamesCued), cut));
       if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row));
       // A danger mark lies on top of a gold one where they meet (inDrawOrder).
       const more = inDrawOrder(danger, gold);
@@ -1030,7 +1030,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       screens: [
         { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
         ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
-        { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there. On a card of the hand the mount\'s line ("Your mount gains ...") is not shown.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts; the rules tell the mount\'s next stage for a card not yet picked.' },
+        { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts.' },
         ...failedPacks(world.report()),
         ...kit.faults().map((address) => ({ id: 'ui.kit.file', what: `A file of the kit did not load, and what it paints is drawn as its stand-in: ${address}`, endsWhen: 'The file loads from the built site.' })),
         { id: 'ui.marks', what: `The two marks of a PlayStation controller's caps (${CODE_MARKS.cross} and ${CODE_MARKS.ring}) are in no face of the plan: each is drawn by code in its cap, a ring and a cross of squares (src/ui/compose.ts, CODE_MARKS).`, endsWhen: 'The kit\'s cut caps bear the marks.' },

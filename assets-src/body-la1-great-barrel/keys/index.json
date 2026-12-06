@@ -1,0 +1,64 @@
+{
+ "canvas": {
+  "width": 600,
+  "height": 700,
+  "footX": 300,
+  "footY": 640
+ },
+ "keys": {
+  "fuse-3": {
+   "sheet": "original/t1_barrel.png",
+   "sheetSha256": "242351212301d062791e93f5e74678755690a5ba3c46219a1c0e5cd40a4c7834",
+   "sheetBox": [
+    633,
+    260,
+    905,
+    738
+   ],
+   "factor": 0.80556,
+   "box": [
+    192,
+    255,
+    219,
+    385
+   ],
+   "stance": 107.5
+  },
+  "fuse-2": {
+   "sheet": "original/t1_barrel.png",
+   "sheetSha256": "242351212301d062791e93f5e74678755690a5ba3c46219a1c0e5cd40a4c7834",
+   "sheetBox": [
+    999,
+    278,
+    1271,
+    738
+   ],
+   "factor": 0.80556,
+   "box": [
+    192,
+    269,
+    219,
+    371
+   ],
+   "stance": 107.5
+  },
+  "fuse-1": {
+   "sheet": "original/t1_barrel.png",
+   "sheetSha256": "242351212301d062791e93f5e74678755690a5ba3c46219a1c0e5cd40a4c7834",
+   "sheetBox": [
+    1362,
+    299,
+    1624,
+    738
+   ],
+   "factor": 0.80556,
+   "box": [
+    196,
+    286,
+    211,
+    354
+   ],
+   "stance": 104.0
+  }
+ }
+}

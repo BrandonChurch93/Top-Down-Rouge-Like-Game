@@ -60,6 +60,7 @@
 //   --options a,b         with --live: reduceMotion (on from the first step) and, or quickChests (changed after the
 //                         first chest is collected), given as the contract's input 'options' through queueInputs
 //   --measure             only measure advance(): a minute of ticks with no picture, and with a picture every N ticks
+//       --every a,b,c     with --measure: the N's, in ticks (default: the rules' rate, its half and its tenth)
 //   --json <file>         another place for the record (default out/work/playproof/playproof.json)
 //
 // The page is in the drive `driven`: nothing moves until the proof asks. The proof walks a route by pressing
@@ -77,7 +78,7 @@ import { fileURLToPath } from 'node:url';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, pngBytes, record, serveDist } from './browser.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
-import { REPLAY_DIR, checkFile, committedReplays, differenceWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
+import { REPLAY_DIR, checkFile, committedReplays, differenceWords, knownWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
 import { windowsAsked } from './lib/game-page.mjs';
 import { keptAlive, recordRide, windowStart } from './lib/judged-ride.mjs';
 import { headlessHashes, writeWindow } from './views.mjs';
@@ -1784,7 +1785,21 @@ async function sideBySide(a) {
   return rec.pass ? 0 : 1;
 }
 
+/**
+ * The words of the command (its head, above), each with what stands after it: a value, nothing, or either
+ * (`--frames [N]`, `--lands [LA1,LA5]`). A word that is not here is refused before a rule is opened, a site
+ * served or a file written: a mistyped `--side-by-side` or `--kept-alive` would else ride another proof.
+ */
+export const WORDS = {
+  fake: 'alone', windows: 'value', inputs: 'value', rider: 'value', 'hand-rider': 'alone', 'first-launch': 'value', live: 'alone',
+  level: 'value', seeds: 'value', seed: 'value', gate: 'value', 'side-by-side': 'alone', routes: 'value', lands: 'either',
+  levels: 'value', window: 'value', 'kept-alive': 'alone', pairs: 'value', frames: 'either', throttle: 'value',
+  'text-change': 'value', options: 'value', measure: 'alone', every: 'value', json: 'value', gpu: 'alone',
+};
+
+/** The command. @param {{ _?: string[], [word: string]: unknown }} [a] the words of the command line (tools/lib.mjs, args) */
 export async function main(a = args()) {
+  knownWords(a, WORDS, { tool: 'node tools/playproof.mjs', head: 'tools/playproof.mjs' });
   if (a.lands !== undefined) return lands(a);
   if (a['side-by-side'] !== undefined) return sideBySide(a);
   const fake = Boolean(a.fake);

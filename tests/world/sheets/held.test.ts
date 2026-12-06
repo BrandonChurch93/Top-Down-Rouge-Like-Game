@@ -17,6 +17,7 @@ vi.mock('../../../src/world/sheets/load', async (real) => ({
 import { enter, entered, feedProps, leave, lookFor, paint, propsInView, type PropPlace } from '../../../src/world/index';
 import { heldBy } from '../../../src/world/sheets/pack';
 import { ROOT, checkAll, heldOf, readPart } from '../../../pipeline/art/pack.mjs';
+import { CHECK_ALL_MS } from './check-limit';
 
 /**
  * The time limit of every test of this file, a named number of its own (the lead's rule of
@@ -37,9 +38,12 @@ const PACK = 'held-test';
  * painted part, so it has a time of its own (the lead's order of Dec 3, 2026, 6:59 AM MT: 30 s, named in the test);
  * what it checks is not changed. Dec 4, 2026: 60 s by the lead's rule of 1:22 AM MT (in WORLD 18), then 120 s
  * with room for a loaded machine (the lead's mail of 2:03 AM MT: one test of this file took 35,987 ms in
- * another agent's whole run and 16,206 ms alone, under the 30 s of before).
+ * another agent's whole run and 16,206 ms alone, under the 30 s of before). Dec 5, 2026: CHECK_ALL_MS of
+ * ./check-limit.ts, where the figure is defended (the lead's order of 2:36 PM MT: 127.4 s in a whole run on 52
+ * parts, over the 120 s; the check now reads each file once, and the limit is raised). The other tests of this
+ * file keep FILE_LIMIT_MS.
  */
-const CHECK_MS = 120_000;
+const CHECK_MS = CHECK_ALL_MS;
 const packOf = (held: PackJson['held']): PackJson => ({ pack: PACK, packer: 1, format: 'webp', pxPerL: 1, sheets: [], parts: {}, frames: {}, looks: [], sources: {}, originals: {}, memoryBytes: 0, ...(held ? { held } : {}) });
 const painter: WorldPainter = () => undefined;
 const view = {} as State['view'];
