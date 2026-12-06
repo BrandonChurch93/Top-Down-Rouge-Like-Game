@@ -746,6 +746,28 @@ export function addressesOf(register: KitRegister, family?: Family | null): stri
 }
 
 /**
+ * THE KIN OF PICTURES (the kit in two parts, src/ui/paint.ts `Kit.take`): with each address named, every other
+ * picture the rows that read it are drawn by (a rim, a grown shape, a well's shape: `filesOf`), and the pictures
+ * of the rows those rows name for their states (`KitPart.states`: a control held down has its own). Sorted, each
+ * once; an address no row reads is given back as it is. So a screen whose pictures are asked ahead of the rest
+ * has its controls' other states with them, and a press on it waits for none.
+ */
+export function kinOf(register: KitRegister, addresses: readonly string[]): string[] {
+  const out = new Set(addresses);
+  const named = new Set(addresses);
+  for (const row of Object.values(register.parts)) {
+    const files = filesOf(row).map((file) => addressOf(file));
+    if (!files.some((address) => named.has(address))) continue;
+    for (const address of files) out.add(address);
+    for (const to of Object.values(row.states ?? {})) {
+      const other = register.parts[to];
+      if (other !== undefined) for (const file of filesOf(other)) out.add(addressOf(file));
+    }
+  }
+  return [...out].sort();
+}
+
+/**
  * The three times of the pictures' holding (the word `hold` of a register's row; the packs' builder's word of
  * Dec 4, 2026, 1:16 PM MT, with the kit's builder's): `run`, a ride that goes or stands still; `over`, a screen
  * over a land whose ride neither goes nor stands still (a ride that is over, a screen behind its pause);
