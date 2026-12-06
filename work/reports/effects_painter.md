@@ -1,10 +1,10 @@
 # effects_painter: report (newest on top)
 
-## Dec 6, 2026, 6:49 AM MT: THE DEAD FUSE'S POP BUILT, red first, and its four films; the hours since 5:11 AM (the tongue, the sliver, the wake that dies, the way read from size2, the thread's ruling, T51's third head)
+## Dec 6, 2026, 6:47 AM MT: THE DEAD FUSE'S POP BUILT, red first, and its four films; the hours since 5:11 AM (the tongue, the sliver, the wake that dies, the way read from size2, the thread's ruling, T51's third head)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
-Written 6:49 AM MT (clock read 6:48 AM). Start 2:32 AM MT, Dec 3; 4576 working minutes at the reading. Takes: 36 made in all (STATED from my own notes), none new since 2:48 AM, none in this work.
+Written 6:47 AM MT (clock read 6:46 AM; the first writing of this line said 6:49 and 4576 minutes, typed before the clock was read: corrected). Start 2:32 AM MT, Dec 3; 4574 working minutes at the reading. Takes: 36 made in all (STATED from my own notes), none new since 2:48 AM, none in this work.
 
 THE SHAS since the last section (origin agent/world-effects, on main 06f459f6; NONE IS A HAND-IN but d165ce16, which the lead took at 5:29 AM as my T52 hand-in "one child after T51 lands"):
 
