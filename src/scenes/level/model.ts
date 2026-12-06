@@ -303,9 +303,18 @@ function underMarks(h: Hazard): number {
  * come back when the field goes on. The lost-controller prompt and the evolution's reveal are the app's
  * own layers and the state carries no word of them: the scene cannot see them (a need, named to the lead).
  * To undo: this function gives false.
+ * ONCE THE RIDE HAS ENDED TOO (the lead's ruling of Dec 6, 2026, 7:25 AM MT: "the field's damage numbers are
+ * cut once the ride has ended (Defeat and Victory alike), as they are under an overlay"; the red was two
+ * figures of the knight's hits listed at the lethal step of the stored ride that dies after its Revive, and
+ * for as long as Defeat stood, since the rules take no step after the ending one and the scene is ticked no
+ * more: tests/scenes/level/numbers-end.test.ts). Every route of an end is read alike (state.run.end).
+ * PICK (game-plan/GAME-PLAN-systems.md l.115 names the knight's fall and no number; kit/addenda/012 rule 4
+ * gives the death moment to the app, which counts it beside the state, RunUi.deathMomentLeft): the cut
+ * begins at the ending step itself, so no number stands in the death moment either; the scene cannot tell
+ * the moment from the results. To undo: the last clause of the line.
  */
 export function numbersCut(state: State): boolean {
-  return state.run.overlay !== null || state.run.pause !== null;
+  return state.run.overlay !== null || state.run.pause !== null || state.run.end !== null;
 }
 
 export class SceneModel {
