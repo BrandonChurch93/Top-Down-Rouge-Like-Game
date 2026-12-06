@@ -12,6 +12,11 @@
 // and hurts nobody. The tell is `share` run at the still (the tick its tell began is written:
 // Hazard.tellAt, which the scene reads the share from).
 //
+// THE CONE WITH A HOLE (the lead's ruling of Dec 6, 2026, 4:36 AM MT: "W2 Crooked Axe: SWEPT, a build of its
+// own for the cone with the hole ... a sheet first"): the Brand Warden's W2, by the same tools, its measures
+// the reads of src/sim/boss/lords/warden.ts (the card W2: the angle, the reach and the near edge of its
+// Tell, its blade with the state's growing angle), mirrored here line for line.
+//
 // A dev tool: no file of the game reads it.
 import { levels, settingNumber } from '../../../data/index';
 import { addEnemy, addHazard, parseLevelId } from '../../../sim/contract/index';
@@ -19,12 +24,12 @@ import type { DamageClass, Enemy, Hazard, Shape, SimData, State, Vec } from '../
 import { bodyIdOf } from '../../../sim/boss/kit';
 import { classOf, nameOf } from '../../../sim/boss/lords/cards';
 import { fan, rad } from '../../../sim/boss/lords/geometry';
-import { lordHealth, lordKit, lordSection, named } from '../../../sim/boss/lords/numbers';
+import { PLACE, lordHealth, lordKit, lordSection, measure, named } from '../../../sim/boss/lords/numbers';
 
-export type SweepWhich = 'V1' | 'V5';
+export type SweepWhich = 'V1' | 'V5' | 'W2';
 
-/** vane.ts, the cards V1 and V5: the way each blade crosses. */
-const TURN_OF: Readonly<Record<SweepWhich, 1 | -1>> = { V1: 1, V5: -1 };
+/** vane.ts, the cards V1 and V5, and warden.ts, the card W2: the way each blade crosses. */
+const TURN_OF: Readonly<Record<SweepWhich, 1 | -1>> = { V1: 1, V5: -1, W2: 1 };
 
 export interface SweepCard {
   code: SweepWhich;
@@ -33,6 +38,8 @@ export interface SweepCard {
   /** The fan's whole angle in radians, its reach in L, the tell's and the strike's seconds. */
   full: number;
   reach: number;
+  /** The fan's near edge in L: 0 where it has no hole. */
+  inner: number;
   tellS: number;
   strikeS: number;
   turn: 1 | -1;
@@ -46,11 +53,23 @@ export function sweepCardOf(which: SweepWhich): SweepCard {
     const heading = `${attack.code}. ${attack.heading}`;
     const cls = classOf(heading);
     if (cls === null) throw new Error(`The card "${heading}" names no class of damage`);
+    // warden.ts, the card W2: the same reads of the card's Tell ("the outer 1.05 L to 2.5 L of a 100-degree
+    // sweep": the near edge has no name, it is the Tell's first measure in L).
+    if (which === 'W2') return {
+      code: which, name: nameOf(heading), cls,
+      full: rad(named(heading, 'Tell', 'angle_deg')),
+      reach: named(heading, 'Tell', 'to_L'),
+      inner: measure(heading, 'Tell', 'L', PLACE.FIRST),
+      tellS: named(heading, 'Tell', 'time_s'),
+      strikeS: named(heading, 'Strike', 'duration_s'),
+      turn: TURN_OF[which],
+    };
     return {
       code: which, name: nameOf(heading), cls,
       // cards.ts, sweepCard: the same reads of the card's Strike; timesOf: of its Tell.
       full: rad(named(heading, 'Strike', 'angle_deg')),
       reach: named(heading, 'Strike', 'to_L'),
+      inner: 0,
       tellS: named(heading, 'Tell', 'time_s'),
       strikeS: named(heading, 'Strike', 'duration_s'),
       turn: TURN_OF[which],
@@ -79,7 +98,7 @@ export function laySweep(state: State, card: SweepCard, ask: SweepAsk): Hazard {
   const of = Math.max(1, Math.round(card.strikeS * hz));
   const held = (v: number): number => (v > 0 ? (v < 1 ? v : 1) : 0);
   // cards.ts, fanCard: `arc`.
-  const arc = (dir: number, half: number): Shape => ({ ...fan(ask.at, dir, half, card.reach), rInner: 0 });
+  const arc = (dir: number, half: number): Shape => ({ ...fan(ask.at, dir, half, card.reach), rInner: card.inner });
   let shape = arc(ask.aim, card.full / 2);
   let liveAt = ask.tick + run - Math.round(run * held(ask.share));
   if (ask.live) {

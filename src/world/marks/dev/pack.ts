@@ -167,11 +167,11 @@ const packDev = {
   },
   /** How many cones the page handed the painter with the word of the sweep since it began (dev/sweep-hand.ts). */
   sweepsHanded,
-  /** Of the lay `sweep` (dev/sweep-lay.ts): the card's name, the rules' ticks in a second, and how many its tell and its strike last. */
-  sweepCard(which: SweepWhich): { name: string; hz: number; tell: number; strike: number; turn: number } {
+  /** Of the lay `sweep` (dev/sweep-lay.ts): the card's name, the rules' ticks in a second, how many its tell and its strike last, and its near edge as a share of its reach (0: no hole). */
+  sweepCard(which: SweepWhich): { name: string; hz: number; tell: number; strike: number; turn: number; hole: number } {
     const hz = settingNumber('sim_step_hz');
     const card = sweepCardOf(which);
-    return { name: card.name, hz, tell: Math.max(1, Math.round(card.tellS * hz)), strike: Math.max(1, Math.round(card.strikeS * hz)), turn: card.turn };
+    return { name: card.name, hz, tell: Math.max(1, Math.round(card.tellS * hz)), strike: Math.max(1, Math.round(card.strikeS * hz)), turn: card.turn, hole: card.reach > 0 ? card.inner / card.reach : 0 };
   },
   /** How many lanes the page handed the painter with the word of the teeth since it began (dev/teeth-hand.ts). */
   teethHanded,

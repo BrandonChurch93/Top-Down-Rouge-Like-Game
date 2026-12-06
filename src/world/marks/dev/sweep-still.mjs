@@ -19,6 +19,11 @@
 // With --set clip no still is kept: for each window and card one film, <land>-<window>-<card>.mp4, at the
 // rules' own rate, a picture a tick: the lord alone, the tell from its first tick to its last, the strike
 // from its first tick to its last, the lord alone. The pictures go straight to ffmpeg; none is written.
+// A card with a hole (--cards W2, the Brand Warden's on his own land: --lands LA2) has in the set `look`
+// beside these:
+//   today-NN       the tell NN hundredths run (25, 50, 75), as the game draws such a cone today
+// --nolord: no lord stands at the apex in the set `look` (a card laid on another lord's land).
+// --only filled-25,filled-50: of the set's shots, these alone (the floor is always shot).
 // --lord: the lord stands at the apex in the sheet's set too. --shares 0,3,97,100: the sheet's set at those
 // hundredths of the tell in the place of its five.
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
@@ -46,7 +51,8 @@ const SHARES = typeof a.shares === 'string' ? a.shares.split(',').map(Number) : 
 const SPENT = [0, 50, 100];
 const SET = typeof a.set === 'string' ? a.set : 'sheet';
 if (!['sheet', 'look', 'clip'].includes(SET)) { console.error(`sweep still: there is no set "${SET}": sheet, look, clip`); process.exit(1); }
-const LORD = SET !== 'sheet' || Boolean(a.lord);
+const LORD = (SET !== 'sheet' || Boolean(a.lord)) && !a.nolord;
+const ONLY = typeof a.only === 'string' ? a.only.split(',') : null;
 const nn = (pc) => String(pc).padStart(2, '0');
 const SHOTS = [['floor', { marks: 'none', pack: 'none', lord: LORD }]];
 if (SET === 'sheet') {
@@ -68,6 +74,8 @@ if (SET === 'sheet') {
     SHOTS.push([`reduce-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', reduce: true, lord: true }]);
   }
 }
+// Of a card with a hole, in the set `look`: the tell as the game draws it today.
+const HOLED = [25, 50, 75].map((pc) => [`today-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, word: false, lord: true }]);
 // The film's pictures of the lord alone, before the tell and after the strike.
 const BEFORE = 24;
 const AFTER = 36;
@@ -135,7 +143,9 @@ try {
           console.log(`sweep still: ${file} ${width}x${height}, ${asks.length} pictures at ${hz} a second (${BEFORE} before, ${said.tell} of the tell, ${said.strike} of the strike, ${AFTER} after), ${hazards} with the mark, ${enemies} bodies, ${size} bytes`);
           continue;
         }
-        for (const [shot, ask] of SHOTS) {
+        for (const [shot, given] of SET === 'look' && said.hole > 0 ? [...SHOTS, ...HOLED] : SHOTS) {
+          if (ONLY && shot !== 'floor' && !ONLY.includes(shot)) continue;
+          const ask = a.nolord ? { ...given, lord: false } : given;
           const before = await page.evaluate(() => window.packDev.sweepsHanded());
           const loaded = await page.evaluate((q) => window.packDev.load(q), { land, lay: 'sweep', sweep: card, ...ask });
           const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
@@ -147,7 +157,7 @@ try {
           const wanted = ask.word !== false && (ask.marks === 'tell' || (ask.marks === 'live' && ask.part === true));
           if (wanted ? handed === 0 : handed !== 0) throw new Error(`${shot}: the page handed ${handed} cones with the word`);
           const [apex, rider, mid, enters, leaves] = loaded.packs;
-          facts.push({ file, land, window: name, width, height, card, name: said.name, turn: said.turn, tellTicks: said.tell, strikeTicks: said.strike, shot, share: ask.share ?? null, spent: ask.spent ?? null, edge: wanted ? ask.edge : null, live: ask.marks === 'live', hazards: loaded.hazards, enemies: loaded.enemies, pxPerL: loaded.pxPerL, apex, rider, mid, enters, leaves, handed, sha256_16: sha });
+          facts.push({ file, land, window: name, width, height, card, name: said.name, turn: said.turn, hole: said.hole, tellTicks: said.tell, strikeTicks: said.strike, shot, share: ask.share ?? null, spent: ask.spent ?? null, edge: wanted ? ask.edge : null, live: ask.marks === 'live', hazards: loaded.hazards, enemies: loaded.enemies, pxPerL: loaded.pxPerL, apex, rider, mid, enters, leaves, handed, sha256_16: sha });
           console.log(`sweep still: ${file} ${width}x${height}, ${loaded.hazards} hazards, ${handed} handed, ${bytes.length} bytes, sha256 ${sha}`);
         }
       }
