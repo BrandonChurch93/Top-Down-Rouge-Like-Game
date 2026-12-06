@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## Dec 6, 2026, 9:19 AM MT: the whole run's figures; my list on T52's joined head; THE WHITE RIM ON THE KNIGHT OF SHEET 46, MEASURED: it is the outline of a hit, inside the hit's safety
+## Dec 6, 2026, 9:18 AM MT: the whole run's figures; my list on T52's joined head; THE WHITE RIM ON THE KNIGHT OF SHEET 46, MEASURED: it is the outline of a hit, inside the hit's safety
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
