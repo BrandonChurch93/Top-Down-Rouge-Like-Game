@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A big body AT PLAY IN THE GAME ITSELF, one window a sheet: the field round it at 100 percent and the body at 300.
 
-Run: python3 src/world/bodies/big/dev/game-sheet.py <dir> <window> <main's sha> <moments> <part> <the body's name>
+Run: python3 src/world/bodies/big/dev/game-sheet.py <dir> <window> <what the tree was made from: main's sha, or a trial's head named as one> <moments> <part> <the body's name>
         <what the pack is, in words> <a line of what is seen> [<how many times the close cell the wide one is>]
 
 <dir> is what src/world/bodies/big/dev/window-moments.mjs left (FACTS-window.json and stills/): a ride RECORDED in
@@ -120,12 +120,12 @@ def sheet(folder, window, main, moments, part, body, pack, seen, around=TIMES):
              f'THE PACK: {pack}',
              'WHAT THE RULES SAID at each still: ' + ' | '.join(r['said'] for r in rows),
              seen,
-             f'This tree was made from main {main}.']
+             f'This tree was made from {main}.']
     out = S.legend(grid, f'Dusk Knight - WORK IN PROGRESS - {body} at play in the game itself, {name}', lines)
     title = f'Dusk Knight - Work In Progress - {body} at play in the game itself, {name}, 100 and 300 percent - {out.width}x{out.height}.jpg'
     proof = os.path.join(SRC, part, 'proof')
     size = S.write(out, os.path.join(proof, title))
-    json.dump({'sheet': title, 'bytes': size, 'main': main, 'tree': facts['tree'], 'window': window, 'ride': {k: ride[k] for k in ('name', 'path')} | {'sha256': ride['replay']['sha256'], 'steps': ride['replay']['steps'], 'capRow': ride['replay']['capRow']},
+    json.dump({'sheet': title, 'bytes': size, 'madeFrom': main, 'tree': facts['tree'], 'window': window, 'ride': {k: ride[k] for k in ('name', 'path')} | {'sha256': ride['replay']['sha256'], 'steps': ride['replay']['steps'], 'capRow': ride['replay']['capRow']},
                'rows': [{k: r[k] for k in ('moment', 'file', 'sha256', 'step', 'tick', 'view', 'body', 'rider', 'whole', 'covered', 'said')} for r in rows],
                'feetPxOfTheWindow': feet, 'cellAt100': list(wide[0].size), 'cellAt300': list(close[0].size), 'wideCellTimesTheClose': around, 'movedInside': moved, 'pack': pack},
               open(os.path.join(proof, f'game-sheet-{window}.json'), 'w'), indent=1)
