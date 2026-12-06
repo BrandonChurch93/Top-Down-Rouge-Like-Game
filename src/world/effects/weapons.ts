@@ -10,6 +10,7 @@
 // `left` below is set and read within one call).
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { EffectSettings, SettingsOf } from './steel';
+import { REACH_STATE } from './reach';
 
 // PICKS of the fit, every one a share: no length or time of the game stands here.
 export const AFTER = {
@@ -46,6 +47,10 @@ export interface ShapeFacts {
 export interface ShapePainters {
   greatsword(settings: SettingsOf): WorldPainter;
   lance(settings: SettingsOf): WorldPainter;
+  /** The Greatsword's reach, filled (reach.ts): for the item the scene lists on the ground with the state `reach`. It reads no setting. */
+  greatswordReach(): WorldPainter;
+  /** The Lance's held light, the pale band of its lane (reach.ts): under the thrust, live and kept. It reads no setting. */
+  lanceBand(): WorldPainter;
   sunder(settings: SettingsOf): WorldPainter;
   flail(settings: SettingsOf): WorldPainter;
   arrow(): WorldPainter;
@@ -98,6 +103,21 @@ function fading(settings: SettingsOf, make: (settings: SettingsOf) => WorldPaint
     if (left > 0) inner(item, sink);
     left = 1;
   };
+}
+
+/**
+ * The Greatsword's two items (the lead's ruling of Dec 6, 2026, 10:35 AM MT; the scene builder's mail of
+ * 10:37 AM MT): the scene lists the cut's sector as ever, over the bodies, and ONCE MORE on the ground under
+ * the marks with the state `reach` and every other number the same. The fill is laid for the second and the
+ * cut for the first, never both for one: a cut laid for the ground's item would lie under the bodies twice.
+ */
+function reachOr(fill: WorldPainter, cut: WorldPainter): WorldPainter {
+  return (item, sink): void => { (item.state === REACH_STATE ? fill : cut)(item, sink); };
+}
+
+/** Two painters for one item, the first laid under the second. */
+function under(first: WorldPainter, second: WorldPainter): WorldPainter {
+  return (item, sink): void => { first(item, sink); second(item, sink); };
 }
 
 /** A painter that answers one geometry only: a weapon whose rules lay another shape under the same id shows nothing wrong for it. */
@@ -247,10 +267,12 @@ export function listed(painter: WorldPainter): WorldPainter {
 export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: ShapeFacts): ShapeLine[] {
   const lines: ShapeLine[] = [
     // one sector a cut, at the knight, for the cut's hit window; the evolved third cut is a whole round
-    { look: 'greatsword', painter: only('sector', fading(settings, of.greatsword)) },
+    // the same sector listed on the ground with the state `reach`: its fill, and no cut (reachOr)
+    { look: 'greatsword', painter: only('sector', reachOr(of.greatswordReach(), fading(settings, of.greatsword))) },
     // a capsule a thrust; a circle the burst the evolved line ends in
     // (the shape of its wind-up is not drawn: notTell)
-    { look: 'knight_lance', painter: notTell(lanceOf(fading(settings, of.lance), of.sunder(settings), facts)) },
+    // under the thrust the pale band of its lane, held over the steps the scene keeps it (reach.ts)
+    { look: 'knight_lance', painter: notTell(lanceOf(under(of.lanceBand(), fading(settings, of.lance)), of.sunder(settings), facts)) },
     // a circle a ball, where the ball is, for as long as the weapon is carried; no shape for the chain
     { look: 'spiked_flail', painter: only('circle', whileListed(of.flail(settings))) },
     // the arrow in flight, a capsule from where it was to where it is

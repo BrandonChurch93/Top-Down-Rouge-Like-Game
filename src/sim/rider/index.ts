@@ -57,6 +57,8 @@ interface RiderOwn {
   words?: WordsOwn;
   /** What he touched at the end of the last step 5 (riderBumped, tellBumps); absent while he touches nothing. */
   bumped?: Bump[];
+  /** The start's safety (addendum 042; startSafety): it stands while this key does; absent at every other time. */
+  startSafe?: true;
 }
 
 /** What a riderBumped names (Contract 3, R6), in the order the events of one tick are sent. */
@@ -1408,18 +1410,82 @@ function afterStep(state: State, ctx: Ctx, steered: boolean, wasRiding: boolean,
   tellBumps(state, ctx, riding);
 }
 
+/**
+ * The switch of the start's safety (kit/addenda/042-no-hurt-before-the-first-steer.md, rule 1, l.24: "At a
+ * level's start the knight takes no hurt from the level's first step until the first step on which the
+ * input carries a move that is not zero, or until `teach_ride_caption_s` seconds of the level's own steps
+ * are out, whichever comes first"; rule 8, l.31: "The rule is named once in the rider's code and turned off
+ * by one line, with its test turned to match"). On: a knight who has not steered on the level's first step
+ * is safe (startSafety). Off: no safety is ever started, and every hit is met as before the addendum. To
+ * undo: false here, and tests/sim/rider/start-safe.test.ts turned to match (tests/sim/field/loop.test.ts
+ * reads the switch and needs no hand). It is read by startSafety alone.
+ */
+export const START_SAFE = true;
+
+/**
+ * The level's first step of the world's clock. A count of the code, not a number of the game: makeState
+ * lays the clock at nought and the loop's step 2 adds one before any step of a module (src/sim/loop/sim.ts,
+ * worldTick), so the first step 5 of a level is at this tick.
+ */
+const LEVEL_FIRST_TICK = 1;
+
+/**
+ * The start's safety (addendum 042), kept at the top of step 5: where it begins and where it is over. While
+ * the key `startSafe` of his own part stands, `land` turns every hit away.
+ *  - It begins on the level's first step, there alone, for a knight whose steer of that step is nought
+ *    (rule 2, l.25: "The window opens with the level's first step and never again in that level: not after
+ *    a rise, not after Pause, not after a hand or a chest (which keep their own `overlay_safety_s`). A level
+ *    begun anew ... is a new level and has its window": a level is one state, made anew by its start). A
+ *    knight who steers on the first step never has it (rule 7, l.30: "A ride whose input moves on its first
+ *    step ends the window on that step and is the ride it was").
+ *  - It is over on the first step whose steer is not nought (rule 1: "A move is a move of the stick, the
+ *    keys, the finger or the controller; a press that is no move ... does not end the window": every way of
+ *    playing reaches the rules as the input `steer`, src/sim/contract/inputs.ts) or on the step at which
+ *    teach_ride_caption_s is out, whichever is first. The time is read as the ride's lesson reads it
+ *    (src/ui/binders/teach_captions.ts, lessonNow: while the world's tick is under its count of ticks), so
+ *    the words `Hold to ride` and the safety end on one step. The world's tick stands under a pause, a hand
+ *    and a prompt, so their steps are not of the time ("of the level's own steps").
+ *  - Nothing is shown for it (rule 5, l.28): no event is sent and no field of the contract is written.
+ * PICK (kit/addenda/042-no-hurt-before-the-first-steer.md l.24, rule 1, "until the first step on which the
+ * input carries a move": it does not say whether the hit of that very step may land): it may. Step 5 is
+ * before step 10 in the loop, and the safety is over at step 5 of that step; so too the hit of the step at
+ * which the time is out. To undo: end it at the top of the next step 5 instead.
+ * PICK (kit/addenda/042-no-hurt-before-the-first-steer.md l.25, rule 2, "opens with the level's first step":
+ * it names no memory of it): the key is laid by the first step 5 and not by `init`, and it is in the state
+ * only while the safety stands. So a ride whose knight steers on the first step holds no new key at any
+ * tick and is the same ride as before, to the bit; a state saved under the safety is taken up under it; and
+ * a fixture that calls `hurt` or step 10 with no step 5 of the first tick before it meets the hits as
+ * before. To undo: lay it in `init`.
+ */
+function startSafety(state: State, ctx: Ctx, own: RiderOwn): void {
+  const tick = state.clock.tick;
+  if (START_SAFE && tick === LEVEL_FIRST_TICK) own.startSafe = true;
+  if (own.startSafe === undefined) return;
+  const steer = state.rider.steer;
+  if (steer.x !== 0 || steer.y !== 0 || tick >= ctx.ticks(ctx.data.number('teach_ride_caption_s'))) delete own.startSafe;
+}
+
 /** Land one hit through the safety windows, the model's way, the armour, its floor and the Crushing cap. */
 function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitResult {
   followMaxHp(state);
   const rider = state.rider;
   const tick = state.clock.tick;
-  const count = ownOf(state).kinds[kind];
+  const own = ownOf(state);
+  const count = own.kinds[kind];
   // Nothing hurts a fallen rider, a rider under a prompt or a rider whose run is over or cleared.
   if (rider.hp <= 0 || state.run.phase !== 'live' || state.clock.held === 'cleared') return { landed: false, taken: 0, waived: false };
   count.met += 1;
   // A blocked hit, invulnerability or grace returns zero before armour (BALANCE-build.md l.41).
   // Ruling O13: two rider-wide timers. safetyUntil turns away every hit; contactUntil turns away a body's touch.
-  if (tick < rider.safetyUntil || (hit.contact && tick < rider.contactUntil)) {
+  // Addendum 042 (startSafety; kit/addenda/042-no-hurt-before-the-first-steer.md, rule 3, l.26: "No loss of
+  // health, no status laid on him and no knock that a hit would give. It does not start
+  // `safety_after_hit_s`"; rule 4, l.27: "the bodies do not let him through ... A foe's strike still plays,
+  // still spends its cooldown and still shows its mark"): the start's safety turns away every hit as
+  // safetyUntil does, here and nowhere else. No timer is started by it (so no grace of his motion either), no
+  // shot is spent on him, the model's way draws nothing and the weapons' shield is not asked.
+  // PICK (kit/addenda/042-no-hurt-before-the-first-steer.md l.26, rule 3: it does not say how such a hit is
+  // counted): as one a safety of today turns away, met and turned. To undo: return above the count of `met`.
+  if (own.startSafe === true || tick < rider.safetyUntil || (hit.contact && tick < rider.contactUntil)) {
     count.turned += 1;
     return { landed: false, taken: 0, waived: false };
   }
@@ -1454,7 +1520,7 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
   const lord = by !== undefined && by.form === 'boss' && by.hpClass === 'Lord';
   rider.safetyUntil = tick + ctx.ticks(ctx.data.number(lord ? 'lord_hit_grace_s' : 'safety_after_hit_s'));
   // The post-hit grace of his motion runs as long as the safety this hit started (BALANCE-feel.md l.251).
-  ownOf(state).graceUntil = rider.safetyUntil;
+  own.graceUntil = rider.safetyUntil;
   if (hit.contact) rider.contactUntil = tick + ctx.ticks(ctx.data.number('contact_damage_interval_s'));
   count.landed += 1;
   state.stats.hitsTaken += 1;
@@ -1826,6 +1892,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     followMaxHp(state);
     const r = state.rider;
     const own = ownOf(state);
+    // Addendum 042: the start's safety begins and is over here, before anything of this step can hurt him.
+    startSafety(state, ctx, own);
     // Contract 3 (R5, R10; SOUND.md R028): the revive's own safety is over, on the first tick at or past it.
     // The run that ended first has no step 5, and so no event.
     if (r.reviveSafetyUntil !== 0 && state.clock.tick >= r.reviveSafetyUntil) {

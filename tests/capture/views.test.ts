@@ -3,7 +3,7 @@
 // are written in the machine's Chromium (`node tools/views.mjs <unit>`), not here.
 import { describe, expect, it } from 'vitest';
 import {
-  CLIP, SHAPE_NEAR, clipPictures, configWindows, kindOf, replayFitsWindow, replayMoments, replayOfView, secondOfStep, stepOfSecond,
+  CLIP, SCROLLS, SHAPE_NEAR, clipPictures, configWindows, kindOf, replayFitsWindow, replayMoments, replayOfView, secondOfStep, stepOfSecond,
   unitViews, viewFile, viewLacks, viewsOf,
 } from '../../tools/lib/views-read.mjs';
 import { pictureRates } from '../../tools/lib/replay-run.mjs';
@@ -73,6 +73,33 @@ describe('a unit\'s views, by name from the config', () => {
     expect(viewLacks({ name: 'still1', kind: 'still', view: screen }, windowNames)).toEqual([]);
     expect(viewLacks({ name: 'still1', kind: 'still', view: { ...screen, window: null } }, windowNames)).toEqual(['window']);
     expect(viewLacks({ name: CLIP, kind: 'clip', view: screen }, windowNames)).toEqual(['seed', 'level', 'second', 'lengthSeconds', 'replay']);
+  });
+
+  it('takes a still of a ride with its list turned, by a word of the list of such words alone; never a screen\'s still or a clip', () => {
+    // The lead's row for T53 (Dec 6, 2026, 8:51 AM MT): "the judged list may then hold a scrolled still of a ride's end on both phones".
+    const still = { window: firstWindow, shows: 'x', seed: 0, level, second: 1.5 };
+    expect(SCROLLS.length).toBeGreaterThan(0);
+    for (const word of SCROLLS as string[]) expect(viewLacks({ name: 'still1', kind: 'still', view: { ...still, scroll: word } }, windowNames), word).toEqual([]);
+    const other = viewLacks({ name: 'still1', kind: 'still', view: { ...still, scroll: 'no-such-word' } }, windowNames) as string[];
+    expect(other).toHaveLength(1);
+    for (const word of SCROLLS as string[]) expect(other[0]).toContain(word);
+    expect(other[0]).toContain('no-such-word');
+    const [word] = SCROLLS as [string];
+    const ofScreen = viewLacks({ name: 'still1', kind: 'still', view: { window: firstWindow, shows: 'a menu', screen: 'main_menu', scroll: word } }, windowNames) as string[];
+    expect(ofScreen).toEqual([expect.stringMatching(/scroll.*still of a ride/)]);
+    const ofClip = viewLacks({ name: CLIP, kind: 'clip', view: { ...still, lengthSeconds: 2, replay: 'a', scroll: word } }, windowNames) as string[];
+    expect(ofClip).toEqual([expect.stringMatching(/scroll.*still of a ride/)]);
+  });
+
+  it('takes a still some calls of the loop after a ride\'s end, a whole number from none up; never with a turned list, a screen\'s still or a clip', () => {
+    // The lead's word for T53 (Dec 6, 2026, 9:45 AM MT): "a view rule for a call of the fall, one judged still a window at the moment the knight is thrown".
+    const still = { window: firstWindow, shows: 'x', seed: 0, level, second: 1.5 };
+    for (const calls of [0, 1, 7]) expect(viewLacks({ name: 'still1', kind: 'still', view: { ...still, afterEnd: calls } }, windowNames), String(calls)).toEqual([]);
+    for (const calls of [-1, 1.5, '3', null]) expect(viewLacks({ name: 'still1', kind: 'still', view: { ...still, afterEnd: calls } }, windowNames), String(calls)).toEqual([expect.stringMatching(/afterEnd.*whole number/)]);
+    const [word] = SCROLLS as [string];
+    expect(viewLacks({ name: 'still1', kind: 'still', view: { ...still, afterEnd: 1, scroll: word } }, windowNames)).toEqual([expect.stringMatching(/afterEnd.*scroll/)]);
+    expect(viewLacks({ name: 'still1', kind: 'still', view: { window: firstWindow, shows: 'a menu', screen: 'main_menu', afterEnd: 1 } }, windowNames)).toEqual([expect.stringMatching(/afterEnd.*still of a ride/)]);
+    expect(viewLacks({ name: CLIP, kind: 'clip', view: { ...still, lengthSeconds: 2, replay: 'a', afterEnd: 1 } }, windowNames)).toEqual([expect.stringMatching(/afterEnd.*still of a ride/)]);
   });
 });
 

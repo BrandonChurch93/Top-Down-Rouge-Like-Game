@@ -10,7 +10,7 @@ import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
   addChill, aimable, animScale, beat, byNearThenOld, cycle, wayForward, foes, hit, inCapsule, nameOf, nearestFirst, num, ownList,
-  ownNumber, periodS, row, rowFlag, shotStop, show, strikeProps,
+  ownNumber, periodS, row, rowFlag, shotStop, show, strikeProps, wallStop,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -120,6 +120,18 @@ function tick(f: Fire): void {
         stopped = true;
         home = false;
       }
+      // A MAP'S WALL TURNS THE GLAIVE BACK (frame.ts, wallStop: the lead's ruling of Dec 6, 2026, 9:58 AM MT,
+      // the plan silent, "the glaive turns back at it"): on its way out the glaive's middle comes to the
+      // wall's face and no farther; what is left of its throw is let go, and the turn below sends it home on
+      // this tick with the stretch it did not fly. What stood before the face is hit on each leg (l.527). The
+      // way back homes on the knight, who stands inside the walls, and so meets no face.
+      const wall = !stopped && !g.back && leg > 0 ? wallStop(f, from.x, from.y, g.x, g.y) : null;
+      if (wall) {
+        go += leg - hypot(wall.x - from.x, wall.y - from.y);
+        g.x = wall.x;
+        g.y = wall.y;
+        g.left = 0;
+      }
       const reaches = (b: { pos: Vec; hurtRadius: number }) => inCapsule(b, from.x, from.y, g.x, g.y, g.radius);
       // A prop in the glaive's path breaks (frame.ts, strikeProps).
       strikeProps(f, reaches);
@@ -158,4 +170,7 @@ function tick(f: Fire): void {
   f.own['quiver'] = quiver;
 }
 
-export const rimeGlaive: WeaponDef = { id: 'rime_glaive', key: 'glaive', prefix: 'w', tick };
+export const rimeGlaive: WeaponDef = {
+  id: 'rime_glaive', key: 'glaive', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'more.quiverHitShare'],
+};

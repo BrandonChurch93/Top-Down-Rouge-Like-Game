@@ -719,7 +719,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       },
     });
   };
-  const CHILD_WAITS = ['a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild'];
+  // The child's grace and its no pay (l.21) are built since Dec 6, 2026 (../play, the births: the Summoner's
+  // key on each child). What still waits: the child's class and gait where the roster's are not the card's.
+  const CHILD_WAITS = ['a child form (Fodder, Walk; l.21): CONTRACT 3, the births go through host.spawnChild and take the roster\'s class'];
 
   // 1. Ironclad Captain (l.32). Both cards are read by name from the view.
   {

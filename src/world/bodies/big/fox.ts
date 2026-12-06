@@ -30,7 +30,7 @@ import type { Clip } from '../clip';
 import { keyAt } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, bigPoseAt, even, recoiled } from './big';
+import { BIG_SHARES, bigPoseAt, even, holds, recoiled } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
@@ -151,7 +151,8 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
    */
   const riding = (at: BigMoment, now: number, clip: string, key: number, t: number, over?: string): BigPose => {
     const c = at.speed !== undefined && at.speed > fast ? sprint : clips.move;
-    const u = phased(now, at.id, c.ticks), under = keyAt(c, u);
+    // held by the rules (./big.ts, holds) the gallop stands in its first key: it does not run on in place
+    const u = holds(at) ? 0 : phased(now, at.id, c.ticks), under = keyAt(c, u);
     const ride = saddles.ride[clamp(Math.floor((u / c.ticks) * saddles.ride.length), 0, saddles.ride.length - 1)]!;
     const frame = `${mount}-${under + 1}`;
     return { frame, clip, key, t, squash: 0, tilt: m.tiltRad * BIG_SHARES.walkLean, alpha: 1, over: { frame: over ?? ride, dy: saddles.down[frame] ?? 0 } };
@@ -160,7 +161,11 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
   /** A baked key held: breathing, so that no picture stands frozen. */
   const held = (frame: string, clip: string, key: number, t: number): BigPose => ({ frame, clip, key, t, squash: still(t), tilt: 0, alpha: 1 });
 
-  const living = (at: BigMoment, now: number): BigPose => {
+  const living = (asked: BigMoment, when: number): BigPose => {
+    // RULED Dec 6, 2026 (the lead, 7:48 AM MT; ./big.ts, `alive`): held by the rules he holds his key: no hit is
+    // read (no flinch key, no recoil) and the rules' clocks are read at the whole tick (src/sim/boss/role.ts,
+    // `held`: the state's first tick and its end move on by one each held tick, so they stand).
+    const stands = holds(asked), at = stands ? { ...asked, hitAt: undefined } : asked, now = stands ? Math.floor(when) : when;
     const word = at.state, left = at.until !== undefined ? at.until - now : undefined;
     const since = at.stateSince !== undefined ? Math.max(now - at.stateSince, 0) : 0;
     // The entry, by the fight's own clock.

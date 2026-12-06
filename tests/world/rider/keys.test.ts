@@ -41,7 +41,7 @@ describe('the keys of the knight on the Destrier', () => {
     // the death moment plays on keys the rig holds
     expect(rig.rear.length).toBeGreaterThan(0);
     expect(rig.fall).toHaveLength(2);
-    for (const [, key] of rig.fallPlay.horse as [number, string][]) expect(['halt', ...rig.rear]).toContain(key);
+    for (const [, key] of rig.fallPlay.keys as [number, string][]) expect(['halt', ...rig.rear]).toContain(key);
   });
 
   it('leave the narrow gaps open (BALANCE-feel l.214): the cut says, for every key with an edge, how many pixels of gap it left unfilled, and the legs, the hair and the knight have some', () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalogue, proseNumber } from '../../../src/data/index';
 import { PHASE_1_BODIES, demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, WARNING_ENTRY, WARNING_NEUTRAL, WARNING_SOLID, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PLAIN_FORMS, PROP_LOOKS, RING_LOOKS, RING_REVIVE, STATUS_MARKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
+import { SHAPE_REACH, CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, WARNING_ENTRY, WARNING_NEUTRAL, WARNING_SOLID, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PLAIN_FORMS, PROP_LOOKS, RING_LOOKS, RING_REVIVE, STATUS_MARKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, GROUND_TILE_L } from '../../../src/scenes/level/standin-style';
@@ -88,6 +88,12 @@ describe('the draw table of a level\'s scene', () => {
           // (swing.test.ts, arena-wall.test.ts, revive-floor.test.ts).
           if (it.kind === 'swing' || it.kind === 'arenaWall' || (it.kind === 'ring' && it.look === RING_REVIVE)) {
             expect(partsOf(it), `${it.kind} ${it.look}`).toEqual([]);
+            continue;
+          }
+          // A weapon's shape listed once more as its reach on the ground has no stand-in (table.ts, weaponShape,
+          // its PICK; sword-reach-ground.test.ts holds the listing).
+          if (it.kind === 'shape' && it.state === SHAPE_REACH) {
+            expect(partsOf(it), `${it.kind} ${it.look} reach`).toEqual([]);
             continue;
           }
           // A mark's second item, its pale line, lays nothing where its maker's box cannot be asked (R123:

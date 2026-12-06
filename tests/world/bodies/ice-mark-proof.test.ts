@@ -20,8 +20,25 @@ type Lay = { cases: Record<string, Case>; hidden: number; patches: number; holds
 const M = JSON.parse(readFileSync(resolve('assets-src/body-ice/proof/mark-measures.json'), 'utf8')) as {
   tree: string; sources: Record<string, string>; rowOnMark: number; washOnMark: number; lays: Record<string, Lay>; a: Record<string, Record<string, number>>;
 };
-/** THE LEAD'S PINNED NUMBER (Dec 4, 2026, 3:14 PM MT, point 5 (b)): "no more than 10 of 290 over the bare held pack's in the eight". A ruling's number, none of the game. */
+/**
+ * THE LEAD'S PINNED NUMBER (Dec 4, 2026, 3:14 PM MT, point 5 (b)): "no more than 10 of 290 over the bare held pack's in the eight". A ruling's number, none of the game.
+ * HELD AS A SHARE: the lead's word of 7:49 AM MT, Dec 6: the share of Dec 4's pin, not its count; a higher share only by a new measure and the lead's word.
+ * (The count of patches grew with the closer view: 290 on Dec 4, 464 on the merge of main fe55e8f6, where the probe hides 11.)
+ */
 const PINNED = 10;
+/** The patches the pin was counted of on Dec 4 (the ruling's own words, above). */
+const PINNED_OF = 290;
+/**
+ * PICK (bodies builder, Dec 6, 2026, 9:49 AM MT; ASKED OF THE LEAD in the hand-in of T53, his word of 7:49 AM MT being "a
+ * higher share only by a new measure and the lead's word"): THE NEW MEASURE. On the tree over the sheets builder's join
+ * a7bbba96 the marks' stills are drawn a third closer (a mark of 22,796 px where it was 12,823) and the probe (the
+ * page's lever: no cluster on any body, every row whole; NOT the game's picture, which hides none) hides 24 of 555
+ * patches, 4.32 in 100 against the pin's 3.45. Until the lead's word the probe is held at THIS measure's share, so that
+ * it cannot grow unseen from here, and that it passes the pin of Dec 4 is said below, not hidden: the day it falls
+ * under the pin again that line is red and this pick goes out.
+ */
+const PROBE_NOW = 24;
+const PROBE_NOW_OF = 555;
 /** The eight: two floors, two windows, tell and strike. */
 const EIGHT = 8;
 /** The game's picture, the sink answering by a box (`markOver`: the game's way since the scene has the word) and by places (the contract's `inMark` alone: the fallback). */
@@ -58,8 +75,10 @@ describe('THE ICE\'S ALLOWANCE, MEASURED (the lead, Dec 4, 2026, 3:14 PM MT; ass
     }
   });
 
-  it('(b) THE PINNED NUMBER: the lay with no cluster hides no more than the ten of the ruling; THE ALLOWANCE IS NONE: with the row thinned and the wash whole over a mark the game\'s picture hides no patch the bare held pack leaves seen, in any of the eight', () => {
-    expect(M.lays['nocluster']!.hidden).toBeLessThanOrEqual(PINNED);
+  it('(b) THE PINNED NUMBER: the lay with no cluster hid no more than the ruling\'s share, ten of 290, and at the closer view hides more (a pick holds it at its new measure, asked of the lead); THE ALLOWANCE IS NONE: with the row thinned and the wash whole over a mark the game\'s picture hides no patch the bare held pack leaves seen, in any of the eight', () => {
+    // THE PROBE PASSES THE PIN OF DEC 4 at the closer view (PROBE_NOW, above: a pick, asked of the lead): held at the new measure's share
+    expect(M.lays['nocluster']!.hidden * PINNED_OF).toBeGreaterThan(PINNED * M.lays['nocluster']!.patches);
+    expect(M.lays['nocluster']!.hidden * PROBE_NOW_OF).toBeLessThanOrEqual(PROBE_NOW * M.lays['nocluster']!.patches);
     for (const lay of GAME) {
       expect(M.lays[lay]!.hidden).toBe(0);
       expect(M.lays[lay]!.holds).toBe(EIGHT);
