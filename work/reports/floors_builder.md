@@ -2,6 +2,22 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 11:40 PM MT, Dec 5: T50 HAND-IN ANEW: agent/world-floors on the landed main 054cb0ea (the stick round), by a merge; the `lanedAt` cast gone; a whole run alone, green.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHAT WAS ASKED: the lead, 10:05 PM MT: "Merge this main into your branch now (a merge, never rebase, never force) and name it in your next mail. ... THE CUT OF T50 is no later than 12:45 AM MT: what stands handed in by then as ONE sha that holds this main rides ... If a test of yours lays a view of 1.00 by a typed number, or reads the side he faces to know where a forward weapon strikes, one line to me before the cut."
+- WHAT IT HOLDS, a line a thing:
+  - a4c5d9aa647af5f85b5b0a2d577094f300918571: `src/world/floors/raised.ts`: the cast `WorldItem & { lanedAt? }` and its helper are gone; the block reads `item.lanedAt`, the contract's own word (src/contracts/world.ts, on main since T49). `tests/world/floors/raised.test.ts`: the test's type takes `'lanedAt'` from WorldItem itself. No rule and no picture moves by it.
+  - f76e190a52a8cb77141cf9af3f5b06788b8f8574: the merge of a4c5d9aa with main 054cb0eab64119687111e5304adfd9751b198574 (20 files of main, none of the floors; src/data/MANIFEST.json does not move).
+  - on top of it this report block alone.
+- MEASURED ON a4c5d9aa (on main bb9f84f1), THE WHOLE RUN ALONE (nothing beside it on my machine, 9:09 PM to 10:24 PM MT): tsc 0, no line; the quick set (tests/world/floors, tests/no-clock.test.ts, tests/sim/cards/outside-rides.test.ts, tests/data/assets-rows.test.ts) 15 files, 204 tests passed; `npm run art` 0; `nice -n 15 npm test`: 1,452 files passed, 0 failed; 23,501 tests passed, 0 failed, 102 skipped, 8 expected fail, 15 todo (4,284 s); `nice -n 15 npm run build` 0.
+- MEASURED ON f76e190a (the merge, main 054cb0ea), THE WHOLE RUN ALONE (nothing beside it on my machine, 10:25 PM to 11:39 PM MT): `nice -n 10 npx tsc --noEmit -p .` 0, no line (before the run); `npm run art` 0; `nice -n 15 npm test`: 1,459 files passed, 0 failed; 23,559 tests passed, 0 failed, 102 skipped, 10 expected fail, 15 todo (4,225 s); `nice -n 15 npm run build` 0. `public/assets/la1` put back by `git checkout` after each run; the tree clean. Free space after: 5.1 GB.
+- THE TWO QUESTIONS OF THE LEAD, READ BY `rg` OVER tests/world/floors AND src/world/floors (read, not held by a test): no test of mine lays a view of 1.00 by a typed number (the one bed, dev/courtyard-ride.ts, gives the contract's ZOOM_NONE by name); no test and no file of mine reads the side he faces to know where a forward weapon strikes (dev/block.ts writes `rider.facing` into a still's FACTS and reads nothing from it; the ring's wall mirrors a piece by the ITEM's own facing, not the rider's).
+- NOT MEASURED: the tests at field_zoom_start 0.75 on this merge (measured at 0.75 on 67320406 alone: the quick set, 15 files, 204 passed); no still made again.
+- PICKS: 11, none new. TAKES: none made.
+- NOT DONE: O1671 and the forty-third sheet again (once the scene's rev is on main); the sheet of the Gargoyle lifted (on the lead's word); the still of a pillar against a crowd AT the closer view by a ring of its own, with the data's move (T50's trial records the stored rides anew: mine ride no committed replay; the stills' ring is owed in that round).
+
 ## 9:07 PM MT, Dec 5: THE CLOSER VIEW, my one row: tests/world/floors/courtyard.test.ts holds at field_zoom_start 0.75 and at 1.00; the still's ride lays its bed at the view of 1.00 by name.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
