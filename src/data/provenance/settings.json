@@ -5835,14 +5835,14 @@
     }
   },
   "field_zoom_start": {
-    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
-    "heading": "## The settings",
+    "file": "kit/addenda/035-the-start-value-is-three-quarters.md",
+    "heading": "## The setting",
     "line": 11,
     "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
     "source": "addendum",
     "where": {
       "file": "pipeline/addenda.where.tsv",
-      "line": 7
+      "line": 10
     }
   },
   "field_zoom_start_choices": {

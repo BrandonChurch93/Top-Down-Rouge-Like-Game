@@ -2632,8 +2632,8 @@
   "field_zoom_start": {
     "kind": "number",
     "parsed": true,
-    "raw": "1.00",
-    "value": 1
+    "raw": "0.75",
+    "value": 0.75
   },
   "field_zoom_start_choices": {
     "kind": "list",

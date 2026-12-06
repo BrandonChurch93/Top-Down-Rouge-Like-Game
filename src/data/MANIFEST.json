@@ -8,7 +8,19 @@
       "kit/addenda/030-the-chests-show.md",
       "kit/addenda/031-the-fields-view-starts-closer.md",
       "kit/addenda/032-the-start-values-a-ride-may-carry.md",
-      "kit/addenda/034-the-review-copy-opens-closer.md"
+      "kit/addenda/034-the-review-copy-opens-closer.md",
+      "kit/addenda/035-the-start-value-is-three-quarters.md"
+    ],
+    "addendaSetAnew": [
+      {
+        "by": {
+          "file": "kit/addenda/035-the-start-value-is-three-quarters.md",
+          "line": 11
+        },
+        "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+        "line": 11,
+        "name": "field_zoom_start"
+      }
     ],
     "attackCards": {
       "behaviours": 41,
@@ -109,7 +121,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 69,
+    "planFilesRead": 70,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -148,9 +160,10 @@
       "kit/addenda/018-the-knights-room-above-a-ring.md": 1,
       "kit/addenda/028-the-largest-side-of-a-shipped-picture.md": 1,
       "kit/addenda/030-the-chests-show.md": 2,
-      "kit/addenda/031-the-fields-view-starts-closer.md": 7,
+      "kit/addenda/031-the-fields-view-starts-closer.md": 6,
       "kit/addenda/032-the-start-values-a-ride-may-carry.md": 1,
-      "kit/addenda/034-the-review-copy-opens-closer.md": 1
+      "kit/addenda/034-the-review-copy-opens-closer.md": 1,
+      "kit/addenda/035-the-start-value-is-three-quarters.md": 1
     },
     "settingsFromAddenda": 23,
     "settingsFromProse": 158,
@@ -310,7 +323,7 @@
       "views": 54
     }
   },
-  "dataSetHash": "1979bb2f70aea059a79e12b371797ad6b9b0113bda0c37e1e22b81eb9a2c62e0",
+  "dataSetHash": "01421f6c143555108bbe3574a64ead9a12a4a104be5d84371ebd6efbddcab7e7",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -363,7 +376,7 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "e94b8949af06a4fdb10f51cd85326985e844072fafdf8650e8c611b65244ac29",
+    "provenance/settings.json": "4f20d89a018b4bb53822a6846d0b8020852e7f23a84dd1d4a9114f7a787578fc",
     "provenance/sound-ends.json": "e3b00f69c8ac909c71fc1a1d70b30153848811c466e80a63a8ac664b05302455",
     "provenance/sound-triggers.json": "1948f78befd898d3e4697ccb137de3b04816aa8903728de269b4dc0ee90edd43",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
@@ -374,7 +387,7 @@
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "e8e9639fcd1e2f0a7d18ae40a8d88415f70cb9a94f305f2902f30038cbf43639",
+    "settings.json": "fc61fbe41d428711e485a783d6056c4db8a22783948b0ea09574e1e01ffcd801",
     "sound-ends.json": "213c94c81e00c782ad8564eea6b08bc958c74c0ededfb5f71799edf9a12c235c",
     "sound-triggers.json": "ef06c461202ca98a29371d4439ec8bcdfc5d6fc6f5ca01c44c3d38e909ef810b",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -404,7 +417,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "cf5fcca32114b7e22b6b0ccaaf4e484131b930cee21b4db341f225eacfd88fb5",
+  "provenanceHash": "630d8b7f6d056659fb7733494c367388631838fea035b920418fa8d7662fe5b1",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -700,6 +713,11 @@
       "atPlanCommit": false,
       "bytes": 4834,
       "sha256": "07be2e0d9cfa19c3cf96f923909d6d58baf959f4644b33ebe0061e6042ae0ffa"
+    },
+    "kit/addenda/035-the-start-value-is-three-quarters.md": {
+      "atPlanCommit": false,
+      "bytes": 6636,
+      "sha256": "bb4cd88af96be40bd62638d8f4998f1f973a71ff8ae7de8abe47bb82d73b645d"
     },
     "references/kit/kit_parts.json": {
       "atPlanCommit": true,
