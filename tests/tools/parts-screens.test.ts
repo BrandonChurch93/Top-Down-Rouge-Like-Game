@@ -13,9 +13,13 @@
 // nobody and is counted on neither side; a screen none of whose files lists a piece is said so and stays a
 // stand-in (nothing is held painted of it).
 // WHAT THE REGISTER DRAWS BY CODE (its `by_code` rows: a bar's fill, a dashed slot, a drawn sign; the painter
-// asks codeOf only where lay has no picture, src/ui/paint.ts): by the rule as the lead wrote it such a piece is
-// no painted piece of the pack, and a screen that lists one is not built. The table counts them in a column of
-// their own, apart from the pieces no row of the register draws at all, so that the two are never read as one.
+// asks codeOf only where lay has no picture, src/ui/paint.ts). RULED by the lead (mail of Dec 6, 2026, 1:37 AM
+// MT, points 2 and 3): such a piece counts as a painted piece only when its row is judged final in the register
+// by his look; a row not judged counts as not built. The head names THREE NUMBERS, never one sum: the screens
+// built; the screens that fail by not-judged by-code rows alone, with the rows and the number of pieces; the
+// screens that fail otherwise. When a row is judged the register says so and the count moves by itself.
+// PICK (the mapper's; the mail names no word): judged final is a `status` of FINAL_STATUSES of the script, the
+// two words of the register that say the lead looked and kept the row; a row that carries no status is not judged.
 // The table is committed as parts/SCREENS.md and held equal to what is read here. A state moves by
 // `npm run parts -- --state` alone; this file says the line.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -32,7 +36,7 @@ import { nameOf, words } from '../../src/ui/words';
 import { layoutsOf, screenFolders } from '../ui/fit/walk';
 
 // The script is plain .mjs: its shapes are read here as they come.
-const { REGISTER_FILE, RULED, SCREENS_FILE, SCREENS_HEAD, notRuled, stateCommand } = script as any;
+const { FINAL_STATUSES, REGISTER_FILE, RULED, SCREENS_FILE, SCREENS_HEAD, SCREENS_NUMBERS, notRuled, ruleLines, stateCommand } = script as any;
 
 // The time limit of this file's tests is a named number of its own: every carried file is composed once.
 const OWN_LIMIT_MS = 300_000;
@@ -70,10 +74,14 @@ const has = (part: string): boolean => COMMITTED.parts[part] !== undefined;
 const inSite = new Map<string, boolean>();
 const there = (address: string): boolean => { if (!inSite.has(address)) inSite.set(address, existsSync(join(root, 'public', address))); return inSite.get(address)!; };
 
-interface Read { id: string; files: number; listed: number; painted: number; byCode: number; lacking: Map<string, number> }
+/** The word of a by-code row on how far it is judged, as the register carries it. */
+const statusOf = (row: object): string => (row as { status?: string }).status ?? 'no status';
+const final = (row: object): boolean => (FINAL_STATUSES as string[]).includes(statusOf(row));
+
+interface Read { id: string; files: number; listed: number; painted: number; byCode: number; open: Map<string, number>; lacking: Map<string, number> }
 /** One screen, every carried file of it composed in its own window. */
 function read(id: string): Read {
-  const out: Read = { id, files: 0, listed: 0, painted: 0, byCode: 0, lacking: new Map() };
+  const out: Read = { id, files: 0, listed: 0, painted: 0, byCode: 0, open: new Map(), lacking: new Map() };
   if (!screenFolders().includes(id)) return out;
   for (const held of layoutsOf(id)) {
     const file = held.file as LayoutFile;
@@ -88,9 +96,11 @@ function read(id: string): Read {
         const laid = lay(COMMITTED, piece as never, rect as never) as { kind: string; address?: string };
         if (laid.kind !== 'stand_in' && laid.address !== undefined && there(laid.address)) out.painted += 1;
         else {
-          const coded = codeOf(COMMITTED, piece as never) !== null;
-          if (coded) out.byCode += 1;
-          const name = `${piece.state !== undefined ? `${piece.part} (${piece.state})` : piece.part}${coded ? ', by code' : ''}`;
+          const coded = codeOf(COMMITTED, piece as never);
+          // A piece its by-code row draws is a painted piece when the row is judged final, and only then.
+          if (coded !== null && final(coded.row)) { out.painted += 1; continue; }
+          if (coded !== null) { out.byCode += 1; out.open.set(coded.name, (out.open.get(coded.name) ?? 0) + 1); }
+          const name = `${piece.state !== undefined ? `${piece.part} (${piece.state})` : piece.part}${coded !== null ? `, by code, ${statusOf(coded.row)}` : ''}`;
           out.lacking.set(name, (out.lacking.get(name) ?? 0) + 1);
         }
       }
@@ -101,8 +111,22 @@ function read(id: string): Read {
 const reads = screens.map((p) => read(p.id));
 const built = (r: Read): boolean => r.listed > 0 && r.painted === r.listed;
 const why = (r: Read): string => (r.files === 0 ? 'no carried file' : r.listed === 0 ? 'no file of it lists a piece' : `${r.listed - r.painted} of ${r.listed} listed pieces are not painted pieces`);
-/** Every listed piece is a painted piece or one the register draws by code, and one at least is by code. */
+/** Every listed piece is a painted piece or one a by-code row not judged final draws, and one at least is such. */
 const butByCode = (r: Read): boolean => r.listed > 0 && r.byCode > 0 && r.painted + r.byCode === r.listed;
+const otherwise = (r: Read): boolean => !built(r) && !butByCode(r);
+
+/** The three numbers of the head, each by name, never one sum. */
+function numbers(): string {
+  const rows = new Map<string, number>();
+  for (const r of reads.filter(butByCode)) for (const [name, n] of r.open) rows.set(name, (rows.get(name) ?? 0) + n);
+  const row = (name: string): string => `${name} (${statusOf(COMMITTED.by_code?.[name] ?? {})}) ${rows.get(name)} pieces`;
+  return [
+    `${SCREENS_NUMBERS} of ${reads.length} screens.`,
+    `ONE, built: ${reads.filter(built).length}.`,
+    `TWO, not built by by-code rows not judged final alone: ${reads.filter(butByCode).length} (${reads.filter(butByCode).map((r) => r.id).join(', ') || 'none'}); the rows: ${[...rows.keys()].sort().map(row).join(', ') || 'none'}.`,
+    `THREE, not built otherwise: ${reads.filter(otherwise).length} (${reads.filter(otherwise).map((r) => `${r.id}: ${r.files === 0 ? 'no carried file' : r.listed === 0 ? 'no file of it lists a piece' : `${r.listed - r.painted - r.byCode} pieces no row draws`}`).join('; ') || 'none'}).`,
+  ].join(' ');
+}
 
 /** The table as committed: the head's word, then a line a screen. */
 function table(): string {
@@ -112,9 +136,11 @@ function table(): string {
     '',
     SCREENS_HEAD,
     '',
-    `Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. ${reads.length} screens, ${reads.reduce((n, r) => n + r.files, 0)} carried files, ${reads.reduce((n, r) => n + r.listed, 0)} pieces listed, ${reads.reduce((n, r) => n + r.painted, 0)} laid painted; ${reads.reduce((n, r) => n + r.byCode, 0)} drawn by code by the register's own rows (by_code), ${reads.reduce((n, r) => n + r.listed - r.painted - r.byCode, 0)} that no row of the register draws. ${reads.filter(built).length} screens with every listed piece painted; ${reads.filter(butByCode).length} more whose every other piece the register draws by code (not built by the rule: a piece drawn by code is no painted piece of the pack); ${reads.filter((r) => r.listed > 0 && !built(r) && !butByCode(r)).length} that list a piece no row draws; ${reads.filter((r) => r.listed === 0).length} that list none.`,
+    numbers(),
     '',
-    '| Screen | Carried files | Pieces laid painted over pieces listed | Drawn by code (by_code) | No row draws it | By the rule | Not painted, the most first (piece: times) |',
+    `Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. ${reads.length} screens, ${reads.reduce((n, r) => n + r.files, 0)} carried files, ${reads.reduce((n, r) => n + r.listed, 0)} pieces listed, ${reads.reduce((n, r) => n + r.painted, 0)} laid painted; ${reads.reduce((n, r) => n + r.byCode, 0)} drawn by code by rows of the register not judged final (by_code), ${reads.reduce((n, r) => n + r.listed - r.painted - r.byCode, 0)} that no row of the register draws.`,
+    '',
+    '| Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |',
     '| --- | --- | --- | --- | --- | --- | --- |',
     ...reads.map((r) => `| ${r.id} | ${r.files} | ${r.painted} of ${r.listed} | ${r.byCode} | ${r.listed - r.painted - r.byCode} | ${built(r) ? 'every listed piece painted' : why(r)} | ${first(r) || '-'} |`),
     '',
@@ -128,6 +154,15 @@ describe('the parts register and the painted screens', () => {
     expect(notRuled(register).map((s: { kind: string }) => s.kind)).toContain('screen_stand_in');
     expect(SCREENS_HEAD).toContain('every listed piece is a painted piece of the pack');
     expect(SCREENS_HEAD).toContain('says nothing of the lay, the words\' fit or Brandon\'s eye');
+  });
+
+  it('the head names three numbers by name, never one sum, and the count prints them as the table holds them', () => {
+    expect(numbers()).toMatch(/ONE, built: \d+\. TWO, not built by by-code rows not judged final alone: \d+ .*THREE, not built otherwise: \d+ /);
+    expect(reads.filter(built).length + reads.filter(butByCode).length + reads.filter(otherwise).length).toBe(reads.length);
+    expect(ruleLines(register, table())).toContain(`parts: ${numbers()}`);
+    // A row with no word of its own is not judged: nothing is taken final by silence.
+    expect(FINAL_STATUSES).not.toContain('no status');
+    expect(FINAL_STATUSES).not.toContain('not judged');
   });
 
   it('every screen of the register has its folder of carried files, and every file is composed', () => {
