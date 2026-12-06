@@ -6,6 +6,76 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 the ring child and the wallet's whole run (Dec 5, 2026, 6:53 PM MT)
+
+THE WALLET'S WHOLE RUN, MEASURED on `a6caed278db67eb168b0b6c39cdb42aa0c7279ce` (the wallet child, the section
+under this one), `nice -n 15 npm test`, ended 6:17 PM MT: 1,378 test files passed of 1,378; 22,373 tests passed,
+0 failed, 7 expected fail, 101 skipped, 15 todo; 4,168.70 s; exit 0. This file is the only thing the head adds
+over that sha.
+
+THE RING CHILD, on a branch of its own, `agent/screens-2-ring`: ONE child
+`e1160a232fcfa724c04cd9130860c0f7b13524aa` over the trial's head `06dea629de9dc0b458430ffc3a456b318d511d94`
+(the lead's ruling of 5:15 PM MT; a branch of its own is my pick, since the wallet child is not under the trial's
+head). It is NOT under this branch's head. Two files: `tests/ui/binders/results-figures.test.ts` (new) and
+`src/ui/binders/results.ts`. `src/ui/paint.ts`, `src/ui/own-words.ts` and the layouts are not touched.
+
+THE FAULT (mailed 5:13 PM MT; a first-ten-minutes fault by the lead's ruling: the Giant Boar Raider's ring stands
+at 5:00 of the first level of land 1). The moment of a defeat inside a boss's ring (`defeat_boss_ring`, 12
+carried files) is composed with one dash for every figure, so each figure's box is one dash wide and the painter
+drew a ride's TIME, KILLS, LEVEL and each weapon's damage far smaller than composed. Outside the ring a figure
+stood whole unless it had more digits than the files' samples.
+
+RED FIRST, MEASURED at `06dea629` with the test alone: 2 failed, 1 expected fail. Damage: 1,808 of 3,024 figures
+laid narrower than their words, 672 of them in the ring. Stats: 819 tellings over 1,080 values, 332 in the ring.
+The ring's first: the computer, a damage of 10 asks 37.40 units in a box of 22.
+
+OUTSIDE THE RING before the cure, at Text size 100, MEASURED from 1,493 printed lines of that red listing (the
+share is the box over the words; 1.00 is whole): a damage whole up to 99,999, KILLS whole up to 9,999, LEVEL
+whole up to 99, TIME always whole. A damage of six digits at 0.87 (computer, iPad) and 0.89 (phones); of seven
+at 0.70 to 0.72; KILLS of five digits at 0.84, 0.85, 0.86; LEVEL of three digits at 0.70, 0.73, 0.74 and whole on
+the upright phone.
+
+THE CURE, by the gold lines' way (`roomForAmounts`): a figure wider than its box is given the room of its own
+words; a figure its box holds stays as the file has it (so a Victory of ordinary figures is drawn dot for dot as
+before).
+- PICK `roomForDamage` (no line of the plan lays the box; LR363, GAME-PLAN-text.md l.34): a damage after the
+  name on its line, aligned right, grows at its left on halves of a unit, its right edge standing; the name's box
+  gives way by what the file's own gap cannot take and its words then stand on their own lines
+  (`growOwnWords`). A damage under the name, aligned left, grows at its right, to the damage a second at most.
+- PICK `roomForStat` (the carried files): a label and its value on one line keep their middle as a pair; the
+  pair comes no nearer the plate's rule or its right edge than the smaller of the room the file leaves at the
+  rule and half the room it leaves between label and value; what one side cannot take the other takes. A value
+  under its label (the upright phone) grows at its right with its label's box.
+
+GREEN, MEASURED with the test alone on the cure: 2 passed, 1 expected fail. Damage: 0 of 3,024 narrower, 0 edges
+moved, 0 meetings with the name or the damage a second. Stats: 8 tellings left, all of the OWED case.
+MEASURED `nice -n 15 npx vitest run tests/ui tests/app` on the committed files: 237 files passed of 237; 3,075
+tests passed, 0 failed, 1 expected fail, 2 skipped; 661.92 s; exit 0. `npx tsc --noEmit` exit 0.
+`npm run build` exit 0 (3,727 files, 137,091,397 bytes). No whole run of this child (the lead: the round's
+whole run holds it).
+
+OWED:
+- an expected fail in the test: KILLS of five digits on one line at the largest Text size, in the iPad's and the
+  sideways phone's files (the plate has not the room): the composers', the value under its label, T50 (the
+  lead's ruling of 5:15 PM MT);
+- counted in the test's printed line, NOT asserted: 28 cases of a name of one word (Greatsword, Longbow), which
+  no line can break, beside a damage of six or seven digits at the two larger Text sizes; its box gives way and
+  the name is drawn a little smaller (the first: the iPad at the largest Text size, 178.17 units in 175.5). My
+  pick: the composers' (the damage under the name), T50.
+
+THE SHEET (scratch, mailed, not committed: 2,648,324 bytes): before beside after, the four windows at Text size
+100, by the game's own painter in the built page. Defeat inside the ring: land 1's first level, seed 1, a knight
+no one steers kept alive by the rules' test switch until the ring stood, the switch then turned off IN THE STATE
+BY THE SCRIPT (a script's ride, not a player's); on the computer he fell at step 18,762 with TIME 05:00, 1,939
+kills, level 11. Victory: the same ride kept alive to the Clear (`victory_unopened_chests`). PROOF by the sheet's
+script, MEASURED: the ring's pairs differ by 10,483 dots (computer), 20,001 (iPad), 24,014 (sideways phone); on
+the upright phone 0 dots in the first view (its values stand under their labels in a box as wide as the label
+and were whole; its damage rows are under the fold of its list) and 10,152 with the list turned to its end.
+The Victory's pairs: 0 dots differ in each of the four windows.
+
+NOT DONE: no still of a Defeat outside the ring after the cure; no still at the larger Text sizes; the moment's
+damage rows hold no weapon picture and no damage a second (the lead: a row for the app's builder at T50).
+
 ### G2 the wallet: its gold never drawn smaller than its row (the lead's ruling of 3:38 PM MT), ONE child over 395c7979 (Dec 5, 2026, 5:07 PM MT)
 
 THE FAULT (a fault of the first ten minutes; mailed 3:38 PM MT as STATED, MEASURED now by the red test): every
