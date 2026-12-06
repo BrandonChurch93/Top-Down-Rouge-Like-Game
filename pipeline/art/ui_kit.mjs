@@ -368,6 +368,13 @@ export const LAID_BY_CODE = {
   // KIT 53: the two-line name plate of a boss, the kept plate `plate.boss_name` made taller of its own px with its studs at the middle
   // (assets-src/ui-kit/tall/make.py `taller_moved`): laid in the place of `plate.boss_name` where a boss's name takes two lines.
   'plate.boss_name.tall': { screens: ['hud'], what: 'part', by: 'src/ui/compose.ts, where a boss\'s name takes two lines on its plate (the layouts of boss_bar); the lead\'s rule of Dec 6, 2026, 1:50 AM MT, point 4, and his word of 2:05 AM MT' },
+  // KIT 64: the elements' marks, laid by the results' binder in the picture's place of a mutation line's row of the
+  // list "Damage by weapon" (the lead's row of Dec 6, 2026, 7:25 AM MT: "A carry row so that icon.element.<line> ...
+  // is also held where the results list draws"; the second screens helper's mail of 7:34 AM MT: the screens are the
+  // binder's own two, `screens` of src/ui/binders/results.ts, and no other). The Stable's layouts ask the same rows;
+  // these two screens wait for them, so their pictures are held `over` (see HOLDS). A row an element of the kit's
+  // binds: tests/world/kit/ui_kit.element_marks.test.ts holds this list to the register's rows and the binder's screens.
+  ...Object.fromEntries(['blight', 'fire', 'frost', 'holy', 'steel', 'storm'].map((line) => [`icon.element.${line}`, { screens: ['victory', 'defeat'], by: 'src/ui/binders/results.ts bindResults; the lead\'s ruling of Dec 6, 2026, 7:25 AM MT (a)' }])),
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names
@@ -1850,7 +1857,10 @@ export function build(root = ROOT, given = {}) {
   for (const name of Object.keys(LAID_BY_CODE)) {
     const row = parts[name];
     if (!row) { faults.push(`${name}: laid by a binder's code (LAID_BY_CODE), and the kit holds no row of it (bind it in ${SRC}/${BINDS} and run --take)`); continue; }
-    if (asks.get(name).screens.length === 0) row.awaited_by = asks.get(name).awaited;
+    // KIT 64: a name the carried layouts of ONE screen ask and a binder lays by code on OTHERS (the elements' marks:
+    // the Stable's layouts name them, the results' binder lays them) is awaited by those others beside what asks it.
+    const waited = asks.get(name).awaited.filter((screen) => !asks.get(name).screens.includes(screen));
+    if (waited.length > 0) row.awaited_by = waited;
   }
   // A face (`facesOf`) is a row of the register.
   if (asShipped) for (const name of Object.keys(faces)) if (!parts[name]) faults.push(`${name}: ${SRC}/${FACES} gives it a face, and the register holds no row of it`);
