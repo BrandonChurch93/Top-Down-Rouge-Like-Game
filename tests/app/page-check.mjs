@@ -1166,6 +1166,14 @@ try {
     // The shared pack (src/app/world.ts `WorldDoor.common`): asked for when the Title stands, on a door that has the word.
     const commonBefore = others.filter((o) => o.url.includes('assets/common/') && o.after < first);
     console.log(`page-check: NOTE  parts: of the shared pack ${commonBefore.length} files were asked for before the last of the Title's own pictures${commonBefore.length > 0 ? ' (OWED: the door of this tree asks at its install; its word `common` moves it behind the Title)' : ''}; other files of the site's assets asked for by then: ${others.filter((o) => o.after < first && !o.url.includes('assets/common/')).map((o) => o.url.split('/').pop()).join(', ').slice(0, 600)}`);
+    // THE LAYOUTS OF THE TOP BARS BY FAMILY AND TEXT SIZE (the same ruling, (3): "132 layouts, 1.02 megabytes; one
+    // window needs 11"; src/ui/hud-top.ts): of the files of the boss's bar's layouts and the HUD's own, those
+    // asked for before the Title stood are this window's family's at the page's Text size, and no other's.
+    const family = await run(() => window.game.layout().family);
+    const barFiles = others.filter((o) => o.after <= first).map((o) => o.url.split('/').pop()).filter((file) => /^(bar_[a-z_]+|hud_wave)_(computer|ipad|sideways_phone|upright_phone)(_t\d+)?-[^.]*\.js$/.test(file));
+    const notMine = barFiles.filter((file) => !new RegExp(`^(bar_[a-z_]+|hud_wave)_${family}-[^.]*\\.js$`).test(file));
+    say(typeof family === 'string' && barFiles.length > 0 && notMine.length === 0,
+      `parts: of the layouts of the top bars ${barFiles.length} were asked for before the Title stood (${bytesOf(barFiles.map((file) => `assets/${file}`))} bytes), each of the ${family} at the page's Text size; of another family or size: ${notMine.length}${notMine.length ? ` (${notMine.slice(0, 4).join(', ')} ...)` : ''}`);
     const SAMPLED = 30;
     const held = await frames(SAMPLED);
     say(Array.isArray(held) && held.length === SAMPLED && held.every((f) => f.screen === 'title' && f.controls > 0 && f.laid.startsWith('title/') && f.whole === false && f.come === first),
