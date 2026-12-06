@@ -17,7 +17,7 @@ import type { RemoveHow } from '../../../../src/sim/contract/modules';
 import { eliteCards, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { makeBed } from '../driver';
 import type { Bed } from '../driver';
-import { idByName } from './bed';
+import { atWindowItself, idByName } from './bed';
 
 /** The time limit of each test of this file, its own: a bed of the real enemies module is stepped. */
 const LIMIT_MS = 240_000;
@@ -28,7 +28,7 @@ const RUSH = 'Twin-Blade Rush, Dread Champion';
 const HOWS: readonly RemoveHow[] = ['clearedOnScreen', 'silent', 'withdrawn', 'faded'];
 
 const veteran = (): Bed => {
-  const bed = makeBed();
+  const bed = atWindowItself(makeBed());
   bed.state.meta.level = { ...bed.state.meta.level, level: bed.data.number('elite_veteran_from_level') };
   return bed;
 };
@@ -92,7 +92,7 @@ describe('Ashen Finality is skipped when a Level 6 Dread Champion leaves without
   }, LIMIT_MS);
 
   it('a plain Champion (below the veterans\' level) shows none by any way, the kill among them', () => {
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     expect(bed.state.meta.level.level).toBeLessThan(bed.data.number('elite_veteran_from_level'));
     HOWS.forEach((how, i) => bed.modules.enemies.remove(bed.state, bed.ctx, put(bed, i).id, how));
     bed.modules.enemies.kill(bed.state, bed.ctx, put(bed, HOWS.length).id, null);

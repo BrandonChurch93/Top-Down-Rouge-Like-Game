@@ -15,7 +15,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_BLOCK, CHARGE_ARMED } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, rideLevel } from './run';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
 const TEST_MS = 60_000;
@@ -70,7 +70,7 @@ describe('the Unbroken Charge\'s shield: the seam `block`', () => {
   it('on the tick of the fusion\'s beat `block`: one item at the knight\'s shown place, the angle his facing, t 0, the slot and the form of the beat', () => {
     for (const facing of [1, -1] as const) {
       const b = bed();
-      b.state.rider.facing = facing;
+      rideLevel(b.state, facing);
       b.step(() => [beat(b.state, CHARGE_LOOK, 'block')]);
       const got = b.shield();
       expect(got.length).toBe(1);
@@ -123,7 +123,7 @@ describe('the Unbroken Charge\'s shield: the seam `block`', () => {
     const r = b.state.rider;
     r.prev = { ...r.pos };
     r.pos = { x: r.pos.x + aLength(b.state), y: r.pos.y - aLength(b.state) };
-    r.facing = -1;
+    rideLevel(b.state, -1);
     b.step();
     const got = b.shield();
     expect(got.length).toBe(1);
@@ -161,7 +161,7 @@ describe('the Unbroken Charge\'s shield: the seam `armed`, the scene\'s side', (
     for (const facing of [1, -1] as const) {
       const b = bed();
       const r = b.state.rider;
-      r.facing = facing;
+      rideLevel(b.state, facing);
       b.state.shapes = [armedShape(b.state, 1)];
       b.model.tick(b.state, NONE);
       // He rides on a length; the rules lay the shield where he is on the new tick.

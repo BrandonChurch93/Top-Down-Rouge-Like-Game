@@ -8,6 +8,16 @@
 // in them (the lead's rulings of Dec 5, 2026, 4:17 and 4:34 AM MT). So an attack has no key of its own: its
 // tell, its strike and its recovery are a body key and an angle of the bow, read below from the card's poses.
 //
+// HIS STRONGER FORM (the card, l.48: "Dread Brigand Quarrelmaster, EN9-2. The doubled crossbow is the cue";
+// l.70, its pictures; the approved picture is EN9-2): the item says it by its picture (src/contracts/world.ts,
+// WorldItem.picture: "A boss that is no lord: 2 in its stronger form"). The part holds the doubled bow as a
+// second level layer with its crank's turn and a second layer of a steep aim down, and the death and the
+// Reload again as whole keys with the doubled bow in them; the body keys under the layers are the plain
+// form's own. PICK (l.70 asks "the full set (movement, rest, flinch, entry)" and the Bolt Wall of the doubled
+// bow; EN9-2 wears the plain form's hood, mantle, quiver and boots): no body key is painted twice, the bow
+// alone tells the form. To undo: body keys of its own in the part, and their names in `layOf`. The painter
+// (./layered.ts, strongerLaid) lays the stronger form's pictures over the poses `layOf` gives.
+//
 // The item says (src/scenes/level/model.ts): `state`, the word of the role's bag (start, tell, strike,
 // recovery, rest, opening, beat) or the fight's (entry); `stateSince`, `until`; `card`, the code of the card
 // played; `angle`, the bag's aim on every tick (the scene's builder's word of 4:19 AM MT).
@@ -23,7 +33,7 @@ import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
 import { BIG_SHARES, even } from './big';
 import { cardAttack, need } from './cards';
 import type { Laid, LayeredBody, LayeredPart, Layers } from './layered';
-import { BRACE_FRAME, layersOf } from './layered';
+import { BRACE_FRAME, STRONGER_DOWN_FRAME, STRONGER_KEY, layersOf } from './layered';
 import type { PartName } from './plan';
 import { bigTimes, bossMovePoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from './plan';
 
@@ -214,6 +224,17 @@ export function quarrelmasterBody(part: PartName & LayeredPart = QUARRELMASTER_P
   // the keys the poses stand on must be the part's
   for (const [clip, least] of [['move', 1], ['rest', 2], ['flinch', 1], ['entry', 3], ['brace', 1], ['bow', 1], ['bowdown', 1], ['hood', 1]] as const) {
     if (n(clip) < least) throw new Error(`The part ${part} holds ${n(clip)} keys of the clip ${clip}; the Quarrelmaster's poses stand on ${least}`);
+  }
+  // his stronger form, where the part holds it: a whole key for every whole key of the plain form, and every frame its layers name
+  if (l.stronger) {
+    for (const clip of ['death', 'open'] as const) {
+      if (n(STRONGER_KEY + clip) !== n(clip)) throw new Error(`The part ${part} holds ${n(STRONGER_KEY + clip)} keys of the clip ${STRONGER_KEY}${clip}; the stronger form stands on the plain form's ${n(clip)}`);
+    }
+    const held = new Set<string>();
+    for (const [clip, count] of Object.entries(keys.clips)) for (let i = 1; i <= count; i++) held.add(`${clip}-${i}`);
+    for (const frame of [...l.stronger.crankTurn, STRONGER_DOWN_FRAME]) {
+      if (!held.has(frame)) throw new Error(`The part ${part} holds no frame ${frame}, which its stronger form's layers name`);
+    }
   }
   const poses = (tell: number) => (clip: string): number => (clip.endsWith('-tell') ? tell : clip.endsWith('-strike') ? STRIKE_POSES : RECOVERY_POSES);
   const card = (word: keyof typeof CODES, c: { name: string; tellS: number; recoveryS: number }, strikeS: number, tell = TELL_POSES): BigAttack =>

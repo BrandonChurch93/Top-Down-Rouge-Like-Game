@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LEDGER, ledgerText, measure } from '../../src/app/doorways/picture-memory.mjs';
-import { FORECAST, KINDS, MEASURED, UNKNOWN, forecastLines, forecastOfLand, lookOf, planOfLand } from '../../src/app/doorways/picture-forecast.mjs';
+import { FORECAST, KINDS, MEASURED, TOUGHER_LINE, UNKNOWN, forecastLines, forecastOfLand, lookOf, planOfLand } from '../../src/app/doorways/picture-forecast.mjs';
 
 // The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on
 // the runner's default): this file reads a pack and the carried data.
@@ -113,6 +113,41 @@ describe('the forecast of a land whole in the ledger of picture memory', () => {
     expect(f.whole.sheets).toEqual({ low: Math.round(frames / f.fill), high: Math.round(frames / f.fill) });
   }, OWN_MS);
 
+  it('a regular\'s tougher form is a body of the plan\'s list of a kind of its own: found in a pack by the regular\'s look and form and a picture further than the plain row\'s, forecast from the regulars where no pack holds one', () => {
+    // RULED (the lead's mail of Dec 5, 2026, 3:31 PM MT: "the two tougher parts say the REGULARS form in the
+    // tougher tiers picture"; the knight's painter's yes of 3:39 PM MT to the word: "a kind of its own, found by
+    // look, form `regular` and a `picture` further than the plain row's"). The made rows' pictures are this
+    // file's own numbers: the plain row carries no word, the further one a number over any first.
+    const further = 7;
+    const tough = (name: string, lengthL: number) => body(name, 'tougherForm', lengthL);
+    const listed = { ...plan, bodies: [...plan.bodies, tough('Ant', 1), tough('Bee', 2)] };
+    const at = (g: ReturnType<typeof forecastOfLand>, name: string, kind: string) => g.bodies.find((b) => b.name === name && b.kind === kind)!;
+    // No pack holds one: both are forecast from the regulars (the Ant: 3 frames, a half of its square), each at its own drawn length.
+    const none = forecastOfLand(pack, listed);
+    expect(at(none, 'Ant', 'tougherForm')).toMatchObject({ label: FORECAST, frames: 3, low: 600, high: 600, like: ['Ant'] });
+    expect(at(none, 'Bee', 'tougherForm')).toMatchObject({ label: FORECAST, frames: 3, low: 2400, high: 2400, like: ['Ant'] });
+    // They stand in the land's own pack, beside the plain forms (pipeline/art/PACK.md l.150; the lead's yes of 3:27 PM MT: "both in the land whole").
+    expect(none.land.frames).toEqual({ low: f.land.frames.low + 3000, high: f.land.frames.high + 3000 });
+    // A pack that holds the Ant's, its row laid BEFORE the plain one's: the tougher form is MEASURED by its own
+    // part, the plain form by its own, and the Bee's is forecast from the Ant's tougher form (one frame, its whole square).
+    const row = { kind: 'enemy', look: 'enemy_zz_ant', form: 'regular', part: 'body-zz-ant-tougher', picture: further };
+    const held = { ...pack, parts: { ...pack.parts, 'body-zz-ant-tougher': { sizeL: 1 } }, frames: { ...pack.frames, 'body-zz-ant-tougher/move-1': frame(10, 10) }, looks: [row, ...pack.looks] };
+    const one = forecastOfLand(held, listed);
+    expect(at(one, 'Ant', 'tougherForm')).toMatchObject({ label: MEASURED, frames: 1, low: 400, high: 400, part: 'body-zz-ant-tougher' });
+    expect(at(one, 'Ant', 'regular')).toMatchObject({ label: MEASURED, frames: 3, low: 600, high: 600, part: 'body-zz-ant' });
+    expect(at(one, 'Bee', 'tougherForm')).toMatchObject({ label: FORECAST, frames: 1, low: 1600, high: 1600, like: ['Ant'] });
+    expect(at(one, 'Bee', 'regular')).toMatchObject({ label: FORECAST, frames: 3, low: 2400, high: 2400, like: ['Ant'] });
+    expect(one.unlisted.parts).toEqual([]);
+    // THE OTHER END: a plan's list without the kind leaves that part among the unlisted, and the plain form is still its own part's.
+    const short = forecastOfLand(held, plan);
+    expect(short.unlisted.parts).toEqual(['body-zz-ant-tougher']);
+    expect(at(short, 'Ant', 'regular')).toMatchObject({ label: MEASURED, part: 'body-zz-ant' });
+    // A pack whose only row of the look and form carries a picture holds the plain form by it, and no tougher one.
+    const lone = { ...pack, looks: pack.looks.map((l) => (l.part === 'body-zz-ant' ? { ...l, picture: further } : l)) };
+    expect(at(forecastOfLand(lone, listed), 'Ant', 'regular')).toMatchObject({ label: MEASURED, part: 'body-zz-ant' });
+    expect(at(forecastOfLand(lone, listed), 'Ant', 'tougherForm')).toMatchObject({ label: FORECAST });
+  }, OWN_MS);
+
   it('by level: the land\'s own pack keeps the ground, the regulars and the elite forms; each boss, giant and the lord is loaded with the levels that name it', () => {
     const land = 1600 + 600 + 800 + 2400 + 800;
     expect(f.land.frames).toEqual({ low: land, high: land });
@@ -181,6 +216,16 @@ describe('the forecast of a land whole in the ledger of picture memory', () => {
     // A regular no slot names has no elite form in the plan: it stands in no pack and in no sum.
     const unnamed = names('regular').filter((name) => !formed.includes(name));
     for (const name of unnamed) expect(p.bodies.some((b) => b.name === name && b.kind === 'eliteForm'), name).toBe(false);
+    // The tougher forms (game-plan/GAME-PLAN-systems.md l.453: "the tougher tier from level 6. The roster file owns
+    // which"): every regular whose row of the roster holds a line that begins with the roster's word, drawn as
+    // long as its regular, and no other body; a roster without the line gives none.
+    type Row = { name: string; lines?: Record<string, unknown> };
+    const tiered = (rosters.lands[0].bodies as Row[]).filter((b) => Object.keys(b.lines ?? {}).some((line) => line.startsWith(TOUGHER_LINE))).map((b) => b.name);
+    expect(names('tougherForm').length).toBeGreaterThan(0);
+    expect([...names('tougherForm')].sort()).toEqual(tiered.filter((name) => names('regular').includes(name)).sort());
+    for (const b of p.bodies.filter((x) => x.kind === 'tougherForm')) expect(b.lengthL, b.name).toBe(p.bodies.find((x) => x.kind === 'regular' && x.name === b.name)!.lengthL);
+    const bare = { lands: rosters.lands.map((l: { bodies: Row[] }) => ({ ...l, bodies: l.bodies.map((b) => ({ ...b, lines: Object.fromEntries(Object.entries(b.lines ?? {}).filter(([line]) => !line.startsWith(TOUGHER_LINE))) })) })) };
+    expect(planOfLand(code, { rosters: bare, levels, table, slots }).bodies.some((b) => b.kind === 'tougherForm')).toBe(false);
     // The red control: slots that name one letter give one form; a letter whose body is no regular of the roster is refused aloud.
     const one = { tables: [{ header: letters.header, rows: [[letters.rows[0]![0]!, ...letters.rows[0]!.slice(1).map(() => asked[0]!)]] }, byLand] };
     expect(planOfLand(code, { rosters, levels, table, slots: one }).bodies.filter((b) => b.kind === 'eliteForm').map((b) => b.name)).toEqual([formed[0]]);

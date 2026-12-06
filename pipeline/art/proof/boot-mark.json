@@ -2,7 +2,7 @@
  "browser": "Chromium 156.0.8078.48",
  "drawing": "software (SwiftShader)",
  "rate": 1500000,
- "said": 379,
+ "said": 381,
  "marks": [
   {
    "window": "wide",
@@ -13,7 +13,7 @@
      "width": 1920,
      "height": 1080,
      "colours": 9,
-     "fill": 646,
+     "fill": 556,
      "seen": {
       "mark": true,
       "track": {
@@ -25,10 +25,10 @@
       "fill": {
        "x": 565.3125,
        "y": 536.75,
-       "width": 106.21875,
+       "width": 93.21875,
        "height": 6.5
       },
-      "set": "13.4565%"
+      "set": "11.811%"
      }
     },
     {
@@ -36,7 +36,7 @@
      "width": 1920,
      "height": 1080,
      "colours": 9,
-     "fill": 2368,
+     "fill": 2296,
      "seen": {
       "mark": true,
       "track": {
@@ -48,18 +48,18 @@
       "fill": {
        "x": 565.3125,
        "y": 536.75,
-       "width": 397.796875,
+       "width": 385.359375,
        "height": 6.5
       },
-      "set": "50.3958%"
+      "set": "48.8189%"
      }
     }
    ],
    "title": {
-    "ms": 24982,
-    "files": 381,
-    "bytes": 39815687,
-    "said": "379",
+    "ms": 25498,
+    "files": 383,
+    "bytes": 40181815,
+    "said": "381",
     "family": "computer",
     "scale": 1,
     "rideWide": 796,
@@ -80,7 +80,7 @@
      "width": 2048,
      "height": 1536,
      "colours": 11,
-     "fill": 1328,
+     "fill": 1232,
      "seen": {
       "mark": true,
       "track": {
@@ -92,10 +92,10 @@
       "fill": {
        "x": 286.40625,
        "y": 381.640625,
-       "width": 82.140625,
+       "width": 75.78125,
        "height": 4.71875
       },
-      "set": "18.2058%"
+      "set": "16.7979%"
      }
     },
     {
@@ -103,7 +103,7 @@
      "width": 2048,
      "height": 1536,
      "colours": 11,
-     "fill": 3648,
+     "fill": 3616,
      "seen": {
       "mark": true,
       "track": {
@@ -115,18 +115,18 @@
       "fill": {
        "x": 286.40625,
        "y": 381.640625,
-       "width": 228.5625,
+       "width": 227.359375,
        "height": 4.71875
       },
-      "set": "50.6596%"
+      "set": "50.3937%"
      }
     }
    ],
    "title": {
-    "ms": 24702,
-    "files": 381,
-    "bytes": 39760516,
-    "said": "379",
+    "ms": 24899,
+    "files": 383,
+    "bytes": 40126644,
+    "said": "381",
     "family": "ipad",
     "scale": 1,
     "rideWide": 456,
@@ -147,7 +147,7 @@
      "width": 1179,
      "height": 2556,
      "colours": 14,
-     "fill": 2212,
+     "fill": 2068,
      "seen": {
       "mark": true,
       "track": {
@@ -159,10 +159,10 @@
       "fill": {
        "x": 33.40625,
        "y": 423.640625,
-       "width": 61.09375,
+       "width": 56.5,
        "height": 4.71875
       },
-      "set": "18.7335%"
+      "set": "17.3228%"
      }
     },
     {
@@ -170,7 +170,7 @@
      "width": 1179,
      "height": 2556,
      "colours": 14,
-     "fill": 5992,
+     "fill": 5920,
      "seen": {
       "mark": true,
       "track": {
@@ -182,18 +182,18 @@
       "fill": {
        "x": 33.40625,
        "y": 423.640625,
-       "width": 167.8125,
+       "width": 164.375,
        "height": 4.71875
       },
-      "set": "51.4512%"
+      "set": "50.3937%"
      }
     }
    ],
    "title": {
-    "ms": 24525,
-    "files": 381,
-    "bytes": 39658607,
-    "said": "379",
+    "ms": 24806,
+    "files": 383,
+    "bytes": 40024735,
+    "said": "381",
     "family": "upright_phone",
     "scale": 1,
     "rideWide": 331,
@@ -226,10 +226,10 @@
       "fill": {
        "x": 276.90625,
        "y": 194.140625,
-       "width": 51.921875,
+       "width": 50.859375,
        "height": 4.71875
       },
-      "set": "17.4142%"
+      "set": "17.0604%"
      }
     },
     {
@@ -237,7 +237,7 @@
      "width": 2556,
      "height": 1179,
      "colours": 15,
-     "fill": 6854,
+     "fill": 6674,
      "seen": {
       "mark": true,
       "track": {
@@ -249,18 +249,18 @@
       "fill": {
        "x": 276.90625,
        "y": 194.140625,
-       "width": 153.40625,
+       "width": 150.265625,
        "height": 4.71875
       },
-      "set": "51.4512%"
+      "set": "50.3937%"
      }
     }
    ],
    "title": {
-    "ms": 24482,
-    "files": 381,
-    "bytes": 39719649,
-    "said": "379",
+    "ms": 24821,
+    "files": 383,
+    "bytes": 40085777,
+    "said": "381",
     "family": "sideways_phone",
     "scale": 1,
     "rideWide": 303,

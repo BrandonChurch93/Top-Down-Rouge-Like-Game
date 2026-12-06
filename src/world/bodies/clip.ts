@@ -11,7 +11,7 @@
 //   section 5, l.70 to l.72  no picture stands still longer than the hold; in the last tell hold the small
 //                            motion builds and never settles.
 import type { BodyOfPlan, CardTicks, ClipTable, CodeMotion } from './plan';
-import { cardTicks, codeMotionOfRegular, regularClipTable, stepHz } from './plan';
+import { cardTicks, codeMotionOfRegular, gaitSpeedL, regularClipTable, stepHz, sweepClipTable } from './plan';
 import { ticksOf } from '../../sim/contract/ticks';
 import { enemyCardNumber } from '../../data/index';
 
@@ -47,6 +47,19 @@ export interface BodyClips {
   readonly planted: boolean;
   /** A Flier (ENEMIES-behaviours.md l.434): its poses say how high over its ground point it is drawn (`Pose.lift`). */
   readonly aloft: boolean;
+  /**
+   * A body that bursts into a faster gait (a Plunderer's Sprint, game-plan/ENEMIES-behaviours.md l.488): the
+   * move's own keys at that gait's pose rate, shown while its speed is over `aboveL` (L a second). PICK (the
+   * clip table gives a Regular ONE move clip and a pose rate for each gait, l.624; the item says a speed and
+   * no gait): the burst has no key of its own, and it is read off the speed: over the half-way of the two
+   * gaits' speeds, so that a hair of rounding at either gait does not change the clock.
+   */
+  readonly burst?: { readonly clip: Clip; readonly aboveL: number; /** The burst gait's own speed of the plan, L a second (for a proof that plays it). */ readonly speedL: number };
+  /**
+   * A body that flies level through every clip (a sweep's bird, sweepClipsOf): its poses say the flight's
+   * height in every clip and the drop over its death; it never comes down to strike.
+   */
+  readonly level?: boolean;
 }
 
 /** The keys a painter has for a body: how many pictures stand for each clip. */
@@ -102,6 +115,8 @@ export function clipsOf(body: BodyOfPlan, table: ClipTable = regularClipTable(),
   const hz = stepHz();
   const poseRate = table.movePoseRate[body.gait];
   if (poseRate === undefined || !(poseRate > 0)) throw new Error(`The plan's clip table gives no pose rate of the walk at the gait ${body.gait} (${body.name})`);
+  const burstRate = body.burst === undefined ? undefined : table.movePoseRate[body.burst];
+  if (body.burst !== undefined && (burstRate === undefined || !(burstRate > 0))) throw new Error(`The plan's clip table gives no pose rate of the walk at the gait ${body.burst}, the gait of its bursts (${body.name})`);
   const attacks = new Map<string, AttackClips>();
   for (const card of body.cards) {
     const times = cardTicks(card);
@@ -127,6 +142,50 @@ export function clipsOf(body: BodyOfPlan, table: ClipTable = regularClipTable(),
     layered,
     planted: body.heavy,
     aloft: body.flier,
+    ...(body.burst !== undefined && burstRate !== undefined
+      ? { burst: { clip: even('move', table.moveKeys, (table.moveKeys * hz) / burstRate, true), aboveL: (gaitSpeedL(body.gait) + gaitSpeedL(body.burst)) / 2, speedL: gaitSpeedL(body.burst) } }
+      : {}),
+  };
+}
+
+/**
+ * The clips of a sweep's body (game-plan/ENEMIES-behaviours.md l.112 to l.121, the Crow Sweep; plan.ts,
+ * sweepClipTable): the wind-up's keys over the lane's warning, the last held `until release` (l.116) by the
+ * rule of a tell's keys; the strike's keys LOOPED at the card's pose rate for as long as the crossing lasts
+ * (l.117, `loop S1 to S3 across the crossing`: the crossing's time is the locked distance's, no card's); the
+ * recovery's keys over the card's recovery.
+ * PICK (the card names no key of a flock that is in no act, and the rules give a bird an act from the tick its
+ * flock forms, src/sim/enemies/crow.ts): outside an act it beats on the strike's loop, moving or still.
+ * The times of the card as this body's clips keep them: the tell's and the recovery's are the plan's; `strike`
+ * is ONE TURN of the loop, not the crossing's time, which only the rules know.
+ */
+export function sweepClipsOf(body: BodyOfPlan, m: CodeMotion = codeMotionOfRegular()): BodyClips {
+  if (body.sweep === undefined) throw new Error(`The body ${body.name} is the body of no event's card`);
+  const t = sweepClipTable(body.sweep), hz = stepHz();
+  if (!(t.strikePoseRate > 0)) throw new Error(`The card ${t.card} gives no pose rate of its strike's loop`);
+  const tell = ticksOf(t.tellS), recovery = ticksOf(t.recoveryS);
+  const beat = even('strike', t.strikeKeys, (t.strikeKeys * hz) / t.strikePoseRate, true);
+  const attack: AttackClips = {
+    card: t.card,
+    times: { card: t.card, tellS: t.tellS, strikeS: beat.ticks / hz, recoveryS: t.recoveryS, tell, strike: beat.ticks, recovery },
+    windup: tellKeys(t.tellS, tell, t.tellKeys, m),
+    strike: beat,
+    recovery: even('recovery', t.recoveryKeys, recovery),
+  };
+  return {
+    id: body.id,
+    move: beat,
+    idle: beat,
+    arrival: even('arrival', t.arrivalKeys, ticksOf(t.arrivalS)),
+    hit: even('hit', t.hitKeys, ticksOf(t.hitS)),
+    death: even('death', t.deathKeys, ticksOf(t.deathS)),
+    attacks: new Map([[t.card, attack]]),
+    motion: m,
+    rimGoesDark: false,
+    layered: false,
+    planted: false,
+    aloft: false,
+    level: true,
   };
 }
 
@@ -191,6 +250,12 @@ export interface Pose {
    * drawn length: 1 in flight, 0 with its feet on the ground. Absent: a body of the ground.
    */
   readonly lift?: number;
+  /**
+   * Of a body whose flight is not its own drawn length high (a sweep's bird, levelOf): its share of that flight,
+   * 1 in flight and 0 on the ground, by which its shadow wears the strength of a body aloft (regular.ts).
+   * Absent: the lift itself is that share (a Flier).
+   */
+  readonly high?: number;
 }
 
 // ---- easings of the plan (ENEMIES-animation.md l.49): CSS cubic-bezier through (x1, y1), (x2, y2) ----
@@ -305,7 +370,7 @@ export function attackOf(clips: BodyClips, card: string | undefined): AttackClip
  * display frames"; the plan sets the rate of a loop and no line of it sets where in the loop a body begins):
  * the rate is the plan's, the place in the loop is the body's id.
  */
-const APART_SHARE = (Math.sqrt(5) - 1) / 2;
+export const APART_SHARE = (Math.sqrt(5) - 1) / 2;
 
 /** The parts of an elite's last death key: its rim goes dark, then the body goes. A count of parts, not a number of the game. */
 const LAST_KEY_PARTS = 2;
@@ -353,7 +418,7 @@ function travelOf(clips: BodyClips, at: Moment, pose: Pose): { toward?: string; 
 /** The pose of a body at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function poseAt(clips: BodyClips, at: Moment, now: number): Pose {
   const key = keyPose(clips, at, now);
-  const pose = clips.aloft ? flightOf(clips, at, key) : key;
+  const pose = clips.aloft ? flightOf(clips, at, key) : clips.level === true ? levelOf(clips, key) : key;
   return clips.layered ? { ...pose, ...travelOf(clips, at, pose) } : pose;
 }
 
@@ -401,6 +466,34 @@ function flightOf(clips: BodyClips, at: Moment, pose: Pose): Pose {
   }
 }
 
+/**
+ * THE HEIGHT OF A BODY THAT FLIES LEVEL (a sweep's bird: `banking together in level flight`,
+ * game-plan/ENEMIES-rosters.md l.108). The plan gives it no height. THE LEAD'S RULING of Dec 5, 2026, 4:05 PM
+ * MT, 2, on the sheet of both hangs over a lane: `THE HANG: half the drawn length, YES`. It hangs LEVEL_HANG of
+ * its own drawn length over its ground point in every clip (see there why that is no longer the half), and down
+ * evenly to the last key of its death, as a Flier's. `high`: its share of that flight, for its shadow's strength.
+ */
+function levelOf(clips: BodyClips, pose: Pose): Pose {
+  if (pose.clip !== 'death') return { ...pose, lift: LEVEL_HANG, high: 1 };
+  const last = clips.death.starts[clips.death.starts.length - 1]!;
+  const high = last > 0 ? Math.max(1 - pose.t / last, 0) : 0;
+  return { ...pose, lift: LEVEL_HANG * high, high };
+}
+
+/**
+ * How high a body that flies level hangs over its ground point, as a share of its own drawn length. A share of
+ * the plan's length read by name, no length of its own.
+ * THE LEAD RULED THE HALF (Dec 5, 2026, 4:05 PM MT, 2: `THE HANG: half the drawn length, YES`). PICK of the
+ * bodies' painter, marked, Dec 5, 2026, 10:00 PM MT, TO BE RULED: three quarters. At the half a bird that heads
+ * right or left lies with its lower wing over its own shadow, where its dark edge stands against the shadow and
+ * not against the floor, and the outline's judge stops on it (MEASURED, assets-src/body-common/outline-judge.py:
+ * under the gate at one cut of the sideways phone and on the whole floor of all four windows; at three quarters
+ * under it nowhere; both runs' numbers: assets-src/body-la1-carrion-crow-swarm/proof/hang-measures.json, and
+ * tests/world/bodies/sweep.test.ts holds the hang in force to them). The gate's own rule is to mend at the body
+ * (the lead's ruling of Dec 4, 2026, 2:47 PM MT, THE OUTLINE). To undo: this one line.
+ */
+export const LEVEL_HANG = 3 / 4;
+
 /** The key and the code motion of a pose, before any layer's travel. */
 function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad;
@@ -419,8 +512,23 @@ function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
     // it lies and goes: the last key fades to nothing by the clip's end
     return { clip: 'death', key, t, squash: 0, tilt: 0, alpha: 1 - easeInOut(into) };
   }
+  // A body that flies level (a sweep's bird) is in an act its whole life (src/sim/enemies/crow.ts), and the rules
+  // let it be struck in any of them. PICK (the lead's ruling of Dec 5, 2026, 4:05 PM MT, 4, gives it two keys of
+  // a hit; a body of the ground plays no hit over an act, below): it plays its hit's keys over whatever act it
+  // is in, for the hit's own time, knocked off its heading by the lean and with no squash (it is seen from
+  // above: a squash would shorten its wings), and flies on.
+  if (clips.level === true && at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.hit.ticks) {
+    const c = clips.hit, t = now - at.hitAt, back = 1 - easeOut(t / c.ticks);
+    return { clip: 'hit', key: keyAt(c, t), t, squash: 0, tilt: -tilt * back, alpha: 1 };
+  }
   if ((at.state === 'tell' || at.state === 'strike' || at.state === 'recover') && at.until !== undefined) {
     const a = attackOf(clips, at.card);
+    // a strike that loops for as long as the rules hold it (a sweep's crossing) is played by the body's own
+    // clock, each body out of step with its neighbours by its id, and takes no snap of a strike with one end
+    if (a && at.state === 'strike' && a.strike.loop) {
+      const c = a.strike, t = phased(now, at.id, c.ticks);
+      return { clip: 'strike', key: keyAt(c, t), t, squash: 0, tilt: 0, alpha: 1 };
+    }
     if (a) return attackPose(a, at.state, at.until - now, m);
   }
   // PICK (GAME-PLAN-systems.md l.175, a frozen foe `cannot move or attack and still takes damage`; the plan
@@ -434,7 +542,8 @@ function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
     const c = clips.hit, t = now - at.hitAt, back = 1 - easeOut(t / c.ticks);
     return { clip: 'hit', key: keyAt(c, t), t, squash: -sq * back, tilt: -tilt * back, alpha: 1 };
   }
-  if (at.since !== undefined && now - at.since >= 0 && now - at.since < clips.arrival.ticks) {
+  // (a sweep's bird plays no arrival: its card paints 5 / 3 / 3 and no key of one, and it comes on screen in its flight)
+  if (clips.level !== true && at.since !== undefined && now - at.since >= 0 && now - at.since < clips.arrival.ticks) {
     const c = clips.arrival, t = now - at.since, share = t / c.ticks;
     // it lands tall and settles: the stretch is gone by the clip's end
     return { clip: 'arrival', key: keyAt(c, t), t, squash: sq * Math.cos(Math.PI * share) * (1 - share), tilt: 0, alpha: 1 };
@@ -444,8 +553,10 @@ function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
     return { clip: c.name, key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 };
   }
   // the walk: each body out of step with its neighbours by its id, two bobs to a stride of two steps
-  const c = clips.move, t = phased(now, at.id, c.ticks);
-  return { clip: 'move', key: keyAt(c, t), t, squash: sq * (clips.planted ? PLANTED_BOB_SHARE : BREATH_SHARE) * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+  // (a body in a burst plays the same keys by the faster gait's clock: BodyClips.burst)
+  const c = clips.burst !== undefined && at.speed !== undefined && at.speed > clips.burst.aboveL ? clips.burst.clip : clips.move, t = phased(now, at.id, c.ticks);
+  // (the loop's own name is the frame's: a sweep's bird moves on its strike's loop, sweepClipsOf)
+  return { clip: c.name, key: keyAt(c, t), t, squash: sq * (clips.planted ? PLANTED_BOB_SHARE : BREATH_SHARE) * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
 }
 
 /** The name of a pose's frame within its part: `<clip>-<key from 1>`. */

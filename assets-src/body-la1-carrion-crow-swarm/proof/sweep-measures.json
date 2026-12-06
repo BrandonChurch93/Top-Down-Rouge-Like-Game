@@ -1,0 +1,160 @@
+{
+ "tree": "TREE: 5e1cbf2867afb6f851ffa30c8d907fd44dbf218a, no uncommitted file of src/ or assets-src/",
+ "drawnL": 0.55,
+ "radiusL": 0.2,
+ "laneWidthL": 1.4,
+ "sizes": [
+  12,
+  20
+ ],
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "planPx": 44.0,
+   "crowKeysPx": [
+    [
+     49,
+     59
+    ],
+    [
+     49,
+     24
+    ],
+    [
+     49,
+     37
+    ]
+   ],
+   "flockPx": [
+    44,
+    29
+   ],
+   "shadowPx": [
+    44,
+    14
+   ],
+   "lane": {
+    "lengthL": 7,
+    "radiusL": 0.7,
+    "parts": 67,
+    "t": 1,
+    "look": "approved",
+    "edge": "plan"
+   },
+   "floor": {
+    "palest": {
+     "atPx": [
+      200,
+      600
+     ],
+     "luminance": 0.2378834501782155
+    },
+    "darkest": {
+     "atPx": [
+      1200,
+      600
+     ],
+     "luminance": 0.2052997269891692
+    }
+   },
+   "sweep12": {
+    "columns": 3,
+    "ranks": 4,
+    "cellPx": [
+     260,
+     244
+    ]
+   },
+   "sweep20": {
+    "columns": 3,
+    "ranks": 7,
+    "cellPx": [
+     356,
+     244
+    ]
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "planPx": 53.0,
+   "crowKeysPx": [
+    [
+     58,
+     70
+    ],
+    [
+     59,
+     27
+    ],
+    [
+     59,
+     44
+    ]
+   ],
+   "flockPx": [
+    53,
+    35
+   ],
+   "shadowPx": [
+    53,
+    17
+   ],
+   "lane": {
+    "lengthL": 7,
+    "radiusL": 0.7,
+    "parts": 67,
+    "t": 1,
+    "look": "approved",
+    "edge": "plan"
+   },
+   "floor": {
+    "palest": {
+     "atPx": [
+      0,
+      2057
+     ],
+     "luminance": 0.2380443971135877
+    },
+    "darkest": {
+     "atPx": [
+      605,
+      2057
+     ],
+     "luminance": 0.21022618710150615
+    }
+   },
+   "sweep12": {
+    "columns": 3,
+    "ranks": 4,
+    "cellPx": [
+     313,
+     294
+    ]
+   },
+   "sweep20": {
+    "columns": 3,
+    "ranks": 7,
+    "cellPx": [
+     429,
+     294
+    ]
+   }
+  }
+ },
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Carrion Crow-Swarm sweep, one crow a body beside nine a body, the four headings and the two hangs over its lane (main c2535c66, floor of c2535c66), part 1 of 3, at 100 percent - 1697x2617.jpg",
+   "bytes": 1274118
+  },
+  {
+   "sheet": "Dusk Knight - Carrion Crow-Swarm sweep, one crow a body beside nine a body, the four headings and the two hangs over its lane (main c2535c66, floor of c2535c66), part 2 of 3, wide at 300 percent - 2810x5084.jpg",
+   "bytes": 2820627
+  },
+  {
+   "sheet": "Dusk Knight - Carrion Crow-Swarm sweep, one crow a body beside nine a body, the four headings and the two hangs over its lane (main c2535c66, floor of c2535c66), part 3 of 3, wide at 300 percent - 2810x1815.jpg",
+   "bytes": 1296365
+  }
+ ]
+}

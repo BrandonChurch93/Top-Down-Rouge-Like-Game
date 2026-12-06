@@ -67,9 +67,13 @@ function held(list: readonly DrawItem[], now: number, where: string): void {
 describe('the breath\'s second place is the mount\'s muzzle (R112, R122)', () => {
   it('LIVE: at every share between two ticks the breath names the muzzle of the knight\'s item of the same list, as the knight\'s painter answers it; with the knight turned the other way too', () => {
     paintRider();
-    const { state, model } = begin();
+    const { state, model, breath } = begin();
     for (const facing of [1, -1] as const) {
       state.rider.facing = facing;
+      // The breath goes the way he faces, as the rules lay it (src/sim/weapons/mutation.ts, `frost`): since the
+      // lead's word of Dec 5, 2026, 10:08 PM MT it begins by its own direction (aim-way.test.ts), which along
+      // the field's width, to the side he faces, is the muzzle as painted.
+      if (breath.shape.kind === SECTOR) breath.shape.dir = facing > 0 ? 0 : Math.PI;
       state.clock.tick++;
       model.tick(state, []);
       for (const alpha of ALPHAS) held(copy(model.list(state, alpha)), state.clock.tick + alpha, `facing ${facing}, alpha ${alpha}`);
