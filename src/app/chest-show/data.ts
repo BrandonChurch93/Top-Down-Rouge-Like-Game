@@ -1,15 +1,10 @@
 // The data of the chest's show, read by name (kit/addenda/030, rule 2: "the length is read by the row's name
-// from the data of the sounds"; no number is typed and no setting is made for a length).
+// from the data of the sounds"; no number is typed and no setting is made for a length). The fade of the calm
+// frame and the most flashes of a light in one second are the addendum's two settings, read by name too.
 import { settingNumber, settings, soundCues } from '../../data/index';
 import { isLoop } from '../../sound/loops';
 import { cuesOf } from '../../sound/pairing';
 import type { Cue, ShowData } from './index';
-
-/**
- * STAND-IN, RED FIRST (the lead's word of Dec 5, 2026, 2:29 PM MT): nothing is handed in any more, and the two
- * settings of the addendum are not read yet, so the fade and the most flashes are no number.
- */
-const NOT_READ = Number.NaN;
 
 /**
  * The one cue a sender's words fire.
@@ -40,7 +35,7 @@ export function showData(): ShowData {
     },
     loops: (cue) => isLoop(cueOf(cue)),
     inputDelayS: settingNumber('card_input_delay_s'),
-    fadeS: NOT_READ,
-    flashesMost: NOT_READ,
+    fadeS: settingNumber('chest_reduce_motion_fade_s'),
+    flashesMost: settingNumber('chest_flashes_most_per_s'),
   };
 }

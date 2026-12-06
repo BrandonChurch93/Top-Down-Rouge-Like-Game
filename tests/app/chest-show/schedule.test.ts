@@ -395,7 +395,8 @@ describe('Reduce Motion turned on in mid show (rules 10 and 11)', () => {
         const s = plain(count, { ready: true, chosen: 'notNow', reduceMotion: true, reduceMotionAt: at });
         expect(names(s).includes('calm')).toBe(false);
         expect(s.steps).toBe(at);
-        expect(s.cut!.cues).toEqual([]);
+        // A count that ran is cut by its own word; where none ran nothing is sent.
+        expect(s.cut!.cues).toEqual(after.gold.first! < at && at <= after.gold.whole! ? [CUT] : []);
         expect(s.gold.whole).toBe(Math.min(at, after.gold.whole!));
         expect(s.then).toEqual({ by: 'own', shows: 'summary', cues: [SUMMARY], arm: ticksOf(settingNumber('card_input_delay_s')) });
       }
@@ -559,7 +560,7 @@ describe('the count\'s loop and what ends it (rules 3, 4, 8 and 10; the data\'s 
     for (const cue of [END, SKIP, CUT]) expect(isEnd(cue)).toBe(true);
   });
 
-  it('every schedule there is: a count that began is ended once, by one end of its row, after it began; the cut is sent for a running count alone', () => {
+  it('every schedule there is: a count that began is ended by one end of its row, after it began; the cut is sent for a running count alone', () => {
     let cuts = 0;
     let read = 0;
     for (const places of COUNTS) for (const ready of [false, true]) for (const chosen of ['none', 'change', 'notNow'] as const) {
@@ -577,8 +578,11 @@ describe('the count\'s loop and what ends it (rules 3, 4, 8 and 10; the data\'s 
           const cut = told.filter((t) => sameCue(t.cue, CUT));
           expect(began.length).toBeLessThanOrEqual(1);
           if (began.length === 1) {
-            expect(ended.length).toBe(1);
+            expect(ended.length).toBeGreaterThan(0);
             expect(ended[0]!.step).toBeGreaterThan(began[0]!.step);
+            // A second end is a Skip pressed after the count ended by itself: it is R004's sender too, and ends nothing.
+            for (const later of ended.slice(1)) { expect(sameCue(ended[0]!.cue, END)).toBe(true); expect(sameCue(later.cue, SKIP)).toBe(true); }
+            expect(ended.length).toBeLessThanOrEqual([END, SKIP].length);
           } else {
             // No count began: a Skip may still be told (it is R004's sender too); the cut never is.
             expect(cut.length).toBe(0);
