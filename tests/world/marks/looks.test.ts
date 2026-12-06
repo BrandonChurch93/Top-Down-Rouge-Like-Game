@@ -571,8 +571,12 @@ describe('the neutral families of the contract (spark, aura, spot, bracket): eac
     expect(whole.map((p) => p.shape)).toEqual(Array.from({ length: SPARK.rays * 2 }, () => 'tri'));
     const rays = raysOf(whole, AT.x, AT.y);
     expect(rays).toHaveLength(SPARK.rays);
-    // no ray touches another: of the pairs of triangles that touch, each is the two of one ray
-    expect(touching(whole)).toBe(SPARK.rays);
+    // no ray touches another: no triangle of the one lies on a triangle of the other
+    for (let i = 0; i < rays.length; i++) {
+      for (let j = 0; j < rays.length; j++) {
+        if (i !== j) expect(touching([rays[i]!.out, rays[j]!.out]) + touching([rays[i]!.out, rays[j]!.back]) + touching([rays[i]!.back, rays[j]!.back]), `rays ${i} and ${j}`).toBe(0);
+      }
+    }
     rays.forEach((r, i) => {
       // the one points out along its bearing from the centre and the other back along it, on one line
       expect(Math.cos(r.out.rot - r.bearing)).toBeCloseTo(1, 9);

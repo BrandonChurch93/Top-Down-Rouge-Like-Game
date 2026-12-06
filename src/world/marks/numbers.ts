@@ -1014,11 +1014,17 @@ export const BRACKET = { along: (0.75 - 0.43) / 0.75, mostOfRoom: 0.138 / 0.225,
 // the game. To undo a look: its row here and its case in paint.ts (brokenMark); the plain neutral comes back.
 // PICK 21 (game-plan/ENEMIES-behaviours.md l.303: "a neutral broken spark at the death point ... Chain links
 // show a growing neutral spark during their 0.10 s delay"; no fixture and no picture draws it): `rays`
-// separate strokes on the bearings of a star about the death point, long and short by turns, each from
-// `from` of the footprint's radius out to `long` or `short` of it; in a tell they grow from their inner ends
-// (the chain link's "growing"), from `grown` of their length at its first step, so that the mark is on the
-// floor from the first picture of a tell six steps long; in the strike they are whole.
-export const SPARK = { rays: 8, from: 0.3, long: 0.8, short: 0.55, grown: 1 / 3 } as const;
+// separate LOZENGES, pointed at both ends, on the bearings of a star about the death point, long and short
+// by turns, each from `from` of the footprint's radius out to `long` or `short` of it and `broad` of the
+// cue's line across at its middle; in a tell they grow from their inner ends (the chain link's "growing"),
+// from `grown` of their length at its first step, so that the mark is on the floor from the first picture
+// of a tell six steps long; in the strike they are whole. Each star is turned by its own place (the plan's
+// line names no bearing), by a share of the two rays' turn after which a star is itself again.
+// The lead's ruling of Dec 6, 2026, 9:58 AM MT on the sheet of MARKS 57 (the bars with square ends, 0.3 to
+// 0.8 and 0.55 of the radius, "reads as dominoes"): "CURE 2 (the lozenges, the star half as large): YES";
+// "Each star turned by its place ONLY if the plan's line ... names no bearing". The shares are the sheet's
+// (dev/spark-hand.ts, the cure `small`). To undo: this row and the case `spark` of paint.ts (brokenMark).
+export const SPARK = { rays: 8, from: 0.12, long: 0.42, short: 0.28, grown: 1 / 3, broad: 1.3 } as const;
 // PICK 22 (research/round6/tools/mark_paint.py l.377 to l.379, fixture FX9-5, "for a in range(0, 360, 30):
 // s.arc(3, a + 5, a + 22, 19)", its l.92 "3.00 L aura reach; short segmented edge"; ENEMIES-elites.md l.43:
 // "Broken ... circle, radius 3.00 L, expands with notched shield-rim ticks ... for 0.90 s";

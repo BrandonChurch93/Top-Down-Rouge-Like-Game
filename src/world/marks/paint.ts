@@ -23,7 +23,7 @@ import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
 import { beamFront, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
 import { gust } from './gust';
-import { trail } from './trail';
+import { grain, trail } from './trail';
 import { wallsOf } from './wall-cut';
 import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Bands, type Card, type Lay } from './shapes';
 
@@ -1250,6 +1250,31 @@ function cuePiece(c: CueLine, x: number, y: number, ux: number, uy: number, a: n
   lay(c.inner, from + c.dark, to - c.dark, c.wide - c.dark * 2);
 }
 
+/**
+ * A lozenge of a cue from `from` to `to` along the bearing `a` about x, y, `half` to each side at its middle:
+ * the graphite one, and the inner one a dark edge within it on every side. Each is two triangles base to
+ * base, the one that points out first (the cut knows a triangle: hole.ts, cut), each base `lap` beyond the
+ * middle on its own sides' lines, so that no bare line lies across the lozenge; its two points stand.
+ */
+function cueLozenge(c: CueLine, x: number, y: number, a: number, from: number, to: number, half: number, lap: number): void {
+  const ux = Math.cos(a);
+  const uy = Math.sin(a);
+  const mid = (from + to) / 2;
+  const lay = (l: Lay, q: number, p: number): void => {
+    if (!(q > 0) || !(p > 0)) return;
+    const high = q + lap;
+    const base = (2 * p * high) / q;
+    l('tri', x + ux * (mid + (q - lap) / 2), y + uy * (mid + (q - lap) / 2), high, base, a);
+    l('tri', x + ux * (mid - (q - lap) / 2), y + uy * (mid - (q - lap) / 2), high, base, a + Math.PI);
+  };
+  const q = (to - from) / 2;
+  if (!(q > 0) || !(half > 0)) return;
+  lay(c.outer, q, half);
+  // The same lozenge drawn in by the dark edge at right angles to each side.
+  const side = Math.hypot(half, q);
+  lay(c.inner, q - (c.dark * side) / half, half - (c.dark * side) / q);
+}
+
 /** A piece of a cue's line on a circle, its middle at the radius `r`. */
 function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: number): void {
   if (!(r > 0)) return;
@@ -1279,9 +1304,9 @@ function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: n
  *     segments"). On a wedge: separated pieces that never meet, an arc in the middle of each half of its rim
  *     (and of its hole's rim, where the band has room) and a dash in the middle of each side; its corners
  *     and its apex are bare, so that no two pieces stand as an arrow head. Steady.
- *   - `spark` on a whole circle (ENEMIES-behaviours.md l.303; numbers.ts, SPARK): separate strokes on the
- *     bearings of a star, long and short by turns, none reaching the centre; they grow in the tell ("a
- *     growing neutral spark") and are whole in the strike.
+ *   - `spark` on a whole circle (ENEMIES-behaviours.md l.303; numbers.ts, SPARK): separate lozenges on the
+ *     bearings of a star, long and short by turns, none reaching the centre, the star turned by its own
+ *     place; they grow in the tell ("a growing neutral spark") and are whole in the strike.
  *   - `aura` on a whole circle (ENEMIES-behaviours.md l.784; ENEMIES-elites.md l.43; numbers.ts, AURA):
  *     short segments with bare notches between them, the rim running out to its radius over the tell
  *     ("expands with notched shield-rim ticks"), whole in the strike.
@@ -1330,14 +1355,17 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: n
   }
   const whole = card.kind === 'round' && !(card.hole > 0);
   if (whole && form === 'spark') {
-    // The strokes are no wider than the floor between two of them at their inner ends.
+    // The cue's line is no wider than the floor between two rays at their inner ends.
     const from = card.r * SPARK.from;
     const c = line(Math.min(card.r, (TURN * from) / SPARK.rays));
     if (!c) return;
+    // The star's own turn, of its place alone (trail.ts, grain): the same at every step, since the pop does not move.
+    const turn = grain(card, 0) * ((TURN * 2) / SPARK.rays);
+    const lap = lapOf(sink);
     for (let i = 0; i < SPARK.rays; i++) {
-      const a = CUE.firstDeg * RAD + (TURN * i) / SPARK.rays;
+      const a = CUE.firstDeg * RAD + turn + (TURN * i) / SPARK.rays;
       const to = from + (card.r * (i % 2 === 0 ? SPARK.long : SPARK.short) - from) * (SPARK.grown + (1 - SPARK.grown) * run);
-      if (to - from > c.dark * 2) cuePiece(c, card.x, card.y, Math.cos(a), Math.sin(a), from, to, 0);
+      if (to - from > c.dark * 2) cueLozenge(c, card.x, card.y, a, from, to, (c.wide * SPARK.broad) / 2, lap);
     }
     return;
   }
