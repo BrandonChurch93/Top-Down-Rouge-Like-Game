@@ -1,0 +1,343 @@
+{
+ "main": "c2535c66",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "straight": {
+    "legPx": 230.4,
+    "legL": 2.88,
+    "legTicks": 15,
+    "tellTicks": 54,
+    "handPx": [
+     585.6,
+     540
+    ],
+    "rootPx": [
+     816,
+     540
+    ],
+    "piecePx": [
+     40.04,
+     6.92
+    ],
+    "lanePx": 20,
+    "flightPx": 30.4,
+    "turnAtTheRootDeg": 0.0,
+    "shares": [
+     {
+      "share": 0.2,
+      "toReleaseTicks": 12,
+      "saidMiddlePx": [
+       631.68,
+       509.6
+      ],
+      "piecesPx": 531,
+      "lengthPx": 40.0,
+      "breadthPx": 25.0,
+      "offAlongPx": 0.3,
+      "offAcrossPx": -0.1
+     },
+     {
+      "share": 0.5,
+      "toReleaseTicks": 8,
+      "saidMiddlePx": [
+       700.8,
+       509.6
+      ],
+      "piecesPx": 561,
+      "lengthPx": 40.0,
+      "breadthPx": 39.0,
+      "offAlongPx": 0.2,
+      "offAcrossPx": -0.1
+     },
+     {
+      "share": 0.8,
+      "toReleaseTicks": 3,
+      "saidMiddlePx": [
+       769.92,
+       509.6
+      ],
+      "piecesPx": 533,
+      "lengthPx": 40.0,
+      "breadthPx": 25.0,
+      "offAlongPx": 0.1,
+      "offAcrossPx": -0.1
+     },
+     {
+      "share": 1.0,
+      "toReleaseTicks": 1,
+      "saidMiddlePx": [
+       816.0,
+       509.6
+      ],
+      "piecesPx": 175,
+      "lengthPx": 40.0,
+      "breadthPx": 7.0,
+      "offAlongPx": 0.0,
+      "offAcrossPx": -0.1,
+      "rootAtFlightPx": [
+       816,
+       509.6
+      ],
+      "offRootPx": [
+       0.0,
+       -0.1
+      ]
+     }
+    ]
+   },
+   "turned": {
+    "legPx": 208.07,
+    "legL": 2.6,
+    "legTicks": 15,
+    "tellTicks": 54,
+    "handPx": [
+     662.09,
+     680.02
+    ],
+    "rootPx": [
+     816,
+     540
+    ],
+    "piecePx": [
+     40.04,
+     6.92
+    ],
+    "lanePx": 20,
+    "flightPx": 30.4,
+    "turnAtTheRootDeg": 42.3,
+    "shares": [
+     {
+      "share": 0.2,
+      "toReleaseTicks": 12,
+      "saidMiddlePx": [
+       692.87,
+       621.62
+      ],
+      "piecesPx": 566,
+      "lengthPx": 42.4,
+      "breadthPx": 26.6,
+      "offAlongPx": -0.7,
+      "offAcrossPx": -0.1
+     },
+     {
+      "share": 0.5,
+      "toReleaseTicks": 8,
+      "saidMiddlePx": [
+       739.05,
+       579.61
+      ],
+      "piecesPx": 568,
+      "lengthPx": 42.0,
+      "breadthPx": 39.8,
+      "offAlongPx": -1.0,
+      "offAcrossPx": -0.0
+     },
+     {
+      "share": 0.8,
+      "toReleaseTicks": 3,
+      "saidMiddlePx": [
+       785.22,
+       537.6
+      ],
+      "piecesPx": 587,
+      "lengthPx": 42.4,
+      "breadthPx": 26.6,
+      "offAlongPx": -0.7,
+      "offAcrossPx": 0.1
+     },
+     {
+      "share": 1.0,
+      "toReleaseTicks": 1,
+      "saidMiddlePx": [
+       816.0,
+       509.6
+      ],
+      "piecesPx": 184,
+      "lengthPx": 42.1,
+      "breadthPx": 7.7,
+      "offAlongPx": -0.9,
+      "offAcrossPx": -0.0,
+      "rootAtFlightPx": [
+       816,
+       509.6
+      ],
+      "offRootPx": [
+       -0.9,
+       -0.0
+      ]
+     }
+    ]
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "straight": {
+    "legPx": 277.75,
+    "legL": 2.88,
+    "legTicks": 15,
+    "tellTicks": 54,
+    "handPx": [
+     589.5,
+     808.55
+    ],
+    "rootPx": [
+     589.5,
+     1086.3
+    ],
+    "piecePx": [
+     48.27,
+     8.35
+    ],
+    "lanePx": 24.11,
+    "flightPx": 36.65,
+    "turnAtTheRootDeg": 0.0,
+    "shares": [
+     {
+      "share": 0.2,
+      "toReleaseTicks": 12,
+      "saidMiddlePx": [
+       589.5,
+       827.45
+      ],
+      "piecesPx": 755,
+      "lengthPx": 49.0,
+      "breadthPx": 31.0,
+      "offAlongPx": 0.0,
+      "offAcrossPx": 0.0
+     },
+     {
+      "share": 0.5,
+      "toReleaseTicks": 8,
+      "saidMiddlePx": [
+       589.5,
+       910.78
+      ],
+      "piecesPx": 786,
+      "lengthPx": 48.0,
+      "breadthPx": 47.0,
+      "offAlongPx": 0.2,
+      "offAcrossPx": 0.0
+     },
+     {
+      "share": 0.8,
+      "toReleaseTicks": 3,
+      "saidMiddlePx": [
+       589.5,
+       994.1
+      ],
+      "piecesPx": 759,
+      "lengthPx": 48.0,
+      "breadthPx": 31.0,
+      "offAlongPx": -0.1,
+      "offAcrossPx": 0.0
+     },
+     {
+      "share": 1.0,
+      "toReleaseTicks": 1,
+      "saidMiddlePx": [
+       589.5,
+       1049.65
+      ],
+      "piecesPx": 244,
+      "lengthPx": 48.0,
+      "breadthPx": 9.0,
+      "offAlongPx": 0.3,
+      "offAcrossPx": -0.0,
+      "rootAtFlightPx": [
+       589.5,
+       1049.65
+      ],
+      "offRootPx": [
+       0.4,
+       -0.0
+      ]
+     }
+    ]
+   },
+   "turned": {
+    "legPx": 250.83,
+    "legL": 2.6,
+    "legTicks": 15,
+    "tellTicks": 54,
+    "handPx": [
+     420.7,
+     900.76
+    ],
+    "rootPx": [
+     589.5,
+     1086.3
+    ],
+    "piecePx": [
+     48.27,
+     8.35
+    ],
+    "lanePx": 24.11,
+    "flightPx": 36.65,
+    "turnAtTheRootDeg": 42.3,
+    "shares": [
+     {
+      "share": 0.2,
+      "toReleaseTicks": 12,
+      "saidMiddlePx": [
+       454.46,
+       901.22
+      ],
+      "piecesPx": 810,
+      "lengthPx": 50.4,
+      "breadthPx": 31.7,
+      "offAlongPx": -0.8,
+      "offAcrossPx": 0.1
+     },
+     {
+      "share": 0.5,
+      "toReleaseTicks": 8,
+      "saidMiddlePx": [
+       505.1,
+       956.88
+      ],
+      "piecesPx": 806,
+      "lengthPx": 50.4,
+      "breadthPx": 47.8,
+      "offAlongPx": -0.9,
+      "offAcrossPx": -0.0
+     },
+     {
+      "share": 0.8,
+      "toReleaseTicks": 3,
+      "saidMiddlePx": [
+       555.74,
+       1012.54
+      ],
+      "piecesPx": 818,
+      "lengthPx": 50.6,
+      "breadthPx": 31.8,
+      "offAlongPx": -0.8,
+      "offAcrossPx": 0.0
+     },
+     {
+      "share": 1.0,
+      "toReleaseTicks": 1,
+      "saidMiddlePx": [
+       589.5,
+       1049.65
+      ],
+      "piecesPx": 267,
+      "lengthPx": 50.6,
+      "breadthPx": 9.3,
+      "offAlongPx": -0.8,
+      "offAcrossPx": -0.0,
+      "rootAtFlightPx": [
+       589.5,
+       1049.65
+      ],
+      "offRootPx": [
+       -0.8,
+       -0.0
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

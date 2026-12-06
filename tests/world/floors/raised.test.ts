@@ -28,6 +28,7 @@ import { FALLEN_BLOCK, PIKE_ROW, RAISED, SOLID_SHADOW } from '../../../src/world
 import { PIKE_SINK_TICKS, paintRaised, paintRaisedFalling, paintRaisedFoot, registerRaised, unregisterRaised } from '../../../src/world/floors/raised';
 import { WALLS_PART } from '../../../src/world/floors/walls';
 import { drop, hold } from '../../../src/world/sheets/pack';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { READ_MS } from './limits';
 import { partPack } from './walled';
 
@@ -57,7 +58,7 @@ function pikesPack(): { packer: number; pack: string; frames: Record<string, obj
   return { packer: 1, pack: 'pikes-test', frames };
 }
 
-type More = Partial<Pick<WorldItem, 'since' | 'until' | 'state' | 'stateSince' | 'brokenAt' | 't' | 'hole' | 'form'>> & { lanedAt?: number };
+type More = Partial<Pick<WorldItem, 'since' | 'until' | 'state' | 'stateSince' | 'brokenAt' | 't' | 'hole' | 'form' | 'lanedAt'>>;
 
 /** A raised barrier's item: its middle, its radius, its half spine (0, 0: round), and what the scene's words add. */
 function raised(x: number, y: number, r: number, hx: number, hy: number, more: More = {}): WorldItem {
@@ -299,6 +300,44 @@ describe('the fallen block of land 1: one chunk that fell, whole, cracked, then 
     expect(Math.abs(whole.ay * whole.hL - cracked.ay * cracked.hL) * ppl).toBeLessThanOrEqual(1);
   });
 
+  // THE THIRTY-SEVENTH SHEET, fault 7 and "THE PIVOT" (my pick, a lower pivot; the lead's mail of Dec 5, 2026, 3:31 PM
+  // MT: "build on your picks meanwhile, none is refused"): the block's picture reached 0.29 L under its place on a
+  // solid that reaches half a L, so a body from below was stopped short of anything seen. The shares here are the
+  // test's own; the look value is block.py's FOOT_UNDER.
+  it('stands on its solid\'s lower edge: the picture\'s foot lies in the lowest fifth of the round the rules hold, not past it, and the block still stands over its place', { timeout: READ_MS }, () => {
+    const cards = (JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'views.json'), 'utf8')) as { kitNumbers: { cards: Record<string, { numbers: Record<string, number> }> } }).kitNumbers.cards;
+    const r = cards.S2!.numbers['Strike.across_L']! / 2;
+    for (const name of [FALLEN_BLOCK.whole, FALLEN_BLOCK.cracked]) {
+      const f = size(name);
+      const under = (1 - f.ay) * f.hL, over = f.ay * f.hL;
+      expect(under, `${name}: its foot under the place`).toBeGreaterThanOrEqual(r * 0.8);
+      expect(under, `${name}: its foot under the place`).toBeLessThanOrEqual(r);
+      expect(over, `${name}: its top over the place`).toBeGreaterThanOrEqual(r * 0.6);
+    }
+  });
+
+  // THE SAME SHEET, fault 6 (my pick: the crack made to read at the game's size by script, block.py crack()): at 100
+  // percent the cracked block was not told from the whole one. Read on the two pictures themselves: the px of the
+  // cracked one that are darker than the whole one's by a third of the full range or more.
+  it('is told from the whole block at the pack\'s size: its crack is a dark line through two fifths of its rows or more', { timeout: READ_MS }, () => {
+    const dir = join(ROOT, 'assets-src', WALLS_PART);
+    const read = (name: string): { width: number; height: number; data: Uint8Array } => decodePng(readFileSync(join(dir, `${name}.png`))) as { width: number; height: number; data: Uint8Array };
+    const whole = read(FALLEN_BLOCK.whole), cracked = read(FALLEN_BLOCK.cracked);
+    expect(cracked.width).toBe(whole.width);
+    const rows = Math.min(whole.height, cracked.height);
+    const light = (p: { width: number; data: Uint8Array }, x: number, y: number): number => { const i = (y * p.width + x) * 4; return p.data[i + 3]! < 128 ? -1 : Math.max(p.data[i]!, p.data[i + 1]!, p.data[i + 2]!); };
+    let dark = 0;
+    for (let y = 0; y < rows; y++) {
+      let row = false;
+      for (let x = 0; x < whole.width && !row; x++) {
+        const a = light(whole, x, y), b = light(cracked, x, y);
+        row = a >= 0 && b >= 0 && a - b >= 255 / 3;
+      }
+      if (row) dark++;
+    }
+    expect(dark / rows).toBeGreaterThanOrEqual(2 / 5);
+  });
+
   it('gone, lies flat with no shadow: shattered as chunks, then stones, then grit; spent or taken as stones, then grit; and fades at the end', { timeout: READ_MS }, () => {
     const gone = (state: string, t: number): Laid[] => laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { brokenAt: 300, t, state }), 300 + t * 30);
     const [chunks, stones, grit] = FALLEN_BLOCK.heaps;
@@ -387,41 +426,19 @@ describe('the falling block of land 1: the whole block coming down over its plac
     for (const l of pictures(fall(0.999))) expect(l.alpha).toBe(1);
   });
 
-  it('comes out of the air: clear at the fall\'s first tick, whole from the look\'s share on, and never fainter again', { timeout: READ_MS }, () => {
-    let before = -1;
-    for (let i = 0; i < STEPS; i++) {
-      const a = pictures(fall(i / STEPS))[0]!.alpha;
-      expect(a).toBeGreaterThanOrEqual(before);
-      expect(a).toBeGreaterThan(0);
-      if (i / STEPS >= FALLEN_BLOCK.fall.fadeIn) expect(a).toBe(1);
-      before = a;
-    }
-    expect(pictures(fall(0))[0]!.alpha).toBeLessThan(1);
+  it('is whole from the fall\'s first tick: never faint (the lead\'s ruling of Dec 5, 2026, 4:11 PM MT: "the faint first ticks go")', { timeout: READ_MS }, () => {
+    for (let i = 0; i < STEPS; i++) expect(pictures(fall(i / STEPS))[0]!.alpha, `at ${i / STEPS}`).toBe(1);
+    for (const l of laidFor(paintRaisedFalling, falling(0), 204, false)) expect(l.alpha).toBe(1);
   });
 
-  it('lays its shadow on the ground at the place, under the block, growing to the lying block\'s own as it lands', { timeout: READ_MS }, () => {
-    const lying = laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { since: 209, until: 500 }), 300).filter((l) => l.kind === 'shape');
-    const widest = (laid: Laid[]): number => Math.max(...laid.map((l) => l.sx));
-    const darkest = (laid: Laid[]): number => Math.max(...laid.map((l) => l.alpha));
-    let w = 0, a = 0;
+  it('lays no shadow of its own: the one picture and nothing else (the same ruling: "the shadow leaves the falling item and lies on the ground under every body")', { timeout: READ_MS }, () => {
     for (let i = 0; i < STEPS; i++) {
       const laid = fall(i / STEPS);
-      const pic = pictures(laid)[0]!;
-      const shadow = laid.slice(0, laid.indexOf(pic));
-      expect(shadow.length, `at ${i / STEPS}`).toBeGreaterThan(0);
-      expect(laid.length).toBe(shadow.length + 1);
-      for (const s of shadow) expect([s.kind, s.x, s.y]).toEqual(['shape', at.x, at.y]);
-      expect(widest(shadow)).toBeGreaterThanOrEqual(w);
-      expect(darkest(shadow)).toBeGreaterThanOrEqual(a);
-      w = widest(shadow); a = darkest(shadow);
+      expect(laid.length, `at ${i / STEPS}`).toBe(1);
+      expect(laid[0]!.kind).toBe('picture');
     }
-    const under = (t: number): Laid[] => fall(t).filter((l) => l.kind === 'shape');
-    expect(widest(under(0))).toBeCloseTo(widest(lying) * FALLEN_BLOCK.fall.shadowFrom, 9);
-    expect(widest(under(0))).toBeLessThan(widest(lying));
-    // No jump at the landing: the shadow a hair before is the lying block's, to a hundredth.
-    expect(widest(under(0.999)) / widest(lying)).toBeGreaterThan(0.99);
-    expect(darkest(under(0.999)) / darkest(lying)).toBeGreaterThan(0.99);
-    expect(widest(under(0.999))).toBeLessThanOrEqual(widest(lying) + 1e-9);
+    // No picture in the pack: the plain round over its place and nothing on the ground under it.
+    for (const l of laidFor(paintRaisedFalling, falling(0.5), 204, false)) expect(l.y).toBeLessThan(at.y);
   });
 
   it('moves by the share the scene hands and by nothing else: the same at any tick of the rules, held at its ends where the share runs out of 0 to 1', { timeout: READ_MS }, () => {
@@ -448,6 +465,62 @@ describe('the falling block of land 1: the whole block coming down over its plac
   it('lays nothing of a long one that falls: land 1 has no long block, and a row of pikes never falls', { timeout: READ_MS }, () => {
     expect(laidFor(paintRaisedFalling, raised(at.x, at.y, R, 1, 0, { form: RAISED.falling, state: RAISED.falling, t: 0.5 }), 204)).toEqual([]);
     expect(laidFor(paintRaised, raised(at.x, at.y, R, 1, 0, { form: RAISED.falling, state: RAISED.falling, t: 0.5 }), 204)).toEqual([]);
+  });
+});
+
+describe('the falling block\'s shadow of land 1: on the ground under every body, growing from the tell\'s first tick to the landing', () => {
+  // The scene's item (its builder's mail of Dec 5, 2026, 4:24 PM MT): form `foot`, state `falling`, round, `stateSince`
+  // the tick the tell began, `until` the tick the block lands, `t` the share of that whole stretch spent.
+  const R = 0.5;
+  const at = { x: -3, y: 4 };
+  const foot = (t: number, more: More = {}): WorldItem => raised(at.x, at.y, R, 0, 0, { form: RAISED.foot, state: RAISED.falling, stateSince: 100, until: 229, t, ...more });
+  const under = (t: number, now = 150, packs = true): Laid[] => laidFor(paintRaisedFoot, foot(t), now, packs);
+  const widest = (laid: Laid[]): number => Math.max(...laid.map((l) => l.sx));
+  const darkest = (laid: Laid[]): number => Math.max(...laid.map((l) => l.alpha));
+  const STEPS = 40;
+
+  it('lays the shadow alone, on the ground at the place the block will lie: no picture of the block, nothing over the place', { timeout: READ_MS }, () => {
+    for (let i = 0; i < STEPS; i++) {
+      const laid = under(i / STEPS);
+      expect(laid.length, `at ${i / STEPS}`).toBeGreaterThan(0);
+      for (const l of laid) {
+        expect([l.x, l.y]).toEqual([at.x, at.y]);
+        expect(l.what.startsWith(FALLEN_BLOCK.part)).toBe(false);
+      }
+    }
+  });
+
+  it('grows evenly, in width and in darkness, from the look\'s share at the tell\'s first tick to the lying block\'s own shadow at the landing: nothing jumps', { timeout: READ_MS }, () => {
+    const lying = laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { since: 229, until: 500 }), 300).filter((l) => l.kind === 'shape');
+    const w: number[] = [], a: number[] = [];
+    for (let i = 0; i <= STEPS; i++) { w.push(widest(under(i / STEPS))); a.push(darkest(under(i / STEPS))); }
+    for (let i = 1; i <= STEPS; i++) {
+      expect(w[i]! - w[i - 1]!, `width, step ${i}`).toBeCloseTo((w[STEPS]! - w[0]!) / STEPS, 9);
+      expect(a[i]! - a[i - 1]!, `darkness, step ${i}`).toBeCloseTo((a[STEPS]! - a[0]!) / STEPS, 9);
+      expect(w[i]!).toBeGreaterThan(w[i - 1]!);
+      expect(a[i]!).toBeGreaterThan(a[i - 1]!);
+    }
+    expect(w[0]!).toBeCloseTo(widest(lying) * FALLEN_BLOCK.fall.shadowFrom, 9);
+    expect(a[0]!).toBeCloseTo(darkest(lying) * FALLEN_BLOCK.fall.shadowFrom, 9);
+    expect(FALLEN_BLOCK.fall.shadowFrom).toBeGreaterThan(0);
+    expect(FALLEN_BLOCK.fall.shadowFrom).toBeLessThan(0.5);
+    expect(w[STEPS]!).toBeCloseTo(widest(lying), 9);
+    expect(a[STEPS]!).toBeCloseTo(darkest(lying), 9);
+  });
+
+  it('moves by the share the scene hands and by nothing else: the same at any tick of the rules, held at its ends, with or without a pack', { timeout: READ_MS }, () => {
+    expect(under(0.4, 3)).toEqual(under(0.4, 90000));
+    expect(under(-0.5)).toEqual(under(0));
+    expect(under(1.5)).toEqual(under(1));
+    expect(under(0.4, 150, false)).toEqual(under(0.4));
+  });
+
+  it('is the falling block\'s alone: a round foot that does not fall lays nothing (a block that lies has no band), nor one that is gone, nor a long one that falls', { timeout: READ_MS }, () => {
+    expect(laidFor(paintRaisedFoot, foot(0.5, { state: '' }), 150)).toEqual([]);
+    expect(laidFor(paintRaisedFoot, foot(0.5, { brokenAt: 140 }), 150)).toEqual([]);
+    expect(laidFor(paintRaisedFoot, raised(at.x, at.y, R, 1, 0, { form: RAISED.foot, state: RAISED.falling, stateSince: 100, until: 229, t: 0.5 }), 150)).toEqual([]);
+    // The painter of every form lays nothing of the foot's item.
+    expect(laidFor(paintRaised, foot(0.5), 150)).toEqual([]);
   });
 });
 

@@ -1,0 +1,169 @@
+{
+ "tree": "TREE: f2e3e7bd0255cd8b30a1dfb936f35d30f3b38c1a, no uncommitted file of src/ or assets-src/",
+ "drawnL": 1.85,
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "planPx": 148.0,
+   "approvedPx": 148,
+   "factor": 0.23418,
+   "cellPx": [
+    201,
+    236
+   ],
+   "blockPx": [
+    51,
+    49
+   ],
+   "floor": {
+    "palest": {
+     "atPx": [
+      1652,
+      826
+     ],
+     "luminance": 0.25013578767865396
+    },
+    "darkest": {
+     "atPx": [
+      1298,
+      708
+     ],
+     "luminance": 0.19836610313863393
+    }
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "planPx": 178.4,
+   "approvedPx": 178,
+   "factor": 0.28231,
+   "cellPx": [
+    242,
+    285
+   ],
+   "blockPx": [
+    61,
+    60
+   ],
+   "floor": {
+    "palest": {
+     "atPx": [
+      71,
+      2201
+     ],
+     "luminance": 0.2515516771859919
+    },
+    "darkest": {
+     "atPx": [
+      568,
+      2201
+     ],
+     "luminance": 0.20188485060670947
+    }
+   }
+  }
+ },
+ "how": {
+  "move-1": "carried, the grip found",
+  "move-2": "carried, the grip found",
+  "move-3": "carried, the grip found",
+  "move-4": "carried, the grip found",
+  "rest-1": "carried, the grip found",
+  "rest-2": "carried, the grip found",
+  "entry-1": "carried, the grip found",
+  "entry-2": "carried, the grip found",
+  "flinch-1": "carried, the grip found",
+  "flinch-2": "carried, a marked grip",
+  "flinch-3": "carried, the grip found",
+  "death-1": "carried, a marked grip",
+  "death-2": "no block",
+  "death-3": "no block",
+  "death-4": "no block",
+  "swoop-tell-1": "carried, a marked grip",
+  "swoop-tell-2": "carried, a marked grip",
+  "swoop-strike-1": "carried, a marked grip",
+  "swoop-strike-2": "carried, a marked grip",
+  "call-tell-1": "the block stood behind",
+  "call-tell-2": "the block stood behind",
+  "call-tell-3": "the block stood behind",
+  "call-strike-1": "the block stood behind",
+  "perch-1": "the block stood behind",
+  "perch-2": "the block stood behind",
+  "perch-3": "the block stood behind",
+  "call-recovery-1": "the block stood behind",
+  "call-recovery-2": "the block stood behind",
+  "call-recovery-3": "carried, a marked grip",
+  "open-1": "the block stood behind",
+  "open-2": "the block stood behind",
+  "drop-tell-1": "carried, the grip found",
+  "drop-strike-1": "no block",
+  "drop-recovery-1": "no block",
+  "drop-recovery-2": "carried, a marked grip",
+  "crash-1": "no block",
+  "crash-2": "no block",
+  "crash-3": "no block",
+  "crash-4": "no block"
+ },
+ "blockPxBesideTheBody": {
+  "move-1": 23694,
+  "move-2": 23572,
+  "move-3": 23587,
+  "move-4": 23607,
+  "rest-1": 22964,
+  "rest-2": 23923,
+  "entry-1": 23136,
+  "entry-2": 23916,
+  "flinch-1": 23022,
+  "flinch-2": 18389,
+  "flinch-3": 22117,
+  "death-1": 24336,
+  "swoop-tell-1": 18515,
+  "swoop-tell-2": 22735,
+  "swoop-strike-1": 21830,
+  "swoop-strike-2": 22028,
+  "call-tell-1": 24905,
+  "call-tell-2": 24905,
+  "call-tell-3": 24905,
+  "call-strike-1": 24905,
+  "perch-1": 24905,
+  "perch-2": 24905,
+  "perch-3": 24905,
+  "call-recovery-1": 24905,
+  "call-recovery-2": 24905,
+  "call-recovery-3": 19859,
+  "open-1": 24812,
+  "open-2": 24662,
+  "drop-tell-1": 23469,
+  "drop-recovery-2": 21967
+ },
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle keys with the block laid, at the game size on land 1's painted floor beside EN5-1 (main c2535c66, floor of c2535c66), part 1 of 7, at 100 percent - 1698x3567.jpg",
+   "bytes": 2449169
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle keys with the block laid, at the game size on land 1's painted floor beside EN5-1 (main c2535c66, floor of c2535c66), part 2 of 7, at 100 percent - 2026x3435.jpg",
+   "bytes": 2794984
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle keys with the block laid, at the game size on land 1's painted floor beside EN5-1 (main c2535c66, floor of c2535c66), part 3 of 7, at 100 percent - 2026x1251.jpg",
+   "bytes": 997238
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle keys with the block laid, at the game size on land 1's painted floor beside EN5-1 (main c2535c66, floor of c2535c66), part 4 of 7, wide at 300 percent - 2462x3188.jpg",
+   "bytes": 2376770
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle keys with the block laid, at the game size on land 1's painted floor beside EN5-1 (main c2535c66, floor of c2535c66), part 5 of 7, wide at 300 percent - 2462x3188.jpg",
+   "bytes": 2356501
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle keys with the block laid, at the game size on land 1's painted floor beside EN5-1 (main c2535c66, floor of c2535c66), part 6 of 7, wide at 300 percent - 2462x3188.jpg",
+   "bytes": 2354493
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle keys with the block laid, at the game size on land 1's painted floor beside EN5-1 (main c2535c66, floor of c2535c66), part 7 of 7, wide at 300 percent - 2462x1524.jpg",
+   "bytes": 1145953
+  }
+ ]
+}

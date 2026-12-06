@@ -12,7 +12,7 @@
 // before and reads one that is in the list no longer as gone: see the PICKS below, and the need they stand
 // for. Everything here moves in ticks of the rules: the same run gives the same list at any picture rate.
 import { RIDER_PASSING } from '../../sim/contract/index';
-import type { Barrier, State } from '../../sim/contract/index';
+import type { Barrier, BarrierEndHow, BarrierWhat, SimEvent, State } from '../../sim/contract/index';
 import { PIKE_SINK_TICKS } from '../../world/floors/index';
 import { CLEARED_SHOW_TICKS } from './standin-style';
 
@@ -38,6 +38,28 @@ export const BARRIER_SINK_TICKS: number = PIKE_SINK_TICKS;
 export const BARRIER_END = { shattered: 'shattered', spent: 'spent' } as const;
 export type BarrierEnd = (typeof BARRIER_END)[keyof typeof BARRIER_END];
 
+/**
+ * THE END'S OWN WORD (T49: src/sim/contract/events.ts, barrierEnded, `how` a word of BARRIER_ENDS; the lead's
+ * yes of Dec 5, 2026, 11:11 AM MT, on the scene's ask). Where the tick's events tell how a barrier went:
+ *  - 'shattered' is shattered and 'spent' is spent, whenever it went: the scene's reading of the two ticks
+ *    (GoneBarriers, below) is not asked;
+ *  - 'lowered' (its owner took it off and said no word): the switch below.
+ * PICK (src/contracts/world.ts, WorldItem.brokenAt: "with `how` told, 'shattered' sinks and 'lowered' is drawn
+ * as spent"; but no owner of the rules says 'shattered' yet: every field.lower of src/sim is called with no
+ * word, the lords' pike rows (src/sim/boss/lords/frame.ts) and the Gargoyle's crash (src/sim/boss/skylord.ts)
+ * among them, so today every early end is told 'lowered'. Read as spent, the pike rows would sink no more
+ * and the lead's ruling of Dec 5, 2026, 9:29 AM MT, (4), would be undone): while this is false a barrier
+ * told 'lowered' is read as ended before its time (shattered: a row sinks) and, for a Skylord's block, by
+ * its fight's word. To undo, the day the owners say their words: true, one line.
+ * WHENEVER IT WENT: the field tells 'spent' of a barrier it takes off at its until, so one told 'lowered'
+ * was taken off by its owner, also where that falls on the very tick of its until. MEASURED by the lords
+ * builder on the real loop (Dec 5, 2026, 9:35 PM MT, his tests/sim/boss/lords/pikes-end-tick.test.ts, not
+ * yet on main): Vane's first Pike Wall of LA1.10, rows raised at tick 388 with until 455, 'lowered' told ON
+ * tick 455. Read by the two ticks that was spent, and the rows were gone in one step at every plain end of
+ * a Pike Wall. The two ticks are asked only where no event tells the end.
+ */
+export const LOWERED_IS_SPENT: boolean = false;
+
 /** A barrier that is gone, as it stood in the last tick the state held it. */
 export interface GoneBarrier {
   id: number;
@@ -50,6 +72,10 @@ export interface GoneBarrier {
   hx: number;
   hy: number;
   state: BarrierEnd;
+  /** Whether `state` is the rules' own word of the end (the event barrierEnded), and not the scene's reading of two ticks. */
+  told: boolean;
+  /** What it was (Barrier.what), where its maker said so. */
+  what: BarrierWhat | undefined;
   /**
    * The barrier as a solid of the field, as it last stood: what the scene stands among the bodies for a row
    * that sinks (model.ts, list). Its `until` is the tick it went: it blocks nothing and stands in no list
@@ -76,7 +102,9 @@ export function passesRider(b: Barrier): boolean {
   return b.passing !== undefined && b.passing.includes(RIDER_PASSING);
 }
 
-interface Stood { id: number; x: number; y: number; r: number; hx: number; hy: number; until: number; owner: Barrier['owner'] }
+const NO_EVENTS: readonly SimEvent[] = [];
+
+interface Stood { id: number; x: number; y: number; r: number; hx: number; hy: number; until: number; owner: Barrier['owner']; what: BarrierWhat | undefined }
 
 /**
  * The scene's memory of the raised solids: who stood at the tick before, who went and is still listed.
@@ -100,6 +128,8 @@ export class GoneBarriers {
   private readonly raised = new Map<number, number>();
   /** The knight's passing of each standing barrier he stood in (passedOf). */
   private readonly passed = new Map<number, Passed>();
+  /** How each barrier that the tick's events name went (barrierEnded): this tick's alone. */
+  private readonly ended = new Map<number, BarrierEndHow>();
 
   /**
    * The knight's passing of the standing barrier `id`, as the scene saw it (wall-foot.ts, BARRIER_PASSING;
@@ -114,10 +144,12 @@ export class GoneBarriers {
   /**
    * The tick the barrier `id` was RAISED (the lead's ruling of Dec 5, 2026, 8:29 AM MT: "THE ITEM OF A RAISED
    * BARRIER carries the tick it was raised and the tick it ends").
-   * PICK (src/sim/contract/types.ts, Barrier, holds its `until` and no tick of its raise, and no event names
-   * a raise): the first tick the state's list held it, where the scene saw the tick before and the list
-   * held it not. Undefined on a barrier the scene never saw come (a state shown by hand, a jump of the
-   * state): no tick is made up. A need of the rules' contract: the tick on the barrier; with it this goes.
+   * The rules' own word where the field writes it (T49: Barrier.from) is read before this (model.ts,
+   * solidItem); this is for a barrier of a field that writes none.
+   * PICK (src/sim/contract/types.ts, Barrier.from: "Absent on a barrier of a field that does not write it
+   * yet: a reader then knows no tick of its raise and makes none up"; no event names a raise): the first
+   * tick the state's list held it, where the scene saw the tick before and the list held it not. Undefined
+   * on a barrier the scene never saw come (a state shown by hand, a jump of the state): no tick is made up.
    */
   raisedAt(id: number): number | undefined {
     return this.raised.get(id);
@@ -137,10 +169,12 @@ export class GoneBarriers {
     this.gone.length = 0;
   }
 
-  /** After each tick of the rules. */
-  tick(state: State): void {
+  /** After each tick of the rules, with the tick's events (the ends' own words, where the field sends them). */
+  tick(state: State, events: readonly SimEvent[] = NO_EVENTS): void {
     const now = state.clock.tick;
     const barriers: readonly Barrier[] | undefined = state.field.barriers;
+    if (this.ended.size > 0) this.ended.clear();
+    for (const ev of events) if (ev.type === 'barrierEnded') this.ended.set(ev.id, ev.how);
     // The ones whose time is spent leave the list.
     let kept = 0;
     for (const b of this.gone) if (now - b.at < goneTicks(b) && now >= b.at) this.gone[kept++] = b;
@@ -152,7 +186,15 @@ export class GoneBarriers {
         if (stands) continue;
         const long = was.hx !== 0 || was.hy !== 0;
         const solid: Barrier = { id, class: 'barrier', shape: long ? { kind: 'capsule', x: was.x, y: was.y, hx: was.hx, hy: was.hy, r: was.r } : { kind: 'circle', x: was.x, y: was.y, r: was.r }, until: now, owner: was.owner };
-        this.gone.push({ id, at: now, x: was.x, y: was.y, r: was.r, hx: was.hx, hy: was.hy, state: now >= was.until ? BARRIER_END.spent : BARRIER_END.shattered, solid });
+        if (was.what !== undefined) solid.what = was.what;
+        // The end's own word where the tick's events say it (LOWERED_IS_SPENT, above); else the two ticks.
+        const how = this.ended.get(id);
+        const told = how === 'shattered' || how === 'spent' || (how === 'lowered' && LOWERED_IS_SPENT);
+        // Told 'lowered' its owner took it off: it ended before its time WHENEVER it went, also on the very
+        // tick of its until, where the two ticks alone would say spent (a Pike Wall's rows at every plain end).
+        const early = how === 'lowered' || now < was.until;
+        const state: BarrierEnd = told ? (how === 'shattered' ? BARRIER_END.shattered : BARRIER_END.spent) : early ? BARRIER_END.shattered : BARRIER_END.spent;
+        this.gone.push({ id, at: now, x: was.x, y: was.y, r: was.r, hx: was.hx, hy: was.hy, state, told, what: was.what, solid });
       }
     }
     // The ones that came in this tick: not held at the tick before, which the scene saw. One that stands keeps its tick.
@@ -188,7 +230,7 @@ export class GoneBarriers {
       for (const b of barriers) {
         const sh = b.shape;
         const capsule = sh.kind === 'capsule';
-        this.stood.set(b.id, { id: b.id, x: sh.x, y: sh.y, r: sh.r, hx: capsule ? sh.hx : 0, hy: capsule ? sh.hy : 0, until: b.until, owner: b.owner });
+        this.stood.set(b.id, { id: b.id, x: sh.x, y: sh.y, r: sh.r, hx: capsule ? sh.hx : 0, hy: capsule ? sh.hy : 0, until: b.until, owner: b.owner, what: b.what });
       }
     }
     this.stoodAt = now;

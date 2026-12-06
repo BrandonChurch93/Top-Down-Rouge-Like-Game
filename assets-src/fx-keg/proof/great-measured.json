@@ -1,0 +1,771 @@
+{
+ "main": "c2535c66",
+ "giants": "ee1fac55",
+ "markPaintOutsetL": 0.47,
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "tell": {
+    "ringSaidPx": 560,
+    "ringWantedPaintedPx": 635.2,
+    "ringDrawnPx": {
+     "0.17": 636,
+     "0.5": 636,
+     "0.83": 636,
+     "0.99": 636
+    },
+    "ringOffPx": 0.8,
+    "tellTicks": 144,
+    "windUpTicks": 48,
+    "strikeTicks": 12,
+    "barrelLaidByTheScriptPx": [
+     63.2,
+     111.2
+    ],
+    "barrelL": [
+     0.79,
+     1.39
+    ]
+   },
+   "life": {
+    "0": {
+     "thrown": {
+      "agoTicks": 0,
+      "lifeTicks": 72,
+      "px": 188596,
+      "boxPx": [
+       550,
+       440
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -28.0
+      ],
+      "reachOfRadius": 0.996,
+      "coversOfDisc": 0.766
+     },
+     "larger": {
+      "agoTicks": 0,
+      "lifeTicks": 72,
+      "px": 188596,
+      "boxPx": [
+       550,
+       440
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -28.0
+      ],
+      "reachOfRadius": 0.996,
+      "coversOfDisc": 0.766
+     },
+     "great": {
+      "agoTicks": 0,
+      "lifeTicks": 72,
+      "px": 188596,
+      "boxPx": [
+       550,
+       440
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -28.0
+      ],
+      "reachOfRadius": 0.996,
+      "coversOfDisc": 0.766
+     },
+     "thrown unlike larger px": 27005,
+     "thrown unlike great px": 14822,
+     "larger unlike great px": 26729
+    },
+    "0.08": {
+     "thrown": {
+      "agoTicks": 6,
+      "lifeTicks": 72,
+      "px": 197831,
+      "boxPx": [
+       560,
+       522
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -41.0
+      ],
+      "reachOfRadius": 1.077,
+      "coversOfDisc": 0.8
+     },
+     "larger": {
+      "agoTicks": 6,
+      "lifeTicks": 72,
+      "px": 197831,
+      "boxPx": [
+       560,
+       522
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -41.0
+      ],
+      "reachOfRadius": 1.077,
+      "coversOfDisc": 0.8
+     },
+     "great": {
+      "agoTicks": 6,
+      "lifeTicks": 72,
+      "px": 200351,
+      "boxPx": [
+       560,
+       540
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -40.0
+      ],
+      "reachOfRadius": 1.106,
+      "coversOfDisc": 0.808
+     },
+     "thrown unlike larger px": 42302,
+     "thrown unlike great px": 196357,
+     "larger unlike great px": 196415
+    },
+    "0.2": {
+     "thrown": {
+      "agoTicks": 14,
+      "lifeTicks": 72,
+      "px": 15028,
+      "boxPx": [
+       221,
+       201
+      ],
+      "boxMiddleOffPx": [
+       -7.5,
+       -58.5
+      ],
+      "reachOfRadius": 0.58,
+      "coversOfDisc": 0.061
+     },
+     "larger": {
+      "agoTicks": 14,
+      "lifeTicks": 72,
+      "px": 64966,
+      "boxPx": [
+       290,
+       313
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -30.5
+      ],
+      "reachOfRadius": 0.735,
+      "coversOfDisc": 0.264
+     },
+     "great": {
+      "agoTicks": 14,
+      "lifeTicks": 72,
+      "px": 50211,
+      "boxPx": [
+       305,
+       224
+      ],
+      "boxMiddleOffPx": [
+       -6.5,
+       -12.0
+      ],
+      "reachOfRadius": 0.575,
+      "coversOfDisc": 0.204
+     },
+     "thrown unlike larger px": 64964,
+     "thrown unlike great px": 50694,
+     "larger unlike great px": 68594
+    },
+    "0.4": {
+     "thrown": {
+      "agoTicks": 29,
+      "lifeTicks": 72,
+      "px": 22541,
+      "boxPx": [
+       333,
+       256
+      ],
+      "boxMiddleOffPx": [
+       -15.5,
+       -50.0
+      ],
+      "reachOfRadius": 0.723,
+      "coversOfDisc": 0.092
+     },
+     "larger": {
+      "agoTicks": 29,
+      "lifeTicks": 72,
+      "px": 93380,
+      "boxPx": [
+       363,
+       369
+      ],
+      "boxMiddleOffPx": [
+       -7.5,
+       -53.5
+      ],
+      "reachOfRadius": 0.925,
+      "coversOfDisc": 0.379
+     },
+     "great": {
+      "agoTicks": 29,
+      "lifeTicks": 72,
+      "px": 86466,
+      "boxPx": [
+       412,
+       290
+      ],
+      "boxMiddleOffPx": [
+       -9.0,
+       -22.0
+      ],
+      "reachOfRadius": 0.779,
+      "coversOfDisc": 0.351
+     },
+     "thrown unlike larger px": 93372,
+     "thrown unlike great px": 86781,
+     "larger unlike great px": 108362
+    },
+    "0.65": {
+     "thrown": {
+      "agoTicks": 47,
+      "lifeTicks": 72,
+      "px": 27432,
+      "boxPx": [
+       432,
+       348
+      ],
+      "boxMiddleOffPx": [
+       -20.0,
+       4.0
+      ],
+      "reachOfRadius": 0.847,
+      "coversOfDisc": 0.111
+     },
+     "larger": {
+      "agoTicks": 47,
+      "lifeTicks": 72,
+      "px": 119566,
+      "boxPx": [
+       456,
+       466
+      ],
+      "boxMiddleOffPx": [
+       -17.0,
+       -48.0
+      ],
+      "reachOfRadius": 1.084,
+      "coversOfDisc": 0.481
+     },
+     "great": {
+      "agoTicks": 47,
+      "lifeTicks": 72,
+      "px": 122010,
+      "boxPx": [
+       497,
+       368
+      ],
+      "boxMiddleOffPx": [
+       -10.5,
+       -21.0
+      ],
+      "reachOfRadius": 0.944,
+      "coversOfDisc": 0.495
+     },
+     "thrown unlike larger px": 119506,
+     "thrown unlike great px": 122378,
+     "larger unlike great px": 148529
+    },
+    "0.9": {
+     "thrown": {
+      "agoTicks": 65,
+      "lifeTicks": 72,
+      "px": 30155,
+      "boxPx": [
+       474,
+       386
+      ],
+      "boxMiddleOffPx": [
+       -23.0,
+       5.0
+      ],
+      "reachOfRadius": 0.934,
+      "coversOfDisc": 0.122
+     },
+     "larger": {
+      "agoTicks": 65,
+      "lifeTicks": 72,
+      "px": 132627,
+      "boxPx": [
+       497,
+       509
+      ],
+      "boxMiddleOffPx": [
+       -19.5,
+       -47.5
+      ],
+      "reachOfRadius": 1.157,
+      "coversOfDisc": 0.521
+     },
+     "great": {
+      "agoTicks": 65,
+      "lifeTicks": 72,
+      "px": 139544,
+      "boxPx": [
+       538,
+       402
+      ],
+      "boxMiddleOffPx": [
+       -12.0,
+       -21.0
+      ],
+      "reachOfRadius": 1.021,
+      "coversOfDisc": 0.566
+     },
+     "thrown unlike larger px": 132148,
+     "thrown unlike great px": 139885,
+     "larger unlike great px": 168751
+    }
+   },
+   "flashMiddleOffTheRingsMiddlePx": [
+    0.0,
+    -28.0
+   ],
+   "twoIds": {
+    "0.2": 52825,
+    "0.65": 131371
+   },
+   "settings": {
+    "0": {
+     "reduced-b100 unlike on px": 199319,
+     "off-b100 unlike on px": 199633,
+     "on-b50 unlike on px": 190102,
+     "reduced unlike off px": 175180
+    },
+    "0.06": {
+     "reduced unlike off px": 178658
+    }
+   },
+   "besideAKegsBlast": {
+    "0.08": {
+     "keg": {
+      "px": 31778,
+      "boxPx": [
+       224,
+       211
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -16.5
+      ],
+      "reachOfRadius": 1.085,
+      "coversOfDisc": 0.802
+     },
+     "kegRingPx": 224,
+     "greatOfKegBreadth": 2.5
+    },
+    "0.4": {
+     "keg": {
+      "px": 14932,
+      "boxPx": [
+       146,
+       147
+      ],
+      "boxMiddleOffPx": [
+       -3.0,
+       -21.5
+      ],
+      "reachOfRadius": 0.922,
+      "coversOfDisc": 0.379
+     },
+     "kegRingPx": 224,
+     "greatOfKegBreadth": 2.82
+    }
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "tell": {
+    "ringSaidPx": 675.1,
+    "ringWantedPaintedPx": 765.8,
+    "ringDrawnPx": {
+     "0.17": 765,
+     "0.5": 765,
+     "0.83": 765,
+     "0.99": 765
+    },
+    "ringOffPx": 0.8,
+    "tellTicks": 144,
+    "windUpTicks": 48,
+    "strikeTicks": 12,
+    "barrelLaidByTheScriptPx": [
+     76.2,
+     134.0
+    ],
+    "barrelL": [
+     0.79,
+     1.39
+    ]
+   },
+   "life": {
+    "0": {
+     "thrown": {
+      "agoTicks": 0,
+      "lifeTicks": 72,
+      "px": 274082,
+      "boxPx": [
+       665,
+       531
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -33.5
+      ],
+      "reachOfRadius": 0.996,
+      "coversOfDisc": 0.766
+     },
+     "larger": {
+      "agoTicks": 0,
+      "lifeTicks": 72,
+      "px": 274082,
+      "boxPx": [
+       665,
+       531
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -33.5
+      ],
+      "reachOfRadius": 0.996,
+      "coversOfDisc": 0.766
+     },
+     "great": {
+      "agoTicks": 0,
+      "lifeTicks": 72,
+      "px": 274082,
+      "boxPx": [
+       665,
+       531
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -33.5
+      ],
+      "reachOfRadius": 0.996,
+      "coversOfDisc": 0.766
+     },
+     "thrown unlike larger px": 39367,
+     "thrown unlike great px": 21823,
+     "larger unlike great px": 38843
+    },
+    "0.08": {
+     "thrown": {
+      "agoTicks": 6,
+      "lifeTicks": 72,
+      "px": 287550,
+      "boxPx": [
+       675,
+       629
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -49.5
+      ],
+      "reachOfRadius": 1.077,
+      "coversOfDisc": 0.8
+     },
+     "larger": {
+      "agoTicks": 6,
+      "lifeTicks": 72,
+      "px": 287550,
+      "boxPx": [
+       675,
+       629
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -49.5
+      ],
+      "reachOfRadius": 1.077,
+      "coversOfDisc": 0.8
+     },
+     "great": {
+      "agoTicks": 6,
+      "lifeTicks": 72,
+      "px": 291215,
+      "boxPx": [
+       675,
+       656
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -50.0
+      ],
+      "reachOfRadius": 1.119,
+      "coversOfDisc": 0.808
+     },
+     "thrown unlike larger px": 61249,
+     "thrown unlike great px": 284891,
+     "larger unlike great px": 284965
+    },
+    "0.2": {
+     "thrown": {
+      "agoTicks": 14,
+      "lifeTicks": 72,
+      "px": 21871,
+      "boxPx": [
+       268,
+       243
+      ],
+      "boxMiddleOffPx": [
+       -9.5,
+       -70.5
+      ],
+      "reachOfRadius": 0.579,
+      "coversOfDisc": 0.061
+     },
+     "larger": {
+      "agoTicks": 14,
+      "lifeTicks": 72,
+      "px": 94302,
+      "boxPx": [
+       351,
+       377
+      ],
+      "boxMiddleOffPx": [
+       0.0,
+       -36.5
+      ],
+      "reachOfRadius": 0.734,
+      "coversOfDisc": 0.263
+     },
+     "great": {
+      "agoTicks": 14,
+      "lifeTicks": 72,
+      "px": 72931,
+      "boxPx": [
+       368,
+       270
+      ],
+      "boxMiddleOffPx": [
+       -7.5,
+       -14.0
+      ],
+      "reachOfRadius": 0.575,
+      "coversOfDisc": 0.204
+     },
+     "thrown unlike larger px": 94296,
+     "thrown unlike great px": 73617,
+     "larger unlike great px": 99539
+    },
+    "0.4": {
+     "thrown": {
+      "agoTicks": 29,
+      "lifeTicks": 72,
+      "px": 32843,
+      "boxPx": [
+       401,
+       309
+      ],
+      "boxMiddleOffPx": [
+       -19.0,
+       -60.5
+      ],
+      "reachOfRadius": 0.723,
+      "coversOfDisc": 0.092
+     },
+     "larger": {
+      "agoTicks": 29,
+      "lifeTicks": 72,
+      "px": 135708,
+      "boxPx": [
+       439,
+       444
+      ],
+      "boxMiddleOffPx": [
+       -9.0,
+       -65.0
+      ],
+      "reachOfRadius": 0.924,
+      "coversOfDisc": 0.379
+     },
+     "great": {
+      "agoTicks": 29,
+      "lifeTicks": 72,
+      "px": 125596,
+      "boxPx": [
+       496,
+       349
+      ],
+      "boxMiddleOffPx": [
+       -10.5,
+       -26.5
+      ],
+      "reachOfRadius": 0.779,
+      "coversOfDisc": 0.351
+     },
+     "thrown unlike larger px": 135710,
+     "thrown unlike great px": 126056,
+     "larger unlike great px": 157424
+    },
+    "0.65": {
+     "thrown": {
+      "agoTicks": 47,
+      "lifeTicks": 72,
+      "px": 39915,
+      "boxPx": [
+       520,
+       420
+      ],
+      "boxMiddleOffPx": [
+       -24.5,
+       5.0
+      ],
+      "reachOfRadius": 0.847,
+      "coversOfDisc": 0.112
+     },
+     "larger": {
+      "agoTicks": 47,
+      "lifeTicks": 72,
+      "px": 173710,
+      "boxPx": [
+       551,
+       563
+      ],
+      "boxMiddleOffPx": [
+       -21.0,
+       -57.5
+      ],
+      "reachOfRadius": 1.083,
+      "coversOfDisc": 0.481
+     },
+     "great": {
+      "agoTicks": 47,
+      "lifeTicks": 72,
+      "px": 177285,
+      "boxPx": [
+       599,
+       444
+      ],
+      "boxMiddleOffPx": [
+       -13.0,
+       -25.0
+      ],
+      "reachOfRadius": 0.944,
+      "coversOfDisc": 0.495
+     },
+     "thrown unlike larger px": 173621,
+     "thrown unlike great px": 177831,
+     "larger unlike great px": 215857
+    },
+    "0.9": {
+     "thrown": {
+      "agoTicks": 65,
+      "lifeTicks": 72,
+      "px": 43869,
+      "boxPx": [
+       572,
+       465
+      ],
+      "boxMiddleOffPx": [
+       -27.5,
+       6.5
+      ],
+      "reachOfRadius": 0.934,
+      "coversOfDisc": 0.123
+     },
+     "larger": {
+      "agoTicks": 65,
+      "lifeTicks": 72,
+      "px": 192560,
+      "boxPx": [
+       599,
+       614
+      ],
+      "boxMiddleOffPx": [
+       -24.0,
+       -57.0
+      ],
+      "reachOfRadius": 1.157,
+      "coversOfDisc": 0.52
+     },
+     "great": {
+      "agoTicks": 65,
+      "lifeTicks": 72,
+      "px": 202670,
+      "boxPx": [
+       648,
+       485
+      ],
+      "boxMiddleOffPx": [
+       -14.5,
+       -25.5
+      ],
+      "reachOfRadius": 1.021,
+      "coversOfDisc": 0.565
+     },
+     "thrown unlike larger px": 191832,
+     "thrown unlike great px": 203162,
+     "larger unlike great px": 245132
+    }
+   },
+   "flashMiddleOffTheRingsMiddlePx": [
+    0.0,
+    -33.7
+   ],
+   "twoIds": {
+    "0.2": 76679,
+    "0.65": 190909
+   },
+   "settings": {
+    "0": {
+     "reduced-b100 unlike on px": 287913,
+     "off-b100 unlike on px": 287913,
+     "on-b50 unlike on px": 274080,
+     "reduced unlike off px": 252141
+    },
+    "0.06": {
+     "reduced unlike off px": 257298
+    }
+   },
+   "besideAKegsBlast": {
+    "0.08": {
+     "keg": {
+      "px": 46183,
+      "boxPx": [
+       270,
+       255
+      ],
+      "boxMiddleOffPx": [
+       -0.5,
+       -19.5
+      ],
+      "reachOfRadius": 1.085,
+      "coversOfDisc": 0.803
+     },
+     "kegRingPx": 270.04,
+     "greatOfKegBreadth": 2.5
+    },
+    "0.4": {
+     "keg": {
+      "px": 21756,
+      "boxPx": [
+       176,
+       178
+      ],
+      "boxMiddleOffPx": [
+       -3.5,
+       -26.0
+      ],
+      "reachOfRadius": 0.926,
+      "coversOfDisc": 0.38
+     },
+     "kegRingPx": 270.04,
+     "greatOfKegBreadth": 2.82
+    }
+   }
+  }
+ }
+}

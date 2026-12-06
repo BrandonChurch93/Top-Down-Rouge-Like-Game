@@ -122,9 +122,12 @@ try {
     // A MEASURE'S STILLS: every painted body of land 1 alone, on flat black and on flat white
     // a body is measured on the painted floor of ITS land: the floors' list names its land, a body's look names its own
     const land = String(FLOORS[name][Object.keys(FLOORS[name])[0]].land).toLowerCase();
-    const every = [...small, ...big.map((b) => ({ look: b.look, form: b.form, id: b.look }))];
+    // a line of the form `part` is a thing a boss stands up (the Warchief's standard), no body of the rules'
+    // roster: the rules stop no walker's radius for it and the judge's places are a body's; it is named, not judged
+    const bodiesOf = big.filter((b) => b.form !== 'part');
+    const every = [...small, ...bodiesOf.map((b) => ({ look: b.look, form: b.form, id: b.look }))];
     const all = every.filter((b) => b.look.split(/[-_]/).includes(land));
-    notOfLand = every.filter((b) => !all.includes(b)).map((b) => `${b.look}.${b.form}`);
+    notOfLand = [...every.filter((b) => !all.includes(b)).map((b) => `${b.look}.${b.form}`), ...big.filter((b) => b.form === 'part').map((b) => `${b.look}.${b.form} (a boss's part, no body)`)];
     // the radius the rules stop each at (the judge: a place where its ground point lies inside a solid grown by it is forbidden)
     for (const b of all) b.radiusL = await page.evaluate(([id, form]) => window.bodiesDev.groundRadius(id, form), [b.id, b.form]);
     bodiesSaid = all;

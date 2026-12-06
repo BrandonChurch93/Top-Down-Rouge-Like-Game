@@ -88,8 +88,25 @@ def main():
     own_clips = {clip_of(k) for names in own['sheets'].values() for k in names if k not in ('cal', 'unused')}
     spec = json.load(open(os.path.join(REG, 'keys.json')))
     sheets = {}
+    # THE ORDER OF A SHARED CLIP (own.json, `order`; the lead's ruling E of Dec 5, 2026, 4:02 PM MT, on the elite
+    # Ogre-Knight's recovery: "YES, the order 2, 1, 3 into the game, NO take"): the elite's key i of a clip named
+    # there is its regular's key order[i - 1] of that clip. The regular's place on the tool's sheet is cut under
+    # the elite's name, and `theirs` says of an elite's key which key of the regular it is.
+    order = own.get('order', {})
+    for clip, numbers in order.items():
+        if clip in own_clips or sorted(numbers) != list(range(1, len(numbers) + 1)):
+            raise SystemExit(f'own.json, order: {clip} is a clip of the elite\'s own, or {numbers} is no order of its keys')
+
+    def mine(n):
+        clip = clip_of(n)
+        return n if clip not in order else f"{clip}-{order[clip].index(int(n.rsplit('-', 1)[1])) + 1}"
+
+    def theirs(k):
+        clip = clip_of(k)
+        return k if clip not in order else f"{clip}-{order[clip][int(k.rsplit('-', 1)[1]) - 1]}"
+
     for sheet, names in spec['sheets'].items():
-        left = [n if n in ('cal', 'unused') or clip_of(n) not in own_clips else 'unused' for n in names]
+        left = [n if n in ('cal', 'unused') else mine(n) if clip_of(n) not in own_clips else 'unused' for n in names]
         if any(n not in ('cal', 'unused') for n in left):
             sheets[sheet] = left
             copy('original/' + sheet)
@@ -133,10 +150,25 @@ def main():
         except SystemExit as e:
             if e.code:
                 raise
+    # A REGULAR LIFTED AFTER THE CUT (keys/lift.json of its folder, written by a script that reads a whole clip of
+    # ITS keys and so cannot be run here, where the clips are the elite's own): an elite that is toned at the cut
+    # (`afterShared`) keeps the shared key AS CUT, before the lift, so that it is of one lightness with the clips
+    # of its own. The bytes then differ from the regular's file, and what is shown here is the shape: one alpha,
+    # pixel for pixel (the lift leaves the alpha as cut). tests/world/bodies/keys.test.ts holds the same.
+    lift_file = os.path.join(REG, 'keys', 'lift.json')
+    lifted = json.load(open(lift_file))['keys'] if os.path.isfile(lift_file) else {}
     for k in shared:
-        rel = f'keys/{k}.png'
-        if sha(os.path.join(REG, rel)) != sha(os.path.join(HERE, rel)):
-            raise SystemExit(f'{rel}: cut anew here, it is not the regular\'s file')
+        rel, his = f'keys/{k}.png', f'keys/{theirs(k)}.png'
+        if sha(os.path.join(REG, his)) == sha(os.path.join(HERE, rel)):
+            continue
+        if own.get('afterShared') and theirs(k) in lifted:
+            from PIL import Image
+            a, b = Image.open(os.path.join(HERE, rel)).convert('RGBA'), Image.open(os.path.join(REG, his)).convert('RGBA')
+            if a.size != b.size or a.getchannel('A').tobytes() != b.getchannel('A').tobytes():
+                raise SystemExit(f'{rel}: cut anew here, its alpha is not the regular\'s lifted key\'s')
+            print(f'{rel}: kept as cut, before the regular\'s lift (one alpha with the lifted key)')
+            continue
+        raise SystemExit(f'{rel}: cut anew here, it is not the regular\'s file')
     # an elite whose keys are set toward its approved rim form at the cut (own.json, `afterShared`: a script of
     # THIS folder, the elite Brigand Crossbowman's tone.py) has it run here: after each shared key was shown to be
     # the regular's file, before the edge frames are made from the keys. Such a script keeps its own record of

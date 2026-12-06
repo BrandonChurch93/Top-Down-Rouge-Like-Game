@@ -12,7 +12,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit`, `beatLaid` (SEAMS A, below: the role's word on the tick a beat is laid), `groundLaid` (THE DOORS AFTER HOOK 2, below: told of every Ground asked for, its ids and clock, or null) |
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed` (answers `target?: { radiusL }`: the hot slab's part, `BLOCK_PART`), `struck`, `before`, `laneOf` |
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
-| `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
+| `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill` (may answer `what?`, the contract's word of the wall, since T50's child 97ef27f6; none named: `bramble`), `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2) |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, A1 BY THE CARD'S READING below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where the marks alone leave a counted way out and the solids would take it) |
 
@@ -75,6 +75,48 @@ said before. A signature never writes `Enemy.pose`.
 signature's own key (SIGNS B's Lost in the Dust key 3); it says the moment for the stronger form alone and
 types the cue at one place of the folder. `Role.entry?(state, ctx, fight, body)` (`role.ts`): a tick of the
 entry, optional, called by the frame (the boss builder's one line) on every tick of the entry.
+
+## FOR T50, IN HAND, NOT HANDED IN: the fallen block says `block`, the wall says `bramble`, `shattered` at a crash (Dec 5, 2026, 4:25 PM MT)
+
+Children of 0b531dd7 (taken for T49) on agent/boss-2. NOT a hand-in: by the lead's word of 4:18 PM MT the
+one sha comes when T49's main is merged into it, with a whole run alone and `npm run replay`.
+
+**THE FOOT.** 526257b4, a merge of the rides' T49 head a3db69459291116aadddeae0b67a30c84bdf87d4 (it holds the
+contract's T49 words; main c2535c66 holds none of them). The lead's yes of 4:18 PM MT. tsc 0 after it.
+
+**THE SKYLORD'S FALLEN BLOCK SAYS `block` (the lead's ask of 4:11 PM MT, on the capture builder's finding at
+LA1.4; the pattern of the lords' LORD 47).** The raise is mine: skylord.ts `raiseBlock`.
+- MEND 99a5540095f857dd1f1e29170588d9fa9e6088cb: the ask of the raise carries `what: 'block'` (a block laid
+  again by `holdBlock` says it again). `keepBlocks` says the contract's `shattered` at field.lower where the
+  block shattered (types.ts BARRIER_ENDS names this very case, a dive that ends against the block).
+- TWO PICKS, marked in keepBlocks with their plan lines: a block a weapon broke (LA6 l.107) is told as
+  shattered too; a block whose time is over or that its signature took is told as `lowered`, since the role
+  takes it off in its own step (loop/sim.ts l.375) before the field's step would tell it spent (l.398).
+- RED FIRST 03d0d26e, tests/sim/boss/skylord-block-what.test.ts (new, six clauses): MEASURED 5 failed, 1
+  passed. After: 6 of 6; tests/sim/boss/skylord*: 16 files, 344 passed, 1 todo, 0 failed; tsc 0.
+- A FACT FOR A READER OF barrierEnded, STATED: a block a Swoop's lane ends at is taken off and raised again
+  to the dive's end (`holdBlock`: the field alone writes a barrier and has no call that moves an `until`).
+  The first barrier's end is told `lowered` with the word while the block still lies, and the new barrier
+  has a new id and a new `from`. The block's own tale stands in the bag (SkylordOwn.blocks and `gone`).
+
+**THE RUNNER'S WALL SAYS `bramble` (not asked by the lead's mail; the contract's list names it and "each
+maker its what"; built as a pick of small cost).** The raise is mine: runner.ts `raiseWall`.
+- MEND 97ef27f65fb36ba355638979c43934f568f433ed: the ask of each disc's raise carries the word.
+  `RunnerSeams.spill`'s answer may name it (`what?`, new, optional; the bag's solids keep it). ONE PICK,
+  marked at `WALL_WHAT`: a wall whose signature names none is a bramble (the one signature that fills the
+  seam today is the Bramble Cutoff, runner-la2.ts, which is SIGNS A's and is not touched).
+- RED FIRST 299ff560, tests/sim/boss/runner-wall-what.test.ts (new, four clauses):
+  MEASURED 3 failed, 1 passed. After: 4 of 4; tests/sim/boss/runner*: 19 files, 462 passed, 2 todo.
+
+**WHICH STORED RIDES MOVE: NONE, by the tests' last clauses** (the lords' clause 6 pattern): no file of
+replays/ or judged/ starts in a level whose fights hold a Skylord or a Runner (all ten start in LA1.1).
+The word is state (Barrier.what). MEASURED by the replay at the hand-in, not yet.
+
+**NOT DONE, NOT RUN.** No whole run, no quick list, no build, no replay on these children. Hazard.mouth
+and flown for my roles' shots and BossFight.entryMarks for a role's call: not asked, not built.
+
+**SLIPS OF MINE, said.** My mail to the lead on the Great Barrel was stamped 4:21 PM MT without a read of
+the clock in that step; the clock stood at 4:17 to 4:18 PM.
 
 ## FOR T49, ONE sha: main c2535c66 joined; the gates from the lock; the fuse; the pose word; the whole run as it is (Dec 5, 2026, 3:40 PM MT)
 
