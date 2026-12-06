@@ -87,7 +87,7 @@ describe('every baked outline frame of assets-src/, by discovery', () => {
 describe('every pack frame named edge-*, by discovery', () => {
   const reader = sheetReader();
 
-  it.skipIf(!reader.ok)('(a) at the strength 0 no laid pixel of any outline frame of a pack is pale; (b) a part of cut keys in a pack has its outline frames there', () => {
+  it.skipIf(!reader.ok)('(a) at the strength 0 no laid pixel of any outline frame of a pack is pale; (b) a part of cut keys in a pack has its outline frames there, or the pack says its outline is in its keys and it has none', () => {
     const parts = walkPacks(PICTURES);
     const withFrames = parts.filter((p) => p.frames.length > 0);
     expect(withFrames.length).toBeGreaterThan(0);
@@ -95,7 +95,18 @@ describe('every pack frame named edge-*, by discovery', () => {
     const all = withFrames.flatMap((p) => p.frames);
     expect(faults(all.filter((f) => f.unread !== undefined || f.laid === 0))).toEqual([]);
     if (strength === 0) expect(faults(all)).toEqual([]);
-    expect(parts.filter((p) => p.keyed && p.frames.length === 0 && NONE_ON_PURPOSE[p.part] === undefined).map((p) => `${p.pack}: ${p.part}`)).toEqual([]);
+    expect(parts.filter((p) => p.keyed && p.frames.length === 0 && !p.edgeInKeys && NONE_ON_PURPOSE[p.part] === undefined).map((p) => `${p.pack}: ${p.part}`)).toEqual([]);
+    // THE BAKED EDGE: a part whose pack says the word has no outline frame there, its source says the same word,
+    // and its edge/ files stand in assets-src/ (walked above; baked.test.ts holds each baked key to them)
+    const inKeys = parts.filter((p) => p.edgeInKeys);
+    expect(inKeys.filter((p) => p.frames.length > 0).map((p) => `${p.pack}: ${p.part}`)).toEqual([]);
+    const source = walkSource(PICTURES);
+    for (const p of inKeys) {
+      const word = (JSON.parse(readFileSync(join(PICTURES, 'assets-src', p.part, 'part.json'), 'utf8')) as { edge?: string }).edge;
+      expect(`${p.part} ${word}`).toBe(`${p.part} baked`);
+      expect(source.find((s) => s.part === p.part)?.frames.length ?? 0, `${p.part}: no edge/ file at the source`).toBeGreaterThan(0);
+    }
+    if (inKeys.length) console.info(`outline guard: the outline in the keys (edge: baked): ${inKeys.map((p) => `${p.pack} ${p.part}`).join(', ')}`);
   });
 });
 

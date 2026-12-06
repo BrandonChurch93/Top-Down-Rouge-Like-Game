@@ -20,7 +20,8 @@ const ROOT = resolve('.');
 const BODIES = ['body-la1-boar-raider', 'body-la1-gargoyle-hound', 'body-la1-boar-raider-elite', 'body-la1-gargoyle-hound-elite', 'body-la1-ogre-knight'] as const;
 /** The two that are painted with a head as a layer of its own (crest.py): their layers' flash stays stored. */
 const WITH_LAYERS = ['body-la1-boar-raider-elite', 'body-la1-gargoyle-hound-elite'];
-type Frame = { name: string; file: string };
+/** `of`: of a key with its dark edge baked into it (assets-src/body-common/bake.py), the plain key's file and its edge's. */
+type Frame = { name: string; file: string; of?: [string, string] };
 const framesOf = (part: string): Map<string, Frame> => {
   const said = JSON.parse(readFileSync(join(ROOT, 'assets-src', part, 'part.json'), 'utf8')) as { frames: Frame[] };
   return new Map(said.frames.map((f) => [f.name, f]));
@@ -52,7 +53,7 @@ describe('THE FLASH MADE AT THE DRAW: the rule (flash.ts) against today\'s flash
   });
 
   for (const part of BODIES) {
-    it(`${part}: the flash file of every whole key (flash/<key>.png) is what the rule makes of the key's own frame, pixel for pixel (no channel off); every key has one, and part.json names none of them for a pack`, () => {
+    it(`${part}: the flash file of every whole key (flash/<key>.png) is what the rule makes of the plain key, pixel for pixel (no channel off); every key has one, and part.json names none of them for a pack; of a key with its edge baked in, the draw's flash holds all of it and the edge too`, () => {
       const frames = framesOf(part);
       const flashes = [...frames.keys()].filter((n) => n.startsWith(FLASH.prefix));
       // what part.json still names of the flash is what the draw cannot make: the layers, where the part has them
@@ -63,9 +64,23 @@ describe('THE FLASH MADE AT THE DRAW: the rule (flash.ts) against today\'s flash
       expect(keys.length).toBeGreaterThan(0);
       for (const name of keys) {
         expect(flashFrom(`${part}/${FLASH.prefix}${name}`)).toBe(`${part}/${name}`);
-        const key = readPng(join(ROOT, 'assets-src', part, frames.get(name)!.file)), flash = readPng(join(ROOT, 'assets-src', part, 'flash', `${name}.png`));
+        const frame = frames.get(name)!;
+        const key = readPng(join(ROOT, 'assets-src', part, frame.of?.[0] ?? frame.file)), flash = readPng(join(ROOT, 'assets-src', part, 'flash', `${name}.png`));
         expect([flash.width, flash.height]).toEqual([key.width, key.height]);
         expect(`${name}: ${off(flashOf(key.rgba), flash.rgba)} bytes off`).toBe(`${name}: 0 bytes off`);
+        if (frame.of === undefined) continue;
+        // THE BAKED EDGE: the frame the pack holds is the key WITH its dark edge, and the draw makes the flash of
+        // that frame's shape: the white lies over the edge too for the hit's length (the lead's ruling of Dec 6,
+        // 2026, 1:25 AM MT, (a): "TAKEN AS IT IS for the regulars"). Held here so that it is not forgotten: the
+        // draw's flash is nowhere fainter than the plain key's and holds pixels the plain key's has none of.
+        const drawn = flashOf(readPng(join(ROOT, 'assets-src', part, frame.file)).rgba);
+        let fainter = 0, more = 0;
+        for (let i = 3; i < drawn.length; i += 4) {
+          if (drawn[i]! < flash.rgba[i]!) fainter++;
+          if (drawn[i]! > 0 && flash.rgba[i] === 0) more++;
+        }
+        expect(`${name}: ${fainter} px fainter`).toBe(`${name}: 0 px fainter`);
+        expect(more, `${name}: the baked key's shape reaches no further than the plain key's`).toBeGreaterThan(0);
       }
       // and flash/ holds no file that is no key's
       expect(readdirSync(join(ROOT, 'assets-src', part, 'flash')).sort()).toEqual(keys.map((k) => `${k}.png`).sort());

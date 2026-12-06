@@ -92,6 +92,8 @@ try {
         { what: 'walking', m: { walk } },
         { what: 'at a hit, flashing on', m: { hit: 0 } },
         { what: 'at a hit, flashing reduced', m: { hit: 0, flashing: 'reduced' } },
+        { what: 'at a hit, flashing off', m: { hit: 0, flashing: 'off' } },
+        { what: 'frozen', m: { idle: 0, frozen: true } },
         ...fades.map((m, n) => ({ what: `the fade of its death, step ${n + 1} of ${fades.length}`, m })),
       ];
       // ONE STILL A MOMENT: the floor's cut is laid about a still's middle and is no wider than a few bodies, so a
