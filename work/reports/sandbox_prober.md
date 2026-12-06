@@ -2,6 +2,89 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 4:11 AM MT: T51 HAND-IN (the merge of main 06f459f6) and THE WHOLE PAGE CHECK ON THE LANDED MAIN
+
+THE WHOLE PAGE CHECK on main 06f459f606e86668a4520d2e1f8d8023a53359e4 (tree 39d414a0), the lead's order of 3:29 AM.
+MEASURED: `node tests/app/page-check.mjs` whole, on the plain build of that sha (build exit 0, 3:33 AM), ALONE (the
+second touch rides of row 2 were killed first at 3:32 AM and are owed again; beside it text and git reads only),
+niced, 3:33:28 to 4:09:43 AM (36 min 15 s), exit 1; it ended and did not stand still. Last line "page-check: 1
+failed"; 742 PASS, 1 FAIL, nothing on stderr. The one FAIL is the expected clause, the apps builder's: "phoneUpright:
+net: (2) with the net back the files come at the clock's next asking, the ride takes the family sideways_phone and
+goes on", ticks [935, 935], laid level_up/hand_standard, the same as on the first head. Log /tmp/pc-main.log.
+
+THE MERGE FOR T51: branch agent/packs-t51 = my head 6c468e76 with main 06f459f6 merged (d86943a5); it differs from
+main by this report alone, no code. MEASURED on the merged tree, alone: my quick list 33 files, 218 passed, 3
+expected fail, 0 failed, 0 skipped (4:10:20 to 4:10:44 AM); tsc --noEmit exit 0 (4:10:49 to 4:11:02 AM); the
+ledger's --check PASS (peak 295.4 of 300 MB; iPad with LA1.10 256.9 of 290). NOT RUN: npm run build on the merged
+tree (MEASURED on 06f459f6 itself, whose src is the same), the whole npm test, the played check, the draw-cost
+check (no pack and no scenes listing moved by me). PICKS: 0 new. Free disk 4.2 GB.
+
+OWED: the ledger's peak for the knight painter's closer cut (his 0b3a3eb4 holds no path under public/; the tool
+counts the files under public/, so it waits for the sha that holds the packed pictures; STATED by sum about 297.0
+MB); the second rides of the three touch windows of row 2; the --write ride on the T51 trial head.
+
+## Dec 6, 2026, 3:23 AM MT: ROW 2 OF THE 12:54 AM MAIL, THE PLAYED ROW AT THE CLOSER VIEW (first rides)
+
+WHAT RODE. The plain build of f5673a21 (the same src as the trial head b3531f06), the built page, level 1 of land 1
+from the title's Ride, the view as the tree lays it (MEASURED at the first step: 0.75; wide 18.00 x 10.13 L, iPad
+15.59 x 11.69, upright phone 9.17 x 19.88, sideways phone 19.88 x 9.17). The steering is a SCRIPT's, not a hand's:
+the page's real keys on the computer (W A S D, the quick pick 1, Enter), a touch of the browser's own (CDP) on the
+three others (the stick's thumb at 16 percent of the width on the iPad and the sideways phone, at the middle on the
+upright phone, 82 percent of the height; a tap on the first card). The page drew about 3 to 4 pictures a second of
+the clock on this machine (software card), six steps a picture, so a ride of 100 seconds took about 400 to 500 s.
+The rider's rule differed by window and I say so: wide rode at the nearest foe and fled under four tenths of his
+health; the three touch windows passed beside a foe and fled under a quarter (sideways: under 0.45). The script's
+rider DIED in every window: wide at 288.2 s, iPad at 99.5 s, upright phone at 86.9 s, sideways phone at 119.1 s.
+That is the script's riding and no finding. NOT RIDDEN in these first rides: seconds 100 to 300 on the iPad, 87 to
+300 on the upright phone, 119 to 300 on the sideways phone; second rides of the three with a rider that flees
+sooner began 3:20 AM and are added below when they end. Rides one at a time; beside them I read stills and made
+sums of a second each. Page errors: 0 in all four. Free disk 4.3 GB of 25.
+
+FINDINGS (each: window, second of the ride, the still at 100 percent on my machine under /tmp/row2/findings/, sent
+with the mail; SEEN = by my eye on the still, MEASURED = by the page's own state read each picture):
+F1. iPad, 92.1 s, SEEN and MEASURED: the Ironclad Captain (the named elite) stands UNDER THE GOLD PLATE while he
+    warns (Shield-Wall Rally): two thirds of his body are behind the plate, his ring of dashes runs under the clock
+    and both plates. He had been in the window 1.9 s. F1-ipad-92.1s-captain-under-gold-plate.png. In the same
+    picture hounds and boar raiders (seven by my count) stand under the Level and health plate and the black slots of the
+    weapon tray, which hide them whole: F1b-ipad-92.1s-foes-under-health-plate-and-tray.png.
+F2. wide, 152.5 s, SEEN and MEASURED: the same captain warns at the top edge: his body is cut by the window and
+    lies under the experience bar beside the clock. F2-wide-152.5s-captain-cut-by-top-edge.png; hounds under the
+    tray in the same picture: F2b-wide-152.5s-hounds-under-tray.png.
+F3. wide, 174.1 s (and 261.7 s), SEEN and MEASURED: the captain warns from outside the lower right corner: his
+    health bar and part of his ring are in the window, he is not. F3-wide-174.1s-captain-outside-corner.png.
+    MEASURED on wide: of 106 warnings of bodies 3 began cut by the edge or under the strip, 9 samples had a body
+    warning or striking outside the window; every one is the captain's, 4.7 to 13.3 L from the rider. No boar's or
+    hound's warning began outside the window in any ride, and no thing that hurts (Hook, Cut-in, Stampede lane,
+    Heavy Cleave, Ring, Shield-Wall Rally) was first met outside the window in any ride (wide 92 of them, iPad 24, upright 28,
+    sideways 27).
+F4. upright phone, 60.3 s, SEEN: four boar raiders stand under the stick's ring, one under the thumb itself.
+    F4-phoneUpright-60.3s-boars-under-stick.png. MEASURED: a foe stood under the drawn ring in 30 of the 86 seconds
+    ridden (upright), 38 of 99 (iPad), 22 of 119 (sideways). The stick is laid where the finger lands; the place
+    is my script's, a player's thumb may lie elsewhere.
+F5. sideways phone, 100.2 s, SEEN: a pack of about 25 hounds comes in over the lower edge; the window shows about 4.8 L
+    below the rider there. F5-phoneSideways-100.2s-pack-from-lower-edge.png. MEASURED, the shortest time from a
+    body's entering the window to its hurting the rider: sideways 48 steps (0.8 s; hounds at 89.0 s and 109.9 s),
+    upright 48 steps (a boar at 3.5 s, a hound at 69.9 s), wide 53 steps (a boar at 2.3 s), iPad 60 steps (a boar
+    at 4.2 s). The script's rider rode at or beside the foe in those; for a rider who stands or flees the time is
+    longer and is NOT MEASURED.
+F6. wide, 120.0 s (and 210.1 s), SEEN: the Stampede lane's warning crosses the whole window and the rider stands in
+    it; it is plain. Its root and its arrow are cut by the lower left corner, its far end runs under the pause
+    button. F6-wide-120.0s-lane-root-cut.png. Not met on touch yet (the rides ended before 120 s).
+F7. THE TOP STRIP, MEASURED: a foe stood somewhere in the strip's band (the window's top to the foot of the HUD's
+    top row) in 242 of the 288 seconds on wide, 87 of 99 on the iPad, 55 of 86 on the upright phone, 92 of 119 on
+    the sideways phone; under the weapon or relic tray itself in 65 (wide), 30 (iPad), 14 (sideways), 0 (upright).
+    No hurt of the 87 came from a body that stood under the strip (the nearest body at each hurt was in the open).
+F8. A WORD OR MARK CUT BY THE WINDOW: none SEEN on the title, the Hold to ride caption, the HUD and the Level Up
+    hands (wide 3, iPad 4, upright 3, sideways 3) in the four windows.
+F9. A STEP THAT HITCHES: UNKNOWN for a device. On this machine no picture of the ride took over three times the
+    middle picture (wide 267 ms, iPad 394, upright 382, sideways 383) except one of 2,005 ms on the sideways phone
+    at 42.7 s, while a sum of mine ran beside it: thrown away.
+F10. The view widens as the ride goes: 0.75 at the start, 0.785 at 99 s (iPad), 0.80 at 119 s (sideways), 0.97 at
+    288 s (wide). MEASURED.
+NOT A FAULT, said so nobody chases it: on the upright phone one tap on a card at 25.8 s did not take the card and a
+second did. `card_input_delay_s` (BALANCE.md l.1054: a hand ignores taps that long after it opens) is the planned
+guard; whether my tap fell inside it is UNKNOWN (the pictures stood still while my still was taken).
+
 ## Dec 6, 2026, 2:03 AM MT: THE CHECK'S MEND (b648e501) and ROW 3 OF THE 12:54 AM MAIL (the whole page check, alone)
 
 THE MEND OF MY CHECK'S BLINDNESS (the lead's yes of 1:25 AM), commit b648e501 over a06e3066 and the report 70a8ca8a:
