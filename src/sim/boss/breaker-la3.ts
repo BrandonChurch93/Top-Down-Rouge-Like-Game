@@ -131,7 +131,7 @@ export function bellsideSinkhole(): BreakerSignature {
         // laid passes it until he is once clear (l.35 "no sudden hole at the rider's feet").
         own.until = state.clock.tick + ctx.ticks(ctx.data.number('colossus.sinkhole.life_s'));
         own.solid = ctx.modules.field.raise?.(state, ctx, {
-          shape: solidCircle(own.x, own.y, own.r), until: own.until, owner: 'boss', ownerId: boss.id, passUntilClear: true,
+          shape: solidCircle(own.x, own.y, own.r), until: own.until, owner: 'boss', ownerId: boss.id, passUntilClear: true, what: 'disk',
         }) ?? -1;
       },
       recovering(state, ctx, fight, _boss, now) {
