@@ -334,7 +334,11 @@ function tollReturns(code: string, heading: string): LordCard {
       for (const dir of [...axes, axes[0]!]) {
         endHazards(c);
         c.own.mem['notch'] = dir;
-        lay(c, this, whole(c, dir), strikeAt, of);
+        // The zone is PRINTED, whole, from this tick to the crest's last live tick, as B2's path is (l.28,
+        // l.31; the lead's ruling of Dec 6, 2026, 10:16 AM MT): the wake out and the crest back are the front
+        // that hurts inside it, the drop between them a warning again (the strike below).
+        const h = lay(c, this, whole(c, dir), strikeAt, of);
+        h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
         if (answerable(c, this)) break;
       }
       return of;
