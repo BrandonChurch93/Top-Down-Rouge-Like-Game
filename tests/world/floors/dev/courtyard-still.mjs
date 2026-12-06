@@ -33,6 +33,7 @@
 //                    FACTS names the offer.
 //   --packed         the packs as the run before left them under out/ (the game's files' and the offer's): nothing
 //                    is packed again; for one sheet's further windows and views on the one tree.
+//   --packed game    the pack of the game's files as the run before left it; the offer's is packed anew.
 //   --paving         THE PAVING LAID ANOTHER WAY, for the sheet of assets-src/floor-la1/proof_paving.py (courtyard.ts,
 //                    pngPaving; the ways: paving-ways.ts): the same state drawn, whole and as the bare field, with the
 //                    paving of each way in the paving's place: today (the page's copy of the game's sum: its whole
@@ -75,6 +76,8 @@ const PARTS = ['bare', 'pillars', 'higher', 'lower'];
 
 /** --packed: the packs as the run before left them under out/ (the offer's too): nothing is packed again. For a second window or view of ONE sheet on ONE tree; FACTS says so. */
 const KEPT = Boolean(a.packed);
+/** --packed game: the pack of the game's files is kept, the offer's is packed anew (a second offer on the one tree). */
+const KEPT_OFFER = KEPT && a.packed !== 'game';
 if (KEPT && !existsSync(at(PACK_OUT))) { console.error(`courtyard still: --packed, but there is no ${PACK_OUT}`); process.exit(1); }
 if (!KEPT) {
   const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--out', PACK_OUT], { cwd: ROOT, encoding: 'utf8' });
@@ -89,8 +92,8 @@ if (offer !== null) {
   const part = offered.part;
   if (typeof part !== 'string' || !existsSync(at(`assets-src/${part}/part.json`))) { console.error(`courtyard still: --offer: there is no part assets-src/${part}`); process.exit(1); }
   const SRC = `${offer}-src`;
-  if (KEPT && !existsSync(at(`${offer}-pack`))) { console.error(`courtyard still: --packed, but there is no ${offer}-pack`); process.exit(1); }
-  if (!KEPT) {
+  if (KEPT_OFFER && !existsSync(at(`${offer}-pack`))) { console.error(`courtyard still: --packed, but there is no ${offer}-pack`); process.exit(1); }
+  if (!KEPT_OFFER) {
   rmSync(at(SRC), { recursive: true, force: true });
   mkdirSync(at(`${SRC}/${part}`), { recursive: true });
   for (const n of readdirSync(at('assets-src'))) if (n !== part) symlinkSync(at(`assets-src/${n}`), at(`${SRC}/${n}`));
