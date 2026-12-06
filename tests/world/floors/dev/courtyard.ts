@@ -16,15 +16,13 @@ import { createLevelScene } from '../../../../src/scenes/level/index';
 import type { LevelView } from '../../../../src/scenes/level/view';
 import { levelId } from '../../../../src/sim/contract/data';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../../src/contracts/world';
-import { settingNumber, settingWord } from '../../../../src/data/index';
+import { settingNumber } from '../../../../src/data/index';
 import { ANY, install, lookFor, packOf, register } from '../../../../src/world/index';
 import type { WorldDoor } from '../../../../src/world/index';
 import { LANDS, paintGround } from '../../../../src/world/floors/index';
-import { PAINTED_L, PART, TILE_L, feetOf, keepShare } from '../../../../src/world/floors/layout';
+import { PAINTED_L, PART, TILE_L } from '../../../../src/world/floors/layout';
 import { PARTS, PILLAR, partOf, pillarsOf, rideToCrowd, rideToward, startCourtyard } from './courtyard-ride';
 import type { Crowd, CrowdWay, Part, PillarAt, Ridden } from './courtyard-ride';
-import { WAYS, pavingOf, relaid } from './paving-ways';
-import type { Pieces, Way } from './paving-ways';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -89,40 +87,33 @@ const groundDense: WorldPainter = (item, sink) => {
 };
 
 /**
- * THE PAVING LAID ANOTHER WAY, FOR A SHEET ALONE (the lead's order of Dec 6, 2026, 8:30 AM MT: "the paving groups'
- * repeat ...: a sheet of two ways to break it at the whole field and at the closer start, nothing built before my
- * word"; the ways: paving-ways.ts). The game's own ground painter, handed a sink that keeps its pictures back; then
- * they are laid in the game's own order with the paving of the way in the paving's place (paving-ways.ts, relaid).
- * The box under the tiles, the base, the wear and what lies over the paving are the game's own calls. The way
- * 'today' lays the game's paving by the page's copy of the game's sum: its still must be the game's own to the byte.
- * For one drawing; the run's state is read and not changed. `LAID` keeps what the last such drawing laid, for FACTS.
+ * THE FIELD WITH ITS PAVING'S SLABS LEFT OUT, FOR A MEASURE ALONE (the proof of the paving's lots,
+ * assets-src/floor-la1/proof_lots.py: the px in which this picture and the game's own differ are the slabs' own, as
+ * drawn). The game's own ground painter, handed a sink that lets every picture through but a paving group's and a
+ * paving piece's; the worn earth under them stays. For one drawing; the run's state is read and not changed. `LEFT`
+ * keeps what the last such drawing left out, for FACTS. (Until the lots were built this door laid the paving two
+ * other ways for the sheet of proof_paving.py; way B is the game's lay now, way A is not built: the lead's ruling of
+ * Dec 6, 2026, 10:18 AM MT.)
  */
 type Picture = Parameters<WorldSink['picture']>;
-const LAID = { way: '', pictures: 0, groups: 0, pieces: 0 };
-const groundPaved = (way: Way, pieces: Pieces | undefined, slabs: boolean): WorldPainter => (item, sink) => {
-  const calls: { frame: string; x: number; y: number; args: Picture }[] = [];
+const LEFT = { groups: 0, pieces: 0 };
+const groundNoSlabs: WorldPainter = (item, sink) => {
+  LEFT.groups = 0;
+  LEFT.pieces = 0;
   const through = new Proxy(sink, {
     get(target, prop) {
-      if (prop === 'picture') return (...args: Picture) => { calls.push({ frame: args[0], x: args[1], y: args[2], args }); };
+      if (prop === 'picture') {
+        return (...args: Picture) => {
+          if (/\/paving_[a-z]$/.test(args[0])) { LEFT.groups++; return; }
+          if (/\/paving_[a-z]_p\d+$/.test(args[0])) { LEFT.pieces++; return; }
+          target.picture(...args);
+        };
+      }
       const v: unknown = Reflect.get(target, prop);
       return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v;
     },
   });
   paintGround(item, through);
-  if (!calls.length) return;
-  const tint = calls[0]!.args[6];
-  const quality = sink.quality ?? settingWord('graphics_quality');
-  const bounds = (item as WorldItem & { readonly bounds?: Parameters<typeof feetOf>[0] }).bounds;
-  // `slabs` false: the way's worn earth alone, its groups and pieces left out (the still against which the slabs' own px are told).
-  const trial = pavingOf(way, item.x, item.y, item.x2, item.y2, keepShare(quality), feetOf(bounds), pieces).filter((p) => slabs || !p.frame.startsWith(`${PART}/paving_`));
-  LAID.way = way;
-  LAID.pictures = trial.length;
-  LAID.groups = trial.filter((p) => /\/paving_[a-z]$/.test(p.frame)).length;
-  LAID.pieces = trial.filter((p) => /\/paving_[a-z]_p\d+$/.test(p.frame)).length;
-  for (const p of relaid(calls, trial)) {
-    if ('args' in p) sink.picture(...p.args);
-    else sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, tint, p.alpha, p.ax, p.ay);
-  }
 };
 
 function need(): Sim {
@@ -216,16 +207,13 @@ const courtyardDev = {
     return laidBy(groundDense, () => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
   },
   /**
-   * The same picture with THE PAVING LAID ANOTHER WAY (groundPaved; paving-ways.ts, WAYS): `part` as pngBefore's;
-   * `pieces`: the table of an offer's pieces (assets-src/floor-la1/offer_pieces.py), for the ways that lay pieces.
-   * `slabs` false: the way's worn earth alone, with none of its slabs. Through the door only. It gives the picture
-   * and what the way laid in the paving's place.
+   * The same picture with THE PAVING'S SLABS LEFT OUT (groundNoSlabs): `part` as pngBefore's. Through the door only.
+   * It gives the picture and how many whole groups and pieces were left out.
    */
-  pngPaving(alpha: number, part: string, id: number, way: string, pieces?: Pieces, slabs: boolean = true): { url: string; way: string; pictures: number; groups: number; pieces: number } {
+  pngNoSlabs(alpha: number, part: string, id: number): { url: string; groups: number; pieces: number } {
     if (lookFor('ground', '', '') !== paintGround) throw new Error('The ground has not the floors\' painter: call courtyardDev.world first');
-    if (!(WAYS as readonly string[]).includes(way)) throw new Error(`There is no way "${way}": the ways are ${WAYS.join(', ')}`);
-    const url = laidBy(groundPaved(way as Way, pieces, slabs), () => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
-    return { url, ...LAID };
+    const url = laidBy(groundNoSlabs, () => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
+    return { url, ...LEFT };
   },
   /** The side of the base tile in L as the game lays it, and as pngDense lays it. */
   tileL(): { today: number; dense: number } {
