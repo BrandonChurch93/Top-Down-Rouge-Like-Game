@@ -15,7 +15,8 @@
 // `--steer`: the one input of the ride, queued once before the lord's warning: the hero is steered that way
 // for the whole ride (none: he stands where the level sets him, and a beam that reaches him is spent on him).
 //
-// For the card: <window>-<steer>-tell-{first,half,last}.png and <window>-<steer>-strike-{first,half,last}.png, the whole
+// For the card: <window>-<steer>-tell-{first,half,last}.png and <window>-<steer>-strike-{first,half,last}.png (the
+// first, the middle and the last of the step's ticks at which a mark of the lord stood from its first on), the whole
 // stage at its own pixels, and <window>-<steer>.json: for each still the tick, the lord's step, the place of the
 // lord, the window and every mark of the lord then (its word, its phase, its fan), and `box`, the fan's
 // bounds on the stage in pixels (the sheet's cut); and `stands`, for each tick of the strike, whether a mark
@@ -103,6 +104,8 @@ try {
         width: stage.width, height: stage.height, pxPerL: perL, hudTopPx: v.base.hudTop * v.zoom * perL,
         lord: e ? { x: e.pos.x, y: e.pos.y, px: px(e.pos) } : null, rider: { x: st.rider.pos.x, y: st.rider.pos.y, px: px(st.rider.pos) },
         box, marks,
+        // What else the rules hold on the ground then, said so that a thing seen in a still can be named.
+        others: st.hazards.filter((h) => h.owner !== 'boss' && h.phase !== 'spent').map((h) => ({ id: h.id, owner: h.owner, phase: h.phase, word: h.mark?.kind ?? null, hurt: h.shape.kind, px: px({ x: h.shape.x ?? h.shape.x1 ?? 0, y: h.shape.y ?? h.shape.y1 ?? 0 }) })),
       };
     };
     const snap = async () => {
@@ -123,8 +126,12 @@ try {
       until(() => g.state().boss?.stage === 'fight' && own().card === card && own().step === step, `the ${step} of ${card}`);
       const all = [];
       while (own().card === card && own().step === step) { all.push(await snap()); g.advance(1); press(); }
-      const half = Math.floor((all.length - 1) / 2);
-      return { ticks: all.length, stands: all.map((s) => s.marks.length > 0), stills: [['first', all[0]], ['half', all[half]], ['last', all[all.length - 1]]].map(([label, s]) => ({ label: `${step}-${label}`, of: all.indexOf(s), ...s })) };
+      // The three moments are of the ticks at which a mark of the lord stood from the step's first on (a beam
+      // spent on the hero stands no longer: the stills are of the mark, not of the bare floor after it).
+      const stood = all.findIndex((s) => s.marks.length === 0);
+      const shown = stood <= 0 ? all : all.slice(0, stood);
+      const half = Math.floor((shown.length - 1) / 2);
+      return { ticks: all.length, stands: all.map((s) => s.marks.length > 0), stills: [['first', shown[0]], ['half', shown[half]], ['last', shown[shown.length - 1]]].map(([label, s]) => ({ label: `${step}-${label}`, of: all.indexOf(s), ...s })) };
     };
     const tell = await whole('tell');
     const strike = await whole('strike');
