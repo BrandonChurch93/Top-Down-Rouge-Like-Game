@@ -2,6 +2,46 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 38, the word ridge in the ask, a child for T49 (Dec 5, 2026, 2:14 PM MT), branch agent/elites-ridge-what (also agent/elites), code rev 776bfe264cc6988bd717f07477d5063fe7e127e4
+
+Over 61772215 (ELITES 37 9003a4bd with main c2535c66 merged): be47be6d the merge of the contract's T49 words
+(agent/contract-t49 35cd2309, which the rides head holds), 855b8ebe red, 776bfe26 rule.
+- 855b8ebe red, tests/sim/enemies/elites/ridge-crest.test.ts alone: 2 failed, 45 passed (the ask's what undefined).
+- 776bfe26 rule: the Scarab-Guard's Sand Ridge says `what: 'ridge'` in its field.raise ask (play.ts, packRidges).
+  The file alone: 47 passed. The ask is no state; the field copies the word onto the barrier in its own rev
+  (646feb69, STATED by the lead) and Barrier.what is state there. Nothing of mine reads it.
+MEASURED on 776bfe26, 2:10 to 2:13 PM MT: tsc 0; the quick list 214 files, 4,279 passed, 1 skipped, 0 failed
+(161.84 s). NOT RUN: whole npm test, build, anything on a head that holds the field's 646feb69.
+
+WHICH LEVELS RAISE MY RIDGE (the lead's (a) of 2:11 PM), READ from the data, not run: the elite's Sand Ridge is the
+Obsidian Scarab-Guard's alone (his two cards), and src/data/rosters.json names him in the roster of LA4 alone (land
+4, body 47, "Named Elite 1"): the levels of LA4 on which he arrives. The regulars' Sand Ridge (enemies/ridges.ts,
+the enemies' builder's) is LA4's land rule too. The stored rides on the rides head f9ef8c6b are ten files, four in
+replays/ and six in judged/, every one la1-1: none rides LA4. So my word moves no stored ride: the lead's (c).
+bots/out/levels.md holds rows of LA4.1 to LA4.10; the rows I read hold counts and "the same end", no hash; whether
+a test holds a hash of an LA4 ride is UNKNOWN.
+
+PICKS: 82, unchanged.
+
+## ON THE RIDES HEAD trial/t49-rides f9ef8c6b9f0766d6d649ce8a1c496adca9d84201, a measure, not a hand-in (Dec 5, 2026, 2:09 PM MT)
+
+The lead's word of 2:00 PM MT: the head stands and holds ELITES 37 9003a4bd; mine is my folder's tests on it, alone,
+tsc first. MEASURED 2:04 to 2:08 PM MT, alone, the tree at f9ef8c6b (detached, then back; nothing written on it):
+- tsc --noEmit exit 0.
+- tests/sim/enemies/elites: 46 files, 1,264 passed, 1 skipped, 0 failed (24.25 s): the count of my own head.
+- the quick list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock):
+  217 files, 4,292 passed, 1 skipped, 0 failed (177.06 s).
+The patch word and the aura through its Strike behave on it as on my own head, AS FAR AS THEIR TESTS HOLD THEM: the
+patch word in patches, bile-belly-troll and field-cleared (the real loop: the Troll's pool and the Wolf's snag); the
+aura's ring through its Strike in ironclad-captain, alpha-dire-wolf, coven-mire-witch, obsidian-scarab-guard,
+sun-priestess and chime-caller; all green. NOT MEASURED on it: the stored rides (the data set moved to DV64, they
+are not recorded anew yet), the whole npm test, the build.
+
+WHOLE RUN 46, THROWN AWAY: on 3a3fde60 (ELITES 37 with main c2535c66, T48, merged: tsc 0 and the quick list 206
+files, 4,230 passed, 1 skipped, 0 failed at 1:22 PM MT), alone, begun 1:22:51 PM, stopped by me at 2:03:59 PM MT for
+the measure above (npm test exit 143, my kill). No count of it is used. So NO whole run stands on 3a3fde60; whole
+run 45 on ff3d30ae's code (main 1fe21cdc) is the last that stands.
+
 ## ELITES 37, the patch word, the child after ELITES 36 for T49 (Dec 5, 2026, 1:12 PM MT), branch agent/elites-patch (also agent/elites), code rev ff3d30ae78933fe7007a1d919a2a0aeb074ea805
 
 ONE sha over ELITES 36 (43177d56): the merge of the contract's 461e781b (ec9e887f), the red (6ae64554), the rule

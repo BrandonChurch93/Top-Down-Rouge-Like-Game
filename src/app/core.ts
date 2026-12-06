@@ -682,6 +682,9 @@ export function createCore(options: CoreOptions): Core {
     start.options = optionsNow();
     // The rules' test switch, by `rideAt` alone: absent in every run a screen starts (RunStart.keptAlive).
     if (keptAlive) start.keptAlive = true;
+    // The review door's one choice, the field's view at a level's start (kit/addenda/032, rule 4: "every level
+    // started in that copy carries it: a first start, a retry and the next level alike"); with no door, nothing.
+    review?.atStart(start);
     // Whether the level was won before is the save's to say (the first-clear bonus reads it, exact-rules G3).
     if (saves !== null) start.clearedBefore = clearedBefore(String(start.level));
     begin(start, seed, capRowOfWindow());
@@ -1467,7 +1470,11 @@ export function createCore(options: CoreOptions): Core {
       // Restart: the same level and loadout, a new seed, at once (work/PHASE-1-MAP.md 6.1, Pause).
       const again = last;
       const seed = mix32(options.seed + begun());
-      begin(again.start, seed, again.capRow);
+      // PICK (kit/addenda/032, rule 4, src/app/review-door.ts pick 5 (c)): a Restart is a start, and in the review
+      // copy it carries what the door says now. With no door the start is the very one, as before.
+      const start = review === null ? again.start : structuredClone(again.start);
+      review?.atStart(start);
+      begin(start, seed, again.capRow);
       keepRide();
     } else if (route === 'leave') leaveRun();
   }

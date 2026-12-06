@@ -2623,6 +2623,12 @@
     "raw": "0.004",
     "value": 0.004
   },
+  "field_zoom_review_start": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75",
+    "value": 0.75
+  },
   "field_zoom_start": {
     "kind": "number",
     "parsed": true,

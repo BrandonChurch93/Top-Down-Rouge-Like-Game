@@ -10,3 +10,5 @@ export interface ChangeSample { at: string; heldBytes: number; landBytes: number
 export function changeFaults(ask: { from: ChangeRide; to: ChangeRide; samples: readonly ChangeSample[]; peakBytes: number; grainBytes?: number }): string[];
 export interface ChangeTold { heavierBytes: number; besideBytes: number; besideAt: string; limitBytes: number; mostBytes: number; mostAt: string; betweenBytes: number }
 export function changeTold(ask: { from: ChangeRide; to: ChangeRide; samples: readonly ChangeSample[]; peakBytes: number }): ChangeTold;
+export function leaveFaults(ask: { from: ChangeRide; samples: readonly ChangeSample[]; peakBytes: number; grainBytes?: number }): string[];
+export function lordLevels(levels: Map<string, unknown> | null | undefined, land: string, isLord: (level: string) => boolean): string[];
