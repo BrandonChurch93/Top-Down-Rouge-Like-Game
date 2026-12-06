@@ -2,6 +2,13 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## What took the plain Scarab-Guard off against a knight who stands (Dec 6, 2026, 10:02 AM MT)
+
+Asked by the lead at 9:58 AM ("MEASURE what took him off (one seed is enough), one line; a cure only if a rule is broken"). MEASURED in scratch on 38822155's tree (a probe file beside sixteen-loop.test.ts with its knight made to stand, removed, tree clean; one seed, BED_SEEDS[0]; LA4.1; no test holds it):
+- THE KNIGHT'S OWN WEAPONS KILLED HIM: `enemyKilled` on tick 2440, weapon fireball, credit true. The `enemyHit`s on him from his arrival to there sum to his whole health (942.5 of 942.5): longbow 427.7 in 32 hits, blight_curse 274.9 in 21, greatsword 173.2 in 34 and 38.2 more by its status in 395, fireball 28.6 in 3. The knight's health is kept whole by the test and its every-tick rider takes the rewards offered, so the knight who stands still grows and strikes.
+- WHY NO Horn-Toss Fissure: he told Obsidian Lance-Charge on tick 114 and the land's Sand Ridges on tick 207, and from the sample of tick 480 to his death he stood 0.00 L from the knight (the samples every 240 ticks), below the card's least range: the case of row O681, ruled off (`switches.backOffToLeastRange` false; ENEMIES-elites.md l.331, ENEMIES-behaviours.md l.238, l.27).
+- NO RULE BROKEN that I can name, so no cure. NOT MEASURED: a second seed, the veteran, any other elite against a knight who stands.
+
 ## ELITES 45, for T53: the sixteen named elites on the real loop, held by a test (Dec 6, 2026, 9:53 AM MT)
 
 THE ROW: the mapper's OWED list (rev 147, agent/phase2-map 2b65831a) holds no open row of mine that waits on nothing (O1489, O1490, O1739, O1595 are in main fe55e8f6; O1762 is 80df9fee, in trial/t52), said to the lead and the mapper at 9:36 AM; my pick, and the lead's yes of 9:37 AM MT: "the sixteen named elites on the real loop, held by a test, a new file only over ELITES 44; a card that never begins there mailed in one line, no rule tuned".
