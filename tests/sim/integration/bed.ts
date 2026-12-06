@@ -10,7 +10,7 @@ import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
   EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, faceToldStrays, fieldZoomStart, firstHit, firstRideStart, hashState, killKind, moveRound,
-  resumeSim, riderDirStrays, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
+  partStandStrays, resumeSim, riderDirStrays, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
@@ -310,6 +310,8 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   if (riderDirStrays(state)) faults.push(`the rider's last direction ridden is no pair of length 1: ${JSON.stringify(state.rider.dir)}`);
   // T51, Rider.faceToldDir: a told direction stands only beside a told side and is of length 1.
   if (faceToldStrays(state)) faults.push(`the rider's told direction strays: ${JSON.stringify(state.rider.faceToldDir)} beside the told side ${String(state.rider.faceTold)}`);
+  // T51, Enemy.stand: a part alone says how it stands, by a word of the three, since a tick not ahead; a lying one alone says when it stands again, a tick ahead.
+  if (partStandStrays(state)) faults.push(`a body's word of how it stands strays at the world tick ${state.clock.tick}: ${JSON.stringify(state.enemies.filter((body) => body.stand !== undefined).map((body) => ({ id: body.id, form: body.form, stand: body.stand })))}`);
   // The contract's revision 1: state.departed holds the last tick's leavings and this one's, in the order they left.
   let leftAt = state.clock.tick - 1;
   for (const d of state.departed) {

@@ -5,6 +5,7 @@ import { STEER_GRID } from './inputs';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
 import type { SimEventBody } from './events';
+import { PART_STANDS } from './types';
 import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize, Vec } from './types';
 
 /** The names of the player's options that reach the rules, in the order they are read. */
@@ -520,6 +521,35 @@ export function entryMarksStray(fight: BossFight | null, tick?: Tick): boolean {
   if (told === null) return false;
   if (!(told.marks.length > 0 && told.from <= told.liveAt && told.liveAt <= told.endAt)) return true;
   return tick !== undefined && told.endAt <= tick;
+}
+
+const PART_FORM: EnemyForm = 'part';
+
+/** A tick of a state: a whole number, nought or more. */
+function isTick(v: unknown): v is Tick {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0;
+}
+
+/**
+ * T51, Enemy.stand: true when a body of the state says how it stands and is no part, says a word that is
+ * none of PART_STANDS, says a `since` that is no tick or lies ahead of the state's tick, says an `until`
+ * while it does not lie, or lies with an `until` that is no tick or is the state's tick or behind it (the
+ * state of the tick `until` is the first that holds the part planted: the sentence at Enemy.stand). False
+ * where no body says the word. The bed asks it of every state of every ride.
+ */
+export function partStandStrays(state: State): boolean {
+  const now = state.clock.tick;
+  for (const body of state.enemies) {
+    const stand = body.stand;
+    if (stand === undefined) continue;
+    if (body.form !== PART_FORM) return true;
+    if (!(PART_STANDS as readonly string[]).includes(stand.how)) return true;
+    if (!isTick(stand.since) || stand.since > now) return true;
+    if (stand.until === undefined) continue;
+    if (stand.how !== 'lie') return true;
+    if (!isTick(stand.until) || stand.until <= now) return true;
+  }
+  return false;
 }
 
 const HELPER_FORM: EnemyForm = 'helper';

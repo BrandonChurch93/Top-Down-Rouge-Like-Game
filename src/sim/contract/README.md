@@ -1118,3 +1118,15 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - THE CLAUSE (`world.ts`, over `line`): the second listing is still the first in every field, with one thing it may carry that the first does not: the map's walls, as more boxes of `paintCut.boxes`, in the form and the frame of a box there, read by the rule of `paintCut` as it stands. Every box of the first stands on the second too. No type moved; no paint of the first moves.
 - Who: the scene's builder hands the boxes on the line's item alone; the marks' painter reads the line's own `paintCut` and keeps no memory of the first, as before.
 - Held by `tests/sim/contract/world-line-walls.test.ts` (5 tests; red first: the sentence's test, 1 of 5).
+
+### T51: `Enemy.stand`, a part says how it stands (Dec 6, 2026, 12:33 AM MT; the giants' painter's finding of Dec 5, 11:02 PM MT; the lead's ruling of 12:27 AM MT on the boss builder's lines)
+
+- The fault a player meets: the rules topple the Warchief's standard and hold it lying through his heave, and the picture stands upright: no word said how the part stands.
+- THE WORD (`types.ts`): `stand?: PartStand` on `Enemy`, `PartStand = { how: 'planted' | 'held' | 'lie'; since: Tick; until?: Tick }`, the words in `PART_STANDS`. The shape is the boss builder's pick, which the lead let stand.
+- `since`: the tick it came to stand so. `until`: on a lying part alone, the tick it stands again; absent while its boss runs to it, given through the heave.
+- Absent on every body that is no part and on a part whose maker says nothing. Written by the part's maker alone (the role that made it), on the tick of the change. A reader shows the part by it and reads no rule from it.
+- THE HASH: hashed where given; an absent key is not hashed (rule 5), so a ride with no such part hashes as before.
+- `partStandStrays(state)` (`state.ts`): a word on a body that is no part, a word that is none of the three, a `since` ahead, an `until` on a part that does not lie, or a lying part whose `until` is the state's tick or behind it. A row of the bed.
+- PICK (`types.ts`, at the key; LA1-borderland-keep.md l.149): the state of the tick `until` is the first that holds the part planted. To undo: one comparison of `partStandStrays`.
+- Who: the boss roles' builder writes it (`src/sim/boss/warlord.ts`); the scene's builder hands it on; the giants' painter reads it. No word of `src/contracts/world.ts` is laid for it here: that file is the lead's and was not lent for this.
+- Held by `tests/sim/contract/part-stand.test.ts` (8 tests; red first: 8 of 8 and tsc 18 lines).

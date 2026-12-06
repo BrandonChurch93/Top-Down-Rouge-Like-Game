@@ -691,6 +691,23 @@ export interface EnemyPost {
   clear: boolean;
 }
 
+/**
+ * T51, the words of how a part stands (Enemy.stand):
+ *  - 'planted': it stands in the ground by itself (the Warchief's planted standard).
+ *  - 'held': the body that holds it carries it or holds it up (the standard shaken overhead, or carried).
+ *  - 'lie': it is toppled and lies on the ground.
+ */
+export const PART_STANDS = ['planted', 'held', 'lie'] as const;
+
+/** T51: how a part stands, and since when (Enemy.stand). */
+export interface PartStand {
+  how: (typeof PART_STANDS)[number];
+  /** The tick it came to stand so. */
+  since: Tick;
+  /** On a lying part alone, once known: the tick it stands again. */
+  until?: Tick;
+}
+
 /** One body on the field. Kept in state.enemies in id order (ids rise in spawn order). */
 export interface Enemy {
   id: number;
@@ -797,6 +814,30 @@ export interface Enemy {
   shown?: ShownStatus[];
   /** E15: what its attack card does now; absent = 'move'. Its owner copies it once a tick, after every body has thought. */
   act?: EnemyAct;
+  /**
+   * T51: HOW A PART STANDS (EnemyForm, 'part'), for the scene and the part's painter (the giants' painter's
+   * finding of Dec 5, 2026, 11:02 PM MT: the rules held the Warchief's standard toppled and its picture
+   * stood upright, no word saying how the part stands; the lead's ruling of Dec 6, 12:27 AM MT on the boss
+   * builder's lines, whose shape this is). The plan: game-plan/boss-cards/LA1-borderland-keep.md l.133
+   * ("the standard (its own layer, planted or carried)"), l.148 ("the planted standard is a target") and
+   * l.149 ("it topples ... the Warchief breaks off what it was doing to run and raise it").
+   * `how` is a word of PART_STANDS: 'planted', 'held' or 'lie'. `since` is the tick it came to stand so.
+   * `until` stands on a lying part alone: the tick it stands again. Absent while its boss runs to it (the
+   * tick is not known before the heave begins), given through the heave; a planted and a held part say none.
+   * Absent on every body that is no part, and on a part whose maker says nothing (a reader then shows the
+   * part as it did before the word). Written by the part's maker alone (the role or the hand that made the
+   * part and writes its `facing`), on the tick the part comes to stand so, with `since` that tick; no other
+   * hand writes it and no event and no call go with it. What the word changes of the rules (whether the
+   * part is a target, a guard's glow) stays its maker's own: a reader shows the part by the word and reads
+   * no rule from it. Hashed where given (rule 5 of hash.ts: an absent key is not hashed, so a ride with no
+   * such part hashes as before the word).
+   * partStandStrays(state) of state.ts names what a state breaks of this form; the bed holds it on every ride.
+   * PICK (LA1-borderland-keep.md l.149 names the heave's length and no tick of a state; the boss builder's
+   * line 3: "the step it stands again"): the state of the tick `until` is the first that holds it 'planted',
+   * with `since` that tick, as the state of a fight's entryMarks.endAt is the first without the marks. To
+   * undo: the one comparison of partStandStrays.
+   */
+  stand?: PartStand;
 }
 
 /** A push asked of a body (revision 1): the whole displacement in L, and the world tick it was asked on. */
