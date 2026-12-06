@@ -1276,8 +1276,16 @@ export class SceneModel {
         if (hitNumbered(this.numbers, big, byEnemy)) this.number(state, e.id, e.tick + this.stoodBefore, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
       }
+      // THE RING'S END (the lead's ruling of Dec 5, 2026, 5:23 PM MT; kit/addenda/012-sizes-and-lengths.md, rule
+      // 10, "The ring breaks into the gems"): the fade of the ring and of its wall begins at every end of a
+      // ring, read from the rules' event ringFell (src/sim/contract/events.ts, V9: the boss's death, an
+      // escape, a fight a revive or a gate resets), so a Runner that gets away leaves a ring that breaks as a
+      // dead boss's does. bossKilled is read beside it and says the same tick wherever both are sent: it
+      // holds the fade for a stream of events that names the death and no ringFell (src/sim/boss/index.ts,
+      // TELLS_NEW_EVENTS off; a test's hand). A ring that never locked has nothing to fade (ringSeen).
+      case 'ringFell':
       case 'bossKilled':
-        if (this.ringSeen && this.ringSeen.id === e.fight) this.ringDiedAt = e.tick;
+        if (this.ringSeen && this.ringSeen.id === e.fight && this.ringDiedAt < 0) this.ringDiedAt = e.tick;
         break;
       case 'enemyKilled': {
         const body = enemyById(state, e.id);
