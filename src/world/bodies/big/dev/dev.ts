@@ -11,7 +11,14 @@
 //                 today: entry, walk, rest, opening, flinch, death), 'rules' (the page hands the painter the
 //                 fight's own state of the rules, state.boss.own: its phase, the tick it ends, its attack and
 //                 whether the first loop's extra tell runs; what the scene's item is asked to carry) or 'off'
-//                 (the line is taken out: the scene's stand-in shows);
+//                 (the line is taken out: the scene's stand-in shows). Under 'rules' a boss's PART (the
+//                 Warchief's standard) is handed the words asked for it too (kit/REQUESTS.md, the row the lead
+//                 took on Dec 5, 2026, 10:55 PM MT; `partFromRules`): how it stands, from the role's bag, and,
+//                 once its boss is dead, the tick he died, drawn by the page at the part's last place, since the
+//                 scene lists a dead boss's part no more. NO RULES AND NO SCENE SAY THOSE WORDS YET: a picture
+//                 made so shows the painter, and is no claim of what the game shows at play;
+//   where()       the rules' tick, the view, and the words the page last handed a boss's part: answered after a
+//                 fight has ended too, when fight() says null;
 //   fight()       what the rules say of the fight now;
 //   pick(id)      the body the page speaks of from now on: the giant, the boss, or a named elite (the Captain,
 //                 the Houndmaster);
@@ -217,14 +224,57 @@ function besideMoment(elite: EliteBody, b: { state: string; card: number; share:
   return b.state === 'move' ? { id } : { id, speed: 0 };
 }
 
+/** The bag of the role that keeps a standard (src/sim/boss/warlord.ts, WarlordOwn), and the words of an item whose standard lies or is held up. */
+const STANDARD_BAG = 'warlord';
+const LIES = 'lie';
+const HELD = 'held';
+/** The page's own memory of a boss's part under `rules`: the tick it first saw the standard lie, and the last item it handed the part's painter. */
+let LAY: number | null = null;
+let PART: { item: WorldItem; painter: WorldPainter } | null = null;
+
+/**
+ * The words of a boss's part as the rules say them, in the words its item is asked to carry: `state` 'lie' from
+ * the tick the standard topples (the bag's `toppled`) with `stateSince`, and `until`, the tick it stands again,
+ * once the raising has begun (the bag's phase `raise` and the tick it ends); `state` 'held' while he holds it up
+ * (the bag's `planted` false). The tick it fell is the page's memory, as the scene keeps such ticks: the first
+ * tick the page drew it lying.
+ */
+function partFromRules(item: WorldItem): WorldItem {
+  const state = calls.gameState();
+  const bag = (state?.boss?.own as Record<string, unknown> | undefined)?.[STANDARD_BAG] as { toppled?: boolean; planted?: boolean; phase?: string; until?: number } | undefined;
+  if (!state || !bag) return item;
+  if (bag.toppled !== true) { LAY = null; return bag.planted === false ? { ...item, state: HELD } : item; }
+  LAY ??= state.clock.tick;
+  return { ...item, state: LIES, stateSince: LAY, ...(bag.phase === 'raise' && typeof bag.until === 'number' ? { until: bag.until } : {}) };
+}
+
+/** The rules' tick, the view, and the words the page last handed a boss's part (null where it handed none): answered after a fight has ended too. */
+function where(): { tick: number; view: { x: number; y: number; w: number; h: number }; part: { state: string | null; stateSince: number | null; until: number | null; deadAt: number | null } | null } | null {
+  const state = calls.gameState();
+  if (!state) return null;
+  const v = state.view;
+  return {
+    tick: state.clock.tick, view: { x: v.x, y: v.y, w: v.w, h: v.h },
+    part: PART ? { state: PART.item.state ?? null, stateSince: PART.item.stateSince ?? null, until: PART.item.until ?? null, deadAt: PART.item.deadAt ?? null } : null,
+  };
+}
+
 let asked = 0;
 function says(mode: 'off' | 'item' | 'rules'): void {
   // The shown body's PARTS (a line of its look under another form: the Warchief's standard): each by its own
   // painter whenever the body has one, and off with it. A part's line waits for its pack as its body's does
   // (../index.ts, WAITING), so the game's own installBig does not name it here.
+  LAY = null;
+  PART = null;
   for (const part of BODIES.filter((l) => l.look === LINE.look && l.form !== LINE.form)) {
-    if (mode === 'off') unregister('enemy', part.look, part.form);
-    else paint(part.pack, 'enemy', part.look, part.form, part.painter(frameInfo));
+    if (mode === 'off') { unregister('enemy', part.look, part.form); continue; }
+    const own = part.painter(frameInfo);
+    // under `rules`: the part's item with the rules' words of it, remembered for its boss's death
+    paint(part.pack, 'enemy', part.look, part.form, mode !== 'rules' ? own : (item, sink) => {
+      // a copy: the scene's items are its own to use again (src/scenes/level/model.ts, item)
+      PART = { item: { ...partFromRules(item) }, painter: own };
+      own(PART.item, sink);
+    });
   }
   if (mode === 'off') { unregister('enemy', LINE.look, LINE.form); return; }
   const painter = mode !== 'rules' ? LINE.painter(frameInfo) : ELITE ? elitePainter(ELITE, frameInfo, eliteFromRules) : painterOf(GIANT, fromRules);
@@ -234,6 +284,11 @@ function says(mode: 'off' | 'item' | 'rules'): void {
     asked += 1;
     last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null };
     painter(aimed ? aimFromRules(item) : item, sink);
+    // under `rules`: a dead boss's part, at its last place with the tick he died (the scene lists it no more)
+    if (mode === 'rules' && item.deadAt !== undefined && PART) {
+      PART = { ...PART, item: { ...PART.item, deadAt: item.deadAt } };
+      PART.painter(PART.item, sink);
+    }
     BESIDE.forEach((b, k) => {
       const form = BODIES.find((l) => l.look === b.id)?.form ?? item.form;
       const own = { ...item, id: item.id + k + 1, x: item.x + b.dx, y: item.y + b.dy, look: b.id, form, flags: 0, hitAt: undefined, deadAt: undefined };
@@ -434,7 +489,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, strip, moments, pick, info, painted, flashing, statuses, beside,
+  load, says, fight, elite, where, strip, moments, pick, info, painted, flashing, statuses, beside,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };

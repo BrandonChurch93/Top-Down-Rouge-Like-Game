@@ -307,7 +307,10 @@ try {
           window.showcase.advance(1);
           const f = window.bigDev[says]();
           let url = await window.showcase.gamePng({ alpha: 1, interface: face });
-          const at = f && f.body ? { body: { x: f.body.x, y: f.body.y }, view: { x: f.view.x, y: f.view.y } } : null;
+          // the body's place; once it is out of the state (its fight ended), its last place, so the box stays on its death
+          const w0 = window.bigDev.where();
+          if (f && f.body) window.bigLastPlace = { x: f.body.x, y: f.body.y };
+          const at = w0 && window.bigLastPlace ? { body: window.bigLastPlace, view: { x: w0.view.x, y: w0.view.y } } : null;
           let cut = null;
           if (box) {
             // the frame cut to a box round the body's place, in the page: the game's own pixels, none changed (--clip-box)
@@ -323,7 +326,10 @@ try {
             url = c.toDataURL('image/png');
             cut = [x0, y0, Math.round((cx - x0) * 100) / 100, Math.round((cy - y0) * 100) / 100];
           }
-          return { url, now: f ? `${f.phase} ${f.attack}` : 'no fight', tick: f ? f.tick : -1, at, cut };
+          // the words the page handed a boss's part (dev.ts, partFromRules; under a painter told by the rules alone), where it handed any
+          const p0 = w0 && w0.part;
+          const part = p0 && (p0.state || p0.deadAt !== null) ? `; part: ${[p0.state ? `state ${p0.state}` : '', p0.until !== null ? 'until' : '', p0.deadAt !== null ? 'deadAt' : ''].filter(Boolean).join(', ')}` : '';
+          return { url, now: `${f ? `${f.phase} ${f.attack}` : 'no fight'}${part}`, tick: f ? f.tick : w0 ? w0.tick : -1, at, cut };
         }, [SAYS, clipBox, pxPerL, width, height, clipFace]);
         // where the body stands in each frame (the window follows the knight): the proof's strip is cut about it
         track.push(shot.at);
