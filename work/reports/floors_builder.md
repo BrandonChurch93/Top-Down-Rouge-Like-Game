@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 6, 2026, 3:42 PM MT: THE WHOLE RUN ON 37a814a7, AND THE SIX FILES ON BOTH HEADS OF T53 (the lead's order of 2:41 and 2:43 PM MT)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE WHOLE RUN on `37a814a78be0534e1773131988407e8dc39f9c6b` (main 7e5612b0 merged in it; main had not moved, read by gh api at 2:07 PM MT), `nice -n 15 npm test`, ALONE on my machine, 2:07:28 to 3:38:20 PM MT by the clock, the local pack of my 35 pieces in place and not committed. MEASURED: 1,731 files: 1,726 passed, 4 failed, 1 skipped; 28,532 tests passed, 4 failed, 35 expected fail, 121 skipped, 16 todo. plan-values --check and tsc 0 before it; tsc 0 and build 0 after it (3:41 PM MT; dist/ 3,785 files).
+- THE 4 REDS, one cause, none a file of mine: `tests/doorways/level-row.test.ts` (the tree...), `tests/doorways/picture-forecast.test.ts` (the ledger holds the forecast...), `tests/doorways/picture-memory.test.ts` (M12.8: the ledger file is current...), `tests/world/sheets/groups.test.ts` (is the one the packs on disk and the made data give today): my local pack against the sheets builder's ledger and table on my branch.
+- THE SAME SIX ON THE HEADS OF T53, where his pack and tables lie (MEASURED, each run alone, niced, the head checked out clean in my one clone, no file changed by git status; la1 there 2,111 frames on 34 sheets). FIRST HEAD `1d69962390fcda9e4e4d4a4ccc46800800ee3726`: level-row 9 passed (3:39:06 to 3:39:08 PM); picture-forecast 13, picture-memory 13, sheets/groups 28, held 3, passed 3: 60 passed, 0 failed (to 3:39:21 PM); `tests/world/floors` with outside-rides 16 files, 381 passed (to 3:39:51 PM). SECOND HEAD `bb6033471442e706363891b0ad43d649b8ea8364`: level-row 9 passed; the five 60 passed, 0 failed (to 3:40:23 PM); `tests/world/floors` with outside-rides 16 files, 381 passed (3:40:31 to 3:40:59 PM). `111bb7b3` lies in the first head, the first head in the second (git merge-base).
+- DISK: said to the lead before the fetch (1,723 MB free at 2:45 PM MT); ONE fetch, the second head by its full sha; old stills of my own of landed sheets thrown away (`out/work/floors/lots-one`, `lots-strip-ipad`, `lots-strip-wide`, scratch crops under /tmp); 1,779 MB free at 3:41 PM MT. No fetch died.
+- This commit changes the report alone; the whole run's sha is 37a814a7.
+
 ## Dec 6, 2026, 2:05 PM MT: THE WORN EARTH PAINTED FIRMER, THREE TAKES ON A SHEET; THE LOTS OF AT LEAST 6 SLABS ON A SHEET, NOT BUILT (the lead's words of 10:37 AM, 11:59 AM and 1:04 PM MT: "the twin-by-outline test red first, then the takes of the worn earth; nothing packed"). Nothing packed, no file of the game moved
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
