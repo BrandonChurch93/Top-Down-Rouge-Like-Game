@@ -286,14 +286,27 @@ function withChoice(file: LayoutFile, zoom: Zoom): LayoutFile {
   }, file.elements.find((el) => el.name === REVIEW_NAME));
 }
 
-/** The door. `packs` is the list of the packs that lie beside the page, `data` the rules' data; by default the game's own. */
-export function reviewDoor(packs: readonly string[] = PACKS, data: SimData = buildData()): ReviewDoor {
+/**
+ * The word of the build's environment that names the row the door OPENS with (the lead's order of Dec 5, 2026,
+ * 9:45 PM MT, on Brandon's words of 9:31 PM MT: the closer start "by default and not as a choice he has to
+ * find"): `VITE_REVIEW_ZOOM=0.75` beside `VITE_REVIEW_COPY=1` (src/app/main.ts reads both). No value is typed
+ * here: the word names a row of the data's list, and a word that is no ridden row of it opens the door with
+ * none chosen, as without the word. The row still lets go at a second press, and every other row takes one.
+ */
+export const REVIEW_ZOOM_WORD = 'VITE_REVIEW_ZOOM';
+
+/**
+ * The door. `packs` is the list of the packs that lie beside the page, `data` the rules' data; by default the
+ * game's own. `opens` is the row the door opens with chosen (`REVIEW_ZOOM_WORD`); null, or no ridden row of the
+ * list: none chosen.
+ */
+export function reviewDoor(packs: readonly string[] = PACKS, data: SimData = buildData(), opens: number | null = null): ReviewDoor {
   // The door's one choice (pick 5), kept here with the door and nowhere else (addendum 032, rule 5: "no part of
   // the account's record"). No row is typed: the list, the row of today and the rows ridden are read.
   const rows = fieldZoomChoices(data);
   const ridden = fieldZoomRidden(data);
   const today = fieldZoomStart({} as RunStart, data);
-  let chosen: number | null = null;
+  let chosen: number | null = opens !== null && rows.includes(opens) && ridden.includes(opens) ? opens : null;
   /** A row pressed: chosen, or let go where it was the one chosen; null where the control is no row that takes a press. */
   const pressed = (control: string): boolean | null => {
     const row = rows.findIndex((_, i) => zoomControl(i) === control);
