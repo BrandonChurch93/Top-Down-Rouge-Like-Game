@@ -146,6 +146,84 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: W4's MARK (J2b's 6964392f) READ AND RUN; the join's measure on 4047cadb; the rides of T53's two heads (the lead's words of Dec 6, 2026, 2:41, 3:35 PM MT; written 4:30 PM MT)
+
+Signed J2. The code head of this block is J2b's `6964392f8e6243328f2afc178dc87531d77f4204`, joined to the
+seat's branch as it stands (a fast-forward: it holds the seat's 4047cadb); the commit that carries this
+block differs from it by this file alone. src/data/MANIFEST.json: NOT MOVED (MEASURED, `git diff --stat
+7e5612b0fc7f53c9d56addfdd78797b7e3e184ee HEAD -- src/data/MANIFEST.json` prints nothing).
+
+### My line on J2b's 6964392f (W4 Muster Line, each side's mark for the paint): READ AND RUN
+
+- READ, the diff whole (4047cadb to 6964392f, by gh api): src/sim/boss/warlord.ts (`MUSTER_SIDES`, the two
+  signs that stood typed twice; `rowReach`, the row's two ends lifted out of `rowOf` unchanged; `sideMark`;
+  the mark and `tellAt` on the two hazards at the tell; the mark drawn anew from the row's back on a
+  marching tick); tests/sim/boss/warlord-muster-mark.test.ts (new); the measure's file (it also prints the
+  scene's list on a marching tick); his report block. role.ts is read (`laneBox`) and not written. No number
+  of the game typed; no expect of another test moved; the told shape and the row that hurts untouched.
+- THE RED, by me, 3:33:55 to 3:33:59 PM MT: warlord.ts set back to 4047cadb's, his test alone: 1 failed,
+  "tick 367: side 1 carries a mark: expected undefined to be defined". Set back; tree clean.
+- GREEN with the cure, 3:34 PM MT: tsc 0; the file 1 passed (12 Muster Lines, 855 ticks of a tell, 2,475
+  of a march, 6,066 boxes, 594 sides of no floor, 0 sides holding the whole ring, 5,894,368 places asked).
+- TWO BITES OF MINE, by mutation of warlord.ts, each set back, 1 failed each, 3:35 PM MT: the box's back
+  held at the start wall on a marching tick ("tick 476: side 1, the box's back -6 at the row's back
+  -5.866666666666666"); the kind `stampede` on a side with no floor ("expected 'stampede' to be 'none'").
+- `LANE_CORNERS=1`, 3:36:05 to 3:36:07 PM MT: 6 passed of 6; on a marching tick (564 of 451 to 676) the
+  scene lists 2 items of mark stampede from the rows' backs, -1.120 L, to 6.000 L along the march.
+- tests/sim/boss on 6964392f, alone, nice -n 15, 4:22:23 to 4:29:19 PM MT: exit 0; 278 files (274 passed,
+  4 skipped); 4,657 passed, 0 failed, 37 skipped, 12 todo. As he says.
+- NOT RUN by me on 6964392f when this was written: the quick list, `npm run replay`, `npm run build` (his
+  three, STATED by him, are of the tree before his merge of 4047cadb). They are run on the head that
+  carries this block and said in the block above this one.
+- HIS TWO PICKS, read against the plan and the scene: (1) the role draws the box in behind the row tick by
+  tick. READ: src/scenes/level/footprint.ts lists `stampede` in CUT_BEHIND and `keptLane` cuts from the
+  back of what hurts or of the owner's body; the Warlord stands 5.400 L behind the ring's middle on one
+  side's floor (the measure's print), so by the scene's cut alone that side would stay marked behind the
+  row. His pick gives l.524's "behind the row the mark clears" to every reader; its undo is one line. I
+  sign it. (2) a side with no floor says `none`: held by the test (594 sides) and by my bite.
+- NOT MET by a test, as he says: a side that holds the whole ring (0 of 6,066 boxes).
+- THROWN AWAY: my first folder run on 6964392f, 3:35:16 to 3:36:03 PM MT, stopped by me for the lead's
+  order of 3:35 PM MT.
+
+### THE JOIN, the rest of its measure on 4047cadbd736603bd21c1a42092ef0e96e7e0e82 itself (as mailed 3:33 PM MT)
+
+| what | when (PM MT) | result |
+|---|---|---|
+| tsc --noEmit | 2:22 | exit 0 |
+| the quick list (work/INTEGRATION.md) | 2:23:08 to 2:36:38 | exit 0; 158 files; 1,370 passed, 0 failed, 37 skipped, 4 todo |
+| npm run replay | 2:50:59 to 3:32:05 | PASS 14 of 14 |
+| npm run build | 3:32:05 to 3:32:30 | exit 0; dist 3,785 files, 145,967,352 B |
+
+Each alone. THROWN AWAY: a replay 2:36:47 to 2:41:43 PM, stopped by me for the lead's order of 2:41 PM. The
+14 stored rides are of land 1 and say nothing of the Courtier's fight. tests/sim/boss was run on ca0de0f7
+(the block below) and not again on 4047cadb. The lead READ it at 3:35 PM MT: it is inside SIGNS B's one head
+442b45e28f225ba32156d6ab806bd038f5685411, taken for the round after, the three open conditions standing.
+
+### T53, THE TWO HEADS OF THE TRIAL (run by me, detached in my own clone; nothing built on them)
+
+| head | what | when (PM MT) | result |
+|---|---|---|---|
+| first, 1d69962390fcda9e4e4d4a4ccc46800800ee3726 (tree 6a9e82bf) | tsc --noEmit | 2:42 | exit 0 |
+| | tests/sim/boss | 2:43:08 to 2:49:35 | exit 0; 270 files (267 passed, 3 skipped); 4,528 passed, 0 failed, 36 skipped, 11 todo |
+| | npm run replay | 2:49:35 to 2:49:38 | EXIT 1, "FAIL 0 of 15": NO RIDE PLAYED, all 15 REFUSED (ReplayDataSetError: made on the data set de035cc1..., the data set here 133022e5...) |
+| second, bb6033471442e706363891b0ad43d649b8ea8364 (tree 4b9d53e4) | npm run replay | 3:36:35 to 4:21:48 | EXIT 0, PASS 15 of 15 (replays/ five, judged/ ten), equal at every checkpoint and at the end, twice, at 30, 60 and 120 pictures a second |
+
+Each alone, nice -n 15. The first head's refusal was as the lead expected (his word of 2:51 PM MT: the rides
+recorded anew ride the second head). NOT RUN on the second head: tsc, tests/sim/boss, the quick list, the
+build, the whole npm test. Free disk after the two fetches (1,034 and 98 blobs): 3.0 GB.
+
+### The standard's fall (the lead's row of 2:16 PM MT), where it stands
+
+- The one line asked, mailed 2:23 PM MT: the side was the standard part's `facing`, warlord.ts, written only
+  on the tick it comes to stand planted and held while it lies; neither door of the topple wrote a side.
+- Passed to J2b (warlord.ts is under his hand), red first, through me. The lead's ruling of 3:05 PM MT
+  (STATED by J2b, his mail of 4:02 PM MT): "the side the standard falls to is A SIGN OF ITS OWN written by
+  the rules on the topple tick, NOT the facing of the part turned on that tick".
+- His c4c9bd0a70755682852c63a7fd51c753e99bbccc (the contract's 3cc9457d merged for `PartStand.fall`; red
+  c2af13b7; cure ce3745f0): the two diffs READ by me through gh api; NOT RUN by me yet. On top of it, by the
+  lead's ruling of 3:56 PM MT, his facing through the raise and the side at the ring's wall are coming.
+- A correction of mine: a mail to the lead stamped 2:25 PM MT went out between 2:23 and 2:24 by the clock.
+
 ## J2b: W4 MUSTER LINE, EACH SIDE CARRIES ITS MARK: the floor ahead of the row stays marked, behind it it clears (O790 (C), the cure; Dec 6, 2026, 2:56 PM MT)
 
 Signed J2b. The lead's ruling of 1:23 PM MT, (C): "the floor AHEAD of the row stays marked while the row marches
