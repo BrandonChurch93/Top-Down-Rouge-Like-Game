@@ -244,6 +244,22 @@ export interface DrawItem {
    */
   hole: { x: number; y: number; x2: number; y2: number; size: number; size2: number; angle: number } | undefined;
   /**
+   * kind hazard, ON A MARK'S LINE ALONE (the second listing, `line` true): what cuts the line's paint
+   * (src/contracts/world.ts, WorldItem.paintCut, `boxes`): the walls of a walled map that the grown mark
+   * reaches, each as the scene draws it (model.ts, mapWalls: the wall's own item, its inner side on the
+   * bound's line and all of it outside, as deep as the view shows past its face), said as the contract says a
+   * capsule: `x`, `y` and `x2`, `y2` its spine's two ends, `size` its radius, `size2` half the spine and the
+   * radius, `angle` the spine's way. The lead's ruling of Dec 6, 2026, 12:02 AM MT: "the pale line is cut at
+   * a maps wall as the paint is"; its word of 12:04 AM MT: "the boxes go on the LINES item alone, so no pixel
+   * of any paint moves" (a wall's picture hides the paint past the bound; the line is listed over the walls
+   * and nothing hid it). The contract's clause for it: world.ts, over `line` (the contract's builder's
+   * 479bae98: the second listing may carry the map's walls as more boxes that the first does not).
+   * Undefined: on a first listing, on every other kind, and on a line no wall of the map reaches. No `ring`
+   * and no `wedges` are said: the rest of that word (kit/REQUESTS.md R95) is not filled by the scene yet.
+   * The object and its list are the model's own, used again at the next picture: read, never kept.
+   */
+  paintCut: WorldItem['paintCut'];
+  /**
    * kind hazard: THE LINE (kit/REQUESTS.md R123; src/contracts/world.ts, WorldItem.line; the lead's rulings
    * of Dec 4, 2026, 4:36 and 4:57 PM MT): true on a danger mark's SECOND item and on it alone, the one the
    * model lists after the last body's things and before the first health mark (model.ts, list; isLined).
@@ -366,7 +382,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
   };
 }
 
