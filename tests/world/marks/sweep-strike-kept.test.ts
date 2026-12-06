@@ -123,14 +123,18 @@ describe('the strike of a swept cone that keeps the fill of the tell (a look by 
 
   for (const [name, c] of Object.entries(CONES)) {
     for (const [word, turn] of WAYS) {
-      it(`${name}, "${word}": under the sweep's word alone the strike is the look of today, part for part, at every tick`, () => {
+      // The lever turned (the lead's order of Dec 6, 2026, 4:46 PM MT): the word alone, as the rules write it, is
+      // the kept look; the look of before stays by its own name (`asCrossed`), to undo.
+      it(`${name}, "${word}": under the sweep's word alone the strike is the look the lever names, the kept one, part for part, at every tick`, () => {
         for (let i = 0; i < OF; i++) {
           const game = laid(struck(c, word, turn, i));
-          const today = laid(struck(c, crossed(word), turn, i));
-          expect(game.parts.map(key), `tick ${i}`).toEqual(today.parts.map(key));
-          expect(game.wash, `tick ${i}`).toEqual(today.wash);
-          // And the look of today is not the plain cone's strike: the word is known.
-          expect(today.parts.map(key), `tick ${i}`).not.toEqual(laid(row(c, 1, undefined, { form: 'live' })).parts.map(key));
+          const named = laid(struck(c, kept(word), turn, i));
+          const before = laid(struck(c, crossed(word), turn, i));
+          expect(game.parts.map(key), `tick ${i}`).toEqual(named.parts.map(key));
+          expect(game.wash, `tick ${i}`).toEqual(named.wash);
+          // And it is not the look of before, nor that the plain cone's strike: each word is known.
+          expect(game.parts.map(key), `tick ${i}`).not.toEqual(before.parts.map(key));
+          expect(before.parts.map(key), `tick ${i}`).not.toEqual(laid(row(c, 1, undefined, { form: 'live' })).parts.map(key));
         }
       });
 
