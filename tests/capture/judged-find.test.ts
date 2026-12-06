@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { FINDERS, SEVERAL, SEVERAL_LEAST, SEVERAL_SAID, findMoment } from '../../tools/lib/judged-find.mjs';
 
 type Boss = { fight: number; last: boolean; stage: string };
-type Step = { step: number; inView: number; overlay: string | null; stage: string | null; paused: boolean; boss: Boss | null; bossMarks: number; ended: boolean; pace: number; held: string; mutation?: string; mutationFinal?: string; pickupsInView?: number; statusInView?: number };
+type Step = { step: number; inView: number; overlay: string | null; stage: string | null; paused: boolean; boss: Boss | null; bossMarks: number; ended: boolean; pace: number; held: string; mutation?: string; mutationFinal?: string; pickupsInView?: number; statusInView?: number; named?: string; chests?: string; drops?: string };
 type Part = Partial<Omit<Step, 'step'>>;
 
 /** A trace from its parts in order: `[count, part]` is that many following steps alike. */
@@ -320,5 +320,68 @@ describe('a chest opening into an evolution', () => {
     expect(() => findMoment('chestIntoEvolution', trace)).toThrow(/asked with no length of the clip/);
     expect(() => findMoment('chestIntoEvolution', traceOf([4, {}]), { clipSteps: 3 })).toThrow(/never opens a chest/);
     expect(() => findMoment('chestIntoEvolution', traceOf([2, {}], [3, chest], [2, {}]), { clipSteps: 3 })).toThrow(/no chest of the ride opens into an evolution/);
+  });
+});
+
+// The land's two rows of T53 (kit/07-QUALITY-BAR.md l.102: "a named elite, a chest dropping"; "a stretch of a
+// committed replay of one of the land's middle levels"). The names and the counts are these traces' own.
+describe('a named elite, a chest dropping', () => {
+  const CAPTAIN = 'a_captain';
+  /** A drop's show of six steps: the picture is three steps after the drop. */
+  const ask = { dropSteps: 6 };
+  const stands: Part = { named: CAPTAIN };
+
+  it('is the middle of the show of the first chest that drops in the view while a named elite stands in it', () => {
+    const trace = traceOf([2, stands], [1, { ...stands, drops: '4', chests: '4' }], [6, { ...stands, chests: '4' }]);
+    expect(findMoment('namedEliteChestDrop', trace, ask)).toEqual({
+      step: 5,
+      words: `chest 4 drops in the view at step 2 (drop 1 of 1 of the ride) while the named elite ${CAPTAIN} stands in it; the picture is 3 of the 6 steps of the drop's show after it`,
+    });
+  });
+
+  it('passes over a drop with no named elite in the view at its picture, one a hand closes the world on, one whose chest is taken by then and one the ride ends on', () => {
+    const lies: Part = { ...stands, chests: '1' };
+    // Drop 1: the elite has left the view by the picture. Drop 2: a hand opens before it. Drop 3: the chest is
+    // touched before it. Drop 4: it stands. Drop 5: the ride ends inside its show.
+    const trace = traceOf(
+      [1, { ...stands, drops: '1', chests: '1' }], [2, lies], [3, { chests: '1' }],
+      [1, { ...stands, drops: '2', chests: '2' }], [1, { ...stands, chests: '2' }], [3, { ...stands, chests: '2', ...hand }],
+      [1, { ...stands, drops: '3', chests: '3' }], [1, { ...stands, chests: '3' }], [3, stands],
+      [1, { ...stands, drops: '7', chests: '7' }], [4, { ...stands, chests: '7' }],
+      [1, { ...stands, drops: '8', chests: '7,8' }], [1, { ...stands, chests: '7,8' }], [1, { ...stands, chests: '7,8', ended: true }],
+    );
+    const found = findMoment('namedEliteChestDrop', trace, ask);
+    expect(found.step).toBe(19);
+    expect(found.words).toContain('chest 7 drops in the view at step 16 (drop 4 of 5 of the ride)');
+  });
+
+  it('names every named elite that stands in the view at the picture, and takes the first chest where two drop at once', () => {
+    const two: Part = { named: `${CAPTAIN},a_warden` };
+    const trace = traceOf([1, { ...two, drops: '2,3', chests: '2,3' }], [4, { ...two, chests: '2,3' }]);
+    expect(findMoment('namedEliteChestDrop', trace, ask)).toMatchObject({ step: 3, words: expect.stringContaining(`chest 2 drops in the view at step 0 (drop 1 of 2 of the ride) while the named elites ${CAPTAIN}, a_warden stand in it`) });
+  });
+
+  it('asks for the length of the drop\'s show, and says what the ride lacks', () => {
+    const trace = traceOf([1, { ...stands, drops: '4', chests: '4' }], [6, { ...stands, chests: '4' }]);
+    for (const bad of [undefined, {}, { dropSteps: 0 }, { dropSteps: 2.5 }]) expect(() => findMoment('namedEliteChestDrop', trace, bad), JSON.stringify(bad)).toThrow(/length of a chest's drop/);
+    expect(() => findMoment('namedEliteChestDrop', traceOf([4, { drops: '1', chests: '1' }]), ask)).toThrow(/never has a named elite in its view/);
+    expect(() => findMoment('namedEliteChestDrop', traceOf([4, stands]), ask)).toThrow(/no chest drops in the view/);
+    expect(() => findMoment('namedEliteChestDrop', traceOf([2, stands], [1, { drops: '1', chests: '1' }], [5, { chests: '1' }]), ask)).toThrow(/no chest of the ride's 1 drops? is in its show while a named elite stands in the view/);
+  });
+});
+
+describe('the first boss\'s warning in the middle of a clip', () => {
+  const warning: Part = { boss: { ...firstBoss, stage: 'warning' } };
+
+  it('lays the warning of the first fight the ride meets in the middle of the clip', () => {
+    const trace = traceOf([10, { inView: 1 }], [4, warning], [6, { boss: firstBoss }], [3, {}], [2, { boss: { ...lastBoss, stage: 'warning' } }], [3, { boss: lastBoss }]);
+    expect(findMoment('firstBossWarning', trace, { clipSteps: 12 })).toEqual({ step: 6, words: 'the warning of the first boss (fight 1, steps 10 to 13) in the middle of the clip, the level before it and the fight after it' });
+  });
+
+  it('begins at the ride\'s start where the warning comes sooner than half the clip, asks for the clip\'s length and says so when the ride meets no boss', () => {
+    const trace = traceOf([2, {}], [4, warning], [20, { boss: firstBoss }]);
+    expect(findMoment('firstBossWarning', trace, { clipSteps: 12 }).step).toBe(0);
+    expect(() => findMoment('firstBossWarning', trace)).toThrow(/asked with no length of the clip/);
+    expect(() => findMoment('firstBossWarning', traceOf([9, { inView: 2 }]), { clipSteps: 12 })).toThrow(/never meets a boss/);
   });
 });

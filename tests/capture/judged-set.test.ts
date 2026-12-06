@@ -6,8 +6,8 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { FIRST_SCREEN, FOLDER, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, landOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
-import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
-import { DEATH_MOMENT, FINAL_STAGE, RIDER_RIG, SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fallMeasures, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { FINDERS, RING_DEFEAT, dropCall, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
+import { CHEST_DROPPED, DEATH_MOMENT, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_LIVES, SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, dropMeasures, factsOf, fallMeasures, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
@@ -46,7 +46,7 @@ const WHOLE = ['sample', 'game', 'arsenal', 'screens-run'];
 const WAITS: Record<string, string[]> = {
   rider: ['still4'],
   'screens-menus': [CLIP],
-  'land-1': ['still1', 'still3', 'still4', CLIP],
+  'land-1': ['still3'],
 };
 
 describe('the plan of the units this command sets', () => {
@@ -217,6 +217,23 @@ describe('the level a planned view rides', () => {
       expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(MIDDLE_OF_LAND);
       expect((cfg.units[unit]!.views[view] as { scroll?: unknown }).scroll, `${unit}.${view}`).toBeUndefined();
     }
+  });
+
+  it('plans the first land\'s crowd and its clip on the level of the word, beside the sample\'s on the first level, and its named elite with a chest dropping', () => {
+    // kit/07-QUALITY-BAR.md l.102: "one of the land's levels with its crowd at its densest", "a named elite, a
+    // chest dropping", "a stretch of a committed replay of one of the land's middle levels".
+    const land = plan['land-1']!;
+    expect(land.views).toMatchObject({ still1: 'densestCrowd', still4: 'namedEliteChestDrop', [CLIP]: 'firstBossWarning' });
+    // The sample's first still is the same rule on the data's first level: the land's rides another level.
+    expect(plan.sample!.views.still1).toBe(land.views.still1);
+    expect(levelWordOf('sample', 'still1')).toBeUndefined();
+    expect(levelWordOf('land-1', 'still1')).toBe(MIDDLE_OF_LAND);
+    expect(levelWordOf('land-1', CLIP)).toBe(MIDDLE_OF_LAND);
+    expect(land.clipSeconds).toBeGreaterThan(0);
+    // The clip is drawn in the window of the unit's first still, where the config leaves its own open.
+    const cfg = real();
+    const of = windowsOfUnit('land-1', cfg) as Record<string, string>;
+    expect(of[CLIP]).toBe(of.still1);
   });
 });
 
@@ -536,7 +553,7 @@ describe('what a state gives the finders', () => {
       enemies: [enemy(0, 0), enemy(2.4, 0), enemy(2.6, 0), enemy(0, -1.5), enemy(0, 1.6), enemy(-3, 0, 1)],
       hazards: [{ owner: 'boss', phase: 'tell' }, { owner: 'boss', phase: 'live' }, { owner: 'enemies', phase: 'tell' }, { owner: 'boss', phase: 'tell' }],
     }), 7);
-    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '', mutation: '', mutationFinal: '', pickupsInView: 0, statusInView: 0, barriers: '', barriersInView: 0 });
+    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '', mutation: '', mutationFinal: '', pickupsInView: 0, statusInView: 0, barriers: '', barriersInView: 0, named: '', chests: '', drops: '' });
   });
 
   it('says what stops the world and which fight the boss is in', () => {
@@ -562,6 +579,53 @@ describe('what a state gives the finders', () => {
     expect(measures).toEqual({ finalStage: (dataIndex as unknown as { proseNumber: (name: string) => number }).proseNumber(FINAL_STAGE) });
     expect(measures.finalStage).toBeGreaterThan(0);
     await expect(traceMeasures({ load: async () => ({ proseNumber: () => 0 }) })).rejects.toThrow(/no last stage of a mutation/);
+  });
+});
+
+describe('what a state and its step\'s events give the rule of a named elite with a chest dropping', () => {
+  const view = { x: 0, y: 0, w: 4, h: 2 };
+  const body = (id: number, name: string, form: string, x: number, y: number) => ({ id, body: name, form, pos: { x, y }, radius: 0.5 });
+  const chest = (id: number, x: number, y: number, more: Record<string, unknown> = {}) => ({ id, pos: { x, y }, source: 'elite', opened: false, touched: false, ...more });
+  const state = (more: Record<string, unknown> = {}) => ({ view, enemies: [], hazards: [], boss: null, run: { overlay: null, pause: null, end: null }, rider: { vel: { x: 0, y: 0 } }, build: { derived: { mountSpeed: 1 }, weapons: [] }, ...more });
+
+  it('names the named elites whose body touches the view, in the field\'s order, and no body of another form', () => {
+    const enemies = [body(3, 'a_captain', NAMED_ELITE, 0, 0), body(4, 'a_raider', 'elite', 1, 0), body(5, 'a_warden', NAMED_ELITE, 2.4, 0), body(6, 'a_far', NAMED_ELITE, 2.6, 0), body(7, 'a_boss', 'boss', 0, 0)];
+    expect(factsOf(state({ enemies }), 0).named).toBe('a_captain,a_warden');
+    expect(factsOf(state(), 0).named).toBe('');
+  });
+
+  it('lists the chests that lie in the view, neither touched nor opened, by id', () => {
+    const chests = [chest(1, 0, 0), chest(2, 2, 1), chest(3, 2.1, 0), chest(4, 0, 0.5, { touched: true }), chest(5, 0, -0.5, { opened: true })];
+    expect(factsOf(state({ field: { chests } }), 0).chests).toBe('1,2');
+    expect(factsOf(state({ field: {} }), 0).chests).toBe('');
+  });
+
+  it('lists the chests that the step\'s events say dropped in the view, and none of a step told no event', () => {
+    const events = [{ type: CHEST_DROPPED, id: 2, source: 'elite', pos: { x: 1, y: 0 } }, { type: 'enemyKilled', id: 9, pos: { x: 0, y: 0 } }, { type: CHEST_DROPPED, id: 3, source: 'boss', pos: { x: 9, y: 0 } }, { type: CHEST_DROPPED, id: 4, source: 'war', pos: { x: -2, y: -1 } }];
+    expect(factsOf(state(), 5, {}, events).drops).toBe('2,4');
+    expect(factsOf(state(), 5).drops).toBe('');
+  });
+
+  it('the two words are the contract\'s: an event\'s name and an enemy\'s form', () => {
+    expect(sim.EVENT_TYPES).toContain(CHEST_DROPPED);
+    // A named elite of the data stands in the field as that form (src/sim/contract/types.ts, EnemyForm).
+    const forms: Record<sim.EnemyForm, true> = { regular: true, elite: true, namedElite: true, giant: true, boss: true, helper: true, event: true, child: true, part: true };
+    expect(Object.keys(forms)).toContain(NAMED_ELITE);
+  });
+
+  it('reads the length of a chest\'s drop from the scene\'s own two lengths, and its picture is the middle of it', async () => {
+    const lives = await import('../../src/scenes/level/standin-style');
+    const rules = { sim, load: async (file: string) => { expect(file).toBe(SCENE_LIVES); return lives; } };
+    const drop = await dropMeasures(rules) as { dropSteps: number; dropCall: number };
+    // src/scenes/level/model.ts, the event chestDropped: the chest's ring lives a burst's life and a ring's life.
+    expect(drop.dropSteps).toBe(sim.ticksOf(lives.LIFE_S.burst) + sim.ticksOf(lives.LIFE_S.ring));
+    expect(drop.dropCall).toBe(dropCall(drop.dropSteps));
+    expect(drop.dropCall).toBeGreaterThan(0);
+    expect(drop.dropCall).toBeLessThan(drop.dropSteps);
+    expect(dropCall(10)).toBe(5);
+    expect(dropCall(7)).toBe(4);
+    for (const bad of [0, -3, 2.5, Number.NaN]) expect(() => dropCall(bad), String(bad)).toThrow(/length of a chest's drop/);
+    await expect(dropMeasures({ sim, load: async () => ({}) })).rejects.toThrow(/gives no length/);
   });
 });
 
