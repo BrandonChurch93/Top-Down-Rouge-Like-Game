@@ -2,6 +2,20 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 6, 2026, 4:54 PM MT: HAND-IN 8560a198 FOR T54, the relic's rule asks the weapons' own rows; T53 is main d76bc4f5
+
+- THE LEAD'S WORDS (4:46 PM MT, STATED): main is d76bc4f5fa369c3bba11f42389b0def180772ee1 since 4:33 PM, T53 landed; the cut of T54 is about 5:45 PM, a piece rides it as ONE sha with its figures by 5:35 PM. 0a3bf342 is joined by the lead in the cut. R-MARKS-RIDE lands as ONE piece: the marks painter hands me a sha over d76bc4f5 that holds his file, I lay the row over it red first, my child is the piece. My next (unread.ts, then readings of O1758 and O1785 before a line is built): YES. My second eye on the tile's sheets: taken.
+- HAND-IN, mailed 4:53 PM: 8560a1988305019aaef35f5775f5d3ee63ed3754 (origin agent/signs-a-unread-reads), two commits over main d76bc4f5 (a plain child, no merge). Two files: src/sim/cards/unread.ts, tests/sim/cards/unread.test.ts. src/data/MANIFEST.json does not move (git diff --stat over main: those two files alone, MEASURED).
+- WHAT: `readsOf` asks `WEAPONS[item]?.reads` (the weapons' row, WeaponDef, src/sim/weapons/frame.ts); the table by hand WEAPON_READS (24 rows) is gone; `Figure` is the weapons' own type, given on; the first three of WEAPONS_OWN are the weapons' FRAME_READS.
+- RED FIRST, MEASURED: 1489c2e99ec77fbcd5fa3d6817b4f56b4b162b71, the test alone: 2 failed (the file names weapons of the registry; a row changed on a definition does not change the answer), 8 passed, tsc 0.
+- MEASURED on 8560a198, alone, niced, the main clone: tsc 0 (4:45:10 to 4:45:25 PM); my folders, tests/sim/boss, the quick list, hand-parts.test.ts, stored-rides.test.ts and the weapons' tests/sim/weapons/reads.test.ts: 313 files passed, 3 skipped; 5,745 passed, 31 skipped, 12 todo, 0 failed (4:45:31 to 4:52:54 PM); build 0 (4:52:58 to 4:53:26 PM).
+- MUTANTS, MEASURED before the commit, 7 of 7 fail unread.test.ts: a held weapon reads nothing; reads all; an unknown held thing reads nothing; the rows frozen at load; a table by hand back; the own list one short; the own list as the rows put together.
+- NO ANSWER MOVES (MEASURED by the test of every relic beside every weapon, new and ranked, against the rows; and by count of the rows read on main: area 23, lasting 4, count 9, pierce 4, flight 7, share 9, the same as my table held).
+- PICK: WEAPONS_OWN stays in unread.ts by hand and is not the union of the rows: two weapons' rows name mountSpeed, which the rider reads too, and the union would call a pick of the mount's speed unread. Held by the test to the rules' files, and each of its figures must stand in some weapon's row. Undone by one line.
+- NOT RUN: the whole npm test; tools/replay.mjs by hand; no page looked at.
+- OWED: readings of O1758 (the chest's lock) and O1785 (the stage card) to the lead, nothing built before; R-MARKS-RIDE on the marks painter's sha; the probe of toolTold as a kept test when told.ts is next touched.
+- Disk 4,011 MB free (4:53 PM).
+
 ## Dec 6, 2026, 4:40 PM MT: 6e4c5b19 TAKEN; T53's SECOND HEAD bb603347, my list GREEN; what a player sees there, answered; main is d76bc4f5
 
 - THE LEAD'S WORDS (STATED). 2:33 PM MT: 6e4c5b19 TAKEN for the round of the Level Up moment; my picks (a) and (b) YES; the probe of the state's hash becomes a kept test when I next touch told.ts, not before; the second helper's 0a3bf342 to be merged, or said a fast-forward of his part. 2:41 PM: T53's first head 1d699623; run my own list on it if a file of mine rode it. 3:04 PM: R-MARKS-RIDE, one row of tests/sim/cards/outside-rides.list.ts for src/world/marks/dev/lord-beam-still.mjs, a file in no main yet. 3:35 PM: the second head bb6033471442e706363891b0ad43d649b8ea8364; pieces for the round after are measured over it. 4:25 PM: one question, what a player sees different at a Level Up and at a chest on bb603347 against main 7e5612b0, and what of the moment is not in it.
