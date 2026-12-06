@@ -3,6 +3,108 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## The film of the death moment on T52's joined head, and my tests on it (9:29 AM MT by my clock, December 6)
+
+The joined head: trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06, tree 810cb2678973854ca7ef8126934790d49d2be636
+(said back: `git rev-parse 797e7172^{tree}`); it holds my 193572b9 (`git merge-base --is-ancestor`). Measured on
+that tree itself, checked out detached; nothing of it merged into a branch of mine, no file of another changed.
+
+### MEASURED on 797e7172 (by my clock)
+- tsc: `npx tsc --noEmit -p .` exit 0 (9:00 AM).
+- tests/scenes, the data as it stands (view 0.75), alone, 8:59:36 to 9:05:45 AM: 165 files passed, 0 failed;
+  861 passed, 0 failed, 3 skipped.
+- tests/scenes with the view of 1.00 laid over src/data/settings.json (committed nowhere, put back), 9:22:46 to 9:28:43 AM: 165 files
+  passed, 0 failed; 861 passed, 0 failed, 3 skipped. Beside this run I made the phone's sheet (one pass of
+  ffmpeg and of the picture script) and looked at pictures: light work, said plainly; it stayed green.
+- `npm run build`: exit 0 (9:06 AM); dist 3,785 files, 145,953,573 B; 0 outside addresses that could be loaded.
+- NOT RUN: the whole `npm test`, the quick list of the other parts, bots, the play proof, the gate.
+- Free disk: 2,294 MB (under 3 GB: said once; my rehearsal pictures thrown away; no new clone or tree;
+  the films' own pictures, 576 MB, are kept until the film is read, then thrown away).
+
+### How the film was made (said plainly, because it is not the machine's own clock)
+- The built page of that head as a visitor gets it: dist/, `mode=live`, a fresh save, the page's own loop
+  (requestAnimationFrame, src/app/game.ts `loop(t)`), the ride begun by the pointer on RIDE, the hands' first
+  card taken by the pointer, the knight left standing until he dies. No door of the capture, no replay, no
+  tool's step.
+- THIS MACHINE DRAWS BY SOFTWARE (SwiftShader) and is far from true speed. MEASURED on the page's real clock
+  (my rehearsal on a local join of 193572b9 and the apps builder's 2f1e11a8, the same code): the computer's
+  window painted 3.6 pictures a second, the upright phone 2; the ride ran at about a third of its speed; a
+  stalled frame paused the ride 12 times in one ride (the software-card pause, known); the death moment took
+  6.4 s on the computer and 10.6 s on the phone instead of the data's 1.8 s. A film of that is no film of
+  the game.
+- So the stamp the page's loop is handed is not the machine's: each picture the page paints is told that one
+  frame of a 60 Hz screen has gone by (the stamp of requestAnimationFrame is the only clock that loop reads),
+  and each painted picture is taken from the page's own canvas (one canvas, nothing else on the page: read
+  back) right after the callback that painted it. The film lays them 60 to the second: what a 60 Hz screen
+  that keeps its pace shows, every picture of it painted by the page's own code. Before the knight's health
+  fell to 12 the stamp ran as a 30 Hz screen's, only to shorten the wait; every kept picture is of the 60.
+  No kept picture is left out (the script counts the gaps: 0 on both).
+- Scripts (out/work/scene/film/, ignored, not in the repo): true-film.mjs, true-make.py.
+
+### The files (out/work/scene/film/, none committed; each under 3,000,000 B)
+- "Dusk Knight - the death moment on the built page computer true speed - T52 797e7172 - 1280w.mp4",
+  1,030,219 B, sha256 8a73bd1ed417aa4a8c44fc180230cf03d3f418aa0293e0b53afe40471cb9110d; 371 pictures, 6.18 s
+  (2.3 s before the end, the moment, 2 s of Defeat); the window's 1920x1080 scaled to 1280x720.
+- "Dusk Knight - the death moment on the built page upright phone true speed - T52 797e7172 - 590w.mp4",
+  952,154 B, sha256 465dad5bf9556debb750cbb67ae94d7fec62cb0eb602179a23dea98215adae1c; 381 pictures, 6.35 s;
+  the window's 1179x2556 scaled to 590x1280.
+- "Dusk Knight - the death moment step by step computer true size - T52 797e7172 - 2160x1048.png",
+  1,535,037 B, sha256 f23fe5fe87043e5f29eb23dab192920798bdae8f4bab78de88e45cbdea9aa602: 24 stills, every sixth
+  picture (0.1 s), from 0.3 s before the end to 2.0 s after it, the knight's place at true size.
+- "Dusk Knight - the death moment step by step upright phone true size - T52 797e7172 - 2160x1128.png",
+  1,880,807 B, sha256 a7b6f5f5c3cb5623ce0c4dbddb614ce20057a020f9e801b510a7bdf1265e7e53: the same of the phone.
+- The sheets' proof (true-make.py, before each sheet is written): of the 23 pairs of neighbouring stills 12
+  differ and 11 DO NOT on each sheet. The 11 are no fault of the sheet: they are the stretches of the film in
+  which nothing in the cell moves (fault 2 below); the script names them.
+
+### What I see (both windows the same unless said), faults included
+1. THE FALL PLAYS. On the ending step the health bar under him and the gold arrow go out, no damage figure
+   hangs in the air, the horse rears, the knight goes off backwards over its tail with his lance and lies on
+   the ground 0.53 s after the end; the horse comes down and stands. The white standing shape of the 7:38 AM
+   finding is gone.
+2. FAULT, the largest: MOST OF THE MOMENT STANDS STILL. MEASURED on the whole pictures, picture by picture:
+   they move for 0.53 s (32 pictures); then NOTHING on the page moves for 0.52 s; the horse drops in two
+   jumps of one picture each, 1.07 s and 1.28 s after the end (computer; 1.07 and 1.28 on the phone too);
+   then nothing moves for 0.55 s; then Defeat. Of 1.85 s about 1.3 s are a still picture: it reads as a
+   hitch, not as a held last look. The fall's pictures are the rider painter's; the scene hands the steps
+   since the end evenly (every one of the first 32 pictures differs).
+3. FAULT: THE FIRST THREE PICTURES OF THE FALL ARE A FLAT WHITE SHAPE of knight and horse (0.05 s), already
+   reared: the hit's white at full strength over the fall's first pictures. There is no picture between the
+   riding pose and the rear: the pose jumps inside one picture, under the white.
+4. FAULT: DEFEAT DOES NOT RISE. It is laid whole in one picture, 1.85 s after the end on the computer (111
+   pictures) and 1.83 s on the phone (110); the field dims in that same picture; no fade, no slide, no ease.
+   After it nothing on the page moves (120 pictures the same).
+5. THE FIELD IS STILLED AT ONCE on the ending step and stays a still picture: the foes stop in mid stride,
+   the gems hang, the Censer's smoke rings stand. One foe stands on the fallen knight's legs and is drawn
+   over him through the whole moment.
+6. DEFEAT ON THE COMPUTER: the panel stands right of the middle (from 27% to 97% of the width). Left of it a
+   painted strip of the fallen knight shows (a quarter of the width, a seventh of the height), hard-edged,
+   over the dimmed live field; the rest of that painting is under the panel. STATED: the plan gives that
+   painting as the "Full background" (game-plan/SCREENS-run.md l.850). The field's own fallen knight and
+   horse are under the panel. Not mine (the screens'); UNKNOWN whether it is known.
+7. DEFEAT ON THE UPRIGHT PHONE: the same panel, 70% of the width and a quarter of the height, right of the
+   middle, in the middle of a tall window with dimmed field above and below; its type is small for a phone;
+   no painted strip is to be seen. Not mine; UNKNOWN whether it is known.
+8. Seen, not judged: on the phone the knight wears a white rim for the last 0.3 s and more before the end
+   (after the hit that took him to 4.5); on the computer, whose last hit before the end was older, none.
+   The damage figure "5" of that hit lies on his bar on the phone's first still.
+9. NOT SEEN, said so: no sound is in the film; the film holds one death each, both by a walking foe's touch
+   in the first land, standing still (0:31 on the computer, 0:28 on the phone); a death by a danger mark, a
+   death under a boss's bar, a death while moving and the revive prompt are not in it.
+
+### Since the cut, on my branch (not in T52; for T53)
+- WorldItem.part, the swept fan's part that hurts, copied from the rules' live shape: red 03a111e8 (4 of 7
+  fail), cure f620dc184f5e7f29b8dcd3836af22fa43b9e5948 (agent/scene-line-wall). MEASURED on f620dc18, 8:51:55
+  to 8:59:00 AM: `npx vitest run tests/scenes tests/no-clock.test.ts tests/sim/contract tests/world/marks`:
+  302 files passed, 0 failed; 3,010 passed, 3 skipped (light reading and one fetch beside it). tsc 0. The
+  view of 1.00 and the build: NOT RUN on it. No maker prints a word of the sweep on that head: held by the
+  made state alone.
+
+### NOT DONE
+- Addendum 041's marker (next; red first); the Boreal Sweep's wiring (waits for the marks painter's reds);
+  weaponFired.way (the weapons builder's 58eeeff4 is in the round: read after the landing); the two counts of
+  the bar from the data; the dead fuse's pop.
+
 ## T52 CUT: the knight's fall's door, the numbers cut at a ride's end, the bar's cure, the patch's family (Dec 6, 2026, 8:27 AM MT by my clock)
 
 Branch agent/scene-line-wall, sha 193572b926687b5f064959c823da58f87e30ae39 (main fe55e8f662cc799016622cd89effe24964f967b4 merged, 1fb23ca2;
