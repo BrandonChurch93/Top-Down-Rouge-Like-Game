@@ -7,6 +7,54 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## T51, SECOND CUT: THE SIX JUDGED RIDES RECORDED ANEW ON THE TRIAL HEAD 586bae19, AS cb76c974 OVER c02123c9; AND T52'S FIRST MEASURES (O1743; the Title's stills that differ from walk to walk); written Dec 6, 2026, 5:30 AM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
+
+### The hand-in (mailed 5:29 AM MT)
+
+- ONE sha over c02123c9: cb76c97481bb135fca953e9f3b18f1c629da1299 (agent/capture-t51, pushed; parent c02123c9). Eight files by path, no code: the six judged/*.json, judged/README.md, config/showcase.json (`units.<id>.views`). MANIFEST not moved. Nothing written under replays/.
+- HOW IT WAS MADE. The trial head origin trial/t51 586bae1928b5ce94bfe8985874ce72d3d81e9a9d (tree c01620155e5d6e0cff38b903f608abf34ac85bcb) holds c02123c9 (MEASURED: `git merge-base --is-ancestor`) and differs from it in none of the eight files (MEASURED: `git diff --stat c02123c9 586bae19 -- config/showcase.json judged`, no line). The rides were recorded and measured on the trial head itself, detached, `git status --short` 0 lines, a real node_modules, each run alone, and committed there as the local child 8e244cc6e2c0377126c73f15723513c923b73748. cb76c974 is that commit picked onto c02123c9; its eight blobs equal 8e244cc6's (MEASURED: `git rev-parse <sha>:<path>` of each, 8 of 8 equal).
+- WHAT cb76c974's OWN TREE IS NOT: a tree the rides play on. It holds main 06f459f6's data; the rides are of the trial's data set 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57. Every measure below is of the trial's tree with the eight files (8e244cc6), none of cb76c974's tree alone.
+- MEASURED on 586bae19 then 8e244cc6, 4:59 to 5:28 AM MT:
+  - `npm run build` exit 0: dist 3,785 files, 145,613,542 bytes, sha256 0654648d69ff952b6aa1bc0a99dcb4efe74397c7e6c65814ba7f7e982df65d11 (before the recording).
+  - `node tools/judged.mjs --set all` exit 0, 4:59:19 to 5:16:25: "PASS 6 units set from 6 rides". ALL SIX RIDES WERE MADE AS THEY WERE (the same rider none, the same seeds, the same windows), each clear on the screen Victory with its checkpoints equal from its file:
+
+| ride | steps | seconds | checkpoints | view |
+|---|---|---|---|---|
+| seed 20261202, upright phone | 44,801 | 746.7 | 117 | 12.225 by 26.503 |
+| seed 20261202, wide | 47,016 | 783.6 | 121 | 24.000 by 13.500 |
+| seed 20261202, ipad | 46,151 | 769.2 | 121 | 20.785 by 15.588 |
+| seed 20261202, sideways phone | 44,809 | 746.8 | 116 | 26.503 by 12.225 |
+| seed 20261203, wide | 38,783 | 646.4 | 124 | 24.000 by 13.500 |
+| seed 20261203, upright phone (the elites' ride, ELITES 41) | 39,131 | 652.2 | 122 | 12.225 by 26.503 |
+
+  - Views moved with the rides (the command's own lines): rider still1, still3 and clip; arsenal still1, still2, still3 and clip; screens-run still1 to still4 and clip. The data set moved from dda77d72c031 to 7cfd53aeee9e, the build from b3531f064 to 586bae192.
+  - `node tools/judged.mjs --check` exit 0, 5:22:48 to 5:28:35: "PASS 22 views of the config found again at their seconds in their replays; 6 of 6 views of a screen stand on the built page in their windows as the config names them".
+  - `npx vitest run tests/capture tests/tools/gate.test.ts tests/tools/gate2.test.ts tests/sim/integration/stored-rides.test.ts tests/sim/director/walls-ride.test.ts`, 5:16:34 to 5:22:33: 25 files, 538 tests, 525 passed, 13 RED, 356.6 s.
+- THE THREE FILES THE WEAPONS BUILDER NAMED, after my recording:
+  - tests/sim/integration/stored-rides.test.ts: GREEN, 2 of 2.
+  - tests/sim/director/walls-ride.test.ts: GREEN, 5 of 5.
+  - tests/capture/players-ride.test.ts: the six judged rides GREEN ("passes the guard, played whole", each); 13 RED, NOT TURNED BY MY RECORDING. Every one is of the four files of replays/ (la1-1-all-seed-0, la1-1-death-revive, la1-1-death, la1-1-none-seed-0), still of data dda77d72: "refused (ReplayDataSetError): This replay was made on the data set dda77d72…; the data set here is 7cfd53ae…". Four are those files played whole. Nine are the guard's own tests, whose sample is cut from the first stored ride that holds a tray's foot, a file of replays/ (tests/capture/players-ride.test.ts l.46 to 47). replays/ is the riders builder's (replays/README.md: `node bots/run.mjs --record replays`). STATED, not measured: they turn green with his recording.
+- THE WHOLE npm test: NOT RUN (the lead's rule of 3:31 AM). Free disk 4.9 GB at the hand-in.
+
+### T52, O1743 (the mapper's row: a moment of the walk whose one difference is a scroll or a focus shows nothing of its own). Code on agent/capture-t52, NOT HANDED: bab5aaa9132453dd71da4357e3135277e2ce2660 over c02123c9 (tools/walk.mjs, tools/lib/walk-list.mjs, new tests/capture/walk-holds.test.ts)
+
+- WHY NOT THE CURE ON MY SIDE (READ on main 06f459f6, STATED): no line of src/ui or src/app reads an element's `scroll`, `scroll_x` or `focus` from a layout file. src/ui/compose.ts takes a list's place from its caller (`options.scroll`, l.186 and l.1285); src/app/game.ts gives it its own `scrollAt` (l.275, l.491, l.628); the focus is the app's (`new Focus()`, l.259; src/app/inputs/intents.ts). `openScreen(id, moment)` of the Game sets neither. My door (src/capture/game-interface.ts) has only that call. The cure is the app's: `openScreen` at a fixed moment sets the lists' places and the focus from the file. ASKED of the lead in the T52 hand-in; until then the walk SAYS which stills show nothing of their own.
+- WHAT THE WALK NOW SAYS, of each still: `holds` (read from the still's layout file: "a list moved" where an element holds a `scroll` or `scroll_x` other than nothing, "a focus" where one holds `focus` true) and `sameAs` (MEASURED by the walk: the earlier still of its window and text size that it equals byte for byte). The page's caption says both. The record counts them (`sameAs`), with `nothingOfItsOwn`: a still that equals another where it or the other holds one.
+- MEASURED, alone: tsc 0; `npx vitest run tests/capture tests/tools/gate.test.ts tests/tools/gate2.test.ts` on bab5aaa9, 4:39:27 to 4:46:38 AM: 24 files, 537 passed, 0 red, 429.5 s. The whole walk on bab5aaa9 (main 06f459f6's build, dist sha256 6596bbf3…), 4:46:46 to 4:57:35 AM, exit 0: 1,117 stills, 47 of 47 screens, 4 windows, 0 failed. Its line: "86 stills equal an earlier still of their window and text size byte for byte; of them the layout file holds a list moved in 28, a focus in 32; 63 show nothing of their own, the still or the one it equals holding one (in all stills: a list moved in 197, a focus in 275)".
+- WHAT THE COUNT IS AND IS NOT. 63 stills are proven to show nothing of their own, by bytes. The 197 and the 275 are files that hold a list moved or a focus: by the code read above NONE of them draws its place or its focus from the file, but most differ from every other still in something else, so bytes do not name them. STATED for those.
+- THE MOMENTS, by screen (a number is in how many of the four windows): codex_bestiary grid_scrolled = focus_cell = grid (4); store tab_armour = stock_scrolled (4); title focus_ride = first_ride (4); abandon_confirm focus_cancel = abandon (4); codex_armoury focus_entry = early (4), focus_tab = early (2); settings scrolled_list, stepper_choice, slider_forced_zero = group_display (3, 2, 1); settings focus_rail_and_row = focus_group_tab (2); upgrades forge_save_a = focus_row_buy (4); stable tiles_scrolled, preview_scrolled, stall_save_a = horse_cloth (2, 1, 1); remap_keys key_caps, list = after_reset (1, 1), swap_not_approved = after_reset_not_approved (2); codex_achievements list_scrolled = list_save_a (1); world_map scrolled = realm_save_a (1); and single windows of buy_confirm, import_save, main_menu, resume_panel, save_notices.
+- A SECOND KIND THE BYTES FOUND, no scroll and no focus in either file (23 stills): main_menu view_victory_not_approved = view_victory (3); save_notices other_tab_read_only = main_menu second_tab (3); settings save_read_only = save_notices other_tab (3); settings slider_part_full = group_sound (3); settings toggle_off = group_gameplay (3); stable stall_save_a = horse_cloth (3); remap_keys list_not_approved = after_reset_not_approved (2), list = after_reset (1); title first_ride_cannot_save = save_notices cannot_save_first_launch (1 or 2). UNKNOWN which word of each file the page does not draw; not looked into.
+
+### A NEW MEASURE: FOURTEEN STILLS OF THE WALK ARE NOT THE SAME FROM ONE WALK TO THE NEXT
+
+- MEASURED: two whole walks of one build (main 06f459f6's dist, sha256 6596bbf3…; the first on 52248cf2 at 4:27 to 4:38 AM, the second on bab5aaa9 at 4:46 to 4:57 AM; the two commits differ in the record's counting alone) gave 1,103 stills equal byte for byte and 14 that differ: on the iPad title first_ride, focus_ride, first_ride_cannot_save, first_ride_other_tab_not_approved, returning_main, returning_cannot_save_not_approved, returning_other_tab_not_approved, save_notices cannot_save_first_launch, campaign_ending ending; on the upright phone title first_ride, focus_ride, first_ride_cannot_save, first_ride_other_tab_not_approved, save_notices cannot_save_first_launch. None on the wide window or the sideways phone. It is why the first walk counted 85 equal stills and the second 86.
+- UNKNOWN why. Every one holds "placeholder art" (the Title's painting, the ending's). The second walk's fourteen stills are kept on my machine (out/work/mail/t52-walk/stills/) to set beside the next walk's.
+
+### T52 rows taken, not begun
+
+- The lead's row of 5:14 and 5:22 AM (reader 6's H1, reader 7 on both phones): the walk's still land_view/level_locked reads "Win Level {level} first", the brace open; no player sees it (src/ui/bound.ts l.21 to 24, the lead's reading). Owed: a red test first that no still of the walk shows an open brace; the cure the smaller of a sample value in the twelve carried files or the fixed moment filling the blank; whose file it is said and passed on.
+- The typo of the walk's new line (a space before a semicolon) is mended with it.
+
 ## THE PLAY RECORD OF MAIN 06f459f6'S BUILD (the lead's order of 3:59 AM, the FIRST of the two: made before the cut), AND THE ROAD'S GOLD TABLE (the lead's row of 3:48 AM); written Dec 6, 2026, 4:22 AM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
 
 ### The play record
