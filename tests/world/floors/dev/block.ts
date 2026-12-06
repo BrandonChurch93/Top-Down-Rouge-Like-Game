@@ -34,7 +34,7 @@
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../../src/core/renderer';
 import { levels, settingNumber } from '../../../../src/data/index';
-import { kitNumber } from '../../../../src/data/views';
+import { kitNumber, proseNumber } from '../../../../src/data/views';
 import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../../src/sim/index';
 import type { CapRowName, InputBody, Sim, State } from '../../../../src/sim/index';
 import type { Bounds, Hazard, Solid } from '../../../../src/sim/contract/types';
@@ -46,10 +46,15 @@ import type { WorldDoor } from '../../../../src/world/index';
 import { hudTopShareOf } from '../../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../../src/ui/window-rule';
 import { isLordFight, lordOwn } from '../../../../src/sim/boss/lords/frame';
+import { SKYLORD_KEY, skylordOwn } from '../../../../src/sim/boss/skylord';
 import { PLACE, measure, named } from '../../../../src/sim/boss/lords/numbers';
 import { ridgeMeasures } from '../../../../src/sim/enemies/ridges';
 import { BLOCK, fallenBlock } from './block-look';
 import type { BlockShow } from './block-look';
+import { LANDS } from '../../../../src/world/floors/index';
+import { RING_WALL_KIND, paintRingWall } from '../../../../src/world/floors/ring-wall';
+import { paintRaised, paintRaisedFalling, paintRaisedFoot } from '../../../../src/world/floors/raised';
+import { RAISED } from '../../../../src/world/floors/look';
 import { raisedRow } from './barrier-look';
 import type { RaisedTint } from './barrier-look';
 
@@ -182,6 +187,62 @@ const blockDev = {
     return found.level;
   },
   /**
+   * The number of the first level of the first land whose row holds a fight of the Skylord's role in its plain
+   * form (the Battlement Gargoyle, whose Block Drop leaves the fallen block). Read only; the data's own words.
+   */
+  skylordLevel(): number {
+    const found = levels[0]!.levels.find((l) => l.fights.some((x) => x.role === 'Skylord' && !x.strongerForm));
+    if (!found) throw new Error('the first land has no level with a plain Skylord\'s fight');
+    return found.level;
+  },
+  /**
+   * THE SKYLORD'S BAG AS THE RULES HOLD IT, read only (the sheet of the fallen block laid by the game; the lead's
+   * yes of Dec 5, 2026, 11:19 AM MT): the attack under way, the blocks that lie (with the tick a lane first ended
+   * at each, `lanedAt`, -1 while none has) and the blocks that went, each with the tick and the kind of its end.
+   * null while the fight under way is not a Skylord's.
+   */
+  sky(): { tick: number; attack: string; air: string; blocks: { id: number; x: number; y: number; r: number; until: number; lanedAt: number; solid: number }[]; gone: { id: number; at: number; ended: string; lanedAt: number }[] } | null {
+    const st = need().state;
+    const b = st.boss;
+    if (!b || b.stage !== 'fight' || b.own[SKYLORD_KEY] === undefined) return null;
+    const own = skylordOwn(b);
+    return {
+      tick: st.clock.tick, attack: own.attack, air: own.air,
+      blocks: own.blocks.map((q) => ({ id: q.id, x: q.x, y: q.y, r: q.r, until: q.until, lanedAt: q.lanedAt ?? -1, solid: q.solid ?? -1 })),
+      gone: (own.gone ?? []).map((q) => ({ id: q.id, at: q.at, ended: q.ended, lanedAt: q.lanedAt ?? -1 })),
+    };
+  },
+  /**
+   * THE BLOCK DROP'S MARK AS THE RULES HOLD IT, read only (the thirty-seventh sheet: the block that falls, laid
+   * by the game): the Skylord's attack and its phase, and the hazard his bag names, with its own phase, the tick
+   * it is live from, the tick it ends and its place. null while no Skylord fights; `mark` null while the bag
+   * names no hazard of the state. The scene lists the falling block from the same words (its skylord-blocks.ts).
+   */
+  drop(): { tick: number; attack: string; phase: string; mark: { id: number; phase: string; liveAt: number; endAt: number; x: number; y: number; r: number } | null } | null {
+    const st = need().state;
+    const b = st.boss;
+    if (!b || b.stage !== 'fight' || b.own[SKYLORD_KEY] === undefined) return null;
+    const own = skylordOwn(b);
+    const h = st.hazards.find((q) => q.id === own.hazard);
+    return {
+      tick: st.clock.tick, attack: own.attack, phase: own.phase,
+      mark: h === undefined ? null : { id: h.id, phase: h.phase, liveAt: h.liveAt, endAt: h.endAt, x: h.shape.kind === 'circle' ? h.shape.x : Number.NaN, y: h.shape.kind === 'circle' ? h.shape.y : Number.NaN, r: h.shape.kind === 'circle' ? h.shape.r : Number.NaN },
+    };
+  },
+  /**
+   * FOR THE BARE STILL of that sheet alone: the game's painters of a raised solid switched off (`true`: a block
+   * that lies is listed and nothing is laid for it; one that falls is not listed, since no painter of its own
+   * answers) or named again as the game names them. Called after `world` stood with `own`. Says whether the
+   * game's own painters answer after the call.
+   */
+  raisedOff(off: boolean): boolean {
+    const none = (): void => { /* nothing is laid */ };
+    register('solid', RAISED.look, ANY, off ? none : paintRaised);
+    register('solid', RAISED.look, RAISED.foot, off ? none : paintRaisedFoot);
+    register('solid', RAISED.look, RAISED.falling, off ? none : paintRaisedFalling);
+    return lookFor('solid', RAISED.look, '') === paintRaised && lookFor('solid', RAISED.look, RAISED.falling) === paintRaisedFalling;
+  },
+  /**
    * THE FIGHT AS THE RULES HOLD IT, read only (the sheet of the pike row laid by the game; the lead's order of Dec
    * 5, 2026, 9:02 AM MT): the boss's stage, phase, card and step, his body, and every raised solid of the field.
    */
@@ -197,6 +258,30 @@ const blockDev = {
       barriers: (st.field.barriers ?? []).map((q) => ({ id: q.id, x: q.shape.x, y: q.shape.y, hx: q.shape.kind === 'capsule' ? q.shape.hx : 0, hy: q.shape.kind === 'capsule' ? q.shape.hy : 0, r: q.shape.r, until: q.until, passing: [...(q.passing ?? [])] })),
       rider: { x: st.rider.pos.x, y: st.rider.pos.y }, hp: st.rider.hp,
     };
+  },
+  /**
+   * THE RING AS THE RULES HOLD IT, read only (the sheet of the ring's wall laid by the game): its place, whether
+   * it is locked, the tick the warning ends (the scene's wall rises from it: src/scenes/level/model.ts), the ticks
+   * the plan's rise of the wall takes (game-plan/ENEMIES-bosses.md l.83, by the data's own number) and its gates.
+   */
+  ringNow(): { tick: number; stage: string; x: number; y: number; r: number; locked: boolean; warningUntil: number; riseTicks: number; gates: { dir: number; open: boolean }[] } | null {
+    const st = need().state;
+    const b = st.boss;
+    if (!b || !b.ring) return null;
+    return {
+      tick: st.clock.tick, stage: b.stage, x: b.ring.x, y: b.ring.y, r: b.ring.r, locked: b.ring.locked, warningUntil: b.warningUntil,
+      riseTicks: Math.round(proseNumber('boss_arena_wall_rises_s') * settingNumber('sim_step_hz')),
+      gates: (b.ring.gates ?? []).map((g) => ({ dir: g.dir, open: g.open })),
+    };
+  },
+  /**
+   * FOR THE BARE STILL of that sheet alone: the game's painter of the ring's wall switched off (`true`: the wall's
+   * item is listed and nothing is laid for it) or named again as the game names it. Called after `world` stood.
+   * Says whether the game's own painter answers for the wall after the call.
+   */
+  wallOff(off: boolean): boolean {
+    for (const land of LANDS) register(RING_WALL_KIND, land, ANY, off ? () => { /* nothing is laid */ } : paintRingWall);
+    return lookFor(RING_WALL_KIND, '', 'fight') === paintRingWall;
   },
   /**
    * THE PAGE'S OWN RIDE OF A BOSS'S FIGHT, by inputs alone (no state set by hand, no committed replay): each tick

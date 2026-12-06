@@ -1835,8 +1835,11 @@
     "B221": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the strike of the attacks named",
-      "line": 533
+      "how": "by the signatureBeat row of the where file, that beat of the signature of the cue's own card (view bossSignatures), in the place of the attack the words name",
+      "line": 533,
+      "whereLines": [
+        338
+      ]
     },
     "B222": {
       "field": "plays_when",
@@ -7140,7 +7143,7 @@
     "E076": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a moment at the fall of the bodies the plan's map names",
+      "how": "by the atBeat row of the where file, that beat of the bodies the plan's map names, in the place of their fall",
       "line": 202,
       "mapLines": [
         1320,
@@ -7149,15 +7152,21 @@
         1323,
         1324,
         1325
+      ],
+      "whereLines": [
+        336
       ]
     },
     "E077": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a moment at the fall of the bodies the plan's map names",
+      "how": "by the atBeat row of the where file, that beat of the bodies the plan's map names, in the place of their fall",
       "line": 203,
       "mapLines": [
         1327
+      ],
+      "whereLines": [
+        337
       ]
     },
     "E078": {

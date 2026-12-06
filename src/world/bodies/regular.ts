@@ -11,7 +11,7 @@ import { clipsOf, frameOf, poseAt } from './clip';
 import { mixRgb } from './colour';
 import { FLASH, flashFrom } from './flash';
 import { glassStands, iceOverMark, iceVeil, layIce, noteBody } from './ice';
-import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
+import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
 export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number }
@@ -65,7 +65,10 @@ export function regularBody(id: string, part: string, elite = false, veteran = f
   // (assets-src/<part>/crest.py), and travels between keys by the tick (clip.ts, travelOf).
   // A regular of the Heavy row's Size plays the Heavy column of the clip table and is drawn at the Heavy
   // row's length, whatever its health class (game-plan/BALANCE-feel.md l.244, LR200; plan.ts, bodyOfPlan).
-  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true) : clipsOf(body, body.heavy ? heavyClipTable() : regularClipTable());
+  // A Flier plays the Flier column (ENEMIES-behaviours.md l.622); its elite `uses the elite frame counts and the
+  // flier poses` (l.620), a table no body is painted for yet: it throws rather than play a walker's.
+  if (elite && body.flier) throw new Error(`No elite Flier is built yet (${id}): its clip table is the Elite's counts on the Flier's poses (game-plan/ENEMIES-behaviours.md l.620)`);
+  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true) : clipsOf(body, body.flier ? flierClipTable() : body.heavy ? heavyClipTable() : regularClipTable());
   return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.drawnClass), elite, veteran: elite && veteran };
 }
 
@@ -205,6 +208,9 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     if (shadow) {
       sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * shadowShare * scale, shadow.hL * shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
     }
+    // A Flier is drawn over its ground point by its pose's lift of its own drawn length (clip.ts, flightOf); the
+    // shadow above stays on the ground. A body of the ground says no lift: `iy` is its ground point.
+    const iy = pose.lift === undefined ? item.y : item.y - pose.lift * body.drawnL * scale;
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
     const rot = pose.tilt * item.facing;
     // A body that fades is drawn whole: a head laid over its closed neck would show the neck through it.
@@ -236,7 +242,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // A frozen body that wears a rim stands IN its crystal (ice.ts, the lead's second hold): the crystal's
     // see-through half under the rim and the body, the veil and its other half over them, below.
     const [mx, my] = middleOf(f);
-    const bx = item.x + mx * scale * item.facing, by = item.y + my * scale, bw = f.wL * scale, bh = f.hL * scale;
+    const bx = item.x + mx * scale * item.facing, by = iy + my * scale, bw = f.wL * scale, bh = f.hL * scale;
     // Under the painted ice (ice.ts, GLASS: the pieces in this painter's book) every held body stands in it:
     // the cluster behind it, the wash over its own shape, the panes and the row before it.
     const within = frozen && (lines !== null || glassStands(frames));
@@ -261,28 +267,28 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
           // its whole width would stand as a black band wider than any line of the picture and then drop
           // at one tick (seen on the strips of Dec 3, 4:20 AM MT).
           const r = look.darkOutsideL * scale + (pixelL > 0 ? line.px * pixelL : line.l * scale) * (1 - dark);
-          for (const [dx, dy] of RIM_ROUND) lay('flash-', item.x + dx * r, item.y + dy * r, rgb, 1);
+          for (const [dx, dy] of RIM_ROUND) lay('flash-', item.x + dx * r, iy + dy * r, rgb, 1);
         }
       }
     }
     if (!shift) {
-      lay('', item.x, item.y, WHITE, alpha);
-      lay('edge-', item.x, item.y, WHITE, alpha);
+      lay('', item.x, iy, WHITE, alpha);
+      lay('edge-', item.x, iy, WHITE, alpha);
     } else {
       // what stays, then the head over it: each holds its own share of the outline pair (crest.py)
-      one(`nohead-${key}`, item.x, item.y, WHITE, alpha);
-      one(`head-${key}`, item.x, item.y, WHITE, alpha, shift[0], shift[1]);
+      one(`nohead-${key}`, item.x, iy, WHITE, alpha);
+      one(`head-${key}`, item.x, iy, WHITE, alpha, shift[0], shift[1]);
     }
     // The hit: the white shape; under the player's `flashing` (sink.flashing, the scene's) `reduced` the
     // same shape as a capped pulse in its place (on's colour at a capped opacity, laid over, not added), and
     // `off` nothing (plan.ts, hitLookOf, reducedHitTint).
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
-      if (hit === 'white') lay('flash-', item.x, item.y, WHITE, alpha);
+      if (hit === 'white') lay('flash-', item.x, iy, WHITE, alpha);
       else if (hit === 'tint') {
         // the tint's own time from the hit, where the item gives the hit's tick; else the flag's length
         const since = item.hitAt;
-        if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', item.x, item.y, tint.rgb, tint.alpha * alpha);
+        if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', item.x, iy, tint.rgb, tint.alpha * alpha);
       }
     }
     // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in.
@@ -296,7 +302,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
         // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
         // over a danger mark, where the cluster gives way, at the whole strength (GLASS.washOnMark): the one answer a body a tick
         const veil = iceVeil(frames, glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id));
-        lay('flash-', item.x, item.y, veil.rgb, veil.alpha * alpha);
+        lay('flash-', item.x, iy, veil.rgb, veil.alpha * alpha);
         layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
     }

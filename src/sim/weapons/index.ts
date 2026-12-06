@@ -6,6 +6,7 @@ import { dotGate, tickMutations } from './mutation';
 import type { Fire } from './frame';
 import { applyRecipe, readyRecipes, updateMutation } from './recipes';
 import { weaponOf } from './registry';
+import { shapeHits } from './shape_hits';
 import { rebuildDerived } from './stats';
 
 function rebuild(state: State, ctx: Ctx): void {
@@ -89,4 +90,7 @@ export const weapons: WeaponsModule = {
     applyRecipe(state, ctx, recipe);
     rebuild(state, ctx);
   },
+
+  // The reader of a weapon's shape (O580; the contract's WeaponsModule.shapeHits): shape_hits.ts.
+  shapeHits,
 };
