@@ -146,7 +146,105 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
-## J2b: A TOPPLED STANDARD FALLS AWAY FROM THE RIDER: the rules write the side, `stand.fall` (LA1 l.151; Dec 6, 2026, 4:03 PM MT)
+## J2b: THE WARCHIEF HEAVES THE STANDARD UP FACING THE SIDE IT FELL TO: the rules write his `facing` through the raise (LA1 l.149; Dec 6, 2026, 4:52 PM MT)
+
+Signed J2b. The lead's ruling of 3:56 PM MT, (1), on the giants painter's still of 3:45 PM MT (with the pole
+fallen away from the rider and the Warchief drawn facing the rider, he stood on the pole that lay behind him):
+"YES to your pick: the rules write body.facing through the raise in warlord.ts so that he faces the side the
+standard fell to (the pole before him, never under him), red first." It stands on the fall's sha below
+(`c4c9bd0a`) and needs nothing of the contract beyond that sha's `3cc9457d` (`Enemy.facing` is the contract's
+E4, "its owner writes it"). No data row is under it. For J2's read and run; not a hand-in until he names it.
+The title of the block below read 4:03 PM MT; the clock's read was 4:02 PM MT, and it now says so.
+
+### What moves
+
+| Commit | What |
+|---|---|
+| `bc8fc0e975f2fbdc8ad60a931ee4003049c3113b` | RED: `tests/sim/boss/warlord-heave-facing.test.ts` (new, 5 tests) |
+| `10296502b7a3b6b57d8fdac28e46c38430f7d305` | the cure: `src/sim/boss/warlord.ts` (`sayFacing`; `move`, `rest`) |
+
+- **The cure**: `sayFacing`, asked in `move` after the role's step and before the standard's body is tended,
+  and in `rest` (a Rise again). Through the phase `raise` the Warchief's `body.facing` is the level way to the
+  side the standard's part says it fell to (`{ x: stand.fall, y: 0 }`), wherever the rider rides then. The tick
+  the heave is over (the step began in the heave and left it; a Rise again broke it off) the way is deleted:
+  told no way, as before. On every other tick the role leaves his way as it stands.
+- **Why the way is deleted on one tick and not on every tick outside the heave**: my first cure deleted it on
+  every tick that is not the heave's. MEASURED 4:06:18 to 4:06:32 PM MT: 1 failed of 21 in the four standard
+  files, `warlord-standard-facing.test.ts` l.76 ("where the Warchief is told a way of his own (his `facing`),
+  the standard takes that and not the rider's side"): a way another hand told him was wiped. The cure as
+  committed keeps such a way; that expect stands as it was. No expect turned, none loosened, none removed.
+- **Before the standard is tended**: the standard that stands again on the heave's last tick takes its side as
+  before (`tend`: his own `facing` where one is told, else the rider's side), not the way the heave told.
+- **The red test** (5): the level way to the fall's side on every tick of the heave while the knight rides
+  round the pole, and no way on any tick outside it; the standard standing again takes the rider's side on
+  that tick; no side named: his back to the rider; a Freeze in the heave holds the way and a Rise again in the
+  heave leaves it untold on that tick; a standard a signature's stagger laid down (no run, no heave) tells no
+  way on any tick.
+
+### PICKS
+
+1. The ruling names the side the standard fell to; where NO side is named (the rider and the Warlord both on
+   the pole's line on the topple tick, or no body of the standard left) his way through the heave is the bag's
+   `aim`, the way from the rider to him on the tick he came to the pole: LA1 l.149 "it stands with its back to
+   the rider". To undo: untold there.
+2. "Through the raise" (the ruling) and the giants painter's word of 3:48 PM MT ("`toBanner`: leave it
+   untold"): the run to the pole is not told. To undo: the run's last ticks told too.
+3. A Warlord that dies in the heave keeps the way it faced on its last tick (`died` has no step after it). To
+   undo: deleted in `died`.
+4. The way is level, of length one: `x` is the fall's side and `y` nothing, whatever the rider's height on the
+   floor (the painted pole lies to the left or to the right alone). To undo: the way to the pole's far end.
+
+### MEASURED (this machine, alone on it; clocks Mountain Time)
+
+| What | Command | Result | Clock |
+|---|---|---|---|
+| red, on `ce3745f0`'s rules | `nice -n 15 npx vitest run tests/sim/boss/warlord-heave-facing.test.ts` | 4 failed, 1 passed of 5 ("expected undefined to deeply equal { x: -1, y: +0 }") | 4:05:41 to 4:05:44 PM |
+| types, the cure | `npx tsc --noEmit -p .` | exit 0 | 4:07:04 PM |
+| the four standard files, the cure | `nice -n 15 npx vitest run` heave-facing, standard-fall, standard-stand, standard-facing | 21 of 21 passed | 4:07:04 to 4:07:16 PM |
+| the boss folder on `10296502` | `nice -n 15 npx vitest run tests/sim/boss` | exit 0; 276 files passed, 4 skipped; 4,676 tests passed, 37 skipped, 12 todo | 4:07:55 to 4:14:50 PM |
+| the quick list (`work/INTEGRATION.md` l.1059) | `nice -n 15 npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0; 160 files; 1,395 passed, 37 skipped, 4 todo | 4:14:50 to 4:28:23 PM |
+| the build | `npm run build` | exit 0; dist/ 942 files | 4:28:23 to 4:28:38 PM |
+
+### THE FOUR RIDES, before and after each writing (the lead's order of 3:56 PM MT and his word of 4:06 PM MT)
+
+Played by a test of mine that is in no commit, on three states of `src/sim/boss/warlord.ts` alone, the rest
+of the tree `10296502`: A before the fall (`7dbe84ee`), B after the fall (`ce3745f0`), C after the facing
+(`10296502`). The figures are not written yet (O1774); they are measured the same way when they are. Each
+line: how the ride ended, its last tick, the hash of its last state (`sim.hash()`). MEASURED 4:28:45 to
+4:40:10 PM MT, 4 of 4 passed on each state.
+
+| Ride | End | Last tick | Last hash | A to B | B to C |
+|---|---|---|---|---|---|
+| my still recorder, LA1.9, seed 20261202, the wide window (1920 by 1080, row computer) | stopped after its third Muster Line, 56,022 steps, the run not ended | 55,396 | `bb12569190808c52` | EQUAL | EQUAL |
+| my still recorder, LA1.9, seed 20261202, the upright phone (1179 by 2556, row phone) | stopped after its third Muster Line, 55,514 steps, the run not ended | 54,908 | `c064d7e29eebfa78` | EQUAL | EQUAL |
+| `warlord-ride.test.ts`, the short ride, plain (LA1.6, seed 20261202) | the knight fell (death) after 625 ticks of fight; 66 hits on the standard, 99 on the Warchief | 805 | `72ac0832a376194b` | EQUAL | EQUAL |
+| `warlord-ride.test.ts`, the short ride, strong (LA1.9, seed 20261202) | the knight fell (death) after 1,165 ticks of fight; 73 hits on the standard, 151 on the Warchief | 1,345 | `5f7ea71ce5ccb07d` | EQUAL | EQUAL |
+
+**What those four do not say**: in NONE of the four does the standard topple (MEASURED on each state: 0 ticks
+lying, 0 ticks of the heave). They are equal because neither writing is reached in them. So I played two rides
+more in which it is struck down, the same way, on the same three states (the measures of
+`warlord-ride.test.ts` that run with `WARCHIEF_RIDES=1`: the kiter at the standard while it is a target, from
+the level's start, the knight's health kept until the Warchief's warning). MEASURED 4:40:16 to 4:51:25 PM MT,
+2 of 2 passed on each state.
+
+| Ride | End | Last tick | Last hash | Ticks lying / of the heave | A | B | C |
+|---|---|---|---|---|---|---|---|
+| plain, LA1.6, seed 20261202 | the Warchief died after 5,579 ticks of fight; 8 topples | 54,298 | `a563572d9ab62547` EQUAL on A, B, C | 1,060 / 960 | no `fall` on any of the 1,060; `facing` told on 0 ticks | `fall` on all 1,060 (1 on 773, -1 on 287); `facing` on 0 | `fall` as B; `facing` told on 960 ticks, the heave's 960 |
+| strong, LA1.9, seed 20261202 | the knight fell (death) after 2,374 ticks of fight; 2 topples | 51,905 | `ff67bb2aa5628632` EQUAL on A, B, C | 274 / 240 | no `fall` on any of the 274; `facing` on 0 | `fall` on all 274 (-1); `facing` on 0 | `fall` as B; `facing` told on 240 ticks, the heave's 240 |
+
+So in a ride that topples it the two writings are made (B, C) and the ride plays the same to its end: same
+end, same hits, same bars, same last hash. The last hash is equal there because the standard stands and no
+heave is under way on the last tick; a state caught while it lies or is heaved holds the new keys, and whether
+its hash moves is the contract's hash (STATED by the contract builder: `fall` is hashed where given), which I
+did NOT measure tick by tick.
+
+### NOT RUN
+
+`npm run replay`; the whole `npm test` (the lead's order); nothing over T53's heads or over main `d76bc4f5`
+(J2's word of 3:42 PM MT: the join is his); no still or picture of the heave (the painter's side is
+`agent/world-giants b231d15a`, STATED by him, not read by me).
+
+## J2b: A TOPPLED STANDARD FALLS AWAY FROM THE RIDER: the rules write the side, `stand.fall` (LA1 l.151; Dec 6, 2026, 4:02 PM MT)
 
 Signed J2b. The lead's row of 2:16 PM MT (by J2's mail of 2:25 PM MT): "THE TOPPLED STANDARD FALLS TOWARD THE
 RIDER AND LIES UNDER HIM", against `game-plan/boss-cards/LA1-borderland-keep.md` l.151 "a toppled standard
