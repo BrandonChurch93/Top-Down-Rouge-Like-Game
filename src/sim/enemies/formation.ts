@@ -201,7 +201,10 @@ const laneOf = (note: Note): number => (typeof note[LANE_KEY] === 'number' ? not
 function downAxis(h: Hazard, note: Note): boolean {
   const lane = h.mark?.kind === 'lane' ? h.mark.shape : undefined;
   if (lane === undefined || lane.kind !== 'box') return true;
-  return Math.abs(lane.hx * note.y - lane.hy * note.x) <= Math.sqrt(Number.EPSILON) * Math.hypot(lane.hx, lane.hy) && lane.hx * note.x + lane.hy * note.y >= 0;
+  // The sine of the angle between the lane and the axis, squared, against the machine's grain: no root is
+  // taken, so the reading is the same on every engine (tests/engine-math.test.ts).
+  const cross = lane.hx * note.y - lane.hy * note.x;
+  return cross * cross <= Number.EPSILON * (lane.hx * lane.hx + lane.hy * lane.hy) && lane.hx * note.x + lane.hy * note.y >= 0;
 }
 const giantRam = (state: State, e: Enemy, note: Note): boolean => state.hazards.some((h) => giantCard(h, e, note.at) && downAxis(h, note));
 
