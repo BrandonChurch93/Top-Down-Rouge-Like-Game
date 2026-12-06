@@ -156,7 +156,8 @@ export const LEVEL_UP = {
     /** How far over and under the letters the band is drawn, in sizes of the letters (the layer cuts it to the letters). */
     over: 0.2,
     /** Flashing reduced or off, the steady highlight: a level band on the letters from `top` through its strongest line `mid` to `foot`, as shares of their size from their top; its strength. */
-    steady: { top: 0.02, mid: 0.2, foot: 0.5, light: 0.22 },
+    // (PICK, the sweep's sheet of Dec 6, 2026: at 0.22 the highlight moved a letter's face by 15 of 255 at the most and no eye told the still with it from the still without)
+    steady: { top: 0.02, mid: 0.2, foot: 0.5, light: 0.55 },
   },
 } as const;
 
