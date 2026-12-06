@@ -210,7 +210,7 @@ export function gitReadList(m) {
     const t = m.tests;
     out.push({ key: 'items-index', step: 'M1', reader: 'npm test: tests/world/sheets/items.test.ts, by git show of HEAD of the planning\'s index, where the tree lacks it', rev: 'HEAD', paths: t.itemsIndex ? [t.itemsIndex] : [], ...(t.itemsIndex ? {} : { fault: 'the items\' recipe could not be read for the path of the planning\'s index (index.path)' }) });
     out.push({ key: 'kit-ramps', step: 'M1', reader: 'npm test: tests/world/kit/ui_kit.ramp.test.ts, by git cat-file of the blob a ramp\'s row names', rev: 'HEAD', paths: [], blobs: t.rampBlobs ?? [], ...(t.rampBlobs ? {} : { fault: 'the kit\'s rows could not be read for the blobs its ramps name (gloss_from.blob)' }) });
-    out.push({ key: 'layouts', step: 'M1', reader: 'npm test: src/ui/carry-screen.mjs, started by tests/ui/carry-screen.test.ts and tests/ui/carry.test.ts, by git cat-file of HEAD, where the tree lacks the folder', rev: 'HEAD', paths: t.layouts ? [t.layouts] : [], ...(t.layouts ? {} : { fault: 'the carrier of screens could not be read for the folder of the planning\'s layouts (SOURCE)' }) });
+    out.push({ key: 'layouts', step: 'M1', reader: 'npm test: src/ui/carry-screen.mjs, started by tests/ui/carry-screen.test.ts and tests/ui/carry.test.ts, and src/ui/carry-first-chest-lesson.mjs, started by tests/ui/binders/chest-lesson.test.ts (its folder teach_captions/), by git cat-file of HEAD, where the tree lacks the folder', rev: 'HEAD', paths: t.layouts ? [t.layouts] : [], ...(t.layouts ? {} : { fault: 'the carrier of screens could not be read for the folder of the planning\'s layouts (SOURCE)' }) });
   }
   return out;
 }
@@ -395,6 +395,9 @@ export const GIT_READERS = [
   { file: 'pipeline/parts.mjs', calls: 2, held: ['parts'] },
   { file: 'pipeline/tests/helpers.mjs', calls: 2, held: ['sources'] },
   { file: 'src/packs/carry.mjs', not: BY_HAND },
+  // The twelve files of the first chest's lesson (four families, three Text sizes) lie under the folder of
+  // the row `layouts`, in teach_captions/: one line that calls, for a file the tree does not hold.
+  { file: 'src/ui/carry-first-chest-lesson.mjs', calls: 1, held: ['layouts'] },
   { file: 'src/ui/carry-screen.mjs', calls: 2, held: ['layouts'] },
   { file: 'src/world/bodies/big/dev/prepare.py', not: BY_HAND },
   { file: 'src/world/bodies/big/dev/proof.mjs', not: BY_HAND },
@@ -405,6 +408,7 @@ export const GIT_READERS = [
   { file: 'tests/tools/gate-keys.test.ts', not: 'a test of M15\'s search: it calls git in a repo and clones of its own making under the machine\'s temp folder, and reads texts of its own' },
   { file: 'tests/tools/git-hold.test.ts', not: OWN_REPO },
   { file: 'tests/tools/git-reads.test.ts', not: OWN_REPO },
+  { file: 'tests/ui/binders/chest-lesson.test.ts', calls: 1, not: 'it asks whether the clone holds one file of the planning\'s layouts of the lessons (`cat-file -e`, with GIT_NO_LAZY_FETCH set): it reads no blob and fetches none; the script it then starts, src/ui/carry-first-chest-lesson.mjs, has a row of its own' },
   { file: 'tests/ui/fit/face-widths.py', not: BY_HAND },
   { file: 'tests/ui/stills/lit-sheet.py', not: BY_HAND },
   { file: 'tests/ui/stills/rows3.py', not: BY_HAND },
