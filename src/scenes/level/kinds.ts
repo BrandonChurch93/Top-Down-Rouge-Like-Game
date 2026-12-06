@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds } from '../../sim/contract/index';
-import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, PartStand, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -260,6 +260,19 @@ export interface DrawItem {
    */
   paintCut: WorldItem['paintCut'];
   /**
+   * kind enemy, ON A BOSS'S PART ALONE (the form `part`), living or dead: HOW THE PART STANDS, as the rules
+   * say it (src/sim/contract/types.ts, Enemy.stand, T51: `how` one of 'planted', 'held', 'lie'; `since` the
+   * tick it came to stand so; `until`, on a lying part alone and once known, the tick it stands again). The
+   * lead's order of Dec 6, 2026, 12:48 AM MT: "hand the word on to the painter". On a living part it is the
+   * state's own object, read at the picture and not kept; on a dead part (`deadAt`) the word as it stood at
+   * the last tick the scene saw the part alive. Undefined on a part whose maker says nothing (its painter
+   * shows it as before the word) and on every other item.
+   * PICK (the world's contract has no such word on WorldItem yet: the lead lent src/contracts/world.ts to
+   * the contract's builder for it, `stand?: { how, since, until? }`): the same name and the rules' own
+   * type, so the item is the contract's item the day the word lands. To undo: the type alone.
+   */
+  stand: PartStand | undefined;
+  /**
    * kind hazard: THE LINE (kit/REQUESTS.md R123; src/contracts/world.ts, WorldItem.line; the lead's rulings
    * of Dec 4, 2026, 4:36 and 4:57 PM MT): true on a danger mark's SECOND item and on it alone, the one the
    * model lists after the last body's things and before the first health mark (model.ts, list; isLined).
@@ -382,7 +395,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
   };
 }
 
