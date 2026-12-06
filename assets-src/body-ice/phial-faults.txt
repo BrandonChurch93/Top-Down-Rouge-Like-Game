@@ -1,0 +1,19 @@
+THE VEIL OF A HELD BODY IN THE REAL LEVEL AT A PHIAL'S FREEZE, three ways: what a fresh eye would fault, by the kinds of kit/FAULTS.md. Written Dec 6, 2026, 9:17 AM MT, of the stills of tree 7d191e95 (over the merge of main fe55e8f6), at the game's own size in that tick (80.00 px a L wide, 96.44 on the upright phone: the rules' view with a full field). No picture gets a number: no comparison set holds an approved key of a held crowd.
+Sheets: proof/Dusk Knight - Ice of a Freeze by the Stillwater Phial in the real level, the veil three ways (the colour alone, the fifth way on every held body, the trial), wide, main fe55e8f6 - 1952x1788.jpg; the same, upright phone - 2340x2111.jpg. Figures: proof/phial-measures.json (tests/world/bodies/ice-phial.test.ts holds them).
+
+THE LEAD'S QUESTION (8:18 AM MT): "your word which reads colder and still as held".
+MY WORD: THE TRIAL reads colder, and it alone reads cold. MEASURED in the pixels the added picture changes, blue less red of 255, on the four bodies shown (colour alone / fifth way / trial): +4.9 / +4.6 / +22.2; -0.7 / -2.5 / +17.1; +6.0 / +6.0 / +23.3; +4.1 / +4.4 / +21.6. The fifth way is no colder than the colour alone on any of the four and warmer on one (the Boar Raider on the darkest floor of the wide window): what it adds is the body's own colours, so it lifts the leather and the shield's gold as much as the steel.
+STILL AS HELD: in a crowd all three read as held, and by the crystals, not by the body: at 100 percent a held pack is a bank of pale blades with bodies inside it. The trial is the one in which the bodies themselves are part of the ice; in the other two they are the level's own bodies, a little darker (the colour alone) or a little lighter (the fifth way), standing among shards.
+
+THE COLOUR ALONE (the game as built, clear of a mark):
+- state reading, mild: the Boar Raiders stay brown and red inside their ice; alone, without the blades, a held one would read as shaded. In the crowd the blades carry it.
+- the dark edge holds; every body is found against both floors.
+THE FIFTH WAY ON EVERY HELD BODY (as it was built at 8:17 AM MT; in the game now over a danger mark alone):
+- the wrong temperature: a step lighter than the colour alone and no colder (the figures above); at 100 percent it is hard to tell from the colour alone at all, at 300 it is the same body with its lights up.
+- its cost buys that little: two draw calls a held body (MEASURED 17 against 221 with 97 held, 15 against 303 with 142), more than a tenth of the picture's time on the computer.
+THE TRIAL (the body's shape in the ice's colour added; a lever of the page, not in the game):
+- THE DARK EDGE GOES PALE (the fault the ruling of 6:58 AM MT forbids): the shape is added to every pixel of the body, its edge with it; MEASURED the touched pixels' luminance 0.235 to 0.262 against 0.119 to 0.140 with the colour alone. Over a danger mark that is the body without an edge again.
+- flat: the body's own lights and darks are pressed together under one colour; packed bodies run into one pale mass (state reading of the single body is lost in the crowd, the wide window's dark-floor cut).
+- it costs the same two draw calls a held body.
+
+MY PICK: the game as built at this sha (the colour alone clear of a mark, the fifth way over a mark, where the cluster gives way and the body must carry the state). A colder held body at no draw at all wants a colder COLOUR for the veil (one pick: src/world/bodies/ice.ts, iceTint), not an added picture: owed as a trial of colours if the lead wants it; or a picture drawn brighter than its key in one batch, which is the scene's sink's to give (asked in one line for kit/REQUESTS.md).

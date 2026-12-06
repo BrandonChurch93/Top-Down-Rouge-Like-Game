@@ -17,7 +17,7 @@ import { censer } from '../../../src/sim/weapons/censer';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { ALPHA, COLOUR, LINE_SHARE, RATIO } from '../../../src/scenes/level/standin-style';
-import { PHASE_1_WINDOWS, aspectOf, copy, recorder, rideLevel } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, firsts, recorder, rideLevel } from './run';
 import type { Part } from './run';
 
 let painted: string | null = null;
@@ -37,7 +37,7 @@ function laid(state: State, id: number, shape: AnyShape, over: Partial<WeaponSha
   state.shapes.push(sh);
   return sh;
 }
-const shapesOf = (model: SceneModel, state: State, alpha: number): DrawItem[] => copy(model.list(state, alpha)).filter((it) => it.kind === 'shape');
+const shapesOf = (model: SceneModel, state: State, alpha: number): DrawItem[] => firsts(copy(model.list(state, alpha))).filter((it) => it.kind === 'shape');
 const facingAngle = (state: State): number => (state.rider.facing === 1 ? 0 : Math.PI);
 
 /** The slack of a sum of floats, no number of the game. */
@@ -128,7 +128,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       model.tick(state, dev.events);
       const check = (): void => {
         for (const alpha of ALPHAS) {
-          const list = copy(model.list(state, alpha));
+          const list = firsts(copy(model.list(state, alpha)));
           const at = (id: number): number => list.findIndex((it) => it.kind === 'shape' && it.id === id);
           const onBody = list.findIndex((it) => it.kind === 'enemy' && it.id === body.id && it.deadAt === undefined);
           expect(onBody).toBeGreaterThanOrEqual(0);
@@ -180,7 +180,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       model.tick(state, dev.events);
       const check = (kept: readonly number[]): void => {
         for (const alpha of ALPHAS) {
-          const list = copy(model.list(state, alpha));
+          const list = firsts(copy(model.list(state, alpha)));
           const knight = list.find(isKnight)!;
           expect([knight.x, knight.y]).toEqual([lerp(rider.prev.x, rider.pos.x, alpha), lerp(rider.prev.y, rider.pos.y, alpha)]);
           const shapes = list.filter((it) => it.kind === 'shape');
@@ -246,7 +246,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       expect(made.map((m) => m.shape.kind).sort()).toEqual([...WEAPON_SHAPES].sort());
       expect(new Set(made.map((m) => m.phase))).toEqual(new Set(WEAPON_SHAPE_PHASES));
       model.tick(state, []);
-      const list = copy(model.list(state, 0));
+      const list = firsts(copy(model.list(state, 0)));
       const items = list.filter((it) => it.kind === 'shape');
       // In the rules' own order, each with its weapon, its form, its slot, its phase and its two ticks.
       expect(items.map((it) => it.id)).toEqual(made.map((m) => m.id));
@@ -349,7 +349,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       model.tick(state, []);
       lastTick = state.clock.tick;
       for (const alpha of ALPHAS) {
-        const list = copy(model.list(state, alpha));
+        const list = firsts(copy(model.list(state, alpha)));
         const knight = list.find(isKnight)!;
         const [a, b] = list.filter((it) => it.kind === 'shape') as [DrawItem, DrawItem];
         expect(knight.x).toBeCloseTo(lerp(rider.prev.x, rider.pos.x, alpha), 12);

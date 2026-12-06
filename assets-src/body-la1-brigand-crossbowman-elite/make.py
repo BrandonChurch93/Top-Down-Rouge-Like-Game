@@ -181,6 +181,9 @@ def main():
     index = json.load(open(os.path.join(HERE, 'keys', 'index.json')))
     names = sorted(index['keys'])
     part = json.load(open(os.path.join(REG, 'part.json')))
+    # THE BAKED EDGE: the regular's word is not this part's. This script writes the pair of frames a key below;
+    # `python3 assets-src/body-common/bake.py --again <this folder>` bakes this part after it (and after crest.py).
+    part.pop('edge', None)
     length, line = elite_length()
     regular = part['part']
     part['part'] = NAME

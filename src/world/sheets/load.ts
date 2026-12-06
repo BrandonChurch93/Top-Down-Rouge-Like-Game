@@ -11,7 +11,30 @@ import packsJson from './packs.json';
  * that only grow, `come` never above `asked`. The loader writes it, the door's `coming` reads it for the one
  * who draws a bar of a level's wait. No clock and no byte is read: a file is one, whatever its size.
  */
-export interface Tally { asked: number; come: number }
+export interface Tally { asked: number; come: number; bytes?: Bytes }
+/**
+ * THE BYTES OF A COUNT (the lead's order of Dec 6, 2026, 7:54 AM MT: "the bar is fed by BYTES: your manifest of
+ * a land's packs names each file's bytes ..., the loader reports bytes received, and the bar may not read full
+ * before the last byte"). A count that holds this is told, beside its files, the bytes the pack's own list
+ * names of every sheet it asks for (`asked`) and how many of them have come (`come`): a sheet's bytes come
+ * piece by piece where the file was asked for ahead of its load (fetchOnce reads that answer as it comes), and
+ * whole when the sheet has answered its load. Whole numbers that only grow, `come` never above `asked`.
+ * `blind`: how many of the count's files have bytes no one knows: a list that has yet to answer (its sheets
+ * are not known), and a sheet whose list names no bytes; while it is over 0 the two sums say nothing whole.
+ * The list's own bytes (pack.json) are in neither sum: the host sends it compressed and with no length
+ * (MEASURED by the lead on the play copy, 7:54 AM), so its bytes on the line are known to no one beforehand.
+ * A count without this (`{ asked, come }` alone) is counted by files as before.
+ */
+export interface Bytes { asked: number; come: number; blind: number }
+/** A count that asks for the bytes too. */
+export const countBytes = (): Tally => ({ asked: 0, come: 0, bytes: { asked: 0, come: 0, blind: 0 } });
+
+/** An answer read ahead of its load: the bytes that have come of it, and who is told as more come. */
+interface Flow { got: number; readonly tell: Set<() => void> }
+/** The files asked for ahead of their load (fetchOnce), by the address: one that did not come is not here. */
+const flows = new Map<string, Flow>();
+/** The bytes that have come of a file asked for ahead of its load (`warm`, `ahead`): 0 where it was not asked for so, or did not come. */
+export const cameAhead = (url: string): number => flows.get(url)?.got ?? 0;
 
 export interface LoadedPack {
   readonly json: PackJson;
@@ -122,9 +145,9 @@ export function addressOf(repeat: unknown): { addressMode: 'repeat' } | { addres
  */
 export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, pick: ((json: PackJson) => readonly string[] | null) | null = null, tally: Tally | null = null): Promise<LoadedPack> {
   if (!canLoad()) return Promise.reject(new Error('loadPack needs a page: under Node no picture is loaded.'));
-  if (tally) tally.asked += 1;
+  if (tally) { tally.asked += 1; if (tally.bytes) tally.bytes.blind += 1; }
   let said = false;
-  const listed = (): void => { if (tally && !said) { said = true; tally.come += 1; } };
+  const listed = (): void => { if (tally && !said) { said = true; tally.come += 1; if (tally.bytes) tally.bytes.blind -= 1; } };
   return bringPack(pack, base, mipmaps, pick, tally, listed).finally(listed);
 }
 
@@ -147,29 +170,54 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const textures = new Map<string, Texture>();
   const whole: Texture[] = [];
   let released = false;
-  /** The counts that wait for a sheet on its way, by the sheet's place: each is told once, when the sheet has answered. */
-  const flight = new Map<number, Set<Tally>>();
-  /** A count joins a sheet that is on its way: one file more asked. Nothing where the sheet is not on its way, or the count waits for it already. */
+  /** The counts that wait for a sheet on its way, by the sheet's place, each with the bytes of the sheet it has been told of: each is told once that the sheet has answered. */
+  const flight = new Map<number, Map<Tally, number>>();
+  /** The bytes the list names of a sheet; null where it names none (a list made by another hand). */
+  const sizeOf = (i: number): number | null => { const b: unknown = json.sheets[i]!.bytes; return typeof b === 'number' && Number.isInteger(b) && b > 0 ? b : null; };
+  /** The counts that wait for a sheet are told what has come of it ahead of its load: never over the list's bytes, never less than they were told. */
+  const told = (i: number): void => {
+    const waits = flight.get(i);
+    const size = sizeOf(i);
+    if (!waits || size === null) return;
+    const now = Math.min(cameAhead(urls[i]!), size);
+    for (const [count, given] of waits) if (count.bytes && now > given) { count.bytes.come += now - given; waits.set(count, now); }
+  };
+  /** A count joins a sheet that is on its way: one file more asked, and its bytes. Nothing where the sheet is not on its way, or the count waits for it already. */
   const join = (i: number, count: Tally | null): void => {
     const waits = flight.get(i);
     if (!count || !waits || waits.has(count)) return;
-    waits.add(count);
+    waits.set(count, 0);
     count.asked += 1;
+    if (!count.bytes) return;
+    const size = sizeOf(i);
+    if (size === null) { count.bytes.blind += 1; return; }
+    count.bytes.asked += size;
+    told(i);
   };
   const answered = (i: number): void => {
     const waits = flight.get(i);
     if (!waits) return;
     flight.delete(i);
-    for (const count of waits) count.come += 1;
+    const size = sizeOf(i);
+    for (const [count, given] of waits) {
+      count.come += 1;
+      // the sheet has answered: what of its bytes the count was not yet told of has come
+      if (count.bytes && size !== null) count.bytes.come += size - given;
+    }
   };
   /** Load the sheets at these places and make the textures of their frames; rejects, with nothing kept, where one does not load. */
   const bring = async (at: readonly number[], kept: () => boolean, count: Tally | null = null): Promise<boolean> => {
     const got = await Promise.allSettled(at.map((i) => {
       const run = Assets.load<Texture>({ alias: names[i]!, src: urls[i]!, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } });
       // the same sheet on its way for an asking of before is one file: its counts wait together
-      if (!flight.has(i)) flight.set(i, new Set());
+      if (!flight.has(i)) flight.set(i, new Map());
       join(i, count);
-      void run.then(() => answered(i), () => answered(i));
+      // a file asked for ahead of this load that is still coming tells the counts as its bytes come
+      const ahead = flows.get(urls[i]!);
+      const tell = (): void => told(i);
+      ahead?.tell.add(tell);
+      const over = (): void => { ahead?.tell.delete(tell); answered(i); };
+      void run.then(over, over);
       return run;
     }));
     const bad = got.find((g) => g.status === 'rejected');
@@ -277,16 +325,28 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
  * Ask the net for one file and keep nothing: no picture is decoded, the browser's own store holds the bytes.
  * `once` is the asker's memory of the files asked for this way: a file in it is not asked for again; a file
  * that did not come leaves it, and may be asked for anew. Never throws.
+ * The answer is read piece by piece and each piece let go: the bytes that have come are counted (cameAhead),
+ * for the count of the load that follows (Bytes).
  */
 function fetchOnce(url: string, once: Set<string> | null): void {
   if (once?.has(url)) return;
   once?.add(url);
-  const lost = (): void => { once?.delete(url); };
+  const flow: Flow = { got: 0, tell: new Set() };
+  flows.set(url, flow);
+  const more = (n: number): void => { if (n > 0) { flow.got += n; for (const tell of [...flow.tell]) tell(); } };
+  const lost = (): void => { once?.delete(url); if (flows.get(url) === flow) flows.delete(url); flow.tell.clear(); };
   try {
-    void fetch(url).then((answer) => {
+    void fetch(url).then(async (answer) => {
       if (!answer.ok) throw new Error(`${url} did not come (${answer.status})`);
-      return answer.arrayBuffer();
-    }).then(() => undefined, lost);
+      // read as it comes and kept nowhere: the browser's own store holds the file, the door counts its bytes
+      const reader = answer.body?.getReader();
+      if (!reader) { more((await answer.arrayBuffer()).byteLength); return; }
+      for (;;) {
+        const piece = await reader.read();
+        if (piece.done) return;
+        more(piece.value.byteLength);
+      }
+    }).then(() => { flow.tell.clear(); }, lost);
   } catch { lost(); }
 }
 
