@@ -1093,3 +1093,55 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - `riderDirStrays(state)` (`state.ts`): true when the pair is not of length 1, by the float's hair (`8 * Number.EPSILON`, a closeness of the float and no number of the game). The bed asks it of every state of every ride.
 - THE HASH, rule 10 (`hash.ts`): the pair is left out while it is `(1, 0)` and hashed whole when it is any other. PICK (the plan names no hash; the ruling says "It moves every hash; the rides are recorded anew in T50 anyway"): so the word alone moves no hash, and the hashes move in the one rev that writes it, the rider's. To undo: hash the rider as it stands.
 - Held by `tests/sim/contract/rider-dir.test.ts` (6 tests).
+
+### T51, row 1: `wayForward(state)`, the one function of the way forward (Dec 5, 2026, 11:52 PM MT; addendum 036, rules 2 and 5; the lead's mail of 10:44 PM MT)
+
+- `wayForward(state): Vec` (`state.ts`): the direction the forward weapons take and the scene's quiet mark points. `rider.dir` in any direction; while `rider.faceTold` stands (the option of `game-plan/GAME-PLAN-systems.md` l.93) that side, level, `(1, 0)` or `(-1, 0)`; `rider.dir` again at once when the told side is taken away. A pair of its own on every asking.
+- READERS: the weapons' `facingDir` and the scene's one line each hold a copy of this rule in T50 (the addendum's rule 5); in T51 each reads this function and its copy goes, in its owner's rev. A rule outside the weapons that reads the plan's facing of the knight (rule 6) reads it too.
+- NOT IN IT: the told facing as a direction (the pointer's bearing, the right stick's own bearing), the second row of T51, with the app's builder and the rider field builder.
+- Held by `tests/sim/contract/way-forward.test.ts` (7 tests).
+
+### T51, row 2, the contract's side: the told facing as a direction (Dec 6, 2026, 12:03 AM MT; addendum 036, rule 5; a PICK mailed to the lead 12:02 AM MT)
+
+- THE INPUT (`inputs.ts`): `{ type: 'face'; side?: 1 | -1; x?: number; y?: number }`. `x`, `y` are a bearing on the grid of `STEER_GRID`, as `steer` holds the stick: the pointer's place from the knight on the ground, the right stick's own lean. Given only beside a side. A side with no bearing means what it meant before the keys; a bearing with no side tells nothing.
+- THE STATE (`types.ts`): `Rider.faceToldDir?: Vec`, the bearing over its length; absent where no side is told and where the telling carried no bearing. Written by the loop alone (`setFaceTold(state, side, x, y)`), at once, under a closed gate too. `faceTold` stays the side his picture shows (R102: the rider's step is unchanged) and `dir` is not moved.
+- THE WAY FORWARD: `wayForward(state)` gives `faceToldDir` where it stands, else the told side level, else `dir`. No reader but `wayForward` reads the key.
+- `faceToldStrays(state)`: true where the direction stands with no told side or is not of length 1. A row of the bed.
+- THE HASH: an absent key is not hashed (rule 5), so a ride that tells a side alone, or none, hashes as before; a replay of before the keys plays as before.
+- THE APP'S, not built here: `src/app/inputs/face.ts` and `src/app/core.ts` l.1337 send the side alone today. To tell a direction the page sends the bearing beside the side; how coarse it makes it (the input is logged at each change) is the page's.
+- PICK (addendum 036 rule 5 names the direction and no shape): two optional keys of the input and one optional key of the state, beside the side. To undo: drop them.
+- Held by `tests/sim/loop/face-dir.test.ts` (9 tests).
+
+### T51: the line may carry the map's walls (Dec 6, 2026, 12:16 AM MT; the lead's ruling of 12:04 AM MT on the floors' builder's fault of 12:01 AM MT; `src/contracts/world.ts` lent by the ruling's naming of its l.530 to l.532)
+
+- The fault: the pale line of a danger mark (addendum 029) ran on over a map wall's face, where the mark's own paint is hidden.
+- THE CLAUSE (`world.ts`, over `line`): the second listing is still the first in every field, with one thing it may carry that the first does not: the map's walls, as more boxes of `paintCut.boxes`, in the form and the frame of a box there, read by the rule of `paintCut` as it stands. Every box of the first stands on the second too. No type moved; no paint of the first moves.
+- Who: the scene's builder hands the boxes on the line's item alone; the marks' painter reads the line's own `paintCut` and keeps no memory of the first, as before.
+- Held by `tests/sim/contract/world-line-walls.test.ts` (5 tests; red first: the sentence's test, 1 of 5).
+
+### T51: `Enemy.stand`, a part says how it stands (Dec 6, 2026, 12:33 AM MT; the giants' painter's finding of Dec 5, 11:02 PM MT; the lead's ruling of 12:27 AM MT on the boss builder's lines)
+
+- The fault a player meets: the rules topple the Warchief's standard and hold it lying through his heave, and the picture stands upright: no word said how the part stands.
+- THE WORD (`types.ts`): `stand?: PartStand` on `Enemy`, `PartStand = { how: 'planted' | 'held' | 'lie'; since: Tick; until?: Tick }`, the words in `PART_STANDS`. The shape is the boss builder's pick, which the lead let stand.
+- `since`: the tick it came to stand so. `until`: on a lying part alone, the tick it stands again; absent while its boss runs to it, given through the heave.
+- Absent on every body that is no part and on a part whose maker says nothing. Written by the part's maker alone (the role that made it), on the tick of the change. A reader shows the part by it and reads no rule from it.
+- THE HASH: hashed where given; an absent key is not hashed (rule 5), so a ride with no such part hashes as before.
+- `partStandStrays(state)` (`state.ts`): a word on a body that is no part, a word that is none of the three, a `since` ahead, an `until` on a part that does not lie, or a lying part whose `until` is the state's tick or behind it. A row of the bed.
+- PICK (`types.ts`, at the key; LA1-borderland-keep.md l.149): the state of the tick `until` is the first that holds the part planted. To undo: one comparison of `partStandStrays`.
+- Who: the boss roles' builder writes it (`src/sim/boss/warlord.ts`); the scene's builder hands it on; the giants' painter reads it. No word of `src/contracts/world.ts` is laid for it here: that file is the lead's and was not lent for this.
+- Held by `tests/sim/contract/part-stand.test.ts` (8 tests; red first: 8 of 8 and tsc 18 lines).
+
+### T51: `fieldZoomRateStrays`, the bed's row for the field zoom's rate (Dec 6, 2026, 12:45 AM MT; owed since the lead's mail of Dec 5, 11:39 PM MT)
+
+- THE RULE is the rider and field builder's (`src/sim/rider/field-zoom.ts`; kit/addenda/031, rule 1: in the field the value never falls; rule 5: it goes toward the wider "by no more than `field_zoom_rate_per_s` a second"). Nothing of it is moved here.
+- THE GUARD (`state.ts`): `fieldZoomRateStrays(was, now, data)` is true when the view's zoom of one world tick lies under the zoom of the tick before, or over it and one tick of the rate, summed as the rule sums it (the value and the rate times `stepSeconds()`), or when either is no number. The rate is read from the data by its name; no hair is laid on it.
+- THE BED'S ROW (`tests/sim/integration/bed.ts`, `stateFaults`): asked of every world tick of every ride before the ride's first fight, where the view's zoom is the field's value itself. From the first fight on the row rests: the ease into a ring and back goes by the camera's own time and is the rider and field builder's to hold.
+- Held by `tests/sim/contract/field-zoom-rate.test.ts` (6 tests: every row of the data's list) and `tests/sim/integration/field-zoom-rate.test.ts` (5 tests: a ride of the real modules to the first quarter mark at every row of the list a ride may carry, the closest row among them). Red first: 10 of 11 and tsc 2 lines.
+
+### T51: `WorldItem.stand`, the item of a part says how the part stands (Dec 6, 2026, 1:05 AM MT; `src/contracts/world.ts` lent by the lead at 12:48 AM MT for this one word)
+
+- THE WORD (`src/contracts/world.ts`, after `pose`): `stand?: { how: 'planted' | 'held' | 'lie'; since; until? }` on an item of kind enemy and the form `part`: the rules' `Enemy.stand`, handed on by the scene as the state holds it, changed in nothing. Absent = as before the word.
+- A painter shows the part by the word and by `sink.now` against the two ticks, keeps no memory and reads no rule from it.
+- PICK (`world.ts`, at the key; LA1-borderland-keep.md l.138): a dead part's item keeps the word of its last living tick, as it stood. The first reading gave a dead part none; the scene's builder said no at 1:08 AM MT: a standard that lay when its boss was killed would be drawn standing, to fall a second time. To undo: one line of the scene (`model.ts`, `layDead`) and the sentence.
+- Who: the scene's builder hands it on; the giants' painter reads it. No type but this key moved.
+- Held by `tests/sim/contract/world-part-stand.test.ts` (6 tests; red first: 1 of 5 and tsc 14 lines, then 1 of 6 for the dead part's word).
