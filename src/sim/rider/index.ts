@@ -61,6 +61,9 @@ interface RiderOwn {
   startSafe?: true;
 }
 
+/** Per cent: a unit (a setting written in per cent is a share of a hundred). */
+const PER_CENT = 100;
+
 /** What a riderBumped names (Contract 3, R6), in the order the events of one tick are sent. */
 type Bump = 'small' | 'heavy' | 'ringWall' | 'boss';
 const BUMPS: readonly Bump[] = ['small', 'heavy', 'ringWall', 'boss'];
@@ -110,6 +113,13 @@ interface CameraOwn {
   crowd?: number;
   /** The window's sides the last step saw, while the zoom shown is under 1.00 (camera: a turned window at a close view). */
   sides?: { w: number; h: number };
+  /**
+   * The top wall of a ring on the upright phone (RING_TOP_STOP; never written with the lever off): how far
+   * above his own place the stop holds the place the camera goes to, in L, while it holds it and until the
+   * release has run; and the tick the release counts from, once the ring is gone.
+   */
+  lift?: number;
+  liftAt?: number;
 }
 
 /**
@@ -312,6 +322,14 @@ function placeOf(spot: unknown): Vec | null {
  */
 export const RING_TOP_STOP: { on: boolean } = { on: false };
 
+/**
+ * The camera's centre, up and down, that shows a place of his ON the line where the thumb zone begins, in a
+ * window so tall: the zone is the lower touch_stick_zone_pct of the window (BALANCE-feel.md l.270, l.525).
+ */
+function onLine(ctx: Ctx, y: number, tall: number): number {
+  return y + tall / 2 - tall * (1 - ctx.data.number('touch_stick_zone_pct') / PER_CENT);
+}
+
 function camera(state: State, ctx: Ctx, rides = true): void {
   const r = state.rider;
   const cam = ownOf(state).cam;
@@ -505,21 +523,52 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   // shown, so the rectangle comes to the stop and leaves it by the catch-up of l.174 and by no step of its
   // own; riding down in a locked ring it comes to the stop from above and never passes it. To undo: lay the
   // stop on `y` below, beside heldAtEdge.
-  // PICK (the row names no ring taller than the rectangle under the foot; l.176 "never letting the knight
-  // get closer than 3.0 L to the edge" is said of the other windows' blend): the stop gives way before he
-  // would stand nearer the window's lower edge than that least. To undo: the Math.max gone.
+  // THE GIVE-WAY IS THE THUMB ZONE (rev 2, the lead's ruling of Dec 6, 2026, 3:29 PM MT: "the stop yields so
+  // that he never stands lower in the window than the line where the thumb zone begins ... so at the foot of
+  // the floor the top of the ring passes under the bar ... and nowhere else"): the line is the setting's
+  // (touch_stick_zone_pct, BALANCE-feel.md l.270, l.525: the lower share of the window where the stick may
+  // anchor; SCREENS-run.md l.1297). The place the camera goes to stays the stop; the camera's own centre,
+  // after the catch-up, is never left so high that he stands under the line in the window shown. So he
+  // stands ON the line wherever the stop would have him lower, riding down and riding back alike, and the
+  // ring's top lies under the foot on those ticks alone. It is the last word on a ring taller than the
+  // rectangle under the foot too, where rev 1 read l.176's least from the edge: the line lies above it in
+  // every window whose zone is deeper than that least.
+  // PICK (the ruling says "in the window": the zoom is not named): the line is read in the window SHOWN, at
+  // this tick's zoom, since it is his place on the glass that a thumb covers. To undo: `base.h * to` for
+  // `h` in the line's place below.
+  // THE RELEASE (rev 2, the same ruling: "THE RELEASE at the end of a fight eased over boss_camera_ease_s"):
+  // while the stop holds, what it holds back is kept (cam.lift: his own place less where the camera stands
+  // at rest under the stop and the line); once the ring is gone the place the camera goes to is his own
+  // place less that, let go over boss_camera_ease_s by the camera's own smooth step t x t x (3 - 2t), from
+  // the first tick with no ring. With no ring and nothing kept, nothing is read.
+  // PICK (the ruling names the ease and not Reduce motion; the catch-up, which this release stands in for,
+  // runs under Reduce motion as it is): the release is the same under Reduce motion. To undo: with `still`
+  // hold the whole of cam.lift to the tick the ease ends, as the zoom's way back does.
   // PICK (a ring that ends a close view, kit/addenda/033, comes while the zoom shown is still under the
   // ring's: the window of that tick is too low to hold the faint ring about him, and a stop read at that
   // tick's zoom would lift the camera for the ease's time and set it down again): the stop is read at the
   // zoom the ring's view goes to, so the camera makes no way it takes back. To undo: `zoom` for `to` here.
-  if (RING_TOP_STOP.on && followed !== null) {
-    const to = followed.zoom;
-    const stop = cam.ay - followed.outer / 2 + (base.h * to) / 2 - hudFoot(state) * to;
-    const least = r.pos.y + proseNumber('camera_ring_knight_min_edge_L') - (base.h * to) / 2;
-    toY = Math.min(toY, Math.max(stop, least));
+  if (RING_TOP_STOP.on) {
+    if (followed !== null) {
+      const to = followed.zoom;
+      const stop = cam.ay - followed.outer / 2 + (base.h * to) / 2 - hudFoot(state) * to;
+      const rests = Math.min(toY, Math.max(stop, onLine(ctx, r.pos.y, base.h * to)));
+      if (toY > rests) cam.lift = toY - rests;
+      else delete cam.lift;
+      delete cam.liftAt;
+      toY = Math.min(toY, stop);
+    } else if (cam.lift !== undefined) {
+      if (cam.liftAt === undefined) cam.liftAt = state.clock.tick - 1;
+      const u = easeTicks > 0 ? Math.min(1, (state.clock.tick - cam.liftAt) / easeTicks) : 1;
+      if (u >= 1) {
+        delete cam.lift;
+        delete cam.liftAt;
+      } else toY -= cam.lift * (1 - u * u * (3 - (u + u)));
+    }
   }
   cam.fx = toX + (cam.fx - toX) * left;
   cam.fy = toY + (cam.fy - toY) * left;
+  if (RING_TOP_STOP.on && followed !== null) cam.fy = Math.max(cam.fy, onLine(ctx, r.pos.y, h));
 
   const strip = base.hudTop * zoom;
   const standY = cam.ay - (cam.up ?? 0) - strip / 2;

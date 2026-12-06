@@ -34,7 +34,8 @@
 //  (9) lever on: on no tick of a ride in the ring does he stand lower in the window than the line where the
 //      thumb zone begins; he at the floor's foot stands ON it, and the top of the outer ring then lies under
 //      the foot by his reach across the floor, the outer ring and the foot less the line's depth, and by
-//      nothing on any tick he stands above the line ((3));
+//      nothing on any tick he stands above the line but those of the catch-up's way back to the stop when
+//      he rides up from the line (l.174: what is hidden shrinks by the catch-up's share a tick) ((3));
 //  (10) lever on, the fight ends with him at the floor's foot: the place the camera goes to is let go over
 //      boss_camera_ease_s by the camera's own smooth step, so on no step after the end does the rectangle
 //      move farther than the steepest of that curve gives, and it comes to his rest place.
@@ -200,10 +201,19 @@ describe('(3) to (5) the lever on: the top of the ring is held at the foot', () 
         let worst = -Infinity;
         let lowest = -Infinity;
         let onLine = 0;
+        let before = hidden(f);
         const each = (): void => {
           lowest = Math.max(lowest, share(f));
-          if (share(f) < LINE - SMALL) worst = Math.max(worst, hidden(f));
-          else onLine += 1;
+          const under = hidden(f);
+          if (!(share(f) < LINE - SMALL)) onLine += 1;
+          else if (!(under > SMALL)) worst = Math.max(worst, under);
+          else {
+            // Above the line with the top still under the foot: he rides back up faster than the catch-up
+            // (l.174) brings the camera back to the stop. What is hidden shrinks by the catch-up's share on
+            // each such tick, and by nothing less.
+            worst = Math.max(worst, under - before * LEFT);
+          }
+          before = under;
         };
         for (const [x, y] of [[0, 1], [1, 1], [-1, 1], [0, -1], [1, 0], [0, 1], [-1, 0], [0, 1]] as const) {
           steer(f, x, y);
@@ -280,9 +290,11 @@ describe('(6) the lever on: nothing jumps when the ring comes, locks and goes', 
       tick(f, EASE, each);
       toFoot(f, each);
       // The fight ends with him at the floor's foot: the stop lets go over boss_camera_ease_s (rev 2, (10)),
-      // and the camera comes to his rest place. He stands, so every step of the rectangle is the camera's own.
-      f.state.boss = null;
+      // and the camera comes to his rest place. He stands there before it ends (a knight who still pushes at
+      // the wall rides on a few steps when the wall goes), so every step of the rectangle is the camera's own.
       steer(f, 0, 0);
+      tick(f, EASE, each);
+      f.state.boss = null;
       const held = f.state.view.y;
       const gap = f.state.rider.pos.y + (f.state.view.h / TWO - REST_Y * f.state.view.h) - held;
       expect(gap).toBeGreaterThan(0);
