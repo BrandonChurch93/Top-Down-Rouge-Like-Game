@@ -238,6 +238,13 @@ describe('The hint of the first defeat', () => {
         // The list over the buttons shows more than its heads at rest: a line of the gold stands whole in a window.
         const whole = panesOf(elements).some((pane) => pane.box !== undefined && [...each(kids(pane))].some((el) => el.text_key === GOLD_LINE) && wholeIn(pane, GOLD_LINE));
         expect(whole, `${c.name}: a line of the gold whole at rest`).toBe(true);
+        // Every fill of the line stands in its one line (the data builder's fit is of the form's box, which this is not).
+        for (const other of [...KINDS.map(([kind]) => kind), ...STARTERS]) {
+          const named = byKey(boundAs(DEFEAT, c, state, { ...ui, firstBuy: told([other]) }), HINT)[0]!;
+          expect(named.box, `${c.name}, ${other}`).toEqual(line.box);
+          expect(needOf(named, c.file)!.height, `${c.name}, ${other}: one line`).toBeLessThanOrEqual(named.box![H]! + NEAR);
+          expect(over(widestPiece(named, c.file)!, named.box![W]!), `${c.name}, ${other}`).toBe(false);
+        }
       } else {
         // The group's foot stays where the ring's own buttons had theirs.
         const moved = (box: number[]): number[] => [box[X]!, box[Y]! + down, box[W]!, box[H]!];
