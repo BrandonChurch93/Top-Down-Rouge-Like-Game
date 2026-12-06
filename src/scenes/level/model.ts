@@ -8,7 +8,7 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { atan2 } from '../../core/math';
-import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, hudOverGround, isHoled, leftOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, hudOverGround, isHoled, leftOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
@@ -50,6 +50,9 @@ import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { musterRowOf } from './muster-band';
+import { arenaBandL } from './kinds';
+import { reachesBand } from './wall-solids';
+import type { WallSolid } from './wall-solids';
 import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, rowFiguresOf } from './row-figures';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import type { CutPiece } from './wall-clip';
@@ -399,6 +402,9 @@ export class SceneModel {
   private readonly kegRings = new Map<number, { look: NonNullable<ReturnType<typeof burstOf>>; x: number; y: number; r: number; fromX: number; fromY: number }>();
   /** The Great Barrels that stand on their spots in the picture being listed (kegs.ts), by their feet. */
   private readonly barrels: Hazard[] = [];
+  /** The solids the ring wall of this picture says (wall-solids.ts), and the ones made so far: used again from picture to picture. */
+  private readonly wallSolids: WallSolid[] = [];
+  private readonly wallSolidsMade: WallSolid[] = [];
   /** The figures of the rows in this picture (row-figures.ts), the highest first; used again from picture to picture. */
   private readonly rowFigures: { x: number; y: number; r: number; look: string; facing: 1 | -1 }[] = [];
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
@@ -2796,7 +2802,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
-    it.line = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
+    it.line = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -3154,7 +3160,7 @@ export class SceneModel {
       it.form = 'dead';
       it.t = this.bandFades > 0 ? clamp01((now + a - this.ringDiedAt) / this.bandFades) : 1;
       it.gates = this.ringSeen.gates;
-      this.wallOf(it);
+      this.wallOf(it, state);
     } else if (fight && fight.ring && fight.stage !== 'dead') {
       const spot = this.ringDrawnAt(fight, now, a);
       const it = this.item('arena', fight.fight, spot.x, spot.y, fight.ring.r);
@@ -3164,7 +3170,7 @@ export class SceneModel {
       if (fight.ring.locked) {
         it.flags |= FLAG.set;
         it.t = this.wallRises > 0 ? clamp01((now + a - fight.warningUntil) / this.wallRises) : 1;
-        this.wallOf(it);
+        this.wallOf(it, state);
       }
     }
 
@@ -4452,6 +4458,8 @@ export class SceneModel {
       it.look = hazardLook('capsule', h.class);
       it.liveAt = h.liveAt;
       it.endAt = h.endAt;
+      // Seen and hurting no more (WorldItem.seen): the band says it as the side's mark does.
+      if (seenSpent(h)) it.seen = 'spent';
       if (this.fenceStands) {
         const f = this.fence;
         if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, true) > f.r) it.paintCut = this.fenceCut;
@@ -4524,12 +4532,38 @@ export class SceneModel {
   }
 
   /** The ring's wall, listed right after the ring's own item with all it carries (kinds.ts, `arenaWall`). */
-  private wallOf(arena: DrawItem): void {
+  private wallOf(arena: DrawItem, state: State): void {
     const it = this.item('arenaWall', arena.id, arena.x, arena.y, arena.size);
     it.form = arena.form;
     it.flags = arena.flags;
     it.t = arena.t;
     it.gates = arena.gates;
+    // THE SOLIDS THAT KEEP THEIR PLACE (src/contracts/world.ts, WorldItem.solids; wall-solids.ts): the map's
+    // solids the ring did not clear whose body reaches the wall's band, each the five numbers of its own
+    // item (solidItem), in the field's order. A raised barrier stands in a list of its own and is not read.
+    // PICK (wall-solids.ts): every class of the map's solids, and whether it stands in the window is not asked.
+    const solids = state.field.solids;
+    if (solids === undefined || solids.length === 0) return;
+    const list = this.wallSolids;
+    list.length = 0;
+    const outer = arena.size + arenaBandL();
+    for (const so of solids) {
+      if (clearedAtOf(so) !== undefined) continue;
+      const sh = so.shape;
+      if (!reachesBand(sh, arena.x, arena.y, arena.size, outer)) continue;
+      let one = this.wallSolidsMade[list.length];
+      if (!one) {
+        one = { x: 0, y: 0, size: 0, x2: 0, y2: 0 };
+        this.wallSolidsMade.push(one);
+      }
+      one.x = sh.x;
+      one.y = sh.y;
+      one.size = sh.r;
+      one.x2 = sh.kind === 'capsule' ? sh.hx : 0;
+      one.y2 = sh.kind === 'capsule' ? sh.hy : 0;
+      list.push(one);
+    }
+    if (list.length > 0) it.solids = list;
   }
 
   /**
@@ -4642,6 +4676,9 @@ export class SceneModel {
     // A missile has none (footprint.ts, isShot: a holed shape is no missile).
     if (!shot) it.hole = holeOf(h.shape);
     it.form = h.phase;
+    // A strike seen and hurting no more (src/contracts/world.ts, WorldItem.seen; Hazard.seen, read by the ONE
+    // reading, seenSpent): 'spent' on its item of the ground, a mark or a notice; never on a shot's, never 'hurting'.
+    if (!shot && seenSpent(h)) it.seen = 'spent';
     // A piece of a bolt of several, on the ground (its tell): the line of the whole, the same array on each
     // of the thing's pieces and on its shot (kinds.ts, DrawItem.boltPath; bolt-paths.ts).
     // With it the two numbers of the one line (boltNumbers).
