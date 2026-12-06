@@ -2,6 +2,33 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 11:48 AM MT: DV-T53l, A LATER ADDENDUM'S VALUE OVER AN EARLIER ONE'S: what stood, and the two things built red first before addendum 044; THE SCENE BUILDER'S ANSWERS INTO THE ROWS
+
+src/data/MANIFEST.json did NOT move in this rev. Data set 24c5e9318fd13985ad20f2c309c146836ef51f9a9a81809f97af5bb84e2da6fe, as DV-T53k left it. This sha replaces f55165a1 as my one T53 sha (it holds it whole).
+
+THE LEAD'S ORDER (11:42 AM MT): addendum 044 is coming (two new settings, `level_up_rays_turn_s` and `level_up_pip_breath_s`, and two of 037 with a new value, `level_up_sparks_from_s` and `level_up_sparks_s`); "say in one line how the where-table takes the value of a later addendum over an earlier one (my pick: the row of the later number wins and data:check names both lines), and build that red first if it does not stand yet."
+
+WHAT STOOD (MEASURED by reading pipeline/lib/addenda.mjs l.13 to l.19 and l.65 to l.74; built red first as DV69 for addendum 035 over 031; held by the node test "a newer addendum that names an older one sets its setting anew" and by tests/data/addenda-settings.test.ts): the addendum with the later number in its file's name wins; it must name the older in its words ("addendum NNN") and keep the setting's kind and unit, or the build stops by name; the setting keeps its place; its provenance names the newer file and line; src/data/MANIFEST.json lists the older line with the newer (`counts.addendaSetAnew`).
+
+WHAT DID NOT STAND, BUILT NOW (my picks, said to the lead before the build):
+- (a) THE RUN PRINTS BOTH LINES. `setAnewLines` in pipeline/lib/addenda.mjs, printed by pipeline/data.mjs in `npm run data` and `npm run data:check`: a count line and one line a setting, the older file, line and written value and the newer, read from the two lines themselves; a line that no longer reads as that setting's stops the run by name. MEASURED today's one: `field_zoom_start: kit/addenda/031-the-fields-view-starts-closer.md:11 1.00 -> kit/addenda/035-the-start-value-is-three-quarters.md:11 0.75`. RED FIRST: 11:44:24 AM MT pipeline/tests/addenda.test.mjs failed (no export `setAnewLines`); then 8 of 8 (its 6 and two new: made-up lines, and the real run's printed lines against the manifest's list).
+- (b) THE SHARED READER OF AN ADDENDUM'S LIST KNOWS A LINE SET ANEW. `holdsTheList` of tests/data/addendum-list.ts held every line of a list at the list's own file and line: 037's own test would have turned red on the two lines 044 changes. New: `standsAt` (pure): a line stands at itself, or, set anew, where the manifest's list leads from it, up to the data's line; any other place is a fault by the setting's name, file and line. RED FIRST: 11:44:59 AM MT tests/data/addendum-list.test.ts, 5 of 5 failed ("standsAt is not a function"); then 5 of 5, each with its named 60,000 ms. NOT MEASURED on a real list: no list read by `holdsTheList` has a line set anew until 044 comes; the test is on made-up lines.
+
+WHAT 044 MUST DO TO BE READ (said to the lead): one heading with its lines in the form "- `name` = value" (new and changed lines may stand in the one list), one row of mine for it; the words "addendum 037" in its text; the two changed lines written "N s" as 037 wrote them. NOT DONE until it comes: its row and its own test (the count sentence of `holdsTheList` reads "Word, all new" and the like; a list of two new and two set anew gets its own reading then).
+
+MEASURED on this head, alone on the machine (the list of running tsc, vitest, vite, npm and git was empty before each; one shell waited on the status file and ran nothing):
+- `npm run data`, 11:45:54 to 11:46:29 AM MT: exit 0; 254 node tests passed, 0 failed (252 + 2); 0 differing settings; data set 24c5e931…a6fe, unchanged.
+- my own list, 11:46:33 to 11:47:27 AM MT: data:check 0; plan-values 0; tsc 0; vitest (tests/data, engine-math, no-clock) 79 files, 370 passed, 0 failed, 0 skipped; build 0.
+- NOT RUN: the whole npm test; the page check.
+
+THE SCENE BUILDER'S ANSWERS (STATED by him, his stamp 11:29 AM MT, on his own head; the lines he names are not the landed main's and were not read by me), now in the rows of pipeline/settings-unread.read.tsv:
+- `mark_preview_dash_L`, `mark_preview_gap_L`: a preview IS listed by the scene (HazardMark.preview) as the mark's own hazard item at t = 0, by a pick of his: the item has no word that says "outline only", so no painter can tell it from a tell's first step; the dashes are NOT BUILT and need a word on the item (the contract's) first. `mark_preview_close_s` alone is read.
+- `bar_lift_pose_steps`, `bar_lift_ease_steps`: typed still; read by name in T53, on his list. The two of addendum 041: built and shelved, land in T53. `steel_blood_fade_s`: on his T53 list (sixth).
+
+TWO STAMPS OF MINE, CORRECTED: (1) the block of 10:52 AM below wrote "addendum 042" for the rise of the results screens; it is 043 (the lead's correction of 11:16 AM MT), turned in its two lines. (2) my mail to the lead that says "11:45 AM MT (clock read)" was sent between 11:42:53 and 11:44:02 by my clock: the stamp ran ahead and the clock was not read at its sending. From here a mail's time is read in the same step that sends it.
+
+FILES: pipeline/lib/addenda.mjs, pipeline/data.mjs, pipeline/tests/addenda.test.mjs, pipeline/README.md (one paragraph), pipeline/settings-unread.read.tsv (7 rows' by and note), tests/data/addendum-list.ts, tests/data/addendum-list.test.ts (new). PICKS: 0 new marked picks in code.
+
 ## Dec 6, 2026, 11:23 AM MT: DV-T53k, THE T53 HAND-IN: main 7e5612b0 (round T52 landed) and the lead's head of addenda 042 and 043 merged in; THE THREE SETTINGS OF ADDENDUM 043, RED FIRST; THE DATA SET MOVES to 24c5e931
 
 src/data/MANIFEST.json MOVED. Data set 24c5e9318fd13985ad20f2c309c146836ef51f9a9a81809f97af5bb84e2da6fe (before: de035cc18080cfb57d9adc65008cc0a5c0430f35b69ea288c248c359568ff364; the first move since 9246b39c). Settings 1,353 (were 1,350); strings 813, unmoved.
@@ -44,9 +71,9 @@ MEASURED after the two rows: 6 of 6 node tests of the readings; the list: 127 ro
 
 THE APPS BUILDER'S ASK (10:50 AM MT): three settings for the lead's ruling to G2 of 9:32 AM MT (Defeat and Victory do not rise: the dim eases in over 0.25 s, the panel settles over 0.3 s, under Reduce Motion both a plain fade of 0.15 s).
 - MEASURED by search (game-plan/, kit/addenda/ on main fe55e8f6 and trial/t52 ccf2bd12, src/data/settings.json): no line of the plan and no addendum holds the three; 041 is the newest addendum. `level_up_dim_s`, `level_up_reduce_motion_fade_s` (037) and `chest_reduce_motion_fade_s` (030) are other screens' settings and are not borrowed.
-- DECISION (what, why, where): no row written. A setting stands on a line a view can name, and a ruling in a mail is none ("a word no line of the plan gives stays out of settings.json"); an addendum is the lead's file. Asked of the lead between 10:50:26 and 10:52:05 AM MT by my clock (CORRECTED at 11:21 AM MT: the two mails say "10:52 AM MT (clock read)" and the clock was not read at their sending) with my pick: addendum 042 with `results_dim_s` = 0.25 s, `results_panel_s` = 0.30 s, `results_reduce_motion_fade_s` = 0.15 s (the apps builder's own names, one set for both screens), read by three rows of `pipeline/addenda.where.tsv`, red first, the data set moving once. The apps builder was told the names and that no sha stands yet.
+- DECISION (what, why, where): no row written. A setting stands on a line a view can name, and a ruling in a mail is none ("a word no line of the plan gives stays out of settings.json"); an addendum is the lead's file. Asked of the lead between 10:50:26 and 10:52:05 AM MT by my clock (CORRECTED at 11:21 AM MT: the two mails say "10:52 AM MT (clock read)" and the clock was not read at their sending) with my pick: addendum 043 (written 042 here and in the mails until the lead's correction of 11:16 AM MT: 042 is the rule of the first seconds, the rise of the results screens is 043) with `results_dim_s` = 0.25 s, `results_panel_s` = 0.30 s, `results_reduce_motion_fade_s` = 0.15 s (the apps builder's own names, one set for both screens), read by three rows of `pipeline/addenda.where.tsv`, red first, the data set moving once. The apps builder was told the names and that no sha stands yet.
 
-NOT DONE: the three rows (they wait for 042); the merge of main and the scene builder's four lines (at the landing). Answers still out: the packs' builder (the typed 300); the apps' builder says NARROW and REST_STRENGTH are on his list after the landing.
+NOT DONE: the three rows (they wait for 043); the merge of main and the scene builder's four lines (at the landing). Answers still out: the packs' builder (the typed 300); the apps' builder says NARROW and REST_STRENGTH are on his list after the landing.
 
 ## Dec 6, 2026, 10:27 AM MT: DV-T53i, THE 127 HAND READINGS ARE A FILE THE TOOL READS AND CHECKS AGAINST THE TREE (a list and no gate, red first, by the lead's yes of 10:21 AM)
 
