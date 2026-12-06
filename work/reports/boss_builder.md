@@ -1,5 +1,86 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 72: MY FULL MEASURE ON THE FIRST HEAD OF T53, trial/t53 1d699623 (Dec 6, 2026, 3:09 PM MT)
+
+THE ORDER: the lead's mail of 2:41 PM ("trial/t53 = 1d69962390fcda9e4e4d4a4ccc46800800ee3726 (tree
+6a9e82bf1178665a216b400b76bf7c0f443b0833 ...) YOUR ORDER: your full measure on this head, alone, niced; each
+red by file and test; the hours of your run from clock reads").
+
+THE HEAD: fetched by its full sha (commits and trees alone, then 1,134 blobs of my sparse paths by oid; said
+to the lead before the fetch, free disk 2.7 GB then). MEASURED: `git rev-parse HEAD^{tree}` on it is
+6a9e82bf1178665a216b400b76bf7c0f443b0833, the tree the lead named. My J 71 61912407 lies under it; the report
+commit c02d1956 does not (a report alone). It was measured DETACHED in my one work tree, as it stands, with
+no line of mine on it; agent/boss-39 was not merged with it and holds this report alone above c02d1956.
+NO CODE AND NO TEST IN THIS REV.
+
+THE HOURS, from clock reads: fetch 2:41 PM; tsc 2:42:05 to 2:42:17 PM; the marks measure 2:42:17 to about
+3:01 PM (seen ended at 3:01:22); the folder and the quick list 3:01:28 to about 3:08 PM (seen ended at
+3:08:35); the build 3:08:40 to 3:09:07 PM. In all 2:41 to 3:09 PM, 28 minutes. Every run niced; each ALONE
+but the measure's two processes, which ran side by side as in J 67 to J 70.
+
+MEASURED on 1d699623:
+- `nice npx tsc --noEmit` exit 0.
+- The full marks measure, the J 67 command in two processes (`BOSS_MARKS_MEASURE=all
+  BOSS_MARKS_WINDOWS=phone-upright,phone-sideways BOSS_MARKS_NEAR_L=1.0 BOSS_MARKS_CAP_WHATIF=1.35 nice npx
+  vitest run tests/sim/boss/marks-in-window.measure.test.ts` and the same with `ipad,wide`): 19 passed of 19
+  in each, 0 failed; 1,138.84 s and 1,121.97 s (/tmp/g156a.log, /tmp/g156b.log).
+- ITS TABLES MOVED against J 70's on the landed main (`diff /tmp/g132/all7.md /tmp/g132/all8.md` 152 lines;
+  `diff /tmp/g132/marker7.md /tmp/g132/marker8.md` 26 lines): T53 moved rules the rides read. The clauses
+  hold as before:
+  - CLAUSE (1), counted strikes (reached his body + passed within 1.0 L, of all): upright phone 160 + 234 of
+    1,224 (was 158 + 234 of 1,216); sideways phone 225 + 277 of 1,242 (217 + 278 of 1,231); iPad 623 + 1,105
+    of 4,004 (623 + 1,109 of 4,007); computer 558 + 1,170 of 3,723 (556 + 1,167 of 3,718). With a warning
+    shorter than its tell: 0 on every window. With no part of the mark seen before, or no mark: 0 on every
+    window. MEASURE-UNWARNED: none.
+  - CLAUSE (2), marks' steps with no part in the window: upright phone 9,208 of 87,791 (was 9,196 of
+    87,239); sideways phone 0 of 85,763; iPad 0 of 242,223; computer 0 of 226,938. The five cards of the
+    upright phone that hold them: Pike Wall 8,325 of 27,520 (nearest 5.61 L), Gate Thrust 569 of 32,481
+    (6.30 L), Powder Ring 169 of 3,408 (5.92 L; was 157, 5.64 L), Rookery Call 45 of 606 (5.94 L), Swoop 100
+    of 1,628 (5.72 L). The nearest of all 5.61 L from his body's rim, against the reach 3.5 L.
+  - THE MARKER'S STEPS (share 0.33, reach 3.5 L, read from the data): upright phone 1,486 of 87,791 (hidden
+    by the share or more 21,107; with its own chevron 285); sideways phone 365 of 85,763; iPad 611 of
+    242,223; computer 0 of 226,938 (was 128: the Bombardier's Fuse Roll on the computer no longer comes
+    under it).
+  - The rides by seed: 86 rows of card and window on seed 20261202, 11 on 20261203, 2 on 20261204, 1 on
+    20261205 (the Runner's Caltrop Spill on the iPad; it rode 20261207 before).
+- The folder and the quick list (`nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`, /tmp/g157.log): 273 files:
+  269 passed, 1 failed, 3 skipped; 4,546 passed, 24 failed, 36 skipped, 11 todo; 420.07 s.
+  EVERY FILE OF tests/sim/boss/ PASSED; tests/sound/owed.test.ts and enemy-hit-kind passed.
+- `nice npm run build` exit 0. Free disk after it 2.1 GB.
+
+THE 24 REDS, ALL OF ONE FILE, tests/capture/players-ride.test.ts (the capture builder's): the stored rides
+are refused as made on another data set ("refused (ReplayDataSetError): This replay was made o..." in the
+log; three guard cases end on "There is no window \"null\" in the config", which follows from the same
+refusal: STATED, read in the log, not traced). The lead's mail names the cure for the second head ("the
+stored and judged rides recorded anew"). By test:
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-1-none-seed-20261202-ipad.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-1-none-seed-20261202-phone-sideways.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-1-none-seed-20261202-phone-upright.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-1-none-seed-20261202-wide.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-1-none-seed-20261203-phone-upright.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-1-none-seed-20261203-wide.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-5-none-seed-20261202-ipad.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-5-none-seed-20261202-phone-sideways.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-5-none-seed-20261202-phone-upright.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-5-none-seed-20261202-wide.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > replays/la1-1-all-seed-0.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > replays/la1-1-death-revive.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > replays/la1-1-death.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > replays/la1-1-none-seed-0.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > replays/la1-5-all-seed-0.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > RED FIRST: a start that holds no tray's foot where its window's view has one is no player's ride, and is not played
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > a cap row that is not the window's is named
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > a file that plays again otherwise than its checkpoints is named
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > a ride with the knight kept alive is a test's, not a player's
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > a start under another kind of bar than the level's first is no player's start
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > a start whose view is no window's of the config is named with the nearest window and what differs
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > a view input the bar's rule does not give on that step is named with its step
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > passes a stored ride cut at a checkpoint, and names its window
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > with a bar's rule that owes a view on a step: the file without it lacks it, the file with it passes, the file with another does not
+
+NOT DONE: the whole `npm test` NOT RUN (the trial's). Nothing of mine is owed on this head by this measure.
+
 ## J 71: A MARK LAID AS SEVERAL HAZARDS IS ONE MARK TO THE LOOK (PIECE_OF): ONE TELL, ONE STRIKE, ONE END (Dec 6, 2026, 12:04 PM MT)
 
 THE ASK: the boss roles builder's mail of 11:48 AM (the Courtier's Lure Bolts, the lead's YES to him of
