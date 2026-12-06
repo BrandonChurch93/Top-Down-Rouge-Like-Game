@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## T53: my one sha, d297c198 on main 7e5612b0 (12:56 PM MT by my clock, December 6)
+## T53: my one sha, d297c198 on main 7e5612b0 (12:55 PM MT by my clock, December 6)
 
 The sha: **d297c198ae6c12e2779d4cb82067726e8283450e** (agent/scene-line-wall). Merged in it, each by `git merge` (no rebase, no
 force; every merge commit ends with the trailer): main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (since 8f2011fd), the
