@@ -803,6 +803,28 @@ function rideToPose(seconds: number, more: number): { pose: string; phase: numbe
   return null;
 }
 
+/**
+ * THE FIGHT'S BODY AS THE RULES HOLD IT at the tick the run stands at (state.boss and its `enemyId`): the fight's
+ * card and pose, the body's place in L and in px of the window's picture, its own word of where it is
+ * (Enemy.pose: 'air', 'out', or none on the ground), whether a weapon reaches it, its act, and of the bag of a
+ * role of the kit what a still's legend says (the attack, the dive, a crash). Read, never written: for the stills
+ * of a boss that flies (battlement-still.mjs). null where no fight stands or its body is gone.
+ */
+function fightBody(): { tick: number; card: string; fight: number; pose: string; id: number; x: number; y: number; px: number; py: number; pxPerL: number; air: string; targetable: boolean; hp: number; act: { state: string; since: number; until: number; card: string } | null; attack: string; dive: number; crashed: boolean } | null {
+  const sim = need(), f = sim.state.boss;
+  if (!f) return null;
+  const e = sim.state.enemies.find((x) => x.id === f.enemyId);
+  if (!e || e.gone) return null;
+  const v = sim.state.view, k = Math.max(width / v.w, height / v.h);
+  const bag = Object.values(f.own as Record<string, unknown>).find((o): o is Record<string, unknown> => typeof o === 'object' && o !== null && 'attack' in o && 'air' in o) ?? {};
+  const act = e.act ? { state: e.act.state, since: e.act.since, until: e.act.until, card: e.act.card ?? '' } : null;
+  return {
+    tick: sim.state.clock.tick, card: f.card, fight: f.fight, pose: f.pose ?? '', id: e.id, x: e.pos.x, y: e.pos.y, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, pxPerL: k,
+    air: e.pose ?? '', targetable: e.targetable !== false, hp: e.hp, act,
+    attack: typeof bag['attack'] === 'string' ? bag['attack'] : '', dive: typeof bag['dive'] === 'number' ? bag['dive'] : 0, crashed: bag['crashed'] === true,
+  };
+}
+
 function standIn(id: number | null): void { staged = id; }
 function pictured(): State {
   const state = need().state;
@@ -1649,7 +1671,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, standIn, where, show, png,
+  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

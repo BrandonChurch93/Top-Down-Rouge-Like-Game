@@ -2,7 +2,8 @@
 """Writes part.json from keys.json, keys/index.json and grip.json: every key and its edge as a frame, each with the
 tool's untouched file it was cut from; the carried block and its edge as two frames more (`block`, `edge-block`:
 grip.py's block/laid.png, the block on the keys' own canvas, its lowest row on the foot row); the sets the
-painter asks by clip. Run after cut-keys.py and grip.py, before derive.py. The pattern is the giants' painter's for
+painter asks by clip; and src/world/bodies/battlement.json, what the painter reads of the part. Run after
+cut-keys.py and grip.py, before derive.py. The pattern is the giants' painter's for
 the Powder-Badger (assets-src/body-la1-powder-badger/make-part.py; the lead's order of Dec 5, 2026, 4:09 PM MT).
 
 The size is the class's drawn length, read from the plan's table by its row, not typed: game-plan/BALANCE-feel.md,
@@ -66,7 +67,22 @@ def main():
     with open(os.path.join(HERE, 'part.json'), 'w') as f:
         json.dump(part, f, indent=2)
         f.write('\n')
-    print(len(frames), 'frames,', len(sets), 'sets,', L, 'L at line', line)
+    # WHAT THE PAINTER READS (src/world/bodies/battlement.ts): the part's names, the count of keys of each clip, the
+    # size, and where the block frame's anchor lies from the body's in each key that shows it (grip.json, `laid`),
+    # in px of the keys' canvas. Made here so that no count and no place is typed in the painter.
+    carried = {k: GRIP['laid']['keys'][k] for k in GRIP['keys']}
+    stood = {k: GRIP['laid']['keys'][k] for k in GRIP['stood']}
+    slim = {
+        'made_by': 'assets-src/body-la1-battlement-gargoyle/make-part.py, from keys.json, keys/index.json and grip.json; never edited by hand',
+        'part': part['part'], 'pack': part['pack'], 'look': BODY_ID, 'form': FORM,
+        'sizePx': px, 'sizeL': L,
+        'clips': {clip: len(keys) for clip, keys in sets.items() if clip != BLOCK},
+        'block': {'frame': BLOCK, 'carried': carried, 'stood': stood},
+    }
+    text = json.dumps(slim, indent=1) + '\n'
+    with open(os.path.join(ROOT, 'src', 'world', 'bodies', 'battlement.json'), 'w') as f:
+        f.write(text)
+    print(len(frames), 'frames,', len(sets), 'sets,', L, 'L at line', line, '; src/world/bodies/battlement.json:', len(carried), 'carried keys,', len(stood), 'stood')
 
 
 if __name__ == '__main__':

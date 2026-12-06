@@ -7,6 +7,7 @@ import { poseAt } from './clip';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { FROZEN_ITEM, THAWED_ITEM, frozenMarkOf, thawMarkOf } from './ice';
 import { LORDS, LORD_FORM, lordBody, lordPainter } from './lord';
+import { BATTLEMENT, battlementPainter } from './battlement';
 import type { FrameBook } from './regular';
 import { regularBody, regularPainter } from './regular';
 
@@ -114,7 +115,7 @@ const BIG = import.meta.glob<{ BODIES?: readonly BodyLine[] }>('./big/index.ts',
 
 /**
  * Every line `installBodies()` names: the regulars' here, then the lords' (lord.ts: a lord's body in the scene's
- * form of it, by his phase), then the big bodies'.
+ * form of it, by his phase), then the boss that flies (battlement.ts), then the big bodies'.
  */
 export function bodyLines(): BodyLine[] {
   const own = PAINTED.flatMap((b) => {
@@ -125,7 +126,10 @@ export function bodyLines(): BodyLine[] {
     const body = lordBody(l.id, l.part, l.land);
     return { pack: l.pack, look: l.id, form: LORD_FORM, painter: (frames) => lordPainter(body, frames) };
   });
-  return [...own, ...lords, ...Object.values(BIG).flatMap((m) => m.BODIES ?? [])];
+  // THE BATTLEMENT GARGOYLE (battlement.ts: land 1's boss, a flier with a painter of its own; the lead's order of
+  // Dec 5, 2026, 4:09 PM MT: "THIS BOSS INTO LAND 1S PACK").
+  const fliers: BodyLine[] = [{ pack: BATTLEMENT.pack, look: BATTLEMENT.id, form: BATTLEMENT.form, painter: (frames) => battlementPainter(frames) }];
+  return [...own, ...lords, ...fliers, ...Object.values(BIG).flatMap((m) => m.BODIES ?? [])];
 }
 
 /** A dying body's own picture on the tick of its death, in L from its place at facing 1, and how long it dies. */
