@@ -1,5 +1,144 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 64: THE MEASURE'S TWO ROWS OF T52: THE LORD OF LA1.10 HAS A NUMBER ON ALL FOUR WINDOWS, THE RUNNER ONE ON THE COMPUTER'S (Dec 6, 2026, 4:50 AM MT)
+
+THE ROWS (the lead's mail of 4:06 AM MT): "The lord of LA1.10 in the measure and the Runner on the computer:
+rows for T52." TESTS ALONE, NO src: one file moved, tests/sim/boss/marks-in-window.measure.test.ts, by
+a8749dae20a3d0ab9de4a4219740ac8beaa6e1bf on agent/boss-39 (its parent the T51 hand-in fca67203). This report
+is one commit on top and moves no code. src/data/MANIFEST.json, work/PICKS.md, tests/sound/owed.json: not
+touched.
+
+WHAT MOVED IN THE MEASURE (three things, said in its header):
+- A RIDE'S CAP OF STEPS is the bed's cap for the level (twice its length) FOR EACH FIGHT THE RIDE MUST COME
+  THROUGH, the last it is sent to with them. Why: the wave's clock stands while a fight stands and a fight has
+  no end but the boss's, so one cap for the whole cut the rides to the lord (the level's third fight) short in
+  the first or the second fight (J 63: met in one ride of seven). A level whose boss is its first fight keeps
+  the cap it had; LA1.4 (the Giant Charger its second fight) has twice it, LA1.10 three times it.
+- THE SEEDS: after the judged ride's own and the bed's other, the seeds that follow the bed's greatest, one
+  by one, SEEDS_MORE of them (4, the measure's own count), ridden only for a boss that still has no number;
+  as the judged list finds a view (judged/README.md, BUILD-40, point 6).
+- EACH LINE SAYS BESIDE the rider's distance on the steps of the tells THE SAME OF EVERY STEP OF THE FIGHT,
+  which says, where a boss showed no tell, how near this rider came to it.
+No PICK is added and none dropped: the three of J 63 stand (the strip; the rider; "at 1.00x"). The measure
+still reads its own rider (NarrowEyes): the contract builder's lookOf is not in main.
+
+MEASURED ON a8749dae (nothing else of mine running beside each; niced):
+- `npx tsc --noEmit` exit 0 (4:23 AM).
+- `npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`, 4:23 to 4:32 AM: 252 files passed, 1 skipped (253); 4,411 tests
+  passed, 0 failed, 22 skipped, 11 todo (4,444); 525.14 s; then `npm run build` exit 0 (/tmp/g126.log).
+- THE FULL MEASURE, 4:32 to 4:49 AM, two processes side by side (`BOSS_MARKS_MEASURE=all
+  BOSS_MARKS_WINDOWS=phone-upright,phone-sideways` and `...=ipad,wide`): 19 tests passed of 19 in each, 0
+  failed (1,050.93 s and 893.04 s; /tmp/g127a.log, /tmp/g127b.log). The measure no longer ends red: every
+  boss of the land was met on every window. 3.7 GB free before it.
+- THE WHOLE npm test: NOT RUN on this sha (no src moved; the measure is skipped whole in it).
+- EVERY OTHER ROW IS J 63's TO THE LAST FIGURE: the tables made by the same script from the two runs
+  (/tmp/g122a/b.log of 54dd4bf8, /tmp/g127a/b.log of a8749dae) differ only in the lines below (`diff`, then
+  the lines that name neither the lord, the Runner, nor the Marksman or the Giant Charger on the upright
+  phone: none).
+The figures below are the measure's print; no test holds one (as J 63).
+
+WHAT THE ROWS SAY.
+- THE LORD (Castellan Vane, LA1.10 fight 2, ring 8.00 L), share of the steps of its tells whole inside the
+  window under the strip: upright phone 56.3 % (19,971 steps), sideways phone 86.5 % (46,883; the second
+  seed; not killed in the cap), iPad 96.9 % (23,782), computer 95.4 % (25,665). J 63's 100 % on the iPad was
+  3,816 steps of one card, the ride cut by the old cap; it is replaced.
+- ITS WORST CARD ON THE UPRIGHT PHONE IS THE PIKE WALL: 68.0 % of its marks' steps not whole inside (7,366 of
+  10,836); THE WHOLE OF THE MARK OUT on 2,719, its middle out on 2,480; the lord's body out of the window on
+  4,160; the worst step out by 9.532 L; the view that would hold it at the most 2.559 (today's 1.000). On the
+  sideways phone 5.2 %, rim alone; on the iPad and the computer never out.
+- GATE THRUST lies out on every window: 22.1 % upright (the whole of it out on 318 steps), 17.7 % sideways,
+  4.3 % iPad, 7.1 % computer; on every one of those steps the lord's own body stood out of the window; to
+  hold it at the most 1.591 | 2.258 | 1.512 | 1.707. LAST GATE: 28.4 % upright (the whole of it out on 61),
+  4.9 % iPad, 3.0 % computer; at the most 2.026 upright. Gate Sweep: sideways alone, 3.5 %, rim alone.
+  Banner Reversal: never out where it was played (iPad, computer).
+- THE KNIGHT stood in a mark of the lord's that lay out on 119 steps (the Pike Wall, upright), and on all 119
+  his nearest clear ground lay in the window.
+- THE LORD'S RING (8.00 L) was whole in the window on NO step on any of the four windows; the view shown on
+  the steps of its tells was 1.000 on the upright phone and 1.250 on the other three.
+- HOW LONG THIS RIDER TOOK (kept alive, a new save's start, no permanent rank; a figure of the rider, not of
+  the game's balance): the lord's fight came at tick 112,955 (upright), 132,209 (sideways, second seed),
+  93,644 (iPad), 166,489 (computer), against the 54,000 of a wave never held; the lord was killed after
+  78,341, 94,398 and 101,209 steps of its fight on three windows and stood yet after 191,672 on the sideways
+  phone. On the sideways phone's first seed the stronger Warlord of fight 0 stood from tick 18,000 to the cap
+  of 324,000 and the lord was not met.
+- THE RUNNER ON THE COMPUTER'S WINDOW: 100 % of 66 steps (one Caltrop Spill, seed 20261204, the first after
+  the bed's). WHY THE BED'S TWO SEEDS SHOWED NO TELL: the rider stood 9.41 to 15.98 L and 10.50 to 16.70 L
+  from the Runner (tenth to ninetieth of the fight's steps), never near enough for a card. On every window
+  the Runner got away with one or two tells played (66 or 132 steps): its cell is thin everywhere, and a
+  Knife Flick was measured on the upright phone alone.
+- LA1.4 ON THE UPRIGHT PHONE, the cap now twice the old: the Marksman of the first seed was still not killed
+  (144,000 steps), its share 77.3 % of 56,604 steps (J 63: 79.1 % of 25,474), the Tracking Burst out on
+  24.3 % of its marks' steps (J 63: 21.8 %); the Giant Charger (second seed) is now ridden to its death:
+  97.1 % of 5,070 (J 63: 96.9 % of 4,625, cut by the cap).
+
+NOT DONE: the measure reads the contract builder's lookOf and drops its own rider and the pick (220c1f14 is
+not in main); a number for the lord under a start with permanent ranks (bots/riders.ts says the expected
+rider's ranks at a later level are not built; the all-upgrades start is there and was not ridden); more than
+one or two tells of the Runner in a cell; no figure of the measure is held by a test.
+
+THE ROWS THAT MOVED (made by a script from the printed lines of /tmp/g127a.log and /tmp/g127b.log).
+
+ROW 1.
+
+| boss (level, fight) | window | seed | steps of its tells | whole inside | share | worst step | zoom on those steps | rider from the boss, 10th to 90th | the fight ended |
+|---|---|---|---|---|---|---|---|---|---|
+| Marksman (LA1.4 fight 0) | phone-upright | 20261202 | 56604 | 43759 | 77.3 % | tick 80954, Tracking Burst, out by 3.728 L at zoom 1.000 | 1.000 to 1.000 | 3.70 to 9.62 L | not killed in 144000 steps (the cap 144000) |
+| Marksman (LA1.4 fight 0) | phone-upright | 20261203 | 12798 | 8506 | 66.5 % | tick 33356, Tracking Burst, out by 3.324 L at zoom 1.000 | 1.000 to 1.000 | 3.93 to 9.89 L | killed at tick 41975 |
+| Runner (LA1.6 fight 0) | wide | 20261202 | 0 | 0 | - | none | - | - | not killed, the fight over at tick 14840 |
+| Runner (LA1.6 fight 0) | wide | 20261203 | 0 | 0 | - | none | - | - | not killed, the fight over at tick 14931 |
+| Runner (LA1.6 fight 0) | wide | 20261204 | 66 | 66 | 100.0 % | none lies out | 1.250 to 1.250 | 4.51 to 5.57 L | not killed, the fight over at tick 14917 |
+| Giant Charger (LA1.4 fight 1) | phone-upright | 20261202 | field_zoom_start 0.75 ; NOT MET: the ride ended at the cap of 144000 steps; the fights that stood: fight 0 from tick 12600; fight 0 still stood at the end after 144000 steps | | | | | | |
+| Giant Charger (LA1.4 fight 1) | phone-upright | 20261203 | 5070 | 4923 | 97.1 % | tick 69658, Wall Breaker, out by 1.532 L at zoom 1.000 | 1.000 to 1.000 | 3.41 to 5.20 L | killed at tick 73313 |
+| The lord (LA1.10 fight 2) | phone-upright | 20261202 | 19971 | 11243 | 56.3 % | tick 158045, Pike Wall, out by 9.532 L at zoom 1.000 | 1.000 to 1.000 | 3.78 to 10.38 L | killed at tick 191296 |
+| The lord (LA1.10 fight 2) | phone-sideways | 20261202 | field_zoom_start 0.75 ; NOT MET: the ride ended at the cap of 324000 steps; the fights that stood: fight 0 from tick 18000; fight 0 still stood at the end after 324000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | phone-sideways | 20261203 | 46883 | 40537 | 86.5 % | tick 254897, Gate Thrust, out by 3.199 L at zoom 1.250 | 1.250 to 1.250 | 3.77 to 10.56 L | not killed in 324000 steps (the cap 324000) |
+| The lord (LA1.10 fight 2) | ipad | 20261202 | 23782 | 23056 | 96.9 % | tick 181185, Last Gate, out by 1.801 L at zoom 1.250 | 1.250 to 1.250 | 4.62 to 10.50 L | killed at tick 188042 |
+| The lord (LA1.10 fight 2) | wide | 20261202 | 25665 | 24491 | 95.4 % | tick 209169, Gate Thrust, out by 1.899 L at zoom 1.250 | 1.250 to 1.250 | 4.09 to 9.84 L | killed at tick 267698 |
+
+THE RING.
+
+| boss | window | seed | radius | steps locked | the whole ring in the window | the most zoom to hold it | that view, L |
+|---|---|---|---|---|---|---|---|
+| Marksman (LA1.4 fight 0) | phone-upright | 20261202 | 6.00 L | 131221 | 1355 (1.0 %) | 1.933 | 23.64 x 51.22 |
+| Marksman (LA1.4 fight 0) | phone-upright | 20261203 | 6.00 L | 29255 | 159 (0.5 %) | 1.921 | 23.49 x 50.91 |
+| Runner (LA1.6 fight 0) | wide | 20261202 | 9.00 L | 2080 | 0 (0.0 %) | 3.195 | 76.68 x 43.13 |
+| Runner (LA1.6 fight 0) | wide | 20261203 | 9.00 L | 2151 | 0 (0.0 %) | 3.160 | 75.84 x 42.66 |
+| Runner (LA1.6 fight 0) | wide | 20261204 | 9.00 L | 2157 | 0 (0.0 %) | 3.120 | 74.88 x 42.12 |
+| Giant Charger (LA1.4 fight 1) | phone-upright | 20261203 | 6.00 L | 18558 | 102 (0.5 %) | 1.935 | 23.67 x 51.28 |
+| The lord (LA1.10 fight 2) | phone-upright | 20261202 | 8.00 L | 78234 | 0 (0.0 %) | 2.586 | 31.63 x 68.53 |
+| The lord (LA1.10 fight 2) | phone-sideways | 20261203 | 8.00 L | 191492 | 0 (0.0 %) | 3.759 | 99.61 x 45.97 |
+| The lord (LA1.10 fight 2) | ipad | 20261202 | 8.00 L | 94291 | 0 (0.0 %) | 2.563 | 53.26 x 39.96 |
+| The lord (LA1.10 fight 2) | wide | 20261202 | 8.00 L | 101102 | 0 (0.0 %) | 3.323 | 79.75 x 44.86 |
+
+ROW 2, every card of these that lay out on one step or more.
+
+| boss | card (mark, shape; at most) | window | seed | its marks' steps | not whole inside | the whole of it out | its middle out | its rim alone | mean share shown | the boss's body out | the knight stood in it (of the steps out) | his nearest clear ground in the window | zoom to hold: middle of the steps out | zoom to hold: the most | that view, L |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marksman | Fan Volley (no mark written, a capsule; 10.48 x 10.53 L) | phone-upright | 20261202 | 54330 | 3169 (5.8 %) | 0 | 0 | 3169 | 92.1 % | 123 | 150 | 150 | 1.096 | 1.416 | 17.32 x 37.52 |
+| Marksman | Fan Volley (no mark written, a capsule; 10.64 x 10.49 L) | phone-upright | 20261203 | 11190 | 1499 (13.4 %) | 0 | 0 | 1499 | 90.2 % | 0 | 92 | 92 | 1.141 | 1.421 | 17.38 x 37.66 |
+| Marksman | Tracking Burst (no mark written, a capsule; 10.60 x 10.59 L) | phone-upright | 20261202 | 65034 | 15823 (24.3 %) | 0 | 0 | 15823 | 87.0 % | 15211 | 2394 | 2394 | 1.136 | 1.610 | 19.69 x 42.66 |
+| Marksman | Tracking Burst (no mark written, a capsule; 9.44 x 10.55 L) | phone-upright | 20261203 | 15040 | 5360 (35.6 %) | 0 | 0 | 5360 | 84.8 % | 5289 | 863 | 863 | 1.197 | 1.457 | 17.82 x 38.61 |
+| Giant Charger | Giant Ram (lane, a box; 5.15 x 5.16 L) | phone-upright | 20261203 | 2844 | 8 (0.3 %) | 0 | 0 | 8 | 97.0 % | 0 | 0 | 0 | 1.020 | 1.048 | 12.82 x 27.77 |
+| Giant Charger | Wall Breaker (lane, a box; ring, a circle; 5.13 x 5.08 L) | phone-upright | 20261203 | 3756 | 145 (3.9 %) | 0 | 0 | 145 | 89.2 % | 63 | 0 | 0 | 1.064 | 1.251 | 15.30 x 33.15 |
+| The lord | Gate Sweep (no mark written, a sector; 4.38 x 4.38 L) | phone-sideways | 20261203 | 1650 | 58 (3.5 %) | 0 | 0 | 58 | 94.8 % | 0 | 0 | 0 | 1.310 | 1.453 | 38.50 x 17.77 |
+| The lord | Gate Thrust (lane, a box; 3.64 x 3.64 L) | phone-upright | 20261202 | 11817 | 2617 (22.1 %) | 318 | 395 | 1904 | 61.6 % | 2617 | 0 | 0 | 1.140 | 1.591 | 19.46 x 42.16 |
+| The lord | Gate Thrust (lane, a box; 3.64 x 3.64 L) | phone-sideways | 20261203 | 31473 | 5579 (17.7 %) | 0 | 2369 | 3210 | 57.0 % | 5579 | 0 | 0 | 1.738 | 2.258 | 59.84 x 27.62 |
+| The lord | Gate Thrust (lane, a box; 3.64 x 3.64 L) | ipad | 20261202 | 13959 | 597 (4.3 %) | 0 | 0 | 597 | 80.5 % | 597 | 0 | 0 | 1.423 | 1.512 | 31.42 x 23.57 |
+| The lord | Gate Thrust (lane, a box; 3.64 x 3.64 L) | wide | 20261202 | 15345 | 1087 (7.1 %) | 0 | 59 | 1028 | 77.3 % | 1087 | 0 | 0 | 1.450 | 1.707 | 40.97 x 23.04 |
+| The lord | Last Gate (lane, a box; 5.22 x 5.22 L) | phone-upright | 20261202 | 2436 | 693 (28.4 %) | 61 | 225 | 407 | 55.1 % | 693 | 0 | 0 | 1.302 | 2.026 | 24.78 x 53.69 |
+| The lord | Last Gate (lane, a box; 5.22 x 5.20 L) | ipad | 20261202 | 2610 | 129 (4.9 %) | 0 | 0 | 129 | 86.0 % | 129 | 0 | 0 | 1.382 | 1.643 | 34.14 x 25.61 |
+| The lord | Last Gate (lane, a box; 5.22 x 5.21 L) | wide | 20261202 | 2871 | 87 (3.0 %) | 0 | 0 | 87 | 86.3 % | 87 | 0 | 0 | 1.420 | 1.644 | 39.46 x 22.19 |
+| The lord | Pike Wall (stampede, a box; 6.95 x 0.80 L) | phone-upright | 20261202 | 10836 | 7366 (68.0 %) | 2719 | 2480 | 2167 | 31.1 % | 4160 | 119 | 119 | 1.738 | 2.559 | 31.30 x 67.81 |
+| The lord | Pike Wall (stampede, a box; 6.95 x 0.80 L) | phone-sideways | 20261203 | 27520 | 1418 (5.2 %) | 0 | 0 | 1418 | 76.6 % | 1418 | 0 | 0 | 1.308 | 1.363 | 36.12 x 16.67 |
+
+Never out, or out on some windows and never on these:
+- Runner, Caltrop Spill: phone-upright (330 steps, zoom to hold at most 0.872); phone-sideways (198 steps, zoom to hold at most 1.039); ipad (198 steps, zoom to hold at most 0.846); wide (132 steps, zoom to hold at most 1.121)
+- Runner, Knife Flick: phone-upright (198 steps, zoom to hold at most 0.748)
+- The lord, Banner Reversal: ipad (75 steps, zoom to hold at most 0.651); wide (75 steps, zoom to hold at most 0.760)
+- The lord, Gate Sweep: phone-upright (300 steps, zoom to hold at most 0.794); wide (150 steps, zoom to hold at most 0.710)
+- The lord, Pike Wall: ipad (14276 steps, zoom to hold at most 0.906); wide (14448 steps, zoom to hold at most 1.049)
+
 ## J 63: THE EVENT enemyHit SAYS A TICK OF A STATUS ON THE BOSS'S HITS; THE MEASURE'S ROWS 1 AND 2 (four windows, the lord, every tell that lies out, the ring) (Dec 6, 2026, 4:03 AM MT)
 
 HEAD OF THE CODE: agent/boss-39 54dd4bf8c6a6eb1e8c5cfc7d6262a39071ee1670, a merge of two parents (1ef47b79 and
