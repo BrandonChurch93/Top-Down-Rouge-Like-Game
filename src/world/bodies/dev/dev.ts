@@ -53,7 +53,7 @@ import type { Moment } from '../clip';
 import { PAINTED, bodyLines, furtherPictures, installBodies, plainLines } from '../index';
 import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
-import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, paintedAs, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
+import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, paintedAs, thawTimes, FLASHING_OFF, FLASHING_REDUCED, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FLASH, flashFrom, flashOf } from '../flash';
@@ -1280,6 +1280,17 @@ function bossHit(look: string, form: string, way: BossHit): { way: BossHit } {
   return { way };
 }
 function bossHitSaid(): string { return bossHitNote; }
+/**
+ * The word of the player's Flashing, handed to the page's scene as the app hands it (src/contracts/level-scene.ts,
+ * setFlashing: the scene's list and the painters' `sink.flashing`). 'on' takes the word back: the scene as the
+ * page shows it elsewhere, no word handed, which every painter reads as on. Answers false where the scene has no
+ * such word.
+ */
+function flashingIs(word: 'on' | 'reduced' | 'off'): boolean {
+  if (!scene.setFlashing) return false;
+  scene.setFlashing(word === 'on' ? null : word === 'reduced' ? FLASHING_REDUCED : FLASHING_OFF);
+  return true;
+}
 
 /** Where the living body `id` of the rules stands in the picture, in px, and its radius in px; null when it does not live. */
 function placeOf(id: number): { px: number; py: number; radiusPx: number; pxPerL: number; hp: number; tick: number } | null {
@@ -2124,7 +2135,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, fullestThrough, crowdNow,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, fullestThrough, crowdNow,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

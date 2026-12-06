@@ -35,10 +35,10 @@ import sheet as S
 
 OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'boss-flash')
 PROOF = os.path.join(HERE, 'proof')
-STEM = "Dusk Knight - A boss when hit, the capped pulse as built beside the whole white as it stood, each step of the thickest second of a fight"
+STEM = "Dusk Knight - A boss when hit, the capped pulse as built with Flashing on, reduced and off, beside the whole white as it stood, each step of the thickest second of a fight"
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 # what the measure stands on of the bodies' own: a change of it after the measure makes its test red (the flag and its rest are the scene's)
-SOURCES = ['src/world/bodies/plan.ts', 'src/world/bodies/index.ts']
+SOURCES = ['src/world/bodies/plan.ts', 'src/world/bodies/index.ts', 'src/world/bodies/big/index.ts']
 WHITE = 250        # a pixel is white where each of its three colours is this or more, of 255
 SEEN = 0.01        # the boss stands white in a frame where this share of his box is white
 CELL_RADII = 2     # a frame at 100 percent: this many of the boss's radii to each side of his ground point,
@@ -49,8 +49,12 @@ PAD, GAP = 8, 14
 GROUND, WORDS, TITLE, HIT, PICKED = (24, 24, 26), (236, 236, 236), (255, 222, 150), (255, 170, 60), (120, 200, 255)
 WAYS = {
     'built': "AS BUILT, THE CAPPED PULSE (Flashing on): while the scene's flag of a hit stands a boss wears the look Flashing `reduced` has (the white shape at the capped opacity of src/world/bodies/plan.ts, HIT_LOOK.reducedAlpha, his picture read through it)",
-    'white': "AS IT STOOD BEFORE THE RULING, THE WHOLE WHITE (the page's lever: the boss's painter asked by itself, not as a body of the form boss): his whole shape in white while the flag stands, as a regular and an elite still have it",
+    'white': "AS IT STOOD BEFORE THE RULING, THE WHOLE WHITE (Flashing on; the page's lever: the boss's painter asked by itself, not as a body of the form boss): his whole shape in white while the flag stands, as a regular and an elite still have it",
+    'reduced': "FLASHING REDUCED, as built and as before the ruling (the scene handed the word `reduced`): the capped pulse, for the tint's own time from the hit",
+    'off': "FLASHING OFF, as built and as before the ruling (the scene handed the word `off`): no flash is laid on him",
 }
+# the ways the game itself draws under a word of Flashing other than on: a shorter block, and no frame of them may be white
+WORDS_OF = ('reduced', 'off')
 
 
 def sha(path):
@@ -119,6 +123,19 @@ def main():
     # 2. the game's own way is white in no frame
     if any(stands['built']):
         sys.exit(f"STOPPED: as built the boss still stands white in the frames {[first + i for i in range(hz) if stands['built'][i]]}")
+    # 2b. nor is he white in any frame under reduced or off
+    for way in WORDS_OF:
+        if said['ways'][way]['flashing'] != way or said['ways'][way]['lever']['way'] != 'built':
+            sys.exit(f'STOPPED: {way}: the stills are not the game\'s own way under that word of Flashing')
+        if any(stands[way]):
+            sys.exit(f"STOPPED: under Flashing {way} the boss stands white in the frames {[first + i for i in range(hz) if stands[way][i]]}")
+    # 2c. off is another picture than on in a flagged frame (no flash is laid), and so than the whole white in each
+    if not any(flags[i] and not (pics['off'][i] == pics['built'][i]).all() for i in range(hz)):
+        sys.exit('STOPPED: Flashing off is the picture of Flashing on in every flagged frame')
+    if any(flags[i] and (pics['off'][i] == pics['white'][i]).all() for i in range(hz)):
+        sys.exit('STOPPED: Flashing off is the picture of the whole white in a flagged frame')
+    as_built = {way: sum(bool((pics[way][i] == pics['built'][i]).all()) for i in range(hz)) for way in WAYS}
+    as_built_flagged = {way: sum(bool((pics[way][i] == pics['built'][i]).all()) for i in range(hz) if flags[i]) for way in WAYS}
     spread = {way: [] for way in WAYS}
     for i in range(hz):
         same = bool((pics['built'][i] == pics['white'][i]).all())
@@ -136,7 +153,7 @@ def main():
     for way in WAYS:
         w = said['ways'][way]
         facts[way] = {
-            'lever': w['lever'], 'fightSteps': w['steps'], 'fightStepsFlagged': w['shown'], 'fightShare': round(w['share'], 4), 'fullestSecond': w['fullestSecond'],
+            'lever': w['lever'], 'flashing': w['flashing'], 'framesAsBuilt': as_built[way], 'flaggedFramesAsBuilt': as_built_flagged[way], 'fightSteps': w['steps'], 'fightStepsFlagged': w['shown'], 'fightShare': round(w['share'], 4), 'fullestSecond': w['fullestSecond'],
             'secondFlagged': sum(let[way]), 'secondFramesWhite': sum(stands[way]),
             'whiteShareMost': round(max(white[way]), 4), 'spreadInShapeLeast': round(min(spread[way]), 4), 'spreadInShapeMost': round(max(spread[way]), 4),
         }
@@ -155,7 +172,10 @@ def main():
     blocks = []
     for way in WAYS:
         f = facts[way]
-        head = label(f"{WAYS[way]}. MEASURED: a whole white shape in {f['secondFramesWhite']} of the {hz} frames of this second (the flag stands in {f['secondFlagged']}; through the whole fight on {f['fightStepsFlagged']} of {f['fightSteps']} steps, {100 * f['fightShare']:.1f} percent, at most {f['fullestSecond']} of {hz} in any one second). Inside his shape at the flagged frames the luminance spreads by {f['spreadInShapeLeast']:.3f} to {f['spreadInShapeMost']:.3f} (0 is a flat cutout).", width, TITLE, 17)
+        if way in WORDS_OF:
+            head = label(f"{WAYS[way]}. MEASURED: a whole white shape in {f['secondFramesWhite']} of the {hz} frames of this second (under this word the flag stands in {f['secondFlagged']} of them; through the whole fight on {f['fightStepsFlagged']} of {f['fightSteps']} steps, at most {f['fullestSecond']} of {hz} in any one second). The same picture as Flashing on as built, pixel for pixel, in {f['framesAsBuilt']} of the {hz} frames and in {f['flaggedFramesAsBuilt']} of the {sum(flags)} that on flags. In the frames on flags the luminance inside his shape spreads by {f['spreadInShapeLeast']:.3f} to {f['spreadInShapeMost']:.3f}.", width, TITLE, 17)
+        else:
+            head = label(f"{WAYS[way]}. MEASURED: a whole white shape in {f['secondFramesWhite']} of the {hz} frames of this second (the flag stands in {f['secondFlagged']}; through the whole fight on {f['fightStepsFlagged']} of {f['fightSteps']} steps, {100 * f['fightShare']:.1f} percent, at most {f['fullestSecond']} of {hz} in any one second). Inside his shape at the flagged frames the luminance spreads by {f['spreadInShapeLeast']:.3f} to {f['spreadInShapeMost']:.3f} (0 is a flat cutout).", width, TITLE, 17)
         strip = Image.new('RGB', (width, THUMB + 8), GROUND)
         d = ImageDraw.Draw(strip)
         step = width / hz
@@ -167,7 +187,7 @@ def main():
             if i in runs:
                 d.rectangle([x, THUMB + 5, x + THUMB - 1, THUMB + 7], fill=PICKED)
         rows = [head, label(f"THE WHOLE SECOND, {hz} frames left to right, each a small copy of the frame (orange under a frame: a hit not guarded lands at that step; blue: the frames of the first row below)", width), strip]
-        for name, picks in ((f"{SHOWN} STEPS ONE AFTER ANOTHER about the first flash of the second, at 100 percent (steps {first + runs[0]} to {first + runs[-1]})", runs), (f"EVERY {hz // SHOWN}TH STEP of the second, at 100 percent: what a clip sampled evenly holds", even)):
+        for name, picks in ((f"{SHOWN} STEPS ONE AFTER ANOTHER about the first flash of the second under on, at 100 percent (steps {first + runs[0]} to {first + runs[-1]})", runs), (f"EVERY {hz // SHOWN}TH STEP of the second, at 100 percent: what a clip sampled evenly holds", even))[:1 if way in WORDS_OF else 2]:
             row = Image.new('RGB', (width, tall), GROUND)
             for n, i in enumerate(picks):
                 row.paste(Image.fromarray(pics[way][i][top:top + tall, off:off + side]), (n * (side + PAD), 0))
@@ -177,16 +197,16 @@ def main():
     framed = Image.new('RGB', (body.width + 2 * GAP, body.height + 2 * GAP), GROUND)
     framed.paste(body, (GAP, GAP))
 
-    b, w = facts['built'], facts['white']
+    b, w, r, o = facts['built'], facts['white'], facts['reduced'], facts['off']
     lines = [
-        f"THE REAL LEVEL (the lead's row of Dec 6, 2026, 2:14 PM MT, and ruling of 3:36 PM MT): land 1 as the game draws it, the stored ride {said['fight']['ride']} played step for step, {said['window']} {said['width']}x{said['height']} at {box['pxPerL']:.2f} px a L, Flashing on. FOUND BY THE RULES ALONE: the boss hit most is {fight['body']} (id {fight['id']}): {fight['hits']} hits not guarded from step {fight['first']} to {fight['last']} ({(fight['last'] - fight['first']) / hz:.1f} s, {fight['hits'] / ((fight['last'] - fight['first']) / hz):.2f} a second); its thickest second begins at step {first} and holds {fight['thick']['hits']} hits.",
+        f"THE REAL LEVEL (the lead's row of Dec 6, 2026, 2:14 PM MT, and ruling of 3:36 PM MT): land 1 as the game draws it, the stored ride {said['fight']['ride']} played step for step, {said['window']} {said['width']}x{said['height']} at {box['pxPerL']:.2f} px a L, the word of Flashing handed to the scene as the app hands it. FOUND BY THE RULES ALONE: the boss hit most is {fight['body']} (id {fight['id']}): {fight['hits']} hits not guarded from step {fight['first']} to {fight['last']} ({(fight['last'] - fight['first']) / hz:.1f} s, {fight['hits'] / ((fight['last'] - fight['first']) / hz):.2f} a second); its thickest second begins at step {first} and holds {fight['thick']['hits']} hits.",
         f"THE FLAG, MEASURED (the scene's, unchanged): a hit is flagged on {flag['flagged']} of the fight's {flag['steps']} steps ({100 * flag['share']:.1f} percent): {flag['flashes']} flashes, each {flag['flashStepsLeast']} to {flag['flashStepsMost']} steps long, never begun less than {flag['startToStartLeast']} steps after the last; the fullest second holds {flag['fullestSecond']['flagged']} flagged steps of {hz}. THE PLAN: `HitFlash` lasts {views['HitFlash_s']['value']} s (game-plan/GAME-PLAN-settings.md l.97; ENEMIES-animation.md l.87 and l.112), {round(views['HitFlash_s']['value'] * hz)} steps of the rules' {hz} a second; no line of it says whether a new hit starts it again.",
-        f"BUILT ON THE LEAD'S RULING, a working value Brandon may change: on a body of the form boss alone (a lord's body carries that form too), with Flashing on, the capped pulse Flashing `reduced` has; a regular and an elite keep the whole white of the plan. MEASURED on the {hz} stills of the thickest second: AS BUILT the boss is a whole white shape in {b['secondFramesWhite']} frames and his picture is read in each of the {b['secondFlagged']} flagged ones; AS IT STOOD he was a whole white shape in exactly those {w['secondFramesWhite']}, white over up to {100 * w['whiteShareMost']:.1f} percent of his box. The two ways are one picture in every frame without a flag.",
+        f"BUILT ON THE LEAD'S RULING, a working value Brandon may change: on a body of the form boss alone (a lord's body carries that form too), with Flashing on, the capped pulse Flashing `reduced` has; a regular and an elite keep the whole white of the plan. MEASURED on the {hz} stills of the thickest second: AS BUILT the boss is a whole white shape in {b['secondFramesWhite']} frames and his picture is read in each of the {b['secondFlagged']} flagged ones; AS IT STOOD he was a whole white shape in exactly those {w['secondFramesWhite']}, white over up to {100 * w['whiteShareMost']:.1f} percent of his box. The two ways are one picture in every frame without a flag. UNDER REDUCED AND OFF, which the ruling does not touch, he is a whole white shape in {r['secondFramesWhite']} and {o['secondFramesWhite']} frames; reduced is on's picture as built in {r['framesAsBuilt']} of the {hz} frames, off in {o['framesAsBuilt']}.",
         "WHAT A FRESH EYE WOULD FAULT as built, by the kinds of kit/FAULTS.md (the painter's word, no measure): `flicker or pop`, milder: a pale wash comes and goes on him as often as the white did, three frames at a time. In these frames the knight on his horse stands over the boss, so part of his shape is hidden by the knight in both ways alike.",
-        "THE SHEET'S FLOOR is land 1's painted floor as the game draws it. The script stops where the white frames of the lever are not the flagged frames, where the two ways differ in a frame with no flag, where the boss is white in a frame as built, or where a flagged frame as built is the whole white's. No comparison set holds an approved key of a boss at a hit: no picture here carries a number of the look.",
+        "THE SHEET'S FLOOR is land 1's painted floor as the game draws it. The script stops where the white frames of the lever are not the flagged frames, where the two ways differ in a frame with no flag, where the boss is white in a frame as built or under reduced or off, where a flagged frame as built is the whole white's, or where off is on's picture in every flagged frame. No comparison set holds an approved key of a boss at a hit: no picture here carries a number of the look.",
         STATUS,
     ]
-    out = S.legend(framed, "A BOSS WHEN HIT: the capped pulse as built beside the whole white as it stood, every step of the thickest second of a fight in the real level, upright phone", lines)
+    out = S.legend(framed, "A BOSS WHEN HIT: the capped pulse as built with Flashing on, reduced and off, beside the whole white as it stood, every step of the thickest second of a fight in the real level, upright phone", lines)
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
         if f.startswith(STEM):

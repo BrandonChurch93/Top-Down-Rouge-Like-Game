@@ -35,8 +35,12 @@ const WINDOW = typeof a.window === 'string' ? a.window : 'phoneUpright';
 const BOSS = 'boss';
 /** The box kept round the boss, in his body's radii each way. The page's own, no number of the game. */
 const BOX_RADII = 3;
-/** The ways drawn: the game's own (the capped pulse on a boss) and the page's lever (dev.ts, bossHit: the whole white as it stood before). */
-const WAYS = ['built', 'white'];
+/**
+ * The ways drawn, each with the word of Flashing the scene is handed (dev.ts, flashingIs) and the page's lever
+ * (dev.ts, bossHit): the game's own under on (the capped pulse on a boss), the whole white as it stood before
+ * (the lever, under on), and the game's own under reduced and under off.
+ */
+const WAYS = [{ way: 'built', word: 'on', lever: 'built' }, { way: 'white', word: 'on', lever: 'white' }, { way: 'reduced', word: 'reduced', lever: 'built' }, { way: 'off', word: 'off', lever: 'built' }];
 const setting = (name) => JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8'))[name].value;
 const HZ = setting('sim_step_hz');
 
@@ -133,10 +137,11 @@ try {
   // 2. THE PICTURE, every step of the thickest second, the game's own way and the page's lever (dev.ts, bossHit)
   facts.ways = {};
   let box = null;
-  for (const way of WAYS) {
+  for (const { way, word, lever: asked } of WAYS) {
     await page.evaluate((f) => window.bodiesDev.startReplay(f), file);
+    if (!(await page.evaluate((w) => window.bodiesDev.flashingIs(w), word))) throw new Error('the page\'s scene takes no word of Flashing');
     await page.evaluate((n) => window.bodiesDev.replayTo(n), fight.first - 1);
-    const lever = await page.evaluate(([look, form, w]) => window.bodiesDev.bossHit(look, form, w), [fight.body, BOSS, way]);
+    const lever = await page.evaluate(([look, form, w]) => window.bodiesDev.bossHit(look, form, w), [fight.body, BOSS, asked]);
     // the lever sees every step of the fight before the second
     await page.evaluate(([n, look, form]) => window.bodiesDev.flagsThrough(n, look, form).to, [fight.thick.from - 1, fight.body, BOSS]);
     const stills = [];
@@ -159,9 +164,10 @@ try {
     let full = 0;
     for (let i = 0; i + HZ <= let_.length; i++) full = Math.max(full, [...let_.slice(i, i + HZ)].filter((c) => c === '1').length);
     const inSecond = let_.slice(fight.thick.from - fight.first, fight.thick.from - fight.first + HZ);
-    facts.ways[way] = { lever, steps: let_.length, shown, share: shown / let_.length, fullestSecond: full, theSecond: inSecond, stills };
+    facts.ways[way] = { lever, flashing: word, steps: let_.length, shown, share: shown / let_.length, fullestSecond: full, theSecond: inSecond, stills };
     console.log(`bodies boss flash: ${way}: the flag of a hit stands on ${shown} of ${let_.length} steps of the fight (${(100 * shown / let_.length).toFixed(1)} percent), at most ${full} of ${HZ} in a second; the thickest second: ${inSecond}`);
     await page.evaluate(([look, form]) => window.bodiesDev.bossHit(look, form, 'built'), [fight.body, BOSS]);
+    await page.evaluate(() => window.bodiesDev.flashingIs('on'));
   }
   facts.box = box;
   if (errors.length) { failed = true; console.error(`bodies boss flash: the page said: ${errors.join(' | ')}`); }

@@ -17,20 +17,22 @@ import { ticksOf } from '../../../src/sim/contract/ticks';
 
 type Way = {
   lever: { way: string }; fightSteps: number; fightStepsFlagged: number; fightShare: number; fullestSecond: number;
+  flashing: string; framesAsBuilt: number; flaggedFramesAsBuilt: number;
   secondFlagged: number; secondFramesWhite: number; whiteShareMost: number; spreadInShapeLeast: number; spreadInShapeMost: number;
 };
 const M = JSON.parse(readFileSync(resolve('assets-src/body-common/proof/boss-flash.json'), 'utf8')) as {
   tree: string; sources: Record<string, string>; ride: string; window: string; stepHz: number;
   boss: { id: number; body: string; hits: number; first: number; last: number; thickFrom: number; thickHits: number };
   flag: { steps: number; flagged: number; plain: number; notListed: number; flashes: number; flashStepsLeast: number; flashStepsMost: number; startToStartLeast: number; share: number; fullestSecond: number };
-  plan: Record<string, number>; theSecond: Record<'built' | 'white', string>; ways: Record<'built' | 'white', Way>; sheet: string;
+  plan: Record<string, number>; theSecond: Record<'built' | 'white' | 'reduced' | 'off', string>; ways: Record<'built' | 'white' | 'reduced' | 'off', Way>; sheet: string;
 };
 const HZ = settingNumber('sim_step_hz');
 const count = (s: string): number => [...s].filter((c) => c === '1').length;
 
 describe('A BOSS WHEN HIT, THE CAPPED PULSE AND THE WHOLE WHITE MEASURED IN THE REAL LEVEL (assets-src/body-common/proof/boss-flash.json)', () => {
-  it('the measure is of this look: the bodies\' plan and their lines have not changed since (else: boss-flash.mjs and boss-flash-proof.py again), on a tree with no uncommitted file', () => {
-    expect(Object.keys(M.sources)).toEqual(['src/world/bodies/plan.ts', 'src/world/bodies/index.ts']);
+  it('the measure is of this look: the bodies\' plan, their lines and the great bodies\' door have not changed since (else: boss-flash.mjs and boss-flash-proof.py again), on a tree with no uncommitted file', () => {
+    // the bodies' plan and lines, and the great bodies' door, which names the boss of this fight last (big/index.ts, installBig)
+    expect(Object.keys(M.sources)).toEqual(['src/world/bodies/plan.ts', 'src/world/bodies/index.ts', 'src/world/bodies/big/index.ts']);
     for (const [path, sum] of Object.entries(M.sources)) {
       expect(`${path} ${createHash('sha256').update(readFileSync(resolve(path))).digest('hex')}`).toBe(`${path} ${sum}`);
     }
@@ -83,5 +85,25 @@ describe('A BOSS WHEN HIT, THE CAPPED PULSE AND THE WHOLE WHITE MEASURED IN THE 
     expect(M.ways.built.secondFramesWhite).toBe(0);
     expect(M.ways.built.whiteShareMost).toBeLessThan(M.ways.white.whiteShareMost);
     expect(M.ways.built.spreadInShapeLeast).toBeGreaterThan(0);
+    expect(M.ways.built.flashing).toBe('on');
+    expect(M.ways.white.flashing).toBe('on');
+    expect(M.ways.built.framesAsBuilt).toBe(HZ);
+    // the whole white is the built picture in every frame with no flag and in none with one
+    expect(M.ways.white.framesAsBuilt).toBe(HZ - count(M.theSecond.white));
+    expect(M.ways.white.flaggedFramesAsBuilt).toBe(0);
+  });
+
+  it('FLASHING REDUCED AND OFF, the game\'s own way under the word the scene is handed: no frame white under either, and off lays no flash where on does', () => {
+    for (const word of ['reduced', 'off'] as const) {
+      expect(M.ways[word].lever.way).toBe('built');
+      expect(M.ways[word].flashing).toBe(word);
+      expect(M.ways[word].fightSteps).toBe(M.flag.steps);
+      expect(M.ways[word].secondFramesWhite).toBe(0);
+      expect(M.ways[word].secondFlagged).toBe(count(M.theSecond[word]));
+    }
+    // off: another picture than on in a frame on flags
+    expect(M.ways.off.flaggedFramesAsBuilt).toBeLessThan(count(M.theSecond.built));
+    // more of his picture is left inside his shape under off than under the capped pulse
+    expect(M.ways.off.spreadInShapeMost).toBeGreaterThan(M.ways.built.spreadInShapeMost);
   });
 });
