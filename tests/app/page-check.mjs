@@ -2885,16 +2885,25 @@ try {
           `${name}: net: (3) the other family's files were asked at the turn (${before} asks) and are asked again on a slowing clock: over ${PICTURES} more pictures no file is asked more than ${most} times (a doubling clock asks at most ${MOST_ASKS} times)`);
         // The net back: the files come at the clock's next asking, and the ride takes the window's family.
         const reachedAgain = await p.cut(false);
-        const took = await p.run(async ([family, limit]) => {
+        /** The hands answered at most before the 30 steps: a check's patience, no number of the game. */
+        const HANDS_MOST = 8;
+        const took = await p.run(async ([family, limit, most]) => {
           const g = window.game;
           let n = 0;
           for (; n < limit && g.layout().family !== family; n++) { g.advance(1); await g.draw(); }
           if (g.screen().id === 'pause') g.pressControl('run.pause.resume');
+          // A hand of Level Up that stands at the turn is answered first (no step of the world runs under a hand:
+          // the trial head b3531f06 earned its level at step 935 here, and the 30 steps then moved no tick; the
+          // lead's order of Dec 6, 2026, 2:05 AM MT: "a hand that stands is answered, then the 30 steps"). The hand
+          // takes no press before its cards have stood their moment (card_input_delay_s, the game's own number).
+          const deaf = Math.ceil(g.core.data.number('card_input_delay_s') * g.core.data.stepHz);
+          let hands = 0;
+          for (; hands < most && g.screen().id === 'level_up'; hands++) { g.advance(deaf + 1); g.pressControl('card:0'); g.advance(2); await g.draw(); }
           const from = g.state().clock.tick;
           g.advance(30);
           await g.draw();
-          return { pictures: n, family: g.layout().family, ticks: [from, g.state().clock.tick], laid: g.laid() };
-        }, [other, CHUNK * 8]);
+          return { pictures: n, family: g.layout().family, hands, ticks: [from, g.state().clock.tick], laid: g.laid() };
+        }, [other, CHUNK * 8, HANDS_MOST]);
         say(reachedAgain === true && took.family === other && took.ticks?.[1] > took.ticks?.[0] && took.laid !== null,
           `${name}: net: (2) with the net back the files come at the clock's next asking, the ride takes the family ${other} and goes on: ${JSON.stringify(took)}`);
       } else {
