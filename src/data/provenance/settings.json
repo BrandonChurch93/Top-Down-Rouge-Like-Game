@@ -11414,6 +11414,39 @@
     "source": "table",
     "tableLine": 9
   },
+  "results_dim_s": {
+    "file": "kit/addenda/043-a-results-screen-rises.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 16
+    }
+  },
+  "results_panel_s": {
+    "file": "kit/addenda/043-a-results-screen-rises.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 16
+    }
+  },
+  "results_reduce_motion_fade_s": {
+    "file": "kit/addenda/043-a-results-screen-rises.md",
+    "heading": "## The settings",
+    "line": 13,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 16
+    }
+  },
   "revive_aura_across_L": {
     "file": "game-plan/LEAD-RULINGS.md",
     "line": 658,

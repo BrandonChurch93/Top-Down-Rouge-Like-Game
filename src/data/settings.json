@@ -5783,6 +5783,27 @@
       "Rank 5": 40
     }
   },
+  "results_dim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 s",
+    "unitInValue": "s",
+    "value": 0.25
+  },
+  "results_panel_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.30 s",
+    "unitInValue": "s",
+    "value": 0.3
+  },
+  "results_reduce_motion_fade_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15 s",
+    "unitInValue": "s",
+    "value": 0.15
+  },
   "revive_aura_across_L": {
     "kind": "number",
     "parsed": true,

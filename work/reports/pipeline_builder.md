@@ -2,6 +2,39 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 11:23 AM MT: DV-T53k, THE T53 HAND-IN: main 7e5612b0 (round T52 landed) and the lead's head of addenda 042 and 043 merged in; THE THREE SETTINGS OF ADDENDUM 043, RED FIRST; THE DATA SET MOVES to 24c5e931
+
+src/data/MANIFEST.json MOVED. Data set 24c5e9318fd13985ad20f2c309c146836ef51f9a9a81809f97af5bb84e2da6fe (before: de035cc18080cfb57d9adc65008cc0a5c0430f35b69ea288c248c359568ff364; the first move since 9246b39c). Settings 1,353 (were 1,350); strings 813, unmoved.
+
+THE MERGES (merge, no rebase, no force; fetched first; each merge commit carries the trailer):
+- origin/main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee into agent/data-views: no clash (65e46c57). work/PICKS.md came with main, no line of it mine.
+- origin/lead/addenda-043 a1e2811a0d9869d06a774b28d01fa060acc06074, the head the lead's mail of 11:16 AM MT names (addendum 042's commit c07f89c7 is its parent): no clash (a6435e0c). It brought kit/addenda/042, 043 and two lines of the README, byte for byte, and no other path.
+
+THE NEW ADDENDA, each read for a setting:
+- 042 (no hurt at a level's start before the knight first steers): NONE, no row. Its own words: "None new and none moved." It reads `teach_ride_caption_s`, which stands in the plan (game-plan/SCREENS-run.md; MEASURED in the made data: 5.0 s, owner line 12, with line 69 among the sentences that agree) and is read from there as before.
+- 043 (a results screen rises): THREE settings, one row of `pipeline/addenda.where.tsv` for its heading "## The settings": `results_dim_s` = 0.25 s (l.11), `results_panel_s` = 0.30 s (l.12), `results_reduce_motion_fade_s` = 0.15 s (l.13); each a number with its unit s in the value; additive (21 lines added to settings.json, none changed; MEASURED by the diff).
+
+RED FIRST (MEASURED): the merged head's own `npm run data` first, 11:17:48 to 11:18:22 AM MT: exit 0, 252 passed, 0 differing, data set de035cc1 (the base stands). Then `tests/data/results-settings.test.ts` alone, 11:18:30 to 11:18:33 AM MT: 2 of 3 failed ("the one row of pipeline/addenda.where.tsv that names addendum 043: expected [] to have a length of 1"); the third had passed on an empty list, so it was given its own "more than none" and the file failed again whole with the row written and the data not yet made. Then the row and `npm run data`: green (below).
+
+MEASURED on the merged head with the row, alone on the machine (the list of running tsc, vitest, vite, npm and git was empty before each; one shell waited on the status file beside the second and ran nothing):
+- `npm run data`, 11:18:47 to 11:19:20 AM MT: exit 0; 252 node tests passed, 0 failed; settings that differ from the plan plus the overrides: 0; data set 24c5e931…a6fe.
+- my own list, 11:19:36 to 11:20:45 AM MT: `npm run data:check` 0; `node tools/plan-values.mjs --check` 0; `npx tsc --noEmit` 0; vitest (tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts) 78 files, 365 passed, 0 failed, 0 skipped; `npm run build` 0.
+- after the last rows and the README: `npm run data:check` 0 (99 files); the 6 node tests of the readings; `node src/app/doorways/touch-wordings.mjs --check` 0 (text.json did not move).
+- NOT RUN: the whole npm test (the lead's order of 3:36 AM); the whole page check.
+
+THE LIST ON THE LANDED TREE, SAID BACK AS MEASURED (the lead's word of 10:29 AM MT):
+- THE 2 MOVED STAND: `bar_lift_pose_steps` and `bar_lift_ease_steps` at src/scenes/level/kinds.ts l.1018 and l.1019, typed, as their rows say.
+- THE 6 level_up NAMES ARE PLACED: `level_up_choice_lift_from_s`, `level_up_choice_lift_s`, `level_up_heading_from_s`, `level_up_heading_s`, `level_up_heading_scales`, `level_up_reduce_motion_fade_s` are named in src/app/hand-moment/data.ts and stage.ts and are in no part of the unplaced list.
+- the unplaced are 130 (45 by no file, 40 in the record alone, 45 in a view alone): the 133, less those 6, and the 3 of addendum 043. All 130 have a row, all 130 stand, 0 moved, 0 gone. Kinds: 33 read unseen / 21 under another name / 34 the model's, a test's or a tool's / 4 rules of words / 4 typed / 5 by a pick or with no effect / 29 not built / 0 asked. The three of 043 are rows "not built" on the apps builder's word (STATED, 10:50 AM MT: the page does not give the fact yet).
+
+AN OWNER'S ANSWER (STATED by him): the packs' builder, 11:13 AM MT: f1d5f93b63aedf5ab2a93acbe1cc8c0f0676445c on agent/packs-t53: tests/doorways/picture-forecast.test.ts reads the danger line as `picture_memory_danger_MB` of settings.json and the tripwire as `TRIPWIRE.mb` of src/app/doorways/picture-memory.mjs; no 300 and no 290 typed in the file's code; it rides his T53 hand-in. Not read by me on his head.
+
+A STAMP OF MINE CORRECTED: my two mails about the three settings say "10:52 AM MT (clock read)"; the clock was read at 10:50:26 and at 10:52:05, not at their sending. The block of 10:52 AM below is mended in its one line.
+
+FILES: pipeline/addenda.where.tsv (1 row), pipeline/README.md (1 paragraph), pipeline/settings-unread.read.tsv (3 rows), tests/data/results-settings.test.ts (new, 3 tests, each with its named 60,000 ms), tests/data/addendum-list.ts (one comment line), src/data/ (MANIFEST.json, settings.json, settings.ts, provenance/settings.json; made by the script). PICKS: 0 new.
+
+NOT DONE: the readers of the three (the apps builder's page, the second screens helper's binder; told the names and the sha); the scene builder's four lines (mailed after this hand-in); NARROW and REST_STRENGTH (the apps builder's list); the older rows named in the blocks below, unchanged.
+
 ## Dec 6, 2026, 10:52 AM MT: DV-T53j, TWO OWNERS' ANSWERS INTO THE ROWS (not found 2 to 0, not built 24 to 26), AND THE APPS BUILDER'S THREE SETTINGS ASKED OF THE LEAD AS AN ADDENDUM
 
 OWNERS' ANSWERS (STATED by them; the two rows of `pipeline/settings-unread.read.tsv` written anew, kind asked to unbuilt):
@@ -11,7 +44,7 @@ MEASURED after the two rows: 6 of 6 node tests of the readings; the list: 127 ro
 
 THE APPS BUILDER'S ASK (10:50 AM MT): three settings for the lead's ruling to G2 of 9:32 AM MT (Defeat and Victory do not rise: the dim eases in over 0.25 s, the panel settles over 0.3 s, under Reduce Motion both a plain fade of 0.15 s).
 - MEASURED by search (game-plan/, kit/addenda/ on main fe55e8f6 and trial/t52 ccf2bd12, src/data/settings.json): no line of the plan and no addendum holds the three; 041 is the newest addendum. `level_up_dim_s`, `level_up_reduce_motion_fade_s` (037) and `chest_reduce_motion_fade_s` (030) are other screens' settings and are not borrowed.
-- DECISION (what, why, where): no row written. A setting stands on a line a view can name, and a ruling in a mail is none ("a word no line of the plan gives stays out of settings.json"); an addendum is the lead's file. Asked of the lead at 10:52 AM MT with my pick: addendum 042 with `results_dim_s` = 0.25 s, `results_panel_s` = 0.30 s, `results_reduce_motion_fade_s` = 0.15 s (the apps builder's own names, one set for both screens), read by three rows of `pipeline/addenda.where.tsv`, red first, the data set moving once. The apps builder was told the names and that no sha stands yet.
+- DECISION (what, why, where): no row written. A setting stands on a line a view can name, and a ruling in a mail is none ("a word no line of the plan gives stays out of settings.json"); an addendum is the lead's file. Asked of the lead between 10:50:26 and 10:52:05 AM MT by my clock (CORRECTED at 11:21 AM MT: the two mails say "10:52 AM MT (clock read)" and the clock was not read at their sending) with my pick: addendum 042 with `results_dim_s` = 0.25 s, `results_panel_s` = 0.30 s, `results_reduce_motion_fade_s` = 0.15 s (the apps builder's own names, one set for both screens), read by three rows of `pipeline/addenda.where.tsv`, red first, the data set moving once. The apps builder was told the names and that no sha stands yet.
 
 NOT DONE: the three rows (they wait for 042); the merge of main and the scene builder's four lines (at the landing). Answers still out: the packs' builder (the typed 300); the apps' builder says NARROW and REST_STRENGTH are on his list after the landing.
 
