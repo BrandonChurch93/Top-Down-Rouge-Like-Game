@@ -3,6 +3,7 @@
 // the app must keep. Pure: no page, no clock of the machine.
 import type { SimEvent, State, Tick } from '../sim/contract/index';
 import type { LessonFacts } from './binders/teach_captions';
+import type { HandMomentNow } from './hand-moment';
 import type { RunUi } from './flow';
 
 /**
@@ -50,6 +51,14 @@ export interface RunFacts {
    * stands, is not the game's own.
    */
   selfPause?: { seconds: number; tick: Tick } | null;
+  /**
+   * THE LEVEL UP MOMENT (kit/addenda/037, rule 9: "The moment ... is the app's ... The app counts the moment
+   * in the steps of the page's loop"): the frame of the open hand's moment, every part's share on it
+   * (./hand-moment.ts). The app's alone (src/app/core.ts): no state of the rules, in no save. Null or absent:
+   * no hand is open, or the app counts no moment (a still's page, a state bound by hand), and an open hand
+   * is drawn at rest, whole, as its layout holds it.
+   */
+  handMoment?: HandMomentNow | null;
 }
 export type RunUiFacts = RunUi & RunFacts;
 

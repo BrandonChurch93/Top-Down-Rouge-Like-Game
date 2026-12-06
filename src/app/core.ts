@@ -102,6 +102,16 @@ export interface CoreOptions {
    * Absent (Node, a tool): every family's layouts are held.
    */
   forms?: ((family: Family, textPct: number, now: boolean) => FormsState) | null;
+  /**
+   * Whether this core counts the Level Up moment (kit/addenda/037, rule 9: "The app counts the moment in the
+   * steps of the page's loop"; src/app/hand-moment): a call of `step` may then be a step of the moment that
+   * calls no step of the rules, and `RunFacts.handMoment` says the frame.
+   * PICK (rule 9: "In capture mode a still is taken at a moment's end, so no stored still depends on a time";
+   * no line says which makers of a core count it): the page that runs by its own loop gives the word
+   * (src/app/game.ts); absent, none is counted: a hand stands at rest and a call of `step` is a step of the
+   * rules, as before the moment (a still's page, a tool, a test that counts the rules' steps).
+   */
+  handMoment?: boolean;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
