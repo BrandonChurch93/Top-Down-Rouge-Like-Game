@@ -2,6 +2,19 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## T51's second and third heads, my folder's tests on them: green (Dec 6, 2026, 6:14 AM MT); no code of mine changed, no rev
+
+Asked by the lead at 6:06 AM (second head) and 6:07 AM (third head: stop, begin again). Each head laid detached in my own clone, then my branch laid back; each run alone. My folder's files on both heads are those of 59e286af (git diff, 0 lines).
+
+THIRD HEAD origin trial/t51c ebe45feb9a429af5d879d4f8982cd0c675acf792, tree d01f2a86cc81c353ff029bbb73a707a4fc19a144 (MEASURED by git rev-parse; two files differ from the second head, src/ui/binders/results.ts and tests/ui/binders/results-ring-rows.test.ts). MEASURED 6:08 to 6:14 AM:
+- tests/sim/enemies/elites at the data's field_zoom_start 0.75: 49 files, 2,542 passed, 0 failed, 1 skipped, 29 s.
+- the same with the start laid 1.00 over src/data/settings.json (committed nowhere, put back, tree clean): 49 files, 2,540 passed, 0 failed, 1 skipped, 28 s.
+- the quick list (as on the first head): 236 files, 5,722 passed, 0 failed, 1 skipped, 271 s under a limit of 295 s of my own shell.
+
+SECOND HEAD origin trial/t51b f009e439cdb2571cb7eb4a32e594b95fdc5c91ea, tree fdac4e90e8b1ab469b68b13f68a6e339fa6c15d2. MEASURED 6:06 to 6:07 AM: the folder 2,542 passed, 0 failed, 1 skipped at 0.75 and 2,540 passed, 0 failed, 1 skipped at 1.00. Its quick list was stopped unfinished at 6:08 AM by the lead's word and is thrown away.
+
+NOT RUN on either head: tsc, the build, the whole npm test, the stored rides, plan-values --check. Disk 5.7 GB free after.
+
 ## The Chime Caller's thread: where the two places are read, mailed to the effects painter (Dec 6, 2026, 5:08 AM MT); no code changed, no new field of the contract needed
 
 By the lead's ruling of 5:06 AM (ENEMIES-elites.md l.541 is the effects painter's row, Phase 3 look list; I change nothing). Mailed to /root/effects_painter, low, 5:08 AM:
