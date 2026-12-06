@@ -87,7 +87,7 @@ function engine(budget: SoundBudget = MADE) {
 const once = CUE_IDS.filter((cue) => !isLoop(cue) && !CUT_CUES.includes(cue));
 const where = (test: (facts: CueFacts) => boolean): string[] => once.filter((cue) => test(factsOf(cue)));
 /** The cues played once of a group of priority that no cap of a kind holds: only the cap of all the effects does. */
-const plainOf = (group: PriorityGroup): string[] => where((facts) => facts.group === group && facts.same === null && facts.effect && !facts.hurt && !facts.gem && !facts.mount);
+const plainOf = (group: PriorityGroup): string[] => where((facts) => facts.group === group && facts.same === null && facts.effect && !facts.hurt && !facts.gem && !facts.mount && !facts.flood);
 
 const weapons = where((facts) => facts.same === 'weapon');
 const families = where((facts) => facts.same === 'enemy');
@@ -95,6 +95,7 @@ const presses = where((facts) => facts.same === 'interface');
 const hits = where((facts) => facts.same === 'hit');
 const hurts = where((facts) => facts.hurt);
 const gems = where((facts) => facts.gem);
+const floods = where((facts) => facts.flood);
 const mounts = where((facts) => facts.mount);
 const lords = plainOf('elites, bosses and lords');
 const rewards = plainOf('rewards');
@@ -274,6 +275,72 @@ describe('the gem tick', () => {
     expect(sound.fire(cue)).toBe(true);
     context.currentTime = NOW_S + BETWEEN_S;
     expect(sound.fire(cue)).toBe(true);
+  });
+});
+
+describe('a flood of gems is one sound (game-plan/SOUND.md l.170)', () => {
+  it('the flood is one row of the list: a pickup\'s, played once, no gem tick, and its row says many gems reach the knight', () => {
+    expect(floods.length).toBe([floods[0]].length);
+    const cue = floods[0]!;
+    const facts = factsOf(cue);
+    expect(facts.gem).toBe(false);
+    expect(facts.group).toBe(factsOf(gems[0]!).group);
+    expect(isLoop(cue)).toBe(false);
+    expect(String(soundCues[cue as keyof typeof soundCues]?.plays_when)).toMatch(/many gems reach the knight/i);
+    for (const other of CUE_IDS) if (other !== cue) expect(factsOf(other).flood, other).toBe(false);
+    console.log(`sound budget, the flood of gems: ${floods.join(' ')}; the gem ticks it holds: ${gems.join(' ')}`);
+  });
+
+  it('while the flood sounds no gem tick starts a voice, however long after the last tick', () => {
+    const { later, sounding } = engine();
+    expect(later(floods[0]!)).toBe(true);
+    for (const cue of gems) expect(later(cue), cue).toBe(false);
+    expect(sounding()).toEqual([floods[0]]);
+  });
+
+  it('when the flood has played out the ticks sound again', () => {
+    const { later, context, playOut, sounding } = engine();
+    expect(later(floods[0]!)).toBe(true);
+    expect(later(gems[0]!)).toBe(false);
+    playOut(context.sources[0]!);
+    expect(later(gems[0]!)).toBe(true);
+    expect(sounding()).toEqual([gems[0]]);
+  });
+
+  it('of two floods the ticks wait for the last to play out', () => {
+    const { later, context, playOut } = engine();
+    expect(later(floods[0]!)).toBe(true);
+    expect(later(floods[0]!)).toBe(true);
+    playOut(context.sources[0]!);
+    expect(later(gems[0]!)).toBe(false);
+    playOut(context.sources[1]!);
+    expect(later(gems[0]!)).toBe(true);
+  });
+
+  it('a tick that sounds when the flood comes sounds on, and another sound is not held by the flood', () => {
+    const { later, context, sounding } = engine();
+    expect(later(gems[0]!)).toBe(true);
+    expect(later(floods[0]!)).toBe(true);
+    expect(context.sources.every((source) => source.stops.length === 0)).toBe(true);
+    expect(later(pickups[0]!)).toBe(true);
+    expect(sounding()).toEqual([gems[0], floods[0], pickups[0]]);
+  });
+
+  it('a budget that hands no ticks a second holds no flood either: the two are one sentence of the plan', () => {
+    const { later } = engine({ ...MADE, gemTicksPerS: undefined });
+    expect(later(floods[0]!)).toBe(true);
+    expect(later(gems[0]!)).toBe(true);
+    const bare = engine({ effectVoices: MADE.effectVoices });
+    expect(bare.later(floods[0]!)).toBe(true);
+    expect(bare.later(gems[0]!)).toBe(true);
+  });
+
+  it('with the ticks a second alone handed, and nothing counted, the flood still holds the ticks', () => {
+    const { later, context, playOut } = engine({ gemTicksPerS: MADE.gemTicksPerS });
+    expect(later(floods[0]!)).toBe(true);
+    expect(later(gems[0]!)).toBe(false);
+    playOut(context.sources[0]!);
+    expect(later(gems[0]!)).toBe(true);
   });
 });
 

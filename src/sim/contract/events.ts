@@ -100,8 +100,17 @@ export type SimEventBody =
    * and on every hit whose source is not an enemy, whatever its request holds: there the blow's way is from
    * the knight, as before, so no event of the knight's hits moves. The scene makes the spark's way from it
    * (atan2 of `pos` less `from`).
+   * T51 (the lead's yes of Dec 5, 2026, 10:05 PM MT to the sound builder's ask, and its order of Dec 6,
+   * 1:48 AM MT; game-plan/SOUND.md l.166: "a status sound only when the status takes hold; no sound for a
+   * tick of damage"): `kind` is the request's own word (EnemyHit.kind, modules.ts), copied by whoever lands
+   * the hit only where it says 'status': a tick of a status (a Bleed, a Burn) that has landed. It is absent
+   * on every blow, whatever kind the request says or leaves unsaid; there is no other word. Every sender
+   * spreads hitKindTold(hit) of hits.ts into its event and writes the key in no other way, so the three
+   * (the enemies, the boss, the lords) say it alike; a hit landed with no request carries none. A reader
+   * that gives a cue for a blow gives none where the key stands. An event is logged and not hashed: no
+   * state and no stored ride moves by it. hitKindStrays (hits.ts) names an event that carries another word.
    */
-  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true; from?: Vec }
+  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true; from?: Vec; kind?: 'status' }
   /**
    * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
    * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field

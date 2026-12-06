@@ -74,3 +74,28 @@ python3 assets-src/fx-banner/pennant_proof.py out/work "<the tree>"
 ```
 
 `circle_proof.py` measures the whole outline before the tell's last ticks from this rev on (they go out: AURA.fade); the sheets of FX 33 were NOT made again for it.
+
+## T51 (Dec 6, 2026): THE PENNANT'S CLOTH FROM PALE TO GOLD, A SHEET, NOTHING BUILT
+
+No take. The game's own pennant under other values of one word of its table (`clothPale`), by the dev page's door `pennantsCured`; from this rev that door lays the ride's OWN pennants (a Rally standing at the still's tick) under the same words too, so a still of a value shows no pennant of two colours (`src/world/effects/dev/dev.ts`, a file of the dev page alone).
+
+```
+C="bone=clothPale:0/half=clothPale:-0.5/deep=clothPale:-1/gold=clothPale:-2"
+node src/world/effects/dev/still.mjs --windows wide --replay judged/la1-1-none-seed-20261202-wide.json --banner 17850 --sets march:octagon:game:warm --shares 0.5 --at 2.0,-0.3 --pennant --gamepennant --pennantcure "$C" --out out/work/cloth_wide
+node src/world/effects/dev/still.mjs --windows phoneUpright --replay judged/la1-1-none-seed-20261202-phone-upright.json --banner 7200 --sets march:octagon:game:warm --shares 0.5 --at 1.6,-1.2 --pennant --gamepennant --pennantcure "$C" --out out/work/cloth_phoneUpright
+python3 assets-src/fx-banner/cloth_proof.py --main 054cb0ea wide:17850 phoneUpright:7200
+```
+
+`cloth_proof.py` proves the stills differ two by two, that every linked body wears a pennant under every value, and reads the cloth's colour back from the drawn still against the colour asked (summed from the data's two colours by name and the painter's own lines). `cloth_faults.txt`: my faults and my pick, written after the look, printed at the sheet's foot. The numbers: `proof/cloth-measured.json`.
+
+## T51 (Dec 6, 2026): THE PENNANT'S CLOTH HALF WAY FROM BONE-WHITE TO GOLD, BUILT
+
+The lead's ruling of 12:21 AM MT on the sheet above: its cell HALF. No take. The word of the painter's table is now `clothGold` (the plan's bone-white this far toward its gold; `src/world/effects/status.ts`), no longer `clothPale` (the outline's warm bone this far back toward the bone-white). `cloth_proof.py` and the commands above are of the sheet's own rev, b8aaa971507533d1bb354078b974907830c50f14: they read and ask the old word and are run again on that sha alone. The sheet of the build, BEFORE beside BUILT:
+
+```
+node src/world/effects/dev/still.mjs --windows wide --replay judged/la1-1-none-seed-20261202-wide.json --banner 17850 --sets march:octagon:game:warm --shares 0.5 --at 2.0,-0.3 --pennant --gamepennant --out out/work/clothbuilt_wide
+node src/world/effects/dev/still.mjs --windows phoneUpright --replay judged/la1-1-none-seed-20261202-phone-upright.json --banner 7200 --sets march:octagon:game:warm --shares 0.5 --at 1.6,-1.2 --pennant --gamepennant --out out/work/clothbuilt_phoneUpright
+python3 assets-src/fx-banner/cloth_built_proof.py --main 054cb0ea wide:17850 phoneUpright:7200
+```
+
+BEFORE and the sheet's HALF are the stills of the sheet above (`out/work/cloth_<window>`, kept from that rev). `cloth_built_proof.py` proves before it writes (its head says what); `cloth_built_faults.txt`: my faults, written after the look. The numbers: `proof/cloth-built-measured.json`.

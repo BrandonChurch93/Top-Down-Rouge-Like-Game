@@ -2,6 +2,110 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE WORD `show`: a show of one step says it (WeaponShape.show; T51, a second sha over the hand-in; Dec 6, 2026)
+
+Written at 04:34 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. ONE sha over the T51 hand-in f6b02d8d: origin agent/weapons-show, code 6b9c4d45618571f0f6f1450bb316af64973d8fa9 and this report on it. It holds by merge f6b02d8d (so main 06f459f6 and the contract's head c0122670).
+
+### What it does
+
+- The lead's rulings of 2:10 and 2:34 AM MT, the contract builder's key of 3:01 AM MT (src/sim/contract/types.ts, WeaponShape.show; README, "the weapons builder fills it for his shapes that are a show of one step"). THE FAULT A PLAYER MEETS: while the world stands (a Level Up hand, a pause, a chest) a burst, a thread or a beam's flash hung on the screen through the whole stand.
+- src/sim/weapons/frame.ts: `flash(f, name, shape)`, a shape live on this tick alone (from and until the tick), `show: true`. `show(...)` stays for everything that stands and says nothing. No rule reads the word; no hit, no event and no number moves.
+- THE SHOWS (15, each one call moved from `show` to `flash`): knight_lance `burst`; cinder_hatchets `burst`; blight_curse `thread`; storm_falcons `bolt` and cathedral_of_dawn `beam` (the helper's paths, his YES of 3:31 AM MT); the mount's lines in mutation.ts: steel `pulse`, `pushed`; storm `sparks`, `arc`, `jump`; frost `breath`; holy `wing`, `glory`; blight `puff`, `spread`.
+- WHAT STANDS and says nothing: every tell and armed shape; every shot in flight (arrows, hatchets, stones, the glaive, the dives); the smoke of the Censer and of the Cathedral; the Flail's balls; the snares; the pools; the Fire line's trail pieces; and every strike's window of more steps than one (the Greatsword's cut, the lanes, the Horn's cone, the waves, the rings, the bolts of the Bell and of the Stormward Snares, the Ray's turning beams, a Fireball's blast).
+
+### Red first, MEASURED
+
+- tests/sim/weapons/shape_show.test.ts (new, 52 tests; a named limit of 120,000 ms): on the code before the fill 13 of 52 red (every named show, "a show of one step says `show`: expected false to be true"); after it 52 of 52. It rides every weapon at its first rank and evolved, every fusion, every line at every stage, and asks: (1) a shape listed on one step, one tick for from and until, no flight, says the word; (2) a shape that says it is such a shape; (3) the contract's guard shapeShowStrays never names a stray; (4) the shows seen are the 15 named and no other; and the things that stand were seen as well.
+
+### MEASURED on the code 6b9c4d45 (each run ALONE on its machine)
+
+| what | the data | by | began to ended (MT) | files (red) | tests | passed | failed | skipped |
+|---|---|---|---|---|---|---|---|---|
+| tests/sim/weapons | as it stands, 0.75 | me | 04:04:01 to 04:26:16 (one run with the row below) | 92 (0) | 2,778 | 2,777 | 0 | 1 |
+| tests/sim/weapons and 35 files outside it (the shapes' readers in tests/scenes and tests/sim, and five files of stored rides) | 0.75 | me | 04:04:01 to 04:26:16 | 127 (2) | 3,234 | 3,222 | 11 | 1 |
+| tests/sim/weapons | the ONE line 1.00 laid over settings.json, committed nowhere, put back | the weapons helper, his machine (his mail of 4:19 AM) | 04:04:46 to 04:19:37 | 92 (0) | 2,778 | 2,777 | 0 | 1 |
+
+- `npx tsc --noEmit`: exit 0.
+- `npm run build`: exit 0, 04:34:12 to 04:34:38, alone.
+- THE OTHER READERS OF A STORED RIDE, 45 test files outside the lists above (every test file that names replays/, judged/ or a stored ride: `rg -l`), as the data stands, by me, alone, 04:26:42 to 04:34:08: 45 files (1 red), 804 tests, 802 passed, 1 failed, 1 todo. The red: tests/sim/director/walls-ride.test.ts 1 of 5 ("WALLS: the stored ride replays/la1-1-death.json of LA1.1 plays equal at every checkpoint", checkpoint index 25).
+- So, outside my folder, of 80 test files run: 12 red tests in 3 files, every one a stored or judged ride played against its recorded checkpoints.
+- Free disk: 2.8 GB of 25 on my machine (under 3 GB, said); 5.8 GB on the helper's.
+
+### THE COST, as the contract builder said it (the lead: the word stays in the hash)
+
+state.shapes is hashed whole, so the end hash and every checkpoint after the first one-step show of a ride move. THE 12 REDS ARE THIS REV'S, by their words (a stored ride's checkpoints and guard): tests/capture/players-ride.test.ts 10 of 22 ("passes the guard, played whole": replays/la1-1-all-seed-0, la1-1-death-revive, la1-1-death, la1-1-none-seed-0; judged/la1-1-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide, 20261203-phone-upright, -wide) tests/sim/integration/stored-rides.test.ts 1 of 2 ("the shortest stored ride ... meets every checkpoint", replays/la1-1-death.json) and tests/sim/director/walls-ride.test.ts 1 of 5 (the same ride, checkpoint index 25). STATED, not measured against the hand-in's src in this hour: that they are green without the fill (the landing mail: 0 red on the landed head). They go green when the stored and judged rides are recorded anew on the cut.
+
+### PICKS
+
+- A show is a shape of ONE step alone (the README's own words). A strike's window of more steps than one stays a thing that stands: it still hits after a stand ends, so the scene must not run it out. Easiest to undo: say the word on more shapes.
+- `flash` takes no ticks: it cannot be said with a later until.
+
+### NOT DONE, NOT RUN
+
+- The whole npm test: NOT RUN (the lead's ruling of 3:31 AM MT). What it could find and this did not: a test outside my lists that holds a hash or a line of a ride.
+- The stored and judged rides are not recorded anew by me (their owners', on the cut).
+- `npm run bots`, the play proof: not ordered, not run.
+
+## THE WAY FORWARD HAS ONE DOOR, THE CONTRACT'S: facingDir is gone, the weapons read wayForward (the second row, T51; Dec 6, 2026)
+
+Written at 04:02 MT (24-hour clock, read at the writing; first written 03:21 before the landing). src/data/MANIFEST.json: NOT MOVED BY ME (the merges of main and of the contract's head bring what they bring). THE T51 HAND-IN: origin agent/weapons-t51, code 104ef4a9e0d371b7ad43e33daa395ad338548e46 and this report on it. It holds by merge, never rebased or forced: the landed main 06f459f606e86668a4520d2e1f8d8023a53359e4, the contract's T51 head c01226708c6fbcbedde59e87f0283aa4197ed1d3, and the row as it stood before the landing (af223624, code 74b9a8a9). No line of src or of a test moved between 74b9a8a9 and 104ef4a9 but by the two merges.
+
+### MEASURED ON THE HAND-IN'S CODE 104ef4a9 (each run ALONE on its machine)
+
+| what | the data | by | began to ended (MT) | files (red) | tests | passed | failed | skipped |
+|---|---|---|---|---|---|---|---|---|
+| tests/sim/weapons and the quick list (the 11 test files outside it that name the way forward) | as it stands, 0.75 | me | 03:42:39 to 03:57:36 | 102 (0) | 2,811 | 2,810 | 0 | 1 |
+| of that, tests/sim/weapons | 0.75 | me | the same run | 91 (0) | 2,726 | 2,725 | 0 | 1 |
+| tests/sim/weapons | the ONE line 1.00 laid over settings.json, committed nowhere, put back | the weapons helper, his machine (his mail) | 03:49:56 to 04:02:14 | 91 (0) | 2,726 | 2,725 | 0 | 1 |
+
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0, 03:57:49 to 03:58:12, alone.
+- THE WHOLE npm test: NOT RUN on 104ef4a9 (the lead's ruling of 3:31 AM MT: no owner runs it before the hand-in; the readers run it on the cut's head). The whole run of before the landing is below.
+- The quick list by name: tests/app/face, tests/bots/aim, tests/scenes/level/aim-way and weapon-shapes, tests/sim/contract/rider-dir and way-forward, tests/sim/loop/face-dir and face, tests/sim/rider/dir and face-told, tests/world/rider/aim.
+- Free disk: 2.8 GB of 25 on my machine (under 3 GB, said; no new tree; my old JSONs of /tmp and dist cleared); 5.8 GB of 25 on the helper's.
+
+### What it does
+
+- The contract builder's want of 12:24 AM MT ("facingDir goes and every forward weapon reads wayForward(state); nothing of yours then reads rider.faceTold or rider.dir") and the lead's yes of 1:07 AM and 1:48 AM MT.
+- src/sim/weapons/frame.ts: `facingDir` is deleted; the frame imports the contract's `wayForward` (src/sim/contract/state.ts) and hands it on under its own name; `facingAngle` reads it. No copy of the rule stands in the folder.
+- The readers, one word each: knight_lance.ts, longbow.ts, mutation.ts (the Storm line's gallop, the Wings of Light's flanks), unbroken_charge.ts, and the helper's rime_glaive.ts (his YES of 1:46 AM MT). Through `facingAngle`: the Greatsword, the Frost Horn, the Wild Hunt's clause, the crests.
+- What moves in the game: SYS l.93 as a told DIRECTION of any angle (the contract's `rider.faceToldDir`, T51) now turns the forward weapons; until this rev a told side alone did. With no direction told, nothing moves: the same side level, else the direction last ridden.
+- Tests: tests/sim/weapons/helper.ts `forward(fx)` and the helper's made_7e_grid.test.ts (his YES) read wayForward; no expected value moved.
+
+### Red first, MEASURED
+
+- tests/sim/weapons/facing_turned.test.ts, "a told DIRECTION stands over the told side and the direction ridden": 1 of 1 red before the weapons read wayForward (the field stayed level by the told side); green after.
+- tests/sim/weapons/facing_door.test.ts (new, 3 tests; it reads the folder's code, a named limit of 60,000 ms): on the T50 child's src (0c536d6e) 2 of 3 red, 15 lines of code named (frame.ts l.398 to l.406 and the five readers); on this rev 3 of 3. `rg -n "facingDir|faceTold|\.dir\b" src/sim/weapons`: two lines, both comments of frame.ts.
+
+### MEASURED BEFORE THE LANDING
+
+All on 74b9a8a9, as the data stands (field_zoom_start 0.75), each run ALONE on my machine (beside the whole run: three mails written, and two reads of src/sim/weapons/rune_stones.ts and the plan by rg for the lead's ask of 2:48 AM, under a second each; I name them and do not call the run thrown away, the lead may).
+
+| what | began to ended (MT) | files (red) | tests | passed | failed | skipped | todo |
+|---|---|---|---|---|---|---|---|
+| tests/sim/weapons and the 11 test files outside it that name the way forward (/tmp/way.list less the stored rides) | 01:45:49 to 02:00:37 | 102 (0) | 2,811 | 2,810 | 0 | 1 | 0 |
+| of that, tests/sim/weapons | the same run | 91 (0) | 2,726 | 2,725 | 0 | 1 | 0 |
+| THE WHOLE `npm test` (plan-values, tsc, vitest) | 02:01:11 to 03:16:55 | 1,585 (7) | 26,597 | 26,436 | 32 | 113 | 15 |
+| the 7 red files again, src/sim/weapons laid back to the T50 child's (0c536d6e), put back after, committed nowhere | 03:17:14 to 03:20:25 | 7 (7) | 78 | 46 | 32 | 0 | 0 |
+
+- THE 32 REDS ARE NOT THIS REV'S, MEASURED: the same 32 by file and by name stand with the weapons' src of the T50 child under them (the two lists compared by a script: equal). None is in tests/sim/weapons. By file: tests/capture/players-ride.test.ts 19 of 22; tests/ui/ride-list.test.ts 4 of 20; tests/ui/words-made.test.ts 4 of 4; tests/scenes/level/marks-under-rider.test.ts 2 of 7; tests/bots/table-data.test.ts 1 of 2; tests/world/bodies/outline-judge.test.ts 1 of 21; tests/ui/binders/results-line-row.test.ts 1 of 2. STATED (read from their words, not run down): the stored and judged rides, the bots' table and the judge's bake are of the data set before DV70 ("is of another data set than src/data", ReplayDataSetError, "baked after the judge's run"): the trial's recording, their owners'.
+- `npx tsc --noEmit`: exit 0 (alone, and again inside the whole run).
+- The folder at 1.00 and the build were not run on 74b9a8a9; they are run on the hand-in's code (above).
+- Free disk: 2.8 GB of 25 (under the floor of 3 GB; no new tree was started; dist and the old JSONs of /tmp were cleared before).
+- A stamp of mine at fault, owned: my line to the lead on the Rune Stones' box said 2:59 AM; it was written near 2:50 (the clock read 02:51:01 just after). It was reckoned, not read.
+
+### PICKS
+
+- frame.ts hands the contract's function on by a re-export (`export { wayForward }`), so a weapon keeps one import line, the frame's. Easiest to undo: each weapon imports from the contract.
+- facing_door.test.ts forbids the words `.dir`, `.faceTold`, `.faceToldDir`, `.facing` in any line of CODE of the folder, whatever stands before the dot: a later field of a weapon's own named `dir` would go red and take another name.
+
+### NOT DONE, NOT RUN
+
+- The whole npm test on the hand-in's code: NOT RUN (above).
+- The 32 reds of the whole run before the landing: not mine, not cured here; the landed main records the rides anew (STATED from the landing mail: 0 red on its head).
+- THE WORD `show` on WeaponShape (the contract builder's mail of 3:01 AM, the lead's of 2:10 AM): the row after this one, NOT in this sha; built on origin agent/weapons-show, handed in on its own.
+- THE RUNE STONES' BOX on the upright phone (the lead's ask of 2:48 AM; RULED at 2:51 AM: the smaller of the plan's box and the view on each axis, in the helper's file): answered STATED; nothing built by me.
+- `npm run bots`, the play proof: not ordered, not run.
+
 ## THE TESTS LAY BODIES BY THE WAY FORWARD; the Wild Hunt's clause held (the child of the T50 rev; Dec 6, 2026)
 
 Written at 01:41 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME (the merge of the trial head brings the data builder's DV70: field_zoom_start now stands at 0.75). NO LINE OF src IN THIS REV: tests/sim/weapons alone, and this report. The order: the lead's mails of 12:21 AM and 1:07 AM MT ("begin now the first item of your own NOT DONE list"; "your ONE sha over the trial head b3531f06").

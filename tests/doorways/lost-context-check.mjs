@@ -46,6 +46,10 @@ const name = Object.entries(config().windows).find(([, w]) => typeof w === 'obje
 // The check's own patience (no number of the game): the far limit of the wait for the browser's word that the
 // context is back. The wait ends at that word; the limit is reached only where the word never comes.
 const PATIENCE_MS = 120000;
+// The check's own patience for a run to stand after the press that begins it (no number of the game): a press
+// that begins a ride while the rest of a kit in two parts comes begins the ride when the kit is whole, not in
+// the press's own call (src/app/game.ts, the door into a ride; the lead's order of Dec 6, 2026, 6:40 AM MT).
+const RUN_STANDS_MS = 120000;
 // The screens' own names (none of the game's numbers): the screens of the live ride (the game's own list,
 // read by name: the HUD and each screen that is the HUD with a thing of its own over it), and the row of Pause
 // a player presses to ride on.
@@ -183,15 +187,27 @@ try {
     return told();
   };
   const still = (a, b) => a.steps !== null && a.steps === b.steps && a.inputs === b.inputs && a.hash === b.hash;
-  const begun = await page.evaluate(async () => {
+  // THE RUN IS WAITED FOR AFTER THE PRESS, by the browser's pictures and under the check's own patience
+  // (`RUN_STANDS_MS`): the page may begin the ride some pictures after the press (the rest of the kit comes
+  // first), so the run is not read in the press's own call. If it never stands the clause is red and says so.
+  const begun = await page.evaluate(async (patienceMs) => {
     try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
     const g = window.game;
     g.openScreen('title', 'first_ride');
     g.pressControl('menu.title.ride');
-    return { run: g.state() !== null };
-  });
+    const atOnce = g.state() !== null;
+    let late = false;
+    const limit = setTimeout(() => { late = true; }, patienceMs);
+    let waited = 0;
+    while (g.state() === null && !late) { await new Promise((done) => requestAnimationFrame(done)); waited += 1; }
+    clearTimeout(limit);
+    return { run: g.state() !== null, atOnce, waited };
+  }, RUN_STANDS_MS);
   const p0 = begun.fault ? null : await pictures(STEPS);
-  say(!begun.fault && begun.run === true && p0.drive === 'clock', `played: a run rides by the clock (${JSON.stringify(begun.fault ?? p0)})`);
+  const stood = begun.fault ? '' : begun.run
+    ? `the run stood ${begun.atOnce ? 'in the press\'s own call' : `${begun.waited} pictures of the browser after the press`}, waited for under the check's own patience of ${RUN_STANDS_MS} ms`
+    : `THE RUN NEVER STOOD: ${begun.waited} pictures of the browser and ${RUN_STANDS_MS} ms after the press on menu.title.ride the page holds no run`;
+  say(!begun.fault && begun.run === true && p0.drive === 'clock', `played: a run rides by the clock; ${stood} (${JSON.stringify(begun.fault ?? p0)})`);
   // The loss. The page's own listeners have run when `held` is read: from here on nothing may step.
   const goneLive = await page.evaluate(async () => {
     const canvas = document.getElementById('stage');
