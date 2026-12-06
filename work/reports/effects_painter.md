@@ -1,5 +1,41 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 3:20 AM MT: RUNE STONES, THE STONE BUILT (red first) AND THE THIRD SHEET: the game's painter, the plan's shadow beside the round disc (NOT a hand-in: no whole run)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 3:02 AM MT: "the stone is drawn at TWO THIRDS of the hit circle, over its shadow as a soft disc of the hit circle's size, with NO LINE ... THE FLASH at two thirds of the drawn stone: stands. THE TAKE stands as the working picture, one take, no second now." And at 3:04 AM MT, after my line on game-plan/BALANCE-feel.md l.200: "the plan settles it and YOUR PICK STANDS: the plan's shadow by its names, no number of yours typed. My round disc of 3:02 AM is withdrawn ... The built sheet shows both on the darkest floor you can reach and I look there". "THE AREA'S CAP ...: your pick stands: the stone ships at two thirds, my bound of 2:37 AM holds for a knight with no Area, and the row ... is the sheets builder's".
+
+WHAT IS BUILT (commit `a2e2a82e312bacfed44aa3cd0e49aa31ac1e5b99`, pushed; the sheet's commit follows it):
+- `src/world/effects/stones.ts`: the painter of the rules' circle `stone<n>` (src/sim/weapons/rune_stones.ts l.250). The take's stone seen from above at `STONES.share` = two thirds of the hit radius (Area scales it with the hit), lifted by `STONES.low` = half of `shot_flight_height_L`, turning `STONES.turnsASecond` = 1.5 by the rules' ticks from `stateSince`; neighbouring ids take the two pictures and stand a golden share of a turn apart; a stone the rules let go falls evenly over the time the scene lists it (pyre.ts, ringLeft). Under it THE PLAN'S SHADOW OF A SHOT by its names (`shot_shadow_w_share`, `shot_shadow_h_share`, `shot_shadow_alpha`, `shot_shadow_feather_L`, the contact shadow's colour). No trace, no flash, no tick of a bounce.
+- `src/world/effects/weapons.ts`: `ShapePainters.stone()`, one line `rune_stones` (a circle; not in DIM_IN_MARK: the plan's l.1208 does not name it). `src/world/effects/index.ts`: the wiring. `tests/world/effects/weapons.test.ts`: the register's list.
+- `assets-src/fx-stone/part.json`: the part `fx-stone`, pack `common`, frames `above-a`, `above-b`. NOT packed by me (the sheets builder's).
+- `tests/world/effects/stones.test.ts`: 12 tests. RED FIRST: the file failed on the missing painter before `stones.ts` was written. Mutations, each alone, each caught (MEASURED): the share 1 and 0.7; the lift whole; the shadow not falling with a let-go stone; one picture for every id; no turn apart; another turn speed; the stone not falling; no shadow; the shadow off its ground point; the Area not scaling.
+- `src/world/effects/dev/dev.ts`: the keys `stones1t<ticks>`, `stonesCt<ticks>` (Area at its cap) and a last `o` (the round disc at 0.2, for the sheet alone).
+
+MEASURED 3:20 AM (clock read): `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 31 files, 503 passed, 0 failed, 3 expected fails; `npx tsc --noEmit` clean. No whole run, no build (not a hand-in). The commit `a2e2a82e` says "MEASURED 3:07 AM MT" in its message: the clock read 3:06:54 after it; the stamp was written a minute ahead of the clock, my lapse.
+
+THE SHEETS (assets-src/fx-stone/proof/, made by `sheet_built.py` from stills of the dev page; the stones are stand-ins laid by the page and painted by the game's painter, read back from the DRAWN picture against a bare still of the same ride at the same tick):
+- `Dusk Knight - Rune Stones the built stone of the game's painter, the plan's shadow beside the round disc, computer at the closer view - main 054cb0ea - 2118x3367.png`, 405,434 B.
+- `Dusk Knight - Rune Stones the built stone of the game's painter, the plan's shadow beside the round disc, upright phone at the closer view - main 054cb0ea - 2538x2429.png`, 332,735 B.
+- `stone-built-measures.json`.
+
+MEASURED on the drawn stills (0 wanted; the soft edge of a shadow and a pixel's rounding are in it):
+- Computer (106.67 px a L): the worst place or shadow size 1.15 px from the wanted; the stone's width through its middle 33 to 37 px of 35.56 (the round of its paint; a chipped stone turned is no circle: worst 2.56 px); the plan's shadow 55 to 56 px wide of 55.47 (the hit 53.33 and the plan's soft edge); the stone's middle at most 0.58 px off its ground point side to side.
+- Upright phone (128.59 px a L): worst 0.80 px; the stone 41 to 45 px of 42.86 (worst 2.14); the plan's shadow 67 px of 66.87; the middle at most 0.80 px off.
+- PROVED not equal pixel for pixel: built against bare 8,144 px (computer) and 11,846 px (phone); the two shadows 8,045 and 11,632; the stones seven ticks on 4,517 and 6,534.
+- The re-made stills of the game's painter are byte for byte the stills made before the painter took its `shadow` word (sha256 d98159d4... and ccc671ef... both times).
+- THE DARKEST GROUND I can reach: land 2, level 2.1 (the plan's median grounds, game-plan/GAME-PLAN-settings.md l.215 to l.222), the computer's window: the bare ground 73.0 of 255 a quarter of the hit below the ground point; under the plan's shadow 48.0; under the round disc 62.0. On land 1's ground: 98.7, 62.0, 82.7.
+- THE FILE'S BOUND: drawn 36.8 px (computer) and 44.3 px (phone) on a frame of 51 px. At the closest start view in the sharpest window 50.7 to 51.0 px (a test holds it). With Area at its cap 83.6 px: STATED from the same sum; the row is the sheets builder's (my line to him of 3:05 AM MT).
+
+MY FAULTS (assets-src/fx-stone/faults/built.txt): 1 it reads as a round token before a chipped rock at 100 percent; 2 brought down from 51 px the rim's stone softens to a grey ring; 3 on land 2's ground the stone's grey is near the ground's own (it stands by outline and rune); 4 the two of a throw wear one rune; 5 no trace, flash or tick yet; 6 the motion is not judged on stills; 7 the plan's shadow is a cut-out ellipse at 400 percent (the bolts' own). MY PICK: the plan's shadow, as built.
+
+SENT: (A) and (B), one sentence each, to the contract builder (3:04 AM MT) with the lead's ruling; my one change: (A) carries the same `size2` door as (B). To the sheets builder (3:05 AM MT): the part, the ask for the common pack's count and land 1's room after it, and the one line for the Area's cap. Neither has answered. The scene builder has not answered the ask of 2:47 AM MT.
+
+NOT DONE: the trace, the flash, the tick (wait on the contract and the scene); a clip; the iPad and the sideways phone; Area at its cap on a still (`stonesCt20` is made, not shot); the evolved Wyrd Stones. The hand-in (one whole run, one sha) waits on T50's main.
+
+TAKES: none since 2:48 AM MT; 36 made (STATED). Start Dec 3, 2:32 AM MT.
+
 ## Dec 6, 2026, 2:54 AM MT: RUNE STONES, THE ONE TAKE (the stone seen from above) AND THE SECOND SHEET: the two sizes side by side (NOT a hand-in; no file the game loads moved)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
