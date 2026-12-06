@@ -7,7 +7,7 @@ Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone tol
 The lead's order of 2:41 PM. The head: 1d69962390fcda9e4e4d4a4ccc46800800ee3726, fetched by its full sha,
 its tree read back as 6a9e82bf1178665a216b400b76bf7c0f443b0833 (the lead's), checked out detached in my
 clone, nothing written on it, my branch checked out again after. Disk 5.0 GB free before the fetch, 4.5 GB
-after it and after the run.
+after the fetch and the checkout, 4.7 GB after the run with my branch checked out again (three reads).
 
 MEASURED, alone on this machine, niced (nice -n 15), one after another, 2:41:44 PM to 3:07:52 PM by the
 machine's clock (26 minutes 8 seconds in all):
