@@ -1,5 +1,26 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 7:56 AM MT: T52 CUT, THE SECOND SHA: the Dead Fuse's puffs peak at 0.6 (the lead's ruling of 7:53 AM MT), red first
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 7:56 AM MT (clock read 7:56 AM). Start 2:32 AM MT, Dec 3. Takes: 36 made in all (STATED from my own notes), none new, none in this work.
+
+THE ORDER (the lead, 7:53 AM MT): "The puffs' peak 0.6: YES, red first, a named pick in your look"; his taking of 4e80a7d2 stands until a later "T52 CUT" mail names another head ("Successive revs go as one head").
+
+WHAT THE HEAD HOLDS over 4e80a7d2:
+- 6d144183: the report alone.
+- RED 6275a995abf6399b1aae6238143e94215aaae1bc: `tests/world/effects/deadfuse.test.ts`, change 3's test asks 0.6. MEASURED: 1 file failed; 17 passed, 1 failed (18): "CHANGE 3, RULED AGAIN on the heap of a long chain ...", expected 0.8 to be 0.6.
+- GREEN 790eaac69e37109d3a401a820843f58b9985846d: `DEAD_FUSE.puffPeak` 0.6 in `src/world/effects/deadfuse.ts` (l.106), its line naming the ruling and the heap's measures. PICK, named: the peak, 0.6.
+
+MEASURED on 790eaac6 (7:54 to 7:56 AM MT): `npx tsc --noEmit -p .` 0; `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 34 files passed; 569 passed, 0 failed, 0 skipped, 5 expected fail (574); `npm run build` 0; `npm run marks` PASS. `src/data/MANIFEST.json` is main's own. No `part.json` and no picture moved after 4e80a7d2: the packs made from 4e80a7d2 are the packs of this head.
+NOT RUN: the whole npm test, the page check, programs. No still of the game at the built 0.6 on this tree yet (the trial's stills of 7:28 AM at 0.6 are of main 06f459f6): the sheet ordered at 7:53 AM makes them.
+UNKNOWN: the sheets builder's count after the two new frames (asked 7:43 AM).
+
+THE LINE FOR kit/REQUESTS.md (the lead: "The bars over the smoke: YES, your line ... word for word in your next mail; the scribe lays it"): the scene agent, `src/scenes/level/`: "The enemies' health bars are listed after the Dead Fuse's smoke (the items of the look `dead_fuse_smoke`), so that they are drawn over it: no puff lies over a bar." Seen: on the heap's stills of 7:28 AM MT an elite's bar lies under the puffs of a chain.
+
+NOT DONE, ORDERED AT 7:53 AM: the sheet of the keg's older puff in the heap at 0.6 beside the built puff at 0.6 and 0.8 (nothing built); the floor of the marks' second count, agreed with the marks painter; the Pyre's round seam built red first with the hoop at half the trial's strength and its sheet (T53); the interface film when the scene's row is on a main.
+
 ## Dec 6, 2026, 7:53 AM MT: T52 CUT: the one sha measured again on itself; the heap under the keg's rule of the smoke TRIED AND NOT OFFERED
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
