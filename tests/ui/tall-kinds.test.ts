@@ -94,7 +94,8 @@ beforeAll(async () => {
   }
 }, TALL_MS);
 
-describe('a plate the table names a tall kind for is drawn as the tall kind', () => {
+// THE TABLE IS EMPTY SINCE Dec 6, 2026, 2:20 PM MT (the lead's order: the plates are put back as on f957cb44 and ride the round after): with no plate named there is nothing to judge, and the clauses below are skipped, not passed; they judge again the day the table names a plate.
+describe.skipIf(Object.keys(TALL).length === 0)('a plate the table names a tall kind for is drawn as the tall kind', () => {
   it('the table names a tall kind on a screen, the register holds both pictures, the tall one the higher, and carried files lay the kept one', () => {
     const pairs = Object.values(TALL).flatMap((kinds) => Object.entries(kinds));
     expect(pairs.length).toBeGreaterThan(0);

@@ -144,7 +144,7 @@ const TODAY: Record<string, string> = {
 // that the level plate's room is read at the plate's edge over the capitals' rows; the row read it to the root of
 // the point until KIT 73 (lay_measure.mjs, `acrossCapitals`). On the stills of eb582fea (holds main 7e5612b0) every
 // cell holds by that reading. The red that said so: assets-src/ui-kit/red/, KIT 73.
-const CURED: string[] = ['c', 'e', 'h', 'r', 'x'];
+const CURED: string[] = ['c', 'e', 'h', 'r'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   const measured = new Map<string, Measured>();

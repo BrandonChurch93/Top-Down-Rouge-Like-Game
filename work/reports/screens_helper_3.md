@@ -4,6 +4,16 @@ Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/
 
 
 
+## Dec 6, 2026, 2:24 PM MT: the child of 239bda98 for the second head of T53: the grown plates PUT BACK as on f957cb44
+
+The lead's orders of 2:14 and 2:20 PM MT (reader 6: R1, R2; reader 7, nineteenth table: rows 386, 387, 388, 310, 311 reopened).
+- PUT BACK, the tables `tall` and `boxed` of src/ui/tail-plates.json empty: the chest's and the lesson's tall ribbon (row 388: it grew downward over the gold diamond rule; rows 310, 311: Greatsword 5.0 to 6.5 high), the pale pill of a Level Up card (R2: it lay on the line under it; row 387), the pills under a boss's bar and the hud's phase tag (R1, row 386). The code of both rules stays and reads empty tables; tests/ui/tall-kinds.test.ts and tests/ui/boxed-plates.test.ts skip their clauses while their table is empty (skipped, not passed).
+- The kit's row (x) is out of CURED again (tests/world/kit/ui_kit.lay.test.ts: 'c', 'e', 'h', 'r'), as on f957cb44: I put it in at 1:16 PM with the kit builder's yes, and take it out with the plates.
+- STAYS of 239bda98: the boss name by the ruling of 12:35 PM (N1, row 383: closed by both readers), the key caps on their legends' line (N2: closed by both readers), the merges of the kit's eb582fea, 1adf5a5a, 3e3a19f6.
+- NOT in this sha: row 382 (like plates of one screen on one line), built and green in its own tests on the local branch t54-like, no whole run yet; it rides T54.
+- FOR T54, by the lead's ruling of 2:20 PM: a boxed plate's line by the rule of 6:41 AM MT (capitals in the middle of the lit flat face where a tail then keeps 2 clear rows, else the highest line leaving a tail exactly 2; 3.0 and more high: listed for the kit builder, the line left as on f957cb44); a test that no boxed or tall plate takes rows from the thing under it; the tall ribbon grown upward or the rule moved down with it.
+- STATED: bar.escape.track on the iPad at 1.3 times its cut is the rule of row (e) (the register's `words_tall`, src/ui/strip-words.ts `tallPlates`, commit 446d9fc13): the plate was meant to grow there.
+
 ## THE CHILD OVER f957cb44 (the lead's orders of 12:03, 12:29, 12:32 and 12:35 PM MT, Dec 6): the tall chest ribbon wired; the plates laid by their word's box (the kit's rows (x), (v), (w)); the boss's name on one line wherever it is drawn; the key caps on their legend's line (N2)
 
 Branch `agent/screens-3-ink`. The sha is in the mail; this entry is in it; the whole run's figures are in the mail (taken on the sha that holds this entry). It holds f957cb44 whole and the kit's 3e3a19f6 merged (eb582fea and 1adf5a5a before it). Written 1:18 PM MT.
