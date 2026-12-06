@@ -33,6 +33,7 @@ function run(over: Partial<WorldItem> = {}, now = 0, pointL?: number, facts: Pen
 
 const GRAPHITE = parseInt(settingWord('neutral_cue_outer_rgb').replace('#', ''), 16);
 const BONE_WHITE = parseInt(settingWord('veteran_ring_light_rgb').replace('#', ''), 16);
+const GOLD = parseInt(settingWord('elite_rim_gold_rgb').replace('#', ''), 16);
 /** A colour's light, by the sum of its channels: enough to say which of two is the paler. */
 const light = (c: number): number => ((c >> 16) & 255) + ((c >> 8) & 255) + (c & 255);
 const staff = (parts: Part[]): Part => parts.find((p) => p.shape === 'box')!;
@@ -57,19 +58,28 @@ describe('the pennant and the data', () => {
 });
 
 describe('the pennant at rest', () => {
-  it('is a staff and a cloth of two tongues, shapes of the scene alone: the staff in the cue\'s graphite, a paler cloth, the cue\'s graphite round the cloth', () => {
+  it('is a staff and a cloth of two tongues, shapes of the scene alone: the staff in the cue\'s graphite, a cloth half way from the plan\'s bone-white to its gold, the cue\'s graphite round the cloth', () => {
     const parts = run();
     expect(parts.map((p) => p.shape).sort()).toEqual(['box', 'tri', 'tri', 'tri', 'tri']);
     expect(staff(parts).colour).toBe(PENNANT_STAFF);
     // the graphite of both tongues first, then the cloth of both: one cloth with a torn end
     expect(cloths(parts).map((p) => p.colour)).toEqual([GRAPHITE, GRAPHITE, PENNANT_CLOTH, PENNANT_CLOTH]);
-    // THE FLAG (O1416; the lead's ruling of Dec 5, 2026, 4:33 AM MT): the staff is the cue's graphite itself, read by name; RULED 5: the cloth
-    // is paler than the outline's warm bone and not past the plan's bone-white
+    // THE FLAG (O1416; the lead's ruling of Dec 5, 2026, 4:33 AM MT): the staff is the cue's graphite itself, read by name
     expect(PENNANT_STAFF).toBe(GRAPHITE);
     expect(PENNANT.staffLight).toBe(0);
     expect(light(PENNANT_STAFF)).toBeLessThan(light(PENNANT_CLOTH));
-    expect(light(PENNANT_CLOTH)).toBeGreaterThan(light(BONE));
-    expect(light(PENNANT_CLOTH)).toBeLessThanOrEqual(light(BONE_WHITE));
+    // THE CLOTH (the lead's ruling of Dec 6, 2026, 12:21 AM MT on the sheet of T51: "HALF, the cloth half way from the plans bone-white
+    // to its gold ... the word named for what it does, the pulse as it is"): half way, a channel at a time, so deeper than the outline's
+    // warm bone (a third of that way: banner.ts, BONE) and still the palest part of the mark. RED before the build: the word was
+    // `clothPale` and the cloth stood 14 percent of the way.
+    expect((PENNANT as Record<string, number>)['clothPale']).toBeUndefined();
+    expect((PENNANT as Record<string, number>)['clothGold']).toBe(1 / 2);
+    for (const shift of [16, 8, 0]) {
+      const ch = (c: number): number => (c >> shift) & 255;
+      expect(Math.abs(ch(PENNANT_CLOTH) - (ch(BONE_WHITE) + ch(GOLD)) / 2)).toBeLessThanOrEqual(0.5);
+    }
+    expect(light(PENNANT_CLOTH)).toBeLessThan(light(BONE));
+    expect(light(PENNANT_CLOTH)).toBeGreaterThan(light(GOLD));
     for (const p of parts) expect(p.alpha).toBe(1);
     // THE FLAG's words as ruled on its sheet ("no smaller than this in any window"): three quarters of the 0.8, 0.9 and 0.42 they were
     expect([PENNANT.cloth, PENNANT.staff, PENNANT.mote]).toEqual([0.6, 0.675, 0.315]);
