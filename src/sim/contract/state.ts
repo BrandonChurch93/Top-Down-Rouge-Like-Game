@@ -4,6 +4,7 @@ import { buildData, parseLevelId } from './data';
 import { STEER_GRID } from './inputs';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
+import { stepSeconds } from './ticks';
 import type { SimEventBody } from './events';
 import { PART_STANDS } from './types';
 import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize, Vec } from './types';
@@ -108,6 +109,23 @@ export function fieldZoomStart(start: RunStart, data: SimData): number {
     return given;
   }
   return fieldZoomOf(data.number(FIELD_ZOOM_START), FIELD_ZOOM_START);
+}
+
+const FIELD_ZOOM_RATE = 'field_zoom_rate_per_s';
+
+/**
+ * T51, the field zoom's rate (kit/addenda/031, rule 1: in the field the value never falls; rule 5: it goes
+ * toward the wider "by no more than `field_zoom_rate_per_s` a second"): true when the view's zoom of one
+ * world tick, `now`, lies under the zoom of the tick before, `was`, or over `was` and one tick of the rate,
+ * summed as the rule sums it (src/sim/rider/field-zoom.ts: the value and the rate times the step), or when
+ * either is no number. It judges two zooms and knows nothing of a ring: an ease into a ring fight or back
+ * from one goes by the camera's own time and is not asked of it. The bed asks it of every world tick of a
+ * ride before the ride's first fight, where the view's zoom is the field's value itself.
+ */
+export function fieldZoomRateStrays(was: number, now: number, data: SimData): boolean {
+  if (!Number.isFinite(was) || !Number.isFinite(now)) return true;
+  if (now < was) return true;
+  return now > was + data.number(FIELD_ZOOM_RATE) * stepSeconds();
 }
 
 /**

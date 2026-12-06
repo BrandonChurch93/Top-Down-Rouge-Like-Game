@@ -1130,3 +1130,18 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - PICK (`types.ts`, at the key; LA1-borderland-keep.md l.149): the state of the tick `until` is the first that holds the part planted. To undo: one comparison of `partStandStrays`.
 - Who: the boss roles' builder writes it (`src/sim/boss/warlord.ts`); the scene's builder hands it on; the giants' painter reads it. No word of `src/contracts/world.ts` is laid for it here: that file is the lead's and was not lent for this.
 - Held by `tests/sim/contract/part-stand.test.ts` (8 tests; red first: 8 of 8 and tsc 18 lines).
+
+### T51: `fieldZoomRateStrays`, the bed's row for the field zoom's rate (Dec 6, 2026, 12:45 AM MT; owed since the lead's mail of Dec 5, 11:39 PM MT)
+
+- THE RULE is the rider and field builder's (`src/sim/rider/field-zoom.ts`; kit/addenda/031, rule 1: in the field the value never falls; rule 5: it goes toward the wider "by no more than `field_zoom_rate_per_s` a second"). Nothing of it is moved here.
+- THE GUARD (`state.ts`): `fieldZoomRateStrays(was, now, data)` is true when the view's zoom of one world tick lies under the zoom of the tick before, or over it and one tick of the rate, summed as the rule sums it (the value and the rate times `stepSeconds()`), or when either is no number. The rate is read from the data by its name; no hair is laid on it.
+- THE BED'S ROW (`tests/sim/integration/bed.ts`, `stateFaults`): asked of every world tick of every ride before the ride's first fight, where the view's zoom is the field's value itself. From the first fight on the row rests: the ease into a ring and back goes by the camera's own time and is the rider and field builder's to hold.
+- Held by `tests/sim/contract/field-zoom-rate.test.ts` (6 tests: every row of the data's list) and `tests/sim/integration/field-zoom-rate.test.ts` (5 tests: a ride of the real modules to the first quarter mark at every row of the list a ride may carry, the closest row among them). Red first: 10 of 11 and tsc 2 lines.
+
+### T51: `WorldItem.stand`, the item of a part says how the part stands (Dec 6, 2026, 1:05 AM MT; `src/contracts/world.ts` lent by the lead at 12:48 AM MT for this one word)
+
+- THE WORD (`src/contracts/world.ts`, after `pose`): `stand?: { how: 'planted' | 'held' | 'lie'; since; until? }` on an item of kind enemy and the form `part`: the rules' `Enemy.stand`, handed on by the scene as the state holds it, changed in nothing. Absent = as before the word.
+- A painter shows the part by the word and by `sink.now` against the two ticks, keeps no memory and reads no rule from it.
+- PICK (`world.ts`, at the key; LA1-borderland-keep.md l.138): a dead part's item keeps the word of its last living tick, as it stood. The first reading gave a dead part none; the scene's builder said no at 1:08 AM MT: a standard that lay when its boss was killed would be drawn standing, to fall a second time. To undo: one line of the scene (`model.ts`, `layDead`) and the sentence.
+- Who: the scene's builder hands it on; the giants' painter reads it. No type but this key moved.
+- Held by `tests/sim/contract/world-part-stand.test.ts` (6 tests; red first: 1 of 5 and tsc 14 lines, then 1 of 6 for the dead part's word).

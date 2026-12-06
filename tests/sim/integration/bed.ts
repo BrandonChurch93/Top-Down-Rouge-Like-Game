@@ -9,7 +9,7 @@ import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
-  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, faceToldStrays, fieldZoomStart, firstHit, firstRideStart, hashState, killKind, moveRound,
+  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, firstHit, firstRideStart, hashState, killKind, moveRound,
   partStandStrays, resumeSim, riderDirStrays, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
@@ -244,10 +244,13 @@ interface Watch {
   tick: number;
   wave: number;
   gateTick: number;
+  /** The view's zoom after the last call, and whether a fight has stood in the ride. */
+  zoom: number;
+  fought: boolean;
 }
 
 function newWatch(state: State): Watch {
-  return { far: new Map(), nextId: { ...state.nextId }, kills: state.stats.kills, tick: state.clock.tick, wave: state.clock.wave, gateTick: state.run.gateTick };
+  return { far: new Map(), nextId: { ...state.nextId }, kills: state.stats.kills, tick: state.clock.tick, wave: state.clock.wave, gateTick: state.run.gateTick, zoom: state.view.zoom, fought: state.boss !== null };
 }
 
 /** Every fault of the state after one call of step(). */
@@ -336,6 +339,12 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
     faults.push(`the view is ${state.view.w} by ${state.view.h}, not its base ${state.view.base.w} by ${state.view.base.h} times its zoom ${state.view.zoom}`);
   }
   if (state.view.zoom < fieldZoomStart(state.meta.start, data)) faults.push(`the view's zoom ${state.view.zoom} is closer than the ride's start value ${fieldZoomStart(state.meta.start, data)}`);
+  // T51, the field zoom's rate (addendum 031, rules 1 and 5): before the ride's first fight the view's zoom is
+  // the field's value itself: from one world tick to the next it never falls and rises by no more than one
+  // tick of the rate. From the first fight on the row rests: the ease into a ring and back goes by the camera's own time.
+  if (state.boss !== null) watch.fought = true;
+  if (worldTick && !watch.fought && fieldZoomRateStrays(watch.zoom, state.view.zoom, data)) faults.push(`the view's zoom went from ${watch.zoom} to ${state.view.zoom} in one world tick before any fight: it fell, or rose faster than the rate`);
+  watch.zoom = state.view.zoom;
 
   // No ordinary body farther outside the field than the plan allows.
   if (worldTick && live) {
