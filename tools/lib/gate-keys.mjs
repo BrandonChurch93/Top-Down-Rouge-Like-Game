@@ -18,8 +18,9 @@
 // A file the listing gave no size for is never fetched: it may be as large as you like. It is searched if
 // the clone happens to hold its blob, and is counted as not searched if it does not.
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { FETCH_BY_NAME, missingOf } from './git-hold.mjs';
-import { keysIn } from './gate2.mjs';
+import { KEY_PATTERNS, keysIn } from './gate2.mjs';
 
 /** A file that is binary by its name: a picture, a sound, a film, a font, an archive. It is sized and not searched. */
 export const BINARY_NAME = /\.(png|jpe?g|webp|gif|avif|ico|mp4|mov|webm|mp3|wav|ogg|flac|m4a|pdf|zip|gz|woff2?|ttf|otf|psd|glb|bin|ktx2|basis)$/i;
@@ -175,4 +176,82 @@ export function unheldWords({ held, found, noRemote, limitBytes = TEXT_LIMIT_BYT
   return `of the ${held.absent} files not checked out, ${found.searched} text files were searched from this clone's objects (${found.blobs} blobs, ${mib(found.bytes)} MiB; ` +
     `${held.fetched} of the blobs were fetched by name in the gate's first minutes), ${held.binary} are binary by name and ${large} ${large === 1 ? 'is' : 'are'} larger than ${limitBytes / 1024 / 1024} MiB and were not searched` +
     (found.fault ? `; ${found.notHeld} text files are NOT SEARCHED: ${found.fault}` : found.notHeld ? `; ${found.notHeld} text files are NOT SEARCHED: their blobs are not in this clone (${why})` : '');
+}
+
+// ---- The things the search found that were read and named no secret.
+
+/** The list of the things the search found that were read and named no secret: a row a thing. */
+export const KEYS_READ = 'tools/KEYS-READ.json';
+
+/** The name git gives the blob of a file's bytes (SHA-1 of `blob <length>`, a zero byte and the bytes). */
+export function gitBlobOf(bytes) {
+  return createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
+}
+
+/**
+ * The rows of the list (KEYS_READ), each whole or said.
+ *
+ * PICK (kit/07-QUALITY-BAR.md l.47, M15: "No key or password is tracked"; the line does not say who rules
+ * that a thing the search found is no key, nor how the gate is told). The search is by patterns of letters
+ * and stays as wide as it was (tools/lib/gate2.mjs, keysIn). A thing it finds that is no secret is taken out
+ * of M15's count by one row of a list: the file, the name of its blob, the line, the kind, who read it, when
+ * and why. The row holds for that blob alone: a file that changes is found again. The line says every row
+ * it used, so nothing is passed unseen. MEASURED Dec 6, 2026 on the tree of 09b5b484: the first search of
+ * the 37,433 text files not checked out found one thing, the sample `your-app-shared-secret` in a saved web
+ * page of the research (research/round7/reports/store_plan_checker/pages10/7db6c2271e0a.txt l.1635), and no
+ * file under research/ is the build's to edit. The other ways, a narrower pattern or a folder left out of
+ * the search, pass what nobody read and are not taken. Undone by taking the row out: M15 is then red by it.
+ * @param {string | null} text the list's text, null where there is no list
+ * @returns {{ rows: { path: string, blob: string, line: number, what: string, by: string, at: string, why: string }[], faults: string[] }}
+ */
+export function keysReadOf(text) {
+  if (text === null) return { rows: [], faults: [] };
+  let list;
+  try { list = JSON.parse(text); } catch { return { rows: [], faults: ['the file is no JSON'] }; }
+  if (!Array.isArray(list?.read)) return { rows: [], faults: ['its `read` is no list'] };
+  const kinds = new Set(KEY_PATTERNS.map(([what]) => what));
+  const word = (v) => typeof v === 'string' && v.trim().length > 0;
+  const rows = [];
+  const faults = [];
+  list.read.forEach((r, i) => {
+    const lacks = r === null || typeof r !== 'object' ? 'no row'
+      : !word(r.path) ? 'path' : !(typeof r.blob === 'string' && /^[0-9a-f]{40}$/.test(r.blob)) ? 'blob' : !(Number.isInteger(r.line) && r.line > 0) ? 'line'
+        : !kinds.has(r.what) ? 'what' : !word(r.by) ? 'by' : !word(r.at) ? 'at' : !word(r.why) ? 'why' : null;
+    if (lacks) faults.push(`row ${i + 1} (${lacks})`);
+    else rows.push({ path: r.path, blob: r.blob, line: r.line, what: r.what, by: r.by, at: r.at, why: r.why });
+  });
+  return { rows, faults };
+}
+
+/**
+ * The things found that stand, those a row of the list takes out, and the rows that name nothing found now.
+ * A row takes a thing out only where the file, the line and the kind are its own and the file's blob is the
+ * one that was read.
+ * @param {{ hits: { path: string, line: number, what: string }[], rows: ReturnType<typeof keysReadOf>['rows'], blobOf: (path: string) => string | null }} m
+ */
+export function standingOf({ hits, rows, blobOf }) {
+  const used = new Set();
+  const stand = [];
+  const read = [];
+  for (const hit of hits) {
+    const row = rows.find((r) => r.path === hit.path && r.line === hit.line && r.what === hit.what && r.blob === blobOf(hit.path));
+    if (row) { read.push({ hit, row }); used.add(row); } else stand.push(hit);
+  }
+  return { stand, read, stale: rows.filter((r) => !used.has(r)) };
+}
+
+/** How many things a note of the line says before it says `...`: a count of words, none of the game's. */
+const NAMED_AT_MOST = 8;
+
+/**
+ * M15's words for the list: each thing found that a row took out, with who read it, when and why; the rows
+ * that name nothing found now; the rows that are not whole.
+ * @param {{ read: { hit: { path: string, line: number }, row: { by: string, at: string, why: string } }[], stale: { path: string, line: number }[], faults: string[] }} m
+ */
+export function readWords({ read, stale, faults }) {
+  const some = (list, one) => `${list.slice(0, NAMED_AT_MOST).map(one).join(', ')}${list.length > NAMED_AT_MOST ? ', ...' : ''}`;
+  return (read.length ? `; ${read.length} more ${read.length === 1 ? 'thing found was read and is' : 'things found were read and are'} named no secret in ${KEYS_READ}, held to ${read.length === 1 ? 'its file\'s blob' : 'their files\' blobs'}: ` +
+      some(read, ({ hit, row }) => `${hit.path}:${hit.line} (read by ${row.by}, ${row.at}: ${row.why})`) : '') +
+    (stale.length ? `; ${stale.length} ${stale.length === 1 ? 'row' : 'rows'} of ${KEYS_READ} ${stale.length === 1 ? 'names' : 'name'} nothing found now (${some(stale, (r) => `${r.path}:${r.line}`)})` : '') +
+    (faults.length ? `; ${faults.length} ${faults.length === 1 ? 'row' : 'rows'} of ${read.length || stale.length ? 'it' : KEYS_READ} ${faults.length === 1 ? 'is' : 'are'} not whole and ${faults.length === 1 ? 'takes' : 'take'} nothing out: ${some(faults, (f) => f)}` : '');
 }

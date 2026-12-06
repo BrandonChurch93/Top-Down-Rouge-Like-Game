@@ -51,7 +51,7 @@ import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { entriesOf, gitReadList, holdBlobs, layBlobs, offTheList, tracedReads } from './lib/git-hold.mjs';
-import { BINARY_NAME, TEXT_LIMIT_BYTES, holdUnheld, searchUnheld, trackedOf, unheldWords } from './lib/gate-keys.mjs';
+import { BINARY_NAME, KEYS_READ, TEXT_LIMIT_BYTES, gitBlobOf, holdUnheld, keysReadOf, readWords, searchUnheld, standingOf, trackedOf, unheldWords } from './lib/gate-keys.mjs';
 import { RECORD_KINDS, RIDDEN_WITH, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 import { MARKS } from './marks.mjs';
 import { pictureFacts } from './lib/png.mjs';
@@ -1122,8 +1122,8 @@ const first = { m7: null, marks: null, listing: null, keys: /** @type {ReturnTyp
     const tracked = trackedOf(at('.'));
     const sizes = first.listing && !first.listing.fault ? first.listing.sizes : null;
     first.keys = tracked.fault ? null : holdUnheld({ root: at('.'), entries: tracked.entries, checkedOut: (path) => existsSync(at(path)), sizes, fetch: !a['no-remote'] && sizes !== null });
-    note(`the text files not checked out, for M15's search: ${first.keys === null ? `NOT LISTED: ${tracked.fault}` : `${first.keys.text.length} of ${first.keys.absent} are text by name and no larger than ${TEXT_LIMIT_BYTES / 1024 / 1024} MiB by the host's listing` +
-      `${first.keys.unsized.length ? ` (${first.keys.unsized.length} more have no size there and are not fetched)` : ''}; ${first.keys.missing} of their ${first.keys.asked} blobs were not in this clone, ${first.keys.fetched} fetched by name` +
+    note(`the text files not checked out, for M15's search: ${first.keys === null ? `NOT LISTED: ${tracked.fault}` : (sizes === null ? `the host's listing was not read, so no size is known: ${first.keys.unsized.length} of ${first.keys.absent} are text by name and are not fetched`
+      : `${first.keys.text.length} of ${first.keys.absent} are text by name and no larger than ${TEXT_LIMIT_BYTES / 1024 / 1024} MiB by the host's listing${first.keys.unsized.length ? ` (${first.keys.unsized.length} more have no size there and are not fetched)` : ''}`) + `; ${first.keys.missing} of their ${first.keys.asked} blobs were not in this clone, ${first.keys.fetched} fetched by name` +
       `${a['no-remote'] ? ' (--no-remote: nothing is asked of the remote)' : ''}${first.keys.fault ? `; NOT HELD: ${first.keys.fault}` : ''}`}`);
   }
 }
@@ -1554,16 +1554,32 @@ if (two) {
     if (found) for (const h of found.hits) hits.push(h);
   }
   const unsearched = unheld === null ? 0 : unheld.found === null ? absent : unheld.found.notHeld;
+  // The things found that were read and are named no secret (tools/KEYS-READ.json; tools/lib/gate-keys.mjs,
+  // keysReadOf): a row takes a thing out of the count where the file's blob is the one that was read, and
+  // the line says each row it used.
+  const list = keysReadOf(existsSync(at(KEYS_READ)) ? readFileSync(at(KEYS_READ), 'utf8') : null);
+  const found = [...hits];
+  let index = null;
+  const blobOf = (path) => {
+    if (existsSync(at(path))) return gitBlobOf(readFileSync(at(path)));
+    index ??= new Map(trackedOf(at('.')).entries.map((e) => [e.path, e.sha]));
+    return index.get(path) ?? null;
+  };
+  const standing = standingOf({ hits: found, rows: list.rows, blobOf });
+  hits.length = 0;
+  hits.push(...standing.stand);
   const mb = (b) => (b / 1024 / 1024).toFixed(3);
   const state15 = m15State({ limitOk: Number.isFinite(limitMb), over: over.length, hits: hits.length, present, absent, noRemote: Boolean(a['no-remote']), listingFault: remote?.fault ?? null, unsearched });
   log.push(`===== M15, ${mt()}`, JSON.stringify({ limitMb, tracked: tracked.length, present, absent, searched, skippedBinary, largest, over, hits, remote: remote ? (remote.fault ? remote : { commit: remote.commit, files: remote.sizes.size, missing: remote.missing }) : null,
+    keysRead: { file: KEYS_READ, rows: list.rows.length, faults: list.faults, found: found.length, read: standing.read, stale: standing.stale },
     unheld: unheld === null ? null : { fault: unheld.fault, held: unheld.held && { absent: unheld.held.absent, text: unheld.held.text.length, binary: unheld.held.binary, large: unheld.held.large, unsized: unheld.held.unsized.length, asked: unheld.held.asked, missing: unheld.held.missing, fetched: unheld.held.fetched, fault: unheld.held.fault }, found: unheld.found && { ...unheld.found, hits: unheld.found.hits.length } } }, null, 2));
   say('M15', state15,
     `largest tracked file ${largest.path} at ${mb(largest.bytes)} MiB against repo.maxFileMb ${limitMb}${over.length ? `; ${over.length} at or over the limit: ${over.slice(0, 5).join(', ')}` : ''}` +
     `; ${present} of ${tracked.length} tracked files are checked out and were sized` +
     `${absent ? ` (${absent} are not checked out in this sparse clone: ${remote && !remote.fault ? `the sizes of ${remote.sizes.size} files of commit ${remote.commit} were read from the host's tree listing, ${remote.missing} of the tracked files are not in it` : `their sizes are NOT MEASURED here${remote?.fault ? ` (the host's listing could not be read: ${remote.fault}; that is red here: with --no-remote the gate does not ask and says so)` : a['no-remote'] ? ' (--no-remote was given: the host was not asked)' : ''}`})` : ''}` +
     `; search for keys and passwords in ${searched} text files (${skippedBinary} pictures, sounds and other binary files not searched${unheld === null ? '' : `; ${unheld.found && unheld.held ? unheldWords({ held: unheld.held, found: unheld.found, noRemote: Boolean(a['no-remote']) }) : `the ${absent} files not checked out are NOT SEARCHED: ${unheld.fault}`}`}): ${hits.length} found` +
-    `${hits.length ? `: ${hits.slice(0, 8).map((h) => `${h.path}:${h.line} (${h.what})`).join(', ')}` : ''}`);
+    `${hits.length ? `: ${hits.slice(0, 8).map((h) => `${h.path}:${h.line} (${h.what})`).join(', ')}` : ''}` +
+    readWords({ read: standing.read, stale: standing.stale, faults: list.faults }));
 }
 
 // Sizes of every file of HEAD's tree from the host, walking down where a listing is cut short.
