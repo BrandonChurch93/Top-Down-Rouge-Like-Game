@@ -8,6 +8,12 @@
 //     picture of the pack. PICK (the mapper's, said in the hand-in): a line of a stand-in LIST is a part of its
 //     own (the kinds scene_stand_in and screen_stand_in), stands a stand-in while it stands in its list, and is
 //     moved by no pack; a plan's part is not held back by it, as a body, an attack and a ground are not.
+// THE ICONS' MAP (the lead's ruling of Dec 6, 2026, 4:23 AM MT, on the mapper's pick G: "build G (parts/ICONS.json,
+// a pick by name a line, held by a test)"): the kit's list names the icons of eight classes one by one and the
+// kit's register names its rows otherwise, so no rule of words joins them. parts/ICONS.json joins them, one line
+// an icon: the row of the register that draws it, or none. Each line is a PICK of the mapper's, by name. Such an
+// icon is built when its row's picture is in the site; a row the register draws by code builds it only when the
+// row is judged final (FINAL_STATUSES).
 // A kind enters by ONE LINE of RULED (pipeline/parts.mjs) that names its table; an icon's picture builds the
 // icon alone (never the weapon, the relic or the effect of the same id). Every kind with no line is said in the
 // count's printed head, by name and number, so that no reader takes a silent kind for built.
@@ -27,7 +33,7 @@ import { MOUNT, PACK as RIDER_PACK, installRider } from '../../src/world/rider/i
 import RIG from '../../src/world/rider/rig.json';
 
 // The script is plain .mjs: its shapes are read here as they come.
-const { KINDS, REGISTER_FILE, PACKS_DIR, RULED, WAITS, notRuled, stateCommand, waiting } = script as any;
+const { FINAL_STATUSES, ICONS_FILE, KINDS, REGISTER_FILE, PACKS_DIR, RULED, WAITS, iconNames, notRuled, readSources, stateCommand, waiting } = script as any;
 
 const root = join(import.meta.dirname, '..', '..');
 type Part = { id: string; kind: string; state: string; gone?: true };
@@ -120,7 +126,13 @@ function kitRow(part: string): Says {
   return yes;
 }
 
-/** An icon, by its class (the first word of its id): an item's single picture, or a row of the kit's register. */
+/** The icons' map as committed: a line an icon, `icon` the id, `is` the kit's own words for it, `row` the register's row or null, `pick` why. */
+type IconLine = { icon: string; is: string; row: string | null; pick: string };
+const iconsFile = ICONS_FILE ? join(root, ICONS_FILE) : '';
+const iconList = (iconsFile && existsSync(iconsFile) ? JSON.parse(readFileSync(iconsFile, 'utf8')).icons : []) as IconLine[];
+const iconLines = new Map(iconList.map((l) => [l.icon, l]));
+
+/** An icon, by its class (the first word of its id): an item's single picture, a row of the kit's register by the class's rule, or the row its line of the icons' map names. */
 const iconLine = (RULED ?? []).find((r: { kind: string }) => r.kind === 'icon') as { classes?: Record<string, string> } | undefined;
 function icon(id: string): Says {
   const dot = id.indexOf('.');
@@ -132,6 +144,17 @@ function icon(id: string): Says {
     if (itemOf(composedPicture(name)) !== name) return no('the composer does not answer its picture with the item');
     if (!existsSync(join(root, 'public', itemAddress(name)))) return no(`its picture ${itemAddress(name)} is not in the site`);
     return yes;
+  }
+  if (how === 'map') {
+    const line = iconLines.get(id);
+    if (!line) return no(`${ICONS_FILE} holds no line of it`);
+    if (line.row === null) return no(`${ICONS_FILE} names no row of the kit that draws it`);
+    const drawn = (COMMITTED as { by_code?: Record<string, { status?: string }> }).by_code?.[line.row];
+    if (drawn !== undefined && COMMITTED.parts[line.row] === undefined) {
+      const status = drawn.status ?? 'no status';
+      return (FINAL_STATUSES as string[]).includes(status) ? yes : no(`its row ${line.row} is drawn by code and is not judged final (${status})`);
+    }
+    return kitRow(line.row);
   }
   // a class of the kit: `<the register's head><the icon's name, less the class's own head>`
   const [head, less] = how.split('|');
@@ -171,6 +194,37 @@ describe('the parts register and the one rule', () => {
     expect(items.length).toBeGreaterThan(0);
     expect(items.filter((p) => p.state === 'built').map((p) => `${p.kind}:${p.id}`)).toEqual([]);
     expect(Object.keys(RULES)).not.toContain('weapon');
+  });
+
+  it('the icons\' map holds one line an icon of each class it maps, by the kit\'s own words, and every row it names is a row of the register', () => {
+    expect(typeof ICONS_FILE, 'pipeline/parts.mjs exports ICONS_FILE').toBe('string');
+    expect(existsSync(iconsFile), `${ICONS_FILE} is there`).toBe(true);
+    const mapped = Object.entries(iconLine?.classes ?? {}).filter(([, how]) => how === 'map').map(([cls]) => cls);
+    expect(mapped.length, 'the icons\' line of RULED maps classes').toBeGreaterThan(0);
+    // one line an icon, in the register's order, and no line of anything else
+    const ids = live.filter((p) => p.kind === 'icon' && mapped.includes(p.id.slice(0, p.id.indexOf('.')))).map((p) => p.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(iconList.map((l) => l.icon)).toEqual(ids);
+    // `is`: what the kit calls the icon, read from the kit's list and the data, never typed here
+    expect(typeof iconNames, 'pipeline/parts.mjs exports iconNames').toBe('function');
+    const names = iconNames(readSources(root)) as Map<string, string>;
+    for (const l of iconList) expect(l.is, `${l.icon}: the kit's words`).toBe(names.get(l.icon));
+    // each line is a pick with its why; a row is a row of the committed register, a picture's or one drawn by code
+    const byCode = (COMMITTED as { by_code?: Record<string, object> }).by_code ?? {};
+    for (const l of iconList) {
+      expect(l.pick.length, `${l.icon} says why`).toBeGreaterThan(0);
+      if (l.row !== null) expect(COMMITTED.parts[l.row] !== undefined || byCode[l.row] !== undefined, `${l.icon}: ${l.row} is a row of the kit's register`).toBe(true);
+    }
+    // one row draws one icon
+    const rows = iconList.filter((l) => l.row !== null).map((l) => l.row);
+    expect(new Set(rows).size).toBe(rows.length);
+    // a line with no row is no built icon, and says so; a row drawn by code builds only when judged final
+    for (const l of iconList.filter((x) => x.row === null)) expect(icon(l.icon)).toEqual(no(`${ICONS_FILE} names no row of the kit that draws it`));
+    for (const l of iconList.filter((x) => x.row !== null && COMMITTED.parts[x.row] === undefined)) {
+      expect(icon(l.icon).built).toBe((FINAL_STATUSES as string[]).includes((byCode[l.row!] as { status?: string }).status ?? 'no status'));
+    }
+    // and no class of the icons is left to no rule
+    expect((notRuled(register) as { kind: string; of?: string }[]).filter((x) => x.of !== undefined)).toEqual([]);
   });
 
   it('the rule says no where the table names nothing, and says why', () => {
