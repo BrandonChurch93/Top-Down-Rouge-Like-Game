@@ -23,3 +23,18 @@ Written Dec 6, 2026, 4:23 AM MT (the machine's clock). NO TAKE was made for this
 ## How to make it again
 
 `python3 assets-src/fx-glaive/cut.py`, then the four bare stills (`src/world/effects/dev/still.mjs --bare`, level 5.3, zoom 0.75, key `900:stones1t20`, one window each into `out/work/gl_w_bare`, `gl_i_bare`, `gl_p_bare`, `gl_s_bare`; `assets-src/` whole in the checkout, or the knight and the land's ground are not in the pack), then `DK_MAIN=<the main the branch that made the stills holds> python3 assets-src/fx-glaive/sheet.py` (`DK_LOOK=1` writes the rows alone to /tmp for a look before the faults are written). The script refuses to write over a sheet that stands.
+
+## ADDED Dec 6, 2026, 4:52 AM MT: BUILT, the body in flight (the lead's ruling of 4:30 AM MT)
+
+The lead: "RIME GLAIVE: B, the short haft (169 px of the haft out, the head untouched). ... The trace twice as wide over a 1 px dark edge: yes ... The chips on the way back stay as drawn. The icon on a card stays the whole cut; only the body in flight is B." And his rule for every thrown weapon: "a thrown weapon's body in flight may be cut shorter in the haft by script so its head reads at 100 percent in the closer view; the head's pixels are never touched and the card's icon is never touched". NO TAKE.
+
+- `python3 assets-src/fx-glaive/cut_flight.py` makes `pieces/flight.png` (407x344, sha256 `d07c2969490a1149c155c778060556c67f8b84d421e8f72c994f816db0f94366`), `pieces/flight.json` and `part.json` with the very function the ruled sheet was made with (`shortened`): 168.65 of 641.78 px out of the haft. MEASURED by the script, which stops if it is not so: of the 36978 px of paint over the cut, 0 moved (211 px of alpha 0 lost a stray colour that no one sees); the farthest solid paint stands 236.84 px from the point it turns about, and 246.87 px stand for the hit radius (`w_glaive_radius_L`), so its paint lies within the hit circle less the rim of 0.04.
+- `pieces/glaive.png`, the card's icon's cut, is read and not written.
+- The part: pack `common`, one frame `flight`, its anchor the point it turns about. `public/assets/` and the packs' list are the sheets builder's alone: this folder commits neither.
+- The painter: `src/world/effects/glaive.ts`; its test, red first: `tests/world/effects/glaive.test.ts`.
+- `original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png` is a byte copy (sha256 `75b2ab77973ddbf216968511e2d08524b34106f1c777c27eff9681183a3ce000`) of `assets-src/items/original/`'s file, made by the script: the packer wants the untouched file a frame was made from inside the part's folder.
+- The trace (0.06 L wide, twice the sheet's, over 1 device px of the plan's dark edge) and the chips are laid by code in the blade's two colours as `cut.py` read them: no frame more. The chips are flat triangles of the two colours, NOT corners of the blade's own paint as on the ruled sheet: a painter can lay no part of a frame, and the common pack has no room for six frames more.
+- THE TRACE AND THE CHIPS LIE IDLE until the scene tells the glaive's way (the contract's line (B) of T52, `size2` 1 and `angle` on a flown circle): on the main of T51 the glaive and its shadow alone are laid.
+- NOT BUILT, a row of the Phase 3 list by the lead's point 4: the broad arc of ice of the plan's draft picture.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

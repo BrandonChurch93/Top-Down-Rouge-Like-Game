@@ -32,13 +32,13 @@ type Shape = { shape: string; x: number; y: number; sx: number; sy: number; rot:
 type Laid = { pics: Pic[]; shapes: Shape[]; order: string[] };
 /** One device pixel in L, as a window of the sharpest kind at the closer view would say it. */
 const PIXEL_L = 1 / 160;
-function sink(now: number, pixelL: number | undefined = PIXEL_L): { laid: Laid; sink: WorldSink } {
+function sink(now: number, pixelL: number | null = PIXEL_L): { laid: Laid; sink: WorldSink } {
   const laid: Laid = { pics: [], shapes: [], order: [] };
   return {
     laid,
     sink: {
       now,
-      ...(pixelL === undefined ? {} : { pixelL }),
+      ...(pixelL === null ? {} : { pixelL }),
       add: (shape, x, y, sx, sy, rot, colour, alpha) => { laid.shapes.push({ shape, x, y, sx, sy, rot, colour, alpha }); laid.order.push(shape); },
       picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { laid.pics.push({ frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add: add === true }); laid.order.push(frame); },
     },
@@ -69,7 +69,7 @@ const line = (b: FrameBook = book) => {
   if (!l) throw new Error('no line for the Rime Glaive');
   return l;
 };
-const lay = (it: WorldItem, age = 30, b: FrameBook = book, pixelL: number | undefined = PIXEL_L): Laid => { const s = sink(BORN + age, pixelL); line(b).painter(it, s.sink); return s.laid; };
+const lay = (it: WorldItem, age = 30, b: FrameBook = book, pixelL: number | null = PIXEL_L): Laid => { const s = sink(BORN + age, pixelL); line(b).painter(it, s.sink); return s.laid; };
 const body = (l: Laid): Pic => { if (l.pics.length !== 1) throw new Error(`${l.pics.length} pictures laid`); return l.pics[0]!; };
 const of = (l: Laid, shape: string): Shape[] => l.shapes.filter((s) => s.shape === shape);
 const shadowOf = (l: Laid): number => 1 - of(l, 'disc').reduce((t, d) => t * (1 - d.alpha), 1);
@@ -238,8 +238,9 @@ describe('where the scene tells no way (the main of T51): the glaive and its sha
 });
 
 describe('the trace on the way out (the lead: "The trace twice as wide over a 1 px dark edge: yes")', () => {
-  const AGE = 24;
-  const out = (age = AGE, pixelL: number | undefined = PIXEL_L, lineOf = 0): Laid => lay(item(STEP * age, lineOf, lineOf), age, book, pixelL);
+  // far enough out that every stroke still seen was drawn on the lane (past the pick's length from the knight), and within the first rank's throw
+  const AGE = 27;
+  const out = (age = AGE, pixelL: number | null = PIXEL_L, lineOf = 0): Laid => lay(item(STEP * age, lineOf, lineOf), age, book, pixelL);
 
   it('is strokes where the glaive\'s middle passed, under the glaive: each a dark stroke 1 px wider on each side, the blade\'s cyan over it at the ruled width, the blade\'s pale at its heart; twice the sheet\'s width', () => {
     const l = out();
@@ -271,7 +272,7 @@ describe('the trace on the way out (the lead: "The trace twice as wide over a 1 
   });
 
   it('with no px told (a list drawn for no screen) the dark edge is not laid and the two colours are', () => {
-    const boxes = of(out(AGE, undefined), 'box');
+    const boxes = of(out(AGE, null), 'box');
     expect(boxes.length).toBeGreaterThan(0);
     expect(boxes.some((b) => b.colour === edgeAndShadow().darkRgb)).toBe(false);
     expect(boxes.length % 2).toBe(0);
@@ -290,6 +291,19 @@ describe('the trace on the way out (the lead: "The trace twice as wide over a 1 
     for (let i = 1; i < xs.length - 1; i++) expect(near(xs[i]! - xs[i - 1]!, STEP * GLAIVE.dashEvery, 1e-9)).toBe(true);
     // no stroke older than the pick's ticks
     expect(a.length).toBeLessThanOrEqual(Math.ceil(GLAIVE.traceTicks / GLAIVE.dashEvery) + 1);
+  });
+
+  it('near the knight a stroke climbs with the glaive from the saddle to its lane: the strokes are where its middle was drawn, not where its ground point was', () => {
+    const age = 5;
+    const l = out(age);
+    const cyan = of(l, 'box').filter((b) => b.colour === GLAIVE_CUT.cyan);
+    expect(cyan.length).toBeGreaterThan(0);
+    expect(STEP * age).toBeLessThan(GLAIVE.easeL);
+    for (const b of cyan) {
+      expect(b.y).toBeLessThan(KNIGHT.y - FLIGHT * GLAIVE.low);
+      expect(b.y).toBeGreaterThanOrEqual(KNIGHT.y + saddleOfTheRig()[1] - 1e-9);
+    }
+    expect(AGE * STEP).toBeLessThanOrEqual(Math.min(...settingNumbers('w_glaive_throw_L')));
   });
 
   it('turns with the way: the strokes of a glaive flying down the screen lie down the screen', () => {
@@ -322,14 +336,24 @@ describe('the chips on the way back (the lead: "The chips on the way back stay a
     }
   });
 
-  it('a chip is the same chip at the next tick (no chance in it), a little lower and never above where it was shed; it is gone after the pick\'s ticks', () => {
-    const a = of(back(2.5, 60), 'tri'), b = of(back(2.5 - STEP, 61), 'tri');
-    const farthest = (list: Shape[]): Shape => list.filter((s) => s.colour === GLAIVE_CUT.cyan).reduce((p, q) => (q.x > p.x ? q : p));
+  it('a chip is the same chip at the next tick (no chance in it): it stays under where it was shed, drifts no farther than the pick, never rises, and never grows more solid', () => {
     expect(back(2.5, 60)).toEqual(back(2.5, 60));
-    // the newest chips of the two ticks: shed at the same tick, so the same size
-    const sizes = (list: Shape[]): number[] => list.filter((s) => s.colour === GLAIVE_CUT.cyan).map((s) => s.sx).sort();
-    expect(sizes(a).filter((s) => sizes(b).some((t) => near(s, t))).length).toBeGreaterThan(0);
-    expect(farthest(a).alpha).toBeLessThanOrEqual(1);
+    // the glaive a tick later is a step nearer the knight; a chip is known again by its size, which is its own
+    const cyanOf = (l: Laid): Shape[] => of(l, 'tri').filter((s) => s.colour === GLAIVE_CUT.cyan);
+    const a = cyanOf(back(2.5, 60)), b = cyanOf(back(2.5 - STEP, 61));
+    let followed = 0;
+    for (const ca of a) {
+      const cb = b.find((s) => near(s.sx, ca.sx, 1e-12));
+      if (!cb) continue;
+      followed++;
+      expect(Math.abs(cb.x - ca.x)).toBeLessThanOrEqual(GLAIVE.chipDrift[0]);
+      expect(cb.y).toBeGreaterThanOrEqual(ca.y - 1e-12);
+      expect(cb.alpha).toBeLessThanOrEqual(ca.alpha + 1e-12);
+    }
+    expect(followed).toBeGreaterThanOrEqual(a.length - 1);
+    expect(followed).toBeGreaterThan(1);
+    // and a chip comes to rest on the ground: no chip lies under the ground point of the glaive that shed it by more than the pick's drift
+    for (const c of a) expect(c.y).toBeLessThanOrEqual(KNIGHT.y + GLAIVE.chipDrift[1] / 2 + 1e-9);
   });
 
   it('no chip is laid where the glaive cannot have been: farther from the knight than the longest throw of the data', () => {

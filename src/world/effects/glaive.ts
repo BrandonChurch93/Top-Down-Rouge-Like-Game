@@ -1,14 +1,188 @@
-/** THE RIME GLAIVE IN FLIGHT: the red tests' stub (tests/world/effects/glaive.test.ts); nothing is laid yet. */
-import type { WorldPainter } from '../../contracts/world';
+/**
+ * THE RIME GLAIVE IN FLIGHT (game-plan/BALANCE-weapons.md l.527: out, a turn, and back to the hand, "once per
+ * leg"; game-plan/SOUND.md l.295: "flung flat from the hand"). THE LEAD'S RULING of Dec 6, 2026, 4:30 AM MT on
+ * the sheet of 4:25 AM MT (assets-src/fx-glaive/proof): "RIME GLAIVE: B, the short haft (169 px of the haft out,
+ * the head untouched). ... The trace twice as wide over a 1 px dark edge: yes ... The chips on the way back stay
+ * as drawn. The icon on a card stays the whole cut; only the body in flight is B." NOT RULED and not built (his
+ * point 4, a row of the Phase 3 list): the broad arc of ice of the plan's draft picture.
+ *
+ * The item the scene hands (src/scenes/level/model.ts, shapes: the rules' circle `glaive<n>` with `flight`,
+ * src/sim/weapons/rime_glaive.ts): x, y = the glaive's ground point; x2, y2 = the knight's shown place in the
+ * same picture (kit/REQUESTS.md R48); size = the hit radius, Area in it; stateSince = the tick it was thrown;
+ * endAt, keptUntil = a shape the rules have let go. ITS WAY: the contract's line (B) of T52 (src/contracts/
+ * world.ts on agent/contract-t52: on a flown circle `size2` 1 says that `angle` is the way it goes). On the main
+ * of T51 no way is told (`size2` 0), and this painter lays the glaive and its shadow ALONE; with the way told it
+ * lays the trace behind a glaive that flies away from the knight and the chips behind one that flies to him.
+ *
+ * THE PICTURE is the weapon's own icon cut shorter in the haft by script (assets-src/fx-glaive/cut_flight.py; the
+ * lead's rule of the haft, see hatchets.ts). The trace is flat strokes and the chips flat triangles in the
+ * blade's own two colours as the cut reads them: no frame more for them (the common pack's room, the sheets
+ * builder's count). On the ruled sheet the chips were corners cut from the blade's own paint; a triangle of its
+ * two colours is what a painter can lay of that with no frame.
+ */
+import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { settingNumber, settingNumbers } from '../../data/index';
+import { edgeAndShadow } from '../bodies/plan';
+import { ticksOf } from '../../sim/contract/ticks';
+import { eased, layShotShadow, saddleOfTheRig } from './hatchets';
+import { ringLeft } from './pyre';
 import type { FrameBook } from './steel';
+import { planShadow } from './stones';
+import type { StoneShadow } from './stones';
 
 export const GLAIVE_LOOK = 'rime_glaive';
 export const GLAIVE_PART = 'fx-glaive';
+/** The radius the part is cut for (assets-src/fx-glaive/part.json, size.setting). */
 export const GLAIVE_PART_SETTING = 'w_glaive_radius_L';
 export const GLAIVE_FRAME = `${GLAIVE_PART}/flight`;
-export const GLAIVE_CUT = { ownRad: 0, tip: [0, 0] as readonly [number, number], pale: 0, cyan: 0 } as const;
-export const GLAIVE = { low: 0, turnsASecond: 0, easeL: 0, shadowDiscs: 1, dashEvery: 1, dashOn: 0, traceTicks: 1, traceL: 0, traceCore: 0, edgePx: 0, chipEvery: 1, chipTicks: 1, chipL: 0 } as const;
-export function glaiveStepL(): number { return 0; }
-export function rimeGlaive(_book: FrameBook, _partRadiusL: number, _ticksASecond: number, _stepL: number): WorldPainter {
-  return (): void => {};
+
+/**
+ * The picture's own facts, MEASURED by the cut (assets-src/fx-glaive/pieces/flight.json; held to it by
+ * tests/world/effects/glaive.test.ts): `ownRad` the turn of the line from its butt to its top in the picture,
+ * `tip` where the blade's tip stands from the point it turns about, in hit radii; the blade's pale ice and its
+ * cyan, the two colours cut.py read off the blade.
+ */
+export const GLAIVE_CUT = { ownRad: -0.725866, tip: [0.729129, -0.591404] as readonly [number, number], pale: 0xfdffff, cyan: 0x4dd0ec } as const;
+
+/** THE PICKS of the look, each on the ruled sheet (assets-src/fx-glaive/sheet.py l.60 to l.75) but where said, and none a number of the game. */
+export const GLAIVE = {
+  /** The share of the height a shot flies at (`shot_flight_height_L`) the glaive flies at. */
+  low: 0.5,
+  /** Whole turns a second of the rules' ticks. */
+  turnsASecond: 3,
+  /** A glaive thrown from the saddle is on its lane, its shadow whole, this many L from the knight; it rises to the saddle the same way as it comes home. */
+  easeL: 1,
+  /** The discs the shadow's soft edge is made of (as the bolts', shots.ts). */
+  shadowDiscs: 3,
+  /** The ticks between the starts of two strokes of the trace. */
+  dashEvery: 3,
+  /** The ticks of flight a stroke is long. */
+  dashOn: 1.5,
+  /** The ticks a stroke lasts, thinning. */
+  traceTicks: 18,
+  /** THE LEAD'S WORD of 4:30 AM MT, "twice as wide": the stroke's width in L (the sheet's was 0.03). */
+  traceL: 0.06,
+  /** The share of the stroke's width its pale heart has. */
+  traceCore: 1 / 3,
+  /** THE LEAD'S WORD of 4:30 AM MT, "over a 1 px dark edge": the device pixels of dark on each side of a stroke. */
+  edgePx: 1,
+  /** The ticks between two chips shed on the way back. */
+  chipEvery: 3,
+  /** The ticks a chip lasts: it falls to the ground, then thins. */
+  chipTicks: 20,
+  /** The size in L of the square of the blade a chip is a corner of; the corner itself is about half of it across. */
+  chipL: 0.2,
+  /** The share of that square a chip's triangle is across. */
+  chipShare: 0.5,
+  /** The share of its life in which a chip falls to the ground. */
+  chipFall: 0.6,
+  /** The share of its life over which a chip thins at its end. */
+  chipThin: 0.3,
+  /** How far a chip drifts to the side and along the ground as it falls, in L. */
+  chipDrift: [0.3, 0.2] as readonly [number, number],
+} as const;
+
+const WHITE = 0xffffff;
+const TURN = Math.PI * 2;
+/** A share from 0 to 1 that is the same for the same two whole numbers: no chance in a chip (the golden share, folded). */
+const shareOf = (n: number, salt: number): number => { const v = (n * 0.6180339887498949 * (salt * 2 + 1) + salt * 0.137) % 1; return v < 0 ? v + 1 : v; };
+
+/**
+ * The L a glaive flies in a tick, STATED: the data's speed of the first rank over the rules' ticks in a second
+ * (`w_glaive_speed_L_s`). The rules' own step (rank, Fletching) is not handed to a painter; by it the trace and
+ * the chips reckon where the glaive was some ticks ago, so at a higher speed they lie a little closer to it than
+ * it flew. The glaive itself and its shadow are laid on the rules' own place.
+ */
+export function glaiveStepL(): number {
+  const first = settingNumbers('w_glaive_speed_L_s')[0] ?? 0;
+  const ticks = ticksOf(1);
+  return ticks > 0 ? first / ticks : 0;
+}
+
+/**
+ * The painter of one glaive. `partRadiusL`: the radius the part is cut for (GLAIVE_PART_SETTING).
+ * `ticksASecond`: the rules' ticks in a second. `stepL`: glaiveStepL(). This file reads no clock.
+ */
+export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: number, stepL: number, shadow: () => StoneShadow = planShadow): WorldPainter {
+  const [seatX, seatY] = saddleOfTheRig();
+  // no chip is laid where the glaive cannot have been: past the longest throw of the data
+  const longest = Math.max(0, ...settingNumbers('w_glaive_throw_L'));
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (item.shape !== 'circle' || !(item.size > 0) || !(partRadiusL > 0) || !(ticksASecond > 0)) return;
+    const f = book(GLAIVE_FRAME);
+    if (!f) return;
+    const left = ringLeft(item, sink);
+    if (!(left > 0)) return;
+    const r = item.size;
+    const now = sink.now ?? item.stateSince ?? 0;
+    const age = Math.max(0, now - (item.stateSince ?? now));
+    const lift = settingNumber('shot_flight_height_L') * GLAIVE.low;
+    const kx = item.x2, ky = item.y2;
+    // the hand it leaves and comes home to is on the side of the knight's middle the glaive is on
+    const side = item.x < kx ? -1 : 1;
+    /** Where a glaive whose ground point is (gx, gy) is drawn: at the saddle beside the knight, on its lane from the pick's length on. */
+    const drawnAt = (gx: number, gy: number): { x: number; y: number; on: number } => {
+      const on = eased(GLAIVE.easeL > 0 ? Math.hypot(gx - kx, gy - ky) / GLAIVE.easeL : 1);
+      return { x: gx + seatX * side * (1 - on), y: gy + seatY * (1 - on) - lift * on, on };
+    };
+    const at = drawnAt(item.x, item.y);
+    layShotShadow(sink, item.x, item.y, r, left * at.on, shadow(), GLAIVE.shadowDiscs);
+    const turnAt = (a: number): number => ((a / ticksASecond) * GLAIVE.turnsASecond % 1) * TURN - GLAIVE_CUT.ownRad;
+    if (item.size2 === 1 && stepL > 0) {
+      const cos = Math.cos(item.angle), sin = Math.sin(item.angle);
+      const away = cos * (item.x - kx) + sin * (item.y - ky) >= 0;
+      /** The glaive's ground point `back` ticks ago, had it flown its way of now all the while. */
+      const groundAt = (back: number): readonly [number, number] => [item.x - cos * stepL * back, item.y - sin * stepL * back];
+      if (away) {
+        // THE TRACE, on the way out alone: strokes where the glaive's middle passed, each thinning from the tick it was drawn
+        const px = sink.pixelL !== undefined && sink.pixelL > 0 ? sink.pixelL * GLAIVE.edgePx : 0;
+        const dark = edgeAndShadow().darkRgb;
+        for (let n = Math.max(0, Math.ceil((age - GLAIVE.traceTicks - GLAIVE.dashOn) / GLAIVE.dashEvery)); n * GLAIVE.dashEvery < age; n++) {
+          const a0 = n * GLAIVE.dashEvery;
+          const a1 = Math.min(a0 + GLAIVE.dashOn, age);
+          const old = age - a1;
+          if (a1 <= a0 || old >= GLAIVE.traceTicks) continue;
+          const g0 = groundAt(age - a0), g1 = groundAt(age - a1);
+          // a stroke is laid no farther back than the knight: the glaive did not fly from behind him
+          if (cos * (g0[0] - kx) + sin * (g0[1] - ky) < 0) continue;
+          const p0 = drawnAt(g0[0], g0[1]), p1 = drawnAt(g1[0], g1[1]);
+          const long = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+          if (!(long > 0)) continue;
+          const rot = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+          const mx = (p0.x + p1.x) / 2, my = (p0.y + p1.y) / 2;
+          const alpha = (1 - old / GLAIVE.traceTicks) * left;
+          if (px > 0) sink.add('box', mx, my, long + 2 * px, GLAIVE.traceL + 2 * px, rot, dark, alpha);
+          sink.add('box', mx, my, long, GLAIVE.traceL, rot, GLAIVE_CUT.cyan, alpha);
+          sink.add('box', mx, my, long, GLAIVE.traceL * GLAIVE.traceCore, rot, GLAIVE_CUT.pale, alpha);
+        }
+      } else {
+        // THE CHIPS, on the way back alone: one shed from the blade's tip on every pick's tick, fallen to the ground under where it was shed
+        const fold = Math.abs(Math.trunc(item.id)) % 64;
+        for (let n = Math.max(0, Math.ceil((age - GLAIVE.chipTicks) / GLAIVE.chipEvery)); n * GLAIVE.chipEvery <= age; n++) {
+          const born = n * GLAIVE.chipEvery;
+          const old = age - born;
+          if (old < 0 || old >= GLAIVE.chipTicks) continue;
+          const g = groundAt(old);
+          if (Math.hypot(g[0] - kx, g[1] - ky) > longest) continue;
+          const then = drawnAt(g[0], g[1]);
+          const rot = turnAt(born);
+          const tx = GLAIVE_CUT.tip[0] * r, ty = GLAIVE_CUT.tip[1] * r;
+          const sx0 = then.x + tx * Math.cos(rot) - ty * Math.sin(rot), sy0 = then.y + tx * Math.sin(rot) + ty * Math.cos(rot);
+          const key = n + fold * 7;
+          const fall = Math.min(old / (GLAIVE.chipTicks * GLAIVE.chipFall), 1) ** 2;
+          const cx = sx0 + (shareOf(key, 1) - 0.5) * GLAIVE.chipDrift[0] * fall;
+          const cy = sy0 + (g[1] - sy0) * fall + (shareOf(key, 2) - 0.5) * GLAIVE.chipDrift[1] * fall;
+          const size = GLAIVE.chipL * GLAIVE.chipShare * (0.7 + 0.6 * shareOf(key, 3));
+          const turn = shareOf(key, 4) * TURN + old * 0.2 * (1 - fall);
+          const alpha = Math.min(1, (GLAIVE.chipTicks - old) / (GLAIVE.chipTicks * GLAIVE.chipThin)) * left;
+          sink.add('tri', cx, cy, size, size, turn, GLAIVE_CUT.cyan, alpha);
+          sink.add('tri', cx, cy, size * 0.5, size * 0.5, turn, GLAIVE_CUT.pale, alpha);
+        }
+      }
+    }
+    const k = r / partRadiusL;
+    // it turns with the clock on both sides of the knight: the scene hands no way of the throw, and a mirror by the
+    // side of him the glaive is on would flip in mid flight as he rides past it
+    sink.picture(GLAIVE_FRAME, at.x, at.y, f.wL * k, f.hL * k, turnAt(age), WHITE, left, f.ax, f.ay, false);
+  };
 }

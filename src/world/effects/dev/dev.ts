@@ -75,6 +75,8 @@ import { COIN, coinAt, coinDropTicks, coinLifeTicks, coinStray, flickLeg, legAt,
 import type { LegLook } from './strays';
 import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
+import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
+import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
 import { STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone } from '../stones';
 import { pyreRing } from '../pyre';
 import { FIREBALL_PART_SETTING } from '../open';
@@ -279,6 +281,11 @@ const FROZEN_LOOK = 'frozen';
 /** The strength of the round disc a sheet sets beside the plan's shadow (assets-src/fx-stone/sheet_take.py, RIM_FILL: what the lead looked at). */
 const STONE_ROUND_DISC = 0.2;
 const STONE_PLACES: readonly (readonly [number, number])[] = [[1.5, -0.55], [1.95, 0.1], [-1.35, 0.9], [0.35, -1.6]];
+/**
+ * The ways the page tells of its stand-in glaives, by the id of the shape (the keys `glaiveOt<age>` and `glaiveBt<age>`): the scene of this main tells a flown circle no way
+ * (the contract's line (B) is T52's), so the page's own line of the Rime Glaive writes `size2` 1 and `angle` into the item it hands the GAME'S painter, as the scene will.
+ */
+const glaiveWays = new Map<number, number>();
 /** The lines of the bodies' painters the page has laid its pennant behind, so that none is wrapped twice. */
 const pennantLines = new Set<string>();
 /** `groundShownAs`: the strength the page shows the ground looks' one layer at in place of the scene's own (view.ts, GROUND_LAYER); null: the scene's own. */
@@ -1144,6 +1151,7 @@ const effectsDev = {
     const now = st.clock.tick;
     const at = st.rider.pos;
     const near = [...st.enemies].filter((e) => (e as unknown as { hp: number }).hp > 0).sort((a, b) => Math.hypot(a.pos.x - at.x, a.pos.y - at.y) - Math.hypot(b.pos.x - at.x, b.pos.y - at.y))[0]?.pos ?? { x: at.x + 1, y: at.y };
+    glaiveWays.clear();
     const laid: { what: string; weapon: string; shape: unknown; life?: { from: number; until: number }; form?: string }[] = [];
     const lay = (what: string, weapon: string, shape: unknown, life?: { from: number; until: number }, form?: string): void => { laid.push({ what, weapon, shape, ...(life ? { life } : {}), ...(form ? { form } : {}) }); };
     for (const what of whats) {
@@ -1181,6 +1189,37 @@ const effectsDev = {
           const into = Number(stones[2]) + i * STONE_PLACES.length;
           lay(what, STONE_LOOK, { kind: 'circle', x: at.x + dx, y: at.y + dy, r }, { from: now - into, until: now - into + span - 1 });
         });
+      }
+      // THE CINDER HATCHETS' FAN (../hatchets.ts, the game's painter): `hatchets1t12R` the fan of rank 1 (the data's count over the data's angle) 12 ticks after it was loosed,
+      // thrown to the knight's right (`L`: his left), each hatchet the rules' capsule from where it was a tick ago to where it is (src/sim/weapons/cinder_hatchets.ts), at the
+      // data's speed with no Fletching and no Area. Where the page's rider faces is not read: the side is the key's.
+      const hatchets = /^hatchets([1-5])t(\d+)([RL])$/.exec(what);
+      if (hatchets) {
+        const rank = Number(hatchets[1]) - 1, age = Number(hatchets[2]);
+        const count = settingNumbers('w_hatchets_count')[rank] ?? 0, deg = settingNumbers('w_hatchets_fan_deg')[rank] ?? 0;
+        const step = settingNumber('w_hatchets_speed_L_s') / ticksOf(1);
+        const facing = hatchets[3] === 'L' ? Math.PI : 0;
+        for (let i = 0; i < count; i++) {
+          const way = facing + (count > 1 ? ((-deg / 2 + (i * deg) / (count - 1)) * Math.PI) / 180 : 0);
+          lay(what, HATCHET_LOOK, { kind: 'capsule', x0: at.x + Math.cos(way) * step * age, y0: at.y + Math.sin(way) * step * age, x1: at.x + Math.cos(way) * step * (age + 1), y1: at.y + Math.sin(way) * step * (age + 1), r: settingNumber(HATCHET_PART_SETTING) }, { from: now - age, until: now });
+        }
+      }
+      // THE RIME GLAIVE (../glaive.ts, the game's painter): `glaiveOt12R` one glaive 12 ticks after its throw on its way OUT to the knight's right (`L`: his left), its way
+      // told as the scene will tell it in T52; `glaiveBt40R` the same on its way BACK, the first rank's throw behind it; `glaiveNt12R` on its way out with NO way told, as the
+      // scene of this main hands it. The rules' circle (src/sim/weapons/rime_glaive.ts), the data's speed and throw of the first rank, no Fletching and no Area.
+      const glaive = /^glaive([OBN])t(\d+)([RL])$/.exec(what);
+      if (glaive) {
+        const age = Number(glaive[2]);
+        const step = glaiveStepL();
+        const out = step > 0 ? (settingNumbers('w_glaive_throw_L')[0] ?? 0) / step : 0;
+        const line = glaive[3] === 'L' ? Math.PI : 0;
+        const far = (glaive[1] === 'B' ? Math.max(0, 2 * out - age) : Math.min(age, out)) * step;
+        if (glaive[1] !== 'N') {
+          glaiveWays.set(Number.MAX_SAFE_INTEGER - 1 - laid.length, glaive[1] === 'B' ? line + Math.PI : line);
+          const game = rimeGlaive(frameInfo, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL());
+          register('shape', GLAIVE_LOOK, ANY, (item, sink) => { const way = glaiveWays.get(item.id); if (item.shape === 'circle') game(way === undefined ? item : { ...item, size2: 1, angle: way }, sink); });
+        }
+        lay(what, GLAIVE_LOOK, { kind: 'circle', x: at.x + Math.cos(line) * far, y: at.y + Math.sin(line) * far, r: settingNumber(GLAIVE_PART_SETTING) }, { from: now - age, until: now });
       }
       if (what === 'storm') lay(what, 'mutation_storm', { kind: 'circle', x: at.x, y: at.y, r: settingNumbers('mutation_storm_static_charge')[2] ?? 0 });
       if (what === 'holy') {
