@@ -1,15 +1,19 @@
-// THE TOP WALL OF A RING ON THE UPRIGHT PHONE: A PROOF BEHIND A LEVER THAT IS OFF (the lead's rows of Dec 6,
+// THE TOP WALL OF A RING ON THE UPRIGHT PHONE: A LEVER, ON IN THE BUILD AS A WORKING VALUE (the lead's ruling
+// of Dec 6, 2026, 3:58 PM MT: "QUESTION 1: YES: one commit of yours on top with the lever on and clause (1)
+// turned ... It is a working value; Brandon may say no, so keep the lever a lever". To undo: the lever off in
+// src/sim/rider/index.ts and clause (1) here turned back; every other clause turns the lever itself.)
+// It began as a proof behind a lever that was off (the lead's rows of Dec 6,
 // 2026, 2:25 and 2:32 PM MT: "ON THE UPRIGHT PHONE THE TOP WALL OF A RING GOES UNDER THE TOP STRIP AND THE
 // TRAY ... the clamp counts the strip and the foot of the tray only at a wall of the MAP (heldAtEdge, R96);
 // the wall of a ring is held by nothing on the upright phone ... a STOP like heldAtEdge, the camera follows
 // him as today and only never goes so low that the top of the ring passes under the foot of the strip and
 // tray ... Behind a lever that is OFF, red first ... Nothing lands on before my word").
 // The plan as written (game-plan/BALANCE-feel.md l.176): "On an upright phone ... the camera stays at 1.00x
-// and uses normal knight follow (1.00 knight weight, no ring-centre pull)". So with the lever off (the build)
-// the camera is the plan's, and (1) and (2) hold that; (3) on hold the stop with the lever turned on HERE
-// alone, clause by clause:
-//  (1) the lever is off in the build;
-//  (2) AS BUILT, lever off: he at the floor's foot, the top of the outer ring lies under the foot of the
+// and uses normal knight follow (1.00 knight weight, no ring-centre pull)". So with the lever off the camera
+// is the plan's, and (2) holds that with the lever turned off HERE; (3) on hold the stop with the lever turned
+// on HERE, whatever the build has, clause by clause:
+//  (1) the lever is on in the build;
+//  (2) the lever off: he at the floor's foot, the top of the outer ring lies under the foot of the
 //      window's own top interface (the fault the row names);
 //  (3) lever on, once the camera rests in the locked ring: on no tick of a ride down to the wall, along it,
 //      back and down again does the top of the outer ring lie under that foot while he stands above the
@@ -157,27 +161,30 @@ function toFoot(f: Fixture, each?: () => void): void {
   steer(f, 0, 1);
   tick(f, LONG, each);
 }
-/** The same thing done with the lever turned on, and put back. */
-function on<T>(run: () => T): T {
-  RING_TOP_STOP.on = true;
+/** The same thing done with the lever turned so, and put back. */
+function lever<T>(to: boolean, run: () => T): T {
+  RING_TOP_STOP.on = to;
   try {
     return run();
   } finally {
     RING_TOP_STOP.on = AS_BUILT;
   }
 }
+/** With the lever on (the build's working value), and with it off (the plan as written, l.176). */
+const on = <T>(run: () => T): T => lever(true, run);
+const leverOff = <T>(run: () => T): T => lever(false, run);
 /** The rectangle of a tick, as numbers to hold one ride against another. */
 const shown = (v: View): number[] => [v.x, v.y, v.w, v.h, v.zoom];
 
-describe('(1), (2) the lever is off, and what the build shows today', () => {
-  it('the lever is off in the build, and the showcase has an upright window and others', () => {
-    expect(AS_BUILT).toBe(false);
+describe('(1), (2) the lever is on in the build, and what the plan as written shows with it off', () => {
+  it('the lever is on in the build (a working value), and the showcase has an upright window and others', () => {
+    expect(AS_BUILT).toBe(true);
     expect(UPRIGHT.length).toBeGreaterThan(0);
     expect(OTHER.length).toBeGreaterThan(0);
   });
 
   for (const w of UPRIGHT) {
-    it(`AS BUILT, ${w.name} ${w.kind}: he at the floor's foot, the top of the outer ring lies under the foot of the top interface`, () => {
+    it(`THE LEVER OFF, ${w.name} ${w.kind}: he at the floor's foot, the top of the outer ring lies under the foot of the top interface`, () => leverOff(() => {
       const f = fight(w);
       toFoot(f);
       expect(RING_TOP_STOP.on).toBe(false);
@@ -188,7 +195,7 @@ describe('(1), (2) the lever is off, and what the build shows today', () => {
       tick(f, LONG);
       expect(share(f)).toBeCloseTo(REST_Y, 9);
       expect(clearH(f)).toBeGreaterThan((RING_R + BAND) * TWO);
-    });
+    }));
   }
 });
 
@@ -360,15 +367,15 @@ describe('(8) the lever on: every other window, and the upright phone outside a 
 
   for (const w of OTHER) {
     it(`${w.name} ${w.kind}: a ride in a ring shows the same rectangle on every tick`, () => {
-      const off = ride(w, true);
+      const off = leverOff(() => ride(w, true));
       expect(on(() => ride(w, true))).toEqual(off);
     });
   }
   for (const w of UPRIGHT) {
     it(`${w.name} ${w.kind}: a ride outside a ring shows the same rectangle on every tick, and a ride in a ring does not`, () => {
-      const off = ride(w, false);
+      const off = leverOff(() => ride(w, false));
       expect(on(() => ride(w, false))).toEqual(off);
-      expect(on(() => ride(w, true))).not.toEqual(ride(w, true));
+      expect(on(() => ride(w, true))).not.toEqual(leverOff(() => ride(w, true)));
     });
   }
 });
@@ -376,13 +383,15 @@ describe('(8) the lever on: every other window, and the upright phone outside a 
 describe('THE MEASURE (printed): where he stands at the floor\'s foot, and what the stop costs', () => {
   it('each upright window under each kind of bar', () => {
     for (const w of UPRIGHT) {
-      const off = fight(w);
-      toFoot(off);
-      const hiddenOff = hidden(off);
-      const belowOff = bottom(off.state.view) - off.state.rider.pos.y;
-      steer(off, 0, 0);
-      tick(off, LONG);
-      const restBelow = bottom(off.state.view) - off.state.rider.pos.y;
+      const [hiddenOff, belowOff, restBelow] = leverOff(() => {
+        const off = fight(w);
+        toFoot(off);
+        const under = hidden(off);
+        const riding = bottom(off.state.view) - off.state.rider.pos.y;
+        steer(off, 0, 0);
+        tick(off, LONG);
+        return [under, riding, bottom(off.state.view) - off.state.rider.pos.y] as const;
+      });
       const f = on(() => {
         const g = fight(w);
         toFoot(g);

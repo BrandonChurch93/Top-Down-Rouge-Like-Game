@@ -310,17 +310,20 @@ function placeOf(spot: unknown): Vec | null {
 }
 
 /**
- * THE TOP WALL OF A RING ON THE UPRIGHT PHONE: A PROOF BEHIND A LEVER THAT IS OFF (the lead's rows of Dec 6,
+ * THE TOP WALL OF A RING ON THE UPRIGHT PHONE: A LEVER, ON AS A WORKING VALUE (the lead's ruling of Dec 6,
+ * 2026, 3:58 PM MT: "QUESTION 1: YES: one commit of yours on top with the lever on ... It is a working value;
+ * Brandon may say no, so keep the lever a lever"). To undo: `on: false` here and clause (1) of the test turned
+ * back; with it off the camera is the camera of before on every tick, and nothing of the stop is written.
+ * How it came (the lead's rows of Dec 6,
  * 2026, 2:25 and 2:32 PM MT: "ON THE UPRIGHT PHONE THE TOP WALL OF A RING GOES UNDER THE TOP STRIP AND THE
  * TRAY ... a STOP like heldAtEdge, the camera follows him as today and only never goes so low that the top of
  * the ring passes under the foot of the strip and tray ... Behind a lever that is OFF ... Nothing lands on
  * before my word"). The plan as written (game-plan/BALANCE-feel.md l.176: "On an upright phone ... the camera
  * stays at 1.00x and uses normal knight follow (1.00 knight weight, no ring-centre pull)") holds a ring's wall
- * by nothing there, so the cure changes the plan's camera and waits on Brandon's word: the build has it OFF,
- * and with it off the camera is the camera of before on every tick. No line of the game writes it; a test
- * alone turns it on, in its own file (tests/sim/rider/camera-ring-top.test.ts).
+ * by nothing there, so the cure changes the plan's camera and waits on Brandon's word. No line of the game
+ * writes it; a test alone turns it, in its own file (tests/sim/rider/camera-ring-top.test.ts).
  */
-export const RING_TOP_STOP: { on: boolean } = { on: false };
+export const RING_TOP_STOP: { on: boolean } = { on: true };
 
 /**
  * The camera's centre, up and down, that shows a place of his ON the line where the thumb zone begins, in a
@@ -512,7 +515,7 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   }
   const toX = r.pos.x + rest.x + leadX * (1 - onX);
   let toY = r.pos.y + rest.y + leadY * (1 - onY);
-  // THE TOP WALL OF A RING ON THE UPRIGHT PHONE (RING_TOP_STOP above; OFF in the build, so none of this is
+  // THE TOP WALL OF A RING ON THE UPRIGHT PHONE (RING_TOP_STOP above; with the lever off none of this is
   // read): where the camera follows him in a ring (l.176, the upright phone), the place it goes to is never
   // so low that the top of the outer ring (the floor and its band, at the ring's shown spot: the one the
   // scene draws it at) passes under the foot of the top strip and the tray (the contract's hudFoot), both
