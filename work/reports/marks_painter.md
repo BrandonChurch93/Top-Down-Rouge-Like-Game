@@ -4,7 +4,7 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
-## MARKS 72: A BOLT OF SEVERAL PIECES PAINTED AS ONE LINE, EACH PIECE ITS SHARE, BEHIND A LEVER THAT IS OFF; A SHEET FOR THE LEAD'S LOOK (Dec 6, 2026; written 2:20 PM MT, clock read)
+## MARKS 72: A BOLT OF SEVERAL PIECES PAINTED AS ONE LINE, EACH PIECE ITS SHARE, BEHIND A LEVER THAT IS OFF; A SHEET FOR THE LEAD'S LOOK (Dec 6, 2026; written 2:19 PM MT, clock read)
 
 Branch `agent/world-marks-bolt-one`, on MARKS 69 a9b6bdc1c318f1de2c4740cd1acd23741a8ddc1d (the lords' join that
 holds the scene's d297c198 and the contract's e3661a3b). No round: a sheet for the lead's look, nothing wired.
@@ -80,7 +80,7 @@ in the report of those branches).
   sheet for V1/V5.
 - Proofs, `assets-src/marks/proof/` (git add --sparse):
   `Dusk Knight - bolt of three pieces as one line {palest|darkest} floor {computer - 1636x2452|upright phone - 1636x3646}.png`.
-- Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3. Working minutes at the writing: 4,850.
+- Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3. Working minutes at the writing: 4,849.
 
 ## MARKS 68: THE PRINT OF A BEAM'S FAN (sweep.beam), OVER THE CONTRACT'S 6b6c6664, FOR T54 (Dec 6, 2026; written 12:42 PM MT, clock read)
 
