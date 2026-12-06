@@ -36,15 +36,23 @@ export interface FrontCard {
   readonly word: 'cone.front' | 'ring.front';
   /** The hazards of the card that carry the footprint, of all the lord's hazards on a tick. */
   readonly prints: (f: LordFixture) => Hazard[];
+  /**
+   * How the fight is brought from the lord's entry to the first tick of the card's tell, where the card
+   * needs more than its phase and a rider in range (a card that falls back when it does not fit).
+   */
+  readonly reach?: (f: LordFixture) => void;
 }
 
 /** The lord at the first tick of the card's tell, with the hazards that carry the footprint. */
 function atLock(of: FrontCard): { f: LordFixture; marks: Hazard[] } {
   const f = lordFixture({ land: of.land });
   enter(f);
-  toPhase(f, of.phase);
-  toTell(f, of.card, () => inRange(f));
-  expect(own(f).fallback).toBe(false);
+  if (of.reach) of.reach(f);
+  else {
+    toPhase(f, of.phase);
+    toTell(f, of.card, () => inRange(f));
+  }
+  expect(own(f)).toMatchObject({ step: 'tell', card: of.card, phase: of.phase, fallback: false });
   expect(own(f).from).toBe(f.state.clock.tick);
   const marks = of.prints(f);
   expect(marks.length).toBeGreaterThan(0);
