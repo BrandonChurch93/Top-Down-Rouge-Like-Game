@@ -2,6 +2,19 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:52 AM MT: DV-T53j, TWO OWNERS' ANSWERS INTO THE ROWS (not found 2 to 0, not built 24 to 26), AND THE APPS BUILDER'S THREE SETTINGS ASKED OF THE LEAD AS AN ADDENDUM
+
+OWNERS' ANSWERS (STATED by them; the two rows of `pipeline/settings-unread.read.tsv` written anew, kind asked to unbuilt):
+- `tier_first_beat_s`, the enemies' builder (10:30 AM MT, read on main fe55e8f6): NOT BUILT. No file of src/sim/director or src/sim/enemies names it or a tougher form's first showing under any name, and no typed figure stands in for it; `lesson_beat_s` (src/sim/director/plan.ts l.10 to l.12) holds only a new role's first lesson.
+- `courtier.lure_bulge_L`, the boss roles' builder (his stamp 10:38 AM MT, searched on his head ba0ad980): the Courtier's three Lure Bolt lines are STRAIGHT today, bent by no other name; src/sim/boss/marksman.ts names the arc in its head under WAITS. His seat's row, said to the lead with his T53 hand-in.
+MEASURED after the two rows: 6 of 6 node tests of the readings; the list: 127 rows, 125 stand, 2 moved (the two bar_lift, as before); kinds 33 / 21 / 34 / 4 / 4 / 5 / 26 / 0. The settings a player could meet that the game does not read by name: 34 (the 32 and these two). No file of src/data moved.
+
+THE APPS BUILDER'S ASK (10:50 AM MT): three settings for the lead's ruling to G2 of 9:32 AM MT (Defeat and Victory do not rise: the dim eases in over 0.25 s, the panel settles over 0.3 s, under Reduce Motion both a plain fade of 0.15 s).
+- MEASURED by search (game-plan/, kit/addenda/ on main fe55e8f6 and trial/t52 ccf2bd12, src/data/settings.json): no line of the plan and no addendum holds the three; 041 is the newest addendum. `level_up_dim_s`, `level_up_reduce_motion_fade_s` (037) and `chest_reduce_motion_fade_s` (030) are other screens' settings and are not borrowed.
+- DECISION (what, why, where): no row written. A setting stands on a line a view can name, and a ruling in a mail is none ("a word no line of the plan gives stays out of settings.json"); an addendum is the lead's file. Asked of the lead at 10:52 AM MT with my pick: addendum 042 with `results_dim_s` = 0.25 s, `results_panel_s` = 0.30 s, `results_reduce_motion_fade_s` = 0.15 s (the apps builder's own names, one set for both screens), read by three rows of `pipeline/addenda.where.tsv`, red first, the data set moving once. The apps builder was told the names and that no sha stands yet.
+
+NOT DONE: the three rows (they wait for 042); the merge of main and the scene builder's four lines (at the landing). Answers still out: the packs' builder (the typed 300); the apps' builder says NARROW and REST_STRENGTH are on his list after the landing.
+
 ## Dec 6, 2026, 10:27 AM MT: DV-T53i, THE 127 HAND READINGS ARE A FILE THE TOOL READS AND CHECKS AGAINST THE TREE (a list and no gate, red first, by the lead's yes of 10:21 AM)
 
 WHAT IT HOLDS:
