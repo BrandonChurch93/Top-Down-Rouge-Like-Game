@@ -2,6 +2,42 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE EFFECTS PAINTER'S TRIAL WEIGHED, and ONE CORRECTION of my reading below (his ask of 10:22 AM MT; Dec 6, 2026)
+
+Written at 10:26 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No build, no file of the game written; this commit is the report alone.
+
+CORRECTION (my reading of 09:26, the Hatchets' row): the 2.7 L2 of paint where nothing hits is MEASURED and stands; that it is "flame trail" was my reading of it, not measured, and it is WRONG. Measured now, one volley, paint at 0.25 or more: the hatchet's own picture lays 1.87 L2 outside the hit (it is lifted 0.19 up the glass along the whole flight), the flame 0.36, the shadow 0.00. With the tongue alone the flame's part is the same 0.36. What stands outside the hit is the lift, not the trail.
+
+### What was weighed (MEASURED)
+
+- "today" a817a5afa63e7aec0f0c5bafabe2a727e02fd444 and the trial 0ab759ed4eec7647e9a7fc40cb8c95b49734a7d8 of origin agent/world-effects, each checked out detached in my clone, tree clean, and left again. The same script as below (/tmp/reach/reach.test.ts, 1 passed each run), rank 1 base, 12 s; the trial's switches set on its own object at the run, no file touched: as it stands, `strong: true`, `hatchets: 'thin'`.
+- The weigher now gives five strengths in one pass (/tmp/reach/an2.py: seen at 0.05, 0.10, 0.15, 0.25, 0.50), the share within 1.0 L of the knight, and the ticks of paint after the last live tick with the share of the last hit they cover.
+- His tree's own common pack (main's, blob 57dd215b) holds no fx-hatchet frame, so on his tree the Hatchets' painter lays nothing. The Hatchets were weighed with the pack of trial/t52 797e7172 (blob 53d1f9e5) held in its place. The Greatsword's, the Lance's, the Horn's and the Stones' calls are identical under both packs (the dumps compared).
+
+### Greatsword: seen share of the hit a tick, mean (today / trial 0.16 / strong 0.32)
+
+| Seen at | whole wedge | within 1.0 L of him |
+|---|---|---|
+| 0.05 | 0.50 / 1.00 / 1.00 | 0.01 / 1.00 / 1.00 |
+| 0.10 | 0.43 / 0.93 / 1.00 | 0.00 / 0.96 / 1.00 |
+| 0.15 | 0.38 / 0.87 / 0.95 | 0.00 / 0.93 / 0.96 |
+| 0.25 | 0.30 / 0.40 / 0.86 | 0.00 / 0.00 / 0.93 |
+| 0.50 | 0.14 / 0.19 / 0.28 | 0.00 / 0.00 / 0.00 |
+
+Mean opacity over the hit a tick: 0.18 / 0.30 / 0.41. Paint outside the wedge at 0.10 or more: 0.00 L2 in all three. Ticks drawn: as today. The fill is whole from the first live tick (the least tick at 0.15: 0.85).
+
+### Lance (today / trial)
+
+The live ticks are as today (seen 0.39 / 0.29 / 0.15 at 0.10 / 0.25 / 0.50). Ticks of paint after the last live tick: at 0.10, 2 / 4; at 0.25, 1 / 4; at 0.50, 0 / 3. The share of the lane those ticks paint: at 0.25, 0.05 / 0.06 (0.02 to 0.09); at 0.10, 0.18 / 0.15. So the picture is up 12 ticks of the lane's 14 where it was 9, and what holds is a line that covers a twentieth of the lane. STATED (his note): the scene keeps a shape 6 ticks, so 8 needs the scene's row.
+
+### Hatchets (today / inside / thin; the T52 head's pack)
+
+Front of the paint minus front of the hit: -0.33 to -0.15 / -0.15 to 0.00 / the same as inside. Seen share a tick at 0.25: 0.45 / 0.46 / 0.46. Paint outside the hit over the 12 s: 2.70 / 2.70 / 2.70 L2 (the lift, see the correction). Calls of the flame's frame: 5292 / 1512 / 3672.
+
+### Not touched by the trial
+
+Frost Horn and Rune Stones: identical to today.
+
 ## A READING, no build: the reach of the forward weapons at rank 1 against what is drawn (the lead's order of 9:13 AM MT; Dec 6, 2026)
 
 Written at 09:26 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. Read on the head trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06 (tree 810cb2678973854ca7ef8126934790d49d2be636), tree clean, no file of the repo written by the script. This commit is the report alone over 7422de14.
