@@ -26,9 +26,10 @@ IT PROVES BEFORE IT WRITES, for each view and window, ON THE STILLS (PNG):
   - TODAY and DENSER differ px for px, as the whole still and as the bare field;
   - ONE STATE: every px in which the two whole stills differ is a px in which the two bare fields differ;
   - THE TILE'S SIDE IS MEASURED ON THE BARE FIELD ITSELF: the still is laid over itself shifted along its longer side,
-    px by px, and the least shift at which it lies on itself as well as at its best (within NEAR of the least mean
-    step) is the tile's side as drawn. It is asserted within ONE_PX of the tile's side in L times the still's px a L,
-    for each lay; the two lays' sides differ, and their ratio is the data's start of the view;
+    px by px; the shift of the least mean step is a whole number of tiles, and the tile's side as drawn is that shift
+    over the greatest whole number at which the still still lies on itself (its mean step there at least DOWN of
+    the way from the median of all shifts to the least). It is asserted within ONE_PX of the tile's side in L times
+    the still's px a L, for each lay; the two lays' sides differ, and their ratio is the data's start of the view;
   - the two panels of every row are not equal px for px.
 It writes proof/dense-sheet.json."""
 import hashlib, json, os, sys
@@ -48,15 +49,15 @@ MODELS = {'the base tile of the grass': 'gpt_image_2_6_sunburst', 'the paving, t
 TAKES = 'floor reference 2 made, 1 in use; base 10, 1; decals 6, 3; earth 7, 1; drifts 2, 0; pillar reference 1, 1; pillar sheet 2, 1; none approved'
 BASE = 'floor-la1/base'
 # The script's own frames and bounds, in px or as shares: none a number of the game.
-PANEL = {'ipad': (860, 600), 'phoneUpright': (860, 760)}   # the 100 percent panel, about the knight
+PANEL = {'ipad': (860, 520), 'phoneUpright': (860, 700)}   # the 100 percent panel, about the knight
 GRASS = (286, 190)                 # the box of plain grass shown at 300 percent
 TIMES = 3
 GRID = 26                          # the step of the places looked at for the plainest grass
 OFF_KNIGHT = 260                   # that box keeps this far from the knight
-WHOLE = {'ipad': 0.42, 'phoneUpright': 0.33}   # a whole window, scaled down for the repeat
+WHOLE = {'ipad': 0.36, 'phoneUpright': 0.33}   # a whole window, scaled down for the repeat
 ROWS = 3                           # every third row (or column) of a still is laid over itself
 FROM, SHORT_OF = 150, 300          # the shifts tried: from this many px to the still's longer side less this many
-NEAR = 1.1                         # "as well as at its best": within a tenth of the least mean step
+DOWN = 1 / 3                       # "lies on itself": its mean step at that shift is at least a third of the way down from the median of all shifts to the least
 ONE_PX = 1.0
 TILE = (190, 30, 60)
 
@@ -77,11 +78,17 @@ def side_as_drawn(im):
     step = {}
     for s in range(FROM, g.shape[1] - SHORT_OF):
         step[s] = float(np.abs(g[:, s:] - g[:, :-s]).mean())
-    least = min(step.values())
-    side = min(s for s, v in step.items() if v <= NEAR * least)
-    # the true bottom about that shift, should the first shift under the bound stand a px before it
-    while step.get(side + 1, 1e9) < step[side]: side += 1
-    return side, round(step[side], 2), round(least, 2), round(float(np.median(list(step.values()))), 2), 'x' if along_x else 'y'
+    best = min(step, key=step.get)
+    least, median = step[best], float(np.median(list(step.values())))
+    bound = median - (median - least) * DOWN
+    # the best shift may be a whole number of tiles: the side is the best shift over the greatest whole number at
+    # which the still still lies on itself (a side of half a px lies between two shifts: the better of the two is read)
+    side, at_it = float(best), least
+    for k in range(2, best // FROM + 1):
+        lo = int(np.floor(best / k))
+        v = min(step.get(lo, 1e9), step.get(lo + 1, 1e9))
+        if v <= bound: side, at_it = best / k, v
+    return round(side, 2), round(at_it, 2), round(least, 2), round(median, 2), 'x' if along_x else 'y', best
 
 
 def one(facts, window, start, tile_px):
@@ -102,10 +109,10 @@ def one(facts, window, start, tile_px):
     assert not bool((whole_d & ~bare_d).any()), (window, 'the whole stills differ where the bare fields do not: not one state')
     lays = {}
     for word, im, side_L in (('today', today_bare, f['tileL']['today']), ('dense', dense_bare, f['tileL']['dense'])):
-        side, at_it, least, median, along = side_as_drawn(im)
+        side, at_it, least, median, along, best = side_as_drawn(im)
         assert abs(side - side_L * px) <= ONE_PX, (window, word, 'the tile as drawn has not the side the lay names', side, side_L * px)
         lays[word] = {'the_tiles_side_L': side_L, 'the_tiles_side_measured_on_the_bare_field_px': side, 'measured_along': along, 'the_lays_side_times_the_stills_px_a_L': round(side_L * px, 2),
-                      'mean_step_of_the_still_on_itself_at_that_shift': at_it, 'the_least_mean_step_of_all_shifts': least, 'the_median_of_all_shifts': median,
+                      'the_shift_of_the_least_mean_step_px': best, 'mean_step_of_the_still_on_itself_at_the_side': at_it, 'the_least_mean_step_of_all_shifts': least, 'the_median_of_all_shifts': median,
                       'the_tiles_own_px_to_one_L': round(tile_px / side_L, 2), 'one_px_of_the_tile_is_drawn_over_px_of_the_window': round(side / tile_px, 3),
                       'tiles_across_the_windows_width': round(view['w'] / side_L, 2), 'tiles_down_the_windows_height': round(view['h'] / side_L, 2)}
     assert lays['today']['the_tiles_side_measured_on_the_bare_field_px'] > lays['dense']['the_tiles_side_measured_on_the_bare_field_px'], (window, 'the two lays have one side')
@@ -176,7 +183,7 @@ def main():
 
     def lay_said(r, word):
         l = r['lays'][word]
-        return (f"the tile {l['the_tiles_side_L']:.2f} L, its side MEASURED {l['the_tiles_side_measured_on_the_bare_field_px']} px of the window along {l['measured_along']} "
+        return (f"the tile {l['the_tiles_side_L']:.2f} L, its side MEASURED {l['the_tiles_side_measured_on_the_bare_field_px']:g} px of the window along {l['measured_along']} "
                 f"({l['the_lays_side_times_the_stills_px_a_L']} by the lay), {l['the_tiles_own_px_to_one_L']} px of the tile to one L, one px of the tile over {l['one_px_of_the_tile_is_drawn_over_px_of_the_window']} px of the window, "
                 f"{l['tiles_across_the_windows_width']} tiles across the window and {l['tiles_down_the_windows_height']} down")
 
@@ -206,7 +213,7 @@ def main():
              "(no committed replay), started once at the data's start of the view and once at the whole view; at its last tick the page draws the state as the game lays it (TODAY) and the same state with the base's tiles laid at the denser side (DENSER), then the whole again, which is the first still to the byte. "
              f"A dev page on the build's own scene and painters, the packs through the app's door, no interface; each still is drawn at the whole tick by the page's own scene, not window.game.draw(). No enemy has come at that tick. Chrome {f0['browser']}, drawing {f0['drawing']}."),
             ('PROVED AND MEASURED BY THIS SCRIPT ON THE STILLS (PNG)', "For each view and window: the four stills are the pictures their FACTS name and are of one tick and one view; TODAY and DENSER are not equal px for px, as the whole still and as the bare field; every px in which the whole stills differ is one in which the bare fields differ (one state); "
-             f"THE TILE'S SIDE IS MEASURED ON THE BARE FIELD ITSELF: the still laid over itself shifted along its longer side, the least shift at which it lies on itself as well as at its best; it is within {ONE_PX:g} px of the lay's side times the still's px a L, for each lay, and the two sides stand as the start of the view (asserted). "
+             f"THE TILE'S SIDE IS MEASURED ON THE BARE FIELD ITSELF: the still laid over itself shifted along its longer side px by px, the shift of the least mean step over the greatest whole number of tiles at which the still still lies on itself; it is within {ONE_PX:g} px of the lay's side times the still's px a L, for each lay, and the two sides stand as the start of the view (asserted). "
              + ' '.join(said(word, w) for word in views) + (f" THE GRASS AT 300 PERCENT (the iPad, the closer start; the box of the plainest grass of today's bare field, found by script off the knight): the mean step between a px and its right neighbour, of 255, "
                                                           f"TODAY {grass['mean_step_between_neighbours_today']}, DENSER {grass['mean_step_between_neighbours_denser']}: a measure of how fine it is drawn, not of how good it looks." if w == 'ipad' else '')),
             ('THE MARGINS', "A panel at 100 percent is the still's own px, not scaled, cut about the knight by one frame. A panel at 300 percent is the still's px each laid three by three. A panel of a whole window is the bare field scaled down to the percent in its label. "
@@ -234,7 +241,7 @@ def main():
             big = lambda k: pics[k].crop(box).resize((GRASS[0] * TIMES, GRASS[1] * TIMES), Image.NEAREST)
             a, b = big('today_bare'), big('dense_bare')
             assert not np.array_equal(np.asarray(a), np.asarray(b)), ('the two panels at 300 percent are equal')
-            blocks.append((f"THE GRASS ITSELF AT 300 PERCENT: {WINDOWS[w]}, {said_view['start']}, the bare field, one box of {GRASS[0]} by {GRASS[1]} px of the still",
+            blocks.append((f"THE GRASS ITSELF AT 300 PERCENT: the iPad at the closer start, the bare field, one box of {GRASS[0]} by {GRASS[1]} px of the still",
                            [[(f"TODAY at 300 percent (each px of the still three by three): one px of the tile over {r['lays']['today']['one_px_of_the_tile_is_drawn_over_px_of_the_window']} px of the window; mean step between neighbours {grass['mean_step_between_neighbours_today']} of 255; the still {r['px_a_L']} px a L", a, []),
                              (f"DENSER at 300 percent (each px of the still three by three): one px of the tile over {r['lays']['dense']['one_px_of_the_tile_is_drawn_over_px_of_the_window']} px of the window; mean step between neighbours {grass['mean_step_between_neighbours_denser']} of 255; the still {r['px_a_L']} px a L", b, [])]]))
         share = WHOLE[w]
@@ -247,7 +254,7 @@ def main():
                 l = r['lays'][lay]
                 side = l['the_tiles_side_measured_on_the_bare_field_px'] * share
                 ticks = [([0, round(side)], TILE, False)] if side < small.width else []
-                row.append((f"{name}, {'the closer start' if word == 'start' else 'the full view'}, the whole window at {round(share * 100)} percent: the tile's side {l['the_tiles_side_measured_on_the_bare_field_px']} px of the still (measured along {l['measured_along']}), "
+                row.append((f"{name}, {'the closer start' if word == 'start' else 'the full view'}, the whole window at {round(share * 100)} percent: the tile's side {l['the_tiles_side_measured_on_the_bare_field_px']:g} px of the still (measured along {l['measured_along']}), "
                             + (f"{round(side)} px here, between the two red ticks" if ticks else f"{round(side)} px here, wider than this panel: no tick") + f"; {l['tiles_across_the_windows_width']} tiles across, {l['tiles_down_the_windows_height']} down", small, ticks))
         heading = f"{WINDOWS[w]}: THE REPEAT, the bare field of the whole window scaled to {round(share * 100)} percent (not the still's own px)"
         blocks.append((heading, [row] if w == 'phoneUpright' else [row[:2], row[2:]]))
