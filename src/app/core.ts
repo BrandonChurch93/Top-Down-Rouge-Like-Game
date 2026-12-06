@@ -7,7 +7,7 @@ import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
 import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
-import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
+import type { CapRowName, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { redrawDim } from '../ui/binders/chest';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
 import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
@@ -46,6 +46,12 @@ import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
+import { momentData, partsData, stageData } from './hand-moment/data';
+import { asked as handAsked, shown as handShownOf, start as handStart } from './hand-moment/index';
+import type { Player as HandPlayer } from './hand-moment/index';
+import { partsOf } from './hand-moment/parts';
+import { seenOf } from './hand-moment/seen';
+import { stageOf } from './hand-moment/stage';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
 import { CONTINUE as LORD_CONTINUE, NEXT } from '../ui/binders/results';
@@ -417,6 +423,10 @@ export function createCore(options: CoreOptions): Core {
   let held: InputBody[] = [];
   let queued: InputEvent[] = [];
   let playback = false;
+  // THE LEVEL UP MOMENT (kit/addenda/037, rule 9; src/app/hand-moment): what the app holds through a hand, where
+  // this core counts the moment. A card is the rules' own, kept by reference and never read by the player.
+  const moments = options.handMoment === true;
+  let handPlayer: HandPlayer<HandCard> = handStart();
   /** The device the page told last (setRideDevice); null until it has told one. */
   let deviceTold: RideDevice | null = null;
   /**
@@ -628,6 +638,7 @@ export function createCore(options: CoreOptions): Core {
     ours = false;
     last = { start: structuredClone(start), capRow };
     ui = runUi();
+    handPlayer = handStart();
     ruleStood = false;
     lessonBefore = lessonShown(sim.state);
     fixed = null;
@@ -1152,6 +1163,8 @@ export function createCore(options: CoreOptions): Core {
       if (control === 'run.pause.leave_cancel') return send({ type: 'prompt', prompt: 'restart', answer: 'cancel' });
       return 'none';
     }
+    // The choice of a hand (kit/addenda/037, rule 12: "no other press is taken meanwhile"): Pause neither.
+    if (handShut('choice')) return 'none';
     if (control === 'pause') { sounds.app('pause'); return send({ type: 'pause' }); }
     if (overlay === null) return 'none';
     // card_input_delay_s: the rules take no press on an overlay before its inputFrom; the app sends none.
@@ -1163,6 +1176,8 @@ export function createCore(options: CoreOptions): Core {
     // The FALLEN prompt: RISE and FALL are the rules' own input; Back is no control of it (src/ui/binders/revive_prompt.ts).
     if (overlay.kind === 'revive') { const body = reviveInput(control); return body === null ? 'none' : send(body); }
     if (overlay.kind === 'hand') {
+      // THE APP'S GATE (kit/addenda/037, rule 10): no press of a hand is taken before its moment is at rest.
+      if (handShut()) return 'none';
       if (overlay.banishAsk !== null) {
         if (control === 'run.card.banish_confirm') { ui.handMode = 'pick'; return send({ type: 'confirm' }); }
         if (control === 'run.card.cancel' || control === 'run.card.tool_banish') { ui.handMode = 'pick'; return send({ type: 'cancel' }); }
@@ -1421,7 +1436,9 @@ export function createCore(options: CoreOptions): Core {
       else if (tick >= open.inputFrom) bodies.push({ type: 'skip' });
     }
     const hadOverlay = state.run.overlay;
-    const report = sim.step(bodies);
+    const sent = handAsks(state, bodies);
+    if (sent === null) return true;
+    const report = sim.step(sent);
     // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
     const ended = report.events.some((event) => event.type === 'runEnded');
     if (leaving !== null) {
@@ -1454,10 +1471,72 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) revealLoan(state);
     if (sim !== null) lessonStep(state);
     if (sim !== null) ruleStep(state, report.events);
+    if (sim !== null) handShows(state);
     cues.note(state, report.events);
     rowsUnder.note(state, optionsNow().reduceMotion);
     core.onStep?.(state, report.events);
     return true;
+  }
+
+  /** The moment's lengths, read once a core from their one reader (src/app/hand-moment/data.ts), where a moment is counted. */
+  let handLengths: { moment: ReturnType<typeof momentData>; parts: ReturnType<typeof partsData>; stage: ReturnType<typeof stageData> } | null = null;
+  const handData = (): NonNullable<typeof handLengths> => (handLengths ??= { moment: momentData(), parts: partsData(), stage: stageData() });
+  const sameCard = (card: HandCard): HandCard => card;
+
+  /**
+   * THE LEVEL UP MOMENT, ASKED BEFORE THE RULES' STEP (kit/addenda/037, rules 9, 10 and 12; the player's door,
+   * src/app/hand-moment/index.ts): told the bodies gathered for this step, each once, it answers the bodies to
+   * send, or null where this page step is the moment's own and the rules take none (the ONE MAIL of rule 10:
+   * "the app holds the rules"). A held step counts the moment, lays its frame and does no more: no event, no
+   * sound, no step of the scene (rule 11: "the field stops at once"). A ride played back is told as stored:
+   * nothing of it is dropped, so its inputs reach the rules on the ticks they were made on and its hash stands.
+   * Reduce Motion is the page's as it stands (the player's PICK P6), on a ride played back the viewer's own.
+   * A core that counts no moment sends what was gathered, as before.
+   */
+  function handAsks(state: State, bodies: InputBody[]): InputBody[] | null {
+    if (!moments) return bodies;
+    const answer = handAsked(handPlayer, { seen: seenOf(state, sameCard, ui.controllerLost), bodies, reduceMotion: optionsNow().reduceMotion, stored: playback }, handData().moment);
+    handPlayer = answer.player;
+    if (!answer.hold) return answer.send;
+    handShows(state);
+    return null;
+  }
+
+  /**
+   * The frame of the moment after a page step (`RunFacts.handMoment`, src/ui/hand-moment.ts): the part that
+   * stands, and every part's share by the one schedule (src/app/hand-moment/parts.ts, stage.ts). The app reads
+   * no setting of the moment here and works out no share. Null where no hand is open; untouched (absent) on a
+   * core that counts no moment.
+   */
+  function handShows(state: State): void {
+    if (!moments) return;
+    const calm = optionsNow().reduceMotion;
+    const lengths = handData();
+    const seen = seenOf(state, sameCard, ui.controllerLost);
+    const moment = handShownOf(handPlayer, seen, calm, lengths.moment);
+    if (moment === null) { ui.handMoment = null; return; }
+    const moved = moment.name === 'swap' || moment.name === 'choice' ? moment : null;
+    ui.handMoment = {
+      name: moment.name,
+      step: moment.name === 'rest' ? null : moment.step,
+      steps: moment.name === 'rest' ? null : moment.steps,
+      before: moved === null ? null : moved.cards,
+      by: moved === null ? null : moved.by,
+      chosen: moved === null ? null : moved.chosen,
+      parts: partsOf(moment, seen.hand === null ? 0 : seen.hand.cards.length, calm, lengths.parts),
+      stage: stageOf(moment, calm, lengths.stage),
+    };
+  }
+
+  /**
+   * Whether the app's gate of the open hand is shut (rule 10): its moment is not at rest. With a part named,
+   * whether that part stands. Never on a core that counts no moment, where the rules' guard is the one gate.
+   */
+  function handShut(part?: 'choice'): boolean {
+    if (!moments) return false;
+    const now = ui.handMoment ?? null;
+    if (now === null) return false;
+    return part === undefined ? now.name !== 'rest' : now.name === part;
   }
 
   /**

@@ -211,6 +211,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages,
     // A window of another family inside a ride: its layouts are asked for at the turn, and the core lays it when they are held (O1392, point 2).
     forms: (family, textPct, now) => { if (now) void forms.hold(family, textPct, true); return forms.state(family, textPct); },
+    // THE LEVEL UP MOMENT (kit/addenda/037, rule 9: "The app counts the moment in the steps of the page's loop"):
+    // the page that runs by its own loop counts it. PICK (rule 9: "In capture mode a still is taken at a
+    // moment's end, so no stored still depends on a time"; no line names the driven page): a driven page (a
+    // still's, a film's) counts none, so a step its caller asks is a step of the rules and a hand stands at rest.
+    handMoment: !driven,
     ...(saves === undefined ? {} : { saves }), ...(dev.review === undefined ? {} : { review: dev.review }),
   });
   // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
