@@ -220,7 +220,7 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     }
   }, G2_READS_FILES_MS);
 
-  it('A TOOL\'S PLATE RESTS AS THE SHEET DOES, as far as it may give (its foot by a line of its words, its top by their height): its top and its foot cut through no row of letters, no small picture and no other tool of the hand under it where such a rest lies within that, and through the fewest where none does; its foot rests as near over its tool as that lets it, then its top as near its lines; its words stand together in its middle', () => {
+  it('A TOOL\'S PLATE RESTS AS THE SHEET DOES, as far as it may give (its foot up by a line of its words, its top up by their height or down by half the air of a side): its top and its foot cut through no row of letters, no small picture and no other tool of the hand under it where such a rest lies within that, and through the fewest where none does; its foot rests as near over its tool as that lets it, then its top as near its lines; its words stand together in its middle', () => {
     // The lead's ruling of Dec 6, 2026, 2:16 PM MT on the fault "the tool's caption lies over the last line of
     // the card above it": "it rests as the sheet does, its top on a border of a line of the card above; red first".
     interface Span { name: string; x: number; right: number; top: number; foot: number }
@@ -278,18 +278,20 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
           const line = lines[NONE]!.box![H]! / (lines[NONE]!.lines ?? ONE);
           const laidFoot = tool.box![Y]! - air / (ONE + ONE);
           const laidTop = laidFoot - need;
-          // Every place it may take: its foot up to a line over where it was laid, its top up to the height of
-          // its words over what its lines ask, each where it was laid or on a border of a thing under it; on the page.
+          // Every place it may take: its foot up to a line over where it was laid; its top up to the height of
+          // its words over what its lines ask, or under that by half the air of a side (the plate a little
+          // tighter about its words); each where it was laid or on a border of a thing under it; on the page.
           const edges = [h.page[Y]!, ...under.flatMap((t) => [t.top, t.foot])];
           const places = [laidFoot, ...edges].filter((f) => f <= laidFoot + DUST && f >= laidFoot - line - DUST)
-            .flatMap((f) => [f - need, ...edges].filter((t) => t <= f - need + DUST && t >= f - need - (last - first) - DUST && t >= h.page[Y]! - DUST).map((t): [number, number] => [t, f]));
+            .flatMap((f) => [f - need, ...edges].filter((t) => t <= f - need + air / (ONE + ONE) + DUST && t >= f - need - (last - first) - DUST && t >= h.page[Y]! - DUST).map((t): [number, number] => [t, f]));
           const cutBy = (t: number, f: number): number => cuts(t).length + cuts(f).length;
           const mine2 = cutBy(top, foot);
           if (!places.some(([t, f]) => Math.abs(t - top) < DUST && Math.abs(f - foot) < DUST)) { faults.push(`${at}: it stands from ${top} to ${foot}, which is none of its places (laid from ${laidTop} to ${laidFoot}, a line is ${line}, its words ${last - first})`); continue; }
           const least = Math.min(...places.map(([t, f]) => cutBy(t, f)));
           if (mine2 > least) faults.push(`${at}: it cuts ${[...cuts(top), ...cuts(foot)].join(', ')}; a place within a line cuts ${least}`);
-          // Of the places that cut as little: the foot nearest its tool, then the top nearest its lines.
-          const best = places.filter(([t, f]) => cutBy(t, f) === least).sort((a, b) => b[ONE] - a[ONE] || b[NONE] - a[NONE])[NONE]!;
+          // Of the places that cut as little: the foot nearest its tool, then the top nearest where its lines ask it.
+          const off2 = ([t, f]: [number, number]): number => Math.abs(t - (f - need));
+          const best = places.filter(([t, f]) => cutBy(t, f) === least).sort((a, b) => b[ONE] - a[ONE] || off2(a) - off2(b) || a[NONE] - b[NONE])[NONE]!;
           if (mine2 === least && (Math.abs(best[NONE] - top) > DUST || Math.abs(best[ONE] - foot) > DUST)) faults.push(`${at}: it stands from ${top} to ${foot}; from ${best[NONE]} to ${best[ONE]} cuts as little and is nearer`);
           if (Math.abs(top - laidTop) < DUST && Math.abs(foot - laidFoot) < DUST) stood += ONE; else moved += ONE;
           if (mine2 === NONE) clear += ONE; else cutting += ONE;
