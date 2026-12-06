@@ -4,6 +4,44 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 67: THREE SENTENCES OF sweep-beam-wired HELD AS WAITING TESTS FOR T53 (Dec 6, 2026; written 12:24 PM MT, clock read)
+
+Branch `agent/world-marks-t53`, a child of MARKS 66 164e09abeb3356350ad0871ea1e2a0e4c0d52b3b and nothing
+else (the red-first tests of the widened print, 5c948459 on `agent/world-marks-vane`, are NOT under it).
+The lead's order of 12:16 PM MT: the Sovereign does not print the word `sweep.beam` in T53 (it rides T54
+with the contract's inBeamPrint and my widened print), T53 must carry no red, so the sentences that wait on
+that word are held as the repo holds a waiting test (tests/world/effects/glaive.test.ts l.183).
+
+- WHICH WAIT, MEASURED by me on a scratch join (a local branch of 164e09ab with the scene's
+  383f3d58d087bce0c7ba0b6f648a8cb7dd8b5fee merged in, never pushed, deleted after), 12:18:17 to 12:18:55 PM,
+  sweep-beam-wired.test.ts and ring-fence-wired.test.ts alone: 3 failed, 5 passed. The three, all of
+  sweep-beam-wired.test.ts: "at every tick of the strike the scene lists one mark on the ground: live, the
+  word of the sweep's beam ..." (the word: expected 'cone' to be 'sweep.beam'); "at every tick of the tell
+  the scene lists one mark on the ground, in its tell, with the word of the sweep's beam ..." (the same);
+  "at every tick of the strike the painter lays the core once on every place the rules' beam hurts at ..."
+  (no core without the word: expected +0 to be 1). The guard and "no missile" pass there; ring-fence-wired
+  3 of 3 pass there.
+- WHAT MOVED: tests/world/marks/sweep-beam-wired.test.ts, three `it(` into `it.fails(` with the name
+  beginning "EXPECTED FAIL until the lords print sweep.beam with the widened print: ". No other line; no
+  file of src/. They turn back into plain tests in the sha that makes them green (mine, with the widened
+  print, for T54).
+- MEASURED after, each alone, niced, nothing beside it on my machine:
+  - this tree (3d71d777), 12:19:21 to 12:21:07 PM, the list: 151 files, 2,639 passed, 3 failed, 3 expected
+    fail, 0 skipped; tsc 0. The three reds wait the scene's wiring and are green on the join:
+    ring-fence-wired.test.ts 2 ("at every tick a boss's mark passes the face the scene's item of it
+    carries the ring"; "at every tick the painter lays ... nothing beyond the face"), sweep-beam-wired.test.ts
+    1 ("at every tick of the strike the scene lists no missile for the beam").
+  - the scratch join (3d71d777 + scene 383f3d58), 12:21:36 to 12:23:39 PM, the list: 155 files, 2,677
+    passed, 0 failed, 3 expected fail, 0 skipped; tsc 0.
+- NOT RUN: the whole npm test (as ruled); the build; no still, no sheet. The scene's newest head 5c3884ff
+  was not joined (the order names 383f3d58).
+- DISK, MEASURED: 856 MB free at 12:19 PM after throwing away my own old scratch stills, 927 MB at 12:23 PM;
+  under the 1 GB bound, said to the lead at 12:19 PM, who ruled: the child first, the sheet of the widened
+  print waits for space.
+- MANIFEST: src/data/MANIFEST.json, package.json and the lock do not move.
+- Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,734 working minutes at 12:24 PM MT Dec 6.
+
+
 ## MARKS 66: THE CURE OF FIVE REDS OF MY TESTS THAT THE SCENE'S WIRING OF paintCut.ring SHOWS ON THE JOINED HEAD (Dec 6, 2026; written 12:10 PM MT, clock read)
 
 Branch `agent/world-marks-vane`, over MARKS 65 bcd43f75 (itself over MARKS 63 25065972, the T53 sha, with
