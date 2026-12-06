@@ -205,3 +205,48 @@ export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, co
   pale('box', mx, my, far - near, w.pale, side.line);
   return true;
 }
+
+/**
+ * The part of a swept cone its blade has crossed, as its item carries it through the strike beside the
+ * whole fan: the middle and the half angle of the live fan (asked of the contract as R-SWEEP-2).
+ */
+export interface SweepPart { readonly angle: number; readonly arc: number }
+
+/** How near the part's first side must lie to the side the blade enters at (radians). */
+const BEGINS = 1e-3;
+
+/** What an item hands as the part crossed, or null where it hands none that can be read. */
+export function sweepPart(it: unknown): SweepPart | null {
+  const part = (it as { part?: unknown } | null)?.part;
+  if (typeof part !== 'object' || part === null) return null;
+  const { angle, arc } = part as { angle?: unknown; arc?: unknown };
+  if (typeof angle !== 'number' || typeof arc !== 'number' || !Number.isFinite(angle) || !(arc > 0) || !Number.isFinite(arc)) return null;
+  return { angle, arc };
+}
+
+/**
+ * THE STRIKE OF A SWEPT CONE (the lead's row of Dec 6, 2026, 3:15 AM MT: "The strike of a swept cone keeps
+ * the painted fan's outline to its end and fills the part crossed so far in the strike's look"). The item
+ * is the WHOLE fan (so its wash and its two edges stand whole, laid by the mark's own painter); this lays
+ * the fill of the part crossed, of the tell's own pieces: the entering side's grown strip whole, the card's
+ * angle to the blade, and the far strip once the whole angle is crossed. PICK (no line says what a strike
+ * that crosses wears inside): the core at its whole strength and no line (the blade itself is there), in the
+ * place of the crescent a cone's strike wears. Says whether it laid it: false where the fill is not asked,
+ * where the cone can hold none, or where the part does not begin at the side the blade enters at (the
+ * strike is then laid as without the word).
+ */
+export function sweepStrike(card: Extract<Card, { kind: 'wedge' }>, part: SweepPart, core: Lay, under: number, w: Lines, ask: SweepAsk): boolean {
+  const { x, y, r, half, dir } = card;
+  if (!ask.filled || !(half > 0) || !(half <= HALF) || !(r > 0) || !Number.isFinite(x + y + dir + r + under) || !(under >= 0)) return false;
+  const whole = part.arc >= half - BEGINS;
+  if (!whole) {
+    // The part's first side, against the side the blade enters at.
+    let off = part.angle - ask.turn * part.arc - (dir - ask.turn * half);
+    off -= Math.round(off / (Math.PI * 2)) * Math.PI * 2;
+    if (Math.abs(off) > BEGINS) return false;
+  }
+  const hide = SWEEP.hideOf * (w.pale / 2 + w.surround);
+  const { each, count } = slices(r, half, under, hide, SWEEP.hideOf * (w.pale / 2));
+  fillTo(core, card, under, ask.turn, { lam: 0, span: whole ? 2 * half : 2 * part.arc, mu: whole ? under : 0 }, hide, each, count);
+  return true;
+}

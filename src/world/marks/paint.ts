@@ -18,7 +18,7 @@ import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, 
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
-import { sweepAsk, sweepFront, type SweepAsk } from './sweep';
+import { sweepAsk, sweepFront, sweepPart, sweepStrike, type SweepAsk, type SweepPart } from './sweep';
 import { gust } from './gust';
 import { trail } from './trail';
 import { wallsOf } from './wall-cut';
@@ -246,9 +246,10 @@ function formOf(it: WorldItem, card: Card): Form {
  * `shade`: the falling block's shadow (shadeOf), laid on the wash and under the front and the edges.
  * `wayA`: a lane's tell wears travelling chevrons in place of the band, asked so (wayAOf; chevrons.ts).
  * `track`: a Bolt line's tell wears its track in place of the band, asked so (trackOf; track.ts).
- * `sweep`: a cone's tell wears a swept edge in place of the crescent, asked so (sweepOf; sweep.ts).
+ * `sweep`: a cone's tell wears a swept edge in place of the crescent, and its strike the fill of the part
+ * its blade has crossed, asked so (sweepOf; sweep.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: SweepAsk | null = null): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -732,13 +733,22 @@ function wayAOf(it: WorldItem, card: Card): WayA | null {
 }
 
 /**
- * How an item's tell wears a swept edge (sweep.ts), or null where it wears none: it is a cone, in its tell,
- * and carries the word of one (numbers.ts, SWEEP). Whether the cone has no hole is the front's to say.
+ * How an item wears a swept edge (sweep.ts), or null where it wears none: it is a cone and carries the word
+ * of one (numbers.ts, SWEEP), in its tell, or in its strike with the part its blade has crossed handed beside
+ * the whole fan. Whether the cone has no hole is the front's to say.
  */
-function sweepOf(it: WorldItem, card: Card): SweepAsk | null {
-  if (it.form === 'live' || card.kind !== 'wedge' || it.mark === undefined) return null;
-  return sweepAsk(it.mark, (it.flags & REDUCE_MOTION_BIT) !== 0);
+function sweepOf(it: WorldItem, card: Card): Sweep | null {
+  if (card.kind !== 'wedge' || it.mark === undefined) return null;
+  const ask = sweepAsk(it.mark, (it.flags & REDUCE_MOTION_BIT) !== 0);
+  if (ask === null) return null;
+  if (it.form !== 'live') return { ask, part: null };
+  // The strike: only where the part the blade has crossed is handed beside the whole fan (sweep.ts, sweepStrike).
+  const part = sweepPart(it);
+  return part === null ? null : { ask, part };
 }
+
+/** A cone's swept edge as asked, and in its strike the part its blade has crossed. */
+export interface Sweep { readonly ask: SweepAsk; readonly part: SweepPart | null }
 
 /**
  * The share of a live mark's time that is spent (src/contracts/world.ts, WorldItem.liveAt: "the share of its
@@ -752,7 +762,7 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
-function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: SweepAsk | null = null): void {
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
   const pale = layer(sink, n.palette.bright, 1);
@@ -776,7 +786,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     const stop = card.r + n.outsetL - n.coneInsetL;
     // A swept edge (sweep.ts): the edge crosses the cone from the side the blade enters at; where the cone
     // cannot hold it, the crescent as every cone without the word wears it.
-    if (sweep && !live && sweepFront(card, p, core, dark, pale, under, w, sweep)) return;
+    if (sweep && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask))) return;
     const r = coneShare(p) * stop;
     const half = card.half - n.coneSideRad;
     if (half <= 0) return;
