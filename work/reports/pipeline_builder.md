@@ -2,6 +2,22 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 12:50 PM MT: DV-T54c, the 35 rows of words routed to their owners by the lead's order of 12:49 PM; the scene builder's word on the bar's pair. No data moves.
+
+THE LEAD'S ORDER of 12:49 PM (his ruling of 12:16 PM changed: I mail each owner his rows once, and one line to the mapper). DONE at 12:50 PM, five mails, low, each with the keys, the plan lines and my reading (MEASURED on main 7e5612b0; the owners' T53 heads NOT READ):
+- the cards builder: the stage card's 19 keys (the fact; keys only).
+- the second helper: the stage card's 19 keys (the detail on demand; keys only); `run.card.tool_dim_hold`, `_banish`, `_skip`, `run.card.hint_read_all` (with the Level Up layout, after the letter of Brandon); the five keys of results in three moments not carried (Victory after the first defeat of a lord first).
+- the apps builder: `run.pause.stalled`; the word of the moment for those three moments.
+- the third helper: `menu.codex.hint_evolve`, `menu.codex.lands`, `menu.land.found_named`, `menu.common.close`, `menu.land.best_lord`, `menu.land.longest`.
+- the mapper: one line, the 35 as open rows of his list with their owners.
+Each of the 35 rows' notes in pipeline/words-unread.read.tsv now ends with the owner the lead named ("ROUTED by the lead's order ..."). No kind changed.
+
+THE SCENE BUILDER, 12:26 PM MT by his stamp (STATED; his cf4d5e3c71221fca684afada6f761c99070234bc NOT READ here): `bar_lift_pose_steps` and `bar_lift_ease_steps` are read by settingNumber in src/scenes/level/kinds.ts, the typed pair gone, tests/scenes/level/bar-eases.test.ts holds the names. Written into the two rows' notes of pipeline/settings-unread.read.tsv; the rows stay `typed` on this tree (main 7e5612b0 reads so) and are read again when T53 lands. `steel_blood_fade_s` waits on the effects painter's word (STATED by the scene builder).
+
+A RED OF THE PACK the scene builder named for me (STATED by him, on his 5c3884ff with the effects painter's c4e61a97 merged): tests/world/sheets/held.test.ts and passed.test.ts, land 1's pack older than assets-src/fx-keg/part.json. NOT MINE: `npm run art` is pipeline/art/pack.mjs and public/assets/, neither in my folders; the last three commits of public/assets/la1/pack.json on main are the packs of the trials (MEASURED by git log). Said to the lead in one line.
+
+MEASURED: the two readers' node tests 11 passed, 0 failed. NOT RUN: own list, tsc, build (notes of two list files alone changed).
+
 ## Dec 6, 2026, 12:18 PM MT: DV-T54b, the apps builder's answers in five rows of the settings' readings; the lead's question on the mutation stage card answered. No data moves.
 
 THE APPS BUILDER, 12:16 PM MT (STATED by him; his head 0eaa919fa989098fc9f1c00f18ca141e625f4c98 on agent/screens-t53, NOT READ here and not merged): `REST_STRENGTH` of src/app/stick-look.ts reads `touch_stick_rest_strength` by name; `NARROW` of tests/app/page-check.mjs reads `shipped_picture_side_max_px` from the data and throws where it holds none; addendum 043's three lengths are read by name in src/app/core.ts `riseStep`. Written into the notes of the five rows of `pipeline/settings-unread.read.tsv`; their kinds stay (on this tree the lines still read as the rows say: 132 of 132 stand, MEASURED 12:17 PM) and are read again when T53 lands. He names a red of the join with addendum 044's two new settings in tests/app/hand-moment/settings-read.test.ts, the cards builder's to cure (STATED, not mine).
