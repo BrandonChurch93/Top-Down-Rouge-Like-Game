@@ -5,7 +5,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { FIRST_SCREEN, FOLDER, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, landOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import { FIRST_SCREEN, FOLDER, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isRouteRule, isScreenRule, landOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
 import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fileWord, firstMomentOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
@@ -88,7 +88,8 @@ describe('the plan of the units this command sets', () => {
     const io = { read: (file: string) => readFileSync(join(ROOT, file), 'utf8') };
     for (const [unit, p] of Object.entries(plan)) {
       for (const [view, rule] of Object.entries(p.views)) {
-        if (!isScreenRule(rule)) expect(Object.hasOwn(FINDERS, rule), `${unit}.${view}: ${rule}`).toBe(true);
+        // A clip of a route is no ride's moment either (tests/capture/judged-route.test.ts holds its rule).
+        if (!isScreenRule(rule) && !isRouteRule(rule)) expect(Object.hasOwn(FINDERS, rule), `${unit}.${view}: ${rule}`).toBe(true);
         // A screen named by its id is a screen of the plan's lists, with a first moment.
         const id = screenOfRule(rule) as string | null;
         if (id !== null) expect(firstMomentOf(io, id), `${unit}.${view}`).toEqual(expect.any(String));
@@ -451,7 +452,7 @@ describe('the views that ride apart from the one seed', () => {
     const cfg = real();
     for (const [unit, p] of Object.entries(plan)) {
       for (const [name, rule] of Object.entries(p.views)) {
-        if (isScreenRule(rule)) continue;
+        if (isScreenRule(rule) || isRouteRule(rule)) continue;
         const view = cfg.units[unit]!.views[name] as { seed: number; level: string; window: string; replay: string };
         const line = p.apart?.[name];
         // The level the view rides: the data's first, or the one the plan's word names (levelOfWord).

@@ -42,7 +42,8 @@ import { dirname } from 'node:path';
 import { args, at, mt, readJson } from './lib.mjs';
 import { ensureBuilt, launch, serveDist } from './browser.mjs';
 import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
-import { CONFIG, configWindows, kindOf, secondOfStep, stepOfSecond, viewLacks } from './lib/views-read.mjs';
+import { CLIP_ROUTES, CONFIG, configWindows, kindOf, secondOfStep, stepOfSecond, viewLacks } from './lib/views-read.mjs';
+import { ROUTE_PAGE_NEEDS, routeWalk } from './views.mjs';
 import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
 import { BOTS, dropMeasures, endScreen, fallMeasures, firstMomentOf, keptAlive, pictureMeasures, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
@@ -186,7 +187,15 @@ export const PLAN = {
       },
     },
   },
-  'screens-menus': { rider: 'none', views: { still1: 'screen:main_menu', still2: 'screen:world_map', still3: 'screen:loadout', still4: 'screen:store' } },
+  // The clip is of a route and no ride (ROUTE_RULE): the built page pressed on from Main into a level. `passes`
+  // are the screens the table's words name ("from Main through the World map and the Land view into a level",
+  // kit/07-QUALITY-BAR.md), by their ids in the plan's lists: the check holds the page's walk against them.
+  'screens-menus': {
+    rider: 'none',
+    views: { still1: 'screen:main_menu', still2: 'screen:world_map', still3: 'screen:loadout', still4: 'screen:store', clip: 'route:returning' },
+    clipSeconds: 20,
+    passes: { clip: ['main_menu', 'world_map', 'land_view'] },
+  },
   'land-1': {
     rider: 'none',
     views: { still1: 'densestCrowd', still2: 'firstBossMarks', still3: 'lordLaterPhase', still4: 'namedEliteChestDrop', clip: 'firstBossWarning' },
@@ -246,6 +255,16 @@ export const SCREEN_RULE = 'screen:';
 export const screenOfRule = (rule) => (typeof rule === 'string' && rule.startsWith(SCREEN_RULE) && rule.length > SCREEN_RULE.length ? rule.slice(SCREEN_RULE.length) : null);
 /** True for a rule whose view is a screen and no moment of a ride. */
 export const isScreenRule = (rule) => rule === FIRST_SCREEN || screenOfRule(rule) !== null;
+/**
+ * The rule of a clip of a route (tools/lib/views-read.mjs, CLIP_ROUTES): `route:returning`. Its view is no
+ * moment of a ride: the built page is pressed on by a finger from the route's first screen into a level
+ * (tools/views.mjs, routeClip), from the seed the set begins with and for the unit's clip length.
+ */
+export const ROUTE_RULE = 'route:';
+/** The route a rule names, or null for a rule of another kind. */
+export const routeOfRule = (rule) => (typeof rule === 'string' && rule.startsWith(ROUTE_RULE) && rule.length > ROUTE_RULE.length ? rule.slice(ROUTE_RULE.length) : null);
+/** True for a rule whose view is a clip of a route. */
+export const isRouteRule = (rule) => routeOfRule(rule) !== null;
 
 const roundSecond = (step, hz) => {
   const second = Number(secondOfStep(step, hz).toFixed(SECOND_PLACES));
@@ -278,6 +297,126 @@ export function windowsOfUnit(unit, cfg) {
   for (const name of Object.keys(PLAN[unit].views)) {
     if (!views[name]) throw new Error(`units.${unit}.views holds no view "${name}".`);
     out[name] = typeof views[name].window === 'string' ? views[name].window : first[1].window;
+  }
+  return out;
+}
+
+/**
+ * The window of a unit's clip of a route: the config's where it names one, else the window of the unit's first
+ * still that takes a finger.
+ * PICK (kit/07-QUALITY-BAR.md's table names no window for the menus' clip; the route is pressed on by a
+ * finger, tools/views.mjs): to undo, write the window into the config's view, which is kept.
+ * @param {string} unit
+ * @param {object} cfg
+ * @param {(window: string) => boolean} takesFinger
+ */
+export function routeWindowOf(unit, cfg, takesFinger) {
+  const views = cfg.units?.[unit]?.views;
+  if (!views) throw new Error(`There is no unit "${unit}" with views in ${CONFIG}.`);
+  const planned = Object.entries(PLAN[unit]?.views ?? {}).find(([, rule]) => isRouteRule(rule));
+  if (!planned) throw new Error(`The plan of ${unit} holds no clip of a route.`);
+  const own = views[planned[0]]?.window;
+  if (typeof own === 'string') return own;
+  const still = Object.entries(views).find(([name, v]) => kindOf(name) === 'still' && v && typeof v.window === 'string' && takesFinger(v.window));
+  if (!still) throw new Error(`No still of ${unit} is in a window that takes a finger, and its clip of a route is pressed on by one.`);
+  return still[1].window;
+}
+
+/** True for a window of the config that takes a finger, by the plan's reference shapes (tools/lib/game-page.mjs). */
+const takesFingerIn = (cfg) => (name) => {
+  try { return windowsAsked([name], cfg)[0].touch === true; } catch { return false; }
+};
+
+/**
+ * The planned clips of a route as the check holds them: for each, what the config holds (route, window, seed,
+ * length), the screens the plan says the route passes, and `fault`: null, or in words what the config lacks
+ * or where it parts from the plan. No browser is opened here.
+ * @param {object} cfg config/showcase.json
+ * @param {(window: string) => boolean} takesFinger
+ */
+export function routeViews(cfg, takesFinger) {
+  const names = Object.keys(configWindows(cfg));
+  const out = [];
+  for (const [unit, plan] of Object.entries(PLAN)) {
+    for (const [view, rule] of Object.entries(plan.views)) {
+      if (!isRouteRule(rule)) continue;
+      const held = cfg.units?.[unit]?.views?.[view] ?? {};
+      const row = {
+        unit, view, rule,
+        route: typeof held.route === 'string' ? held.route : null,
+        window: typeof held.window === 'string' ? held.window : null,
+        seed: Number.isInteger(held.seed) ? held.seed : null,
+        lengthSeconds: typeof held.lengthSeconds === 'number' ? held.lengthSeconds : null,
+        passes: [...(plan.passes?.[view] ?? [])],
+        fault: null,
+      };
+      try {
+        if (row.route === null) throw new Error('the config holds no route for it');
+        if (row.route !== routeOfRule(rule)) throw new Error(`the config holds the route ${row.route}, and the plan asks for the route ${routeOfRule(rule)}`);
+        if (!CLIP_ROUTES.includes(row.route)) throw new Error(`the route ${row.route} is no route a clip rides (${CLIP_ROUTES.join(', ')})`);
+        if (row.window === null || !names.includes(row.window)) throw new Error(`the config holds no window of the config for it (${held.window === undefined ? 'none' : String(held.window)})`);
+        if (!takesFinger(row.window)) throw new Error(`the config holds the window ${row.window}, which takes no finger, and the route is pressed on by one`);
+        if (row.seed === null) throw new Error('the config holds no seed for it');
+        if (row.lengthSeconds !== plan.clipSeconds) throw new Error(`the config holds a clip of ${row.lengthSeconds === null ? 'no length' : `${row.lengthSeconds} s`}, and the plan gives ${plan.clipSeconds} s`);
+        const lacks = viewLacks({ name: view, kind: kindOf(view), view: held }, names);
+        if (lacks.length) throw new Error(`the view lacks ${lacks.join(', ')}`);
+      } catch (e) {
+        row.fault = e.message;
+      }
+      out.push(row);
+    }
+  }
+  return out;
+}
+
+/**
+ * The page's walk held against a clip of a route: null where the built page passes every screen the plan names,
+ * in the plan's order, and enters a level on the config's seed; else the words.
+ * @param {{ window: string | null, route: string | null, seed: number | null, passes: string[] }} view routeViews()
+ * @param {{ walked: string[], level: string | null, seed: number | null }} stands tools/views.mjs, routeWalk
+ */
+export function routeFault(view, stands) {
+  const went = `the built page went ${stands.walked.length ? stands.walked.join(', ') : 'nowhere'}`;
+  const missing = view.passes.filter((id) => !stands.walked.includes(id));
+  if (missing.length) return `the route ${view.route} in ${view.window} does not pass ${missing.join(', ')}: ${went}`;
+  const places = view.passes.map((id) => stands.walked.indexOf(id));
+  if (places.some((at, i) => i > 0 && at < places[i - 1])) return `the route ${view.route} in ${view.window} does not pass ${view.passes.join(', ')} in that order: ${went}`;
+  if (stands.level === null) return `the route ${view.route} in ${view.window} enters no level: ${went}`;
+  if (stands.seed !== view.seed) return `the route ${view.route} in ${view.window} enters ${stands.level} on the seed ${stands.seed}, and the config holds the seed ${view.seed}`;
+  return null;
+}
+
+/**
+ * Routes walked on the built page, each in its window, with one site and one browser for all of them
+ * (tools/views.mjs, routeWalk). Each answer is { walked, level, seed }, or { error } where `soft` is asked.
+ * @param {{ window: string, route: string, seed: number }[]} asks
+ * @param {object} cfg
+ * @param {{ soft?: boolean }} [how]
+ */
+async function pageRoutes(asks, cfg, how = {}) {
+  if (asks.length === 0) return [];
+  ensureBuilt();
+  const site = await serveDist();
+  const launched = await launch({});
+  const out = [];
+  try {
+    for (const ask of asks) {
+      try {
+        const [window] = windowsAsked([ask.window], cfg);
+        const opened = await openGamePage(launched.browser, site.url, window, { needs: ROUTE_PAGE_NEEDS });
+        try {
+          out.push(await routeWalk(opened, window, { route: ask.route, seed: ask.seed }));
+        } finally {
+          await opened.close();
+        }
+      } catch (e) {
+        if (how.soft !== true) throw e;
+        out.push({ error: e.message ?? String(e) });
+      }
+    }
+  } finally {
+    await launched.browser.close();
+    await site.close();
   }
   return out;
 }
@@ -416,7 +555,7 @@ async function ride(units, cfg, rules, ask) {
   for (const unit of units) {
     windows[unit] = windowsOfUnit(unit, cfg);
     for (const [view, rule] of Object.entries(PLAN[unit].views)) {
-      if (isScreenRule(rule) || apartOf(unit, view) !== null) continue;
+      if (isScreenRule(rule) || isRouteRule(rule) || apartOf(unit, view) !== null) continue;
       const key = `${PLAN[unit].rider}\n${windows[unit][view]}\n${levelOf(unit, view)}`;
       if (!wanted.has(key)) wanted.set(key, []);
       wanted.get(key).push({ unit, view, rule });
@@ -528,11 +667,24 @@ async function ride(units, cfg, rules, ask) {
       found[unit][view] = { window: windows[unit][view], rule, ...(await pageScreen(windows[unit][view], cfg, id === null ? null : { id, moment: firstMomentOf(io, id) })) };
     }
   }
+  // The clips of a route: the window by its rule, the seed the set begins with (PICK: a route rides no stored
+  // ride, so no seed is passed over for it; to undo, give it the one seed of the rides), the unit's clip length;
+  // and the route walked once on the built page, which must pass the screens the plan names and enter a level.
+  for (const unit of units) {
+    for (const [view, rule] of Object.entries(PLAN[unit].views)) {
+      if (!isRouteRule(rule)) continue;
+      const row = { unit, view, rule, route: routeOfRule(rule), window: routeWindowOf(unit, cfg, takesFingerIn(cfg)), seed: ask.seed, lengthSeconds: PLAN[unit].clipSeconds, passes: [...(PLAN[unit].passes?.[view] ?? [])] };
+      const [stands] = await pageRoutes([{ window: row.window, route: row.route, seed: row.seed }], cfg);
+      const fault = routeFault(row, stands);
+      if (fault !== null) throw new Error(`${unit} ${view} (${rule}): ${fault}`);
+      found[unit][view] = { window: row.window, rule, route: row.route, seed: row.seed, lengthSeconds: row.lengthSeconds, walked: stands.walked, level: stands.level };
+    }
+  }
   return { rides, found, level, hz };
 }
 
 /** The fields of a view that a setting can move, in the order they are said. */
-export const MOVING = ['window', 'seed', 'level', 'second', 'lengthSeconds', 'afterEnd', 'end', 'endMoment', 'limit', 'screen', 'moment', 'replay'];
+export const MOVING = ['window', 'seed', 'level', 'second', 'lengthSeconds', 'afterEnd', 'end', 'endMoment', 'limit', 'screen', 'moment', 'route', 'replay'];
 
 /**
  * The views of a unit that moved between two settings, a line a view: `still1: second 1 to 2`. A view that was
@@ -606,6 +758,7 @@ export function viewsSet(unit, cfg, found, folder) {
     // ride gives it. `scroll` is the config's own word of the view and is kept as it stands.
     const { waitsOn: _gone, end: _was, endMoment: _stood, limit: _less, afterEnd: _calls, ...kept } = view;
     if (isScreenRule(f.rule)) out[name] = { ...kept, window: f.window, screen: f.screen, ...(f.moment === null ? {} : { moment: f.moment }) };
+    else if (isRouteRule(f.rule)) out[name] = { ...kept, window: f.window, seed: f.seed, lengthSeconds: f.lengthSeconds, route: f.route };
     else {
       out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: f.lengthSeconds ?? PLAN[unit].clipSeconds } : {}), ...(Number.isInteger(f.afterEnd) ? { afterEnd: f.afterEnd } : {}), ...(typeof f.end === 'string' ? { end: f.end } : {}), ...(typeof f.endMoment === 'string' ? { endMoment: f.endMoment } : {}), ...(typeof f.limit === 'string' ? { limit: f.limit } : {}), replay: `${folder}/${f.ride.name}` };
     }
@@ -702,7 +855,7 @@ async function set(a) {
       cfg.units[unit].viewsNote = `Set ${mt()} on the data set ${rules.data.hash.slice(0, 12)} by \`node tools/judged.mjs --set ${unit}\`${moved === '' ? '' : `, recorded again: ${moved}`}.${apartWords(unit, made.found[unit])}${ruledWords(unit)} First values: they may move until the unit's first round, not after.`;
       if (moved !== '') console.log(`judged:   ${unit}, recorded again: ${moved}`);
       for (const [name, f] of Object.entries(made.found[unit])) {
-        console.log(`judged:   ${unit} ${name} (${f.window}): ${isScreenRule(f.rule) ? `the screen ${f.screen}${f.moment === null ? '' : `/${f.moment}`}` : `second ${f.second} (step ${f.step}) of seed ${f.seed}: ${f.words}`}`);
+        console.log(`judged:   ${unit} ${name} (${f.window}): ${isRouteRule(f.rule) ? `the route ${f.route} from seed ${f.seed} for ${f.lengthSeconds} s: the built page passes ${f.walked.join(', ')} and enters ${f.level}` : isScreenRule(f.rule) ? `the screen ${f.screen}${f.moment === null ? '' : `/${f.moment}`}` : `second ${f.second} (step ${f.step}) of seed ${f.seed}: ${f.words}`}`);
       }
       if (trial !== null) {
         mkdirSync(dirname(at(trial, `${unit}.json`)), { recursive: true });
@@ -815,8 +968,24 @@ async function check() {
     if (fault === null) stood += 1;
     else faults.push(`${v.unit} ${v.view}: ${fault}`);
   }
+  // The clips of a route: each walked on the built page in its window, where it must pass the plan's screens into a level.
+  const routes = routeViews(cfg, takesFingerIn(cfg));
+  const walkable = routes.filter((v) => v.fault === null);
+  let walkedWell = 0;
+  let walks;
+  try {
+    walks = await pageRoutes(walkable.map((v) => ({ window: v.window, route: v.route, seed: v.seed })), cfg, { soft: true });
+  } catch (e) {
+    walks = walkable.map(() => ({ error: e.message ?? String(e) }));
+  }
+  for (const v of routes) {
+    const answer = v.fault === null ? walks[walkable.indexOf(v)] : null;
+    const fault = v.fault ?? (typeof answer.error === 'string' ? answer.error : routeFault(v, answer));
+    if (fault === null) walkedWell += 1;
+    else faults.push(`${v.unit} ${v.view}: ${fault}`);
+  }
   for (const f of faults) console.log(`judged:   FAIL  ${f}`);
-  console.log(`judged: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${held} views of the config found again at their seconds in their replays; ${stood} of ${screens.length} views of a screen stand on the built page in their windows as the config names them${faults.length ? `; ${faults.length} not` : ''}`);
+  console.log(`judged: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${held} views of the config found again at their seconds in their replays; ${stood} of ${screens.length} views of a screen stand on the built page in their windows as the config names them; ${walkedWell} of ${routes.length} clips of a route pass their screens into a level on the built page${faults.length ? `; ${faults.length} not` : ''}`);
   return faults.length === 0 ? 0 : 1;
 }
 

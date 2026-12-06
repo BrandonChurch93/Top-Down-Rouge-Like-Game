@@ -427,33 +427,8 @@ const ROUTE_NEEDS = ['controls', 'seedNextRun', 'advanceUntil', 'gameReplay', 'c
  */
 async function routeClip(opened, window, view, { hz, fps, file, framesDir, picture, headless }) {
   const { page } = opened;
-  if (window.touch !== true) throw new Error(`a clip of a route is pressed on by a finger, and the window ${window.name} takes none (config/showcase.json, windows)`);
   if (fps !== hz) throw new Error(`a clip of a route holds a picture a step of the rules (${hz} a second), not ${fps}`);
-  const missing = await page.evaluate((names) => names.filter((n) => typeof window.showcase[n] !== 'function'), ROUTE_NEEDS);
-  if (missing.length) throw new Error(`window.showcase lacks ${missing.join(', ')}: a clip of a route can not be pressed on`);
-  const route = SEAM.routes[view.route];
-  if (!route) throw new Error(`the play proof rides no route "${view.route}" (tools/playproof.mjs, SEAM.routes)`);
-  const cdp = await opened.context.newCDPSession(page);
-  const said = (screen) => `${screen.id}/${screen.moment}`;
-  const pressLead = async (screen) => {
-    const id = SEAM.lead(screen);
-    if (id === null) throw new Error(`the play proof names no control that leads on from ${said(screen)} (tools/playproof.mjs, SEAM.lead)`);
-    // The app lays a screen's controls with its first picture (as the play proof finds, controlsNow there):
-    // a screen that names no control yet is drawn once and asked again.
-    let controls = await call(page, 'controls');
-    if (controls.length === 0) { await stillBytes(page, picture); controls = await call(page, 'controls'); }
-    const control = controls.find((c) => c.id === id && c.enabled) ?? null;
-    if (control === null) throw new Error(`${said(screen)} shows no control ${id} that takes a press`);
-    await fingerPress(page, cdp, control);
-    // One call of the loop, as after every press of the play proof: the app takes the press in it.
-    await call(page, 'advanceUntil', 1);
-    return id;
-  };
-  await call(page, 'openScreen', route.screen, route.moment);
-  await call(page, 'seedNextRun', view.seed);
-  const first = await call(page, 'screen');
-  if (first.id !== route.screen || first.moment !== route.moment) throw new Error(`"${said(first)}" stands, not the route's first screen ${route.screen}/${route.moment}`);
-  const before = await pressLead(first);
+  const { first, before, pressLead, said } = await routeOpen(opened, window, view, picture);
   let stillMenus = 0;
   const count = Math.round(view.lengthSeconds * fps);
   const source = routeSource({
@@ -492,6 +467,79 @@ async function routeClip(opened, window, view, { hz, fps, file, framesDir, pictu
     stateEqual: 'headless', stateHash: hash, width: written.width, height: written.height, bytes: statSync(at(file)).size, sha256: fileHash(file), frames: framesDir,
   };
 }
+
+/**
+ * The route of a clip begun on a page: the route's first screen opened as the play proof opens it, the next
+ * run given the view's seed, the first screen's lead pressed. Gives the first screen, the control pressed on
+ * it, and the press of a later screen's lead.
+ */
+async function routeOpen(opened, window, view, picture = {}) {
+  const { page } = opened;
+  if (window.touch !== true) throw new Error(`a clip of a route is pressed on by a finger, and the window ${window.name} takes none (the plan's reference shapes)`);
+  const missing = await page.evaluate((names) => names.filter((n) => typeof window.showcase[n] !== 'function'), ROUTE_NEEDS);
+  if (missing.length) throw new Error(`window.showcase lacks ${missing.join(', ')}: a clip of a route can not be pressed on`);
+  const route = SEAM.routes[view.route];
+  if (!route) throw new Error(`the play proof rides no route "${view.route}" (tools/playproof.mjs, SEAM.routes)`);
+  const cdp = await opened.context.newCDPSession(page);
+  const said = (screen) => `${screen.id}/${screen.moment}`;
+  const pressLead = async (screen) => {
+    const id = SEAM.lead(screen);
+    if (id === null) throw new Error(`the play proof names no control that leads on from ${said(screen)} (tools/playproof.mjs, SEAM.lead)`);
+    // The app lays a screen's controls with its first picture (as the play proof finds, controlsNow there):
+    // a screen that names no control yet is drawn once and asked again.
+    let controls = await call(page, 'controls');
+    if (controls.length === 0) { await stillBytes(page, picture); controls = await call(page, 'controls'); }
+    const control = controls.find((c) => c.id === id && c.enabled) ?? null;
+    if (control === null) throw new Error(`${said(screen)} shows no control ${id} that takes a press`);
+    await fingerPress(page, cdp, control);
+    // One call of the loop, as after every press of the play proof: the app takes the press in it.
+    await call(page, 'advanceUntil', 1);
+    // A press that starts a level asks the door for the level's land first, and the ride begins when the door
+    // has answered (tools/playproof.mjs says so of src/app/core.ts, R119): until then the screen before
+    // stays. A picture waits for what the page asked for, so where nothing has moved yet, one picture.
+    const now = await call(page, 'screen');
+    if (now.id === screen.id && now.moment === screen.moment && (await call(page, 'run')) === null) await stillBytes(page, picture);
+    return id;
+  };
+  await call(page, 'openScreen', route.screen, route.moment);
+  await call(page, 'seedNextRun', view.seed);
+  const first = await call(page, 'screen');
+  if (first.id !== route.screen || first.moment !== route.moment) throw new Error(`"${said(first)}" stands, not the route's first screen ${route.screen}/${route.moment}`);
+  const before = await pressLead(first);
+  return { first, before, pressLead, said };
+}
+
+/**
+ * A route walked with no picture kept (the judged command's proof of a clip of a route, tools/judged.mjs): the
+ * page pressed on as the clip presses it, until a run stands. Gives the screens passed after the route's
+ * first, in their order, the level entered and the seed of its run; `level` is null where the route reaches
+ * none in the presses a route may take.
+ * @param {Awaited<ReturnType<typeof openGamePage>>} opened
+ * @param {{ name: string, touch?: boolean }} window
+ * @param {{ route: string, seed: number }} view
+ */
+export async function routeWalk(opened, window, view) {
+  const { page } = opened;
+  const { pressLead } = await routeOpen(opened, window, view);
+  const walked = [];
+  for (let n = 0; n <= ROUTE_PRESSES_MOST; n++) {
+    const replay = await call(page, 'gameReplay');
+    if ((await call(page, 'run')) !== null && replay !== null) return { walked, level: replay.start.level, seed: replay.seed };
+    if (n === ROUTE_PRESSES_MOST) break;
+    const screen = await call(page, 'screen');
+    walked.push(screen.id);
+    // As the clip looks at a menu before it presses on: a picture, a call of the loop, a picture. The app lays
+    // a screen's controls with its pictures (a screen pressed on after one picture alone names its lead late).
+    await stillBytes(page, {});
+    await call(page, 'advanceUntil', 1);
+    await stillBytes(page, {});
+    await pressLead(screen);
+  }
+  return { walked, level: null, seed: null };
+}
+
+/** The calls of the page a route is pressed on by, for a tool that opens the page itself. */
+export const ROUTE_PAGE_NEEDS = ['openScreen', 'screen', 'run', 'gamePng', ...ROUTE_NEEDS];
 
 /** The most presses a route may take to a level: a bound of this tool (the returning route takes four after the Title), no number of the game. */
 const ROUTE_PRESSES_MOST = 8;

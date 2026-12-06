@@ -89,6 +89,15 @@ export function judgedRows(cfg, env) {
         rows.push(row);
         continue;
       }
+      if (entry.kind === 'clip' && typeof view.route === 'string') {
+        // A clip of a route (tools/lib/views-read.mjs, CLIP_ROUTES): no ride stored, the built page pressed on.
+        row.seed = view.seed;
+        row.lengthSeconds = view.lengthSeconds;
+        row.set = true;
+        row.state = `no replay: the route ${view.route}, pressed on by a finger on the built page from seed ${view.seed}, for ${view.lengthSeconds} s`;
+        rows.push(row);
+        continue;
+      }
       row.seed = view.seed;
       row.level = view.level;
       row.second = view.second;
