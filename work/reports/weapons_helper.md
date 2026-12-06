@@ -2,6 +2,19 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE WEAPONS FOLDER AT 1.00 ON 789df129, for the weapons builder (Dec 6, 2026, 1:41 AM MT)
+
+Asked by the weapons builder at 1:25 AM: his final code origin agent/weapons 789df1299a6648d05c92325ca0fd41d4e02f75d6
+(755d9ae0 + the trial head b3531f06 + my e60699af + his guard line) stands on data whose `field_zoom_start` is now
+0.75; he runs the folder as the data stands, I ran it with the one line laid back to 1.00. All MEASURED, mailed 1:41 AM.
+
+- Laid over the working tree only: `field_zoom_start` raw "1.00", value 1 in `src/data/settings.json` (2 lines); put back after, tree clean, committed nowhere.
+- `nice npx vitest run tests/sim/weapons --reporter=json --outputFile=/tmp/live/folder1/out.json`, exit 0, 1:25:51 AM to 1:40:48 AM MT, nothing beside it on my machine.
+- Files 90, passed 90, failed 0. Tests 2,722: passed 2,721, failed 0, pending 1, todo 0.
+- The one pending: `tests/sim/weapons/blight_curse.real.test.ts`, skipped, its own OWED row (the real enemies note no departure yet).
+- Free disk after: 6,181,076,992 B (5.8 GB of 25).
+- NOT RUN by me: the folder at 0.75, `npm test`, `npm run build` on 789df129.
+
 ## TWO ROWS FOR THE WEAPONS BUILDER'S T51: the Wild Hunt's line held; seven test files moved onto the way forward (Dec 6, 2026, 1:15 AM MT)
 
 Clock read 1:15:05 AM MT. Both rows are test files only, in the weapons builder's folder by his ask (12:23 AM and
