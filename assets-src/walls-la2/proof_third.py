@@ -104,11 +104,12 @@ def lay(bare, bodies, make, pxl, along_x, along_y, line_x, line_y, what, above):
     return st.convert('RGB')
 
 
-def measure(make, which=None, mirrored=False):
+def measure(make, which=None, mirrored=False, shut=True):
     """The stills of `which` (STILLS), laid and PROVED: (stills, read, the data's start, the overscan).
     `mirrored`: THE RIGHT WALL. The window is the camera's at the right wall (the test's row of it); the still is
     laid and proved left for right (the ground and the bodies turned over, `make` holding pieces turned over), and
-    turned back at the end: what is read stands in the turned still's columns, the right line's own column beside it."""
+    turned back at the end: what is read stands in the turned still's columns, the right line's own column beside it.
+    `shut=False`: A TAKE NOT CUT. How far its foot is shut inside the line is read and written, not held to SHUT_L."""
     shown_at = os.path.join(ROOT, 'out/work/floors/rim-shown/RIM_SHOWN.json')
     shown = json.load(open(shown_at))
     start = p25.setting('field_zoom_start'); body = p25.setting('rider_body_radius_L'); over = p25.setting('camera_wall_overscan_L')
@@ -149,7 +150,7 @@ def measure(make, which=None, mirrored=False):
         other = np.asarray(lay(Image.new('RGB', (Wn, Hn), OTHER_BED), bodies, make, pxl, along_x, along_y, line_x, line_y, 'run', above)).astype(int)
         shows = (other != R).any(2)
         first_col = int(np.argmax(shows[under:].any(0)))
-        assert line_x - NEAR_PX <= first_col <= line_x + SHUT_L * pxl, (win, 'ground shows past the left line, or the foot is a second wall', first_col, line_x)
+        assert line_x - NEAR_PX <= first_col and (not shut or first_col <= line_x + SHUT_L * pxl), (win, 'ground shows past the left line, or the foot is a second wall', first_col, line_x)
         up_read = first_row = 0
         if line_y:
             right = line_x + round(max(p['foot_depth_px'] for p in left['pieces']) * pxl / cut) + NEAR_PX
@@ -177,6 +178,7 @@ def measure(make, which=None, mirrored=False):
                      'the_grounds_share_of_the_window_read_on_the_still': round(ground_read, 4), 'the_grounds_share_by_the_test': round(row['ground'], 4),
                      'share_of_px_that_differ_from_the_still_without_the_rim': round(float((np.abs(R - N).max(2) > 0).mean()), 3), 'the_knight_at_px': [round(v, 1) for v in knight],
                      'a_join_of_the_left_run_lies_under_the_knight_L': seam_down, 'the_piece_that_ends_at_it': left['pieces'][above]['name'],
+                     'the_foot_is_shut_this_far_inside_the_line_L': round((first_col - line_x) / pxl, 3), 'held_to_SHUT_L': shut,
                      **({'read_on_the_still_turned_over': True, 'the_right_lines_column_asked': Wn - line_x, 'the_right_lines_column_read': Wn - left_read} if mirrored else {})}
     return stills, read, start, over
 

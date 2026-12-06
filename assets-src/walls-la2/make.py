@@ -33,9 +33,9 @@ Dec 4, 2026, 1:25 PM MT, tests/world/floors/wall-foot.test.ts):
                              reaches as far as the take's own where the two meet), from OVER px past the line on, so
                              that a root ends under leaves and the foot is leaves alone; no
                              tip is kept as paint; THE BARK: the side goes into the dark as far from the line as the
-                             upper run does (its lit depth is the upper run's), and every px is taken times one figure
-                             a channel, found so that the bark AS CUT (the boxes of BARK, read back from the written
-                             runs) has the upper run's median colour as cut, within BARK_NEAR.
+                             upper run does (its lit depth is the upper run's), and every px is taken times ONE figure,
+                             found so that the bark AS CUT (the boxes of BARK, read back from the written runs) is as
+                             dark as the upper run's as cut, its median lightness within BARK_NEAR; the colour is kept.
  - make.json                 what was read and cut: the rows, the line, the depths, the dark, the picks; the left
                              run under `left`, the left side under `side_left`.
 The pieces keep the take's own px (no resize): one px of the take is one px of the cut (PX_AS_CUT), the cut the
@@ -70,7 +70,7 @@ RAG = 0.8            # how far the lightness of the laid leaves moves the edge a
 SOFT = 2             # px: the lightness is read over a box of this radius, so that the edge follows whole leaves
 NEAR = 2             # px: two feet that differ by no more at a join meet well enough; among such the stretch with fewer flowers, then the snuggest
 BLOOM = 40           # px of violet flower in the laid band that count as one step worse
-BARK_NEAR = 2        # of 255, a channel: the side's bark as cut is the upper run's within this
+BARK_NEAR = 2        # of 255, the median lightness: the side's bark as cut is as dark as the upper run's within this
 TWIN = 1000          # what a stretch laid once before costs against one not yet laid (px of difference at the joins)
 # the bark: boxes (left, top, right, bottom) of each take that hold trunk alone, read by eye on the take with a grid
 BARK = {'upper': ((520, 40, 620, 120), (360, 290, 410, 340), (320, 530, 380, 590), (1010, 560, 1090, 620)),
@@ -163,7 +163,7 @@ def cut_take(src, prefix, turned, cut, dark=None, names=None, top_share=TOP_SHAR
     """One take of strips into runs and feet. `turned`: the strips stand upright (a side run): the take is read with
     its columns as rows, so that `top` is the wood's side and the line lies toward the ground, and the pieces are
     written turned back. For a side in the game's own view: `soft_out` (the tool's haze, px under SOLID_FROM, left
-    out), `drop` (lay_leaves), `gains` (a figure a channel on every px), `top_share` (how much of the depth goes
+    out), `drop` (lay_leaves), `gains` (a figure a channel on every px; the side's are one figure), `top_share` (how much of the depth goes
     into the dark)."""
     names = names or NAMES
     raw = open(os.path.join(HERE, src), 'rb').read()
@@ -257,7 +257,8 @@ def side_of(src, prefix, key, cut, top, drop=None):
     share = round(1 - (1 - TOP_SHARE) * top['the_run']['depth_px'] / here, 4)
     up, own = bark_of(SRC, BARK['upper']), bark_of(src, BARK[key])
     up_cut = bark_as_cut(top, BARK['upper'], False)
-    # the figure a channel: the one with which this take's bark, gone into the dark as the cut takes it, has the upper run's median as cut
+    # ONE figure for the three channels (darker, the colour kept: a figure a channel made the bark the upper run's and the leaves, most of the side, warmer than the upper run's):
+    # the one with which this take's bark, gone into the dark as the cut takes it, has the upper run's median lightness as cut
     a = np.asarray(Image.open(os.path.join(HERE, src))).astype(float); dark = np.asarray(top['the_dark'], dtype=float)
     px, w = [], []
     for (x0, y0, x1, y1) in BARK[key]:
@@ -268,21 +269,20 @@ def side_of(src, prefix, key, cut, top, drop=None):
             q = a[y0:y1, x]; q = q[q[:, 3] >= SOLID_FROM][:, :3]
             px.append(q); w.append(np.full(len(q), float(smooth(1 - row / (share * here)))))
     px, w = np.concatenate(px), np.concatenate(w)
-    gains = []
-    for c in range(3):
-        lo, hi = 0.25, 2.0
-        for _ in range(40):
-            mid = (lo + hi) / 2
-            if np.median(np.clip(px[:, c] * mid, 0, 255) * (1 - w) + dark[c] * w) < up_cut['median'][c]: lo = mid
-            else: hi = mid
-        gains.append(round((lo + hi) / 2, 4))
+    light = np.asarray([0.299, 0.587, 0.114])
+    lo, hi = 0.25, 2.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if np.median((np.clip(px * mid, 0, 255) * (1 - w[:, None]) + dark * w[:, None]) @ light) < up_cut['median_lightness']: lo = mid
+        else: hi = mid
+    gain = round((lo + hi) / 2, 4); gains = [gain] * 3
     before_cut = bark_as_cut(cut_take(src, prefix, True, cut, top['the_dark'], names=names, top_share=share, soft_out=True), BARK[key], True)
     side = cut_take(src, prefix, True, cut, top['the_dark'], names=names, top_share=share, soft_out=True, drop=SIDE_DROP if drop is None else drop, gains=gains)
     after_cut = bark_as_cut(side, BARK[key], True)
-    assert max(abs(u - v) for u, v in zip(up_cut['median'], after_cut['median'])) <= BARK_NEAR, ('the side\'s bark as cut is not the upper run\'s', up_cut, after_cut)
+    assert abs(up_cut['median_lightness'] - after_cut['median_lightness']) <= BARK_NEAR < abs(up_cut['median_lightness'] - before_cut['median_lightness']), ('the side\'s bark as cut is not as dark as the upper run\'s', up_cut, before_cut, after_cut)
     side['the_bark'] = {'as_the_tool_gave_it': {'the_upper_takes': up, 'this_takes': own},
                         'as_cut': {'the_upper_runs': up_cut, 'this_before_the_figures': before_cut, 'this_after': after_cut},
-                        'a_figure_a_channel_on_every_px': gains,
+                        'one_figure_on_every_px': gain, 'this_after_less_the_upper_runs_a_channel': [round(v - u, 1) for u, v in zip(up_cut['median'], after_cut['median'])],
                         'into_the_dark_over_this_share_of_the_depth': share, 'the_upper_runs_share': TOP_SHARE,
                         'lit_depth_L': {'upper': round((1 - TOP_SHARE) * top['the_run']['depth_px'] / cut, 4), 'this_before': round((1 - TOP_SHARE) * here / cut, 4), 'this_after': round((1 - share) * here / cut, 4)}}
     return side

@@ -457,8 +457,8 @@
     "foot_solid_reach_L": 0.3451,
     "foot_px_share_solid": 0.5061,
     "sha256": {
-     "run_side_left_a.png": "80fdc6f900294e00f59bae8b2f920340789985e5adae8917c3b42b3ef85dd32d",
-     "run_side_left_a_foot.png": "a8f3bb917d6db199cce5a88c9d68c6d9a68f4192caa26dee6a32c7cd0bc34b0b"
+     "run_side_left_a.png": "e84b7e1975603fec3671b2398cdfb161f146bc137bd43a413e47ae1edf550862",
+     "run_side_left_a_foot.png": "57ea5b606789f2eeadd96d2c33e69694fcd74526a09ea4899c0ffaccb96cb102"
     }
    },
    {
@@ -553,8 +553,8 @@
     "foot_solid_reach_L": 0.3958,
     "foot_px_share_solid": 0.3704,
     "sha256": {
-     "run_side_left_b.png": "e37ae74b84296b2589d92249f89338dc0b0416b15d65bb162ee1c654d712b48a",
-     "run_side_left_b_foot.png": "19fa21ee3682840a92d465090c68b0cb73ba649e4b63851f0a6815f215f80552"
+     "run_side_left_b.png": "f1600112eff3cb620fcb055936cc35d9d3b87efa1a39f0f3bd647d5d04ea9f6f",
+     "run_side_left_b_foot.png": "d227c629512b605b6d72cb640b05696ccbe3833a90516809be10075839afec07"
     }
    }
   ],
@@ -601,17 +601,18 @@
     "this_after": {
      "px": 48000,
      "median": [
+      45.0,
       46.0,
-      46.0,
-      46.0
+      49.0
      ],
-     "median_lightness": 46.1
+     "median_lightness": 46.4
     }
    },
-   "a_figure_a_channel_on_every_px": [
-    0.8846,
-    0.8679,
-    0.8093
+   "one_figure_on_every_px": 0.871,
+   "this_after_less_the_upper_runs_a_channel": [
+    -1.0,
+    0.0,
+    3.0
    ],
    "into_the_dark_over_this_share_of_the_depth": 0.6217,
    "the_upper_runs_share": 0.4,

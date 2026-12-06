@@ -26,7 +26,7 @@ for the two states side by side:
  - THE BARK AND THE DARK: the side as drawn (the columns left of the line, under the upper foot) is darker after
    than before; the figures of the upper run as drawn (its own depth past the upper line of the wide still) are
    written beside them, not asserted: a whole band's mean is its leaves' more than its bark's. THE BARK ITSELF is
-   proved by make.py on the written pieces (its boxes of trunk alone: the side's as cut is the upper run's).
+   proved by make.py on the written pieces (its boxes of trunk alone: the side's as cut is as dark as the upper run's).
 """
 import importlib.util, json, os, shutil, sys
 import numpy as np
@@ -55,8 +55,8 @@ SCRATCH_R = os.path.join(ROOT, 'out', 'work', 'floors', 'la2', 'side-right-scrat
 STILLS = side.STILLS                         # the fourth sheet's two windows, so that BEFORE is that sheet's
 STILLS_R = (('wide', 'Computer 16:9', 'the upper right corner', 7.0, 1),
             ('phoneUpright', 'Upright phone 9:19.5', 'the right wall', 5.0, 0))
-PHONE_ROWS, PHONE_UP_L = side.PHONE_ROWS, side.PHONE_UP_L
-WIDE_BEFORE, WIDE_AFTER, WIDE_RIGHT, PHONE_COLS = 760, 1160, 1160, 560     # columns shown of each still, from its wall
+PHONE_ROWS, PHONE_UP_L = 1100, side.PHONE_UP_L      # rows of the phone still shown (the fourth sheet showed more; the page must stay under the bound of bytes)
+WIDE_BEFORE, WIDE_AFTER, WIDE_RIGHT, PHONE_COLS = 540, 720, 720, 460     # columns shown of each still, from its wall
 T = "Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, fifth sheet"
 
 
@@ -129,7 +129,7 @@ def main():
                     'the_side_as_drawn_left_of_the_line': {'before': db, 'after': da}, 'the_upper_run_as_drawn_in_the_wide_window': upper}
     # THE RIGHT SIDE: take 5, laid turned over and turned back
     make_r, right, haze_r = right_placed(make)
-    sr, rr, _, _ = p3.measure(make_r, STILLS_R, mirrored=True)
+    sr, rr, _, _ = p3.measure(make_r, STILLS_R, mirrored=True, shut=False)      # not cut: its shut foot is read and written, a fault, not held
     shutil.rmtree(SCRATCH_R, ignore_errors=True)
     fault = open(FAULT).read().strip() if os.path.exists(FAULT) else 'NOT WRITTEN YET: a dry page.'
     take_r = Image.open(os.path.join(HERE, TAKE_R)); take_rb = open(os.path.join(HERE, TAKE_R), 'rb').read()
@@ -161,7 +161,7 @@ def main():
                f"each from the stretch whose foot reaches as far as the take's own where the two meet (they differ there by {min(l['the_feet_differ_at_the_joins_px'] for l in laid)} to {max(l['the_feet_differ_at_the_joins_px'] for l in laid)} px), none laid twice. NO TIP IS KEPT AS PAINT. The feet reached {min(feet_b)} and {max(feet_b)} L inside the line; now {min(feet_a)} and {max(feet_a)} L. "
                f"THE BARK, THE FIGURES (boxes of trunk alone, listed in make.py; median colour, red green blue of 255). AS THE TOOL GAVE THEM the two takes' bark is one lightness and the side's is the BLUER: upper {bark['as_the_tool_gave_it']['the_upper_takes']['median']} (lightness {bark['as_the_tool_gave_it']['the_upper_takes']['median_lightness']}), side {bark['as_the_tool_gave_it']['this_takes']['median']} ({bark['as_the_tool_gave_it']['this_takes']['median_lightness']}). "
                f"AS CUT the upper run's bark is the DARKER, because its trunks stand in the part that goes into the dark: upper {bark['as_cut']['the_upper_runs']['median']} (lightness {bark['as_cut']['the_upper_runs']['median_lightness']}). So, by script, two things: the side goes into the dark over its outer {share} of its depth (the upper run: {bark['the_upper_runs_share']}), so that it is lit {bark['lit_depth_L']['this_after']} L deep from the line as the upper run is (it was {bark['lit_depth_L']['this_before']} L); its bark was then {bark['as_cut']['this_before_the_figures']['median']} ({bark['as_cut']['this_before_the_figures']['median_lightness']}); "
-               f"and every px is taken times {bark['a_figure_a_channel_on_every_px']} (red, green, blue), the figures with which the side's bark as cut is the upper run's: {bark['as_cut']['this_after']['median']} ({bark['as_cut']['this_after']['median_lightness']}), read back from the written pieces. DARKER, as the lead read it; NOT COOLER: by the measure the side's bark was the bluer of the two, and it is brought to the upper run's, which is less blue. The take's pale haze is left out, as on the fourth sheet."),
+               f"and every px is taken times ONE figure, {bark['one_figure_on_every_px']}, the one with which the side's bark as cut is as dark as the upper run's: {bark['as_cut']['this_after']['median']} ({bark['as_cut']['this_after']['median_lightness']}), read back from the written pieces; channel by channel that is {bark['this_after_less_the_upper_runs_a_channel']} from the upper run's (red, green, blue). DARKER, as the lead read it. COOLER it is not made: by the measure the side's bark was already the bluer of the two, and it stays a little so; a figure a channel that made the bark the upper run's made the leaves, most of the side, warmer than the upper run's, and is not used. The take's pale haze is left out, as on the fourth sheet."),
               ('WHICH PIECE IS A TAKE AND WHICH IS BY SCRIPT', f"TAKES, generated, model {MODEL} named in each call: this sheet 1 made, 1 kept as a working picture, 0 approved (the rim so far 5 made, 5 kept as working; land 2 in all 16 made, 16 kept as working, 0 approved). THE RIGHT SIDE: assets-src/walls-la2/{TAKE_R}, the tool's file, bytes untouched "
                f"({take_r.width}x{take_r.height}, {take_r.mode}; sha256 {numbers['the_right_take']['sha256'][:12]}...; 9:16 asked, the tool gave one to three; transparent); the prompt whole in assets-src/walls-la2/{PROMPT_R}; passed in: a cut of the upper run's take, the approved picture (key LA2), a cut of the left side's take. As placed in scratch: {right['the_run']['depth_L']} L past the line, {min(feet_r)} and {max(feet_r)} L inside it. "
                f"THE LEFT SIDE: take 4 (the fourth sheet's), cut by make.py into run_side_left_a/b.png and their feet. THE UPPER RUN: take 2 (the second sheet's). BY THIS SCRIPT, A MOCK: the ground (the fourth sheet of the ground's), the feet, the dark, the runs, the three bodies over all. The right wall's stills are laid turned over by the left wall's own function and turned back. NOT the game: nothing is packed and nothing is in src/."),
@@ -185,12 +185,12 @@ def main():
              [(f"THE LEFT SIDE IN THE WIDE WINDOW, THE UPPER LEFT CORNER, 100 percent: before, its left {WIDE_BEFORE} columns; after, its left {WIDE_AFTER}",
                [[("BEFORE (the fourth sheet's): the take's strips as the tool gave them, roots and stones across the line.", wide_l(sb['wide'][0]['run'], WIDE_BEFORE), []),
                  (f"AFTER, CUT BY SCRIPT: the foot leaves alone; the bark's colour the upper run's; lit as deep from the line as the upper run. The ground {ra['wide']['the_grounds_share_of_the_window_read_on_the_still']} of the window.", wide_l(sw['run'], WIDE_AFTER), [])]]),
-              (f"THE UPRIGHT PHONE, {PHONE_ROWS} of its rows and {PHONE_COLS} of its columns at 100 percent: the left wall before and after; the right wall with take 5 as the tool gave it; take 5 whole at half its size",
+              (f"THE UPRIGHT PHONE, 100 percent, {PHONE_ROWS} rows by {PHONE_COLS} columns: the left wall before, after; the right wall, take 5; take 5 whole at half",
                [[("THE LEFT WALL, BEFORE.", ph_l(sb['phoneUpright'][0]['run']), []),
                  ("THE LEFT WALL, AFTER, CUT BY SCRIPT.", ph_l(sp['run']), []),
                  ("THE RIGHT WALL: TAKE 5, NOT CUT, its foot and its bark as the tool gave them.", ph_r, []),
                  (f"TAKE 5 WHOLE on grey, at half its size (its own {take_r.width}x{take_r.height}). The tool's file is untouched.", on_bg.resize((take_r.width // 2, take_r.height // 2), Image.LANCZOS), [])]]),
-              (f"THE RIGHT SIDE IN THE WIDE WINDOW, THE UPPER RIGHT CORNER, its right {WIDE_RIGHT} columns at 100 percent; small: that window without the rim and with the dark alone",
+              (f"THE WIDE WINDOW, THE UPPER RIGHT CORNER, take 5 not cut, its right {WIDE_RIGHT} columns at 100 percent; small: no rim; the dark alone",
                [[(f"TAKE 5, NOT CUT, beside the upper run. The ground {rr['wide']['the_grounds_share_of_the_window_read_on_the_still']} of the window. The corner is no piece.", wide_r, []),
                  ("WITHOUT THE RIM, small.", small(swr['none']), []),
                  ("THE DARK ALONE, small.", small(swr['dark']), [])]])],
