@@ -1,0 +1,56 @@
+{
+ "made_by": [
+  "cut-keys.py",
+  "derive.py"
+ ],
+ "files": {
+  "assets-src/body-la1-warchief-standard/keys/lie-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/edge/lie-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/flash/lie-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/keys/stand-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/edge/stand-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/flash/stand-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/keys/stand-2.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/edge/stand-2.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/flash/stand-2.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/keys/stand-3.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/edge/stand-3.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/flash/stand-3.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  }
+ }
+}
