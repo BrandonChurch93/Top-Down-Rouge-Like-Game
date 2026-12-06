@@ -2,6 +2,142 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## MAIN 054cb0ea MERGED; the whole run on c38a1f07; the callers of field.lower; the weapons builder's two rows (Dec 5, 2026, 10:41 PM MT)
+
+THE MERGE (the lead's order of 10:05 PM MT): main 054cb0eab64119687111e5304adfd9751b198574 merged into agent/helper-rows2 (a merge, no rebase, no force). Over that main this branch holds three files: `tests/sim/boss/barrier-sides-six-signatures.test.ts`, `tests/sim/director/lesson-late-tell.test.ts`, this report. No src, no data; src/data/MANIFEST.json is main's.
+- MEASURED on the merge, 10:37 to 10:40 PM MT (/tmp/merge-check.sh): `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/boss/barrier-sides-six-signatures.test.ts tests/sim/director/lesson-late-tell.test.ts` 2 files, 8 of 8, 72.55 s as the data stands (field_zoom_start 1) and 8 of 8, 72.54 s with field_zoom_start 0.75 laid over src/data/settings.json (committed nowhere, put back); `npm run build` exit 0.
+- NOT RUN on the merge: the whole `npm test`. The merge brought 20 files of main, none under src/sim; the two test files of this branch read src/sim alone (STATED, by the merge's file list).
+
+THE WHOLE RUN ON c38a1f07 (owed by the lead's mail of 9:03 PM MT). MEASURED, ALONE (no node and no test beside it; reading, one git fetch and mail only), 9:19:14 PM to 10:32:21 PM MT: `nice -n 15 npm test` Test Files 1 failed | 1,452 passed (1,453); Tests 1 failed | 23,497 passed | 8 expected fail | 103 skipped | 15 todo (23,624); 4,345.79 s; exit 1. `npm run build` exit 0.
+- The one red, read to its cause: `tests/world/kit/ui_kit.portraits.test.ts` l.117, "ENOENT ... references/approved/MANIFEST.sha256". This clone is sparse and never checks out references/ (the standing rule), so the file the test reads is absent HERE; the sha holds it. MEASURED 10:32 PM MT: with that one file laid from HEAD by `git show`, `npx vitest run tests/world/kit/ui_kit.portraits.test.ts` 6 of 6; the file taken away again. So the run is green on a full tree by that one rerun, not by one whole run.
+
+THE CALLERS OF field.lower IN src/sim (the lead's read-only row of 9:18 PM MT; mailed 9:22 PM, mended 9:28 PM to the lead and the scene builder). STATED (read on c38a1f07, not run): 13 call sites in 11 files, and none passes a word of how the barrier ended.
+- boss roles builder: skylord.ts l.312 (keepBlocks; it holds 'shattered' | 'spent' | 'taken' and drops it), skylord.ts l.333 (holdBlock, a re-lay), runner.ts l.1467.
+- cards builder: marksman-la2.ts l.260, marksman-la4.ts l.288, breaker-la3.ts l.168, bombardier-la5.ts l.208.
+- scaffold builder: breaker-la7.ts l.110, breaker-la8.ts l.186 and l.294.
+- lords builder: lords/frame.ts l.522 (sinkProps).
+- enemies builder: enemies/ridges.ts l.254, enemies/elites/play.ts l.1621.
+- The contract's words: src/sim/contract/modules.ts l.455 to l.462, types.ts l.1383 to l.1398. The scene builder's hand-in (agent/scene-t50 dee1a915, STATED by him 9:27 PM) reads barrierEnded with LOWERED_IS_SPENT false, so a row ended early still sinks.
+
+THE WEAPONS BUILDER'S TWO ROWS (his yes of 10:14 PM MT; handed to HIM, not to the lead, 10:36 PM MT): origin agent/helper-aim f98e4aebf7254c8f199fb2cdee40134f49d922a5, three commits on his agent/weapons 5b3bff75. It is his to merge; it is not on this branch.
+- ROW 1: `src/sim/weapons/rime_glaive.ts`, `loose`: the way to a foe standing on the knight is `facingDir(state)` of frame.ts (the direction last ridden, GAME-PLAN-systems.md l.92), no longer the side his picture shows. RED FIRST in `tests/sim/weapons/rime_glaive_facing.test.ts` (commit d3ce58ab): MEASURED 10 of 15 red on 5b3bff75's src; 15 of 15 after the mend (8f2031ad).
+- ROW 2: `tests/sim/weapons/facing_lines.test.ts` (17 tests): the Frost line's breath (every stage) and the Storm line's gallop (stage 1) on a direction ridden along the height both ways and aslant. MEASURED 17 of 17 on his src; 16 of 17 red with all of src/sim/weapons as main 054cb0ea holds it (the cone a quarter and three eighths of a turn off; no Shock from a gallop off the field's width). With frame.ts and mutation.ts of main alone the Frost rows die on a TypeError (his longbow.ts reads facingDir), which is a crash and no proof, so the wider take was used.
+- MEASURED on f98e4aeb, 10:35 PM MT: tsc 0; plan-values 0; those two files with facing_turned, mutation, rime_glaive and longbow tests, 6 files, 287 of 287, as the data stands and with 0.75 laid; rime_glaive.real.test.ts 4 of 4. NOT RUN there: the whole npm test, the build.
+- No PICK made in either row.
+
+## NO SOLID OF A SIGNATURE HAS A SIDE OF NOTHING: the six makers no test held (Dec 5, 2026, 8:58 PM MT)
+
+Ordered by the lead (mail of 8:44 PM MT). TESTS ALONE: one new file over main bb9f84f1, `tests/sim/boss/barrier-sides-six-signatures.test.ts` (4 tests). No src, no data; src/data/MANIFEST.json is main's. Its name collides with neither `tests/sim/boss/barrier-sides.test.ts` (the roles' builder's) nor the cards builder's draft (`signs-a-barrier-sides`), which stays his.
+
+THE ANSWER (one line): by the data as it stands NO maker of the six can raise a barrier with a side of nothing; nothing to cure, no red test written, no owner mailed for a fault.
+
+EACH MAKER, CHECKED FIRST BY READING (STATED, main bb9f84f1), THEN BY THE RIDE (MEASURED, both forms, its own land):
+
+| maker | where it raises | shape, from | by the ride: solids, box sides, depth |
+|---|---|---|---|
+| stake, land 2 | marksman-la2.ts `shot` l.237 to 241 | circle, `huntmistress.stake_diameter_L` (0.35 L) | 2; 0.35 by 0.35 L; 0.35 L |
+| mirror, land 4 | marksman-la4.ts `stand` l.144 to 150 | capsule, `sunarcher.mirror_width_L` (1 L) by `sunarcher.mirror_thick_L` (0.3 L), turned by `sunarcher.mirror_angle_deg` | 2; 0.795 by 0.795 L (the box of the turned capsule); 0.3 L, length 1 L |
+| sinkhole disk, land 3 | breaker-la3.ts `struck` l.133 | circle, the Smash's own ring (card B2, radius 2 L); raised only where the lip was shown, so the empty own (r 0) is never raised | 1; 4 by 4 L; 4 L |
+| spike cluster, land 5 | bombardier-la5.ts `clusterOf` l.119 | circle, `mortarman.spike_across_L` (1 L) | 8 through the loop to its opening; 1 by 1 L; 1 L |
+| standing stone, land 7 | breaker-la7.ts `plant` l.134 to 155 | circle, `boggart.stone_across_L` (1.5 L) | 1; 1.5 by 1.5 L; 1.5 L |
+| drum, land 8 | breaker-la8.ts `drumShape` l.89 | capsule, `titan.drum_long_L` (1 L) by `titan.drum_across_L` (0.7 L), along a compass axis | 1; 0.7 by 1 L; 0.7 L |
+
+The same figures on the plain and the stronger form of each. The lengths in brackets are what the test printed from the data, not typed in it. The census (clause 1, by the files' text): of `src/sim/boss/*.ts` the files that call `field.raise` are these six and `runner.ts`, `skylord.ts` (the roles' two, held by the roles' builder's test).
+
+THE FOUR CLAUSES: (1) the census; (2) by the data, each length a maker reads is a number, at least NOTHING, a capsule at least as long as deep, and no barrier that stands as a fight of the three roles begins has a side of nothing, every land and form; (3) by the ride, each maker raised a solid (found by the signature's own state: `thornOwn().stakes[].solid`, `mirrorOwn().mirrors[].solid`, `sinkholeOwn().solid`, `boxInOwn().spikes[].solid`, `standingStoneOwn().solid`, `looseDrumOwn().drums[].solid`), and every one has its box's sides and its own depth at least NOTHING, its depth no less than its maker's least, its length and its box's greater side no more than its maker's greatest; (4) the judge refuses a round of no radius, a capsule of no depth (flat and turned), a side that is no number, a side a hair under NOTHING, and lets NOTHING itself through.
+
+NOTHING is the lead's own bound, 1/1024 L, a named constant of the test cited to his mail (the row's, no number of the game).
+
+TWO THINGS FOUND:
+- THE KNIGHT'S BODY RADIUS IS NOT A LEAST FOR THESE SIX. The roles' builder's pick of least (the knight's body radius, `rider_body_radius_L`, 0.36 L by the data), which the cards builder's draft copies, would FAIL two sound makers: the stake is 0.35 L across and the mirror 0.3 L deep. My test prints the three lengths and judges none by it. The cards builder's draft, run as written, would be red on those two (STATED: read, not run).
+- THE BOX ALONE LETS A THIN TURNED CAPSULE BY. The models judge the box that holds the shape. The mirrors stand turned, so their box is 0.795 by 0.795 L whatever their depth. MEASURED by a hand change (mirror depth over 4,096): the box's sides stayed whole and only the depth clause went red. So my judge asks the solid's own depth as well (twice its radius; never more than the box's lesser side). UNKNOWN, not my row, not read to its end: whether the Skylord's block (a capsule with both spine parts where its `hx`, `hy` are set) can stand turned and thin under the roles' own test.
+
+TEETH, BY HAND CHANGES OF src (each one change, one run of the file, put back by `git checkout -- src`; none committed; `git status` after: the new file alone). MEASURED, all ten red, exit 1:
+
+| hand change | red at |
+|---|---|
+| stake radius times 0 | clause 3: "a solid's lesser side, stake, land 2: expected 0 to be greater than or equal to 0.0009765625" |
+| stake radius over 1,024 | clause 3: the same line, 0.000341796875 |
+| mirror depth over 4,096 | clauses 2 and 3: "a solid's depth ... expected 0.0000732421875" (the box did not catch it) |
+| sinkhole disk radius times 0 | clause 3: lesser side 0, land 3 |
+| spike cluster radius times 0 | clause 3: lesser side 0, land 5 |
+| standing stone radius times 0 | clause 3: lesser side 0, land 7 |
+| drum depth over 4,096 | clause 3: lesser side 0.00017089843750006122, land 8 |
+| standing stone radius times 2 | clause 3: "a solid's length against its maker's greatest ... expected 3 to be less than or equal to 1.500000001" |
+| a `field.raise()` call added to breaker-la1.ts | clause 1: nine files against the list's eight |
+| the data's `huntmistress.stake_diameter_L` value 0 | clauses 2 and 3 |
+
+MEASURED on the tree of this rev (the new file over 65b6c282; main bb9f84f1 is in it and `git fetch` at 8:57 PM shows main unmoved):
+- `npx vitest run tests/sim/boss/barrier-sides-six-signatures.test.ts`: 4 of 4 green, 1.1 to 1.4 s a run, exit 0, as the data stands (1.00).
+- The same with `field_zoom_start` 0.75 laid over the working tree's settings.json (put back after): 4 of 4 green, and its printed lines the same to the letter as at 1.00 (`diff`, all but the clock's lines).
+- `npx vitest run tests/sim/boss` (the whole boss folder, the lords' too; niced, nothing beside it): 236 files passed of 236; 4,302 tests passed, 21 skipped, 11 todo of 4,334; 339.88 s; exit 0 (8:51:34 to 8:57:17 PM).
+- `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (8:57 PM).
+- NOT RUN: the whole `npm test` on this sha (the rev moves no src; my last whole run is on 55913a9a, T47's main).
+
+PICKS (new, both in the test's header):
+- THE LEAST OF A MAKER: no line of the plan names a least side of a barrier. Mine: the least of the lengths the maker's own card states for its solid, as the data holds them, asked of the solid's own depth; and its length no more than the greatest. The lords' builder's pick for his one maker is the same in kind. To undo: another least a maker in the list `MAKERS`.
+- THE DISK'S LENGTH: the sinkhole disk has no size of its own in the data; the test takes twice the Smash's radius of card B2 (`planNumber('breaker.smash.radius_L')`), as the maker itself takes the Smash's ring.
+
+NOT MET BY NAME, SAID PLAINLY (the rule ruled 7:54 PM): the test is not about the view, and its beds are the boss folder's own fixtures (`bossFixture` of tests/sim/boss/helpers.ts, `roleFixture` of role-helpers.ts, the boss roles builder's), which take no view in their start. I did not touch them. The test holds at 0.75 and at 1.00 with the same figures (above); every loop in it is a list or the fixtures' `until`, bound by the level's length.
+
+## THE LATE TELL'S RIDE AT THE CLOSER VIEW: its beds name the view of 1, its loop counts its steps (Dec 5, 2026, 8:41 PM MT)
+
+Ordered by the lead (mail of 8:06 PM MT; the rule ruled 7:54 PM). Test only: ONE file moved over main bb9f84f1, `tests/sim/director/lesson-late-tell.test.ts`. No src, no data; src/data/MANIFEST.json is main's. The one line `field_zoom_start` raw "0.75", value 0.75 was laid over `src/data/settings.json` in the working tree for the runs named so, committed nowhere and put back each time by `git checkout -- src/data/settings.json` (`git diff --quiet HEAD -- src/data/settings.json`, exit 0, at 8:40 PM).
+
+WHICH, AND WHY (one line): the test is NOT about the view: it asks what the director's bag notes after a lesson's beat has ended, and the view only makes the bed's crowd; so every bed of the file names the view of 1 in its start (`fieldZoomStart: ZOOM_NONE`, a row of `field_zoom_start_choices`) and the setting does not reach it.
+
+THE CAUSE, READ (MEASURED by me, one seed, the bed's own; it agrees with the enemies builder's words of 8:06 PM, which are STATED):
+- As the data stands (1.00), the file as it stood on main: 3 of 3 green, 71.4 s. LA4.5, the Splitter's beat tick 3,600 to 4,680, 14 arrived, none told in it; the first tell after it at tick 16,689; ridden 17,769 ticks, held 0. The level is 36,000 ticks long.
+- At 0.75, the file as it stood: 3 of 3 red, 233.4 s (under the hook's limit this time: the three failed by their expects, `late` -1). Run again with the step count in (a scratch copy of the mended file with the named view taken out, deleted after): the hook ended by its limit (242.1 s), "first tell after it tick -1, ticks of a tell after it 0, ticks ridden 36000, held 1, steps 36000 of a bound of 36000". So at 0.75 in this bed no Splitter tells from the beat's end to the level's end, and the ride runs the whole level: about 4 minutes on this machine, on one side or the other of 240,000 ms.
+- The loop was never without an end where no fight holds the wave clock (`clock.wave < length`); it had none where one does. That is the bound it lacked.
+
+THE MEND, RED FIRST (two commits):
+- 61300653 RED FIRST: one more test, the control of the loop: the wave clock held from before the first step (as a fight holds it; driver.ts, bossDouble). MEASURED on 61300653, the data as it stands: the hook's ride printed its line (steps 17769 of a bound of 36000), then the control never ended: its worker was still at work 232 s after the start (4:53 of processor time) and I killed it at 8:19:31 PM.
+- 8e94c526 the mend: `bedAt` (the director's bed with `fieldZoomStart: ZOOM_NONE` in its start) in the place of all three `makeBed` calls of the file; the loop counts its steps and takes no more than the level's wave is long (`ctx.ticks(level.lengthS)`: no number typed). Two more expects on the ride: its steps are its ticks, and fewer than the bound (its own mark ended it). The control now ends: "steps 36000 of a bound of 36000, ticks held 36000, the wave clock from 0 to 0, beats begun 0", 466 ms.
+- The bound does not shorten a ride that finds no late tell: with no hold it is the wave clock's own end. What keeps the ride from the level's end at 0.75 is the named view. A bound nearer than the level's length I did not find without typing a number (the tell at 1.00 comes at tick 16,689 of 36,000).
+
+MEASURED on 8e94c526 (`npx vitest run tests/sim/director`, two workers, nothing beside either run but my reading):
+- As the data stands: 35 files passed of 35, 484 tests passed of 484, 491.1 s, exit 0 (8:21:27 to 8:29:40 PM). The late tell's file: 4 tests, the same ride as before the mend (first tell after the beat tick 16,689, ridden 17,769, held 0).
+- With 0.75 laid over: 32 files passed, 3 failed; 474 tests passed, 10 failed; 395.3 s, exit 1 (8:29:40 to 8:36:17 PM). The late tell's file: 4 of 4 green, 73.1 s, the SAME ride to the tick (16,689; 17,769; held 0). The three red files are the director's other three rows of the rider and field builder's table and none of this file: `file.test.ts` 1 of 12 (l.317: 1.1012 got, 1.15 asked), `stampede-ring.test.ts` 8 of 48 (l.168: the window's clear half against the row's, off by 1.32 to 1.74), `walls-ride.test.ts` 1 of 5 (l.284: the stored ride replays/la1-1-death.json parts at checkpoint 0).
+- `npx tsc --noEmit` exit 0 (on 61300653, on 8e94c526 before the runs and again after them, 8:40 PM). `npm run build` exit 0 (8:41 PM).
+- NOT RUN: the whole `npm test` on this sha. The last whole run of mine is on 55913a9a (T47's main), before T48 and T49 landed.
+
+PICKS: none new. The view of 1 is named by the contract's ZOOM_NONE; the bound is read from the level's length.
+
+THE DIRECTOR'S OTHER THREE ROWS (the lead's order, the same mail): see the next section when it is written; the split is mailed.
+
+## THE SECOND EYE ON THE FIRST RIDES: every still of the two rides by touch, looked at (Dec 5, 2026, 11:53 AM MT)
+
+Ordered by the lead (mails of 11:10 and 11:29 AM MT). No file of anyone changed; no picture generated; nothing committed but this section.
+
+HOW (MEASURED, by me): the captures' builder's 88 stills were deleted at 10:41 AM (his mail of 11:14 AM, STATED), so I made them anew with his one command on the tree 839ab0a2 (its `src/` is main 1fe21cdc's): `npm run build && node tools/playproof.mjs --windows phoneUpright,ipad --inputs touch --live --level LA1.1 --seeds 0`, 11:14:50 to 11:37:47 AM, exit 0, nothing beside it but my own reading. It wrote 44 PNG in `out/work/playproof/phoneUpright-touch/` (1179 x 2556) and 44 in `ipad-touch/` (2048 x 1536), two roads each (`first`, `returning`); both roads cleared the level. Distinct stills by `md5sum`: 30 of the phone's 44 and 32 of the iPad's 44 (62 of 88; the rest are byte-equal copies, the first road's first five minutes being the returning road's, and a boss warning's still its 10:00). EVERY distinct still was LOOKED AT at its own size, cut into tiles no wider than 1179 px (the phone in 3, the iPad in 4), in the order of the ride. The time of a still is the clock on its own HUD where one is drawn, else its name's minute. OWED is `work/OWED.md` of `agent/phase2-map` fbf2db54 (rev 130), found by grep; the owner is the heading a row stands under. A fault "NOT FOUND" is one whose words I did not find there.
+
+THE LIST, the worst first (P = `phoneUpright-touch/`, I = `ipad-touch/`; `returning` road unless said):
+
+1. WORLD MAP, NO MAP. P `03-returning-world_map`, I `03-returning-world_map` (before the ride): no land is painted; under each plaque a dark empty rounded box on a thin pole, on grey fog; on the iPad a dark brown column fills the left quarter. Whole screen. OWED O1597, no owner named. Crop c1.
+2. LOADOUT, EMPTY. P `05-returning-loadout`, I `05-returning-loadout` (before the ride): the turntable holds no knight and no mount (on the iPad the whole left half of the window is bare leather); the rider's tile and every mount's tile are blank brown squares. O1501 (under the sheets' builder, waits the lead) and O1502 (under the kit's builder). Crops c2, c2b.
+3. THE LESSON'S WORDS UNDER TWO MARKER BOXES. I `13-returning-minute05` (5:00, the Giant's warning): two faded dark boxes with down chevrons lie over the words "coming" and "Red" of the lesson's plate, bottom centre (x 640 to 885, y 1408 to 1486). Known to the lead; the screens' app builder cures it in `src/ui/edge-marker.ts`. NOT FOUND in rev 130. Crop c14.
+4. AN EMPTY GOLD PLATE (the chest's edge marker without its picture; facts mailed 11:34 AM). P `21-returning-minute09` (9:00) bottom left; P `20-returning-minute08` (8:00); I `22-returning-minute10` (10:00) right edge, x 1864 to 1999, y 1133 to 1213; I `15-first-minute07` (7:00, first road) it stands IN MID-FIELD, 420 px from the left edge on bare grass (c10); I `16-first-minute08` (8:00, first road) at the left edge it points INWARD at a chest that stands in view 280 px from it (c9). The chest's mark: NOT FOUND; its rule "only while its centre is off the screen" is O657 (G, screens_app_builder).
+5. TREASURE WITH NO CHEST. P `15-returning-chest` (5:02), I `15-returning-chest`: the title TREASURE, Skip and "+0" over the dimmed field, and nothing in the middle. O1128 and O1549 (G). On the iPad the clock is also gone from the HUD on this screen while the phone keeps it (NOT FOUND, low). Crop c16.
+6. A FLAT RED BAND ON THE FOUR EDGES at a boss's warning (facts mailed 11:38 AM). P `22-returning-minute10` (10:00), P `13-returning-minute05` (5:00), I `13-returning-minute05`, I `22-returning-minute10`, I `18-first-minute10`: 33 px on the phone, 22 px on the iPad, hard inner edge, where the plan says a soft vignette and the kit's composed picture fades. `src/ui/compose.ts` l.227 `edgeBands`. Near O904 (G: a gradient drawn as its first solid colour); this band NOT FOUND. Crops c5, c8.
+7. DARK BOXES WITH A CHEVRON, FLOATING IN THE FIELD (the attack-entry chevrons). I `21-returning-minute09` and I `17-first-minute09` (9:00): one hangs under the clock, 232 px below the top edge, in open field (c11), two more at the left edge and bottom centre; I `12-returning-minute04` (4:00) three; P `12-returning-minute04` (4:00) left and right at mid-height; I `10-returning-minute02` (2:00), I `20-returning-minute08` (8:00) one each; I `11-returning-minute03` (3:00) and I `15-first-minute07` (7:00) a faded one, the latter over an elite's head. Each reads as a button. O1371 (G: "its plate dark with a pale arrow where the plan says pulsing and danger-coloured"), O877 (G).
+8. THE KNIGHT HANGS IN THE AIR on the Title and the Main Menu. I `01-returning-title`, I `01-first-title`, I `02-returning-main_menu`: a small coarse picture blown up, about 100 px above the painted meadow, no shadow (right half, x 1124 to 2048, y 768 to 1258). O1615 (kit's builder; it names the upright phone; the iPad is the same). Crop c15.
+9. LEVEL SELECT, NO LAND. P `04-returning-land_view`, I `04-returning-land_view`: the lane of seals on flat grey with a soft black band across it. O1503 (under the sheets' builder).
+10. VICTORY, A ROW WITH NO PICTURE. I `24-returning-victory`, I `20-first-victory` (end): in "Damage by weapon" the row "Holy" has no icon and no DPS where every other row has both. O1454 (G2, screens_helper_2). Crop c13. (The phone's list wheels; the row is out of its window in the still.)
+11. A DAMAGE NUMBER OVER A HEALTH BAR, and numbers piled. I `21-returning-minute09` (9:00): "48" lies on an elite's health pill (x 1179 to 1289, y 1113 to 1153; c12); I `17-first-minute09` (9:00): "33" and "1" on another; I `22-returning-minute10` (10:00): "245", "8", "1313" piled, unreadable (x 1179 to 1274, y 963 to 1033); P 3:00, 7:00, 8:00: a number half under a body. NOT FOUND (nearest O721, the scene's: the drawn top of a body).
+12. THE DANGER MARKS' LOOK (facts mailed 11:38 AM; lowered by me). P `20-returning-minute08` (8:00), I `20-returning-minute08`, I `16-first-minute08`: a lane across the whole window, rose tint, a near-black outer line and a pink one, no chevron and no arrowhead, where the approved FX6-4 shows a crimson line and a chevron; the rings at 4:00 and 9:00 and the fan at 3:00 the same. Built as the plan words and as the lead ruled the edge (`src/world/marks/numbers.ts` l.138). O1283 (the lead) is the pale line; this look NOT FOUND. Crops c4, c7.
+13. LEVEL UP, THE TITLE OFF CENTRE. P `08-returning-level_up` (0:12): the title's plate stands about 130 px left of the seal and rule under it; I `08-returning-level_up` (0:22): about 107 px left. And a faint sliver beside the rune stone at the foot of the card Fletching, both windows. NOT FOUND (O1341, G2, is of the words).
+14. BLANK WHITE PENNANTS over raiders. P `12-returning-minute04` (4:00), I `11-returning-minute03` (3:00), I `18-returning-minute06` (6:00), I `19-returning-minute07`, I `15-first-minute07`: small plain white flags on poles over six to eight bodies of a pack, no device on them. UNKNOWN whether meant (the War Banner's rally); nearest O1416 (effects' painter, the pennants' knot) and O1315 (F).
+15. A BLACK SPIKE OFF A LETTER. The 5 of the clock throws a thin black spike up across the experience bar's gold foot whenever it reads 05:.. (I `14-returning-boss_bar` 5:00, I `16-returning-evolve_fuse_choice` 5:30, P `14` to `16` 5:00 to 5:02); the D of DUSK does the same on the Title and Main Menu of both windows. An outline's corner. NOT FOUND.
+16. THE GIANT HALF UNDER A CLUMP OF FROZEN BODIES. I `13-returning-minute05` (5:00), left of centre (x 660 to 720, y 1048 to 1198). NOT FOUND; UNKNOWN whose.
+17. LOW, UNKNOWN whether faults: flat cream curls with an outline behind the knight's horse (dust; every minute from 3:00); small gold arrowheads beside the knight at 6:00 and 7:00 (I `14-first-minute06`, I `15-first-minute07`; guide arrows by my guess, UNKNOWN); a chest or a pickup on the ground showing between the HUD's plates (ground under the HUD, as built).
+
+WITHDRAWN after reading (not faults): the stump of a tree (a painted stump); "GIANT BOAR RAIDER / GIANT" (as composed); the one button NOT NOW under the evolution's card (the layout `choice_one_evolution` holds the card, NOT NOW and a helper line: the card is the button); the ring about the knight at a boss as a band with ties (the plan's arena band: `SCREENS-run.md` l.943, "arena band with inward ticks").
+
+SEEN CLEAN, both windows: the first lesson (0:00), the HUD at 0:01 and 1:00, the boss's bar, the evolution's show, Victory but for row 10, the buttons and words of every menu.
+
+NOT DONE: no still between the minutes was made (a ride is 44 stills); the computer's window and the sideways phone were not in the order; no clip was watched, so nothing that only moves was judged. Crops lie in `/tmp/live/eye/c/` on my machine and went by mail; none is committed.
+
 ## HELPER ROWS 7 rev e on the main of T47: the merge 55913a9a, with a whole run alone, for T48 (Dec 5, 2026, 11:09 AM MT)
 
 Every time below was read off the machine's clock (TZ=America/Boise date), Dec 5, 2026.
