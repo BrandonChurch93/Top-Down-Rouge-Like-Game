@@ -14,10 +14,16 @@
 //   strike   the strike from its first tick to its last, as the rules hold the live fan and the game draws it
 //            (the fan's angle grows each tick: its fill is made anew each tick);
 //   part     the same ticks, the strike handed as the whole fan with the word and the part crossed beside it.
-// Each ride is ridden --rounds times with no new load between its pictures (pack.ts, ride): a step is the
+// Each ride is ridden --rounds times with no new load between its pictures (pack.ts, rideLoad): a step is the
 // scene's tick, its draw and the card's, to the end. Said of each: the median, the 95th of 100 and the worst
 // of the steps' times in milliseconds, the first round left out, the median of the scene's tick and draw
 // alone (the list made and laid: the shapes are made there), and a step's own time by the data's name.
+// THE CLOCK IS THIS TOOL'S, ON ITS OWN SIDE (since Dec 6, 2026, 11:19 AM MT: tests/no-clock.test.ts reads every
+// file of src/, this one too, and the first form handed the page a clock of the page's; the scene builder's
+// finding). A step is therefore two calls into the page, timed from here (pack.ts, rideList and rideCard), and
+// each time holds what a call costs by itself, which is said beside it (pack.ts, nothing) and NOT taken off.
+// The figures of the report's MARKS 58 were made by the first form, inside the page: they hold no call, and a
+// figure of this form is not laid beside one of those.
 // "Before and after" is two runs of this tool, the tree's src/world/marks/shapes.ts and hole.ts at the one rev and at
 // the other: the tool names the file's sha256 so that the two cannot be mixed up. It has NO counter of the
 // game's: the game holds none for a step (tools/measure-scene.mjs times a captured frame of the built site).
@@ -55,6 +61,10 @@ const of = (times) => {
   return { n, median: n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2, p95: s[Math.max(0, Math.ceil(0.95 * n) - 1)], worst: s[n - 1] };
 };
 const ms = (v) => v.toFixed(3);
+// The measure's clock is the tool's own, on its own side of the page, in milliseconds: no file of src/ hands the
+// page a clock (tests/no-clock.test.ts), and the page of the marks reads none.
+const clock = () => Number(process.hrtime.bigint()) / 1e6;
+const CALLS = 200;
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
@@ -84,6 +94,11 @@ try {
     await page.waitForFunction(() => Boolean(window.packDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the pack page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const said = await page.evaluate((c) => window.packDev.sweepCard(c), CARD);
     const step = 1000 / said.hz;
+    // What a call into the page costs by itself, by the same clock: a step's time here holds two, the scene's one.
+    const calls = [];
+    for (let k = 0; k < CALLS; k++) { const t0 = clock(); await page.evaluate(() => window.packDev.nothing()); calls.push(clock() - t0); }
+    const call = of(calls);
+    console.log(`${WHO}: ${name} ${width}x${height}: a call into the page that does nothing: median ${ms(call.median)} ms, 95th of 100 ${ms(call.p95)} ms, of ${call.n} (a step's time below holds two such calls, the scene's alone one; nothing is taken off)`);
     for (const fans of FANS) {
       const common = { land: LAND, lay: 'sweep', sweep: CARD, pack: 'none', lord: false, fans, ...(STONE ? { stone: true } : {}) };
       const rides = {
@@ -92,10 +107,22 @@ try {
         part: Array.from({ length: said.strike }, (_, t) => ({ ...common, marks: 'live', spent: said.strike > 1 ? t / (said.strike - 1) : 0, edge: 'filled', part: true })),
       };
       for (const [ride, asks] of Object.entries(rides)) {
-        const rode = await page.evaluate(({ asks, rounds }) => window.packDev.ride(asks, rounds, () => performance.now()), { asks, rounds: ROUNDS });
-        const m = of(rode.step.slice(1).flat());
-        const l = of(rode.list.slice(1).flat());
-        rows.push({ window: name, width, height, card: CARD, name: said.name, fans, ride, pictures: asks.length, rounds: ROUNDS, stepMs: step, ...m, list: l });
+        const held = await page.evaluate((asks) => window.packDev.rideLoad(asks), asks);
+        const whole = [];
+        const made = [];
+        for (let r = 0; r < ROUNDS; r++) {
+          for (let i = 0; i < held; i++) {
+            const t0 = clock();
+            await page.evaluate((i) => window.packDev.rideList(i), i);
+            const t1 = clock();
+            await page.evaluate(() => window.packDev.rideCard());
+            // The first round is left out: the page's first pictures hold what is made once.
+            if (r > 0) { whole.push(clock() - t0); made.push(t1 - t0); }
+          }
+        }
+        const m = of(whole);
+        const l = of(made);
+        rows.push({ window: name, width, height, card: CARD, name: said.name, fans, ride, pictures: asks.length, rounds: ROUNDS, stepMs: step, callMs: call.median, ...m, list: l });
         console.log(`${WHO}: ${name} ${width}x${height} ${CARD} x${fans} ${ride}: ${asks.length} pictures a round, ${m.n} steps timed: median ${ms(m.median)} ms, 95th of 100 ${ms(m.p95)} ms, worst ${ms(m.worst)} ms; the scene's tick and draw alone: median ${ms(l.median)} ms, 95th of 100 ${ms(l.p95)} ms (a step of the rules is ${ms(step)} ms)`);
       }
     }

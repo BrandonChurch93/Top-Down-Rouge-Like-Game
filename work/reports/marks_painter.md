@@ -4,6 +4,47 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 63: T53 HAND-IN OVER THE LANDED MAIN 7e5612b0, AND THE CURE OF A RED OF MINE IN tests/no-clock.test.ts (Dec 6, 2026; written 11:23 AM MT, clock read)
+
+Branch `agent/world-marks-vane`. The lead's landing notice of 11:16 AM MT (round T52 on main 7e5612b0);
+the scene builder's mail of 11:18 AM MT (a red in my ff67e43a).
+
+- THE MERGE edcc603f: main 7e5612b0 into MARKS 62 b12591a9, by git merge, no clash; no file of the marks'
+  folders moves by it; the scene builder's line of tests/world/marks/rim.test.ts l.120 stands as he wrote it.
+- A RED OF MINE, FOUND BY THE SCENE BUILDER, IN FOUR HANDED SHAS (16c07cab MARKS 58, f2127603, 074ed139,
+  ff67e43a, and b12591a9): tests/no-clock.test.ts, "finds none of them": src/world/marks/dev/sweep-cost.mjs
+  l.95 handed the dev page a clock of the page's own. MEASURED by me on the merged head before the cure
+  (11:18 AM, the file with tests/engine-math.test.ts): 1 failed, 15 passed; the one hit is that line.
+  MY FAULT, TWICE: the tool is a measure and reaches no pixel, but the search reads every file of src/ and
+  the rule of Dec 3 (kit/PROGRESS.md 199) puts tests/no-clock.test.ts and tests/engine-math.test.ts in every
+  quick list; my list did not hold them, so four hand-ins said "list green but the six" over a red I had not
+  run. Both are in my list from this rev on.
+- THE CURE (this rev; dev/pack.ts and dev/sweep-cost.mjs alone, no file of the game): the page is handed no
+  clock and reads none; pack.ts `ride(asks, rounds, now)` is gone and stands as `rideLoad`, `rideList` (the
+  scene's tick and draw) and `rideCard` (the card's work to its end); the tool times each call from its own
+  side by Node's clock and says what a call that does nothing costs (200 calls), taking nothing off.
+  MEASURED after: the tool run once, alone, 11:19:44 to 11:20:07 AM (a window of its own 480x270, 3 rounds,
+  software drawing), exit 0, six rides said. Its figures are STATED and are NOT laid beside those of MARKS 58
+  (made by the first form inside the page, with no call in them): here a call that does nothing is 0.665 ms
+  at the median, a step about 20 ms at that window, the scene's tick and draw alone about 2 ms.
+- MEASURED on the final tree, each alone, nothing beside it: my list with the two files added (tests/world/marks,
+  standins, outside-rides, tests/sim/contract, the scene's aura file, no-clock, engine-math) 11:20:14 to
+  11:22:08 AM: 151 files, 2,639 passed, 6 failed, 0 skipped; the six are the named ones (sweep-beam-wired 4,
+  ring-fence-wired 2), waiting on the contract's and the scene's wirings; tsc 0 (11:22:19).
+- A SCRATCH JOIN, MEASURED 11:03 to 11:05 AM (a local branch, deleted, never pushed): MARKS 62 b12591a9 with
+  the contract's 3cb49b16 and the scene's 2c48b65f: tsc 0; my list of then 153 files, 2,657 passed, 7 failed,
+  0 skipped: my six and one of the contract builder's, tests/sim/contract/writers-named.test.ts, "a file
+  named as a writer ... holds the text in its code", four lines (rune_stones.ts `beatWay(`, lords/cards.ts
+  `kind: sweepWordOf(`, lords/vane.ts `'teeth'`, elites/cards.ts `'patch.cross'`): it waits the weapons',
+  the lords' and the elites' shas, none of them mine. Not run again over the landed main.
+- WHAT MOVES: src/data/MANIFEST.json no; package.json and package-lock.json no; no file of src/sim, src/scenes
+  or src/ui by my commits; a ride's hash no.
+- NOT RUN: the whole npm test; the build; a real GPU (UNKNOWN); the whole page check; the tool at a window of
+  the game. NOT DONE: as MARKS 62 (the BUILT sheet of the swept cone in both windows).
+- DISK: 1.2 GB free after the merge (said: under 3 GB); my own stills of the kegs' sheets thrown away
+  (out/work/marks/fence, 216 MB, never in the repo; the two sheets are committed): 1.4 GB free.
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,673 working minutes at 11:23 AM MT.
+
 ## MARKS 62: THE BOUND OF A SWEPT CONE'S LIVE PART (the pale line of a live lane on F1's beam and A6's head), RED FIRST, AND ITS HAND SHEET (Dec 6, 2026; written 11:02 AM MT, clock read)
 
 Branch `agent/world-marks-vane` (T53), over MARKS 61 ff67e43a (handed; not merged into). The lead's ruling
