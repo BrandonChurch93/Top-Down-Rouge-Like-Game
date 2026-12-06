@@ -1,3 +1,29 @@
+## T50, THE ONE MORE SHA: THE CONTRACT'S BRANCH MERGED, THE NEWER review-zoom FILE LAID THROUGH HIS HELPER (the lead's order of Dec 5, 10:59 PM MT). Written 11:39 PM MT, Dec 5, 2026 (clock read).
+
+src/data/MANIFEST.json DOES NOT MOVE by this rev (MEASURED: `git diff --stat be65ec3b 84e09912 -- src/data` is empty). No file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit/ moves.
+
+HAND-IN: agent/screens-t50, the commit of this report (its full sha is in the mail), over 84e099129417de2b87045e0fc4efbdd89ee52c70: the merge of agent/contract-t50 f9681fcd742a84ca6edf30c5265322b5468d5497 into be65ec3bb356cfb8c5df30ebc146d60dbcb9b5f3 (hand-in A, taken 11:30 PM). It takes be65ec3b's place. Never rebased, never forced. Of my folders ONE file moves: tests/app/review-zoom.test.ts; no file of src/ui or src/app.
+
+RED FIRST:
+- tests/ui/ride-list.test.ts (4) and tests/ui/words-made.test.ts (4), the stored rides of an older data set, as in hand-in A; the captures builder's on the trial.
+- THE NEWER FILE WAS RED ON THE MERGED TREE BEFORE ITS CURE, MEASURED: tests/app/review-zoom.test.ts as be65ec3b holds it, on the merged src: 4 failed of 31 (the three that the lead measured on the older file, and the case "a data with no list" of the newer file's own). After: 31 of 31.
+- THE CONTRACT BUILDER'S OWN CURE OF THE OLDER FILE IS NOT IN THIS SHA: his branch stood at f9681fcd when I fetched it at 11:26 PM (MEASURED `git ls-remote`), with no newer commit and no mail from him naming one. If he pushes one after this, the file is mine here and the newer one stands: a merge of his later commit will meet this file, and mine is kept.
+- THE WHOLE PAGE CHECK WAS NOT RUN on this sha (the lead's word of 11:30 PM: it runs on the trial). The merge brings src/sim, src/contracts and other folders of the contract's line that the page plays; what the page does on them is NOT MEASURED by me.
+
+WHAT IT HOLDS:
+- The merge of the contract's T50 line (33 files of his, none in my folders).
+- tests/app/review-zoom.test.ts: its made data goes through the contract's helper tests/sim/contract/field-zoom-data.ts `withFieldZoom` (both of the data's doors: the readers `number` and `numbers`, and the table); the review door's own setting, read from the table alone, is laid in the table. A data with no list is REFUSED where the contract reads it, and the review door with it: the two cases that held "the door lays no choice" for such a data now hold the refusal (`toThrow`). The made data always holds the list; no player meets it.
+
+MEASURED ON 84e09912 (ALONE, niced; beside it only file writing and reads of under a second):
+- `npx tsc --noEmit`: exit 0 (on the merged tree with the cure, before the commit; the commit is that tree).
+- `npx vitest run tests/app/review-zoom.test.ts`: 31 of 31.
+- the narrow list `npx vitest run tests/ui tests/app`, 11:27 to 11:38 PM: 245 files, 2 failed, 243 passed; 3,246 tests, 8 failed (the stored rides' two files), 3,236 passed, 2 expected fail (G3's), 0 skipped; 637.36 s.
+- `npm run build`: exit 0. `npm run hostcheck -- --no-build`: PASS.
+NOT MEASURED: the whole `npm test`; the whole page check; the contract's own files (tests/sim, tests/world).
+Free disk: 4.7 G of 25 G (MEASURED `df -h /home/user`, 11:38 PM).
+
+PICKS: none new (the six of hand-in A stand).
+
 ## T50 TO THE CUT: THE RIDE'S PICTURES AT THE PRESS (c), THE LEVEL AFTER AT THE FIRST STEP (a), THE MARK THAT THE PRESS WAS TAKEN, NO PAUSE FROM A STALL UNDER A HAND (the lead's orders of Dec 5, 8:37, 8:39, 9:05, 9:10, 9:14 and 10:08 PM MT). Written 11:25 PM MT, Dec 5, 2026 (clock read).
 
 src/data/MANIFEST.json MOVES ONLY AS MAIN'S AND THE DATA'S MERGES DO (main 054cb0ea merged here at 25ac052b; DV68 under it); no line of mine touches it. No file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit/ moves: no sha owed to the sheets' painter.
