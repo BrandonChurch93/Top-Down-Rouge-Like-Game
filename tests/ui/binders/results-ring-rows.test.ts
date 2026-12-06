@@ -11,35 +11,52 @@
 //   size;
 //   the picture, the rule, the name, the damage and the damage a second stand inside their row and none meets
 //   another; no row meets another;
-//   no word of the damage or of the damage a second is wider than its box, and the name's words stand on no
-//   more lines than its box holds where the row can grow (a list that scrolls);
+//   no word of the damage or of the damage a second is wider than its box; every name stands on the lines its
+//   box holds, and no word of it is wider than the box;
+//   the rows shown stand whole in the box of their list, or the list is a window that scrolls, its rows clear of
+//   the bar and its last row at rest showing a third or nothing;
 //   with no form at hand the row stays as the file has it (the control).
-// No number of the game is typed: the figures are the test's own digits.
+// No number of the game is typed: the damage is the test's own digits (one to seven of the widest digit of the
+// figure's face), the damage a second the longest the plan lays for, read by its name.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { makeCore, WINDOW_NAMES } from '../../app/helpers';
 import { weapons } from '../../../src/data/index';
+import { placeholders } from '../../../src/data/text';
+import rules from '../../../src/data/ui/rules.json';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { count, each, kids } from '../../../src/ui/bind';
+import { LAST_ROW_SHOWS } from '../../../src/ui/binders/chest';
 import { bind as bindResults } from '../../../src/ui/binders/results';
 import { composedPicture } from '../../../src/ui/item-art';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { needOf, over, panesOf, widestPiece, widths, wordWidth } from '../../../src/ui/own-words';
 import type { State } from '../../../src/sim/contract/index';
-import { carried } from './g2-kit';
+import { carried, plain } from './g2-kit';
 
 const SCREEN = 'defeat';
 /** The moment of a defeat inside a boss's or a giant's ring (src/ui/flow.ts). */
 const RING = 'defeat_boss_ring';
-/** The moment of a defeat outside one: the form of the rows (src/ui/flow.ts). */
+/** The moment of a defeat outside one: the form of the rows (src/ui/flow.ts); and the composed files' own name of a list of rows that scrolls. */
 const ROWS_FORM = 'defeat_standard';
+const ROWS_WINDOW = 'damage rows list';
 const RATE = 'run.result.damage_dps';
 const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
-/** The test's own figures: a damage of this many digits, held for this many seconds. */
-const DAMAGE = 9_999_999;
-const HELD_S = 3;
+const DIGITS = '0123456789';
+/**
+ * The test's own counts: a damage of the digits a sample of the files holds, and of the most the figures' test
+ * gives it (tests/ui/binders/results-figures.test.ts, MOST.damage). The damage a second is the longest the plan
+ * lays for (game-plan/GAME-PLAN-text.md, `{dps}`, read by its name).
+ */
+const MOST_DIGITS = 7;
+const RATE_MOST = plain(placeholders.dps!.longest);
+/** The figure of `digits` digits made of the widest digit of an element's face at a file's size. */
+function figure(el: LayoutElement, file: LayoutFile, digits: number): number {
+  const wide = [...DIGITS].sort((a, b) => wordWidth(el, file, b)! - wordWidth(el, file, a)!)[0]!;
+  return Number(wide === DIGITS[0] ? DIGITS[1] + wide.repeat(digits - 1) : wide.repeat(digits));
+}
 
 /** A ride ended by End the run: a state with its end, for the binder. */
 function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
@@ -68,8 +85,12 @@ const IDS = Object.keys(weapons).sort();
 const ringFiles = () => carried(SCREEN).filter((c) => c.moment === RING);
 const formOf = (family: string, size: string): LayoutFile | null => carried(SCREEN).find((c) => c.moment === ROWS_FORM && c.family === family && c.size === size)?.file ?? null;
 
-interface Laid { at: string; elements: LayoutElement[]; rows: LayoutElement[]; ids: string[]; file: LayoutFile; form: LayoutFile | null }
-/** Every ring file bound with every weapon of the data, a list's worth at a time; with the form at hand, or without. */
+interface Laid { at: string; elements: LayoutElement[]; rows: LayoutElement[]; ids: string[]; file: LayoutFile; form: LayoutFile | null; digits: number; damage: number }
+/**
+ * Every ring file bound with every weapon of the data, a list's worth at a time, at every count of digits; with
+ * the form at hand, or without. Every weapon of a list dealt the same, so the rows stand in the order of their
+ * ids (the binder's own rule of equal damage), each held as long as gives the plan's longest damage a second.
+ */
 function laid(withForm: boolean): Laid[] {
   const { state, ui } = ended();
   const end = state.run.end!;
@@ -79,14 +100,15 @@ function laid(withForm: boolean): Laid[] {
     const places = rowsOf(file.elements).length;
     expect(places, name).toBeGreaterThan(0);
     const form = formOf(family, size);
-    for (let from = 0; from < IDS.length; from += places) {
+    const figureEl = damageIn(rowsOf(file.elements)[0]!)!;
+    for (let digits = 1; digits <= MOST_DIGITS; digits++) for (let from = 0; from < IDS.length; from += places) {
       const ids = IDS.slice(from, from + places);
-      // Each weapon dealt a little less than the one before it, so the rows stand in the list's order.
-      state.stats.damageByWeapon = Object.fromEntries(ids.map((id, i) => [id, DAMAGE - i]));
-      state.build.weapons = ids.map((id) => ({ ...structuredClone(slot), item: id, since: end.tick - HELD_S * stepHz() }));
+      const damage = figure(figureEl, file, digits);
+      state.stats.damageByWeapon = Object.fromEntries(ids.map((id) => [id, damage]));
+      state.build.weapons = ids.map((id) => ({ ...structuredClone(slot), item: id, since: end.tick - (damage / RATE_MOST) * stepHz() }));
       const elements = structuredClone(file.elements);
       bindResults(elements, { screen: SCREEN, state, ui, file, ...(withForm ? { sibling: (moment: string) => (moment === ROWS_FORM ? form : null) } : {}) });
-      out.push({ at: `${name} from ${ids[0]}`, elements, rows: rowsOf(elements).filter((row) => row.hidden !== true), ids, file, form });
+      out.push({ at: `${name} from ${ids[0]}, ${count(damage)}`, elements, rows: rowsOf(elements).filter((row) => row.hidden !== true), ids, file, form, digits, damage });
     }
   }
   return out;
@@ -122,7 +144,7 @@ describe('Defeat inside a ring: the rows of Damage by weapon in the form of a de
         if (art.picture !== composedPicture(ids[i]!)) faults.push(`${at}: row ${i} shows ${art.picture}, not ${ids[i]}`);
         if (art.box![W] !== likeArt.box![W] || art.box![H] !== likeArt.box![H]) faults.push(`${at}: row ${i} picture ${art.box![W]} x ${art.box![H]}, the form's ${likeArt.box![W]} x ${likeArt.box![H]}`);
         if (rate.style !== likeRate.style || rate.size !== likeRate.size) faults.push(`${at}: row ${i} damage a second in ${rate.style} ${rate.size}, the form's ${likeRate.style} ${likeRate.size}`);
-        if (rate.vars?.dps !== count((DAMAGE - i) / HELD_S)) faults.push(`${at}: row ${i} says ${String(rate.vars?.dps)} a second`);
+        if (rate.vars?.dps !== count(RATE_MOST)) faults.push(`${at}: row ${i} says ${String(rate.vars?.dps)} a second`);
       });
     }
     console.log(`ring rows: ${all.length} lists laid, ${held} rows, ${faults.length} faults${faults.length > 0 ? `; the first: ${faults.slice(0, 3).join(' | ')}` : ''}`);
@@ -149,10 +171,10 @@ describe('Defeat inside a ring: the rows of Damage by weapon in the form of a de
     expect(faults).toEqual([]);
   });
 
-  it('no word of the damage or of the damage a second is wider than its box; a name stands on no more lines than its box holds where the row can grow', () => {
-    const narrow: string[] = [], held: string[] = [];
-    for (const { at, elements, rows, file } of all) {
-      const panes = panesOf(elements);
+  it('no word of the damage or of the damage a second is wider than its box; every name stands on the lines its box holds, no word of it wider than the box', () => {
+    const narrow: string[] = [];
+    let twoLines = 0;
+    for (const { at, rows, file } of all) {
       rows.forEach((row, i) => {
         for (const el of [damageIn(row)!, rateIn(row)]) {
           if (el === undefined || el.hidden === true) continue;
@@ -161,14 +183,51 @@ describe('Defeat inside a ring: the rows of Damage by weapon in the form of a de
         }
         const title = nameIn(row)!;
         const asks = needOf(title, file)!;
-        const grows = panes.some((pane) => holds(kids(pane), row));
-        const said = `${at}: row ${i}: the name asks ${asks.height} of height in a box of ${title.box![H]}`;
-        if (asks.height > title.box![H]! + NEAR) (grows ? narrow : held).push(said);
-        if (over(widestPiece(title, file)!, title.box![W]!)) (grows ? narrow : held).push(`${at}: row ${i}: the name's widest piece ${widestPiece(title, file)!.toFixed(2)} in a box of ${title.box![W]}`);
+        if (asks.lines > 1) twoLines += 1;
+        if (asks.lines > (title.lines ?? 1)) narrow.push(`${at}: row ${i}: the name asks ${asks.lines} lines and is told ${title.lines ?? 1}`);
+        if (asks.height > title.box![H]! + NEAR) narrow.push(`${at}: row ${i}: the name asks ${asks.height} of height in a box of ${title.box![H]}`);
+        if (over(widestPiece(title, file)!, title.box![W]!)) narrow.push(`${at}: row ${i}: the name's widest piece ${widestPiece(title, file)!.toFixed(2)} in a box of ${title.box![W]}`);
       });
     }
-    console.log(`ring rows: ${narrow.length} narrower than their words${narrow.length > 0 ? `; the first: ${narrow.slice(0, 3).join(' | ')}` : ''}; ${held.length} names in rows that cannot grow ask more than their box${held.length > 0 ? `; the first: ${held.slice(0, 3).join(' | ')}` : ''}`);
+    console.log(`ring rows: ${narrow.length} narrower than their words${narrow.length > 0 ? `; the first: ${narrow.slice(0, 3).join(' | ')}` : ''}; ${twoLines} names on more lines than one`);
     expect(narrow).toEqual([]);
+  });
+
+  it('the rows shown stand whole in the box of their list, or the list is a window that scrolls: its rows clear of the bar, its last row at rest showing a third or nothing', () => {
+    const faults: string[] = [];
+    const windows = new Map<string, number>();
+    let made = 0, whole = 0;
+    for (const { at, elements, rows, file, digits } of all) {
+      const holder = [...each(elements)].find((el) => kids(el).includes(rows[0]!))!;
+      const foot = Math.max(...rows.map((row) => row.box![Y]! + row.box![H]!));
+      const pane = [...panesOf(elements)].reverse().find((p) => holds(kids(p), rows[0]!));
+      const composed = panesOf(file.elements).length > 0;
+      if (pane === undefined) {
+        // No window: the holder is the file's own, and every row ends inside it.
+        whole += 1;
+        if (composed) faults.push(`${at}: the file's window is gone`);
+        if (foot > holder.box![H]! + NEAR) faults.push(`${at}: the rows end at ${foot} in a list of ${holder.box![H]} that does not scroll`);
+        continue;
+      }
+      if (!composed) {
+        made += 1;
+        windows.set(`${file.shape} at ${file.text_scale ?? 1}, ${digits} digits`, (windows.get(`${file.shape} at ${file.text_scale ?? 1}, ${digits} digits`) ?? 0) + 1);
+        if (pane.name !== ROWS_WINDOW) faults.push(`${at}: the window is named ${pane.name}`);
+        if (foot <= pane.box![H]! + NEAR) faults.push(`${at}: a window was made about rows that end at ${foot} of ${pane.box![H]}`);
+      }
+      const bar = (rules.shapes as unknown as Record<string, { scrollbar_w: number }>)[file.shape]!.scrollbar_w;
+      for (const row of rows) if (holder.box![X]! + row.box![X]! + row.box![W]! > pane.box![W]! - bar + NEAR) faults.push(`${at}: ${row.name} reaches under the bar`);
+      if (!kids(pane).includes(holder)) continue;
+      const room = pane.box![H]! - holder.box![Y]!;
+      const cut = rows.findIndex((row) => row.box![Y]! + row.box![H]! > room + NEAR);
+      if (cut <= 0) continue;
+      const shows = room - rows[cut]!.box![Y]!;
+      const above = rows[cut - 1]!.box![Y]! + rows[cut - 1]!.box![H]!;
+      if (shows > NEAR && shows < rows[cut]!.box![H]! * LAST_ROW_SHOWS - NEAR) faults.push(`${at}: the last row at rest shows ${shows.toFixed(2)} of ${rows[cut]!.box![H]}`);
+      if (shows <= NEAR && Math.abs(above - room) > NEAR) faults.push(`${at}: a bare band of ${(room - above).toFixed(2)} under the last whole row`);
+    }
+    console.log(`ring rows: ${whole} lists whole in their box, ${made} in a window the binder made (${[...windows].map(([k, n]) => `${k}: ${n}`).join('; ')}); ${faults.length} faults${faults.length > 0 ? `; the first: ${faults.slice(0, 3).join(' | ')}` : ''}`);
+    expect(faults).toEqual([]);
   });
 
   it('RED CONTROL: with no form at hand a row stays as the file has it, with no picture and no damage a second', () => {
