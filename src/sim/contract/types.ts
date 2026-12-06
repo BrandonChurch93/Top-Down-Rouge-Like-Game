@@ -1183,6 +1183,12 @@ export interface HazardMark {
    * the maker with the mark at the lock and not moved after. The scene hands it on from the tell's first
    * tick (src/contracts/world.ts, WorldItem.part, `wide`). Absent on every other mark: frontStrays of
    * marks.ts names a beam's mark without it and another word's mark with it.
+   * The fan that can hold a beam (the marks' painter's guard, his MARKS 68; the lead's row of Dec 6, 2026,
+   * 12:49 PM MT): the breadth is under the fan's rOuter (a beam is longer than it is broad), and the fan
+   * is narrower than a half turn (a half angle over nought and under a quarter turn) and begins at its
+   * point. Where one of the three fails the painter paints the cone as without the word, which would not
+   * cover the print, so frontStrays names such a mark from the tell's first tick: no card may carry the
+   * word there.
    */
   wide?: number;
 }
