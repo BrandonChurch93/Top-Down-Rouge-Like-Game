@@ -22,6 +22,7 @@ import { behaviourAttackNumber, enemyCardNumber, settingNumber } from '../../../
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { DEAD_FUSE, DEAD_FUSE_CARD, DEAD_FUSE_CUT, DEAD_FUSE_GRIT, DEAD_FUSE_KIND, DEAD_FUSE_LOOKS, DEAD_FUSE_PUFF, deadFuseLife, deadFusePainter, popGrits, popPuffs } from '../../../src/world/effects/deadfuse';
 import { PACK, deadFuseFacts, deadFuseLifeTicks, installEffects } from '../../../src/world/effects/index';
+import { KEG_PUFFS } from '../../../src/world/effects/kegs';
 import type { FrameBook } from '../../../src/world/effects/steel';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
@@ -206,7 +207,12 @@ describe('S2, the grit (l.305: "smoke and grit in separated puffs"), on the grou
 describe('S2, the smoke, on the smoke look: the lead\'s three changes of Dec 6, 2026, 5:39 AM MT', () => {
   const puffs = (ago: number, o: Record<string, number> = {}): Pic[] => lay(SMOKE, ago, o).pics;
 
-  it('is the keg\'s kept young puff, the pick\'s count of them, and nothing else; the ground look lays none', () => {
+  // THE LEAD'S RULING of Dec 6, 2026, 8:14 AM MT on the sheet of 8:13 AM MT (assets-src/fx-keg/puff_sheet.py, proof/puff-measures.json): "The
+  // keg's older puff (fx-keg/puff-2) as wide as the built one (1.0), at 0.6, red first, for T53: of the four it alone reads as smoke lying low and
+  // not as a pile of stones ... The fifth wider is refused ... The width stays one named pick".
+  it('is the keg\'s kept OLDER puff (fx-keg/puff-2), the pick\'s count of them, and nothing else; the ground look lays none', () => {
+    expect(DEAD_FUSE_PUFF).toBe(KEG_PUFFS[1]);
+    expect(DEAD_FUSE_PUFF).toBe('fx-keg/puff-2');
     for (let ago = 0; ago < LIFE; ago++) {
       expect(puffs(ago).map((p) => p.frame).sort()).toEqual(Array(DEAD_FUSE.puffs).fill(DEAD_FUSE_PUFF));
       expect(lay(GROUND, ago).pics.some((p) => p.frame === DEAD_FUSE_PUFF)).toBe(false);
@@ -239,9 +245,13 @@ describe('S2, the smoke, on the smoke look: the lead\'s three changes of Dec 6, 
       expect(sizes[0]).toBeCloseTo(DEAD_FUSE.puffLeast, 12);
       expect(sizes[sizes.length - 1]).toBeCloseTo(DEAD_FUSE.puffMost, 12);
       for (let i = 1; i < sizes.length; i++) expect(sizes[i]! - sizes[i - 1]!).toBeGreaterThan(0.05);
-      const drawn = lay(SMOKE, STRIKE, { id }).pics.map((p) => Math.abs(p.sx) / (R * DEAD_FUSE.puffSize)).sort((a, b) => a - b);
+      const drawn = lay(SMOKE, STRIKE, { id }).pics.map((p) => Math.abs(p.sx) / (R * DEAD_FUSE.puffSize * DEAD_FUSE.puffWide)).sort((a, b) => a - b);
       drawn.forEach((s, i) => expect(s).toBeCloseTo(sizes[i]!, 12));
     }
+    // the ruling of 8:14 AM MT: the older puff is laid as WIDE as the young one was (the width one named pick, 1.0), its height by its own shape
+    expect(DEAD_FUSE.puffWide).toBe(1);
+    for (const p of lay(SMOKE, STRIKE).pics) expect(Math.abs(p.sy / p.sx)).toBeCloseTo(PUFF.hL / PUFF.wL, 12);
+    expect(PUFF.hL / PUFF.wL).toBeCloseTo(PUFF.hPx / PUFF.wPx, 2);
     // not every pop gives the largest puff the same place in the round
     expect(new Set(Array.from({ length: 60 }, (_, id) => popPuffs(id).findIndex((p) => p.size > 1.05))).size).toBe(DEAD_FUSE.puffs);
   });
