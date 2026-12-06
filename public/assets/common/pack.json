@@ -7,9 +7,9 @@
   {
    "file": "common-0.webp",
    "width": 2048,
-   "height": 1808,
-   "bytes": 4006710,
-   "sha256": "99d32d375052fe7b201286fec36244b85f2f50ea317979436f3be3a85bf9e75e"
+   "height": 1812,
+   "bytes": 4018128,
+   "sha256": "2e0ee496677b02958294f2dd389da62bd281a87bab3ef548def6fbeebc4d616d"
   }
  ],
  "parts": {
@@ -61,11 +61,25 @@
    "sizeL": 3.6,
    "pxPerL": 98.534446
   },
+  "fx-glaive": {
+   "sizeL": 0.35,
+   "unitL": 0.35,
+   "setting": "w_glaive_radius_L",
+   "pxPerL": 131.379261,
+   "closer": "field_zoom_start"
+  },
   "fx-greatsword": {
    "sizeL": 2,
    "unitL": 2,
    "setting": "w_greatsword_radius_L_evolved",
    "pxPerL": 98.534446
+  },
+  "fx-hatchet": {
+   "sizeL": 0.25,
+   "unitL": 0.25,
+   "setting": "w_hatchets_radius_L",
+   "pxPerL": 131.379261,
+   "closer": "field_zoom_start"
   },
   "fx-horn": {
    "sizeL": 3.2,
@@ -155,8 +169,8 @@
  "frames": {
   "body-common/shadow": {
    "sheet": 0,
-   "x": 1524,
-   "y": 1776,
+   "x": 1728,
+   "y": 1782,
    "w": 74,
    "h": 24,
    "wL": 0.75,
@@ -474,8 +488,8 @@
   },
   "fx-frost/fall-45": {
    "sheet": 0,
-   "x": 998,
-   "y": 1700,
+   "x": 2,
+   "y": 1707,
    "w": 47,
    "h": 42,
    "wL": 0.479167,
@@ -488,8 +502,8 @@
   },
   "fx-frost/fall-55": {
    "sheet": 0,
-   "x": 413,
-   "y": 844,
+   "x": 1798,
+   "y": 1691,
    "w": 47,
    "h": 47,
    "wL": 0.472222,
@@ -502,8 +516,8 @@
   },
   "fx-frost/fall-60": {
    "sheet": 0,
-   "x": 906,
-   "y": 1049,
+   "x": 1567,
+   "y": 1688,
    "w": 47,
    "h": 50,
    "wL": 0.479167,
@@ -596,6 +610,20 @@
    "ay": 0.51797,
    "from": [
     "assets-src/fx-frost/original/t2_frost.png"
+   ]
+  },
+  "fx-glaive/flight": {
+   "sheet": 0,
+   "x": 906,
+   "y": 1049,
+   "w": 76,
+   "h": 64,
+   "wL": 0.577024,
+   "hL": 0.487706,
+   "ax": 0.476658,
+   "ay": 0.555233,
+   "from": [
+    "assets-src/fx-glaive/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
    ]
   },
   "fx-greatsword/cut-110-1": {
@@ -724,6 +752,20 @@
     "assets-src/fx-greatsword/original/t1_swing.png"
    ]
   },
+  "fx-hatchet/flight": {
+   "sheet": 0,
+   "x": 1567,
+   "y": 1634,
+   "w": 57,
+   "h": 50,
+   "wL": 0.431457,
+   "hL": 0.377816,
+   "ax": 0.489189,
+   "ay": 0.57716,
+   "from": [
+    "assets-src/fx-hatchet/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
+   ]
+  },
   "fx-horn/after-60": {
    "sheet": 0,
    "x": 1679,
@@ -796,8 +838,8 @@
   },
   "fx-lance/after": {
    "sheet": 0,
-   "x": 371,
-   "y": 1742,
+   "x": 1534,
+   "y": 1743,
    "w": 190,
    "h": 37,
    "wL": 1.932886,
@@ -810,8 +852,8 @@
   },
   "fx-lance/thrust-body": {
    "sheet": 0,
-   "x": 2,
-   "y": 1737,
+   "x": 1192,
+   "y": 1738,
    "w": 190,
    "h": 40,
    "wL": 1.932886,
@@ -838,8 +880,8 @@
   },
   "fx-longbow/arrow": {
    "sheet": 0,
-   "x": 1699,
-   "y": 1780,
+   "x": 2,
+   "y": 1782,
    "w": 95,
    "h": 20,
    "wL": 0.96,
@@ -908,8 +950,8 @@
   },
   "fx-pulse/streak": {
    "sheet": 0,
-   "x": 1221,
-   "y": 1738,
+   "x": 351,
+   "y": 1742,
    "w": 180,
    "h": 38,
    "wL": 1.822005,
@@ -1006,8 +1048,8 @@
   },
   "fx-rings/spark": {
    "sheet": 0,
-   "x": 1176,
-   "y": 1700,
+   "x": 306,
+   "y": 1736,
    "w": 41,
    "h": 41,
    "wL": 0.42,
@@ -1370,8 +1412,8 @@
   },
   "mount-destrier/aura-segment": {
    "sheet": 0,
-   "x": 1798,
-   "y": 1782,
+   "x": 1533,
+   "y": 1784,
    "w": 78,
    "h": 20,
    "wL": 0.596439,
@@ -1524,8 +1566,8 @@
   },
   "mount-destrier/edge-mane-1": {
    "sheet": 0,
-   "x": 1405,
-   "y": 1743,
+   "x": 868,
+   "y": 1742,
    "w": 60,
    "h": 32,
    "wL": 0.459941,
@@ -1538,8 +1580,8 @@
   },
   "mount-destrier/edge-mane-2": {
    "sheet": 0,
-   "x": 1815,
-   "y": 1748,
+   "x": 1883,
+   "y": 1749,
    "w": 58,
    "h": 30,
    "wL": 0.439169,
@@ -1552,7 +1594,7 @@
   },
   "mount-destrier/edge-mane-3": {
    "sheet": 0,
-   "x": 816,
+   "x": 603,
    "y": 1742,
    "w": 63,
    "h": 34,
@@ -1566,8 +1608,8 @@
   },
   "mount-destrier/edge-tail-1": {
    "sheet": 0,
-   "x": 196,
-   "y": 1737,
+   "x": 1728,
+   "y": 1743,
    "w": 62,
    "h": 35,
    "wL": 0.47181,
@@ -1608,8 +1650,8 @@
   },
   "mount-destrier/flash-frost-1-horse-gallop-1": {
    "sheet": 0,
-   "x": 928,
-   "y": 1103,
+   "x": 1391,
+   "y": 1275,
    "w": 16,
    "h": 22,
    "wL": 0.124629,
@@ -1650,8 +1692,8 @@
   },
   "mount-destrier/flash-frost-1-horse-gallop-4": {
    "sheet": 0,
-   "x": 156,
-   "y": 1707,
+   "x": 1198,
+   "y": 1593,
    "w": 17,
    "h": 23,
    "wL": 0.127596,
@@ -1664,8 +1706,8 @@
   },
   "mount-destrier/flash-frost-1-horse-gallop-5": {
    "sheet": 0,
-   "x": 465,
-   "y": 844,
+   "x": 120,
+   "y": 1707,
    "w": 17,
    "h": 23,
    "wL": 0.130564,
@@ -1678,8 +1720,8 @@
   },
   "mount-destrier/flash-frost-1-horse-gallop-6": {
    "sheet": 0,
-   "x": 465,
-   "y": 871,
+   "x": 141,
+   "y": 1707,
    "w": 17,
    "h": 23,
    "wL": 0.127596,
@@ -1692,8 +1734,8 @@
   },
   "mount-destrier/flash-frost-1-horse-halt-1": {
    "sheet": 0,
-   "x": 465,
-   "y": 898,
+   "x": 1856,
+   "y": 1750,
    "w": 17,
    "h": 23,
    "wL": 0.130564,
@@ -1805,7 +1847,7 @@
   "mount-destrier/flash-frost-2-horse-gallop-5": {
    "sheet": 0,
    "x": 1647,
-   "y": 753,
+   "y": 810,
    "w": 21,
    "h": 53,
    "wL": 0.15727,
@@ -1860,8 +1902,8 @@
   },
   "mount-destrier/flash-frost-2-horse-rear-1": {
    "sheet": 0,
-   "x": 1907,
-   "y": 1699,
+   "x": 944,
+   "y": 1700,
    "w": 41,
    "h": 45,
    "wL": 0.31454,
@@ -1874,8 +1916,8 @@
   },
   "mount-destrier/flash-frost-2-horse-rear-2": {
    "sheet": 0,
-   "x": 251,
-   "y": 1776,
+   "x": 180,
+   "y": 1777,
    "w": 50,
    "h": 27,
    "wL": 0.379822,
@@ -1902,8 +1944,8 @@
   },
   "mount-destrier/flash-frost-3-horse-gallop-2": {
    "sheet": 0,
-   "x": 165,
-   "y": 1144,
+   "x": 486,
+   "y": 1624,
    "w": 28,
    "h": 51,
    "wL": 0.216617,
@@ -1916,8 +1958,8 @@
   },
   "mount-destrier/flash-frost-3-horse-gallop-3": {
    "sheet": 0,
-   "x": 1567,
-   "y": 1634,
+   "x": 448,
+   "y": 844,
    "w": 29,
    "h": 50,
    "wL": 0.222552,
@@ -2000,8 +2042,8 @@
   },
   "mount-destrier/flash-frost-3-horse-rear-1": {
    "sheet": 0,
-   "x": 413,
-   "y": 895,
+   "x": 1140,
+   "y": 1700,
    "w": 48,
    "h": 43,
    "wL": 0.364985,
@@ -2014,8 +2056,8 @@
   },
   "mount-destrier/flash-frost-3-horse-rear-2": {
    "sheet": 0,
-   "x": 1469,
-   "y": 1776,
+   "x": 932,
+   "y": 1749,
    "w": 51,
    "h": 25,
    "wL": 0.391691,
@@ -2028,8 +2070,8 @@
   },
   "mount-destrier/frost-1-horse-gallop-1": {
    "sheet": 0,
-   "x": 1506,
-   "y": 1502,
+   "x": 1158,
+   "y": 867,
    "w": 18,
    "h": 23,
    "wL": 0.136499,
@@ -2042,8 +2084,8 @@
   },
   "mount-destrier/frost-1-horse-gallop-2": {
    "sheet": 0,
-   "x": 1198,
-   "y": 1593,
+   "x": 1158,
+   "y": 894,
    "w": 18,
    "h": 23,
    "wL": 0.133531,
@@ -2056,8 +2098,8 @@
   },
   "mount-destrier/frost-1-horse-gallop-3": {
    "sheet": 0,
-   "x": 906,
-   "y": 1103,
+   "x": 1856,
+   "y": 1777,
    "w": 18,
    "h": 22,
    "wL": 0.133531,
@@ -2070,8 +2112,8 @@
   },
   "mount-destrier/frost-1-horse-gallop-4": {
    "sheet": 0,
-   "x": 1158,
-   "y": 867,
+   "x": 1511,
+   "y": 1744,
    "w": 18,
    "h": 24,
    "wL": 0.139466,
@@ -2098,8 +2140,8 @@
   },
   "mount-destrier/frost-1-horse-gallop-6": {
    "sheet": 0,
-   "x": 1158,
-   "y": 895,
+   "x": 1511,
+   "y": 1772,
    "w": 18,
    "h": 24,
    "wL": 0.139466,
@@ -2126,8 +2168,8 @@
   },
   "mount-destrier/frost-1-horse-halt-2": {
    "sheet": 0,
-   "x": 134,
-   "y": 1707,
+   "x": 1506,
+   "y": 1502,
    "w": 18,
    "h": 23,
    "wL": 0.133531,
@@ -2169,7 +2211,7 @@
   "mount-destrier/frost-2-horse-gallop-1": {
    "sheet": 0,
    "x": 1647,
-   "y": 810,
+   "y": 867,
    "w": 21,
    "h": 53,
    "wL": 0.160237,
@@ -2196,8 +2238,8 @@
   },
   "mount-destrier/frost-2-horse-gallop-3": {
    "sheet": 0,
-   "x": 1647,
-   "y": 924,
+   "x": 2016,
+   "y": 1088,
    "w": 21,
    "h": 52,
    "wL": 0.160237,
@@ -2211,7 +2253,7 @@
   "mount-destrier/frost-2-horse-gallop-4": {
    "sheet": 0,
    "x": 1647,
-   "y": 867,
+   "y": 924,
    "w": 21,
    "h": 53,
    "wL": 0.163205,
@@ -2225,7 +2267,7 @@
   "mount-destrier/frost-2-horse-gallop-5": {
    "sheet": 0,
    "x": 1233,
-   "y": 1281,
+   "y": 1340,
    "w": 24,
    "h": 54,
    "wL": 0.181009,
@@ -2238,8 +2280,8 @@
   },
   "mount-destrier/frost-2-horse-gallop-6": {
    "sheet": 0,
-   "x": 1233,
-   "y": 1339,
+   "x": 1647,
+   "y": 753,
    "w": 23,
    "h": 53,
    "wL": 0.175074,
@@ -2252,8 +2294,8 @@
   },
   "mount-destrier/frost-2-horse-halt-1": {
    "sheet": 0,
-   "x": 959,
-   "y": 1049,
+   "x": 1233,
+   "y": 1281,
    "w": 23,
    "h": 55,
    "wL": 0.175074,
@@ -2280,7 +2322,7 @@
   },
   "mount-destrier/frost-2-horse-rear-1": {
    "sheet": 0,
-   "x": 1859,
+   "x": 1992,
    "y": 1699,
    "w": 44,
    "h": 45,
@@ -2294,8 +2336,8 @@
   },
   "mount-destrier/frost-2-horse-rear-2": {
    "sheet": 0,
-   "x": 196,
-   "y": 1776,
+   "x": 1945,
+   "y": 1780,
    "w": 51,
    "h": 27,
    "wL": 0.391691,
@@ -2322,8 +2364,8 @@
   },
   "mount-destrier/frost-3-horse-gallop-2": {
    "sheet": 0,
-   "x": 2016,
-   "y": 1088,
+   "x": 165,
+   "y": 1144,
    "w": 30,
    "h": 51,
    "wL": 0.228487,
@@ -2420,7 +2462,7 @@
   },
   "mount-destrier/frost-3-horse-rear-1": {
    "sheet": 0,
-   "x": 944,
+   "x": 1086,
    "y": 1700,
    "w": 50,
    "h": 44,
@@ -2434,8 +2476,8 @@
   },
   "mount-destrier/frost-3-horse-rear-2": {
    "sheet": 0,
-   "x": 1877,
-   "y": 1748,
+   "x": 737,
+   "y": 1779,
    "w": 58,
    "h": 28,
    "wL": 0.439169,
@@ -2588,8 +2630,8 @@
   },
   "mount-destrier/mane-1": {
    "sheet": 0,
-   "x": 1049,
-   "y": 1745,
+   "x": 670,
+   "y": 1742,
    "w": 63,
    "h": 34,
    "wL": 0.480712,
@@ -2602,8 +2644,8 @@
   },
   "mount-destrier/mane-2": {
    "sheet": 0,
-   "x": 306,
-   "y": 1736,
+   "x": 413,
+   "y": 898,
    "w": 61,
    "h": 39,
    "wL": 0.465875,
@@ -2616,7 +2658,7 @@
   },
   "mount-destrier/mane-3": {
    "sheet": 0,
-   "x": 1747,
+   "x": 535,
    "y": 1742,
    "w": 64,
    "h": 34,
@@ -2644,8 +2686,8 @@
   },
   "mount-destrier/rim-horse-gallop-2": {
    "sheet": 0,
-   "x": 691,
-   "y": 1742,
+   "x": 1386,
+   "y": 1744,
    "w": 121,
    "h": 36,
    "wL": 0.922849,
@@ -2658,8 +2700,8 @@
   },
   "mount-destrier/rim-horse-gallop-3": {
    "sheet": 0,
-   "x": 1049,
-   "y": 1700,
+   "x": 53,
+   "y": 1737,
    "w": 123,
    "h": 41,
    "wL": 0.937685,
@@ -2672,8 +2714,8 @@
   },
   "mount-destrier/rim-horse-gallop-4": {
    "sheet": 0,
-   "x": 565,
-   "y": 1742,
+   "x": 180,
+   "y": 1737,
    "w": 122,
    "h": 36,
    "wL": 0.928783,
@@ -2770,8 +2812,8 @@
   },
   "mount-destrier/rim-mane-1": {
    "sheet": 0,
-   "x": 1635,
-   "y": 1775,
+   "x": 1945,
+   "y": 1749,
    "w": 60,
    "h": 27,
    "wL": 0.459941,
@@ -2784,8 +2826,8 @@
   },
   "mount-destrier/rim-mane-2": {
    "sheet": 0,
-   "x": 1635,
-   "y": 1743,
+   "x": 1794,
+   "y": 1750,
    "w": 58,
    "h": 28,
    "wL": 0.442136,
@@ -2826,8 +2868,8 @@
   },
   "mount-destrier/rim-tail-2": {
    "sheet": 0,
-   "x": 1405,
-   "y": 1779,
+   "x": 1878,
+   "y": 1783,
    "w": 60,
    "h": 13,
    "wL": 0.456973,
@@ -2840,8 +2882,8 @@
   },
   "mount-destrier/rim-tail-3": {
    "sheet": 0,
-   "x": 69,
-   "y": 1707,
+   "x": 234,
+   "y": 1777,
    "w": 61,
    "h": 25,
    "wL": 0.462908,
@@ -2854,8 +2896,8 @@
   },
   "mount-destrier/tail-1": {
    "sheet": 0,
-   "x": 1952,
-   "y": 1747,
+   "x": 803,
+   "y": 1742,
    "w": 61,
    "h": 32,
    "wL": 0.462908,
@@ -2868,7 +2910,7 @@
   },
   "mount-destrier/tail-2": {
    "sheet": 0,
-   "x": 2,
+   "x": 53,
    "y": 1707,
    "w": 63,
    "h": 25,
@@ -2882,8 +2924,8 @@
   },
   "mount-destrier/tail-3": {
    "sheet": 0,
-   "x": 1116,
-   "y": 1745,
+   "x": 737,
+   "y": 1742,
    "w": 62,
    "h": 33,
    "wL": 0.474777,
@@ -3176,8 +3218,8 @@
   },
   "rider/rim-cape-3": {
    "sheet": 0,
-   "x": 1952,
-   "y": 1699,
+   "x": 989,
+   "y": 1700,
    "w": 93,
    "h": 44,
    "wL": 0.706137,
@@ -3246,7 +3288,7 @@
   },
   "rider/rim-fall-2": {
    "sheet": 0,
-   "x": 1567,
+   "x": 1618,
    "y": 1692,
    "w": 176,
    "h": 47,
@@ -3274,72 +3316,6 @@
   },
   "ui-kit/digit_0": {
    "sheet": 0,
-   "x": 1747,
-   "y": 1691,
-   "w": 35,
-   "h": 47,
-   "wL": 0.355765,
-   "hL": 0.474353,
-   "ax": 0.5,
-   "ay": 0.5
-  },
-  "ui-kit/digit_1": {
-   "sheet": 0,
-   "x": 1825,
-   "y": 1691,
-   "w": 30,
-   "h": 47,
-   "wL": 0.306353,
-   "hL": 0.474353,
-   "ax": 0.483871,
-   "ay": 0.5
-  },
-  "ui-kit/digit_2": {
-   "sheet": 0,
-   "x": 1458,
-   "y": 1693,
-   "w": 33,
-   "h": 46,
-   "wL": 0.336,
-   "hL": 0.464471,
-   "ax": 0.5,
-   "ay": 0.489362
-  },
-  "ui-kit/digit_3": {
-   "sheet": 0,
-   "x": 1532,
-   "y": 1693,
-   "w": 31,
-   "h": 46,
-   "wL": 0.316235,
-   "hL": 0.464471,
-   "ax": 0.5,
-   "ay": 0.489362
-  },
-  "ui-kit/digit_4": {
-   "sheet": 0,
-   "x": 1786,
-   "y": 1691,
-   "w": 35,
-   "h": 47,
-   "wL": 0.355765,
-   "hL": 0.474353,
-   "ax": 0.5,
-   "ay": 0.5
-  },
-  "ui-kit/digit_5": {
-   "sheet": 0,
-   "x": 486,
-   "y": 1624,
-   "w": 31,
-   "h": 50,
-   "wL": 0.316235,
-   "hL": 0.504,
-   "ax": 0.5,
-   "ay": 0.529412
-  },
-  "ui-kit/digit_6": {
-   "sheet": 0,
    "x": 1231,
    "y": 1687,
    "w": 35,
@@ -3349,10 +3325,21 @@
    "ax": 0.5,
    "ay": 0.5
   },
-  "ui-kit/digit_7": {
+  "ui-kit/digit_1": {
    "sheet": 0,
-   "x": 1495,
-   "y": 1693,
+   "x": 1849,
+   "y": 1699,
+   "w": 30,
+   "h": 47,
+   "wL": 0.306353,
+   "hL": 0.474353,
+   "ax": 0.483871,
+   "ay": 0.5
+  },
+  "ui-kit/digit_2": {
+   "sheet": 0,
+   "x": 1883,
+   "y": 1699,
    "w": 33,
    "h": 46,
    "wL": 0.336,
@@ -3360,18 +3347,18 @@
    "ax": 0.5,
    "ay": 0.489362
   },
-  "ui-kit/digit_8": {
+  "ui-kit/digit_3": {
    "sheet": 0,
-   "x": 1309,
-   "y": 1687,
-   "w": 33,
-   "h": 47,
-   "wL": 0.336,
-   "hL": 0.474353,
+   "x": 1957,
+   "y": 1699,
+   "w": 31,
+   "h": 46,
+   "wL": 0.316235,
+   "hL": 0.464471,
    "ax": 0.5,
-   "ay": 0.5
+   "ay": 0.489362
   },
-  "ui-kit/digit_9": {
+  "ui-kit/digit_4": {
    "sheet": 0,
    "x": 1270,
    "y": 1687,
@@ -3382,10 +3369,65 @@
    "ax": 0.5,
    "ay": 0.5
   },
+  "ui-kit/digit_5": {
+   "sheet": 0,
+   "x": 413,
+   "y": 844,
+   "w": 31,
+   "h": 50,
+   "wL": 0.316235,
+   "hL": 0.504,
+   "ax": 0.5,
+   "ay": 0.529412
+  },
+  "ui-kit/digit_6": {
+   "sheet": 0,
+   "x": 1309,
+   "y": 1687,
+   "w": 35,
+   "h": 47,
+   "wL": 0.355765,
+   "hL": 0.474353,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "ui-kit/digit_7": {
+   "sheet": 0,
+   "x": 1920,
+   "y": 1699,
+   "w": 33,
+   "h": 46,
+   "wL": 0.336,
+   "hL": 0.464471,
+   "ax": 0.5,
+   "ay": 0.489362
+  },
+  "ui-kit/digit_8": {
+   "sheet": 0,
+   "x": 1497,
+   "y": 1693,
+   "w": 33,
+   "h": 47,
+   "wL": 0.336,
+   "hL": 0.474353,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "ui-kit/digit_9": {
+   "sheet": 0,
+   "x": 1458,
+   "y": 1693,
+   "w": 35,
+   "h": 47,
+   "wL": 0.355765,
+   "hL": 0.474353,
+   "ax": 0.5,
+   "ay": 0.5
+  },
   "ui-kit/health_fill": {
    "sheet": 0,
-   "x": 1880,
-   "y": 1783,
+   "x": 535,
+   "y": 1780,
    "w": 142,
    "h": 17,
    "wL": 1.442824,
@@ -3395,7 +3437,7 @@
   },
   "ui-kit/health_rim": {
    "sheet": 0,
-   "x": 883,
+   "x": 989,
    "y": 1748,
    "w": 162,
    "h": 29,
@@ -3409,8 +3451,8 @@
   },
   "ui-kit/health_track": {
    "sheet": 0,
-   "x": 1469,
-   "y": 1743,
+   "x": 803,
+   "y": 1778,
    "w": 162,
    "h": 29,
    "wL": 1.640471,
@@ -3465,6 +3507,8 @@
   "assets-src/fx-frost/pieces/tail-45.png": "fbe2d69569e46f24f64afc912ddb91924a70606734ad808b2e3b19bfc55453a7",
   "assets-src/fx-frost/pieces/tail-55.png": "5db33f65fe39c31b920b12450ba90b1a2b683463bd12bfb2fc27753646bc368a",
   "assets-src/fx-frost/pieces/tail-60.png": "3e44048c304185eb933ece05a5e6989c81ddc4d552449afbadce91bae9f0a529",
+  "assets-src/fx-glaive/part.json": "b5f724c891b93319dd5eddd0e2163698bd1b3a2e6f22f31bea1d4e2ac7f3c36d",
+  "assets-src/fx-glaive/pieces/flight.png": "d07c2969490a1149c155c778060556c67f8b84d421e8f72c994f816db0f94366",
   "assets-src/fx-greatsword/part.json": "d9c9ff0a65f7539e0f217b0fdcd1f4ea89fea188aa38f487f8d623f1c97cfb4f",
   "assets-src/fx-greatsword/pieces/cut-110-1.png": "85a1a3b7db7c067225d02df631a8797e4b5e0424643ff096e97d56bcd25a0b80",
   "assets-src/fx-greatsword/pieces/cut-110-2.png": "e6a8365369c51007e9ce69767a742b2534e5d783fc4d85167ffa02e86b4b7ca8",
@@ -3475,6 +3519,8 @@
   "assets-src/fx-greatsword/pieces/cut-125-1.png": "ed21ad0863bb5fa9029d37876daab1ec2d02d861e3622644c8ef4707d4747bec",
   "assets-src/fx-greatsword/pieces/cut-125-2.png": "1ec2cc8e7c17fe762e8919b5601bd53d7072207ce9b0dfac1e65d0efb3a32a48",
   "assets-src/fx-greatsword/pieces/cut-125-3.png": "792e323e74895e3ae01e176760d4ebb0ab4bd717a8a6fbc0e19ea7d07a788cc9",
+  "assets-src/fx-hatchet/part.json": "9909cd958047f0f736d3c42cd623788ecef8a02c3eb5565a5bd3f7685cd70ad3",
+  "assets-src/fx-hatchet/pieces/flight.png": "4a761c3a31c0de281d3c0eeca12cac1344048bd2af69b350093fe4e693dacf44",
   "assets-src/fx-horn/part.json": "0639a591280f587c1e05fbe65fdefa618fbd7605a5ddb6c99d16c7e832949bcd",
   "assets-src/fx-horn/pieces/after-60.png": "9495152ef093924b2f13e6af9e519ae5f7a916b40d42c298175e61735cf4c04f",
   "assets-src/fx-horn/pieces/after-80.png": "bdc4ce1679e4868c820249ec1dcadbb3e00590a7a1d10fb14d07e9645bf278d2",
@@ -3695,7 +3741,9 @@
   "assets-src/fx-fireball/original/t1_fireball.png": "24646145a09966bb9c9f479f359b5d1a902407813587f94e45df10d2e840661c",
   "assets-src/fx-flail/original/t1_flail.png": "3fe80334bc17991abdea3c0896b10c2ef904d1e5c76dc5a61385ebeed5fc02c9",
   "assets-src/fx-frost/original/t2_frost.png": "c59bb04036d8761b172edeb37d277cfa8e820baef90ae470731136ecfb918139",
+  "assets-src/fx-glaive/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png": "75b2ab77973ddbf216968511e2d08524b34106f1c777c27eff9681183a3ce000",
   "assets-src/fx-greatsword/original/t1_swing.png": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
+  "assets-src/fx-hatchet/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png": "75b2ab77973ddbf216968511e2d08524b34106f1c777c27eff9681183a3ce000",
   "assets-src/fx-horn/original/t1_horn.png": "21ccbb6322f5c0efb67c0b9de922a6eee9452d6b779955899f0321511c635685",
   "assets-src/fx-knife/original/t1_knife_leaf.png": "5aea710d63fa374113b52608679f248d19821be95f89c124343dcf65d05d675b",
   "assets-src/fx-lance/original/t2_lance.png": "78eaaa52d616b343a4e2888c1891fd08af1449510ff69353afc3fcd8a7e6015c",
@@ -3725,5 +3773,5 @@
   "assets-src/rider/original/t4_fall.png": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745",
   "assets-src/ui-kit/original/redraw/bar.groove.track.track.png": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139"
  },
- "memoryBytes": 14811136
+ "memoryBytes": 14843904
 }
