@@ -3,6 +3,83 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 48, NO RULE OF A LORD RAISES A BARRIER WITH A SIDE OF NO LENGTH: the makers listed, one test. Tests alone (no src). Branch agent/lords-sides, ONE child of main bb9f84f1 (T49)
+
+Written 8:20 PM MT, Dec 5 (clock read). THE ROW (the lead, Dec 5, 8:13 PM MT): "read every call that raises a barrier
+in the lords files (src/sim/boss/lords, all eight lands), list each maker with its least and greatest sides by
+the data, and add ONE test in your folder that fails if any of them can raise a barrier with a side under a
+least you name from the plan or the data (your pick, said in the report); red first if one can".
+
+- THE ANSWER: NO rule of a lord can, by the data. Nothing was red; no line of src moved.
+- THE MAKERS, by reading every file of src/sim/boss/lords (STATED by reading; HELD by clause 1 of the test):
+  ONE call asks the field to raise a barrier, frame.ts `standProp` (l.501), and only for a prop its card calls
+  solid. ONE card stands a solid prop: V3 Pike Wall of Castellan Vane (vane.ts l.77), two rows a card. The other
+  props of the eight lords are said `solid: false` and raise nothing: the Queen's copies (queen.ts l.55), the
+  Pharaoh's seam (pharaoh.ts l.242), the Sovereign's rim (sovereign.ts l.160). Nothing of the lords writes a
+  barrier past the field.
+- THE SIDES of the one maker (MEASURED by the test, clauses 2 and 3; a barrier of a lord is a capsule, its sides
+  those of the box it stands in): each pike row is ACROSS 0.8 L (the card's "two 0.8 L wide segments",
+  ENEMIES-lords.md l.88) and ALONG 6.95 L (6.949999999999999 by the machine: from half the 2.1 L gap, l.85, to
+  the rim of the 8 L ring, l.27), its spine 6.15 L. Least side 0.8 L, greatest 6.95 L; the two rows are equal,
+  and equal on every Pike Wall, since Vane's ring keeps the plan's radius (clause 4; the one lord whose card
+  changes his ring's radius is the Sovereign, sovereign.ts l.174, l.187, l.500, l.525, who stands no solid prop).
+  Against the scene's fineness of 1/1024 L (the scene's own number, 834eeabf, not read by this test): 0.8 L is
+  some 819 times it (STATED, arithmetic).
+- THE LEAST, a PICK (ENEMIES-lords.md l.88 "the two 0.8 L wide segments"; no line of the plan names a least
+  side of a barrier): the width the maker's own card states for its prop, read from the plan by name. A row is
+  a lane (geometry.ts `lane`, `head`): as wide as its card says where it is at least that long, thinner only
+  where it is cut shorter than wide, and of no width at no length. So "no side under the card's stated width"
+  holds both the width and that the row is no shorter than wide. To undo: another least a maker (the list
+  MAKERS of the test).
+- THE TEST: tests/sim/boss/lords/barrier-sides.test.ts, four clauses, one test each. 1 the census by the files'
+  own text: `field.raise` once, in frame.ts; no barrier written past the field; `standProp(` called once, in
+  vane.ts; every `solid:` of a prop a plain true or false (so the census can read it), `solid: true` exactly
+  where the list of makers says. 2 by play, the eight lords through the rest of the loop each phase stands in
+  and one whole loop more, in each of the three phases, with the field's raise watched: every barrier raised
+  is a listed maker's and has no side under its least; every card of every lord's three loops and every
+  one-time entry card was played under the watch (asserted; 4 barriers raised, all V3's; the play prints its
+  line). 3 V3's rows by the data: across the card's width, along from half the gap to the rim, Phase II alone.
+  4 by the plan's numbers alone: the row is longer than it is wide, and the ring Vane locks is the plan's.
+- ITS TEETH (MEASURED, three changes of src made by hand, each run and then taken back; the tree was clean
+  after, `git status` read): a row of no length in vane.ts: clauses 2 and 3 red ("V3 of land 1: across:
+  expected 0 to be greater than or equal to 0.8"); a row half as long as wide: clauses 2 and 3 red ("expected
+  0.4 to be greater than or equal to 0.8"); a second prop said solid (the Queen's copy): clause 1 red
+  ("expected { 'queen.ts': 1, 'vane.ts': 1 } to deeply equal { 'vane.ts': 1 }").
+- WHAT THE TEST DOES NOT HOLD, said: a fallback or a signature that stands in no loop is read by the census
+  alone (in this play none was left unplayed: the line says "cards of a section not played: none"); a ring the
+  Sovereign has drawn in is not ridden (he stands no solid prop); the play is the lords' fixture (the stub
+  field's raise, the bodiless rider put in range each tick), not the real loop; ONE MISTAKE OF MY OWN TEST
+  mended before it was green, said: the pattern for a `solid:` that is neither true nor false first matched
+  `solid: false` (the space), clause 1 red for that alone; the pattern was mended, no src.
+- A READING, not built and not in this row (STATED by reading): a lord's rule could raise a thin barrier only
+  if the row were cut short, that is if the ring were ever under half the gap and the width (1.05 + 0.8 L); the
+  frame does not refuse a prop of no width (standProp raises what it is handed). MY PICK: leave it, the test
+  holds the data; a guard in standProp (a solid prop under its card's width raises nothing and is said) is
+  some ten lines if wanted.
+- A READING OF MY OTHER FILE, not in this row: src/sim/enemies/ridges.ts l.356 raises a regular's ridge with
+  no `what` (src/sim/enemies/elites/play.ts l.1689 says 'ridge'); its sides are not listed here.
+- MEASURED: tsc 0; the file alone 4 passed; the lords folder (`npx vitest run tests/sim/boss/lords`): 77 files,
+  1243 passed, 0 failed, 11 skipped, 115.69 s. NOT RUN, by the row ("no whole run for this alone"): the whole
+  npm test, the build, the four rides (no src moved).
+
+### After LORD 47's block was written (MEASURED, for the record)
+
+- LORD 47 0ffa82a8: the four rides alone, 2:45:09 to 2:58 PM MT: 63 passed, 14 skipped, 770.60 s. The whole plain
+  npm test alone, 2:58:47 to 3:58:32 PM MT: 1399 files, 9 failed, 1390 passed; 34 failed, 22615 passed, 8
+  expected fail, 102 skipped, 15 todo; exit 1; 3585 s. The same 9 files alone on the base a3db6945: 34 failed,
+  55 passed, the same 34 names: the base's reds (stored rides and bots/out/LA1.1.md of another data set; the
+  sound lists behind), none mine. Build exit 0. Taken as handed by the lead at 4:07 PM MT.
+- The four rides alone on the base a3db6945, 4:06:56 to 4:20 PM MT: 63 passed, 14 skipped, 780.65 s; its 84 lines
+  equal to 0ffa82a8's, diff empty: the word moves none of the lord's rides.
+- The T49 trial head 06dea629: the lords folder alone 76 files, 1239 passed, 11 skipped, 117.63 s; the four rides
+  4:54:58 to 5:08 PM MT: 63 passed, 14 skipped, 760.86 s; 84 lines equal to 0ffa82a8's. T49 landed 7:31 PM MT,
+  main bb9f84f1.
+- The probe of queen.ts keyAt (O1659), a line to the mapper at 2:59 PM MT: NO (STATED, a probe's figure): G7's
+  tell 1.55 s over 0.35 s is 4.43, five keys either way; the machine's ceiling is one over the exact count at
+  whole-tick tells of 1.05, 2.1, 2.45 and 3.85 s, none of which G7 has.
+- No stored ride kills Castellan Vane (STATED by reading on 06dea629: the ten files start and end in LA1.1);
+  passed by the lead to the capture builder as a T50 row.
+
 ## LORD 47, A LORD'S SOLID PROP SAYS WHAT IT IS: Barrier.what 'pikes' (T49). Branch agent/lords-what, ONE child of the T49 rides head a3db6945 (which holds main c2535c66, T48, and LORD 46 c15e5d3f)
 
 Written 2:44 PM MT, Dec 5 (clock read). THE ORDER (the lead, Dec 5, 2:39 PM MT): "YES, Barrier.what pikes said in the
