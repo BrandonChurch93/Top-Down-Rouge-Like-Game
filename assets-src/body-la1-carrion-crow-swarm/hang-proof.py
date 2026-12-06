@@ -46,7 +46,8 @@ def judged(path):
     out = {'tree': j['tree'], 'gate': j['gate'], 'underGate': [u for u in j['underGate'] if u.startswith(BODY)], 'windows': {}}
     for w, rec in j['bodies'][BODY]['windows'].items():
         cuts = [rec['palest']['worst'], rec['darkest']['worst']] + [v for side in rec['beside'].values() for v in side.values()]
-        out['windows'][w] = {'cuts': len(cuts), 'lowestCut': min(cuts), 'wholeFloor': rec['whole']['worst'], 'wholeFloorUnder': rec['whole']['under'], 'places': rec['whole']['places']}
+        out['windows'][w] = {'cuts': len(cuts), 'lowestCut': min(cuts), 'wholeFloor': rec['whole']['worst'], 'wholeFloorUnder': rec['whole']['under'], 'places': rec['whole']['places'],
+                             'touching': {'places': rec['touching']['places'], 'worst': rec['touching']['worst'], 'under': rec['touching']['under']}}
     return out
 
 
@@ -95,8 +96,9 @@ def main():
 
     def judge_words(run, j):
         per = '; '.join(f'{S.WINDOWS[w]}: the lowest of its {v["cuts"]} cuts {v["lowestCut"]:.2f}, of the whole floor {v["wholeFloor"]:.2f} ({v["wholeFloorUnder"]} of {v["places"]} places under the gate)' for w, v in j['windows'].items())
+        press = '; '.join((f'{S.WINDOWS[w]}: the lowest {v["touching"]["worst"]:.2f}, {v["touching"]["under"]} of {v["touching"]["places"]} places under the gate' if v['touching']['places'] else f'{S.WINDOWS[w]}: no such place in the still') for w, v in j['windows'].items())
         stopped = ('THE JUDGE STOPS ON IT: ' + '; '.join(j['underGate'])) if j['underGate'] else 'the judge stops on nothing of it'
-        return f'HUNG {run["hang"]} OF ITS DRAWN LENGTH, MEASURED by the outline\'s judge (assets-src/body-common/outline-judge.py; the gate {j["gate"]:g} to 1; the bird heading right, one key): {per}. {stopped}. The judge\'s {j["tree"]}.'
+        return f'HUNG {run["hang"]} OF ITS DRAWN LENGTH, MEASURED by the outline\'s judge (assets-src/body-common/outline-judge.py; the gate {j["gate"]:g} to 1; the bird heading right, one key): {per}. PRESSED AGAINST A SOLID of the level (the judge\'s walk round each solid; it names such a place and does not stop on it): {press}. {stopped}. The judge\'s {j["tree"]}.'
 
     common = [
         f'THE GAME\'S OWN WINDOW, TWICE: the level {a["level"]} as the real rules play the seed {a["seed"]} on the bodies\' dev page (src/world/bodies/dev/crow-still.mjs), ridden once with each hang; the two rides are held to each other (the same sweeps, bodies, ticks and places) and cut at the same box. The sheet lays nothing on them.',

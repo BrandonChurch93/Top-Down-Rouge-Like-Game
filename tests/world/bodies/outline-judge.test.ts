@@ -69,8 +69,13 @@ const NAMED_WHOLE = [
  * Sapper on the upright phone, at one of the 21 places round the level's small solid (id 5), a gap of 0.04 L from
  * it: 1.96 beside the gate 2.0 (MEASURED by the judge on 80a6fc1f, Dec 5, 2026). On the open floor he holds the gate
  * in all four windows (the lowest 2.36). PICK: packed as he is, a row of the Phase 3 look list.
+ * Another, NAMED to the lead by the mail of Dec 5, 2026, 10:21 PM MT (rule 7 again): the Carrion Crow-Swarm's bird hung
+ * three quarters of its drawn length (clip.ts, LEVEL_HANG: the painter's PICK, to be ruled), on the upright phone, at one
+ * of the 20 places round the same small solid (id 5), a gap of 0.03 L from it: 1.97 beside the gate 2.0 (MEASURED by
+ * the judge on 078e7468, Dec 5, 2026). Hung the half the lead ruled the same walk gave 2.06, but the judge STOPPED on
+ * the bird at a cut of the open floor (1.95): assets-src/body-la1-carrion-crow-swarm/proof/hang-measures.json.
  */
-const NAMED_TOUCHING: string[] = ['body-la1-siege-sapper.regular, phoneUpright'];
+const NAMED_TOUCHING: string[] = ['body-la1-siege-sapper.regular, phoneUpright', 'body-la1-carrion-crow-swarm.regular, phoneUpright'];
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;
 const config = JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as { windows: Record<string, unknown> };
 const settings = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8')) as Record<string, { value: unknown }>;
