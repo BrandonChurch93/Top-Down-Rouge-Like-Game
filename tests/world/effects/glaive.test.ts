@@ -2,7 +2,11 @@
 // the glaive flies out, turns and comes back to the hand, "once per leg"). THE LEAD'S RULING of Dec 6, 2026,
 // 4:30 AM MT on the sheet of 4:25 AM MT: "RIME GLAIVE: B, the short haft (169 px of the haft out, the head
 // untouched). ... Built red first. The trace twice as wide over a 1 px dark edge: yes ... The chips on the way
-// back stay as drawn. The icon on a card stays the whole cut; only the body in flight is B."; and: "the
+// back stay as drawn. The icon on a card stays the whole cut; only the body in flight is B."; HIS RULING of
+// 5:22 AM MT on the trace as built: "MY 4:30 RULING CHANGED: twice as wide over a dark edge was wrong ... T52,
+// by code, no frame, no megabyte: each stroke a sliver pointed at both ends (widest at its middle, no square
+// end), a pale core in the blade's own deep blue, fading toward the tail; NO black edge. If the pale floor of
+// land 5 eats it, the deep blue grows, not a box."; and of 4:30 AM MT: "the
 // glaive's broad arc of ice in the plan's draft picture against your thin trace ... the trace as ruled stands
 // for the blockout. Write the row; do not build the arc."
 // What the painter lays for the rules' circle `glaive<n>` with `flight` (src/sim/weapons/rime_glaive.ts): the
@@ -11,6 +15,7 @@
 // and the chips it sheds on the way back. The item's second place is the knight's shown place (R48).
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import deep from '../../../assets-src/fx-glaive/pieces/deep.json';
 import flight from '../../../assets-src/fx-glaive/pieces/flight.json';
 import glaivePart from '../../../assets-src/fx-glaive/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
@@ -76,6 +81,7 @@ const shadowOf = (l: Laid): number => 1 - of(l, 'disc').reduce((t, d) => t * (1 
 const TURN = Math.PI * 2;
 const near = (a: number, b: number, eps = 1e-9): boolean => Math.abs(a - b) <= eps;
 const FAR = GLAIVE.easeL + 1;
+const rgb = (c: number[]): number => (c[0]! << 16) | (c[1]! << 8) | c[2]!;
 
 describe('the Rime Glaive in the weapons\' register', () => {
   it('has one line, named by the weapon\'s id of the data; the plan does not list it among the effects held down inside a danger mark (BALANCE-weapons.md l.1208)', () => {
@@ -107,7 +113,6 @@ describe('the Rime Glaive in the weapons\' register', () => {
     expect(near(GLAIVE_CUT.ownRad, flight.ownRad, 1e-6)).toBe(true);
     expect(near(GLAIVE_CUT.tip[0], (flight.tipPx[0]! - flight.middlePx[0]!) / flight.partRadiusPx, 1e-4)).toBe(true);
     expect(near(GLAIVE_CUT.tip[1], (flight.tipPx[1]! - flight.middlePx[1]!) / flight.partRadiusPx, 1e-4)).toBe(true);
-    const rgb = (c: number[]): number => (c[0]! << 16) | (c[1]! << 8) | c[2]!;
     expect(GLAIVE_CUT.pale).toBe(rgb(flight.icePaleRgb));
     expect(GLAIVE_CUT.cyan).toBe(rgb(flight.iceCyanRgb));
   });
@@ -237,78 +242,126 @@ describe('where the scene tells no way (the main of T51): the glaive and its sha
   });
 });
 
-describe('the trace on the way out (the lead: "The trace twice as wide over a 1 px dark edge: yes")', () => {
+describe('the trace on the way out (the lead, 5:22 AM MT: "each stroke a sliver pointed at both ends (widest at its middle, no square end), a pale core in the blade\'s own deep blue, fading toward the tail; NO black edge")', () => {
   // far enough out that every stroke still seen was drawn on the lane (past the pick's length from the knight), and within the first rank's throw
   const AGE = 27;
   const out = (age = AGE, pixelL: number | null = PIXEL_L, lineOf = 0): Laid => lay(item(STEP * age, lineOf, lineOf), age, book, pixelL);
+  /** A sliver as it is laid: two triangles base to base, the one pointing the way the glaive flies and the one pointing back. */
+  type Sliver = { fore: Shape; back: Shape; mx: number; my: number; long: number; wide: number; colour: number; alpha: number };
+  const slivers = (l: Laid, colour?: number): Sliver[] => {
+    const tris = of(l, 'tri');
+    if (tris.length % 2) throw new Error(`${tris.length} triangles laid: a sliver is two`);
+    const list: Sliver[] = [];
+    for (let i = 0; i < tris.length; i += 2) {
+      const fore = tris[i]!, back = tris[i + 1]!;
+      // the unit triangle points to +x from a base on x = -0.5 (the scene's shape): its base lies half its length behind its place
+      const bx = (t: Shape): number => t.x - (Math.cos(t.rot) * t.sx) / 2, by = (t: Shape): number => t.y - (Math.sin(t.rot) * t.sx) / 2;
+      expect(near(bx(fore), bx(back))).toBe(true);
+      expect(near(by(fore), by(back))).toBe(true);
+      list.push({ fore, back, mx: bx(fore), my: by(fore), long: fore.sx + back.sx, wide: fore.sy, colour: fore.colour, alpha: fore.alpha });
+    }
+    return colour === undefined ? list : list.filter((v) => v.colour === colour);
+  };
 
-  it('is strokes where the glaive\'s middle passed, under the glaive: each a dark stroke 1 px wider on each side, the blade\'s cyan over it at the ruled width, the blade\'s pale at its heart; twice the sheet\'s width', () => {
+  it('is slivers where the glaive\'s middle passed, under the glaive: each two triangles base to base (pointed at both ends, widest at its middle), the blade\'s deep blue and inside it the blade\'s pale; no box and no dark edge', () => {
     const l = out();
-    const boxes = of(l, 'box');
-    expect(boxes.length).toBeGreaterThan(0);
-    expect(boxes.length % 3).toBe(0);
-    expect(l.order.indexOf(GLAIVE_FRAME)).toBeGreaterThan(l.order.lastIndexOf('box'));
-    expect(GLAIVE.traceL).toBe(0.06);
-    for (let i = 0; i < boxes.length; i += 3) {
-      const [dark, cyan, pale] = [boxes[i]!, boxes[i + 1]!, boxes[i + 2]!];
-      expect(dark.colour).toBe(edgeAndShadow().darkRgb);
-      expect(cyan.colour).toBe(GLAIVE_CUT.cyan);
+    expect(of(l, 'box').length).toBe(0);
+    const all = slivers(l);
+    expect(all.length).toBeGreaterThan(0);
+    expect(all.length % 2).toBe(0);
+    expect(l.order.indexOf(GLAIVE_FRAME)).toBeGreaterThan(l.order.lastIndexOf('tri'));
+    expect(l.shapes.some((v) => v.shape !== 'disc' && v.colour === edgeAndShadow().darkRgb)).toBe(false);
+    expect('edgePx' in GLAIVE).toBe(false);
+    for (let i = 0; i < all.length; i += 2) {
+      const deep = all[i]!, pale = all[i + 1]!;
+      expect(deep.colour).toBe(GLAIVE_CUT.deep);
       expect(pale.colour).toBe(GLAIVE_CUT.pale);
-      expect(near(cyan.sy, GLAIVE.traceL)).toBe(true);
-      expect(near(dark.sy, GLAIVE.traceL + 2 * PIXEL_L)).toBe(true);
-      expect(near(dark.sx, cyan.sx + 2 * PIXEL_L)).toBe(true);
-      expect(pale.sy).toBeLessThan(cyan.sy);
-      for (const b of [dark, cyan, pale]) {
-        expect(near(b.x, cyan.x)).toBe(true);
-        expect(near(b.y, cyan.y)).toBe(true);
-        expect(near(b.rot, 0)).toBe(true);
-        expect(b.alpha).toBeGreaterThan(0);
-        expect(b.alpha).toBeLessThanOrEqual(1);
+      expect(near(deep.wide, GLAIVE.traceL)).toBe(true);
+      // the heart is the same sliver, smaller by the pick's share both ways, about the same middle: the deep blue stands all round it
+      expect(GLAIVE.traceCore).toBeGreaterThan(0);
+      expect(GLAIVE.traceCore).toBeLessThan(1);
+      expect(near(pale.wide, deep.wide * GLAIVE.traceCore)).toBe(true);
+      expect(near(pale.long, deep.long * GLAIVE.traceCore)).toBe(true);
+      expect(near(pale.mx, deep.mx)).toBe(true);
+      expect(near(pale.my, deep.my)).toBe(true);
+      for (const v of [deep, pale]) {
+        // pointed at both ends and widest at its middle: the two triangles are as long and as wide as each other and point apart
+        expect(near(v.fore.sx, v.back.sx)).toBe(true);
+        expect(near(v.fore.sy, v.back.sy)).toBe(true);
+        expect(near(v.fore.rot, 0)).toBe(true);
+        expect(near(v.back.rot, Math.PI)).toBe(true);
+        expect(v.fore.colour).toBe(v.back.colour);
+        expect(v.fore.alpha).toBe(v.back.alpha);
+        // a sliver, not a lozenge: longer than it is wide
+        expect(v.long).toBeGreaterThan(v.wide * 2);
+        expect(v.alpha).toBeGreaterThan(0);
+        expect(v.alpha).toBeLessThanOrEqual(1);
         // behind the glaive, on the line it flew, at the height it flew at
-        expect(b.x).toBeLessThanOrEqual(KNIGHT.x + STEP * AGE + 1e-9);
-        expect(b.x).toBeGreaterThanOrEqual(KNIGHT.x);
+        expect(v.mx + v.long / 2).toBeLessThanOrEqual(KNIGHT.x + STEP * AGE + 1e-9);
+        expect(v.mx - v.long / 2).toBeGreaterThanOrEqual(KNIGHT.x - 1e-9);
+        expect(near(v.my, KNIGHT.y - FLIGHT * GLAIVE.low)).toBe(true);
       }
     }
   });
 
-  it('with no px told (a list drawn for no screen) the dark edge is not laid and the two colours are', () => {
-    const boxes = of(out(AGE, null), 'box');
-    expect(boxes.length).toBeGreaterThan(0);
-    expect(boxes.some((b) => b.colour === edgeAndShadow().darkRgb)).toBe(false);
-    expect(boxes.length % 2).toBe(0);
+  it('the deep blue is the blade\'s own, read from the picture in flight by script (fx-glaive/deep.py), and darker than its cyan', () => {
+    expect(deep.fromSha256).toBe(flight.sha256);
+    expect(deep.from).toBe(flight.file);
+    expect(deep.made).toContain('no take');
+    expect(GLAIVE_CUT.deep).toBe(rgb(deep.iceDeepRgb));
+    const sum = (c: number[]): number => c[0]! + c[1]! + c[2]!;
+    expect(sum(deep.iceDeepRgb)).toBeLessThan(sum(flight.iceCyanRgb));
+    expect(deep.iceDeepRgb[2]!).toBeGreaterThan(deep.iceDeepRgb[0]!);
   });
 
-  it('a stroke stays where it was drawn and thins to nothing in the pick\'s ticks; strokes are the pick\'s ticks apart', () => {
-    const cyanAt = (age: number): Shape[] => of(out(age), 'box').filter((b) => b.colour === GLAIVE_CUT.cyan);
-    const a = cyanAt(AGE), b = cyanAt(AGE + 1);
-    // the oldest stroke still seen at both ticks: the same place, thinner
-    const first = (list: Shape[]): Shape => list.reduce((p, q) => (q.x < p.x ? q : p));
-    const fa = first(a), fb = first(b.filter((s) => s.x >= first(a).x - 1e-9));
-    expect(near(fa.x, fb.x, 1e-9)).toBe(true);
+  it('is the same with a px told and with none: nothing of it is a device pixel wide', () => {
+    const strip = (l: Laid): Shape[] => of(l, 'tri');
+    expect(strip(out(AGE, null))).toEqual(strip(out(AGE, PIXEL_L)));
+    expect(strip(out(AGE, null)).length).toBeGreaterThan(0);
+  });
+
+  it('fades toward the tail: of two slivers the one nearer the knight is the fainter', () => {
+    const deepOnes = slivers(out(), GLAIVE_CUT.deep).sort((p, q) => p.mx - q.mx);
+    expect(deepOnes.length).toBeGreaterThan(2);
+    for (let i = 1; i < deepOnes.length; i++) expect(deepOnes[i]!.alpha).toBeGreaterThan(deepOnes[i - 1]!.alpha);
+  });
+
+  it('a sliver stays where it was drawn and thins to nothing in the pick\'s ticks; slivers are the pick\'s ticks apart and do not touch', () => {
+    const deepAt = (age: number): Sliver[] => slivers(out(age), GLAIVE_CUT.deep);
+    const a = deepAt(AGE), b = deepAt(AGE + 1);
+    // the oldest sliver still seen at both ticks: the same place, thinner
+    const first = (list: Sliver[]): Sliver => list.reduce((p, q) => (q.mx < p.mx ? q : p));
+    const fa = first(a), fb = first(b.filter((v) => v.mx >= first(a).mx - 1e-9));
+    expect(near(fa.mx, fb.mx, 1e-9)).toBe(true);
     expect(fb.alpha).toBeLessThan(fa.alpha);
     expect(near(fa.alpha - fb.alpha, 1 / GLAIVE.traceTicks, 1e-9)).toBe(true);
-    const xs = a.map((s) => s.x).sort((p, q) => p - q);
+    const xs = a.map((v) => v.mx).sort((p, q) => p - q);
     for (let i = 1; i < xs.length - 1; i++) expect(near(xs[i]! - xs[i - 1]!, STEP * GLAIVE.dashEvery, 1e-9)).toBe(true);
-    // no stroke older than the pick's ticks
+    expect(GLAIVE.dashOn).toBeLessThan(GLAIVE.dashEvery);
+    // no sliver older than the pick's ticks
     expect(a.length).toBeLessThanOrEqual(Math.ceil(GLAIVE.traceTicks / GLAIVE.dashEvery) + 1);
   });
 
-  it('near the knight a stroke climbs with the glaive from the saddle to its lane: the strokes are where its middle was drawn, not where its ground point was', () => {
+  it('near the knight a sliver climbs with the glaive from the saddle to its lane: the slivers are where its middle was drawn, not where its ground point was', () => {
     const age = 5;
-    const l = out(age);
-    const cyan = of(l, 'box').filter((b) => b.colour === GLAIVE_CUT.cyan);
-    expect(cyan.length).toBeGreaterThan(0);
+    const deepOnes = slivers(out(age), GLAIVE_CUT.deep);
+    expect(deepOnes.length).toBeGreaterThan(0);
     expect(STEP * age).toBeLessThan(GLAIVE.easeL);
-    for (const b of cyan) {
-      expect(b.y).toBeLessThan(KNIGHT.y - FLIGHT * GLAIVE.low);
-      expect(b.y).toBeGreaterThanOrEqual(KNIGHT.y + saddleOfTheRig()[1] - 1e-9);
+    for (const v of deepOnes) {
+      expect(v.my).toBeLessThan(KNIGHT.y - FLIGHT * GLAIVE.low);
+      expect(v.my).toBeGreaterThanOrEqual(KNIGHT.y + saddleOfTheRig()[1] - 1e-9);
     }
     expect(AGE * STEP).toBeLessThanOrEqual(Math.min(...settingNumbers('w_glaive_throw_L')));
   });
 
-  it('turns with the way: the strokes of a glaive flying down the screen lie down the screen', () => {
-    const boxes = of(out(AGE, PIXEL_L, Math.PI / 2), 'box');
-    for (const b of boxes) { expect(near(b.rot, Math.PI / 2, 1e-9)).toBe(true); expect(near(b.x, KNIGHT.x, 1e-9)).toBe(true); }
+  it('turns with the way: the slivers of a glaive flying down the screen lie down the screen', () => {
+    const tris = of(out(AGE, PIXEL_L, Math.PI / 2), 'tri');
+    expect(tris.length).toBeGreaterThan(0);
+    for (let i = 0; i < tris.length; i += 2) {
+      expect(near(tris[i]!.rot, Math.PI / 2, 1e-9)).toBe(true);
+      expect(near(tris[i + 1]!.rot, Math.PI / 2 + Math.PI, 1e-9)).toBe(true);
+      expect(near(tris[i]!.x, KNIGHT.x, 1e-9)).toBe(true);
+    }
   });
 });
 
@@ -319,6 +372,7 @@ describe('the chips on the way back (the lead: "The chips on the way back stay a
   it('lays no trace; it sheds a chip of the blade\'s ice on every pick\'s tick: two small triangles, the blade\'s cyan and its pale heart, under the glaive', () => {
     const l = back(2.5, 60);
     expect(of(l, 'box').length).toBe(0);
+    expect(of(l, 'tri').some((t) => t.colour === GLAIVE_CUT.deep)).toBe(false);
     const tris = of(l, 'tri');
     expect(tris.length).toBeGreaterThan(0);
     expect(tris.length % 2).toBe(0);
