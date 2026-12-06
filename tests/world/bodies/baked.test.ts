@@ -101,6 +101,35 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     for (const p of withWordOf) expect(`${p.dir} ${p.json.edge}`).toBe(`${p.dir} baked`);
   });
 
+  // WHICH PARTS ARE BAKED IS RULED, not found (the lead, Dec 6, 2026: 12:49 AM MT, the eight regulars of land 1;
+  // 1:27 AM MT, the four elite forms and the two tougher forms; "the named elites, the giants, the bosses and the
+  // lord are NOT ruled yet"). A part's own scripts write its part.json anew (bake.py, `--again`): a ruled part that
+  // lost the word, and a part that says it with no ruling, are both red here.
+  const RULED = [
+    'body-la1-boar-raider', 'body-la1-gargoyle-hound', 'body-la1-ogre-knight', 'body-la1-siege-sapper', 'body-la1-rookery-gargoyle',
+    'body-la1-carrion-crow-swarm', 'body-la1-camp-looter', 'body-la1-brigand-crossbowman', 'body-la1-warhorn-herald', 'body-la1-battering-rammer',
+    'body-la1-boar-raider-elite', 'body-la1-gargoyle-hound-elite', 'body-la1-ogre-knight-elite', 'body-la1-brigand-crossbowman-elite',
+    'body-la1-brigand-crossbowman-tougher', 'body-la1-warhorn-herald-tougher',
+  ];
+  /** Ruled and not yet baked: another owner's folder. A listed part that says the word is red: its owner takes it off the list in the sha that bakes it. */
+  const OWED: Record<string, string> = {
+    'body-la1-brigand-crossbowman': 'Dec 6, 2026, 1:30 AM MT, the knight painter\'s word: he bakes his own folders on his branch after this step is handed in, his tests of the part moved red first in the same change',
+    'body-la1-warhorn-herald': 'Dec 6, 2026, 1:30 AM MT, the knight painter\'s word: he bakes his own folders on his branch after this step is handed in, his tests of the part moved red first in the same change',
+    'body-la1-brigand-crossbowman-tougher': 'Dec 6, 2026, 1:30 AM MT, the knight painter\'s word: he bakes his own folders on his branch after this step is handed in, his tests of the part moved red first in the same change',
+    'body-la1-warhorn-herald-tougher': 'Dec 6, 2026, 1:30 AM MT, the knight painter\'s word: he bakes his own folders on his branch after this step is handed in, his tests of the part moved red first in the same change',
+    'body-la1-battering-rammer': 'Dec 6, 2026, 1:29 AM MT, the giants painter\'s folder: his yes asked',
+  };
+  it('the parts that say the word are the ruled ones, and every ruled part says it but those owed by another owner (OWED)', () => {
+    expect(withWordOf.map((p) => p.dir).filter((d) => !RULED.includes(d))).toEqual([]);
+    expect(Object.keys(OWED).filter((d) => !RULED.includes(d))).toEqual([]);
+    for (const why of Object.values(OWED)) expect(why).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M MT, \S/);
+    const said = new Set(withWordOf.map((p) => p.dir));
+    // a part of another owner is in a whole tree and may be outside a sparse one: only a folder that is here is asked
+    const here = RULED.filter((d) => existsSync(join(SRC, d, 'part.json')));
+    expect(here.filter((d) => !said.has(d) && OWED[d] === undefined), 'ruled, here, and not baked: python3 assets-src/body-common/bake.py --again <folder>').toEqual([]);
+    expect(here.filter((d) => said.has(d) && OWED[d] !== undefined), 'baked and still on OWED').toEqual([]);
+  });
+
   for (const p of withWordOf) {
     it(`${p.dir}: no frame named edge-, every whole key names the two files it is made of, and is the second laid over the first, pixel for pixel`, () => {
       expect(p.json.frames.filter((f) => f.name.startsWith('edge-')).map((f) => f.name)).toEqual([]);
@@ -122,6 +151,15 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
         }
         // within the rounding to 8 bits
         expect(`${f.name} ${most <= 0.5 + 1e-9}`).toBe(`${f.name} true`);
+      }
+      // baked/ holds the baked keys and nothing else, and the mark's trail names each of them with its key's original
+      expect(readdirSync(join(SRC, p.dir, 'baked')).sort()).toEqual(keys.map((f) => `${f.name}.png`).sort());
+      const marksFile = join(SRC, p.dir, 'marks.json');
+      if (existsSync(marksFile)) {
+        const marks = JSON.parse(readFileSync(marksFile, 'utf8')) as { made_by: string[]; files: Record<string, { original: string; sha256: string }> };
+        expect(marks.made_by).toContain('../body-common/bake.py');
+        for (const f of keys) expect(marks.files[`assets-src/${p.dir}/${f.file}`], f.file).toEqual(marks.files[`assets-src/${p.dir}/${f.of![0]}`]);
+        for (const f of keys) expect(marks.files[`assets-src/${p.dir}/${f.file}`], f.file).toBeDefined();
       }
     });
   }

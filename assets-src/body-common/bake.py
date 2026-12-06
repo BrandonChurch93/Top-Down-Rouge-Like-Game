@@ -3,6 +3,13 @@
 
   python3 assets-src/body-common/bake.py <part folder> [<part folder> ...]          bake
   python3 assets-src/body-common/bake.py --undo <part folder> [<part folder> ...]   the edge a frame of its own again
+  python3 assets-src/body-common/bake.py --again <part folder> [<part folder> ...]  after the part's own scripts ran anew
+
+AFTER A PART'S OWN SCRIPTS (a regular's derive.py; an elite's make.py and crest.py) write its keys, its edge or its
+part.json anew, `--again` bakes it anew: it takes back the bake where the part still says the word, and bakes. A
+regular's derive.py keeps the word and leaves baked/ stale; an elite's make.py writes the pair of frames again and
+drops the word. tests/world/bodies/baked.test.ts holds each baked file to its two files pixel for pixel, and the list
+of the parts that are baked, so a part left stale or unbaked is red.
 
 A body's outline is, as its derive script makes it, a frame of its own (`edge-<key>`, edge/<key>.png) as large as its
 key, which the painter lays over the key at the same place, colour and opacity (src/world/bodies/regular.ts). Baked,
@@ -54,6 +61,11 @@ def bake(folder):
     if not edges:
         raise SystemExit(f'{part["part"]}: no frame named {EDGE}<key> beside its key: nothing to bake')
     os.makedirs(os.path.join(folder, BAKED), exist_ok=True)
+    # no file of an earlier bake stays that is no key's of this one
+    keep = {f'{e["name"][len(EDGE):]}.png' for e in edges}
+    for old in os.listdir(os.path.join(folder, BAKED)):
+        if old not in keep:
+            os.remove(os.path.join(folder, BAKED, old))
     marks_file = os.path.join(folder, 'marks.json')
     marks = json.load(open(marks_file)) if os.path.exists(marks_file) else None
     rel = os.path.relpath(folder, ROOT).replace(os.sep, '/')
@@ -94,7 +106,8 @@ def undo(folder):
         f['file'], edge = f.pop('of')
         back.append({'name': EDGE + f['name'], 'file': edge} | ({'from': f['from']} if 'from' in f else {}))
         last = n
-        os.remove(os.path.join(folder, baked))
+        if os.path.exists(os.path.join(folder, baked)):
+            os.remove(os.path.join(folder, baked))
         if marks is not None:
             marks['files'].pop(f'{rel}/{baked}', None)
     part['frames'][last + 1:last + 1] = back
@@ -110,11 +123,14 @@ def undo(folder):
 if __name__ == '__main__':
     args = sys.argv[1:]
     back = bool(args) and args[0] == '--undo'
-    names = args[1:] if back else args
+    again = bool(args) and args[0] == '--again'
+    names = args[1:] if back or again else args
     if not names:
         raise SystemExit(__doc__)
     for name in names:
         folder = os.path.join(SRC, name)
         if not os.path.exists(os.path.join(folder, 'part.json')):
             raise SystemExit(f'assets-src/{name} holds no part.json')
+        if again and json.load(open(os.path.join(folder, 'part.json'))).get(WORD) == BAKED:
+            undo(folder)
         (undo if back else bake)(folder)
