@@ -1,5 +1,51 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 70: THE LANDED MAIN 7e5612b0 (ROUND T52) MERGED INTO agent/boss-39 AND MEASURED AGAIN; MY HAND-IN FOR T53 (Dec 6, 2026, 11:49 AM MT)
+
+THE ORDERS: the lead's mails of 10:11 AM ("merge the landed main when the landing is said and mail that sha"),
+11:16 AM (the landing notice: "ONE sha: your T53 work with this main merged in ..., measured again on the
+merged head") and 11:18 AM (O703: no branch of its own for J 69; the second boss roles builder merges my sha
+with the landed main in it).
+
+THE HEAD: 3550731f924838afa6899656b07e78b94c67f356 = my 949bfbdd (J 68, J 69 and their reports) merged with
+main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee; two parents, no clash, the merge's message carries the trailer.
+It differs from the landed main by EIGHT files of mine alone (`git diff --stat HEAD 7e5612b0`):
+src/sim/boss/beats.ts, tests/sim/boss/beats.test.ts (J 69), the five marks files of tests/sim/boss/ (J 68,
+tests alone) and this report. src/data/MANIFEST.json, work/PICKS.md, tests/sound/owed.json: not touched by me
+(they are main's as landed). Mailed to the second boss roles builder at 11:18 AM as the sha he merges.
+
+A SLIP, UNDONE: on the notice of 11:16 I laid J 69 over main on a local branch of its own (08badad9, never
+pushed); the ruling of 11:18 said it is not made, so I deleted it unpushed. Nothing of it is on the remote.
+
+MEASURED on 3550731f, each run ALONE but the measure's two processes, which ran side by side:
+- `nice npx tsc --noEmit` exit 0, before the runs and again after the build.
+- The full marks measure, the J 67 command in two processes (`BOSS_MARKS_MEASURE=all
+  BOSS_MARKS_WINDOWS=phone-upright,phone-sideways BOSS_MARKS_NEAR_L=1.0 BOSS_MARKS_CAP_WHATIF=1.35 nice npx
+  vitest run tests/sim/boss/marks-in-window.measure.test.ts` and the same with `ipad,wide`): 19 passed of 19
+  in each, 0 failed; 1,134.75 s and 1,144.23 s (/tmp/g152a.log, /tmp/g152b.log).
+- The tables made of it equal J 68's to the last figure (`diff /tmp/g132/all6.md /tmp/g132/all7.md` and
+  `diff /tmp/g132/marker6.md /tmp/g132/marker7.md` are both empty): the second head of T52 moved nothing this
+  measure reads. So the clauses stand as in J 68: (1) counted strikes (reached his body + passed within
+  1.0 L, of all) upright phone 158 + 234 of 1,216; sideways phone 217 + 278 of 1,231; iPad 623 + 1,109 of
+  4,007; computer 556 + 1,167 of 3,718; with a warning shorter than its tell 0 on every window; (2) the
+  nearest mark with no part in the window 5.61 L (Pike Wall, upright phone), the reach 3.5 L; unseen marks'
+  steps upright phone 9,196 of 87,239, the other three windows 0. The marker's steps (share 0.33, reach
+  3.5 L): upright phone 1,485 of 87,239; sideways phone 415 of 84,903; iPad 611 of 242,421; computer 128 of
+  226,575. The rides on seed 20261202 that do not come through (LA1.4, LA1.10 upright) ride the next seed,
+  as ruled at 10:11 AM.
+- The folder and the quick list (`nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`, /tmp/g153.log): 266 files:
+  265 passed, 0 failed, 1 skipped; 4,516 passed, 0 failed, 22 skipped, 11 todo; 587.94 s. The 24 reds of
+  J 68 and J 69 (23 of players-ride, skylord-block-what case 6) are GONE on the landed main, as the lead said
+  at 10:11 AM.
+- `nice npm run build` exit 0.
+- Free disk 2.7 GB (under 3 GB, said before; no new clone or tree was made).
+
+PICKS: 0 new (the two of J 67 stand unmoved: the strip = base.hudTop whole; the rider = the bed's kiter).
+NOT DONE: the whole `npm test` NOT RUN (the lead's word of 3:36 AM). The page check NOT RUN (not mine).
+OPEN, ARRIVED 11:48 AM: the boss roles builder asks one seam of sayMarks for a mark laid as several pieces
+(the Courtier's Lure Bolts): next, as a rev of its own.
+
 ## J 69: keyedBeat AND sayKeyedBeat IN beats.ts, THE ONE READER OF "DOES THE DATA KEY THIS attackBeat" (O703) (Dec 6, 2026, 11:16 AM MT)
 
 THE ASK: the second boss roles builder's mail of 11:06 AM (O703: no file of src/sim/boss sends an attackBeat
