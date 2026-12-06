@@ -14,6 +14,13 @@
 // (no box); and that it is as large as the largest marker the composed files give, in each judged window. No size and no colour of the game is typed here: the
 // colour is read from src/data/ui/styles.json by name, the marker's box from the composed file the screens name
 // (src/ui/edge-marker.ts `CHEVRON_SOURCE`), the windows from config/showcase.json by the window rule.
+//
+// KIT 44, THE EDGE HALF AGAIN AS WIDE. The lead's ruling of Dec 5, 2026, 2:37 PM MT, on the sheet of KIT 43 (the
+// chevrons on a danger mark of their own colour, where they nearly vanish): "RULED: (a), your pick, the dark edge
+// half again as wide"; "Build (a) for T50, red first where a test holds the cut". The edge of KIT 42 was the
+// icon's own and as wide again outside the shape; half again of that whole is the icon's own inside and TWICE
+// that outside. Held here by the last test: of the cut's dark px, those outside the icon's shape are at least
+// twice those inside it, and fewer than three times (which would be the whole edge twice as wide).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -41,6 +48,12 @@ const SHOWCASE = 'config/showcase.json';
 /** RGBA: four bytes a px; a px is whole at 255 and clear at 0. */
 const BYTES = 4;
 const WHOLE = 255;
+/** The lead's ruling of Dec 5, 2026, 2:37 PM MT, "(a) ... the dark edge half again as wide": the edge inside the
+ * shape is the icon's own, as drawn, so the edge outside it is twice that (KIT 42 laid it once: the whole edge
+ * was two of the icon's, and half again of two is three). No size of the game: a share of the picture's own edge.
+ * At three times outside the whole edge would be twice as wide, a cure the lead did not take. */
+const OUTSIDE_AT_LEAST = 2;
+const OUTSIDE_UNDER = 3;
 /** How far the face's middle colour may stand from the style's, in steps of 255 a channel (the shade is the
  * icon's own, enlarged: its middle moves by a rounding). */
 const NEAR = 2;
@@ -55,12 +68,18 @@ const at = (img: Img, x: number, y: number): [number, number, number, number] =>
 /** The luminance of a colour, 0 to 255 (Rec. 709 weights: a name of the standard, no number of the game). */
 const lum = (c: readonly number[]): number => 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
 
-/** The whole px of a picture, and of them the face: those lighter than half the middle light of the whole px
- * (a picture of a light face on a dark edge: the edge's px are far under that half, the face's far over it). */
+/** The whole px of a picture, and of them the face: those lighter than half the middle light of its lighter px,
+ * the lighter px being those over the light midway between its darkest and its lightest whole px (a picture of a
+ * light face on a dark edge: the edge's px lie far under that half, the face's far over it). KIT 44: the rule
+ * was "lighter than half the MIDDLE light of the whole px", which stands only while the face is the larger part:
+ * with the edge half again as wide the dark px are more than half of the whole, the middle light is the edge's
+ * own, and that rule called the edge a face. */
 function faceOf(img: Img): { face: Uint8Array; whole: number; middle: number } {
   const lights: number[] = [];
   for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) { const c = at(img, x, y); if (c[BYTES - 1] === WHOLE) lights.push(lum(c)); }
-  const middle = [...lights].sort((a, b) => a - b)[Math.floor(lights.length / 2)]!;
+  const midway = (Math.min(...lights) + Math.max(...lights)) / 2;
+  const lighter = lights.filter((l) => l > midway).sort((a, b) => a - b);
+  const middle = lighter[Math.floor(lighter.length / 2)]!;
   const face = new Uint8Array(img.width * img.height);
   for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) { const c = at(img, x, y); if (c[BYTES - 1] === WHOLE && lum(c) > middle / 2) face[y * img.width + x] = 1; }
   return { face, whole: lights.length, middle };
@@ -201,5 +220,34 @@ describe('the attack-entry chevrons\' row, the kit\'s double chevron in the dang
     // (Every family of the window rule has its judged window.)
     expect(read).toBe(FAMILIES.length);
     expect(own * (times - 1) + margin + margin, `the largest marker is ${largest} px`).toBeLessThan(largest);
+  });
+
+  it('has its dark edge half again as wide as the icon\'s own laid once more outside: outside the icon\'s shape lies twice the edge that lies inside it', () => {
+    const small = picture(OF);
+    const img = picture(ROW);
+    const { face } = faceOf(img);
+    const { times, margin } = fit();
+    expect(Number.isInteger(margin) && margin >= 0, `the margin: ${margin}`).toBe(true);
+    // A dark px of the cut is INSIDE the shape where the px of the icon it lies on is at least half painted, and
+    // OUTSIDE it otherwise (in the margin too, which lies on no px of the icon).
+    let inside = 0;
+    let outside = 0;
+    for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) {
+      if (at(img, x, y)[BYTES - 1] !== WHOLE || face[y * img.width + x] === 1) continue;
+      const x0 = Math.floor((x - margin) / times);
+      const y0 = Math.floor((y - margin) / times);
+      const within = x0 >= 0 && y0 >= 0 && x0 < small.width && y0 < small.height && at(small, x0, y0)[BYTES - 1]! * 2 >= WHOLE;
+      if (within) inside++; else outside++;
+    }
+    expect(inside).toBeGreaterThan(0);
+    expect(outside, `dark px outside the icon's shape (${outside}) against those inside it (${inside})`).toBeGreaterThanOrEqual(inside * OUTSIDE_AT_LEAST);
+    expect(outside, `dark px outside the icon's shape (${outside}) against those inside it (${inside})`).toBeLessThan(inside * OUTSIDE_UNDER);
+    // And the margin is no wider than that edge needs: the picture's painted px come within a px of each side.
+    let left = img.width; let right = -1; let top = img.height; let bottom = -1;
+    for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) {
+      if (at(img, x, y)[BYTES - 1] === 0) continue;
+      left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
+    }
+    for (const [what, gap] of [['left', left], ['top', top], ['right', img.width - 1 - right], ['bottom', img.height - 1 - bottom]] as const) expect(gap, `clear px at the ${what}`).toBeLessThanOrEqual(1);
   });
 });
