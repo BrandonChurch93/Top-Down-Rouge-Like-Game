@@ -22,6 +22,12 @@ export interface FrameInfo extends Partial<FrameStand> {
   readonly ay: number;
   /** The tool's untouched files it was made from (their sha256 under `originals`); absent on a frame made by code. */
   readonly from?: readonly string[];
+  /**
+   * True where the frame's part says `"edge": "baked"` (PackPart.edge): its dark edge is painted into the
+   * picture, and no frame `edge-...` stands beside it. Said by `frameInfo`, never written on a frame of
+   * pack.json; absent on every frame of a part that says nothing.
+   */
+  readonly baked?: boolean;
 }
 
 export interface PackSheet { readonly file: string; readonly width: number; readonly height: number; readonly bytes: number; readonly sha256: string; /** The quality of a lossy file (an opaque floor); absent, the file is lossless. */ readonly lossy?: number; /** The sheet is one tile that joins itself (a frame "alone" with "repeat"): it is sampled as one repeating picture, so a pixel at the tile's edge is mixed with the far edge. `true`: along both axes. `'x'` or `'y'`: a run that repeats along that axis alone; at its other two sides it is held at its edge, so the far long side never mixes into the near one. */ readonly repeat?: boolean | 'x' | 'y'; /** The group the sheet belongs to (PackJson.groups): a sheet with no such word is of the pack's base, loaded whenever the pack is. */ readonly group?: string }
@@ -35,7 +41,18 @@ export function overSide(json: Pick<PackJson, 'sheets'>, side: number): PackShee
 }
 
 /** A part's size: `unitL` is the value of the setting its manifest names (a body's radius), absent for a size picked by hand. */
-export interface PackPart { readonly sizeL: number; readonly unitL?: number; readonly setting?: string; readonly pxPerL: number }
+export interface PackPart {
+  readonly sizeL: number;
+  readonly unitL?: number;
+  readonly setting?: string;
+  readonly pxPerL: number;
+  /**
+   * `'baked'`: the dark edge of the part's bodies is painted into their keys, and the part has no frame
+   * `edge-...` (the lead's ruling of Dec 6, 2026, 12:49 AM MT; PACK.md, The manifest, `edge`). Absent: the
+   * edge, where the part has one, is a frame of its own, as before the word.
+   */
+  readonly edge?: 'baked';
+}
 
 /** A line of a manifest's `looks`: the frames of a kind, a look and a form, in named sets. */
 export interface PackLook {
@@ -146,12 +163,21 @@ const frames = new Map<string, FrameInfo>();
  */
 export function hold(json: PackJson, groups: readonly string[] | null = null): void {
   if (json.packer !== PACKER) throw new Error(`The pack ${json.pack} was made by packer ${json.packer}; this reader knows ${PACKER}. Run: npm run art`);
-  for (const [name, f] of Object.entries(json.frames)) if (sheetStands(json, f.sheet, groups)) frames.set(name, f);
+  for (const [name, f] of Object.entries(json.frames)) if (sheetStands(json, f.sheet, groups)) frames.set(name, held(json, name, f));
+}
+
+/**
+ * A frame as it is held: the pack's own record, and for a frame of a part whose edge is baked the same
+ * facts with `baked: true` (the word is the part's; no frame of pack.json carries it).
+ */
+function held(json: Partial<Pick<PackJson, 'parts'>>, name: string, f: FrameInfo): FrameInfo {
+  // a pack a test wrote by hand may name no part at all: its frames are held as they stand
+  return json.parts?.[name.slice(0, name.indexOf('/'))]?.edge === 'baked' ? { ...f, baked: true } : f;
 }
 
 /** Hold the frames of one more group of a pack that is held: its sheets came. */
 export function holdGroup(json: PackJson, group: string): void {
-  for (const name of framesOfGroup(json, group)) frames.set(name, json.frames[name]!);
+  for (const name of framesOfGroup(json, group)) frames.set(name, held(json, name, json.frames[name]!));
 }
 
 /** Let the frames of one group go: its sheets left, the pack stays. */

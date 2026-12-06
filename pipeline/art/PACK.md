@@ -65,6 +65,7 @@ The name is `art`, not `pack` (the lead's word of 1:30 AM MT: kit/05-ARCHITECTUR
 | `size.upTo` | optional: a second setting in L. The picture is also drawn for things up to that size (an elite of the same look), so the pack keeps more pixels, never more than the source has. |
 | `anchor` | the point of the picture that lies on the thing's x, y of the rules, its place on the ground. `"feet"`: the middle of the paint across (the alpha's centre of mass), the lowest painted row. `"centre"` (default): the middle of the painted box. `[x, y]`: pixels of the source file from its top left; in a `sheet`, of one cell. A frame may carry its own. |
 | `from` | THE MARK (the partner's ruling of 1:16 AM MT): the tool's untouched file, or a list of them, that the frames were made from, inside the part's folder (`original/...`). On the part for all its frames, or on a frame for that frame. The pack reads the file only to take its sha256; it never writes it. A frame with no `from` is refused. |
+| `edge` | optional, one word: `"baked"`. The dark edge of the part's bodies is painted into each key by its painter's script (the edge and the key on the key's own canvas), so the part lists NO frame named `edge-...`; the packer refuses such a frame on such a part, and any other word. The packer changes no pixel for it: it carries the word to `pack.json parts{}.edge`, and `frameInfo(name)` says `baked: true` on every frame of the part, so a painter draws the key alone. Absent: the edge, where the part has one, is a frame of its own (`edge-<key>`), as before the word. PICK (the lead's ruling of Dec 6, 2026, 12:49 AM MT, the bodies builder's way 5b: "behind one word of the pack that says whether the edge of a body is baked or a frame of its own, so every other body draws as today"; tests/world/sheets/baked.test.ts). To undo: take the word out of the part and list its `edge-` frames again. |
 | `made` | `"code"`: no generated picture stands behind this part (the test part; a floor drawn by a script). Then no `from` is named. |
 | `alpha` | `"clean"` (default): alpha 12..236 stretched to 0..255. `"asis"`: kept. |
 | `frames[].file` | one picture a file; trimmed to its paint. |
@@ -136,6 +137,21 @@ MEASURED, `sharpest()` of pack.mjs from `config/showcase.json` and `view_area_L2
 
 The pack keeps 98.53 px a L. `tests/world/sheets/pack.test.ts` holds this sum equal to `visibleArea()`.
 
+### The closer view (addendum 031, rule 15; addendum 035, rule 7)
+
+That density is the sharpest window's at a view of 1.00. A level starts at `field_zoom_start` (src/data/settings.json, read by name by `closeView()` of pack.mjs) and widens to 1.00; a ring only widens further (`boss_camera_max_zoom_out`). At a start under 1.00 a window shows its pixels for 1 L divided by the start, and the pack is drawn larger than it is cut. MEASURED by the sum of `closeView()`; the test "says what the field's closest view asks of the pack" holds this table to that sum and the sum to `visibleArea()`:
+
+| Window | px a L at 1.00 | drawn, times the cut | px a L at 0.75 | drawn, times the cut |
+| --- | --- | --- | --- | --- |
+| wide 1920x1080 | 80.00 | 0.81 | 106.67 | 1.08 |
+| ipad 2048x1536 | 98.53 | 1.00 | 131.38 | 1.33 |
+| phoneUpright 1179x2556 | 96.44 | 0.98 | 128.59 | 1.31 |
+| phoneSideways 2556x1179 | 96.44 | 0.98 | 128.59 | 1.31 |
+
+So at 0.75 the pack is drawn up to 1.33 times larger than cut (the iPad), 1.31 on both phones and 1.08 on the computer, for the level's first `field_zoom_hold_s` and less and less until the view stands at 1.00 (addendum 031, rules 3 to 5). No picture is scaled up by the packer for it: a source that holds the pixels is cut denser, or the frame is drawn enlarged by the linear filter.
+
+What is cut denser, RULED by the lead on Dec 5, 2026, 10:08 PM MT, on my count of 10:06 PM: the knight and his mount, as one child in T51 (MEASURED on Dec 5 in a scratch root: +1.39 MB beside every level; today the rider's frames 0.62 MB and the destrier's 1.16 MB); the regulars not before the door lets a fight's group go, since land 1's eight (10.60 MB of frames today, all eight on LA1.10, the heaviest level) would take about 8.2 MB more by area (STATED, not packed) of a ledger that stands at 291.3 MB of 300. NOT MEASURED: how the pack reads drawn 1.31 to 1.33 times larger; the scene's sheet of the enlarged look says it. Until that child lands every part is cut at 98.53 px a L and the close view enlarges all of it.
+
 Same bytes on every run: no clock, no random number, a fixed order (by size, then by name), colour under a clear pixel set to 0. MEASURED by the test "gives the same bytes on a second run". STATED: the WebP bytes are those of this machine's libwebp; another version may write other bytes for the same pixels, so the check compares the committed files with `pack.json` and encodes nothing.
 
 ## pack.json
@@ -144,7 +160,7 @@ Same bytes on every run: no clock, no random number, a fixed order (by size, the
 | --- | --- |
 | `pack`, `packer`, `format`, `pxPerL` | the name; the shape's version (1); `webp` or `png`; the pixels for 1 L the pack was cut for |
 | `sheets[]` | `file`, `width`, `height`, `bytes`, `sha256`, `lossy` where a file is lossy, and `repeat` where the file is a tile that joins itself: `true` (`src/world/sheets/load.ts` gives that sheet `addressMode: 'repeat'`), or `"x"` or `"y"` for a run that repeats along one axis (that axis `repeat`, the other `clamp-to-edge`); no other sheet is told of an address mode (`tests/world/sheets/repeat.test.ts`) |
-| `parts{}` | a part's `sizeL`, `pxPerL`, and `unitL` with `setting` where the size names one |
+| `parts{}` | a part's `sizeL`, `pxPerL`, and `unitL` with `setting` where the size names one; `edge`: `"baked"` where the part's manifest says so (its edge is in its keys; no frame of the pack carries the word, `frameInfo` says `baked: true` on the part's frames) |
 | `frames{}` | by `<part>/<frame>`: `sheet`, `x`, `y`, `w`, `h` in pixels; `wL`, `hL` the size it stands for in L; `ax`, `ay` the anchor in shares of the frame; `from`, the originals it was made from, by path; `lies` and `top` where the part's manifest says them, untouched |
 | `looks[]` | the manifests' looks, their frames by full name |
 | `sources{}` | every file the pack read (manifests and pictures) with its sha256 |
@@ -441,7 +457,7 @@ Nothing is cut, scaled or repainted here. A picture of another size is its paint
 | At most 2048 px a side in every pack (`shipped_picture_side_max_px`, read by name), under the plan's 4096 (`sprite_sheet_side_max_px`) | kit/addenda/028 l.11; game-plan/STORES.md l.175 |
 | A pack with a sheet over the device's MAX_TEXTURE_SIZE is refused by name before a sheet is fetched; the device is asked on a context of the loader's own | game-plan/STORES.md l.174, l.175; the lead's ruling of Dec 3, 2026, 5:52 AM MT (WORLD 4, pick 1) |
 | Lossless WebP, one set | work/SAMPLE-MAP.md l.216 (D7); the measure above |
-| The pack scales down to the sharpest judged window (98.53 px a L) and never up | the four windows of config/showcase.json; the camera only zooms out (`boss_camera_max_zoom_out`, src/data/settings.json) |
+| The pack is cut at the density of the sharpest judged window at a view of 1.00 (98.53 px a L); a source is scaled down to it and never up. The field's close view (`field_zoom_start`) draws it up to 1 / `field_zoom_start` times larger than cut (The closer view, above); no part is cut denser but by a ruling on its megabytes | the four windows of config/showcase.json; kit/addenda/031-the-fields-view-starts-closer.md, rule 15 (l.46), and kit/addenda/035-the-start-value-is-three-quarters.md, rule 7 (the value, 0.75 from T50; lead/addenda-035 348beb8c); a ring only widens (`boss_camera_max_zoom_out`, src/data/settings.json); the lead's ruling of Dec 5, 2026, 10:08 PM MT |
 | 2 px of border around a frame (`PAD`, twice what a linear read takes past an edge), filled with the frame's own edge. Was 4, the planning's pick, until Dec 5, 2026: at 4 the ledger's peak was 301.8 MB of 300 with the Warchief packed, at 2 it is 290.7 MB on the same tree, and the seam proof shows no pixel that 4 does not (The border, above) | the lead's ruling of Dec 5, 2026, 1:50 PM MT; research/motion-test/tools/pack_atlas.py l.25, l.76 (the 4, and the fill); MEASURED, The border |
 | Alpha cleaned 12..236 by default | slice.py l.22; MEASURED on my one test take: 241 pixels at 255 of 224,683 not clear |
 | No mipmaps, linear filtering | MEASURED, The measure of mipmaps above: with mipmaps a body loses 18% to 34% of its edges and gains nothing that shows; mipmaps also add a third to picture memory (game-plan/STORES.md l.175). |

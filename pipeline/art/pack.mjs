@@ -41,7 +41,11 @@ export const MAX_SIDE = named('shipped_picture_side_max_px');
  * (the dark edge and the white shape of the baking scripts, a painted rim, the travelling head's pair of
  * src/world/bodies/regular.ts). The lay keeps a key and its layers on one sheet (setOf, together).
  */
-export const LAYERS = ['edge-', 'flash-', 'rim-', 'head-', 'nohead-'];
+/** The start of the name of a frame that is the dark edge of its key, a frame of its own. */
+export const EDGE = 'edge-';
+/** The word of a part whose edge is painted into its keys (part.json `edge`, pack.json `parts{}.edge`). */
+export const BAKED = 'baked';
+export const LAYERS = [EDGE, 'flash-', 'rim-', 'head-', 'nohead-'];
 /**
  * The set a frame is laid with: the name of the key it is a layer of, itself where it is no layer. A name is
  * taken for a layer only where what is left of it is a frame of the same part (`names`: every frame of the
@@ -88,8 +92,9 @@ const posix = (p) => p.split('\\').join('/');
 /**
  * The most pixels a length of 1 L takes in any of the four judged windows: the windows of
  * config/showcase.json through the equal visible area rule (src/core/window.ts, visibleArea; the same sum
- * here, and tests/world/sheets/pack.test.ts holds the two together). The camera only ever zooms out
- * (boss_camera_max_zoom_out), so no picture is shown larger than this.
+ * here, and tests/world/sheets/pack.test.ts holds the two together). This is the density at a view of 1.00:
+ * a ring only widens the view (boss_camera_max_zoom_out), the field's close view (field_zoom_start, kit/addenda/031)
+ * draws the pack larger than it is cut, and closeView() below says by how much.
  */
 export function sharpest(root = ROOT) {
   const windows = JSON.parse(readFileSync(join(root, 'config/showcase.json'), 'utf8')).windows;
@@ -109,6 +114,32 @@ export function sharpest(root = ROOT) {
     if (pxPerL > best.pxPerL) best = { name, pxPerL };
   }
   return { ...best, windows: all };
+}
+
+/**
+ * What the field's closest view asks of the pack (kit/addenda/031, rule 15): a level starts at the zoom
+ * `field_zoom_start` (src/data/settings.json, read by name; `start` lets a table ask for another value), where a
+ * window shows its pixels for 1 L divided by that zoom. Gives for each judged window those pixels and `times`, how
+ * many times larger than cut the pack is drawn there (under 1: still scaled down), and the most of them. Nothing is
+ * cut by this sum: the pack's density is sharpest()'s.
+ * @param {string} [root]
+ * @param {number} [start]
+ * @returns {{ start: number, cut: number, windows: Record<string, { pxPerL: number, times: number }>, most: { name: string, times: number } }}
+ */
+export function closeView(root = ROOT, start) {
+  const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
+  const zoom = start ?? settings.field_zoom_start.value;
+  if (!(zoom > 0)) throw new Error(`closeView: a zoom of ${zoom} shows nothing`);
+  const cut = sharpest(root);
+  /** @type {Record<string, { pxPerL: number, times: number }>} */
+  const windows = {};
+  let most = { name: '', times: 0 };
+  for (const [name, px] of Object.entries(cut.windows)) {
+    const times = px / zoom / cut.pxPerL;
+    windows[name] = { pxPerL: px / zoom, times };
+    if (times > most.times) most = { name, times };
+  }
+  return { start: zoom, cut: cut.pxPerL, windows, most };
 }
 
 /** Read and judge one part's manifest. Gives `{ part, faults }`; a part with faults is not packed. */
@@ -229,6 +260,10 @@ export function readPart(dir, root = ROOT) {
     if (!Object.keys(sets).length) say(`the look ${l.look} names no set of frames`);
     looks.push({ kind: l.kind, look: l.look, form: l.form, part: name, sets, ...(l.ticksPerFrame > 0 ? { ticksPerFrame: l.ticksPerFrame } : {}), ...(l.faces === 'left' ? { faces: 'left' } : {}), ...(Number.isInteger(l.picture) && l.picture > 1 ? { picture: l.picture } : {}) });
   }
+  // THE WORD OF THE BAKED EDGE (the lead's ruling of Dec 6, 2026, 12:49 AM MT; PACK.md, The manifest): the dark
+  // edge of the part's bodies is painted into the key, and no frame of the part is an edge of its own.
+  if (m.edge !== undefined && m.edge !== BAKED) say(`"edge" is "${BAKED}", or is not said (it reads ${JSON.stringify(m.edge)})`);
+  if (m.edge === BAKED) for (const n of seen) if (n.startsWith(EDGE)) say(`the frame ${n}: a part whose "edge" is "${BAKED}" lists no frame named ${EDGE}... (its edge is in the key)`);
   // a picture drawn larger than its stated size (an elite of the same look) keeps the pixels for it
   let upTo = 1;
   if (m.size?.upTo !== undefined) {
@@ -255,7 +290,7 @@ export function readPart(dir, root = ROOT) {
     }
   }
   if (!frames.length && rows.length) faults.push(`pipeline/art/held.json holds back every frame of ${name}`);
-  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, alpha: m.alpha ?? 'clean', frames, looks, held, manifest: file }, faults };
+  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, alpha: m.alpha ?? 'clean', ...(m.edge === BAKED ? { edge: BAKED } : {}), frames, looks, held, manifest: file }, faults };
 }
 
 function anchorOf(rule, img, cell) {
@@ -357,7 +392,7 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad
       let built;
       try { built = buildPart(part, target.pxPerL, root); } catch (e) { faults.push(`${part.folder}: ${e.message}`); continue; }
       warnings.push(...built.warnings);
-      json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL) };
+      json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL), ...(part.edge ? { edge: part.edge } : {}) };
       json.looks.push(...part.looks);
       if (part.held.length) (json.held ??= []).push(...part.held);
       Object.assign(json.sources, built.sources);
