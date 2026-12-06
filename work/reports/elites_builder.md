@@ -2,6 +2,31 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## T51 HAND-IN: ELITES 42 over the landed main 06f459f6; ELITES 41 moves one judged ride (Dec 6, 2026, 3:53 AM MT), branch agent/elites, merge 2eb0b60edc1f82a66de697b9208105d423cae4d7
+
+The lead's landing mail of 3:29 AM MT and the ruling of 3:31 AM ("your own folders, the quick list, tsc and the build MEASURED on the merge of main 06f459f6, and name the whole run NOT RUN"). The merge 2eb0b60e has the parents a65cf3c2 (ELITES 42) and 06f459f6 (main, T50 landed); no conflict; the tree differs from main's in my folder, my tests and this file alone (READ: git diff --stat origin/main HEAD, 9 paths). src/data/MANIFEST.json not moved.
+
+MEASURED on 2eb0b60e, nothing else running on my machine, by my clock:
+- my folder, tests/sim/enemies/elites, start 0.75 by the data: 49 files, 2,542 passed, 1 skipped, 0 failed (3:34:02 to 3:34:30 AM).
+- my folder at start 1.00 (overlay on src/data/settings.json, committed nowhere, put back): 49 files, 2,540 passed, 1 skipped, 0 failed (to 3:35:01 AM).
+- the quick list: 227 files, 5,664 passed, 1 skipped, 0 failed, 183 s (3:35:05 to 3:38:09 AM).
+- tsc --noEmit: exit 0 (3:38:13 to 3:38:26 AM).
+- npm run build (niced): exit 0 (3:38:31 to 3:38:56 AM).
+- tests/sim/integration/stored-rides.test.ts: 1 file, 2 passed (on this tree it plays the shortest stored ride; it does not skip any more).
+- NOT RUN: the whole npm test (the 3:31 AM ruling), plan-values --check, the page check, the gate, judged --check, tests/capture.
+Disk: 6.1 GB free.
+
+A STORED RIDE MOVES, AND MY WORD OF 3:26 AM WAS WRONG. In the ELITES 42 mail I wrote "none of the ten moves, READ not MEASURED". On the merged tree the ten are of this tree's data set (main made them anew for T50), so I played all ten with tools/replay.mjs (3:40:39 to 3:48:20 AM, one at a time):
+- 9 of 10 PASS at every checkpoint and the end: replays/ all four; judged/ 20261202 in the four windows; judged/ 20261203 wide.
+- 1 FAIL: judged/la1-1-none-seed-20261203-phone-upright.json, checkpoint 31 of 124 (step 9722, world tick 9542): recorded 7f2a10e0176d2986, played 2e72ecfc1e093bb5. The play has the same 38,886 steps and the same end (clear at tick 37995, gold 1158, level 31, kills 6251); the tool prints the end hash 66cfa7a721cd5f58, which is the file's last checkpoint.
+- WHICH REV: not the three rushes. MEASURED, the same ride played on this tree with my folder's files laid as another rev holds them, then put back: main's files (ELITES 40) PASS 124 of 124; ELITES 41's code (0b587f56) FAIL at the same checkpoint with the same two hashes. So it is ELITES 41, the lead's ruling of 11:20 PM Dec 5 ("rider.dir alone, the way he last rode"), already taken for T51.
+- WHY, by reading (not measured to the field): `lockOn` (play.ts) writes the rider's way into every card's lock, and the lock is kept in the elite's bag (`e.ai.elite.lock`), which the hash reads. For a rider who stands the way was (facing, 0) and is now rider.dir. On LA1.1 no card reads that way (only the Mire Grasp's clamp does, land 3), so the play is the same and the state's words differ while such a lock is held. That fits the equal end; I did not print the two states side by side.
+- WHAT IT MEANS: the ride was recorded on b3531f06 (its buildCommit), before ELITES 41. A cut with ELITES 41 in it needs that one judged ride made anew, as the six were for T49 and T50. A ride of land 2 or land 7 moves by ELITES 42 as said in the block below.
+
+LAND 5: ridden in the four windows at 3:26 to 3:33 AM on a65cf3c2 (before the merge): 8 rides clear, 30 of 30 stills PASS. The sheet is not made and not looked at yet.
+
+PICKS: 83 (play.ts 57, cards.ts 24, reads.ts 1, way.ts 1).
+
 ## ELITES 42: the three rushes the plan gives FX6-2 print 'chevrons' (Dec 6, 2026, 3:26 AM MT), branch agent/elites, code rev 61c04c81deed928a17e2169db0e49f372b8eedfb
 
 The lead's order of 3:04 AM MT: "where the plan's line gives the card FX6-2 it prints 'chevrons' as the Houndmaster's lash does. ORDERED: red first by the line of tests/sim/enemies/elites/lane-chevrons.test.ts that moves with them, the three cards, one sha for the round after tonight's". Built on ELITES 41 (4aaf6b36) and the three report commits over it; origin/main 054cb0ea is in this head; src/data/MANIFEST.json not moved.
