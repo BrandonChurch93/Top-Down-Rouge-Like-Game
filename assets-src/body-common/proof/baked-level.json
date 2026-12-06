@@ -1,0 +1,365 @@
+{
+ "sheets": [
+  "Dusk Knight - the baked edge in the level, computer, two-layered beside baked at 300 and 100 percent (main 06f459f6) - 2064x2654.jpg",
+  "Dusk Knight - the baked edge in the level, upright phone, two-layered beside baked at 300 and 100 percent (main 06f459f6) - 2544x3083.jpg"
+ ],
+ "two": "0d59eb4f0883103d99a88df5c2843715ac173b50, with these files not of that tree: ssets-src/body-la1-boar-raider-elite/baked/arrival-1.png, assets-src/body-la1-boar-raider-elite/baked/arrival-2.png, assets-src/body-la1-boar-raider-elite/baked/arrival-3.png, assets-src/body-la1-boar-raider-elite/baked/arrival-4.png, assets-src/body-la1-boar-raider-elite/baked/death-1.png, assets-src/body-la1-boar-raider-elite/baked/death-2.png, assets-src/body-la1-boar-raider-elite/baked/death-3.png, assets-src/body-la1-boar-raider-elite/baked/death-4.png, assets-src/body-la1-boar-raider-elite/baked/hit-1.png, assets-src/body-la1-boar-raider-elite/baked/hit-2.png, assets-src/body-la1-boar-raider-elite/baked/hit-3.png, assets-src/body-la1-boar-raider-elite/baked/idle-1.png, assets-src/body-la1-boar-raider-elite/baked/idle-2.png, assets-src/body-la1-boar-raider-elite/baked/idle-3.png, assets-src/body-la1-boar-raider-elite/baked/move-1.png, assets-src/body-la1-boar-raider-elite/baked/move-2.png, assets-src/body-la1-boar-raider-elite/baked/move-3.png, assets-src/body-la1-boar-raider-elite/baked/move-4.png, assets-src/body-la1-boar-raider-elite/baked/move-5.png, assets-src/body-la1-boar-raider-elite/baked/move-6.png, assets-src/body-la1-boar-raider-elite/baked/recovery-1.png, assets-src/body-la1-boar-raider-elite/baked/recovery-2.png, assets-src/body-la1-boar-raider-elite/baked/recovery-3.png, assets-src/body-la1-boar-raider-elite/baked/strike-1.png, assets-src/body-la1-boar-raider-elite/baked/strike-2.png, assets-src/body-la1-boar-raider-elite/baked/strike-3.png, assets-src/body-la1-boar-raider-elite/baked/strike-4.png, assets-src/body-la1-boar-raider-elite/baked/windup-1.png, assets-src/body-la1-boar-raider-elite/baked/windup-2.png, assets-src/body-la1-boar-raider-elite/baked/windup-3.png, assets-src/body-la1-boar-raider-elite/baked/windup-4.png, assets-src/body-la1-boar-raider-elite/marks.json, assets-src/body-la1-boar-raider-elite/part.json, assets-src/body-la1-boar-raider/baked/arrival-1.png, assets-src/body-la1-boar-raider/baked/arrival-2.png, assets-src/body-la1-boar-raider/baked/arrival-3.png, assets-src/body-la1-boar-raider/baked/death-1.png, assets-src/body-la1-boar-raider/baked/death-2.png, assets-src/body-la1-boar-raider/baked/death-3.png, assets-src/body-la1-boar-raider/baked/hit-1.png, assets-src/body-la1-boar-raider/baked/hit-2.png, assets-src/body-la1-boar-raider/baked/idle-1.png, assets-src/body-la1-boar-raider/baked/idle-2.png, assets-src/body-la1-boar-raider/baked/move-1.png, assets-src/body-la1-boar-raider/baked/move-2.png, assets-src/body-la1-boar-raider/baked/move-3.png, assets-src/body-la1-boar-raider/baked/move-4.png, assets-src/body-la1-boar-raider/baked/recovery-1.png, assets-src/body-la1-boar-raider/baked/recovery-2.png, assets-src/body-la1-boar-raider/baked/recovery-3.png, assets-src/body-la1-boar-raider/baked/strike-1.png, assets-src/body-la1-boar-raider/baked/strike-2.png, assets-src/body-la1-boar-raider/baked/strike-3.png, assets-src/body-la1-boar-raider/baked/windup-1.png, assets-src/body-la1-boar-raider/baked/windup-2.png, assets-src/body-la1-boar-raider/baked/windup-3.png, assets-src/body-la1-boar-raider/marks.json, assets-src/body-la1-boar-raider/part.json, assets-src/body-la1-brigand-crossbowman-elite/baked/arrival-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/arrival-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/arrival-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/arrival-4.png, assets-src/body-la1-brigand-crossbowman-elite/baked/death-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/death-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/death-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/death-4.png, assets-src/body-la1-brigand-crossbowman-elite/baked/hit-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/hit-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/hit-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/idle-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/idle-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/idle-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/move-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/move-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/move-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/move-4.png, assets-src/body-la1-brigand-crossbowman-elite/baked/move-5.png, assets-src/body-la1-brigand-crossbowman-elite/baked/move-6.png, assets-src/body-la1-brigand-crossbowman-elite/baked/recovery-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/recovery-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/recovery-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/strike-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/strike-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/strike-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/strike-4.png, assets-src/body-la1-brigand-crossbowman-elite/baked/windup-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/windup-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/windup-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/windup-4.png, assets-src/body-la1-brigand-crossbowman-elite/marks.json, assets-src/body-la1-brigand-crossbowman-elite/part.json, assets-src/body-la1-camp-looter/baked/arrival-1.png, assets-src/body-la1-camp-looter/baked/arrival-2.png, assets-src/body-la1-camp-looter/baked/arrival-3.png, assets-src/body-la1-camp-looter/baked/death-1.png, assets-src/body-la1-camp-looter/baked/death-2.png, assets-src/body-la1-camp-looter/baked/death-3.png, assets-src/body-la1-camp-looter/baked/hit-1.png, assets-src/body-la1-camp-looter/baked/hit-2.png, assets-src/body-la1-camp-looter/baked/idle-1.png, assets-src/body-la1-camp-looter/baked/idle-2.png, assets-src/body-la1-camp-looter/baked/move-1.png, assets-src/body-la1-camp-looter/baked/move-2.png, assets-src/body-la1-camp-looter/baked/move-3.png, assets-src/body-la1-camp-looter/baked/move-4.png, assets-src/body-la1-camp-looter/baked/recovery-1.png, assets-src/body-la1-camp-looter/baked/recovery-2.png, assets-src/body-la1-camp-looter/baked/recovery-3.png, assets-src/body-la1-camp-looter/baked/strike-1.png, assets-src/body-la1-camp-looter/baked/strike-2.png, assets-src/body-la1-camp-looter/baked/strike-3.png, assets-src/body-la1-camp-looter/baked/windup-1.png, assets-src/body-la1-camp-looter/baked/windup-2.png, assets-src/body-la1-camp-looter/baked/windup-3.png, assets-src/body-la1-camp-looter/marks.json, assets-src/body-la1-camp-looter/part.json, assets-src/body-la1-carrion-crow-swarm/baked/death-1.png, assets-src/body-la1-carrion-crow-swarm/baked/death-2.png, assets-src/body-la1-carrion-crow-swarm/baked/death-3.png, assets-src/body-la1-carrion-crow-swarm/baked/hit-1.png, assets-src/body-la1-carrion-crow-swarm/baked/hit-2.png, assets-src/body-la1-carrion-crow-swarm/baked/recovery-1.png, assets-src/body-la1-carrion-crow-swarm/baked/recovery-2.png, assets-src/body-la1-carrion-crow-swarm/baked/recovery-3.png, assets-src/body-la1-carrion-crow-swarm/baked/strike-1.png, assets-src/body-la1-carrion-crow-swarm/baked/strike-2.png, assets-src/body-la1-carrion-crow-swarm/baked/strike-3.png, assets-src/body-la1-carrion-crow-swarm/baked/windup-1.png, assets-src/body-la1-carrion-crow-swarm/baked/windup-2.png, assets-src/body-la1-carrion-crow-swarm/baked/windup-3.png, assets-src/body-la1-carrion-crow-swarm/baked/windup-4.png, assets-src/body-la1-carrion-crow-swarm/baked/windup-5.png, assets-src/body-la1-carrion-crow-swarm/marks.json, assets-src/body-la1-carrion-crow-swarm/part.json, assets-src/body-la1-gargoyle-hound-elite/baked/arrival-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/arrival-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/arrival-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/arrival-4.png, assets-src/body-la1-gargoyle-hound-elite/baked/death-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/death-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/death-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/death-4.png, assets-src/body-la1-gargoyle-hound-elite/baked/hit-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/hit-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/hit-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/idle-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/idle-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/idle-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/move-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/move-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/move-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/move-4.png, assets-src/body-la1-gargoyle-hound-elite/baked/move-5.png, assets-src/body-la1-gargoyle-hound-elite/baked/move-6.png, assets-src/body-la1-gargoyle-hound-elite/baked/recovery-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/recovery-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/recovery-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/strike-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/strike-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/strike-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/strike-4.png, assets-src/body-la1-gargoyle-hound-elite/baked/windup-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/windup-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/windup-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/windup-4.png, assets-src/body-la1-gargoyle-hound-elite/marks.json, assets-src/body-la1-gargoyle-hound-elite/part.json, assets-src/body-la1-gargoyle-hound/baked/arrival-1.png, assets-src/body-la1-gargoyle-hound/baked/arrival-2.png, assets-src/body-la1-gargoyle-hound/baked/arrival-3.png, assets-src/body-la1-gargoyle-hound/baked/death-1.png, assets-src/body-la1-gargoyle-hound/baked/death-2.png, assets-src/body-la1-gargoyle-hound/baked/death-3.png, assets-src/body-la1-gargoyle-hound/baked/hit-1.png, assets-src/body-la1-gargoyle-hound/baked/hit-2.png, assets-src/body-la1-gargoyle-hound/baked/idle-1.png, assets-src/body-la1-gargoyle-hound/baked/idle-2.png, assets-src/body-la1-gargoyle-hound/baked/move-1.png, assets-src/body-la1-gargoyle-hound/baked/move-2.png, assets-src/body-la1-gargoyle-hound/baked/move-3.png, assets-src/body-la1-gargoyle-hound/baked/move-4.png, assets-src/body-la1-gargoyle-hound/baked/recovery-1.png, assets-src/body-la1-gargoyle-hound/baked/recovery-2.png, assets-src/body-la1-gargoyle-hound/baked/recovery-3.png, assets-src/body-la1-gargoyle-hound/baked/strike-1.png, assets-src/body-la1-gargoyle-hound/baked/strike-2.png, assets-src/body-la1-gargoyle-hound/baked/strike-3.png, assets-src/body-la1-gargoyle-hound/baked/windup-1.png, assets-src/body-la1-gargoyle-hound/baked/windup-2.png, assets-src/body-la1-gargoyle-hound/baked/windup-3.png, assets-src/body-la1-gargoyle-hound/marks.json, assets-src/body-la1-gargoyle-hound/part.json, assets-src/body-la1-ogre-knight-elite/baked/arrival-1.png, assets-src/body-la1-ogre-knight-elite/baked/arrival-2.png, assets-src/body-la1-ogre-knight-elite/baked/arrival-3.png, assets-src/body-la1-ogre-knight-elite/baked/arrival-4.png, assets-src/body-la1-ogre-knight-elite/baked/death-1.png, assets-src/body-la1-ogre-knight-elite/baked/death-2.png, assets-src/body-la1-ogre-knight-elite/baked/death-3.png, assets-src/body-la1-ogre-knight-elite/baked/death-4.png, assets-src/body-la1-ogre-knight-elite/baked/hit-1.png, assets-src/body-la1-ogre-knight-elite/baked/hit-2.png, assets-src/body-la1-ogre-knight-elite/baked/hit-3.png, assets-src/body-la1-ogre-knight-elite/baked/idle-1.png, assets-src/body-la1-ogre-knight-elite/baked/idle-2.png, assets-src/body-la1-ogre-knight-elite/baked/idle-3.png, assets-src/body-la1-ogre-knight-elite/baked/move-1.png, assets-src/body-la1-ogre-knight-elite/baked/move-2.png, assets-src/body-la1-ogre-knight-elite/baked/move-3.png, assets-src/body-la1-ogre-knight-elite/baked/move-4.png, assets-src/body-la1-ogre-knight-elite/baked/move-5.png, assets-src/body-la1-ogre-knight-elite/baked/move-6.png, assets-src/body-la1-ogre-knight-elite/baked/recovery-1.png, assets-src/body-la1-ogre-knight-elite/baked/recovery-2.png, assets-src/body-la1-ogre-knight-elite/baked/recovery-3.png, assets-src/body-la1-ogre-knight-elite/baked/strike-1.png, assets-src/body-la1-ogre-knight-elite/baked/strike-2.png, assets-src/body-la1-ogre-knight-elite/baked/strike-3.png, assets-src/body-la1-ogre-knight-elite/baked/strike-4.png, assets-src/body-la1-ogre-knight-elite/baked/windup-1.png, assets-src/body-la1-ogre-knight-elite/baked/windup-2.png, assets-src/body-la1-ogre-knight-elite/baked/windup-3.png, assets-src/body-la1-ogre-knight-elite/baked/windup-4.png, assets-src/body-la1-ogre-knight-elite/marks.json, assets-src/body-la1-ogre-knight-elite/part.json, assets-src/body-la1-ogre-knight/baked/arrival-1.png, assets-src/body-la1-ogre-knight/baked/arrival-2.png, assets-src/body-la1-ogre-knight/baked/arrival-3.png, assets-src/body-la1-ogre-knight/baked/death-1.png, assets-src/body-la1-ogre-knight/baked/death-2.png, assets-src/body-la1-ogre-knight/baked/death-3.png, assets-src/body-la1-ogre-knight/baked/death-4.png, assets-src/body-la1-ogre-knight/baked/hit-1.png, assets-src/body-la1-ogre-knight/baked/hit-2.png, assets-src/body-la1-ogre-knight/baked/hit-3.png, assets-src/body-la1-ogre-knight/baked/idle-1.png, assets-src/body-la1-ogre-knight/baked/idle-2.png, assets-src/body-la1-ogre-knight/baked/move-1.png, assets-src/body-la1-ogre-knight/baked/move-2.png, assets-src/body-la1-ogre-knight/baked/move-3.png, assets-src/body-la1-ogre-knight/baked/move-4.png, assets-src/body-la1-ogre-knight/baked/move-5.png, assets-src/body-la1-ogre-knight/baked/move-6.png, assets-src/body-la1-ogre-knight/baked/recovery-1.png, assets-src/body-la1-ogre-knight/baked/recovery-2.png, assets-src/body-la1-ogre-knight/baked/recovery-3.png, assets-src/body-la1-ogre-knight/baked/strike-1.png, assets-src/body-la1-ogre-knight/baked/strike-2.png, assets-src/body-la1-ogre-knight/baked/strike-3.png, assets-src/body-la1-ogre-knight/baked/windup-1.png, assets-src/body-la1-ogre-knight/baked/windup-2.png, assets-src/body-la1-ogre-knight/baked/windup-3.png, assets-src/body-la1-ogre-knight/marks.json, assets-src/body-la1-ogre-knight/part.json, assets-src/body-la1-rookery-gargoyle/baked/arrival-1.png, assets-src/body-la1-rookery-gargoyle/baked/arrival-2.png, assets-src/body-la1-rookery-gargoyle/baked/arrival-3.png, assets-src/body-la1-rookery-gargoyle/baked/death-1.png, assets-src/body-la1-rookery-gargoyle/baked/death-2.png, assets-src/body-la1-rookery-gargoyle/baked/death-3.png, assets-src/body-la1-rookery-gargoyle/baked/hit-1.png, assets-src/body-la1-rookery-gargoyle/baked/hit-2.png, assets-src/body-la1-rookery-gargoyle/baked/move-1.png, assets-src/body-la1-rookery-gargoyle/baked/move-2.png, assets-src/body-la1-rookery-gargoyle/baked/move-3.png, assets-src/body-la1-rookery-gargoyle/baked/move-4.png, assets-src/body-la1-rookery-gargoyle/baked/move-5.png, assets-src/body-la1-rookery-gargoyle/baked/move-6.png, assets-src/body-la1-rookery-gargoyle/baked/recovery-1.png, assets-src/body-la1-rookery-gargoyle/baked/recovery-2.png, assets-src/body-la1-rookery-gargoyle/baked/recovery-3.png, assets-src/body-la1-rookery-gargoyle/baked/strike-1.png, assets-src/body-la1-rookery-gargoyle/baked/strike-2.png, assets-src/body-la1-rookery-gargoyle/baked/strike-3.png, assets-src/body-la1-rookery-gargoyle/baked/windup-1.png, assets-src/body-la1-rookery-gargoyle/baked/windup-2.png, assets-src/body-la1-rookery-gargoyle/baked/windup-3.png, assets-src/body-la1-rookery-gargoyle/marks.json, assets-src/body-la1-rookery-gargoyle/part.json, assets-src/body-la1-siege-sapper/baked/arrival-1.png, assets-src/body-la1-siege-sapper/baked/arrival-2.png, assets-src/body-la1-siege-sapper/baked/arrival-3.png, assets-src/body-la1-siege-sapper/baked/death-1.png, assets-src/body-la1-siege-sapper/baked/death-2.png, assets-src/body-la1-siege-sapper/baked/death-3.png, assets-src/body-la1-siege-sapper/baked/hit-1.png, assets-src/body-la1-siege-sapper/baked/hit-2.png, assets-src/body-la1-siege-sapper/baked/idle-1.png, assets-src/body-la1-siege-sapper/baked/idle-2.png, assets-src/body-la1-siege-sapper/baked/move-1.png, assets-src/body-la1-siege-sapper/baked/move-2.png, assets-src/body-la1-siege-sapper/baked/move-3.png, assets-src/body-la1-siege-sapper/baked/move-4.png, assets-src/body-la1-siege-sapper/baked/windup-1.png, assets-src/body-la1-siege-sapper/baked/windup-2.png, assets-src/body-la1-siege-sapper/baked/windup-3.png, assets-src/body-la1-siege-sapper/marks.json, assets-src/body-la1-siege-sapper/part.json",
+ "baked": "0d59eb4f0883103d99a88df5c2843715ac173b50, no uncommitted file of src/ or assets-src/",
+ "main": "06f459f6",
+ "seed": 20261202,
+ "freeze": "a stand-in of the page, in a copy of the state handed to the scene for the picture; the run is not touched",
+ "pairs": [
+  {
+   "key": "move-6",
+   "dark": [
+    2448,
+    29.5,
+    29.5
+   ],
+   "window": "wide",
+   "want": "elite",
+   "what": "thawed",
+   "part": "body-la1-boar-raider-elite",
+   "form": "elite",
+   "id": 222,
+   "tick": 10861,
+   "clockS": 181.01666666666668,
+   "pxPerL": 80,
+   "marks": [],
+   "box": [
+    1552,
+    396,
+    1712,
+    556
+   ],
+   "px": 25600,
+   "pxDiffer": 25,
+   "pxOver15": 0,
+   "most": 1
+  },
+  {
+   "key": "idle-1",
+   "dark": [
+    278,
+    38.3,
+    50.2
+   ],
+   "window": "wide",
+   "want": "elite",
+   "what": "game",
+   "part": "body-la1-boar-raider-elite",
+   "form": "elite",
+   "id": 222,
+   "tick": 10861,
+   "clockS": 181.01666666666668,
+   "pxPerL": 80,
+   "marks": [],
+   "box": [
+    1552,
+    396,
+    1712,
+    556
+   ],
+   "px": 25600,
+   "pxDiffer": 7460,
+   "pxOver15": 1847,
+   "most": 117
+  },
+  {
+   "key": "move-1",
+   "dark": [
+    6835,
+    31.5,
+    33.5
+   ],
+   "window": "wide",
+   "want": "line",
+   "what": "thawed",
+   "part": "body-la1-gargoyle-hound",
+   "form": "regular",
+   "id": 91,
+   "tick": 5846,
+   "clockS": 97.43333333333334,
+   "pxPerL": 83.16421972353218,
+   "marks": [
+    "Shield-Wall Rally"
+   ],
+   "box": [
+    1210,
+    776,
+    1376,
+    942
+   ],
+   "px": 27556,
+   "pxDiffer": 14687,
+   "pxOver15": 621,
+   "most": 50
+  },
+  {
+   "key": "idle-1",
+   "dark": [
+    6484,
+    31.5,
+    33.8
+   ],
+   "window": "wide",
+   "want": "line",
+   "what": "game",
+   "part": "body-la1-gargoyle-hound",
+   "form": "regular",
+   "id": 91,
+   "tick": 5846,
+   "clockS": 97.43333333333334,
+   "pxPerL": 83.16421972353218,
+   "marks": [
+    "Shield-Wall Rally"
+   ],
+   "box": [
+    1210,
+    776,
+    1376,
+    942
+   ],
+   "px": 27556,
+   "pxDiffer": 15776,
+   "pxOver15": 1401,
+   "most": 129
+  },
+  {
+   "key": "windup-1",
+   "dark": [
+    5696,
+    26.1,
+    26.5
+   ],
+   "window": "wide",
+   "want": "danger",
+   "what": "thawed",
+   "part": "body-la1-gargoyle-hound",
+   "form": "regular",
+   "id": 84,
+   "tick": 6006,
+   "clockS": 100.1,
+   "pxPerL": 82.87703622143411,
+   "marks": [
+    "Heavy Cleave"
+   ],
+   "box": [
+    746,
+    553,
+    912,
+    719
+   ],
+   "px": 27556,
+   "pxDiffer": 1802,
+   "pxOver15": 137,
+   "most": 64
+  },
+  {
+   "key": "windup-1",
+   "dark": [
+    5486,
+    26.1,
+    26.6
+   ],
+   "window": "wide",
+   "want": "danger",
+   "what": "game",
+   "part": "body-la1-gargoyle-hound",
+   "form": "regular",
+   "id": 84,
+   "tick": 6006,
+   "clockS": 100.1,
+   "pxPerL": 82.87703622143411,
+   "marks": [
+    "Heavy Cleave"
+   ],
+   "box": [
+    746,
+    553,
+    912,
+    719
+   ],
+   "px": 27556,
+   "pxDiffer": 2205,
+   "pxOver15": 391,
+   "most": 94
+  },
+  {
+   "key": "arrival-4",
+   "dark": [
+    4406,
+    27.7,
+    28.8
+   ],
+   "window": "phoneUpright",
+   "want": "elite",
+   "what": "thawed",
+   "part": "body-la1-boar-raider-elite",
+   "form": "elite",
+   "id": 222,
+   "tick": 10828,
+   "clockS": 180.46666666666667,
+   "pxPerL": 96.44169222903548,
+   "marks": [],
+   "box": [
+    902,
+    1098,
+    1094,
+    1290
+   ],
+   "px": 36864,
+   "pxDiffer": 9038,
+   "pxOver15": 630,
+   "most": 77
+  },
+  {
+   "key": "idle-1",
+   "dark": [
+    686,
+    27.2,
+    34.5
+   ],
+   "window": "phoneUpright",
+   "want": "elite",
+   "what": "game",
+   "part": "body-la1-boar-raider-elite",
+   "form": "elite",
+   "id": 222,
+   "tick": 10828,
+   "clockS": 180.46666666666667,
+   "pxPerL": 96.44169222903548,
+   "marks": [],
+   "box": [
+    902,
+    1098,
+    1094,
+    1290
+   ],
+   "px": 36864,
+   "pxDiffer": 11327,
+   "pxOver15": 2787,
+   "most": 124
+  },
+  {
+   "key": "move-1",
+   "dark": [
+    12594,
+    29.0,
+    30.6
+   ],
+   "window": "phoneUpright",
+   "want": "line",
+   "what": "thawed",
+   "part": "body-la1-boar-raider",
+   "form": "regular",
+   "id": 80,
+   "tick": 5510,
+   "clockS": 91.83333333333333,
+   "pxPerL": 103.15407185322904,
+   "marks": [
+    "Heavy Cleave"
+   ],
+   "box": [
+    149,
+    896,
+    355,
+    1102
+   ],
+   "px": 42436,
+   "pxDiffer": 22661,
+   "pxOver15": 1055,
+   "most": 50
+  },
+  {
+   "key": "idle-1",
+   "dark": [
+    11889,
+    28.9,
+    30.9
+   ],
+   "window": "phoneUpright",
+   "want": "line",
+   "what": "game",
+   "part": "body-la1-boar-raider",
+   "form": "regular",
+   "id": 80,
+   "tick": 5510,
+   "clockS": 91.83333333333333,
+   "pxPerL": 103.15407185322904,
+   "marks": [
+    "Heavy Cleave"
+   ],
+   "box": [
+    149,
+    896,
+    355,
+    1102
+   ],
+   "px": 42436,
+   "pxDiffer": 22391,
+   "pxOver15": 1323,
+   "most": 116
+  },
+  {
+   "key": "move-3",
+   "dark": [
+    5034,
+    27.1,
+    28.4
+   ],
+   "window": "phoneUpright",
+   "want": "danger",
+   "what": "thawed",
+   "part": "body-la1-gargoyle-hound",
+   "form": "regular",
+   "id": 82,
+   "tick": 5474,
+   "clockS": 91.23333333333333,
+   "pxPerL": 103.41955408274141,
+   "marks": [
+    "Heavy Cleave"
+   ],
+   "box": [
+    344,
+    1091,
+    550,
+    1297
+   ],
+   "px": 42436,
+   "pxDiffer": 3762,
+   "pxOver15": 414,
+   "most": 49
+  },
+  {
+   "key": "idle-1",
+   "dark": [
+    4274,
+    26.3,
+    27.7
+   ],
+   "window": "phoneUpright",
+   "want": "danger",
+   "what": "game",
+   "part": "body-la1-gargoyle-hound",
+   "form": "regular",
+   "id": 82,
+   "tick": 5474,
+   "clockS": 91.23333333333333,
+   "pxPerL": 103.41955408274141,
+   "marks": [
+    "Heavy Cleave"
+   ],
+   "box": [
+    344,
+    1091,
+    550,
+    1297
+   ],
+   "px": 42436,
+   "pxDiffer": 4709,
+   "pxOver15": 1225,
+   "most": 132
+  }
+ ]
+}

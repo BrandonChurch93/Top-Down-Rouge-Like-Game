@@ -103,6 +103,8 @@ async function answer(file: string): Promise<void> {
   await settle();
 }
 const NOTHING = { asked: 0, come: 0 };
+/** The files of a count alone: the lines written before the door counted bytes read these. */
+const files = (c: { asked: number; come: number }): { asked: number; come: number } => ({ asked: c.asked, come: c.come });
 
 describe('the door says how far the files of a level\'s enter have come', () => {
   it('counts the land\'s list and then its sheets, each as it answers; the list has come in the step its sheets are asked for', async () => {
@@ -111,26 +113,26 @@ describe('the door says how far the files of a level\'s enter have come', () => 
     await door.ready;
     expect(door.coming).toBeTypeOf('function');
     // nothing is entered yet
-    expect(door.coming!(FIRST_LEVEL)).toEqual(NOTHING);
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual(NOTHING);
     held = true;
     let stood: boolean | null = null;
     const run = door.enter(FIRST_LEVEL).then((s) => { stood = s; return s; });
     // the list is asked for in the same step as the enter
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 1, come: 0 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 1, come: 0 });
     await settle();
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 1, come: 0 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 1, come: 0 });
     await answer('la1/pack.json');
     // the base and the first level's group; the later level's sheet is not this enter's
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 3, come: 1 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 3, come: 1 });
     expect(waiting.map((a) => a.url)).toEqual(['/d/la1/land-0.webp', '/d/la1/land-1.webp']);
     await answer('land-1.webp');
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 3, come: 2 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 3, come: 2 });
     expect(stood).toBeNull();
     await answer('land-0.webp');
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 3, come: 3 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 3, come: 3 });
     await expect(run).resolves.toBe(true);
     // it stays as it ended while the level is played
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 3, come: 3 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 3, come: 3 });
     // the shared pack stood before the enter: none of its files is this enter's
     expect(fetched).toEqual(['/d/common/pack.json', '/d/la1/pack.json']);
   });
@@ -140,16 +142,16 @@ describe('the door says how far the files of a level\'s enter have come', () => 
     const door = install('/d/', [SHARED, 'la1']);
     await door.ready; // the shared pack stands: its files are not this enter's (the case of the shared pack still coming is below)
     await door.enter(FIRST_LEVEL);
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 3, come: 3 });
-    expect(door.coming!(LATER_LEVEL)).toEqual(NOTHING);
-    expect(door.coming!('LA2.1')).toEqual(NOTHING);
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 3, come: 3 });
+    expect(files(door.coming!(LATER_LEVEL))).toEqual(NOTHING);
+    expect(files(door.coming!('LA2.1'))).toEqual(NOTHING);
     const before = [fetched.length, loaded.length];
     await door.enter(FIRST_LEVEL);
     expect([fetched.length, loaded.length]).toEqual(before);
-    expect(door.coming!(FIRST_LEVEL)).toEqual(NOTHING);
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual(NOTHING);
     await door.enter(LATER_LEVEL);
     door.leave(LATER_LEVEL);
-    expect(door.coming!(LATER_LEVEL)).toEqual(NOTHING);
+    expect(files(door.coming!(LATER_LEVEL))).toEqual(NOTHING);
   });
 
   it('counts for the next level of a land that stands the sheets of the groups it adds, and no list', async () => {
@@ -158,10 +160,10 @@ describe('the door says how far the files of a level\'s enter have come', () => 
     await door.enter(FIRST_LEVEL);
     held = true;
     const run = door.enter(LATER_LEVEL);
-    expect(door.coming!(LATER_LEVEL)).toEqual({ asked: 1, come: 0 });
-    expect(door.coming!(FIRST_LEVEL)).toEqual(NOTHING);
+    expect(files(door.coming!(LATER_LEVEL))).toEqual({ asked: 1, come: 0 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual(NOTHING);
     await answer('land-2.webp');
-    expect(door.coming!(LATER_LEVEL)).toEqual({ asked: 1, come: 1 });
+    expect(files(door.coming!(LATER_LEVEL))).toEqual({ asked: 1, come: 1 });
     await expect(run).resolves.toBe(true);
   });
 
@@ -171,13 +173,13 @@ describe('the door says how far the files of a level\'s enter have come', () => 
     await door.enter(FIRST_LEVEL);
     broken.add('land-2.webp');
     await expect(door.enter(LATER_LEVEL)).resolves.toBe(true);
-    expect(door.coming!(LATER_LEVEL)).toEqual({ asked: 1, come: 1 });
+    expect(files(door.coming!(LATER_LEVEL))).toEqual({ asked: 1, come: 1 });
     expect(door.faults().some((line) => line.startsWith('la1/later: '))).toBe(true);
     // a land whose list does not come: one file asked, one answered, and the enter says false
     door.leave(LATER_LEVEL);
     broken.add('la1/pack.json');
     await expect(door.enter(FIRST_LEVEL)).resolves.toBe(false);
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 1, come: 1 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 1, come: 1 });
   });
 
   it('counts the shared pack\'s files too where it is still coming, and of a load on its way only what has not answered', async () => {
@@ -187,16 +189,16 @@ describe('the door says how far the files of a level\'s enter have come', () => 
     // the boot's load of the shared pack is on its way: its list has not answered
     void door.common!();
     const run = door.enter(FIRST_LEVEL);
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 2, come: 0 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 2, come: 0 });
     await answer('common/pack.json');
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 3, come: 1 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 3, come: 1 });
     await answer('la1/pack.json');
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 5, come: 2 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 5, come: 2 });
     await answer('common-0.webp');
     await answer('land-0.webp');
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 5, come: 4 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 5, come: 4 });
     await answer('land-1.webp');
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 5, come: 5 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 5, come: 5 });
     await expect(run).resolves.toBe(true);
     door.leave(FIRST_LEVEL);
     leave(SHARED);
@@ -206,13 +208,13 @@ describe('the door says how far the files of a level\'s enter have come', () => 
     await settle();
     await answer('common/pack.json');
     const second = again.enter(FIRST_LEVEL);
-    expect(again.coming!(FIRST_LEVEL)).toEqual({ asked: 2, come: 0 });
+    expect(files(again.coming!(FIRST_LEVEL))).toEqual({ asked: 2, come: 0 });
     await answer('common-0.webp');
-    expect(again.coming!(FIRST_LEVEL)).toEqual({ asked: 2, come: 1 });
+    expect(files(again.coming!(FIRST_LEVEL))).toEqual({ asked: 2, come: 1 });
     await answer('la1/pack.json');
     await answer('land-0.webp');
     await answer('land-1.webp');
-    expect(again.coming!(FIRST_LEVEL)).toEqual({ asked: 4, come: 4 });
+    expect(files(again.coming!(FIRST_LEVEL))).toEqual({ asked: 4, come: 4 });
     await expect(second).resolves.toBe(true);
   });
 
@@ -224,15 +226,15 @@ describe('the door says how far the files of a level\'s enter have come', () => 
     const first = door.enter(FIRST_LEVEL);
     await answer('la1/pack.json');
     await answer('land-0.webp');
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 3, come: 2 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 3, come: 2 });
     // the same level, with a body more that its caller says it can show
     const second = door.enter(FIRST_LEVEL, [{ look: LATER, form: 'event' }]);
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 1, come: 0 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 1, come: 0 });
     await answer('land-1.webp');
     // the first load stands; the group the second asking adds is asked for
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 2, come: 1 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 2, come: 1 });
     await answer('land-2.webp');
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 2, come: 2 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 2, come: 2 });
     await expect(first).resolves.toBe(true);
     await expect(second).resolves.toBe(true);
     // no file was asked of the net twice
@@ -245,7 +247,7 @@ describe('the door says how far the files of a level\'s enter have come', () => 
     held = true;
     const door = install('/d/', [SHARED, 'la1']);
     const said: { asked: number; come: number }[] = [];
-    const read = (): void => { said.push(door.coming!(FIRST_LEVEL)); };
+    const read = (): void => { said.push(files(door.coming!(FIRST_LEVEL))); };
     let over = false;
     const run = door.enter(FIRST_LEVEL, [{ look: LATER, form: 'event' }]).then(() => { over = true; });
     read();
@@ -275,9 +277,9 @@ describe('the door says how far the files of a level\'s enter have come', () => 
 
   it('under Node says {0, 0} and asks for nothing', async () => {
     const door = install('/d/', [SHARED, 'la1']);
-    expect(door.coming!(FIRST_LEVEL)).toEqual(NOTHING);
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual(NOTHING);
     await expect(door.enter(FIRST_LEVEL)).resolves.toBe(false);
-    expect(door.coming!(FIRST_LEVEL)).toEqual(NOTHING);
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual(NOTHING);
     expect(() => door.warm!(FIRST_LEVEL)).not.toThrow();
     expect(fetched).toEqual([]);
   });
@@ -329,7 +331,7 @@ describe('the door warms a level before it is entered', () => {
     expect(frameInfo('first/one')).toBeNull();
     expect(door.missing(FIRST_LEVEL)).toEqual(['la1']);
     expect(door.sheets(FIRST_LEVEL)).toHaveLength(1);
-    expect(door.coming!(FIRST_LEVEL)).toEqual(NOTHING);
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual(NOTHING);
     expect(door.faults()).toEqual([]);
   });
 
@@ -373,7 +375,7 @@ describe('the door warms a level before it is entered', () => {
     await expect(door.enter(FIRST_LEVEL)).resolves.toBe(true);
     expect(fetched).toEqual(['/d/la1/pack.json']);
     expect(loaded).toEqual(['/d/la1/land-0.webp', '/d/la1/land-1.webp']);
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 3, come: 3 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 3, come: 3 });
     expect(frameInfo('first/one')).not.toBeNull();
     expect(door.missing(FIRST_LEVEL)).toEqual([]);
   });
@@ -513,21 +515,21 @@ describe('the door asks for the shared pack when it is told to, not at its insta
     const door = install('/d/', [SHARED, 'la1']);
     let stood: boolean | null = null;
     const run = door.enter(FIRST_LEVEL).then((s) => { stood = s; return s; });
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 2, come: 0 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 2, come: 0 });
     await settle();
     expect([...fetched].sort()).toEqual(['/d/common/pack.json', '/d/la1/pack.json']);
     await answer('la1/pack.json');
     await answer('land-0.webp');
     await answer('land-1.webp');
     // the land has come whole; the enter still waits for the shared pack
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 4, come: 3 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 4, come: 3 });
     expect(stood).toBeNull();
     await answer('common/pack.json');
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 5, come: 4 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 5, come: 4 });
     expect(stood).toBeNull();
     await answer('common-0.webp');
     await expect(run).resolves.toBe(true);
-    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 5, come: 5 });
+    expect(files(door.coming!(FIRST_LEVEL))).toEqual({ asked: 5, come: 5 });
     held = false;
     await expect(door.common!()).resolves.toBe(true);
     await expect(door.ready).resolves.toBe(true);

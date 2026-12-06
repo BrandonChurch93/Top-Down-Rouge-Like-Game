@@ -221,6 +221,12 @@ function pastSide(dir: number, halfAngle: number, whole: { dir: number; halfAngl
  *    'ring.front';
  *  - a beam's mark carries its breadth (`wide`, over nought), and no other mark carries one; a beam's fan
  *    begins at its point (`rInner` nought), as the beam does (see inBeamPrint);
+ *  - a beam's fan can hold its beam, in the tell as in the strike: of a half angle over nought and under a
+ *    quarter turn (the fan narrower than a half turn), and its `rOuter` over the mark's `wide` (the beam
+ *    longer than it is broad). It is the guard of the marks' painter (src/world/marks/sweep.ts, beamIn;
+ *    his MARKS 68, the lead's row of Dec 6, 2026, 12:49 PM MT): where it says no he paints the cone as
+ *    without the word, and the paint would not cover the print (inBeamPrint). So no mark may say the
+ *    word there, and inBeamPrint is asked only of a mark this function lets stand;
  *  - on a LIVE tick the shape that hurts is the front, and the scene copies it into WorldItem.part:
  *    a band: of the mark's form about its `x`, `y`, `rInner` under `rOuter` and both inside the mark's; a
  *    fan's too of a half angle over nought between the fan's two sides;
@@ -245,6 +251,9 @@ export function frontStrays(hazard: Hazard): string[] {
   if (row.front === 'beam') {
     if (!(mark.wide !== undefined && mark.wide > 0)) faults.push(`the mark says ${mark.kind} and its breadth (wide) is ${mark.wide}`);
     if (whole.kind === 'sector' && whole.rInner !== 0) faults.push(`the mark says ${mark.kind} and its fan begins ${whole.rInner} from its point: the beam begins at the point, and its first stretch would hurt unprinted`);
+    // The fan can hold its beam (the marks' painter's guard, src/world/marks/sweep.ts, beamIn): narrower than a half turn, and longer than the beam is broad.
+    if (whole.kind === 'sector' && !(whole.halfAngle > 0 && whole.halfAngle < PI / BEAM_SIDES)) faults.push(`the mark says ${mark.kind} and its fan's half angle is ${whole.halfAngle}: a beam's fan is of an angle over nought and narrower than a half turn, or its paint is the cone without the word`);
+    if (whole.kind === 'sector' && mark.wide !== undefined && mark.wide > 0 && !(whole.rOuter > mark.wide)) faults.push(`the mark says ${mark.kind} and its fan reaches ${whole.rOuter} for a beam ${mark.wide} broad: a beam is longer than it is broad, or its paint is the cone without the word`);
   } else if (mark.wide !== undefined) faults.push(`the mark says ${mark.kind} and carries a breadth (wide ${mark.wide}), which is a beam's alone`);
   if (hazard.phase !== 'live') return faults;
   const front = hazard.shape;

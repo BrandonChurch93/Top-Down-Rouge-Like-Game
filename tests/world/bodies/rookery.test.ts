@@ -27,8 +27,10 @@ interface Part {
   part: string;
   size: { px: number; L: number; pick: string };
   anchor: [number, number];
-  frames: { name: string; file: string; from: string }[];
+  frames: { name: string; file: string; from: string; of?: [string, string] }[];
   looks: { kind: string; look: string; form: string; sets: Record<string, string[]> }[];
+  /** THE BAKED EDGE (the lead's ruling of Dec 6, 2026, 12:49 AM MT; assets-src/body-common/bake.py; baked.test.ts): the key's frame is the key with its outline laid over it, and the part names no outline frame. */
+  edge?: string;
 }
 interface Index {
   canvas: { width: number; height: number; footX: number; footY: number };
@@ -69,18 +71,18 @@ describe('the Rookery Gargoyle\'s keys', () => {
     expect(Object.values(set).flat().sort()).toEqual(Object.keys(index.keys).sort());
   });
 
-  it('names a file that exists for every frame: the key and its outline frame in the pack, its flash a file of no pack', () => {
+  it('names a file that exists for every frame: ONE frame a key, the key with its outline baked into it, made of the key\'s file and its outline\'s; its flash a file of no pack', () => {
     const names = part.frames.map((f) => f.name);
     expect(new Set(names).size).toBe(names.length);
     for (const f of part.frames) expect(existsSync(join(PART, f.file)), f.file).toBe(true);
-    const keys = names.filter((n) => !n.startsWith('edge-'));
-    expect(keys.slice().sort()).toEqual(Object.keys(index.keys).sort());
-    for (const k of keys) {
-      expect(names, k).toContain(`edge-${k}`);
-      expect(names, k).not.toContain(`flash-${k}`);
-      expect(existsSync(join(PART, 'flash', `${k}.png`)), `flash/${k}.png`).toBe(true);
+    expect(part.edge).toBe('baked');
+    expect(names.slice().sort()).toEqual(Object.keys(index.keys).sort());
+    for (const f of part.frames) {
+      expect(names, f.name).not.toContain(`edge-${f.name}`);
+      expect(names, f.name).not.toContain(`flash-${f.name}`);
+      expect([f.file, f.of], f.name).toEqual([`baked/${f.name}.png`, [`keys/${f.name}.png`, `edge/${f.name}.png`]]);
+      for (const made of [...f.of!, `flash/${f.name}.png`]) expect(existsSync(join(PART, made)), made).toBe(true);
     }
-    expect(names).toHaveLength(keys.length * 2);
   });
 
   it('cuts every key from a sheet of the tool that stands untouched beside it, and says so on its frame', () => {
@@ -134,7 +136,8 @@ describe('what the Rookery Gargoyle\'s painter lays', () => {
   const book = (): FrameBook => {
     const part = read<Part>('part.json');
     const held = new Set([SHADOW_FRAME, ...part.frames.map((f) => `${ROOKERY.part}/${f.name}`)]);
-    return (name) => (held.has(name) ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1 } : null);
+    // the pack says the part's word of every frame of the part (src/world/sheets/pack.ts, PackFrame.baked)
+    return (name) => (held.has(name) ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1, ...(name !== SHADOW_FRAME && part.edge === 'baked' ? { baked: true } : {}) } : null);
   };
   const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'enemy', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: ROOKERY.id, form: 'regular', t: 0, value: 1, flags: 0, ...over } as unknown as WorldItem);
   const laidAt = (over: Partial<WorldItem>, now: number): string[] => {
@@ -145,15 +148,14 @@ describe('what the Rookery Gargoyle\'s painter lays', () => {
   const card = attackCard('behaviours', ROOKERY.card);
   const steps = [['tell', ticksOf(card.tell_s!), 'windup'], ['strike', ticksOf(card.strike_s!), 'strike'], ['recover', ticksOf(card.recovery_s!), 'recovery']] as const;
 
-  it.each(steps)('lays on every tick of the Dive\'s %s a key its part holds, the key\'s outline frame and its shadow first; all the clip\'s keys in order', (state, ticks, clip) => {
+  it.each(steps)('lays on every tick of the Dive\'s %s its shadow and then ONE picture, a key its part holds (its outline is baked into it); all the clip\'s keys in order', (state, ticks, clip) => {
     const t = flierClipTable();
     const keys: string[] = [];
     for (let now = 0; now < ticks; now++) {
       const laid = laidAt({ state, since: 0, until: ticks, card: ROOKERY.card } as Partial<WorldItem>, now);
-      expect(laid, `tick ${now}`).toHaveLength(3);
+      expect(laid, `tick ${now}`).toHaveLength(2);
       expect(laid[0]).toBe(SHADOW_FRAME);
       expect(laid[1]).toMatch(new RegExp(`^${ROOKERY.part}/${clip}-\\d$`));
-      expect(laid[2]).toBe(laid[1]!.replace(`/${clip}-`, `/edge-${clip}-`));
       if (keys[keys.length - 1] !== laid[1]) keys.push(laid[1]!);
     }
     const count = clip === 'windup' ? t.tellKeys : clip === 'strike' ? t.strikeKeys : t.recoveryKeys;
@@ -165,7 +167,7 @@ describe('what the Rookery Gargoyle\'s painter lays', () => {
     const seen = new Set<string>();
     for (let now = 0; now < ticksOf(1); now++) {
       const laid = laidAt({ speed: 1 } as Partial<WorldItem>, now);
-      expect(laid, `tick ${now}`).toHaveLength(3);
+      expect(laid, `tick ${now}`).toHaveLength(2);
       expect(laid[1]).toMatch(new RegExp(`^${ROOKERY.part}/move-\\d$`));
       seen.add(laid[1]!);
     }

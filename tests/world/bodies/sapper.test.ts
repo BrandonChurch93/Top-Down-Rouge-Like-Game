@@ -75,9 +75,10 @@ describe('the Siege Sapper\'s line of the register', () => {
 
   /** The frames of his part as the pack would hold them (part.json), and the shared shadow; no other name. */
   const book = (): FrameBook => {
-    const part = JSON.parse(readFileSync(`assets-src/${SAPPER.part}/part.json`, 'utf8')) as { frames: { name: string }[] };
+    const part = JSON.parse(readFileSync(`assets-src/${SAPPER.part}/part.json`, 'utf8')) as { edge?: string; frames: { name: string }[] };
     const held = new Set([SHADOW_FRAME, ...part.frames.map((f) => `${SAPPER.part}/${f.name}`)]);
-    return (name) => (held.has(name) ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1 } : null);
+    // THE BAKED EDGE (the lead's ruling of Dec 6, 2026, 12:49 AM MT; assets-src/body-common/bake.py; baked.test.ts): the pack says the part's word of every frame of the part (src/world/sheets/pack.ts, PackFrame.baked)
+    return (name) => (held.has(name) ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1, ...(name !== SHADOW_FRAME && part.edge === 'baked' ? { baked: true } : {}) } : null);
   };
   const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'enemy', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: SAPPER.id, form: 'regular', t: 0, value: 1, flags: 0, ...over } as unknown as WorldItem);
   const laidAt = (over: Partial<WorldItem>, now: number): string[] => {
@@ -86,15 +87,15 @@ describe('the Siege Sapper\'s line of the register', () => {
     return laid;
   };
 
-  it('lays, on every tick of the Lit Fuse\'s tell, a wind-up key that his part holds, its outline pair and his shadow: the body never goes unseen before the release', () => {
+  it('lays, on every tick of the Lit Fuse\'s tell, his shadow and ONE picture, a wind-up key that his part holds (its outline is baked into it): the body never goes unseen before the release', () => {
+    expect((JSON.parse(readFileSync(`assets-src/${SAPPER.part}/part.json`, 'utf8')) as { edge?: string }).edge).toBe('baked');
     const tell = ticksOf(attackCard('behaviours', SAPPER.card).tell_s!);
     const keys = new Set<string>();
     for (let t = 0; t < tell; t++) {
       const laid = laidAt({ state: 'tell', until: tell, card: SAPPER.card } as Partial<WorldItem>, t);
-      expect(laid, `tick ${t}`).toHaveLength(3);
+      expect(laid, `tick ${t}`).toHaveLength(2);
       expect(laid[0]).toBe(SHADOW_FRAME);
       expect(laid[1]).toMatch(new RegExp(`^${SAPPER.part}/windup-\\d$`));
-      expect(laid[2]).toBe(laid[1]!.replace('/windup-', '/edge-windup-'));
       keys.add(laid[1]!);
     }
     expect([...keys].sort()).toEqual([1, 2, 3].map((k) => `${SAPPER.part}/windup-${k}`));

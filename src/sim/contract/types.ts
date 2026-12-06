@@ -719,6 +719,22 @@ export interface PartStand {
   since: Tick;
   /** On a lying part alone, once known: the tick it stands again. */
   until?: Tick;
+  /**
+   * On a lying part alone: the side it fell to, 1 to the right and -1 to the left on the state's ground (the
+   * two sides `facing` names). A SIGN OF ITS OWN, not the part's facing (the lead's ruling of Dec 6, 2026,
+   * 3:05 PM MT to the second boss roles' builder, whose proposal this key is: a part's `facing` stays what
+   * its maker lays it by, and the side it lies to is said here alone). The plan:
+   * game-plan/boss-cards/LA1-borderland-keep.md l.151, Never: "a toppled standard never falls on the rider".
+   * Which side keeps the plan's line is the maker's own rule: a reader lays the part to the side said and
+   * reads no rule from it.
+   * Written by the part's maker on the tick `how` becomes 'lie', with `since` that tick, and kept as it is
+   * as long as `how` is 'lie' (through its boss's run to it and the heave, to `until`). Absent on a part
+   * that stands or is held, and on a lying part whose maker names no side: a reader then shows it as it did
+   * before the key. Hashed where given (rule 5 of hash.ts: an absent key is not hashed, so a ride whose
+   * parts name no side hashes as before the key). partStandStrays(state) of state.ts holds the form: a side
+   * on a part that does not lie, or a side that is neither 1 nor -1, strays.
+   */
+  fall?: 1 | -1;
 }
 
 /** One body on the field. Kept in state.enemies in id order (ids rise in spawn order). */
@@ -837,6 +853,8 @@ export interface Enemy {
    * `how` is a word of PART_STANDS: 'planted', 'held' or 'lie'. `since` is the tick it came to stand so.
    * `until` stands on a lying part alone: the tick it stands again. Absent while its boss runs to it (the
    * tick is not known before the heave begins), given through the heave; a planted and a held part say none.
+   * `fall` stands on a lying part alone, where its maker names one: the side it fell to, a sign of its own
+   * (the sentence at PartStand.fall).
    * Absent on every body that is no part, and on a part whose maker says nothing (a reader then shows the
    * part as it did before the word). Written by the part's maker alone (the role or the hand that made the
    * part and writes its `facing`), on the tick the part comes to stand so, with `since` that tick; no other
@@ -1123,7 +1141,7 @@ export type HazardShape = AnyShape | HoledShape;
  * take the two words out; their maker writes 'cone' and 'ring' again.
  * PICK (the place in the list): the sweep's three right behind 'sweep.against' and 'cone.front' behind
  * them, the cone's kin together; 'ring.front' right behind 'ring'. No reader of src reads a word's place.
- * WRITER of 'sweep.beam': none yet (`kind: 'sweep.beam'`).
+ * WRITER of 'sweep.beam': `kind: 'sweep.beam'` in src/sim/boss/lords/sovereign.ts.
  * WRITER of 'sweep.head': `kind: 'sweep.head'` in src/sim/boss/lords/monarch.ts.
  * WRITER of 'sweep.against.head': none yet (`kind: 'sweep.against.head'`).
  * WRITER of 'cone.front': `kind: 'cone.front'` in src/sim/boss/lords/baron.ts, src/sim/boss/lords/sovereign.ts, src/sim/boss/lords/monarch.ts, src/sim/boss/lords/queen.ts.
@@ -1183,6 +1201,12 @@ export interface HazardMark {
    * the maker with the mark at the lock and not moved after. The scene hands it on from the tell's first
    * tick (src/contracts/world.ts, WorldItem.part, `wide`). Absent on every other mark: frontStrays of
    * marks.ts names a beam's mark without it and another word's mark with it.
+   * The fan that can hold a beam (the marks' painter's guard, his MARKS 68; the lead's row of Dec 6, 2026,
+   * 12:49 PM MT): the breadth is under the fan's rOuter (a beam is longer than it is broad), and the fan
+   * is narrower than a half turn (a half angle over nought and under a quarter turn) and begins at its
+   * point. Where one of the three fails the painter paints the cone as without the word, which would not
+   * cover the print, so frontStrays names such a mark from the tell's first tick: no card may carry the
+   * word there.
    */
   wide?: number;
 }
@@ -1403,6 +1427,13 @@ export interface Hazard {
    * hurts, is told, is spent and ends as a hazard of its own (`group`, `again`, `clip` and `mark` say what
    * they said). It is for the picture alone: the scene and the painters may draw the pieces as one thing.
    * The ONE reading is thingOf and piecesOf of pieces.ts; the guard is pieceStrays there.
+   * THE JOINTS (the scene builder's ask of 1:00 PM MT, the lead's yes of 1:04 PM MT; the second boss
+   * roles' builder's word of 1:03 PM MT on his maker): where the pieces have two ends (a capsule, a box:
+   * pieceEndsOf of pieces.ts) the first end of each piece lies on the last end of the piece before it, to
+   * a rounding, while both are in their tell: the told thing is one unbroken middle line, and a length
+   * along it is a true length (piecePathOf of pieces.ts gives the raw list; the picture's seam carries
+   * the path, src/contracts/world.ts, WorldItem.boltPath). From the tick a piece is live its maker may
+   * write its shape anew each tick (the part flown on that tick), so a live piece is not asked.
    * PICK (the lead's mail of Dec 6, 2026, 12:29 PM MT, "a piece of the one drawn thing whose first piece
    * has this id, laid first piece first"; the plan is silent, game-plan/ENEMIES-lords.md l.31 asks only
    * that a card marks its danger): the first piece may say its own id or say none, and reads the same;
