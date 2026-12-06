@@ -313,6 +313,74 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
     expect(first).toEqual({ lands: showings, lid: showings });
   }, G2_READS_FILES_MS);
 
+  // The lead's row (3) of Dec 6, 2026, 8:38 and 8:45 AM MT: "the peak's cards lifted together clear of the chest,
+  // no card out of its window, no word smaller, red first (0 of 120 showings over half)".
+  it('CLEAR OF THE CHEST: in no showing do the cards cover more than the half of the chest; no card leaves its window, lies over another thing or writes a word smaller to get there', () => {
+    const sim = opened();
+    const all = carried(SCREEN);
+    const most = Math.max(...counts());
+    const [covered, faults, lifted] = [[] as string[], [] as string[], [] as string[]];
+    let [showings, peaks] = [0, 0];
+    const rect = (el: LayoutElement) => ({ x0: box(el)[X]!, y0: box(el)[Y]!, x1: right(el), y1: bottom(el) });
+    const meet = (a: LayoutElement, b: LayoutElement): boolean => across(a, b) && box(a)[Y]! < bottom(b) - NEAR && box(b)[Y]! < bottom(a) - NEAR;
+    const wordsOf = (el: LayoutElement): LayoutElement[] => { const out: LayoutElement[] = []; find([el], (d) => { if (d.text_key !== undefined || d.name_id !== undefined) out.push(d); return false; }); return out; };
+    for (const family of FAMILIES) for (const size of TEXT_SIZES) {
+      const own = all.filter((c) => c.family === family && c.size === size);
+      const fileOf = (moment: string): LayoutFile | null => own.find((c) => c.moment === moment)?.file ?? null;
+      for (const n of counts()) for (const way of WAYS) {
+        const { state, overlay } = chestOfCount(sim, n);
+        if (way === PAYS_GOLD && (n <= FIRST || n >= most)) continue;
+        endsOn(state, overlay, way);
+        showings++;
+        const at = `${family}${size || ' at Text 100'}, a chest of ${n}, ${way}`;
+        const peak = showMoment('peak', overlay);
+        const moments = [...new Set([...BEFORE_PEAK.map((part) => showMoment(part, overlay)), peak, summaryMoment(state, overlay)])];
+        let worst = { share: 0, moment: '' };
+        for (const c of moments.flatMap((moment) => own.filter((f) => f.moment === moment))) {
+          const elements = structuredClone(c.file.elements);
+          const rows = rewardRows(elements);
+          bind(elements, { screen: SCREEN, state: structuredClone(state), ui: freshRunUi(), file: c.file, sibling: fileOf });
+          const chest = chestsOf(elements)[0]?.el ?? null;
+          const share = chest === null ? 0 : hiddenShare(elements, chest);
+          if (share > worst.share) worst = { share, moment: c.moment };
+          if (c.moment !== peak) continue;
+          // The peak's cards: in the window, over nothing but the chest, their words as large as the file writes them.
+          peaks++;
+          const cards = rows.filter((row) => row.hidden !== true);
+          const tops = cards.map((row) => elements.find((top) => find([top], (d) => d === row) !== null)!);
+          // The window in the layout's units: the widest thing of the file, its field.
+          const field = [...elements].sort((p, q) => box(q)[W]! * box(q)[H]! - box(p)[W]! * box(p)[H]!)[0]!;
+          cards.forEach((card, i) => {
+            const top = tops[i]!;
+            const r = rect(top);
+            const whole = rect(field);
+            if (r.x0 < whole.x0 - NEAR || r.y0 < whole.y0 - NEAR || r.x1 > whole.x1 + NEAR || r.y1 > whole.y1 + NEAR) faults.push(`${at}: ${top.name} [${box(top).join(',')}] leaves its window [${box(field).join(',')}]`);
+            // What fills the window (the field, its dim) lies under everything; the chest is the one thing a card may lie over.
+            for (const other of elements) {
+              if (other === top || other === chest || other.hidden === true || other.box === undefined) continue;
+              if (box(other)[W]! >= box(field)[W]! - NEAR && box(other)[H]! >= box(field)[H]! - NEAR) continue;
+              if (meet(top, other)) faults.push(`${at}: ${top.name} [${box(top).join(',')}] lies over ${other.name} [${box(other).join(',')}]`);
+            }
+            const was = find(c.file.elements, (d) => d.name === card.name);
+            const sizes = (el: LayoutElement | null): string => (el === null ? '' : wordsOf(el).map((d) => `${d.name} ${d.size ?? ''}`).sort().join('; '));
+            if (was === null || box(card)[W]! < box(was)[W]! - NEAR) faults.push(`${at}: ${card.name} is narrower than its file has it`);
+            const [now, then] = [sizes(card).split('; '), new Set(sizes(was).split('; '))];
+            for (const word of now) if (was !== null && find([was], (d) => d.name === word.replace(/ [^ ]*$/, '')) !== null && !then.has(word)) faults.push(`${at}: ${card.name}: ${word} is not the size its file writes`);
+            const stood = was === null ? 0 : box(elements.find((el) => find([el], (d) => d === card) !== null)!)[Y]! - box(c.file.elements.find((el) => find([el], (d) => d === was) !== null)!)[Y]!;
+            if (Math.abs(stood) > NEAR) lifted.push(`${family}${size || ' at Text 100'} ${c.moment} ${top.name}: ${stood}`);
+          });
+        }
+        if (worst.share > HALF + NEAR) covered.push(`${at}: ${worst.moment} ${Math.round(worst.share * PERCENT)}%`);
+      }
+    }
+    const once = (list: string[]): string[] => [...new Set(list)];
+    console.log(`clear of the chest: ${showings} showings, ${peaks} peaks bound; more than the half of the chest under the cards in ${covered.length} showings\n  ${covered.join('\n  ')}`);
+    console.log(`clear of the chest: cards that stand higher or lower than their file has them (${once(lifted).length}):\n  ${once(lifted).join('\n  ')}`);
+    console.log(`clear of the chest: ${once(faults).length} faults of the cards\n  ${once(faults).slice(0, 12).join('\n  ')}`);
+    expect(covered, covered.slice(0, 8).join('\n')).toEqual([]);
+    expect(once(faults), once(faults).slice(0, 8).join('\n')).toEqual([]);
+  }, G2_READS_FILES_MS);
+
   it('UNDER THE CARDS, AND NONE ADDED: the chest is drawn before every card of its file, and a file that holds no chest is given none', () => {
     const faults: string[] = [];
     let none = 0;
