@@ -2,6 +2,28 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## T53, THE SECOND HEAD trial/t53 bb603347: my list; and the two snags, a KNOWN DIFFERENCE as ruled (Dec 6, 2026, 3:40 PM MT, clock read)
+
+The lead's order of 3:35 PM. The head: bb6033471442e706363891b0ad43d649b8ea8364, fetched by its full sha,
+checked out detached, nothing written on it, tree clean before and after, my branch checked out again.
+MEASURED, alone on this machine, niced, one after the other, 3:35:40 to 3:39:52 PM:
+- npx tsc --noEmit: exit 0.
+- MY LIST (tests/sim/enemies tests/sim/contract tests/sim/rider/walls-clip.test.ts
+  tests/sim/boss/elites-t0.test.ts tests/engine-math.test.ts tests/no-clock.test.ts): 258 files passed,
+  6,059 passed, 0 failed, 1 skipped (234.30 s). The same counts as on the first head 1d699623.
+NOT RUN on this head by me: everything else (the director's folder, the start value 1.00, the build, the
+whole npm test, the stored and judged rides' own tests outside my list). Disk 4.7 GB free before the
+fetch, 4.4 GB after the fetch and the checkout, 4.7G after the run with my branch checked out again.
+
+KNOWN DIFFERENCE, RULED by the lead at 3:09 PM ("the plan rules where it speaks"; no code moves):
+- the ELITE's snag stays as game-plan/ENEMIES-elites.md l.111 says: "no overlap with walls or other snags
+  ... if unavailable, the lunge brakes cleanly with no snag" (src/sim/enemies/elites/play.ts, seedPatch):
+  LEFT OUT at a wall;
+- the REGULAR's snag is LAID AND CLIPPED (the lead's ruling of 12:05 PM, where the plan is silent:
+  game-plan/ENEMIES-behaviours.md l.539 and l.540; BRIAR 1 8520c454 on agent/elites-briar, for the round
+  after T53). Its anchor in a wall is moved before the lock and never a locked mark (l.519): yes, as read;
+  a NAMED PICK until a ride of the real loop on a walled level of Land 2 holds it.
+
 ## T53, THE FIRST HEAD trial/t53 1d699623: my list and, in D's place, the enemies and the director at both start values (Dec 6, 2026, 3:08 PM MT, clock read)
 
 The lead's order of 2:41 PM. The head: 1d69962390fcda9e4e4d4a4ccc46800800ee3726, fetched by its full sha,
