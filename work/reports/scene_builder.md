@@ -3,6 +3,64 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## T51 HAND-IN: rev 3 over main 06f459f6 and the contract's c0122670; the numbers cut under a screen; the bar's clip both ways (Dec 6, 2026, 4:16 AM MT by my clock)
+
+Branch `agent/scene-line-wall`, HEAD `8539ed56f590dc9f90780f55663b13df029569a7`. It holds main 06f459f606e86668a4520d2e1f8d8023a53359e4 by the merge 247ffdac and the contract's T51 head c01226708c6fbcbedde59e87f0283aa4197ed1d3 by the merge 3e78fa30 (the lead's mails of 3:29 and 3:48 AM). MANIFEST moved by the merge of main alone, not by me.
+
+### What it holds over rev 3 (faab4bd0, held for T51 at 3:15 AM)
+
+1. THE MEASURING ASKS KEEP NO MEMORY (the lead's 3:15 AM, point 3), f4056d2d: `tests/scenes/level/measure-no-memory.test.ts`. One stored ride drawn twice, first with every measuring ask of a body's painter refused, then with every one passed on; the two draw lists are equal step for step. GREEN. MEASURED before the merge (`MEASURE_SAY=1 npx vitest run tests/scenes/level/measure-no-memory.test.ts`, alone, 3:17 to 3:20 AM, 160 s): 41,825 steps, 6,302,215 parts laid in each drawing, 70,425 bars, 29,200 measuring asks; looks asked of: boar raider (elite), gargoyle hound (elite), giant boar raider, ironclad captain (named elite), siege breaker ogre (boss); 10 looks painted. Its limit is a named 900,000 ms. After the merge the ride is the one stored anew on the T50 trial (41,833 steps) and the test is green in the whole of tests/scenes below.
+2. THE BAR'S CLIP, BOTH WAYS (the lead's 3:15 AM, point 2), 8c30fcdf: `src/scenes/level/dev/bar-clip.mjs`, the dev page's doors `barClipTo`, `barClipStep`, `barClipFollow`, `barHeld`, and the model's switch `barHeldDev` (false as made, held by a line of bar-over-body.test.ts; no setting, no flag of the game). The clips are below. None is committed.
+3. THE FIELD'S NUMBERS ARE CUT AT THE STEP A SCREEN OPENS THAT HALTS THE FIELD (the lead's 3:02 AM, row 2). THE ROW STANDS: red 035b6c53, cure 8b4bb851.
+   - RED, MEASURED on the stored ride of land 1 as stored (`NUMBERS_SAY=1 npx vitest run tests/scenes/level/numbers-cut.test.ts` on 035b6c53): a number of the field was listed on 261 of 483 steps under the Level Up hand (the first at step 7,310), 98 of 126 under a chest's reveal, 11 of 63 under its evolve or fuse choice, 41 of 126 under its summary. The hand opened over standing numbers 12 times, the chest 5 times.
+   - CURE (`numbersCut` in model.ts): while `state.run.overlay` or `state.run.pause` stands, the numbers are dropped in tick() (those of the steps before and of the opening step's own hits) and none is listed in list() (a state the scene was not ticked with too). Every other mark runs its length as before; nothing comes back when the field goes on; a new number runs whole.
+   - GREEN, MEASURED on 8b4bb851: 0 of 483, 0 of 126, 0 of 63, 0 of 126; the field itself shows a number on 24,349 of 41,035 steps. On the demo state: the hand, the hand with its Banish prompt, the chest's three stages, the Revive prompt, and Pause in its four stages, each in three ways (opens over numbers; opens and closes within their life; the opening step's own hits).
+   - NOT HELD, and why: the lost-controller prompt and the evolution's reveal are the app's own layers; the state carries no word of them, so the scene cannot see them (A NEED: a word of the state, or the app cuts by its own door). The lost-controller prompt is the apps builder's row (the lead's 3:15, point 4).
+4. A STORED RIDE IS MADE AGAIN AT THE VIEW IT WAS RECORDED AT (`tests/scenes/level/stored-ride.ts`), found at the merge: the rides stored anew on the T50 trial begin at the data's 0.75, and a ride's file carries no word of its view. My three ride tests laid the ride at no view by name; on the new main that is another ride (2,310 steps under one Level Up hand). The helper reads the view from the ride itself: the ride as stored where the rules' checkpoint of its start is the file's; else the row of `field_zoom_start_choices` that alone makes the file's next checkpoints (tick, world tick, cause). MEASURED: the four stored rides read 0.75 as the data stands (as stored) and 0.75 again with 1.00 laid over the data. `marks-under-rider.test.ts` reads its rides by the same helper (8539ed56): its two reds at a laid-over view, known since T50, are cured (MEASURED below).
+5. THE BAR ON THE RIDE AS STORED (44129d6c): the view widens step by step from step 1,240 for a long while, so the test now reads every step against one rest (the bar's rest is one length of the ground at every view) and a stunned or frozen body does not count as walking. MEASURED (`BAR_SAY=1 npx vitest run tests/scenes/level/bar-over-body.test.ts`): the Ironclad Captain (body 292) 8,363 steps, walking the mark stands 9.1 to 39.3 px over him, nearest of all steps 3.7 px, off its rest on 290 steps, the most 51.9 px at step 6,626 (STATED: the closer view makes a lift more pixels; the 41.1 px of rev 3 was read at no view); the Boar Raider (body 672) 4,241 steps, 8.0 to 42.6 px, off its rest on 60 steps, all of them while he is FROZEN: the ice of a Freeze is drawn over him and the bar stands 31.7 px higher, clear of the ice. That is the working way's own reading (never on the body as drawn); it is named here because it is a lift outside a card's pose, for the lead's look with the clip.
+
+### The clips (the lead's 3:15 AM, point 2): MEASURED by the script, which PROVES of the drawn pixels that the two halves differ
+
+Left half: the game's way (the bar lifted only in a raised pose), marked by a white square. Right half: the other way (the bar never lifted). The band under each half says the act: grey none, yellow tell, red strike, blue recover. A frame a tick, 60 frames a second: true speed. Made from the tree before the merge with `field_zoom_start` 0.75 laid (now the data's own value); the names say main 054cb0ea and view075. Under 3,000,000 B each; none committed.
+
+| | wide (computer, closer view) | upright phone |
+|---|---|---|
+| file | `bar-clip-wide-view075-main-054cb0ea.mp4` | `bar-clip-phoneUpright-view075-main-054cb0ea.mp4` |
+| bytes | 2,564,180 | 2,140,992 |
+| sha256 | 743b733bf7f813d368d7047ee2da8114adb0c37926cc88a0b86e2e673998a25b | e4c88529ffd58c6258ebf90c51f6f18254a1ffc0c079e74224e8d1b3cf5b52f1 |
+| picture | 988x500, 94.71 px to L | 1248x630, 119.78 px to L |
+| ride | seed 1, body 103, the tell at tick 9,736 | seed 1, `--edge 6`, body 92, the tell at tick 5,508 |
+| frames | 272 (4.53 s): none 89, tell 54, strike 12, recover 27, none 90 | the same acts |
+| the halves differ | in 6 of 272 frames (ticks 9,793 to 9,798: the strike's first 6); 0 frames of no act | in 6 frames (ticks 5,565 to 5,570) |
+| the lift, read from the picture | 26, 25, 23, then 48, 47, 46 px | 33, 32, 30, then 62, 61, 59 px |
+
+WHAT I SEE, plainly. In the game's way the bar stands clear over the sword's tip through the strike. In the other way the sword's tip crosses the bar for those 6 frames. The lift lasts 6 frames (a tenth of a second), goes up in two steps and falls back at once: at true speed it reads as a twitch of the bar, and it does draw the eye for that instant. Through the whole tell (the sword behind his head) nothing differs. FAULTS: the phone clip needed `--edge 6` (at 9 no tell began inside the window); the clips are of one card, the Shield-Wall Rally, and say nothing of the ice (point 5).
+
+The three stills (rev 3, main 054cb0ea, the 400-percent crops): `captain-bar-t5420-wide-400-main-054cb0ea.png` (41c47cff…67f6: walking, the bar at its nearest walking gap), `captain-bar-t7462-…` (37a93c10…6c25: walking, at its farthest), `captain-bar-t5819-…` (b8310ed3…ab37: the Rally's strike, lifted 41 px).
+
+### MEASURED on 8539ed56 (alone; nothing beside the runs but the writing of this file)
+
+- `npx tsc --noEmit -p .`: 0.
+- AS THE DATA STANDS (`field_zoom_start` 0.75): tests/scenes whole and the quick list in ONE run (`nice -n 15 npx vitest run tests/scenes` and the quick list's paths, with tests/sim/contract/shape-show.test.ts), on 44129d6c, 3:56:40 to 4:06:53 AM: 385 files, 6,565 passed, 0 failed, 3 expected fail, 53 skipped; 611.86 s.
+- After that run ONE test file changed and no src (marks-under-rider.test.ts, 8539ed56). It was run alone as the data stands, 4:12:35 to 4:15:06 AM: 1 file, 7 passed, 0 failed; 149.18 s.
+- WITH `field_zoom_start` 1.00 LAID over src/data/settings.json (committed nowhere, put back by `git checkout`), on 8539ed56, tests/scenes whole, 4:07:35 to 4:12:15 AM: 159 files, 844 passed, 0 failed, 0 skipped; 278.20 s. The two reds of marks-under-rider at a laid-over view, known since T50, are gone.
+- A RED OF MINE ON THE WAY, cured before this sha: the whole of tests/scenes on 8b4bb851 (3:45:10 to 3:50:21 AM) had 1 failed, 843 passed: bar-over-body on the ride as stored (it grouped the steps by the view, and the view widens every step). Cured in 44129d6c (point 5).
+- `npm run build`: 0 (4:15 AM): dist/ holds 3,734 files, 140,019,401 B; paths not relative 0; outside addresses 0.
+- NOT RUN: the whole `npm test`; the page's measure (tests/app/page-check.mjs); no ride of the bots.
+- Free disk 3,472 MB (`df -m /home/user`). It was 2,236 MB after the merge's fetch; I deleted the checked-out copy of assets-src in my own report worktree under /tmp (a working copy, nothing committed, no file another seat reads).
+
+The whole `npm test` is NOT RUN (the lead's ruling of 3:31 AM).
+
+### PICKS (207 of mine by `node tools/picks.mjs`; work/PICKS.md put back). New in this hand-in
+
+1. `src/scenes/level/model.ts`, `numbersCut`: every screen of the rules and Pause halt the field; the window rule's freeze does not; a number cut does not come back (exact-rules.md l.193).
+2. `tests/scenes/level/stored-ride.ts`: a stored ride's view is read from its checkpoints (exact-rules.md l.193).
+3. Question 6 as before (the working way: the bar lifted only in a raised pose); the lead rules it on the clips.
+
+### NOT DONE
+
+The Pyre Nova ring on the ground; the Rune Stones' two lines; the reading of WeaponShape.show (merged, not read by the scene); Hazard.mouth and flown; row (e) of land 2, the window's dark under the bodies: NOTHING TO BUILD IN T51, by the floors builder's answer of 3:58 AM (STATED by him: no item, painter, layer or look value of the game draws it; land 2 is in no pack and on no list; the one picture is his mock by script, where the dark is laid last over the bodies, the order the lead ruled against at 3:17 AM). Agreed between us: the dark is fixed to the WINDOW, over the floor, under every danger mark and every body; when land 2 is back on the list he hands its shape and depth as look values of src/world/floors/look.ts and one paint call, and the red test of the scene's order is mine; the T52 row of 3:48 AM (warnings under the strip or off the window); the stills on the phone and of the Houndmaster; the backlog of rev 2's report.
+
 ## T51 rev 3: the elite's bar a few pixels over his drawn body at every view (Dec 6, 2026, 3:08 AM MT by my clock)
 
 Branch `agent/scene-line-wall`, HEAD `faab4bd031569c7bf9d6a611c91b4f79d317e77e`, over rev 2 (a2024e62, taken 2:10 AM). It holds main 054cb0ea (`git merge-base --is-ancestor`: 0; `git ls-remote` reads main at 054cb0ea at 3:08 AM) and `agent/contract-t51` 6b6654e5 as rev 2 did; no merge in this rev. `src/data/MANIFEST.json` is not moved. Order: the lead's ruling of 12:57 AM point 3, forwarded by the elites builder at 2:10 AM ("the bar sits a few pixels over the top of his drawn body at every view").
