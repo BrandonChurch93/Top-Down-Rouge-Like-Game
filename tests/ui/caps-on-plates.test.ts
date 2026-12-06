@@ -85,6 +85,9 @@ const LINE_FRAMES = new Set((tailPlates as unknown as { lines: string[] }).lines
 const SHADE = new Set((tailPlates as unknown as { shade: string[] }).shade);
 /** The chest's names on such a strip, seen: by window and Text size, how far each is lifted. */
 const shadeLifts: string[] = [];
+/** The words on a tail's line whose tail stands nearer than 2 rows to its plate's inner rim though its capitals could rise and stay on the plate's ground. */
+const nearRim: string[] = [];
+let rimWords = 0;
 let shadeWords = 0;
 /** A piece of the kit that is a plate (a button, a tab, a pill, a strip, a bar's track), by the register's own word; or such a frame. */
 const isPlate = (it: Thing): boolean => it.kind !== 'text' && it.piece !== undefined && (rowOf(COMMITTED, it.piece)?.row.kind === 'plate' || LINE_FRAMES.has(it.piece.part));
@@ -286,6 +289,14 @@ beforeAll(async () => {
         const foot = Math.min(plate.rect.y + plate.rect.height, laid.y + (laid.kind === 'slices' ? laid.height * scale : laid.height)) - (shade ? edge.face[3]! : footIn) * scale;
         if (shade) { shadeWords += 1; if (lift > 0 && Math.ceil(foot - ROW_SHARE - HAIR) - WHOLE_PX - (tailRow + lift) >= CLEAR_PX) shadeLifts.push(`${told} on ${plate.piece.part}: lifted ${lift} px where its tail in the middle keeps ${Math.ceil(foot - ROW_SHARE - HAIR) - WHOLE_PX - (tailRow + lift)} rows to the gold line`); }
         word.line = { clear: Math.ceil(foot - ROW_SHARE - HAIR) - WHOLE_PX - tailRow, over: base - Math.round(caps) - Math.ceil(top - HAIR) };
+        // A TAIL COMES NO NEARER THAN 2 ROWS TO THE INNER RIM: the plate's ground (`face`) as laid, from the first row under its top rim to the last before its foot's.
+        const ground = { top: Math.max(plate.rect.y, laid.y) + edge.face[1]! * scale, foot: Math.min(plate.rect.y + plate.rect.height, laid.y + (laid.kind === 'slices' ? laid.height * scale : laid.height)) - edge.face[3]! * scale };
+        const toRim = Math.ceil(ground.foot - ROW_SHARE - HAIR) - WHOLE_PX - tailRow;
+        const rise = base - Math.round(caps) - Math.ceil(ground.top - HAIR);
+        if (word.judged) {
+          rimWords += 1;
+          if (toRim < CLEAR_PX && rise > 0) nearRim.push(`${told} on ${plate.piece.part}: its tail ${toRim} rows from the inner rim, and ${rise} rows of the ground over its capitals`);
+        }
       }
       // A LIT PLATE AND ITS EMPTY TWIN: a word on a piece that is no plate, of the size and in the box of a marked word on a plate of the kit of that size, is marked and stands on that word's line.
       for (const { item, plate, told } of offPlates) {
@@ -447,6 +458,12 @@ describe('a word is set up and down by its capitals only where it stands alone i
     expect(evenRows).toBeGreaterThan(shapes.size);
     expect([...named].sort()).toEqual([...NAMED].sort());
     expect(told(uneven)).toEqual(told([]));
+  }, CAPS_MS);
+
+  it('A TAIL COMES NO NEARER THAN 2 ROWS TO THE INNER RIM (the lead\'s ruling of 4:09 AM MT; his ruling (B) of 10:35 AM MT on the sixth reader\'s sixteenth table, the boss name on the computer: "T52\'s row stays", the base one row higher than main\'s and 2 clear rows under the tail): on a plate too low for its letters too, a word on a tail\'s line keeps 2 rows of the plate\'s ground under its tail wherever its capitals can rise and stay on that ground', () => {
+    console.log(`caps-on-plates: words on a tail's line, by the inner rim: ${rimWords}; nearer than 2 rows to it with room to rise: ${nearRim.length}`);
+    expect(rimWords).toBeGreaterThan(0);
+    expect(told(nearRim)).toEqual(told([]));
   }, CAPS_MS);
 
   it('NOTHING WORSE THAN MAIN on a plate too low for its letters: a tail short of its 2 clear rows hangs no lower than on the line main draws the word on', () => {
