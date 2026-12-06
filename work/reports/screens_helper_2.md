@@ -6,6 +6,55 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 THE LONGBOW ASLANT, ONE SHEET, NOTHING WIRED; and the tile at Text 125 and 150 (Dec 6, 2026, 3:51 PM MT)
+
+The lead's word of 3:24 PM MT: "ONE SHEET FIRST [...]: the Longbow laid aslant, corner to corner, in the square
+tile of both phones (the way the picture of the Greatsword points), beside as built, at true size; nothing wired
+before my look. [...] With that sheet: Text 125 and 150 on the computer and the upright phone." This head adds
+this section only: no source and no test moved, 15eb60d7 stays the hand-in of the picture's field as listed.
+
+THE SHEET (scratch, `/tmp/one/tile/sheet-aslant.jpg`, mailed, not committed): a phone a band; three stills of
+each, whole and small, and under them the first tiles of each at their own pixels: AS BUILT (ed37c590c, the bow
+standing), ASLANT AS LONG AS STANDING, ASLANT 1.2 TIMES AS LONG. Made by a scratch edit of `layFields` in a room
+not broader than high, built to /tmp and taken back (`cmp` of chest.ts with the built one: the same); the five
+rewards are SET BY THE PROBE on the open chest's places, as on the sheets of 3:18 PM.
+- The script PROVES every two stills of a window differ and that what differs lies in the cut shown (STATED, the
+  script's own figures, no test holds them): upright phone 1494, 1849, 1474 px; sideways phone 1489, 1865, 1490
+  px; every box of what differs is the Longbow's tile alone.
+- THE TURN needs no number typed: the half of a quarter turn less the lean of the file's own diagonal (the bow
+  runs corner to corner in its file, 228 x 432, so 45 less 27.8 = 17.2 degrees clockwise). It points then as the
+  Greatsword's picture does, hilt low and left.
+- THE SIZE: "as long as standing" is the picture as large as today, turned. "1.2 times" is a number TYPED IN THE
+  SCRATCH: the bow's ink turned is about 345 x 348 of the file's 432 (my probe with PIL, STATED), so it may be up
+  to 1.24 times as long before its ink passes the room; the file's box turned is 480 high, only its bare corners
+  pass. A wired 1.2 asks the ink's shape of the data (the view `itemPictureSize` I asked of the data's builder,
+  or a pick of the data); the binder knows the file's breadth and height only.
+MY LIST OF FAULTS on the sheet:
+ a. As long as standing, the bow is no larger than today: it leans, and stays a sliver. At 1.2 it fills the tile
+    as the Greatsword does.
+ b. Of the 56 pictures of public/assets/items the Longbow is the one weapon over the data's measure (1.895
+    against 1.5; the Hourglass and the Reliquary are relics): the rule would touch one picture today (STATED, a
+    look of mine with PIL). A tall picture that stands straight in its file would want another turn than this one.
+ c. In a window that cuts it stands, as the lying one does (the composer cuts a turned item by its upright box).
+
+THE TILE AT TEXT 125 AND 150 (`/tmp/one/tile/sheet-text-wide.jpg`, `sheet-text-phoneUpright.jpg`, mailed, not
+committed; the build of ed37c590c; the script proves every two sizes of a window differ: computer 30.56, 35.91,
+33.98 %; upright phone 23.90, 26.69, 23.92 %, STATED). Against the build before the field (e94942f1) at the same
+sizes the stills differ ONLY inside the pictures' fields (computer 125: 3.69 %, box y 338 to 441; 150: 5.58 %, y
+338 to 487; upright phone 125: 1.70 %, 150: 1.69 %, box x 70 to 217; STATED, my probe): so everything below but
+the field itself and the lying bow was there before this row.
+ 1. Computer, Text 125: five cards; the field is low and broad, the Longbow lies in it; the other pictures are
+    small in the low field.
+ 2. Computer, Text 150: three cards in a window that cuts, a bar at its right; the Longbow STANDS, small (the
+    listed fault of 3:24 PM). The HUD's weapon slots, drawn at 100 and 125, are NOT DRAWN at 150 (cause UNKNOWN,
+    not looked into, not my folder).
+ 3. Upright phone, Text 125 and 150: the chest's picture is not drawn (at 100 it stands under the list). The tile
+    keeps its size while the words grow.
+ 4. Upright phone, Text 150: the Reliquary's figures stand a bare line under its name; a bare band under the last
+    row; "Plague Mire" in two lines; the rank's chip close to the name.
+NOT SHOT: the iPad and the sideways phone at 125 and 150; the fan at the peak (the app gives the probe no fact of
+the show; taken as unshot by the lead).
+
 ### G2 THE PICTURE'S FIELD OF THE CHEST'S CARD, and two things of the afternoon (Dec 6, 2026, 3:18 PM MT)
 
 The lead's row of 1:04 PM MT: "the tile (the element item picture tile of src/ui/layouts/chest/*.json, a flat fill
