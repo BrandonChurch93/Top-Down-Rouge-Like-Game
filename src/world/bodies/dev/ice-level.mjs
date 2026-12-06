@@ -9,7 +9,7 @@
 // a health mark; `danger`, a painted body whose place lies in a mark of danger on the ground that still warns;
 // and draws that tick with the body shown frozen in a COPY of the state (dev.ts, standIn; the rules stop a
 // frozen body's marks where they stand: game-plan/BALANCE-build.md l.94, LR80). The run's state is not touched.
-//   node src/world/bodies/dev/ice-level.mjs --seed <seed> [--from 30] [--within 600] [--out out/work/bodies] [--parts <part>,<part>] [--wants elite,danger,line]
+//   node src/world/bodies/dev/ice-level.mjs --seed <seed> [--from 30] [--within 600] [--out out/work/bodies] [--parts <part>,<part>] [--wants elite,danger,line] [--game]
 // `--wants line`: a body the border of a warning mark crosses (dev.ts, rideToTell), for the baked edge's proof.
 // `--parts`: the body ridden to is of one of these parts alone (the baked edge's proof: a body whose edge is baked).
 // The tick is drawn as the game would draw it (`game`), with no Freeze at all (`thawed`), and with one thing
@@ -53,6 +53,7 @@ const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 const stills = [];
 let failed = false;
 let marks = null;
+let game = null;
 try {
   mkdirSync(at(OUT), { recursive: true });
   await server.listen();
@@ -74,6 +75,8 @@ try {
     await page.evaluate(() => window.bodiesDev.load());
     // the game's own floor and its own marks, as the app's `install` names them
     marks = await page.evaluate(() => { window.bodiesDev.floorOn(); return window.bodiesDev.marksOn(); });
+    // `--game`: the knight, his weapons, the effects and the great bodies by the game's own painters too (dev.ts, gameOn)
+    if (a.game) game = await page.evaluate(() => window.bodiesDev.gameOn());
     for (const want of WANTS) {
       await page.evaluate(([s, r]) => { window.bodiesDev.ride('meet'); window.bodiesDev.startRun(r, s, true); }, [seed, row]);
       await page.evaluate((sec) => { window.bodiesDev.rideTo(sec); window.bodiesDev.paint('on'); }, from);
@@ -96,7 +99,7 @@ try {
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
   const dirty = spawnSync('git', ['status', '--porcelain', '--', 'src', 'assets-src', 'pipeline/art/pack.mjs'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
   const bakedParts = readdirSync(at('assets-src')).filter((p) => existsSync(at(`assets-src/${p}/part.json`)) && JSON.parse(readFileSync(at(`assets-src/${p}/part.json`), 'utf8')).edge === 'baked').sort();
-  writeFileSync(at(`${OUT}/ICE-LEVEL.json`), JSON.stringify({ tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, bakedParts, wants: WANTS, only: ONLY, browser: version, drawing, seed, from, within, windows: WINDOWS, freeze: 'a stand-in of the page, in a copy of the state handed to the scene for the picture; the run is not touched', marks, stills }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/ICE-LEVEL.json`), JSON.stringify({ tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, bakedParts, wants: WANTS, only: ONLY, game, browser: version, drawing, seed, from, within, windows: WINDOWS, freeze: 'a stand-in of the page, in a copy of the state handed to the scene for the picture; the run is not touched', marks, stills }, null, 2) + '\n');
   console.log(`bodies ice level: ${version}, ${drawing}; marks: ${JSON.stringify(marks)}`);
 } finally {
   await browser.close();

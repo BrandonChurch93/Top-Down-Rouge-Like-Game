@@ -86,6 +86,17 @@ def ledger(way, only=()):
     print(f'WROTE {os.path.relpath(path, ROOT)}: ' + '; '.join(f'{p} {v["groupMB"]} MB as sheets, {v["framesMB"]} of frames, {v["frames"]} frames ({v["edgeFrames"]} edge)' for p, v in parts.items()) + f'; LA1 {out["la1MB"]} MB; the peak {peak["MB"]} MB')
 
 
+def tree_line(said):
+    """A run's own line of its tree, short: the sha, and where files of the working tree were not that tree's, how many and in which folders."""
+    mark = ', with these files not of that tree: '
+    if mark not in said:
+        return said
+    sha, files = said.split(mark)
+    files = files.split(', ')
+    folders = sorted({'/'.join(f.split('/')[:2]) for f in files})
+    return f'{sha}, with {len(files)} files of the working tree not of that tree, in {len(folders)} folders (the bake taken back by bake.py --undo: {", ".join(f.split("/")[-1] for f in folders)})'
+
+
 def boxes(black, cells):
     """Each cell's box of paint on a strip drawn on flat black: (x0, y0, x1, y1) in the strip, or None."""
     a = np.asarray(black.convert('RGB')).sum(-1) > 0
@@ -195,7 +206,7 @@ def main(args):
 
         px = {w: next(s['pxPerL'] for s in said['two']['stills'] if s['window'] == w) for w in said['two']['windows']}
         legend = [
-            f'MADE BY assets-src/body-common/baked-proof.py from the stills of src/world/bodies/dev/baked-still.mjs (the game\'s own painter and the pack made of each tree\'s sources; seed {said["two"]["seed"]}; {said["two"]["browser"]}). TWO-LAYERED: the tree {said["two"]["tree"]}. BAKED: the tree {said["baked"]["tree"]}. Both hold main {opt["main"]}.',
+            f'MADE BY assets-src/body-common/baked-proof.py from the stills of src/world/bodies/dev/baked-still.mjs (the game\'s own painter and the pack made of each tree\'s sources; seed {said["two"]["seed"]}; {said["two"]["browser"]}). TWO-LAYERED: the tree {tree_line(said["two"]["tree"])}. BAKED: the tree {tree_line(said["baked"]["tree"])}. Both hold main {opt["main"]}.',
             'EACH PAIR: left the body as today (its key, then its dark edge, a frame of its own), right the same body with the edge baked into the key (one frame). Both by the same painter\'s rules; the floor is land 1\'s painted floor as the game\'s window draws it, cut at its palest and its darkest place. ' + ', '.join(f'{WINDOW_WORDS.get(w, w)} at {v:.1f} px a L' for w, v in px.items()) + '. The 300 percent is the page\'s nearest pixel.',
             'MEASURED, the megabytes: ' + '; '.join(mbs) + '. ' + peaks,
             f'MEASURED, the differences (on the stills at 100 percent, in each body\'s box): {len(pairs) - same} of {len(pairs)} pairs differ, both windows together (every pair is in baked-edge.json). Under each pair: the pixels that differ at all, those that differ by more than 15 of 255, and the most any channel differs.',
@@ -257,10 +268,10 @@ def main(args):
         print(f'  {p["part"]} {p["moment"]}, {p["window"]}, {p["floor"]}: {p["pxDiffer"]} of {p["px"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}')
 
 
-LEVEL_WANT = {'elite': 'AN ELITE WITH ITS RIM AND ITS HEALTH MARK', 'line': 'A BODY THE PALE LINE OF A WARNING MARK CROSSES', 'danger': 'A BODY STANDING IN A WARNING MARK OF DANGER'}
+LEVEL_WANT = {'elite': 'AN ELITE WITH ITS RIM AND ITS HEALTH MARK', 'line': 'A BODY THE LINE OF A WARNING MARK CROSSES', 'danger': 'A BODY STANDING IN A WARNING MARK OF DANGER'}
 LEVEL_WHAT = {'thawed': 'as the rules have it at that tick', 'game': 'the same tick, the body shown frozen (a stand-in of the page): the veil of ice over it'}
 # the sheet's own: half the side of the cut about the body, in lengths of the level at the still's own px a L
-LEVEL_HALF_L = 1.25
+LEVEL_HALF_L = 1.0
 
 
 def level(args):
@@ -269,7 +280,7 @@ def level(args):
         if k not in opt:
             raise SystemExit(__doc__)
     said = {w: json.load(open(os.path.join(opt[w], 'ICE-LEVEL.json'))) for w in ('two', 'baked')}
-    for k in ('seed', 'windows', 'wants', 'only', 'from', 'within'):
+    for k in ('seed', 'windows', 'wants', 'only', 'from', 'within', 'game'):
         if said['two'][k] != said['baked'][k]:
             raise SystemExit(f'the two runs are not of one {k}: {said["two"][k]} and {said["baked"][k]}')
     by = {w: {(s['window'], s['want'], s['what']): s for s in said[w]['stills']} for w in ('two', 'baked')}
@@ -330,8 +341,9 @@ def level(args):
         side = max(p['cut']['two'].width for p in ps)
         WIDTH = max(2 * (2 * side * Z + GAP) + 2 * GAP + 2 * PAD, 1500)
         legend = [
-            f'MADE BY assets-src/body-common/baked-proof.py level from the stills of src/world/bodies/dev/ice-level.mjs: THE REAL LEVEL of land 1, the game\'s own painted floor, its own marks of danger and of health, the rules riding seed {said["two"]["seed"]} with the page\'s rider; {said["two"]["browser"]}. TWO-LAYERED: the tree {said["two"]["tree"]}. BAKED: the tree {said["baked"]["tree"]}. One seed gives one tick and one body in both runs (held by the script).',
-            f'EACH PAIR: left the body as today (its key, then its dark edge, a frame of its own), right the same body at the same tick with the edge baked into its key (one frame). Cut about the body, {2 * LEVEL_HALF_L:g} lengths of the level a side, at {WINDOW_WORDS.get(window, window)}, {ps[0]["pxPerL"]:.2f} px a L (the level\'s closer start). Above at {Z * 100} percent (this script\'s enlargement, nearest pixel), under it the same at 100 percent.',
+            f'MADE BY assets-src/body-common/baked-proof.py level from the stills of src/world/bodies/dev/ice-level.mjs: THE REAL LEVEL of land 1, the game\'s own painted floor, its own marks of danger and of health, the rules riding seed {said["two"]["seed"]} with the page\'s rider; {said["two"]["browser"]}. TWO-LAYERED: the tree {tree_line(said["two"]["tree"])}. BAKED: the tree {tree_line(said["baked"]["tree"])}. One seed gives one tick and one body in both runs (held by the script).',
+            f'EACH PAIR: left the body as today (its key, then its dark edge, a frame of its own), right the same body at the same tick with the edge baked into its key (one frame). Cut about the body, {2 * LEVEL_HALF_L:g} lengths of the level a side, at {WINDOW_WORDS.get(window, window)}, at the px a L of the level\'s own view at that tick (said over each row; the view opens from its closer start as the run goes on). Above at {Z * 100} percent (this script\'s enlargement, nearest pixel), under it the same at 100 percent.',
+            ('THE KNIGHT, his weapons, the effects and the great bodies are laid by the game\'s own painters (the app\'s door, named as the app names it).' if said['two'].get('game') else 'THE KNIGHT AND HIS MOUNT, where a cut shows them, are the page\'s own pale stand-in shapes: this page installs the bodies\' painters alone, the game draws the knight\'s own pictures there.'),
             'THE FREEZE IS A STAND-IN: the rules froze no such body well inside the view on this seed, so the page shows the body frozen in a COPY of the state at a tick the rules gave; the run is not touched. The floor, the marks, the rim, the health mark and the veil are the game\'s own drawing.',
             f'MEASURED, the differences in each cut at 100 percent, WORST FIRST: ' + '; '.join(f'{body(p["part"])}{" (elite)" if p["form"] == "elite" else ""}, {LEVEL_WANT[p["want"]].lower()}, {"frozen" if p["what"] == "game" else "not frozen"}: {p["pxDiffer"]} of {p["px"]} px differ, {p["pxOver15"]} over 15, the most {p["most"]}' for p in sorted(ps, key=lambda p: (-p['pxOver15'], -p['most'], -p['pxDiffer']))) + '.',
             'The pictures are generated working pictures, NOT APPROVED. ' + STATUS,
@@ -349,7 +361,7 @@ def level(args):
         for w in wants:
             row = [p for p in ps if p['want'] == w]
             p0 = row[0]
-            d.text((PAD, y), f'{LEVEL_WANT[w]}: the {body(p0["part"])}{" as an elite" if p0["form"] == "elite" else ""}, second {p0["clockS"]:.2f} of the run' + (f'; the mark: {", ".join(p0["marks"])}' if p0['marks'] else ''), font=font, fill=HEAD); y += 30
+            d.text((PAD, y), f'{LEVEL_WANT[w]}: the body ridden to, at the cut\'s middle, is the {body(p0["part"])}{" as an elite" if p0["form"] == "elite" else ""} (others of the level stand about it and over it as they are), second {p0["clockS"]:.2f} of the run, {p0["pxPerL"]:.2f} px a L' + (f'; the mark: {", ".join(p0["marks"])}' if p0['marks'] else ''), font=font, fill=HEAD); y += 30
             x, hmax = PAD, max(p['cut']['two'].height for p in row)
             for p in row:
                 big = {k: v.resize((v.width * Z, v.height * Z), Image.NEAREST) for k, v in p['cut'].items()}
