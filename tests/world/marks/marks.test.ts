@@ -8,7 +8,7 @@ import { casesOf } from '../../../src/scenes/level/table';
 import * as sceneKinds from '../../../src/scenes/level/kinds';
 import { CUT_BEHIND, keptLane, laneOf } from '../../../src/scenes/level/footprint';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
-import { ACCENT_TICKS, COMING, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
+import { ACCENT_TICKS, CHEVRON, COMING, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
 import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, arena, coming, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../../../src/world/bodies/plan';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
@@ -950,12 +950,19 @@ describe('a live lane of a run is cleared behind the body that runs it', () => {
   };
   const grow = paintNumbers().outsetL;
 
-  it('the scene\'s words of a lane that is cut are the marks\' square lanes', () => {
-    expect([...CUT_BEHIND].sort()).toEqual(['lane', 'stampede']);
-    for (const mark of CUT_BEHIND) expect(cardOf(live(whole, mark)), mark).toMatchObject({ kind: 'lane', square: true });
+  // THE WORDS OF A LANE THAT IS CUT: the scene's list, READ and not typed (the scene builder's mail of Dec 5,
+  // 2026, 9:27 PM MT: the list takes `chevrons` beside lane and stampede in round T50, a Charge lane in way A's
+  // dress), and with it the marks' own dress word of a lane (numbers.ts, CHEVRON.word), so that the word is
+  // held here before the scene lists it and after.
+  const CUT_WORDS: readonly string[] = [...new Set<string>([...CUT_BEHIND, CHEVRON.word])];
+
+  it('the scene\'s words of a lane that is cut are the marks\' square lanes, the two plain ones among them, and so is the lane in way A\'s dress', () => {
+    expect([...CUT_BEHIND]).toEqual(expect.arrayContaining(['lane', 'stampede']));
+    expect(CUT_WORDS).toContain('chevrons');
+    for (const mark of CUT_WORDS) expect(cardOf(live(whole, mark)), mark).toMatchObject({ kind: 'lane', square: true });
   });
 
-  for (const mark of ['lane', 'stampede']) {
+  for (const mark of CUT_WORDS) {
     it(`${mark}: no paint behind the body's back at any place of its run, all of the mark ahead of it`, () => {
       let last = -Infinity;
       for (const along of [0.3, 2, 4.5, 7, 9.5, 11.5]) {
