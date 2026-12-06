@@ -83,6 +83,91 @@ own lines among them (`marksman.ts`, `clocks`), and a mark of a `Ground` sent al
 lay; a signature that lays a travelling shot of its own by `addHazard` owes both itself. A mark that rolls
 and a keg say neither.
 
+`BossFight.entryMarks` (the contract's T49) is written by a role that tells a call since J2b's ROW 3, below:
+the Skylord's Rookery Call today (`skylord.ts`, `startCall`, `move`), the Warlord's Call to Arms when its part
+lands, by the two words `tellEntryMarks` and `keepEntryMarks` of `role.ts`. A signature never writes or
+deletes the key. Helpers a signature's beat brings (`Beat.helpers`) and the Bombardier's come with no tell of
+their own and write no key; a signature whose card tells entry marks of its own asks the seat for it.
+
+## J2b: ROW 3, THE SKYLORD'S PART: the Rookery Call writes `BossFight.entryMarks` (Dec 6, 2026, 2:12 AM MT)
+
+Signed J2b, on branch `agent/boss-2b`, three commits over 3bda2e3b907ae41ccd3af162446468b46a14a3dd; this block
+rides their child. Row 3 of the handover: the contract's T49 word `BossFight.entryMarks`
+(`src/sim/contract/types.ts`, `EntryMarks`), which no role wrote. The Warlord's part is NOT in this: by the
+lead's ruling of 1:37 AM MT `warlord.ts` has one writer at a time, and I cut it over J2's row 4 sha when he
+mails it. `warlord.ts` is untouched.
+
+**What moved.**
+
+| Commit | Paths | What |
+| --- | --- | --- |
+| a5ab89240779d5c970cf3c25d95d7eae46a26803 | `tests/sim/boss/skylord-entry-marks.test.ts` (new) | RED: five clauses |
+| 7fcdf7da05762af8ade0245540e189ad1c79b362 | the same file | RED still: a mistake of mine in it mended before the cure (below) |
+| 47b3335bdcc6cb535df527c0771a8bdef9473274 | `src/sim/boss/role.ts` (`tellEntryMarks`, `keepEntryMarks`, new), `src/sim/boss/skylord.ts` (`startCall`, `move`, the Rise again's rest, `died`) | the cure |
+
+No seam, no data, no shape, no clock, no hit and no file of another seat moves. One key is new on the fight
+through the tell of a Skylord's call: a checkpoint taken in such a tell hashes it. The bag's own `marks`,
+`from` and `until` stay as they were, so the scene, which reads the bag on this base
+(`src/scenes/level/model.ts`, `wallMarks`), shows what it showed.
+
+**The rule built.** On the tick the call's tell starts the role writes the key: the marks a list and points
+of its own in the bag's order (the order the Fliers take them), `from` that tick, `liveAt` and `endAt` the
+tick the tell ends (the contract: "A call with no strike of its own (a role's ...) has `endAt` equal to
+`liveAt`"). Last on every tick of the role, a held tick too, the key is kept or deleted: it stands exactly
+while the bag says the tell of a call is under way, and is gone on the tick the tell ends, the tick the
+Fliers step in, so `endAt` is always ahead of the tick the state holds. A Rise again, the death and a
+stagger out of the tell take it off at once. A call the way-out check refuses writes none.
+
+**A FAULT OF MINE, mended before the cure.** The red file of a5ab8924 asked that at least one Flier step in
+at the end of EVERY call. That is not the game: `callFliers` (`skylord.ts` l.1131 to l.1141) calls the lesser
+of the call's Fliers and the cap less the live helpers, and nothing kills a helper in the fixture, so a later
+call into a full cap brings none (ENEMIES-bosses.md l.455, l.107). I found it by running the file over the
+cure in the working tree, took the cure back out, mended the file, measured it red again and committed it
+(7fcdf7da) before the cure. The check is moved, not dropped: every Flier that comes, comes at the points the
+key told, in their order; clause 1 asks that Fliers came in the ride; clause 4 asks the first call's.
+
+**MEASURED.**
+
+- RED, a5ab8924, 2:02:56 to 2:02:58 AM MT, `npx vitest run tests/sim/boss/skylord-entry-marks.test.ts`, exit
+  1: 4 failed, 1 passed of 5. RED, 7fcdf7da, 2:04:22 to 2:04:24 AM MT, the same command, exit 1: 4 failed, 1
+  passed of 5; the first line, "the key through a call's tell, tick 400 (the bag's tell from 400 to 466):
+  expected null not to be null". Clause 3 (a refused call writes no key) is green before the cure and after.
+- GREEN, 47b3335b, 2:05:47 to 2:05:51 AM MT, the same command, exit 0: 5 passed of 5. `npx tsc --noEmit`
+  exit 0.
+- Clause 5's ride of the built Skylord, three loops, both forms: lands 1 to 4 and 6 to 8, 3 calls told, 3
+  ended on the tick told, 4 Fliers came at the points told, 3 points; land 5, 0 calls told (below).
+- The seat's folder on 47b3335b, alone on the machine but for reads and five mails:
+  `nice -n 15 npx vitest run tests/sim/boss`, 2:06:07 to 2:11:30 AM MT, exit 0: 242 of 242 files, 4,328
+  passed, 21 skipped, 11 todo (4,360), 321.66 s. The log: `/home/user/j2b-row3-boss.log` (my machine).
+- Two files outside the folder that read the word, `tests/sim/contract/entry-marks.test.ts` and
+  `tests/scenes/level/entry-mark.test.ts`: 6 passed of 6, 2:11:47 to 2:11:50 AM MT.
+- `node tools/picks.mjs` exit 0 ("2322 picks in 495 files", one more than row 2's 2,321); `work/PICKS.md`
+  taken back, not committed.
+
+**NOT RUN.** `npm test`, `npm run build`, the replay of the stored rides, the Chromium suites. STATED by
+reading, not measured: no stored ride moves (the ten are LA1.1, a giant and the Breaker; no Skylord).
+
+**PICKS.**
+
+1. The key stands exactly while the bag says tell and call: what the scene read from the bag. Undo: the one
+   `keepEntryMarks` line of `move`.
+2. Helpers that come with no tell of their own write no key (written as a PICK at `tellEntryMarks`): the
+   Bombardier's, at each loop's start (l.362), and a signature's beat that brings helpers at its strike's end.
+   MEASURED in clause 5: land 5 tells no call in three loops on either form, because SIGNS A's Interruptible
+   Frost Breath plays in place of S3 (`skylord-la5.ts`; LA5-frostpeak-pass.md l.106 to l.109 name the cone as
+   its mark and no entry mark) and its Fliers come by `Beat.helpers`. So the Matriarch's Fliers enter with no
+   entry mark told, today and before this row. Whether her card owes one is the lead's and SIGNS A's to say;
+   the undo is one call of `tellEntryMarks` where that beat's tell begins.
+3. The key is deleted by the role, not by the frame: J's 948f885c (index.ts, clearMade, the key off at the
+   fight's end) is not in this base; it joins when main is merged in. Until then the death's delete is the
+   role's own (`died`), which stays right after the merge.
+4. The tests' rides: the fixture kills no helper, the test moves no rider, and the way-out check is answered
+   yes (clause 3 answers no). The test asks the base's `entryMarksStray(fight)` on every tick as well.
+
+**OPEN.** `entryMarksStray(fight, tick)` (the contract's c365001c, true where `endAt <= tick`) is not in this
+base; the test asks the same by hand (`endAt` ahead of the tick) and can ask the word itself after the merge.
+The Warlord's part waits for J2's row 4 sha.
+
 ## J2b: ROW 2: the knives, the bolts and a ground's shots say their mouth and the way behind them (Dec 6, 2026, 1:58 AM MT)
 
 Signed J2b, on branch `agent/boss-2b`, four commits over ea22ef444b6dadc4eced256721f02ff1454c8b08; this block
