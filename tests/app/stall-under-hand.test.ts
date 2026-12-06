@@ -31,7 +31,7 @@ function page(modules?: typeof quietField): Core {
 }
 
 describe('a frame that stalls while the run stands under a hand', () => {
-  it('raises no Pause: the hand stands as it stood, takes its one step, and its card can be pressed', () => {
+  it('raises no Pause: the hand stands as it stood and takes its one step, however often the frame stalls', () => {
     const core = page();
     toHand(core);
     const hand = core.state()!.run.overlay;

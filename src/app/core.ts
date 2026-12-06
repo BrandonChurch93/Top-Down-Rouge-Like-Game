@@ -1468,6 +1468,12 @@ export function createCore(options: CoreOptions): Core {
     held.push({ type: 'focusLost' });
   }
 
+  /** True while a hand, a chest or a prompt stands over the run, or the ride is over: no field runs that a stalled frame could cost. */
+  function standsUnder(state: State): boolean {
+    const run = state.run;
+    return run.overlay !== null || run.phase === 'victory' || run.phase === 'defeat' || run.phase === 'ended';
+  }
+
   /** The ended ride's one receipt: the wallet, the level cleared and no ride under way, in one commit (exact-rules l.127, H5). */
   function settle(state: State): void {
     if (saves === null || !ours || state.run.end === null) return;
@@ -1675,7 +1681,13 @@ export function createCore(options: CoreOptions): Core {
       carry = f.carry;
       // A stalled frame is a focus lost (game-plan/BALANCE-feel.md l.412; the contract's c453fd49): Pause by the
       // player's switch, and the checkpoint `pause`. The page out of sight is `away`'s, not this.
-      if (f.stalled) focusLost();
+      // NOT UNDER A HAND (the lead's row of Dec 5, 2026, 9:05 PM MT, after Brandon's play: "a single frame stall
+      // over 0.50 s while the run already stands under a hand, a chest, a prompt or a results screen raises no
+      // Pause; a stall in a running field pauses as built"). PICK (BALANCE-feel.md l.412 and l.536 name the
+      // stall of a field that runs and say nothing of a screen that stands over it): what is read is the
+      // contract's own `run.overlay` (a hand, a chest, the revive prompt) and the run's phases after the ride;
+      // a Pause that already stands and a freeze are no such screen. Undone by this one condition.
+      if (f.stalled && !standsUnder(sim.state)) focusLost();
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
       for (let i = 0; i < ticks && sim !== null; i++) step();
