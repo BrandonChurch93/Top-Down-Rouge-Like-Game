@@ -1,3 +1,22 @@
+## THE GUARDS' WALKS, READ FIRST (the lead's 3:19 PM (1); Dec 6, 2026, 4:41 PM MT by my clock)
+
+"You read first whether every land with a stronger Warlord holds a walk of all three." NO: ONE LAND OF EIGHT DOES.
+MEASURED (a script of mine over src/data/levels.json, src/data/rosters.json and public/assets/*/pack.json on the
+tree of 1e5da35b; not a test):
+- Every one of the eight lands has a stronger Warlord in two of its levels (LA1: levels 9 and 10; LA2: 8, 10; LA3: 8,
+  10; LA4: 8, 9; LA5: 7, 9; LA6: 8, 9; LA7: 8, 10; LA8: 7, 9).
+- The three guards of a land are its regulars of the behaviours Swarmer, Pack Flanker and Heavy Shieldbearer (the
+  rules' own list, src/sim/boss/warlord.ts GUARDS; LR99).
+- LA1 (Boar Raider, Gargoyle Hound, Ogre-Knight): the pack public/assets/la1 holds the regular look of all three,
+  each with a `move` set (4, 4 and 6 pictures).
+- LA4 and LA5: the packs hold three giants each and NO regular: none of the three guards. (LA4's giants are the same
+  three bodies as giants, each with a `move` of 3, 3 and 4; LA5's are the giant Frost Draugr, Glacial Ram and Snow
+  Stalker: no Icebound Huskarl in any form.)
+- LA2, LA3, LA6, LA7, LA8: no pack in public/assets.
+MY PICK for the build of the guards: where the land's pack holds the regular look with a `move` set, that body in its
+walk, washed; where it holds none, NO figure is drawn for that guard and the band alone is seen (never a body of
+another land, never a giant shrunk). To undo: one function that answers the look of a guard.
+
 ## T55, SECOND REV: agent/scene-t55 at 1e5da35b873e31dfcba7a77bc51c4d9978073578 (Dec 6, 2026, 4:39 PM MT by my clock)
 
 Over rev 1 (790a5664, taken by the lead at 4:00 PM). Under it besides: the contract's ONE SHA 72f16450 (PartStand.fall
