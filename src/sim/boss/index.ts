@@ -2372,6 +2372,8 @@ function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: At
   own.phase = 'tell';
   own.until = liveAt;
   own.longer = 0;
+  // T49: the call's entry marks in the contract's word, from the tick its tell starts, the tick its hazard is laid (keepMarks).
+  if (own.attack === 'warcry' && own.marks.length > 0) fight.entryMarks = { marks: own.marks.map((p) => ({ x: p.x, y: p.y })), from: tick, liveAt, endAt };
   if (own.kind === 'breaker') signOf(state)?.seams.locked?.(state, ctx, fight, boss, nowOf(state, ctx, fight, own), hazard);
 }
 
@@ -3360,6 +3362,8 @@ function clearMade(state: State, ctx: Ctx, fight: BossFight, parts: readonly Ene
   }
   for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
   bossOwn(fight).hazard = -1;
+  // T49: no call is told by a fight that is over, a giant's or a role's (keepMarks).
+  delete fight.entryMarks;
   if (bossOwn(fight).kind === 'breaker') signOf(state)?.seams.over?.(state, ctx, fight);
   for (const e of [...state.enemies]) {
     if (e.form !== 'helper' || e.gone) continue;
@@ -3654,6 +3658,32 @@ function actState(phase: string): 'move' | 'tell' | 'strike' | 'recover' {
 }
 
 /**
+ * T49, the contract's word of a call's entry marks (src/sim/contract/types.ts, BossFight.entryMarks, read by
+ * entryMarksOf; the contracts' builder's words as cut, Dec 5, 2026, 11:28 AM MT: "a giant's marks stand
+ * through its strike ... The key is deleted when the marks are over; never an empty list"). A giant's Warcry
+ * Rally (ENEMIES-bosses.md l.628) writes the key on the tick its tell starts (layTell): the points its
+ * helpers enter at, in their order, and the ticks of the call's hazard. Here, on every tick, the key keeps
+ * that hazard's ticks and goes with it: at the strike's end, at a Rise again (boss.rest spends the hazard),
+ * and at the fight's end (clearMade). That is what the scene read in this module's bag before the word
+ * (src/scenes/level/model.ts, wallMarks: `attack` 'warcry', `marks`, and the call's hazard not spent), so a
+ * reader of the word sees the marks no sooner and no later than it did.
+ * A role's call is the role's own to write and to take off (role.ts): showFight asks this of no role's
+ * fight, and the frame takes a role's key off at the fight's end alone.
+ */
+function keepMarks(state: State, fight: BossFight, own: BossOwn): void {
+  const told = fight.entryMarks;
+  if (!told) return;
+  let call: Hazard | undefined;
+  if (own.attack === 'warcry') for (const h of state.hazards) if (h.owner === 'boss' && h.id === own.hazard && h.phase !== 'spent') call = h;
+  if (!call) {
+    delete fight.entryMarks;
+    return;
+  }
+  told.liveAt = call.liveAt;
+  told.endAt = call.endAt;
+}
+
+/**
  * Writes what the scene reads of the fight, on every tick after the loop has run and at a Rise again, so
  * that it need not read `own`:
  *  - BossFight.ringShown and ringShownOff (B12), as glideRing left them. They stay in `own` as well while
@@ -3674,7 +3704,7 @@ function actState(phase: string): 'move' | 'tell' | 'strike' | 'recover' {
  * phase's own, so a rest, an opening and an entry can be drawn by their share played. A giant walking up has
  * no end: its `until` is the tick its inherited slot closes.
  * A role's bag carries its card's code (role.ts, LoopOwn.card): the frame reads it, and '' where its builder
- * writes none.
+ * writes none. A role's bag may say a pose of its own (LoopOwn.pose): the fight shows it in the phase's place.
  */
 function showFight(state: State, ctx: Ctx, fight: BossFight): void {
   const own = bossOwn(fight);
@@ -3688,10 +3718,14 @@ function showFight(state: State, ctx: Ctx, fight: BossFight): void {
   const role = roleFor(state, ctx, fight);
   if (role && own.phase === 'role') {
     const bag = fight.own[role.key] as unknown as LoopOwn;
-    fight.pose = bag.phase;
+    // The role's own word for what its body does where it says one (role.ts, LoopOwn.pose: "absent: the phase
+    // is the pose"; the giants' painter's ask by the roles' builder, Dec 5, 2026, 11:50 AM MT), else its phase.
+    // The act below stays the phase's: its state, its first tick and its end.
+    fight.pose = bag.pose ?? bag.phase;
     body.act = { state: actState(bag.phase), since: bag.from, until: bag.until, card: bag.card ?? '', dir: unitOf(bag.aim) };
     return;
   }
+  if (!role) keepMarks(state, fight, own);
   const sign = own.phase === 'earned' || own.phase === 'sign' ? signOf(state)?.seams.poses : undefined;
   const pose = own.phase === 'earned' ? sign?.earned ?? 'earned' : own.phase === 'sign' ? sign?.beat ?? 'sign' : own.phase;
   // A new phase is told by its words: the phase, its attack, and the run of a Twin Charge. A Rise again
