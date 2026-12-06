@@ -530,7 +530,7 @@ export function pickWord(name: string): string {
   if (e === undefined) throw new Error('the picks hold no value named ' + name);
   return e.value;
 }
-/** The number of a pick that is a number the plan lends, by its name (enemy_turn_hold_s: the plan's own value of facing_flip_s, before the row of the overrides). Throws for a name the picks do not hold and for a pick that is a word. */
+/** The number of a pick that is a number, by its name: one the plan lends (enemy_turn_hold_s: the plan's own value of facing_flip_s, before the row of the overrides) or one laid by an order, the figures of its own row (chest_reward_weapon_laid_on_side_ratio_min). Throws for a name the picks do not hold and for a pick that is a word. */
 export function pickNumber(name: string): number {
   const e = (views.picks.values as Record<string, PickValue | undefined>)[name];
   if (e === undefined) throw new Error('the picks hold no value named ' + name);

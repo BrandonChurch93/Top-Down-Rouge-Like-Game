@@ -2,7 +2,44 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
-## Dec 6, 2026, 1:13 PM MT: DV-T54g, `regularMovePoseRate` (row O1448; the lead's "O1448: yes, go on" of 1:07 PM). src/data/MANIFEST.json MOVES AND THE DATA SET MOVES: 133022e5... to 47095e6e1c8dd455c60a81505890485d0c22de49d726d041f12c29681fdc8ccc.
+## Dec 6, 2026, 1:25 PM MT: DV-T54h, the measure of the chest's reward tile, `chest_reward_weapon_laid_on_side_ratio_min` (the lead's word of 1:07 PM; the second helper's line). src/data/MANIFEST.json MOVES AND THE DATA SET MOVES: 47095e6e... to eb5ba5d5ea4a6f16df8d5f1efca5f99e04f3d759947861bbb3d15926eee1a80f
+
+It sits on DV-T54g (54f8906d) and rides the same round, "the round the data next moves" (the lead, 1:07 PM and 1:14 PM). The data set last moved at 1:09:59 PM; this second move inside the hour is the row the lead ordered to ride "on top" of O1448, and no rev between the two was handed in for a trial.
+
+WHAT IT HOLDS
+- `pipeline/picks.where.tsv`, one row more (the fourth): `chest_reward_weapon_laid_on_side_ratio_min` = 1.5, completing game-plan/SCREENS-run.md line 452 ("Three framed item tiles with separate dark iron nameplates beneath each"), its source marked PICK.
+- `pipeline/lib/picks.mjs`: a pick may now be a number laid by an order, the figures of its own row: one plain number above 0 (figures, or figures, a full stop and figures; no sign, no unit). The view holds `value` (the figures), `number`, `unit: null`; the provenance says `laid`. Additive: `PickValue` already held the optional `number` and `unit`; the three older picks are byte for byte as they were in views.json (MEASURED by the pipeline's deepEqual of the view against the reader and by the four older clauses, which stand).
+- A value cell that holds a figure and is none of a plain number, a colour under a colour's name and a read now stops the build by name (so `1.5x`, `-1.5`, `about 1.5` are no words).
+- Read by `pickNumber('chest_reward_weapon_laid_on_side_ratio_min')` of src/data/index (the reader stood; its comment alone is changed).
+- THE RULE of the number, in the row's source and the README: a WEAPON's picture whose height / width is MORE THAN the number is laid on its side; at the number itself it stands; a relic is never turned and does not read it (the lead's words as the second helper STATED them).
+
+RED FIRST (MEASURED)
+- 1:22:31 PM: tests/data/picks.test.ts, the new clause red ("expected 0 to be greater than 0": no pick is a number laid by an order), 3 older clauses green.
+- 1:23:30 to 1:24:06 PM, alone: `npm run data` exit 0, 265 node tests pass, 0 fail (264 before; the one more is the new test of pipeline/tests/picks.test.mjs, 10 stops by name), 0 settings differ.
+- 1:24:14 to 1:25:13 PM, alone: data:check 0, plan-values 0, tsc 0, vitest (tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts) 83 files, 383 passed, 0 failed, 0 skipped (382 before), build 0.
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM), the page check.
+
+PICKS (1 new, marked in pipeline/picks.where.tsv, the last row)
+- PICK: the number 1.5. Source: the kit builder's sheet KIT 76 (STATED by the second helper and by the lead's mail; not measured by me). A pick for the look.
+- The name is mine (STATED to the second helper at 1:20 PM; he reads it by that name).
+- The plan line it completes: the second helper found no line of game-plan/ that speaks of the weapon's picture on that card (STATED by him); I MEASURED that the words above stand on exactly one line of SCREENS-run.md (452, Moment 5, the finished screen), which gives the framed tile and no measure.
+
+QUESTION, with my pick
+- A typed number in the picks table is the first of its kind (till now a pick was a word, a colour, or a number the plan lends). The other lawful home is an addendum of the kit plus a row of pipeline/addenda.where.tsv (as 028's `shipped_picture_side_max_px`), which would make it a setting read by `settingNumber`. MY PICK: the picks table, because the lead called it "a pick for the look" and "a word no line of the plan gives stays out of settings.json". If the lead says addendum: the row goes out of picks.where.tsv, the name can stay, and the reader's call changes from pickNumber to settingNumber (one line of the binder).
+
+MY FAULT, mended here: the heading of DV-T54g said 1:13 PM; the clock read 1:12:37 PM at the mail. The heading now says so.
+
+A PROBE, NOT COMMITTED (1:14 to 1:19 PM, scratch, thrown away; every figure here is STATED, a probe's, held by no test)
+- Every fill of a blank's family laid into every carried layout by the `judge` of tests/ui/fit: 127,514 fills in 3,884 elements of 1,561 layouts, 42 keys. 7 strings were flagged where the box holds the plan's named longest. All 7 read, none a fault the game shows: the Dread names of giants and lords (the over-reach of my FAMILY.boss in tests/data/blank-fills.test.ts; the levels hold 42 Dread names and none of those), DRAGONSLAYER (a look; the Armoury shows weapons and relics only), the land plaques and the got-away plate (`own_words: true`, sized by the screens), the first-buy hint in capitals (known; the game shows mixed case by `nameInSentence`), the Bestiary's head words (handled by the binder, src/ui/own-words.ts).
+- Conclusion: a sweep by blank is noise without the binders' knowledge; it is not made a test.
+- Binders read for an unconditional hide: results.ts l.600 (the known first-buy hint) and boss_warning.ts l.149 (the edge marker, already a marked PICK). No other found.
+
+NOT DONE
+- No gate holds that the binder reads the measure (the second helper's test, in his folders).
+- FAMILY.boss over-reach of tests/data/blank-fills.test.ts (harmless; could be tightened to the names the levels hold).
+- Older: addendum 022's row (ruled NO for now); lawful lines for 030 to 041 (the lead's); no gate on either unread list (by order).
+
+## Dec 6, 2026, 1:12 PM MT (mended in DV-T54h: this heading said 1:13 PM, typed before the clock was read; the clock read 1:12:37 PM at the mail): DV-T54g, `regularMovePoseRate` (row O1448; the lead's "O1448: yes, go on" of 1:07 PM). src/data/MANIFEST.json MOVES AND THE DATA SET MOVES: 133022e5... to 47095e6e1c8dd455c60a81505890485d0c22de49d726d041f12c29681fdc8ccc.
 
 WHAT THE PLAN GIVES (MEASURED by reading). One line holds the name: game-plan/ENEMIES-behaviours.md l.624, the row Move of the table of clips, the cell under the heading Regular: "`regular_move_pose_rate_per_s` 6 frames/s Slow, 8 Walk, 11 Run, 14 Sprint." No row of a settings table holds it, so it is NO entry of src/data/settings.json and no entry was made (a setting holds one value; this is four by gait).
 

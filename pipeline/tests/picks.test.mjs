@@ -34,7 +34,8 @@ test('picks: the view is the reader\'s; each value stands on its row with its so
     const cells = whereLines[p.line - 1].split('\t');
     assert.equal(cells[0], name);
     // a word stands on its row; a number the plan lends stands on the plan's line the row reads (the test below)
-    if (p.read) assert.equal(cells[1], `=plan value of ${e.planValueOf}`); else { assert.equal(cells[1], e.value); assert.ok(!('number' in e), name); }
+    // a number laid by an order stands on its row as its figures (the test of it below)
+    if (p.read) assert.equal(cells[1], `=plan value of ${e.planValueOf}`); else { assert.equal(cells[1], e.value); assert.equal('number' in e, Boolean(p.laid), name); }
     assert.equal(cells[cells.length - 1], e.source);
     assert.ok(e.source.startsWith('PICK: '), name);
     assert.ok(!(name in settings) && !(name in prose), name);
@@ -75,7 +76,7 @@ test('picks: a pick named as a colour holds a colour as the plan writes one; the
     const withValue = (v) => (a) => { a.where = [rows[0], [cells[0], v, ...cells.slice(2)].join('\t')].join('\n') + '\n'; };
     fails(withValue(cells[1].toLowerCase() === cells[1] ? cells[1].slice(0, -1) + 'g' : cells[1].toLowerCase()), /is named as a colour and .* is no colour/);
     fails(withValue(cells[1].slice(0, -1)), /is named as a colour and .* is no colour/);
-    fails(withValue(view.values[view.order.find((n) => !endings.has(ending(n)) && !prov.values[n].read)].value), /is named as a colour and .* is no colour/);
+    fails(withValue(view.values[view.order.find((n) => !endings.has(ending(n)) && !prov.values[n].read && !prov.values[n].laid)].value), /is named as a colour and .* is no colour/);
   }
 });
 
@@ -119,4 +120,36 @@ test('picks: a number the plan lends is the plan\'s own value of the setting its
     fails(put('=plan value of no_such_setting'), /the settings hold no no_such_setting/);
   }
   console.log(`picks: ${view.order.length} (${lent.length} a number the plan lends: ${lent.map((n) => `${n} = ${view.values[n].value} ${view.values[n].unit ?? ''}, the plan's value of ${view.values[n].planValueOf}`).join('; ')})`);
+});
+
+test('picks: a number laid by an order is the figures of its own row, one plain number above 0; the reader stops by name', () => {
+  const laid = view.order.filter((n) => prov.values[n].laid);
+  assert.ok(laid.length > 0);
+  for (const name of laid) {
+    const e = view.values[name], p = prov.values[name];
+    const row = whereText.split('\n')[p.line - 1], cells = row.split('\t');
+    assert.equal(cells[1], e.value);
+    assert.match(e.value, /^\d+(?:\.\d+)?$/);
+    assert.equal(e.number, Number(e.value));
+    assert.ok(e.number > 0);
+    assert.equal(e.unit, null);
+    assert.ok(!('planValueOf' in e) && !p.read, name);
+    assert.ok(p.laid.how);
+    const put = (cell) => (a) => { const c = row.split('\t'); c[1] = cell; a.where = whereText.replace(row, c.join('\t')); };
+    // a figure with a letter, a sign or a second full stop beside it is no word and no number
+    for (const cell of [`${e.value}x`, `-${e.value}`, `+${e.value}`, `${e.value}.`, `.${e.value}`, `${e.value} times`, `about ${e.value}`]) fails(put(cell), /holds a figure and is no one plain number/);
+    fails(put(e.value.replace(/[1-9]/g, '0')), /is not above 0/);
+    // under a colour's name the figures are no colour
+    fails((a) => { a.where = whereText.replace(row, [`${name}_rgb`, ...cells.slice(1)].join('\t')); }, /is named as a colour and .* is no colour/);
+    // the words of the plan it completes must stand, as for every pick
+    const served = p.plan[0];
+    fails((a) => { const l = a.plan.get(served.file).lines; l[served.line - 1] = l[served.line - 1].replace(served.words, ''); }, /stand on 0 lines/);
+    // another plain number on the row is that number
+    const other = String(e.number + 1);
+    assert.equal(run(put(other)).value.values[name].number, Number(other));
+  }
+  // a word with no figure stays a word
+  const word = view.order.find((n) => !prov.values[n].read && !prov.values[n].laid && !/\d/.test(view.values[n].value));
+  assert.ok(word && !('number' in view.values[word]));
+  console.log(`picks: ${laid.length} a number laid by an order: ${laid.map((n) => `${n} = ${view.values[n].value}`).join('; ')}`);
 });

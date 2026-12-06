@@ -12,6 +12,12 @@
 // A pick may be a colour the plan names in words and gives no figures ("warm bone"): its name then ends as the
 // plan's colour settings end (_rgb) and its value is a colour as the plan writes one, # and six figures of
 // sixteen in capitals; a name that ends so with another value stops the build.
+// A pick may be a number laid by an order (the lead's word of Dec 6, 2026, 1:07 PM MT: "a named measure ... a
+// pick for the look"): no line of the plan gives it and the plan lends none, so its figures stand in the row's own
+// value cell, one plain number above 0 (figures, or figures, a full stop and figures; no sign, no unit). The pick
+// then holds the figures as its value and the number beside them. A value cell that holds a figure and is none of
+// a plain number, a colour under a colour's name and a read stops the build by name, so that no figure with a
+// letter beside it passes as a word.
 import { parseTsv } from './util.mjs';
 
 export class PickError extends Error {}
@@ -20,6 +26,7 @@ const HEADER = 'name\tvalue\tplan_file\tplan_words\tsource';
 const MARK = 'PICK: ';
 const READ = '=plan value of ';
 const COLOUR_NAME = /_rgb$/, COLOUR = /^#[0-9A-F]{6}$/;
+const PLAIN = /^\d+(?:\.\d+)?$/;
 
 /**
  * @param where { path, text } of pipeline/picks.where.tsv
@@ -52,6 +59,16 @@ export function readPicks(where, plan, taken, record = { settings: {}, provenanc
     order.push(name);
     if (COLOUR_NAME.test(name) && !COLOUR.test(value)) throw new PickError(`${at}: ${name} is named as a colour and "${value}" is no colour as the plan writes one (# and six figures of sixteen, in capitals)`);
     if (!value.startsWith('=')) {
+      const colour = COLOUR_NAME.test(name);
+      if (!colour && /\d/.test(value) && !PLAIN.test(value)) throw new PickError(`${at}: the value "${value}" of ${name} holds a figure and is no one plain number (figures, or figures, a full stop and figures; no sign and no unit)`);
+      if (!colour && PLAIN.test(value)) {
+        // A number laid by an order: the figures of the row's own value cell.
+        const number = Number(value);
+        if (!(number > 0)) throw new PickError(`${at}: the number ${value} of ${name} is not above 0`);
+        values[name] = { value, source, number, unit: null };
+        prov[name] = { file: where.path, line: r.line, plan: served, laid: { how: `a number laid by an order: the figures of the row's own value cell; no line of the plan gives it and the plan lends none` } };
+        continue;
+      }
       values[name] = { value, source };
       prov[name] = { file: where.path, line: r.line, plan: served };
       continue;

@@ -11618,9 +11618,16 @@
     "order": [
       "elite_boar_raider_weapon_hand",
       "enemy_turn_hold_s",
-      "neutral_aura_inner_rgb"
+      "neutral_aura_inner_rgb",
+      "chest_reward_weapon_laid_on_side_ratio_min"
     ],
     "values": {
+      "chest_reward_weapon_laid_on_side_ratio_min": {
+        "number": 1.5,
+        "source": "PICK: how tall for its width a weapon's picture must be to be laid on its side in the tile of the chest's reward card: its height over its width MORE THAN this number turns it, at the number itself it stands; a relic is never turned and does not read it (the lead's mail to the data agent of Dec 6, 2026, 1:07 PM MT: \"a named measure for the tile of the reward card of the chest (how many times as high as wide a weapon picture must be to be laid on its side; 1.5 on the sheet of the kit builder, a pick for the look)\"; the lead's words to the second helper, STATED by him: \"a WEAPON whose picture is more than a named measure as high as wide is laid on its side\"). Source: the kit builder's pick on his sheet KIT 76 (STATED by the second helper on Dec 6, 2026); a pick for the look, not measured by the data agent. No line of the plan speaks of a weapon's picture on that card: game-plan/SCREENS-run.md gives the framed tile and no measure. The name is the data agent's. To undo: take this row out; pickNumber then throws by the name.",
+        "unit": null,
+        "value": "1.5"
+      },
       "elite_boar_raider_weapon_hand": {
         "source": "PICK: the hand that holds the weapon when the elite Boar Raider faces the picture's right (the lead's order of Dec 3, 2026, 6:14 AM MT; the word is his pick, the name is the data agent's). Source: the bodies' painter's eye on EN27, Dec 3, 2026; not measured; the manager's BUILD-26 point 7. The keys are mirrored by code with the facing, so the second fan of the Raking Pair turns to the far side from this hand, turned over with the facing.",
         "value": "right"
