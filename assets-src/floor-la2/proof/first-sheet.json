@@ -1,0 +1,336 @@
+{
+ "made": "python3 assets-src/floor-la2/proof_first.py",
+ "tree": "380250fc096fe883bc593aede674e83c683831ad",
+ "main_in_it": "054cb0eab64119687111e5304adfd9751b198574",
+ "model": "gpt_image_2_6_sunburst",
+ "takes": {
+  "base": {
+   "file": "assets-src/floor-la2/original/floor2_base_t1.png",
+   "sha256": "29963980baef76961662f850ea4acfa9a5f08cfd4653834cf6a001cba14bf008",
+   "px": [
+    1254,
+    1254
+   ]
+  },
+  "paved": {
+   "file": "assets-src/floor-la2/original/floor2_paved_t1.png",
+   "sha256": "ec3d578e5299e0953204d11e6d7407996956c2b4790e9d9edefc3c9e4f1f5ff9",
+   "px": [
+    1254,
+    1254
+   ]
+  }
+ },
+ "the_datas_start_of_the_view": 1,
+ "the_datas_choices": [
+  0.67,
+  0.75,
+  0.83,
+  1
+ ],
+ "the_closer_view_drawn": 0.75,
+ "px_to_one_L_by_the_packers_sum": {
+  "name": "ipad",
+  "pxPerL": 98.53444594169613,
+  "windows": {
+   "wide": 80,
+   "ipad": 98.53444594169613,
+   "phoneUpright": 96.44169222903547,
+   "phoneSideways": 96.44169222903547
+  }
+ },
+ "land_2_cut_px_to_one_L": 131.379,
+ "the_take_px": 1254,
+ "the_take_L": 9.545,
+ "the_joins_overlap_px": 160,
+ "the_tile_px": 1094,
+ "the_tile_L": 8.327,
+ "land_1_tile_px_to_one_L": 98.534,
+ "land_1_tile_px": 1094,
+ "land_1_tile_L": 11.103,
+ "drawn_over_its_cut_size": {
+  "wide": {
+   "px_to_one_L_far": 80,
+   "px_to_one_L_closer": 106.667,
+   "land_1_tile_times_at_the_closer_view": 1.083,
+   "land_1_tile_times_at_the_far_view": 0.812,
+   "land_2_tile_times_at_the_closer_view": 0.812,
+   "land_2_tile_times_at_the_far_view": 0.609,
+   "land_2_tile_times_at_a_start_of_0.67": 0.909
+  },
+  "ipad": {
+   "px_to_one_L_far": 98.534,
+   "px_to_one_L_closer": 131.379,
+   "land_1_tile_times_at_the_closer_view": 1.333,
+   "land_1_tile_times_at_the_far_view": 1.0,
+   "land_2_tile_times_at_the_closer_view": 1.0,
+   "land_2_tile_times_at_the_far_view": 0.75,
+   "land_2_tile_times_at_a_start_of_0.67": 1.119
+  },
+  "phoneUpright": {
+   "px_to_one_L_far": 96.442,
+   "px_to_one_L_closer": 128.589,
+   "land_1_tile_times_at_the_closer_view": 1.305,
+   "land_1_tile_times_at_the_far_view": 0.979,
+   "land_2_tile_times_at_the_closer_view": 0.979,
+   "land_2_tile_times_at_the_far_view": 0.734,
+   "land_2_tile_times_at_a_start_of_0.67": 1.096
+  },
+  "phoneSideways": {
+   "px_to_one_L_far": 96.442,
+   "px_to_one_L_closer": 128.589,
+   "land_1_tile_times_at_the_closer_view": 1.305,
+   "land_1_tile_times_at_the_far_view": 0.979,
+   "land_2_tile_times_at_the_closer_view": 0.979,
+   "land_2_tile_times_at_the_far_view": 0.734,
+   "land_2_tile_times_at_a_start_of_0.67": 1.096
+  }
+ },
+ "the_outline": {
+  "land_2_first_take_joined": {
+   "the_outlines_luminance_median": 0.0074,
+   "the_grounds_luminance_5th_median_95th": [
+    0.0221,
+    0.0408,
+    0.1073
+   ],
+   "contrast_of_the_grounds_median_to_the_outline": 1.58,
+   "contrast_of_the_grounds_darkest_twentieth_to_the_outline": 1.26,
+   "share_of_the_ground_no_lighter_than_the_outline": 0.0001
+  },
+  "land_2_second_take_joined": {
+   "the_outlines_luminance_median": 0.0074,
+   "the_grounds_luminance_5th_median_95th": [
+    0.0228,
+    0.0467,
+    0.1322
+   ],
+   "contrast_of_the_grounds_median_to_the_outline": 1.68,
+   "contrast_of_the_grounds_darkest_twentieth_to_the_outline": 1.27,
+   "share_of_the_ground_no_lighter_than_the_outline": 0.0002
+  },
+  "land_1_base_tile": {
+   "the_outlines_luminance_median": 0.0074,
+   "the_grounds_luminance_5th_median_95th": [
+    0.1166,
+    0.1972,
+    0.2933
+   ],
+   "contrast_of_the_grounds_median_to_the_outline": 4.3,
+   "contrast_of_the_grounds_darkest_twentieth_to_the_outline": 2.9,
+   "share_of_the_ground_no_lighter_than_the_outline": 0.0
+  }
+ },
+ "windows": {
+  "wide": {
+   "views": {
+    "0.75": {
+     "px_to_one_L": 106.667,
+     "sizes_on_the_still": {
+      "body-la1-ogre-knight": {
+       "tall_px": 143,
+       "tall_L": 1.341,
+       "the_plans_drawn_length_L": 1.05
+      },
+      "body-la1-boar-raider": {
+       "tall_px": 61,
+       "tall_L": 0.572,
+       "the_plans_drawn_length_L": 0.55
+      },
+      "the knight on his horse": {
+       "wide_px": 181,
+       "wide_L": 1.697
+      }
+     },
+     "lines_of_the_tile_px": {
+      "cols": [
+       714.7,
+       1602.9
+      ],
+      "rows": [
+       369.3
+      ]
+     }
+    },
+    "1.00": {
+     "px_to_one_L": 80.0,
+     "sizes_on_the_still": {
+      "body-la1-ogre-knight": {
+       "tall_px": 107,
+       "tall_L": 1.337,
+       "the_plans_drawn_length_L": 1.05
+      },
+      "body-la1-boar-raider": {
+       "tall_px": 46,
+       "tall_L": 0.575,
+       "the_plans_drawn_length_L": 0.55
+      },
+      "the knight on his horse": {
+       "wide_px": 136,
+       "wide_L": 1.7
+      }
+     },
+     "lines_of_the_tile_px": {
+      "cols": [
+       109.8,
+       776.0,
+       1442.2
+      ],
+      "rows": [
+       412.0,
+       1078.2
+      ]
+     }
+    }
+   },
+   "times_larger_at_the_closer_start": {
+    "body-la1-ogre-knight": 1.336,
+    "body-la1-boar-raider": 1.326,
+    "the knight on his horse": 1.331
+   },
+   "the_two_views_differ_px_for_px": true,
+   "the_tile_line": [
+    {
+     "what": "raw",
+     "step_across_the_upright_line": 10.53,
+     "step_between_two_columns_elsewhere": 8.32,
+     "step_across_the_level_line": 10.13,
+     "step_between_two_rows_elsewhere": 9.99
+    },
+    {
+     "what": "joined",
+     "step_across_the_upright_line": 9.09,
+     "step_between_two_columns_elsewhere": 8.63,
+     "step_across_the_level_line": 10.15,
+     "step_between_two_rows_elsewhere": 10.47
+    }
+   ]
+  },
+  "phoneUpright": {
+   "views": {
+    "0.75": {
+     "px_to_one_L": 128.589,
+     "sizes_on_the_still": {
+      "body-la1-ogre-knight": {
+       "tall_px": 172,
+       "tall_L": 1.338,
+       "the_plans_drawn_length_L": 1.05
+      },
+      "body-la1-boar-raider": {
+       "tall_px": 73,
+       "tall_L": 0.568,
+       "the_plans_drawn_length_L": 0.55
+      },
+      "the knight on his horse": {
+       "wide_px": 218,
+       "wide_L": 1.695
+      }
+     },
+     "lines_of_the_tile_px": {
+      "cols": [
+       293.7
+      ],
+      "rows": [
+       1.5,
+       1072.3,
+       2143.0
+      ]
+     }
+    },
+    "1.00": {
+     "px_to_one_L": 96.442,
+     "sizes_on_the_still": {
+      "body-la1-ogre-knight": {
+       "tall_px": 129,
+       "tall_L": 1.338,
+       "the_plans_drawn_length_L": 1.05
+      },
+      "body-la1-boar-raider": {
+       "tall_px": 56,
+       "tall_L": 0.581,
+       "the_plans_drawn_length_L": 0.55
+      },
+      "the knight on his horse": {
+       "wide_px": 164,
+       "wide_L": 1.701
+      }
+     },
+     "lines_of_the_tile_px": {
+      "cols": [
+       367.7,
+       1170.8
+      ],
+      "rows": [
+       320.6,
+       1123.7,
+       1926.8
+      ]
+     }
+    }
+   },
+   "times_larger_at_the_closer_start": {
+    "body-la1-ogre-knight": 1.333,
+    "body-la1-boar-raider": 1.304,
+    "the knight on his horse": 1.329
+   },
+   "the_two_views_differ_px_for_px": true,
+   "the_tile_line": [
+    {
+     "what": "raw",
+     "step_across_the_upright_line": 11.03,
+     "step_between_two_columns_elsewhere": 7.62,
+     "step_across_the_level_line": 10.51,
+     "step_between_two_rows_elsewhere": 8.8
+    },
+    {
+     "what": "joined",
+     "step_across_the_upright_line": 8.35,
+     "step_between_two_columns_elsewhere": 7.77,
+     "step_across_the_level_line": 8.99,
+     "step_between_two_rows_elsewhere": 8.79
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, its ground, a first take at the closer start and the far view beside the approved picture, the wide window, by script and not the game, the bodies as on main 054cb0ea - first sheet - 2128x4006.jpg",
+   "bytes": 2752137,
+   "quality": 92,
+   "size": [
+    2128,
+    4006
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, its ground, a first take at the closer start and the far view beside the approved picture, the upright phone, by script and not the game, the bodies as on main 054cb0ea - first sheet - 2530x3784.jpg",
+   "bytes": 2867606,
+   "quality": 92,
+   "size": [
+    2530,
+    3784
+   ]
+  }
+ ],
+ "a_dry_weight": {
+  "read_from": "out/work/floors/assets/la1/pack.json (the pack as last made in this tree; committed nowhere)",
+  "land_1_frames_B": {
+   "floor-la1": 10867332,
+   "props-la1": 512160,
+   "walls-la1": 14191540
+  },
+  "land_1_frames_sum_B": 25571032,
+  "land_1_the_sheets_that_hold_them_B": 30739600,
+  "land_1_the_ground_tile_B": 4787344,
+  "each_side_times": 1.3333,
+  "each_area_times": 1.7778,
+  "land_2_frames_sum_B": 41736121,
+  "land_2_as_sheets_B": 50924685,
+  "a_ground_tile_that_comes_round_as_land_1s_px": 1459,
+  "and_its_B_more": 3727380
+ },
+ "approved": {
+  "file": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+  "sha256": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950"
+ }
+}

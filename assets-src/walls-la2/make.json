@@ -1,0 +1,104 @@
+{
+ "made": "python3 assets-src/walls-la2/make.py",
+ "source": {
+  "file": "assets-src/walls-la2/original/rim_run_top_t1.png",
+  "sha256": "8af394bd4cccb07a9d0604c79ae13e77fea6ef33b6b60869229cdef477f4f785",
+  "px": [
+   2172,
+   724
+  ]
+ },
+ "px_to_one_L": 98.53444594169613,
+ "picks": {
+  "SOLID_FROM": 240,
+  "ROW_ON": 0.02,
+  "FULL": 0.995,
+  "END_IN": 2,
+  "TOP_SHARE": 0.4,
+  "TOP_ROWS": 6,
+  "PX_AS_CUT": true
+ },
+ "columns_of_the_take": [
+  9,
+  2164
+ ],
+ "the_run": {
+  "depth_px": 116,
+  "depth_L": 1.1773,
+  "length_px": 2155,
+  "length_L": 21.8705
+ },
+ "the_dark": [
+  12,
+  19,
+  26
+ ],
+ "pieces": [
+  {
+   "name": "a",
+   "rows_of_the_take": [
+    29,
+    208
+   ],
+   "top": 30,
+   "line": 153,
+   "foot_to": 216,
+   "run": "run_top_a.png",
+   "foot": "run_top_a_foot.png",
+   "the_runs_lowest_row_share_solid": 0.9954,
+   "the_runs_px_share_solid": 0.9999,
+   "foot_depth_px": 63,
+   "foot_depth_L": 0.6394,
+   "foot_solid_reach_L": 0.6394,
+   "foot_px_share_solid": 0.4308,
+   "sha256": {
+    "run_top_a.png": "fddda522b27d6042c9860b1029336586f54e8ad96dd7be566e141baca6f4cca6",
+    "run_top_a_foot.png": "dff32547a311c5537811c5e0ad80f1c8f6f10eb58c612165956c61925a8f8840"
+   }
+  },
+  {
+   "name": "b",
+   "rows_of_the_take": [
+    276,
+    445
+   ],
+   "top": 278,
+   "line": 396,
+   "foot_to": 453,
+   "run": "run_top_b.png",
+   "foot": "run_top_b_foot.png",
+   "the_runs_lowest_row_share_solid": 0.9963,
+   "the_runs_px_share_solid": 1.0,
+   "foot_depth_px": 57,
+   "foot_depth_L": 0.5785,
+   "foot_solid_reach_L": 0.5785,
+   "foot_px_share_solid": 0.4097,
+   "sha256": {
+    "run_top_b.png": "70571cf6707e7d969621f5bc377bd8810d85633ca606db85eaf2a13f072ef960",
+    "run_top_b_foot.png": "6d8f97f5a83ebc2f3093ab17e81444c5dbab5c766af77d39936d249a0de54e8c"
+   }
+  },
+  {
+   "name": "c",
+   "rows_of_the_take": [
+    523,
+    692
+   ],
+   "top": 524,
+   "line": 640,
+   "foot_to": 700,
+   "run": "run_top_c.png",
+   "foot": "run_top_c_foot.png",
+   "the_runs_lowest_row_share_solid": 0.9972,
+   "the_runs_px_share_solid": 1.0,
+   "foot_depth_px": 60,
+   "foot_depth_L": 0.6089,
+   "foot_solid_reach_L": 0.5988,
+   "foot_px_share_solid": 0.4021,
+   "sha256": {
+    "run_top_c.png": "7dc078587cb46fb62cdf47d81c044cc415942a79c84b25eb2cf3f2104a6c5d29",
+    "run_top_c_foot.png": "3daf1520d68029d26b79144841afed25cdf2ac7b9296e024e0581df9dc99710d"
+   }
+  }
+ ]
+}

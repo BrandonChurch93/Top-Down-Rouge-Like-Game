@@ -1,0 +1,127 @@
+{
+ "made": "python3 assets-src/rider/closer-cut-sheet.py",
+ "row": 0.75,
+ "window": [
+  2048,
+  1536
+ ],
+ "floors": [
+  {
+   "floor": "the palest floor",
+   "file": "proof/Dusk Knight - The knight at the closer view on the iPad, today beside his keys cut at that size, the palest floor, 100 and 300 percent - 2422x1520.jpg",
+   "bytes": 968646,
+   "drawnPxPerL": 131.37926125559483,
+   "cutTodayPxPerL": 98.53444594169613,
+   "pixelsThatDiffer": 9187,
+   "probeMeanStep": {
+    "today": 12.083978536955222,
+    "closer": 14.673995992810633
+   }
+  },
+  {
+   "floor": "the darkest floor",
+   "file": "proof/Dusk Knight - The knight at the closer view on the iPad, today beside his keys cut at that size, the darkest floor, 100 and 300 percent - 2422x1516.jpg",
+   "bytes": 989665,
+   "drawnPxPerL": 131.37926125559483,
+   "cutTodayPxPerL": 98.53444594169613,
+   "pixelsThatDiffer": 7772,
+   "probeMeanStep": {
+    "today": 11.684689828845846,
+    "closer": 13.57160641150299
+   }
+  }
+ ],
+ "cut": {
+  "frames": 137,
+  "today": {
+   "pxPerL": 98.53444594169613,
+   "px": 445231,
+   "bytesLoaded": 1780924
+  },
+  "rows": {
+   "0.67": {
+    "pxPerL": 147.06633722641214,
+    "windowsPxPerL": {
+     "wide": 119.40298507462686,
+     "ipad": 147.06633722641214,
+     "phoneUpright": 143.94282422244098,
+     "phoneSideways": 143.94282422244098
+    },
+    "px": 992862,
+    "bytesLoaded": 3971448,
+    "more": 2190524
+   },
+   "0.75": {
+    "pxPerL": 131.37926125559486,
+    "windowsPxPerL": {
+     "wide": 106.66666666666667,
+     "ipad": 131.37926125559486,
+     "phoneUpright": 128.5889229720473,
+     "phoneSideways": 128.5889229720473
+    },
+    "px": 791750,
+    "bytesLoaded": 3167000,
+    "more": 1386076
+   },
+   "0.83": {
+    "pxPerL": 118.71619992975438,
+    "windowsPxPerL": {
+     "wide": 96.3855421686747,
+     "ipad": 118.71619992975438,
+     "phoneUpright": 116.19480991450057,
+     "phoneSideways": 116.19480991450057
+    },
+    "px": 646384,
+    "bytesLoaded": 2585536,
+    "more": 804612
+   }
+  },
+  "sourcePxPerL": {
+   "rider": 924.75,
+   "mount-destrier": 337
+  },
+  "windowsPxPerL": {
+   "wide": 80,
+   "ipad": 98.53444594169613,
+   "phoneUpright": 96.44169222903547,
+   "phoneSideways": 96.44169222903547
+  },
+  "scratch": {
+   "row": 0.75,
+   "pxPerL": 131.379261,
+   "hisFramesAsMeasured": true,
+   "sharedPackToday": {
+    "sheets": [
+     [
+      2048,
+      1608
+     ]
+    ],
+    "bytesLoaded": 13172736
+   },
+   "sharedPackWholeAtThatSize": {
+    "sheets": [
+     [
+      2048,
+      2004
+     ],
+     [
+      2048,
+      820
+     ]
+    ],
+    "bytesLoaded": 23134208
+   },
+   "sharedPackHisPartsAlone": {
+    "sheets": [
+     [
+      2048,
+      1804
+     ]
+    ],
+    "bytesLoaded": 14778368,
+    "more": 1605632
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "piece": "assets-src/fx-fireball/pieces/embers.png",
+ "size": [
+  1024,
+  1024
+ ],
+ "anchor": [
+  512,
+  512
+ ],
+ "partPx": 200,
+ "partSetting": "w_fireball_radius_L_evolved",
+ "faint": 8,
+ "paintFromPx": 110,
+ "paintToPx": 234,
+ "paintStrongestPx": 169,
+ "fromOfPart": 0.55,
+ "toOfPart": 1.17,
+ "midOfPart": 0.86
+}

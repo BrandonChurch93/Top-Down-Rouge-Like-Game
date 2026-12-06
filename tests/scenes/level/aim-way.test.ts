@@ -12,12 +12,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { atan2 } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
-import { ticksOf } from '../../../src/sim/contract/index';
+import { ticksOf, wayForward } from '../../../src/sim/contract/index';
 import type { AnyShape, Overlay, SimEvent, State, Vec, WeaponShape } from '../../../src/sim/contract/index';
-import { aimAngle, aimWay, angleOfWay } from '../../../src/scenes/level/aim';
+import { aimAngle, angleOfWay } from '../../../src/scenes/level/aim';
+import * as aim from '../../../src/scenes/level/aim';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import {
-  BREATH_FROM_THE_MUZZLE, CHARGE_BLOCK, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, DAMAGE_CLASSES, FACING_MARK, FACING_MARK_LOOK, SHAPES_UNDER_THE_KNIGHT,
+  BREATH_FROM_THE_MUZZLE, CHARGE_BLOCK, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, DAMAGE_CLASSES, FACING_MARK, FACING_MARK_LOOK, HORN_LOOK, SHAPES_UNDER_THE_KNIGHT,
   asWorldItem, isKnight, isShapeUnderTheKnight, riderRadius,
 } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
@@ -95,7 +96,6 @@ describe('the direction the knight\'s forward weapons take, as the scene reads i
       ride(state, way);
       // RED CONTROL of the bed: the private pair says another way.
       expect({ x: state.rider.own['dirX'], y: state.rider.own['dirY'] }, `${name}: the pair`).not.toEqual(way);
-      expect(aimWay(state), name).toEqual(way);
       expect(aimAngle(state), name).toBe(way.y === 0 ? (way.x > 0 ? 0 : Math.PI) : atan2(way.y, way.x));
       // The player tells a side (R101; GAME-PLAN-systems.md l.93): that side, level, whatever was ridden and
       // whichever side his picture shows on this tick.
@@ -103,11 +103,32 @@ describe('the direction the knight\'s forward weapons take, as the scene reads i
         for (const shown of [1, -1] as const) {
           state.rider.faceTold = side;
           state.rider.facing = shown;
-          expect(aimWay(state), `${name}, the side ${side} told, his picture's side ${shown}`).toEqual({ x: side, y: 0 });
           expect(aimAngle(state), `${name}, the side ${side} told, his picture's side ${shown}`).toBe(side > 0 ? 0 : Math.PI);
         }
       }
     }
+  }, AIM_TEST_MS);
+
+  it('is the contract\'s ONE function of the way forward (addendum 036, rule 5; src/sim/contract/state.ts, wayForward): in every state the scene\'s angle is its angle, a told bearing too, and aim.ts keeps no rule of its own', () => {
+    for (const [name, way] of WAYS) {
+      const { state } = begin();
+      ride(state, way);
+      expect(aimAngle(state), name).toBe(angleOfWay(wayForward(state)));
+      // A bearing told beside the side (Rider.faceToldDir, T51): every way of WAYS that lies on the told side.
+      for (const [told, bearing] of WAYS) {
+        if (bearing.x === 0) continue;
+        state.rider.faceTold = bearing.x > 0 ? 1 : -1;
+        state.rider.faceToldDir = { ...bearing };
+        expect(wayForward(state), `${name}, ${told} told`).toEqual(bearing);
+        expect(aimAngle(state), `${name}, ${told} told`).toBe(angleOfWay(bearing));
+        delete state.rider.faceToldDir;
+        expect(aimAngle(state), `${name}, the side of ${told} told alone`).toBe(bearing.x > 0 ? 0 : Math.PI);
+        delete state.rider.faceTold;
+        expect(aimAngle(state), `${name}, nothing told again`).toBe(angleOfWay(way));
+      }
+    }
+    // No rule of the way stands in aim.ts beside the contract's: what it gives is the angle alone.
+    expect(Object.keys(aim).sort()).toEqual(['aimAngle', 'angleOfWay']);
   }, AIM_TEST_MS);
 });
 
@@ -172,6 +193,67 @@ describe('(a) the Lance\'s beam is listed under the knight, whichever way it lie
           }
           expect(shapeAt(list, ID.lance), `${where}: the beam is kept on`).toBeGreaterThanOrEqual(0);
         }
+      }
+    }
+  }, AIM_TEST_MS);
+});
+
+describe('(a) and the Frost Horn\'s cone with it (the lead\'s ruling of Dec 5, 2026, 11:55 PM MT: "Frost Horns cone joins the shapes under the knight in T51, yes")', () => {
+  const ID = { cone: 1, evolved: 2, ring: 3, other: 4 } as const;
+  const UNDER_HIM = [ID.cone, ID.evolved] as const;
+  /** A cone's half opening: a share of a turn, no number of the game. */
+  const HALF = Math.PI / 6;
+
+  function held(list: DrawItem[], where: string, kept: boolean): void {
+    const knight = knightAt(list);
+    expect(knight, where).toBeGreaterThanOrEqual(0);
+    for (const kind of ['enemy', 'health'] as const) expect(list.some((it) => it.kind === kind), `${where}: ${kind}`).toBe(true);
+    if (!kept) expect(list.filter((it) => it.kind === 'shape').map((it) => it.id).sort(), where).toEqual(Object.values(ID).sort());
+    for (const id of UNDER_HIM) {
+      const at = shapeAt(list, id);
+      expect(at, `${where}: the cone ${id} is listed`).toBeGreaterThanOrEqual(0);
+      expect(at, `${where}: the cone ${id} under the knight`).toBeLessThan(knight);
+      for (const kind of UNDER_IT) for (const it of list.filter((i) => i.kind === kind)) {
+        // The striking part of a body that winds up is laid over the knight (model.ts): it is no body under him.
+        if (it.windPart === true) continue;
+        expect(list.indexOf(it), `${where}: the cone ${id} over ${kind} ${it.id}`).toBeLessThan(at);
+      }
+    }
+    // RED CONTROL: the Horn's shape of another kind and another weapon's cone stay over the knight.
+    for (const id of [ID.ring, ID.other] as const) {
+      const at = shapeAt(list, id);
+      if (kept && at < 0) continue;
+      expect(at, `${where}: shape ${id} over the knight`).toBeGreaterThan(knight);
+    }
+  }
+
+  it('names the Horn\'s sector in the row, and no other shape of it', () => {
+    expect(isShapeUnderTheKnight(HORN_LOOK, 'sector')).toBe(true);
+    expect(SHAPES_UNDER_THE_KNIGHT.filter(([look]) => look === HORN_LOOK).map(([look, shape]) => `${look} ${shape}`)).toEqual([`${HORN_LOOK} sector`]);
+    expect(isShapeUnderTheKnight(HORN_LOOK, 'circle')).toBe(false);
+    expect(isShapeUnderTheKnight(HORN_LOOK, 'capsule')).toBe(false);
+  }, AIM_TEST_MS);
+
+  it('lists the cone, plain and evolved, LIVE and KEPT under the knight and over every enemy and its marks, riding every way, in every window of Phase 1', () => {
+    for (const name of PHASE_1_WINDOWS) {
+      for (const [wayName, way] of WAYS) {
+        const { state, model, events } = begin(name);
+        ride(state, way);
+        const { x, y } = state.rider.pos;
+        // The cone as the rules lay it (src/sim/weapons/frost_horn.ts): from his place on the ground, about the way he rides.
+        const cone: AnyShape = { kind: 'sector', x, y, rInner: 0, rOuter: R * 4, dir: angleOfWay(way), halfAngle: HALF };
+        laid(state, ID.cone, HORN_LOOK, cone);
+        laid(state, ID.evolved, HORN_LOOK, cone);
+        state.shapes[state.shapes.length - 1]!.form = 'evolved';
+        laid(state, ID.ring, HORN_LOOK, { kind: 'circle', x, y, r: R * 2 });
+        laid(state, ID.other, state.meta.start.loadout.starter === HORN_LOOK ? LANCE : state.meta.start.loadout.starter, cone);
+        model.tick(state, events);
+        for (const alpha of ALPHAS) held(copy(model.list(state, alpha)), `${name}, riding ${wayName}, live, alpha ${alpha}`, false);
+        state.shapes = [];
+        state.clock.tick++;
+        state.run.gateTick++;
+        model.tick(state, []);
+        for (const alpha of ALPHAS) held(copy(model.list(state, alpha)), `${name}, riding ${wayName}, kept, alpha ${alpha}`, true);
       }
     }
   }, AIM_TEST_MS);

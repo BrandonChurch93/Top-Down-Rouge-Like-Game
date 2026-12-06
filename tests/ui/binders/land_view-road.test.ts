@@ -6,7 +6,7 @@ import { levelId } from '../../../src/sim/contract/index';
 import { each, kids, named } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { START, bind, frontierOf, isOpenLevel, momentOf, press, screens, sealControl, show, viewOf } from '../../../src/ui/binders/land_view';
+import { LOCK, START, bind, frontierOf, isOpenLevel, momentOf, press, screens, sealControl, show, viewOf } from '../../../src/ui/binders/land_view';
 import type { LandView } from '../../../src/ui/binders/land_view';
 import { emptyKept, levelName } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
@@ -34,6 +34,17 @@ function viewOn(elements: LayoutElement[]): LandView {
     cleared: sealsOn(elements).filter(({ seal }) => kids(seal).some((k) => k.name.endsWith(' tick'))).map((s) => s.level),
   };
 }
+/**
+ * A carried file as it stands, with the one blank the composing does not give it: the lock line's `level`, the
+ * level before the one shown in its land (the lead's rulings of Dec 6, 2026, 2:12 to 2:41 AM MT; the binder's
+ * `LOCK`). With words that name no blank the line reads as the file's own.
+ */
+function owed(elements: LayoutElement[], view: LandView): LayoutElement[] {
+  const out = structuredClone(elements);
+  const order = levels.find((l) => l.code === view.land)!.levels.map((l) => l.level);
+  for (const el of each(out)) if (el.text_key === LOCK) el.vars = { ...el.vars, level: order[order.indexOf(view.level) - ONE] ?? view.level };
+  return out;
+}
 const shown = (elements: LayoutElement[], view: LandView): LayoutElement[] => { const out = structuredClone(elements); show(out, view); return out; };
 const DEAD: Record<string, string> = { back: 'Back leaves the Land view for the World Map, the same land picked: the road\'s to take (a null)' };
 const NEW: LandView = { gold: NONE, land: LAND.code!, level: ALL[NONE]!, cleared: [] };
@@ -45,7 +56,7 @@ describe('the Land view shown from a view of the road', () => {
     for (const of of FILES) {
       const view = viewOn(of.file.elements);
       expect(momentOf(view), of.name).toBe(of.moment);
-      expect(look(boundOf(bind, SCREEN, of, view)), of.name).toEqual(look(of.file.elements));
+      expect(look(boundOf(bind, SCREEN, of, view)), of.name).toEqual(look(owed(of.file.elements, view)));
     }
   });
   it('a pick, of a locked level too, moves the ring and the panel and nothing of the lane\'s states; a level won moves the knight\'s level on', () => {

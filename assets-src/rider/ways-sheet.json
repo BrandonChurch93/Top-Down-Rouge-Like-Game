@@ -1,0 +1,26 @@
+{
+ "title": "THE KNIGHT RIDING AWAY AND TOWARD, WORKING PICTURES BESIDE HIS TWO PAINTED SIDES. A SHEET, NOTHING BUILT, NOTHING IN THE PACK. {window} {w}x{h} at the closer view (the row {row} of field_zoom_start_choices: {px} px a L), {z}00 percent.",
+ "cols": {
+  "right": "HIS PAINTED SIDE, looking right",
+  "left": "HIS PAINTED SIDE, looking left",
+  "away": "RIDING AWAY (up)",
+  "toward": "RIDING TOWARD (down)"
+ },
+ "under": {
+  "right": "the game's own still",
+  "left": "the game's own still: the mirror",
+  "away": "a working picture, one take, laid by the sheet's script",
+  "toward": "a working picture, one take, laid by the sheet's script"
+ },
+ "floor": "mean lightness {luma} of 255",
+ "foot": [
+  "COLUMNS 1 AND 2 are the game's own stills (the proof page, step 2 of my own ride at the closer view, his picture alone laid on that piece of the field at the gallop). COLUMNS 3 AND 4 are NOT the game's draw: the right figure of each take, cut by its own alpha and laid by the script on the same piece of the same still, with the plan's contact shadow and the plan's dark edge by their names. SIZED BY THE TAKE'S OWN LEFT FIGURE (the painted side again): its knight from helm to foot is laid at the painted knight's {knightL} L (the takes came at {awayPx} and {towardPx} px a L by that measure; the marks are the painter's eye, STATED)."
+ ],
+ "cost": [
+  "WHAT ANOTHER WAY WOULD COST. MEASURED, his table of today (one painted side; the other is its mirror): {painted} painted keys: the horse's gallop {gallop}, halt {halt}, rear {rear}; mane {mane}, tail {tail}; the knight {knight}; the cape streaming {cape}, hanging {capeHang}; the fall {fall}. Made from them by script: the hurt outline's edge {edge}, the gold's rim {rim}, the frost's three ranks {frost} and their white shapes {frostFlash}: {frames} frames a way. The turn and the hit hold no key (the plain mirror; the white shape made at the draw). MEASURED on the pack as packed ({packPx} px a L): those frames are {px} px of the common sheet, {mb} megabytes of loaded picture.",
+  "FOUR WAYS (the side and its mirror, away, toward): 2 ways more: {keys2} keys to paint, {frames2} frames, about {mb2} megabytes. EIGHT WAYS (those and the two aslant with their mirrors): 4 ways more: {keys4} keys, {frames4} frames, about {mb4} megabytes. STATED, a way taken as the side's measure again: {ledger}; four ways would stand at about {total2}, eight at about {total4} of {line}. THE LEAST a way could be, STATED: the gallop alone ({gallopOnly} keys), with halt, rear and fall kept on the side.",
+  "MY HOURS, STATED (an estimate from this build's own record of the one side: 17 takes, the rig's marks key by key, edge, rim, frost, the lance's and the muzzle's points, the proofs and a whole run): 7 to 10 working hours a way: four ways 14 to 20, eight ways 28 to 40; the scene's builder's and the rules' share is not in it. WHAT WOULD HAVE TO READ THE WAY: the cape (it streams against the way he rides, over or under the horse), the tail and the mane, the lance (it is painted in the knight's key; its tip, the muzzle and the aim point are places of his picture), the mount's barding (on the horse's keys), the hurt outline and the gold's rim (a frame a key), the frost's ranks, the hoof marks and the shadow on the ground.",
+  "WHAT A FRESH EYE WOULD FAULT IN THESE TWO, worst first. FLICKER OR POP: the painted side is {sideW} L wide and {sideH} L tall, away is {awayW} by {awayH}, toward {towardW} by {towardH}: a turn from the side to up or down is another shape in one step, and four ways turn through a quarter at once. ONE THING READS AS ANOTHER: riding away the level lance stands as an upright spear over his head; riding toward the lance and its gold tip lie over the horse's face and forelegs, and the cape reads as two wings. DOES NOT MATCH THE APPROVED PICTURE: both came seen nearly level, not from the raised view of his side, so the horse has no length on the ground; riding away shows no visor: plume, sunburst and caparison carry him, and to my eye he is the same knight; the horse is painted larger against the knight than on KN1-1.",
+  "MY PICK: he keeps his two painted sides and the blade on the ground this round. If Brandon's eye refuses the blade: FOUR ways, not eight, painted anew from the raised view as layers like his side (not these two cards), the megabytes counted first; eight ways go over the line as the pack is cut today."
+ ]
+}

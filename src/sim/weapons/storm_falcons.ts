@@ -11,7 +11,7 @@ import { cos, hypot, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
-  addShock, aimable, animScale, beat, byNearThenOld, dist, facingAngle, foes, hit, inCircle, isBig, num, ownList,
+  addShock, aimable, animScale, beat, byNearThenOld, dist, facingAngle, flash, foes, hit, inCircle, isBig, num, ownList,
   ownNumber, periodS, row, rowFlag, rowHas, show, strikeProps, TURN,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -153,7 +153,7 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
     // of Dec 2, 2026, 10:47 PM MT). It is a hit of its own: it rolls its own crit.
     // For the scene (contract 3, W1; game-plan/SOUND.md l.320, "lands with a lightning bolt ... round the
     // target"): the lightning's circle, live on this one tick.
-    show(f, `bolt${d.falcon}@${d.born}`, { kind: 'circle', x: d.x, y: d.y, r: d.boltRadius }, { from: f.now, until: f.now });
+    flash(f, `bolt${d.falcon}@${d.born}`, { kind: 'circle', x: d.x, y: d.y, r: d.boltRadius });
     for (const e of foes(f.state).filter((b) => inCircle(b, d.x, d.y, d.boltRadius)).sort(byNearThenOld(d))) {
       hit(f, e, d.damage, { local: d.share * d.bolt, from: null });
       if (!struck.includes(e)) struck.push(e);

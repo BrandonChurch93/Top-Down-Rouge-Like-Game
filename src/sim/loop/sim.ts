@@ -185,7 +185,8 @@ class Loop implements Sim {
       case 'face':
         // R101: a told facing side and its taking away are stored at once, under a closed gate too, as the
         // stick is. The loop writes the key itself; the rider's step 5 holds the side (R102).
-        setFaceTold(state, input.side);
+        // T51: and the bearing told beside it, where one came (Rider.faceToldDir).
+        setFaceTold(state, input.side, input.x, input.y);
         return;
       case 'view':
         // The camera at a ring (work/CAMERA.md): the window at 1.00x and its top HUD strip go to view.base; w
