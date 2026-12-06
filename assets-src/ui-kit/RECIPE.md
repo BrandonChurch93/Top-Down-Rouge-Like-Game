@@ -1605,6 +1605,12 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 59: LEVEL UP, THE POP-UP OF THE ROUND TOOLS BY THE LEAD'S SEVEN RULINGS, THE BUILDERS' SHEET; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+- WHAT: `proof_levelup_toolpop_ruled.py` (new) over `proof_levelup_toolpop.py` (a Pop with `ruled` set now also draws: a used-up tool with "None left this run." in the help's place and ONE button CLOSE; the focus as a ring in the kit's dark ink or as the kit's state `ready`; the computer's sheet grown by the caps). `make`, the stills tool with `--lay out/work/levelup/ruled_lay.json` (windows wide and phoneUpright), `sheet 06f459f6`.
+- Seven stills: the computer's Reroll with the focus two ways, Banish, a used-up Hold; the upright phone's Reroll, Banish, a used-up Hold. Three crops of the computer's at true size.
+- Every still without the stand-in field's two numbers and its mount health bar.
+
 ## KIT 57: LEVEL UP, THE OPTIONS OF THE CARD'S FACE ON THE iPAD AND THE COMPUTER; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
 
 - WHAT: `proof_levelup_options.py make ipad wide`, then the stills tool with `--trial out/work/levelup/trial.json` and `--lay out/work/levelup/opt_lay_1.json`, `opt_lay_2.json` and `opt_lay_today.json` (windows wide,ipad), then `sheet 06f459f6 ipad wide`. Today's hand and the options A to E, the same hand and the worst hand, Text 100, on the tree of main 06f459f6 merged.

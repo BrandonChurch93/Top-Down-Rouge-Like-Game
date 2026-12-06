@@ -5,6 +5,20 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 59: LEVEL UP, THE POP-UP OF THE ROUND TOOLS BY THE SEVEN RULINGS, THE BUILDERS' SHEET: A SHEET ONLY, NOTHING CUT (written 4:25 AM MT, Dec 6, 2026); HOLDS MAIN 06f459f606e86668a4520d2e1f8d8023a53359e4; a child of KIT 58 b466d7e5
+
+FIRST: no test of `npm test` holds the base's table; its `--check` was in the 20 checks of T51 on this tree (7cada797). This rev changes two proof scripts (one new), adds one proof picture, RECIPE.md and this block. NOT RUN in this rev: the 20 checks, the quick list, tsc, the build, marks, the whole npm test.
+
+- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - Level Up pop-up of the round tools by the seven rulings, not approved, nothing cut, main 06f459f6 - 3620x3277.webp` (2,911,792 B, lossless). The computer: Reroll with the focus way A (the kit's ring in its dark ink, 2 px outside the button) and way B (the button in the kit's state `ready`), Banish, a used-up Hold; the three sheets again at true size. The upright phone: Reroll, Banish, a used-up Hold.
+- MEASURED (the script, before the sheet was written): 9 pairs of stills proven different, none equal; the least, the computer's Reroll with the ring against Banish, 41,291 px of 2,073,600.
+- THE NEW SIZES (STATED, the script's): scrim rgba(0,0,0,.6) (styles.json dim_layer); the cost line in the kit's soft ink; button words 14 pt; key caps 16 pt (5 over the button's lower edge, 11 under); the computer's sheet 345 x 179 pt (the planner's 345 x 174): it grows upward by the caps' 11 pt and keeps 16 pt under them; the upright phone's 345 x 168 pt; buttons 148.7 x 48 pt.
+- MINE on it: CLOSE on the iron button with the cap Esc; the ring 3 px wide (the kit's gold line's width); the lit state is `ready` (the kit names no lit state of a button); the order of the used-up sheet (the no first, the help under it) is my reading of ruling 4.
+- MY FAULTS of it, worst first (on the sheet): way B is not seen alone (MY PICK: A); A's ring is a hair line crossed by the key cap; "None left this run." in the soft ink reads little apart from the help line; CLOSE has no cap for Enter; the sheet covers cards (ruled: it stands); the title's size.
+- A FAULT OF MY OWN SCRIPT CURED HERE: `proof_levelup_toolpop.py` named its loop over the caps `word`, the name of the button words' size, so a ruled pop-up on a window of keys could not be made (KIT 56 made the phones alone and did not meet it).
+- RECEIVED, NOT WORKED: reader 1's table of the sideways phone (4:22 AM; P1 to P36: capitals stand high on the face of every button, tab, key cap and small plate, RIDE T13 B42; BUY groups begin at a fixed place; P24 and P25, a soft fade of 24 px at a list's cut edge, ruled a row for the kit and the apps builder; P14 the Stable's padlock group, P33 the NEW tag on the WEAPONS tab); reader 3's third table (rows 91 to 124); reader 6's C12.
+- Free disk at writing: 2511 MB.
+
+
 ## KIT 58: THE CLEAN SHEET WITHOUT THE RED DASH, AND THE SCRATCH JOIN WITH THE SECOND HELPER'S ef260b7b (written 4:20 AM MT, Dec 6, 2026); HOLDS MAIN 06f459f606e86668a4520d2e1f8d8023a53359e4; a child of KIT 57 9177fc70
 
 FIRST: no test of `npm test` holds the base's table; its `--check` was in the 20 checks of T51 on this tree (7cada797). This rev changes one proof script and one proof picture, RECIPE.md and this block. NOT RUN in this rev on my branch: the 20 checks, the quick list, tsc, the build, marks, the whole npm test.
