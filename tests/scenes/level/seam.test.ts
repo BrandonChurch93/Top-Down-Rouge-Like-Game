@@ -10,6 +10,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { DAMAGE_CLASSES, ELITE_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, PICKUP_LOOKS, RING_COMING, RING_GOING, RING_LOOKS, SOLID_CLASSES, SPARK_LOOKS, STATUS_LOOKS, STATUS_MARKS, blankItem, bodyIds, landBodies } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { FIRST_LAND, LAND_FLOORS, landCodeOf } from '../../../src/scenes/level/lands';
+import { measuresTop } from '../../../src/scenes/level/measure';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { STAND_INS } from '../../../src/scenes/level/standins';
 import { DRAW_TABLE, casesOf, layItem, painterOf, standInCases, standInIdsLeft, standInsWhy, wholeKindPainted } from '../../../src/scenes/level/table';
@@ -325,7 +326,8 @@ describe('the picture seam of a level\'s scene', () => {
     expect(scene.standIns().map((x) => x.id)).toEqual(STAND_INS.map((x) => x.id).filter((id) => !LAND_FLOORS.some((f) => f.standIn === id)));
 
     const nows: number[] = [];
-    paint('enemy', BOAR, ANY, (it, s) => { nows.push(s.now ?? -1); testBody(it, s); });
+    // The askings of the draw: a body's top is measured with a sink of its own, outside the draw (measure.ts, measuresTop).
+    paint('enemy', BOAR, ANY, (it, s) => { if (!measuresTop(s)) nows.push(s.now ?? -1); testBody(it, s); });
     // The frame is not held yet: the shadow is laid, the picture is not drawn, and no sprite is made.
     draw(scene, 0.5);
     expect(scene.counts().pictures).toBe(0);

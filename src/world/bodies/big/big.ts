@@ -401,10 +401,19 @@ export function deathTicks(clips: BigClips): number {
  * the fall's last tick and was gone on the next, and the fifth and sixth of six were never shown
  * (tests/world/bodies/big/death-fade.test.ts, red first).
  */
-export function deathShares(clips: BigClips): readonly [number, number] {
+export function deathShares(clips: Pick<BigClips, 'times' | 'deathKeys'>): readonly [number, number] {
   const times = clips.times, n = Math.max(clips.deathKeys, 1);
   const stand = Math.min(times.deathKey, times.deathFall / n);
   return [stand, n * stand < times.deathFall ? n * stand : (n - 1) * stand];
+}
+
+/**
+ * How strong a dead big body is drawn `u` ticks into its fall (the hitstop behind it): whole until its last key
+ * begins to fade, nothing from the fall's end. A part that dies with its boss (./standard.ts) pales by the same.
+ */
+export function deathStrength(clips: Pick<BigClips, 'times' | 'deathKeys'>, u: number): number {
+  const fall = clips.times.deathFall, fadeFrom = deathShares(clips)[1];
+  return u < fadeFrom ? 1 : u >= fall ? 0 : 1 - easeInOut((u - fadeFrom) / (fall - fadeFrom));
 }
 
 /** The pose of a big body at the moment `now` (ticks of the rules, with the share between two ticks). */
@@ -414,10 +423,9 @@ export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose 
   // the hitstop, "a tiny freeze" (ENEMIES-bosses.md l.223): the picture of the tick it died, held without motion.
   // PICK (the line names the freeze and not its picture): the pose the body had on that tick.
   if (t < times.deathHitstop) return { ...alive(clips, { ...at, deadAt: undefined }, at.deadAt), clip: 'hitstop', t };
-  const u = t - times.deathHitstop, [stand, fadeFrom] = deathShares(clips);
+  const u = t - times.deathHitstop, [stand] = deathShares(clips);
   // PICK (the card's last death key is "a short spray, fading": an effect and no pose): once the painted keys
   // are through, the last of them lies and fades to nothing by the end of the fall (l.231).
   const key = Math.min(Math.floor(u / stand), clips.deathKeys - 1);
-  const alpha = u < fadeFrom ? 1 : u >= times.deathFall ? 0 : 1 - easeInOut((u - fadeFrom) / (times.deathFall - fadeFrom));
-  return { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha };
+  return { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha: deathStrength(clips, u) };
 }

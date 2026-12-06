@@ -438,6 +438,73 @@ export function readModelSeeds(modelText: string): Cited<{ seeds: number; from: 
 }
 
 // ---------------------------------------------------------------------------------------------------
+// The expected rider's campaign: the order he buys ranks in, and how long a level is ridden again
+
+/**
+ * The order the model's expected rider buys his ranks in (balance_model.py, UPGRADE_BUY_ORDER: one rank of each
+ * kind in turn, `ranks_from_total`), as the data's ids of the kinds (the settings up_<kind>).
+ */
+export function readBuyOrder(modelText: string): Cited<string[]> {
+  const lines = modelText.split('\n');
+  const start = lines.findIndex((l) => /^UPGRADE_BUY_ORDER = \[/.test(l));
+  if (start < 0) throw new Error(`${MODEL_FILE}: no "UPGRADE_BUY_ORDER = ["`);
+  let end = start;
+  while (end < lines.length && !lines[end]!.includes(']')) end++;
+  const kinds = [...lines.slice(start, end + 1).join(' ').matchAll(/"(\w+)"/g)].map((m) => `up_${m[1]}`);
+  if (kinds.length === 0 || new Set(kinds).size !== kinds.length) throw new Error(`${MODEL_FILE} l.${start + 1}: the buy order names no kind, or one twice`);
+  return { value: kinds, file: MODEL_FILE, line: start + 1 };
+}
+
+/** The two bounds of the model's campaign (balance_model.py, `def campaign`). */
+export interface CampaignRule {
+  /** A level is ridden again while more than this share of the riders is still stuck on it. */
+  stuckShare: number;
+  /** And never more often than this. */
+  maxAttempts: number;
+}
+
+/** The bounds of the model's campaign: "while mass > S and k < max_attempts", and the max_attempts of its `def`. */
+export function readCampaignRule(modelText: string): Cited<CampaignRule> {
+  const def = lineOf(modelText, /^def campaign\(.*\bmax_attempts=(\d+)/, MODEL_FILE);
+  const loop = lineOf(modelText, /^\s+while mass > (\d+(?:\.\d+)?) and k < max_attempts:/, MODEL_FILE);
+  return { value: { stuckShare: Number(loop.match[1]), maxAttempts: Number(def.match[1]) }, file: MODEL_FILE, line: loop.line };
+}
+
+/** The model's campaign row of a land (balance_model_output.txt, "Campaign, expected rider"). */
+export interface ModelCampaign {
+  /** The seeds of each attempt of the model's campaign. */
+  seeds: number;
+  ranksOnArrival: number;
+  /** The first-attempt clear rate in %, by the header of its column: L1 and on, and Lord. */
+  firstAttemptPct: Record<string, number>;
+  goldByLandEnd: number;
+}
+
+/** The header of the lord's column in the model's campaign table. */
+export const MODEL_LORD_COLUMN = 'Lord';
+/** The header of a level's column in the model's campaign table: L<level>, and Lord for the lord's level. */
+export const modelLevelColumn = (level: LevelFacts): string => (level.lord ? MODEL_LORD_COLUMN : `L${level.level}`);
+
+/** The model's campaign row of a land, from an output of the model. */
+export function readModelCampaign(text: string, file: string, land: number): Cited<ModelCampaign> {
+  const table = tableWith(text, file, 'Land', 'Ranks on arrival', MODEL_LORD_COLUMN, 'Gold banked by land end');
+  const seeds = /(\d+) seeds per attempt/.exec(text.split('\n')[table.headerLine - 2] ?? '');
+  if (!seeds) throw new Error(`${file} l.${table.headerLine - 1}: the line above the campaign table names no seed count`);
+  const row = table.rows.find((r) => Number(r.cells[column(table, file, 'Land')]) === land);
+  if (!row) throw new Error(`${file} l.${table.headerLine}: the campaign table has no row for land ${land}`);
+  const whole = (name: string): number => {
+    const n = Number((row.cells[column(table, file, name)] ?? '').replace(/,/g, ''));
+    if (!Number.isFinite(n)) throw new Error(`${file} l.${row.line}: the cell "${name}" is no number`);
+    return n;
+  };
+  const firstAttemptPct: Record<string, number> = {};
+  table.header.forEach((h, i) => {
+    if (/^L\d+$/.test(h) || h === MODEL_LORD_COLUMN) firstAttemptPct[h] = Number(row.cells[i]);
+  });
+  return { value: { seeds: Number(seeds[1]), ranksOnArrival: whole('Ranks on arrival'), firstAttemptPct, goldByLandEnd: whole('Gold banked by land end') }, file, line: row.line };
+}
+
+// ---------------------------------------------------------------------------------------------------
 // The recipes: which relic opens which weapon's evolution
 
 export const SYSTEMS_FILE = 'game-plan/GAME-PLAN-systems.md';

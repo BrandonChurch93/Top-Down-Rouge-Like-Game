@@ -1,0 +1,441 @@
+{
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Rune Stones the stone of the take, at the hit circle beside two thirds with the rim, computer at the closer view - main 054cb0ea - 3126x3656.png",
+   "bytes": 1234995
+  },
+  {
+   "sheet": "Dusk Knight - Rune Stones the stone of the take, at the hit circle beside two thirds with the rim, upright phone at the closer view - main 054cb0ea - 2806x2569.png",
+   "bytes": 751707
+  }
+ ],
+ "main": "054cb0ea",
+ "take": {
+  "original": "original/t1_stones_above.png",
+  "sha256": "106cbfe509c7394b31f7de349b92d81c21af26fd18ee4bb70b0b6f1796c443b1",
+  "bytes": 1443519,
+  "size": [
+   1774,
+   887
+  ],
+  "specksLeftOutPx": 13,
+  "stones": {
+   "above-a": {
+    "file": "pieces/above-a.png",
+    "box": [
+     105,
+     98,
+     675,
+     679
+    ],
+    "frame": [
+     675,
+     679
+    ],
+    "solidAreaPx": 334756,
+    "roundRadiusPx": 326.43,
+    "middle": [
+     0.5016,
+     0.5018
+    ],
+    "alphaOfTheSolid": {
+     "least": 128,
+     "middle": 253,
+     "most": 255
+    },
+    "sha256": "4a6d61b1c46000a27d4030e391df3860d6725011b202840371efe659bf912de7"
+   },
+   "above-b": {
+    "file": "pieces/above-b.png",
+    "box": [
+     1012,
+     96,
+     658,
+     679
+    ],
+    "frame": [
+     658,
+     679
+    ],
+    "solidAreaPx": 313342,
+    "roundRadiusPx": 315.82,
+    "middle": [
+     0.4901,
+     0.5175
+    ],
+    "alphaOfTheSolid": {
+     "least": 128,
+     "middle": 253,
+     "most": 255
+    },
+    "sha256": "22dc73167a3265edee2aa0079cfd2bffa2f17e1862f9190c2096e4a26d5689af"
+   }
+  }
+ },
+ "measures": [
+  {
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "pxPerL": 106.66666666666667,
+   "above-a hit": {
+    "askedPx": [
+     55.1,
+     55.5
+    ],
+    "drawnPx": [
+     55,
+     55
+    ],
+    "offPx": [
+     0.0,
+     -0.26
+    ]
+   },
+   "above-a twoThirds": {
+    "askedPx": [
+     36.8,
+     37.0
+    ],
+    "drawnPx": [
+     37,
+     37
+    ],
+    "offPx": [
+     -0.03,
+     -0.29
+    ]
+   },
+   "above-a largestPx": [
+    101.8,
+    102.5
+   ],
+   "above-b hit": {
+    "askedPx": [
+     55.6,
+     57.3
+    ],
+    "drawnPx": [
+     56,
+     57
+    ],
+    "offPx": [
+     -0.13,
+     -0.36
+    ]
+   },
+   "above-b twoThirds": {
+    "askedPx": [
+     37.0,
+     38.2
+    ],
+    "drawnPx": [
+     37,
+     38
+    ],
+    "offPx": [
+     -0.45,
+     -0.19
+    ]
+   },
+   "above-b largestPx": [
+    102.6,
+    105.9
+   ],
+   "rim": {
+    "askedRadiusPx": 26.67,
+    "drawnWidthPx": 55,
+    "drawnHeightPx": 54,
+    "offPx": [
+     -0.08,
+     0.14
+    ]
+   }
+  },
+  {
+   "window": "ipad",
+   "width": 2048,
+   "height": 1536,
+   "pxPerL": 131.37926125559483,
+   "above-a hit": {
+    "askedPx": [
+     67.9,
+     68.3
+    ],
+    "drawnPx": [
+     68,
+     68
+    ],
+    "offPx": [
+     -0.31,
+     -0.42
+    ]
+   },
+   "above-a twoThirds": {
+    "askedPx": [
+     45.3,
+     45.5
+    ],
+    "drawnPx": [
+     45,
+     46
+    ],
+    "offPx": [
+     0.16,
+     -0.46
+    ]
+   },
+   "above-a largestPx": [
+    125.4,
+    126.2
+   ],
+   "above-b hit": {
+    "askedPx": [
+     68.4,
+     70.6
+    ],
+    "drawnPx": [
+     68,
+     71
+    ],
+    "offPx": [
+     -0.09,
+     0.19
+    ]
+   },
+   "above-b twoThirds": {
+    "askedPx": [
+     45.6,
+     47.1
+    ],
+    "drawnPx": [
+     46,
+     47
+    ],
+    "offPx": [
+     0.13,
+     -0.22
+    ]
+   },
+   "above-b largestPx": [
+    126.4,
+    130.4
+   ],
+   "rim": {
+    "askedRadiusPx": 32.84,
+    "drawnWidthPx": 67,
+    "drawnHeightPx": 67,
+    "offPx": [
+     0.08,
+     -0.05
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "width": 1179,
+   "height": 2556,
+   "pxPerL": 128.5889229720473,
+   "above-a hit": {
+    "askedPx": [
+     66.5,
+     66.9
+    ],
+    "drawnPx": [
+     66,
+     67
+    ],
+    "offPx": [
+     0.28,
+     0.24
+    ]
+   },
+   "above-a twoThirds": {
+    "askedPx": [
+     44.3,
+     44.6
+    ],
+    "drawnPx": [
+     44,
+     45
+    ],
+    "offPx": [
+     0.25,
+     0.2
+    ]
+   },
+   "above-a largestPx": [
+    122.8,
+    123.5
+   ],
+   "above-b hit": {
+    "askedPx": [
+     67.0,
+     69.1
+    ],
+    "drawnPx": [
+     67,
+     69
+    ],
+    "offPx": [
+     0.02,
+     0.33
+    ]
+   },
+   "above-b twoThirds": {
+    "askedPx": [
+     44.7,
+     46.1
+    ],
+    "drawnPx": [
+     45,
+     46
+    ],
+    "offPx": [
+     0.24,
+     0.43
+    ]
+   },
+   "above-b largestPx": [
+    123.7,
+    127.7
+   ],
+   "rim": {
+    "askedRadiusPx": 32.15,
+    "drawnWidthPx": 65,
+    "drawnHeightPx": 65,
+    "offPx": [
+     -0.32,
+     0.12
+    ]
+   }
+  },
+  {
+   "window": "phoneSideways",
+   "width": 2556,
+   "height": 1179,
+   "pxPerL": 128.58892297204727,
+   "above-a hit": {
+    "askedPx": [
+     66.5,
+     66.9
+    ],
+    "drawnPx": [
+     66,
+     67
+    ],
+    "offPx": [
+     -0.21,
+     0.11
+    ]
+   },
+   "above-a twoThirds": {
+    "askedPx": [
+     44.3,
+     44.6
+    ],
+    "drawnPx": [
+     44,
+     45
+    ],
+    "offPx": [
+     -0.25,
+     0.07
+    ]
+   },
+   "above-a largestPx": [
+    122.8,
+    123.5
+   ],
+   "above-b hit": {
+    "askedPx": [
+     67.0,
+     69.1
+    ],
+    "drawnPx": [
+     67,
+     69
+    ],
+    "offPx": [
+     -0.48,
+     0.2
+    ]
+   },
+   "above-b twoThirds": {
+    "askedPx": [
+     44.7,
+     46.1
+    ],
+    "drawnPx": [
+     45,
+     46
+    ],
+    "offPx": [
+     -0.26,
+     0.3
+    ]
+   },
+   "above-b largestPx": [
+    123.7,
+    127.7
+   ],
+   "rim": {
+    "askedRadiusPx": 32.15,
+    "drawnWidthPx": 65,
+    "drawnHeightPx": 65,
+    "offPx": [
+     0.18,
+     -0.01
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "tick": 6,
+   "what": "just thrown",
+   "movedPx": 5224
+  },
+  {
+   "window": "wide",
+   "tick": 24,
+   "what": "in flight: the trace in three cut lengths",
+   "movedPx": 7948
+  },
+  {
+   "window": "wide",
+   "tick": 44,
+   "what": "the tick after the first corner inside the window (the box's edge): the flash whole",
+   "movedPx": 8627
+  },
+  {
+   "window": "wide",
+   "tick": 47,
+   "what": "three ticks on: the flash drawn in, the trace begun anew",
+   "movedPx": 9075
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 6,
+   "what": "just thrown",
+   "movedPx": 7579
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 24,
+   "what": "in flight: the trace in three cut lengths",
+   "movedPx": 11660
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 120,
+   "what": "the tick after the first corner inside the window (a foe): the flash whole",
+   "movedPx": 12016
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 123,
+   "what": "three ticks on: the flash drawn in, the trace begun anew",
+   "movedPx": 12211
+  }
+ ]
+}

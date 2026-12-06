@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=stick | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=stick | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net | only=parts]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -33,7 +33,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'press' || only === 'taken' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'press' || only === 'taken' || only === 'parts' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -1092,6 +1092,146 @@ try {
     say(came && Array.isArray(settled) && settled.every((f) => !f.holding && f.laid.startsWith('main_menu/') && f.controls > 0 && f.screen === 'main_menu'),
       `menus: the files let through, the wait ends and Main is laid with its controls: ${JSON.stringify(Array.isArray(settled) ? settled[settled.length - 1] : settled)}`);
     say(faults.length === 0, `menus: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+    await context.close();
+  }
+
+  // THE KIT IN TWO PARTS (the lead's ruling of Dec 6, 2026, 12:48 AM MT on the first load; src/ui/paint.ts
+  // `Kit.take`, src/app/game.ts `kitHolds`): the live page by its own clock, every file of the kit held back on
+  // the way from the site and let through only while the first screen has not stood. What is asked for after
+  // the Title stands (the rest, a gang at a time, and the pictures of RIDE's mark) stays held back, and the
+  // Title stands with its RIDE on its own pictures alone: no stand-in of the kit, the words in their own face.
+  // A menu opened then waits for its own pictures; let through one at a time, the oldest first, it is laid
+  // before the kit is whole; with all let through the kit is whole, each file asked for once.
+  if (only === null || only === 'parts') {
+    const name = windows[0][0];
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    /** The check's own patience, in ms: the Title, a menu's pictures, the whole kit. No number of the game. */
+    const [TITLE_MS, MENU_MS, WHOLE_MS] = [30000, 30000, 120000];
+    /** Every file of the kit asked of the site, in the order asked; those held back; whether all go through. */
+    const order = [];
+    let waiting = [];
+    let open = false;
+    /** Every other file of the built site's assets asked for, with the count of the kit's files asked before it. */
+    const others = [];
+    /** Where the register's pictures lie in the built site: the kit's folder, and each file the register names outside it (the app's icon), read from the built register. */
+    const KIT_AT = 'assets/ui/kit/';
+    const outside = new Set();
+    // A row's file is told from the folder over the kit's (`kit/...`, `icon/...`): a word of a row that is a file of that folder in the built site, outside the kit's.
+    const UI_AT = KIT_AT.slice(0, KIT_AT.length - 'kit/'.length);
+    const walk = (value) => { if (typeof value === 'string') { if (!value.startsWith('kit/') && !value.includes(' ') && value.includes('/') && existsSync(at('dist', UI_AT, value))) outside.add(new URL(`${UI_AT}${value}`, site.url).pathname); } else if (value !== null && typeof value === 'object') for (const inner of Object.values(value)) walk(inner); };
+    walk(JSON.parse(readFileSync(at('dist', 'assets', 'ui', 'kit', 'register.json'), 'utf8')).parts);
+    const ofKit = (pathname) => pathname.includes(KIT_AT) || outside.has(pathname);
+    page.on('request', (req) => { const url = new URL(req.url()); if (url.pathname.includes('assets/') && !ofKit(url.pathname)) others.push({ url: url.pathname, after: order.length }); });
+    await page.route((url) => ofKit(url.pathname), (route) => { order.push(route.request().url().replace(site.url, '')); if (open) void route.continue(); else waiting.push(route); });
+    const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+    const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
+    const frames = (count) => run(async (count) => {
+      const g = window.game;
+      const seen = [];
+      for (let n = 0; n < count; n++) {
+        await new Promise((next) => requestAnimationFrame(next));
+        seen.push({ controls: g.controls().length, laid: g.laid(), screen: g.screen().id, whole: g.kitParts().whole, come: g.kitParts().come });
+      }
+      return seen;
+    }, count);
+    const bytesOf = (urls) => urls.reduce((sum, url) => { const file = at('dist', decodeURIComponent(url.split('?')[0]).replace(/^\//, '')); return sum + (existsSync(file) ? readFileSync(file).length : 0); }, 0);
+    await page.goto(`${site.url}?mode=live&window=${name}`);
+    // Until the first screen stands, what was asked for before each look is let through; what waits when the
+    // look says it stands was asked for after it (the Title lacked nothing then) and stays held back.
+    const firstStood = () => run(() => window.game !== undefined && window.game.kitParts().first === true);
+    let stood = false;
+    const began = Date.now();
+    while (!stood && Date.now() - began < TITLE_MS) {
+      const batch = waiting;
+      waiting = [];
+      stood = (await firstStood()) === true;
+      if (stood) waiting = [...batch, ...waiting]; else for (const route of batch) void route.continue();
+      if (!stood) await new Promise((next) => setTimeout(next, 5));
+    }
+    const first = order.length - waiting.length;
+    const ready = stood && await until(() => window.showcase !== undefined && window.game.kitParts().come > 0 && window.game.laid() !== null, TITLE_MS);
+    if (ready) await run(async () => { await window.showcase.ready; });
+    const atTitle = await run(() => {
+      const g = window.game;
+      return { screen: g.screen().id, laid: g.laid(), ride: g.controls().filter((c) => c.id === 'menu.title.ride' && c.enabled).length, parts: g.kitParts(), kitFiles: g.standIns().screens.filter((s) => s.id === 'ui.kit.file').length, holding: g.world().holding };
+    });
+    const firstFiles = order.slice(0, first);
+    say(ready && !atTitle.fault && atTitle.screen === 'title' && typeof atTitle.laid === 'string' && atTitle.laid.startsWith('title/') && atTitle.ride === 1
+      && atTitle.parts.twoParts === true && atTitle.parts.first === true && atTitle.parts.faced === true && atTitle.parts.whole === false && atTitle.parts.come === first && first > 0 && first < atTitle.parts.asked && atTitle.kitFiles === 0,
+      `parts: the Title stands with its RIDE on ${first} files of the kit (${bytesOf(firstFiles)} bytes) of the ${atTitle.parts?.asked} of this window, the ${waiting.length} asked for after it held back; the kit is not whole, the words are in their own face and no file of the kit is a stand-in: ${JSON.stringify(atTitle)}`);
+    console.log(`page-check: NOTE  parts: the kit's files asked for before the Title stood: ${firstFiles.map((url) => url.split('/').pop()).join(', ').slice(0, 1200)}`);
+    // The shared pack (src/app/world.ts `WorldDoor.common`): asked for when the Title stands, on a door that has the word.
+    const commonBefore = others.filter((o) => o.url.includes('assets/common/') && o.after < first);
+    console.log(`page-check: NOTE  parts: of the shared pack ${commonBefore.length} files were asked for before the last of the Title's own pictures${commonBefore.length > 0 ? ' (OWED: the door of this tree asks at its install; its word `common` moves it behind the Title)' : ''}; other files of the site's assets asked for by then: ${others.filter((o) => o.after < first && !o.url.includes('assets/common/')).map((o) => o.url.split('/').pop()).join(', ').slice(0, 600)}`);
+    // THE LAYOUTS OF THE TOP BARS BY FAMILY AND TEXT SIZE (the same ruling, (3): "132 layouts, 1.02 megabytes; one
+    // window needs 11"; src/ui/hud-top.ts): of the files of the boss's bar's layouts and the HUD's own, those
+    // asked for before the Title stood are this window's family's at the page's Text size, and no other's.
+    const family = await run(() => window.game.layout().family);
+    const barFiles = others.filter((o) => o.after <= first).map((o) => o.url.split('/').pop()).filter((file) => /^(bar_[a-z_]+|hud_wave)_(computer|ipad|sideways_phone|upright_phone)(_t\d+)?-[^.]*\.js$/.test(file));
+    const notMine = barFiles.filter((file) => !new RegExp(`^(bar_[a-z_]+|hud_wave)_${family}-[^.]*\\.js$`).test(file));
+    say(typeof family === 'string' && barFiles.length > 0 && notMine.length === 0,
+      `parts: of the layouts of the top bars ${barFiles.length} were asked for before the Title stood (${bytesOf(barFiles.map((file) => `assets/${file}`))} bytes), each of the ${family} at the page's Text size; of another family or size: ${notMine.length}${notMine.length ? ` (${notMine.slice(0, 4).join(', ')} ...)` : ''}`);
+    const SAMPLED = 30;
+    const held = await frames(SAMPLED);
+    say(Array.isArray(held) && held.length === SAMPLED && held.every((f) => f.screen === 'title' && f.controls > 0 && f.laid.startsWith('title/') && f.whole === false && f.come === first),
+      `parts: on ${SAMPLED} painted frames with the rest held back the Title stands laid with its controls and the kit is not whole: ${JSON.stringify(Array.isArray(held) ? held[held.length - 1] : held)}`);
+    // A menu opened while the rest is held back: it waits for its own pictures, the Title's picture stays and
+    // nothing of it can be pressed; with those pictures alone let through it is laid, the kit still not whole.
+    const menu = await run(() => window.game.moments().find((m) => m.startsWith('main_menu/')) ?? null);
+    if (typeof menu !== 'string') say(false, `parts: no moment of the Main menu for this window: ${JSON.stringify(menu)}`);
+    else {
+      const before = order.length;
+      await run((m) => { const [id, moment] = m.split('/'); window.game.openLive(id, moment); }, menu);
+      const waits = await frames(SAMPLED);
+      const mine = waiting.filter((route) => order.indexOf(route.request().url().replace(site.url, '')) >= before);
+      say(Array.isArray(waits) && waits.every((f) => f.screen === 'main_menu' && f.whole === false) && mine.length > 0 && waits.slice(-1).every((f) => f.laid.startsWith('title/') && f.controls === 0),
+        `parts: the Main menu opened with the rest held back asks for ${mine.length} files of its own; while they are held back the Title's picture stays and nothing of it can be pressed: ${JSON.stringify(Array.isArray(waits) ? waits[waits.length - 1] : waits)}`);
+      // The files held back are let through one at a time, the oldest first (the menu takes its controls' other
+      // states with its pictures, and one of those may be on its way already, asked for with RIDE's mark), each
+      // when the one before has come, until the menu stands: it stands before the kit is whole.
+      let laid = false;
+      let freed = 0;
+      const from = Date.now();
+      while (!laid && Date.now() - from < MENU_MS) {
+        const route = waiting.shift();
+        if (route !== undefined) { freed += 1; const want = first + freed; void route.continue(); await until((n) => window.game.kitParts().come >= n, MENU_MS, want); }
+        laid = (await run(async () => { await new Promise((next) => requestAnimationFrame(next)); return window.game.laid() !== null && window.game.laid().startsWith('main_menu/') && window.game.controls().length > 0; })) === true;
+        if (!laid && route === undefined) await new Promise((next) => setTimeout(next, 5));
+      }
+      const atMenu = await run(() => ({ laid: window.game.laid(), controls: window.game.controls().length, parts: window.game.kitParts(), kitFiles: window.game.standIns().screens.filter((s) => s.id === 'ui.kit.file').length }));
+      say(laid && !atMenu.fault && atMenu.parts.whole === false && atMenu.parts.come < atMenu.parts.asked && atMenu.kitFiles === 0 && waiting.length > 0,
+        `parts: ${freed} of the files held back let through, the oldest first, the Main menu is laid with its controls while ${waiting.length} files of the rest are still held back and the kit is not whole: ${JSON.stringify(atMenu)}`);
+    }
+    // All let through: the kit is whole, the menus told at boot are answered, each file was asked for once.
+    open = true;
+    // The frames from here to the whole kit, read as they come: the screen keeps its controls on every one of them.
+    const through = run(async (ms) => {
+      const g = window.game;
+      let bare = 0;
+      let seen = 0;
+      for (let waited = 0, last = null; !g.kitParts().whole && waited < ms;) {
+        const now = await new Promise((next) => requestAnimationFrame(next));
+        if (last !== null) waited += now - last;
+        last = now;
+        seen += 1;
+        if (g.controls().length === 0) bare += 1;
+      }
+      return { seen, bare };
+    }, WHOLE_MS);
+    for (const route of waiting.splice(0)) void route.continue();
+    const passed = await through;
+    const whole = await until(() => window.game.kitParts().whole === true && window.game.world().holding === false && window.game.controls().length > 0, WHOLE_MS);
+    const settled = await frames(SAMPLED);
+    const end = await run(() => ({ parts: window.game.kitParts(), kitFiles: window.game.standIns().screens.filter((s) => s.id === 'ui.kit.file').length, late: window.game.lateAsks() }));
+    const twice = order.filter((url, i) => order.indexOf(url) !== i);
+    say(whole && !passed.fault && passed.bare === 0 && Array.isArray(settled) && settled.every((f) => f.controls > 0 && f.whole === true) && !end.fault && end.parts.come === end.parts.asked && end.kitFiles === 0,
+      `parts: all let through, the kit is whole (${end.parts?.come} of ${end.parts?.asked}) and no file of it is a stand-in; the screen kept its controls on each of the ${passed.seen} painted frames on the way and on ${SAMPLED} after: ${JSON.stringify(passed)}`);
+    say(twice.length === 0 && order.length === end.parts?.asked,
+      `parts: each file of the register for this window was asked of the site once: ${order.length} asked, ${end.parts?.asked} in the register${twice.length ? `; twice: ${twice.slice(0, 6).join(', ')}` : ''}`);
+    say(faults.length === 0, `parts: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
   }
 
@@ -2745,16 +2885,29 @@ try {
           `${name}: net: (3) the other family's files were asked at the turn (${before} asks) and are asked again on a slowing clock: over ${PICTURES} more pictures no file is asked more than ${most} times (a doubling clock asks at most ${MOST_ASKS} times)`);
         // The net back: the files come at the clock's next asking, and the ride takes the window's family.
         const reachedAgain = await p.cut(false);
-        const took = await p.run(async ([family, limit]) => {
+        /** The hands answered at most before the 30 steps: a check's patience, no number of the game. */
+        const HANDS_MOST = 8;
+        const took = await p.run(async ([family, limit, most]) => {
           const g = window.game;
           let n = 0;
           for (; n < limit && g.layout().family !== family; n++) { g.advance(1); await g.draw(); }
           if (g.screen().id === 'pause') g.pressControl('run.pause.resume');
+          // A hand of Level Up that stands at the turn is answered first (no step of the world runs under a hand:
+          // the trial head b3531f06 earned its level at step 935 here, and the 30 steps then moved no tick; the
+          // lead's order of Dec 6, 2026, 2:05 AM MT: "a hand that stands is answered, then the 30 steps"). The hand
+          // takes no press before its cards have stood their moment (card_input_delay_s, the game's own number).
+          const deaf = Math.ceil(g.core.data.number('card_input_delay_s') * g.core.data.stepHz);
+          // THE HAND MAY OPEN INSIDE THE 30 STEPS (MEASURED on the landed main 06f459f6, `only=net`: "hands":0,
+          // ticks [935, 935]: no hand stood before the steps, the level came at the first of them): a hand is
+          // answered wherever it stands, before the steps and between them.
+          let hands = 0;
+          const answer = async () => { for (; hands < most && g.screen().id === 'level_up'; hands++) { g.advance(deaf + 1); g.pressControl('card:0'); g.advance(2); await g.draw(); } };
+          await answer();
           const from = g.state().clock.tick;
-          g.advance(30);
+          for (let i = 0; i < 30; i++) { g.advance(1); await answer(); }
           await g.draw();
-          return { pictures: n, family: g.layout().family, ticks: [from, g.state().clock.tick], laid: g.laid() };
-        }, [other, CHUNK * 8]);
+          return { pictures: n, family: g.layout().family, hands, ticks: [from, g.state().clock.tick], laid: g.laid() };
+        }, [other, CHUNK * 8, HANDS_MOST]);
         say(reachedAgain === true && took.family === other && took.ticks?.[1] > took.ticks?.[0] && took.laid !== null,
           `${name}: net: (2) with the net back the files come at the clock's next asking, the ride takes the family ${other} and goes on: ${JSON.stringify(took)}`);
       } else {

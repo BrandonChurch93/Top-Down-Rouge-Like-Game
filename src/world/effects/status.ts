@@ -21,7 +21,6 @@ import { BIG_FORMS } from './steel';
 import { settingWord } from '../../data/index';
 import { NEUTRAL, paintNumbers } from '../marks/numbers';
 import { widths } from '../marks/paint';
-import { BONE } from './banner';
 
 /** The scene's kind for the three (src/contracts/world.ts, WorldKind, from SCENE 29 on). */
 export const STATUS_KIND = 'status';
@@ -228,8 +227,15 @@ export const PENNANT = {
    * colour") sets it to none of the way: the graphite itself, NEUTRAL.outer (game-plan/GAME-PLAN-settings.md l.120), so a knot's staffs add no pale paint.
    */
   staffLight: 0, staffWide: 0.8,
-  /** RULED 5 "a paler cloth": the cloth's colour, this far from the outline's warm bone to the plan's bone-white; the graphite round it, of the cue's dark edge (the sheet's cloth carried 0.8 and read as a letter). */
-  clothPale: 0.6, clothEdge: 0.5,
+  /**
+   * THE CLOTH (the lead's ruling of Dec 6, 2026, 12:21 AM MT, on the sheet of T51, `assets-src/fx-banner/proof/Dusk Knight - Pennant cloth
+   * from pale to gold nothing built - 2 windows - main 054cb0ea - 1820x3618.png`, its cell HALF: "HALF, the cloth half way from the plans
+   * bone-white to its gold ... the word named for what it does, the pulse as it is"): the cloth's colour, this far from the plan's bone-white
+   * to the plan's gold (the two colours of LEAD-RULINGS.md l.259 the outline's warm bone is mixed of: banner.ts, PICK B1). It was `clothPale`
+   * 0.6 of RULED 5 ("a paler cloth"), 14 percent of this way, and read as white clutter in a knot. The graphite round it, of the cue's dark
+   * edge (the first sheet's cloth carried 0.8 and read as a letter).
+   */
+  clothGold: 1 / 2, clothEdge: 0.5,
   /** RULED 6 (l.428 "one harmless bone pulse"): in the pulse the cloth stands this much longer at its start and its colour goes this far toward white. */
   swell: 0.45, white: 0.7,
   /** RULED 6 "over the cloth with larger lozenges": `motes` bone lozenges rise from the staff's top, each `mote` of the mark's size (the sheet's carried 0.28), parted by `apart` of it, climbing `rise` of it over the pulse and going out at its end; the outer ones climb `lag` less. THE FLAG: three quarters of the 0.42 it was. */
@@ -250,8 +256,10 @@ function mix(from: number, to: number, share: number): number {
 }
 /** The plan's bone-white (game-plan/LEAD-RULINGS.md l.259, LR202, in the data as `veteran_ring_light_rgb`). */
 const BONE_WHITE = rgb(settingWord('veteran_ring_light_rgb'));
-/** The pennant's two colours at rest (RULED 5). */
-export const PENNANT_CLOTH = mix(BONE, BONE_WHITE, PENNANT.clothPale);
+/** The plan's gold (the same line of the rulings, in the data as `elite_rim_gold_rgb`). */
+const GOLD = rgb(settingWord('elite_rim_gold_rgb'));
+/** The pennant's two colours at rest (the cloth as ruled on T51's sheet, the staff by THE FLAG). */
+export const PENNANT_CLOTH = mix(BONE_WHITE, GOLD, PENNANT.clothGold);
 export const PENNANT_STAFF = mix(NEUTRAL.outer, BONE_WHITE, PENNANT.staffLight);
 
 /** The share of the refresh's pulse that is gone at this picture, or -1 where none runs (the seam's `stateSince`). */
