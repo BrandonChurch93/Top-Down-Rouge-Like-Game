@@ -15,7 +15,8 @@
  * src/sim/weapons/rime_glaive.ts): x, y = the glaive's ground point; x2, y2 = the knight's shown place in the
  * same picture (kit/REQUESTS.md R48); size = the hit radius, Area in it; stateSince = the tick it was thrown;
  * endAt, keptUntil = a shape the rules have let go. ITS WAY: the contract's line (B) of T52 (src/contracts/
- * world.ts on agent/contract-t52: on a flown circle `size2` 1 says that `angle` is the way it goes). On the main
+ * world.ts l.368 to 372 on agent/contract-t52: on a flown circle `size2` is the length of its last step in L and
+ * `angle` that step's way; the scene's T52 rev, model.ts: "it.size2 = Math.hypot(seen.dx, seen.dy)"). On the main
  * of T51 no way is told (`size2` 0), and this painter lays the glaive and its shadow ALONE; with the way told it
  * lays the trace behind a glaive that flies away from the knight and the chips behind one that flies to him.
  *
@@ -137,11 +138,14 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
     const at = drawnAt(item.x, item.y);
     layShotShadow(sink, item.x, item.y, r, left * at.on, shadow(), GLAIVE.shadowDiscs);
     const turnAt = (a: number): number => ((a / ticksASecond) * GLAIVE.turnsASecond % 1) * TURN - GLAIVE_CUT.ownRad;
-    if (item.size2 === 1 && stepL > 0) {
+    // the way is told where the scene says the length of the glaive's last step (the contract's line (B)); the step the trace is laid by is that
+    // one (Fletching speeds the flight), and never shorter than the data's: the tick a glaive turns in is a part step, and the trace does not leap for it
+    const stepNow = Math.max(stepL, item.size2);
+    if (item.size2 > 0 && stepL > 0) {
       const cos = Math.cos(item.angle), sin = Math.sin(item.angle);
       const away = cos * (item.x - kx) + sin * (item.y - ky) >= 0;
       /** The glaive's ground point `back` ticks ago, had it flown its way of now all the while. */
-      const groundAt = (back: number): readonly [number, number] => [item.x - cos * stepL * back, item.y - sin * stepL * back];
+      const groundAt = (back: number): readonly [number, number] => [item.x - cos * stepNow * back, item.y - sin * stepNow * back];
       if (away) {
         // THE TRACE, on the way out alone: slivers where the glaive's middle passed, each thinning from the tick it was drawn
         for (let n = Math.max(0, Math.ceil((age - GLAIVE.traceTicks - GLAIVE.dashOn) / GLAIVE.dashEvery)); n * GLAIVE.dashEvery < age; n++) {

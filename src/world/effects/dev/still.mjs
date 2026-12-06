@@ -127,8 +127,10 @@ async function open(name) {
     const lvl = typeof a.level === 'string' ? a.level.split('.').map(Number) : null;
     // --zoom 0.75: the ride starts at that row of `field_zoom_start_choices` (RunStart.fieldZoomStart): the closer view
     const zoom = typeof a.zoom === 'string' ? Number(a.zoom) : null;
-    await page.evaluate(([s, f, l, z]) => window.effectsDev.startRun('computer', s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined, z ?? undefined), [seed, field ? field.width / field.height : null, lvl, zoom]);
-    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}`;
+    // --starter rime_glaive: the ride begins with that weapon in the place of the first ride's (dev.ts, startRun)
+    const starter = typeof a.starter === 'string' ? a.starter : null;
+    await page.evaluate(([s, f, l, z, st]) => window.effectsDev.startRun('computer', s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined, z ?? undefined, st ?? undefined), [seed, field ? field.width / field.height : null, lvl, zoom, starter]);
+    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}${starter ? `, begun with the weapon ${starter} in the place of the first ride's starter` : ''}`;
   }
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
@@ -1622,15 +1624,28 @@ try {
         facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', share: shot.share, ...(shot.ground ? { ground: shot.ground } : {}), blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), ...(typeof a.rot === 'string' ? { rot: { mode: a.rot, deaths: shot.rot, by: 'the dev page, not a ride: the Blightborn spread stood in at every death of the ride, in a copy of the list of shapes; with `whole` the word on the burst that the scene will lay itself' } } : {}), inView: shot.inView, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
       }
-      if (clipS > 0 && name === 'wide') {
-        const dir = `${OUT}/clip`;
+      // --carried: what the page's rider carries at the tick and the last ticks at which a shape of each weapon began (to find a throw for a clip)
+      if (a.carried) {
+        const g = await w.page.evaluate(() => window.effectsDev.shapes());
+        const last = {};
+        for (const x of g.begun) (last[x.weapon] ??= []).push(x.tick);
+        console.log(`effects still: ${name}: carried ${JSON.stringify(g.build)}; shapes begun, the last ticks by weapon: ${JSON.stringify(Object.fromEntries(Object.entries(last).map(([k, v]) => [k, [...new Set(v)].slice(-8)])))}`);
+      }
+      // --clip 4 [--ways t52]: the frames of that many seconds from the tick in every window asked (<out>/clip-<window>/), one a tick; --ways t52: the page tells
+      // the game's painter the way of the ride's glaives as the scene's T52 rev will (dev.ts, tellGlaiveWays). No film is committed.
+      if (clipS > 0) {
+        if (a.ways === 't52') await w.page.evaluate(() => window.effectsDev.tellGlaiveWays());
+        const dir = `${OUT}/clip-${name}`;
         rmSync(at(dir), { recursive: true, force: true });
         mkdirSync(at(dir), { recursive: true });
         for (let i = 0; i < clipS * got.hz; i++) {
           const url = await w.page.evaluate(([t]) => { window.effectsDev.rideToTick(t); return window.effectsDev.png(0); }, [tick + i + 1]);
           writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(url));
         }
-        facts.push({ clip: dir, window: name, width: w.width, height: w.height, frames: clipS * got.hz, perSecond: got.hz, fromTick: tick });
+        const carried = await w.page.evaluate(() => { const g = window.effectsDev.shapes(); return { build: g.build, begun: g.begun }; });
+        const begunIn = carried.begun.filter((x) => x.tick > tick && x.tick <= tick + clipS * got.hz);
+        facts.push({ clip: dir, window: name, width: w.width, height: w.height, frames: clipS * got.hz, perSecond: got.hz, fromTick: tick, want, ways: a.ways === 't52' ? 'told by the dev page as the scene\'s T52 rev will' : 'as the scene of this main tells them', build: carried.build, begunInTheClip: begunIn });
+        console.log(`effects still: ${name}: carried ${JSON.stringify(carried.build)}; shapes begun in the clip: ${JSON.stringify(begunIn.map((x) => `${x.tick} ${x.weapon} ${x.kind}`))}`);
         console.log(`effects still: ${dir}: ${clipS * got.hz} frames, one a tick, from tick ${tick}`);
       }
       if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }

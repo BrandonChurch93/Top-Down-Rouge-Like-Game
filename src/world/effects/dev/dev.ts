@@ -283,7 +283,7 @@ const STONE_ROUND_DISC = 0.2;
 const STONE_PLACES: readonly (readonly [number, number])[] = [[1.5, -0.55], [1.95, 0.1], [-1.35, 0.9], [0.35, -1.6]];
 /**
  * The ways the page tells of its stand-in glaives, by the id of the shape (the keys `glaiveOt<age>` and `glaiveBt<age>`): the scene of this main tells a flown circle no way
- * (the contract's line (B) is T52's), so the page's own line of the Rime Glaive writes `size2` 1 and `angle` into the item it hands the GAME'S painter, as the scene will.
+ * (the contract's line (B) is T52's), so the page's own line of the Rime Glaive writes `size2` (the data's step, the length of its last move) and `angle` into the item it hands the GAME'S painter, as the scene will.
  */
 const glaiveWays = new Map<number, number>();
 /** The lines of the bodies' painters the page has laid its pennant behind, so that none is wrapped twice. */
@@ -713,10 +713,13 @@ const effectsDev = {
    * and leave); absent: this window's own. One run shown in several windows is played in one field, as the
    * capture's `npm run view` shows one replay in the four windows; the drawing is this window's.
    */
-  startRun(rowName: string, seed: number, fieldAspect?: number, at?: { land: number; level: number }, fieldZoomStart?: number): { w: number; h: number } {
+  startRun(rowName: string, seed: number, fieldAspect?: number, at?: { land: number; level: number }, fieldZoomStart?: number, starter?: string): { w: number; h: number } {
     if (!(CAP_ROW_NAMES as readonly string[]).includes(rowName)) throw new Error(`There is no cap row "${rowName}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
     // `at`: another level than the first ride's, with the test's switch `keptAlive` (the contract's, types.ts: a hit lands and is counted, the health never falls under 1), so that the page's own rider reaches the level's later bodies: said in the facts of every still of it
-    run = createSim({ ...firstRideStart(), ...(at ? { level: levelId(at), keptAlive: true } : {}), ...(fieldZoomStart ? { fieldZoomStart } : {}), view: viewOf(fieldAspect ?? width / height) }, seed, rowName as CapRowName, buildModules());
+    // `starter`: the ride begins with that weapon of the data in the place of the first ride's (the start's own word `loadout.starter`, nothing written into a state): for a film of
+    // a weapon no hand of the page's ride offers in time; no screen of the game starts so unless the weapon is a starter: said in the facts of every still of it
+    const first = firstRideStart();
+    run = createSim({ ...first, ...(starter ? { loadout: { ...first.loadout, starter: starter as typeof first.loadout.starter } } : {}), ...(at ? { level: levelId(at), keptAlive: true } : {}), ...(fieldZoomStart ? { fieldZoomStart } : {}), view: viewOf(fieldAspect ?? width / height) }, seed, rowName as CapRowName, buildModules());
     replayInputs = null;
     scene.reset();
     seen = [];
@@ -1217,7 +1220,7 @@ const effectsDev = {
         if (glaive[1] !== 'N') {
           glaiveWays.set(Number.MAX_SAFE_INTEGER - 1 - laid.length, glaive[1] === 'B' ? line + Math.PI : line);
           const game = rimeGlaive(frameInfo, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL());
-          register('shape', GLAIVE_LOOK, ANY, (item, sink) => { const way = glaiveWays.get(item.id); if (item.shape === 'circle') game(way === undefined ? item : { ...item, size2: 1, angle: way }, sink); });
+          register('shape', GLAIVE_LOOK, ANY, (item, sink) => { const way = glaiveWays.get(item.id); if (item.shape === 'circle') game(way === undefined ? item : { ...item, size2: step, angle: way }, sink); });
         }
         lay(what, GLAIVE_LOOK, { kind: 'circle', x: at.x + Math.cos(line) * far, y: at.y + Math.sin(line) * far, r: settingNumber(GLAIVE_PART_SETTING) }, { from: now - age, until: now });
       }
@@ -2344,6 +2347,28 @@ const effectsDev = {
     for (const land of lands) unregister('ground', land, '');
     for (const [look, form] of cases) unregister('shape', look, form);
     return out;
+  },
+  /**
+   * FOR A FILM OF THE PAGE (one picture a tick, every picture at the same share of its tick): the page tells the GAME'S painter of the Rime Glaive the way of
+   * every glaive OF THE RIDE as the scene's T52 rev will (agent/scene-line-wall, src/scenes/level/model.ts: "it.angle = Math.atan2(seen.dx, ...); it.size2 =
+   * Math.hypot(seen.dx, seen.dy)", the move from the tick before to this one; none on its first tick), reckoned from where the item stood in the picture
+   * before. The scene of this main tells none. Where two pictures are not one tick apart the way is not told for that picture. Called after `paint(true)`.
+   */
+  tellGlaiveWays(): void {
+    const game = rimeGlaive(frameInfo, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL());
+    const seen = new Map<number, { now: number; x: number; y: number; dx: number; dy: number }>();
+    register('shape', GLAIVE_LOOK, ANY, (item, sink) => {
+      if (item.shape !== 'circle') return;
+      const now = sink.now ?? 0;
+      const m = seen.get(item.id);
+      let dx = 0, dy = 0;
+      if (m && m.now === now) { dx = m.dx; dy = m.dy; }
+      else {
+        if (m && Math.abs(now - m.now - 1) < 1e-6) { dx = item.x - m.x; dy = item.y - m.y; }
+        seen.set(item.id, { now, x: item.x, y: item.y, dx, dy });
+      }
+      game(dx !== 0 || dy !== 0 ? { ...item, size2: Math.hypot(dx, dy), angle: Math.atan2(dy, dx) } : item, sink);
+    });
   },
   /** The weapons the page's rider takes where a hand offers one, the first named first; none: the first card of every hand. Said before the run is ridden. */
   want(list: string[]): string[] { wants = [...list]; return wants; },
