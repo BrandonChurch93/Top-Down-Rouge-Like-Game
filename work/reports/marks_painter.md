@@ -4,6 +4,53 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 53: F1'S BEAM IN A RIDE OF THE RULES, THE RED; THE T52 HEAD MERGED INTO THE VANE BRANCH (Dec 6, 2026; written 8:15 AM MT, clock read)
+
+Branch `agent/world-marks-vane`. The lead's order of 7:53 AM MT: "THE CURE IS ORDERED, red first: a test that at
+every step of F1's strike the scene draws a ground mark of the rules' breadth and no missile. You write the red
+and the picture; the scene builder wires it (I tell him). It rides in T53, or in T52 only if both of you name
+it green by 8:45." It is NOT green by 8:45: T53.
+
+- THE T52 CUT was mailed at 8:07 AM MT: head 692ba2a5f97f75fe31473d70aaf693b9c4b01d80 of agent/world-marks-t52
+  (MARKS 52 below; its report line "4,472 working minutes" at 8:04 AM was two short by the count: 4,474).
+- THE MERGE dee2af6b3cee0233e8ae78d1ae948cbe2680c105: the T52 head (with main fe55e8f6) into this branch.
+  Conflicts in numbers.ts, paint.ts, sweep.ts, sweep.test.ts and this report, resolved by hand. The edge's
+  fade into the rim over the tell's last tenth (ruled 7:53 AM: "YES on V1, V5, W2 and A6") is the rule of
+  every swept cone here too, the hole's and the head's; the word `fading` of A6's sheet is gone from
+  numbers.ts, sweep.ts, the dev lay (sweep-hand.ts, pack.ts, pack-state.ts, sweep-still.mjs, chain-sheet.py)
+  and sweep-notch.test.ts, whose fade tests now ask the rule on the plain word and on the head's. The beam has
+  no thin edge and none to fade. MEASURED on that tree, alone, niced, 8:09 to 8:11 AM MT: tsc 0; the marks'
+  list 144 files, 2,526 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, the build, any still: the
+  A6 and W2 sheets in assets-src/marks/proof/ show the edge BEFORE the fade was the rule (A6's show it as
+  "the one cure offered"); no sheet was made anew.
+- THE RED 6861cee4f456952d38930d13e67bc5f8bf588fa5: tests/world/marks/sweep-beam-wired.test.ts, new. It
+  rides the Winter Sovereign's own fight by the rules' loop (tests/sim/boss/lords/helpers.ts, READ, not
+  edited), the scene's model ticked beside it, nothing handed by hand, and asks at every tick of F1's strike:
+  no item `shot` of the card's hazard; ONE item `hazard`, live, the word `sweep.beam`, its places and sizes
+  the fan's the tell laid; `part.wide` the breadth of the rules' capsule of that tick and `part.angle` its
+  way; the painter's core once on every place the rules' capsule hurts at and on none it does not (a hair
+  about its outline not asked); and at every tick of the tell one item with the word and `part.wide`.
+  MEASURED 8:15 AM MT: 4 of 5 red, the guard green; tsc 0. THE FINDING OF 7:24 AM IS NOW MEASURED by a ride
+  of the rules: at tick 0 of the strike the scene lists one `shot` and no `hazard` for the beam.
+- THE PICTURE: needs no change. MEASURED on a scratch copy of the test, not committed, that hands the item by
+  hand (the tell's fan, the word, the breadth and the way read off the rules' capsule): 5 of 5 green on the
+  painter as it stands on this branch (sweep.ts beamFront, beamStrike; MARKS 50).
+- WHAT THE WIRING NEEDS, STATED (a read of src/scenes/level/model.ts l.4095 to l.4170 and footprint.ts l.61):
+  (1) the contract names the word `sweep.beam` (and `sweep.against.beam`) among the danger marks' kinds and
+  widens WorldItem.part to `{ angle?, arc?, wide? }` (R-SWEEP-3); (2) the rules print the fan on F1's hazard
+  (Hazard.mark: the kind, the fan as its shape, from the tell's first tick): a printed footprint is ground
+  and no missile, and the scene already draws a printed shape whole through the strike; (3) the scene writes
+  `part`: in the strike `wide` twice the live capsule's radius and `angle` its way. OPEN: in the TELL the
+  rules' hazard holds no breadth for the scene to copy (its shape is the fan). PICK: the maker writes the
+  breadth beside the word (the contract names where), the scene copies it; no painter reads a card.
+- NOT RUN: the whole npm test (ruled); the marks' list on the red's own sha (it differs from the merge's tree
+  by the one new file, run alone); the build; any still or film of this tree; any ride on a GPU.
+- NEXT, in this order: the judge's second count, red first (the effects painter's count taken as he makes
+  it; his pick of the floor 75 in 100 on a still and a second clause, no unread run longer than a quarter of
+  the edge: both taken as working figures at 8:15 AM, my own measure owed to the lead about 9:30 AM); the
+  fill() cure; the Dead Fuse's spark sheet; the rim's straight pieces; the endless parts.
+- Free disk 1.6 GB (under 3 GB, said before). Takes: 0 made, 0 kept.
+
 ## MARKS 52: THE T52 CUT (branch agent/world-marks-t52; Dec 6, 2026; written 8:04 AM MT, clock read)
 
 The lead's mails of 7:39, 7:48, 7:49 and 7:53 AM and the contract builder's of 7:43 and 7:58 AM are LOGGED
