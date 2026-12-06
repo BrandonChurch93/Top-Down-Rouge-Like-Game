@@ -7,6 +7,36 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## THE FIELD ZOOM'S START VALUE: THE JUDGED RIDE'S TEST HOLDS AT 0.75 AND AT 1.00 (for T50, one sha over 888ff98c); AND THE STICK ROUND'S VERDICT; written Dec 5, 2026, 8:37 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
+
+Orders: the lead's note of 7:56 PM (passed by the riders builder 8:01 PM): before the data's `field_zoom_start` moves, every test holds at 0.75 AND at 1.00; the lead's mail of 7:49 PM: my checks on the stick round's trial head.
+
+### The field zoom cure
+
+- THE CODE: commit 89354cef7912a953ad6ec3c3d8d1a06a02fb2daf (tree 12b8fe64cb46f1773286dcdaecbebab9337c89c3) over 888ff98c; ONE file, tests/capture/judged-ride.test.ts (mine). No src, no tool, no data, no stored ride. MANIFEST not moved.
+- THE FAULT (of the test, not of the rules): "starts the run on the view the riders' function gives…" asked that the run's first view be as wide and high as the window the riders gave. That holds only while the data's start value is 1: the rules (src/sim/contract/state.ts, `viewAtStart`) show the start's view at `fieldZoomStart(start, data)`, and the recorder (tools/lib/judged-ride.mjs) gives no start value of its own, so the data's is read. STATED by reading, held by the test below.
+- THE CURE: the test asks the rules themselves: what the run stands on shows what `sim.viewAtStart(the riders' view, sim.fieldZoomStart({}, data))` shows (sides, zoom, base), and not what the plain window's view would show; the base is the riders' window at any zoom. The camera's place is left out of the comparison (the rules' first steps set it on the knight; MEASURED: the first draft compared the whole view and was red on y -0.54 against 0 at 0.75). ONE MORE TEST, "at every start value of the field zoom the data lists, the run stands on the riders' view shown at that value": each row of `sim.fieldZoomChoices(data)` is laid as `field_zoom_start` beside the data, the recorder is run by doubles, and the run's view is the riders' shown at that row; the rows are told apart by the width of ground. No figure of a view is typed; the loop runs over the data's list and ends with it.
+- MEASURED, alone, real node_modules, 8:22:59 to 8:35:27 PM, the one line `field_zoom_start` raw "0.75" value 0.75 laid over src/data/settings.json, committed nowhere, put back (`git checkout -- src/data/settings.json`; status showed the test file alone after):
+  - RED FIRST at 0.75: the test as 888ff98c holds it: 1 failed, "expected 13.5 to be 18".
+  - GREEN at 0.75: the cured file's doubles 6 of 6.
+  - THE WHOLE FOLDER at 0.75 (tests/capture with tests/tools/gate.test.ts and gate2.test.ts): 21 files, 500 passed, 11 failed, 304 s. ALL 11 are tests/capture/players-ride.test.ts: the ten stored rides (4 of replays/, 6 of judged/) "played whole" and "passes a stored ride cut at a checkpoint" (a cut of a stored ride), each with the one fault "plays again otherwise than its checkpoints: 0 of N checkpoints equal", from step 0. These are the stored rides the lead ruled are recorded anew once on the trial of the round in which the data moves: nothing now. No other file is red at 0.75: barrier-rides, judged-set, the gate files and the rest hold.
+  - AS THE DATA STANDS (1.00): 21 files, 511 passed, 0 failed, 425 s. tsc exit 0. `npm run build` exit 0, dist 3,727 files, 137,089,225 bytes, sha256 86c0204d84cd6af26b8c2f0cba5dc624b60f788131d26463026092e9c4f696a6 (the same sum as 86edf53c's: the rev moves nothing built).
+- NO fault of the RULES at 0.75 was met in my folder (MEASURED by the run above; outside tests/capture and the two gate files nothing was run at 0.75).
+- NOT run: the whole `npm test` (no src moved); the twelve pairs and the six replays at 0.75 (the six would be red by the same cause as the guard: STATED, not run).
+- WHICH OF MINE READ THE SIX RIDES THE BOSS BUILDER NAMES BY THEIR HASH (the lead's note of 8:31 PM): tests/capture/players-ride.test.ts (the guard; all ten stored rides) and `node tools/replay.mjs judged/*.json` do. tests/capture/judged-ride.test.ts does not (it records its rides fresh), nor does the record of the twelve (tools/playproof.mjs plays and records its own rides and replays those).
+
+### The stick round's verdict (mailed 8:22 PM, taken 8:26 PM)
+
+- ON trial/t49s c8f36946c6196fdd75bf828f536925a984f7409f (tree 546afed152abd9d23838bde87d2423e765fe9c06), detached, clean before and after, alone, real node_modules, 7:50:07 to 8:21:06 PM. All MEASURED:
+  - build exit 0: dist 3,727 files, 137,094,307 bytes, sha256 d225245492456a1de7a74ab8f22b9e94d736ac78d956d106f465e3e6e1a9d008; tsc exit 0.
+  - tests/capture with the two gate files: 21 files, 502 passed, 0 failed, 421 s; the guard tests/capture/players-ride.test.ts 22 of 22.
+  - `node tools/replay.mjs judged/*.json`: 6 of 6 equal (end hashes 91128d89, ac905a7a, dc6cfe5a, 54e0578b, 5725dac6, 561260f1).
+  - `node tools/playproof.mjs --gate 2 --side-by-side`: GATE 2 PASS, 12 of 12 pairs, 16 rides, all CLEAR, all headless replays EQUAL, 491 of 491 answers as given, 0 never given, 1,096 s. Steers: touch 40,501 of 40,501 number for number; controller 23,122 of 23,122; keyboard 13,217 of 29,759 as given (a keyboard gives eight ways: STATED; every keyboard replay EQUAL). The real-frames leg 2 of 2; the first-second rule NOT JUDGED (software card).
+  - Records (out/work/mail, git ignores them): phase-2-twelve-on-trial-t49s-c8f36946.json sha256 d70b9fe7a36807b761a1fc0eadf980b016922ede31a2b000b749513d8baeefaa; replay-six-on-trial-t49s-c8f36946.json sha256 d32998e31270c2b69d0994e20728c6818bf73fd8c8aa5464fd52899992ffe985.
+  - Free disk fell to 467 MB at the twelve's end (the proof's stills, 2.1 GB); 2.5 GB after they were cleared.
+- NOT run on it: the whole `npm test`; `node tools/judged.mjs --check`; the walkers; a real graphics card.
+- OWED: the record of the twelve for main bb9f84f1 to the gates builder (by 1:00 AM; begun after this hand-in).
+
 ## T50 HAND-IN: THE WORD --ride AND THE BARRIER FACT, OVER THE MAIN T49 LANDED AS (bb9f84f1); written Dec 5, 2026, 7:48 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
 
 Order: the lead's mail of 7:33 PM (T49 landed 7:31 PM as main bb9f84f150ca31cc1bc0f703a460adb27c46fc08; a hand-in for T50 holds this main by a merge, my checks, ONE sha by mail).
