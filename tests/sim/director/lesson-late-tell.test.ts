@@ -10,14 +10,22 @@
 // live in the Splitter's beat alone, in six rides; the first of them in the lands' order with one beat is
 // ridden here. The Heavy Shieldbearer's beat of every land's second level sees no tell at all in the bed.
 // Every expected number is read from the data; the level is found by the plan's own rows.
-// RED FIRST (the lead's rule of Dec 5, 2026, 7:54 PM MT: "a loop in a test has a bound"): the last test is
-// the control of the ride's loop, a ride whose wave clock stands. The loop as it stands here has no bound of
-// its own beside the wave clock, so that ride never ends.
+// THE VIEW AND THE BOUND (the lead's rule of Dec 5, 2026, 7:54 PM MT: "a test NOT about the view lays its bed at
+// a view of 1 BY NAME; a loop in a test has a bound"). This test is NOT about the view: it asks what the bag
+// notes after a beat's end, and the view only makes the bed's crowd (the bed's knight stands and kills nothing).
+// So every bed of this file names the view of 1 (ZOOM_NONE, a row of field_zoom_start_choices) in its start,
+// and the setting field_zoom_start does not reach it. The ride's loop counts its steps: no more of them than
+// the level's wave is long, so a wave clock that stands cannot run it for ever; the last test is its control.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { proseNumber } from '../../../src/data/index';
+import { ZOOM_NONE } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { minutePlan, profilesByMinute } from '../../../src/sim/director/index';
 import { makeBed, mine, RIDE_LIMIT_MS } from './driver';
+import type { Bed, BedOptions } from './driver';
+
+/** A bed of this file: the director's, with the view of 1 named in its start (the header: not a test of the view). */
+const bedAt = (options: BedOptions = {}): Bed => makeBed({ ...options, start: { ...options.start, fieldZoomStart: ZOOM_NONE } });
 
 /** The seed of lesson.test.ts's ride and lesson-two-beats.test.ts's: a seed is no number of the game. */
 const RIDE_SEED = 20261202;
@@ -72,7 +80,7 @@ interface Ride {
 
 /** The first level, in the lands' order, whose rows hold one minute with a lesson's beat, the late role's. */
 function lateLevel(): string | null {
-  const data = makeBed().sim.data;
+  const data = bedAt().sim.data;
   type LevelId = Parameters<typeof data.level>[0];
   for (const land of data.tables.rosters) {
     for (let n = 1; ; n++) {
@@ -95,9 +103,9 @@ function lateLevel(): string | null {
  * held from before the first step, as a fight holds it (driver.ts, bossDouble), and nothing of the bed lets it go.
  */
 function ride(id: string, clockStands = false): Ride {
-  const first = makeBed();
+  const first = bedAt();
   type LevelId = Parameters<typeof first.sim.data.level>[0];
-  const bed = makeBed({ seed: RIDE_SEED, start: { level: id as LevelId } });
+  const bed = bedAt({ seed: RIDE_SEED, start: { level: id as LevelId } });
   const data = bed.sim.data;
   const level = data.level(bed.state.meta.start.level);
   const minutes = profilesByMinute(data, level).map((_, m) => m).filter((m) => minutePlan(data, level, m).lessonBeat);
@@ -147,11 +155,12 @@ function ride(id: string, clockStands = false): Ride {
     if (out.late < 0) out.late = tick;
   };
   // The ride, once: on until a body of the role has stood in a tell after the beat and the beat's length
-  // again has run past it, or the level's wave is over.
+  // again has run past it, or the level's wave is over. THE BOUND: the wave clock stands while a fight holds
+  // it, so the steps are counted too, and the loop takes no more of them than the level's wave is long.
   const length = bed.sim.ctx.ticks(level.lengthS);
   out.bound = length;
   out.waveFrom = bed.state.clock.wave;
-  while (bed.state.run.end === null && bed.state.clock.wave < length && !(out.late >= 0 && bed.state.clock.tick >= out.late + beatTicks)) {
+  while (out.steps < out.bound && bed.state.run.end === null && bed.state.clock.wave < length && !(out.late >= 0 && bed.state.clock.tick >= out.late + beatTicks)) {
     bed.steps(1, each);
     out.steps += 1;
   }
