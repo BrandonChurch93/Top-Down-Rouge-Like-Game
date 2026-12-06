@@ -15,10 +15,11 @@ import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import { dimFacts, GROUND_LAYER, setGroundCapped, setInMarkDim } from '../view';
+import { CAP_SHOWN, CAP_TURN } from '../ground-cap';
 import type { LevelView } from '../view';
 import { install as installWorld, lookFor, register, unregister } from '../../../world/index';
 import type { WorldPainter } from '../../../contracts/world';
-import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, shotLiftL } from '../kinds';
+import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, isGroundShape, shotLiftL } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
 import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
@@ -802,7 +803,8 @@ function groundOpacity(over: number): Record<string, number> {
   const box = scene.root.children[0] as Container;
   const layer = box.children.find((c) => c.label === GROUND_LAYER);
   if (!layer) throw new Error('The picture has no layer of the ground looks: the loaded state holds none');
-  const others = [...scene.root.children.filter((c) => c !== box), ...box.children.filter((c) => c !== layer)].filter((c) => c.renderable);
+  // The layer and what shows it: its box, and the cap's two turns and its picture about it (ground-cap.ts).
+  const others = [...scene.root.children.filter((c) => c !== box), ...box.children.filter((c) => c !== layer && c.label !== CAP_TURN && c.label !== CAP_SHOWN)].filter((c) => c.renderable);
   for (const c of others) c.renderable = false;
   const { gl, renderer } = stage;
   const read = (colour: number): Uint8Array => {
@@ -1459,6 +1461,33 @@ function replayTo(tick: number, id: number, drawFrom: number = Infinity): Record
   return { ...windNow(run.state), steps, drawn, ...turnFacts(run.state) };
 }
 
+/** `n` more steps of the stored ride (or to its end), nothing drawn: how many were taken. */
+function replayOn(n: number): number {
+  if (!run) throw new Error('replayOn: no stored ride is started');
+  let steps = 0;
+  while (steps < n && run.state.run.end === null) { replayOne(run); steps++; }
+  return steps;
+}
+
+/**
+ * The ground looks' layer of the last picture shown (view.ts, GROUND_LAYER), for dev/ground-textures.mjs:
+ * whether it is shown; its rectangle on the canvas in whole pixels (the layer's own bounds, cut to the
+ * canvas: what a texture of it has to hold), null where it is not shown or lies on no pixel; the parts
+ * shown in it; and what the rules hold: the tick and how many of the knight's shapes are ground looks.
+ */
+function groundNow(): { shown: boolean; rect: { x: number; y: number; w: number; h: number } | null; parts: number; tick: number; shapes: number } {
+  const st = need();
+  const shapes = st.shapes.filter((w) => isGroundShape(w.weapon)).length;
+  const box = scene.root.children[0] as Container;
+  const layer = box.children.find((c) => c.label === GROUND_LAYER);
+  if (!layer || !layer.visible) return { shown: false, rect: null, parts: 0, tick: st.clock.tick, shapes };
+  const b = layer.getBounds();
+  const x0 = Math.max(0, Math.floor(b.minX)), y0 = Math.max(0, Math.floor(b.minY));
+  const x1 = Math.min(width, Math.ceil(b.maxX)), y1 = Math.min(height, Math.ceil(b.maxY));
+  const parts = layer.children.filter((c) => c.visible).length;
+  return { shown: true, rect: x1 > x0 && y1 > y0 ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : null, parts, tick: st.clock.tick, shapes };
+}
+
 /** One more step of the stored ride, then the followed body. */
 function replayStep(): Record<string, number | string | boolean> {
   if (!run) throw new Error('replayStep: no stored ride is started');
@@ -1862,6 +1891,8 @@ const sceneDev = {
   startRun,
   startReplay,
   replayTo,
+  replayOn,
+  groundNow,
   replayStep,
   /** The pale line's switch of the page's view (view.ts, LevelView.markLine; kinds.ts, MARK_LINE_LISTED): the game's own stays as it is. */
   markLine(on: boolean): boolean {

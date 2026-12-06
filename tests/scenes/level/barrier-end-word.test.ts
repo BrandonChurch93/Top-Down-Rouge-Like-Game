@@ -110,8 +110,11 @@ describe('the contract\'s words of a raised barrier, on its item', () => {
         step(model, state, [toldLong, toldRound]);
         const went = state.clock.tick;
         expect(went < long.until).toBe(early);
-        // The word of the end: the event's own; 'lowered' by the scene's named pick.
-        const broke = how === 'shattered' || (how === 'lowered' && !LOWERED_IS_SPENT && early);
+        // The word of the end: the event's own; 'lowered' by the scene's named pick: its owner took it off, so
+        // it ended before its time WHENEVER it went, also on the very tick of its until (the lords' pike rows
+        // are lowered on that tick at every plain end of a Pike Wall: the lords builder's reading of Dec 5,
+        // 2026, 9:28 PM MT, src/sim/boss/lords/vane.ts l.75, frame.ts l.1683), where the two ticks said spent.
+        const broke = how === 'shattered' || (how === 'lowered' && !LOWERED_IS_SPENT);
         const word = broke ? BARRIER_END.shattered : BARRIER_END.spent;
         const list = copy(model.list(state, 1 / 2));
         const row = own(list, long.id)!;

@@ -26,6 +26,7 @@ import { DIM_MODES, DIM_TURN, turnDim } from './dim';
 import type { DimMode } from './dim';
 import { hazardsOf, inMark, markOutsetL, markOver, shotClearL } from './in-mark';
 import { FlatPicture } from './flat-picture';
+import { GroundCap } from './ground-cap';
 import { GrownBoxes, LaidBoxes } from './laid-box';
 import { StoodPictures, standsWhole } from './stood-cut';
 import type { LaidBox } from '../../contracts/world';
@@ -375,6 +376,8 @@ export class LevelView implements LevelScene {
    * made again at the next ground look.
    */
   private readonly warmCap = new Container();
+  /** The one texture the ground looks of the tick's own picture are drawn into, and its three nodes (ground-cap.ts). */
+  private readonly groundCap = new GroundCap();
 
   constructor() {
     this.root.addChild(this.world.box);
@@ -1461,6 +1464,15 @@ export class LevelView implements LevelScene {
   counts(): { parts: number; pool: number; dynamicShapes: number; pictures: number } {
     const ground = this.world.ground;
     return { parts: this.world.shown + (ground ? ground.shown : 0), pool: this.world.parts.length + (ground ? ground.parts.length : 0), dynamicShapes: this.dynamic.size, pictures: this.world.pictures + (ground ? ground.pictures : 0) };
+  }
+
+  /**
+   * The texture the ground looks of the last picture laid are drawn into (ground-cap.ts): its rectangle on
+   * the screen and its sides in pixels, or null where none stands, and how many were made and destroyed
+   * since the scene was made. For a test and a dev page.
+   */
+  groundTexture(): { now: ReturnType<GroundCap['facts']>; made: number; gone: number } {
+    return { now: this.groundCap.facts(), made: this.groundCap.made, gone: this.groundCap.gone };
   }
 
   destroy(): void {
