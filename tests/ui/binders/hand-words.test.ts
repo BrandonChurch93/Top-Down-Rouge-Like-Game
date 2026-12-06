@@ -81,7 +81,10 @@ const stage = (words: WordsShare | null, mid: number = WHOLE): HandFrame => ({ s
 function entrance(reduceMotion: boolean): Stage[] {
   const data = momentData();
   const steps = ticksOf(reduceMotion ? data.reduceMotionInputOpensS : data.inputOpensS);
-  return Array.from({ length: steps }, (_, step) => stageOf({ name: 'entrance', step, steps }, reduceMotion, stageData()));
+  // `since` (the cards builder's Moment of his head bf1a49a1, PICK P19: the page steps since the hand's first step;
+  // on an entrance it is the step) is said here too, in a moment held by its name, so that the line stands on
+  // a head whose Moment asks it and on one whose Moment does not hold it yet (his mail of Dec 6, 2026, 1:33 PM MT).
+  return Array.from({ length: steps }, (_, step) => { const moment = { name: 'entrance' as const, step, steps, since: step }; return stageOf(moment, reduceMotion, stageData()); });
 }
 
 describe('the words LEVEL UP on a frame of the Level Up moment, by the schedule\'s shares', () => {
