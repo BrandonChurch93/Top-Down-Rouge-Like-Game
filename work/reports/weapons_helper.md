@@ -2,6 +2,127 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T53: A RING TURNS NO STONE (HELD), A LAND'S GATE (HELD), THE WINDOW'S EDGE HOLDS EVERY STONE (CURED), O1048 (Dec 6, 2026, 9:24 AM MT)
+
+The lead's mails of 8:22 AM and 8:45 AM MT. Branch agent/helper-ring, off agent/helper-wall 6513e2bd (the wall,
+tabled for T52; it holds origin main fe55e8f6). Two commits and this report:
+- dc32db3b, tests only, RED FIRST: tests/sim/weapons/rune_stones_box.test.ts, 170 cases to 235.
+- b0eaa97a, the cure: src/sim/weapons/rune_stones.ts (`edge`, its two calls in `fly`, comments), and the two
+  keep cases of the test told the new rule.
+No file outside my folders. src/data/MANIFEST.json does not move. Nothing of Level Up.
+
+ROW 1 (the mapper's O1765), "a ring turns no stone": MEASURED, was STATED
+- The cases: describe "the Rune Stones in a boss's ring in the real loop (the first fight of the first level,
+  the boss module's own ring): a ring's wall turns no stone", 8 cases: Rank 1 and Evolved, on the wide window
+  at the view of 1 and on the upright phone at each view of the data's list (0.67, 0.75, 0.83). The real
+  loop: LA1.1, the first fight brought on by `state.due.bossWarning` set to the first fight's own time, the
+  boss module's own ring locked; the knight rides in the ring to its wall on every side, casting. Held: stones
+  fly whole past the ring's wall (their middle farther from the ring's middle than its radius), and on the
+  wide window every stone that hit no foe goes step for step as the plan's box sends it.
+- RED on a ring that turns a stone, MEASURED (scratch: a turn at the ring's wall added to `fly` behind an
+  env word, /tmp/ring/patch.py, never committed; src restored, `git status` clean): `RING_TURNS=1 npx vitest
+  run tests/sim/weapons/rune_stones_box.test.ts`: 235 tests, 227 passed, 8 failed, the 8 ring cases and no
+  other.
+- Green on the head: in the figures below.
+
+ROW 2 (the mapper's O1766), a land's gate and a stone: NOTHING TO CURE, held by 41 cases
+- THE ANSWER: no land's gate is ever open to a stone, today or by the plan. A stone turns at a gate's line as
+  at the wall beside it. My pick is the lead's leaning; it is what the game does since the wall (6513e2bd).
+- STATED (read): game-plan/BALANCE-feel.md l.307, "permanent NPC-only barred perimeter gates ... solid to the
+  knight and ordinary enemies, passable only by an escaping Plunderer once its chase timer ends". The contract,
+  src/sim/contract/types.ts, FieldGate (l.1387: id, solid, x, y, along, width): it has no word `open`; "to
+  everybody else a gate is the wall". Only a Runner's RING has gates that open (BossRing.gates), and a ring
+  turns no stone (row 1). `state.field.bounds`, which the stones read, has no gap at a gate.
+- MEASURED: describe "the Rune Stones at a land's escape gate in the real loop (the real rider, his camera,
+  the field's own gates)", 41 cases: the Walled Courtyard LA1.3, its gates G1 to G4, and the Bridge LA1.5, its
+  nearest gate, each ridden to straight from the level's start, the gates found by the contract's own
+  `gatesNear`; Rank 1 and Evolved; the wide window at 1 and the upright phone at each view. Held: no stone's
+  rim passes the gate's line, and stones do turn there. All 41 green on 6513e2bd and on the head.
+- RED FIRST, MEASURED, on the src before the wall (`git show fe55e8f6:src/sim/weapons/rune_stones.ts` laid
+  over the file, restored after): 235 tests, 114 passed, 121 failed, of them 40 of the 41 gate cases (the
+  41st only counts the gates met).
+- NOT ASKED AND NOT BUILT: a Plunderer leaving by a gate opens nothing to a stone; a stone thrown at him as he
+  passes turns at the line. STATED from the contract's words, no case of its own.
+
+THE WINDOW'S EDGE (the fault mailed at 8:44 AM, the lead's yes of 8:45 AM): CURED
+- THE FAULT, on main since T51: the window's edge held a stone only where it was the nearest of the three
+  edges. The plan's edge holds no stone, so a stone it had passed while the knight rode off flew on outside
+  the box; the window's edge, farther from him, then passed it too and held nothing.
+- RED FIRST, MEASURED on dc32db3b (the tests on the uncured src), `npx vitest run
+  tests/sim/weapons/rune_stones_box.test.ts`: 235 tests, 224 passed, 11 failed, each a stone's middle past the
+  window's edge:
+
+| Window | View | Cases red | A stone's middle past the window's edge (L) |
+|---|---|---|---|
+| the computer's wide window | 1 | 2 (Rank 1, Evolved) | 4.95 |
+| the computer's wide window | 0.75 | 2 | 6.52 |
+| the computer's wide window | 0.83 | 2 | 6.02 |
+| the upright phone | 1 | 2 | 6.13 |
+| the upright phone, in a boss's ring | 0.67, 0.75, 0.83 | 3 (Evolved) | 2.17 |
+
+  The ride: he casts along the window's longer side and rides off along its shorter while a stone of that
+  cast flies. The computer's case is the first two rows and the next two: THE SUMS ARE HELD by the test
+  (the lead's word). The wide window at 0.67 was green before the cure (there the window's edge is the
+  nearest).
+- THE CURE (b0eaa97a): `edge` takes the window's or a wall's edge on each side as a place, not as a yes or no,
+  and its last line sets a stone that lies past it, and is not flying outward past the box, on that edge; it
+  keeps its way. The plan's edge still holds no stone. The lead's words stand over it in the src as a PICK
+  with its undo.
+- WHAT MOVES FOR A PLAYER, to be said plainly: "where the window holds the whole box nothing changes" is no
+  longer whole. On the computer at the view of 1 a stone the plan's edge has passed used to fly off the
+  screen and die there; now it stands on the screen's edge, carried along by it, and flies back in if its way
+  turns inward. The two keep cases (the wide window at 1, riding; the ring on the wide window) said "step for
+  step as the plan's box alone sends it" and went red on the cure: 1 and 3. They now add that one line (a
+  stone the window's edge has come to stands on it) and are green. Nothing else of the test moved.
+
+MEASURED ON b0eaa97a (each alone on the machine; the head is b0eaa97a and this report)
+- tsc: `npx tsc --noEmit -p .`, exit 0 (9:07 AM), on b0eaa97a.
+- My two files, `npx vitest run tests/sim/weapons/rune_stones_box.test.ts tests/sim/weapons/rune_stones.test.ts`,
+  on b0eaa97a: at the data's view of 0.75, 298 tests, 298 passed, 0 failed (8:50 AM); with field_zoom_start laid
+  to 1.00 in the working tree alone (restored after), 298 tests, 298 passed, 0 failed (8:51 AM).
+- The weapons folder at 0.75, `nice npx vitest run tests/sim/weapons`, on b0eaa97a, 8:51:26 to 9:07:10 AM: 93
+  files, 3,013 tests, 3,012 passed, 0 failed, 1 skipped (blight_curse.real, its OWED case).
+- Build: `npm run build`, exit 0 (9:07:29 to 9:07:51 AM), on b0eaa97a.
+- The head differs from b0eaa97a by this file alone; what was measured again on the head itself is in the mail
+  of the hand-in.
+
+NOT RUN: the whole `npm test`; `judged --check`; the pages; the stored rides. A RIDE'S HASH MAY MOVE: any
+stored ride that carries the Rune Stones and in which the knight outrides a stone moves with b0eaa97a.
+UNKNOWN which; to be made anew at the join.
+
+LANDS WITH: it stands on 6513e2bd (T52). With the weapons builder's 58eeeff4 (T52, the beats of
+rune_stones.ts): MEASURED, `git merge-tree --write-tree HEAD 58eeeff4` gives a tree and names no conflict.
+To be merged with main and measured again when T52 is on main.
+
+PICKS (both the lead's): the hold at the window's edge wherever it lies (8:45 AM); a land's gate turns a stone
+as the wall (8:22 AM, his leaning, as built).
+
+ROW 3, O1048: THE CARD READ FOR THE SEVEN SECOND BOSSES OF A SEVENTH LEVEL (no src)
+The eleven fights with no Snare damage are the weapons builder's (row O742). Seven of them are the fight of
+7:00 of a seventh level. All of this table is STATED (read by `git show origin/main:<path>` on fe55e8f6) but
+its last column, which is MEASURED on Dec 4 and not again (this file, "THE MANAGER'S ASK, BUILD-46 item 13").
+
+| Fight (level, seed) | The body, by the bosses' table (game-plan/ENEMIES-bosses.md) | Its card (game-plan/boss-cards/) | Can it be out of reach, by the card | How it leaves, by the card | What the card gives the rider to do | In the ride of Dec 4 (MEASURED then) |
+|---|---|---|---|---|---|---|
+| LA4.7, seed 0 | l.1016, "7:00, Dread Gold-Thief on a Sand Strider, Runner, stronger form" | LA4-scorched-wastes.md l.167, "Gold-Thief on a Sand Strider (Runner)" | l.194: underground in Sand-Plunge "for at most `goldthief.unreachable_max_s` = 1.5 s"; the escape bar does not run meanwhile | l.193: "At `runner.escape_s` ... rides for the gate farthest from the knight at Run with its usual Sprint bursts" | l.188: "Stay tight behind the Runner ... spur straight onto its tail to collapse the hole" | bossEscaped at 32.1 s; 0 jaws sprung by it; nearest 1.68 L |
+| LA4.7, seed 1 | the same | the same | the same | the same | the same | bossEscaped at 31.8 s; 0; 1.96 L |
+| LA4.7, seed 3 | the same | the same | the same | the same | the same | bossEscaped at 35.8 s; 0; 1.26 L |
+| LA5.7, seed 0 | l.1051, "7:00, Dread Draugr Sled-Robber, Runner, stronger form" | LA5-frostpeak-pass.md l.140, "Draugr Sled-Robber (Runner)" | l.164: "always hittable (`sled.unreachable_max_s` = 0, so the escape bar never stops for it)" | l.165: "At `runner.escape_s` the sled ... heads for the gate farthest from the knight" | l.161: "Push hard early to break 50% health before the 30 s escape bar runs low ... permanently slowing the sled to Walk" | bossEscaped at 35.6 s; 0; 1.17 L |
+| LA5.7, seed 1 | the same | the same | the same | the same | the same | bossEscaped at 33.4 s; 0; 2.35 L |
+| LA5.7, seed 3 | the same | the same | the same | the same | the same | bossEscaped at 34.8 s; 0; 0.64 L |
+| LA6.7, seed 0 | l.1086, "7:00, Dread Ashen Tithe-Rider, Runner, stronger form" | LA6-ashen-citadel.md l.139, "Ashen Tithe-Rider (Runner)" | l.163: "always hittable (`tithe_rider.unreachable_max_s` = 0, so the escape bar never stops for it)" | l.164: "At `runner.escape_s` the Tithe-Rider ... rides for the gate farthest from the knight" | l.160: "ride straight down the cooled line to scoop three coins within 2.0 s, and punish ... while closing the gap before the escape bar runs out" | bossEscaped at 31.9 s; 0; 0.07 L |
+
+The role's own words, the same for all seven (ENEMIES-bosses.md): l.82, the ring `boss_arena_radius_runner_L`
+"= 9 L for the Runner, with two gates"; l.541, "it runs at Run, always away from the rider, curving along the
+inside of the ring wall ... The knight at full speed is faster than its Run, so a straight chase gains on it";
+l.542, "`runner.escape_s` = 30 s"; l.543, "it rides through the gate and is gone".
+WHAT THE READ SAYS: by its card each of the seven is a body that keeps away from the knight and is meant to be
+chased; every card's "Can do" is a chase. A weapon laid round the knight (the evolved Snares, four jaws on
+his diagonals) meets such a body only where the knight closes in or has just been. No card keeps a Runner out
+of a jaw; two of the three say it is always hittable. So the seven noughts are the card kept, with a rider
+who did not chase (MEASURED on Dec 4: his goal was a chest or a pickup for the whole fight). Whether the
+riders' mind should chase a Runner is the riders' owner's row, not a weapon's.
+
 ## T52 CUT: THE WALL WITH MAIN fe55e8f6 MERGED (Dec 6, 2026, 8:05 AM MT)
 
 The lead's mails of 7:39 AM and 7:49 AM MT. Branch agent/helper-wall = ce53c9b6 (the wall, the section below) +
