@@ -4,6 +4,39 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 42 (STILLS OWED ON THE TRIAL'S HEAD OF T50): the facing blade as built in T50, the closer view, the four windows (Dec 6, 2026, 1:01 AM MT)
+
+The lead, Dec 5, 10:44 PM MT: "OWED BY YOU on the trials head ...: stills of the BUILT game with the blade drawn by
+your painter, start 0.75, palest and darkest floor of land 1, the four windows, standing and at the gallop, alone
+and in a pack, at 100 percent with one cell at 300." 12:54 AM MT Dec 6: "origin trial/t50 =
+b3531f0640d31f2642c75d8a277eb87457a5992a ... the stills you owe, taken on the built page of that head".
+
+HOW: the tree of b3531f06 checked out whole (detached); over it, uncommitted, the marks' dev folder of MARKS 40
+(7799abce: the stills' tools, which T50 does not hold) with two dev lines stubbed that name things T50 has not
+(aid-hand.ts MOUNT_BAR, breaker-hand.ts bandChevrons: neither is asked by these stills). MEASURED: git status showed
+no path outside src/world/marks/dev; tsc exit 0 on that tree. 132 stills (four windows, view 0.75, two floors, alone
+and in a pack, four ways, with and without the blade's row), Chromium 159 in software (SwiftShader).
+HAND-SET: the state (the marks' dev page: his place, his way as the rules tell it, the pack, the view).
+BUILT: the picture, the scene's own listing and the blade by the game's painter as T50 registers it (not soft: T50).
+
+THE SHEETS (assets-src/marks/proof/, four, 0.8 to 1.1 MB): "Dusk Knight - the facing blade as built, <computer|iPad|
+sideways phone|upright phone> closer view 0.75, standing and at the gallop, alone and in a pack - WxH.png": at a halt
+and riding right; palest and darkest floor, each alone and in a pack (60 bodies of land 1 within 3.4 L); at 100%;
+under them one cell at 300% (darkest floor, alone, at a halt) beside the same state without the blade's row.
+MEASURED by the tool: the 8 cells of each sheet differ each from each (28 pairs); each differs from the same state
+without the blade, every px that differs to the eye lying ahead of his feet on the way; the two cells at 300% differ;
+the 4 parts hold the whole picture's px. STATED (tool's figures): alone shown 99 to 100%; in a pack 91 to 95%;
+reach at a halt 0.48 to 1.04 L, riding right 0.56 to 1.12 L.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- visible seam or edge: the stair of the slanting sides, plain in the cell at 300% (the cure is MARKS 41, T51);
+- one thing reads as another: in a pack at a halt a wolf stands at the blade's foot and the dark blade reads as
+  that wolf's; riding right in a pack a wolf's muzzle lies on the foot and the blade is hardly found (the known
+  fault of the row, shown, not hidden);
+- at a halt the knight's red bar lies between him and the blade: two signs under him, the blade the smaller.
+NOT RUN on that tree: the marks' tests, the build, the whole npm test (the trial's). Disk 2.3 GB free (the trial's
+head fetched and checked out; no new tree made).
+
 ## MARKS 41 (BUILT, a T51 row, red first; NOT YET HANDED: the one sha comes over T50's main): the facing blade's soft edge, 4 tones, in the game's own painter (Dec 6, 2026, 12:37 AM MT)
 
 The lead, 12:32 AM MT, on MARKS 40 (the computer's sheet at the closer view): "at 100 percent the built blades
