@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## THE BAR'S EASED LIFT (the lead's ruling of 4:21 AM MT, Dec 6), handed in 4:53 AM MT by my clock
+## THE BAR'S EASED LIFT (the lead's ruling of 4:21 AM MT, Dec 6), handed in 4:52 AM MT by my clock
 
 ONE sha: 1d9475c109ed3e36a1cf37237fbf2b5d72db4df2 on agent/scene-line-wall, a child of the T51 hand-in 8539ed56 (which holds main 06f459f6 and the contract's c0122670 by merges). Between the two: the Pyre Nova ring (red 87cd53e2, cure e30760d4), then the bar (red 1ebdce45, cure 1d9475c1). Draw only: no file of the rules, the data or the contract moved.
 
