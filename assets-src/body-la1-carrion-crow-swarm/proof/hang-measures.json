@@ -2,7 +2,7 @@
  "main": "054cb0ea",
  "level": "LA1.5",
  "seed": 20261202,
- "sheet": "Dusk Knight - Carrion Crow-Swarm the two hangs at play in its own level LA1.5, the same tick and cut (main 054cb0ea) - 1530x3035.jpg",
+ "sheet": "Dusk Knight - Carrion Crow-Swarm the two hangs at play in its own level LA1.5, the same tick and cut (main 054cb0ea) - 1530x3075.jpg",
  "hangs": [
   "1 / 2",
   "3 / 4"
@@ -20,28 +20,48 @@
      "lowestCut": 2.229140429065543,
      "wholeFloor": 1.946076135250054,
      "wholeFloorUnder": 2,
-     "places": 1132
+     "places": 1132,
+     "touching": {
+      "places": 0,
+      "worst": null,
+      "under": 0
+     }
     },
     "ipad": {
      "cuts": 6,
      "lowestCut": 2.316309471973961,
      "wholeFloor": 1.9114750874634372,
      "wholeFloorUnder": 3,
-     "places": 1140
+     "places": 1140,
+     "touching": {
+      "places": 0,
+      "worst": null,
+      "under": 0
+     }
     },
     "phoneUpright": {
      "cuts": 6,
      "lowestCut": 2.2238571158938965,
      "wholeFloor": 1.9107037999528684,
      "wholeFloorUnder": 4,
-     "places": 1088
+     "places": 1088,
+     "touching": {
+      "places": 20,
+      "worst": 2.0581561105155872,
+      "under": 0
+     }
     },
     "phoneSideways": {
      "cuts": 6,
      "lowestCut": 1.9463984055553563,
      "wholeFloor": 1.9360016372871491,
      "wholeFloorUnder": 4,
-     "places": 1087
+     "places": 1087,
+     "touching": {
+      "places": 22,
+      "worst": 2.1002080007091957,
+      "under": 0
+     }
     }
    }
   },
@@ -55,28 +75,48 @@
      "lowestCut": 2.3843393537706916,
      "wholeFloor": 2.129819744165239,
      "wholeFloorUnder": 0,
-     "places": 1085
+     "places": 1085,
+     "touching": {
+      "places": 0,
+      "worst": null,
+      "under": 0
+     }
     },
     "ipad": {
      "cuts": 6,
      "lowestCut": 2.6141656353885256,
      "wholeFloor": 2.244032252524285,
      "wholeFloorUnder": 0,
-     "places": 1140
+     "places": 1140,
+     "touching": {
+      "places": 0,
+      "worst": null,
+      "under": 0
+     }
     },
     "phoneUpright": {
      "cuts": 6,
      "lowestCut": 2.4759806755188682,
      "wholeFloor": 2.144305556407806,
      "wholeFloorUnder": 0,
-     "places": 1089
+     "places": 1089,
+     "touching": {
+      "places": 20,
+      "worst": 1.9716022253267957,
+      "under": 1
+     }
     },
     "phoneSideways": {
      "cuts": 6,
      "lowestCut": 2.6857183366721915,
      "wholeFloor": 2.144229898437541,
      "wholeFloorUnder": 0,
-     "places": 1087
+     "places": 1087,
+     "touching": {
+      "places": 22,
+      "worst": 2.180289448985712,
+      "under": 0
+     }
     }
    }
   }
