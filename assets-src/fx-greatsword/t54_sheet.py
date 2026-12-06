@@ -6,9 +6,10 @@
      live step and four steps on (held, fading). The script found the band BEFORE outside the rules' lane at the two
      corners of its far end; as built it is not (it dies on a pixel).
   2. THE GREATSWORD'S TWO SIDES NEAR HIM, the palest paving, the computer: the fill at 0.5 as on the sheet of 2:00 PM
-     (the softening by an angle alone, 0.06), a TRIAL not built (the same softening widened to 0.3), and AS BUILT (the
-     layers' points set forward, REACH.softNear): near him at 300 percent, and the whole wedge at 100 percent at the
-     first live step and four steps on.
+     (the softening by an angle alone, 0.06), a TRIAL not built (that softening alone, widened to 0.3), the FIRST BUILD
+     (3069cc25: the layers' points set forward, REACH.softNear, and the angle unmoved) and AS BUILT (both: softRad
+     widened and softNear): near him at 300 percent, and the whole wedge at 100 percent at the first live step and four
+     steps on.
 
 Every figure is read on the DRAWN stills (never from the state): the script dies if two stills set side by side are
 equal pixel for pixel, if they are not of the same blow, tick and knight's pixel, if the band after does not read the
@@ -37,11 +38,14 @@ OVER = 2   # a pixel holds paint where a channel differs from the picture withou
 BAND_AGES = ((13, 'the last live step'), (17, 'four steps on: held, fading'))
 FLOORS = (('pale', 'THE PALEST PAVING', '1.5'), ('dark', 'THE DARKEST FLOOR', '1.1'))
 GS_AGES = ((1, 'the first live step'), (5, 'four steps on'))
-# the three ways of the second page: (key, the folder of its stills, the name of its json)
+# the four ways of the second page: (key, the folder of its stills, the name of its json)
 GS = (('before', 'gs_pale_w', 'reach-wide-greatsword-ground-stronger-0.5.json'),
       ('trial', 'gs_soft_0.3', 'reach-wide-greatsword-ground-stronger-0.5.json'),
-      ('built', 'gs_built_w', 'reach-wide-greatsword-ground.json'))
-GS_BARE = ('gs_pale_w', 'reach-wide-greatsword-none.json')
+      ('first', 'gs_built_w', 'reach-wide-greatsword-ground.json'),
+      ('built', 'gs_built2_w', 'reach-wide-greatsword-ground.json'))
+# the same blow with the cut's own pictures and no fill (the state `today`): what a fill is read against
+GS_BARE = ('gs_pale_w', 'reach-wide-greatsword-today.json')
+WALKS = (30, 60, 100, 150)
 
 
 def lum(a):
@@ -171,7 +175,7 @@ def band_page(main_sha, sha, alpha, look, pages_dir):
 
 
 # ------------------------------------------------------------------------------------- the Greatsword's sides near him
-def walk(s, it, sign, dist, reach=40):
+def walk(s, it, sign, dist, reach=70):
     """The fill's strength walking in across a side, square to it, `dist` px from the rules' point: from 6 px outside to `reach` px inside, a px a pace."""
     a = it['angle'] + sign * it['arc']
     sx, sy = it['px'] + math.cos(a) * dist, it['py'] + math.sin(a) * dist
@@ -196,9 +200,10 @@ def near_measure(js, bare):
         for k in js:
             s = B.strength(a[k], base)
             seen = np.abs(a[k] - base).max(axis=2) > OVER
-            core = seen & (r > 0.4 * it['sizePx']) & (r < 0.75 * it['sizePx']) & (da < 0.3 * it['arc'])
+            core = seen & (r > 0.4 * it['sizePx']) & (r < 0.75 * it['sizePx']) & (da < 0.3 * it['arc']) & (s > 0.02)
             far = seen & (r > 0.5 * it['sizePx'])
-            w = {'fill_seen_px': int(seen.sum()), 'fill_seen_outside_the_rules_wedge_px': int((seen & ~inside & (r > it['sizePx'] + 1.5) | seen & ~inside & (da > it['arc'] + 0.03)).sum()),
+            w = {'fill_seen_px': int(seen.sum()), 'fill_seen_outside_the_rules_wedge_px': int((seen & ~inside).sum()),
+                 'fill_seen_farthest_outside_the_rules_rim_px': round(float(max((r[seen] - it['sizePx']).max(), 0)), 2),
                  'strength_read_in_the_middle': med(s[core], 3), 'middle_read_px': int(core.sum()),
                  'radius_read_px': round(float(np.percentile(r[seen], 99.9)), 1), 'half_angle_read_rad': round(float(np.percentile(da[far], 99.9)), 4)}
             w['radius_offset_L'] = round((w['radius_read_px'] - it['sizePx']) / L, 3)
@@ -208,19 +213,25 @@ def near_measure(js, bare):
             band_out = (r > it['sizePx'] + 0.04 * L) & (r < it['sizePx'] + 0.16 * L) & (da < it['arc'] - 0.2) & ~seen
             if band_in.sum() > 50 and band_out.sum() > 50:
                 w['step_of_brightness_at_the_far_arc'] = round(float((np.median(lum(a[k])[band_in]) - np.median(lum(a[k])[band_out])) - (np.median(lum(base)[band_in]) - np.median(lum(base)[band_out]))), 2)
-            # the two sides near him: the largest step of the fill's strength from one px to the next, walking in across the side
+            # the two sides: walking in across each, square to it, how many px the fill takes from a tenth of its strength to nine tenths, and its
+            # largest step from one px to the next. A walk is read as far as the bare floor goes: it ends where a body or a light lies over the fill
+            # (the fill read falls to nothing after it had come up), and it is not read at all where the fill never comes up to half its strength.
             sides = {}
-            for sign, name in ((-1, 'the_side_turned_back'), (1, 'the_side_turned_on')):
-                for dist in (30, 45, 60, 90):
+            whole = w['strength_read_in_the_middle']
+            for sign, name in ((-1, 'the_side_behind_him'), (1, 'the_side_before_the_horse_s_head')):
+                for dist in WALKS:
                     v = walk(s, it, sign, dist)
-                    top = float(np.nanmax(v))
-                    if not top > 0.25:
-                        sides[f'{name}_{dist}px_from_his_point'] = 'not read: a body or a light lies over it'
+                    up = np.nonzero(v >= 0.08)[0]
+                    if up.size:
+                        gone = np.nonzero(v[up[0]:] < 0.02)[0]
+                        if gone.size:
+                            v = v[:up[0] + gone[0]]
+                    key = f'{name}_{dist}px_from_his_point'
+                    if not v.size or not np.nanmax(v) >= 0.9 * whole:
+                        sides[key] = 'not read: a body or a light lies over it'
                         continue
-                    d = np.diff(v)
-                    # how many px the side takes from a tenth of its strength to nine tenths
-                    lo, hi = int(np.argmax(v >= 0.1 * top)), int(np.argmax(v >= 0.9 * top))
-                    sides[f'{name}_{dist}px_from_his_point'] = {'largest_step_of_strength_px_to_px': round(float(np.nanmax(d)), 3), 'px_from_a_tenth_to_nine_tenths': hi - lo, 'strength_reached': round(top, 3)}
+                    lo, hi = int(np.argmax(v >= 0.1 * whole)), int(np.argmax(v >= 0.9 * whole))
+                    sides[key] = {'px_from_a_tenth_to_nine_tenths': hi - lo, 'largest_step_of_strength_px_to_px': round(float(np.nanmax(np.diff(v[:hi + 2]))), 3), 'px_read': int(v.size)}
             w['sides'] = sides
             m['ways'][k] = w
         out[age] = m
@@ -234,19 +245,21 @@ def near_page(main_sha, sha, src, look, pages_dir):
     faults = faults_file.read_text().strip().split('\n') if faults_file.exists() else ['(not written yet: this is the page to look at)']
     js = {k: read(folder, name) for k, folder, name in GS}
     bare = read(*GS_BARE)
-    same({**js, 'none': bare}, 'near', [a for a, _ in GS_AGES])
+    same({**js, 'today': bare}, 'near', [a for a, _ in GS_AGES])
     words = {k: j.get('way') for k, j in js.items()}
     for k in js:
         if words[k]['alpha'] != 0.5 or words[k]['line']:
             S.die(f'near: {k} was not drawn at 0.5 with no line: {words[k]}')
+    if bare['state'] != 'today' or any(j['state'] != 'ground' for j in js.values()):
+        S.die('near: the states are not `ground` beside `today`')
     m = near_measure(js, bare)
     st1 = R.still(js['built'], 1)
     it = R.items(st1, 'greatsword')[0]
     Rpx = it['sizePx']
     keys = [k for k, _, _ in GS]
     grid = []
-    small = (180, 200)
-    zx, zy = it['px'] + 40, it['py'] - 55
+    small = (160, 180)
+    zx, zy = it['px'] + 25, it['py'] - 55
     z = [np.asarray(Image.fromarray(R.cut(R.pic(R.still(js[k], 1)), zx, zy, *small)).resize((small[0] * 3, small[1] * 3), Image.NEAREST)) for k in keys]
     S.differ(list(zip(keys, z)), 'near, step 1 at 300 percent')
     grid.append((f'Step 1 (tick {m[1]["tick"]}): NEAR HIM at 300 percent', z))
@@ -255,34 +268,41 @@ def near_page(main_sha, sha, src, look, pages_dir):
     for age, note in GS_AGES:
         tiles = [R.cut(R.pic(R.still(js[k], age)), cx, cy, *cell) for k in keys]
         S.differ(list(zip(keys, tiles)), f'near step {age}, the pieces shown')
-        S.differ([(k, R.pic(R.still(js[k], age))) for k in keys] + [('none', R.pic(R.still(bare, age)))], f'near step {age}')
+        S.differ([(k, R.pic(R.still(js[k], age))) for k in keys] + [('today', R.pic(R.still(bare, age)))], f'near step {age}')
         grid.append((f'Step {age}: {note} (tick {m[age]["tick"]}), 100 percent', tiles))
     w = m[1]['ways']
 
     def side(k, name, dist):
         x = w[k]['sides'][f'{name}_{dist}px_from_his_point']
-        return 'not read' if isinstance(x, str) else f'{x["largest_step_of_strength_px_to_px"]} ({x["px_from_a_tenth_to_nine_tenths"]} px)'
+        return 'not read' if isinstance(x, str) else f'{x["px_from_a_tenth_to_nine_tenths"]} px ({x["largest_step_of_strength_px_to_px"]})'
+    for k in keys:
+        if w[k]['fill_seen_farthest_outside_the_rules_rim_px'] > 1.0:
+            S.die(f'near: the fill {k} is seen {w[k]["fill_seen_farthest_outside_the_rules_rim_px"]} px outside the rules\' rim')
     soft_rad = re.search(r'^\s*softRad:\s*([0-9.]+),', src, re.M).group(1)
     soft_near = re.search(r'^\s*softNear:\s*([0-9.]+),', src, re.M).group(1)
     layers = re.search(r'^\s*layers:\s*([0-9]+),', src, re.M).group(1)
-    cols = ['BEFORE: the fill at 0.5 as on the sheet of 2:00 PM (the sides softened by an angle alone, 0.06; 16 layers)',
-            'A TRIAL, NOT BUILT: that softening alone, widened to 0.3 (24 layers)',
-            f'AS BUILT: softRad {soft_rad} and the layers\' points set forward over {soft_near} of the radius (softNear); {layers} layers']
+    cols = ['BEFORE: the fill at 0.5 as on the sheet of 2:00 PM (the sides softened by an angle alone, softRad 0.06; 16 layers)',
+            'A TRIAL, NOT BUILT: softRad alone, widened to 0.3 (24 layers)',
+            'THE FIRST BUILD (3069cc25): softRad 0.06 and the layers\' points set forward (softNear 0.1); 24 layers',
+            f'AS BUILT: softRad widened to {soft_rad} AND softNear {soft_near}; {layers} layers']
+    names = (('the_side_before_the_horse_s_head', 'THE SIDE BEFORE THE HORSE\'S HEAD (the lower one)'), ('the_side_behind_him', 'THE SIDE BEHIND HIM (the upright one)'))
     head = [
         S.LINE,
         f'THE GREATSWORD\'S FILL AT 0.5, ITS TWO SIDES NEAR HIM (the lead\'s ruling of Dec 6, 2026, 2:14 PM MT: "REACH.softRad is widened until no ruled line shows at 300 percent near him"). Main {main_sha} in the branch; the tree of {sha}; the computer\'s window '
         f'1920x1080, the palest paving (level 1.5), no interface, seed 20261202, the level\'s view at its start; one blow of a ride of the page (it began at tick {js["built"]["began"]["tick"]}), the knight at one pixel in every still. THE FILL LIES ON THE GROUND BY A STAND-IN of the page for the scene\'s row.',
-        'WHAT THE THREE ARE: the first is the still of the sheet of 2:00 PM (the tree of f65cf304, the dev page\'s word `stronger:0.5`). The second is a trial of the working tree, in no commit: the same softening by an angle, five times as wide. '
-        'The third is the game\'s own painter as built: each layer\'s point stands forward of the rules\' point on the wedge\'s middle line and its radius is as much shorter, so each side comes up over a band of one width from his feet to the rim and the fill begins softly before him.',
-        f'MEASURED on the drawn stills, step 1, the fill\'s strength read against the still with no fill, walking in across a side square to it, a px a pace: THE LARGEST STEP FROM ONE PX TO THE NEXT (and the px the side takes from a tenth of its strength to nine tenths). '
-        + ' '.join(f'{says}, {dist} px from his point: before {side("before", name, dist)}; trial {side("trial", name, dist)}; built {side("built", name, dist)}.' for name, says in (('the_side_turned_on', 'THE SIDE BEFORE THE HORSE\'S HEAD (the lower one)'), ('the_side_turned_back', 'THE SIDE BEHIND HIM (the upright one)')) for dist in (30, 45, 60, 90)),
+        'WHAT THE FOUR ARE: the first is the still of the sheet of 2:00 PM (the tree of f65cf304, the dev page\'s word `stronger:0.5`). The second is a trial of the working tree, in no commit: the same softening by an angle, five times as wide, and nothing else. '
+        'The third is the first build (3069cc25): each layer\'s point stands forward of the rules\' point on the wedge\'s middle line and its radius is as much shorter, so the fill begins softly at his feet; the angle unmoved. The fourth is the game\'s painter as built: both.',
+        'MEASURED on the drawn stills, step 1, the fill\'s strength read against the still of the same step with no fill, walking in across a side square to it, a px a pace: THE PX THE SIDE TAKES FROM A TENTH OF THE FILL\'S STRENGTH TO NINE TENTHS (and its largest step from one px to the next, of 1). '
+        + ' '.join(f'{says}, {dist} px from his point: before {side("before", name, dist)}; trial {side("trial", name, dist)}; first build {side("first", name, dist)}; AS BUILT {side("built", name, dist)}.' for name, says in names for dist in WALKS)
+        + ' "Not read": a body or a light of the cut lies over that walk.',
         f'THE WEDGE AS BUILT, read on the still: radius {w["built"]["radius_read_px"]} px, the rules\' {m[1]["the_rules_radius_px"]}: offset {w["built"]["radius_offset_L"]} L (0 wanted); half angle {w["built"]["half_angle_read_rad"]} rad, the rules\' {m[1]["the_rules_half_angle_rad"]}: offset '
-        f'{w["built"]["half_angle_offset_rad"]} rad (0 wanted); {w["built"]["fill_seen_outside_the_rules_wedge_px"]} px of fill outside the rules\' wedge. Its strength in the middle reads {w["built"]["strength_read_in_the_middle"]} (before {w["before"]["strength_read_in_the_middle"]}, trial {w["trial"]["strength_read_in_the_middle"]}); '
-        f'the step of brightness across the far arc: built {w["built"].get("step_of_brightness_at_the_far_arc")}, before {w["before"].get("step_of_brightness_at_the_far_arc")}, trial {w["trial"].get("step_of_brightness_at_the_far_arc")} of 255.',
+        f'{w["built"]["half_angle_offset_rad"]} rad (0 wanted: a soft side is read narrower than the rules\' own, minus); {w["built"]["fill_seen_outside_the_rules_wedge_px"]} px of fill outside the rules\' wedge, the farthest {w["built"]["fill_seen_farthest_outside_the_rules_rim_px"]} px past the rim. '
+        f'Its strength in the middle reads {w["built"]["strength_read_in_the_middle"]} (before {w["before"]["strength_read_in_the_middle"]}, trial {w["trial"]["strength_read_in_the_middle"]}, first build {w["first"]["strength_read_in_the_middle"]}); '
+        f'the step of brightness across the far arc: built {w["built"].get("step_of_brightness_at_the_far_arc")}, before {w["before"].get("step_of_brightness_at_the_far_arc")}, trial {w["trial"].get("step_of_brightness_at_the_far_arc")}, first build {w["first"].get("step_of_brightness_at_the_far_arc")} of 255.',
     ]
-    im = R.page('The Greatsword\'s fill at 0.5: its two sides near him, before, a trial, as built; computer, the palest paving', head, cols, cell[0], grid, [], faults)
-    stem = f'Dusk Knight - Greatsword fill at 0.5, the two sides near him at 300 percent, before beside a trial beside as built, steps 1 and 5, computer - main {main_sha}'
-    stills = {k: {str(a): {'file': R.still(j, a)['file'], 'sha256': R.still(j, a)['sha256']} for a, _ in GS_AGES} for k, j in {**js, 'none': bare}.items()}
+    im = R.page('The Greatsword\'s fill at 0.5: its two sides near him, before, a trial, the first build, as built; computer, the palest paving', head, cols, cell[0], grid, [], faults)
+    stem = f'Dusk Knight - Greatsword fill at 0.5, the two sides near him at 300 percent, before, a trial, the first build, as built, steps 1 and 5, computer - main {main_sha}'
+    stills = {k: {str(a): {'file': R.still(j, a)['file'], 'sha256': R.still(j, a)['sha256']} for a, _ in GS_AGES} for k, j in {**js, 'today': bare}.items()}
     if look:
         p = pages_dir / 'near.png'
         im.save(p)

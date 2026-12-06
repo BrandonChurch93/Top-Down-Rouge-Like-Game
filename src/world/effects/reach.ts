@@ -46,8 +46,14 @@ export const REACH = {
   least: 0.02,
   /** The rim: the layers' radii go evenly from the rules' radius down to this share less of it. */
   softR: 0.12,
-  /** The two sides: each layer is the wedge narrowed by this angle and turned, evenly from this angle one way to this angle the other; so each side comes up over twice this angle, inside the rules' wedge. */
-  softRad: 0.06,
+  /**
+   * The two sides: each layer is the wedge narrowed by this angle and turned, evenly from this angle one way to this angle the other; so each side
+   * comes up over twice this angle, inside the rules' wedge. RULED Dec 6, 2026, 2:14 PM MT: "REACH.softRad is widened until no ruled line shows at
+   * 300 percent near him". MEASURED on stills of that afternoon (the computer, the palest paving, the fill at 0.5, `softNear` as below, looked at at
+   * 300 and 400 percent): at 0.06 the upright side behind his plume still read as a ruled line, at 0.12 as a faint one, at 0.15 and 0.2 as none.
+   * My PICK: the least of those, since a wider soft side makes the wedge read narrower than the rules' own. Before: 0.06.
+   */
+  softRad: 0.15,
   /**
    * The two sides NEAR HIM: the layers' points are set forward along the wedge's middle line, evenly from the rules' own point to this share of the
    * rules' radius, so that each side comes up over a band of ONE width from his feet to the rim (this share of the radius by the sine of the half
