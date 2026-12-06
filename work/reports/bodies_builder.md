@@ -8,6 +8,48 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 6, 2026, 12:56 PM MT, T53 ON THE LANDED MAIN: the T53b head (fb7aa504) with main 7e5612b0 merged, the rows said YES at 10:35 AM MT, Castellan Vane and the two tougher forms in the judge, THE FURTHER PICTURE DRAWN (O1438). Branch agent/world-bodies-t54. No take (0 made, 0 kept).
+
+MEASURED sha 2d2148fd807fd936282f70a86a898bf609086c44 (tree 47b001d63f881e339fa573ab4f2d9ac650814c46); the head handed in is that sha and this report file alone.
+
+WHAT IT HOLDS over fb7aa504
+- THE MERGE of main 7e5612b0 (985bbae5): clean, no conflict. No file of another owner was touched by hand.
+- THE SCAN AS A SCRIPT (de23193c, c0156a22, 546f9257, cbad92f7): src/world/bodies/dev/phial-scan.mjs finds, by the rules alone, the step of the fullest Freeze by a Stillwater Phial in a stored ride; the probe (ice-phial.mjs) holds no typed step and takes the fullest among its case's rides. A case's rides are of its window's own shape: the page plays a stored ride in the view it was made in alone (MEASURED: the sideways phone's ride in the upright window is refused by dev.ts, startReplay).
+- THE OLD READING OUT OF THE JUDGE (528a3778 red first, 7444bf78, 8f19b2bb): at2px, beside2px, oldPx, reachPx and the column `was` are gone; every other number of the record as before (MEASURED by compare of the two records).
+- CASTELLAN VANE JUDGED (6153a100 red first, 31f3c642, f31035e1): the page lays the lords by the register's own line with the lord's own radius (read by name). Standing: wide 2.72, iPad 2.67, upright phone 2.66, sideways phone 2.62; cuts 2.57 at the least; whole floor 2.43 at the least; against a solid 2.02 at the least. None under the gate. His still looked at at full size.
+- THE FURTHER PICTURE IS DRAWN (c936da93 red first: 3 failed, 6 passed; 9f1ba9ea, a6e51fc1): new src/world/bodies/further.ts; a regular with an item of the further picture is laid from the part `<part>-tougher` (the Brigand Crossbowman, the Warhorn Herald: the knight painter's parts), and from its first part where the book holds no frame of the further one. regular.ts and ice.ts are unchanged (their sums are pinned by the Phial's test).
+- THE TWO TOUGHER FORMS JUDGED (0d31f75d red first, 46f7f250, 546f9257, 73450dfd): the page lays them by the game's own line with an item of that picture. 28 bodies, 224 numbers, 0 under the gate; the lowest standing 2.27 (the Gargoyle Hound elite, wide, the darkest place); the cuts 448 numbers, the lowest 2.24; the whole floor 0 of 112 under, the lowest 2.06 (THE HERALD'S TOUGHER FORM, wide). Not judged still: the Warchief's standard and Castellan Vane's pikes (a boss's parts, no body).
+- NAMED BY RULE 7 OF ADDENDUM 027: the Herald's tougher form in front of a solid is under the gate in all four windows: wide 1.86, iPad 1.90, upright phone 1.83, sideways phone 1.92 (the first Herald there: 1.92, 1.82, 1.94, 1.95). Its open floor and its whole floor are over the gate. The part is the knight painter's and is packed since T52. The Crossbowman's tougher form: 2.05 at the least against a solid, over the gate.
+- THE SHEET of the tougher form beside the first (assets-src/body-common/tougher-proof.py; its record tougher-measures.json is held by tests/world/bodies/tougher.test.ts): 16 pairs (2 parts, 4 windows, 2 floors), each differs, all 16 by their two sizes. FROM THE PAGE'S STILLS, NOT THE REAL LEVEL.
+- NOT_YET of tests/world/bodies/flash-out.test.ts emptied (O1747: 19 of 19 names needed no listing, by the test's own note); the mechanism is kept and its fixture uses a made list.
+- THE PHIAL'S FREEZE MEASURED ANEW on the merge (its record and two sheets, main 7e5612b0; the two sheets of main fe55e8f6 are removed).
+
+THE PHIAL'S REASON IS WEAKER SINCE T52'S RIDES, MEASURED
+- The stored rides were made anew in T52. The fullest Freeze by a Phial is now: computer 79 held in view (was 97), upright phone 39 of 40 (was 54 of 68), the stand-in 121 (was 142).
+- The fifth way on every held body over the colour alone, median / 95th, three runs today, each alone (software drawing, 120 pictures a way): computer 1.104 / 1.06 (11:46 AM, on 546f9257, a run that then stopped at the phone's case), 1.062 / 1.039 (12:24 PM, on 73450dfd), 1.078 / 1.085 (12:50 PM, on e9ac02b7, THE RECORD). The stand-in: 1.142 / 1.114 and 1.103 / 1.161. The upright phone: 1.054 / 1.098 and 1.013 / 1.094.
+- The draw calls do not move: computer 5 and 163, upright phone 45 and 133, the stand-in 21 and 265. The game as built: 5, 45, 21 (no held body of these Freezes stands over a danger mark: its still is the colour alone's, pixel for pixel).
+- SO the test tests/world/bodies/ice-phial.test.ts no longer holds "more than a tenth at the median on the computer in the rules' own Freeze": it holds the tenth in the stand-in alone (1.103 in the record: NARROW, a run could fall under it) and more than the colour alone in the rules' own Freezes. This is a weaker claim than the one the ruling of 9:59 AM MT was given on. MY PICK: the ruling stands (the cost rises with the held bodies, the plan's Freeze can hold more than a stored ride gives, and the draw calls rise from 5 to 163); nothing of the game is changed.
+
+MEASURED on 2d2148fd, alone, niced, in a full tree, with the pack of the joined tree made anew by `npm run art` on 76b5123e and kept (seven files of the sheets builder's, NOT committed; between fb7aa504 and this head no file moved under public/, pipeline/, src/world/sheets/, src/data/ or game-plan/, and under assets-src/ only my proof files and scripts and one note of the kit's, a .txt under assets-src/ui-kit/red/: MEASURED by git diff --name-only; whether the packer reads that note is UNKNOWN to me), 12:53:27 to 12:55:54 PM MT
+- tsc --noEmit exit 0 (it ends in about 10 s; MEASURED that it turns red, exit 1, on a file with a wrong type).
+- The quick list (tests/world/bodies, tests/world/sheets, tests/engine-math.test.ts, tests/no-clock.test.ts): 91 files, 1,548 passed, 0 failed, 53 skipped.
+- npm run build exit 0.
+- The same three on e9ac02b7 after the probe (12:29 to 12:52 PM MT): tsc 0; 91 files, 1,548 passed, 0 failed, 53 skipped; build 0. The outline judge on 546f9257 (11:46 to 11:59 AM MT, exit 0); no file the judge reads moved after it.
+- Free disk 2.4 GB (said once before; no new clone or tree was made).
+NOT RUN: the whole npm test; plan-values --check; `npm run art` anew on the merge; the quick list on the pack as committed (5 reds by the pack alone on fb7aa504, ruled not held at 10:35 AM MT); the real level at a level of the tougher tier (the sheet is of the page's stills); the marks' judge anew; the ledger anew; the scan of all the rides alone (beside the judge it ended with exit 1 after 13 of 16 rides and no word: cause UNKNOWN; the probe's own three scans ran green); any ride made or judged.
+UNKNOWN: what main draws of a Crossbowman or a Herald on a level of the tougher tier before this head. READ, not measured: src/world/sheets/levels.ts (pictured) loads the tougher part for the form `regular` there, and the painter asked the first part's frames.
+SEEN on the tougher sheet at full size (the knight painter's pictures, said by the kinds of kit/FAULTS.md, no number): both tougher forms are near black with pale trim and read heavier than the first on the darkest floor; the tougher Herald shows a small red point at the visor at 300 percent: whether it is the active danger colour is UNKNOWN to me.
+
+PICKS
+- further.ts asks one frame of the further part (its key at the first tick) to know the book holds it (pipeline/art/PACK.md, The groups: STATED).
+- FIRST_PICTURE is the contract's count (src/contracts/world.ts, WorldItem.picture).
+- The further picture is laid for the form `regular` alone (src/scenes/level/model.ts, pictureOf; the pack's looks).
+- NOT_YET emptied, its mechanism kept.
+- The tougher sheet is of the page's stills (the outline judge's), not of the real level.
+- The Phial's test: the tenth in the stand-in, more than the colour alone in the rules' own Freezes (above).
+
+Working minutes: 4512 (start Dec 3, 12:53 AM MT). Takes: 0 made, 0 kept.
+
 ## Dec 6, 2026, 10:34 AM MT, T53, THE JOINED PAIR: the bodies' T53 (208dc38b) and the knight painter's bake (agent/knight-t53 b2ab5f53, over trial/t52 797e7172), with his three asks. Branch agent/world-bodies-t53b. No take (0 made, 0 kept).
 
 MEASURED sha b375579d058e163740f937d2e28afd967374c2ad (tree 4b2f3200ccd8f6d0d21f5ce122420f975f7377f5); the head handed in is that sha and this report file alone. By the lead's rulings of 9:58 and 9:59 AM MT.

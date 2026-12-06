@@ -96,6 +96,8 @@ try {
     const still = (bodies, under, how, parts = 'sbe') => page.evaluate(([b, p, fl, w, h, pa]) => window.bodiesDev.outlineStill(b, p, fl, w, h, pa), [bodies, cam.pxPerL, under, win, how, parts]);
     const big = await page.evaluate(() => window.bodiesDev.big);
     const small = await page.evaluate(() => window.bodiesDev.bodies.map((b) => ({ look: b.part, form: b.elite ? 'elite' : 'regular', id: b.id })));
+    // the further pictures (a regular's tougher form, O1438): each by its part, laid by the game's own line with an item of that picture
+    const further = await page.evaluate(() => window.bodiesDev.further.map((f) => ({ look: f.part, form: f.form, id: f.id })));
     const captain = big.find((b) => /captain/.test(b.look)), giant = big.find((b) => /giant/.test(b.look) && /boar/.test(b.look));
     if (!captain || !giant) throw new Error(`the giants' painter names no Captain or no Giant Boar Raider among ${big.map((b) => `${b.look} ${b.form}`).join(', ')}`);
     const boarR = await page.evaluate(() => window.bodiesDev.setting('enemy_fodder_body_radius_L'));
@@ -130,7 +132,7 @@ try {
     // a line of the form `part` is a thing a boss stands up (the Warchief's standard), no body of the rules'
     // roster: the rules stop no walker's radius for it and the judge's places are a body's; it is named, not judged
     const bodiesOf = big.filter((b) => b.form !== 'part');
-    const every = [...small, ...bodiesOf.map((b) => ({ look: b.look, form: b.form, id: b.look }))];
+    const every = [...small, ...further, ...bodiesOf.map((b) => ({ look: b.look, form: b.form, id: b.look }))];
     const all = every.filter((b) => b.look.split(/[-_]/).includes(land));
     notOfLand = [...every.filter((b) => !all.includes(b)).map((b) => `${b.look}.${b.form}`), ...big.filter((b) => b.form === 'part').map((b) => `${b.look}.${b.form} (a boss's part, no body)`)];
     // the radius the rules stop each at (the judge: a place where its ground point lies inside a solid grown by it is forbidden)
