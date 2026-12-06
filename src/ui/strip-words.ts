@@ -49,7 +49,7 @@ export interface Sides { left: number; top: number; right: number; foot: number 
 
 type Four = [number, number, number, number];
 type Bands = [number, number][];
-const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; paint?: Four; paint_rows?: Bands; flat?: [number, number]; lit?: Four; lit_rows?: Bands; lit_on?: Record<string, { lit: Four; lit_rows?: Bands } | undefined>; face?: Four; face_rows?: Bands } | undefined> }).parts;
+const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; ends?: [number, number]; paint?: Four; paint_rows?: Bands; flat?: [number, number]; lit?: Four; lit_rows?: Bands; lit_on?: Record<string, { lit: Four; lit_rows?: Bands } | undefined>; face?: Four; face_rows?: Bands } | undefined> }).parts;
 /** The rows of a word a shape's ends are read at: an odd count, so the middle one is one of them. */
 const SAMPLES = 45;
 const middleOf = (list: number[]): number => [...list].sort((a, b) => a - b)[Math.floor(list.length / HALF)]!;
@@ -922,5 +922,33 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
       && same(m.word.rect.y - m.plate.rect.y, twin.word.rect.y - twin.plate.rect.y) && same(m.word.rect.height, twin.word.rect.height));
     if (like === undefined) { delete twin.word.caps; delete twin.word.fit; continue; }
     if (like.row.lift > 0) twin.word.lift = like.row.lift;
+  }
+}
+
+/**
+ * AN ICON AND ITS WORD, ALONE IN THE MIDDLE OF A PLATE, ARE ONE GROUP BY THEIR INK (the lead's rule of a word in
+ * its box, Dec 6, 2026, 1:50 AM MT, point 2; his orders of 8:40 AM, row (5), and of 9:11 AM, (b), on the seventh
+ * reader's fourteenth table: Cancel on the upright phone stood 5.5 px right of its face's middle, Hold 1 2.5 px
+ * left). The painter sets the group (the icon's box, the gap, the word's letters) in the middle of the word's
+ * room (src/ui/beside.ts `groupOf`); the paint of an icon does not fill its box (the arms of the X of Cancel)
+ * and a word's last letter keeps a margin of its own. Here the painter is told how far to move the two as one
+ * (`across`, in the window's pixels, to the right), so that THE INK has its middle at the room's: half of what
+ * the word's far letter leaves empty less what the icon's paint leaves empty at its own end (the icon's paint at
+ * its farthest: src/ui/part-edges.json `ends`).
+ * Called after `capsOnPlates`: only a word that keeps the mark for its capitals (one line, alone in the middle
+ * of a plate of the kit), set in the middle across, with its icon at its left or its right. `iconWide`: how wide
+ * the painter draws the icon, or null where the icon and its word are no such group (no whole picture of the
+ * kit; an icon of a plate's seat, which the painter sets in its socket). Left as laid: every other word.
+ */
+export function besideInk(items: Item[], iconWide: (icon: NonNullable<(Item & { kind: 'text' })['icon']>) => number | null): void {
+  for (const item of items) {
+    if (item.kind !== 'text' || item.icon === undefined || item.icon.side === 'top' || item.caps !== true || item.align !== 'center' || item.lines !== 1 || item.alpha <= 0) continue;
+    const ends = EDGES[item.icon.piece.part];
+    const wide = iconWide(item.icon);
+    const letters = wordInk(item.text, item.sizePx * (item.fit ?? 1), item.weight);
+    if (ends?.ends === undefined || wide === null || letters === null) continue;
+    const [left, right] = [(ends.ends[0] / ends.size[0]) * wide, (ends.ends[1] / ends.size[0]) * wide];
+    const across = (item.icon.side === 'left' ? letters.right - left : right - letters.left) / HALF;
+    if (across !== 0) item.across = across;
   }
 }

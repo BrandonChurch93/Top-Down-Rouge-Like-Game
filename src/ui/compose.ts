@@ -10,8 +10,9 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { capsOf, capsOnPlates, faceRows, headWords, lineGroups, pairWords, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { besideInk, capsOf, capsOnPlates, faceRows, headWords, lineGroups, pairWords, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
 import { iconWidth } from './beside';
+import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
@@ -123,7 +124,7 @@ export interface Line { from: { x: number; y: number }; to: { x: number; y: numb
 
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -1497,6 +1498,14 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
     dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),
     face: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+  });
+  // Then an icon and its word that stand alone in the middle of a plate are one group by their ink (the lead's
+  // rule of a word in its box, point 2; his order of Dec 6, 2026, 9:11 AM MT, (b); `besideInk`): by the kit's
+  // whole picture of the icon. An icon of a plate's seat stands in its socket (src/ui/seat.ts) and is no group.
+  const seat = seatOf(COMMITTED)?.seat.icons ?? [];
+  besideInk(items, (icon) => {
+    const row = rowOf(COMMITTED, icon.piece)?.row;
+    return row === undefined || row.bleed !== undefined || row.turned === true || seat.includes(icon.piece.part) ? null : iconWidth(COMMITTED, icon.piece, icon.h);
   });
   return { items, controls, scrolls };
 }
