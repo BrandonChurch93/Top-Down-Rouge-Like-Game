@@ -12,6 +12,105 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## T50 HANDED IN: ONE SHA 0dd4339a OVER MAIN 054cb0ea: THE BOOT MARK, coming(level), warm(level), PACK.md AT THE CLOSER VIEW (the lead's mails of 9:09, 9:10, 9:14, 10:05, 10:08 and 10:18 PM MT, Dec 5; written 12:22 AM, Dec 6 MT, clock read; 4289 working minutes since 12:53 AM Dec 3; df 1467 MB)
+
+Branch `agent/world-sheets-t50`, `0dd4339a47cd36ed8cd480658fa98c52f9f93736`: main 054cb0eab64119687111e5304adfd9751b198574 merged (218e74d5, a merge) over the boot mark 20500c7e; then one commit, 0dd4339a. Sections below, newest first: this one (the door's two words, PACK.md, the count for 0.75, two faults of the tree), then THE BOOT MARK.
+
+### The whole runs (each alone, niced; nothing else of mine ran beside either)
+
+| sha | what it is | files | tests passed | failed | skipped | expected fail | todo | seconds | tsc | `npm run build` |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `0dd4339a47cd36ed8cd480658fa98c52f9f93736` | THE HANDED SHA (main 054cb0ea held) | 1,461 passed of 1,461 | 23,578 | 0 | 102 | 10 | 15 | 4,374 | 0 | 0 (139 MB of dist, removed after) |
+| `20500c7ead3f24d2585a1be14d065896f2407159` | the mark alone over main bb9f84f1, not handed in | 1,452 passed, 1 failed, of 1,453 | 23,502 | 1 | 102 | 8 | 15 | 4,643 | 0 | 0 |
+
+MEASURED, both `nice -n 15 npm test` (the plan-values check, tsc, vitest), each alone: the first 9:40 to 10:58 PM, the second 11:08 PM to 12:21 AM MT. The one red of the first is fault 2 below (a proof file my sparse tree had not written out), cured before the second. The browser of every check: Chromium 156.0.8078.48 (`/opt/pplx-chromium/chrome`, software drawing). Free space at the hand-in: 1,467 MB. NOT RUN on the handed sha: the boot mark's control (`red`); `npm run marks`; `node src/app/doorways/picture-memory.mjs` (no byte of public/assets/ moved: the pack is main's, the ledger's peak is main's 291.3 of 300, the lead's figure).
+
+### coming(level) and warm(level) (the lead's YES to both of 9:10 PM; the apps builder's wording of 9:08 PM)
+
+- `WorldDoor.coming?(level): { asked, come }` (src/world/index.ts): the files the level's `enter` asks of the net and how many have answered. The land's pack.json is one file; each sheet of the base and of the level's groups is one as it is asked for; the shared pack's two files are counted where it is still coming at the enter. Whole numbers; `come` never above `asked`; neither ever smaller within one enter; `{0, 0}` under Node, for a level that is not the one entered, after `leave`, and for an enter that asks nothing. A file that failed has answered: the bar ends and the fault is the door's own to name (`faults`).
+- `asked` GROWS within one enter (1 while the list is out, then the sheets in the step the list answers), so the share `come / asked` can fall once: who draws a bar draws the share never smaller than drawn (told to the apps builder, 11:09 PM). PICK: the list is counted as come in the same step its sheets are asked for, so no reader sees `asked == come` between the list and its sheets (the apps builder's "whole only at the end"; src/world/sheets/load.ts `loadPack`, `listed`).
+- The loader (`src/world/sheets/load.ts`): `Tally { asked, come }`; `loadPack(..., tally)`, `add(group, tally)`. A sheet on its way for an asking of before is one file for every count that waits for it; a group that stands counts nothing.
+- `WorldDoor.warm?(level, shown?)`: asks the net for the land's pack.json and for the sheets that level's enter would ask for (the base and the level's groups; where the land stands, the groups that do not stand, and no list), and leaves them to the browser: no picture is decoded, no texture made. No file is asked for twice: one memory of asked files for `warm` and `ahead` together, one memory of asked lists; a file that did not come leaves the memory and may be asked for again. It leaves alone a land whose load is on its way, a land with no pack, the shared pack, and a pack this device would refuse. Nothing calls it yet: where it is called (the Title standing, before RIDE) is the apps builder's.
+- `tests/world/sheets/coming.test.ts`: 16 cases (9 of coming, 7 of warm) on a net double whose answers the test holds back and lets through one by one. MEASURED: 16 passed. NOT MEASURED: either word in a browser on a held line; what the browser's own store does with a file asked a second time (the host answers `max-age=14400` for a sheet and 3600 for pack.json, the lead's measure of 9:13 PM; under `no-store` a warming would be fetched twice).
+
+### PACK.md and its test at the closer view (addendum 031, rule 15; addendum 035, rule 7)
+
+- `pipeline/art/pack.mjs`: `closeView(root, start?)` reads `field_zoom_start` by name and gives for each judged window its pixels for 1 L at that start and how many times larger than cut the pack is drawn there. Nothing is cut by it; no pack byte moved (`pack.json` and the sheets are those of main).
+- `pipeline/art/PACK.md`: a new part, "The closer view", after the windows' table, and the PICK row the addendum cites as l.386 worded anew (it stood at l.444 before, l.459 now). The table, MEASURED by the sum:
+
+| window | px a L at 1.00 | drawn, times the cut | px a L at 0.75 | drawn, times the cut |
+|---|---|---|---|---|
+| wide 1920x1080 | 80.00 | 0.81 | 106.67 | 1.08 |
+| ipad 2048x1536 | 98.53 | 1.00 | 131.38 | 1.33 |
+| phoneUpright 1179x2556 | 96.44 | 0.98 | 128.59 | 1.31 |
+| phoneSideways 2556x1179 | 96.44 | 0.98 | 128.59 | 1.31 |
+
+- `tests/world/sheets/pack.test.ts`, one case more: the sum at the data's own start equals `visibleArea()` over the start in every window, the most is the sharpest window's and equals 1 over the start, and PACK.md's table equals the sum at each start its head names. It holds at 1.00 (main 054cb0ea, where this sha was measured) and at 0.75 (DV70) alike: it types neither. PICK: the test does not ask that the data's start be a column of the table, so that another value by a later addendum does not redden a trial on a document; the table then says less than the data and is mine to widen.
+- My tests read for the lead's two questions of 10:05 PM (by `rg` over tests/world/sheets, tests/page, pipeline/art): none lays a view of 1.00 by a typed number, none reads the side the rider faces. `pack.mjs` l.91 said "the camera only ever zooms out ... no picture is shown larger than this": worded anew.
+
+### The cut for 0.75: the count mailed at 10:06 PM, RULED at 10:08 PM (my pick stands)
+
+- The knight and his mount: +1.39 MB beside every level (MEASURED Dec 5 in a scratch root; today the rider's frames 0.62 MB, the destrier's 1.16 MB). The heaviest moment 291.3 -> about 292.7 of 300. RULED: one child in T51.
+- Land 1's eight regulars, groups MEASURED from la1/pack.json: Rammer 2.26, Boar Raider 0.57, Crossbowman 1.04, Hound 0.68, Ogre-Knight 3.03, Rookery 0.81, Sapper 0.61, Herald 1.60 = 10.60 MB, all eight on LA1.10. By area (1.78 times) about +8.2 MB, STATED, not packed: over 300 with the knight. RULED: not before the door lets a fight's group go.
+
+### Two faults of the tree, found and cured
+
+1. A VITE BUILD BESIDE A VITE BUILD IS REFUSED. `tests/page/boot-mark.test.ts` and `tests/page/icon.test.ts` each build the page; started in the same seconds, the second failed: "Found another Vite build process for this project (PID ...). Pass --bypass-lock" (vite 8.4.1; MEASURED 11:04 PM in `npx vitest run tests/page`, my test the one refused). The whole run on 20500c7e did not meet it (the two files ran apart). Cure: my test's build carries `--bypass-lock`; it then neither looks for a lock nor leaves one, so neither file can refuse the other. MEASURED after: `npx vitest run tests/page` 2 files, 19 passed. `tests/app/page-check.mjs` builds too and would be refused beside a test run (told to the apps builder).
+2. MY SPARSE TREE LACKED A PROOF FILE: the one red of the whole run on 20500c7e, `tests/world/effects/shots.test.ts` ("is built at a share the measure on sixteen ways passed in every window"), was `ENOENT ... assets-src/fx-quarrel/proof/ways16-crossbowman-measured.json`: a committed file my sparse checkout does not write out. No fault of the code. The 15 `*measured.json` of that folder joined my list of proofs to write out before a whole run (231 paths now).
+
+## THE BOOT MARK: THE PAGE DRAWS A GOLD BAR BEFORE ANY SCRIPT COMES (the lead's rulings of 9:09 and 9:14 PM MT, Dec 5; the apps builder's YES of 9:11 PM; written 12:22 AM, Dec 6 MT, clock read; 4289 working minutes since 12:53 AM Dec 3; df 1467 MB)
+
+Branch `agent/world-sheets-t50`, the mark's own commit 20500c7e over main bb9f84f1; handed in as `0dd4339a47cd36ed8cd480658fa98c52f9f93736`, which holds main 054cb0ea (the merge 218e74d5) (the RED before it: 5837120a, `tests/page/boot-mark.test.ts` failing at its import). The browser of every check below: Chromium 156.0.8078.48 (`/opt/pplx-chromium/chrome`, software drawing, SwiftShader).
+
+### What it holds
+
+- `index.html` (lent for this row): the mark, by the page's own HTML and CSS, after the canvas: `<div id="boot" aria-hidden="true" data-files="379"><div><i></i></div></div>`. No word, no picture file, no font file. It takes no press (`pointer-events: none`) and is hidden from a screen reader.
+- `src/app/boot-mark.ts` (new, in the apps builder's folder; told to him at about 9:21 PM, no NO came): `watchBoot(page)` counts each file the browser tells of (Resource Timing, `buffered`, so the files that came before the script ran are counted too), sets the fill's width to the share `come / data-files`, never over the whole, and `stood()` takes the mark away and leaves the count on the page (`document.documentElement.dataset.bootFiles`) for the check. It reaches into nothing of the game, the kit or the packs. No clock is read.
+- `src/app/main.ts` (its boot lines, lent): the watch starts before the app is made; `stood` is called when the page's `ready` settles (stood or failed) and in the catch of a boot that threw, for the game's page and for the frame interface's.
+- `tests/page/boot-mark.test.ts` (9 cases): the built index.html holds the mark before its first script and outside every script; no word, no picture file and no font file in the mark or its CSS; the colours are the kit register's own (read from `public/assets/ui/kit/register.json`, not typed in the test); the widths and heights of the four families equal `rules.json` and RIDE's box of each family's Title layout; the watch's share, its end, twice is once, a page with no mark.
+- `tests/page/boot-mark-check.mjs`: the browser check on the built site on a held line (one bucket for every answer, default 1,500,000 B/s), in the four windows as devices (the family's pt window at its px a pt, touch as the family says). Rows per window: the mark stands at 2 s and 10 s; no still is one colour; the fill's pixels grow; at the step the Title stands the mark is gone and the Title is drawn; the mark is as wide as RIDE as the page draws it and as high as the family's groove; the page counted as many files as index.html says; the page threw nothing. `red` is its control: the page is served with the mark cut out, and the control holds only where every window fails "stands" and "one colour" and the page threw nothing.
+
+### The look (the lead's 9:14 PM: gold; the apps builder's look values of 9:11 PM)
+
+| what | value | where it is read |
+|---|---|---|
+| the track | #322A1B | the middle pixel of the kit's `bar.groove.track` (`public/assets/ui/kit/register.json`, parts, centre 50, 42, 27) |
+| the fill | #E39627 | the middle row of the kit's gold ramp `bar.fill.gold` (top #F6AD35, bottom #D18019) |
+| the fill's place | laid in the well | the groove's well 22, 15 of its 1254 by 73 px, as shares of the track |
+| wide | as RIDE: computer 796 units, iPad 456 pt, sideways phone 303 pt, upright phone 331 pt | `src/ui/layouts/title/first_ride_<family>.json` |
+| high | the family's groove: computer 11 units of the 1920 box, touch families 8 pt | `src/data/ui/rules.json` shapes.<family>.sizes.slider.groove |
+| the scale | the window over the family's reference window, the touch families capped at 2 | rules.json window_rule (s_max_touch) |
+
+### MEASURED on the built site, a line held to 1.5 MB a second (`pipeline/art/proof/boot-mark.json`)
+
+| window | family | the fill at 2 s | at 10 s | the Title stands after | files, bytes asked | the mark as drawn | RIDE as drawn |
+|---|---|---|---|---|---|---|---|
+| wide | computer | 13.4565% (646 px) | 50.3958% (2368 px) | 25.0 s | 381, 39,815,687 B | 796 x 11 px | 796 px wide |
+| ipad | ipad | 18.2058% (1328 px) | 50.6596% (3648 px) | 24.7 s | 381, 39,760,516 B | 456 x 8 px | 456 px wide |
+| phoneUpright | upright_phone | 18.7335% (2212 px) | 51.4512% (5992 px) | 24.5 s | 381, 39,658,607 B | 331 x 8 px | 331 px wide |
+| phoneSideways | sideways_phone | 17.4142% (2309 px) | 51.4512% (6854 px) | 24.5 s | 381, 39,719,649 B | 303 x 8 px | 303 px wide |
+
+The check: 32 rows PASS on 20500c7e, and 32 rows PASS again on the handed tree's build (main 054cb0ea merged: 381 files, 39,665,658 to 39,822,738 B, 7,051 B more a window than before the merge; each window counted 379). The control (`red`), run on 20500c7e and NOT run again after the merge: 24 rows FAIL (stands 4, one colour 4, fill 4, wide 4, high 4, said 4), the page threw nothing: without the mark every window is one colour at 2 s and at 10 s. A first form of the control failed by its own fault (its hiding script threw before the document stood, and the mark still stood); it was rebuilt to serve the page without the mark and to be judged by which rows fail.
+
+The first load is unmoved by the mark: 381 files, 39.7 to 39.8 MB before the Title (the page itself is 3,173 B, 1,848 B more than main's). The mark adds no file.
+
+### PICKS (each a line to change)
+
+1. THE PLACE: the middle of the window. The apps builder's RIDE bar sits one groove's height under RIDE's foot; before the Title stands there is no RIDE, and a bar low on an empty dark upright phone reads as a fault. One look (the colours, the width, the height); the place differs. To put it at RIDE's foot: four `top`/`left` pairs in the CSS from the same layout files.
+2. THE GROUND: the page's own #000 (`background: inherit` of index.html l.16; src/core/renderer.ts l.26). The ruling says "the Title's own dark"; the Title is a bright painting edge to edge and its data names no dark colour, so no colour is invented. UNKNOWN to me: a dark the lead means.
+3. THE FAMILY BY THREE CSS QUESTIONS: `(pointer: fine)` is the computer (src/app/game.ts l.139 asks the same); else portrait is the upright phone; else a landscape window under 768 px wide or under 576 px high is the sideways phone (rules.json window_rule ipad_from 0.75 of the iPad's 1024 by 768), else the iPad. A window the game's own rule would judge otherwise (a touch laptop, a split view) gets a bar a few px off RIDE's width for the seconds before the Title; nothing else rides on it.
+4. THE COUNT IS TYPED: `data-files="379"` is MEASURED (each of the four windows counted 379; the line served 381: the shared pack's sheet is loaded in a worker and the page itself is no resource). It goes stale when the first load changes (the kit in two parts): the fill then ends short of the whole or stands full early, never over. The check's "said" row fails and names the new count. Re-measure at the apps builder's sha.
+
+### NOT DONE, NOT RUN
+
+- Not measured on a real phone or on Safari: Chromium alone. `PerformanceObserver` with `buffered` is STATED for Safari from its notes, not run; where a browser tells of no file the track stands empty and still goes when the Title stands.
+- The fill follows files, not bytes: the shared sheet (3.7 MB) and the largest chunks move it no further than a small icon. At 10 s on this line it stood at about half with about 15 of 39.8 MB come.
+- The check is not on `npm test`'s list nor in package.json (not mine): it is run by hand after `npm run build`.
+
+### The whole run (alone, niced; nothing else of mine ran beside it)
+
+On 20500c7e (the mark alone over main bb9f84f1) and on the handed sha: see "The whole runs" of the section above.
+
 ## THE WAIT AFTER THE FIRST PRESS OF RIDE, AND THE BLACK PAGE BEFORE THE TITLE (the lead's mails of 8:37, 8:48 and 8:52 PM MT, Dec 5; the prober's of 8:40 PM; written 09:10 PM MT, clock read; 4097 working minutes since 12:53 AM Dec 3; df 1549 MB)
 
 A probe only: nothing of the game is changed, no rev. NOT RUN: npm test, tsc (no code of mine moved). Every figure is MEASURED by my probe unless it says STATED, and by the lead's rule stays STATED until a test holds it. The page: the plain build (npm run build, EXIT 0) of c95ca204, whose tree 97fc3d10 is main bb9f84f1's (read from GitHub); the page's own loop (no ?mode=capture), a fresh save, a real finger on RIDE (the prober's way: CDP touchStart and touchEnd on the centre of menu.title.ride), the first step = the first picture frame whose rules' tick is 1 or more. Browser: Chromium 156.0.8078.48 (/opt/pplx-chromium/chrome), software drawing. THE LINE is held by my probe's own server: one bucket of bytes a second shared by all connections, no added latency, megabytes of 10^6 bytes; it answers `cache-control: public, max-age=3600` (tools/browser.mjs serveDist answers `no-store`, under which no cache can be warmed). One ride a cell.
