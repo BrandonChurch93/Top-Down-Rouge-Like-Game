@@ -7,6 +7,47 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## THE PLAY RECORD OF MAIN 06f459f6'S BUILD (the lead's order of 3:59 AM, the FIRST of the two: made before the cut), AND THE ROAD'S GOLD TABLE (the lead's row of 3:48 AM); written Dec 6, 2026, 4:22 AM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
+
+### The play record
+
+- MEASURED, alone (nothing beside it on my machine), detached on main 06f459f606e86668a4520d2e1f8d8023a53359e4 (tree 39d414a0642819849200ab859e0285e62a125784), `git status --short` 0 lines before and after, a real node_modules, 4:00:08 to 4:19:18 AM MT:
+  - `npm run build` exit 0: dist 3,734 files, 140,013,261 bytes, sha256 6596bbf371f4fafd8bfa4296f8f17b4bbfbb676cc376c7f9f63d9c44dfe666eb.
+  - `node tools/playproof.mjs --gate 2 --side-by-side` exit 0 in 1,135 s (its record: 1,129 s): "GATE 2 PASS 12 of 12 pairs passed; the real-frames leg: 2 of 2 green, the first-second rule NOT JUDGED: a software card (no --gpu); whether the start's Pause is gone on a real machine is UNKNOWN by this leg". Every pair's returning ride ended clear with its headless replay EQUAL.
+- THE FILE: out/work/playproof/phase-2.json on my machine, mailed as the copy out/work/mail/phase-2-twelve-on-main-06f459f6.json: sha256 44c4c33aff10ddf6e1be3dc08e5bf068072b0a0784a71a4422531556cd4572be (taken from the file in its place; the copy's is equal), 68,721 bytes. It names the commit, the tree, dirty false, pass true, missing, notPassed and pastTime empty, made "Dec 6, 2026, 4:19 AM MT".
+- MAILED 4:19 AM MT with the file to the tools builder and the scaffold builder, one line to the lead. No file of the repo was written. Free disk 3.3 GB at its end, 5.3 GB after I threw away its stills.
+- UNKNOWN: a real machine's first second (no --gpu here).
+
+### The gold table of the road, level 1 to level 8 (no new ride: read off the thirteen rides stored from the road of 2:45 to 3:22 AM)
+
+- HOW IT WAS MADE, and what each column is worth. A script of mine (out/work/ride8/gold.mjs on my machine, in no commit; its output out/work/mail/gold-table-road-on-main-06f459f6.json, sha256 a262cd60f9023dcc70fccb56731208e00952c83e739affc3120c7baac689e888), run 4:21 AM MT on main 06f459f6:
+  - "earned" is `end.bankedGold` of each ride's replay file. MEASURED: each of the thirteen files was played headless by `node tools/replay.mjs` and ended equal (out/work/ride8/replay-check.json, 3:22 AM).
+  - The prices are the game's own, from the data: `rankPrice`, `singlePrice` and `KINDS` of src/ui/binders/upgrades.ts, `ITEMS` of src/ui/binders/store.ts, loaded by tools/load-ts.mjs. No price is typed.
+  - "bought" is read off the NEXT ride's start (`start.permanentRanks`): the ranks it holds over the ride before.
+  - "held" is a sum of the script: what was held, plus earned, less the price of what was bought. STATED, not measured: the page's purse was not read at each stop by this script, and no test holds the figure. It agrees with the four purses I read on the page during the ride (7 and 50 left after levels 1 and 2, 1,545 after level 6, 1,453 at the end), and it never falls under 0. READ: the save adds `end.bankedGold` to the purse at the ride's one receipt (src/app/settle.ts l.32, src/app/save/saves.ts l.1169 to 1174).
+  - "Store in reach" counts the Store's things whose lock is none and whose price the purse pays, by the binder's list: 50 such things (3 weapons at 200: Knight Lance, Spiked Flail, Longbow; 4 armours at 700 to 1,500; 20 dyes at 250 or 400; 12 banners at 200; 6 card frames at 400; 5 horse cloths at 300). STATED: that BUY lights for them on the page was seen for one thing only (Pyre Nova, 400, after level 5).
+- THE PROBE'S PICK, which shapes the table: it bought only at Upgrades, down the list top to bottom, whatever BUY lit, again until nothing lit. It never bought in the Store. A player who buys a weapon first has a different table.
+
+| ride | level | end | earned | held after it | Upgrades in reach (of the 10 next ranks) | Store in reach (of 50 open) | bought before the next ride | held after buying |
+|---|---|---|---|---|---|---|---|---|
+| L1 try 1 | LA1.1 | clear | 987 | 987 | 10 of 10 (cheapest pickup 160) | 48 of 50 | damage r1 280, health r1 240, armour r1 280, mount_speed r1 180 | 7 |
+| L2 try 1 | LA1.2 | clear | 1,143 | 1,150 | 6 of 10 (cheapest pickup 160) | 48 of 50 | healing r1 220, attack_speed r1 280, area r1 240, pickup r1 160, xp r1 200 | 50 |
+| L3 try 1 | LA1.3 | clear | 1,782 | 1,832 | 3 of 10 (cheapest gold 180) | 50 of 50 | mount_speed r2 1,800 | 32 |
+| L4 try 1 | LA1.4 | clear | 1,375 | 1,407 | 1 of 10 (cheapest gold 180) | 49 of 50 | gold r1 180 | 1,227 |
+| L5 try 1 | LA1.5 | clear | 1,537 | 2,764 | 7 of 10 (cheapest pickup 1,600) | 50 of 50 | health r2 2,400 | 364 |
+| L6 try 1 | LA1.6 | clear | 1,181 | 1,545 | 0 of 10 (cheapest pickup 1,600) | 50 of 50 | nothing | 1,545 |
+| L7 first sitting, try 1 | LA1.7 | death | 119 | 1,664 | 1 of 10 (cheapest pickup 1,600) | 50 of 50 | pickup r2 1,600 | 64 |
+| L7 first sitting, try 2 | LA1.7 | death | 203 | 267 | 0 of 10 (cheapest gold 1,800) | 25 of 50 | nothing | 267 |
+| L7 first sitting, try 3 | LA1.7 | death | 319 | 586 | 0 of 10 (cheapest gold 1,800) | 46 of 50 | nothing | 586 |
+| L7 second sitting, try 1 | LA1.7 | death | 21 | 607 | 0 of 10 (cheapest gold 1,800) | 46 of 50 | nothing | 607 |
+| L7 second sitting, try 2 | LA1.7 | clear | 1,409 | 2,016 | 2 of 10 (cheapest gold 1,800) | 50 of 50 | xp r2 2,000 | 16 |
+| L8 try 1 | LA1.8 | death | 97 | 113 | 0 of 10 (cheapest gold 1,800) | 0 of 50 | nothing | 113 |
+| L8 try 2 | LA1.8 | clear | 1,340 | 1,453 | 0 of 10 (cheapest gold 1,800) | 49 of 50 | nothing | 1,453 |
+
+- WHAT IT SAYS OF "after level 6 nothing can be bought": IT FALLS AS A WORD OF THE WHOLE GAME AND STANDS OF THE UPGRADES LIST ALONE, AND THERE ONLY BY 55 GOLD. After level 6 the purse held 1,545 and the cheapest next rank was 1,600: no Upgrades row was in reach. All 50 open things of the Store were in reach by their price, and so was Pyre Nova (400, revealed by level 5's Victory; seen with BUY lit). One death on level 7 later (119 gold) the purse paid Pickup rank 2. My line of 3:28 AM said "nothing" of the Upgrades list, which was all the probe bought from; said of the game it was wrong, and this is its correction.
+- WHAT THE TABLE DOES SHOW (STATED, by the same sums): the ten first ranks cost 2,260 together and are all bought by the end of level 4; from there every second rank costs 1,600 to 2,800, and a won level paid 987 to 1,782 (levels 5 to 8: 1,181 to 1,537), so a player who buys only Upgrades buys about one rank for each level won. A death pays 21 to 319. The three single purchases (Revive 15,000, Extra Reroll 6,000, Chest Redraw 6,000) were never in reach: the road's thirteen rides paid 11,513 gold in all.
+- UNKNOWN: what a player who buys Store weapons first can afford and when; whether the 49 open things beside Pyre Nova light BUY on the page; the purse of the page at each stop (read at four stops only).
+
 ## THE SECOND STILLS OF THE FIVE SCREENS, FROM STORED RIDES OF MAIN 06f459f6 (the lead's row of 2:00 AM, "if it costs little"); written Dec 6, 2026, 4:00 AM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
 
 - WHICH FIVE, STATED: the five run screens of my walk answers of 2:22 AM: pause, level_up, chest, boss_bar, defeat. If the lead meant others, the probe takes any screen a stored ride reaches (it also kept boss_warning, revive_prompt and victory).
