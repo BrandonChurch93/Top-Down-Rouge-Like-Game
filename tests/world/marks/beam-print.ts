@@ -6,9 +6,9 @@
 // end AT the rim), r = wide/2; part.angle goes from one side of the fan to the other, the sides themselves
 // included").
 //
-// THE CONTRACT'S OWN FUNCTION of the same set is `inBeamPrint(mark, x, y)` (src/sim/contract/marks.ts, on
-// agent/contract-t53 at 6b6c6664, not on a head this branch may merge yet): `inPrint` here says it in the
-// tests' own geometry until that file is on main, and is to be held against it then.
+// THE CONTRACT'S OWN FUNCTION of the same set is `inBeamPrint(mark, x, y)` (src/sim/contract/marks.ts, the
+// contract's 6b6c6664, the base of T54): `inPrint` here says it in the tests' own geometry, with no hair at
+// its outline, and sweep-beam-print.test.ts holds the one against the other and asks the paint of both.
 import type { Card } from '../../../src/world/marks/index';
 import { outside } from './raster';
 

@@ -35,6 +35,8 @@
 // no picture of the game.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
+import { inBeamPrint } from '../../../src/sim/contract/marks';
+import type { HazardMark } from '../../../src/sim/contract/types';
 import { SWEEP, paintNumbers } from '../../../src/world/marks/numbers';
 import { hazard, widths } from '../../../src/world/marks/paint';
 import { count, item, outside, recorder, type Part } from './raster';
@@ -51,6 +53,9 @@ const DEG = Math.PI / 180;
 /** The test's own: the ticks of F1's tell and of its strike (the head of this file). */
 const TELL_TICKS = 87;
 const STRIKE_TICKS = 45;
+/** The test's own: the places asked round a corner of the print; how near the wash's own outline a place is not asked of a CUT wash (L: the cut lays a slice it meets straight from circle to circle, hole.ts, bands). */
+const CORNER_STEPS = 6;
+const CUT_NEAR = 0.02;
 
 interface Beam extends Fan { readonly wide: number }
 const BEAMS: Record<string, Beam> = {
@@ -87,6 +92,9 @@ const form = (p: Part): string => [p.shape, p.x, p.y, p.sx, p.sy, p.rot, p.colou
 const key = (p: Part): string => `${form(p)} ${p.alpha.toFixed(9)}`;
 
 /** The beam's middle line at a share of its sweep: from the fan's one side to the other. */
+/** The rules' mark of such a fan, as its maker writes it (src/sim/contract/types.ts, HazardMark: the plan's cone and the beam's breadth). */
+const markOf = (b: Beam): HazardMark => ({ kind: 'sweep.beam', shape: { kind: 'sector', x: b.x, y: b.y, rInner: 0, rOuter: b.r, dir: b.dir, halfAngle: b.half }, from: 0, wide: b.wide });
+
 const lineAt = (b: Beam, turn: 1 | -1, p: number): number => b.dir - turn * b.half + turn * 2 * b.half * p;
 
 /** Places about a fan: a grid a little past its print every way, off every line of the test's own. */
@@ -97,7 +105,9 @@ function* places(b: Beam, step: number): Generator<[number, number]> {
 
 /**
  * Places `off` outside the print's outline, all the way round it: beyond the rim, round the corner where a
- * side moved out meets the rim, beside each side, and round the back of the point.
+ * side moved out meets the rim, beside each side, and round the back of the point. Each stretch is walked
+ * at the middles of its steps: no place lies where two stretches meet (a line two pieces of a stroke share,
+ * which the reader may give to neither).
  */
 function* round(b: Beam, off: number, each: number): Generator<[number, number]> {
   const h = b.wide / 2;
@@ -105,13 +115,13 @@ function* round(b: Beam, off: number, each: number): Generator<[number, number]>
   const along = Math.sqrt(b.r * b.r - h * h);
   const steps = (len: number): number => Math.max(2, Math.ceil(len / each));
   const rim = steps(2 * (b.half + more) * b.r);
-  for (let i = 0; i <= rim; i++) {
-    const a = b.dir - (b.half + more) + (2 * (b.half + more) * i) / rim;
+  for (let i = 0; i < rim; i++) {
+    const a = b.dir - (b.half + more) + (2 * (b.half + more) * (i + 0.5)) / rim;
     yield [b.x + Math.cos(a) * (b.r + off), b.y + Math.sin(a) * (b.r + off)];
   }
   const back = steps((Math.PI - 2 * b.half) * h);
-  for (let i = 0; i <= back; i++) {
-    const a = b.dir + Math.PI - (Math.PI / 2 - b.half) + ((Math.PI - 2 * b.half) * i) / back;
+  for (let i = 0; i < back; i++) {
+    const a = b.dir + Math.PI - (Math.PI / 2 - b.half) + ((Math.PI - 2 * b.half) * (i + 0.5)) / back;
     yield [b.x + Math.cos(a) * (h + off), b.y + Math.sin(a) * (h + off)];
   }
   for (const side of [-1, 1]) {
@@ -121,12 +131,12 @@ function* round(b: Beam, off: number, each: number): Generator<[number, number]>
     const nx = Math.cos(e + (side * Math.PI) / 2);
     const ny = Math.sin(e + (side * Math.PI) / 2);
     const run = steps(along);
-    for (let i = 0; i <= run; i++) yield [b.x + (ux * along * i) / run + nx * (h + off), b.y + (uy * along * i) / run + ny * (h + off)];
+    for (let i = 0; i < run; i++) yield [b.x + (ux * along * (i + 0.5)) / run + nx * (h + off), b.y + (uy * along * (i + 0.5)) / run + ny * (h + off)];
     // The corner: about the place the side moved out meets the rim, from the rim's way out to the side's.
     const cx = b.x + ux * along + nx * h;
     const cy = b.y + uy * along + ny * h;
-    for (let i = 0; i <= 6; i++) {
-      const a = e + side * (more + ((Math.PI / 2 - more) * i) / 6);
+    for (let i = 0; i < CORNER_STEPS; i++) {
+      const a = e + side * (more + ((Math.PI / 2 - more) * (i + 0.5)) / CORNER_STEPS);
       yield [cx + Math.cos(a) * off, cy + Math.sin(a) * off];
     }
   }
@@ -143,6 +153,25 @@ describe("the print of a beam's fan: the test's own geometry", () => {
         }
         expect(seen).toBeGreaterThan(100);
       }
+    }
+  });
+  it("the test's print is the contract's: inPrint says of every place what inBeamPrint (src/sim/contract/marks.ts) says, off the print's own outline", () => {
+    for (const b of Object.values(BEAMS)) {
+      const mark = markOf(b);
+      let inside = 0;
+      let beside = 0;
+      for (const [x, y] of places(b, 0.05)) {
+        // On the outline itself the contract lets a hair and the test none (the contract builder's mail of 12:20 PM MT).
+        const rim = Math.abs(Math.hypot(x - b.x, y - b.y) - b.r);
+        const side = Math.abs(outside({ kind: 'wedge', x: b.x, y: b.y, r: b.r, hole: 0, dir: b.dir, half: b.half }, x, y) - b.wide / 2);
+        if (rim <= EPS || side <= EPS) continue;
+        const mine = inPrint(b, b.wide, x, y);
+        expect(inBeamPrint(mark, x, y), `${x.toFixed(4)}, ${y.toFixed(4)}`).toBe(mine);
+        if (mine) inside++;
+        else beside++;
+      }
+      expect(inside).toBeGreaterThan(1000);
+      expect(beside).toBeGreaterThan(1000);
     }
   });
   it("a guard against a green for nothing: the print's paint holds places the paint of the plan's cone does not, beside each side and behind the point: the cone without the word lays nothing there", () => {
@@ -183,6 +212,16 @@ describe("the print of a beam's fan: the tell covers every place the live beam h
           }
           expect(inside).toBeGreaterThan(500);
         }
+      });
+      it(`${name}, "${word}": at EVERY tick of a tell of ${TELL_TICKS} the paint covers the contract's inBeamPrint: the wash lies once on every place it says, and in the strike too`, () => {
+        const mark = markOf(b);
+        const held = [...places(b, 0.13)].filter(([x, y]) => inBeamPrint(mark, x, y));
+        expect(held.length).toBeGreaterThan(100);
+        const rows = [...Array.from({ length: TELL_TICKS + 1 }, (_, k) => row(b, k / TELL_TICKS, word)), live(b, word, lineAt(b, turn, 0)), live(b, word, lineAt(b, turn, 0.5)), live(b, word, lineAt(b, turn, 1))];
+        rows.forEach((r, k) => {
+          const wash = laid(r).filter(isWash);
+          for (const [x, y] of held) expect(count(wash, x, y), `row ${k} (${r.form}), ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(1);
+        });
       });
       it(`${name}, "${word}": at EVERY tick of a tell of ${TELL_TICKS} the wash is the first tick's, piece for piece, its strength alone climbing`, () => {
         const first = laid(row(b, 0, word)).filter(isWash);
@@ -289,6 +328,7 @@ describe("the print of a beam's fan: a ring wall's face ends it", () => {
           if (count(whole, x, y) > 0) past++;
           expect(count(cut, x, y), `${it.form}, ${x.toFixed(3)}, ${y.toFixed(3)}: painted past the face`).toBe(0);
         } else {
+          if (Math.abs(outsidePrint(b, b.wide, x, y) - under) <= CUT_NEAR) continue;
           const c = count(cut.filter(isWash), x, y);
           expect(c, `${it.form}, ${x.toFixed(3)}, ${y.toFixed(3)}: the wash inside the face`).toBe(count(whole.filter(isWash), x, y));
           if (c > 0) kept++;
