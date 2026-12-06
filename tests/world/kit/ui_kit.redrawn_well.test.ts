@@ -15,6 +15,11 @@
 // those rulings' own: the named row steps in from the row next toward the middle, both ends together, no
 // farther than the row of the other side steps in from its own neighbour. No px of the game is typed: the
 // tracks and their rows are read from the index the kit's script writes (assets-src/ui-kit/redrawn/redrawn.json).
+//
+// KIT 90: THE SAME FAULT AT THE FOOT OF THE GROOVE'S WELL (found at KIT 87 by this file's own lines, asked of the
+// lead on Dec 6, 2026, 4:28 PM MT with my pick, built on it): the well read on the larger painting of
+// bar.groove.track ends on a piece of a row a few columns long under a whole row. Its last row is named beside
+// the escape track's first.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -27,7 +32,7 @@ import { REDRAWN, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
 const READS_MS = 60_000;
 /** The tracks painted again whose well's outermost row is cut, each with the row (assets-src/ui-kit/redrawn/make.py,
  * SHORT_ROW): of no other is a row cut. */
-const CUT: Record<string, 'first' | 'last'> = { 'bar.escape.track': 'first' };
+const CUT: Record<string, 'first' | 'last'> = { 'bar.escape.track': 'first', 'bar.groove.track': 'last' };
 
 type Mask = { file: string; size: [number, number]; measure_well: number[]; well: number[]; cut_px: number };
 type Again = { mask?: Mask; rows: Record<string, { well?: number[] }> };
@@ -97,6 +102,18 @@ describe('the well of a track painted again larger', { timeout: READS_MS }, () =
       const from = row.indexOf(true), to = row.lastIndexOf(true);
       for (let x = from; x <= Math.min(to - 1, from + steps.last); x++) row[x] = false;
       expect(stepsOf(rows).first, name).toBeGreaterThan(steps.last);
+    }
+  });
+
+  it('red control: a last row left as a piece at one end is found', () => {
+    for (const { name, mask } of tracks) {
+      if (CUT[name] !== 'last') continue;
+      const rows = rowsOf(mask);
+      const steps = stepsOf(rows);
+      const row = rows[steps.bottom]!;
+      const from = row.indexOf(true), to = row.lastIndexOf(true);
+      for (let x = from; x <= Math.min(to - 1, from + steps.first); x++) row[x] = false;
+      expect(stepsOf(rows).last, name).toBeGreaterThan(steps.first);
     }
   });
 });
