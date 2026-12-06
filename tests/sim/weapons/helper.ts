@@ -146,16 +146,20 @@ export function liftMarks(fx: Fixture): void {
   }
 }
 
-/** The knight rides straight along his facing at the build's mount speed, and every body rides with him. */
+/** The knight rides straight along his way forward at the build's mount speed, and every body rides with him. */
 export function rideStraight(fx: Fixture): void {
   const r = fx.state.rider;
-  const step = fx.state.build.derived.mountSpeed * stepSeconds() * r.facing;
+  const step = fx.state.build.derived.mountSpeed * stepSeconds();
+  const way = forward(fx);
   r.prev = { ...r.pos };
-  r.pos.x += step;
-  fx.state.view.x += step;
+  r.pos.x += step * way.x;
+  r.pos.y += step * way.y;
+  fx.state.view.x += step * way.x;
+  fx.state.view.y += step * way.y;
   for (const e of fx.state.enemies) {
     e.prev = { ...e.pos };
-    e.pos.x += step;
+    e.pos.x += step * way.x;
+    e.pos.y += step * way.y;
   }
 }
 
