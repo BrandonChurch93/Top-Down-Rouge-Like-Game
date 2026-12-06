@@ -201,25 +201,61 @@ export function sayChain(ctx: Ctx, body: { id: number; body: DataId }): void {
 }
 
 /**
+ * The word of Hazard.own by which a file says that a hazard is a further piece of ONE mark it laid as
+ * several hazards (a bent line laid as straight capsules: the Lantern Courtier's Lure Bolts,
+ * game-plan/boss-cards/LA7-gloaming-glade.md l.76, "the 0.25 L Bolt line drawn as an arc"): its value is the
+ * id of the mark's first hazard, which carries no word. The file that lays the pieces writes it
+ * (`own: { [PIECE_OF]: first.id }`); the look below reads it, and nothing else of the rules does.
+ */
+export const PIECE_OF = 'pieceOf';
+
+/** The mark a hazard belongs to: the one its word names (PIECE_OF), its own where it carries no number there. */
+function markOf(h: Hazard): number {
+  const of = h.own[PIECE_OF];
+  return typeof of === 'number' ? of : h.id;
+}
+
+/**
  * The look at the marks: what changed since the last one is said, and the memory is set to what stands.
  * `silent` are hazards that are pieces of another's mark (the Quake's band, laid as pieces until a hazard's
  * shape may hold a hole): they say nothing of their own. `hit` is what `hazardEnded` says of a mark found
  * gone at this look.
+ *
+ * A mark laid as several hazards (PIECE_OF) is ONE mark here: it stands while any of its hazards stands, it
+ * is live from the look that finds the first of them live, and its beats are said under the first of its
+ * hazards that stands (the state's list is in id order). So it says one tell, one strike and one end.
+ * PICK (game-plan/boss-cards/LA7-gloaming-glade.md l.76; src/sim/contract/events.ts, hazardEnded: "a lasting
+ * thing is gone"): the end is said when the LAST piece is gone, not the first, since the plan names no
+ * moment for it and a loop ended while a piece still hurts would end early. To undo: end it with its first
+ * hazard, by leaving a piece out of `stands` below.
  */
 export function sayMarks(state: State, ctx: Ctx, mem: BeatsOwn, silent: readonly number[], hit: boolean): void {
   const who = mem.who;
   if (who === null) return;
+  const before = new Map<number, StoodMark>();
+  for (const m of mem.marks) before.set(m.id, m);
   const now: StoodMark[] = [];
+  const marks = new Map<number, StoodMark>();
   const stands = new Map<number, Hazard>();
   for (const h of state.hazards) {
     if (h.owner !== 'boss' || h.phase === 'spent' || silent.includes(h.id)) continue;
-    stands.set(h.id, h);
-    now.push({ id: h.id, attack: h.attack, phase: h.phase, preview: h.mark?.preview === true });
+    const id = markOf(h);
+    const mark = marks.get(id);
+    if (mark) {
+      // A further piece of a mark that stands: it can only make the mark live.
+      if (h.phase === 'live') mark.phase = 'live';
+      continue;
+    }
+    // A mark whose first hazard is gone stays live, if it was, while a further piece stands, though that piece
+    // be in its tell: the mark's strike is said once. A hazard that is its own mark reads as it always did.
+    const was = id === h.id ? undefined : before.get(id);
+    const stood: StoodMark = { id, attack: h.attack, phase: was?.phase === 'live' ? 'live' : h.phase, preview: h.mark?.preview === true };
+    stands.set(id, h);
+    marks.set(id, stood);
+    now.push(stood);
   }
   if (now.length === 0 && mem.marks.length === 0) return;
-  const before = new Map<number, StoodMark>();
   for (const m of mem.marks) {
-    before.set(m.id, m);
     if (!stands.has(m.id)) ctx.emit({ type: 'hazardEnded', attack: m.attack, hit, id: who.id, body: who.body });
   }
   const say = (h: Hazard, beat: AttackBeat): void => {
