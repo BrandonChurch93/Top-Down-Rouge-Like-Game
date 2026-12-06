@@ -1,5 +1,61 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## THE NINE SCENE STAND-INS, ROW 8 (what stops a player's ride on LA1.2 to LA1.10), AND THE SCREENS AS RULED (mailed 1:47 AM MT, Dec 6, 2026)
+
+- ORDERED by the lead's mails of 1:03 AM and 1:13 AM MT, Dec 6 (STATED): which of the nine scene stand-ins of the sample the marks' and effects' painters now answer; for row 8 a list, read from the data and the bots' own outputs, of what stops a player's ride on each of LA1.2 to LA1.10 today, LA1.8 first. And his ruling of 1:37 AM on the screens.
+- `agent/parts` 474e3c81d5af695925bdca84e6c37be742e2cc6c (pushed; files of main bb9f84f1; NOT a hand-in, T50 not landed). `src/data/MANIFEST.json`: NOT MOVED by me.
+
+### The screens as ruled at 1:37 AM
+
+- RULED (STATED, the lead's mail): the count is of the 47 screens; a piece its by-code row draws counts as painted only when the row is judged final in the register; three numbers, never one sum; the picks on cap.stick and app_icon stand.
+- BUILT, red first (two commits): `FINAL_STATUSES` and `SCREENS_NUMBERS` of pipeline/parts.mjs; the test counts a by-code piece painted only where its row's `status` is of `FINAL_STATUSES`; `--count` and `--check` print the line of the three numbers as parts/SCREENS.md holds it.
+- PICK (mine; plan line: the mail's point 2, which names no word): judged final is `status` "passed" or "kept by the lead", the two words of the register that say the lead looked and kept a row. MEASURED in public/assets/ui/kit/register.json: `parts` carry passed 17, kept by the lead 2, not judged 149, not approved 46, fault 16, none 1; `by_code` carry not judged 4, none 3.
+- A LINE THE LEAD WAS SENT: three of the seven by-code rows (bar.fill.red, icon.arrow, icon.plus) carry no status at all (pipeline/art/ui_kit.mjs l.1582 carries the status only of a row with a `proposal`); they are counted not judged.
+- THE THREE NUMBERS (MEASURED by the test): ONE, built: 20. TWO, not built by by-code rows not judged final alone: 25; the rows: bar.fill.red 772 pieces, bar.fill.cyan 547, bar.fill.gold 394, icon.arrow 69, button.tool.spent 48, icon.plus 45, bar.fill.steel 12. THREE, not built otherwise: 2 (teach_captions: 12 pieces of cap.stick no row draws; app_icon: no file of it lists a piece).
+- MEASURED on 474e3c81: `npx vitest run tests/tools/parts-screens.test.ts` 6 tests, 5 passed, 1 failed on purpose (the 20 `--state` lines); parts-rule 6 tests, 5 passed, 1 failed on purpose; `npx tsc --noEmit` printed nothing; `npm run parts -- --check` PASS. NOT RUN: the whole tests/tools folder, the whole `npm test`, the build.
+
+### The nine scene stand-ins of the sample
+
+MEASURED by `git show` on `origin/trial/t50` b3531f0640d31f2642c75d8a277eb87457a5992a (src/scenes/level/standins.ts, src/world/marks/index.ts, src/world/effects/index.ts). All nine have a painter named; all nine lines still stand in the list, so by leg 3 none leaves the stand-ins.
+
+| The line | Who answers it | What is left |
+|---|---|---|
+| level.hazard | the marks' painter, every look, with no pack asked | the line in standins.ts |
+| level.warning | the marks' painter, every look | the line |
+| level.arena | the marks' painter, every look | the line |
+| level.number | the marks' painter (installField), where the common pack holds the ten digits of the kit; it does | the line |
+| level.weapon.spark | the effects' painter (the bare look and smite), from the common pack | the line |
+| level.guard.spark | the effects' painter (guard) | the line |
+| level.burst | the effects' painter, any look | the line |
+| level.ring | both: the effects' RING_LOOKS (gem, pickup, chest, heal, level, revive, reviveFloor) and the marks' going and coming | the line |
+| level.enemy.flash | four things: the hit flash and the faint body are each body's painter's; the status looks (slowed, stunned, gold) are the effects'; frozen is the bodies' ice | the stand-in is still taken for a body no pack paints: Powder-Badger, Fox Plunder-Rider |
+
+### Row 8: what stops a player's ride on LA1.2 to LA1.10 today
+
+- THE PROBE (STATED: my scratch probe `out/work/mapper/ride2.mjs`, never committed; no test holds a figure of it). The steps are those of `recordRide` (tools/lib/judged-ride.mjs) with the riders' record kept: one ride a level, the wide window, seed 0, the rider `none`; then the rider `all` on each level `none` died on. Files of main bb9f84f1. 13 rides, 0 throws; with the first probe (riders none and expected on LA1.8, LA1.2, and none on LA1.3) 18 rides, 0 throws. Run niced, beside nothing but short single test files of mine.
+- NOTHING THROWS AND NOTHING HALTS. Every ride reached an end. What ends a new-save knight's ride is death.
+
+| Level | The fights (src/data/levels.json) | Rider none, seed 0 | Rider all, seed 0 | What stands in |
+|---|---|---|---|---|
+| LA1.8 | Skull-Banner Warchief, Ogre+, Quarrelmaster+ | DEATH at 9:22 of the wave clock (562 s), step 45,620; fights 1 and 2 won in 105 s and 77 s, the third never met; harm of that minute: the touch of Battering Rammers, 5 hits | clear; fights 29, 21, 20 s | none of the two bodies |
+| LA1.2 | Giant Gargoyle Hound, Quarrelmaster | clear (first probe: step 40,970) | not ridden | - |
+| LA1.3 | Ogre, Fox Plunder-Rider, Powder-Badger | clear (first probe: step 44,075) | not ridden | Fox and Badger drawn as stand-ins |
+| LA1.4 | Quarrelmaster, Giant Battering Rammer, Battlement Gargoyle | clear; fights 69, 24, 32 s | not ridden | - |
+| LA1.5 | Powder-Badger, Gargoyle, Ogre+ | DEATH at 9:43 (583 s); fights 63, 53 s, the third never met; harm: Battering Rammers' touch 11 hits and one Ram | clear; fights 38, 18, 18 s | Badger |
+| LA1.6 | Fox, Quarrelmaster+, Warchief | clear; the Fox GOT AWAY in fight 1; fights 2 and 3 in 66, 38 s | not ridden | Fox |
+| LA1.7 | Gargoyle+, Fox+, Badger+ | clear; Fox+ GOT AWAY in fight 2; fights 1 and 3 in 116, 67 s | not ridden | Fox, Badger |
+| LA1.9 | Badger+, Gargoyle+, Warchief+ | DEATH at 5:36 (336 s) after fight 1 (73 s); harm: Ogre Knights' touch | clear; fights 41, 35, 21 s | Badger |
+| LA1.10 | Warchief+, Ogre+, the lord | DEATH in the first fight at 5:00 with no fight won; harm: Warchief+'s Muster Line 3 hits, Ogre Knights | clear at 15:00; fights 41, 23 s, the lord 76 s | - |
+
+- MEASURED on my tree, the riders' own table for LA1.5 (`node bots/run.mjs --level LA1.5 --seeds 3`, out/work/mapper/LA1.5.md): none 0 of 3 clear, expected 0 of 3 (the same numbers), all 3 of 3. The model's plan (game-plan/model/balance_model_output.txt l.27 to l.32) says for level 5 none 53%, expected 92%, all 100%. Three seeds prove little against 53%.
+- (a) MEASURED: `node bots/run.mjs --level LA1.8 --seeds 2` exits 1: the model's cells hold land 1 levels 1, 5 and 10 only, so the riders' command makes no player's table for LA1.2, 3, 4, 6, 7, 8, 9.
+- (b) MEASURED: the rider `expected` is the rider `none` on every level. bots/riders.ts l.27 to l.44: `expectedRanks(0, ...)` is asked with nothing banked on every level and gives no rank; its own words: the campaign's ranks are "not built in Phase 1". In the first probe his ride of LA1.8 and of LA1.2 ended on the same tick, gold, level and kills as `none`. So the plan's middle player is ridden by nothing.
+- (c) A FINDING, MEASURED: bots/play.ts l.265 (`bossKillS`) subtracts a fight's start from its kill tick and does not know `GOT_AWAY` (src/sim/boss/index.ts l.3488, pushed at l.3400 when a boss escapes): the Fox's escaped fights read -213 s (LA1.6) and -542 s (LA1.7). No table of the riders rides a Fox today (no model row for those levels). The riders' builder's line.
+- STATED by the committed table bots/out/levels.md on the trial: LA1.2 to LA1.10 reach their own end in four windows with 0 throws, by the TEST RIDER kept-alive (who cannot die); on LA1.7 he wins 2 of 3 fights, which agrees with the Fox getting away.
+- STATED by builders' reports on the trial (not measured by me): riders_builder.md l.1024 to l.1033 (a knight who never strikes the Warchief on LA1.8 never ends the level: a boss in its ring holds the level's clock); boss_roles_builder.md l.1328, l.3470, l.3595 (LA1.6, LA1.8, LA1.9 guards; the far rider and the Quarrelmaster+); knight_painter.md l.519 (LA1.4 first Revive prompt near step 11,000; a standing knight falls on LA1.2 at step 4,792).
+- UNKNOWN: whether a player's hands get from LA1.1's Victory to LA1.8 in the app. Read in code only: src/app/core.ts l.1046 (NEXT opens the next level's Loadout), src/app/bought.ts l.25 (bought ranks enter the run's start). Never ridden in a browser by me.
+- QUESTION TO THE LEAD, MY PICK: the gate for row 8 is a player's rider with the campaign's ranks; (b) and (c) are the riders' builder's rows, laid in OWED rev 142.
+
 ## THE SCREENS' RULE BUILT, RED ON PURPOSE: 20 of 47 by the rule as written; 25 more fail by the register's by-code rows alone (mailed 1:31 AM MT, Dec 6, 2026)
 
 - ORDERED by the lead's mail of 1:24 AM MT, Dec 6 (STATED): a screen is built when, composed by the game's own compose in each window config/showcase.json names, every item that carries a part is laid by `lay(COMMITTED, ...)` as slices, whole or tiles and the row's address is a file the game loads; the head says what BUILT means and what it does not.
@@ -10,7 +66,7 @@
 - THE NUMBERS (MEASURED by the test; the table is parts/SCREENS.md): 133,066 pieces listed; 131,084 laid as pictures; 1,970 drawn by code by the register's own `by_code` rows; 12 that no row draws (`cap.stick`, on teach_captions). 20 screens with every listed piece painted; 25 more whose every other piece is a by-code piece; 1 that lists a piece no row draws (teach_captions); 1 that lists none (app_icon).
 - THE 20: boss_warning, revive_prompt, victory, main_menu, abandon_confirm, remap_keys, import_save, delete_save, world_map, land_view, loadout, outfitter, store, buy_confirm, refund_confirm, upgrades, stable, codex_bestiary, mount_won, campaign_ending. Of the sample's 15 screens, 1 (victory).
 - A FACT NOT AS THE RULE TOOK IT (MEASURED): public/assets/ui/kit/register.json holds a second table, `by_code`, 7 rows: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel (ramps), button.tool.spent (dashed), icon.arrow, icon.plus (glyphs). The painter asks `codeOf` where `lay` has no picture (src/ui/paint.ts l.1295, l.1341). Four of the seven carry `status: not judged` and a `proposal` (cyan, gold, steel, button.tool.spent); red and the two signs carry neither.
-- QUESTION TO THE LEAD, MY PICK: a piece its by-code row draws is counted on neither side, named in the head by name and number; then 45 of 47 pass. NOT BUILT SO: until the lead says yes the test holds his words as written (20), the smaller number.
+- QUESTION TO THE LEAD, MY PICK: a piece its by-code row draws is counted on neither side, named in the head by name and number; then 45 of 47 pass. NOT BUILT SO: until the lead says yes the test holds his words as written (20), the smaller number. ANSWERED at 1:37 AM MT (the block above): painted only when the row is judged final; three numbers.
 - PICKS (mine; plan line: the lead's mail of 1:24 AM, which names neither case): a piece in an empty box is drawn by nobody and counted on neither side; a screen none of whose files lists a piece (app_icon) stays a stand-in and is said so.
 - UNKNOWN: which count the lead's "82" is, and his "27 screen_stand_in lines"; the register holds 47 screens and 186 lines of screen_stand_in (46 of the sample). All 186 stay stand-in, named not ruled in the head.
 - MEASURED on 441218a2: `npx vitest run tests/tools/parts-screens.test.ts` 5 tests, 4 passed, 1 failed on purpose (20 screens with every listed piece painted are counted stand-ins; the test prints the `--state` line, owed at the landing); `npx vitest run tests/tools/parts-rule.test.ts` 6 tests, 5 passed, 1 failed on purpose; `npx tsc --noEmit` printed nothing; `npm run parts -- --check` PASS, exit 0. NOT RUN: the whole tests/tools folder; the whole `npm test`; the build.
