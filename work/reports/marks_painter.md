@@ -4,7 +4,7 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
-## MARKS 55: THE CURE OF fill(), A CONE'S FILL PARTED WHERE ITS SIDES' STRIPS BEGIN AND END; WHAT IS NOT CURED; MY COUNT ON THE OLDER PUFF (Dec 6, 2026; written 8:52 AM MT, clock read)
+## MARKS 55: THE CURE OF fill(), A CONE'S FILL PARTED WHERE ITS SIDES' STRIPS BEGIN AND END; WHAT IS NOT CURED; MY COUNT ON THE OLDER PUFF (Dec 6, 2026; written 8:49 AM MT, clock read; set right 8:50 AM MT: the first stamp said 8:52, a guess of mine, not the clock)
 
 Branch `agent/world-marks-vane` (T53). The lead's word of 6:58 AM MT: the fill() cure YES, red first, a rev of
 its own, after the cards; "The GPU stays UNKNOWN in your report until a still of a real one shows it." The
@@ -40,7 +40,7 @@ NOT CURED, AND WHY (said before it is built round, as the rule asks):
 2. A CLOSING WEDGE WITH AN OPEN HOLE: fill-join.test.ts holds it as "THE FAULT AS IT STANDS".
 
 THE MEASURE ON THE SOFTWARE GPU (STATED: a scratch of mine, held by no test; SwiftShader, browser
-159.0.8154.6; the same 40 stills shot at the RED's shapes.ts and at the GREEN's, src/world/marks/dev/
+159.0.8154.6; the same 20 stills shot twice, at the RED's shapes.ts and at the GREEN's, src/world/marks/dev/
 sweep-still.mjs, lands LA1 and LA2, the computer 1920x1080 and the upright phone 1179x2556; the stills
 thrown away after, for the disk). Before against after, pixel by pixel:
 - The floors alone: no pixel differs in any of the 6.
@@ -51,7 +51,9 @@ thrown away after, for the disk). Before against after, pixel by pixel:
 - V5, the computer: 3 and 3, all bare before, washed after.
 - The upright phone: W2's strike at a half 4 pixels differ (1 bare before; 3 others, the doubled ones of
   MARKS 49, STATED); W2's wash, V1 and V5: no pixel differs.
-- Nothing else in any still moved: every pixel that differs lies on a cone's straight side.
+- Nothing else in any still moved. W2's pixels on the computer are MARKS 49's places on the cone's straight
+  side; the others stand in straight lines as a side's would, but I did not lay them against the cones'
+  sides: UNKNOWN.
 - My scratch's other count (a floor-coloured pixel with six of eight neighbours changed) stands at 113 to
   245 a still before and after alike: those are the dashes' and the rims' own gaps, not this fault; the
   count is no measure of it and I name it so that nobody reads it as one.
