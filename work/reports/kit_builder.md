@@ -5,7 +5,7 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
-## KIT 71: THE TALL CHEST RIBBON, MADE, IN THE PACK, NOT WIRED, AND ITS ONE SHEET FOR THE LEAD'S LOOK (written 11:10 AM MT by the clock, Dec 6, 2026). NOT A HAND-IN OF A ROUND: nothing of the 21 checks, the quick list, the build or marks is measured on it yet
+## KIT 71: THE TALL CHEST RIBBON, MADE, IN THE PACK, NOT WIRED, AND ITS ONE SHEET FOR THE LEAD'S LOOK (written 11:09 AM MT by the clock, Dec 6, 2026). NOT A HAND-IN OF A ROUND: nothing of the 21 checks, the quick list, the build or marks is measured on it yet
 
 No test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in (NOT yet run for this rev: it is no hand-in).
 

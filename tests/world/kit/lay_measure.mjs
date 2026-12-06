@@ -480,6 +480,11 @@ const fourAtBoth = (moment, more = {}) => {
 /** The five moments that show a boss's name on its plate. The boss bar's carried layouts are one at every Text size
  * (it is not a thing that scales), so the row is asked at Text 100 alone. */
 const BOSS_NAMES = ['bar_level_clear', 'bar_runner_escaping', 'bar_giant', 'bar_twin', 'bar_dread'].flatMap((moment) => four(`boss_bar/${moment}`));
+/** The words on the pills under a boss's bar: three moments, the four windows (on the upright phone the layout
+ * draws them on the plain dark pill, in the three other windows on the section's pill). None of the four words
+ * hangs a tail, so each is given a tail's room, and the tail's share of its capital is measured on the chest's
+ * names beside them (the row's `cellsOf`), never typed. Like the boss's name, the pills are one at every Text size. */
+const BOSS_PILLS = [['bar_level_clear', 'Level clear'], ['bar_twin', 'One health for both'], ['bar_lord_guarded', 'Guarded'], ['bar_lord_guarded', 'phase tag']].flatMap(([moment, name]) => four(`boss_bar/${moment}`, { name }));
 const PALE_PILLS = ['Knight\'s Lance kind', 'Greatsword kind'].flatMap((name) => fourAtBoth('level_up/hand_standard', { name }));
 /** The chest's name plates that stand upright on the still: the one card of the one-item chest and the middle card
  * of three in every window, and the first card of three on the two phones, where the three stand in rows (on the
@@ -537,6 +542,8 @@ export const ROWS = [
     cells: PALE_PILLS, measure: plateHolds((cell) => cell.name, () => PALE_PILLS) },
   { row: 'w', what: 'the chest\'s name plate high enough for its name (the lead\'s row of 8:40 AM; the sixth reader\'s C30 and P30)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room, at Text 100 and ${AT_TEXT.text}`,
     cells: CHEST_NAMES, measure: plateHolds((cell) => cell.name, () => CHEST_NAMES) },
+  { row: 'x', what: 'the pill under a boss\'s bar high enough for its word (the lead\'s row of 10:42 AM; the seventh reader\'s row 3)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room, in the three moments and the four windows`,
+    cells: BOSS_PILLS, measure: plateHolds((cell) => cell.name, () => [...BOSS_PILLS, ...CHEST_NAMES]) },
   { row: 'g', what: 'the TREASURE plate\'s seal and the experience bar (the phone held sideways)', rule: 'the seal\'s wax clear of a painted experience bar',
     cells: [{ moment: 'chest/chest_summary_one', window: 'phoneSideways', seal: 'title banner crest seal', bar: 'experience bar' }], measure: clear },
 ];
