@@ -1195,6 +1195,11 @@ export function trackGhost(land?: string): number {
 //     slice's chord lies off the rim's circle by about a fifth of a pixel at 3 L and 129 px an L, under the
 //     rim's pale line), so a fill
 //     that moves makes no shape of its own (shapes.ts, arcLine: the same care).
+//   `hideOf`: PICK (no line of the plan says how much of a line's breadth may hide a seam; the lead's cure
+//     (b) of Dec 6, 2026, 3:15 AM MT: "the single pixels along the entering side's join: none"): the share of
+//     half the edge's breadth with its surround, and of half the rim's pale line, under which a piece of
+//     the fill may end short or long: the last slice's outer part is a `box`, and a round corner is laid
+//     whole once the edge is that near the card's side. Under 1, so a pixel's rounding shows no seam.
 //   Reduce Motion: the edge and its fill stand at the last of the data's three steps the tell has reached
 //     (chevronStep above), as a lane's chevrons do.
 export const SWEEP = {
@@ -1204,6 +1209,7 @@ export const SWEEP = {
   asFilled: 'filled',
   filled: true as boolean,
   sliceRad: Math.PI / 48,
+  hideOf: 0.6,
 } as const;
 
 // A LANE'S TEETH (Castellan Vane's V3 Pike Wall; the mapper's row O1474, the marks' table of land 1, row 33:
