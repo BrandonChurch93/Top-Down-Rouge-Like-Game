@@ -1,9 +1,12 @@
-// node tests/app/title-line-measure.mjs dist=<folder of a built site> [rate=<bytes a second>] [runs=<n>] [tag=<word>]
+// node tests/app/title-line-measure.mjs dist=<folder of a built site> [rate=<bytes a second>] [runs=<n>] [tag=<word>] [ride=1] [rtt=<ms>] [store=1]
 // A MEASURE, not a test (the lead's order of Dec 6, 2026, 5:09 AM MT): the Title's seconds on a HELD LINE, for a
 // built site given by its folder (so two builds are read by one command), in the four windows as their
 // devices have them (the family's reference window in pt at its px a pt, touch where the family is touch:
 // src/data/ui/rules.json, as tests/page/boot-mark-check.mjs opens them), a cold context each time.
-// THE LINE is the same as that check's: one bucket of bytes a second for every answer, no added latency.
+// THE LINE is the same as that check's: one bucket of bytes a second for every answer, no added latency
+// unless `rtt=<ms>` names one: each answer then waits that long before its first byte (a round trip a file).
+// `store=1`: the answers may be kept by the browser (`cache-control: max-age`), as a host of built files
+// says; without it every answer says `no-store`, and a file asked twice comes twice.
 // Per window it says: the seconds from the address to `window.showcase.ready` (the Title stands); the files and
 // bytes that had COME by then; the files ASKED before the step it stood in and not yet come; and the files asked
 // in the step it stood in (ASK_STEP_MS before it or later): what the page begins when its first screen stands.
@@ -22,6 +25,9 @@ const RUNS = Number(arg('runs', '3'));
 const TAG = arg('tag', dir);
 /** `ride=1`: RIDE is pressed by the pointer when the Title stands, and the wait to the first step is measured. */
 const RIDE = arg('ride') === '1';
+/** The round trip added to each answer, in ms, and whether the browser may keep the answers: the measure's own. */
+const RTT_MS = Number(arg('rtt', '0'));
+const KEPT = arg('store') === '1' ? 'public, max-age=600' : 'no-store';
 const STAND_MS = 600000;
 const ASK_STEP_MS = 100;
 if (!existsSync(join(dir, 'index.html'))) { console.log(`title-line: no built site at ${dir}`); process.exit(1); }
@@ -53,14 +59,20 @@ const server = createServer((req, res) => {
   const row = { path, bytes: buf.length, asked: Date.now(), done: null };
   log.push(row);
   res.on('close', () => { const i = active.findIndex((a) => a.res === res); if (i >= 0) active.splice(i, 1); });
-  res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store', 'content-length': buf.length });
-  active.push({ res, buf, off: 0, row });
+  let shut = false;
+  res.on('close', () => { shut = true; });
+  const begin = () => {
+    if (shut) return;
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': KEPT, 'content-length': buf.length });
+    active.push({ res, buf, off: 0, row });
+  };
+  if (RTT_MS > 0) setTimeout(begin, RTT_MS); else begin();
 });
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const url = `http://127.0.0.1:${server.address().port}/`;
 
 const { browser, version, drawing } = await launch({});
-console.log(`title-line: ${TAG}: Chromium ${version}, ${drawing}; the line ${RATE} bytes a second; ${RUNS} runs; index.html says ${SAID} files`);
+console.log(`title-line: ${TAG}: Chromium ${version}, ${drawing}; the line ${RATE} bytes a second, ${RTT_MS} ms before each answer, ${KEPT}; ${RUNS} runs; index.html says ${SAID} files`);
 const windows = config().windows;
 const table = [];
 const sum = (rows) => rows.reduce((n, r) => n + r.bytes, 0);
