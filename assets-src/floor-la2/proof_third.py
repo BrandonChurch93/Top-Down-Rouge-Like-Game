@@ -50,6 +50,7 @@ LANE_SHOWN_L, MARK_T = p2.LANE_SHOWN_L, p2.MARK_T
 PLACES, PLACES_OVER_L = 4000, 900.0
 SQUARE_L = 3.0                                 # the growth is counted in squares of this side
 FAULT = os.path.join(HERE, 'third-sheet-faults.txt')
+ROOM = os.path.join(HERE, 'third-sheet-room.txt')
 SECOND = os.path.join(OUT, 'second-sheet.json')
 lum, ratio = p2.lum, p2.ratio
 
@@ -118,6 +119,12 @@ def main():
     frames_n = {'the_tile': 1, 'slabs': sl['slabs_used_by_the_figures'], 'moss_beds': len(kit['beds']), 'plants': len(kit['growth']), 'leaves': len(kit['leaves']), 'roots': len(kit['roots'])}
     w1 = p1.weight(cut, la1_px, int(tile.shape[0]))
     ground_b = tile_b + rest_b + lay_b['the_roads_every_used_slab_once_as_a_frame']
+    # THE PACKER'S OWN CUT is the view at 1.00 (the sheets builder's answer, third-sheet-room.txt): the same sums by area at that cut.
+    at_far = (pk['pxPerL'] / cut) ** 2
+    far_b = {'px_to_one_L': pk['pxPerL'], 'share_by_area': round(at_far, 4), 'the_tile_px': round(int(tile.shape[0]) * pk['pxPerL'] / cut), 'the_tile_B': round(tile_b * at_far),
+             'the_ground_with_slab_frames_B': round(ground_b * at_far), 'the_ground_with_the_slab_field_once_B': round((tile_b + rest_b + lay_b['the_roads_the_slab_field_once_as_one_frame']) * at_far),
+             'the_ground_with_figure_frames_B': round((tile_b + rest_b + lay_b['the_roads_each_figure_one_frame']) * at_far)}
+    room = open(ROOM).read().strip() if os.path.exists(ROOM) else 'ASKED, NOT ANSWERED YET.'
     numbers = {'made': 'python3 assets-src/floor-la2/proof_third.py', 'tree': here, 'main_in_it': MAIN, 'model': MODEL,
                'takes': {k: {'file': f'assets-src/floor-la2/{ORIG[k]}', 'sha256': sha[k], 'px': list(raw[k].size), 'mode': raw[k].mode, 'made_for_this_sheet': k in NEW} for k in ORIG},
                'the_datas_start_of_the_view': start, 'the_datas_choices': choices, 'the_closer_view_drawn': closer,
@@ -128,7 +135,7 @@ def main():
                'the_growth': {'sizes_of_the_takes_px': g3.SIZES, 'size_shares': g3.SIZE_SHARES, 'clump_lattice_L': g3.CLUMP_L, 'plant_cell_L': g3.PLANT_CELL, 'bare_under': g3.BARE, 'thick_over': g3.THICK, 'px': kit_sizes['growth_px']},
                'the_roots': {'scale': g3.ROOT_SCALE, 'L': kit_sizes['roots_L'], 'cell_L': g3.ROOT_CELL, 'share': g3.ROOT_SHARE},
                'the_outline': {'its_luminance_median': e, 'the_bed_of_this_sheet': read(tile), 'land_1_base_tile': read(la1_base), 'the_second_sheets_bed': second['the_outline']['the_bed_of_this_sheet']},
-               'a_dry_weight': {'the_tile_B': tile_b, 'the_lay_B': lay_b, 'the_ground_sum_B_with_the_roads_as_slab_frames': ground_b, 'frames': frames_n, 'frames_sum': sum(frames_n.values()),
+               'a_dry_weight': {'the_tile_B': tile_b, 'the_lay_B': lay_b, 'the_ground_sum_B_with_the_roads_as_slab_frames': ground_b, 'at_the_packers_own_cut': far_b, 'the_room': room, 'frames': frames_n, 'frames_sum': sum(frames_n.values()),
                                 'the_second_sheets_ground_B': second['a_dry_weight']['the_ground_sum_B'], 'land_1_floor_frames_B': None if w1 is None else w1['land_1_frames_B']['floor-la1'], 'the_first_sheets_figure': w1},
                'approved': {'file': p1.APPROVED, 'sha256': appr_sha}, 'windows': {}, 'pages': []}
     fault = open(FAULT).read().strip() if os.path.exists(FAULT) else 'NOT WRITTEN YET: a dry page.'
@@ -152,7 +159,9 @@ def main():
                    f"(b) each figure one frame, 16 frames, {lay_b['the_roads_each_figure_one_frame'] / 1e6:.1f} megabytes (a slanting road in an upright box is mostly nothing); (c) the slab field once as one frame, {lay_b['the_roads_the_slab_field_once_as_one_frame'] / 1e6:.1f} megabytes, and the scene cuts each figure out of it by a mask. "
                    f"The moss beds {lay_b['moss_beds'] / 1e6:.1f}, the growth (each plant once, at its largest; the smaller sizes are the same frame drawn smaller) {lay_b['growth_each_plant_once_at_its_largest'] / 1e6:.2f}, the leaves {lay_b['leaves'] / 1e6:.2f}, the roots {lay_b['roots'] / 1e6:.2f}. "
                    f"THE GROUND WITH (a): {ground_b / 1e6:.1f} megabytes in {sum(frames_n.values())} frames (the second sheet's ground {wt['the_second_sheets_ground_B'] / 1e6:.1f}"
-                   + ('' if wt['land_1_floor_frames_B'] is None else f"; land 1's floor part {wt['land_1_floor_frames_B'] / 1e6:.1f}, which holds its solids too") + "). The walls, the props and the trees of land 2 are not drawn yet.")
+                   + ('' if wt['land_1_floor_frames_B'] is None else f"; land 1's floor part {wt['land_1_floor_frames_B'] / 1e6:.1f}, which holds its solids too") + "). "
+                   f"ALL OF THAT IS AT THE CUT OF {cut:.2f} px to one L. AT THE PACKER'S OWN CUT, {pk['pxPerL']:.2f} px to one L (the view at 1.00), by area {at_far:.4f} of it: the tile {far_b['the_tile_px']} px, {far_b['the_tile_B'] / 1e6:.1f} megabytes; the ground with (a) {far_b['the_ground_with_slab_frames_B'] / 1e6:.1f}, with (c) {far_b['the_ground_with_the_slab_field_once_B'] / 1e6:.1f}, with (b) {far_b['the_ground_with_figure_frames_B'] / 1e6:.1f} megabytes. "
+                   f"The walls, the props and the trees of land 2 are not drawn yet. THE ROOM, the sheets builder's answer: {room}")
     rc = roads_count
     roads_text = (f"THE ROADS: {kinds_n['run_a']} runs rising to the right, {kinds_n['run_b']} falling to the right, {kinds_n['bend']} bends, {kinds_n['fork']} forks; a figure {min(f['L'][0] for f in figs)} to {max(f['L'][0] for f in figs)} L long, of {min(f['slabs'] for f in figs)} to {max(f['slabs'] for f in figs)} slabs, no group of fewer than {g3.GROUP_LEAST} (asserted); "
                   f"the slabs met by a line square to the road, the median of each figure: {min(across):g} to {max(across):g} (over the sixteen: {np.median(across):g}). "

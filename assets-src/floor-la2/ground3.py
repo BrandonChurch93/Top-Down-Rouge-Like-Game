@@ -48,6 +48,8 @@ HALF_WIDTHS = (0.8, 0.95, 1.1)
 KINDS = ('run_a', 'run_b', 'bend_ab', 'fork_a', 'run_b', 'bend_ba', 'run_a', 'fork_b', 'bend_ab', 'run_a', 'fork_b', 'run_b', 'bend_ba', 'fork_a', 'run_a', 'run_b')
 DROP_CELL_L, DROP_UNDER = 1.6, 0.2        # the low noise that ruins a road: its lattice, and the share under which a slab is left out
 EDGE_PLAY = 0.3                           # a slab's own share by which the half width plays for it (a ragged edge)
+ACROSS_LEAST = 3                          # a road's slabs across at its median, at least (the lead's ruling: three to five)
+DROPS = (DROP_UNDER, DROP_UNDER / 2, 0.0)  # the ruin tried in this order until a figure is one piece and broad
 GROUP_LEAST = 3                           # no group of fewer slabs than this
 NEIGHBOURS_LEAST, NEIGHBOUR_ROUNDS = 2, 2  # a slab of a road has at least so many of the road's slabs beside it (cells that touch); the leaving out is done so many times
 # THE LAY OF THE ROADS: one figure at most in a great cell of this side (L); the share of the great cells that hold one; how far it plays from the cell's middle.
@@ -147,7 +149,7 @@ def figures(slab_take, slab_rgb, px_per_l):
         for u, v in np.unique(np.stack([a_[d], b_[d]], 1), axis=0): beside[u - 1].add(int(v) - 1); beside[v - 1].add(int(u) - 1)
     frame_b = lambda sl: math.ceil((sl[0].stop - sl[0].start + 2 * (RIM_PX + 3)) * SLAB_SCALE) * math.ceil((sl[1].stop - sl[1].start + 2 * (RIM_PX + 3)) * SLAB_SCALE) * 4
     out, facts = [], []
-    for i, kind in enumerate(KINDS[:FIGURES]):
+    def lay(i, kind, drop):
         hw, lines = _line(kind, i, field_l)
         at = mids / take_px_l
         far = _far(at, lines)
@@ -155,7 +157,7 @@ def figures(slab_take, slab_rgb, px_per_l):
         # the low noise that ruins the road: the hash at a lattice's corners, eased between them
         ruin = np.array([_slow(x, y, DROP_CELL_L, 61 + i) for x, y in at])
         chosen = far < hw * play
-        gone = chosen & (ruin < DROP_UNDER)
+        gone = chosen & (ruin < drop)
         # NO SLAB APART: a slab of the road with fewer than NEIGHBOURS_LEAST of the road's slabs beside it is left out, and so again
         live = chosen & ~gone
         for _ in range(NEIGHBOUR_ROUNDS):
@@ -194,10 +196,17 @@ def figures(slab_take, slab_rgb, px_per_l):
                     met = {int(v) for v in lab[yi, xi] if int(v) in mine_s}
                     across.append(len(met))
         frames_b = sum(frame_b(objs[s - 1]) for s in mine)      # the same road as frames of single slabs, each with its share of the joint earth and the rim: a dry sum
-        out.append(pic)
-        facts.append({'figure': i, 'kind': kind, 'half_width_L': hw, 'line_L': [[[round(float(v), 2) for v in p] for p in l] for l in lines], 'px': list(pic.size), 'L': [round(pic.width / px_per_l, 2), round(pic.height / px_per_l, 2)],
+        return pic, {'figure': i, 'kind': kind, 'half_width_L': hw, 'line_L': [[[round(float(v), 2) for v in p] for p in l] for l in lines], 'px': list(pic.size), 'L': [round(pic.width / px_per_l, 2), round(pic.height / px_per_l, 2)],
                       'slabs': len(mine), 'slab_ids': mine, 'groups_of_slabs': kept_groups, 'slabs_across_least_median_most': [int(min(across)), float(np.median(across)), int(max(across))],
-                      'as_one_frame_B': pic.width * pic.height * 4, 'as_frames_of_its_slabs_cells_B': frames_b})
+                      'as_one_frame_B': pic.width * pic.height * 4, 'as_frames_of_its_slabs_cells_B': frames_b, 'the_ruin_under': drop}
+
+    # A ROAD IS ONE PIECE AND BROAD: where the ruin breaks a figure in two or leaves its median under ACROSS_LEAST slabs,
+    # the figure is laid again with less ruin, at the last with none.
+    for i, kind in enumerate(KINDS[:FIGURES]):
+        for drop in DROPS:
+            pic, fact = lay(i, kind, drop)
+            if len(fact['groups_of_slabs']) == 1 and fact['slabs_across_least_median_most'][1] >= ACROSS_LEAST: break
+        out.append(pic); facts.append(fact)
     every = sorted({s for f in facts for s in f['slab_ids']})
     once_b = sum(frame_b(objs[s - 1]) for s in every)
     whole = {'slabs_read_in_the_take': int(len(mids)), 'a_slabs_px_median': float(np.median(area)), 'a_slabs_area_L2_median_as_laid': round(float(np.median(area)) / take_px_l ** 2, 3),
