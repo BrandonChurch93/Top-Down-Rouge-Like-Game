@@ -37,7 +37,11 @@ function itemsOf(b: Bed, h: Hazard, alpha = 0): DrawItem[] {
 function capsule(b: Bed, from: number, to: number, r = R): Shape {
   return { kind: 'capsule', x0: b.x + from, y0: b.y, x1: b.x + to, y1: b.y, r };
 }
-const OTHER_KINDS: HazardMark['kind'][] = ['cone', 'lane', 'ring', 'fissure', 'clamp', 'stampede'];
+// `chevrons` (the lead's order of Dec 5, 2026, 8:05 PM MT; the contract's word, last of DANGER_MARK_KINDS on
+// agent/contract-t50: a lane told the plan's way A, its shape a lane's): said here by its own word until the
+// contract's list holds it on this tree; the day it does, the word below is one of the type and stands as it is.
+const CHEVRONS = 'chevrons' as HazardMark['kind'];
+const OTHER_KINDS: HazardMark['kind'][] = ['cone', 'lane', 'ring', 'fissure', 'clamp', 'stampede', CHEVRONS];
 
 describe('a hazard\'s printed footprint in the picture', () => {
   it('lists a live `once` capsule with no footprint as a shot, as before, and says no kind on it', () => {
@@ -264,7 +268,8 @@ describe('a hazard\'s printed footprint in the picture', () => {
     expect(itemsOf(b, h)[0]!).toMatchObject({ x: b.x + R * 12, x2: b.x + R * 21, size: R });
     // Every kind of CUT_BEHIND is cut by the one rule; where what hurts is the whole lane nothing is cut;
     // a preview is drawn whole, whatever its phase says; no other kind of footprint is cut while it is live.
-    expect([...CUT_BEHIND].sort()).toEqual(['lane', 'stampede']);
+    // A lane that says chevrons is cut behind its runner as a lane is.
+    expect([...CUT_BEHIND].sort()).toEqual([CHEVRONS, 'lane', 'stampede']);
     for (const kind of OTHER_KINDS) {
       const cut = CUT_BEHIND.includes(kind);
       h.mark = { kind, shape: { ...told }, from: h.mark!.from };

@@ -150,7 +150,7 @@ describe('what cuts a cue played once', () => {
     const [first, plain, second] = sources as [FakeSource, FakeSource, FakeSource];
     expect(sound.shotsOf(cue)).toBe(2);
     expect(sound.shotsOf(other)).toBe(0);
-    expect(plain.onended ?? null).toBeNull();
+    // (Whether a voice of a cue of no cut is kept for the count of the voices is the budget's: tests/sound/budget.test.ts.)
     sound.hear({ end: [], cut: [cue], fire: [] });
     expect([first.stopped, second.stopped, plain.stopped]).toEqual([1, 0, 0]);
     expect(sound.shotsOf(cue)).toBe(1);

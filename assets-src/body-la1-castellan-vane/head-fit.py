@@ -10,9 +10,11 @@ What it prints is STATED, a builder's probe: no test holds it. My eye checked ea
 pixels at each side; on p2-v2-tell-1 the helm reads 2 to 3 px broader at its back than the carried box.
 
     python3 assets-src/body-la1-castellan-vane/head-fit.py          prints the fits and the boxes
+A KEY keys.json NAMES IN `mirrored` (cut-keys.py turns it left for right about the foot's column) is turned back before the fit, since the head it is
+searched for was read before the mirror, and the box found is turned with the key: the same search, the same sizes, the box of heads.json.
 Needs numpy, Pillow and opencv (cv2). It writes nothing.
 """
-import io, os, subprocess, sys
+import io, json, os, subprocess, sys
 import numpy as np
 from PIL import Image
 import cv2
@@ -32,6 +34,9 @@ FITS = [
 ]
 
 
+MIRRORED = json.load(open(os.path.join(HERE, 'keys.json'))).get('mirrored', {}).get('keys', [])
+
+
 def grey(spec):
     if ':' in spec:
         rev, name = spec.split(':')
@@ -43,8 +48,10 @@ def grey(spec):
     return np.asarray(bg.convert('L')).astype(np.float32)
 
 
-def fit(src, box, dst, around):
-    a, b = grey(src), grey(dst); x0, y0, x1, y1 = box; t = a[y0 - PAD:y1 + PAD, x0 - PAD:x1 + PAD]
+def fit(src, box, dst, around, turned=False):
+    a, b = grey(src), grey(dst); x0, y0, x1, y1 = box
+    if turned: b = np.ascontiguousarray(b[:, ::-1])
+    t = a[y0 - PAD:y1 + PAD, x0 - PAD:x1 + PAD]
     ax0, ay0, ax1, ay1 = around; reg = b[ay0:ay1, ax0:ax1]; best = None
     for s in SIZES:
         ts = cv2.resize(t, (round(t.shape[1] * s), round(t.shape[0] * s)), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LANCZOS4)
@@ -52,13 +59,15 @@ def fit(src, box, dst, around):
         r = cv2.matchTemplate(reg, ts, cv2.TM_CCOEFF_NORMED); _, mx, _, loc = cv2.minMaxLoc(r)
         if best is None or mx > best[1]: best = (s, float(mx), (ax0 + loc[0] + PAD * s, ay0 + loc[1] + PAD * s))
     s, mx, at = best
-    return s, mx, [round(at[0]), round(at[1]), round(at[0] + (x1 - x0) * s), round(at[1] + (y1 - y0) * s)]
+    found = [round(at[0]), round(at[1]), round(at[0] + (x1 - x0) * s), round(at[1] + (y1 - y0) * s)]
+    return s, mx, [b.shape[1] - found[2], found[1], b.shape[1] - found[0], found[3]] if turned else found
 
 
 def main():
     for src, box, dst, around in FITS:
-        s, mx, nb = fit(src, box, dst, around)
-        print(f"{src.split(':')[-1]} {'as it was ' if ':' in src else ''}-> {dst}: size {s}, agrees {mx:.3f}, box {nb}, "
+        turned = dst in MIRRORED
+        s, mx, nb = fit(src, box, dst, around, turned)
+        print(f"{src.split(':')[-1]} {'as it was ' if ':' in src else ''}-> {dst}{' (mirrored by the cut: fitted on the key turned back, the box turned with it)' if turned else ''}: size {s}, agrees {mx:.3f}, box {nb}, "
               f"{(box[2] - box[0]) * s * TO_GAME:.1f} px broad by {(box[3] - box[1]) * s * TO_GAME:.1f} tall in the game")
 
 

@@ -72,7 +72,25 @@ function skylordBag(fight: BossFight | null): Bag | null {
  */
 export function fallingBlock(state: State): FallingBlock | null {
   const bag = skylordBag(state.boss);
-  if (bag === null || bag['attack'] !== BLOCK_DROP.attack || bag['phase'] !== BLOCK_DROP.phase) return null;
+  if (bag === null || bag['phase'] !== BLOCK_DROP.phase) return null;
+  const drop = droppedBlock(state);
+  return drop === null ? null : drop.block;
+}
+
+/** The block of a Block Drop, told or falling, and the mark it is read from. */
+export interface DroppedBlock { block: FallingBlock; hazard: Hazard }
+
+/**
+ * The block of the Block Drop whose mark is in the state at this tick, through its tell and its strike alike,
+ * or null (the lead's row of Dec 5, 2026, 4:11 PM MT, the floors' sheet 37: the drop's shadow is "listed
+ * from the tells first tick"): the bag's `attack` 'drop' and the hazard of its `hazard` in the state, not
+ * spent. No word of the bag is read that fallingBlock did not read (`attack`, `hazard`); the phase is the
+ * mark's own (Hazard.phase), and the tick its tell began is the mark's too (Hazard.tellAt, H6; model.ts takes
+ * the first tick it saw the mark where no maker wrote it).
+ */
+export function droppedBlock(state: State): DroppedBlock | null {
+  const bag = skylordBag(state.boss);
+  if (bag === null || bag['attack'] !== BLOCK_DROP.attack) return null;
   const id = num(bag['hazard']);
   if (id === undefined || id < 0) return null;
   let hazard: Hazard | null = null;
@@ -82,12 +100,12 @@ export function fallingBlock(state: State): FallingBlock | null {
   if (foot !== null && foot['kind'] === 'capsule') {
     const x0 = num(foot['x0']), y0 = num(foot['y0']), x1 = num(foot['x1']), y1 = num(foot['y1']), r = num(foot['r']);
     if (x0 !== undefined && y0 !== undefined && x1 !== undefined && y1 !== undefined && r !== undefined) {
-      return { id, x: (x0 + x1) / 2, y: (y0 + y1) / 2, r, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, from: hazard.liveAt, lands: hazard.endAt };
+      return { block: { id, x: (x0 + x1) / 2, y: (y0 + y1) / 2, r, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, from: hazard.liveAt, lands: hazard.endAt }, hazard };
     }
   }
   const sh = hazard.shape;
   if (sh.kind !== 'circle') return null;
-  return { id, x: sh.x, y: sh.y, r: roundBlockRadius(), hx: 0, hy: 0, from: hazard.liveAt, lands: hazard.endAt };
+  return { block: { id, x: sh.x, y: sh.y, r: roundBlockRadius(), hx: 0, hy: 0, from: hazard.liveAt, lands: hazard.endAt }, hazard };
 }
 
 /** What the bag says of a block that lies or went: the first tick a lane ended at it, and how it went. */

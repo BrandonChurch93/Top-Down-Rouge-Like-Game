@@ -292,12 +292,12 @@ const wordOf = (e: State['enemies'][number]): number | null => {
 };
 
 /** The start of a ride of the sample: the level, the portrait window, and the build's permanent ranks. */
-function startOf(level: LevelId, build: Build): RunStart {
+function startOf(level: LevelId, build: Build, view?: number): RunStart {
   const win = (showcase.windows as unknown as Record<string, { width: number; height: number }>)[WINDOW]!;
   const kinds = Object.keys(settings).filter((name) => name.startsWith('up_'));
   const full = testUpgradeSet.reduce((most, o) => Math.max(most, (o as { ranks?: number }).ranks ?? 0), 0);
   const each = build === 'late' ? Math.floor(full / kinds.length) : 0;
-  return { ...start, level, view: viewOf(win.width / win.height, data), permanentRanks: Object.fromEntries(kinds.map((k) => [k, each])) };
+  return { ...start, level, view: viewOf(win.width / win.height, data), permanentRanks: Object.fromEntries(kinds.map((k) => [k, each])), ...(view === undefined ? {} : { fieldZoomStart: view }) };
 }
 
 /** The real modules of a ride: the fights passed over, the build carried, and the count's look before the enemies move. */
@@ -335,9 +335,10 @@ function modules(build: Build, before: (state: State, ctx: Ctx) => void): Module
 
 /**
  * Ride a level and count its files. `steps`: the most calls of the loop's step (none given: twice the
- * level's length, the bed's own bound).
+ * level's length, the bed's own bound). `view`: the zoom the ride's field starts at, a row of the setting
+ * `field_zoom_start_choices` (none given: the setting `field_zoom_start`).
  */
-export function rideShare(level: LevelId, seed: number, build: Build, steps?: number): Share {
+export function rideShare(level: LevelId, seed: number, build: Build, steps?: number, view?: number): Share {
   const files = new Map<number, Seen>();
   const minutes: Minute[] = [];
   const blank = (): Minute => ({ requests: 0, starts: 0, bolts: 0, rams: 0, arrivals: 0, carriers: false, ticks: 0 });
@@ -372,7 +373,7 @@ export function rideShare(level: LevelId, seed: number, build: Build, steps?: nu
     }
   };
 
-  const sim = createSim(startOf(level, build), seed, ROW, modules(build, before));
+  const sim = createSim(startOf(level, build, view), seed, ROW, modules(build, before));
   const state = sim.state;
   const rider = new EveryTickRider(seed);
   const most = steps ?? 2 * sim.ctx.ticks(data.level(level).lengthS);

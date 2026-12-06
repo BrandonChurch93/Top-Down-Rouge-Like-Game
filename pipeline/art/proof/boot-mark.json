@@ -1,0 +1,276 @@
+{
+ "browser": "Chromium 156.0.8078.48",
+ "drawing": "software (SwiftShader)",
+ "rate": 1500000,
+ "said": 381,
+ "marks": [
+  {
+   "window": "wide",
+   "family": "computer",
+   "stills": [
+    {
+     "sec": 2,
+     "width": 1920,
+     "height": 1080,
+     "colours": 9,
+     "fill": 556,
+     "seen": {
+      "mark": true,
+      "track": {
+       "x": 562,
+       "y": 534.5,
+       "width": 796,
+       "height": 11
+      },
+      "fill": {
+       "x": 565.3125,
+       "y": 536.75,
+       "width": 93.21875,
+       "height": 6.5
+      },
+      "set": "11.811%"
+     }
+    },
+    {
+     "sec": 10,
+     "width": 1920,
+     "height": 1080,
+     "colours": 9,
+     "fill": 2296,
+     "seen": {
+      "mark": true,
+      "track": {
+       "x": 562,
+       "y": 534.5,
+       "width": 796,
+       "height": 11
+      },
+      "fill": {
+       "x": 565.3125,
+       "y": 536.75,
+       "width": 385.359375,
+       "height": 6.5
+      },
+      "set": "48.8189%"
+     }
+    }
+   ],
+   "title": {
+    "ms": 25498,
+    "files": 383,
+    "bytes": 40181815,
+    "said": "381",
+    "family": "computer",
+    "scale": 1,
+    "rideWide": 796,
+    "track": {
+     "x": 562,
+     "y": 534.5,
+     "width": 796,
+     "height": 11
+    }
+   }
+  },
+  {
+   "window": "ipad",
+   "family": "ipad",
+   "stills": [
+    {
+     "sec": 2,
+     "width": 2048,
+     "height": 1536,
+     "colours": 11,
+     "fill": 1232,
+     "seen": {
+      "mark": true,
+      "track": {
+       "x": 284,
+       "y": 380,
+       "width": 456,
+       "height": 8
+      },
+      "fill": {
+       "x": 286.40625,
+       "y": 381.640625,
+       "width": 75.78125,
+       "height": 4.71875
+      },
+      "set": "16.7979%"
+     }
+    },
+    {
+     "sec": 10,
+     "width": 2048,
+     "height": 1536,
+     "colours": 11,
+     "fill": 3616,
+     "seen": {
+      "mark": true,
+      "track": {
+       "x": 284,
+       "y": 380,
+       "width": 456,
+       "height": 8
+      },
+      "fill": {
+       "x": 286.40625,
+       "y": 381.640625,
+       "width": 227.359375,
+       "height": 4.71875
+      },
+      "set": "50.3937%"
+     }
+    }
+   ],
+   "title": {
+    "ms": 24899,
+    "files": 383,
+    "bytes": 40126644,
+    "said": "381",
+    "family": "ipad",
+    "scale": 1,
+    "rideWide": 456,
+    "track": {
+     "x": 284,
+     "y": 380,
+     "width": 456,
+     "height": 8
+    }
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "family": "upright_phone",
+   "stills": [
+    {
+     "sec": 2,
+     "width": 1179,
+     "height": 2556,
+     "colours": 14,
+     "fill": 2068,
+     "seen": {
+      "mark": true,
+      "track": {
+       "x": 31,
+       "y": 422,
+       "width": 331,
+       "height": 8
+      },
+      "fill": {
+       "x": 33.40625,
+       "y": 423.640625,
+       "width": 56.5,
+       "height": 4.71875
+      },
+      "set": "17.3228%"
+     }
+    },
+    {
+     "sec": 10,
+     "width": 1179,
+     "height": 2556,
+     "colours": 14,
+     "fill": 5920,
+     "seen": {
+      "mark": true,
+      "track": {
+       "x": 31,
+       "y": 422,
+       "width": 331,
+       "height": 8
+      },
+      "fill": {
+       "x": 33.40625,
+       "y": 423.640625,
+       "width": 164.375,
+       "height": 4.71875
+      },
+      "set": "50.3937%"
+     }
+    }
+   ],
+   "title": {
+    "ms": 24806,
+    "files": 383,
+    "bytes": 40024735,
+    "said": "381",
+    "family": "upright_phone",
+    "scale": 1,
+    "rideWide": 331,
+    "track": {
+     "x": 31,
+     "y": 422,
+     "width": 331,
+     "height": 8
+    }
+   }
+  },
+  {
+   "window": "phoneSideways",
+   "family": "sideways_phone",
+   "stills": [
+    {
+     "sec": 2,
+     "width": 2556,
+     "height": 1179,
+     "colours": 15,
+     "fill": 2309,
+     "seen": {
+      "mark": true,
+      "track": {
+       "x": 274.5,
+       "y": 192.5,
+       "width": 303,
+       "height": 8
+      },
+      "fill": {
+       "x": 276.90625,
+       "y": 194.140625,
+       "width": 50.859375,
+       "height": 4.71875
+      },
+      "set": "17.0604%"
+     }
+    },
+    {
+     "sec": 10,
+     "width": 2556,
+     "height": 1179,
+     "colours": 15,
+     "fill": 6674,
+     "seen": {
+      "mark": true,
+      "track": {
+       "x": 274.5,
+       "y": 192.5,
+       "width": 303,
+       "height": 8
+      },
+      "fill": {
+       "x": 276.90625,
+       "y": 194.140625,
+       "width": 150.265625,
+       "height": 4.71875
+      },
+      "set": "50.3937%"
+     }
+    }
+   ],
+   "title": {
+    "ms": 24821,
+    "files": 383,
+    "bytes": 40085777,
+    "said": "381",
+    "family": "sideways_phone",
+    "scale": 1,
+    "rideWide": 303,
+    "track": {
+     "x": 274.5,
+     "y": 192.5,
+     "width": 303,
+     "height": 8
+    }
+   }
+  }
+ ]
+}

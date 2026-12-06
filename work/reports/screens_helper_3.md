@@ -2,6 +2,119 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE WORDS OF THE TOP STRIP STAND CENTRED (T50; agent/screens-3-strip, over the plate's 122dc59d and main 054cb0ea; Dec 5, 2026)
+
+The lead's order of 10:01 PM MT on Brandon's word of 9:31 PM after playing ("Your level, how many kills you have, and so on. Pretty much everything is misaligned inside of its container"): every word of the run's top strip stands centred both ways in the clear room of its plate, by its ink, at every length of its value, in the four windows at the three Text sizes; the coin and the skull centred up and down; no box of a seal, an icon or a plate moved without the lead's word. Sheets looked at by the lead at 10:32 PM; the five picks stand; question 1 KEEP, question 2 LEAVE for T50.
+
+WHAT THE SHA HOLDS, a line a thing:
+- `src/ui/strip-words.ts` (new): `STRIP_KEYS` (the keys of the strip: `run.hud.`), `stripWords(file, clearOf)`: a copy of the file in which each one-line word of the strip has the clear room of its plate for its box, `align` centre and the mark `ink`; `wordInk(text, sizePx, weight)` (where the ink of the word's first and last letters stands in their advance and how high its capitals and figures are, from the table); `inkPlace(room, ink, letters, baseline, fit)` (the place of the word's canvas so that the middle of its ink is the middle of the room, on a whole pixel).
+- THE ROOM: rows = the plate's; right = the plate's inner right edge (the register's `clear_from` of the piece at its drawn scale; `clearOf` in `src/ui/kit-register.ts`); left = the greater of the plate's inner left edge, the end of a seal or icon laid on the plate before the word plus the file's own gap (the word's carried left edge), and the right end of a plate laid over this one's head (the level plate over the health bar). A word with no plate (the clock) keeps its own box. The waiting count stands on the seal: its room is the seal's box.
+- THE ICON: a seal or icon before a word on its plate has its box's middle at the plate's middle up and down (it was 0.25 pt above on the upright phone alone; the lead: KEEP).
+- `src/ui/compose.ts`: one step after `platedWords`: `stripWords`; a marked word's text item carries `ink: true`. `src/ui/paint.ts`: in `word()` a marked word is placed by `inkPlace`; `wordPlace` and `lineBox` are as they were (a word with no table or no baseline falls back to `wordPlace`).
+- `src/ui/face-ink.json` (made, not typed): the left and right bearings of every ASCII letter of the face in em at the weights the game draws, with the register's features (lining tabular figures), the height of its capitals and figures, its rise and fall; by `tests/ui/fit/face-ink.py` from `public/assets/ui/fonts/Vollkorn-wght.ttf` (`--check` proves the file on hand is what the font gives).
+- `tests/ui/strip-centred.test.ts` (4 tests, each with its own limit `STRIP_MS` 240,000 ms): the 48 carried files of the HUD (4 states, 4 windows, 3 Text sizes) read twice (at the start of a ride through `createCore` and `bindHud`; as carried, the record's longest values); across, up and down, and the icons, to half a device pixel OF THE SUMS (the painter's own `lineBox`, the face's line as the browser counts it, the table's widths and the ink table); the room is worked out in the test on its own.
+- No line of CARRY.json, MANIFEST.json or a carried layout moved. No number of the game and no English typed.
+
+THE WORDS OF THE FOUR STATES (hud_wave, hud_chest_arrow, hud_guide_arrows_off, hud_levelups_waiting): level (on plate.level), health (on bar.health.track), clock (no plate), gold and kills (on pill.dark.plain) in all four; the waiting count (on the seal) in the fourth. Not of the strip, and for the lead's list of 10:20 PM: the boss's name (plate.boss_name) and phase tag.
+
+RED FIRST: 83127b624: 3 of 4 red (414 faults across, 492 up and down, 48 icons). Green at 53c7d887.
+
+MEASURED (on 53c7d887e6bcdf95fc71185db88609d656934ff6, niced, each alone on the machine):
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/ui tests/app`, 10:31:50 to 10:43:23 PM MT: 244 files passed of 244; 3,137 tests passed, 1 expected fail, 2 skipped, 0 failed.
+- `npm run build`: exit 0.
+- `node tests/app/page-check.mjs` on that build: the first run, 10:43:53 PM, wrote 528 PASS and 0 FAIL through its section `list` and into `fault` (wide), then STOOD STILL: no line from 11:04:59 PM, at the tap case of `fault`; killed at 11:26 PM (22 minutes still; no time limit of the script had spoken). Run again ALONE, the sections it had not ended, one after another: `only=fault` 11:26:32 to 11:33:11 PM, 84 PASS, 0 FAIL, exit 0 (the tap case with them); `only=review` 31 PASS, exit 0; `only=turn` 2 PASS, exit 0; `only=net` 36 PASS, exit 0 (11:33:16 to 11:41:37 PM). So: every section passed, 0 FAIL in all; NOT one whole run from end to end. The stall is not explained (UNKNOWN; not met again in the section alone).
+- `python3 tests/ui/fit/face-ink.py --check`: the file on hand is what the font file gives.
+- NOT RUN by me: the whole `npm test` (the lead: the trial's, for this row).
+
+STATED (my pixel probe of the stills of the built page; no test holds it): before, on the upright phone a counter's 0 stood 61 px left of the middle of its room and 7 px HIGH (wide: 49.5 left, 3.5 high); Level 1 14.7 px left and 7.5 high (wide 13.5, 2). After: 0 to 0.5 px both ways. The words stood left and a little high, not low. The comma of 99,999 hangs under the digits: the face's.
+
+SHEETS (mailed 10:31 PM, made by out/work/strip-sheets.py, which proves each before/after pair differs; from the built pages of c929a40bd and 53c7d887; not committed): the four windows at 100 percent (start, late, level-ups waiting; before over after), the upright phone at 300 percent (start, late), a 400 percent crop of the two counters.
+
+PICKS (5): (1) the rule in compose and the painter, no line of CARRY.json (the lead's (c)); (2) the room from the register's `clear_from`, the icon's end and the file's gap (the lead's (a), (b)); (3) health's room from the level plate's point to the bar's inner right end; (4) the ink table made from the font file; (5) the boss's name and phase tag are not of the strip.
+
+NOT DONE: the late stills hold health 100 / 100 and clock 00:00 (level, gold, kills set long); Text 125 and 150 on a still (the test reads them); a count of five digits (O1688's finding test, next); the skull's ink to the coin's height in its box (the lead: a row for the round after); the real card UNKNOWN (SwiftShader only).
+
+## THE TWO-LINE WARNING PLATE (T50; agent/screens-3-plate, over main bb9f84f1 with 59630958 merged; Dec 5, 2026)
+
+The lead's orders of 7:55 PM MT (the row: the kit builder makes the taller plate and names its rooms in the record; I bind it in src/ui/compose.ts and line-break.ts, red first) and 8:05 PM MT (the three picks stand: under four fifths is judged in the file the fight is shown in; one clear room for the name in a window on both plates; the kit's record names the name's room, the kind word's room and the four studs' boxes for both plates and my test reads the studs by name; the break rule is built and judged by eye on stills).
+
+WHAT THE SHA HOLDS, a line a thing:
+- `src/ui/kit-register.ts`: `PlateWords` on a register row (`words`: lines, name [l, t, r, b], kind [l, t, r, b], studs [[x, y, w, h]], `taller` naming the row of the taller plate), checked by `readRegister` (a row whose `words` are misshapen, or whose `taller` names no row with `words`, is a fault); `plateRooms(register, piece, rect)` lays the rooms in from the drawn picture's sides at the piece's own scale and gives the taller picture's height at that scale.
+- `src/ui/line-break.ts`: `LEAST_SHARE` (four fifths, a named constant: rules.json holds no row, PICK), `twoLines(name, wide)` (the break: at a space only, the widest line the least, the first on a tie, none for one word), `platedWords(file, said, rooms)`: the file itself where no plate names rooms; else a copy in which a name that keeps four fifths on one line of the record's name room stays on the file's plate, and a name that would not goes on the taller row at full size on two lines: same top, same middle, the taller picture's height, the file's width or wider only as far as the wider line asks; the kind word at its full size in the kind room of whichever plate; the two rules keep their length and their gap to the word; what hangs from the same pin under the plate moves down by the plate's growth.
+- `src/ui/compose.ts`: `compose` begins with `platedWords`, the rooms read from the committed register unless `options.rooms` gives others (src/app needs no change).
+- tests: `tests/ui/warning-plate.test.ts` (5: two lines on the taller plate; the break; every other name on the one-line plate; no ink within half a stud of a stud, the studs read by name; the kind word one size), `tests/ui/warning-names.test.ts` (the expected fail taken off "no name under four fifths"), `tests/ui/plated-words.test.ts` (7, on a stand-in register of the test's own), `tests/ui/warning-walk.ts` (the helpers the three share).
+
+RED FIRST (MEASURED, narrow runs): fcdd3082e, the register without `words`: of the four files (warning-names, warning-plate, plated-words, paint-kit) 5 red as written (4 of warning-plate, 1 of warning-names). plated-words was seen red (3) before compose called `platedWords`.
+
+THE LITTLE WORDS (the lead's ruling of 8:58 PM MT, YES to my pick): "first no line ends on a little word where another space is to be had, then the widest line the least". Red 350128e4b (one test of warning-plate: DREAD SERAPH OF THE / LONG WATCH and its like), cure 616d47d0f (`twoLines` first takes the breaks whose upper line does not end on a word of `views.lineBreakRules.little`, then the widest line the least; `endsLittle`). MEASURED by the test's own walk: 675 of 3,072 judged would be set under four fifths on one line; 144 of those two-line cases hold a space after a little word; 69 broke there before, 0 after.
+
+MEASURED, THE WHOLE RUN on 616d47d0f (over main bb9f84f1 with 59630958 and the kit's 8a4d37ac merged; main 054cb0ea is NOT merged in this sha), niced; alone on the machine from 9:02:22 PM to 10:04 PM MT; from then to its end, on the lead's leave of 10:01 PM to write beside it, I read files for the strip row and ran short reading scripts beside it (python: a crop of a still, the bounds of the font's letters, lists of the HUD's carried files), no test, no build and no browser:
+- `npm test` 9:02:22 to 10:15:58 PM MT (vitest's own duration 4,403 s): plan-values --check passed, tsc 0, vitest 1,457 files: 1,454 passed, 3 failed; 23,646 tests: 23,518 passed, 3 failed, 102 skipped, 8 expected fail, 15 todo.
+- THE THREE REDS ARE ONE FAULT AND NOT OF MY PATHS: `pipeline/PICTURE-MEMORY.tsv` was not made anew for the picture the kit's 8a4d37ac brought (`assets/ui/kit/banner.danger.tall.png`, 715 x 240; the ledger's diff shows that row, and the tree owes 318 rows where the file holds 316). tests/doorways/picture-memory.test.ts (M12.8: the ledger file is current), tests/doorways/picture-forecast.test.ts (the ledger holds the forecast of every land) and tests/doorways/one-window.test.ts (THE TREE). The test says its own cure: `node src/app/doorways/picture-memory.mjs` makes the file; pipeline/ and src/app are not mine, so I did not run it.
+- `npm run build` exit 0 at 10:16:15 PM MT.
+- Free disk after the run: 8,261 MB.
+- THROWN AWAY: a first whole run on 37ec84052, 8:40:24 to 8:48:55 PM MT, killed unfinished when the kit's file came.
+- NARROW (MEASURED on 616d47d0f before the whole run): warning-names, warning-plate, plated-words, paint-kit and tests/world/kit/ui_kit.tall: 5 files, 84 passed, 0 failed; nearest line to a stud 0.50 stud.
+- STATED (my probes of the built page, SwiftShader; no test holds them): the taller picture is asked before the ride and nothing late; the taller plate's growth +70.5 px computer, +86 iPad, +90 upright phone, +90 sideways phone; the two names of the first level (GIANT BOAR RAIDER, SIEGE-BREAKER OGRE) keep one line in every window.
+
+THE LIST (mailed 7:59 PM MT, before any code): under four fifths on one line at main bb9f84f1 + 59630958: computer 46 names (giant file; 31 boss file), iPad 24, sideways phone 14, upright phone 42 (28). The widest two-line name is DREAD SKULL-BANNER / WARCHIEF: 624.4 x 132 px (computer), 681.2 x 144 (iPad), 715.2 x 151.2 (phones). A scratch walk then; the red test holds the rule now, not the counts.
+
+MY CORRECTION (taken by the lead 8:05 PM): my LIST said the iPad's room was enough by 20.8 px; it is not clear room where a line stands level with a stud, so the half stud beside it is the plate's to give.
+
+PICKS (each with its line):
+1. The taller plate takes the file's width, or wider only as far as the wider of the two lines asks; the one-line plate keeps the file's width (the lead's 8:05 PM (2): one clear room in a window on both plates; the other reading is a fixed width a window).
+2. `LEAST_SHARE` is a named constant of line-break.ts (the lead's 7:00 PM "four fifths"; rules.json holds no row).
+3. The rooms are read from the committed register inside `compose` (G's frame: src/app is not mine).
+4. What hangs under the banner from the same pin moves down by the plate's growth (the first-boss lesson's plate on the upright phone stands 8 units under the banner: LR515's window, the lesson's file).
+5. A one-line name now stands in the record's name room, a few px narrower than the file's box.
+
+STILLS (made from the built page of 616d47d0f (the whole run's own dist), by out/work scratch, mailed and not committed: two little-words sheets (computer, upright phone: the build before the rule, cda2348f, beside this build; a script proved each pair of stills to differ before the sheet was written) and the four names sheets again; the 8:58 PM mail held EIGHT sheets, not seven as I wrote there).
+
+NOT DONE: the real card (SwiftShader only); Text 125 and 150 on a still (the tests walk them); a still of the first-boss lesson with a two-line name in each window (the upright phone's is on the sheet); O1695 and O1696 are the mapper's to close.
+
+## The name's gap to the plate's studs: a look row, MEASURED on stills (7:51 PM MT, Dec 5, 2026)
+
+The lead's order of 7:33 PM: no code before the cut; the least clear gap in px between the name's ink and a stud,
+over the 128 names in the four windows at Text 100, and what a least-gap rule would cost.
+
+HOW. The built page of 18942268e (SwiftShader), `?mode=capture&window=<w>&scene=game`, a primer ride that lets the
+first-boss lesson pass, then for each of the 178 fights that hold the 128 names in both warning files
+(`warning_giant` 109, `warning_boss` 69): `rideAt(level, true)`, the fight called by the rules' due, the stage
+`warning`, `draw({ alpha: 1 })`, a clip of the window's top. 0 not at a warning, 0 page faults, in each window.
+The studs are told from the stills themselves (bright gold that stands the same in every still, round, by the
+plate's corners: 4 in each file, looked at marked). The gap is the least distance, less one px, from the name's
+gold face (and, second figure, from the face with its dark edge and shadow) to a stud's ink.
+No test holds any of this: the gaps are MEASURED on stills by a scratch script; the cost is STATED (reckoned on
+the stills by shrinking the ink about its centre, not built).
+
+| window | least gap, gold face | with dark edge and shadow | median of the 128 names | a stud's width | the name |
+|---|---|---|---|---|---|
+| computer | 6.0 px | 5.0 px | 8.8 px | 16 px | DREAD BLOODFEN MOSQUITO QUEEN, SKULL-BANNER WARCHIEF |
+| iPad | 9.0 px | 7.9 px | 12.6 px | 20 px | DREAD MARSH-GAS FERRYMAN |
+| upright phone | 14.0 px | 12.0 px | 17.0 px | 22 px | SKULL-BANNER WARCHIEF |
+| sideways phone | 13.0 px | 11.0 px | 24.0 px | 21.5 px | DREAD BLOODFEN MOSQUITO QUEEN |
+
+No ink meets a stud. Names within 3 px of the least: 77, 54, 70, 39 of 128 (every name fitted by width).
+
+The cost of a rule (names set smaller of 128; the most a name is shrunk), STATED:
+
+| least gap | computer | iPad | upright phone | sideways phone |
+|---|---|---|---|---|
+| 8 px | 37, x0.995 | 0 | 0 | 0 |
+| 10 px | 85, x0.988 | 18, x0.999 | 0 | 0 |
+| 12 px | 93, x0.981 | 41, x0.993 | 0 | 0 |
+| 14 px | 96, x0.974 | 71, x0.987 | 0 | 9, x0.999 |
+| 16 px | 97, x0.967 | 71, x0.981 | 37, x0.995 | 33, x0.994 |
+| 18 px | 98, x0.960 | 72, x0.976 | 87, x0.989 | 60, x0.988 |
+| 20 px | 100, x0.953 | 72, x0.970 | 88, x0.983 | 63, x0.983 |
+| 24 px | 102, x0.938 | 75, x0.958 | 93, x0.971 | 64, x0.973 |
+
+MY PICK, mailed: no rule now (a whole stud clear takes 2 to 3 percent from names already at 0.53 of their size);
+the two-line plate of T50 ends it. SEEN beside it: the kind word DREAD BOSS is drawn far smaller than BOSS; LOOKED
+AT in one pair on the computer, it is the same on the built page of c95ca204, so not of the banner's cure.
+NOT DONE: no test, no whole run, the real card UNKNOWN.
+
 ## THE BANNER'S NAME: SIEGE-BREAKER / OGRE UNDER THE KIND WORD (agent/screens-3-warning, ONE child over origin trial/t49c c95ca204; the code is 18942268e; Dec 5, 2026)
 
 The lead's orders of 6:56 PM MT (the fault, seen by the prober 6:50 PM on the built page of trial/t49 06dea629, upright phone, level 3 of land 1, the first step of the boss warning), 7:00 PM MT (YES to the pick: compose.ts' walk alone; (a) both files and the computer; (b) four fifths) and 7:04 PM MT ((b) stands as an expected fail; THE RULE: "a word that stood whole and clear of its neighbours before the cure is NOT set smaller by it; only a word whose told lines met the piece under it is moved"; the plate for two clear lines is the composer's row for T50).

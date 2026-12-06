@@ -40,8 +40,10 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
   const look = edgeAndShadow(), tint = reducedHitTint();
   return (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;
-    const pose = body.poseAt ? body.poseAt(at, now) : bigPoseAt(body.clips, at, now);
-    if (pose.alpha <= 0) return;
+    const asked = body.poseAt ? body.poseAt(at, now) : bigPoseAt(body.clips, at, now);
+    if (asked.alpha <= 0) return;
+    // a further picture the book does not hold is the plain form's, frame by frame (BigPose.plain)
+    const pose = asked.plain !== undefined && !frames(`${body.part}/${asked.frame}`) ? { ...asked, frame: asked.plain } : asked;
     const f = frames(`${body.part}/${pose.frame}`);
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;

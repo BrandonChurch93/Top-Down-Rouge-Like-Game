@@ -10,14 +10,28 @@
 //   fact, src/sim/rider/field-zoom-ridden.ts);
 // 8 "The door names the choice as the field's view at a level's start and shows the four values as hundredths with
 //   today's marked: 67, 75, 83, 100 (today)".
+// AND kit/addenda/034-the-review-copy-opens-closer.md (the lead's order of Dec 5, 2026, 5:47 PM MT), which changes
+// the last sentence of rule 4:
+// 034, 1 "The door opens with the working pick chosen. When the review copy opens, the row `field_zoom_review_start`
+//   stands chosen on its door, so every level started in that copy carries it from the first... Where the door may
+//   not offer that row (rule 7 of addendum 032: no test has ridden it) or the list does not hold it, the door opens
+//   with none chosen, as before";
+// 034, 2 "The chosen row pressed again is let go, and then no start carries a value: today's view. Another row
+//   pressed is chosen in its place... the copy opens as rule 1 says each time it is opened";
+// 034, 3 "The store build holds none of it: neither the choice, nor a reading of this setting".
+// The tests of addendum 032's presses start from a door whose opening row is let go (`bare`).
 // No number of the game is typed here: the rows are the data's list, read by the contract's door.
 import '../ui/fit/limit-loop';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import * as doorFile from '../../src/app/review-door';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import { buildData, fieldZoomChoices, fieldZoomStart, ZOOM_NONE } from '../../src/sim/contract/index';
+import { withFieldZoom } from '../sim/contract/field-zoom-data';
 import type { RunStart, SimData } from '../../src/sim/contract/index';
 import { fieldZoomRidden } from '../../src/sim/rider/field-zoom-ridden';
 import { LEVEL_SELECT } from '../../src/ui/binders/main_menu';
@@ -50,8 +64,6 @@ const file = doorFile as unknown as {
   ZOOM_CAPTION: string;
   ZOOM_TODAY: string;
 };
-const { REVIEW_NAME } = doorFile;
-
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const DATA = buildData();
 const ROWS = fieldZoomChoices(DATA);
@@ -62,6 +74,38 @@ const PER_CENT = 100; // a unit, not a number of the game
 const made = (window = 'wide', data?: SimData): { core: Core; door: Door } => {
   const door = file.reviewDoor(undefined, data);
   return { core: createCore({ window: windowOf(window), seed: SEED, review: door as never }), door };
+};
+/** The door with the row it opened at let go (addendum 034, rule 2): the door of addendum 032's rule 4 as it was written, none chosen. */
+const bare = (window = 'wide', data?: SimData): { core: Core; door: Door } => {
+  const out = made(window, data);
+  letGo(out.core, out.door);
+  return out;
+};
+function letGo(core: Core, door: Door): void {
+  const stands = door.fieldZoom();
+  if (stands === null) return;
+  expect(core.act(rowOf(stands))).toBe('screen');
+  expect(door.fieldZoom()).toBeNull();
+}
+/** The setting of addendum 034, by its name; the row as the made data holds it. */
+const REVIEW_START = 'field_zoom_review_start';
+const SETTINGS = DATA.tables.settings as unknown as Record<string, { kind: string; value: unknown } | undefined>;
+const PICKED = SETTINGS[REVIEW_START]?.value as number;
+/** The game's data with some settings laid over it and some left out. */
+// The field zoom's two settings go through the contract's own helper (tests/sim/contract/field-zoom-data.ts
+// `withFieldZoom`: both of the data's doors, the readers `number` and `numbers` and the table itself), since the
+// contract reads them plain by the readers from the guard's end on (agent/contract-t50) and refuses a data that
+// lacks one. The review door's own setting is read from the table alone (src/app/review-door.ts) and is laid there.
+const ZOOM_LIST = 'field_zoom_start_choices';
+const dataWith = (over: Record<string, unknown>, without: readonly string[] = []): SimData => {
+  const zoom = withFieldZoom({
+    ...(ZOOM_LIST in over ? { choices: (over[ZOOM_LIST] as { value: unknown }).value } : {}),
+    lacking: without.includes(ZOOM_LIST) ? [ZOOM_LIST] : [],
+  }, DATA);
+  const rows: Record<string, unknown> = { ...(zoom.tables.settings as unknown as Record<string, unknown>) };
+  for (const [name, row] of Object.entries(over)) if (name !== ZOOM_LIST) rows[name] = row;
+  for (const name of without) delete rows[name];
+  return { ...zoom, tables: { ...zoom.tables, settings: rows as never } };
 };
 const startOf = (core: Core): RunStart => core.state()!.meta.start;
 const control = (core: Core, id: string) => composed(core).controls.find((c) => c.id === id);
@@ -123,8 +167,38 @@ describe('the review door\'s choice: the list is the data\'s, and each row is sh
 });
 
 describe('the review door\'s choice: what a start carries (rules 3, 4 and 5)', () => {
-  it('the door opens with no value chosen, and then no start carries one: the ride is the plain game\'s ride', () => {
+  it('addendum 034, the setting: the data holds it, a number, a row of the list and a row a test has ridden', () => {
+    expect(SETTINGS[REVIEW_START]?.kind).toBe('number');
+    expect(ROWS).toContain(PICKED);
+    expect(fieldZoomRidden(DATA)).toContain(PICKED);
+  }, READS_FILES_MS);
+
+  it('addendum 034, rule 1: the door opens with that row chosen; the first start carries it, the field of tick 0 stands at it, and a level started by another road carries it too', () => {
     const { core, door } = made();
+    expect(door.fieldZoom()).toBe(PICKED);
+    expect(core.act(title.RIDE)).toBe('screen');
+    expect(startOf(core).fieldZoomStart).toBe(PICKED);
+    expect(core.state()!.view.zoom).toBe(PICKED);
+    core.rideAt(String(startOfFirst().level));
+    expect(startOf(core).fieldZoomStart).toBe(PICKED);
+  }, RIDES_LOOP_MS);
+
+  it('addendum 034, rule 1: on the fresh Title the row of the pick alone is laid as the chosen one, and the caption says it', () => {
+    const door = file.reviewDoor();
+    const held = layoutsOf('title').find((h) => /^first_ride_computer\.json$/.test(h.name))!;
+    const out = door.lay(held.file, { id: 'title', moment: 'first_ride' }, () => null);
+    const els = ROWS.map((_, i) => out.elements.find((el) => el.name === file.zoomName(i)));
+    expect(els.every((el) => el !== undefined)).toBe(true);
+    const at = ROWS.indexOf(PICKED);
+    expect(new Set(els.filter((_, i) => i !== at).map((el) => el!.style)).size).toBe(1);
+    expect(els[at]!.style).not.toBe(els.find((_, i) => i !== at)!.style);
+    expect(out.elements.find((el) => el.name === file.ZOOM_CAPTION_NAME)?.text).toBe(file.zoomCaption(PICKED));
+  }, READS_FILES_MS);
+
+  it('addendum 034, rule 2: the chosen row pressed again is let go, and then no start carries one: the ride is the plain game\'s ride', () => {
+    const { core, door } = made();
+    expect(core.act(rowOf(PICKED))).toBe('screen');
+    expect(core.screen().id).toBe('title');
     expect(door.fieldZoom()).toBeNull();
     expect(core.act(title.RIDE)).toBe('screen');
     expect('fieldZoomStart' in startOf(core)).toBe(false);
@@ -134,8 +208,54 @@ describe('the review door\'s choice: what a start carries (rules 3, 4 and 5)', (
     expect(JSON.stringify(core.state())).toBe(JSON.stringify(plain.state()));
   }, RIDES_LOOP_MS);
 
-  it.each(ROWS.map((row) => ({ row })))('the row $row pressed is chosen, the Title stays, and the first start carries it; the field of tick 0 stands at it', ({ row }) => {
+  it('addendum 034, rule 2: another row pressed is chosen in the pick\'s place, and a copy opened anew stands at the pick again', () => {
     const { core, door } = made();
+    const other = ROWS.find((row) => row !== PICKED)!;
+    expect(core.act(rowOf(other))).toBe('screen');
+    expect(door.fieldZoom()).toBe(other);
+    expect(made().door.fieldZoom()).toBe(PICKED);
+  }, RIDES_LOOP_MS);
+
+  it('addendum 034, rule 1, as before: the door opens with none chosen where the list does not hold the row, where no test has ridden it, where the data holds no such setting; a data with no list is refused', () => {
+    const HALF = 2; // a midpoint, not a number of the game
+    const unridden = (ROWS.at(-1)! + ROWS.at(-2)!) / HALF;
+    const list = SETTINGS['field_zoom_start_choices']!;
+    const row = SETTINGS[REVIEW_START];
+    const cases: Record<string, SimData> = {
+      'the list does not hold the row': dataWith({ field_zoom_start_choices: { ...list, value: ROWS.filter((r) => r !== PICKED) } }),
+      'no test has ridden the row': dataWith({ field_zoom_start_choices: { ...list, value: [...ROWS.slice(0, -1), unridden, ROWS.at(-1)!] }, [REVIEW_START]: { ...row, value: unridden } }),
+      'the data holds no such setting': dataWith({}, [REVIEW_START]),
+    };
+    // The list itself left out: the contract refuses such a data where it is read, and the door with it.
+    expect(() => file.reviewDoor(undefined, dataWith({}, [ZOOM_LIST]))).toThrow();
+    expect(fieldZoomChoices(cases['no test has ridden the row']!)).toContain(unridden);
+    expect(fieldZoomRidden(cases['no test has ridden the row']!)).not.toContain(unridden);
+    for (const [name, data] of Object.entries(cases)) {
+      const door = file.reviewDoor(undefined, data);
+      expect(door.fieldZoom(), name).toBeNull();
+      const start = structuredClone(startOfFirst());
+      door.atStart(start);
+      expect('fieldZoomStart' in start, name).toBe(false);
+    }
+  }, RIDES_LOOP_MS);
+
+  it('addendum 034, rule 3: no file of src reads the setting but the review door\'s own, which the page asks for only in the review copy', () => {
+    const root = fileURLToPath(new URL('../../src', import.meta.url));
+    const DATA_DIR = 'data'; // the made data holds the row and its name's type; that is no reading of it
+    const names: string[] = [];
+    const walk = (dir: string): void => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) { if (relative(root, path) !== DATA_DIR) walk(path); continue; }
+        if (/\.(ts|tsx|js|mjs|json)$/.test(entry.name) && readFileSync(path, 'utf8').includes(REVIEW_START)) names.push(relative(root, path).split('\\').join('/'));
+      }
+    };
+    walk(root);
+    expect(names).toEqual(['app/review-door.ts']);
+  }, READS_FILES_MS);
+
+  it.each(ROWS.map((row) => ({ row })))('the row $row pressed is chosen, the Title stays, and the first start carries it; the field of tick 0 stands at it', ({ row }) => {
+    const { core, door } = bare();
     expect(core.act(rowOf(row))).toBe('screen');
     expect(core.screen().id).toBe('title');
     expect(door.fieldZoom()).toBe(row);
@@ -145,7 +265,7 @@ describe('the review door\'s choice: what a start carries (rules 3, 4 and 5)', (
   }, RIDES_LOOP_MS);
 
   it('the last row, the window itself, chosen is sent as itself and not left out', () => {
-    const { core } = made();
+    const { core } = bare();
     expect(core.act(rowOf(ZOOM_NONE))).toBe('screen');
     expect(core.act(title.RIDE)).toBe('screen');
     expect('fieldZoomStart' in startOf(core)).toBe(true);
@@ -153,7 +273,7 @@ describe('the review door\'s choice: what a start carries (rules 3, 4 and 5)', (
   }, RIDES_LOOP_MS);
 
   it('the row chosen pressed again is let go, and another row pressed takes its place: one value at the most is chosen', () => {
-    const { core, door } = made();
+    const { core, door } = bare();
     const [a, b] = [CLOSER[0]!, CLOSER.at(-1)!];
     expect(core.act(rowOf(a))).toBe('screen');
     expect(core.act(rowOf(b))).toBe('screen');
@@ -165,7 +285,7 @@ describe('the review door\'s choice: what a start carries (rules 3, 4 and 5)', (
   }, RIDES_LOOP_MS);
 
   it('every start the door is given carries the row chosen, and none once it is let go: a start made anew, and one that carried another row', () => {
-    const { core, door } = made();
+    const { core, door } = bare();
     const [a, b] = [CLOSER[0]!, CLOSER.at(-1)!];
     expect(core.act(rowOf(a))).toBe('screen');
     // A level started by another road of the app (the tool's door of a level, which a retry and the next level share with RIDE OUT: src/app/core.ts `ride`).
@@ -175,7 +295,7 @@ describe('the review door\'s choice: what a start carries (rules 3, 4 and 5)', (
     const again = structuredClone(startOf(core));
     door.atStart(again);
     expect(again.fieldZoomStart).toBe(a);
-    const { core: other, door: second } = made();
+    const { core: other, door: second } = bare();
     expect(other.act(rowOf(b))).toBe('screen');
     second.atStart(again);
     expect(again.fieldZoomStart).toBe(b);
@@ -190,7 +310,7 @@ describe('the review door\'s choice: what a start carries (rules 3, 4 and 5)', (
   }, RIDES_LOOP_MS);
 
   it('Main holds the choice as the Title does, and what was chosen on the Title stands there', () => {
-    const { core, door } = made();
+    const { core, door } = bare();
     const row = CLOSER[0]!;
     expect(core.act(rowOf(row))).toBe('screen');
     expect(core.act(title.MAIN_MENU)).toBe('screen');
@@ -209,6 +329,7 @@ describe('the review door\'s choice: what a start carries (rules 3, 4 and 5)', (
     await saves.open();
     const door = file.reviewDoor();
     const core = createCore({ window: windowOf('wide'), seed: SEED, saves, review: door as never });
+    letGo(core, door);
     const before = JSON.stringify(saves.account());
     expect(core.act(rowOf(CLOSER[0]!))).toBe('screen');
     expect(door.fieldZoom()).toBe(CLOSER[0]!);
@@ -227,19 +348,20 @@ describe('the review door\'s choice: a row no test has ridden is dim and takes n
   /** The game's data with one row more in its list, a row between two of its own: no test has ridden it. */
   const HALF = 2; // a midpoint, not a number of the game
   const NEW_ROW = (ROWS.at(-1)! + ROWS.at(-2)!) / HALF;
-  const settings = DATA.tables.settings as unknown as Record<string, { kind: string; value: unknown }>;
-  const WIDER: SimData = { ...DATA, tables: { ...DATA.tables, settings: { ...settings, field_zoom_start_choices: { ...settings['field_zoom_start_choices']!, value: [...ROWS.slice(0, -1), NEW_ROW, ROWS.at(-1)!] } } as never } };
-  const NONE: SimData = { ...DATA, tables: { ...DATA.tables, settings: Object.fromEntries(Object.entries(settings).filter(([name]) => name !== 'field_zoom_start_choices')) as never } };
+  const WIDER: SimData = withFieldZoom({ choices: [...ROWS.slice(0, -1), NEW_ROW, ROWS.at(-1)!] }, DATA);
+  const NONE: SimData = withFieldZoom({ lacking: [ZOOM_LIST] }, DATA);
 
   it('the fact gives the game\'s rows of that data and not the new one', () => {
     expect(fieldZoomChoices(WIDER)).toContain(NEW_ROW);
     expect(fieldZoomRidden(WIDER)).toEqual(ROWS);
-    expect(fieldZoomChoices(NONE)).toEqual([]);
+    expect(() => fieldZoomChoices(NONE)).toThrow();
   }, READS_FILES_MS);
 
   it('the row not ridden is laid turned off in the dim style, takes no press and is never chosen; the ridden rows beside it take theirs', () => {
     const door = file.reviewDoor(undefined, WIDER);
     const held = layoutsOf('title').find((h) => /^first_ride_computer\.json$/.test(h.name))!;
+    // Laid from a door whose opening row is let go, so that the ridden rows read in one style.
+    letGo(createCore({ window: windowOf('wide'), seed: SEED, review: door as never }), door);
     const out = door.lay(held.file, { id: 'title', moment: 'first_ride' }, () => null);
     const at = fieldZoomChoices(WIDER).indexOf(NEW_ROW);
     const els = fieldZoomChoices(WIDER).map((_, i) => out.elements.find((el) => el.name === file.zoomName(i)));
@@ -248,19 +370,15 @@ describe('the review door\'s choice: a row no test has ridden is dim and takes n
     expect(new Set(els.filter((_, i) => i !== at).map((el) => el!.style)).size).toBe(1);
     expect(els[at]!.style).not.toBe(els[0]!.style);
     const core = createCore({ window: windowOf('wide'), seed: SEED, review: door as never });
+    letGo(core, door);
     expect(core.act(file.zoomControl(at))).toBe('none');
     expect(door.fieldZoom()).toBeNull();
     expect(core.act(file.zoomControl(0))).toBe('screen');
     expect(door.fieldZoom()).toBe(ROWS[0]);
   }, RIDES_LOOP_MS);
 
-  it('a data with no list: the door lays no choice, takes no press of a row and sends nothing', () => {
-    const door = file.reviewDoor(undefined, NONE);
-    const held = layoutsOf('title').find((h) => /^first_ride_computer\.json$/.test(h.name))!;
-    const out = door.lay(held.file, { id: 'title', moment: 'first_ride' }, () => null);
-    expect(out.elements.some((el) => el.name === file.ZOOM_CAPTION_NAME)).toBe(false);
-    expect(out.elements.some((el) => el.name === REVIEW_NAME)).toBe(true);
-    expect(door.fieldZoom()).toBeNull();
+  it('a data with no list is refused where the contract reads it, and the door with it (the guard\'s end, agent/contract-t50)', () => {
+    expect(() => file.reviewDoor(undefined, NONE)).toThrow();
   }, READS_FILES_MS);
 });
 
@@ -313,7 +431,7 @@ describe('the review door\'s choice: where it is laid, it stands inside the desi
           const box = el!.box as unknown as Box;
           expect(box[X] >= d.x && box[Y] >= d.y && box[X] + box[W] <= d.x + d.width && box[Y] + box[H] <= d.y + d.height, `${held.name}: ${el!.name} inside the design box`).toBe(true);
           expect(others.filter((w) => hits(box, w.box)).map((w) => w.who), `${held.name}: under ${el!.name}`).toEqual([]);
-          const said = i === 0 ? file.zoomCaption(null) : file.zoomLabel(ROWS[i - 1]!, TODAY);
+          const said = i === 0 ? file.zoomCaption(laid.fieldZoom()) : file.zoomLabel(ROWS[i - 1]!, TODAY);
           expect(el!.text, held.name).toBe(said);
           expect(judge(el!, out, said).fits, `${held.name}: ${el!.name}: the words fit`).toBe(true);
         }

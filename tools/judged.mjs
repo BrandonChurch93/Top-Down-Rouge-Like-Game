@@ -13,7 +13,16 @@
 //                                                      the config, and every view of a screen is opened on the
 //                                                      built page in its window and must stand there as the
 //                                                      config names it; exit 1 names each that moved
-//   --seed N        the first seed tried (default: `seed` of the config)
+//   node tools/judged.mjs --ride LA1.4,LA1.9 --rider all [--window wide,phoneUpright] [--seed N] [--out <dir>]
+//                                                      a level OUTSIDE the judged list, ridden and KEPT: the
+//                                                      replay of each level in each window (default: every
+//                                                      window of the config) into <dir> (default
+//                                                      out/work/rides, a folder git ignores) with rides.json
+//                                                      beside them: each ride's end and every barrier that
+//                                                      stands in it, with the step it first stands after.
+//                                                      Nothing of the judged list is read or written: no view
+//                                                      is set, no seed is passed over, a ride is kept as it ends
+//   --seed N        the first seed tried (default: `seed` of the config); with --ride, the one seed ridden
 //   --tries N       how many seeds are tried before the command gives up (default below)
 //
 // For each window a unit's views name, a rider of bots/ rides the level in that window (tools/lib/
@@ -33,10 +42,10 @@ import { dirname } from 'node:path';
 import { args, at, mt, readJson } from './lib.mjs';
 import { ensureBuilt, launch, serveDist } from './browser.mjs';
 import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
-import { CONFIG, kindOf, secondOfStep, stepOfSecond } from './lib/views-read.mjs';
-import { JUDGED_DIR, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
+import { CONFIG, configWindows, kindOf, secondOfStep, stepOfSecond } from './lib/views-read.mjs';
+import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
-import { endScreen, firstMomentOf, keptAlive, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
+import { BOTS, endScreen, firstMomentOf, keptAlive, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
 export const FOLDER = JUDGED_DIR;
@@ -673,7 +682,127 @@ async function check() {
 }
 
 /** The command's words: the ones that take a value, and the one that is said alone. */
-export const WORDS = { set: 'value', trial: 'value', seed: 'value', tries: 'value', check: 'alone' };
+/** The folder a ride outside the judged list is kept in unless `--out` names another: one git ignores. */
+export const RIDES_OUT = 'out/work/rides';
+/** The record beside the kept rides: one entry a replay, by the replay's file name. */
+export const RIDES_RECORD = 'rides.json';
+/** A folder's name as the repo holds it: no `./` before it, no `/` after it. */
+const folderWord = (dir) => String(dir).replace(/^(\.\/)+/, '').replace(/\/+$/, '');
+
+/**
+ * THE WORD THAT RIDES A LEVEL OUTSIDE THE JUDGED LIST AND KEEPS ITS REPLAY (the lead's word of Dec 5, 2026,
+ * 3:01 PM MT): what `--ride` was asked, read and refused before anything is ridden. The levels are the
+ * data's and the riders are bots/'s, each refused by name with the list; the windows are the config's (none
+ * said: every one); the seed is the config's unless said; the folder is never one of the committed replays'
+ * (the riders' and the judged list's: each is written by its own command alone).
+ * @param {{ ride?: unknown, rider?: unknown, window?: unknown, seed?: unknown, out?: unknown }} a the command's words
+ * @param {{ seed: number, windows: Record<string, object> }} cfg config/showcase.json
+ * @param {string[]} levels every level of the data
+ * @param {string[]} riders the riders of bots/
+ */
+export function rideAsk(a, cfg, levels, riders) {
+  const list = (word) => (typeof word === 'string' ? word.split(',').map((w) => w.trim()).filter(Boolean) : []);
+  const asked = list(a.ride);
+  const unknown = asked.filter((l) => !levels.includes(l));
+  if (asked.length === 0 || unknown.length) throw new Error(`--ride takes levels of the data${unknown.length ? `, and there is no level "${unknown.join('", "')}"` : ''}. The levels are: ${levels.join(', ')}.`);
+  if (typeof a.rider !== 'string' || !riders.includes(a.rider)) throw new Error(`--ride takes --rider, one of: ${riders.join(', ')}${typeof a.rider === 'string' ? `; there is no rider "${a.rider}"` : ''}.`);
+  // The windows by the config's own reading (tools/lib/views-read.mjs, configWindows): a note among them is no window.
+  const all = Object.keys(configWindows(cfg));
+  const windows = a.window === undefined ? all : list(a.window);
+  const strange = windows.filter((w) => !all.includes(w));
+  if (windows.length === 0 || strange.length) throw new Error(`--window takes windows of the config${strange.length ? `, and there is no window "${strange.join('", "')}"` : ''}. The windows are: ${all.join(', ')}.`);
+  const seed = a.seed === undefined ? cfg.seed : Number(a.seed);
+  if (!Number.isInteger(seed)) throw new Error('--seed takes a whole number.');
+  const out = a.out === undefined ? RIDES_OUT : folderWord(a.out);
+  const theirs = REPLAY_DIRS.find((dir) => out === dir || out.startsWith(`${dir}/`));
+  if (out === '' || theirs !== undefined) throw new Error(`--out takes a folder of its own${theirs === undefined ? '' : `, and ${theirs}/ is a folder of committed replays that its own command alone writes`}.`);
+  return { levels: [...new Set(asked)], rider: a.rider, windows: [...new Set(windows)], seed, out };
+}
+
+/**
+ * One kept ride: the rider rides the level in the window, the replay is played again from its file and must
+ * be equal at every checkpoint and at the end, and it is played once more for its barriers (raisesOf) and
+ * the screen it ends on. Gives the replay, its file name and its entry of the record. How the ride ends is
+ * no reason to pass it over: a death is kept and said as a death.
+ * @param {{ sim: object, data: object, load: (file: string) => Promise<object> }} rules
+ * @param {object} cfg config/showcase.json
+ * @param {{ read: (file: string) => string }} io
+ * @param {{ level: string, rider: string, seed: number, window: string, buildCommit?: string }} ask
+ */
+export async function rideKept(rules, cfg, io, ask) {
+  const hz = rules.data.stepHz;
+  const start = await windowStart(rules, cfg, ask.window);
+  const replay = await recordRide(rules, io, { level: ask.level, rider: ask.rider, seed: ask.seed, start, buildCommit: ask.buildCommit ?? '' });
+  const again = checkFile(rules, replay);
+  if (!again.equal) throw new Error(`The ride of ${ask.level} (rider ${ask.rider}, seed ${ask.seed}, ${ask.window}) does not play again from its file: ${differenceWords(again)}`);
+  const { raises, hash, state } = raisesOf(rules, replay);
+  const end = await endScreen(rules, io, state);
+  const name = replayName(ask.level, ask.rider, ask.seed, ask.window);
+  const record = {
+    file: name, level: ask.level, rider: ask.rider, seed: ask.seed, window: ask.window, capRow: start.capRow,
+    dataHash: rules.data.hash, buildCommit: ask.buildCommit ?? '', steps: replay.steps, lengthSeconds: roundSecond(replay.steps, hz),
+    end: { ...replay.end }, endScreen: end.title, hash, checkpoints: again.checkpoints, barriers: raises,
+  };
+  return { name, replay, record };
+}
+
+/** One kept ride in a line: where it lies, how it ended, how many checkpoints it met again, how many barriers stood in it. */
+export function keptLine(record, folder) {
+  return `${folder}/${record.file}: ${record.level}, rider ${record.rider}, seed ${record.seed}, ${record.window} (cap row ${record.capRow}): ${record.end.route} at step ${record.steps} (${record.lengthSeconds} s, world tick ${record.end.tick}), the screen ${record.endScreen}; ${record.checkpoints} checkpoints equal from its file, end hash ${record.hash}; ${record.barriers.length === 0 ? 'no barrier stands in it' : `${record.barriers.length} barrier${record.barriers.length === 1 ? '' : 's'} stood in it`}`;
+}
+
+/**
+ * The record of a folder of kept rides after a run: the entries ridden now, and the earlier entries whose
+ * replay still lies in the folder and was not ridden again; by file name, in name order.
+ * @param {(object | null)[]} earlier the record's rides before this run (an entry that is no entry is dropped)
+ * @param {object[]} ridden the entries of this run
+ * @param {(file: string) => boolean} lies true for a file name that is in the folder
+ */
+export function ridesRecord(earlier, ridden, lies) {
+  const now = new Set(ridden.map((r) => r.file));
+  return [...earlier.filter((r) => r && typeof r.file === 'string' && !now.has(r.file) && lies(r.file)), ...ridden].sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
+}
+
+/** `--ride`: every level asked in every window asked, each ride kept as it ends. */
+async function rideLevels(a) {
+  const cfg = readJson(CONFIG);
+  const rules = await openRules();
+  try {
+    const bots = await rules.load(BOTS);
+    const ask = rideAsk(a, cfg, bots.everyLevel(rules.data), bots.RIDER_NAMES);
+    const hz = rules.data.stepHz;
+    const io = { read: (file) => readFileSync(at(file), 'utf8') };
+    const buildCommit = git('rev-parse', '--short', 'HEAD');
+    console.log(`judged: rides of ${ask.levels.join(', ')} outside the judged list, rider ${ask.rider}, seed ${ask.seed}, in ${ask.windows.join(', ')}, on data ${rules.data.hash.slice(0, 12)}, into ${ask.out}/ (nothing of ${FOLDER}/ or ${CONFIG} is written)`);
+    mkdirSync(at(ask.out), { recursive: true });
+    const recordFile = `${ask.out}/${RIDES_RECORD}`;
+    const ridden = [];
+    const write = () => {
+      const earlier = existsSync(at(recordFile)) ? readJson(recordFile).rides ?? [] : [];
+      writeFileSync(at(recordFile), `${JSON.stringify({ made: mt(), by: 'node tools/judged.mjs --ride', rides: ridesRecord(earlier, ridden, (file) => existsSync(at(ask.out, file))) }, null, 2)}\n`);
+    };
+    for (const level of ask.levels) {
+      for (const window of ask.windows) {
+        const began = process.hrtime.bigint();
+        const made = await rideKept(rules, cfg, io, { level, rider: ask.rider, seed: ask.seed, window, buildCommit });
+        writeFileSync(at(ask.out, made.name), `${JSON.stringify(made.replay)}\n`);
+        ridden.push(made.record);
+        // The record is written after every ride, so that a run that is stopped keeps what it rode.
+        write();
+        console.log(`judged:   ${keptLine(made.record, ask.out)}; ${(Number(process.hrtime.bigint() - began) / 1e9).toFixed(1)} s`);
+        for (const raise of made.record.barriers) console.log(`judged:     ${raiseWords(raise, hz)}`);
+      }
+    }
+    console.log(`judged: PASS  ${ridden.length} rides kept in ${ask.out}/ with ${recordFile}`);
+    return 0;
+  } finally {
+    await rules.close();
+  }
+}
+
+export const WORDS = { set: 'value', trial: 'value', seed: 'value', tries: 'value', check: 'alone', ride: 'value', rider: 'value', window: 'value', out: 'value' };
+/** The words that go with `--ride`: the rider, the windows, the seed and the folder. */
+const RIDE_WORDS = ['ride', 'rider', 'window', 'seed', 'out'];
 /** The words that go with `--check`: it alone (a check reads the repo's own config and replays, no trial's). */
 const CHECK_WORDS = { check: WORDS.check };
 
@@ -688,8 +817,15 @@ export async function main(a = args()) {
     if (more.length) throw new Error(`--check takes no other word, and --${more.join(', --')} was given: it reads the views of the config and the replays of the repo as they stand.`);
     return check();
   }
+  if (a.ride !== undefined) {
+    const more = Object.keys(a).filter((word) => word !== '_' && !RIDE_WORDS.includes(word));
+    if (more.length) throw new Error(`--ride goes with --${RIDE_WORDS.filter((w) => w !== 'ride').join(', --')} alone, and --${more.join(', --')} was given: it sets no view and reads nothing of the judged list.`);
+    return rideLevels(a);
+  }
+  const strays = ['rider', 'window', 'out'].filter((word) => a[word] !== undefined);
+  if (strays.length) throw new Error(`--${strays.join(', --')} go${strays.length === 1 ? 'es' : ''} with --ride alone.`);
   if (typeof a.set === 'string') return set(a);
-  throw new Error(`Usage: node tools/judged.mjs --set <unit>[,<unit>]|all [--trial <dir>] [--seed N] [--tries N] | --check   (units with a plan: ${Object.keys(PLAN).join(', ')})`);
+  throw new Error(`Usage: node tools/judged.mjs --set <unit>[,<unit>]|all [--trial <dir>] [--seed N] [--tries N] | --check | --ride <level>[,<level>] --rider <name> [--window <w>[,<w>]] [--seed N] [--out <dir>]   (units with a plan: ${Object.keys(PLAN).join(', ')})`);
 }
 
 if (process.argv[1] && at(process.argv[1]) === at('tools/judged.mjs')) {

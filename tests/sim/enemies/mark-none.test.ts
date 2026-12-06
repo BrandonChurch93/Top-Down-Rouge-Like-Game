@@ -104,8 +104,8 @@ const ELITES: Record<string, () => Seen[]> = {
   'Elite Shell Snap, elite Splitter': () => playHand('Elite Shell Snap, elite Splitter', wraith('elite')),
 };
 
-/** The elites' cards whose mark is a rectangle, and the family of each. */
-const RECTANGLES: Record<string, string> = { 'Crossing Pair, elite Pack Flanker': 'lane', 'Elite Shell Snap, elite Splitter': 'clamp' };
+/** The elites' cards whose mark is a rectangle, and the family of each (the Crossing Pair's lane is of way A: the contract's word chevrons, chevrons.test.ts). */
+const RECTANGLES: Record<string, string> = { 'Crossing Pair, elite Pack Flanker': 'chevrons', 'Elite Shell Snap, elite Splitter': 'clamp' };
 
 describe('a regular\'s strike paints no ground mark: mark kind none on its own blows (l.81, l.40)', () => {
   it('the data names the own blows of a regular that lay nothing, and each is played here', () => {

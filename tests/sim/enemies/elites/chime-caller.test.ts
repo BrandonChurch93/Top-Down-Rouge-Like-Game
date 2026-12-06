@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../../src/data/index';
 import type { DataId, Enemy, EnemyHit, Hazard } from '../../../../src/sim/contract/index';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
-import { beatsOf, cued, half, makeEliteBed, momentsOf, NEVER, prove, runOut, start } from './bed';
+import { beatsOf, cued, half, makeEliteBed, momentsOf, NEVER, prove, runOut, start, stepWhile } from './bed';
 import { ringPrintsAura } from './looks';
 import type { EliteBed } from './bed';
 
@@ -390,7 +390,7 @@ describe('the planted Chime-Staff (ENEMIES-elites.md l.540 to l.547; addendum 01
   it('a veteran\'s staff broken in the echo\'s tell: the echo is gone with no hurt and the recovery is the broken one', () => {
     const { bed, at, staff } = planted(true);
     const card = bed.cards[at]!;
-    while (!(bed.bag().act === 1 && bed.bag().st === 'tell')) bed.step();
+    stepWhile(bed, () => !(bed.bag().act === 1 && bed.bag().st === 'tell'), () => bed.step(), 'the echo\'s tell');
     expect(marks(bed).map((h) => h.own['form'])).toEqual(['cone']);
     const broke = bed.state.clock.tick;
     expect(strike(bed, staff, staff.maxHp)).toBe(staff.maxHp);
