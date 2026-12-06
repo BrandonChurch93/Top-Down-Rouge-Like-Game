@@ -185,4 +185,7 @@ export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number,
   return kept;
 }
 
-export const ironSnares: WeaponDef = { id: 'iron_snares', key: 'snares', prefix: 'w', tick };
+export const ironSnares: WeaponDef = {
+  id: 'iron_snares', key: 'snares', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'durationMult'],
+};

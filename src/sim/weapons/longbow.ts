@@ -109,4 +109,7 @@ function tick(f: Fire): void {
   f.own['quiver'] = quiver;
 }
 
-export const longbow: WeaponDef = { id: 'longbow', key: 'longbow', prefix: 'w', tick };
+export const longbow: WeaponDef = {
+  id: 'longbow', key: 'longbow', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'extraPierce', 'more.quiverHitShare'],
+};

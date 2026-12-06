@@ -53,6 +53,12 @@ export interface Fire {
   evolved: boolean;
 }
 
+/** A figure of build.derived by its key; a key of `more` by `more.<key>`. */
+export type Figure = Exclude<keyof Derived, 'more'> | `more.${string}`;
+
+/** The figures every weapon reads through this frame: the hit's damage and its crit (`hit`), the attack's rate (`periodS`). */
+export const FRAME_READS: readonly Figure[] = ['damageMult', 'attackRateMult', 'critChancePct'];
+
 /** One weapon: its ids and its tick. A fusion is one too (its settings are f_<key>_<stat>). */
 export interface WeaponDef {
   /** The data id of the slot's item. */
@@ -61,6 +67,14 @@ export interface WeaponDef {
   key: string;
   /** 'w' for a weapon, 'f' for a fusion. */
   prefix: 'w' | 'f';
+  /**
+   * What the weapon reads of build.derived: every figure it gets while it fires, through this frame, a helper
+   * of the folder or a kin weapon's file, in any of its forms. A list of names for the rules that must know
+   * it (the cards' relic no held weapon reads, src/sim/cards/unread.ts): no number, nothing of the state,
+   * nothing hashed. Held to a measure and to the files' text by tests/sim/weapons/reads.test.ts: a weapon
+   * that comes to read a figure, or stops, turns that test red with the row to change.
+   */
+  reads: readonly Figure[];
   /** Step 7 for this weapon: its timers, its aim, its shapes, its hits (through `hit`), its statuses. */
   tick(f: Fire): void;
   /**

@@ -38,4 +38,7 @@ function tick(f: Fire): void {
   f.own['blasts'] = burst(f, blasts, radius, row(f, 'blast_damage'), row(f, 'push_L'), true);
 }
 
-export const cometFlail: WeaponDef = { id: 'comet_flail', key: 'comet', prefix: 'f', tick };
+export const cometFlail: WeaponDef = {
+  id: 'comet_flail', key: 'comet', prefix: 'f', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult'],
+};

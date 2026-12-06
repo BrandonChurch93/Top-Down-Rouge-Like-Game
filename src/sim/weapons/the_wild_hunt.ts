@@ -184,4 +184,7 @@ function tick(f: Fire): void {
   f.own['quiver'] = quiver;
 }
 
-export const theWildHunt: WeaponDef = { id: 'the_wild_hunt', key: 'wildhunt', prefix: 'f', tick };
+export const theWildHunt: WeaponDef = {
+  id: 'the_wild_hunt', key: 'wildhunt', prefix: 'f', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'extraPierce', 'more.quiverHitShare'],
+};
