@@ -499,7 +499,11 @@ function totalText(total: number): string {
 function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: Pick<LayoutFile, 'shape' | 'text_scale'>, like: LayoutFile | null): void {
   const end = state.run.end;
   if (end === null) return;
-  setText(named(elements, 'stat TIME value'), clockText(state.clock.wave));
+  // TIME is the ride's own length, on Victory and Defeat alike (the lead's ruling of Dec 6, 2026, 7:25 AM MT, (b);
+  // game-plan/SCREENS-run.md l.806: "`16:59` total run time ... with a `119 s` lord fight"; LR68): the tick of
+  // the ride's end, not the wave clock, which stands still through a boss's warning and fight
+  // (src/sim/contract/types.ts, Clock). A tick under a hand, a chest or Pause is none, by the rules' own count.
+  setText(named(elements, 'stat TIME value'), clockText(end.tick));
   setText(named(elements, 'stat KILLS value'), count(end.kills));
   setText(named(elements, 'stat LEVEL value'), count(end.runLevel));
   // Each stat's value has the room of its own words (roomForStat).
