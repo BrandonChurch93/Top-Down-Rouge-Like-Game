@@ -126,7 +126,8 @@ interface Lines { readonly pale: number; readonly surround: number }
  * (GAME-PLAN-settings.md l.103): the edge and its fill stand at the last of the data's steps the tell has
  * reached (numbers.ts, chevronStep). `head`: the strike lays the core on the head's wedge alone (numbers.ts,
  * SWEEP.asHead). `stripe`: the share of their strength a beam's stripe and its surround are laid at in the
- * tell: 1, but under one of the two softer looks asked by name for a sheet (numbers.ts, SWEEP.stripeOf).
+ * tell: the share of the look the game wears (numbers.ts, SWEEP.stripeInGame), or of a look asked by name
+ * for a sheet (SWEEP.stripeOf).
  */
 export interface SweepAsk { readonly turn: 1 | -1; readonly filled: boolean; readonly stepped: boolean; readonly beam: boolean; readonly head: boolean; readonly stripe: number }
 
@@ -148,7 +149,7 @@ export function sweepAsk(mark: string | undefined, stepped: boolean): SweepAsk |
   let filled: boolean = SWEEP.filled;
   let beam = false;
   let head = false;
-  let stripe = 1;
+  let stripe: number = SWEEP.stripeOf[SWEEP.stripeInGame];
   for (const part of rest) {
     if (part === SWEEP.asAgainst) turn = -1;
     else if (part === SWEEP.asBeam) beam = true;
@@ -157,6 +158,7 @@ export function sweepAsk(mark: string | undefined, stepped: boolean): SweepAsk |
     else if (part === SWEEP.asFilled) filled = true;
     else if (part === SWEEP.asSoft) stripe = SWEEP.stripeOf.soft;
     else if (part === SWEEP.asSofter) stripe = SWEEP.stripeOf.softer;
+    else if (part === SWEEP.asFull) stripe = SWEEP.stripeOf.full;
     else return null;
   }
   return { turn, filled, stepped, beam, head, stripe };

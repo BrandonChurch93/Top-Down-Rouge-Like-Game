@@ -12,8 +12,8 @@ import type { WorldItem, WorldPainter } from '../../../contracts/world';
 import { ORDER_NOTCH, REDUCE_MOTION_BIT, SWEEP } from '../numbers';
 import { overOwnMark } from './own-mark';
 
-/** The looks a sheet asks by name: of a swept edge `bare` or `filled`; of a beam's stripe `soft` or `softer` (numbers.ts, SWEEP.stripeOf). */
-export type SweepLook = 'bare' | 'filled' | 'soft' | 'softer';
+/** The looks a sheet asks by name: of a swept edge `bare` or `filled`; of a beam's stripe `full`, `soft` or `softer` (numbers.ts, SWEEP.stripeOf). */
+export type SweepLook = 'bare' | 'filled' | 'full' | 'soft' | 'softer';
 
 let word: string | null = null;
 /** The cone's whole angle, where its strike is handed as the whole fan with the part crossed beside it; else 0. */
@@ -93,9 +93,10 @@ export function sweepsOver(turn: 1 | -1 | null, look?: SweepLook, more: { full?:
   const parts: string[] = [SWEEP.word];
   if (turn === -1) parts.push(SWEEP.asAgainst);
   if (beam) {
-    // A beam's word, and after it the look of its stripe where one of the two softer is asked (any other: the game's, full strength).
+    // A beam's word, and after it the look of its stripe where one is asked by name (any other: the game's, numbers.ts, SWEEP.stripeInGame).
     parts.push(SWEEP.asBeam);
-    if (look === 'soft') parts.push(SWEEP.asSoft);
+    if (look === 'full') parts.push(SWEEP.asFull);
+    else if (look === 'soft') parts.push(SWEEP.asSoft);
     else if (look === 'softer') parts.push(SWEEP.asSofter);
   } else if (look === 'bare') parts.push(SWEEP.asBare);
   else if (look === 'filled') parts.push(SWEEP.asFilled);

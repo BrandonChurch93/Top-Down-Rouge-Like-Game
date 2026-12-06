@@ -1229,22 +1229,34 @@ export function trackGhost(land?: string): number {
 //     and its surround lose their strength evenly, to none at the tell's end, where no edge is laid; the
 //     fill is not touched. With Reduce Motion the edge stands at the data's steps, the last of them at the
 //     share where the fade begins, so at full strength. To undo: take `fadeOf` and its lines of sweep.ts out.
+//   `stripeInGame`, `asFull`: THE LOOK OF THE GAME FOR THE TELL OF EVERY BEAM (the lead's ruling of Dec 6,
+//     2026, 2:14 PM MT, after his look at the four sheets of MARKS 71: "(1) SOFTER, 0.3: YES. At 0.6 the
+//     stripe still outshouts the live beam on the darkest floor (your figures, 20.4 against 15.2 in colour);
+//     at 0.3 the live beam is the strongest thing in the fan on both floors and the stripe is still found by
+//     its line. (2) the surround lowered with the stripe: YES. (3) the darkest floor judged by colour: YES;
+//     the pale rim of the live beam carries the light. BUILD IT as the look of the game for the tell of every
+//     beam (no word of a builder needed)"). `stripeInGame` names the look a beam's tell wears under the
+//     beam's word alone: `softer`. THE ONE NAME: set to `full`, and the stripe and its surround are at
+//     their whole strength again (the look of before, the plan's GAME-PLAN-settings.md l.137 "Every pale
+//     line is `Bright interior motion` at full strength, with the dark surround", which this ruling moves
+//     for a beam's stripe alone). `asFull` asks that look by name, for a sheet's "before"; no builder
+//     writes it. The strike is not touched.
 //   `asSoft`, `asSofter`, `stripeOf`: THE STRIPE OF A BEAM'S TELL AT TWO LOWER STRENGTHS, FOR A SHEET (the
 //     lead's look at MARKS 65, Dec 6, 2026, 12:03 PM MT: "the live beam must be the strongest thing in the
 //     fan from its first step; on your sheet the tell s bright edge outshouts it. On the BUILT sheet show
 //     today beside the edge at two lower strengths; the beam is not brightened beyond its bound"). Two looks
 //     asked by name after the beam's word, as `bare` and `filled` are asked of a swept edge: no builder
-//     writes them and the game's look is not moved (the beam's word alone: full strength, as `asBeam` above).
+//     writes them (the beam's word alone wears the look `stripeInGame` names, above).
 //     With one of them the stripe AND its dark surround are laid at that share of their strength (the two
 //     together, as `fadeOf` lowers an edge's: a surround at full strength about a faint stripe would itself
 //     be the strongest line in the fan). The strike is not touched.
-//     PICK of the two shares (no line gives them; mine until the lead has looked): STATED, a tool's figures
+//     PICK of the two shares (no line gives them; the lead looked and took `softer`, above): STATED, a tool's figures
 //     of four stills of today on the dev page (software drawing), the difference in colour (CIE76) from the
 //     fan's wash beside it: the stripe at full strength 26.1 on the palest floor (land 5) and 43.0 on the
 //     darkest (land 2), the live beam 17.3 and 15.2. If the difference falls evenly with the strength, the
 //     stripe stands under the beam on the palest floor below 0.66 and on the darkest below 0.35: `soft` is
 //     under the first alone, `softer` under both. What they are on drawn pictures is the sheet's to say.
-//     To undo: take the three names and their lines of sweep.ts and paint.ts out.
+//     To undo: `stripeInGame` to `full`; to take it out, the five names and their lines of sweep.ts and paint.ts.
 export const SWEEP = {
   word: 'sweep',
   asAgainst: 'against',
@@ -1254,7 +1266,9 @@ export const SWEEP = {
   asHead: 'head',
   asSoft: 'soft',
   asSofter: 'softer',
-  stripeOf: { soft: 0.6, softer: 0.3 },
+  asFull: 'full',
+  stripeOf: { full: 1, soft: 0.6, softer: 0.3 },
+  stripeInGame: 'softer' as 'full' | 'soft' | 'softer',
   filled: true as boolean,
   sliceRad: Math.PI / 48,
   hideOf: 0.6,

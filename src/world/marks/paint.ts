@@ -868,7 +868,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     // cannot hold it, the crescent as every cone without the word wears it.
     if (sweep && sweep.beam) {
       // A beam (sweep.ts): its stripe in the edge's place and no fill; in the strike the core on the beam alone.
-      // The tell's stripe and its surround at the share of their strength the look asks (numbers.ts, SWEEP.stripeOf): 1 in the game.
+      // The tell's stripe and its surround at the share of their strength the look asks (numbers.ts, SWEEP.stripeOf; in the game, SWEEP.stripeInGame).
       const stripe = live || sweep.ask.stripe === 1 ? { dark, pale } : faded(sweep.ask.stripe);
       if (live ? sweep.beam.angle !== null && beamStrike(card, sweep.beam.angle, core, sweep.beam.wide, pale, w) : beamFront(card, p, stripe.dark, stripe.pale, w, sweep.ask, sweep.beam.wide)) return;
     } else if (sweep && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask, pale) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask, faded))) return;

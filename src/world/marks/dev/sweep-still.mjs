@@ -36,7 +36,8 @@
 // With --set stripe (a beam's cone: --cards F1; the lead's bound of Dec 6, 2026, 12:03 PM MT: "show today
 // beside the edge at two lower strengths"):
 //   floor          no mark at all
-//   today-NN       the tell NN hundredths run (50, 100), the stripe as the game lays it (full strength)
+//   today-NN       the tell NN hundredths run (50, 100), the stripe as the game lays it (numbers.ts, SWEEP.stripeInGame: the softer look, since the lead's ruling of 2:14 PM MT that day)
+//   full-NN        the same tick, the stripe and its surround at full strength, by name: the look of before
 //   soft-NN        the same tick, the stripe and its surround at the first lower strength (numbers.ts, SWEEP.stripeOf)
 //   softer-NN      the same tick, at the second
 //   strike-NN      the strike NN hundredths run (0, 50): the live beam, which no look of the stripe touches
@@ -95,6 +96,7 @@ if (SET === 'sheet') {
 if (SET === 'stripe') {
   for (const pc of [50, 100]) {
     SHOTS.push([`today-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', lord: true }]);
+    SHOTS.push([`full-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'full', lord: true }]);
     SHOTS.push([`soft-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'soft', lord: true }]);
     SHOTS.push([`softer-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'softer', lord: true }]);
   }

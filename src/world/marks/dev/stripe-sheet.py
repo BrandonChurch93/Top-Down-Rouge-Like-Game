@@ -4,12 +4,17 @@ the tell s bright edge outshouts it. On the BUILT sheet show today beside the ed
 the beam is not brightened beyond its bound"): F1 Boreal Sweep hand-set on the dev page (dev/sweep-lay.ts),
 drawn at the game's own size, nothing made larger. Two rows a sheet:
 
-    half run:  the tell today | at the first lower strength | at the second | the strike half run (the live beam on the same line)
-    the turn:  the tell's last step today | first lower | second lower    | the strike's first tick
+    half run:  the tell at full strength | at the first lower strength | at the second | the strike half run (the live beam on the same line)
+    the turn:  the tell's last step at full strength | first lower | second lower | the strike's first tick
+
+SINCE THE LEAD'S RULING of Dec 6, 2026, 2:14 PM MT ("(1) SOFTER, 0.3: YES ... BUILD IT as the look of the game
+for the tell of every beam") the second lower strength is the look of the game: the first column is the look
+of before, asked by name (`full-NN`), and the sheet REFUSES TO BE WRITTEN unless the still of the beam's word
+alone (`today-NN`) is the still of `softer-NN` pixel for pixel.
 
     python3 stripe-sheet.py --window <wide|phoneUpright> --land <LA5|LA2> --stills <dir> --out <file.png>
 
-A sheet a land and a window. `--stills` holds <land>-<window>-F1-{floor,today-NN,soft-NN,softer-NN,strike-NN}.png
+A sheet a land and a window. `--stills` holds <land>-<window>-F1-{floor,today-NN,full-NN,soft-NN,softer-NN,strike-NN}.png
 and FACTS.json (dev/sweep-still.mjs --set stripe --cards F1).
 PROVED before the sheet is written: every two pictures it holds differ (rows.py, refuse_equal).
 READ FROM THE DRAWN PICTURES and said under each (a tool's figures, STATED): along the middle line of the
@@ -60,16 +65,21 @@ def main():
         return np.array(Image.open(f'{a.stills}/{a.land}-{a.window}-F1-{shot}.png').convert('RGB'))
 
     floor = still('floor')
-    names = ['today-50', 'soft-50', 'softer-50', 'strike-50', 'today-100', 'soft-100', 'softer-100', 'strike-00']
+    names = ['full-50', 'soft-50', 'softer-50', 'strike-50', 'full-100', 'soft-100', 'softer-100', 'strike-00']
     shots = {k: still(k) for k in names}
-    f0 = facts['today-50']
+    # The look of the game is the second lower strength: the beam's word alone draws the very picture.
+    for nn in ('50', '100'):
+        if not np.array_equal(still(f'today-{nn}'), shots[f'softer-{nn}']):
+            sys.exit(f'stripe sheet: {a.land} {a.window}: the still of the beam\'s word alone (today-{nn}) is not the still of softer-{nn}: the look of the game is not the one the lead took')
+        print(f'stripe sheet: {a.land} {a.window}: today-{nn} is softer-{nn} pixel for pixel')
+    f0 = facts['full-50']
     apex = np.array([f0['apex']['x'], f0['apex']['y']])
     ends = {k: np.array([f0[k]['x'], f0[k]['y']]) for k in ('mid', 'enters', 'leaves')}
     wide = f0['beamWide'] * f0['pxPerL']
     # Which line each picture's stripe or beam lies on: half run the fan's middle; the tell's last step the
     # far side; the strike's first tick the entering side.
     line = {k: 'mid' for k in names[:4]}
-    line.update({'today-100': 'leaves', 'soft-100': 'leaves', 'softer-100': 'leaves', 'strike-00': 'enters'})
+    line.update({'full-100': 'leaves', 'soft-100': 'leaves', 'softer-100': 'leaves', 'strike-00': 'enters'})
 
     def read(shot):
         """The middle colours on the line and beside it (toward the fan's middle), where both lie in the window."""
@@ -109,15 +119,15 @@ def main():
     cut = lambda k: Image.fromarray(shots[k][y0:y1, x0:x1])
     grid = [
         [
-            (cut('today-50'), f'{said}. THE TELL HALF RUN, TODAY: the stripe at full strength. ' + figures('today-50', 'stripe')),
+            (cut('full-50'), f'{said}. THE TELL HALF RUN, BEFORE: the stripe at full strength, asked by name. ' + figures('full-50', 'stripe')),
             (cut('soft-50'), 'the same tick, the stripe and its surround at THE FIRST LOWER STRENGTH. ' + figures('soft-50', 'stripe')),
-            (cut('softer-50'), 'the same tick, at THE SECOND LOWER STRENGTH. ' + figures('softer-50', 'stripe')),
+            (cut('softer-50'), 'the same tick, at THE SECOND LOWER STRENGTH: THE LOOK OF THE GAME (the beam\'s word alone draws this very picture). ' + figures('softer-50', 'stripe')),
             (cut('strike-50'), 'THE STRIKE HALF RUN: the live beam on the same line (no look of the stripe touches it). ' + figures('strike-50', 'live beam')),
         ],
         [
-            (cut('today-100'), f'{said}. THE TELL\'S LAST STEP, TODAY (the stripe on the far side). ' + figures('today-100', 'stripe')),
+            (cut('full-100'), f'{said}. THE TELL\'S LAST STEP, BEFORE, at full strength (the stripe on the far side). ' + figures('full-100', 'stripe')),
             (cut('soft-100'), 'the same tick, the first lower strength. ' + figures('soft-100', 'stripe')),
-            (cut('softer-100'), 'the same tick, the second lower strength. ' + figures('softer-100', 'stripe')),
+            (cut('softer-100'), 'the same tick, the second lower strength: the look of the game. ' + figures('softer-100', 'stripe')),
             (cut('strike-00'), 'THE STRIKE\'S FIRST TICK, the next picture a player sees (the beam on the entering side; the rim accent\'s one tick). ' + figures('strike-00', 'live beam')),
         ],
     ]
@@ -126,7 +136,7 @@ def main():
     for k in names:
         r = got[k]
         print(f'stripe sheet: {a.land} {a.window} {k}: ' + ('not read' if r is None else f'on {np.round(r["on"]).astype(int).tolist()} beside {np.round(r["beside"]).astype(int).tolist()} light {r["light"]:.1f} colour {r["colour"]:.1f}'))
-    rows(grid, a.out, f'THE STRIPE OF A BEAM\'S TELL (F1 Boreal Sweep) TODAY AND AT TWO LOWER STRENGTHS, BESIDE THE LIVE BEAM, {a.window}, at the game\'s own size (nothing made larger): hand-set on the dev page, drawn in software (SwiftShader); a real GPU is UNKNOWN. Every two pictures proved different before this sheet was written. The figures are this tool\'s, read from the drawn pictures: STATED.')
+    rows(grid, a.out, f'THE STRIPE OF A BEAM\'S TELL (F1 Boreal Sweep) AT FULL STRENGTH (BEFORE) AND AT TWO LOWER STRENGTHS (THE SECOND IS THE LOOK OF THE GAME), BESIDE THE LIVE BEAM, {a.window}, at the game\'s own size (nothing made larger): hand-set on the dev page, drawn in software (SwiftShader); a real GPU is UNKNOWN. Every two pictures proved different before this sheet was written. The figures are this tool\'s, read from the drawn pictures: STATED.')
     im = Image.open(a.out)
     print(f'stripe sheet: {a.out} {im.width}x{im.height}')
 

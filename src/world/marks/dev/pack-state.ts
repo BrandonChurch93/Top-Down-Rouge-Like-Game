@@ -193,12 +193,12 @@ export interface Asked {
    * `marks` 'tell' at the `share` of its tell run, or 'live': its strike with `spent` of the strike's time
    * run, the fan the rules hold live then). `edge`, read by the page and not the state (dev/sweep-hand.ts):
    * the look of the swept edge the page hands the cone in its tell, `bare` or `filled`; left out, the lever's.
-   * Of a beam's cone: the look of its stripe, `soft` or `softer` (numbers.ts, SWEEP.stripeOf); any other, the game's.
+   * Of a beam's cone: the look of its stripe, `full`, `soft` or `softer` (numbers.ts, SWEEP.stripeOf); any other, the game's.
    * With `word` false the cone is handed as the game hands it today (the crescent; with a hole, the fill from
    * the hole outward).
    */
   sweep?: SweepWhich;
-  edge?: 'bare' | 'filled' | 'soft' | 'softer';
+  edge?: 'bare' | 'filled' | 'full' | 'soft' | 'softer';
   /**
    * Of the lay `sweep`: `lord` true, the lord whose cone it is stands with his front foot at the apex
    * (dev/sweep-lay.ts, layLord). Read by the page and not the state (dev/sweep-hand.ts): `part` true, the
