@@ -2,6 +2,26 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 9:06 AM MT: DV-T53a, a test alone (no data moves): what fills a blank, against the value the plan names as its longest. And my own list on the joined head trial/t52.
+
+ON trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06 (detached, run alone, 8:56:33 to 8:59:24 AM), MEASURED: `npm run data` 0 (233 node tests pass, 0 settings differ, data set de035cc1..., src/data untouched by the run); data:check 0; plan-values 0; touch-wordings 0; tsc 0; tests/data + quick list 76 files, 358 passed, 0 failed, 0 skipped; build 0; the readers of my words (tests/ui/fit, fit-measure, doorways/app-wordings, sound/plan-budget, tests/tools) 33 files, 652 passed, 0 failed, 1 skipped. No red. My files on that head equal 9246b39c. No addendum after 041. Mailed to the lead at 9:00 AM.
+
+WHY THE NEW TEST. The plan's check (game-plan/model/check_text.py, `fill` and `fits`) fits every string with each blank at the ONE value the table of blanks names as its longest, by a count of letters. At 7:52 AM my test of the mount's row met a fill with a letter more than the named longest of `{element}`. No test held that the names of the data stay inside what the plan fitted. `tests/data/blank-fills.test.ts` (4 clauses) now does, for 24 blanks whose fills are names of the data:
+- each family is read from its own place in the data, and the plan's named longest is one of it (so the family is the blank's own);
+- every string of the plan that fits its Room at the named longest fits it with every fill of the family, by the plan's own model (the line of the length model is read from game-plan/GAME-PLAN-text.md, not typed);
+- the two parents of a fusion (`{weapon_a}`, `{weapon_b}`) are filled as the pairs the table of fusions holds;
+- the blanks it does not hold are named: `{class}`, `{class_caps}`, `{upgrade}`, and every blank whose longest holds a digit.
+
+WHAT IT FOUND. NO STRING BREAKS (MEASURED: the test is green). STATED, a figure of my own probe (a printed count, taken out again; the test holds the fit, not this count): 2,544 fills judged in a string; two fills have more letters than the named longest: `{element}` (the plan's row itself says its longest was changed on Nov 30 under LR327) and `{attack}` (one attack's name has 24 letters against the named 23). Both still fit every string that holds them.
+
+A FAULT OF MY OWN FIRST DRAFT, said so it is not met twice: the draft filled one parent of a fusion with every weapon and went red on `menu.codex.recipe_fuse` with a pair the game never shows (a SHORTER second name wrapped worse: the model breaks no word). That was the test's fault, not the plan's; the parents are now filled as real pairs. The lesson stands for the screens: by the model a shorter fill can need a line more than the longest.
+
+SENSITIVITY, MEASURED: with a 60-letter fill put into one family by hand the third clause fails and names the string, its file, line and Room (9:03:58 AM); the hand's change was taken out and the test is green again.
+
+MEASURED, alone, on agent/data-views with this test (9:04:10 to 9:05:53 AM): data:check 0, plan-values 0, tsc 0; tests/data + quick list 77 files, 362 passed, 0 failed, 0 skipped; build 0; `npm run data` 0 (233 pass, 0 differ, the same hash de035cc1...). NOT RUN: whole npm test; any ride. The branch holds main fe55e8f6, not the joined head (I merge main at T52's landing).
+
+NOT DONE: the class words and `{upgrade}` have no family here; the fit at real widths is the screens'. No pick in this rev.
+
 ## Dec 6, 2026, 7:57 AM MT: T52 HAND-IN, ONE COMMIT OVER eacd2e13: two words of the first minute (the lead's order of 7:48 AM MT). THE DATA SET MOVES ONCE MORE: d10f76ef becomes de035cc1.
 
 THE DATA SET: d10f76ef16d645f4412a596d6cdf10920dc55c6f5ce935c3576368d5e41b5135 (eacd2e13) becomes de035cc18080cfb57d9adc65008cc0a5c0430f35b69ea288c248c359568ff364. MEASURED. Moved: `src/data/text.json` (one string's words changed, one string added: 812 to 813 strings), `src/data/text.ts`, `src/data/provenance/text.json`, `src/data/MANIFEST.json`. No setting moved (1,350, 0 differing), no shape or kind of an entry, no export.
