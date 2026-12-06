@@ -5,6 +5,19 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 55: LEVEL UP, THE POP-UP OF THE FOUR ROUND TOOLS, A FIRST SHEET: A SHEET ONLY, NOTHING CUT (written 3:32 AM MT, Dec 6, 2026); HOLDS MAIN 054cb0eab64119687111e5304adfd9751b198574 (NOT the landed 06f459f6: no merge in this rev); a child of the handed-in KIT 54 9152b82a
+
+FIRST: no test of `npm test` holds the base's table; nothing of the pack, the register or a layout moved in this rev; its `--check` was NOT run again for this rev.
+
+- THE ORDER (the lead, Dec 6, 1:37 AM MT: ONE sheet, the upright phone and the computer; Reroll, Banish, a used-up Hold; my list of faults).
+- WHAT IT IS: `assets-src/ui-kit/proof_levelup_toolpop.py` and the sheet `assets-src/ui-kit/proof/Dusk Knight - Level Up pop-up of the round tools, not approved, nothing cut, main 054cb0ea - 3016x2629.webp` (1,911,886 B). Six stills by the game's own painter (`tests/world/kit/stills.mjs --trial --lay`), over option E's hand, without the two numbers of the made-up field.
+- MEASURED by the script before the sheet was written: 6 pairs of stills proven different, none equal.
+- THE FIGURES (the script's of its own lay, pt, STATED): the sheet 345.0 x 168.0 at x 24.0, y 551.3 on the upright phone (24.0 pt at each side), 345.0 x 174.0 at x 263.6, y 215.5 on the computer; the help lines 246.3 (Reroll), 274.9 (Banish) and 188.8 (Hold) pt in a room of 313.0: one line each; buttons 148.7 x 48.0; the sheet's lower edge 15.3 and 15.6 pt over the top of the tools' count badges (the planner: 16).
+- MY FAULTS (on the sheet, worst first): 1 the kit's one pointer is the dark tooltip's and reads as a foreign piece under parchment; 2 two kinds of pop-up over one hand (this parchment sheet, then today's dark Banish confirm); 3 Banish is four presses and two pop-ups; 4 CHOOSE A CARD stands twice and says nothing of the tool, and "Used this run" reads as a cost; 5 THE FOCUS IS NOT SEEN on a gold button over parchment, and "Enter" stands under a dead button; 6 the sheet covers the hand's lowest row (upright) and the middle of all three cards (computer); 7 the three lines are close and the buttons' words are 13 pt where the kit's prompts carry 14 to 19.5.
+- WHAT OF THE PLANNER'S SIZES THE KIT DOES NOT HOLD (on the sheet, seven): the scrim of 62 percent (the kit: 45, 60, 75); the cost line's rgb 118,58,6 (no ink of the kit; the painter takes no colour of an element's own, so the kit's soft ink stands in); key caps of 11 pt (the kit's are 16); button words of 13 pt; a title of 16 pt in ink; a lit ring for a round tool (the medallion ring stands in); 16 pt over the badges.
+- NOT DRAWN: Skip; the pick step; the Banish confirm; Text 125 and 150; the phone held sideways and the iPad; the motion; the 350 ms guard.
+- NOT RUN for this rev: the kit's list, the 20 checks, tsc, marks, the whole `npm test`, `npm run build`. No TypeScript, no test, no pack, no register row and no layout moved. RUN: the script's `make`, the stills tool (two at a time, niced), the script's `sheet`.
+
 ## KIT 54: LEVEL UP, OPTION E WITH THE MOUNT'S CHANGE SAID IN FULL, ON THE TWO PHONES: A SHEET ONLY, NOTHING CUT (written 3:28 AM MT, Dec 6, 2026); HOLDS MAIN 054cb0eab64119687111e5304adfd9751b198574; a child of the handed-in cf02adf9
 
 FIRST: no test of `npm test` holds the base's table; nothing of the pack, the register or a layout moved in this rev, so the table stands as KIT 53 made it; its `--check` was NOT run again for this rev.

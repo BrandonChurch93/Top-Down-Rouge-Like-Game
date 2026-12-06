@@ -1605,6 +1605,15 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 55: LEVEL UP, THE POP-UP OF THE FOUR ROUND TOOLS, A FIRST SHEET (upright phone and computer); nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+No take, no call. A LOOK (the lead's order of Dec 6, 2026, 1:37 AM MT, on the planner's detail: the planning chat's file of 1:29 AM, section 1, and the lead's four rulings at its end; Brandon's words of 12:16 AM: "when you click on those we should get like a modal pop-up or something that explains what it actually does").
+
+- `proof_levelup_toolpop.py`: the pop-up laid in the kit's own pieces over option E's hand (card.frame.default, button.iron, button.gold, button.disabled, ring.medallion, tooltip.pointer, key.wide, KIT 50's working round tool), drawn by the game's own painter through the stills tool; Reroll, Banish and a used-up Hold. The planner's sizes stand where the script says so; what is the kit builder's own is marked MINE in its head. It takes the pieces named "damage number ..." out of every lay, PROVES that every two stills of a window differ before the sheet is written, and prints the count.
+- The sheet (assets-src/ui-kit/proof/, WebP lossless): `Dusk Knight - Level Up pop-up of the round tools, not approved, nothing cut, main 054cb0ea - 3016x2629.webp` (1,911,886 B).
+
+NOT APPROVED, NOTHING CUT.
+
 ## KIT 54: LEVEL UP, OPTION E WITH THE MOUNT'S CHANGE SAID IN FULL, ON THE TWO PHONES; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
 
 No take, no call. A LOOK (the lead's order of Dec 6, 2026, 2:11 AM MT: "E WITH THE MOUNT'S CHANGE SAID IN FULL, both phones, same hand and worst hand, the game's own words, by the same rule of fit ... at Text 100 and 125"; and of 3:02 AM MT: the drawing "is made without the two numbers (hide the pieces in your script; say so on the sheet's foot)").
