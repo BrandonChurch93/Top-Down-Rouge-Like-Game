@@ -44,8 +44,16 @@ export type InputBody =
    * the pointer gone): absent is the one way to say none. Which side a pointer or a stick tells, after the
    * device's own settings and its dead zone, is the page's; the page sends it only while one of the two
    * options is on. The rules read no option for it. The loop stores it in state.rider.faceTold.
+   * T51 (kit/addenda/036, rule 5: "the told facing becomes a direction (the pointer's bearing from the
+   * knight, the right stick's own bearing)"): beside its side the input may carry a bearing, `x` and `y`,
+   * whole numbers on the grid of STEER_GRID as `steer` holds them, y down the screen: the pointer's place
+   * from the knight on the ground or the stick's own lean, of any length but nought. The loop stores it
+   * over its length in state.rider.faceToldDir (setFaceTold of state.ts). A bearing with no side tells
+   * nothing; a side with no bearing, with one part alone or with a bearing of no length tells the side
+   * alone, as before the keys. How coarse the page makes the bearing is the page's: it is logged at each
+   * change, as the stick is.
    */
-  | { type: 'face'; side?: 1 | -1 }
+  | { type: 'face'; side?: 1 | -1; x?: number; y?: number }
   /** A card picked by its visible position, from 0. */
   | { type: 'pick'; position: number }
   | { type: 'reroll' }

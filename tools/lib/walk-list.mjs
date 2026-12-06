@@ -146,6 +146,85 @@ export function walkSteps(composed, family, textPcts, only = null, notInPlan = [
   return { steps, absent, empty };
 }
 
+/** The layout file a still is of, as src/ui/layouts.ts names it (layoutPath): the file the page lays for the family at the text size. */
+export function layoutFile(screen, moment, family, textPct, names, dir = LAYOUTS) {
+  return `${dir}/${screen}/${moment}_${family}${textPct === names.textPcts[0] ? '' : `_t${textPct}`}.json`;
+}
+
+/**
+ * The kinds of a made-up state a still of the walk can hold, as its record and its page say them (the lead's
+ * ruling of Dec 6, 2026, 2:22 AM MT: "every line of stills in walk.json and every caption of the walk's page
+ * says madeUp with its kinds READ FROM THE LAYOUT FILE (values not modelled; placeholder art; stand-in field;
+ * not in the plan)"). Each is read, never judged from the picture:
+ *   values      a note of the file's `notes` begins with the composers' own words (FIXTURE_NOTE);
+ *   art         an element's name begins with the composers' word for art that is owed (PLACEHOLDER);
+ *   field       an element's name begins as the composers name the tiles that stand for the live field (FIELD_STAND_IN);
+ *   dash        a value of an element's `vars` is the dash the binders write where no value stands (DASH);
+ *   plan        the moment is named by neither of the plan's two lists for its screen (NOT_IN_PLAN's row).
+ * PICK (the mapper's row O1725 of OWED rev 143, Dec 6, 2026; game-plan names no fifth kind): `dash` is the
+ * capture's own, for a file that holds a dash and no note (the Bestiary's count pill, the achievements' bars).
+ * A file with none of them gives an empty list: its still is a fixed moment all the same.
+ */
+export const MADE_UP = Object.freeze({ values: 'values not modelled', art: 'placeholder art', field: 'stand-in field', dash: 'a dash for a value', plan: 'not in the plan' });
+export const FIXTURE_NOTE = 'Layout fixture: values not modelled';
+export const PLACEHOLDER = /^placeholder/i;
+export const FIELD_STAND_IN = 'the field (stand-in';
+/** The dash of src/ui/bind.ts (NO_VALUE), held equal to it by tests/capture/walk-made-up.test.ts. */
+export const DASH = '\u2013';
+
+/** Every element of a layout, at any depth: an element's lists of elements are walked whatever their key. */
+function eachElement(elements, see) {
+  for (const element of Array.isArray(elements) ? elements : []) {
+    if (element === null || typeof element !== 'object') continue;
+    see(element);
+    for (const value of Object.values(element)) if (Array.isArray(value) && value.some((v) => v !== null && typeof v === 'object' && !Array.isArray(v))) eachElement(value, see);
+  }
+}
+
+/**
+ * The made-up kinds a layout holds, in MADE_UP's order.
+ * @param {{ notes?: unknown, elements?: unknown }} layout a layout file, read
+ * @param {boolean} [notInPlan] whether the plan's lists do not name its moment
+ */
+export function madeUpOf(layout, notInPlan = false) {
+  const found = new Set();
+  if (Array.isArray(layout?.notes) && layout.notes.some((n) => typeof n === 'string' && n.startsWith(FIXTURE_NOTE))) found.add('values');
+  eachElement(layout?.elements, (element) => {
+    if (typeof element.name === 'string') {
+      if (PLACEHOLDER.test(element.name)) found.add('art');
+      if (element.name.startsWith(FIELD_STAND_IN)) found.add('field');
+    }
+    if (element.vars !== null && typeof element.vars === 'object' && Object.values(element.vars).includes(DASH)) found.add('dash');
+  });
+  if (notInPlan) found.add('plan');
+  return Object.keys(MADE_UP).filter((kind) => found.has(kind)).map((kind) => MADE_UP[kind]);
+}
+
+/** The made-up kinds of a layout file of the tree (a path from the repo's root). */
+export function madeUpKinds(file, notInPlan = false) {
+  return madeUpOf(readJson(file), notInPlan);
+}
+
+/**
+ * The one word over all the stills of a walk, from what the page said of each (`fixed`: whether the screen
+ * stood as a fixed moment, src/app/core.ts, when its picture was kept). No still of a walk is a ride: the
+ * walk opens a screen from outside and never steps a run.
+ * @param {{ screen: string, moment: string, fixed?: boolean | null }[]} stills
+ */
+export function stillsWord(stills) {
+  const live = [...new Set(stills.filter((s) => s.fixed === false).map((s) => `${s.screen}/${s.moment}`))];
+  const unknown = stills.filter((s) => s.fixed !== true && s.fixed !== false).length;
+  if (stills.length > 0 && live.length === 0 && unknown === 0) return 'every still of the walk is a fixed moment, no ride';
+  const fixed = stills.filter((s) => s.fixed === true).length;
+  return `no still of the walk is a ride: ${fixed} of ${stills.length} are fixed moments${live.length ? `; laid as the game lays them, with no run: ${live.join(', ')}` : ''}${unknown ? `; ${unknown} the page did not say` : ''}`;
+}
+
+/** How many stills hold each made-up kind, and how many hold none. */
+export function madeUpCounts(stills) {
+  const kinds = Object.fromEntries(Object.values(MADE_UP).map((kind) => [kind, stills.filter((s) => (s.madeUp ?? []).includes(kind)).length]));
+  return { kinds, none: stills.filter((s) => (s.madeUp ?? []).length === 0).length };
+}
+
 /** The counts of a composed list, for a line of print. */
 export function composedCounts(composed) {
   return {

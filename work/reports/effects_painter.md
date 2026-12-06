@@ -1,5 +1,486 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 3:20 AM MT: RUNE STONES, THE STONE BUILT (red first) AND THE THIRD SHEET: the game's painter, the plan's shadow beside the round disc (NOT a hand-in: no whole run)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 3:02 AM MT: "the stone is drawn at TWO THIRDS of the hit circle, over its shadow as a soft disc of the hit circle's size, with NO LINE ... THE FLASH at two thirds of the drawn stone: stands. THE TAKE stands as the working picture, one take, no second now." And at 3:04 AM MT, after my line on game-plan/BALANCE-feel.md l.200: "the plan settles it and YOUR PICK STANDS: the plan's shadow by its names, no number of yours typed. My round disc of 3:02 AM is withdrawn ... The built sheet shows both on the darkest floor you can reach and I look there". "THE AREA'S CAP ...: your pick stands: the stone ships at two thirds, my bound of 2:37 AM holds for a knight with no Area, and the row ... is the sheets builder's".
+
+WHAT IS BUILT (commit `a2e2a82e312bacfed44aa3cd0e49aa31ac1e5b99`, pushed; the sheet's commit follows it):
+- `src/world/effects/stones.ts`: the painter of the rules' circle `stone<n>` (src/sim/weapons/rune_stones.ts l.250). The take's stone seen from above at `STONES.share` = two thirds of the hit radius (Area scales it with the hit), lifted by `STONES.low` = half of `shot_flight_height_L`, turning `STONES.turnsASecond` = 1.5 by the rules' ticks from `stateSince`; neighbouring ids take the two pictures and stand a golden share of a turn apart; a stone the rules let go falls evenly over the time the scene lists it (pyre.ts, ringLeft). Under it THE PLAN'S SHADOW OF A SHOT by its names (`shot_shadow_w_share`, `shot_shadow_h_share`, `shot_shadow_alpha`, `shot_shadow_feather_L`, the contact shadow's colour). No trace, no flash, no tick of a bounce.
+- `src/world/effects/weapons.ts`: `ShapePainters.stone()`, one line `rune_stones` (a circle; not in DIM_IN_MARK: the plan's l.1208 does not name it). `src/world/effects/index.ts`: the wiring. `tests/world/effects/weapons.test.ts`: the register's list.
+- `assets-src/fx-stone/part.json`: the part `fx-stone`, pack `common`, frames `above-a`, `above-b`. NOT packed by me (the sheets builder's).
+- `tests/world/effects/stones.test.ts`: 12 tests. RED FIRST: the file failed on the missing painter before `stones.ts` was written. Mutations, each alone, each caught (MEASURED): the share 1 and 0.7; the lift whole; the shadow not falling with a let-go stone; one picture for every id; no turn apart; another turn speed; the stone not falling; no shadow; the shadow off its ground point; the Area not scaling.
+- `src/world/effects/dev/dev.ts`: the keys `stones1t<ticks>`, `stonesCt<ticks>` (Area at its cap) and a last `o` (the round disc at 0.2, for the sheet alone).
+
+MEASURED 3:20 AM (clock read): `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 31 files, 503 passed, 0 failed, 3 expected fails; `npx tsc --noEmit` clean. No whole run, no build (not a hand-in). The commit `a2e2a82e` says "MEASURED 3:07 AM MT" in its message: the clock read 3:06:54 after it; the stamp was written a minute ahead of the clock, my lapse.
+
+THE SHEETS (assets-src/fx-stone/proof/, made by `sheet_built.py` from stills of the dev page; the stones are stand-ins laid by the page and painted by the game's painter, read back from the DRAWN picture against a bare still of the same ride at the same tick):
+- `Dusk Knight - Rune Stones the built stone of the game's painter, the plan's shadow beside the round disc, computer at the closer view - main 054cb0ea - 2118x3367.png`, 405,434 B.
+- `Dusk Knight - Rune Stones the built stone of the game's painter, the plan's shadow beside the round disc, upright phone at the closer view - main 054cb0ea - 2538x2429.png`, 332,735 B.
+- `stone-built-measures.json`.
+
+MEASURED on the drawn stills (0 wanted; the soft edge of a shadow and a pixel's rounding are in it):
+- Computer (106.67 px a L): the worst place or shadow size 1.15 px from the wanted; the stone's width through its middle 33 to 37 px of 35.56 (the round of its paint; a chipped stone turned is no circle: worst 2.56 px); the plan's shadow 55 to 56 px wide of 55.47 (the hit 53.33 and the plan's soft edge); the stone's middle at most 0.58 px off its ground point side to side.
+- Upright phone (128.59 px a L): worst 0.80 px; the stone 41 to 45 px of 42.86 (worst 2.14); the plan's shadow 67 px of 66.87; the middle at most 0.80 px off.
+- PROVED not equal pixel for pixel: built against bare 8,144 px (computer) and 11,846 px (phone); the two shadows 8,045 and 11,632; the stones seven ticks on 4,517 and 6,534.
+- The re-made stills of the game's painter are byte for byte the stills made before the painter took its `shadow` word (sha256 d98159d4... and ccc671ef... both times).
+- THE DARKEST GROUND I can reach: land 2, level 2.1 (the plan's median grounds, game-plan/GAME-PLAN-settings.md l.215 to l.222), the computer's window: the bare ground 73.0 of 255 a quarter of the hit below the ground point; under the plan's shadow 48.0; under the round disc 62.0. On land 1's ground: 98.7, 62.0, 82.7.
+- THE FILE'S BOUND: drawn 36.8 px (computer) and 44.3 px (phone) on a frame of 51 px. At the closest start view in the sharpest window 50.7 to 51.0 px (a test holds it). With Area at its cap 83.6 px: STATED from the same sum; the row is the sheets builder's (my line to him of 3:05 AM MT).
+
+MY FAULTS (assets-src/fx-stone/faults/built.txt): 1 it reads as a round token before a chipped rock at 100 percent; 2 brought down from 51 px the rim's stone softens to a grey ring; 3 on land 2's ground the stone's grey is near the ground's own (it stands by outline and rune); 4 the two of a throw wear one rune; 5 no trace, flash or tick yet; 6 the motion is not judged on stills; 7 the plan's shadow is a cut-out ellipse at 400 percent (the bolts' own). MY PICK: the plan's shadow, as built.
+
+SENT: (A) and (B), one sentence each, to the contract builder (3:04 AM MT) with the lead's ruling; my one change: (A) carries the same `size2` door as (B). To the sheets builder (3:05 AM MT): the part, the ask for the common pack's count and land 1's room after it, and the one line for the Area's cap. Neither has answered. The scene builder has not answered the ask of 2:47 AM MT.
+
+NOT DONE: the trace, the flash, the tick (wait on the contract and the scene); a clip; the iPad and the sideways phone; Area at its cap on a still (`stonesCt20` is made, not shot); the evolved Wyrd Stones. The hand-in (one whole run, one sha) waits on T50's main.
+
+TAKES: none since 2:48 AM MT; 36 made (STATED). Start Dec 3, 2:32 AM MT.
+
+## Dec 6, 2026, 2:54 AM MT: RUNE STONES, THE ONE TAKE (the stone seen from above) AND THE SECOND SHEET: the two sizes side by side (NOT a hand-in; no file the game loads moved)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 2:48 AM MT: "(1) YOUR PICK STANDS for the build, red first ... (2) THE ONE TAKE: yes, by my 12:30 AM ruling; logged with model, prompt and bytes; a working picture. ... (4) The two lines for kit/REQUESTS.md: send them yourself to the scene builder and the contract builder; they ride no round before both say yes. (5) Fault 2 (as large as a foe): the hit circle is the rules'. On your next sheet show both side by side: the stone drawn at the hit circle, and at two thirds with the circle shown as the rim of its shadow; I rule on that sheet." 2:51 AM MT: the find of the stones' box is ruled (the weapons helper's row, a later round); the upright phone's first sheet LOOKED AT, "your seven faults are what I see".
+
+THE TAKE (1 made, 1 kept as the working picture): `assets-src/fx-stone/original/t1_stones_above.png`, 1774x887 px, 1,443,519 B, sha256 `106cbfe509c7394b31f7de349b92d81c21af26fd18ee4bb70b0b6f1796c443b1`; `generate_image`, `gpt_image_2_6_flare` named in the call (MEASURED on the file's own block: `gpt-image-2.6-flare`), 16:9, transparent; passed in: the icon's cut `pieces/stone.png` alone; the prompt whole in `original/prompts.json`; made 2:48 AM MT. Cut by `cut_take.py` into `pieces/above-a.png` 675x679 and `pieces/above-b.png` 658x679 (no pixel repainted or scaled). RECIPE.md has the part added; ASSETS.md has its row at the end.
+
+THE SHEETS (assets-src/fx-stone/proof/, made by `sheet_take.py`, laid by script, not by the game):
+- `Dusk Knight - Rune Stones the stone of the take, at the hit circle beside two thirds with the rim, computer at the closer view - main 054cb0ea - 3126x3656.png`, 1,234,995 B.
+- `Dusk Knight - Rune Stones the stone of the take, at the hit circle beside two thirds with the rim, upright phone at the closer view - main 054cb0ea - 2806x2569.png`, 751,707 B.
+
+MEASURED by `sheet_take.py` on the drawn pictures (proof/stone-take-measures.json), at the closer view; each stone at the hit circle and at two thirds, then the largest the game can ask (STATED, by sum):
+- computer 1920x1080: left 55x55 and 37x37, right 56x57 and 37x38, at most 102x102 and 103x106; the rim 55x54 px of 53.3.
+- iPad 2048x1536: left 68x68 and 45x46, right 68x71 and 46x47, at most 125x126 and 126x130; the rim 67x67 px of 65.7.
+- upright phone 1179x2556: left 66x67 and 44x45, right 67x69 and 45x46, at most 123x124 and 124x128; the rim 65x65 px of 64.3.
+- sideways phone 2556x1179: left 66x67 and 44x45, right 67x69 and 45x46, at most 123x124 and 124x128; the rim 65x65 px of 64.3.
+- Every stone as drawn is the size asked within 2 px and at the place asked within 1 px (the script dies otherwise); the largest offset of the left stone at the hit circle: 0.42 px (0 wanted). No picture is drawn larger than its file.
+- Every two stills of a row differ pixel for pixel; every moment differs from the bare still (computer 5,224, 7,948, 8,627, 9,075 px; upright phone 7,579, 11,660, 12,016, 12,211 px).
+
+MY OWN FAULTS AND MY PICK: `assets-src/fx-stone/faults/take.txt`, whole on both sheets. Short: the take can read as a coin and its two stones are near twins, but it holds when turned whole; at the hit circle the stone is still as wide as a foe; at two thirds it reads as a stone, and the rim may read as a mark on the ground; the flash covers the stone on its first tick. MY PICK: two thirds with the rim; second pick the same disc with no line.
+
+THE TWO LINES FOR kit/REQUESTS.md went to the scene builder (2:47 AM) and to the contract builder (2:49 AM). THE CONTRACT BUILDER, 2:54 AM by its mail (its clock read 2:51:16): the rules' contract needs nothing; no new field in the scene's contract, but each of (A) and (B) owes ONE SENTENCE in `src/contracts/world.ts` (the lead's file) before a painter reads it; with the sentences in, yes. The scene builder has not answered yet.
+
+NOT RUN: no vitest, no tsc, no build (no file of src/ or tests/ moved). TAKES: 1 new (36 made as I count from my last count of 35, STATED; kept UNKNOWN in whole, this one kept).
+
+NEXT: the painter red first on the lead's ruling of the size: the stone and its shadow alone until the scene's two answers and the two sentences are in.
+
+## Dec 6, 2026, 2:46 AM MT: RUNE STONES, THE SHEET OF THE PLAN'S WORDS AND A DRAFT LAID BY SCRIPT (two sheets; NOT a hand-in; no file the game loads moved)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 2:37 AM MT: "RUNE STONES: YES, build the draft on the item's own icon picture cut for the stone and the bell's kept pieces for the flash; one bound, the ruling of tonight: a picture is never drawn larger than its file, so say in the sheet's first line the stone's drawn size in pixels in each of the four windows beside the cut's own size."
+
+WHAT IS MADE (all under `assets-src/fx-stone/`; its RECIPE.md says how): `cut.py` and `pieces/stone.png` (315x351 px, the weapon's own icon cut by the items' recipe's box, no pixel repainted or scaled); `sheet.py`; `faults/sheet.txt`; `proof/` two sheets and `stone-sheet-measures.json`; one row added at the end of ASSETS.md. NO TAKE. THE DRAFT IS LAID BY THE SCRIPT on bare stills of my dev page (level 1.5, the closer view 0.75, tick 900, seed 20261202; the branch holds main 054cb0ea), not by the game: no line of `src/world/effects/` draws a stone yet.
+
+THE SHEETS (proof/):
+- `Dusk Knight - Rune Stones the plan's words and the draft laid by script, computer at the closer view - main 054cb0ea - 3126x3108.png`, 1,137,196 B.
+- `Dusk Knight - Rune Stones the plan's words and the draft laid by script, upright phone at the closer view - main 054cb0ea - 2806x2369.png`, 755,448 B.
+
+MEASURED by `sheet.py` on the drawn pictures (proof/stone-sheet-measures.json):
+- The stone's drawn size beside the cut's 315x351: computer 1920x1080 57x63 px; iPad 2048x1536 70x78; upright phone 1179x2556 68x76; sideways phone 2556x1179 68x76 (asked 56.5x63.0, 69.6x77.5, 68.1x75.9, 68.1x75.9). The offset of the drawn stone from the place asked: -0.08, -0.18 px; -0.42, -0.33; +0.18, -0.17; -0.32, -0.30 (0 wanted; each under half a pixel).
+- The largest the game can ask (Area at its cap `area_mult_cap` 1.65 at the closest start view; STATED, by sum, not drawn): 104x116, 128x143, 126x140, 126x140 px: under the file in every window. The script dies if any picture (stone, bolt, strike) would be drawn larger than its file; it did not.
+- Every still shown differs from the bare still (computer 5,158 / 8,460 / 9,568 / 10,718 px; upright phone 7,413 / 11,985 / 12,936 / 13,326 px) and every two stills of a row differ pixel for pixel.
+- The lift, on the still: the lifted stone's upper edge stands 21 px above the grounded one's on the computer (20.3 asked), 24 px on the upright phone (24.4 asked).
+- px a L of the page at the closer view: 106.67, 131.38, 128.59, 128.59 (STATED by the page's own json, not measured by me on a picture).
+
+A FAULT OF THE SHEET ITSELF, said plainly: in the steps' row the third cell ("with the trace") is taken on the tick after the corner, where the new trace is one tick old: it differs from the second cell by a few pixels only and shows no trace to the eye. The trace is seen in the second cell of the four moments.
+
+A FIND THAT IS NOT THE DRAFT'S (the plan's numbers): on the upright phone at the closer view the window is 9.17 L wide and the stones' box is 10 L (`w_runestones_box_L`): both side edges lie outside the picture (the sheet's walk: corners at x = -63 px and at x = 1,240 to 1,250 px of 1,179), so a stone bounces off an edge never seen; in this walk the two stones are out of the window for 18 and 40 of their 180 ticks.
+
+MY OWN FAULTS AND MY PICK: `assets-src/fx-stone/faults/sheet.txt`, whole on both sheets (seven faults; the take asked for: one flat stone seen from straight above, gpt_image_2_6_flare; my pick: build red first, the trace short and broken and tinted toward violet so that it is not the bell's, the flash smaller than the stone and gone in six ticks, the stone rocking and not turning whole until the take is in).
+
+TWO ASKS FOR kit/REQUESTS.md (the scene's; a painter cannot draw the trace, the flash or the tick without them):
+- (A) On the rules' event `weaponFired` whose weapon is `rune_stones` and whose beat is `bounce`, the level's model lists one item `ring` of a new look (`stoneBounce`) at the event's place for the scene's spark life, with the stone's new way as `angle` if it is at hand.
+- (B) For a weapon's shape with `flight` whose shape is a circle, the item says the way of its last move (the scene keeps dx, dy of the shape seen): `angle` = atan2(dy, dx) and `size2` = the step's length in L (0 = not told).
+
+NOT RUN: no vitest, no tsc, no build (no file of src/ or tests/ moved). TAKES: none new; 35 made as last counted (STATED), kept UNKNOWN.
+
+NEXT: the painter red first (the stone and its shadow alone until the scene answers); the take for the stone seen from above; then Cinder Hatchets' sheet.
+
+## Dec 6, 2026, 2:36 AM MT: PYRE NOVA, THE SECOND SHEET'S FAULT 3 CURED WITHOUT A TAKE (two sheets; NOT a hand-in)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 2:27 AM MT: "YOUR PICK STANDS: (d) as shown goes on, fault 3 next with no take, then Rune Stones' sheet. ... No hand-in before a look of mine at the sheets; I say so by mail."
+
+- WHAT MOVED (commit 6d13bb642a8ae99b04fd213327b9062b9ef4951c, pushed): `assets-src/fx-trail/cut_front.py` FEATHER 16 (the picture's two ends rise by a half cosine over 16 of 255 columns; `pieces/front.png`, `pieces/front.json` featherColumns); `src/world/effects/pyre.ts` PICKS `feather: 16 / 255` (held to front.json by the test), `heights: [0.94, 0.85, 1, 0.89]` in turn round the ring in place of `narrow`, `tall` 1.6 to 1.7 (the highest chord is the whole of `tall`, so that no chord is squeezed past the pick; the lowest still reaches the outer edge, held by the test); a chord's paint and its light are laid 1 / (1 - feather) longer, so the halves of two ends meet on the joint.
+- RED FIRST: 4 of 17 red before the painter moved, then green; 5 mutations by hand, all caught (heights by i % 2; the light without the feather's length; the pick of the feather off the piece's; the paint without the feather's length; a lowest height of 0.8).
+- MEASURED 2:29 AM MT on that tree: quick list (`nice npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`) 30 files, 491 passed, 0 failed, 3 expected fails; tsc clean. No whole run.
+- THE FRAME'S SIZE DID NOT MOVE (MEASURED by pipeline/art/pack.mjs readPart and buildPart: wL 1.5, hL 0.941176, anchor 0.5, 0.8875; the painted bounds of front.png are columns 0 to 254 and rows 28 to 187, as on 57f1e578): the sheets builder's dry figures of 2:20 AM stand.
+- THE SHEETS, by `assets-src/fx-pyre/sheet_joints.py`, numbers in `assets-src/fx-pyre/proof/pyre-joints-measures.json`:
+  - `assets-src/fx-pyre/proof/Dusk Knight - Pyre Nova the joints of the ring, the ends feathered and four heights beside the build of cure d, computer at the closer view - main 054cb0ea - 2074x4999.png` (2,845,715 B, sha256 46be125e91810f2ac9dbc523f34dfc08cb2dccec004e31cbfb52c31ae3f34436)
+  - the same name with `upright phone` `- 1938x5401.jpg` (2,817,183 B, sha256 b674e5f2ca30bebb2d48fcc159a192e8a03f0e3af18d1b28497b8d02e452f2d7)
+  - Stills: `out/work/pyreb_<w|p>_e` with twins `_ebare` of the same ride, tick and pack; the second sheet's build from `pyreb_<w|p>_d` with its own twins.
+- MEASURED by the script before the sheets were written: every still differs from its twin (the least by 12,893 px); the two builds differ pixel for pixel at every step shown. RADIAL EDGES on the band that hits (the ring unrolled round its middle; the paint's step along the ring as a mean over the band's radii, of 765; a place counts over 30), the second sheet's build then this one:
+  - computer step 12: strongest 41.0 then 46.3, places 25 then 32 of 894; step 20: 47.3 then 50.8, 83 then 80 of 1,267; step 36: 57.1 then 37.2, 35 then 7 of 2,011.
+  - upright phone step 12: 44.8 then 43.6, 15 then 19 of 1,078; step 20: 44.8 then 42.4, 45 then 43 of 1,527; step 36: 48.7 then 33.1, 23 then 5 of 2,425.
+  - SAID PLAINLY: the measure falls on the last step only. On steps 12 and 20 it counts the flame's own tongues, which stand along the spokes, and it does not tell the two builds apart; my eye at three times the size says the same.
+- MY FAULTS (the sheet's own text, `assets-src/fx-pyre/faults/joints.txt`): 1 a faint pale streak still at some joints on the last step; 2 NEW TO THE LIST, the white seam's inner edge is a many-sided line on steps 16 to 24 (it stood on the second sheet too and I did not write it there); 3 the same tall tongue comes round with every chord; the second sheet's faults 1, 2, 4, 5, 6, 7 stand.
+- MY PICK: this build goes on; a small gain. Rune Stones' sheet next.
+- A STAMP OF MINE THAT RAN AHEAD: my mail to the mapper is headed 2:35 AM MT; the clock read 2:33:52 just after it. Read before each stamp from here on.
+- TWO MAILS ANSWERED on the revive's flat rectangle (floor reader 2, 2:29 AM; the mapper, 2:33 AM): none of it is of `src/world/effects/`; the game's own gold at a revive is rings.ts `revive` and `reviveFloor` and the knight painter's `safetyRing`; whether the app lays the layout's aura over the game is UNKNOWN to me; my pick: not drawn where the game stands under the screen.
+
+## Dec 6, 2026, 2:25 AM MT: PYRE NOVA BUILT, CURE (d) SHOWN BESIDE THE DRAFT (two sheets; NOT a hand-in; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 1:53 AM MT: "BUILD IT, red first, with your cures (a) the count of chords doubling as the ring grows, (b) the thinning stopped at the width of the band that hits and embers left in its wake, (c) every second chord a little narrower; AND ONE MORE FROM ME, (d): the approved picture's flame leans OUTWARD, the way the ring travels, with its bright seam toward the inner side ... Try it by laying the piece off its middle or by a second piece; one take is yours if the piece cannot give it; show me (d) beside the draft on the computer's steps 12, 20 and 36 before the hand-in."
+
+- THE SHEETS (one a window: both on one passed the cap), by `assets-src/fx-pyre/sheet_built.py`, numbers in `assets-src/fx-pyre/proof/pyre-built-measures.json`:
+  - `assets-src/fx-pyre/proof/Dusk Knight - Pyre Nova built with cure d, the flame outward and the seam inside, beside the draft and the seam in the middle, computer at the closer view - main 054cb0ea - 2928x4801.jpg` (2,989,204 B, sha256 167d821d7ed344897870d207df61224e0cd2118e8f5bb2b91cddde08ad4bd37f).
+  - the same name with `upright phone` `- 2928x4562.jpg` (2,990,167 B, sha256 32a0edf28bb12b9fef672f89b7bdb4607254bef7cafec50e2bdaf6553307f687).
+  - Rows of each: steps 12, 20 and 36 as DRAFT | BUILT WITH THE SEAM IN THE MIDDLE (8864df61) | BUILT WITH CURE (d); (d)'s birth and growth; its last third and the evolved radius; its going out tick by tick; on the computer's sheet what was tried and set aside.
+- HOW (d) IS BUILT, by a SECOND PIECE and with NO TAKE: `assets-src/fx-trail/cut_front.py` cuts `pieces/front.png` from the trail's own kept cut (alpha alone: whole to 6 rows under the seam, a half cosine to nothing over 12 more; no colour touched, nothing scaled). The frame `fx-trail/front` of `assets-src/fx-trail/part.json` has the seam as its anchor. `src/world/effects/pyre.ts` lays it in chords with the seam 0.12 of the band from the band's inner edge and the flame away from the knight.
+- THE CURES AS BUILT: (a) counts of 32 and 64 chords (16 set aside on the stills: a cog, a polygon for a seam), the next count coming in as its chords would be 0.4 to 0.5 of the picture's own length; in rank 1 the 64 never come in (STATED from the painter's arithmetic). No chord's paint is squeezed under 0.4 of the picture's shape (held by the test); a chord's light is laid at its side's own length (light laid twice at a joint stood as beads). (b) the thinning stops at the band: every chord's flame BODY reaches the band's outer edge on every step (held by the test against the piece's own measure, `halfCoveredOfFrame` of `pieces/front.json`); the ring dies by its strength, to 0.6. THE WAKE OF EMBERS IS NOT BUILT: tried on the first make and set aside (the Fireball's embers magnified to the last radius read as pools of burning ground inside the ring; shown on the computer's sheet). (c) every second chord 0.9 as high. (d) as above.
+- MEASURED by the sheet's script on the drawn stills, before the sheets were written (a twin with nothing laid for every still, same ride and tick, the twin's rider checked against the still's):
+  - every still shown differs from its twin (the least by 3,674 px); every two stills of a row differ pixel for pixel.
+  - THE SEAM'S PLACE, the whitest ring round the ring's middle as a share of the band that hits from its inner edge (draft, seam in the middle, (d)): computer step 12: 0.44, 0.5, 0.12; step 20: 0.44, 0.49, 0.12; step 36: 0.48, 0.5, 0.11; upright phone step 12: 0.44, 0.5, 0.13; step 20: 0.45, 0.5, 0.12; step 36: 0.48, 0.5, 0.11. Laid at 0.12.
+  - THE BAND COVERED (a pixel is painted when it differs from its twin by over 40 of 765; the body is the radii on whose ring at least half of the pixels are painted): on those six stills of (d) the body reaches from the band's inner edge (within 1 px) to between -1.0 and +13.5 px of its outer edge (a minus: inside it; the last step is the -1.0 on the computer and -0.8 on the phone). The draft's body on the last step: 25 px of a band of 53.3 on the computer, 29 of 64.3 on the phone.
+  - THE GOING OUT: shown on ticks 0 to 6 after the last step, weaker on every tick (computer 395.46, 265.9, 225.88, 182.5, 139.0, 92.86, 46.69); on tick 7 the still is EQUAL pixel for pixel to its twin: gone.
+- TESTS, MEASURED 2:16 AM MT on the tree of 57f1e578: the quick list `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 30 files, 490 passed, 0 failed, 0 skipped, 3 expected fails (the `it.fails` of the great-order and strays-order files); `npx tsc --noEmit -p .` clean. NO WHOLE RUN and NO BUILD: not a hand-in. `tests/world/effects/pyre.test.ts` 16 tests, written or changed before the painter each time and seen red (the body short of the edge at thin.to 0.8, then at 0.9 with the lower chords); mutation-checked: 19 mutations of the painter in three rounds, each caught in the end (one, the count of 16 chords, lived through the first round; it is now held as a pick of the eye, and the test says so).
+- WHAT A FRESH EYE WOULD FAULT (the sheet's own list, `assets-src/fx-pyre/faults/built.txt`; no number): 1 the ring lies OVER the horse on steps 5 to 10 and over every enemy it passes (the scene lists a weapon's ring over the bodies; asked). 2 the flame's body stands 9 to 11 px (0.1 L) outside the band that hits until the last third, its tips 21 px. 3 a thin straight line at every joint of two chords at four times the size, spokes at 100 percent, and the even scallop eased, not cured. 4 one blurry step (6). 5 a wreath more than a ring on steps 6 to 9. 6 not the plan's picture's separate slanting tongues, no embers behind. 7 the halt while it goes out, not seen in motion.
+- MY PICK: (d) as shown. Next of the paint, with no take: the picture's ends feathered in the cut and the chords' heights of four values. A take only if the flame is still too even after that.
+- ASKED: of the scene builder, 2:18 AM, and of the lead as a line for kit/REQUESTS.md: the ring of look `pyre_nova` listed on the ground, after the floor and before the first mark's fill (the lead's ruling of 1:53 AM).
+- THE ROOM, the sheets builder's words of 2:20 AM (MEASURED DRY on the T50 trial head b3531f06 with my part.json and front.png of 57f1e578 laid over it; not packed for real): "`fx-trail/front` packs as 148 x 93 px ... THE COMMON PACK: 233 frames to 234; still ONE sheet, 2048x1608 to 2048x1620 ...; loaded 13,172,736 B to 13,271,040 B, +98,304 B (0.10 MB) ... THE ROOM AFTER IT: the ledger's peak on the trial head 295.2 MB of 300 (MEASURED) becomes 295.3 (STATED ...); with the T51 rows the lead has ruled ... about 297.1 of 300, room 2.9. Land 1's own figures do not move (the frame is in common)."
+- A FAULT OF MY STILL TOOL, found and mended: a key asked for a tick the ride had passed was made where the ride stood and named for its own tick (a twin of tick 907 named 900). `still.mjs` refuses it now; the sheet's script stops when a twin's rider is not where the still's is (it stopped, which is how it was found). And a twin made with another pack than its still differs from it everywhere by a little (the common sheet's layout moved with the new frame): twins are made with the pack of their stills.
+- A MISHAP: at 1:44 AM four still jobs ran for some seconds (a launch reported as killed had left two alive). All were killed and the stills made again.
+- OTHERS' MAIL NOTED: the elites builder, 1:36 AM: on his still of main the pennant over a linked body is a white fleck of 15 to 20 px. That is main's old stand-in; my built bone-gold pennant (760c98c3) is not on main and waits on T50's main. The scene builder, 2:07 AM: the Level Up ring is listed on the ground and the short show runs out on the scene's clock, in agent/scene-line-wall a2024e62 (T51 rev 2, not on main): my third look at the ring is owed on it. J2b, 2:11 AM: Hazard.mouth and Hazard.flown are written by the boss roles from agent/boss-2b 3bda2e3b (not on main).
+- TAKES: none new. 35 made as last counted (STATED), all gpt_image_2_6_flare; kept: UNKNOWN until counted from ASSETS.md.
+- NOT DONE: the hand-in (one whole run and one sha when T50's main stands); cure of fault 3; the iPad and the sideways phone; a film; stills of the game itself; the evolved second ring and its burning ground; Rune Stones, Cinder Hatchets, Rime Glaive, the Dead Fuse's pop; the Level Up ring's third look.
+- Working minutes since the start (Dec 3, 2:32 AM MT): 4,312 at 2:24 AM. Disk: 865 MB free (MEASURED 2:24 AM; under the 3 GB a new tree wants: /tmp/wr goes before the whole run).
+
+## Dec 6, 2026, 1:34 AM MT: PYRE NOVA, THE SHEET OF THE PLAN'S WORDS AND THE DRAFT (no game file moved; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 1:12 AM MT: "ORDER NOW: the mail to the scene; then Pyre Nova's sheet; the ring's third look when the scene answers. No whole run owed for sheets and scripts."
+
+- THE MAIL TO THE SCENE: sent 1:13 AM (the ring on the ground under every body and under every hazard's fill; the short show running out on the scene's clock while the hand is open, the ruling quoted). The scene builder answered 1:27 AM: both taken, the stroke first, then the ring; "the look and its place come with the sha". He also said the Frost Horn's cone joins SHAPES_UNDER_THE_KNIGHT of src/scenes/level/model.ts (agent/scene-line-wall 220e9ff7, not landed).
+- THE SHEET: `assets-src/fx-pyre/proof/Dusk Knight - Pyre Nova the plan's words and the draft of the ring, computer and upright phone at the closer view - main 054cb0ea - 3660x4411.jpg` (2,935,243 B, sha256 23ee7b669121331d20e6f7a25bda9585acad80cefcc0cfc5b6409ec8caf9aac9; a JPEG, quality 88: the PNG passed the cap), by `assets-src/fx-pyre/sheet.py`; numbers in `proof/pyre-sheet-measures.json`; how it was made in `assets-src/fx-pyre/RECIPE.md`.
+- THE DRAFT: `src/world/effects/dev/pyre.ts`, on the dev page alone (`dev.ts`: `pyreAs`, `flashHere` words; `still.mjs`: `--zoom`, `--pyre`, `--pyrewords`). No picture made: the fire trail's band laid as 32 chords round the rule's ring, every second end for end, as paint and as light; three makes, the first two set aside and shown on the sheet as tried; the Fireball's ring of embers tried and set aside.
+- MEASURED by the script: every still shown differs from its twin with nothing laid (the least by 22,436 px); every two stills of a row differ pixel for pixel; the middle of the circle fitted to the draft's paint lies at most 1.1 px off the knight's ground point (0 wanted); the rule's ring as the game shows it today lies at 148 to 201 px for the rule's 148.1 to 201.5 on the computer.
+- MEASURED: tsc clean (no output) after the last edit of a .ts file; `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts`: 2 files, 16 passed, 0 failed, 0 skipped. No whole run (no file the game loads moved).
+- MISHAPS, said: the first stills showed no ring (the page kept its laid shapes for the Censer alone; cured in dev.ts); one tsc ran beside two still jobs at 1:18 AM, those stills were thrown away and made again; my summary's line 452 of BALANCE-weapons.md for "two rings 0.5 s apart" was wrong, it is line 448 (the script reads the line and died on it).
+- TAKES: none new; 35 made in all as last counted (STATED, not counted anew for this sheet); kept UNKNOWN until counted from ASSETS.md. Working minutes since the start: 4262.
+
+THE FAULT LIST AND THE PICK, as on the sheet:
+
+WRITTEN AFTER LOOKING AT EVERY CROP OF THIS SHEET AT 100 PERCENT. What a fresh eye would fault in the draft (the third make, the two rows of the windows):
+1. DOES NOT MATCH THE PLAN'S PICTURE. WE3-2 is a ring broken into separate tongues that lean outward, with gaps, its white seam on the inner side and a few embers in its wake. The draft is a whole band with its seam down its middle, tongues on both sides, no gap and no ember. The tried ring of embers has the picture's broken tongues and its embers; the draft has not.
+2. STRETCHED OR SMEARED SURFACE, the first eight steps or so (steps 6 and 12): the 32 chords are squeezed to between a sixth and a third of the piece's own length in the first twelve steps (STATED from the draft's arithmetic, not measured on a still), so the fire reads as a wheel of straight spikes, not as flame.
+3. PARTS PASS THROUGH EACH OTHER: the ring lies OVER the horse and over the raider it passes (steps 6 and 12). The plan's picture words ask it "beneath feet and drops". The scene lists the ring over the bodies today; not cured by paint.
+4. ONE THING READS AS ANOTHER: at steps 32 and 36 the ring draws in to a bright hairline (its paint 35 px wide at step 32 and 22 px at step 36, of the 53 px of the band that hits, on the computer). It reads as a thin hoop, and a foe struck at the last radius is struck by more band than is shown.
+5. FLICKER OR POP, not seen on a still and NOT MEASURED: the ring ends at half its strength on its last step and is gone on the next; no ember, smoke or scorch is left behind it.
+6. FLAT OR PLASTIC MATERIAL: the same 255 px of fire 32 times round. On the computer's steps 20 and 28 the repeat can be counted as a regular scallop of the outer edge.
+7. EMPTY OR UNFINISHED AREA, OF THE PAGE AND NOT OF THE RING: my dev page lays no picture of the ground and shows the horse without the knight. The fire is not seen here on land 1's grass and stones nor beside the knight's crimson. The built painter's stills are to be made in the game itself.
+8. THE EVOLVED PAIR: the second ring is the same picture as the first. The plan asks a second ring that "leaves Burn"; nothing in the picture says so.
+NOT FAULTED, MEASURED: at steps 6 to 28 in both windows the paint reaches at most 11 px inside the inner edge of the rule's band and stops at most 6 px short of its outer edge, and the fitted circle's middle lies at most 1.1 px off the knight's ground point.
+MY PICK: the band of the fire trail in chords (the third make), built red first, with three cures tried in the build: (a) the count of chords doubles as the ring grows, so that no chord is squeezed below half the piece's own length (fault 2); (b) the thinning stops at the width of the band that hits less its tongues, and the ring's last steps leave the Fireball's embers in its wake, fading on the scene's clock (faults 1, 4, 5); (c) every second chord drawn a little narrower, so the scallop is not regular (fault 6). NOT my pick: the ring of embers alone (one picture for every radius: magnified 1.7 times on the computer and 2.1 times on the upright phone at the last radius of rank 1, and more toward the cap, wider than the band that hits, its middle 3.9, 2.9 px off) and a new take (a painted ring is one picture for radii from half an L to the cap: it is magnified or squeezed at all but one).
+QUESTIONS, each with my pick, on which I build unless the lead says no: (1) THE RING UNDER THE BODIES: the scene lists [pyre_nova, ring] on the ground, above the floor, under every body and under every hazard's fill, as ruled for the Level Up ring at 1:12 AM; my pick yes. (2) ITS STRENGTH: the ring is a strike that passes a point in a few steps, not one of the ground effects BALANCE-weapons.md l.1211 holds to weapon_ground_alpha_max (Censer smoke, Plague Mire pools, snares, Fireball scorch); my pick: full strength, since under (1) it covers no danger mark. (3) THE SECOND RING: the scene's item says which ring of the attack it is; my pick: yes, and the second is painted a deeper orange with a longer wake; until the word is there both are painted alike.
+
+NOT DONE: the ring built (red first) with the three cures; its stills in the game itself, on land 1's ground with the knight on his horse; iPad and sideways phone; the Level Up ring's third look (waits on the scene's sha); Rune Stones, Cinder Hatchets, Rime Glaive, the Dead Fuse's pop.
+
+## THE LEVEL UP MOMENT, THE STRONGER SECOND PAIR OF FILMS BESIDE THE FIRST (NO FILE OF THE GAME MOVED)
+
+Written 1:09 AM MT, Dec 6, 2026 (clock read 1:09 AM). Start 2:32 AM MT, Dec 3; 4237 working minutes at the reading. Takes: 35 made, none new; none in this work. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 12:51 AM MT: "YES: cut the second pair of films, and make it the stronger moment, inside the addendum (its sizes, times and its one soft gold pulse stand; never the whole screen, never white): (1) YOUR PICK, taken ... (2) THE FIRST FIVE STEPS tell the reward before the dark: the ring is born at the knight as a broad bright gold band ... (3) The sparks burst FROM the strike outward and fall, not a haze behind the words. (4) The stroke caught on the step of the level ... say who owns it ... Send the pair with a sheet of the same eight frames beside the first pair, and your own faults again."
+
+WHAT WAS MADE.
+- TWO FILMS, mailed, committed nowhere. MEASURED by ffprobe: `Dusk Knight - Level Up moment clip 2 the stronger moment, computer, true speed then a quarter - main bb9f84f1 - 1280x720.mp4`: h264, yuv420p, 60 a second, 1110 frames, 2,582,933 B, sha256 ce33ff6de9a99ec95a5d7d39522ce1365007d13e221738614f465bb9bafa70d4; `... upright phone ... - 590x1278.mp4`: h264, yuv420p, 60 a second, 1110 frames, 2,630,143 B, sha256 c7fdb5e076298f605d6cf05d5da76f3732c607f64a0aa12849e949f3b1c5080f. The same stills, steps, choice and caption as the first pair; the caption adds THE STRONGER MOMENT and names the stand-ins on every frame.
+- `assets-src/fx-levelup/strong.py`: the stronger moment laid over `sheet.py` in the process alone (its picks at its top; none a number of the game). `clip.py` takes `DK_FORM=strong` and `DK_FRAMES=jpg`; without them it cuts the first pair as before.
+- THE SHEET: `assets-src/fx-levelup/proof/Dusk Knight - Level Up clip the stronger second pair beside the first, eight frames a window - main bb9f84f1 - 3324x5108.jpg` (2,889,544 B), by `clip_sheet2.py`: the same eight frames of each window, first pair over second; the ring's steps 0 to 6 and the strike's six steps at the film's own size, first pair over second; every picture decoded from the films. Numbers in `proof/level-up-clip2-measures.json`.
+
+WHAT IS STRONGER (three makes; the first two were looked at and changed).
+1. The words fall from above the window and are struck on their line at 0.32 s (the step the sparks burst), by the plan's three sizes; the rays open from the strike; the one sweep runs from the strike. The stand-in plate darkens as the words near it (the second make showed an empty dark plate before the words came).
+2. The ring is born as a broad band with a flat top and thins as it runs out; the field darkens by the square of its time, so the first five steps are still in daylight (0.93 of the light at step 5 against 0.80). The first make's band was almost cream (the bone colour through its middle): made gold. The second make's crest was DIMMER than the first pair's line (180.9 against 194.9): made a flat-topped band, three quarters of the way to the bone colour at its middle.
+3. The sparks: all struck within two steps of the strike, on the letters' foot, each a head and the streak of its way, up and out and then down, in front of the words.
+
+MEASURED by the script.
+- Of the eight frames, on the PNG frames that went to the coder, above the caption line: frames 2, 3, 4, 5 differ in both windows (783,850, 788,271, 65,902, 13,712 px on the computer); frames 1, 6, 7, 8 are one picture in both (0 px): the ride, the hand at rest and the choice are not touched.
+- The ring on the computer's film (1280x720), steps 1 to 5, its crest's radius and whole width at half of its crest: first pair 46/7, 62/7, 78/7, 92/6, 107/7 px; second pair 48/30, 62/22, 75/22, 92/15, 106/15 px. The light it adds across its width: 4.1, 2.9, 3.0, 2.2, 1.9 times the first pair's. Its crest's light (of 255): 194.9, 194.5, 191.1, 193.3, 192.2 against the first pair's 194.9, 193.7, 192.8, 187.8, 189.5; the field's mean 120.8 to 113.0, its brightest thousandth 214.3 to 206.3, the top strip's 252.3 to 241.0. So the ring is the brightest thing the paint drew, not the brightest pixel of the window: the paint goes no paler than the pennant's bone colour.
+- The words' place read back from the drawn frames (computer, 1920x1080): first pair 40.5 px in all, 5.5 at most in a step; second pair 98.5 px, 19.0 px in step 19; at rest 0.0 px apart (0 wanted). Sparks alive at most 40 and 40 (`level_up_sparks_most` 40).
+- The films' crf: 27 and 25 gave 3,158,540 B and 3,208,204 B (over the cap); 28.5 and 26.5 are sent. STATED: a little softer than the first pair; not measured.
+
+THE STROKE CAUGHT ON THE STEP OF THE LEVEL: not the paint's and not the marks painter's (the stroke is drawn as the state says). READ: the rules stop on that step; `src/scenes/level/model.ts` goes on laying the rules' short show into the picture, and the stopped clock never ends it. The owner is the scene. MY PICK: the scene lets such a show run out on the scene's own clock while the hand is open.
+
+MY FAULTS (whole on the sheet and in `assets-src/fx-levelup/faults/clip2.txt`). STATED: I cannot play a film; no eye has seen it run.
+1. Flat material: the ring at birth is a flat pale-gold hoop with soft edges; broad and 1.9 to 4.1 times the light, but its crest no brighter than the first pair's line.
+2. Parts pass through each other: on steps 1 and 2 the ring lies over the knight and his horse.
+3. Not the brightest pixel of the window (the field's palest stones, the strip's white figures).
+4. Parts pass through each other: the falling words cross the top strip while it fades (steps 10 to 19).
+5. One thing reads as another: on the strike's first two steps the sparks stand as a row of lights under the letters; their fall is barely seen before they die.
+6. Flicker or pop: the sparks sit on the letters' rim for about six steps; the strike is one step, with no sound and no shake.
+7. The stroke behind the cards (the scene's). 8. The cards are blank, the hand at rest is still (stand-ins). 9. The second films a little softer. 10. No sound; the strike is the frame a chime would fall on.
+
+MY PICK: the second pair goes to Brandon in place of the first. The one thing I would do next, not drawn: the ring under the bodies, on the ground, hard on its inner edge and soft on its outer, so that the knight stands in his own light. The layer is the scene's to give: only on the lead's word.
+
+NOT DONE: the pick's next thing; the films on the main of T50 (remade when it lands, with the Level Up stills); Pyre Nova's sheet (next, now).
+
+## THE LEVEL UP MOMENT AS A CLIP FOR BRANDON: TWO FILMS, A SHEET OF EIGHT FRAMES A WINDOW, MY FAULTS IN MOTION, MY PICK OF ONE THING DRAWN (NO FILE OF THE GAME MOVED)
+
+Written 12:49 AM MT, Dec 6, 2026 (clock read 12:48 AM). Start 2:32 AM MT, Dec 3; 4216 working minutes at the reading. Takes: 35 made, none new; none in this work. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 12:33 AM MT: "FIRST, before Pyre Nova, A CLIP OF THE LEVEL UP MOMENT FOR BRANDON ... the built page as your script draws it, every step of the games clock a frame, from half a second before the level is earned to the hand at rest (about 2.5 s), then a choice taken and the ride going on (about 1 s); once at true speed and once at a quarter speed; the computer window whole at 1280 by 720, and the upright phone whole at 590 by 1278, as two mp4 files (H.264, yuv420p, each under 3 megabytes); the full form only."
+
+WHAT WAS MADE.
+- TWO FILMS, mailed, committed nowhere (no film is committed). MEASURED by ffprobe: `Dusk Knight - Level Up moment clip, computer, true speed then a quarter - main bb9f84f1 - 1280x720.mp4`: h264, yuv420p, 60 a second, 1110 frames, 2,793,025 B, sha256 00278f0511b8fee4dcc7228914545ad1712d97532e53de146961b453ca75670d. `Dusk Knight - Level Up moment clip, upright phone, true speed then a quarter - main bb9f84f1 - 590x1278.mp4`: h264, yuv420p, 60 a second, 1110 frames, 2,847,124 B, sha256 befcbc1695bb9db8c850d6447c89a4cb84af135763ca799d4e5d2e57c812e0b2.
+- A clip is 210 frames, a frame a step of the game's clock (`sim_step_hz`, 60): 31 steps of the ride (half a second and the step before the level), 120 of the entrance and the hand at rest, 24 of the choice (`level_up_choice_s`), 35 of the ride going on; then the same 210 at a quarter of the speed, each frame four times; half a second of the last frame after each.
+- THE GROUND: main bb9f84f1 (the lead, 11:56 PM: "The stills on bb9f84f1 are good for a look"), the ride of la1-1 at the closer view, seed 20261202. Computer: the level earned after step 7732 (the dark ground of my sheets). Upright phone: after step 3674 (the pale ground). A PICK of mine: one ground a window, so that both are seen moving.
+- THE CAPTION on every frame says the stand-ins: the three cards, their pips, the four tools, the pill; the words are the script's, in the game's typeface; no icon flies to its slot.
+- THE KIT BUILDER'S HEADING: not used. READ on origin/agent/world-kit (fec3f479): his heading is an element of a layout (`assets-src/ui-kit/proof_levelup_forms.py`, `heading word`, style `title`, with a soft plate), drawn by the layout page, not a picture to lay on a still; not a quarter hour's work. Mine stands in the clip.
+- THE SHEET: `assets-src/fx-levelup/proof/Dusk Knight - Level Up clip eight frames a window and the pick drawn - main bb9f84f1 - 2646x2624.jpg` (2,532,229 B; a JPEG because the frames are photographs of the field and a PNG passed the cap), by `clip_sheet.py`; numbers in `proof/level-up-clip-measures.json`.
+
+FOUND ON THE WAY (READ on the stills' facts, main bb9f84f1): on the step the level is earned the built page draws TODAY'S Level Up screen and the game's clock stands for 20 steps of this ride (the ride's own choice comes after `card_input_delay_s`); that still is left out of the clip, and the moment is laid on the still of the step before, one step of the field earlier.
+
+MEASURED by the scripts.
+- Every pair of frames the sheet sets side by side differs; the least of the pick's pairs: 38,286 px.
+- How much the picture changes from one frame to the next (mean of 255): a step of the ride 15.583 computer, 14.801 phone; the first frame of the entrance 5.128 and 5.145; the first frame of the ride going on 19.375 and 17.138. At rest (0.9 s to the choice, 67 frames a window) no pixel changes by more than 8 of 255 from one frame to the next.
+- Sparks alive at most 40 and 40 (`level_up_sparks_most` 40).
+- The words' place read back from the drawn frames (computer, 1920x1080): as the clip draws them the ink's middle moves 40.5 px in all, 5.5 px at most in one step; with my pick 98.5 px, 19.0 px in the step before the strike (step 19); at rest the two forms stand on one row, 0.0 px apart (0 wanted).
+
+MY FAULTS IN MOTION (the whole list is on the sheet and in `assets-src/fx-levelup/faults/clip.txt`). STATED: I cannot play a film; every frame was laid out in order and looked at and each frame's change measured; no eye has seen it run.
+1. Motion that floats: the words do not drop; they grow and fade in almost on their line; no frame is a contact.
+2. One thing reads as another: the first five steps only darken the picture; it says "the lights go down", as a pause, before it says "reward".
+3. Flicker or pop: on the first frame after the choice the strip jumps at once (the figure, the health, the bar from full to empty, a relic into its slot). The roll and the flight are not mine and not drawn.
+4. One thing reads as another: a stroke caught on the level's step hangs frozen behind the cards (the phone's clip, the knight's white swing).
+5. Empty or unfinished: the cards are blank plates; the chosen plate's rim brightens for 11 steps and nothing leaves it.
+6. Empty or unfinished: the hand at rest is a still picture but for the newest pip's slow breath.
+7. Visible seam: the words come in over the fading clock on the computer (ruled the strip's owner's).
+8. Picture and sound: no sound; not judged.
+
+MY PICK OF ONE THING, DRAWN on the sheet: THE WORDS FALL AND ARE STRUCK. From above the window's top edge, faster and faster, stopped on their line at the step the sparks burst (step 19, 0.32 s); they sink 7 percent of their size and come back; the rays open from the strike; the dark plate stands first. No light added. The addendum's three sizes and two times stand; what moves is the easing and the path (the apps builder's; `peak_share` in my script is a stand-in for his). NOT picked because it would be a second pulse of light: a gold bloom under the knight on the level's step.
+
+NOT DONE: no eye has seen the films run; the iPad and the sideways phone; the calm forms in motion (the full form only was asked); the stills are of main bb9f84f1, to be made again on T50's main when it lands. The whole run and the ONE sha stay owed on T50's main (760c98c3 is not a hand-in). Then the four weapons, Pyre Nova first.
+
+## Q7 T51: THE PENNANT'S CLOTH HALF WAY TO GOLD, BUILT (PUSHED; THE WHOLE RUN OWED ON T50'S MAIN); THE PALE BARS OF THE FLOORS' FORTY-SIXTH SHEET; PYRE NOVA AND RIME GLAIVE
+
+Written 12:30 AM MT, Dec 6, 2026 (clock read 12:28 AM). Start 2:32 AM MT, Dec 3; 4196 working minutes at the reading. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 12:21 AM MT: "YOUR PICK STANDS as the working pick: HALF, the cloth half way from the plans bone-white to its gold. Build it red first on agent/world-effects for T51, the word named for what it does, the pulse as it is. Your faults 6 and 7 ... stay named in your report; no cure asked now."
+
+THE CLOTH, BUILT.
+- WHAT MOVED: `src/world/effects/status.ts`: the word `clothPale` (0.6 of the way from the outline's warm bone back to the bone-white) is gone; `clothGold` = 1/2, the plan's bone-white this far toward its gold (both colours by name from the data: `veteran_ring_light_rgb`, `elite_rim_gold_rgb`); `PENNANT_CLOTH` is that mix. The staff, the graphite round the cloth, the cloth's size and the pulse (the cloth `white` of the way to white while it runs, the lozenges) are untouched. `src/world/effects/dev/banner.ts` (`pennantWith`, the dev page's copy) follows, held to the game's by `tests/world/effects/pennant-dev.test.ts`.
+- RED FIRST, MEASURED: `tests/world/effects/pennant.test.ts` before the build 1 failed of 18 with pennant-dev ("expected 0.6 to be undefined": the old word stood). After: tsc clean (no output); quick list 29 files, 474 passed, 0 failed, 0 skipped, 3 expected fail.
+- THE SHEET, BEFORE BESIDE BUILT: `assets-src/fx-banner/proof/Dusk Knight - Pennant cloth half way to gold before and built - 2 windows - main 054cb0ea - 1820x1770.png` (354,100 B), by `assets-src/fx-banner/cloth_built_proof.py`, which proves before it writes. MEASURED on the drawn stills (my script's own figures, held by no test; the colour itself is held by the test above): BEFORE and BUILT differ, 140 px on the computer, 314 px on the upright phone; the cloth read back (230, 200, 143), asked (230, 200, 143), off 0.0 (0 wanted) in both windows; before (239, 225, 200); 14 percent of the way before, 50 built; 6 of 6 linked bodies wear one; in the pulse, half gone, the cloth reads (238, 218, 179), paler than at rest. Against the sheet's own cell HALF the build differs by 1 of 255 at most in a channel (the sheet mixed in two steps and read (230, 199, 143); the build mixes once). On the phone the ride's own Rally stands at the still's tick: its own pennants, the game's, moved with the build (205 px between the two stills with no stand-in; 0 on the computer).
+- A FRESH EYE WOULD FAULT (the list on the sheet, `cloth_built_faults.txt`): the change is told only side by side on the computer; the cloth flat, the dark staff carries the mark (T51's fault 6, named, no cure asked); the knot's pennants still lie over one another (fault 7, named, no cure asked); in the pulse the cloth goes back toward the old pale and may read as the old cloth flashing back (the pulse as it is, as ruled; not judged moving); the computer's stills stand on the page's flat field.
+- NOT DONE: the whole run (two files the game loads moved since 169e5703: `shots.ts`, `status.ts`): once, on T50's main merged in, when it lands; then the hand-in by full sha. The iPad and the sideways phone.
+
+THE PALE BARS WITH DARK RIMS ABOUT THE KNIGHT (the floors builder's forty-sixth sheet, the wide still of LA1.3, tick 4148): NOT OF MY TABLE. They are the DEAD FUSE'S NEUTRAL SPARK, the marks' painter's: `src/world/marks/paint.ts` (the form `spark`: "separate strokes on the bearings of a star, long and short by turns, none reaching the centre"), `src/world/marks/numbers.ts` l.910 (`SPARK`: eight strokes), in the neutral cue's two colours, laid by the plan's own line where a Sapper is felled before its blast (game-plan/ENEMIES-behaviours.md l.302: "Show a neutral broken spark at the death point"). The floors builder's own report names the mark of that tick: "a Dead Fuse at the knight himself, under his effects".
+- MEASURED on his sheet (a JPG; a box of 360 by 260 px about the knight, within 22 of 255 a channel): 3,981 px of the cue's off-white #DEDFDD and 3,527 px of its graphite #30343C; a box of the same size lower on the grass holds 0 and 4. READ, not shot: I made no still of that tick (his ride is his own page's, no committed replay), and which strokes belong to which Sapper I did not count.
+- WHAT IS MINE BESIDE IT AND NOT BUILT: the pop itself (l.304: "S1 centre flashes warm white, S2 spills a low burst of smoke and grit in separated puffs, S3 crumples into the killing element's remnant") has no painter in `src/world/effects/`; neither has the Lit Fuse's live blast. With no pop over it the spark stands alone as eight clean bars, which is why it reads as a stand-in.
+- MY PICK: the strokes' cure is the marks' painter's (his fixture, his numbers). I offer the Dead Fuse's pop on a sheet (the flash, the puffs and the grit from the kegs' kept pieces, no take) behind the Rune Stones and the Cinder Hatchets, if the lead says it is mine.
+
+PYRE NOVA AND RIME GLAIVE (the lead, 12:26 AM MT: "do Pyre Nova and Rime Glaive draw a stand-in today (READ, or by a still)?"): YES, both, READ, no still made. Each hands the scene a shape under its own id (`src/sim/weapons/pyre_nova.ts` l.54, a ring; `src/sim/weapons/rime_glaive.ts` l.149, a circle in flight); `src/world/effects/weapons.ts` (`shapeLines`, l.238) has a line for neither, so the scene's own stand-in draws them (`src/scenes/level/table.ts` l.930 `weaponShape`, l.1304 `level.weapon.trace`): a white ring that grows from the knight, and a white circle that flies out and back.
+
+THE ROW AFTER THE PENNANT (the lead, 12:26 AM MT): the painted looks of the Rune Stones, then the Cinder Hatchets, each on a sheet first, then cut, red first.
+
+## Q7 T51: THE SHOT'S PAINTER KEEPS NOTHING (PUSHED, NOT HANDED IN: NO WHOLE RUN YET)
+
+Written 12:14 AM MT, Dec 6, 2026 (clock read). Start 2:32 AM MT, Dec 3; 4182 working minutes at this writing. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY: the scene's item of a shot says the missile's way (`angle`), the bow's mouth (`from`) and the length flown behind its head (`flown`) since the stick round (src/contracts/world.ts l.572-583; src/scenes/level/model.ts l.2958-2971). My painter still kept its own memory of each (a map by the shot's id, `SHOTS_KEPT`, `shotFactsOf`): two memories of one fact, and a still drawn by a fresh painter (a replay stepped to a tick) could show a round where the game shows an arrow, and a whole tail on a shot a step from the bow.
+- WHAT MOVED: `src/world/effects/shots.ts`: `shotFactsOf`, `SeenShot`, `SHOTS_KEPT` and the map are gone; `shotFacts(item)` reads the item alone. Where `from` and `flown` are both said: the way is `angle`, the tail no longer than `flown`. Where neither is said (a state shown by hand): the way is the line from the place it was to the head and the tail is whole; where those two places meet as well, the round shot as before. `tests/world/effects/shots.test.ts`: the tests of the memory rewritten.
+- RED FIRST, MEASURED: before the build 4 failed of 16 in that file (a fresh painter drew a round where the item said a way; the same painter remembered a way by the id; the file held the map; a shot first drawn late had its whole tail). After: tsc clean (no output); quick list (`tests/world/effects`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`) 29 files, 474 passed, 0 failed, 0 skipped, 3 expected fail.
+- NOT DONE: no whole run (a file the game loads moved, so it is owed before a hand-in: I make it once, on the main of T50 merged in, in the re-pointed tree; the disk has under 1 GB free and no new tree fits). No still of a shot remade: STATED, not measured on a picture, that the game's own play looks as before (there the scene's word and my old memory agreed).
+- PICK (mine, a wrong one costs little): an item with `from` and `flown` is believed over its two places (the contract's line: "With it `angle` says the missile's way").
+
+## Q7 T51: THE PENNANT'S CLOTH FROM PALE TO GOLD, A SHEET (NOTHING BUILT); THE FORWARD WEAPONS' WHITE OUTLINES, WHICH ARE IN MY TABLE; THE LEAD'S WORD ON THE LEVEL UP SHEETS
+
+Written 12:10 AM MT, Dec 6, 2026 (clock read). Start 2:32 AM MT, Dec 3; 4178 working minutes at this writing. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 11:56 PM MT, Dec 5: the nine Level Up sheets RECEIVED, not looked at before the cut of T50; my six picks stand as working picks; the stills are remade on the main of T50 when it lands, not before; nothing of it is cut into the game until his word.
+
+THE PENNANT'S CLOTH (the lead's ruling of 11:22 PM MT, Dec 5: "The pennants cloth at BONE or further to gold: YES, on a sheet first, T51").
+- THE SHEET: `assets-src/fx-banner/proof/Dusk Knight - Pennant cloth from pale to gold nothing built - 2 windows - main 054cb0ea - 1820x3618.png` (756,437 B), made by `assets-src/fx-banner/cloth_proof.py`; numbers in `proof/cloth-measured.json`; my faults in `cloth_faults.txt`. Computer at tick 17850 and upright phone at tick 7200 of the stored rides, six linked bodies each, at 100 percent and enlarged 2 times by whole pixels. Six cells a window: the still with no stand-in, the game now (clothPale 0.6), BONE (0), HALF (-0.5), DEEP (-1), GOLD (-2).
+- WHAT THE VALUES ARE: the cloth is the warm bone (`banner.ts` l.62: the plan's bone-white a third of the way to its gold) this far back toward the bone-white; under 0 it goes on toward the gold. From the bone-white to the gold: the game now 14 percent, BONE 33, HALF 50, DEEP 67, GOLD 100.
+- MEASURED on the drawn stills (my script's own figures, held by no test): the stills of a window differ two by two (least pixels differing of any two: 140 computer, 311 phone); 6 of 6 linked bodies wear a pennant under every value in both windows; the cloth's colour read back from the still stands 0.0 of RGB distance from the colour asked at every value (0 wanted): (239, 225, 200), (234, 211, 169), (230, 199, 143), (226, 187, 117), (218, 163, 65).
+- A FINDING ON THE WAY: at the phone's tick a Rally of the ride itself stands, so the game draws its OWN pennants there (seen in the first cell), and the first stills showed the game's pale pennants beside the value's. CURED in the dev page alone: `pennantsCured` now lays the ride's own pennants under the same words (`src/world/effects/dev/dev.ts`; the game loads none of it: READ by search, no file of `src/` outside `dev/` names it). MEASURED after: tsc clean; the quick list 29 files, 474 passed, 0 failed, 3 expected fail. The stills were made again after the cure. Phone: 68 pixels of the ride's own pennants change between the game's still and the last value's, outside the stand-ins' boxes; computer: 0 (no Rally of the ride at that tick).
+- MY FAULTS (the full list at the sheet's foot): the game now reads over a knot as pale flecks, not as the plan's "bone-gold" (ENEMIES-elites.md l.45); BONE is cream and little changed; DEEP nears the light of the dirt and of the Raiders' shield rims; GOLD is the elite's rim gold itself, so one thing reads as another, and its tongues melt into the dirt; at every value the cloth is one flat colour and the dark staff carries the mark (flat or plastic material); in a knot the pennants lie over each other (parts pass through); the computer's knot stands on a ground mark of the ride, not on the bare floor; flicker and motion not judged on stills; the pulse is not shown (unchanged).
+- MY PICK: HALF, the cloth half way from the plan's bone-white to its gold. In the build the word is named for what it does (the share toward the gold), red first, the pulse as it is. NOT BUILT: it waits on the lead's look.
+
+THE FORWARD WEAPONS' WHITE OUTLINES (the lead's row of 11:56 PM MT, from the scene builder's stills: Saint's Ray, the Cathedral of Dawn, the Storm Falcons, Rune Stones and Hatchets, the Iron Snares' tell). NONE of the six is in my table, and none has a painted look owed by me in the sample's rounds:
+- My table is the sample's: the ten weapons a first run can be offered (work/SAMPLE-MAP.md l.57, MEASURED there in the replays: greatsword, knight_lance, spiked_flail, longbow, fireball, frost_horn, iron_bulwark, thunder_bell, censer, blight_curse; l.211: "All ten by the gate ... evolved forms belong to `arsenal`"), and the Unbroken Charge by its own ruling.
+- READ by search of `src/world/effects/*.ts` against the ids of `src/data/weapons.json`: no line of mine names `saints_ray`, `storm_falcons`, `rune_stones`, `cinder_hatchets`, `iron_snares` or the fusion `cathedral_of_dawn`; nor `plague_mire`, `pyre_nova`, `rime_glaive`, `comet_flail`, `frostfire_maelstrom`, `stormward_snares`, `the_wild_hunt`. Each of them is drawn by the scene's stand-in.
+- THE ROUND: all of them are of the unit `arsenal`, Phase 4 (kit/02-SUBJECT.md l.136: "The weapons, their evolved forms, the fusions, the relics, pickups, statuses and every effect"). None is owed in a round of Phase 3 by my table. If one of them can be met in the first ten minutes of level 1 after the stick round (the scene builder's stills are of a dev ride, by the lead's words), it outranks: say which and I take it first, on a sheet.
+
+NOT DONE: the pennant's build (waits on the look); the Great Barrel clip of T50 (waits on a tree with the scene's keg items); the dev page's two reads of `st.rider.facing` (after T50 lands); the Level Up stills on the main of T50 (when it lands).
+
+## Q7 LEVEL UP: THE PAINT OF THE MOMENT, NINE SHEETS (SHEETS FIRST, NOTHING CUT INTO THE GAME), STILLS OF MAIN bb9f84f1
+
+Written 11:52 PM MT, Dec 5. Start 2:32 AM MT, Dec 3; 4160 working minutes at this writing. Takes: 35 made, none new (no picture model was used for these sheets). Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE ROW (the lead's mail of 10:55 PM MT, addendum 037 at origin lead/addenda-037 = 4e0866a547e811cc0d669a68be8fac2ce72d6033): the paint of the moment, (a) the slow rays behind the heading, (b) the sparks, at most 40 alive, (c) the gold ring that runs out from the knight in 0.35 s, (d) the one sweep of light across the letters, (e) the pulse of the newest pip, (f) the one gold pulse of the XP bar; the entrance at 0.12, 0.30, 0.48, 0.64 and 0.80 s, the choice at 0.15, 0.30 and 0.40 s; the palest and the darkest floor of land 1; computer and upright phone at 100 percent; the calm forms on the same sheet.
+
+WHAT I RAN: `node assets-src/fx-levelup/stills.mjs` in the worktree of main bb9f84f1 (built there earlier; no new tree: 1.1 GB free on the disk) for the stills; `DK_MAIN=bb9f84f1 python3 -u assets-src/fx-levelup/sheet.py` for the sheets (EXIT 0). NOT RUN for this: npm test, tsc, build; no file the game loads moved, so there is no rev and no whole run. The stills are of main bb9f84f1, not of 054cb0ea (the 9:28 PM main or later is asked of a sheet that shows a body: these show the knight and foes under the paint, from the older main, and the names say so).
+
+THE SHEETS (assets-src/fx-levelup/proof/, each under 3,000,000 B; the largest 2,962,107 B):
+- computer, pale ground: heading (1620x2002); ring, bar, pips, choice (1620x3164).
+- computer, dark ground: heading (1620x2002); ring, bar, pips, choice (1620x3165).
+- upright phone, pale ground: heading (1774x2298); ring, bar, pips, choice (1914x3376).
+- upright phone, dark ground: heading (1774x2298); ring, bar, pips, choice (1914x3376).
+- the whole window scaled, both windows (2966x1443): where the paint lies; no look is judged on it.
+- level-up-measures.json: every figure below, by window and ground.
+
+MINE on the sheets: rays, sparks, ring, sweep, pip's pulse, XP bar's pulse. STAND-INS, not mine: the words, the plate, the pill, the cards, the pips, the tools, the dim, the strip's centre fading.
+
+MEASURED (by the script, on the stills it drew; a figure of my own script, held by no test of the repo):
+- Every pair of stills set side by side differs: least pixels differing, heading 36,100 (computer) and 18,006 (upright phone); ring, bar, pips and choice 11,210 and 11,320 (computer pale, dark), 10,410 and 11,190 (phone pale, dark).
+- The ring, read back from the drawn still: radius 202 px of 202.7 wanted at 0.12 s and 318 of 318.3 at 0.30 s (computer); 221 of 221.3 and 347 of 347.4 (upright phone). Its middle stands at most 0.7 px from the knight's ground point (0 wanted).
+- The XP bar as drawn minus the layout's box: 0, 0, 0, 0 px. The heading's middle minus the window's middle: 0.5 px (computer), -0.5 px (phone).
+- Sparks: 60 dealt, 48 born (a spark that would pass the cap is not born), most alive 40 of 40 allowed, sampled 60 times a second; alive at 0.12, 0.30, 0.48, 0.64, 0.80 s: 2, 20, 39, 22, 0; the last dies at 0.78 s.
+- Reduce Motion: 0 pixels of the heading's crop differ between 0.40 and 0.80 s (the rays stand). The choice: 0 pixels of the window left of the paint at 0.40 s.
+- THE LIGHT RULE: the paint moves at most 5.63 % and 5.68 % of the window (computer pale, dark) and 4.30 % and 4.33 % (phone) in any state shown (a channel moved by more than 8 of 255); the most is the steady form at 0.48 s, the full form's most is 5.09 % and 5.14 % (computer, the bar's pulse with the ring at 0.06 s) and 3.23 % and 3.26 % (phone). It raises 0 pixels past its palest gold (234, 211, 169): never white. Its nearest colour stands 112.7 of RGB distance from a danger colour (addendum line 117).
+
+THE GROUND, a finding: land 1 has ONE floor (`floor-la1`). "Palest" and "darkest" here are the palest and the darkest level-up moments of the la1-1 ride by the mean light of the drawn field under the paint: computer 132.4 (under the heading) and 128.0 (under the ring) against 118.6 and 123.3; upright phone 126.2 and 127.9 against 109.0 and 124.7, of 255. They differ little; the dark ones are the crowded ones.
+
+THE KNIGHT'S PLACE IN THE RING: the ring is centred on the rules' ground point under the horse; his red cloth, as drawn, stands from that point +29, -70 px (computer pale), -31, -68 (computer dark), -40, -87 (phone pale), -39, -77 (phone dark).
+
+MY OWN FAULTS (by the kinds of kit/FAULTS.md; no picture gets a number; the full lists stand at each sheet's foot and in assets-src/fx-levelup/faults/):
+- Flat or plastic material: the rays are one fan of soft wedges in one gold; the sparks one four-point star; the ring one even line that reads as a drawn circle more than light on the ground.
+- Parts pass through each other: the ring, drawn by the app over the field, lies over the knight, the foes and the pickups alike.
+- One thing reads as another: at 0.12 s of the entrance and 0.30 s of the choice the stand-in words and the strip's clock stand in each other (not my paint); the steady highlight and the steady rim of the calm forms are hard to tell from the plain words and the bar's own frame; the knight rides in the ring's upper half.
+- Empty or unfinished area, visible seam or edge: on the computer the heading stands against the window's top and the fan is cut to its lower half; on the phone the lit build rows cut the fan's upper left.
+- Flicker or pop, motion that stutters or floats: NOT JUDGED, stills show neither. Does not match the approved picture: no picture of this screen is approved.
+- On the phone's dark ground the field's own dimmed danger mark lies under the plate and the rays; the paint holds none of that colour.
+
+PICKS: 30, all in the `LOOK` table of assets-src/fx-levelup/sheet.py (lines 36 to 67), each with its line; none is a setting of the game.
+
+QUESTIONS, each with my pick (I build on the pick unless the lead says no):
+1. Palest and darkest floor, with one floor in land 1: the palest and darkest level-up moments of the ride. Pick: stands.
+2. The order: plate under the rays, then rays, sparks, words. Pick: so; the gold reads alike on both grounds.
+3. The ring's middle: the rules' ground point, no new door of the scene. Pick: so; lifted by the knight's height if Brandon faults it.
+4. The calm forms where the mail is silent: under Reduce Motion no sweep (it moves) and the XP bar's pulse stays; under Flashing reduced the ring, the rays and the sparks stay. Pick: so.
+5. The sweep runs once from the middle of the heading's time for level_up_heading_s; the pip breathes once in 1.2 s and stops at the choice. Pick: so.
+6. The clock and the words crossing at 0.12 s: the strip's owner's. Pick: the strip's centre is gone before the words begin.
+7. The XP bar and the build rows are shown lit while the rest of the strip dims: a stand-in's guess. Pick: so until the kit builder's forms stand.
+
+NOT DONE: nothing cut into the game; no film (motion not shown); the sideways phone and the iPad (not asked); the kit builder's forms (stand-ins here); the Great Barrel clip of T50 (waits on a tree with the scene's keg items); the pennant's cloth sheet of T51.
+
+## THE ZOOM ROW: WHICH PICTURES ARE DRAWN LARGER THAN THEY ARE CUT AT A CLOSER START (READ AND MEASURED ONLY, NOTHING BUILT), ON MAIN bb9f84f1; AND THE MERGE OF MAIN 054cb0ea, 32180ba44bb89325acb24275a01b5ab1ad21dcb0 (written 11:19 PM MT, Dec 5, clock read)
+
+Start 2:32 AM MT, Dec 3; 4127 working minutes at this writing. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE ROW (the lead's mail of 8:13 PM MT): for the pictures a player meets in the first ten minutes of level 1 of land 1, in the four windows, the cut's pixels beside the drawn pixels at start values 1.00, 0.83, 0.75 and 0.67 of the field's zoom; the worst first; two crops at 100 percent of the worst three at 0.75 beside 1.00 from the built page; what I would cut larger and its megabytes. My guess was 2.5 hours from 9:35 PM MT; it took about 1 hour 45 minutes (9:35 PM to 11:19 PM), the page's rides being the long part.
+
+THE MERGE: `git merge origin/main` of main 054cb0eab64119687111e5304adfd9751b198574 (the stick round, landed 9:27 PM MT by the lead's mail of 10:05 PM) into `agent/world-effects` at f905cbeb: commit 32180ba44bb89325acb24275a01b5ab1ad21dcb0, a merge, no rebase, no force, clean by itself, pushed 10:06 PM MT. No file the game loads of mine moved in it, so no whole run was made and the handed sha stays 169e5703 (TAKEN for T50). RAN on it in the clone, MEASURED, 11:17 PM MT: `npx tsc --noEmit` exit 0, no output; the quick list (`tests/world/effects`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`): 29 files, 474 passed, 0 failed, 3 expected fail, exit 0.
+
+THE LEAD'S ONE LINE (10:05 PM: a test that lays a view of 1.00 by a typed number, or reads the side he faces to know where a forward weapon strikes): READ by search over `tests/world/effects/` and `src/world/effects/`, not run: no test of mine lays a view by a typed 1.00 and none reads the side he faces. My painters take the item's `angle` or `facing` as the scene gives it. My dev page (no test, loaded by no game) reads `st.rider.facing` twice: `src/world/effects/dev/dev.ts` l.1142 (the Frost breath's stand-in) and l.1791 (`chargeHere`); both go to `rider.dir` when it is on my main (ADDENDUM 036).
+
+### How it was measured
+
+- A PROBE, committed nowhere (`/tmp/zoomprobe`): main bb9f84f1 in a thrown-away tree with one uncommitted patch of `src/scenes/level/view.ts` that only NOTES, where the scene lays a picture part, the frame's name, its size in lengths and the pixels of its cut, the field's zoom and the scale of the world's box of that picture; and can leave one frame out. `npm run build` of that tree (exit 0). PROVED that the patch moves no pixel: the tree was put back to main (`git checkout -- src/scenes/level/view.ts`, status clean), built again (exit 0), and three stills of the plain build (iPad, start 0.75 at steps 190 and 4380, start 1.00 at step 190) are byte for byte the stills of the patched build (6,875,285 B, 6,953,492 B, 6,895,759 B; `cmp`). MEASURED.
+- THE RIDES: sixteen rides of LA1.1 recorded headless (`tools/lib/judged-ride.mjs` `recordRide`, the rider with no ranks, seed 20261202), one a window and start value, the start value laid into the ride's start state; all sixteen end `clear`. Each was traced headless for the field's zoom at every step and the bodies in the rectangle shown.
+- ON THE BUILT PAGE (`window.showcase`, Chromium of the tree's own `tools/browser.mjs`): wide 1: every 10 steps to 36000, 571 frames named, 0 faults, 1654.765 s; wide 0.75: every 20 steps to 18400, 355 frames named, 0 faults, 549.534 s; ipad 1: every 20 steps to 18400, 363 frames named, 0 faults, 851.447 s; ipad 0.75: every 10 steps to 36000, 554 frames named, 0 faults, 2150.692 s; ipad 0.67: every 20 steps to 18400, 348 frames named, 0 faults, 685.552 s; phoneUpright 0.75: every 20 steps to 18400, 364 frames named, 0 faults, 683.666 s; phoneSideways 0.75: every 20 steps to 18400, 354 frames named, 0 faults, 389.688 s. A cell of the table with no mark is MEASURED in such a ride; a cell marked `~` is by the law below from the measured rides (the picture's own stretch as measured, times the window's pixels a length, over the zoom of that window and start value at that step by the headless trace).
+- THE LABEL: every figure here is my own probe's and no test holds it: by the lead's rule they are STATED until a test does. What is MEASURED in the stricter sense is on the six sheets: the sizes there are read from the still's own pixels.
+- NOT COUNTED: shapes (rings, discs, sectors, boxes, triangles) are drawn by the app as lines and fills and are sharp at any zoom; the interface (top strip, build rows, the stick) does not zoom with the field. A picture noted is a picture laid, in the window or just outside it: the largest shadow of the table (5.31) stood outside the window at its step.
+
+### The law, in one line
+
+A picture at its natural size is drawn at (the window's pixels a length at 1.00) / (98.534, the pixels a length every part of the packs is cut at but `fx-steel`, 211.85) / (the field's zoom). The window's pixels a length at 1.00: computer 80.000, iPad 98.534, both phones 96.442 (`src/core/window.ts`: `view_area_L2`, `view_min_aspect`, `view_max_aspect`). So at 1.00 / 0.83 / 0.75 / 0.67 a picture at its natural size is drawn, for one pixel cut: computer 0.81 / 0.98 / 1.08 / 1.21; iPad 1.00 / 1.20 / 1.33 / 1.49; phones 0.98 / 1.18 / 1.31 / 1.46. THE COMPUTER AT 0.75 IS ALL BUT SHARP (1.08); THE IPAD AND THE PHONES ARE A THIRD OVER THEIR CUT. A wider computer window than 1920 is not in the four: by the law a 2560x1440 window is 106.7 px a length, 1.44 at 0.75.
+
+### How long it lasts, and who is met at which zoom (the headless trace, all four windows alike within a hundredth)
+
+- Start 0.75: 0.75 through the first 30 s; 0.76 at 1:00; 0.78 at 1:30; 0.80 at 2:00; 0.83 at 2:30; 0.86 to 0.87 at 3:00; 0.89 to 0.92 at 3:30; 0.93 at 4:00; 0.96 to 0.98 at 4:30; 1.00 at about 5:03 to 5:05. The Giant Boar Raider's ring fight begins at 5:07 at 1.085 (iPad), 1.232 (computer), 1.25 (sideways phone), 1.00 (upright phone); after it 1.00.
+- The least zoom a body is seen at, start 0.75: the Boar Raider 0.750 (from second 1); the Gargoyle Hound 0.760 (from 1:02); the Ironclad Captain 0.778 (1:32); the Boar Raider elite 0.86 to 0.88 (3:03); the Giant Boar Raider never under 1.00; the Gargoyle Hound elite 1.00 (about 8:10).
+- Start 0.67: the Hound 0.683, the Captain 0.707 to 0.719, the elite 0.82. Start 0.83: the Hound 0.837, the Captain 0.849, the elite 0.91; 1.00 at about 4:28.
+- THE DREAD SIEGE-BREAKER OGRE IS NOT MET in the first ten minutes of these rides (it is the level's end, in a ring fight at 1.00 or wider): it has no row.
+- So the softness of a closer start is the first five minutes of a level, strongest in the first two, and it is the knight, his horse, the regular Boar Raiders and Hounds, the floor, the pickups and gems and a first build's weapon effects that carry it. Every level begins so, not level 1 alone.
+
+### The table: drawn pixels for one pixel cut, the worst first (by iPad at 0.75)
+
+```
+the part (its frame drawn largest)                                   cut px iPad 0.75 px  first | computer 1.00   0.83   0.75   0.67  |     iPad 1.00   0.83   0.75   0.67  |  upright 1.00   0.83   0.75   0.67  | sideways 1.00   0.83   0.75   0.67 
+the shadow under every body (body-common/shadow)                      74x24      393x127     10 |           3.23   3.89~  4.31   4.82~ |           3.98   4.80~  5.31   5.94  |           3.90~  4.69~  5.20   5.82~ |           3.90~  4.69~  5.20   5.82~
+the lance: its after-streak (fx-lance/after)                         190x37      554x108    460 |           2.02   2.17~  2.40~  2.68~ |           2.49   2.68~  2.91   3.31  |           2.44~  2.62~  2.89~  3.23~ |           2.44~  2.62~  2.89~  3.23~
+steel sparks of a strike (fx-steel/spark-3)                         159x142      363x324    220 |           1.39   1.67~  1.85   2.07~ |           1.71   2.06~  2.28   2.55  |           1.67~  2.02~  2.23   2.50~ |           1.67~  2.02~  2.23   2.50~
+the Boar Raider (body-la1-boar-raider/arrival-1)                      46x54        66x78     80 |           0.87   1.05~  1.17   1.31~ |           1.08   1.30~  1.44   1.61  |           1.05~  1.27~  1.41   1.57~ |           1.05~  1.27~  1.41   1.57~
+the Gargoyle Hound (body-la1-gargoyle-hound/arrival-1)                71x37       101x53   3690 |           0.88   1.06~  1.16   1.29~ |           1.09   1.30~  1.43   1.59  |           1.07~  1.27~  1.39   1.56~ |           1.07~  1.27~  1.40   1.56~
+the floor (floor-la1/paving_f)                                       149x72      212x103     10 |           0.87   1.05~  1.16   1.30~ |           1.07   1.29~  1.43   1.60  |           1.05~  1.26~  1.40   1.56~ |           1.05~  1.26~  1.40   1.56~
+the Ironclad Captain (body-la1-ironclad-captain/arrival-1)          123x115      170x159   5510 |           0.87   1.03~  1.11   1.23~ |           1.07   1.26~  1.38   1.52  |           1.05~  1.24~  1.35~  1.49~ |           1.05~  1.24~  1.35~  1.49~
+the horse (mount-destrier/mane-1)                                     47x25        64x34     10 |           0.83   1.00~  1.10   1.23~ |           1.02   1.23~  1.36   1.52  |           1.00~  1.20~  1.33   1.49~ |           1.00~  1.20~  1.33   1.49~
+the knight (rider/edge-cape-2)                                        82x43       110x58     80 |           0.82   0.99~  1.09   1.22~ |           1.01   1.22~  1.34   1.51  |           0.99~  1.19~  1.32   1.47~ |           0.99~  1.19~  1.32   1.47~
+gems, coins, pickups, chests, kegs (props-la1/pickup_horn)            58x40        78x54    100 |           0.82   0.98~  1.09   1.22~ |           1.01   1.21~  1.34   1.50  |           0.99~  1.19~  1.31   1.47~ |           0.99~  1.19~  1.31   1.47~
+the greatsword: its cut (fx-greatsword/cut-110-2)                   135x228      180x305     10 |           0.81   0.98~  1.09   1.21~ |           1.00   1.21~  1.34   1.50  |           0.98~  1.18~  1.31   1.46~ |           0.98~  1.18~  1.31   1.46~
+ring marks (fx-rings/tick)                                            27x35        32x42   2020 |           0.73   0.88~  0.97   1.09~ |           0.90   1.08~  1.20   1.34  |           0.88~  1.06~  1.17   1.31~ |           0.88~  1.06~  1.17   1.31~
+the Boar Raider elite (body-la1-boar-raider-elite/flash-head-move-    46x42        54x50  10960 |           0.86   0.93~  0.98   1.03~ |           1.06~  1.15~  1.18   1.27  |           1.04~  1.12~  1.18   1.24~ |           1.04~  1.12~  1.18   1.24~
+the censer: its smoke (fx-censer/curls)                             334x333      380x379    840 |           0.81   0.83~  0.92   1.03~ |           1.00~  1.03~  1.14   1.27  |           0.98~  1.01~  1.11   1.25~ |           0.98~  1.01~  1.11   1.25~
+the Gargoyle Hound elite (body-la1-gargoyle-hound-elite/flash-head    38x48        41x51  29420 |           0.87   0.87~  0.87~  0.87~ |           1.07~  1.07~  1.07   1.07~ |           1.05~  1.05~  1.05~  1.05~ |           1.05~  1.05~  1.05~  1.05~
+the curse: its vine (fx-curse/vine)                                  246x49       255x51  29470 |           0.84   0.84~  0.84~  0.84~ |           1.04~  1.04~  1.04~  1.04~ |           1.02~  1.02~  1.02~  1.02~ |           1.02~  1.02~  1.02~  1.02~
+the longbow: its arrow (fx-longbow/arrow)                             95x20        97x20  30510 |           0.83~  0.83~  0.83~  0.83~ |           1.02~  1.02~  1.02   1.02~ |           1.00~  1.00~  1.00~  1.00~ |           1.00~  1.00~  1.00~  1.00~
+the Giant Boar Raider (body-la1-giant-boar-raider/edge-cry-strike-  165x172      169x176  18380 |           0.80~  0.81~  0.82~  0.81~ |           1.02~  1.02~  1.02~  1.02~ |           1.05~  1.05~  1.05~  1.05~ |           0.98~  0.98~  0.99~  0.97~
+the solids and walls (walls-la1/ring_broken_lying)                    48x21        48x21  18380 |           0.77~  0.81~  0.79~  0.81~ |           1.00~  1.00~  1.00~  1.00~ |           0.98~  0.99~  0.99~  0.99~ |           0.98~  0.98~  0.98~  0.94~
+bars over bodies (the kit) (ui-kit/health_track)                     162x29       161x29   2660 |           0.61~  0.73~  0.81~  0.90~ |           0.75   0.90~  0.99~  1.11~ |           0.73~  0.88~  0.97~  1.08~ |           0.73~  0.88~  0.97~  1.08~
+ice on a frozen body (body-ice/cluster-2)                           167x224      147x198  13340 |           0.68~  0.70~  0.73~  0.75~ |           0.84   0.87~  0.88~  0.93~ |           0.82~  0.85~  0.88~  0.91~ |           0.82~  0.85~  0.88~  0.91~
+the bulwark: its wave (fx-bulwark/wave)                             543x563      117x121  30560 |           0.17~  0.17~  0.17~  0.17~ |           0.22~  0.22~  0.22   0.22~ |           0.21~  0.21~  0.21~  0.21~ |           0.21~  0.21~  0.21~  0.21~
+```
+
+Read with it: `cut px` is the frame's own box in its sheet; `iPad 0.75 px` is that box as drawn at the row's worst; `first` is the step it was first laid (60 steps a second).
+
+### The six sheets (each two crops at 100 percent, the start value 0.75 beside 1.00, iPad, from the built page)
+
+Committed under `assets-src/fx-zoom-row/proof/`, made by `/tmp/zoomprobe/crops.py`, which PROVES before it writes: the two stills differ; each still differs from the same still with that frame left out (the picture is in it); the page drew each step twice the same; and the size is the box of the pixels that differ, read from the still itself, beside the cut's painted box.
+
+- the worst by the number: the shadow, under a solid (`body-common/shadow`, 72x24 px painted): at 0.75 (step 1700, zoom 0.750) drawn 302x56 px, 4.19 for one cut (the page's own number 4.08); at 1.00 (step 1470) drawn 262x106 px, 3.64 (3.98). `Dusk Knight - ZOOM ROW the shadow under a solid at start 0.75 beside 1.00, iPad crops at 100 percent - main bb9f84f1 - 1248x991.png`, 1,326,568 B.
+- the second: the lance's after-streak (`fx-lance/after`, 190x37 px painted): at 0.75 (step 4380, zoom 0.765) drawn 553x49 px, 2.91 for one cut (the page's own number 2.91); at 1.00 (step 4520) drawn 423x38 px, 2.23 (2.23). `Dusk Knight - ZOOM ROW the lance's after-streak at start 0.75 beside 1.00, iPad crops at 100 percent - main bb9f84f1 - 1708x1137.png`, 2,310,618 B.
+- the third: a steel spark at its strongest (`fx-steel/spark-3`, 157x140 px painted): at 0.75 (step 561, zoom 0.750) drawn 269x225 px, 1.66 for one cut (the page's own number 1.64); at 1.00 (step 842) drawn 195x176 px, 1.25 (1.23). `Dusk Knight - ZOOM ROW steel sparks of a strike at start 0.75 beside 1.00, iPad crops at 100 percent - main bb9f84f1 - 1248x970.png`, 1,275,755 B.
+- added by me: the knight (`rider/knight`, 130x95 px painted): at 0.75 (step 190, zoom 0.750) drawn 170x129 px, 1.33 for one cut (the page's own number 1.33); at 1.00 (step 190) drawn 128x97 px, 1.00 (1.00). `Dusk Knight - ZOOM ROW the knight at start 0.75 beside 1.00, iPad crops at 100 percent - main bb9f84f1 - 1248x949.png`, 1,249,400 B.
+- added by me: the Boar Raider (`body-la1-boar-raider/move-1`, 45x54 px painted): at 0.75 (step 190, zoom 0.750) drawn 61x76 px, 1.38 for one cut (the page's own number 1.34); at 1.00 (step 190) drawn 46x56 px, 1.03 (1.01). `Dusk Knight - ZOOM ROW the Boar Raider at start 0.75 beside 1.00, iPad crops at 100 percent - main bb9f84f1 - 1248x949.png`, 1,227,012 B.
+- added by me: the floor, a paving piece (`floor-la1/paving_f`, 149x72 px painted): at 0.75 (step 190, zoom 0.750) drawn 208x103 px, 1.41 for one cut (the page's own number 1.41); at 1.00 (step 190) drawn 156x77 px, 1.06 (1.06). `Dusk Knight - ZOOM ROW the floor (a paving piece) at start 0.75 beside 1.00, iPad crops at 100 percent - main bb9f84f1 - 1248x949.png`, 1,189,979 B.
+- the table as a sheet: `Dusk Knight - ZOOM ROW table, drawn over cut in four windows at four start values - main bb9f84f1 - 2004x783.png`, 191,069 B. Its own faults: the heads of the columns stand a letter off their numbers; `iPad 0.75 px` multiplies both sides of the cut by the row's worst, which for the three stretched pictures is the stretch along only (the lance's streak is drawn 553x49, not 554x108).
+- For the shadow and the streak the figure is the stretch along (the across is beside it on the sheet); for the others the mean of both sides. All seven lie in `assets-src/fx-lance/proof/` (the row has no part of its own; no new folder was made under `assets-src/`, which the packer reads).
+
+WHAT A FRESH EYE WOULD FAULT (the kinds of `kit/FAULTS.md`; no number, the comparison sets are missing):
+- The worst three by the number are no fault to the eye. The shadow is one soft blot stretched under whatever stands on it (4 to 5 times its cut under a wall or ruin, and mostly hidden by it); the lance's after-streak is a soft streak of light stretched along its length by my own painter; a steel spark grows as it fades and passes twice its cut only when it is all but gone (0.04 of full strength). None of the three has an edge that should be sharp. Kind: none.
+- `blurry where it should be sharp`, the real row: at 0.75 on the iPad the knight (1.33), his horse (1.36), the Boar Raider (1.38 to 1.44), the Hound (1.43), the floor's paving and grass (1.41 to 1.43), the pickups and gems (1.34). On the crops the dark outline of the knight and the raider goes from a crisp line to a slightly soft one and the lance's tip and the helm's highlights lose their bite; the grass blades blur a little. It is mild: I judge a fresh reviewer finds it paused at full size (major), not at phone size at speed. The bodies read LARGER and clearer at 0.75 all the same, which is what Brandon asked for.
+- `stretched or smeared surface`: none seen; the stretch is even both ways for every body and floor piece (the page's own numbers and the still's agree to 0.04).
+- My own sheets' faults: the two crops of a pair are two rides (the start value moves where bodies come from), so the knight faces left in one and right in the other and the bodies around differ; the shadow's pair is under two different solids; the boxes measured include the soft edge the smoothing adds (up to 0.04 over the page's own number) and, for the shadow, any other shadow that touches it; the crops are iPad only (the phones are 2 percent under it, the computer has nothing to show at 1.08).
+
+### What I would cut larger, and its megabytes (nothing built)
+
+The sources hold far more than the cut (a Boar Raider's keys are about 774 px a length against 98.5 cut), and the packer already takes a part's own pixels a length (`fx-steel`), so a part can be cut larger without a new take. Cost by frame area (4 B a pixel of the frames of main's `pack.json`; the sheet's rounding not counted): a part cut k times as dense costs its memory times (k squared less 1); k = 4/3 (one for one on the iPad at 0.75) is +78 percent.
+
+| part | today | at 4/3 | my pick |
+|---|---|---|---|
+| the knight (`rider`) | 0.62 MB | +0.48 MB | YES, first: he is the middle of every picture at every level's start |
+| the horse (`mount-destrier`) | 1.16 MB | +0.90 MB | YES, with him |
+| the Boar Raider (`body-la1-boar-raider`) | 0.43 MB | +0.34 MB | YES if the room is found: the first body met, at 0.75 from second 1 |
+| the Gargoyle Hound (`body-la1-gargoyle-hound`) | 0.47 MB | +0.36 MB | YES if the room is found: met at 0.76 |
+| gems, coins, pickups, chests (`props-la1`) | 0.51 MB | +0.40 MB | YES if the room is found |
+| the floor (`floor-la1`) | 10.87 MB | +8.45 MB | NO: it would take the whole room; grass forgives a third |
+| the solids and walls (`walls-la1`) | 14.19 MB | +11.04 MB | NO |
+| the Ironclad Captain | 6.95 MB | +5.41 MB | NO: one body, once, at 0.78, 1.38 on the iPad |
+| the Boar Raider elite | 6.84 MB | +5.32 MB | NO: met at 0.86 or wider, 1.18 |
+| the Giant Boar Raider, the Ogre, the Hound elite | 7.21, 8.45, 4.70 MB | - | NO: never met under 1.00 |
+| the lance's streak, the steel sparks, the shadow | - | - | NO: soft by their nature; nothing to gain |
+
+- The five YES rows together: +2.48 MB. The ledger stands at 291.3 of 300 MB at its heaviest moment (READ on main bb9f84f1: the base, the kept and asked parts and LA1 by its heaviest level, LA1.10), so 8.7 MB of room today; with every planned body the same ledger's forecast, by my read of it earlier tonight, is 298.8 to 299.8 MB, 0.2 to 1.2 MB of room. So TODAY all five fit; AGAINST THE FORECAST only the knight alone fits (+0.48), the knight and horse (+1.38) do not, unless room is found elsewhere. Whether the regular bodies and props count at the peak (LA1.10) I did not prove: UNKNOWN, counted as if they do.
+- MY PICK: at 0.75 cut the knight and his horse at 4/3 (+1.38 MB) and nothing else now; the Boar Raider, the Hound and the props (+1.10 MB) when the lead names the room. At 0.83 nothing (1.20 on the iPad is under what the eye finds at speed). At 0.67 the same five and no more (1.49 on the iPad; the floor would then show, and it cannot be paid for).
+- A cut at 1.083 (one for one on the computer at 0.75) is not worth a rev: 1.08 is not seen.
+- These are not my folders (the bodies builder's, the knight painter's, the sheets builder's): I read them and moved nothing.
+
+NOT DONE: no test holds any figure of the probe; the phones and the computer at 0.83 and 0.67 were not drawn on the page (by the law); the Ogre was not met; no crop of a phone or the computer.
+
+## THE HAND-IN FOR T50: FX 41 + FX 45 + FX 46 IN ONE SHA, 169e5703e6189c8ee451561627dc227a6517f534, ON MAIN bb9f84f1 (written 9:34 PM MT, Dec 5, clock read)
+
+Start 2:32 AM MT, Dec 3; 4022 working minutes at this writing. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHAT IT IS: `git merge origin/main` (main bb9f84f150ca31cc1bc0f703a460adb27c46fc08, T49 landed 7:31 PM MT by the lead's mail of 7:33 PM) into `agent/world-effects` at 8732f166: a merge, no rebase, no force; it merged clean by itself (ASSETS.md joined by git, no hand). The merge commit is 169e5703e6189c8ee451561627dc227a6517f534 (parents 8732f166 and bb9f84f1). It holds FX 41 (the stray coins, the knife's frame), FX 45 and FX 46 (the Great Barrel) as mailed, nothing new of mine.
+
+RAN on 169e5703, MEASURED:
+- Quick list in the clone, 8:14 PM MT: tsc no output; 29 files, 474 passed, 0 failed, 3 expected fail.
+- THE WHOLE RUN, alone and niced, in the thrown-away tree `/tmp/wr` at 169e5703 (`/tmp/whole2.sh`: `npm run art`, `npm test`, `npm run build`, `npm run marks`), 8:15:06 PM to 9:34:03 PM MT:
+  - `npm run art` exit 0. It moved two files of the tree, neither committed (Q1's alone): `public/assets/common/common-0.webp` and `public/assets/common/pack.json` (the knife's frame of `assets-src/fx-knife/`). The common pack it made: 233 frames, one sheet of 2048x1608, 13,172,736 B of picture memory, the same bytes as main's 232 frames (the sheet's size did not move). Land 1's pack: 1995 frames, 27 sheets, 176,413,840 B, not moved.
+  - `npm test` exit 0 (its script runs `plan-values --check`, `tsc --noEmit`, then vitest): 1456 files, 1456 passed, 0 failed; tests 23,537 passed, 0 failed, 10 expected fail, 102 skipped, 15 todo; 4457 s. The four ledger tests that were red on the old main (c2535c66) are green on this one.
+  - `npm run build` exit 0: dist 3727 files, 137,103,336 B; 0 paths that are not relative, 0 outside addresses that could be loaded.
+  - `npm run marks` exit 0: PASS, 916 pictures read.
+  - Free disk after it: 1367 MB (1600 MB before the tree was moved to the sha; no new tree was made, the rule of 3 GB allows none).
+- `src/data/MANIFEST.json`: not moved by this branch (`git diff origin/main 169e5703 -- src/data/MANIFEST.json public/assets src/world/sheets/packs.json` is empty); the run moved none of them but the two files of the common pack above.
+- THE ROOM: the sheets builder's count after the knife's frame, STATED by him at 3:56 PM MT: the common pack 233 frames in one sheet; MEASURED the same in this run's tree. Land 1's pack gets no frame of this hand-in.
+- Expected fails of mine that stay until the scene's items are on main: `tests/world/effects/great-order.test.ts`, `tests/world/effects/strays-order.test.ts`.
+
+NOT DONE in this sha: the clip of the Great Barrel's burst over the knight with the interface on (ruled for T50, by the capture's door); the pennant's line (owed at T50); `shotFactsOf`/`SHOTS_KEPT` still stand though `from` and `flown` are on main now (a later rev, red first).
+
 ## FOR T50, WORDS OF OTHERS KEPT: THE CLIP'S DOORS, THE SCENE'S KEG ITEMS, WHO DRAWS THE GREAT BARREL WHEN (written 6:05 PM MT, Dec 5, clock read; no file moved; main still c2535c66)
 
 Start 2:32 AM MT, Dec 3; 3813 working minutes at this writing. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

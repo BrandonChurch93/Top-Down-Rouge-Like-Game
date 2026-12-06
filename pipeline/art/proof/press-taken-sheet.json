@@ -1,0 +1,188 @@
+{
+ "sha": "d53d7c1d",
+ "browser": "156.0.8078.48",
+ "drawing": "software (SwiftShader)",
+ "lands": [
+  "la1",
+  "la4",
+  "la5"
+ ],
+ "windows": {
+  "wide": {
+   "window": "1920x1080",
+   "ride": {
+    "id": "menu.title.ride",
+    "x": 48,
+    "y": 339,
+    "width": 796,
+    "height": 162
+   },
+   "bar": {
+    "x": 48,
+    "y": 512,
+    "width": 796,
+    "height": 11
+   },
+   "asking": true,
+   "first": {
+    "screen": "title",
+    "live": 0,
+    "tick": null,
+    "pressed": true,
+    "control": "menu.title.ride"
+   },
+   "shares": [
+    [
+     0.06918238993710692,
+     54.610493667614364
+    ],
+    [
+     0.9937106918238994,
+     784.4052726802792
+    ]
+   ],
+   "heldFiles": 1,
+   "comeStill": {
+    "share": 0.9937106918238994,
+    "drawnByTheLookBeforeIt": true,
+    "theMarkStillStoodAfterIt": true
+   },
+   "ended": true,
+   "begun": true,
+   "screenAfter": "teach_captions",
+   "faults": []
+  },
+  "ipad": {
+   "window": "2048x1536",
+   "ride": {
+    "id": "menu.title.ride",
+    "x": 48,
+    "y": 552,
+    "width": 912,
+    "height": 200
+   },
+   "bar": {
+    "x": 48,
+    "y": 768,
+    "width": 912,
+    "height": 16
+   },
+   "asking": true,
+   "first": {
+    "screen": "title",
+    "live": 0,
+    "tick": null,
+    "pressed": true,
+    "control": "menu.title.ride"
+   },
+   "shares": [
+    [
+     0.06707317073170732,
+     60.52388907450719
+    ],
+    [
+     0.9939024390243902,
+     896.8539926495156
+    ]
+   ],
+   "heldFiles": 1,
+   "comeStill": {
+    "share": 0.9939024390243902,
+    "drawnByTheLookBeforeIt": true,
+    "theMarkStillStoodAfterIt": false
+   },
+   "ended": true,
+   "begun": true,
+   "screenAfter": "teach_captions",
+   "faults": []
+  },
+  "phoneUpright": {
+   "window": "1179x2556",
+   "ride": {
+    "id": "menu.title.ride",
+    "x": 93,
+    "y": 2148,
+    "width": 993,
+    "height": 258
+   },
+   "bar": {
+    "x": 93,
+    "y": 2430,
+    "width": 993,
+    "height": 24
+   },
+   "asking": true,
+   "first": {
+    "screen": "title",
+    "live": 0,
+    "tick": null,
+    "pressed": true,
+    "control": "menu.title.ride"
+   },
+   "shares": [
+    [
+     0.06707317073170732,
+     65.63339458737053
+    ],
+    [
+     0.9939024390243902,
+     972.567574340127
+    ]
+   ],
+   "heldFiles": 1,
+   "comeStill": {
+    "share": 0.9939024390243902,
+    "drawnByTheLookBeforeIt": true,
+    "theMarkStillStoodAfterIt": true
+   },
+   "ended": true,
+   "begun": true,
+   "screenAfter": "teach_captions",
+   "faults": []
+  },
+  "phoneSideways": {
+   "window": "2556x1179",
+   "ride": {
+    "id": "menu.title.ride",
+    "x": 181.5,
+    "y": 355.5,
+    "width": 909,
+    "height": 192
+   },
+   "bar": {
+    "x": 181.5,
+    "y": 571.5,
+    "width": 909,
+    "height": 24
+   },
+   "asking": true,
+   "first": {
+    "screen": "title",
+    "live": 0,
+    "tick": null,
+    "pressed": true,
+    "control": "menu.title.ride"
+   },
+   "shares": [
+    [
+     0.06626506024096386,
+     59.27636573692028
+    ],
+    [
+     0.9939759036144579,
+     889.1454860538042
+    ]
+   ],
+   "heldFiles": 1,
+   "comeStill": {
+    "share": 0.9939759036144579,
+    "drawnByTheLookBeforeIt": true,
+    "theMarkStillStoodAfterIt": true
+   },
+   "ended": true,
+   "begun": true,
+   "screenAfter": "teach_captions",
+   "faults": []
+  }
+ }
+}
