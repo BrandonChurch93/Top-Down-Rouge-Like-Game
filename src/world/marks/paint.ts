@@ -18,6 +18,7 @@ import { allOf, boxHole, cutSink, equalSided, holeOf, lessOf, right, sideLines, 
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
+import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { sweepAsk, sweepFront, sweepPart, sweepStrike, type SweepAsk, type SweepPart } from './sweep';
 import { gust } from './gust';
 import { trail } from './trail';
@@ -248,8 +249,9 @@ function formOf(it: WorldItem, card: Card): Form {
  * `track`: a Bolt line's tell wears its track in place of the band, asked so (trackOf; track.ts).
  * `sweep`: a cone's tell wears a swept edge in place of the crescent, and its strike the fill of the part
  * its blade has crossed, asked so (sweepOf; sweep.ts).
+ * `teeth`: a lane's tell wears teeth over its fill, asked so (teethOf; teeth.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -260,7 +262,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
   // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
   if (shade) blockShade(card, shade, sink);
-  front(card, p, live, sink, n, w, under, wayA, track, sweep);
+  front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
@@ -747,6 +749,16 @@ function sweepOf(it: WorldItem, card: Card): Sweep | null {
   return part === null ? null : { ask, part };
 }
 
+/**
+ * How an item's tell wears a lane's teeth (teeth.ts), or null where it wears none: it is a lane, in its tell,
+ * and carries the word of them (numbers.ts, TEETH). The strike of such a lane is the whole footprint filled,
+ * as every lane's.
+ */
+function teethOf(it: WorldItem, card: Card): TeethAsk | null {
+  if (it.form === 'live' || card.kind !== 'lane') return null;
+  return teethAsk(it.mark, (it.flags & REDUCE_MOTION_BIT) !== 0);
+}
+
 /** A cone's swept edge as asked, and in its strike the part its blade has crossed. */
 export interface Sweep { readonly ask: SweepAsk; readonly part: SweepPart | null }
 
@@ -762,7 +774,7 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
-function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null): void {
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
   const pale = layer(sink, n.palette.bright, 1);
@@ -777,6 +789,9 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     if (track && !live && laneTrack(card, p, layer(sink, n.palette.bright, trackGhost()), dark, pale, trackSurroundL())) return;
     laneFront(card, p, live, core, dark, pale, w, under);
     if (!live && n.glowMost > 0) laneGlow(card, p, sink, n, w, under);
+    // The teeth (teeth.ts): over the fill and its head, under the two edge lines; where the lane can hold
+    // none it wears the fill alone.
+    if (teeth && !live) laneTeeth(card, p, dark, pale, under, card.r + n.outsetL - w.dark, w.surround, teeth);
     return;
   }
   const build = card.kind === 'wedge' ? wedgeBuild(card, under) : 'round';
@@ -1026,7 +1041,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const about = cast ? middleOf(cast.discs) : null;
   const paint = (into: WorldSink): void => {
     if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card));
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card));
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
   if (cuts.length === 0) {

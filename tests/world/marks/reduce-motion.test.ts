@@ -63,7 +63,11 @@ describe('the bit `reduceMotion` on a row of the marks', () => {
   // paint.ts; it went red, as it should, when a cone's swept edge learnt the same step, sweep.test.ts, the
   // mapper's row O1474): read in two places of paint.ts, where a lane's tell is asked whether it wears way
   // A's chevrons (wayAOf) and where a cone's tell is asked whether it wears a swept edge (sweepOf).
-  it('the bit is named once and read by the lane\'s chevrons and a cone\'s swept edge alone', () => {
+  // RESTATED Dec 6, 2026, 4:42 AM MT (before: "and a cone's swept edge alone", the bit named three times in
+  // paint.ts; it went red, as it should, when a lane's teeth learnt the same step, teeth.test.ts, the
+  // mapper's row O1474): read in three places of paint.ts, the third where a lane's tell is asked whether
+  // it wears teeth (teethOf).
+  it('the bit is named once and read by the lane\'s chevrons, a cone\'s swept edge and a lane\'s teeth alone', () => {
     const dir = new URL('../../../src/world/marks/', import.meta.url);
     const files = readdirSync(dir).filter((f) => f.endsWith('.ts'));
     expect(files.length).toBeGreaterThan(3);
@@ -72,7 +76,7 @@ describe('the bit `reduceMotion` on a row of the marks', () => {
       const text = readFileSync(new URL(f, dir), 'utf8');
       const named = count(text, 'REDUCE_MOTION_BIT');
       if (f === 'numbers.ts') expect(named, f).toBe(1);
-      else if (f === 'paint.ts') expect(named, f).toBe(3);
+      else if (f === 'paint.ts') expect(named, f).toBe(4);
       else {
         expect(named, f).toBe(0);
         expect(text, f).not.toContain('reduceMotion');
