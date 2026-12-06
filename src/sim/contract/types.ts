@@ -397,6 +397,21 @@ export interface Rider {
    */
   faceTold?: 1 | -1;
   /**
+   * T51 (kit/addenda/036, rule 5; game-plan/GAME-PLAN-systems.md l.93, "the mouse or right stick sets the
+   * facing for forward weapons only"): the direction the player's last input `face` told beside its side,
+   * of length 1, y down the screen: the pointer's bearing from the knight, the right stick's own bearing.
+   * The key is absent where no side is told and where the telling carried no bearing. Written by the loop
+   * alone, with `faceTold` (setFaceTold of state.ts). While it stands it is the way forward
+   * (wayForward of state.ts); `faceTold` stays the side his picture shows (R102) and `dir` is not moved.
+   * No reader but wayForward reads this key. faceToldStrays(state) says when it stands with no told side
+   * or is not of length 1 (the bed asks it of every state of every ride).
+   * PICK (addendum 036 rule 5 names the direction and no shape of a state or of an input): a key of its
+   * own beside the side, so that a replay and a page of before the word (a side alone) mean what they
+   * meant, and the picture's side is told by the page as it was. To undo: drop the key and the input's
+   * two parts.
+   */
+  faceToldDir?: Vec;
+  /**
    * T50 (the lead's mail of Dec 5, 2026, 10:05 PM MT on the weapons builder's ask of 10:03 PM MT; addendum
    * 036; game-plan/GAME-PLAN-systems.md l.92, D3: "Facing is the last direction ridden; he keeps it while
    * standing still. Forward weapons use it." and "Each run starts facing right"): the direction the knight
@@ -517,6 +532,18 @@ export interface Build {
  *  - `from`, `until`: the tick it began and the last tick it is live.
  *  - `phase`: 'tell' before it can hit, 'armed' while it waits, 'live' while it hits.
  *  - `flight`: true on a shot in flight; absent on anything else.
+ *  - `show` (T51; the lead's rulings of Dec 6, 2026, 2:10 and 2:34 AM MT on the scene builder's finding):
+ *    true on a shape that is a SHOW, the picture of a thing that happened on its ticks (a burst, a thread,
+ *    a beam's flash); absent on a thing that STANDS in the world (a zone, an aura, a tell, a shot in
+ *    flight), which the rules may list again with a later `until`. A show is never listed again with a
+ *    later `until`; it says the word on every tick it is listed; it is no `flight`. Why the word: while the
+ *    world stands (a hand, a pause, a chest) the scene runs a short show out on its own clock, and a show
+ *    of ONE step (`from` and `until` both the tick it was made) could not be told from a standing thing's
+ *    first step by its ticks alone, so it hung through the stand. Absent on every shape reads as before the
+ *    word: the scene tells a show by its ticks. The weapons fill it; no rule reads it. The guard is
+ *    shapeShowStrays of shapes.ts, which the bed asks of every state of every ride. The word is hashed
+ *    with its shape (hash.ts, rule 9: no word of the state is left out of the hash for a look's sake), so
+ *    the rev that fills it moves the end hash of every ride that lays such a shape.
  *  - `shape`: the shapes a hazard carries and the box (AnyShape); every angle in radians, a sector's `dir`
  *    and `halfAngle` as there, a sweep running from dir - halfAngle to dir + halfAngle.
  * PICK (work/CONTRACT-3-ASKS.md, section 4, "One habit for a box and a capsule in Shape, SolidShape and
@@ -534,6 +561,7 @@ export interface WeaponShape {
   until: Tick;
   phase: 'tell' | 'armed' | 'live';
   flight?: true;
+  show?: true;
   shape: AnyShape;
 }
 
@@ -676,6 +704,23 @@ export interface EnemyPost {
   clear: boolean;
 }
 
+/**
+ * T51, the words of how a part stands (Enemy.stand):
+ *  - 'planted': it stands in the ground by itself (the Warchief's planted standard).
+ *  - 'held': the body that holds it carries it or holds it up (the standard shaken overhead, or carried).
+ *  - 'lie': it is toppled and lies on the ground.
+ */
+export const PART_STANDS = ['planted', 'held', 'lie'] as const;
+
+/** T51: how a part stands, and since when (Enemy.stand). */
+export interface PartStand {
+  how: (typeof PART_STANDS)[number];
+  /** The tick it came to stand so. */
+  since: Tick;
+  /** On a lying part alone, once known: the tick it stands again. */
+  until?: Tick;
+}
+
 /** One body on the field. Kept in state.enemies in id order (ids rise in spawn order). */
 export interface Enemy {
   id: number;
@@ -782,6 +827,30 @@ export interface Enemy {
   shown?: ShownStatus[];
   /** E15: what its attack card does now; absent = 'move'. Its owner copies it once a tick, after every body has thought. */
   act?: EnemyAct;
+  /**
+   * T51: HOW A PART STANDS (EnemyForm, 'part'), for the scene and the part's painter (the giants' painter's
+   * finding of Dec 5, 2026, 11:02 PM MT: the rules held the Warchief's standard toppled and its picture
+   * stood upright, no word saying how the part stands; the lead's ruling of Dec 6, 12:27 AM MT on the boss
+   * builder's lines, whose shape this is). The plan: game-plan/boss-cards/LA1-borderland-keep.md l.133
+   * ("the standard (its own layer, planted or carried)"), l.148 ("the planted standard is a target") and
+   * l.149 ("it topples ... the Warchief breaks off what it was doing to run and raise it").
+   * `how` is a word of PART_STANDS: 'planted', 'held' or 'lie'. `since` is the tick it came to stand so.
+   * `until` stands on a lying part alone: the tick it stands again. Absent while its boss runs to it (the
+   * tick is not known before the heave begins), given through the heave; a planted and a held part say none.
+   * Absent on every body that is no part, and on a part whose maker says nothing (a reader then shows the
+   * part as it did before the word). Written by the part's maker alone (the role or the hand that made the
+   * part and writes its `facing`), on the tick the part comes to stand so, with `since` that tick; no other
+   * hand writes it and no event and no call go with it. What the word changes of the rules (whether the
+   * part is a target, a guard's glow) stays its maker's own: a reader shows the part by the word and reads
+   * no rule from it. Hashed where given (rule 5 of hash.ts: an absent key is not hashed, so a ride with no
+   * such part hashes as before the word).
+   * partStandStrays(state) of state.ts names what a state breaks of this form; the bed holds it on every ride.
+   * PICK (LA1-borderland-keep.md l.149 names the heave's length and no tick of a state; the boss builder's
+   * line 3: "the step it stands again"): the state of the tick `until` is the first that holds it 'planted',
+   * with `since` that tick, as the state of a fight's entryMarks.endAt is the first without the marks. To
+   * undo: the one comparison of partStandStrays.
+   */
+  stand?: PartStand;
 }
 
 /** A push asked of a body (revision 1): the whole displacement in L, and the world tick it was asked on. */
@@ -936,8 +1005,51 @@ export type HazardShape = AnyShape | HoledShape;
  *    lane's. A reader that asks a mark whether it is a lane takes 'chevrons' with 'lane'
  *    (src/scenes/level/footprint.ts, CUT_BEHIND): the scene's line, in the round the word rides.
  * Nobody writes it in this cut: each maker writes it in his own rev, and the hash moves with it there.
+ * T52 (the lead's ruling of Dec 6, 2026, 3:15 AM MT on the swept cone and his word of 3:29 AM MT; the marks'
+ * painter's lines of 3:24 and 3:48 AM MT, written as sent):
+ *  - 'sweep' and 'sweep.against': a cone whose tell a bright edge crosses (game-plan/ENEMIES-lords.md l.64,
+ *    "A bright edge sweeps through the fill in the blade's direction"; l.108, "A pale stripe sweeps in the
+ *    opposite direction to V1"). 'sweep': through the TELL the edge crosses the cone from its side at dir
+ *    less halfAngle to its side at dir plus halfAngle, WITH the state's growing angle (atan2 on the state's
+ *    ground, y down the screen: clockwise on the screen), evenly with the tell's share, and the fill follows
+ *    behind it. 'sweep.against': the same from dir plus halfAngle to dir less halfAngle, against the growing
+ *    angle. The word says the way and nothing of the look: fill, breadth and steps are the painter's. Its
+ *    MAKER writes it, as 'patch' and 'chevrons', by the turn his blade holds (sweepWordOf of marks.ts; a
+ *    reader asks sweepTurnOf), with mark.shape the WHOLE fan as laid at the lock and mark.from the tell's
+ *    tick; he does not move mark.shape in the strike, and the part that hurts on a live tick stays
+ *    Hazard.shape, as before the words (the picture's seam hands it on: src/contracts/world.ts,
+ *    WorldItem.part). The second word is the first, a point and one word more: a painter splits it there.
+ *    The two stand right behind 'cone', whose swept kind they are, and 'chevrons' stays the list's last word:
+ *    no reader of src reads a word's place, and three tests read 'chevrons' at the end.
+ * Nobody writes them in this cut: the maker writes them in his own rev (src/sim/boss/lords/cards.ts,
+ * fanCard), and the hash moves with it there.
+ * T52, the teeth (the lead's row of Dec 6, 2026, 5:23 AM MT, ruled on the marks' painter's sheets, MARKS
+ * 47b: "a lane hazard may say that teeth stand in it while its tell runs"; the painter's line of 5:24 AM
+ * MT):
+ *  - 'teeth': a lane in whose tell teeth stand (game-plan/ENEMIES-lords.md l.86, Castellan Vane's Pike
+ *    Wall: "The fill slides from the wide gap outward to the rim, with short iron teeth ticking upward
+ *    inside it"). It says the dress of the TELL and neither a count nor a look: rows, colour and steps are
+ *    the painter's. The teeth run with the lane as the fill slides, from its first end (a box's middle less
+ *    its half vector, a capsule's x0, y0) to its far end. The strike wears none: on a live tick the lane is
+ *    drawn as a lane, and the word stays on the mark, which is state. Its MAKER writes it in place of the
+ *    lane's own word ('stampede' on the Pike Wall's two rows), as 'chevrons' stands in place of 'lane'; a
+ *    lane without it is the lane it was. Its bounds, held by teethStrays of marks.ts and asked by the bed of
+ *    every hazard of every ride: the mark's shape is a lane, a box or a capsule; the hazard is the boss
+ *    module's (Hazard.owner 'boss') in a lord's fight (BossFight.phases written). No maker but a lord's
+ *    writes it yet (the lead's row): a scan holds that no file of src/sim outside this folder and
+ *    src/sim/boss/lords names the word (tests/sim/contract/mark-teeth.test.ts).
+ *    What a reader of 'stampede' loses on those two rows: nothing a player sees. The edge's chevron reads a
+ *    lord's lane by Hazard.owner (src/ui/edge-marker.ts, bossLane) and not by the word; the scene cuts a
+ *    live lane of a run behind what hurts (src/scenes/level/footprint.ts, CUT_BEHIND), and the Pike Wall's
+ *    rows hurt whole on one tick (ENEMIES-lords.md l.87, "Heavy once"), so nothing of them is cut.
+ * PICK (the row leaves the "name and field" to the contract): a word of this list, right behind 'stampede',
+ * and no field of its own on the mark. To undo: take the word out; its maker writes 'stampede' again.
+ * Not ruled here, and no part of the word: the plan names teeth in two tells that are no lanes
+ * (ENEMIES-lords.md l.231, a ring's "Foam teeth advance inward"; l.442, an arc's "FX6-8 teeth run inward").
+ * Nobody writes it in this cut: the lords' builder writes it in his own rev (src/sim/boss/lords/vane.ts),
+ * and the hash moves with it there.
  */
-export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'patch', 'fuse', 'chevrons'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**
@@ -1163,6 +1275,15 @@ export interface Hazard {
    * T49 (the same): the length of the way behind a travelling shot, in L, from its mouth along the path it
    * flew (not the straight line, where it turns): nought at the release, and its maker adds each tick's step
    * on the tick it lays the shot again. Never under nought (shotStrays of state.ts). Absent as `mouth` is.
+   * T51 (the second boss roles' builder's question of Dec 6, 2026, 1:36 AM MT, which end): a shot is laid
+   * each tick as the piece of its line flown in that tick, and `flown` is the way from the mouth to the
+   * first end of the piece laid on that tick (the place of `prev`), not to the shot's place now. So it is
+   * nought on the tick of the release, whose piece runs from the mouth; on the last tick it is the line's
+   * length less the last step; and the mouth and `flown` along the path are the piece's first end on every
+   * tick. It is the count the scene kept in the word's place (src/scenes/level/shot-flights.ts), which adds
+   * the share of the tick's piece for the head in a picture.
+   * Who owes the two words: a travelling shot alone, a hazard laid live and once as such a piece. A mark on
+   * the ground with a clock (a thrown or a rolling keg) owes neither.
    */
   flown?: number;
   /**
