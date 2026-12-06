@@ -6,6 +6,40 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T53 row (3) and (2): over half under the cards at any moment, no chest through the showing (Dec 6, 2026, 8:37 AM MT)
+
+The lead's rule of 8:25 AM MT. Red 81ee7153, cure 570afe09, over the T52 cut 970a2bac. It rides no round till
+the lead says so.
+
+- THE COUNT BEFORE THE CURE (MEASURED, mailed 8:26 AM): 12 of 120 showings hold a file whose chest lies more
+  than half under what is drawn over it; 4 files of 204, all peaks: upright phone Text 100 `chest_peak_five` 73%,
+  iPad Text 100 `chest_peak_five` 58%, iPad Text 125 `chest_peak_five` 58%, iPad Text 150 `chest_peak_one` 55%.
+  The next nearest is 43% (computer Text 125 and 150, `chest_peak_one`).
+- THE RED (81ee7153, MEASURED): `tests/ui/binders/chest-one-size.test.ts` 1 failed, 4 passed; 18 faults: the 12
+  above, and the 6 showings whose chest left at `chest_peak_one` (which holds none) and was drawn again on the
+  summary (sideways phone Text 125 and 150, a chest of one).
+- THE CURE (570afe09): `src/ui/binders/chest.ts` `goneThisShowing` binds the showing's other files
+  (`showMoment` of the six parts, `summaryMoment`) as the state binds them and judges each: more than half
+  under on any of them, the chest is drawn on none; a file after the first that holds none draws none. `halfHidden`
+  now says MORE than half (it said half or more; no file lies at the half: 43% and 55% are the nearest).
+  A chest of a count the data does not name (a test's chest of two) has no peak: its showing holds none.
+- MEASURED after: 120 showings, 509 chests held, 450 drawn (509 before), 12 showings draw none, 0 faults.
+- WHAT A PLAYER MEETS BY THE RULE (STATED by `chest_odds` 1: 80%, 3: 17%, 5: 3%; MEASURED which showings): the
+  landing of those showings draws no chest either (the sheet's fourth pair: Skip and the gold plate over the
+  field, nothing else). That is every chest of five on the iPad at Text 100 and 125 and on the upright phone at
+  Text 100 (3 of 100 chests), and EVERY CHEST OF ONE on the iPad at Text 150 (80 of 100 chests there).
+  The first clause of the test ("the landing draws the chest") now reads "the landing HOLDS the chest at its
+  file's width"; whether it is drawn is clause 3's.
+- PICK (the rule's own words, "NOT AT ALL through that showing"): the landing too. The other cure is not mine:
+  the four peaks' cards composed clear of the chest (the composer's files), which would give the chest back.
+- The expected fail of the iPad's seven digits carries the ruling in its own line (results-short-total.test.ts).
+- SHEET (scratch, not committed, 437 KB, mailed): `half-rule-worst-three.jpg`, built pages of 970a2bac and of
+  570afe09, the script proves each pair differs (58,597; 58,602; 46,317; 149,934 px).
+- MEASURED on 570afe09 (8:31 to 8:37 AM): tsc 0; tests/ui/binders 78 files, 671 passed, 0 failed, 5 expected
+  fail, 2 skipped; build 0. NOT RUN: tests/ui + tests/app (13 min; the lead's joined head is due).
+- NOT DONE of T53: the element's mark on the mount's row, the Pause line (the apps builder's door stands on
+  24a41113, agent/screens-t53), the sideways summary's cut cards, the "+0" plate, the placeholder burst.
+
 ### G2 T52 CUT: the whole showing, the short total, TIME, the mount's name (Dec 6, 2026, 8:08 AM MT)
 
 The head carries main fe55e8f6 (merge 8d41ab40) and the data builder's T52 sha 9246b39c (merges 0158d3cf,
