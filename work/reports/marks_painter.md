@@ -4,6 +4,99 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 58: THE CUT CONE'S CURE: THE CUT LEARNS THE THREE PIECES (Dec 6, 2026; written 10:08 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's ruling of 8:52 AM MT: "the cut cone's cure (the cut learns
+the three pieces) is a row of its own, red first, after the Dead Fuse spark sheet". THE FAULT (MARKS 55, held
+as it stood by tests/world/marks/fill-join.test.ts): a cone's fill is parted in three (its middle and a strip
+at each side that turns with the side, so that the wash does not swim against the side's line while the reach
+changes); a cone that a stone, a wall or a prop cuts was filled whole from one fan, as before the parting, so
+its wash left bare floor at the entering side's line.
+
+- RED 545e116ee0f531382dfc818377752012012795bb: tests/world/marks/fill-join.test.ts, a new describe "a cone's
+  fill through a sink that cuts it: the cut learns the three pieces": 16 clauses red (the sides' law: at the
+  side, between the line's inner edge and the wash, no bare place), 14 green from the start (once on every
+  place and along the circles where the cone's pieces meet).
+- GREEN 3d844720314394f5367c5f6e735c93cc3f4576e1: src/world/marks/hole.ts (`CUTS` of a sink holds what it
+  cuts by, its tolerance and its lap; `over()`; `bands()`; the exported `bandsOf(sink, colour, alpha, wash)`),
+  src/world/marks/shapes.ts (`export type Bands`; `fill(lay, card, g, bands: Bands | null = null)`: the flag
+  `whole` is gone), src/world/marks/paint.ts (`cutBands()` in the place of `cutsHere()` at the wash and at the
+  strike's core). The holders of the old fault in fill-join.test.ts are rewritten as "a cone's fill: which
+  sink cuts it".
+- THE WAY AS BUILT, WHICH IS NOT THE WORDING I GAVE THE LEAD BEFORE (I said the cut would be handed the three
+  pieces one by one): the three pieces go to the cut as ONE. A slice of the cone that the cutter meets is laid
+  straight from the innermost circle to the outermost, exactly as the whole cone's was: so no chord lies on a
+  circle that two pieces share, the cutter's own shorter way (`slices`) still serves, and a cut costs no more
+  parts than it did. A slice the cutter does not meet is laid as true sectors, one for each ring (two more
+  sectors for each run of unmet slices): so beside a side the cutter does not reach, the strip and the corner
+  share whole sides, as in the uncut cone. WHY NOT THE FIRST WAY: every met column laid straight band by band
+  passed the new clauses and broke three others in the list (tests/world/marks/paint-cut.test.ts: 3,200 parts
+  over the ceiling of 2,500 for "a ring with its gap, two walls, one of them round", 1,298 over 1,200 for the
+  shadow of wedges; tests/world/marks/limits.test.ts on a line of my own test). Both were cured before the
+  GREEN was committed; no ceiling was raised.
+- NOT CURED, AND WHAT A FRESH EYE COULD FAULT (kit/FAULTS.md, the kinds of rule 40: visible seam or edge; empty or unfinished area):
+  (1) where the cutter meets the side's OWN slice the straight pieces meet the strip at T-joins: lapped for
+  the wash and for a full-strength layer; the strike's translucent core lies beside its neighbour with no lap,
+  as every cut translucent piece did before (a lap of a translucent layer would show as a darker line);
+  (2) a cone with no hole has no core in its strike (the crescent alone), so the live clauses pass it by;
+  (3) the closing wedge with an open hole stays THE FAULT AS IT STANDS in fill-join.test.ts (r 4, half 2.6,
+  dir 0.7, the hole g x 1.5): not this row.
+
+THE DEV PAGE (this rev): src/world/marks/dev/sweep-lay.ts (`SweepAsk.stone`, `STONE`: the strip behind a
+stand-in stone on the cone's middle way, cut out of the cone as the rules cut the lee of a stone, its width
+read by the data's name boggart.lee_width_L; the page's own two shares of the reach, no size of the game),
+dev/pack-state.ts (`stone`), dev/sweep-still.mjs (`--stone`), dev/sweep-cost.mjs (`--stone`; the tool's
+sha256 now holds shapes.ts and hole.ts), dev/cut-cone-sheet.py (new). No card of the game lays a stone in a
+cone today on this page: THE STONE IS HAND-SET, and both sheets say so in their second line.
+
+THE STILLS AND THE TWO SHEETS (software drawing, SwiftShader; LA1; the cards W2 Crooked Axe and V1 Gate
+Sweep; the shots floor, today-50, today-100, bare-50; the computer and the upright phone), the marks' three
+source files at 545e116e (before) and at 3d844720 (after). The sheet's tool REFUSES to write where the two
+stills are one picture, px for px, and where the two floors differ; it counts on the stills (its own figures:
+STATED until a test holds them, though the sheet's refusal is the tool's deed, MEASURED by running it):
+- the computer, W2, the tell half run: 5 px differ, at 938,435, 975,415, 1012,395, 1049,375, 1086,355: all
+  five bare floor before and of the wash after, none the other way; px of the fill 78,890 before, 78,895
+  after. They lie on the join of the middle and the entering side's strip, one every 37 px along it.
+- the computer, V1, the tell half run: 7 px differ (848,579, 869,688, 874,457, 874,714, 879,740, 890,797,
+  1055,326), all seven bare before and of the wash after; px of the fill 100,038 before, 100,045 after.
+- the upright phone, W2 and V1: the two stills are one picture; the tool wrote NO sheet (exit 1). In this
+  pose and at this size no such px shows; I claim no cure seen on the phone.
+- the wall cone of dev/cut-still.mjs (`--rows cone=wall:tell`, the computer and the upright phone, six
+  stills): 0 px differ before and after: the cut itself draws as it did.
+WHAT THE SHEETS SHOW, SAID PLAINLY: the cure is of single px. A player would have seen, at most, a faint
+dotted line of floor colour along the entering side of a cut cone on a large screen; I did not see it by eye
+at true size before I counted it. The V1 sheet's zoomed box holds 3 of the 7 px (they lie far apart).
+Proofs: assets-src/marks/proof/Dusk Knight - cut cone W2 behind a hand-set stone before and after the cure,
+computer - 1872x1351.png (383,707 B) and ... V1 ... - 1872x1406.png (457,280 B).
+
+THE COST (the lead's rule of 8:52 AM MT: "if a cone whose reach changes costs more than it did by a tenth of
+a step's time, say so and offer the way"). dev/sweep-cost.mjs --stone --windows "" --small 96x54 --rounds 30,
+V1 cut by the stand-in stone, software drawing, two runs before (sha256 06a1687c14458cef) and two after
+(681f70d296b66c75), alone, niced; out/work/marks/cost-cut/. The tool's own figures, STATED. The median of the
+scene's tick and draw alone, in ms, before (run 1, run 2) and after (run 1, run 2); a step of the rules is
+16.667 ms, a tenth of it 1.667 ms:
+- one cone: the tell 0.4, 0.4 and 0.5, 0.4; the strike 0.6, 0.5 and 0.5, 0.5; the part 0.5, 0.5 and 0.5, 0.4.
+- four at once: the tell 1.8, 1.8 and 1.9, 1.8; the strike 2.2, 1.9 and 2.1, 1.9; the part 2.9, 2.5 and
+  2.5, 2.4.
+No ride differs before and after by more than the two runs of one rev differ from each other (0.4 ms at the
+most); none comes near 1.667 ms. An UNCUT cone's fill is the same code as before (`cutBands()` hands null and
+`fill()` goes the way of MARKS 55). THE REAL GPU: UNKNOWN (no still and no measure of one).
+
+MEASURED alone, niced, nothing beside: tsc 0 (10:01 AM MT); the marks' list on the final tree 147 files,
+2,606 passed, 4 failed, 0 skipped, twice (10:01 to 10:03 AM MT, alone; and 10:06 to 10:08 AM MT after the
+edit of dev/sweep-cost.mjs, with nothing beside it but the writing of this text) (the four of tests/world/marks/sweep-beam-wired.test.ts, as
+before: they wait for the three wirings of T53). On the GREEN itself, 9:53 to 9:55 AM MT: 147 files, 2,606
+passed, 4 failed, 0 skipped. NOT RUN: the whole npm test (the lead's rule of 3:36 AM MT), the build (dist/
+was thrown away for room), any real GPU, the game itself with a stone in a cone (no card lays one on my
+page; in play the cutter is a prop, a wall or a stone of the level: tests/world/marks/fill-join.test.ts
+holds the pieces, no still of the game holds the px). Free disk 1.8 GB at the writing (under 3 GB, said before; I stop under 1 GB). Takes: 0 made, 0 kept.
+
+PICKS: none new. The stand-in stone's two shares of the reach (dev/sweep-lay.ts, STONE) are the page's own.
+
+NEXT (the lead's mail of 9:58 AM MT): the Dead Fuse spark's CURE 2 into paint.ts, red first; then the
+Captain's Rally sheet of both ways with the scene builder; then the Powder-Badger's kegs, red first.
+
+
 ## MARKS 57: THE DEAD FUSE'S NEUTRAL SPARK, AS BUILT BESIDE TWO CURES: A SHEET, HAND-SET, NOTHING WIRED (Dec 6, 2026; written 9:35 AM MT, clock read)
 
 Branch `agent/world-marks-vane` (T53). The lead's ruling of 6:58 AM MT: the Dead Fuse's neutral spark "reads

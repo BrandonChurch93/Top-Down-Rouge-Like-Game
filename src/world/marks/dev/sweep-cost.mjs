@@ -2,7 +2,7 @@
 // step with one such live cone (Vane's Gate Sweep) and with four at once, before and after, on software
 // drawing"), from the marks' dev page of a pack (dev/pack.html, the lay `sweep`), served by the pinned Vite
 // from the source as the stills are:
-//   node src/world/marks/dev/sweep-cost.mjs [--windows wide,phoneUpright] [--small <W>x<H>] [--card V1] [--land LA1] [--rounds 12] [--gpu] [--out <file>]
+//   node src/world/marks/dev/sweep-cost.mjs [--windows wide,phoneUpright] [--small <W>x<H>] [--card V1] [--land LA1] [--rounds 12] [--stone] [--gpu] [--out <file>]
 // --small: a window of the measure's own beside the named ones, no window of the game: on software drawing
 // the card's work on a whole window is so long (MEASURED Dec 6, 2026: about 230 ms a step at 1920x1080,
 // from one step to the next some 30 ms apart) that what a mark makes anew cannot be told in it; the card's
@@ -18,7 +18,7 @@
 // scene's tick, its draw and the card's, to the end. Said of each: the median, the 95th of 100 and the worst
 // of the steps' times in milliseconds, the first round left out, the median of the scene's tick and draw
 // alone (the list made and laid: the shapes are made there), and a step's own time by the data's name.
-// "Before and after" is two runs of this tool, the tree's src/world/marks/shapes.ts at the one rev and at
+// "Before and after" is two runs of this tool, the tree's src/world/marks/shapes.ts and hole.ts at the one rev and at
 // the other: the tool names the file's sha256 so that the two cannot be mixed up. It has NO counter of the
 // game's: the game holds none for a step (tools/measure-scene.mjs times a captured frame of the built site).
 // Every number here is the measure's own. Software drawing unless --gpu.
@@ -44,8 +44,10 @@ const CARD = typeof a.card === 'string' ? a.card : 'V1';
 const LAND = typeof a.land === 'string' ? a.land : 'LA1';
 const ROUNDS = typeof a.rounds === 'string' ? Number(a.rounds) : 12;
 const FANS = [1, 4];
+// --stone: every cone is cut by the page's stand-in stone (dev/sweep-lay.ts, STONE): what a CUT cone costs.
+const STONE = a.stone === true || a.stone === 'true';
 const PAGE = '/src/world/marks/dev/pack.html';
-const shapes = createHash('sha256').update(readFileSync(at('src/world/marks/shapes.ts'))).digest('hex').slice(0, 16);
+const shapes = createHash('sha256').update(readFileSync(at('src/world/marks/shapes.ts'))).update(readFileSync(at('src/world/marks/hole.ts'))).digest('hex').slice(0, 16);
 
 const of = (times) => {
   const s = [...times].sort((x, y) => x - y);
@@ -83,7 +85,7 @@ try {
     const said = await page.evaluate((c) => window.packDev.sweepCard(c), CARD);
     const step = 1000 / said.hz;
     for (const fans of FANS) {
-      const common = { land: LAND, lay: 'sweep', sweep: CARD, pack: 'none', lord: false, fans };
+      const common = { land: LAND, lay: 'sweep', sweep: CARD, pack: 'none', lord: false, fans, ...(STONE ? { stone: true } : {}) };
       const rides = {
         tell: Array.from({ length: said.tell }, (_, k) => ({ ...common, marks: 'tell', share: k / said.tell, word: false })),
         strike: Array.from({ length: said.strike }, (_, t) => ({ ...common, marks: 'live', spent: said.strike > 1 ? t / (said.strike - 1) : 0, word: false })),
@@ -102,7 +104,7 @@ try {
     if (errors.length) { failed = true; console.error(`${WHO}: errors of the page: ${errors.join(' | ')}`); }
     await context.close();
   }
-  console.log(`${WHO}: browser ${version}, drawn in ${drawing}; src/world/marks/shapes.ts sha256 ${shapes}`);
+  console.log(`${WHO}: browser ${version}, drawn in ${drawing}; src/world/marks/shapes.ts and hole.ts sha256 ${shapes}`);
   if (typeof a.out === 'string') {
     mkdirSync(dirname(at(a.out)), { recursive: true });
     writeFileSync(at(a.out), JSON.stringify({ browser: version, drawing, shapes, rows }, null, 1) + '\n');

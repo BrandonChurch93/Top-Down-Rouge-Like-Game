@@ -33,7 +33,7 @@
 //
 // A dev tool: no file of the game reads it.
 import { levels, settingNumber } from '../../../data/index';
-import { addEnemy, addHazard, parseLevelId } from '../../../sim/contract/index';
+import { addEnemy, addHazard, parseLevelId, shapeBox, shapeHoled } from '../../../sim/contract/index';
 import type { DamageClass, Enemy, Hazard, Shape, SimData, State, Vec } from '../../../sim/contract/index';
 import { bodyIdOf } from '../../../sim/boss/kit';
 import { classOf, nameOf, timesOf } from '../../../sim/boss/lords/cards';
@@ -134,6 +134,8 @@ export function sweepCardOf(which: SweepWhich): SweepCard {
 }
 
 export interface SweepAsk {
+  /** True: a stand-in stone's strip is cut out of the cone along its middle way (`STONE`); not of a beam's cone nor of one with a disk. */
+  stone?: boolean;
   /** The apex: the lord's front foot. */
   at: Vec;
   /** The locked aim, in radians. */
@@ -216,11 +218,25 @@ export function laySweep(state: State, card: SweepCard, ask: SweepAsk): Hazard {
     shape = arc(ask.aim + card.turn * (swept / 2 - card.full / 2), swept / 2);
     liveAt = ask.tick - t;
   }
+  // A stone on the cone's middle way (the cut cone's stills): the strip behind it is cut out of the cone, as
+  // the rules' shape with a hole. No card of a lord lays one: a stand-in of this page, hand-set.
+  const near = along(ask.at, ask.aim, card.inner + (card.reach - card.inner) * STONE.from);
+  const far = along(ask.at, ask.aim, card.inner + (card.reach - card.inner) * STONE.to);
   return addHazard(state, {
     ownerId: -1, owner: 'boss', attack: card.name, class: card.cls, phase: ask.live ? 'live' : 'tell',
-    shape, tellAt: liveAt - run, liveAt, endAt: liveAt + of, once: true, own: { card: card.code },
+    // The rules' Hazard holds no shape with a hole yet (types.ts, Hazard.shape: AnyShape); the scene's model
+    // reads one all the same (model.ts, wholeOf and holeOf of `h.shape`), as dev/pack-state.ts lays its holed ring.
+    shape: ask.stone === true ? (shapeHoled(shape, shapeBox(near.x, near.y, far.x, far.y, settingNumber('boggart.lee_width_L') / 2)) as unknown as Shape) : shape,
+    tellAt: liveAt - run, liveAt, endAt: liveAt + of, once: true, own: { card: card.code },
   });
 }
+
+/**
+ * The page's own (no size of the game): where the strip behind a stand-in stone begins and ends on the
+ * cone's middle way, as shares of the way from the cone's near end to its reach: it crosses the reach, so
+ * the cut meets the circle where the fill's pieces meet. Its width is the plan's `boggart.lee_width_L`.
+ */
+export const STONE = { from: 0.6, to: 1.15 } as const;
 
 /**
  * The lord whose cone it is, standing with his front foot at the apex (the lead, Dec 6, 2026, 3:15 AM MT:

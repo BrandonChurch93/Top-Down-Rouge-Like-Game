@@ -229,6 +229,8 @@ export interface Asked {
   fans?: number;
   /** Of the lay `sweep`, read by the page (dev/sweep-hand.ts): `notch` false, a card with notches (A6) is handed without them. */
   notch?: boolean;
+  /** Of the lay `sweep`: true, a stand-in stone's strip is cut out of the cone along its middle way (dev/sweep-lay.ts, STONE). */
+  stone?: boolean;
   part?: boolean;
   reduce?: boolean;
   /**
@@ -549,7 +551,7 @@ export function packState(asked: Asked, aspect: number): PackState {
       // One tick of the strike, or of the tell, as a share of it (the rules' ticks in a second: `tick`).
       const one = 1 / Math.max(1, Math.round((live ? card.strikeS : card.tellS) * tick));
       for (let k = 0; k < Math.max(1, Math.round(asked.fans ?? 1)); k++) {
-        laySweep(state, card, { at: apex, aim: aim + (k * Math.PI) / 2, tick, live, share: (asked.share ?? 0) + (live ? 0 : k * one), spent: (asked.spent ?? 0) + (live ? k * one : 0), whole: asked.part === true && asked.word !== false });
+        laySweep(state, card, { at: apex, aim: aim + (k * Math.PI) / 2, tick, live, share: (asked.share ?? 0) + (live ? 0 : k * one), spent: (asked.spent ?? 0) + (live ? k * one : 0), whole: asked.part === true && asked.word !== false, stone: asked.stone === true });
       }
     }
     if (asked.lord === true) layLord(state, data, apex, aim);
