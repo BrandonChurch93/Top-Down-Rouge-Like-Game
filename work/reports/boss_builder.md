@@ -1,5 +1,74 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 58: THE MAKERS' WORDS OF T49: BarrierAsk.what, BossFight.entryMarks OF A GIANT'S CALL, A ROLE'S POSE WORD SHOWN (Dec 5, 2026, 9:22 PM MT)
+
+HEAD OF THE CODE: agent/boss-39 948f885c58f119bc7580046066fe81571dc3d20e, ONE commit over main
+bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49, landed 7:31 PM; the branch came to that main by a fast-forward,
+so no merge commit of mine stands between). This report is one commit on top and moves no code. Main holds the
+contract's T49 words (35cd2309) and the roles' builder's LoopOwn.pose (0b531dd7): MEASURED, `git merge-base
+--is-ancestor` of each against origin/main. Against main the sha moves nine files, all mine (MEASURED, `git diff
+--name-only origin/main HEAD`): src/sim/boss/breaker-la3.ts, breaker-la7.ts, breaker-la8.ts, index.ts;
+tests/sim/boss/breaker-la3.test.ts, breaker-la7.test.ts, breaker-la8.test.ts, pose.test.ts, and the new
+entry-marks.test.ts. src/data/MANIFEST.json not moved (MEASURED, `git diff --quiet origin/main HEAD --
+src/data/MANIFEST.json`, exit 0). FOR T50, not for the stick round (the lead's word of 7:49 PM).
+
+WHAT IT HOLDS:
+- BarrierAsk.what (the contract's BARRIER_WHATS): each of my three asks of field.raise says what it raises:
+  'disk' (breaker-la3.ts l.134, the Bellside Sinkhole), 'stone' (breaker-la7.ts l.156, the Standing Stone),
+  'drum' (breaker-la8.ts l.257, the Loose Drum). The field copies the word onto the Barrier (STATED, read:
+  src/sim/field/barriers.ts raiseBarrier). My lowers say no `how` (the drum pushed off, the stone hauled, the
+  fight over): the contract's default stands, none of mine is shattered (STATED, read).
+- BossFight.entryMarks, written for A GIANT'S CALL ALONE (Warcry Rally, card G1, ENEMIES-bosses.md l.628):
+  index.ts l.2376 (layTell) writes `{ marks, from, liveAt, endAt }` on the tick the tell starts: a copy of
+  the helpers' points in their order, and the ticks of the call's hazard. keepMarks (l.3673), called by
+  showFight on every tick of a fight that has no role (l.3728), keeps liveAt and endAt to that hazard and
+  deletes the key when the hazard is spent: at the strike's end, at a Rise again, at the death. clearMade
+  (l.3366) deletes the key at any fight's end. Never an empty list. No boss's entry, no Breaker's, no role's:
+  a role that tells entry marks writes, keeps and deletes its own key (told to the roles' builder, 8:34 PM).
+  The window is the one the scene drew from this module's bag before the word (STATED, read:
+  src/scenes/level/model.ts wallMarks). The scene does not read the word yet (STATED, read: no reader of
+  entryMarksOf outside the contract and its tests).
+- THE POSE LINE: showFight l.3724 `fight.pose = bag.pose ?? bag.phase`; the body's act stays the phase's
+  (its state, its first tick, its end). The roles' builder's poses (the Fox's gored, shied, spilled) reach
+  BossFight.pose by this line.
+
+RED FIRST, MEASURED in the tree at 7:48 PM (the five test files with the code not yet written, `npx vitest run
+tests/sim/boss/breaker-la3.test.ts breaker-la7.test.ts breaker-la8.test.ts entry-marks.test.ts pose.test.ts`):
+5 files failed; 8 failed, 98 passed (106): one of each breaker file (`what`), the four of entry-marks.test.ts,
+one of pose.test.ts. The red was measured in the tree and not committed apart: the sha is one commit.
+
+THE WHOLE RUN, MEASURED, ALONE, nice -n 10, on 948f885c, 8:06:30 to 9:21:41 PM by my clock (/tmp/g95.log):
+- `npm run art` exit 0 (the packs equal the committed ones: git status clean after it).
+- `npm test` exit 1: plan-values passed, its tsc passed; Test Files 1 failed, 1,452 passed (1,453); Tests 6
+  failed, 23,492 passed, 8 expected fail, 103 skipped, 15 todo (23,624); 4,260.05 s. Against main's whole run
+  (my run of 6:33 to 7:47 PM on its tree: 1,452 files, 23,493 passed, 23,619 tests): one file and five tests
+  more (entry-marks.test.ts 4, pose.test.ts 1), and the six below.
+- `npx tsc --noEmit` exit 0. `npm run build` exit 0 (dist 3,727 files, 130.74 MiB). Free after: 4.7 GB.
+
+THE ONE RED FILE, AS RULED (the lead, 8:31 PM: the six are recorded anew ONCE on the T50 trial, with the
+chevrons' move): tests/capture/players-ride.test.ts, 6 failed of 22, each "<file> passes the guard, played
+whole", each "plays again otherwise than its checkpoints" from the checkpoint named:
+- replays/la1-1-all-seed-0.json: checkpoint 65 of 130 (world tick 19200)
+- replays/la1-1-none-seed-0.json: checkpoint 52 of 118 (world tick 18695)
+- judged/la1-1-none-seed-20261202-ipad.json: checkpoint 55 of 118 (world tick 22946)
+- judged/la1-1-none-seed-20261202-phone-sideways.json: checkpoint 48 of 116 (world tick 18600)
+- judged/la1-1-none-seed-20261202-phone-upright.json: checkpoint 53 of 119 (world tick 22275)
+- judged/la1-1-none-seed-20261202-wide.json: checkpoint 57 of 122 (world tick 23537)
+WHY: entryMarks is a new key of the state while a giant's call is told, so the state's hash differs at the
+first checkpoint inside a call. The key moves no rule: nothing reads it to decide a thing. STATED by a probe
+of mine, held by no test: with the key's one write (l.2376) switched off and all else of the sha standing,
+replays/la1-1-none-seed-0.json passes the guard (8:05 PM, 1 passed); so `what` and the pose line move none.
+The five other stored rides pass: la1-1-death-revive, la1-1-death, judged 20261203 phone-upright and wide,
+and the cut ride of the guard's own tests.
+THE TEST THAT WOULD CATCH A SEVENTH RIDE: the same file's `it.each(stored)` ("every stored ride is a
+player's ride"): it plays every file of replays/ and judged/ whole against its own checkpoints, so a ride
+moved is red by its name. Beside it, green in this whole run: tests/sim/boss/lords/ride-la1-10 and
+ride-la2-10, and every other file that plays a stored ride.
+
+PICKS: 0 new. NOT DONE: the six rides are not recorded anew (not mine: on the T50 trial, once); the scene
+does not read entryMarks yet (not mine); the roles' calls write no key yet (the roles' builder's); the
+chevrons word on the Pounce Chain's lanes waits for the contract's T50 sha.
+
 ## J 57: THE STEP CUT BY A RISE AGAIN, THE TURN ON THE STEP'S OWN TICK, THE REAL-LOOP TEST, AND THE PATCH WORD ON THE BEHEMOTH'S CRACK (Dec 5, 2026, 11:16 AM MT)
 
 HEAD OF THE CODE: agent/boss-39 608449dbdfce94380d6ec9eb5d51c09134214daa (this report is one commit on top and
