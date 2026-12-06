@@ -296,3 +296,56 @@ function sharp(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale
   for (const off of behind) ring(pale, at, turn, point - off, half, thick, edge);
   return true;
 }
+
+/**
+ * TWO AT THE FRONT OF WAY B'S BAND (the lead's row of Dec 5, 2026, 8:05 PM MT, the Siege-Breaker Ogre's lane:
+ * "The plan (game-plan/ENEMIES-bosses.md l.260) asks the lighter fill sweeping from his feet to the far end
+ * in 1.1 s WITH two chevrons running along it; today it is way Bs band alone ... Show the band as built
+ * beside the band with two chevrons at its front"). NOT WIRED: no word of the painter asks it and paint.ts
+ * does not call it; the sheet's dev lay alone does (dev/breaker-hand.ts), until the lead rules by eye.
+ *
+ * `head`: where the band's head stands along the lane from the card's first end (paint.ts, laneFront: the
+ * leading side of its pale line). The chevrons are the filled ones, sharp and notched (`sharp` above; no
+ * thin open look of this child is built). The lead one's surround's point touches the back of the head's
+ * line (its pale line and that line's surround), and never stands beyond where way A's lead one stands at
+ * release; the second stands behind it as near as their surrounds let (numbers.ts, PICK 65), so the two
+ * and the head's line read as one front. A chevron is laid only where it stands whole inside the two edge
+ * lines at the attacker's end: the lead one comes in first, then the second. Every fill first, then every
+ * surround, then every pale line (GAME-PLAN-settings.md l.137). It says how many it laid; it reads no clock
+ * and never throws.
+ */
+export function bandChevrons(card: Extract<Card, { kind: 'lane' }>, head: number, dark: Lay, pale: Lay, outsetL: number, w: Lines, fill: Lay = pale): number {
+  if (!(card.r >= 0) || Number.isNaN(head)) return 0;
+  // The lengths of `sharp`, in its words: half the chevron's breadth, an arm along the lane, the surround's point.
+  const painted = card.r + outsetL;
+  const g = outsetL - w.dark - w.pale;
+  const s = w.surround;
+  const half = Math.min(CHEVRON.fillBroadOf * painted, card.r + g - s);
+  if (!(half > 0) || !(g >= 0)) return 0;
+  const thick = (CHEVRON.fillLineOf * half * 2) / SIN;
+  const nose = s / SIN;
+  const grown = half + s;
+  const { len, turn, reach } = laneFrame(card);
+  const farAt = (b: number): number => {
+    if (!card.square) return len + Math.sqrt(Math.max(0, (card.r + g) * (card.r + g) - b * b));
+    const over = b - card.r;
+    return len + reach + (over > 0 ? Math.sqrt(Math.max(0, g * g - over * over)) : g);
+  };
+  const far = Math.min(farAt(0), farAt(grown) + grown / TAN) - nose;
+  const back = len - farAt(grown) + grown / TAN + thick + nose;
+  const gap = thick + nose * 2;
+  if (!Number.isFinite(far) || !Number.isFinite(back) || !Number.isFinite(gap)) return 0;
+  const point = Math.min(far, head - w.pale - s - nose);
+  const behind: number[] = [];
+  for (let j = 0; j < CHEVRON.count; j++) if (point - gap * j >= back - CHEVRON.hair * gap) behind.push(gap * j);
+  if (behind.length === 0) return 0;
+  const ux = Math.cos(turn);
+  const uy = Math.sin(turn);
+  const at: Place = (a, b) => [card.x + ux * a - uy * b, card.y + uy * a + ux * b];
+  const edge = w.pale;
+  const under = edge * CHEVRON.fillUnder;
+  for (const off of behind) whole(fill, at, turn, point - off - under / SIN, half - under, thick - (under / SIN) * 2);
+  for (const off of behind) ring(dark, at, turn, point - off + nose, grown, thick + nose * 2, s);
+  for (const off of behind) ring(pale, at, turn, point - off, half, thick, edge);
+  return behind.length;
+}
