@@ -2,6 +2,61 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 4:56 AM MT: ROW 2, THE SECOND RIDES OF THE THREE TOUCH WINDOWS (what they add)
+
+This commit is the report alone over the handed 3dedf2c4; it is NO new hand-in and holds no code.
+
+WHAT RODE. The plain build of main 06f459f606e86668a4520d2e1f8d8023a53359e4 (a copy of dist), level 1 of land 1 from
+the title's Ride, the view as the tree lays it (MEASURED 0.75 at the first step). One ride a window, one at a time,
+4:12:57 to 4:55:17 AM, nothing else on the machine but text reads. The steering is the same SCRIPT's by touch, with
+one change: it flees at a higher share of its health than in the first rides (my tool's own setting, not the
+game's). No device, no hand. The page drew about 2.5 frames a second here (median frame 376 to 409 ms), 6 steps a
+frame, so "a step that hitches" is judged against the ride's own median alone.
+
+HOW FAR. iPad died at 138.8 s (first ride 99.5); upright phone at 153.0 s (86.9); sideways phone at 260.8 s
+(119.1). NOT RIDDEN on touch: iPad 139 to 300 s, upright 153 to 300 s, sideways 261 to 300 s. A hand's ride on a
+device is the measure there.
+
+MEASURED, a window a line:
+- iPad: 21 hurts (1 by a body under a second in the window); 38 things that hurt, none first met outside the
+  window; 55 warnings of bodies, 3 cut by the window, 6 made outside it (all the captain's); a foe in the top
+  strip's band in 119 of 138 s, behind the health plate or the weapon tray in 48; a foe under the stick's ring in
+  39 s (at most 16 at once); view 0.82 at the end; no frame over three times the median; page errors 0.
+- Upright phone: 21 hurts (3 by a body under a second in the window); 43 things that hurt, none first met outside;
+  62 warnings, 1 cut (the captain at 94.6 s, outside the edge), 2 made outside; strip's band 63 of 153 s, behind a
+  plate or the tray 0; under the stick's ring 62 s (at most 8); view 0.835; no frame over three times the median;
+  errors 0.
+- Sideways phone: 21 hurts (6 by a body under a second in the window); 77 things that hurt, none first met
+  outside, 16 under the strip's band when first live; 85 warnings, 3 cut (the captain's Shield-Wall Rally at 155.0,
+  163.0 and 244.7 s), 5 made outside; strip's band 235 of 260 s, behind a plate or the tray 30; under the stick's
+  ring 25 s (at most 6); view 0.949 at the end; no frame over three times the median; errors 0.
+
+SEEN, stills at 100 percent on my machine (/tmp/row2/findings/, not committed; mailed):
+- F11 iPad 120.3 s: the Stampede lane's root, its direction arrow and a pack of about 25 hounds lie under the
+  stick's ring and the thumb.
+- F12 iPad 112.5 s: a pack of hounds streams in behind the health plate and the weapon tray.
+- F13 upright 120.4 s: the lane lies plain across the window; four hounds under the stick's ring and the thumb, a
+  pack of about ten just below it.
+- F14 sideways 120.3 s: the lane's first chevron lies under the stick's ring and the thumb; the rider stands in
+  the lane.
+- F15 sideways 120.3 s: the lane's hounds enter at the upper right under the gold plate, the kills plate and the
+  pause button.
+- F16 sideways 155.0 s: hounds enter under the clock and the level bar while the captain's Rally is called 10 L
+  away, outside the window.
+- F17 sideways 210.1 s: the second lane; a pack of about fifty at the right, an edge marker at the foot of the
+  window. No fault seen in it; it is the first still of the second lane on touch.
+
+WHAT THE SECOND RIDES ADD TO F1 TO F10: the lane at 120 s is now ridden in all three touch windows (in the first rides
+every touch rider died before it; the wide window alone reached it); in every one its hounds or its marks share the
+ground with the stick or the top strip. No word or mark of the HUD was cut; no thing that hurts was first met
+outside a window; no step hitched by the ride's own median. UNKNOWN: whether a thumb on glass hides what the still
+shows under the ring, and how the same seconds read at a device's frame rate.
+
+A WORD TAKEN BACK: the "366 rows of room" on the shared sheet in an earlier mail of mine was a loose figure; read it as "about".
+
+NOT RUN in this entry: the whole npm test, tsc, build (no code moved), the played check, the draw-cost check, the
+whole page check. Free disk 3.5 GB.
+
 ## Dec 6, 2026, 4:11 AM MT: T51 HAND-IN (the merge of main 06f459f6) and THE WHOLE PAGE CHECK ON THE LANDED MAIN
 
 THE WHOLE PAGE CHECK on main 06f459f606e86668a4520d2e1f8d8023a53359e4 (tree 39d414a0), the lead's order of 3:29 AM.
