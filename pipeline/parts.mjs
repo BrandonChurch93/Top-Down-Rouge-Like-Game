@@ -333,7 +333,16 @@ const RULE_TEST = 'tests/tools/parts-rule.test.ts';
 /** The screens' table, piece by piece, as tests/tools/parts-screens.test.ts makes and holds it. */
 export const SCREENS_FILE = 'parts/SCREENS.md';
 /** The word at the head of that table (the lead's mail of Dec 6, 2026, 1:24 AM MT): what BUILT says of a screen, and what it does not. */
-export const SCREENS_HEAD = 'BUILT here means "every listed piece is a painted piece of the pack": every item of the screen that carries a part, in every carried file of it, is laid by the kit as a picture that is in the site. It says nothing of the lay, the words\' fit or Brandon\'s eye: a screen whose pieces are all painted may still be laid wrong. A word and a plain shape name no part and are counted on neither side; the lines of screen_stand_in are not ruled and stay stand-ins.';
+export const SCREENS_HEAD = 'BUILT here means "every listed piece is a painted piece of the pack": every item of the screen that carries a part, in every carried file of it, is laid by the kit as a picture that is in the site, or drawn by a by-code row of the kit\'s register that is judged final. It says nothing of the lay, the words\' fit or Brandon\'s eye: a screen whose pieces are all painted may still be laid wrong. A word and a plain shape name no part and are counted on neither side; the lines of screen_stand_in are not ruled and stay stand-ins.';
+/**
+ * The words of the register's `status` that say a row is judged final (the lead's mail of Dec 6, 2026, 1:37 AM MT,
+ * point 2: a piece its by-code row draws counts as painted only when the row is judged final by his look).
+ * PICK (the mapper's; the mail names no word): the two words of public/assets/ui/kit/register.json that say the
+ * lead looked and kept the row. A row with another word, or with none, is not judged.
+ */
+export const FINAL_STATUSES = ['passed', 'kept by the lead'];
+/** How the line of the three numbers begins, in the table and in the count's head (the same mail, point 3). */
+export const SCREENS_NUMBERS = 'THE SCREENS, THREE NUMBERS, never one sum,';
 export const RULED = [
   { kind: 'body', table: `${PACKS_DIR}/<pack>/pack.json: the parts and the looks of each pack (paintedBodies)`, test: 'tests/tools/parts-painted.test.ts' },
   { kind: 'attack', table: 'src/world/bodies/big (a body\'s clips.attacks); src/world/bodies/lord.ts with src/sim/boss/lords/numbers.ts', test: 'tests/tools/parts-attacks.test.ts' },
@@ -368,7 +377,13 @@ export function notRuled(register, kinds = KINDS, ruled = RULED) {
 }
 
 /** The lines of the printed head that say it: the kinds a rule holds, then each kind and class none holds, with its number. */
-export function ruleLines(register) {
+/** The screens' table as committed, or null where it is not there. */
+export function screensText(root) {
+  const file = path.join(root, SCREENS_FILE);
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+}
+
+export function ruleLines(register, screens = null) {
   const silent = notRuled(register);
   const whole = silent.filter((s) => s.of === undefined);
   const classes = silent.filter((s) => s.of !== undefined);
@@ -376,6 +391,7 @@ export function ruleLines(register) {
   return [
     `parts: RULED (a part of these kinds is built by its rule alone, each held by its test): ${RULED.map((r) => r.kind).join(', ')}`,
     `parts: of a screen, ${SCREENS_HEAD.split(':')[0]} and no more (${SCREENS_FILE})`,
+    `parts: ${(screens ?? '').split('\n').find((line) => line.startsWith(SCREENS_NUMBERS)) ?? `${SCREENS_NUMBERS} not read: ${SCREENS_FILE} is not there or holds no such line`}`,
     `parts: NOT RULED YET, ${whole.length} kinds${classes.length ? ` and ${classes.length} classes of the icons` : ''}, ${parts} parts: no rule says what builds them, so each stands a stand-in whatever is painted, and none is to be read as built or as owed: ${whole.map((s) => `${s.kind} ${s.parts}`).join(', ')}${classes.length ? `; of the icons: ${classes.map((s) => `${s.of} ${s.parts}`).join(', ')}` : ''}`,
   ];
 }
@@ -674,7 +690,7 @@ function main() {
   const c = register.counts;
   const table = () => {
     console.log(`parts: ${c.parts} parts in ${Object.keys(c.by_kind).length} kinds; by state: ${Object.entries(c.by_state).map(([s, n]) => `${s} ${n}`).join(', ')}; lines kept of parts the sources no longer name: ${c.gone}`);
-    for (const line of ruleLines(register)) console.log(line);
+    for (const line of ruleLines(register, screensText(root))) console.log(line);
     for (const k of register.kinds) console.log(`parts:   ${k.kind.padEnd(16)} ${k.on ? String(c.by_kind[k.kind] ?? 0).padStart(5) : '    -'}  ${k.on ? k.from : `NOT REGISTERED: ${k.waits}`}`);
     console.log(`parts: by row of the table of ${METHOD_FILE} (the first level's are the parts marked sample, which stand in their own rows too):`);
     for (const r of register.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.name}`);
@@ -728,7 +744,7 @@ function main() {
     console.log(`parts:   ${'total'.padEnd(16)} ${String(record.register.total).padStart(5)} ${String(record.data.total).padStart(5)}  ${record.register.total === record.data.total ? 'equal' : 'DIFFERS'}`);
     console.log(`parts: by row of the table of ${METHOD_FILE}, the parts of the register in each:`);
     for (const r of record.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.parts ? 'has parts' : 'NO PART '}  ${r.name}`);
-    if (committed !== null) for (const line of ruleLines(JSON.parse(committed))) console.log(line);
+    if (committed !== null) for (const line of ruleLines(JSON.parse(committed), screensText(root))) console.log(line);
     console.log(`parts: by state: ${Object.entries(record.register.byState).map(([s, n]) => `${s} ${n}`).join(', ') || 'none'}; lines kept of parts the data no longer names: ${record.gone.length}`);
     // Said, not failed on (PICK: the gate's step stays the register beside the data; tests/tools/parts-painted.test.ts
     // is what holds a painted body out of the stand-ins, so that a new pack is red in a test and not in the gate's step).
