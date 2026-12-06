@@ -1,5 +1,56 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 38, on main 054cb0ea: the ticks of a Bleed and of a Burn ridden through the three senders of enemyHit, one judge over all (Dec 6, 2026; written 12:52 AM MT)
+
+The order. The lead, 12:21 AM MT: "begin now the first item of your own NOT DONE list that needs no T50 on
+main, red first where a test can hold it, and tell me in one line which it is and when its ONE sha comes. The
+budget stays 0 credits and no call is made." My line, 12:22 AM MT: SOUND 37's NOT DONE, second line ("A Bleed
+and the other statuses that pay by ticks are not ridden here").
+
+Commits over the section below (f10c5b6e): b795dc45 (RED: 4 of 11 fail by the judge's seam), a349ccda (GREEN),
+and this report. tests/sound only: no file of src, none of another owner; src/data/MANIFEST.json not moved.
+
+WHAT IT HOLDS:
+- THE RIDES (tests/sound/ticks.ts, new). The real loop, the knight carrying no weapon, a Bleed and a Burn laid
+  by the weapons' own words (addBleed, addBurn), through each sender of enemyHit: the enemies' (every common
+  body of the first level, one checkpoint long), the boss's (the first fight of a middle boss in the data, its
+  body in its fight), the lords' (the first lord at his lock, by the lords' own union-ride). A tick is known
+  as the Bleed's or the Burn's by the weapon it names. The sound hears each ride's events as it hears a run's.
+- THE JUDGE (tickFaults). Over all the rides together it names: a ride that tells no tick; a status that never
+  took hold, or whose taking hold is not heard; a tick that says it is a tick and is heard as a hit; a hit that
+  does not say so and is heard as none; and, once any tick says so, every sender and status whose ticks do not
+  all say so. Five tests hold it on made counts; one test holds the six rides to it and tells their counts.
+- So when the key lands (the lead's yes of 10:05 PM), a sender or a status that forgets it is named.
+
+MEASURED (each run alone on this machine, niced; nothing beside it):
+- The rides on a349ccda (the test's own lines): enemies, Bleed 42 took hold (42 heard), 412 ticks; enemies,
+  Burn 42 (42), 408 ticks; boss, Bleed 1 (1), 12; boss, Burn 1 (1), 12; lords, Bleed 1 (1), 12; lords, Burn
+  1 (1), 12. Of the 868 ticks 0 say they are ticks and all are heard as blows.
+- RED b795dc45: `npx vitest run tests/sound/ticks.test.ts`: 4 failed, 7 passed (11); tsc 0.
+- GREEN a349ccda: tsc 0. The quick list (`npx vitest run tests/sound tests/engine-math.test.ts
+  tests/no-clock.test.ts`), 12:25:25 to 12:32:38 AM: 24 files passed, 230 tests passed, 0 failed; 422.81 s.
+- The deep file (`SOUND_DEEP=1 npx vitest run tests/sound/deaf.test.ts`), to 12:50:53 AM: 10 passed,
+  1,093.62 s; 64 rides; deaf.json not moved.
+- npm run build: 0.
+
+NOT RUN: npm test whole on this rev (no file of src moved since the whole run on 3da5914c, which SOUND 37
+names; I said so to the lead before I began). SOUND_KEPT=1 (no line and no list moved). The lists' tools.
+
+STATED (a probe of mine, held by no test; the edit was never committed and is taken out):
+- With the boss's sender alone made to copy the request's `kind` onto its event (one line in
+  src/sim/boss/index.ts, emitHit, on my disk only), the ride's 24 ticks of the boss said they were ticks and
+  were silent, and the judge named the four other rides (enemies 412 and 408, lords 12 and 12). So the reader
+  of SOUND 37 reads the real sender's word, and the judge has teeth on the real rides.
+
+PICKS: none new; 47 stand.
+
+NOT DONE:
+- A part of a body (the enemies' second place of sending, EnemyForm 'part') and a tick on a body that is no
+  target are not ridden.
+- The key itself: the contract's and the three senders'.
+- The Level Up hand's cue timed to the entrance (addendum 037, rule 15): second round.
+- O361, O362, the gate's SOUND_DEEP step, the engine made nowhere in src: as they stood.
+
 ## SOUND 37, on main 054cb0ea (the stick round landed), for T50: no sound for a tick of damage, the sound's side of it (Dec 5, 2026; written 11:45 PM MT)
 
 The order. game-plan/SOUND.md l.166: "a status sound only when the status takes hold; no sound for a tick of
