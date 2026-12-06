@@ -1044,8 +1044,14 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // rule, points 1, 5 and 6; the sixth reader's row B23; `headWords`): by its ink.
   // Then the pieces on both sides of a line frame's word stand with it, as one group, in the middle of the frame
   // (the same rule, point 2, on the lesson's plate; the lead's order of Dec 6, 2026, 8:40 AM MT, row (4); `lineGroups`).
-  // An icon alone in its box is a square of its `icon_h` (else half its box's height) about the box's middle, as drawn below.
-  const file = lineGroups(headWords(paired, sidesIn), wideIn, sidesIn, (el) => (el.icon === undefined || saidOf(el) !== null || !Array.isArray(el.box) ? null : { part: iconPart(el.icon), side: el.icon_h ?? el.box[3]! / 2 }));
+  // An icon alone in its box is laid in a square of its `icon_h` (else half its box's height) about the box's middle, as drawn below, and is as
+  // wide there as the register lays its picture (a tall picture does not fill the square across: the lesson's mouse; the lead's ruling (C) of
+  // Dec 6, 2026, 10:35 AM MT on the sixth reader's row C12, the mouse plates 2.0 px right of the middle between the frame's inner rims).
+  const aloneWide = (part: string, side: number): number => {
+    const drawn = layPart(COMMITTED, { part, pt: 1 }, { x: 0, y: 0, width: side, height: side });
+    return drawn.kind === 'whole' ? drawn.width : side;
+  };
+  const file = lineGroups(headWords(paired, sidesIn), wideIn, sidesIn, (el) => (el.icon === undefined || saidOf(el) !== null || !Array.isArray(el.box) ? null : { part: iconPart(el.icon), side: aloneWide(iconPart(el.icon), el.icon_h ?? el.box[3]! / 2) }));
   const items: Item[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];

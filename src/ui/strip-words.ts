@@ -562,9 +562,9 @@ function pairMoved(plate: LayoutElement, kids: readonly LayoutElement[], wideOf:
  * star ends in a point). Here the group is moved as one, the room between its members as the file lays it, so
  * that ITS INK has its middle at the frame's: from the first lit paint of its first member to the last of its
  * last. A piece's lit paint is the table's, at its farthest (src/ui/part-edges.json: `lit_rows`, or `lit`, or
- * `paint`; a thing the table does not hold fills its box); an icon that stands alone in its box is drawn as a
- * square about the box's middle (`iconOf`: its part and its side, as the composer draws it), and its paint is
- * that square's; the word's ink is its box's left, its letters' width and its first and last letter's own
+ * `paint`; a thing the table does not hold fills its box); an icon that stands alone in its box is drawn
+ * about the box's middle (`iconOf`: its part and how wide the composer draws it, `side`: a tall picture is
+ * narrower than its square), and its paint is that picture's; the word's ink is its box's left, its letters' width and its first and last letter's own
  * margins. THE FRAME'S OWN ENDS (its studs: the pieces named of the frame, `<frame>.<piece>`, and two like
  * pieces that mirror each other about the frame's middle) are no member and stay.
  * At any depth. Left as laid: a frame with more words than one or with a word on more lines than one, a word
