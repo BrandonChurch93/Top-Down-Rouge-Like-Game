@@ -1029,6 +1029,9 @@ const effectsDev = {
   pennantsCured(words: Partial<PennantWords> | null): PennantWords {
     const all = { ...PENNANT_WORDS, ...(words ?? {}) } as PennantWords;
     curedPennant = words ? pennantWith(all, pennantFacts()) : null;
+    // The ride's OWN pennants (the scene's items of the kind `status` and the look `rallied`, where a Rally stands at the still's tick) go under the
+    // same words: a cure's still shows no pennant of the game's beside the cure's. null lays the game's painter again, as index.ts names it.
+    register(STATUS_KIND as WorldKind, RALLIED_LOOK, ANY, curedPennant ?? gamePennant);
     return all;
   },
   /** Who paints the pennants of `pennantsHere` from now on: the sheet's painter or the game's (see `pennantsBy`). */
