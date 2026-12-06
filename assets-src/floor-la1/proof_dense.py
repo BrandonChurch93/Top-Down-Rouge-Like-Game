@@ -233,7 +233,7 @@ def main():
             a, b = pics['today'].crop(cut), pics['dense'].crop(cut)
             assert not np.array_equal(np.asarray(a), np.asarray(b)), (word, w, 'two panels of a row are equal')
             lt, ld = r['lays']['today'], r['lays']['dense']
-            blocks.append((f"{WINDOWS[w]}, {said_view[word]}: the still at 100 percent, {r['px_a_L']} px of the window a L",
+            blocks.append((f"{WINDOWS[w]}, {said_view[word]}: at 100 percent, {r['px_a_L']} px a L",
                            [[(f"TODAY, the tile {lt['the_tiles_side_L']:.2f} L: {lt['the_tiles_own_px_to_one_L']} px of the tile a L, one px of it over {lt['one_px_of_the_tile_is_drawn_over_px_of_the_window']} px of the window; {lt['tiles_across_the_windows_width']} tiles across the window, {lt['tiles_down_the_windows_height']} down; the still {r['px_a_L']} px a L", a, []),
                              (f"DENSER, the tile {ld['the_tiles_side_L']:.2f} L: {ld['the_tiles_own_px_to_one_L']} px of the tile a L, one px of it over {ld['one_px_of_the_tile_is_drawn_over_px_of_the_window']} px of the window; {ld['tiles_across_the_windows_width']} tiles across the window, {ld['tiles_down_the_windows_height']} down; the still {r['px_a_L']} px a L", b, [])]]))
         if w == 'ipad':
