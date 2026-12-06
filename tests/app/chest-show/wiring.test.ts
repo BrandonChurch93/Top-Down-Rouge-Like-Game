@@ -23,7 +23,9 @@ import { buildModules, ticksOf } from '../../../src/sim/index';
 import type { ChestOverlay, Ctx, Modules, Recipe, SimEvent, State } from '../../../src/sim/index';
 import { movesOf } from '../../../src/sound/count';
 import { chestOf, showMoment, spareGold, summaryMoment } from '../../../src/ui/binders/chest';
+import { hasLayout } from '../../../src/ui/layouts';
 import { choiceAt, settingRow } from '../../../src/ui/settings-rows';
+import { FAMILIES, textScales } from '../../../src/ui/window-rule';
 import { handLimit, makeCore } from '../helpers';
 import { RIDES_REAL_LOOP_MS } from './patience';
 
@@ -99,6 +101,14 @@ function shown(now: Now, places: number, whole: number): Given | null {
   const { name, place } = now.moment;
   const gold = now.gold.word === 'none' ? null : now.gold.word === 'stops' || whole <= 0 ? FIRST : now.gold.figure! / whole;
   return { part: name, locked: name === 'lock' ? place! + FIRST : name === 'peak' ? places : 0, gold };
+}
+/** Per cent: a unit, not a number of the game (a Text size is its scale in per cent: src/ui/layouts.ts, `layoutPath`). */
+const PER_CENT = 100;
+/** The windows' families and Text sizes a screen has no layout in, by name; none where it is carried whole. */
+function notCarried(screen: { id: string; moment: string | null }): string[] {
+  const out: string[] = [];
+  for (const family of FAMILIES) for (const scale of textScales()) if (!hasLayout(screen.id, screen.moment ?? screen.id, family, scale * PER_CENT)) out.push(`${screen.id}/${screen.moment ?? screen.id} for ${family} at ${scale * PER_CENT}%`);
+  return out;
 }
 const skipsSent = (core: Core): number => core.replay()!.inputs.filter((e) => e.type === 'skip').length;
 /** How often each cue the signals fire is fired by them, by the pairing of the sounds. */
@@ -385,6 +395,40 @@ describe('the chest\'s show, wired into the app (kit/addenda/030; the lead\'s ru
     expect(chest(r.core).stage).toBe('summary');
     expect(given(r.core)).toBeNull();
   });
+
+  // The page stops by name on a screen whose file is not carried (src/app/game.ts: "has no layout for ..."), and a
+  // core lays no file: so every file the flow answers over a chest, on every step of its show, is held here to
+  // the carry in every family at every Text size. A fault of the first wiring (the lead told Dec 6, 11:13 AM MT):
+  // `chest_lock_in` is out of the carry (the lead's ruling of Dec 6, 4:21 AM MT) and the part `lock` laid it.
+  for (const source of ['elite', 'war'] as const) {
+    for (const how of ['plain', 'Reduce Motion', 'Not now'] as const) {
+      it(`every file laid over a chest (${source}, ${how}), on every step of its show and after it, is carried in every family at every Text size`, () => {
+        const r = ride(source, how === 'Not now', how === 'Reduce Motion' ? (core) => core.setReduceMotion('on') : undefined);
+        until(r, 'chestOpened');
+        const laid = new Map<string, { id: string; moment: string | null }>();
+        const see = (): void => { const now = r.core.screen(); laid.set(`${now.id}/${now.moment}`, now); };
+        const parts = new Set<string>();
+        const through = (): void => {
+          for (let n = 0; n < handLimit() && given(r.core) !== null; n++) { parts.add(given(r.core)!.part); see(); r.step(); }
+          expect(given(r.core), 'the show ended').toBeNull();
+          see();
+        };
+        through();
+        if (how === 'Not now') {
+          expect(chest(r.core).stage).toBe('choice');
+          for (let n = 0; n <= GUARD; n++) r.step();
+          expect(r.core.act(NOT_NOW)).toBe('input');
+          until(r, 'chestChoice');
+          through();
+        }
+        expect(chest(r.core).stage).toBe('summary');
+        // The ride played the parts it is named for: the moving ones to the peak, or the calm frame alone.
+        if (how === 'Reduce Motion') expect([...parts]).toEqual(['calm']);
+        else expect([...parts]).toEqual(['lands', 'lid', 'rise', 'lock', 'peak']);
+        expect([...laid.values()].flatMap(notCarried)).toEqual([]);
+      });
+    }
+  }
 
   it('with Quick Chests on no show is given: the summary stands at once, R004 once beside its own cue', () => {
     const r = ride('elite', false, (core) => { if (!core.options().quickChests) core.setQuickChests(true); });
