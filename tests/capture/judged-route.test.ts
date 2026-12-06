@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { FOLDER, PLAN, ROUTE_RULE, isRouteRule, isScreenRule, replaysNamed, routeFault, routeOfRule, routeRideOf, routeRideWords, routeViews, routeWindowOf, viewsSet } from '../../tools/judged.mjs';
+import { FOLDER, PLAN, ROUTE_RULE, isRouteRule, isScreenRule, replaysNamed, ridesNamed, routeFault, routeOfRule, routeRideOf, routeRideWords, routeViews, routeWindowOf, viewsSet } from '../../tools/judged.mjs';
 import { FINDERS } from '../../tools/lib/judged-find.mjs';
 import { judgedRows, rowCells } from '../../tools/lib/judged-list.mjs';
 import { CLIP, CLIP_ROUTES, configWindows, kindOf, viewLacks } from '../../tools/lib/views-read.mjs';
@@ -166,6 +166,15 @@ describe('the ride of a route\'s level', () => {
     const cfg = cfgOf([first, second], { ...open, ride: `${FOLDER}/${name}` });
     expect(replaysNamed(cfg, FOLDER)).toEqual([name]);
     expect(replaysNamed(cfg, 'another-folder')).toEqual([]);
+  });
+  it('is sought among the replays the views name, each once, in the config\'s order, the units set now left out', () => {
+    const view = (replay: string | null): View => ({ window: first, shows: 'x', seed: 7, level: level, second: 1, replay });
+    const cfg = { units: { a: { views: { still1: view('f/one.json'), still2: view('f/two.json'), still3: view(null), clip: null } }, b: { views: { still1: view('f/two.json'), still2: view('f/three.json') } } } };
+    expect(ridesNamed(cfg)).toEqual(['f/one.json', 'f/two.json', 'f/three.json']);
+    expect(ridesNamed(cfg, ['a'])).toEqual(['f/two.json', 'f/three.json']);
+    expect(ridesNamed(cfg, ['a', 'b'])).toEqual([]);
+    // The ride a route names is no replay of a view: it is not sought among itself.
+    expect(ridesNamed(cfgOf([first, second], { ...open, ride: `${FOLDER}/${name}` }))).toEqual([]);
   });
   it('is said in the set\'s words: the ride by its path, or that nothing steers the level and why', () => {
     const f = { window: second, seed: 7, level };

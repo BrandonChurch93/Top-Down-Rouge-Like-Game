@@ -329,7 +329,7 @@ const takesFingerIn = (cfg) => (name) => {
 
 /**
  * The planned clips of a route as the check holds them: for each, what the config holds (route, window, seed,
- * length), the screens the plan says the route passes, and `fault`: null, or in words what the config lacks
+ * length, the ride of its level), the screens the plan says the route passes, and `fault`: null, or in words what the config lacks
  * or where it parts from the plan. No browser is opened here.
  * @param {object} cfg config/showcase.json
  * @param {(window: string) => boolean} takesFinger
@@ -347,6 +347,7 @@ export function routeViews(cfg, takesFinger) {
         window: typeof held.window === 'string' ? held.window : null,
         seed: Number.isInteger(held.seed) ? held.seed : null,
         lengthSeconds: typeof held.lengthSeconds === 'number' ? held.lengthSeconds : null,
+        ride: typeof held.ride === 'string' ? held.ride : null,
         passes: [...(plan.passes?.[view] ?? [])],
         fault: null,
       };
@@ -370,12 +371,47 @@ export function routeViews(cfg, takesFinger) {
 }
 
 /**
- * The page's walk held against a clip of a route: null where the built page passes every screen the plan names,
- * in the plan's order, and enters a level on the config's seed; else the words.
- * @param {{ window: string | null, route: string | null, seed: number | null, passes: string[] }} view routeViews()
- * @param {{ walked: string[], level: string | null, seed: number | null }} stands tools/views.mjs, routeWalk
+ * The ride that steers the level of a route's clip (tools/views.mjs, routeClip, `ride`): the judged ride of the
+ * level the route enters, in the clip's window, on the clip's seed, by the unit's rider, where a view of a ride
+ * names it; the first of `named` wins. None where no view names one: the level is then steered by nothing.
+ * PICK (kit/07-QUALITY-BAR.md's table, "from Main through the World map and the Land view into a level", names
+ * no ride for the level; the lead's word of Dec 6, 2026, 3:52 PM MT: "the level part steered by the tape of the
+ * judged ride"): a ride a view names is held by the check of that view, so the tape is one the list already
+ * stands on. To undo: take `ride` out of the config's view and this call out of the set.
+ * @param {{ unit: string, window: string, seed: number }} row
+ * @param {string} level the level the route enters on the built page
+ * @param {string[]} named the paths of the replays the views of a ride name, the ones of this set first
+ * @returns {string | null}
  */
-export function routeFault(view, stands) {
+export function routeRideOf(row, level, named) {
+  const name = replayName(level, PLAN[row.unit].rider, row.seed, row.window);
+  return named.find((path) => typeof path === 'string' && path.slice(path.lastIndexOf('/') + 1) === name) ?? null;
+}
+
+/** What the set says of the ride of a route's level: the ride by its path, or that nothing steers the level and why. */
+export const routeRideWords = (f) => (typeof f.ride === 'string'
+  ? `its level ${f.level} is ridden by the tape of ${f.ride}`
+  : `its level ${f.level} is steered by no ride: no view of a ride names one of ${f.level} in ${f.window} on the seed ${f.seed}`);
+
+/** The paths of the replays the views of a config name (`replay`), in the config's order; `except`: units left out. */
+export function ridesNamed(cfg, except = []) {
+  const out = [];
+  for (const [id, unit] of Object.entries(cfg.units ?? {})) {
+    if (except.includes(id)) continue;
+    for (const view of Object.values(unit?.views ?? {})) if (view && typeof view.replay === 'string' && !out.includes(view.replay)) out.push(view.replay);
+  }
+  return out;
+}
+
+/**
+ * The page's walk held against a clip of a route: null where the built page passes every screen the plan names,
+ * in the plan's order, enters a level on the config's seed, and the config holds for that level the ride the
+ * rule gives (routeRideOf: a ride where a view names one, else none); else the words.
+ * @param {{ unit: string, window: string | null, route: string | null, seed: number | null, ride?: string | null, passes: string[] }} view routeViews()
+ * @param {{ walked: string[], level: string | null, seed: number | null }} stands tools/views.mjs, routeWalk
+ * @param {string[]} [named] the paths of the replays the views of a ride name (ridesNamed)
+ */
+export function routeFault(view, stands, named = []) {
   const went = `the built page went ${stands.walked.length ? stands.walked.join(', ') : 'nowhere'}`;
   const missing = view.passes.filter((id) => !stands.walked.includes(id));
   if (missing.length) return `the route ${view.route} in ${view.window} does not pass ${missing.join(', ')}: ${went}`;
@@ -383,6 +419,13 @@ export function routeFault(view, stands) {
   if (places.some((at, i) => i > 0 && at < places[i - 1])) return `the route ${view.route} in ${view.window} does not pass ${view.passes.join(', ')} in that order: ${went}`;
   if (stands.level === null) return `the route ${view.route} in ${view.window} enters no level: ${went}`;
   if (stands.seed !== view.seed) return `the route ${view.route} in ${view.window} enters ${stands.level} on the seed ${stands.seed}, and the config holds the seed ${view.seed}`;
+  const held = view.ride ?? null;
+  const ride = routeRideOf(view, stands.level, named);
+  if (held !== ride) {
+    const holds = held === null ? 'the config holds no ride for it' : `the config holds the ride ${held}`;
+    const gives = ride === null ? `no view of a ride names a ride of ${stands.level} in ${view.window} on the seed ${view.seed}` : `the ride of ${stands.level} in ${view.window} on the seed ${view.seed} that a view names is ${ride}`;
+    return `the route ${view.route} in ${view.window} enters ${stands.level}: ${gives}, and ${holds}; set ${view.unit} again`;
+  }
   return null;
 }
 
@@ -758,7 +801,11 @@ export function viewsSet(unit, cfg, found, folder) {
     // ride gives it. `scroll` is the config's own word of the view and is kept as it stands.
     const { waitsOn: _gone, end: _was, endMoment: _stood, limit: _less, afterEnd: _calls, ...kept } = view;
     if (isScreenRule(f.rule)) out[name] = { ...kept, window: f.window, screen: f.screen, ...(f.moment === null ? {} : { moment: f.moment }) };
-    else if (isRouteRule(f.rule)) out[name] = { ...kept, window: f.window, seed: f.seed, lengthSeconds: f.lengthSeconds, route: f.route };
+    else if (isRouteRule(f.rule)) {
+      // The ride of the level is of this set alone: an earlier one goes where this set finds none.
+      const { ride: _rode, ...rest } = kept;
+      out[name] = { ...rest, window: f.window, seed: f.seed, lengthSeconds: f.lengthSeconds, route: f.route, ...(typeof f.ride === 'string' ? { ride: f.ride } : {}) };
+    }
     else {
       out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: f.lengthSeconds ?? PLAN[unit].clipSeconds } : {}), ...(Number.isInteger(f.afterEnd) ? { afterEnd: f.afterEnd } : {}), ...(typeof f.end === 'string' ? { end: f.end } : {}), ...(typeof f.endMoment === 'string' ? { endMoment: f.endMoment } : {}), ...(typeof f.limit === 'string' ? { limit: f.limit } : {}), replay: `${folder}/${f.ride.name}` };
     }
@@ -810,12 +857,12 @@ export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map()
   return lines.join('\n');
 }
 
-/** The replays of `folder` that the views of a config name: the file names, sorted. */
+/** The replays of `folder` that the views of a config name, as their replay or as the ride of a route's level: the file names, sorted. */
 export function replaysNamed(cfg, folder) {
   const out = new Set();
   for (const unit of Object.values(cfg.units ?? {})) {
     for (const view of Object.values(unit?.views ?? {})) {
-      if (view && typeof view.replay === 'string' && view.replay.startsWith(`${folder}/`)) out.add(view.replay.slice(folder.length + 1));
+      for (const path of [view?.replay, view?.ride]) if (typeof path === 'string' && path.startsWith(`${folder}/`)) out.add(path.slice(folder.length + 1));
     }
   }
   return [...out].sort();
@@ -846,16 +893,22 @@ async function set(a) {
     }
     mkdirSync(at(folder), { recursive: true });
     for (const r of made.rides) writeFileSync(at(folder, r.name), `${JSON.stringify(r.replay)}\n`);
+    // The ride of each route's level (routeRideOf): of the rides of this set first, then of the replays the
+    // views of the units not set now name.
+    const namedNow = [...made.rides.map((r) => `${folder}/${r.name}`), ...ridesNamed(cfg, units)];
+    for (const unit of units) {
+      for (const f of Object.values(made.found[unit])) if (isRouteRule(f.rule)) f.ride = routeRideOf({ unit, window: f.window, seed: f.seed }, f.level, namedNow);
+    }
     for (const unit of units) {
       const views = viewsSet(unit, cfg, made.found[unit], folder);
       const before = cfg.units[unit].views;
       const earlier = Object.values(before).filter((v) => v && typeof v.replay === 'string').map((v) => was.get(v.replay)).filter(Boolean);
       const moved = Object.values(before).some((v) => v && typeof v.replay === 'string') ? movedWords(before, views, earlier, { dataHash: rules.data.hash, buildCommit }) : '';
       cfg.units[unit].views = views;
-      cfg.units[unit].viewsNote = `Set ${mt()} on the data set ${rules.data.hash.slice(0, 12)} by \`node tools/judged.mjs --set ${unit}\`${moved === '' ? '' : `, recorded again: ${moved}`}.${apartWords(unit, made.found[unit])}${ruledWords(unit)} First values: they may move until the unit's first round, not after.`;
+      cfg.units[unit].viewsNote = `Set ${mt()} on the data set ${rules.data.hash.slice(0, 12)} by \`node tools/judged.mjs --set ${unit}\`${moved === '' ? '' : `, recorded again: ${moved}`}.${apartWords(unit, made.found[unit])}${ruledWords(unit)}${Object.entries(made.found[unit]).filter(([, f]) => isRouteRule(f.rule)).map(([name, f]) => ` Of ${name}, the route ${f.route}: ${routeRideWords(f)}.`).join('')} First values: they may move until the unit's first round, not after.`;
       if (moved !== '') console.log(`judged:   ${unit}, recorded again: ${moved}`);
       for (const [name, f] of Object.entries(made.found[unit])) {
-        console.log(`judged:   ${unit} ${name} (${f.window}): ${isRouteRule(f.rule) ? `the route ${f.route} from seed ${f.seed} for ${f.lengthSeconds} s: the built page passes ${f.walked.join(', ')} and enters ${f.level}` : isScreenRule(f.rule) ? `the screen ${f.screen}${f.moment === null ? '' : `/${f.moment}`}` : `second ${f.second} (step ${f.step}) of seed ${f.seed}: ${f.words}`}`);
+        console.log(`judged:   ${unit} ${name} (${f.window}): ${isRouteRule(f.rule) ? `the route ${f.route} from seed ${f.seed} for ${f.lengthSeconds} s: the built page passes ${f.walked.join(', ')} and enters ${f.level}; ${routeRideWords(f)}` : isScreenRule(f.rule) ? `the screen ${f.screen}${f.moment === null ? '' : `/${f.moment}`}` : `second ${f.second} (step ${f.step}) of seed ${f.seed}: ${f.words}`}`);
       }
       if (trial !== null) {
         mkdirSync(dirname(at(trial, `${unit}.json`)), { recursive: true });
@@ -980,12 +1033,12 @@ async function check() {
   }
   for (const v of routes) {
     const answer = v.fault === null ? walks[walkable.indexOf(v)] : null;
-    const fault = v.fault ?? (typeof answer.error === 'string' ? answer.error : routeFault(v, answer));
+    const fault = v.fault ?? (typeof answer.error === 'string' ? answer.error : routeFault(v, answer, ridesNamed(cfg)));
     if (fault === null) walkedWell += 1;
     else faults.push(`${v.unit} ${v.view}: ${fault}`);
   }
   for (const f of faults) console.log(`judged:   FAIL  ${f}`);
-  console.log(`judged: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${held} views of the config found again at their seconds in their replays; ${stood} of ${screens.length} views of a screen stand on the built page in their windows as the config names them; ${walkedWell} of ${routes.length} clips of a route pass their screens into a level on the built page${faults.length ? `; ${faults.length} not` : ''}`);
+  console.log(`judged: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${held} views of the config found again at their seconds in their replays; ${stood} of ${screens.length} views of a screen stand on the built page in their windows as the config names them; ${walkedWell} of ${routes.length} clips of a route pass their screens into a level on the built page and hold the ride their rule gives${faults.length ? `; ${faults.length} not` : ''}`);
   return faults.length === 0 ? 0 : 1;
 }
 

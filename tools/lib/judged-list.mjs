@@ -94,7 +94,7 @@ export function judgedRows(cfg, env) {
         row.seed = view.seed;
         row.lengthSeconds = view.lengthSeconds;
         row.set = true;
-        row.state = `no replay: the route ${view.route}, pressed on by a finger on the built page from seed ${view.seed}, for ${view.lengthSeconds} s`;
+        row.state = `no replay: the route ${view.route}, pressed on by a finger on the built page from seed ${view.seed}, for ${view.lengthSeconds} s${typeof view.ride === 'string' ? `, its level ridden by the tape of ${view.ride}` : ''}`;
         rows.push(row);
         continue;
       }
