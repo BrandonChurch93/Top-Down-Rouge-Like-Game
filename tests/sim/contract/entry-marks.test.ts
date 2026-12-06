@@ -70,23 +70,28 @@ describe('BossFight.entryMarks: the entry marks of a call on the ring\'s wall', 
     expect(entryMarksStray(fight)).toBe(true);
   });
 
-  it('the key is taken off on the tick endAt: with the world\'s tick given, marks whose end is behind it stray; at their end and before it they do not', () => {
+  it('the key is taken off on the tick endAt: with the world\'s tick given, marks whose end that tick has reached stray; before their end they do not', () => {
     const f = makeFixture({});
     const fight = fightOf(f);
     const told = call(f);
     fight.entryMarks = told;
-    for (const tick of [told.from, told.liveAt, told.endAt]) expect([tick, entryMarksStray(fight, tick)]).toEqual([tick, false]);
+    // A state between two steps holds the tick last stepped (the loop moves the clock first, step 2): the
+    // state of the tick endAt is the first with no key, as it is the first with no hazard of the call.
+    const last = told.endAt - 1;
+    expect(told.liveAt).toBeLessThanOrEqual(last);
+    for (const tick of [told.from, told.liveAt, last]) expect([tick, entryMarksStray(fight, tick)]).toEqual([tick, false]);
+    expect(entryMarksStray(fight, told.endAt)).toBe(true);
     expect(entryMarksStray(fight, told.endAt + 1)).toBe(true);
     // Asked with no tick, the form alone is judged, as before.
     expect(entryMarksStray(fight)).toBe(false);
-    // A role's call: the key goes on the tick its helpers step in.
+    // A role's call: the key goes on the tick its helpers step in, and stands on every tick of the tell.
     fight.entryMarks = { ...told, endAt: told.liveAt };
-    expect(entryMarksStray(fight, told.liveAt)).toBe(false);
-    expect(entryMarksStray(fight, told.liveAt + 1)).toBe(true);
+    expect(entryMarksStray(fight, told.liveAt - 1)).toBe(false);
+    expect(entryMarksStray(fight, told.liveAt)).toBe(true);
     // A fight that tells no call strays at no tick.
     delete fight.entryMarks;
-    expect(entryMarksStray(fight, told.endAt + 1)).toBe(false);
-    expect(entryMarksStray(null, told.endAt + 1)).toBe(false);
+    expect(entryMarksStray(fight, told.endAt)).toBe(false);
+    expect(entryMarksStray(null, told.endAt)).toBe(false);
   });
 
   it('the sentence beside the key says on which tick it is taken off, by a hazard\'s own form, and when a call is given up', () => {
@@ -98,6 +103,8 @@ describe('BossFight.entryMarks: the entry marks of a call on the ring\'s wall', 
       'taken off (the key deleted) in the boss module\'s own step of the tick `endAt`',
       'as a hazard is spent on its `endAt` and taken out in that tick\'s clean-up',
       'no state after that step holds the key',
+      'a state holds it only while `endAt` is ahead of the world\'s tick',
+      'a state between two steps holds the tick last stepped',
       'A role\'s call (`endAt` equal to `liveAt`) loses it on the tick its helpers step in',
       'A call given up before its end (a Rise again, the death, the fight\'s end) loses it at once, on that tick',
       'never empty, never null',
