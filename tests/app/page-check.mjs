@@ -2221,8 +2221,11 @@ try {
           `${tag}: the ride begins on its stand-ins, said by the page's own list: ${JSON.stringify({ clicked, rides, screen: at.screen, painted: at.world.painted, seen: at.seen, faults: at.world.faults })}`);
         await p.context.close();
       }
-      // 5. OWED: with the round after's packs of at most 2048 px the same device rides painted.
-      const NARROW = 2048;
+      // 5. OWED: with the round after's packs of at most the shipped side the same device rides painted. The side
+      // is the data's (src/data/settings.json `shipped_picture_side_max_px`, the data builder's row of Dec 6,
+      // 2026, 10:12 AM MT), read by its name: no number of the game is typed here.
+      const NARROW = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8')).shipped_picture_side_max_px?.value;
+      if (typeof NARROW !== 'number') throw new Error('src/data/settings.json holds no number shipped_picture_side_max_px');
       if (largest <= NARROW) {
         const tag = `${name}: refused, a device of ${NARROW} px against sheets of up to ${largest} px`;
         const p = await open({ side: NARROW });
