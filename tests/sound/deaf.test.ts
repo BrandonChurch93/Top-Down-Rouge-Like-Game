@@ -171,7 +171,16 @@ const DEEP_LEVELS: LevelId[] = levels.flatMap((land) =>
 /** The switch of the deep rides: set, the levels beyond the first are ridden too. The tool that makes the lists rides them always. */
 const DEEP_SWITCH = 'SOUND_DEEP';
 const DEEP: boolean = process.env[DEEP_SWITCH] !== undefined || process.env.SOUND_DEAF_WRITE !== undefined;
-const RIDDEN: LevelId[] = DEEP ? [...FIRST_LEVELS, ...DEEP_LEVELS] : [...FIRST_LEVELS];
+/**
+ * THE OTHER LEVELS (the map's row O362, what stood open of it after the deep and the kept rides: "levels other
+ * than 1, 4, 7, 10"): every level of a land that is neither its first nor one the review samples.
+ */
+// THE SEAM of the red rev: none of them is ridden.
+const REST_LEVELS: LevelId[] = [];
+/** The switch of the other levels' rides: set, they are ridden too. The tool that makes the lists rides them always. */
+const REST_SWITCH = 'SOUND_REST';
+const REST: boolean = process.env[REST_SWITCH] !== undefined || process.env.SOUND_DEAF_WRITE !== undefined;
+const RIDDEN: LevelId[] = [...FIRST_LEVELS, ...(DEEP ? DEEP_LEVELS : []), ...(REST ? REST_LEVELS : [])];
 const WAYS: readonly Way[] = ['away', 'at'];
 /**
  * A RIDER WHO LIVES (the map's row O362, its open half; this file's head, WHAT THE LISTS DO NOT HOLD: a word
@@ -254,7 +263,7 @@ describe('the first level of every land, and under the switch the levels the pla
     expect(new Set(FIRST_LEVELS).size).toBe(levels.length);
     expect(DEEP_LEVELS.length).toBe(levels.length * views.landRuleTargets.review.sampleLevels.levels.length);
     expect(new Set([...FIRST_LEVELS, ...DEEP_LEVELS]).size).toBe(FIRST_LEVELS.length + DEEP_LEVELS.length);
-    expect(RIDDEN.length, `${DEEP_SWITCH} ${DEEP ? 'set' : 'not set'}`).toBe(FIRST_LEVELS.length + (DEEP ? DEEP_LEVELS.length : 0));
+    expect(RIDDEN.length, `${DEEP_SWITCH} ${DEEP ? 'set' : 'not set'}, ${REST_SWITCH} ${REST ? 'set' : 'not set'}`).toBe(FIRST_LEVELS.length + (DEEP ? DEEP_LEVELS.length : 0) + (REST ? REST_LEVELS.length : 0));
     for (const level of DEEP_LEVELS) expect(() => data.level(level), level).not.toThrow();
     expect(KEPT_WAYS.length).toBeGreaterThan(0);
     expect(rides.length, `${KEPT_SWITCH} ${KEPT ? 'set' : 'not set'}`).toBe(RIDDEN.length * WAYS.length + (KEPT ? KEPT_LEVELS.length * KEPT_WAYS.length : 0));
@@ -272,6 +281,15 @@ describe('the first level of every land, and under the switch the levels the pla
       expect(ride.kinds.length - deaf, `${ride.level} ${ride.way}: no signal of the ride is heard`).toBeGreaterThan(0);
       expect(deaf, `${ride.level} ${ride.way}: every signal of the ride is heard, so the ride proves nothing here`).toBeGreaterThan(0);
     }
+  });
+
+  it('the three lists of levels are every level of the data, none twice: no level is left that no switch rides', () => {
+    const every: LevelId[] = levels.flatMap((land) => land.levels.map((row) => levelId({ land: land.number, level: row.level })));
+    const listed = [...FIRST_LEVELS, ...DEEP_LEVELS, ...REST_LEVELS];
+    expect(new Set(listed).size).toBe(listed.length);
+    expect([...listed].sort()).toEqual([...every].sort());
+    for (const level of REST_LEVELS) expect(() => data.level(level), level).not.toThrow();
+    console.log(`sound deaf, the levels: ${FIRST_LEVELS.length} first, ${DEEP_LEVELS.length} the review samples (${DEEP_SWITCH}=1), ${REST_LEVELS.length} others (${REST_SWITCH}=1), of ${every.length} levels of the data`);
   });
 
   it('red control: with the lines that name one heard attack struck out, that attack is strange and no other word is', () => {
@@ -371,7 +389,7 @@ describe('what the rules say and the sound has no name for, as two lists that on
     const strangeKinds = heard.deaf.filter((signal) => signal.key.split(KEY_JOIN).some((word, part) => heard.strange.includes(lineOf(signal.trigger, part, word))));
     const by: Record<string, number> = {};
     for (const signal of heard.deaf) by[signal.trigger] = (by[signal.trigger] ?? 0) + 1;
-    console.log(`sound deaf: ${sentKinds.length} kinds of signal on ${rides.length} rides of ${FIRST_LEVELS.length} first levels and ${RIDDEN.length - FIRST_LEVELS.length} levels beyond them (${DEEP ? 'the deep rides ridden' : `the deep rides not ridden: ${DEEP_SWITCH}=1 rides them`}; ${KEPT ? `${rides.filter((ride) => ride.kept).length} of the rides by a knight kept alive` : `the kept rides not ridden: ${KEPT_SWITCH}=1 rides them`}); ${sentKinds.length - heard.deaf.length} heard, ${heard.deaf.length} deaf; `
+    console.log(`sound deaf: ${sentKinds.length} kinds of signal on ${rides.length} rides of ${FIRST_LEVELS.length} first levels and ${RIDDEN.length - FIRST_LEVELS.length} levels beyond them (${DEEP ? 'the deep rides ridden' : `the deep rides not ridden: ${DEEP_SWITCH}=1 rides them`}; ${REST ? 'the other levels ridden' : `the other levels not ridden: ${REST_SWITCH}=1 rides them`}; ${KEPT ? `${rides.filter((ride) => ride.kept).length} of the rides by a knight kept alive` : `the kept rides not ridden: ${KEPT_SWITCH}=1 rides them`}); ${sentKinds.length - heard.deaf.length} heard, ${heard.deaf.length} deaf; `
       + `${strangeKinds.length} of the deaf carry a word no line names (${heard.strange.length} words on the rides, ${unnamedWords(TABLE).length} words of the contract's lists no line names, ${lists.words.length} listed: ${[...new Set(lists.words.map(wordOf))].join(', ') || 'none'}); `
       + `the other ${heard.deaf.length - strangeKinds.length} are of words the sound names elsewhere and are not listed. Deaf kinds by trigger: ${Object.entries(by).map(([trigger, n]) => `${trigger} ${n}`).join(', ')}. `
       + `Cards: ${lists.cards.length} of ${allCards.length} attack cards of the data are named by no line of attackBeat (${lists.cards.map(nameOfCard).join(', ') || 'none'}).`);
