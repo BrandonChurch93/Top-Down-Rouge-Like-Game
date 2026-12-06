@@ -6,9 +6,9 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { FIRST_SCREEN, FOLDER, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, landOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
-import { FINDERS, RING_DEFEAT, findMoment } from '../../tools/lib/judged-find.mjs';
-import { FINAL_STAGE, SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
-import { CLIP, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
+import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
+import { DEATH_MOMENT, FINAL_STAGE, RIDER_RIG, SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fallMeasures, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
 import * as windowRule from '../../src/ui/window-rule';
@@ -190,13 +190,33 @@ describe('the level a planned view rides', () => {
     expect(worded).toBeGreaterThan(0);
   });
 
-  it('plans the Defeat inside a ring once a window, in every window of the config', () => {
+  it('plans the Defeat inside a ring once a window, in every window of the config, as it first stands; and once more in a window only with its list turned', () => {
     const cfg = real();
-    const inRing = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => rule === 'defeatInRing').map(([view]) => ({ unit, view })));
-    const theirs = inRing.map(({ unit, view }) => (windowsOfUnit(unit, cfg) as Record<string, string>)[view]!);
-    expect([...theirs].sort()).toEqual([...windowNames].sort());
-    // Each rides the level the word names, so that the four are rides of one level.
+    const inRing = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => rule === 'defeatInRing').map(([view]) => ({ unit, view, window: (windowsOfUnit(unit, cfg) as Record<string, string>)[view]!, scroll: (cfg.units[unit]!.views[view] as { scroll?: unknown }).scroll })));
+    const plain = inRing.filter((v) => v.scroll === undefined);
+    expect(plain.map((v) => v.window).sort()).toEqual([...windowNames].sort());
+    // Each rides the level the word names, so that all are rides of one level.
     for (const { unit, view } of inRing) expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(MIDDLE_OF_LAND);
+    // A still with its list turned (the lead's row for T53, Dec 6, 2026, 8:51 AM MT) stands beside the still of the
+    // same window as it first stands, in the same unit; its word is one of the list's, and no window holds two.
+    const turned = inRing.filter((v) => v.scroll !== undefined);
+    expect(turned.length).toBeGreaterThan(0);
+    for (const t of turned) {
+      expect(SCROLLS, `${t.unit}.${t.view}`).toContain(t.scroll);
+      expect(plain.filter((p) => p.unit === t.unit && p.window === t.window), `${t.unit}.${t.view}`).toHaveLength(1);
+    }
+    expect(new Set(turned.map((t) => t.window)).size).toBe(turned.length);
+  });
+
+  it('plans the knight thrown from the saddle once a window, in every window of the config, on the level of the word', () => {
+    // The lead's word for T53 (Dec 6, 2026, 9:45 AM MT): "one judged still a window at the moment the knight is thrown".
+    const cfg = real();
+    const thrown = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => rule === 'knightThrown').map(([view]) => ({ unit, view })));
+    expect(thrown.map(({ unit, view }) => (windowsOfUnit(unit, cfg) as Record<string, string>)[view]!).sort()).toEqual([...windowNames].sort());
+    for (const { unit, view } of thrown) {
+      expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(MIDDLE_OF_LAND);
+      expect((cfg.units[unit]!.views[view] as { scroll?: unknown }).scroll, `${unit}.${view}`).toBeUndefined();
+    }
   });
 });
 
@@ -236,6 +256,21 @@ describe('a unit\'s views once set', () => {
     next.units[unit]!.views = withLimit;
     const again = viewsSet(unit, next, { [first]: found[first]! }, FOLDER) as Record<string, Record<string, unknown>>;
     expect(Object.hasOwn(again[first]!, 'limit')).toBe(false);
+  });
+
+  it('keeps the word of a turned list as the config holds it, writes the calls after the end a rule gives, and takes an earlier ride\'s off a view that has none now', () => {
+    const [first] = Object.keys(found).filter((n) => found[n]!.rule !== FIRST_SCREEN && kindOf(n) === 'still') as [string];
+    const [word] = SCROLLS as [string];
+    const turnedCfg: Config = structuredClone(cfg);
+    (turnedCfg.units[unit]!.views[first] as Record<string, unknown>).scroll = word;
+    expect((viewsSet(unit, turnedCfg, { [first]: found[first]! }, FOLDER) as Record<string, Record<string, unknown>>)[first]!.scroll).toBe(word);
+    expect(Object.hasOwn(set[first]!, 'scroll')).toBe(Object.hasOwn(cfg.units[unit]!.views[first]!, 'scroll'));
+    const after = viewsSet(unit, cfg, { [first]: { ...found[first]!, afterEnd: 3 } }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect(after[first]!.afterEnd).toBe(3);
+    const next: Config = structuredClone(cfg);
+    next.units[unit]!.views = after;
+    expect(Object.hasOwn((viewsSet(unit, next, { [first]: found[first]! }, FOLDER) as Record<string, Record<string, unknown>>)[first]!, 'afterEnd')).toBe(false);
+    expect(MOVING).toContain('afterEnd');
   });
 
   it('takes a clip\'s length from the rule that finds one, and the plan\'s else', () => {
@@ -613,6 +648,28 @@ describe('the screen a ride ends on', () => {
     expect(() => findMoment('defeatInRing', trace.slice(0, 1))).toThrow(/reaches no end/);
     // "the Results" asks no moment: its ride ends as it ends.
     expect(Object.hasOwn(findMoment('results', trace), 'endMoment')).toBe(false);
+  });
+  it('the knight thrown is the ride\'s last step and some calls of the loop after it, in a ride that ends by a death; the call is the middle of his flight, of the rig\'s share and the data\'s moment', () => {
+    const trace = [{ step: 0, ended: false }, { step: 1, ended: true }];
+    const found = findMoment('knightThrown', trace, { thrownCall: 5, momentCalls: 20 }) as { step: number; afterEnd: number; endRoute: string; words: string; atEnd?: boolean };
+    expect(found).toMatchObject({ step: 1, afterEnd: 5, endRoute: 'death' });
+    // No view of the end's screen: the moment stands before it, so no end is written of it.
+    expect(found.atEnd).toBeUndefined();
+    expect(found.words).toContain('call 5 of 20');
+    expect(() => findMoment('knightThrown', trace.slice(0, 1), { thrownCall: 5, momentCalls: 20 })).toThrow(/reaches no end/);
+    expect(() => findMoment('knightThrown', trace)).toThrow(/death moment/);
+    // The call: half the share of the moment the knight flies, to the nearest call; inside the moment always.
+    expect(thrownCall(100, 0.5)).toBe(25);
+    expect(thrownCall(10, 1)).toBe(5);
+    expect(() => thrownCall(0, 0.5)).toThrow(/death moment/);
+    for (const fly of [0, -0.5, 1.5, Number.NaN]) expect(() => thrownCall(100, fly), String(fly)).toThrow(/share/);
+    // On the data and the rig as they stand: the moment is the setting's length in steps, the share the rig's own.
+    const fall = fallMeasures({ sim, data }, io) as { momentCalls: number; fly: number; thrownCall: number };
+    expect(fall.momentCalls).toBe(sim.ticksOf(data.number(DEATH_MOMENT)));
+    expect(fall.fly).toBe((JSON.parse(io.read(RIDER_RIG)) as { fallPlay: { fly: number } }).fallPlay.fly);
+    expect(fall.thrownCall).toBe(thrownCall(fall.momentCalls, fall.fly));
+    expect(fall.thrownCall).toBeGreaterThan(0);
+    expect(fall.thrownCall).toBeLessThan(fall.momentCalls * fall.fly);
   });
 });
 
