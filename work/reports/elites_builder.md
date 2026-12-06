@@ -2,6 +2,72 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 40, the lash's lane prints chevrons; main 054cb0ea and the contract's word merged (Dec 5, 2026, 11:19 PM MT), branch agent/elites, code rev dd798aee18e461e20ffb6e2d21fdf839ace1e6d2
+
+What it holds over ELITES 39 (3331076e): two merges and two commits.
+- 1e60a11c: main 054cb0eab64119687111e5304adfd9751b198574 (the stick round) merged.
+- b2f5e6e5: the contract's agent/contract-t50 10c65460a97ab2999dfce0fccde1b0cc4c2e8ae3 merged (the sha the
+  contract builder mailed at 9:23 PM; the word 'chevrons', last of DANGER_MARK_KINDS). His branch moved on after
+  it (f9681fcd at 11:16 PM: rider.dir, the rider's seam); nothing after 10c65460 is in this rev.
+- c11501d3 RED, then dd798aee: `printedOf` of src/sim/enemies/elites/play.ts hands 'chevrons' for a lash in place
+  of 'lane'. The one lash of the hand is the Houndmaster's Chain-Collar lane (ENEMIES-elites.md l.86: "Charge lane
+  FX6-2 ... travelling chevrons race down the narrow lane"). The shape (the card's rectangle from his boots) and
+  the tick are as before. The hash moves where a Houndmaster lashes: the stored rides are the owners', on the trial.
+- PICK 83 (play.ts 58, cards.ts 24, reads.ts 1), one new, marked at `printedOf` (l.92): the veteran's Cross-Snap,
+  "a second 3.20 L by 0.55 L lane ... on a fresh 0.78 s tell", names the lane and not its way; it is the same
+  chain down the same card's lane, so it prints the same word. To undo: hand the trim's mark 'lane'.
+- The rushes keep 'lane'. The plan gives way A (FX6-2) to three more lanes of this hand: l.109 (the Alpha's three
+  lunges), l.115 (the veteran's fourth), l.440 (the Huntsman's long lane). The lead's word of 10:05 PM: l.86 alone,
+  now. tests/sim/enemies/elites/lane-chevrons.test.ts holds that no other card prints the word; it is the line
+  to move with them.
+- The contract builder's mail named src/sim/enemies/charger.ts l.98 as the lane; that is D's file and is not
+  touched. D and the contract builder were told at 10:02 PM.
+
+RED FIRST, MEASURED: tests/sim/enemies/elites/lane-chevrons.test.ts (new, 5 tests) and the lash's row of
+lanes.test.ts, before the maker's change: 2 files failed; 3 tests failed ("expected 'lane' to be 'chevrons'"),
+26 passed. After: 2 files, 29 passed.
+
+MEASURED on dd798aee's tree, each alone:
+- my folder with the 0.75 lines over src/data/settings.json (put back; `git status` clean after), 9:57 PM:
+  48 files, 48 passed; tests 2,518 passed, 1 skipped, 0 failed.
+- my folder as the data stands, 9:57 PM: 48 files, 48 passed; tests 2,516 passed, 1 skipped, 0 failed.
+- the quick list with tests/world/marks added, 10:01 PM: 268 files, 268 passed; tests 6,892 passed, 1 skipped,
+  0 failed (207.84 s). tsc 0.
+
+### WHOLE RUN 49 on dd798aee, MEASURED, alone on this machine
+
+Nothing beside it but the wait, the clock and two mails written (no file read, nothing run). 10:01:46 PM to
+11:15:26 PM MT, niced, as the data stands:
+- npm test exit 1: plan-values --check and tsc passed (vitest ran); vitest 1,467 files, 1,463 passed, 4 FAILED;
+  tests 24,813 passed, 16 FAILED, 10 expected fail, 102 skipped, 15 todo (24,956); 4,385.64 s.
+- npm run build exit 0. Free disk after: 7.5 G of 25 G.
+- The 4 files, none of mine: tests/sim/rider/field-zoom.test.ts 8, tests/sim/rider/field-zoom-ride.test.ts 4,
+  tests/sim/rider/field-zoom-ridden.test.ts 1, tests/app/review-zoom.test.ts 3. Their words: "the data holds no
+  setting field_zoom_start"; "expected [ 0.67, 0.75, 0.83, 1 ] to deeply equal []". No time-limit red among them.
+- MEASURED, 11:16 to 11:18 PM, alone: the same four files with src/sim/enemies/elites/play.ts as it stood before
+  the chevrons (b2f5e6e5's, a scratch checkout put back): 4 files failed, 16 failed, 183 passed. So the reds are
+  not of the lash's word.
+- READ, the cause: the contract's d4bd7ae3 inside 10c65460 ("The field zoom's two settings read plain: a data set
+  that lacks one is refused") meets tests of main 054cb0ea that hand a data without the names. The contract's
+  branch carries a seam for the three rider files after 10c65460 (a12f05e9, merged at f9681fcd); a seam for
+  tests/app/review-zoom.test.ts: UNKNOWN. Neither is in this rev, and no test of another owner was touched.
+- In run 48 (on 490bfbc0, over main bb9f84f1, without the contract's branch) all 1,453 files passed; that the
+  three stored-ride files of run 47 were green there is MEASURED, its cause not read by me (a correction of the
+  line in the block below).
+NOT RUN: a whole run with the 0.75 lines; the nine by tools/replay.mjs; anything over the contract's f9681fcd.
+
+FOUND AFTER THE RUN, NOT IN THIS REV (the lead's ask of 10:05 PM):
+- tests/sim/enemies/elites/cleave-window.test.ts l.51 lays its window with `v.zoom = 1` typed. It passes at both
+  starts (it lays the whole window itself). My pick: the contract's ZOOM_NONE by name, in ELITES 41 (T51); it is
+  a test's change the whole run 49 did not run, so it is not put on this sha.
+- No test of mine reads the side he faces to know where a forward weapon strikes (rg facing, faceTold over the
+  folder: only an elite's own facing, in words).
+- Addendum 036, rule 6: src/sim/enemies/elites/play.ts `lockOn` reads rider.facing for a rider who stands
+  (ENEMIES-elites.md l.218, Mire Grasp: "falls back to the rider's last facing bearing"). My pick: rider.dir, the
+  last direction ridden (GAME-PLAN-systems.md l.92), and NOT the told side: l.93 says the option "sets the facing
+  for forward weapons only", and a Witch's rings are no forward weapon. Red first, in ELITES 41 for T51: rider.dir
+  is not on main, and a whole run after it would end past the cut of 12:45 AM.
+
 ## ELITES 39, the closer view, the loops bounded and the ridge raised whole (Dec 5, 2026, 9:53 PM MT), branch agent/elites, code rev 490bfbc0392619255dbe07c63e542c1e6aaf23d4
 
 The lead's rule of the closer view (Dec 5, 2026, 7:55 PM MT), the ruling of 8:13 PM and the row of the ridge.
