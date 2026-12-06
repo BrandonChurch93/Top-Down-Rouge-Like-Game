@@ -6,6 +6,58 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T53, the first chest's lesson plate, and ONE head over the landed main 7e5612b0 (Dec 6, 2026, 11:26 AM MT)
+
+The lead's word of 11:16 AM MT: "Then the lesson plate of the first chest, as you said, and ONE sha over this
+main." Addendum 030, rule 13: the lesson of the first chest stands on the moving parts of its show. Branch
+`agent/screens-2-t53-chest-lesson`, over 8b417ed9 (the nine), main 7e5612b0 merged in (a merge, no rebase, no
+force). RED first: dffee86d (tests/ui/binders/chest-lesson.test.ts, 1 of 3 failed: 48 of 48 files of the lands,
+the lid, the rise and the peak with no plate). Cure 6d038893; the merge 127ae0ef.
+
+FILES: `src/ui/carry-first-chest-lesson.mjs` (new), `src/ui/binders/g2/first-chest-lesson.json` (new, written by
+the script), `src/ui/binders/g2/first-chest-lesson.ts` (new), `src/ui/binders/chest.ts`,
+`tests/ui/binders/chest-lesson.test.ts` (new), this file.
+
+WHAT IT IS. The plate is the planning's own: the script reads the 12 composed files of the moment
+`teach_first_chest_reveal` (three families, four Text sizes; research/round7/compose/layouts/teach_captions/)
+and writes for each the plate's subtree as composed, the box of Skip it stands over, and the file's sha256;
+`node src/ui/carry-first-chest-lesson.mjs --check` holds the record equal to its source. The binder of the
+chest lays that plate on every file of the show while the lesson stands. `firstChestLesson(state, ui)` answers
+the lesson (its moment and key, as `LessonNow` of teach_captions.ts) where: the overlay is the run's first
+chest, the app gives the lessons' facts (`ui.lesson`), the lesson is not in `ui.lessonsSeen`, and the app's
+word of the show (`ui.chestShow.part`) names a moving part. Skip has the same box in the lesson's composed file
+and in every file of the show of the same family and Text size (the test holds the plate over Skip from Skip's
+left edge), so the plate lies where the planning laid it.
+
+PICKS, each with its plan line (kit/addenda/030, rule 13 and rule 10):
+- L1: no plate on the calm frame of Reduce Motion (rule 10, "No moment moves"; rule 13 names the moving parts).
+- L2: no plate where the app gives no lesson facts or no word of the show (a ride played back shows no lesson:
+  src/app/core.ts; a page of today's main gives no `chestShow`, so today's page shows no plate).
+- L3: where the peak's cards stand in the plate's place the cards stand whole and the plate gives way. MEASURED
+  on 4 of the 48 files: chest_peak_three at the sideways phone and the upright phone, Text sizes 125 and 150.
+
+THE 042 TO 043 TURN: nothing of mine names an addendum's number for the rise (git grep of 042 in src/ui,
+tests/ui and this file: no line; the commit messages from 86aeb23b on: none). Nothing was turned.
+
+MEASURED on the merged head 127ae0ef: chest-lesson 5 of 5; `npx vitest run tests/ui/binders
+tests/ui/carry.test.ts tests/app/defeat-art.test.ts tests/app/results.test.ts`: 88 files passed, 722 passed,
+0 failed, 5 expected fail, 4 skipped (2 of carry.test.ts, where research/ is not checked out; 2 of
+chest-show.test.ts); tsc exit 0; plan-values --check exit 0; the carry script's --check exit 0; npm run build
+exit 0. NOT RUN: the whole `npm test` (the lead's disk rule) and the page check. MANIFEST not moved.
+MEASURED on the page (the built page of the merged head, a first ride to its first chest, the show's part
+`lands` given to the page's facts by a probe, since the app of this main gives no `chestShow`): the plate
+stands over Skip at wide Text 100, iPad Text 100, upright phone Text 150 and sideways phone Text 150; with no
+word of the show given there is none. The two stills at wide differ in the box 48,856 to 448,945 of 1920x1080
+and nowhere else, which is the plate's own box. Sheet made by a script that proves each pair differs (not
+committed; mailed).
+STATED, not seen on a page: the lid, the rise and the peak (the page of this main walks no part by `chestShow`;
+the test holds them).
+
+NOT DONE: the moment the lesson is asked and marked seen (the apps builder's: he reads `firstChestLesson` and
+`holdsFirstChestLesson`, and marks `run.teach.first_chest` seen when it stands no longer); the summary's lesson
+`run.teach.first_chest_collect` (STATED shown nowhere on a ride: the flow answers the chest's summary, the
+lesson's files lie in src/ui/layouts/teach_captions); the lock's moment (not carried).
+
 ### G2 T53, the two files of a weapon revealed at the sideways phone's largest Text size (Dec 6, 2026, 11:10 AM MT)
 
 The lead's word of 10:44 AM MT, question 2: "at sideways_phone_t150 those two files drop to the sum beside the
