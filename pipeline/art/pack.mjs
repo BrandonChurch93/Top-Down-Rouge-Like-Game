@@ -15,6 +15,7 @@ import { decodePng, encodePng } from './lib/png.mjs';
 import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, together } from './lib/image.mjs';
 import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs';
 import { ITEMS, buildItems, checkItems, writeItems } from './items.mjs';
+import { PICTURES, buildPictures, checkPictures, writePictures } from './pictures.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** A named number of src/data/settings.json (the made data; the packer types no number of the plan). */
@@ -56,8 +57,23 @@ export function setOf(key, names) {
   }
   return part + name;
 }
-/** Clear pixels around every frame, filled with the frame's own border, so no neighbour shows under a filter (pack_atlas.py: PAD). */
-export const PAD = 4;
+/**
+ * How far past a frame's edge a draw reads its sheet: one pixel. The game loads every sheet with linear
+ * filtering and no mipmaps (src/world/sheets/load.ts, `scaleMode: 'linear'`, `autoGenerateMipmaps` false but
+ * for the measure of PACK.md), and a linear read takes the pixels on either side of its point and no further,
+ * at every size a frame is drawn. tests/world/sheets/border.test.ts holds the load to this.
+ */
+export const FILTER_REACH = 1;
+/**
+ * Pixels around every frame, filled with the frame's own border, so no neighbour shows under a filter
+ * (research/motion-test/tools/pack_atlas.py l.25, PAD, and l.76, extrude: the planning's atlas kept 4, and so
+ * did this packer until Dec 5, 2026).
+ * RULED (the lead, Dec 5, 2026, 1:50 PM MT, on the sheets' builder's pick and figures of 1:47 PM MT; PACK.md,
+ * The border): twice what a draw reads. Two frames then lie four times the reach apart. At 4 the Skull-Banner
+ * Warchief's frames put the ledger's peak over its limit; at this border no picture is smaller and he fits.
+ * To undo: the planning's 4 here and `npm run art`.
+ */
+export const PAD = 2 * FILTER_REACH;
 /** The shape of the JSON. Raised when a reader of an older JSON would read it wrong. */
 export const PACKER = 1;
 /** The pack every level draws from (src/world/index.ts, SHARED): it is never cut into groups. */
@@ -303,7 +319,7 @@ export function buildPart(part, target, root = ROOT) {
  * Every pack of a source folder: `{ packs: Map(pack -> { files: Map(name -> bytes), json }), faults, warnings }`.
  * @param {{ src: string, format?: string, root?: string, passed?: { part: string, why: string }[] | null }} o
  */
-export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
+export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad = PAD }) {
   const faults = [], warnings = [];
   const target = sharpest(root);
   const parts = [];
@@ -366,12 +382,12 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
       for (const group of [null, ...Object.keys(groups).sort()]) {
         const mine = packed.filter((f) => f.group === group);
         const names = new Set(mine.map((f) => f.key));
-        const laid = mine.length ? together(mine.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height, kind: f.key.slice(0, f.key.indexOf('/')), set: setOf(f.key, names) })), PAD, MAX_SIDE) : [];
+        const laid = mine.length ? together(mine.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height, kind: f.key.slice(0, f.key.indexOf('/')), set: setOf(f.key, names) })), pad, MAX_SIDE) : [];
         const byKey = new Map(mine.map((f) => [f.key, f]));
         for (const s of laid) {
           const sheet = blank(s.width, told(name, s.width, s.height, true));
           const index = json.sheets.length;
-          for (const [key, [x, y]] of [...s.at].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { place(sheet, byKey.get(key).img, x, y, PAD); info(byKey.get(key), index, x, y); }
+          for (const [key, [x, y]] of [...s.at].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { place(sheet, byKey.get(key).img, x, y, pad); info(byKey.get(key), index, x, y); }
           addSheet(sheet, group);
         }
         for (const f of alone.filter((o) => o.group === group).sort((a, b) => (a.key < b.key ? -1 : 1))) {
@@ -498,6 +514,21 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
   faults.push(...foreign(out, want.keys()));
   if (list !== null && (!existsSync(list) || readFileSync(list, 'utf8') !== listText(want.keys()))) faults.push(`${rel(list)} does not name the packs of ${rel(out)} (${[...want.keys()].sort().join(', ') || 'none'}); run npm run art`);
   let sheets = 0, frames = 0, bytes = 0;
+  // What the check reads of assets-src/: each file ONCE, its hash kept by its path (an original stands behind
+  // every frame of its part, so before Dec 5, 2026 the frames of one part read the same originals over and
+  // over). `read` counts each reading and its bytes, so a test holds that no file is read twice.
+  const read = { files: 0, bytes: 0 };
+  const hashes = new Map();
+  const hashOf = (path) => {
+    let h = hashes.get(path);
+    if (h === undefined) {
+      const b = readFileSync(path);
+      read.files++; read.bytes += b.length;
+      h = sha256(b);
+      hashes.set(path, h);
+    }
+    return h;
+  };
   for (const [name, list] of [...want].sort()) {
     const dir = join(out, name);
     if (!mine(dir)) { if (!existsSync(dir) || !readdirSync(dir).length) faults.push(`${rel(dir)}/pack.json is not there; run npm run art`); continue; }
@@ -506,8 +537,8 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     // the sources: each one named by a manifest stands in the JSON with its hash of now, and no other
     const now = {};
     for (const p of list) {
-      now[rel(p.manifest)] = sha256(readFileSync(p.manifest));
-      for (const f of p.frames) now[rel(join(p.dir, f.src))] = sha256(readFileSync(join(p.dir, f.src)));
+      now[rel(p.manifest)] = hashOf(p.manifest);
+      for (const f of p.frames) now[rel(join(p.dir, f.src))] = hashOf(join(p.dir, f.src));
     }
     for (const [file, hash] of Object.entries(now)) {
       if (!json.sources[file]) faults.push(`${rel(dir)}: the source ${file} is not in pack.json; run npm run art`);
@@ -516,7 +547,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     for (const file of Object.keys(json.sources)) if (!now[file]) faults.push(`${rel(dir)}: pack.json names the source ${file}, which no manifest names now; run npm run art`);
     // the mark: every original a manifest names stands in the JSON with its hash of now, and no other
     const marks = {};
-    for (const p of list) for (const f of p.frames) for (const o of f.from) marks[rel(join(p.dir, o))] = sha256(readFileSync(join(p.dir, o)));
+    for (const p of list) for (const f of p.frames) for (const o of f.from) marks[rel(join(p.dir, o))] = hashOf(join(p.dir, o));
     const kept = json.originals ?? {};
     for (const [file, hash] of Object.entries(marks)) {
       if (!kept[file]) faults.push(`${rel(dir)}: the original ${file} is not in pack.json; run npm run art`);
@@ -551,7 +582,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
       if (!s || f.x < 0 || f.y < 0 || f.x + f.w > s.width || f.y + f.h > s.height) faults.push(`${rel(dir)}: the frame ${key} lies outside its sheet`);
     }
   }
-  return { faults, notes, parts: parts.length, packs: want.size, sheets, frames, bytes };
+  return { faults, notes, parts: parts.length, packs: want.size, sheets, frames, bytes, read };
 }
 
 function main() {
@@ -572,7 +603,11 @@ function main() {
     const it = list !== null ? checkItems() : { faults: [], files: 0, bytes: 0 };
     for (const f of it.faults) console.error(`pack --check: ${f}`);
     if (list !== null) console.log(`pack --check: ${ITEMS.out}: ${it.files} single pictures, ${it.bytes} bytes: ${it.faults.length ? `${it.faults.length} faults` : 'whole'}`);
-    process.exit(r.faults.length || it.faults.length ? 1 : 0);
+    // the menus' pictures (pipeline/art/pictures.mjs): the game's own folder's too
+    const pic = list !== null ? checkPictures() : { faults: [], files: 0, bytes: 0 };
+    for (const f of pic.faults) console.error(`pack --check: ${f}`);
+    if (list !== null) console.log(`pack --check: ${PICTURES.out}: ${pic.files} pictures of the menus, ${pic.bytes} bytes: ${pic.faults.length ? `${pic.faults.length} faults` : 'whole'}`);
+    process.exit(r.faults.length || it.faults.length || pic.faults.length ? 1 : 0);
   }
   if (format === 'webp' && !webpEncoder().ok) { console.error(`pack: ${webpEncoder().why}. The sheets are lossless WebP (PACK.md); --format png writes PNG with Node alone.`); process.exit(2); }
   const r = buildAll({ src, format });
@@ -580,6 +615,8 @@ function main() {
   r.faults.push(...foreign(out, r.packs.keys()));
   const items = list !== null ? buildItems() : null;
   if (items) r.faults.push(...items.faults);
+  const pictures = list !== null ? buildPictures() : null;
+  if (pictures) r.faults.push(...pictures.faults);
   if (r.faults.length) { for (const f of r.faults) console.error(`pack: ${f}`); console.error(`pack: ${r.faults.length} faults; nothing was written`); process.exit(1); }
   writeAll(out, r.packs);
   if (list !== null) writeFileSync(list, listText(r.packs.keys()));
@@ -592,6 +629,10 @@ function main() {
   if (items) {
     writeItems(join(out, ITEMS.folder), items);
     console.log(`pack: ${ITEMS.out}: ${items.facts.length} single pictures of at most ${items.json.maxPx} px, ${items.facts.reduce((n, f) => n + f.bytes, 0)} bytes in files, ${items.json.memoryBytes} bytes of picture memory if all are held at once (${items.json.status})`);
+  }
+  if (pictures) {
+    writePictures(join(out, PICTURES.folder), pictures);
+    console.log(`pack: ${PICTURES.out}: ${pictures.facts.length} pictures of the menus, ${pictures.facts.reduce((n, f) => n + f.bytes, 0)} bytes in files, ${pictures.json.memoryBytes} bytes of picture memory if all are held at once (${pictures.json.sheets[0]?.hold})`);
   }
 }
 

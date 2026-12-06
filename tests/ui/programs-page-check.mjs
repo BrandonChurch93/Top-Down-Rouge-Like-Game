@@ -33,7 +33,9 @@
 //             hold: the lead's yes of Dec 5, 2026, 2:24 AM MT, "the fusion by --file= on the judged upright ride");
 //             it is read here and given to the page as the file's object; it goes before --ride
 //   --window  a judged window of config/showcase.config.json, or `all`; without it the first of the list
-//   --side    the longer side, in pixels, of the small copy of the window the ride is drawn in (which programs
+//   --side    the longer side, in pixels, of the small copy of the window the ride is drawn in; where the game's
+//             rule does not name the window's family at that side (the iPad), the copy is the smallest of the
+//             window's shape that the rule does, at one pixel a point (which programs
 //             are made, which picture files are sent and which files are asked do not hang on the size; the time
 //             of a picture on a card of software does, and so do the bytes of the words: for the words' bytes
 //             of the window itself give its own longer side, with --steps)
@@ -46,11 +48,11 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, driverNote, softwareCard } from './programs-made.mjs';
+import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, driverNote, softwareCard, leastOf, SMALL_SIDE } from './programs-made.mjs';
 
 // The command's own numbers (none of the game's).
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
-const SIDE = Number(arg('side', '240'));
+const SIDE = Number(arg('side', String(SMALL_SIDE)));
 const EVERY = Math.max(1, Number(arg('every', '1')));
 const STEPS = arg('steps', null) === null ? null : Number(arg('steps', '0'));
 const NET_JUDGED = arg('net', 'told') === 'judged';
@@ -115,18 +117,28 @@ async function ride(name) {
   const from = Date.now();
   try {
     await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
-    // The window's family as the game tells it, then the small copy that the game tells the same family of.
-    const small = smallOf(win, SIDE);
-    const family = await page.evaluate(async ({ small }) => {
+    // The window's family as the game tells it, then the SMALLEST copy of the window's shape that the game's own
+    // rule tells the same family of, at one pixel a point as a player's window is (the lead's order of Dec 5,
+    // 2026, 2:04 PM MT; programs-made.mjs `leastOf`). No family is forced: the page's rule is asked, copy by copy.
+    const own = await page.evaluate(async () => {
       await window.showcase.ready;
-      const own = window.showcase.layout().family;
+      return window.showcase.layout().family;
+    });
+    const laid = { touch: null };
+    const named = (copy) => page.evaluate(({ copy, own }) => {
       for (const touch of [false, true]) {
-        window.showcase.setWindow({ ...small, touch });
-        if (window.showcase.layout().family === own) return { own, small: own, touch };
+        window.showcase.setWindow({ ...copy, touch, deviceScale: 1 });
+        if (window.showcase.layout().family === own) return touch;
       }
-      return { own, small: window.showcase.layout().family, touch: null };
-    }, { small });
-    if (family.small !== family.own) { say(false, `${name}: its small copy of ${small.width} by ${small.height} is of the family ${family.small}, the window of ${family.own}: nothing was ridden`); return; }
+      return null;
+    }, { copy, own }).then((touch) => { laid.touch = touch; return touch !== null; });
+    const asked = smallOf(win, SIDE);
+    const small = await leastOf(win, SIDE, named);
+    if (small === null) { say(false, `${name}: no copy of its shape up to the window itself is of the family ${own} at one pixel a point: nothing was ridden`); return; }
+    // The last copy asked may not be the one kept: the kept one is laid again.
+    if (!(await named(small))) { say(false, `${name}: its small copy of ${small.width} by ${small.height} is not of the family ${own} when laid again: nothing was ridden`); return; }
+    if (small.width !== asked.width || small.height !== asked.height) tell(`${name}: its small copy is ${small.width} by ${small.height}, the smallest of its shape that the rule names ${own} at one pixel a point (${asked.width} by ${asked.height} is another family's): ${((small.width * small.height) / (asked.width * asked.height)).toFixed(1)} times the pixels`);
+    const family = { own, touch: laid.touch };
     const info = await page.evaluate(async ({ ride, keep }) => {
       const replay = await window.showcase.loadReplay(ride);
       window[keep].screen = window.showcase.screen().id;

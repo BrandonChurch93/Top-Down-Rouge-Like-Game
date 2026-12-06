@@ -68,3 +68,9 @@ SAID PLAINLY: the lead's correction of 8:24 AM asked that the take pass in the g
 `original/prompts.json`, the key `t1_badger_keg.png` (4,119 characters).
 
 `original/prompts.json`, the key `t2_badger_keg_views.png` (4,532 characters).
+
+## The part (the build of T49): one scale for the keg, the splinters and the smoke
+
+- `part.json`: the pack `la1`, 19 frames: `stand-1`, `side-1` to `side-3`, `end-1` to `end-3` (take 2, `cut2.py`, `views/`), `splinter-1` to `splinter-10` (take 1, `cut.py`, `pieces/`), `puff-1`, `puff-2` (take 1, `cut3.py`, `smoke/`). `stand-2`, `roll-1` to `roll-4`, `tumble` and `burst` are in no part.
+- The size: 283 source pixels (stand-1's painted width, `views/index.json`) stand for 0.39 L. No line of the plan gives the keg's size; the PICK and its source are written in `part.json`, `size.pick`.
+- `python3 assets-src/fx-keg/cut3.py`: the pack knows one size for a part, and the puffs are a picture of another size (the old puff 2.2 L tall, a PICK of sheet 2). Each puff of `pieces/` is written once more under `smoke/`, scaled by (283 / 0.39) / (331 / 2.2) = 4.823 with its colour premultiplied by its alpha; `smoke/index.json` holds what it measured (puff-1 219x218 to 1056x1051, puff-2 307x331 to 1481x1596). The pack holds them at its own pixels a L, no larger than the pieces themselves. The splinters, cut from take 1 at that take's own pixels, come out at the new keg's scale: MEASURED, the longest splinter is 164 px against stand-1's 318 painted pixels of height (0.52 of the keg's height, 0.23 L).
