@@ -49,12 +49,12 @@ MODELS = {'the base tile of the grass': 'gpt_image_2_6_sunburst', 'the paving, t
 TAKES = 'floor reference 2 made, 1 in use; base 10, 1; decals 6, 3; earth 7, 1; drifts 2, 0; pillar reference 1, 1; pillar sheet 2, 1; none approved'
 BASE = 'floor-la1/base'
 # The script's own frames and bounds, in px or as shares: none a number of the game.
-PANEL = {'ipad': (860, 520), 'phoneUpright': (860, 700)}   # the 100 percent panel, about the knight
+PANEL = {'ipad': (860, 500), 'phoneUpright': (860, 700)}   # the 100 percent panel, about the knight
 GRASS = (286, 190)                 # the box of plain grass shown at 300 percent
 TIMES = 3
 GRID = 26                          # the step of the places looked at for the plainest grass
 OFF_KNIGHT = 260                   # that box keeps this far from the knight
-WHOLE = {'ipad': 0.36, 'phoneUpright': 0.33}   # a whole window, scaled down for the repeat
+WHOLE = {'ipad': 0.3, 'phoneUpright': 0.33}   # a whole window, scaled down for the repeat
 ROWS = 3                           # every third row (or column) of a still is laid over itself
 FROM, SHORT_OF = 150, 300          # the shifts tried: from this many px to the still's longer side less this many
 DOWN = 1 / 3                       # "lies on itself": its mean step at that shift is at least a third of the way down from the median of all shifts to the least
