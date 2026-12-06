@@ -2,6 +2,21 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 6, 2026, 4:23 AM MT: LAND 2, THE RIM'S THIRD SHEET: the left run seen from above, one take, cut and laid by script as a mock
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE WORD (the lead, 4:06 AM MT): the picks stand as working: the roots of the foot cut to half a body's radius past the line; the corner at 0.617 stands; the left run next. The lead's 4:14 AM mail: my two picks on the forty-third sheet again stand (the row for kit/REQUESTS.md laid by the scribe; the wreck that only thins stays for T51).
+- THE TAKE: `assets-src/walls-la2/original/rim_run_left_t1.png` (724x2172 RGBA, 2,892,279 B, sha256 `060821dda164...`, written 4:15 AM MT), `generate_image`, model `gpt_image_2_6_sunburst` named in the call; 1 made, 1 kept as a working picture, 0 approved. The rim: 3 made, 3 kept as working. Land 2: 14 made, 14 kept as working, 0 approved. Looked at whole at two thirds and in two halves at its own px.
+- THE CUT: `make.py` cuts both takes by one function (the left take read with its columns as rows); `run_left_{a,b,c}.png` 1.0758 L deep, 21.9111 L long, `run_left_{a,b,c}_foot.png` 0.5176, 0.6495, 0.8829 L deep; the upper run's six pieces unchanged (git shows none modified). Commit `66b6eb9cfa3f99f7e299d76aa5531f2b446fa970`.
+- THE FOOT'S ROOTS, NOT CURED: the take's words asked for a foot of soft low growth alone; two of its three strips hold roots across the line. Cutting roots short by script was tried on the upper run's take with two rules by colour and thrown away (holes in the leaves, or a straight cut; looked at; no file kept). What I did not try: a take of the roots alone, laid by script only past the line.
+- THE SHEET: `python3 assets-src/walls-la2/proof_third.py` on tree 66b6eb9c, one page, `assets-src/walls-la2/proof/Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, third sheet, the left run laid by script as a mock, the bodies as on main 06f459f6 - 2897x3472.jpg` (2,735,821 B) and `third-sheet.json`. MEASURED by the script on the drawn stills, asserted before the page is written: the three stills of a window differ px for px; WIDE, the upper left corner: the left line's column 160 read (asked 160), the upper line's row 290 read (asked 290), with the runs laid over a bed of one colour the first column and row that show ground are 160 and 290, the left run's outer column 47 (asked 45), the foot reaches 0.722 L inside the line, the ground 0.6705 of the window (the test: 0.6709). UPRIGHT PHONE, the left wall: the line's column 193 read (asked 193), first ground column 193, outer column 58 (asked 55), the foot reaches 0.887 L, the ground 0.8363 (the test: 0.8364).
+- LOOKED AT: the page whole at a third; the wide still's left 1,100 columns and the phone's still at their own px (the first making; after the last making, which changed only the legend's words and the tree's sha, the page's head at half size). NOT looked at at own px: the wide still's right 800 columns, the three small pictures.
+- A FRESH EYE WOULD FAULT: `assets-src/walls-la2/third-sheet-faults.txt`, word for word on the page; the worst: root tips up to 0.89 L inside the line where a body walks; each flare is half a thing ending straight at the dark; a hedge on a black bar, not a deep wood; the two runs are seen from two places and meet in the corner with no piece.
+- PICKS (each the lead's): `assets-src/walls-la2/make.py` l.37; `assets-src/walls-la2/proof_third.py` l.52-64 (8).
+- NOT RUN: npm test, tsc, build (nothing of src/ or tests/ changed; python and pictures alone). Free disk 2.5 GB.
+- NOT DONE: the right and lower rims, a corner piece; sheet 46 again (waits on T51's main); the T52 row of the closer floor (megabytes, the sheets builder's answer, the true-size sheet); row (c) of the ring wall.
+
 ## Dec 6, 2026, 4:12 AM MT: THE FORTY-THIRD SHEET AGAIN, on the main that holds the scene's fade (06f459f6); the forty-sixth again WAITS on T51's main; a reader's mail
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
