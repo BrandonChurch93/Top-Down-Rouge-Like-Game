@@ -595,6 +595,11 @@ const TAIL_PLATES = new Set((tailPlates as unknown as { parts: string[] }).parts
 export const TAIL_CLEAR_PX = 2;
 /** What a sum of laid lengths may add, in px: far under a pixel. */
 const FILL_HAIR_PX = 1e-6;
+/**
+ * THE COUNTED PLATES, as "screen part" (src/ui/tail-plates.json `counted`): the plates of a screen whose every word of small letters, at every moment of the carried files, holds a figure and no
+ * letter with a tail (a count: "3 of 5"). Held by tests/ui/caps-on-plates.test.ts against the carried files.
+ */
+const COUNTED_PLATES = new Set(Object.entries((tailPlates as unknown as { counted: Record<string, string[]> }).counted).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
 /** A letter or a figure: what a word must hold to have a capital's height to stand by. */
 const LETTER = /[\p{L}\p{N}]/u;
 
@@ -672,6 +677,8 @@ export function faceRows(drawn: Drawn, box: Rect): { top: number; foot: number }
 
 /** What `capsOnPlates` asks of the kit about a thing that is drawn. */
 export interface PlateWords {
+  /** The screen the words are of (the carried file's own `screen_id`). */
+  screen: string;
   /** A plate of the kit: a button, a tab, a pill, a strip, a bar's track (the register's own word). */
   plate(item: Item): boolean;
   /** A plate with a well: a bar's track, whose fill is laid in it. */
@@ -713,7 +720,8 @@ export interface PlateWords {
  * where it stands (so one plate at two places of half a pixel apart leaves the same rows clear). A marked word
  * whose line would leave a tail fewer than `TAIL_CLEAR_PX` rows carries a `lift`, in whole pixels, that leaves
  * just so many. ON A PLATE TOO LOW FOR ITS LETTERS (so lifted, the capitals would stand over the first row of
- * the face) the lift ends where the word's ink, capitals' top to tail's end, stands in the middle of the face,
+ * the face) the lift ends where the capitals' top stands on the face's first row (THE BOUND, the lead's ruling
+ * 163 of 8:05 AM MT: no ink of a capital outside the lit flat face),
  * OR, where that is higher, on the line main draws the word on (`lineBase`: the lead's rule of the round,
  * "nothing rides that makes a thing worse than main"), and never past what the tail needs. Such a row is the
  * kit's (the plate is too low). A plate whose face the table does not tell lifts nothing. A word wider than
@@ -793,7 +801,9 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     rows.set(row, of);
     marks.push({ word: item, plate, size, row: of });
     // A LIFT WITH NO NEED: a word in capitals and figures only holds no tail, and on a plate no tail stands on at any moment none comes: it stands by (i), and is lifted only with its row.
-    if (tailOf(item.text, size, item.weight) === null && !(canTail(item.text) && plate.kind !== 'text' && plate.piece !== undefined && TAIL_PLATES.has(plate.piece.part))) return;
+    // A COUNTED PLATE (the lead's ruling D3 of Dec 6, 2026, 8:08 AM MT: "a plate whose every word is known to carry no tail (a counted pill "N of M", "Level N") stands by its capitals in the
+    // face's middle ...: no lift for a tail it never shows"): the table tells such plates screen by screen (`COUNTED_PLATES`).
+    if (tailOf(item.text, size, item.weight) === null && !(canTail(item.text) && plate.kind !== 'text' && plate.piece !== undefined && TAIL_PLATES.has(plate.piece.part) && !COUNTED_PLATES.has(`${kit.screen} ${plate.piece.part}`))) return;
     // THE PLATE'S LINE: by the face's deepest tail at this size, whatever letters the word holds.
     const tail = deepTail(size, item.weight);
     const face = tail === null ? null : kit.face(plate);
@@ -805,12 +815,13 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     // The capitals' first row, and how far it may rise and stay on the face.
     const top = base - Math.round(caps);
     if (need <= top - lit.first) { of.lift = Math.max(of.lift, need); return; }
-    // THE PLATE IS TOO LOW FOR ITS LETTERS: the ink in the middle of the face (the capitals' first row as far under the face's first as the tail's last over the face's last) ...
-    const centred = Math.max(0, Math.round((top - lit.first - (lit.last - tailRow(base, tail))) / HALF));
+    // THE PLATE IS TOO LOW FOR ITS LETTERS. THE BOUND (the lead's ruling 163 of Dec 6, 2026, 8:05 AM MT): "no ink of a capital stands outside the lit flat face. Where line (ii) would lift the
+    // capitals' top off the face, the word comes down until the capitals' top is on the face's first row" ...
+    const room = Math.max(0, top - lit.first);
     // ... or, NOTHING WORSE THAN MAIN, the line main draws the word on where that is higher.
     const main = lineBase(item, fit);
     const kept = main === null ? 0 : Math.max(0, base - main);
-    of.lift = Math.max(of.lift, Math.min(need, Math.max(centred, kept)));
+    of.lift = Math.max(of.lift, Math.min(need, Math.max(room, kept)));
   });
   for (const { words, lift } of rows.values()) if (lift > 0) for (const word of words) word.lift = lift;
   // A LIT PLATE AND ITS EMPTY TWIN: the word on a piece that is no plate takes the line of a marked word on a plate of the same size, or loses its mark.

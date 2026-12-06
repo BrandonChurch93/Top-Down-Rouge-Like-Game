@@ -51,9 +51,10 @@ OFF = 48                                    # a channel this far off the ground 
 THIRD = 3
 DARK_PLATES = ('pill.dark.plain', 'plate.level')  # the plates whose grounds the strip's pieces are told from: `lit` by the first, `lit_on` by each other where it differs
 DRAWN = 0.4                                 # the share of its own size a window draws a seal or an icon at, about (a third to a half)
-FLAT_OFF = 8                                # a row this far of a channel off the rows before it is no longer the flat face (a hairline, a shade, a bevel)
-FLAT_RUN = 6                                # the rows before it that a row is told against (their middle colour)
-FLAT_ACROSS = 64                            # a row's colour is the middle one of about so many of its pixels
+FLAT_LEVELS = 4                             # levels of 255: a row within this of the face's own light is of the lit flat face (the lead's rulings of 6:41 and 8:08 AM MT)
+FLAT_BEHIND = 12                            # the rows behind the walk whose mean is a shaded face's own light where the row stands
+FLAT_LEAST = 0.25                           # the least share of a plate's height a face takes: a reading under it is no reading
+LIGHT = (0.2126, 0.7152, 0.0722)            # the light of a pixel: the weights of Rec. 709 on its red, green and blue
 BANDS = 72                                  # a shape's ends are told in so many runs of rows, top to foot
 
 
@@ -163,38 +164,66 @@ def plate(im, row):
     return [whole[0], top, whole[1], h - 1 - foot], by_band
 
 
-def flat(im, face):
+def rows_light(im, row):
+    """The light of each row of a plate's picture: the middle value (the median) of the light of its pixels over
+    the plate's run, between its caps (the caps hold the rounded ends, studs and points; the run is what a plate
+    drawn longer repeats)."""
+    w, h = im.size
+    caps = row.get('caps') or [0, 0]
+    data = im.tobytes()                         # RGBA, four bytes a pixel
+    out = []
+    for y in range(h):
+        at = range((y * w + caps[0]) * 4, (y * w + w - caps[1]) * 4, 4)
+        run = sorted(data[i] * LIGHT[0] + data[i + 1] * LIGHT[1] + data[i + 2] * LIGHT[2] for i in at)
+        half = len(run) // 2
+        out.append(0.0 if not run else run[half] if len(run) % 2 else (run[half - 1] + run[half]) / 2)
+    return out
+
+
+def flat(im, face, row):
     """The LIT FLAT FACE of a plate, up and down (the lead's ruling of Dec 6, 2026, 4:09 AM MT: "from the first row
     under the top's shade and highlight to the last row above the bottom's hairline or shade"; his ruling of 5:37 AM
     on the sixth reader's ninth table: a tail's clear rows are counted to that last row, not to the gold line).
-    `face` ends where a row is no longer the ground to OFF, and a dark hairline or a cast shade on a dark ground
-    is nearer the ground than that: read at half its size it stands as rows of its own under the face. Told here
-    row by row from the face's middle outward, each row the middle colour of the face's middle third: the flat
-    face ends before the first row that stands FLAT_OFF of a channel off the middle colour of the FLAT_RUN rows
-    before it (a face that fades slowly from row to row does not end; a hairline, a shade's start, a bevel does).
-    [top, foot], each from its own side of the picture, never outside `face`."""
-    w, h = im.size
-    px = im.load()
-    left, top, right, foot = face
-    third = (w - left - right) // THIRD
-    xs = range(left + third, w - right - third, max(1, (w - left - right - third - third) // FLAT_ACROSS))
-    if len(xs) == 0: return [top, foot]
-    row = lambda y: tuple(median([px[x, y][c] for x in xs]) for c in range(3))
-    first, last = top, h - 1 - foot
-    start = (first + last) // 2
+    THE BOUND OF A PLATE THAT FADES (his ruling D1 of 8:08 AM MT): "the face's last row is the last row whose light
+    is within 4 levels of the face's light beside the word's foot (both readers' count)", and (8:09 AM) the rows
+    are taken "from a measure of the plate's own picture (the kit's file), not from a reader's still".
+    READ AS THE KIT BUILDER READS IT (his `face_inset`, assets-src/ui-kit/faces/inset.py on agent/world-kit, the ONE
+    WAY of his mail of 8:29 AM MT; until that word of the register is on main this table carries the same reading,
+    so the two do not part): a word stands in the middle third of a plate's rows; the face's own light is the
+    straight line fitted (least squares) to the rows' light over that third. A FLAT face (the line changes by no
+    more than FLAT_LEVELS over the third): the light beside the word's foot is the line's value at the third's last
+    row, beside its head the value at its first; from each a walk goes out while a row stays within FLAT_LEVELS of
+    it. A SHADED face (the line changes by more: a chip, the dark pill, the gold button): a row is held to the mean
+    of the FLAT_BEHIND rows behind the walk, so an even shade is followed and the rim's fade ends it.
+    [top, foot], each from its own side of the picture, never outside `face`; None where the rows of the middle
+    third themselves stand more than FLAT_LEVELS off their line (hammered gold whose light runs unevenly: the kit
+    builder asks no such row either) or the face so read takes under FLAT_LEAST of the plate's height: no reading,
+    and the words are laid by `face`."""
+    light = rows_light(im, row)
+    h = len(light)
+    head, foot = h // THIRD, h - h // THIRD - 1
+    n = foot - head + 1
+    if n < 2: return None
+    mean_y = (head + foot) / 2
+    mean_l = sum(light[head:foot + 1]) / n
+    slope = sum((y - mean_y) * (light[y] - mean_l) for y in range(head, foot + 1)) / sum((y - mean_y) ** 2 for y in range(head, foot + 1))
+    line = lambda y: mean_l + slope * (y - mean_y)
+    # A face whose rows stand off their own line where the word stands is no even face (hammered gold): no reading.
+    if max(abs(light[y] - line(y)) for y in range(head, foot + 1)) > FLAT_LEVELS: return None
+    shaded = abs(slope * (foot - head)) > FLAT_LEVELS
 
-    def walk(step, end):
+    def reach(start, step, own):
+        behind = light[head:foot + 1][::step]       # the rows behind the walk, the nearest last
         y = start
-        seen = [row(y)]
-        while y != end:
-            c = row(y + step)
-            run = seen[-FLAT_RUN:]
-            g = tuple(median([q[i] for q in run]) for i in range(3))
-            if max(abs(c[i] - g[i]) for i in range(3)) > FLAT_OFF: break
+        while 0 <= y + step < h:
+            held = sum(behind[-FLAT_BEHIND:]) / len(behind[-FLAT_BEHIND:]) if shaded else own
+            if abs(light[y + step] - held) > FLAT_LEVELS: break
             y += step
-            seen.append(c)
+            behind.append(light[y])
         return y
-    return [walk(-1, first), h - 1 - walk(1, last)]
+    first, last = reach(head, -1, line(head)), reach(foot, 1, line(foot))
+    if last - first + 1 < FLAT_LEAST * h: return None
+    return [max(first, face[1]), max(h - 1 - last, face[3])]
 
 
 def main():
@@ -232,7 +261,8 @@ def main():
             face, face_rows = hole(cut, row) if cut is not None and cut.size == im.size else plate(im, row)
             if face is not None: out['face'] = face
             if face_rows is not None: out['face_rows'] = face_rows
-            if face is not None: out['flat'] = flat(im, face)
+            lit_flat = flat(im, face, row) if face is not None else None
+            if lit_flat is not None: out['flat'] = lit_flat
         if len(out) > 1: parts[name] = out
     table = {
         'note': 'Made by tests/ui/fit/part-edges.py from the pictures of public/assets/ui/kit; do not edit by hand. In the pictures\' own pixels, each from its own side: [left, top, right, foot]; *_rows: [left, right] in each of the runs of rows from that top to that foot.',
