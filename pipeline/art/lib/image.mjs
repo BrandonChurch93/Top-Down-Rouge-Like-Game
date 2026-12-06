@@ -349,31 +349,47 @@ export function layBy(items, pad, width, max, by = LAYS[0]) {
     at.set(it.key, [x + pad, y + pad]);
     height = Math.max(height, y + h);
     // what is left of every free rectangle the frame lies in: the strips to its four sides
-    const next = [];
+    const next = [], cut = [];
     for (const f of free) {
-      if (x >= f.x + f.w || x + w <= f.x || y >= f.y + f.h || y + h <= f.y) { next.push(f); continue; }
-      if (x > f.x) next.push({ x: f.x, y: f.y, w: x - f.x, h: f.h });
-      if (x + w < f.x + f.w) next.push({ x: x + w, y: f.y, w: f.x + f.w - x - w, h: f.h });
-      if (y > f.y) next.push({ x: f.x, y: f.y, w: f.w, h: y - f.y });
-      if (y + h < f.y + f.h) next.push({ x: f.x, y: y + h, w: f.w, h: f.y + f.h - y - h });
+      if (x >= f.x + f.w || x + w <= f.x || y >= f.y + f.h || y + h <= f.y) { next.push(f); cut.push(false); continue; }
+      if (x > f.x) { next.push({ x: f.x, y: f.y, w: x - f.x, h: f.h }); cut.push(true); }
+      if (x + w < f.x + f.w) { next.push({ x: x + w, y: f.y, w: f.x + f.w - x - w, h: f.h }); cut.push(true); }
+      if (y > f.y) { next.push({ x: f.x, y: f.y, w: f.w, h: y - f.y }); cut.push(true); }
+      if (y + h < f.y + f.h) { next.push({ x: f.x, y: y + h, w: f.w, h: f.y + f.h - y - h }); cut.push(true); }
     }
-    // a strip that lies whole in another says nothing new (of two alike the first is kept)
+    // a strip that lies whole in another says nothing new (of two alike the first is kept). Only a strip cut
+    // just now can lie in another: the rectangles the frame did not touch lay in none before, and a new strip
+    // is a part of one of the old ones.
     const inside = (a, b) => a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;
-    free = next.filter((a, i) => !next.some((b, k) => k !== i && inside(a, b) && (k < i || !inside(b, a))));
+    free = next.filter((a, i) => !cut[i] || !next.some((b, k) => k !== i && inside(a, b) && (k < i || !inside(b, a))));
   }
   return { width, height: Math.min(max, Math.ceil(height / 4) * 4), at, by };
 }
 
+/** The step between two widths a sheet is tried at, in px: the packer's own number, not the game's. */
+export const WIDTH_STEP = 32;
+
+/**
+ * The widths a sheet of these frames is tried at: from `max` down by WIDTH_STEP, as long as the widest frame
+ * with its border lies in it. No reader of the game needs a power of two (PACK.md, The lay): the sheets are
+ * loaded linear with no mipmaps, a tile that repeats keeps a sheet of its own size, and WebGL 2 holds any size.
+ */
+export function widthsOf(items, pad, max) {
+  const widest = Math.max(...items.map((it) => it.w + 2 * pad));
+  const widths = [];
+  for (let width = max; width >= widest && width > 0; width -= WIDTH_STEP) widths.push(width);
+  return widths;
+}
+
 /**
  * THE TIGHTER LAY (the lead's word of Dec 6, 2026, 5:09 AM MT): the frames of ONE sheet laid by every way of
- * LAYS at every width of a power of two from `max` down, and the fewest pixels kept; of two lays of the same
- * pixels the first tried stays (the widest sheet, the old way), so a sheet no other way betters lies as it lay.
- * Every frame keeps its size: only the empty rows go. Null where no way holds the frames on one sheet.
+ * LAYS at every width of `widthsOf`, and the fewest pixels kept; of two lays of the same pixels the first
+ * tried stays (the widest sheet, the old way), so a sheet no other way betters lies as it lay. Every frame
+ * keeps its size: only the empty rows and columns go. Null where no way holds the frames on one sheet.
  */
 export function tightest(items, pad, max) {
   let best = null;
-  for (let width = max; width >= 64; width /= 2) {
-    if (items.some((it) => it.w + 2 * pad > width)) break;
+  for (const width of widthsOf(items, pad, max)) {
     for (const by of LAYS) {
       const s = layBy(items, pad, width, max, by);
       if (s && (!best || s.width * s.height < best.width * best.height)) best = s;
@@ -389,7 +405,7 @@ export function tightest(items, pad, max) {
  * set after set by name, so that a kind lies on one sheet or on sheets in a row. A sheet takes the sets in that
  * order for as long as they fit by the old way of the lay (`layBy`, the first of LAYS: which sets a sheet holds
  * is what it was), then the next begins; its frames are then laid the tightest way (`tightest`: every way of
- * LAYS at every width of a power of two, the fewest pixels). Gives `[{ width, height, at: Map(key -> [x, y]) }]`;
+ * LAYS at every width of `widthsOf`, the fewest pixels). Gives `[{ width, height, at: Map(key -> [x, y]) }]`;
  * the same frames always land in the same places, whatever the order they were handed in.
  */
 export function together(items, pad, max) {
