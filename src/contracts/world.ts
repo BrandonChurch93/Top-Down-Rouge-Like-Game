@@ -483,7 +483,9 @@ export interface WorldItem {
    *  - `sweep` and `sweep.against`: on a LIVE item `angle` and `arc`, as above.
    *  - `sweep.beam` (kit/REQUESTS.md R198): `wide`, the beam's whole breadth in L, from the tell's first
    *    tick; on a LIVE item `angle` beside it, the beam's MIDDLE line and no side of it (the bearing of
-   *    Hazard.shape, a capsule from the fan's point). `wide` is Hazard.mark.wide as its maker wrote it.
+   *    Hazard.shape from its x0, y0 to its x1, y1: the rules' lane from the fan's point, a capsule drawn
+   *    in at both ends by half of `wide`, so that what hurts begins AT the fan's point and reaches no
+   *    farther than the fan's rim). `wide` is Hazard.mark.wide as its maker wrote it.
    *  - `sweep.head` and `sweep.against.head` (R199): on a LIVE item `angle` and `arc`, the head's MIDDLE
    *    way and its half angle, as `angle` and `arc` of a sector are (Hazard.shape's `dir` and `halfAngle`),
    *    anywhere inside the fan.
