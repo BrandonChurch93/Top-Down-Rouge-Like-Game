@@ -447,6 +447,31 @@ export function withoutElites(lines: readonly string[]): string[] {
   return out;
 }
 
+/** The head of the lines of the fights a boss got away from. */
+export const GOT_AWAY_HEAD = '### Fights the boss got away from';
+
+/**
+ * The fights a boss got away from (the Runner through its gate), by rider and fight: the count of runs.
+ * Nothing where no boss got away, so the table of a level without one keeps its bytes. Such a fight is no
+ * kill: it stands in no median of a boss kill time (readingOf counts the runs that won the fight).
+ */
+export function gotAwayLines(group: readonly { rider: RiderName; modelWay: boolean; records: readonly Pick<RunRecord, 'bossGotAway'>[] }[]): string[] {
+  const rows: string[] = [];
+  for (const runs of group) {
+    const fights = Math.max(0, ...runs.records.map((r) => r.bossGotAway.length));
+    for (let i = 0; i < fights; i++) {
+      const away = runs.records.filter((r) => r.bossGotAway[i] === true).length;
+      if (away > 0) rows.push(bar([runs.rider, i + 1, `${away} of ${runs.records.length} runs`]));
+    }
+  }
+  if (rows.length === 0) return [];
+  return [
+    '', GOT_AWAY_HEAD, '',
+    'A fight that ended with its boss gone through its gate is no kill: it has no kill time and stands in no median of the rows above, which count the runs that won the fight.',
+    '', bar(['Rider', 'Fight (in fight order)', 'The boss got away in']), bar(['---', '---', '---']), ...rows,
+  ];
+}
+
 /** The whole print of the command, as text with bars. */
 export function printTable(input: TableInput, eventTypes: readonly string[] = []): string {
   const out: string[] = [];
@@ -463,6 +488,7 @@ export function printTable(input: TableInput, eventTypes: readonly string[] = []
     out.push('', `## Rows of ${wayName(modelWay)}`, '');
     out.push(...targetLines(input, group));
     if (!reach) continue;
+    out.push(...gotAwayLines(group));
     out.push('', '### Gold banked (ruling O4)', '', `The plan's model pays a gold runner's purse on every level; the plan's gold runner is the land's Plunderer and runs only from level 6 on, so the corrected copy pays none here (${ADDENDUM_FILE}, rules 2 and 4).`, '', ...goldLines(input, group));
     out.push('', '### The middle boss (ruling O8)', '', `The plan's model plays a giant at the full Boss class; the plan's Giant has that health times \`giant_hp_share\`, which the rules build and the corrected copy plays (${ADDENDUM_FILE}, rules 2, 3 and 7). A row that reads not met is listed with its levers and no setting is changed (LR93).`, '', ...middleBossLines(input, group));
     out.push('', '### Attacks really avoided, by kind (ruling O10)', '', 'An attack met is one that would have landed as the rider saw it; really avoided is the share of those after which no hit of the kind landed.', '', ...attackLines(input, group));
