@@ -2,7 +2,7 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## MAIN 054cb0ea MERGED; the whole run on c38a1f07; the callers of field.lower; the weapons builder's two rows (Dec 5, 2026, 10:45 PM MT)
+## MAIN 054cb0ea MERGED; the whole run on c38a1f07; the callers of field.lower; the weapons builder's two rows (Dec 5, 2026, 10:41 PM MT)
 
 THE MERGE (the lead's order of 10:05 PM MT): main 054cb0eab64119687111e5304adfd9751b198574 merged into agent/helper-rows2 (a merge, no rebase, no force). Over that main this branch holds three files: `tests/sim/boss/barrier-sides-six-signatures.test.ts`, `tests/sim/director/lesson-late-tell.test.ts`, this report. No src, no data; src/data/MANIFEST.json is main's.
 - MEASURED on the merge, 10:37 to 10:40 PM MT (/tmp/merge-check.sh): `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/boss/barrier-sides-six-signatures.test.ts tests/sim/director/lesson-late-tell.test.ts` 2 files, 8 of 8, 72.55 s as the data stands (field_zoom_start 1) and 8 of 8, 72.54 s with field_zoom_start 0.75 laid over src/data/settings.json (committed nowhere, put back); `npm run build` exit 0.
