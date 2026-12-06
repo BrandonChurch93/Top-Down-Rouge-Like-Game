@@ -18,6 +18,7 @@ import { FLASHING_OFF, FLASHING_REDUCED, lineColour, reducedHitTint } from '../.
 import { regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { GIANT_BOAR_PART, bigPainter, giantBody } from '../../../src/world/bodies/big/index';
+import { withWord } from './made';
 import { readPng } from './png';
 import type { Picture } from './png';
 
@@ -46,11 +47,12 @@ type Laid = { frame: string; tint: number; alpha: number; add: boolean };
 /** What a painter lays as the hit's shape under a word of `flashing`: its colour and opacity, or nothing. */
 function hitOf(paint: (item: WorldItem, sink: WorldSink) => void, look: string, form: string, flashing: string | undefined): Laid | undefined {
   const laid: Laid[] = [];
-  const sink = {
+  // the sink has the word `shapeOf`: a made flash is written down under its flash frame's name (./made.ts)
+  const sink = withWord({
     now: 0, add: () => { /* no shape is asked of here */ },
     picture: (frame: string, _x: number, _y: number, _sx: number, _sy: number, _rot: number, tint: number, alpha: number, _ax?: number, _ay?: number, add?: boolean) => { laid.push({ frame, tint, alpha, add: add === true }); },
     ...(flashing === undefined ? {} : { flashing }),
-  } as unknown as WorldSink;
+  } as unknown as WorldSink);
   paint({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags: FLAG.flash } as WorldItem, sink);
   return laid.find((l) => l.frame.includes('/flash-'));
 }

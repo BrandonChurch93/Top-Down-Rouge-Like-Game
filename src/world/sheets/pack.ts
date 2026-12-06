@@ -24,7 +24,7 @@ export interface FrameInfo extends Partial<FrameStand> {
   readonly from?: readonly string[];
 }
 
-export interface PackSheet { readonly file: string; readonly width: number; readonly height: number; readonly bytes: number; readonly sha256: string; /** The quality of a lossy file (an opaque floor); absent, the file is lossless. */ readonly lossy?: number; /** The sheet is one tile that joins itself (a frame "alone" with "repeat"): it is sampled as one repeating picture, so a pixel at the tile's edge is mixed with the far edge. `true`: along both axes. `'x'` or `'y'`: a run that repeats along that axis alone; at its other two sides it is held at its edge, so the far long side never mixes into the near one. */ readonly repeat?: boolean | 'x' | 'y' }
+export interface PackSheet { readonly file: string; readonly width: number; readonly height: number; readonly bytes: number; readonly sha256: string; /** The quality of a lossy file (an opaque floor); absent, the file is lossless. */ readonly lossy?: number; /** The sheet is one tile that joins itself (a frame "alone" with "repeat"): it is sampled as one repeating picture, so a pixel at the tile's edge is mixed with the far edge. `true`: along both axes. `'x'` or `'y'`: a run that repeats along that axis alone; at its other two sides it is held at its edge, so the far long side never mixes into the near one. */ readonly repeat?: boolean | 'x' | 'y'; /** The group the sheet belongs to (PackJson.groups): a sheet with no such word is of the pack's base, loaded whenever the pack is. */ readonly group?: string }
 
 /**
  * The first sheet of a pack that is wider or taller than `side` pixels; null where every sheet fits. The loader
@@ -46,6 +46,12 @@ export interface PackLook {
   readonly sets: Readonly<Record<string, readonly string[]>>;
   /** Ticks of the rules a frame of a set is held; absent, the set's first frame stands. */
   readonly ticksPerFrame?: number;
+  /**
+   * Which picture of its body's Bestiary entry the look is, from 2 (src/contracts/world.ts, an item's
+   * `picture`: 2 is a regular's tougher form). Absent: 1, the body's first picture. A further picture is a
+   * part of its own, so a group of its own (PACK.md, The groups).
+   */
+  readonly picture?: number;
   /** The pictures look to the left as painted (they are mirrored for a thing that looks to the right). */
   readonly faces?: 'left';
 }
@@ -66,6 +72,52 @@ export interface PackJson {
   readonly memoryBytes: number;
   /** The looks the pack holds back (pipeline/art/held.json): no painter stands for them, the scene lays its stand-in. */
   readonly held?: readonly PackHeld[];
+  /**
+   * The groups of the pack, by name (PACK.md, The groups): the parts whose frames lie on sheets of their own,
+   * loaded for the levels that show them and for no other. Absent, the pack is one whole.
+   */
+  readonly groups?: Readonly<Record<string, PackGroup>>;
+}
+
+/** A group of a pack: its parts, its sheets by their index in `sheets`, and what they take once loaded. */
+export interface PackGroup { readonly parts: readonly string[]; readonly sheets: readonly number[]; readonly memoryBytes: number }
+
+/** The group a part's frames lie in; null for a part of the pack's base. */
+export function groupOfPart(json: Pick<PackJson, 'groups'>, part: string): string | null {
+  for (const [name, g] of Object.entries(json.groups ?? {})) if (g.parts.includes(part)) return name;
+  return null;
+}
+
+/** The word of a form's own keys where a look comes in several forms from one part (see groupOfLine). */
+const OWN_FORM = 'regular';
+
+/**
+ * The group a painter's line draws from; null for a line of the pack's base (it stands with the pack).
+ * The line's kind, look and form are sought in the pack's `looks`: the row of that very form names the part,
+ * and the part its group. A form the pack names no row for wears the keys of the look's `regular` row, or of
+ * its first row where it has no such form.
+ * PICK (src/world/bodies/index.ts l.14 to l.17, after work/SAMPLE-MAP.md l.41 and l.43: the Boar Raider comes
+ * as `regular`, as `event` and as a boss's `helper`, "one body, one painter", from the regular's part; its
+ * `elite` is "the same body from its elite part"). tests/world/sheets/groups.test.ts holds every line the
+ * bodies' folders name to the part its row says. To undo: a painter names its part in `paint`.
+ */
+export function groupOfLine(json: Pick<PackJson, 'groups' | 'looks'>, kind: WorldKind, look: string, form: string): string | null {
+  if (!json.groups) return null;
+  const rows = json.looks.filter((l) => l.kind === kind && l.look === look);
+  const row = rows.find((l) => l.form === form) ?? rows.find((l) => l.form === OWN_FORM) ?? rows[0];
+  return row ? groupOfPart(json, row.part) : null;
+}
+
+/** Whether a sheet stands for a list of groups: a sheet of the base always, a group's where the list names it. `null`: every sheet. */
+function sheetStands(json: Pick<PackJson, 'sheets'>, sheet: number, groups: readonly string[] | null): boolean {
+  if (groups === null) return true;
+  const group = json.sheets[sheet]?.group;
+  return group === undefined || groups.includes(group);
+}
+
+/** The names of the frames that lie on the sheets of one group. */
+export function framesOfGroup(json: Pick<PackJson, 'sheets' | 'frames'>, group: string): string[] {
+  return Object.entries(json.frames).filter(([, f]) => json.sheets[f.sheet]?.group === group).map(([name]) => name);
 }
 
 /** A look held back from a pack, and why. */
@@ -87,10 +139,24 @@ export const PACKER = 1;
 
 const frames = new Map<string, FrameInfo>();
 
-/** Hold a pack's frames by name (`<part>/<frame>`). The loader calls it; a test may, with no picture at all. */
-export function hold(json: PackJson): void {
+/**
+ * Hold a pack's frames by name (`<part>/<frame>`). The loader calls it; a test may, with no picture at all.
+ * `groups`: the groups whose sheets stand; the frames of every other group are not held (a frame is known
+ * here only while its sheet can be drawn). Absent or null: every frame of the pack, as before the groups.
+ */
+export function hold(json: PackJson, groups: readonly string[] | null = null): void {
   if (json.packer !== PACKER) throw new Error(`The pack ${json.pack} was made by packer ${json.packer}; this reader knows ${PACKER}. Run: npm run art`);
-  for (const [name, f] of Object.entries(json.frames)) frames.set(name, f);
+  for (const [name, f] of Object.entries(json.frames)) if (sheetStands(json, f.sheet, groups)) frames.set(name, f);
+}
+
+/** Hold the frames of one more group of a pack that is held: its sheets came. */
+export function holdGroup(json: PackJson, group: string): void {
+  for (const name of framesOfGroup(json, group)) frames.set(name, json.frames[name]!);
+}
+
+/** Let the frames of one group go: its sheets left, the pack stays. */
+export function dropGroup(json: PackJson, group: string): void {
+  for (const name of framesOfGroup(json, group)) frames.delete(name);
 }
 
 export function drop(json: PackJson): void {

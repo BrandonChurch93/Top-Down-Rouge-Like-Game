@@ -11,6 +11,7 @@ import { bound } from '../../src/ui/bound';
 import { chestFile, pctOf } from '../../src/ui/chest-extras';
 import { compose } from '../../src/ui/compose';
 import type { Composed } from '../../src/ui/compose';
+import { faultView, RIDE_STOPPED } from '../../src/ui/fault-plate';
 import { LAND_REFUSED, PLATE_FORM, plateView } from '../../src/ui/land-refused';
 import type { LayoutFile } from '../../src/ui/layouts';
 import { referenceWindow, textScales } from '../../src/ui/window-rule';
@@ -40,11 +41,15 @@ export function composed(core: Core, scroll?: Record<string, number>): Composed 
   const scale = textScales().find((s) => pctOf(s) === core.store.textSizePct()) ?? textScales()[0]!;
   // The view of a land that did not load is a screen of its own, laid from the kit's recovery panel alone (src/app/game.ts).
   if (screen.id === LAND_REFUSED) return compose(plateView(layoutFile(PLATE_FORM.id, PLATE_FORM.moment, lay.family, scale), core.under().id), lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut });
+  // The plate of a loop that threw in a ride is laid from the same panel (src/ui/fault-plate.ts), the ride's picture stilled under it.
+  if (screen.id === RIDE_STOPPED) return compose(faultView(layoutFile(PLATE_FORM.id, PLATE_FORM.moment, lay.family, scale)), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut });
   const own = layoutFile(screen.id, screen.moment ?? screen.id, lay.family, scale);
   // The chest's summary takes Redraw and the overflow's note from other composed files, as the page does (src/app/game.ts).
   const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;
   const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, lay.family, scale); } catch { return null; } };
-  const laid = bound(screen.id, file, state, core.ui(), !core.fixed(), sibling, core.view());
+  const bare = bound(screen.id, file, state, core.ui(), !core.fixed(), sibling, core.view());
+  // The review door of the play copy lays over the binder's work, as the page does (src/app/game.ts).
+  const laid = !core.fixed() && core.review !== null ? core.review.lay(bare, screen, sibling) : bare;
   return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, ...(scroll === undefined ? {} : { scroll }) });
 }
 

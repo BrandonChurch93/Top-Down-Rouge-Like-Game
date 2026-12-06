@@ -1,0 +1,66 @@
+{
+ "window": "phoneUpright",
+ "pxPerL": 96.4417,
+ "drawnL": 1.85,
+ "planPx": 178.4,
+ "approvedPx": 178,
+ "cellPx": [
+  196,
+  232
+ ],
+ "still": {
+  "file": "out/work/giants/hm/la1-2/stills/la1-2-none-seed-0-phone-upright-s5727-phoneUpright.png",
+  "sha256": "330105ee1480f48398d6fdb5be39d65500ba56fb213f15a0a4ff2ba8c2d1e8af",
+  "said": "the upright phone as the game drew it on level LA1.2, my ride out/work/giants/hm/la1-2/la1-2-none-seed-0-phone-upright.json at tick 5627; the upright phone's view was no wider in a fight in my rides of LA1.1 and LA4.1"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    638,
+    2024
+   ],
+   "luminance": 0.2598216369475356
+  },
+  "darkest": {
+   "atPx": [
+    0,
+    864
+   ],
+   "luminance": 0.19923357536134487
+  }
+ },
+ "cutsSearched": 266,
+ "keysPx": {
+  "rest-1": [
+   125,
+   194
+  ],
+  "rest-2": [
+   129,
+   192
+  ],
+  "rest-3": [
+   122,
+   188
+  ],
+  "move-1": [
+   153,
+   173
+  ],
+  "move-2": [
+   144,
+   181
+  ],
+  "move-3": [
+   150,
+   172
+  ],
+  "move-4": [
+   142,
+   181
+  ]
+ },
+ "tree": "TREE: aa5f55245525b93c2086501a2491cea0e54edb5d, with 1 uncommitted file(s) of src/ or assets-src/",
+ "sheet": "Dusk Knight - Work In Progress - Brigand Quarrelmaster rest and walk, first sheet, upright phone, at the game size on land 1's painted floor beside EN4-2, 100 percent and 300 - 2402x3810.jpg",
+ "bytes": 2991807
+}

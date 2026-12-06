@@ -1,0 +1,126 @@
+{
+ "wide": {
+  "tick": 1800,
+  "pxPerL": 80,
+  "box": [
+   1007,
+   526,
+   1041,
+   599
+  ],
+  "crescentPx": 1642,
+  "edgeNewPx": 2372,
+  "darkerThanTheFloorPx": 1157,
+  "edgeReachPx": 3.0,
+  "edgeWantedPx": 2.48,
+  "floorLinear": 0.219,
+  "floorMeanOf255": 107.7,
+  "contourPx": 247,
+  "without": {
+   "p10": 1.37,
+   "median": 1.89,
+   "shareAtOrOver": 0.126
+  },
+  "with": {
+   "p10": 2.35,
+   "median": 3.93,
+   "shareAtOrOver": 0.769
+  },
+  "replay": "judged/la1-1-none-seed-20261202-wide.json",
+  "main": "739c642a",
+  "passes": false
+ },
+ "ipad": {
+  "tick": 1350,
+  "pxPerL": 98.53444594169613,
+  "box": [
+   943,
+   742,
+   985,
+   831
+  ],
+  "crescentPx": 2346,
+  "edgeNewPx": 3639,
+  "darkerThanTheFloorPx": 2009,
+  "edgeReachPx": 3.61,
+  "edgeWantedPx": 3.06,
+  "floorLinear": 0.2776,
+  "floorMeanOf255": 127.5,
+  "contourPx": 333,
+  "without": {
+   "p10": 1.17,
+   "median": 1.47,
+   "shareAtOrOver": 0.063
+  },
+  "with": {
+   "p10": 3.47,
+   "median": 6.26,
+   "shareAtOrOver": 0.958
+  },
+  "replay": "judged/la1-1-none-seed-20261202-ipad.json",
+  "main": "739c642a",
+  "passes": true
+ },
+ "phoneSideways": {
+  "tick": 2850,
+  "pxPerL": 96.44169222903547,
+  "box": [
+   1323,
+   538,
+   1364,
+   626
+  ],
+  "crescentPx": 2242,
+  "edgeNewPx": 3470,
+  "darkerThanTheFloorPx": 2113,
+  "edgeReachPx": 4.12,
+  "edgeWantedPx": 2.99,
+  "floorLinear": 0.3066,
+  "floorMeanOf255": 134.0,
+  "contourPx": 341,
+  "without": {
+   "p10": 1.17,
+   "median": 1.52,
+   "shareAtOrOver": 0.088
+  },
+  "with": {
+   "p10": 3.16,
+   "median": 5.81,
+   "shareAtOrOver": 0.918
+  },
+  "replay": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+  "main": "739c642a",
+  "passes": true
+ },
+ "phoneUpright": {
+  "tick": 2250,
+  "pxPerL": 96.44169222903548,
+  "box": [
+   492,
+   1133,
+   533,
+   1221
+  ],
+  "crescentPx": 2312,
+  "edgeNewPx": 3466,
+  "darkerThanTheFloorPx": 1859,
+  "edgeReachPx": 3.61,
+  "edgeWantedPx": 2.99,
+  "floorLinear": 0.2843,
+  "floorMeanOf255": 133.3,
+  "contourPx": 356,
+  "without": {
+   "p10": 1.16,
+   "median": 1.83,
+   "shareAtOrOver": 0.216
+  },
+  "with": {
+   "p10": 2.87,
+   "median": 5.54,
+   "shareAtOrOver": 0.86
+  },
+  "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+  "main": "739c642a",
+  "passes": false
+ }
+}

@@ -16,8 +16,11 @@
 // card is ready, before its feet's own tests and before the land's place. The place a step took is the
 // frame's to keep through the step (a stun between included) and to give back on the tick the step ends
 // with no tell begun.
-// NOT BUILT HERE: a weapon's touch on the copy (l.597, "a swept rider weapon hitbox touching that circle
-// ... pops it"): the weapons aim at bodies and the copy is none; it is with the contract's owner. The
+// A WEAPON'S TOUCH on the copy (l.597, "a swept rider weapon hitbox touching that circle ... pops it
+// immediately, even if the hit would not damage the real carrier"): the weapons aim at bodies and the copy
+// is none, so the rule reads the weapons' shapes where the contract keeps them (State.shapes) and pops the
+// copy a shape that hits has touched (`weaponTouched` below).
+// NOT BUILT HERE: the
 // outline's threads, ribbons and wisps (l.595, l.598), the step's body keys (l.596), the sounds: the
 // picture's and the sound's (the rule sends two words for the sound: the pop's, `pop` below, and the
 // step's, in `start`). The Huntsman of the Glade carries the rule as the named elite he is (l.601,
@@ -28,7 +31,7 @@
 // this file's `start` and `step` in the list of rules. What the rule reads of a giant in place of the
 // enemies' own bag is named at each reading (ruleland.ts, isGiant).
 import { CLOCKWISE, addHazard, isHoled, touchesHoled } from '../contract/index';
-import type { Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
+import type { Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec, WeaponShape } from '../contract/index';
 import { hypot } from '../../core/math';
 import { enemyCardNumber } from '../../data/index';
 import { measure, rosterBody } from './bodies';
@@ -58,9 +61,31 @@ export const GLAMOUR_CARRIERS: readonly string[] = ['Gloam Hound', "Will-o'-Wisp
  * project one shadowless teal-white outline copy"). One rule and one cap (the lead's word of Dec 4, 2026,
  * 3:23 AM MT, by the second hand's agent's mail): his copy is this file's, his cards the second hand's
  * (elites/play.ts), which asks the rule's `start` where his Glamour Spear-Vault is ready.
- * NOT HERE: the Horse-Thief's named hounds, bodies of a lord's fight; no one asked for them.
  */
 export const GLAMOUR_NAMED: readonly string[] = ['Huntsman of the Glade'];
+
+/**
+ * The hounds of a fight that carry the rule (game-plan/boss-cards/LA7-gloaming-glade.md l.199, the Hob
+ * Horse-Thief, the land's Runner: "at 15 s it lets loose 2 Gloam Hounds (the land's Pack Flankers). They
+ * use the land rule, Fae Glamour, exactly as the behaviours file's card sets it after lead ruling LR55,
+ * with its formula, cues, timing, caps (one in lessons, three on levels 4 to 10, shared with every other
+ * carrier) and cancelling rules"; l.601 of the behaviours file, "Horse-Thief's named hounds"; l.517,
+ * "arena helpers keep the plain attack unless the fight explicitly calls for the land variant"). Ruled this
+ * file's line by the lead on Dec 5, 2026, 12:32 AM MT (the enemies' builder's mail of 12:33 AM).
+ * A hound of a fight is a body of the enemies' of the form 'helper', and the hand plays it as a regular
+ * (hand.ts): the rule asks of it all it asks of a regular, and nothing more is built for it.
+ * WHICH FIGHT: the contract's (State.boss), by its card's name, which is the level's row's name for the
+ * plain form and the Dread one alike (contract/data.ts). In every other fight of the land a Gloam Hound
+ * born a helper keeps the plain Cut-in: the Queen's pair (ENEMIES-lords.md l.558, "G4 calls the base Cut-in
+ * only, with no regular land rule") and every boss's (LA7-gloaming-glade.md l.271, GG7: "only by the
+ * Horse-Thief's hounds and the Giant Gloam Hound").
+ * PICK (l.199 says "its hounds"; a helper holds no word of the contract for the fight that bore it): a
+ * Gloam Hound born a helper is the Horse-Thief's while the Horse-Thief's fight stands in State.boss. With
+ * the fight gone the boss takes its helpers off (l.200, "Its helpers fade with no reward"), and the frame
+ * spends a copy with its body. To undo: a word of the contract on the helper for its fight, read in
+ * `fightHound`.
+ */
+export const GLAMOUR_FIGHT_HOUNDS = { fight: 'Hob Horse-Thief', body: 'Gloam Hound' } as const;
 
 /**
  * The giant that carries the rule (ENEMIES-bosses.md l.612, LR74: "These giants carry it: ... Giant Gloam
@@ -134,6 +159,26 @@ export function carriesGlamour(ctx: Ctx, e: Enemy): boolean {
   return yes;
 }
 
+/** The same for a body that comes as a helper of a fight: whether it is the hound's body (GLAMOUR_FIGHT_HOUNDS). */
+const keptHound = new WeakMap<Ctx['data'], Map<Enemy['body'], boolean>>();
+
+/** True for a hound of the fight that calls for the rule (GLAMOUR_FIGHT_HOUNDS): the fight first, then the form, then the name. */
+function fightHound(state: State, ctx: Ctx, e: Enemy): boolean {
+  const fight = state.boss;
+  if (fight === null || fight.card !== GLAMOUR_FIGHT_HOUNDS.fight) return false;
+  if (e.owner !== 'enemies' || e.form !== 'helper') return false;
+  let of = keptHound.get(ctx.data);
+  if (!of) keptHound.set(ctx.data, (of = new Map<Enemy['body'], boolean>()));
+  let yes = of.get(e.body);
+  if (yes === undefined) of.set(e.body, (yes = rosterBody(ctx.data, e.body).name === GLAMOUR_FIGHT_HOUNDS.body));
+  return yes;
+}
+
+/** True for a body that can show a copy where it stands now: a carrier (carriesGlamour), or a hound of the fight that calls for the rule. */
+function carriesHere(state: State, ctx: Ctx, e: Enemy): boolean {
+  return carriesGlamour(ctx, e) || fightHound(state, ctx, e);
+}
+
 /** True while a card of the body's is under way: the hand's own stage, or for a giant a hazard of the boss's (GLAMOUR_GIANTS). */
 function inCard(state: State, e: Enemy): boolean {
   return isGiant(e) ? giantInCard(state, e) : keysOf(e).st !== 'move';
@@ -202,6 +247,23 @@ const noteOf = (e: Enemy): Note => bagOf<Note>(e, KEY, () => ({ st: 0, hz: -1, o
 export function glamourStage(e: Enemy): GlamourStage {
   const note = e.ai[KEY] as Note | undefined;
   return note ? STAGES[note.st]! : 'none';
+}
+
+/**
+ * True on a tick a regular or an elite is held: a Freeze or a stun, as the weapons write one
+ * (Enemy.stunUntil), read as the module's own `think` reads it before it lets the body stand still.
+ * "When a regular or an elite freezes, its body and all its clocks stop ... At the thaw the body, clocks and
+ * marks resume from the same point" (BALANCE-build.md l.94, LR80); the lead's order of Dec 5, 2026, 4:49 AM
+ * MT: "every clock of a body stands while THAT body is held".
+ * PICK (l.594 and l.595 name the showing and the 0.25 s of the outline and nothing of a Freeze; l.597 names
+ * the step alone under one): the showing is an act of the body and the threading in is a clock of the body.
+ * So a held body is shown no copy, and an outline begun does not thread in while its body is held. A copy
+ * that stands whole stays as it is: it moves with a body that does not move. To undo: the two askings of
+ * this function in `tick`. A giant is the boss's to hold (LR80 names "a regular or an elite") and is never
+ * held here.
+ */
+function held(state: State, e: Enemy): boolean {
+  return !isGiant(e) && state.clock.tick < e.stunUntil;
 }
 
 /** A body's copy while it stands; undefined when it has none. */
@@ -280,6 +342,63 @@ function nearest(ax: number, ay: number, bx: number, by: number): number {
   return hypot(ax + dx * t, ay + dy * t);
 }
 
+/** No shape: what an older state's list reads as (the scene reads it so too, src/scenes/level/model.ts). */
+const NO_SHAPES: readonly WeaponShape[] = [];
+
+/**
+ * The weapons whose shape in flight is no hitbox though the list calls it 'live'.
+ * PICK (l.597, "a swept rider weapon hitbox": a shape that hits nothing is none): the Storm Falcons' dive
+ * is written 'live' with `flight` from the tick the bird leaves its circle, and the bird hits nothing
+ * until it lands (src/sim/weapons/storm_falcons.ts, the flight returns before any hit; the weapons'
+ * helper's word, Dec 5, 2026, 3:30 AM MT); landed, the same circle is the strike's own area. A shot in
+ * flight of any other weapon hits along its way and pops the copy. To undo: empty the list, or the day
+ * the weapon writes its flight in another phase.
+ */
+export const GLAMOUR_FLIGHT_NO_HIT: readonly string[] = ['storm_falcons'];
+
+/** True for a shape of the list that is a rider weapon's hitbox on its tick (the PICK at `weaponTouched`). */
+function hitbox(sh: WeaponShape): boolean {
+  if (sh.phase !== 'live' || sh.slot < 0) return false;
+  if (sh.shape.kind === 'capsule' && sh.shape.r <= 0) return false;
+  return !(sh.flight === true && GLAMOUR_FLIGHT_NO_HIT.includes(sh.weapon));
+}
+
+/**
+ * True when a weapon's shape that hits touches a circle (l.594, "a rider or weapon touch pops it"; l.597, "a
+ * swept rider weapon hitbox touching that circle ... pops it immediately, even if the hit would not damage
+ * the real carrier"; l.600, "Ride through or strike the outline before the step finishes").
+ * The weapons' hitboxes are the contract's State.shapes (contract 3, W1: "one shape of a weapon as it stands
+ * on this tick ... a swing, a field on the ground, a shot in flight"; `phase`: "'tell' before it can hit,
+ * 'armed' while it waits, 'live' while it hits"), written whole by the weapons at the end of their step.
+ * PICK (the map's row O580, open since the rule's first rev: no word of the contract tells a rule of a
+ * weapon's sweep, and the copy is no body a weapon aims at): the rule READS that list and writes nothing to
+ * it, so "the copy does not absorb or deflect a weapon" (l.597) holds by itself. The contract's comment
+ * says no rule reads the list: the sentence is the contract builder's (mailed Dec 5, 2026, 3:11 AM MT).
+ * To undo: the one call of `weaponTouched` in `look`.
+ * PICK (l.597, "a swept rider weapon hitbox"; the record carries no name of a shape, so the rule reads
+ * what it holds): a shape is a rider weapon's hitbox when
+ *  - its phase is 'live' (the contract: "'live' while it hits"; one in its tell or armed is none);
+ *  - a carried weapon laid it, its slot an index of build.weapons: a mutation line's shape (the contract's
+ *    slot below every index) is the mount's and pops nothing. The weapons' builder's word (Dec 5, 2026,
+ *    3:56 AM MT): of the lines' 'live' shapes some are pictures and no box (an enemy's pushed path, a flash
+ *    on a chosen body, a circle searched), and nothing in the record tells them from a line's own box. To
+ *    undo: the day the record says which shape hits, read that word in place of the slot;
+ *  - it has a width: a capsule of no radius is a thread to a chosen body, which it alone strikes (the
+ *    Blight Curse's thread; the same word);
+ *  - it is no flight that hits nothing (GLAMOUR_FLIGHT_NO_HIT above).
+ * A field that stands 'live' between its beats pops the copy on any tick ("even if the hit would not
+ * damage the real carrier", l.597; the weapons' builder's pick too).
+ * PICK (the enemies' step stands before the weapons', src/sim/contract/modules.ts, step 6 and step 7): the
+ * list read on a tick is the one written on the tick before, so it is asked against where the copy stood
+ * then, and the pop comes one tick after the touch. To undo: a call of the frame's after the weapons' step.
+ * A sector is read by the bearing of the circle's centre, as the enemies' hand reads every shape
+ * (hand.ts, shapeTouches).
+ */
+function weaponTouched(state: State, at: Vec, r: number): boolean {
+  for (const sh of state.shapes ?? NO_SHAPES) if (hitbox(sh) && shapeTouches(sh.shape, at, r)) return true;
+  return false;
+}
+
 /** Drop a body's copy (l.598: "At pop, use, source death or exit, drop the outline and release its cap place immediately") and close its one chance. `how`: what ended it, for whoever counts them (l.532, "Track pop and safe-route failures separately"). */
 function drop(state: State, e: Enemy, how: 'pop' | 'end' | 'used'): void {
   const note = noteOf(e);
@@ -354,7 +473,7 @@ function beside(state: State, e: Enemy): Vec {
  *    Check the swept copy on each update: a rider or weapon touch pops it, and crossing a solid, another
  *    copy, the visible boundary or an active warning edge ends it harmlessly" (l.594). The rider's body is
  *    swept against the copy's own movement of the tick; a solid is asked along the copy's way as a body's
- *    is (Host.way).
+ *    is (Host.way). A weapon's touch is read from the weapons' own list (`weaponTouched`).
  *    PICK (the other three are read where the copy stands at the tick's end, not along its way: the frame
  *    has no swept test of a disk and a shape). To undo: `crowded` and `wholeInView` asked along the way.
  *  - During the step the copy stands locked (l.595, "lock the copy's current ground point"), and is read
@@ -391,6 +510,7 @@ function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
   const r = h.shape.r;
   const from = { x: h.shape.x, y: h.shape.y };
   const to = stage === 'copy' ? { x: e.pos.x + note.ox, y: e.pos.y + note.oy } : from;
+  if (weaponTouched(state, from, r)) return pop(state, ctx, e);
   const rider = state.rider;
   if (nearest(rider.prev.x - from.x, rider.prev.y - from.y, rider.pos.x - to.x, rider.pos.y - to.y) <= r + ctx.data.number('rider_body_radius_L')) return pop(state, ctx, e);
   if (wayOf(state, host, { ...e, pos: from }, to.x - from.x, to.y - from.y) < 1) return drop(state, e, 'end');
@@ -422,11 +542,19 @@ function tick(state: State, ctx: Ctx, host: Host): void {
     h.own['out'] = 'end';
     h.phase = 'spent';
   }
-  const all = state.enemies.filter((e) => !e.gone && carriesGlamour(ctx, e));
+  const all = state.enemies.filter((e) => !e.gone && carriesHere(state, ctx, e));
   if (all.length === 0) return;
   // A giant is offered a copy only where the module answers the seam (GLAMOUR_GIANTS, the PICK).
   const seam = ctx.modules.enemies.landRuleStart !== undefined;
   all.sort((a, b) => a.onScreenTick - b.onScreenTick || a.id - b.id);
+  // "When a regular or an elite freezes, its body and all its clocks stop" (BALANCE-build.md l.94, LR80):
+  // the outline's threading in is a clock of the body (the PICK, `held`), and stands on a tick the body is
+  // held.
+  for (const e of all) {
+    if (!held(state, e)) continue;
+    const h = copyOf(state, e);
+    if (h && !formed(state, h)) h.own['formedAt'] = (h.own['formedAt'] as number) + 1;
+  }
   for (const e of all) look(state, ctx, host, e);
   const own = ruleCap(state, ctx, 'LandRule.FaeGlamourCap');
   const cap = inLesson(state) ? Math.min(lessonCap(), own) : own;
@@ -434,7 +562,8 @@ function tick(state: State, ctx: Ctx, host: Host): void {
   for (const e of all) {
     if (ruleInPlay(state, GLAMOUR_RULE) >= cap) return;
     const note = noteOf(e);
-    if (STAGES[note.st] !== 'none' || inCard(state, e)) continue;
+    // A held body shows nothing new (LR80, the PICK, `held`): it asks again on the first tick it is free.
+    if (STAGES[note.st] !== 'none' || inCard(state, e) || held(state, e)) continue;
     if (isGiant(e) ? !seam || e.hp <= 0 || !(host.graceOver?.(e) ?? true) || !inView(state, e.pos, e.radius) : !host.mayStart(e)) continue;
     const off = beside(state, e);
     const at = { x: e.pos.x + off.x, y: e.pos.y + off.y };
@@ -549,7 +678,7 @@ function reaches(state: State, ctx: Ctx, e: Enemy, at: Vec, ready: () => readonl
  * was until rev 12; the copy's point was then asked first at every asking and the plain card never.
  */
 function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readonly Laid[] | null): boolean {
-  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesGlamour(ctx, e)) return false;
+  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesHere(state, ctx, e)) return false;
   look(state, ctx, host, e);
   const note = noteOf(e);
   if (STAGES[note.st] !== 'copy') return false;
@@ -632,7 +761,7 @@ function stride(state: State, host: Host, e: Enemy, dx: number, dy: number): num
  * (l.597): the copy is looked at before the body moves.
  */
 function step(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
-  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesGlamour(ctx, e)) return false;
+  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesHere(state, ctx, e)) return false;
   look(state, ctx, host, e);
   const note = noteOf(e);
   if (STAGES[note.st] !== 'step') return false;

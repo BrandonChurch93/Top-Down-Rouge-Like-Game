@@ -1,0 +1,293 @@
+{
+  "part": "body-la1-brigand-crossbowman",
+  "pack": "la1",
+  "size": {
+    "px": 405,
+    "L": 0.7,
+    "pick": "game-plan/BALANCE-feel.md l.236: Light, drawn length 0.70 L, and no setting holds it (game-plan/ENEMIES-rosters.md l.66 to 72 names the Brigand Crossbowman a Light skirmisher); 405 px is EN1-4's height on the approved sheet, to which cut-keys.py scales every key."
+  },
+  "anchor": [
+    384,
+    600
+  ],
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "keys/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-2",
+      "file": "keys/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-3",
+      "file": "keys/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-4",
+      "file": "keys/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "idle-1",
+      "file": "keys/idle-1.png",
+      "from": "original/t1_idlehit.png"
+    },
+    {
+      "name": "idle-2",
+      "file": "keys/idle-2.png",
+      "from": "original/t1_idlehit.png"
+    },
+    {
+      "name": "hit-1",
+      "file": "keys/hit-1.png",
+      "from": "original/t1_idlehit.png"
+    },
+    {
+      "name": "hit-2",
+      "file": "keys/hit-2.png",
+      "from": "original/t1_idlehit.png"
+    },
+    {
+      "name": "arrival-1",
+      "file": "keys/arrival-1.png",
+      "from": "original/t1_arrival.png"
+    },
+    {
+      "name": "arrival-2",
+      "file": "keys/arrival-2.png",
+      "from": "original/t1_arrival.png"
+    },
+    {
+      "name": "arrival-3",
+      "file": "keys/arrival-3.png",
+      "from": "original/t1_arrival.png"
+    },
+    {
+      "name": "windup-1",
+      "file": "keys/windup-1.png",
+      "from": "original/t1_windup.png"
+    },
+    {
+      "name": "windup-2",
+      "file": "keys/windup-2.png",
+      "from": "original/t1_windup.png"
+    },
+    {
+      "name": "windup-3",
+      "file": "keys/windup-3.png",
+      "from": "original/t1_windup.png"
+    },
+    {
+      "name": "strike-1",
+      "file": "keys/strike-1.png",
+      "from": "original/t1_strike.png"
+    },
+    {
+      "name": "strike-2",
+      "file": "keys/strike-2.png",
+      "from": "original/t1_strike.png"
+    },
+    {
+      "name": "strike-3",
+      "file": "keys/strike-3.png",
+      "from": "original/t1_strike.png"
+    },
+    {
+      "name": "recovery-1",
+      "file": "keys/recovery-1.png",
+      "from": "original/t1_recovery.png"
+    },
+    {
+      "name": "recovery-2",
+      "file": "keys/recovery-2.png",
+      "from": "original/t1_recovery.png"
+    },
+    {
+      "name": "recovery-3",
+      "file": "keys/recovery-3.png",
+      "from": "original/t1_recovery.png"
+    },
+    {
+      "name": "death-1",
+      "file": "keys/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-2",
+      "file": "keys/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-3",
+      "file": "keys/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-move-1",
+      "file": "edge/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-2",
+      "file": "edge/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-3",
+      "file": "edge/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-4",
+      "file": "edge/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-idle-1",
+      "file": "edge/idle-1.png",
+      "from": "original/t1_idlehit.png"
+    },
+    {
+      "name": "edge-idle-2",
+      "file": "edge/idle-2.png",
+      "from": "original/t1_idlehit.png"
+    },
+    {
+      "name": "edge-hit-1",
+      "file": "edge/hit-1.png",
+      "from": "original/t1_idlehit.png"
+    },
+    {
+      "name": "edge-hit-2",
+      "file": "edge/hit-2.png",
+      "from": "original/t1_idlehit.png"
+    },
+    {
+      "name": "edge-arrival-1",
+      "file": "edge/arrival-1.png",
+      "from": "original/t1_arrival.png"
+    },
+    {
+      "name": "edge-arrival-2",
+      "file": "edge/arrival-2.png",
+      "from": "original/t1_arrival.png"
+    },
+    {
+      "name": "edge-arrival-3",
+      "file": "edge/arrival-3.png",
+      "from": "original/t1_arrival.png"
+    },
+    {
+      "name": "edge-windup-1",
+      "file": "edge/windup-1.png",
+      "from": "original/t1_windup.png"
+    },
+    {
+      "name": "edge-windup-2",
+      "file": "edge/windup-2.png",
+      "from": "original/t1_windup.png"
+    },
+    {
+      "name": "edge-windup-3",
+      "file": "edge/windup-3.png",
+      "from": "original/t1_windup.png"
+    },
+    {
+      "name": "edge-strike-1",
+      "file": "edge/strike-1.png",
+      "from": "original/t1_strike.png"
+    },
+    {
+      "name": "edge-strike-2",
+      "file": "edge/strike-2.png",
+      "from": "original/t1_strike.png"
+    },
+    {
+      "name": "edge-strike-3",
+      "file": "edge/strike-3.png",
+      "from": "original/t1_strike.png"
+    },
+    {
+      "name": "edge-recovery-1",
+      "file": "edge/recovery-1.png",
+      "from": "original/t1_recovery.png"
+    },
+    {
+      "name": "edge-recovery-2",
+      "file": "edge/recovery-2.png",
+      "from": "original/t1_recovery.png"
+    },
+    {
+      "name": "edge-recovery-3",
+      "file": "edge/recovery-3.png",
+      "from": "original/t1_recovery.png"
+    },
+    {
+      "name": "edge-death-1",
+      "file": "edge/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-2",
+      "file": "edge/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-3",
+      "file": "edge/death-3.png",
+      "from": "original/t1_death.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_brigand_crossbowman",
+      "form": "regular",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3",
+          "move-4"
+        ],
+        "idle": [
+          "idle-1",
+          "idle-2"
+        ],
+        "hit": [
+          "hit-1",
+          "hit-2"
+        ],
+        "arrival": [
+          "arrival-1",
+          "arrival-2",
+          "arrival-3"
+        ],
+        "windup": [
+          "windup-1",
+          "windup-2",
+          "windup-3"
+        ],
+        "strike": [
+          "strike-1",
+          "strike-2",
+          "strike-3"
+        ],
+        "recovery": [
+          "recovery-1",
+          "recovery-2",
+          "recovery-3"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3"
+        ]
+      }
+    }
+  ]
+}

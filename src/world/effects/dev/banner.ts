@@ -22,10 +22,12 @@
 // Every painter is a function of its item, of the words the page hands it and of the sink: no clock of the
 // wall, no random number, no memory. No length, speed or time of the game is typed here: every figure below
 // is a share (of the footprint's radius, of the line's width, of a body's radius, of a turn, of the tell).
-import type { WorldItem, WorldSink } from '../../../contracts/world';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { settingWord } from '../../../data/index';
 import { CUE, NEUTRAL, paintNumbers } from '../../marks/numbers';
 import { widths } from '../../marks/paint';
+import { BONE as GAME_BONE } from '../banner';
+import { PENNANT as GAME_PENNANT, iconSizeL, pulseOf, type PennantFacts } from '../status';
 
 const TURN = Math.PI * 2;
 const HALF = Math.PI / 2;
@@ -234,4 +236,59 @@ export function pennant(it: WorldItem, sink: WorldSink, sizeL: number, beatTicks
       }
     }
   }
+}
+
+// ---------------------------------------------------------------------------------------------------
+// THE PENNANTS IN A KNOT, ONE CURE FOR A SHEET, NOTHING OF IT IN THE GAME (the lead's order of 2:05 AM MT,
+// Dec 5, 2026: "pennants in a knot reading as white clutter (offer one cure on a sheet, nothing built, with
+// your pick)"). `pennantWith` is the game's own pennant (../status.ts, rallyPennant) line for line, with its
+// words handed in instead of read from PENNANT, so that a sheet's cure is the game's painter under other
+// words and nothing else: tests/world/effects/banner-dev.test.ts holds it to the game's at the game's words.
+export type PennantWords = { readonly [K in keyof typeof GAME_PENNANT]: number };
+/** A body the rider cannot hit (the scene's flag `untargetable`, the same bit ../status.ts reads). */
+const UNTARGETABLE = 8;
+export function pennantWith(words: PennantWords, facts: PennantFacts): WorldPainter {
+  const p = words;
+  const cloth0 = mix(GAME_BONE, BONE_WHITE, p.clothPale);
+  const staff = mix(NEUTRAL.outer, BONE_WHITE, p.staffLight);
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0)) return;
+    const sizeL = iconSizeL(sink, facts);
+    if (!(sizeL > 0)) return;
+    const dark = widths(paintNumbers(sink.highlightAttacks, sink.markPalette), sink.pointL, false, sink.pixelL).dark;
+    const pulse = pulseOf(item, sink.now ?? 0, facts.pulseTicks);
+    const lit = pulse >= 0 ? 1 - pulse : 0;
+    const cloth = mix(cloth0, WHITE, p.white * lit);
+    const a = (item.flags & UNTARGETABLE) !== 0 ? facts.untargetableShare : 1;
+    const back = item.facing < 0 ? 1 : -1;
+    const fx = item.x + back * item.size * p.behind, fy = item.y - item.size * p.above;
+    const top = fy - sizeL * p.staff;
+    sink.add('box', fx, (fy + top) / 2, dark * p.staffWide, fy - top, 0, staff, a);
+    const long = sizeL * p.cloth * (1 + p.swell * lit);
+    const high = long * p.high;
+    const own = item.id * APART - Math.floor(item.id * APART);
+    const beat = facts.beatTicks > 0 ? (sink.now ?? 0) / facts.beatTicks : 0;
+    const turn = Math.sin((beat / p.beats + own) * TURN) * p.swing * TURN;
+    const tongues = [
+      { len: long, tall: high * p.upper, y: top + (high * p.upper) / 2, rot: turn },
+      { len: long * p.lowerLong, tall: high * (1 - p.lowerAt), y: top + high * p.lowerAt + (high * (1 - p.lowerAt)) / 2, rot: -turn },
+    ];
+    const edge = dark * p.clothEdge;
+    for (const inner of [false, true]) {
+      for (const t of tongues) {
+        const rot = (back > 0 ? 0 : Math.PI) + t.rot * back;
+        const len = inner ? t.len - edge * 3 : t.len, tall = inner ? t.tall - edge * 2 : t.tall, start = inner ? edge : 0;
+        if (len > 0 && tall > 0) sink.add('tri', fx + Math.cos(rot) * (start + len / 2), t.y + Math.sin(rot) * (start + len / 2), len, tall, rot, inner ? cloth : NEUTRAL.outer, a);
+      }
+    }
+    if (pulse < 0) return;
+    const m = sizeL * p.mote;
+    const mid = (p.motes - 1) / 2;
+    for (let i = 0; i < p.motes; i++) {
+      const x = fx + (i - mid) * sizeL * p.apart;
+      const y = top - m / 2 - edge - sizeL * p.rise * pulse * (1 - p.lag * Math.abs(i - mid));
+      sink.add('diamond', x, y, m + edge * 2, m + edge * 2, 0, NEUTRAL.outer, lit * a);
+      sink.add('diamond', x, y, m, m, 0, cloth, lit * a);
+    }
+  };
 }

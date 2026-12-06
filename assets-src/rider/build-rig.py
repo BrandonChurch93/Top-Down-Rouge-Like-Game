@@ -14,7 +14,8 @@ Writes  assets-src/mount-destrier/keys/  horse (6 gallop keys, 2 halt keys, 2 re
                                          at the data's `edge_ivory_strength` (0: none is laid); the cape wears
                                          it where it is the rig's outer shape (the plan's pass number), not
                                          where the horse lies under it (l.212: no outline of the cape's own)
-        <part>/flash/<key>.png           the key's own shape in white, for the hit
+        <part>/flash/<key>.png           the key's own shape in white, for the hit: a file kept here and NO FRAME
+                                         of the part (the sink makes the shape at the draw from the key)
         <part>/rim/<key>.png             the gold a key carries after a rise, in white: a light with a side, from
                                          above and behind him, on what faces up and none on what faces down
                                          (work/manager/BUILD-48.md; the even band of BUILD-43 5 (a) is gone);
@@ -32,9 +33,9 @@ Writes  assets-src/mount-destrier/keys/  horse (6 gallop keys, 2 halt keys, 2 re
         src/world/rider/rig.json         where the layers join, in L from the rider's place on the ground
         assets-src/rider/proof/edge.json each edge frame's pale ink as laid and of the whole line, its sha256 and
                                          the sha256 of the same frame laid with the whole line
-        assets-src/rider/proof/flash-shape.json  each `flash-` frame beside its key, read back from the files:
-                                         one size, one anchor, the most the alphas differ (the shapes a sink
-                                         may make at the draw from the key, src/contracts/world.ts `shapeOf`)
+        assets-src/rider/proof/flash-shape.json  each white shape beside its key, read back from the files:
+                                         stored or not, one size, the most the alphas differ (the shapes the
+                                         sink makes at the draw from the key, src/contracts/world.ts `shapeOf`)
 
 The horse is kept at the tool's own pixels; mane, tail and cape are scaled (Lanczos) to their part's pixels
 a L, the lengths being read off the approved figure KN1-1 (rig-marks.json, `approved`).
@@ -811,22 +812,23 @@ def main():
     shapes = []
     for folder, part in ((RIDER, 'rider'), (MOUNT, 'mount-destrier')):
         made = {fr['name']: fr for fr in json.load(open(os.path.join(folder, 'part.json')))['frames']}
-        for name in sorted(made):
-            if not name.startswith('flash-'):
-                continue
-            key = name[len('flash-'):]
-            fl, ky = made[name], made[key]
-            a = np.array(Image.open(os.path.join(folder, fl['file'])).convert('RGBA'))
+        # a whole key's white shape is a file of assets-src and no frame of the part; the frost's is a stored frame
+        rows = [(f'flash-{name}', f'flash/{name}.png', name, None) for name in made if made[name]['file'].startswith('keys/')]
+        rows += [(name, made[name]['file'], name[len('flash-'):], made[name].get('anchor')) for name in made if name.startswith('flash-')]
+        for name, file, key, anchor in sorted(rows):
+            ky = made[key]
+            a = np.array(Image.open(os.path.join(folder, file)).convert('RGBA'))
             b = np.array(Image.open(os.path.join(folder, ky['file'])).convert('RGBA'))
             same = a.shape == b.shape
-            shapes.append(dict(part=part, name=name, file=fl['file'], sha256=sha(os.path.join(folder, fl['file'])),
+            stored = name in made
+            shapes.append(dict(part=part, name=name, file=file, sha256=sha(os.path.join(folder, file)),
                                key=key, keyFile=ky['file'], keySha256=sha(os.path.join(folder, ky['file'])),
-                               sameSize=bool(same), sameAnchor=fl.get('anchor') == ky.get('anchor'),
+                               stored=stored, sameSize=bool(same), sameAnchor=(anchor == ky.get('anchor')) if stored else None,
                                alphaMostApart=int(np.abs(a[..., 3].astype(int) - b[..., 3].astype(int)).max()) if same else 255))
     with open(os.path.join(RIDER, 'proof', 'flash-shape.json'), 'w') as f:
         json.dump(dict(
-            note='MADE BY assets-src/rider/build-rig.py. Each `flash-` frame of the two parts beside the key it is named after, read back from the files as written: whether the two have one size and one anchor, and `alphaMostApart`, the most any pixel\'s alpha differs between them (0 to 255). A frame with one size, one anchor and 0 is its key\'s own shape, and the painter may ask the sink to make it at the draw from the key (src/contracts/world.ts, `WorldSink.shapeOf`); any other is laid as the stored frame. tests/world/rider/flash-shape.test.ts holds it.',
-            exact=sum(1 for r in shapes if r['sameSize'] and r['sameAnchor'] and r['alphaMostApart'] == 0), frames=shapes), f, indent=1)
+            note='MADE BY assets-src/rider/build-rig.py. Each white shape of the two parts beside the key it is named after, read back from the files as written: `stored`, whether it is a frame of the part (part.json) and so of the pack; whether the two have one size; `sameAnchor` of a stored frame (null where the shape is no frame and so has no anchor of its own: it is laid by its key\'s); and `alphaMostApart`, the most any pixel\'s alpha differs between them (0 to 255). A shape with one size and 0 is its key\'s own shape: the sink makes it at the draw from the key (src/contracts/world.ts, `WorldSink.shapeOf`) and it is out of the pack, its file kept (the lead\'s ruling of Dec 4, 2026, 11:03 PM MT); any other is the frost\'s, a stored frame. tests/world/rider/flash-shape.test.ts holds it.',
+            exact=sum(1 for r in shapes if r['sameSize'] and r['alphaMostApart'] == 0), stored=sum(1 for r in shapes if r['stored']), frames=shapes), f, indent=1)
         f.write('\n')
     with open(os.path.join(RIDER, 'proof', 'edge.json'), 'w') as f:
         json.dump(dict(
@@ -866,7 +868,11 @@ def write_part(folder, part, px, frames, index, with_edge, pick, more=()):
         for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-'), ('rim', 'rim-')):
             if sub == 'edge' and name not in with_edge:
                 continue
-            out.append(dict(name=pre + name, file=f'{sub}/{name}.png', anchor=anchor, **{'from': src}))
+            # THE WHITE SHAPE OF A WHOLE KEY IS NO FRAME OF THE PACK (the lead's ruling of Dec 4, 2026, 11:03 PM MT:
+            # `Out of the PACK, the files kept in assets-src`): the sink makes it at the draw from the key itself
+            # (src/world/rider/index.ts, `shape`). Its file stays written and stays in marks.json.
+            if sub != 'flash':
+                out.append(dict(name=pre + name, file=f'{sub}/{name}.png', anchor=anchor, **{'from': src}))
             marks[f'{rel}/{sub}/{name}.png'] = dict(original=sheet_rel, sha256=digest)
     for name, file, anchor, *own in more:
         src = own[0] if own else AURA_SHEET                 # a piece of the aura comes from the rings' sheet; a frost frame names its take

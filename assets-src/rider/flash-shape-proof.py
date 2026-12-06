@@ -19,6 +19,10 @@ from B by no more than the sheet's `closeBy` of 255 on any channel; and all that
 It measures ON THE STILLS how many pixels differ, by how much at the most, and their box. It also reads every
 other still of the runs (halt, turn, gallop, down in the four windows) and writes the same numbers for them.
 Writes proof/flash-shape-game.json and one sheet under proof/ (JPEG, quality 92).
+
+SINCE RIDER 26 (Dec 5, 2026) the 25 frames are out of the pack and the painter has no stored way (`--flash stored`
+is gone): ways B and D can no longer be made. This script and its sheet stand as the record of FLASH 1's tree;
+the proof of the frames' leaving is flash-out-proof.py.
 """
 import io, json, os, shutil, sys
 import numpy as np

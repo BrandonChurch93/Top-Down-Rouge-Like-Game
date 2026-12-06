@@ -1,0 +1,55 @@
+{
+ "tree": "938c8f068 on main f66c178e",
+ "fade": 3,
+ "ticks": [
+  {
+   "tick": 3846,
+   "ticksToTheTellsEnd": 6,
+   "listedByTheRules": true,
+   "shareWanted": 1.0,
+   "shareMeasured": 1.0
+  },
+  {
+   "tick": 3848,
+   "ticksToTheTellsEnd": 4,
+   "listedByTheRules": true,
+   "shareWanted": 1.0,
+   "shareMeasured": 1.004
+  },
+  {
+   "tick": 3849,
+   "ticksToTheTellsEnd": 3,
+   "listedByTheRules": true,
+   "shareWanted": 0.75,
+   "shareMeasured": 0.75
+  },
+  {
+   "tick": 3850,
+   "ticksToTheTellsEnd": 2,
+   "listedByTheRules": true,
+   "shareWanted": 0.5,
+   "shareMeasured": 0.498
+  },
+  {
+   "tick": 3851,
+   "ticksToTheTellsEnd": 1,
+   "listedByTheRules": true,
+   "shareWanted": 0.25,
+   "shareMeasured": 0.245
+  },
+  {
+   "tick": 3852,
+   "ticksToTheTellsEnd": 0,
+   "listedByTheRules": true,
+   "shareWanted": 0.0,
+   "shareMeasured": 0.0
+  },
+  {
+   "tick": 3853,
+   "ticksToTheTellsEnd": -1,
+   "listedByTheRules": false,
+   "shareWanted": 0.0,
+   "shareMeasured": 0.0
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "window": "wide",
+ "pxPerL": 64.91815476190476,
+ "drawnL": 1.85,
+ "planPx": 120.1,
+ "cellPx": [
+  192,
+  228
+ ],
+ "rows": [
+  {
+   "layer": "bow",
+   "aimsDeg": [
+    -30,
+    -45,
+    -60,
+    -75,
+    -90
+   ],
+   "hoodOver": true
+  },
+  {
+   "layer": "bowUp",
+   "aimsDeg": [
+    -30,
+    -45,
+    -60,
+    -75,
+    -90
+   ],
+   "hoodOver": true
+  },
+  {
+   "layer": "bow",
+   "aimsDeg": [
+    30,
+    45,
+    60,
+    75,
+    90
+   ],
+   "hoodOver": false
+  },
+  {
+   "layer": "bowDown",
+   "aimsDeg": [
+    30,
+    45,
+    60,
+    75,
+    90
+   ],
+   "hoodOver": false
+  }
+ ],
+ "mouthJump": {
+  "up": {
+   "atDeg": -30,
+   "layer": "bowUp",
+   "L": 0.172,
+   "px": 11.2
+  },
+  "down": {
+   "atDeg": 45,
+   "layer": "bowDown",
+   "L": 0.064,
+   "px": 4.1
+  }
+ },
+ "easeOverDeg": 15,
+ "hoodChangesPixelsOverLevelLayer": {
+  "-30": 4091,
+  "-15": 2102,
+  "0": 572,
+  "15": 242,
+  "30": 95,
+  "45": 7
+ },
+ "paintedLineDeg": {
+  "bow": -6.94,
+  "bowUp": -45.7,
+  "bowDown": 34.01
+ },
+ "turnedByDeg": {
+  "bow at -30": -23.1,
+  "bow at -45": -38.1,
+  "bow at -60": -53.1,
+  "bow at -75": -68.1,
+  "bow at -90": -83.1,
+  "bowUp at -30": 15.7,
+  "bowUp at -45": 0.7,
+  "bowUp at -60": -14.3,
+  "bowUp at -75": -29.3,
+  "bowUp at -90": -44.3,
+  "bow at 30": 36.9,
+  "bow at 45": 51.9,
+  "bow at 60": 66.9,
+  "bow at 75": 81.9,
+  "bow at 90": 96.9,
+  "bowDown at 30": -4.0,
+  "bowDown at 45": 11.0,
+  "bowDown at 60": 26.0,
+  "bowDown at 75": 41.0,
+  "bowDown at 90": 56.0,
+  "bow at -20": -13.1,
+  "bow at -25": -18.1,
+  "bowUp at -30, eased 1.00": 15.7,
+  "bowUp at -35, eased 0.67": 10.7,
+  "bowUp at -40, eased 0.33": 5.7,
+  "bow at 35": 41.9,
+  "bow at 40": 46.9,
+  "bowDown at 45, eased 1.00": 11.0,
+  "bowDown at 50, eased 0.67": 16.0,
+  "bowDown at 55, eased 0.33": 21.0
+ },
+ "lineWideL": 0.25,
+ "pivotOnCanvas": [
+  630.8,
+  485.5
+ ],
+ "still": {
+  "file": "out/work/giants/edge-zero/fight0-wide-rules.png",
+  "sha256": "d51e6830285579c804ab72d8bf5a9bd41e68b3837ff6f3710f0ceae64f31da99",
+  "said": "the wide window as the game drew it pulled back in the first fight of level LA1.1, my ride out/work/giants/ride-zero-seed-0.json at tick 18396"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    0,
+    721
+   ],
+   "luminance": 0.24039653077518103
+  },
+  "darkest": {
+   "atPx": [
+    285,
+    607
+   ],
+   "luminance": 0.20275629984677365
+  }
+ },
+ "cutsSearched": 104,
+ "layers": {
+  "body": {
+   "sheet": "original/t1_body.png",
+   "sha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea"
+  },
+  "bow": {
+   "sheet": "original/t1_arms.png",
+   "sha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3"
+  },
+  "bowUp": {
+   "sheet": "original/t2_aim_up.png",
+   "sha256": "0a0671989ee27abda2da974a57da412da14530f06f095729deed2d2639cd6c6c"
+  },
+  "bowDown": {
+   "sheet": "original/t2_aim_down.png",
+   "sha256": "29ec9f7cbb047ed46781ecae53f788e44c02b9a3f44018a4bd9f5e3032100fde"
+  }
+ },
+ "tree": "TREE: 70279b4876eae785a724f2e031be1d2f6b9abdea, no uncommitted file of src/ or assets-src/",
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Work In Progress - Brigand Quarrelmaster third sheet, wide window, the bow turned 30 to 90 up and down, at 100 percent and the hand-overs eased, at 100 percent, on land 1's painted floor - 1424x3144.jpg",
+   "bytes": 1642984
+  },
+  {
+   "sheet": "Dusk Knight - Work In Progress - Brigand Quarrelmaster third sheet, wide window, the bow turned 30 to 90 up and down, the two rows up the screen at 300 percent, on land 1's painted floor - 2940x2322.jpg",
+   "bytes": 2189411
+  }
+ ]
+}

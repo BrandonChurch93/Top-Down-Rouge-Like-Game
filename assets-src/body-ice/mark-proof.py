@@ -185,7 +185,8 @@ def main():
         if f.startswith(STEM):
             os.remove(os.path.join(PROOF, f))
     sheet = S.legend(P.under(rows, gap=P.GAP // 2), "ICE OF A FREEZE OVER A DANGER MARK: the cluster gives way where a mark is; twelve held Boar Raiders half over a lane in its tell, wide and upright phone at 100 percent", lines)
-    file = f'{STEM}, wide and upright phone at 100 percent - {sheet.width}x{sheet.height}.jpg'
+    # a file's name holds 255 bytes at most: the zoom (100 percent) stands on the sheet's legend, the main in the name
+    file = f'{STEM}, wide and upright phone, {S.main_of()} - {sheet.width}x{sheet.height}.jpg'
     size = S.write(sheet, os.path.join(PROOF, file))
     print(f'{file}  {size} bytes')
     M['sheet'] = file

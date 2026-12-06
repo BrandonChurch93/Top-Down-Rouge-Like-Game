@@ -1,0 +1,204 @@
+{
+ "body": "Giant Jackal Raider",
+ "tree": "on main 739c642a",
+ "sheets": [
+  {
+   "file": "Dusk Knight - Giant Jackal Raider at play, on main 739c642a, wide and upright phone, level LA4.1, 100 and 300 percent - 4902x1910.jpg",
+   "bytes": 1105513,
+   "sha256": "9608ad4175b9541d173c77424ab0d81d453f427f8d8876240880b9ca258e06ea"
+  }
+ ],
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA4.1",
+   "seed": "0",
+   "tree": "936cb358a14f98b7963af280fedc31f6c93bfd43",
+   "rides": [
+    "3924be42f426"
+   ],
+   "boxes": [
+    [
+     507,
+     524,
+     724,
+     679
+    ],
+    [
+     501,
+     526,
+     718,
+     681
+    ],
+    [
+     501,
+     526,
+     718,
+     681
+    ],
+    [
+     501,
+     526,
+     718,
+     681
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 18445,
+     "differ": 4635,
+     "of": 33635
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 18445,
+     "differ": 4644,
+     "of": 33635
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 18445,
+     "differ": 4358,
+     "of": 33635
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Jackal giant tell",
+     "file": "la4-1-none-seed-0-wide-s18525-wide.png",
+     "sha256": "6e4ed519bd0d",
+     "step": 18525,
+     "said": "Giant Jackal Raider: tell of cutin, loop 0 step 0, 85 percent through and 2 ticks on, its flash of a hit ended (tell from tick 18227 to 18293); time 0 of 16: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Jackal giant hit, Flashing on",
+     "file": "la4-1-none-seed-0-wide-s18445-wide.png",
+     "sha256": "e0db0d99c2a8",
+     "step": 18445,
+     "said": "Giant Jackal Raider: the rules sent enemyHit of it, not guarded, at this step (world tick 18205); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2219 left; the fight's phase entry; time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Jackal giant hit, Flashing reduced",
+     "file": "la4-1-none-seed-0-wide-s18445-wide-flashing-reduced.png",
+     "sha256": "30614e7266a6",
+     "step": 18445,
+     "said": "Giant Jackal Raider: the rules sent enemyHit of it, not guarded, at this step (world tick 18205); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2219 left; the fight's phase entry; time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Jackal giant hit, Flashing off",
+     "file": "la4-1-none-seed-0-wide-s18445-wide-flashing-off.png",
+     "sha256": "76b14c6859a3",
+     "step": 18445,
+     "said": "Giant Jackal Raider: the rules sent enemyHit of it, not guarded, at this step (world tick 18205); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2219 left; the fight's phase entry; time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    }
+   ],
+   "pxPerL": 64.918
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA4.1",
+   "seed": "0",
+   "tree": "936cb358a14f98b7963af280fedc31f6c93bfd43",
+   "rides": [
+    "eb28e9dc2452"
+   ],
+   "boxes": [
+    [
+     436,
+     1237,
+     758,
+     1467
+    ],
+    [
+     818,
+     848,
+     1140,
+     1078
+    ],
+    [
+     818,
+     848,
+     1140,
+     1078
+    ],
+    [
+     818,
+     848,
+     1140,
+     1078
+    ],
+    [
+     744,
+     948,
+     1066,
+     1178
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 18426,
+     "differ": 10214,
+     "of": 74060
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 18426,
+     "differ": 10225,
+     "of": 74060
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 18426,
+     "differ": 9629,
+     "of": 74060
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Jackal giant tell",
+     "file": "la4-1-none-seed-0-phone-upright-s18545-phoneUpright.png",
+     "sha256": "f19b824342da",
+     "step": 18545,
+     "said": "Giant Jackal Raider: tell of cutin, loop 0 step 0, 85 percent through (tell from tick 18269 to 18335); time 0 of 18: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Jackal giant hit, Flashing on",
+     "file": "la4-1-none-seed-0-phone-upright-s18426-phoneUpright.png",
+     "sha256": "606798d8c34e",
+     "step": 18426,
+     "said": "Giant Jackal Raider: the rules sent enemyHit of it, not guarded, at this step (world tick 18206); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2219 left; the fight's phase entry; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Jackal giant hit, Flashing reduced",
+     "file": "la4-1-none-seed-0-phone-upright-s18426-phoneUpright-flashing-reduced.png",
+     "sha256": "9cbd03bb5146",
+     "step": 18426,
+     "said": "Giant Jackal Raider: the rules sent enemyHit of it, not guarded, at this step (world tick 18206); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2219 left; the fight's phase entry; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Jackal giant hit, Flashing off",
+     "file": "la4-1-none-seed-0-phone-upright-s18426-phoneUpright-flashing-off.png",
+     "sha256": "674dfede673d",
+     "step": 18426,
+     "said": "Giant Jackal Raider: the rules sent enemyHit of it, not guarded, at this step (world tick 18206); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2219 left; the fight's phase entry; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Jackal giant flinch, Flashing off",
+     "file": "la4-1-none-seed-0-phone-upright-s18473-phoneUpright-flashing-off.png",
+     "sha256": "29a89b17d794",
+     "step": 18473,
+     "said": "Giant Jackal Raider: the rules sent enemyHit of it, not guarded, at this step (world tick 18253); its hit before stands 47 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2202.8 left; the fight's phase approach; time 0 of 1: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    }
+   ],
+   "pxPerL": 96.442
+  }
+ ]
+}

@@ -5,8 +5,10 @@
 // round an elite) and of those the most flashes made at the draw (an elite whose head travels lays its layers'
 // stored frames in every way: flash.ts, FLASH.stored). That tick is drawn three times, the run untouched between:
 //   made     as the game lays it: the scene's sink has the contract's `shapeOf`, the painters ask it;
-//   stored   the word hidden from the painters by the page (dev.ts, paint's `flash`): each lays its stored frame,
-//            as before the word;
+//   stored   THE WAY BEFORE THE WORD, laid by the page (dev.ts, paint's `flash`): each made shape goes to the
+//            sink's `picture` under its flash frame's name. No pack of the game holds those frames since the
+//            lead's ruling of Dec 4, 2026, 11:12 PM MT, so THIS PAGE IS LOADED WITH THE PACKS THAT HAVE THEM PUT
+//            BACK (flash-in-pack.mjs); the game's own way (made) asks no frame of them;
 //   none     no flash frame laid at all: the control that says the flash is IN the other two.
 //   node src/world/bodies/dev/flash-still.mjs --seed <seed> [--from 30] [--within 600] [--starter longbow] [--rider meet]
 //        [--windows wide,ipad,phoneUpright,phoneSideways] [--out out/work/bodies/flash]
@@ -16,13 +18,13 @@
 // is drawn and counted. Then the run is started anew and ridden to the tick found: the rules are seeded, so it is the same.
 // Writes <out>/flash-<window>-<made|stored|none>.png and <out>/FLASH.json. assets-src/body-common/flash-proof.py
 // measures the three against each other and lays the sheet.
-import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
 import { pageRowOf } from './rows.mjs';
+import { packWithFlashIn } from './flash-in-pack.mjs';
 
 const a = args();
 const cfg = config();
@@ -45,8 +47,8 @@ const INTO = 6, AFTER = 2;
 /** The three pictures of the tick, in the order drawn (dev.ts, FlashAs). */
 const WAYS = ['made', 'stored', 'none'];
 
-const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
-if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
+const packIn = packWithFlashIn();
+console.log(`bodies flash: the packs with the flash frames put back: ${packIn.frames} frames of ${Object.keys(packIn.parts).length} parts, as main ${packIn.main.slice(0, 8)} named them`);
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
@@ -74,7 +76,7 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(`${base}/src/world/bodies/dev/index.html`);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 120000 });
-    await page.evaluate(() => window.bodiesDev.load());
+    await page.evaluate(() => window.bodiesDev.load('/out/work/bodies/pack-in/'));
     await page.evaluate(() => { window.bodiesDev.floorOn(); window.bodiesDev.marksOn(); });
     // the first ride: the tick with the most kinds of flash, and of those the most flashes
     const best = await page.evaluate(([s, r, f, w, st, rd, into, after]) => {
@@ -119,7 +121,7 @@ try {
     if (errors.length) { failed = true; console.error(`bodies flash: the page said: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FLASH.json`), JSON.stringify({ browser: version, drawing, seed, starter, rider, from, within, windows: WINDOWS, ways: WAYS, stills }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/FLASH.json`), JSON.stringify({ browser: version, drawing, packIn, seed, starter, rider, from, within, windows: WINDOWS, ways: WAYS, stills }, null, 2) + '\n');
   console.log(`bodies flash: ${version}, ${drawing}`);
 } finally {
   await browser.close();

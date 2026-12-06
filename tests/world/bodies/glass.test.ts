@@ -17,6 +17,7 @@ import { FROZEN_ITEM, GLASS, ICE, frozenMark, frozenMarkOf, glassStands, icedBox
 import { regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { BODY_TEST_LIMIT_MS } from './limit';
+import { withWord } from './made';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
@@ -28,11 +29,12 @@ function sink(now: number): { pics: Pic[]; shapes: WorldShape[]; order: string[]
   const pics: Pic[] = [], shapes: WorldShape[] = [], order: string[] = [];
   return {
     pics, shapes, order,
-    sink: {
+    // the sink has the word `shapeOf`: a made flash is written down under its flash frame's name (./made.ts)
+    sink: withWord({
       now,
       add: (shape) => { shapes.push(shape); order.push(`shape ${shape}`); },
       picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { pics.push({ frame, x, y, sx, sy, rot, tint, alpha, ax: ax ?? 1 / 2, ay: ay ?? 1 / 2, add: add === true }); order.push(frame); },
-    } as WorldSink,
+    } as WorldSink),
   };
 }
 const ICE_PART = `${GLASS.part}/`;

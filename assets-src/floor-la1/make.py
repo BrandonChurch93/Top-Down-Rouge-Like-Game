@@ -34,8 +34,16 @@ from stand import stands, STAND  # noqa: E402 (the top of what stands, by column
 # (src/world/floors/look.ts, DECK), the field from the pieces as they are (PICK, mailed Dec 4, 2026, 4:06 PM
 # MT: the field's own paving stays px for px). QUIET is the ruled share; QUIET_BODY, of 255, the alpha at and
 # over which a px is of the piece's body, from which its middle colour is read (PICK, as the sheet's trial).
+# THE FINE STEP KEPT (the lead's ruling of Dec 5, 2026, 12:16 AM MT: "MY RULING OF 4:00 PM WENT TOO FAR, AND I
+# CHANGE IT NOW", and its pick of 12:51 AM MT on the twenty-fourth sheet: "PICKED: (c), yours ... The departure
+# from my order's words (toward the piece's own middle colour, not the ground's) is TAKEN"): the piece is parted
+# by a soft blur into the large and the fine; the large goes QUIET of the way, the fine is laid back whole
+# (ground.py, quiet). QUIET_FINE_PX is that blur, in px of the piece's file (PICK, mine, as the sheet showed it:
+# by eye on the six pieces at three times their size; at one px the joints go pale with the faces, at two and
+# over the faces keep nearly all their light).
 QUIET = 0.5
 QUIET_BODY = 200
+QUIET_FINE_PX = 1.5
 QUIET_SUFFIX = '_quiet'
 # PICK: a paving slab's side is 0.27 L, LA1's painted scale
 # (references/drafts/round-6/extra/ground/pair/NOTE.md, line 8: "a paving slab is 40 px wide (0.27 L)").
@@ -237,7 +245,7 @@ def build():
         out = cut(own, box, px_per_l / slab6_px_per_l, pad=6 + SLAB_FACE_PX); came[name] = 'original/floor_decals_t6.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
         # its quiet twin, for the Bridge's deck (QUIET, over the head of this file)
-        twin, read = quiet(out, QUIET, QUIET_BODY)
+        twin, read = quiet(out, QUIET, QUIET_BODY, QUIET_FINE_PX)
         quiets[name + QUIET_SUFFIX] = {'of': name, **read}; came[name + QUIET_SUFFIX] = came[name]
         files[name + QUIET_SUFFIX + '.png'] = png_bytes(Image.fromarray(twin, 'RGBA')); sizes[name + QUIET_SUFFIX] = [out.width, out.height]
     # The wear: five broad worn paths, each a box of the seventh take of the worn earth (one even field of
@@ -271,8 +279,8 @@ def build():
         'frames': {n: {'px': sizes[n], 'wL': round(sizes[n][0] / px_per_l, 6), 'hL': round(sizes[n][1] / px_per_l, 6), **trace(n)} for n in sorted(sizes)},
         'files': {n: sha(files[n]) for n in sorted(files)},
         'originals': originals,
-        # the deck's quiet twins: the share, the alpha of a piece's body, and what was read of each
-        'quiet': {'share': QUIET, 'suffix': QUIET_SUFFIX, 'body_alpha': QUIET_BODY, 'pieces': quiets},
+        # the deck's quiet twins: the share of the large, the blur that parts the fine from it, the alpha of a piece's body, and what was read of each
+        'quiet': {'share': QUIET, 'fine_px': QUIET_FINE_PX, 'suffix': QUIET_SUFFIX, 'body_alpha': QUIET_BODY, 'pieces': quiets},
         'source_px_per_L': {'flowers': round(flowers_px_per_l, 3), 'stones of sheet 2': round(slab2_px_per_l, 3), 'paving of sheet 6': round(slab6_px_per_l, 3), 'wear (the worn ground at its own pixels)': round(px_per_l, 3)},
         # The base's two joins, for the test that reads the step across them (tests/world/floors/floor_pixels.py).
         'base_join': {'overlap_px': BASE_OVERLAP_PX, 'cols': join_cols, 'rows': join_rows},

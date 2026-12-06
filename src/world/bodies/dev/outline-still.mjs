@@ -125,6 +125,8 @@ try {
     const every = [...small, ...big.map((b) => ({ look: b.look, form: b.form, id: b.look }))];
     const all = every.filter((b) => b.look.split(/[-_]/).includes(land));
     notOfLand = every.filter((b) => !all.includes(b)).map((b) => `${b.look}.${b.form}`);
+    // the radius the rules stop each at (the judge: a place where its ground point lies inside a solid grown by it is forbidden)
+    for (const b of all) b.radiusL = await page.evaluate(([id, form]) => window.bodiesDev.groundRadius(id, form), [b.id, b.form]);
     bodiesSaid = all;
     for (const b of all) {
       const key = `${b.look}.${b.form}`;

@@ -1,0 +1,125 @@
+{
+ "note": "THE BODIES THE PORTRAITS ARE CUT FROM (O1502; the lead's ruling of Dec 5, 2026, 9:19 AM MT: \"Cuts of approved pictures as working pictures, no take without my word\"). Each row is the planning record's own row of the same id (research/round7/compose/art/art_index.json, `pieces`: `path`, `box` [x, y, w, h] in px of the picture, `join`, `tile`, `name`), word for word but for the path: `take` is the byte copy under original/picked/ of the picture `take_from` names. The eight approved pictures are the record's clean sheets byte for byte (the same blob in git under references/approved/ and under references/drafts/round-3|4/clean/, READ Dec 5, 2026). `box` null: the whole picture is the body (the record's row has no box); make.py cuts it to its drawn box. `working`: the White Hart, MO15-1, is a working picture (LR233), not an approved one. `body_is`: the body is already a piece of the kit (the Title's rider) and is not cut again. Places on a picture in its own px; no number of the game.",
+ "bodies": {
+  "knight": {
+   "take": "original/picked/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+   "take_from": "references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+   "box": [
+    38,
+    238,
+    792,
+    543
+   ],
+   "join": 6,
+   "tile": "KN1-1",
+   "name": "Knight's Plate",
+   "body_is": "pieces/art.title.rider.png"
+  },
+  "mount_destrier": {
+   "take": "original/picked/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png",
+   "take_from": "references/approved/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png",
+   "box": [
+    40,
+    26,
+    515,
+    401
+   ],
+   "join": 6,
+   "tile": "MO1-1",
+   "name": "Destrier"
+  },
+  "mount_giant_boar": {
+   "take": "original/picked/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png",
+   "take_from": "references/approved/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png",
+   "box": [
+    13,
+    239,
+    522,
+    409
+   ],
+   "join": 6,
+   "tile": "MO7-1",
+   "name": "Giant Boar"
+  },
+  "mount_war_wolf": {
+   "take": "original/picked/Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png",
+   "take_from": "references/approved/Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png",
+   "box": [
+    32,
+    272,
+    514,
+    358
+   ],
+   "join": 6,
+   "tile": "MO4-1",
+   "name": "War Wolf"
+  },
+  "mount_aurochs": {
+   "take": "original/picked/Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png",
+   "take_from": "references/approved/Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png",
+   "box": [
+    583,
+    26,
+    539,
+    403
+   ],
+   "join": 6,
+   "tile": "MO2-2",
+   "name": "Aurochs"
+  },
+  "mount_sabre_cat": {
+   "take": "original/picked/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png",
+   "take_from": "references/approved/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png",
+   "box": [
+    1168,
+    258,
+    495,
+    400
+   ],
+   "join": 6,
+   "tile": "MO9-3",
+   "name": "Sabre Cat"
+  },
+  "mount_war_bear": {
+   "take": "original/picked/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png",
+   "take_from": "references/approved/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png",
+   "box": [
+    1129,
+    244,
+    506,
+    437
+   ],
+   "join": 6,
+   "tile": "MO5-3",
+   "name": "War Bear"
+  },
+  "mount_wingless_drake": {
+   "take": "original/picked/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png",
+   "take_from": "references/approved/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png",
+   "box": null,
+   "tile": "MO14-2",
+   "name": "Wingless Drake"
+  },
+  "mount_ninth": {
+   "take": "original/picked/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp",
+   "take_from": "references/drafts/round-5/clean/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp",
+   "box": null,
+   "tile": "MO15-1",
+   "name": "White Hart",
+   "working": true
+  },
+  "mount_gryphon": {
+   "take": "original/picked/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png",
+   "take_from": "references/approved/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png",
+   "box": [
+    1126,
+    252,
+    523,
+    411
+   ],
+   "join": 6,
+   "tile": "MO12-3",
+   "name": "Gryphon"
+  }
+ }
+}

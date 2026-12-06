@@ -3,7 +3,7 @@
 // item into the item its painter reads.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
-import { settingNumber, weapons } from '../../../src/data/index';
+import { fusions, settingNumber, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { curseLifeTicks, installEffects, mutationLines, shapeFacts, weaponLines } from '../../../src/world/effects/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
@@ -21,7 +21,7 @@ function spies(seen: Seen[]): ShapePainters {
   const spy = (who: string) => (s?: (sink?: WorldSink) => EffectSettings): WorldPainter => (it, sink) => { seen.push({ who, item: it, brightness: s ? s(sink).brightness : 1 }); };
   return {
     greatsword: spy('greatsword'), lance: spy('lance'), sunder: spy('sunder'), flail: spy('flail'), arrow: () => spy('arrow')(), fireballBlast: spy('blast'),
-    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'),
+    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'),
   };
 }
 const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
@@ -35,11 +35,12 @@ function lay(look: string, it: Partial<WorldItem>, now: number): Seen[] {
 }
 
 describe('the lines of the weapons', () => {
-  it('each is named by a weapon id of the data, once: the ten weapons of the look sample that lay a shape', () => {
+  it('each is named by a weapon id or a fusion id of the data, once: the ten weapons of the look sample that lay a shape and the Unbroken Charge (O961)', () => {
     const looks = shapeLines(spies([]), bright, FACTS).map((l) => l.look);
     expect(new Set(looks).size).toBe(looks.length);
-    for (const l of looks) expect(Object.keys(weapons)).toContain(l);
-    expect(looks.sort()).toEqual(['blight_curse', 'censer', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'knight_lance', 'longbow', 'spiked_flail', 'thunder_bell']);
+    for (const l of looks) expect([...Object.keys(weapons), ...Object.keys(fusions)]).toContain(l);
+    expect(looks.filter((l) => l in fusions)).toEqual(['unbroken_charge']);
+    expect(looks.sort()).toEqual(['blight_curse', 'censer', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'knight_lance', 'longbow', 'spiked_flail', 'thunder_bell', 'unbroken_charge']);
   });
   it('the numbers of the fit are read from the data by name', () => {
     const f = shapeFacts();
@@ -204,7 +205,7 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     return out;
   };
   it('the plan\'s list (game-plan/BALANCE-weapons.md l.1206: "must hold their brightness down inside a mark: Greatsword (Crimson Oath circle), Knight\'s Lance (Sunderlance line and burst), Fireball, ... Frost Horn, Iron Bulwark, Thunder Bell, ... Censer"): the seven looks of it this folder paints, the Lance\'s two pictures under its one look', () => {
-    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer']);
+    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge']);
     for (const l of weaponLines(none)) expect(l.painter.dimInMark, l.look).toBe(DIM_IN_MARK.includes(l.look) ? true : undefined);
     // the weapons of the opening that the plan's line does not name are drawn as they are
     for (const look of ['spiked_flail', 'longbow', 'blight_curse']) expect('dimInMark' in weaponLines(none).find((l) => l.look === look)!.painter, look).toBe(false);

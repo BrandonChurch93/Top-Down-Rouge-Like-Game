@@ -27,6 +27,11 @@ function sink(now: number): { laid: Laid[]; sink: WorldSink } {
   return { laid, sink: { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha }); } } as WorldSink };
 }
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
+/** A sink that has the contract's word `shapeOf`, as the scene's has: a shape made at the draw is a lay like a picture. */
+function worded(now: number): { laid: Laid[]; sink: WorldSink } {
+  const s = sink(now);
+  return { laid: s.laid, sink: { ...s.sink, shapeOf: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number) => { s.laid.push({ frame, x, y, sx, sy, rot, tint, alpha }); } } as WorldSink };
+}
 
 describe('the painter of a big painted body', () => {
   it('lays the shadow, the key and the outline pair in that order, on the body\'s place', () => {
@@ -203,14 +208,16 @@ describe('the painter of a big painted body', () => {
     const asked = new Set<string>();
     const book: FrameBook = (name) => { asked.add(name); return held.has(name) ? { wL: 1, hL: 2, ax: 0.5, ay: 0.9 } : null; };
     const paint = bigPainter(body, book);
+    // the sink has the word, as the scene's has: the hit's shape is asked of the key's own frame (shape.ts) and no
+    // stored shape is asked of the book, which holds none since the part's flash frames left it (flash.test.ts)
     const states: [string, string | undefined][] = [['entry', undefined], ['approach', undefined], ['rest', undefined], ['opening', undefined], ['wallStun', undefined], ['wrongFoot', undefined]];
     for (const a of body.clips.attacks) for (const state of ['tell', 'strike', 'recovery']) states.push([state, a.names[0]]);
     for (const [state, card] of states) for (let now = 0; now < 130; now++) {
-      const s = sink(now);
+      const s = worded(now);
       paint(item({ state, until: 130, card, flags: FLAG.flash, hitAt: now % 2 ? 0 : undefined }), s.sink);
       expect(s.laid.length, `${state} at ${now}`).toBe(4);
     }
-    for (let now = 0; now < 60; now++) { const s = sink(now); paint(item({ deadAt: 0, flags: FLAG.flash }), s.sink); expect(s.laid.length).toBe(4); }
+    for (let now = 0; now < 60; now++) { const s = worded(now); paint(item({ deadAt: 0, flags: FLAG.flash }), s.sink); expect(s.laid.length).toBe(4); }
     for (const name of asked) expect(held.has(name), name).toBe(true);
     // and every painted key is one a state shows
     const keys = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));
@@ -226,7 +233,8 @@ describe('the two doors of the big bodies', () => {
       ['la1', 'enemy_la1_houndmaster', 'namedElite'],
       ['la3', 'enemy_la3_giant_bog_drowned', 'giant'], ['la3', 'enemy_la3_giant_marsh_leech', 'giant'], ['la3', 'enemy_la3_giant_mire_troll', 'giant'],
       ['la4', 'enemy_la4_giant_sand_skitterer', 'giant'], ['la4', 'enemy_la4_giant_jackal_raider', 'giant'], ['la4', 'enemy_la4_giant_sandstone_golem', 'giant'],
-      ['la5', 'enemy_la5_giant_frost_draugr', 'giant'], ['la5', 'enemy_la5_giant_snow_stalker', 'giant'], ['la5', 'enemy_la5_giant_glacial_ram', 'giant']]);
+      ['la5', 'enemy_la5_giant_frost_draugr', 'giant'], ['la5', 'enemy_la5_giant_snow_stalker', 'giant'], ['la5', 'enemy_la5_giant_glacial_ram', 'giant'],
+      ['la1', 'enemy_la1_brigand_quarrelmaster', 'boss'], ['la1', 'enemy_la1_powder_badger', 'boss']]);
     for (const line of LINES) expect(typeof line.painter(every)).toBe('function');
   });
   it('names to the game every line but those that wait for their pack, each with its reason', () => {

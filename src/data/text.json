@@ -2571,6 +2571,7 @@
     "menu.resume.level": "Level {level}",
     "menu.resume.resume": "RESUME",
     "menu.resume.title": "RESUME RUN",
+    "menu.review.open_levels": "Review copy: every loaded level is open.",
     "menu.save.cannot_save": "Progress cannot be saved",
     "menu.save.delete1_body": "This removes progress and any saved run on this device only.",
     "menu.save.delete1_title": "DELETE LOCAL SAVE?",

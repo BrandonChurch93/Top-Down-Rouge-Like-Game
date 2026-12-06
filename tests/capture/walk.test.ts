@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { LAYOUTS, NOT_IN_PLAN, againstPlan, composedCounts, composedScreens, layoutNames, planScreens, readLayoutName, stillName, walkSteps } from '../../tools/lib/walk-list.mjs';
 import { pngSize, windowNames, windowsAsked } from '../../tools/lib/game-page.mjs';
-import { contactSheet, textAsked } from '../../tools/walk.mjs';
+import { contactSheet, main, textAsked, wordsAsked } from '../../tools/walk.mjs';
 import { at } from '../../tools/lib.mjs';
 import uiRules from '../../src/data/ui/rules.json';
 import showcase from '../../config/showcase.json';
@@ -216,6 +216,21 @@ describe('the walk\'s words and files', () => {
     expect(page).toContain('a&lt;b / m');
     expect(page).toContain('s / n: it did not open');
     expect(page).not.toMatch(/https?:/);
+  });
+
+  // Seen Dec 5, 2026, 9:33 AM MT: `node tools/walk.mjs --help` walked every screen (101 stills, 215 MB, before
+  // it was stopped), for the walk took every word it did not know as nothing said.
+  it('refuses a word it does not know, a bare word and a word left without its value, before anything is walked', async () => {
+    expect(() => wordsAsked({ _: [], help: true })).toThrow(/--help.*--window.*--screen.*--text.*--list.*--out.*--gpu/s);
+    expect(() => wordsAsked({ _: ['title'] })).toThrow(/"title"/);
+    for (const word of ['window', 'screen', 'out']) expect(() => wordsAsked({ _: [], [word]: true })).toThrow(new RegExp(`--${word} takes`));
+    for (const word of ['list', 'gpu']) expect(() => wordsAsked({ _: [], [word]: 'title' })).toThrow(new RegExp(`--${word} takes no`));
+    expect(() => wordsAsked({ _: [] })).not.toThrow();
+    expect(() => wordsAsked({ _: [], list: true, gpu: true, text: 'all', screen: 'title', window: showcase.formats.game[0]!, out: 'out/work/x' })).not.toThrow();
+    expect(() => wordsAsked({ _: [], text: true })).not.toThrow();
+    // The command itself: red before a folder is read, a site built or a browser opened.
+    await expect(main({ _: [], help: true })).rejects.toThrow(/--help/);
+    await expect(main({ _: ['title'], list: true })).rejects.toThrow(/"title"/);
   });
 
   it('is the command of npm run walk', () => {

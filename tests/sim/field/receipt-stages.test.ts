@@ -1,6 +1,7 @@
 // The field's receipt through a lord's break and his death (the lead's order of Dec 4, 2026, 8:04 PM MT: "l.635
 // reads a stage of break or dying as it reads fight (the contract's README names the three)"; MEASURED by the
-// lords' builder with its switch LORD_WRITES_BREAK_AND_DYING_STAGES on by hand: "with the switch on the
+// lords' builder with its switch LORD_WRITES_BREAK_AND_DYING_STAGES, then off, put on by hand (the switch stands
+// on since its LORD 36, in main since T45, 739c642a: src/sim/boss/lords/seam.ts): "with the switch on the
 // receipt's fight is null in the break and in the death, and an End the run in a lord's break would lose the
 // fight on Defeat's receipt").
 //

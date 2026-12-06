@@ -1,0 +1,159 @@
+// What a level shows of its land's bodies, read from the made data (src/data/): the door loads the groups of
+// a pack that a level's bodies lie in and no other (PACK.md, The groups). No picture is asked for here and no
+// rule is run: the tests and the bots read this file freely.
+//
+// PICK (the lead's ruling of Dec 5, 2026, 3:51 AM MT: "Your reading of the rosters, the fights and
+// eliteSlotBodies until the enemies' builder's word stands: YES"). The three readings:
+//   the rosters   game-plan/ENEMIES-rosters.md, a body's `First met`: a body is shown from the level that first
+//                 meets it to the land's last (src/sim/director/plan-of-level.ts, taughtBodies, reads it so);
+//   the slots     game-plan/ENEMIES-behaviours.md, "Body per clock slot": the body of each elite slot of a
+//                 level (src/sim/director/plan.ts l.29, eliteSlotBodies, reads the same two tables;
+//                 tests/world/sheets/groups.test.ts holds this file's reading to that one, every land and level);
+//   the fights    src/data/levels.json, a level's fights by their card's name, and the land's lord where a
+//                 fight is the lord's.
+// A body a level shows that is on none of the three (a rule that births another body) is asked for by the
+// door at its first sight (src/world/index.ts, `sight`) and is counted there.
+// To undo: `needsOf` answers null, and every level loads its land whole, as before the groups.
+import { catalogue, levels, planTable, rosters, settingNumber } from '../../data/index';
+import { groupOfPart } from './pack';
+import type { PackJson } from './pack';
+
+/**
+ * A body a level shows: the look's id (the catalogue's), the form (`null`: every form the pack holds of it)
+ * and the picture of its Bestiary entry (src/contracts/world.ts, an item's `picture`; `null`: every picture
+ * the pack holds). A regular's tougher form is the form `regular` in the picture TOUGHER, as the scene hands
+ * it to a painter.
+ */
+export interface Need { readonly look: string; readonly form: string | null; readonly picture: number | null }
+
+/** The kind of every look a need names: a body of the field (src/contracts/world.ts). */
+const BODY_KIND = 'enemy';
+/** The forms of the contract a need names (src/sim/contract/types.ts, the form of a body). */
+const REGULAR = 'regular';
+const ELITE = 'elite';
+/** The health class of a named elite in the rosters: its body is a slot's, not the roster's own (taughtBodies). */
+const NAMED_CLASS = 'Elite';
+/** The first picture of a body's entry, and a regular's tougher form (src/contracts/world.ts, `picture`: "A regular: 2 on a level of its land from the setting `tier2_from_level` on"). */
+const FIRST = 1;
+const TOUGHER = 2;
+/** The setting that names the level the tougher tier begins on (game-plan/BALANCE.md l.958; src/sim/enemies/reads.ts reads the same). */
+const TOUGHER_FROM = 'tier2_from_level';
+
+/** A level's name as the app gives it (`LA1.1`): the land's code and the level's number in its land. Null for a land's code alone. */
+export function levelOf(level: string): { code: string; level: number } | null {
+  const dot = level.indexOf('.');
+  if (dot < 0) return null;
+  const n = Number(level.slice(dot + 1));
+  return Number.isInteger(n) && n > 0 ? { code: level.slice(0, dot).toUpperCase(), level: n } : null;
+}
+
+let ids: Map<string, string> | null = null;
+/** The catalogue's id of a body of a land by its shown name (src/sim/enemies/bodies.ts, bodyId, reads it so); null where there is no such row. */
+function idOf(code: string, name: string): string | null {
+  if (ids === null) {
+    ids = new Map();
+    for (const group of Object.values(catalogue)) {
+      for (const id of group.order) {
+        const item = group.items[id]!;
+        const land = item['Land']?.raw, shown = item['Shown name']?.raw;
+        if (land !== undefined && shown !== undefined && !ids.has(`${land}\n${shown}`)) ids.set(`${land}\n${shown}`, id);
+      }
+    }
+  }
+  return ids.get(`${code}\n${name}`) ?? null;
+}
+
+/** A row label of the plan's levels (`1`, `3 to 5`) holds a level. */
+function holds(label: string, level: number): boolean {
+  const m = /^(\d+)(?: to (\d+))?$/.exec(label.trim());
+  if (!m) return false;
+  const from = Number(m[1]);
+  const to = m[2] === undefined ? from : Number(m[2]);
+  return level >= from && level <= to;
+}
+
+/** The body of each elite slot of a level, by name, and whether it is a named elite; empty where the plan holds no such row. */
+export function slotBodies(code: string, level: number): { name: string; named: boolean }[] {
+  const tables = planTable('ENEMIES-behaviours').tables;
+  const letters = tables.find((t) => t.header[0] === 'Level' && t.header.some((h) => h.startsWith('Slot ')));
+  const bodies = tables.find((t) => t.header[0] === 'Land' && t.header.some((h) => h.startsWith('E1')));
+  const row = letters?.rows.find((r) => holds(r[0]!, level));
+  const land = bodies?.rows.find((r) => r[0] === code);
+  if (!bodies || !row || !land) return [];
+  const out: { name: string; named: boolean }[] = [];
+  for (const letter of row.slice(1)) {
+    const column = bodies.header.findIndex((h) => h.split(',')[0]!.trim() === letter);
+    const name = land[column];
+    // E1 and E2 are the named bodies; A to D are regular silhouettes in their elite form.
+    if (column >= 0 && name) out.push({ name, named: letter.startsWith('E') });
+  }
+  return out;
+}
+
+/**
+ * The bodies a level shows, by the three readings at the head of this file. Null where the name is no level
+ * of a land the data holds (a land's code alone, a dev page's pack): the asker then takes the pack whole.
+ */
+export function needsOf(level: string): Need[] | null {
+  const at = levelOf(level);
+  if (at === null) return null;
+  const roster = rosters.find((l) => l.code === at.code);
+  const land = levels.find((l) => l.code === at.code);
+  const row = land?.levels.find((l) => l.level === at.level);
+  if (!roster || !land || !row) return null;
+  const out: Need[] = [];
+  const add = (name: string | undefined, form: string | null, picture: number | null = null): void => {
+    const look = name === undefined ? null : idOf(at.code, name);
+    if (look !== null && !out.some((n) => n.look === look && n.form === form && n.picture === picture)) out.push({ look, form, picture });
+  };
+  // game-plan/GAME-PLAN-systems.md l.453: "the tougher tier from level 6"; the rules give the tier by the level's number alone
+  const regular = at.level >= settingNumber(TOUGHER_FROM) ? TOUGHER : FIRST;
+  for (const body of roster.bodies) {
+    const met = body.fields['First met']?.level;
+    if (met === undefined || met > at.level) continue;
+    if (body.fields['Stats']?.classes?.['health']?.class === NAMED_CLASS) continue;
+    add(body.name, REGULAR, regular);
+  }
+  for (const slot of slotBodies(at.code, at.level)) add(slot.name, slot.named ? null : ELITE);
+  for (const fight of row.fights) add(fight.lord === true ? land.lord?.name : fight.cardName ?? fight.body, null);
+  return out;
+}
+
+/**
+ * Whether a look's row is the picture a need names: the row of that picture, or, where the pack holds no row
+ * of that picture for the look and form, the row of the first ("A painter that has no further picture of a
+ * body draws its first", src/contracts/world.ts).
+ */
+function pictured(json: Pick<PackJson, 'looks'>, row: PackJson['looks'][number], picture: number | null): boolean {
+  if (picture === null) return true;
+  const of = row.picture ?? FIRST;
+  if (of === picture) return true;
+  return of === FIRST && !json.looks.some((l) => l.kind === row.kind && l.look === row.look && l.form === row.form && (l.picture ?? FIRST) === picture);
+}
+
+/**
+ * The groups of a pack that a level loads, in the pack's order of its looks: every group that holds a look
+ * a need names (the form a need names, or every form). Null where the pack has no groups or the level names
+ * none (`needsOf`): the pack is then loaded whole.
+ */
+export function groupsOf(json: Pick<PackJson, 'groups' | 'looks'>, level: string): string[] | null {
+  if (!json.groups) return null;
+  const needs = needsOf(level);
+  if (needs === null) return null;
+  const out: string[] = [];
+  for (const look of json.looks) {
+    if (look.kind !== BODY_KIND) continue;
+    if (!needs.some((n) => n.look === look.look && (n.form === null || n.form === look.form) && pictured(json, look, n.picture))) continue;
+    const group = groupOfPart(json, look.part);
+    if (group !== null && !out.includes(group)) out.push(group);
+  }
+  return out;
+}
+
+/** The level that follows a level in its own land (`LA1.1` gives `LA1.2`); null after a land's last and for a name that is no level. */
+export function levelAfter(level: string): string | null {
+  const at = levelOf(level);
+  if (at === null) return null;
+  const land = levels.find((l) => l.code === at.code);
+  return land?.levels.some((l) => l.level === at.level + 1) ? `${at.code}.${at.level + 1}` : null;
+}

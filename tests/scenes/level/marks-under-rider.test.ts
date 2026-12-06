@@ -1,0 +1,145 @@
+// A DANGER MARK IS NEVER LISTED OVER THE RIDER (game-plan/ENEMIES-lords.md l.31: "draw marks above weapon
+// effects, never over the rider"; the lead's ruling of Dec 5, 2026, 1:12 AM MT: "the guard test in your ONE
+// sha (on the stored rides every ground mark's item stands before the rider's in the list)"; the mapper's
+// row O1378).
+// No fault stands behind it: on the lords' two stills of the built page of main f66c178e (Castellan Vane's
+// Pike Wall, the upright phone, ticks 65485 and 70203) the row's edge passes BEHIND the knight and his own
+// whites inside the row carry no wash (MEASURED on the stills' pixels, work/reports/scene_builder.md). This
+// holds the list to it from now on.
+//
+// WHAT IS HELD: in every picture's list, no item of a mark (the kinds `hazard` and `warning`: a hazard's
+// tell and strike on the ground, its pale line, the level's own marks, a lord's laid marks) stands after the
+// knight's own item. Read:
+//   - on the made state of the dev page, in every window of the plan, at several shares of a tick, as it
+//     stands and with the knight moved onto each mark's own place in turn (he stands in it);
+//   - on every stored ride of replays/, played again by the real rules, at every step.
+// WHAT IS LISTED AFTER HIM, each by an earlier ruling, and is no mark's fill, edge or pale line (so not
+// held here): a missile in flight (kind `shot`: footprint.ts, isShot), the upper part of a standing solid he
+// is behind (kind `solid`; BUILD-57 9(c)), a body that stands lower down than he, the weapons' shapes laid
+// over, gold cues and numbers.
+//
+// No number of the game is typed: the rides, the windows and the made state are the data's and the dev
+// page's; the shares of a tick are the test's own.
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import type { InputEvent, ReplayFile } from '../../../src/sim/contract/index';
+import { buildModules, createSim } from '../../../src/sim/index';
+import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { isKnight } from '../../../src/scenes/level/kinds';
+import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
+
+const REPLAYS = 'replays';
+/** The kinds a danger mark is listed as. */
+const MARK_KINDS: readonly ItemKind[] = ['hazard', 'warning'];
+/** The shares of a tick the made state is asked at: the test's own. */
+const SHARES = [0, 0.25, 0.5, 1] as const;
+/** A stored ride of the real rules, read at every step, and a made state read mark by mark: the machine's time for each (the lead's rule of Dec 4, 2026, 1:22 AM MT). No numbers of the game. */
+const RIDE_MS = 600_000;
+const MADE_MS = 60_000;
+/** The most faults one ride names before it only counts on: the test's own. */
+const MOST_NAMED = 4;
+
+const isMark = (it: DrawItem): boolean => MARK_KINDS.includes(it.kind);
+const say = (it: DrawItem): string => `${it.kind} ${it.id} ${it.look}${it.form ? ` (${it.form})` : ''} at ${it.x}, ${it.y}`;
+
+/** The marks listed after the knight in one list, in words; the list must hold the knight. */
+function over(list: readonly DrawItem[]): string[] {
+  const knight = list.findIndex(isKnight);
+  if (knight < 0) throw new Error('the list holds no knight');
+  const out: string[] = [];
+  for (let i = knight + 1; i < list.length; i++) if (isMark(list[i]!)) out.push(say(list[i]!));
+  return out;
+}
+
+describe('a danger mark is listed under the rider, never over him (ENEMIES-lords.md l.31; O1378)', () => {
+  it('the made state: in every window and at every share of a tick no mark stands after the knight, as it stands and with him standing on each mark in turn', () => {
+    let marksSeen = 0;
+    let stoodOn = 0;
+    for (const name of PHASE_1_WINDOWS) {
+      const dev = demoScene(aspectOf(name));
+      const model = new SceneModel();
+      model.tick(dev.state, [...dev.events, ...dev.late]);
+      const marks = copy(model.list(dev.state, SHARES[0])).filter(isMark);
+      marksSeen += marks.length;
+      for (const share of SHARES) expect(over(model.list(dev.state, share)), `${name}, share ${share}`).toEqual([]);
+      // He rides onto each mark's own place: where he stands does not move a mark's place in the list.
+      for (const mark of marks) {
+        const moved = demoScene(aspectOf(name));
+        moved.state.rider.pos.x = mark.x;
+        moved.state.rider.pos.y = mark.y;
+        moved.state.rider.prev.x = mark.x;
+        moved.state.rider.prev.y = mark.y;
+        const m = new SceneModel();
+        m.tick(moved.state, [...moved.events, ...moved.late]);
+        for (const share of SHARES) {
+          const list = m.list(moved.state, share);
+          expect(over(list), `${name}, share ${share}, the knight on ${say(mark)}`).toEqual([]);
+          if (list.some(isMark)) stoodOn++;
+        }
+      }
+    }
+    // The test stands on marks: the made state lists some, and they stayed listed with him on them.
+    expect(marksSeen).toBeGreaterThan(0);
+    expect(stoodOn).toBeGreaterThan(0);
+  }, MADE_MS);
+
+  it('the red control: a mark moved behind the knight in a list is found and named', () => {
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const model = new SceneModel();
+    model.tick(dev.state, [...dev.events, ...dev.late]);
+    const list = copy(model.list(dev.state, SHARES[0]));
+    const at = list.findIndex(isMark);
+    expect(at).toBeGreaterThanOrEqual(0);
+    const mark = list[at]!;
+    const wrong = [...list.slice(0, at), ...list.slice(at + 1), mark];
+    expect(over(list)).toEqual([]);
+    expect(over(wrong)).toEqual([say(mark)]);
+  }, MADE_MS);
+
+  const rides = readdirSync(REPLAYS).filter((name) => name.endsWith('.json')).sort();
+  it('there are stored rides to play', () => {
+    expect(rides.length).toBeGreaterThan(0);
+  }, MADE_MS);
+
+  for (const name of rides) {
+    it(`the stored ride ${name}: at every step no mark stands after the knight in the list`, () => {
+      const file = JSON.parse(readFileSync(`${REPLAYS}/${name}`, 'utf8')) as ReplayFile;
+      const sim = createSim(file.start, file.seed, file.capRow, buildModules());
+      // The inputs of a step are those of its gate tick (src/sim/loop/sim.ts).
+      const at = new Map<number, InputEvent[]>();
+      for (const input of file.inputs) {
+        const list = at.get(input.tick);
+        if (list) list.push(input);
+        else at.set(input.tick, [input]);
+      }
+      const model = new SceneModel();
+      const state = sim.state;
+      const faults: string[] = [];
+      let withMarks = 0;
+      const after: Partial<Record<ItemKind, number>> = {};
+      for (let step = 0; step < file.steps; step++) {
+        const report = sim.step(at.get(state.run.gateTick) ?? []);
+        model.tick(state, report.events);
+        const list = model.list(state, 1);
+        const knight = list.findIndex(isKnight);
+        if (knight < 0) continue;
+        let marks = false;
+        for (let i = 0; i < list.length; i++) {
+          const it = list[i]!;
+          if (isMark(it)) {
+            marks = true;
+            if (i > knight && faults.length < MOST_NAMED) faults.push(`step ${step + 1}: ${say(it)}`);
+          } else if (i > knight) after[it.kind] = (after[it.kind] ?? 0) + 1;
+        }
+        if (marks) withMarks++;
+      }
+      // Said in the run's log: what this ride held the list to, and what it listed after him.
+      console.info(`marks-under-rider: ${name}: ${file.steps} steps, ${withMarks} with a mark listed; listed after the knight, by kind: ${JSON.stringify(after)}`);
+      // The ride put marks on the field: the test is not passed by an empty field.
+      expect(withMarks).toBeGreaterThan(0);
+      expect(faults, `a mark listed after the knight: ${faults.join('; ')}`).toEqual([]);
+    }, RIDE_MS);
+  }
+});

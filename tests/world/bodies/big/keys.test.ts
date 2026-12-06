@@ -17,24 +17,24 @@ import keptLines from '../../../../src/world/bodies/big/plan-lines.json';
 
 /** Each body: its part, its look, its form, its class in the plan's table of drawn lengths, and what is derived of each key beside the key. */
 const BODIES = [
-  { name: 'Giant Boar Raider', part: 'body-la1-giant-boar-raider', look: 'enemy_la1_giant_boar_raider', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Siege-Breaker Ogre', part: 'body-la1-siege-breaker-ogre', look: 'enemy_la1_siege_breaker_ogre', form: 'boss', className: 'Boss', over: ['edge-', 'flash-'] },
+  { name: 'Giant Boar Raider', part: 'body-la1-giant-boar-raider', look: 'enemy_la1_giant_boar_raider', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Siege-Breaker Ogre', part: 'body-la1-siege-breaker-ogre', look: 'enemy_la1_siege_breaker_ogre', form: 'boss', className: 'Boss', over: ['edge-'] },
   // a named elite wears the elite rim outside its outline pair (LR70, LR175)
-  { name: 'Ironclad Captain', part: 'body-la1-ironclad-captain', look: 'enemy_la1_ironclad_captain', form: 'namedElite', className: 'Elite', over: ['edge-', 'flash-', 'rim-'] },
-  { name: 'Giant Gargoyle Hound', part: 'body-la1-giant-gargoyle-hound', look: 'enemy_la1_giant_gargoyle_hound', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Battering Rammer', part: 'body-la1-giant-battering-rammer', look: 'enemy_la1_giant_battering_rammer', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Briar Thrall', part: 'body-la2-giant-briar-thrall', look: 'enemy_la2_giant_briar_thrall', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Dire Wolf', part: 'body-la2-giant-dire-wolf', look: 'enemy_la2_giant_dire_wolf', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Barkskin Treant', part: 'body-la2-giant-barkskin-treant', look: 'enemy_la2_giant_barkskin_treant', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Bog Drowned', part: 'body-la3-giant-bog-drowned', look: 'enemy_la3_giant_bog_drowned', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Marsh Leech', part: 'body-la3-giant-marsh-leech', look: 'enemy_la3_giant_marsh_leech', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Mire Troll', part: 'body-la3-giant-mire-troll', look: 'enemy_la3_giant_mire_troll', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Sand Skitterer', part: 'body-la4-giant-sand-skitterer', look: 'enemy_la4_giant_sand_skitterer', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Jackal Raider', part: 'body-la4-giant-jackal-raider', look: 'enemy_la4_giant_jackal_raider', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Sandstone Golem', part: 'body-la4-giant-sandstone-golem', look: 'enemy_la4_giant_sandstone_golem', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Frost Draugr', part: 'body-la5-giant-frost-draugr', look: 'enemy_la5_giant_frost_draugr', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Snow Stalker', part: 'body-la5-giant-snow-stalker', look: 'enemy_la5_giant_snow_stalker', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Glacial Ram', part: 'body-la5-giant-glacial-ram', look: 'enemy_la5_giant_glacial_ram', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Ironclad Captain', part: 'body-la1-ironclad-captain', look: 'enemy_la1_ironclad_captain', form: 'namedElite', className: 'Elite', over: ['edge-', 'rim-'] },
+  { name: 'Giant Gargoyle Hound', part: 'body-la1-giant-gargoyle-hound', look: 'enemy_la1_giant_gargoyle_hound', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Battering Rammer', part: 'body-la1-giant-battering-rammer', look: 'enemy_la1_giant_battering_rammer', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Briar Thrall', part: 'body-la2-giant-briar-thrall', look: 'enemy_la2_giant_briar_thrall', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Dire Wolf', part: 'body-la2-giant-dire-wolf', look: 'enemy_la2_giant_dire_wolf', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Barkskin Treant', part: 'body-la2-giant-barkskin-treant', look: 'enemy_la2_giant_barkskin_treant', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Bog Drowned', part: 'body-la3-giant-bog-drowned', look: 'enemy_la3_giant_bog_drowned', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Marsh Leech', part: 'body-la3-giant-marsh-leech', look: 'enemy_la3_giant_marsh_leech', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Mire Troll', part: 'body-la3-giant-mire-troll', look: 'enemy_la3_giant_mire_troll', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Sand Skitterer', part: 'body-la4-giant-sand-skitterer', look: 'enemy_la4_giant_sand_skitterer', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Jackal Raider', part: 'body-la4-giant-jackal-raider', look: 'enemy_la4_giant_jackal_raider', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Sandstone Golem', part: 'body-la4-giant-sandstone-golem', look: 'enemy_la4_giant_sandstone_golem', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Frost Draugr', part: 'body-la5-giant-frost-draugr', look: 'enemy_la5_giant_frost_draugr', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Snow Stalker', part: 'body-la5-giant-snow-stalker', look: 'enemy_la5_giant_snow_stalker', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Glacial Ram', part: 'body-la5-giant-glacial-ram', look: 'enemy_la5_giant_glacial_ram', form: 'giant', className: 'Giant', over: ['edge-'] },
 ] as const;
 
 interface Part {
@@ -82,7 +82,7 @@ for (const B of BODIES) {
       };
 
   describe(`the ${B.name}'s keys`, () => {
-    it('names a file that exists for every frame, and every key of the index is a frame with its outline pair, its flash and, for an elite, its rim', () => {
+    it('names a file that exists for every frame, and every key of the index is a frame with its outline pair and, for an elite, its rim; no frame is a key\'s white shape (flash.test.ts)', () => {
       const names = part.frames.map((f) => f.name);
       expect(new Set(names).size).toBe(names.length);
       for (const f of part.frames) expect(existsSync(join(PART, f.file)), f.file).toBe(true);

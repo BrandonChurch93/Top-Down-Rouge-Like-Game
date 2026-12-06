@@ -16,11 +16,20 @@
 // longer agrees with the cards and the lines, and when no line is made at all.
 // A card whose attack a line of the sound triggers names already (the "short sound of their own") is marked
 // ownSound and still takes the regular's lines: the plan's word is "add".
+//
+// A card played at its body's death (its heading closes with the words of the row `death`, and so does its
+// regular's): the regular's move is sounded at the body's death, not at a beat of an attack, so the card takes
+// no line of the kind above. The view holds for it (onDeath) the cues of the regular's move that a death
+// starts (the cues whose name opens with the name of the regular's attack, with their lines of the trigger of
+// the row `deathTrigger`: the key names the body alone, the form is the signal's) and the plan's words of the
+// card's sound, which must stand once in the card's own block (the row `deathSound`). No line is made for a
+// second cue: no signal of the rules names it. It stops by name when the words no longer stand so, when no cue
+// of the regular's move is started at a death, and when the card before such a card is not played at a death.
 import { parseTsv } from './util.mjs';
 
 export class EliteMoveSoundError extends Error {}
 export const ELITE_MOVE_SOUNDS_HEADER = ['what', 'words', 'why'];
-const WHATS = ['rule', 'rate', 'count', 'elite', 'giant', 'trigger'];
+const WHATS = ['rule', 'rate', 'count', 'elite', 'giant', 'trigger', 'death', 'deathTrigger', 'deathSound'];
 const NUM = '\\d+(?:\\.\\d+)?';
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -31,8 +40,9 @@ const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * @param {Record<string, {cards: string[], heading: number}>} behaviours the cards under each behaviour's heading, in the plan's order (the provenance of views.behaviourAttacks, behaviourField.lines)
  * @param {{join: string, triggers: {name: string}[], cues: Record<string, {trigger: string, key: string}[]>}} triggers the sound triggers
  * @param {string[]} loops the cues that loop (the sound ends)
+ * @param {Record<string, string>} cueNames the name of each cue of the plan's sound list
  */
-export function readEliteMoveSounds(where, soundPlan, cardsPlan, behaviours, triggers, loops) {
+export function readEliteMoveSounds(where, soundPlan, cardsPlan, behaviours, triggers, loops, cueNames) {
   const view = 'view eliteMoveSounds';
   const { header, rows } = parseTsv(where.text);
   if (header.join('\t') !== ELITE_MOVE_SOUNDS_HEADER.join('\t')) throw new EliteMoveSoundError(`${where.path}: the header must be ${ELITE_MOVE_SOUNDS_HEADER.join(', ')}`);
@@ -65,7 +75,8 @@ export function readEliteMoveSounds(where, soundPlan, cardsPlan, behaviours, tri
   if (!(rate > 0)) throw new EliteMoveSoundError(`${view}: ${soundPlan.path}:${ruleAt[0]}: the rate "${hits[0][1]}" is no number above nothing`);
 
   // The cards of an elite form, each after the card of the regular's move.
-  if (!triggers.triggers.some((t) => t.name === W.trigger)) throw new EliteMoveSoundError(`${where.path}: "${W.trigger}" is no trigger of the sound's list`);
+  for (const what of ['trigger', 'deathTrigger']) if (!triggers.triggers.some((t) => t.name === W[what])) throw new EliteMoveSoundError(`${where.path}: "${W[what]}" is no trigger of the sound's list`);
+  const atDeath = (card) => card.endsWith(` ${W.death}`);
   const bears = (word) => (card) => new RegExp(`\\b${esc(word)}\\b`).test(card.slice(card.indexOf(', ') + 1));
   const isElite = bears(W.elite), isGiant = bears(W.giant);
   let giants = 0;
@@ -88,6 +99,7 @@ export function readEliteMoveSounds(where, soundPlan, cardsPlan, behaviours, tri
       const regular = b.cards[i - 1];
       if (!regular) throw new EliteMoveSoundError(`${view}: the elite card "${card}" opens the behaviour ${behaviour}: no card of a regular's move stands before it`);
       if (isElite(regular)) throw new EliteMoveSoundError(`${view}: the elite card "${card}" follows the elite card "${regular}": the card before it is no regular's move`);
+      if (atDeath(card) && !atDeath(regular)) throw new EliteMoveSoundError(`${view}: the elite card "${card}" is played at the body's death and the card before it, "${regular}", is not`);
       const attack = attackOf(card), regularAttack = attackOf(regular);
       if (attacks.has(attack)) throw new EliteMoveSoundError(`${view}: two elite cards bear the attack "${attack}"`);
       if (byRegular.has(regularAttack)) throw new EliteMoveSoundError(`${view}: the regular's move "${regularAttack}" has two elite forms ("${byRegular.get(regularAttack)}", "${card}")`);
@@ -127,13 +139,35 @@ export function readEliteMoveSounds(where, soundPlan, cardsPlan, behaviours, tri
   }
   if (count === 0) throw new EliteMoveSoundError(`${view}: no line of ${W.trigger} names a regular's move that has an elite form`);
   const order = Object.keys(cards);
-  const counts = { cards: order.length, cardsWithLines: order.filter((c) => cards[c].lines > 0).length, ownSounds: own.length, giantCards: giants, cues: Object.keys(cues).length, lines: count };
+
+  // The cards played at a death.
+  const onDeath = { order: [], cards: {} }, deathProv = {};
+  for (const card of order.filter(atDeath)) {
+    const c = cards[card];
+    const found = {};
+    for (const [cue, list] of Object.entries(triggers.cues)) {
+      if (!(cueNames[cue] ?? '').startsWith(`${c.regularAttack} `)) continue;
+      const own = list.filter((l) => l.trigger === W.deathTrigger);
+      if (own.length) found[cue] = own.map((l) => ({ trigger: l.trigger, key: l.key }));
+    }
+    if (Object.keys(found).length === 0) throw new EliteMoveSoundError(`${view}: the card "${card}" is played at a death, and no cue whose name opens with "${c.regularAttack} " is started at ${W.deathTrigger}`);
+    const from = cardProv[card].line;
+    let to = cardLines.findIndex((l, i) => i >= from && /^#{1,6} /.test(l));
+    if (to < 0) to = cardLines.length;
+    const at = [];
+    for (let i = from; i < to; i++) if (cardLines[i].includes(W.deathSound)) at.push(i + 1);
+    if (at.length !== 1) throw new EliteMoveSoundError(`${view}: the words "${W.deathSound}" stand ${at.length} times in the card "${card}" (${cardsPlan.path}:${from}); once is needed`);
+    onDeath.order.push(card);
+    onDeath.cards[card] = { regular: c.regular, trigger: W.deathTrigger, cues: found, words: W.deathSound };
+    deathProv[card] = { line: at[0] };
+  }
+  const counts = { cards: order.length, cardsWithLines: order.filter((c) => cards[c].lines > 0).length, ownSounds: own.length, giantCards: giants, cues: Object.keys(cues).length, lines: count, onDeathCards: onDeath.order.length };
   return {
-    value: { rate, trigger: W.trigger, order, cards, cues, counts },
+    value: { rate, trigger: W.trigger, order, cards, cues, onDeath, counts },
     provenance: {
       file: soundPlan.path, line: ruleAt[0], words: hits[0][0], where: where.path,
       how: `the rate stands on the line of the rule ("${W.rule}"), read in figures at the words of the row "rate", and the plan's own count of the cards on the same line is held to the cards and the lines (the row "count"); the cards of an elite form are the cards of ${cardsPlan.path} whose heading bears "${W.elite}" after the attack's name, each the form of the card that stands before it under its behaviour's heading; a line is a line of ${W.trigger} of the sound triggers that names the regular's move, with the name of the elite card's attack in its place; a card whose attack a line of ${W.trigger} names already is marked ownSound and takes the regular's lines as well`,
-      cardsFile: cardsPlan.path, cards: cardProv,
+      cardsFile: cardsPlan.path, cards: cardProv, onDeath: deathProv,
     },
     counts,
   };

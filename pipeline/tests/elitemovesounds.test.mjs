@@ -14,6 +14,7 @@ const views = loadData('views.json');
 const prov = loadData('provenance/views.json');
 const triggers = loadData('sound-triggers.json');
 const ends = loadData('sound-ends.json');
+const cueNames = Object.fromEntries(Object.entries(loadData('sound.json').cues).map(([id, c]) => [id, c.name]));
 const wherePath = 'pipeline/elite-move-sounds.where.tsv';
 const whereText = fs.readFileSync(path.join(import.meta.dirname, '..', '..', wherePath), 'utf8');
 const W = Object.fromEntries(parseTsv(whereText).rows.map((r) => [r.cells[0], r.cells[1]]));
@@ -21,7 +22,7 @@ const behaviours = prov.behaviourAttacks.behaviourField.lines;
 const p = prov.eliteMoveSounds ?? {};
 const soundPlan = { path: p.file, text: p.file ? recordText(p.file) : '' };
 const cardsPlan = { path: p.cardsFile, text: p.cardsFile ? recordText(p.cardsFile) : '' };
-const made = ({ w = whereText, sound = soundPlan, cards = cardsPlan, b = behaviours, t = triggers, loops = ends.loops } = {}) => readEliteMoveSounds({ path: wherePath, text: w }, sound, cards, b, t, loops);
+const made = ({ w = whereText, sound = soundPlan, cards = cardsPlan, b = behaviours, t = triggers, loops = ends.loops, names = cueNames } = {}) => readEliteMoveSounds({ path: wherePath, text: w }, sound, cards, b, t, loops, names);
 const copy = (x) => JSON.parse(JSON.stringify(x));
 
 test('elite move sounds: the view is what the reader makes of the plan and the sound triggers; the rate stands in figures on the line of the rule; every card stands on its heading, after the card of the regular\'s move, under its behaviour', () => {
@@ -87,6 +88,48 @@ test('elite move sounds: every line is a line of the regular\'s move with the el
   assert.equal(said[1], view.counts.cards + view.counts.giantCards);
   assert.equal(said[2], view.counts.ownSounds);
   assert.equal(said[0], said[1] - said[2]);
+});
+
+test('elite move sounds: an elite card played at the body\'s death (its heading and its regular\'s close with the words of the row death) holds the cues that sound the regular\'s move at a death, with their own lines, and the plan\'s words of its sound on a line of its own card', () => {
+  const view = views.eliteMoveSounds;
+  assert.ok(view?.onDeath, 'views.eliteMoveSounds.onDeath is not made');
+  const lines = cardsPlan.text.split('\n');
+  const atDeath = view.order.filter((c) => c.endsWith(` ${W.death}`));
+  assert.ok(atDeath.length >= 1);
+  assert.deepEqual(view.onDeath.order, atDeath);
+  for (const card of atDeath) {
+    const d = view.onDeath.cards[card], c = view.cards[card], at = p.onDeath[card];
+    assert.ok(c.regular.endsWith(` ${W.death}`), card);
+    assert.equal(c.lines, 0, card);
+    assert.equal(d.trigger, W.deathTrigger);
+    // the words stand on a line of the card's own block
+    assert.ok(lines[at.line - 1].includes(d.words), card);
+    assert.equal(d.words, W.deathSound);
+    assert.ok(at.line > p.cards[card].line, card);
+    assert.equal(lines.slice(p.cards[card].line, at.line - 1).filter((l) => /^#{1,6} /.test(l)).length, 0, card);
+    // every cue whose name opens with the regular's attack and that a death starts, with those lines alone
+    const expected = {};
+    for (const [cue, list] of Object.entries(triggers.cues)) {
+      if (!cueNames[cue].startsWith(`${c.regularAttack} `)) continue;
+      const own = list.filter((l) => l.trigger === W.deathTrigger);
+      if (own.length) expected[cue] = own;
+    }
+    assert.ok(Object.keys(expected).length >= 1, card);
+    assert.deepEqual(d.cues, expected);
+  }
+  assert.equal(view.counts.onDeathCards, atDeath.length);
+  const fails = (run, re) => assert.throws(run, (e) => e instanceof EliteMoveSoundError && re.test(e.message), String(re));
+  const card = atDeath[0], c = view.cards[card];
+  fails(() => made({ cards: { ...cardsPlan, text: cardsPlan.text.replace(W.deathSound, 'One cue.') } }), /stand 0 times in the card/);
+  fails(() => made({ names: Object.fromEntries(Object.keys(cueNames).map((id) => [id, 'Another name'])) }), /no cue whose name opens with/);
+  fails(() => made({ w: whereText.replace(`deathTrigger\t${W.deathTrigger}\t`, 'deathTrigger\tnoSuchTrigger\t') }), /is no trigger of the sound's list/);
+  // a regular's move that is not played at a death
+  const b2 = copy(behaviours);
+  const k = Object.keys(b2).find((x) => b2[x].cards.includes(card));
+  const i = b2[k].cards.indexOf(card);
+  const other = b2[k].cards.find((x) => !x.endsWith(` ${W.death}`) && !view.order.includes(x));
+  b2[k].cards[i - 1] = other; b2[k].cards[b2[k].cards.indexOf(other)] = c.regular;
+  fails(() => made({ b: b2 }), /is played at the body's death and the card before it, .*, is not/);
 });
 
 test('elite move sounds: a table of other columns, a row twice or missing, a number typed in the table, a rule that no longer reads so, a rate that is gone, a count that no longer agrees, an elite card that opens its behaviour or follows another, a regular\'s cue that loops, and a plan with no elite card each stop the reader by name', () => {

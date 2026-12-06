@@ -1,0 +1,49 @@
+// Which cues of a moment play low: at the rate of an elite form's move (src/sound/elite.ts).
+import { eliteMoveDeathLines, views } from '../data/index';
+import type { EnemyForm } from '../sim/contract/index';
+import { eliteCuesFitting } from './elite';
+import { readerOf } from './match';
+import type { Lines } from './match';
+import type { Signal, TriggerName } from './triggers';
+
+/** The form whose moves are the elite cards', as the contract writes it. */
+const ELITE: EnemyForm = 'elite';
+const FALL_OF_A_FORM: TriggerName = 'enemyKilled.form';
+
+/**
+ * HIS RULING (the lead's mail of Dec 4, 2026, 11:57 PM MT, point 3: "the elite Splitters death goes at the rate
+ * too"). An elite card played where its body falls has no beat of an attack to key a line on (Backlog Brood: its
+ * regular, Split, sounds at the fall), and a fall's key holds no form. The data's row names it
+ * (views.eliteMoveSounds.onDeath, read through eliteMoveDeathLines; game-plan/SOUND.md l.157,
+ * game-plan/ENEMIES-behaviours.md l.349 to l.351): card by card the regular's cues, each with the regular's own
+ * lines of the fall. Cue id to those lines, in the data's order; nothing of it is derived here.
+ */
+export const eliteFallLines: Lines = /* @__PURE__ */ (() => {
+  const lines: Record<string, Lines[string]> = {};
+  for (const card of views.eliteMoveSounds.onDeath.order) {
+    for (const cue of Object.keys(views.eliteMoveSounds.onDeath.cards[card]?.cues ?? {})) lines[cue] ??= eliteMoveDeathLines(cue);
+  }
+  return lines;
+})();
+
+/** The cues that go low at the fall of an elite: the cues of the data's row. */
+export const ELITE_FALL_CUES: readonly string[] = /* @__PURE__ */ (() => Object.keys(eliteFallLines))();
+
+/** The cues whose lines of an elite's fall a signal fits, each once, in the data's order. */
+export const eliteFallCuesFitting: (signal: Signal) => string[] = /* @__PURE__ */ readerOf(eliteFallLines, 'The lines of the falls of the elite forms');
+
+/**
+ * The cues the signals of one moment ask for at the rate, each once: those of an elite's move (the data's
+ * lines), and, where the moment holds the fall of an elite, those of the data's lines of such a fall.
+ */
+export function lowOf(signals: readonly Signal[]): string[] {
+  const low: string[] = [];
+  const add = (cue: string): void => {
+    if (!low.includes(cue)) low.push(cue);
+  };
+  for (const signal of signals) for (const cue of eliteCuesFitting(signal)) add(cue);
+  if (signals.some((signal) => signal.trigger === FALL_OF_A_FORM && signal.key === ELITE)) {
+    for (const signal of signals) for (const cue of eliteFallCuesFitting(signal)) add(cue);
+  }
+  return low;
+}

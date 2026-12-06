@@ -1,0 +1,115 @@
+{
+  "what": "the veteran's ring, three ways, nothing built (assets-src/body-common/ring-way-proof.py)",
+  "tree": "TREE: 1b2748fc2549c273dd694f549a4219a56c0b49af, no uncommitted file of src/ or assets-src/",
+  "main": "main aad6367d",
+  "seed": 20261202,
+  "elite": {
+    "look": "body-la1-boar-raider-elite",
+    "form": "elite"
+  },
+  "lines": {
+    "rim": {
+      "goldRgb": 14263361,
+      "darkRgb": 1709072,
+      "goldPx": 2,
+      "darkPx": 1
+    },
+    "ring": {
+      "lightRgb": 15920093,
+      "darkRgb": 1709072,
+      "lightPx": 2,
+      "darkPx": 1,
+      "fromLevel": 6
+    },
+    "edgeDarkRgb": 1316118,
+    "lightAs": {
+      "built": 15920093,
+      "gold": 14263361,
+      "half": 8814711
+    }
+  },
+  "greyByName": {
+    "edge": 6.711316654510827,
+    "rimGold": 70.65270272128224,
+    "rimDark": 6.840972906444513,
+    "ringDark": 6.840972906444513,
+    "built": 93.23916802212233,
+    "gold": 70.65270272128224,
+    "half": 53.85532004024455
+  },
+  "pairsThatDiffer": 12,
+  "places": {
+    "wide/palest": {
+      "pairs": {
+        "built/gold": 1988,
+        "built/half": 1983,
+        "gold/half": 1780
+      },
+      "shown": [
+        3,
+        1,
+        247,
+        142
+      ],
+      "ringPx": 1998,
+      "floorUnderRing": 56.18152940184168,
+      "built": 90.07702698746219,
+      "gold": 68.29338164792671,
+      "half": 53.13368049366115
+    },
+    "wide/darkest": {
+      "pairs": {
+        "built/gold": 2016,
+        "built/half": 2010,
+        "gold/half": 1854
+      },
+      "shown": [
+        3,
+        1,
+        247,
+        142
+      ],
+      "ringPx": 2026,
+      "floorUnderRing": 51.84651134041544,
+      "built": 90.07702698746219,
+      "gold": 68.2909028777665,
+      "half": 52.787286066147516
+    },
+    "phoneUpright/palest": {
+      "pairs": {
+        "built/gold": 2665,
+        "built/half": 2664,
+        "gold/half": 2348
+      },
+      "shown": [
+        4,
+        3,
+        290,
+        169
+      ],
+      "ringPx": 2682,
+      "floorUnderRing": 58.305946228119936,
+      "built": 86.55923536262485,
+      "gold": 65.9201275191006,
+      "half": 53.52190022681451
+    },
+    "phoneUpright/darkest": {
+      "pairs": {
+        "built/gold": 2700,
+        "built/half": 2698,
+        "gold/half": 2444
+      },
+      "shown": [
+        4,
+        3,
+        290,
+        169
+      ],
+      "ringPx": 2716,
+      "floorUnderRing": 52.69181143188758,
+      "built": 86.52403222601372,
+      "gold": 65.91253607034992,
+      "half": 52.3483511958199
+    }
+  }
+}

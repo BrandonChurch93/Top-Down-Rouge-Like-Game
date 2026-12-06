@@ -1,0 +1,19 @@
+{
+ "note": "The top of the kit's plinth, marked by eye on the kit's own picture (public/assets/ui/kit/plinth.webp, 1712x414, read and never written): the paved top is an ellipse; its middle and its two half axes are given as shares of the picture's width (cx, a) and height (cy, b). make.py gives the shade under the hooves the top's own flatness and stops if a pixel of the shade leaves this ellipse in any of the four windows. Marks of a picture, measured by the painter; no number of the game.",
+ "file": "public/assets/ui/kit/plinth.webp",
+ "size": [
+  1712,
+  414
+ ],
+ "top": {
+  "cx": 0.5,
+  "cy": 0.227,
+  "a": 0.467,
+  "b": 0.217
+ },
+ "shade": {
+  "alphaPct": 60,
+  "featherShare": 0.7,
+  "pick": "PICKS of the painter, for the lead's eye (Dec 5, 2026): the shade's strength at its middle, in percent, and the share of its half height over which it fades to nothing at its rim. The field's own strength and soft edge (contact_shadow_alpha_pct, contact_shadow_feather_L) were tried first and darkened the stone by 37 of 255 at most, which did not read at all on the kit's pale stone; they are the field's, seen from above on a darker ground. Looked at by the painter at 45, 60 and 80 percent: at 45 it hardly reads at the windows' size, at 80 it reads as a dark pool between the hooves."
+ }
+}

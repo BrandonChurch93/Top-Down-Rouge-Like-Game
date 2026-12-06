@@ -6,7 +6,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { FIRST_SECOND, GATE_TIME, INPUTS, REAL_FRAMES, SEAM, WINDOWS, framePauses, framesGreen, framesLine, framesOfGate, framesScript, framesVerdict, gatePairs } from '../../tools/playproof.mjs';
+import { FIRST_SECOND, GATE_TIME, INPUTS, REAL_FRAMES, SEAM, WINDOWS, framePairs, framePauses, frameWindow, framesGreen, framesLine, framesOfGate, framesScript, framesVerdict, gatePairs, windowSpecs } from '../../tools/playproof.mjs';
+import uiRules from '../../src/data/ui/rules.json';
 import { frameStallPauseS } from '../../src/data/index';
 import { buildData } from '../../src/sim/index';
 
@@ -65,6 +66,57 @@ describe('the leg as it is named', () => {
     expect(head).toContain('--throttle');
     expect(head).toContain('software');
     expect(head).toContain('the known pause');
+  });
+});
+
+describe('the window of a leg: the device\'s own, as a player\'s browser gives it', () => {
+  // The prober's row of Dec 5, 2026, 12:04 AM MT, and the lead's word of 12:34 AM ("the phone's address laid as
+  // the play routes lay it"): the plain address reads its window from the browser, so the browser must give the
+  // device's own points and scale. A phone opened as its pixels at a scale of one is no phone to the page.
+  const shapes = uiRules.shapes as unknown as Record<string, { pt: number[]; px_per_pt: number }>;
+  const family: Record<string, string> = { wide: 'computer', ipad: 'ipad', phoneUpright: 'upright_phone', phoneSideways: 'sideways_phone' };
+
+  it('opens each window at the points of its reference shape and the shape\'s own scale', () => {
+    expect(Object.keys(family).sort()).toEqual([...WINDOWS].sort());
+    for (const window of windowSpecs()) {
+      const shape = shapes[family[window.name]!]!;
+      const opened = frameWindow(window);
+      expect(opened.viewport, window.name).toEqual({ width: shape.pt[0], height: shape.pt[1] });
+      expect(opened.deviceScaleFactor, window.name).toBe(shape.px_per_pt);
+    }
+  });
+
+  it('draws the window\'s own pixels: the points times the scale are the window of the config', () => {
+    for (const window of windowSpecs()) {
+      const opened = frameWindow(window);
+      expect(opened.viewport.width * opened.deviceScaleFactor, window.name).toBe(window.width);
+      expect(opened.viewport.height * opened.deviceScaleFactor, window.name).toBe(window.height);
+    }
+  });
+
+  it('refuses a window whose pixels its scale does not divide, with the window named', () => {
+    const [phone] = windowSpecs(['phoneUpright']);
+    expect(() => frameWindow({ ...phone!, width: phone!.width + 1 })).toThrow(/phoneUpright/);
+    expect(() => frameWindow({ ...phone!, deviceScale: undefined })).toThrow(/phoneUpright/);
+  });
+});
+
+describe('the pairs of a run of the legs alone (--frames)', () => {
+  it('rides the leg\'s two pairs where none is named', () => {
+    expect(framePairs(null)).toEqual(REAL_FRAMES.pairs);
+  });
+
+  it('rides the pairs --pairs names, each of them, in the grid\'s order', () => {
+    const [first, ...rest] = gatePairs();
+    const last = rest[rest.length - 1]!;
+    expect(framePairs(`${last},${first}`)).toEqual([first, last]);
+    const other = gatePairs().find((p) => !REAL_FRAMES.pairs.includes(p))!;
+    expect(framePairs(other)).toEqual([other]);
+  });
+
+  it('refuses a name that is no pair of the grid, and says the pairs', () => {
+    expect(() => framePairs('wide-voice')).toThrow(/wide-voice/);
+    expect(() => framePairs('wide-voice')).toThrow(new RegExp(gatePairs()[0]!));
   });
 });
 

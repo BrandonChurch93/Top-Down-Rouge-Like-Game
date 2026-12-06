@@ -41,19 +41,21 @@ import type { EnemyAttackCard } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { ANY, enter, entered, frame, frameInfo, lookFor, register, unregister } from '../../index';
 import { installField, installMarks } from '../../marks/index';
+import { bodyDef } from '../../../sim/enemies/bodies';
 import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
-import { eliteLines, frozenOf, regularBody, regularPainter } from '../regular';
-import { bodyOfPlan, cardCooldownS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
+import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
+import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
-import { FLASH } from '../flash';
+import { FLASH, flashFrom, flashOf } from '../flash';
 import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
 import { BODIES as BIG_LINES } from '../big/index';
+import { LORDS as LORD_ROWS, LORD_FORM, lordBody, lordPainter } from '../lord';
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
 const PACK_BASE = '/out/work/bodies/pack/';
@@ -84,11 +86,15 @@ const takeName = (name: string): string => {
 };
 
 /** The game's own way in: the painters named by `installBodies`, the packs entered by the sheets' `enter`. */
-async function load(): Promise<{ named: number; entered: string[]; pxPerL: number }> {
+async function load(base: string = PACK_BASE): Promise<{ named: number; entered: string[]; pxPerL: number; flashFrames: number }> {
+  // `base`: another folder of packs than still.mjs's (flash-out-still.mjs: the packs with the flash frames the
+  // draw can make put back, beside the packs as the source names them)
   const named = installBodies();
-  for (const name of PACKS) await enter(name, PACK_BASE);
-  const json = (await (await fetch(`${PACK_BASE}${BOAR.pack}/pack.json`)).json()) as { pxPerL: number };
-  return { named, entered: PACKS.filter((n) => entered(n)), pxPerL: json.pxPerL };
+  for (const name of PACKS) await enter(name, base);
+  const json = (await (await fetch(`${base}${BOAR.pack}/pack.json`)).json()) as { pxPerL: number; frames: Record<string, unknown> };
+  // how many flash frames the draw can make this pack holds for the bodies of this page (0 since the lead's ruling of Dec 4, 2026, 11:12 PM MT)
+  const flashFrames = Object.keys(json.frames).filter((n) => BODIES.some((b) => n.startsWith(`${b.part}/`)) && isFlashFrame(n) && flashFrom(n) !== null).length;
+  return { named, entered: PACKS.filter((n) => entered(n)), pxPerL: json.pxPerL, flashFrames };
 }
 
 /** The page's own: how far apart two bodies of neighbouring ids begin their attack, as a share of the cycle. */
@@ -107,8 +113,12 @@ function pageBody(b: (typeof PAINTED)[number]) {
   const veteran = b.elite === true ? regularPainter(regularBody(b.id, b.part, true, true), frameInfo) : null;
   // the body's own first card: a regular's Hook or Cut-in, an elite's own (its role's elite card stands first)
   const hook = body.clips.attacks.values().next().value!;
-  /** The attack from its tell to the end of its cooldown, in ticks: the card's own times (src/data). */
-  const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(cardCooldownS(hook.times.card));
+  /**
+   * The attack from its tell to the end of its cooldown, in ticks: the card's own times (src/data). A card with
+   * no cooldown (played once in a life: the Lit Fuse) comes again on this page as soon as it has ended; the
+   * page's own, so that its strips show the card, not the rules' (whose body is gone at the blast).
+   */
+  const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(cardCooldownOrNoneS(hook.times.card) ?? 0);
   /** The moment the page says a body is in, where the rules do not say yet: an attack every cycle, each body apart by its id. */
   const hookMoment = (id: number, now: number): Partial<Moment> => {
     const t = (((now + id * APART * cycle) % cycle) + cycle) % cycle;
@@ -123,13 +133,13 @@ const BODIES = PAINTED.map(pageBody);
 const bodyOf = (id: string) => { const b = BODIES.find((x) => x.part === id) ?? BODIES.find((x) => x.id === id); if (!b) throw new Error(`"${id}" is no painted body: ${BODIES.map((x) => x.id).join(', ')}`); return b; };
 const asked = new Map<string, number>();
 /** What the painters were handed in one picture, in the order the scene handed it. */
-let handed: { id: number; x: number; y: number; facing: 1 | -1; form: string; dead: boolean; look: string; deadAt: number | undefined; state: string | undefined; until: number | undefined; card: string | undefined; key: string }[] = [];
+let handed: { id: number; x: number; y: number; facing: 1 | -1; form: string; dead: boolean; look: string; deadAt: number | undefined; state: string | undefined; until: number | undefined; card: string | undefined; key: string; flash: boolean }[] = [];
 const counted = (key: string, p: WorldPainter): WorldPainter => (it, s) => {
   asked.set(key, (asked.get(key) ?? 0) + 1);
   // what the scene says the body does (R7: state, until, card) and the key the painter laid for it: the first
   // picture that is the body's own (no shadow, no line of the rim, no outline pair)
   const said = it as WorldItem & { state?: string; until?: number; card?: string };
-  const h = { id: it.id, x: it.x, y: it.y, facing: it.facing, form: it.form, dead: it.deadAt !== undefined, look: it.look, deadAt: it.deadAt, state: said.state, until: said.until, card: said.card, key: '' };
+  const h = { id: it.id, x: it.x, y: it.y, facing: it.facing, form: it.form, dead: it.deadAt !== undefined, look: it.look, deadAt: it.deadAt, state: said.state, until: said.until, card: said.card, key: '', flash: (it.flags & FLAG.flash) !== 0 };
   handed.push(h);
   p(it, { ...s, picture: (name, ...rest) => { if (h.key === '' && name.startsWith(`${key}/`) && !name.includes('/edge-') && !name.includes('/flash-')) h.key = name.slice(key.length + 1).replace(/^(?:nohead|head)-/, ''); s.picture(name, ...rest); } });
 };
@@ -144,11 +154,14 @@ const counted = (key: string, p: WorldPainter): WorldPainter => (it, s) => {
 interface PageHands { heightPx?: number; capRow?: WorldSink['capRow']; flashing?: string; veteran?: boolean; flash?: FlashAs }
 let hands: PageHands = {};
 /**
- * A CONTROL OF THE FLASH MADE AT THE DRAW (../flash.ts; the contract's `shapeOf`): how the bodies' flash frames
- * reach the scene's sink in the pictures that follow. `made`: as the game lays them (by `shapeOf` where the sink
- * has it); `stored`: the word hidden from the painters, so that each lays its stored frame as before the word;
- * `none`: no flash frame laid at all (the still that says the flash is IN the other two). Each counts what it
- * passed, for `flashes()`. Absent: the sink as the scene hands it, nothing counted.
+ * A CONTROL OF THE FLASH MADE AT THE DRAW (../flash.ts; the contract's `shapeOf`): how the bodies' flashes
+ * reach the scene's sink in the pictures that follow. `made`: as the game lays them (by `shapeOf`; the layers of
+ * FLASH.stored by their stored frames); `stored`: THE WAY BEFORE THE WORD, which the painters have no more (the
+ * lead's ruling of Dec 4, 2026, 11:12 PM MT: no pack holds a flash the draw can make): the page hands each made
+ * shape to the sink's `picture` under its flash frame's name, with the numbers the painter gave, where the pack
+ * the page was loaded with still holds that frame (flash-out-still.mjs loads such a pack), and drops it where it
+ * does not; `none`: no flash laid at all (the still that says the flash is IN the other two). Each counts what
+ * it passed, for `flashes()`. Absent: the sink as the scene hands it, nothing counted.
  */
 type FlashAs = 'made' | 'stored' | 'none';
 /** What a flash is laid for, told by its colour: the hit's white, the ice's wash, another (a rim's line round an elite, the reduced hit's tint). */
@@ -160,6 +173,42 @@ const PLAIN_TINT = 0xffffff;
 const noFlash = (): { made: number; stored: number; dropped: number; white: number; wash: number; other: number; at: { x: number; y: number; kind: FlashKind }[] } => ({ made: 0, stored: 0, dropped: 0, white: 0, wash: 0, other: 0, at: [] });
 let flashLaid = noFlash();
 const isFlashFrame = (name: string): boolean => name.slice(name.indexOf('/') + 1).startsWith(FLASH.prefix);
+/** The flash frame's name of a plain frame: `<part>/<key>` gives `<part>/flash-<key>` (../flash.ts, flashFrom, the other way). */
+const flashNameOf = (plain: string): string => { const cut = plain.indexOf('/'); return `${plain.slice(0, cut + 1)}${FLASH.prefix}${plain.slice(cut + 1)}`; };
+/**
+ * THE PAGE'S OWN SINKS HAVE THE WORD (the lead's ruling of Dec 4, 2026, 11:12 PM MT: "your dev pages sinks get
+ * shapeOf by flashOf"). The strips and the stills of one body are drawn by sinks of this page, not by the
+ * scene's; a painter lays a flash the draw can make by `shapeOf` alone, and no pack holds its frame. So:
+ * `worded` gives a sink of the page the word, which hands the shape to the sink's own `picture` under its flash
+ * frame's name (the page's sinks tell a rim's line, the ice's wash and a ring's line by that name and the
+ * colour); and `pageFrame` answers that name with THE SHAPE MADE BY THE RULE (flashOf) of the plain frame's own
+ * pixels, once a frame: white, as clear as the plain frame, tinted and laid by the sprite as a stored frame was.
+ * `pageInfo`: a made flash's size and anchor are its plain frame's own (../flash.ts).
+ */
+const madeShapes = new Map<string, Texture>();
+const madeFrom = (name: string): string | null => (isFlashFrame(name) ? flashFrom(name) : null);
+function madeShape(plain: string): Texture | null {
+  const kept = madeShapes.get(plain);
+  if (kept) return kept;
+  const t = frame(plain);
+  if (!t) return null;
+  const w = Math.round(t.frame.width), h = Math.round(t.frame.height);
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const c = canvas.getContext('2d', { willReadFrequently: true })!;
+  c.drawImage(t.source.resource as CanvasImageSource, Math.round(t.frame.x), Math.round(t.frame.y), w, h, 0, 0, w, h);
+  const d = c.getImageData(0, 0, w, h);
+  d.data.set(flashOf(d.data));
+  c.putImageData(d, 0, 0);
+  const tex = Texture.from(canvas);
+  madeShapes.set(plain, tex);
+  return tex;
+}
+const pageFrame = (name: string): Texture | null => { const from = madeFrom(name); return frame(name) ?? (from === null ? null : madeShape(from)); };
+const pageInfo: FrameBook = (name) => { const from = madeFrom(name); return frameInfo(name) ?? (from === null ? null : frameInfo(from)); };
+function worded<S extends { picture: WorldSink['picture'] }>(sink: S): S & { shapeOf: NonNullable<WorldSink['shapeOf']> } {
+  return { ...sink, shapeOf: (name, x, y, sx, sy, rot, colour, alpha, ax, ay, add) => { sink.picture(flashNameOf(name), x, y, sx, sy, rot, colour, alpha, ax, ay, add); } };
+}
 function flashAs(sink: WorldSink, how: FlashAs): WorldSink {
   const { shapeOf, ...wordless } = sink;
   const note = (x: number, y: number, colour: number): void => {
@@ -175,8 +224,18 @@ function flashAs(sink: WorldSink, how: FlashAs): WorldSink {
     }
     sink.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
   };
-  if (how !== 'made' || shapeOf === undefined) return { ...wordless, picture };
-  return { ...wordless, picture, shapeOf: (name, x, y, sx, sy, rot, colour, alpha, ax, ay, add) => { note(x, y, colour); flashLaid.made++; sink.shapeOf!(name, x, y, sx, sy, rot, colour, alpha, ax, ay, add); } };
+  if (shapeOf === undefined) return { ...wordless, picture };
+  return {
+    ...wordless, picture,
+    shapeOf: (name, x, y, sx, sy, rot, colour, alpha, ax, ay, add) => {
+      note(x, y, colour);
+      if (how === 'made') { flashLaid.made++; shapeOf.call(sink, name, x, y, sx, sy, rot, colour, alpha, ax, ay, add); return; }
+      const stored = flashNameOf(name);
+      if (how === 'none' || frame(stored) === null) { flashLaid.dropped++; return; }
+      flashLaid.stored++;
+      sink.picture(stored, x, y, sx, sy, rot, colour, alpha, ax, ay, add);
+    },
+  };
 }
 /**
  * What the bodies' painters laid of the flash in the last picture, under a control of `paint` (`flash`): made at
@@ -247,6 +306,11 @@ function paint(mode: 'off' | 'on' | 'hook' | 'bare', page: PageHands = {}): void
       if (mode === 'off') unregister('enemy', b.id, form);
       else register('enemy', b.id, form, counted(b.part, handing(mode === 'hook' ? b.hooking : mode === 'bare' ? b.bare : b.real)));
     }
+  }
+  // The lords (../lord.ts): the game's own painter of each, counted so that `where` says his place and the key laid.
+  for (const l of LORD_ROWS) {
+    if (mode === 'off') unregister('enemy', l.id, LORD_FORM);
+    else register('enemy', l.id, LORD_FORM, counted(l.part, lordPainter(lordBody(l.id, l.part, l.land), frameInfo)));
   }
 }
 
@@ -381,13 +445,16 @@ function need(): Sim {
 }
 
 /** Start a run of the real rules in this window's view. */
-function startRun(row: string, seed: number, keptAlive = false, starter: string | null = null): { w: number; h: number } {
+function startRun(row: string, seed: number, keptAlive = false, starter: string | null = null, level: string | null = null): { w: number; h: number } {
   if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
   // `starter`: another starter weapon of the plan's list, by its data id (RunStart.loadout: a rider may start
   // with any starter he owns); null: the first ride's own.
   const first = firstRideStart();
   if (starter !== null && !catalogue['Armoury and build IDs']!.order.includes(starter)) throw new Error(`"${starter}" is no weapon of the armoury`);
-  const start = starter === null ? first : { ...first, loadout: { ...first.loadout, starter } };
+  // `level`: another level than the first ride's, by the rules' own name of it (RunStart.level, `LA<land>.<level>`):
+  // a body the roster first sends in a later level is met there (the Ogre-Knight: index.ts, "first met at Level 2").
+  if (level !== null && !/^LA\d+\.\d+$/.test(level)) throw new Error(`"${level}" is no level's name (LA<land>.<level>)`);
+  const start = { ...first, ...(starter === null ? {} : { loadout: { ...first.loadout, starter } }), ...(level === null ? {} : { level: level as typeof first.level }) };
   // `keptAlive`: the contract's own switch of a test (RunStart.keptAlive, R11): the knight's health never falls
   // under 1, so the run does not end by his death; nothing else of the rules reads it. Off unless asked.
   run = createSim({ ...start, view: viewOf(width / height), ...(keptAlive ? { keptAlive: true } : {}) }, seed, row as CapRowName, buildModules());
@@ -606,6 +673,38 @@ function rideToFrozen(seconds: number, into: number, part?: string, want?: 'regu
   return null;
 }
 /**
+ * Ride on, a tick at a time, until THE RULES LAND A HIT on a living body of `part` in `form` that stands well
+ * inside the view and clear of the knight (rideToFrozen's framing), is not held by the ice (the hit's white
+ * alone, no wash over it), and whose item the scene hands its painter WITH THE FLASH (FLAG.flash) on that very
+ * tick. At most `seconds` more of the rules' clock. What was found, with the body's place in px of the window,
+ * or null. The page sets no flag: the hit is the rules', the flash the scene's (flash-out-still.mjs).
+ */
+function rideToHit(seconds: number, part: string, form: 'regular' | 'elite'): { tick: number; clockS: number; id: number; look: string; form: string; part: string; px: number; py: number; pxPerL: number; tried: number } | null {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = sim.state.clock.tick + seconds * hz;
+  const b = bodyOf(part);
+  let tried = 0;
+  while (sim.state.clock.tick < until && sim.state.run.end === null) {
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+    const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
+    const inside = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(e.pos.y - v.y) < (INSIDE * height) / k / 2;
+    for (const ev of report.events) {
+      if (ev.type !== 'enemyHit' || ev.guarded === true) continue;
+      const e = st.enemies.find((x) => x.id === ev.id);
+      if (!e || e.hp <= 0 || e.body !== b.id || e.form !== form || e.stunUntil > now) continue;
+      if (!inside(e) || Math.hypot(e.pos.x - v.x, e.pos.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
+      tried++;
+      show(0);
+      if (handed.find((h) => h.id === e.id)?.flash !== true) continue;
+      return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, pxPerL: k, tried };
+    }
+  }
+  return null;
+}
+/**
  * Ride on, a tick at a time, until a painted body stands well inside the view and clear of the knight
  * (rideToFrozen's framing) as the proof asks: `elite`, an elite (who wears a health mark); `danger`, a body
  * whose place lies in a mark of danger on the ground that still warns (a hazard of the rules in its tell,
@@ -644,6 +743,42 @@ function rideToTell(seconds: number, into: number, want: 'elite' | 'danger'): { 
  * hold no Freeze there. `null` ends it (standIn). What a proof says of such a picture it reads from the picture.
  */
 let staged: number | null = null;
+/**
+ * Ride on, a tick at a time, from where the run stands, until THE FIGHT'S BODY (state.boss, its `enemyId`) stands
+ * in another step of its fight than it stood in (BossFight.pose, the word the scene hands a painter as the
+ * item's `state`) or in another phase, then `more` ticks on while that step lasts; at most `seconds` more of the
+ * rules' clock. Nothing is drawn on the way. The step and the phase reached, the fight's card and its place in the
+ * level's list, the tick they began at and the tick the run stands at; null where the run ended or the time ran out. For a lord's stills in his own level
+ * (lord-still.mjs): the page looks, the rules are not touched.
+ */
+function rideToPose(seconds: number, more: number): { pose: string; phase: number; since: number; tick: number; id: number; open: boolean; hp: number; card: string; fight: number } | null {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const said = (): string => { const f = sim.state.boss; return f ? `${f.pose ?? ''}/${f.phase ?? 1}` : ''; };
+  const from = said();
+  let since = -1;
+  let reached: { pose: string; phase: number; id: number; open: boolean; card: string; fight: number } | null = null;
+  for (let steps = 0; steps < 2 * seconds * hz; steps++) {
+    if (sim.state.run.end !== null) return null;
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+    const f = sim.state.boss;
+    if (reached === null) {
+      const now = said();
+      if (!f || now === from || (f.pose ?? '') === '') continue;
+      since = sim.state.clock.tick;
+      reached = { pose: f.pose ?? '', phase: f.phase ?? 1, id: f.enemyId, open: f.open, card: f.card, fight: f.fight };
+    }
+    // `more` ticks on, or sooner where the step is over before them (the still is then of the next step's first tick, and says the step asked)
+    if (sim.state.clock.tick - since >= more || said() !== `${reached.pose}/${reached.phase}`) {
+      const e = sim.state.enemies.find((x) => x.id === reached!.id);
+      return { ...reached, open: f?.open ?? reached.open, since, tick: sim.state.clock.tick, hp: e?.hp ?? 0 };
+    }
+  }
+  return null;
+}
+
 function standIn(id: number | null): void { staged = id; }
 function pictured(): State {
   const state = need().state;
@@ -677,6 +812,34 @@ function where(id: number): { x: number; y: number; px: number; py: number; pxPe
   if (!h) return null;
   const v = need().state.view, k = Math.max(width / v.w, height / v.h);
   return { x: h.x, y: h.y, px: width / 2 + (h.x - v.x) * k, py: height / 2 + (h.y - v.y) * k, pxPerL: k, ...zoomOf(v), dead: h.dead, facing: h.facing, state: h.state, until: h.until, card: h.card, key: h.key };
+}
+
+/**
+ * THE LEVEL'S SOLIDS OF THE TICK THE RUN STANDS AT (state.field.solids: the rules' own list, read and not written), each
+ * with its shape in L and in px from the canvas' corner as the last picture's view lays the ground. For the outline's
+ * judge (assets-src/body-common/outline-judge.py): a place of the floor's still where a body's ground point would lie
+ * inside a solid grown by the body's radius is a place the rules forbid (game-plan/BALANCE-feel.md l.326), and no number
+ * of the judge is held against it. A solid a lord's ring cleared (`cleared`) stops no body and is said so.
+ */
+function solids(): { tick: number; pxPerL: number; solids: { id: number; class: string; cleared: boolean; shape: NonNullable<State['field']['solids']>[number]['shape']; px: { x: number; y: number; hx: number; hy: number; r: number } }[] } {
+  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+  return {
+    tick: st.clock.tick, pxPerL: k,
+    solids: (st.field.solids ?? []).map((o) => ({
+      id: o.id, class: o.class, cleared: o.clearedAt !== undefined, shape: o.shape,
+      px: { x: width / 2 + (o.shape.x - v.x) * k, y: height / 2 + (o.shape.y - v.y) * k, hx: o.shape.kind === 'capsule' ? o.shape.hx * k : 0, hy: o.shape.kind === 'capsule' ? o.shape.hy * k : 0, r: o.shape.r * k },
+    })),
+  };
+}
+/**
+ * The radius in L the rules stop a ground body of the data's id and form at (the same the rules give it: bodyDef of
+ * src/sim/enemies/bodies.ts for a regular, an elite and a named elite; a giant's and a boss's by the settings the
+ * rules read for them, src/sim/field/solids.ts l.587). Read by name; nothing typed.
+ */
+function groundRadius(id: string, form: string): number {
+  if (form === 'giant') return settingNumber('enemy_giant_body_radius_L');
+  if (form === 'boss') return settingNumber('enemy_boss_body_radius_L');
+  return bodyDef(buildData(), id as Parameters<typeof bodyDef>[1], form as EnemyForm).radius;
 }
 
 /** One picture on the canvas; what the scene's view counted for it. */
@@ -775,8 +938,10 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide); an elite's by how much longer it is drawn. */
   // a regular taller than the room over the feet (the Ogre-Knight, of the Heavy row): by its kept top (top.ts) and a tenth of an L
   const FOOT = 0.82, CLEAR = 0.1;
-  const tall = b.elite ? 0 : ((bodyTopL(b.id, b.forms[0]!) ?? 0) + CLEAR) / FOOT;
-  const grow = b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : Math.max(1, tall);
+  // an elite too: the elite of a Heavy stands over the room its length's share gives it (MEASURED Dec 5, 2026: the
+  // elite Ogre-Knight's head was cut by a cell of 1.29 L, his feet at 0.82 of it)
+  const tall = ((bodyTopL(b.id, b.forms[0]!) ?? 0) + CLEAR) / FOOT;
+  const grow = Math.max(b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : 1, tall);
   const CELL_W = Math.max(1.1 * grow, more.cellWL ?? 0), CELL_H = 1.0 * grow;
   let shapes = 0;
   const w = Math.ceil(moments.length * CELL_W * px), h = Math.ceil(CELL_H * px);
@@ -822,7 +987,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         shapes++;
       },
       picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
-        const t = frame(name);
+        const t = pageFrame(name);
         if (!t) return;
         if (more.noShadow === true && name.includes('shadow')) return;
         if (relay && name.includes('/flash-')) {
@@ -853,7 +1018,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
     };
     const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: (flash ? FLAG.flash : 0) | (m.frozen === true ? FLAG.stunned : 0), ...at } as WorldItem;
     if (m.frozen === true && !frozenOf(item)) throw new Error('the strip asked a frozen body and the painter would not hold it one');
-    (veteran ? b.veteran! : b.real)(item, sink);
+    (veteran ? b.veteran! : b.real)(item, worded(sink));
   });
   app.renderer.render(app.stage);
   const cell = { wL: CELL_W, hL: CELL_H, footL: FOOT * CELL_H };
@@ -1006,7 +1171,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
         },
       } as unknown as WorldSink;
       const body = { kind: 'enemy', id, x: nowX, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: 0 } as WorldItem;
-      (as === 'built' ? painter : codePainter)(body, free);
+      (as === 'built' ? painter : codePainter)(body, worded(free));
       if (ice !== 0) throw new Error('a free body laid ice');
       // `more.thaw.bare`: the body alone on that tick, no item of the thaw after it: what a proof measures the thaw against
       if (room !== null || more.thaw?.bare !== true) thawMarkOf(as === 'built' ? frameInfo : codeFrames)({ ...body, kind: THAWED_ITEM.kind, look: THAWED_ITEM.look, form: THAWED_ITEM.form, x, y, x2: nowX, y2: y, t: thawTick / thawTimes().ticks, flags: (room !== null ? room.reduce : more.thaw?.reduce === true) ? FLAG.reduceMotion : 0 } as WorldItem, free);
@@ -1096,7 +1261,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
     const item = { kind: 'enemy', id, x, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: FLAG.stunned, speed: 0 } as WorldItem;
     if (small && !frozenOf(item)) throw new Error('the page asked a frozen body and the painter would not hold it one');
     const asGame = as === 'built' || as === 'wash';
-    (asGame ? painter : codePainter)(item, sink);
+    (asGame ? painter : codePainter)(item, worded(sink));
     // the scene's `frozen` item right after the body (R78): the ice where the painter has told its box alone
     (asGame ? builtMark : frozenMark)({ ...item, kind: FROZEN_ITEM.kind, look: FROZEN_ITEM.look, form: FROZEN_ITEM.form } as WorldItem, sink);
     const want = asGame && glassBuilt ? 0 : ICE.parts;
@@ -1125,7 +1290,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
       const body = own as { name: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number } | null;
       if (!veiled && body !== null) {
         const name = body.name.replace('/', '/flash-');
-        const shape = frameInfo(name), key = frameInfo(body.name);
+        const shape = pageInfo(name), key = frameInfo(body.name);
         if (!shape || !key) throw new Error(`the sheets hold no shape of ${body.name} for the veil`);
         const veil = iceVeil();
         to.picture(name, body.x, body.y, shape.wL * (body.sx / key.wL), shape.hL * (body.sy / key.hL), body.rot, veil.rgb, veil.alpha * body.alpha, shape.ax, shape.ay);
@@ -1247,7 +1412,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
       row.addChild(g);
     },
     picture: ((name, x, y, sx, sy, rot, tint, alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
-      const t = frame(name) ?? pieceTexture(name);
+      const t = pageFrame(name) ?? pieceTexture(name);
       if (!t) return;
       const s = new Sprite(t);
       s.anchor.set(ax, ay);
@@ -1329,14 +1494,44 @@ function leveredEdge(name: string, share: number): Texture | null {
 }
 
 /**
+ * THE VETERAN RING'S LEVER (the lead's order of Dec 4, 2026, 10:49 PM MT, for Brandon's eye: "A SHEET AND NOTHING BUILT ... three ways
+ * side by side: (1) as built, the gold rim then the bone-white ring; (2) the second ring in the rim's own gold in place of the
+ * bone-white ...; (3) the bone-white ring at half its strength. ... No code of the game moves for it"). THE PAGE'S OWN, NOT BUILT:
+ * `built` the game's own lay; `gold` the ring's light line in the rim's gold (../plan.ts, eliteRim, by name); `half` the light line
+ * mixed half and half with the ring's own dark line, which lies under it (a line at half its strength over its dark, as the pale
+ * line's strength is a share of its coverage: assets-src/<part>/derive.py). The dark lines, the rim and every reach stay the game's.
+ */
+type RingHow = 'built' | 'gold' | 'half';
+/** The colour the veteran ring's light line is laid in under each word of the lever. */
+function ringLightAs(how: RingHow): number {
+  const ring = veteranRing();
+  return how === 'gold' ? eliteRim().goldRgb : how === 'half' ? mixRgb(ring.lightRgb, ring.darkRgb, HALF_UNIT) : ring.lightRgb;
+}
+/** What a sheet of the ring's lever says of the lines, every value the plan's by its name (../plan.ts): the colours, the widths in px, and the light line's colour under each word. */
+function ringLines(): { rim: { goldRgb: number; darkRgb: number; goldPx: number; darkPx: number }; ring: { lightRgb: number; darkRgb: number; lightPx: number; darkPx: number; fromLevel: number }; edgeDarkRgb: number; lightAs: Record<RingHow, number> } {
+  const rim = eliteRim(), ring = veteranRing();
+  return {
+    rim: { goldRgb: rim.goldRgb, darkRgb: rim.darkRgb, goldPx: rim.goldPx, darkPx: rim.darkPx },
+    ring: { lightRgb: ring.lightRgb, darkRgb: ring.darkRgb, lightPx: ring.lightPx, darkPx: ring.darkPx, fromLevel: ring.fromLevel },
+    edgeDarkRgb: edgeAndShadow().darkRgb,
+    lightAs: { built: ringLightAs('built'), gold: ringLightAs('gold'), half: ringLightAs('half') },
+  };
+}
+
+/**
  * LIVING BODIES ON A FLOOR with the outline's lever: each of `bodies` (a painted body of the bodies' painter by its part or id, or a big
  * one of the giants' painter by its look; `x`, `y` in L, `facing`, its `id`) as its own painter lays it free at tick 0, in the order
  * given, at `px` pixels a L. `floor`: a PNG's data address laid about the still's middle, or the words `black`, `white` (a flat ground:
  * a proof reads a still's own coverage from the two). `parts`: which pictures are laid, `s` the contact shadow, `b` the body's own
  * (its keys, an elite's rim), `e` the outline's frames; a measure's stills lay one or two of them. The stills of one list of bodies are
- * of one size whatever the lever and the parts: the room is the list's as built.
+ * of one size whatever the lever and the parts: the room is the list's as built. A body named `veteran` carries the veteran's bit
+ * on its item, as the scene sets it from the land's level of a veteran on; `ring`: the veteran ring's lever (RingHow).
  */
-async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1 }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe'): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[] }> {
+async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1; veteran?: boolean }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe', ring: RingHow = 'built'): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[]; ringLays: number }> {
+  const bit = veteranBit();
+  if (bit === 0 && bodies.some((b) => b.veteran === true)) throw new Error('the world\'s flags carry no veteran bit: no item can say a veteran');
+  const ringLight = veteranRing().lightRgb, ringAs = ringLightAs(ring);
+  let ringLays = 0;
   const painters = bodies.map((b) => {
     const big = BIG_LINES.find((l) => l.look === b.look && l.form === b.form);
     const small = big ? null : BODIES.find((x) => (x.part === b.look || x.id === b.look) && x.forms.includes(b.form)) ?? null;
@@ -1349,10 +1544,12 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
     ...(win.capRow === undefined ? {} : { capRow: win.capRow }),
     add: (_shape: string, x: number, y: number, sx: number, sy: number) => add(x, y, Math.hypot(sx, sy) * HALF_UNIT),
     picture,
+    // the word (worded): a made flash, the lines of an elite's rim and of a veteran's ring, under its flash frame's name
+    shapeOf: (name: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, ax?: number, ay?: number, add?: boolean) => { picture(flashNameOf(name), x, y, sx, sy, rot, colour, alpha, ax, ay, add); },
   } as unknown as WorldSink);
   const itemOf = (n: number, ox: number, oy: number): WorldItem => {
     const b = bodies[n]!;
-    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: 0 } as WorldItem;
+    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: b.veteran === true ? bit : 0 } as WorldItem;
   };
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   const reach = (x: number, y: number, r: number): void => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); };
@@ -1383,22 +1580,26 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
     const edge = name.includes('/edge-'), shadow = name.includes('shadow');
     if (!parts.includes(edge ? 'e' : shadow ? 's' : 'b')) return;
     if (edge && how === 'none') return;
-    const t = edge ? leveredEdge(name, share) : frame(name);
+    const t = edge ? leveredEdge(name, share) : pageFrame(name);
     if (!t) return;
     if (edge) edges++;
+    // THE RING'S LEVER: the veteran ring's light line is the body's white shape laid in the ring's light colour (../regular.ts,
+    // eliteLines): the page lays the same shape at the same place in the colour the lever names, and counts what it laid so
+    const ringLine = name.includes('/flash-') && tint === ringLight;
+    if (ringLine) ringLays++;
     const s = new Sprite(t);
     s.anchor.set(ax, ay);
     s.position.set(x * px, y * px);
     s.scale.set((sx * px) / t.width, (sy * px) / t.height);
     s.rotation = rot;
-    s.tint = tint;
+    s.tint = ringLine ? ringAs : tint;
     s.alpha = alpha;
     row.addChild(s);
     if (!edge && !shadow && !name.includes('/flash-')) frames.push(name);
   }) as WorldSink['picture'];
   for (let n = 0; n < bodies.length; n++) painters[n]!.painter(itemOf(n, at.x, at.y), sinkOf(picture, () => { throw new Error('a free body laid a shape: the outline\'s still lays pictures alone'); }));
   app.renderer.render(app.stage);
-  return { url: alone.toDataURL('image/png'), width: w, height: h, place: { x: at.x * px, y: at.y * px }, edges, frames };
+  return { url: alone.toDataURL('image/png'), width: w, height: h, place: { x: at.x * px, y: at.y * px }, edges, frames, ringLays };
 }
 /** How far a body walks in one tick at its own pace of the plan, in L: its roster's gait (../plan.ts, bodyOfPlan) by the setting speed_<gait>. */
 function thawStepL(id: string, elite: boolean): number {
@@ -1422,7 +1623,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
+  load, floorOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

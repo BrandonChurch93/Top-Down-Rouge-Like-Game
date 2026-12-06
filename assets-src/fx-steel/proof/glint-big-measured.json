@@ -1,0 +1,154 @@
+{
+ "main": "5c604899",
+ "words": {
+  "bigMid": 1.0,
+  "bigSide": 0.6,
+  "bigSideUp": 0.5
+ },
+ "windows": {
+  "wide": [
+   {
+    "tick": 21020,
+    "card": "Giant Hook, inherited giant Swarmer move",
+    "body": "enemy_la1_giant_boar_raider",
+    "groundPx": [
+     809.8,
+     318.3
+    ],
+    "radiusPx": 48,
+    "agoTicks": 3,
+    "lifeTicks": 9,
+    "before": {
+     "changedPx": 933,
+     "boxPx": [
+      51,
+      44
+     ],
+     "middleOverGroundPx": [
+      -0.3,
+      -18.3
+     ]
+    },
+    "after": {
+     "changedPx": 434,
+     "boxPx": [
+      52,
+      40
+     ],
+     "middleOverGroundPx": [
+      2.2,
+      -63.3
+     ],
+     "offWantedPx": 1.0
+    }
+   },
+   {
+    "tick": 22420,
+    "card": "G1",
+    "body": "enemy_la1_giant_boar_raider",
+    "groundPx": [
+     1198.2,
+     693.5
+    ],
+    "radiusPx": 48,
+    "agoTicks": 3,
+    "lifeTicks": 9,
+    "before": {
+     "changedPx": 925,
+     "boxPx": [
+      50,
+      44
+     ],
+     "middleOverGroundPx": [
+      0.8,
+      -18.5
+     ]
+    },
+    "after": {
+     "changedPx": 439,
+     "boxPx": [
+      52,
+      41
+     ],
+     "middleOverGroundPx": [
+      -21.2,
+      -40.0
+     ],
+     "offWantedPx": 1.5
+    }
+   }
+  ],
+  "phoneUpright": [
+   {
+    "tick": 21300,
+    "card": "G1",
+    "body": "enemy_la1_giant_boar_raider",
+    "groundPx": [
+     841.6,
+     670
+    ],
+    "radiusPx": 57.9,
+    "agoTicks": 3,
+    "lifeTicks": 9,
+    "before": {
+     "changedPx": 1345,
+     "boxPx": [
+      61,
+      53
+     ],
+     "middleOverGroundPx": [
+      -1.1,
+      -22.5
+     ]
+    },
+    "after": {
+     "changedPx": 640,
+     "boxPx": [
+      62,
+      49
+     ],
+     "middleOverGroundPx": [
+      -14.6,
+      -43.5
+     ],
+     "offWantedPx": 1.8
+    }
+   },
+   {
+    "tick": 23260,
+    "card": "Giant Hook, inherited giant Swarmer move",
+    "body": "enemy_la1_giant_boar_raider",
+    "groundPx": [
+     369.8,
+     1300.8
+    ],
+    "radiusPx": 57.9,
+    "agoTicks": 3,
+    "lifeTicks": 9,
+    "before": {
+     "changedPx": 1346,
+     "boxPx": [
+      60,
+      53
+     ],
+     "middleOverGroundPx": [
+      1.2,
+      -22.3
+     ]
+    },
+    "after": {
+     "changedPx": 654,
+     "boxPx": [
+      63,
+      49
+     ],
+     "middleOverGroundPx": [
+      30.7,
+      -68.3
+     ],
+     "offWantedPx": 1.8
+    }
+   }
+  ]
+ }
+}

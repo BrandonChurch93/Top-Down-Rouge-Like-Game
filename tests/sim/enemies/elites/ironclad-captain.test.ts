@@ -2,7 +2,10 @@
 // the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
-import { half, prove } from './bed';
+import { isNeutralMarkKind, neutralMarkStrays } from '../../../../src/sim/contract/index';
+import type { NeutralMarkKind } from '../../../../src/sim/contract/index';
+import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import { half, makeEliteBed, prove, start } from './bed';
 
 describe('Ironclad Captain (ENEMIES-elites.md l.32)', () => {
   it('Shield-Wall Rally: a neutral ring, then the link on the regulars it reaches', () => {
@@ -19,6 +22,43 @@ describe('Ironclad Captain (ENEMIES-elites.md l.32)', () => {
         expect(bed.links[0]!.until - seen.laid[0]!.liveAt).toBe(bed.cards.find((c) => c.heading === 'Shield-Wall Rally, Ironclad Captain')!.rally!.ticks);
       },
     });
+  });
+  // The lead's order of Dec 5, 2026, 4:20 AM MT: "the Rally's footprint names its mark 'aura' through the
+  // contract's own field". The plan: "No red danger mark. Broken warm bone-gold circle, radius 3.00 L, expands
+  // ... under all danger marks for 0.90 s" (l.43); "broken bone-gold aura ring locks at 3.00 L" (l.44);
+  // "Bone-gold aura 3.00 L, 0.90 s, buff" (l.568); the base's "None; broken neutral aura"
+  // (ENEMIES-behaviours.md l.784, l.785). The contract (R71, src/sim/contract/types.ts, NEUTRAL_MARK_KINDS):
+  // "'aura': a broken neutral aura about a body (... ENEMIES-elites.md l.568, the Captain's rally aura)"; "a
+  // neutral kind stands only on a hazard that has an effect"; "the maker of a hazard with an effect writes
+  // `mark` with one of these words and the shape that is drawn".
+  it('Shield-Wall Rally: the ring of its tell prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last, on a hazard that hurts nobody (l.43, l.44, l.568; R71)', () => {
+    const heading = 'Shield-Wall Rally, Ironclad Captain';
+    const n = (key: string): number => eliteNumber(heading, key);
+    const AURA: NeutralMarkKind = 'aura';
+    const bed = makeEliteBed('Ironclad Captain');
+    bed.rider(n('reach_L'), 0);
+    bed.regular(half(n('reach_L')), 0);
+    start(bed, heading);
+    const tellAt = bed.state.clock.tick;
+    const rings = bed.hazards();
+    expect(rings).toHaveLength(1);
+    const ring = rings[0]!;
+    // The hazard that never hurts, as it was: the card's ring about his feet, in its tell.
+    expect(ring).toMatchObject({ phase: 'tell', effect: 'none', raw: 0, tellAt });
+    expect(ring.shape).toEqual({ kind: 'circle', x: bed.e.pos.x, y: bed.e.pos.y, r: n('reach_L') });
+    expect(ring.liveAt - tellAt).toBe(bed.ctx.ticks(n('tell_s')));
+    // Its printed footprint: the word, the shape that is drawn (a copy of its own, not the same object), the
+    // tick it shows from.
+    expect(ring.mark).toEqual({ kind: AURA, shape: ring.shape, from: tellAt });
+    expect(ring.mark!.shape).not.toBe(ring.shape);
+    expect(isNeutralMarkKind(ring.mark!.kind)).toBe(true);
+    expect(neutralMarkStrays(ring)).toBe(false);
+    // To the tell's last tick the word and the shape stand as written.
+    bed.step(ring.liveAt - tellAt - 1);
+    expect(bed.state.clock.tick).toBe(ring.liveAt - 1);
+    const last = bed.hazards().find((h) => h.id === ring.id);
+    expect(last?.phase).toBe('tell');
+    expect(last?.mark).toEqual({ kind: AURA, shape: last?.shape, from: tellAt });
   });
   it('Heavy Cleave: a cone at his feet', () => {
     prove({

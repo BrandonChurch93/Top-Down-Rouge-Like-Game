@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, ROUTES_ASKED, SEAM, WINDOWS, answersTaken, chestOwnPress, landLine, landRides, landsPlace, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, routesOf, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
+import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, ROUTES_ASKED, SEAM, WINDOWS, answersTaken, chestOwnPress, landLine, landRides, landsPlace, axesOf, firstLaunchInput, focusFollower, gateLine, gatePairs, gateRecord, keysOf, padScript, riderDir, routesOf, sideArgs, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
 import { Focus } from '../../src/app/inputs/intents';
 import { Stream, hashString } from '../../src/core/rng';
 import { STEER_GRID, firstRideStart } from '../../src/sim/index';
@@ -70,12 +70,22 @@ describe('a rider\'s replay as a tape', () => {
 });
 
 describe('the windows, the inputs and the seam', () => {
-  it('reads the three windows from the config and the plan\'s reference shapes', () => {
+  it('rides every judged window of the config, the sideways phone with them (the lead\'s ruling of Dec 4, 2026, 9:53 PM MT)', () => {
+    // config/showcase.json, windows: each judged window is an entry with a width and a height; its note is none.
+    const judged = Object.entries(showcase.windows as unknown as Record<string, unknown>).filter(([, w]) => typeof w === 'object' && w !== null).map(([name]) => name);
+    expect(WINDOWS).toEqual(judged);
+    expect(WINDOWS).toContain('phoneSideways');
+    expect(gatePairs().length).toBe(judged.length * INPUTS.length);
+  });
+
+  it('reads its windows from the config and the plan\'s reference shapes', () => {
     const specs = windowSpecs();
     expect(specs.map((w) => w.name)).toEqual(WINDOWS);
     const sizes = showcase.windows as unknown as Record<string, { width: number; height: number }>;
     for (const w of specs) expect({ width: w.width, height: w.height }).toEqual({ width: sizes[w.name]!.width, height: sizes[w.name]!.height });
-    expect(specs.map((w) => w.touch)).toEqual([false, true, true]);
+    const shapes = JSON.parse(readFileSync(join(ROOT, 'src/scenes/test/plan-values.json'), 'utf8')).windows as Record<string, { touch: boolean }>;
+    expect(specs.map((w) => w.touch)).toEqual(WINDOWS.map((name) => shapes[name]!.touch === true));
+    expect(specs.some((w) => w.touch) && specs.some((w) => !w.touch)).toBe(true);
     expect(() => windowSpecs(['no-such-window'])).toThrow(/no window/);
   });
 
@@ -136,6 +146,26 @@ describe('the gate of a phase (--gate N)', () => {
     expect(pairs.length).toBe(WINDOWS.length * INPUTS.length);
     expect(new Set(pairs).size).toBe(pairs.length);
     for (const w of WINDOWS) for (const i of INPUTS) expect(pairs).toContain(`${w}-${i}`);
+  });
+
+  it('gives a window\'s run side by side every option as it was given, its own window and its own file of lines', () => {
+    const given = { _: [], gate: GATE_PHASES[1]!, 'side-by-side': true, windows: WINDOWS.join(','), json: 'elsewhere.json', seeds: '0,1', gpu: true };
+    for (const window of WINDOWS) {
+      expect(sideArgs(given, window)).toEqual(['--gate', GATE_PHASES[1], '--seeds', '0,1', '--gpu', '--windows', window, '--json', `${OUT}/playproof-${window}.json`]);
+    }
+    // A run's own folder for the rider it bundles: no two runs side by side write one file.
+    expect(riderDir(1)).not.toBe(riderDir(2));
+    expect(riderDir(1).startsWith(`${OUT}/`)).toBe(true);
+  });
+
+  it('says the gate\'s line from the record alone: the word, the pairs passed of the pairs owed, the two times', () => {
+    const names = gatePairs();
+    const rec = { phase: GATE_PHASES[1]!, pass: true, notGreen: false, pairs: names.map((pair) => ({ pair, pass: true })), notPassed: [], missing: [], pastTime: [], distMovedDuringTheProof: false, commit: 'c'.repeat(40), dirty: false, dirtyPaths: 0, dist: { files: 1, bytes: 1, sha256: 'd'.repeat(64) }, wallMs: 2000 };
+    expect(gateLine(rec, gateRecord(rec.phase), 1000)).toBe(`playproof: GATE ${rec.phase} PASS  ${names.length} of ${names.length} pairs passed; commit ${'c'.repeat(8)}, dist 1 files, sum ${'d'.repeat(16)}; this run 1 s, the record 2 s; record: ${gateRecord(rec.phase)}`);
+    const red = gateLine({ ...rec, pass: false, pairs: rec.pairs.slice(1).map((p, n) => (n === 0 ? { ...p, pass: false } : p)), notPassed: [names[1]!], missing: [names[0]!] }, gateRecord(rec.phase), 1000);
+    expect(red).toContain(`GATE ${rec.phase} FAIL  ${names.length - 2} of ${names.length} pairs passed; not played: ${names[0]}; not passed: ${names[1]}`);
+    const late = gateLine({ ...rec, pass: false, notGreen: true, pastTime: ['the whole took its time'], command: 'the command' }, gateRecord(rec.phase), 1000);
+    expect(late).toContain(`GATE ${rec.phase} NOT GREEN  ${names.length} of ${names.length} pairs passed; past its time: the whole took its time; run: the command`);
   });
 
   it('keeps one record a phase beside the stills', () => {

@@ -1,6 +1,366 @@
+## A MARKER STANDS ON NO PART AT THE WINDOW'S FOOT (the lead's order of Dec 5, 10:43 AM MT, a fault of the first ten minutes), ONE child over the element child 14d5dfc0: branch agent/screens-marker-foot
+
+src/data/MANIFEST.json DOES NOT MOVE (MEASURED: `git diff --stat 14d5dfc0 HEAD -- src/data/MANIFEST.json src/ui/layouts src/data/ui assets-src/ui-kit`: nothing). No layout, kit part or style moves: nothing for the sheets' painter.
+
+THE FAULT (FOUND by the capture builder on main 1fe21cdc, the iPad at 5:00; READ by the lead; MEASURED red here): `clearOfHud` of src/ui/edge-marker.ts cleared a marker only of the parts pinned to the window's top (`TOP_PINS`). The first boss's lesson is pinned `bottom` on the computer, the iPad and the sideways phone, and `top` on the upright phone: on the three wide shapes a marker pinned on the bottom border under the plate lay over its words.
+
+RED FIRST: 0dfbb032d, tests/ui/marker-foot.test.ts: the lesson as its two files of the first boss compose it (teach_first_boss, teach_first_boss_alt) in the four windows of config/showcase.json, a ride begun by the game's own door, a marker of each of the five kinds the app lays (the boss's marker, an attack's chevron, an elite's arrow, a chest's arrow, a going cue) made by the module's own `place` at EVERY place along the four sides of the border a window's pixel apart, then `clearOfHud`. MEASURED on the red commit: 6 of 10 red, the two moments on the computer, the iPad and the sideways phone ("the boss's marker on the bottom side at 448, 1040: its box [420,984,56,56] lies over the plate [476,1027,969,53]"); the upright phone green (its plate is pinned top and was cleared before).
+
+THE CURE: 390a121db, src/ui/edge-marker.ts alone. `FOOT_PINS` (span_bottom, bottom, bottom_left, bottom_right); after the passes of the top, a pass over the shown parts of the foot: a marker whose box lies over one goes UP to the part's top less the inset less its own height, nowhere sideways; the part does not move. The same ending as the top's passes (one more pass than parts).
+
+PICK (1, marked in src/ui/edge-marker.ts over `clearOfHud`; A LINE FOR work/PICKS.md, which is the lead's): "The inset a marker keeps over a part pinned to the window's foot is `edge_marker_inset_below_top_hud_L`, the one the plan keeps under the top strip, read by name: game-plan/BALANCE-feel.md l.405 names an inset under the top strip and from the left, right and bottom edges and none over a part of the foot (the lead's ruling of Dec 5, 10:43 AM MT). Easiest to undo: one name in `clearOfHud`."
+
+MEASURED BY THE TEST (its own lines, after the cure):
+- computer (wide), teach_first_boss: 5,440 places a kind; 5,125 boxes over the plate before, 5,125 moved over it; 0 of the moved on the knight, 0 on a part of the top, 0 from the left or right side; 0 pairs of markers meet after a move that did not meet before. (_alt: 5,120 and 5,120, the rest the same.)
+- iPad: 6,412 places a kind; 6,898 over before, 6,898 moved; 0 on the knight, 0 on the top, 0 new pairs. (_alt: 6,888.)
+- sideways phone: 6,764 places a kind; 8,337 over before, 8,337 moved; 0 on the knight, 0 on the top; 125,685 pairs of markers meet after a move that did not meet before (_alt: 114,660), of 33,820 markers laid a pixel apart: see ANOTHER MARKER. (_alt: 8,322 moved.)
+- upright phone: the plate pinned top; 2,458 boxes over it before the clearing, 0 after (the top's passes, as before); nothing moved by the foot's pass.
+- Each moved marker keeps its place sideways, its foot stands at the plate's top less the inset (to 6 digits), and it stays in the window (asserted).
+
+EVERY OTHER PART PINNED TO THE FOOT OR THE SIDES OVER THE LIVE FIELD (READ in the files of the seven live screens: hud, boss_bar, boss_warning, teach_captions, post_revive, found_banner, land_rules; four families, three Text sizes; and MEASURED by the test's third case at the first Text size):
+- FOOT: the lesson of the first boss alone (run.teach.first_boss and its _alt: plate and words), on the computer, the iPad and the sideways phone. Cleared now. No other part of any live screen is pinned to the foot.
+- THE MIDDLE (`centre`): the ride's first lesson on the computer and the iPad (the phones pin it top). MEASURED: of the markers at every place of the border (27,200 on the computer, 32,060 on the iPad) 0 lie over it in any of its moments: it stands clear of the border. Asserted, so a later layout that reaches the border goes red.
+- THE SIDES (`right`): only the composed SAMPLES of the markers themselves ("boss edge marker, right", "chest edge marker, right"), which the app replaces with its own; no part.
+- THE TOUCH RING: NOT DRAWN. READ: src/app/inputs/touch.ts and src/app/game.ts l.225, l.369, l.657 to l.660, l.794: the stick is the finger's reading alone (floating, where the finger lands under `stickZoneTop`); no element of it is laid or painted (NOT FOUND in src/ui/paint.ts or game.ts). Nothing for a marker to lie on.
+- TOOLS: none on the live field (the HUD's Pause is pinned top and was cleared before).
+- THE KNIGHT: MEASURED 0 moved markers on the knight's picture in every window (the knight at the ride's first step, the middle of the view; asserted). The row a moved marker stands in is over the plate's top, not the middle.
+- ANOTHER MARKER: MEASURED: on the computer and the iPad 0 pairs of markers meet after a move that did not meet before it. ON THE SIDEWAYS PHONE THEY CAN: 125,685 such pairs among the 33,820 markers laid a pixel apart (114,660 in the _alt moment); none of the moved stood on the left or right side. WHICH pairs they are is UNKNOWN: not read (no time before the cut; a line of the test says the count, not the kinds). NOT CURED: the plan and the ruling keep a marker off a PART; no rule of the plan keeps a marker off a marker (two markers a pixel apart on one side meet before any move). First of my rows after the cut: read the pairs, say them, and take the lead's word on whether one is a fault.
+
+NOT CLEARED, said plainly: a part pinned to the middle or to a side. The cure clears the top (as before) and the foot.
+
+MEASURED ON the cure's tree (the sha handed in adds this report alone; `git diff --stat` between them names work/reports/screens_app_builder.md only):
+- `npx tsc --noEmit` exit 0.
+- tests/ui/marker-foot.test.ts with the markers' own files (boss-marker-box, edge-marker-inside, edge-marker, guide-markers, withdraw-cue): Test Files 6 passed (6); Tests 107 passed; 22.88 s.
+- tests/ui and tests/app whole, niced, alone (11:32:50 to 11:41:28 AM MT; beside it only this report's draft under /tmp and reads): Test Files 216 passed (216); Tests 2518 passed (2518); exit 0; 512.47 s.
+- NOT RUN on this child: the whole `npm test`, the rest of the quick list (tests/packs, doorways, capture, world, engine-math, no-clock), `npm run build`, hostcheck, the page cases. It is one file of src/ui (edge-marker.ts, `clearOfHud`) over 14d5dfc0, whose whole run stands below. The lead's order: "ONE child over 14d5dfc0 with tsc 0 and your folders tests green".
+
+NOT DONE: no still before and after (the capture builder's still is the before; a sheet rides T49 with the second child's). The whole `npm test` and the page cases were not run on this child: its whole run is the element child's (below), one file of src/ui later.
+
+THE ELEMENT CHILD'S WHOLE RUN, 14d5dfc0, ALONE (9:56:54 AM to 11:31:34 AM MT; beside it only reads, drafts under /tmp, mails and `gh api` reads: no test, build, tsc or checkout):
+- `npm test`: Test Files 1288 passed (1288); Tests 21087 passed, 0 failed, 6 expected fail, 89 skipped, 16 todo (21198); exit 0; 3721.58 s (9:56:54 to 10:58:56 AM MT).
+- `npm run build` exit 0 (0 paths not relative, 0 outside addresses that could be loaded).
+- `npm run hostcheck -- --no-build`, its own last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- THE WHOLE PAGE CHECK, `node tests/app/page-check.mjs only=<case>`, 20 cases one at a time: 19 green, each exit 0 with every line PASS and 0 FAIL: live 40 lines (41 s), fresh 3 (16 s), bar 7 (9 s), menus 5 (15 s), map 32 (97 s), teach 33 (71 s), fights 140 (267 s), landrule 180 (158 s), mouse 50 (51 s), face 50 (59 s), refused 27 (26 s), list 2 (6 s), devices 11 (13 s), locks 12 (13 s), save 12 (20 s), review 22 (84 s), turn 2 (12 s), net 36 (376 s), taps 19 (40 s).
+- THE ONE RED FILE, NAMED AND EXPLAINED: page case `fault`. Its first 11 lines PASS (the computer: Enter, Escape, a click whole; a tap's first two); then NO LINE from 11:13:48 to 11:22:16 AM MT: the case stood in Playwright's own `page.touchscreen.tap` (tests/app/page-check.mjs l.2047), which neither came back nor timed out. STOPPED BY ME at 11:22:16 (kill of that one node process; exit 1, 550 s, its last words "touchscreen.tap: Target page, context or browser has been closed"), so the 7 cases after it could run; the stop is the one thing done to the run. No FAIL line was written. By the rule (a time-limit red is run again alone on the same tree before it is called red) it was RUN AGAIN ALONE on the same dist (the whole run's build of 14d5dfc0; no build since): begun 11:41:28 AM MT after the folders' run; AT 11:46:33 AM: 66 lines PASS, 0 FAIL, the computer whole (its tap's three lines among them: past the place it hung) and it runs still (84 lines are its whole: 4 windows, 7 inputs, 3 lines each). Beside it: this commit and this report (git alone; no test, build or tsc). ITS LAST LINE COMES TO THE LEAD IN ONE MAIL LINE and stands here in the next rev. So: the hang is NOT SHOWN to be the tree's; the cause in Playwright or the browser is UNKNOWN, seen once.
+- Free space at the run's end 3.3G of 25G. The 10:08 to 10:10 AM hole of the shared disk: no ENOSPC and no file not written in the log (MEASURED: `rg "ENOSPC|No space" out/work/npmtest.log out/work/build.log`: nothing).
+
+ONE ROW FOR THE PHASE 3 LOOK LIST (the lead's word of 10:05 AM, nothing built): a weapon's element tag on a card is one grey for every element; whether it wears its element's colour is a look question for the sample.
+
+## A WEAPON'S CARD SHOWS ITS ELEMENT (the lead's order of Dec 5, 9:24 AM MT, a fault of the first ten minutes), a child of its own over the touch lists (8bf8363c): branch agent/screens-card-element
+
+src/data/MANIFEST.json DOES NOT MOVE (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json src/ui/layouts src/data/ui assets-src/ui-kit`: nothing). No layout, kit part or style moves: nothing for the sheets' painter.
+
+THE FAULT (READ, then MEASURED red): src/ui/binders/level_up.ts bound a card's name, picture, rank, lines and foot, and left the head's pill as the PLACE's sample had it: the sample's word where the place's sample was a weapon (hidden by an older line), none where it was a relic. So a weapon's card never showed the element the rules hold for it.
+
+RED FIRST: e82e789c9, tests/app/card-element.test.ts, 12 of 13 red ("0 pills of an element"): every weapon of the data in every place of every hand's file (5 moments, 4 families, 3 Text sizes) shows `card.element.<element>` of `factsOf(id).element`; a relic and a Supplies card show none; the pill crosses no line of its head; the head keeps the file's own form. No item, word, size or place is typed in it.
+
+THE CURE: 57dcdf34c. The binder reads the element FROM THE SAME PLACE THE RULES READ IT: `factsOf` of src/sim/weapons/recipes.ts (the door the weapons' own module reads; no layering rule forbids it: src/ui already reads src/sim for the cards; no second copy of the table). `layElement` lays the head by what the card IS, not by what the place's sample was, in the two forms the composed files hold (read from the file's own cards, `CardForm.heads`): UNDER the name on the iPad and the computer (name, pill, rank words, pips; the head's middle kept, as RULES.md l.97, P2C-33), BESIDE the name on the phones (the name as wide as the pill leaves it). The pill is the file's own `pill.pale` with its style: no new form.
+
+A SECOND FAULT, SEEN on the iPad's still of the first cure and cured in the same child: `Knight's Lance` takes two lines on the iPad at 100% (the card's own form: RULES.md l.25, point 12; l.86, "a name that does not hold on one line takes two"), the place's sample name had one, and the pill lay on the name's second line (before the cure the empty pill's room hid it). RED: bccb9233f, 3 of 13 (computer at 100%, iPad at 100% and 125%: "the name takes 2 lines, 60 high, in a box 30 high"). CURE: 611be8924: where the pill stands under the name the name's box is as high as the lines the card's own name takes (the faces' own widths, src/ui/own-words.ts `needOf`, G3's seam; the page lays the screen again when the table comes, src/app/game.ts l.461), the head's middle kept.
+
+THE TWO HEIGHTS THAT REMAIN (READ: research/round7/compose/look/level_up/RULES.md and the files; SEEN on the sheet): THE COMPOSED LAYOUTS' OWN, not a fault. (1) A weapon's head holds four lines (name, element, rank words, pips), a relic's three (name, rank words, pips): l.87 point 10 and l.107 point 30 give the element to a weapon alone; both heads are centred in one head's room and the cards' rules stand level (l.97, P2C-33; computer: weapon's name at y 26.5, relic's at 46, head's middle 98 in both). (2) On the phones each row is as high as its own card needs ("the cards hug their words", l.85, correction 14 (b)). What WAS a fault is cured: the head stayed the place's sample's, so a weapon in a relic's place stood at the relic's height with no pill, and a relic in a weapon's place kept the pill's empty room.
+
+THE SHEET: /tmp/element/element-on-card--main-5c604899.jpg (mailed, not committed; 1,618,442 B; bodies of main 5c604899): the first hand of a first ride by the game's own road (Title, Ride, the ride's own steps to its first Level Up) through `window.showcase.gamePng()`, four windows at 100%, before (the binder of e82e789c9) and after, and the heads of a weapon's card and the relic's side by side. Made by /tmp/element/sheet.mjs, which PROVES each pair differs before it writes. MEASURED, the same hand [knight_lance, blight_curse, relic_trolls_heart] in every pair: wide 6,284 points differ, box [501,499,568,36] of 1920x1080; ipad 32,931, box [332,742,924,166] of 2048x1536; phoneUpright 16,555, box [890,758,154,568] of 1179x2556; phoneSideways 16,572, box [890,264,154,417] of 2556x1179.
+
+MEASURED ON 611be8924 (the sha handed in holds one comment more, the PICK's mark, and this report: `npx tsc --noEmit` 0 and card-element 13 of 13 run again on it):
+- `npx tsc --noEmit` exit 0.
+- tests/ui and tests/app whole, niced, alone (9:36 to 9:44 AM MT): Test Files 207 passed (207); Tests 2366 passed; exit 0; 478 s.
+- the rest of the quick list (tests/packs, doorways, capture, world, engine-math, no-clock), niced, alone: Test Files 186 passed (186); Tests 3201 passed, 2 expected fail, 32 skipped; exit 0; 252 s.
+- `npm run build` exit 0 (0 outside addresses); `npm run hostcheck -- --no-build`: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- NOT RUN: the whole `npm test` and the page cases (the lead's order: tests/ui whole and tsc for this child; the whole run is the union's, after T47's landing mail). Free space 3.6G.
+
+PICK (1, marked): src/ui/binders/level_up.ts `pillWidth`: the composed files draw two of the six words on a pill (Steel and Holy); the width of the other four is the file's pill of the word nearest in length, a letter's share wider or narrower by each letter (the stand-in face's share). Easiest to undo: one function.
+
+THE SAME HIDING ON THE OTHER SCREENS THAT SHOW A WEAPON (READ, nothing built):
+- Chest's cards (chest, 96 files): NOT FOUND: no file holds an element's key or a pale pill; nothing is hidden, the composed cards ask none.
+- Evolution reveal (48 files) and Fusion reveal (48): NOT FOUND, the same.
+- Evolve or Fuse choice (36 files): NOT FOUND: its only badge is the kind (Evolve, Fuse).
+- Pause (24 files): NOT FOUND: its rows hold name, rank, damage, partner line; no element's place.
+- Results' rows (victory, defeat): NOT FOUND: no element's place; a mutation line's row is named by its element's word (src/ui/words.ts l.88, a PICK marked there).
+- Armoury: SHOWN, not hidden, but by a SECOND READER: src/ui/binders/codex_armoury.ts l.123 reads the element from the plan's table (`planTable('GAME-PLAN-systems')`), not from `factsOf`: the page and the rules could differ there. My pick: it moves to `factsOf` with the hand's second child; not built without the lead's word.
+- Banish confirm: the same binder, cured by the same lines (`bindBanish` hands the file's cards to the form); tests/ui is green over it, the element on its card is NOT asserted by a test of its own.
+- HUD: src/ui/bind.ts l.160 to l.162 hides every slot's ready frame and star always (told at 9:41; ruled at 9:46 to the door `slotReady`).
+
+NOT DONE: the tags Mutation and Evolve Ready and the mount's line (the second child, on the cards builder's door, ruled 9:46 AM MT); the Armoury's reader; a test of the Banish confirm's pill.
+
+## A FINGER ON A CONTROL INSIDE A LIST THAT SCROLLS ACTS AT THE LIFT AND DRAGS THE LIST ONCE IT LEAVES ITS LANDING (the lead's order of 4:14 AM MT, ruled 4:45 AM MT), a rev of its own over the layouts rev b7d0a527, FOR T48. Dec 5, 2026, 8:20 AM MT
+
+src/data/MANIFEST.json DOES NOT MOVE (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json`: nothing). No file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit/ moves: nothing for the sheets' painter. The sha holds main 5c604899 by the layouts rev's merge; T47's landed main is merged into it when the lead names it.
+
+THE FAULT A PLAYER MET (the lead's words): "on the upright phone the World Map is a list of three lands in view; a finger set down ON a plaque picks that land at once and does not drag the list". READ: src/app/game.ts `onPointerDown` asked the control under the point before the list, for a finger as for a mouse, and acted at the press.
+
+WHAT IS BUILT.
+- src/app/inputs/tap.ts (new): `TapWatch`, one finger's press on a control of a list, held back: `begin`, `stays` (the finger still rests where it landed: the press waits and nothing moves; once it has left, the press is dropped for good), `lift` (the press to act now, once), `drop`.
+- src/app/inputs/touch.ts: `TouchStick.rests(dx, dy)`: a finger this far from where it landed is inside the stick's dead zone. `steer()` reads the same line, so the stick's dead zone and the tap's are one reading (the lean, the stick's reach, the settings `touch_stick_deadzone` and `touch_stick_sensitivity`); no number typed. The stick steers as it did (tests/app/inputs.test.ts, in the whole run).
+- src/app/game.ts: `onPointerDown`: a pointer that is no mouse, on a control whose list (`Control.list`) can move (`keptUnder(...).over > 0`): the press waits and the list under the finger is the finger's to drag; nothing acts. `onPointerMove`: while the finger rests, nothing moves; once it has left its landing the list goes with it by the whole way from the landing (the land under the finger stays under it). `onPointerUp`: a `pointerup` of a press that waited acts on the control under the landing if it is still the one pressed and the screen and its moment are the ones that stood at the press; a `pointercancel` picks nothing. `letGo` (focus lost, the page hidden) drops the press.
+- NOTHING CHANGES with a mouse (the bar, the press at the press), on a control of no list, and on a control of a list that is whole in its window (the iPad's World Map at the first Text size: MEASURED below).
+
+THE THRESHOLD (the lead's ruling of 4:45 AM: "a finger that moves farther than the stick's dead zone drags, less is a tap; the named setting, no number typed"): the stick's dead zone as the stick counts it, in the canvas's pixels: `touch_stick_deadzone` of the stick's reach (the radius of the size the player's `touch_stick_size` names, times the layout's scale and the window's device pixels, over `touch_stick_sensitivity`). It follows the player's stick size and sensitivity as the stick's own dead zone does. NO PICK of mine in it; ONE READING TO NAME: at the dead zone's very edge the stick steers (`len < deadzone` is the rest), so a finger AT the edge has left its tap, as the stick has begun to steer there.
+
+RED FIRST: 0edc3a3a, the page case `taps` on the layouts rev's dist: exit 1, 8 FAIL, 11 PASS (on the two phones the land picked at the press; the list not dragged; the trembling finger and the touch taken away both picked at the press).
+
+MEASURED ON 634d6bed (the sha handed in less this report's commit, which moves no code):
+- BEFORE THE WHOLE RUN: `npx tsc --noEmit` exit 0; tests/app/tap.test.ts 5 of 5 and tests/app/inputs.test.ts 21 of 21; the page cases on the cure, each alone, exit 0: taps 19 PASS, mouse 50, refused 27, devices 11, bar 7, map 32.
+- THE WHOLE RUN, niced, 6:35:46 AM MT on: `npm test` exit 0: Test Files 1233 passed (1233), 0 failed; Tests 20366 passed, 0 failed, 6 expected fail, 78 skipped, 17 todo (20467); 3935.96 s. `npm run build` exit 0. `npm run hostcheck -- --no-build`, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- THE PAGE CASES of that run, one after the other, every one exit 0 and 0 FAIL, 712 PASS in 1282 s: live 40 (39 s), fresh 3 (16 s), bar 7 (8 s), menus 5 (15 s), map 32 (95 s), teach 33 (68 s), fights 140 (258 s), landrule 180 (152 s), mouse 50 (50 s), face 50 (59 s), refused 27 (27 s), list 2 (6 s), fault 84 (346 s), devices 11 (13 s), locks 12 (13 s), save 12 (19 s), review 22 (86 s), turn 2 (12 s).
+- THE RUN WAS ALONE UP TO THERE: beside it only reads of files, drafts in /tmp, short mails and reads of other heads over the net (gh api); no test, no build, no edit of the tree.
+- STOPPED BY HAND at 8:04:20 AM MT, inside the case `net`, for the edge marker's cure the lead ordered before all else (11f202f2, on another branch; its own tests and build ran on this machine from 8:05 to 8:12). The two cases that had not ended were run again alone after it on this sha, on a dist built anew from it (`npm run build` exit 0), 8:13 to 8:20 AM MT: net exit 0, 36 PASS, 0 FAIL, 384 s; taps exit 0, 19 PASS, 0 FAIL, 42 s. So the twenty cases: 767 PASS, 0 FAIL; the last two not in the same sitting as the eighteen, said here.
+- NO RED FILE. The run is on main 5c604899's rides (before T47's join): no file that reads a stored ride was red.
+- Free space: 3.8G.
+
+WHICH SCREENS THIS REACHES (READ from the layouts, the entry of 5:56 AM below, point 7): every screen with a list longer than its box in the window it stands in: 24 on the upright phone at the first Text size (the World Map, the Land's view, Loadout, Upgrades, the Store, the Outfitter, the Stable, Settings, Remap keys, the three Codex tabs, PAUSE, Victory, Defeat, the save's notices, the Resume panel and the confirms), more at the larger sizes. On each a finger's press on a row, a button or a slider of the list acts at the lift. NOT MEASURED on a page but on the World Map of the two phones; the rule is one line for all (`Control.list` and the list's reach).
+
+NOT DONE / NOT MEASURED:
+1. A press that waits shows no pressed look while the finger is down (the focus is not moved at the press; the ring is not drawn for a pointer anyway). None was drawn before either.
+2. A slider inside a list that scrolls (Settings on the phones) is set at the lift where the finger landed ("tap its groove", GAME-PLAN-settings.md l.297); a finger drawn along its groove drags the list if the list moves that way and sets nothing. Dragging a slider's knob by a finger was not built before this rev and is not built by it.
+3. A second finger set down while the first waits: the first's press is replaced by the second's (one press waits at a time). Not measured on a page.
+4. The flick (a list that goes on after the finger lifts) is not built; the plan names none.
+## EVERY SIDE OF AN EDGE MARKER'S BOX LIES INSIDE THE HUD-SAFE RECTANGLE (the lead's order of 8:01 and 8:03 AM MT; the red that held T47's landing), ONE commit, parent the join 11bc7acd. Dec 5, 2026, 8:12 AM MT
+
+src/data/MANIFEST.json DOES NOT MOVE (the commit holds src/ui/edge-marker.ts, tests/ui/edge-marker-inside.test.ts and this report). No file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit/ moves: nothing for the sheets' painter.
+
+THE FAULT (found by the lords' builder, 7:55 AM MT, on the join's upright phone, the whole ride of a lord, ticks 81196 to 81198: the boss's marker of the top side over the rectangle's right side by 1.22, 5.90 and 10.57 px; his figures). READ: src/ui/edge-marker.ts `place()`, the one door every marker is laid by, centred the box on the pinned point along the border; `pinOnBorder` holds the POINT inside the rectangle and nothing held the BOX. Latent on main; no commit of this round touches the file.
+
+RED FIRST, MEASURED on the join with the test alone and the door as it stood (`npx vitest run tests/ui/edge-marker-inside.test.ts`): 6 of 7 clauses red. Each of the five kinds: 64 of 96 places hang over the rectangle (four windows, four sides, the two corners of each side, the point pinned at the corner, at a quarter and at half the marker's size from it: at the corner and at a quarter it hangs, at half it does not); the five kinds together 320 of 480. The boss's own door on a made scene (a giant beyond each side near each corner): 64 of 96. On the upright phone the top marker pinned at the right corner hung over the right side by 48.00 px, at a quarter by 24.00 px (the test's own print). The red was measured, not committed: the order is one commit.
+
+THE CURE: `place()` takes the rectangle the point was pinned on and holds the box inside it along the border: on a top or bottom side the box's left stands between the rectangle's left and its right less the marker's width; on a left or right side the top the same way. Away from the corners nothing moves (a clause holds a marker at the middle of each side centred on its point). The four callers (the boss's marker, the guide markers, the chevrons, the withdrawal cues) each hand it the rectangle they pinned by. A rectangle shorter than a marker (no window of the plan) keeps the marker in its middle. THE POINTING TIP: the look has none aimed at a point; the guide arrow is turned to its SIDE by quarter turns (the composed marker of the top, hud/hud_guide_arrows_off) and is as it was.
+
+IS THE HOLD RIGHT FOR EACH (the lead's point 3)? None must hang over; each is held by a clause of its own in the new test, with its own composed form, its own parts and its own pointing:
+- the guide arrow to an elite and the chest's plate: YES. game-plan/BALANCE-feel.md l.405 names them in the rule's own sentence: "Any tracked boss, Runner, Runner exit gate, off-screen cued attack lane, chest, or elite whose centre lies outside this HUD-safe rectangle pins its marker cleanly along that border". The chest's plate is not square and lies along the way it points: held with its turned box.
+- the attack-entry chevron: YES. The same line ("off-screen cued attack lane") and l.105 ("an always-on HUD-safe attack-entry chevron"): HUD-safe is the plan's own word for it. ONE THING TO KNOW: a lane that comes in nearer a corner than half a chevron now has its chevron up to half a chevron beside the lane's own line (48 px at most on the upright phone), inside the rectangle, not on the line and over the side.
+- the withdrawal cue: YES. It is the elite's marker at the place the elite left by (LEAD-RULINGS.md l.109, LR83; `leavingPin`: "inside the HUD-safe rectangle"), under the same l.405.
+
+MEASURED ON THE COMMIT'S TREE (8:05 to 8:12 AM MT, one after the other, nothing beside them):
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/ui` (whole): Test Files 152 passed (152), 0 failed; Tests 1727 passed (1727), 0 failed; 399.96 s. The new file in it: 7 of 7.
+- `npm run build`: exit 0.
+- Free space: 3.6 GB.
+
+NOT RUN: the whole `npm test`, hostcheck, the page cases (the order names tests/ui whole, tsc and build). The lords' builder rides LORD_RIDE=all on the sha.
+NOT DONE: `clearOfHud` (a marker moved down under a part of the HUD it lies over) is as it was: it moves a box down and never sideways; whether a box so moved can pass the rectangle's bottom was not measured here. No PICK.
+
+THE TOUCH LISTS' WHOLE RUN (634d6bed) was stopped by hand at 8:04 AM MT for this cure, as ordered: `npm test` (1233 files passed, 0 failed), build 0, hostcheck PASS and seventeen page cases, all exit 0, had ended; the cases `net` and `taps` had not. They are run again alone and the hand-in follows.
+
+## THE LAYOUTS REV MERGED WITH T46'S LANDED MAIN 5c604899, ONE sha FOR T47 (the lead's order of 6:08 AM MT). Dec 5, 2026, 6:29 AM MT
+
+src/data/MANIFEST.json DOES NOT MOVE over main (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json`: nothing). The merge is 49dfde27 (parents 1fc7f43d, the hand-in below, and main 5c6048991dc6201c6fff1fdd63265e876e0c529c), clean, no file of mine touched by hand; over main the sha holds nine files: src/app/core.ts, src/app/forms.ts, src/app/game.ts, src/ui/flow.ts, src/ui/layouts.ts, src/ui/window-rule.ts, tests/app/forms.test.ts, tests/app/page-check.mjs and this report. No layout file moves.
+
+MEASURED ON THE MERGE, one after the other, nothing beside them on my machine but reads of files and one short mail (6:09 to 6:28 AM MT):
+- `npx tsc --noEmit`: exit 0.
+- `npm run build`: exit 0. `npm run hostcheck -- --no-build`, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- the page case `net`, alone: exit 0, 36 PASS, 0 FAIL, 383 s. The case `turn`, alone: exit 0, all passed, 11 s.
+- the quick list (tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts): Test Files 391 passed (391), 0 failed; Tests 5549 passed, 0 failed, 2 expected fail, 32 skipped (5583); 760.69 s.
+- NOT RUN ON THE MERGE: the whole `npm test` and the other eighteen page cases. The whole run alone stands on 31375538 (the entry below: 1204 files, 19754 passed, 0 failed; nineteen cases 748 PASS); the merge brings main's files alone, and main's own whole run is the lords builder's (the lead's mail of 6:08 AM, STATED).
+- Free space: 4.1 GB.
+
+THE FILES BEFORE THE FIRST STEP ON THIS MAIN (the case `net` on the merge; T46 moved the land's and the ride's own files, the cure's part is as it was):
+
+| window | layouts of the family | their bytes | all files | all bytes |
+|---|---|---|---|---|
+| wide (computer) | 104 | 1,533,029 | 159 | 26,833,079 |
+| ipad | 109 | 1,536,691 | 164 | 26,836,741 |
+| phoneUpright | 109 | 1,438,201 | 164 | 26,738,251 |
+| phoneSideways | 111 | 1,457,262 | 167 | 30,436,740 |
+
+The sideways phone's count holds one picture more than the others' (one file of 3,679,428 B by the difference: 55 files that are no layouts and no table against 54): the edge of the count named in the entry below, a file that had answered when the first step was read; STATED, not measured by name.
+
+NOT DONE: O1407. Its row is not in work/OWED.md of this main (MEASURED: `git grep -n O1407 origin/main -- work/`: nothing; the file there is OWED rev 122); it rides OWED 126 (59b02287, T47). I read it at T47's landing and it comes in the sha after. The touch lists (red 0edc3a3a, the cure over it, on agent/screens-touch-lists, the case `taps` 19 PASS on the cure) ride T48 after their whole run; R132 after them over dcd421b1 on this main; the review door's line on Level Select (the lead's order of 6:25 AM) off T47's landed main.
+
+## THE LAYOUTS A RIDE CAN SHOW ARE HELD BEFORE ITS FIRST STEP (O1392), a sha of its own over the turn fix 5ace6c3c, FOR T47. Dec 5, 2026, 5:56 AM MT
+
+src/data/MANIFEST.json DOES NOT MOVE (MEASURED: `git diff --stat 5ace6c3c HEAD -- src/data/MANIFEST.json`: nothing). No file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit/ moves: nothing for the sheets' painter.
+
+THE DEAD RIDE IT CURES: with the net gone inside a ride the level-up hand was never laid (the page asked its layout of the site at the hand's first showing, and again every picture: 540 asks in 20 s by the helper's bed), nothing could be pressed and the ride stood for good. The same end met a player who opened Pause, the Settings, a chest or an ending for the first time with the net gone, and one who turned a phone.
+
+THE BRANCH: agent/screens-layouts-held, over 5ace6c3c (the turn fix, in T46). Commits, each with the trailer once (MEASURED by a loop over `git rev-list origin/main..HEAD`):
+- 070133c8f RED: the page case `net` (tests/app/page-check.mjs), on the review door's dist: exit 1, 28 FAIL, 6 PASS.
+- b84c63b42 GREEN: the cure, and tests/app/forms.test.ts.
+- 31375538e: the case `net` tells the files that are no layouts by kind, and holds the Text size changed with the net cut.
+ALSO OF THIS BRANCH AND NOT YET IN A REPORT, the turn fix handed in at 3:19 AM MT and cut into T46: e406c0115 RED (the page case `turn`: a phone turned inside a ride kept the old canvas; on dbfb9328's dist exit 1, 0 PASS, 2 FAIL), 5ace6c3c7 GREEN (src/app/game.ts: `fittedFor` and `fit()` at the head of `paint()`: the stage and the scene are fitted to a window the core laid after its rest; 2 PASS).
+
+### What it holds
+
+1. THE LIST (src/app/forms.ts `RIDE_SCREENS`, `rideForms`), FROM WHAT A RIDE CAN SHOW AND NO LIST OF ITS OWN: every screen the rules' state can stand on (src/ui/flow.ts `RUN_SCREENS`, 21 ids, held equal to the ids `runScreen` answers by a reading of its source in tests/app/forms.test.ts); the Settings over Pause and the screens their rows open over a paused run (src/app/roads.ts `SETTINGS_OPENS` less `NOT_IN_RUN`); the plate's form (`PLATE_FORM`); the forms of the border's marks (`CHEVRON_SOURCE`, `CHEST_SOURCE`). Of each screen EVERY moment the family holds at the Text size.
+2. THE DOOR (src/app/forms.ts `formsOf`): the one place the page asks for a layout. What is held is given; what is not is asked for once; a file that did not come is asked again when its clock of pictures has run (30 pictures, then twice as many each time, 3840 at the most), never every picture. src/app/game.ts asks nowhere else (its three places of `loadLayout` are gone).
+3. BEFORE THE FIRST STEP (src/app/game.ts): the press of a ride asks for the land and, with it, every layout of the list for the window's family at the Text size and the widths' table; the ride begins when all of it stands. A ride begun by a tool's door (pressControl) asks at its beginning and takes no step by the clock before it is held (`formsOwed` in the loop's gate).
+4. THE TURN (src/app/core.ts option `forms`, src/ui/window-rule.ts `layoutWindowAs`): a window of another family inside a ride asks for that family's layouts at the turn itself; after the rest the core lays the window when they are held, waits frozen and drawn while they come, and where they did not come lays the window as the family the ride has (the family's design box at the scale that holds it whole in the window turned). The page asks again by the clock and, when they have come, gives the window to the core again: the rest, then the window's own family.
+
+### BYTES AND FILES BEFORE THE FIRST STEP (MEASURED by the page case `net`, from the press of RIDE to the ride's first step, the built page, a fresh browser)
+
+BEFORE THE CURE (the RED run, the review door's dist dbfb9328), every window alike but for its two layouts: 57 files, 24,121,468 B on the computer (24,121,311 the iPad, 24,120,679 the upright phone, 24,121,481 the sideways phone): 2 layouts (12,369 B on the computer), the widths' table NOT among them (0: it came with a later screen), and 55 files of the land and the ride's pictures (24,109,099 B).
+
+AFTER (the whole run's case `net`, on 31375538):
+
+| window | layouts of the family | their bytes | the widths' table | all files | all bytes |
+|---|---|---|---|---|---|
+| wide (computer) | 104 | 1,533,029 | 1 file, 86,137 | 160 | 25,728,265 |
+| ipad | 109 | 1,536,691 | 1 file, 86,137 | 165 | 25,731,927 |
+| phoneUpright | 109 | 1,438,201 | 1 file, 86,137 | 165 | 25,633,437 |
+| phoneSideways | 111 | 1,457,262 | 1 file, 86,137 | 167 | 25,652,498 |
+
+SO THE CURE COSTS, before the first step, 103 to 110 files more and 1.51 to 1.61 MB more (the computer: 102 layouts and 1,520,660 B more, and the table's one file of 86,137 B that came later before); the rest is as it was in every window (55 files, 24,109,099 B: 51 webp 23,485,792 B, 1 json 620,511 B, 3 others 2,796 B). The bytes are the files' own lengths as the site sends them to the test's browser, not packed for the wire. ONE THING SEEN AND NOT OF THIS REV: in two earlier runs of the case alone (3:22 and 3:57 AM) one picture of 3,732,162 B and a file of 932 B more stood in the count in some windows (162 files, 29,461,359 B on the computer) and not in others; the count takes the files that had ANSWERED when the first step was read, and that picture is asked before it either way (the helper's guard: no file is asked inside the ride). STATED from the two counts' difference, not measured by name.
+
+### MEASURED
+
+- RED FIRST: 070133c8f, the case `net` on the review door's dist: exit 1, 28 FAIL, 6 PASS (the hand never laid with the net cut in the four windows; the page asking the hand's layout every picture; the phone turned with the net cut left with nothing laid).
+- THE WHOLE RUN, ALONE, on 31375538e70fdc82a77e4d879365669905db2a8e: begun 4:41:44 AM MT, ended 5:55:02 AM MT (the log's own two dates). Beside it on my machine: no test, no build, no page, no edit of the tree; reads of files and of the log, drafts written in /tmp, and short mails. Free space at its end: 4.2 GB (`df -h /home/user`).
+  - `npm test`, niced: Test Files 1204 passed (1204), 0 failed; Tests 19754 passed, 0 failed, 6 expected fail, 79 skipped, 15 todo (19854); 2714.19 s. tsc inside it passed.
+  - `npm run build`: exit 0. `npm run hostcheck -- --no-build`, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+  - THE WHOLE PAGE CHECK, nineteen cases, each alone after the other, every exit code 0, 748 PASS, 0 FAIL, 1652 s: live 40 (39 s), fresh 3 (19 s), bar 7 (10 s), menus 5 (17 s), map 32 (97 s), teach 33 (69 s), fights 140 (256 s), landrule 180 (151 s), mouse 50 (50 s), face 50 (60 s), refused 27 (27 s), list 2 (7 s), fault 84 (336 s), devices 11 (13 s), locks 12 (14 s), save 12 (20 s), review 22 (86 s), turn 2 (11 s), net 36 (370 s).
+- A WHOLE RUN THROWN AWAY: begun 4:04:13 AM MT on the same sha, killed by me at 4:18:46 AM MT for the lead's order of 4:14 AM (the whole page check of T46's join 7e959ab6 alone on this machine: 712 PASS, 0 FAIL, eighteen cases, mailed 4:42 AM). Nothing of it is counted.
+- THE CASE `net`, what its 36 lines hold (tests/app/page-check.mjs): in each of the four windows, a ride begun and the files to its first step counted; the net cut and proved cut; a level earned (473 to 674 steps): the hand laid with its three cards; a card picked after `card_input_delay_s`, Pause, its Settings, the way back and Resume laid and pressed, the ride going on; from the cut on 0 files asked. On the two phones: the phone turned with the net there (109 and 111 layouts of the other family asked at the turn, the ride waits, takes the family and goes on); turned with the net cut (the ride keeps its family in the window turned, laid, with something to press, and goes on); the other family's files asked again over 240 pictures no more than 3 times each (a doubling clock allows 9); the net back: the files come at the clock's next asking and the ride takes the window's own family (so the browser DOES ask again for a chunk that failed: MEASURED). On the computer and the iPad: the Text size changed to 125 in the Settings over Pause with the net cut: 105 and 110 files of that size asked for and none other, the Settings still laid with 11 things to press, Back and Resume taken, the ride going on. Page faults 0 in all four.
+- tests/app/forms.test.ts, 16 tests (in the whole run; alone 7.08 s): RUN_SCREENS equals the ids `runScreen` answers, read from the source of src/ui/flow.ts; every family holds layouts of the ride at every Text size, each a file of the built game, the plate's form among them; in the four windows the hand a played ride lays, its Pause and the Settings over it are of the list; the clock doubles from FIRST_WAIT to MOST_WAIT; a screen asked at every picture whose file does not come is asked 1 + 3 times over three waits, the gaps the clock's own; a ride's layouts and the table are each asked once, the answer false and the state `owed` where they do not come, nothing asked while the clock runs, a press asks at once; the core: a window turned keeping its family asks the page nothing; turned to another family it asks at the turn (`now`), stays frozen at the old layout with no thaw and no step of the field while told `coming`, lays the window by the rule when told `held`; told `owed` it lays the window turned as the family it has (equal to `layoutWindowAs`), thaws, nothing to press off the window, the ride steps, and the window given again with `held` takes its own family.
+- THE THIRD HELPER'S GUARD (its two files of agent/screens-3-guard ea413973 laid untracked on my tree at b84c63b42's build and taken off again; ridden beside the quick list): `node tests/ui/programs-page-check.mjs --net=judged`, the whole stored ride la1-1-all-seed-0, 39096 steps, 39100 pictures, 1067 s: `the recorder saw the net: 500 files asked before the ride's first step` PASS; `no file is asked of the net inside the ride` PASS. Its exit is 1 by its other clause, two programs of the card made inside the ride (step 133, the dusk-flat program; step 699, a twin of an earlier program): not the net's and not of this rev.
+- The quick list on b84c63b42 (beside the guard, so its times are not a whole run's): 381 files passed, 5343 passed, 0 failed, 856 s.
+- Trailers: every commit of `git rev-list origin/main..HEAD` ends with the trailer once (MEASURED by the loop).
+
+### PICKS (3, marked PICK in the head of src/app/forms.ts)
+
+1. THE CLOCK of a file asked again: 30 pictures after the first failure, twice as many after each one more, 3840 at the most (`FIRST_WAIT`, `MOST_WAIT`). The order says "a slowing clock, never every picture"; no line of the plan names its numbers. They are the module's own and no number of the game. The clock counts pictures: src/ holds no Date and no performance.now.
+2. THE TEXT SIZE CHANGED INSIDE A RIDE is held as the family is (the order names the family alone): the size's layouts are asked for and the ride's screens stay laid at the size they have until they are held (src/app/game.ts `ridePct`).
+3. A RIDE WHOSE LAYOUTS DO NOT COME AT ITS PRESS DOES NOT BEGIN: the page answers the core as for a land that did not load, and the plate of the land says so ("This land could not be loaded. Nothing is lost."). The plate's words name the land, not the layouts: no new word was made.
+
+### NOT DONE, NOT MEASURED, AND FAULTS OF MY OWN LIST
+
+1. THE WIDTHS' TABLE THAT DID NOT COME IS NEVER ASKED AGAIN ON THIS SHA (READ, src/ui/own-words.ts l.31, the third helper's file: `asked ??=` keeps a rejected promise): where the net fails at the very press of a ride, the plate of the land stands and a second press cannot begin the ride until the page is loaded anew. CURED by the third helper at my ask: agent/screens-3-ahead 6a5ec30406d97deb412df1229027feea2bc4fb4b (its mail of 4:13 AM: red 1b268a10f, 5 of 8, then 8 of 8); not merged here; the two meet at the cut. NOT MEASURED on a page by me.
+2. NOT MEASURED ON A PAGE: the net gone AT THE PRESS of a ride by a player's own press (pick 3: the plate of the land). The door's answer `false` is held in Node (tests/app/forms.test.ts); the page case `net` begins its rides by the tool's door, and the cases `mouse`, `landrule` and `refused` press with the net there.
+3. A SCREEN OPENED OVER THE RESULTS of an ended ride (Upgrades, Mount won) is not of the list: the ride has ended and the menus' pictures are asked of the site there as well. With the net gone such a screen waits, asked again by the clock; the results stay laid under it.
+4. WITH THE TEXT SIZE CHANGED AND ITS LAYOUTS NOT COME (pick 2) the rules are told the new size's strip at once (src/app/core.ts `setTextSize`, the view's input) while the HUD stays laid at the old size: the field's box and the HUD's strip differ until the files come. Seen by reading, not measured; it lasts only while the net is gone.
+5. THE PLATE'S WORDS at pick 3 name the land where the layouts failed. A word of its own would be the data builder's row.
+6. The lead's rows of 3:53 AM not in this sha: O1407 (the row is not on main 739c642a's work/OWED.md; read with T46's landing, in the sha after), O1402, O592 (T48).
+7. THE TOUCH LISTS (the lead's order of 4:14 AM, ruled 4:45 AM) are the next rev, red first: WHICH LISTS SCROLL, READ from the layouts (an element whose `content_h` or `content_w` is longer than its box; a python read of src/ui/layouts, Dec 5, 4:20 AM): 32 screens in some window. On the upright phone at the first Text size, 24: abandon_confirm, buy_confirm, codex_achievements, codex_armoury, codex_bestiary, controller_lost, defeat, end_run_confirm, land_view, leave_prompt, loadout, outfitter, pause, refund_confirm, remap_keys, restart_confirm, resume_panel, save_notices, settings, stable, store, upgrades, victory, world_map. On the sideways phone at the first size the same less resume_panel, plus import_save, and the World Map pans sideways. On the iPad at the first size: the same as the upright phone less abandon_confirm, defeat, victory and world_map (which scrolls there at 125 and pans at 150). On the computer at the first size 14: buy_confirm, the three codex tabs, controller_lost, end_run_confirm, leave_prompt, outfitter, pause, remap_keys, restart_confirm, save_notices, settings, store; more at 125 and 150 (land_view, defeat, victory, refund_confirm, resume_panel, stable, upgrades; abandon_confirm, chest and loadout at 150). Only at the larger sizes anywhere: chest, teach_captions (upright phone), evolution and fusion (sideways phone at 150), delete_save.
+
+## THE REVIEW DOOR OF THE PLAY COPY (O1357), THE HAND-IN FOR T46, stacked on the fault plate. Dec 5, 2026, 3:04 AM MT
+
+src/data/MANIFEST.json DOES NOT MOVE against main 739c642a (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json`: nothing). FILES OF THE MERGE OF MAIN WHERE GIT JOINED TWO DIFFERENT CONTENTS (MEASURED: changed on both sides since the base f66c178e, and the outcome differs from main), seven, ALL MINE, no conflict in any: src/app/game.ts, src/ui/land-refused.ts, tests/app/helpers.ts, tests/app/land-gate.test.ts, tests/app/page-check.mjs, tests/ui/land-refused.test.ts, work/reports/screens_app_builder.md. Every other file both sides had changed (the data set, pipeline/, G3's src/ui/paint.ts and its tests, src/app/focus-ring.ts, world.ts, ride-list.ts, inputs/intents.ts) comes out byte for byte as main has it: the branch held the same commits main now holds. CORRECTION of this line as first pushed in 3714771c, which named files of that second kind as joined, one of them G3's tests/ui/ride-list.test.ts: I change nothing of G3's. Against main the sha differs in 17 files: the fault plate's, the door's and this report.
+
+THE BRANCH: agent/screens-review-door, stacked on the fault plate 81ad991f (taken for T46). The code measured whole is 98e5d7128f7daa7d473938365a796b6d5e68a686; the sha handed in is this report's commit over it, and under the report the merge 29c275071 of main 739c642a (T45 landed). Every commit of `git rev-list origin/main..HEAD` ends with the trailer once (MEASURED by a loop over the 17).
+
+### What it holds, in the commits' order
+
+- 82f9b7ec4 RED (tests/app/review-door.test.ts: 16 failed, 8 passed), 919a06c34 GREEN (24 passed): the door. ONE WORD AT THE BUILD: `VITE_REVIEW_COPY=1 npm run build`. The page reads it as a constant of the build (src/app/main.ts) and asks for src/app/review-door.ts only behind it; no file is fetched, no word stands in the address. With the word a fresh account IN MEMORY finds every level of every loaded land open to START in Level Select; a land with no pack beside the page takes no ENTER, and the land's own door still answers LAND NOT LOADED. Nothing is written: the door is three rows laid over the road's own (Title, World Map, Land view), a mark on two views that their binders honour (`MapView.open`, `LandView.open`), and what it lays on the Title and on Main after their binders. The Title and Main say the line.
+- 98e5d7128: the page check's case `review` (the seventeenth): the play copy is built a second time with the word beside dist/ (out/work/dist-review) and both sites are read in the four windows.
+
+### MEASURED
+
+- THE THREE TESTS OF THE ORDER, tests/app/review-door.test.ts, 24 passed: (1) with no door a fresh save's views hold level 1 of land 1 open alone, a fresh Title holds RIDE and no MAIN MENU and says no line (four windows), a save that has ridden and won nothing opens nothing more; (2) with the door every level of the loaded lands takes START from a fresh save, opens the Loadout of that level and RIDE OUT rides it, and a land with no pack takes no ENTER; (3) walked to the Loadout of the last level of every loaded land and back, the store is byte for byte a page's that never pressed, and the first press of RIDE rides level 1 as without the word (the same start, the same state, the same bytes kept).
+- THE PLAIN BUILD HOLDS NONE OF IT (the page check's case `review`): no script of dist/ holds the line's name or names the door's file (0 files); the review copy holds it in one script of its own. The plain build grew 184 B against the fault plate's (119,142,828 B to 119,143,012 B, 3657 files both): the inert hooks (the core's `review`, the game's one line after the binder, the two binders' `open`). So "byte for byte the plain build's" is true of what the game does and shows (the tests of (1)), NOT of the bytes of the script against the build before this rev.
+- THE DATA'S ROW: the line is said by `menu.review.open_levels` where the data holds it, else by a stand-in of the same words (src/app/review-door.ts `REVIEW_LINE_STAND_IN`). With the data builder's c1976a59 rows laid on my tree and not committed, tests/app/review-door.test.ts: 24 passed (4.19 s); taken off again.
+- THE WHOLE RUN, ALONE, on 98e5d712: begun 1:57:30 AM MT, ended 2:58:59 AM MT (the log's own two dates). Beside it on my machine: no test, no build, no page, no edit of the tree; reads of files and of the log, python reads of the layouts, drafts written in /tmp, light git reads with GIT_NO_LAZY_FETCH=1, one `git fetch origin main` at 2:41 AM, and short mails. Free space at its end: 4.4 GB (`df -h /`).
+  - `npm test`, niced: Test Files 2 failed | 1161 passed (1163); Tests 6 failed | 18524 passed | 6 expected fail | 77 skipped | 15 todo (18628); 2475.86 s. tsc inside it passed.
+  - THE 2 RED FILES, 3 tests each, ONE CAUSE, NOT OF THIS REV, the fault plate's two: tests/ui/ride-list.test.ts and tests/ui/words-made.test.ts ("is of this tree's data": the stored rides' data set against the tree's, which held DV48 and DV49 ahead of main f66c178e). CURED BY THE MERGE OF MAIN 739c642a: see AFTER THE MERGE below.
+  - `npm run build`: exit 0. `npm run hostcheck -- --no-build`, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+  - THE WHOLE PAGE CHECK, seventeen cases, each alone after the other, every exit code 0, 709 PASS, 0 FAIL: live 40 (40 s), fresh 3 (18 s), bar 7 (11 s), menus 5 (17 s), map 32 (99 s), teach 33 (65 s), fights 140 (252 s), landrule 180 (137 s), mouse 50 (46 s), face 50 (54 s), refused 26 (21 s), list 2 (4 s), fault 84 (299 s), devices 11 (11 s), locks 12 (11 s), save 12 (17 s), review 22 (84 s).
+- AFTER THE MERGE of main 739c642a (29c275071), run one after another from 2:59 AM MT, the last two beside each other: tsc 0; the door's test tests/app/review-door.test.ts 1 file, 25 passed, 0 failed; `npm run build` 0; hostcheck's last line `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`; the page case `review` exit 0, 22 PASS, 0 FAIL (with T45's packs the door opens LA1, LA4, LA5); THE FAULT PLATE'S CONDITION: tests/ui/ride-list.test.ts and tests/ui/words-made.test.ts 2 files, 18 passed, 0 failed, 283.26 s. The page case and the two files ran beside each other, not alone: both green, no time-limit red to run again.
+- NOT RUN ON THE MERGE: the whole npm test, and the sixteen other page cases. The whole run above is of the tree before the merge (the lead's word of 2:25 AM MT: enough for the cut).
+
+### HOW THE DOOR IS OPENED, AND WHO SEES THAT A PLAYER'S PAGE HAS NONE (the lead's condition of 2:25 AM MT)
+
+It is opened by the build alone: `VITE_REVIEW_COPY=1 npm run build`. No press, no address, no file and no setting of a built page opens it. `npm run build` with no word gives the page a player gets: its first screen is the fresh Title with RIDE alone. SEEN BY THE PAGE CHECK, case `review` (in the whole run and on the merge): no script of dist/ holds the door's line or names its file, and the plain page's fresh Title holds RIDE and no MAIN MENU in the four windows. NOT SEEN BY HOSTCHECK: hostcheck reads dist/ for outside addresses, paths and sizes and knows nothing of the door; it passed on the plain dist/. A copy built with the word says so on its Title and on Main in one line.
+
+### THE SHEETS
+
+/tmp/sheet/review-door--four-windows--t100--919a06c3.jpg and ...--t150--919a06c3.jpg, mailed with the hand-in: the Title, Main, the World Map with land 4 chosen and land 4's lane with level 7 chosen, in the four windows, from the review copy built at 919a06c3 (the door's code did not move after it). They show no body of the field. No sheet of two states.
+
+MY OWN LIST OF ITS FAULTS (SEEN on the sheets):
+1. In a land's lane the levels past the one to win next keep their locked seal (the small padlock) and the fog over them, and START answers on every one: the look says shut, the panel says open. Pick 4 below; QUESTION 1.
+2. On the upright phone MAIN MENU stands over RIDE (under RIDE the design box does not hold it); the focus opens on RIDE and goes to MAIN MENU after it, so the order of the focus is not the order of the eye there.
+3. On the phones the World Map is a list that scrolls: land 4's plaque is out of sight when the map opens. MEASURED in the case `review`: the arrows bring every land's plaque in sight in all four windows; a finger drags the list (the case `map`).
+4. On the upright phone the line stands under the lettering, far from the two buttons; elsewhere under the buttons.
+5. A first ride of land 4's last level from a fresh account shows the first ride's lessons (teach_captions): the account has seen none. True of the account; a reviewer meets them on any level he starts first.
+
+### PICKS (marked PICK in src/app/review-door.ts l.16 to l.28 and src/app/main.ts)
+
+1. A LOADED LAND is a land whose pack is on the list `npm run art` wrote (src/world/sheets/packs.json). Today la1 and la4; with T45's main la5 as well.
+2. MAIN IS REACHED from a fresh save's Title (the lead's pick): the returning Title's own MAIN MENU under RIDE by the kit's least gap where the design box holds it, else over RIDE.
+3. THE LINE stands in the first band that holds it clear of every control and word: under the leading button's column; under the lettering; under the column at the design box's width; beside the wallet; under the rider.
+4. WHAT A LEVEL LOOKS LIKE is not changed: seals, fog and the knight as the account has them.
+5. main.ts: every game page of the review copy holds the door (the live page and the capture page of the game), no other mode.
+
+### NOT DONE, NOT MEASURED
+
+- MAIN FILES WITH NO BAND FOR THE LINE, counted by the test: 9 of 192 (cannot_save_saved_not_approved on the upright phone at 125 and 150; cannot_save_view_victory_not_approved and other_tab_view_victory_not_approved on the sideways phone at all three sizes; second_tab on the upright phone at 150). READ: the `saved` and the victory moments are not reached today (the core's account gives no kept ride). The Title holds the line in all 72 files.
+- The review copy as a whole site (`VITE_REVIEW_COPY=1 npm run build`, which also copies replays/) was not built by tools/build.mjs here: the case builds it by vite alone into out/work/dist-review. hostcheck was run on the plain dist/ alone.
+- No ride of land 4 was played past its first steps under the door; no sound was listened to.
+
+### QUESTIONS, each with my pick (I build on the pick)
+
+1. The locked seals and the fog of a lane under the door: my pick, they stay as the account has them ("nothing else changes"); the other reading (every seal of a loaded land wears the open look) is one line in the land view's binder.
+2. The unasked Pauses the deaf moment covers: the lead named three (stall, lost focus, controller lost). A window's side changed and a profile taken by another page also pause unasked: my pick, not deaf, until ruled.
+
+### ASKED OF ME AND ANSWERED HERE (the lead, 1:21 AM MT, point 3)
+
+- THE SHADE OF A PANEL OVER A STILLED FIELD: the plan asks one. game-plan/SCREENS-run.md l.24 and l.25 (Pause, every window: "True play-view scale dimmed behind modal"), l.747 and l.756 (Pause: "dimmed ... battlefield"), l.394 and l.400 (the level-up hand), l.453 to l.595 (the chest). The composed Pause and Defeat lay the kit's `dim layer` over the field. So the fault plate's "no dim layer" (its pick 2) is to be built with the ring's rev, T47: the form's own dim layer under the plate, red first.
+- A RIDDEN SAVE'S FRESH TITLE BEING returning_main after BACK TO TITLE: it follows the plan. game-plan/SCREENS-menus.md l.539 ("`RIDE` on first launch, `MAIN MENU` on returning Title") and l.575 ("Returning Title offers Main"). No cure; marked in the ring's rev where the plate's test reads the Title.
+- THE RING on the panel's gold inner line: the ring's rev, T47.
+- THE REVIVE PROMPT'S PATCH (the lead, 1:33 AM MT): row O1381, mine, T47 with O1372 and before O1371.
+
+### NEXT, by the lead's order of 2:05 AM MT
+
+The layouts and the widths' table held before a ride's first step (the net gone inside a ride), red first; then the why-line with the deaf moment (O1365); then T47's rows as mailed.
+
 # Screens and the app (agent G, /root/screens_app_builder): reports, newest on top
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
+
+## THE FAULT PLATE (O1168; BUILD-55 point 2), THE HAND-IN FOR T46, with the land's notice on one line and the way back by the data's keys. Dec 5, 2026, 1:19 AM MT
+
+src/data/MANIFEST.json MOVES against main f66c178e (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json`: 1 file changed, 18 insertions, 18 deletions). The move is not mine: the branch holds the data builder's DV48 and DV49 (agent/data-views 7de59484, the three words of the plate) by a merge, and they are not on main yet.
+
+THE BRANCH: agent/screens-fault-plate. The code measured whole is c837ef225f7c1e88a9d5c0b3da9aebe69720616e; the sha handed in is this report's commit over it (work/reports alone). It holds main f66c178e (T44) by the merge 08c6902e6 and the ride's list c 85ed3430 (taken for T45) by the merge 53de9fff3. Every commit of `git rev-list origin/main..HEAD` ends with the trailer once (MEASURED by a loop over the 43).
+
+### What it holds, in the commits' order
+
+- 2ed7c7e96 RED, 2134fef62 GREEN: the plate. The frame's callback runs under a catch (src/app/ride-fault.ts `underCatch`); a throw in a ride tells the fault's words to the console, halts the core for good (nothing steps, nothing is written after the throw, no sound of the ride is counted after it), and the plate stands over the stilled picture (src/ui/fault-plate.ts, the kit's recovery panel, no new form); its one action BACK TO TITLE reloads the page, which is the fresh launch.
+- 4e7ba9d22 RED, b8975d4ab GREEN: nothing of the screen that stood is drawn under the plate (the HUD's Pause button looked live there and did nothing; a lesson's line said a thing no longer true). SEEN first on my own sheet, mended before this hand-in.
+- 4d46faa5d RED, dd94f64e5 GREEN: the notice of LAND NOT LOADED whole on ONE line by its key where its box holds it (the lead, Dec 4, 10:49 PM MT), a sentence an element only where the words do not fit. On the upright phone at Text size 150 it stands on three lines (the lead, 12:10 AM MT: STANDS).
+- 1b396d697 RED, c837ef225 GREEN: the way back of LAND NOT LOADED is said by the data's keys (DV46: menu.land.refused_back_title, menu.land.refused_back_loadout); no word is typed in the view.
+
+### MEASURED: the whole run, ALONE, on c837ef22
+
+Begun 12:17:55 AM MT, ended 1:16:36 AM MT (the log's own two dates). Beside it on my machine: no test, no build, no page, no edit of the tree; reads of files and of the log, python reads of the layouts into /tmp, light git reads with GIT_NO_LAZY_FETCH=1, one `git fetch origin trial/t45` at 12:59 AM, and short low mails. Free space at its end: 5.0 GB (`df -h /`).
+
+- `npm test`, niced: Test Files 2 failed | 1160 passed (1162); Tests 6 failed | 18500 passed | 6 expected fail | 77 skipped | 15 todo (18604); 2410.39 s. tsc inside it passed.
+- THE 2 RED FILES, 3 tests each, ONE CAUSE, NOT OF THIS REV: tests/ui/ride-list.test.ts ("is of this tree's data and is played whole", the three rides of replays/ in the window ipad) and tests/ui/words-made.test.ts (the same three rides). Each fails on the one line that holds the stored ride's data set to the tree's: the rides say c3806d43db8c..., the tree says b204bfad1c01.... READ: c3806d43 is main f66c178e's `dataSetHash` (src/data/MANIFEST.json) and the `dataHash` of all three rides of replays/ on main (made on t44's head a3d67a98); b204bfad is this branch's, moved by DV48 and DV49. The rides of replays/ are made anew at a round's join (the riders' RIDERS-T), not by me, and never by hand. READ on origin/trial/t45 646f04a8 (it holds DV49 and 85ed3430): its three rides are still of c3806d43, so the same two files are red there until its rides are made anew. NOT MEASURED: the two files green on this code; that needs the rides of the main that holds DV49. I run those two files alone on the first main that holds them and mail the two lines; the review door stacks on this branch and its whole run on that main rides this code again.
+- `npm run build`: exit 0; dist holds 3657 files, 119,142,828 B.
+- `npm run hostcheck -- --no-build`, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- THE WHOLE PAGE CHECK, sixteen cases, each alone after the other, every exit code 0, 687 PASS, 0 FAIL: live 40 (38 s), fresh 3 (14 s), bar 7 (8 s), menus 5 (13 s), map 32 (92 s), teach 33 (61 s), fights 140 (252 s), landrule 180 (138 s), mouse 50 (45 s), face 50 (55 s), refused 26 (20 s), list 2 (5 s), fault 84 (305 s), devices 11 (11 s), locks 12 (11 s), save 12 (16 s). The case `fault` is new with this rev: in the four windows a test door throws in the frame of a real ride; the throw is caught, the plate is the screen with its one control, the loop steps no more; outside the plate's room the picture is the stilled field's pixel for pixel; the one action loads the page again by each of seven ways (a click, a tap, Enter, Escape, controller A, B and Menu). That nothing is written and no sound is counted after the throw is tests/app/ride-fault.test.ts's (l.161 to l.194), green in the whole run.
+
+### THE SHEET
+
+/tmp/sheet/fault-plate--four-windows--t100--dd94f64e--main-aad6367d.jpg, mailed with the hand-in: the plate in the four windows at 100 percent, made from the built page at dd94f64e, which held main aad6367d (the 9:28 PM main e72159e3 is in it). The plate's code did not move between dd94f64e and c837ef22 (READ: the two commits over it touch src/ui/land-refused.ts and two tests alone). No sheet of two states is in this hand-in.
+
+MY OWN LIST OF THE PLATE'S FAULTS (SEEN on the sheet):
+1. The focus ring of BACK TO TITLE lies on or against the panel's gold inner line at its left, right and bottom in all four windows, worst on the upright phone. The ring's offset is mine to turn, red first, a rev of its own (the lead, 10:49 PM MT).
+2. No dim layer: over a bright field the panel's edge reads weakly (pick 2 below; one element undoes it).
+3. The knight and the bodies stand still under the plate and can stand partly under the panel; nothing says the picture is stilled but the plate itself.
+4. After BACK TO TITLE a save that has ridden meets the returning Title (title/returning_main), not the first-ride Title: true of its save, but not the look of the first launch.
+
+### PICKS (10 marked PICK in a comment: src/ui/fault-plate.ts l.17 to l.33, six; src/app/game.ts l.175, l.497, l.829; src/app/ride-fault.ts l.18)
+
+1. fault-plate.ts 1: the form is the kit's recovery panel, as the other plate of today.
+2. fault-plate.ts 2: no floor and no dim layer under the plate ("over the stilled picture").
+3. fault-plate.ts 3 and 4: the one action is the form's first button; the rows of the two buttons not laid make the panel shorter.
+4. fault-plate.ts 5: the head on one line and the rule under it as wide as its words, by the land's view's two rules.
+5. fault-plate.ts 6: nothing of the screen that stood is drawn under the plate.
+6. game.ts l.175: BACK TO TITLE loads the page again: the reload is the fresh launch, so nothing of the thrown page is carried.
+7. game.ts l.497: a second throw, in the plate's own painting, is told and the plate is painted alone without the scene; a third is told and nothing more is tried.
+8. game.ts l.829: the plate's own small loop reads the controller for the one action alone; it steps nothing.
+9. ride-fault.ts l.18: a throw with no ride on hand is thrown on as before (BUILD-55 (e) asks and rules nothing). QUESTION, my pick: it stays so until a plate with true words for it is ordered.
+NOT MARKED PICK, said here: the plate's form is asked for when a ride starts, so the plate waits on no file after a fault (game.ts l.353); the focus ring shows by the device that leads, as on every screen. The land's notice on one line where its box holds it is the lead's word, no pick.
+
+### NOT DONE, NOT MEASURED
+
+- BUILD-55 (d), a throw while Resume's road is being ridden: waits on Resume's road.
+- A throw inside an event handler (a press) and inside a driven `advance` of a tool is not caught: the catch is the frame's.
+- The sound: MEASURED only as counts (no sound of the ride is counted after the throw). Whether a sound already begun (a loop of music) plays on behind the plate is NOT MEASURED: I did not listen.
+- The sheet was not made anew on c837ef22 or on main f66c178e.
+
+### ASKED OF ME AND ANSWERED HERE
+
+- WHO HOLDS THE SAVE'S FILES TODAY (the lead, 12:10 AM MT): src/app/save/ is V1's, /root/scaffold_builder, by the owners' list. The kept ride's row went to the mapper for Phase 2.
+- THE HOLD OF THE BAR'S STRIP (the lead, 1:13 AM MT; src/ui/hud-top.ts barMemoAtStart, barOwedNow l.168 to l.176): READ, not ridden. The strip told at a ride's start is the first fight's kind. When a fight ends, the next fight not over is the one ahead, and its strip is told once no fight is on hand and boss_camera_ease_s has passed: between fights, never inside one. A player who comes to the lord through his giants is told the lord's strip after the last giants' fight plus that ease, unless the lord's fight begins sooner than the ease, when it is told only after the lord's fight. A tool that begins at the lord by `rideAt` is told the level's first fight's strip and keeps it through the lord's fight: that is LORD 37's case. Whether the camera's top moves as a jump when the strip is told I cannot say without a ride: how a `view` input moves the camera is the rules'.
+- MY ORDER after the fault plate, the review door and the why-line with the deaf moment (the lead, 12:54 AM and 1:06 AM MT), by what a player meets first: O1365 the Pause under a steering thumb (with the deaf moment, the same branch); O1372 the Runner's exit gate's edge marks (LA1.3, the first land); O1371 the chevron and the lord's marker both read (LA1.10), its test on my own page's numbers; the chevron's look (what the composed form holds, said with that rev); O1373 the lord's name wider than its plate (land 2); then the stars of the top strip, the ring's offset, and the rows held before (O463, O77, O285, O75, O1279, O1239, the chest). For T46: the plate, the door, the why-line with the deaf moment and O1365. The rest T47. The Revive prompt's crimson and R135 are held by the lead (1:10 AM MT): nothing built.
 
 ## THE RIDE'S LIST, THE HAND-IN FOR T45: the same code on the join of t43, the second whole run alone. Dec 4, 2026, 10:38 PM MT
 

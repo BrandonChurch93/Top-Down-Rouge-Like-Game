@@ -14,8 +14,11 @@
 //
 // Named by the data since DV15 (main d8ad8b5b): `runner.burst_s` (l.541 "it bursts to Sprint for 1.0 s") and
 // `runner.helpers_at_s` (l.546 "let loose at 15 s").
-// WAITS FOR THE DATA AGENT: the name of the coins the stronger form's cart spills in a land other than the
-// Keep (CART_COINS below).
+// Named by the data since DV47 (main 739c642a): what the stronger form's cart spills as it thumps down, land
+// by land (the view `runnerStrongerSpill`; `runnerKit`, the cart).
+// Named by the data for every land (src/data/settings.json on main 739c642a holds the eight): the time out of
+// reach, `<runner>.unreachable_max_s`, read by the Runner's word of the view `runnerLand` (`runnerKit`).
+// The names once asked for here are all held; nothing of this role waits for a name.
 //
 // ON CONTRACT 3:
 // - The two gates in the ring wall and the gate that unbars: `fight.ring.gates` (B6 (b)), written by this
@@ -37,15 +40,23 @@
 // - Lingering ground's one shared clock (l.158 "touching any number of patches of the same attack is one
 //   Graze at most once a second, on one shared clock"): the caltrops of one spill are hazards that stay
 //   (`once` false), one group, landing again at most once in lingering_ground_every_s (role.ts, lingering).
+// - A wall its land's signature makes of a Caltrop Spill (RunnerSeams.spill; boss-cards/LA2-blackwood-weald.md
+//   l.168 "solid to both riders while live"): each ring is a barrier of the field (S1, field.raise) from the
+//   tick its tell ends to its time (`raiseWall`); the bag's `solids` keeps where each stands and the field's id.
+// RULED, no wait:
+// - A gate of the ring that lies beyond a map's wall, or under a solid. A ring that lies whole on its map
+//   has no such gate (BALANCE-feel.md l.306: the Bridge is wider than the Runner's ring); one lies beyond a
+//   wall only where the ring was locked across it, and the ring's place off the walls is the frame's
+//   (kit/addenda/007, rule 5). The lead's ruling of Dec 4, 2026, 10:11 PM MT (`toGate`, below): where the
+//   gate farthest from the knight is shut so and the other is not, the other unbars; where both are shut
+//   the farthest unbars and the ride ends on the nearest free place to it (role.ts, freeSpot). The gates
+//   stay at the top and the bottom of the ring (LR277); the question once put to the manager here, whether a
+//   Bridge's gates go left and right, is not open under that ruling.
 // WAITS:
-// - A gate of the ring that lies beyond a map's wall. A ring that lies whole on its map has no such gate
-//   (BALANCE-feel.md l.306: the Bridge is wider than the Runner's ring); one lies beyond a wall only where
-//   the ring was locked across it, and the ring's place off the walls is the frame's (kit/addenda/007, rule
-//   5). There the Runner rides to the nearest place inside the wall to its gate and is through there, as at
-//   a gate a prop stands on (role.ts, freeSpot). Whether a Bridge's gates, which face its walls at every
-//   lock, go left and right is asked of the manager.
+// - The weapon point of the body card (l.153): the data names none; the knives leave the edge of its body
+//   (`startFlick`) and the cart is hitched at its back edge (`startCart`).
 import { TAU } from '../../core/math';
-import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
+import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, runnerLand, runnerStrongerSpill } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
@@ -61,14 +72,6 @@ export const RUNNER_KEY = 'runner';
 
 /** The helpers, by the roster's word for their behaviour (l.546 "the land's Pack Flankers"; l.105). */
 const HELPER = 'Pack Flanker';
-
-/**
- * The setting that names the coins the stronger form's cart spills as it thumps down (card R4, Recovery,
- * l.593 "spilling extra coins"), by land: the land's own card names it (LA1-borderland-keep.md l.181,
- * `fox.cart_thump.coins`). A name of the data, no number. WAITS: the cards of the other lands name theirs,
- * and the data gives no one way to find it; a land with no name here spills no extra coins.
- */
-const CART_COINS: Record<number, SettingName> = { 1: 'fox.cart_thump.coins' };
 
 export type RunnerAttack = 'caltrop' | 'flick' | 'gore' | 'cart';
 
@@ -118,15 +121,13 @@ export interface RunnerKit extends RoleKit {
   /** The live seconds of the fight after which it leaves (l.542). */
   escapeS: number;
   /**
-   * The longest it can be out of reach in one go; nothing when it is always hittable (LR63). Null where the
-   * land's card names no such setting: there the Runner is always hittable.
-   * PICK (boss-cards/LA2-blackwood-weald.md l.172 and boss-cards/LA3-blighted-mire.md l.173: "unreachable
-   * time is zero (LR63)", with no setting's name, where the other lands' cards write
-   * `<runner>.unreachable_max_s` = 0): a card with no such name gives no time out of reach, and no number
-   * is typed for it. Asked of the data agent by SIGNS A (`hart.unreachable_max_s`); when the names land they
-   * are read as every other land's.
+   * The longest it can be out of reach in one go; nothing when it is always hittable (LR63): the land's own
+   * `<runner>.unreachable_max_s`, where `<runner>` is the word the data's view runnerLand gives for the
+   * land's Runner. Every land has one: the two cards that write no name of it in their own words
+   * (boss-cards/LA2-blackwood-weald.md l.172 and boss-cards/LA3-blighted-mire.md l.173, "unreachable time is
+   * zero (LR63)") are named by the data all the same (`hart.unreachable_max_s`, `smuggler.unreachable_max_s`).
    */
-  unreachableMaxS: number | null;
+  unreachableMaxS: number;
   helperCap: number;
   helper: string;
   /** The live seconds of the fight at which the helpers are let loose. */
@@ -136,7 +137,7 @@ export interface RunnerKit extends RoleKit {
   caltrop: Card & { class: DamageClass; withinL: number; count: number; radiusL: number; spacingL: number; lifeS: number };
   flick: Card & { class: DamageClass; withinL: number; count: number; fan: number; wideL: number; strikeS: number };
   gore: Card & { class: DamageClass; withinL: number; wideL: number; longL: number; travelS: number; leadingL: number };
-  cart: Card & { class: DamageClass; withinL: number; reachL: number; halfAngle: number; strikeS: number; coins: number };
+  cart: Card & { class: DamageClass; withinL: number; reachL: number; halfAngle: number; strikeS: number; pouches: number; coins: number };
 }
 
 const cache = new WeakMap<SimData, Map<number, RunnerKit>>();
@@ -146,6 +147,30 @@ function ofLandCardOrNull(data: SimData, land: number, ending: string): number |
   const card = (bossCards[`LA${land}`] ?? []).find((c) => c.role === 'Runner');
   const name = card?.settings.find((s) => s.endsWith(ending));
   return name === undefined ? null : data.number(name);
+}
+
+/**
+ * The wall of a Caltrop Spill its land's signature made neutral (RunnerSeams.spill; the bag's `solids`) is a
+ * solid of the field from the tick its tell ends to its time (boss-cards/LA2-blackwood-weald.md l.168 "The
+ * linked discs are R1's five rings ... they are solid to both riders while live, for `hart.bramble.life_s`"):
+ * each ring a barrier, which blocks and never hurts and stops no shot (the same line: "No damage, slow or
+ * contact pull"). Raised once, on the first tick at or past the ring's `from`; the bag keeps the field's id. The field
+ * takes it off at its `until`; a rest the frame orders takes it off at once (`rest`). Whoever stands on a ring
+ * at the raise passes it until he is once clear of it (the barrier's `passUntilClear`): kit/addenda/008, no
+ * body is pinned and a role shoves nobody; the card lets no disc be laid under the knight when the tell
+ * starts, and he may have ridden onto one in the tell.
+ * PICK (LA2-blackwood-weald.md l.168 "solid to both riders while live, for `hart.bramble.life_s`" names no
+ * fate of a wall whose Runner dies or is through its gate before that time): the wall stands to its time,
+ * as a fallen block of the Skylord lies to its own (skylord.ts, `died`). To undo: lower the bag's solids
+ * where the Runner goes.
+ */
+function raiseWall(state: State, ctx: Ctx, body: Enemy, own: RunnerOwn): void {
+  const tick = state.clock.tick;
+  for (const r of own.solids) {
+    if (r.solid !== undefined || tick < r.from || tick >= r.until) continue;
+    const id = ctx.modules.field.raise?.(state, ctx, { shape: { kind: 'circle', x: r.x, y: r.y, r: r.r }, until: r.until, owner: 'boss', ownerId: body.id, passUntilClear: true });
+    if (id !== undefined) r.solid = id;
+  }
 }
 
 function ofLandCard(data: SimData, land: number, ending: string): number {
@@ -278,7 +303,11 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
   const rest = data.numbers('boss_rest_by_land_s')[land - 1];
   if (rest === undefined) throw new Error(`boss_rest_by_land_s holds no rest for land ${land}`);
   const ride = data.number('knight_ride_speed_L_s');
-  const cartCoins = CART_COINS[land];
+  // What the stronger form's cart spills as it thumps down (card R4, Recovery, l.593 "spilling extra coins"),
+  // by the land's own card: the data's view names the settings (LA1-borderland-keep.md l.181,
+  // `fox.cart_thump.coins`; LA2-blackwood-weald.md l.172 "Shrine Swing recovery uses the same spill", the
+  // kit health spill's pouches and coins both). Names of the data, no number; a word the card leaves out is none.
+  const cartSpill = runnerStrongerSpill(`LA${land}`).settings;
   const kit: RunnerKit = {
     entryS: proseNumber('boss_entry_s'),
     bodyR: data.number('enemy_boss_body_radius_L'),
@@ -292,7 +321,7 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
     burstEveryS: data.number('runner.burst_every_s'),
     burstS: data.number('runner.burst_s'),
     escapeS: data.number('runner.escape_s'),
-    unreachableMaxS: ofLandCardOrNull(data, land, '.unreachable_max_s'),
+    unreachableMaxS: data.number(`${runnerLand(`LA${land}`).runner}.unreachable_max_s` as SettingName),
     helperCap: bossHelperCap('Runner'),
     helper: HELPER,
     helpersAtS: data.number('runner.helpers_at_s'),
@@ -355,7 +384,8 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
       // "Cone of 120 degrees" (l.590).
       halfAngle: rad(kitNumber('R4', 'Tell', 'cone_deg')) / 2,
       strikeS: kitCardDurationS('R4', 'Strike'),
-      coins: cartCoins === undefined ? 0 : data.number(cartCoins),
+      pouches: cartSpill.pouches === undefined ? 0 : data.number(cartSpill.pouches),
+      coins: cartSpill.coins === undefined ? 0 : data.number(cartSpill.coins),
     },
   };
   byLand.set(land, kit);
@@ -366,8 +396,12 @@ export type RunnerOwn = LoopOwn & BeatsOwn & {
   phase: RunnerPhase;
   /** A RunnerAttack, the name of a signature's beat under way, or ''. */
   attack: string;
-  /** The rings of a Caltrop Spill its signature made neutral and solid: where, from which tick, to which. */
-  solids: { x: number; y: number; r: number; from: Tick; until: Tick }[];
+  /**
+   * The rings of a Caltrop Spill its signature made neutral and solid: where, from which tick, to which.
+   * `solid` is the field's id of the barrier that makes the ring a solid (field.raise of CONTRACT 3), from
+   * the tick it is raised; absent before that tick and where the field has no such call.
+   */
+  solids: { x: number; y: number; r: number; from: Tick; until: Tick; solid?: number }[];
   /** True while it rides on open because its signature says it tips (RunnerSeams.tips). */
   tipped: boolean;
   /** True in a fight of the stronger form: the loop has the Cart Fishtail. */
@@ -455,8 +489,8 @@ export interface RunnerSeams extends BeatSeams {
   /**
    * A Caltrop Spill locks its rings (`tellS` is the tell they would have). An answer makes them neutral:
    * the role lays no hazard for them and no way-out check is run; from the tell's end they stand for
-   * `solidS` seconds in the bag's `solids`.
-   * WAITS FOR CONTRACT 3: only the field writes solids, so these stop nobody yet (as the Skylord's blocks).
+   * `solidS` seconds in the bag's `solids`, and for that time each is a barrier of the field (`raiseWall`):
+   * solid to the rider, to the Runner and to every body on the ground.
    */
   spill?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, rings: { x: number; y: number; r: number }[], tellS: number): { neutral: true; solidS: number } | null;
   /** How long a Caltrop Spill's patches lie in this land, in seconds; null for the kit's. */
@@ -1062,7 +1096,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         if (own.attack === 'flick') return phase(state, ctx, own, 'recovery', kit.flick.recoveryS);
         if (own.attack === 'cart') {
           // "then thumps down, spilling extra coins (counted in runner.trail_gold_cap)" (l.593).
-          spill(state, ctx, fight, body, 0, kit.cart.coins);
+          spill(state, ctx, fight, body, kit.cart.pouches, kit.cart.coins);
           return phase(state, ctx, own, 'recovery', kit.cart.recoveryS);
         }
         // Wheel and Gore: "Recovery: the opening" (l.581).
@@ -1319,6 +1353,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           own.patches = own.patches.filter((p) => tick < p.until);
         }
         if (own.solids.some((r) => tick >= r.until)) own.solids = own.solids.filter((r) => tick < r.until);
+        raiseWall(state, ctx, body, own);
         landingClock(state, own);
         if (own.phase === 'gone') return;
         // The escape clock (l.542): it runs on every live tick on which the Runner can be hit (LR63).
@@ -1384,6 +1419,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
       own.hazards = [];
       own.patches = [];
+      // The wall goes with the marks: its barriers are taken off the field on this tick (`raiseWall`).
+      for (const r of own.solids) if (r.solid !== undefined) ctx.modules.field.lower?.(state, ctx, r.solid);
       own.solids = [];
       own.knives = [];
       own.tipped = false;

@@ -1,0 +1,1239 @@
+{
+  "made": "python3 assets-src/walls-la1/proof30.py",
+  "tree": "66ca69b138226c8c98e596c428eafbaed9f3e4fb",
+  "stills_tree": "66ca69b138226c8c98e596c428eafbaed9f3e4fb",
+  "main": "5c6048991dc6201c6fff1fdd63265e876e0c529c",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "stills_made": "node tests/world/floors/dev/barrier-still.mjs --packed",
+  "alpha": 1,
+  "seed": 20261202,
+  "places_made": "python3 assets-src/walls-la1/barrier_places.py",
+  "the_floors_map_tree": "2638de4a0c5ac4a36dbf3a8669a29a078b4dbe6f",
+  "places_read": 1855,
+  "the_ground_whole_lightness": 0.21855,
+  "strip": {
+    "left_L": 8,
+    "right_L": 0,
+    "up_L": 1.2,
+    "down_L": 0.6
+  },
+  "differ_over": 10,
+  "edge_px": 2.0,
+  "way": {
+    "nearL": 0.1,
+    "untilS": 60,
+    "standTicks": 60,
+    "stillTicks": 600,
+    "tellTicks": 30,
+    "clearL": 0.4,
+    "down": {
+      "x": -4.3,
+      "y": -0.4,
+      "hy": 1.1
+    },
+    "slant": {
+      "x": -2.3,
+      "y": 2.3,
+      "hx": 1,
+      "hy": 0.8
+    },
+    "ridge": {
+      "x": 2.6,
+      "y": 2.2
+    },
+    "chunk": {
+      "x": 4.3,
+      "y": -0.2
+    },
+    "rise": {
+      "y": -2.7,
+      "xs": [
+        -4.2,
+        -1.4,
+        1.4,
+        4.2
+      ],
+      "hx": 0.6,
+      "shares": [
+        0.25,
+        0.5,
+        0.75,
+        1
+      ]
+    }
+  },
+  "windows": {
+    "wide": {
+      "pale": {
+        "px_per_L": 80.0,
+        "level": "LA1.3",
+        "tick": 85,
+        "clock_s": 1.4166666666666667,
+        "knight": [
+          -0.516,
+          1.55
+        ],
+        "place": {
+          "x": -0.5,
+          "y": 1.5,
+          "lightness": 0.25249,
+          "px": 27222
+        },
+        "place_of_the_order": 1,
+        "fight_at_the_still": null,
+        "view_L": [
+          24,
+          13.5
+        ],
+        "the_pages_row": {
+          "long_L": 6.95,
+          "radius_L": 0.4,
+          "gap_L": 2.1
+        },
+        "a_painter_for_solid_barrier_before_the_pages": false,
+        "stand_ins_of_the_scene": [
+          "level.enemy",
+          "level.enemy.form",
+          "level.enemy.flash",
+          "level.elite.going",
+          "level.shot",
+          "level.weapon.trace"
+        ],
+        "differs_from_the_still_without": {
+          "wood": 98369,
+          "wood-noshade": 93673,
+          "iron": 98543,
+          "ruin": 33958,
+          "told-bare": 173079,
+          "told": 182474,
+          "shapes": 64732
+        },
+        "tinted_differs_from_plain_px": 92611,
+        "in_its_lanes_differs_from_the_lanes_alone_px": 93561,
+        "in_its_lanes_differs_from_the_picket_alone_px": 173079,
+        "stakes_laid": 156,
+        "picket_read_back": {
+          "px_of_the_picket": 90796,
+          "left_row_px": [
+            323,
+            873
+          ],
+          "left_solid_px": [
+            320.0,
+            876.0
+          ],
+          "right_row_px": [
+            1047,
+            1600
+          ],
+          "right_solid_px": [
+            1044.0,
+            1600.0
+          ],
+          "the_window_cuts_the_row": {
+            "left": false,
+            "right": false
+          },
+          "left_row_drawn_L": 6.875,
+          "right_row_drawn_L": 6.912,
+          "the_solid_long_L": 6.95,
+          "clear_way_between_the_rows_px": 174,
+          "clear_way_L": 2.175,
+          "the_plans_gap_L": 2.1,
+          "lowest_px_under_the_line_L": 0.299,
+          "the_solids_lower_edge_L": 0.4,
+          "highest_px_over_the_line_L": 1.151,
+          "the_solids_upper_edge_L": 0.4
+        },
+        "floor_under_the_left_row": {
+          "lightness": 0.25376,
+          "box_px": [
+            320,
+            487,
+            876,
+            631
+          ],
+          "by_the_map": 0.25249
+        },
+        "against_the_floor": {
+          "plain": {
+            "the_pickets_px": 0.16062,
+            "the_floor_at_them": 0.23188,
+            "contrast": 1.338,
+            "darker_than_the_floor": true
+          },
+          "tinted": {
+            "the_pickets_px": 0.0576,
+            "the_floor_at_them": 0.23188,
+            "contrast": 2.62,
+            "darker_than_the_floor": true
+          }
+        },
+        "told_lanes": {
+          "the_pages_lanes": [
+            {
+              "x": -5.04143523071242,
+              "y": 1.5495392672298032,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            },
+            {
+              "x": 4.008564769287581,
+              "y": 1.5495392672298032,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            }
+          ],
+          "marks_laid": 2,
+          "of_the_pickets_px_changed_by_the_lanes": 82567,
+          "share_changed": 0.9094
+        },
+        "the_lands_ruin_on_the_left_solid": {
+          "drawn_px": [
+            479,
+            717
+          ],
+          "drawn_L": 2.975,
+          "the_solid_long_L": 6.95,
+          "share_of_the_solids_length": 0.428
+        }
+      },
+      "dark": {
+        "px_per_L": 80.0,
+        "level": "LA1.3",
+        "tick": 232,
+        "clock_s": 3.8666666666666667,
+        "knight": [
+          -3.008,
+          -11.03
+        ],
+        "place": {
+          "x": -3,
+          "y": -11,
+          "lightness": 0.20484,
+          "px": 27571
+        },
+        "place_of_the_order": 8,
+        "fight_at_the_still": null,
+        "view_L": [
+          24,
+          13.5
+        ],
+        "the_pages_row": {
+          "long_L": 6.95,
+          "radius_L": 0.4,
+          "gap_L": 2.1
+        },
+        "a_painter_for_solid_barrier_before_the_pages": false,
+        "stand_ins_of_the_scene": [
+          "level.enemy",
+          "level.enemy.form",
+          "level.enemy.flash",
+          "level.elite.going",
+          "level.shot",
+          "level.weapon.trace"
+        ],
+        "differs_from_the_still_without": {
+          "wood": 98237,
+          "wood-noshade": 93546,
+          "iron": 98399,
+          "ruin": 34095,
+          "told-bare": 173108,
+          "told": 182321,
+          "shapes": 64765
+        },
+        "tinted_differs_from_plain_px": 92498,
+        "in_its_lanes_differs_from_the_lanes_alone_px": 93528,
+        "in_its_lanes_differs_from_the_picket_alone_px": 173108,
+        "stakes_laid": 156,
+        "picket_read_back": {
+          "px_of_the_picket": 90754,
+          "left_row_px": [
+            323,
+            873
+          ],
+          "left_solid_px": [
+            320.0,
+            876.0
+          ],
+          "right_row_px": [
+            1047,
+            1600
+          ],
+          "right_solid_px": [
+            1044.0,
+            1600.0
+          ],
+          "the_window_cuts_the_row": {
+            "left": false,
+            "right": false
+          },
+          "left_row_drawn_L": 6.875,
+          "right_row_drawn_L": 6.912,
+          "the_solid_long_L": 6.95,
+          "clear_way_between_the_rows_px": 174,
+          "clear_way_L": 2.175,
+          "the_plans_gap_L": 2.1,
+          "lowest_px_under_the_line_L": 0.296,
+          "the_solids_lower_edge_L": 0.4,
+          "highest_px_over_the_line_L": 1.154,
+          "the_solids_upper_edge_L": 0.4
+        },
+        "floor_under_the_left_row": {
+          "lightness": 0.21308,
+          "box_px": [
+            320,
+            487,
+            876,
+            631
+          ],
+          "by_the_map": 0.20484
+        },
+        "against_the_floor": {
+          "plain": {
+            "the_pickets_px": 0.16365,
+            "the_floor_at_them": 0.22761,
+            "contrast": 1.299,
+            "darker_than_the_floor": true
+          },
+          "tinted": {
+            "the_pickets_px": 0.05996,
+            "the_floor_at_them": 0.22761,
+            "contrast": 2.525,
+            "darker_than_the_floor": true
+          }
+        },
+        "told_lanes": {
+          "the_pages_lanes": [
+            {
+              "x": -7.533235084434601,
+              "y": -11.030485721030177,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            },
+            {
+              "x": 1.5167649155653997,
+              "y": -11.030485721030177,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            }
+          ],
+          "marks_laid": 2,
+          "of_the_pickets_px_changed_by_the_lanes": 82702,
+          "share_changed": 0.9113
+        },
+        "the_lands_ruin_on_the_left_solid": {
+          "drawn_px": [
+            479,
+            717
+          ],
+          "drawn_L": 2.975,
+          "the_solid_long_L": 6.95,
+          "share_of_the_solids_length": 0.428
+        }
+      }
+    },
+    "ipad": {
+      "pale": {
+        "px_per_L": 98.534,
+        "level": "LA1.3",
+        "tick": 85,
+        "clock_s": 1.4166666666666667,
+        "knight": [
+          -0.516,
+          1.55
+        ],
+        "place": {
+          "x": -0.5,
+          "y": 1.5,
+          "lightness": 0.25249,
+          "px": 27222
+        },
+        "place_of_the_order": 1,
+        "fight_at_the_still": null,
+        "view_L": [
+          20.785,
+          15.588
+        ],
+        "the_pages_row": {
+          "long_L": 6.95,
+          "radius_L": 0.4,
+          "gap_L": 2.1
+        },
+        "a_painter_for_solid_barrier_before_the_pages": false,
+        "stand_ins_of_the_scene": [
+          "level.enemy",
+          "level.enemy.form",
+          "level.enemy.flash",
+          "level.elite.going",
+          "level.shot",
+          "level.weapon.trace"
+        ],
+        "differs_from_the_still_without": {
+          "wood": 149059,
+          "wood-noshade": 142151,
+          "iron": 149287,
+          "ruin": 51506,
+          "told-bare": 262216,
+          "told": 276400,
+          "shapes": 97655
+        },
+        "tinted_differs_from_plain_px": 140514,
+        "in_its_lanes_differs_from_the_lanes_alone_px": 142518,
+        "in_its_lanes_differs_from_the_picket_alone_px": 262216,
+        "stakes_laid": 156,
+        "picket_read_back": {
+          "px_of_the_picket": 137869,
+          "left_row_px": [
+            239,
+            917
+          ],
+          "left_solid_px": [
+            235.8,
+            920.6
+          ],
+          "right_row_px": [
+            1132,
+            1812
+          ],
+          "right_solid_px": [
+            1127.5,
+            1812.3
+          ],
+          "the_window_cuts_the_row": {
+            "left": false,
+            "right": false
+          },
+          "left_row_drawn_L": 6.881,
+          "right_row_drawn_L": 6.901,
+          "the_solid_long_L": 6.95,
+          "clear_way_between_the_rows_px": 215,
+          "clear_way_L": 2.182,
+          "the_plans_gap_L": 2.1,
+          "lowest_px_under_the_line_L": 0.301,
+          "the_solids_lower_edge_L": 0.4,
+          "highest_px_over_the_line_L": 1.15,
+          "the_solids_upper_edge_L": 0.4
+        },
+        "floor_under_the_left_row": {
+          "lightness": 0.25383,
+          "box_px": [
+            236,
+            711,
+            921,
+            888
+          ],
+          "by_the_map": 0.25249
+        },
+        "against_the_floor": {
+          "plain": {
+            "the_pickets_px": 0.16058,
+            "the_floor_at_them": 0.23181,
+            "contrast": 1.338,
+            "darker_than_the_floor": true
+          },
+          "tinted": {
+            "the_pickets_px": 0.05761,
+            "the_floor_at_them": 0.23181,
+            "contrast": 2.619,
+            "darker_than_the_floor": true
+          }
+        },
+        "told_lanes": {
+          "the_pages_lanes": [
+            {
+              "x": -5.04143523071242,
+              "y": 1.5495392672298032,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            },
+            {
+              "x": 4.008564769287581,
+              "y": 1.5495392672298032,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            }
+          ],
+          "marks_laid": 2,
+          "of_the_pickets_px_changed_by_the_lanes": 125465,
+          "share_changed": 0.91
+        },
+        "the_lands_ruin_on_the_left_solid": {
+          "drawn_px": [
+            431,
+            724
+          ],
+          "drawn_L": 2.974,
+          "the_solid_long_L": 6.95,
+          "share_of_the_solids_length": 0.428
+        }
+      },
+      "dark": {
+        "px_per_L": 98.534,
+        "level": "LA1.3",
+        "tick": 258,
+        "clock_s": 4.3,
+        "knight": [
+          -3.008,
+          -11.03
+        ],
+        "place": {
+          "x": -3,
+          "y": -11,
+          "lightness": 0.20484,
+          "px": 27571
+        },
+        "place_of_the_order": 8,
+        "fight_at_the_still": null,
+        "view_L": [
+          20.785,
+          15.588
+        ],
+        "the_pages_row": {
+          "long_L": 6.95,
+          "radius_L": 0.4,
+          "gap_L": 2.1
+        },
+        "a_painter_for_solid_barrier_before_the_pages": false,
+        "stand_ins_of_the_scene": [
+          "level.enemy",
+          "level.enemy.form",
+          "level.enemy.flash",
+          "level.elite.going",
+          "level.shot",
+          "level.weapon.trace"
+        ],
+        "differs_from_the_still_without": {
+          "wood": 149266,
+          "wood-noshade": 142054,
+          "iron": 149476,
+          "ruin": 51659,
+          "told-bare": 261931,
+          "told": 275904,
+          "shapes": 97750
+        },
+        "tinted_differs_from_plain_px": 140369,
+        "in_its_lanes_differs_from_the_lanes_alone_px": 141693,
+        "in_its_lanes_differs_from_the_picket_alone_px": 261931,
+        "stakes_laid": 156,
+        "picket_read_back": {
+          "px_of_the_picket": 137840,
+          "left_row_px": [
+            239,
+            917
+          ],
+          "left_solid_px": [
+            235.7,
+            920.5
+          ],
+          "right_row_px": [
+            1132,
+            1812
+          ],
+          "right_solid_px": [
+            1127.5,
+            1812.3
+          ],
+          "the_window_cuts_the_row": {
+            "left": false,
+            "right": false
+          },
+          "left_row_drawn_L": 6.881,
+          "right_row_drawn_L": 6.901,
+          "the_solid_long_L": 6.95,
+          "clear_way_between_the_rows_px": 215,
+          "clear_way_L": 2.182,
+          "the_plans_gap_L": 2.1,
+          "lowest_px_under_the_line_L": 0.3,
+          "the_solids_lower_edge_L": 0.4,
+          "highest_px_over_the_line_L": 1.151,
+          "the_solids_upper_edge_L": 0.4
+        },
+        "floor_under_the_left_row": {
+          "lightness": 0.20537,
+          "box_px": [
+            236,
+            711,
+            921,
+            889
+          ],
+          "by_the_map": 0.20484
+        },
+        "against_the_floor": {
+          "plain": {
+            "the_pickets_px": 0.15989,
+            "the_floor_at_them": 0.22317,
+            "contrast": 1.301,
+            "darker_than_the_floor": true
+          },
+          "tinted": {
+            "the_pickets_px": 0.05704,
+            "the_floor_at_them": 0.22317,
+            "contrast": 2.552,
+            "darker_than_the_floor": true
+          }
+        },
+        "told_lanes": {
+          "the_pages_lanes": [
+            {
+              "x": -7.533235084434601,
+              "y": -11.030485721030177,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            },
+            {
+              "x": 1.5167649155653997,
+              "y": -11.030485721030177,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            }
+          ],
+          "marks_laid": 2,
+          "of_the_pickets_px_changed_by_the_lanes": 125622,
+          "share_changed": 0.9114
+        },
+        "the_lands_ruin_on_the_left_solid": {
+          "drawn_px": [
+            431,
+            724
+          ],
+          "drawn_L": 2.974,
+          "the_solid_long_L": 6.95,
+          "share_of_the_solids_length": 0.428
+        }
+      }
+    },
+    "phoneSideways": {
+      "pale": {
+        "px_per_L": 96.442,
+        "level": "LA1.3",
+        "tick": 85,
+        "clock_s": 1.4166666666666667,
+        "knight": [
+          -0.516,
+          1.55
+        ],
+        "place": {
+          "x": -0.5,
+          "y": 1.5,
+          "lightness": 0.25249,
+          "px": 27222
+        },
+        "place_of_the_order": 1,
+        "fight_at_the_still": null,
+        "view_L": [
+          26.503,
+          12.225
+        ],
+        "the_pages_row": {
+          "long_L": 6.95,
+          "radius_L": 0.4,
+          "gap_L": 2.1
+        },
+        "a_painter_for_solid_barrier_before_the_pages": false,
+        "stand_ins_of_the_scene": [
+          "level.enemy",
+          "level.enemy.form",
+          "level.enemy.flash",
+          "level.elite.going",
+          "level.shot",
+          "level.weapon.trace"
+        ],
+        "differs_from_the_still_without": {
+          "wood": 143150,
+          "wood-noshade": 136149,
+          "iron": 143408,
+          "ruin": 49555,
+          "told-bare": 250637,
+          "told": 264206,
+          "shapes": 93360
+        },
+        "tinted_differs_from_plain_px": 134592,
+        "in_its_lanes_differs_from_the_lanes_alone_px": 136683,
+        "in_its_lanes_differs_from_the_picket_alone_px": 250637,
+        "stakes_laid": 156,
+        "picket_read_back": {
+          "px_of_the_picket": 131981,
+          "left_row_px": [
+            510,
+            1173
+          ],
+          "left_solid_px": [
+            506.5,
+            1176.8
+          ],
+          "right_row_px": [
+            1383,
+            2050
+          ],
+          "right_solid_px": [
+            1379.3,
+            2049.6
+          ],
+          "the_window_cuts_the_row": {
+            "left": false,
+            "right": false
+          },
+          "left_row_drawn_L": 6.875,
+          "right_row_drawn_L": 6.916,
+          "the_solid_long_L": 6.95,
+          "clear_way_between_the_rows_px": 210,
+          "clear_way_L": 2.177,
+          "the_plans_gap_L": 2.1,
+          "lowest_px_under_the_line_L": 0.295,
+          "the_solids_lower_edge_L": 0.4,
+          "highest_px_over_the_line_L": 1.146,
+          "the_solids_upper_edge_L": 0.4
+        },
+        "floor_under_the_left_row": {
+          "lightness": 0.25383,
+          "box_px": [
+            507,
+            521,
+            1177,
+            694
+          ],
+          "by_the_map": 0.25249
+        },
+        "against_the_floor": {
+          "plain": {
+            "the_pickets_px": 0.16054,
+            "the_floor_at_them": 0.23181,
+            "contrast": 1.338,
+            "darker_than_the_floor": true
+          },
+          "tinted": {
+            "the_pickets_px": 0.05754,
+            "the_floor_at_them": 0.23181,
+            "contrast": 2.62,
+            "darker_than_the_floor": true
+          }
+        },
+        "told_lanes": {
+          "the_pages_lanes": [
+            {
+              "x": -5.04143523071242,
+              "y": 1.5495392672298032,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            },
+            {
+              "x": 4.008564769287581,
+              "y": 1.5495392672298032,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            }
+          ],
+          "marks_laid": 2,
+          "of_the_pickets_px_changed_by_the_lanes": 120135,
+          "share_changed": 0.9102
+        },
+        "the_lands_ruin_on_the_left_solid": {
+          "drawn_px": [
+            698,
+            985
+          ],
+          "drawn_L": 2.976,
+          "the_solid_long_L": 6.95,
+          "share_of_the_solids_length": 0.428
+        }
+      },
+      "dark": {
+        "px_per_L": 96.442,
+        "level": "LA1.3",
+        "tick": 277,
+        "clock_s": 4.616666666666666,
+        "knight": [
+          -3.007,
+          -11.025
+        ],
+        "place": {
+          "x": -3,
+          "y": -11,
+          "lightness": 0.20484,
+          "px": 27571
+        },
+        "place_of_the_order": 8,
+        "fight_at_the_still": null,
+        "view_L": [
+          26.503,
+          12.225
+        ],
+        "the_pages_row": {
+          "long_L": 6.95,
+          "radius_L": 0.4,
+          "gap_L": 2.1
+        },
+        "a_painter_for_solid_barrier_before_the_pages": false,
+        "stand_ins_of_the_scene": [
+          "level.enemy",
+          "level.enemy.form",
+          "level.enemy.flash",
+          "level.elite.going",
+          "level.shot",
+          "level.weapon.trace"
+        ],
+        "differs_from_the_still_without": {
+          "wood": 142560,
+          "wood-noshade": 135771,
+          "iron": 142846,
+          "ruin": 49477,
+          "told-bare": 250022,
+          "told": 263476,
+          "shapes": 93652
+        },
+        "tinted_differs_from_plain_px": 134312,
+        "in_its_lanes_differs_from_the_lanes_alone_px": 136095,
+        "in_its_lanes_differs_from_the_picket_alone_px": 250044,
+        "stakes_laid": 156,
+        "picket_read_back": {
+          "px_of_the_picket": 131567,
+          "left_row_px": [
+            510,
+            1173
+          ],
+          "left_solid_px": [
+            506.5,
+            1176.7
+          ],
+          "right_row_px": [
+            1383,
+            2050
+          ],
+          "right_solid_px": [
+            1379.3,
+            2049.5
+          ],
+          "the_window_cuts_the_row": {
+            "left": false,
+            "right": false
+          },
+          "left_row_drawn_L": 6.875,
+          "right_row_drawn_L": 6.916,
+          "the_solid_long_L": 6.95,
+          "clear_way_between_the_rows_px": 210,
+          "clear_way_L": 2.177,
+          "the_plans_gap_L": 2.1,
+          "lowest_px_under_the_line_L": 0.294,
+          "the_solids_lower_edge_L": 0.4,
+          "highest_px_over_the_line_L": 1.147,
+          "the_solids_upper_edge_L": 0.4
+        },
+        "floor_under_the_left_row": {
+          "lightness": 0.22744,
+          "box_px": [
+            506,
+            521,
+            1177,
+            695
+          ],
+          "by_the_map": 0.20484
+        },
+        "against_the_floor": {
+          "plain": {
+            "the_pickets_px": 0.16319,
+            "the_floor_at_them": 0.22665,
+            "contrast": 1.298,
+            "darker_than_the_floor": true
+          },
+          "tinted": {
+            "the_pickets_px": 0.06003,
+            "the_floor_at_them": 0.22665,
+            "contrast": 2.514,
+            "darker_than_the_floor": true
+          }
+        },
+        "told_lanes": {
+          "the_pages_lanes": [
+            {
+              "x": -7.531832694011641,
+              "y": -11.025340067957336,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            },
+            {
+              "x": 1.5181673059883605,
+              "y": -11.025340067957336,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            }
+          ],
+          "marks_laid": 2,
+          "of_the_pickets_px_changed_by_the_lanes": 119812,
+          "share_changed": 0.9107
+        },
+        "the_lands_ruin_on_the_left_solid": {
+          "drawn_px": [
+            698,
+            985
+          ],
+          "drawn_L": 2.976,
+          "the_solid_long_L": 6.95,
+          "share_of_the_solids_length": 0.428
+        }
+      }
+    },
+    "phoneUpright": {
+      "pale": {
+        "px_per_L": 96.442,
+        "level": "LA1.3",
+        "tick": 85,
+        "clock_s": 1.4166666666666667,
+        "knight": [
+          -0.516,
+          1.55
+        ],
+        "place": {
+          "x": -0.5,
+          "y": 1.5,
+          "lightness": 0.25249,
+          "px": 27222
+        },
+        "place_of_the_order": 1,
+        "fight_at_the_still": null,
+        "view_L": [
+          12.225,
+          26.503
+        ],
+        "the_pages_row": {
+          "long_L": 6.95,
+          "radius_L": 0.4,
+          "gap_L": 2.1
+        },
+        "a_painter_for_solid_barrier_before_the_pages": false,
+        "stand_ins_of_the_scene": [
+          "level.enemy",
+          "level.enemy.form",
+          "level.enemy.flash",
+          "level.elite.going",
+          "level.shot",
+          "level.weapon.trace"
+        ],
+        "differs_from_the_still_without": {
+          "wood": 106192,
+          "wood-noshade": 101272,
+          "iron": 106357,
+          "ruin": 49392,
+          "told-bare": 177433,
+          "told": 187392,
+          "shapes": 93570
+        },
+        "tinted_differs_from_plain_px": 100141,
+        "in_its_lanes_differs_from_the_lanes_alone_px": 100670,
+        "in_its_lanes_differs_from_the_picket_alone_px": 177433,
+        "stakes_laid": 156,
+        "picket_read_back": {
+          "px_of_the_picket": 98381,
+          "left_row_px": [
+            0,
+            485
+          ],
+          "left_solid_px": [
+            -182.0,
+            488.3
+          ],
+          "right_row_px": [
+            695,
+            1179
+          ],
+          "right_solid_px": [
+            690.8,
+            1361.1
+          ],
+          "the_window_cuts_the_row": {
+            "left": true,
+            "right": true
+          },
+          "left_row_drawn_L": 5.029,
+          "right_row_drawn_L": 5.019,
+          "the_solid_long_L": 6.95,
+          "clear_way_between_the_rows_px": 210,
+          "clear_way_L": 2.177,
+          "the_plans_gap_L": 2.1,
+          "lowest_px_under_the_line_L": 0.299,
+          "the_solids_lower_edge_L": 0.4,
+          "highest_px_over_the_line_L": 1.153,
+          "the_solids_upper_edge_L": 0.4
+        },
+        "floor_under_the_left_row": {
+          "lightness": 0.25337,
+          "box_px": [
+            0,
+            1085,
+            488,
+            1259
+          ],
+          "by_the_map": 0.25249
+        },
+        "against_the_floor": {
+          "plain": {
+            "the_pickets_px": 0.16187,
+            "the_floor_at_them": 0.23304,
+            "contrast": 1.336,
+            "darker_than_the_floor": true
+          },
+          "tinted": {
+            "the_pickets_px": 0.05808,
+            "the_floor_at_them": 0.23304,
+            "contrast": 2.619,
+            "darker_than_the_floor": true
+          }
+        },
+        "told_lanes": {
+          "the_pages_lanes": [
+            {
+              "x": -5.04143523071242,
+              "y": 1.5495392672298032,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            },
+            {
+              "x": 4.008564769287581,
+              "y": 1.5495392672298032,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            }
+          ],
+          "marks_laid": 2,
+          "of_the_pickets_px_changed_by_the_lanes": 89686,
+          "share_changed": 0.9116
+        }
+      },
+      "dark": {
+        "px_per_L": 96.442,
+        "level": "LA1.3",
+        "tick": 232,
+        "clock_s": 3.8666666666666667,
+        "knight": [
+          -3.008,
+          -11.03
+        ],
+        "place": {
+          "x": -3,
+          "y": -11,
+          "lightness": 0.20484,
+          "px": 27571
+        },
+        "place_of_the_order": 8,
+        "fight_at_the_still": null,
+        "view_L": [
+          12.225,
+          26.503
+        ],
+        "the_pages_row": {
+          "long_L": 6.95,
+          "radius_L": 0.4,
+          "gap_L": 2.1
+        },
+        "a_painter_for_solid_barrier_before_the_pages": false,
+        "stand_ins_of_the_scene": [
+          "level.enemy",
+          "level.enemy.form",
+          "level.enemy.flash",
+          "level.elite.going",
+          "level.shot",
+          "level.weapon.trace"
+        ],
+        "differs_from_the_still_without": {
+          "wood": 106341,
+          "wood-noshade": 101213,
+          "iron": 106520,
+          "ruin": 49532,
+          "told-bare": 176517,
+          "told": 186854,
+          "shapes": 93732
+        },
+        "tinted_differs_from_plain_px": 100118,
+        "in_its_lanes_differs_from_the_lanes_alone_px": 101422,
+        "in_its_lanes_differs_from_the_picket_alone_px": 176517,
+        "stakes_laid": 156,
+        "picket_read_back": {
+          "px_of_the_picket": 98309,
+          "left_row_px": [
+            0,
+            485
+          ],
+          "left_solid_px": [
+            -182.0,
+            488.3
+          ],
+          "right_row_px": [
+            695,
+            1179
+          ],
+          "right_solid_px": [
+            690.8,
+            1361.1
+          ],
+          "the_window_cuts_the_row": {
+            "left": true,
+            "right": true
+          },
+          "left_row_drawn_L": 5.029,
+          "right_row_drawn_L": 5.019,
+          "the_solid_long_L": 6.95,
+          "clear_way_between_the_rows_px": 210,
+          "clear_way_L": 2.177,
+          "the_plans_gap_L": 2.1,
+          "lowest_px_under_the_line_L": 0.296,
+          "the_solids_lower_edge_L": 0.4,
+          "highest_px_over_the_line_L": 1.145,
+          "the_solids_upper_edge_L": 0.4
+        },
+        "floor_under_the_left_row": {
+          "lightness": 0.2154,
+          "box_px": [
+            0,
+            1086,
+            488,
+            1259
+          ],
+          "by_the_map": 0.20484
+        },
+        "against_the_floor": {
+          "plain": {
+            "the_pickets_px": 0.16619,
+            "the_floor_at_them": 0.2289,
+            "contrast": 1.29,
+            "darker_than_the_floor": true
+          },
+          "tinted": {
+            "the_pickets_px": 0.06135,
+            "the_floor_at_them": 0.2289,
+            "contrast": 2.505,
+            "darker_than_the_floor": true
+          }
+        },
+        "told_lanes": {
+          "the_pages_lanes": [
+            {
+              "x": -7.533235084434601,
+              "y": -11.030485721030177,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            },
+            {
+              "x": 1.5167649155653997,
+              "y": -11.030485721030177,
+              "hx": 3.475,
+              "hy": 0,
+              "w": 0.4,
+              "tellTicks": 30
+            }
+          ],
+          "marks_laid": 2,
+          "of_the_pickets_px_changed_by_the_lanes": 89293,
+          "share_changed": 0.9083
+        }
+      }
+    }
+  },
+  "pages": [
+    {
+      "file": "Dusk Knight - Working - A raised solid of land 1 as a picket of the ring's stakes, a working look by code, no take, the tree holds main 5c604899 - thirty-second sheet, page 1 of 8 - 1416x5449.jpg",
+      "bytes": 2965209,
+      "quality": 92,
+      "size": [
+        1416,
+        5449
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - A raised solid of land 1 as a picket of the ring's stakes, a working look by code, no take, the tree holds main 5c604899 - thirty-second sheet, page 2 of 8 - 1524x3206.jpg",
+      "bytes": 1379744,
+      "quality": 92,
+      "size": [
+        1524,
+        3206
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - A raised solid of land 1 as a picket of the ring's stakes, a working look by code, no take, the tree holds main 5c604899 - thirty-second sheet, page 3 of 8 - 1732x2211.jpg",
+      "bytes": 1128221,
+      "quality": 92,
+      "size": [
+        1732,
+        2211
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - A raised solid of land 1 as a picket of the ring's stakes, a working look by code, no take, the tree holds main 5c604899 - thirty-second sheet, page 4 of 8 - 1732x2211.jpg",
+      "bytes": 1142495,
+      "quality": 92,
+      "size": [
+        1732,
+        2211
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - A raised solid of land 1 as a picket of the ring's stakes, a working look by code, no take, the tree holds main 5c604899 - thirty-second sheet, page 5 of 8 - 1696x2186.jpg",
+      "bytes": 1112230,
+      "quality": 92,
+      "size": [
+        1696,
+        2186
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - A raised solid of land 1 as a picket of the ring's stakes, a working look by code, no take, the tree holds main 5c604899 - thirty-second sheet, page 6 of 8 - 1696x2186.jpg",
+      "bytes": 1129073,
+      "quality": 92,
+      "size": [
+        1696,
+        2186
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - A raised solid of land 1 as a picket of the ring's stakes, a working look by code, no take, the tree holds main 5c604899 - thirty-second sheet, page 7 of 8 - 1235x3957.jpg",
+      "bytes": 1528419,
+      "quality": 92,
+      "size": [
+        1235,
+        3957
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - A raised solid of land 1 as a picket of the ring's stakes, a working look by code, no take, the tree holds main 5c604899 - thirty-second sheet, page 8 of 8 - 2232x2209.jpg",
+      "bytes": 1481018,
+      "quality": 92,
+      "size": [
+        2232,
+        2209
+      ]
+    }
+  ],
+  "fault": "ONE THING READS AS ANOTHER: plain, the picket IS the ring's own wall, the same stakes, standing inside the ring: a fresh eye takes it for a piece of the arena's wall and not for a thing the lord raised a moment ago. Tinted, it reads as charred or tarred wood: the grain and the rope bindings show through the tint; it is no iron. A row that runs down the screen reads as a bundle of long poles, its stakes' pictures lying over each other down the screen; a row aslant reads as steps. DOES NOT MATCH THE PLAN'S WORDS: the plan asks for iron pikes whose tips break through parted stone seams; these are thick wooden posts, as tall as the knight's horse, and they stand on grass and paving alike with no parted seam, no broken ground and no thrown earth at their feet. FLAT OR PLASTIC MATERIAL: the lattice is even, three straight lines of feet at one step and the stakes near one height, so two rows read as two neat blocks of fence; the tint flattens the wood's light to one dark tone. VISIBLE SEAM OR EDGE: each row ends in a straight cut with no end post; the contact shade is a small dark oval under each stake and no shadow of the row as a whole falls on the ground. BLURRY WHERE IT SHOULD BE SHARP: in the wide window the stakes are softer than the knight and the land's paving beside them (the pack's picture drawn smaller than it is). STRETCHED OR SMEARED SURFACE, and MOTION THAT FLOATS: rising, each stake is squashed on its foot: the stubs at a quarter and a half of their height are fat pegs with their bindings pressed flat, and nothing breaks the ground; it is the ring wall's rise and its fault. PARTS PASS THROUGH EACH OTHER, on this tree: the told lanes are drawn over the stakes and tint them, and a mark's dark edge line runs across their upper halves, so the picket reads as painted on the ground under the mark; the knight's own dust drifts over the row's inner end; a body behind a row would be drawn whole over it (STATED from the code of this tree; no body but the knight is on these stills). The plain picket's wood is near the worn earth's own lightness: on the bare earth its outlines carry it and its body does not.",
+  "seen": "Each strip is the still at 100 percent, the knight standing in the gap between the two rows; the pale wisp near him is his own dust of the ride and the spark under him on some stills an effect of the game at that tick: both are the game's. On the sideways phone's darkest floor (tick 277) the knight wears a pale line round him and a bright streak lies under him: the game's own drawing of him at that tick, not this sheet's; whether that line stands or passes was NOT MEASURED here. The two floors differ less to the eye than their names say: land 1's Courtyard is grass, worn earth and scattered paving everywhere, and the palest strip is mostly worn earth and paving, the darkest mostly grass. The land's own ruin, drawn by the game's painter on the same solid, covers less than half of it and leaves the rest of a solid row bare: it cannot stand for a raised row as it is. The round raised solid on the last page is the fallen chunk of the thirty-first sheet.",
+  "the_looks_picks": "pitchShare: 1.7, rowsApartL: 0.28, iron: 0x8e98ad"
+}

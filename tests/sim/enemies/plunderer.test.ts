@@ -7,7 +7,7 @@ import { radians } from '../../../src/sim/enemies/bodies';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { burstOf, fleeWay, gaitAt, playOf, plunderer } from '../../../src/sim/enemies/plunderer';
 import { classOf, has, marked, num } from '../../../src/sim/enemies/reads';
-import { makeHandBed, spendBurst } from './handbed';
+import { RIDE_LIMIT_MS, makeHandBed, spendBurst } from './handbed';
 import type { HandBed } from './handbed';
 
 const KICK = 'Back Kick, Plunderer';
@@ -334,4 +334,81 @@ describe('Back Kick, Plunderer', () => {
     bed.step();
     expect(bed.state.hazards).toEqual([]);
   });
+});
+
+// BALANCE-build.md l.94 (LR80): "When a regular or an elite freezes, its body and all its clocks stop ... At
+// the thaw the body, clocks and marks resume from the same point." The burst and the rest after it are
+// clocks of the body (l.488): frozen inside either, it rides on from the thaw as its never-frozen twin rode
+// from the tick of the freeze, the freeze's length later, and its next burst comes no sooner.
+describe('a Plunderer frozen inside its burst or its rest (BALANCE-build.md l.94, LR80)', () => {
+  type Stage = 'burst' | 'rest';
+
+  /**
+   * The lengths of a burst and of its rest in ticks: the data's where it names a burst; where it names none,
+   * stand-ins of this test, the card's own recovery and its rest of the tougher tier.
+   */
+  function lengths(bed: HandBed): { burst: number; rest: number; named: boolean } {
+    const burst = burstOf(bed.state, bed.ctx);
+    if (burst) return { burst: bed.ctx.ticks(burst.burst_s), rest: bed.ctx.ticks(burst.rest_s), named: true };
+    return { burst: bed.ctx.ticks(num(KICK, 'recovery_s')), rest: bed.ctx.ticks(num(KICK, 'tougher_burstRest_s')), named: false };
+  }
+
+  /**
+   * A Plunderer seen, the stage under way from this tick (the two clocks of its bag as the hand writes them
+   * at a burst's start, or leaves them at its end), the rider trailing inside the burst's reach. It has
+   * kicked in this life (l.492, once), so the ride of this test is its flight alone.
+   */
+  function laid(stage: Stage): { bed: HandBed; e: Enemy; trail: () => void } {
+    const { bed, e } = bedWith(num(KICK, 'range_L') / 2);
+    bed.step(0);
+    void plunderer.plays(e);
+    const len = lengths(bed);
+    const burstUntil = bed.state.clock.tick + (stage === 'burst' ? len.burst : 0);
+    e.ai['plunderer'] = { seenAt: 0, burstUntil, restUntil: burstUntil + len.rest, kicked: true };
+    return { bed, e, trail: () => bed.rider({ x: e.pos.x - num(KICK, 'range_L') / 2, y: e.pos.y }) };
+  }
+
+  for (const stage of ['burst', 'rest'] as const) {
+    it(`frozen inside its ${stage}, it rides on from the thaw as its never-frozen twin, and its next burst comes no sooner`, { timeout: RIDE_LIMIT_MS }, () => {
+      const twin = laid(stage);
+      const frozen = laid(stage);
+      const { ctx, data } = frozen.bed;
+      const len = lengths(frozen.bed);
+      const held = ctx.ticks(data.number('status_freeze_s'));
+      // Half of the stage is over when the freeze lands.
+      const into = Math.floor(len[stage] / 2);
+      expect(into).toBeGreaterThan(0);
+      twin.bed.step(into, twin.trail);
+      frozen.bed.step(into, frozen.trail);
+      expect(frozen.e.pos).toEqual(twin.e.pos);
+      expect(twin.bed.state.clock.tick).toBeLessThan(playOf(twin.e)[stage === 'burst' ? 'burstUntil' : 'restUntil']);
+
+      // The freeze: the body stands for its length (the bed asks the hand's `hold` of a held body, as the module does).
+      const at = { x: frozen.e.pos.x, y: frozen.e.pos.y };
+      frozen.e.stunUntil = frozen.bed.state.clock.tick + held + 1;
+      frozen.bed.step(held, () => expect(frozen.e.pos).toEqual(at));
+      // Its clocks stood with it: what was left of each at the freeze is left at the thaw.
+      expect(playOf(frozen.e).restUntil).toBe(playOf(twin.e).restUntil + held);
+      if (stage === 'burst') expect(playOf(frozen.e).burstUntil).toBe(playOf(twin.e).burstUntil + held);
+
+      // The thaw: tick for tick the twin's ride, through what is left of the stage, the rest, and the burst
+      // after it where the data names one.
+      const bursts = { twin: -1, frozen: -1 };
+      const until = { twin: playOf(twin.e).burstUntil, frozen: playOf(frozen.e).burstUntil };
+      const on = len.burst + len.rest + len.burst;
+      expect(on).toBeGreaterThanOrEqual(data.stepHz);
+      for (let i = 0; i < on; i++) {
+        twin.bed.step(1, twin.trail);
+        frozen.bed.step(1, frozen.trail);
+        expect(frozen.e.pos, `step ${i} after the thaw`).toEqual(twin.e.pos);
+        if (bursts.twin < 0 && playOf(twin.e).burstUntil !== until.twin) bursts.twin = i;
+        if (bursts.frozen < 0 && playOf(frozen.e).burstUntil !== until.frozen) bursts.frozen = i;
+      }
+      // The next burst: the same step of both rides, so the freeze's length later on the level's clock.
+      expect(bursts.frozen).toBe(bursts.twin);
+      expect(bursts.twin >= 0).toBe(len.named);
+      // The escape's clock is not of this test: both rides end inside it.
+      expect(frozen.bed.state.clock.tick).toBeLessThan(ctx.ticks(data.number('gold_runner_escape_s')));
+    });
+  }
 });

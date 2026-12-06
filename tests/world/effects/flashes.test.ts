@@ -183,6 +183,32 @@ describe('the blight line\'s puff and its spread', () => {
       expect(run(by(MUTATION_BLIGHT), one, 300)[0]!.alpha).toBeCloseTo(most, 12);
     }
   });
+  it('O1146 (R94): on a kept circle that names `keptUntil` the puff and its stain read their life from the ITEM, `sink.now` less `endAt` over `keptUntil` less `endAt`, whatever length the scene keeps it for: shown on every tick before the last listed, thinning each tick, the stain within it, and nothing past it', () => {
+    const most = settingNumber('weapon_ground_alpha_max') * CENSER.under;
+    for (const kept of [3, 6, LIFE, LIFE + 5]) {
+      const at = (now: number): Laid[] => run(by(MUTATION_BLIGHT), { ...spread, ...(now > 300 ? { endAt: 300, keptUntil: 300 + kept } : {}) } as WorldItem, now);
+      let before = Infinity, stains = 0;
+      for (let now = 300; now < 300 + kept; now++) {
+        const laid = at(now);
+        // the curls at the share of the kept time that is left, of their most: the life is the item's, not a length of the painter's
+        expect(laid[0]!.frame).toBe(`${CENSER_PART}/curls`);
+        expect(laid[0]!.alpha).toBeCloseTo(most * (1 - (now - 300) / kept), 12);
+        expect(laid[0]!.alpha).toBeLessThan(before);
+        before = laid[0]!.alpha;
+        expect(laid.length).toBeLessThanOrEqual(2);
+        if (laid.length === 2) { stains++; expect(laid[1]!.alpha).toBeGreaterThan(0); }
+      }
+      // the stain is seen inside the kept time (never on the tick the circle is laid: the bright moment is the body's), and never outlives the curls
+      expect(at(300)).toHaveLength(1);
+      expect(stains).toBeGreaterThan(0);
+      // the last tick the scene lists it the whole is spent: nothing; and nothing past it
+      expect(at(300 + kept)).toEqual([]);
+      expect(at(300 + kept + 1)).toEqual([]);
+    }
+    // a scene that names none: as before, over the shortest hit's time
+    expect(run(by(MUTATION_BLIGHT), { ...spread, endAt: 300 } as WorldItem, 300 + LIFE - 1)).not.toEqual([]);
+    expect(run(by(MUTATION_BLIGHT), { ...spread, endAt: 300 } as WorldItem, 300 + LIFE)).toEqual([]);
+  });
   it('at a death, not at the knight, leave a faint dark stain under the curls and NO strike: nothing of the ground look is light, nothing of it is brighter than the curls (BUILD-47 2, the manager, by the lead\'s mail of Dec 4, 2026, 6:12 AM MT: "What lies on the floor beyond, the stain and the spread\'s curls, stays in the capped layer")', () => {
     const most = settingNumber('weapon_ground_alpha_max') * CENSER.under;
     const strike = book(`${CURSE_PART}/strike`)!;

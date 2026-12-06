@@ -161,6 +161,16 @@ export const sapper: Hand = {
       const r = blastRadius(state, ctx, e);
       const zones = isElite(e) ? [{ r: num(heading, 'coreRadius_L'), cls: classes[0]! }, { r, cls: classes[1]! }] : [{ r, cls: classes[0]! }];
       k.st = 'strike';
+      // The strike's beat (src/sim/contract/events.ts l.10 to 14, "'strike' on the tick the hazard goes
+      // live"; the lead's ruling of Dec 5, 2026, 8:29 AM MT): the body leaves on this tick, before the
+      // module's copy of its card could say it, so the hand says it here, as the module would: one event
+      // a stage, with the first ring of the attack, at the ring's middle. No recovery beat (the ruling).
+      const ring = state.hazards.find((h) => h.id === k.hz && h.phase !== 'spent');
+      const middle = ring && (ring.shape.kind === 'circle' || ring.shape.kind === 'ring') ? ring.shape : e.pos;
+      ctx.emit({
+        type: 'attackBeat', id: e.id, hazard: ring ? ring.id : -1, body: e.body, attack: heading.split(',')[0]!.trim(),
+        class: ring ? ring.class : classes[0]!, beat: 'strike', pos: { x: middle.x, y: middle.y },
+      });
       k.hz = -1;
       blastBodies(state, ctx, host, e.pos, e, e.id, zones);
       // The land rules of the list: a live blast's centre and the bearing the fuse was lit on (never a Dead
@@ -213,10 +223,17 @@ export const sapper: Hand = {
     // tick it is spent), marked own.effect 'none', so that the rider's step never reads it and the scene can
     // tell it from a danger mark.
     const end = at + ctx.ticks(num(DEAD, 'strike_s'));
+    const shape = { kind: 'circle' as const, x: e.pos.x, y: e.pos.y, r };
     addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: DEAD.split(',')[0]!.trim(), class: cls, phase: 'tell',
-      shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r }, liveAt: end, endAt: end, once: true, raw: host.raw(cls),
+      shape, liveAt: end, endAt: end, once: true, raw: host.raw(cls),
       effect: 'none',
+      // "Show a neutral broken spark at the death point ... Chain links show a growing neutral spark during
+      // their 0.10 s delay" (l.303): the contract's word of that look (R71, NEUTRAL_MARK_KINDS 'spark'), on a
+      // hazard that has an effect, from the tick of the death (the lead's order of Dec 5, 2026, 4:20 AM MT).
+      // PICK (ENEMIES-behaviours.md l.303 names the spark "at the death point" and no size for it): the
+      // mark's shape is the pop's own disk, the ground its blow reaches. To undo: another circle here.
+      mark: { kind: 'spark', shape: { ...shape }, from: tick },
       own: { hand: DEAD_FUSE, stays: true, effect: 'none', at, waits: link },
     });
     if (!link) blastBodies(state, ctx, host, e.pos, null, e.id, [{ r, cls }]);

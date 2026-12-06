@@ -30,7 +30,9 @@ const LEVEL = 'LA1.10' as LevelId;
 /** How many pictures of the outline the painter lays for the item at a time (the flash's own left out by `flags` 0). */
 function outline(item: WorldItem, now: number): number {
   let n = 0;
-  const sink: WorldSink = { now, add: () => { throw new Error('the painted rider lays no stand-in shape'); }, picture: (f) => { if (f.split('/')[1]!.startsWith('flash-')) n++; } };
+  // A whole key's white shape is made at the draw (`shapeOf`; no pack holds its `flash-` frame since the lead's
+  // ruling of Dec 4, 2026, 11:03 PM MT): a shape counts as the stored frame it was.
+  const sink: WorldSink = { now, add: () => { throw new Error('the painted rider lays no stand-in shape'); }, picture: (f) => { if (f.split('/')[1]!.startsWith('flash-')) n++; }, shapeOf: () => { n++; } };
   riderPainter(every)({ ...item, flags: 0 }, sink);
   return n;
 }

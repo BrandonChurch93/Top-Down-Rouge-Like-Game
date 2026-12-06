@@ -1,0 +1,199 @@
+// The Title's painting, WORKING PICTURES, NOT APPROVED (O1228; the lead's rulings of Dec 4, 2026, 11:29 and 11:30 PM
+// MT, and of Dec 5, 12:51, 12:59 and 1:43 AM MT): four cuts, one a judged window, made by
+// assets-src/ui-kit/title/make.py from the takes under original/takes/. Held here: a cut is its window's shape, none
+// wider or taller than the most a side may be, each what the script gives; EACH IS BOUND AS A ROW OF ITS WINDOW'S
+// FAMILY, `art.title.<family>`, carrying the word `window` (the screens' reader: src/ui/kit-register.ts, WINDOW_KEY,
+// on agent/screens-3-ring b2f2ada87: a row whose `window` does not hold the window's family is not loaded at all),
+// so that a window fetches and decodes ONE painting; and the default rider's cut on clear, `art.title.rider`, is a
+// row of every window ("the rider IS a layer", game-plan/SCREENS-menus.md l.86, l.116, l.624; LR382). All are held
+// `menus`: no ride holds one. The placeholders of the carried layouts stand for the rows (TITLE_STOOD_FOR) until the
+// screens name them (kit/REQUESTS.md R132).
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
+
+const { HOLDS, LAYOUTS, ROOT, SIDE_MOST, SRC, STOOD_FOR, TITLE_STOOD_FOR, build, sizeOf } = kitScript;
+/** Read as it stands, so that the file fails in its tests and not at its head while the name is not there. */
+const WINDOW_KEY = (kitScript as unknown as { WINDOW_KEY?: string }).WINDOW_KEY;
+
+/** The limit of a test that reads carried files and decodes pictures (the lead's rule: a named number of its own). */
+const READS_MS = 60_000;
+const TITLE = 'title';
+const TRIAL = 'trial.json';
+/** A cut's name by its window of config/showcase.json (make.py, `NAMES`). */
+const NAMES: Record<string, string> = { wide: 'wide', ipad: 'ipad', phoneUpright: 'upright', phoneSideways: 'sideways' };
+
+type Window = { width: number; height: number };
+type Row = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; status: string; from: string };
+
+const read = (path: string): unknown => JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
+const windows = (read('config/showcase.json') as { windows: Record<string, Window | string> }).windows;
+const trial = read(`${SRC}/${TITLE}/${TRIAL}`) as { note: string; parts: Record<string, Row> };
+/** The families of the window rule and the px of each one's reference window (src/data/ui/rules.json `shapes`). */
+const shapes = (read('src/data/ui/rules.json') as { shapes: Record<string, { pt: [number, number]; px_per_pt: number }> }).shapes;
+const FAMILIES = Object.keys(shapes);
+const pxOf = (family: string): [number, number] => [shapes[family]!.pt[0] * shapes[family]!.px_per_pt, shapes[family]!.pt[1] * shapes[family]!.px_per_pt];
+/** The family whose reference window a judged window is, by its size. */
+const familyOf = (win: Window): string => FAMILIES.find((f) => pxOf(f)[0] === win.width && pxOf(f)[1] === win.height)!;
+/** The row of a family's painting, and the rider's. */
+const rowName = (family: string) => `art.title.${family}`;
+const RIDER = 'art.title.rider';
+/** The placeholders of the carried layouts that the rows stand for until the screens name them. */
+const paintingAt = (family: string) => `PLACEHOLDER ART OWED: Title painting, ${pxOf(family).join(' x ')} px`;
+const RIDER_AT = 'rider layer (knight; Greatsword rider owed)';
+/** The picture Brandon approved for the knight on the horse, KN1-1, in the planning record. */
+const APPROVED = 'references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png';
+
+type Bind = { piece: string; take: string; take_from?: string; status: string; why: string; window?: string };
+type Part = { file: string; size: [number, number]; kind: string; status?: string; hold?: string; window?: string | string[]; from?: string; asked_by?: string[] };
+type El = { name?: string; part?: string; children?: El[] };
+const binds = (read(`${SRC}/binds.json`) as { rows: Record<string, Bind> }).rows;
+const made = build(ROOT) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
+const parts = made.register.parts;
+/** The shapes of the carried layouts that hold an element of a name, and the screens. */
+function standing(name: string): { shapes: Set<string>; screens: Set<string> } {
+  const out = { shapes: new Set<string>(), screens: new Set<string>() };
+  for (const d of readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter((x) => x.isDirectory())) {
+    for (const f of readdirSync(join(ROOT, LAYOUTS, d.name)).filter((n) => n.endsWith('.json'))) {
+      const layout = read(`${LAYOUTS}/${d.name}/${f}`) as { shape?: string; elements?: El[] };
+      const hit = (e: El): boolean => (e.name === name && e.part === undefined) || (e.children ?? []).some(hit);
+      if ((layout.elements ?? []).some(hit)) { out.shapes.add(String(layout.shape)); out.screens.add(d.name); }
+    }
+  }
+  return out;
+}
+
+describe('the Title\'s painting, working pictures, each a row of its window\'s family', { timeout: READS_MS }, () => {
+  it('holds one cut a judged window, of the window\'s shape and no side over the most a side may be', () => {
+    expect(Object.keys(trial.parts).sort()).toEqual(Object.values(NAMES).map((n) => `art.title.${n}`).sort());
+    for (const [key, name] of Object.entries(NAMES)) {
+      const win = windows[key] as Window;
+      const row = trial.parts[`art.title.${name}`]!;
+      const by = Math.min(1, SIDE_MOST / Math.max(win.width, win.height));
+      expect(row.size, name).toEqual([Math.round(win.width * by), Math.round(win.height * by)]);
+      expect(Math.max(...row.size), name).toBeLessThanOrEqual(SIDE_MOST);
+      expect(row.frame, name).toEqual({ x: 0, y: 0, w: row.size[0], h: row.size[1] });
+      expect(row.from, name).toBe(`${SRC}/${TITLE}/art.title.${name}.webp`);
+      // the file's own header says the size the row says
+      expect(sizeOf(readFileSync(join(ROOT, row.from)), row.from), name).toEqual(row.size);
+      expect(row.status, name).toBe('not approved');
+    }
+  });
+
+  it('binds each cut as the row of its window\'s family, which carries the word of that family and is held with the menus', () => {
+    expect(WINDOW_KEY).toBe('window');
+    expect(made.faults).toEqual([]);
+    expect(Object.keys(windows).filter((k) => typeof windows[k] === 'object').map((k) => familyOf(windows[k] as Window)).sort()).toEqual([...FAMILIES].sort());
+    for (const [key, cut] of Object.entries(NAMES)) {
+      const family = familyOf(windows[key] as Window);
+      const name = rowName(family);
+      const b = binds[name]!, row = parts[name]!;
+      expect(b, name).toBeDefined();
+      expect(b.piece, name).toBe(`${TITLE}/art.title.${cut}.webp`);
+      expect(b.take.startsWith('original/takes/'), name).toBe(true);
+      expect(b.status, name).toBe('not approved');
+      expect(b.window, name).toBe(family);
+      expect(row, name).toBeDefined();
+      expect(row.window, name).toBe(family);
+      expect(row.kind, name).toBe('piece');
+      expect(row.status, name).toBe('not approved');
+      expect(row.size, name).toEqual(trial.parts[`art.title.${cut}`]!.size);
+      expect(row.from, name).toBe(`${SRC}/${b.take}`);
+      // the file that ships is the cut, byte for byte
+      expect(Buffer.from(made.files.get(row.file)!).equals(readFileSync(join(ROOT, SRC, b.piece))), name).toBe(true);
+      // no ride holds a painting: the weakest word of the three
+      expect(row.hold, name).toBe(HOLDS.at(-1));
+      // the placeholder that stands for it stands in layouts of that family alone
+      expect((TITLE_STOOD_FOR as Record<string, string>)[paintingAt(family)], name).toBe(name);
+      const at = standing(paintingAt(family));
+      expect([...at.shapes], name).toEqual([family]);
+      expect(row.asked_by, name).toEqual([...at.screens].sort());
+    }
+  });
+
+  it('gives a window one painting: no other row carries a family\'s word, and each family reads one of the four', () => {
+    const worded = Object.entries(parts).filter(([, row]) => row.window !== undefined).map(([name]) => name).sort();
+    expect(worded).toEqual(FAMILIES.map(rowName).sort());
+    for (const family of FAMILIES) {
+      // what a loader told this family reads of the Title's rows: its own painting and the rider (src/ui/kit-register.ts, `inWindow`)
+      const mine = Object.entries(parts).filter(([name, row]) => name.startsWith('art.title.') && (row.window === undefined || row.window === family)).map(([name]) => name).sort();
+      expect(mine, family).toEqual([rowName(family), RIDER].sort());
+    }
+    // four rows, four files: no painting ships twice
+    expect(new Set(FAMILIES.map((f) => parts[rowName(f)]!.file)).size).toBe(FAMILIES.length);
+  });
+
+  it('says the window on the pack\'s row of a painting too: the picture ledger reads pack.json alone, and counts a window\'s painting for that window', () => {
+    // The third screens helper's finding (its mail of Dec 5, 2026, 4:13 AM MT): "pack.json's `sheets[]` rows of the
+    // four paintings carry `hold` and no `window`, and the ledger [...] reads pack.json alone, so made anew it would
+    // count four paintings in the menus". The row of the pack says the word the register's row says, and no other row one.
+    const pack = JSON.parse(Buffer.from(made.files.get('pack.json')!).toString('utf8')) as { sheets: { file: string; hold?: string; window?: string }[] };
+    const worded = pack.sheets.filter((s) => s.window !== undefined);
+    expect(worded.map((s) => s.file).sort()).toEqual(FAMILIES.map((f) => parts[rowName(f)]!.file).sort());
+    for (const family of FAMILIES) {
+      const sheet = pack.sheets.find((s) => s.file === parts[rowName(family)]!.file)!;
+      expect(sheet.window, family).toBe(family);
+      expect(sheet.hold, family).toBe(parts[rowName(family)]!.hold);
+    }
+  }, READS_MS);
+
+  it('holds the default rider as one cut on clear of the approved knight KN1-1, a row of every window, held with the menus', () => {
+    const b = binds[RIDER]!, row = parts[RIDER]!;
+    expect(b, RIDER).toBeDefined();
+    expect(b.piece).toBe(`pieces/${RIDER}.png`);
+    expect(b.take_from).toBe(APPROVED);
+    expect(b.status).toBe('not approved');
+    expect(b.window).toBeUndefined();
+    expect(row, RIDER).toBeDefined();
+    expect(row.window).toBeUndefined();
+    expect(row.kind).toBe('piece');
+    expect(row.status).toBe('not approved');
+    expect(row.hold).toBe(HOLDS.at(-1));
+    // the take is the approved picture, byte for byte, where the planning record is in the tree
+    const take = join(ROOT, SRC, b.take);
+    expect(existsSync(take)).toBe(true);
+    if (existsSync(join(ROOT, APPROVED))) expect(readFileSync(take).equals(readFileSync(join(ROOT, APPROVED)))).toBe(true);
+    // the layer's box in every family is of the cut's shape (the cut is laid whole, not pulled out of shape)
+    expect((TITLE_STOOD_FOR as Record<string, string>)[RIDER_AT]).toBe(RIDER);
+    // The Defeat's list holds none of the Title's: the app's binder holds its own list to it (tests/app/defeat-art.test.ts).
+    expect(Object.keys(STOOD_FOR as Record<string, string>).filter((n) => Object.hasOwn(TITLE_STOOD_FOR as Record<string, string>, n))).toEqual([]);
+    const at = standing(RIDER_AT);
+    expect([...at.shapes].sort()).toEqual([...FAMILIES].sort());
+    expect(row.asked_by).toEqual([...at.screens].sort());
+    const [w, h] = row.size;
+    for (const screen of at.screens) {
+      for (const f of readdirSync(join(ROOT, LAYOUTS, screen)).filter((n) => n.endsWith('.json'))) {
+        const layout = read(`${LAYOUTS}/${screen}/${f}`) as { elements?: (El & { box?: number[] })[] };
+        const boxes: number[][] = [];
+        const walk = (e: El & { box?: number[] }): void => { if (e.name === RIDER_AT && e.box) boxes.push(e.box); for (const c of (e.children ?? []) as (El & { box?: number[] })[]) walk(c); };
+        for (const e of layout.elements ?? []) walk(e);
+        // within one unit of the box's own rounding
+        for (const box of boxes) expect(Math.abs(box[2]! * h - box[3]! * w) / w, `${screen}/${f}`).toBeLessThan(1);
+      }
+    }
+  });
+
+  it('says of the trial\'s rows what they are now: the working sheets\' own, beside the bound rows', () => {
+    expect(trial.note).not.toContain('bound in NO row');
+    expect(trial.note).toContain('art.title.<family>');
+    for (const row of Object.values(trial.parts)) expect(row.file.startsWith('trial/'), row.file).toBe(true);
+  });
+
+  it('holds in the folder what the scripts write and nothing else', () => {
+    const walk = (dir: string): string[] => readdirSync(join(ROOT, SRC, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+    const guides = [...readFileSync(join(ROOT, SRC, TITLE, 'guide.py'), 'utf8').matchAll(/'out': '([^']+)'/g)].map((m) => `${TITLE}/guides/${m[1]}`);
+    expect(guides.length).toBeGreaterThan(0);
+    expect(walk(TITLE).sort()).toEqual([`${TITLE}/${TRIAL}`, `${TITLE}/make.py`, `${TITLE}/guide.py`, `${TITLE}/standin.py`, ...Object.values(NAMES).map((n) => `${TITLE}/art.title.${n}.webp`), ...guides].sort());
+  });
+
+  const pillow = spawnSync('python3', ['-c', 'import PIL'], { encoding: 'utf8' }).status === 0;
+  it.skipIf(!pillow)('the kit\'s own scripts find every cut and every guide what the takes give now, where python3 with Pillow answers', () => {
+    for (const script of ['make.py', 'guide.py']) {
+      const ran = spawnSync('python3', [join(ROOT, SRC, TITLE, script), '--check'], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+      expect(ran.status, `${script}: ${ran.stdout}${ran.stderr}`).toBe(0);
+      expect(ran.stdout, script).not.toContain('WRONG');
+    }
+  });
+});

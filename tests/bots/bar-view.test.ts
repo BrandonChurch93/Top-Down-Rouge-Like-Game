@@ -29,7 +29,7 @@ import * as simIndex from '../../src/sim/index';
 import type { InputBody, InputEvent, LevelId, ReplayFile, RunStart, State, ViewSize } from '../../src/sim/contract/index';
 import * as hudTop from '../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../src/ui/window-rule';
-import { barViewOf } from '../../bots/bar-view';
+import { NO_APP_VIEW, barViewOf, owedRule } from '../../bots/bar-view';
 import type { BarKind, BarRule } from '../../bots/bar-view';
 import { CAP_ROW, levelFactsOf, startWindow, weaponIdsByName } from '../../bots/command';
 import type { SimApi } from '../../bots/command';
@@ -94,10 +94,15 @@ const madeUp = (atTick: number): BarRule & { asked: State[] } => {
 const viewOfKind = (kind?: BarKind): ViewSize => ({ w: (kind ?? '').length, h: 1 });
 
 describe('the view a ride under Node holds', () => {
-  it('without the app\'s rule begins with the plain bar\'s view and is told nothing', () => {
-    const made = barViewOf(undefined, data, LEVEL_ID, viewOfKind);
-    expect(made.start).toEqual(viewOfKind());
-    expect(made.teller()).toBeUndefined();
+  it('without the app\'s rule is refused: no ride begins with the plain bar\'s view and is told nothing', () => {
+    expect(() => barViewOf(undefined as unknown as BarRule, data, LEVEL_ID, viewOfKind)).toThrow(NO_APP_VIEW);
+    // The one refusal of every command and ride: a rule that is absent, or holds no `viewOf`, or no `bar`.
+    const { viewOf: _view, ...noView } = rule;
+    void _view;
+    const { bar: _bar, ...noBar } = rule;
+    void _bar;
+    for (const handed of [undefined, noView, noBar]) expect(() => owedRule(handed, 'a test')).toThrow(`a test ${NO_APP_VIEW}`);
+    expect(owedRule(rule, 'a test')).toBe(rule);
   }, PACK_MS);
 
   it('begins with the strip of the kind the app\'s rule tells at the start', () => {
@@ -147,9 +152,11 @@ describe('the view a ride under Node holds', () => {
     expect(made.viewOfKind()).toEqual(made.view);
     expect(made.view).toEqual(appView(wide.name, wide.box));
     for (const kind of everyKind) expect(made.viewOfKind(kind)).toEqual(appView(wide.name, wide.box, kind));
-    // Without the app's call the view is the ground under the share, as before: no part of the HUD over the field.
+    // Without the app's call no view is made: before, it fell without a word to the ground under the share.
     const { viewOf: _none, ...bare } = rule;
-    expect(startWindow(simIndex, { read }, data, bare).view).toEqual(simIndex.viewOf(wide.box.width / wide.box.height, data, rule.shareOf(wide.name, wide.box)));
+    void _none;
+    expect(() => startWindow(simIndex, { read }, data, bare as WindowRule)).toThrow(NO_APP_VIEW);
+    expect(() => startWindow(simIndex, { read }, data, undefined as unknown as WindowRule)).toThrow(NO_APP_VIEW);
   }, PACK_MS);
 
   it.each(windows.map((w) => [w.name, w] as const))('%s: the window\'s view is the app\'s whole view under the plain bar, its parts over the field with it', (_name, window) => {

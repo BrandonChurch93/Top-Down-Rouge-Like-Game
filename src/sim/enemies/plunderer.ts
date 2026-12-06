@@ -440,8 +440,18 @@ export const plunderer: Hand = {
     return 'busy';
   },
 
-  hold(): void {
-    // One hazard, the module's to shift (ai.hz); the escape's clock is the level's and runs on.
+  hold(state: State, _ctx: Ctx, e: Enemy): void {
+    // One hazard, the module's to shift (ai.hz). The burst and the rest after it are clocks of the body
+    // (BALANCE-build.md l.94, LR80, "its body and all its clocks stop ... At the thaw the body, clocks and
+    // marks resume from the same point"): what is left of each at the freeze is left at the thaw. One that
+    // is over is not moved, so a freeze gives no step of a Sprint and takes none of a rest.
+    // The escape's clock (seenAt, l.488) is a clock of the body too and stands with it (the lead's ruling of
+    // Dec 5, 2026, 4:49 AM MT; LEAD-RULINGS.md l.106, LR80, "stops the body and all its clocks").
+    const play = playOf(e);
+    const tick = state.clock.tick;
+    if (tick < play.burstUntil) play.burstUntil += 1;
+    if (tick < play.restUntil) play.restUntil += 1;
+    if (play.seenAt >= 0) play.seenAt += 1;
   },
 
   leave(state: State, _ctx: Ctx, e: Enemy): void {

@@ -11,6 +11,7 @@ import type { ForgeView } from '../../../src/ui/binders/upgrades';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { compose } from '../../../src/ui/compose';
 import type { Composed } from '../../../src/ui/compose';
+type ComposeOptions = Parameters<typeof compose>[2];
 import { itemAddress, itemOf as itemArt } from '../../../src/ui/item-art';
 import { layoutWindow, referenceInsets, referenceSize } from '../../../src/ui/window-rule';
 import type { Rect } from '../../../src/ui/window-rule';
@@ -111,10 +112,10 @@ export function storeOn(elements: LayoutElement[]): StoreView {
 }
 
 /** A file's elements composed in the window of its family, at the family's reference size. */
-export function composedOf(file: LayoutFile, elements: LayoutElement[] = file.elements): Composed {
+export function composedOf(file: LayoutFile, elements: LayoutElement[] = file.elements, more: Partial<ComposeOptions> = {}): Composed {
   const ref = referenceSize(file.shape);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: file.shape !== FAMILIES[0], insets: referenceInsets(file.shape) };
-  return compose({ ...file, elements }, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale });
+  return compose({ ...file, elements }, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale, ...more });
 }
 /** The ids of the controls that take a press when a file's elements are composed in the window of its family. */
 export function pressable(file: LayoutFile, elements: LayoutElement[] = file.elements): string[] {

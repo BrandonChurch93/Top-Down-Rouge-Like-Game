@@ -448,15 +448,33 @@ describe('a Bridge\'s deck: the paving laid denser between the two walls, by scr
     expect(paving.frames.some((f) => f.endsWith(QUIET_TWIN))).toBe(false);
   });
 
-  it('a quiet twin is its piece, each px half the way to the piece\'s own middle colour, alpha untouched: read back from the two files', { timeout: READ_MS }, () => {
-    // make.py writes what it did (frames.json, "quiet"); this reads the two pictures themselves, px for px.
-    const quiet = (meta as unknown as { quiet: { share: number; suffix: string; body_alpha: number; pieces: Record<string, { of: string; middle: number[]; spreadBefore: number; spreadAfter: number }> } }).quiet;
+  it('a quiet twin is its piece with THE LARGE half the way to the piece\'s own middle colour and THE FINE laid back whole, alpha untouched: read back from the two files', { timeout: READ_MS }, () => {
+    // The lead's pick of Dec 5, 2026, 12:51 AM MT on the twenty-fourth sheet: (c). The piece is parted in two by a
+    // soft blur (frames.json, quiet.fine_px; laid over the px that hold any paint, so the edge takes no colour from
+    // outside): the blur is the large, the piece less its blur the fine. make.py writes what it did (frames.json,
+    // "quiet"); this makes the blur anew and reads the two pictures themselves, px for px.
+    const quiet = (meta as unknown as { quiet: { share: number; fine_px: number; suffix: string; body_alpha: number; pieces: Record<string, { of: string; middle: number[]; spreadBefore: number; spreadAfter: number }> } }).quiet;
     expect(quiet.suffix).toBe(QUIET_TWIN);
     expect(quiet.share).toBeGreaterThan(0);
     expect(quiet.share).toBeLessThan(1);
+    expect(quiet.fine_px).toBeGreaterThan(0);
     expect(Object.keys(quiet.pieces).sort()).toEqual([...new Set(paving.frames)].map((f) => `${f}${QUIET_TWIN}`).sort());
+    // scipy.ndimage.gaussian_filter as ground.py calls it: a kernel of int(4 sigma + 0.5) px to each side, the picture
+    // mirrored at its edge (a b c | c b a), down the columns and then along the rows.
+    const radius = Math.floor(4 * quiet.fine_px + 0.5);
+    const kernel: number[] = [];
+    for (let k = -radius; k <= radius; k++) kernel.push(Math.exp(-0.5 * k * k / (quiet.fine_px * quiet.fine_px)));
+    const sum = kernel.reduce((n, v) => n + v, 0);
+    const mirror = (i: number, n: number): number => { let v = i; while (v < 0 || v >= n) v = v < 0 ? -v - 1 : 2 * n - v - 1; return v; };
+    const blur = (src: Float64Array, w: number, h: number): Float64Array => {
+      const mid = new Float64Array(w * h), out = new Float64Array(w * h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let v = 0; for (let k = -radius; k <= radius; k++) v += src[mirror(y + k, h) * w + x]! * kernel[k + radius]!; mid[y * w + x] = v / sum; }
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let v = 0; for (let k = -radius; k <= radius; k++) v += mid[y * w + mirror(x + k, w)]! * kernel[k + radius]!; out[y * w + x] = v / sum; }
+      return out;
+    };
     // numpy's rint: a half goes to the even whole
     const rint = (v: number): number => { const f = Math.floor(v); return v - f === 0.5 ? (f % 2 === 0 ? f : f + 1) : Math.round(v); };
+    const LUM = [0.299, 0.587, 0.114];
     for (const [name, row] of Object.entries(quiet.pieces)) {
       expect(`${row.of}${QUIET_TWIN}`).toBe(name);
       const a = decodePng(readFileSync(join(SRC, `${row.of}.png`))) as { width: number; height: number; data: Uint8Array };
@@ -464,17 +482,49 @@ describe('a Bridge\'s deck: the paving laid denser between the two walls, by scr
       expect([b.width, b.height], name).toEqual([a.width, a.height]);
       const frames = meta.frames as Record<string, { wL: number; hL: number }>;
       expect([frames[name]!.wL, frames[name]!.hL], name).toEqual([frames[row.of]!.wL, frames[row.of]!.hL]);
+      const w = a.width, h = a.height, n = w * h;
+      const paint = new Float64Array(n);
+      for (let p = 0; p < n; p++) paint[p] = a.data[p * 4 + 3]! > 0 ? 1 : 0;
+      const den = blur(paint, w, h);
+      const low: Float64Array[] = [];
+      for (let c = 0; c < 3; c++) {
+        const ch = new Float64Array(n);
+        for (let p = 0; p < n; p++) ch[p] = a.data[p * 4 + c]! * paint[p]!;
+        const got = blur(ch, w, h);
+        for (let p = 0; p < n; p++) got[p] = got[p]! / Math.max(den[p]!, 1e-6);
+        low.push(got);
+      }
       let wrong = 0, moved = 0;
-      for (let p = 0; p < a.data.length; p += 4) {
-        if (b.data[p + 3] !== a.data[p + 3]) wrong++;
+      // the ruled way of Dec 4 (each px half the way), for the measure alone: (c) keeps more of the fine step than it
+      const ruled = new Float64Array(n * 3), twin = new Float64Array(n * 3), body = new Uint8Array(n);
+      for (let p = 0; p < n; p++) {
+        if (b.data[p * 4 + 3] !== a.data[p * 4 + 3]) wrong++;
+        body[p] = a.data[p * 4 + 3]! >= quiet.body_alpha ? 1 : 0;
         for (let c = 0; c < 3; c++) {
-          const want = Math.min(255, Math.max(0, rint(a.data[p + c]! + (row.middle[c]! - a.data[p + c]!) * quiet.share)));
-          if (b.data[p + c] !== want) wrong++;
-          if (b.data[p + c] !== a.data[p + c]) moved++;
+          const was = a.data[p * 4 + c]!, is = b.data[p * 4 + c]!;
+          const want = Math.min(255, Math.max(0, row.middle[c]! + (low[c]![p]! - row.middle[c]!) * (1 - quiet.share) + (was - low[c]![p]!)));
+          // the file holds the whole number nearest the sum (the blur made anew here may differ from scipy's in its last bits)
+          if (Math.abs(is - want) > 0.5 + 1e-6) wrong++;
+          if (is !== was) moved++;
+          ruled[p * 3 + c] = Math.min(255, Math.max(0, rint(was + (row.middle[c]! - was) * quiet.share)));
+          twin[p * 3 + c] = is;
         }
       }
       expect(wrong, name).toBe(0);
       expect(moved, name).toBeGreaterThan(0);
+      // the fine step: the mean distance of the luminance between a px of the body and its right and its lower neighbour
+      const step = (px: Float64Array): number => {
+        const lum = (p: number): number => px[p * 3]! * LUM[0]! + px[p * 3 + 1]! * LUM[1]! + px[p * 3 + 2]! * LUM[2]!;
+        let total = 0, count = 0;
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const p = y * w + x;
+          if (!body[p]) continue;
+          if (x + 1 < w && body[p + 1]) { total += Math.abs(lum(p + 1) - lum(p)); count++; }
+          if (y + 1 < h && body[p + w]) { total += Math.abs(lum(p + w) - lum(p)); count++; }
+        }
+        return total / count;
+      };
+      expect(step(twin), name).toBeGreaterThan(step(ruled));
       // quieter by the measure the sixteenth sheet used: the spread of the luminance of its body, 5th to 95th of a hundred
       expect(row.spreadAfter, name).toBeLessThan(row.spreadBefore);
     }

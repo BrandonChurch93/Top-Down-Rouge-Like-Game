@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { musicList, soundCues } from '../../src/data/index';
 import type { SimEvent } from '../../src/sim/index';
 import {
-  ANY, CUES_OF_TODAY, CUE_IDS, KEY_JOIN, OWN_TRACKS, SoundCounter, TRIGGERS, TRIGGER_NAMES, TRIGGER_SOURCES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, ends, isLoop, newMemory, pairing, reachOf, signalsOf, signalsOfStart, sourceOf, sourcesOf,
+  ANY, CUES_OF_TODAY, CUE_IDS, KEY_JOIN, OWN_TRACKS, SoundCounter, TRIGGERS, TRIGGER_NAMES, TRIGGER_SOURCES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, eliteLines, ends, isLoop, newMemory, pairing, reachOf, signalsOf, signalsOfStart, sourceOf, sourcesOf,
 } from '../../src/sound/index';
 import type { TriggerFacts } from '../../src/sound/index';
 import { EVENT_NAMES, madeFor, theRest } from './events';
@@ -13,6 +13,17 @@ import { BED_SEEDS, ride, start } from './ride';
 import { SOUND_TEST_LIMIT_MS } from './limits';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
+
+/**
+ * The attacks the sound has a name for: the body and the attack of every line of an attack's beat (at any beat),
+ * of the pairing and of the elite forms' moves (src/sound/elite.ts: the regular's cue at the rate; the lead's
+ * order of Dec 5, 2026, 3:30 AM MT: no row of an elite form's move goes into the pairing). The rides below hold
+ * what the rules send against it.
+ */
+function knownAttacks(): Set<string> {
+  return new Set([...CUE_IDS.flatMap((cue) => pairing[cue]!), ...Object.values(eliteLines).flat()]
+    .filter((pair) => pair.trigger === 'attackBeat').map((pair) => pair.key.split(KEY_JOIN).slice(0, 2).join(KEY_JOIN)));
+}
 
 /** How long a whole run may take on a slow machine, in milliseconds of the test's own patience. */
 const RIDE_MS = 300_000;
@@ -160,7 +171,7 @@ describe('whole runs of the first level', () => {
       // The attacks the rules sent: each beat's body and attack are a body and an attack some line of the pairing
       // names (at any beat: a beat no row sounds at, a recovery, is no fault). A name the owner sends another way
       // than the plan's card writes it would be a cue that never sounds.
-      const known = new Set(CUE_IDS.flatMap((cue) => pairing[cue]!.filter((pair) => pair.trigger === 'attackBeat').map((pair) => pair.key.split(KEY_JOIN).slice(0, 2).join(KEY_JOIN))));
+      const known = knownAttacks();
       const sent = new Set(events.flatMap((event) => (event.type === 'attackBeat' ? [[event.body, event.attack].join(KEY_JOIN)] : [])));
       const unknown = [...sent].filter((word) => !known.has(word) && !known.has([ANY, word.split(KEY_JOIN)[1]].join(KEY_JOIN)));
       console.log(`SOUND ride ${r.name}: ${events.filter((event) => event.type === 'attackBeat').length} beats of attacks sent, of ${sent.size} attacks `
@@ -168,4 +179,20 @@ describe('whole runs of the first level', () => {
       expect(unknown).toEqual([]);
     }, RIDE_MS);
   }
+});
+
+describe('the attacks the count knows', () => {
+  it('holds the body and the card of every line of an elite form\'s move: the sound plays them, at the rate (the lead\'s order of Dec 5, 2026, 3:30 AM MT)', () => {
+    // An elite form's card has no line in the pairing (the regular's cue goes once, low: src/sound/elite.ts); its
+    // lines are the data's (views.eliteMoveSounds.cues). A ride where an elite strikes sends the card's name, and
+    // the rides above must know it (the enemies' ride of the Gargoyle Hound's Crossing Pair, the map's row O1405).
+    const known = knownAttacks();
+    const lines = Object.values(eliteLines).flat();
+    expect(lines.length).toBeGreaterThan(0);
+    for (const line of lines) expect(line.trigger).toBe('attackBeat');
+    const unknown = [...new Set(lines.map((line) => line.key.split(KEY_JOIN).slice(0, 2).join(KEY_JOIN)))].filter((word) => !known.has(word));
+    expect(unknown, `attacks of the elite forms' lines the count does not know:\n${unknown.join('\n')}\n`).toEqual([]);
+    // And the sound does play each: the signal of the line asks for its cue.
+    for (const [cue, pairs] of Object.entries(eliteLines)) for (const pair of pairs) expect(cuesOf({ trigger: pair.trigger, key: pair.key }), `${cue} ${pair.key}`).toContain(cue);
+  });
 });

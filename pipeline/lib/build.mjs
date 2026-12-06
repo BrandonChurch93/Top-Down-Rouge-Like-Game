@@ -762,7 +762,7 @@ export function buildData(root, opt = {}) {
     const eliteSoundsWhere = 'pipeline/elite-move-sounds.where.tsv', cardsFile = `${planDir}/ENEMIES-behaviours.md`;
     try {
       const r = readEliteMoveSounds({ path: eliteSoundsWhere, text: fs.readFileSync(path.join(root, eliteSoundsWhere), 'utf8') }, { path: soundPlan, text: readSource(soundPlan) },
-        { path: cardsFile, text: readSource(cardsFile) }, behaviourNumbers.behaviourField.lines, soundTriggers.value, soundEnds.value.loops);
+        { path: cardsFile, text: readSource(cardsFile) }, behaviourNumbers.behaviourField.lines, soundTriggers.value, soundEnds.value.loops, Object.fromEntries(cues.order.map((id) => [id, cues.rows[id].name])));
       views.values.eliteMoveSounds = r.value;
       views.provenance.eliteMoveSounds = r.provenance;
       views.counts.views++;

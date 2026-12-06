@@ -21,7 +21,9 @@ import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
 import { barMemoAtStart, barOwedNow, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
-import { changeAsksPause, layoutWindow } from '../ui/window-rule';
+import { changeAsksPause, layoutWindow, layoutWindowAs } from '../ui/window-rule';
+import type { Family } from '../ui/window-rule';
+import type { FormsState } from './forms';
 import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
 import { buildModules, createSim, frame, frameRules } from './rules';
@@ -42,6 +44,7 @@ import type { Bindings } from '../ui/binders/remap_keys';
 import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
+import type { ReviewDoor } from './review-door';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
 import { CONTINUE as LORD_CONTINUE, NEXT } from '../ui/binders/results';
@@ -54,6 +57,7 @@ import { settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
+import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { LAND_REFUSED, PLATE_MOMENT, TRY_AGAIN } from '../ui/land-refused';
 import { createStore } from './store';
 import type { MotionWord, Store } from './store';
@@ -84,6 +88,19 @@ export interface CoreOptions {
    * absent in a build with `packs` off.
    */
   packs?: Pick<PackPages, 'runStarts' | 'runEnds'> | null;
+  /**
+   * The review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026, 12:07 AM MT; row
+   * O1357): its rows lie over the road's own. Absent in the plain build, and then the road is the road.
+   */
+  review?: ReviewDoor | null;
+  /**
+   * How the layouts a ride can show stand for a family at the Text size (src/app/forms.ts; row O1392, the lead's
+   * order of Dec 5, 2026, 2:05 AM MT, point 2: "a change of family inside a ride (a phone turned) never kills
+   * it: the other family's layouts are loaded when the turn comes and the ride waits on them drawn, and if they
+   * do not come the ride keeps the family it has"). `now`: asked at the turn itself, and they are asked for.
+   * Absent (Node, a tool): every family's layouts are held.
+   */
+  forms?: ((family: Family, textPct: number, now: boolean) => FormsState) | null;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
@@ -253,6 +270,26 @@ export interface Core {
   under(): ScreenNow;
   /** The page's answer to `onLandAsk`: the land stands and the ride pressed begins, or it does not and the plate stands. */
   landAnswer(stands: boolean): void;
+  /**
+   * The page's loop has thrown in a ride (src/app/ride-fault.ts; the manager's BUILD-55, point 2, l.14 to l.17 of
+   * work/manager/BUILD-55.md; the lead's order of Dec 4, 2026, 9:11 PM MT). From this call on, for good:
+   * nothing steps (a frame, a step, the page out of sight, a lost context, a focus lost, a Take over asked);
+   * the save is told (`saves.halt()`: every door of it that writes answers that it did not), so "from the throw
+   * on the page writes no record of the ride and none of the account"; the screen is the plate
+   * (src/ui/fault-plate.ts) and takes one action alone, by its control and by the way back: `onRelaunch`.
+   * The ride's state stays to be read (the picture under the plate is the ride's, stilled). With no ride on
+   * hand, or the ride ended, nothing is halted: the throw was not in a ride.
+   */
+  halt(): void;
+  /** True from `halt` on. */
+  halted(): boolean;
+  /** The review door the core was made with (src/app/review-door.ts); null in the plain build. */
+  readonly review: ReviewDoor | null;
+  /**
+   * Called where the plate's one action is taken. The page launches anew there (src/app/game.ts): "that Title is
+   * a fresh launch's: nothing of the thrown page's state is carried into it". The core opens no screen itself.
+   */
+  onRelaunch: (() => void) | null;
   /** Called with the account's export code where a banner's Export code is pressed: the page hands it to the player. */
   onExport: ((code: string) => void) | null;
 }
@@ -303,6 +340,9 @@ const TEXT_SIZE = 'text_size_pct', FLASHING = 'flashing';
 export function createCore(options: CoreOptions): Core {
   const data = buildData();
   const saves = options.saves ?? null;
+  const review = options.review ?? null;
+  /** The road the screens are walked by: the road's own rows, and over them the review door's where one is given. */
+  const roads: Readonly<Record<string, RoadScreen>> = review === null ? ROADS : { ...ROADS, ...review.roads };
   const savedSettings = saves !== null ? savedStore(saves) : null;
   const store: Store = savedSettings ?? createStore();
   const sounds = new SoundSession();
@@ -374,12 +414,16 @@ export function createCore(options: CoreOptions): Core {
   let carry = 0;
   let oneSeed: number | null = null;
   let relay: { spec: WindowSpec; stepsLeft: number } | null = null;
+  /** How a family's layouts stand at the Text size (CoreOptions.forms); with no page asked, held. */
+  const formsOf = (family: Family, now: boolean): FormsState => options.forms?.(family, store.textSizePct(), now) ?? 'held';
   /** A Skip pressed on a chest's reveal that the rules have not taken yet. */
   let skipOwed = false;
   /** While the step of `away` runs: where its checkpoint's reason is kept, in place of the save's `checkpoint`. */
   let leaving: { why: string | null } | null = null;
   /** What `away` gave last, until the rules step again by any other road. */
   let wentAway: { state: State; why: string } | null = null;
+  /** The page's loop threw in a ride (`halt`): for good, until the page launches anew. */
+  let halted = false;
   /** The drawing context is gone; and no step by the clock until a press after it is back (l.195, I6; `contextLost`). */
   let gone = false;
   let waits = false;
@@ -518,7 +562,7 @@ export function createCore(options: CoreOptions): Core {
   function titleMoment(): string {
     const plain = returning() ? 'returning_main' : 'first_ride';
     if (troubleNow() === undefined) return plain;
-    const road = ROADS.title!, here = where('title');
+    const road = roads.title!, here = where('title');
     const under = road.moment(seen('title', road, undefined), here);
     return under !== null && here.moments.includes(under) ? under : plain;
   }
@@ -529,7 +573,7 @@ export function createCore(options: CoreOptions): Core {
   function sync(): void {
     if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
     if (carried(menuView) === troubleNow()) return;
-    const road = ROADS[menu.id]!;
+    const road = roads[menu.id]!;
     const view = seen(menu.id, road, menuView);
     if (!stand(menu.id, road, view, menu.moment)) menuView = view;
   }
@@ -698,7 +742,7 @@ export function createCore(options: CoreOptions): Core {
   /** Go to Main with the Title as its way back (game-plan/SCREENS-menus.md l.576). */
   function toMain(): void {
     trail = [stop('title', titleMoment())];
-    const road = ROADS.main_menu!;
+    const road = roads.main_menu!;
     stand('main_menu', road, seen('main_menu', road, undefined), null);
   }
   function leaveRun(): void {
@@ -725,7 +769,7 @@ export function createCore(options: CoreOptions): Core {
    * Refused, with nothing changed, where the screen is not on the road or this family holds no layout of its moment.
    */
   function openTo(id: string, given: unknown, push: boolean, left: unknown): Taken {
-    const road = ROADS[id];
+    const road = roads[id];
     if (road === undefined) return 'none';
     const from: Stop = { at: { ...menu }, view: left };
     if (!stand(id, road, seen(id, road, given), null)) return 'none';
@@ -745,7 +789,7 @@ export function createCore(options: CoreOptions): Core {
    * holds no Loadout.
    */
   function toLoadout(land: string, level: number): boolean {
-    const road = ROADS.loadout;
+    const road = roads.loadout;
     if (road === undefined) return false;
     const here = where('loadout'), moment = road.moment(seen('loadout', road, { level: levelName(land, level) }), here) ?? road.opensOn ?? null;
     if (moment === null || !here.moments.includes(moment)) return false;
@@ -781,7 +825,7 @@ export function createCore(options: CoreOptions): Core {
    * screen showing is. False, with nothing changed, where this family holds no moment of that mount.
    */
   function reveal(runId: string, mount: string, over: boolean): boolean {
-    const road = ROADS.mount_won;
+    const road = roads.mount_won;
     if (road === undefined) return false;
     const from = { menu, menuView, trail };
     if (over) trail = []; else trail = [...trail, { at: { ...menu }, view: menuView }];
@@ -811,7 +855,7 @@ export function createCore(options: CoreOptions): Core {
       aside = false;
       return 'screen';
     }
-    const road = ROADS[to.at.id];
+    const road = roads[to.at.id];
     menu = to.at;
     menuView = undefined;
     if (road !== undefined) {
@@ -1004,7 +1048,7 @@ export function createCore(options: CoreOptions): Core {
       // Upgrades over the results: Back "returns to the exact opener with new wallet shown" (l.174), so the
       // ended run stays under it, as the paused run under its Settings.
       if (control === 'run.result.upgrades') {
-        const road = ROADS.upgrades;
+        const road = roads.upgrades;
         if (road === undefined) return 'none';
         const from = { menu, menuView, trail };
         trail = [];
@@ -1183,7 +1227,7 @@ export function createCore(options: CoreOptions): Core {
       return [undefined, ...GROOVE_ENDS].some((along) => { const step = pressSetting(view, control, along); return step !== null && step.kind === 'deed' && step.deed.type === SET; });
     }
     if (!readsOnly()) return false;
-    const road = ROADS[menu.id];
+    const road = roads[menu.id];
     if (road === undefined) return false;
     const step = road.press(menuView ?? seen(menu.id, road, undefined), control, where(menu.id));
     if (step === null || step.kind !== 'deed') return false;
@@ -1223,7 +1267,7 @@ export function createCore(options: CoreOptions): Core {
       shown(runId, 'mount');
       return toMap(owedOf(runId));
     }
-    const road = ROADS[menu.id];
+    const road = roads[menu.id];
     if (road === undefined) return control === BACK ? back() : 'none';
     sync();
     const view = menuView ?? seen(menu.id, road, undefined);
@@ -1236,10 +1280,11 @@ export function createCore(options: CoreOptions): Core {
     return control === BACK ? back() : 'none';
   }
 
-  function applyWindow(spec: WindowSpec): void {
+  /** The window laid. `keep`: laid as that family, the one the ride has, where the window's own family's layouts did not come (O1392, point 2). */
+  function applyWindow(spec: WindowSpec, keep?: Family): void {
     const before = lay;
     win = spec;
-    lay = layoutWindow(win);
+    lay = keep === undefined ? layoutWindow(win) : layoutWindowAs(win, keep);
     if (sim === null || sim.state.run.end !== null) return;
     held.push(viewInput());
     held.push({ type: 'thaw' });
@@ -1247,6 +1292,8 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function step(): boolean {
+    // The loop threw in a ride: the rules take no more steps on this page.
+    if (halted) return false;
     if (sim === null) return false;
     const state = sim.state;
     // The run has ended: the results stand and the rules take no more steps. The death moment is counted by the
@@ -1256,7 +1303,15 @@ export function createCore(options: CoreOptions): Core {
       return false;
     }
     if (relay !== null) {
-      if (relay.stepsLeft <= 0) { const spec = relay.spec; relay = null; applyWindow(spec); } else relay.stepsLeft -= 1;
+      if (relay.stepsLeft > 0) relay.stepsLeft -= 1;
+      else {
+        // O1392, point 2: the rest is over. A window of another family is laid when that family's layouts are
+        // held; while they are on their way the ride waits, frozen and drawn as it stands; where they did not
+        // come the window is laid as the family the ride has.
+        const family = layoutWindow(relay.spec).family;
+        const forms = family === lay.family ? 'held' : formsOf(family, false);
+        if (forms !== 'coming') { const spec = relay.spec; relay = null; applyWindow(spec, forms === 'held' ? undefined : lay.family); }
+      }
     }
     const tick = state.run.gateTick;
     const bodies: InputBody[] = [];
@@ -1363,6 +1418,8 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function away(): { state: State; why: string } | null {
+    // A halted page pauses nothing and has nothing to keep: the thrown state is never given to the save (BUILD-55, 2 (a)).
+    if (halted) return null;
     if (sim === null || sim.state.run.end !== null || playback) return null;
     if (wentAway !== null) return wentAway;
     // "always clear stale input" (l.195, I6): the loop moves no stick at this input (the contract's pick); the page does.
@@ -1385,6 +1442,7 @@ export function createCore(options: CoreOptions): Core {
    * his switch is off"). Undone by handing the loop the player's value as an option.
    */
   function focusLost(): void {
+    if (halted) return;
     if (sim === null || sim.state.run.end !== null || playback) return;
     if (String(store.setting(PAUSE_ON_FOCUS_LOSS)) !== flagWords()[0]) return;
     held.push({ type: 'focusLost' });
@@ -1422,6 +1480,8 @@ export function createCore(options: CoreOptions): Core {
    * save keeps their last checkpoint.
    */
   saves?.onClaim(async (event) => {
+    // A halted page steps nothing and gives no checkpoint; the save lets the profile go by itself (saves.halt).
+    if (halted) return;
     if (sim === null || !ours || sim.state.run.end !== null) return;
     if (sim.state.run.pause === null && !playback) { held.push({ type: 'pause' }); step(); }
     if (event === ASKED && sim !== null) await saves.checkpoint(sim.saved(), PAUSED);
@@ -1454,8 +1514,23 @@ export function createCore(options: CoreOptions): Core {
       go();
     },
     onExport: null,
+    halt() {
+      if (sim === null || sim.state.run.end !== null || halted) return;
+      halted = true;
+      saves?.halt();
+      // What was held for the next step goes: no step is taken to hand it to.
+      held = [];
+      queued.length = 0;
+      relay = null;
+      steering = { x: 0, y: 0 };
+      facing = undefined;
+    },
+    halted: () => halted,
+    review,
+    onRelaunch: null,
     // The view of a land that did not load is a screen of its own, and stays while the door is asked again.
-    screen: () => (wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
+    // The plate of a loop that threw in a ride stands in the place of every screen, until the page launches anew.
+    screen: () => (halted ? at(RIDE_STOPPED, FAULT_MOMENT) : wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
     fixed: () => fixed !== null,
     openScreen(id, moment) {
       wanted = null; landAsked = false; plate = false;
@@ -1489,15 +1564,20 @@ export function createCore(options: CoreOptions): Core {
     layout: () => lay,
     capRow: () => (sim !== null && last !== null ? last.capRow : capRowOfWindow()),
     setWindow(spec) {
+      // Under the plate of a loop that threw no step comes to end a rest: the window is laid at once, and the rules are told nothing.
+      if (halted) { win = spec; lay = layoutWindow(win); return; }
       if (sim === null || sim.state.run.end !== null) { applyWindow(spec); return; }
       // LR515 (h): the run freezes at once; after the rest the window is laid again. A change during the rest starts the rest again.
       if (relay === null) held.push({ type: 'freeze' });
       relay = { spec, stepsLeft: Math.round(windowRestS() * data.stepHz) };
+      // O1392, point 2: "the other family's layouts are loaded when the turn comes": asked for now, through the rest.
+      const family = layoutWindow(spec).family;
+      if (family !== lay.family) formsOf(family, true);
     },
     setTextSize(pct) {
       store.setTextSizePct(pct);
       // The strip's height follows the Text size: a run that stands is told, as at a change of the window.
-      if (sim !== null && sim.state.run.end === null) held.push(viewInput());
+      if (sim !== null && sim.state.run.end === null && !halted) held.push(viewInput());
     },
     options: () => optionsNow(),
     setReduceMotion(word) { store.setReduceMotionWord(word); calmFlashing(); },
@@ -1513,7 +1593,7 @@ export function createCore(options: CoreOptions): Core {
       // A ride played back shows no lesson: its moments were reached when it was ridden (l.889, "the first time").
       if (on) { delete ui.lesson; lessonBefore = null; }
     },
-    press(body) { if (sim !== null) held.push(body); },
+    press(body) { if (sim !== null && !halted) held.push(body); },
     away,
     contextLost() {
       gone = true;
@@ -1533,6 +1613,12 @@ export function createCore(options: CoreOptions): Core {
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
     act(control, along) {
+      // The plate of a loop that threw: its one action, by its own control and by the way back, and nothing under it.
+      if (halted) {
+        if (control !== FAULT_BACK && control !== BACK) return 'none';
+        core.onRelaunch?.();
+        return 'screen';
+      }
       if (fixed !== null) return 'none';
       // The land is asked for: nothing takes a press. The plate stands: its two actions, and nothing under it.
       if (landAsked) return 'none';
@@ -1550,12 +1636,12 @@ export function createCore(options: CoreOptions): Core {
     },
     setRideDevice(device) { deviceTold = device; },
     setControllerLost(lost) {
-      if (sim === null || sim.state.run.end !== null || playback) return;
+      if (sim === null || sim.state.run.end !== null || playback || halted) return;
       ui.controllerLost = lost;
     },
     step,
     frame(frameS) {
-      if (sim === null) return 0;
+      if (sim === null || halted) return 0;
       // A lost drawing context: nothing steps by the clock until a press after it is back, and nothing is carried over.
       if (waits) { carry = 0; return 0; }
       const f = frame(carry, frameS, rules);

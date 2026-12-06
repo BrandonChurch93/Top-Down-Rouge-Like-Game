@@ -3372,7 +3372,9 @@
             }
           ],
           "raw": "Tougher tier stays Light and shortens `plunderer_burst_rest_s` to 2.40 s, not the wind-up. No scheduled elite or giant; do not turn a gold event into an extra reward chest.",
-          "settings": []
+          "settings": [
+            "plunderer_burst_rest_s"
+          ]
         },
         "Frames to draw": {
           "measures": [],

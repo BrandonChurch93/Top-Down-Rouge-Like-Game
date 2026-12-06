@@ -1,8 +1,13 @@
 // Contract 3 for the weapons (src/sim/contract; work/CONTRACT-3-ASKS.md W1, W3, W4, E14, V8, B15): the named
 // moments (the event weaponFired), the status laid (statusLaid), what a body shows (Enemy.shown) and the
-// shapes for the scene (state.shapes). No rule reads any of them: these tests read what the weapons say
-// against what the weapons did (the slot's own counts, the hits sent, the status a body shows). Every
-// expected number is read from the data, from the slot or from the hits.
+// shapes for the scene (state.shapes). No rule of the weapons reads any of them, and ONE rule of the game
+// reads the shapes: the Fae Glamour copy's pop (O580; ENEMIES-behaviours.md l.597, "a swept rider weapon
+// hitbox touching that circle ... pops it immediately"; src/sim/enemies/glamour.ts, `weaponTouched`, the land
+// rules' builder's, by the lead's yes of Dec 5, 2026, 3:19 AM MT and his ruling of 3:59 AM MT: the pictures
+// that are no box pop nothing, the fields that live between their beats stay in). The events, the status
+// laid and what a body shows are read by no rule. These tests read what the weapons say against what the
+// weapons did (the slot's own counts, the hits sent, the status a body shows). Every expected number is read
+// from the data, from the slot or from the hits.
 import { describe, expect, it } from 'vitest';
 import { atan2, cos, sin } from '../../../src/core/math';
 import { fusions, proseNumber, settingNumber, weapons as weaponRows } from '../../../src/data/index';

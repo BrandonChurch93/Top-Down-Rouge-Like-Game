@@ -1,8 +1,10 @@
 // The play proof's own time under --gate (tools/playproof.mjs, GATE_TIME; the lead's ruling of Dec 3, 2026,
 // 5:58 PM MT): a ride stopped at its time, no pair begun past the whole's, and the gate's word NOT GREEN with
 // the pairs to ride again, never FAIL. Every time of a test is made from the limits the tool itself names.
+import { existsSync, mkdirSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GATE_TIME, PastTime, gateLimits, gatePairs, gateTime, gateVerdict, withinTime } from '../../tools/playproof.mjs';
+import { GATE_TIME, PastTime, WINDOWS, gateLimits, gatePairs, gateRuns, gateTime, gateVerdict, layPairs, spansMs, withHold, withinTime } from '../../tools/playproof.mjs';
 
 const names = gatePairs();
 const limits = gateLimits();
@@ -60,15 +62,67 @@ describe('a piece of work within its time', () => {
 });
 
 describe('the time a gate\'s record holds', () => {
+  /** A run of the proof on the clock: from `from`, `ms` long. */
+  const run = (from: number, ms: number) => ({ from, to: from + ms });
+  const first = run(limits.rideMs, inside);
+
   it('is this run\'s alone with no record, or when the run rides every pair the record held', () => {
-    expect(gateTime(null, names, inside)).toBe(inside);
-    expect(gateTime({ wallMs: past, pairs: all }, names, inside)).toBe(inside);
-    expect(gateTime({ wallMs: past, pairs: [passed(names[0]!)] }, [names[0]!, names[1]!], inside)).toBe(inside);
+    expect(gateTime(null, names, first)).toBe(inside);
+    expect(gateTime({ runs: [run(0, past)], wallMs: past, pairs: all }, names, first)).toBe(inside);
+    expect(gateTime({ runs: [run(0, past)], wallMs: past, pairs: [passed(names[0]!)] }, [names[0]!, names[1]!], first)).toBe(inside);
+    expect(gateRuns(null, names, first)).toEqual([first]);
   });
 
-  it('adds the record\'s time when a pair of it is kept', () => {
-    expect(gateTime({ wallMs: past, pairs: all }, [names[0]!], inside)).toBe(past + inside);
-    expect(gateTime({ pairs: all }, [names[0]!], inside)).toBe(inside);
+  it('adds the time of a run that ended before this one began, when a pair of it is kept', () => {
+    const before = run(0, limits.rideMs);
+    expect(gateTime({ runs: [before], wallMs: limits.rideMs, pairs: all }, [names[0]!], first)).toBe(limits.rideMs + inside);
+    expect(gateRuns({ runs: [before], pairs: all }, [names[0]!], first)).toEqual([before, first]);
+    expect(gateTime({ pairs: all }, [names[0]!], first)).toBe(inside);
+  });
+
+  it('counts the clock once where runs lie side by side: the whole is as long as the clock was ridden', () => {
+    // Four windows begun together, each a run of its own, laid into one record: the clock's span, not their sum.
+    const beside = WINDOWS.map((_, n) => run(n, inside - n));
+    expect(spansMs(beside)).toBe(inside);
+    expect(gateTime({ runs: beside.slice(1), pairs: all }, [names[0]!], beside[0]!)).toBe(inside);
+    // Half over each other: the part they share is counted once.
+    expect(spansMs([run(0, inside), run(inside / 2, inside)])).toBe(inside + inside / 2);
+    // Apart: each its own length, the clock between them not counted.
+    expect(spansMs([run(0, limits.rideMs), run(past, limits.rideMs)])).toBe(limits.rideMs + limits.rideMs);
+    expect(spansMs([])).toBe(0);
+  });
+
+  it('adds the time of a record made before the runs were kept, as that record said it', () => {
+    // A record with wallMs and no runs: its time is added whole, laid on the clock right before this run.
+    expect(gateTime({ wallMs: past, pairs: all }, [names[0]!], first)).toBe(past + inside);
+    expect(gateRuns({ wallMs: past, pairs: all }, [names[0]!], first)).toEqual([{ from: first.from - past, to: first.from }, first]);
+  });
+});
+
+describe('the pairs laid into a record', () => {
+  it('keeps the record\'s pairs this run did not ride, takes this run\'s, in the gate\'s own order', () => {
+    const mine = [{ ...passed(names[1]!), pass: false }, passed(names[names.length - 1]!)];
+    const laid = layPairs(all.slice(0, 2), mine, names);
+    expect(laid.map((p) => p.pair)).toEqual([names[0], names[1], names[names.length - 1]]);
+    expect(laid[1]).toBe(mine[0]);
+    expect(layPairs(null, mine, names)).toEqual(mine);
+  });
+
+  it('is laid by one run at a time: the record is read anew inside the hold, so a run beside it loses nothing', () => {
+    const dir = join(import.meta.dirname, '..', '..', 'out', 'work', 'tests', 'capture', 'playproof-time');
+    rmSync(dir, { recursive: true, force: true });
+    mkdirSync(dir, { recursive: true });
+    const file = join(dir, 'record.json');
+    const hold = `${file}.hold`;
+    expect(withHold(file, () => existsSync(hold))).toBe(true);
+    expect(existsSync(hold)).toBe(false);
+    // The hold is let go when the work throws.
+    expect(() => withHold(file, () => { throw new Error('the work\'s own fault'); })).toThrow(/own fault/);
+    expect(existsSync(hold)).toBe(false);
+    // A hold another run keeps and never lets go is waited for, then named with what removes it.
+    mkdirSync(hold);
+    expect(() => withHold(file, () => true, 1)).toThrow(hold);
+    rmSync(dir, { recursive: true, force: true });
   });
 });
 

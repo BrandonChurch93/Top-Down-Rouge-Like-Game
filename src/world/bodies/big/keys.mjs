@@ -18,6 +18,7 @@ export const PARTS = [
   'body-la3-giant-bog-drowned', 'body-la3-giant-marsh-leech', 'body-la3-giant-mire-troll',
   'body-la4-giant-sand-skitterer', 'body-la4-giant-jackal-raider', 'body-la4-giant-sandstone-golem',
   'body-la5-giant-frost-draugr', 'body-la5-giant-snow-stalker', 'body-la5-giant-glacial-ram',
+  'body-la1-brigand-quarrelmaster', 'body-la1-powder-badger',
 ];
 
 export function read(root = ROOT) {
@@ -33,7 +34,9 @@ export function read(root = ROOT) {
     for (const [clip, keys] of Object.entries(look.sets)) {
       keys.forEach((key, i) => {
         if (key !== `${clip}-${i + 1}`) throw new Error(`keys: ${name}: key ${i + 1} of ${clip} is named ${key}`);
-        for (const frame of [key, `edge-${key}`, `flash-${key}`]) if (!names.has(frame)) throw new Error(`keys: ${name} holds no frame ${frame}`);
+        for (const frame of [key, `edge-${key}`]) if (!names.has(frame)) throw new Error(`keys: ${name} holds no frame ${frame}`);
+        // the key's white shape is no frame of the part (shape.ts: made at the draw from the key's own frame); its file stands beside the key
+        if (!existsSync(join(root, 'assets-src', name, 'flash', `${key}.png`))) throw new Error(`keys: ${name} holds no file flash/${key}.png`);
       });
       clips[clip] = keys.length;
     }

@@ -1,0 +1,56 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Brigand Quarrelmaster of EN4 (EN4-2); it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose boots the script cannot read alone, the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet under the boots. 'steady' names the clips whose keys keep the scale figure's upper body and differ in the legs alone (the walk): cut-keys.py stands their upper body, the upper half of the paint, where the scale figure's stands over its own boots. 'leaveOut' names, for a sheet, the boxes of stray marks of the tool that are no part of a figure and go into no key (the sheet keeps its bytes). Since Dec 5, 2026 (the lead's rulings of 4:02, 4:17 and 4:34 AM MT) the body's keys are painted WITHOUT the bow and without the arms (the sheets t1_bare_*; the braced stance `brace-1` is layers/body.png, cut from t1_body.png by cut-layers.py): the bow with both arms is a layer of its own (layers.json). 'whole' names the clips whose keys hold the bow baked in (the death, the opening): no layer is laid over them. The first sheet's keys of t1_move.png and t1_rest.png (the bow baked in) are keys no longer; the sheets stay under original/.",
+ "reference": {
+  "key": "EN4-2 Brigand Quarrelmaster",
+  "heightPx": 512
+ },
+ "canvas": {
+  "width": 1400,
+  "height": 1000,
+  "footX": 700,
+  "footY": 900
+ },
+ "sheets": {
+  "t1_bare_walk.png": [
+   "cal",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4"
+  ],
+  "t1_bare_rest.png": [
+   "cal",
+   "rest-1",
+   "rest-2",
+   "rest-3",
+   "flinch-1"
+  ],
+  "t1_bare_entry.png": [
+   "cal",
+   "entry-1",
+   "entry-2",
+   "entry-3"
+  ],
+  "t1_death.png": [
+   "cal",
+   "death-1",
+   "death-2",
+   "death-3"
+  ],
+  "t1_open.png": [
+   "cal",
+   "open-1",
+   "open-2"
+  ]
+ },
+ "steady": [
+  "move"
+ ],
+ "ground": {
+  "entry-1": 734
+ },
+ "whole": [
+  "death",
+  "open"
+ ]
+}

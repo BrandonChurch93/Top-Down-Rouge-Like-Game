@@ -3,6 +3,274 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AC: MY T48 REV: THE TABLE'S DATA-SET TEST, THE RECORDER'S PAUSE AND REVIVE WORDS, A FOURTH STORED RIDE (Dec 5, 2026, 10:38 AM MT)
+
+It holds main 1fe21cdc332245c9fd7e1812825e96689e230025 (T47, tree 95ec2ed7) by a merge (fce16984, the trailer on
+it). src/data/MANIFEST.json does not move. It touches no file of src: bots/command.ts, bots/record.ts,
+tests/bots/ (doubles.ts, record.test.ts, replays.test.ts, table-data.test.ts), replays/ (README.md and one new
+file) and this report. Its commits over main: dccf309a, 272594a4, the merges 7b9687f6 and fce16984, and this one.
+
+WHAT IT HOLDS
+1. tests/bots/table-data.test.ts and `tableDataOf` of bots/command.ts (the lead's order of 3:39 AM MT; the
+   mapper's row O1505): the data-set line of bots/out/LA1.1.md is held to the tree's own src/data/MANIFEST.json.
+   Red first: STATED from my note of this morning (on the old table of data 0f26f690: 1 failed of 2); not run
+   again red at this commit.
+2. The recorder's words for a Ride a player would make (bots/record.ts): a line of replays/README.md may now say
+   "the Revive bought", "the Revive prompt read for N s", "the stick let go after the rise" and "pausing at A s
+   for B s and at C s for D s", and counts "N rise(s)"; a pause the run ended before, and a count of rises other
+   than the line said, fail the record. tests/bots/doubles.ts: the double honours pause and resume.
+   tests/bots/record.test.ts holds the words.
+3. replays/la1-1-none-seed-3-revive.json and its line (the lead's order of 2:24 AM MT): LA1.1, seed 3, the rider
+   none with the Revive bought; one Pause at 3 s for 4 s (before the first hand), one at 90 s for 6 s, the Revive
+   prompt read for 3 s and answered, the rise, the stick let go, and the Defeat. 15,092 steps, 51 checkpoints,
+   1 rise, death at tick 13,929, kills 1,188, 100,865 characters, data d9acfedf, build fce169842.
+   tests/bots/replays.test.ts: one new test, "one of them holds a Pause before its first hand, the Revive
+   prompt, the rise and the Defeat after it". RED FIRST, MEASURED on the three rides before the fourth was made:
+   1 failed, 7 passed.
+
+MEASURED, each alone on my machine (nothing beside it), on this tree before the commit:
+- The record of the fourth, in a scratch folder (out/work/t48r, so the three others were not written anew),
+  9:56:39 to 9:57:14 AM MT, 32.7 s.
+- `nice -n 10 node tools/replay.mjs --twice --all-rates --json /tmp/t47/rp5.json la1-1-none-seed-3-revive.json`,
+  9:57:50 to 9:59:07 AM MT: 5 of 5 proofs pass, end hash 3760ff5dfe667c9e. 77 s: WHAT IT ADDS to the proof of the
+  stored rides (the proof of the three took 9 min 20 s at T47); to the record it adds 33 to 51 s (the four
+  together 288.0 s against 237.2 s of the three, the first figure STATED from a scratch probe on T47's join).
+- `node tools/determinism.mjs --replays-only`, 9:59:25 to 10:17:20 AM MT: exit 0, "determinism: PASS  10 of 10
+  committed replays equal over two plays"; the fourth: two plays of 15,092 steps, 51 equal checkpoint hashes.
+- `npx tsc --noEmit -p .`: exit 0.
+- vitest of tests/bots, tests/engine-math.test.ts and the readers of replays/ I found by name
+  (tests/sim/integration/stored-rides, tests/ui/ride-list, tests/sim/director/walls-ride,
+  tests/sim/boss/warlord-stored-rides, tests/scenes/level/marks-under-rider, forms-held, no-wait, tests/capture,
+  tests/config, tests/tools/gate-record, gate, gate2, tests/ui/binders/results-line-row), from the end of the
+  tsc (after 10:17:20) to 10:31:34 AM MT: 51 files, 894 passed, 0 failed, 0 skipped.
+- `npx vitest run tests/ui/words-made.test.ts` (one more reader of the folder, found after), 10:31:45 to
+  10:37:04 AM MT: 1 file, 4 passed, 0 failed; the fourth ride is one of the four.
+- `npm run -s build`, 10:37:09 to 10:37:29 AM MT: exit 0, "dist/replays/ holds 4 replays, 752697 bytes", 0 paths
+  not relative, 0 outside addresses that could be loaded.
+- The disk: 3.6 GB free of 25 at 10:31 AM MT. The shared disk's two minutes at 0 bytes (10:08 to 10:10 AM MT,
+  the lead's mail) fell inside the determinism run: it ended green and no line of it names a file not written.
+
+PICKS (2 marked in the rev: bots/record.ts 1, replays/README.md 1)
+- The seconds of the fourth ride: the first Pause at 3 s for 4 s, the second at 90 s for 6 s, the prompt read
+  for 3 s (the order names the Pauses, the prompt and the Defeat and no second). Easy to undo: one line of
+  replays/README.md and the record made anew.
+- "Once on a tab of Pause": a ride holds the pause and no tab (which tab is open is the page's, not the rules'),
+  so the second Pause is a later one of another length; the capture's side chooses the tab it shows.
+- The stick let go after the rise: by playing on, the rider none rises once and CLEARS (scratch probe on T47's
+  join: clear at tick 38,603; STATED), and the order asks for the Defeat after the rise.
+- The file's name, la1-1-none-seed-3-revive.json.
+- The three older rides are NOT recorded anew here: they stand byte for byte as on main, so no other builder's
+  pin moves by this rev. Their build name is 967c59379, the fourth's fce169842; all four are written together
+  at the next record (T49's, on trial/t49-rides).
+
+THE LEAD'S QUESTION OF 9:24 AM MT: seed 3, the riders none and expected, death at tick 13,012: the same death as
+on the table of 07d68872? YES. By the files I hold (the table's ride file out/work/bots/LA1.1/none/seed-3.json
+and the stored replays/la1-1-none-seed-3.json): the same end tick 13,012, the same inputs (2,101), steps 13,375,
+kills 1,049, gold 224. By my scratch probe (out/work/t48d/death.mjs, not committed; STATED until a test holds
+it): each file played gives 21 riderHit events and the same last one: contact, a Graze, 5 taken, from body 1105,
+a regular enemy_la1_gargoyle_hound that spawned at tick 12,900. The checkpoint hashes of the two files differ
+only because the state's meta holds the build's name (src/sim/contract/state.ts l.164).
+
+NOT DONE at this commit: the whole `npm test` (the rev touches no src; the files named above are what ran);
+`npm run bots -- --check` on this sha (green on e540cad4, the same tree as main, at 9:21 AM MT; this rev moves
+neither a ride of the table nor the table); the 320 level rides (ruled 10:20 AM MT: once, after the child for
+T49, as the tools builder's levels record on main 1fe21cdc); the records levels and held; the chaser (O1060);
+the second table (O1164); the AFTER table of the pack's mend.
+
+## RIDERS-AB: THE TABLE AT THE GATE MADE ANEW ON T47'S UNION (Dec 5, 2026, 7:56 AM MT)
+
+The table ruling (row O1370) and the lead's words of 7:03 and 7:19 AM MT: bots/out/LA1.1.md made anew as ONE child
+of RIDERS-AA 07d68872. This commit holds the table and this entry. src/data/MANIFEST.json does not move.
+
+MEASURED, alone, 7:18:32 to 7:54:25 AM MT on 07d68872: `node bots/run.mjs --level LA1.1 --seeds 20 --out
+bots/out/LA1.1.md`: exit 0, "bots: PASS  60 of 60 rides reached an end without error; the table was not compared
+(no --check)", 2,149.9 s of wall time (on main 5c604899 this morning: 1,904.6 s; 1.13 times).
+MEASURED from the 60 ride files (/tmp/t36/table-facts.mjs, not committed), main 5c604899 beside the union:
+
+| rider | cleared on main | cleared now | falls | median clear on main | median clear now |
+|---|---|---|---|---|---|
+| none | 19 of 20 | 19 of 20 | seed 3, death, tick 13578 on main, 13012 now | 11:08 (10:38 to 12:57) | 11:12 (10:40 to 12:59) |
+| expected | 19 of 20 | 19 of 20 | seed 3, death, tick 13578 on main, 13012 now | 11:08 (10:38 to 12:57) | 11:12 (10:40 to 12:59) |
+| all | 20 of 20 | 20 of 20 | none | 10:34 (10:23 to 11:03) | 10:33 (10:23 to 10:57) |
+
+No ride ends otherwise than on main. The table against main's, commits masked: 151 of 287 lines differ (286 lines
+on main: one row more in the table of the hits by minute); the data set's line does not (d9acfedf in both).
+MEASURED on the new table: `npx vitest run tests/bots/check.test.ts tests/bots/elites.test.ts`: 2 files, 14 passed,
+0 failed (the two tests that read the file, as a text of the layout alone).
+
+A FAULT OF MINE, owned: at 7:38 AM MT I mailed the lead that a ride of the table took TWICE the wall time on the
+union. It was a misread of my own print: the rider expected rides nothing where his start equals none's (20 of the
+60 are written in 0 s), so 19 rides of none at 19 minutes was the place of "40 of 60", not half of it. Taken back
+at 7:48 AM MT. The true size, MEASURED three ways: the table 2,149.9 against 1,904.6 s (1.13), the record of the
+three stored rides 237.2 against 210.0 s (1.13), the weapons' builder's one ride 115.2 against 102.2 s (1.13). Its
+head, STATED from the weapons' builder's profile of 7:51 AM MT: packStep and pursue of src/sim/enemies (the pack).
+The lesson: read a progress print against what it counts before a rate is drawn from it.
+
+NOT DONE at this commit: `npm run bots -- --check` on it (the table is the tool's own print of these 60 rides); the
+320 level rides on any tree, their true length UNKNOWN (more than 110 minutes on the join's rules, stopped); the
+whole npm test, tsc and build (no code in it).
+
+## RIDERS-AA: THE THREE STORED RIDES ANEW ON T47'S UNION (Dec 5, 2026, 7:18 AM MT)
+
+The lead's mail of 7:03 AM MT: the three rides of replays/ recorded anew on the union's rules as ONE child of
+trial/t47 967c59379856ebc2b65d4579ca44dd50a3b15830 (tree dde6ec03, read back by me). This commit holds replays/
+(the three files and README.md, as the recorder wrote them) and this entry. src/data/MANIFEST.json does not move:
+the recorder reads the data set d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a, the same as before.
+
+MEASURED, alone, 7:04:08 to 7:08:10 AM MT: `nice -n 10 node bots/run.mjs --record replays`: exit 0, "3 of 3 replays
+recorded into replays/", 237.2 s of wall time.
+MEASURED, alone, 7:08:17 to 7:17:37 AM MT: `nice -n 10 node tools/replay.mjs --twice --all-rates --json
+/tmp/t47/rp.json la1-1-none-seed-0.json la1-1-none-seed-3.json la1-1-all-seed-0.json`: exit 0, 15 of 15 proofs
+pass (each ride: its checkpoints, twice, and 30, 60, 120 pictures a second), "replay: PASS  3 of 3 replays equal at
+every checkpoint and at the end, and at 30, 60, 120 pictures a second".
+
+Every ride ENDS as it did (clear, death, clear); every tick and end hash moved, which is the round (the rules
+move, the data set does not). MEASURED from the files, before (T46's union 7df387d3) and now:
+
+| ride | end | tick before | tick now | steps now | checkpoints now | kills before | kills now | end hash now |
+|---|---|---|---|---|---|---|---|---|
+| la1-1-none-seed-0 | clear | 41466 | 41088 | 41837 | 119 | 3313 | 3578 | 4073096d86cb3946 |
+| la1-1-none-seed-3 | death | 13578 | 13012 | 13375 | 45 | 1159 | 1049 | 240a9393c92ddd9b |
+| la1-1-all-seed-0 | clear | 38165 | 38089 | 39019 | 129 | 5795 | 5800 | 7fac0c095cc39782 |
+
+Earlier this morning, on main 5c604899 (tree d93120f2), MEASURED alone 6:30:20 to 7:02:08 AM MT: `node bots/run.mjs
+--level LA1.1 --seeds 20 --check`: exit 0, 1,904.6 s, "bots: PASS  60 of 60 rides reached an end without error; the
+table equals bots/out/LA1.1.md, commits apart": the Camp Looter's hold() moved no ride of level 1.
+
+NOT DONE at this commit: the table of the 60 on the union (the next child); the 320 level rides on any tree: the
+320's half of --check on RIDERS-Z 54fe22df was STOPPED by the lead's word at 6:30:02 AM MT after 110 minutes with
+no share ended, so its M10 line on the join is NOT MEASURED and its true length is UNKNOWN (more than 110 minutes).
+The whole npm test and the build were not run on this commit (it touches no src).
+STATED: two tests of mine read bots/out/LA1.1.md, as a text of the layout alone (tests/bots/check.test.ts,
+tests/bots/elites.test.ts); neither holds its figures or its data set. The gate's M5 alone holds them.
+
+## RIDERS-Z: THE TABLE AT THE GATE MADE ANEW ON T46'S DATA SET (Dec 5, 2026, 4:09 AM MT)
+
+The table ruling (row O1370) and the lead's word of 3:39 AM MT: bots/out/LA1.1.md made anew on the data set d9acfedf
+as ONE child of RIDERS-Y f86741c7. This commit holds the table and this entry. src/data/MANIFEST.json does not move.
+
+MEASURED, 3:37:30 to 4:08:54 AM MT on f86741c7, nothing beside it on my machine: `node bots/run.mjs --level LA1.1
+--seeds 20 --out bots/out/LA1.1.md`: exit 0, "bots: PASS  60 of 60 rides reached an end without error; the table
+was not compared (no --check)", 1,882.0 s of wall time.
+
+MEASURED by my own compare of the table against the one of the union's head (data 0f26f690), commits taken out: two
+lines differ of 286: line 3 (the data set's hash) and line 11 (the words "The tree holds main 739c642a", before
+f66c178e). Every reading of every row, every clear and every time stands.
+
+THE THREE LINES (MEASURED from the 60 replay files of out/work/bots/LA1.1/, each of data d9acfedf, build f86741c74):
+- cleared: none 19 of 20, expected 19 of 20, all 20 of 20;
+- fell: none and expected on seed 3, death at tick 13,578;
+- the median time of a clear (end tick over the step rate): none and expected 11:08 (10:38 to 12:57), all 10:34
+  (10:23 to 11:03).
+
+NOT DONE at this commit: `npm run bots -- --check` on it with the 320 level rides (run after the mail; its last line
+follows). OWED IN T47: one vitest that holds the table's data-set line to the tree's, red first.
+
+## RIDERS-Y: THE THREE STORED RIDES MADE ANEW ON T46'S UNION (Dec 5, 2026, 3:36 AM MT)
+
+The lead's order of 3:24 AM MT: the stored rides of replays/ made anew as ONE child of origin/trial/t46
+7df387d3a573f131ad1c649fbabc48c720e5b5c9 (tree 564597d4). This commit holds the three rides, replays/README.md and
+this entry. src/data/MANIFEST.json does not move (the tree's data set is
+d9acfedf692fdc7943ebdb3feb16e65465bc2bf49b893ec7f6247da15adc5c6a).
+
+MEASURED, 3:24:46 to 3:28:19 AM MT, nothing beside it on my machine: `nice -n 10 node bots/run.mjs --record replays`,
+exit 0, "3 of 3 replays recorded into replays/", 210.0 s of wall time; each run played again from its file by the
+command itself (checkReplay) with no failure.
+
+MEASURED, 3:28:25 to 3:36:30 AM MT, nothing beside it: `nice -n 10 node tools/replay.mjs --twice --all-rates --json
+/tmp/t36/rp46.json` on the three files by name: exit 0, 15 of 15 proof lines pass, "replay: PASS  3 of 3 replays
+equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second".
+
+NO RIDE ENDS ANOTHER WAY (MEASURED against the files of the union's head): each of the three holds the same inputs
+to the letter, the same count of steps and checkpoints and the same end; every checkpoint's hash moves (0 of 117,
+48 and 128 are equal), as the lead's mail says it must (the data set, and the camera's ease in the state).
+- la1-1-none-seed-0: clear at tick 41,466, 42,154 steps, 117 checkpoints; end hash 287e6cda9a4be482 (was 9d6fde40ab8e982a).
+- la1-1-none-seed-3: death at tick 13,578, 13,961 steps, 48 checkpoints; end hash 38207e8d6a972975 (was f4d189466bac7f15).
+- la1-1-all-seed-0: clear at tick 38,165, 39,096 steps, 128 checkpoints; end hash e5114d937fdd7b30 (was 7eb3d578450aa408).
+
+NOT MEASURED: the six judged rides of judged/ (the capture's, made anew by its builder; on this child they are of
+the old data set), so 45 of 45 is the join's to measure; `npm test`, `npm run build` (no code moves).
+
+STATED (by grep of tests/, tools/ and bots/, not run): no vitest file holds the data-set line of bots/out/LA1.1.md
+to the tree's data set. tests/bots/check.test.ts reads the committed table as its sample and finds its hash in it;
+tests/sim/cards/tools.real.test.ts names the table in a comment. The gate's M5 (`npm run bots -- --check`) alone
+compares them. So the join is not red by a test for the old table.
+
+## RIDERS-X: THE CHECK NAMES EVERY LINE; THE APP'S VIEW AND BAR ARE OWED (Dec 5, 2026, 2:47 AM MT)
+
+The lead's two orders of 1:06 AM and 1:24 AM MT, as ONE rev for T46, made on main 739c642a (T45 landed; no merge
+is needed, the branch starts from it). src/data/MANIFEST.json does not move; no file under src/ is touched.
+
+WHAT IT HOLDS
+- THE CHECK (bots/command.ts): `tableDifferences` (l.239) reads EVERY differing line of the fresh table against
+  the committed one, commits apart, and names the data set's hash of line 3 apart (`data`: the line, the made hash,
+  the committed hash; `dataAlone` when no other line differs but by that hash). `tableCheck` (l.293) makes the words:
+  the last line says "by the data set alone" with both hashes, or "at K lines beside the data set's hash" with the
+  list of lines (`lineList`, l.259: a run of neighbours as one) and the first differing pair cut near its first
+  differing character (`shownPair`, l.271). bots/run.mjs l.154 to 157 prints one line for each differing line to
+  stdout BEFORE the last line; the gate reads the last stdout line alone (tools/gate.mjs, lastLineOf; STATED).
+- THE SILENT FALL CURED: `owedRule` (bots/bar-view.ts l.37) throws "<who> is handed no `viewOf` and `bar` of the
+  app's window rule ..." (NO_APP_VIEW, l.34) on a rule that is absent, holds no `viewOf` function or no `bar`.
+  It stands in: `barViewOf` (bar-view.ts l.46 to 47), `startWindow` (command.ts l.346 to 349) and so `runCommand`
+  (l.371) and `recordCommand` (bots/record.ts l.57, l.66 and l.73); `rideWindows` (bots/levels-ride.ts l.285 to
+  288), `levelsSetup` (l.447 to 448), `levelRide` (l.506: the throw is kept in the ride's `thrown`, as every throw
+  of a ride is), `levelsPlan` (l.1137 to 1139) and so `levelsCommand` and `heldPlan` (bots/held.ts l.89). The share
+  a ride starts on is the app's view's alone: the old fall to `shareOf` and to no bar rule is gone. `HudStrip` and
+  `WindowRule` hold `viewOf` and `bar` as owed fields, so tsc refuses a caller in TypeScript too.
+- tests/bots/doubles.ts hands the rule: `appRule()` (the app's own hudTopShareOf, windowView, referenceWindow,
+  layoutWindow, textScales and the module of src/ui/hud-top.ts as `bar`), with `appView` and `TEXT_PCT`.
+
+RED FIRST, MEASURED 2:38 AM MT on main 739c642a with the two new test files and the old bots/:
+`npx vitest run tests/bots/check.test.ts tests/bots/owed-view.test.ts`: 15 of 17 failed, 2 passed (check.test.ts 6 of
+6: "tableCheck / tableDifferences / lineList is not a function"; owed-view.test.ts 9 of 11: "expected [Function] to
+throw an error").
+
+WHICH OF MY OWN TESTS HANDED NEITHER, AND HOW EACH WAS MENDED
+- tests/bots/run.test.ts: every call of runCommand handed no strip, or a strip of `shareOf` alone. Now each goes
+  through a wrapper that hands `appRule()`; the test "the plan's share or the share handed in" is rewritten to hold
+  the app's view and the refusal (l.511 to 512).
+- tests/bots/record.test.ts: the same wrapper for recordCommand; a new refusal test (l.97 to 98).
+- tests/bots/held.test.ts: heldPlan, levelsSetup, rideWindows and the options are handed the rule.
+- tests/bots/levels.test.ts: the made-up rule is now `{ ...appRule(), familyOf }`; the test "row Computer with no
+  rule" is replaced by a refusal test (l.192 to 197); levelsSetup, printLevels and levelsCommand are handed the rule.
+- tests/bots/bar-view.test.ts: `barViewOf(undefined)` and the bare rule now hold the throw (l.98, l.104, l.158, l.159).
+- New: tests/bots/check.test.ts (6 tests), tests/bots/owed-view.test.ts (11 tests).
+
+MEASURED on this tree, 2:38:56 to 2:43:03 AM MT, nothing beside it: `npx tsc --noEmit -p .` exit 0;
+`npx vitest run tests/bots tests/engine-math.test.ts`: 21 files, 295 passed, 0 failed, 0 skipped, exit 0.
+MEASURED, the command itself end to end, 2:43:52 to 2:46:57 AM MT, nothing beside it: `node bots/run.mjs --level LA1.1
+--seeds 1 --check` (three rides against the committed table of 60, so a red is the wanted answer): exit 1, 182
+lines "bots: the table differs at line N: made ... against committed ..." on stdout before the last line, and the
+last line "bots: FAIL  3 of 3 rides reached an end without error; the table differs from bots/out/LA1.1.md at 182
+lines beside the data set's hash, commits apart: the data set is the same or not named in both; the lines: 3, 19
+to 21, 27 to 47, ...; the first, line 3: made "1 seeds a rider ..." against committed "20 seeds a rider ..."".
+It left a record of three rides in out/work/bots/LA1.1/run.json (not committed; the next whole ride writes it anew).
+
+NOT RUN: the whole `npm test`, `npm run build` (no file of src/ moves), the whole `npm run bots -- --check` (owed
+ONCE, alone, on T46's union, by the lead's word of 2:40 AM), the 320 level rides.
+
+STATED, not run: the two painters' tools now throw by design and are untouched: src/world/marks/dev/ride.mjs l.39
+(levelsSetup with no rule) and src/world/rider/dev/wall-ride.mjs l.43 (a rule of shareOf and familyOf alone). No
+test outside tests/bots calls a changed function without a rule (by grep); tools/lib/judged-ride.mjs l.67 hands
+barViewOf the app's hudTop.
+
+THE JOIN OF T45, MEASURED EARLIER THIS NIGHT (19f0ea6e, tree b2d2519d, data 0f26f690)
+- The nine stored and judged rides, `nice -n 10 npm run -s replay -- --json /tmp/t36/rpj.json`, alone, 1:30:39 to
+  2:02:48 AM MT: exit 0, "replay: PASS  9 of 9 replays equal at every checkpoint and at the end, and at 30, 60, 120
+  pictures a second".
+- The 60 rides, `npm run -s bots -- --check`, alone from 2:02:59 AM MT: 60 of 60 played; the command went on to the
+  320 level rides and was STOPPED by me at 2:37:22 AM MT (exit 143), so its own last line is NOT MEASURED. Its
+  table (stdout, 285 lines) against bots/out/LA1.1.md, commits masked, by my own compare: 0 lines differ. Cleared:
+  none 19 of 20, expected 19 of 20, all 20 of 20; fell: none and expected on seed 3 at tick 13,578; the median time
+  of a clear (end tick over the step rate, from the 60 replay files): none and expected 11:08, all 10:34.
+
+FAULTS OF MINE TO OWN: the header of RIDERS-W says 1:24 AM where the clock read 1:23:50; my mail headed 2:40 AM was
+sent when the clock read 2:37 to 2:38. The clock is read before a time is written.
+
+OWED NEXT (T46's data set moves to d9acfedf): the nine stored rides anew as ONE child of the union's head when the
+lead names it, then the table of the 60 as its own later child; the 320 level rides once, alone, on that head.
+PICKS: none new.
+
 ## RIDERS-W: THE TABLE AT THE GATE MADE ANEW ON T45'S DATA SET (Dec 5, 2026, 1:24 AM MT)
 
 The lead's ruling of 12:51 AM MT: from T45 on the riders' table at the gate, bots/out/LA1.1.md, is made anew by

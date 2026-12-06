@@ -68,12 +68,12 @@ function choose(f: Fire, round: number, aimed: [number, number][]): Enemy | unde
   const near = byNearThenOld(at);
   const inReach = aimable(f.state)
     .filter((e) => dist(e.pos, at) <= num('aim_reach_strongest_L'))
-    .sort((a, b) => Number(isBig(b)) - Number(isBig(a)) || b.hp - a.hp || near(a, b));
+    .sort((a, b) => Number(isBig(b, f.state)) - Number(isBig(a, f.state)) || b.hp - a.hp || near(a, b));
   const taken = (e: Enemy) => aimed.filter((a) => a[0] === round && a[1] === e.id).length;
   // An ordinary foe takes at most w_falcons_max_per_target falcons a round, unless it is the only target (l.769).
   // PICK (BALANCE-weapons.md l.769 says nothing of a round in which every foe in reach has its two): the
   // dive goes at the strongest again, as it does at an only target.
-  return inReach.find((e) => isBig(e) || taken(e) < num('w_falcons_max_per_target')) ?? inReach[0];
+  return inReach.find((e) => isBig(e, f.state) || taken(e) < num('w_falcons_max_per_target')) ?? inReach[0];
 }
 
 /**

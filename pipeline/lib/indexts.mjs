@@ -279,6 +279,8 @@ export interface RosterRaise { land: number; body: RosterRaiseBody; raised: stri
 export type EliteMoveCard =${union([...views.eliteMoveSounds.order])};
 /** An elite card's sound: its attack, its behaviour, the card and the attack of the regular's move it is the form of, whether a line of the sound triggers names its attack already (ownSound: it adds a sound of its own), and how many lines of the regular's it takes. */
 export interface EliteMoveSound { attack: string; behaviour: string; regular: string; regularAttack: string; ownSound: boolean; lines: number }
+/** The sound of an elite card played at its body's death: the regular's card, the trigger of a death, the cues of the regular's move with the lines that start them at a death (the key names the body alone; the form is the signal's), and the plan's words of the card's sound. */
+export interface EliteMoveDeathSound { regular: string; trigger: SoundTriggerName; cues: Record<string, SoundTriggerLine[]>; words: string }
 /** A land rule of the plan's table of caps and frequency, by the name its row gives it. */
 export type LandRuleTargetName =${union([...views.landRuleTargets.order])};
 /** A span of the plan, as written: a share in percent (65 is 65%), a count a minute; of, the words of what is counted (null where the cell gives the span alone). */
@@ -369,7 +371,7 @@ export interface Views {
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
   rosterRaises: { order: RosterRaiseBody[]; bodies: Record<RosterRaiseBody, RosterRaise> };
   /** The sound of an elite form's move: the rate the regular's sound is played at (game-plan/SOUND.md, section 5.3) and, by cue, the lines that start it at that rate; the lines of the sound triggers stay as they are. */
-  eliteMoveSounds: { rate: number; trigger: SoundTriggerName; order: EliteMoveCard[]; cards: Record<EliteMoveCard, EliteMoveSound>; cues: Record<string, SoundTriggerLine[]>; counts: { cards: number; cardsWithLines: number; ownSounds: number; giantCards: number; cues: number; lines: number } };
+  eliteMoveSounds: { rate: number; trigger: SoundTriggerName; order: EliteMoveCard[]; cards: Record<EliteMoveCard, EliteMoveSound>; cues: Record<string, SoundTriggerLine[]>; onDeath: { order: EliteMoveCard[]; cards: Partial<Record<EliteMoveCard, EliteMoveDeathSound>> }; counts: { cards: number; cardsWithLines: number; ownSounds: number; giantCards: number; cues: number; lines: number; onDeathCards: number } };
   /** The two lists the line rule of the composed screens holds: the little words a line does not end on, and the text keys whose words start each sentence on a line. */
   lineBreakRules: { little: string[]; sentenceKeys: TextKey[] };
   /** The minute pattern inside a level (game-plan/ENEMIES-behaviours.md): rows, the table cell by cell as written; runs, the rows of each column as its reader walks them (see minuteRows). */
@@ -728,6 +730,14 @@ export function rosterRaise(body: string): RosterRaise | null {
 /** The lines that start a cue at the rate of an elite form's move (views.eliteMoveSounds.rate): each a line of a regular's move with the elite card's attack in its place; none for a cue of no such move. */
 export function eliteMoveSoundLines(cue: string): SoundTriggerLine[] {
   return (views.eliteMoveSounds.cues as Record<string, SoundTriggerLine[] | undefined>)[cue] ?? [];
+}
+/** The lines that start a cue at the death of a body whose elite card is played at its death (views.eliteMoveSounds.onDeath): the regular's own lines of the death's trigger; at the rate when the body that died is of the elite form; none for a cue of no such move. */
+export function eliteMoveDeathLines(cue: string): SoundTriggerLine[] {
+  for (const card of views.eliteMoveSounds.onDeath.order) {
+    const lines = (views.eliteMoveSounds.onDeath.cards[card]?.cues as Record<string, SoundTriggerLine[] | undefined> | undefined)?.[cue];
+    if (lines) return lines;
+  }
+  return [];
 }
 /** What the plan's table of the land rules gives beside a rule's cap: its shares and its visible starts a minute; throws on a name the table does not hold. */
 export function landRuleTarget(rule: LandRuleTargetName): LandRuleTarget {

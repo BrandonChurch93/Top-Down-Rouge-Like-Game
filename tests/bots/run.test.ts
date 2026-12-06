@@ -3,8 +3,9 @@
 import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
 import type { CapRowName, RunStart, SimData, State } from '../../src/sim/contract/index';
-import { CAP_ROW, GATE_LEVEL, GATE_SEEDS, REPLAY_FOLDER, SHOWCASE_FILE, WINDOW_NAME, comparable, parseArgs, replayPath, runCommand, runRecordOf, runRecordPath, tableDifference, tablePath, unlockNote, withUnlocks } from '../../bots/command';
-import type { CommandIo, SimApi } from '../../bots/command';
+import { NO_APP_VIEW, barViewOf } from '../../bots/bar-view';
+import { CAP_ROW, GATE_LEVEL, GATE_SEEDS, REPLAY_FOLDER, SHOWCASE_FILE, WINDOW_NAME, comparable, parseArgs, replayPath, runCommand as runCommandOf, runRecordOf, runRecordPath, tableDifference, tablePath, unlockNote, withUnlocks } from '../../bots/command';
+import type { Args, CommandIo, HudStrip, SimApi } from '../../bots/command';
 import { GIANT_LEVERS } from '../../bots/manager';
 import { BALANCE_FILE, FEEL_FILE, RIDER_NAMES, readTopHudShare, modelGold, modelReading, readCardScore, readLevers, readModelOutput, readModelSeeds, readRecipes, readTargets } from '../../bots/plan';
 import { BOSS_OWNER, PART_FORM, STEP_GUARD, playRun } from '../../bots/play';
@@ -14,13 +15,18 @@ import { inside, median } from '../../bots/stats';
 import { printTable, readingOf, show, verdictOf } from '../../bots/table';
 import type { TableInput } from '../../bots/table';
 import { weaponIdsByName } from '../../bots/command';
-import { DoubleSim } from './doubles';
+import { DoubleSim, appRule } from './doubles';
 import type { DoubleScript } from './doubles';
 import { LEVEL_ID, balanceText, buildText, correctedOutputText, data, level, modelOutputText, modelText, read, systemsText } from './files';
 import { LOOP_MS } from './limits';
 
 /** The window the riders play in, as config/showcase.json holds it. */
 const SHOWCASE = (JSON.parse(read(SHOWCASE_FILE)) as { windows: Record<string, { width: number; height: number }> }).windows[WINDOW_NAME]!;
+
+/** The app's strip, as bots/run.mjs hands it: every command of this file rides with it (a ride without it throws). */
+const strip = appRule();
+/** The command with the app's strip. */
+const runCommand = (args: Args, sim: SimApi, io: CommandIo, buildCommit = '', rules = '') => runCommandOf(args, sim, io, buildCommit, rules, strip);
 
 const score = readCardScore(modelText).value;
 const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
@@ -486,7 +492,7 @@ describe('the command', () => {
     expect(broken.rides).toEqual([{ rider: 'none', seed: broken.rides[0]!.seed, end: null, steps: 0, hash: '', error: 'a made-up fault' }]);
   }, LOOP_MS);
 
-  it('starts every rider from the window with its top HUD strip: the plan\'s share, or the share the caller hands in', () => {
+  it('starts every rider from the app\'s whole view of the window, prints the plan\'s share beside the app\'s, and refuses a strip without the view', () => {
     const feel = readTopHudShare(read(FEEL_FILE), SHOWCASE.width / SHOWCASE.height);
     const starts: RunStart[] = [];
     const sims = api((start, seed, capRow, d) => {
@@ -494,17 +500,17 @@ describe('the command', () => {
       return new DoubleSim(start, seed, capRow, script('clear'), d);
     });
     const args = parseArgs(['--level', LEVEL_ID, '--seeds', '1', '--rider', 'none']);
-    const plain = runCommand(args, sims, io().made);
-    const window = simIndex.viewOf(SHOWCASE.width / SHOWCASE.height, data, feel.value);
-    expect(starts[0]!.view).toEqual(window);
-    expect(starts[0]!.view.hudTop).toBeCloseTo(feel.value * window.h);
-    expect(plain.text).toContain(`l.${feel.line}`);
-    // A share handed in (the app's own function in bots/run.mjs) stands in the start, and the head says where it is from.
-    const handed = feel.value / 2;
-    const given = runCommand(args, sims, io().made, '', '', { shareOf: (name, size) => (name === WINDOW_NAME && size.width === SHOWCASE.width ? handed : 0), from: 'a test of the strip' });
-    expect(starts[1]!.view.hudTop).toBeCloseTo(handed * window.h);
+    // The start holds the app's view of the window under the level's first bar, and the head says where the strip is from.
+    const given = runCommandOf(args, sims, io().made, '', '', { ...strip, from: 'a test of the strip' });
+    expect(starts[0]!.view).toEqual(barViewOf(strip.bar, data, LEVEL_ID, (kind) => strip.viewOf(WINDOW_NAME, SHOWCASE, data, kind)).start);
     expect(given.text).toContain('a test of the strip');
     expect(given.text).toContain(`the plan's share is ${show(feel.value * 100, '%')}`);
+    expect(given.text).toContain(`l.${feel.line}`);
+    // A strip of the share alone, which before fell without a word to the ground under the share, is refused; so is none.
+    const before = starts.length;
+    expect(() => runCommandOf(args, sims, io().made, '', '', { shareOf: strip.shareOf, from: 'a bare strip' } as HudStrip)).toThrow(NO_APP_VIEW);
+    expect(() => runCommandOf(args, sims, io().made, '', '', undefined as unknown as HudStrip)).toThrow(NO_APP_VIEW);
+    expect(starts.length).toBe(before);
   }, LOOP_MS);
 
   it('plays the model\'s seed count when none is asked, and the model\'s way only when asked, named in the replay', () => {

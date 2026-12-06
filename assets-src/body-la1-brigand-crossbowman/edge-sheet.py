@@ -7,7 +7,7 @@ the wide window and on the iPad, with no edge, with the pair whole (the strength
   python3 assets-src/body-la1-brigand-crossbowman/edge-sheet.py     from the repo's root, after derive.py of both
                                                                     bodies and after the floor's stills (RECIPE.md)
 
-LAID BY THIS SCRIPT, NOT BY THE GAME'S PAINTER: neither body is listed in a part yet (part.json.offer), so no page
+LAID BY THIS SCRIPT, NOT BY THE GAME'S PAINTER: neither body is drawn by the game's code yet (their part.json stands since Dec 5, 2026; the bodies' builder's lines do not), so no page
 of the build draws them. The key is scaled by one factor (the plan's drawn length over the part's px; an area mean, `scaled`) and the edge
 frame of the same canvas by the same factor, laid over it at the same place, as derive.py's head says the code lays
 it. No contact shadow is laid. No number of the game is typed: the drawn length is the plan's table (look-sheet.py,
@@ -70,7 +70,7 @@ def main():
     rows, measures = [], []
     for body in BODIES:
         folder = os.path.join(ROOT, 'assets-src', body)
-        part = json.load(open(os.path.join(folder, 'part.json.offer')))
+        part = json.load(open(os.path.join(folder, 'part.json')))
         look = json.load(open(os.path.join(folder, 'look.json')))
         one = os.path.join(ROOT, ONE, body)
         r = subprocess.run([sys.executable, os.path.join(folder, 'derive.py'), '--strength', '1', '--out', one], capture_output=True, text=True)

@@ -1,0 +1,204 @@
+{
+ "body": "Giant Snow Stalker",
+ "tree": "on main 739c642a",
+ "sheets": [
+  {
+   "file": "Dusk Knight - Giant Snow Stalker at play, on main 739c642a, wide and upright phone, level LA5.2, 100 and 300 percent - 3348x1502.jpg",
+   "bytes": 723271,
+   "sha256": "0bda857e738bb27bd2ad54f6b435e29bf2ff68e4a1c1e00e294ad54d462b0289"
+  }
+ ],
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA5.2",
+   "seed": "0",
+   "tree": "936cb358a14f98b7963af280fedc31f6c93bfd43",
+   "rides": [
+    "238c30453441"
+   ],
+   "boxes": [
+    [
+     1067,
+     461,
+     1251,
+     575
+    ],
+    [
+     1219,
+     567,
+     1403,
+     681
+    ],
+    [
+     1219,
+     567,
+     1403,
+     681
+    ],
+    [
+     1219,
+     567,
+     1403,
+     681
+    ],
+    [
+     1153,
+     523,
+     1337,
+     637
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 18447,
+     "differ": 4662,
+     "of": 20976
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 18447,
+     "differ": 4673,
+     "of": 20976
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 18447,
+     "differ": 4490,
+     "of": 20976
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Stalker giant tell",
+     "file": "la5-2-none-seed-0-wide-s18586-wide.png",
+     "sha256": "067f1d0b92c5",
+     "step": 18586,
+     "said": "Giant Snow Stalker: tell of cutin, loop 0 step 0, 85 percent through (tell from tick 18290 to 18356); time 0 of 22: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Stalker giant hit, Flashing on",
+     "file": "la5-2-none-seed-0-wide-s18447-wide.png",
+     "sha256": "18fcc29602bb",
+     "step": 18447,
+     "said": "Giant Snow Stalker: the rules sent enemyHit of it, not guarded, at this step (world tick 18207); its first hit, the flash and the rest between two are 23 ticks; 24.3 of its health taken, 2521.364 left; the fight's phase entry; time 0 of 6: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Stalker giant hit, Flashing reduced",
+     "file": "la5-2-none-seed-0-wide-s18447-wide-flashing-reduced.png",
+     "sha256": "daf7dc1b0a96",
+     "step": 18447,
+     "said": "Giant Snow Stalker: the rules sent enemyHit of it, not guarded, at this step (world tick 18207); its first hit, the flash and the rest between two are 23 ticks; 24.3 of its health taken, 2521.364 left; the fight's phase entry; time 0 of 6: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Stalker giant hit, Flashing off",
+     "file": "la5-2-none-seed-0-wide-s18447-wide-flashing-off.png",
+     "sha256": "108f44c435c4",
+     "step": 18447,
+     "said": "Giant Snow Stalker: the rules sent enemyHit of it, not guarded, at this step (world tick 18207); its first hit, the flash and the rest between two are 23 ticks; 24.3 of its health taken, 2521.364 left; the fight's phase entry; time 0 of 6: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Stalker giant flinch, Flashing off",
+     "file": "la5-2-none-seed-0-wide-s18490-wide-flashing-off.png",
+     "sha256": "59baca8be3c4",
+     "step": 18490,
+     "said": "Giant Snow Stalker: the rules sent enemyHit of it, not guarded, at this step (world tick 18250); its hit before stands 43 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2505.164 left; the fight's phase approach; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    }
+   ],
+   "pxPerL": 64.918
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA5.2",
+   "seed": "0",
+   "tree": "936cb358a14f98b7963af280fedc31f6c93bfd43",
+   "rides": [
+    "e534693c8507"
+   ],
+   "boxes": [
+    [
+     1,
+     1050,
+     275,
+     1219
+    ],
+    [
+     221,
+     917,
+     495,
+     1086
+    ],
+    [
+     221,
+     917,
+     495,
+     1086
+    ],
+    [
+     221,
+     917,
+     495,
+     1086
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 18520,
+     "differ": 9096,
+     "of": 46306
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit and flinch, Flashing off",
+     "step": 18520,
+     "differ": 9121,
+     "of": 46306
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit and flinch, Flashing off",
+     "step": 18520,
+     "differ": 8776,
+     "of": 46306
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Stalker giant tell",
+     "file": "la5-2-none-seed-0-phone-upright-s18589-phoneUpright.png",
+     "sha256": "c86aacd615a4",
+     "step": 18589,
+     "said": "Giant Snow Stalker: tell of cutin, loop 0 step 0, 85 percent through (tell from tick 18313 to 18379); time 0 of 21: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Stalker giant hit, Flashing on",
+     "file": "la5-2-none-seed-0-phone-upright-s18520-phoneUpright.png",
+     "sha256": "7af2903d5f4e",
+     "step": 18520,
+     "said": "Giant Snow Stalker: the rules sent enemyHit of it, not guarded, at this step (world tick 18300); its hit before stands 91 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2513.264 left; the fight's phase approach; time 1 of 7: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Stalker giant hit, Flashing reduced",
+     "file": "la5-2-none-seed-0-phone-upright-s18520-phoneUpright-flashing-reduced.png",
+     "sha256": "4fe2c0ce7281",
+     "step": 18520,
+     "said": "Giant Snow Stalker: the rules sent enemyHit of it, not guarded, at this step (world tick 18300); its hit before stands 91 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2513.264 left; the fight's phase approach; time 1 of 7: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Stalker giant hit, Flashing off",
+     "file": "la5-2-none-seed-0-phone-upright-s18520-phoneUpright-flashing-off.png",
+     "sha256": "5e25a3b26185",
+     "step": 18520,
+     "said": "Giant Snow Stalker: the rules sent enemyHit of it, not guarded, at this step (world tick 18300); its hit before stands 91 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2513.264 left; the fight's phase approach; time 1 of 7: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    }
+   ],
+   "pxPerL": 96.442
+  }
+ ]
+}

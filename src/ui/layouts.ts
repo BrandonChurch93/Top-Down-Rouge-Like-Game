@@ -130,6 +130,26 @@ export function layoutMoments(family: Family = 'computer'): string[] {
   return Object.keys(files).filter((p) => p.endsWith(tail)).map((p) => p.slice('./layouts/'.length, -tail.length)).sort();
 }
 
+/**
+ * The layouts a family holds at a Text size of the screens named, each as [id, moment]: every file of those
+ * screens' folders that is of the family and the size.
+ */
+export function layoutsOf(ids: readonly string[], family: Family, textPct: number): [string, string][] {
+  const base = textScales()[0]! * PCT;
+  const tail = `_${family}${textPct === base ? '' : `_t${textPct}`}.json`;
+  const out: [string, string][] = [];
+  for (const id of ids) {
+    const head = `./layouts/${id}/`;
+    for (const path of Object.keys(files)) {
+      if (!path.startsWith(head) || !path.endsWith(tail)) continue;
+      const moment = path.slice(head.length, -tail.length);
+      // A file of another family or size whose name ends alike is not this one: the path made of the moment is the file's own.
+      if (layoutPath(id, moment, family, textPct) === path) out.push([id, moment]);
+    }
+  }
+  return out.sort((a, b) => (a[0] === b[0] ? (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0) : a[0] < b[0] ? -1 : 1));
+}
+
 export function loadedLayout(id: string, moment: string, family: Family, textPct: number): LayoutFile | null {
   return cache.get(layoutPath(id, moment, family, textPct)) ?? null;
 }

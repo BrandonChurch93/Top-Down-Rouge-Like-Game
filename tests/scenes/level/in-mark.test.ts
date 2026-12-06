@@ -16,6 +16,7 @@ import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { inMark, inPaintedMark, markOutsetL, shotClearL } from '../../../src/scenes/level/in-mark';
+import { shotLiftL } from '../../../src/scenes/level/kinds';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
@@ -229,15 +230,18 @@ describe('R50: a place inside a drawn enemy danger mark, or near a drawn enemy m
       const it = list.find((item) => item.kind === 'shot' && item.id === shot.id)!;
       expect(it.x).toBe(alpha * reach);
       expect(list.filter((item) => item.kind === 'hazard').length).toBe(0);
+      // The missile is drawn its flight height up the screen from its ground point (kinds.ts, shotLiftL;
+      // game-plan/BALANCE-feel.md l.198), and the round is about the drawn missile (l.206).
+      const up = it.y - shotLiftL();
       // At the missile and half the radius to its side: inside. Twice the radius to its side: outside.
-      expect(inMark(list, it.x, it.y), `alpha ${alpha}`).toBe(true);
-      expect(inMark(list, it.x, it.y + clear / 2), `alpha ${alpha}`).toBe(true);
-      expect(inMark(list, it.x, it.y - 2 * clear), `alpha ${alpha}`).toBe(false);
-      // The lane's other end, farther than the radius from the drawn missile: outside.
+      expect(inMark(list, it.x, up), `alpha ${alpha}`).toBe(true);
+      expect(inMark(list, it.x, up + clear / 2), `alpha ${alpha}`).toBe(true);
+      expect(inMark(list, it.x, up - 2 * clear), `alpha ${alpha}`).toBe(false);
+      // The lane's other end, at the missile's height, farther than the radius from the drawn missile: outside.
       const far = alpha < 0.5 ? reach : 0;
-      expect(inMark(list, far, 0), `alpha ${alpha}`).toBe(false);
+      expect(inMark(list, far, up), `alpha ${alpha}`).toBe(false);
       // The radius is the caller's: a wider one reaches that end.
-      expect(inMark(list, far, 0, reach), `alpha ${alpha}`).toBe(true);
+      expect(inMark(list, far, up, reach), `alpha ${alpha}`).toBe(true);
     }
   });
 

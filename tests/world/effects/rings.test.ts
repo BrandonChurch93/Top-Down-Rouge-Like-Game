@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
+import { LOOK } from '../../../src/world/effects/steel';
 import { REDUCE_MOTION, REVIVE_FLOOR, RINGS, RINGS_PART, RINGS_PART_SETTING, RING_LOOKS, ringLight } from '../../../src/world/effects/rings';
 import type { RingLook } from '../../../src/world/effects/rings';
 import { PACK, installEffects } from '../../../src/world/effects/index';
@@ -399,5 +400,67 @@ describe('a heal, a level and a revive, inside LR290 and LR328 (game-plan/LEAD-R
     expect(a(RINGS.reviveRing.holds)).toBe(RINGS.reviveRing.alpha);
     expect(a(0.7)).toBeLessThan(a(RINGS.reviveRing.holds));
     expect(a(0.95)).toBeLessThan(a(0.7));
+  });
+});
+
+describe('the lights under the word of flashing (O234; the lead\'s ruling of Dec 5, 2026, 4:33 AM MT)', () => {
+  const TIMES = [0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+  function under(look: RingLook, t: number, flashing?: string): Laid[] {
+    const laid: Laid[] = [];
+    ringLight(look, book, bright, UNIT)(item({ look, size: sizeOf(look), t }), {
+      now: 0,
+      add: () => { throw new Error('a ring lays no stand-in shape'); },
+      picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, ax: ax ?? 0.5, ay: ay ?? 0.5, add: add === true }); },
+      ...(flashing !== undefined ? { flashing } : {}),
+    });
+    return laid;
+  }
+  const light = (l: Laid[]): number => l.filter((p) => p.add).reduce((sum, p) => sum + p.alpha, 0);
+  const paint = (l: Laid[]): Laid[] => l.filter((p) => !p.add);
+
+  it('with no word and with `on` nothing changes', () => {
+    for (const look of RING_LOOKS) for (const t of TIMES) expect(under(look, t, 'on')).toEqual(under(look, t));
+  });
+
+  it('`reduced` lays every light where it lay, at or under the Steel death\'s cap; the paint as with `on`', () => {
+    let capped = 0;
+    for (const look of RING_LOOKS) for (const t of TIMES) {
+      const on = under(look, t, 'on'), red = under(look, t, 'reduced');
+      expect(red.length).toBe(on.length);
+      expect(paint(red)).toEqual(paint(on));
+      red.forEach((p, i) => {
+        const was = on[i]!;
+        expect({ ...p, alpha: 0 }).toEqual({ ...was, alpha: 0 });
+        if (!p.add) return;
+        expect(p.alpha).toBe(Math.min(was.alpha, LOOK.reducedCap));
+        if (was.alpha > LOOK.reducedCap) capped++;
+      });
+    }
+    expect(capped).toBeGreaterThan(0);
+  });
+
+  it('`off` lays no light at all; the paint (a gem\'s chips, a pickup\'s ticks, a chest\'s star, a revive\'s dashes) as with `on`', () => {
+    let dropped = 0, kept = 0;
+    for (const look of RING_LOOKS) for (const t of TIMES) {
+      const on = under(look, t, 'on'), off = under(look, t, 'off');
+      expect(off).toEqual(paint(on));
+      dropped += on.length - off.length;
+      kept += off.length;
+    }
+    expect(dropped).toBeGreaterThan(0);
+    expect(kept).toBeGreaterThan(0);
+  });
+
+  it('the light added over a life: `on` over `reduced` over `off`, and `off` adds none, for every look that lays light', () => {
+    let lit = 0;
+    for (const look of RING_LOOKS) {
+      const sum = (word: string): number => TIMES.reduce((all, t) => all + light(under(look, t, word)), 0);
+      expect(sum('off')).toBe(0);
+      if (sum('on') === 0) continue;
+      expect(sum('on')).toBeGreaterThan(sum('reduced'));
+      expect(sum('reduced')).toBeGreaterThan(sum('off'));
+      lit++;
+    }
+    expect(lit).toBeGreaterThan(0);
   });
 });
