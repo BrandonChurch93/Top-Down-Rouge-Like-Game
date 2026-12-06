@@ -1,0 +1,206 @@
+// The parts register against THE ONE RULE (npm run parts; the lead's mail of Dec 6, 2026, 1:13 AM MT, YES on
+// the mapper's pick of 1:12 AM). A part is `built` when three legs hold:
+//   THE FILE: every frame the game's own table names for THAT part stands in a pack (or as a single file) the
+//     game loads;
+//   THE PAINTER: the game's painter is named from that pack for the part's own look; a painter named for every
+//     look counts only the looks its own table lists;
+//   THE STAND-IN: nothing is left of the part for its stand-in: no frame it asks is lacking, and it lays a
+//     picture of the pack. PICK (the mapper's, said in the hand-in): a line of a stand-in LIST is a part of its
+//     own (the kinds scene_stand_in and screen_stand_in), stands a stand-in while it stands in its list, and is
+//     moved by no pack; a plan's part is not held back by it, as a body, an attack and a ground are not.
+// A kind enters by ONE LINE of RULED (pipeline/parts.mjs) that names its table; an icon's picture builds the
+// icon alone (never the weapon, the relic or the effect of the same id). Every kind with no line is said in the
+// count's printed head, by name and number, so that no reader takes a silent kind for built.
+// Everything is read from the game's own code and the committed packs, never typed. A state moves by
+// `npm run parts -- --state` alone; this file says the line.
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import * as script from '../../pipeline/parts.mjs';
+import type { WorldItem, WorldPainter } from '../../src/contracts/world';
+import { ITEM_IDS, composedPicture, itemAddress, itemOf } from '../../src/ui/item-art';
+import { COMMITTED, lay, rowOf } from '../../src/ui/kit-register';
+import { installEffects } from '../../src/world/effects/index';
+import { SHARED } from '../../src/world/index';
+import { MOUNT, PACK as RIDER_PACK, installRider } from '../../src/world/rider/index';
+import RIG from '../../src/world/rider/rig.json';
+
+// The script is plain .mjs: its shapes are read here as they come.
+const { KINDS, REGISTER_FILE, PACKS_DIR, RULED, notRuled, stateCommand } = script as any;
+
+const root = join(import.meta.dirname, '..', '..');
+type Part = { id: string; kind: string; state: string; gone?: true };
+const register = JSON.parse(readFileSync(join(root, REGISTER_FILE), 'utf8')) as { parts: Part[] };
+const live = register.parts.filter((p) => !p.gone);
+
+/** The frames of a committed pack by its own file; none where the pack is not there. */
+type Frame = { wL: number; hL: number; ax: number; ay: number };
+function framesOf(pack: string): Record<string, Frame> {
+  const file = join(root, PACKS_DIR, pack, 'pack.json');
+  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')).frames ?? {}) : {};
+}
+
+/** The lines the painters name when the door calls them, over a book that answers from the committed pack and keeps what it was asked. */
+type Line = { pack: string; kind: string; look: string; form: string; painter: WorldPainter };
+const ANY = '*';
+const asked = new Set<string>();
+const frames = framesOf(SHARED);
+const book = (name: string): Frame | null => { asked.add(name); const f = frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
+const lines: Line[] = [];
+const door = { paint: (pack: string, kind: string, look: string, form: string, painter: WorldPainter): void => { lines.push({ pack, kind, look, form, painter }); }, frameInfo: book, ANY };
+installEffects(door as never);
+installRider(door as never);
+
+/** What a line asks of the pack and lays from it, painted on every shape the rules lay, in every form, at moments of its life. */
+const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'shape', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: 'base', t: 0, value: 0, flags: 0, ...over } as WorldItem);
+function painted(line: Line): { asked: string[]; laid: string[] } {
+  asked.clear();
+  const laid = new Set<string>();
+  const sink = { add: (): void => undefined, picture: (f: string): void => { laid.add(f); }, shapeOf: (f: string): void => { laid.add(f); } };
+  for (const form of ['base', 'evolved', 'fusion']) {
+    for (const shape of ['circle', 'capsule', 'sector', 'ring', 'box']) {
+      for (const now of [0, 2, 4, 8, 15, 30]) {
+        line.painter(item({ kind: line.kind as never, look: line.look === ANY ? '' : line.look, form, shape, x2: 3, size: 1, arc: 1, state: 'live', stateSince: 0, until: 9 } as never), { now, ...sink } as never);
+      }
+    }
+  }
+  return { asked: [...asked], laid: [...laid] };
+}
+
+type Says = { built: boolean; why: string };
+const no = (why: string): Says => ({ built: false, why });
+const yes: Says = { built: true, why: '' };
+
+/** The file and the stand-in legs of a line of the shared pack: every frame it asks stands in the pack, and it lays a picture of the pack. */
+function ofThePack(line: Line, part?: string): Says {
+  if (line.pack !== SHARED) return no(`its painter is named for the pack ${line.pack}, not the pack every land loads (${SHARED})`);
+  const { asked: names, laid } = painted(line);
+  const lacking = names.filter((n) => !(n in frames));
+  if (lacking.length) return no(`the pack ${SHARED} lacks ${lacking.length} frames its painter asks (first: ${lacking[0]})`);
+  const mine = part === undefined ? laid : laid.filter((n) => n.startsWith(`${part}/`));
+  if (!mine.length) return no(`its painter lays no picture${part === undefined ? '' : ` of the part ${part}`} from the pack ${SHARED}`);
+  return yes;
+}
+
+/** A mount: the rider's painter names one mount (MOUNT) and its table (rig.json) the keys of its horse, mane and tail. */
+function mount(id: string): Says {
+  const line = lines.find((l) => l.kind === 'rider');
+  if (!line) return no('no painter is named for the kind rider');
+  if (line.pack !== RIDER_PACK) return no(`the rider's painter is named for ${line.pack}, its own file says ${RIDER_PACK}`);
+  // a painter named for every look counts only the looks its own table lists: the one mount of src/world/rider/index.ts
+  if (id.replace(/_/g, '-') !== MOUNT) return no(`the rider's painter names the mount ${MOUNT} alone (src/world/rider/index.ts, MOUNT)`);
+  const keys = [...[...RIG.gallop, ...RIG.halt, ...RIG.rear].map((k) => `${MOUNT}/horse-${k}`), ...[...RIG.mane, ...RIG.tail].map((k) => `${MOUNT}/${k}`)];
+  const lacking = keys.filter((n) => !(n in frames));
+  if (lacking.length) return no(`the pack ${SHARED} lacks ${lacking.length} keys of src/world/rider/rig.json (first: ${lacking[0]})`);
+  return ofThePack(line, MOUNT);
+}
+
+/** A weapon's effect on the field: a line of the weapons' table (shapeLines) under the form's own id. */
+function weaponEffect(id: string): Says {
+  const line = lines.find((l) => l.kind === 'shape' && l.look === id);
+  if (!line) return no('the weapons\' table lists no line of this id (src/world/effects/weapons.ts, shapeLines)');
+  return ofThePack(line);
+}
+
+/** A piece of the interface kit: its row of the committed register, laid painted, its file in the site. */
+const BOX = { x: 0, y: 0, width: 100, height: 100 };
+function kitRow(part: string): Says {
+  const piece = { part, pt: 1 };
+  if (rowOf(COMMITTED, piece as never) === null) return no('the committed register of the kit holds no row of it (public/assets/ui/kit/register.json)');
+  const laid = lay(COMMITTED, piece as never, BOX as never) as { kind: string; address?: string };
+  if (laid.kind === 'stand_in') return no('the kit lays it as its stand-in (src/ui/kit-register.ts, lay)');
+  if (!laid.address || !existsSync(join(root, 'public', laid.address))) return no(`its picture ${laid.address ?? ''} is not in the site`);
+  return yes;
+}
+
+/** An icon, by its class (the first word of its id): an item's single picture, or a row of the kit's register. */
+const iconLine = (RULED ?? []).find((r: { kind: string }) => r.kind === 'icon') as { classes?: Record<string, string> } | undefined;
+function icon(id: string): Says {
+  const dot = id.indexOf('.');
+  const [cls, name] = [id.slice(0, dot), id.slice(dot + 1)];
+  const how = iconLine?.classes?.[cls];
+  if (how === undefined) return no(`no line rules the icons of the class ${cls}`);
+  if (how === 'item') {
+    if (!ITEM_IDS.has(name)) return no('the items\' table names no picture of it (src/ui/item-art.ts, ITEM_IDS)');
+    if (itemOf(composedPicture(name)) !== name) return no('the composer does not answer its picture with the item');
+    if (!existsSync(join(root, 'public', itemAddress(name)))) return no(`its picture ${itemAddress(name)} is not in the site`);
+    return yes;
+  }
+  // a class of the kit: `<the register's head><the icon's name, less the class's own head>`
+  const [head, less] = how.split('|');
+  return kitRow(`${head}${less && name.startsWith(less) ? name.slice(less.length) : name}`);
+}
+
+const RULES: Record<string, (id: string) => Says> = { mount, weapon_effect: weaponEffect, kit_piece: kitRow, icon };
+const mine = live.filter((p) => p.kind in RULES);
+const says = new Map(mine.map((p) => [`${p.kind}:${p.id}`, RULES[p.kind]!(p.id)]));
+
+describe('the parts register and the one rule', () => {
+  it('a kind enters by one line that names its table, and each kind this file rules has its line', () => {
+    expect(Array.isArray(RULED), 'pipeline/parts.mjs exports RULED').toBe(true);
+    const on = new Set((KINDS as { kind: string; on: boolean }[]).filter((k) => k.on).map((k) => k.kind));
+    const kinds = (RULED as { kind: string; table: string; test: string }[]).map((r) => r.kind);
+    expect(new Set(kinds).size).toBe(kinds.length);
+    for (const r of RULED as { kind: string; table: string; test: string }[]) {
+      expect(on.has(r.kind), `${r.kind} is a kind of the register`).toBe(true);
+      expect(r.table.length, `${r.kind} names its table`).toBeGreaterThan(0);
+      expect(existsSync(join(root, r.test)), `${r.kind}: its test ${r.test} is there`).toBe(true);
+    }
+    for (const kind of Object.keys(RULES)) expect(kinds, `the kind ${kind} has its line`).toContain(kind);
+  });
+
+  it('counts no part a stand-in that the rule holds built', () => {
+    const owed = mine.filter((p) => p.state === 'stand-in' && says.get(`${p.kind}:${p.id}`)!.built).map((p) => `${p.kind}:${p.id}`);
+    expect(owed, `${owed.length} built by the rule and counted a stand-in. Run: ${stateCommand(owed)}`).toEqual([]);
+  });
+
+  it('counts no part built that the rule does not hold', () => {
+    const wrong = mine.filter((p) => p.state === 'built' && !says.get(`${p.kind}:${p.id}`)!.built).map((p) => `${p.kind}:${p.id} (${says.get(`${p.kind}:${p.id}`)!.why})`);
+    expect(wrong, `counted built against the rule. Run: ${stateCommand(wrong.map((w) => w.split(' ')[0]), 'stand-in')}`).toEqual([]);
+  });
+
+  it('an icon\'s picture builds the icon alone: no weapon, evolved form, fusion or relic is built by it', () => {
+    const items = live.filter((p) => ['weapon', 'evolved_form', 'fusion', 'relic'].includes(p.kind));
+    expect(items.length).toBeGreaterThan(0);
+    expect(items.filter((p) => p.state === 'built').map((p) => `${p.kind}:${p.id}`)).toEqual([]);
+    expect(Object.keys(RULES)).not.toContain('weapon');
+  });
+
+  it('the rule says no where the table names nothing, and says why', () => {
+    // a mount the rider's painter does not name, an effect with no line of the weapons' table, a piece with no row
+    const other = live.find((p) => p.kind === 'mount' && p.id.replace(/_/g, '-') !== MOUNT)!;
+    expect(mount(other.id)).toEqual(no(`the rider's painter names the mount ${MOUNT} alone (src/world/rider/index.ts, MOUNT)`));
+    expect(weaponEffect('no_such_weapon').built).toBe(false);
+    expect(kitRow('no.such.piece').built).toBe(false);
+    expect(icon('no_such_class.x').built).toBe(false);
+    // a line of a look of the effects that is no weapon's is no weapon's effect
+    expect(live.some((p) => p.kind === 'weapon_effect' && p.id.startsWith('mutation_'))).toBe(false);
+  });
+
+  it('the count says of itself which kinds no rule holds yet, by name and number, and no live part is in neither', () => {
+    expect(typeof notRuled, 'pipeline/parts.mjs exports notRuled').toBe('function');
+    const silent = notRuled(register) as { kind: string; of?: string; parts: number }[];
+    const ruledKinds = new Set((RULED as { kind: string }[]).map((r) => r.kind));
+    const whole = silent.filter((s) => s.of === undefined);
+    for (const s of whole) {
+      expect(ruledKinds.has(s.kind), `${s.kind} is ruled and said not ruled`).toBe(false);
+      expect(s.parts).toBe(live.filter((p) => p.kind === s.kind).length);
+    }
+    // the classes of the icons no line rules, each by its number
+    for (const s of silent.filter((x) => x.of !== undefined)) {
+      expect(s.kind).toBe('icon');
+      expect(iconLine?.classes?.[s.of!]).toBeUndefined();
+      expect(s.parts).toBe(live.filter((p) => p.kind === 'icon' && p.id.startsWith(`${s.of}.`)).length);
+    }
+    const ruled = live.filter((p) => ruledKinds.has(p.kind) && !(p.kind === 'icon' && iconLine?.classes?.[p.id.slice(0, p.id.indexOf('.'))] === undefined)).length;
+    expect(ruled + silent.reduce((n, s) => n + s.parts, 0)).toBe(live.length);
+    // no part of a kind no rule holds is counted built
+    const notRuledKinds = new Set(whole.map((s) => s.kind));
+    expect(live.filter((p) => notRuledKinds.has(p.kind) && p.state === 'built').map((p) => `${p.kind}:${p.id}`)).toEqual([]);
+    // the printed head of the count names each, with its number
+    const printed = execFileSync('node', ['pipeline/parts.mjs', '--count'], { cwd: root, encoding: 'utf8' });
+    expect(printed).toContain('NOT RULED');
+    for (const s of silent) expect(printed, `${s.kind}${s.of ? ` ${s.of}` : ''} ${s.parts}`).toContain(`${s.of ?? s.kind} ${s.parts}`);
+  });
+});
