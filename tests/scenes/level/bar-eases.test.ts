@@ -29,7 +29,8 @@
 //     tells, and the test says so of itself (it bites only where a hit landed on an elite inside a pose of
 //     the count or more). RED before the cure on both rides (the first at tick 8587, the second at 6181):
 //     this clause used to stop at the first short and long pose of the first ride and never met a hit.
-//     EVERY BODY WHOSE BAR LIFTS is held by it, not the Captain alone: every elite form of the ride.
+//     EVERY BODY WHOSE BAR LIFTS is held by it, not the Captain alone (the lead's word of 6:30 AM MT): every
+//     body of a form with health that the list lays a small bar over, on both rides, whatever its form.
 // No count and no length is typed: the two counts are the scene's own names of the ruling (kinds.ts), every
 // length is read from what the painters lay.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -37,7 +38,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE } from '../../../src/sim/contract/index';
 import { paintedHealthBarLiftOver, paintedHealthBarRim } from '../../../src/scenes/level/bodies';
-import { BAR_LIFT_EASE_STEPS, BAR_LIFT_POSE_STEPS, ELITE_FORMS, FLAG, bodyLook } from '../../../src/scenes/level/kinds';
+import { BAR_LIFT_EASE_STEPS, BAR_LIFT_POSE_STEPS, ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel, shareOf } from '../../../src/scenes/level/model';
@@ -274,7 +275,9 @@ describe('the small health bar\'s lift over a raised pose', () => {
       model.tick(sim.state, report.events);
       // A step the world stood at (a hand, a chest, a pause) is no step of a pose: the picture is the one before.
       if (sim.state.clock.tick === before) continue;
-      const living = sim.state.enemies.filter((e) => !e.gone && ELITE_FORMS.includes(e.form));
+      // Every body of a form that bears health: each the list lays a small bar over is followed (a body whose
+      // health the bar at the top shows bears none, bar-top.test.ts, and is passed by below).
+      const living = sim.state.enemies.filter((e) => !e.gone && FORMS_WITH_HEALTH.includes(e.form));
       if (living.length === 0) continue;
       const list = copy(model.list(sim.state, 0));
       const cam = model.camera;
