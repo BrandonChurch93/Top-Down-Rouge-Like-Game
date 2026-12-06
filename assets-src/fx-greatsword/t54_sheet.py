@@ -96,8 +96,10 @@ def band_measure(floor, js):
             seen = np.abs(a[k] - a['bare']).max(axis=2) > OVER
             if seen.sum() < 200:
                 S.die(f'band {floor} step {age}: the band {k} is seen on {int(seen.sum())} px alone')
-            # the band's middle on the bare floor: along the lane's middle third, near its middle line, where the band is seen
-            core = seen & inside & (off < 0.3 * it['sizePx']) & (along > 0.25 * ln) & (along < 0.75 * ln)
+            # the band at its whole strength on the floor: along the lane's middle half, beside its middle line (clear of the thrust's own streak, which
+            # lies on that line over the band) and inside the narrowest layer, where the band is seen
+            soft = float(re.search(r'^\s*bandSoft:\s*([0-9.]+),', (S.ROOT / 'src/world/effects/reach.ts').read_text(), re.M).group(1))
+            core = seen & inside & (off > 0.5 * (1 - soft) * it['sizePx']) & (off < 0.9 * (1 - soft) * it['sizePx']) & (along > 0.25 * ln) & (along < 0.75 * ln)
             if core.sum() < 100:
                 S.die(f'band {floor} step {age}: {int(core.sum())} px of the band\'s middle read ({k}): too few')
             # across the band at the lane's middle: how wide it is seen (the lane's own width wanted or less)
@@ -155,7 +157,7 @@ def band_page(main_sha, sha, alpha, look, pages_dir):
         f'the computer\'s window 1920x1080 at true size, no interface, seed 20261202, the level\'s view at its start; one thrust of a ride of the page on each floor, the knight at one pixel in the three stills of a row.',
         'A STAND-IN, NOT THE SCENE\'S ROW: on this tree no item of the state `reach` is listed for the lane (the scene\'s e4a4f23a is not in it), so the page hands the lane\'s own item to the game\'s own line twice, once with the state `reach` '
         '(the band alone) and once as it is (the thrust alone). THE BAND THEREFORE LIES AT THE LANE\'S OWN ITEM, over the bodies the lane is over; under the bodies is the scene\'s row and is NOT shown here. BEFORE is the same page with reach.ts as it stood at 550b367f (0.32, 12 layers).',
-        f'MEASURED on the drawn stills, the band\'s middle on the floor (the lane\'s middle half, near its middle line). THE PALEST PAVING, the last live step: the floor {p13["after"]["floor_without_band_brightness"]} of 255; the band lifts it by {p13["before"]["rise_of_brightness"]} before and '
+        f'MEASURED on the drawn stills, the band at its whole strength on the floor (the lane\'s middle half, beside its middle line, clear of the thrust\'s own streak and inside the narrowest layer). THE PALEST PAVING, the last live step: the floor {p13["after"]["floor_without_band_brightness"]} of 255; the band lifts it by {p13["before"]["rise_of_brightness"]} before and '
         f'{p13["after"]["rise_of_brightness"]} after (red, green, blue {p13["before"]["rise_rgb"]} and {p13["after"]["rise_rgb"]}); four steps on, held: {p17["before"]["rise_of_brightness"]} and {p17["after"]["rise_of_brightness"]} (it reads {p17["before"]["strength_read"]} and {p17["after"]["strength_read"]}). '
         f'THE DARKEST FLOOR, the last live step: the floor {d13["after"]["floor_without_band_brightness"]}; the band lifts it by {d13["before"]["rise_of_brightness"]} before and {d13["after"]["rise_of_brightness"]} after ({d13["before"]["rise_rgb"]} and {d13["after"]["rise_rgb"]}); '
         f'four steps on: {d17["before"]["rise_of_brightness"]} and {d17["after"]["rise_of_brightness"]} (it reads {d17["before"]["strength_read"]} and {d17["after"]["strength_read"]}).',
@@ -175,16 +177,19 @@ def band_page(main_sha, sha, alpha, look, pages_dir):
 
 
 # ------------------------------------------------------------------------------------- the Greatsword's sides near him
-def walk(s, it, sign, dist, reach=70):
-    """The fill's strength walking in across a side, square to it, `dist` px from the rules' point: from 6 px outside to `reach` px inside, a px a pace."""
+def walk(s, over, it, sign, dist, reach=70):
+    """The fill's strength walking in across a side, square to it, `dist` px from the rules' point: from 6 px outside to `reach` px inside, a px a
+    pace; and whether a body or a light lies over each px of the walk (`over`)."""
     a = it['angle'] + sign * it['arc']
     sx, sy = it['px'] + math.cos(a) * dist, it['py'] + math.sin(a) * dist
     ix, iy = sign * math.sin(a), -sign * math.cos(a)
-    v = []
+    v, o = [], []
     for k in range(-6, reach + 1):
         x, y = int(round(sx + ix * k)), int(round(sy + iy * k))
-        v.append(float(s[y, x]) if 0 <= y < s.shape[0] and 0 <= x < s.shape[1] else float('nan'))
-    return np.array(v)
+        ok = 0 <= y < s.shape[0] and 0 <= x < s.shape[1]
+        v.append(float(s[y, x]) if ok else float('nan'))
+        o.append(bool(over[y, x]) if ok else True)
+    return np.array(v), np.array(o)
 
 
 def near_measure(js, bare):
@@ -197,6 +202,15 @@ def near_measure(js, bare):
         L = st['built']['drawn']['pxPerL']
         inside, r, da = R.sector_mask(base.shape, it)
         m = {'tick': st['built']['tick'], 'px_per_L': round(L, 2), 'the_rules_radius_px': round(it['sizePx'], 1), 'the_rules_half_angle_rad': round(it['arc'], 4), 'ways': {}}
+        # WHERE A BODY OR A LIGHT LIES OVER THE FILL: inside the rules' wedge, clear of its very edge, where NO way's fill is read at all (the fill is
+        # under the bodies; four ways with their sides softened four ways leave no bare floor unpainted there but within 0.02 rad of a side). A px
+        # beside such a px is counted with it.
+        most = np.max([B.strength(a[k], base) for k in js], axis=0)
+        over = (most < 0.04) & (da < it['arc'] - 0.02) & (r < 0.95 * it['sizePx']) & (r > 3)
+        grown = over.copy()
+        grown[1:, :] |= over[:-1, :]; grown[:-1, :] |= over[1:, :]; grown[:, 1:] |= over[:, :-1]; grown[:, :-1] |= over[:, 1:]
+        over = grown
+        m['px_of_the_wedge_under_a_body_or_a_light'] = int(over.sum())
         for k in js:
             s = B.strength(a[k], base)
             seen = np.abs(a[k] - base).max(axis=2) > OVER
@@ -214,24 +228,20 @@ def near_measure(js, bare):
             if band_in.sum() > 50 and band_out.sum() > 50:
                 w['step_of_brightness_at_the_far_arc'] = round(float((np.median(lum(a[k])[band_in]) - np.median(lum(a[k])[band_out])) - (np.median(lum(base)[band_in]) - np.median(lum(base)[band_out]))), 2)
             # the two sides: walking in across each, square to it, how many px the fill takes from a tenth of its strength to nine tenths, and its
-            # largest step from one px to the next. A walk is read as far as the bare floor goes: it ends where a body or a light lies over the fill
-            # (the fill read falls to nothing after it had come up), and it is not read at all where the fill never comes up to half its strength.
+            # largest step from one px to the next. A walk is read only where no body and no light lies over it before the fill has come up.
             sides = {}
             whole = w['strength_read_in_the_middle']
             for sign, name in ((-1, 'the_side_behind_him'), (1, 'the_side_before_the_horse_s_head')):
                 for dist in WALKS:
-                    v = walk(s, it, sign, dist)
-                    up = np.nonzero(v >= 0.08)[0]
-                    if up.size:
-                        gone = np.nonzero(v[up[0]:] < 0.02)[0]
-                        if gone.size:
-                            v = v[:up[0] + gone[0]]
+                    v, o = walk(s, over, it, sign, dist)
                     key = f'{name}_{dist}px_from_his_point'
-                    if not v.size or not np.nanmax(v) >= 0.9 * whole:
+                    top = np.nonzero((v >= 0.9 * whole) & ~o)[0]
+                    if not top.size or o[6:top[0] + 1].any():
                         sides[key] = 'not read: a body or a light lies over it'
                         continue
-                    lo, hi = int(np.argmax(v >= 0.1 * whole)), int(np.argmax(v >= 0.9 * whole))
-                    sides[key] = {'px_from_a_tenth_to_nine_tenths': hi - lo, 'largest_step_of_strength_px_to_px': round(float(np.nanmax(np.diff(v[:hi + 2]))), 3), 'px_read': int(v.size)}
+                    hi = int(top[0])
+                    lo = int(np.argmax(v >= 0.1 * whole))
+                    sides[key] = {'px_from_a_tenth_to_nine_tenths': hi - lo, 'largest_step_of_strength_px_to_px': round(float(np.nanmax(np.diff(v[:hi + 1]))), 3)}
             w['sides'] = sides
             m['ways'][k] = w
         out[age] = m
@@ -258,8 +268,8 @@ def near_page(main_sha, sha, src, look, pages_dir):
     Rpx = it['sizePx']
     keys = [k for k, _, _ in GS]
     grid = []
-    small = (160, 180)
-    zx, zy = it['px'] + 25, it['py'] - 55
+    small = (170, 230)
+    zx, zy = it['px'] + 30, it['py'] - 80
     z = [np.asarray(Image.fromarray(R.cut(R.pic(R.still(js[k], 1)), zx, zy, *small)).resize((small[0] * 3, small[1] * 3), Image.NEAREST)) for k in keys]
     S.differ(list(zip(keys, z)), 'near, step 1 at 300 percent')
     grid.append((f'Step 1 (tick {m[1]["tick"]}): NEAR HIM at 300 percent', z))
@@ -272,9 +282,6 @@ def near_page(main_sha, sha, src, look, pages_dir):
         grid.append((f'Step {age}: {note} (tick {m[age]["tick"]}), 100 percent', tiles))
     w = m[1]['ways']
 
-    def side(k, name, dist):
-        x = w[k]['sides'][f'{name}_{dist}px_from_his_point']
-        return 'not read' if isinstance(x, str) else f'{x["px_from_a_tenth_to_nine_tenths"]} px ({x["largest_step_of_strength_px_to_px"]})'
     for k in keys:
         if w[k]['fill_seen_farthest_outside_the_rules_rim_px'] > 1.0:
             S.die(f'near: the fill {k} is seen {w[k]["fill_seen_farthest_outside_the_rules_rim_px"]} px outside the rules\' rim')
@@ -285,16 +292,25 @@ def near_page(main_sha, sha, src, look, pages_dir):
             'A TRIAL, NOT BUILT: softRad alone, widened to 0.3 (24 layers)',
             'THE FIRST BUILD (3069cc25): softRad 0.06 and the layers\' points set forward (softNear 0.1); 24 layers',
             f'AS BUILT: softRad widened to {soft_rad} AND softNear {soft_near}; {layers} layers']
-    names = (('the_side_before_the_horse_s_head', 'THE SIDE BEFORE THE HORSE\'S HEAD (the lower one)'), ('the_side_behind_him', 'THE SIDE BEHIND HIM (the upright one)'))
+    names = (('the_side_before_the_horse_s_head', 'the side before the horse\'s head (the lower one)'), ('the_side_behind_him', 'the side behind him (the upright one)'))
+    read_walks = []
+    for age, _ in GS_AGES:
+        for name, says in names:
+            for dist in WALKS:
+                got = {k: m[age]['ways'][k]['sides'][f'{name}_{dist}px_from_his_point'] for k in keys}
+                if any(isinstance(x, dict) for x in got.values()):
+                    say = lambda x: 'not read' if isinstance(x, str) else f'{x["px_from_a_tenth_to_nine_tenths"]} px ({x["largest_step_of_strength_px_to_px"]})'
+                    read_walks.append(f'STEP {age}, {says}, {dist} px from his point: before {say(got["before"])}; the trial {say(got["trial"])}; the first build {say(got["first"])}; AS BUILT {say(got["built"])}.')
     head = [
         S.LINE,
         f'THE GREATSWORD\'S FILL AT 0.5, ITS TWO SIDES NEAR HIM (the lead\'s ruling of Dec 6, 2026, 2:14 PM MT: "REACH.softRad is widened until no ruled line shows at 300 percent near him"). Main {main_sha} in the branch; the tree of {sha}; the computer\'s window '
         f'1920x1080, the palest paving (level 1.5), no interface, seed 20261202, the level\'s view at its start; one blow of a ride of the page (it began at tick {js["built"]["began"]["tick"]}), the knight at one pixel in every still. THE FILL LIES ON THE GROUND BY A STAND-IN of the page for the scene\'s row.',
         'WHAT THE FOUR ARE: the first is the still of the sheet of 2:00 PM (the tree of f65cf304, the dev page\'s word `stronger:0.5`). The second is a trial of the working tree, in no commit: the same softening by an angle, five times as wide, and nothing else. '
         'The third is the first build (3069cc25): each layer\'s point stands forward of the rules\' point on the wedge\'s middle line and its radius is as much shorter, so the fill begins softly at his feet; the angle unmoved. The fourth is the game\'s painter as built: both.',
-        'MEASURED on the drawn stills, step 1, the fill\'s strength read against the still of the same step with no fill, walking in across a side square to it, a px a pace: THE PX THE SIDE TAKES FROM A TENTH OF THE FILL\'S STRENGTH TO NINE TENTHS (and its largest step from one px to the next, of 1). '
-        + ' '.join(f'{says}, {dist} px from his point: before {side("before", name, dist)}; trial {side("trial", name, dist)}; first build {side("first", name, dist)}; AS BUILT {side("built", name, dist)}.' for name, says in names for dist in WALKS)
-        + ' "Not read": a body or a light of the cut lies over that walk.',
+        f'MEASURED on the drawn stills, the fill\'s strength read against the still of the same step with no fill, walking in across a side square to it, a px a pace: THE PX THE SIDE TAKES FROM A TENTH OF THE FILL\'S STRENGTH TO NINE TENTHS (and its largest step from '
+        f'one px to the next, of 1). EIGHT WALKS A STEP (each side; 30, 60, 100 and 150 px from his point); A WALK IS READ ONLY WHERE NO BODY AND NO LIGHT OF THE CUT LIES OVER IT, and in this blow {m[1]["px_of_the_wedge_under_a_body_or_a_light"]} px of the wedge lie under one at step 1: '
+        + (' '.join(read_walks) if read_walks else 'no walk is read.')
+        + f' THE OTHER {16 - len(read_walks)} OF 16 ARE NOT READ: near him this page is judged by the eye alone.',
         f'THE WEDGE AS BUILT, read on the still: radius {w["built"]["radius_read_px"]} px, the rules\' {m[1]["the_rules_radius_px"]}: offset {w["built"]["radius_offset_L"]} L (0 wanted); half angle {w["built"]["half_angle_read_rad"]} rad, the rules\' {m[1]["the_rules_half_angle_rad"]}: offset '
         f'{w["built"]["half_angle_offset_rad"]} rad (0 wanted: a soft side is read narrower than the rules\' own, minus); {w["built"]["fill_seen_outside_the_rules_wedge_px"]} px of fill outside the rules\' wedge, the farthest {w["built"]["fill_seen_farthest_outside_the_rules_rim_px"]} px past the rim. '
         f'Its strength in the middle reads {w["built"]["strength_read_in_the_middle"]} (before {w["before"]["strength_read_in_the_middle"]}, trial {w["trial"]["strength_read_in_the_middle"]}, first build {w["first"]["strength_read_in_the_middle"]}); '
