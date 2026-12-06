@@ -5,6 +5,47 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 73: ROW (h) READ BY THE RULING OF 3:23 AM AND CURED BY THE MEASURE; ROW (w) WITH THE SUMMARY'S AND THE OVERFLOW'S NAMES, RED FIRST (written 12:25 PM MT by the clock, Dec 6, 2026). Handed: 3e3a19f6f142df97fcfae270f22a34b9947dfff9 on agent/world-kit, a child of KIT 72 eb582fea through 1adf5a5a; HOLDS MAIN 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee
+
+No test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` was in my list before this hand-in (exit 0, among the 21 checks).
+
+WHAT IT HOLDS over eb582fea, a line a thing (4 paths of my folders and this report; no picture, no pack, nothing of src/):
+- ROW (h), the level plate (the lead's ruling of 3:23 AM MT: the plate's edge is read over the rows of the capitals, not at the root of its point). A new measure `acrossCapitals` in tests/world/kit/lay_measure.mjs; the row's words in ui_kit.lay.test.ts say what is read. MEASURED on eb582fea's stills: the 8 cells hold (left and right apart by 0 to 2 px). 'h' is in CURED in this commit (1adf5a5a), with a comment that it is held by THE MEASURE and by no rule of the composer.
+  THE RED, written before: assets-src/ui-kit/red/KIT 73 row h, the level plate read to the root of the point, before the measure of the ruling.txt
+- ROW (w), the chest's name plate high enough for its name: the names of chest/chest_summary_no_redraw (Knight's Lance, Greatsword) and chest/chest_overflow (Gilded Spurs, Greatsword) added (the lead, 12:03 PM MT; the sixth reader's C25, P25, P26). A cell whose layout holds no ribbon of that name is left out by name (the sideways phone at Text 150 lays lines with no ribbon). MEASURED 12:07 PM MT: 28 new cells, 4 hold (the upright phone at Text 100), 24 do not: the computer 6 to 7 rows too low at Text 100 and 9 to 10 at 150; the iPad 3 to 5 and 8 to 10; the upright phone at Text 150 3 to 4; the sideways phone at Text 100 has a face high enough and the word off its line. The row whole: 48 cells, 5 hold. NO CURE IS IN IT: the cure is the tall ribbon `section.strip.iron.tall` (KIT 71, TAKEN by the lead 12:03 PM MT), wired by the third helper.
+  THE RED, written before: assets-src/ui-kit/red/KIT 73 row w, the names of the Treasure summary and of the chest that overflows, before any cure.txt
+
+MEASURED ALONE on exactly 3e3a19f6 (12:09:02 to 12:24:34 PM MT; beside it I read files and mail and wrote nothing in the clone):
+- the 21 checks of my list: 21 of 21 exit 0 (12:09:02 to 12:12:09 PM).
+- tsc --noEmit: exit 0.
+- vitest, my list as in KIT 72: 42 files passed, 0 failed; 479 tests passed, 17 expected fail, 0 failed, 0 skipped (610.87 s; ended 12:22:32 PM).
+- npm run marks: exit 0; its last line begins "marks: PASS  1015 pictures read of this tree (1006 named by a row of ASSETS.md, 9 with no row)".
+- npm run build: exit 0 (ended 12:24:34 PM).
+The same list on 1adf5a5a alone, 11:41:10 to 11:55:28 AM MT: 21 of 21, tsc 0, 42 files, 479 passed, 17 expected fail, 0 failed (539.64 s), marks PASS, build 0.
+
+NOT RUN: the whole npm test; the page check; the fit check and the picture ledger; the gate; judged; the programs' check.
+KNOWN RED: none of my list. The 17 expected fails: the 16 open rows of the lay table (its 19 rows less the cured (c), (e), (h)) and 1 older one (STATED from KIT 72's count, not counted again on this sha).
+src/data/MANIFEST.json and the rides' hashes: NOT MOVED.
+LANDS TOGETHER WITH: the third helper's child over f957cb44 (told 12:25 PM MT to merge this head in place of 1adf5a5a). ONE CONFLICT with his f957cb44: the line CURED of tests/world/kit/ui_kit.lay.test.ts; joined it reads ['c', 'e', 'h', 'r'].
+JOIN alone: git fetch origin agent/world-kit && git merge --no-ff 3e3a19f6f142df97fcfae270f22a34b9947dfff9
+
+THE EIGHT MARKS OF THE SIXTH READER'S TABLE THAT THE APPS BUILDER NAMES AS THE KIT'S (the lead, 11:59 AM MT; the reader's rows by his mail of 12:02 PM MT, measured by him on ccf2bd12; given here in my words, STATED, his mail is the record):
+- C11, P11: the tag "Escaping" on boss_bar/bar_runner_escaping. NOT closed by eb582fea; closed by the third helper's f957cb44 with the kit's `words_tall` (STATED by the reader: his strip is twice its word high there).
+- C21: the pale pill "Holy" on level_up/hand_held_card. Open: row (v); the cure is the pill's box, ordered of the third helper by the lead (12:03 PM MT).
+- C25, P25: chest_summary_no_redraw, "Knight's Lance" and the middle name. Open: row (w), now measured (above); the tall ribbon.
+- C30, P30: chest_peak_one, "Greatsword". Open: row (w); the tall ribbon.
+- P26: chest_overflow, "Greatsword" and "Gilded Spurs". Open: row (w), now measured; the tall ribbon.
+KIT 72 eb582fea closes none of the eight (answered to the lead in two mails before noon and at 12:01 PM MT; TAKEN 12:03 PM MT).
+
+ROW 367 OF THE SEVENTH READER (the lead, 12:06 PM MT; TAKEN 12:09 PM MT): the evolution's mount cue (art/cache/mutation_holy_radiant_glory.webp) is painted and approved (MU6-6) and was never cut into the pack: owed as O1718 (the sheets builder) and O1719 (the apps builder); no new row.
+
+LEVEL UP, WHERE THE WAYS STAND (the lead, 12:20 PM MT; said to the cards and chests builder 12:21 PM MT): assets-src/ui-kit/proof_levelup_options.py sets the ways A to F (E the wide card, F the open card) and their four sheets "Dusk Knight - Level Up options of the card on <window> ..." under assets-src/ui-kit/proof/; all on main 7e5612b0. NOT RUN by me on that main.
+
+A FAULT OF MINE: the mails stamped 12:04, 12:07 and 12:11 PM MT were typed without a clock read and stand 2 to 4 minutes ahead of the clock. Said to the lead 12:21 PM MT. The clock is read before every time since.
+
+NEXT, by the lead's order of 11:42 AM MT: the short cut of the tall name plate, a sheet beside today (script assets-src/ui-kit/proof_tall_short.py, not yet run); then the fallen knight cut free of his ground, a sheet first. After T53, sheets first: the reward card's picture tile two ways; the show's darker ground at two strengths.
+
+
 ## KIT 72: THE ONE SHA FOR T53 WITH THE LANDED MAIN MERGED, MEASURED ALONE; RED FIRST, ROW (x), THE PILL UNDER A BOSS'S BAR (written 11:36 AM MT by the clock, Dec 6, 2026). Handed: eb582feabc0a54aa31e3a315e1fb9e525acef80c on agent/world-kit, a merge of 48036801 (KIT 72's red row over KIT 71) with main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (round T52 landed); it holds KIT 68 to 72, which main does not
 
 No test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` was in my list before this hand-in (exit 0 on the merged head: the table did not move by the merge, 122 files, 57,255,948 B).
