@@ -160,6 +160,16 @@ export interface DrawItem {
    */
   thins: number | undefined;
   /**
+   * kind enemy, on a body the field's clearing took at a boss's warning alone (bodies.ts, AshBody; the lead's
+   * row of Dec 6, 2026, 2:14 PM MT; game-plan/ENEMIES-bosses.md l.67: "each crumples and fades to grey ash
+   * in 0.4 s"): the share run of the ash's time, from 0 on the tick of the clearing to under 1. The scene
+   * crumples, thins and greys every part laid for the item by it itself (table.ts, layItem, ashBy), a
+   * stand-in's and a painter's alike: a painter draws the body as it stood (no `deadAt`: "They do not use
+   * their element deaths") and reads nothing for it. Undefined on every other item. Not a word of
+   * src/contracts/world.ts.
+   */
+  ash: number | undefined;
+  /**
    * kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19).
    * kind burst: the id of the mutation line whose circle the rules laid about the fallen body on the tick of
    * its death (`mutation_blight`: the Blight's strike at a death, the manager's BUILD-47, point 4); absent on
@@ -421,7 +431,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined, boltPath: undefined, path: undefined,
@@ -1307,6 +1317,20 @@ export function shotShadow(): { wShare: number; hShare: number; colour: number; 
   const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('contact_shadow_rgb'));
   if (!m) throw new Error(`The scene reads no colour from contact_shadow_rgb: "${settingWord('contact_shadow_rgb')}"`);
   return { wShare: settingNumber('shot_shadow_w_share'), hShare: settingNumber('shot_shadow_h_share'), colour: parseInt(m[1]!, 16), alpha: settingNumber('shot_shadow_alpha') };
+}
+
+/**
+ * The grey a body cleared at a boss's warning turns to (DrawItem.ash; game-plan/ENEMIES-bosses.md l.67, "fades
+ * to grey ash"), as a number.
+ * PICK (l.67 names the ash grey and gives it no value, and no line of the plan holds a colour named for ash):
+ * the plan's one pale neutral grey, the inside of a harmless cue (`neutral_cue_inner_rgb`,
+ * game-plan/GAME-PLAN-settings.md; "neutral, not the danger colour"), so that the clearing "reads as the
+ * boss's arrival and not as a kill by the rider". To undo: the setting's name below.
+ */
+export function ashColour(): number {
+  const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('neutral_cue_inner_rgb'));
+  if (!m) throw new Error(`The scene reads no colour from neutral_cue_inner_rgb: "${settingWord('neutral_cue_inner_rgb')}"`);
+  return parseInt(m[1]!, 16);
 }
 
 /** The looks of gold on the ground. */

@@ -3,7 +3,7 @@
 // its last hit; and the bodies that died, for as long as a painted death may take. A painter keeps no memory:
 // what it needs of a body's past, the scene hands it on the item. Everything here counts in ticks of the
 // rules and is moved once a tick, so the same run gives the same pictures at any picture rate.
-import { planTable, settingNumber } from '../../data/index';
+import { planTable, proseNumber, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
 import type { Departure, Enemy, EnemyAct, EnemyForm, EnemyPose, PartStand, State } from '../../sim/contract/index';
 import { STATUS_FROZEN } from './kinds';
@@ -370,6 +370,36 @@ export interface BlastBody {
 }
 
 /** The words of a living body's act that a body kept at its blast says (EnemyAct.state). */
+/**
+ * How long a body the field's clearing took stays on the scene's list, in ticks of the rules: the plan's
+ * "each crumples and fades to grey ash in 0.4 s" (game-plan/ENEMIES-bosses.md l.67), read from the data
+ * (`field_clearing_ash_fade_s`, a number read from the plan's prose).
+ */
+export function ashListedTicks(): number {
+  return ticksOf(proseNumber('field_clearing_ash_fade_s'));
+}
+
+/**
+ * A body the field's clearing took at a boss's warning (src/sim/boss/index.ts, clearField; the lead's row of
+ * Dec 6, 2026, 2:14 PM MT), as the scene lists it for the ash's time: itself, where it left, as it stood.
+ */
+export interface AshBody {
+  id: number;
+  /** The tick of the clearing, and the tick it leaves the list. */
+  at: number;
+  until: number;
+  x: number;
+  y: number;
+  radius: number;
+  body: string;
+  form: Enemy['form'];
+  facing: 1 | -1;
+  since: number | undefined;
+  hitAt: number | undefined;
+  /** Whether it was aloft at the last tick the scene saw it alive: a flier is drawn over every solid (DeadBody.air). */
+  air: boolean;
+}
+
 export const BLAST_STRIKE: EnemyAct['state'] = 'strike';
 export const BLAST_RECOVER: EnemyAct['state'] = 'recover';
 
@@ -381,11 +411,14 @@ export class BodyMoments {
   readonly dead: DeadBody[] = [];
   /** The bodies that perished at their own live blast and are still listed, the oldest first. */
   readonly blasts: BlastBody[] = [];
+  /** The bodies the field's clearing took and that are still listed, the oldest first. */
+  readonly ashes: AshBody[] = [];
 
   reset(): void {
     this.memo.clear();
     this.dead.length = 0;
     this.blasts.length = 0;
+    this.ashes.length = 0;
   }
 
   /**
