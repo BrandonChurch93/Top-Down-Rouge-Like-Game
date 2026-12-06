@@ -34,6 +34,8 @@ const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8')) a
 const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
 const PICTURE = /\.(png|webp)$/;
 const [RUN, OVER, MENUS] = HOLDS as [string, string, string];
+/** The words of a hold from the weakest to the strongest: a file named by more than one row takes the strongest any of them asks. */
+const RISING = [MENUS, OVER, RUN];
 /** A row of OVER_A_RUN: a screen of the menus half that can stand over a loaded land; `in_a_ride`, the plan's line by which it can stand over a ride that stands still, so that its pictures stay of a run. */
 type OverRow = { screen: string; moments?: string[]; by?: string; app?: string; in_a_ride?: string };
 const OVER_ROWS = OVER_A_RUN as OverRow[];
@@ -194,7 +196,14 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
         awaited += 1;
         // (KIT 24: but where the row lays another row's picture, `copy_of`: the one file is that row's too, and a layout may name that one.)
         if (row.copy_of === undefined) expect(held.askedBy.has(row.file), `${name}: awaited and named by a carried layout`).toBe(false);
-        expect(row.hold, name).toBe(waits.some((s) => ride.has(s)) ? RUN : waits.some((s) => whole.has(s)) ? OVER : MENUS);
+        const byWaiters = waits.some((s) => ride.has(s)) ? RUN : waits.some((s) => whole.has(s)) ? OVER : MENUS;
+        // KIT 51 (the chest's lock-in names `well.art.chosen` on its tiles; `well.art.field.chosen` lays that ONE file and is awaited by menus alone):
+        // a file has one word. Where a carried layout names the file through the row it is a copy of, the row holds as that row does,
+        // and never weaker than its own waiters ask: the word of a file only rises (menus, over, run).
+        if (row.copy_of !== undefined && held.askedBy.has(row.file)) {
+          expect(row.hold, `${name}: holds as ${row.copy_of}, whose file it lays`).toBe(parts[row.copy_of]!.hold);
+          expect(RISING.indexOf(row.hold!), `${name}: no weaker than its waiters ask (${byWaiters})`).toBeGreaterThanOrEqual(RISING.indexOf(byWaiters));
+        } else expect(row.hold, name).toBe(byWaiters);
       } else if (!held.askedBy.has(row.file) && (row.built_into ?? []).length === 0) expect(row.hold, name).toBe(MENUS);
     }
     // Every awaited name of the script has a row that says so, or a carried layout names it by now.
