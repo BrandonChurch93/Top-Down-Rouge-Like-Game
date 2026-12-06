@@ -93,6 +93,15 @@ describe("the walls' seam: what stops a thing of the player's weapon", () => {
       'a map\'s wall, and a gate as the wall',
       'a barrier by its own word alone (Barrier.stopsShots)',
       'stopsWeapon',
+      // The weapons' helper's list, as he sent it (Dec 6, 2026, 10:30 AM MT), word for word.
+      'by the weapons\' helper\'s list as he sent it (Dec 6, 2026, 10:30 AM MT)',
+      '(1) a Rune Stone turns at the wall\'s inner face, its rim on it',
+      '(2) an arrow of the Longbow or of The Wild Hunt and a Cinder Hatchet end where the shot\'s MIDDLE meets the face',
+      '(3) a Rime Glaive on its way out turns back there',
+      '(4) a snare of the Iron Snares or the Stormward Snares that would lie past the face is laid at it, its trigger circle\'s rim inside',
+      'A gate is the wall to each. No place is excepted.',
+      'Every other weapon (a beam, a swing, what the knight carries, what falls from above, a falcon) reads no wall',
+      'A prop and a boss\'s ring stop none of them',
     ]) expect(said, bound).toContain(bound);
     expect(said).not.toContain('A weapon of the player is stopped by none');
   });
