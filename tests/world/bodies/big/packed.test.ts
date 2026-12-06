@@ -50,6 +50,19 @@ describe('the big bodies the game names and the packs on disk', () => {
     expect(read).toBeGreaterThan(0);
   });
 
+  // A line whose frames the pack holds is the game's: left in WAITING the scene would draw its stand-in beside a
+  // pack that holds the painted body (MEASURED on main c2535c66, Dec 5, 2026: the Brigand Quarrelmaster, packed
+  // in T48 and still waiting).
+  it('holds in WAITING no line whose pack on disk holds every frame of its part', () => {
+    const held: string[] = [];
+    for (const w of WAITING) {
+      const line = LINES.find((l) => l.look === w.look && l.form === w.form)!;
+      const frames = framesOf(line.pack);
+      if (frames && partFrames(partOf(w.look, w.form)!).every((f) => frames.has(f))) held.push(`${w.look} (${w.form}) waits, and pack ${line.pack} holds every frame of its part`);
+    }
+    expect(held).toEqual([]);
+  });
+
   it('holds in WAITING only lines of a pack on the game\'s list', () => {
     for (const w of WAITING) {
       const line = LINES.find((l) => l.look === w.look && l.form === w.form)!;

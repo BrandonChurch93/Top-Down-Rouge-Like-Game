@@ -19,6 +19,7 @@ Labels: MEASURED (run here, the command beside it), STATED (read in a file named
 | `npm run art -- --check` | writes nothing; exit 0 only when all the lines of "The check" hold |
 | `node pipeline/art/items.mjs --report` | writes nothing; a line an item icon: its size, its bytes, what the rule cleared in its box |
 | `python3 pipeline/art/items_proof.py` | the proof sheet of the item icons as they ship, under `assets-src/items/proof/` (no part of the game) |
+| `node pipeline/art/pictures.mjs --report` | writes nothing; a line a picture of the menus: its name, its size, its bytes in the file and once loaded |
 | `npm run art -- --src <dir> --out <dir>` | other folders (the test part goes to `out/work/pack-test/`) |
 | `npm run art -- --format png` | sheets as PNG by Node alone (no Python); the game loads either |
 | `node pipeline/art/test-part/make.mjs` | draws the test part's PNGs anew by code |
@@ -84,10 +85,45 @@ The name is `art`, not `pack` (the lead's word of 1:30 AM MT: kit/05-ARCHITECTUR
 | Cut | joined painted parts (alpha above 40, eight sides) go to the cell their centre of mass lies in; the soft edge three pixels around is kept | slice.py, components |
 | Trim | to the painted box | `pack_atlas.py`, alpha_bbox |
 | Scale | down to the sharpest window, Lanczos 3 in premultiplied colour; never up | pack_atlas.py l.48 |
-| Lay | shelves, tallest first, 4 px of the frame's own border around it, as many sheets as it takes | pack_atlas.py l.25, l.76, shelf_pack |
+| Lay | shelves, tallest first, 2 px of the frame's own border around it (`PAD`; The border, below: the planning's atlas kept 4), as many sheets as it takes | pack_atlas.py l.25, l.76, shelf_pack; the lead's ruling of Dec 5, 2026, 1:50 PM MT |
 | Write | lossless WebP, read back and compared pixel by pixel before it is kept; `pack.json` | new |
 
 The two research scripts were read by `git show` and are unchanged.
+
+## The border
+
+A LEAD'S RULING of Dec 5, 2026, 1:50 PM MT, on the sheets' builder's pick and figures of 1:47 PM MT: the border around every frame is 2 px, in the place of 4. It changes a pick of this file, not the plan. The 4 was the PLANNING'S PICK: the motion test's atlas kept it (`research/motion-test/tools/pack_atlas.py` l.25, `PAD = 4`; l.76, extrude) and this packer took it over unmeasured. The border is still filled with the frame's own edge.
+
+WHY 2 IS ENOUGH. The game loads every sheet with linear filtering and with no mipmaps (`src/world/sheets/load.ts`: `scaleMode: 'linear'`, `autoGenerateMipmaps` false in the door's load). A linear read takes the pixels on either side of its point and no further, at every size a frame is drawn, so a draw reads ONE pixel past a frame's edge (`FILTER_REACH` of `pipeline/art/pack.mjs`). The border is twice that (`PAD = 2 * FILTER_REACH`), so two frames lie four times the reach apart. With mipmaps a read of a smaller level takes pixels two, four, eight apart and the border would have to grow with them: the measure of mipmaps below loads with them, on a dev page alone, and is no part of the game.
+
+WHY NOW. MEASURED Dec 5, 2026 on main c2535c66 with the Skull-Banner Warchief (the giants' f925f736) and Castellan Vane's keys (the knight's painter's 5bbb9062), the same tree packed twice (`npm run art`, `node pipeline/art/dev/levels.mjs --write`, `node src/app/doorways/picture-memory.mjs`):
+
+| Border | Land 1 once loaded | LA1.10 | The shared pack | The ledger's peak of 300 MB | The iPad's played peak of 290 MB |
+| --- | --- | --- | --- | --- | --- |
+| 4 px | 187,681,936 B | 149.7 MB | 13,926,400 B | 301.8 MB, FAIL | 263.0 MB |
+| 2 px | 175,414,416 B | 139,353,232 B | 13,172,736 B | 290.7 MB | 252.6 MB |
+
+At 4 px the paint is 76.7% of a sheet and the paint with its border 85.4%; no picture is smaller at 2, only the empty pixels between two frames are fewer. With Vane's three keys cut anew (723191b7) the pack at 2 px stands at 174,849,168 B for land 1, 138,787,984 B for LA1.10, the peak 290.1 MB and the iPad's played peak 252.1 MB.
+
+WHAT HOLDS IT.
+
+| What | Where |
+| --- | --- |
+| The number has one home: `PAD`, made of `FILTER_REACH`; every test that knows the border reads it by name | `pipeline/art/pack.mjs`; `tests/world/sheets/pack.test.ts`, `lay.test.ts` |
+| THE REASON: the border is twice the reach or more, AND the door's own load asks every sheet of the shared pack and of a level's land with linear filtering and no mipmaps. Red the day mipmaps are turned on for the game, another filter is asked, or a border of 1 is laid (both taken red by hand on Dec 5, 2026 and put back) | `tests/world/sheets/border.test.ts` |
+| THE SEAM PROOF, by eye and by pixels: the test part packed with no border, with 2, 4 and 8 px, each entered in the REAL level and the same tick drawn at the closest view (zoom 0.67, a PICK named in the tool) and at the widest ring (`boss_camera_max_zoom_out`), in the four windows | `node src/world/sheets/dev/border.mjs`; facts in `proof/border.json` |
+
+THE SEAM PROOF, MEASURED Dec 5, 2026 (seed 20261202, tick 1800, 71 to 189 pictures of the test pack on the field a view; the machine's Chromium 156 on software drawing; 8 views, 4 windows by 2 zooms):
+
+| Compared | Pixels that differ, of a whole picture | The most a pixel differs, of 255 |
+| --- | --- | --- |
+| 4 px against 8 px, THE FLOOR: neither can show a neighbour, so this is the rounding of a frame lying at another place of another sheet | 3 to 56 | 1 |
+| 2 px against 4 px | 7 to 49 | 1 |
+| no border against 2 px, THE RED CONTROL | 182 to 998 | 29 to 54 |
+
+So 2 px shows nothing 4 px does not: it differs from 4 by no more than 4 differs from 8, and a pack with no border is told from it in every view. `proof/Dusk Knight - a frame's edge at 800 percent with no border, 2 px and 4 px, the closest view above and the widest ring below - 2320x872.jpg`. NOT MEASURED: a card that is not software drawing; the real packs drawn at 2 beside 4 (the proof is on the test part, which the level draws through the same register and the same loader).
+
+To undo: `PAD` back to the planning's 4 and `npm run art`; the ledger then fails with the Warchief packed.
 
 MEASURED, `sharpest()` of pack.mjs from `config/showcase.json` and `view_area_L2`, `view_min_aspect`, `view_max_aspect` by the rule of `src/core/window.ts`:
 
@@ -148,6 +184,7 @@ The lead's rulings of Dec 5, 2026, 2:05 and 3:51 AM MT: "a part's group on sheet
 | The lay | the base is laid first, as before; then each group on sheets of its own, the groups by name. No frame of a group shares a sheet with the base or with another group. A painter's line still says `pack: 'la1'`; a frame's name does not change. | `buildAll` |
 | What a level shows | read from the made data: the roster's regulars first met on that level or an earlier one; the body of each elite slot of the level, a named one in every form and a regular one as `elite`; the level's fights by their card, and the lord where a fight is his. | `needsOf`, `groupsOf` of `src/world/sheets/levels.ts` |
 | A body's form | the list names a body by three words: the look, the form, and the picture of its Bestiary entry (`Need` of `levels.ts`; the picture is the one the scene hands a painter, `picture` of src/contracts/world.ts). A regular's TOUGHER FORM (the lead's line of Dec 5, 2026, 4:20 AM MT; game-plan/GAME-PLAN-systems.md l.453) is the form `regular` in the picture 2, on a level from the setting `tier2_from_level` on. Its painter makes it a part of its own, so a group of its own, whose look in `part.json` says `"picture": 2`; the pack carries the word. From that level on the level loads the tougher form's group and not the plain one's; where none is painted it loads the plain one's, which the painter draws. None is painted today. | `needsOf`, `pictured`; `picture` of a row of `looks` |
+| What the scene adds | `door.enter(level, shown)`: the caller may say the bodies the level can show, a row a body (`Shown` of `levels.ts`: the look, the director's form, the picture where the further one is worn). Their groups are JOINED to the level's own; the list never takes a group away, and a look the pack does not hold adds nothing. A form the pack names no row of (`event`, `helper`, `child`, `part`) falls to the look's `regular` row, as a line's group does. So a body an event or a helper brings stands at the level's start and is no longer met as a late asking. MEASURED Dec 5, 2026 by the director's own `levelBodies` for every level of the made data (`shownOf` of `pipeline/art/dev/levels.mjs`; the table below is made with it): the join adds no group to any level of land 1 today, since the pack holds no row of the three looks the director bears and the level's own readings do not (the Rookery Gargoyle, the Camp Looter, the Carrion-Crow Swarm: not painted). NOT DONE: `ahead` fetches by the next level's own readings alone; the app's caller does not hand the list yet (the scene's `levelLooks`, agent/scene-t49 f58369b8, is its source). | `partsOfShown`, `groupsOf(json, level, shown)`; `enter`, `bring`, `quiet` of `src/world/index.ts` |
 | A line's group | the row of the pack's `looks` with the line's kind, look and form names the part, the part its group; a form the pack names no row for (`event`, `helper`) wears the look's `regular` row. | `groupOfLine` of `src/world/sheets/pack.ts` |
 | The load | `enter('LA1.1')` of the door loads the base and that level's groups together. A sheet of the base that does not come fails the land, as before. `enter('LA1')`, the land's code alone, loads the land whole (a dev page, a measure). | `loadPack(pack, base, mipmaps, pick)` of `src/world/sheets/load.ts`; `enter(pack, base, mipmaps, level)` |
 | The same level again | asks for no file and makes no texture: what stands is what the level names. A land that stands and is entered for another level keeps what both show, lets go what the new one does not, loads what it adds. | `bring` of `src/world/index.ts` |
@@ -379,6 +416,23 @@ The word of cost mailed on Dec 3, 2026, 6:45 PM MT named 35,196,544 bytes: that 
 
 What a layout draws (MEASURED over the 10,419 places where a layout of `src/ui/layouts` names an item; `tests/world/sheets/items.test.ts` holds it): the longest side drawn is 351 px on the computer, 430 px on the iPad, 429.7 px on the upright phone, 414 px on the sideways phone; no file that was scaled down is drawn larger than it is. Three files that are as large as their source are drawn above it somewhere: `rune_stones` (315 by 351; 1.20 times), `pyre_nova` (365 by 358; 1.18 times), `fireball` (338 by 356; 1.07 times). The source holds no more pixels.
 
+## The menus' pictures (OWED O1501 to O1503)
+
+Not a pack. A screen of the menus places a whole picture by a name: `public/assets/pictures/<id>.webp`, the name on its row of `sheets[]` in `public/assets/pictures/pack.json` (`name`). Made by `pipeline/art/pictures.mjs` inside `npm run art` from `assets-src/pictures/recipe.json`, never by hand; `npm run art -- --check` holds the folder as it holds the item icons (a file, a row, the recipe or a picture that moves is named).
+
+| Name | File | From | Size | Bytes in the file | Once loaded |
+| --- | --- | --- | --- | --- | --- |
+| `picture.knight` | `knight.webp`, lossless, the alpha whole | the knight's painter's `assets-src/rider/plinth/knight-plinth.png` (his `plinth.json`: cut from five kept originals of the rider and the destrier; a working pick, not approved), untouched | 710 by 501 | 208,128 | 1,422,840 |
+| `picture.LA1` | `land1.webp`, lossy at 90, opaque | approved LA1, a byte copy under `assets-src/pictures/original/` (row in `ASSETS.md`), whole | 1672 by 941 | 671,308 | 6,293,408 |
+
+MEASURED Dec 5, 2026 on main c2535c66 (`npm run art`; `node src/app/doorways/picture-memory.mjs`): each file carries the ledger's word of the menus (`hold`: `menus`), so the ledger counts the two with the menus' files and with no land; the kept bytes of the menus' files go from 12.4 to 13.2 MB and the ledger's peak from 287.0 to 287.9 MB of 300 MB; the iPad's played row stays 249.1 MB of 290 MB. THE FIRST LOAD: unchanged by this folder until a screen asks a name; no code asks one in this rev.
+
+PICK, land 1 lossy at 90 (MEASURED on the file): 671,308 bytes against 2,634,984 lossless (3.9 times smaller); the colour moves by 3.1, 2.1 and 4.9 of 255 in the mean (red, green, blue). The picture memory is the same either way; the 1.96 MB saved are bytes of the fetch and of the ledger's kept files. The knight has alpha, so he is lossless as every frame with alpha is.
+
+Why `land1.webp` and not `la1.webp`: the ledger reads a land's code as a word of a path as that land's sheet (`groupOf`, `src/app/doorways/picture-memory.mjs`); `tests/world/sheets/pictures.test.ts` holds that no file of this folder is named so.
+
+Nothing is cut, scaled or repainted here. A picture of another size is its painter's to make and the recipe's to name.
+
 ## PICKS
 
 | Pick | Rests on |
@@ -388,7 +442,7 @@ What a layout draws (MEASURED over the 10,419 places where a layout of `src/ui/l
 | A pack with a sheet over the device's MAX_TEXTURE_SIZE is refused by name before a sheet is fetched; the device is asked on a context of the loader's own | game-plan/STORES.md l.174, l.175; the lead's ruling of Dec 3, 2026, 5:52 AM MT (WORLD 4, pick 1) |
 | Lossless WebP, one set | work/SAMPLE-MAP.md l.216 (D7); the measure above |
 | The pack scales down to the sharpest judged window (98.53 px a L) and never up | the four windows of config/showcase.json; the camera only zooms out (`boss_camera_max_zoom_out`, src/data/settings.json) |
-| 4 px of border around a frame, filled with the frame's own edge | research/motion-test/tools/pack_atlas.py l.25, l.76 |
+| 2 px of border around a frame (`PAD`, twice what a linear read takes past an edge), filled with the frame's own edge. Was 4, the planning's pick, until Dec 5, 2026: at 4 the ledger's peak was 301.8 MB of 300 with the Warchief packed, at 2 it is 290.7 MB on the same tree, and the seam proof shows no pixel that 4 does not (The border, above) | the lead's ruling of Dec 5, 2026, 1:50 PM MT; research/motion-test/tools/pack_atlas.py l.25, l.76 (the 4, and the fill); MEASURED, The border |
 | Alpha cleaned 12..236 by default | slice.py l.22; MEASURED on my one test take: 241 pixels at 255 of 224,683 not clear |
 | No mipmaps, linear filtering | MEASURED, The measure of mipmaps above: with mipmaps a body loses 18% to 34% of its edges and gains nothing that shows; mipmaps also add a third to picture memory (game-plan/STORES.md l.175). |
 | Frames are trimmed, with no `Texture.trim`; the anchor may lie outside 0..1 | the scene builder's ruling 1 on SEAM SHAPE dca88c53 |
@@ -397,6 +451,7 @@ What a layout draws (MEASURED over the 10,419 places where a layout of `src/ui/l
 | The source's size: 4 times the wide window (320 px a L) | work/SAMPLE-MAP.md l.216 (D7) |
 | The item icons are single files of at most 432 px, never a sheet | the lead's yes of Dec 3, 2026, 6:48 PM MT (O798, questions 2 and 3); the largest a layout draws: 430 px (`tests/world/sheets/items.test.ts`) |
 | The item icons are lossy WebP of quality 90, method 4, the alpha whole | research/round7/compose/art/artlib.py l.68 (the planning's own cache); `assets-src/items/recipe.json`, `quality.pick` |
+| The menus' pictures are single files at their own size: the knight lossless, land 1 lossy at 90 (opaque; the measure above: on the opaque floor lossy 90 is 4.2 times smaller than lossless and moves the colour by 5 of 255 in the mean) | the lead's order of Dec 5, 2026, 9:19 AM and 11:37 AM MT (O1501 to O1503); `assets-src/pictures/recipe.json` |
 
 ## The test part and the proof
 

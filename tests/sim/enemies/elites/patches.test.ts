@@ -5,7 +5,7 @@
 // it where and when the line says with the card's own size and times, it slows inside and not beside, its
 // cap, its site and its way round. Every place and time below is made of the cards' own numbers, by their keys.
 import { describe, expect, it } from 'vitest';
-import { addHazard } from '../../../../src/sim/contract/index';
+import { addHazard, isDangerMarkKind, isNeutralMarkKind, neutralMarkStrays } from '../../../../src/sim/contract/index';
 import type { AnyShape, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Patch } from '../../../../src/sim/enemies/elites/cards';
@@ -143,6 +143,14 @@ function proveSlow(r: Ride, l: Laid, patch: Patch, heading: string): void {
   expect(l.inLive.length).toBe(patch.live);
   expect(l.inLive.every((s) => s === share)).toBe(true);
   expect(l.beside.every((s) => s === 1)).toBe(true);
+  // The word of its footprint, written by its maker (the contract's types.ts, DANGER_MARK_KINDS: "'patch':
+  // lingering ground, printed as a disc ... a patch that slows (an effect) carries 'patch' all the same"; the
+  // lead's ruling of Dec 5, 2026, 7:52 AM MT: the Briar Snags and the Hex-Cross Root Glyph are patches): a
+  // copy of its own circle, from the tick its tell began. One patch is its cast alone and names no group.
+  expect(l.h.mark).toEqual({ kind: 'patch', shape: l.h.shape, from: l.at });
+  expect(l.h.mark?.shape, 'a copy, not the shape that slows').not.toBe(l.h.shape);
+  expect([isDangerMarkKind('patch'), isNeutralMarkKind('patch'), neutralMarkStrays(l.h)]).toEqual([true, false, false]);
+  expect(l.h.group).toBeUndefined();
   // Its life outlasts its card: it lies on while the elite recovers and after.
   expect(l.h.endAt).toBeGreaterThan(r.seen.end);
   expect(l.h.own['stays']).toBe(true);

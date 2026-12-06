@@ -1,0 +1,136 @@
+{
+  "part": "fx-keg",
+  "pack": "la1",
+  "size": {
+    "px": 283,
+    "L": 0.39,
+    "pick": "No line of the plan gives the keg's size (game-plan/ENEMIES-bosses.md l.375 to l.390 name the rings and the lane, not the keg). The standing keg is as wide as the keg the Powder-Badger holds overhead in the giants' painter's key lob-tell-3 (assets-src/body-la1-powder-badger, read at ad61b493: about 108 px across at his 512 px for 1.85 L, a box set by eye: STATED); 283 px is stand-1's painted width (views/index.json). The lead's ruling of Dec 5, 2026, 9:29 AM MT: \"YES, the take holds, stand-1 on the ground and in the air\"."
+  },
+  "anchor": "centre",
+  "alpha": "clean",
+  "frames": [
+    {
+      "name": "stand-1",
+      "file": "views/stand-1.png",
+      "from": "original/t2_badger_keg_views.png",
+      "anchor": [
+        144,
+        320
+      ]
+    },
+    {
+      "name": "side-1",
+      "file": "views/side-1.png",
+      "from": "original/t2_badger_keg_views.png",
+      "anchor": [
+        159,
+        134
+      ]
+    },
+    {
+      "name": "side-2",
+      "file": "views/side-2.png",
+      "from": "original/t2_badger_keg_views.png",
+      "anchor": [
+        159,
+        134
+      ]
+    },
+    {
+      "name": "side-3",
+      "file": "views/side-3.png",
+      "from": "original/t2_badger_keg_views.png",
+      "anchor": [
+        159,
+        134
+      ]
+    },
+    {
+      "name": "end-1",
+      "file": "views/end-1.png",
+      "from": "original/t2_badger_keg_views.png",
+      "anchor": [
+        149,
+        162
+      ]
+    },
+    {
+      "name": "end-2",
+      "file": "views/end-2.png",
+      "from": "original/t2_badger_keg_views.png",
+      "anchor": [
+        149,
+        162
+      ]
+    },
+    {
+      "name": "end-3",
+      "file": "views/end-3.png",
+      "from": "original/t2_badger_keg_views.png",
+      "anchor": [
+        149,
+        162
+      ]
+    },
+    {
+      "name": "splinter-1",
+      "file": "pieces/splinter-1.png",
+      "from": "original/t1_badger_keg.png"
+    },
+    {
+      "name": "splinter-2",
+      "file": "pieces/splinter-2.png",
+      "from": "original/t1_badger_keg.png"
+    },
+    {
+      "name": "splinter-3",
+      "file": "pieces/splinter-3.png",
+      "from": "original/t1_badger_keg.png"
+    },
+    {
+      "name": "splinter-4",
+      "file": "pieces/splinter-4.png",
+      "from": "original/t1_badger_keg.png"
+    },
+    {
+      "name": "splinter-5",
+      "file": "pieces/splinter-5.png",
+      "from": "original/t1_badger_keg.png"
+    },
+    {
+      "name": "splinter-6",
+      "file": "pieces/splinter-6.png",
+      "from": "original/t1_badger_keg.png"
+    },
+    {
+      "name": "splinter-7",
+      "file": "pieces/splinter-7.png",
+      "from": "original/t1_badger_keg.png"
+    },
+    {
+      "name": "splinter-8",
+      "file": "pieces/splinter-8.png",
+      "from": "original/t1_badger_keg.png"
+    },
+    {
+      "name": "splinter-9",
+      "file": "pieces/splinter-9.png",
+      "from": "original/t1_badger_keg.png"
+    },
+    {
+      "name": "splinter-10",
+      "file": "pieces/splinter-10.png",
+      "from": "original/t1_badger_keg.png"
+    },
+    {
+      "name": "puff-1",
+      "file": "smoke/puff-1.png",
+      "from": "original/t1_badger_keg.png"
+    },
+    {
+      "name": "puff-2",
+      "file": "smoke/puff-2.png",
+      "from": "original/t1_badger_keg.png"
+    }
+  ]
+}

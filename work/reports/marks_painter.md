@@ -4,6 +4,53 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 32 HAND-IN: MARKS 31 with main bb9f84f1 (T49 landed), for the T50 cut (Dec 5, 2026, 8:53 PM MT)
+
+The lead, 7:33 PM MT: "T49 LANDED 7:31 PM MT: main = bb9f84f150ca31cc1bc0f703a460adb27c46fc08 ... A hand-in for T50
+holds this main: git fetch, git merge origin/main (never rebase, never force), your checks, then ONE sha by mail.
+MARKS 31 e1babfbc CHECKED BY GIT ...: TAKEN FOR T50 in place of MARKS 28 plus child. PICK 69 stands. ... Merge this
+main once before the T50 cut and mail the one sha."
+
+THE HAND-IN IS ONE SHA: the head of agent/world-marks-crossing that holds this report. It is a child of
+bf3deb3387bfe0af211d2e04baa732aab1227d68, THE MERGE of e1babfbc (MARKS 31, handed; not touched) with origin/main
+bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (fetched right before the merge; the merge was automatic: no conflict, nothing of
+src/world/marks/ or tests/world/marks/ changed by it, package.json as main has it). The head differs from bf3deb33
+by this report file alone. No code of mine is new in it: it is MARKS 31's code on the new main.
+
+MEASURED on bf3deb33, each alone on this machine, nothing beside it, niced (nice -n 15), gc off, git beside the
+run with GIT_NO_LAZY_FETCH=1:
+- tsc (npx tsc --noEmit), before the run and again 8:53 PM MT after it: exit 0.
+- THE WHOLE npm test, 7:39:39 PM to 8:52 PM MT (4,346 s by the runner; MARKS 31's took 3,753 s on the old main):
+  1,462 files passed of 1,462; 23,707 tests passed, 0 failed, 8 expected fail, 102 skipped, 15 todo (23,832).
+  No red file, so none run again.
+- npm run build, 8:52 PM MT: exit 0 (dist/ 3,727 files, 130.74 MiB; 0 paths not relative; 0 outside addresses).
+- git status clean after both. Main fetched again 8:52 PM MT: still bb9f84f1 (git ls-remote), held by the head.
+- Disk: 3.2 GB free (df) at 8:52 PM MT; no new tree, clone or node_modules was made.
+NOT RUN: no browser, no ride of the game, no real phone; no still or sheet was made on this sha.
+
+STATED, for the scene's wiring at T50 (unchanged from MARKS 31): the train runs from the crossing row's first end
+to its second, so the row is handed with the herd's side first. PICK 69 (CHEVRON.onCrossing) unchanged.
+KEPT IN MIND: tests/world/marks/rim.test.ts l.120 to 121 is lent to the scene's builder (the count of rows of kind
+health skips the look `mount`); his line is NOT on main bb9f84f1 yet; I keep it when it comes.
+
+ASKED OF ME MEANWHILE, by mail, nothing built:
+- The contract's builder, 7:52 PM MT, asked what my painter reads for the lane's two. Answered 7:58 PM MT from the
+  files: the row's `mark` word `chevrons` (the scene hands HazardMark.kind as it stands, model.ts l.3038), on a lane
+  in its tell; no number; only the way A lanes of ENEMIES-behaviours.md l.48; "filled" has no plan line (the lead's
+  rulings); that a new word of `kind` leaves src/scenes/level/footprint.ts CUT_BEHIND to be widened by the scene.
+- The lead, 8:05 PM MT: a sheet of the Siege-Breaker Ogre's charge lane (ENEMIES-bosses.md l.260: the sweeping fill
+  WITH two chevrons), band as built beside band with two chevrons at its front, four moments, computer and upright
+  phone, palest and darkest floor, the Ogre standing in it; behind my rows in hand; nothing wired; in T50 it stays
+  way B.
+- The cards' builder, 8:15 PM MT: YES to the row for src/world/marks/dev/aid-lay.ts in
+  tests/sim/cards/outside-rides.list.ts (after block-lay.ts's row, by me, on the sheet line agent/world-marks-dense
+  alone; not in this sha, which holds no aid-lay.ts).
+
+NEXT, as ordered: the chevrons' clips and strips; the knight's bar sheet (red first; rows (a) and (b) of the 6:24 PM
+mail on it); the Bolt's track sheet; the Breaker's lane sheet.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+
 ## MARKS 31 HAND-IN: the crossing's warning row wears the filled train in threes (Dec 5, 2026, 7:26 PM MT)
 
 The lead, 5:23 PM MT, on my question: "(a) YES (it is the fit ruled 5:15 PM): the threes on a warning row whose mark

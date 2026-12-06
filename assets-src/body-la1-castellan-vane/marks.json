@@ -545,16 +545,16 @@
    "sha256": "e1fca2489e90bdeded0b0e6424195ea8a08a57c866602e55ae418a7351470346"
   },
   "assets-src/body-la1-castellan-vane/keys/p2-v2-tell-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p2thrusttell.png",
-   "sha256": "ce27a01fc80a512264298618dab269fd041ac57996009a08ff34e0a4d71d09e7"
+   "original": "assets-src/body-la1-castellan-vane/original/t2_p2heads.png",
+   "sha256": "83deec0716733ccae8f94d99570d7729e9606fcd02a785b6a0b51072a2be8003"
   },
   "assets-src/body-la1-castellan-vane/edge/p2-v2-tell-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p2thrusttell.png",
-   "sha256": "ce27a01fc80a512264298618dab269fd041ac57996009a08ff34e0a4d71d09e7"
+   "original": "assets-src/body-la1-castellan-vane/original/t2_p2heads.png",
+   "sha256": "83deec0716733ccae8f94d99570d7729e9606fcd02a785b6a0b51072a2be8003"
   },
   "assets-src/body-la1-castellan-vane/flash/p2-v2-tell-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p2thrusttell.png",
-   "sha256": "ce27a01fc80a512264298618dab269fd041ac57996009a08ff34e0a4d71d09e7"
+   "original": "assets-src/body-la1-castellan-vane/original/t2_p2heads.png",
+   "sha256": "83deec0716733ccae8f94d99570d7729e9606fcd02a785b6a0b51072a2be8003"
   },
   "assets-src/body-la1-castellan-vane/keys/p2-v2-tell-2.png": {
    "original": "assets-src/body-la1-castellan-vane/original/t1_p2seam.png",
@@ -677,16 +677,16 @@
    "sha256": "d1089a1912c35208744085c826e9476709357b3024935d93c2ffcf4df715c07f"
   },
   "assets-src/body-la1-castellan-vane/keys/p2-v6-strike-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p2banner.png",
-   "sha256": "d1089a1912c35208744085c826e9476709357b3024935d93c2ffcf4df715c07f"
+   "original": "assets-src/body-la1-castellan-vane/original/t3_p2heads.png",
+   "sha256": "8ae80aaf91ed81a646a6e798940a994fe4f5ca8ce143d7867f49153b19343549"
   },
   "assets-src/body-la1-castellan-vane/edge/p2-v6-strike-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p2banner.png",
-   "sha256": "d1089a1912c35208744085c826e9476709357b3024935d93c2ffcf4df715c07f"
+   "original": "assets-src/body-la1-castellan-vane/original/t3_p2heads.png",
+   "sha256": "8ae80aaf91ed81a646a6e798940a994fe4f5ca8ce143d7867f49153b19343549"
   },
   "assets-src/body-la1-castellan-vane/flash/p2-v6-strike-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p2banner.png",
-   "sha256": "d1089a1912c35208744085c826e9476709357b3024935d93c2ffcf4df715c07f"
+   "original": "assets-src/body-la1-castellan-vane/original/t3_p2heads.png",
+   "sha256": "8ae80aaf91ed81a646a6e798940a994fe4f5ca8ce143d7867f49153b19343549"
   },
   "assets-src/body-la1-castellan-vane/keys/p2-v6-tell-1.png": {
    "original": "assets-src/body-la1-castellan-vane/original/t1_p2bannertell.png",
@@ -701,16 +701,16 @@
    "sha256": "80456c736fd92a1387b3ef8460ac8fe7c919b7d4c64cbcbb5e1e2e9d0ce58f7c"
   },
   "assets-src/body-la1-castellan-vane/keys/p2-v6-tell-2.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p2banner.png",
-   "sha256": "d1089a1912c35208744085c826e9476709357b3024935d93c2ffcf4df715c07f"
+   "original": "assets-src/body-la1-castellan-vane/original/t1_p2heads.png",
+   "sha256": "d4263d9ebdad7fc086ab0ca5cd028f752b6780ef0c87cb9d53e037bc13273db0"
   },
   "assets-src/body-la1-castellan-vane/edge/p2-v6-tell-2.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p2banner.png",
-   "sha256": "d1089a1912c35208744085c826e9476709357b3024935d93c2ffcf4df715c07f"
+   "original": "assets-src/body-la1-castellan-vane/original/t1_p2heads.png",
+   "sha256": "d4263d9ebdad7fc086ab0ca5cd028f752b6780ef0c87cb9d53e037bc13273db0"
   },
   "assets-src/body-la1-castellan-vane/flash/p2-v6-tell-2.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p2banner.png",
-   "sha256": "d1089a1912c35208744085c826e9476709357b3024935d93c2ffcf4df715c07f"
+   "original": "assets-src/body-la1-castellan-vane/original/t1_p2heads.png",
+   "sha256": "d4263d9ebdad7fc086ab0ca5cd028f752b6780ef0c87cb9d53e037bc13273db0"
   },
   "assets-src/body-la1-castellan-vane/keys/p2-v6-tell-3.png": {
    "original": "assets-src/body-la1-castellan-vane/original/t1_p2bannertell.png",
@@ -809,16 +809,16 @@
    "sha256": "60df8fc1a135d251d52ec361e98c67c2b45d89a41497c8b36cc512fc1cf0c6eb"
   },
   "assets-src/body-la1-castellan-vane/keys/p3-rest-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t2_p3flinch.png",
-   "sha256": "a96ca9ccd8c453c1057bb2ab0147e152195829c63e2e08581c3caaa62ed50801"
+   "original": "assets-src/body-la1-castellan-vane/original/t5_p3rest.png",
+   "sha256": "9456b2a8b73ad804e5d4f081470210201cef116d34e82189d1a7ce5e059a9d25"
   },
   "assets-src/body-la1-castellan-vane/edge/p3-rest-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t2_p3flinch.png",
-   "sha256": "a96ca9ccd8c453c1057bb2ab0147e152195829c63e2e08581c3caaa62ed50801"
+   "original": "assets-src/body-la1-castellan-vane/original/t5_p3rest.png",
+   "sha256": "9456b2a8b73ad804e5d4f081470210201cef116d34e82189d1a7ce5e059a9d25"
   },
   "assets-src/body-la1-castellan-vane/flash/p3-rest-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t2_p3flinch.png",
-   "sha256": "a96ca9ccd8c453c1057bb2ab0147e152195829c63e2e08581c3caaa62ed50801"
+   "original": "assets-src/body-la1-castellan-vane/original/t5_p3rest.png",
+   "sha256": "9456b2a8b73ad804e5d4f081470210201cef116d34e82189d1a7ce5e059a9d25"
   },
   "assets-src/body-la1-castellan-vane/keys/p3-v2-rec-1.png": {
    "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrust.png",
@@ -833,16 +833,16 @@
    "sha256": "f5c0ee2fb1e41cb25fba01f30c74b01ca5cd1e480b7fc936277e544ffb27b537"
   },
   "assets-src/body-la1-castellan-vane/keys/p3-v2-recopen-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrust.png",
-   "sha256": "f5c0ee2fb1e41cb25fba01f30c74b01ca5cd1e480b7fc936277e544ffb27b537"
+   "original": "assets-src/body-la1-castellan-vane/original/t3_p3recopenhead.png",
+   "sha256": "42ffa1af48354bcdad4a44a7fc2540603757ce66555f50f40d417fe493030bd9"
   },
   "assets-src/body-la1-castellan-vane/edge/p3-v2-recopen-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrust.png",
-   "sha256": "f5c0ee2fb1e41cb25fba01f30c74b01ca5cd1e480b7fc936277e544ffb27b537"
+   "original": "assets-src/body-la1-castellan-vane/original/t3_p3recopenhead.png",
+   "sha256": "42ffa1af48354bcdad4a44a7fc2540603757ce66555f50f40d417fe493030bd9"
   },
   "assets-src/body-la1-castellan-vane/flash/p3-v2-recopen-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrust.png",
-   "sha256": "f5c0ee2fb1e41cb25fba01f30c74b01ca5cd1e480b7fc936277e544ffb27b537"
+   "original": "assets-src/body-la1-castellan-vane/original/t3_p3recopenhead.png",
+   "sha256": "42ffa1af48354bcdad4a44a7fc2540603757ce66555f50f40d417fe493030bd9"
   },
   "assets-src/body-la1-castellan-vane/keys/p3-v2-strike-1.png": {
    "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrusttell.png",
@@ -869,28 +869,28 @@
    "sha256": "f5c0ee2fb1e41cb25fba01f30c74b01ca5cd1e480b7fc936277e544ffb27b537"
   },
   "assets-src/body-la1-castellan-vane/keys/p3-v2-tell-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrusttell.png",
-   "sha256": "a59df3e3c0c94fbc126d5a90a214144fab41fa50bb1f5185f264d9865047a19c"
+   "original": "assets-src/body-la1-castellan-vane/original/t1_p3tellhead.png",
+   "sha256": "8909257003dc96a0d50846b9b79ef415e06305d5279f98ff8a1b703043d90439"
   },
   "assets-src/body-la1-castellan-vane/edge/p3-v2-tell-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrusttell.png",
-   "sha256": "a59df3e3c0c94fbc126d5a90a214144fab41fa50bb1f5185f264d9865047a19c"
+   "original": "assets-src/body-la1-castellan-vane/original/t1_p3tellhead.png",
+   "sha256": "8909257003dc96a0d50846b9b79ef415e06305d5279f98ff8a1b703043d90439"
   },
   "assets-src/body-la1-castellan-vane/flash/p3-v2-tell-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrusttell.png",
-   "sha256": "a59df3e3c0c94fbc126d5a90a214144fab41fa50bb1f5185f264d9865047a19c"
+   "original": "assets-src/body-la1-castellan-vane/original/t1_p3tellhead.png",
+   "sha256": "8909257003dc96a0d50846b9b79ef415e06305d5279f98ff8a1b703043d90439"
   },
   "assets-src/body-la1-castellan-vane/keys/p3-v2-tell-2.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrustmid.png",
-   "sha256": "59e7c3591417d7741bf0842d937e927e8b8dad4273d5e97a9f53233d9f0ac16e"
+   "original": "assets-src/body-la1-castellan-vane/original/t1_p3tellhead.png",
+   "sha256": "8909257003dc96a0d50846b9b79ef415e06305d5279f98ff8a1b703043d90439"
   },
   "assets-src/body-la1-castellan-vane/edge/p3-v2-tell-2.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrustmid.png",
-   "sha256": "59e7c3591417d7741bf0842d937e927e8b8dad4273d5e97a9f53233d9f0ac16e"
+   "original": "assets-src/body-la1-castellan-vane/original/t1_p3tellhead.png",
+   "sha256": "8909257003dc96a0d50846b9b79ef415e06305d5279f98ff8a1b703043d90439"
   },
   "assets-src/body-la1-castellan-vane/flash/p3-v2-tell-2.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrustmid.png",
-   "sha256": "59e7c3591417d7741bf0842d937e927e8b8dad4273d5e97a9f53233d9f0ac16e"
+   "original": "assets-src/body-la1-castellan-vane/original/t1_p3tellhead.png",
+   "sha256": "8909257003dc96a0d50846b9b79ef415e06305d5279f98ff8a1b703043d90439"
   },
   "assets-src/body-la1-castellan-vane/keys/p3-v2-tell-3.png": {
    "original": "assets-src/body-la1-castellan-vane/original/t1_p3thrusttell.png",
