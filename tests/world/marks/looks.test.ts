@@ -708,6 +708,67 @@ describe('the neutral families of the contract (spark, aura, spot, bracket): eac
     expect(paint(of('aura', { t: 0.5 }), 7.3)).toEqual(paint(of('aura', { t: 0.5 }), 0));
   });
 
+  // THE AURA BEGINS CLEAR OF THE BAR OF THE BODY IT STANDS ABOUT (the lead's rulings of Dec 6, 2026, 9:58 AM MT:
+  // "the aura's rim BEGINS CLEAR of the bar by a named gap; the bar stays", and of 10:29 AM MT: "way A is ruled
+  // with the scene builder: the rim begins at the bar's far corner plus a gap of 0.10 L plus the line's width
+  // and grows to 3.00 L over the whole tell; size2 is the radius the line stands clear of, the line's inner
+  // edge"; the contract's builder, 10:25 AM MT, WorldItem.size2 on an aura: "the radius the WHOLE line stands
+  // outside at the tell's first step ... you begin the rim at this and your line's breadth, or where it began
+  // before if that is farther out, never past `size`; 0: not told"). The scene's whole test over the Captain's
+  // real Rally is tests/scenes/level/aura-clear-of-bar.test.ts; here the painter's half, on the test's own circle.
+  it('aura: where its item says the radius its line begins clear of, the whole line stands outside it at every step, begins there and runs out to its radius over the whole tell', () => {
+    const wide = widths(n, 1 / 32, false).dark * CUE.widthInDarks;
+    /** The nearest a laid box of the line comes to the circle's middle. */
+    const nearest = (p: Part): number => {
+      expect(p.shape).toBe('box');
+      const c = Math.cos(p.rot);
+      const s = Math.sin(p.rot);
+      const dx = AT.x - p.x;
+      const dy = AT.y - p.y;
+      return Math.hypot(Math.max(0, Math.abs(dx * c + dy * s) - Math.abs(p.sx) / 2), Math.max(0, Math.abs(-dx * s + dy * c) - Math.abs(p.sy) / 2));
+    };
+    const all = (m: Partial<WorldItem>): Part[] => paint(of('aura', m));
+    const inner = (m: Partial<WorldItem>): number => Math.min(...all(m).map(nearest));
+    const SAME = 1e-9;
+    const STEPS = 54;
+    const before = AT.size * AURA.from;
+    const most = reach(all({ form: 'live', t: 1 }));
+    // The radii told: one inside where the rim began before, one between, one that leaves the line no room inside its radius.
+    const within = before - wide * 2;
+    const between = (before + AT.size) / 2;
+    const tight = AT.size - wide / 2;
+    expect(within).toBeGreaterThan(0);
+    expect(between + wide).toBeLessThan(AT.size);
+    for (const clear of [within, between, tight]) {
+      const from = Math.min(AT.size, Math.max(before, clear + wide));
+      let was = 0;
+      for (let k = 0; k <= STEPS; k++) {
+        const t = k / STEPS;
+        const parts = all({ t, size2: clear });
+        expect(parts.length, `clear of ${clear}, step ${k}: the line is laid`).toBeGreaterThan(0);
+        // the whole line, its dark edge too, outside the radius told (where the footprint leaves it the room)
+        if (clear + wide <= AT.size) expect(inner({ t, size2: clear }), `clear of ${clear}, step ${k}`).toBeGreaterThan(clear - SAME);
+        // never past the whole aura's own reach (its straight pieces' corners: shapes.ts, arcLine)
+        expect(reach(parts), `clear of ${clear}, step ${k}`).toBeLessThan(most + SAME);
+        // the same share of the way on every step: no step without a picture, no jump
+        const at = inner({ t, size2: clear }) + wide;
+        expect(at, `clear of ${clear}, step ${k}`).toBeCloseTo(from + (AT.size - from) * t, 9);
+        if (k > 0 && from < AT.size) expect(at, `clear of ${clear}, step ${k}: it grows`).toBeGreaterThan(was);
+        was = at;
+        // twelve segments still
+        expect(parts.filter((p) => p.colour === NEUTRAL.outer).length % AURA.segments, `clear of ${clear}, step ${k}`).toBe(0);
+      }
+      // the strike: whole, whatever is told
+      expect(all({ form: 'live', t: 1, size2: clear })).toEqual(all({ form: 'live', t: 1 }));
+    }
+    // it begins at the radius told and the line's breadth, where that is farther out than it began before
+    expect(inner({ t: 0, size2: between })).toBeCloseTo(between, 9);
+    // and where it began before, where that is farther out
+    expect(all({ t: 0, size2: within })).toEqual(all({ t: 0 }));
+    // not told (0), or a word that is no radius: as it was
+    for (const t of [0, 0.2, 0.6, 1]) for (const none of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) expect(all({ t, size2: none }), `size2 ${none}, t ${t}`).toEqual(all({ t }));
+  });
+
   it('spot: the cue\'s three arcs, turning and drawing in toward the centre over the tell', () => {
     const plain = paint(of(undefined));
     // at its first step it is the plain broken circle: the cue's own three arcs on the rim
