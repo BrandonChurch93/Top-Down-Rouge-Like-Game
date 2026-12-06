@@ -2,6 +2,39 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 2:03 AM MT: THE CHECK'S MEND (b648e501) and ROW 3 OF THE 12:54 AM MAIL (the whole page check, alone)
+
+THE MEND OF MY CHECK'S BLINDNESS (the lead's yes of 1:25 AM), commit b648e501 over a06e3066 and the report 70a8ca8a:
+tests/doorways/land-held.mjs `heldOfFiles(snap, files, rows, asked)`: a picture the page never asked for is no
+texture of it, so its size hides no file of the list; without the list of files asked for the count is as before.
+tests/doorways/picture-memory-check.mjs: the level's page writes down the files it asks for, the level's line counts
+by them and names the files of the list not asked for and the land's others asked for. RED FIRST, MEASURED:
+tests/doorways/land-held.test.ts with the two new tests on the function as it stood: 2 failed, 3 passed; after the
+mend 5 passed. MEASURED after it: the quick list 33 files, 218 passed, 3 expected fail; tsc 0. MEASURED by a probe of
+the same calls on the built page of b3531f06 (ipad, LA1.10, two pages of one context, 565 asks each): the count as it
+stood tells 24 of 25 files, 23 textures, 140,846,224 B; the mended count tells 25 of 25, 24 textures, 141,886,608 B,
+the one file of the list not asked for assets/la1/la1-30.webp, none asked for beyond the list. NOT MEASURED: the
+check's own edited lines by a whole ride of the check (22 minutes); that is the ride on the joined head.
+THE FOUR GROUPS OF THE LEAD'S RUN OF THE CHECK ON b3531f06 (his mail of 1:37 AM): (c) the page's own textures of
+phoneSideways and (d) the heavy ride over the played row are the row ridden anew (a06e3066); (b) Next and Retry wait
+for the capture builder's 8d2f262a; (a) holds two files: la1-30.webp (not asked for: the apps builder's wiring,
+agent/screens-t50-looks 75896e81) and la1-15.webp (held, not counted: this mend).
+
+ROW 3: `node tests/app/page-check.mjs`, whole, no word after it, ALONE on the plain build of b3531f06, every line
+stamped by the machine's clock (/tmp/pc-whole.log): 1:24:41 to 2:00:28 AM, 35 minutes 47 seconds, exit 1.
+IT DID NOT STAND STILL, MEASURED: 744 lines; the longest wait between two lines 120 s (ipad's 280 screen moments,
+1:26:16 to 1:28:16), then 110 s and 109 s (the phones' screen moments) and 88 s (a line of net). The section fault
+ran 1:45:59 to 1:50:32 AM in all four windows, seven ways each; the tap case passed in each: wide 1:46:19, ipad
+1:47:41, phoneUpright 1:49:03, phoneSideways 1:50:31. So the stand of 11:04 PM is not met again on this head; its
+cause stays UNKNOWN.
+742 PASS, 1 FAIL: "phoneUpright: net: (2) with the net back the files come at the clock's next asking, the ride
+takes the family sideways_phone and goes on: pictures 221, family sideways_phone, ticks [935, 935], laid
+level_up/hand_standard". READ, not measured further: the family is taken and a screen is laid; the ride does not go
+on because a hand of Level Up stands at step 935 (the loop steps nothing under a hand), which the clause's 30 steps
+do not expect; the other window's same line passes on hud (955 to 985). The check is the apps builder's
+(tests/app/page-check.mjs l.2747 to 2759), not mended by me.
+WORKED BESIDE IT: nothing run; text written (this mend's files, a script of row 2 under /tmp), two mails.
+
 ## Dec 6, 2026, 1:24 AM MT: ROW 1 OF THE 12:54 AM MAIL: the --write ride on the trial's head b3531f06 (branch agent/packs-t50-played, the child a06e3066)
 
 WHAT WAS RUN, alone, on the plain build of trial/t50 b3531f06 (build 0): `node tests/doorways/picture-memory-check.mjs
