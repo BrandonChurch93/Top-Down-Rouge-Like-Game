@@ -393,7 +393,11 @@ function stoppedKey(cast: number, group: number): string {
  * its card's Tell gives the footprint:
  *  - a shot: 'boltLine' ("Bolt lines", l.141, l.284, l.339, l.405, l.484; the Jarl's "frost-ray lanes" of
  *    l.309 fly as shots and are ruled with the six, BUILD-28, 2d);
- *  - a rush: 'lane' ("Charge lane", l.109, l.175, l.241, l.373, l.440, l.508);
+ *  - a rush: 'lane' ("Charge lane", l.175, l.241, l.373, l.508), or 'chevrons' where the line that gives the
+ *    card its lane gives it a code of the plan's way A (`Mark.chevrons` of ./cards.ts: l.109, the Alpha's
+ *    three lunges; l.115, his veteran's fourth; l.440, the Huntsman's long lane), by the lead's order of
+ *    Dec 6, 2026, 3:04 AM MT: "where the plan's line gives the card FX6-2 it prints 'chevrons' as the
+ *    Houndmaster's lash does". The shape, the tick and the hurt are the lane's as before;
  *  - a lash: 'chevrons' ("Charge lane FX6-2 ... anchored at his boots; travelling chevrons race down the
  *    narrow lane", l.86): the chain's head is the hurt shape that runs down a lane printed on the ground, as
  *    a rush's box, and the lane says the way it is told, the plan's way A (ENEMIES-behaviours.md l.48), by
@@ -403,16 +407,16 @@ function stoppedKey(cast: number, group: number): string {
  *    PICK (l.92, the veteran's Cross-Snap: "he locks a second 3.20 L by 0.55 L lane angled 30 degrees toward
  *    the rider's side on a fresh 0.78 s tell"; the line names the lane and not its way): the second lane is
  *    the same chain down the same lane of the same card, so it prints the same word. To undo: ask here
- *    whether the mark is the trim's and hand it 'lane'.
- *    The rushes the plan also gives FX6-2 (l.109, l.115, l.440) keep 'lane': the lead's row names l.86 alone;
+ *    whether the mark is the trim's and hand it 'lane';
  *  - a strip: 'fissure' ("Fissure strip", l.252; "four perpendicular crimson Fissure-style arms", l.519).
  * The shape printed is the mark as it was laid (a lane or a strip as far as its wall, a shot's line as far
  * as its disk flies); the tick is the one its tell began on.
  */
-function printedOf(form: Mark['form'], motion: Motion): NonNullable<Hazard['mark']>['kind'] | null {
+function printedOf(m: Pick<Mark, 'form' | 'chevrons'>, motion: Motion): NonNullable<Hazard['mark']>['kind'] | null {
+  const form = m.form;
   if (form === 'shot') return motion.k === 'sweep' && motion.disk === true ? 'boltLine' : null;
   if (form === 'lash') return 'chevrons';
-  if (form === 'rush') return 'lane';
+  if (form === 'rush') return m.chevrons === true ? 'chevrons' : 'lane';
   if (form === 'strip') return 'fissure';
   return null;
 }
@@ -577,7 +581,7 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
   const laid = shaped(state, m, lock);
   const sweep = laid.motion;
   const liveAt = tick + m.tell;
-  const printed = m.cls !== null && long(laid.shape) ? printedOf(m.form, sweep) : null;
+  const printed = m.cls !== null && long(laid.shape) ? printedOf(m, sweep) : null;
   // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
   // that ends on the tick its tell does, so it is drawn as a tell and never hurts (as the module's Bolt line).
   // PICK (the cards give a strike's time and, for most, no shorter time of harm): a mark with no time of its
@@ -1183,7 +1187,7 @@ function inFull(state: State, ctx: Ctx, card: Card, act: Act, lock: Lock): boole
  */
 function paintedOf(state: State, m: Mark, lock: Lock): HazardShape[] {
   const laid = shaped(state, m, lock);
-  return printedOf(m.form, laid.motion) !== null && laid.line ? [laid.shape, rect(laid.line)] : [laid.shape];
+  return printedOf(m, laid.motion) !== null && laid.line ? [laid.shape, rect(laid.line)] : [laid.shape];
 }
 
 /**
