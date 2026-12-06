@@ -3,6 +3,86 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 49, THE KNIGHT'S GROUND STEP AGAINST A STANDING PIKE ROW, ON THE REAL LOOP: no fault of a ride found; ONE seam of rounding named (ruled: not built). Tests alone (no src). Branch agent/lords-sides, ONE child of LORD 48 4a3e41fb
+
+Written 8:45 PM MT, Dec 5 (clock read). THE ROW (the lead, Dec 5, 8:26 PM MT): "a made scene with the real riders ground
+step against a standing pike row on the real loop, tests alone: can he pass through a row, be held in it, be
+pushed through the rings wall, or stand inside a row when it is raised; at todays view and at start value 0.75
+if the view touches it at all."
+
+- THE FOUR ANSWERS (MEASURED by tests/sim/boss/lords/pikes-ground-step.test.ts, 7 tests green):
+  PASS THROUGH A ROW: NO (clause 1; but see THE SEAM below, which this test does not hold).
+  HELD IN IT: NO; a row raised over him he rides out of at his whole stride, and once clear it is solid (clause 2).
+  PUSHED THROUGH THE RING'S WALL: NO; the corner of a row and the wall does not pin him (clause 3).
+  STANDS INSIDE A ROW WHEN IT IS RAISED: YES, unmoved to the bit, that row his to pass, the other solid, at
+  most one hit of the card (clause 4).
+  THE VIEW: does not touch it. The same rows and the same places to the bit at every row of
+  `field_zoom_start_choices` (clause 6). In a lord's fight the start value is eased to the ring's zoom in the
+  warning: the test prints zoom 0.7500666666666667 as the lord enters at start value 0.75, 1 at his lock and
+  1 at the raise (the same for 0.67 and 0.83; today's 1 is 1 throughout).
+- THE SCENE: Vane's fight of LA1.10 on the real loop (`lordRide`: createSim with buildModules, window
+  'computer'), struck to Phase II, the first V3 Pike Wall. The knight is PUT (place, last place, speed) on the
+  first tick of the tell or of the strike and from then moved only by what he is steered, through the loop's
+  own step. Every tick of every ride is held by one list of faults: a row he does not pass is never under him
+  and his step never crosses its spine; a row he passes is one he was under at its raise and never clear of
+  since, and is never passed again; he is inside the ring's wall; no step is longer than twice his stride.
+- THE COUNTS (MEASURED, the test's own lines, read from its run alone after the folder run):
+  1: 198 rides, 13266 ticks of the rows; from rest 132 (stood against a flat side 24, glide ticks 4744, least
+  gap to a row -1.1102230246251565e-16); across the lock 26 held out, 40 locked over him.
+  2: 104 rides under a row at its raise; 2086 ticks of a whole stride under it; 88 came clear, 340 ticks then
+  held against it.
+  3: 322 rides, 21574 ticks; 1106 ticks against the ring's wall, the farthest out 1.7763568394002505e-15 past
+  it; 12 rides held in a corner, 312 whole strides away; the longest step of all 0.06672803020177538 for a
+  stride of 0.06666666666666667.
+  4: 42 rides of a knight who stands: 30 under a row at its raise, 12 a hair clear; none moved.
+  5: 6 rides through the gap, 378 whole strides (ENEMIES-lords.md l.91, the clean middle).
+  6: 39 scenes at each of 3 other start values (0.67, 0.75, 0.83), 117 rides equal to today's to the bit.
+- THE SEAM OF ROUNDING (mailed 8:42 PM MT as the first line; RULED by the lead 8:44 PM MT: yes my pick, not a
+  fault of the first ten minutes, nothing built by me, no red test in this rev, the row passed to the field's
+  owner). MEASURED by a probe on the real loop, NOT committed and held by NO test (so STATED until one holds
+  it): a knight held against the ROUND inner end of a pike row can rest at a gap of -1.1102230246251565e-16 L.
+  The field's `under` (src/sim/field/barriers.ts l.31) is `solidGap(...) < 0`, and the raise (l.53) notes
+  as passing whoever is under. So IF he stands on that very place, to the bit, when a row is next raised, he
+  is noted as passing and rides through the row's tip at his whole stride.
+  THE PROBE: 308 rides (2 sides, 2 rows, 11 stations from 1.2 L out by 0.63 L, 7 slants), each put 1.2 L off
+  the spine at the tell and steered at the row for 60 ticks of the rows, the gap read on every tick: 16 rides
+  had a tick with a gap under 0, all at the round inner end (the ones printed stood at x 0.93 to 1.14 L, y 0.56
+  to 0.70 L); an earlier probe of 252 rides read at one tick alone, with stations along the flat side, had 0.
+  For each of the 16 a second ride put him on that place at the tell, stood to the raise (unmoved to the bit:
+  true), then steered straight at the spine: 16 of 16 noted passing at the raise, 16 of 16 crossed the spine,
+  18 to 22 ticks under the row.
+  WHY IT IS NOT MET IN PLAY (my reading): to be there he must stand unmoved from the end of one Pike Wall to
+  the raise of the next. In a probe that pressed him against a row and then stood him still, the rows came
+  again after 607 ticks and Vane's hits (contact four times, Gate Thrust) had moved him by then. The tip is
+  beside the free middle, so passing it gains him nothing.
+  THE CURE, its owner's, one line either way: the rider's hold leaves him at a gap of 0 or more, or `under`
+  asks for more than a rounding. The red test for it is the second ride of the probe: put him on a place of
+  gap under 0 read from a pressed ride, stand to the raise, expect the row not passed.
+  My test does not hold it: its edge is 1e-9 L (the tests' own EDGE), so a gap of -1.1e-16 is "against", not
+  "under".
+- ITS TEETH (MEASURED: five levers laid by hand in the test file under an env switch, each run, then the clean
+  copy laid back; `cmp` with the kept copy SAME, `rg TEETH` finds nothing, `git status` read):
+  1 the rows hidden from his step: 4 of 7 red (clauses 1, 2, 3, 6). 2 the field's note of passing emptied at
+  the raise: 5 red (1, 2, 3, 4, 6). 3 the ring unlocked during his step: 4 red (1, 2, 3, 6; "through the
+  ring's wall by 0.017113302721249113"). 4 the note of passing never cleared: 6 red (all but 0; "passing true
+  at a gap of 0.013333333333333086"). 5 pinned in a row and in the corner: 2 red (2 and 3).
+- TWO MISTAKES OF MY OWN TEST, mended before it was green, said: (i) the first bound "no step longer than his
+  stride" was red by 0.09% riding round a row's round end (0.06672803020177538 for 0.06666666666666667): it is
+  the slide off a round solid, no throw. PICK (BALANCE-feel.md l.330 gives the glide along a side; no plan line
+  bounds a step round an end): the bound is TWICE his stride; to undo, the bound in `faults`. (ii) an assert
+  that the view at the lock differs by start value was red (it is 1 at the lock for all); taken out, the zooms
+  are printed alone.
+- THE HELPER: tests/sim/boss/lords/union-ride.ts `lordRide` takes a fifth, optional `more`, laid over the
+  ride's start last (the field zoom's start value); with none the start is as it was, key for key; its other
+  callers are untouched.
+- MEASURED for this rev: tsc --noEmit 0; the lords folder alone (`npx vitest run tests/sim/boss/lords`):
+  78 files, 1250 passed, 0 failed, 11 skipped, 120.31 s (LORD 48: 77 files, 1243 passed, 11 skipped).
+- NOT RUN, said: the whole `npm test`, `npm run build`, the four whole rides (tests alone, no src; the row
+  asked for its counts). NOT RIDDEN: a window other than 'computer'; a later Pike Wall with the two Battering
+  Rammers on the field; the lord's own shove against a row (he stands 4 L off them); a row of any other maker
+  (LORD 48: there is none of a lord's).
+- PICKS in this rev: 1 (the twice-stride bound, in the test).
+
 ## LORD 48, NO RULE OF A LORD RAISES A BARRIER WITH A SIDE OF NO LENGTH: the makers listed, one test. Tests alone (no src). Branch agent/lords-sides, ONE child of main bb9f84f1 (T49)
 
 Written 8:20 PM MT, Dec 5 (clock read). THE ROW (the lead, Dec 5, 8:13 PM MT): "read every call that raises a barrier
