@@ -2,6 +2,36 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## A measure for the enemies builder, Dec 6, 2026, 1:28 PM MT: his agent/enemies-t54 at 94feaed4, as it stands (the lead's order of 12:50 PM; mailed 1:28 PM)
+
+His machine was paused; I changed nothing and committed nothing on his branch. Fetched by its full sha with the
+filter (free disk 5.0 GB before and after), checked out detached in my own clone, my branch put back after.
+ANCESTRY (git merge-base --is-ancestor): main 7e5612b0 under it, yes; his c4c42624 under it, yes. Over c4c42624: two
+commits (7386a2a0 red, 94feaed4), three files: src/sim/enemies/frame.ts, src/sim/enemies/index.ts,
+tests/sim/enemies/host-child-class.test.ts.
+
+MEASURED on 94feaed4, every run alone:
+- npx tsc --noEmit: exit 0.
+- tests/sim/enemies + tests/sim/director at the view's start 0.75: exit 0; 209 files passed; 5,847 passed, 0 failed,
+  1 skipped (620 s). host-child-class.test.ts 8 of 8; veteran-word.test.ts 9 of 9.
+- the same at 1.00 (overlay on src/data/settings.json, put back, committed nowhere): exit 1; 208 files passed, 1 failed;
+  5,844 passed, 1 failed, 1 skipped (673 s).
+- the list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock) at 0.75:
+  exit 0; 251 files, 5,906 passed, 0 failed, 1 skipped (231 s).
+- npm run build: exit 0.
+
+THE ONE RED, at 1.00 only: tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride replays/la1-1-death.json of
+LA1.1 plays equal at every checkpoint and at its end": the first checkpoint differs (index 0, rideStart, tick 0):
+played 4c0af57e54375877, recorded b719109c14486b50. Not a time limit.
+MEASURED beside it, the file alone: on 94feaed4 at 1.00 again: 1 failed, 4 passed, the same hashes (228 s); on main
+7e5612b0 at 1.00: 1 failed, 4 passed, the same two hashes (226 s); on main at 0.75: 5 of 5 (139 s). So the red is
+main's under the overlay (a ride stored at the data's 0.75 does not play equal at 1.00 from its first tick), not of
+his two commits.
+NOT RUN: the whole npm test, stored rides outside those folders, bots, app, scenes, page check; his sha merged with
+my 0a0ed6c9 (not measured together).
+QUESTION to the lead, with my pick: walls-ride at 1.00 on main listed as known, no cure in T53.
+
+
 ## ELITES 47, Dec 6, 2026, 12:40 PM MT: the real loop's rider goes round a log; the caster's death in a further call held on every ride (code 1ae26082, tests only, for the round after T53)
 
 The lead's yes of 12:29 PM ("Your next for the round after T53, tests only: YES. 0a0ed6c9 stands for T53"). No file of src/.
