@@ -585,27 +585,42 @@ try {
     const ROWS = ['touch_stick_mode', 'touch_stick_size', 'touch_stick_deadzone', 'touch_stick_sensitivity'];
     const [MODE, SIZE, DEAD, SENS] = ROWS;
     const sizes = JSON.parse(readFileSync(at('src', 'data', 'views.json'), 'utf8')).touchStickSize.sizes;
-    const set = await run(async (rows) => {
+    // A finger at a point of the canvas, in its px; `tap` is down and up at one point, as a thumb presses a control.
+    const finger = (type, at) => run(({ type, at }) => {
+      const canvas = document.getElementById('stage');
+      const r = canvas.getBoundingClientRect();
+      const target = type === 'pointerdown' ? canvas : window;
+      target.dispatchEvent(new PointerEvent(type, { pointerId: 1, pointerType: 'touch', clientX: r.left + (at.x / canvas.width) * r.width, clientY: r.top + (at.y / canvas.height) * r.height, bubbles: true, cancelable: true }));
+      return window.game.stick();
+    }, { type, at });
+    const tap = async (at) => { await finger('pointerdown', at); await finger('pointerup', at); await run(async () => { await window.game.draw(); }); };
+    const opened = await run(async (rows) => {
       const g = window.game;
-      const read = () => Object.fromEntries(rows.map((r) => [r, g.core.store.setting(r)]));
       const reach = g.stick().reachPx;
-      const was = read();
+      const was = Object.fromEntries(rows.map((r) => [r, g.core.store.setting(r)]));
       g.openScreen('title', 'first_ride');
       await g.draw();
       g.pressControl('settings');
       await g.draw();
       g.pressControl('menu.settings.group_controls');
       await g.draw();
-      const screen = g.screen();
-      // Each row's own control of the list, pressed once: the next choice, the next step.
-      const laid = [];
-      for (const r of rows) {
-        const id = `setting:${r}:more`;
-        laid.push(g.controls().some((c) => c.id === id && c.enabled));
-        g.pressControl(id);
-        await g.draw();
-      }
-      const now = read();
+      return { was, reach, screen: g.screen() };
+    }, ROWS);
+    // Each row's own control of the list, tapped once by the finger: a stepper's next choice, a slider's groove
+    // three quarters along (GAME-PLAN-settings.md l.297, "tap its groove").
+    const laid = [];
+    for (const r of ROWS) {
+      const box = await run((r) => {
+        const all = window.game.controls();
+        const c = all.find((k) => k.id === `setting:${r}:more` && k.enabled) ?? all.find((k) => k.id === `setting:${r}` && k.enabled) ?? null;
+        return c === null ? null : { id: c.id, x: c.x, y: c.y, width: c.width, height: c.height };
+      }, r);
+      laid.push(box?.id ?? null);
+      if (box && !box.fault) await tap({ x: box.x + box.width * (box.id.endsWith(':more') ? 1 / 2 : 3 / 4), y: box.y + box.height / 2 });
+    }
+    const rode = await run(async (rows) => {
+      const g = window.game;
+      const now = Object.fromEntries(rows.map((r) => [r, g.core.store.setting(r)]));
       g.pressControl('back');
       await g.draw();
       g.pressControl('menu.title.ride');
@@ -617,15 +632,9 @@ try {
       g.advance(3);
       await g.draw();
       const c = document.getElementById('stage');
-      return { was, now, laid, screen, reach, tilt: g.core.data.number('steer_full_tilt'), riding: g.screen().id, canvas: [c.width, c.height] };
+      return { now, tilt: g.core.data.number('steer_full_tilt'), riding: g.screen().id, canvas: [c.width, c.height] };
     }, ROWS);
-    const finger = (type, at) => run(({ type, at }) => {
-      const canvas = document.getElementById('stage');
-      const r = canvas.getBoundingClientRect();
-      const target = type === 'pointerdown' ? canvas : window;
-      target.dispatchEvent(new PointerEvent(type, { pointerId: 1, pointerType: 'touch', clientX: r.left + (at.x / canvas.width) * r.width, clientY: r.top + (at.y / canvas.height) * r.height, bubbles: true, cancelable: true }));
-      return window.game.stick();
-    }, { type, at });
+    const set = opened.fault || rode.fault ? { fault: opened.fault ?? rode.fault } : { ...opened, ...rode, laid };
     let read = null;
     if (!set.fault && set.riding === 'hud') {
       // The finger lands in the stick's zone, a quarter across: not on the fixed stick's place.
@@ -642,8 +651,8 @@ try {
       await finger('pointerup', { x: set.canvas[0], y: mid.y });
       read = { land, down, inDead: inDead.steer, atTilt: atTilt.steer, far };
     }
-    const rowsSet = !set.fault && ROWS.every((r) => set.now[r] !== set.was[r]) && set.laid.every((l) => l);
-    say(name !== null && rowsSet && set.now[MODE] === 'fixed', `stick: in the Settings' Controls of ${name} each of the stick's four rows is laid and takes its press: ${JSON.stringify(set)}`);
+    const rowsSet = !set.fault && ROWS.every((r) => set.now[r] !== set.was[r]) && set.laid.every((l) => l !== null);
+    say(name !== null && rowsSet && set.now[MODE] === 'fixed', `stick: in the Settings' Controls of ${name} each of the stick's four rows is laid and takes a finger's tap: ${JSON.stringify(set)}`);
     say(read !== null && faults.length === 0
       && read.down.middle !== null && read.down.middle.x !== read.land.x && read.far.middle.x === read.down.middle.x && read.far.middle.y === read.down.middle.y
       && Math.abs(read.down.reachPx / set.reach - sizes[set.now[SIZE]].radius_pt / sizes[set.was[SIZE]].radius_pt) < 1e-9
