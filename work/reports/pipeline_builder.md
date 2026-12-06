@@ -2,6 +2,16 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 12:18 PM MT: DV-T54b, the apps builder's answers in five rows of the settings' readings; the lead's question on the mutation stage card answered. No data moves.
+
+THE APPS BUILDER, 12:16 PM MT (STATED by him; his head 0eaa919fa989098fc9f1c00f18ca141e625f4c98 on agent/screens-t53, NOT READ here and not merged): `REST_STRENGTH` of src/app/stick-look.ts reads `touch_stick_rest_strength` by name; `NARROW` of tests/app/page-check.mjs reads `shipped_picture_side_max_px` from the data and throws where it holds none; addendum 043's three lengths are read by name in src/app/core.ts `riseStep`. Written into the notes of the five rows of `pipeline/settings-unread.read.tsv`; their kinds stay (on this tree the lines still read as the rows say: 132 of 132 stand, MEASURED 12:17 PM) and are read again when T53 lands. He names a red of the join with addendum 044's two new settings in tests/app/hand-moment/settings-read.test.ts, the cards builder's to cure (STATED, not mine).
+
+THE LEAD'S QUESTION of 12:16 PM (where the plan says the mutation stage card stands), answered 12:17 PM, MEASURED by reading the plan on main 7e5612b0: THE PLAN NAMES NO SCREEN AND NO MOMENT OF ITS OWN FOR IT. game-plan/GAME-PLAN-text.md l.981: "Each stage card shows the stage name and one line (Systems section 7), never a health number (LR56). The stage word sits above the name." game-plan/GAME-PLAN-systems.md l.321: "A new stage shows with a short glow on the mount and a line on the card." game-plan/GAME-PLAN-text.md l.151, the fills of `run.card.mutation_line`: "Stage this card's pick would show (section 14)". The level-up card of the pick is the only place pointed at; no line of SCREENS-run.md, SCREENS-menus.md or GAME-PLAN-exact-rules.md names `card.mutation`, and the Stable's rows read `menu.stable.line_stage` (SCREENS-menus.md l.522), the name and no line.
+
+THE LEAD'S RULING of 12:16 PM: the 35 rows of DV-T54a go to their owners by his list; I mail none.
+
+MEASURED: the two readers' tests 11 passed, 0 failed (12:17 PM); the settings' list 132 of 132. NOT RUN again: the own list, tsc, build (a note's words in a list file changed, no code).
+
 ## Dec 6, 2026, 12:13 PM MT: DV-T54a, THE WORDS READ BY HAND: every key of the text that no file of the game names has a row that is checked (146 of 146). No data moves. Over 93fd22f7, which stays the T53 sha.
 
 BY THE LEAD'S MAIL of 12:03 PM ("YOUR NEXT (the words read by hand ... into pipeline/words-unread.read.tsv, a list and no gate, red first, the data set not moving): YES. It is T54 unless I ask; 93fd22f7 stays your T53 sha.").
