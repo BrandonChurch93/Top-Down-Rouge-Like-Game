@@ -21,6 +21,9 @@ every part that is a picture of one file (`size`: the picture's own, so a reader
       of the paint the eye tells from the dark ground of the strip's plates, read at the size a window
       draws it (a seal's rim in its own shade is paint, and on a dark plate it is not where the eye ends
       the seal). `lit_on`: the same on another dark plate of the strip, by that plate's name, where it differs.
+      `ends` [left, right]: how far in from the picture's left and right its paint begins at its farthest,
+      over all its rows (an X's arms, where `paint` tells its crossing): a group of an icon and its word is
+      set in the middle of its plate by these two ends.
   a plate: `paint` as a piece's (where its own paint ends, for a word on a plate this one lies over), and
       `face` [left, top, right, foot], how far in from each side of the picture its flat face begins: top
       and foot down the middle of its run, left and right along the rows of the face's middle third, each the
@@ -244,6 +247,10 @@ def main():
         out = {'size': list(im.size)}
         paint, paint_rows = piece(im)
         if paint is not None: out['paint'] = paint
+        # A piece's farthest paint, for a group that is set by its ink's two ends (an icon beside its word on a button).
+        if row.get('kind') == 'piece':
+            reach = im.getchannel('A').point(lambda v: 255 if v >= SEEN else 0).getbbox()
+            if reach is not None: out['ends'] = [reach[0], im.size[0] - reach[2]]
         # A piece's ends row by row are told once: of its lit paint (what a word beside it is laid by).
         lit, lit_rows = lit_piece(im, darks[DARK_PLATES[0]]) if row.get('kind') == 'piece' else (None, None)
         if lit is not None:
