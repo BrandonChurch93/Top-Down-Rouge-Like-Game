@@ -2024,14 +2024,14 @@
     "card.frame.dark": {
       "file": "kit/card.frame.dark.png",
       "size": [
-        658,
-        254
+        99,
+        98
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 658,
-        "h": 254
+        "w": 99,
+        "h": 98
       },
       "kind": "frame",
       "slice": {
@@ -2045,8 +2045,8 @@
       "floor_inset_pt": 2.5,
       "inner_shadow_pt": 4.5,
       "run": [
-        623,
-        220
+        64,
+        64
       ],
       "status": "not judged",
       "band_pt": [
@@ -2074,6 +2074,7 @@
           "layout": "buy_confirm/focus_trap_upright_phone",
           "how": "composed"
         },
+        "short": 64,
         "before": {
           "slice": {
             "left": 30,
@@ -2092,7 +2093,7 @@
             387
           ]
         },
-        "says": "made of 1160 x 447 px at 658 x 254: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1160 x 447 px at 99 x 98: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png",
       "asked_by": [
