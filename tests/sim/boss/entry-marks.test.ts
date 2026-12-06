@@ -74,10 +74,15 @@ describe('BossFight.entryMarks of a giant\'s Warcry Rally (T49; card G1)', () =>
       expect(calling(f)).toBe(true);
       expect(entryMarksOf(fight)).toEqual(first);
       expect(entryMarksStray(fight)).toBe(false);
+      // T50, the contract's sentence: no state holds marks whose end is the state's tick or behind it.
+      expect(entryMarksStray(fight, f.state.clock.tick)).toBe(false);
+      expect(f.state.clock.tick).toBeLessThan(first.endAt);
       stood += 1;
       tick(f);
     }
     expect(stood).toBe(first.endAt - first.from);
+    // T50: the key went in the step of the tick endAt itself, not a tick after it.
+    expect(f.state.clock.tick).toBe(first.endAt);
     // The helpers entered at the key's points, in its order.
     expect(f.calls.spawned.map((s) => s.pos)).toEqual(first.marks);
     // The marks are over: the key is deleted, not emptied.
