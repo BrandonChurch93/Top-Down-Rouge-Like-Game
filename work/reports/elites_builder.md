@@ -2,6 +2,27 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 44, for T53: the glyph's word on the real loop, held by a test (Dec 6, 2026, 9:19 AM MT)
+
+THE ROW: mine by my pick, the lead's yes of 9:11 AM MT ("YES, your pick (the real-loop test of the Witch's glyph and the Briar Snags at both views), on your own line until the landing").
+THE CODE SHA: agent/elites 96433acd6e3216146e2a70331b037f65980f59ae = the T52 hand-in 80df9fee, a report commit (b7cbc7b8), and ONE new file, tests/sim/enemies/elites/glyph-loop.test.ts (3 tests). No file of src/ is touched; no hash moves; MANIFEST not moved. This block's commit comes over it and changes this file alone.
+
+WHAT THE NEW FILE HOLDS (the real loop and the real modules, createSim and buildModules; the elite brought by the director's own hand, as field-cleared.test.ts rides):
+- the Elder Briar Witch's Hex-Cross Root Glyph lies with the word 'patch.cross' from the tick its tell began to the tick it is live, on a copy of the disc it slows in (the card's glyphAcross_L, halved), her own thing under no rule of the land; and on every tick of that ride no other hazard on the field says the word;
+- the word is in the state's hash while a glyph lies (in its tell and live): with 'patch' put in the glyph's mark the hash is another, put back it is the same;
+- the Alpha Dire Wolf's Briar Snag, laid by the land's rule, keeps 'patch', and nothing on his field says 'patch.cross'.
+It does NOT hold: that the page paints an X; which checkpoint of which recorded ride moves; a level's whole ride (each case rides to the glyph or the snag and stops).
+
+MEASURED alone, 9:11 to 9:18 AM:
+- the file alone on 96433acd's tree: 3 passed, 0 failed. THAT IT BITES: with the glyph's word put back to 'patch' in cards.ts (scratch, put back, tree clean): 2 failed (each "expected 'patch' to be 'patch.cross'"), 1 passed (the Wolf's).
+- on exactly 96433acd: tsc exit 0; tests/sim/enemies/elites at 0.75: 51 files, 2,553 passed, 0 failed, 1 skipped (29 s); at 1.00 (overlay put back): 51 files, 2,551 / 0 / 1 (29 s); the quick list: 245 files, 5,795 / 0 / 1 (270 s); npm run build exit 0.
+NOT RUN: the whole npm test, plan-values --check alone, the page check, the gate, judged --check, tests/capture; the new file on trial/t52's head (its imports are of files 80df9fee already read there).
+UNKNOWN: which level of land 2 the Witch's ride is and on which tick her glyph lies (the test finds them and prints neither).
+PICKS: none new.
+
+ALSO THIS HOUR: my own list on the joined head trial/t52 797e7172 (tree 810cb267), mailed to the lead at 9:10 AM: tsc 0; folder 50 files 2,550 / 0 / 1 at 0.75 and 2,548 / 0 / 1 at 1.00; quick list 245 files, 5,810 / 0 / 1 in 325 s (its first run was cut by my own 295 s wrapper with 244 files green and thrown away). One line to the mapper for his row O1762: the writer 7dc866b9 is in 80df9fee and in the joined head.
+Disk 5.1 GB free.
+
 ## THE T52 CUT, ELITES 43: the measures on exactly 80df9fee, and one ride of land 2 (Dec 6, 2026, 8:12 AM MT)
 
 THE HAND-IN: agent/elites 80df9fee6166461a379488471e9c8019c6d1f8ea, mailed to the lead at 8:07 AM under "T52 CUT". This block's commit comes after it and changes this file alone; the hand-in stays 80df9fee.
