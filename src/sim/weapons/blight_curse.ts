@@ -8,8 +8,8 @@
 // Area, Projectile count, Duration and pierce do nothing; a crit rolls for each strike.
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
-  addRot, aimable, animScale, beat, bossSteps, cycle, foes, hit, nearest, num, ownList, ownNumber, periodS, row,
-  rowHas, send, show, stepped,
+  addRot, aimable, animScale, beat, bossSteps, cycle, flash, foes, hit, nearest, num, ownList, ownNumber, periodS, row,
+  rowHas, send, stepped,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { settingFlag } from '../../data/index';
@@ -53,7 +53,7 @@ const NO_WIDTH = 0;
  * data in `r`.
  */
 function thread(f: Fire, n: number, from: Vec, to: Vec): void {
-  show(f, `${THREAD}${n}@${f.now}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH }, { from: f.now, until: f.now });
+  flash(f, `${THREAD}${n}@${f.now}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH });
 }
 
 /** One strike of a curse on a body: the hit, Rot, the curse's mark. */

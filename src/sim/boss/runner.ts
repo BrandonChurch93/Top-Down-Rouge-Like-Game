@@ -59,7 +59,7 @@ import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, runnerLand, runnerStrongerSpill } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
-import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BarrierWhat, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { sayMoment } from './beats';
@@ -150,6 +150,16 @@ function ofLandCardOrNull(data: SimData, land: number, ending: string): number |
 }
 
 /**
+ * T49: the contract's word for a disc of the wall (types.ts, BARRIER_WHATS: "'bramble', the Bramble Cutoff of
+ * the Runner's land (boss-cards/LA2-blackwood-weald.md l.166 to l.168)").
+ * PICK (LA2-blackwood-weald.md l.168 "they are solid to both riders while live" is the one wall a card of
+ * the plan makes of a Caltrop Spill, and the seam's answer of today names no word): a wall whose signature
+ * names none is a bramble. To undo: the signature says the word in its answer (RunnerSeams.spill, `what`)
+ * and the role says none of its own.
+ */
+const WALL_WHAT: BarrierWhat = 'bramble';
+
+/**
  * The wall of a Caltrop Spill its land's signature made neutral (RunnerSeams.spill; the bag's `solids`) is a
  * solid of the field from the tick its tell ends to its time (boss-cards/LA2-blackwood-weald.md l.168 "The
  * linked discs are R1's five rings ... they are solid to both riders while live, for `hart.bramble.life_s`"):
@@ -168,7 +178,7 @@ function raiseWall(state: State, ctx: Ctx, body: Enemy, own: RunnerOwn): void {
   const tick = state.clock.tick;
   for (const r of own.solids) {
     if (r.solid !== undefined || tick < r.from || tick >= r.until) continue;
-    const id = ctx.modules.field.raise?.(state, ctx, { shape: { kind: 'circle', x: r.x, y: r.y, r: r.r }, until: r.until, owner: 'boss', ownerId: body.id, passUntilClear: true });
+    const id = ctx.modules.field.raise?.(state, ctx, { shape: { kind: 'circle', x: r.x, y: r.y, r: r.r }, until: r.until, owner: 'boss', ownerId: body.id, passUntilClear: true, what: r.what ?? WALL_WHAT });
     if (id !== undefined) r.solid = id;
   }
 }
@@ -424,9 +434,10 @@ export type RunnerOwn = LoopOwn & BeatsOwn & {
   /**
    * The rings of a Caltrop Spill its signature made neutral and solid: where, from which tick, to which.
    * `solid` is the field's id of the barrier that makes the ring a solid (field.raise of CONTRACT 3), from
-   * the tick it is raised; absent before that tick and where the field has no such call.
+   * the tick it is raised; absent before that tick and where the field has no such call. `what` is the
+   * word its signature's answer named (RunnerSeams.spill); absent where it named none.
    */
-  solids: { x: number; y: number; r: number; from: Tick; until: Tick; solid?: number }[];
+  solids: { x: number; y: number; r: number; from: Tick; until: Tick; solid?: number; what?: BarrierWhat }[];
   /** True while it rides on open because its signature says it tips (RunnerSeams.tips). */
   tipped: boolean;
   /** True in a fight of the stronger form: the loop has the Cart Fishtail. */
@@ -515,9 +526,11 @@ export interface RunnerSeams extends BeatSeams {
    * A Caltrop Spill locks its rings (`tellS` is the tell they would have). An answer makes them neutral:
    * the role lays no hazard for them and no way-out check is run; from the tell's end they stand for
    * `solidS` seconds in the bag's `solids`, and for that time each is a barrier of the field (`raiseWall`):
-   * solid to the rider, to the Runner and to every body on the ground.
+   * solid to the rider, to the Runner and to every body on the ground. `what` is the contract's word for
+   * what the wall is (T49, BARRIER_WHATS), said in the ask of each disc's raise; an answer that names none
+   * leaves the role's own word (`WALL_WHAT`).
    */
-  spill?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, rings: { x: number; y: number; r: number }[], tellS: number): { neutral: true; solidS: number } | null;
+  spill?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, rings: { x: number; y: number; r: number }[], tellS: number): { neutral: true; solidS: number; what?: BarrierWhat } | null;
   /** How long a Caltrop Spill's patches lie in this land, in seconds; null for the kit's. */
   patchLifeS?(state: State, ctx: Ctx, fight: BossFight): number | null;
   /**
@@ -698,7 +711,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       own.aim = own.head;
       const from = tell(state, ctx, own, 'caltrop', tellS);
       const until = from + ctx.ticks(neutral.solidS);
-      for (const ring of rings) own.solids.push({ x: ring.x, y: ring.y, r: ring.r, from, until });
+      for (const ring of rings) own.solids.push({ x: ring.x, y: ring.y, r: ring.r, from, until, ...(neutral.what === undefined ? {} : { what: neutral.what }) });
       return;
     }
     // The way-out check (LR29; l.144): the rings lock together and are checked as one mark.
@@ -1235,7 +1248,21 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       const before = Math.max(0, (tick - own.from) / Math.max(1, own.until - own.from));
       own.knives.forEach((l, k) => {
         const hazard = state.hazards.find((h) => h.id === own.hazards[k]);
-        if (!hazard || hazard.phase === 'spent' || l.length <= 0) return;
+        if (!hazard || hazard.phase === 'spent') return;
+        // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): the knife's mouth, the place it left
+        // the Runner, is its line's first point (`startFlick`), written once, on the tick of the release, as
+        // a point of the hazard's own; and the way behind it, nought at the release and a tick's step more on
+        // each tick it is laid again. A knife a hit has spent is laid no more and keeps both as they stood.
+        // PICK (src/sim/contract/types.ts l.1129 to 1131, "nought at the release, and its maker adds each
+        // tick's step on the tick it lays the shot again", does not say whether a tick's own step is behind
+        // the shot on that tick; game-plan/ENEMIES-bosses.md l.156, "a shot covers its whole line in the
+        // card's strike time"): `flown` is the way to the near end of this tick's piece, where the knife
+        // stood as the tick began, so on the strike's last tick it is the line less the last step. The
+        // contract's builder's word of Dec 6, 2026, 1:41 AM MT: it stands. To undo: `share` in the place of
+        // `before`, the far end.
+        hazard.mouth ??= { x: l.x0 + 0, y: l.y0 + 0 };
+        hazard.flown = l.length * before + 0;
+        if (l.length <= 0) return;
         // Nothing of it hurts behind the line's start or beyond its end (BUILD-36; role.ts, flownPart).
         hazard.shape = flownPart(l, kit.flick.wideL, l.length * before, l.length * Math.min(1, share));
       });

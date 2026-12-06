@@ -394,6 +394,42 @@
   "t1_p3hooktell.png": {
    "over": 1.136,
    "say": "as t1_p3march.png: the one key whose head agrees (0.68) came at 1.14; the yardstick's box 1.187 as broad against the fit's 1.085."
+  },
+  "t1_p1sweeptell.png": {
+   "over": 1.111,
+   "say": "Cure 1 (the lead, Dec 5, 2026, 5:05 PM MT, on the trial's sheet of cure1-sheet.py: `YES, CUT IT, by code, no take, with your factors by the helms measure (1.111 for tells 1, 2 and 4, 1.088 for tell 3)`; `as they are, tell 1 stands a larger man than the guard beside him, at 100 percent without looking for it`). The measure is heads.json's boxes as they stood before this cut (the hand-in 696a8146): Phase I's middle helm is the median width and height over its 22 counted keys; a key's share is the root of its width share times its height share; this sheet's three keys (the sweep's tell 1, 2 and 4) stood 1.049, 1.111 and 1.148 over it, and the sheet is cut by the middle one. No picture is retaken: the same take is resized smaller by cut-keys.py and laid with its boots on the same ground point."
+  },
+  "t1_p1sweepmid.png": {
+   "over": 1.088,
+   "say": "As t1_p1sweeptell.png: this sheet's one key (the sweep's tell 3) stood 1.088 over Phase I's middle helm. The lead, 5:05 PM MT: `Tell 3s large boot stays a look row too: its helm is the eyes anchor, keep 1.088`."
+  },
+  "t1_p2bannertell.png": {
+   "over": 0.934,
+   "say": "Cure 2 (the lead, Dec 5, 2026, 8:29 PM MT, on the trial's sheets of cure2-game-sheet.py: `YES, YOUR PICK: cut larger the Banners tells 1, 3 and 4 ALONE. NOT tell 2, NOT the strike, NOT the ends of Phase I`; `in your pick row he keeps one size through the clip`). The measure is proof/helm-table.json as it stood before this cut (helm-table.py on heads.json's boxes, the hand-in 807b6289): this sheet's three keys, the Banner's tell 1, 3 and 4, stood with their helm at 0.945, 0.934 and 0.922 of the guard's of Phase II (the root of the width's share times the height's share), and the sheet is cut over the middle one, UNDER one, so the keys come LARGER. No picture is retaken: the same take is resized by cut-keys.py in one resize and laid with its boots on the same ground point."
+  },
+  "t1_p2thrusttell.png": {
+   "keys": {
+    "p2-v2-tell-3": 1.101
+   },
+   "say": "The lead, Dec 6, 2026, 3:17 AM MT, on the stills of the four single keys beside the guard (singles-sheet.py): `measure the BODY beside the helm ... Where the body is over the guard's by a like share (1.05 or more), the whole key was drawn larger: cut it by code to the guard's helm`. body-table.py (proof/body-table.json, read before this cut): the body of p2-v2-tell-3 stood 1.09 over the guard's (its front boot 1.064, its cloak's clasp 1.116). The key ALONE is cut, by the helm's factor against the guard of Phase II as proof/helm-table.json held it before this cut (1.101); the sheet's other keys stay."
+  },
+  "t2_p2piketell.png": {
+   "keys": {
+    "p2-v3-tell-1": 1.086, "p2-v3-tell-2": 1.057
+   },
+   "say": "The lead, Dec 6, 2026, 3:17 AM MT, on the stills of the four single keys beside the guard (singles-sheet.py): `measure the BODY beside the helm ... Where the body is over the guard's by a like share (1.05 or more), the whole key was drawn larger: cut it by code to the guard's helm`. body-table.py (proof/body-table.json, read before this cut): the body of p2-v3-tell-1 stood 1.122 over the guard's (its front boot 1.073, its cloak's clasp 1.173). The key is cut by the helm's factor against the guard of Phase II as proof/helm-table.json held it before this cut (1.086). p2-v3-tell-2, the key after it (my pick of Dec 6, 2026, 4:21 AM MT in the T51 hand-in; the lead, 4:23 AM MT: `yes, cut by code by its body's factor in T52`): its head is turned and the helm's table holds no factor of it; the same body's table read it 1.057 over the guard's (its front boot 1.036, its cloak's clasp 1.078), over the lead's line, and after the two keys about it were cut it read the largest of its clip: it is cut by its BODY's factor (1.057). The sheet's other keys stay."
+  },
+  "t2_p2pike.png": {
+   "keys": {
+    "p2-v3-strike-1": 1.081
+   },
+   "say": "The lead, Dec 6, 2026, 3:17 AM MT, on the stills of the four single keys beside the guard (singles-sheet.py): `measure the BODY beside the helm ... Where the body is over the guard's by a like share (1.05 or more), the whole key was drawn larger: cut it by code to the guard's helm`. body-table.py (proof/body-table.json, read before this cut): the body of p2-v3-strike-1 stood 1.094 over the guard's (its front boot 1.073, its cloak's clasp 1.116). The key ALONE is cut, by the helm's factor against the guard of Phase II as proof/helm-table.json held it before this cut (1.081); the sheet's other keys stay."
+  },
+  "t1_p3thrust.png": {
+   "keys": {
+    "p3-v2-rec-1": 1.102
+   },
+   "say": "The lead, Dec 6, 2026, 3:17 AM MT, on the stills of the four single keys beside the guard (singles-sheet.py): `I see p3-v2-rec-1's bare head plainly larger than his guard's`; `p3-v2-rec-1 is cut smaller by code to the guard's helm, no take`. The key ALONE is cut, by the head's factor against the guard of Phase III as proof/helm-table.json held it before this cut (1.102); the sheet's other key stays."
   }
  },
  "stanceSay": "named where one boot alone shows or stands on the line (the other leg is folded under him or thrown up): from the planted boot's outer column to the forward knee's or the lifted boot's, so that his hips stand over the anchor as in the keys beside it",
@@ -412,6 +448,13 @@
   ]
  },
  "ground": {},
+ "mirrored": {
+  "say": "Keys turned left for right about the foot's column by cut-keys.py once they are laid on the canvas, no take (the lead, Dec 5, 2026, 2:04 PM MT: in the Banner's clip of Phase II the halberd changed sides from key to key, right, left, right, right, left, `a pop a player meets in every Banner, so it IS cured, cheapest first: ... MIRRORED by script in the clip, no take (the game mirrors every body for its facing already, so a mirrored light is no new fault)`; and of 2:23 PM MT on the trial's sheet (mirror-sheet.py): `the mirror is the lesser fault`). Mirrored, the halberd stands on our right and the banner on our left through the clip's six keys. What it costs, rows of the Phase 3 look list and no cure now: his face turns away in these two keys, and their light falls from the other side than it was painted. The two were told apart from tells 1, 3 and 4 and the recovery by eye on the sheet; no script finds a halberd's side.",
+  "keys": [
+   "p2-v6-tell-2",
+   "p2-v6-strike-1"
+  ]
+ },
  "thrown": {
   "say": "Takes that are no key since the heads were asked anew (the nine thrown before stand in RECIPE.md's table); the files lie in original/ untouched.",
   "t3_p3rest.png": "the first take (passed-in/p3-rest.png, words alone asked the walk's head): the head came smaller by a part only, still broader than the bound",

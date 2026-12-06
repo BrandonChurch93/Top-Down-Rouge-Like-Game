@@ -63,6 +63,7 @@
 //   --tell                 with --play: the card's stills stop at the release (a part with no key of the strike)
 //   --cell 2.4             with --play: the least width of a still in L (a strike that reaches past the page's cell)
 //   --clips walk,idle      with --play: only those of its clips (walk, card, death, hit, arrival, idle); all where none
+//   --tick walk,burst      with --play: those clips are stilled at every tick; `burst` is the clip of a body that bursts (its walk at the burst gait's rate)
 //                          is given. For a part whose other clips are not cut yet (an elite's first sheet of the walk)
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
@@ -121,6 +122,7 @@ const frozen = [];
 const rims = [];
 const plays = [];
 const floorStills = [];
+const floorOver = [];
 const probes = [];
 const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
 
@@ -167,6 +169,25 @@ try {
       const solids = await page.evaluate(() => window.bodiesDev.solids());
       const file = `${OUT}/floor-${painted ? 'painted-' : ''}${name}.${STILL_KIND}`;
       floorStills.push({ file, window: name, width, height, capRow: row, tick: cam.tick, enemies: cam.enemies, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, solids: solids.solids, solidsTick: solids.tick, sha256: save(file, url) });
+      // THE SAME TICK WITH THE PICTURE'S VIEW OVER A SOLID (the lead, Dec 6, 2026, 1:59 AM MT): of each class of solid the
+      // level holds, the one nearest the rider, uncleared, with the view's middle on its middle. The rules' state is not
+      // moved (bodiesDev.viewOver shows a copy). The outline's judge walks every body round the solids of these stills;
+      // the cuts and the whole floor's sweep stay on the still above. Listed apart (`over`), so no reader of `stills` moves.
+      if (painted) {
+        const near = {};
+        const open = solids.solids.filter((o) => !o.cleared);
+        const from = (o) => Math.hypot(o.px.x - solids.rider.px, o.px.y - solids.rider.py);
+        for (const o of open) if (near[o.class] === undefined || from(o) < from(near[o.class]) || (from(o) === from(near[o.class]) && o.id < near[o.class].id)) near[o.class] = o;
+        for (const cls of Object.keys(near).sort()) {
+          const set = await page.evaluate((id) => window.bodiesDev.viewOver(id), near[cls].id);
+          const url2 = await page.evaluate(() => window.bodiesDev.png(0));
+          const there = await page.evaluate(() => window.bodiesDev.solids());
+          const file2 = `${OUT}/floor-painted-${name}-over-${cls}.${STILL_KIND}`;
+          floorOver.push({ file: file2, window: name, width, height, capRow: row, tick: there.tick, of: file, over: set, rider: there.rider, enemies: cam.enemies, pxPerL: there.pxPerL, zoom: cam.zoom, solids: there.solids, solidsTick: there.tick, sha256: save(file2, url2) });
+          console.log(`bodies still: ${name}: the same tick with the view over ${cls} ${set.id}, ${set.fromRiderL.toFixed(2)} L from the rider, ${there.solids.filter((o) => Math.abs(o.px.x - width / 2) < width / 2 && Math.abs(o.px.y - height / 2) < height / 2).length} solids with their middle in the still`);
+        }
+        await page.evaluate(() => window.bodiesDev.viewOver(null));
+      }
       console.log(`bodies still: ${name}: the level's floor at tick ${cam.tick}, ${cam.enemies} bodies, ${solids.solids.length} solids of the rules, ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
       if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
       await context.close();
@@ -183,11 +204,15 @@ try {
       const b = (await page.evaluate(() => window.bodiesDev.bodies)).find((x) => x.part === a.part);
       if (!b) throw new Error(`--play: "${a.part}" is no painted body`);
       const win = { widthPx: width, heightPx: height, capRow: row };
-      const steps = (total) => Array.from({ length: Math.ceil(total / every) }, (_, i) => i * every);
+      // --tick walk,burst: those clips are stilled at every tick (a gait judged tick by tick), the others every --every
+      const byTick = typeof a.tick === 'string' ? a.tick.split(',') : [];
+      const steps = (total, clip) => { const e = byTick.includes(clip) ? 1 : every; return Array.from({ length: Math.ceil(total / e) }, (_, i) => i * e); };
       const card = b.hook.tell + b.hook.strike + b.hook.recovery;
       const snap = [b.hook.tell - 2, b.hook.tell - 1, b.hook.tell, b.hook.tell + 1];
       const CLIPS = {
-        walk: [...steps(b.clips.move), b.clips.move].map((t) => ({ walk: t })),
+        walk: [...steps(b.clips.move, 'walk'), b.clips.move].map((t) => ({ walk: t })),
+        // a body that bursts (the Camp Looter's Sprint): its walk's keys at the burst gait's rate, one turn and its first key again
+        ...(b.clips.burst > 0 ? { burst: [...steps(b.clips.burst, 'burst'), b.clips.burst].map((t) => ({ burst: t })) } : {}),
         // --tell: the card's stills stop at the release (a body whose part holds no key of the strike: the Siege
         // Sapper, whose body is gone at the blast; tests/world/bodies/keys.test.ts, BLAST_OWED)
         card: [...new Set(a.tell === true ? [...steps(b.hook.tell), b.hook.tell - 2, b.hook.tell - 1] : [...steps(card), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),
@@ -482,7 +507,7 @@ try {
   }
   const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
   if (typeof a.probe === 'string') writeFileSync(at(`${OUT}/PROBE.json`), JSON.stringify({ browser: version, drawing, seed, rider: RIDER, keptAlive: MEET, seconds: probes }, null, 2) + '\n');
-  else if (a.floor !== undefined) writeFileSync(at(`${OUT}/FLOOR${a.floor === 'painted' ? '-PAINTED' : ''}.json`), JSON.stringify({ browser: version, drawing, seed, painted: a.floor === 'painted', stills: floorStills }, null, 2) + '\n');
+  else if (a.floor !== undefined) writeFileSync(at(`${OUT}/FLOOR${a.floor === 'painted' ? '-PAINTED' : ''}.json`), JSON.stringify({ browser: version, drawing, seed, painted: a.floor === 'painted', stills: floorStills, over: floorOver }, null, 2) + '\n');
   else if (typeof a.play === 'string') writeFileSync(at(`${OUT}/PLAY.json`), JSON.stringify({ browser: version, drawing, seed, part: a.part, every: typeof a.every === 'string' ? Number(a.every) : 3, floors: `${a.play}/floors.json`, packPxPerL: pack.pxPerL, stills: plays }, null, 2) + '\n');
   else if (typeof a.rim === 'string') writeFileSync(at(`${OUT}/RIM.json`), JSON.stringify({ browser: version, drawing, thin: String(a.thin), floors: `${a.rim}/floors.json`, packPxPerL: pack.pxPerL, stills: rims }, null, 2) + '\n');
   else if (typeof a.frozen === 'string') writeFileSync(at(`${OUT}/FROZEN.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.frozen), packPxPerL: pack.pxPerL, stills: frozen }, null, 2) + '\n');

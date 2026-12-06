@@ -65,7 +65,7 @@ import type { AnyShape, DataId, Enemy, InputBody, SimEvent, Vec } from '../../..
 import { bodyDef, bodyId } from '../../../src/sim/enemies/index';
 import { burstOf, playOf } from '../../../src/sim/enemies/plunderer';
 import { PICKUP } from '../../../src/sim/field/index';
-import { inCircle } from '../../../src/sim/weapons/frame';
+import { wayForward, inCircle } from '../../../src/sim/weapons/frame';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { planWord } from '../../../src/sim/weapons/plan_words';
 import { factsOf } from '../../../src/sim/weapons/recipes';
@@ -254,14 +254,19 @@ function ride(b: Behaviour, lay: Lay | null, at: number, end: number | null, ste
   const rider = state.rider.pos;
   // The body's health is its own times the rider's full health (the spawn's own scale): a case asks what a control
   // does, not who lives, and no tick of a weapon's row fells such a body; it is made whole before every step besides.
-  const e = put(m, b.body, { x: rider.x + (state.rider.facing * state.view.w) / bed.near, y: rider.y }, state.rider.maxHp);
+  // His way forward as the weapons read it (frame.ts, wayForward: the direction last ridden, to the right at a
+  // run's start; GAME-PLAN-systems.md l.92): the body is put ahead of him on it. The side his picture shows is
+  // the picture's and is not read to lay the bed.
+  const way = wayForward(state);
+  const near = state.view.w / bed.near;
+  const e = put(m, b.body, { x: rider.x + way.x * near, y: rider.y + way.y * near }, state.rider.maxHp);
   if (bed.second) {
     // The bed of two: the first body of the land's roster, as far behind the rider.
     const roster = m.sim.data.tables.rosters.find((r) => r.number === b.land)!;
-    put(m, bodyId(m.sim.data, roster.code, roster.bodies[NONE]!.name), { x: rider.x - (state.rider.facing * state.view.w) / bed.near, y: rider.y }, state.rider.maxHp);
+    put(m, bodyId(m.sim.data, roster.code, roster.bodies[NONE]!.name), { x: rider.x - way.x * near, y: rider.y - way.y * near }, state.rider.maxHp);
   }
   // The rider's one input, where he rides: straight along the line the body was put on, at full tilt.
-  const steer: InputBody[] = bed.way === STANDS ? [] : [{ type: 'steer', x: state.rider.facing * bed.way * STEER_GRID, y: NONE }];
+  const steer: InputBody[] = bed.way === STANDS ? [] : [{ type: 'steer', x: way.x * bed.way * STEER_GRID, y: way.y * bed.way * STEER_GRID + NONE }];
   const out: Ride = {
     rider: { x: rider.x, y: rider.y }, facing: state.rider.facing, radius: e.radius, role: e.role, hpClass: e.hpClass,
     graceN: ctx.ticks(settingNumber('arrival_grace_s')), frames: [], at: -1, iced: -1, size: null, from: null, threw: null, stride: NONE, hashed: true, clear: A_TICK,

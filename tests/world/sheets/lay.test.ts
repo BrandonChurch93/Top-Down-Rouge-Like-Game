@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { LAYERS, MAX_SIDE, PAD, PLAN_SIDE, ROOT, setOf } from '../../../pipeline/art/pack.mjs';
-import { together } from '../../../pipeline/art/lib/image.mjs';
+import { LAYS, layBy, tightest, together } from '../../../pipeline/art/lib/image.mjs';
 import { settingNumber } from '../../../src/data/index';
 import { PACKS } from '../../../src/world/sheets/load';
 import { groupOfPart, overSide, type PackJson } from '../../../src/world/sheets/pack';
@@ -149,5 +149,89 @@ describe('the lay of the sheets: 2048 px a side, a key\'s layers on one sheet, a
     expect(again.map((s) => [...s.at].sort())).toEqual(sheets.map((s) => [...s.at].sort()));
     // a set that no sheet holds is named
     expect(() => together([{ key: 'a/big', w: 600, h: 10, kind: 'a', set: 'a/big' }], PAD, 512)).toThrow(/over 512 a side/);
+  });
+});
+
+// THE TIGHTER LAY (the lead's word of Dec 6, 2026, 5:09 AM MT, on the sheets builder's pick of 5:05 AM: "the
+// tighter lay of your own sheets, the same pixels"). A sheet's frames were laid ONE way (the tallest first, the
+// lowest free rectangle and then the leftmost). Now a sheet is laid by every order and every placing rule of
+// LAYS at every width of a power of two, and the fewest pixels are kept. Every frame keeps its size and its
+// sheet: no picture is made smaller, only the empty rows go.
+type Laid = { width: number; height: number; at: Map<string, [number, number]>; by?: string };
+/** A list of frames of many sizes, made from a seed by whole-number steps (no Math.random): the same list every run. */
+function made(count: number, seed: number): { key: string; w: number; h: number; kind: string; set: string }[] {
+  let n = seed;
+  const next = (most: number): number => { n = (n * 1103515245 + 12345) % 2147483648; return n % most; };
+  return Array.from({ length: count }, (_, i) => {
+    const key = `m/f${String(i).padStart(3, '0')}`;
+    return { key, w: 12 + next(140), h: 12 + next(180), kind: 'm', set: key };
+  });
+}
+const pixels = (s: { width: number; height: number }): number => s.width * s.height;
+const widthsOf = (max: number): number[] => { const w: number[] = []; for (let x = max; x >= 64; x /= 2) w.push(x); return w; };
+
+describe('the tighter lay: a sheet is laid by every way of LAYS and the fewest pixels are kept', () => {
+  it('names its ways, the old way first, and keeps the fewest pixels of all of them at every width of a power of two', () => {
+    expect(LAYS[0]).toBe('height/low');
+    expect(new Set(LAYS).size).toBe(LAYS.length);
+    expect(LAYS.length).toBeGreaterThan(1);
+    let tighter = 0;
+    for (const seed of [20261202, 20261203, 20261204]) {
+      const items = made(200, seed);
+      const best = tightest(items, PAD, MAX_SIDE) as Laid;
+      const old = layBy(items, PAD, MAX_SIDE, MAX_SIDE, LAYS[0]) as Laid | null;
+      for (const width of widthsOf(MAX_SIDE)) for (const by of LAYS) {
+        const one = layBy(items, PAD, width, MAX_SIDE, by) as Laid | null;
+        if (one) expect(pixels(best), `seed ${seed}: ${by} at ${width}`).toBeLessThanOrEqual(pixels(one));
+      }
+      if (old && pixels(best) < pixels(old)) tighter += 1;
+      // every frame placed once, inside its sheet with its border, and no two borders over each other
+      const size = new Map(items.map((it) => [it.key, it]));
+      expect(best.at.size).toBe(items.length);
+      const boxes = [...best.at].map(([key, [x, y]]) => ({ key, x: x - PAD, y: y - PAD, w: size.get(key)!.w + 2 * PAD, h: size.get(key)!.h + 2 * PAD }));
+      for (const b of boxes) expect(b.x >= 0 && b.y >= 0 && b.x + b.w <= best.width && b.y + b.h <= best.height, b.key).toBe(true);
+      for (let a = 0; a < boxes.length; a++) for (let b = a + 1; b < boxes.length; b++) {
+        const p = boxes[a]!, q = boxes[b]!;
+        expect(p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h, `${p.key} over ${q.key}`).toBe(false);
+      }
+      // the same frames handed in another order land in the same places
+      const again = tightest([...items].reverse(), PAD, MAX_SIDE) as Laid;
+      expect([...again.at].sort()).toEqual([...best.at].sort());
+      expect([again.width, again.height]).toEqual([best.width, best.height]);
+    }
+    // the ways are not all one: on these lists another way beats the old one at least once
+    expect(tighter).toBeGreaterThan(0);
+  });
+
+  it('is what `together` lays: each of its sheets is the tightest lay of the frames it holds', () => {
+    const items = made(260, 20261202);
+    const size = new Map(items.map((it) => [it.key, it]));
+    const sheets = together(items, PAD, 512) as Laid[];
+    expect(sheets.length).toBeGreaterThan(1);
+    for (const s of sheets) {
+      const best = tightest([...s.at.keys()].map((key) => size.get(key)!), PAD, 512) as Laid;
+      expect([s.width, s.height]).toEqual([best.width, best.height]);
+      expect([...s.at].sort()).toEqual([...best.at].sort());
+    }
+  });
+
+  it('holds on the packed files: no sheet of the game\'s packs can be laid in fewer pixels by any way of LAYS', () => {
+    const sizes = new Map<string, string>();
+    for (const json of packs) for (const s of json.sheets) sizes.set(`${json.pack}\n${s.width}x${s.height}`, json.pack);
+    const ofOther = (pack: string, width: number, height: number): boolean => packs.some((o) => o.pack !== pack && sizes.has(`${o.pack}\n${width}x${height}`));
+    const loose: string[] = [];
+    for (const json of packs) {
+      const on = json.sheets.map(() => [] as { key: string; w: number; h: number }[]);
+      for (const [key, f] of Object.entries(json.frames)) on[f.sheet]!.push({ key, w: f.w, h: f.h });
+      json.sheets.forEach((s, i) => {
+        if (on[i]!.length < 2) return; // a picture alone is its own sheet: nothing to lay
+        const best = tightest(on[i]!, PAD, MAX_SIDE) as Laid;
+        // TOLD BY ITS SIZE (`told` of pack.mjs): a sheet may stand a clear row taller for each size another pack holds
+        let height = best.height;
+        while (ofOther(json.pack, best.width, height) && height < MAX_SIDE) height += 1;
+        if (s.width * s.height > best.width * height) loose.push(`${json.pack}-${i}: ${s.width}x${s.height}, and ${best.by} lays it ${best.width}x${height}: ${(s.width * s.height - best.width * height) * 4} B`);
+      });
+    }
+    expect(loose).toEqual([]);
   });
 });

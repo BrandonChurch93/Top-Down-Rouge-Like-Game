@@ -612,10 +612,120 @@
         17
       ],
       "status": "not judged",
+      "words": {
+        "lines": 1,
+        "name": [
+          51,
+          9,
+          52,
+          62.5
+        ],
+        "kind": [
+          224,
+          90.5,
+          224,
+          4.5
+        ],
+        "studs": [
+          [
+            20,
+            22,
+            20,
+            19
+          ],
+          [
+            673,
+            22,
+            20,
+            18
+          ],
+          [
+            21,
+            114,
+            20,
+            19
+          ],
+          [
+            674,
+            113,
+            19,
+            19
+          ]
+        ],
+        "taller": "banner.danger.tall"
+      },
       "from": "assets-src/ui-kit/original/redraw/banner.danger.plate.png",
       "asked_by": [
         "boss_warning",
         "teach_captions"
+      ],
+      "hold": "run"
+    },
+    "banner.danger.tall": {
+      "file": "kit/banner.danger.tall.png",
+      "size": [
+        715,
+        240
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 715,
+        "h": 240
+      },
+      "kind": "plate",
+      "caps": [
+        270,
+        77
+      ],
+      "status": "not approved",
+      "bound": "KIT 47. THE TWO-LINE WARNING PLATE: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 5, 2026, 7:55 PM MT: \"on a bosss warning banner ... a long name fitted on one line is set small ... a taller plate of the same family for each of the two files, made by the kits own composer from the KEPT plates pieces (corners, studs, edges, the red field), no new painting if the pieces allow it\"; his ruling of 8:26 PM MT after his look at the sheet: \"the taller plate reads as one plate, no seam or band seen in its middle ... (a) YES one taller picture of 240 px for the four windows; (b) YES banner.danger.tall, bound like the kept plate\"). No tool's take and nothing generated, painted or stretched: the kept plate `banner.danger` (its `take` here, the kit's own picture under original/, which stays as it came) with 87 rows of its own middle laid in by assets-src/ui-kit/tall/make.py, walked down and up so that no seam is cut; every row of it is a row of the kept plate, every column keeps its place, so its caps are the kept plate's (held by the make). No layout names it: the screens' painter lays it in the place of `banner.danger` where a boss's name takes two lines, at the one-line plate's own scale, so frame and studs are alike px for px (pipeline/art/ui_kit.mjs `LAID_BY_CODE`; the one-line plate's `words` name it, `taller`). The rooms of its words and of the one-line plate's stand in assets-src/ui-kit/tall/words.json.",
+      "take": "original/redraw/banner.danger.plate.png",
+      "words": {
+        "lines": 2,
+        "name": [
+          51,
+          9,
+          52,
+          68
+        ],
+        "kind": [
+          224,
+          172,
+          224,
+          4
+        ],
+        "studs": [
+          [
+            20,
+            22,
+            20,
+            19
+          ],
+          [
+            673,
+            22,
+            20,
+            18
+          ],
+          [
+            21,
+            201,
+            20,
+            19
+          ],
+          [
+            674,
+            200,
+            19,
+            19
+          ]
+        ]
+      },
+      "from": "assets-src/ui-kit/original/redraw/banner.danger.plate.png",
+      "asked_by": [],
+      "awaited_by": [
+        "boss_warning"
       ],
       "hold": "run"
     },
@@ -869,6 +979,7 @@
         29
       ],
       "status": "not approved",
+      "words_tall": 2,
       "rim": "kit/bar.escape.track.rim.png",
       "well_under": "kit/bar.escape.track.well.under.png",
       "under": 2,
@@ -1366,6 +1477,13 @@
         84
       ],
       "status": "not judged",
+      "face": [
+        85,
+        39,
+        85,
+        36
+      ],
+      "face_air": 0.25,
       "from": "assets-src/ui-kit/original/redraw/button.gold.normal.png",
       "asked_by": [
         "chest",
@@ -1516,6 +1634,13 @@
         61
       ],
       "status": "not judged",
+      "face": [
+        58,
+        14,
+        58,
+        19
+      ],
+      "face_air": 0.25,
       "from": "assets-src/ui-kit/original/redraw/button.iron.normal.png",
       "asked_by": [
         "victory",
@@ -1744,6 +1869,13 @@
         61
       ],
       "status": "not judged",
+      "face": [
+        58,
+        14,
+        58,
+        19
+      ],
+      "face_air": 0.25,
       "from": "assets-src/ui-kit/original/redraw/button.iron.normal.png",
       "copy_of": "button.iron",
       "asked_by": [
@@ -1893,14 +2025,14 @@
     "card.frame.dark": {
       "file": "kit/card.frame.dark.png",
       "size": [
-        658,
-        254
+        99,
+        98
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 658,
-        "h": 254
+        "w": 99,
+        "h": 98
       },
       "kind": "frame",
       "slice": {
@@ -1914,8 +2046,8 @@
       "floor_inset_pt": 2.5,
       "inner_shadow_pt": 4.5,
       "run": [
-        623,
-        220
+        64,
+        64
       ],
       "status": "not judged",
       "band_pt": [
@@ -1943,6 +2075,7 @@
           "layout": "buy_confirm/focus_trap_upright_phone",
           "how": "composed"
         },
+        "short": 64,
         "before": {
           "slice": {
             "left": 30,
@@ -1961,7 +2094,7 @@
             387
           ]
         },
-        "says": "made of 1160 x 447 px at 658 x 254: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1160 x 447 px at 99 x 98: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png",
       "asked_by": [
@@ -1972,14 +2105,14 @@
     "card.frame.default": {
       "file": "kit/card.frame.default.png",
       "size": [
-        1075,
-        374
+        146,
+        127
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1075,
-        "h": 374
+        "w": 146,
+        "h": 127
       },
       "kind": "frame",
       "slice": {
@@ -1993,8 +2126,8 @@
       "floor_inset_pt": 3.3,
       "inner_shadow_pt": 9.9,
       "run": [
-        993,
-        311
+        64,
+        64
       ],
       "status": "not judged",
       "band_pt": [
@@ -2010,6 +2143,39 @@
         17
       ],
       "band_from": "picture",
+      "trimmed": {
+        "from": [
+          1075,
+          374
+        ],
+        "of": "assets-src/ui-kit/original/redraw/card.frame.default.frame.png",
+        "scale": 1.7058666666666666,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "banish_confirm/banish_carried_computer",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "slice": {
+            "left": 43,
+            "top": 30,
+            "right": 39,
+            "bottom": 33
+          },
+          "band_px": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "run": [
+            993,
+            311
+          ]
+        },
+        "says": "made of 1075 x 374 px at 146 x 127: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/card.frame.default.frame.png",
       "asked_by": [
         "level_up"
@@ -2019,13 +2185,13 @@
     "card.frame.evolved": {
       "file": "kit/card.frame.evolved.webp",
       "size": [
-        1297,
+        410,
         382
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1297,
+        "w": 410,
         "h": 382
       },
       "kind": "frame",
@@ -2040,7 +2206,7 @@
       "floor_inset_pt": 4.4,
       "inner_shadow_pt": 9.9,
       "run": [
-        951,
+        64,
         36
       ],
       "status": "fault",
@@ -2069,6 +2235,7 @@
           "layout": "evolution/evolution_m3_upright_phone",
           "how": "composed"
         },
+        "short": 64,
         "before": {
           "slice": {
             "left": 273,
@@ -2087,7 +2254,7 @@
             56
           ]
         },
-        "says": "made of 2046 x 602 px at 1297 x 382: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 2046 x 602 px at 410 x 382: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/card.frame.evolved.frame_t5.webp",
       "asked_by": [
@@ -2099,14 +2266,14 @@
     "card.frame.gold": {
       "file": "kit/card.frame.gold.png",
       "size": [
-        941,
-        420
+        126,
+        124
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 941,
-        "h": 420
+        "w": 126,
+        "h": 124
       },
       "kind": "frame",
       "slice": {
@@ -2120,8 +2287,8 @@
       "floor_inset_pt": 3.6,
       "inner_shadow_pt": 8.1,
       "run": [
-        879,
-        361
+        64,
+        64
       ],
       "status": "not judged",
       "band_pt": [
@@ -2149,6 +2316,7 @@
           "layout": "evolve_fuse_choice/choice_one_evolution_upright_phone",
           "how": "composed"
         },
+        "short": 64,
         "before": {
           "slice": {
             "left": 39,
@@ -2167,7 +2335,7 @@
             456
           ]
         },
-        "says": "made of 1191 x 531 px at 941 x 420: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1191 x 531 px at 126 x 124: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/card.frame.gold.frame.png",
       "asked_by": [
@@ -2216,14 +2384,14 @@
     "chest.front.open": {
       "file": "kit/chest.front.open.png",
       "size": [
-        653,
-        539
+        816,
+        674
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 653,
-        "h": 539
+        "w": 816,
+        "h": 674
       },
       "kind": "piece",
       "status": "not approved",
@@ -2235,14 +2403,14 @@
           906
         ],
         "of": "assets-src/ui-kit/pieces/chest.front.open.png",
-        "scale": 0.5938189845474614,
+        "scale": 0.7428256070640177,
         "widest": {
           "window": "3840 x 2160",
-          "layout": "chest/chest_summary_one_computer",
+          "layout": "chest/chest_burst_computer",
           "how": "composed"
         },
         "before": {},
-        "says": "made of 1098 x 906 px at 653 x 539: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1098 x 906 px at 816 x 674: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/takes/chest_open_t1.png",
       "asked_by": [],
@@ -2707,6 +2875,18 @@
         41
       ],
       "status": "not judged",
+      "face": [
+        77,
+        34,
+        76,
+        35
+      ],
+      "band": [
+        77,
+        34,
+        1237,
+        171
+      ],
       "from": "assets-src/ui-kit/original/redraw/header.plate.plate.png",
       "asked_by": [
         "level_up",
@@ -3110,18 +3290,18 @@
     "icon.chevrons.danger": {
       "file": "kit/icon.chevrons.danger.png",
       "size": [
-        128,
-        96
+        134,
+        102
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 128,
-        "h": 96
+        "w": 134,
+        "h": 102
       },
       "kind": "piece",
       "status": "not approved",
-      "bound": "KIT 42. THE ATTACK-ENTRY CHEVRONS' PICTURE: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 5, 2026, 12:32 PM MT: \"the attack-entry chevrons at the windows border (BALANCE-feel.md l.127, pulsing danger-coloured chevrons) are to be drawn from the kits icon.chevrons, the double chevron, in the styles danger colour ... with a dark edge and no box; my pick of his WAY 2. The painter inks only register rows with ink true and icon.chevrons is not one. YOURS: the row he needs, your pick how (the row made inkable, or a danger row of its own with the dark edge painted in), a working look, NOT APPROVED; and the cut large enough for the largest place it is drawn\"). PICK: a row of its own with the dark edge painted in: an inked row is one colour, so its edge would be the painter's to draw by code, and the kit's own light and shade would be lost. No tool's take, nothing generated: the kit's own picture of the double chevron (the row `icon.chevrons`) drawn anew by pieces/make.py (`restyled`) at twice its size, its face in the colour of the style `fill_of` names (src/data/ui/styles.json, `treatments`, read by name at the making) in the picture's own light and shade, its own dark edge as wide again outside the shape, on a clear ground with a margin of whole px for the wider edge. It points right, as icon.chevrons does. Laid by the binder's code on the screens of live play (pipeline/art/ui_kit.mjs `LAID_BY_CODE`); no layout names it.",
+      "bound": "KIT 42. THE ATTACK-ENTRY CHEVRONS' PICTURE: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 5, 2026, 12:32 PM MT: \"the attack-entry chevrons at the windows border (BALANCE-feel.md l.127, pulsing danger-coloured chevrons) are to be drawn from the kits icon.chevrons, the double chevron, in the styles danger colour ... with a dark edge and no box; my pick of his WAY 2. The painter inks only register rows with ink true and icon.chevrons is not one. YOURS: the row he needs, your pick how (the row made inkable, or a danger row of its own with the dark edge painted in), a working look, NOT APPROVED; and the cut large enough for the largest place it is drawn\"). PICK: a row of its own with the dark edge painted in: an inked row is one colour, so its edge would be the painter's to draw by code, and the kit's own light and shade would be lost. No tool's take, nothing generated: the kit's own picture of the double chevron (the row `icon.chevrons`) drawn anew by pieces/make.py (`restyled`) at twice its size, its face in the colour of the style `fill_of` names (src/data/ui/styles.json, `treatments`, read by name at the making) in the picture's own light and shade, its own dark edge wider outside the shape (KIT 42: as wide again; KIT 44: twice as wide again, below), on a clear ground with a margin of whole px for the wider edge. It points right, as icon.chevrons does. Laid by the binder's code on the screens of live play (pipeline/art/ui_kit.mjs `LAID_BY_CODE`); no layout names it. KIT 44, THE EDGE HALF AGAIN AS WIDE (the lead's ruling of Dec 5, 2026, 2:37 PM MT, on the sheet of KIT 43, the chevrons on a danger mark of their own colour, where the face and the mark's fill part by the dark edge alone: \"RULED: (a), your pick, the dark edge half again as wide; my working pick (b) is CHANGED ... (c) gains nothing over (a); (d) reads at 96 px and stays thin at 56 px, not taken. YOUR QUESTION: YES, the face stays the styles danger colour under all three palettes\"): the edge inside the shape stays the picture's own and the edge outside it is twice that (pieces/make.py, the row's word `edge`); the face is the same px as before, and the cut grows by the wider margin alone.",
       "take": "original/redraw/mark.chevron.mark.png",
       "fill_of": "danger",
       "from": "assets-src/ui-kit/original/redraw/mark.chevron.mark.png",
@@ -3343,7 +3523,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.fire": {
       "file": "kit/icon.element.fire.png",
@@ -3363,7 +3547,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.frost": {
       "file": "kit/icon.element.frost.png",
@@ -3383,7 +3571,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.holy": {
       "file": "kit/icon.element.holy.png",
@@ -3403,7 +3595,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.steel": {
       "file": "kit/icon.element.steel.png",
@@ -3423,7 +3619,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.element.storm": {
       "file": "kit/icon.element.storm.png",
@@ -3443,7 +3643,11 @@
       "asked_by": [
         "stable"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "victory",
+        "defeat"
+      ],
+      "hold": "over"
     },
     "icon.gate": {
       "file": "kit/icon.gate.png",
@@ -3530,6 +3734,35 @@
         "hud",
         "boss_warning",
         "teach_captions"
+      ],
+      "hold": "run"
+    },
+    "icon.guide_arrow.elite": {
+      "file": "kit/icon.guide_arrow.elite.png",
+      "size": [
+        112,
+        112
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 112
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 46, O1629. THE ELITE'S EDGE MARKER'S PICTURE: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 5, 2026, 2:51 PM MT: \"the kits guide arrow in the rims gold with the dark line outside\", no box and no plate, \"at the chest markers height\"; his ruling of 4:08 PM MT after his look at the sheet of KIT 45: \"the gold arrow alone reads on the darkest and the palest floor and is not taken for the chests or the bosss marker; laid off it is a ghost. YOUR FOUR PICKS STAND: (1) no take; (2) a row icon.guide_arrow.elite; (3) the arrow laid WHOLE, never off; (4) the takes own dark edge (LR175s 1 px was written for the rim on a body; for this marker the takes edge stands, and I log the change of LR175 in Update 29)\"). No tool's take is made for it, nothing generated anew: the kept take of the guide arrow (the row `icon.guide_arrow`'s, gpt_image_2_6_flare, RECIPE.md, Takes) drawn in two colours by pieces/make.py (`gilded`): its lit face in the colour the plan's table names elite_rim_gold_rgb, in the take's own light and shade, its dark edge in elite_rim_dark_rgb, as wide as the take draws it (src/data/settings.json, read by name at the making; game-plan/LEAD-RULINGS.md l.96, LR70: \"The elite's edge arrow is the same gold\"; l.232, LR175). One quarter turn so it points up as `icon.guide_arrow` does, its inside set whole, cut to its drawn box, reduced once into a square as high as the page draws the chest's marker at its largest (trim/asked.json `recut`, by pipeline/art/ui_kit.trim.mjs `RECUT_AS`). Not inked: the binder lays it whole, in its own colours, turned to the side it points to, in a square box as high as the chest's marker, with no backing and never in the disabled look. Laid by the binder's code on the screens of live play (pipeline/art/ui_kit.mjs `LAID_BY_CODE`); no layout names it.",
+      "take": "original/takes/icon_guide_arrow_t1.png",
+      "from": "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "hud",
+        "boss_bar",
+        "boss_warning",
+        "teach_captions",
+        "post_revive",
+        "found_banner",
+        "land_rules"
       ],
       "hold": "run"
     },
@@ -5812,6 +6045,63 @@
       ],
       "hold": "run"
     },
+    "plate.boss_name.tall": {
+      "file": "kit/plate.boss_name.tall.png",
+      "size": [
+        1809,
+        195
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1809,
+        "h": 195
+      },
+      "kind": "plate",
+      "caps": [
+        75,
+        75
+      ],
+      "status": "not approved",
+      "bound": "KIT 53. THE TWO-LINE NAME PLATE OF A BOSS: a WORKING PICTURE, NOT APPROVED (the lead's rule of Dec 6, 2026, 1:50 AM MT, point 4: \"No ink on a border: a name too long for its plate goes to a smaller size down to the kit's least size or to a plate made for two lines, never over the rim\"; the seventh reader's row 4, on the upright phone the two-line names \"Dread / Hollow Sentinel\" and \"Giant Battering / Rammer\" stand 8 px over the plate's upper rim and 1 px over its lower; the kit builder's table of 2:04 AM MT, row (a), and the lead's word of 2:05 AM MT: \"KIT 53's TABLE STANDS\"). No tool's take and nothing generated, painted or stretched: the kept plate `plate.boss_name` (its `take` here, the kit's own picture under original/, which stays as it came) with 36 rows of its own laid in by assets-src/ui-kit/tall/make.py (`taller_moved`), 18 over its two studs and 18 under them, so that each stud stands with its whole shade at the middle of the taller height; every px is a px of the same column of the kept plate, and its caps are the kept plate's as the take has them (held by the make). No layout names it: the screens' painter lays it in the place of `plate.boss_name` where a boss's name takes two lines, at the one-line plate's own scale (its box as high as the one-line plate's box times this picture's height over `words.one_line`), so rim and studs are alike (pipeline/art/ui_kit.mjs `LAID_BY_CODE`). The room of its name stands in assets-src/ui-kit/tall/words.json.",
+      "take": "original/redraw/plate.boss_name.png",
+      "name_words": {
+        "lines": 2,
+        "name": [
+          96,
+          27,
+          97,
+          29
+        ],
+        "studs": [
+          [
+            35,
+            76,
+            40,
+            41
+          ],
+          [
+            1733,
+            76,
+            41,
+            41
+          ]
+        ],
+        "one_line": 159
+      },
+      "face": [
+        75,
+        25,
+        75,
+        28
+      ],
+      "from": "assets-src/ui-kit/original/redraw/plate.boss_name.png",
+      "asked_by": [],
+      "awaited_by": [
+        "hud"
+      ],
+      "hold": "run"
+    },
     "plate.lesson": {
       "file": "kit/plate.lesson.png",
       "size": [
@@ -5905,6 +6195,13 @@
         20
       ],
       "status": "not judged",
+      "face": [
+        13,
+        15,
+        36,
+        15
+      ],
+      "face_point": 18,
       "trimmed": {
         "from": [
           1017,
@@ -6802,27 +7099,33 @@
     "section.strip": {
       "file": "kit/section.strip.iron.webp",
       "size": [
-        1523,
-        159
+        1896,
+        198
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1523,
-        "h": 159
+        "w": 1896,
+        "h": 198
       },
       "kind": "plate",
       "caps": [
-        123,
-        123
+        153,
+        153
       ],
-      "run": 1277,
+      "run": 1590,
       "way": 1,
       "clear_from": [
-        81,
-        80
+        100,
+        99
       ],
       "status": "not judged",
+      "face": [
+        97,
+        22,
+        97,
+        24
+      ],
       "narrowed": {
         "from": [
           2078,
@@ -6838,10 +7141,10 @@
           214
         ],
         "of": "assets-src/ui-kit/narrow/section.strip.iron.webp",
-        "scale": 0.7429906542056075,
+        "scale": 0.9252336448598131,
         "widest": {
-          "window": "3840 x 2160",
-          "layout": "chest/chest_overflow_computer_t150",
+          "window": "2556 x 1179",
+          "layout": "chest/chest_peak_three_sideways_phone_t150",
           "how": "composed"
         },
         "before": {
@@ -6855,7 +7158,7 @@
             107
           ]
         },
-        "says": "made of 2048 x 214 px at 1523 x 159: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 2048 x 214 px at 1896 x 198: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
       "states": {
@@ -6894,33 +7197,45 @@
         102
       ],
       "status": "not judged",
+      "face": [
+        60,
+        15,
+        60,
+        15
+      ],
       "from": "assets-src/ui-kit/original/redraw/section.strip.gold.strip.png",
       "hold": "over"
     },
     "section.strip.iron": {
       "file": "kit/section.strip.iron.webp",
       "size": [
-        1523,
-        159
+        1896,
+        198
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1523,
-        "h": 159
+        "w": 1896,
+        "h": 198
       },
       "kind": "plate",
       "caps": [
-        123,
-        123
+        153,
+        153
       ],
-      "run": 1277,
+      "run": 1590,
       "way": 1,
       "clear_from": [
-        81,
-        80
+        100,
+        99
       ],
       "status": "not judged",
+      "face": [
+        97,
+        22,
+        97,
+        24
+      ],
       "narrowed": {
         "from": [
           2078,
@@ -6936,10 +7251,10 @@
           214
         ],
         "of": "assets-src/ui-kit/narrow/section.strip.iron.webp",
-        "scale": 0.7429906542056075,
+        "scale": 0.9252336448598131,
         "widest": {
-          "window": "3840 x 2160",
-          "layout": "chest/chest_overflow_computer_t150",
+          "window": "2556 x 1179",
+          "layout": "chest/chest_peak_three_sideways_phone_t150",
           "how": "composed"
         },
         "before": {
@@ -6953,7 +7268,7 @@
             107
           ]
         },
-        "says": "made of 2048 x 214 px at 1523 x 159: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 2048 x 214 px at 1896 x 198: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
       "hold": "run"
@@ -7185,6 +7500,13 @@
         54
       ],
       "status": "not judged",
+      "face": [
+        55,
+        27,
+        56,
+        29
+      ],
+      "face_air": 0.25,
       "trimmed": {
         "from": [
           671,
@@ -7259,6 +7581,13 @@
         58
       ],
       "status": "not judged",
+      "face": [
+        58,
+        28,
+        59,
+        29
+      ],
+      "face_air": 0.25,
       "trimmed": {
         "from": [
           677,
@@ -7310,6 +7639,13 @@
         54
       ],
       "status": "not judged",
+      "face": [
+        55,
+        27,
+        56,
+        29
+      ],
+      "face_air": 0.25,
       "trimmed": {
         "from": [
           671,
@@ -7897,5 +8233,9 @@
     "settings",
     "upgrades",
     "victory"
-  ]
+  ],
+  "list_fade": {
+    "pt": 24,
+    "says": "the length of the soft end of a list that is cut (the layout's `clip`), in the layout's unit: over this length, at the cut edge, what the list holds goes over into the ground behind it, none of it standing on the list's last row. A rule of the painter, drawn by code: the kit ships no picture for it and names the length alone (the lead's ruling of Dec 6, 2026, 4:27 AM MT)"
+  }
 }

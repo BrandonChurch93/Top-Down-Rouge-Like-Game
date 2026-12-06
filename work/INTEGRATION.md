@@ -1285,3 +1285,135 @@ The field zoom (the README's last section): `fieldZoomStart`, `fieldZoomChoices`
 
 PICKS new in this section: `events.ts`, `barrierEnded` an event and not the barrier kept in the list; `types.ts`, `BARRIER_ENDS` two words for an early end (`game-plan/boss-cards/LA1-borderland-keep.md` l.122); `state.ts`, `crowdInBase`'s rectangle is closed.
 
+
+## T49 handed in, and T50's first line: the scene's word `held` (`agent/contract-t50`; Dec 5, 2026, 3:14 PM MT)
+
+T49's ONE SHA, MEASURED: `agent/contract-t49` `35cd23093a178fa7da16fbd3c0ea55fcc4e3305d` (main `c2535c66` merged in; `src/data/MANIFEST.json` not moved). `npm test` whole, alone, in a tree of exactly that sha with node_modules by `npm ci`: 1:41:11 to 2:57:40 PM MT, exit 0; 1,384 files passed of 1,384; 22,539 tests: 22,416 passed, 0 failed, 6 expected fail, 102 skipped, 15 todo; 4,571.22 s. `npm run build` 2:57:49 to 2:58:13 PM MT, exit 0: 3,720 files, 133,501,735 bytes; outside addresses 0, the font's licence text aside (2 addresses, counted as the licence's). Taken by the lead at 3:01 PM MT. Its base is that sha, not the rides' head: no DV64 and no other builder's child of T49 rode in it.
+
+The start stays hashed (the lead's question of 1:35 PM MT, his yes of 2:00 PM MT; `kit/addenda/031`, rule 13): a ride that carries `ZOOM_NONE` and one that carries none, on data at `ZOOM_NONE`, are one ride but for the start they hold; MEASURED on the real modules, 9,000 calls (`tests/sim/integration/field-zoom-same.test.ts`).
+
+`LevelScene.held?(look, form): boolean` (`src/contracts/level-scene.ts`, the one line lent by name; the scene's words of 2:53 PM MT with its number of 3:08 PM MT, the lead's yes of 2:55 PM MT): whether the scene still holds a picture of a body of that look and form, said from its memory as of its last `tick()`; read by the caller that lets a fight's sheets go, after the scene's `tick()` and before its `draw()` of that tick; absent, the caller lets nothing go before the level's end. Held by `tests/sim/integration/level-scene-held.test.ts` (3 tests; red first by tsc, 8 lines): a scene without it is whole; asked by a look and a form it answers a flag, and a fight goes only where every look of it answers no; the sentence's eight bounds read from the file. STATED, not measured here: the scene's answer (`agent/scene-t50`), the caller (the sheets' door's).
+
+
+## T50: the four words of the player's settings on the scene (`agent/contract-t50`; Dec 5, 2026, 4:27 PM MT)
+
+Four optional lines of `LevelScene` (`src/contracts/level-scene.ts`, the one line lent by name; each in the scene's words, each red first by a test of `tests/sim/integration/`, the type's own line and the sentence beside it held):
+
+- `setDamageNumbers?(word: string | null)` (l.72): `game-plan/GAME-PLAN-settings.md` l.38, `damage_numbers` (`off`, `big_hits`, `all`). The scene's ask of 3:15 PM MT, the lead's yes of 3:13 PM MT. `level-scene-damage-numbers.test.ts`.
+- `setScreenShake?(pct: number | null)` (l.84): l.35, `screen_shake_pct`. That the whole is the setting's start is the scene's reading, marked in its file, not a PICK of the contract.
+- `setBrightness?(pct: number | null)` (l.93): l.34, `vfx_brightness_pct`; handed on by `PictureSink.brightnessPct` (`src/contracts/world.ts`, which stood already).
+- `setBlood?(on: boolean | null)` (l.101): l.33, `blood_effects`; handed on by `PictureSink.blood` (stood already). The three: the scene's ask of 3:42 PM MT, the lead's ruling of 3:17 PM MT. `level-scene-display-doors.test.ts`.
+
+One shape for the four: called once before the first picture and again at each change; null, or never called, is the setting's start; the word is the player's and stands through `reset()`; the caller is the screens' app with the stored setting; a scene that reads no such word leaves the line out, and its caller tells it through the optional call.
+
+MEASURED at `5039b984` (4:30 PM MT): `tsc --noEmit` exit 0; the four `level-scene-*` files of `tests/sim/integration/`, 12 tests passed. Red first: the type's lines absent, `tsc` with 8 errors (damage numbers) and with 22 (the three).
+
+STATED, not measured here: that the scene says the four (`agent/scene-t50`), that the app calls them with the stored setting (the apps builder's), and the ONE test of the three of us that sets each in Settings and reads it on the field (the lead's word of 3:17 PM MT): NOT BUILT at this line. `WorldItem.from` and `flown` (the effects painter's ask of 3:14 PM MT) stood already; nothing was added for them.
+
+
+## T50 over the main of T49: the guard's end and five rows more (`agent/contract-t50`; Dec 5, 2026, 9:15 PM MT)
+
+Main `bb9f84f150ca31cc1bc0f703a460adb27c46fc08` (T49 landed 7:31 PM MT) is merged in once (`18e4788a`). `src/data/MANIFEST.json` is not moved by a commit of mine.
+
+THE GUARD'S END (the lead's yes of 3:01 PM MT). `fieldZoomStart` reads `data.number('field_zoom_start')` and `fieldZoomChoices` the list `field_zoom_start_choices` plain: a data set that lacks either is refused where it is read. The tests' stand-ins are the data's own rows now (`tests/sim/contract/field-zoom-data.ts`). ONE TEST WENT WITH THE GUARD (the lead's ruling of 3:17 PM MT): the ride on a data set without the setting, of `tests/sim/integration/field-zoom-same.test.ts`. Once a data set without the setting is refused at the start its premise cannot be ridden, and what it held is held from then on by the stored rides played to their checkpoints. The commit that removes it says so (`253fed64`).
+
+FIVE ROWS MORE, each red first:
+
+- `chevrons`, the last word of `DANGER_MARK_KINDS` (`src/sim/contract/types.ts`; the lead's row of 5:15 PM MT, his yes of 8:05 PM MT; the marks' painter's line of 7:58 PM MT): a lane whose tell is the plan's way A. Written by its maker in his own rev (the enemies', the elites', the boss builder's rows from the lead), on no hazard here. `tests/sim/contract/mark-chevrons.test.ts` (5). The marks' painter's `tests/world/marks/footprints.test.ts` l.24 is red at tsc until his row `chevrons: true` stands: the hand-in stands on his sha that holds it. The scene owes `CUT_BEHIND` (`src/scenes/level/footprint.ts`) the word in the same round.
+- `LevelScene.setMountHealthBar?(on: boolean | null)` (`src/contracts/level-scene.ts`; the scene's words of 4:43 PM MT, the lead's ruling of 4:23 PM MT): `game-plan/GAME-PLAN-settings.md` l.32, `show_mount_health_bar`. `tests/sim/integration/level-scene-mount-bar.test.ts` (3). It is the fifth word of the player's settings on the scene.
+- `WorldItem.pose?` and `poseSince?` (`src/contracts/world.ts`, lent by the lead's row of 6:57 PM MT; the scene's ask of 7:08 PM MT): where a living body of the form `boss` is, in its owner's word, and since which tick. `pose` is a string as `state` is (the seam imports no type of the rules); the rules' `EnemyPose` fits it, held by tsc.
+- `WorldItem.state` on a dead body: the word `aloft` (the lead's row of 6:00 PM MT; the scene's ask of 6:06 PM MT). The sentence alone moved. Both in `tests/sim/contract/world-boss-pose.test.ts` (4).
+- `BossFight.entryMarks` goes in the step of the tick `endAt` (the boss roles' builder's question of 8:30 PM MT): the sentence, `entryMarksStray(fight, tick?)` and the bed's row. A PICK of the contract: the plan names no tick (`game-plan/ENEMIES-bosses.md` l.490, l.628). MEASURED 9:27 PM MT on a trial merge with the boss builder's `948f885c` (never pushed; the rides of `run-every-tick` and `run-away`, 56 calls): a giant's key is gone in the state of the tick `endAt`, as the sentence says; the helper first judged a tick late (a state holds the tick last stepped, not the one after) and was mended red first.
+
+NOT BUILT at this line: the ONE test that sets each of the five in Settings and reads it on the field (mine by the lead's ruling of 4:32 PM MT, at the join where the scene's and the app's code stand in one tree); the bed's row for the zoom's rate; the nine rows of the lead's rule of 7:56 PM MT (every test at `field_zoom_start` 0.75 and at 1.00).
+
+### The rule of 0.75 and 1.00 (the lead's rule of Dec 5, 2026, 7:56 PM MT; written 9:52 PM MT)
+
+Every test of `tests/sim/contract`, `tests/sim/loop` and `tests/sim/integration` holds with `field_zoom_start` at 0.75 and at 1.00, but for the stored rides, which are recorded anew on the trial of the round in which the data moves. MEASURED with the one line laid over `src/data/settings.json` (committed nowhere, put back) and as the data stands. No code of the game moved: each row was read to its cause first and each was the test's own bed.
+
+| the row | its cause | what holds now |
+|---|---|---|
+| `contract/crowd-in-base` | the "wide" bed was the data as it stands, asked wider than a closer row | the wide bed is laid at a view of 1 by name (`atViewOfOne` of `tests/sim/contract/field-zoom-data.ts`), and every closer row of the data's list is asked |
+| `contract/field-zoom` | the test of a state with no setting | gone with the guard (above); green at both as it stands |
+| `contract/hud-over` | a zoom of 1 asked of the data's start | that bed is laid at a view of 1 by name; ONE more test at a closer row, with no hand on the zoom (the rule reads the view) |
+| `contract/state` | the start asked 1; rest asked of the data's start | the start is read from the data; the hash's rest is laid at a view of 1 by name |
+| `integration/bed-riders` | THE DOUBT, read: the far solid's edge stood exactly a look (`view.w / 4`) from the knight's body, a tangent of two rounded lengths, which fell one way at 18 L and the other at 13.5 L. The test's place; the bed's rider is as it was | the solid stands a look and a body's breadth away |
+| `integration/field-zoom-same` | the ride with no setting | gone with the guard; green at both |
+| `integration/stored-rides` | a stored ride of the data at 1.00 | NOT mended: recorded anew later, by the lead's word. The one red at 0.75 |
+| `integration/window-own-ride` | first bodies judged against the window at 1 | judged against the rectangle shown (`state.view`), as BALANCE.md l.340 says "inside the screen"; no body of any window was inside it at 0.75 or at 1.00 |
+| `loop/gate` | a changed window asked of the view | the window is read from the base, the rectangle shown is its sides times the start read from the data |
+
+A loop in a test has a bound: three that rode a sim with none got one (`integration/settle-camera`, `loop/gate` the held clock, `contract/hazard-effect`). No fault of the RULES at 0.75 was found in these rows.
+
+### T50: the word `rider.dir` (the lead's mail of 10:05 PM MT (his ruling stamped 10:10 PM MT); written 10:08 PM MT)
+
+`Rider.dir: Vec`, the last direction ridden (`game-plan/GAME-PLAN-systems.md` l.92; addendum 036): of length 1, `(1, 0)` at a run's start, laid by `makeState`; the rider's step writes it (the rider field builder's rev), the forward weapons and the scene read it (theirs). `src/sim/contract/README.md`, its last section, says the whole of it. `riderDirStrays` is a row of the bed. The hash's rule 10 leaves the pair out while it is `(1, 0)` (a PICK), so no hash moved by this commit: the stored rides hold as they stood.
+
+## T51 begun on `agent/contract-t51` (over T50's `c5486939`; Dec 5, 2026, 11:52 PM MT)
+
+Row 1 of the lead's mail of 10:44 PM MT: `wayForward(state)` in `src/sim/contract/state.ts`, the one function of the way forward for every reader (addendum 036, rules 2 and 5). Red first. The copies of the weapons and the scene go in their owners' revs. `src/sim/contract/README.md`, its last section. Not handed in: T50 has not landed at this line.
+
+Row 2, the contract's side (12:03 AM MT, Dec 6): the input `face` may carry a bearing (`x`, `y` on `STEER_GRID`) beside its side; the loop stores it over its length in `rider.faceToldDir`; `wayForward` gives it while it stands; `faceToldStrays` is a row of the bed. A PICK, mailed to the lead 12:02 AM MT. The page's side (the app's builder) is not built: until it sends a bearing nothing changes for a player.
+
+The line and the map's walls (12:16 AM MT, Dec 6; the lead's ruling of 12:04 AM MT): one clause more over `WorldItem.line` in `src/contracts/world.ts`: the second listing may carry the map's walls as more boxes of `paintCut.boxes` that the first does not, so the pale line is cut at a map's wall and no paint of the first moves. Words alone, no type moved. The scene's builder hands the boxes. Held by `tests/sim/contract/world-line-walls.test.ts` (5 tests, red first).
+
+A part says how it stands (12:33 AM MT, Dec 6; the lead's ruling of 12:27 AM MT): `Enemy.stand?: { how: 'planted' | 'held' | 'lie'; since; until? }` in `src/sim/contract/types.ts`, `PART_STANDS`, and `partStandStrays(state)` in `state.ts`, a row of the bed. Optional and hashed where given, so no ride of today moves. The boss roles' builder writes it, the scene hands it on, the giants' painter reads it. One PICK: the state of the tick `until` is the first that holds the part planted (LA1-borderland-keep.md l.149). Held by `tests/sim/contract/part-stand.test.ts` (8 tests, red first).
+
+The bed's row for the field zoom's rate (12:45 AM MT, Dec 6; owed for T51): `fieldZoomRateStrays(was, now, data)` in `src/sim/contract/state.ts` and a row of `stateFaults` in `tests/sim/integration/bed.ts`: before a ride's first fight the view's zoom never falls from one world tick to the next and rises by no more than one tick of `field_zoom_rate_per_s` (addendum 031, rules 1 and 5). The row rests from the first fight on. No rule moved. Held by `tests/sim/contract/field-zoom-rate.test.ts` (6) and `tests/sim/integration/field-zoom-rate.test.ts` (5, the real modules at every row of the data's list), red first.
+
+The item of a part says how the part stands (1:05 AM MT, Dec 6; `src/contracts/world.ts` lent by the lead at 12:48 AM MT for the one word): `WorldItem.stand?: { how, since, until? }` on an item of kind enemy and the form `part`, the rules' `Enemy.stand` handed on as the state holds it; absent = as before. One PICK: a dead part's item keeps the word of its last living tick (LA1-borderland-keep.md l.138; the scene's builder's no of 1:08 AM MT to the first reading, which gave it none). The scene's builder hands it on, the giants' painter reads it. Held by `tests/sim/contract/world-part-stand.test.ts` (6 tests, red first).
+
+`Hazard.flown`, which end (1:47 AM MT, Dec 6; the second boss roles' builder's question of 1:36 AM MT): the sentence in `src/sim/contract/types.ts` now says the way from the mouth to the first end of the tick's piece, nought on the release tick; a mark on the ground owes neither word. Words alone. Held by `tests/sim/contract/shot-mouth-flown.test.ts` (6 tests, red first).
+
+The event `enemyHit` says a tick of a status (1:49 AM MT, Dec 6; the lead's order of 1:48 AM MT): `kind?: 'status'` in `src/sim/contract/events.ts`, the one reading `hitKindTold(hit)` and the guard `hitKindStrays(event)` in `hits.ts`, a row of the bed's `eventFaults`. Logged, not hashed: no stored ride moves. The three senders (enemies, boss, lords) spread `hitKindTold` into their event, each in its own rev; until they do the key is absent everywhere and the sound's test of the ticks stays red. Held by `tests/sim/contract/enemy-hit-kind.test.ts` (6 tests, red first).
+
+The bed's rider looks a quarter of the view's NARROWER side (2:50 AM MT, Dec 6; the lead's finding of 1:55 AM MT from the boss builder's probe, its ruling of 1:58 AM MT): `lookOf(state)` in `tests/sim/integration/bed.ts`, the one function of the share. The kiter (`EveryTickRider`) turns from the bodies within it and `clearSteer` looks that far round a solid; `bed-riders.test.ts` reads it and keeps no copy. Before, it was a quarter of the view's WIDTH: the same length on the bed's own square start and on a view taller than wide, but on a window wider than tall it reached past the screen's top and foot, so the rider turned from bodies the screen does not show. It reads the view after the zoom. Red first (`67edee6f`, 5 of 6), then `762e972f`; test `tests/sim/integration/bed-look.test.ts` (6).
+
+MEASURED, which rides can move (2:01:50 to 2:41:20 AM, alone, niced; `npx vitest related tests/sim/integration/bed.ts --run` on a scratch join of `762e972f` and `trial/t50` `b3531f06`, the data's start 0.75, with a probe of mine in `lookOf`, not committed, that wrote down every test in which the look was asked on a view wider than tall): 167 files read the bed, all green, 2,624 passed, 43 skipped, 3 todo, 2,340.61 s. The look was asked on a wider view in 8 of them: `integration/bed-look` (the new test), `integration/run-wide`, `run-wide-block`, `run-held`, and the rider's `field-zoom-level-ipad`, `-phone-sideways`, `-wide` (through `field-zoom-level.ts`) and `field-zoom-ring-ride`. NOT among them, though I had STATED them at 1:58 AM: `enemies/formation.share`, `scenes/level/great-barrel`, `kegs-lob-set`, `role-entry-marks`: they ran green and never asked the look on a wider view.
+
+MEASURED, the printed figures before (`d4abf128`, the same join without the cure; the seven files alone, 2:41:37 to 2:49:50 AM, 7 files green, 74 passed, 12 skipped) and after (the run above). The four files of the rider print nothing and are green before and after. The bed's three, seed 20261202, the view 18 x 10.125 L (the look 4.5 L before, 2.53125 L after):
+
+| the kiter on | before: the look a quarter of the width | after: a quarter of the narrower side |
+|---|---|---|
+| `run-wide` (Computer 16:9, the plan's strip) | death at tick 50118 in the last fight (wave clock 600 s); 1585 kills, 18 hits, 6 hands; the giant killed (fight 18180 to 24031, 9 loops), 31 openings; hash b873699f2aa7eb69 (97) | death at tick 39364 in the field (wave clock 492.82 s); 1023 kills, 14 hits, 5 hands; the giant killed (18180 to 27795, 16 loops), 17 openings; hash ef7ab49b46ce6386 (76) |
+| `run-held` (the held window) | death at tick 40631 in the field (545.63 s); 1262 kills, 19 hits, 6 hands; the giant killed (18180 to 25893), 14 openings; chests 2 dropped, 0 opened; hash def88eef1eb73d47 (80) | death at tick 45901 in the last fight (600 s); 1898 kills, 17 hits, 7 hands; the giant killed (18180 to 27102), 18 openings; chests 2 dropped, 1 opened and collected; hash a9b70c81863e4b35 (93) |
+| `run-wide-block` (the composed block) | ENDED BY A CLEAR at tick 54738: both bosses killed (18180 to 25108, 43288 to 54666), 45 openings, 1953 kills, 14 hits, lowest health 10 of 100, 6 hands, the chest opened; hash 4cd85171fa2a2501 (106) | death at tick 34989 in the field (378.55 s); 425 kills, 16 hits, 4 hands; the giant killed (18180 to 30276, 21 loops), 22 openings; hash 61d5a5e00f91c705 (67) |
+
+What the cure costs, said plainly: the one ride of the bed that ended by a Clear (the kiter on the wide window at the composed block, at the data's start 0.75) no longer does; he looks 2.53 L where he looked 4.5 L and dies in the field after the giant. No test asked for that Clear (all 167 files are green after), and the held window's ride now opens a chest and reaches the last fight where it did not. Faults of the bed: 0 in all six rides.
+
+A weapon's shape says when it is a show (2:53 AM MT, Dec 6; the lead's rulings of 2:10 and 2:34 AM MT): `WeaponShape.show?: true` in `src/sim/contract/types.ts`, the guard `shapeShowStrays(was, now)` in `src/sim/contract/shapes.ts`, a row of `stateFaults` in `tests/sim/integration/bed.ts` (the watch keeps a copy of the last tick's shapes), and the scene's one sentence in `src/contracts/world.ts` at the item's `shape`. Red first (`b1de1b84`, 5 of 7). No module fills the word yet, so no ride moves by this rev; the rev of the weapons that fills it moves every end hash of a ride that lays a show (the word is hashed with its shape, rule 9).
+
+
+The bed's one ride that ends by a Clear, and the gatherer (4:10 AM MT, Dec 6; the lead's order of 3:04 AM MT, "the bed must not lose its one ride that ends by a Clear without a test noticing ... if none of twenty seeds clears, stop and mail me the table", and his ruling of 3:36 AM MT on the cause and the pick): `tests/sim/integration/run-clear.test.ts` names the ride (the gatherer, seed 20261204, the wide window under the composed block, the data's own start: CLEAR at tick 50573, 50,713 calls, both bosses killed, fights 18180 to 24571 and 42751 to 50501, 1371 kills, 19 hits, lowest health 21 of 100, no revive, 7 hands, hash 98ec6bbc6ebb272a), and `tests/sim/integration/bed-gather.test.ts` holds the gatherer's clauses (8 tests). The gatherer is `new EveryTickRider(seed, true)`: the kiter, who rides to the nearest gem he can reach at full tilt while no body stands within `lookOf`, and is the kiter while one does; his stream's draws are the kiter's, so every other ride of the bed is as it was. The rules and the data are not touched. Red first: `14811094` (9 red of 27, tsc 2 lines).
+
+MEASURED, twenty seeds each on the wide window (18 x 10.125 L at the data's start 0.75, the look 2.53125 L; the cap 72,000 calls), by a probe of mine that is not committed (the kiter 3:07:37 to 3:19:50 AM on a scratch join of `03962d7b` and `trial/t50`; the gatherer 3:46:10 to 4:01:27 AM on `61c11396` with the gatherer laid in, two processes side by side; bed faults 0 in every ride of the gatherer):
+
+| seed | the kiter | the gatherer |
+|---|---|---|
+| 20261202 | death at 35069 calls, 1 boss, 425 kills | death at 40067 calls, 1 boss, 1736 kills |
+| 20261203 | death at 21694 calls, 0 bosses, 655 kills | death at 44132 calls, 1 boss, 1473 kills |
+| 20261204 | death at 53365 calls, 1 boss, 1461 kills | CLEAR at 50713 calls, 2 bosses, 1371 kills |
+| 20261205 | death at 31746 calls, 1 boss, 533 kills | death at 42572 calls, 1 boss, 1710 kills |
+| 20261206 | capped at 72000 calls, 0 bosses, 13 kills | capped at 72000 calls, 0 bosses, 57 kills |
+| 20261207 | capped at 72000 calls, 0 bosses, 92 kills | death at 38974 calls, 0 bosses, 71 kills |
+| 20261208 | capped at 72000 calls, 0 bosses, 26 kills | capped at 72000 calls, 0 bosses, 16 kills |
+| 20261209 | capped at 72000 calls, 0 bosses, 27 kills | capped at 72000 calls, 0 bosses, 15 kills |
+| 20261210 | death at 50884 calls, 1 boss, 395 kills | CLEAR at 58508 calls, 2 bosses, 977 kills |
+| 20261211 | capped at 72000 calls, 0 bosses, 21 kills | capped at 72000 calls, 0 bosses, 31 kills |
+| 20261212 | death at 63562 calls, 0 bosses, 42 kills | death at 47535 calls, 1 boss, 1313 kills |
+| 20261213 | death at 37246 calls, 0 bosses, 217 kills | death at 53882 calls, 1 boss, 865 kills |
+| 20261214 | death at 28931 calls, 1 boss, 168 kills | death at 52370 calls, 1 boss, 568 kills |
+| 20261215 | capped at 72000 calls, 0 bosses, 14 kills | capped at 72000 calls, 0 bosses, 39 kills |
+| 20261216 | capped at 72000 calls, 0 bosses, 56 kills | death at 62441 calls, 1 boss, 809 kills |
+| 20261217 | capped at 72000 calls, 1 boss, 296 kills | capped at 72000 calls, 1 boss, 615 kills |
+| 20261218 | death at 56328 calls, 1 boss, 410 kills | death at 60518 calls, 1 boss, 448 kills |
+| 20261219 | death at 37523 calls, 0 bosses, 121 kills | capped at 72000 calls, 0 bosses, 215 kills |
+| 20261220 | capped at 72000 calls, 0 bosses, 13 kills | capped at 72000 calls, 0 bosses, 39 kills |
+| 20261221 | death at 42083 calls, 1 boss, 820 kills | death at 42408 calls, 1 boss, 1452 kills |
+| in all | CLEAR 0, death 11, capped 9 | CLEAR 2, death 10, capped 8 |
+
+THE CAUSE, as read (STATED until a test holds a figure of it): it is the rider's look and not the view. On the same start and the same view the kiter with the OLD look (a quarter of the width, 4.5 L) rode five seeds to 1 Clear (20261202, 54,899 calls), 4 deaths and no cap. The kiter seeks no gem: in a capped ride (20261206) he comes to the first giant at tick 18180 with experience 8 and one hand, 6 gems taken of 99, and then circles him for fifteen minutes (103 openings, 1,213.9 damage in the whole ride, 7 hits taken, bed faults 0). With the old look the same weak rides died in the ring; the shorter look turns him later, he is hit less, and a death became a cap, while the one strong ride lost its Clear to a death. That a rider who earns no hand can circle a giant without end is the plan's own choice (`game-plan/ENEMIES-bosses.md` l.1256, D10 "No boss timer and no slow-kill"); no fault of the rules at 0.75 was found. A look shaped as the screen (4.5 L sideways, 2.53 L up and down) was tried on ten seeds and is no cure (0 Clear, 6 deaths, 4 capped), so it is dropped. NOT MEASURED: the narrow look at a start of 1.00.
+
+The join of a display setting and the field (4:47 AM MT, Dec 6; the mapper's row O1706, "one test owed by the contract's builder at the next join"): `tests/sim/integration/doors-join.test.ts` (6 tests) joins the three real ones, the app's store (`makeCore`), the app's teller (`src/app/display-doors.ts`, `DisplayDoors`) and the level's own view (`src/scenes/level/view.ts`, `LevelView`), for the two doors the view answers for by a reader of its own: the Health bar under mount (`fieldMountHealthBar`) and the Damage numbers (`fieldDamageNumbers`). Every value a row of the plan's settings can take, set in the store, is on the field at the next telling and not before; a fresh store and a fresh view agree on the data's start. GREEN AT ITS FIRST RUN: the join holds, nothing was cured. That the test can fail is MEASURED by one line turned in my tree and turned back, not committed (`src/app/display-doors.ts`, the flag's form read the wrong way round): 2 red of 6. NOT HELD here: Screen shake, Effect brightness and Blood, for which the view has no reader (the page's check `tests/app/page-check.mjs`, case `doors`, is the app's).
+
+The bed's watch of the word `teeth` (7:40 AM MT, Dec 6; the lead's row of 5:23 AM MT, T52): every tick of every ride of the bed asks `teethStrays(hazard, state.boss)` of each hazard (`tests/sim/integration/bed.ts` l.312, in `stateFaults`), so a mark of the word on a shape that is no lane, on a hazard that is not the boss module's, or in a fight that is no lord's is named at the tick it stands. Nobody writes the word on main `fe55e8f6`: the watch names nothing until the lords' builder's rev (`src/sim/boss/lords/vane.ts`, the Pike Wall's two rows) rides, and the hash of a ride that holds a Pike Wall moves with that rev, not with this one. MEASURED on `agent/contract-t52` 3de5c496 alone (7:32 to 7:39 AM MT): the quick list, 132 files, 1,402 passed, 37 skipped, 4 todo, no red. The two tells of the plan that name teeth and are no lanes (`game-plan/ENEMIES-lords.md` l.231, a ring; l.442, an arc) are refused by the bounds as ruled by the lead at 5:41 AM MT: each widens the bound in the round that wires its own lord.

@@ -172,7 +172,17 @@ export interface BigMoment {
   readonly deadAt?: number | undefined;
   /** The body is open (the scene's flag `open`). */
   readonly open: boolean;
+  /** Which picture of its entry the item asks (WorldItem.picture). Absent: the first. */
+  readonly picture?: number | undefined;
 }
+
+/**
+ * The picture of a boss's stronger form: the first further picture inside its entry (src/contracts/world.ts,
+ * WorldItem.picture: "Absent: 1, the body's first picture ... A boss that is no lord: 2 in its stronger form").
+ * The contract's order and no number of the rules; tests/world/bodies/big/stronger.test.ts holds it to the
+ * scene's own word for it (src/scenes/level/kinds.ts, FURTHER_PICTURE).
+ */
+export const STRONGER_PICTURE = 2;
 
 export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
   const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown };
@@ -186,6 +196,7 @@ export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
     run: typeof more.run === 'number' ? more.run : undefined,
     since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt,
     open: (item.flags & openFlag) !== 0,
+    picture: item.picture,
   };
 }
 
@@ -210,6 +221,13 @@ export interface BigPose {
    * takes the first key's squash, lean, strength and hit (./painter.ts). Absent: one key.
    */
   readonly over?: { readonly frame: string; readonly dy: number } | undefined;
+  /**
+   * The plain form's key of this pose, where `frame` is a further picture's (a boss's stronger form): the
+   * painter shows it where the book holds no `frame` ("A painter that has no further picture of a body draws
+   * its first", src/contracts/world.ts, WorldItem.picture), so that a pack made before the further picture was
+   * painted shows the body whole, frame by frame. Absent: `frame` alone.
+   */
+  readonly plain?: string | undefined;
 }
 
 // ---- the shares of the plan's two limits that the code motion uses ----
@@ -345,9 +363,17 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
   }
   // PICK (game-plan/ENEMIES-bosses.md l.228: the flinch is "on the body's own layer only" and "never restarts,
   // retargets or delays a tell, a strike or a recovery"; with whole painted keys there is no layer under the
-  // attack's pose): the three flinch keys show where the body rests or walks; in a tell, a strike, a recovery,
+  // attack's pose): the three flinch keys show where the body stands at rest; in a tell, a strike, a recovery,
   // the opening and the entry the key stays the clip's own and the hit shows as the code's recoil and the flash.
-  if (at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.flinch.ticks) {
+  // RULED Dec 6, 2026 (the lead, 5:34 AM MT, for every giant and boss with no code of its own): "where the speed
+  // told is above 0 a hit recoils the move's key by code and the walk's keys go on; the three baked keys only
+  // where he stands." SEEN AT PLAY before it (LA1.1, rider all, seed 20261202, the wide window): the Giant Boar
+  // Raider wore a flinch key in 117 of the 140 steps of his approach and 176 of the 189 of his rest, walking in
+  // every one, and two keys of his walk were named in no step of the fight. He moves where the item's speed is
+  // above 0 (src/contracts/world.ts, `speed`: "0 where it stands"); an item that says no speed stands. The
+  // recoil is the one a tell takes (recoiled). To undo: `moves` false.
+  const moves = at.speed !== undefined && at.speed > 0;
+  if (!moves && at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.flinch.ticks) {
     const c = clips.flinch, t = now - at.hitAt, key = keyAt(c, t), back = 1 - easeOut(t / c.ticks);
     return { frame: `flinch-${key + 1}`, clip: 'flinch', key, t, squash: -sq * RECOIL_SHARE * back, tilt: -tilt * RECOIL_SHARE * back, alpha: 1 };
   }
@@ -355,16 +381,16 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
     // the rest's keys spread evenly over the land's rest (l.229); a rest the rules make longer plays them again
     const c = clips.rest;
     const t = state === 'rest' && left !== undefined ? (((c.ticks - left) % c.ticks) + c.ticks) % c.ticks : phased(now, at.id, c.ticks);
-    return { frame: `rest-${keyAt(c, t) + 1}`, clip: 'rest', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 };
+    return recoiled(clips, { frame: `rest-${keyAt(c, t) + 1}`, clip: 'rest', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 }, at, now);
   }
   // the walk: two bobs to a stride of two steps, leaning where it goes
   const pace = clips.pace;
   if (pace && (at.speed === undefined || at.speed <= pace.maxLs)) {
     const c = pace.clip, t = phased(now, at.id, c.ticks), shown = keyAt(c, t), key = pace.keys?.[shown] ?? shown;
-    return { frame: `${pace.prefix}-${key + 1}`, clip: pace.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+    return recoiled(clips, { frame: `${pace.prefix}-${key + 1}`, clip: pace.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 }, at, now);
   }
   const c = clips.move, t = phased(now, at.id, c.ticks);
-  return { frame: `move-${keyAt(c, t) + 1}`, clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+  return recoiled(clips, { frame: `move-${keyAt(c, t) + 1}`, clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 }, at, now);
 }
 
 /** The ticks a dead big body is drawn: the hitstop and the fall and fade. */
@@ -383,10 +409,19 @@ export function deathTicks(clips: BigClips): number {
  * the fall's last tick and was gone on the next, and the fifth and sixth of six were never shown
  * (tests/world/bodies/big/death-fade.test.ts, red first).
  */
-export function deathShares(clips: BigClips): readonly [number, number] {
+export function deathShares(clips: Pick<BigClips, 'times' | 'deathKeys'>): readonly [number, number] {
   const times = clips.times, n = Math.max(clips.deathKeys, 1);
   const stand = Math.min(times.deathKey, times.deathFall / n);
   return [stand, n * stand < times.deathFall ? n * stand : (n - 1) * stand];
+}
+
+/**
+ * How strong a dead big body is drawn `u` ticks into its fall (the hitstop behind it): whole until its last key
+ * begins to fade, nothing from the fall's end. A part that dies with its boss (./standard.ts) pales by the same.
+ */
+export function deathStrength(clips: Pick<BigClips, 'times' | 'deathKeys'>, u: number): number {
+  const fall = clips.times.deathFall, fadeFrom = deathShares(clips)[1];
+  return u < fadeFrom ? 1 : u >= fall ? 0 : 1 - easeInOut((u - fadeFrom) / (fall - fadeFrom));
 }
 
 /** The pose of a big body at the moment `now` (ticks of the rules, with the share between two ticks). */
@@ -396,10 +431,9 @@ export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose 
   // the hitstop, "a tiny freeze" (ENEMIES-bosses.md l.223): the picture of the tick it died, held without motion.
   // PICK (the line names the freeze and not its picture): the pose the body had on that tick.
   if (t < times.deathHitstop) return { ...alive(clips, { ...at, deadAt: undefined }, at.deadAt), clip: 'hitstop', t };
-  const u = t - times.deathHitstop, [stand, fadeFrom] = deathShares(clips);
+  const u = t - times.deathHitstop, [stand] = deathShares(clips);
   // PICK (the card's last death key is "a short spray, fading": an effect and no pose): once the painted keys
   // are through, the last of them lies and fades to nothing by the end of the fall (l.231).
   const key = Math.min(Math.floor(u / stand), clips.deathKeys - 1);
-  const alpha = u < fadeFrom ? 1 : u >= times.deathFall ? 0 : 1 - easeInOut((u - fadeFrom) / (times.deathFall - fadeFrom));
-  return { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha };
+  return { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha: deathStrength(clips, u) };
 }

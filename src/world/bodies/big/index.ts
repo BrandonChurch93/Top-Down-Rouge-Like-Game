@@ -15,9 +15,10 @@ import type { BodyLine } from '../index';
 import type { FrameBook } from '../regular';
 import { deathTicks } from './big';
 import { CAPTAIN_PART, captainBody } from './captain';
+import { warchiefPainter } from './carried';
 import { GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
-import { BADGER_PART, badgerBody } from './badger';
+import { BADGER_PART, badgerBody, strongerBadgerKey } from './badger';
 import { elitePainter } from './elite';
 import { FOX_PART, foxBody, saddleRiseL } from './fox';
 import { GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
@@ -25,7 +26,7 @@ import { GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_SKITTERER
 import { GIANT_GOLEM_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
 import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
 import type { LayeredBody } from './layered';
-import { layeredPainter, layeredTopL } from './layered';
+import { isStrongerFrame, layeredPainter, layeredTopL } from './layered';
 import { OGRE_PART, ogreBody } from './ogre';
 import type { BigBody } from './painter';
 import { bigPainter } from './painter';
@@ -33,9 +34,9 @@ import { codeMotionOfBig, partKeys } from './plan';
 import type { PartName } from './plan';
 import { QUARRELMASTER_PART, quarrelmasterBody } from './quarrelmaster';
 import type { StandardBody } from './standard';
-import { STANDARD_PART, standardBody, standardPainter } from './standard';
-import { partReach, partTopL, partWholeTopL } from './top';
-import { WARCHIEF_PART, warchiefBody } from './warchief';
+import { STANDARD_PART, standardBody, standardPainter, strongerStandardKey } from './standard';
+import { partPaintedTopL, partTopL, partWholeTopL } from './top';
+import { WARCHIEF_PART, strongerKey, warchiefBody } from './warchief';
 
 let giant: BigBody | null = null;
 /** The giant's body, made at the first asking: the data is read then and not when the file is loaded. */
@@ -158,7 +159,7 @@ export const LINES: readonly BodyLine[] = [
   { pack: RAM.pack, look: RAM.look, form: RAM.form, painter: (frames: FrameBook) => bigPainter(ramOnce(), frames) },
   { pack: QUARRELMASTER.pack, look: QUARRELMASTER.look, form: QUARRELMASTER.form, painter: (frames: FrameBook) => layeredPainter(quarrelmasterOnce(), frames) },
   { pack: BADGER.pack, look: BADGER.look, form: BADGER.form, painter: (frames: FrameBook) => bigPainter(badgerOnce(), frames) },
-  { pack: WARCHIEF.pack, look: WARCHIEF.look, form: WARCHIEF.form, painter: (frames: FrameBook) => bigPainter(warchiefOnce(), frames) },
+  { pack: WARCHIEF.pack, look: WARCHIEF.look, form: WARCHIEF.form, painter: (frames: FrameBook) => warchiefPainter(warchiefOnce(), standardOnce(), frames) },
   // his standard: a part of the boss, of his look under the rules' form `part`, laid as an item of its own (./standard.ts)
   { pack: STANDARD.pack, look: STANDARD.look, form: STANDARD.form, painter: (frames: FrameBook) => standardPainter(standardOnce(), frames) },
   // the Fox Plunder-Rider: the rider's layer over the galloping boar, and whole baked keys (./fox.ts; BigPose.over)
@@ -182,10 +183,40 @@ export interface WaitingLine { readonly look: string; readonly form: string; rea
 export const WAITING: readonly WaitingLine[] = [
   // the Brigand Quarrelmaster left this list on Dec 5, 2026: the pack la1 of main c2535c66 (T48) holds every frame of his part
   // the Skull-Banner Warchief and his standard left it on Dec 5, 2026: the pack la1 of the T49 trial (06dea629) holds every frame of both parts
-  { look: BADGER.look, form: BADGER.form, why: 'the pack la1 on disk was made before his part stood: it holds none of his frames' },
-  { look: FOX.look, form: FOX.form, why: 'the pack la1 on disk was made before his laying code stood: it holds none of his frames' },
+  // the Powder-Badger left it on Dec 6, 2026: the pack la1 of agent/world-sheets-t51 f1b3788f (for T51) holds every frame of his part.json
+  // the Fox of the Plunder Riders left it on Dec 6, 2026, with him: the same pack holds every frame of his part
 ];
 const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
+
+/** A line whose part holds frames of a further picture that its pack does not hold: `is` says which frames of the part they are. */
+export interface FurtherFrames { readonly look: string; readonly form: string; readonly is: (frame: string) => boolean; readonly why: string }
+
+/**
+ * The lines whose part holds a FURTHER PICTURE of the body (a boss's stronger form; src/contracts/world.ts,
+ * WorldItem.picture) that the pack does not hold yet. WHERE THE FRAMES STAND: in assets-src/<part>/further.json,
+ * beside part.json and in its words, and part.json names none of them, so the game's packer, which reads
+ * part.json alone, packs none (the lead's ruling of Dec 5, 2026, 8:48 PM MT: "NOTHING A PLAYER CANNOT SEE IS
+ * PACKED"; ./whole-part.mjs reads the two files as one for the counts, the tops and the tests). They move into
+ * part.json in the round in which the scene shows the stronger form. Such a line does NOT wait: its painter lays a
+ * further picture only where the book holds it and the body's first picture otherwise, frame by frame
+ * (./layered.ts, strongerLaid; ./painter.ts with ./big.ts, BigPose.plain; ./standard.ts; the contract: "A
+ * painter that has no further picture of a body draws its first"), so the body is seen at play with the pack
+ * as it stands, in its first picture.
+ * tests/world/bodies/big/packed.test.ts asks of the pack every OTHER frame of the part, holds a row's frames
+ * to be further.json's and no other, and holds the painter to that fallback. A pack that holds the further
+ * frames is no fault of a row here (a list that fails on the
+ * pack turns a round red, as WAITING did in T49): the row then says nothing and leaves at leisure.
+ */
+/** A frame's key: its name without the word of a baked edge before it (the painters ask `edge-<key>` beside `<key>`). */
+const EDGE_WORD = 'edge-';
+const keyOfFrame = (frame: string): string => (frame.startsWith(EDGE_WORD) ? frame.slice(EDGE_WORD.length) : frame);
+
+export const FURTHER: readonly FurtherFrames[] = [
+  { look: QUARRELMASTER.look, form: QUARRELMASTER.form, is: isStrongerFrame, why: 'the frames of his stronger form (EN9-2, the doubled crossbow) stand in further.json, which the packer does not read, until a scene shows it' },
+  { look: WARCHIEF.look, form: WARCHIEF.form, is: (frame) => strongerKey(keyOfFrame(frame)), why: 'the frames of his stronger form (EN10-2, the three-tier standard in his arrival and in the Muster Line) stand in further.json, which the packer does not read, until a scene shows it' },
+  { look: STANDARD.look, form: STANDARD.form, is: (frame) => strongerStandardKey(keyOfFrame(frame)), why: 'the frames of the stronger form\'s standard (EN10-2, three crossbars and three banners) stand in further.json, which the packer does not read, until a scene shows it' },
+  { look: BADGER.look, form: BADGER.form, is: (frame) => strongerBadgerKey(keyOfFrame(frame)), why: 'the frames of his stronger form (EN9-3, the one great barrel in his arrival and in the Great Barrel) stand in further.json, which the packer does not read, until a scene shows it' },
+];
 
 /** The lines the game names (src/world/bodies/index.ts reads this list): every line of LINES that does not wait. */
 export const BODIES: readonly BodyLine[] = LINES.filter((l) => !waits(l.look, l.form));
@@ -221,11 +252,21 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
     topL: () => layeredTopL(quarrelmasterOnce().layers, partTopL(QUARRELMASTER_PART), codeMotionOfBig().squashShare),
   },
   // he shows a key outside its own clip (./badger.ts, SHOWN): every key with both limits whole
-  { part: BADGER_PART, keys: BADGER, radiusL: () => badgerOnce().radiusL, deathTicks: () => deathTicks(badgerOnce().clips), topL: () => partWholeTopL(BADGER_PART) },
+  // THE PLAIN FORM'S TOP, for both forms, as the Warchief's below (the scene asks a top by the look, the form and the
+  // size, and by no picture: bigTopL): the keys the stronger form alone shows are left out, the great barrel on his
+  // back and in his arms among them. WOULD FAULT: in the stronger form a thing the scene lifts by this top lies on
+  // the great barrel's fuses while he carries it in. To undo: no `keep` here.
+  { part: BADGER_PART, keys: BADGER, radiusL: () => badgerOnce().radiusL, deathTicks: () => deathTicks(badgerOnce().clips), topL: () => partWholeTopL(BADGER_PART, (key) => !strongerBadgerKey(key)) },
   // he shows a key outside its own clip (./warchief.ts, SHOWN): every key with both limits whole
-  { part: WARCHIEF_PART, keys: WARCHIEF, radiusL: () => warchiefOnce().radiusL, deathTicks: () => deathTicks(warchiefOnce().clips), topL: () => partWholeTopL(WARCHIEF_PART) },
+  // THE PLAIN FORM'S TOP, for both forms. PICK (the scene asks a top by the look, the form and the size, and by no
+  // picture: bigTopL): the keys the stronger form alone shows are left out, the three-tier standard lifted in its
+  // arrival and in the Muster Line, so that the plain Warchief's top is the top of what he shows. WHAT A FRESH EYE
+  // WOULD FAULT: in the stronger form a thing the scene lifts by this top lies on the taller standard while he
+  // holds it up. To undo: no `keep` here, and the plain form's top rises with the stronger form's keys.
+  { part: WARCHIEF_PART, keys: WARCHIEF, radiusL: () => warchiefOnce().radiusL, deathTicks: () => deathTicks(warchiefOnce().clips), topL: () => partWholeTopL(WARCHIEF_PART, (key) => !strongerKey(key)) },
   // the standard stands as painted, by no squash and no lean (./standard.ts); it has no death of its own: no death key, no death box
-  { part: STANDARD_PART, keys: STANDARD, radiusL: () => standardOnce().radiusL, deathTicks: () => 0, topL: () => partReach(STANDARD_PART).topL },
+  // the plain standard's top, as painted, for both forms (the Warchief's line above: the same pick and the same undo)
+  { part: STANDARD_PART, keys: STANDARD, radiusL: () => standardOnce().radiusL, deathTicks: () => 0, topL: () => partPaintedTopL(STANDARD_PART, (key) => !strongerStandardKey(key)) },
   // the rider's keys ride over the boar's by the saddle (./fox.ts): every key with both limits whole, and over it the saddle's highest rise, stretched by the whole squash limit
   {
     part: FOX_PART, keys: FOX, radiusL: () => foxOnce().radiusL, deathTicks: () => deathTicks(foxOnce().clips),
@@ -303,12 +344,13 @@ export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
 export { quarrelmasterBody, QUARRELMASTER_PART } from './quarrelmaster';
 export { warchiefBody, WARCHIEF_PART } from './warchief';
+export { warchiefPainter, carriedAt, carriedTopL, FIST, GRIP_PX } from './carried';
 export { foxBody, saddlesOf, saddleRiseL, FOX_PART } from './fox';
 export type { Saddles, SaddledPart } from './fox';
 export { standardBody, standardPainter, standardKeyAt, rippleOf, STANDARD_PART } from './standard';
 export type { StandardBody } from './standard';
 export { badgerBody, BADGER_PART } from './badger';
-export { layeredPainter, layeredPoseAt, layeredTopL, aimOf, aimMarginRad, bowAt, mouthOf, shoulderOf, layersOf } from './layered';
+export { layeredPainter, layeredPoseAt, layeredTopL, aimOf, aimMarginRad, bowAt, mouthOf, shoulderOf, layersOf, strongerLaid, isStrongerFrame } from './layered';
 export type { LayeredBody, LayeredPart, Layers, Laid, BowLay, BowLayer } from './layered';
 export { namedEliteBody } from './named';
 export type { CardPrefix } from './named';

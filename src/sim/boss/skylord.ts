@@ -35,14 +35,14 @@
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById, wholeOf } from '../contract/index';
-import type { BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { BarrierWhat, BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import { sayChain, sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
 import { angleTo, chord, dist, flownPart, held, holdInRing, inBounds, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, cueTicks, entryKeyBegins, fadePart, fallBegins, isTick, sayFall, seamsOf } from './role';
+import { addPart, cueTicks, entryKeyBegins, fadePart, fallBegins, isTick, keepEntryMarks, sayFall, seamsOf, tellEntryMarks } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -273,17 +273,23 @@ export type GoneBlock = { id: number; x: number; y: number; r: number; hx?: numb
  */
 export const BLOCK_PART = 'block';
 
+/** T49: the contract's word for the barrier a fallen block is (types.ts, BARRIER_WHATS). */
+const BLOCK_WHAT: BarrierWhat = 'block';
+
 /**
  * A block stands as a solid of the field to its `until` (l.444 "a solid obstacle ... solid to the knight and
  * to helpers on the ground; Fliers pass over it. The way-out check counts it as solid"): a barrier, which
  * blocks and never hurts and stops no shot. Whoever it lands on passes it until he is once clear of it (the
  * barrier's `passUntilClear`): kit/addenda/008, no body is pinned and a role shoves nobody.
+ * It says what it is in the ask (T49, src/sim/contract/types.ts, BARRIER_WHATS: "'block', the Skylord's
+ * fallen block (ENEMIES-bosses.md l.444)"): the field copies the word onto the barrier and tells it at the
+ * barrier's end. A block laid again (`holdBlock`) says it again.
  */
 function raiseBlock(state: State, ctx: Ctx, body: Enemy, block: Block, until: Tick = block.until): void {
   const shape = block.hx === undefined || block.hy === undefined
     ? { kind: 'circle' as const, x: block.x, y: block.y, r: block.r }
     : { kind: 'capsule' as const, x: block.x, y: block.y, hx: block.hx, hy: block.hy, r: block.r };
-  const id = ctx.modules.field.raise?.(state, ctx, { shape, until, owner: 'boss', ownerId: body.id, passUntilClear: true });
+  const id = ctx.modules.field.raise?.(state, ctx, { shape, until, owner: 'boss', ownerId: body.id, passUntilClear: true, what: BLOCK_WHAT });
   if (id === undefined) delete block.solid;
   else block.solid = id;
 }
@@ -309,7 +315,17 @@ function keepBlocks(state: State, ctx: Ctx, own: { blocks: Block[]; gone?: GoneB
     }
     if (block.lanedAt !== undefined) went.lanedAt = block.lanedAt;
     (own.gone ??= []).push(went);
-    if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid);
+    // T49 (types.ts, BARRIER_ENDS: "'shattered': its owner had it taken off and says it broke"): a block that
+    // shattered says so at the lowering.
+    // PICK (LA6-ashen-citadel.md l.107 "The cracked slab breaks" names no word of the barrier's end, and the
+    // contract's sentence names the dive of LA1-borderland-keep.md l.122 alone): a block a weapon broke is
+    // told as shattered too, as the bag's `gone` says it (BlockEnd). To undo: say the word for a crash alone.
+    // PICK (ENEMIES-bosses.md l.444 "for 6.0 s" names no word of the end's telling): of a block whose time
+    // is over and of one its signature took the role says no word, and the field tells the end as lowered:
+    // the role takes the block's solid off in its own step of the tick, before the field's step 15 would
+    // tell it spent, and a block a lane ends at lies past its barrier's first `until`. To undo: leave a
+    // block whose barrier's `until` has come to the field's step.
+    if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid, ended === 'shattered' ? 'shattered' : undefined);
     // Its target goes with it, with no kill and no reward.
     const part = block.part === undefined ? undefined : enemyById(state, block.part);
     if (part) fadePart(state, ctx, part);
@@ -875,6 +891,11 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       startDrop(state, ctx, fight, body);
       return true;
     },
+    entryPoints(_state, _ctx, fight, _body, count) {
+      // A beat that tells its helpers' marks (Beat.helpers.marks): as the Rookery Call lays its own, evenly
+      // round the ring wall from the way it faces on the beat's first tick (the pick at startCall).
+      return entryMarks(fight, skylordOwn(fight).aim, count);
+    },
     helpers(state, ctx, fight, _body, behaviour, count, at) {
       const own = skylordOwn(fight);
       let live = 0;
@@ -1091,6 +1112,9 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.phase = 'tell';
     own.from = tick;
     own.until = liveAt;
+    // T49: the call's entry marks in the contract's word, from this tick, the tick its tell starts, to the
+    // tick the tell ends and the Fliers step in (role.ts, tellEntryMarks; `move` keeps it and takes it off).
+    tellEntryMarks(fight, own.marks, tick, liveAt);
   }
 
   /** The Swoop's wind-up: out of the view, no weapon reaches it; its shadow slides to the lane's start (l.433). */
@@ -1599,6 +1623,10 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         eyes(state, ctx, fight, body);
         act(state, ctx, fight, body);
       });
+      // T49: last on every tick, a held one too: the key of a Rookery Call stands while the bag says its tell
+      // is under way, and is gone on the tick the tell ends or is broken off (role.ts, keepEntryMarks). In a
+      // beat or a stand the key is the beats' own: a beat that tells its helpers' marks (beat.ts, keepTold).
+      if (own.phase !== 'beat') keepEntryMarks(fight, own.phase === 'tell' && own.attack === 'call', own.until, tick);
     },
 
     /**
@@ -1621,6 +1649,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       own.crashed = false;
       own.asked = false;
       bt.clear(state, fight);
+      // T49: a call given up in its tell is told no more, at once (BossFight.entryMarks).
+      keepEntryMarks(fight, false, tick, tick);
       if (fight.open) setOpen(state, ctx, fight, false, tick);
       own.phase = 'rest';
       own.attack = '';
@@ -1682,6 +1712,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
      */
     died(state, ctx, fight, body) {
       const mine = skylordOwn(fight);
+      // T49: a call the death breaks off is told no more, at once (BossFight.entryMarks).
+      keepEntryMarks(fight, false, state.clock.tick, state.clock.tick);
       if (mine.air === 'out') {
         aloft(mine, body, 'air');
         body.targetable = true;

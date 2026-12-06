@@ -35,6 +35,11 @@
 // a take is not trimmed (that would be a second reduction) and not enlarged: it is made again from the take at
 // the height of its widest draw, which this script gives pieces/make.py under `recut`.
 //
+// A PIECE CUT AGAIN THAT NO LAYOUT LAYS (`RECUT_AS`, KIT 46): a piece a binder lays by code (ui_kit.mjs
+// `LAID_BY_CODE`) in a box as high as another part's has no draw of its own on the page; it is made at the height
+// of that other part's widest draw, in every window the game is shown or recorded in, and its row of `recut`
+// names the part (`as`). So no window lays it in a box larger than its cut.
+//
 // THE PICTURES PAINTED AGAIN LARGER (`REDRAWN`; the lead's ruling of Dec 5, 2026, 5:03 AM MT, (a): "redraw the
 // five met at the page's own Text size (icon.castle, icon.crossed_swords, icon.coin, bar.groove.track with its
 // well mask, bar.escape.track), each at its widest judged draw and no wider"). The reverse of a trim, by the same
@@ -67,6 +72,14 @@ export const RECUT = ['button.seat', 'icon.close', 'icon.guide_arrow', 'icon.qui
 // Until a layout lays it the measure lays it in its stand-in's own box, a button's whole box
 // (ui_kit.base_draws.mjs, HOW `stand-in`), so it is made as high as the tallest of those buttons is drawn: no
 // window can draw it under its cut. From the day a layout lays it, it is made at its own widest draw.)
+/**
+ * The pieces cut again from a take that no layout lays, each with the part beside which its binder lays it, in a
+ * square box as high as that part is drawn. `icon.guide_arrow.elite`, the elite's edge marker (O1629; the lead's
+ * order of Dec 5, 2026, 2:51 PM MT: "at the chest markers height"; src/ui/edge-marker.ts, the elite's marker, a
+ * box as high as the chest's composed marker): the chest's marker's plate, which fills that marker's box
+ * (tests/world/kit/ui_kit.elite_arrow.test.ts holds both).
+ */
+export const RECUT_AS = { 'icon.guide_arrow.elite': 'marker.chest' };
 /**
  * The pictures painted again larger, each with its kept take (the tool's file, untouched, under original/takes/;
  * the words of each call, the model and the measures of each take: assets-src/ui-kit/RECIPE.md, KIT 34).
@@ -103,6 +116,23 @@ export const MEASURED_AS_CUT = {};
  * each cap and its run made by itself), to its widest draw of every window.
  */
 export const BESIDE_THE_BASE = ['kit/badge.iron.png'];
+/**
+ * THE PICTURES SHIPPED WITH A SHORT RUN (the megabytes of the base; the lead's ruling of Dec 6, 2026, 5:18 AM MT:
+ * "yours by way (a), one picture a commit, red first, each after ONE sheet with the short cut beside the whole in
+ * the four windows and the script's count of pixels that differ: card.frame.default first; then the three other
+ * card frames ONLY if the first shows 0 pixels differing at the four windows; then panel.frame with a 256 px
+ * middle (the grain decides: I look before it rides); then the tall plate short. box.block and the iron strip stay
+ * whole. THE BOUND: a short cut rides only where the pixels that differ are 0, or I have looked and said yes").
+ * A frame or a plate is two ends and a run between them, and the painter stretches the run along every box it lays
+ * (src/ui/paint.ts, a nine-slice): no drawing of the game shows a run at its painted length. A file named here
+ * ships with its ends as the plan lays them and the stretch between its two ends, across (and of a frame down as
+ * well), at this many px of the made file and no more. The memory a picture takes is its width times its height
+ * times four (pipeline/PICTURE-MEMORY.tsv), so the run is what a long picture costs.
+ * PICK (mine, in the megabytes' line to the lead of Dec 6, 2026, about 5:14 AM MT, which the ruling above orders
+ * by): 64 px of a card's frame; 256 is the lead's own of the page's frame. A figure of the pipeline, in px of a
+ * file: no size of the game.
+ */
+export const SHORT = { 'kit/card.frame.default.png': 64, 'kit/card.frame.gold.png': 64, 'kit/card.frame.evolved.webp': 64, 'kit/card.frame.dark.png': 64 };
 const NOTE = 'Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut, and the pictures outside the base that BESIDE_THE_BASE names (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file\'s px. `recut`: the pieces made again from their takes, each with the height of its widest draw. `redrawn`: the pictures painted again larger, by the file each ships as: the kept take it is made of (`take`), the record\'s picture it stands for (`of`, `from`), the largest scale a judged window draws that picture at and where (`scale`, `widest`), the record\'s cut lines and where each comes to lie, the made size, and the numbers of each row in the made file\'s px. Read by assets-src/ui-kit/trim/make.py, assets-src/ui-kit/pieces/make.py and assets-src/ui-kit/redrawn/make.py.';
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -118,7 +148,7 @@ const at = (lines, v) => {
 };
 
 /** The plan of one file: null where nothing of it would be smaller. `rows` are the register's rows (no trim) that draw it. */
-export function planOf(W, H, rows, scale, { larger = false } = {}) {
+export function planOf(W, H, rows, scale, { larger = false, short } = {}) {
   const frames = rows.filter(([, r]) => r.kind === 'frame' && r.slice);
   const plates = rows.filter(([, r]) => r.kind === 'plate' && Array.isArray(r.caps));
   const xs = new Set([0, W]), ys = new Set([0, H]);
@@ -132,20 +162,27 @@ export function planOf(W, H, rows, scale, { larger = false } = {}) {
   const [by, of] = frames.length > 0 ? ['the top slice of a frame', frames[0][1].slice.top] : plates.length > 0 ? ['the height of a plate', H] : ['the longer side of a whole picture', Math.max(W, H)];
   // (A whole picture painted again larger is taken by its height: see the head, REDRAWN.)
   const whole1 = frames.length === 0 && plates.length === 0;
-  const k = larger && whole1 ? whole(H * scale) / H : whole(of * scale) / of;
-  if (larger ? !(k > 1) : !(k < 1)) return null;
+  // (A picture with a short run is planned where no window draws its ends smaller too: its ends then stay as cut.)
+  const k1 = larger && whole1 ? whole(H * scale) / H : whole(of * scale) / of;
+  const k = short !== undefined ? Math.min(k1, 1) : k1;
+  if (short === undefined && (larger ? !(k > 1) : !(k < 1))) return null;
+  if (short !== undefined && (larger || !Number.isInteger(short) || short < 1 || xs.size !== 4 || (frames.length > 0 && ys.size !== 4))) throw new Error('a picture with a short run is a frame or a plate with two ends and one run between them, made no larger, its run a whole px');
   // A whole picture painted again larger: its width is the whole px nearest the record's proportions, and never
   // under its widest draw. A line of words lays an icon by its width to its height, so the word beside it stays
   // where it stood (MEASURED on the stills of KIT 34: the coin made a px wider than its proportions moved the
   // price beside it; assets-src/ui-kit/RECIPE.md, KIT 34).
   const across = (v) => { const n = Math.max(1, Math.round(v)); return larger && whole1 && n >= W * scale - HAIR ? n : whole(v); };
-  const lines = (set, step) => {
+  // (`run`: the most px the stretch between the two ends is given, SHORT; it is never given more than its scale asks.)
+  const lines = (set, step, run) => {
     const places = [...set].sort((a, b) => a - b);
     const out = [[0, 0]];
-    for (let i = 1; i < places.length; i++) out.push([places[i], out[i - 1][1] + step((places[i] - places[i - 1]) * k)]);
+    for (let i = 1; i < places.length; i++) {
+      const asked = step((places[i] - places[i - 1]) * k);
+      out.push([places[i], out[i - 1][1] + (run !== undefined && places.length === 4 && i === 2 ? Math.min(asked, run) : asked)]);
+    }
     return out;
   };
-  const x = lines(xs, across), y = lines(ys, whole);
+  const x = lines(xs, across, short), y = lines(ys, whole, frames.length > 0 ? short : undefined);
   const [W2, H2] = [x[x.length - 1][1], y[y.length - 1][1]];
   if (!larger && W2 >= W && H2 >= H) return null;
   const X = (v) => at(x, v), Y = (v) => at(y, v);
@@ -166,7 +203,8 @@ export function planOf(W, H, rows, scale, { larger = false } = {}) {
     const ends = Array.isArray(r.caps) ? r.caps : r.slice ? [r.slice.left, r.slice.right] : null;
     const ends2 = n.caps ?? (n.slice ? [n.slice.left, n.slice.right] : null);
     if (typeof r.run === 'number') n.run = ends && r.run === W - ends[0] - ends[1] ? W2 - ends2[0] - ends2[1] : near((r.run * W2) / W);
-    else if (Array.isArray(r.run)) n.run = [ends && r.run[0] === W - ends[0] - ends[1] ? W2 - ends2[0] - ends2[1] : near((r.run[0] * W2) / W), ...r.run.slice(1).map((v) => near((v * H2) / H))];
+    // (Of a frame with a short run the note down is the made file's by its own ends too, where it was the file less its ends: no proportion of the whole holds there.)
+    else if (Array.isArray(r.run)) n.run = [ends && r.run[0] === W - ends[0] - ends[1] ? W2 - ends2[0] - ends2[1] : near((r.run[0] * W2) / W), ...r.run.slice(1).map((v) => (short !== undefined && r.slice && v === H - r.slice.top - r.slice.bottom ? H2 - n.slice.top - n.slice.bottom : near((v * H2) / H)))];
     for (const v of [...Object.values(n.slice ?? {}), ...(n.caps ?? []), ...(n.middle ?? [])]) if (!Number.isInteger(v)) throw new Error(`${name}: a cut comes to lie at ${v} px, no whole px`);
     numbers[name] = n;
   }
@@ -189,13 +227,21 @@ export async function planOfKit(root = ROOT) {
     if (row.well_mask) maskOf.set(row.well_mask, { track: name, file: row.file });
   }
   const fileOf = (name) => parts[name]?.file;
-  const recutFiles = new Set(RECUT.map(fileOf));
+  const recutFiles = new Set([...RECUT, ...Object.keys(RECUT_AS)].map(fileOf));
   const recut = {};
   for (const name of RECUT) {
     const row = parts[name];
     const d = row ? draws.get(row.file) : undefined;
     if (!row || !d) throw new Error(`${name}: a piece cut again from its take, and the page draws none of that name`);
     recut[name] = { high: whole(row.size[1] * d.all.scale), scale: d.all.scale, widest: { window: d.all.window, layout: d.all.layout, how: d.all.how } };
+  }
+  // A piece no layout lays: as high as the part it is laid beside is drawn at its widest (the scale is that
+  // part's draw over that part's cut; the piece itself is made at that height, so nothing draws it larger).
+  for (const [name, as] of Object.entries(RECUT_AS)) {
+    const beside = parts[as];
+    const d = beside ? draws.get(beside.file) : undefined;
+    if (!beside || !d) throw new Error(`${name}: a piece cut again as high as ${as} is drawn, and the page draws none of that name`);
+    recut[name] = { high: whole(beside.size[1] * d.all.scale), as, scale: d.all.scale, widest: { window: d.all.window, layout: d.all.layout, how: d.all.how } };
   }
   // The pictures painted again larger: the plan of each, against the record's cut, in the judged windows.
   const redrawn = {};
@@ -214,6 +260,7 @@ export async function planOfKit(root = ROOT) {
     const takeBytes = readFileSync(join(root, SRC, take));
     redrawn[row.file] = { take, take_sha256: sha256(takeBytes), of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.judged.window, layout: d.judged.layout, how: d.judged.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
   }
+  for (const file of Object.keys(SHORT)) if (!of.has(file) || !draws.get(file)) throw new Error(`${file}: named with a short run (SHORT), and the kit ships no picture of that name that the page draws`);
   const rows = {};
   const left = [];
   for (const [file, f] of [...of].sort(([a], [b]) => (a < b ? -1 : 1))) {
@@ -221,15 +268,17 @@ export async function planOfKit(root = ROOT) {
     const d = draws.get(file);
     if (!d) continue;
     const scale = d.all.scale;
-    if (!(scale < 1 - HAIR)) continue;
+    const short = Object.hasOwn(SHORT, file) ? SHORT[file] : undefined;
+    if (!(scale < 1 - HAIR) && short === undefined) continue;
     const why = Object.hasOwn(MEASURED_AS_CUT, file) ? MEASURED_AS_CUT[file] : f.rows.some(([, r]) => typeof r.well_mask === 'string') ? MASKED : f.rows.some(([, r]) => r.turned === true) ? 'the record marks it turned' : f.rows.some(([, r]) => typeof r.px_per_pt === 'number') ? 'a floor, laid as its row lays it' : f.rows.some(([, r]) => r.unit !== undefined) ? 'a plate laid in units' : null;
+    if (why !== null && short !== undefined) throw new Error(`${file}: named with a short run (SHORT), and left as it is: ${why}`);
     if (why !== null) { left.push({ file, why }); continue; }
     const from = made.sources.get(file);
     const bytes = made.files.get(file);
     const [W, H] = sizeOf(bytes, file);
-    const plan = planOf(W, H, f.rows, scale);
+    const plan = planOf(W, H, f.rows, scale, { short });
     if (plan === null) continue;
-    const row = { of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.all.window, layout: d.all.layout, how: d.all.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
+    const row = { of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.all.window, layout: d.all.layout, how: d.all.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, ...(short !== undefined ? { short } : {}), rows: plan.rows };
     rows[file] = row;
   }
   return { asked: { note: NOTE, windows: windows.map((w) => w.name), recut, redrawn, rows, ...(left.length > 0 ? { left } : {}) }, made };
@@ -278,9 +327,15 @@ async function main(argv) {
   const { draws } = await drawsOf(ROOT, made);
   let most = 0;
   const held = [...Object.keys(index.rows), ...Object.keys(asked.recut ?? {}).map((n) => parts[n]?.file).filter(Boolean)];
+  // A picture shipped with a short run (`SHORT`) whose ends the plan left as cut is no trimmed picture by its ends:
+  // where a window draws them larger than cut, that is the record's own cut, as it was before the run was made
+  // short (the base's table says it of the file, and it is the redraw's row, not the trim's). Said, and no fault.
+  const asCut = (file) => { const r = index.rows[file]; return r?.short !== undefined && [r.x, r.y].every((l) => l.length !== 4 || (l[1][1] === l[1][0] && l[3][1] - l[2][1] === l[3][0] - l[2][0])); };
+  const notes = [];
   for (const file of held) {
     const d = draws.get(file);
     if (!d) continue;
+    if (asCut(file)) { if (d.all.scale > 1 + HAIR) notes.push(`${file} has a short run and its ends as the record cuts them, drawn at ${d.all.scale.toFixed(4)} times that cut (${d.all.window}; ${d.all.layout}): the record's cut, not the trim's`); continue; }
     most = Math.max(most, d.all.scale);
     if (d.all.scale > 1 + HAIR) faults.push(`${file} is drawn at ${d.all.scale.toFixed(4)} times its cut (${d.all.window}; ${d.all.layout}): under its widest draw (run pipeline/art/ui_kit.trim.mjs, then ${SRC}/trim/make.py or ${SRC}/pieces/make.py)`);
   }
@@ -314,6 +369,7 @@ async function main(argv) {
   // A picture painted again is held to its plan: the plan is of the record's cut and the judged windows, and does not stand on its own result.
   for (const f of Object.keys({ ...now.redrawn, ...asked.redrawn })) if (JSON.stringify(now.redrawn[f]?.size) !== JSON.stringify(asked.redrawn?.[f]?.size)) faults.push(`${f}: the measure asks it painted again at ${now.redrawn[f]?.size?.join(' x ') ?? 'no size'}, and ${SRC}/${ASKED} holds ${asked.redrawn?.[f]?.size?.join(' x ') ?? 'no row of it'} (run pipeline/art/ui_kit.trim.mjs, then ${SRC}/redrawn/make.py)`);
   if (moved.length > 0) console.log(`trim: NOTE: the measure would now ask another size of ${moved.length} pictures (${moved.slice(0, 6).join(', ')}${moved.length > 6 ? ', ...' : ''}); none is a fault while no picture is under its widest draw`);
+  for (const n of notes) console.log(`trim: NOTE: ${n}`);
   for (const f of faults) console.error(`trim: FAULT: ${f}`);
   console.log(`trim: ${Object.keys(index.rows).length} trimmed pictures and ${Object.keys(asked.recut ?? {}).length} pieces cut again, the largest drawn at ${most.toFixed(4)} times its cut; ${Object.keys(again.rows ?? {}).length} painted again larger, the largest drawn at ${mostRedrawn.toFixed(4)} times its cut in a judged window; ${placesHeld} places the page gives a picture of the kit compared with them and with the record's${faults.length === 0 ? ': no box moved, whole' : ''}`);
   if (faults.length > 0) process.exitCode = 1;

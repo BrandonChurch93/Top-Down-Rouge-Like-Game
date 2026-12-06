@@ -460,11 +460,11 @@
         ],
         [
           1129,
-          640
+          81
         ],
         [
           1160,
-          658
+          99
         ]
       ],
       "y": [
@@ -478,17 +478,18 @@
         ],
         [
           417,
-          237
+          81
         ],
         [
           447,
-          254
+          98
         ]
       ],
       "size": [
-        658,
-        254
+        99,
+        98
       ],
+      "short": 64,
       "rows": {
         "card.frame.dark": {
           "slice": {
@@ -504,13 +505,91 @@
             7
           ],
           "run": [
-            623,
-            220
+            64,
+            64
           ]
         }
       },
       "file": "trim/card.frame.dark.png",
-      "sha256": "ed96b5a6aa196be3a5b3b3c06a8adec3bed5e12db360148273def54a497389a8"
+      "sha256": "9a9f6ba36e7f53dbffc0ce17ee2c683d517fbd8200f5cfeccf08f8b4e7fe6ef6"
+    },
+    "kit/card.frame.default.png": {
+      "of": "assets-src/ui-kit/original/redraw/card.frame.default.frame.png",
+      "of_sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+      "from": [
+        1075,
+        374
+      ],
+      "scale": 1.7058666666666666,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "banish_confirm/banish_carried_computer",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          43,
+          43
+        ],
+        [
+          1036,
+          107
+        ],
+        [
+          1075,
+          146
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          341,
+          94
+        ],
+        [
+          374,
+          127
+        ]
+      ],
+      "size": [
+        146,
+        127
+      ],
+      "short": 64,
+      "rows": {
+        "card.frame.default": {
+          "slice": {
+            "left": 43,
+            "top": 30,
+            "right": 39,
+            "bottom": 33
+          },
+          "band_px": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "run": [
+            64,
+            64
+          ]
+        }
+      },
+      "file": "trim/card.frame.default.png",
+      "sha256": "36160b4fd7e81900d24238cdb5a8d342721a1c67e1c80373d7b78debe6393973"
     },
     "kit/card.frame.evolved.webp": {
       "of": "assets-src/ui-kit/original/redraw/card.frame.evolved.frame_t5.webp",
@@ -537,11 +616,11 @@
         ],
         [
           1773,
-          1124
+          237
         ],
         [
           2046,
-          1297
+          410
         ]
       ],
       "y": [
@@ -563,9 +642,10 @@
         ]
       ],
       "size": [
-        1297,
+        410,
         382
       ],
+      "short": 64,
       "rows": {
         "card.frame.evolved": {
           "slice": {
@@ -581,13 +661,13 @@
             51
           ],
           "run": [
-            951,
+            64,
             36
           ]
         }
       },
       "file": "trim/card.frame.evolved.webp",
-      "sha256": "205f5a3e6c01e1c54f32495e12a355d6852b605265e368bf418f7cbdc0d8eaec"
+      "sha256": "b86f2cdcb721f3da05d78721c5ce50a17943ee1ec8ee004d0d9d9de912fdcf61"
     },
     "kit/card.frame.gold.png": {
       "of": "assets-src/ui-kit/original/redraw/card.frame.gold.frame.png",
@@ -614,11 +694,11 @@
         ],
         [
           1152,
-          910
+          95
         ],
         [
           1191,
-          941
+          126
         ]
       ],
       "y": [
@@ -632,17 +712,18 @@
         ],
         [
           494,
-          390
+          94
         ],
         [
           531,
-          420
+          124
         ]
       ],
       "size": [
-        941,
-        420
+        126,
+        124
       ],
+      "short": 64,
       "rows": {
         "card.frame.gold": {
           "slice": {
@@ -658,13 +739,13 @@
             17
           ],
           "run": [
-            879,
-            361
+            64,
+            64
           ]
         }
       },
       "file": "trim/card.frame.gold.png",
-      "sha256": "db95a863bdca006c81449cd567b940d9c1d113e0a40f6169e5c10b1e952e053a"
+      "sha256": "dc8a9799f8a789c3331288c29b9bdcc77e12361dcc81fe84d1539dc292d3d093"
     },
     "kit/chest.front.closed.png": {
       "of": "assets-src/ui-kit/pieces/chest.front.closed.png",
@@ -717,10 +798,10 @@
         1098,
         906
       ],
-      "scale": 0.5938189845474614,
+      "scale": 0.7428256070640177,
       "widest": {
         "window": "3840 x 2160",
-        "layout": "chest/chest_summary_one_computer",
+        "layout": "chest/chest_burst_computer",
         "how": "composed"
       },
       "by": "the longer side of a whole picture",
@@ -731,7 +812,7 @@
         ],
         [
           1098,
-          653
+          816
         ]
       ],
       "y": [
@@ -741,18 +822,18 @@
         ],
         [
           906,
-          539
+          674
         ]
       ],
       "size": [
-        653,
-        539
+        816,
+        674
       ],
       "rows": {
         "chest.front.open": {}
       },
       "file": "trim/chest.front.open.png",
-      "sha256": "71fc412b739789123347047c45e72baade1d1ba07090b2a6de38b2b3f30af7c9"
+      "sha256": "bb79b77032b60b4ee0671f3d7ec35bf514c6c27315a7c3f512e0c928e06c7abc"
     },
     "kit/divider.arm.png": {
       "of": "assets-src/ui-kit/pieces/divider.arm.png",
@@ -2033,10 +2114,10 @@
         2048,
         214
       ],
-      "scale": 0.7429906542056075,
+      "scale": 0.9252336448598131,
       "widest": {
-        "window": "3840 x 2160",
-        "layout": "chest/chest_overflow_computer_t150",
+        "window": "2556 x 1179",
+        "layout": "chest/chest_peak_three_sideways_phone_t150",
         "how": "composed"
       },
       "by": "the height of a plate",
@@ -2047,15 +2128,15 @@
         ],
         [
           165,
-          123
+          153
         ],
         [
           1883,
-          1400
+          1743
         ],
         [
           2048,
-          1523
+          1896
         ]
       ],
       "y": [
@@ -2065,39 +2146,39 @@
         ],
         [
           214,
-          159
+          198
         ]
       ],
       "size": [
-        1523,
-        159
+        1896,
+        198
       ],
       "rows": {
         "section.strip": {
           "caps": [
-            123,
-            123
+            153,
+            153
           ],
           "clear_from": [
-            81,
-            80
+            100,
+            99
           ],
-          "run": 1277
+          "run": 1590
         },
         "section.strip.iron": {
           "caps": [
-            123,
-            123
+            153,
+            153
           ],
           "clear_from": [
-            81,
-            80
+            100,
+            99
           ],
-          "run": 1277
+          "run": 1590
         }
       },
       "file": "trim/section.strip.iron.webp",
-      "sha256": "88f150898d11d26433c76b752bbad91849f2b95ca9f68d3c1ad8b54873e76a5e"
+      "sha256": "39cf6be3157451552524ebe91ed22f3421937dd204a799b6121fee78a07dcd16"
     },
     "kit/slot.hud.final.png": {
       "of": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",

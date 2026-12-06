@@ -12,6 +12,22 @@
 // never one group on another; what was MEASURED for it stands at each pick below and in
 // assets-src/floor-la1/RECIPE.md (floor pass 5), read by assets-src/floor-la1/look_measure.py.
 
+/**
+ * THE LAY OF THE BASE: the side of the tile as it is laid, as a share of the side it was painted for (frames.json,
+ * `tileL`: its pixels at the sharpest window's pixels a L when the whole field is in view).
+ * PICK (the lead's ruling of Dec 6, 2026, 7:23 AM MT, on the dry sheet of the base at 8.33 L: "THE DENSER LAY ...
+ * GOES INTO THE GAME as the working lay, your one figure of the lay, a named figure with its pick line"; Brandon
+ * of the closer view: "You really don't get to see the beautiful quality of the assets"). Three quarters: with it
+ * the tile's pixels meet the sharpest window's one to one where the field starts closer (src/data/settings.json
+ * l.2724, `field_zoom_start`, 0.75 today; game-plan addendum 035), so the grass is no longer drawn larger than
+ * it was painted beside a rider drawn sharp, and with the whole field in view it is drawn at three quarters of
+ * its pixels. A look's figure and no reading of the data: were it read from the start of the view, the lay and
+ * every stored picture of it would move with a player's choice of start. tests/world/floors/floor.test.ts holds
+ * it to the data: at the data's start no window draws the tile larger than it was painted. The picture is not
+ * made again and no byte of picture memory is added: the same frame, laid closer.
+ */
+export const BASE_LAY = { side: 0.75 } as const;
+
 /** One kind of decal: the frames it draws from and how it lies. */
 export interface DecalKind {
   readonly name: string;
@@ -64,6 +80,13 @@ export interface DecalKind {
   readonly cellHL?: number;
   /** True: every other row of its cells lies half a cell on along x, as the courses of a paved way do. */
   readonly bond?: boolean;
+  /**
+   * True: none of this kind lies nearer the foot of a standing solid the lay knows (layout.ts, feetOf: a Walled
+   * Courtyard's pinned pillars) than that solid's painted height, box to foot. The lead's ruling of Dec 6, 2026,
+   * 5:20 AM MT: "no loose paving slab of the pillar's stone colour is laid nearer a pillar's foot than the
+   * pillar's own height" (beside a pillar a group of slabs read as a piece fallen from it).
+   */
+  readonly offFeet?: boolean;
 }
 
 /**
@@ -78,7 +101,7 @@ export interface DecalKind {
 const WEAR_ALPHA = 0.7;
 
 /** The paving of the field (its picks: the comment over DECALS). */
-const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], cellL: 2.8, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2 };
+const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], cellL: 2.8, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2, offFeet: true };
 
 /**
  * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the
@@ -307,8 +330,9 @@ export const RING_GATE = {
  *    spar over `banner` of the share once its stakes are half up.
  *  - `fall`: THE BREAK over the item's share (the scene's, over the plan's `boss_arena_band_fades_s`): each
  *    stake breaks at a moment of its own before `by` of the share and a picture of a broken stake lies at its
- *    foot from then; the banners fade out by `by`; what lies and the gates fade from `fadeFrom` to nothing at
- *    the share's end.
+ *    foot from then; a banner falls with its stakes (the lead's ruling of Dec 5, 2026, 5:23 PM MT): from a
+ *    moment of its own it comes down over `banner` of the share, and all are down by `by`; what lies and the
+ *    gates fade from `fadeFrom` to nothing at the share's end.
  */
 export const RING_WALL = {
   part: 'walls-la1',
@@ -329,7 +353,7 @@ export const RING_WALL = {
   shade: { colour: 0x141008, alpha: 0.3, wide: 0.75, deep: 0.3 },
   gateGap: 0.2,
   rise: { each: 0.4, banner: 0.25 },
-  fall: { by: 0.4, fadeFrom: 0.5 },
+  fall: { by: 0.4, fadeFrom: 0.5, banner: 0.2 },
 } as const;
 
 /**
@@ -394,11 +418,13 @@ export const PIKE_ROW = {
  *    taken by a signature drawn as spent"): it crumbles, no burst: stones, then grit.
  *  - `fadeFrom`: the share of that show from which what lies fades to nothing at its end.
  *  - `fall`: the block while it falls (game-plan/ENEMIES-bosses.md l.444, card S2: "Strike, 0.15 s: the block
- *    lands. Heavy."; l.442: "the block's shadow grows inside it"; the plan names no height and no fade). `fromL`:
- *    how far over its place the block stands at the fall's first tick; it comes down as a thing let go, faster
- *    with every step. `faint`, `fadeIn`: how much of it is there at that first tick, and the share of the fall
- *    from which it is wholly there. `shadowFrom`: the share of the lying block's shadow, in width and in
- *    darkness, that lies on the ground at the first tick; it grows evenly to the whole as the block lands.
+ *    lands. Heavy."; l.442: "the block's shadow grows inside it as the fill closes"; the plan names no height and
+ *    no share). `fromL`: how far over its place the block stands at the fall's first tick; it comes down as a
+ *    thing let go, faster with every step, and is whole from that first tick (the lead's ruling of Dec 5, 2026,
+ *    4:11 PM MT: "the faint first ticks go"). `shadowFrom`: the share of the lying block's shadow, in width and
+ *    in darkness, that lies on the ground at THE TELL'S first tick (the same ruling: "the foot item is listed
+ *    from the tells first tick ..., your painter grows the shadow through the tell"); it grows evenly to the
+ *    whole as the block lands. A PICK of the floors: a small dark spot at first, so that it is seen to grow.
  */
 export const FALLEN_BLOCK = {
   part: 'walls-la1',
@@ -408,5 +434,5 @@ export const FALLEN_BLOCK = {
   shattered: [{ heap: 0, until: 1 / 3 }, { heap: 1, until: 2 / 3 }, { heap: 2, until: 1 }],
   spent: [{ heap: 1, until: 1 / 2 }, { heap: 2, until: 1 }],
   fadeFrom: 0.8,
-  fall: { fromL: 3, faint: 0.35, fadeIn: 0.3, shadowFrom: 0.6 },
+  fall: { fromL: 3, shadowFrom: 0.2 },
 } as const;

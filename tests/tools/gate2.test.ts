@@ -85,6 +85,17 @@ describe('the tests of a measure, read from the report of npm test', () => {
     expect(g.printedBy(out, 'M7')).toEqual(['M7: 10 keys drawn, 0 not in the text file, 0 do not fit']);
   });
 
+  // Dec 5, 2026: the proof of the gate by records on 1fe21cdc differed in one line, M9: the same seven sentences,
+  // one of them 7th in the whole-length gate and 4th by records. The test files of npm test end in the order the
+  // workers end, which is of the run and not of the tree: the gate lays a measure's lines in an order of its own.
+  it('lays the lines a measure printed in one order, whichever test file ended first', () => {
+    const lines = ['M9: the named elites\' hand: with a ground mark 2', 'M9: enemies\' hands: with a ground mark 3', 'M9: the bosses\' loop: 1 card'];
+    const orders = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map((o) => g.printedBy(`${o.map((i) => lines[i]).join('\nstdout | a.test.ts\n')}\n`, 'M9'));
+    for (const got of orders) expect(got).toEqual(orders[0]);
+    expect([...orders[0]].sort()).toEqual([...lines].sort());
+    expect(orders[0]).toEqual([...lines].sort());
+  });
+
   const m = { id: 'M7', needsCounts: true, what: 'What it proves', owner: 'the screens' };
   it('is not built with no test, fails on a failed or skipped test or a missing count, and passes else', () => {
     expect(g.readTests({ ...m, tests: [], printed: [] }).state).toBe('NOT BUILT');

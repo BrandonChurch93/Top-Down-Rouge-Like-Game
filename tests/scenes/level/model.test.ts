@@ -3,7 +3,7 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, FLASHING, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
+import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, FLASHING, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
@@ -64,8 +64,17 @@ describe('the model of a level\'s scene', () => {
         expect(all.indexOf(take)).toBeLessThan(all.findIndex(isKnight));
         expect(all.indexOf(take)).toBeGreaterThan(all.reduce((last, it, i) => (it.kind === 'enemy' && !it.windPart ? i : last), -1));
       }
+      // The Level Up ring is laid apart as well, on the ground under every mark (the lead's ruling of Dec 6,
+      // 2026, 1:12 AM MT; kinds.ts, RINGS_UNDER_THE_MARKS): the demo state holds one; its own place is
+      // measured in take-rings.test.ts, here it lies after the floor and before the first mark.
+      const grounded = all.filter((it) => it.kind === 'ring' && (RINGS_UNDER_THE_MARKS as readonly string[]).includes(it.look));
+      expect(grounded.length).toBeGreaterThan(0);
+      for (const ring of grounded) {
+        expect(all.indexOf(ring)).toBeGreaterThan(all.findIndex((it) => it.kind === 'ground'));
+        expect(all.indexOf(ring)).toBeLessThan(all.findIndex((it) => it.kind === 'hazard' || it.kind === 'warning'));
+      }
       // A mark's second item, its pale line, is listed apart as well (R123; mark-line.test.ts holds its place).
-      const list = all.filter((it) => !it.windPart && !takes.includes(it) && it.line !== true);
+      const list = all.filter((it) => !it.windPart && !takes.includes(it) && !grounded.includes(it) && it.line !== true);
       expect(list[0]!.kind).toBe('ground');
       for (let i = 1; i < list.length; i++) expect(LAYER[list[i]!.kind]).toBeGreaterThanOrEqual(LAYER[list[i - 1]!.kind]);
       const bodies = list.filter((it) => it.kind === 'enemy');
@@ -699,7 +708,8 @@ describe('the model of a level\'s scene', () => {
     expect(n.slamMaxL).toBeLessThanOrEqual(n.maxL);
     const decay = ticksOf(settingNumber('camera_shake_decay_s'));
 
-    const dev = demoScene(aspectOf('wide'));
+    // The plan's amounts are in L of the window itself: the bed is laid there, by name. What a closer view does to them: screen-shake-door.test.ts.
+    const dev = demoScene(aspectOf('wide'), undefined, ZOOM_NONE);
     const state = dev.state;
     const weapon = state.meta.start.loadout.starter;
     const body = state.enemies.find((e) => e.form === 'regular')!;
@@ -784,7 +794,8 @@ describe('the model of a level\'s scene', () => {
     expect(pickupSize()).toBe(settingNumber('pickup_collect_radius_L'));
     expect(riderRadius()).toBe(settingNumber('rider_body_radius_L'));
     expect(gemTiers()).toBe(settingNumbers('gem_tier_breaks').length + 1);
-    const dev = demoScene(aspectOf('ipad'));
+    // The window itself, by name: the view's sides are the window's.
+    const dev = demoScene(aspectOf('ipad'), undefined, ZOOM_NONE);
     expect({ w: dev.state.view.w, h: dev.state.view.h }).toEqual(viewOf(aspectOf('ipad')));
     const model = new SceneModel();
     const list = copy(model.list(dev.state, 1));

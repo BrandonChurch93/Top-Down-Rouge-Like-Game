@@ -38,7 +38,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unre
 import type { WorldDoor } from '../../index';
 import { PAINTED, bodyLines } from '../../bodies/index';
 import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
-import { bodyBoxOf, deathPainter, kegFacts, pennantFacts, pulseRadiusL } from '../index';
+import { bodyBoxOf, deathPainter, greatFacts, kegFacts, pennantFacts, pulseRadiusL } from '../index';
 import { QUARREL as GAME_QUARREL } from '../shots';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
@@ -69,7 +69,25 @@ import type { BombardierOwn } from '../../../sim/boss/bombardier';
 import type { KegBlast, KegFlight, KegRoll, KegView } from './kegs';
 import { KEG_FLASH as GAME_KEG_FLASH, KEG_LOOKS as GAME_KEG_LOOKS, blastSplinters as gameBlastSplinters, kegBlastLife as gameKegBlastLife, kegLobAt as gameKegLobAt, kegPainter as gameKegPainter, kegRollAt as gameKegRollAt } from '../kegs';
 import type { KegLook as GameKegLook } from '../kegs';
-import { kitCard, kitCardNumber, kitNumber } from '../../../data/index';
+import { kitCard, kitCardDurationS, kitCardNumber, kitNumber } from '../../../data/index';
+import { laneTold } from '../../../sim/boss/role';
+import { COIN, coinAt, coinDropTicks, coinLifeTicks, coinStray, flickLeg, legAt, legPieceOf } from './strays';
+import type { LegLook } from './strays';
+import { greatBurst, greatBurstLife } from './great';
+import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
+import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
+import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
+import { STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone } from '../stones';
+import { pyreRing } from '../pyre';
+import { FIREBALL_PART_SETTING } from '../open';
+import type { PyreWords } from './pyre';
+import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
+import { planWord } from '../../../sim/weapons/plan_words';
+import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
+import { KEG_PUFFS } from '../kegs';
+import { deadFusePainter } from '../deadfuse';
+import { deadFuseFacts, deadFuseLifeTicks } from '../index';
+import type { GreatLook } from './great';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
 import { codeMotionOfRegular, regularClipTable, stepHz } from '../../bodies/plan';
 
@@ -261,6 +279,15 @@ function layGamePennant(item: WorldItem, sink: WorldSink): void {
 /** The ids of the bodies shown to the scene as frozen (`iceHere`), for a still alone; none in a ride. */
 let iced: number[] = [];
 const FROZEN_LOOK = 'frozen';
+/** Where the page lays its stand-in Rune Stones, in L from the knight (the key `stones1t20`): two close as the two of one throw, one below him, one above. */
+/** The strength of the round disc a sheet sets beside the plan's shadow (assets-src/fx-stone/sheet_take.py, RIM_FILL: what the lead looked at). */
+const STONE_ROUND_DISC = 0.2;
+const STONE_PLACES: readonly (readonly [number, number])[] = [[1.5, -0.55], [1.95, 0.1], [-1.35, 0.9], [0.35, -1.6]];
+/**
+ * The ways the page tells of its stand-in glaives, by the id of the shape (the keys `glaiveOt<age>` and `glaiveBt<age>`): the scene of this main tells a flown circle no way
+ * (the contract's line (B) is T52's), so the page's own line of the Rime Glaive writes `size2` (the data's step, the length of its last move) and `angle` into the item it hands the GAME'S painter, as the scene will.
+ */
+const glaiveWays = new Map<number, number>();
 /** The lines of the bodies' painters the page has laid its pennant behind, so that none is wrapped twice. */
 const pennantLines = new Set<string>();
 /** `groundShownAs`: the strength the page shows the ground looks' one layer at in place of the scene's own (view.ts, GROUND_LAYER); null: the scene's own. */
@@ -303,6 +330,10 @@ type Kegged = {
   props?: unknown[];
   /** Frames of the pack laid as pictures (`frames` of kegsHere, by the game's painters alone): the carrier's id to the frame and its place. */
   frames?: Map<number, { frame: string; x: number; y: number }>;
+  /** Drafts of dev/strays.ts (`coins`, `legs` of kegsHere), each on its carrier: laid by the page alone, nothing of them in the game. */
+  strays?: Map<number, (sink: WorldSink) => void>;
+  /** Stand-in coins of the rules (`gold` of kegsHere): coins of the field in the copy of the state the scene is shown, so the scene's own painter draws each as land 1's pickup. */
+  gold?: unknown[];
   flights: Map<number, KegFlight>; blasts: Map<number, KegBlast>; rolls: Map<number, KegRoll>; views?: Map<number, KegView>;
   /** By the GAME's painters (`kegsAs('game')`): the item the scene will hand for the carrier's id, and its look. */
   game?: Map<number, { look: GameKegLook; item: KegItemOfScene }>;
@@ -316,6 +347,15 @@ let kegged: Kegged | null = null;
  * flown). The scene hands no such item before its T49: the page builds it from the same facts, STATED on the sheet.
  */
 let kegsBy: 'draft' | 'game' = 'draft';
+/** The picks of the Pyre Nova's draft (dev/pyre.ts) the page's painters read, and the naming of its painter (`pyreAs`; a word of `flashHere`). */
+let pyreWords: PyreWords = PYRE_WORDS;
+function pyreBy(by: 'band' | 'embers' | 'rule' | 'built'): void {
+  // `built`: the game's own painter (src/world/effects/pyre.ts), named as index.ts names it
+  if (by === 'built') { register('shape', PYRE_LOOK, ANY, pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING))); return; }
+  if (by === 'band') register('shape', PYRE_LOOK, ANY, pyreBand(frameInfo, effects, () => pyreWords, trailBandL(), settingNumber(FIREBALL_PART_SETTING)));
+  else if (by === 'embers') register('shape', PYRE_LOOK, ANY, pyreEmbers(frameInfo, effects, () => pyreWords));
+  else unregister('shape', PYRE_LOOK, ANY);
+}
 const GAME_FLASH_BY = GAME_KEG_FLASH.by;
 const GAME_FLASH_REDUCED = GAME_KEG_FLASH.reduced;
 type KegItemOfScene = { id: number; x: number; y: number; x2: number; y2: number; size: number; angle: number; t: number; flown: number };
@@ -327,6 +367,8 @@ function kegsByGame(q: Kegged): WorldPainter {
     // a frame of the pack laid as a picture at the pack's own size and anchor (the Badger's key beside a set keg: no body of the rules)
     const fr = q.frames?.get(item.id);
     if (fr) { const f = frameInfo(fr.frame); if (f) sink.picture(fr.frame, fr.x, fr.y, f.wL, f.hL, 0, 0xffffff, 1, f.ax, f.ay); return; }
+    const stray = q.strays?.get(item.id);
+    if (stray) { if (q.kegs) stray(sink); return; }
     const g = q.game?.get(item.id);
     if (!g) { q.shotWas?.(item, sink); return; }
     if (!q.kegs) return;
@@ -335,6 +377,15 @@ function kegsByGame(q: Kegged): WorldPainter {
 }
 /** PICK of the sheet (no body is painted for the Badger): the paw that throws stands this many of a boss's body radii over his ground point. */
 const KEG_PAW_RADII = 2;
+/** A measuring still's flat panel, in the Great Barrel's ring radii a side: the page's own, wide enough for all of the burst's smoke (the script reads its place back from the picture). */
+const PANEL_OF_RING = 3.2;
+/** A sink that lets through the smoke's two pictures and nothing else (a measuring still: the game's burst, its other pieces held back). */
+function smokeAlone(sink: WorldSink): WorldSink {
+  const o = Object.create(sink) as WorldSink;
+  o.add = () => undefined;
+  o.picture = (frame, ...rest) => { if ((KEG_PUFFS as readonly string[]).includes(frame)) sink.picture(frame, ...rest); };
+  return o;
+}
 
 /**
  * THE KEGS OF A REAL FIGHT (the kegs' sheet 2): what the page saw of the Powder-Badger's bag while it rode, read
@@ -371,13 +422,76 @@ function watchKegs(st: State): void {
   for (const [id, k] of rollsSeen) if (!there.has(id) && now < k.endAt) rollsSeen.delete(id);
 }
 
+/**
+ * THE DEAD FUSE'S POPS OF A REAL RIDE (the lead's ruling of Dec 6, 2026, 5:39 AM MT: "THE PROOF is a film ... in the
+ * game ... with a real death"): what the page saw of the rules' pops while it rode, read after each step and never
+ * written (src/sim/enemies/sapper.ts, `died`: a hazard of the hand `sapper.dead`, a circle at the death point, `own.at`
+ * the tick it goes off, `own.waits` true on a chain's link). The scene of this main hands no item for a pop, so the
+ * page remembers what its two items would say, and `tellDeadFuses` shows the scene a COPY of the state with them:
+ * the pop's ground look on the rules' own neutral mark while the hazard stands and on a copy of it after (under the
+ * bodies), its smoke on a carrier among the shots (over the bodies). The rules' state is never written.
+ */
+type PopSeen = { id: number; x: number; y: number; r: number; at: number; link: boolean; seen: number; hazard: State['hazards'][number]; view: { x: number; y: number; w: number; h: number } };
+const popsSeen = new Map<number, PopSeen>();
+let popsWatchedAt = -1;
+let popsTold = false;
+const POP_HAND = 'sapper.dead';
+function watchPops(st: State): void {
+  const now = st.clock.tick;
+  if (now < popsWatchedAt) popsSeen.clear();
+  popsWatchedAt = now;
+  for (const h of st.hazards) {
+    if (h.own['hand'] !== POP_HAND || h.shape.kind !== 'circle' || popsSeen.has(h.id)) continue;
+    popsSeen.set(h.id, { id: h.id, x: h.shape.x, y: h.shape.y, r: h.shape.r, at: h.own['at'] as number, link: h.own['waits'] === true, seen: now, hazard: h, view: { x: st.view.x, y: st.view.y, w: st.view.w, h: st.view.h } });
+  }
+}
+/** The ticks since the pop went off (`own.at`: the tick of the death for a Sapper the rider felled, the chain's delay later for a link; MEASURED on a ride: the page's clock after the step of a death reads the death's own tick). */
+const popAgo = (p: PopSeen, now: number): number => now - p.at;
+const popItem = (p: PopSeen, now: number): WorldItem => ({ id: p.id, x: p.x, y: p.y, x2: 0, y2: 0, size: p.r, angle: 0, t: popAgo(p, now) / deadFuseLifeTicks() }) as unknown as WorldItem;
+/** The carriers of this picture: the id the scene's item wears, and the pop it stands for. */
+const popSmokeOf = new Map<number, PopSeen>();
+const popGroundOf = new Map<number, PopSeen>();
+function withPops(st: State): State {
+  popSmokeOf.clear(); popGroundOf.clear();
+  if (!popsTold) return st;
+  const now = st.clock.tick, life = deadFuseLifeTicks();
+  const more: unknown[] = [];
+  const r = behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
+  let n = 0;
+  for (const p of popsSeen.values()) {
+    const ago = popAgo(p, now);
+    if (ago < 0 || ago >= life) continue;
+    // the smoke: a carrier among the shots in flight (the scene lays a shot over the bodies)
+    const smoke = Number.MAX_SAFE_INTEGER - 900 - n++;
+    more.push({
+      id: smoke, ownerId: -1, owner: 'enemies', attack: BOLT_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'live',
+      shape: { kind: 'capsule', x0: p.x, y0: p.y, x1: p.x, y1: p.y, r }, liveAt: now, endAt: now + 1, once: true, raw: 0,
+      prev: { x: p.x, y: p.y }, own: { hand: BOLT_HAND, vx: 0, vy: 0, group: smoke, rays: 1, stays: false, free: true, ox: p.x, oy: p.y },
+    });
+    popSmokeOf.set(smoke, p);
+    // the ground: the rules' own neutral mark while its hazard stands; after it a copy of that hazard (the mark's own spark is not laid on the copy)
+    if (st.hazards.some((h) => h.id === p.id && h.phase !== 'spent')) popGroundOf.set(p.id, p);
+    else { const ground = Number.MAX_SAFE_INTEGER - 900 - n++; more.push({ ...p.hazard, id: ground, phase: 'tell', liveAt: now + life, endAt: now + life }); popGroundOf.set(ground, p); }
+  }
+  return more.length ? ({ ...st, hazards: [...st.hazards, ...more] } as unknown as State) : st;
+}
+
 /** `shotsHide`: the picture without an enemy's shot in flight (a sheet's bare still of a real ride): the live missiles are left out of the copy the scene is shown, the state itself untouched. */
 let shotsHidden = false;
 
+/**
+ * `dangerShown(false)`: the picture without the enemies' danger marks and shots (a twin for the marks' own screen, tools/mark-floor.mjs:
+ * "the same still with the painted floor and no mark"): they are left out of the copy the scene is shown; a Dead Fuse's own pop stays, so that
+ * the heap of a chain stands in both stills. The state itself is untouched.
+ */
+let dangerHidden = false;
+/** With `dangerHidden`: the pops' own hazards are left out too (whose picture a thing at a pop is: with them gone, what stays is neither the marks' nor the pop's). */
+let popsHidden = false;
 function shownState(): State {
-  const st000 = shownState0();
+  const st0000 = shownState0();
+  const st000 = withPops(dangerHidden ? ({ ...st0000, hazards: st0000.hazards.filter((h) => h.owner !== 'enemies' || (!popsHidden && h.own['hand'] === POP_HAND)) } as unknown as State) : st0000);
   const st00 = shotsHidden ? ({ ...st000, hazards: st000.hazards.filter((h) => !isShot(h)) } as unknown as State) : st000;
-  const st = kegged && kegged.tick === st00.clock.tick ? ({ ...st00, hazards: [...st00.hazards, ...kegged.hazards], ...(kegged.props?.length ? { field: { ...st00.field, props: [...st00.field.props, ...kegged.props] } } : {}) } as unknown as State) : st00;
+  const st = kegged && kegged.tick === st00.clock.tick ? ({ ...st00, hazards: [...st00.hazards, ...kegged.hazards], ...(kegged.props?.length || kegged.gold?.length ? { field: { ...st00.field, props: [...st00.field.props, ...(kegged.props ?? [])], coins: [...st00.field.coins, ...(kegged.gold ?? [])] } } : {}) } as unknown as State) : st00;
   const q = quarrelled;
   if (!q || q.tick !== st.clock.tick) return st;
   const pose = q.pose;
@@ -664,10 +778,13 @@ const effectsDev = {
    * and leave); absent: this window's own. One run shown in several windows is played in one field, as the
    * capture's `npm run view` shows one replay in the four windows; the drawing is this window's.
    */
-  startRun(rowName: string, seed: number, fieldAspect?: number, at?: { land: number; level: number }): { w: number; h: number } {
+  startRun(rowName: string, seed: number, fieldAspect?: number, at?: { land: number; level: number }, fieldZoomStart?: number, starter?: string): { w: number; h: number } {
     if (!(CAP_ROW_NAMES as readonly string[]).includes(rowName)) throw new Error(`There is no cap row "${rowName}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
     // `at`: another level than the first ride's, with the test's switch `keptAlive` (the contract's, types.ts: a hit lands and is counted, the health never falls under 1), so that the page's own rider reaches the level's later bodies: said in the facts of every still of it
-    run = createSim({ ...firstRideStart(), ...(at ? { level: levelId(at), keptAlive: true } : {}), view: viewOf(fieldAspect ?? width / height) }, seed, rowName as CapRowName, buildModules());
+    // `starter`: the ride begins with that weapon of the data in the place of the first ride's (the start's own word `loadout.starter`, nothing written into a state): for a film of
+    // a weapon no hand of the page's ride offers in time; no screen of the game starts so unless the weapon is a starter: said in the facts of every still of it
+    const first = firstRideStart();
+    run = createSim({ ...first, ...(starter ? { loadout: { ...first.loadout, starter: starter as typeof first.loadout.starter } } : {}), ...(at ? { level: levelId(at), keptAlive: true } : {}), ...(fieldZoomStart ? { fieldZoomStart } : {}), view: viewOf(fieldAspect ?? width / height) }, seed, rowName as CapRowName, buildModules());
     replayInputs = null;
     scene.reset();
     seen = [];
@@ -738,6 +855,7 @@ const effectsDev = {
       const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
       played += 1;
       watchKegs(sim.state);
+      watchPops(sim.state);
       const spreads: { x: number; y: number }[] = [];
       for (const e of report.events) {
         if (e.type === 'enemyKilled') {
@@ -1007,6 +1125,9 @@ const effectsDev = {
   pennantsCured(words: Partial<PennantWords> | null): PennantWords {
     const all = { ...PENNANT_WORDS, ...(words ?? {}) } as PennantWords;
     curedPennant = words ? pennantWith(all, pennantFacts()) : null;
+    // The ride's OWN pennants (the scene's items of the kind `status` and the look `rallied`, where a Rally stands at the still's tick) go under the
+    // same words: a cure's still shows no pennant of the game's beside the cure's. null lays the game's painter again, as index.ts names it.
+    register(STATUS_KIND as WorldKind, RALLIED_LOOK, ANY, curedPennant ?? gamePennant);
     return all;
   },
   /** Who paints the pennants of `pennantsHere` from now on: the sheet's painter or the game's (see `pennantsBy`). */
@@ -1099,9 +1220,76 @@ const effectsDev = {
     const now = st.clock.tick;
     const at = st.rider.pos;
     const near = [...st.enemies].filter((e) => (e as unknown as { hp: number }).hp > 0).sort((a, b) => Math.hypot(a.pos.x - at.x, a.pos.y - at.y) - Math.hypot(b.pos.x - at.x, b.pos.y - at.y))[0]?.pos ?? { x: at.x + 1, y: at.y };
-    const laid: { what: string; weapon: string; shape: unknown }[] = [];
-    const lay = (what: string, weapon: string, shape: unknown): void => { laid.push({ what, weapon, shape }); };
+    glaiveWays.clear();
+    const laid: { what: string; weapon: string; shape: unknown; life?: { from: number; until: number }; form?: string }[] = [];
+    const lay = (what: string, weapon: string, shape: unknown, life?: { from: number; until: number }, form?: string): void => { laid.push({ what, weapon, shape, ...(life ? { life } : {}), ...(form ? { form } : {}) }); };
     for (const what of whats) {
+      // THE PYRE NOVA'S RING (dev/pyre.ts, a draft): `pyre1g20` the ring of the first rank on tick 20 of its growth, `pyreEg32` the evolved row's rings on tick 32 of the
+      // first's growth (the second starts `w_pyre_second_ring_after_s` after it), as the rules lay them (src/sim/weapons/pyre_nova.ts: bandAt, the life of the growth),
+      // the last radius the row's own with no Area, under the weapon's cap; the page's switch `pyreAs` names the painter
+      // a word's last letter names another painter for it: `pyre1g20e` the embers, `pyre1g20r` none (the rule's ring as the game showed it before the build),
+      // `pyre1g20b` THE BUILT ONE (src/world/effects/pyre.ts)
+      const pyre = /^pyre([1-9E])g(\d+)([erb]?)$/.exec(what);
+      if (pyre) {
+        pyreBy(pyre[3] === 'e' ? 'embers' : pyre[3] === 'r' ? 'rule' : pyre[3] === 'b' ? 'built' : 'band');
+        const evolved = pyre[1] === 'E';
+        const radius = evolved ? settingNumber('w_pyre_radius_L_evolved') : settingNumbers('w_pyre_radius_L')[Number(pyre[1]) - 1] ?? 0;
+        const last = Math.min(radius, settingNumber('w_pyre_radius_cap_L'));
+        const span = ticksOf(settingNumber('w_pyre_hit_s'));
+        const rings = evolved ? settingNumber('w_pyre_rings_evolved') : 1;
+        for (let no = 0; no < rings; no++) {
+          const into = Number(pyre[2]) - ticksOf(no * planWord('w_pyre_second_ring_after_s'));
+          if (into < 0 || into >= span) continue;
+          const { inner, outer } = pyreBandAt(last, into, span);
+          lay(what, PYRE_LOOK, { kind: 'ring', x: at.x, y: at.y, rInner: inner, rOuter: outer }, { from: now - into, until: now - into + span - 1 }, evolved ? 'evolved' : 'base');
+        }
+      }
+      // THE RUNE STONES' STONES (../stones.ts, the game's painter): `stones1t20` four stones about the knight as the rules lay one in flight (src/sim/weapons/rune_stones.ts
+      // l.250: a circle of the hit radius), each 20 ticks and a few more into its life, with no Area; `stonesCt20` the same with Area at its cap (`area_mult_cap`).
+      // Two stand close as the two of one throw do. PLACES OF THE PAGE, not of a ride: no ride of the page's rider reaches the weapon's card.
+      const stones = /^stones([1C])t(\d+)(o?)$/.exec(what);
+      if (stones) {
+        // a last `o`: the same stones over A ROUND DISC of the hit circle at the second sheet's strength (the lead's words of 3:02 AM MT, withdrawn at 3:04 AM for the
+        // plan's law), for the sheet that sets the two side by side; with no `o` the game's own painter stands as index.ts names it
+        if (stones[3] === 'o') register('shape', STONE_LOOK, ANY, runeStone(frameInfo, settingNumber(STONE_PART_SETTING), ticksOf(1), () => ({ ...planShadow(), tall: planShadow().wide, strength: STONE_ROUND_DISC })));
+        const r = settingNumber(STONE_PART_SETTING) * (stones[1] === 'C' ? settingNumber('area_mult_cap') : 1);
+        const span = ticksOf(settingNumber('w_runestones_life_s'));
+        STONE_PLACES.forEach(([dx, dy], i) => {
+          const into = Number(stones[2]) + i * STONE_PLACES.length;
+          lay(what, STONE_LOOK, { kind: 'circle', x: at.x + dx, y: at.y + dy, r }, { from: now - into, until: now - into + span - 1 });
+        });
+      }
+      // THE CINDER HATCHETS' FAN (../hatchets.ts, the game's painter): `hatchets1t12R` the fan of rank 1 (the data's count over the data's angle) 12 ticks after it was loosed,
+      // thrown to the knight's right (`L`: his left), each hatchet the rules' capsule from where it was a tick ago to where it is (src/sim/weapons/cinder_hatchets.ts), at the
+      // data's speed with no Fletching and no Area. Where the page's rider faces is not read: the side is the key's.
+      const hatchets = /^hatchets([1-5])t(\d+)([RL])$/.exec(what);
+      if (hatchets) {
+        const rank = Number(hatchets[1]) - 1, age = Number(hatchets[2]);
+        const count = settingNumbers('w_hatchets_count')[rank] ?? 0, deg = settingNumbers('w_hatchets_fan_deg')[rank] ?? 0;
+        const step = settingNumber('w_hatchets_speed_L_s') / ticksOf(1);
+        const facing = hatchets[3] === 'L' ? Math.PI : 0;
+        for (let i = 0; i < count; i++) {
+          const way = facing + (count > 1 ? ((-deg / 2 + (i * deg) / (count - 1)) * Math.PI) / 180 : 0);
+          lay(what, HATCHET_LOOK, { kind: 'capsule', x0: at.x + Math.cos(way) * step * age, y0: at.y + Math.sin(way) * step * age, x1: at.x + Math.cos(way) * step * (age + 1), y1: at.y + Math.sin(way) * step * (age + 1), r: settingNumber(HATCHET_PART_SETTING) }, { from: now - age, until: now });
+        }
+      }
+      // THE RIME GLAIVE (../glaive.ts, the game's painter): `glaiveOt12R` one glaive 12 ticks after its throw on its way OUT to the knight's right (`L`: his left), its way
+      // told as the scene will tell it in T52; `glaiveBt40R` the same on its way BACK, the first rank's throw behind it; `glaiveNt12R` on its way out with NO way told, as the
+      // scene of this main hands it. The rules' circle (src/sim/weapons/rime_glaive.ts), the data's speed and throw of the first rank, no Fletching and no Area.
+      const glaive = /^glaive([OBN])t(\d+)([RL])$/.exec(what);
+      if (glaive) {
+        const age = Number(glaive[2]);
+        const step = glaiveStepL();
+        const out = step > 0 ? (settingNumbers('w_glaive_throw_L')[0] ?? 0) / step : 0;
+        const line = glaive[3] === 'L' ? Math.PI : 0;
+        const far = (glaive[1] === 'B' ? Math.max(0, 2 * out - age) : Math.min(age, out)) * step;
+        if (glaive[1] !== 'N') {
+          glaiveWays.set(Number.MAX_SAFE_INTEGER - 1 - laid.length, glaive[1] === 'B' ? line + Math.PI : line);
+          const game = rimeGlaive(frameInfo, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL());
+          register('shape', GLAIVE_LOOK, ANY, (item, sink) => { const way = glaiveWays.get(item.id); if (item.shape === 'circle') game(way === undefined ? item : { ...item, size2: step, angle: way }, sink); });
+        }
+        lay(what, GLAIVE_LOOK, { kind: 'circle', x: at.x + Math.cos(line) * far, y: at.y + Math.sin(line) * far, r: settingNumber(GLAIVE_PART_SETTING) }, { from: now - age, until: now });
+      }
       if (what === 'storm') lay(what, 'mutation_storm', { kind: 'circle', x: at.x, y: at.y, r: settingNumbers('mutation_storm_static_charge')[2] ?? 0 });
       if (what === 'holy') {
         const [, reach, wide] = settingNumbers('mutation_holy_wings_of_light');
@@ -1129,13 +1317,14 @@ const effectsDev = {
       if (what === 'curse') lay(what, 'blight_curse', { kind: 'capsule', x0: at.x, y0: at.y, x1: near.x, y1: near.y, r: 0 });
       if (what === 'return') lay(what, 'blight_curse', { kind: 'capsule', x0: near.x, y0: near.y, x1: near.x, y1: near.y, r: 0 });
     }
-    const shapes = laid.map((l, i) => ({ id: Number.MAX_SAFE_INTEGER - 1 - i, slot: l.weapon.startsWith('mutation_') ? -1 : 0, weapon: l.weapon, form: 'base', from: now, until: now, phase: 'live', shape: l.shape }));
+    const shapes = laid.map((l, i) => ({ id: Number.MAX_SAFE_INTEGER - 1 - i, slot: l.weapon.startsWith('mutation_') ? -1 : 0, weapon: l.weapon, form: l.form ?? 'base', from: l.life?.from ?? now, until: l.life?.until ?? now, phase: 'live', shape: l.shape }));
     // a Censer laid here stands IN THE PLACE of the ride's own (its circle is taken out of the copy), so one circle of smoke is shown, at the row's radius
     // `censerNone`: the ride's own circle is taken out and none is laid: the still WITHOUT the smoke, against which a sheet's script measures where the smoke lies on the still with it
     const mine = laid.some((l) => l.weapon === 'censer') || whats.includes('censerNone');
     const kept = (st.shapes ?? []).filter((sh) => !(mine && (sh as unknown as { weapon: string }).weapon === 'censer'));
     scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, []);
-    stood = mine ? { tick: now, shapes: [...kept, ...shapes] } : null;
+    // the Pyre Nova's ring stands for the picture as the Censer's circle does: the scene reads the list of shapes anew at every draw
+    stood = mine || laid.some((l) => l.weapon === PYRE_LOOK || l.weapon === STONE_LOOK || l.weapon === HATCHET_LOOK || l.weapon === GLAIVE_LOOK) ? { tick: now, shapes: [...kept, ...shapes] } : null;
     return laid;
   },
   /**
@@ -1258,7 +1447,7 @@ const effectsDev = {
    * spent (its ring live while the strike lasts). `rolls`: a rolling keg each, `rolled` L along `way`. `rings`
    * false: no ring; `kegs` false: the rings alone (a still to cut the kegs' pixels by). null: taken off again.
    */
-  kegsHere(opts: null | { from?: { dx: number; dy: number }; lobs?: { dx: number; dy: number; share: number }[]; sets?: { dx: number; dy: number; share?: number; ring?: boolean }[]; barrels?: { dx: number; dy: number }[]; frames?: { frame: string; dx: number; dy: number }[]; blasts?: { dx: number; dy: number; share: number; id?: number }[]; rolls?: { dx: number; dy: number; way: number; rolled: number }[]; rings?: boolean; kegs?: boolean; alone?: boolean }): Record<string, unknown> {
+  kegsHere(opts: null | { from?: { dx: number; dy: number }; lobs?: { dx: number; dy: number; share: number }[]; sets?: { dx: number; dy: number; share?: number; ring?: boolean }[]; barrels?: { dx: number; dy: number }[]; frames?: { frame: string; dx: number; dy: number }[]; coins?: { dx: number; dy: number; way: number; share: number; id?: number }[]; trails?: { dx: number; dy: number; way: number; spent: number; id?: number }[]; gold?: { dx: number; dy: number }[]; legs?: { root: { dx: number; dy: number }; aim: number; flee: number; share: number; look?: LegLook; lanes?: boolean; knives?: boolean; piece?: string }[]; greats?: { dx: number; dy: number; share: number; barrel?: boolean }[]; bursts?: { dx: number; dy: number; share: number; ago?: number; id?: number; look?: GreatLook; ring?: boolean; only?: 'smoke'; panel?: number }[]; blasts?: { dx: number; dy: number; share: number; id?: number }[]; rolls?: { dx: number; dy: number; way: number; rolled: number }[]; rings?: boolean; kegs?: boolean; alone?: boolean }): Record<string, unknown> {
     if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
     kegged = null;
     if (!opts) return {};
@@ -1328,6 +1517,123 @@ const effectsDev = {
       const id = carrier(to.x, to.y);
       (q.frames ??= new Map()).set(id, { frame: f0.frame, x: to.x, y: to.y });
       said.push({ what: 'frame', frame: f0.frame, held: info !== undefined, groundPx: px(to.x, to.y), sizePx: info ? [Math.round(info.wL * k * 100) / 100, Math.round(info.hL * k * 100) / 100] : null, anchor: info ? [info.ax, info.ay] : null });
+    }
+    // THE CAMP LOOTER'S STRAY COINS (dev/strays.ts, a draft): each on a carrier at the ground point he dropped it, his radius the data's Light body's
+    const lightL = settingNumber('enemy_light_body_radius_L');
+    const coinSaid = (coin: { id: number; x: number; y: number; size: number; angle: number; t: number }, more: Record<string, unknown>): void => {
+      const d = coinAt(coin);
+      said.push({ what: 'coin', id: coin.id, share: coin.t, way: coin.angle, dropPx: px(coin.x, coin.y), groundPx: px(d.x, d.y), middlePx: px(d.x, d.y - d.height - (d.lying ? d.h / 2 : 0)), sizePx: [Math.round(d.w * k * 100) / 100, Math.round(d.h * k * 100) / 100], heightPx: Math.round(d.height * k * 100) / 100, alpha: d.alpha, lying: d.lying, radiusPx: Math.round(coin.size * k * 100) / 100, acrossL: coin.size * COIN.across, ...more });
+    };
+    if (game) for (const c0 of opts.coins ?? []) {
+      const to = { x: at.x + c0.dx, y: at.y + c0.dy };
+      const id = carrier(to.x, to.y);
+      const coin = { id: c0.id ?? id, x: to.x, y: to.y, size: lightL, angle: c0.way, t: c0.share };
+      (q.strays ??= new Map()).set(id, (sink: WorldSink) => coinStray(sink, coin));
+      coinSaid(coin, {});
+    }
+    // a Looter's trail: he is at (dx, dy) now, `spent` of his Sprint burst run on the straight way `way` at the data's Sprint speed; a coin
+    // on each tick of dev/strays.ts, coinDropTicks, where he then was, its share its age of coinLifeTicks
+    if (game) for (const t0 of opts.trails ?? []) {
+      const burst = ticksOf(settingNumber('plunderer_burst_s')), life = coinLifeTicks(burst);
+      const perTick = (settingNumber('speed_sprint') * settingNumber('knight_ride_speed_L_s')) / ticksOf(1);
+      const spentTicks = Math.round(t0.spent * burst);
+      const head = { x: at.x + t0.dx, y: at.y + t0.dy };
+      said.push({ what: 'looter', headPx: px(head.x, head.y), way: t0.way, burstTicks: burst, lifeTicks: life, spentTicks, perTickPx: Math.round(perTick * k * 100) / 100, radiusPx: Math.round(lightL * k * 100) / 100, dropTicks: coinDropTicks(burst) });
+      coinDropTicks(burst).forEach((drop, i) => {
+        const age = spentTicks - drop;
+        if (age < 0 || age > life) return;
+        const to = { x: head.x - Math.cos(t0.way) * perTick * age, y: head.y - Math.sin(t0.way) * perTick * age };
+        const id = carrier(to.x, to.y);
+        const coin = { id: (t0.id ?? 0) + i + 1, x: to.x, y: to.y, size: lightL, angle: t0.way, t: age / life };
+        (q.strays ??= new Map()).set(id, (sink: WorldSink) => coinStray(sink, coin));
+        coinSaid(coin, { ageTicks: age, trail: t0.id ?? 0 });
+      });
+    }
+    // a stand-in coin of the rules (the least gold: the look `coin`), drawn by the scene's own painter as land 1's pickup
+    for (const g0 of opts.gold ?? []) {
+      const to = { x: at.x + g0.dx, y: at.y + g0.dy };
+      (q.gold ??= []).push({ id: Number.MAX_SAFE_INTEGER - 600 - n++, pos: to, gold: 1, line: 'coin' });
+      said.push({ what: 'gold', groundPx: px(to.x, to.y) });
+    }
+    // THE RUNNER'S KNIVES ON THEIR LEG (dev/strays.ts, a draft): the three lanes of kit card R2 told from the root as the rules lay them
+    // (src/sim/boss/runner.ts, startFlick), `share` of the leg spent; the leg on one carrier at the root
+    if (game) for (const l0 of opts.legs ?? []) {
+      const root = { x: at.x + l0.root.dx, y: at.y + l0.root.dy };
+      const count = kitNumber('R2', 'Tell', 'count'), fan = (kitNumber('R2', 'Tell', 'fan_deg') * Math.PI) / 180, wideL = kitCardNumber('R2', 'Tell', 'wide_L');
+      const flickTell = ticksOf(kitCardNumber('R2', 'Tell', 'time_s')), flickStrike = Math.max(1, ticksOf(kitCardDurationS('R2', 'Strike')));
+      const laneL = behaviourAttackNumber(BOLT_CARD, 'shotReach_L');
+      // the leg ends on the release: its share 1 is the tick the lanes go live; a still shows the tell, so the release is never before the next tick
+      const legTicks = flickStrike;
+      // the Fox: at the lock his hurt radius behind the root against the aim (runner.ts, startFlick), then he flees at his Run speed on the way
+      // `flee` off straight away; the hand today his place, kept from the leg's first tick; where he is in this picture is said for the sheet
+      const hurtL = settingNumber('enemy_boss_hurt_radius_L'), runPerTick = (settingNumber('speed_run') * settingNumber('knight_ride_speed_L_s')) / ticksOf(1);
+      const start = { x: root.x - Math.cos(l0.aim) * hurtL, y: root.y - Math.sin(l0.aim) * hurtL }, fleeWay = l0.aim + Math.PI + l0.flee;
+      const foxAt = (ticks: number): { x: number; y: number } => ({ x: start.x + Math.cos(fleeWay) * runPerTick * ticks, y: start.y + Math.sin(fleeWay) * runPerTick * ticks });
+      const hand = foxAt(flickTell - legTicks), fox = foxAt(flickTell - legTicks + l0.share * legTicks);
+      const toRelease = Math.max(1, Math.round((1 - l0.share) * legTicks));
+      const lanes: number[] = [];
+      for (let i = 0; i < count; i++) {
+        const a = l0.aim + (count > 1 ? i / (count - 1) - 1 / 2 : 0) * fan;
+        lanes.push(a);
+        if (l0.lanes !== false) q.hazards.push({
+          id: Number.MAX_SAFE_INTEGER - 600 - n++, ownerId: -1, owner: 'boss', attack: kitCard('R2').name, class: 'Hit', phase: 'tell',
+          shape: laneTold({ x0: root.x, y0: root.y, x1: root.x + Math.cos(a) * laneL, y1: root.y + Math.sin(a) * laneL, length: laneL }, wideL),
+          tellAt: now + toRelease - flickTell, liveAt: now + toRelease, endAt: now + toRelease + flickStrike, once: true, raw: 0, own: {},
+        });
+      }
+      const id = carrier(root.x, root.y);
+      const leg = { id, x: hand.x, y: hand.y, x2: root.x, y2: root.y, t: l0.share, size: wideL / 2, count, flightL: settingNumber('shot_flight_height_L') };
+      if (l0.knives !== false) (q.strays ??= new Map()).set(id, (sink: WorldSink) => flickLeg(sink, frameInfo, leg, l0.look ?? 'both', l0.piece ?? legPieceOf(frameInfo)));
+      const piece = frameInfo(l0.piece ?? legPieceOf(frameInfo));
+      said.push({ what: 'leg', look: l0.look ?? 'both', share: l0.share, legTicks, toReleaseTicks: toRelease, tellTicks: flickTell, strikeTicks: flickStrike, count, fanDeg: kitNumber('R2', 'Tell', 'fan_deg'), wideL, widePx: Math.round(wideL * k * 100) / 100, laneL, lanes, handPx: px(hand.x, hand.y), foxPx: px(fox.x, fox.y), foxRadiusPx: Math.round(settingNumber('enemy_boss_body_radius_L') * k * 100) / 100, legPx: Math.round(Math.hypot(root.x - hand.x, root.y - hand.y) * k * 100) / 100, flee: l0.flee, aim: l0.aim, rootPx: px(root.x, root.y), flightPx: Math.round(leg.flightL * k * 100) / 100, piece: piece ? (l0.piece ?? legPieceOf(frameInfo)) : null, piecePx: piece ? [Math.round(piece.wL * k * 100) / 100, Math.round(piece.hL * k * 100) / 100] : null, knives: legAt(leg).map((d) => ({ groundPx: px(d.x, d.y), middlePx: px(d.x, d.y - leg.flightL), way: d.way, flownPx: Math.round(d.flown * k * 100) / 100 })) });
+    }
+    // THE GREAT BARREL (dev/great.ts, a draft): its ring of kit card Bo4 told as the rules lay it (src/sim/boss/bombardier.ts, startBarrel),
+    // `share` of the tell spent; the burst on one carrier in a ring's middle, `share` of its life spent
+    if (game && ((opts.greats?.length ?? 0) > 0 || (opts.bursts?.length ?? 0) > 0)) {
+      const bo4 = kitCard('Bo4');
+      const greatR = kitCardNumber('Bo4', 'Tell', 'radius_L');
+      const greatTell = ticksOf(settingNumber('bombardier.barrel.tell_s')), greatStrike = Math.max(1, ticksOf(kitCardDurationS('Bo4', 'Strike')));
+      const windUp = ticksOf(kitCardDurationS('Bo4', 'Wind-up'));
+      const greatRing = (x: number, y: number, tellAt: number): void => {
+        const liveAt = tellAt + greatTell;
+        if (opts.rings === false || now >= liveAt + greatStrike) return;
+        q.hazards.push({
+          id: Number.MAX_SAFE_INTEGER - 600 - n++, ownerId: -1, owner: 'boss', attack: bo4.name, class: 'Heavy', phase: now >= liveAt ? 'live' : 'tell',
+          shape: { kind: 'circle', x, y, r: greatR }, tellAt, liveAt, endAt: liveAt + greatStrike, once: true, raw: 0, own: {},
+        });
+      };
+      // the ring alone at a share of its tell: the barrel's own picture is the giants painter's and in no pack yet (the sheet's script lays it)
+      for (const g0 of opts.greats ?? []) {
+        const to = { x: at.x + g0.dx, y: at.y + g0.dy };
+        const spent = Math.round(g0.share * greatTell);
+        greatRing(to.x, to.y, now - spent);
+        // THE STANDING BARREL, the game's own (great.ts, greatBarrel), from the tick the rules let it go (the wind-up spent): the keg's
+        // standing picture where the pack holds no barrel. It lies on a carrier of the page: its place in the scene's order is NOT shown here
+        const stands = g0.barrel === true && spent >= windUp;
+        if (stands) {
+          const cid = carrier(to.x, to.y);
+          const standing = { id: cid, at: to, share: spent / greatTell };
+          (q.strays ??= new Map()).set(cid, (sink: WorldSink) => { greatBarrel(sink, frameInfo, standing, greatFacts().shadowAlpha); });
+        }
+        said.push({ what: 'great', stands, fuse: greatBarrelFuse(spent / greatTell), inPack: Boolean(frameInfo(`${GREAT_BARREL_PART}/${greatBarrelFuse(spent / greatTell)}`)), share: spent / greatTell, tellTicks: greatTell, windUpTicks: windUp, strikeTicks: greatStrike, groundPx: px(to.x, to.y), ringRPx: Math.round(greatR * k * 100) / 100 });
+      }
+      for (const b0 of opts.bursts ?? []) {
+        const to = { x: at.x + b0.dx, y: at.y + b0.dy };
+        const life = greatBurstLife(greatStrike);
+        const ago = b0.ago ?? Math.round(b0.share * life);
+        if (b0.ring !== false) greatRing(to.x, to.y, now - ago - greatTell);
+        const cid = carrier(to.x, to.y);
+        const own = b0.id ?? cid;
+        const burst = { id: own, at: to, ringL: greatR, ago, strikeTicks: greatStrike, bright: effects().brightness };
+        // A MEASURING STILL (`only: 'smoke'`, `panel`): a flat panel of the page's over the ring's whole box, then the game's burst with
+        // every piece but its smoke held back: the smoke's cover is read from the drawn picture over a black and a white panel
+        const side = greatR * PANEL_OF_RING;
+        (q.strays ??= new Map()).set(cid, (sink: WorldSink) => {
+          if (b0.panel !== undefined) sink.add('box', to.x, to.y, side, side, 0, b0.panel, 1);
+          greatBurst(b0.only === 'smoke' ? smokeAlone(sink) : sink, frameInfo, burst, ringL, b0.look ?? 'great');
+        });
+        said.push({ what: 'burst', look: b0.look ?? 'great', id: own, only: b0.only ?? null, panel: b0.panel ?? null, panelPx: Math.round(side * k * 100) / 100, agoTicks: ago, lifeTicks: life, strikeTicks: greatStrike, ringPx: px(to.x, to.y), ringRPx: Math.round(greatR * k * 100) / 100, kegRingRPx: Math.round(ringL * k * 100) / 100, ring: b0.ring !== false });
+      }
     }
     // a stand-in food barrel: a prop of the rules' kind `food` at the data's own radius, drawn by the scene's own painter of a prop
     for (const b0 of opts.barrels ?? []) {
@@ -1425,6 +1731,15 @@ const effectsDev = {
   },
   /** By whose painters the stills of `kegsHere` and `kegsRide` are laid from the next call on: `draft` (dev/kegs.ts, sheets 1 to 4) or `game` (src/world/effects/kegs.ts, the painters `installEffects()` names). */
   kegsAs(by: 'draft' | 'game'): string { kegsBy = by === 'game' ? 'game' : 'draft'; return kegsBy; },
+  /**
+   * By whose painter the Pyre Nova's ring is laid from the next call on (dev/pyre.ts, drafts): `band` the fire trail's band in chords, `embers` the Fireball's ring of
+   * embers scaled, `rule` no painter named (as the game shows the ring today). `words`: picks of the look to try, over PYRE_WORDS.
+   */
+  pyreAs(by: 'band' | 'embers' | 'rule' | 'built', words: Partial<PyreWords> = {}): string {
+    pyreWords = { ...PYRE_WORDS, ...words };
+    pyreBy(by);
+    return by;
+  },
   /** A sheet's word: the blast's flash of the game's painter by other pieces for the stills of THIS page (kegs.ts, KEG_FLASH); '' sets the game's own again. The game's file is not touched. */
   kegFlashAs(by: string): string { GAME_KEG_FLASH.by = by === 'steel' || by === 'fire' ? by : GAME_FLASH_BY; return GAME_KEG_FLASH.by; },
   /** For a sheet alone: how the game's blast lays its flash under `flashing` reduced from the next still on: `over` (as it stood at 9af3c3ea) or `none`; anything else: the game's own (kegs.ts, KEG_FLASH.reduced). */
@@ -2098,6 +2413,65 @@ const effectsDev = {
     for (const land of lands) unregister('ground', land, '');
     for (const [look, form] of cases) unregister('shape', look, form);
     return out;
+  },
+  /**
+   * FOR A FILM OF THE PAGE (one picture a tick, every picture at the same share of its tick): the page tells the GAME'S painter of the Rime Glaive the way of
+   * every glaive OF THE RIDE as the scene's T52 rev will (agent/scene-line-wall, src/scenes/level/model.ts: "it.angle = Math.atan2(seen.dx, ...); it.size2 =
+   * Math.hypot(seen.dx, seen.dy)", the move from the tick before to this one; none on its first tick), reckoned from where the item stood in the picture
+   * before. The scene of this main tells none. Where two pictures are not one tick apart the way is not told for that picture. Called after `paint(true)`.
+   */
+  tellGlaiveWays(): void {
+    const game = rimeGlaive(frameInfo, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL());
+    const seen = new Map<number, { now: number; x: number; y: number; dx: number; dy: number }>();
+    register('shape', GLAIVE_LOOK, ANY, (item, sink) => {
+      if (item.shape !== 'circle') return;
+      const now = sink.now ?? 0;
+      const m = seen.get(item.id);
+      let dx = 0, dy = 0;
+      if (m && m.now === now) { dx = m.dx; dy = m.dy; }
+      else {
+        if (m && Math.abs(now - m.now - 1) < 1e-6) { dx = item.x - m.x; dy = item.y - m.y; }
+        seen.set(item.id, { now, x: item.x, y: item.y, dx, dy });
+      }
+      game(dx !== 0 || dy !== 0 ? { ...item, size2: Math.hypot(dx, dy), angle: Math.atan2(dy, dx) } : item, sink);
+    });
+  },
+  /**
+   * FOR A FILM OF THE PAGE: the page shows the scene the Dead Fuse's pops OF THE RIDE as the scene will list them when it has its row (two items of
+   * the kind burst a pop, looks `dead_fuse` under the bodies and `dead_fuse_smoke` over them; see `withPops`), each painted by the GAME'S painter
+   * (deadfuse.ts). Called once, before the pictures.
+   */
+  tellDeadFuses(): void {
+    popsTold = true;
+    const ground = deadFusePainter('dead_fuse', frameInfo, deadFuseFacts, effects), smoke = deadFusePainter('dead_fuse_smoke', frameInfo, deadFuseFacts, effects);
+    const markWas = lookFor('warning', NEUTRAL_LOOK, ''), shotWas = lookFor('shot', '', '');
+    register('warning', NEUTRAL_LOOK, ANY, (it, sink) => {
+      const p = popGroundOf.get(it.id);
+      if (!p || p.id === it.id) (markWas ?? marksWarning)(it, sink);
+      if (p) ground(popItem(p, need().state.clock.tick) as never, sink);
+    });
+    register('shot', ANY, ANY, (it, sink) => {
+      const p = popSmokeOf.get(it.id);
+      if (p) smoke(popItem(p, need().state.clock.tick) as never, sink); else shotWas?.(it, sink);
+    });
+  },
+  /** After `tellDeadFuses`: false shows the scene the state without the pops' items again (the twin of a still of the heap), true with them. */
+  fusesShown(on: boolean): boolean { popsTold = on; return popsTold; },
+  /** False: the scene is shown the state without the enemies' danger marks and shots, the pops' own kept (`dangerHidden`) or, with `popsToo`, left out as well; true: as it is. */
+  dangerShown(on: boolean, popsToo = false): boolean { dangerHidden = !on; popsHidden = !on && popsToo; return on; },
+  /** The pops going on this tick (from the tick each goes off to the end of its life), each with its place as a point of this window NOW and its age in ticks. */
+  popsNow(): { id: number; ago: number; link: boolean; px: number; py: number; rPx: number }[] {
+    const st = need().state, now = st.clock.tick, life = deadFuseLifeTicks();
+    const k = Math.max(width / st.view.w, height / st.view.h);
+    return [...popsSeen.values()].filter((p) => popAgo(p, now) >= 0 && popAgo(p, now) < life).map((p) => ({ id: p.id, ago: popAgo(p, now), link: p.link, px: Math.round(width / 2 + (p.x - st.view.x) * k), py: Math.round(height / 2 + (p.y - st.view.y) * k), rPx: Math.round(p.r * k) }));
+  },
+  /** Every pop of a Dead Fuse the page saw of the ride so far (watchPops), each with its place as a point of this window ON THE TICK OF ITS DEATH (the view as it stood then). */
+  pops(): { id: number; at: number; seen: number; link: boolean; r: number; px: number; py: number; inView: boolean }[] {
+    return [...popsSeen.values()].map((p) => {
+      const k = Math.max(width / p.view.w, height / p.view.h);
+      const px = width / 2 + (p.x - p.view.x) * k, py = height / 2 + (p.y - p.view.y) * k;
+      return { id: p.id, at: p.at, seen: p.seen, link: p.link, r: p.r, px: Math.round(px), py: Math.round(py), inView: px >= 0 && px < width && py >= 0 && py < height };
+    });
   },
   /** The weapons the page's rider takes where a hand offers one, the first named first; none: the first card of every hand. Said before the run is ridden. */
   want(list: string[]): string[] { wants = [...list]; return wants; },

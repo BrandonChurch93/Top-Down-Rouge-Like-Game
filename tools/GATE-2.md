@@ -38,7 +38,10 @@ of the remote or of the host is asked before the build, and said in notes that o
 | what M3 reads from the plan's commit by name | the sources of the data that are of the plan's commit (`sources` of `src/data/MANIFEST.json`, which the build itself writes) and that this clone did not check out: their blobs at `plan.commit` are fetched by name | M3 (`npm run data`: `pipeline/lib/build.mjs` and `pipeline/tests/helpers.mjs` read them by `git show <plan.commit>:<file>`) |
 | what M2 reads from HEAD by name | the four files `pipeline/parts.mjs` names itself (`METHOD_FILE`, `KIT_PARTS_FILE`, `STAND_INS_FILE`, `SCENE_STAND_INS_FILE`), those not checked out | M2 (`npm run parts -- --check` reads them by `git show HEAD:<file>`) |
 | what LEVELS and HELD read from HEAD by name | the riders' committed tables (`bots/out/levels.md`, `bots/out/held.md`), where not checked out | LEVELS, HELD (the gate itself) |
+| what M1 reads from the commit by name | what three readers of `npm test` read from the commit where their clone did not write it out: the planning's index of the items, by the path the items' recipe names (`index.path` of the recipe `ITEMS.recipe` of `pipeline/art/items.mjs` names); the compose tool's text, by the blob each ramp's row of the kit names (`gloss_from.blob` of `kit.json` under `SRC` of `pipeline/art/ui_kit.mjs`); the planning's layouts, the folder `SOURCE` of `src/ui/carry-screen.mjs` | M1 (`npm test`: `tests/world/sheets/items.test.ts`, `tests/world/kit/ui_kit.ramp.test.ts`, `tests/ui/carry-screen.test.ts` and `tests/ui/carry.test.ts`) |
+| what the code names by a whole path | every file of the commit that a file of code under `tests/`, `src/`, `pipeline/`, `tools/` or `bots/` names by its whole path in a quoted word: those this clone has NOT WRITTEN OUT are said by name, with who names them. Nothing is fetched and nothing is written: a gate writes no tracked file into its launcher's tree | no line: a note. A test that reads such a file from the working tree is red by the clone; M1 then names that red `OF THE CLONE` (below) |
 | the host's listing of the tree | `gh api` of the commit's tree, walked down where a listing is cut short; with `--no-remote`, or when every tracked file is checked out, it is not asked | M15 |
+| the text files not checked out | the tracked files this clone did not check out are sorted by the two rules the checked-out files are searched under (not binary by name; no larger than 8 MiB, by the host's listing), and the blobs of the text files are fetched by name in one call (`tools/lib/gate-keys.mjs`, its tests `tests/tools/gate-keys.test.ts`). With `--no-remote`, or where the listing gave no size, nothing is fetched. MEASURED Dec 6, 2026 on the tree of 09b5b484: 37,433 of 53,928 files, 24,183 blobs, 596.9 MiB; the 20,182 blobs the clone lacked came in 5.3 s and took 96 MB of the clone | M15 (its search for a key or a password) |
 
 No call of these fetches anything by the way (`GIT_NO_LAZY_FETCH=1`; `tools/lib/git-hold.mjs`, its tests
 `tests/tools/git-hold.test.ts`). `git archive` is not used: in such a clone it asks the remote for every blob
@@ -71,6 +74,84 @@ clone that fetches by the way such a read is green, and it is named there so tha
 clone that fetches nothing is red by it. What the trace does not see: a run held by a record (it was ridden
 elsewhere), a call made with an environment of its own, and a blob read by the way by another call of git
 (`git diff`, `git grep` and the like are counted by name in the note, not read).
+
+### The walk: the list is held against the code before a run
+
+The trace names a read after it was made, and only in a clone where it was made by git. The case: the whole
+run on main `c2535c66` (Dec 5, 2026, 1:54 to 3:29 PM MT, by the maker of a record, in a clone that fetches
+nothing by the way) read 1 failed of 22,484: `tests/world/sheets/items.test.ts` reads the planning's index
+"from the tree where it is written out, else from the commit", and every gate before it had ridden in a
+clone that wrote the file out. So the code itself is read, by a test of `npm test`
+(`tests/tools/git-reads.test.ts`, "THE WALK"):
+
+- every file of code under `tests/`, `src/`, `pipeline/`, `tools/` and `bots/` is read for a call of git that
+  asks for an object by name (`git show`, `git cat-file`; `gitCallsIn` of `tools/lib/git-hold.mjs`);
+- each such file must stand in the register `GIT_READERS` of `tools/lib/git-hold.mjs`, and say either which
+  rows of the list hold what it reads, with the number of its calls, or in words why it reads no blob a clone
+  can lack (a script run by hand, a repo of the test's own making, a commit and no blob);
+- a file that calls and has no row is a red of that test, by name and with its lines; so is a row whose file
+  calls no more, and a file whose calls are more or fewer than its row counts.
+
+A builder who adds such a call asks the gate's builder (T1) for the row, with what is read and when: the row
+takes its paths from the file the reader takes them from, as every row does.
+
+What the walk does not see, said as it is: a path the code joins from parts or reads out of a file is on the
+list only by the row its reader was given; whether a file "is started by no test and no step" is the reading
+of the day the row was written (STATED in the row), and git's trace of every gate, and now of every record's
+maker (`gate-record: git reads: ...`, the trace `out/work/gate/record-<kind>-git-trace.jsonl`), names the
+read that proves it false.
+
+### A file read from the working tree that a clone has not written out
+
+The other kind (Dec 5, 2026: `tests/world/kit/ui_kit.portraits.test.ts`, red in three builders' clones by
+`ENOENT ... references/approved/MANIFEST.sha256`): a test reads a tracked file by the file system, by no call
+of git, and the clone did not write it out. Two notes, and no FAIL of their own (the lead's yes of 3:38 PM MT):
+
+- before the run, in the first minutes and in the maker's print: the files of the commit that the code names
+  by a whole path and this clone has not written out (the row of the table above). The clone is judged by no
+  list of patterns: it is asked what it holds;
+- after `npm test`, where it is red: `gate: (M1, <clock>) OF THE CLONE, not of the game, <n>: ...` names each
+  failed test, and each file that could not be loaded, whose words say a file could not be opened (`ENOENT`)
+  that the commit holds and this clone has not written out. The line M1 reads what it read: a red is a red
+  until a run in a clone that holds the file is green. A run held by a record was made in its maker's clone:
+  the maker's print says the same there.
+
+What these do not see: a path joined from parts where the test is green in the gate's clone (nothing was red
+to read), and a file a test reads by a folder's listing. The cure of such a red is not the gate's: its
+launcher writes the file out (`git sparse-checkout add <path>`), or the test's owner reads it from the commit
+where the tree lacks it, and the list then holds the blob by a row.
+
+## The host and the kind of a red
+
+Three standing rules of the lead were held by hand alone until Dec 6, 2026, and each had cost a gate: a whole
+run is alone on its machine; the disk keeps 3 GB free before a long run and `gc.auto` is 0 in the clone; a red
+by a time limit alone is named as such and run again alone, and a red with a full disk in its words is not its
+builder's. The gate now says what it can read of each, in NOTES (`tools/lib/gate-host.mjs`, its tests
+`tests/tools/gate-host.test.ts`). A note is no line: it changes no PASS and no FAIL, it is never read by
+`node tools/gate-record.mjs equal`, and whatever goes wrong in making one is said and costs the gate nothing.
+
+| Note | When | What it says |
+|---|---|---|
+| `gate: (first minutes, <clock>) the host: ...`, three of them | before the build, in every phase | the free disk at the repo's folder, loud (`UNDER`) below 3,072 MB; `gc.auto`, loud when it is not 0; the work that rides beside the gate (`NOT ALONE`, with pid, share of a core, age and words), and the load of the last minute |
+| `gate: (a red's kind, <clock>) ...` | under M1 when `npm test` is red; under DEEP for each deep ride that is red | the reds of the run's report by kind, by name: by a time limit alone (with the milliseconds), with a full disk in their words (`ENOSPC`, `No space left on device`), otherwise, with no words; what the run's print holds of the two; the free disk then; and which rule of the lead holds for it |
+| `gate: (the end, <clock>) the host at the end: ...` | before the record is written | the free disk now, in the first minutes, and the least seen after a step, with that step |
+
+What "beside" is: a process of node, npm, npx, vitest, vite, tsc, esbuild, git or a browser that is neither
+the gate, nor above it (the shell and the npm that launched it), nor under it (what it rides itself). A shell
+that waits is no work. It is read from `ps -eo pid,ppid,pcpu,etimes,args`; where that cannot be run the note
+says NOT READ.
+
+What a red by a time limit ALONE is: every red of the run's report is a test whose every error is vitest's
+"Test timed out in N ms" and nothing else. One red of another kind beside them and the note says
+`NOT ALL BY A TIME LIMIT`. A hook over its limit leaves no words in the report (its tests are skipped and its
+file is red): it stands as "with no words in the report", and the print's count names it.
+
+The same is written into the gate's record, `out/work/gate/phase-N.json`, under `host` (`first`, `least`,
+`end`, `reds`). In a gate by records the kinds are read from the record's report and print as from a run; the
+host is the host of the gate, not of the record's maker.
+
+Not read: a file that was not written and says no more than that; the disk while a step runs (only after
+it); what rode beside the gate after its first minutes.
 
 ## A gate by records
 
@@ -115,6 +196,13 @@ its bytes and sha256.
   phase-2.json>` (the same lines, the same PASS and FAIL, the same words but for the time a command took and
   the hour; exit 0 when equal). Keep the whole gate's `out/work/gate/phase-2.json` under another name before
   the second gate writes over it.
+- THE PROOF OF DEC 5, 2026, on main 1fe21cdc (T47's gate): NOT equal by the letter. 40 lines, 26 held by a
+  record, every state equal (38 the same PASS or NOT DUE, MARKS and PROGRAMS red on both sides by the same
+  words: equal and red, not a pass), 39 lines equal in their words, one difference: M9 held the same seven
+  sentences in two orders. The gate laid the lines a measure's tests print (`M9: ...`) in the order the test
+  files printed them, and that order is of the run (which worker of npm test ends first), not of the tree.
+  Since then `printedBy` (`tools/lib/gate2.mjs`) lays them in the order of their letters. A proof is owed
+  again on a tree where that gate stands: until it reads equal, the rule above closes no phase by records.
 
 ## What an owner does to turn a line green
 
@@ -138,7 +226,7 @@ another seam says so by mail; the reader is a few lines.
 | M11 | the saves and the export code (V1) | the tests of `npm test` with a title that begins `M11:` | tests so titled (no count line asked) |
 | M12.1 to M12.n | see `tools/store-seams.tsv` | one line a seam of `game-plan/STORES.md`, section 4, in the plan's order. A seam's proofs are the tests of `npm test` titled `M12.<n>:` and every row of its number in `tools/store-seams.tsv` that names a proof: a file that must exist, a command that must exit 0 (`hostcheck`, or the words `node <file> ...`, each run once on the fresh `dist/`), another line of the gate, or a picture (seam 14, the icon: a PNG of the size the plan's own line asks, `<n> px square`, with no alpha channel, every pixel opaque and sRGB named by the chunk `sRGB` or a profile so named). Each must hold. No proof reads `none`, NOT BUILT; so does a command whose file is not in the tree, and a picture that is not in the tree | a test titled `M12.<n>: ...`, or a mail to the tools agent with the proof's path or command for the ledger. A row whose `opens` no longer matches the plan's line fails its seam |
 | M13 | the store seams and the packs (K1), tools for the command | the names of the tests `game-plan/PACKS.md`, section 12, gives in its table. The one section 2 gives to the showcase build is looked for in `npm test`; every other in the record `out/work/packs/packs.json` of `npm run packs` (`tools/packs.mjs`) | tests under `tests/packs/` whose title holds the plan's name as a whole word (a renamed test keeps the plan's name beside its own). `npm run packs` spawns the owner's builder (`node src/packs/build/build.mjs --packs on --out out/work/packs/dist`) and runs `tests/packs/` with `DK_PACKS=on` and `DK_PACKS_DIST` set; in `npm test` the part of a test that reads the proof build skips itself |
-| M15 | everyone | as at Phase 0 and 1; the host's listing of the tree, which sizes the files this clone did not check out, is read in the gate's first minutes (see above). Where files are not checked out and the listing could not be read the line is FAIL, unless `--no-remote` was given, which the line then says (the lead's ruling of Dec 5, 2026, 2:05 AM MT) | nothing new |
+| M15 | everyone | as at Phase 0 and 1; the host's listing of the tree, which sizes the files this clone did not check out, is read in the gate's first minutes (see above). Where files are not checked out and the listing could not be read the line is FAIL, unless `--no-remote` was given, which the line then says (the lead's ruling of Dec 5, 2026, 2:05 AM MT). The search for a key or a password reads the text files this clone did not check out as well, from the clone's objects, which the first minutes held by name (until Dec 6, 2026 the line said of them "NOT SEARCHED here" under a PASS: `work/OWED.md` O1179). A key found in one of them is a key found. Where some of them could not be searched the line says how many and why in capitals, and is FAIL, unless `--no-remote` was given. A thing the search found that was read and is no secret is taken out of the count by a row of `tools/KEYS-READ.json` (the file, the name of its blob, the line, the kind, who read it, when and why): the row holds for that blob alone, the line says every row it used, a row that names nothing found now is said, and taking the row out makes the line red by the thing again (`tools/lib/gate-keys.mjs`, `keysReadOf`, a pick marked there). The lead's four rules of Dec 6, 2026, 3:20 AM MT: (a) a row is only for a thing that is plainly no credential by its own words; a thing with the shape of a live credential (a vendor's prefix, a long random run, a private key block) is never listed and goes to the lead at once: a row for any kind but a name set to a quoted value is not whole, and a row whose value found does not read as plain words (`plainWords`, a pick marked there) is REFUSED and the thing stands; (b) the reader of a row is the lead: a row read by anyone else is not whole, and a list with a row that is not whole is FAIL; (c) the line prints every row used, in full, every time; (d) the lead says every row once to the owner of the repository. A gate run with `--no-remote` ends its last line with NOT A WHOLE GATE and why, and is never a phase's gate | nothing new |
 | LEVELS | the riders (H2) | runs `npm run levels -- --out out/work/bots/levels.md` (the riders' `bots/levels.mjs`; the table of the run goes to `out/work/`, never onto the committed one); reads `out/work/bots/levels.json` and the committed table `bots/out/levels.md` (`git show HEAD:`) | the record `{ commit, levels: [{ level, end, ownEnd, named, throws, error, others }], cues, cuesOutside, caps, rides }`, one line a level; the table with the columns `Level` and `The end`, one row a level, the cell beginning `the level's own`, `another end` or `not built`. PASS: the record of this commit; every level of `src/data/levels.json` in the record and in the committed table; each ridden to the level's own end, or ended another way and named (counted and named in the line, not red); the committed line of each level of the same kind as this run's. Red: a level missing, a ride that throws (`not built`), an end with no name, a committed table that is not this tree's. The riders' exit 1 for a named other end is not this line's red |
 | HELD | the riders (H) | runs `npm run levels -- --holds status --out out/work/bots/held.md` (the riders' `bots/levels.mjs` with the words of their second table, a rider who holds a weapon that lays a status; built where `bots/held.ts` stands; the table of the run goes to `out/work/`, never onto the committed one); reads `out/work/bots/held.json` | the record `{ commit, pass, ridesCount, weapons, levels, windows, notWell: [{ weapon, level, window, seed, why }], rides: [{ weapon, level, window, seed, end, noEnd, thrown, well }] }`. PASS: the record of this commit; every ride `well` (it held its weapon and reached the level's own end); a ride for every weapon, level and window of the record's own lists; the count the rides'. Red: no record, another commit, no ride, a ride not well (named with the record's `why`), a weapon and level with no ride, a record that does not say pass, the command's exit other than 0. NOT BUILT while the tree has no second table. The committed table `bots/out/held.md` (made by path by the capture) is said as there or not committed, and is not red either way (the tools agent's pick, marked in `readHeld`) |
 | WALK | the capture (I1) | reads `out/work/walk/walk.json`; never opens a browser itself | `node tools/walk.mjs` writing `{ dist: { files, bytes, sha256 }, stills: [{ screen, window, still }] }` (one still or more a screen and window; a still's path is the repo's or stands under the record's folder): every folder of `src/ui/layouts/` in every window of the config for whose family the folder holds a layout (a file that ends `_<family>.json` or `_<family>_t<pct>.json`, the family as the record's `windows` names it). A screen and window with no such layout is not owed only by its row in `tools/walk-not-owed.tsv` (screen, window, how long the row stands, its ground; the manager's BUILD-33A, 6 (d)): it is named in the line by how long it stands and counted apart. A pair with no layout and no row with a ground reads FAIL, named: the rule alone excuses nothing, and the manager is told when the list grows. A row whose pair holds a layout now is named as past and excuses nothing, on the built site (`dist` as `tools/lib/dist-sum.mjs` sums it). A record of another build reads NOT GREEN |

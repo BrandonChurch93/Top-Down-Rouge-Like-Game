@@ -6,6 +6,13 @@ import { overSide } from './pack';
 import type { PackJson } from './pack';
 import packsJson from './packs.json';
 
+/**
+ * A count of the files asked of the net and of those that have answered (come, or failed): whole numbers
+ * that only grow, `come` never above `asked`. The loader writes it, the door's `coming` reads it for the one
+ * who draws a bar of a level's wait. No clock and no byte is read: a file is one, whatever its size.
+ */
+export interface Tally { asked: number; come: number }
+
 export interface LoadedPack {
   readonly json: PackJson;
   /** The textures of the frames whose sheets stand, by name (`<part>/<frame>`): a group's enter with `add` and leave with `drop`. */
@@ -19,8 +26,10 @@ export interface LoadedPack {
   /**
    * Load one more group's sheets. Answers true once they stand (at once where they do); false where `drop`
    * or `release` came before the load ended. Rejects where a sheet did not load: nothing of the group stands then.
+   * `tally` counts the group's sheets that are asked for, each as it answers; where the group is on its way
+   * for another asking, the sheets of it that have not answered yet.
    */
-  add(group: string): Promise<boolean>;
+  add(group: string, tally?: Tally | null): Promise<boolean>;
   /** Let one group's sheets go; the pack stays. Safe for a group that does not stand. */
   drop(group: string): void;
   /** Milliseconds are not measured here (no clock in src/): pipeline/art/measure.mjs times a load from outside. */
@@ -106,9 +115,21 @@ export function addressOf(repeat: unknown): { addressMode: 'repeat' } | { addres
  * base (the sheets that name no group); with no `pick`, or where it answers null, every sheet is loaded, as
  * before the groups. A sheet of the base that does not load fails the pack; a group whose sheet does not load
  * is left out and named in `failed`, and the pack stands without it.
+ * `tally` (the door's `coming`): pack.json is one file asked, and each sheet one as it is asked for; a sheet
+ * has come when it answered, loaded or not. pack.json is counted as come in the same step its sheets are
+ * asked for (or where the pack fails before any is), so that no reader sees a load whole that has yet to ask
+ * for its sheets.
  */
-export async function loadPack(pack: string, base: string = ASSETS, mipmaps = false, pick: ((json: PackJson) => readonly string[] | null) | null = null): Promise<LoadedPack> {
-  if (!canLoad()) throw new Error('loadPack needs a page: under Node no picture is loaded.');
+export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, pick: ((json: PackJson) => readonly string[] | null) | null = null, tally: Tally | null = null): Promise<LoadedPack> {
+  if (!canLoad()) return Promise.reject(new Error('loadPack needs a page: under Node no picture is loaded.'));
+  if (tally) tally.asked += 1;
+  let said = false;
+  const listed = (): void => { if (tally && !said) { said = true; tally.come += 1; } };
+  return bringPack(pack, base, mipmaps, pick, tally, listed).finally(listed);
+}
+
+/** The load itself (loadPack's words). `listed` is called in the step the pack's first sheets are asked for. */
+async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void): Promise<LoadedPack> {
   const dir = `${base}${pack}/`;
   const answer = await fetch(`${dir}pack.json`);
   if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
@@ -126,9 +147,31 @@ export async function loadPack(pack: string, base: string = ASSETS, mipmaps = fa
   const textures = new Map<string, Texture>();
   const whole: Texture[] = [];
   let released = false;
+  /** The counts that wait for a sheet on its way, by the sheet's place: each is told once, when the sheet has answered. */
+  const flight = new Map<number, Set<Tally>>();
+  /** A count joins a sheet that is on its way: one file more asked. Nothing where the sheet is not on its way, or the count waits for it already. */
+  const join = (i: number, count: Tally | null): void => {
+    const waits = flight.get(i);
+    if (!count || !waits || waits.has(count)) return;
+    waits.add(count);
+    count.asked += 1;
+  };
+  const answered = (i: number): void => {
+    const waits = flight.get(i);
+    if (!waits) return;
+    flight.delete(i);
+    for (const count of waits) count.come += 1;
+  };
   /** Load the sheets at these places and make the textures of their frames; rejects, with nothing kept, where one does not load. */
-  const bring = async (at: readonly number[], kept: () => boolean): Promise<boolean> => {
-    const got = await Promise.allSettled(at.map((i) => Assets.load<Texture>({ alias: names[i]!, src: urls[i]!, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } })));
+  const bring = async (at: readonly number[], kept: () => boolean, count: Tally | null = null): Promise<boolean> => {
+    const got = await Promise.allSettled(at.map((i) => {
+      const run = Assets.load<Texture>({ alias: names[i]!, src: urls[i]!, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } });
+      // the same sheet on its way for an asking of before is one file: its counts wait together
+      if (!flight.has(i)) flight.set(i, new Set());
+      join(i, count);
+      void run.then(() => answered(i), () => answered(i));
+      return run;
+    }));
     const bad = got.find((g) => g.status === 'rejected');
     if (bad || !kept()) {
       got.forEach((g, k) => { if (g.status === 'fulfilled') void Assets.unload(names[at[k]!]!); });
@@ -176,13 +219,15 @@ export async function loadPack(pack: string, base: string = ASSETS, mipmaps = fa
   const here = new Set<string>();
   const coming = new Map<string, Promise<boolean>>();
   const failed: string[] = [];
-  const add = (group: string): Promise<boolean> => {
+  const add = (group: string, count: Tally | null = null): Promise<boolean> => {
     if (released || !groups.includes(group)) return Promise.resolve(false);
     if (here.has(group)) return Promise.resolve(true);
     let run = coming.get(group);
+    // on its way for another asking: its sheets that have not answered are this asking's too
+    if (run) for (const i of placesOf(group)) join(i, count);
     if (!run) {
       wanted.add(group);
-      const mine: Promise<boolean> = bring(placesOf(group), () => !released && wanted.has(group) && coming.get(group) === mine).then((stood) => {
+      const mine: Promise<boolean> = bring(placesOf(group), () => !released && wanted.has(group) && coming.get(group) === mine, count).then((stood) => {
         if (coming.get(group) === mine) coming.delete(group);
         if (stood) here.add(group);
         return stood;
@@ -193,10 +238,13 @@ export async function loadPack(pack: string, base: string = ASSETS, mipmaps = fa
   };
   // The base and the groups asked for go out together; the base's failing is the pack's.
   const first = [...wanted];
-  const [stood] = await Promise.all([
-    bring(placesOf(undefined), () => !released),
-    ...first.map((g) => add(g).catch((e: unknown) => { failed.push(`${g}: ${e instanceof Error ? e.message : String(e)}`); return false; })),
-  ]).catch((e: unknown) => {
+  const runs = [
+    bring(placesOf(undefined), () => !released, tally),
+    ...first.map((g) => add(g, tally).catch((e: unknown) => { failed.push(`${g}: ${e instanceof Error ? e.message : String(e)}`); return false; })),
+  ];
+  // every sheet of this load is asked for: its list has come
+  listed();
+  const [stood] = await Promise.all(runs).catch((e: unknown) => {
     released = true;
     part(json.sheets.map((_, i) => i));
     throw e;
@@ -226,16 +274,69 @@ export async function loadPack(pack: string, base: string = ASSETS, mipmaps = fa
 }
 
 /**
+ * Ask the net for one file and keep nothing: no picture is decoded, the browser's own store holds the bytes.
+ * `once` is the asker's memory of the files asked for this way: a file in it is not asked for again; a file
+ * that did not come leaves it, and may be asked for anew. Never throws.
+ */
+function fetchOnce(url: string, once: Set<string> | null): void {
+  if (once?.has(url)) return;
+  once?.add(url);
+  const lost = (): void => { once?.delete(url); };
+  try {
+    void fetch(url).then((answer) => {
+      if (!answer.ok) throw new Error(`${url} did not come (${answer.status})`);
+      return answer.arrayBuffer();
+    }).then(() => undefined, lost);
+  } catch { lost(); }
+}
+
+/**
  * Ask the net for the sheet files of some groups of a pack and keep nothing: no picture is decoded and no
  * texture made, the browser's own store holds the bytes for the load that follows (the door's `ahead`).
  * Nothing is thrown and nothing is answered: a file that does not come is asked for again by that load.
+ * `once`: the door's memory of the files asked for ahead of their load (fetchOnce); without it every call asks.
  */
-export function fetchAhead(pack: string, json: PackJson, groups: readonly string[], base: string = ASSETS): void {
+export function fetchAhead(pack: string, json: PackJson, groups: readonly string[], base: string = ASSETS, once: Set<string> | null = null): void {
   if (!canLoad()) return;
   for (const s of json.sheets) {
     if (s.group === undefined || !groups.includes(s.group)) continue;
-    try {
-      void fetch(`${base}${pack}/${s.file}`).then((answer) => answer.arrayBuffer()).then(() => undefined, () => undefined);
-    } catch { /* that level's own load asks again */ }
+    fetchOnce(`${base}${pack}/${s.file}`, once);
   }
+}
+
+/**
+ * THE WARMING (the lead's YES of Dec 5, 2026, 9:10 PM MT; the door's `warm`): ask the net for a pack's
+ * pack.json and for the sheets a load with this `pick` would ask for (the base and the picked groups; every
+ * sheet where `pick` answers null), and leave them to the browser: no picture is decoded, no texture is made,
+ * nothing is for the card. The load that follows asks for the same files and the browser's store answers.
+ * `lists` is the asker's memory of the packs' lists it asked for, by the pack's folder: a second warming of
+ * the same pack (another level of the land) asks for no pack.json again; a list that did not come leaves it.
+ * `once` as in fetchAhead. A pack this device would refuse (deviceSide) is not warmed. Nothing is thrown,
+ * nothing is answered, no fault is written: what does not come is asked for by the load itself.
+ */
+export function warmPack(pack: string, pick: (json: PackJson) => readonly string[] | null, base: string, once: Set<string>, lists: Map<string, Promise<PackJson | null>>): void {
+  if (!canLoad()) return;
+  const dir = `${base}${pack}/`;
+  let list = lists.get(dir);
+  if (!list) {
+    let asked: Promise<PackJson | null>;
+    try {
+      asked = fetch(`${dir}pack.json`)
+        .then((answer) => (answer.ok ? (answer.json() as Promise<PackJson | null>) : null))
+        .then((json) => (json !== null && typeof json === 'object' && Array.isArray(json.sheets) ? json : null), () => null);
+    } catch { return; }
+    list = asked;
+    lists.set(dir, asked);
+    void asked.then((json) => { if (json === null && lists.get(dir) === asked) lists.delete(dir); });
+  }
+  void list.then((json) => {
+    if (json === null) return;
+    const most = deviceSide();
+    if (most !== null && overSide(json, most)) return;
+    const groups = pick(json);
+    for (const s of json.sheets) {
+      if (s.group !== undefined && groups !== null && !groups.includes(s.group)) continue;
+      fetchOnce(`${dir}${s.file}`, once);
+    }
+  }).catch(() => undefined);
 }

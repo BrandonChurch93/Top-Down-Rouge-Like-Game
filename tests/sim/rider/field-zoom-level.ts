@@ -4,9 +4,9 @@
 // field builder's."; the lead's mail of Dec 5, 2026, 1:35 PM MT, (2): "through the start line, not through
 // the setting").
 //
-// THE FOUR JUDGED WINDOWS are read from the judged rides the repo carries (judged/*.json): the start of each
-// (its level, its window with the HUD's parts, its cap row) and its seed, of the seed that all four windows
-// have a ride of. THE VALUES are the rows of the data's list, fieldZoomChoices(data); a data that holds no
+// THE FOUR JUDGED WINDOWS are read from the judged rides the repo carries (judged/*.json) of the level of a
+// first Ride (JUDGED_LEVEL): the start of each (its level, its window with the HUD's parts, its cap row) and
+// its seed, of the seed that all four windows have a ride of on that level. THE VALUES are the rows of the data's list, fieldZoomChoices(data); a data that holds no
 // list yet (addendum 032 is not in src/data at this cut) rides the contract's stand-in list
 // (tests/sim/contract/field-zoom-data.ts: two closer rows and the window itself, none typed), and a data
 // that does not hold the rule's own numbers yet rides the bed's other numbers with the start at 1.00
@@ -24,18 +24,29 @@
 // the bed's cap of twice the level's ticks; on the sideways phone at 0.75 the level cleared 522 ticks under
 // that cap). PICK (kit/addenda/032-the-start-values-a-ride-may-carry.md, rule 7, "that the ride ends": it
 // names no bound): four of the bed's caps; a ride that has not cleared by then is red.
+// A RING ENDS THE CLOSE VIEW (kit/addenda/033-a-ring-ends-the-close-view.md, rule 7: "Each value rides again.
+// The rides of addendum 032, rule 7, are ridden on the rule as changed before a door offers a value"): the
+// same whole levels hold besides that a closer start stands at 1.00 by the camera's first tick of the
+// level's first ring (the tick after the state first shows it), and that from the end of that ring's ease
+// to the level's end no tick shows a zoom under 1.00. ONE EXPECT OF 032's RIDES IS MOVED BY IT: "no tick
+// showed closer than the field's value" held on every tick; rule 3 of 033 ("The view shown does not step
+// with the field value: the ease into the ring starts from the zoom shown on the tick before") makes the
+// view stand under the value through the first ring's ease and nowhere else, and that is what is held now:
+// none outside that ease, and inside it fewer ticks than the ease has.
 // No number of the game is typed here.
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { ZOOM_NONE, fieldZoomChoices } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, fieldZoomChoices, firstRideStart } from '../../../src/sim/contract/index';
 import type { CapRowName, ReplayFile, RunStart, SimData, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim, stepSeconds } from '../../../src/sim/index';
 import { CHOICES, withFieldZoom } from '../contract/field-zoom-data';
 import { CAP_STEPS, EveryTickRider } from '../integration/bed';
-import { MADE, MADE_HOLDS, OTHER, WINDOWS, dataWith } from './field-zoom-bed';
+import { MADE, MADE_HOLDS, OTHER, WINDOWS, dataWith, ticks } from './field-zoom-bed';
 import { LEVEL_LIMIT_MS } from './ride-limit';
 
 const TWO = 1 + 1;
+/** The ticks of the ring's ease. */
+const EASE = ticks(MADE.number('boss_camera_ease_s'));
 /** The cap of steps of a level ridden kept alive: four of the bed's caps (the header's PICK). */
 export const LEVEL_CAP_STEPS = CAP_STEPS * TWO * TWO;
 
@@ -45,17 +56,30 @@ export interface Judged { name: string; file: string; start: RunStart; capRow: C
 const DIR = 'judged';
 const WINDOW = /-seed-(\d+)-(.+)\.json$/;
 
-/** The judged windows: one ride a window, of the seed that every window has a ride of (the least such seed). */
+/**
+ * The level these tests mean: the level of a first Ride, the first level of the first land (LA1.1), read
+ * from the data by the contract's own start and typed nowhere. The lead's order of Dec 6, 2026, 9:08 AM MT:
+ * "JUDGED is ONE ride a window, and it is the ride of the level the test means, named by its level (LA1.1),
+ * not by what sorts first; a new judged level must not move it again."
+ */
+export const JUDGED_LEVEL = firstRideStart().level;
+
+/**
+ * The judged windows: ONE ride a window, of the level JUDGED_LEVEL (read from the ride's own start, not from
+ * its file's name), of the seed that every window has a ride of on that level (the least such seed). A
+ * judged ride of another level is not read: the repo may carry as many as it likes.
+ */
 export const JUDGED: Judged[] = (() => {
   const all = readdirSync(DIR).filter((f) => WINDOW.test(f)).sort().map((f) => {
     const m = WINDOW.exec(f)!;
     const ride = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as ReplayFile;
     return { name: m[2]!, file: `${DIR}/${f}`, start: ride.start, capRow: ride.capRow, seed: ride.seed };
-  });
+  }).filter((j) => j.start.level === JUDGED_LEVEL);
   const names = [...new Set(all.map((j) => j.name))];
   const seeds = [...new Set(all.map((j) => j.seed))].sort((a, b) => a - b);
   const seed = seeds.find((s) => names.every((n) => all.some((j) => j.name === n && j.seed === s)));
-  return all.filter((j) => j.seed === seed);
+  // One a window: were two files of one window, level and seed ever carried, the first by its name is taken.
+  return names.map((n) => all.find((j) => j.name === n && j.seed === seed)).filter((j): j is Judged => j !== undefined);
 })();
 
 /** The data the levels are ridden under: the made data's own numbers of the rule where it holds them, and its own list where it holds one. */
@@ -86,14 +110,22 @@ export interface LevelRide {
   fell: number[];
   /** The ticks at which the field's value was under the start value or over 1.00. */
   out: number[];
-  /** The ticks at which the zoom shown was under the field's value (a ring only widens). */
+  /**
+   * The ticks at which the zoom shown was under the field's value (a ring only widens), but for the ticks of
+   * the first ring's ease: there the value has stepped to 1.00 and the view shown eases after it (addendum
+   * 033, rule 3: "The view shown does not step with the field value"), which `eased` counts.
+   */
   under: number[];
+  /** The ticks of the first ring's ease at which the zoom shown was under the field's value. */
+  eased: number;
   /** The tick at which the field's value first stood at 1.00; -1 where it never did. */
   fullAt: number;
   /** The ticks, after it stood at 1.00, at which the camera kept a key of the rule. */
   keyed: number[];
   /** The start of every ring fight of the ride. */
   rings: RingStart[];
+  /** The ticks, from the end of the first ring's ease on, at which the zoom shown was under 1.00 (addendum 033). */
+  closer: number[];
 }
 
 /**
@@ -106,7 +138,8 @@ export function rideLevel(j: Judged, value: number, data: SimData = LEVEL_DATA):
   const rider = new EveryTickRider(j.seed);
   const cam = (state.rider.own as unknown as { cam: { field?: number; crowd?: number } }).cam;
   const fieldOf = (): number => cam.field ?? ZOOM_NONE;
-  const ride: LevelRide = { steps: 0, thrown: null, end: null, first: fieldOf(), last: fieldOf(), fell: [], out: [], under: [], fullAt: fieldOf() >= ZOOM_NONE ? 0 : -1, keyed: [], rings: [] };
+  const ride: LevelRide = { steps: 0, thrown: null, end: null, first: fieldOf(), last: fieldOf(), fell: [], out: [], under: [], fullAt: fieldOf() >= ZOOM_NONE ? 0 : -1, keyed: [], rings: [], closer: [], eased: 0 };
+  const ease = EASE;
   let inRing = false;
   while (state.run.end === null && ride.steps < LEVEL_CAP_STEPS) {
     try {
@@ -120,13 +153,18 @@ export function rideLevel(j: Judged, value: number, data: SimData = LEVEL_DATA):
     const tick = state.clock.tick;
     if (field < ride.last) ride.fell.push(tick);
     if (field < value || field > ZOOM_NONE) ride.out.push(tick);
-    if (state.view.zoom < field) ride.under.push(tick);
     if (ride.fullAt >= 0 && ('field' in cam || 'crowd' in cam)) ride.keyed.push(tick);
     if (ride.fullAt < 0 && field >= ZOOM_NONE) ride.fullAt = tick;
     ride.last = field;
     const ring = state.boss !== null && state.boss.ring !== null && state.boss.stage !== 'dead';
     if (ring && !inRing) ride.rings.push({ tick, waveS: state.clock.wave * stepSeconds(), field });
     inRing = ring;
+    if (state.view.zoom < field) {
+      // The camera sees a ring on the tick after the state first shows it, and its ease is over that many ticks on.
+      if (ride.rings.length > 0 && tick > ride.rings[0]!.tick && tick < ride.rings[0]!.tick + ease) ride.eased += 1;
+      else ride.under.push(tick);
+    }
+    if (ride.rings.length > 0 && tick >= ride.rings[0]!.tick + ease && state.view.zoom < ZOOM_NONE) ride.closer.push(tick);
   }
   if (state.run.end !== null) ride.end = { route: state.run.end.route, tick: state.run.end.tick };
   return ride;
@@ -166,17 +204,26 @@ export function levelTests(name: string): void {
         // The ride ends: by the level's own end (he is kept alive), before the cap of steps.
         expect(ride.end).not.toBeNull();
         expect(ride.end!.route).toBe(CLEAR);
-        // It started at the value given, never fell, never left the way from it to 1.00, and no tick showed closer than it.
+        // It started at the value given, never fell, never left the way from it to 1.00, and no tick showed
+        // closer than it, but in the first ring's ease, where the view eases after the value's step (addendum
+        // 033, rule 3) and never for more ticks than that ease has.
         expect(ride.first).toBe(value);
         expect(ride.fell).toEqual([]);
         expect(ride.out).toEqual([]);
         expect(ride.under).toEqual([]);
+        expect(ride.eased).toBeLessThan(EASE);
+        if (value >= ZOOM_NONE) expect(ride.eased).toBe(0);
         // It ends at 1.00: it came there within the ride, and from that tick on the camera keeps no key of the rule.
         expect(ride.fullAt).toBeGreaterThanOrEqual(0);
         expect(ride.last).toBe(ZOOM_NONE);
         expect(ride.keyed).toEqual([]);
         // A closer row asked something: it was not at 1.00 from the first tick.
         if (value < ZOOM_NONE) expect(ride.fullAt).toBeGreaterThan(0);
+        // A ring ends the close view (addendum 033, rules 1 and 4): the level has a ring, the value stands at
+        // 1.00 by the camera's first tick of the first of them, and no tick after its ease shows closer than 1.00.
+        expect(ride.rings.length).toBeGreaterThan(0);
+        expect(ride.fullAt).toBeLessThanOrEqual(ride.rings[0]!.tick + 1);
+        expect(ride.closer).toEqual([]);
       });
     }
   });

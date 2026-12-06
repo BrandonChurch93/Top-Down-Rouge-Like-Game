@@ -27,7 +27,7 @@ import { mutationId, pulsedName } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { checkRows } from './helper';
-import { LOOP_MS, carry, firstOf, holdDrops, made, put } from './made_loop';
+import { LOOP_MS, carry, firstOf, holdDrops, levelTicks, made, put } from './made_loop';
 import type { Made } from './made_loop';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
@@ -81,7 +81,7 @@ function landed(rode: number): Case | null {
   carry(m, { id: 'iron_snares', rank: maw.rank, form: maw.form });
   holdDrops(m);
   if (state.build.mutation[LINE] !== (settings.mutation_stage_share.value as number[]).length) throw new Error('the Steel line is not at its last stage');
-  const e = put(m, flier.body, { x: state.rider.pos.x + (state.rider.facing * state.view.w) / QUARTER, y: state.rider.pos.y }, state.rider.maxHp);
+  const e = put(m, flier.body, { x: state.rider.pos.x + (state.rider.dir.x * state.view.w) / QUARTER, y: state.rider.pos.y }, state.rider.maxHp);
   // Until it has been in the air and has landed: the knight stands, and is safe (the dive's hit lets no pulse out).
   let flown = false;
   for (let i = 0; i < end && !(flown && !inAir(e)); i++) {
@@ -93,7 +93,7 @@ function landed(rode: number): Case | null {
   // The knight rides straight away from the place the body was put, by one steering input.
   for (let i = 0; i < rode; i++) {
     state.rider.safetyUntil = state.clock.tick + end;
-    go(m, i === 0 ? [{ type: 'steer', x: -state.rider.facing * STEER_GRID, y: 0 }] : []);
+    go(m, i === 0 ? [{ type: 'steer', x: -state.rider.dir.x * STEER_GRID, y: 0 }] : []);
   }
   if (inAir(e)) return null;
   // The barrier, on the way from the knight through the body, a hair past the body: as wide as the body.
@@ -142,11 +142,14 @@ let found: Case | undefined;
 /** The first count of ticks ridden on which the pulse lays a push on the landed body. */
 function theCase(): Case {
   if (found !== undefined) return found;
-  for (let rode = 1; ; rode++) {
+  // The loop's bound: the level's own length in ticks (a ride of the case is no longer).
+  const most = levelTicks(firstOf(ROLE).level);
+  for (let rode = 1; rode <= most; rode++) {
     const c = landed(rode);
     if (c === null) throw new Error(`no pulse laid a push on the landed Flier: it was in the air again after ${rode} ticks`);
     if (c.asked !== null) return (found = c);
   }
+  throw new Error(`no pulse laid a push on the landed Flier in the ${most} ticks of its level`);
 }
 
 describe('R114 on the real loop, a made case: the Steel pulse pushes a landed Flier over a barrier', () => {

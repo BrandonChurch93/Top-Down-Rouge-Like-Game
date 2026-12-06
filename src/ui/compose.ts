@@ -9,11 +9,14 @@ import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { linesTold, toldMeet } from './line-break';
-import { LINE_HEIGHT } from './own-words';
+import { linesTold, platedWords, toldMeet } from './line-break';
+import { capsOf, capsOnPlates, faceRows, headWords, pairWords, paintedClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { iconWidth } from './beside';
+import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
-import type { Piece } from './kit-register';
+import { clearOf, COMMITTED, lay as layPart, plateRooms, rowOf } from './kit-register';
+import type { Piece, PlateRooms } from './kit-register';
 import type { Family, Pin, Rect, WindowLayout } from './window-rule';
 
 export interface Paint { color: number; alpha: number }
@@ -120,7 +123,7 @@ export interface Line { from: { x: number; y: number }; to: { x: number; y: numb
 
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -197,6 +200,13 @@ export interface ComposeOptions {
    */
   iconWidth?(piece: Piece, h: number): number;
   /**
+   * The rooms a plate keeps for its words as the painter draws it in `rect` (src/ui/kit-register.ts `plateRooms`),
+   * null for a part that names none: the boss warning's banner, whose name goes on the taller plate where one
+   * line would set it too small (src/ui/line-break.ts `platedWords`). Not given, the rooms are read from the
+   * register committed in the tree, which is the one the page draws by.
+   */
+  rooms?(piece: Piece, rect: Rect): PlateRooms | null;
+  /**
    * True for a control, by its id, whose press the app refuses as things stand (src/app/core.ts `shut`): it is
    * drawn dead and takes no press, as one its binder turned off.
    */
@@ -265,20 +275,40 @@ export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; 
   return bands;
 }
 /** A share written as a percent, not a number of the game. */
+/**
+ * What the name of a SAMPLE HIT's pieces begins with: the number and its shade the composing laid on a layout's
+ * stand-in of the field ("damage number 164", "damage number 164 shade"). They are the painting's, not the
+ * run's, and are drawn on no screen (the lead's ruling of Dec 6, 2026, 3:02 AM MT: "the children named "damage
+ * number ..." of a layout's stand-in field are hidden on EVERY screen ... by one rule in one place"). Here and
+ * not in a binder: a screen opened at a fixed moment runs no binder (src/ui/bound.ts). Over a ride the whole
+ * stand-in field is left out (`overScene`), these with it.
+ */
+const SAMPLE_HIT = 'damage number';
 const PER_CENT = 100;
 const COLOUR = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})(?:\s+([\d.]+)%)?$/;
 const OWN_ELLIPSE = /^ellipse\s+([\d.]+)px\s+([\d.]+)px\s+at\s+([\d.]+)px\s+([\d.]+)px$/;
 const SHARE_ELLIPSE = /^ellipse\s+([\d.]+)%\s+([\d.]+)%\s+at\s+([\d.]+)%\s+([\d.]+)%$/;
-const TO_SIDES = 'closest-side';
+/**
+ * An ellipse told by a named reach: out to the NEARER or the FARTHER of the box's sides each way, round the box's
+ * middle or round a point named in shares of the box ("closest-side", "ellipse farthest-side at 50% 100%"). The
+ * word "ellipse" may stand before it and changes nothing (a reach to the sides of a box is an ellipse).
+ */
+const NAMED_ELLIPSE = /^(?:ellipse\s+)?(closest|farthest)-side(?:\s+at\s+([\d.]+)%\s+([\d.]+)%)?$/;
+const FARTHER = 'farthest';
+/** The share of a box at its middle: where a reach with no point named stands (half, the middle's own meaning). */
+const MIDDLE = PER_CENT / 2;
 
 /**
  * A fill that is one radial gradient of a form the layouts' grounds use, as the ellipse and the stops a painter
- * draws: "closest-side" (the ellipse that touches the box's sides, round its middle) or "ellipse RXpx RYpx at
- * Xpx Ypx" (in the element's own units, from its corner) or "ellipse RX% RY% at X% Y%" (shares of the box's
- * width and height). `box` is the element's box as drawn, `units` its
+ * draws: "closest-side" (the ellipse that touches the box's sides, round its middle), the same and
+ * "farthest-side" round a point named in shares of the box (`NAMED_ELLIPSE`: out to the nearer or the farther
+ * side each way), or "ellipse RXpx RYpx at Xpx Ypx" (in the element's own units, from its corner) or "ellipse
+ * RX% RY% at X% Y%" (shares of the box's width and height). `box` is the element's box as drawn, `units` its
  * width and height as composed. A stop with no place is the first at the middle or the last at the rim. Null
- * for every other fill (more gradients than one, another form, a stop with no place between two): it stays its
- * first solid colour.
+ * for every other fill (more gradients than one, a reach to a corner, a circle, a stop with no place between
+ * two): such a fill stays its first solid colour, and NO CARRIED LAYOUT HOLDS ONE (tests/ui/radial-named.test.ts
+ * goes through every file: the lead's order of Dec 6, 2026, 2:36 AM MT, which ends the pick of Dec 3, "stays its
+ * first solid colour", for the aura of the safety after a revive).
  */
 export function radialOf(css: string, box: Rect, units: { width: number; height: number }): Radial | null {
   const whole = /^radial-gradient\((.*)\)$/.exec(css.trim());
@@ -292,9 +322,12 @@ export function radialOf(css: string, box: Rect, units: { width: number; height:
   let radii: Radial['radii'];
   const own = OWN_ELLIPSE.exec(head!);
   const shares = SHARE_ELLIPSE.exec(head!);
-  if (head === TO_SIDES) {
-    radii = { x: box.width / 2, y: box.height / 2 };
-    centre = { x: box.x + radii.x, y: box.y + radii.y };
+  const named = NAMED_ELLIPSE.exec(head!);
+  if (named !== null) {
+    const reach = named[1] === FARTHER ? Math.max : Math.min;
+    const [atX, atY] = [(Number(named[2] ?? MIDDLE) / PER_CENT) * box.width, (Number(named[3] ?? MIDDLE) / PER_CENT) * box.height];
+    radii = { x: reach(atX, box.width - atX), y: reach(atY, box.height - atY) };
+    centre = { x: box.x + atX, y: box.y + atY };
   } else if (own !== null) {
     radii = { x: Number(own[1]) * sx, y: Number(own[2]) * sy };
     centre = { x: box.x + Number(own[3]) * sx, y: box.y + Number(own[4]) * sy };
@@ -671,6 +704,16 @@ export const ROUND_KNOB = 'knob.round';
 type RoledSizes = { toggle: { knob: number }; slider: { groove: number; knob: number } };
 const roledSizes = (family: Family): RoledSizes => (rules.shapes as unknown as Record<string, { sizes: RoledSizes }>)[family]!.sizes;
 /**
+ * The smallest size the display face is set at in a family, never under the family's floor of text, in the
+ * layout's own units (rules.json shapes.<family>.display_face_min and text_min): the size of a quiet line.
+ */
+export const quietSize = (family: Family): number => {
+  const shape = (rules.shapes as unknown as Record<string, { display_face_min: number; text_min: number }>)[family]!;
+  return Math.max(shape.display_face_min, shape.text_min);
+};
+/** How high the kit's groove is drawn in a family, in the layout's own units (rules.json shapes.<family>.sizes.slider.groove). */
+export const grooveHigh = (family: Family): number => roledSizes(family).slider.groove;
+/**
  * The pieces of a switch or a slider in its box, in the order they are drawn; none for another role. `fills`: the
  * piece is the fill of the piece before it, given here as that track's box as far as the fill reaches; the
  * composer lays it in the track's well.
@@ -937,6 +980,18 @@ export function clearLines(el: LayoutElement, siblings: readonly LayoutElement[]
   return clear;
 }
 
+/**
+ * The share of its size a one-line word wider than its room is drawn at, by the widths' table (the painter
+ * fits it by the canvas's own measure, which the table was made of); null where it has room, or the table or
+ * the style's measure is not known.
+ */
+function shrunk(el: LayoutElement, words: string, sizePx: number, room: number): number | null {
+  const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+  if (measure === null || !(room > 0)) return null;
+  const wide = measure(words, sizePx);
+  return wide > room ? room / wide : null;
+}
+
 /** A part reaches a pixel or more out of the box it belongs to, and lies on it. */
 function crosses(part: Rect, box: Rect): boolean {
   const out = part.x <= box.x - 1 || part.y <= box.y - 1 || part.x + part.width >= box.x + box.width + 1 || part.y + part.height >= box.y + box.height + 1;
@@ -944,7 +999,42 @@ function crosses(part: Rect, box: Rect): boolean {
   return out && on;
 }
 
-export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+export function compose(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+  // A plate that holds a name and its kind word lays them by the rooms its row of the register names, on the
+  // taller plate where the name needs two lines (the lead's order of Dec 5, 2026, 7:55 PM MT; `platedWords`):
+  // a copy of the file's top row, in the file's own units, before anything is laid. Every other file is as carried.
+  const roomsOf = options.rooms ?? ((piece: Piece, rect: Rect): PlateRooms | null => plateRooms(COMMITTED, piece, rect));
+  // Then the words of the run's top strip take the clear rooms of their plates and are set by their ink (the
+  // lead's rule of Dec 5, 2026, 10:01 PM MT; src/ui/strip-words.ts `stripWords`): the plates' inner edges are
+  // the committed register's (`clearOf`), as the rooms above; a file with no word of the strip is as it was.
+  const plated = platedWords(
+    carried,
+    (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
+    (el, box) => roomsOf({ part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box),
+  );
+  const clearIn = (el: LayoutElement, box: Rect) => clearOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box);
+  // The strip's rooms end where the PAINT ends (the lead's rule of Dec 6, 2026, 1:48 AM MT; `paintedClear`): the part as the register lays it on its box.
+  const paintedIn = (el: LayoutElement, box: Rect, on?: string) => paintedClear(layPart(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box), box, clearIn(el, box), on);
+  const stripped = stripWords(plated, paintedIn, (el) => (el.size === undefined ? null : capsOf(sizeAt(el, plated), textPaint(el.style).weight)));
+  // Then the label and the figure of a stat's plate stand, as one, in the middle of the room right of its icon
+  // (the lead's ruling of Dec 5, 2026, 11:52 PM MT, (2); `statWords`): by their ink, in the file's own units.
+  const saidOf = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null);
+  const sidesIn = (el: LayoutElement) => {
+    const said = saidOf(el);
+    return said === null || el.size === undefined ? null : wordInk(said, sizeAt(el, stripped), textPaint(el.style).weight);
+  };
+  const stats = statWords(stripped, clearIn, sidesIn);
+  // Then a word and the figure after it with its icon stand, as one group, in the middle of their plate (the
+  // lead's rule of a word in its box, Dec 6, 2026, 1:50 AM MT, point 2; the sixth reader's row B22; `pairWords`):
+  // by their ink, the letters' width by the widths' table, the icon as the committed register shapes it.
+  const paired = pairWords(stats, (el) => {
+    const said = saidOf(el);
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    return said === null || el.size === undefined || measure === null ? null : measure(said, sizeAt(el, stripped));
+  }, sidesIn, (el) => (el.icon === undefined || el.icon_h === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: 1 }, el.icon_h)));
+  // Then a plate's own word that keeps the same room at both ends stands in the middle of the plate (the same
+  // rule, points 1, 5 and 6; the sixth reader's row B23; `headWords`): by its ink.
+  const file = headWords(paired, sidesIn);
   const items: Item[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
@@ -1222,6 +1312,16 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           lines, lineHeight: el.line_height ?? LINE_HEIGHT, alpha: wordAlpha, unit: scale,
           ...(beside !== null ? { icon: beside } : {}),
           ...(told !== null ? { told } : {}),
+          // A word of the run's top strip: set by its ink in its clear room (`stripWords`).
+          ...((el as Inked).ink === true ? { ink: true as const } : {}),
+          // A word in the middle of its box that may stand on one line: where the painter draws it on one, it
+          // sets it up and down by its capitals' height, not by its line (the lead's ruling of Dec 5, 2026,
+          // 11:52 PM MT, (1); src/ui/strip-words.ts `inkRow`). Not a word told more lines than one, and not a
+          // word under its own icon: the two are placed as one group.
+          // The mark stays only on a word alone in the middle of a plate (`capsOnPlates`, after everything is laid).
+          ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') ? { caps: true as const } : {}),
+          // Such a word wider than its room, by the widths' table: the share of its size the painter draws it at (the tail rule counts its tail so).
+          ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') && shrunk(el, words, sizeAt(el, file) * scale, room.width) !== null ? { fit: shrunk(el, words, sizeAt(el, file) * scale, room.width)! } : {}),
           // The words of another colour (the found weapon's name in its banner). A dead label is its state's ink, whole: it tells none.
           ...(ink === null && highlit(el, paint.plain) !== null ? { hl: highlit(el, paint.plain)! } : {}),
           // The room between letters, in em of the word's size: the element's own, else its style's (styles.json
@@ -1247,7 +1347,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     const foundFrom = found.length;
     const dim = state !== undefined && DIM_STATES.includes(state);
     const dead = dim ? deadInk(state) : null;
-    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
+    // The sample hits of a made-up field are never drawn (`SAMPLE_HIT`).
+    const madeUpField = top && el.bleed === true && el.dim === undefined && el.children !== undefined;
+    for (const child of el.children ?? []) if (!(madeUpField && child.name.startsWith(SAMPLE_HIT))) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
@@ -1381,5 +1483,15 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
     ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
+  // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit
+  // (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT; src/ui/strip-words.ts `capsOnPlates`), and a word
+  // on a tail's line is lifted clear of the foot of its plate's lit face (his ruling of 6:41 AM MT, ONE PLATE, ONE
+  // LINE); the word on a lit plate's empty twin (a plate painted dead) stands on the lit plate's line.
+  capsOnPlates(items, {
+    plate: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
+    well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
+    dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),
+    face: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+  });
   return { items, controls, scrolls };
 }

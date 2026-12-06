@@ -135,6 +135,18 @@ describe('a view of the judged list', () => {
     expect(rowCells(waits.rows[0]!)[at]).toBe(still.shows);
   });
 
+  it('names the moment of the end\'s screen where the view holds one, after the screen\'s name, and none on a view that names no end', () => {
+    const list = judgedRows(oneUnit({ still1: { ...still, endMoment: 'a_moment' }, still4: { ...still, shows: 'the Results', end: 'Defeat', endMoment: 'a_moment' }, still5: { ...still, shows: 'the Results', end: 'Defeat' } }), { windows, find: () => found });
+    const [plain, ended, bare] = list.rows as [typeof list.rows[number], typeof list.rows[number], typeof list.rows[number]];
+    expect([plain.endMoment, ended.endMoment, bare.endMoment]).toEqual([null, 'a_moment', null]);
+    const at = COLUMNS.indexOf('What it shows');
+    expect(rowCells(plain)[at]).toBe(still.shows);
+    expect(rowCells(ended)[at]).toBe(`the Results. ${endWords('Defeat', 'a_moment')}`);
+    expect(endWords('Defeat', 'a_moment')).toContain('`a_moment`');
+    expect(endWords('Defeat', 'a_moment')).not.toBe(endWords('Defeat'));
+    expect(rowCells(bare)[at]).toBe(`the Results. ${endWords('Defeat')}`);
+  });
+
   it('waits on the one who sets the views when the config names nobody, and on the config\'s word when it names one', () => {
     const list = judgedRows(oneUnit({ still1: { ...still, seed: null }, still2: { ...still, second: null, waitsOn: 'the bosses' } }), { windows, files: [] });
     expect(list.set).toBe(0);

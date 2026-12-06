@@ -1,0 +1,432 @@
+{
+ "tree_of_the_stills": "ea51ee01eb19bc3f5f339e6876920bc91233e1ed",
+ "tree_of_this_script": "788e2e959521af8bbed235e541e344d280d9c856",
+ "made": "node tests/world/floors/dev/ride-strip.mjs --level LA1.1 --windows wide,phoneUpright --out out/work/floors/ride-strip",
+ "the_tile_L": 8.327037,
+ "the_tile_as_painted_L": 11.102716,
+ "the_lay": 0.75,
+ "windows": {
+  "wide": {
+   "px_a_L": 80.0,
+   "the_tile_by_the_lay_px": 666.2,
+   "stills": [
+    {
+     "file": "ride-LA1.1-wide-01.png",
+     "clock_s": 5,
+     "the_knight_L_stated": [
+      19.34,
+      0.52
+     ],
+     "the_tile_as_drawn_px": 666,
+     "alike_one_tile_along": 0.185,
+     "alike_at_shares": {
+      "0.5": -0.008,
+      "0.8": -0.005,
+      "1.2": 0.012,
+      "1.5": -0.011
+     },
+     "by_boxes_at_whole_tiles": {
+      "1 along": 0.098,
+      "2 along": 0.029,
+      "1 down": 0.053
+     },
+     "by_boxes_between": {
+      "0.5 along": -0.026,
+      "0.8 along": -0.013,
+      "1.2 along": 0.032,
+      "1.5 along": -0.032,
+      "0.5 down": -0.005,
+      "0.8 down": 0.076,
+      "1.2 down": 0.004
+     }
+    },
+    {
+     "file": "ride-LA1.1-wide-02.png",
+     "clock_s": 6,
+     "the_knight_L_stated": [
+      22.79,
+      -0.02
+     ],
+     "the_tile_as_drawn_px": 666,
+     "alike_one_tile_along": 0.166,
+     "alike_at_shares": {
+      "0.5": -0.021,
+      "0.8": -0.021,
+      "1.2": -0.01,
+      "1.5": -0.037
+     },
+     "by_boxes_at_whole_tiles": {
+      "1 along": 0.056,
+      "2 along": 0.12,
+      "1 down": 0.031
+     },
+     "by_boxes_between": {
+      "0.5 along": -0.053,
+      "0.8 along": -0.051,
+      "1.2 along": -0.023,
+      "1.5 along": -0.102,
+      "0.5 down": -0.037,
+      "0.8 down": 0.036,
+      "1.2 down": 0.068
+     }
+    },
+    {
+     "file": "ride-LA1.1-wide-03.png",
+     "clock_s": 7,
+     "the_knight_L_stated": [
+      26.79,
+      -0.02
+     ],
+     "the_tile_as_drawn_px": 666,
+     "alike_one_tile_along": 0.188,
+     "alike_at_shares": {
+      "0.5": -0.016,
+      "0.8": 0.001,
+      "1.2": -0.0,
+      "1.5": -0.012
+     },
+     "by_boxes_at_whole_tiles": {
+      "1 along": 0.069,
+      "2 along": 0.103,
+      "1 down": 0.123
+     },
+     "by_boxes_between": {
+      "0.5 along": -0.05,
+      "0.8 along": -0.008,
+      "1.2 along": -0.006,
+      "1.5 along": -0.03,
+      "0.5 down": 0.007,
+      "0.8 down": 0.162,
+      "1.2 down": 0.034
+     }
+    },
+    {
+     "file": "ride-LA1.1-wide-04.png",
+     "clock_s": 8,
+     "the_knight_L_stated": [
+      30.79,
+      -0.02
+     ],
+     "the_tile_as_drawn_px": 666,
+     "alike_one_tile_along": 0.173,
+     "alike_at_shares": {
+      "0.5": -0.001,
+      "0.8": -0.007,
+      "1.2": 0.001,
+      "1.5": -0.012
+     },
+     "by_boxes_at_whole_tiles": {
+      "1 along": 0.03,
+      "2 along": 0.077,
+      "1 down": 0.088
+     },
+     "by_boxes_between": {
+      "0.5 along": -0.006,
+      "0.8 along": -0.025,
+      "1.2 along": -0.002,
+      "1.5 along": -0.032,
+      "0.5 down": -0.044,
+      "0.8 down": 0.102,
+      "1.2 down": -0.008
+     }
+    },
+    {
+     "file": "ride-LA1.1-wide-05.png",
+     "clock_s": 9,
+     "the_knight_L_stated": [
+      34.79,
+      -0.02
+     ],
+     "the_tile_as_drawn_px": 666,
+     "alike_one_tile_along": 0.146,
+     "alike_at_shares": {
+      "0.5": 0.023,
+      "0.8": -0.011,
+      "1.2": -0.001,
+      "1.5": 0.004
+     },
+     "by_boxes_at_whole_tiles": {
+      "1 along": 0.029,
+      "2 along": 0.078,
+      "1 down": 0.061
+     },
+     "by_boxes_between": {
+      "0.5 along": 0.053,
+      "0.8 along": -0.03,
+      "1.2 along": -0.004,
+      "1.5 along": 0.018,
+      "0.5 down": 0.018,
+      "0.8 down": 0.033,
+      "1.2 down": 0.034
+     }
+    },
+    {
+     "file": "ride-LA1.1-wide-06.png",
+     "clock_s": 10,
+     "the_knight_L_stated": [
+      38.79,
+      -0.02
+     ],
+     "the_tile_as_drawn_px": 666,
+     "alike_one_tile_along": 0.161,
+     "alike_at_shares": {
+      "0.5": -0.005,
+      "0.8": -0.005,
+      "1.2": 0.017,
+      "1.5": -0.003
+     },
+     "by_boxes_at_whole_tiles": {
+      "1 along": 0.015,
+      "2 along": 0.082,
+      "1 down": 0.028
+     },
+     "by_boxes_between": {
+      "0.5 along": -0.015,
+      "0.8 along": -0.016,
+      "1.2 along": 0.05,
+      "1.5 along": 0.01,
+      "0.5 down": -0.033,
+      "0.8 down": 0.031,
+      "1.2 down": -0.04
+     }
+    }
+   ],
+   "alike_one_tile_along_least_most": [
+    0.146,
+    0.188
+   ],
+   "alike_between_least_most": [
+    -0.037,
+    0.023
+   ],
+   "by_boxes_at_whole_tiles_least_mean_most": [
+    0.015,
+    0.065,
+    0.123
+   ],
+   "by_boxes_between_least_mean_most": [
+    -0.102,
+    0.002,
+    0.162
+   ]
+  },
+  "phoneUpright": {
+   "px_a_L": 96.44,
+   "the_tile_by_the_lay_px": 803.1,
+   "stills": [
+    {
+     "file": "ride-LA1.1-phoneUpright-01.png",
+     "clock_s": 5,
+     "the_knight_L_stated": [
+      19.33,
+      0.52
+     ],
+     "the_tile_as_drawn_px": 803,
+     "alike_one_tile_along": 0.277,
+     "alike_at_shares": {
+      "0.5": -0.027,
+      "0.8": -0.003,
+      "1.2": 0.01
+     },
+     "by_boxes_at_whole_tiles": {
+      "1 along": 0.168,
+      "1 down": 0.106,
+      "2 down": 0.211
+     },
+     "by_boxes_between": {
+      "0.5 along": -0.075,
+      "0.8 along": 0.001,
+      "1.2 along": 0.042,
+      "0.5 down": -0.026,
+      "0.8 down": -0.004,
+      "1.2 down": 0.009,
+      "1.5 down": -0.042
+     }
+    },
+    {
+     "file": "ride-LA1.1-phoneUpright-02.png",
+     "clock_s": 6,
+     "the_knight_L_stated": [
+      22.78,
+      -0.02
+     ],
+     "the_tile_as_drawn_px": 803,
+     "alike_one_tile_along": 0.173,
+     "alike_at_shares": {
+      "0.5": -0.022,
+      "0.8": 0.008,
+      "1.2": -0.009
+     },
+     "by_boxes_at_whole_tiles": {
+      "1 along": 0.072,
+      "1 down": 0.006,
+      "2 down": 0.179
+     },
+     "by_boxes_between": {
+      "0.5 along": -0.051,
+      "0.8 along": 0.025,
+      "1.2 along": -0.048,
+      "0.5 down": -0.002,
+      "0.8 down": -0.02,
+      "1.2 down": -0.059,
+      "1.5 down": -0.059
+     }
+    },
+    {
+     "file": "ride-LA1.1-phoneUpright-03.png",
+     "clock_s": 7,
+     "the_knight_L_stated": [
+      26.78,
+      -0.02
+     ],
+     "the_tile_as_drawn_px": 803,
+     "alike_one_tile_along": 0.305,
+     "alike_at_shares": {
+      "0.5": -0.006,
+      "0.8": 0.01,
+      "1.2": -0.004
+     },
+     "by_boxes_at_whole_tiles": {
+      "1 along": 0.231,
+      "1 down": 0.12,
+      "2 down": 0.096
+     },
+     "by_boxes_between": {
+      "0.5 along": -0.028,
+      "0.8 along": 0.029,
+      "1.2 along": -0.006,
+      "0.5 down": 0.025,
+      "0.8 down": 0.072,
+      "1.2 down": -0.079,
+      "1.5 down": 0.008
+     }
+    },
+    {
+     "file": "ride-LA1.1-phoneUpright-04.png",
+     "clock_s": 8,
+     "the_knight_L_stated": [
+      30.78,
+      -0.02
+     ],
+     "the_tile_as_drawn_px": 803,
+     "alike_one_tile_along": 0.137,
+     "alike_at_shares": {
+      "0.5": -0.014,
+      "0.8": -0.005,
+      "1.2": -0.005
+     },
+     "by_boxes_at_whole_tiles": {
+      "1 along": 0.001,
+      "1 down": 0.106,
+      "2 down": 0.013
+     },
+     "by_boxes_between": {
+      "0.5 along": -0.044,
+      "0.8 along": -0.026,
+      "1.2 along": -0.021,
+      "0.5 down": 0.012,
+      "0.8 down": 0.064,
+      "1.2 down": -0.059,
+      "1.5 down": 0.022
+     }
+    },
+    {
+     "file": "ride-LA1.1-phoneUpright-05.png",
+     "clock_s": 9,
+     "the_knight_L_stated": [
+      34.78,
+      -0.02
+     ],
+     "the_tile_as_drawn_px": 803,
+     "alike_one_tile_along": 0.269,
+     "alike_at_shares": {
+      "0.5": 0.024,
+      "0.8": -0.012,
+      "1.2": 0.01
+     },
+     "by_boxes_at_whole_tiles": {
+      "1 along": 0.141,
+      "1 down": 0.069,
+      "2 down": -0.009
+     },
+     "by_boxes_between": {
+      "0.5 along": 0.05,
+      "0.8 along": -0.033,
+      "1.2 along": 0.014,
+      "0.5 down": 0.028,
+      "0.8 down": 0.016,
+      "1.2 down": -0.008,
+      "1.5 down": -0.057
+     }
+    },
+    {
+     "file": "ride-LA1.1-phoneUpright-06.png",
+     "clock_s": 10,
+     "the_knight_L_stated": [
+      38.78,
+      -0.02
+     ],
+     "the_tile_as_drawn_px": 803,
+     "alike_one_tile_along": 0.158,
+     "alike_at_shares": {
+      "0.5": 0.019,
+      "0.8": -0.001,
+      "1.2": 0.06
+     },
+     "by_boxes_at_whole_tiles": {
+      "1 along": 0.039,
+      "1 down": 0.115,
+      "2 down": 0.02
+     },
+     "by_boxes_between": {
+      "0.5 along": 0.035,
+      "0.8 along": -0.008,
+      "1.2 along": 0.171,
+      "0.5 down": -0.061,
+      "0.8 down": 0.035,
+      "1.2 down": 0.04,
+      "1.5 down": 0.052
+     }
+    }
+   ],
+   "alike_one_tile_along_least_most": [
+    0.137,
+    0.305
+   ],
+   "alike_between_least_most": [
+    -0.027,
+    0.06
+   ],
+   "by_boxes_at_whole_tiles_least_mean_most": [
+    -0.009,
+    0.094,
+    0.231
+   ],
+   "by_boxes_between_least_mean_most": [
+    -0.079,
+    -0.002,
+    0.171
+   ]
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The return of the base tile on a ride, the grass laid denser, LA1.1 with the whole field in view, page 1 of 2, computer, main fe55e8f6 - 1798x3826.jpg",
+   "bytes": 2595856,
+   "quality": 92,
+   "size": [
+    1798,
+    3826
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The return of the base tile on a ride, the grass laid denser, LA1.1 with the whole field in view, page 2 of 2, upright phone, main fe55e8f6 - 1790x2876.jpg",
+   "bytes": 1824605,
+   "quality": 92,
+   "size": [
+    1790,
+    2876
+   ]
+  }
+ ]
+}

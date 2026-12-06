@@ -16,6 +16,7 @@
 //      beside it in assets-src/ still.
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
@@ -32,7 +33,7 @@ const ROOT = resolve('.');
 const KEYS = (JSON.parse(readFileSync(join(ROOT, 'src/world/bodies/big/keys.json'), 'utf8')) as { parts: Record<string, unknown> }).parts;
 const PARTS = Object.keys(KEYS);
 interface Part { frames: { name: string; file: string }[]; looks: { sets: Record<string, string[]> }[] }
-const partOf = (part: string): Part => JSON.parse(readFileSync(join(ROOT, 'assets-src', part, 'part.json'), 'utf8')) as Part;
+const partOf = (part: string): Part => wholePart(part, ROOT) as Part;
 /** The keys of a part: the frames its one look names, clip by clip. */
 const keysOf = (part: Part): string[] => Object.values(part.looks[0]!.sets).flat();
 /** The folder of a part that holds each key's shape in white. */

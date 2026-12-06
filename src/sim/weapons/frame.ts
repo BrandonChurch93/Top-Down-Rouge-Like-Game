@@ -7,7 +7,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import { firstHit, fliersSolids, LAID_STATUSES, leftOf, SHOWN_STATUSES, solidsOf } from '../contract/index';
+import { firstHit, fliersSolids, LAID_STATUSES, leftOf, SHOWN_STATUSES, solidsOf, wayForward } from '../contract/index';
 import type {
   AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, Solid, SolidHit, State, Tick, Vec,
   WeaponBeat, WeaponShape,
@@ -221,6 +221,16 @@ export function beat(f: Fire, name: WeaponBeat, pos: Vec, last?: boolean): void 
   f.ctx.emit(last === undefined ? event : { ...event, last });
 }
 
+/**
+ * A named moment that TURNS a weapon's thing, with the way the thing goes after it (T52; src/sim/contract/events.ts,
+ * weaponFired.way: "in radians as a sector's `dir` (Math.atan2(y, x) of its step in the state's own axes), from
+ * -PI to PI"; the lead's yes of Dec 6, 2026, 7:41 AM MT). (dx, dy) is the thing's step after the beat, of any
+ * length over none. THE ONE PLACE of the weapons that writes the key: a beat that turns nothing says `beat`.
+ */
+export function beatWay(f: Fire, name: WeaponBeat, pos: Vec, dx: number, dy: number): void {
+  f.ctx.emit({ type: 'weaponFired', slot: slotIndex(f), weapon: f.id, form: formOf(f), beat: name, pos: { x: pos.x, y: pos.y }, way: atan2(dy, dx) });
+}
+
 /** What a weapon says of one of its shapes on a tick it stands. */
 export interface Shown {
   /** The tick it began and the last tick it is live. */
@@ -247,6 +257,23 @@ export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
   };
   if (at.flight) out.flight = true;
   said.push({ key: `${f.id}|${name}`, shape: out });
+}
+
+/**
+ * A SHOW OF ONE STEP (src/sim/contract/types.ts, WeaponShape.show; the lead's rulings of Dec 6, 2026, 2:10
+ * and 2:34 AM MT): the picture of a thing that happened on this tick (a burst, a thread, a beam's flash),
+ * live on this tick alone and never said again. It says `show: true`, so that the scene runs it out on its
+ * own clock while the world stands and does not take it for the first step of a thing that stands (a field,
+ * a tell, a shot in flight: `show` above, which says nothing). No rule reads the word.
+ * `name` must be the shape's own for this tick (it carries the tick, or a number given once): said again
+ * under one name on a later tick it would be one shape listed again with a later `until`, which the
+ * contract's guard (shapeShowStrays) names as a fault.
+ */
+export function flash(f: Fire, name: string, shape: AnyShape): void {
+  said.push({
+    key: `${f.id}|${name}`,
+    shape: { slot: slotIndex(f), weapon: f.id, form: formOf(f), from: f.now, until: f.now, phase: 'live', show: true, shape },
+  });
 }
 
 /**
@@ -382,9 +409,33 @@ export function densestSpot(f: Fire, radius: number, skipSpots: readonly Vec[] =
   return best?.spot;
 }
 
-/** The knight's facing as an angle. */
+/**
+ * THE WAY FORWARD (GAME-PLAN-systems.md l.92: "Facing is the last direction ridden; he keeps it while standing
+ * still. Forward weapons use it. Each run starts facing right"; l.93, the option; kit/addenda/036, rules 2 and
+ * 5): the direction the knight's forward weapons take, of length 1. It is THE CONTRACT'S ONE FUNCTION,
+ * wayForward(state) of src/sim/contract/state.ts: a told direction, else the told side level, else rider.dir.
+ * THE ONE DOOR of the weapons: every forward weapon asks it (here, by name, for the weapons' files), and
+ * nothing of the weapons reads rider.dir, rider.faceTold, rider.faceToldDir, the side his PICTURE shows
+ * (rider.facing; BALANCE-feel.md l.263) or the rider module's own pair. No copy of the rule is kept here.
+ */
+export { wayForward };
+
+/** The knight's facing as an angle: of wayForward. A direction along the field's width is 0 or half a turn, bit for bit as when the facing was a side. */
 export function facingAngle(state: State): number {
-  return state.rider.facing === 1 ? 0 : Math.PI;
+  const d = wayForward(state);
+  if (d.y === 0) return d.x > 0 ? 0 : Math.PI;
+  return atan2(d.y, d.x);
+}
+
+/**
+ * How far from a place, along a direction of length 1, the view's rectangle ends (the Sunderlance's
+ * line "ends where it leaves the view", on any facing). Along the field's width it is the sum it was.
+ */
+export function toViewEdge(state: State, from: Vec, d: Vec): number {
+  const v = state.view;
+  const alongX = d.x > 0 ? (v.x + v.w / 2 - from.x) / d.x : d.x < 0 ? (v.x - v.w / 2 - from.x) / d.x : Infinity;
+  const alongY = d.y > 0 ? (v.y + v.h / 2 - from.y) / d.y : d.y < 0 ? (v.y - v.h / 2 - from.y) / d.y : Infinity;
+  return Math.min(alongX, alongY);
 }
 
 // ---------------------------------------------------------------------------------------------------

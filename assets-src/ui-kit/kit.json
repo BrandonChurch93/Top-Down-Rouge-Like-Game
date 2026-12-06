@@ -78,6 +78,18 @@
       "as": "icon"
     }
   },
+  "rules": {
+    "list_fade": {
+      "pt": 24,
+      "says": "the length of the soft end of a list that is cut (the layout's `clip`), in the layout's unit: over this length, at the cut edge, what the list holds goes over into the ground behind it, none of it standing on the list's last row. A rule of the painter, drawn by code: the kit ships no picture for it and names the length alone (the lead's ruling of Dec 6, 2026, 4:27 AM MT)"
+    },
+    "words_tall": {
+      "rows": {
+        "bar.escape.track": 2
+      },
+      "says": "the height of a plate where it holds a word, as a multiple of the size of that word in the layout: the composer lays the plate that many times its word's size high, its top edge kept where the layout has it, and the word on the plate's one line. A rule of the composer: the kit paints no new picture for it and names the figure alone, a row a figure (the lead's rulings of Dec 6, 2026, 7:21 AM MT)"
+    }
+  },
   "rows": {
     "badge": {
       "states": {
@@ -3702,16 +3714,63 @@
     "icon.chevrons.danger": {
       "kind": "piece",
       "status": "not approved",
-      "bound": "KIT 42. THE ATTACK-ENTRY CHEVRONS' PICTURE: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 5, 2026, 12:32 PM MT: \"the attack-entry chevrons at the windows border (BALANCE-feel.md l.127, pulsing danger-coloured chevrons) are to be drawn from the kits icon.chevrons, the double chevron, in the styles danger colour ... with a dark edge and no box; my pick of his WAY 2. The painter inks only register rows with ink true and icon.chevrons is not one. YOURS: the row he needs, your pick how (the row made inkable, or a danger row of its own with the dark edge painted in), a working look, NOT APPROVED; and the cut large enough for the largest place it is drawn\"). PICK: a row of its own with the dark edge painted in: an inked row is one colour, so its edge would be the painter's to draw by code, and the kit's own light and shade would be lost. No tool's take, nothing generated: the kit's own picture of the double chevron (the row `icon.chevrons`) drawn anew by pieces/make.py (`restyled`) at twice its size, its face in the colour of the style `fill_of` names (src/data/ui/styles.json, `treatments`, read by name at the making) in the picture's own light and shade, its own dark edge as wide again outside the shape, on a clear ground with a margin of whole px for the wider edge. It points right, as icon.chevrons does. Laid by the binder's code on the screens of live play (pipeline/art/ui_kit.mjs `LAID_BY_CODE`); no layout names it.",
+      "bound": "KIT 42. THE ATTACK-ENTRY CHEVRONS' PICTURE: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 5, 2026, 12:32 PM MT: \"the attack-entry chevrons at the windows border (BALANCE-feel.md l.127, pulsing danger-coloured chevrons) are to be drawn from the kits icon.chevrons, the double chevron, in the styles danger colour ... with a dark edge and no box; my pick of his WAY 2. The painter inks only register rows with ink true and icon.chevrons is not one. YOURS: the row he needs, your pick how (the row made inkable, or a danger row of its own with the dark edge painted in), a working look, NOT APPROVED; and the cut large enough for the largest place it is drawn\"). PICK: a row of its own with the dark edge painted in: an inked row is one colour, so its edge would be the painter's to draw by code, and the kit's own light and shade would be lost. No tool's take, nothing generated: the kit's own picture of the double chevron (the row `icon.chevrons`) drawn anew by pieces/make.py (`restyled`) at twice its size, its face in the colour of the style `fill_of` names (src/data/ui/styles.json, `treatments`, read by name at the making) in the picture's own light and shade, its own dark edge wider outside the shape (KIT 42: as wide again; KIT 44: twice as wide again, below), on a clear ground with a margin of whole px for the wider edge. It points right, as icon.chevrons does. Laid by the binder's code on the screens of live play (pipeline/art/ui_kit.mjs `LAID_BY_CODE`); no layout names it. KIT 44, THE EDGE HALF AGAIN AS WIDE (the lead's ruling of Dec 5, 2026, 2:37 PM MT, on the sheet of KIT 43, the chevrons on a danger mark of their own colour, where the face and the mark's fill part by the dark edge alone: \"RULED: (a), your pick, the dark edge half again as wide; my working pick (b) is CHANGED ... (c) gains nothing over (a); (d) reads at 96 px and stays thin at 56 px, not taken. YOUR QUESTION: YES, the face stays the styles danger colour under all three palettes\"): the edge inside the shape stays the picture's own and the edge outside it is twice that (pieces/make.py, the row's word `edge`); the face is the same px as before, and the cut grows by the wider margin alone.",
       "fill_of": "danger",
       "original": "pieces/icon.chevrons.danger.png",
       "take": "original/redraw/mark.chevron.mark.png",
       "take_sha256": "e8fb521b5e3a9cd3713fc549d354a6d93a505bc220c52c8e31d3bb84407a6219",
       "size": [
-        128,
-        96
+        134,
+        102
       ],
-      "sha256": "2612fd3b282c5ae6d8bcd8eadb089e5b4aa8b145fe3c096316d16cb888ff2f3c"
+      "sha256": "7a485ce4a2f54037638030e04fc24d7a031953d8dc6bd28848b2432d8a59c0e2"
+    },
+    "icon.guide_arrow.elite": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 46, O1629. THE ELITE'S EDGE MARKER'S PICTURE: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 5, 2026, 2:51 PM MT: \"the kits guide arrow in the rims gold with the dark line outside\", no box and no plate, \"at the chest markers height\"; his ruling of 4:08 PM MT after his look at the sheet of KIT 45: \"the gold arrow alone reads on the darkest and the palest floor and is not taken for the chests or the bosss marker; laid off it is a ghost. YOUR FOUR PICKS STAND: (1) no take; (2) a row icon.guide_arrow.elite; (3) the arrow laid WHOLE, never off; (4) the takes own dark edge (LR175s 1 px was written for the rim on a body; for this marker the takes edge stands, and I log the change of LR175 in Update 29)\"). No tool's take is made for it, nothing generated anew: the kept take of the guide arrow (the row `icon.guide_arrow`'s, gpt_image_2_6_flare, RECIPE.md, Takes) drawn in two colours by pieces/make.py (`gilded`): its lit face in the colour the plan's table names elite_rim_gold_rgb, in the take's own light and shade, its dark edge in elite_rim_dark_rgb, as wide as the take draws it (src/data/settings.json, read by name at the making; game-plan/LEAD-RULINGS.md l.96, LR70: \"The elite's edge arrow is the same gold\"; l.232, LR175). One quarter turn so it points up as `icon.guide_arrow` does, its inside set whole, cut to its drawn box, reduced once into a square as high as the page draws the chest's marker at its largest (trim/asked.json `recut`, by pipeline/art/ui_kit.trim.mjs `RECUT_AS`). Not inked: the binder lays it whole, in its own colours, turned to the side it points to, in a square box as high as the chest's marker, with no backing and never in the disabled look. Laid by the binder's code on the screens of live play (pipeline/art/ui_kit.mjs `LAID_BY_CODE`); no layout names it.",
+      "original": "pieces/icon.guide_arrow.elite.png",
+      "take": "original/takes/icon_guide_arrow_t1.png",
+      "take_sha256": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b",
+      "size": [
+        112,
+        112
+      ],
+      "sha256": "4057ab00d6d5c54e2433a1dfcea2b126f8769f898deb05572e4be9289f56d6db"
+    },
+    "banner.danger.tall": {
+      "kind": "plate",
+      "status": "not approved",
+      "bound": "KIT 47. THE TWO-LINE WARNING PLATE: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 5, 2026, 7:55 PM MT: \"on a bosss warning banner ... a long name fitted on one line is set small ... a taller plate of the same family for each of the two files, made by the kits own composer from the KEPT plates pieces (corners, studs, edges, the red field), no new painting if the pieces allow it\"; his ruling of 8:26 PM MT after his look at the sheet: \"the taller plate reads as one plate, no seam or band seen in its middle ... (a) YES one taller picture of 240 px for the four windows; (b) YES banner.danger.tall, bound like the kept plate\"). No tool's take and nothing generated, painted or stretched: the kept plate `banner.danger` (its `take` here, the kit's own picture under original/, which stays as it came) with 87 rows of its own middle laid in by assets-src/ui-kit/tall/make.py, walked down and up so that no seam is cut; every row of it is a row of the kept plate, every column keeps its place, so its caps are the kept plate's (held by the make). No layout names it: the screens' painter lays it in the place of `banner.danger` where a boss's name takes two lines, at the one-line plate's own scale, so frame and studs are alike px for px (pipeline/art/ui_kit.mjs `LAID_BY_CODE`; the one-line plate's `words` name it, `taller`). The rooms of its words and of the one-line plate's stand in assets-src/ui-kit/tall/words.json.",
+      "caps": [
+        270,
+        77
+      ],
+      "original": "tall/banner.danger.tall.png",
+      "take": "original/redraw/banner.danger.plate.png",
+      "take_sha256": "9e600d4f3352dd37c7b22c856a5d748f33d67677b9a41f20a4da7e1b5ffce131",
+      "size": [
+        715,
+        240
+      ],
+      "sha256": "f126b639a8102a4115d45c08eaa7990cb4de929c782466b10d04873847a69466"
+    },
+    "plate.boss_name.tall": {
+      "kind": "plate",
+      "status": "not approved",
+      "bound": "KIT 53. THE TWO-LINE NAME PLATE OF A BOSS: a WORKING PICTURE, NOT APPROVED (the lead's rule of Dec 6, 2026, 1:50 AM MT, point 4: \"No ink on a border: a name too long for its plate goes to a smaller size down to the kit's least size or to a plate made for two lines, never over the rim\"; the seventh reader's row 4, on the upright phone the two-line names \"Dread / Hollow Sentinel\" and \"Giant Battering / Rammer\" stand 8 px over the plate's upper rim and 1 px over its lower; the kit builder's table of 2:04 AM MT, row (a), and the lead's word of 2:05 AM MT: \"KIT 53's TABLE STANDS\"). No tool's take and nothing generated, painted or stretched: the kept plate `plate.boss_name` (its `take` here, the kit's own picture under original/, which stays as it came) with 36 rows of its own laid in by assets-src/ui-kit/tall/make.py (`taller_moved`), 18 over its two studs and 18 under them, so that each stud stands with its whole shade at the middle of the taller height; every px is a px of the same column of the kept plate, and its caps are the kept plate's as the take has them (held by the make). No layout names it: the screens' painter lays it in the place of `plate.boss_name` where a boss's name takes two lines, at the one-line plate's own scale (its box as high as the one-line plate's box times this picture's height over `words.one_line`), so rim and studs are alike (pipeline/art/ui_kit.mjs `LAID_BY_CODE`). The room of its name stands in assets-src/ui-kit/tall/words.json.",
+      "caps": [
+        75,
+        75
+      ],
+      "original": "tall/plate.boss_name.tall.png",
+      "take": "original/redraw/plate.boss_name.png",
+      "take_sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8",
+      "size": [
+        1809,
+        195
+      ],
+      "sha256": "40bc7239e94411fbbbd132644ba536fbeccbf8154be098db8b759d1c671dacca"
     },
     "icon.arrow": {
       "kind": "glyph",
