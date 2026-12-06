@@ -6,6 +6,70 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 the wallet: its gold never drawn smaller than its row (the lead's ruling of 3:38 PM MT), ONE child over 395c7979 (Dec 5, 2026, 5:07 PM MT)
+
+THE FAULT (a fault of the first ten minutes; mailed 3:38 PM MT as STATED, MEASURED now by the red test): every
+carried file gives the wallet a pill as wide as its sample's gold. The sample is 0 in Main with no ride saved,
+in the Store's short-of-gold moments and in Upgrades' short_none_bought; the binders laid the account's gold in
+that pill and moved no box, and the painter draws words wider than their room smaller (src/ui/paint.ts, `fit`).
+RED, MEASURED on the tree before the cure (the test's final shape, the binders as they stood): 3 failed, 2
+passed. 2,718 of 4,886 wallets composed narrower than their words in Main, the Store and Upgrades (each moment,
+four families, three Text sizes, 1 to 7 digits); the first: Main, computer, 100 at 0.35 of its size, 1,000 at
+0.23 (my line of 3:38 PM said 0.58 and 0.38 by reckoning: the reckoning left the coin and the gap in the room;
+the test's sum is the painter's own, src/ui/beside.ts `wordsRoom`). With the most a wallet keeps
+(`wallet_gold_max`), by each of my ten binders' own view of an account: 1,423 of 1,423 narrower.
+
+THE CURE, by the seat's own tool as ordered (src/ui/own-words.ts `pillPads` and `fitPills`; that file is not
+touched, paint.ts is not touched):
+- NEW src/ui/binders/g2/wallet.ts: `walletRoom` reads each wallet's padding as composed before a binder lays the
+  gold and, after, gives the pill the width of its gold; `walleted` wraps a binder so. PICK (the carried files:
+  the pill's right edge is one place whatever its sample): the pill keeps its RIGHT edge and grows to the left.
+- On the upright phone, where Back, the title and the wallet share the header's line, the title and the rule
+  under it are laid again for the pill's width by the rule the carried files stand on. PICK (read from the
+  carried files; the record names the line, not its sum: RULES.md l.18, l.31): the room is what lies between
+  Back and the pill less the file's own margin; the title stands on the plate's middle while it lies in the
+  room, else on the room's middle; the rule is as wide as the room. HELD against the files themselves: 2,548
+  pairs of moments in 8 screens, file A laid with file B's gold against B's header: 1,717 box for box, the
+  rest within one unit (the composing measured the words its own way; `fitPills` lays up to the next half).
+- The ten binders of mine that lay a wallet call it (main_menu, store, upgrades, buy_confirm, refund_confirm,
+  world_map, land_view, loadout, stable, outfitter): each file's `bind` is now `walleted(laid)`, `laid` being
+  the binder as it was, not a line of it changed.
+GREEN, MEASURED: tests/ui/binders/wallet-room.test.ts 4 passed, 1 expected fail (5). 0 of 4,886 narrower, 0
+right edges moved; with the most a wallet keeps, 0 of 1,423 narrower in the ten screens, four families each.
+
+WHAT THE CURE DOES NOT HOLD (67 of the 4,886 meet what stands beside the pill; held as ONE expected fail,
+"OWED: the grown pill meets no word and no control at all", and a green test holds that it meets nothing
+anywhere else):
+1. Upgrades, upright phone: the title "UPGRADES" is wider than what is left between Back and the pill from 7
+   digits at Text 100, 6 at Text 125, 6 at Text 150; and from 4 digits in short_none_bought at Text 150, where
+   the file's title is at its full size (the other moments' files hold a smaller title: the KNOWN fault of
+   RULES.md l.180). The Store's and the Stable's titles are shorter and are not met.
+2. Main, sideways phone, the moments where a banner stands over a ride saved (cannot_save_saved): the pill
+   meets the lettering (the stand-in of a painting owed) from 6 digits at Text 100, 5 at Text 125 and 150.
+QUESTION to the lead, MY PICK: the record's ruling 62 (research/round7/compose/look/upgrades/RULES.md l.103 and
+l.180: "where a head and what stands beside it do not hold one line, what stands beside it takes a line of its
+own"): the wallet on a line of its own under the header's plate, at the right. A PROPOSAL of the record, not
+drawn; NOT built: it moves what stands under the header in every file of the upright phone.
+NOT HELD BY A TEST (STATED): the same meeting on the other seven screens of mine (the test of the ten holds
+size and edge, not neighbours); world_map on the upright phone, whose header plate stands between Back and the
+pill (5 digits and more would lap the plate, by reckoning); a file composed with a large gold and shown with a
+small one keeps its smaller title (as on main today).
+NOT MINE, the same fault: the third helper's binders that lay a wallet (codex_armoury, codex_bestiary,
+codex_achievements, resume_panel, save_notices, abandon_confirm); `walleted` is theirs to call.
+ON THE PAGE (STATED, read in the code): before the table of widths has come `fitPills` measures nothing and the
+pill stands as composed; the app lays the screen again when it has (`widthsOwed`).
+
+MEASURED before the hand-in:
+- tests/ui and tests/tools (niced, alone): 187 files passed of 187; 2,529 tests passed, 0 failed, 1 expected fail (the OWED
+  above), 2 skipped; 516.61 s. The first such run was RED (3 failed in tests/ui/binders/g2-view.test.ts: it held
+  that `bind` lays what `show` lays, box for box); that test of mine now holds `show` with the wallet's room
+  about it, which is what `bind` is.
+- tsc --noEmit: 0 faults. `npm run build`: exit 0; dist 3,720 files, 133,504,838 bytes.
+- the whole `npm test`: run alone on this commit after it is pushed; its figures stand in the section above this
+  one when it has ended, and no sha is mailed before.
+No still: NOT DONE (no door of the capture gives a wallet its gold; the whole run's page tests bind the screens).
+PICKS 2 (both in src/ui/binders/g2/wallet.ts). MANIFEST not moved. No number of the game typed.
+
 ### G2 T49 second hand-in, the whole run, and THE SWEEP's list (Dec 5, 2026, 4:40 PM MT)
 
 THE WHOLE RUN, MEASURED, alone on 62143f7b6403d79dea16c5d59d835990c6722a29 (clean tree, niced, started 3:29:55 PM MT):
