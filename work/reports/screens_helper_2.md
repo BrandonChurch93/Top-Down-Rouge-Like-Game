@@ -6,6 +6,71 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 ONE TABLE for the lead: the short form of a weapon's total, by script, NOT BUILT (Dec 6, 2026, 5:41 AM MT)
+
+ASKED (the lead, 5:37 AM MT): for each of the 8 lists the wider rows leave and both windows, does it close (a) with
+the total written short from 1,000,000 up ("1.2M"), (b) from 100,000 up ("123K"), (c) from 10,000 up ("12.3K"),
+and what the longest name then leaves in px; and first what the plan's model gives as the largest total of one
+weapon in a won level of land 1 and of land 8.
+
+EVERY FIGURE HERE IS STATED: two scratch scripts outside the repo, no test holds them, nothing is built.
+
+1. THE PLAN'S MODEL. READ, game-plan/BALANCE.md l.705 to l.724 (its printed samples, land 1 alone): level 1
+   clear, no upgrades, the largest total of one weapon 38,077; level 10 clear, the expected rider, 100,025; the two
+   defeats 13,913 and 98,708. The plan prints no such total for land 8.
+   RUN by me (game-plan/model/balance_model.py imported where it stands, `run_level(land, level, rider, seed,
+   True, True)`, seeds 0 to 99, nothing written): the largest total of one weapon in a WON level:
+
+   | level | rider | won of 100 | median | most |
+   | --- | --- | --- | --- | --- |
+   | land 1 level 1 | no upgrades | 99 | 37,642 | 59,699 |
+   | land 1 level 10 | all upgrades | 100 | 151,968 | 194,121 |
+   | land 8 level 1 | all upgrades | 99 | 96,686 | 138,897 |
+   | land 8 level 10 | all upgrades | 50 | 189,886 | 269,276 (a lost one: 282,795) |
+
+   The "expected" rider is left out: in my run it won 0 of 100 on land 8 where the plan's table says 100%, so my
+   call does not stand as the plan's for that rider (UNKNOWN why; the plan's own run sets it up otherwise).
+   SO: by the model a player sees totals of 5 and 6 digits and never of 7. Form (a) alone would never be shown.
+
+2. THE TABLE. The ring's rows at the standard's widths (the cure by width, simulated: the rows of the carried
+   ring file widened to the form's, the binder of 034351b2 laying them; the total's words swapped by a mock of
+   `count`), Text 100, the three lists of six of every weapon of the data in the order of their ids, the total
+   the widest of its digits (`10,000`, `100,000`, `1,000,000`), the damage a second `9,999`. Short forms as
+   laid: `10.0K` from 10,000, `100K` from 100,000, `1.0M` from 1,000,000. A cell: does every name of the list
+   stand on one line (CLOSES), and what the tightest name of the list leaves or lacks, in px of the window (the
+   computer 1920x1080, the iPad 2048x1536). The tightest names: Cinder Hatchets (list 1), Knight's Lance (list
+   2), Storm Falcons (list 3). The 8 lists the width leaves are the cells marked OPEN under "as now".
+
+   | window | digits | form | list 1 | list 2 | list 3 |
+   | --- | --- | --- | --- | --- | --- |
+   | computer | 5 | as now, (a), (b) | closes, 20 | closes, 47 | closes, 57 |
+   | computer | 5 | (c) `10.0K` | closes, 33 | closes, 60 | closes, 70 |
+   | computer | 6 | as now, (a) | closes, 1 | closes, 28 | closes, 38 |
+   | computer | 6 | (b), (c) `100K` | closes, 43 | closes, 70 | closes, 79 |
+   | computer | 7 | as now | OPEN, lacks 27 | OPEN, lacks 0 (under a half) | closes, 9 |
+   | computer | 7 | (a), (b), (c) `1.0M` | closes, 44 | closes, 71 | closes, 80 |
+   | iPad | 5 | as now, (a), (b) | OPEN, lacks 9 | closes, 19 | closes, 29 |
+   | iPad | 5 | (c) `10.0K` | closes, 8 | closes, 36 | closes, 46 |
+   | iPad | 6 | as now, (a) | OPEN, lacks 33 | OPEN, lacks 5 | closes, 5 |
+   | iPad | 6 | (b), (c) `100K` | closes, 20 | closes, 48 | closes, 58 |
+   | iPad | 7 | as now | OPEN, lacks 70 | OPEN, lacks 42 | OPEN, lacks 32 |
+   | iPad | 7 | (a), (b), (c) `1.0M` | closes, 21 | closes, 49 | closes, 59 |
+
+   BY FORM: (a) closes 5 of the 8 (the five of 7 digits, which the model never reaches) and leaves the iPad's
+   three of 5 and 6 digits; (b) closes 7 of the 8 and leaves one, the iPad at 5 digits with Cinder Hatchets (9 px
+   short); (c) closes all 8, the tightest the iPad at 5 digits, Cinder Hatchets, 8 px to spare.
+
+3. OUTSIDE A RING (the standard file as it stands on main: its rows cannot grow, the name's box is the file's):
+   the computer: 6 digits, Cinder Hatchets lacks 1 px; 7 digits, Cinder Hatchets lacks 30 and Knight's Lance 3;
+   (b) closes the first and (a) the second, each then leaving 15 px. The iPad: Cinder Hatchets lacks 17 px at
+   EVERY form and every count of digits, 5 and up (the file's box for the name, 161 units, is narrower than the
+   name whatever the total; Knight's Lance lacks 9 at 6 digits and closes with (b), leaving 11). So no short
+   form alone closes the iPad's standard list: it closes when the standard's rows are laid about their own
+   words as the ring's are (the T52 row of its own), and then stands as the ring's cells above.
+
+NOT DONE: nothing of this is built; no key of game-plan/GAME-PLAN-text.md holds a short form, and the words
+`K` and `M` would be the plan's to give.
+
 ### G2 ROW 4, THE RING'S DAMAGE ROWS: a defeat inside a ring shows each weapon's picture and its damage a second (Dec 6, 2026, 5:29 AM MT)
 
 ASKED: the lead's ROW 4 of Dec 5 ("the ring damage rows of Defeat (child 2, red first): the ring's rows take the
