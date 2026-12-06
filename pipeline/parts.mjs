@@ -321,6 +321,59 @@ export const KINDS = [
   { kind: 'music_line', on: false, waits: 'struck by the manager (BUILD-19, Dec 3, 2026, 1:16 AM MT, STATED by the lead): the music is counted once; every music line is a row of the cues', parts: () => [] },
 ];
 
+/**
+ * THE ONE RULE's kinds (the lead's mails of Dec 6, 2026, 1:03 and 1:13 AM MT): a kind enters by ONE LINE here that
+ * names the game's own table its rule reads and the test that holds its line to the pack. A part of a kind with no
+ * line is moved by no rule and stands a stand-in whatever is painted; the count says each such kind in its printed
+ * head (notRuled). `classes` (the icons): the classes a line rules, each by how: `item`, the item's single picture
+ * (an icon's picture builds the icon alone, never the weapon, the relic or the effect of the same id), or
+ * `<the head of the kit register's rows>|<the head the icon's own name drops>`.
+ */
+const RULE_TEST = 'tests/tools/parts-rule.test.ts';
+export const RULED = [
+  { kind: 'body', table: `${PACKS_DIR}/<pack>/pack.json: the parts and the looks of each pack (paintedBodies)`, test: 'tests/tools/parts-painted.test.ts' },
+  { kind: 'attack', table: 'src/world/bodies/big (a body\'s clips.attacks); src/world/bodies/lord.ts with src/sim/boss/lords/numbers.ts', test: 'tests/tools/parts-attacks.test.ts' },
+  { kind: 'land_ground', table: 'src/world/floors/index.ts, LANDS', test: 'tests/tools/parts-ground.test.ts' },
+  { kind: 'mount', table: 'src/world/rider/index.ts, MOUNT, with the keys of src/world/rider/rig.json', test: RULE_TEST },
+  { kind: 'weapon_effect', table: 'src/world/effects/weapons.ts, shapeLines: a line a weapon, by its id of the data', test: RULE_TEST },
+  { kind: 'kit_piece', table: 'public/assets/ui/kit/register.json, parts (src/ui/kit-register.ts, COMMITTED and lay)', test: RULE_TEST },
+  { kind: 'icon', table: 'src/ui/item-art.ts, ITEM_IDS (an item\'s single picture); public/assets/ui/kit/register.json, the rows icon.achievement.* and icon.element.*', test: RULE_TEST,
+    classes: { evolved_weapons: 'item', fused_weapons: 'item', base_weapons: 'item', relics: 'item', achievement_medals: 'icon.achievement.|achievement_', mutation_elements: 'icon.element.|' } },
+];
+
+/**
+ * What no rule holds yet, by name and number: every kind of the register with no line of RULED, and of a kind
+ * ruled by classes the classes with none (`of`). The lines that stand are counted; a line marked gone is not.
+ */
+export function notRuled(register, kinds = KINDS, ruled = RULED) {
+  const live = register.parts.filter((p) => !p.gone);
+  const lines = new Map(ruled.map((r) => [r.kind, r]));
+  const out = [];
+  for (const k of kinds) {
+    if (!k.on) continue;
+    const mine = live.filter((p) => p.kind === k.kind);
+    const line = lines.get(k.kind);
+    if (!line) { out.push({ kind: k.kind, parts: mine.length }); continue; }
+    if (!line.classes) continue;
+    const by = new Map();
+    for (const p of mine) { const cls = p.id.slice(0, p.id.indexOf('.')); if (!(cls in line.classes)) by.set(cls, (by.get(cls) ?? 0) + 1); }
+    for (const [of, parts] of by) out.push({ kind: k.kind, of, parts });
+  }
+  return out;
+}
+
+/** The lines of the printed head that say it: the kinds a rule holds, then each kind and class none holds, with its number. */
+export function ruleLines(register) {
+  const silent = notRuled(register);
+  const whole = silent.filter((s) => s.of === undefined);
+  const classes = silent.filter((s) => s.of !== undefined);
+  const parts = silent.reduce((n, s) => n + s.parts, 0);
+  return [
+    `parts: RULED (a part of these kinds is built by its rule alone, each held by its test): ${RULED.map((r) => r.kind).join(', ')}`,
+    `parts: NOT RULED YET, ${whole.length} kinds${classes.length ? ` and ${classes.length} classes of the icons` : ''}, ${parts} parts: no rule says what builds them, so each stands a stand-in whatever is painted, and none is to be read as built or as owed: ${whole.map((s) => `${s.kind} ${s.parts}`).join(', ')}${classes.length ? `; of the icons: ${classes.map((s) => `${s.of} ${s.parts}`).join(', ')}` : ''}`,
+  ];
+}
+
 /** The stand-in lines of Part 2 of STAND-INS.md: the first cell of a row, `<screen> <line>`, up to the list `Open, by screen`. */
 export function standInLines(text) {
   const lines = text.split('\n');
@@ -615,6 +668,7 @@ function main() {
   const c = register.counts;
   const table = () => {
     console.log(`parts: ${c.parts} parts in ${Object.keys(c.by_kind).length} kinds; by state: ${Object.entries(c.by_state).map(([s, n]) => `${s} ${n}`).join(', ')}; lines kept of parts the sources no longer name: ${c.gone}`);
+    for (const line of ruleLines(register)) console.log(line);
     for (const k of register.kinds) console.log(`parts:   ${k.kind.padEnd(16)} ${k.on ? String(c.by_kind[k.kind] ?? 0).padStart(5) : '    -'}  ${k.on ? k.from : `NOT REGISTERED: ${k.waits}`}`);
     console.log(`parts: by row of the table of ${METHOD_FILE} (the first level's are the parts marked sample, which stand in their own rows too):`);
     for (const r of register.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.name}`);
@@ -668,6 +722,7 @@ function main() {
     console.log(`parts:   ${'total'.padEnd(16)} ${String(record.register.total).padStart(5)} ${String(record.data.total).padStart(5)}  ${record.register.total === record.data.total ? 'equal' : 'DIFFERS'}`);
     console.log(`parts: by row of the table of ${METHOD_FILE}, the parts of the register in each:`);
     for (const r of record.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.parts ? 'has parts' : 'NO PART '}  ${r.name}`);
+    if (committed !== null) for (const line of ruleLines(JSON.parse(committed))) console.log(line);
     console.log(`parts: by state: ${Object.entries(record.register.byState).map(([s, n]) => `${s} ${n}`).join(', ') || 'none'}; lines kept of parts the data no longer names: ${record.gone.length}`);
     // Said, not failed on (PICK: the gate's step stays the register beside the data; tests/tools/parts-painted.test.ts
     // is what holds a painted body out of the stand-ins, so that a new pack is red in a test and not in the gate's step).

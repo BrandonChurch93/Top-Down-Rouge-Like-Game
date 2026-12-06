@@ -111,6 +111,12 @@ function kitRow(part: string): Says {
   const laid = lay(COMMITTED, piece as never, BOX as never) as { kind: string; address?: string };
   if (laid.kind === 'stand_in') return no('the kit lays it as its stand-in (src/ui/kit-register.ts, lay)');
   if (!laid.address || !existsSync(join(root, 'public', laid.address))) return no(`its picture ${laid.address ?? ''} is not in the site`);
+  // every state its own row names is a picture too: the table's frames for THAT part
+  for (const state of Object.keys((rowOf(COMMITTED, piece as never)!.row as { states?: Record<string, string> }).states ?? {})) {
+    const other = lay(COMMITTED, { ...piece, state } as never, BOX as never) as { kind: string; address?: string };
+    if (other.kind === 'stand_in') return no(`the kit lays its state ${state} as the stand-in`);
+    if (!other.address || !existsSync(join(root, 'public', other.address))) return no(`the picture of its state ${state} (${other.address ?? ''}) is not in the site`);
+  }
   return yes;
 }
 
