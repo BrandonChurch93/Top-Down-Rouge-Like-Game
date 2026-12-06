@@ -104,15 +104,13 @@ write no key (the lead's ruling of 2:37 AM MT).
 
 Signed J2b. A row here is open until a sha closes it; the block that closes it names the row.
 
-- **OPEN: A GROUND LAID LIVE AT ONCE AND SENT AS A SHOT** (row 2's pick 5, below). A `Ground` with
-  `travels` `as: 'shot'` that is laid live at once (`told`, or a tell of no length) is first laid as the
-  piece of its lane on the tick AFTER, a step along: its `Hazard.mouth` is written then, a tick late, and its
-  `Hazard.flown` is that one step, not nought. No signature asks such a ground today (STATED, by a search of
-  `src/sim/boss` for `travels`: `marksman-la5.ts` l.164 tells its shards, `bombardier-la8.ts` l.185 sends a
-  roll); NOT TESTED. THE FIRST CALLER OWES A RED TEST FIRST, in `tests/sim/boss/beat-travel-mouth.test.ts`
-  (mouth and nought on the tick the ground is laid), and asks the seat for the cure: `layGround` of
-  `beat.ts` writes the mouth and nought on the tick it lays such a shot. A signature's builder never mends
-  `beat.ts` himself.
+- **CLOSED (6c71b4e6, the block below): A GROUND LAID LIVE AT ONCE AND SENT AS A SHOT** (row 2's pick 5). A
+  travelling mark of ground whose life begins on the tick it is laid is laid there as the first piece of
+  its lane, live, a shot with its mouth and nought; a roll the same, its leading band. The pick is gone.
+- **OPEN: GROUND THAT STAYS, LAID WITH A TELL OF NO LENGTH**, is 'tell' on the tick it is laid and live on
+  the next (`layGround` lays it 'tell'; `pre` of that tick is past). Left as it was, by a pick in
+  `layGround`: I did not measure which built ground has a tell of no length after the first loop, so I did
+  not move it. UNKNOWN whether any does. The first builder whom the tick hurts owes the red test.
 - **OPEN: THE MERGE FOR T51** (the lead's order of 2:12 AM MT). `agent/boss-2b` is cut from the main of Dec
   5, 7:31 PM MT (bb9f84f1) and lacks the main of 9:27 PM (054cb0ea, 28 commits: MEASURED by the lead) and
   the trial's head. When the lead mails that T50 has landed: main merged in (a merge, never a rebase, never
@@ -141,6 +139,78 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
 - **CLOSED BY THE SAME RULING: THE BOMBARDIER'S LOOP-START HELPERS**: "no mark and no key: the plan names
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
+
+## J2b: GROUND LAID LIVE AT ONCE; THE SKYLORD'S WATCH OWES A BEAT ITS KEY; TWO RULINGS (Dec 6, 2026, 3:01 AM MT)
+
+Signed J2b. Branch `agent/boss-2b`, over e11ec351; five commits and this block: db202e16 (the lead's two
+rulings, comments and report), b62e2f2e and 162894e6 (red tests), c6cb6451 (a test's mend), 6c71b4e6 (cure).
+
+**1. THE LEAD'S RULINGS OF 2:37 AM MT** (db202e16): the Bombardier's loop-start helpers, no mark and no key;
+land 5's Runner's Cut Loose, no mark. `role.ts` says the ruling where the pick stood; no code moved.
+
+**2. A TRAVELLING MARK OF GROUND LAID LIVE AT ONCE** (the seat's open row; the lead's word of 2:46 AM MT to
+take the next row of my own list). `src/sim/boss/beat.ts`: the lines of `pre` that keep one mark of ground
+on a tick are one inner function, `keepGround`, moved whole; `layGround` calls it for a travelling mark
+whose life begins on the tick it is laid (`told` ground, or a tell of no length). Before: such a mark stood
+as its WHOLE lane on that tick (`told`: live, the whole lane; no tell: 'tell' with its life already
+running), the first step of its lane was never laid as a piece, and a shot said its mouth a tick late with
+one step flown. Now: live on that tick, the first piece, a shot with its mouth and nought.
+`tests/sim/boss/beat-travel-mouth.test.ts`, clause 5, new; `play` takes two more words (`late`, `watch`).
+
+**3. THE SKYLORD'S ENTRY-MARKS WATCH** (c6cb6451, `tests/sim/boss/skylord-entry-marks.test.ts`, the test
+alone). SIGNS A's finding, mailed 2:52 AM MT: over their one line in `skylord-la5.ts` (7390520e on
+`agent/signs-a-rookery-marks`) clause 5 of my file went red, "no key outside a call's tell, tick 400 (the
+bag: beat Interruptible Frost Breath)". A FAULT OF MINE: I built the beats' word and left this file's watch
+holding the key to a call's tell alone. `read` now OWES the key while the bag's phase is 'beat' and its beat
+has told helpers still to come (its tell or its strike): the bag's points, copies, the beat's ticks; a key
+anywhere else is a stray, as before. No check taken out.
+
+**RED FIRST, MEASURED.**
+
+- Ground: b62e2f2e on db202e16, 2:50:30 to 2:50:33 AM MT, the file: 1 failed, 4 passed of 5, "expected
+  'tell' to be 'live'". Each of the four cases alone (no tell or told, a shot or a roll), in a scratch copy
+  of the file since removed, red: "expected 'tell' to be 'live'" twice; "a shot's mouth, tick 0 of its life:
+  expected undefined"; "the piece of its lane, tick 0 of its life".
+- A FAULT OF MINE in that red file, found over the cure in the working tree, the cure not committed: it held
+  a piece bit for bit against sums of its own and failed at tick 2 by the last bits. Mended to nine places
+  (`sameCapsule`), red measured again with the cure stashed, 2:52:31 to 2:52:43 AM MT, the same five and
+  four; committed (162894e6) before the cure.
+- The watch: in a scratch tree outside the clone (this tree with SIGNS A's two files of 7390520e laid
+  over), 2:53:58 to 2:54:04 AM MT: my file as it was, 1 failed, 4 passed of 5, SIGNS A's assertion word for
+  word; as mended, with `skylord-la5.test.ts` and `beat-helpers-marks.test.ts`, 37 of 37, land 5 both forms
+  "3 beats told their helpers' marks" in 3 loops.
+
+**MEASURED, the code as built (6c71b4e6).**
+
+- Five files in this tree (beat-travel-mouth, skylord-entry-marks, beat-helpers-marks, marksman-la5,
+  bombardier-la8), 2:54:25 to 2:54:29 AM MT: 69 of 69. Land 5's Marksman: 66 and 74 shots of ground flew
+  their whole life, as before the cure moved the lines.
+- `npx tsc --noEmit`: exit 0.
+- `nice -n 15 npx vitest run tests/sim/boss`, alone (polls beside it only), 2:55:01 to 3:00:23 AM MT: exit
+  0, 243 of 243 files, 4,335 passed, 21 skipped, 11 todo (4,367), 321.36 s: the run before and clause 5.
+- Row 2's three outside files and the two entry-mark files (`tests/sim/contract/shot-mouth-flown`,
+  `world-shot-flight`, `entry-marks`; `tests/scenes/level/shot-flight`, `entry-mark`), 3:00:29 to 3:00:33
+  AM MT: 16 of 16.
+- `node tools/picks.mjs`: "2322 picks in 495 files"; `work/PICKS.md` put back.
+
+**NOT RUN.** `npm test` whole, `npm run build`, the replay, the Chromium suites. No mutation run of the
+ground's cure beyond the red itself (the cure stashed is the cure taken out). SIGNS A's head 7390520e whole
+with this mend: theirs to run. Which stored rides move: none, STATED: no built signature lays a travelling
+mark live at once (the two callers of `Ground.travels`, `marksman-la5.ts` l.164 and `bombardier-la8.ts`
+l.185, tell `frostbow.shard_tell_s` and `chainbearer.haul_tell_s`, 0.9 s each by the cards' tables), and
+the lines of `pre` were moved whole.
+
+**PICKS.**
+
+1. A mark of the same ground that does not travel keeps its tick (the open row above). Undo: in
+   `layGround`, every mark whose tell is over on the tick it is laid is laid live.
+2. A roll laid live at once is laid as its leading band on that tick, as a shot is its piece: the row named
+   the shot alone; the whole lane live for a tick is the same fault. Undo: `travel.shot` in the one line.
+3. In clause 5 a tell of no length passes the way-out check by the test's own answer: with no tell the
+   knight has no time to leave a lane he stands in, and the check is the laying signature's to pass.
+
+**A SLIP OF MINE, said.** My mail to the lead on beginning this row was stamped 2:50 AM MT without a read of
+the clock; the read in the next step said 2:49:30.
 
 ## J2b: A BEAT TELLS ITS HELPERS' ENTRY MARKS, `Beat.helpers.marks` (Dec 6, 2026, 2:35 AM MT)
 
