@@ -18,7 +18,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { stepSeconds } from '../../../src/sim/contract/index';
 import type { Vec } from '../../../src/sim/contract/index';
-import { checkRows, ridden, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, forward, ridden, rowSetting, run, still, weaponFixture } from './helper';
 import type { CheckRow } from './helper';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: none
@@ -67,8 +67,9 @@ interface Seen {
 /** The knight stands, having last ridden along `d`, one body on him: where the glaives were seen. */
 function thrown(r: CheckRow, d: Vec | null): Seen {
   const fx = weaponFixture(ID, r.rank, r.form);
-  // A run starts facing right (SYS l.92): the side the fixture's rider shows at its start.
-  const way = d ?? { x: fx.state.rider.facing, y: 0 };
+  // A run starts facing right (SYS l.92): his way forward as the fixture lays it (helper.ts, `forward`), read
+  // before he has ridden. The side his picture shows is the picture's and is not read.
+  const way = d ?? { ...forward(fx) };
   if (d !== null) ridden(fx, d.x, d.y);
   const knight = { ...fx.state.rider.pos };
   const foe = still(fx, 0, 0);

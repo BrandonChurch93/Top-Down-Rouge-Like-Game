@@ -85,11 +85,14 @@ interface Ride {
 /** The levels of a land ("LA4"), in the plan's order: each id the data holds, from the land's first on. */
 function levelsOf(land: string): LevelId[] {
   const out: LevelId[] = [];
-  for (let n = 1; ; n++) {
+  // The loop's bound: no land holds more levels than the longest land of the data's own table.
+  const most = Math.max(...data.tables.levels.map((l) => l.levels.length));
+  for (let n = 1; n <= most; n++) {
     const id = `${land}.${n}` as LevelId;
     try { data.level(id); } catch { return out; }
     out.push(id);
   }
+  return out;
 }
 
 /**

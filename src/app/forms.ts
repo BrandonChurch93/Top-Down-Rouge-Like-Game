@@ -95,6 +95,11 @@ export interface Forms {
   hold(family: Family, textPct: number, now?: boolean): Promise<boolean> | null;
   /** How a ride's layouts for a family at a Text size stand, the widths' table among them. */
   state(family: Family, textPct: number): FormsState;
+  /**
+   * How many files a ride's layouts for a family at a Text size are, the widths' table among them, and how many
+   * of them are held (the mark of a press that starts a level counts them: src/ui/press-taken.ts).
+   */
+  tally(family: Family, textPct: number): { asked: number; come: number };
   /** A picture of the page has passed: the clocks of the files that did not come run. */
   picture(): void;
 }
@@ -163,6 +168,11 @@ export function formsOf(given: Partial<FormsIo> = {}): Forms {
       return all;
     },
     state,
+    tally(family, textPct) {
+      const forms = rideForms(family, textPct);
+      const held = forms.filter(([id, moment]) => io.loaded(id, moment, family, textPct) !== null).length;
+      return { asked: forms.length + 1, come: held + (tableHeld ? 1 : 0) };
+    },
     picture() {
       for (const at of asks.values()) if (at.coming === null && at.left > 0) at.left -= 1;
     },

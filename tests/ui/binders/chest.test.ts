@@ -18,6 +18,8 @@ import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 
 const FIRST = 1;
+/** The text keys of the chest's own words (a row's rank change, the badge of a chosen change). */
+const OF_CHEST = 'run.chest.';
 const SEED = 1;
 const CAP = settingNumber('rank_cap');
 /**
@@ -101,10 +103,10 @@ function bindNow(sim: Sim, file: LayoutFile): Bound {
   bind(elements, { screen: 'chest', state: sim.state, ui: freshRunUi(), file });
   return { elements, rows };
 }
-/** The rows on show: the words of each, in order. */
+/** The rows on show: the name and the rank words of each, in order (the lines of the rank it brings are held by chest-lines.test.ts). */
 function rowsShown(b: Bound): string[][] {
   const seen = visible(b.elements);
-  return b.rows.filter((row) => seen.includes(row)).map((row) => visible(row.children ?? []).filter((el) => el.text_key !== undefined || el.name_id !== undefined || el.text !== undefined).map(shown).sort());
+  return b.rows.filter((row) => seen.includes(row)).map((row) => visible(row.children ?? []).filter((el) => el.name_id !== undefined || el.text !== undefined || (el.text_key !== undefined && el.text_key.startsWith(OF_CHEST))).map(shown).sort());
 }
 /** The shown name of a relic, by the data's view of the relics. */
 const relicName = (id: DataId): string => (relics.items as Record<string, { name: string }>)[id]!.name;

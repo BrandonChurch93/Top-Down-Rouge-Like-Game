@@ -49,6 +49,7 @@ import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt, poseAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
+import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
 import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
@@ -57,8 +58,19 @@ import { FLASH, flashFrom, flashOf } from '../flash';
 import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
-import { BODIES as BIG_LINES } from '../big/index';
+import { BODIES as GIANT_LINES } from '../big/index';
+import { BATTLEMENT, battlementPainter } from '../battlement';
 import { LORDS as LORD_ROWS, LORD_FORM, lordBody, lordPainter } from '../lord';
+
+/**
+ * The bodies with a painter of their own that the page lays as it lays a big one (by look and form, from the
+ * register's own line): the giants' painter's (../big/index.ts) and the boss that flies (../battlement.ts), so
+ * the outline judge and the ice read him as they read the others.
+ */
+const BIG_LINES: readonly BodyLine[] = [
+  ...GIANT_LINES,
+  { pack: BATTLEMENT.pack, look: BATTLEMENT.id, form: BATTLEMENT.form, painter: (frames) => battlementPainter(frames) },
+];
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
 const PACK_BASE = '/out/work/bodies/pack/';
@@ -803,6 +815,43 @@ function rideToPose(seconds: number, more: number): { pose: string; phase: numbe
   return null;
 }
 
+/**
+ * THE FIGHT'S BODY AS THE RULES HOLD IT at the tick the run stands at (state.boss and its `enemyId`): the fight's
+ * card and pose, the body's place in L and in px of the window's picture, its own word of where it is
+ * (Enemy.pose: 'air', 'out', or none on the ground), whether a weapon reaches it, its act, and of the bag of a
+ * role of the kit what a still's legend says (the attack, the dive, a crash). Read, never written: for the stills
+ * of a boss that flies (battlement-still.mjs). null where no fight stands or its body is gone.
+ */
+function fightBody(): { tick: number; card: string; fight: number; pose: string; id: number; x: number; y: number; px: number; py: number; pxPerL: number; air: string; targetable: boolean; hp: number; act: { state: string; since: number; until: number; card: string } | null; attack: string; from: number; until: number; loop: number; dive: number; crashed: boolean } | null {
+  const sim = need(), f = sim.state.boss;
+  if (!f) return null;
+  const e = sim.state.enemies.find((x) => x.id === f.enemyId);
+  if (!e || e.gone) return null;
+  const v = sim.state.view, k = Math.max(width / v.w, height / v.h);
+  const bag = Object.values(f.own as Record<string, unknown>).find((o): o is Record<string, unknown> => typeof o === 'object' && o !== null && 'attack' in o && 'air' in o) ?? {};
+  const act = e.act ? { state: e.act.state, since: e.act.since, until: e.act.until, card: e.act.card ?? '' } : null;
+  return {
+    tick: sim.state.clock.tick, card: f.card, fight: f.fight, pose: f.pose ?? '', id: e.id, x: e.pos.x, y: e.pos.y, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, pxPerL: k,
+    air: e.pose ?? '', targetable: e.targetable !== false, hp: e.hp, act,
+    attack: typeof bag['attack'] === 'string' ? bag['attack'] : '', from: typeof bag['from'] === 'number' ? bag['from'] : -1, until: typeof bag['until'] === 'number' ? bag['until'] : -1, loop: typeof bag['loop'] === 'number' ? bag['loop'] : 0, dive: typeof bag['dive'] === 'number' ? bag['dive'] : 0, crashed: bag['crashed'] === true,
+  };
+}
+
+/**
+ * The bodies of the look `look` as the rules hold them at this tick (a sweep's flock: crow-still.mjs), each where
+ * the window draws its ground point, with its act's word, the tick its flock formed and whether its ground point
+ * lies in the view. Nothing of the rules is touched.
+ */
+function flockOf(look: string): { tick: number; pxPerL: number; bodies: { id: number; state: string; until: number; formed: number; form: string; px: number; py: number; vx: number; vy: number; radius: number; inView: boolean }[] } {
+  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+  const bodies = st.enemies.filter((e) => e.body === look && !e.gone).map((e) => ({
+    id: e.id, state: e.act ? e.act.state : '', until: e.act ? e.act.until : -1, formed: e.spawnTick, form: e.form,
+    px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, vx: e.vel.x, vy: e.vel.y, radius: e.radius,
+    inView: Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2,
+  }));
+  return { tick: st.clock.tick, pxPerL: k, bodies };
+}
+
 function standIn(id: number | null): void { staged = id; }
 function pictured(): State {
   const state = need().state;
@@ -888,7 +937,7 @@ let app: Application | null = null;
 const row = new Container();
 
 /** One moment of the strip: a tick of the Hook from its tell's start, or a named moment of another clip. */
-type StripMoment = ({ hook: number } | { walk: number } | { idle: number } | { arrival: number } | { hit: number } | { death: number }) & {
+type StripMoment = ({ hook: number } | { walk: number } | { burst: number } | { idle: number } | { arrival: number } | { hit: number } | { death: number }) & {
   /** The body is frozen at this moment (the item carries `stunned`); the word of the player's `flashing` handed with it. */
   frozen?: boolean; flashing?: string;
 };
@@ -931,6 +980,8 @@ function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Mom
   const base = 1000 * b.cycle;
   if ('hook' in m) { const a = attackAt(hook, m.hook); return { at: a.state === 'move' ? {} : { state: a.state, until: base + m.hook + a.left, card: hook.card }, now: base + m.hook, flash: false }; }
   if ('walk' in m) return { at: {}, now: m.walk, flash: false };
+  // a body that bursts (the Camp Looter's Sprint): the same walk at the burst gait's own speed of the plan
+  if ('burst' in m) return { at: { speed: body.clips.burst ? body.clips.burst.speedL : 0 }, now: m.burst, flash: false };
   if ('idle' in m) return { at: { speed: 0 }, now: m.idle, flash: false };
   if ('arrival' in m) return { at: { since: base }, now: base + m.arrival, flash: false };
   if ('hit' in m) return { at: { hitAt: base }, now: base + m.hit, flash: m.hit < body.clips.motion.flashTicks };
@@ -1647,11 +1698,11 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, standIn, where, show, png,
+  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
-    clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks, deathStarts: [...body.clips.death.starts], moveStarts: [...body.clips.move.starts], idleStarts: [...body.clips.idle.starts], arrivalStarts: [...body.clips.arrival.starts], hitStarts: [...body.clips.hit.starts] },
+    clips: { burst: body.clips.burst ? body.clips.burst.clip.ticks : 0, move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks, deathStarts: [...body.clips.death.starts], moveStarts: [...body.clips.move.starts], idleStarts: [...body.clips.idle.starts], arrivalStarts: [...body.clips.arrival.starts], hitStarts: [...body.clips.hit.starts] },
   })),
   /** The body radius of a Light body in L, by its name in the data (a pack of the marks' painter stands by it: src/world/marks/dev/pack-places.ts, packRadius). */
   /** The big bodies of the giants' painter, by look and form (../big/index.ts). */

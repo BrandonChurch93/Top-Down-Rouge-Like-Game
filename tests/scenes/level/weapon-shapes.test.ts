@@ -17,7 +17,7 @@ import { censer } from '../../../src/sim/weapons/censer';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { ALPHA, COLOUR, LINE_SHARE, RATIO } from '../../../src/scenes/level/standin-style';
-import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, recorder, rideLevel } from './run';
 import type { Part } from './run';
 
 let painted: string | null = null;
@@ -295,7 +295,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
     // The sense a painter reads on `facing`: 1 is a turn the player sees as clockwise.
     const withClock = CLOCKWISE === 1 ? 1 : -1;
     for (const facing of [1, -1] as const) {
-      state.rider.facing = facing;
+      rideLevel(state, facing);
       const face = facingAngle(state);
       const share = quarter / 3;
       // The middle of a cut on his left lies between his facing and his left hand; its mirror on his right.
@@ -317,7 +317,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       // A cut keeps its sense when the knight turns under it after it was laid and it left the list.
       state.clock.tick++;
       state.shapes = [];
-      state.rider.facing = facing === 1 ? -1 : 1;
+      rideLevel(state, facing === 1 ? -1 : 1);
       ticked.tick(state, []);
       expect(shapesOf(ticked, state, 0).map((it) => it.facing)).toEqual([withClock, -withClock, withClock, withClock, 1]);
     }

@@ -468,12 +468,17 @@ export function leavingPin(view: State['view'], safe: SafeRect, left: Leaving): 
  * The cues of the elites that withdrew at the warning that stands, as elements to lay over the HUD; none when no
  * warning stands. `form` is the composed boss's marker (the elite's is that without the boss's mark);
  * `stripShare` is the top strip as it stands on the screen, as guideMarkers takes it.
+ * `cued` names the bodies the scene itself cues at the edge (the level's view, cuedBodies, as guideMarkers takes
+ * it): an elite going off whose gold cue the scene lists has no square here while it does, and his square stands
+ * again when the scene names him no more: one edge cue on a body at a time (row O1662; the lead's YES of Dec 4,
+ * 2026, 12:30 AM MT, on the scene's ask (e): "the coming's rule mirrored for a going (the scene names goings in
+ * cuedBodies, the app lays no square while it does)"; src/contracts/level-scene.ts, LevelScene.cuedBodies).
  */
-export function withdrawCues(form: LayoutElement, state: State, lay: WindowLayout, leaving: readonly Leaving[], stripShare?: number): LayoutElement[] {
+export function withdrawCues(form: LayoutElement, state: State, lay: WindowLayout, leaving: readonly Leaving[], stripShare?: number, cued: readonly number[] = []): LayoutElement[] {
   if (!warningStands(state)) return [];
   const view = state.view;
   const safe = hudSafe(view, stripShare === undefined ? view.base.hudTop : stripShare * view.base.h);
-  return leaving.map((left) => {
+  return leaving.filter((left) => !cued.includes(left.id)).map((left) => {
     const pin = leavingPin(view, safe, left);
     const cue = place(form, `${WITHDRAW_CUE}, ${pin.side}`, pin, pin.side, view, lay, isChevronPart, safe);
     cue.off = true;
