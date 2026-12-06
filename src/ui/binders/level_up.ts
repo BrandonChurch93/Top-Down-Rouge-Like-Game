@@ -477,6 +477,17 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   const asFiled = seen === undefined ? undefined : structuredClone(card);
   let share = 1;
   let lower = layLower(card, p, lines, partner, mount, form, share);
+  // PICK (the lead's YES of Dec 5, 2026, 7:07 PM MT; game-plan/GAME-PLAN-text.md l.34, never smaller type;
+  // research/round7/compose/look/level_up/RULES.md l.70, l.86, a hand gives way before a line is set smaller):
+  // before any line is set smaller the foot rule RISES into the room the body leaves empty, only as far as the
+  // feet need, never higher than the body's own end and the file's own room under it. Where that is not enough
+  // the rule stands risen as far as it may, and the lines are set smaller under it. To undo: `rise` stays 0.
+  let rise = 0;
+  if (over(lower)) {
+    rise = lower.end - room;
+    lower = layLower(card, p, lines, partner, mount, form, share, rise);
+    if (over(lower)) { rise = Infinity; lower = layLower(card, p, lines, partner, mount, form, share, rise); }
+  }
   // The largest share that holds (the lead's order of Dec 5, 2026, 6:56 PM MT). The lines take fewer lines as
   // they are set smaller, and a picture, a rule and a word's least height are not set smaller with them: so the
   // room's own proportion lands far under the largest share that holds, or creeps and never comes to one. It
@@ -486,7 +497,7 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   for (let pass = 0; pass < FIT_PASSES && over(lower); pass++) {
     failed = share;
     share *= (room - lower.from) / (lower.end - lower.from);
-    lower = layLower(card, p, lines, partner, mount, form, share);
+    lower = layLower(card, p, lines, partner, mount, form, share, rise);
   }
   if (over(lower)) {
     // Crept: halves, as many times at the most. Where none holds, the share stays what the proportion came to.
@@ -494,7 +505,7 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
     for (let pass = 0; pass < FIT_PASSES; pass++) {
       const last = half;
       half /= HALVES;
-      const tried = layLower(card, p, lines, partner, mount, form, half);
+      const tried = layLower(card, p, lines, partner, mount, form, half, rise);
       if (over(tried)) continue;
       [failed, share, lower] = [last, half, tried];
       break;
@@ -502,7 +513,7 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   }
   while (!over(lower) && failed - share > FIT_STEP) {
     const between = (failed + share) / HALVES;
-    const tried = layLower(card, p, lines, partner, mount, form, between);
+    const tried = layLower(card, p, lines, partner, mount, form, between, rise);
     if (over(tried)) failed = between; else [share, lower] = [between, tried];
   }
   if (seen !== undefined && asFiled !== undefined) {
