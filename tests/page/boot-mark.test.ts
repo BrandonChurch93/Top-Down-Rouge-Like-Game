@@ -260,7 +260,11 @@ describe('the built page', () => {
     // The runner's own NODE_ENV is not the build's: the bundle is the one `npm run build` makes (step 3 of tools/build.mjs).
     const env = { ...process.env };
     delete env.NODE_ENV;
-    await run(process.execPath, [join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', BUILT, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, env, encoding: 'utf8', maxBuffer: 1 << 26 });
+    // --bypass-lock: the bundler lets one build of a project run at a time and fails the second ("Found another
+    // Vite build process", MEASURED Dec 5, 2026, 11:04 PM MT, beside tests/page/icon.test.ts, which builds into a
+    // folder of its own in the same minutes). This build writes its own folder alone; with the word it neither
+    // looks for another build nor stands in the way of one.
+    await run(process.execPath, [join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js'), 'build', '--bypass-lock', '--outDir', BUILT, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, env, encoding: 'utf8', maxBuffer: 1 << 26 });
     page = readFileSync(join(BUILT, PAGE), 'utf8');
   }, BUILD_MS);
   afterAll(() => rmSync(BUILT, { recursive: true, force: true }));

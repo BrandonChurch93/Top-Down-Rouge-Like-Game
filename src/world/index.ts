@@ -23,7 +23,7 @@ export { ANY, FLAG } from './sheets/words';
 import { ANY } from './sheets/words';
 import { groupsOf, levelAfter } from './sheets/levels';
 import type { Shown } from './sheets/levels';
-import { ASSETS, PACKS, canLoad, fetchAhead, loadPack, type LoadedPack } from './sheets/load';
+import { ASSETS, PACKS, canLoad, fetchAhead, loadPack, warmPack, type LoadedPack, type Tally } from './sheets/load';
 import { installBig } from './bodies/big/index';
 import { installBodies } from './bodies/index';
 import { installEffects } from './effects/index';
@@ -34,6 +34,7 @@ import { drop, dropGroup, framesOfGroup, groupOfLine, heldBy, hold, holdGroup, l
 
 export { frameInfo, lay, scaleFor } from './sheets/pack';
 export type { FrameInfo, PackJson, PackLook } from './sheets/pack';
+import type { PackJson } from './sheets/pack';
 
 
 const painters = new Map<string, Map<string, Map<string, WorldPainter>>>();
@@ -79,6 +80,8 @@ const waiting = new Map<string, Line[]>();
 const standing = new Map<string, Standing>();
 /** The packs on their way: `enter` twice is one load. */
 const coming = new Map<string, Promise<boolean>>();
+/** The count of each pack's load that is on its way: a later asking of the same pack reads from it what is still to come (the door's `coming`). */
+const loading = new Map<string, Tally>();
 const textures = new Map<string, Texture>();
 
 /**
@@ -244,34 +247,40 @@ export function paint(pack: string, kind: WorldKind, look: string, form: string,
  * loaded, as before the groups.
  * `shown`: the bodies the caller says the level can show (src/world/sheets/levels.ts, Shown); their groups
  * are joined to the level's own. Absent or empty, the level's own alone.
+ * `tally` counts the files this asking asks of the net, each as it answers (src/world/sheets/load.ts, Tally).
+ * A load on its way for another asking is not counted in it: the door reads that load's own count (`loading`).
  */
-export function enter(pack: string, base: string = ASSETS, mipmaps = false, level: string | null = null, shown: readonly Shown[] | null = null): Promise<boolean> {
+export function enter(pack: string, base: string = ASSETS, mipmaps = false, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null): Promise<boolean> {
   const here = standing.get(pack);
-  if (here) return level === null ? Promise.resolve(true) : bring(pack, here, level, shown);
+  if (here) return level === null ? Promise.resolve(true) : bring(pack, here, level, shown, tally);
   if (!canLoad()) return Promise.resolve(false);
   let run = coming.get(pack);
   if (!run) {
-    run = loadPack(pack, base, mipmaps, level === null ? null : (json) => groupsOf(json, level, shown)).then((loaded) => {
+    const count: Tally = tally ?? { asked: 0, come: 0 };
+    const over = (): void => { if (loading.get(pack) === count) loading.delete(pack); };
+    run = loadPack(pack, base, mipmaps, level === null ? null : (json) => groupsOf(json, level, shown), count).then((loaded) => {
+      over();
       if (coming.get(pack) !== run) { loaded.release(); return false; }
       coming.delete(pack);
       stand(pack, loaded);
       return true;
-    }, (e: unknown) => { if (coming.get(pack) === run) coming.delete(pack); throw e; });
+    }, (e: unknown) => { over(); if (coming.get(pack) === run) coming.delete(pack); throw e; });
     coming.set(pack, run);
+    loading.set(pack, count);
     return run;
   }
   // a load on its way for another asking: when it stands, the pack is brought to this level's groups
-  return level === null ? run : run.then((stood) => { const now = standing.get(pack); return stood && now ? bring(pack, now, level, shown) : stood; });
+  return level === null ? run : run.then((stood) => { const now = standing.get(pack); return stood && now ? bring(pack, now, level, shown, tally) : stood; });
 }
 
 /** Bring a pack that stands to a level's groups. True once the ones that could be loaded stand; a group that does not come is the stand-in (`sight`). */
-function bring(pack: string, here: Standing, level: string, shown: readonly Shown[] | null = null): Promise<boolean> {
+function bring(pack: string, here: Standing, level: string, shown: readonly Shown[] | null = null, tally: Tally | null = null): Promise<boolean> {
   if (typeof here.loaded.has !== 'function') return Promise.resolve(true);
   const want = groupsOf(here.loaded.json, level, shown) ?? [...here.groups.keys()];
   for (const group of here.groups.keys()) if (!want.includes(group)) depart(pack, here, group);
   const lacking = want.filter((g) => here.groups.has(g) && !here.loaded.has(g));
   if (lacking.length === 0) return Promise.resolve(true);
-  return Promise.all(lacking.map((group) => here.loaded.add(group).then((stood) => {
+  return Promise.all(lacking.map((group) => here.loaded.add(group, tally).then((stood) => {
     if (stood && standing.get(pack) === here) arrive(here, group);
   }, (e: unknown) => {
     // named by the list and not come: the slowing clock asks again
@@ -284,6 +293,7 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
 /** Release a pack: its painters leave the register (the stand-ins show again), its textures are freed. */
 export function leave(pack: string): void {
   coming.delete(pack);
+  loading.delete(pack);
   const here = standing.get(pack);
   if (!here) return;
   standing.delete(pack);
@@ -384,9 +394,33 @@ export interface WorldDoor {
    * played"). `level` is the level being played, after its `enter` answered: the door names what follows it
    * (nothing after a land's last) and asks for the files of that level's groups that do not stand. No picture
    * is decoded, no texture is made and nothing is for the card; the decode stays at that level's own `enter`.
-   * Answers nothing, never throws, writes no fault. Once a level is enough; again asks the same files again.
+   * Answers nothing, never throws, writes no fault. Once a level is enough: a file asked for ahead is not asked for
+   * again by `ahead` or `warm`, unless it did not come.
    */
   ahead?(level: string): void;
+  /**
+   * How far the files of the present `enter(level)` have come (the apps builder's word of Dec 5, 2026, 9:08 PM
+   * MT; the lead's YES of 9:10 PM): `asked`, the files that enter asks of the net: each pack.json and each
+   * sheet of the base and of the groups it loads, the shared pack's too where it did not stand when the enter
+   * began; `come`, how many of them have answered (a file that failed has answered). Whole numbers; `come`
+   * is never above `asked`, and neither is ever smaller than it was within one enter. `asked` GROWS in the
+   * step a pack.json answers, for the sheets are not known before it: draw the share no smaller than it was drawn.
+   * An enter that joins a load on its way counts what of that load had not answered when it began.
+   * {0, 0} under Node, where the enter asked for nothing (the same level again, a land with no pack), for a
+   * level that is not the one entered last, and after `leave`. A file is one, whatever its size; no clock is read.
+   */
+  coming?(level: string): { asked: number; come: number };
+  /**
+   * THE WARMING (the lead's YES of Dec 5, 2026, 9:10 PM MT): for the one who knows a level before it is
+   * entered (the Title, before RIDE is pressed). The land's pack.json and the sheets `enter(level, shown)`
+   * would load are asked of the net and left to the browser: no picture is decoded, no texture is made,
+   * nothing is for the card and nothing of the door's answers changes; the level's own `enter` asks for the
+   * same files and the browser's store answers. A pack that stands is asked for the level's groups that do not
+   * stand alone; a pack whose load is on its way, a land with no pack and the shared pack are left alone.
+   * No file is asked for twice by `warm` and `ahead` together, unless it did not come; the pack's list is
+   * kept until the land is entered, and no longer. Answers nothing, never throws, writes no fault. Nothing under Node.
+   */
+  warm?(level: string, shown?: readonly Shown[]): void;
 }
 
 /**
@@ -405,8 +439,8 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   installMarks();
   const failed: string[] = [];
   fault = (line) => { if (!failed.includes(line)) failed.push(line); };
-  const quiet = (pack: string, level: string | null = null, shown: readonly Shown[] | null = null): Promise<boolean> =>
-    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base, false, level, shown).catch((e: unknown) => {
+  const quiet = (pack: string, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null): Promise<boolean> =>
+    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base, false, level, shown, tally).catch((e: unknown) => {
       // named once: the shared pack is asked for anew at each level's start while it does not stand
       const line = `${pack}: ${e instanceof Error ? e.message : String(e)}`;
       if (!failed.includes(line)) failed.push(line);
@@ -414,14 +448,40 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     });
   /** The packs a level draws from: the shared one, then its land's (once where the level names the shared pack). */
   const of = (level: string): readonly string[] => { const land = packOf(level); return land === SHARED ? [SHARED] : [SHARED, land]; };
+  /** The counts of the level entered last: each with what of it had answered when that enter began (`coming`). */
+  let asking: { level: string; parts: { tally: Tally; from: number }[] } | null = null;
+  /** A count for this enter's asking of a pack; a load of the pack on its way from before is read from where it stands now. */
+  const countOf = (pack: string, parts: { tally: Tally; from: number }[]): Tally | null => {
+    if (!packs.includes(pack)) return null;
+    const on = coming.has(pack) ? loading.get(pack) : undefined;
+    if (on) parts.push({ tally: on, from: on.come });
+    const mine: Tally = { asked: 0, come: 0 };
+    parts.push({ tally: mine, from: 0 });
+    return mine;
+  };
+  /** The files asked of the net ahead of their load (`warm`, `ahead`), and the packs' lists `warm` asked for, by the pack's folder. */
+  const fetched = new Set<string>();
+  const lists = new Map<string, Promise<PackJson | null>>();
   const ready = quiet(SHARED);
   // the field's painted numbers (the marks' painter, kit/REQUESTS.md R40): named once the shared pack stands,
   // and only where it holds the kit's digits; else the scene's stand-in digits show
   void ready.then((stood) => { if (stood) installField(); });
   return {
     ready,
-    enter: (level, shown) => Promise.all([entered(SHARED) ? true : quiet(SHARED), quiet(packOf(level), packOf(level) === SHARED ? null : level, shown ?? null)]).then(([, land]) => land),
-    leave: (level) => { const pack = packOf(level); if (pack !== SHARED) leave(pack); },
+    enter: (level, shown) => {
+      const land = packOf(level);
+      const parts: { tally: Tally; from: number }[] = [];
+      asking = { level, parts };
+      // the land's own load asks for its list now: the warming's is let go
+      lists.delete(`${base}${land}/`);
+      const common = entered(SHARED) ? true : quiet(SHARED, null, null, countOf(SHARED, parts));
+      return Promise.all([common, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts))]).then(([, stood]) => stood);
+    },
+    leave: (level) => {
+      const pack = packOf(level);
+      if (asking !== null && packOf(asking.level) === pack) asking = null;
+      if (pack !== SHARED) leave(pack);
+    },
     faults: () => failed,
     sheets: (level) => of(level).flatMap((pack) => standing.get(pack)?.loaded.sheets ?? []),
     missing: (level) => of(level).filter((pack) => packs.includes(pack) && !entered(pack)),
@@ -431,7 +491,22 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       const next = levelAfter(level);
       if (!here || next === null || typeof here.loaded.has !== 'function') return;
       const want = groupsOf(here.loaded.json, next);
-      if (want !== null) fetchAhead(pack, here.loaded.json, want.filter((g) => !here.loaded.has(g)), base);
+      if (want !== null) fetchAhead(pack, here.loaded.json, want.filter((g) => !here.loaded.has(g)), base, fetched);
+    },
+    coming: (level) => {
+      let asked = 0;
+      let come = 0;
+      if (asking !== null && asking.level === level) for (const p of asking.parts) { asked += p.tally.asked - p.from; come += p.tally.come - p.from; }
+      return { asked, come };
+    },
+    warm: (level, shown) => {
+      const pack = packOf(level);
+      if (pack === SHARED || !packs.includes(pack) || !canLoad() || coming.has(pack)) return;
+      const here = standing.get(pack);
+      if (!here) { warmPack(pack, (json) => groupsOf(json, level, shown ?? null), base, fetched, lists); return; }
+      if (typeof here.loaded.has !== 'function') return;
+      const want = groupsOf(here.loaded.json, level, shown ?? null);
+      if (want !== null) fetchAhead(pack, here.loaded.json, want.filter((g) => !here.loaded.has(g)), base, fetched);
     },
   };
 }
