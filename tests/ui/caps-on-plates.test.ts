@@ -42,7 +42,7 @@ const WHOLE_PX = 1;
 /** The faint row the canvas draws under an outline's last (a letter's edge is soft): a reader counts it as ink. */
 const SOFT_PX = 1;
 const FACES = (ink as unknown as { weights: Record<string, { caps: number; tails: Record<string, number> } | undefined> }).weights;
-const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; face?: [number, number, number, number] } | undefined> }).parts;
+const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; face?: [number, number, number, number]; flat?: [number, number] } | undefined> }).parts;
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 const midY = (r: { y: number; height: number }): number => r.y + r.height / HALF;
 
@@ -89,6 +89,17 @@ const short = new Map<string, number>();
 /** The most a word on each is lifted, in the window's pixels. */
 const farthest = new Map<string, number>();
 let tails = 0;
+/** A marked word alone on its plate, as its row is judged: its baseline's row after its lift; of a word with a tail, the rows clear under it, and how far its capitals stand under the face's top and its tail over the foot. */
+interface InRow { told: string; part: string; base: number; lift: number; tail: { clear: number; over: number; below: number } | null }
+const rowsOf = new Map<string, InRow[]>();
+/** The rows of two words or more, counted; and those whose baselines are not one row. */
+let evenRows = 0;
+const uneven: string[] = [];
+/** The files the sixth reader named for it (his ninth table: the names of a chest's cards, the chips of a hand), by their own names; and those of them a row was judged in. */
+const NAMED = ['chest/chest_summary_no_redraw_computer.json', 'chest/chest_summary_no_redraw_ipad.json', 'chest/chest_overflow_computer.json', 'chest/chest_overflow_ipad.json', 'level_up/hand_standard_computer.json', 'level_up/hand_standard_ipad.json'];
+const named = new Set<string>();
+/** The plates that hold a word with a tail and whose lit flat face the table does not tell. */
+const unflat = new Set<string>();
 const shapes = new Set<string>();
 let marked = 0;
 let files = 0;
@@ -128,33 +139,61 @@ beforeAll(async () => {
         const face = FACES[String(item.weight)];
         // The plate as the register lays it on its box (in its own state's picture): its slices at one scale, or its whole picture.
         const laid = lay(COMMITTED, plate.piece, plate.rect);
-        if (laid.kind !== 'slices' && laid.kind !== 'whole') continue;
-        const edge = EDGES[laid.part];
-        const deep = face === undefined ? [] : [...item.text].map((ch) => face.tails[ch]).filter((d): d is number => d !== undefined);
-        if (face === undefined || edge?.face === undefined || deep.length === 0) continue;
-        tails += 1;
+        if (face === undefined) continue;
         // IN WHOLE ROWS, as a reader counts them on the still. The baseline's row: the capitals' middle at the
-        // middle of the word's box on a whole pixel (src/ui/strip-words.ts `inkRow`), less the lift. The tail's
-        // last row: the outline's deepest row under it and one faint row more (the canvas draws an edge soft).
+        // middle of the word's box on a whole pixel (src/ui/strip-words.ts `inkRow`), less the lift. A word
+        // wider than its room is drawn smaller, its capitals and its tail with it (`fit`).
         const lift = (item as { lift?: number }).lift ?? 0;
-        const caps = face.caps * item.sizePx;
-        const deepest = Math.max(...deep) * item.sizePx;
+        const fit = (item as { fit?: number }).fit ?? 1;
+        const caps = face.caps * item.sizePx * fit;
         const base = Math.round(midY(item.rect) + caps / HALF) - lift;
-        const tailRow = base + Math.ceil(deepest) - WHOLE_PX + SOFT_PX;
-        // The face as laid: from the first row under the top's shade to the last whole row over the foot's.
-        const scale = laid.kind === 'slices' ? laid.scale : laid.height / edge.size[1];
-        const top = Math.max(plate.rect.y, laid.y) + edge.face[1] * scale;
-        const foot = Math.min(plate.rect.y + plate.rect.height, laid.y + (laid.kind === 'slices' ? laid.height * scale : laid.height)) - edge.face[3] * scale;
-        const clear = Math.floor(foot) - WHOLE_PX - tailRow;
         if (lift > 0) { lifted.set(plate.piece.part, (lifted.get(plate.piece.part) ?? 0) + 1); farthest.set(plate.piece.part, Math.max(farthest.get(plate.piece.part) ?? 0, lift)); }
-        // A plate too low for its letters: the word's ink (the capitals' top to the tail's end) stands in the middle of the face, to a whole pixel, and is counted.
-        const over = base - caps - top;
-        const below = foot - (base + deepest);
-        if (clear < CLEAR_PX && Math.abs(over - below) <= WHOLE_PX + HAIR) { short.set(plate.piece.part, (short.get(plate.piece.part) ?? 0) + 1); continue; }
-        if (clear < CLEAR_PX) low.push(`${told} on ${plate.piece.part}: ${clear} clear rows under its tail (lift ${lift}; the capitals ${over.toFixed(1)} px under the face's top, the tail ${below.toFixed(1)} px over its foot)`);
-        if (lift > 0 && clear > CLEAR_PX) high.push(`${told} on ${plate.piece.part}: lifted ${lift} px, ${clear} clear rows under its tail`);
-        if (lift > 0 && over < below - WHOLE_PX - HAIR) high.push(`${told} on ${plate.piece.part}: lifted ${lift} px past the middle: the capitals ${over.toFixed(1)} px under the face's top, the tail ${below.toFixed(1)} px over its foot`);
+        // ONE ROW: the words alone on plates of the same rows, their own boxes on the same rows, their letters of one size and weight.
+        const key = `${screen}/${name} ${[plate.rect.y, plate.rect.height, item.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ')}`;
+        const row = rowsOf.get(key) ?? [];
+        rowsOf.set(key, row);
+        const word: InRow = { told, part: plate.piece.part, base, lift, tail: null };
+        row.push(word);
+        const edge = laid.kind === 'slices' || laid.kind === 'whole' ? EDGES[laid.part] : undefined;
+        const deep = [...item.text].map((ch) => face.tails[ch]).filter((d): d is number => d !== undefined);
+        if ((laid.kind !== 'slices' && laid.kind !== 'whole') || edge?.face === undefined || deep.length === 0) continue;
+        tails += 1;
+        // The tail's last row: the outline's deepest row under the baseline and one faint row more (the canvas draws an edge soft).
+        const deepest = Math.max(...deep) * item.sizePx * fit;
+        const tailRow = base + Math.ceil(deepest) - WHOLE_PX + SOFT_PX;
+        // THE LIT FLAT FACE as laid (the lead's rulings of 4:09 and 5:37 AM MT): from the first row under the
+        // top's shade and highlight to the last whole row over the foot's hairline or shade (`flat`; the face
+        // where the table tells no such rows).
+        if (edge.flat === undefined) unflat.add(laid.part);
+        const [topIn, footIn] = edge.flat ?? [edge.face[1], edge.face[3]];
+        const scale = laid.kind === 'slices' ? laid.scale : laid.height / edge.size[1];
+        const top = Math.max(plate.rect.y, laid.y) + topIn * scale;
+        const foot = Math.min(plate.rect.y + plate.rect.height, laid.y + (laid.kind === 'slices' ? laid.height * scale : laid.height)) - footIn * scale;
+        word.tail = { clear: Math.floor(foot) - WHOLE_PX - tailRow, over: base - caps - top, below: foot - (base + deepest) };
       }
+      // Row by row: one baseline; and the tail rule by the word of the row whose tail hangs nearest the foot.
+      for (const [key, row] of rowsOf) {
+        if (!key.startsWith(`${screen}/${name} `)) continue;
+        if (row.length > 1) {
+          evenRows += 1;
+          if (NAMED.includes(`${screen}/${name}`)) named.add(`${screen}/${name}`);
+          const bases = row.map((w) => w.base);
+          if (Math.max(...bases) !== Math.min(...bases)) uneven.push(`${row.map((w) => `${w.told} at y ${w.base}`).join(', ')} on ${row[0]!.part}: ${Math.max(...bases) - Math.min(...bases)} px between baselines`);
+        }
+        const tailed = row.filter((w): w is InRow & { tail: NonNullable<InRow['tail']> } => w.tail !== null);
+        if (tailed.length === 0) continue;
+        const nearest = tailed.reduce((a, w) => (w.tail.clear < a.tail.clear ? w : a));
+        // A plate too low for its letters: the ink of the row's deepest word (the capitals' top to the tail's end) stands in the middle of the face, to a whole pixel.
+        const middled = Math.abs(nearest.tail.over - nearest.tail.below) <= WHOLE_PX + HAIR;
+        for (const w of tailed) {
+          if (w.tail.clear >= CLEAR_PX) continue;
+          if (middled) short.set(w.part, (short.get(w.part) ?? 0) + 1);
+          else low.push(`${w.told} on ${w.part}: ${w.tail.clear} clear rows under its tail (lift ${w.lift}; the capitals ${w.tail.over.toFixed(1)} px under the face's top, the tail ${w.tail.below.toFixed(1)} px over its foot)`);
+        }
+        if (nearest.lift > 0 && nearest.tail.clear > CLEAR_PX) high.push(`${nearest.told} on ${nearest.part}: lifted ${nearest.lift} px, ${nearest.tail.clear} clear rows under its tail`);
+        if (nearest.lift > 0 && nearest.tail.over < nearest.tail.below - WHOLE_PX - HAIR) high.push(`${nearest.told} on ${nearest.part}: lifted ${nearest.lift} px past the middle: the capitals ${nearest.tail.over.toFixed(1)} px under the face's top, the tail ${nearest.tail.below.toFixed(1)} px over its foot`);
+      }
+      rowsOf.clear();
     }
   }
 }, CAPS_MS);
@@ -181,11 +220,22 @@ describe('a word is set up and down by its capitals only where it stands alone i
     expect(told(unmarked)).toEqual(told([]));
   }, CAPS_MS);
 
-  it('(ii) the tail rule: under the tail of a marked word 2 rows of its plate\'s face are clear, and a lifted word is lifted no more than that; on a plate too low for its letters the ink stands in the middle of the face', () => {
+  it('(ii) the tail rule: under the tail of a marked word 2 rows of its plate\'s lit flat face are clear, and its row is lifted no more than its deepest tail needs; on a plate too low for its letters the ink stands in the middle of the face', () => {
     console.log(`caps-on-plates: the ruled exception, words lifted by their plate: ${[...lifted.entries()].sort().map(([part, count]) => `${part} ${count} (at most ${farthest.get(part)!.toFixed(1)} px)`).join(', ') || 'none'}`);
     console.log(`caps-on-plates: a plate too low for its letters (the ink in the middle of the face, under 2 clear rows): ${[...short.entries()].sort().map(([part, count]) => `${part} ${count}`).join(', ') || 'none'}`);
     expect(told(low)).toEqual(told([]));
     expect(told(high)).toEqual(told([]));
+  }, CAPS_MS);
+
+  it('the tail\'s clear rows are counted to the last row of the plate\'s LIT FLAT FACE: the table tells it of every plate that holds a word with a tail', () => {
+    expect([...unflat].sort()).toEqual([]);
+  }, CAPS_MS);
+
+  it('ONE BASELINE IN A ROW: the marked words that stand alone on plates of one row, their letters of one size, stand on one baseline (a lift is the row\'s)', () => {
+    console.log(`caps-on-plates: rows of two marked words or more on plates of one row: ${evenRows}`);
+    expect(evenRows).toBeGreaterThan(shapes.size);
+    expect([...named].sort()).toEqual([...NAMED].sort());
+    expect(told(uneven)).toEqual(told([]));
   }, CAPS_MS);
 
   it('a word with no letter and no figure (a dash) is not marked: it has no capital to stand by, and keeps the file\'s own line', () => {
