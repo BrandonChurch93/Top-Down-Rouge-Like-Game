@@ -20,6 +20,7 @@ import { lineCount, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
 import { designBox, ownMargin } from '../window-rule';
 import { nameOf, words as said } from '../words';
+import { firstChestLesson, layFirstChestLesson } from './g2/first-chest-lesson';
 
 export const screens = ['chest'] as const;
 
@@ -1101,5 +1102,14 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   }
   // The peak's cards (a file of the show that holds cards) stand clear of the chest.
   if (stand !== null && moving) clearOfChest(elements, stand, rows.filter((row) => row.hidden !== true));
+  // The first chest's lesson, over Skip on every moving part of its show (addendum 030, rule 13).
+  // PICK L3 (rule 13 names the place, "where Skip is", and no rule lays a plate on a reward): on a part whose
+  // cards stand where the plate would (the peak on the phones at the larger Text sizes) the cards stand whole
+  // and the plate is not laid; it stood through the parts before.
+  if (moving && firstChestLesson(state, ui) !== null) {
+    const plate = layFirstChestLesson(elements, file, byKey(elements, KEY_SKIP)[0]);
+    const cards = elements.filter((el) => el !== plate && el.hidden !== true && rows.some((row) => row.hidden !== true && find([el], (d) => d === row) !== null));
+    if (plate !== null && cards.some((card) => boxOf(plate)[X]! < right(card) - HAIR && boxOf(card)[X]! < right(plate) - HAIR && boxOf(plate)[Y]! < bottom(card) - HAIR && boxOf(card)[Y]! < bottom(plate) - HAIR)) elements.splice(elements.indexOf(plate), 1);
+  }
   return stand;
 }

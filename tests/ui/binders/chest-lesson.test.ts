@@ -6,25 +6,33 @@
 // builder for the moment it is asked".
 //   1. On every moving part of the first chest's show, in the four families at the three Text sizes, one lesson
 //      plate stands with the lesson's words: over Skip, from Skip's left edge, inside the window, on no word,
-//      card or item of the chest, its words whole in their box.
+//      card or item of the chest, its words whole in their box. Where a part's cards stand in the plate's
+//      place (the peak, on the phones at the larger Text sizes) the cards stand whole and no plate is laid:
+//      never on the parts before the peak, and on the peak only where a card does stand there.
 //   2. No plate: a lesson the account has seen, a later chest, a ride whose app gives no lesson facts or no
 //      word of the show, the calm frame of Reduce Motion (rule 10: "No moment moves"), and the summary.
+//   3. What the app asks (the moment the lesson is asked is the app's): `firstChestLesson` answers the lesson
+//      on the moving parts and null in each case of 2; a plate is carried for every family and Text size.
+//   4. The record of the carried plates equals its source (skipped where the source's files are not on hand).
 // No number of the game and no English is typed: the chest is the one the rules open on a first ride.
 import '../fit/limit-loop';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Modules, Sim, State } from '../../../src/sim/index';
 import { find } from '../../../src/ui/bind';
 import { bind, chestOf, rewardRows, showMoment, summaryMoment } from '../../../src/ui/binders/chest';
 import type { ShowAt, ShowPart } from '../../../src/ui/binders/chest';
-import { FIRST, FIRST_CHEST, platesOf } from '../../../src/ui/binders/teach_captions';
+import { firstChestLesson, holdsFirstChestLesson } from '../../../src/ui/binders/g2/first-chest-lesson';
+import { CHEST_MOMENTS, FIRST, FIRST_CHEST, platesOf } from '../../../src/ui/binders/teach_captions';
 import type { LessonPlate } from '../../../src/ui/binders/teach_captions';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { RunUi } from '../../../src/ui/flow';
 import { ITEM_IDS, itemOf } from '../../../src/ui/item-art';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { needOf, widths } from '../../../src/ui/own-words';
-import { G2_READS_FILES_MS, carried } from './g2-kit';
+import { FAMILIES, G2_READS_FILES_MS, carried } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 const SEED = 1;
@@ -34,8 +42,18 @@ const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-3;
 const KEY_SKIP = 'run.chest.skip';
 const CALM: ShowPart = 'calm';
+const PEAK: ShowPart = 'peak';
 /** The parts of the show that move, in their order (src/ui/binders/chest.ts, ShowPart). */
 const MOVING: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'peak'];
+
+const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+/** Whether the commit on hand holds the source's files without asking for them (a sparse clone may not). */
+const SOURCE_ON_HAND = ((): boolean => {
+  try {
+    execFileSync('git', ['cat-file', '-e', `HEAD:research/round7/compose/layouts/teach_captions/${CHEST_MOMENTS.reveal}_${FAMILIES[0]}.json`], { cwd: ROOT, stdio: 'pipe', env: { ...process.env, GIT_NO_LAZY_FETCH: String(FIRST) } });
+    return true;
+  } catch { return false; }
+})();
 
 /** A first ride whose first tick drops a chest under the rider: the rules open it, and its show stands (the stage `reveal`). */
 function opened(): Sim {
@@ -92,6 +110,8 @@ describe('the first chest\'s lesson on the show', () => {
 
   it('THE PLATE STANDS on every moving part of the first chest: one plate with the lesson\'s words, over Skip from Skip\'s left edge, inside the window, on nothing of the chest, its words whole', () => {
     const faults: string[] = [];
+    /** The files of the peak whose cards stand in the plate's place. */
+    const gaveWay: string[] = [];
     let files = 0;
     for (const part of parts()) {
       for (const c of filesOf(showMoment(part, chestOf(sim.state)!))) {
@@ -99,6 +119,14 @@ describe('the first chest\'s lesson on the show', () => {
         const at = `${part} ${c.name}`;
         const elements = bound(structuredClone(sim.state), c.file, given(part));
         const shown = plates(elements);
+        if (shown.length === 0 && part === PEAK) {
+          // No plate on a peak: only where a card stands in the place the plate has on the part before it.
+          const before = bound(structuredClone(sim.state), filesOf(showMoment(parts()[parts().indexOf(PEAK) - FIRST]!, chestOf(sim.state)!)).find((b) => b.family === c.family && b.size === c.size)!.file, given(part));
+          const place = plates(before)[0]?.plate;
+          if (place === undefined || !ofChest(elements, place).some((el) => cross(place, el))) faults.push(`${at}: no lesson plate, and no card stands in its place`);
+          else gaveWay.push(c.name);
+          continue;
+        }
         if (shown.length !== FIRST) { faults.push(`${at}: ${shown.length} lesson plates`); continue; }
         const { plate, lines } = shown[0]!;
         const keys = lines.filter((l) => l.hidden !== true).map((l) => l.text_key);
@@ -120,9 +148,21 @@ describe('the first chest\'s lesson on the show', () => {
         }
       }
     }
-    console.log(`the first chest's lesson: ${parts().join(', ')}; ${files} files, ${faults.length} faults`);
+    console.log(`the first chest's lesson: ${parts().join(', ')}; ${files} files, ${faults.length} faults; the plate gave way to the peak's cards on ${gaveWay.length}: ${gaveWay.join(', ')}`);
+    expect(gaveWay.length).toBeLessThan(files / parts().length);
     expect(files).toBeGreaterThan(0);
     expect(faults, faults.slice(0, 12).join('\n')).toEqual([]);
+  }, G2_READS_FILES_MS);
+
+  it('WHAT THE APP ASKS: the lesson stands on every moving part, by its moment and its key, and a plate is carried for every family and Text size', () => {
+    for (const part of parts()) {
+      expect(firstChestLesson(sim.state, given(part)), part).toEqual({ moment: CHEST_MOMENTS.reveal, keys: [FIRST_CHEST] });
+      for (const c of filesOf(showMoment(part, chestOf(sim.state)!))) expect(holdsFirstChestLesson(c.file), c.name).toBe(true);
+    }
+  }, G2_READS_FILES_MS);
+
+  (SOURCE_ON_HAND ? it : it.skip)('THE RECORD equals its source: the plates as the planning composed them, by src/ui/carry-first-chest-lesson.mjs --check (skipped where the source is not on hand)', () => {
+    expect(() => execFileSync('node', ['src/ui/carry-first-chest-lesson.mjs', '--check'], { cwd: ROOT, stdio: 'pipe' })).not.toThrow();
   }, G2_READS_FILES_MS);
 
   it('NO PLATE: a lesson seen, a later chest, no lesson facts, no word of the show, the calm frame, the summary', () => {
@@ -130,6 +170,7 @@ describe('the first chest\'s lesson on the show', () => {
     const none = (why: string, state: State, c: Carried, ui: Given): void => {
       const shown = plates(bound(state, c.file, ui));
       if (shown.length > 0) faults.push(`${why}, ${c.name}: ${shown.length} lesson plates`);
+      if (firstChestLesson(state, ui) !== null) faults.push(`${why}, ${c.name}: the lesson is said to stand`);
     };
     const later = structuredClone(sim.state);
     later.stats.chests += FIRST;
