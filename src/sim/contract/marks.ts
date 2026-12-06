@@ -1,9 +1,9 @@
 // R71 (the scene's form of Dec 3, 2026, 11:38 AM MT; the lead's order of 12:03 PM MT): the families of a
 // hazard's printed footprint, and the one rule of the neutral ones. The words and the plan's lines stand at
 // NEUTRAL_MARK_KINDS of types.ts. Pure functions: they read a hazard and write nothing.
-import { TAU, atan2, hypot } from '../../core/math';
+import { PI, TAU, atan2, hypot, sin } from '../../core/math';
 import { DANGER_MARK_KINDS, NEUTRAL_MARK_KINDS } from './types';
-import type { BossFight, DangerMarkKind, Hazard, HazardMarkKind, NeutralMarkKind } from './types';
+import type { BossFight, DangerMarkKind, Hazard, HazardMark, HazardMarkKind, NeutralMarkKind } from './types';
 
 const DANGER: readonly string[] = DANGER_MARK_KINDS;
 const NEUTRAL: readonly string[] = NEUTRAL_MARK_KINDS;
@@ -158,6 +158,52 @@ const BEAM_HAIR = Math.sqrt(Number.EPSILON);
 /** The two sides of a beam's middle line: its breadth is the two halves. Not a number of the game. */
 const BEAM_SIDES = ['left', 'right'].length;
 
+/**
+ * T53, the lead's principle of Dec 6, 2026, 11:54 AM MT ("what the tell prints covers every place the live
+ * beam hurts"): how far past its shape the PRINT of a mark reaches, in L. Half of mark.wide for a mark that
+ * says 'sweep.beam': the beam's middle line turns from one side of the plan's cone to the other
+ * (game-plan/ENEMIES-lords.md l.385 to l.388: "lay the beam's start 40 degrees left ... and end 40 degrees
+ * right", an "80-degree Cone", a beam "0.75 L wide"), so at each side, and about the fan's point, half of
+ * the beam hurts outside the cone (l.31: "Every card marks its exact reachable danger"). Nought for every
+ * other mark: its shape is its print.
+ * PICK (the lead's mail of 11:54 AM MT names two forms and asks which, "mark.shape stays the wider cone, or
+ * mark.shape is the plan's cone ... and the painter widens the printed fan by half of mark.wide a side"):
+ * the SECOND. mark.shape stays the plan's cone, exactly as its card states it, and the print is widened;
+ * no fan from one point holds a beam of a breadth at that point, so the first form would move the fan's
+ * point off the beam's (l.28) and print far more than hurts. To undo: this function answers nought and
+ * inBeamPrint asks the cone alone.
+ */
+export function markPadOf(mark: HazardMark): number {
+  if (markFrontOf(mark.kind) !== 'beam' || mark.wide === undefined || !(mark.wide > 0)) return 0;
+  return mark.wide / BEAM_SIDES;
+}
+
+/**
+ * T53, the same principle as a function: whether a place lies in what the tell of a beam's mark prints.
+ * The print is every place no farther than markPadOf from the fan taken from its point to its rim (the
+ * fan's two sides moved out by half the breadth, and round about its point) and no farther from the
+ * fan's point than its `rOuter` (the rim is not moved out: the beam's far round end reaches no farther,
+ * frontStrays). False for a mark of every other word and for one whose shape is no fan. Every place a live
+ * beam that frontStrays lets stand can hurt lies in it (tests/sim/contract/mark-fronts.test.ts); the
+ * picture's seam says the same of the item (src/contracts/world.ts, WorldItem.part, `sweep.beam`).
+ */
+export function inBeamPrint(mark: HazardMark, x: number, y: number): boolean {
+  const fan = mark.shape;
+  if (markFrontOf(mark.kind) !== 'beam' || fan.kind !== 'sector') return false;
+  const dx = x - fan.x;
+  const dy = y - fan.y;
+  const far = hypot(dx, dy);
+  if (far > fan.rOuter * (1 + BEAM_HAIR)) return false;
+  if (!(far > 0)) return true;
+  const off = atan2(dy, dx) - fan.dir;
+  // How far the place's bearing stands past the nearer side of the fan; inside the fan when not past it.
+  const past = Math.abs(off - TAU * Math.round(off / TAU)) - fan.halfAngle;
+  if (past <= 0) return true;
+  // Its distance from that side: the foot of the plumb line on the side, or the fan's point where the place lies behind it.
+  const gap = past < PI / BEAM_SIDES ? far * sin(past) : far;
+  return gap <= markPadOf(mark) * (1 + BEAM_HAIR);
+}
+
 /** Whether a sector's middle and half angle lie between the two sides of a whole fan, the angles read round the circle. */
 function pastSide(dir: number, halfAngle: number, whole: { dir: number; halfAngle: number }, hair: number): boolean {
   const off = dir - whole.dir;
@@ -173,7 +219,8 @@ function pastSide(dir: number, halfAngle: number, whole: { dir: number; halfAngl
  * another word that carries a breadth (`wide`).
  *  - the mark's shape is the WHOLE of its family, in the tell and in the strike: a sector, and a ring for
  *    'ring.front';
- *  - a beam's mark carries its breadth (`wide`, over nought), and no other mark carries one;
+ *  - a beam's mark carries its breadth (`wide`, over nought), and no other mark carries one; a beam's fan
+ *    begins at its point (`rInner` nought), as the beam does (see inBeamPrint);
  *  - on a LIVE tick the shape that hurts is the front, and the scene copies it into WorldItem.part:
  *    a band: of the mark's form about its `x`, `y`, `rInner` under `rOuter` and both inside the mark's; a
  *    fan's too of a half angle over nought between the fan's two sides;
@@ -197,6 +244,7 @@ export function frontStrays(hazard: Hazard): string[] {
   const faults: string[] = [];
   if (row.front === 'beam') {
     if (!(mark.wide !== undefined && mark.wide > 0)) faults.push(`the mark says ${mark.kind} and its breadth (wide) is ${mark.wide}`);
+    if (whole.kind === 'sector' && whole.rInner !== 0) faults.push(`the mark says ${mark.kind} and its fan begins ${whole.rInner} from its point: the beam begins at the point, and its first stretch would hurt unprinted`);
   } else if (mark.wide !== undefined) faults.push(`the mark says ${mark.kind} and carries a breadth (wide ${mark.wide}), which is a beam's alone`);
   if (hazard.phase !== 'live') return faults;
   const front = hazard.shape;

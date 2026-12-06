@@ -1088,7 +1088,12 @@ export type HazardShape = AnyShape | HoledShape;
  *    fan's point nor past the fan's rOuter (x0, y0 half the breadth from the mark's x, y on the beam's
  *    middle line; x1, y1 no farther from them than rOuter less half the breadth), its middle line
  *    between the fan's two sides, its r half of mark.wide. The word says no turn: which way the beam
- *    crosses is read from the state, tick by tick.
+ *    crosses is read from the state, tick by tick. THE PRINT IS WIDER THAN THE SHAPE (the lead's
+ *    principle of Dec 6, 2026, 11:54 AM MT: "what the tell prints covers every place the live beam
+ *    hurts"): mark.shape is the plan's cone as its card states it, from its point (rInner nought), and
+ *    the tell prints every place within half of mark.wide of it and no farther from its point than
+ *    rOuter (marks.ts, markPadOf and inBeamPrint), because the beam's middle line turns from side to
+ *    side of the cone and half of the beam hurts outside it.
  *  - 'sweep.head' and 'sweep.against.head': a cone across which a narrow head turns (ENEMIES-lords.md, A6
  *    Hung Chain), with the state's growing angle or against it, as 'sweep' and 'sweep.against' say it: the
  *    words are those two, a point and one word more. On a live tick Hazard.shape is the head: a sector from
