@@ -100,7 +100,8 @@ export function show(value: number | null, unit = ''): string {
   return unit === '%' ? `${text}%` : unit === '' ? text : `${text} ${unit}`;
 }
 
-function showReading(r: Reading, measure: Measure, band: Band): string {
+/** A reading as the table words it: the number, the seeds it is of and its 95% interval. */
+export function showReading(r: Reading, measure: Measure, band: Band): string {
   if (r.value === null) return `- (0 of ${r.played} ${r.ofWhat === 'runs' ? 'runs' : r.ofWhat})`;
   const unit = measure === 'clearRate' || measure === 'lostPerMin' || measure === 'worstMinute' ? '%' : band.unit === '%' ? '' : band.unit || (measure === 'firstEvolutionMin' ? 'min' : measure.endsWith('S') ? 's' : '');
   if (measure === 'fullBuild') return `${r.value} of ${r.played} runs`;

@@ -29,6 +29,7 @@ node bots/run.mjs [--level LA1.1 --seeds N] [--rider none|expected|all] [--model
 | `command.ts`, `run.mjs` | The command; `run.mjs` is the only file that reads or writes a file or the wall clock |
 | `bands.ts` | The band forms of the plan's targets table that the reader of `plan.ts` refuses (`readTargetsMore`), so that every level of the data is read |
 | `levels-ride.ts`, `levels.mjs` | The ride of the levels (`npm run levels`): every level once to its own end by a test rider the ride keeps alive, one line a level, the caps (M6) and the sound events (M10) |
+| `campaign-ride.ts`, `campaign.mjs` | The campaign of the expected rider (`node bots/campaign.mjs`): the levels of a land in order, each attempt with the ranks the gold banked so far buys in the model's buy order; a table of what he comes with and how the first attempt went, every share of rides with its 95% interval. |
 | `held.ts` | The second table (`node bots/levels.mjs --holds status`): one ride a level for each weapon that lays a status, by a rider who holds it; what it laid on which state of a body. |
 
 No number of the game is typed here. The rider's own numbers (how many headings he chooses among, how far he looks ahead) are in `OWN` of `policy.ts`, marked PICK.
@@ -106,3 +107,13 @@ Beside the level and the kills by minute the table prints, for each rider, the g
 ## A fight the boss got away from
 
 A Runner that rides through its gate ends its fight with no kill (`game-plan/ENEMIES-bosses.md` l.543). The rules keep the two lists of `state.stats` in step by writing a word of the boss module's own where the death would stand (`src/sim/boss/index.ts`, `leave`); the contract names no word for it. PICK (the lead's ruling of Dec 6, 2026, 2:27 AM MT, on the mapper's rev 142): `fightSeconds` of `play.ts` reads a fight that has a start and an entry in the kills' list that is not after that start as got away: `bossKillS` is null for it (it is in no median of a boss kill time, which counts the runs that won the fight) and `bossGotAway` is true. It needs no name of the boss module's; to undo, read an exported word of the rules there. Where a boss got away in some run, the table prints a section of its own, "Fights the boss got away from", with the rider, the fight and the count of runs; where none did it prints nothing, so the table of such a level keeps its bytes. `tests/bots/got-away.test.ts` plays a Runner to its gate through the real boss module and holds all of it.
+
+## The campaign of the expected rider
+
+```
+node bots/campaign.mjs [--land N] [--to LA1.4] [--seeds N] [--jobs N] [--out FILE]
+```
+
+The plan's middle player is not guessed (`game-plan/BALANCE.md` l.39): before every attempt 75% of all gold earned so far buys ranks, the rest is kept, and the Revive is owned once the kept gold reaches its price. `bots/riders.ts` holds the rule (`ranksBought`, `expectedRanks`, `ownsRevive`, `campaign`), read from the model's file: the buy order, and that a level is ridden again by the share of riders still stuck on it while that share is over the model's floor, at most the model's count of attempts. `bots/campaign-ride.ts` rides it through the loop of the rules with the rider of `bots/policy.ts`, as many rides an attempt as the gate rides seeds; attempt k of a level rides the k-th run of seeds, so the first attempt rides the seeds the level's own table rides.
+
+The table says, a level a line: the gold he comes with, the ranks it buys, whether he owns the Revive, the clears of the first attempt with their 95% interval, the model's first-attempt rate (the corrected copy's, the plan's file beside it where they differ), the plan's line for the expected rider with the word of LR93 by the share itself, the attempts ridden, and what he held when each fight began (his level, his weapons, his kills), so that no one reads a test bed's start as a player's. The levels the plan words by their land mean are judged together in a line under the table. It rides every level of the data, also one the model prints no cell for, which `bots/run.mjs` refuses. Every ride goes to `out/work/bots/campaign/campaign.json`, which is never committed; no replay is stored. The table names no lever and words no gate.

@@ -75,6 +75,8 @@ interface Fight {
   /** The ticks of the fight with its ring locked, and those of them on which his goal lay at or past the wall's line. */
   locked: number;
   past: number;
+  /** Whether the fight's warning came: a ride that ends before it has no fight to read. */
+  warned: boolean;
 }
 
 /** Each seed's ride, ridden once: both readings below are taken from it. */
@@ -166,7 +168,7 @@ function rideFirstFight(seed: number): Fight {
       }
     }
   }
-  return { rodeBack, flown, hits, ended, locked, past };
+  return { rodeBack, flown, hits, ended, locked, past, warned };
 }
 
 describe('the lane he was shown, in the real loop (the lead, Dec 4, 2026, 5:24 AM MT)', () => {
@@ -178,13 +180,23 @@ describe('the lane he was shown, in the real loop (the lead, Dec 4, 2026, 5:24 A
   it.each(SEEDS.map((seed) => [seed] as const))('seed %i: he takes no hit in a lane he reacted to and had left when its tell ended, while its strike flies it', (seed) => {
     const fight = firstFight(seed);
     // The fight is the finding's: strikes of it fly elsewhere than they were told (the body that swoops down its lane).
-    expect(fight.flown).toBeGreaterThan(0);
+    if (fight.warned) expect(fight.flown).toBeGreaterThan(0);
     expect(fight.rodeBack).toEqual([]);
   }, FIGHT_RIDE_MS);
 
   it.each(SEEDS.map((seed) => [seed] as const))('seed %i: while the ring is locked his goal never lies at or past the line its wall holds him at', (seed) => {
     const fight = firstFight(seed);
-    expect(fight.locked).toBeGreaterThan(0);
+    if (fight.warned) expect(fight.locked).toBeGreaterThan(0);
     expect(fight.past).toBe(0);
+  }, FIGHT_RIDE_MS);
+
+  // PICK (no line of the plan; the enemies' mail of Dec 6, 2026, 3:31 AM MT: with addendum 036, rule 6, one
+  // of the finding's four seeds falls before the first boss's warning, "the seed's luck moved, as a stored
+  // ride's does"): the premise of the two readings above (strikes flew, the ring locked) is asked of the
+  // seeds that come to the fight, and more than half of the finding's seeds must come to it, so that the
+  // rule is never held by no ride. To undo: ask the premise of every seed again.
+  it('more than half of the finding\'s seeds come to the fight the two readings are of', () => {
+    const came = SEEDS.filter((seed) => firstFight(seed).warned);
+    expect(came.length + came.length).toBeGreaterThan(SEEDS.length);
   }, FIGHT_RIDE_MS);
 });
