@@ -1605,6 +1605,12 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 60: LEVEL UP, THE ORDER OF GIVING WAY ON A CARD AT TEXT 125 AND 150; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
+
+- WHAT: the lead's working rule of 3:38 AM is now the order of `proof_levelup_options.py` (`KEPT_PLAIN`, `Opt.steps`, `Opt.gives`: the plain lines from the last up to the third, then the mount's sentence, the first two plain lines and the gold band never). `proof_levelup_order.py` (new): `make` (option E in full on the four windows, the two hands, Text 100, 125 and 150; where the rule does not fit, the same hand again with the builder's fourth step), the stills tool with `--source --lay out/work/levelup/order_lay.json` (windows phoneSideways and phoneUpright), `sheet 06f459f6`.
+- Thirteen stills: the sideways phone six, the upright phone seven. The cards' letters alone are at 125 and 150.
+- Every still without the stand-in field's two numbers and its mount health bar.
+
 ## KIT 59: LEVEL UP, THE POP-UP OF THE ROUND TOOLS BY THE LEAD'S SEVEN RULINGS, THE BUILDERS' SHEET; nothing generated, no take, no model, no picture of the kit changed, no row added, nothing cut
 
 - WHAT: `proof_levelup_toolpop_ruled.py` (new) over `proof_levelup_toolpop.py` (a Pop with `ruled` set now also draws: a used-up tool with "None left this run." in the help's place and ONE button CLOSE; the focus as a ring in the kit's dark ink or as the kit's state `ready`; the computer's sheet grown by the caps). `make`, the stills tool with `--lay out/work/levelup/ruled_lay.json` (windows wide and phoneUpright), `sheet 06f459f6`.

@@ -69,6 +69,7 @@ PANEL_PAD_Y = 6.0
 PANEL_COL_GAP = 14.0
 E_ICON = 56.0              # option E on the phones, and the rows: the picture
 E_ICON_ROOMY = 66.0        # option E on the iPad and the computer (the lead, 1:19 AM: "66 or more" where there is room)
+KEPT_PLAIN = 2             # the lead, 3:38 AM MT: "THE WEAPON'S FIRST TWO PLAIN LINES NEVER GIVE WAY"
 MORE_WORDS = '{n} more: keep a finger on the card'      # the last line of a card whose lines do not all fit (the lead's rule of 1:19 AM; my words, after the hint's; the text file holds no such key)
 E_TOP = 12.0               # it begins this far under the card's top (the ribbon stands 11.5 inside)
 E_GAP = 4.0                # option E: over and under its hair line
@@ -456,14 +457,38 @@ class Opt(F.Lay):
     def face_E(self, card, w, room=None):
         """room: the tallest this card may be. Where its lines ask more, the lead's rule of 1:19 AM: the gold lines stand, the plain
         lines are left off from the last, and the card's last line says how many more wait under a held finger."""
-        off = 0
+        step = 0
         while True:
-            kids, h, used = self.face_E_of(card, w, off)
-            if room is None or h <= room + 0.05 or off >= len(card['desc']) + len(card['stats']):
-                return kids, h, used, off
-            off += 1
+            kids, h, used = self.face_E_of(card, w, *self.gives(card, step))
+            if room is None or h <= room + 0.05 or step >= self.steps(card):
+                return kids, h, used, self.gives(card, step)[0]
+            step += 1
 
-    def face_E_of(self, card, w, off):
+    # THE ORDER OF GIVING WAY ON A CARD (the lead, Dec 6, 3:38 AM MT; the working rule, Brandon picks the letter):
+    # (1) the plain lines from the last up to the third; (2) then the mount's sentence (the gold band stays alone and the
+    # sentence is read in the card's pop-up); (3) the first two plain lines and the band never.
+    def steps(self, card):
+        """How many times this card can give way. A subclass with `fourth` set also gives its first plain lines, after all else
+        (not ruled: a builder's pick, drawn beside the rule where the rule does not fit)."""
+        plain = len(card['desc']) + len(card['stats'])
+        return max(0, plain - KEPT_PLAIN) + self.says_mount(card) + (min(plain, KEPT_PLAIN) if getattr(self, 'fourth', False) else 0)
+
+    def says_mount(self, card):
+        return 1 if getattr(self, 'full', False) and card['mutation'] is not None else 0
+
+    def gives(self, card, step):
+        """A step of giving way: the plain lines left off, and whether the mount's sentence still stands."""
+        first = max(0, len(card['desc']) + len(card['stats']) - KEPT_PLAIN)
+        mount = self.says_mount(card)
+        self.note.setdefault('sentence_off', {})
+        if step > first and mount:
+            self.note['sentence_off'][card['word']] = True
+            self.note.get('sentence', {}).pop(card['word'], None)
+        else:
+            self.note['sentence_off'].pop(card['word'], None)
+        return (step if step <= first else first + max(0, step - first - mount)), step <= first
+
+    def face_E_of(self, card, w, off, sentence=True):
         c, lh, size = self.c, self.lh, self.line
         icon, top, px = (E_ICON if self.shape.startswith('phone') else E_ICON_ROOMY) * c, E_TOP * c, self.inx
         plain = card['desc'] + card['stats']
@@ -523,7 +548,7 @@ class Opt(F.Lay):
             kids += got
             used += u
             y += hh
-            if getattr(self, 'full', False):      # THE MOUNT'S CHANGE SAID IN FULL (the lead, 2:11 AM): what the stage does, right under the gold band, in the card's plain letters
+            if getattr(self, 'full', False) and sentence:      # THE MOUNT'S CHANGE SAID IN FULL (the lead, 2:11 AM): what the stage does, right under the gold band, in the card's plain letters
                 y += ITEM_GAP
                 got, hh, u, _ = self.column(f'{card["word"]} mount says', [card['sentence']], px, y, full, 'left')
                 kids += got
@@ -584,11 +609,11 @@ class Opt(F.Lay):
             w = self.W - 2 * self.edge
             between = ROW_GAP + RIBBON_UP * self.s
             offs = [0, 0, 0]
-            while True:        # Text size 125 and 150: where the three rows ask more than the room, the tallest row gives its last plain line, by the lead's rule
-                faces = [self.face_E_of(card, w, off) + (off,) for card, off in zip(self.hand, offs)]
+            while True:        # Text size 125 and 150: where the three rows ask more than the room, the tallest row that can gives way once more, by the lead's order
+                faces = [self.face_E_of(card, w, *self.gives(card, off)) + (self.gives(card, off)[0],) for card, off in zip(self.hand, offs)]
                 tall = [f[1] for f in faces]
                 room = self.tools_top(None) - F.BADGE_OUT * self.t - self.p['pill'][1] - 2 * F.STRIP_CLEAR - RIBBON_UP * self.s
-                can = [i for i, card in enumerate(self.hand) if offs[i] < len(card['desc']) + len(card['stats'])]
+                can = [i for i, card in enumerate(self.hand) if offs[i] < self.steps(card)]
                 if (self.z == 1 and not getattr(self, 'full', False)) or sum(tall) + 2 * between <= room + 0.05 or not can:
                     break
                 offs[max(can, key=lambda i: tall[i])] += 1
@@ -990,7 +1015,7 @@ PICK = {
 }
 CLEAN_NOTE = ('The two numbers of the made-up field (164 and 96) are NOT DRAWN, in today\'s hand as in every option: this script takes the pieces named "damage number ..." out of every lay (the lead, 3:02 AM MT). '
               'F, the open card, is the planning chat\'s sketch for the two phones alone: it gives no iPad and no computer, so this sheet holds today\'s hand and A to E. '
-              'The lines left off at Text size 125 and 150 are counted by the order of 1:19 AM (from the last line up); the order of 3:38 AM (the first two plain lines never give way) is not in this script yet.')
+              'The lines left off at Text size 125 and 150 on this sheet were counted by the order of 1:19 AM (from the last line up); the order of 3:38 AM (the first two plain lines never give way) came into this script after the sheet.')
 ROW_NOTE = 'Each option is a row here, the same hand left and the worst hand right (the lead\'s order names them one under the other: turned for a lying window).'
 NOTES = {
     'phoneSideways': [ROW_NOTE, 'F is the planning chat\'s sketch of 1:29 AM, laid in its own boxes and sizes, nothing moved to make it fit; what is mine in it is said in its faults. The tags\' ribbon stands on it as on B to E. Its second row is the same hand after one tap.', 'RULED 1:19 AM: for E and C the HUD\'s two build rows fade with the experience bar on THIS window alone, and return when the hand closes; with three tags the kind word leaves the ribbon.'],

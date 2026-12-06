@@ -5,6 +5,19 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 60: LEVEL UP, THE ORDER OF GIVING WAY ON A CARD AT TEXT 125 AND 150: A SHEET ONLY, NOTHING CUT (written 4:32 AM MT, Dec 6, 2026); HOLDS MAIN 06f459f606e86668a4520d2e1f8d8023a53359e4; a child of KIT 59 a8c7862e
+
+FIRST: no test of `npm test` holds the base's table; its `--check` was in the 20 checks of T51 on this tree (7cada797). This rev changes one proof script, adds one, adds one proof picture, RECIPE.md and this block. NOT RUN in this rev: the 20 checks, the quick list, tsc, the build, marks, the whole npm test.
+
+- THE ORDER IN THE SCRIPT: `proof_levelup_options.py` now gives way by the lead's working rule of 3:38 AM (`KEPT_PLAIN` 2, `Opt.steps`, `Opt.gives`). The sheets made before it (KIT 52, 54, 56, 57) were counted by the order of 1:19 AM and are not made again. At Text 100 the lays are as they were (the mount-in-full make read again: the four hands of the phones give the same cards).
+- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - Level Up order of giving way on a card at Text 125 and 150 on the two phones, not approved, nothing cut, main 06f459f6 - 4406x4768.webp` (2,567,246 B, quality 84).
+- MEASURED (the script, before the sheet was written): 36 pairs of stills proven different, none equal; the least, the sideways phone's two hands at Text 150 by the rule, 480,991 px of 3,013,524.
+- STATED (the script's own measure of its lay; the cards' letters alone at 125 and 150), BY THE RULE: the iPad holds every case. Text 125: all fit but the upright phone's same hand (6.4 pt under the tools' badges with all given). Text 150: the computer's worst hand does not fit (28.6 pt); the sideways phone, both hands (33.4 pt); the upright phone, both hands (76.3 and 56.7 pt).
+- MY PICK, NOT RULED, drawn beside each case that does not fit: a fourth step: after the plain lines down to the third and the mount's sentence, the first two plain lines give way too (the second, then the first); the gold band never. STATED: it fits every case named above (the least room left 0.0 pt, the sideways phone's same hand at 150).
+- MY FAULTS (on the sheet): the rule does not hold every hand; with my pick a card can say nothing of what it does (Whetstone at 150 on the upright phone); "N more" does not count a sentence that gave way; the Greatsword's name at 150 on the sideways phone ends at the frame; one height on the sideways phone leaves bare parchment; the heading, HUD and tools do not grow in these stills.
+- Free disk at writing: 2450 MB.
+
+
 ## KIT 59: LEVEL UP, THE POP-UP OF THE ROUND TOOLS BY THE SEVEN RULINGS, THE BUILDERS' SHEET: A SHEET ONLY, NOTHING CUT (written 4:25 AM MT, Dec 6, 2026); HOLDS MAIN 06f459f606e86668a4520d2e1f8d8023a53359e4; a child of KIT 58 b466d7e5
 
 FIRST: no test of `npm test` holds the base's table; its `--check` was in the 20 checks of T51 on this tree (7cada797). This rev changes two proof scripts (one new), adds one proof picture, RECIPE.md and this block. NOT RUN in this rev: the 20 checks, the quick list, tsc, the build, marks, the whole npm test.
