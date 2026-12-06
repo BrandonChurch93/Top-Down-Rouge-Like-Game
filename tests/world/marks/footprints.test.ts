@@ -6,7 +6,7 @@
 // data is held against it, so that a footprint of a shape the painter has no answer for is met here first.
 import { describe, expect, it, vi } from 'vitest';
 import { attackCards, type AttackMark, type AttackMarkShape } from '../../../src/data/index';
-import { NEUTRAL_WORDS, ROUND_SHAPE, shapesOf, squareEnded } from '../../../src/world/marks/paint';
+import { NEUTRAL_WORDS, ROUND_SHAPE, patchWord, shapesOf, squareEnded } from '../../../src/world/marks/paint';
 import { CHEVRON, FUSE, PATCH } from '../../../src/world/marks/numbers';
 import type { MarkKind } from '../../../src/world/marks/seam';
 import { READ_LIMIT_MS } from './limits';
@@ -77,7 +77,13 @@ const PAINTED_DRESS: readonly string[] = [PATCH.word, FUSE.word, CHEVRON.word];
 const CONE_DRESS: readonly string[] = ['sweep', 'sweep.against'];
 /** The word that dresses a Stampede lane, as the maker writes it (src/sim/contract/types.ts, DANGER_MARK_KINDS, from T52). */
 const STAMPEDE_DRESS: readonly string[] = ['teeth'];
-const DRESS_WORDS: readonly string[] = [...PAINTED_DRESS, ...CONE_DRESS, ...STAMPEDE_DRESS];
+/**
+ * The word of the patch's family that dresses a round mark, as the maker writes it (src/sim/contract/types.ts,
+ * DANGER_MARK_KINDS, from T52): `patch.cross`, the Hex-Cross Root Glyph. The cards word the ring under it; no
+ * term holds the word; the painter asks the family and no pointed word by name (paint.ts, patchWord).
+ */
+const PATCH_DRESS: readonly string[] = ['patch.cross'];
+const DRESS_WORDS: readonly string[] = [...PAINTED_DRESS, ...CONE_DRESS, ...STAMPEDE_DRESS, ...PATCH_DRESS];
 const dressWord = (k: string): boolean => DRESS_WORDS.includes(k);
 const kinds = Object.keys(KINDS) as MarkKind[];
 
@@ -153,6 +159,17 @@ describe('the ends of a lane against the footprints of the data', () => {
       expect(KINDS[w], `the word ${w}`).toBe(true);
       expect(squareEnded(w), `the word ${w}`).toBe(squareEnded('cone'));
     }
+  });
+
+  it('a round mark that carries `patch.cross` is of the patch\'s family and is read as `patch` is: no lane, no ends', () => {
+    for (const w of PATCH_DRESS) {
+      expect(KINDS[w], `the word ${w}`).toBe(true);
+      expect(patchWord(w), `the word ${w}`).toBe(true);
+      expect(squareEnded(w), `the word ${w}`).toBe(squareEnded(PATCH.word));
+      expect(shapesOf(w as MarkKind), `the word ${w}`).toEqual(shapesOf(PATCH.word as MarkKind));
+    }
+    expect(patchWord(PATCH.word)).toBe(true);
+    for (const w of [...CONE_DRESS, ...STAMPEDE_DRESS, FUSE.word, CHEVRON.word, 'none']) expect(patchWord(w), `the word ${w}`).toBe(false);
   });
 
   it('a lane that carries `teeth` keeps the Stampede lane\'s ends: square, as the kind `stampede` is painted', () => {
