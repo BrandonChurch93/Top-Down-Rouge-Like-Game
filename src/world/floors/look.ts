@@ -19,7 +19,7 @@
  * GOES INTO THE GAME as the working lay, your one figure of the lay, a named figure with its pick line"; Brandon
  * of the closer view: "You really don't get to see the beautiful quality of the assets"). Three quarters: with it
  * the tile's pixels meet the sharpest window's one to one where the field starts closer (src/data/settings.json
- * l.2706, `field_zoom_start`, 0.75 today; game-plan addendum 035), so the grass is no longer drawn larger than
+ * l.2724, `field_zoom_start`, 0.75 today; game-plan addendum 035), so the grass is no longer drawn larger than
  * it was painted beside a rider drawn sharp, and with the whole field in view it is drawn at three quarters of
  * its pixels. A look's figure and no reading of the data: were it read from the start of the view, the lay and
  * every stored picture of it would move with a player's choice of start. tests/world/floors/floor.test.ts holds
