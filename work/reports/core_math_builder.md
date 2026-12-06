@@ -59,7 +59,7 @@ STATED (read, not run by me):
   forward weapon's strike is read from it.
 
 PICKS: 1 new (src/sound/signals.ts, isTick: the key's name and word are the request's own, `kind: 'status'`;
-to undo, the function returns false). 54 stood at SOUND 36 by that section's count (46 and its 8).
+to undo, the function returns false). With the 46 counted at SOUND 36, 47 stand.
 
 NOT DONE:
 - The key itself: the contract's and the senders'. When it lands, the ride's count of ticks that sound as
