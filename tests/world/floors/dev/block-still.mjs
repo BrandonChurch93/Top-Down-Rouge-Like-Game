@@ -2,6 +2,10 @@
 // of Dec 5, 2026, 3:59 AM MT). A run of the real rules by the page's own rider (no committed replay), at the
 // gargoyle's level of the first land, its first ticks: the knight rides a little to the right and stands.
 //   node tests/world/floors/dev/block-still.mjs --windows wide,phoneUpright     --packed  the packs under out/ are kept
+//   --src <folder under out/> --block-out <folder under out/> --out <folder under out/>: ANOTHER CUT of the block's
+//   five pictures (a part `block-la1` as block.py's), its pack and its stills, each in a folder of its own, so that
+//   two cuts are set side by side (the thirty-sixth sheet, assets-src/walls-la1/proof36.py); --floor-packed keeps
+//   the floor's packs under out/ and packs the cut alone.
 // EVERY PICTURE IS DRAWN AT THE WHOLE TICK (alpha 1) by the page's own scene, after the scene was ticked with
 // that state: not by window.game.draw(). It packs assets-src/ into out/work/floors/assets/ and the working cut
 // (assets-src/walls-la1/block.py, under out/) into out/work/floors/assets-block/; never public/assets/.
@@ -19,9 +23,10 @@ const cfg = config();
 const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide', 'phoneUpright'];
 const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed ?? 1;
 const PACK_OUT = 'out/work/floors/assets';
-const BLOCK_SRC = 'out/work/floors/block-src';
-const BLOCK_OUT = 'out/work/floors/assets-block';
-const OUT = 'out/work/floors/block';
+const under = (v, d) => { const f = typeof v === 'string' ? v : d; if (!f.startsWith('out/')) { console.error(`block still: ${f} is not under out/`); process.exit(1); } return f; };
+const BLOCK_SRC = under(a.src, 'out/work/floors/block-src');
+const BLOCK_OUT = under(a['block-out'], 'out/work/floors/assets-block');
+const OUT = under(a.out, 'out/work/floors/block');
 const PAGE = '/tests/world/floors/dev/block.html';
 /** The gargoyle's level of the first land (game-plan: LA1.4, the Battlement Gargoyle). */
 const LEVEL = 4;
@@ -42,7 +47,7 @@ function pack(extra) {
   if (r.status !== 0) { process.stderr.write(r.stdout + r.stderr); process.exit(1); }
 }
 if (!a.packed) {
-  pack(['--out', PACK_OUT]);
+  if (!a['floor-packed']) pack(['--out', PACK_OUT]);
   if (!existsSync(at(`${BLOCK_SRC}/block-la1/part.json`))) { console.error('block still: run python3 assets-src/walls-la1/block.py out/work/floors/block-src first'); process.exit(1); }
   pack(['--src', BLOCK_SRC, '--out', BLOCK_OUT]);
 }

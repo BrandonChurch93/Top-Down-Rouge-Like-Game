@@ -11,13 +11,18 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { kitCardNumber } from '../../../src/data/index';
-import { GUST, TRAIL } from '../../../src/world/marks/numbers';
+import { GUST, landDust } from '../../../src/world/marks/numbers';
 import { gust } from '../../../src/world/marks/gust';
 import { inPart, item, outline, recorder, type Part } from './raster';
+import { frontOf } from './gust-read';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
+
+// EDITED Dec 5, 2026, 9:10 AM MT for the lead's ruling of 8:54 AM MT (one dust tone for a land, named once):
+// the gust's two dust tones are read as the land's (numbers.ts, landDust) where they were GUST's own; nothing else.
+const DUST = landDust('LA1');
 
 // The test's own: the length of a point in L, where the banner stands, a hair.
 const POINT_L = 1 / 80;
@@ -45,14 +50,26 @@ const DEPTH_SPREAD = 1 / 4;
 const STRENGTHS_APART = 1.5;
 /** "or as a ring": at no one distance from the banner is more than this share of the round under dust. */
 const ROUND_MOST = 1 / 3;
-/** "not grey-white": how much of its strongest channel a tan's weakest channel falls short by, at the least. */
-const TAN_LEAST = 0.45;
+/**
+ * "not grey-white": how much of its strongest channel a tan's weakest channel falls short by, at the least.
+ * RESTATED Dec 5, 2026, BEFORE the lift moved, as in tests/world/marks/dust.test.ts and for its reason (the
+ * lead's mail of 9:35 AM MT: "the dust stays warm by (red - blue) / red at least 0.30 ... it must pass the
+ * ruled lift (0.34) with room and must still REFUSE three fifths (0.22)"; that it refuses three fifths is held
+ * there). It was 0.45.
+ */
+const TAN_LEAST = 0.3;
 /** The steps a breadth is counted in, across a puff. */
 const ACROSS_STEPS = 240;
 
 const DEEP = kitCardNumber('W2', 'Strike', 'deep_L');
 
 const strike = (front: number, more: Partial<WorldItem> = {}): WorldItem => item('warning', { look: GUST.look, form: 'live', ...AT, size: front, t: 1, ...more });
+// EDITED WITH THE HANG (Dec 5, 2026, after the painter's hang was built; the lead's ruling of 8:54 AM MT on
+// sheet 10; gust-hang.test.ts holds what hangs): a puff's shape, size and depth are asked of the FRONT'S
+// puffs, the picture less what hangs (./gust-read): a puff that hangs has no paler heart and may lie under the
+// front's litter for a few ticks, so gathered by touch it would be read as one puff with it. No bound is
+// moved. The tones and "no ring" ask the whole picture as before.
+const front = (f: number): Part[] => frontOf(paint(strike(f)), AT, f, DEEP);
 function paint(it2: WorldItem): Part[] {
   const rec = recorder(POINT_L, 0);
   gust(it2, rec.sink);
@@ -116,21 +133,19 @@ function tan(rgb: number): { short: number; warm: boolean } {
 }
 
 describe('(1) the dust in the tan of land 1\'s road, not grey-white', () => {
-  it('the gust\'s two dust tones are tans of the road: red over green over blue, far from a grey; and they are not the trail\'s', () => {
-    for (const tone of [GUST.dust, GUST.light]) {
+  it('the gust\'s two dust tones are tans of the road: red over green over blue, far from a grey; and they are the land\'s one dust', () => {
+    for (const tone of [DUST.dust, DUST.light]) {
       const t = tan(tone);
       expect(t.warm, `tone ${tone.toString(16)}`).toBe(true);
       expect(t.short, `tone ${tone.toString(16)}`).toBeGreaterThanOrEqual(TAN_LEAST);
     }
-    // The trail's two tones are the ones the lead saw as grey-white on sheet 8.
-    expect([TRAIL.dust, TRAIL.light]).not.toContain(GUST.dust);
-    expect([TRAIL.dust, TRAIL.light]).not.toContain(GUST.light);
-    expect(GUST.light).not.toBe(GUST.dust);
+    // (The trail's two tones of its own, which the lead saw as grey-white on sheet 8, are gone: tests/world/marks/dust.test.ts.)
+    expect(DUST.light).not.toBe(DUST.dust);
   });
 
   it('the strike is laid in those tones and the straw\'s, and nothing else', () => {
     const seen = new Set(STILLS.flatMap((f) => paint(strike(f)).map((p) => p.colour)));
-    expect([...seen].sort()).toEqual([GUST.dust, GUST.light, GUST.straw].sort());
+    expect([...seen].sort()).toEqual([DUST.dust, DUST.light, GUST.straw].sort());
   });
 });
 
@@ -138,7 +153,7 @@ describe('(2) each puff drawn out along the gust\'s way, longer than it is broad
   it('no part of a puff is round ("pebbles"): each is longer than broad, and all of one puff lie one way', () => {
     let seen = 0;
     for (const f of STILLS) {
-      for (const puff of puffs(paint(strike(f)))) {
+      for (const puff of puffs(front(f))) {
         const way = puff[0]!.rot;
         for (const p of puff) {
           seen++;
@@ -154,7 +169,7 @@ describe('(2) each puff drawn out along the gust\'s way, longer than it is broad
   it('a puff is at least twice as long as broad, and its long way is the gust\'s: from the banner outward, a little off it at the most', () => {
     let seen = 0;
     for (const f of STILLS) {
-      for (const puff of puffs(paint(strike(f)))) {
+      for (const puff of puffs(front(f))) {
         const r = read(puff);
         seen++;
         expect(r.long, `front ${f}: long ${r.long.toFixed(3)} broad ${r.broad.toFixed(3)}`).toBeGreaterThanOrEqual(r.broad * LONG_LEAST);
@@ -166,7 +181,7 @@ describe('(2) each puff drawn out along the gust\'s way, longer than it is broad
 
   it('it thins at its tail: toward the banner it is narrower and holds less dust than toward the front', () => {
     for (const f of STILLS) {
-      for (const puff of puffs(paint(strike(f)))) {
+      for (const puff of puffs(front(f))) {
         const r = read(puff);
         const tail = breadthAt(puff, r, NEAR_TAIL), head = breadthAt(puff, r, 1 - NEAR_HEAD);
         expect(head.broad, `front ${f}`).toBeGreaterThan(0);
@@ -180,7 +195,7 @@ describe('(2) each puff drawn out along the gust\'s way, longer than it is broad
 describe('of unlike sizes and depths, so that no still reads as pebbles or as a ring', () => {
   it('unlike sizes: in one still the longest puff is well longer than the shortest, and many lengths are met', () => {
     for (const f of STILLS) {
-      const longs = puffs(paint(strike(f))).map((p) => read(p).long);
+      const longs = puffs(front(f)).map((p) => read(p).long);
       expect(Math.max(...longs) / Math.min(...longs), `front ${f}`).toBeGreaterThanOrEqual(SIZES_APART);
       expect(new Set(longs.map((l) => l.toFixed(2))).size, `front ${f}: lengths met`).toBeGreaterThanOrEqual(SIZES_LEAST);
     }
@@ -188,7 +203,7 @@ describe('of unlike sizes and depths, so that no still reads as pebbles or as a 
 
   it('unlike depths: in one still the heads stand at unlike distances behind the front, and the puffs are of unlike strengths', () => {
     for (const f of STILLS) {
-      const all = puffs(paint(strike(f))).map(read);
+      const all = puffs(front(f)).map(read);
       const behind = all.map((r) => f - Math.hypot(r.head.x - AT.x, r.head.y - AT.y));
       expect(Math.max(...behind) - Math.min(...behind), `front ${f}: the heads' spread`).toBeGreaterThanOrEqual(DEEP * DEPTH_SPREAD);
       const strong = all.map((r) => r.strong);

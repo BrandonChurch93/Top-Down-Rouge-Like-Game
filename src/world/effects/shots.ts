@@ -64,7 +64,17 @@ export const QUARREL = {
   headWide: 1.25,
   vaneLen: 0.3,
   vaneWide: 1.15,
-  shaftWide: 0.7,
+  /**
+   * PICK S3, THE SHAFT (the lead's ruling of Dec 5, 2026, 10:07 AM MT: "YES, 0.8 of the disks radius for every arrowed
+   * shot, ONE figure (QUARREL.shaftWide) ... at 0.9 the shaft nears the heads breadth and reads as a bar: not taken";
+   * the rule: game-plan/BALANCE-feel.md l.203, `shot_fit_tolerance_L`). MEASURED on drawn stills, sixteen ways, four
+   * windows (assets-src/fx-quarrel/ways16_measure.py, proof/ways16-quarrelmaster-measured.json): at 0.7 the
+   * Quarrelmaster's bolt stood 3.61 px from the shot's paint where 3.2 are allowed (wide, the way of 135 degrees);
+   * at 0.8 the worst is 3.0. The Crossbowman's quarrel passes at both.
+   * A ROW FOR THE DAY IT COMES, NOT SHOWN: a shot of a larger disk than the Quarrelmaster's (none in land 1) would fail
+   * this share of the radius again; it is measured on sixteen ways when such a shot is built.
+   */
+  shaftWide: 0.8,
   /** Q2 (l.200 "The painted missile itself carries no danger colour"): dark ash for the shaft, dark iron for the head, tanned hide for the vanes: paint of the missile, colours of no palette of danger, and DARK, so that the missile stands as a shape inside the palette's bright line (a pale head is lost in it: seen on the first still of Dec 5). */
   shaft: 0x3a2c20,
   head: 0x565c64,
