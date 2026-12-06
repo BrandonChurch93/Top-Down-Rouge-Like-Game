@@ -120,6 +120,33 @@ describe("the Greatsword's reach: the rules' own wedge, filled, for the item the
     const rims = l.map((s) => (WEDGE.size - s.sx) / WEDGE.size).sort((a, b) => a - b);
     rims.forEach((v, i) => expect(v).toBeCloseTo((i * REACH.softR) / (REACH.layers - 1), 9));
   });
+  // MEASURED on the stills of Dec 6, 2026 (out/work/build_*, step 10 of the cut): sixteen layers of a fading fill were each so weak that the glass's
+  // 256 levels rounded their red and green away and kept their blue: the fill went out BLUE. So a fading fill wears fewer layers, none weaker than `least`.
+  it('fading, no layer is weaker than `least` (a weaker one is lost in the rounding of the glass and the steel turns blue): fewer layers, the same strength, the same soft band', () => {
+    expect(REACH.least).toBeGreaterThan(0);
+    expect(1 - Math.pow(1 - REACH.least, REACH.layers)).toBeLessThanOrEqual(REACH.alpha);
+    const gone = item({ ...WEDGE, state: REACH_STATE, t: 1, endAt: 107, keptUntil: 113 });
+    const span = (107 - 100 + 1) * AFTER.share;
+    let before = REACH.layers + 1;
+    for (const share of [0, 0.2, 0.4, 0.6, 0.8, 0.9, 0.97]) {
+      const now = 107 + span * share;
+      const l = run(greatswordReach(lightLeft), gone, now).shapes;
+      const whole = REACH.alpha * lightLeft(gone, { now });
+      expect(stacked(l)).toBeCloseTo(whole, 12);
+      expect(l.length).toBeGreaterThanOrEqual(1);
+      expect(l.length).toBeLessThanOrEqual(before);
+      before = l.length;
+      if (l.length > 1) for (const sh of l) expect(sh.alpha).toBeGreaterThanOrEqual(REACH.least);
+      else expect(l[0]!.alpha).toBeCloseTo(whole, 12);
+      // the soft band is the same: the outermost sides reach the rules' sides, the longest layer the rules' rim; one layer stands on the middle
+      const sides = l.map((sh) => WEDGE.angle + WEDGE.arc - (sh.rot + sh.p0!));
+      if (l.length > 1) { expect(Math.min(...sides)).toBeCloseTo(0, 9); expect(Math.max(...sides)).toBeCloseTo(2 * REACH.softRad, 9); }
+      else expect(sides[0]).toBeCloseTo(REACH.softRad, 9);
+      expect(Math.max(...l.map((sh) => sh.sx))).toBeCloseTo(WEDGE.size, 9);
+      for (const sh of l) { expect(sh.sx).toBeLessThanOrEqual(WEDGE.size + 1e-9); expect(sh.sx).toBeGreaterThanOrEqual(WEDGE.size * (1 - REACH.softR) - 1e-9); }
+    }
+    expect(before).toBe(1);
+  });
   it('a wedge narrower than its soft band is still inside the rules: the layers stand on its middle line', () => {
     const thin = item({ ...WEDGE, arc: REACH.softRad / 2, state: REACH_STATE });
     for (const s of run(greatswordReach(lightLeft), thin, 103).shapes) {
@@ -213,6 +240,23 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
     // a lane the scene keeps no step: nothing after its last live step
     expect(run(band, item({ ...LANE, t: 1, endAt: 211 }), 212).shapes).toEqual([]);
     expect(keptLeft(item({ ...LANE }), { now: 205 })).toBe(1);
+  });
+  it('fading, no layer of the band is weaker than `least`: fewer layers, the same strength, down to one on the last kept step (MEASURED: twelve layers of the last kept step laid no paint at all)', () => {
+    const kept = item({ ...LANE, state: 'live', t: 1, endAt: 211, keptUntil: 219 });
+    let before = REACH.bandLayers + 1;
+    for (let now = 211; now <= 219; now++) {
+      const l = run(band, kept, now).shapes;
+      const whole = REACH.alpha * REACH.band * keptLeft(kept, { now });
+      expect(stacked(l)).toBeCloseTo(whole, 12);
+      expect(l.length).toBeGreaterThanOrEqual(1);
+      expect(l.length).toBeLessThanOrEqual(before);
+      before = l.length;
+      if (l.length > 1) for (const sh of l) expect(sh.alpha).toBeGreaterThanOrEqual(REACH.least);
+      // the widest layer is the lane's own width, whatever the count
+      expect(Math.max(...l.map((sh) => sh.sy))).toBeCloseTo(LANE.size * 2, 9);
+      if (l.length > 1) expect(Math.min(...l.map((sh) => sh.sy))).toBeCloseTo(LANE.size * 2 * (1 - REACH.bandSoft), 9);
+    }
+    expect(before).toBeLessThan(REACH.bandLayers);
   });
   it('does not turn or travel after the last live step: the kept band is laid where the item lies, read from the item alone', () => {
     const kept = item({ ...LANE, state: 'live', t: 1, endAt: 211, keptUntil: 219 });
