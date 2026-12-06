@@ -119,8 +119,13 @@ describe('the game\'s own build', () => {
     expect(game).toHaveLength(1);
     expect(library.length).toBeGreaterThan(0);
     expect(data.length).toBeGreaterThan(1);
-    /** The bundler's own few lines that every script may ask for. */
-    const runtime = (f: string): boolean => bare(f) === 'rolldown-runtime';
+    /**
+     * The bundler's own two scripts that every script may ask for: its few lines of start, and the few with which
+     * a line asks for a script later (the library asks for its own parts so). Neither asks for anything.
+     */
+    const OWN = ['rolldown-runtime', 'preload-helper'];
+    const runtime = (f: string): boolean => OWN.includes(bare(f));
+    for (const f of files.filter(runtime)) expect(asks(f), `${f} (the bundler's own) asks for a script`).toEqual([]);
     expect(asks(world[0]!).filter((f) => game.includes(f)), 'the world\'s script asks for the game\'s').toEqual([]);
     for (const f of library) expect(asks(f).filter((a) => !library.includes(a) && !runtime(a)), `${f} asks outside the library`).toEqual([]);
     for (const f of data) expect(asks(f).filter((a) => !data.includes(a) && !runtime(a)), `${f} (lists) asks for code`).toEqual([]);
