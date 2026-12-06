@@ -20,18 +20,17 @@
 //   2. ONE FOOT: the chests of one window at one Text size stand on one foot line, from the landing to COLLECT
 //      and whatever the chest holds; a button under the chest stands the pair's gap clear of that line or
 //      further (the gap the same family's composed pair of Redraw and COLLECT keeps).
-//   3. THE WHOLE SHOWING, OR NOT AT ALL (research/round7/compose/look/chest/RULES.md l.125, rule 21: "The opened
-//      chest is drawn whole and clear, or not at all ...: it is never drawn half hidden"; the ruling's way B lets
-//      the cards lie over the open top; the lead's ruling of Dec 6, 2026, 7:23 AM MT: "a chest is drawn through
-//      its WHOLE showing or not at all. A chest that stands on the calm frame and the summary and is gone at
-//      its peak reads as a flicker ...; rule 21 and way B are kept, they are judged once a showing and not a
-//      frame. ... the chest KEEPS ITS CALM BOX through the peak ...; only if the calm box itself lies half or
-//      more under the cards is the chest not drawn, and then on no frame of that showing"). A showing is a
-//      chest from its landing to the summary the flow names for it (src/ui/flow.ts `runScreen`). On the files
-//      of a showing that hold a chest it is drawn on all or on none; it is judged once, where it rests under
-//      its cards: on none where, on the showing's summary, the half of its box or more lies under what is
-//      drawn after it with words of the text table (a card, the note, the gold, a button); on all wherever
-//      less does, or the summary's file holds no chest. A stand-in for a painting says words of its own and
+//   3. IT LEAVES ONCE (research/round7/compose/look/chest/RULES.md l.125, rule 21: "The opened chest is drawn
+//      whole and clear, or not at all ...: it is never drawn half hidden"; the ruling's way B lets the cards lie
+//      over the open top; the lead's ruling of Dec 6, 2026, 8:38 AM MT, which changes his of 7:23 and 8:25 AM:
+//      "(1) THE LANDING AND THE OPENING ALWAYS DRAW THE CHEST; no rule takes it off a file on which no card
+//      covers it. (2) THE RULE READS FORWARD ONLY: from the first file of a showing on which the cards cover
+//      MORE than half of the chest, it is drawn no more in that showing; it leaves once and does not come
+//      back"). A showing is a chest from its landing to the summary the flow names for it (src/ui/flow.ts
+//      `runScreen`), its files in the order the show plays them (addendum 030, rule 5). The chest is drawn on
+//      every file that holds one before the first on which more than the half of its box lies under what is
+//      drawn after it with words of the text table (a card, the note, the gold, a button), or which holds no
+//      chest; from that file on it is drawn on none. A stand-in for a painting says words of its own and
 //      none of the table.
 //   4. UNDER THE CARDS, AND NONE ADDED: the chest is drawn before every card of its file; a file that holds no
 //      chest is given none (the ruling's (i)).
@@ -64,6 +63,7 @@ const KEY_SKIP = 'run.chest.skip';
 /** The parts of the show before its peak, and its moments a file is carried for. */
 const BEFORE_PEAK: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'calm'];
 const LANDS: ShowPart = 'lands';
+const LID: ShowPart = 'lid';
 /** The summary of a chest of the most places, and the file whose foot holds the pair of Redraw and COLLECT. */
 const SUMMARY_MOST = 'chest_war_chest';
 const PAIR_FILE = 'chest_summary_redraw_1';
@@ -184,13 +184,14 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
     shows = out;
   }, G2_READS_FILES_MS);
 
-  it('every show has its landing carried, and the landing draws the chest as wide as its file has it', () => {
+  // Whether the landing's chest is drawn is the whole showing's matter (clause 3): here it is held, at its file's width.
+  it('every show has its landing carried, and the landing holds the chest as wide as its file has it', () => {
     expect(shows.length).toBe(FAMILIES.length * TEXT_SIZES.length * counts().length);
     const faults: string[] = [];
     for (const show of shows) {
-      const lands = show.lands === null ? [] : chestsOf(show.lands.elements).filter((c) => c.el.hidden !== true);
+      const lands = show.lands === null ? [] : chestsOf(show.lands.elements);
       const was = show.lands === null ? [] : chestsOf(show.lands.file.elements);
-      if (lands.length !== FIRST || was.length !== FIRST) { faults.push(`${show.at}: ${lands.length} chests drawn on the landing of ${was.length} in its file`); continue; }
+      if (lands.length !== FIRST || was.length !== FIRST) { faults.push(`${show.at}: ${lands.length} chests on the landing of ${was.length} in its file`); continue; }
       if (Math.abs(box(lands[0]!.el)[W]! - box(was[0]!.el)[W]!) > NEAR) faults.push(`${show.at}: the landing's chest ${box(lands[0]!.el)[W]} wide, ${box(was[0]!.el)[W]} in its file`);
     }
     console.log(`one chest: ${shows.length} shows, ${shows.reduce((n, s) => n + s.files.length, 0)} files bound; the landing: ${faults.length} faults${faults.length > 0 ? `, the first: ${faults[0]}` : ''}`);
@@ -237,15 +238,18 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
     expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
   }, G2_READS_FILES_MS);
 
-  it('THE WHOLE SHOWING, OR NOT AT ALL: on the files of a showing that hold a chest it is drawn on all or on none, judged once, on the showing\'s summary', () => {
+  it('IT LEAVES ONCE: the landing and the opening always draw the chest; from the first file of its showing that holds none or covers more than the half of it, it is drawn no more', () => {
     const sim = opened();
     const all = carried(SCREEN);
     const most = Math.max(...counts());
     const summaries = new Set(all.filter((c) => c.file.elements.some((el) => el.text_key === KEY_COLLECT)).map((c) => c.moment));
     const faults: string[] = [];
     const reached = new Set<string>();
-    const [gone, under, left, back] = [new Map<string, number>(), [] as string[], [] as string[], [] as string[]];
+    const [gone, under, left, back] = [[] as string[], [] as string[], [] as string[], [] as string[]];
     let [showings, held, drawn] = [0, 0, 0];
+    const first = { lands: 0, lid: 0 };
+    const covered: string[] = [];
+    const near: string[] = [];
     for (const family of FAMILIES) for (const size of TEXT_SIZES) {
       const own = all.filter((c) => c.family === family && c.size === size);
       const fileOf = (moment: string): LayoutFile | null => own.find((c) => c.moment === moment)?.file ?? null;
@@ -270,27 +274,127 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
         const shown = holds.filter((f) => f.chest!.hidden !== true);
         held += holds.length;
         drawn += shown.length;
-        // Drawn on all or on none.
-        if (shown.length > 0 && shown.length < holds.length) faults.push(`${at}: drawn on ${shown.map((f) => f.moment).join(', ')}, not on ${holds.filter((f) => f.chest!.hidden === true).map((f) => `${f.moment} (${Math.round(f.share * PERCENT)}% of its box under what lies over it)`).join(', ')}`);
-        // Judged once, on the summary.
-        const rest = frames.find((f) => f.moment === end);
-        const hides = rest !== undefined && rest.chest !== null && rest.share >= HALF - NEAR;
-        if (holds.length > 0 && hides && shown.length > 0) faults.push(`${at}: drawn, and ${rest!.share} of its box is hidden on the summary`);
-        if (holds.length > 0 && !hides && shown.length === 0) faults.push(`${at}: drawn on no file, and ${rest === undefined || rest.chest === null ? 'the summary holds no chest' : `${rest.share} of its box is hidden on the summary`}`);
-        if (holds.length > 0 && shown.length === 0) gone.set(at, holds.length);
+        // Forward only: drawn on every file that holds one before the first file that holds none or on which
+        // more than the half of it lies under the cards; from that file on, on none.
+        const worstHeld = [...holds].sort((x, y) => y.share - x.share)[0];
+        const leaves = frames.findIndex((f) => f.chest === null || f.share > HALF + NEAR);
+        const before = frames.filter((f, i) => f.chest !== null && (leaves < 0 || i < leaves));
+        const after = frames.filter((f, i) => f.chest !== null && leaves >= 0 && i >= leaves);
+        const lost = before.filter((f) => f.chest!.hidden === true);
+        if (lost.length > 0) faults.push(`${at}: not drawn on ${lost.map((f) => f.moment).join(', ')}, ${leaves < 0 ? 'and no file of the showing covers the half of it or holds none' : `before ${frames[leaves]!.moment}, the first that ${frames[leaves]!.chest === null ? 'holds none' : `covers it by ${Math.round(frames[leaves]!.share * PERCENT)}%`}`}`);
+        const stayed = after.filter((f) => f.chest!.hidden !== true);
+        if (stayed.length > 0) faults.push(`${at}: drawn on ${stayed.map((f) => f.moment).join(', ')}, from ${frames[leaves]!.moment} on, which ${frames[leaves]!.chest === null ? 'holds none' : `covers it by ${Math.round(frames[leaves]!.share * PERCENT)}%`}`);
+        // The landing and the opening always draw the chest.
+        for (const [part, tally] of [[LANDS, 'lands'], [LID, 'lid']] as const) {
+          const f = frames.find((x) => x.moment === showMoment(part, overlay));
+          if (f?.chest != null && f.chest.hidden !== true) first[tally]++;
+        }
+        if (holds.length > 0 && shown.length === 0) gone.push(at);
         // Said, not judged here: a drawn chest with the half of its box or more under the peak's cards, and the
         // files of a showing that hold no chest (the ruling's (i): a file that holds no chest is given none).
         for (const f of shown) if (f.share >= HALF - NEAR) under.push(`${family}${size || ' at Text 100'} ${f.moment} ${Math.round(f.share * PERCENT)}%`);
-        const first = frames.findIndex((f) => f.chest === null);
-        if (first >= 0 && holds.length > 0) (frames.slice(first).some((f) => f.chest !== null) ? back : left).push(`${at}: ${frames.filter((f) => f.chest === null).map((f) => f.moment).join(', ')}`);
+        // Said for the lead's rule of Dec 6, 2026, 8:25 AM MT ("a chest of which the cards cover more than half at
+        // any moment of a showing is drawn NOT AT ALL through that showing"; the count asked before the cure).
+        const worst = worstHeld;
+        if (worst !== undefined && worst.share > HALF + NEAR) covered.push(`${at}: ${worst.moment} ${Math.round(worst.share * PERCENT)}%`);
+        if (worst !== undefined && worst.share <= HALF + NEAR && worst.share > HALF / 2) near.push(`${family}${size || ' at Text 100'} ${worst.moment} ${Math.round(worst.share * PERCENT)}%`);
+        const none = frames.findIndex((f) => f.chest === null);
+        if (none >= 0 && holds.length > 0) (frames.slice(none).some((f) => f.chest !== null) ? back : left).push(`${at}: ${frames.filter((f) => f.chest === null).map((f) => f.moment).join(', ')}`);
       }
     }
     const once = (list: string[]): string[] => [...new Set(list)];
-    console.log(`one chest: the whole showing: ${showings} showings to ${reached.size} of ${summaries.size} summaries, ${held} chests held, ${drawn} drawn, ${gone.size} showings draw none; ${faults.length} faults${faults.length > 0 ? `, the first: ${faults[0]}` : ''}`);
+    console.log(`one chest: the whole showing: ${showings} showings to ${reached.size} of ${summaries.size} summaries, ${held} chests held, ${drawn} drawn, ${gone.length} showings draw none (${[...new Set(gone.map((g) => g.split(' to ')[0]))].join('; ')}); ${faults.length} faults${faults.length > 0 ? `, the first: ${faults[0]}` : ''}`);
     console.log(`one chest: drawn with the half or more under the cards: ${once(under).length} files (${once(under).join('; ')})`);
     console.log(`one chest: files that hold no chest: the chest leaves and stays away in ${left.length} showings; it leaves and comes back in ${back.length} (${back.join('; ')})`);
+    console.log(`one chest: showings whose chest lies more than half under what is over it at some file (it leaves there): ${covered.length} of ${showings}\n  ${covered.join('\n  ')}\n  a quarter to a half: ${once(near).join('; ')}`);
+    console.log(`one chest: the landing draws the chest in ${first.lands} of ${showings} showings, the opening in ${first.lid}`);
     expect([...reached].sort()).toEqual([...summaries].sort());
     expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
+    expect(first).toEqual({ lands: showings, lid: showings });
+  }, G2_READS_FILES_MS);
+
+  // The lead's row (3) of Dec 6, 2026, 8:38 and 8:45 AM MT: "the peak's cards lifted together clear of the chest,
+  // no card out of its window, no word smaller, red first (0 of 120 showings over half)".
+  it('CLEAR OF THE CHEST: in no showing do the cards cover more than the half of the chest; no card leaves its window, lies over another thing or writes a word smaller to get there', () => {
+    const sim = opened();
+    const all = carried(SCREEN);
+    const most = Math.max(...counts());
+    const [covered, faults, lifted, rides] = [[] as string[], [] as string[], [] as string[], [] as string[]];
+    let [showings, peaks] = [0, 0];
+    const rect = (el: LayoutElement) => ({ x0: box(el)[X]!, y0: box(el)[Y]!, x1: right(el), y1: bottom(el) });
+    const meet = (a: LayoutElement, b: LayoutElement): boolean => across(a, b) && box(a)[Y]! < bottom(b) - NEAR && box(b)[Y]! < bottom(a) - NEAR;
+    const wordsOf = (el: LayoutElement): LayoutElement[] => { const out: LayoutElement[] = []; find([el], (d) => { if (d.text_key !== undefined || d.name_id !== undefined) out.push(d); return false; }); return out; };
+    for (const family of FAMILIES) for (const size of TEXT_SIZES) {
+      const own = all.filter((c) => c.family === family && c.size === size);
+      const fileOf = (moment: string): LayoutFile | null => own.find((c) => c.moment === moment)?.file ?? null;
+      for (const n of counts()) for (const way of WAYS) {
+        const { state, overlay } = chestOfCount(sim, n);
+        if (way === PAYS_GOLD && (n <= FIRST || n >= most)) continue;
+        endsOn(state, overlay, way);
+        showings++;
+        const at = `${family}${size || ' at Text 100'}, a chest of ${n}, ${way}`;
+        const peak = showMoment('peak', overlay);
+        const moments = [...new Set([...BEFORE_PEAK.map((part) => showMoment(part, overlay)), peak, summaryMoment(state, overlay)])];
+        let worst = { share: 0, moment: '' };
+        for (const c of moments.flatMap((moment) => own.filter((f) => f.moment === moment))) {
+          const elements = structuredClone(c.file.elements);
+          const rows = rewardRows(elements);
+          bind(elements, { screen: SCREEN, state: structuredClone(state), ui: freshRunUi(), file: c.file, sibling: fileOf });
+          const chest = chestsOf(elements)[0]?.el ?? null;
+          const share = chest === null ? 0 : hiddenShare(elements, chest);
+          if (share > worst.share) worst = { share, moment: c.moment };
+          if (c.moment !== peak) continue;
+          // The peak's cards: in the window, over nothing but the chest, their words as large as the file writes them.
+          peaks++;
+          const cards = rows.filter((row) => row.hidden !== true);
+          const tops = cards.map((row) => elements.find((top) => find([top], (d) => d === row) !== null)!);
+          // The window in the layout's units: the widest thing of the file, its field.
+          const field = [...elements].sort((p, q) => box(q)[W]! * box(q)[H]! - box(p)[W]! * box(p)[H]!)[0]!;
+          cards.forEach((card, i) => {
+            const top = tops[i]!;
+            const r = rect(top);
+            const whole = rect(field);
+            if (r.x0 < whole.x0 - NEAR || r.y0 < whole.y0 - NEAR || r.x1 > whole.x1 + NEAR || r.y1 > whole.y1 + NEAR) faults.push(`${at}: ${top.name} [${box(top).join(',')}] leaves its window [${box(field).join(',')}]`);
+            // What fills the window (the field, its dim) lies under everything; the chest is the one thing a card may lie over.
+            for (const other of elements) {
+              if (other === top || other === chest || other.hidden === true || other.box === undefined) continue;
+              if (box(other)[W]! >= box(field)[W]! - NEAR && box(other)[H]! >= box(field)[H]! - NEAR) continue;
+              if (meet(top, other)) faults.push(`${at}: ${top.name} [${box(top).join(',')}] lies over ${other.name} [${box(other).join(',')}]`);
+            }
+            const was = find(c.file.elements, (d) => d.name === card.name);
+            const sizes = (el: LayoutElement | null): string => (el === null ? '' : wordsOf(el).map((d) => `${d.name} ${d.size ?? ''}`).sort().join('; '));
+            if (was === null || box(card)[W]! < box(was)[W]! - NEAR) faults.push(`${at}: ${card.name} is narrower than its file has it`);
+            const [now, then] = [sizes(card).split('; '), new Set(sizes(was).split('; '))];
+            for (const word of now) if (was !== null && find([was], (d) => d.name === word.replace(/ [^ ]*$/, '')) !== null && !then.has(word)) faults.push(`${at}: ${card.name}: ${word} is not the size its file writes`);
+            const stood = was === null ? 0 : box(elements.find((el) => find([el], (d) => d === card) !== null)!)[Y]! - box(c.file.elements.find((el) => find([el], (d) => d === was) !== null)!)[Y]!;
+            // What stands out over a card's own box (its seal) may touch the foot of what stands over it; where the binder
+            // moved the card it rides over that foot by the half of itself at the most (a card that stands as its file has it is the composer's).
+            for (const k of top.children ?? []) {
+              const out = -box(k)[Y]!;
+              if (k.hidden === true || k.box === undefined || out <= NEAR) continue;
+              const [x0, y0, x1] = [box(top)[X]! + box(k)[X]!, box(top)[Y]! - out, box(top)[X]! + box(k)[X]! + box(k)[W]!];
+              for (const other of elements) {
+                if (other === top || other === chest || other.hidden === true || other.box === undefined) continue;
+                if (box(other)[W]! >= box(field)[W]! - NEAR && box(other)[H]! >= box(field)[H]! - NEAR) continue;
+                const over = bottom(other) - y0;
+                if (!(box(other)[X]! < x1 - NEAR && right(other) > x0 + NEAR && box(other)[Y]! < y0 && over > NEAR)) continue;
+                rides.push(`${family}${size || ' at Text 100'} ${c.moment}: ${k.name} over ${other.name} by ${over} of ${out}`);
+                if (Math.abs(stood) > NEAR && over > out * HALF + NEAR) faults.push(`${at}: ${k.name} rides over ${other.name} by ${over}, more than the half of the ${out} it stands out of its card`);
+              }
+            }
+            if (Math.abs(stood) > NEAR) lifted.push(`${family}${size || ' at Text 100'} ${c.moment} ${top.name}: ${stood}`);
+          });
+        }
+        if (worst.share > HALF + NEAR) covered.push(`${at}: ${worst.moment} ${Math.round(worst.share * PERCENT)}%`);
+      }
+    }
+    const once = (list: string[]): string[] => [...new Set(list)];
+    console.log(`clear of the chest: ${showings} showings, ${peaks} peaks bound; more than the half of the chest under the cards in ${covered.length} showings\n  ${covered.join('\n  ')}`);
+    console.log(`clear of the chest: cards that stand higher or lower than their file has them (${once(lifted).length}):\n  ${once(lifted).join('\n  ')}`);
+    console.log(`clear of the chest: what stands out of a card and rides over the foot of what stands over it (${once(rides).length}):\n  ${once(rides).join('\n  ')}`);
+    console.log(`clear of the chest: ${once(faults).length} faults of the cards\n  ${once(faults).slice(0, 12).join('\n  ')}`);
+    expect(covered, covered.slice(0, 8).join('\n')).toEqual([]);
+    expect(once(faults), once(faults).slice(0, 8).join('\n')).toEqual([]);
   }, G2_READS_FILES_MS);
 
   it('UNDER THE CARDS, AND NONE ADDED: the chest is drawn before every card of its file, and a file that holds no chest is given none', () => {
