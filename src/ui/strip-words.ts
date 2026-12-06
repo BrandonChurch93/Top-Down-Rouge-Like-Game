@@ -711,7 +711,7 @@ function headsIn(elements: readonly LayoutElement[], sidesOf: (word: LayoutEleme
 
 /** Where a word's ink stands in its letters, in px at the word's size: how far after the first letter's start it begins, how far before the last letter's end it ends, and how high its capitals and figures stand over the baseline. */
 export interface WordInk { left: number; right: number; caps: number }
-interface FaceInk { caps: number; sides: Record<string, [number, number] | undefined>; tails?: Record<string, number | undefined> }
+interface FaceInk { caps: number; ascent?: number; sides: Record<string, [number, number] | undefined>; tails?: Record<string, number | undefined> }
 const FACES = (ink as unknown as { weights: Record<string, FaceInk | undefined> }).weights;
 
 /** The ink of a word on one line at a size and weight; null where the table has no such weight or lacks the word's first or last letter. */
@@ -810,8 +810,31 @@ const FILL_HAIR_PX = 1e-6;
 const LINE_FRAMES = new Set((tailPlates as unknown as { lines: string[] }).lines);
 /** THE PLATES ON WHOSE BOTTOM SHADE A TAIL MAY STAND (src/ui/tail-plates.json `shade`: the dark strip of a card's name). */
 const SHADE_PLATES = new Set((tailPlates as unknown as { shade: string[] }).shade);
+/** THE PLATES LAID BY THEIR WORD'S BOX (src/ui/tail-plates.json `boxed`), each as its screen and its part. */
+const BOXED_PLATES = new Set(Object.entries((tailPlates as unknown as { boxed: Record<string, string[]> }).boxed).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
 /** A letter or a figure: what a word must hold to have a capital's height to stand by. */
 const LETTER = /[\p{L}\p{N}]/u;
+
+/**
+ * How high the face's highest small letter with a stem (b, d, f, h, k, l) stands over the baseline at a size and
+ * weight, in px (src/ui/face-ink.json `ascent`): higher than a capital in this face. Null where the table has no
+ * such weight or figure.
+ */
+export function ascentOf(sizePx: number, weight: number): number | null {
+  const ascent = FACES[String(weight)]?.ascent;
+  return ascent === undefined ? null : ascent * sizePx;
+}
+
+/**
+ * The rows a word of letters takes over its baseline as a reader counts them on a still: every row its highest
+ * stem inks, and the row over that which a letter greys where its line stands between two rows (the computer's
+ * "Level clear" under a boss's bar on the child of f957cb44: ink from y226 for a stem of 22.9 px on a line at
+ * y250; the kit's row (x) counts 24 rows there). Null as `ascentOf`.
+ */
+export function stemRows(sizePx: number, weight: number): number | null {
+  const ascent = ascentOf(sizePx, weight);
+  return ascent === null ? null : Math.ceil(ascent - FILL_HAIR_PX) + 1;
+}
 
 /** How far the deepest tail of a word's letters reaches under the baseline at a size and weight, in px; null where the word holds no letter with a tail or the table has no such weight. */
 export function tailOf(text: string, sizePx: number, weight: number): number | null {
@@ -1044,6 +1067,34 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     of.words.push(item);
     rows.set(row, of);
     marks.push({ word: item, plate, size, row: of });
+    // A PLATE LAID BY ITS WORD'S BOX (`BOXED_PLATES`; the lead's orders of Dec 6, 2026, 12:03 PM MT: "the pill's box by your rule, as his (x); no new picture", and on the chest's
+    // tall ribbon "the name's line laid in the taller face ... so that the capital has its clear rows over and a tail its room under"). The box of a word of letters is the height of
+    // its highest stem (`stemRows`: a small letter with a stem stands higher than a capital) and, under it, the room of the face's deepest tail at its size, whichever letters it holds (so no word hops when it changes, and like plates share one line). The rows
+    // are counted as a reader counts them on the still (the kit's row (w) on this head: the tall ribbon's last row 581 for a foot at 582.5 on the computer, 842 for 843.4 on the iPad,
+    // 614 for 615.7 on the sideways phone; a tail's room of 11 rows for 10.5 px): the face's last row is the last one WHOLLY on the face, and a tail takes every row it inks.
+    if (plate.kind !== 'text' && plate.piece !== undefined && BOXED_PLATES.has(`${kit.screen} ${plate.piece.part}`) && canTail(item.text)) {
+      const deep = deepTail(size, item.weight);
+      const stem = stemRows(size, item.weight);
+      const rowsOf = (): { first: number; last: number } | null => {
+        const face = kit.face(plate);
+        return face === null ? null : { first: litRows(face).first, last: Math.floor(face.foot + FILL_HAIR_PX) - 1 };
+      };
+      let lit = rowsOf();
+      if (deep !== null && stem !== null && lit !== null) {
+        const tail = Math.ceil(deep - FILL_HAIR_PX);
+        const ask = stem + tail + HALF * TAIL_CLEAR_PX;
+        // A PLATE TOO LOW FOR THE BOX GROWS ABOUT ITS OWN MIDDLE, a row over and a row under at a time, until its face holds the box and 2 clear rows over and under it; nothing else is moved.
+        for (let more = 0; lit.last - lit.first + 1 < ask && more < ask; more += 1) {
+          plate.rect = { ...plate.rect, y: plate.rect.y - 1, height: plate.rect.height + HALF };
+          lit = rowsOf()!;
+        }
+        // THE BOX IN THE MIDDLE OF THE FACE: as many rows over the stems as under the tail's room; an odd row is the tail's.
+        const over = base - stem - lit.first;
+        const below = lit.last - tailRow(base, tail);
+        of.lift = Math.max(of.lift, Math.ceil((over - below) / HALF));
+        return;
+      }
+    }
     // A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of 9:11 AM MT): it stands by (i), and is lifted only with its row.
     // ... but for a word of small letters on A PLATE WHOSE WORD CHANGES IN PLACE (his bound (2) of 10:11 AM MT): it keeps the line a word with a tail would stand on, so that no word hops when it changes.
     if (tailOf(item.text, size, item.weight) === null && !(canTail(item.text) && plate.kind !== 'text' && plate.piece !== undefined && TURNING_PLATES.has(`${kit.screen} ${plate.piece.part}`))) return;

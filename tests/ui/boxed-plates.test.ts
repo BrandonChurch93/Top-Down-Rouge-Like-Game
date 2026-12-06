@@ -3,10 +3,13 @@
 // rule, as his (x); no new picture", and on the chest's tall ribbon "the name's line laid in the taller face by
 // your line rule so that the capital has its clear rows over and a tail its room under"; the kit builder's mail of
 // 11:45 AM MT: "ROW (x) IS YOURS BY THE BOX, red first, no new picture").
-// THE BOX OF A WORD ON SUCH A PLATE is its capitals' height and, under it, the room of the face's deepest tail at
+// THE BOX OF A WORD ON SUCH A PLATE is the height of the face's highest small letter with a stem (higher than a
+// capital; src/ui/face-ink.json `ascent`), with the row over it that a letter greys, and, under it, the room of the face's deepest tail at
 // the word's size, whichever letters the word holds (ONE PLATE, ONE LINE: a word with no tail stands on the line
 // of a word with one). The plate's lit flat face holds that box and 2 clear rows over it and 2 under it: a plate
-// too low for it grows about its own middle, and the box stands in the middle of the face.
+// too low for it grows about its own middle, and the box stands in the middle of the face. The rows are counted as
+// a reader counts them on a still: the face's last row is the last one wholly on the face, and a tail takes every
+// row it inks.
 // WHICH PLATES: src/ui/tail-plates.json `boxed`, by screen (the carried file's `screen_id`), the parts. The faces
 // are src/ui/part-edges.json's, the letters' heights src/ui/face-ink.json's: no size, part or word is typed here.
 // WHAT IS READ: every carried layout file of the screens so named, composed in its own window at its own Text size.
@@ -14,7 +17,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
-import { canTail, capsOf, deepTail, litRows, TAIL_CLEAR_PX, tailRow } from '../../src/ui/strip-words';
+import { ascentOf, canTail, capsOf, deepTail, litRows, TAIL_CLEAR_PX, tailRow } from '../../src/ui/strip-words';
 import tailPlates from '../../src/ui/tail-plates.json';
 import { composed, ready } from './warning-walk';
 
@@ -45,17 +48,19 @@ beforeAll(async () => {
         if (plate === undefined || plate.kind === 'text' || plate.turn !== undefined || !parts.includes(plate.piece!.part)) return;
         const edge = EDGES[plate.piece!.part]!;
         const scale = plate.rect.height / edge.size[1];
-        const lit = litRows({ top: plate.rect.y + edge.flat![0] * scale, foot: plate.rect.y + plate.rect.height - edge.flat![1] * scale });
+        // The rows as a reader counts them on the still: the face's last row is the last one wholly on the face, and a tail takes every row it inks.
+        const foot = plate.rect.y + plate.rect.height - edge.flat![1] * scale;
+        const lit = { first: litRows({ top: plate.rect.y + edge.flat![0] * scale, foot }).first, last: Math.floor(foot) - 1 };
         const size = word.sizePx * (word.fit ?? 1);
         const caps = capsOf(size, word.weight)!;
         const base = Math.round(mid.y + caps / HALF) - (word.lift ?? 0);
-        words.push({ file: `${screen}/${name}`, part: plate.piece!.part, text: word.text, over: base - Math.round(caps) - lit.first, under: lit.last - tailRow(base, deepTail(size, word.weight)!) });
+        words.push({ file: `${screen}/${name}`, part: plate.piece!.part, text: word.text, over: base - (Math.ceil(ascentOf(size, word.weight)!) + 1) - lit.first, under: lit.last - tailRow(base, Math.ceil(deepTail(size, word.weight)!)) });
       });
     }
   }
 }, BOXED_MS);
 
-describe('a plate laid by its word\'s box holds the capitals and a tail\'s room in the middle of its lit flat face', () => {
+describe('a plate laid by its word\'s box holds the stems and a tail\'s room in the middle of its lit flat face', () => {
   it('the table names such plates by screen, each with a flat face in the table of edges, and carried files lay words on every one', () => {
     expect(Object.keys(BOXED).length).toBeGreaterThan(0);
     const named = Object.entries(BOXED).flatMap(([screen, parts]) => parts.map((part) => ({ screen, part })));
@@ -63,14 +68,14 @@ describe('a plate laid by its word\'s box holds the capitals and a tail\'s room 
     expect([...new Set(Object.values(BOXED).flat())].filter((part) => !words.some((w) => w.part === part))).toEqual([]);
   }, BOXED_MS);
 
-  it('2 rows of the lit flat face stay clear over the capitals and 2 under the deepest tail of the word\'s size', () => {
+  it('2 rows of the lit flat face stay clear over the stems and 2 under the deepest tail of the word\'s size', () => {
     console.log(`boxed-plates: ${words.length} words; least over ${Math.min(...words.map((w) => w.over))}, least under a tail ${Math.min(...words.map((w) => w.under))}`);
     const off = words.filter((w) => w.over < TAIL_CLEAR_PX || w.under < TAIL_CLEAR_PX);
     expect([...new Set(off.map((w) => `${w.part}`))].map((part) => `${part}: ${off.filter((w) => w.part === part).length} words, e.g. ${off.filter((w) => w.part === part).slice(0, HALF).map((w) => `${w.file} ${w.text} ${w.over} over ${w.under} under`).join('; ')}`)).toEqual([]);
   }, BOXED_MS);
 
-  it('the box stands in the middle of the face: as many rows over the capitals as under the tail, to a row', () => {
-    const off = words.filter((w) => Math.abs(w.over - w.under) > 1);
+  it('the box stands in the middle of the face: as many rows over the stems as under the tail, an odd row the tail\'s', () => {
+    const off = words.filter((w) => w.under - w.over < 0 || w.under - w.over > 1);
     expect([...new Set(off.map((w) => `${w.part}`))].map((part) => `${part}: ${off.filter((w) => w.part === part).length} words, e.g. ${off.filter((w) => w.part === part).slice(0, HALF).map((w) => `${w.file} ${w.text} ${w.over} over ${w.under} under`).join('; ')}`)).toEqual([]);
   }, BOXED_MS);
 });
