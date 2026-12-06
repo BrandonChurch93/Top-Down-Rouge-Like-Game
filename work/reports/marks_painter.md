@@ -4,6 +4,122 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 50: F1 BOREAL SWEEP, THE CONE OF A BEAM, ON A DEV LAY (Dec 6, 2026; written 7:24 AM MT)
+
+NOTHING WIRED: no builder writes the word nor the beam's breadth; every sheet is HAND-SET on the marks' dev
+page. The lead's order (4:36 AM): "F1 Boreal Sweep: SWEPT, a stripe 0.75 L broad in the thin edge's place and
+NO fill behind it: only the beam hurts (l.389)", "a sheet first for each and nothing wired before my look".
+The lead's mail of 6:58 AM is LOGGED here: the fill() cure YES (after the three cards, red first, a rev of its
+own; the GPU stays UNKNOWN); the hole's rounded corners YES; the two W2 rows kept (the doubled rim at 95 of
+100, one cure to be offered; the knight over the hole's rim, no cure asked); the new row of the Dead Fuse's
+neutral spark reading as dominoes (a sheet first, after F1 and A6; the crop was LOOKED AT: the oblongs are
+this painter's strokes).
+
+- THE REVS, on agent/world-marks-vane, each a child of the one before (the base is MARKS 49's b6fa58e4):
+  - RED 36e7e653cb4e9508f13408553e1294b2de2088b8: tests/world/marks/sweep-beam.test.ts new, numbers.ts
+    SWEEP.asBeam; 21 of 39 failed.
+  - GREEN 4fcb7febe6fb1ddf52205e56e7ba692df3f7215e: sweep.ts (the beam's stripe and the strike's core) and
+    paint.ts (the beam's branch); 39 of 39.
+  - RED 24f4e9a5cc28d63fd9da26177bd5a595771b4c39: the first red asked a stripe with SQUARE ends; the rules'
+    beam is a capsule (src/sim/boss/lords/geometry.ts, lane: "the capsule's round ends lie inside the stated
+    length"; sovereign.ts l.70), so the test now reads the stripe, its surround and the strike's core place
+    by place against that shape; 8 of 35 failed. A FAULT OF MINE ON THIS REV: tsc was red on it (an unused
+    helper of the test), and five comments named W2's lord wrongly (the Horned Warden; mended in it).
+  - GREEN fc9b97bb11b24e082f2230600969d6736c02e3b4: sweep.ts lays the three through shapes.ts fill() on a
+    lane's card; 35 of 35. Mended in the test after the red, both artifacts of the test: the unused helper,
+    and Reduce Motion's row counted two parts where a round stripe is six.
+  - 134a11eb1be0a972615f256d470fb61457a3ed82: the dev lay only (src/world/marks/dev/: sweep-lay.ts F1 by the
+    reads of sovereign.ts borealSweep, sweep-hand.ts, pack.ts, pack-state.ts, sweep-still.mjs,
+    sweep-look-sheet.py); no file of the painter.
+- HOW IT IS BUILT (STATED, held by the test where the test says so). The word is `sweep.beam` (against the
+  state's growing angle: `sweep.against.beam`); the item carries `part.wide`, the beam's breadth, and in the
+  strike `part.angle`, the beam's middle line. The fan is the rules' own (sovereign.ts l.50 to l.58: the fan
+  of the beam's whole sweep, drawn from a point behind the front foot); the painter finds the foot again
+  from the fan and the breadth. THE TELL: the fan's wash and its two edges as every cone's; in the
+  crescent's place ONE stripe, the rules' beam's own shape (0.75 L broad, from the foot to 6.5 L, round at
+  both ends), `Bright interior motion` at full strength over the front's dark surround, each laid once,
+  turning about the foot at a steady pace from the side the beam enters at to the far side; nothing follows
+  it. With Reduce Motion it stands at the data's steps. THE STRIKE: the whole fan's wash and rim as the
+  swept cone's strike wears them, no crescent, and the core at its whole strength once on the beam's own
+  shape at the middle line handed. No breadth, a breadth that is none, a fan too short, a hole, a half turn
+  or more, no middle line or one outside the fan: as without the word. No number of the game typed: the
+  angle, the reach, the breadth and the seconds are the card's reads (the dev lay; sovereign.ts).
+  PICKS: the stripe's look and breadth: game-plan/ENEMIES-lords.md l.387 ("A 0.75 L bright preview stripe
+  turns from the start edge to the stop edge inside the fan"), GAME-PLAN-settings.md l.137 (every pale line
+  at full strength), l.146 ("Do not widen the hitbox": the stripe is the card's breadth, not grown), l.154
+  ("two ends are round ... and the surround follows round them"). The strike's look: ENEMIES-lords.md l.389
+  ("only the beam hurts"): the core on the beam alone.
+- MEASURED on tree 134a11eb, alone on this machine (nothing beside it), niced, 7:21 to 7:23 AM MT: tsc 0;
+  npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/sim/cards/outside-rides.test.ts
+  tests/sim/contract: 139 files, 2,439 passed, 0 failed, 0 skipped. The same figures on fc9b97bb, 7:11 to
+  7:13 AM. NOT RUN: the whole npm test (the lead's ruling of 3:36 AM), npm run build, the gate, any ride of
+  the rules, any film. Free disk 1.3 GB (under 3 GB, said before; no new clone or tree).
+- THE FOUR SHEETS (assets-src/marks/proof/, each under 3 MB, made by src/world/marks/dev/sweep-look-sheet.py
+  from stills of sweep-still.mjs, drawn in software (SwiftShader), land 5; cells at 1 of the game's size;
+  all four LOOKED AT by me before mailing, the two strike sheets at half size, the tells' closes at full):
+  - `Dusk Knight - swept cone tell F1 wide - 5705x2787.png`
+  - `Dusk Knight - swept cone strike F1 wide - 3427x4658.png`
+  - `Dusk Knight - swept cone tell F1 phoneUpright - 5955x3641.png`
+  - `Dusk Knight - swept cone strike F1 phoneUpright - 3577x6366.png`
+  MEASURED by the sheet's script on the stills: the cells differ, each from each of its row and of the row it
+  is set against (35 pairs read on each tell sheet, 30 on each strike sheet; differ.py refuses a sheet where
+  two are one). NO FILL BEHIND THE STRIPE, read at 25, 50 and 75 of 100: the fan's px ahead of the stripe
+  give the fan's wash as a straight line from the floor's levels, and the px behind the stripe lie off that
+  same line by 1.1 of 255 at the most on the computer (198,310 px ahead, 337,844 behind) and 1.0 on the
+  phone (288,176 and 491,035): one wash on both sides. Not read: the px within 0.2 L of the stripe and of
+  the fan's rim, within 2 L of the lord's front foot and 1.6 L of the knight.
+  READ FROM THE DRAWN PICTURE: the floor of land 5 and the lord are STAND-INS of this tree (a flat blue-grey
+  floor with pale ovals and lines; a dark body with violet spikes and a tan staff); the knight is painted.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds; of the stills, no film was made, so nothing is said of
+  the motion):
+  1. Flat or plastic material: the stripe is a flat opaque pink slab with a hard dark line about it, 80 px
+     broad on the computer and 96 on the phone, the brightest and flattest thing on the screen; it hides the
+     floor under it whole, and on the phone at 50 of 100 the knight's own aim mark beside him.
+  2. One thing reads as another: the tell's stripe reads as the beam that hurts (it is the card's own
+     "preview stripe", l.387); and in the strike the beam that does hurt is a dull band with no edge, quieter
+     than its warning. On these stand-ins there is no picture of the beam itself (l.391 "the separate staff
+     head and beam"), which would lie over it.
+  3. Visible seam or edge: the fan's far rim is laid in straight pieces whose corners show, on both windows,
+     and in TODAY's cone as much: the painter's arc at a radius of some 7.5 L. A fault of the painter in the
+     game today on the largest cones. PICK: a rev of its own, red first, after the cards (the arc's pieces
+     by how far a straight piece may stand off its arc, a named length).
+  4. Parts pass through each other: the stripe's near end lies under the lord's body (ruled right for a
+     body over a mark).
+  5. Empty or unfinished area: the floor and the lord are stand-ins: nothing is known of a pale pink stripe
+     on the painted snow of land 5 (UNKNOWN until a pack of that land stands).
+  6. On the upright phone the card's two far corners stand 4 px inside the window's sides and the painted
+     rim's corners, 0.47 L farther out, lie off it: at 0 and at 100 of 100 the stripe's far end stands at
+     the screen's edge.
+- THE DOUBLED RIM (the lead, 6:58 AM: "offer one cure on the next sheet"): NOT ON THIS SHEET, and why: the
+  beam has no thin line; at 0 and at 100 of 100 its stripe stands 0.47 L inside the rim's lines (the closes
+  show it), so nothing here doubles the rim. The one cure is offered on A6's sheet, whose edge is the thin
+  line.
+- A FINDING, STATED (a read of the code and a still of the dev lay, which mirrors the rules' hazard; no ride
+  of the rules was run): in the game as built the Winter Sovereign's beam in its strike is drawn as a
+  MISSILE, a shot's stand-in at the beam's middle, with no mark on the ground. The rules set the live
+  hazard's shape to a lane (sovereign.ts l.70) on a hazard laid by frame.ts lay() (l.301 to l.317: `once`
+  true, no printed footprint), and the scene reads a live capsule spent by its first hit with no printed
+  footprint as a missile (src/scenes/level/footprint.ts l.61 to l.66). The sheets' row TODAY of the strike
+  shows it. Not a fault of the first ten minutes (land 5). Whose: the lords' rules or the scene; the request
+  below cures it for this card.
+- THE REQUEST, one line for kit/REQUESTS.md, AFTER the lead's look (R-SWEEP-3): of F1 Boreal Sweep the rules
+  say the mark's word `sweep.beam` and the scene's item is the WHOLE fan the tell laid, through the tell and
+  the strike; `part` carries `wide` (the beam's breadth in L) from the tell's first tick and in the strike
+  `angle` beside it (the beam's middle line, radians); what hurts stays the rules' lane. PICK: the
+  contract's WorldItem.part widened to `{ angle?, arc?, wide? }`.
+- FINDING HELD OVER FROM THE BUILD, STATED (a worker of the test ran out of memory): today's painter lays
+  parts without end for a sector, a circle or a ring whose `size` is Infinity or 1e9 in its tell. The rules
+  hand no such size. PICK: a rev of its own, red first, after the cards (a size that is no finite number or
+  beyond a named cap lays nothing).
+- QUESTIONS, each with my pick: (1) the request above: YES after the look. (2) The strike's beam on the
+  ground: keep the core as built; the beam's own picture carries the strike; whose that picture is I do not
+  know. (3) The stripe at full strength hides the floor: keep it (l.387 "bright", l.137) until it is seen
+  on the painted snow.
+- NOT DONE: nothing of F1 wired; no film; A6 Hung Chain (next, with the doubled rim's cure on its sheet);
+  the fill() cure; the rim's straight pieces; the endless parts; the Dead Fuse's spark sheet; the T52 child
+  and the sheet from a ride of the rules; patch.cross.
+- TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,434 working minutes at 7:24 AM MT Dec 6.
+
 ## MARKS 49: W2 CROOKED AXE, THE SWEPT CONE WITH THE HOLE, ON A DEV LAY (Dec 6, 2026; written 6:54 AM MT)
 
 NOTHING WIRED: the rules print no mark on W2 (the lords builder, 6:02 AM: "W2 prints no mark"); every sheet is
