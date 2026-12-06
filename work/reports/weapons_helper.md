@@ -2,6 +2,113 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE LIST: WHICH OF THE PLAYER'S WEAPONS' THINGS PASS A MAP'S WALL OR GATE TODAY (Dec 6, 2026, 9:50 AM MT)
+
+The lead's yes of 9:45 AM MT ("a list first, no cure before my word"). No src, no test: this section is the
+whole of the commit. Every figure below is a PROBE'S: I ran it, but no committed test holds it, so by the
+lead's rule of Dec 5, 2:20 AM it is STATED until one does. The reads are STATED.
+
+THE ANSWER IN SIX LINES
+1. No weapon but the Rune Stones reads a map's wall or a gate. Every other weapon's thing passes the wall's
+   face as if it were not there; a gate and the wall beside it give the same counts, to the last thing.
+2. WHAT FLIES AND FLIES ON: the Longbow's arrows and The Wild Hunt's (to 4.29 L past the face), the Cinder
+   Hatchets (to 5.89 L), the Rime Glaive (to 2.98 L, then back).
+3. WHAT IS LAID AND LOST: the evolved Iron Snares. With the knight at the wall, 20 of 48 jaws were laid
+   wholly past it, where no foe can come: the two of each four that fall on the wall's side.
+4. BEAMS: the Saint's Ray and the Cathedral of Dawn reach 3.65 to 4.34 L past the face.
+5. WHAT HE SWINGS OR CARRIES ROUND HIM reaches past the face by its own reach when he stands at it (1.04 to
+   3.04 L): no foe stands there, so nothing is lost; whether it is DRAWN there is the scene's (UNKNOWN).
+6. NONE PAST THE FACE in these beds: the Rune Stones (the wall), the Thunder Bell, the Blight Curse, the Iron
+   Snares at Rank 1, the Stormward Snares, the Fireball and the Plague Mire at Rank 1.
+The camera shows `camera_wall_overscan_L` = 1.5 L past a wall's face (probe: the window's edge lay 1.5 L past
+it in every bed, on the bed's window, the judged wide and the judged upright phone). So a thing more than
+1.5 L past the face is off the screen; a thing nearer is on it, if the scene draws it there (UNKNOWN: no look).
+
+READ (STATED)
+- `rg -n bounds src/sim/weapons`: rune_stones.ts alone reads state.field.bounds. The weapons' one door to a
+  solid is frame.ts `shotMeets`: "(f.state.field.barriers ?? []).filter((b) => b.stopsShots === true)", a
+  barrier that stops shots (the Sand Ridge), never a wall or a gate. Its callers: longbow, the_wild_hunt,
+  cinder_hatchets, rime_glaive, rune_stones.
+- The contract, src/sim/contract/solids.ts l.69: "A weapon of the player is stopped by none: no card names a
+  wall for one." SOLID_STOPS: wall and gate stop ground bodies, fliers, the enemies' shots and clip a mark.
+- The plan: game-plan/BALANCE-weapons.md has no word of a map's wall (`rg -i wall`: l.407 "a wall of fire"
+  alone); BALANCE-feel.md l.326 speaks of PROPS ("never stops ... a weapon of the player").
+
+THE PROBE (scratch, tests/sim/weapons/zz_wall.scratch.test.ts, not committed; on 6baa1857; 126 cases, 126
+passed, 9:47 AM, 23 s; run again on the judged wide window and the judged upright phone: every count the same)
+- The real loop, LA1.3 (Walled Courtyard, walls at 18 L, gate G2 at (18, 0)), view 1, the knight alone with
+  one weapon, by the plan's check rows: Rank 1 and Evolved, a fusion at its one row. Three foes (land 1's
+  first Swarmer, health times a million, held in place each step). Watched 30 s (1,800 steps).
+- Bed A: he rides right from the start and stops 4 L before the gate; the foes stand 1 L inside the wall
+  before him. Bed B: he rides on against the gate G2 and stands (0.36 L from the face), facing it; the foes
+  3 L behind him. Bed C: the same at the wall 6 L from the gate (no gate within 1 L of him).
+- Each step, every shape the weapon shows (state.shapes): does it reach past the wall's face, and does it lie
+  wholly past it. A cell reads "kind phase: reached past of all seen, N wholly past". Counts are of things.
+
+| Weapon, row | Its thing | Kind | A: 4 L before the gate, foes at the wall | B: at the gate G2, facing it | C: at the wall 6 L from the gate | Farthest past the face (L) |
+|---|---|---|---|---|---|---|
+| greatsword, Rank 1 | his cut (a sector round him) | swung | none | sector live: 54 of 54 | sector live: 55 of 55 | 1.64 |
+| greatsword, Evolved | his cut (a sector round him) | swung | none | sector live: 79 of 79 | sector live: 79 of 79 | 1.64 |
+| knight_lance, Rank 1 | his thrust (a lane ahead) | swung | none | capsule live: 20 of 20; capsule tell: 20 of 20 | capsule live: 20 of 20; capsule tell: 20 of 20 | 2.14 |
+| knight_lance, Evolved | his thrust (a lane ahead) | swung | none | capsule live: 26 of 26; capsule tell: 25 of 25 | capsule live: 25 of 25; capsule tell: 25 of 25 | 2.54 |
+| spiked_flail, Rank 1 | the ball on its chain | swung | none | circle live: 1 of 1, 1 wholly | circle live: 1 of 1, 1 wholly | 1.59 |
+| spiked_flail, Evolved | the ball on its chain | swung | none | circle live: 2 of 2, 2 wholly | circle live: 2 of 2, 2 wholly | 2.09 |
+| longbow, Rank 1 | arrows | flies | capsule in flight live: 35 of 36, 35 wholly | none | none | 4.29 |
+| longbow, Evolved | arrows | flies | capsule in flight live: 114 of 114, 112 wholly | none | none | 4.29 |
+| fireball, Rank 1 | a lobbed ball, its blast | from above | none | none | none | none |
+| fireball, Evolved | a lobbed ball, its blast | from above | circle live: 22 of 110; circle tell: 23 of 115 | none | none | 0.37 |
+| frost_horn, Rank 1 | the blast (a sector) | swung | none | sector live: 15 of 15 | sector live: 15 of 15 | 2.64 |
+| frost_horn, Evolved | the blast (a sector) | swung | none | sector live: 25 of 25 | sector live: 25 of 25 | 2.84 |
+| iron_bulwark, Rank 1 | the bash round him | swung | none | circle live: 10 of 10; circle tell: 10 of 10 | circle live: 10 of 10; circle tell: 10 of 10 | 1.84 |
+| iron_bulwark, Evolved | the bash round him | swung | none | circle live: 13 of 13; circle tell: 13 of 13 | circle live: 14 of 14; circle tell: 14 of 14 | 2.24 |
+| thunder_bell, Rank 1 | bolts on foes | from above | none | none | none | none |
+| thunder_bell, Evolved | bolts on foes | from above | none | none | none | none |
+| censer, Rank 1 | the smoke round him | swung | none | circle live: 1 of 1 | circle live: 1 of 1 | 1.04 |
+| censer, Evolved | the smoke round him | swung | none | circle live: 1 of 1 | circle live: 1 of 1 | 1.34 |
+| blight_curse, Rank 1 | a mark on a foe | on a foe | none | none | none | none |
+| blight_curse, Evolved | a mark on a foe | on a foe | none | none | none | none |
+| cinder_hatchets, Rank 1 | hatchets | flies | capsule in flight live: 93 of 93, 90 wholly | capsule in flight live: 90 of 90, 90 wholly | capsule in flight live: 93 of 93, 93 wholly | 5.89 |
+| cinder_hatchets, Evolved | hatchets | flies | capsule in flight live: 228 of 228, 228 wholly | capsule in flight live: 228 of 228, 228 wholly | capsule in flight live: 228 of 228, 228 wholly | 5.88 |
+| iron_snares, Rank 1 | jaws laid round him | laid | none | none | none | none |
+| iron_snares, Evolved | jaws laid round him | laid | none | circle armed: 20 of 48, 20 wholly; circle tell: 20 of 40, 20 wholly | circle armed: 22 of 48, 22 wholly; circle tell: 20 of 40, 20 wholly | 1.60 |
+| plague_mire, Rank 1 | pools laid on foes | laid | none | none | none | none |
+| plague_mire, Evolved | pools laid on foes | laid | circle live: 20 of 40; circle tell: 20 of 40 | none | none | 1.46 |
+| pyre_nova, Rank 1 | the ring from him | swung | none | ring live: 9 of 9 | ring live: 10 of 10 | 2.64 |
+| pyre_nova, Evolved | the ring from him | swung | none | ring live: 22 of 22 | ring live: 23 of 23 | 3.04 |
+| saints_ray, Rank 1 | the beam | beam | box live: 11 of 11 | box live: 11 of 11 | box live: 11 of 11 | 3.65 |
+| saints_ray, Evolved | the beam | beam | box live: 27 of 28 | box live: 28 of 28 | box live: 28 of 28 | 4.34 |
+| rime_glaive, Rank 1 | the glaive, out and back | flies | circle in flight live: 17 of 17 | none | none | 0.25 |
+| rime_glaive, Evolved | the glaive, out and back | flies | circle in flight live: 23 of 46 | circle in flight live: 23 of 46, 23 wholly | circle in flight live: 23 of 46, 23 wholly | 2.98 |
+| rune_stones, Rank 1 | stones | flies | none | none | none | none |
+| rune_stones, Evolved | stones | flies | none | none | none | none |
+| storm_falcons, Rank 1 | falcons | from above | none | circle in flight live: 22 of 22, 22 wholly; circle tell: 22 of 22, 22 wholly | circle in flight live: 22 of 22, 22 wholly; circle tell: 22 of 22, 22 wholly | 1.24 |
+| storm_falcons, Evolved | falcons | from above | none | circle in flight live: 15 of 60, 15 wholly; circle tell: 45 of 60, 15 wholly | circle in flight live: 15 of 60, 15 wholly; circle tell: 45 of 60, 15 wholly | 1.24 |
+| unbroken_charge, Unbroken Charge | his charge (a lane) | swung | none | capsule live: 27 of 27; capsule tell: 27 of 27 | capsule live: 28 of 28; capsule tell: 28 of 28 | 2.34 |
+| comet_flail, Comet Flail | the ball, its comet | swung | none | circle live: 1 of 31, 1 wholly | circle live: 1 of 30, 1 wholly | 2.24 |
+| cathedral_of_dawn, Cathedral of Dawn | beams, the hall round him | beam | box live show: 30 of 180 | box live show: 90 of 180; circle live: 1 of 1 | box live show: 90 of 180; circle live: 1 of 1 | 4.14 |
+| frostfire_maelstrom, Frostfire Maelstrom | the ring from him | swung | none | ring live: 26 of 26 | ring live: 25 of 25 | 2.54 |
+| the_wild_hunt, The Wild Hunt | arrows and falcons | flies | capsule in flight live: 86 of 86, 86 wholly | circle in flight live: 15 of 45, 15 wholly; circle tell: 15 of 45, 15 wholly | circle in flight live: 15 of 45, 15 wholly; circle tell: 15 of 45, 15 wholly | 4.29 |
+| stormward_snares, Stormward Snares | jaws laid round him | laid | none | none | none | none |
+
+NOTES ON THE TABLE
+- The falcons (Storm Falcons, The Wild Hunt): what lies past the face is the bird itself, risen from its orbit
+  round the knight, before it flies in at a foe inside. No dive struck past the wall.
+- The Fireball's blast and the Plague Mire's pools fall on foes; at a foe by the wall their circle overlaps
+  the face by a part of its radius (0.37, 1.46 L).
+- The Rime Glaive at Rank 1 passes the face by 0.25 L at its turn; evolved it flies 2.98 L past and returns.
+- The other three walls: not ridden; no weapon reads a side, so the same holds there (STATED).
+- NOT MEASURED: damage lost. Only the Snares can lose any (a jaw laid outside springs on nobody).
+
+WHAT I WOULD DO, FOR THE LEAD'S WORD (no cure built)
+1. Evolved Iron Snares: a jaw whose place lies past a wall's or a gate's face is laid at the face, its rim
+   inside. This is the one loss of play in the list and the first I would cure.
+2. Arrows and hatchets end at the face, as they end at a barrier that stops shots (the same door, `shotMeets`,
+   given the walls and gates). The glaive turns back there.
+3. Beams and what he swings: the rule stays; the scene cuts the picture at the wall, if it shows there at all.
+   A look by the scene's owner would tell (UNKNOWN today).
+4. The falcons stay: a bird over a wall is a flier's picture, and it strikes inside.
+Each of 1 and 2 moves stored rides on walled levels and changes the contract's line "stopped by none".
+
 ## T53: A RING TURNS NO STONE (HELD), A LAND'S GATE (HELD), THE WINDOW'S EDGE HOLDS EVERY STONE (CURED), O1048 (Dec 6, 2026, 9:24 AM MT)
 
 The lead's mails of 8:22 AM and 8:45 AM MT. Branch agent/helper-ring, off agent/helper-wall 6513e2bd (the wall,
