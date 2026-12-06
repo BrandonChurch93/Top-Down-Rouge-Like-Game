@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## Dec 6, 2026, 3:50 AM MT: LAND 2, THE RIM'S SECOND SHEET: the upper run cut low from one take, laid by script as a mock at the upper wall; THE DEPTH said
+## Dec 6, 2026, 3:49 AM MT: LAND 2, THE RIM'S SECOND SHEET: the upper run cut low from one take, laid by script as a mock at the upper wall; THE DEPTH said
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
