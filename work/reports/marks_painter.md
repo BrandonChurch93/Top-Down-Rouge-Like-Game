@@ -4,6 +4,48 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 61: THE AURA BEGINS CLEAR OF THE BAR OF THE BODY IT STANDS ABOUT (size2), RED FIRST (Dec 6, 2026; written 10:49 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53), over MARKS 60 074ed139 and over the scene builder's
+agent/scene-line-wall 37b13b5e1e3194793d8c6ca20ac0c8c227061388 (merged in two merges, 64323774 then
+37b13b5e; fetched before each). The lead's rulings of 9:58 AM MT ("the aura's rim BEGINS CLEAR of the bar by
+a named gap; the bar stays") and 10:29 AM MT ("way A ...: the rim begins at the bar's far corner plus a gap
+of 0.10 L plus the line's width and grows to 3.00 L over the whole tell; size2 is the radius the line stands
+clear of, the line's inner edge"); the contract builder's word of 10:25 AM MT (WorldItem.size2 on an aura:
+"you begin the rim at this and your line's breadth, or where it began before if that is farther out, never
+past `size`; 0: not told").
+
+- RED edee27de0ff5d9f42c2c1cf917bbfaa55b093c81: one clause more in tests/world/marks/looks.test.ts (the
+  painter's half on the test's own circle: three radii told, 55 steps each: the whole line, its dark edge
+  too, outside the radius told; never past the whole aura's own reach; the same share of the way on every
+  step; it grows; twelve segments; the strike whole whatever is told; 0, a negative, NaN and infinity: as it
+  was). MEASURED on it: looks.test.ts alone 78 passed, 1 failed ("clear of 2.25, step 0: expected 1.3125 to
+  be greater than 2.249999999"); the scene builder's tests/scenes/level/aura-clear-of-bar.test.ts 2 passed,
+  1 failed on his own sha (his measure, STATED here: 1.32 L against 1.958 L at tell step 0, computer).
+- THE CURE (src/world/marks/paint.ts, auraClear and the case `aura` of brokenMark; no number typed, the
+  gap is the scene's, kinds.ts AURA_BAR_GAP_L): the rim's outer side begins at the greater of where it began
+  before (AURA.from of its radius) and the radius told and the line's own breadth, never past its radius,
+  and runs out from there by the same share of the way on every step of the tell. The radius is read on
+  every step as the scene writes it (a bar lifted over a raised pose says a greater radius on that step), so
+  the line stands clear on every step and not at the first alone. Not told (0): as it was, to the bit (the
+  clause holds it).
+- MEASURED, final tree, each alone (nothing beside it on this machine): looks.test.ts and the scene's
+  aura-clear-of-bar.test.ts together 2 files, 82 passed, 0 failed (10:46); my list and the scene's file
+  (tests/world/marks, tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts,
+  tests/sim/contract, tests/scenes/level/aura-clear-of-bar.test.ts) 10:46:25 to 10:48:18: 149 files, 2,617
+  passed, 6 failed, 0 skipped; the six are named and wait on others' wirings: 4 of
+  sweep-beam-wired.test.ts (R-SWEEP-3 and 4, the contract builder's, and the scene's wiring), 2 of
+  ring-fence-wired.test.ts (the scene's `paintCut.ring`); tsc 0 (10:48).
+- NOT RUN: the whole npm test; the build; the rest of tests/scenes (the scene builder's measure on 37b13b5e
+  is his); a real GPU (UNKNOWN); no still and no sheet of the BUILT aura: the sheet the lead ruled way A on
+  was the scene builder's hand-set one, and his tool rides the Captain's real Rally; PICK: the built sheet at
+  true size is made with his tool on the joined head, not by a second tool of mine.
+- THE SIX REDS AT THE CUT (the lead's question of 10:43 AM MT): MY PICK: my sha joins T53 with the
+  contract's and the scene's shas that turn them green, unmarked (a mark of "expected" hides a red and costs
+  two commits more in my folder when the wiring comes); if at the cut a wiring is not in, I mark what is left
+  expected by name in one commit on the lead's word.
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,639 working minutes at 10:49 AM MT. Free disk 1.8 GB.
+
 ## MARKS 60: THE POWDER-BADGER'S KEGS AT THE LOCKED RING'S FENCE: THE RED AND THE SHEET; AND THE FIVE WORDS OF T53 IN KINDS (Dec 6, 2026; written 10:41 AM MT, clock read)
 
 Branch `agent/world-marks-vane` (T53). The lead's order of 9:58 AM MT: "THE POWDER-BADGER'S KEGS: the plan

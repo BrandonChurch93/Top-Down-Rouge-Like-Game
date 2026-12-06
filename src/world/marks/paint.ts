@@ -798,6 +798,17 @@ function notchesOf(it: WorldItem): number {
   return it.form === 'live' ? 0 : notchAsk(it.mark).count;
 }
 
+/**
+ * The radius an aura's whole line stands clear of where it begins, in L from the item's `x`, `y`, as its item
+ * says it (src/contracts/world.ts, WorldItem.size2 on a circle whose `mark` is `aura`; the lead's ruling of
+ * Dec 6, 2026, 10:29 AM MT: "size2 is the radius the line stands clear of, the line's inner edge"; the scene
+ * writes the farthest corner of the small bar of the body the aura stands about and its own gap,
+ * src/scenes/level/kinds.ts, AURA_BAR_GAP_L). 0 where it is not told, and for a word that is no radius.
+ */
+function auraClear(it: WorldItem): number {
+  return it.shape === 'circle' && it.size2 > 0 && Number.isFinite(it.size2) ? it.size2 : 0;
+}
+
 /** A cone's swept edge as asked, and in its strike the part its blade has crossed; or its beam (sweep.ts, the beam). */
 export interface Sweep { readonly ask: SweepAsk; readonly part: SweepPart | null; readonly beam: BeamPart | null }
 
@@ -1213,7 +1224,7 @@ export function warning(it: WorldItem, sink: WorldSink): void {
     }
     const form = formOf(it, card);
     // The aura's pale inside is a word of its own in the data's picks (numbers.ts, PICK 33); every other form's is the cue's off-white.
-    brokenMark(card, into, it.look === SOLID_LOOK ? SOLID.tan : form === 'aura' ? NEUTRAL.aura : NEUTRAL.inner, form, it.t, it.form === 'live');
+    brokenMark(card, into, it.look === SOLID_LOOK ? SOLID.tan : form === 'aura' ? NEUTRAL.aura : NEUTRAL.inner, form, it.t, it.form === 'live', form === 'aura' ? auraClear(it) : 0);
     return;
   }
   dangerOf(it, sink);
@@ -1309,12 +1320,14 @@ function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: n
  *     place; they grow in the tell ("a growing neutral spark") and are whole in the strike.
  *   - `aura` on a whole circle (ENEMIES-behaviours.md l.784; ENEMIES-elites.md l.43; numbers.ts, AURA):
  *     short segments with bare notches between them, the rim running out to its radius over the tell
- *     ("expands with notched shield-rim ticks"), whole in the strike.
+ *     ("expands with notched shield-rim ticks"), whole in the strike. Where the item says the radius its
+ *     line begins clear of (`clear`; auraClear), the rim begins that and the line's breadth out, so that
+ *     no part of the line lies under the small bar of the body it stands about.
  *   - `spot` on a whole circle (ENEMIES-behaviours.md l.367, l.378; numbers.ts, SPOT): the cue's three arcs,
  *     turning and drawing in over the tell ("broken rings rotate toward the centres").
  * `t` is the share of the tell gone and `live` the strike, as the item says them: no clock of the painter's.
  */
-function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: number, live: boolean): void {
+function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: number, live: boolean, clear = 0): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, false, sink.pixelL);
   const line = (room: number): CueLine | null => {
@@ -1370,7 +1383,13 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: n
     return;
   }
   if (whole && form === 'aura') {
-    const r = card.r * (AURA.from + (1 - AURA.from) * run);
+    // Where the rim begins: a share of its radius, or, where the item says the radius the whole line stands
+    // clear of when it begins (`clear`, auraClear), that and the line's own breadth if that is farther out;
+    // never past its radius. From there it runs out by the same share of the way on every step of the tell.
+    const before = card.r * AURA.from;
+    const told = clear > 0 ? line(Math.max(before, clear)) : null;
+    const from = told ? Math.min(card.r, Math.max(before, clear + told.wide)) : before;
+    const r = from + (card.r - from) * run;
     const c = line(r);
     if (!c) return;
     for (let i = 0; i < AURA.segments; i++) {
