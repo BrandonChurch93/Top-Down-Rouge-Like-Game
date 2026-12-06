@@ -6,7 +6,7 @@
 // not laid at all (landrule.ts, onFloor: the field's free place of the disk was another place). Now the
 // snag is a circle with the contract's key of the walls (`Hazard.clip` 'walls'; clip.ts), as the Venom
 // Toad's pool, the Lingering Bile's ring and the Cinder Fall's ring are (./pools-walls.test.ts), and the one
-// reading of the key (clippedAt) says where it is neither shown nor counted.
+// reading of the key (clippedAt) says where it is cut.
 //
 // WHAT IS HELD
 //  - a snag whose disk meets a map's wall is laid, whole, at its anchor, with the key; past the wall it is
@@ -18,7 +18,8 @@
 //    of the wall, and from there the floor before the wall is not cut;
 //  - with no solid near, the snag is the one it was, the key beside it.
 // What it does NOT hold: the carriers' own anchors on a real ride of a walled level of LA2 (the beds alone);
-// the scene's cut of the picture (the scene reads the same key); "dry" (the field holds no water).
+// the scene's cut of the picture; the rider's slow at a cut place (src/sim/rider/words.ts, slowShare, reads
+// the whole disk and no key: the rider's row); "dry" (the field holds no water).
 //
 // The field's free place is doubled by the contract's own words of it (modules.ts, freePlace: "the place
 // nearest to `pos` where a circle of `radius` lies clear of every solid; `pos` itself ... when it is

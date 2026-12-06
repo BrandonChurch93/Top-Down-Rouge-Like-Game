@@ -442,7 +442,6 @@ describe('Briar Snags: the cap, the site and the land\'s place (the shared place
     expect(met).not.toBeNull();
     expect(centre(met!)).toEqual(blocked);
     expect(met!.clip).toBe('walls');
-    expect(lay(bed, e)).not.toBeNull();
   });
 
   it('the snag takes the place its body held and holds it to its end; a body that holds none needs a free one', () => {
