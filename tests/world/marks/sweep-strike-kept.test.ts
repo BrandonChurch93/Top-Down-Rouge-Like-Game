@@ -102,14 +102,14 @@ const isLive = (p: Part): boolean => p.colour === n.palette.core && Math.abs(p.a
 const sorted = (keys: string[]): string[] => [...keys].sort();
 
 describe('the strike of a swept cone that keeps the fill of the tell (a look by name; the lead, Dec 6, 2026, 3:19 PM MT)', () => {
-  it('the names: two looks of the strike, each a word of its own, and the game wears the look of today', () => {
+  it('the names: two looks of the strike, each a word of its own, and the game wears the kept look', () => {
     expect(typeof LOOKS.asKept).toBe('string');
     expect(typeof LOOKS.asCrossed).toBe('string');
     const words = [SWEEP.word, SWEEP.asAgainst, SWEEP.asBare, SWEEP.asFilled, SWEEP.asBeam, SWEEP.asHead, SWEEP.asSoft, SWEEP.asSofter, SWEEP.asFull, String(LOOKS.asKept), String(LOOKS.asCrossed)];
     expect(new Set(words).size).toBe(words.length);
     for (const w of words) expect(w).toMatch(/^[a-z]+$/);
-    // "Nothing of it in the game before my look."
-    expect(LOOKS.strikeInGame).toBe('crossed');
+    // The lead's order of Dec 6, 2026, 4:46 PM MT, after his look ("turn the lever"): the game wears the kept look.
+    expect(LOOKS.strikeInGame).toBe('kept');
     // The name of the strength the part swept stands at: the plan's `Core stroke` of a filled front, not full.
     expect(LOOKS.liveOf).toBe('stroke');
     // The rest's strength is short of the plan's, so the part swept is the stronger and a strength of its own.

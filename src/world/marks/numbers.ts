@@ -1266,7 +1266,10 @@ export function trackGhost(land?: string): number {
 //     core's strength, the tell's own pieces) and over it, on the part the blade has crossed, the core's
 //     colour at the strength `liveOf` names (below). `asCrossed` asks the look of today by name (the core on the part
 //     crossed alone), for a sheet's "before". `strikeInGame` names the look the sweep's word alone wears:
-//     `crossed`, TODAY'S, UNTIL THE LEAD HAS LOOKED. THE ONE NAME: set to `kept`, and the game wears it.
+//     `kept`, BY THE LEAD'S ORDER of Dec 6, 2026, 4:46 PM MT, after his look at the sheets ("wire the kept
+//     look of the swept strike ... turn the lever, red first"; turned by the lords builder with the marks
+//     painter's yes of 4:50 PM MT; the rules' test tests/sim/boss/lords/sweep-strike-kept-wired.test.ts).
+//     THE ONE NAME: `kept`, and the game wears it; to undo, `crossed`, the look before that order.
 //     PICK (no line names "the live colour"): `Core stroke`, the colour a strike's fill is painted in
 //     (GAME-PLAN-settings.md l.137).
 //     `liveOf`, THE STRENGTH OF THE PART CROSSED (the lead's ruling of Dec 6, 2026, 4:12 PM MT, on the first
@@ -1301,7 +1304,7 @@ export const SWEEP = {
   stripeInGame: 'softer' as 'full' | 'soft' | 'softer',
   asKept: 'kept',
   asCrossed: 'crossed',
-  strikeInGame: 'crossed' as 'crossed' | 'kept',
+  strikeInGame: 'kept' as 'crossed' | 'kept',
   liveOf: 'stroke' as 'stroke' | 'full',
   filled: true as boolean,
   sliceRad: Math.PI / 48,
