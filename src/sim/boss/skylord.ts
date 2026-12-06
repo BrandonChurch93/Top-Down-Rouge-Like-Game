@@ -42,7 +42,7 @@ import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
 import { angleTo, chord, dist, flownPart, held, holdInRing, inBounds, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, cueTicks, entryKeyBegins, fadePart, fallBegins, isTick, sayFall, seamsOf } from './role';
+import { addPart, cueTicks, entryKeyBegins, fadePart, fallBegins, isTick, keepEntryMarks, sayFall, seamsOf, tellEntryMarks } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -891,6 +891,11 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       startDrop(state, ctx, fight, body);
       return true;
     },
+    entryPoints(_state, _ctx, fight, _body, count) {
+      // A beat that tells its helpers' marks (Beat.helpers.marks): as the Rookery Call lays its own, evenly
+      // round the ring wall from the way it faces on the beat's first tick (the pick at startCall).
+      return entryMarks(fight, skylordOwn(fight).aim, count);
+    },
     helpers(state, ctx, fight, _body, behaviour, count, at) {
       const own = skylordOwn(fight);
       let live = 0;
@@ -1107,6 +1112,9 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.phase = 'tell';
     own.from = tick;
     own.until = liveAt;
+    // T49: the call's entry marks in the contract's word, from this tick, the tick its tell starts, to the
+    // tick the tell ends and the Fliers step in (role.ts, tellEntryMarks; `move` keeps it and takes it off).
+    tellEntryMarks(fight, own.marks, tick, liveAt);
   }
 
   /** The Swoop's wind-up: out of the view, no weapon reaches it; its shadow slides to the lane's start (l.433). */
@@ -1615,6 +1623,10 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         eyes(state, ctx, fight, body);
         act(state, ctx, fight, body);
       });
+      // T49: last on every tick, a held one too: the key of a Rookery Call stands while the bag says its tell
+      // is under way, and is gone on the tick the tell ends or is broken off (role.ts, keepEntryMarks). In a
+      // beat or a stand the key is the beats' own: a beat that tells its helpers' marks (beat.ts, keepTold).
+      if (own.phase !== 'beat') keepEntryMarks(fight, own.phase === 'tell' && own.attack === 'call', own.until, tick);
     },
 
     /**
@@ -1637,6 +1649,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       own.crashed = false;
       own.asked = false;
       bt.clear(state, fight);
+      // T49: a call given up in its tell is told no more, at once (BossFight.entryMarks).
+      keepEntryMarks(fight, false, tick, tick);
       if (fight.open) setOpen(state, ctx, fight, false, tick);
       own.phase = 'rest';
       own.attack = '';
@@ -1698,6 +1712,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
      */
     died(state, ctx, fight, body) {
       const mine = skylordOwn(fight);
+      // T49: a call the death breaks off is told no more, at once (BossFight.entryMarks).
+      keepEntryMarks(fight, false, state.clock.tick, state.clock.tick);
       if (mine.air === 'out') {
         aloft(mine, body, 'air');
         body.targetable = true;

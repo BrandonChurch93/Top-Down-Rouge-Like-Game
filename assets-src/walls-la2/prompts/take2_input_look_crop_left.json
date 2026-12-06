@@ -1,0 +1,16 @@
+{
+ "of": "assets-src/walls-la2/original/rim_look_t1.png",
+ "box": [
+  0,
+  290,
+  150,
+  941
+ ],
+ "times": 3,
+ "filter": "LANCZOS",
+ "px": [
+  450,
+  1953
+ ],
+ "sha256": "65eead689581acf1581f378a8e0dc26ab6c4dd5e8ebabf0bdf894cd21a746af8"
+}

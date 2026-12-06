@@ -51,6 +51,8 @@ export interface RunRecord {
   chests: number;
   /** The seconds each fight took, in fight order; null for a fight not won. */
   bossKillS: (number | null)[];
+  /** In fight order: true for a fight the boss got away from (the Runner through its gate). Such a fight is not won. */
+  bossGotAway: boolean[];
   rankPoints: number;
   fullBuild: boolean;
   goldBanked: number;
@@ -122,6 +124,36 @@ export interface PlayOptions {
    * rules after the rider's own inputs of that step, as the app sends what it holds after the steering.
    */
   tell?: Teller;
+}
+
+/** What the riders read of a run's fights, in fight order. */
+export interface FightTimes {
+  /** The seconds a fight took; null for a fight not won (not begun, not ended, or the boss got away). */
+  killS: (number | null)[];
+  /** True for a fight that ended with its boss gone and no kill. */
+  gotAway: boolean[];
+}
+
+/**
+ * The fights of a run, read from the rules' two lists (State.stats: "the tick each boss's fight began and the
+ * tick it died, in fight order"). A fight is won when its kill tick stands after its start.
+ * PICK (src/sim/boss/index.ts, `leave`: a fight whose boss got away writes its own word, a private -1, where
+ * the death would stand; the contract names no word for it; the lead's ruling of Dec 6, 2026, 2:27 AM MT):
+ * a fight that has a start and an entry in the kills' list that is NOT AFTER that start is read as got away:
+ * no kill, no time. It needs no name of the boss module's; to undo, read an exported word of the rules here.
+ */
+export function fightSeconds(stats: { bossStartTicks: readonly number[]; bossKillTicks: readonly number[] }, fights: number, hz: number): FightTimes {
+  const killS: (number | null)[] = [];
+  const gotAway: boolean[] = [];
+  for (let i = 0; i < fights; i++) {
+    const start = stats.bossStartTicks[i];
+    const kill = stats.bossKillTicks[i];
+    const ended = start !== undefined && kill !== undefined;
+    const won = ended && kill > start;
+    killS.push(won ? (kill - start) / hz : null);
+    gotAway.push(ended && !won);
+  }
+  return { killS, gotAway };
 }
 
 /** Play one run to its end and measure it. Throws when the run does not reach an end. */
@@ -248,6 +280,7 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
   const cap = data.number('rank_cap');
   const build = state.build;
   const attacks = Object.fromEntries(ATTACK_KINDS.map((k) => [k, { ...mind.tally[k], landed: landed[k] }])) as Record<AttackKind, AttackCount>;
+  const fights = fightSeconds(stats, level.fights.length, hz);
   const firstEvolution = seconds(firstWave.evolution);
   return {
     seed: state.meta.seed,
@@ -262,7 +295,8 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     firstChestS: seconds(firstWave.chest),
     cards: stats.cards,
     chests: stats.chests,
-    bossKillS: level.fights.map((_, i) => (stats.bossKillTicks[i] === undefined || stats.bossStartTicks[i] === undefined ? null : (stats.bossKillTicks[i]! - stats.bossStartTicks[i]!) / hz)),
+    bossKillS: fights.killS,
+    bossGotAway: fights.gotAway,
     rankPoints: [...build.weapons, ...build.relics].reduce((a, s) => a + s.rank, 0),
     fullBuild: build.weapons.length >= slots[0]! && build.relics.length >= slots[1]! && [...build.weapons, ...build.relics].every((s) => s.rank >= cap),
     goldBanked: end.bankedGold,

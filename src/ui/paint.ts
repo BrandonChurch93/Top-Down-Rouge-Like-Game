@@ -34,6 +34,7 @@
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import styles from '../data/ui/styles.json';
+import { artSize } from './art-size';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
@@ -42,7 +43,7 @@ import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf,
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
-import { inkPlace, wordInk } from './strip-words';
+import { capsOf, inkPlace, inkRow, wordInk } from './strip-words';
 import type { Family, Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -1151,6 +1152,8 @@ export class ScreenPainter {
   private glowsUsed = new Set<string>();
   /** The lines of each word made here, in its own canvas (`lineBox`). */
   private boxes = new WeakMap<Text, LineBox>();
+  /** The words whose canvas holds one line: such a word, in the middle of its box, is set by its capitals (`word`). */
+  private oneLine = new WeakSet<Text>();
 
   /** What was shown last, kept so the screen can be drawn again when the kit lets pictures go (`Kit.watch`). */
   private shown: [Composed | null, Rect | null, { color: number; width: number } | null, readonly Item[]] | null = null;
@@ -1312,9 +1315,9 @@ export class ScreenPainter {
     const texture = this.kit.texture(art.address);
     if (texture === undefined) { this.kit.ask?.(art.address); return null; }
     const drawn = new Sprite(texture);
-    const scale = Math.min(item.rect.width / texture.width, item.rect.height / texture.height);
+    const size = artSize(item.rect, texture);
     drawn.label = art.address;
-    drawn.setSize(texture.width * scale, texture.height * scale);
+    drawn.setSize(size.width, size.height);
     drawn.position.set(item.rect.x + (item.rect.width - drawn.width) / 2, item.rect.y + (item.rect.height - drawn.height) / 2);
     drawn.alpha = item.alpha;
     const level = Math.round((1 - art.darken) * WHITE_LEVEL);
@@ -1655,7 +1658,7 @@ export class ScreenPainter {
     const stack = { lead: 0, texts: new Map<Item, Text>() };
     items.forEach((one, i) => {
       if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
-      const text = this.word({ ...one, rect: { ...one.rect, x: from, width: Math.max(0, one.rect.x + one.rect.width - from) } });
+      const text = this.word({ ...one, rect: { ...one.rect, x: from, width: Math.max(0, one.rect.x + one.rect.width - from) } }, true);
       stack.texts.set(one, text);
       const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
       stack.lead = Math.max(stack.lead, wordFrom(one.rect, from, width, one.align) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align));
@@ -1671,7 +1674,7 @@ export class ScreenPainter {
   private after(item: Item & { kind: 'text' }, on: { plate: Item; laid: Seated }, items: readonly Item[]): Text {
     const from = on.laid.from;
     const stack = this.stackOn(on, items);
-    const text = stack.texts.get(item) ?? this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } });
+    const text = stack.texts.get(item) ?? this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } }, true);
     const lines = this.boxOf(text);
     const fit = text.scale.y;
     const words = { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit };
@@ -1740,7 +1743,9 @@ export class ScreenPainter {
     const lines = this.boxOf(text);
     const fit = text.scale.y;
     const at = groupOf(item.rect, room, { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit }, item.align, item.valign);
-    text.position.set(Math.round(at.words.x), Math.round(at.words.y - lines.top * fit));
+    // Beside its icon a one-line word in the middle of its box stands by its capitals as well (the composer's mark, `caps`): the icon's middle is the box's.
+    const caps = item.caps === true && this.oneLine.has(text) && lines.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
+    text.position.set(Math.round(at.words.x), caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) : Math.round(at.words.y - lines.top * fit));
     const box: Item & { kind: 'rect' } = { kind: 'rect', rect: at.icon, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece: icon.piece, ink: icon.ink };
     const drawn = this.painted(box) ?? [this.stroked(box, undefined)?.drawn ?? standIn(box, icon)];
     return [...drawn, ...this.dressed(item, text)];
@@ -1845,8 +1850,12 @@ export class ScreenPainter {
     return this.boxes.get(text) ?? { top: 0, height: text.height / (text.scale.y || 1) };
   }
 
-  /** A word of the screen, from the pool where one like it lies there. Open to a test, which has no canvas to measure a word on. */
-  protected word(item: Item & { kind: 'text' }): Text {
+  /**
+   * A word of the screen, from the pool where one like it lies there. Open to a test, which has no canvas to measure a word on.
+   * `byLine`: the word is set up and down by its line though the composer marks it for its capitals (a title in
+   * the band of its header plate: the lead's ruling of Dec 5, 2026, 11:52 PM MT, (3), "no move").
+   */
+  protected word(item: Item & { kind: 'text' }, byLine = false): Text {
     const { wrap, many, spacing, drawn } = layingOf(item);
     const face = this.kit.face();
     // A word of a treatment with a fill is filled with its ramp; any other with its one colour.
@@ -1872,6 +1881,7 @@ export class ScreenPainter {
       if (dress !== null && name !== undefined) style.fill = rampFill(name, dress, box, laid.lines.length);
       text = new Text({ text: drawn, style });
       this.boxes.set(text, box);
+      if (laid.lines.length === 1) this.oneLine.add(text);
       text.label = label;
     }
     text.scale.set(1);
@@ -1883,8 +1893,11 @@ export class ScreenPainter {
     // A word set by its ink (a word of the run's top strip, src/ui/strip-words.ts): the middle of its letters'
     // ink at the middle of its room, both ways, where the face's ink is told and the canvas's baseline is known.
     const inked = item.ink === true && box.base !== undefined ? wordInk(drawn, item.sizePx, item.weight) : null;
-    const at = inked !== null ? inkPlace(item.rect, inked, text.width - (box.spare ?? 0), box.top + box.base!, fit) : wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
-    text.position.set(at.x, at.y);
+    const at = inked !== null ? inkPlace(item.rect, inked, letters - spacing, box.top + box.base!, fit) : wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
+    // A word in the middle of its box (the composer's mark, `caps`) that is drawn on one line: up and down, the middle of its
+    // capitals' height at the middle of its box, where the canvas's baseline is known (the same ruling, (1)).
+    const caps = inked === null && !byLine && item.caps === true && this.oneLine.has(text) && box.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
+    text.position.set(at.x, caps !== null ? inkRow(item.rect, caps, box.top + box.base!, fit) : at.y);
     text.alpha = item.alpha * item.color.alpha;
     return text;
   }
