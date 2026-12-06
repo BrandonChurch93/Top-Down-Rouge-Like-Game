@@ -249,6 +249,67 @@ does not take off an icon beside the words (the wallet's coin is taken off by ha
    as the gold lines' before any cure.
 MY PICK OF THE ORDER: 1 (the wallet, in hand); then 2's damage and kills with 3's gold, kills and level by the
 gold lines' way (the box as wide as its row allows, laid from the edge it is aligned to); then 7's red test.
+### G2 ROW 1: a chest's card shows the lines of the rank it brings (Dec 5, 2026, 11:55 PM MT)
+
+ASKED: the lead's mail of 8:30 PM MT, ROW 1 ("a chest's card shows the lines of the rank it brings, as a
+level-up card does; stills of a first chest's summary in the four windows to me before the hand-in, and the
+count of cards whose lines are set smaller than their size"), and the lead's word of 9:14 PM MT on the stills
+("nothing against it ... this hand-in goes as it stands, ONE sha after your whole run; the child that lays a
+page's cards so that no line is set smaller comes after it").
+Branch `agent/screens-2-chest`, from main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49); it holds main
+054cb0eab64119687111e5304adfd9751b198574 (the stick round, the lead's mail of 10:05 PM MT) by a merge with no
+conflict. The sha RUN is 9746ee7766295f8c91664c71d0bcadf9cbfae224 (the cure 310d0a47 and that merge); the head
+adds this file only.
+
+WHAT A PLAYER SEES
+- On a chest's summary each card shows, under its rank change, the lines of the rank it brings: a weapon's rank
+  card lines (src/data, `rankCards`, by src/ui/card-lines.ts `bodyLines`), a relic's tags (`relicTags`). Before,
+  the binder took the sample's stat lines off and showed the rank change alone (the stand-in the file named).
+- A card grows by the lines it holds; what stands under a card that grew moves down; a list of five on a phone
+  whose frame then asks more than its page becomes a window as wide as its frame, and the overflow's note goes
+  with the frame's foot.
+
+RED FIRST, MEASURED: 89da7fc37 holds tests/ui/binders/chest-lines.test.ts alone: 2 failed of 2. With the cure
+(310d0a47): 2 passed.
+
+THE COUNT THE LEAD ASKED FOR, MEASURED by the test and held by it (tests/ui/binders/chest-lines-smaller.json, by
+file; the test fails when a count moves): of every rank the data can pay (120) on every row of every carried
+file whose rows hold stat lines (72 files), 375 cards have their lines set smaller than the file sets them.
+The lowest share met is 0.40 of the size (chest_overflow, upright phone, Text size 150); on a first chest's
+summary of three on the upright phone a low third card stands at 0.47 (STATED: a probe's figures of mine,
+/tmp, no test holds the shares; the test holds the counts).
+
+PICKS (4, all in src/ui/binders/chest.ts, each marked there with its line)
+1. A relic's row shows its tags, not its description (game-plan/SCREENS-run.md l.472, DR-10).
+2. The picture's field keeps two thirds of its share before a line is set smaller (the composer's RULES.md of
+   the chest, l.111, rule 22).
+3. A card's stat lines are set smaller together, as level_up's are (the composer's RULES.md of level_up, l.70).
+4. A list that asks more than its page becomes a window as wide as its frame.
+
+tests/ui/binders/chest.test.ts: `rowsShown` changed (a row now holds its lines; 6 lines of the test).
+
+NOT DONE
+- The 375 cards set smaller: the child that lays a page's cards so that no line is set smaller comes after this
+  hand-in (the lead, 9:14 PM MT).
+- A card that `lower()` cuts low shows no lines; the rows of an evolution or a fusion show no lines.
+- The registry's entry 'ui.chest-lines' is G's to reword (his mail of 9:11 PM MT).
+
+MEASURED on 9746ee77 (the merged head), niced, alone on the machine
+- tsc --noEmit exit 0; the chest's tests (tests/ui/binders/chest*.test.ts): 5 files, 50 passed (10.96 s).
+- The whole `npm test` (plan-values --check, tsc --noEmit, vitest), begun 10:39 PM MT: ended 11:54 PM MT, exit 0; 1,460 files passed (1,460);
+  23,554 passed, 0 failed, 10 expected fail, 102 skipped, 15 todo (23,681); 4,505.68 s.
+- `npm run build`: exit 0; dist/ holds 3,727 files, 137,099,930 bytes.
+- origin/main at the hand-in: 054cb0eab64119687111e5304adfd9751b198574 (fetched after the run; not moved).
+
+MEASURED before the merge, on 310d0a47 (the cure alone, on main bb9f84f1), niced
+- tests/ui and tests/app: 237 files passed, 3,075 passed, 2 skipped, 0 failed (666.88 s).
+- The whole `npm test`, 9:21 PM to 10:37 PM MT: exit 0; 1,453 files passed; 23,496 passed, 0 failed, 8 expected
+  fail, 102 skipped, 15 todo (23,621); 4,526.03 s. `npm run build`: exit 0; dist/ 3,727 files, 137,094,848 bytes.
+
+THE LEAD'S TWO QUESTIONS OF 10:05 PM MT (READ: a grep of tests/ui, where my tests stand): no test of
+mine lays a view of 1.00 by a typed number; none reads the side the rider faces to know where a forward weapon
+strikes (tests/ui/withdraw-cue.test.ts reads `rider.facing` for the side of a cue only).
+
 
 ### G2 T49 second hand-in: the boss warning's pulse (O1661) and the results' amounts that stood smaller (Dec 5, 2026, 3:29 PM MT)
 
