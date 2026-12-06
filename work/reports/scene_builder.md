@@ -3,6 +3,193 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## T52 CUT: the knight's fall's door, the numbers cut at a ride's end, the bar's cure, the patch's family (Dec 6, 2026, 8:27 AM MT by my clock)
+
+Branch agent/scene-line-wall, sha 193572b926687b5f064959c823da58f87e30ae39 (main fe55e8f662cc799016622cd89effe24964f967b4 merged, 1fb23ca2;
+the contract builder's 62420992ce1b7cccd53c4ffcb503878b03b1719c merged, by the lead's word of 8:02 AM MT).
+
+### The four rows of this morning, a line a thing
+- THE KNIGHT'S FALL ON THE PAGE (the lead's order of 7:39 AM MT; red 7528a4e1, cure 0ead460b, branch
+  agent/scene-fall merged). THE FAULT: on the real page he stood as a white standing shape through the death
+  moment and under Defeat. CAUSE (STATED, read): the fall's age is sink.sinceEnd, the gate's ticks since the
+  end (view.ts; ruled Dec 3: "the gate counts on"); the rules do count the gate after the end when stepped,
+  but the app takes no step of the rules after the end (src/app/core.ts; tests/app/death-moment.test.ts holds
+  the gate unchanged), so sinceEnd never passed one tick. THE CURE, my side: one door on the scene's view,
+  `setSinceEnd(steps: number | null)`: the calls of the app's loop since the ending step, 0 on that step's
+  picture, counting on under Defeat and Victory; null: not told, the gate's count as before (the tools, a
+  replay stepped past its end). sink.sinceEnd = the told count + the loop's share. A count under zero or
+  not finite throws. No rule, hash, replay or state is touched.
+  - THE TEST (tests/scenes/level/since-end.test.ts, 4 clauses; 2 new, red first): a ride of the real rules
+    to its death that is stepped no more: untold, one picture of the fall at every picture of the moment
+    (the red control, the fault itself); told, the count on the sink is the told one at every step and
+    share, the painter's own rule (src/world/rider, fallAt, over ticksOf(death_moment_s)) gives more than
+    one picture, the last the fall's own last (lying), and he lies on under Defeat; gate, world tick and log
+    unmoved. By hand: a told count stands over the gate's, says nothing while the run lives, outlives a
+    reset, throws where it is no count.
+  - THE APP'S SIDE is the apps builder's (agent/screens-t52 b12f04f5, his head 2f1e11a8): `TakesSinceEnd`
+    of src/app/world.ts, told before scene.draw at every paint. NOT RUN: his side with mine on one tree; the
+    page with a fall played; the film the lead ordered (wide and upright phone, the page's own clock) is
+    OWED and follows the cut.
+  - rider.prev a stride off pos under a closed gate (the lead's word of 8:02 AM MT): DOES NOT BEAR on the
+    fall or on any body's place. STATED (read): under a closed gate, the end included, the scene draws every
+    body at share 1 (model.ts, shareOf gives STANDS_AT where gateClosed(state); the rider at l.2585 to 2604),
+    so the knight is laid at pos, never between the two. Held by tests/scenes/level/stands-at-one.test.ts and
+    by since-end.test.ts (`now` stands at the world's tick + STANDS_AT), both in the run below.
+- THE FIELD'S NUMBERS ARE CUT ONCE THE RIDE HAS ENDED (the lead's ruling of 7:25 AM MT; red a8d8c852, cure
+  1b7bd635, the bed made anew 640f3367). `numbersCut` reads state.run.end beside the overlay and Pause, every
+  route alike. No line of the plan wants a number that fades under the dim (searched game-plan/ for the
+  damage numbers: GAME-PLAN-settings.md l.38 says which hits get one, BALANCE-feel.md l.153 to 161 their
+  floors; none speaks of a screen).
+  - THE TEST (tests/scenes/level/numbers-end.test.ts, 2 clauses): three rides of the real rules to a death
+    (every hit numbered by the setting's own word `all`): 3 of 3 die with numbers in the air; none is listed
+    at the lethal step, at any picture of the death moment as the app counts it, or on the first picture on
+    which src/ui/flow.ts runScreen says Defeat. On the demo state: every route of an end (clear, death,
+    endRun, restart, leave), not ticked and ticked, and the ending step's own hits; the other marks stand.
+  - A FAULT OF MY OWN FIRST WRITING, found by my own run and cured before this hand-in: its bed stood on
+    replays/la1-1-death-revive.json, which is recorded anew every round; over the landed main it dies with
+    no number in the air and the bed fell (run on 64a17b7d: 1 failed, the control, not the rule).
+  - THE STILLS (out/work/scene/end/, ignored; `node tools/view.mjs --replay replays/la1-1-death-revive.json
+    --tick 13974 --window wide [--interface off]`, the ride AS IT STOOD OVER main 06f459f6, tree a8d8c852
+    before, 1b7bd635 after): with the interface the two stills are the SAME bytes (sha256 ca0cda712826...):
+    on that ride the two figures lay under the Defeat panel. Without it they differ: PROVED by the script
+    (out/work/scene/end/prove.py: stops where the stills do not differ) in 1,444 px inside x 759 to 832, y
+    385 to 427. Sheet "Dusk Knight - the field at the first frame of Defeat before and after the numbers cut
+    wide true size - main 06f459f6 - 1078x586.png", 548,787 B, sha256 bc0839e4c7c4...
+    WHAT I SEE: before, two gold "14" with a dark rim stand left of a shield bearer who is struck (a spark on
+    him); after, none; all else the same. On BOTH the knight, his mount and his lance are a white standing
+    shape: the fault of the row above, seen here first. The lead's own case (a big gold "2" on Defeat inside
+    a ring) is NOT made again: no stored ride dies in a ring.
+  - PICK (model.ts, numbersCut; game-plan/GAME-PLAN-systems.md l.115): the cut begins at the ending step
+    itself, the death moment included; the state carries no word of the moment.
+- THE PATCH'S FAMILY (the contract builder's mail of 7:44 AM MT, the glyph's ruling; red c0cfddcd, cure
+  193572b9): the scene's cast disc asks markFamilyOf(mark.kind) === `patch`, so `patch.cross` (the Hex-Cross
+  Root Glyph, the elites builder's 80df9fee) is a patch from its first tick; `mark` hands the whole word on.
+  tests/scenes/level/patch-cast.test.ts, one clause more, the pointed words read from DANGER_MARK_KINDS.
+- THE BAR (below, as drafted before the landing): the cure, the held bodies, the three strips.
+
+### The bar and the unmailed work of before, a line a thing
+- THE BAR'S FAULT AND ITS CURE (red 5174bff1, cure 9103a7b0; src/scenes/level/model.ts, barRise). The Captain's
+  raised tell stands a hair over the bar's edge (top about 1.59 L, edge about 1.53 L); a hit's recoil draws him
+  under it (1.515 to 1.56 L); the rule asked his painter WITH the hit on his item, so the pose it had foreseen
+  ended unforeseen and the bar fell back in ONE step. The pose is now asked with `hitAt` off his item (handed
+  back as it was, try/finally): a recoil neither ends nor begins a pose. Draw only; no step of the rules moved.
+  - MEASURED before (BAR_SAY=1 npx vitest run tests/scenes/level/bar-eases.test.ts -t "a measure", the four
+    stored rides, wide, view 0.75): 35 lifted tells of the Captain, 22 fell 10 to 16 px in one step.
+  - MEASURED after (the same command): 35 lifted tells, each whole for its 26 steps, 0 one-step falls. One
+    artefact stays: tick 8199 of la1-1-all, the ease begins on the step he dies.
+  - THE RED TEST (tests/scenes/level/bar-eases.test.ts): two stored rides of land 1 EACH TO ITS END
+    (la1-1-none-seed-0, la1-1-all-seed-0); red before the cure at ticks 8587 and 6181; the second ride bites
+    only where a hit landed inside a pose of the count or more, and says so of itself.
+  - EVERY BODY WHOSE BAR LIFTS (35835521): the clause follows every body of a form with health that the list
+    lays a small bar over, whatever its form. MEASURED on the two rides: the bodies met are the Captain (named
+    elite) and the land's elites (boar raider, gargoyle hound), 12 bodies. NOT MET on a ride: a giant or a boss
+    with a small bar (in a fight the bar at the top shows them; land 1's first level has none outside one).
+- HELD BODIES MET ON REAL RIDES (the lead's order of 4:58 AM MT). MEASURED (the same measure): 295 held steps
+  of elites on the four rides, 8 holds; 6 lifted: gargoyle hounds 23 steps (29.3, 20.7, 15.3, 20.7 px), boar
+  raiders 23 steps (29.4 px) and 60 steps (31.7 px); the Captain's two holds of 60 steps are not lifted (the
+  measure: drawn up to his bar's rest in 0 of their steps; not looked at in a picture).
+- THE THREE STRIPS (out/work/scene/bar/, ignored; made by tests/scenes/level/dev/bar-strip.py (a0dc8293; moved out of src by d96e7316) from the
+  frames `node tools/view.mjs --replay replays/la1-1-all-seed-0.json --tick <t> --clock world --window wide
+  --clip <s> --keep-frames --no-still` keeps; tree 9103a7b0 over main 06f459f6; the lift under each cell READ
+  FROM THE DRAWN PICTURE; the lead of a picture over the measure's step proved by the ground's shift):
+  1. "... la1_ironclad_captain Heavy Cleave tell lifted and eased wide true size - main 06f459f6 - 2264x1039.png",
+     2,834,554 B, sha256 866e2fd648a6...; ticks 5814 to 5851, 38 cells, the bar read in 38; lifted in 26
+     pictures (5820 to 5845); most lift 16 px; most change in one step 3 px; 5 hits inside the strip; the
+     picture's lift within 0.98 px of the measure's in every cell.
+     WHAT I SEE: he raises the blade and holds it; the bar climbs 2, 4, 6, 8, 10, 11, 14, 15 px, stands at 15
+     to 16 px clear over the blade's tip, and comes down 14, 14, 13, 11, 9, 7, 5, 4, 2, 0. Three cells run he
+     is white from a hit twice (5822 to 5824, 5843 to 5845): the bar goes on easing through both. The strike
+     begins with the bar back at its rest. Faults: none of the bar's; an arena line (pink) crosses the top of
+     the first row's cells behind the bar.
+  2. "... la1_ironclad_captain Shield-Wall Rally strike at its rest wide true size - main 06f459f6 - 2278x685.png",
+     1,427,787 B, sha256 e150b70cae5c...; ticks 5625 to 5642, 18 cells; the measure says his pose reaches the
+     bar's rest in 6 steps (5631 to 5636); lifted in 0 pictures (a pixel of rounding, -1 px in 5 cells).
+     WHAT I SEE: he swings the blade up over his head for six steps; the blade's tip touches the bar's lower
+     left end in about three cells; the bar does not move. As ruled (a short pose: no lift).
+  3. "... la1_boar_raider no card held no act lifted and eased wide true size - main 06f459f6 - 1788x939.png",
+     2,373,984 B, sha256 3d04ea296dcf...; ticks 28480 to 28514, 35 cells, the bar read in 35; held 23 steps
+     (28486 to 28508); lifted in 22 pictures; most lift 30 px; most change in one step 8 px.
+     WHAT I SEE: the ice of a Freeze stands over him, its tallest shard up to where the bar rests; the bar
+     climbs over the ice 8, 10, 15, 19, 22, 25, 29 px, stands, and comes down 25, 22, 18, 14, 10, 8, 4, 0.
+     So the held lift IS over the ice (my guess of before, now seen). FAULTS SEEN, both small:
+     (i) THE FIRST PICTURE OF A HOLD SHOWS TWO EIGHTHS AT ONCE (0 then 8 px, where an eighth is 3.7 px): a
+         hold is not foreseen and the page draws the step's end. Twice an eighth is inside what the test
+         allows; a card's long pose, foreseen, begins with one eighth (strip 1).
+     (ii) A DAMAGE FIGURE LIES ON THE LIFTED BAR (the "34" over cells 28493 to 28507): a figure starts at the
+         bar's top AT ITS REST, so it starts on a lifted bar and hides part of its fill until the bar is down.
+     Also seen and no fault of the rule: the bar at its rest stands about 45 px over him while he recoils
+     (his hit keys are 1.14 to 1.25 L tall, his walk's tallest key 1.45 L; the rest is over the walk, as
+     ruled Dec 6, 12:57 AM MT), and a regular raider walks between him and his bar in the first cells.
+  PROVED by the script before each strip was written (MEASURED, its own stops): --lifted: the bar is off its
+  first cell's row in some picture and never moves more in a step than twice an eighth of its most lift and
+  a pixel; --rests: on that row in every picture while the measure says his pose reaches the rest in some.
+- UNMAILED T52 WORK OF BEFORE, all on this sha:
+  - THE RUNE STONES' TWO LINES (red bdd3d3a2, cure 36bb64e9; the effects painter's ask of 2:47 AM MT): a
+    bounce's ring of the look `stoneBounce` on the kind `ring` (NOT in RING_LOOKS: a list another part's test
+    holds equal), and a flown circle's way and step. The stone's new way is not at hand: angle 0.
+  - WeaponShape.show (red 742a2d06, cure aeb46d21): a show that says so is a show of the scene whatever its
+    ticks; a shape that does not say it is read by its ticks as before.
+  - Hazard.flown (red 372b7eb3, cure b5e1d225): read as T51 words it, the way to the FIRST end of the tick's
+    piece, the head the picture's share more.
+  - T52's measure of a warning hidden at the step it hurts and its sheet's tools (96e2e51e, b461cb83,
+    6406dc3a, 507e231d, 645a15e1): tests/scenes/level/warning-seen.test.ts (a measure, WARNING_SAY), dev
+    scripts; nothing built of the edge marker (B waits for addendum 041).
+  - The bar's dev tools (c9a028f5, a0dc8293).
+
+### MEASURED on 193572b926687b5f064959c823da58f87e30ae39 (by my clock; each run alone, niced, nothing beside it but a draft of this file written in /tmp)
+- tsc: `npx tsc --noEmit -p .` exit 0 (8:27 AM).
+- My own tests and the quick list, the data as it stands (view 0.75), 8:09:08 to 8:20:34 AM: `npx vitest run
+  tests/scenes tests/no-clock.test.ts tests/world/floors tests/sim/contract tests/world/sheets tests/world/marks
+  tests/ui/programs-made.test.ts tests/ui/ride-list.test.ts tests/world/effects
+  tests/sim/boss/lords/neutral-marks.test.ts tests/world/rider tests/world/bodies
+  tests/sim/integration/box-readers.test.ts tests/sim/enemies/elites/cards-window.test.ts
+  tests/sim/enemies/elites/cleave-window.test.ts tests/tools/picture-helpers.test.ts tests/sim/boss/role-kill.test.ts
+  tests/tools/parts.test.ts tests/app/death-moment.test.ts tests/sim/rider/death-moment.test.ts`: 471 files
+  passed, 0 failed; 7,378 tests passed, 0 failed, 56 skipped, 3 expected fail; 683.66 s.
+- tests/scenes with the view of 1.00 laid over src/data/settings.json (committed nowhere, put back), 8:21:03
+  to 8:26:33 AM: 165 files passed, 0 failed; 861 passed, 3 skipped; 328.47 s.
+- `npm run build`: exit 0 (8:27 AM); dist 3,785 files, 145,592,954 B; 0 paths not relative, 0 outside
+  addresses that could be loaded.
+- Runs before it, thrown away or of an older sha: 0ead460b (the door alone over main, agent/scene-fall) 7:43:17
+  to 7:53:48, 400 files, 6,861 passed, 0 failed, 53 skipped; 64a17b7d 7:54:31 to 8:05:52, 1 failed (the bed of
+  numbers-end, cured by 640f3367; I deleted old stills of out/work/scene beside that run); the run begun
+  7:39:51 on 1fb23ca2 was killed at 7:40:40 for the lead's new order.
+- Free disk: 3,286 MB (it was 1,988 MB at 7:54 AM; 1.3 GB of my own old proof stills of landed rounds under
+  out/work/scene/ thrown away, the lead's rule of 3:36 AM MT).
+- src/data/MANIFEST.json: not moved by me (main's own, by the merge). No rule is touched: no ride's hash
+  moves, no stored or judged ride is made anew for this head.
+- NOT RUN: the whole `npm test` (the lead's rule), `npm run bots`, the play proof, the page check, the gate;
+  the apps builder's side on one tree with mine; the film.
+
+### PICKS
+214 under src/scenes/level and tests/scenes/level (`node tools/picks.mjs`, counted, work/PICKS.md put back);
+213 before this morning. New: numbersCut's (the cut begins at the ending step, the death moment included;
+game-plan/GAME-PLAN-systems.md l.115). The two counts of the bar stay PICKS in kinds.ts until the data
+builder's rows are on main (addendum 039: read from the data from that row on).
+
+### NOT DONE
+- THE FILM of the death moment on the built page (wide and the upright phone, the page's own clock): owed,
+  follows the cut (it needs the apps builder's head on one tree with mine).
+- B (the edge marker of addendum 041): not built; its two settings are not on main (the data builder's
+  eacd2e13); red first; with it the stick and buttons at a phone's foot in the masks and the boss's bar.
+- THE BOREAL SWEEP'S STRIKE as a ground mark (the lead's row of 7:54 AM MT, T53 unless green): not begun; the
+  marks painter writes the red and the picture first.
+- The dead fuse's pop (two `burst` items, `dead_fuse` under the bodies' feet, `dead_fuse_smoke` over them):
+  one row of mine once the effects painter's child sha is on main.
+- The two counts of the bar (20 and 8) are still PICKS in kinds.ts: read from the data the rev the data
+  builder lands `bar_lift_pose_steps` and `bar_lift_ease_steps`.
+- WorldItem.part (the copy) and weaponFired.way (the stone's new way): on this head by the contract's merge,
+  NOT READ yet by the scene (way: after the weapons builder's sha). The Skylord's bag: no contract word, as ruled.
+- The two small faults of strip 3 are not cured (questions below).
+- The whole `npm test`: NOT RUN (the lead's rule: no owner runs it before handing in).
+
+### QUESTIONS, each with my pick
+1. A damage figure on a lifted bar (strip 3, ii). MY PICK: the figure starts over the bar where the bar
+   stands on the step of the hit (the lift added to its start, kept with the figure), a row of T52 after B;
+   not built now.
+2. The first picture of a hold shows two eighths (strip 3, i). MY PICK: leave it (4 px more in one picture
+   of a frozen body, inside the ruling's "never in one step" as the test words it: twice an eighth).
+
 ## T52'S ROW, FIRST: THE MEASURE WITH THE STRIP'S DRAWN PIECES COUNTED, IN THE FOUR WINDOWS; written Dec 6, 2026, 5:59 AM MT by my clock (`TZ=America/Boise date`, read before this line)
 
 Order: the lead's mail of 5:45 AM ("the same measure in the three other windows with the strip's DRAWN pieces counted, so the setting is ruled on four windows and not on the computer's 34 %"). On agent/scene-line-wall 645a15e180cb76c33116480432aee25ef5db8af0: `src/scenes/level/dev/hud-mask.py` (new), `tests/scenes/level/warning-seen.test.ts` (reads the masks when written out). No code of the game.
