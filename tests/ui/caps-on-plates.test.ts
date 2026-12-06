@@ -90,6 +90,19 @@ function under(items: ReturnType<typeof composed>, n: number): number {
   return first;
 }
 
+/**
+ * A WORD AND THE FIGURE AFTER IT, ONE GROUP ON THEIR PLATE (the buy button: its word, the coins, the price): two
+ * words of one line on the same rows, the first in the middle of its own box with no icon, the second after it,
+ * set left with its icon before it.
+ */
+const isGroup = (a: Word, b: Word): boolean => {
+  const [first, second] = a.rect.x <= b.rect.x ? [a, b] : [b, a];
+  return first.lines === 1 && second.lines === 1 && first.valign === 'middle' && second.valign === 'middle' && Math.abs(midY(first.rect) - midY(second.rect)) <= HAIR
+    && first.align === 'center' && first.icon === undefined && second.align === 'left' && second.icon !== undefined && second.icon.side === 'left' && first.rect.x + first.rect.width <= second.rect.x + HAIR;
+};
+/** The words of such groups in the middle of a plate of the kit, counted; and those of them that are not marked. */
+let grouped = 0;
+const ungrouped: string[] = [];
 const bare: string[] = [];
 const crowded: string[] = [];
 const unmarked: string[] = [];
@@ -171,7 +184,9 @@ beforeAll(async () => {
         const onPlate = middle && plate !== null && isPlate(plate);
         const beside = plate === null ? [] : words.filter((w) => w.n !== n && under(items, w.n) === on);
         // A word of one line in the middle of its box, alone in the middle of what it stands on, with a letter or a figure.
-        const fits = beside.length === 0 && LETTER.test(item.text) && item.lines === 1 && item.valign === 'middle' && (item.icon === undefined || item.icon.side !== 'top');
+        const mate = beside.length === 1 && isGroup(item, beside[0]!.item);
+        if (mate && onPlate && LETTER.test(item.text)) { grouped += 1; if (item.caps !== true) ungrouped.push(`${told} with "${beside[0]!.item.text}" on ${plate!.piece!.part}`); }
+        const fits = (beside.length === 0 || mate) && LETTER.test(item.text) && item.lines === 1 && item.valign === 'middle' && (item.icon === undefined || item.icon.side !== 'top');
         // On a piece painted as the dead form of a plate that is no plate of the register: the empty twin of a lit plate; told when the file is read through.
         if (middle && !onPlate && fits && plate !== null && plate.piece !== undefined && PAINTED_DEAD.includes(plate.piece.part)) { offPlates.push({ item, plate, told }); continue; }
         if (item.caps !== true) {
@@ -185,7 +200,7 @@ beforeAll(async () => {
         if (!LETTER.test(item.text)) { dashes.push(told); continue; }
         if (plate !== null && hasWell(plate) && items.slice(on + 1, n).some((it) => it.kind !== 'text' && inside(it, plate) && holds(it.rect, item.rect))) overFill += 1;
         if (!onPlate || plate === null || plate.piece === undefined) { bare.push(told); continue; }
-        if (beside.length > 0) crowded.push(`${told} with "${beside[0]!.item.text}" on ${plate.piece.part}`);
+        if (beside.length > 0 && !mate) crowded.push(`${told} with "${beside[0]!.item.text}" on ${plate.piece.part}`);
         const face = FACES[String(item.weight)];
         // The plate as the register lays it on its box (in its own state's picture): its slices at one scale, or its whole picture.
         const laid = lay(COMMITTED, plate.piece, plate.rect);
@@ -320,6 +335,11 @@ describe('a word is set up and down by its capitals only where it stands alone i
 
   it('(iii) a marked word stands on its plate alone: two words on one plate keep the file\'s own lines', () => {
     expect(told(crowded)).toEqual(told([]));
+  }, CAPS_MS);
+
+  it('ONE PLATE, ONE LINE of the buy button (the seventh reader\'s row 161): a word and the figure after it with its icon, one group on their plate, are marked both, so the word stands by its capitals as it does alone on that plate', () => {
+    expect(grouped).toBeGreaterThan(shapes.size);
+    expect(told(ungrouped)).toEqual(told([]));
   }, CAPS_MS);
 
   it('(ii) a word with a tail, alone in the middle of a plate, is marked as its neighbours are', () => {

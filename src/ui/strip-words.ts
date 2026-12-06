@@ -754,6 +754,14 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
   const stands = items.map((item, n) => (item.kind === 'text' && item.alpha > 0 ? under(n) : -1));
   const count = new Map<number, number>();
   for (const on of stands) if (on >= 0) count.set(on, (count.get(on) ?? 0) + 1);
+  // A WORD AND THE FIGURE AFTER IT ARE ONE GROUP ON THEIR PLATE (the buy button: its word, the coins, the price; `pairWords`): the two stand as a word alone does.
+  const grouped = new Set<number>();
+  for (const [on, n] of count) {
+    if (n !== HALF) continue;
+    const [first, second] = items.filter((item, i): item is Text => item.kind === 'text' && stands[i] === on).sort((p, q) => p.rect.x - q.rect.x) as [Text, Text];
+    if (first.lines === 1 && second.lines === 1 && first.valign === 'middle' && second.valign === 'middle' && Math.abs(midOf(first.rect).y - midOf(second.rect).y) <= FILL_HAIR_PX
+      && first.align === 'center' && first.icon === undefined && second.align === 'left' && second.icon !== undefined && second.icon.side === 'left' && first.rect.x + first.rect.width <= second.rect.x + FILL_HAIR_PX) grouped.add(on);
+  }
   const rows = new Map<string, { words: Text[]; lift: number }>();
   /** The marked words on plates of the kit, each with its plate and its row; and the words on a piece that is no plate, to be told as a twin or not. */
   const marks: { word: Text; plate: Item; size: number; row: { lift: number } }[] = [];
@@ -763,7 +771,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     if (item.caps !== true) { delete item.fit; return; }
     const on = item.alpha > 0 ? stands[n]! : under(n);
     const plate = on >= 0 ? items[on]! : null;
-    const alone = plate !== null && (count.get(on) ?? 0) <= (item.alpha > 0 ? 1 : 0);
+    const alone = plate !== null && ((count.get(on) ?? 0) <= (item.alpha > 0 ? 1 : 0) || (item.alpha > 0 && grouped.has(on)));
     const middle = plate !== null && Math.abs(midOf(plate.rect).y - midOf(item.rect).y) <= (item.unit ?? 1) / HALF;
     if (plate === null || !alone || !middle || !LETTER.test(item.text)) { delete item.caps; delete item.fit; return; }
     // As the painter draws it: a word wider than its room is drawn smaller, its capitals and its tail with it.
