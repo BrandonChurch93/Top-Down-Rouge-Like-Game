@@ -13,7 +13,7 @@ import { FLAG } from '../../../../src/world/index';
 import { edgeAndShadow, reducedHitTint } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { LINES, bigDeathBoxL } from '../../../../src/world/bodies/big/index';
+import { BODIES, LINES, TOPS, WAITING, bigDeathBoxL, bigTopL } from '../../../../src/world/bodies/big/index';
 import { partKeys } from '../../../../src/world/bodies/big/plan';
 import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardPainter } from '../../../../src/world/bodies/big/standard';
 import { partReach } from '../../../../src/world/bodies/big/top';
@@ -51,6 +51,22 @@ describe('the Warchief\'s standard: a part of the boss with a painter of its own
     // red control: the boss's own line is another form
     expect(partKeys(WARCHIEF_PART).form).not.toBe(keys.form);
   });
+
+  // The pack la1 of the T49 trial (06dea629, Dec 5, 2026) holds its part: it is the game's, and it waits no more.
+  it('is the game\'s: the pack on disk holds every frame of its part, its line is one of BODIES and of TOPS, and it does not wait', () => {
+    const line = LINES.filter((l) => l.look === keys.look && l.form === keys.form);
+    expect(line).toHaveLength(1);
+    expect((JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs).toContain(line[0]!.pack);
+    const held = new Set(Object.keys((JSON.parse(readFileSync(join(ROOT, 'public/assets', line[0]!.pack, 'pack.json'), 'utf8')) as { frames: Record<string, unknown> }).frames));
+    const part = (JSON.parse(readFileSync(join(ROOT, 'assets-src', P, 'part.json'), 'utf8')) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`);
+    expect(part.length).toBeGreaterThan(0);
+    expect(part.filter((f) => !held.has(f))).toEqual([]);
+    expect(WAITING.some((w) => w.look === keys.look && w.form === keys.form)).toBe(false);
+    expect(BODIES.filter((l) => l.look === keys.look && l.form === keys.form)).toHaveLength(1);
+    expect(TOPS.filter((t) => t.look === keys.look && t.form === keys.form)).toHaveLength(1);
+    // it stands as painted, by no squash and no lean: the top of its keys
+    expect(bigTopL(keys.look, keys.form)).toBe(partReach(P).topL);
+  }, 120_000);
 
   it('is painted at the Warchief\'s own scale: the same pixels a length as his body\'s part', () => {
     const size = (part: string) => (JSON.parse(readFileSync(join(ROOT, 'assets-src', part, 'part.json'), 'utf8')) as { size: { px: number; L: number } }).size;
