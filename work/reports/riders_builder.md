@@ -3,6 +3,155 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AN: THE CAMPAIGN OF LAND 1 ON THE T52 DATA, AND THE BOMBARDIER OF LA1.5 (Dec 6, 2026, 1:45 PM MT); the T53 hand-in
+
+### 1. The campaign of land 1 from its start (the lead's order of 8:28 AM and 9:37 AM)
+
+MEASURED: `GIT_NO_LAZY_FETCH=1 node bots/campaign.mjs --out out/work/bots/campaign/land1.md`, 9:37:33 AM to 1:00:01 PM
+(12,148 s; the command's own word: "The campaign in 12145.1 s of wall time, 4 side by side"), exit 0, on
+b61a879d07b5063f63e3ee02e9563bcb8353e4dc (tree 4b109bb0…), data set
+de035cc18080cfb57d9adc65008cc0a5c0430f35b69ea288c248c359568ff364. It rode alone, by my notes of the stretch: beside it I
+read files, wrote scratch files under /tmp and sent mail; no test, no other ride and no build. It took 3 h 22 min
+where I forecast about 2.5 h: 29 attempts were ridden, the lord's three at about 12 minutes each.
+
+STATED (the lead's mails of 9:37 AM, 9:55 AM and 11:16 AM, not run by me): no cure of T52's second head touches a
+rule or the data, and the landed tree 7e5612b0 differs from the tested one by work/PICKS.md alone; so these rides
+stand for the landed tree. The data set word is de035cc18080…; I read it again on the merged head (section 4).
+
+The whole table and the record of every ride lie under out/work/bots/campaign/ (land1.md, campaign.json) and are
+never committed; the rows below are theirs. The rider is the expected rider with the ranks his banked gold buys, in
+the wide window, cap row computer, 20 rides an attempt; attempt k rides the k-th run of 20 seeds. A death "in" a
+fight is one with that fight begun and the wave clock standing at the fight's own second (the clock stands still in
+a fight); "after" is a death with that fight the last begun and the clock past it.
+
+| Level | Gold on arrival | Ranks on arrival | First attempt | The model, corrected copy | Word | Clears of each attempt, of 20 | Deaths of the first attempt: before fight 1; then for each fight, in it and after it |
+|---|---|---|---|---|---|---|---|
+| LA1.1 | 0 | 0 | 95% (19 of 20 rides, 95% 76.4 to 99.1) | 100% | met | 19, 19 | before: 1; Giant S: 0 in, 0 after; Breaker: 0 in, 0 after |
+| LA1.2 | 1205 | 4 | 100% (20 of 20 rides, 95% 83.9 to 100) | 100% | met | 20 | before: 0; Giant F: 0 in, 0 after; Marksman: 0 in, 0 after |
+| LA1.3 | 2380 | 7 | 95% (19 of 20 rides, 95% 76.4 to 99.1) | 100%; the plan's file: 98% | met | 19, 20 | before: 0; Breaker: 0 in, 1 after; Runner: 0 in, 0 after; Bombardier: 0 in, 0 after |
+| LA1.4 | 3858 | 10 | 100% (20 of 20 rides, 95% 83.9 to 100) | 100% | met | 20 | before: 0; Marksman: 0 in, 0 after; Giant C: 0 in, 0 after; Skylord: 0 in, 0 after |
+| LA1.5 | 5231 | 10 | 35% (7 of 20 rides, 95% 18.1 to 56.7) | 88% | reported beside the land mean | 7, 13, 13, 10, 19 | before: 1; Bombardier: 9 in, 3 after; Skylord: 0 in, 0 after; Breaker+: 0 in, 0 after |
+| LA1.6 | 6803 | 11 | 70% (14 of 20 rides, 95% 48.1 to 85.5) | 82%; the plan's file: 95% | reported beside the land mean | 14, 14, 16 | before: 3; Runner: 0 in, 2 after; Marksman+: 1 in, 0 after; Warlord: 0 in, 0 after |
+| LA1.7 | 8139 | 11 | 85% (17 of 20 rides, 95% 64.0 to 94.8) | 92% | reported beside the land mean | 17, 18 | before: 0; Skylord+: 1 in, 1 after; Runner+: 0 in, 0 after; Bombardier+: 1 in, 0 after |
+| LA1.8 | 9467 | 11 | 60% (12 of 20 rides, 95% 38.7 to 78.1) | 75% | reported beside the land mean | 12, 12, 14, 13 | before: 1; Warlord: 1 in, 3 after; Breaker+: 1 in, 0 after; Marksman+: 2 in, 0 after |
+| LA1.9 | 11040 | 12 | 45% (9 of 20 rides, 95% 25.8 to 65.8) | 80% | reported beside the land mean | 9, 9, 11, 8, 8, 13 | before: 5; Bombardier+: 2 in, 4 after; Skylord+: 0 in, 0 after; Warlord+: 0 in, 0 after |
+| LA1.10 | 12582 | 13 | 75% (15 of 20 rides, 95% 53.1 to 88.8) | 42% | not met | 15, 15, 15 | before: 0; Warlord+: 5 in, 0 after; Breaker+: 0 in, 0 after; the lord: 0 in, 0 after |
+
+- Levels 5 to 9, first attempts together: 59% (59 of 100 rides, 95% 49.2 to 68.1); the plan: 55 to 85% for the land
+  mean (game-plan/BALANCE.md l.47): met. The single levels lie far apart: LA1.5 35%, LA1.9 45%, LA1.7 85%.
+- The lord's level LA1.10, first attempt: 75% (15 of 20, 95% 53.1 to 88.8); the plan: 25 to 50% (l.48); the model's
+  corrected copy: 42%. NOT MET, from above: the lord's level is easier for this rider than LA1.5, LA1.8 and LA1.9.
+  All 5 deaths of the first attempt fall in its first fight (the Warlord in the stronger form); none of the 15 who
+  came to the lord died to him.
+- Gold banked after LA1.10: 14,497; the model's corrected copy 15,584, the plan's file 16,029. Ranks on arrival at
+  the lord: 13.
+- THE SHAPE OF THE WHOLE LAND: a ride that is through the first fight of a level and the stretch after it almost
+  always clears. Of the 48 deaths of the ten first attempts 11 fall before the first fight, 18 in it, 14 after it and
+  before the second, 2 in the second, 3 in the third (LA1.7 1, LA1.8 2).
+- I pull no lever and mend nothing in the rider: a level that clears seldom is a finding (the lead's standing word).
+
+### 2. LA1.5 and the Bombardier (the lead's question of 9:59 AM)
+
+The level's fights: the Bombardier at 210 s, the Skylord at 420 s, the Breaker in the stronger form at 600 s.
+
+| Rider | Rides | Clear | Die before the Bombardier | Die IN the Bombardier's fight | Die after it, before the Skylord | Die later |
+|---|---|---|---|---|---|---|
+| none (no ranks), seeds 0 to 19 | 20 | 2 (seeds 1 and 7) | 1 | 16 (80%) | 1 | 0 |
+| expected, 10 ranks, seeds 0 to 19 (the campaign's first attempt) | 20 | 7 | 1 | 9 (45%) | 3 | 0 |
+| expected, 10 ranks, seeds 0 to 99 (attempts 1 to 4 and the probe x2) | 100 | 57 | 5 | 23 (23%) | 15 | 0 |
+| expected, 11 ranks (damage 2), seeds 0 to 19 and 80 to 99 (the probe x1 and attempt 5) | 40 | 31 | 1 | 6 (15%) | 2 | 0 |
+| all (every rank), seeds 0 to 19 | 20 | 20 | 0 | 0 | 0 | 0 |
+
+- THE ANSWER. Rider none: 16 of 20 die in the Bombardier's fight, 2 of 20 clear; the four judged rides of the boss
+  roles builder (seed 20261202) fall as these do. The expected rider: he passes it in 10 of his first 20 rides and
+  clears in 7; over 100 rides with the same 10 ranks he clears 57 and dies in that fight in 23. Rider all: none dies
+  there (he beats the Bombardier in 12.6 to 81.0 s) and all 20 clear. No ride of any rider dies in the Skylord's fight
+  or after it (the 180 rides of the table above): the Bombardier's fight and the stretch after it, before the Skylord,
+  hold 63 of the 70 deaths; the other 7 fall before the Bombardier comes.
+- WHAT KILLS IN IT (rider none, the 16 deaths in the fight, the fight never won, death 28.2 to 107.7 s into it):
+  of the health taken in the fight the Powder-Badger's Powder Ring takes 68% (39 hits), his Keg Lob 18% (10 hits),
+  his Fuse Roll 10% (11 hits), the contact of Boar Raiders 4%. The rider came to the fight with 0.29 to 1.0 of his
+  health and 3 to 4 weapons. UNKNOWN: whether a player can ride out of the Powder Ring where this rider does not; I
+  did not read the rider's answer to that attack, and I mend nothing in him (a finding, not a cure).
+- ONE RANK AND THE SEEDS, apart (probes x1 and x2, by the campaign's own share command):
+  seeds 0 to 19 with 10 ranks 7 of 20, with 11 ranks (the second rank of damage) 12 of 20; seeds 80 to 99 with 10
+  ranks 14 of 20, with 11 ranks 19 of 20. The one rank of damage is worth 5 rides of 20 on both runs of seeds, and
+  the run of seeds is worth 7 at equal ranks. So the 35% of the first attempt is a low draw of a level that this
+  rider clears at about 57% with 10 ranks (57 of 100, 95% 47.2 to 66.3); the model's corrected copy says 88%.
+  A table of 20 rides on this level cannot tell 35% from 65%; the campaign's five attempts read 7, 13, 13, 10, 19.
+- FOR THE CAPTURE BUILDER: the first rider and seed of my table that reaches the Skylord's fight and lives through
+  it is rider all, seed 0 (clear at step 41,938); it is stored as replays/la1-5-all-seed-0.json (section 3).
+
+Labels of this section. MEASURED: the rows of the campaign (attempts 1 to 5). STATED (my own probes, held by no
+test): the rows of none and all (scratch /tmp/t52/la15.mjs and la15b.mjs on b61a879d, wide window, cap row computer,
+1:00:10 to 1:12:33 PM), x1 (`node bots/campaign.mjs --play LA1.5 --attempt 0 --banked 6748.1068125 --part i/3`,
+1:14:14 to 1:21:27 PM) and x2 (`--play LA1.5 --attempt 4 --banked 6686.357625 --rode-before --part i/3`, 1:21:27 to
+1:28:51 PM), both on 01d8868c; they rode beside B of section 3 (none of them has a time limit). MEASURED 1:31 PM by
+bots/riders.ts's own `expectedRanks` over the campaign's record: the banks of attempts 1 to 4 (5,231 to 6,686) buy
+10 ranks, one of each kind; the bank of attempt 5 (6,748) buys 11, the second of damage; the Revive is owned in none.
+
+### 3. The T53 hand-in: what the one sha holds
+
+The sha is this commit; its parent is the merge 01d8868c5f9b2262bc86a81eacf6c4eb5714e8db, whose parents are my T53
+work c8ff71dfdb8a9d35801f32632ce5e80ee5351d9a and main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (a merge, no rebase,
+no force; the one conflict was this report, kept whole from both sides). Against main it holds:
+
+- bots/stand-ride.ts, bots/stand.mjs, tests/bots/stand-ride.test.ts: the table of the knight who stands still or
+  circles from the level's first second (c8ff71df; the entry RIDERS-AL below and the lead's ruling of 8:28 AM). It is
+  the table the lead asks again when addendum 042 is on a head; 042 is on no head of mine, so it is not run here.
+- replays/la1-5-all-seed-0.json and its line of replays/README.md: the FIFTH stored ride, level LA1.5, rider all,
+  seed 0, 41,938 steps, 138 checkpoints, clear at tick 40906, 279,738 characters (under the 2 MB of the rule). It is
+  the ride the capture builder measured at 10:09 AM (one block of the Skylord raised at step 28517 and ended at step
+  28698: STATED, his mail). Made by bots/record.ts through `node bots/run.mjs --record replays`, as the four are.
+- The four stored rides of LA1.1 written anew by the same command: their build label moves to 01d8868c5 and nothing
+  else of them moves (steps and ends equal to b61a879d's: 41,266 clear at 40497; 39,142 clear at 38212; 13,039 death
+  at 12799; 14,652 death at 13612).
+- This report. bots/out/LA1.1.md is NOT made anew: the data set did not move (tests/bots/table-data.test.ts holds it).
+
+src/data/MANIFEST.json does NOT move by my work (MEASURED: `git diff 7e5612b0 HEAD --name-only -- src/data` prints
+nothing). The data set word of the merged head is de035cc18080cfb57d9adc65008cc0a5c0430f35b69ea288c248c359568ff364
+(MEASURED: the record command printed it for each of the five rides on 01d8868c).
+
+### 4. MEASURED on the merged head, by my clock (Mountain Time)
+
+- B, the record, 1:13:29 to 1:20:12 PM (403 s): `GIT_NO_LAZY_FETCH=1 node bots/run.mjs --record replays` on 01d8868c,
+  exit 0, "5 of 5 replays recorded into replays/". 1:20:12 to 1:35:10 PM (898 s): `node tools/replay.mjs --twice
+  --all-rates --json /tmp/t53/rp.json` on the five files, exit 0, "PASS  5 of 5 replays equal at every checkpoint and
+  at the end, and at 30, 60, 120 pictures a second". B rode beside the probes x1 and x2 of section 2 (three cores of
+  theirs, one of its own) until 1:28:51 PM: it has no time limit and its figures are steps and ends, not seconds; the
+  two times above are longer for it and say nothing of the code.
+- The tests, ALONE, 1:35:22 to 1:44:46 PM (564 s): `NO_COLOR=1 npx vitest run tests/bots
+  tests/capture/players-ride.test.ts tests/sim/cards/outside-rides.test.ts tests/sim/integration/stored-rides.test.ts`
+  with the five rides and the README of this commit in the tree: exit 0, 31 files passed of 31, 434 tests passed of
+  434 (tests/bots/stand-ride.test.ts 10, replays.test.ts 12, table-data.test.ts 2, outside-rides 45, stored-rides 2,
+  players-ride 27 in 560 s, which plays every stored ride and has one more to play). No expect was changed.
+- 1:44:46 to 1:44:57 PM: `npx tsc --noEmit -p .`, exit 0, no line.
+- 1:44:57 to 1:45:17 PM: `npm run build`, exit 0: "dist/replays/ holds 5 replays, 1030892 bytes", "paths in
+  dist/index.html that are not relative: 0", "outside addresses in dist/: 0 that could be loaded".
+- 1:45 PM: `git diff 7e5612b0 HEAD --name-only -- src/data` prints no line.
+- Disk, 1:40 PM: 4,873 MB free of 25,189. The fetch of main was by its full sha with 4.88 GB free.
+
+One thing ran beside the tests: at 1:40 PM I read `df` and sent the lead one mail (his question of 1:38 PM). No ride,
+no build, no git call.
+
+### NOT RUN on this sha, by name
+
+- The whole `npm test` (the lead's rule: no owner runs it before handing in).
+- `node bots/run.mjs --check`, `node bots/levels.mjs` and the held levels; bots/out/levels.md and held.md are the
+  capture builder's.
+- The table of LA1.1 (`node bots/run.mjs --level LA1.1 --seeds 20`): not made anew, the data set stands.
+- The campaign on the merged head: it was ridden on b61a879d (section 1, and why it stands for the landed tree).
+- The full table of the standing knight (320 rides), and it on addendum 042: owed when the lead names the head.
+- The page check and the gate records (not mine; the lead names 10 FAIL of the page check as known on main).
+- My disk pick stands (the pictures and films of assets-src are out of my working tree by the sparse list); a whole
+  `npm test` or a gate record needs it undone first.
+
+### NOT DONE, carried
+
+- run.mjs's table for a level with no cell of the model (readModelOutput throws, bots/plan.ts l.269).
+- tests/bots/campaign.test.ts, "rides a share of an attempt…", stands on the fate of one ride.
+- Whether a player can ride out of the Powder Ring (section 2): UNKNOWN.
+
 ## RIDERS-AM: A AND B ANEW ON T52'S JOINED HEAD (Dec 6, 2026, 9:37 AM MT): the table of LA1.1 and the four stored rides on the new data set
 
 The head: trial/t52 = 797e71729274bd59c1f731250efa93e05b2f2d06, tree 810cb2678973854ca7ef8126934790d49d2be636
@@ -78,6 +227,7 @@ names its data set and is refused on another.
 - The whole `npm test`; `node bots/run.mjs --check`; `node bots/levels.mjs` and its held table (the capture
   builder's); the campaign of land 1 (next, alone, on the head the lead names); bots/stand.mjs on this head (it lives
   on agent/riders-t53, c8ff71df, for T53).
+
 ## RIDERS-AL: THE KNIGHT WHO NEVER MOVES, land 1 level 1, four windows, twenty seeds (the lead's order of 7:54 AM; Dec 6, 2026, 8:27 AM MT)
 
 No number of the game moves by this, and no file of the repo but this report. Every figure is of a scratch of my
