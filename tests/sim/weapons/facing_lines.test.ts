@@ -5,7 +5,7 @@
 //   - THE FROST LINE'S BREATH (mutation.ts, `frost`: the sector's `dir` is facingAngle; game-plan/
 //     BALANCE-build.md, the Frost line's stages): the cone opens on the direction last ridden. Its shape points
 //     that way; a body ahead of him on that direction takes the stage's Chill, a body behind him takes none.
-//   - THE STORM LINE'S GALLOP (mutation.ts, `storm`: forward travel is along facingDir): a gallop along the
+//   - THE STORM LINE'S GALLOP (mutation.ts, `storm`: forward travel is along wayForward): a gallop along the
 //     direction last ridden arms the Static Charge on any direction, along the height and aslant as along the
 //     width: the bodies in the spark radius take Shock. A knight who stands lays none.
 // RED on main's src (the two files of the facing, frame.ts and mutation.ts, as main 054cb0ea holds them): there

@@ -1,0 +1,131 @@
+{
+ "made": "python3 assets-src/rider/closer-built-sheet.py",
+ "cutPxPerL": {
+  "today": 98.534446,
+  "closer": 131.379261
+ },
+ "sheetOfThePack": {
+  "today": [
+   [
+    2048,
+    1608
+   ]
+  ],
+  "closer": [
+   [
+    2048,
+    1804
+   ]
+  ]
+ },
+ "windows": {
+  "wide": {
+   "name": "wide screen",
+   "window": [
+    1920,
+    1080
+   ],
+   "step": 1900,
+   "tick": 1840,
+   "drawnPxPerL": 106.56397613266097,
+   "timesTheCut": {
+    "today": 1.0814895750533875,
+    "closer": 0.811117183347994
+   },
+   "cut": [
+    852,
+    450,
+    1065,
+    631
+   ],
+   "pixelsThatDifferInside": 12704,
+   "pixelsThatDifferOutsideTheBand": 48,
+   "meanStep": {
+    "today": 9.468505415793151,
+    "closer": 10.376100628930818
+   }
+  },
+  "ipad": {
+   "name": "iPad",
+   "window": [
+    2048,
+    1536
+   ],
+   "step": 1900,
+   "tick": 1271,
+   "drawnPxPerL": 131.377673553265,
+   "timesTheCut": {
+    "today": 1.3333172193738725,
+    "closer": 0.9999879170675574
+   },
+   "cut": [
+    890,
+    665,
+    1153,
+    888
+   ],
+   "pixelsThatDifferInside": 20958,
+   "pixelsThatDifferOutsideTheBand": 105,
+   "meanStep": {
+    "today": 8.325413199459001,
+    "closer": 9.185558650253306
+   }
+  },
+  "phoneUpright": {
+   "name": "upright phone",
+   "window": [
+    1179,
+    2556
+   ],
+   "step": 1900,
+   "tick": 1261,
+   "drawnPxPerL": 128.58777552565698,
+   "timesTheCut": {
+    "today": 1.3050032830717593,
+    "closer": 0.9787524647870942
+   },
+   "cut": [
+    459,
+    1040,
+    716,
+    1259
+   ],
+   "pixelsThatDifferInside": 19493,
+   "pixelsThatDifferOutsideTheBand": 5,
+   "meanStep": {
+    "today": 8.097760775038227,
+    "closer": 8.902926103784402
+   }
+  },
+  "phoneSideways": {
+   "name": "sideways phone",
+   "window": [
+    2556,
+    1179
+   ],
+   "step": 1900,
+   "tick": 1204,
+   "drawnPxPerL": 128.5889180288674,
+   "timesTheCut": {
+    "today": 1.3050148780343007,
+    "closer": 0.9787611610090224
+   },
+   "cut": [
+    1147,
+    476,
+    1404,
+    694
+   ],
+   "pixelsThatDifferInside": 19194,
+   "pixelsThatDifferOutsideTheBand": 27,
+   "meanStep": {
+    "today": 8.565548195084487,
+    "closer": 9.329634096582183
+   }
+  }
+ },
+ "sheet": {
+  "file": "proof/Dusk Knight - The knight at the start of the level's view, the pack of main beside the closer cut built, the game's own stills of the four windows at 100 and 300 percent - 2182x2955.jpg",
+  "bytes": 1995367
+ }
+}

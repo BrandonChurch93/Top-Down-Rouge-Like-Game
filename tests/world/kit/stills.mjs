@@ -89,7 +89,11 @@ const LAY = LAY_AT < 0 ? null : JSON.parse(readFileSync(at(process.argv[LAY_AT +
 // `--windows <name>[,<name>...]`: of the four judged windows, those alone (the names of config/showcase.json).
 const WINDOWS_AT = process.argv.indexOf('--windows');
 const WINDOWS = WINDOWS_AT < 0 ? null : process.argv[WINDOWS_AT + 1].split(',');
-const FLAGS = ['--wordless', '--whole', '--without', '--as', '--line-of', '--trial', '--window', '--only-window', '--out', '--text', '--lay', '--windows'];
+// `--source`: the page is served from the source as it stands (as `--lay` and `--whole` serve it), so that no build
+// is asked for and none is read: a test that measures the painted still (tests/world/kit/ui_kit.lay.test.ts, KIT 53)
+// asks it, and may ask `--wordless` with it for the same still with no letter drawn.
+const SOURCE = process.argv.includes('--source');
+const FLAGS = ['--source', '--wordless', '--whole', '--without', '--as', '--line-of', '--trial', '--window', '--only-window', '--out', '--text', '--lay', '--windows'];
 const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1) && !(TRIAL !== null && i === TRIAL_AT - 1) && !(WINDOW !== null && i === WINDOW_AT - 1) && !(OUT_ASKED !== null && i === OUT_AT - 1) && !(TEXT_AT >= 0 && i === TEXT_AT - 1) && !(LAY !== null && i === LAY_AT - 1) && !(WINDOWS !== null && i === WINDOWS_AT - 1));
 const only = new Map();
 for (const a of asked) { const [screen, moment] = a.split('/'); if (moment !== undefined) only.set(screen, [...(only.get(screen) ?? []), moment]); }
@@ -98,7 +102,7 @@ const judged = ONLY_WINDOW ? {} : windowsOf(config());
 if (WINDOWS !== null) for (const name of WINDOWS) if (judged[name] === undefined) throw new Error(`--windows names ${name}, no judged window of the config`);
 const windows = { ...(WINDOWS === null ? judged : Object.fromEntries(Object.entries(judged).filter(([name]) => WINDOWS.includes(name)))), ...(WINDOW === null ? {} : { [`${WINDOW[0]}x${WINDOW[1]}`]: { width: WINDOW[0], height: WINDOW[1], unnamed: true } }) };
 const OUT = OUT_ASKED !== null ? OUT_ASKED : LAY !== null ? 'out/work/stills/kit-lay' : AS !== null ? (LINE_OF !== null ? 'out/work/stills/kit-as-line' : 'out/work/stills/kit-as') : WITHOUT !== null ? 'out/work/stills/kit-without' : WHOLE !== null ? 'out/work/stills/kit-whole' : WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
-const FROM_SOURCE = WHOLE !== null || WITHOUT !== null || AS !== null || LAY !== null;
+const FROM_SOURCE = SOURCE || WHOLE !== null || WITHOUT !== null || AS !== null || LAY !== null;
 
 // The kit's files, as the register names them: a still is drawn only after the page has been answered for
 // every one (the painter loads them after its first use, each on its own, and draws a part's stand-in until
@@ -113,6 +117,9 @@ if (TRIAL !== null) for (const [name, row] of Object.entries(TRIAL)) {
 const TRIAL_FILES = new Map(TRIAL === null ? [] : Object.values(TRIAL).map((row) => [`/assets/ui/${row.file}`, row.from]));
 const KINDS = { '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 const kitFiles = new Set([...Object.values(register.parts), ...Object.values(register.fonts)].map((row) => row.file));
+/** The files a window's family is answered for: a part cut for another family (`window` in its row) is never asked
+ *  of this page, and a wait for it is the whole wait at every page (KIT 52: 200 draws before the first still). */
+const kitFilesOf = (family) => new Set([...Object.values(register.parts).filter((row) => row.window === undefined || row.window === family), ...Object.values(register.fonts)].map((row) => row.file));
 const WAIT_MS = 20000;
 const STEP_MS = 100;
 
@@ -248,17 +255,18 @@ try {
       if (kitIn) return;
       kitIn = true;
       let last = null;
+      const mine = kitFilesOf(family);
       for (let waited = 0; waited < WAIT_MS; waited += STEP_MS) {
-        const all = [...kitFiles].every((f) => answered.has(f) || failed.has(f));
+        const all = [...mine].every((f) => answered.has(f) || failed.has(f));
         await p.page.evaluate(() => window.showcase.renderGame());
         const now = await p.page.evaluate(() => window.showcase.gamePng());
         if (all && now === last) break;
         last = all ? now : null;
         await p.page.waitForTimeout(STEP_MS);
       }
-      const lacking = [...kitFiles].filter((f) => !answered.has(f));
-      if (lacking.length > 0) missed.push(`${name}: ${lacking.length} of the kit's ${kitFiles.size} files not answered (${failed.size} failed): ${lacking.slice(0, 5).join(', ')}`);
-      else console.log(`stills: ${name}: the kit's ${kitFiles.size} files answered`);
+      const lacking = [...mine].filter((f) => !answered.has(f));
+      if (lacking.length > 0) missed.push(`${name}: ${lacking.length} of the kit's ${mine.size} files not answered (${failed.size} failed): ${lacking.slice(0, 5).join(', ')}`);
+      else console.log(`stills: ${name}: the kit's ${mine.size} files of the family ${family} answered`);
     };
     await p.page.goto(unnamed === true ? `${site.url}?mode=capture&scene=game` : `${site.url}?mode=capture&window=${encodeURIComponent(name)}&scene=game`, { waitUntil: 'load' });
     await p.page.evaluate(() => window.showcase.ready);

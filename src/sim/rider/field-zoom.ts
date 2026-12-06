@@ -30,12 +30,13 @@
  * WHAT IS KEPT, and only while the value is under 1.00: `field` (the value) and `crowd` (the smoothed count),
  * in the camera's own part. At 1.00 both keys are gone and the rule does nothing more: a level whose start
  * is 1.00 keeps neither from its first tick, and its state is that of a build without this rule, to the bit
- * (the lead's ruling: the rule lands with the start at 1.00 in the data and is proved to move nothing).
+ * (the lead's ruling when the rule landed with the start at 1.00 in the data, proved then to move nothing;
+ * since the landing of T50 the data's start is 0.75, and a ride that carries the row 1.00 is such a level).
  *
  * THE START VALUE AND THE CROWD'S COUNT ARE THE CONTRACT'S (src/sim/contract/state.ts; the lead's order of
  * 1:06 PM MT): fieldZoomStart(start, data) is the row the ride gave (RunStart.fieldZoomStart), else the
- * setting, else 1.00 where the data holds no such setting (the name read guarded there: a data without it
- * has no such rule); makeState lays the view of tick 0 at it. crowdInBase(state, x, y) counts the bodies.
+ * setting `field_zoom_start`, read plainly since the landing of T50 (the data holds it; a row carried that is
+ * no row of `field_zoom_start_choices` throws there); makeState lays the view of tick 0 at it. crowdInBase(state, x, y) counts the bodies.
  * The other six names are read only while the value is under 1.00.
  *
  * NODE AND THE BROWSERS (the lead's word of 12:46 PM MT): the filter's factor is made as the catch-up's is

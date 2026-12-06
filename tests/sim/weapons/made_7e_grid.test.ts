@@ -65,7 +65,7 @@ import type { AnyShape, DataId, Enemy, InputBody, SimEvent, Vec } from '../../..
 import { bodyDef, bodyId } from '../../../src/sim/enemies/index';
 import { burstOf, playOf } from '../../../src/sim/enemies/plunderer';
 import { PICKUP } from '../../../src/sim/field/index';
-import { facingDir, inCircle } from '../../../src/sim/weapons/frame';
+import { wayForward, inCircle } from '../../../src/sim/weapons/frame';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { planWord } from '../../../src/sim/weapons/plan_words';
 import { factsOf } from '../../../src/sim/weapons/recipes';
@@ -254,10 +254,10 @@ function ride(b: Behaviour, lay: Lay | null, at: number, end: number | null, ste
   const rider = state.rider.pos;
   // The body's health is its own times the rider's full health (the spawn's own scale): a case asks what a control
   // does, not who lives, and no tick of a weapon's row fells such a body; it is made whole before every step besides.
-  // His way forward as the weapons read it (frame.ts, facingDir: the direction last ridden, to the right at a
+  // His way forward as the weapons read it (frame.ts, wayForward: the direction last ridden, to the right at a
   // run's start; GAME-PLAN-systems.md l.92): the body is put ahead of him on it. The side his picture shows is
   // the picture's and is not read to lay the bed.
-  const way = facingDir(state);
+  const way = wayForward(state);
   const near = state.view.w / bed.near;
   const e = put(m, b.body, { x: rider.x + way.x * near, y: rider.y + way.y * near }, state.rider.maxHp);
   if (bed.second) {

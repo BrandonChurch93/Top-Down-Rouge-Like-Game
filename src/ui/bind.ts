@@ -11,6 +11,7 @@ import { xpNeed } from '../sim/cards/xp';
 import { stepHz } from '../sim/contract/ticks';
 import type { RunUi } from './flow';
 import { showItem, shownItem } from './item-art';
+import { hudWaveFiles } from './hud-top';
 import type { LayoutElement, LayoutFile } from './layouts';
 
 /** What a binder is given. `screen` is the screen's id in the composed lists (its folder under src/ui/layouts/; a file's own screen_id is a code of the composing round and is not it). `state` is the run's state, null on a screen of the menus (no run on hand). */
@@ -108,8 +109,9 @@ export function setPips(pips: LayoutElement[], rank: number): void {
 const READY = /^ ready /;
 /** A slot of the build on the HUD, by its name alone (its parts bear the name too, with more after it). */
 const SLOT = /^(weapon|relic) slot \d+$/;
-/** The HUD's own composed files of a live field with no level-up waiting, of every family and Text size: the files that hold the seal's star. */
-const hudFiles = import.meta.glob<LayoutFile>('./layouts/hud/hud_wave_*.json', { import: 'default', eager: true });
+// The HUD's own composed files of a live field with no level-up waiting, of every family and Text size, are the
+// files that hold the seal's star: src/ui/hud-top.ts `hudWaveFiles` (every one under Node; in the built page
+// those the page holds, the window's own among them before a ride: the lead's ruling of Dec 6, 2026, 12:48 AM MT).
 const SEAL = 'level seal';
 const SEAL_STAR = 'level seal star';
 /** Where a seal stands and what it is: two seals are one seal when this is the same. */
@@ -133,7 +135,7 @@ function laySealStar(elements: LayoutElement[], count: LayoutElement): void {
   const list = listOf(elements, count);
   const seal = list?.find((el) => el.name === SEAL);
   if (!list || !seal || list.some((el) => el.name === SEAL_STAR)) return;
-  const stars = Object.values(hudFiles).filter((file) => file.elements.some((el) => el.name === SEAL && sealPlace(el) === sealPlace(seal))).map((file) => file.elements.find((el) => el.name === SEAL_STAR));
+  const stars = hudWaveFiles().filter((file) => file.elements.some((el) => el.name === SEAL && sealPlace(el) === sealPlace(seal))).map((file) => file.elements.find((el) => el.name === SEAL_STAR));
   const [star] = stars;
   if (star === undefined || stars.some((other) => JSON.stringify(other) !== JSON.stringify(star))) return;
   list.splice(list.indexOf(count), 0, structuredClone(star));

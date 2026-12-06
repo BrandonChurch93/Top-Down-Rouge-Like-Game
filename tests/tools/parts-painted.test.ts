@@ -2,7 +2,7 @@
 // and a body counted built is painted by a pack. The packs are read here a second time, by this file's own lines,
 // and not through the script's list; the script's reading is then held to this one.
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -17,7 +17,7 @@ const FILE_LIMIT_MS = 60 * 1000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 // The script is plain .mjs: its shapes are read here as they come.
-const { REGISTER_FILE, PACKS_DIR, PAINTED_KIND, TOUGHER_FORMS, SOURCES_DIR, HELD_FILE, paintedBodies, comparePainted, paintedCommand } = script as any;
+const { REGISTER_FILE, PACKS_DIR, PAINTED_KIND, TOUGHER_FORMS, SOURCES_DIR, HELD_FILE, HELD_UNTIL, paintedBodies, comparePainted, paintedCommand } = script as any;
 
 const root = join(import.meta.dirname, '..', '..');
 type Part = { id: string; kind: string; state: string; gone?: true };
@@ -36,16 +36,25 @@ function paintedHere(): Map<string, string[]> {
       if (l.kind !== PAINTED_KIND || typeof l.look !== 'string') continue;
       if ((TOUGHER_FORMS as string[]).includes(String(l.form))) continue;
       out.set(l.look, [...(out.get(l.look) ?? []), `${pack} ${l.form}`]);
-      if (HELD_FILE && typeof l.part === 'string' && existsSync(join(root, SOURCES_DIR, l.part, HELD_FILE))) heldHere.add(l.look);
+      if (typeof l.part === 'string') {
+        const plan = join(root, SOURCES_DIR, l.part, HELD_FILE);
+        if (!existsSync(plan)) continue;
+        prepared.add(l.look);
+        if (!JSON.parse(readFileSync(plan, 'utf8'))[HELD_UNTIL]) heldHere.add(l.look);
+      }
     }
   }
   return out;
 }
 /**
- * The painted bodies another owner's test holds a stand-in (tests/world/bodies/big/prepared.test.ts l.119, the
- * giants' painter's: every giant whose folder carries the file HELD_FILE). They are left as they stand and named.
+ * The painted bodies another owner's test holds a stand-in (tests/world/bodies/big/prepared.test.ts l.119 to l.122,
+ * the giants' painter's): a giant whose folder carries the file HELD_FILE and whose file has no word HELD_UNTIL yet.
+ * They are left as they stand and named. A giant whose file carries the word is that test's "a stand-in or built"
+ * (l.121: "stand-in until a pack paints it, built after"): a pack paints it, so it is free and is counted built.
  */
 const heldHere = new Set<string>();
+/** The painted bodies whose folder carries a HELD_FILE at all, held or free. */
+const prepared = new Set<string>();
 const painted = paintedHere();
 const ids = [...painted.keys()].sort();
 const free = ids.filter((id) => !heldHere.has(id));
@@ -76,6 +85,38 @@ describe('the parts register and the committed packs', () => {
     expect(standIn, `painted in a pack and counted a stand-in. Run: ${paintedCommand(standIn)}`).toEqual([]);
     // what is held is held whole: a held body moved here would turn its owner's test red
     expect(held.filter((id) => bodies.get(id)?.state !== 'stand-in')).toEqual([]);
+  });
+
+  it('holds no painted giant a stand-in once its folder says its part stands', () => {
+    // The other owner's line is read here by its own words, so that a change of it is red here and not silent.
+    const theirs = readFileSync(join(root, 'tests/world/bodies/big/prepared.test.ts'), 'utf8');
+    expect(theirs).toContain(`if (plan.${HELD_UNTIL}) expect(['stand-in', 'built']`);
+    expect(theirs).toContain(`else expect(row!.state, \`\${plan.id}: a prepared body no key is cut of is still a stand-in\`).toBe('stand-in');`);
+    expect(prepared.size).toBeGreaterThan(0);
+    const stands = [...prepared].filter((id) => !heldHere.has(id)).sort();
+    expect(stands.filter((id) => bodies.get(id)?.state !== 'built'), 'a giant a pack paints, its part standing, counted a stand-in').toEqual([]);
+  });
+
+  it('the script holds a painted body whose folder\'s file has no such word, and frees the one whose file has it', () => {
+    // No giant of today's tree is painted before its part stands: the held side is proven on a tree made here.
+    const dir = mkdtempSync(join(tmpdir(), 'parts-held-'));
+    try {
+      const looks = ['waiting', 'standing', 'plain'].map((name) => ({ kind: PAINTED_KIND, look: `enemy_${name}`, form: 'giant', part: `body-${name}` }));
+      mkdirSync(join(dir, PACKS_DIR, 'one'), { recursive: true });
+      writeFileSync(join(dir, PACKS_DIR, 'one', 'pack.json'), JSON.stringify({ looks }));
+      for (const [name, plan] of [['waiting', { state: 'in takes' }], ['standing', { state: 'its part stands', [HELD_UNTIL]: { keys: looks.length } }]] as const) {
+        mkdirSync(join(dir, SOURCES_DIR, `body-${name}`), { recursive: true });
+        writeFileSync(join(dir, SOURCES_DIR, `body-${name}`, HELD_FILE), JSON.stringify(plan));
+      }
+      const byScript = paintedBodies(dir) as { id: string; held: boolean }[];
+      expect(byScript.map((b) => [b.id, b.held])).toEqual([['enemy_plain', false], ['enemy_standing', false], ['enemy_waiting', true]]);
+      const all = { parts: byScript.map((b) => ({ id: b.id, kind: 'body', state: 'stand-in' })) };
+      const c = comparePainted(all, byScript);
+      expect(c.held).toEqual(['enemy_waiting']);
+      expect(c.standIn).toEqual(['enemy_plain', 'enemy_standing']);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('counts no body built that no pack paints', () => {

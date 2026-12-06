@@ -67,6 +67,14 @@ interface Line {
  * Dec 5, 2026, 8:05 PM MT; tests/sim/enemies/elites/lane-chevrons.test.ts): the same rectangle, another word.
  */
 const PRINTS: Record<LaneForm, NonNullable<Hazard['mark']>['kind']> = { shot: 'boltLine', rush: 'lane', lash: 'chevrons', strip: 'fissure' };
+/**
+ * The rush cards whose Tell gives the lane the code of the plan's way A, and so the lash's word (ENEMIES-elites.md
+ * l.109, "Three separate Charge lanes FX6-2"; l.440, "Single long crimson Charge lane FX6-2"; the lead's order
+ * of Dec 6, 2026, 3:04 AM MT: "where the plan's line gives the card FX6-2 it prints 'chevrons' as the
+ * Houndmaster's lash does"). tests/sim/enemies/elites/lane-chevrons.test.ts holds that these are all of them.
+ */
+const WAY_A_RUSHES: readonly string[] = ['Triple Briar Lunge, Alpha Dire Wolf', 'Glamour Spear-Vault, Huntsman of the Glade'];
+const printOf = (heading: string, form: LaneForm): NonNullable<Hazard['mark']>['kind'] => (form === 'rush' && WAY_A_RUSHES.includes(heading) ? PRINTS.lash : PRINTS[form]);
 
 /** The places a rider may stand for a card to begin, of the card's own numbers. */
 function riderSpots(heading: string): Vec[] {
@@ -246,7 +254,7 @@ describe('the elites\' lanes reach their length and no farther, and nothing behi
         expect(l.caps.live, `${what}: the ends while it hurts`).toEqual({ far: l.form === 'shot', behind: l.form === 'shot' });
         // Each prints its card's own footprint apart from the shape that hurts: the mark as the tell drew it,
         // from the tick the tell began, and it stands as laid while the shape that hurts moves (open floor).
-        expect(l.marked, `${what}: Hazard.mark`).toBe(PRINTS[l.form]);
+        expect(l.marked, `${what}: Hazard.mark`).toBe(printOf(card.heading, l.form));
         // A shot prints the ground its disk sweeps, the very shape of its tell. A lane, a lash and a strip
         // print the card's rectangle as the contract's box, and that rectangle is the very shape they are told
         // with (BUILD-36; row O785: no stand-in inside it). So every mark is printed as it was laid.

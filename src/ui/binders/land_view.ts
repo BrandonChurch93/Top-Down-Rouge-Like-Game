@@ -20,6 +20,9 @@ import { walleted } from './g2/wallet';
 
 export const screens = ['land_view'] as const;
 
+/** The words of the lock line, shown in START's place on a locked level (game-plan/SCREENS-menus.md l.581). */
+export const LOCK = 'menu.land.level_lock';
+
 /**
  * The level the panel shows. PICK (work/PHASE-1-MAP.md 6.1, "Level Select opens the level panel of LA1 level
  * 1 directly"; src/app/core.ts rides firstRideStart's level from this screen): the level of firstRideStart.
@@ -170,6 +173,15 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
   if (land !== undefined) setVars(elements, 'menu.map.land_name', { land_caps: land.name.toUpperCase() });
   setText(named(elements, 'wallet'), wallet);
   setVars(elements, 'menu.land.level', { level: level.level });
+  // The lock line names the level to win (the lead's rulings of Dec 6, 2026, 2:12, 2:16 and 2:41 AM MT, by the
+  // data builder's mails of 2:40 and 2:44 AM: the blank `level` of `menu.land.level_lock`, game-plan/
+  // GAME-PLAN-text.md l.42, is "THE LEVEL BEFORE THE LOCKED ONE in the same land (locked 5 shows 4), not the
+  // level picked"). Today's words name no blank and are not changed by it (src/ui/words.ts `fill`).
+  // PICK (the rulings say nothing of a land's first level, which the game never locks; a file of the locked
+  // moment laid with no view shows it, the first ride's level): it is named itself, so no brace is left open.
+  // To undo: lay the level after the first ride's on such a file.
+  const order = (land?.levels ?? []).map((l) => l.level);
+  setVars(elements, LOCK, { level: order[order.indexOf(level.level) - 1] ?? level.level });
 
   const featured = featuredKey(level);
   for (const el of each(elements)) {
