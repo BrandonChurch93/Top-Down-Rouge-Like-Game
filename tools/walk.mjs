@@ -32,7 +32,7 @@ import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { call, keepStill, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { distSum } from './lib/dist-sum.mjs';
 import { knownWords } from './lib/replay-run.mjs';
-import { againstPlan, composedCounts, composedScreens, fileHolds, layoutFile, layoutNames, madeUpCounts, madeUpKinds, planScreens, sameAsCounts, stillName, stillsWord, walkSteps, LAYOUTS, NOT_IN_PLAN } from './lib/walk-list.mjs';
+import { againstPlan, composedCounts, composedScreens, fileHolds, layoutFile, sameElements, layoutNames, madeUpCounts, madeUpKinds, planScreens, sameAsCounts, stillName, stillsWord, walkSteps, LAYOUTS, NOT_IN_PLAN } from './lib/walk-list.mjs';
 
 export const OUT = 'out/work/walk';
 const NEEDS = ['openScreen', 'screen', 'layout', 'controls', 'setTextSize', 'gamePng'];
@@ -70,10 +70,10 @@ export function textAsked(word, names) {
  * and `fixed` (what the page said of the screen under the picture); `holds` where its layout file says a list
  * is moved or a control is in focus (tools/lib/walk-list.mjs, FILE_HOLDS), and `sameAs` where its picture equals,
  * byte for byte, an earlier still of its window and text size (the mapper's row O1743).
- * @param {{ window: string, stills: { screen: string, moment: string, textPct: number, file: string, sha256: string, mark?: string, madeUp?: string[], fixed?: boolean | null, holds?: string[], sameAs?: string }[] }[]} results
+ * @param {{ window: string, stills: { screen: string, moment: string, textPct: number, file: string, sha256: string, mark?: string, madeUp?: string[], fixed?: boolean | null, holds?: string[], sameAs?: string, oneLayout?: boolean }[] }[]} results
  */
 export function flatStills(results) {
-  return results.flatMap((r) => r.stills.map((s) => ({ screen: s.screen, window: r.window, still: s.file, moment: s.moment, textPct: s.textPct, sha256: s.sha256, ...(s.mark ? { mark: s.mark } : {}), ...(s.madeUp ? { madeUp: s.madeUp } : {}), ...(s.fixed === undefined ? {} : { fixed: s.fixed }), ...(s.holds?.length ? { holds: s.holds } : {}), ...(s.sameAs ? { sameAs: s.sameAs } : {}) })));
+  return results.flatMap((r) => r.stills.map((s) => ({ screen: s.screen, window: r.window, still: s.file, moment: s.moment, textPct: s.textPct, sha256: s.sha256, ...(s.mark ? { mark: s.mark } : {}), ...(s.madeUp ? { madeUp: s.madeUp } : {}), ...(s.fixed === undefined ? {} : { fixed: s.fixed }), ...(s.holds?.length ? { holds: s.holds } : {}), ...(s.sameAs ? { sameAs: s.sameAs, ...(s.oneLayout ? { oneLayout: true } : {}) } : {}) })));
 }
 
 /** What a caption says of a still's state: its made-up kinds, and whether it stood as a fixed moment. */
@@ -81,7 +81,7 @@ export function stateWords(still) {
   const kinds = still.madeUp ?? [];
   const stood = still.fixed === true ? 'a fixed moment' : still.fixed === false ? 'laid as the game lays it, no run' : 'the page did not say whether fixed';
   const holds = still.holds?.length ? `. Its layout file holds ${still.holds.join(' and ')}` : '';
-  const same = still.sameAs ? `. THE SAME PICTURE, byte for byte, as ${still.sameAs}` : '';
+  const same = still.sameAs ? `. THE SAME PICTURE, byte for byte, as ${still.sameAs}${still.oneLayout ? ' (one layout under two names)' : ''}` : '';
   return `made up: ${kinds.length ? kinds.join('; ') : 'no kind named by its layout file'}. ${stood}${holds}${same}`;
 }
 
@@ -118,6 +118,7 @@ async function walkWindow(browser, baseUrl, window, composed, names, textPcts, o
     result.absent = plan.absent;
     result.empty = plan.empty;
     const seen = new Map();
+    const laidOf = new Map();
     let textNow = null;
     for (const step of plan.steps) {
       const faultsBefore = opened.faults.length;
@@ -134,13 +135,17 @@ async function walkWindow(browser, baseUrl, window, composed, names, textPcts, o
         const controls = await call(opened.page, 'controls');
         const fixed = await fixedNow(opened.page);
         const madeUp = madeUpKinds(layoutFile(step.screen, step.moment, layout.family, step.textPct, names), step.mark === NOT_IN_PLAN);
-        const holds = fileHolds(layoutFile(step.screen, step.moment, layout.family, step.textPct, names));
+        const laid = layoutFile(step.screen, step.moment, layout.family, step.textPct, names);
+        const holds = fileHolds(laid);
         const ms = Number((process.hrtime.bigint() - began) / 1000000n);
         const file = still.file.slice(out.length + 1);
         // Two moments may truly look the same; a walk where many do has a screen that did not draw. Named, not failed.
         const key = `${step.textPct}/${still.sha256}`;
         const sameAs = seen.get(key);
-        result.stills.push({ ...step, file, madeUp, fixed, holds, ...(sameAs === undefined ? {} : { sameAs }), bytes: still.bytes, sha256: still.sha256, controls: controls.length, controlsEnabled: controls.filter((c) => c.enabled).length, ms });
+        // One layout under two names (the two files' elements are equal), or two layouts the page draws alike.
+        const oneLayout = sameAs !== undefined && sameElements(laid, laidOf.get(sameAs));
+        result.stills.push({ ...step, file, madeUp, fixed, holds, ...(sameAs === undefined ? {} : { sameAs, oneLayout }), bytes: still.bytes, sha256: still.sha256, controls: controls.length, controlsEnabled: controls.filter((c) => c.enabled).length, ms });
+        laidOf.set(file, laid);
         if (sameAs !== undefined) result.samePicture.push({ file, as: sameAs }); else seen.set(key, file);
       } catch (e) {
         result.failed.push({ ...step, why: String(e.message ?? e).split('\n')[0] });
@@ -221,7 +226,7 @@ export async function main(a = args()) {
   writeJson(recordFile, walk);
   writeFileSync(at(pageFile), contactSheet(walk));
   console.log(`walk: ${stillsAre}; made-up kinds read from the layout files: ${Object.entries(madeUp.kinds).map(([kind, n]) => `${kind} ${n}`).join(', ')}; none named ${madeUp.none}`);
-  console.log(`walk: ${sameAs.stills} stills equal an earlier still of their window and text size byte for byte; of them the layout file holds ${Object.entries(sameAs.ofThemHolding).map(([kind, n]) => `${kind} in ${n}`).join(', ')}; ${sameAs.nothingOfItsOwn} show nothing of their own, the still or the one it equals holding one (in all stills: ${Object.entries(sameAs.holding).map(([kind, n]) => `${kind} in ${n}`).join(', ')})`);
+  console.log(`walk: ${sameAs.stills} stills equal an earlier still of their window and text size byte for byte; of them the layout file holds ${Object.entries(sameAs.ofThemHolding).map(([kind, n]) => `${kind} in ${n}`).join(', ')}; ${sameAs.oneLayout} are one layout under two names, ${sameAs.nothingOfItsOwn} show nothing of their own (the still or the one it equals holding one), ${sameAs.noCauseRead} with no cause read (in all stills: ${Object.entries(sameAs.holding).map(([kind, n]) => `${kind} in ${n}`).join(', ')})`);
   console.log(`walk: ${pass ? 'PASS' : 'FAIL'}  ${stills} stills of ${new Set(results.flatMap((r) => r.stills.map((s) => s.screen))).size} of the ${counts.screens} composed screens in ${results.length} windows, ${failed} failed; record: ${recordFile}; every still on one page: ${pageFile}`);
   return pass ? 0 : 1;
 }
