@@ -95,7 +95,8 @@ NOTES ON THE TABLE
   round the knight, before it flies in at a foe inside. No dive struck past the wall.
 - The Fireball's blast and the Plague Mire's pools fall on foes; at a foe by the wall their circle overlaps
   the face by a part of its radius (0.37, 1.46 L).
-- The Rime Glaive at Rank 1 passes the face by 0.25 L at its turn; evolved it flies 2.98 L past and returns.
+- The Rime Glaive at Rank 1 passes the face by 0.25 L (bed A alone); evolved it is seen wholly past the
+  face, to 2.98 L (beds B and C). That it comes back from there is its rule (READ), not counted here.
 - The other three walls: not ridden; no weapon reads a side, so the same holds there (STATED).
 - NOT MEASURED: damage lost. Only the Snares can lose any (a jaw laid outside springs on nobody).
 
