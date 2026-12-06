@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "a0fa0532419fb2759a93ebbc584f5fbdfcc9c9759d2bc4a8b1041a31a636b841"
+    "assets-src/ui-kit/kit.json": "de6f4fc5dd084887e43447f97b3dc737722f50216ee85fdaa490676d9cd09b5c"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
@@ -1457,8 +1457,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 277648,
-      "sha256": "74671b7bc004352c45fad457ae1714548abd25245d1ede5463fe09f145fe902f"
+      "bytes": 278072,
+      "sha256": "292f906bca258a99b9b3ac400e53a6aae5122bc0e6e0208f00c91c2ab78931b5"
     },
     {
       "file": "kit/ring.medallion.png",
