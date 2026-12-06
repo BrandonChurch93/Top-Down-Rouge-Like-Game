@@ -36,6 +36,8 @@ import type { LaneWhich } from './lane-lay';
 import { sweepsHanded, sweepsOver } from './sweep-hand';
 import { sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
+import { teethHanded, teethOver } from './teeth-hand';
+import { teethCardOf } from './teeth-lay';
 import { gustSettleReachL, gustSettleStepOf } from '../gust';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -79,6 +81,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // A swept cone's edge by hand (dev/sweep-hand.ts): asked of the lay `sweep` alone, and not with `word` false.
   const swept = asked.lay === 'sweep' && asked.word !== false ? sweepCardOf(asked.sweep ?? 'V1') : null;
   sweepsOver(swept ? swept.turn : null, asked.edge, swept ? { ...(asked.part === true ? { full: swept.full } : {}), reduce: asked.reduce === true } : {});
+  // A lane's teeth by hand (dev/teeth-hand.ts): asked of the lay `teeth` alone, and not with `word` false.
+  teethOver(asked.lay === 'teeth' && asked.word !== false, asked.reduce === true);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;
@@ -166,6 +170,14 @@ const packDev = {
     const hz = settingNumber('sim_step_hz');
     const card = sweepCardOf(which);
     return { name: card.name, hz, tell: Math.max(1, Math.round(card.tellS * hz)), strike: Math.max(1, Math.round(card.strikeS * hz)), turn: card.turn };
+  },
+  /** How many lanes the page handed the painter with the word of the teeth since it began (dev/teeth-hand.ts). */
+  teethHanded,
+  /** Of the lay `teeth` (dev/teeth-lay.ts): the card's name, its gap and breadth in L, the rules' ticks in a second, how many its tell lasts and how many of its strike pass before its rows hurt. */
+  teethCard(): { name: string; gap: number; wide: number; hz: number; tell: number; stamp: number } {
+    const hz = settingNumber('sim_step_hz');
+    const card = teethCardOf();
+    return { name: card.name, gap: card.gap, wide: card.wide, hz, tell: Math.max(1, Math.round(card.tellS * hz)), stamp: Math.round(card.stampS * hz) };
   },
   /** How many second items of a danger mark (R123) reached the page while a view was set. */
   linesSeen,

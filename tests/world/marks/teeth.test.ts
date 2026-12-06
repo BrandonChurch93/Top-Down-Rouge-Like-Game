@@ -15,6 +15,7 @@
 //   - they come up in the lane's order behind the fill: at every share those laid are the first of the row,
 //     none taller than the one before it, and each one's foot stands in the fill laid;
 //   - a tooth with its surround lies inside the lane's paint (never outside the rim's lines);
+//   - no tooth stands on the fill's head: it comes up once the head's line and its surround are past it;
 //   - Reduce Motion: what is laid is what the plain motion lays at the step the share has reached;
 //   - the strike, a shape that is no lane, a word with a part unknown, and a lane no step fits: as without it.
 //
@@ -221,6 +222,29 @@ for (const [name, l] of Object.entries(LANES)) {
       }
       // They do not all come at once: the row grows at more than two of the shares.
       expect(grew).toBeGreaterThan(2);
+    });
+
+    // ADDED Dec 6, 2026, 4:50 AM MT, from the first sheet's close: a tooth just come up stood as a dark speck ON
+    // the head's line (kit/FAULTS.md: visible seam or edge).
+    it('no tooth stands on the fill\'s head: every tooth with its surround lies behind the head\'s line and its surround', () => {
+      const ux = Math.cos(l.way);
+      const uy = Math.sin(l.way);
+      const turnOf = (rot: number): number => Math.abs(Math.cos(rot) * ux + Math.sin(rot) * uy);
+      let read = 0;
+      let behind = 0;
+      for (const t of [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]) {
+        // The head's dark line: the one dark box across the lane that is as long as the pale line and its two surrounds.
+        const lines = laid(row(l, t, undefined)).filter((p) => p.shape === 'box' && isDark(p) && Math.abs(p.sx - (w.pale + w.surround * 2)) < EPS && turnOf(p.rot) > 1 - EPS);
+        if (lines.length !== 1) continue;
+        read++;
+        const rear = (lines[0]!.x - l.x) * ux + (lines[0]!.y - l.y) * uy - lines[0]!.sx / 2;
+        for (const tooth of teeth(l, t).teeth) {
+          behind++;
+          for (const [x, y] of corners(tooth.dark)) expect((x - l.x) * ux + (y - l.y) * uy, `share ${t}`).toBeLessThanOrEqual(rear + EPS);
+        }
+      }
+      expect(read).toBeGreaterThan(3);
+      expect(behind).toBeGreaterThan(3);
     });
 
     it('a tooth with its surround lies inside the lane\'s paint', () => {

@@ -20,6 +20,7 @@ import { laneCardOf, layLane } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
 import { layLord, laySweep, sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
+import { layTeeth, teethCardOf } from './teeth-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -89,7 +90,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -201,7 +202,23 @@ export interface Asked {
   lord?: boolean;
   part?: boolean;
   reduce?: boolean;
+  /**
+   * Of the lay `teeth` alone (dev/teeth-lay.ts: Castellan Vane's V3 Pike Wall, its two rows across the gate
+   * line with nothing else of danger; the rider stands in the gap; `marks` 'tell' at the `share` of its tell
+   * run, or 'live': the tick its rows hurt). `lord` true: the lord stands up the gate line from the gap.
+   * `end` true: the window looks at the far end of the row at the screen's right, where the ring's rim would
+   * be. Read by the page and not the state (dev/teeth-hand.ts): with `word` false the rows are handed as the
+   * game hands them today (the fill alone); `reduce` true, with Reduce Motion's bit.
+   */
+  end?: boolean;
 }
+
+/**
+ * The lay `teeth`, the page's own and no number of the game: how far down the screen from the gap's middle
+ * the rider stands, and how far up the gate line from it the lord's front foot, each a share of the gap; how
+ * far inside a row's far end the window looks with `end`, a share of the window's breadth.
+ */
+const TEETH_LAY = { rider: 0.12, lord: 1.1, end: 0.3 } as const;
 
 /**
  * The lay `sweep`, the page's own and no number of the game: the fan's aim in a wide and in an upright
@@ -458,6 +475,21 @@ export function packState(asked: Asked, aspect: number): PackState {
     // the blade enters at first): the sheet reads the picture there.
     const end = (a: number): { x: number; y: number } => ({ x: apex.x + Math.cos(a) * card.reach, y: apex.y + Math.sin(a) * card.reach });
     return { state, tick, at: [apex, rider, end(aim), end(aim - card.turn * card.full / 2), end(aim + card.turn * card.full / 2)] };
+  } else if (asked.lay === 'teeth') {
+    const card = teethCardOf();
+    // The rider stays where the fixture put him: the gap's middle lies a little up the screen from him.
+    const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
+    const middle = { x: rider.x, y: rider.y - card.gap * TEETH_LAY.rider };
+    const laid = layTeeth(state, data, parseLevelId(state.meta.start.level).land, card, { middle, tick, live: asked.marks === 'live', share: asked.share ?? 0 });
+    if (asked.marks === 'none') state.hazards.length = 0;
+    // The row at the screen's right, and the lord up the gate line from the gap, facing down it.
+    const right = laid.ends[0]!.x > laid.ends[1]!.x ? laid.ends[0]! : laid.ends[1]!;
+    const left = right === laid.ends[0] ? laid.ends[1]! : laid.ends[0]!;
+    if (asked.lord === true) layLord(state, data, { x: middle.x, y: middle.y - card.gap * TEETH_LAY.lord }, Math.PI / 2);
+    state.view.x = asked.end === true ? right.x - v.w * TEETH_LAY.end : middle.x;
+    state.view.y = middle.y;
+    // The gap's middle, the rider's place, the two rows' far ends (the right one first), and the right row's first end.
+    return { state, tick, at: [middle, rider, right, left, { x: middle.x + card.gap / 2, y: middle.y }] };
   } else if (asked.lay === 'trail') {
     const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
     // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.
