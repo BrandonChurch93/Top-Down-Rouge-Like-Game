@@ -6,7 +6,7 @@
 // effects, knight and great bodies, the real rules riding the seed by the page's rider, kept alive. THE FREEZE IS THE
 // RULES' OWN: the rider rides at a Stillwater Phial that lies on the field (dev.ts, rideToPhial), and the tick drawn
 // is `--into` ticks after its touch. Nothing of the run is written.
-//   node src/world/bodies/dev/ice-phial.mjs --seed <seed> [--windows wide,phoneUpright] [--seconds 900] [--from 0] [--least 0] [--nth 0] [--into 12] [--pictures 120] [--scout] [--out out/work/bodies/phial]
+//   node src/world/bodies/dev/ice-phial.mjs --seed <seed> [--windows wide,phoneUpright] [--seconds 900] [--from 0] [--least 0] [--rider round] [--starter <weapon id>] [--nth 0] [--into 12] [--pictures 120] [--scout] [--out out/work/bodies/phial]
 // `--scout`: the ride alone, no picture: the crowd every 20 s and every Phial touched, so that `--from`, `--least` and
 // `--nth` (which touch of the ride) can name the fullest Freeze the ride gives.
 // Of the tick found, in each window:
@@ -36,6 +36,9 @@ const WINDOWS = typeof a.windows === 'string' ? a.windows.split(',') : ['wide', 
 const SECONDS = num(a.seconds, 900), FROM = num(a.from, 0), LEAST = num(a.least, 0), NTH = num(a.nth, 0), INTO = num(a.into, 12), PICTURES = num(a.pictures, 120);
 /** How many pictures of one way are timed before the next way's turn. The page's own, no number of the game. */
 const TURN = 10;
+/** How the page's rider rides while no Phial is ridden at (dev.ts, ride), and the starter weapon (null: the first ride's own). */
+const RIDER = typeof a.rider === 'string' ? a.rider : 'round';
+const STARTER = typeof a.starter === 'string' ? a.starter : null;
 const WAYS = ['game', 'built', 'tint', 'shape'];
 
 const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
@@ -53,7 +56,7 @@ const mid = (list) => sorted(list)[Math.floor(list.length / 2)];
 const round = (n) => Math.round(n * 1000) / 1000;
 const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
 const dirty = spawnSync('git', ['status', '--porcelain', '--', 'src', 'assets-src', 'pipeline/art/pack.mjs'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-const facts = { tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, seed, rider: 'round', keptAlive: true, level: 'the first ride\'s', from: FROM, least: LEAST, nth: NTH, into: INTO, browser: version, drawing, page: 'Vite\'s dev server, not the built site', picturesTimed: PICTURES, windows: {} };
+const facts = { tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, seed, rider: RIDER, starter: STARTER ?? 'the first ride\'s own', keptAlive: true, level: 'the first ride\'s', from: FROM, least: LEAST, nth: NTH, into: INTO, browser: version, drawing, page: 'Vite\'s dev server, not the built site', picturesTimed: PICTURES, windows: {} };
 let failed = false;
 try {
   mkdirSync(at(OUT), { recursive: true });
@@ -78,13 +81,13 @@ try {
     // painters are the game's own lines (load: installBodies), not the page's counted ones (no paint('on'))
     const marks = await page.evaluate(() => { window.bodiesDev.floorOn(); return window.bodiesDev.marksOn(); });
     const game = await page.evaluate(() => window.bodiesDev.gameOn());
-    await page.evaluate(([s, r]) => { window.bodiesDev.ride('round'); window.bodiesDev.startRun(r, s, true); }, [seed, row]);
+    await page.evaluate(([s, r, rd, st]) => { window.bodiesDev.ride(rd); window.bodiesDev.startRun(r, s, true, st); }, [seed, row, RIDER, STARTER]);
     const t0 = process.hrtime.bigint();
     const found = await page.evaluate(([sec, from, least, into, nth]) => window.bodiesDev.rideToPhial(sec, from, least, into, nth), [SECONDS, FROM, LEAST, INTO, NTH]);
-    const w = { width, height, capRow: row, marks, game, rideMs: round(ms(t0)), scout: found.scout, touches: found.touches };
+    const w = { width, height, capRow: row, marks, game, rideMs: round(ms(t0)), scout: found.scout, touches: found.touches, phialsBorn: found.born };
     facts.windows[name] = w;
     console.log(`bodies ice phial: ${name}: the ride (${(w.rideMs / 1000).toFixed(0)} s): crowd in view every 20 s: ${found.scout.map((s) => `${s.s}:${s.inView}/${s.enemies}${s.phials ? `p${s.phials}` : ''}`).join(' ')}`);
-    console.log(`bodies ice phial: ${name}: Phials touched: ${found.touches.map((t) => `tick ${t.tick}: ${t.heldInView} held in view of ${t.inView} (${t.held} held in all)`).join('; ') || 'none'}`);
+    console.log(`bodies ice phial: ${name}: Phials touched: ${found.touches.map((t) => `tick ${t.tick}: ${t.heldInView} held in view of ${t.inView} (${t.held} held in all)`).join('; ') || 'none'}; a Phial more on the field at ticks: ${found.born.join(', ') || 'never'}`);
     if (found.tick === null) { if (!a.scout) { failed = true; console.error(`bodies ice phial: ${name}: the ride touched no Phial number ${NTH} within ${SECONDS} s`); } await context.close(); continue; }
     const heldInView = found.held.filter((h) => h.inView);
     w.tick = found.tick; w.touchedAt = found.touchedAt; w.clockS = found.clockS; w.pxPerL = found.pxPerL; w.enemies = found.enemies; w.inView = found.inView;

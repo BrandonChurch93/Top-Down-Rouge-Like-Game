@@ -984,7 +984,7 @@ function standIn(id: number | null): void { staged = id; }
  */
 const SCOUT_S = 20;
 type HeldBody = { id: number; look: string; form: string; part: string | null; baked: boolean; until: number; px: number; py: number; radiusPx: number; inView: boolean };
-function rideToPhial(seconds: number, fromS: number, least: number, into: number, nth = 0): { tick: number; touchedAt: number; clockS: number; pxPerL: number; enemies: number; inView: number; held: HeldBody[]; scout: { s: number; enemies: number; inView: number; phials: number }[]; touches: { tick: number; held: number; heldInView: number; inView: number }[] } | { tick: null; scout: { s: number; enemies: number; inView: number; phials: number }[]; touches: { tick: number; held: number; heldInView: number; inView: number }[] } {
+function rideToPhial(seconds: number, fromS: number, least: number, into: number, nth = 0): { tick: number; touchedAt: number; clockS: number; pxPerL: number; enemies: number; inView: number; held: HeldBody[]; scout: { s: number; enemies: number; inView: number; phials: number }[]; touches: { tick: number; held: number; heldInView: number; inView: number }[]; born: number[] } | { tick: null; scout: { s: number; enemies: number; inView: number; phials: number }[]; touches: { tick: number; held: number; heldInView: number; inView: number }[]; born: number[] } {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   const until = sim.state.clock.tick + seconds * hz;
@@ -992,6 +992,8 @@ function rideToPhial(seconds: number, fromS: number, least: number, into: number
   const scout: { s: number; enemies: number; inView: number; phials: number }[] = [];
   const touches: { tick: number; held: number; heldInView: number; inView: number }[] = [];
   const count = (st: State): { phials: number; held: number } => ({ phials: st.field.pickups.filter((p) => p.kind === PICKUP.phial).length, held: st.enemies.filter((e) => !e.gone && e.hp > 0 && e.stunUntil > st.clock.tick).length });
+  /** The ticks at which a Phial more lay on the field than the step before. */
+  const born: number[] = [];
   let touched: number | null = null;
   try {
     while (sim.state.clock.tick < until && sim.state.run.end === null) {
@@ -1004,6 +1006,7 @@ function rideToPhial(seconds: number, fromS: number, least: number, into: number
       const live = st.enemies.filter((e) => !e.gone && e.hp > 0);
       const after = count(st);
       if (now % (SCOUT_S * hz) === 0) scout.push({ s: now / hz, enemies: live.length, inView: live.filter(inView).length, phials: after.phials });
+      if (after.phials > before.phials) born.push(now);
       if (after.phials < before.phials && after.held > before.held) {
         touches.push({ tick: now, held: after.held, heldInView: live.filter((e) => e.stunUntil > now && inView(e)).length, inView: live.filter(inView).length });
         if (touches.length - 1 === nth) touched = now;
@@ -1013,9 +1016,9 @@ function rideToPhial(seconds: number, fromS: number, least: number, into: number
         const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form));
         return { id: e.id, look: e.body, form: e.form, part: b ? b.part : null, baked: b ? BAKED_PARTS.has(b.part) : false, until: e.stunUntil, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, radiusPx: e.radius * k, inView: inView(e) };
       });
-      return { tick: now, touchedAt: touched, clockS: now / hz, pxPerL: k, enemies: live.length, inView: live.filter(inView).length, held, scout, touches };
+      return { tick: now, touchedAt: touched, clockS: now / hz, pxPerL: k, enemies: live.length, inView: live.filter(inView).length, held, scout, touches, born };
     }
-    return { tick: null, scout, touches };
+    return { tick: null, scout, touches, born };
   } finally {
     phial.from = Infinity; phial.going = false;
   }
