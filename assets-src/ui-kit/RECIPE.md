@@ -1605,6 +1605,17 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 68: a sheet of the fallen knight on Defeat with a soft matte; nothing generated, no take, no model
+
+- No picture was generated; no call of a picture tool was made. The matte sets the alpha alone of the kit's two cuts of the picture Brandon picked.
+- `python3 assets-src/ui-kit/proof_defeat_matte.py pieces` writes the two matted cuts to out/work/matte/pieces (not committed, not in the pack).
+- The stills: in a second tree at b1a79ee9 (main fe55e8f6 with the capture builder's rides), `npm run build`, `node tools/views.mjs screens-run --only still5,still6,still7,still8 --out <folder>`, `npm run view -- --replay replays/la1-1-death.json --tick 9458 --window all --out <folder>`; once as it stands, once with the two matted files written over the pack's two and put back after.
+- `python3 assets-src/ui-kit/proof_defeat_matte.py sheet fe55e8f6 "<the commit the stills were built on, in words>"`: proves the two stills differ in every row and nowhere outside the layout's box, then writes the sheet.
+
+## KIT 67: the cure of rows (c) and (e); no picture
+
+- One line of tests/world/kit/ui_kit.lay.test.ts (`CURED`); nothing generated, no take, no model, no picture.
+
 ## KIT 66: two sheets of panel.frame whole and short on whole panels; nothing generated, no take, no model
 
 - `node tests/world/kit/stills.mjs --source --windows wide,phoneUpright --out out/work/panel/<whole or short> pause/pause_stats victory/victory_first_clear`, the BEFORE with the pack's three files of d199edbc in the tree (put back after), the AFTER with the pack as it stands.
