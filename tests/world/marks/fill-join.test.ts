@@ -20,12 +20,12 @@
 // cones of the game is one.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
-import { cutSink, cutting, type Cutter } from '../../../src/world/marks/hole';
+import { cutSink, cutting, lessOf, type Cutter } from '../../../src/world/marks/hole';
 import { fill, wedgeBuild, type Card, type Lay } from '../../../src/world/marks/index';
-import { paintNumbers } from '../../../src/world/marks/numbers';
+import { paintNumbers, STRIP } from '../../../src/world/marks/numbers';
 import { cardOf, paintDanger, widths } from '../../../src/world/marks/paint';
 import { READ_LIMIT_MS } from './limits';
-import { count, grid, item, lapOf, outside, recorder, SAME_END, sidesOf, type Part } from './raster';
+import { count, grid, item, lapOf, outside, reader, recorder, SAME_END, sidesOf, type Part } from './raster';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
@@ -189,6 +189,121 @@ describe("a cone's fill: whole where the sink cuts it", () => {
     expect(washOf((s) => cutSink(s, at(card.x + reach * 3, card.y), 0))).toHaveLength(3);
     expect(washOf((s) => cutSink(s, at(card.x, card.y), 0))).toHaveLength(1);
   });
+});
+
+// THE CUT CONE'S CURE (the lead's word of Dec 6, 2026, 8:52 AM MT: "the cut learns the three pieces", a row of
+// its own, red first). A cone that a stone's hole or a wall cuts is the cone a player meets beside every prop:
+// its sides' joins must be the cured ones too. THE LAW, through a sink that cuts the cone: (1) along a
+// straight side the cutter does not reach, the pieces share whole sides, end for end, as through a plain
+// sink; (2) every place of the grown shape that the cutter leaves lies under one piece, and so do the places
+// along the two circles where the cone's three pieces meet: a piece cut straight lies against a piece cut
+// straight, corner on corner, never against a true arc (the lens between a chord and its arc is bare floor,
+// or twice the paint).
+describe("a cone's fill through a sink that cuts it: the cut learns the three pieces", () => {
+  /** How far a cut piece's round rim may lie off its circle: as the painter says it (paint.ts, dangerOf). */
+  const TOL = w.pale * STRIP.rimOff;
+  /** The test's own: half the side of the stone (L), how fine the places are asked, how near a rim none is. */
+  const STONE = 0.2;
+  const STEP = 0.031;
+  const AWAY = 0.004;
+  const stone = (x: number, y: number): Cutter => lessOf([[1, 0, x + STONE], [-1, 0, -(x - STONE)], [0, 1, y + STONE], [0, -1, -(y - STONE)]]);
+  const inStone = (sx: number, sy: number, x: number, y: number, by: number): boolean => Math.abs(x - sx) < STONE + by && Math.abs(y - sy) < STONE + by;
+  /** The wash of a tell and the core of a strike, as the painter lays them through a sink that cuts by the stone. */
+  const painted = (card: Wedge, sx: number, sy: number, live: boolean): Part[] => {
+    const it0 = item('hazard', { look: 'sector.Heavy', form: live ? 'live' : 'tell', t: 0.5, x: card.x, y: card.y, size: card.r, size2: card.hole, angle: card.dir, arc: card.half });
+    const rec = recorder(POINT_L, 0);
+    const washes: Part[] = [];
+    const sink = rec.sink as { -readonly [K in keyof WorldSink]: WorldSink[K] };
+    sink.wash = (shape, x, y, px, py, rot, colour, alpha, p0 = 0, p1 = 0) => { washes.push({ shape, x, y, sx: px, sy: py, rot, colour, alpha, p0, p1 }); };
+    paintDanger(cardOf(it0), it0.t, live, cutSink(sink, stone(sx, sy), TOL, 0));
+    return live ? rec.parts.filter((p) => p.colour === n.palette.core && p.alpha === n.coreStrength) : washes;
+  };
+  /** The pieces with a straight side on one of the cone's two sides' lines. */
+  const onSides = (parts: Part[], card: Wedge): Part[] => parts.filter((p) => {
+    for (const side of [-1, 1]) {
+      const e = card.dir + side * card.half;
+      const off = (x: number, y: number): number => Math.abs((x - card.x) * Math.sin(e) - (y - card.y) * Math.cos(e));
+      for (const s of sidesOf(p).sides) if (off(s.ax, s.ay) <= SAME_END && off(s.bx, s.by) <= SAME_END && Math.hypot(s.bx - s.ax, s.by - s.ay) > SAME_END) return true;
+    }
+    return false;
+  });
+  /** Where the stone stands: on the cone's middle way, at a share of the way from the hole to the reach. */
+  const STONES: [string, (c: Wedge) => number][] = [
+    ['a stone on the reach', (c) => c.r],
+    ['a stone on the hole, or half way out where there is none', (c) => (c.hole > 0 ? c.hole : c.r / 2)],
+  ];
+  const NAMES = ['V1, a fan with no hole', 'V5, a broad fan with no hole', 'W2, a fan with a hole', 'a shockwave, wider than a half turn, with a hole', 'wider than a half turn, closing at the apex, no hole'];
+
+  it('a guard: the stone cuts the cone and does not reach its sides', () => {
+    for (const name of NAMES) {
+      const card = CONES[name]!;
+      for (const [, at] of STONES) {
+        const d = at(card);
+        const sx = card.x + Math.cos(card.dir) * d;
+        const sy = card.y + Math.sin(card.dir) * d;
+        expect(outside(card, sx, sy)).toBe(0);
+        // The stone's far corner from the middle way lies well inside the cone's angle.
+        expect(Math.atan2(STONE * Math.SQRT2, d - STONE * Math.SQRT2)).toBeLessThan(card.half / 2);
+        const parts = painted(card, sx, sy, false);
+        expect(parts.some((p) => p.shape === 'tri' || p.shape === 'box')).toBe(true);
+        expect(count(parts, sx, sy)).toBe(0);
+      }
+    }
+  });
+  for (const name of NAMES) {
+    for (const [where, at] of STONES) {
+      for (const live of [false, true]) {
+        // A cone with no hole wears no core in its strike (paint.ts, front: the crescent alone).
+        if (live && wedgeBuild(CONES[name]!, under) === 'pie') continue;
+        const what = live ? "the strike's core" : "the tell's wash";
+        it(`${name}, ${where}, ${what}: along the sides no piece ends on the middle of another's side`, () => {
+          const card = CONES[name]!;
+          const d = at(card);
+          const parts = painted(card, card.x + Math.cos(card.dir) * d, card.y + Math.sin(card.dir) * d, live);
+          const sides = onSides(parts, card);
+          // The strips' boxes and the cone's own pieces, at the least.
+          expect(sides.length).toBeGreaterThanOrEqual(4);
+          expect(faults(sides)).toEqual([]);
+        });
+        it(`${name}, ${where}, ${what}: once on every place the stone leaves, and along the circles where the cone's pieces meet`, () => {
+          const card = CONES[name]!;
+          const d = at(card);
+          const sx = card.x + Math.cos(card.dir) * d;
+          const sy = card.y + Math.sin(card.dir) * d;
+          const read = reader(painted(card, sx, sy, live));
+          const wrong: string[] = [];
+          let inside = 0;
+          for (const [x, y] of grid(card, under + 0.3, STEP)) {
+            const out = outside(card, x, y);
+            if (Math.abs(out - under) < TOL + AWAY || inStone(sx, sy, x, y, AWAY) !== inStone(sx, sy, x, y, -AWAY)) continue;
+            const want = out < under && !inStone(sx, sy, x, y, 0) ? 1 : 0;
+            if (want) inside++;
+            const c = read(x, y);
+            if (c !== want) wrong.push(`${c} at ${x.toFixed(3)}, ${y.toFixed(3)}`);
+          }
+          expect(inside).toBeGreaterThan(300);
+          // The circles the three pieces meet on: a little inside and a little outside each, round the cone.
+          const from = wedgeBuild(card, under) === 'band' ? card.hole : 0;
+          let asked = 0;
+          for (const r of [from, card.r]) {
+            if (!(r > 0)) continue;
+            for (const off of [-TOL, -TOL / 2, -TOL / 4, -TOL / 8, TOL / 8, TOL / 4, TOL / 2, TOL]) {
+              for (let a = -card.half + 0.01; a <= card.half - 0.01; a += 0.0015) {
+                const x = card.x + Math.cos(card.dir + a) * (r + off);
+                const y = card.y + Math.sin(card.dir + a) * (r + off);
+                if (inStone(sx, sy, x, y, AWAY)) continue;
+                asked++;
+                const c = read(x, y);
+                if (c !== 1) wrong.push(`${c} at ${x.toFixed(4)}, ${y.toFixed(4)}, ${off.toFixed(5)} L off the circle of ${r.toFixed(2)} L`);
+              }
+            }
+          }
+          expect(asked).toBeGreaterThan(1000);
+          expect(wrong.slice(0, 5)).toEqual([]);
+        });
+      }
+    }
+  }
 });
 
 describe("a cone's fill: what is not asked", () => {
