@@ -1,5 +1,19 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 5, 2026, 8:22 PM MT (clock read as this was written): VANE CURE 2, A TRIAL SHEET BY CODE, NOTHING CUT; NO TAKE
+
+Asked by the lead at 7:06 PM MT. A child of 807b6289 on `agent/vane-head`; `keys.json`, `keys/`, `edge/`, `flash/`, `part.json`, `marks.json` unmoved; no file outside `assets-src/body-la1-castellan-vane/` but this report.
+
+- HOLDS: `cure2.json` (the trial's rows and my pick), `cure2-trial.py` (lay and take back), `clip-stills.mjs` (the game's own stills of a clip beside the guard), `cure2-soft.py` (the softness measure), `cure2-game-sheet.py` (the ten sheets; it proves the two rides one ride and that the stills differ where cut and nowhere else), `cut-keys.py` (one key of a sheet cut by its own measure), ten sheets in `proof/`, RECIPE.md's section `Cure 2, A TRIAL`.
+- MEASURED: `cut-keys.py` as changed writes 807b6289's 93 keys and index byte for byte from 807b6289's `keys.json`. The nine keys' growth and the proofs of the sheets (RECIPE.md). The thrust's recovery of Phase I was the open one in 7 of 7 thrusts of the ride, both windows: `p1-v2-rec-1` is in no still. Drawn reach from his feet's column: `p1-v1-strike-2` 2.64 L, cut 2.94 L; `p1-v2-strike-2` 2.58 L, cut 2.82 L.
+- STATED (my probe, no test holds it): the cut frame keeps 0.97 to 0.99 of the crispness of the frame as it is, where a mere blow-up would keep 0.93 to 0.97; the worst is `p2-v6-tell-2` (0.968 against 0.933). No softening seen by eye at 300 percent.
+- NOT RUN: npm test, tsc, build (a sheet for a look; no code of the game, no key and no test is changed). Three rides thrown or redone on the way: the first waited for `p1-v2-rec-1`, the second found no guard at a step's start in Phase II; the third rode whole, then the as-is ride.
+- SEEN at the size of the game: the Banner's tell 2 and strike cut larger read as a larger man (their bodies are the guard's size already; the helm alone is small); tells 1, 3, 4 come level, no fault; Phase I's strike 2s read nearer strike 1's man but the drawn reach grows past an unmoved hit shape; the sweep's recovery cut larger stands taller than the guard.
+- MY PICK: cut larger the Banner's tells 1, 3 and 4 alone; the rest look rows for Phase 3 (the small helms of `p2-v6-tell-2` and `p2-v6-strike-1`; Phase I's lunge keys `p1-v1-strike-2`, `p1-v1-rec-1`, `p1-v2-strike-2`, `p1-v2-rec-1`; and the single keys at the line: `p2-v2-tell-3` 1.101, `p2-v3-tell-1` 1.086, `p2-v3-strike-1` 1.081, `p3-v2-rec-1` 1.102).
+- TAKES: none. Vane 51 made, 37 kept; tougher Crossbowman 18 made, 7 kept; tougher Herald 8 made, 7 kept. Working minutes on pictures: 0.
+- PICKS (mine): `cure2-trial.py:22` ROUND; `clip-stills.mjs:43` MOST_TICKS, `:45` the box about him, `:46` WHITE_SHARE; `cure2-soft.py:37` INSIDE; `cure2-game-sheet.py:56-61` PAD_L, BELOW_L, SAME, ONE_LEVEL, BIG, M, GAP, GUT.
+- Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
 ## Dec 5, 2026, 6:58 PM MT (clock read 6:57:34 PM as this was written): THE WHOLE RUN OF VANE CURE 1 51cb4b49, and the pack's memory line; NO TAKE
 
 ### THE WHOLE RUN OF VANE CURE 1 51cb4b49d6385294333688f8ef4da952493cbb98 (`agent/vane-head`), MEASURED, alone on this machine (nothing beside it but reads of its own logs), 5:53:09 to 6:56:52 PM MT, in a thrown-away tree after `npm run art`

@@ -273,11 +273,18 @@ def main():
         over = spec.get('headOver', {}).get(sheet, {}).get('over', 1.0)     # a second measure where the yardstick was redrawn: heads.py
         if over != 1.0:
             yards[sheet]['headOver'] = over
-        factor = k / (row['scale'] * size * over)
+        # `keys` under a sheet's headOver: a key of the sheet cut by its OWN measure where the sheet's keys stand too far
+        # apart for one (the sweep's strike: its first key at the guard's helm, its second and its recovery a tenth under)
+        over_of = spec.get('headOver', {}).get(sheet, {}).get('keys', {})
+        for name in over_of:
+            if name not in sh['figures']:
+                stop(f'{sheet}: headOver names the key {name}, which is no figure of the sheet')
+        if over_of:
+            yards[sheet]['headOverOfKeys'] = over_of
         for name, ((x0, y0, x1, y1), pic) in zip(sh['figures'], figs):
             if name in ('yardstick', 'unused'):
                 continue
-            write(name, pic, x0, y0, k / (row['scale'] * own_size[name] * over) if name in own_size else factor, spec['stance'].get(name), spec['ground'].get(name),
+            write(name, pic, x0, y0, k / (row['scale'] * own_size.get(name, size) * over_of.get(name, over)), spec['stance'].get(name), spec['ground'].get(name),
                   {'sheet': 'original/' + sheet, 'sheetSha256': hashlib.sha256(raw).hexdigest(), 'sheetBox': [x0, y0, x1, y1],
                    **({'yardstickRedrawn': True} if redrawn else {})})
     json.dump({'canvas': cv, 'canvasOverApproved': round(k, 5), 'yardsticks': yards, 'keys': index},
