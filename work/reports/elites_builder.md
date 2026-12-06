@@ -2,6 +2,42 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 47, Dec 6, 2026, 12:40 PM MT: the real loop's rider goes round a log; the caster's death in a further call held on every ride (code 1ae26082, tests only, for the round after T53)
+
+The lead's yes of 12:29 PM ("Your next for the round after T53, tests only: YES. 0a0ed6c9 stands for T53"). No file of src/.
+
+WHAT THE SHA HOLDS OVER 0a0ed6c9 (ELITES 46, taken for T53)
+- 17f49e0e (red first): tests/sim/enemies/elites/children-loop.test.ts, a third case per summoner, trim and seed (24 cases):
+  killed a tick after his card told a FURTHER call with children of an earlier one alive: no child born for
+  tell + strike + a second, the risen stay unless the knight killed them. Red: 1 failed, 73 passed
+  (Coven Mire-Witch, LA3.2, seed 20261203: "he is on the field until he calls again (tick 3378)").
+- 1ae26082 (green): tests/sim/enemies/elites/real-loop.ts, `round`: where one tick of the rider's steering at his mount's
+  speed would end his body (rider_body_radius_L, by name) inside a solid of the level, he steers along that solid's
+  side, the way that goes with his circle; Ride.mid (the circle's middle) for the new test.
+  tests/sim/enemies/elites/real-loop-rider.test.ts, new, 32 cases: on every ride of the sixteen, plain, both seeds, the
+  knight comes once round his circle within the slot's own time.
+
+MEASURED, alone, on 1ae26082 (nothing beside any run; free disk 5.0 GB):
+- npx tsc --noEmit: 0.
+- the folder at the view's start 0.75: 54 files, 2,724 passed, 0 failed, 1 skipped (44 s).
+- the same at 1.00 (overlay on src/data/settings.json, put back, committed nowhere): 54 files, 2,722 passed, 0 failed, 1 skipped (43 s).
+- the list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock): 249 files,
+  5,984 passed, 0 failed, 1 skipped (244 s). npm run build: 0.
+- THE BITE, the way round taken out of real-loop.ts in the working tree (put back, committed nowhere): real-loop-rider +
+  children-loop: 2 failed, 104 passed: the joined death above, and "the knight came once round the middle of his
+  circle in 5400 ticks (the slot's time: 5400 ticks): expected 3.19 to be at least 6.28" on the same ride.
+  So the probe's figure of ELITES 46 (he stands from about tick 300) is now held by a test: MEASURED.
+- With the way round: sixteen-loop 65 of 65, children-loop 74 of 74, real-loop-rider 32 of 32.
+NOT RUN: the whole npm test; stored rides (no file of src/ moved since 3dc0187a, on which sim/integration, sim/loop,
+sim/boss, world/marks were measured); bots, app, scenes, page check.
+
+SAID PLAINLY: the rider is the test's (my PICK). Every ride of sixteen-loop and children-loop is ridden by him, so each
+of those rides may have moved by the way round; all are green as they were written, no expect of them was touched.
+The veteran's rides are not in real-loop-rider.test.ts (the two other files ride them).
+PICKS: none new in src/. The test's rider (tests/sim/enemies/elites/real-loop.ts) gains the way round, under the same PICK.
+MANIFEST not moved. For T54 this goes in as one sha with main merged after the T53 landing, measured again there.
+
+
 ## After ELITES 46, Dec 6, 2026, 12:21 PM MT: the rides of sim/integration, sim/loop and sim/boss do not turn by the cure
 
 MEASURED alone, niced, on 0a0ed6c9 (code 3dc0187a; the lead's yes of 12:09 PM, "one line only if a ride turns"):
