@@ -1,0 +1,18 @@
+A sprite sheet for a top-down pixel-art action game, on a fully transparent background. A wide picture.
+
+It holds THREE separate straight strips of the EDGE OF AN OLD DARK OAK WOOD, laid one above the other like three lines of text, with clear transparent space between them. Each strip runs perfectly level across the WHOLE width of the picture and is cut off flat by the picture's left edge and by its right edge.
+
+Each strip is the foot of the wood where it meets a clearing, seen STEEPLY FROM ABOVE, almost straight down, as the camera of a top-down game sees it and as the first image sees the same wood along the left side of its clearing. The viewer stands inside the clearing, below the strip. Only the LOWEST part of the wood shows: the root flares of huge old oaks spreading over the ground toward the viewer, and the stumpy bases of their trunks, CUT LOW. No trunk rises: each trunk base is no taller than a third of the strip, and above it everything vanishes into a dense, very dark mass of bramble, fern and deep shadow that fills the upper part of the strip from end to end. No tree crowns, no branches overhead, no hanging leaves, no sky, no distant trees, no mist, no shafts of light.
+
+From the bottom up, each strip is:
+- a RAGGED lower edge: root tips, moss cushions, small ferns, a few low mossy stones and small purple foxgloves stepping in and out unevenly. No straight line, no row of fallen leaves, no border, no path;
+- the root flares and the low trunk bases: FOUR OR FIVE trees in a strip, at UNEVEN distances (two close together, then a wide gap, then one alone), of UNLIKE girth (one very thick, one slender, one pair grown together), every tree with a different pattern of roots; between them a few broken mossy standing stones, ferns, a fallen branch, low thorn;
+- the upper part: one unbroken band of very dark blue-green undergrowth, bramble and shadow, darkest at the top, ending in a clean, straight, level top edge.
+
+At the left end and at the right end of each strip there is only low undergrowth and dark thicket, no trunk and no large root: the strips will be joined end to end into one long edge of the wood, so no piece has anything special at its ends and nothing is cut in half there.
+
+The three strips have the same height and the same scale but differ in everything else: where the trees stand, how thick they are, where the stones and the flowers are.
+
+NOTHING below the ragged lower edge: no grass, no earth, no ground, no cast shadow. Everything that is not the wood is fully transparent.
+
+Style: the wood of the first image and of the game's approved land painting (second image): crisp hand-pixelled 16-bit look, thin dark outlines, gnarled grey-brown bark with green moss, cold dusk light from the upper left, muted colours. NO orange leaves and nothing bright: the lightest things are pale moss and a few small pale flowers. No text, no labels, no frame, no characters.
