@@ -10,6 +10,9 @@
 // the work that rides beside it; after a run of tests that is red, how many reds are by a time limit alone,
 // how many carry a full disk in their words, how many otherwise; at its end the free disk again and the
 // least it saw. A note is no line and changes none: PASS and FAIL are read as before, by the plan's words.
+// ONE BOUND, at the foot of this file (the lead, Dec 6, 2026, 3:48 AM MT): an unfit host never turns a step
+// green. A PASS of M1 or DEEP over a test that says this host could not ride it reads NOT MEASURED ON THIS
+// HOST, which is red; and the notes stand again in the record's last lines.
 import { spawnSync } from 'node:child_process';
 import { statfsSync } from 'node:fs';
 import { cpus, loadavg } from 'node:os';
@@ -244,4 +247,97 @@ export function endWords(d) {
     ? `the least seen after a step ${d.least.mb} MB (after ${d.least.after})${d.least.mb < FREE_FLOOR_MB ? `: UNDER the ${FREE_FLOOR_MB} MB of the lead's rule` : ''}`
     : 'no step was measured';
   return `the host at the end: free disk ${mb(d.end)}; ${mb(d.first)} in the first minutes; ${least}`;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The bound of the notes (the lead's ruling by mail, Dec 6, 2026, 3:48 AM MT: "NOTES ONLY, with ONE BOUND: an
+// unfit host never turns a step green. A step the host cannot measure truthfully is printed NOT MEASURED ON
+// THIS HOST and counts as not passed in a closing gate; nothing is skipped silently; the host notes stand in
+// the record's last lines. If today's code can pass a step BECAUSE the host is unfit, name the step and mend
+// it").
+// THE STEP: M1, and DEEP by the same reading. A test that does not run where the clone does not hold what it
+// reads is `skipped` in the report, the run's exit code stays 0, and the line read PASS: both gates of
+// 06f459f6 passed M1 over two tests of tests/ui/carry.test.ts, "(skipped where research/ is not checked
+// out)". The other notes (the disk, gc.auto, the work beside, the kind of a red) can only make a step red:
+// they stay notes.
+
+/** The state of a line this host could not measure truthfully: red in every gate, and named apart. */
+export const NOT_MEASURED = 'NOT MEASURED ON THIS HOST';
+
+/**
+ * The words by which a skipped test says that the host did not hold what it reads.
+ * PICK (the ruling above names no way to tell such a test, and vitest's report gives a skipped test no
+ * reason): the test's own words, as the tree's tests of this kind are named today: "(skipped where research/
+ * is not checked out)" (tests/ui/carry.test.ts), "(skipped where neither research/ nor the commit is on
+ * hand)" (tests/ui/carry-screen.test.ts), "skipped without it" (tests/tools/review.test.ts). A test that
+ * skips for the host and does not say so is not found: the count of all that did not run is said beside it.
+ * Easy to undo: this one pattern.
+ */
+const HOST_SKIP = /\bskipped (?:where|without)\b|\bnot checked out\b/i;
+
+/**
+ * The tests of a report that did not run (neither passed nor failed): those to do, those skipped, and of
+ * the skipped those whose own words say the host could not ride them.
+ * @param {{ file: string, titles: string[], status: string }[] | null | undefined} tests as testsOf gives them
+ */
+export function notRunOf(tests) {
+  const all = (Array.isArray(tests) ? tests : []).filter((t) => t.status !== 'passed' && t.status !== 'failed');
+  const todo = all.filter((t) => t.status === 'todo');
+  const skipped = all.filter((t) => t.status !== 'todo');
+  return { skipped, todo, host: skipped.filter((t) => (t.titles ?? []).some((title) => HOST_SKIP.test(String(title)))) };
+}
+
+/**
+ * The bound on a line read from a run of tests: a PASS over a test that says the host could not ride it is
+ * NOT MEASURED ON THIS HOST; a line that is red already stands as it reads. The words say what did not run
+ * whatever the state, so that nothing is skipped silently.
+ * @param {string} state the line's state as its reader gave it
+ * @param {{ file: string, titles: string[], status: string }[] | null | undefined} tests null: no report by name
+ * @returns {{ state: string, words: string }}
+ */
+export function boundOf(state, tests) {
+  if (!Array.isArray(tests)) return { state, words: 'no report of the tests by name was read: the tests that did not run are not named here' };
+  const n = notRunOf(tests);
+  const all = n.skipped.length + n.todo.length;
+  if (all === 0) return { state, words: 'every test of the report ran' };
+  const head = `${plural(all, 'test')} did not run (${n.skipped.length} skipped, ${n.todo.length} todo)`;
+  const rest = all - n.host.length;
+  const why = (many, one) => (rest === 0 ? '' : `; the gate cannot read why ${rest === 1 ? one : many} did not run: the log names each`);
+  if (n.host.length === 0) return { state, words: `${head}; none of the skipped says that this host could not ride it${why('they', 'it')}` };
+  const names = few(n.host.map((t) => `${t.file} > ${t.titles.join(' > ')}`));
+  return {
+    state: state === 'PASS' ? NOT_MEASURED : state,
+    words: `${head}; ${n.host.length} of the skipped ${n.host.length === 1 ? 'says' : 'say'} that this host could not ride ${n.host.length === 1 ? 'it' : 'them'} (${names}): ${NOT_MEASURED}, which is no pass${why('the others', 'the other')}`,
+  };
+}
+
+/**
+ * What a run's print counts of the tests that did not run ("Tests  10 passed | 4 skipped | 2 todo (16)"),
+ * for a phase whose run writes no report by name; null where the print holds no such line.
+ * @param {string} out @returns {{ skipped: number, todo: number } | null}
+ */
+export function printCounts(out) {
+  const line = String(out ?? '').split('\n').find((l) => /^\s*Tests\s+\d/.test(l) || /^\s*Tests\s+.*\(\d+\)\s*$/.test(l));
+  if (line === undefined) return null;
+  const of = (word) => { const m = new RegExp(`(\\d+) ${word}\\b`).exec(line); return m ? Number(m[1]) : 0; };
+  return { skipped: of('skipped'), todo: of('todo') };
+}
+
+/**
+ * The host's notes as the record's last lines: the three of the first minutes, the kind of each red run,
+ * the disk at the end, and the lines of the gate this host could not measure.
+ * @param {{ first: Parameters<typeof hostWords>[0] | null, least: { mb: number, after: string } | null, end: number | null, reds: string[] }} h
+ * @param {{ id: string, state: string }[]} lines the gate's lines
+ * @returns {string[]}
+ */
+export function tailOf(h, lines) {
+  const unfit = (Array.isArray(lines) ? lines : []).filter((l) => l.state === NOT_MEASURED).map((l) => l.id);
+  return [
+    ...(h.first ? hostWords(h.first) : ['the host: NOT READ in the first minutes']),
+    ...(h.reds ?? []).map((r) => `a red's kind: ${r}`),
+    endWords({ first: h.first?.freeMb ?? null, least: h.least, end: h.end }),
+    unfit.length
+      ? `the bound: ${plural(unfit.length, 'line')} ${unfit.length === 1 ? 'reads' : 'read'} ${NOT_MEASURED} (${unfit.join(', ')}): this host could not measure ${unfit.length === 1 ? 'it' : 'them'} truthfully, ${unfit.length === 1 ? 'it is' : 'they are'} red, and this gate closes no phase`
+      : `the bound: no line reads ${NOT_MEASURED}`,
+  ];
 }

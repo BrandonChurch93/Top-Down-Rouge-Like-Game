@@ -13,7 +13,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed` (answers `target?: { radiusL }`: the hot slab's part, `BLOCK_PART`), `struck`, `before`, `laneOf` |
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill` (may answer `what?`, the contract's word of the wall, since T50's child 97ef27f6; none named: `bramble`), `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
-| `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2) |
+| `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2); the answer of `lines` may hold `pieceOf?: number[]` (THE LURE BOLTS' ARC, below: the bolt each answered line is a piece of; consecutive lines of one number are ONE bolt) |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, A1 BY THE CARD'S READING below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where the marks alone leave a counted way out and the solids would take it) |
 
 The ground (ROLES SOLIDS, below), all in `src/sim/boss/role.ts`: `footingOf(state)` gives a `Footing` (the
@@ -107,10 +107,10 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
 - **CLOSED (6c71b4e6, the block below): A GROUND LAID LIVE AT ONCE AND SENT AS A SHOT** (row 2's pick 5). A
   travelling mark of ground whose life begins on the tick it is laid is laid there as the first piece of
   its lane, live, a shot with its mouth and nought; a roll the same, its leading band. The pick is gone.
-- **OPEN: GROUND THAT STAYS, LAID WITH A TELL OF NO LENGTH**, is 'tell' on the tick it is laid and live on
-  the next (`layGround` lays it 'tell'; `pre` of that tick is past). Left as it was, by a pick in
-  `layGround`: I did not measure which built ground has a tell of no length after the first loop, so I did
-  not move it. UNKNOWN whether any does. The first builder whom the tick hurts owes the red test.
+- **CLOSED AS MEASURED (13ed57d0, the block below): GROUND THAT STAYS, LAID WITH A TELL OF NO LENGTH.** No
+  built ground is laid so: the six grounds laid with a tell have 54 ticks of it or more without the first
+  loop's extra, and the two laid with none are `told`, live at once. The PICK in `layGround` stands, with no
+  caller; `tests/sim/boss/beat-ground-tell.test.ts` turns red for the first signature that lays such ground.
 - **CLOSED (c2ba9348, the block below): THE MERGE FOR T51** (the lead's order of 2:12 AM MT, his landing mail
   of 3:29 AM MT). Origin main 06f459f6 (T50 landed) is merged into `agent/boss-2b`, clean, no conflict; the
   folder, the quick list, tsc and the build are MEASURED on the merged head.
@@ -127,10 +127,16 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   THROWS on its first tick (MEASURED, clause 6 of `beat-helpers-marks.test.ts`). No signature asks today
   (STATED, by a search of `src/sim/boss` for `helpers:`). The first caller names its places in `at`, or asks
   the seat for the role's `entryPoints`, red first.
-- **OPEN: A DEATH IN A BEAT'S TELL ON A ROLE OTHER THAN THE SKYLORD** leaves the beat's key until the frame
+- **OPEN, NARROWED BY READING (Dec 6, 2026, 9:07 AM MT, main fe55e8f6): A DEATH IN A BEAT'S TELL ON A ROLE OTHER
+  THAN THE SKYLORD.** READ, `src/sim/boss/index.ts`: `die` calls the role's `died` (l.3526) and then
+  `clearMade` (l.3532), which deletes `fight.entryMarks`, in the one call, on the tick of the death; `leave`
+  (a Runner gone, l.3423) calls `clearMade` too. So by reading no key outlives that tick through the frame.
+  TESTED through the frame for a giant's call alone (J's `entry-marks.test.ts`, "the giant's death in the
+  call takes the key off on that tick"); NOT TESTED for a role's beat: no signature asks `marks` on these
+  roles. What was written before this reading: such a death leaves the beat's key until the frame
   takes it off at the fight's end (`index.ts`, clearMade, J's 948f885c: in the tree since the merge
   c2ba9348, read at l.3380; that it clears a beat's key on these roles is NOT TESTED by the seat). The
-  Skylord's `died` deletes it (MEASURED, clause 3); the Warlord's will with its part; the other three roles
+  Skylord's `died` deletes it (MEASURED, clause 3); the Warlord's does since 50ed728b (clause 2 of its file); the other three roles
   have no `died` line for it and no caller. NOT TESTED on them. The first caller owes the red test.
 - **CLOSED BY THE LEAD'S RULING OF 2:37 AM MT: LAND 5's RUNNER'S CUT LOOSE** (`src/sim/boss/runner-la5.ts`
   l.111, two Snow Stalkers by a beat with `at` and no `marks`): "they stay as they are, no mark: they were in
@@ -139,6 +145,471 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
 - **CLOSED BY THE SAME RULING: THE BOMBARDIER'S LOOP-START HELPERS**: "no mark and no key: the plan names
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
+
+## J2: THE LURE BOLTS' ARC, as the pieces of one bolt (the lead's YES of Dec 6, 2026, 11:42 AM MT; written 12:17 PM MT)
+
+Signed J2. The head measured is `08f3d058753ba4efb1cec70dd56bf89eaf76145a`; this block rides one commit
+over it and moves no other file. It holds the T53 hand-in fac72821 (main 7e5612b0 in it) and J's
+agent/boss-39 up to `61912407117f861425a55075ef00645635da9afa`, merged (26b880ec), no cherry-pick.
+`src/data/MANIFEST.json` is main's, not moved. No number of the game is typed.
+
+**THE CARD** (game-plan/boss-cards/LA7-gloaming-glade.md l.76): the Courtier's Tracking Burst is the Lure
+Bolts, "the 0.25 L Bolt line drawn as an arc, each passing through the rider's position at its lock and
+bowing `courtier.lure_bulge_L` = 1.0 L to one side at mid-length, left, right, left".
+
+**WHAT IT HOLDS**
+
+| Commit | Paths | What |
+| --- | --- | --- |
+| fba55dab | `src/sim/boss/marksman-la7-lure.ts` (new), `tests/sim/boss/marksman-la7-lure.test.ts` (new), marksman.ts (two words of type: `pieceOf` in the answer of `lines`, `Shot.bent`) | RED: 15 failed, 5 passed, 2 todo of 22 (11:59 AM MT) |
+| 67329579 | marksman.ts (`lock`, `clocks`, `cut`, `pieceLine`), the test | the cure: a bent bolt is carried as the pieces of ONE bolt |
+| 26b880ec | merge of J's 61912407 (beats.ts: `PIECE_OF`, the fold of a mark's pieces in `sayMarks`) | by J's order of 12:04 PM MT |
+| 08f3d058 | marksman.ts (imports `PIECE_OF`; the header), the test | the todo of the sounds is a test: one tell, one strike, one end a bolt under J's look |
+
+The new file: `lureArc` (the arc as a piece of a circle from the bow's mouth through the rider's place to
+the first wall), `lurePieces` (the arc as even straight pieces, their ends on it), `lureLines` (the
+Marksman's seam `lines`: only the attack 'burst', only a body whose card names the arc by the data's word,
+`cardOverride(body, 'M2', 'marksman.burst.line_shape')` = 'arc'; the even line to the left, the odd to the
+right; null for all else). The role: the pieces of a bolt are laid first piece first, in one group to the
+bolt's end (one hit: the rider's rule of a spent group, types.ts H2), each further piece naming the first
+under `own.pieceOf`; one way-out check of all of them; the card's strike time for the whole way, each piece
+live on the ticks the bolt is on it; round joints with no gap and nothing past the mouth or the wall;
+`mouth` and `flown` along the bent path; `flown` and `drops` asked once a bolt; a stagger lets a bolt in
+flight finish whole. A line answered with no `pieceOf` is laid by the same code as before.
+
+**NOT JOINED YET, so nothing of the game moves on this sha**: `roles.ts` and `marksman-la7.ts` are SIGNS B's;
+the one line (`lines: lureLines` in the seams of `followHerThrough()`) was asked of him at 12:10 PM MT and
+TAKEN, to come after his whole gate ends (about 1:05 PM, STATED by him). Until then the Courtier's bolts
+are straight, as on main.
+
+**MEASURED on 08f3d058** (this machine, nothing beside the folder's run):
+
+| Command | Clock (MT, Dec 6) | Result |
+| --- | --- | --- |
+| `npx tsc --noEmit` | 12:09 PM | exit 0 |
+| the file alone | 12:08 PM | 22 passed, 1 todo of 23 |
+| the eleven marksman files, beats.test.ts, beat-travel-mouth.test.ts | 12:09 PM | 13 files, 320 passed, 1 todo, 0 failed |
+| `nice -n 10 npx vitest run tests/sim/boss`, alone | 12:09:30 to 12:16:15 PM, 403.68 s | EXIT 0: 267 files, 265 passed, 2 skipped; 4,513 passed, 0 failed, 23 skipped, 12 todo |
+
+The bites, each made by hand and restored (MEASURED): no reach at a joint, 2 red; the stagger's cut by a
+piece's own tick, 1 red; no group, 3 red; the flight with no reach, 2 red; no `PIECE_OF` on the pieces, 3 red.
+STATED, held by no test as a figure: ten pieces a bolt in the test's scene (the count is counted for each
+arc; the test holds that it is the least within the bound, not the figure).
+
+NOT RUN: the whole `npm test`, `npm run build`, `npm run replay`. STATED: no stored ride can move, since
+no body is handed `lureLines` on this sha and a line with no `pieceOf` takes the branch that stood before.
+
+**PICKS** (4, all in `src/sim/boss/marksman-la7-lure.ts`; each with LA7-gloaming-glade.md l.76):
+
+1. The arc is a piece of a circle from the bow's mouth to the first wall; the bow is its greatest distance
+   from the straight line between its own two ends; of the circles through the mouth and the rider's place
+   the gentlest that bows so (the line "names no curve and no line the bow is measured from").
+2. A rider at the bow's mouth or behind it: no arc, the kit's straight line.
+3. No arc of at most a half turn bows the plan's length before the first wall, or the arc would leave the
+   ground before it reaches her: no arc, the kit's straight line (ENEMIES-bosses.md l.145).
+4. The count of pieces (the lead's ruling of 11:42 AM MT): even pieces with their ends on the arc, the
+   least count whose middle line strays from the arc by no more than a tenth of the half breadth; counted
+   for each arc.
+
+**NOT DONE, and whose**
+
+- The join (SIGNS B, above); then my one todo, "the table of roles hands the Courtier the arc with her
+  signature", becomes a test on the real table.
+- The picture: on a tick the bolt crosses a joint two pieces are live, each with the bolt's `mouth` and its
+  own `flown`; to a reader that draws a shot a live hazard these are two shots end to end (the scene's to
+  know). The tell's place said in the beat is the first piece's middle (J's rule: under the first piece).
+- UNKNOWN: how the rider's reader of a way out weighs ten thin capsules against one; the role asks
+  `frame.wayOut` once with all of them, and no ride has met it.
+
+## J2: FOR T53, ONE SHA: the two clauses turned, the one watch, J2b's three rows joined, main 7e5612b0 merged (Dec 6, 2026, 11:25 AM MT)
+
+Signed J2. The head measured is `55b4fab9e2ecc28ad28ed53b6c08e78661a175ac` (the merge of the landed main
+7e5612b0, tree 197f8405, into the seat's T53 work); this block rides one commit over it and moves no other
+file. Against main the head differs in 7 paths, all tests of `tests/sim/boss/` and this report (by git);
+no file of src; `src/data/MANIFEST.json` is main's, not moved.
+
+**WHAT IT HOLDS**
+
+1. `tests/sim/boss/skylord-block-what.test.ts`: T52's cure (5843f180, taken for T52's second head, on main
+   now) and, new here, the file asks `word-watch.ts` in the place of its own copy of the watch (ba0ad980).
+   Seven clauses as before; none taken away.
+2. `tests/sim/boss/runner-wall-what.test.ts`, clause 4 turned as the Skylord's was (the lead's ruling of
+   9:25 AM MT, his order of 9:34 AM MT): red first be0f3341, cure cd42ec7a. Clause 4 is now a fight of the
+   Hart's ridden on the real loop in both forms under the watch (the rider seeks the inside of the bend, so
+   a wall is raised); clause 5 is a ride made in the test, played anew from its file under the watch, and
+   every stored ride that starts in a level with a Runner's fight, a test a ride.
+3. `tests/sim/boss/word-watch.ts`, new, no test of its own: the watch of a barrier's word in a play on the
+   real loop (THERE: each solid the role's bag holds has a barrier; RIGHT: that barrier and its end carry
+   the role's word and no other does), the stored rides, and the skip by name for a ride of another data
+   set (the lead took that pick at 9:24 AM MT).
+4. J2b's three rows, each read and run by J2 before it went to the lead, joined by merge (f711d471):
+   `beat-ground-tell.test.ts` (112e0865), `role-walled-way.test.ts` (79d3c938),
+   `runner-chase.measure.test.ts` (693c7210, a measure run only with the word `RUNNER_CHASE`). His blocks
+   below say them; my lines stand in them word for word.
+
+**MEASURED on 55b4fab9** (my machine, nothing beside the run):
+
+- `npx tsc --noEmit`: exit 0 (11:17 AM MT).
+- `nice -n 10 npx vitest run tests/sim/boss`, 11:17:52 to 11:24:33 AM MT: EXIT 0. 266 files: 264 passed, 2
+  skipped (`marks-in-window.measure`, `runner-chase.measure`, both run only when asked); 4,473 passed, 0
+  failed, 23 skipped, 11 todo; 398.38 s.
+- In it `skylord-block-what.test.ts` 11 of 11, 0 skipped: the four judged LA1.5 rides are of main's data
+  set now and RUN. `runner-wall-what.test.ts` 6 of 6.
+- Free disk 3.7 GB of 25 at 11:24 AM MT.
+
+**MEASURED before the merge, on the heads named** (each alone):
+
+| Head | What | Result |
+|---|---|---|
+| 797e7172 (T52's first head) | `npm run replay`, 8:56 AM MT | EXIT 1: 0 of 14, each REFUSED by name (the old data set) |
+| 5843f180 (the cure, one commit over it) | the folder, 9:16:49 to 9:23:16 AM MT | EXIT 0: 263 files (262 + 1 skipped), 4,462 passed, 0 failed, 26 skipped, 11 todo; tsc 0. THE BITE: `what` out of skylord.ts's raise: "tick 322: the block's barrier -1 carries undefined" |
+| ccf2bd12 (T52's second head, tree 538d4cb9 said back) | the Skylord's file, 9:55:36 to 9:56:39 AM MT | EXIT 0: 11 passed, 0 skipped: the four LA1.5 rides ridden |
+| be0f3341 (the Runner's red) | the file, 9:36 AM MT | 3 passed, 1 failed: "expected [ 'made here: LA2.3' ] to deeply equal []" |
+| cd42ec7a (its cure) | the folder, 9:38:59 to 9:45:22 AM MT | EXIT 0: 263 files (262 + 1 skipped), 4,464 passed, 0 failed, 26 skipped, 11 todo; tsc 0. THE BITE: `what` out of runner.ts's raiseWall: "tick 750: the role's barrier -5 carries undefined" |
+| ba0ad980 (the one watch) | the two files, 10:00 AM MT | 13 passed, 4 skipped (the old rides), tsc 0. THE BITE again through word-watch.ts: clauses 1 to 6 red, "tick 322: the role's barrier -1 carries undefined" |
+
+**THE FOUR LA1.5 RIDES, what they hold and what they do not.** Their ends (read from the files on ccf2bd12):
+ipad death at tick 18026, phone-sideways 16685, phone-upright 17844, wide 15721. All four die in the
+level's fight 0, the Bombardier (Powder-Badger, at 210 s), before the Skylord's fight at 420 s. STATED (my
+probe, never committed, 9:56:55 to 9:57:57 AM MT): 0 barriers and 0 ends in each. So clause 7 is green on
+them with no block ever raised; the word on a ridden block is held by clause 6 alone (2 blocks, 2 ends in
+1,472 ticks). The lead ordered a stored ride that reaches the Skylord's fight of the capture builder for
+T53 (9:59 AM MT), and sent the four deaths to the riders' builder as a question.
+
+**STATED, a probe's and no test's**: on 797e7172 the 14 stored rides played with their own data-set word
+came EQUAL at every checkpoint and end, and 42 of 42 rate plays to the SAME END (8:57 to 9:14 AM MT): the
+head moved no ride. On the Runner: the plain bed rider gets a wall in 1 of 4 rides; the rider who seeks the
+inside of the bend gets 13 to 20 discs.
+
+**NOT RUN on 55b4fab9**: the whole `npm test` (the lead's rule of 3:36 AM MT), the quick list, the build,
+`npm run replay`, Chromium, any folder but `tests/sim/boss`. J2b's measure with its word on this head (his
+96 rides were on 79d3c938's tree; I ran LA1.7 alone on e9445810 and 693c7210, the same four lines).
+
+**UNKNOWN**: whether a knight on the real loop can hold the plain Bombardier of land 1 in its own blasts
+(J2b saw it stand blasted at every rest before a fixture's rider who keeps within 1.8 L; ENEMIES-bosses.md
+l.362 gives the share and the stun, and the stun in the rest's place is a PICK of bombardier.ts). Whether
+the capture's rider or the fight is why all four LA1.5 rides die at the Bombardier.
+
+**PICKS** (none new since the lead took them; said again so the landing has them):
+
+1. `tests/sim/boss/word-watch.ts`: a stored ride of another data set is skipped by name, never passed in
+   silence (taken 9:24 AM MT, as `tests/sim/integration/stored-rides.test.ts`).
+2. `tests/sim/boss/runner-wall-what.test.ts`: the rider of clause 4 seeks the inside of the bend (no line
+   of the plan names a rider for a test; the bed's rider raises a wall in 1 ride of 4, which shows nothing).
+
+**OPEN ROWS OF THE SEAT**
+
+- NOT BUILT: the Courtier's Lure Bolts are straight. LA7-gloaming-glade.md l.76: "Three curved Bolt lines
+  ... each passing through the rider's position at its lock and bowing `courtier.lure_bulge_L` = 1.0 L to
+  one side at mid-length, left, right, left", `marksman.burst.line_shape` = arc. MEASURED by rg: no file of
+  src/sim, src/scenes or src/world reads either name; marksman.ts says it under WAITS. The role's seam
+  `lines` can hand several capsules in a line's place. The data builder asked (10:28 AM MT) and has this
+  answer. Asked of the lead with my pick in the hand-in.
+- O703, two sends that do not stand (J2b's finding of 11:04 AM MT, my rg agrees): no file of
+  `src/sim/boss` says an attackBeat `lock` or `end`, and `src/data/sound-ends.json` keys eight loop-ends to
+  them (the Mosquito Queen's Swoop and Cross Swoop `lock`; six Bombardiers' Fuse Roll `end`). J2b builds it,
+  red first; `skylord.ts` and `bombardier.ts` are his for that row, one writer.
+- Clause 7 of the Skylord's file bites on a ridden block only when a stored ride reaches the Skylord's
+  fight: the capture builder's row.
+
+**A FAULT OF MINE**: my answer to the data builder was stamped 10:38 AM MT before I read the clock; the
+clock read 10:37:03 AM MT a moment after it went.
+
+## J2b: A MEASURE, NO CURE: the all-upgrades rider who chases, and the Runner (O426; Dec 6, 2026, 10:37 AM MT; the file cured 10:58 AM MT)
+
+Signed J2b. The lead's order of 9:29 AM MT (the first open row of the mapper's list) and his YES of 9:58 AM
+MT ("NEXT ROW O426, a measure first"). No file of src and no file of another seat is touched.
+
+**THE ROW** (work/OWED.md rev 147, O426, J2's words there): "whether an all-upgrades rider who CHASES
+catches the stronger Runner is UNKNOWN and not measured by me". **It is MEASURED now, and the answer is by
+land: yes in lands 1 to 5, in half the rides of lands 6 and 7, and in neither ride of land 8.**
+
+**THE FILE**: `tests/sim/boss/runner-chase.measure.test.ts`, new (f92d5e7d; cured in 4ca34511, the block
+"J2'S READ" below). It runs only when asked
+(`RUNNER_CHASE=all`, `stronger`, or levels' ids with commas between); without the word it is skipped whole
+and the folder's count moves by one skipped file and one skipped test. With the word it holds only that
+each ride came to the Runner's fight and saw it end; what it prints is the measure.
+
+**WHAT WAS RIDDEN**: all 24 levels whose fights name a Runner (8 of the stronger form, the seventh level
+of each land; 16 plain), each from its first step on every real module, cap row `computer`, the fixture's
+first view, seeds 0 and 1, two riders a seed: 96 rides. The rider is the plan's rider `all` by the riders'
+builder's own start and mind, read and not changed (`bots/riders.ts` riderStart, `bots/policy.ts` makeMind
+and decide; `tests/sim/enemies/sapper-boss-wave.test.ts` rides him so already), with the one switch of a
+test, `keptAlive`. The two riders are alike to the tick until the Runner can be fought:
+- `rides`: his own mind all the way (it knows no chase);
+- `chases`: he steers straight at the Runner's body every tick and reads no mark, no prop, no other body.
+
+**MEASURED** (Dec 6, 2026, tree 79d3c938 with the file; "fight" is the seconds from the tick `state.boss`
+names the fight to the tick it no longer does; "left" is the Runner's health on the last tick it stood):
+
+| Level | Form | Rider level, seeds 0 and 1 | rides, seed 0 | rides, seed 1 | chases, seed 0 | chases, seed 1 |
+|---|---|---|---|---|---|---|
+| LA1.7 | stronger | 26, 28 | killed, fight 34.6 s | killed, fight 32.4 s | killed, fight 18.1 s | killed, fight 16.4 s |
+| LA2.7 | stronger | 25, 27 | killed, fight 33.5 s | killed, fight 34.5 s | killed, fight 19.5 s | killed, fight 21.8 s |
+| LA3.7 | stronger | 23, 27 | GOT AWAY, 10.3% left | GOT AWAY, 28.2% left | killed, fight 23.9 s | killed, fight 22.8 s |
+| LA4.7 | stronger | 24, 27 | GOT AWAY, 3.9% left | GOT AWAY, 25.3% left | killed, fight 23.9 s | killed, fight 25.8 s |
+| LA5.7 | stronger | 25, 28 | GOT AWAY, 11.0% left | GOT AWAY, 15.4% left | killed, fight 28.4 s | killed, fight 25.4 s |
+| LA6.7 | stronger | 20, 26 | GOT AWAY, 64.3% left | GOT AWAY, 43.1% left | GOT AWAY, 11.8% left | killed, fight 31.5 s |
+| LA7.7 | stronger | 21, 24 | GOT AWAY, 53.2% left | GOT AWAY, 31.6% left | GOT AWAY, 16.3% left | killed, fight 32.7 s |
+| LA8.7 | stronger | 21, 24 | GOT AWAY, 53.7% left | GOT AWAY, 40.2% left | GOT AWAY, 12.5% left | GOT AWAY, 6.3% left |
+| LA1.3 | plain | 27, 30 | killed, fight 24.1 s | killed, fight 27.1 s | killed, fight 13.7 s | killed, fight 13.4 s |
+| LA1.6 | plain | 15, 17 | GOT AWAY, 33.3% left | killed, fight 32.1 s | killed, fight 23.7 s | killed, fight 18.6 s |
+| LA2.3 | plain | 16, 18 | killed, fight 32.7 s | killed, fight 25.9 s | killed, fight 19.5 s | killed, fight 18.1 s |
+| LA2.5 | plain | 26, 28 | killed, fight 27.7 s | killed, fight 34.6 s | killed, fight 15.1 s | killed, fight 16.0 s |
+| LA3.3 | plain | 27, 29 | killed, fight 33.5 s | killed, fight 31.0 s | killed, fight 16.3 s | killed, fight 16.4 s |
+| LA3.5 | plain | 26, 28 | killed, fight 31.6 s | killed, fight 34.0 s | killed, fight 16.4 s | killed, fight 17.6 s |
+| LA4.2 | plain | 19, 23 | killed, fight 41.6 s | killed, fight 26.5 s | killed, fight 17.8 s | killed, fight 15.8 s |
+| LA4.5 | plain | 14, 17 | GOT AWAY, 28.3% left | GOT AWAY, 15.5% left | killed, fight 27.3 s | killed, fight 21.9 s |
+| LA5.3 | plain | 26, 30 | killed, fight 30.8 s | killed, fight 28.4 s | killed, fight 17.1 s | killed, fight 16.7 s |
+| LA5.5 | plain | 24, 29 | killed, fight 30.6 s | killed, fight 38.1 s | killed, fight 21.2 s | killed, fight 19.0 s |
+| LA6.3 | plain | 26, 30 | GOT AWAY, 10.1% left | GOT AWAY, 21.2% left | killed, fight 20.5 s | killed, fight 21.4 s |
+| LA6.5 | plain | 22, 27 | GOT AWAY, 29.4% left | killed, fight 35.9 s | killed, fight 23.5 s | killed, fight 21.1 s |
+| LA7.3 | plain | 26, 30 | GOT AWAY, 3.1% left | killed, fight 32.1 s | killed, fight 22.3 s | killed, fight 20.3 s |
+| LA7.5 | plain | 23, 27 | GOT AWAY, 24.6% left | GOT AWAY, 4.3% left | killed, fight 24.2 s | killed, fight 24.5 s |
+| LA8.3 | plain | 25, 30 | killed, fight 32.7 s | GOT AWAY, 20.7% left | killed, fight 21.9 s | killed, fight 22.7 s |
+| LA8.5 | plain | 22, 26 | GOT AWAY, 32.9% left | GOT AWAY, 9.0% left | killed, fight 25.0 s | killed, fight 27.4 s |
+
+- **The stronger Runner, 16 rides a rider.** `rides`: killed in 4 (LA1.7 and LA2.7, both seeds), got away
+  in 12 with 3.9% to 64.3% of its health left. `chases`: killed in 12, got away in 4 (LA6.7 seed 0, LA7.7
+  seed 0, LA8.7 both seeds) with 6.3% to 16.3% left.
+- **The plain Runner, 32 rides a rider.** `rides`: killed in 20, got away in 12 (3.1% to 33.3% left).
+  `chases`: killed in 32 of 32.
+- **He does reach it.** The middle of the chaser's distance from the Runner's middle, over the ticks of
+  the fight, is 0.96 L to 1.01 L in all 48 chasing rides (2.65 L to 7.22 L for `rides`). So the Runner does
+  not outrun him: where it got away from the chaser it stood beside him with health left when its bar ran
+  out. Why the health is left there (his level at the fight was 20 to 24 in the four rides it got away, 23
+  to 28 in the twelve it did not; the land's own numbers) is a READING, not measured apart.
+- **What the chase costs.** 6 of the 48 chasing rides stood at the floor of the knight's health in the
+  fight (LA6.7 seed 1, LA8.7 seeds 0 and 1, LA6.3 seed 0, LA8.5 seeds 0 and 1): without the switch he
+  would have fallen there, the Revive aside. None of the 48 rides of `rides` did. The most the fight's hits
+  took: 1.11 of his whole healths (`chases`, LA8.7 seed 0, 6 hits), 0.43 (`rides`).
+- **The same to the digit, twice**: LA1.7's four rides alone (2 min 35 s, ended 9:59:52 AM MT by its log's
+  stamp) and again beside two more runs of the file print the same four lines but for the machine's seconds.
+- The clock: 10:00:15 AM MT the three runs began (the stronger 8; 8 plain; 8 plain), ended 10:27:31,
+  10:14:47 and 10:26:06 AM MT, each exit 0 (9 of 9 tests); 4,046 s of the machine by the rides' own count.
+- After it: tsc exit 0; `tests/no-clock.test.ts` 2 of 2 (the file reads the machine's clock for the seconds
+  it prints, nothing else); the boss folder alone on f92d5e7d, nothing worked beside it, 10:28:36 to
+  10:34:51 AM MT, exit 0: 260 files passed and 2 skipped, 4,435 passed, 0 failed, 23 skipped, 11 todo,
+  373.40 s.
+
+**BESIDE THE RIDERS' RECORD (STATED, his file `bots/out/levels.md` of Dec 4, tree c4e49921, seed 0, the
+wide window, his kept-alive rider who does not chase):** all fights won on LA3.7 and LA4.7 and a fight
+short on the other six seventh levels. Here `rides` kills it on LA1.7 and LA2.7 and on no other. The two
+are not the same ride (his tree is two days older, his view is the bar's, his window the wide one); I did
+not look into why they differ and claim nothing of it.
+
+**J2'S READ OF e9445810, AND THE CURE (4ca34511).**
+- THE RED, MEASURED by J2 in his sparse clone at 10:37:45 AM MT and by me after (the file of e9445810 with
+  `research/` moved aside, no word given: exit 1, "Failed Suites 1", ENOENT on
+  `research/round8/model/balance_model_corrected_output.txt`): the file imported `tests/bots/files.ts`,
+  which reads that file on import, before `describe.runIf` is asked. My clone holds it (my tenth sparse
+  line), so my folder was green; in a clone without it the boss folder was red by this file alone.
+- THE CURE: `tests/bots/files.ts` is not imported. The three files the riders' mind is made of are read by
+  `bots/plan.ts`'s own names (MODEL_FILE, SYSTEMS_FILE, BUILD_FILE: all of `game-plan/`), on the first ride
+  and never before; `data` is `buildData()`. MEASURED with `research/` moved aside whole and put back after
+  (tree clean): no word, exit 0, 1 file skipped; `RUNNER_CHASE=LA1.7`, 10:42:48 to 10:45:19 AM MT, exit 0,
+  2 of 2: the four lines of the table to the digit; then LA6.7, LA1.6, LA7.7 and LA8.7 as three runs side
+  by side, 10:45:37 to 10:50:11 AM MT, each exit 0: their sixteen lines to the digit.
+- NO TEST HOLDS THE RED: it is a fact of a clone, not of the game, and the proof is the run above. A PICK,
+  said to J2.
+- The ride's cap is a named count now (`CAP_LENGTHS`, J2's small thing (a)).
+- THE ESCAPE BAR IS COUNTED (J2's small thing (b)): each ride prints how much of the bar ran in its fight,
+  by the role's own word of it (`BossFight.escapeLeft`). **MEASURED on the 20 rides ridden again** (LA1.7,
+  LA1.6, LA6.7, LA7.7, LA8.7): in all 11 fights the Runner got away from, **the bar ran 30.0 s of 30.0 s**,
+  while the fights stood 35.4 s to 43.8 s. So the seconds over 30 are ticks on which the bar does not run
+  (the warning and the entry before it, the ticks its body cannot be hit, the leaving after it): what was
+  SEEN, NOT EXPLAINED in the first writing of this block is explained, and it is no row. The other 76 rides
+  were NOT ridden again: their bar is not counted.
+- **SEEN, no fault claimed**: LA1.7, seed 0, `rides`: the Runner is KILLED in a fight whose bar ran 30.0 s
+  of 30.0 s. So a Runner whose bar has run out can still be killed while it leaves (1 of the 9 kills among
+  the 20 rides; the other 8 ran 12.1 s to 28.7 s). Whether the plan wants that is J2's to read.
+- After the cure: tsc exit 0; the boss folder alone on 4ca34511, nothing worked beside it, 10:50:43 to
+  10:56:50 AM MT, exit 0: 260 files passed and 2 skipped, 4,435 passed, 0 failed, 23 skipped, 11 todo,
+  365.24 s.
+- WHAT J2 RAN ON e9445810 (STATED, his mail of 10:41 AM MT, word for word): "by git two commits over the
+  taken 79d3c938, the trailer once each, 2 paths (the new file 198 lines, the report +104), no file of src.
+  tsc exit 0. With the one research file put into the tree by hand and taken out after (tree clean):
+  RUNNER_CHASE=LA1.7, 10:38:33 to 10:41:10 AM MT, EXIT 0, 2 of 2, 155 s: the four lines equal your table:
+  rides killed 34.6 s and 32.4 s, chases killed 18.1 s and 16.4 s, rider level 26 and 28, the chaser's
+  middle 1.00 and 1.01 L. NOT RUN by me: the other 23 levels (92 of your 96 rides are STATED to me), the
+  folder whole, no-clock, quick list, build, replay, whole npm test."
+
+**NOT RUN**: the quick list, the build, the replays, the whole npm test, Chromium. No third seed, no view
+but the fixture's first, no cap row but `computer`. No chaser who minds the marks (he would come less
+near). The riders' builder's own chaser (his local branch, not handed in) is not ridden.
+
+**PICKS**:
+1. The measure is on the real loop with the riders' builder's start and mind, read only, and not in the
+   seat's fixture as my naming of 9:48 AM MT said: the fixture stands the boss module on stubs of the
+   others (tests/sim/boss/role-helpers.ts l.167), no weapon of the knight strikes there, so it cannot say
+   "catches". The row's own words ask it so ("J2's with H's rides (wait on nothing)"). To undo:
+   delete the one file.
+2. `chases` is straight at the body, the most a chase can be (the file's header). To undo: `chase`.
+3. `keptAlive`, so that every ride sees the fight's end; the floor is counted in its place.
+4. Seeds 0 and 1; the fixture's first view; no weapon lent.
+
+**WHAT THE ROW IS NOW**: no fault of a role is claimed and no number is moved. Whether the stronger
+Runner of lands 6 to 8 should fall to a full chase is the plan's and the balance's to say, not this
+seat's. O1060 (the riders' builder's chaser) is his.
+
+## J2b: FOR T53, TESTS ALONE: the Marksman and the Bombardier come to a wall of the walled way (O415, its third thing; Dec 6, 2026, 9:46 AM MT)
+
+Signed J2b. The lead's order of 9:29 AM MT ("the first open row of the mapper's list in the boss roles'
+area"): the mapper's `work/OWED.md` rev 147 on `agent/phase2-map` 2b65831a, section 2.1, names O415 first
+of the seat's twelve that wait on nothing. Named to the lead and to J2 at 9:30 AM MT; J2's word at 9:35 AM
+MT: not done anywhere by him, a new file of the seat, `role-solids.test.ts` left as it is.
+
+- **FOR THE MAPPER, O415 IS STALE ON TWO OF ITS THREE THINGS** (STATED, by reading main fe55e8f6): the
+  Warlord's run to its standard round a prop has tests of its own (`role-solids.test.ts` l.467,
+  `walk-wall-prop.test.ts` l.178), and so has a beat's body that comes round a prop by `BeatHost.round`
+  (`role-solids.test.ts` l.524, `walk-wall-prop.test.ts` l.258). Its third thing was open: "the Marksman and
+  the Bombardier on the walled way do not reach its walls in two loops" (ROLES SOLIDS, below). This block
+  closes that third, and with it the row.
+- **MEASURED FIRST, 9:30:45 to 9:31:09 AM MT** (a scratch file, not committed; that ride's rider and props
+  written again): chased through two loops on the walled way with its two props, the nearest the body's
+  edge came to a wall of the way was 1.6310 L (the Marksman), 1.5091 L (its stronger form), 1.6924 L (the
+  Bombardier); the stronger Bombardier alone came to it (883 ticks). Through eight loops the same three
+  come no nearer than 1.50 L, 1.49 L and 1.69 L. So that ride asks the way's walls of one body of four.
+- **710d4a90**: `tests/sim/boss/role-walled-way.test.ts` (new, 4 tests: the two roles, both forms). The
+  way and its props as that ride lays them; a rider of the test's own who presses the body at the way's
+  nearer wall: beside it on the side away from that wall, a third of the ring's radius off while it attacks
+  and at its edge in its rest. On every tick the body is over no prop, inside the ring's wall and through
+  no wall of the way; the ride goes on until the body has come to a wall (nearer it than one stride of its
+  own Run: `fleeStep`'s rule turns it along the wall inside the last stride), a whole loop after the loop
+  it came in is done, and two loops are. No line of the game's code moves.
+- **IT BITES, MEASURED 9:36 to 9:39 AM MT** (each a change of `role.ts` by hand, set back, the tree clean
+  after, `cmp` with the copy kept): with `footingOf` naming no wall of the map, 4 of 4 red (the Marksman
+  through the wall on tick 974, the Bombardier on tick 1711, the stronger forms on ticks 643 and 1292); with
+  `inBounds` holding nothing and `fleeStep` reading no wall together, 4 of 4 red.
+- **WHAT IT DOES NOT HOLD, MEASURED the same minutes**: any ONE of the three hands that keep a wall set
+  back alone leaves it 4 of 4 green (`inBounds` holding nothing; `fleeStep` reading no wall of the map;
+  `holdOnGround` holding in the ring alone). The others cover it: this watch tells a body through a wall,
+  not which hand kept it in. And it rides land 1's fights alone (the fixture's first of each role and form).
+- **TWO THINGS SEEN ON THE WAY, no fault claimed, told to J2**: (1) a rider who stays 1.8 L or nearer the
+  plain Bombardier of land 1 all the while has it caught by its own kegs at every joint: it stands open in
+  the place of every rest (a stand that names `next: 'blasted'`) and, moving in its rests alone
+  (`bombardier.ts`, `act`), does not move (MEASURED: eight loops at its edge, at 1.2 L and at 1.5 L, four
+  loops at 1.8 L; its edge never nearer a wall than the 2.4000 L it began at; two loops at its edge, no
+  tick on which its place changed). (2) a ride that stops on the tick the body
+  comes to the wall stays green for the plain Bombardier on a tree with no wall: hence the whole loop after.
+- MEASURED on 710d4a90, alone: `npx tsc --noEmit` exit 0; the file 4 of 4; `nice -n 15 npx vitest run
+  tests/sim/boss`, 9:39:24 to 9:45:32 AM MT, exit 0: 260 files passed and 1 skipped (261; the one skipped is
+  `marks-in-window.measure.test.ts`, not the seat's), 4,435 passed, 0 failed, 22 skipped, 11 todo, 365.81 s.
+- NOT RUN: the quick list, the build, the replay, the whole `npm test`, Chromium. Tests alone: no stored
+  ride can move by it (no file of `src` differs from main fe55e8f6).
+- PICKS: (1) "comes to the wall" is "nearer it than one stride of its own Run", not a touch: the fleeing
+  stride never closes the last part of a stride (undo: ask a touch, and the two Bombardiers go red by the
+  role's own rule). (2) The rider's third of the ring's radius is the test's own length, no number of the
+  game. (3) The ground's helpers are written again in the new file, as J2 asked: his file has one writer.
+- The two rows with no caller are held as they are (the open rows' block above).
+
+## J2b: FOR T53, TESTS ALONE: no built ground is laid 'tell' with its tell already over (Dec 6, 2026, 9:07 AM MT)
+
+Signed J2b. My own open row, named to the lead at 8:56 AM MT; on main fe55e8f6 (T51 landed), merged into
+`agent/boss-2b` (a fast-forward: the branch was an ancestor of it). No file of mine rode T52.
+
+- **13ed57d0**: `tests/sim/boss/beat-ground-tell.test.ts` (new, one clause). In every land and form of the
+  five roles as built (`rolesOn`), on the tick a mark of the beats' ground comes into the role's bag: laid
+  'tell', the tick its tell ends is ahead of the tick the state holds, and its tell without the first
+  loop's extra has a length too; laid otherwise, it is 'live' and that tick is its first. And each of the
+  eight grounds the signatures answer was laid in a ride, by its name. No line of the game's code moves.
+- **MEASURED, 8:59:41 to 8:59:58 AM MT, 1 of 1**, five loops a ride (the Runner's ride plays no loop in the
+  fixture and lays no ground: its signatures answer none, STATED by a search of `src/sim/boss` for `lifeS:`):
+
+| Ground | Where | Marks laid | Live at once | Shortest tell without the extra |
+| --- | --- | --- | --- | --- |
+| Slab Shard | Skylord, land 6 | 40 | 0 | 54 ticks |
+| Ember Rift | Warlord, land 6 | 16 | 0 | 54 ticks |
+| Wall-Shatter Ricochet | Marksman, land 5 | 260 | 0 | 54 ticks |
+| False Moorings | Bombardier, land 3 | 6 | 0 | 60 ticks |
+| Snag the Chain | Bombardier, land 8 | 10 | 0 | 54 ticks |
+| Chain Blast | Bombardier, land 4, stronger | 1 | 0 | 54 ticks |
+| Acid Backwash | Marksman, land 3 | 12 | 12 (`told`) | none |
+| Backdraft Bloom | Bombardier, land 2 | 6 | 6 (`told`) | none |
+
+- **IT BITES** (MEASURED, 9:00:09 AM MT): with `layGround`'s tell set to nought after the first loop (a
+  change of the test's time alone, set back, the tree clean after) it is red: "Skylord, land 6: Slab Shard
+  is laid 'tell' on tick 1104 and its tell ends on tick 1104".
+- **NOT HELD BY IT**: a ground a signature answers only where these rides do not go (the rider stands still
+  and every way-out check is answered yes). The search for `lifeS:` is the other half, and it is a reading.
+- MEASURED on 13ed57d0, alone: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/boss`, 9:00:26 to 9:06:45
+  AM MT, exit 0: 259 files passed and 1 skipped (260; the one skipped is `marks-in-window.measure.test.ts`,
+  not the seat's), 4,431 passed, 0 failed, 22 skipped, 11 todo, 377.47 s.
+- NOT RUN: the quick list, the build, the replay, the whole `npm test`, Chromium. Tests alone: no stored
+  ride can move by it (no file of `src` differs from main fe55e8f6).
+- PICKS: none new. The watch asks the eight names; a ninth ground is held by it only where a ride lays it.
+- J2's READ (9:26 AM MT): YES after two things, both done in the commit over this block's first: his report
+  commits b89910fa merged in (his block below, whole), and the test's header says what it holds of the
+  Runner (nothing but its lands counted). The file again 1 of 1 (9:26:22 to 9:26:27 AM MT), tsc exit 0.
+
+## J2: AFTER T51 LANDED: the three heads' replays, the probe, the Warlord's part read, the folder on main fe55e8f6 (Dec 6, 2026, 7:58 AM MT)
+
+Signed J2. Nothing of `src/` or `tests/` moves in this commit: the report alone, over main fe55e8f6 (T51
+landed 7:31:10 AM MT; my 5908ff93 and J2b's 63af62e5 are in it; `agent/boss-2` came to it by a fast-forward).
+It is NOT a hand-in for T52: it rides with the seat's next sha.
+
+**THE FOUR RED FILES OF THE PAUSED RUN, ALONE** (the lead's ruling of 2:47 AM MT). MEASURED 4:45:20 to
+4:47:41 AM MT on eb0af9a3: EXIT 0, 4 files of 4, 29 passed, 0 failed, 4 skipped, 137.62 s. None a fault; no
+owner was mailed (the table is in the block of row 4, below).
+
+**THE FIRST HEAD OF T51, trial/t51 586bae19, tree c0162015.** MEASURED 4:58:40 to 4:58:43 AM MT, alone,
+`npm run replay`: EXIT 1, 0 of 10, none PLAYED: all ten REFUSED (ReplayDataSetError), made on the data set
+dda77d72..., the head's 7cfd53ae... (DV69 to DV74 moved `src/data`; `replays/` and `judged/` were main's).
+Mailed at 5:03 AM MT.
+
+**THE PROBE** (the lead's leave of 5:06 AM MT; never committed; the tree set back by git). STATED:
+`node bots/run.mjs --record replays` on 586bae19, 5:03:35 to 5:07:06 AM MT, EXIT 0, 4 of 4 recorded. All
+four rides moved in play and kept their route:
+
+| Ride | Stored (data dda77d72) | Anew (data 7cfd53ae) |
+| --- | --- | --- |
+| la1-1-none-seed-0 | clear at tick 41063, 41833 steps, 121 checkpoints | clear at tick 41109, 41859 steps, 120 checkpoints |
+| la1-1-death | death at tick 12121, 12422 steps, 43 checkpoints | death at tick 9238, 9458 steps, 34 checkpoints |
+| la1-1-all-seed-0 | clear at tick 38239, 39190 steps, 133 checkpoints | clear at tick 38206, 39137 steps, 127 checkpoints |
+| la1-1-death-revive | death at tick 12893, 13974 steps, 47 checkpoints | death at tick 10028, 11069 steps, 40 checkpoints |
+
+The riders builder's files of the second cut end on the same ticks and steps (MEASURED, the third head's
+replay below). UNKNOWN: whether the no-upgrades rider of seed 3 dying 2,883 ticks sooner is the ride's own
+scatter or a weaker knight; one seed shows neither, and I did not chase it (the riders builder's table of
+sixty rides is the measure).
+
+**J2b's WARLORD'S PART, 50ed728b, READ AND RUN** (his block above). MEASURED in my review tree at that sha:
+`tests/sim/boss/warlord-entry-marks.test.ts` 5 of 5 (5:08:25 AM MT); the red reproduced with `warlord.ts`
+of 177d65eb, 5 failed of 5, each for the key absent in a call's tell; with row 4's file, the Skylord's
+marks and the beats' helpers' marks 4 files, 22 of 22; tsc exit 0; `node tools/replay.mjs` alone 5:09:21 to
+5:16:12 AM MT, EXIT 0, 10 of 10 equal, each ride played ONCE, on main 06f459f6's data. His 63af62e5 over it:
+the report alone, CHECKED BY GIT. NOT RUN by J2 on his sha: the folder, the quick list, the build, the full
+replay.
+
+**THE SECOND HEAD, trial/t51b f009e439, tree fdac4e90.** THROWN AWAY: the replay begun 6:06:47 AM MT was
+stopped at 6:09:40 AM MT at the lead's word (the head moved); no ride had ended.
+
+**THE THIRD HEAD, trial/t51c ebe45feb, tree d01f2a86.** MEASURED 6:09:49 to 6:29:23 AM MT: the ten stored
+rides twice at the three rates, 10 passed, 0 failed: equal at every checkpoint and at the end, both plays,
+and at each picture rate. Run as TWO commands side by side, each `node tools/replay.mjs --twice --all-rates
+<files>`: the four judged of 20261202 (EXIT 0, "4 of 4", ended 6:29:23) and the four of `replays/` with the
+two judged of 20261203 (EXIT 0, "6 of 6", ended 6:26:08); nothing else on the machine. A replay has no time
+limit and no clock in it. Taken by the lead at 6:30 AM MT.
+
+**THE LANDED MAIN fe55e8f6.** MEASURED 7:50:19 to 7:56:59 AM MT, alone: `npx vitest run tests/sim/boss`,
+EXIT 0, 259 files: 258 passed, 0 failed, 1 skipped (`marks-in-window.measure.test.ts`); 4,463 tests: 4,430
+passed, 0 failed, 22 skipped, 11 todo; 397.34 s. tsc exit 0 (7:57:15 AM MT). NOT RUN on fe55e8f6: the quick
+list, the build, the replay, the whole `npm test`, Chromium, the page check.
+
+**SLIPS OWNED.** None new in this stretch. Free disk 4.1 GB of 25 at 7:49 AM MT.
+
+**THE SEAT'S OPEN ROWS** are J2b's list above, unchanged: a role's `entryPoints` for the Bombardier, the
+Runner, the Marksman and the Warlord (no caller); a death in a beat's tell on the roles other than the
+Skylord (NOT TESTED); ground that stays, laid with a tell of no length (UNKNOWN whether any is built).
+
+**ON THE ROW "A DEATH IN A BEAT'S TELL ON A ROLE OTHER THAN THE SKYLORD"** (written 7:59 AM MT; mailed to the
+lead as a correction of my T52 CUT mail, where I had picked it as the next row). STATED, by reading main
+fe55e8f6, not measured on the three roles: the frame takes the key off on the death tick for every role
+(`src/sim/boss/index.ts`, `clearMade`, `delete fight.entryMarks`, reached at the death after the role's
+`died`, and at the Runner's leave); the boss agent's `tests/sim/boss/entry-marks.test.ts` holds that line on
+a giant's death. No key can stand in a beat of the Bombardier, the Runner or the Marksman today: no
+signature asks `marks: true` there. I build no test on it: it would need a made-up signature and would hold
+the boss agent's line a second time. The row stays as J2b wrote it: the first caller owes the red test.
 
 ## J2b: THE WARLORD'S CALL TO ARMS WRITES `BossFight.entryMarks`; a child over the T51 hand-in (Dec 6, 2026, 5:26 AM MT)
 

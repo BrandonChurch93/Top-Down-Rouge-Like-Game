@@ -202,8 +202,12 @@ export interface Host {
    * null when it is dead and gone by the birth (a Splitter's brood rises after its tell). With `small` the
    * child is a Small Child of the body (ENEMIES-behaviours.md l.343: the health class given, Walk, Graze on
    * touch only, no card of its own, no experience and no loot); without it, a body as the roster has it.
+   * With `hpClass` (and no `small`) the child is the roster's body in all but its health class: the class
+   * word given and that class's health of the data, times the share its living parent came with, the whole
+   * when none lives (ENEMIES-elites.md l.77, "Kennel Call raises Fodder Gargoyle Hounds at Run speed with Pack
+   * Flanker pursuit and Cut-in"). The hand reads the word from its card. Both words together are a fault.
    */
-  spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild): Enemy | null;
+  spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild, hpClass?: string): Enemy | null;
   /**
    * The births a cast may tell (the manager's BUILD-53, point 10, as the lead told it on Dec 4, 2026, 8:47 AM
    * MT; kit/addenda/023, rule 1, "No warning is shown for a body that is not born"; ENEMIES-elites.md l.21,

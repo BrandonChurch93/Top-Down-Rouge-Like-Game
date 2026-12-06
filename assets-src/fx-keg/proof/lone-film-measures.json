@@ -1,0 +1,194 @@
+[
+ {
+  "film": "Dusk Knight - Dead Fuse a lone pop twice on the darkest floor, the grit fading with the smoke, true speed then a quarter, computer - main fe55e8f6 - 1920x1080.mp4",
+  "bytes": 3438696,
+  "sha256": "d7965b4c43dd335cbabb15becc124aacefa771732a0cd59d62656e857ccd7979",
+  "probe": "1920,1080,60/1,720",
+  "rows": [
+   {
+    "filmFrame": 26,
+    "popId": 0,
+    "tick": 6,
+    "meanOffTheStill": 2.62,
+    "meanOffTheBare": 5.41,
+    "theStillOffTheBare": 3.25
+   },
+   {
+    "filmFrame": 33,
+    "popId": 0,
+    "tick": 13,
+    "meanOffTheStill": 2.33,
+    "meanOffTheBare": 3.91,
+    "theStillOffTheBare": 1.86
+   },
+   {
+    "filmFrame": 93,
+    "popId": 1,
+    "tick": 6,
+    "meanOffTheStill": 2.7,
+    "meanOffTheBare": 5.38,
+    "theStillOffTheBare": 3.25
+   },
+   {
+    "filmFrame": 249,
+    "popId": 0,
+    "tick": 6,
+    "meanOffTheStill": 2.46,
+    "meanOffTheBare": 5.45,
+    "theStillOffTheBare": 3.25
+   },
+   {
+    "filmFrame": 546,
+    "popId": 1,
+    "tick": 13,
+    "meanOffTheStill": 2.21,
+    "meanOffTheBare": 3.88,
+    "theStillOffTheBare": 1.84
+   }
+  ]
+ },
+ {
+  "film": "Dusk Knight - Dead Fuse a lone pop twice on the darkest floor, the grit fading with the smoke, true speed then a quarter, upright phone - main fe55e8f6 - 1180x2556.mp4",
+  "bytes": 4416230,
+  "sha256": "41fc901b42a76e705b3bd8761c37d6e16e6eb4f9298e5248a513ccbe798ac9ad",
+  "probe": "1180,2556,60/1,720",
+  "rows": [
+   {
+    "filmFrame": 26,
+    "popId": 0,
+    "tick": 6,
+    "meanOffTheStill": 2.44,
+    "meanOffTheBare": 5.27,
+    "theStillOffTheBare": 3.28
+   },
+   {
+    "filmFrame": 33,
+    "popId": 0,
+    "tick": 13,
+    "meanOffTheStill": 2.15,
+    "meanOffTheBare": 3.78,
+    "theStillOffTheBare": 1.88
+   },
+   {
+    "filmFrame": 93,
+    "popId": 1,
+    "tick": 6,
+    "meanOffTheStill": 2.49,
+    "meanOffTheBare": 5.26,
+    "theStillOffTheBare": 3.29
+   },
+   {
+    "filmFrame": 249,
+    "popId": 0,
+    "tick": 6,
+    "meanOffTheStill": 2.28,
+    "meanOffTheBare": 5.31,
+    "theStillOffTheBare": 3.28
+   },
+   {
+    "filmFrame": 546,
+    "popId": 1,
+    "tick": 13,
+    "meanOffTheStill": 2.04,
+    "meanOffTheBare": 3.74,
+    "theStillOffTheBare": 1.86
+   }
+  ]
+ },
+ {
+  "film": "Dusk Knight - Dead Fuse a lone pop twice on the palest floor, the grit fading with the smoke, true speed then a quarter, computer - main fe55e8f6 - 1920x1080.mp4",
+  "bytes": 3958453,
+  "sha256": "b946bf96f579cf42633a856ab56f7468c976822e49c992064a174ba5f7b7db2a",
+  "probe": "1920,1080,60/1,720",
+  "rows": [
+   {
+    "filmFrame": 26,
+    "popId": 0,
+    "tick": 6,
+    "meanOffTheStill": 2.69,
+    "meanOffTheBare": 7.01,
+    "theStillOffTheBare": 4.77
+   },
+   {
+    "filmFrame": 33,
+    "popId": 0,
+    "tick": 13,
+    "meanOffTheStill": 2.39,
+    "meanOffTheBare": 4.79,
+    "theStillOffTheBare": 2.73
+   },
+   {
+    "filmFrame": 93,
+    "popId": 1,
+    "tick": 6,
+    "meanOffTheStill": 2.77,
+    "meanOffTheBare": 6.91,
+    "theStillOffTheBare": 4.7
+   },
+   {
+    "filmFrame": 249,
+    "popId": 0,
+    "tick": 6,
+    "meanOffTheStill": 2.47,
+    "meanOffTheBare": 6.99,
+    "theStillOffTheBare": 4.77
+   },
+   {
+    "filmFrame": 546,
+    "popId": 1,
+    "tick": 13,
+    "meanOffTheStill": 2.22,
+    "meanOffTheBare": 4.74,
+    "theStillOffTheBare": 2.7
+   }
+  ]
+ },
+ {
+  "film": "Dusk Knight - Dead Fuse a lone pop twice on the palest floor, the grit fading with the smoke, true speed then a quarter, upright phone - main fe55e8f6 - 1180x2556.mp4",
+  "bytes": 5232779,
+  "sha256": "24ea3c53343c531c8962f6d673f98356210babd2c0f0929ed270c89d9c3a6503",
+  "probe": "1180,2556,60/1,720",
+  "rows": [
+   {
+    "filmFrame": 26,
+    "popId": 0,
+    "tick": 6,
+    "meanOffTheStill": 2.5,
+    "meanOffTheBare": 6.89,
+    "theStillOffTheBare": 4.81
+   },
+   {
+    "filmFrame": 33,
+    "popId": 0,
+    "tick": 13,
+    "meanOffTheStill": 2.21,
+    "meanOffTheBare": 4.66,
+    "theStillOffTheBare": 2.76
+   },
+   {
+    "filmFrame": 93,
+    "popId": 1,
+    "tick": 6,
+    "meanOffTheStill": 2.59,
+    "meanOffTheBare": 6.81,
+    "theStillOffTheBare": 4.75
+   },
+   {
+    "filmFrame": 249,
+    "popId": 0,
+    "tick": 6,
+    "meanOffTheStill": 2.3,
+    "meanOffTheBare": 6.88,
+    "theStillOffTheBare": 4.81
+   },
+   {
+    "filmFrame": 546,
+    "popId": 1,
+    "tick": 13,
+    "meanOffTheStill": 2.07,
+    "meanOffTheBare": 4.62,
+    "theStillOffTheBare": 2.72
+   }
+  ]
+ }
+]

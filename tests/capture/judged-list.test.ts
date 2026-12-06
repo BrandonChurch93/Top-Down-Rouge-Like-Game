@@ -4,8 +4,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { COLUMNS, NOT_SET, PHASE_COLUMN, SETTER, WAY_OUT_COLUMNS, countLine, endWords, judgedRows, judgedText, rowCells, viewWord, wayOutLines } from '../../tools/lib/judged-list.mjs';
-import { configWindows, viewLacks, kindOf } from '../../tools/lib/views-read.mjs';
+import { COLUMNS, NOT_SET, PHASE_COLUMN, SETTER, WAY_OUT_COLUMNS, afterEndWords, countLine, endWords, judgedRows, judgedText, rowCells, scrollWords, viewWord, wayOutLines } from '../../tools/lib/judged-list.mjs';
+import { SCROLLS, configWindows, viewLacks, kindOf } from '../../tools/lib/views-read.mjs';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -145,6 +145,27 @@ describe('a view of the judged list', () => {
     expect(endWords('Defeat', 'a_moment')).toContain('`a_moment`');
     expect(endWords('Defeat', 'a_moment')).not.toBe(endWords('Defeat'));
     expect(rowCells(bare)[at]).toBe(`the Results. ${endWords('Defeat')}`);
+  });
+
+  it('says of a view whose list is turned that it is, and of a view after the ride\'s end how many calls after, each after the table\'s own words and after the end\'s', () => {
+    const [word] = SCROLLS as [string];
+    const list = judgedRows(oneUnit({ still1: still, still2: { ...still, scroll: word }, still3: { ...still, afterEnd: 4 }, still4: { ...still, shows: 'the Results', end: 'Defeat', scroll: word, limit: 'A LIMIT: two.' } }), { windows, find: () => found });
+    const [plain, turned, after, all] = list.rows as [typeof list.rows[number], typeof list.rows[number], typeof list.rows[number], typeof list.rows[number]];
+    expect([plain.scroll, turned.scroll, after.scroll, all.scroll]).toEqual([null, word, null, word]);
+    expect([plain.afterEnd, turned.afterEnd, after.afterEnd, all.afterEnd]).toEqual([null, null, 4, null]);
+    const at = COLUMNS.indexOf('What it shows');
+    expect(rowCells(plain)[at]).toBe(still.shows);
+    expect(rowCells(turned)[at]).toBe(`${still.shows}. ${scrollWords(word)}`);
+    expect(rowCells(after)[at]).toBe(`${still.shows}. ${afterEndWords(4)}`);
+    expect(rowCells(all)[at]).toBe(`the Results. ${endWords('Defeat')} ${scrollWords(word)} A LIMIT: two.`);
+    expect(scrollWords(word)).toContain(word);
+    expect(scrollWords(word)).toMatch(/wheel/);
+    expect(afterEndWords(4)).toContain('4 calls');
+    expect(afterEndWords(1)).toContain('1 call ');
+    expect(afterEndWords(4)).not.toBe(afterEndWords(5));
+    // A view that is not set says neither, whatever the config holds.
+    const waits = judgedRows(oneUnit({ still2: { ...still, seed: null, scroll: word } }), { windows, files: [] });
+    expect(rowCells(waits.rows[0]!)[at]).toBe(still.shows);
   });
 
   it('waits on the one who sets the views when the config names nobody, and on the config\'s word when it names one', () => {

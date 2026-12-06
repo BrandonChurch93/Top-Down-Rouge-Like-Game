@@ -242,7 +242,13 @@ function ride<K extends RoleKit>(asked: Asked<K>): Seen {
       if (row.kind !== 'hazard') fault(h, `its row is "${row.kind}", not a hazard's`);
       if (row.mark !== asked.footprint) fault(h, `its row says the footprint "${row.mark}", not "${asked.footprint}"`);
       const rec = recorder(1 / 32, f.state.clock.tick + 1);
-      hazard({ ...row } as unknown as WorldItem, rec.sink);
+      // THE WHOLE MARK, bared of the scene's cut: a dive's lane that passes a locked ring's face is listed
+      // with the ring (the scene builder's e0eec44b, Dec 6, 2026, 12:02 PM MT) and painted no farther than
+      // the face (MARKS 22; cross-swoop.test.ts and ring-fence-wired.test.ts hold that); this file asks the
+      // card's whole rectangle of the painter (RED on the joined head, Dec 6, 2026, 12:04 PM MT: 2 failed,
+      // "a place of the card's grown rectangle has no paint").
+      const { paintCut: _cut, ...bare } = row as unknown as WorldItem;
+      hazard(bare as WorldItem, rec.sink);
       const parts: Part[] = rec.parts;
       if (h.mark?.preview === true) seen.previews += 1;
       else if (live) seen.strikes += 1;

@@ -3147,7 +3147,7 @@
         410,
         194
       ],
-      "sha256": "ce2ebc15c5e2a71f80f0b52bf2204d31317d720ae3624f95275fbe4760ca0a71"
+      "sha256": "ecde6e2210956a69740b8a3b78fa0e39a1a94bb0dfc7a73fe226b4dec73cd80a"
     },
     "art.defeat.knight": {
       "kind": "piece",
@@ -3161,7 +3161,7 @@
         410,
         141
       ],
-      "sha256": "997a3c0b0b0cb8022d04f22de35583f988ba606a4c6673f0dd0075ceae725b00"
+      "sha256": "ceff4c52973b2fb25d182815e8b2b7b3bbf90a1939c28d7d00c3074857e50a92"
     },
     "chest.front.closed": {
       "kind": "piece",
@@ -3771,6 +3771,23 @@
         195
       ],
       "sha256": "40bc7239e94411fbbbd132644ba536fbeccbf8154be098db8b759d1c671dacca"
+    },
+    "section.strip.iron.tall": {
+      "kind": "plate",
+      "status": "not approved",
+      "bound": "KIT 71. THE TALL CHEST RIBBON: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:17 AM MT: \"EVERY CHEST RIBBON IS TOO LOW FOR A NAME WITH A TAIL ... THE FACE GROWS, THE WORD DOES NOT SHRINK: a tall kind of the chest ribbon whose flat face holds capitals + tail + 2 clear rows on both sides in the four windows at Text 100 and 150\"; his word of 10:42 AM MT: \"Q1 THE TALL CHEST RIBBON WHOLE: YES, build it now, the kept ribbon staying until the third helper has wired every place ... lay the rows un-mirrored from another stretch of the same ribbon ... no wiring before I have looked. Q2 the name section.strip.iron.tall, a working picture NOT APPROVED, bound like plate.boss_name.tall: YES\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the kept ribbon as the kit ships it (`trim/section.strip.iron.webp`, 1896 x 198, the trimmed copy of its `take` here, the kit's own picture under original/, which stays as it came) made 32 rows higher by assets-src/ui-kit/tall/ribbon.py (run by tall/make.py): every px is one px of the kept ribbon moved whole rows down and whole columns along, the pieces joined along the cut on which they differ least; the head and the foot are the kept ribbon's own where they stood, both studs stand with their shade as far from the middle row as they stood, and the rows laid in are the field of another stretch of the same ribbon; its caps are the kept ribbon's (held by the make). No layout names it and no code lays it yet: the kept ribbon stays in every place until the third screens helper has wired it, and nothing is wired before the lead has looked (his word above). It is to be laid in the place of `section.strip.iron` at the kept ribbon's own scale (its box as high as the kept ribbon's box times 230 over 198), so rim and studs are alike (pipeline/art/ui_kit.mjs `LAID_BY_CODE`).",
+      "caps": [
+        153,
+        153
+      ],
+      "original": "tall/section.strip.iron.tall.webp",
+      "take": "original/section.strip.iron.webp",
+      "take_sha256": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
+      "size": [
+        1896,
+        230
+      ],
+      "sha256": "0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63"
     },
     "icon.arrow": {
       "kind": "glyph",

@@ -26,6 +26,10 @@ function defeated(window: string): Core {
   return core;
 }
 const ASKED = STOOD_FOR as Record<string, string>;
+/** The tall box's piece: the first of the kit's list. */
+const TALL = Object.values(ASKED)[0]!;
+/** The window's left edge, in the layout's units. */
+const EDGE = 0;
 
 describe('the Defeat art', () => {
   it('the binder reads the kit\'s own list of the placeholders that stand for a part', () => {
@@ -53,8 +57,10 @@ describe('the Defeat art', () => {
       if (piece.kind !== 'rect') throw new Error('a piece is a rect');
       expect(piece.piece!.part, window).toBe(part);
       // The box is the placeholder's own and nothing of the placeholder's look is left: the item is the one the
-      // part alone composes to in that box.
-      const bare: LayoutElement = { name: 'box', box: asking[0]!.box!, bleed: true, part };
+      // part alone composes to in that box. The tall box's piece lies to the window's left edge and ends where
+      // the placeholder ends (the lead's row of Dec 6, 2026, 9:59 AM MT; tests/ui/binders/results-knight-edge.test.ts).
+      const [x, y, w, h] = asking[0]!.box! as [number, number, number, number];
+      const bare: LayoutElement = { name: 'box', box: part === TALL ? [EDGE, y, x + w, h] : [x, y, w, h], bleed: true, part };
       const alone = compose({ ...file, elements: [bare] }, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale });
       expect(alone.items.length, window).toBe(1);
       expect(piece, window).toEqual(alone.items[0]);
