@@ -2,6 +2,67 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 5, 2026, 10:18 PM MT: main 054cb0ea merged (the T50 hand-in 2ced2aef), and THE COUNTED WORK OF A HAND'S FIRST PAINT (the lead's row of 10:05 PM)
+
+THE MERGE: main 054cb0ea (the stick round) merged into agent/packs-t50 as 2ced2aef, a merge commit, no conflict,
+nothing mended after it. MEASURED on 2ced2aef, 10:07 to 10:08 PM: the quick list 32 files, 205 passed; tsc 0; build
+0; the ledger --check PASS (peak 291.3 of 300 MB; played ipad 112.2, with LA1.10 252.6 of 290). Handed in 10:09 PM,
+taken 10:14 PM. READ for the lead's one line before the cut: no test or check of tests/doorways, tests/packs,
+src/app/doorways or src/packs lays a view by a typed number (the played check takes its start from the data by
+tools/lib/judged-ride.mjs `windowStart`) and none reads the side the knight faces. What ADDENDUM 035 moves of
+mine: the ledger's played row (ridden at the start of 1.00) is stale the moment the data says 0.75; no test turns
+red by it, so the `--write` ride on the trial's head is a step of the cut (the lead: YES).
+
+THE TEST OF COUNTED WORK, commit 6292364d (five files under tests/doorways/, none elsewhere):
+
+- `hand-paint-check.mjs` rides the built page in its driven drive (`?mode=capture`), a window of the rule at a
+  time, the knight standing: a first page steps to the first hand drawing nothing and tells its step; a second,
+  fresh page rides to the step before it with a picture a second of the run, makes one step, and the work of the
+  next picture, the hand's first, is read at a count laid under the page before its scripts (createTexture; the
+  layings on the card by where their dots come from: an array worked out in script, a canvas of words, a decoded
+  picture, room alone; measureText; fillText and strokeText; the draws). `--write` writes
+  `tests/doorways/hand-paint.row.json`. About 75 s for the four windows here.
+- `hand-paint.mjs`: the count's script, the lines, the judging. `hand-paint.test.ts`: 16 tests; the script held
+  on a made card and a made pen, the judging on made numbers with red controls, and the row of the tree judged.
+- RED FIRST, MEASURED 10:16 PM: as plain tests the three counts of today's hand were red (3 failed, 13 passed);
+  they stand as `it.fails` OWED for the new hand. When the new hand's row is within a line its `it.fails` turns
+  red and is made a plain test.
+
+TODAY'S HAND, MEASURED 10:14 PM on the build of 2ced2aef (the same counts in a ride of 10:12 PM: the count does
+not move from ride to ride):
+
+| window | the hand's step | textures made | worked out in script (dots) | canvases of words laid (dots) | room alone | texts measured | texts written | draws (the ride's picture before, the picture after) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| wide | 603 | 45 | 2 (131,072) | 55 (829,440) | 4 | 269 | 218 | 24 (15, 24) |
+| ipad | 674 | 45 | 2 (131,072) | 47 (1,720,320) | 4 | 256 | 203 | 22 (17, 22) |
+| phoneUpright | 473 | 44 | 4 (262,144) | 43 (1,712,128) | 4 | 242 | 187 | 23 (19, 23) |
+| phoneSideways | 603 | 39 | 2 (131,072) | 42 (1,548,288) | 4 | 245 | 186 | 21 (15, 21) |
+
+The picture after the opening one makes no texture, lays nothing and writes no text, in every window.
+
+THE LINES (PICKS, each typed once in `LINES` of hand-paint.mjs; the lead's mail of 10:05 PM names the three counts
+and no number; game-plan/BALANCE-feel.md l.412 names the stall and no share of it for one picture):
+
+| count | the line | today | judged as |
+| --- | --- | --- | --- |
+| pictures worked out in script and laid on the card | none | 2 to 4 | OWED (it.fails) |
+| textures made | 20 at most | 39 to 45 | OWED (it.fails) |
+| texts written on a canvas | 100 at most | 186 to 218 | OWED (it.fails) |
+| draws | twice the ride's picture before it at most | 21 to 24 of 30 to 38 | a plain test, green; red control on made numbers |
+| the picture after it: textures made, layings, texts written | none | none | a plain test, green; red control on made numbers |
+
+WHY THESE: the two numbers are about a half of the least of today's four windows, so the new hand is held to
+half of today's counted work of words; none worked out in script because that work can be made before the ride's
+clock begins, in the land's first picture, which the plan's line leaves out. The draws are not what the picture
+costs (two more to nine more than a ride's picture), so they are a guard alone. STATED, from the profile of the
+entry below, not held by a test: a picture worked out in script cost 6 to 12 ms here; the words' textures 27 to
+47 ms for about 43; the measuring 13 to 21 ms for about 242.
+
+NOT DONE, NOT RUN: the second hand's first picture (a card is not pressed by the control's door in the driven
+drive: `pressControl('card:0')` gave false at the hand); the same count in the page's own loop (STATED alike: one
+`paint` of src/app/game.ts draws both); the texts measured are counted and not judged; a real card. The check is
+in no seams list; its row is mine to write again when the new hand is in.
+
 ## Dec 5, 2026, 9:25 PM MT: THE FIRST HAND'S FIRST PAINT, profiled (the lead's row of 9:05 PM), and the sideways phone and the computer window through the first hand
 
 NO HAND-IN: this entry moves this file alone; nothing built. Mailed 9:23 PM (the profile) and after this entry (the two windows).
