@@ -57,6 +57,8 @@ import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healt
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 /** The kind of the rules' overlay that is the Revive prompt (src/sim/contract/types.ts, ReviveOverlay; exact-rules G1). */
 const OVERLAY_REVIVE: NonNullable<State['run']['overlay']>['kind'] = 'revive';
+/** A chest's panel, by the contract's own word (types.ts, ChestOverlay.kind): the bar under the mount and the facing mark rest under it (mountBarHidden). */
+const OVERLAY_CHEST: NonNullable<State['run']['overlay']>['kind'] = 'chest';
 /**
  * The marks of an event that carry the bit `reduceMotion` while the option is on: the ones a painter moves.
  * The two rings the model lays itself (the going's cue and the coming's) carry it too, where they are laid:
@@ -1832,21 +1834,29 @@ export class SceneModel {
 
   /**
    * Where the state hides the health bar under the mount: in the death moment (the run ended by death, and no
-   * health left) and while the Revive prompt is up (mount-bar.ts, the PICKS on the two panels: a level-up
-   * hand hides nothing). ONE rule for the bar and for the quiet mark of his facing (kit/addenda/036, rule 8:
-   * "shown where the bar under his mount is shown and hidden where that bar is hidden, by the scene's rule
-   * for that bar and by no rule of its own").
+   * health left), while the Revive prompt is up and while a chest's panel stands (mount-bar.ts, the PICKS on
+   * the panels: a level-up hand hides nothing). ONE rule for the bar and for the quiet mark of his facing
+   * (kit/addenda/036, rule 8: "shown where the bar under his mount is shown and hidden where that bar is
+   * hidden, by the scene's rule for that bar and by no rule of its own").
+   * A CHEST'S PANEL (the lead's ruling of Dec 6, 2026, 1:00 PM MT, point 1: "the bar and the facing mark rest
+   * under the panel of the chest alone, the level-up hand as it stands"; on the upright phone they showed
+   * through the dim right under the reward card).
+   * PICK (the ruling says "the panel of the chest" and names no stage of it; no plan line): at every stage of
+   * the chest's overlay (types.ts, ChestOverlay.stage: reveal, choice, summary), from the open to Collect, so
+   * that they go once and come once a chest. To undo: a test of the stage beside the kind's.
    */
   private mountBarHidden(state: State): boolean {
     if (!(state.rider.hp > 0) || riderWord(state) === RIDER_STATE.down) return true;
-    return state.run.overlay !== null && state.run.overlay.kind === OVERLAY_REVIVE;
+    const overlay = state.run.overlay;
+    return overlay !== null && (overlay.kind === OVERLAY_REVIVE || overlay.kind === OVERLAY_CHEST);
   }
 
   /**
    * The health bar under the mount (mount-bar.ts): one `health` item of the look MOUNT_BAR_LOOK under the
    * knight's shown place, with the share of his health left. None where the player shows none, where the
-   * pack held has no health mark, in the death moment (the run ended by death, and no health left), and
-   * while the Revive prompt is up (mount-bar.ts, the PICKS on the two panels: a level-up hand hides nothing).
+   * pack held has no health mark, in the death moment (the run ended by death, and no health left), while
+   * the Revive prompt is up and while a chest's panel stands (mountBarHidden; mount-bar.ts, the PICKS on the
+   * panels: a level-up hand hides nothing).
    */
   private mountBarItem(state: State, rx: number, ry: number): void {
     if (!this.mountBarOn) return;
