@@ -53,6 +53,9 @@ function hit(state: State, from: number): SimEvent {
  */
 const LONG_TEST_MS = 240_000;
 
+/** The kinds beside his own that say the player's word on motion in this state: the marks on the ground. */
+const SAID_TOO: readonly string[] = ['hazard', 'warning'];
+
 describe('the rider\'s moments on his item', () => {
   it('says his speed from the rules\' vel, 0 at a halt', () => {
     const { model, state } = begin();
@@ -176,10 +179,12 @@ describe('the rider\'s moments on his item', () => {
     expect(bit(under)).toBe(FLAG.reduceMotion);
     expect([under.hitAt, under.endAt]).toEqual([state.clock.tick, r.safetyUntil]);
     expect(under.angle).toBe(Math.atan2(r.pos.y - foe.pos.y, r.pos.x - foe.pos.x));
-    // In every picture of the tick, and on him alone.
+    // In every picture of the tick: on him, and on the marks on the ground (reduce-motion-marks.test.ts, of
+    // Dec 5, 2026: a danger mark's and a warning's painter steps its moving part by it); on no body, no
+    // solid, no shadow and no health mark.
     for (const alpha of [0, 0.5, 1]) {
       const list = copy(model.list(state, alpha));
-      for (const o of list) expect(o.flags & FLAG.reduceMotion, o.kind).toBe(o.kind === 'rider' ? FLAG.reduceMotion : 0);
+      for (const o of list) expect(o.flags & FLAG.reduceMotion, o.kind).toBe(o.kind === 'rider' || SAID_TOO.includes(o.kind) ? FLAG.reduceMotion : 0);
     }
     // Off again: the bit goes, the hit's three stay as they were.
     model.setReduceMotion(false);
