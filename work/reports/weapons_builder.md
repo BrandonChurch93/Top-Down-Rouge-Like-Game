@@ -2,6 +2,45 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T53: THE COMET FLAIL TAKES THE QUIVER ON ITS FIREBALL (the lead's ruling of 11:54 AM MT, Dec 6, 2026)
+
+Written at 12:59 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No PICK new of mine: the one reading in it is the lead's, named below. No number typed; no setting added.
+
+### The ruling
+
+From game-plan/BALANCE-weapons.md l.1239 ("Comet Flail as Flail for the comet and Fireball for the blast"), l.266 (the Flail: "Projectile count does nothing (two balls stay two)"), l.358 (the Fireball: "Projectile count as above") and l.346 (w_fireball_quiver_rule: "before evolving, each Quiver extra throws one more ball at the next densest spot at `quiver_extra_hit_share`; after evolving, each extra adds one child blast on a diagonal"). The lead's words: "the comet takes nothing from the Quiver; the fireball hurled each full circle takes it by the Fireball's rule before evolving: each Quiver extra hurls one more ball at the next densest spot within the fusion's own reach, at quiver_extra_hit_share."
+
+THE LEAD'S READING, named as he asked: that the before-evolving form of the rule holds for the fusion (it hurls one ball and has no child blasts). To undo: drop the loop in comet_flail.ts and the two names from its row.
+
+### What is built (commit 0ebbe741a5e245d1f0eca801bf3ad23486e1b22e, on f66eab64)
+
+- src/sim/weapons/comet_flail.ts: after the circle's own ball, one more ball for each of build.derived.extraCount, at `densestSpot(f, radius, used)` (the same search, so the same reach, aim_reach_densest_L), at the share build.derived.more.quiverHitShare. The same lines as the Fireball's own tick before evolving. The comet's swing is untouched.
+- Its `reads` row gains extraCount and more.quiverHitShare. The cards and chests builder's table (the Comet Flail reads the Quiver) now agrees with the weapon; my finding of 10:51 against his table is closed by the ruling.
+- tests/sim/weapons/fusions.test.ts: three tests under "Comet Flail ... and the Quiver", one clause each, each with a named limit of its own (CASE_MS, 60,000).
+
+### MEASURED
+
+- Red first, `npx vitest run tests/sim/weapons/fusions.test.ts tests/sim/weapons/reads.test.ts` with the tests and the row and before the code: 2 failed, 15 passed. The reds: "each Quiver extra hurls one more ball at the next densest spot, at quiver_extra_hit_share" (expected 0 to be 2: the next foe took no ball) and the row's measure in reads.test.ts (the row named two figures the weapon did not get). After the code: 17 passed.
+- "the comet takes nothing from the Quiver" is green before the code and after (it holds what stays). Shown red by a cut, the swing given `1 + f.d.extraCount` balls: 1 failed, 11 passed; put back.
+- "an extra's ball is hurled within the fusion's own reach and no further" is green before and after. NOT shown red: I found no cut of one line that hurls beyond the reach.
+- `npx tsc --noEmit`: exit 0.
+- My folder alone at 0.75, `npx vitest run tests/sim/weapons`, 12:26:09 to 12:42:00: 95 files, 3,005 passed, 0 failed, 1 skipped (3,002 + the three new). The lead's notice of the disk names 12:28 to 12:31; this run stood through it with no word of space.
+- My folder alone with the ONE line 1.00 laid over src/data/settings.json (line 2740; committed nowhere, put back, the tree clean after), 12:42:06 to 12:57:56: 95 files, 3,005 passed, 0 failed, 1 skipped.
+- `npm run build`: exit 0 (built in 11.07 s).
+- Nothing ran beside either folder run.
+
+### STATED (read, not run)
+
+- With one group only in reach, an extra's ball lands on the next spot of the grid beside the first, over the same foes: `densestSpot` skips the spots already used and nothing else. That is the Fireball's rule as it stands since it was built, and the fusion now does the same.
+- Nothing outside src/sim/weapons and tests/sim/weapons names comet_flail but data, text and layouts (rg over src, tests, tools).
+
+### NOT RUN
+
+- The whole `npm test`, and every folder but mine.
+- The cards and chests builder's test of his table against the rows (tests/sim/cards/unread.test.ts is on his head ee757c74, not in my tree).
+- Any ride (npm run bots, the play proof). A recorded ride with the Quiver and the Comet Flail carried together would differ from now on, by the ruling; whether a kept record of another seat holds such a build is UNKNOWN.
+- The new tests under addendum 042 (they step the weapons alone on the fixture and lay no hit on the rider: STATED).
+
 ## T53: MAIN OF T52 MERGED IN, AND THE GRID'S RED UNDER ADDENDUM 042 CURED (the lead's notice of 11:16 AM MT, Dec 6, 2026)
 
 Written at 12:23 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME (it moved with main's merge, 7e5612b0, and by nothing of mine). No PICK new. No number of the rules moved; no file of src changed by this section's work.
