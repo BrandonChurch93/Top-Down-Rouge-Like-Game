@@ -180,6 +180,24 @@ describe('the sparks: struck at the strike of the words (addendum 044: "the spar
     const spread = (h: [number, number][]): number => mean(h.map((p) => Math.abs(p[0] - (WORDS.x + WORDS.w / 2))));
     expect(spread(late)).toBeGreaterThan(spread(early) + WORDS.h / 2);
   });
+  // The lead's YES of Dec 6, 2026, 1:47 PM MT to my pick on the films' stills ("the sparks' fall READS CUT SHORT": thin by step 28 of the
+  // moment, none seen to fall): "the sparks keep their light longer, one setting, red first". The setting is LEVEL_UP.sparks.hold.
+  it('keep their light: at half its life a spark still wears three quarters of its strongest light, and it goes out to nothing', () => {
+    // The spark that lives longest is the brightest late: at half of the longest life its light is the most of the picture.
+    const half = LEVEL_UP.sparks.life[1] / 2;
+    expect(most(at(half))).toBeGreaterThanOrEqual(0.75 * LEVEL_UP.sparks.light);
+    // No pop at the end of a life: the light falls step by step to nothing (never up, a step of the schedule a thirtieth).
+    let was = most(at(half));
+    for (let s = half; s < 1; s += 1 / 30) { const now = most(at(s)); expect(now).toBeLessThanOrEqual(was + 1e-9); was = now; }
+    expect(most(at(1 - 1e-9))).toBeLessThan(0.02);
+  });
+  it('the fall is seen: at seven tenths of their life a quarter of them still burn at a third of their strongest or more, lower than they were struck', () => {
+    const lit = (l: Lights): [number, number][] => heads(l).filter((_, k) => l.strength[VERTS * k]! >= LEVEL_UP.sparks.light / 3);
+    const late = lit(at(0.7)!);
+    expect(late.length).toBeGreaterThanOrEqual(N / 4);
+    const mean = (v: number[]): number => v.reduce((a, b) => a + b, 0) / v.length;
+    expect(mean(late.map((p) => p[1]))).toBeGreaterThan(mean(heads(at(0)!).map((p) => p[1])) + WORDS.h / 4);
+  });
   it('Flashing reduced or off: struck over a fifth of their life, a rain and not a burst', () => {
     for (const word of ['reduced', 'off'] as const) {
       expect(heads(at(0, word) ?? { positions: [], strength: [], pale: [], indices: [] }).length).toBeLessThan(N / 4);
