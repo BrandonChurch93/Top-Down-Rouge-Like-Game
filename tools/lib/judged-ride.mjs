@@ -8,7 +8,7 @@
 // as they are. No number of the game is typed: the view's area is the data's, the HUD strip the app's.
 import { isDeepStrictEqual } from 'node:util';
 import { comparePlay, differenceWords, isRefusal, replayFaults } from './replay-run.mjs';
-import { thrownCall } from './judged-find.mjs';
+import { dropCall, thrownCall } from './judged-find.mjs';
 
 export const BOTS = 'bots/index.ts';
 const WINDOW_RULE = 'src/ui/window-rule.ts';
@@ -180,8 +180,8 @@ export function traceOf(rules, replay, measures = {}) {
   const run = sim.createSim(structuredClone(replay.start), replay.seed, replay.capRow, sim.buildModules(), { data, buildCommit: replay.buildCommit ?? '' });
   const trace = [factsOf(run.state, 0, measures)];
   for (let step = 0; step < replay.steps; step++) {
-    run.step(inputs.get(step) ?? []);
-    trace.push(factsOf(run.state, step + 1, measures));
+    const told = run.step(inputs.get(step) ?? []);
+    trace.push(factsOf(run.state, step + 1, measures, told.events));
   }
   return { trace, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state };
 }
@@ -241,6 +241,28 @@ export function fallMeasures(rules, io) {
   return { momentCalls, fly, thrownCall: thrownCall(momentCalls, fly) };
 }
 
+/** The form of a named elite in the field, the contract's word (src/sim/contract/types.ts, EnemyForm). */
+export const NAMED_ELITE = 'namedElite';
+/** The event of a chest that drops, the contract's name (src/sim/contract/events.ts). */
+export const CHEST_DROPPED = 'chestDropped';
+/** The scene's file of how long its own marks stay (LIFE_S, in seconds of the rules' clock). */
+export const SCENE_LIVES = 'src/scenes/level/standin-style.ts';
+
+/**
+ * How long the scene shows a chest dropping, in steps, and the step of it a still is taken at
+ * (tools/lib/judged-find.mjs, dropCall). The scene draws the drop as the chest's ring, which lives a burst's
+ * life and a ring's life (src/scenes/level/model.ts, the event chestDropped: `this.life.burst +
+ * this.life.ring`); both are read here from the scene's own file and turned to steps as the scene turns them
+ * (ticksOf), so that neither is typed.
+ * @param {{ sim: { ticksOf: (seconds: number) => number }, load: (file: string) => Promise<object> }} rules
+ */
+export async function dropMeasures(rules) {
+  const lives = (await rules.load(SCENE_LIVES))?.LIFE_S;
+  if (typeof lives?.burst !== 'number' || typeof lives?.ring !== 'number') throw new Error(`${SCENE_LIVES} gives no length of a burst and of a ring (LIFE_S.burst, LIFE_S.ring): the show of a chest's drop has no length.`);
+  const dropSteps = rules.sim.ticksOf(lives.burst) + rules.sim.ticksOf(lives.ring);
+  return { dropSteps, dropCall: dropCall(dropSteps) };
+}
+
 /** The places the knight's pace is kept to: a share of the mount's speed, so that a last bit lost in a sum is no slower ride. A measure of this tool. */
 const PACE_PLACES = 6;
 
@@ -267,23 +289,31 @@ export async function traceMeasures(rules) {
  * pickups that lie in the view (field.pickups) and the enemies in the view whose body shows a status
  * (Enemy.shown, the weapons' own list of what the scene draws), and the barriers that stand (barriersOf):
  * `barriers` each as `id:what` joined by commas (empty: none stands), `barriersInView` how many of them
- * touch the view.
+ * touch the view. For "a named elite, a chest dropping" (kit/07-QUALITY-BAR.md l.102): `named`, the data ids
+ * of the named elites whose body touches the view, in the field's order; `chests`, the ids of the chests that
+ * lie in the view neither touched nor opened; `drops`, the ids of the chests that the events of this step say
+ * dropped in the view (none where the caller hands no events: the start, before any step).
  * @param {object} state
  * @param {number} step
  * @param {{ finalStage?: number }} [measures] traceMeasures()
+ * @param {{ type: string, id?: number, pos?: { x: number, y: number } }[]} [events] what the step sent (StepReport.events)
  */
-export function factsOf(state, step, measures = {}) {
+export function factsOf(state, step, measures = {}, events = []) {
   const { view } = state;
   const halfW = view.w / 2;
   const halfH = view.h / 2;
   const seen = (pos, radius) => Math.abs(pos.x - view.x) <= halfW + radius && Math.abs(pos.y - view.y) <= halfH + radius;
   let inView = 0;
   let statusInView = 0;
+  const named = [];
   for (const e of state.enemies) {
     if (!seen(e.pos, e.radius)) continue;
     inView += 1;
     if (Array.isArray(e.shown) && e.shown.length > 0) statusInView += 1;
+    if (e.form === NAMED_ELITE) named.push(e.body);
   }
+  const chests = (state.field?.chests ?? []).filter((c) => !c.touched && !c.opened && seen(c.pos, 0)).map((c) => c.id);
+  const drops = events.filter((e) => e.type === CHEST_DROPPED && seen(e.pos, 0)).map((e) => e.id);
   let pickupsInView = 0;
   for (const p of state.field?.pickups ?? []) if (seen(p.pos, 0)) pickupsInView += 1;
   let bossMarks = 0;
@@ -302,6 +332,7 @@ export function factsOf(state, step, measures = {}) {
     mutationFinal: measures.finalStage > 0 ? stages.filter(([, stage]) => stage >= measures.finalStage).map(([element]) => element).join(',') : '',
     pickupsInView, statusInView,
     barriers: standing.map((b) => `${b.id}:${b.what ?? ''}`).join(','), barriersInView: standing.filter((b) => b.inView).length,
+    named: named.join(','), chests: chests.join(','), drops: drops.join(','),
   };
 }
 

@@ -203,8 +203,7 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of a second level of the land, beside LA1.1, which the sample holds; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
+          "second": null
         },
         "still2": {
           "window": "wide",
@@ -220,15 +219,14 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets the land's lord in a later phase, and a rule that finds that phase, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
+          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets the land's lord in a later phase, and a rule that finds that phase, which tools/lib/judged-find.mjs does not hold today; the land's plan in tools/judged.mjs rides the land's first and middle levels today, and the lord stands in neither"
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets a named elite of the land, and a rule that finds the elite with its chest dropping, which tools/lib/judged-find.mjs does not hold today; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
+          "second": null
         },
         "clip": {
           "window": null,
@@ -237,8 +235,7 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan of one of the land's middle levels; tools/judged.mjs holds no plan for the land and rides the data's first level alone today"
+          "replay": null
         }
       },
       "viewsNote": "Set Dec 6, 2026, 10:29 AM MT on the data set de035cc18080 by `node tools/judged.mjs --set land-1`, recorded again: the data set is the one of the replays before (de035cc18080), the build moved from 797e71729 to 535e79153; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."

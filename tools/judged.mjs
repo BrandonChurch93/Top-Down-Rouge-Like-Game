@@ -45,7 +45,7 @@ import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { CONFIG, configWindows, kindOf, secondOfStep, stepOfSecond, viewLacks } from './lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
-import { BOTS, endScreen, fallMeasures, firstMomentOf, keptAlive, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
+import { BOTS, dropMeasures, endScreen, fallMeasures, firstMomentOf, keptAlive, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
 export const FOLDER = JUDGED_DIR;
@@ -122,6 +122,19 @@ export const MIDDLE_OF_LAND = 'middleOfFirstLand';
  * still11 to still14 are the knight thrown from the saddle (`knightThrown`), one a window. PICK of the call:
  * tools/lib/judged-find.mjs, thrownCall. To undo: take the six views out of the plan and of the config, and
  * set `screens-run` again.
+ * PICK (kit/07-QUALITY-BAR.md l.102, the row of a land; l.97: "The Builder sets the seed, the level, the second
+ * and the window of every view in the phase that first builds the unit"; the config's `waitsOn` of each: "the
+ * capture agent, before the unit's first round", the lead's ruling of Dec 4, 2026, 3:27 PM MT): three views
+ * more of `land-1` from the rides the list holds, and no ride more. Still 1, "one of the land's levels with
+ * its crowd at its densest", is the sample's rule on the level of the word, since the sample holds the data's
+ * first level in the same window. The clip, "a stretch of a committed replay of one of the land's middle
+ * levels", rides the same level in the window of the unit's first still (tools/lib/judged-find.mjs,
+ * firstBossWarning, with its own PICK of the stretch). Still 4, "a named elite, a chest dropping", rides the
+ * data's first level: the rider who has bought nothing dies on the level of the word before he fells an
+ * elite, so no chest drops there (MEASURED Dec 6, 2026, 10:58 AM MT, on the four rides of seed 20261202), and
+ * on the first level he clears it (namedEliteChestDrop, with its own PICK of the picture). Still 3, the lord
+ * in a later phase, waits: the config says on what. To undo: take the three views out of the plan, write
+ * their `waitsOn` back in the config and set `land-1` again.
  */
 export const PLAN = {
   sample: {
@@ -162,7 +175,12 @@ export const PLAN = {
     },
   },
   'screens-menus': { rider: 'none', views: { still1: 'screen:main_menu', still2: 'screen:world_map', still3: 'screen:loadout', still4: 'screen:store' } },
-  'land-1': { rider: 'none', views: { still2: 'firstBossMarks' }, level: { still2: MIDDLE_OF_LAND } },
+  'land-1': {
+    rider: 'none',
+    views: { still1: 'densestCrowd', still2: 'firstBossMarks', still4: 'namedEliteChestDrop', clip: 'firstBossWarning' },
+    level: { still1: MIDDLE_OF_LAND, still2: MIDDLE_OF_LAND, clip: MIDDLE_OF_LAND },
+    clipSeconds: 20,
+  },
 };
 
 /**
@@ -368,7 +386,7 @@ async function ride(units, cfg, rules, ask) {
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const measures = await traceMeasures(rules);
   // What the rule of the knight thrown is asked with: the death moment and the call of his flight, of the data and the rig.
-  const fall = fallMeasures(rules, io);
+  const fall = { ...fallMeasures(rules, io), ...(await dropMeasures(rules)) };
   // What each window must show, over the units: [{ unit, view, rule }].
   const wanted = new Map();
   const windows = {};
@@ -699,7 +717,7 @@ async function check() {
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const traces = new Map();
   const measures = await traceMeasures(rules);
-  const fall = fallMeasures(rules, io);
+  const fall = { ...fallMeasures(rules, io), ...(await dropMeasures(rules)) };
   const faults = [];
   let held = 0;
   try {

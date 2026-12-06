@@ -12,12 +12,13 @@
  * @typedef {{ step: number, inView: number, overlay: string | null, stage: string | null, paused: boolean,
  *   boss: { fight: number, last: boolean, stage: string } | null, bossMarks: number, ended: boolean,
  *   pace: number, held: string, mutation?: string, mutationFinal?: string, pickupsInView?: number,
- *   statusInView?: number }} TraceStep
+ *   statusInView?: number, named?: string, chests?: string, drops?: string }} TraceStep
  * A ride after `step` steps: the picture the page draws at toTick(step). `pace` is the knight's speed as a
  * share of his mount's (1 is the whole of it); `held` is the weapons he carries, each with its rank and form;
  * `mutation` is the mount's mutation, each element with its stage, and `mutationFinal` the elements at the
  * last stage the data names; `pickupsInView` and `statusInView` count the pickups lying in the view and the
- * enemies in it whose body shows a status.
+ * enemies in it whose body shows a status; `named` is the named elites that stand in the view, by their data
+ * id; `chests` the ids of the chests that lie in it untouched, `drops` of those that dropped in it on this step.
  */
 
 /** The whole of the mount's speed, as a share: the knight at a gallop. */
@@ -109,6 +110,23 @@ export function thrownCall(momentCalls, fly) {
   if (!(fly > 0 && fly <= 1)) throw new Error(`the knight's flight is no share of the death moment (${fly}): a share lies over none and up to the whole`);
   return Math.round((momentCalls * fly) / 2);
 }
+
+/**
+ * The step of a chest's drop, counted from the step it drops on, that a still of it is taken at: the middle
+ * of the show. `dropSteps` is how long the scene shows the drop, in steps (tools/lib/judged-ride.mjs,
+ * dropMeasures: the scene's own two lengths).
+ * PICK (kit/07-QUALITY-BAR.md l.102, "a chest dropping", names no step of the drop; l.97 leaves the second to
+ * the Builder): half the show, to the nearest step, as the knight thrown is half his flight. The length is
+ * read, never typed.
+ * @param {number} dropSteps
+ */
+export function dropCall(dropSteps) {
+  if (!Number.isInteger(dropSteps) || dropSteps <= 0) throw new Error(`the rule is not told the length of a chest's drop in steps (${dropSteps}): the scene shows no drop`);
+  return Math.round(dropSteps / 2);
+}
+
+/** The words of a comma list of a step, in order: '' gives none. */
+const listOf = (words) => (typeof words === 'string' && words !== '' ? words.split(',') : []);
 
 /**
  * The rules, by name. Each takes the trace and gives { step, words } (and `atEnd` where the step is the ride's
@@ -357,6 +375,48 @@ export const FINDERS = {
       : `${clip.hands.length} hand${clip.hands.length === 1 ? '' : 's'} opened and closed in the clip (${clip.hands.map((h) => `steps ${h.first} to ${h.last}`).join(', ')})`;
     const amongWords = into.length === 1 ? 'the one chest of the ride that opens into an evolution' : `the most of the ${into.length} chests of the ride that open into an evolution`;
     return { step: clip.first, words: `chest ${chests.indexOf(chest) + 1} of ${chests.length} (steps ${chest.first} to ${chest.last}) opens into the evolved form of ${made(chest).join(', ')}, in the middle of the clip; ${handWords}${into.length === 1 ? `: ${amongWords}` : `, ${amongWords}`}` };
+  },
+  /**
+   * "a named elite, a chest dropping" (kit/07-QUALITY-BAR.md l.102, the fourth still of a land): a named elite
+   * stands in the view while a chest drops in it. Of the chests that drop in the view, in the ride's order, the
+   * first whose picture holds both: the picture is the middle of the drop's show (dropCall), the world moves on
+   * every step from the drop to it, the chest still lies there untaken and a named elite stands in the view.
+   * PICK (the table names the two and not how they stand to each other): both in one picture. A named elite's
+   * own chest drops on the step he is gone from the field, so a picture of it holds no named elite: the chest
+   * is therefore any chest of the ride, an elite's, a boss's or a Runner's. To undo: ask of the drop that a
+   * named elite fell on its step, and the still shows the chest with the burst of his death.
+   * `ask.dropSteps` is how long the scene shows a drop, in steps (tools/lib/judged-ride.mjs, dropMeasures).
+   */
+  namedEliteChestDrop(trace, ask = {}) {
+    const half = dropCall(ask?.dropSteps);
+    if (!trace.some((t) => listOf(t.named).length > 0)) throw new Error('the ride never has a named elite in its view');
+    const drops = trace.flatMap((t) => listOf(t.drops).map((id) => ({ id, at: t.step })));
+    if (drops.length === 0) throw new Error('no chest drops in the view in this ride');
+    const byStep = new Map(trace.map((t) => [t.step, t]));
+    for (const [n, drop] of drops.entries()) {
+      const picture = byStep.get(drop.at + half);
+      if (!picture || listOf(picture.named).length === 0 || !listOf(picture.chests).includes(drop.id)) continue;
+      let moves = true;
+      for (let step = drop.at; step <= picture.step && moves; step++) moves = byStep.has(step) && moving(byStep.get(step));
+      if (!moves) continue;
+      const named = listOf(picture.named);
+      return { step: picture.step, words: `chest ${drop.id} drops in the view at step ${drop.at} (drop ${n + 1} of ${drops.length} of the ride) while the named elite${named.length === 1 ? '' : 's'} ${named.join(', ')} stand${named.length === 1 ? 's' : ''} in it; the picture is ${half} of the ${ask.dropSteps} steps of the drop's show after it` };
+    }
+    throw new Error(`no chest of the ride's ${drops.length} drop${drops.length === 1 ? '' : 's'} is in its show while a named elite stands in the view`);
+  },
+  /**
+   * "a stretch of a committed replay of one of the land's middle levels" (kit/07-QUALITY-BAR.md l.102, the
+   * clip of a land): the warning of the first fight the ride meets, in the middle of the clip.
+   * PICK (the table names a stretch and not which; l.97 leaves it to the Builder): the stretch that holds the
+   * most kinds of what a land is in one clip, its regular enemies and elites on its floor before the warning,
+   * the warning, and the boss with his marks after it. To undo: name another rule of a clip for the view in
+   * the plan (tools/judged.mjs, PLAN), `opening` for the ride's first seconds.
+   */
+  firstBossWarning(trace, ask) {
+    const clipSteps = clipStepsOf(ask, 'firstBossWarning');
+    const [warning] = spans(trace, (t) => t.boss !== null && t.boss.stage === 'warning');
+    if (!warning) throw new Error('the ride never meets a boss');
+    return { step: clipAround(warning.first, warning.last, clipSteps), words: `the warning of the first boss (fight ${warning.steps[0].boss.fight + 1}, steps ${warning.first} to ${warning.last}) in the middle of the clip, the level before it and the fight after it` };
   },
   /** "the opening", "the first minutes": the ride's first step. */
   opening(trace) {
