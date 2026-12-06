@@ -9,7 +9,7 @@
 // setting of another thing, so that none is typed and none is the proposal's by a hand's copy.
 import { planTables } from './helpers';
 import { settingNumber } from '../../../src/data/index';
-import { buildData, makeFixture, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, buildData, makeFixture, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { Fixture, RunStart, SimData } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
 
@@ -71,14 +71,27 @@ export function dataWith(n: FieldNumbers): SimData {
   };
 }
 
-/** The made data less the seven names: its number of one of them throws, as the data's own does. */
+/**
+ * The made data with the start laid at the window itself (ZOOM_NONE) and less the rule's other six names: its
+ * number of one of the six throws, as the data's own does. The start's name stays, since the contract reads
+ * it plain where a state is made and refuses a data that lacks it (src/sim/contract/state.ts, fieldZoomStart;
+ * the lead's yes of Dec 5, 2026, 3:01 PM MT, the guard's end of T50). A ride on this data that does not throw
+ * has read none of the six.
+ */
 export const NAMELESS: SimData = {
   ...MADE,
   number: (name) => {
+    if (name === NAMES.start) return ZOOM_NONE;
     if (keyOf(name as string) !== undefined) throw new Error(`the data holds no setting ${name as string}`);
     return MADE.number(name);
   },
-  tables: { ...MADE.tables, settings: Object.fromEntries(Object.entries(MADE.tables.settings).filter(([name]) => keyOf(name) === undefined)) as SimData['tables']['settings'] },
+  tables: {
+    ...MADE.tables,
+    settings: {
+      ...Object.fromEntries(Object.entries(MADE.tables.settings).filter(([name]) => keyOf(name) === undefined)),
+      [NAMES.start]: { kind: 'number', parsed: true, raw: String(ZOOM_NONE), value: ZOOM_NONE },
+    } as SimData['tables']['settings'],
+  },
 };
 
 /** The made data's own seven, where it holds them. */
