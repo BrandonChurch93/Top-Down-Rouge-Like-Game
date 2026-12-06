@@ -271,6 +271,36 @@ export function slotsClear<F extends { elements: LayoutElement[] }>(file: F): F 
   return { ...file, elements: file.elements.filter((_, at) => !gone.has(at)) };
 }
 
+/**
+ * A PLATE THAT STANDS SO MANY TIMES ITS WORD'S SIZE HIGH (the lead's rulings of Dec 6, 2026, 7:21 AM MT, on the
+ * gate clock's strip "Escaping": "the strip at 2 times its word's size, its top edge kept"; "one named figure,
+ * words_tall, on the row bar.escape.track; the third helper's composer reads it"). `timesOf` reads that figure
+ * from the part's row of the committed register (null where the row names none): no figure stands here.
+ * A part of the file's top row whose row names the figure, and on which a one-line word of the top row stands
+ * (the word's middle on the part), is laid `timesOf` times that word's size high (`sizeOf`: as drawn at the
+ * file's Text size), its top edge kept; the word and every piece that stands with it on the part (laid after
+ * it, their middles on it: the chevrons) go down by half of what the part grew, so they keep its middle row.
+ * A part with no word on it (the gate's clock while it runs) and a file with no such part are given back as they are.
+ */
+export function tallPlates<F extends { elements: LayoutElement[] }>(file: F, timesOf: (part: LayoutElement) => number | null, sizeOf: (word: LayoutElement) => number | null): F {
+  let laid: LayoutElement[] | null = null;
+  file.elements.forEach((plate, at) => {
+    const box = boxOf(plate);
+    const times = plate.part === undefined || box === null ? null : timesOf(plate);
+    if (box === null || times === null) return;
+    const on = file.elements.map((el, k) => ({ el, k, own: boxOf(el) })).filter((p): p is { el: LayoutElement; k: number; own: Box } => p.k > at && p.own !== null && p.el.pin === plate.pin && holds(box, midX(p.own), midY(p.own)));
+    const word = on.find((p) => isWord(p.el) && (p.el.lines ?? 1) === 1);
+    const size = word === undefined ? null : sizeOf(word.el);
+    if (size === null) return;
+    const grown = times * size - box[3];
+    if (grown === 0) return;
+    laid ??= file.elements.slice();
+    laid[at] = { ...plate, box: [box[0], box[1], box[2], box[3] + grown] };
+    for (const p of on) laid[p.k] = { ...p.el, box: [p.own[0], p.own[1] + grown / HALF, p.own[2], p.own[3]] };
+  });
+  return laid === null ? file : { ...file, elements: laid };
+}
+
 /** A boxed control of the strip: the part its files name for the Pause box, and any of its family. */
 export const BOXED_CONTROL = 'button.iconbox.';
 /** The wordless pieces of the strip that stand on no plate, by the parts their files name: the experience bar across the window's head, and the clock's flourishes. */
@@ -733,6 +763,8 @@ const FILL_HAIR_PX = 1e-6;
  * sides of it stand with it as one group (`lineGroups`).
  */
 const LINE_FRAMES = new Set((tailPlates as unknown as { lines: string[] }).lines);
+/** THE PLATES ON WHOSE BOTTOM SHADE A TAIL MAY STAND (src/ui/tail-plates.json `shade`: the dark strip of a card's name). */
+const SHADE_PLATES = new Set((tailPlates as unknown as { shade: string[] }).shade);
 /** A letter or a figure: what a word must hold to have a capital's height to stand by. */
 const LETTER = /[\p{L}\p{N}]/u;
 
@@ -790,12 +822,13 @@ export function tailRow(base: number, tail: number): number {
  * highlight to the last row above the bottom's hairline or shade"): where it begins and where it ends, in the
  * window's pixels; null where the table does not tell the part's face.
  */
-export function faceRows(drawn: Drawn, box: Rect): { top: number; foot: number } | null {
+export function faceRows(drawn: Drawn, box: Rect, ground: boolean = false): { top: number; foot: number } | null {
   if (!('part' in drawn)) return null;
   const row = EDGES[drawn.part];
   if (row?.face === undefined) return null;
   // Up and down the lit flat face (`flat`: less the shade, the highlight and the hairline inside the gold line); the face where the table tells no such rows.
-  const [topIn, footIn] = row.flat ?? [row.face[1], row.face[3]];
+  // `ground`: the plate's whole ground instead, from under its top rim to the last row before its gold line (`face`).
+  const [topIn, footIn] = ground ? [row.face[1], row.face[3]] : row.flat ?? [row.face[1], row.face[3]];
   const whole = drawn.kind === 'whole';
   const sy = whole ? drawn.height / row.size[1] : (drawn as { scale: number }).scale;
   const high = whole ? drawn.height : drawn.height * sy;
@@ -814,6 +847,8 @@ export interface PlateWords {
   dead(item: Item): boolean;
   /** The plate's lit flat face as laid, up and down; null where the table does not tell it. */
   face(item: Item): { top: number; foot: number } | null;
+  /** The plate's whole ground as laid, up and down, from under its top rim to the last row before its gold line; null where the table does not tell it. */
+  ground(item: Item): { top: number; foot: number } | null;
 }
 
 /**
@@ -949,7 +984,11 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     if (tail === null || face === null) return;
     const lit = litRows(face);
     // (ii) So many rows short of 2 clear under a tail: the line is the highest that leaves exactly 2, and no higher.
-    const need = tailRow(base, tail) + TAIL_CLEAR_PX - lit.last;
+    // A TAIL MAY STAND ON THE BOTTOM SHADE of the plates so named (`SHADE_PLATES`; the lead's ruling of 10:06 AM MT on the chest's name strips: "so long as
+    // 2 dark rows or more stay between it and the gold line"): there the clear rows are counted to the last row of the ground, not of the lit face.
+    const ground = plate.kind !== 'text' && plate.piece !== undefined && SHADE_PLATES.has(plate.piece.part) ? kit.ground(plate) : null;
+    const last = ground === null ? lit.last : litRows({ top: face.top, foot: ground.foot }).last;
+    const need = tailRow(base, tail) + TAIL_CLEAR_PX - last;
     if (need <= 0) return;
     // The capitals' first row, and how far it may rise and stay on the face.
     const top = base - Math.round(caps);

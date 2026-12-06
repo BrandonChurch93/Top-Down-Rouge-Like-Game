@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, capsOf, capsOnPlates, faceRows, headWords, lineGroups, pairWords, paintedClear, slotsClear, statWords, stripWords, wordInk, type Inked } from './strip-words';
+import { besideInk, capsOf, capsOnPlates, faceRows, headWords, lineGroups, pairWords, paintedClear, slotsClear, statWords, stripWords, tallPlates, wordInk, type Inked } from './strip-words';
 import { iconWidth } from './beside';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
@@ -1010,8 +1010,12 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // Then the words of the run's top strip take the clear rooms of their plates and are set by their ink (the
   // lead's rule of Dec 5, 2026, 10:01 PM MT; src/ui/strip-words.ts `stripWords`): the plates' inner edges are
   // the committed register's (`clearOf`), as the rooms above; a file with no word of the strip is as it was.
+  // A plate whose row of the register names how many times its word's size it stands high is laid so, its top edge kept
+  // (the lead's rulings of Dec 6, 2026, 7:21 AM MT on the strip "Escaping"; src/ui/strip-words.ts `tallPlates`): the figure is the row's `words_tall`, read here and typed nowhere.
+  const tallOf = (el: LayoutElement): number | null => (rowOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 })?.row as { words_tall?: number } | undefined)?.words_tall ?? null;
+  const tall = tallPlates(slotsClear(carried), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
   const plated = platedWords(
-    slotsClear(carried),
+    tall,
     (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
     (el, box) => roomsOf({ part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box),
   );
@@ -1500,6 +1504,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
     dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),
     face: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    ground: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect, true) : null),
   });
   // Then an icon and its word that stand alone in the middle of a plate are one group by their ink (the lead's
   // rule of a word in its box, point 2; his order of Dec 6, 2026, 9:11 AM MT, (b); `besideInk`): by the kit's
