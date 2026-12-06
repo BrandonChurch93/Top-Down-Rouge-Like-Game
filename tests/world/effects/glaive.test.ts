@@ -276,7 +276,9 @@ describe('the trace on the way out (the lead, 5:22 AM MT: "each stroke a sliver 
       const deep = all[i]!, pale = all[i + 1]!;
       expect(deep.colour).toBe(GLAIVE_CUT.deep);
       expect(pale.colour).toBe(GLAIVE_CUT.pale);
-      expect(near(deep.wide, GLAIVE.traceL)).toBe(true);
+      // no sliver wider than the pick, none thinner than the pick's share of it at the tail
+      expect(deep.wide).toBeLessThanOrEqual(GLAIVE.traceL + 1e-9);
+      expect(deep.wide).toBeGreaterThan(GLAIVE.traceL * GLAIVE.traceTail - 1e-9);
       // the heart is the same sliver, smaller by the pick's share both ways, about the same middle: the deep blue stands all round it
       expect(GLAIVE.traceCore).toBeGreaterThan(0);
       expect(GLAIVE.traceCore).toBeLessThan(1);
@@ -324,6 +326,48 @@ describe('the trace on the way out (the lead, 5:22 AM MT: "each stroke a sliver 
     const deepOnes = slivers(out(), GLAIVE_CUT.deep).sort((p, q) => p.mx - q.mx);
     expect(deepOnes.length).toBeGreaterThan(2);
     for (let i = 1; i < deepOnes.length; i++) expect(deepOnes[i]!.alpha).toBeGreaterThan(deepOnes[i - 1]!.alpha);
+  });
+
+  it('a wake that dies, not equal beads (the lead, 5:47 AM MT: "each sliver is shorter and thinner the older it is (the newest whole, the oldest at half its length and half its breadth, even steps between)")', () => {
+    expect(GLAIVE.traceTail).toBe(1 / 2);
+    /** The share of its size a sliver has `old` ticks after it was drawn whole: whole then, the pick's share at the tick it is gone, evenly between. */
+    const share = (old: number): number => 1 - (1 - GLAIVE.traceTail) * (old / GLAIVE.traceTicks);
+    const check = (age: number): Sliver[] => {
+      const l = out(age);
+      const seen: Sliver[] = [];
+      for (let n = 0; n * GLAIVE.dashEvery < age; n++) {
+        const a0 = n * GLAIVE.dashEvery, a1 = Math.min(a0 + GLAIVE.dashOn, age), old = age - a1;
+        if (old >= GLAIVE.traceTicks) continue;
+        const mx = KNIGHT.x + (STEP * (a0 + a1)) / 2;
+        for (const [colour, core] of [[GLAIVE_CUT.deep, 1], [GLAIVE_CUT.pale, GLAIVE.traceCore]] as const) {
+          const got = slivers(l, colour).filter((v) => near(v.mx, mx, 1e-9));
+          expect(got.length).toBe(1);
+          // about the middle it was drawn at: the shorter sliver has not moved
+          expect(near(got[0]!.wide, GLAIVE.traceL * core * share(old), 1e-9)).toBe(true);
+          expect(near(got[0]!.long, STEP * (a1 - a0) * core * share(old), 1e-9)).toBe(true);
+          if (colour === GLAIVE_CUT.deep) seen.push(got[0]!);
+        }
+      }
+      return seen;
+    };
+    const row = check(AGE);
+    expect(row.length).toBeGreaterThan(3);
+    // the newest, still being drawn at the glaive, is whole in breadth
+    expect(near(row[row.length - 1]!.wide, GLAIVE.traceL, 1e-9)).toBe(true);
+    // even steps between: of the slivers drawn whole, each is thinner than the next newer by the same breadth and shorter by the same length
+    const whole = row.slice(0, -1);
+    for (let i = 2; i < whole.length; i++) {
+      expect(near(whole[i]!.wide - whole[i - 1]!.wide, whole[1]!.wide - whole[0]!.wide, 1e-9)).toBe(true);
+      expect(near(whole[i]!.long - whole[i - 1]!.long, whole[1]!.long - whole[0]!.long, 1e-9)).toBe(true);
+    }
+    expect(whole[1]!.wide).toBeGreaterThan(whole[0]!.wide);
+    expect(whole[1]!.long).toBeGreaterThan(whole[0]!.long);
+    // tick by tick, no step: a sliver is a little smaller every tick, never a rank at once
+    for (const age of [AGE - 2, AGE - 1, AGE + 1, AGE + 2]) check(age);
+    // at the tick before it is gone the oldest is at the pick's share, to within one tick's part
+    const last = share(GLAIVE.traceTicks - 1);
+    expect(last).toBeGreaterThan(GLAIVE.traceTail);
+    expect(last - GLAIVE.traceTail).toBeLessThan(1 / GLAIVE.traceTicks);
   });
 
   it('a sliver stays where it was drawn and thins to nothing in the pick\'s ticks; slivers are the pick\'s ticks apart and do not touch', () => {
