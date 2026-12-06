@@ -1157,8 +1157,8 @@
     },
     {
       "file": "kit/panel.frame.webp",
-      "bytes": 293986,
-      "sha256": "91821834795410a394ae7a585a4690f917fbd474d8ad0eb4c4dbba47a47ddebb",
+      "bytes": 194712,
+      "sha256": "6daa3abf3580953704f6b394b3184d55deb83a069fd172bd443bc394f2dede2a",
       "hold": "run"
     },
     {
@@ -1457,8 +1457,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 279420,
-      "sha256": "f73506d1214a717bb870c5810310e3da939b1934eaad894c91e51a90db0bb437"
+      "bytes": 280764,
+      "sha256": "6447067dae06e6e7f8b3a34e922f76cbb695d115a22f2d2e8fead5386c81300c"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -3216,8 +3216,8 @@
       "sheet": 158,
       "x": 0,
       "y": 0,
-      "w": 1384,
-      "h": 882,
+      "w": 752,
+      "h": 701,
       "from": [
         "assets-src/ui-kit/original/panel.frame.frame.webp"
       ]
