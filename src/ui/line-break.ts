@@ -755,20 +755,24 @@ export interface WordRooms { lines: number; name: Block; kind: Block; taller: { 
 const PLATED = new WeakMap<LayoutElement, readonly string[]>();
 
 /**
- * A name on two lines: broken at a space only, so never inside a hyphened word; of the spaces, the one that
- * leaves the widest line the least, so the two lines are as near equal as its words allow (the lead's order of
- * Dec 5, 2026, 7:55 PM MT: "never inside a hyphened word where a space is to be had; the two lines near equal";
- * the rule as ruled at 8:05 PM MT). The first such space where two leave the same. Null for a name of one word.
+ * A name on two lines: broken at a space only, so never inside a hyphened word; first at no space that would
+ * end the upper line on a little word (the game's own rule of lines, `LITTLE`) where another space is to be had;
+ * then, of the spaces left, the one that leaves the widest line the least, so the two lines are as near equal
+ * as its words allow (the lead's order of Dec 5, 2026, 7:55 PM MT: "never inside a hyphened word where a space
+ * is to be had; the two lines near equal"; ruled at 8:05 PM MT; the little words by his ruling of 8:58 PM MT:
+ * "first no line ends on a little word where another space is to be had, then the widest line the least").
+ * The first such space where two leave the same. Null for a name of one word.
  */
 export function twoLines(name: string, wide: (line: string) => number): { lines: [string, string]; width: number } | null {
   const parts = name.split(' ').filter((part) => part.length > 0);
-  let best: { lines: [string, string]; width: number } | null = null;
+  let best: { lines: [string, string]; width: number; little: boolean } | null = null;
   for (let i = 1; i < parts.length; i += 1) {
     const lines: [string, string] = [parts.slice(0, i).join(' '), parts.slice(i).join(' ')];
     const width = Math.max(wide(lines[0]), wide(lines[1]));
-    if (best === null || width < best.width) best = { lines, width };
+    const little = endsLittle(lines[0]);
+    if (best === null || (best.little && !little) || (best.little === little && width < best.width)) best = { lines, width, little };
   }
-  return best;
+  return best === null ? null : { lines: best.lines, width: best.width };
 }
 
 /**
