@@ -5,7 +5,7 @@
 import { Container, Point } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber, settingNumbers } from '../../../data/index';
-import { STEER_GRID, addHazard, solidCapsule, solidCircle } from '../../../sim/contract/index';
+import { STEER_GRID, addHazard, solidCapsule, solidCircle, wayForward } from '../../../sim/contract/index';
 import type { AnyShape, Enemy, Hazard, InputBody, ReplayFile, Shape, SimEvent, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { fieldNumbersPt } from '../../../app/field-numbers';
@@ -25,7 +25,7 @@ import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, F
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
-import { aimAngle, aimWay } from '../aim';
+import { aimAngle } from '../aim';
 import { laidBoxOf, laidStrongest } from '../measure';
 import { MOUNT_BAR_ID, mountBar } from '../mount-bar';
 import type { LaidBox } from '../measure';
@@ -1538,7 +1538,7 @@ function aimRide(row: string, seed: number, weapon: string, form: string, line: 
     if (found) break;
   }
   const r = state.rider;
-  const way = aimWay(state);
+  const way = wayForward(state);
   // His place on the canvas at the tick's own picture (alpha 1), for the sheet's cut.
   const perL = Math.max(width / state.view.w, height / state.view.h);
   const p = { x: width / 2 + (r.pos.x - state.view.x) * perL, y: height / 2 + (r.pos.y - state.view.y) * perL };
