@@ -61,7 +61,7 @@ def main():
             del run[k]
         word = r['says'].split(' ')
         phase = word[1] if len(word) > 1 else word[0]
-        tally = said.setdefault(phase, {'steps': 0, 'painted': 0, 'flinch': 0, 'stood': 0, 'flinchStood': 0, 'speedKnown': 0})
+        tally = said.setdefault(phase, {'steps': 0, 'painted': 0, 'flinch': 0, 'stood': 0, 'flinchStood': 0, 'speedKnown': 0, 'held': 0, 'flinchHeld': 0, 'heldKnown': 0})
         tally['steps'] += 1
         if painted:
             hit = any(clip_of(k) == 'flinch' for k in now)
@@ -71,6 +71,10 @@ def main():
                 tally['speedKnown'] += 1
                 tally['stood'] += 1 if r['speed'] <= 0 else 0
                 tally['flinchStood'] += 1 if hit and r['speed'] <= 0 else 0
+            if r.get('stunned') is not None:
+                tally['heldKnown'] += 1
+                tally['held'] += 1 if r['stunned'] else 0
+                tally['flinchHeld'] += 1 if hit and r['stunned'] else 0
         at = words.setdefault(phase, {})
         for k in now:
             at[clip_of(k)] = at.get(clip_of(k), 0) + 1
@@ -80,7 +84,7 @@ def main():
     flinch = {w: c['flinch'] for w, c in words.items() if w in NO_FLINCH and c.get('flinch')}
     brief = sorted((k for k in frames if steps[k] and shortest[k] <= 2), key=frames.index)
     print(f"{part}: {os.path.basename(f['replay'])}, fight {f['fight']}, {f['window']} window, pack {f['pack']}: {len(rows)} steps from the warning (step {f['warningStep']})"
-          f"{' to the step no fight stands' if f['toTheFightsEnd'] else ', NOT to the fight' + chr(39) + 's end'}; not painted in {unpainted} of them")
+          f"{' to the step no fight stands' if f['toTheFightsEnd'] else ' to the last step of the ride' if f.get('toTheRidesLastStep') else ', NOT to the fight' + chr(39) + 's end'}; not painted in {unpainted} of them")
     print(f"  keys of part.json (edges left out): {len(frames)}; named in a step: {len(frames) - len(never)}; IN NO STEP: {len(never)}: {', '.join(never) or 'none'}")
     print(f"  keys whose shortest stand was 2 steps or fewer: {', '.join(f'{k} ({shortest[k]})' for k in brief) or 'none'}")
     print(f"  flinch keys under a word that lets none (l.228): {', '.join(f'{w} {n} steps' for w, n in flinch.items()) or 'none'}")
@@ -92,7 +96,8 @@ def main():
     for w, t in said.items():
         share = f"{100 * t['flinch'] / t['painted']:.2f} percent" if t['painted'] else 'none painted'
         stood = f"{t['stood']} of {t['speedKnown']} with a speed told; {t['flinchStood']}" if t['speedKnown'] else 'no speed in the record'
-        print(f"    {w}: {t['steps']}; {t['painted']}; {t['flinch']}, {share}; {stood}")
+        held = f"; the item said stunned (a Freeze or a stun) in {t['held']} of {t['heldKnown']}, a flinch key in {t['flinchHeld']} of those" if t['heldKnown'] else ''
+        print(f"    {w}: {t['steps']}; {t['painted']}; {t['flinch']}, {share}; {stood}{held}")
     out = os.path.splitext(path)[0] + '-seen.json'
     json.dump({'part': part, 'read': os.path.basename(path), 'replay': f['replay'], 'fight': f['fight'], 'window': f['window'], 'pack': f['pack'], 'steps': len(rows),
                'toTheFightsEnd': f['toTheFightsEnd'], 'notPainted': unpainted, 'keys': {k: {'steps': steps[k], 'came': came.get(k, 0), 'shortest': shortest.get(k, 0)} for k in frames},
