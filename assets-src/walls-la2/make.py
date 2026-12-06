@@ -89,6 +89,7 @@ NEAR = 2             # px: two feet that differ by no more at a join meet well e
 BLOOM = 40           # px of violet flower in the laid band that count as one step worse
 BARK_NEAR = 2        # of 255, the median lightness: the side's bark as cut is as dark as the upper run's within this
 WAVE = 7             # px: THE FOOT'S LINE BROKEN (the lead's ruling of Dec 6, 2026, 5:22 AM MT, (b)): the laid leaves reach in and out by so much along the run
+WAVE_KEEP = 6        # px: the wave draws the laid leaves back only so far that this much of their foot is left inside the line (a foot drawn back to nought leaves the wood's edge on the rules' line, straight)
 GROW = 9             # px: where they reach in, they begin so much farther past the line too, and where they draw back, so much nearer it: a band of no one width
 WAVE_SOFT, WAVE_LONG = 14, 56    # px along the run: the wave is the lightness of the laid leaves themselves, read over the first less its own mean over the second: nothing painted
 WAVE_FULL = 50       # of 100: the swing of the wave that this share of its rows stays under comes to three quarters of WAVE (tanh of 1)
@@ -130,7 +131,7 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
     takes no step. A stretch longer than any free one is laid in parts, each meeting the one before it the same way.
     `shut_rows`: rows that are no drop, yet no source either.
     THE WAVE (ruling (b) of 5:22 AM MT): the laid stretch is moved across the line, row of the take by row, by up to
-    WAVE px: by the lightness of its own leaves along the run (wave_of), nought at its two joins; so the edge at
+    WAVE px (drawn back only so far that WAVE_KEEP px of its foot are left): by the lightness of its own leaves along the run (wave_of), nought at its two joins; so the edge at
     which the leaves begin and the edge at which they end on the ground both reach in and out, and no stretch of
     the first stays straight (STRAIGHT px) for longer than `one_L` px (asserted; the same edge without the wave is
     measured beside it). Inside the line all is still thrown away; past the line the run still loses no px.
@@ -191,8 +192,11 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
         new0 = src[dk][:, jl + d:jr + d]; old = blocks[k][:, jl:jr]
         t = np.arange(rows_across)[:, None]; cols = np.arange(jr - jl)[None, :]
 
+        foot0 = np.where((new0[depth:, :, 3] > 0).any(0), rows_across - depth - np.argmax((new0[depth:, :, 3] > 0)[::-1], 0), 0)     # how far inside the line the stretch's own leaves reach
+        room = ndimage.uniform_filter1d(np.clip(ndimage.minimum_filter1d(foot0, 2 * WAVE_SOFT + 1, mode='nearest') - WAVE_KEEP, 0, WAVE).astype(float), size=WAVE_SOFT, mode='nearest')    # how far they may be drawn back
+
         def laid_with(u):
-            wv = np.rint(WAVE * u).astype(int); grow = GROW * u
+            wv = np.rint(np.where(u < 0, room, WAVE) * u).astype(int); grow = GROW * u
             at = t - wv[None, :]; ok = (at >= 0) & (at < rows_across)
             new = np.where(ok[..., None], new0[np.clip(at, 0, rows_across - 1), cols], 0)        # the stretch's own px, each row of the take moved across the line
             lum = new[..., :3] @ LUM
@@ -386,7 +390,7 @@ def main():
     out = {'made': 'python3 assets-src/walls-la2/make.py', 'px_to_one_L': cut,
            'picks': {'SOLID_FROM': SOLID_FROM, 'ROW_ON': ROW_ON, 'FULL': FULL, 'END_IN': END_IN, 'TOP_SHARE': TOP_SHARE, 'TOP_ROWS': TOP_ROWS, 'PX_AS_CUT': True,
                      'SIDE_DROP': {k: [list(v) for v in d] for k, d in SIDE_DROP.items()}, 'RIGHT_DROP': {k: [list(v) for v in d] for k, d in RIGHT_DROP.items()}, 'RIGHT_SHUT': {k: [list(v) for v in d] for k, d in RIGHT_SHUT.items()},
-                     'WAVE': WAVE, 'WAVE_SOFT': WAVE_SOFT, 'WAVE_LONG': WAVE_LONG, 'WAVE_FULL': WAVE_FULL, 'GROW': GROW, 'EDGE_SOFT': EDGE_SOFT, 'STRAIGHT': STRAIGHT, 'SHADE': SHADE, 'SHADE_BY': SHADE_BY, 'OVER': OVER, 'JOIN': JOIN, 'RAG': RAG, 'SOFT': SOFT, 'NEAR': NEAR, 'BLOOM': BLOOM, 'TWIN': TWIN, 'BARK_NEAR': BARK_NEAR, 'BARK': {k: [list(v) for v in d] for k, d in BARK.items()}},
+                     'WAVE': WAVE, 'WAVE_KEEP': WAVE_KEEP, 'WAVE_SOFT': WAVE_SOFT, 'WAVE_LONG': WAVE_LONG, 'WAVE_FULL': WAVE_FULL, 'GROW': GROW, 'EDGE_SOFT': EDGE_SOFT, 'STRAIGHT': STRAIGHT, 'SHADE': SHADE, 'SHADE_BY': SHADE_BY, 'OVER': OVER, 'JOIN': JOIN, 'RAG': RAG, 'SOFT': SOFT, 'NEAR': NEAR, 'BLOOM': BLOOM, 'TWIN': TWIN, 'BARK_NEAR': BARK_NEAR, 'BARK': {k: [list(v) for v in d] for k, d in BARK.items()}},
            **top, 'left': left, 'side_left': side, 'side_right': right}
     json.dump(out, open(os.path.join(HERE, 'make.json'), 'w'), indent=1)
     print('THE LEFT SIDE, ITS BARK', json.dumps(side['the_bark']))
