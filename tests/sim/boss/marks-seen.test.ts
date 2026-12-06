@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { AnyShape, Hazard, SimEvent, State } from '../../../src/sim/index';
-import { Seen } from './marks-seen';
+import { owedFaults, Seen } from './marks-seen';
 import type { AttackSeen } from './marks-seen';
 import type { Rect } from './marks-window';
 
@@ -71,6 +71,11 @@ describe('whether a warning can be seen before its strike', () => {
     // The nearest such mark: its rim 19 from his place, 18 from his body; none stood with neither marker.
     expect(a.unseenGap).toBe(18);
     expect(a.neitherGap).toBe(Infinity);
+    // What he is owed: the short warning is a fault; the unseen mark is one only within the reach asked.
+    expect(owedFaults(a, 17)).toHaveLength(1);
+    expect(owedFaults(a, 17)[0]).toContain('shorter than the tell');
+    expect(owedFaults(a, 18)).toHaveLength(2);
+    expect(owedFaults(a, 18)[1]).toContain('within the reach');
   });
 
   it('a strike that passes him by: counted within the near length alone, and by its first such step', () => {
@@ -162,6 +167,8 @@ describe('whether a warning can be seen before its strike', () => {
     expect(a.never).toBe(0);
     expect(a.neverReached).toBe(0);
     expect(a.unwarned).toEqual([]);
+    // He is owed nothing more: the far row never came near him, and lay out of the reach asked (its rim 18 from his body).
+    expect(owedFaults(a, 17)).toEqual([]);
     // Of all its strikes the far row gave no warning, and is counted so apart.
     expect(a.neverAll).toBe(1);
     // A row still in its tell on the step of the hit cannot have landed: the hit goes to the one gone, though the other lies nearer.

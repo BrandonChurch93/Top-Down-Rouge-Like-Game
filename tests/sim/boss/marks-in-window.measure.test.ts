@@ -94,6 +94,10 @@
  * ring would lie whole at that zoom with the camera where it stood (not of a window taller than wide, whose
  * cap is another row). A rim out by less than a hair (HAIR) is in: the rule lays the ring flush. The sum is copied in a line below and
  * held to ringFit's at the built cap on every ride; nothing of the rules is run at the other cap.
+ * WHAT IS HELD, a ride's test red where it fails (the lead's clause of Dec 6, 2026, 7:06 AM MT; marks-seen.ts,
+ * owedFaults): (1) no strike that reached the knight or passed within the near length given came with a
+ * warning shorter than its tell; (2) no mark with no part in the window lay within MARKER_REACH_L of him
+ * ("If (2) ever fails, THAT is the row for a marker"). Every other figure is printed and held by nothing.
  *
  * PICK (the lead's words name "the top strip" and no foot): the strip is base.hudTop, the block as it stands
  * in a ring fight, on every step a fight stands, the warning's steps too. To undo: one line of
@@ -118,6 +122,7 @@ import type { WindowLayout } from '../../../src/ui/window-rule';
 import { layoutFile } from '../../app/helpers';
 import { BED_SEEDS, EveryTickRider } from '../integration/bed';
 import { Seen } from './marks-seen';
+import { owedFaults } from './marks-seen';
 import type { AttackSeen, Unwarned } from './marks-seen';
 import { extentOf, holds, outBy, shown, warningMark, wayOut, windowUnderStrip, within, zoomToHold } from './marks-window';
 import type { Rect } from './marks-window';
@@ -139,6 +144,16 @@ const asked = (word: string): number | null => {
 const NEAR_L = asked('BOSS_MARKS_NEAR_L');
 /** Another cap of the ring's zoom to do the rule's sum at (the plan's what-if, BALANCE-feel.md l.85). */
 const CAP_WHATIF = asked('BOSS_MARKS_CAP_WHATIF');
+
+/**
+ * THE REACH OF A HIDDEN MARK'S EDGE MARKER, in L from the knight (the lead's mail of Dec 6, 2026, 7:06 AM MT:
+ * "addendum 041 ... gives a hidden danger mark an edge marker when a third or more of its paint is hidden AND
+ * its nearest paint lies within 3.5 L of the knight"; "read from the data when the data builder's row
+ * stands; 3.5 L until then, named, not typed twice"). A STAND-IN BY THE LEAD'S WORD: no row of the data
+ * says it yet; when one stands this line reads it. Measured here from his body's rim, the harder reading:
+ * a mark within the reach of his place is within it of his rim.
+ */
+const MARKER_REACH_L = 3.5;
 
 /**
  * A hair, in L and in zoom: the measure's own closeness, no number of the game. The rule's zoom lays the outer
@@ -522,6 +537,8 @@ describe.runIf(ASKED.length > 0)('a measure: the warning marks of the bosses of 
     /** The fights of the list that a ride came to, and those that have a step of a tell. */
     const met = new Set<number>();
     const numbered = new Set<number>();
+    /** What a player is owed and did not get (the lead's clause of 7:06 AM MT; marks-seen.ts, owedFaults): held after every line is printed. */
+    const owed: string[] = [];
     for (const seed of seeds) {
       if (list.every((w) => numbered.has(w.fight))) break;
       const r = ride(level, list, j, lay, seed);
@@ -547,6 +564,7 @@ describe.runIf(ASKED.length > 0)('a measure: the warning marks of the bosses of 
         console.log(`MEASURE-KNIGHT ${where} | steps of the fight ${c.fightSteps} | the knight's place out of the window under the strip ${c.knightOut} (${percent(c.knightOut, c.fightSteps)}) | some part of his body out of it ${c.knightPartOut} (${percent(c.knightPartOut, c.fightSteps)})`);
         console.log(`MEASURE-OUTER ${where} | ring ${c.ringR.toFixed(PLACES)} L | ${c.fit === '' ? 'no ring locked' : c.fit} | steps locked ${c.ringSteps} | the whole outer ring in the window ${c.outerInside} (${percent(c.outerInside, c.ringSteps)}; at its worst out by ${c.outerWorst.toFixed(PLACES + 1)} L) | the zoom on those steps: ${stood.length === 0 ? 'none' : `least ${leastOf(stood).toFixed(PLACES + 1)}, middle ${middleOf(stood).toFixed(PLACES + 1)}, most ${mostOf(stood).toFixed(PLACES + 1)}`} | ${would}`);
         for (const [attack, a] of c.seen.attacks) {
+          for (const fault of owedFaults(a, MARKER_REACH_L)) owed.push(`${where} | ${attack}: ${fault}`);
           console.log(`MEASURE-STRIKE ${where} | ${attack} | ${strikeLine(a)}`);
           for (const u of a.unwarned.slice(0, UNWARNED_SHOWN)) console.log(`MEASURE-UNWARNED ${where} | ${attack} | ${unwarnedLine(u)}`);
           console.log(`MEASURE-UNSEEN ${where} | ${attack} | its marks' steps ${a.markSteps} | no part of the mark in the window ${a.unseen} (${percent(a.unseen, a.markSteps)}) | of those: an attack-entry chevron stood for it ${a.unseenChevron}, the boss's marker stood ${a.unseenBoss}, neither ${a.unseenNeither} | the nearest such mark to his body ${farOf(a.unseenGap)}, with neither ${farOf(a.neitherGap)} | of all its marks' steps an attack-entry chevron stood for it on ${a.chevronSteps} | steps of its tells with no mark shown ${a.bareSteps}`);
@@ -562,5 +580,8 @@ describe.runIf(ASKED.length > 0)('a measure: the warning marks of the bosses of 
     for (const w of list) {
       expect(met.has(w.fight), `no ride of ${level} on the ${window} (seeds ${seeds.join(', ')}) came to the fight ${w.fight} (${w.kind})`).toBe(true);
     }
+    // THE TWO FIGURES HELD: no counted strike with a warning shorter than its tell; no mark with no part in the
+    // window within the marker's reach of him. A line a fault, so that a later change shows which card and window.
+    expect(owed).toEqual([]);
   });
 });

@@ -113,6 +113,20 @@ const newAttack = (): AttackSeen => ({
   strikes: 0, lifted: 0, reached: 0, passed: 0, tellsAll: [], toLiveAll: [], shortAll: 0, neverAll: 0, bareAll: 0, tells: [], toLive: [], toNear: [], never: 0, neverReached: 0, unwarned: [], bare: 0, short: 0,
 });
 
+/**
+ * What a player is owed, asked of one card's count (the lead's clause of Dec 6, 2026, 7:06 AM MT: "your
+ * measure HOLDS the two figures as a test, so that a later change shows: (1) no strike that reaches the
+ * knight or passes within 1.0 L comes with a warning shorter than its tell; (2) the nearest mark with no
+ * part in the window lies farther from him than the reach of addendum 041 ... If (2) ever fails, THAT is
+ * the row for a marker"). `reachL` is that reach, from his body. The faults in words; none where both hold.
+ */
+export function owedFaults(a: AttackSeen, reachL: number): string[] {
+  const faults: string[] = [];
+  if (a.short > 0) faults.push(`${a.short} of its ${a.tells.length} strikes that reached him or passed near came with a warning shorter than the tell (${a.never} with no part of the mark seen before, ${a.bare} with no mark at all)`);
+  if (a.unseenGap <= reachL) faults.push(`a mark with no part in the window lay ${a.unseenGap} L from his body, within the reach ${reachL} L`);
+  return faults;
+}
+
 export class Seen {
   readonly attacks = new Map<string, AttackSeen>();
   private readonly open = new Map<number, Track>();
