@@ -1,0 +1,5 @@
+{
+ "b": "B (PICKS of the trial): each puff is laid twice. The second runs 1.5 ticks behind on its way out, is 1.35 times as large, lies a quarter turn off and turns the other way; both turn half a radian over the pop's life. The first's share of the pair's strength falls from 0.75 to 0.3 over the recovery, so the lump gives way to the larger, weaker one; the two together are never stronger than the build's one puff at that tick. The strength rises from nothing over the first 2 ticks, so the smoke comes up from under the flash.",
+ "c": "C (PICKS of the trial): no grit picture. Three to five specks a pop by its count (this pop: three), the code's own solid discs in the grit piece's own dark colour (65, 52, 43, MEASURED on assets-src/fx-steel/pieces/grit.png), each a disc of a radius 0.02 of the pop's radius (to 1.4 times that by the pop's count), lying as flat as the flash, drawn out along their way while they fly, with a small hop (0.07 of the radius), flying and fading by the build's own grit rule.",
+ "boundMeasured": "tests/world/effects/deadfuse.test.ts, 'no picture of it is drawn larger than its file', run on the trial all: passed"
+}
