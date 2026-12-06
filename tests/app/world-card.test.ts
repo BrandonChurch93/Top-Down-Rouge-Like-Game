@@ -166,3 +166,115 @@ describe('each sheet of a level is sent to the card when its land has answered',
     expect(sent).toEqual([]);
   });
 });
+
+// A LAND ASKED FOR AT A PRESS GOES TO THE CARD WHEN THE MENUS ARE LET GO (the lead's YES of Dec 6, 2026, 5:52 AM
+// MT, finding (1) of the stand-in red: by R119 the press asks the land while the menu stands, and the door sent
+// its sheets to the card at its answer, so a land's pictures and the menus' were on the card together until the
+// ride began; row O619, tests/doorways/stand-in-check.mjs line 6: the ledger's peak is the base and the HEAVIER
+// of the menus and a land, never both). The asking sends nothing. The ride's beginning sends, and where the kit
+// was told the ride with its list, when the kit has answered that telling: the menus are let go then.
+describe('a land asked for at a press is sent to the card when the menus are let go, not when the door answers', () => {
+  /** A kit whose answer to a telling comes when the test says. */
+  const kitOf = (): { hold(word: string): Promise<void>; answer(): Promise<void>; told: string[] } => {
+    const told: string[] = [];
+    let settle: () => void = () => undefined;
+    return {
+      told,
+      hold: (word) => { told.push(word); return new Promise<void>((done) => { settle = done; }); },
+      answer: async () => { settle(); for (let i = 0; i < TURNS; i++) await Promise.resolve(); },
+    };
+  };
+
+  it('the asking sends nothing, though the door has answered and the land stands', async () => {
+    const made = madeUp(STANDS);
+    const world = new WorldBoot(made.install);
+    const sent: string[] = [];
+    world.card((s) => { sent.push(nameOf(s)); });
+    const asked = world.ask(LAND);
+    await made.answer(LAND, true);
+    expect(await asked).toBe(true);
+    expect(world.report().painted).toBe(true);
+    expect(sent).toEqual([]);
+  });
+
+  it('the ride\'s beginning sends them, once, in the door\'s order, and enters nothing again', async () => {
+    const made = madeUp(STANDS);
+    const world = new WorldBoot(made.install);
+    const sent: string[] = [];
+    world.card((s) => { sent.push(nameOf(s)); });
+    const asked = world.ask(LAND);
+    await made.answer(LAND, true);
+    await asked;
+    expect(await world.begin(LAND)).toBe(true);
+    expect(sent).toEqual([SHARED, FIRST, SECOND]);
+    await world.begin(LAND);
+    expect(sent).toEqual([SHARED, FIRST, SECOND]);
+    expect(made.log).toEqual([]);
+  });
+
+  it('where the kit is told the ride with its list, they are sent when the kit has answered, and the ride waits until then', async () => {
+    const made = madeUp(STANDS);
+    const world = new WorldBoot(made.install);
+    const kit = kitOf();
+    const sent: string[] = [];
+    world.card((s) => { sent.push(nameOf(s)); });
+    const asked = world.ask(LAND);
+    await made.answer(LAND, true);
+    await asked;
+    void world.holds(kit, 'run', [FIRST]);
+    void world.begin(LAND);
+    for (let i = 0; i < TURNS; i++) await Promise.resolve();
+    expect(kit.told).toEqual(['run']);
+    expect(sent).toEqual([]);
+    expect(world.entering()).toBe(true);
+    await kit.answer();
+    expect(sent).toEqual([SHARED, FIRST, SECOND]);
+    expect(world.entering()).toBe(false);
+  });
+
+  it('a land that answers after the kit has: sent at its answer, as a ride begun by no press', async () => {
+    const made = madeUp(STANDS);
+    const world = new WorldBoot(made.install);
+    const kit = kitOf();
+    const sent: string[] = [];
+    world.card((s) => { sent.push(nameOf(s)); });
+    void world.holds(kit, 'run', [FIRST]);
+    void world.begin(LAND);
+    await kit.answer();
+    expect(sent).toEqual([]);
+    await made.answer(LAND, true);
+    expect(sent).toEqual([SHARED, FIRST, SECOND]);
+  });
+
+  it('a land asked for and left (the plate\'s BACK, a ride that did not begin) was never sent, and one asked again is sent at its own ride', async () => {
+    const made = madeUp(STANDS);
+    const world = new WorldBoot(made.install);
+    const sent: string[] = [];
+    world.card((s) => { sent.push(nameOf(s)); });
+    const asked = world.ask(LAND);
+    await made.answer(LAND, true);
+    await asked;
+    world.end();
+    expect(made.log).toEqual([`left ${LAND}`]);
+    expect(sent).toEqual([]);
+    const again = world.ask(LAND);
+    await made.answer(LAND, true);
+    await again;
+    expect(sent).toEqual([]);
+    void world.begin(LAND);
+    expect(sent).toEqual([SHARED, FIRST, SECOND]);
+  });
+
+  it('a renderer given after an asking answered sends nothing until the ride begins', async () => {
+    const made = madeUp(STANDS);
+    const world = new WorldBoot(made.install);
+    const asked = world.ask(LAND);
+    await made.answer(LAND, true);
+    await asked;
+    const sent: string[] = [];
+    world.card((s) => { sent.push(nameOf(s)); });
+    expect(sent).toEqual([]);
+    void world.begin(LAND);
+    expect(sent).toEqual([SHARED, FIRST, SECOND]);
+  });
+});
