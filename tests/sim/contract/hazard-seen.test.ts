@@ -28,8 +28,8 @@ const ROOT = path.resolve(__dirname, '../../..');
 /** The two words as this file expects them: hurting still, and its hurt spent. */
 const WORDS = ['hurting', 'spent'] as const;
 
-/** A hazard with the key, as the contract is to say it: the key is read by name so that this file runs where it is not yet. */
-type Seen = Hazard & { seen?: string };
+/** A hazard with the key, as the contract says it. */
+type Seen = Hazard;
 /** The list, the reading and the guard this file is about, taken by name for the same reason. */
 const HAZARD_SEENS = (contract as unknown as { HAZARD_SEENS: readonly string[] }).HAZARD_SEENS;
 const seenSpent = (contract as unknown as { seenSpent: (hazard: Hazard) => boolean }).seenSpent;
@@ -91,7 +91,8 @@ describe('Hazard.seen: a hazard that is seen and hurts no more', () => {
     const f = makeFixture({});
     const once = mark(f, true, 'live');
     const stays = mark(f, false, 'live');
-    once.seen = WORDS.join('');
+    // A word that is none of the two: both run together (a cast: the key's type lets no such word by).
+    (once as { seen?: string }).seen = WORDS.join('');
     const none = seenStrays(f.state.hazards);
     expect(none.length).toBeGreaterThan(0);
     for (const fault of none) expect(fault).toContain(`hazard ${once.id}`);

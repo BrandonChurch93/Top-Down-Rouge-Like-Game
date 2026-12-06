@@ -1289,6 +1289,14 @@ export type HazardEffect = (typeof HAZARD_EFFECTS)[number];
 export const HAZARD_CLIPS = ['walls'] as const;
 export type HazardClip = (typeof HAZARD_CLIPS)[number];
 
+/**
+ * The words of a hazard that is seen to the end of its strike (Hazard.seen):
+ *  - 'hurting': its maker laid it to be seen to its end; its hit has not landed.
+ *  - 'spent': its hit landed, or its group's: it is seen and hurts no more.
+ */
+export const HAZARD_SEENS = ['hurting', 'spent'] as const;
+export type HazardSeen = (typeof HAZARD_SEENS)[number];
+
 /** One figure of a row a hazard lays (Hazard.figures): whose walk it wears, and where it stands. */
 export interface HazardFigure {
   /** The catalogue's id of the enemy whose walk the figure wears (as Enemy.body), never a shown name. */
@@ -1477,6 +1485,33 @@ export interface Hazard {
    * band alone as where the key is absent. To undo: one clause more in figureStrays.
    */
   figures?: HazardFigure[];
+  /**
+   * SEEN AND HURTING NO MORE (the lead's order of Dec 6, 2026, 3:30 PM MT on the lords builder's finding
+   * of 3:28 PM MT: the rider spends a `once` hazard at its landed hit and a spent hazard leaves the
+   * lists, so the fan of V1 Gate Sweep and the beam of F1 left the floor bare for the rest of their
+   * strike). The plan, game-plan/ENEMIES-lords.md: l.34 ("One damage event per card, even if more than
+   * one patch overlaps the rider or the rider re-enters"); l.389 ("sweeps the marked angle at steady
+   * pace; only the beam hurts"): the hit is one, and the strike goes on to its end before his eyes.
+   * A word of HAZARD_SEENS, on a `once` hazard alone:
+   *  - 'hurting': written by its maker when it lays the hazard: it is to be seen to the end of its
+   *    strike, whether its hit lands or not. Until the hit it is a hazard as any other.
+   *  - 'spent': written by the rider's rule, and by no other hand, in the place of the phase 'spent', on
+   *    the tick its hit lands or its group is spent (H2, `group`): it is seen and hurts no more. Its phase
+   *    stays what it was and goes on as its maker moves it; it keeps its id, its mark and its place in
+   *    the list; its maker goes on writing its shape; and it ends as it ended before the key, at `endAt`
+   *    or when its maker ends it. The word never goes back to 'hurting'.
+   * Who reads what: whoever asks whether a hazard can hurt (the rider's hurt, the spending of a group, a
+   * rider's way out, a bot) reads 'spent' as a hazard that is spent, by seenSpent of seen.ts, the ONE
+   * reading; the scene and the painters read it as ground that is live still, and may show that its
+   * hurt is spent. sweepStrays, frontStrays and every other guard go on being asked of it.
+   * Absent = as before: a `once` hazard is spent by its landed hit and leaves the lists at the clean-up.
+   * Hashed where given (rule 5 of hash.ts: an absent key is not hashed). The guard is seenStrays of
+   * seen.ts; the bed asks it of every ride.
+   * PICK (game-plan/ENEMIES-lords.md l.34 names the one damage event and nothing of the mark after
+   * it): the key says no tick of the hit; a painter that must know since when asks one key more. To
+   * undo: nothing of this key; a key beside it.
+   */
+  seen?: HazardSeen;
 }
 
 // ---------------------------------------------------------------------------------------------------

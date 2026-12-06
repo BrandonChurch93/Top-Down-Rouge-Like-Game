@@ -1295,3 +1295,14 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - PICK (`types.ts`, at the key; ENEMIES-bosses.md l.524): an empty list is let stand (no figure shows on this tick). To undo: one clause more in `figureStrays`.
 - Who: the second boss roles' builder writes it (`src/sim/boss/warlord.ts`); the scene's builder lays each figure as a body of that look and washes it. No word of `WorldItem` is asked.
 - Held by `tests/sim/contract/hazard-figures.test.ts` (7 tests). Red first: 6 of 7 and tsc 5 lines (6f26388f).
+
+### Seen and hurting no more: `Hazard.seen` (the round after the round after T53; Dec 6, 2026, 3:52 PM MT; the lead's order of 3:30 PM MT on the lords builder's finding of 3:28 PM MT)
+
+- The fault a player meets: the rider spends a `once` hazard at its landed hit and a spent hazard leaves the lists, so the fan of V1 Gate Sweep and the beam of F1 leave the floor bare for the rest of the strike, while the lord goes on sweeping. The plan (`game-plan/ENEMIES-lords.md` l.34, l.389): one damage event per card; the beam sweeps the marked angle.
+- THE KEY (`types.ts`): `seen?: HazardSeen`, a word of `HAZARD_SEENS`, on a `once` hazard alone. `'hurting'`: written by its maker when it lays the hazard: it is to be seen to the end of its strike. `'spent'`: written by the rider's rule, and by no other hand, in the place of the phase `'spent'`, on the tick its hit lands or its group is spent: seen and hurting no more. Its phase, id, mark and place in the list stay; its maker goes on writing its shape; it ends as before.
+- THE ONE READING (`seen.ts`): `seenSpent(hazard)`. Whoever asks whether a hazard can hurt reads it beside the phase; the scene and the painters read the hazard as live ground.
+- THE GUARD (`seen.ts`, `seenStrays(hazards)`): a word that is none of the two; either word on a hazard that stays (`once` false). A row of the bed.
+- Additive. Absent = as before. Hashed where given, so a ride moves from the commit of the first maker that writes `'hurting'`, not from this one.
+- PICK (`types.ts`, at the key; ENEMIES-lords.md l.34): the key says no tick of the hit. To undo: nothing; a key beside it.
+- Who: the lords' builder writes `'hurting'` (V1, F1) and keeps rewriting the shape (`frame.ts`, `laid`); the rider and field builder writes `'spent'` (`src/sim/rider/index.ts`, where the hit lands and where a spent group's mark is spent) and reads `seenSpent`; the marks' painter has the look. No line of theirs is moved here; no word of `WorldItem` is laid.
+- Held by `tests/sim/contract/hazard-seen.test.ts` (8 tests). Red first: 7 of 8 and tsc 4 lines (116c070e).
