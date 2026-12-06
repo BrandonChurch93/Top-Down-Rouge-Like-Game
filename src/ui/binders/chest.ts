@@ -932,40 +932,43 @@ function halfHidden(elements: LayoutElement[], chest: LayoutElement): boolean {
  * cards lifted together clear of the chest, no card out of its window, no word smaller", built in the binder:
  * the carried files of research/round7/compose/ are not edited). The composer laid the cards' foot on the top of
  * a chest it drew smaller on the peaks; at its one size and on its one foot line the chest reaches up under
- * them. Where more than the half of it lies under the cards, the cards are lifted together toward what stands
- * over them (the title's banner), as far as the room goes and no further than wholly clear of the chest.
- * PICK (the row names the lift alone; on the upright phone the banner leaves five cards too little room for
- * it): a gap is never closed under the gap two cards of a row keep between them, or the half of the composed
- * gap where no two stand in a row; where the lift alone does not reach, the rows close the gaps between them
- * by one same amount, to that least gap at the most. No card changes its size and no word its own.
- * Where even that does not clear the chest, the cards stand as composed and the chest leaves (`goneThisShowing`).
+ * them. Where more than the half of it lies under the cards, the cards go up toward what stands over them (the
+ * title's banner), by halves of a unit and no further than it takes, in this order:
+ *   1. lifted together, till what stands out over a card (its seal) touches the foot of what stands over it;
+ *   2. the rows closer by one same amount, till a seal touches the foot of the card over it;
+ * PICK (the row names the lift alone, and the composed room over a seal is too little for it on four files):
+ *   3. both further by one same amount, the seal riding over that foot by the half of what stands out of its
+ *      card at the most: no card's own box meets the banner or another card.
+ * No card changes its size and no word its own. Where even that does not clear the chest, the cards stand as
+ * composed and the chest leaves (`goneThisShowing`).
  */
 function clearOfChest(elements: LayoutElement[], chest: LayoutElement, cards: LayoutElement[]): void {
   if (cards.length === 0 || cards.some((card) => !elements.includes(card)) || !halfHidden(elements, chest)) return;
   const groups = cardRows(cards);
-  const top = Math.min(...cards.map((card) => boxOf(card)[Y]!));
+  // What stands out over a card's own box (its seal), and the card's top with it.
+  const out = (card: LayoutElement): number => Math.max(0, ...kids(card).filter((k) => k.hidden !== true && k.box !== undefined).map((k) => -boxOf(k)[Y]!));
+  const tip = (card: LayoutElement): number => boxOf(card)[Y]! - out(card);
+  const top = Math.min(...cards.map(tip));
   const [from, to] = [Math.min(...cards.map((card) => boxOf(card)[X]!)), Math.max(...cards.map(right))];
-  // What stands over the cards: the lowest foot of what is seen above their first row and across them (the banner, the strip).
+  // What stands over the cards: the lowest foot of what is seen above their first row and across them (the banner).
   const window = Math.max(...elements.map((el) => boxOf(el)[W]! * boxOf(el)[H]!));
   const over = elements.filter((el) => el !== chest && !cards.includes(el) && el.hidden !== true && el.box !== undefined && boxOf(el)[W]! * boxOf(el)[H]! < window - HAIR
     && bottom(el) <= top + HAIR && boxOf(el)[X]! < to - HAIR && right(el) > from + HAIR);
   if (over.length === 0) return;
-  const gap = top - Math.max(...over.map(bottom));
-  const beside = groups.flatMap((row) => row.slice(1).map((card, i) => boxOf(card)[X]! - right(row[i]!))).filter((g) => g > HAIR);
-  const least = beside.length > 0 ? Math.min(...beside) : gap / HALF;
-  const between = groups.slice(1).map((row, i) => Math.min(...row.map((card) => boxOf(card)[Y]!)) - Math.max(...groups[i]!.map(bottom)));
-  const [lift, close] = [Math.max(0, gap - least), Math.max(0, Math.min(...between, Infinity) - least)];
+  const room = Math.max(0, top - Math.max(...over.map(bottom)));
+  const between = groups.slice(1).map((row, i) => Math.min(...row.map(tip)) - Math.max(...groups[i]!.map(bottom)));
+  const close = between.length > 0 ? Math.max(0, Math.min(...between)) : 0;
+  const ride = Math.min(...cards.map(out)) / HALF;
   const stood = new Map(cards.map((card) => [card, boxOf(card)[Y]!] as const));
-  const place = (up: number, closer: number): void => groups.forEach((row, i) => { for (const card of row) card.box = [boxOf(card)[X]!, stood.get(card)! - up - i * closer, boxOf(card)[W]!, boxOf(card)[H]!]; });
+  const place = (up: number, closer: number): boolean => {
+    groups.forEach((row, i) => { for (const card of row) card.box = [boxOf(card)[X]!, stood.get(card)! - up - i * closer, boxOf(card)[W]!, boxOf(card)[H]!]; });
+    return !halfHidden(elements, chest);
+  };
   const step = 1 / HALF;
-  // Lifted together as far as the room goes, and no further than wholly clear of the chest: a chest just under
-  // the half would still read as a chest without its lid. Then, where the half of it is still under them, the
-  // rows closer, as little as clears it.
-  const whole = Math.max(...cards.map(bottom)) - boxOf(chest)[Y]!;
-  const up = Math.floor(Math.min(lift, Math.max(0, whole)) * HALF + HAIR) / HALF;
-  place(up, 0);
-  if (!halfHidden(elements, chest)) return;
-  if (groups.length > 1 && Number.isFinite(close)) for (let closer = step; closer <= close + HAIR; closer += step) { place(up, closer); if (!halfHidden(elements, chest)) return; }
+  const whole = (n: number): number => Math.floor(n * HALF + HAIR) / HALF;
+  for (let up = step; up <= room + HAIR; up += step) if (place(up, 0)) return;
+  for (let closer = step; closer <= close + HAIR; closer += step) if (place(whole(room), closer)) return;
+  for (let more = step; more <= ride + HAIR; more += step) if (place(whole(room) + more, between.length > 0 ? whole(close) + more : 0)) return;
   place(0, 0);
 }
 
