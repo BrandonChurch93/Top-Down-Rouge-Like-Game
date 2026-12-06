@@ -2,6 +2,31 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## The elites of land 4 looked at in the four windows (Dec 6, 2026, 3:09 AM MT), branch agent/elites, code rev 0b587f56db849bbb74a55cab951ceddb88243ab9
+
+The same row, the same way as lands 2 and 3 below. No code and no test changed. The sheet lies under out/work/elites-lands/la4/ on my machine (untracked): elites-la4-sheet.jpg (1.6 MB, 10 rows, four windows across).
+
+HOW (head 4aaf6b36 with this file over it, the trial's data, field_zoom_start 0.75):
+- Own rides of LA4.1 (Obsidian Scarab-Guard, slot 0) and LA4.2 (Sun-Priestess, slot 0; a Scarab-Guard comes second) in the four windows, four at a time; bot `none`, rider kept alive, seed 20261202. MEASURED: 8 rides, each ends `clear`, none thrown, none run twice.
+- Stills: MEASURED 40 asked, 40 PASS lines, 40 files, no FAIL line.
+- NOT RUN: npm test, the folder's tests, tsc, build. The start of 1.00 was not ridden for this land. Disk 6.2 GB free.
+
+THE VIEW AT THE CARDS (STATED): 0.778 to 0.85 at the first cards (steps 5551 to 7474); 1.00 at the second elite of LA4.2 (from step 25668).
+
+SEEN, in all four windows unless said:
+- Rim, pennant and bar as on lands 1 to 3; the Guard's gold bar at his side (his guard) in every still of him.
+- Obsidian Lance-Charge: the lane as a rose box with a line that crosses it and travels, deeper when live; he rides out of three of the four crops in his strike (3.80 L), in the window all the same.
+- Horn-Toss Fissure: a rose box with a crossing line, as the lane is; deeper when live.
+- Sand Ridges: dark grey broken brackets beside him for the tell, the grey ridge after it (the wide still at step 5873 shows none: that ridge was not laid).
+- Sunburst Split-Orb: one wide rose band from her to its end with a crossing line; when live a small dart with a pink edge and a shadow flies in it. The upright phone's stills (steps 5578, 5608) show the band whole with her just off the left edge and an arrow badge of the scene at the window's edge: she stood in the window when the tell began and the rider rode on.
+- Solar Standard: an off-white broken ring with dark edges about her, in tell and live; bodies in it flash.
+
+FAULTS AND READINGS BY OWNER
+- MINE, no fault of a rule seen. STATED: of 300 tells of the three cards that hurt (Obsidian Lance-Charge 99, Horn-Toss Fissure 53, Sunburst Split-Orb 148), 0 begin with the top of the body under the strip and 1 with her middle off the window: a Split-Orb's SECOND stage (upright phone, step 5643, the rider 7.56 L from her), whose two lines stand at the orb's stop 3.00 L from her and not at her (l.284); the rule asks the hurt shapes, and both were told. Of 140 tells that hurt nothing (Sand Ridges 94, Solar Standard 46): middle off the window 4 (Ridges 2, upright; Standard 2, iPad and sideways), middle under the strip 10 (Ridges 6, Standard 4). The pick of land 2 stands (the lead's yes, 2:39 AM).
+- THE STRIP (T51's row, nothing new): the wide still of Horn-Toss Fissure live (step 6061) has the Guard's head under the XP bar and the slots; the tell began clear of them and the view moved with the rider.
+- THE MARKS' PAINTER, readings for his look list, no round named: (a) the Fissure is painted as the lane is, with a line that CROSSES it; the card says "bright lengthwise fault races from brow to far tip" (l.252) against the Lance-Charge's "sweeping band races from horn tip to far rim" (l.241). (b) The Solar Standard's ring is the same off-white broken ring as the Toll's aura and the Wolf's howl; the card says "Broken warm bone-gold sunburst ring" (l.273). (c) The ridge's brackets are dark grey; the card says "neutral broken tan bracket" (l.243, l.254). (d) The orb in flight is the small dart of any shot; the card says a "single glowing crimson orb" (l.283).
+- Nothing new for the scene or the screens.
+
 ## The elites of land 3 looked at in the four windows (Dec 6, 2026, 3:00 AM MT), branch agent/elites, code rev 0b587f56db849bbb74a55cab951ceddb88243ab9
 
 The same row, the same way as land 2 below. No code and no test changed. The sheet lies under out/work/elites-lands/la3/ on my machine (untracked): elites-la3-sheet.jpg (1.8 MB, 11 rows, four windows across).
