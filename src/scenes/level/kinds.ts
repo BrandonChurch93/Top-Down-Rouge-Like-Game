@@ -1254,6 +1254,15 @@ export type RingLook = (typeof RING_LOOK_WORDS)[number];
  */
 export const RINGS_OF_A_TAKE: readonly RingLook[] = ['gem', 'pickup'];
 /**
+ * The rings that lie on the ground under the marks: the Level Up ring (the event `levelEarned`; the lead's
+ * ruling of Dec 6, 2026, 1:12 AM MT, on the effects' painter's ask: "THE RING UNDER THE BODIES, hard inner
+ * edge and soft outer: YES ... the ring is an item on the ground under every body and above the floor; a
+ * danger mark is never covered by it (it lies under every hazard's fill, as the War Banner's rally does)").
+ * Its kind and look are what they were, `ring` and `level`: its place in the list alone moved (model.ts,
+ * list), from over the knight to the floor, under every hazard's fill and under every body.
+ */
+export const RINGS_UNDER_THE_MARKS: readonly RingLook[] = ['level'];
+/**
  * The list as other parts read it, typed as words. STOPGAP: the effects' painter's test
  * (tests/world/effects/rings.test.ts l.55) compares each word of this list with `riderHit`, the ring this
  * scene laid at the knight's hit until addendum 012's rule 7 took it off the floor; strict tsc refuses that
