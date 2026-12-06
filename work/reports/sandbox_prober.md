@@ -2,6 +2,61 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 11:12 AM MT: T52, THE WHOLE PAGE CHECK ON THE SECOND HEAD (the lead's order of 10:25 AM): exit 1, 10 FAIL of three kinds
+
+THE HEAD: origin trial/t52 ccf2bd12140e8bfbadcf4111f8591f4f9ecb234b, tree read back as
+538d4cb98df5940710a114f3c31fd652e33ace66, the lead's word. Checked out detached; plain `npm run -s build` exit 0
+(10:25:42 to 10:26:09 AM); then `node tests/app/page-check.mjs` whole, alone on my machine, niced. THIS COMMIT holds
+this report alone and stands on my row's sha 798e4875 (not in T52); nothing of T52's second head is in it.
+
+THE FIRST RUN, THROWN AWAY: 10:26:09 to 10:30:41 AM, exit 1 after 4 min 32 s. The browser's page crashed once in
+phoneUpright's walk of the screen moments ("page.evaluate: Target crashed", tests/app/page-check.mjs:65:28); 31
+PASS and 3 FAIL stood before it, nothing after it ran. Alone (ps), 7,957 MB of memory with 3,501 free after, no
+swap, no kill for memory in the kernel's log. It did not come again in the second run: cause UNKNOWN.
+MY FAULT IN THE MAILS: two mails (10:32 and 10:33 AM) said "the run still rides" when it had ended at 10:30:41; I
+had read the log's tail at 10:30:30 and not again. Corrected at 10:33 AM. The rule I keep from it: the log's last
+line is read in the same breath as a word about a run's state.
+
+THE SECOND RUN, MEASURED: 10:33:54 to 11:10:24 AM (36 min 30 s), EXIT 1, "page-check: 10 failed": 746 PASS, 10
+FAIL, 2 NOTE; no NOT BUILT line and no skipped line (T51's first head, 5:22 to 5:58 AM: 751 PASS, 0 FAIL, 2 NOTE,
+exit 0). Whole output /tmp/pc-t52b.log on my machine. None of the ten is a stored ride's data set or a still's hash.
+
+KIND A, 4 lines (wide, ipad, phoneUpright, phoneSideways), the first line of each window:
+"<window>: opens on {"screen":{"id":"title","moment":"first_ride"},"layout":{...},"controls":0,"world":{..." (the
+check cuts the line at 260 letters). The clause (l.49): at the page's `ready` (mode=capture, scene=game) the Title
+holds more than 0 controls. T51: "controls":2.
+  The cause, first STATED by reading, then MEASURED by a probe of the open alone (10:33:38 to 10:33:48 AM, a fast
+  local line; /tmp/t53/open-probe.mjs, not committed): src/ui/compose.ts on T52 measures every one-line word by
+  the widths' table (`shrunk`, `pairWords` call `lineMeasure` of src/ui/own-words.ts; the ink rev,
+  origin/agent/screens-3-ink); the table is a chunk of its own (dist/assets/face-table-*.js, 86,137 B); at the
+  Title's first composing it has not come, src/app/game.ts l.730 (`widthsOwed`) keeps the screen stale and
+  `controlsNow` gives none. The driven page's `ready` (l.1283) waits for a copy of `pending` taken BEFORE its first
+  paint, so the table asked by that paint is not waited for.
+  Controls at `ready`, then the wait to the first: wide driven 0, 2 after 22 ms; ipad driven 0, 2 after 369 ms;
+  phoneUpright driven 0, 2 after 23 ms; the plain page by the clock (a player's) 2 AT ready (its `ready` is
+  `firstStands`, raised in `kitHolds` after l.730). NOT measured by me: a held line.
+KIND B, 2 lines of the refused part:
+"live: refused, a device of 1024 px against sheets of up to 2048 px: the land's pack was asked for twice by the one
+press: ["la1","common","common","la1","common","la1"]" (l.2075, `land === 2`) and "live: refused, a device that
+takes every sheet: the ride begins painted, the land's pack asked for once: {"clicked":true,"rides":true,"screen":
+{"id":"teach_captions","moment":"teach_ride"},"painted":true,"runs":[0,1],"seen":["title","teach_captions"],"asks":
+["la1","common","la1"]}" (l.2202). T51: ["common","common","la1","common","la1"] and ["common","la1"]. One "la1"
+more at the front: STATED by reading, the Title's warming (the lead's ruling of 6:58 AM; src/app/game.ts
+`kitHolds` calls `world.warm`, commit 528371277); the check's two counts were not moved with it.
+KIND C, 4 lines, one a window: "<window>: net: (1) before the ride's first step the page asks the site for <n>
+layouts of <family>, <bytes> bytes, and the widths' table (0); in all <files> files, <bytes> bytes, from the press
+of RIDE to the first step ..." (l.2819, `start.table === 1`): wide 108 layouts, 167 files, 25,728,536 B; ipad 113,
+171, 25,730,065; phoneUpright 113, 172, 25,617,547; phoneSideways 115, 173, 25,646,722. T51: "the widths' table
+(1)". The table is asked at the Title now (kind A's cause), so none between the press and the first step.
+
+WHOSE: the check, the driven `ready` and the warming are the apps builder's; the composer's measure is the ink
+rev's. Mailed to the lead (10:32, 10:33, 10:35, 10:57, 11:11 AM) and to the apps builder. My pick, said: the driven
+`ready` waits for what its first paint asked; no clause loosened. I touched no file of either.
+NOT RUN on this head: vitest, tsc, the played check, the draw-cost check. Free disk 3.9 GB.
+
+A STAMP CORRECTED: my mail to the lead stamped "10:00 AM MT (clock read)" (the lend's question) was written at
+about 9:56 AM; the clock read just after it said 9:56:44.
+
 ## Dec 6, 2026, 9:51 AM MT: T52, THE HEAVY RIDE'S ROW WRITTEN ON THE JOINED HEAD (the lead's order of 8:56 AM), and my own list on that head
 
 THIS COMMIT is one child of the capture builder's 5acd51850df8567647224eaded7e64407a3242e2 (branch
