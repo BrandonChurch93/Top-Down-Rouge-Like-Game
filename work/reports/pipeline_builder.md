@@ -2,6 +2,52 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 4:09 PM MT: DV-T54k, THE REACH OF THE WARCHIEF'S LYING STANDARD (the giants' painter's ask of 3:59 PM by the lead's ruling of 3:56 PM), and THE LA1.10 ROW CLOSED. src/data/MANIFEST.json and the data set MOVE: 1f399725 -> a5efab5418701455f2322947268de2386aa3900bf86a05678d74d0ad67c8c3c2
+
+The code commit is 88c8ba801e4233266e5e23b23e592d662d982cf1, on DV-T54j 61c87721 (which holds 14fb2abe, ed0c103e, 54f8906d, c12baf57 and the merge of the lead's head 2503fc89: MEASURED by merge-base --is-ancestor for 14fb2abe). Main was not merged (7e5612b0, by ls-remote at 4:08 PM); the second head of T53 was not merged into the pushed branch either, it was measured over (below).
+
+### The row
+
+- `pipeline/picks.where.tsv`, row 6: `warchief.standard_lie_reach_L` = 2.62, on the plan's one line "a toppled standard never falls on the rider" (game-plan/boss-cards/LA1-borderland-keep.md line 151). Read by `pickNumber('warchief.standard_lie_reach_L')` of src/data/index (2.62; `unit` null: the unit is said by the name's end). Picks 4 -> 5.
+- The name is the giants' painter's pick (the form of addendum 012's `warchief.standard_radius_L`); the second boss roles builder said YES to it (his mail of 4:03 PM).
+- The figure is the giants' painter's measure and STATED by him: 2.616016 L, rounded to two decimals. What I MEASURED of it: that number stands in src/world/bodies/big/tops.json of agent/world-giants fc5ae4722abbeff39e8c8806b22c75cfda091121, part body-la1-warchief-standard, key lie-1 (`[[0.668457, 2.616016]]`), read by the raw path. I did not measure the picture. His test holds the row against the picture.
+- `pipeline/lib/picks.mjs`: a pick's name may bear the capital letter of a unit at its end, as the plan's settings do (`_L`), and nowhere else (`^[a-z][a-z0-9_.]*(?:_[A-Z]+)?$`); before, a capital stopped the build ("is no name"). The value cell stays one plain number. Additive: no pick that stood changes.
+- Tests, red first at 4:01:01 PM (node: "chest_reward_weapon_laid_on_side_ratio_min_x.y_L is no name"; vitest: "a pick named in a unit: expected 0 to be greater than 0"): a new test of pipeline/tests/picks.test.mjs (a name with each unit end the settings bear reads; six other names stop) and a new clause of tests/data/picks.test.ts (60,000 ms). One clause of the older node test mended: the colour's name is made of the name without its unit end, and the name with both stops as no name.
+
+### QUESTION, with my pick: a pick, not a setting
+
+The second boss roles builder means to read it by `ctx.data.number('warchief.standard_lie_reach_L')`, which reads a SETTING (src/sim/contract/data.ts line 60, `number(name: SettingName)`). The row is no setting: no line of the plan or of an addendum gives it, and "a word no line of the plan gives stays out of settings.json". MY PICK, built: the picks table, as the lead ruled for the measure of the chest's tile at 1:27 PM ("a typed number in the picks table ... not an addendum"); the rules read it by `pickNumber` imported from src/data/index, as src/sim/enemies/plan.ts line 3 and line 90 read `pickWord`. If the lead rules it a setting, it needs a line of an addendum of his; I then take the row out of the picks and lay the where-file's row, and the reader becomes `data.number`.
+
+### MEASURED (each run alone; times by the machine's clock, Mountain Time)
+
+- On 88c8ba80 itself: `npm run data` 4:02:13 to 4:02:47 PM, exit 0, 270 node tests pass, 0 fail, 0 settings differ. (The run of 4:01:26 to 4:02:03 PM before it was RED, 269 pass, 1 fail: my own older clause that named a colour by adding to the name; mended, see above.)
+- OVER THE SECOND HEAD OF T53 (the lead's mail of 3:35 PM), on an unpushed merge of 88c8ba80 with bb6033471442e706363891b0ad43d649b8ea8364 (local branch scratch/over-t53-second, 428b7275; the merge went clean, 1,186 paths of theirs): `npm run data` 4:05:43 to 4:06:17 PM exit 0, 270 pass, 0 fail, 0 differ, the same hash a5efab54; the own list 4:06:21 to 4:08:01 PM: data:check 0, plan-values 0, tsc 0, vitest (tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts) 84 files, 388 passed, 0 failed, 0 skipped, build 0.
+- A fault of the fetch, said once: 19 of the 1,171 blobs of the second head were not sent by a fetch by sha ("did not send all necessary objects", three tries, e.g. 064b3118 tests/sim/boss/marks-window.test.ts). I read those 19 by the raw path at bb603347 and wrote them into my clone with git hash-object -w; each hash equals the tree's. Free disk 4.5 GB after.
+
+### THE LA1.10 ROW, CLOSED AS THE LEAD RULED AT 2:25 PM: logged NOT MET for the play review; no number moves
+
+The riders builder's columns (STATED, his probes; RIDERS-AP on 1415ef90, RIDERS-AQ on 78aa1098; 20 rides, 15 clears, the 5 deaths all in the Warlord's fight):
+
+| | The ride (STATED) | The model (MEASURED from the model, DV-T54i) |
+|---|---|---|
+| The lord's kill, seconds | median 113.6 (70.0 to 188.9) | 126 |
+| Health the lord's fight takes, share of the rider's most | mean 0.08, median 0.00, most 0.62; 12 of 15 take nothing | mean 0.87 |
+| The lord's strikes that landed | 4 in 15 fights (Last Gate 2, Banner Reversal 2), all on a failed draw | of those who reach him 50.8% die |
+| Draws in the lord's fight | 387, 348 made (0.90 against dodge_lord 0.88), 39 failed; of the 39 failed 4 hit | a failed dodge is a hit |
+| The Warchief of fight 1 | 190 draws, 26 failed, 21 of them hit | |
+
+The reading: the lord takes 0.08 of the rider, far under the third the lead named, so the row is logged NOT MET from above for the play review. The gap is not the kill time (113.6 s against 126 s) and not the dodge share (0.90 against 0.88): it is what a failed draw costs. Against Vane 4 of 39 failed draws were hit (about 1 in 10); against the Warchief 21 of 26 (about 8 in 10); in the model every failed dodge is a hit. That is the reading of DV-T54i (a failed draw only leaves the mark out of the steering, and Vane's lanes are thin and locked), now with the riders builder's count behind it, and his own note beside it: a draw is made when the rider stands in a hazard "or within his own width of it" (his PICK on ruling O10), so a failed draw is wider than a strike that would have landed. UNKNOWN, as the lead wrote it: whether a player rides out of the lanes of Vane as the bot does. No number moves; the lever of DV-T54i (`lord_hp_land_mult` of land 1) stays a figure of the model and is not built.
+
+### The second screens helper's ask (3:19 PM): a view itemPictureSize(id). MY PICK: NO view of src/data
+
+He reads the width and height of an item's picture from public/assets/items/pack.json at build time (about 8 KB in the bundle) and asks for a view of src/data in its place. The size of a picture is a fact of the pack, made by the sheets' tools from the pictures, and of no line of the plan; src/data is made of the plan, its overrides, the addenda and the picks. A view of it would put the pack under the data set's hash, so every repaint of an item would move the data set and cost the stored and judged rides anew. My pick: the size stays with the pack (its loader, or his read as it stands); nothing built. Told to him and to the lead.
+
+### NOT DONE
+
+- The whole npm test and the page check: NOT RUN.
+- The stronger form's toppled standard has no row (its key is in no pack; the giants' painter asks it with that key).
+- The rows of T53 are not read again: T53 is not on main. The hand list pipeline/settings-unread.read.tsv still names settings as unbuilt that the second head's code may read; it is read again on the merge of main.
+
 ## Dec 6, 2026, 2:34 PM MT: DV-T54j, ADDENDUM 045, THE CHEST'S SHOW ON A DARKER GROUND (the lead's order of 2:25 PM). src/data/MANIFEST.json and the data set MOVE: eb5ba5d5 -> 1f3997259285f60d5ddf2d0916a26a61711e1c76dc1029c1c0ae452a1fb660d5
 
 The code commit is 957421e71392dca1f50c09591c76cc8cd67c453a; it sits on the merge d5d6412f of the lead's head 2503fc89383d91d669d113c67bceeedcd2ffdad8 (lead/addenda-045, two paths under kit/addenda, the addendum byte for byte: blob 626f9482), which sits on cb5d5aa7. It holds ed0c103e, 54f8906d (O1448), c12baf57 (the chest tile measure) and both report commits. Main was not merged (7e5612b0 at the time of writing, by ls-remote).
