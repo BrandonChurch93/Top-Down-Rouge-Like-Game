@@ -251,6 +251,22 @@ export interface Core {
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
   /**
+   * A FINGER LANDED ON A CONTROL OF THE OPEN HAND (kit/addenda/037, rule 4: "the sheet over the card, wherever a
+   * finger rests on a card for `level_up_long_press_s`, on every shape. A long press never chooses, and lifting
+   * the finger closes the sheet"). True where the control is a card or a tool of a hand that takes presses: the
+   * press is HELD BACK, nothing is chosen at the landing, and the rest is counted in the steps of the page's
+   * loop; from the step it is whole `RunFacts.handDetail` says what the finger rests on. False for every other
+   * control and while the hand's gate is shut: the press acts as it always did. A finger that leaves its landing
+   * is told by `handLift` too, and what it says is then dropped.
+   */
+  handRest(control: { id: string; name: string }): boolean;
+  /**
+   * The finger of `handRest` lifted. `tap`: it lifted before the rest was whole, and the press is the caller's
+   * to act now. `read`: the detail stood; nothing is chosen. `none`: no finger rested (the hand closed under it).
+   * The detail is gone in every case.
+   */
+  handLift(): 'tap' | 'read' | 'none';
+  /**
    * The device that last steered, as the ride's lesson draws it (game-plan/SCREENS-run.md l.889: "the icon of
    * the device last used ... it changes at once when the player changes device"). The page tells it; until it
    * has, the window's own touch says which (deviceNow).
@@ -2025,6 +2041,8 @@ export function createCore(options: CoreOptions): Core {
       if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
     },
     setRideDevice(device) { deviceTold = device; },
+    handRest() { return false; },
+    handLift() { return 'none'; },
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;
       ui.controllerLost = lost;
