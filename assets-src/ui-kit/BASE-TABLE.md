@@ -2,12 +2,12 @@
 
 Made by `node pipeline/art/ui_kit.base_table.mjs` from the kit as built and the carried layouts; never edited by hand. MEASURED on the files; the times a screen stands in a ride are PICKS of the script (its `WHEN`, with their places). A picture costs its width times its height times 4 bytes while it is loaded; MB is 1,000,000 bytes, as in the picture ledger.
 
-THE BASE OF THE KIT: 121 files, 57,590,420 B (57.6 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
+THE BASE OF THE KIT: 121 files, 56,960,700 B (57.0 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
 
 | When it is first needed in a ride | Files | Bytes loaded | MB |
 |---|---:|---:|---:|
 | LIVE: the ride goes on under it | 51 | 14,033,804 | 14.0 |
-| OPENS OUT OF PLAY: in one step, the ride standing still under it | 63 | 40,837,128 | 40.8 |
+| OPENS OUT OF PLAY: in one step, the ride standing still under it | 63 | 40,207,408 | 40.2 |
 | FROM AN OPEN PAUSE only | 1 | 1,241,280 | 1.2 |
 | THE RIDE'S END only | 0 | 0 | 0.0 |
 | OUTSIDE A RIDE ALONE: no moment of a ride names it | 6 | 1,478,208 | 1.5 |
@@ -30,7 +30,7 @@ MEASURED by the game's own composer and its own rule of laying a picture (`pipel
 
 The widest draw of a file is its own width times the largest scale it is drawn at (px of the screen for one px of the file). A whole picture: its drawn size over its own. A frame or a plate, whose middle is stretched by design: the scale of its corners and caps. A floor, laid at its own scale and cropped: that scale, and how much of the file is ever shown. `stand-in`: the page draws a stand-in still, and the picture is laid in the stand-in's box. `role`: the page draws no picture for the role yet, and the picture is laid by the record's rule. The px a file has over its widest draw is its width less that: under 0, the file is drawn larger than it is cut.
 
-CUT WIDER THAN ANY USE: 21 files, 12,861,524 B loaded (12.9 MB). REASONED from the measure, nothing cut: each at its widest draw would load 11,720,888 B, 1,140,636 B less (1.1 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
+CUT WIDER THAN ANY USE: 21 files, 12,231,804 B loaded (12.2 MB). REASONED from the measure, nothing cut: each at its widest draw would load 11,122,264 B, 1,109,540 B less (1.1 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
 
 DRAWN LARGER THAN CUT in some window: 51 files; in a judged window: 31. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 10.
 
@@ -44,7 +44,6 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 | `kit/bar.health.track.rim.png` | 943 x 130 | 755 | 188 | 490,360 | 314,080 | 176,280 |
 | `kit/panel.frame.webp` | 1384 x 882 | 1373 | 11 | 4,882,752 | 4,805,500 | 77,252 |
 | `kit/bar.escape.track.rim.png` | 1271 x 80 | 1208 | 63 | 406,720 | 367,232 | 39,488 |
-| `kit/card.frame.dark.png` | 658 x 254 | 641 | 17 | 668,528 | 635,872 | 32,656 |
 | `kit/bar.health.track.well.under.png` | 168 x 130 | 135 | 33 | 87,360 | 56,160 | 31,200 |
 | `kit/plate.row.webp` | 748 x 176 | 730 | 18 | 526,592 | 502,240 | 24,352 |
 | `kit/bar.boss.track.well.under.png` | 160 x 94 | 130 | 30 | 60,160 | 39,520 | 20,640 |
@@ -53,6 +52,7 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 | `kit/chest.front.open.png` | 653 x 539 | 652 | 1 | 1,407,868 | 1,403,104 | 4,764 |
 | `kit/stepper.plate.webp` | 1146 x 132 | 1140 | 6 | 605,088 | 601,920 | 3,168 |
 | `kit/panel.crest.png` | 350 x 98 | 347 | 3 | 137,200 | 134,636 | 2,564 |
+| `kit/card.frame.dark.png` | 99 x 98 | 97 | 2 | 38,808 | 37,248 | 1,560 |
 | `kit/divider.arm.png` | 374 x 60 | 369 | 5 | 89,760 | 88,560 | 1,200 |
 | `kit/divider.webp` | 391 x 60 | 386 | 5 | 93,840 | 92,640 | 1,200 |
 | `kit/card.frame.gold.png` | 126 x 124 | 125 | 1 | 62,496 | 61,500 | 996 |
@@ -187,7 +187,6 @@ The 51 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/button.iron.png` | 1500 x 156 | 936,000 | 2068 (1.378; 2752 x 2064; abandon_confirm/abandon_and_ride_ipad) | 1616 | -568 |  | banish_confirm, controller_lost, evolve_fuse_choice, pause, revive_prompt | end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, defeat, refund_confirm, upgrades, victory |  |
 | `kit/button.small.iron.png` | 1115 x 192 | 856,320 | 1249 (1.120; 2752 x 2064; chest/chest_summary_one_ipad) | 976 | -134 |  | chest, evolution, fusion, level_up, save_notices, teach_captions | remap_keys, settings |  |  |
 | `kit/button.small.gold.png` | 1146 x 172 | 788,448 | 1146 (1.000; 2752 x 2064; banish_confirm/banish_carried_ipad) | 1040 | 0 |  | banish_confirm, level_up, teach_captions | save_notices, settings |  |  |
-| `kit/card.frame.dark.png` | 658 x 254 | 668,528 | 641 (0.973; 1290 x 2796; buy_confirm/focus_trap_upright_phone) | 586 | 17 |  | chest, teach_captions |  | buy_confirm |  |
 | `kit/plate.note.png` | 1066 x 150 | 639,600 | 3068 (2.878; 1290 x 2796; import_save/focus_cancel_upright_phone_t150) | 2804 | -2002 |  | chest |  | refund_confirm |  |
 | `kit/card.frame.evolved.webp` | 410 x 382 | 626,480 | 410 (1.000; 1290 x 2796; evolution/evolution_m3_upright_phone) | 375 | 0 |  | evolution, fusion |  |  |  |
 | `kit/stepper.plate.webp` | 1146 x 132 | 605,088 | 1140 (0.995; 1290 x 2796; save_notices/controller_lost_menu_upright_phone) | 1042 | 6 |  | save_notices | settings |  |  |
@@ -220,6 +219,7 @@ The 51 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/node.badge.webp` | 101 x 102 | 41,208 | 101 (1.000; 3840 x 2160; banish_confirm/banish_carried_computer_t150) | 78 | 0 |  | banish_confirm, level_up |  |  |  |
 | `kit/cap.round.webp` | 100 x 102 | 40,800 | 100 (1.000; 3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 87 | 0 |  | controller_lost | remap_keys, settings | buy_confirm |  |
 | `kit/icon.resume.png` | 93 x 108 | 40,176 | 93 (0.995; 2752 x 2064; controller_lost/ctrl_lost_over_overlay_ipad) | 69 | 0 |  | controller_lost, pause | end_run_confirm, leave_prompt, restart_confirm |  |  |
+| `kit/card.frame.dark.png` | 99 x 98 | 38,808 | 97 (0.973; 1290 x 2796; buy_confirm/focus_trap_upright_phone) | 89 | 2 |  | chest, teach_captions |  | buy_confirm |  |
 | `kit/icon.warning.png` | 99 x 86 | 34,056 | 216 (2.182; 3840 x 2160; resume_panel/boss_note_computer_t150) | 174 | -117 |  | save_notices | save_notices, settings |  |  |
 | `kit/knob.round.png` | 92 x 92 | 33,856 | 92 (0.999; 1290 x 2796; save_notices/cannot_save_banner_upright_phone) | 84 | 0 |  | save_notices | settings |  |  |
 | `kit/icon.gear.png` | 91 x 92 | 33,488 | 91 (0.993; 2752 x 2064; controller_lost/ctrl_lost_over_overlay_ipad) | 78 | 0 |  | controller_lost, pause | end_run_confirm, leave_prompt, restart_confirm |  |  |

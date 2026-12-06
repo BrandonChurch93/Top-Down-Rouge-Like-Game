@@ -460,11 +460,11 @@
         ],
         [
           1129,
-          640
+          81
         ],
         [
           1160,
-          658
+          99
         ]
       ],
       "y": [
@@ -478,17 +478,18 @@
         ],
         [
           417,
-          237
+          81
         ],
         [
           447,
-          254
+          98
         ]
       ],
       "size": [
-        658,
-        254
+        99,
+        98
       ],
+      "short": 64,
       "rows": {
         "card.frame.dark": {
           "slice": {
@@ -504,13 +505,13 @@
             7
           ],
           "run": [
-            623,
-            220
+            64,
+            64
           ]
         }
       },
       "file": "trim/card.frame.dark.png",
-      "sha256": "ed96b5a6aa196be3a5b3b3c06a8adec3bed5e12db360148273def54a497389a8"
+      "sha256": "9a9f6ba36e7f53dbffc0ce17ee2c683d517fbd8200f5cfeccf08f8b4e7fe6ef6"
     },
     "kit/card.frame.default.png": {
       "of": "assets-src/ui-kit/original/redraw/card.frame.default.frame.png",

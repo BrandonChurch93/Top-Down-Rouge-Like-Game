@@ -18,6 +18,9 @@ field's two numbers left out (every Level Up drawing is made without them: the l
     out/work/short/nopic/   (may be left out) as short/, without the pictures and the pips, their names added to
                             --without: where a picture or a pip stands is where the two differ at all
 
+    python3 assets-src/ui-kit/proof_short.py --count <part> <screen>/<moment> <main, short sha> <whole file>
+prints the counts of one more moment and writes no sheet.
+
     python3 assets-src/ui-kit/proof_short.py --names <screen>/<moment>
 prints those names for --without (every element of the four carried layouts with a `picture`, the field's tiles
 left out, or whose part is a pip).
@@ -118,7 +121,8 @@ def main(argv):
             pictures(argv[1], name, (1, int(lay['elements'][0]['box'][2])), names)
         print(','.join(names))
         return
-    part, moment, main_sha, whole_file = argv
+    count_only = argv[0] == '--count'      # the counts of one more moment, printed; no sheet is written
+    part, moment, main_sha, whole_file = argv[1:] if count_only else argv
     KIND = 'card frame' if part.startswith('card.frame') else 'frame' if json.loads(REGISTER.read_text())['parts'][part]['kind'] == 'frame' else 'plate'
     row = json.loads(REGISTER.read_text())['parts'][part]
     short_file = ROOT / 'public/assets/ui' / row['file']
@@ -157,6 +161,10 @@ def main(argv):
         print('MEASURED', line)
         print('MEASURED', called + ':', rule, rule2)
 
+    if count_only:
+        print('MEASURED', moment + ', the four windows together:', f'{sum(s[1] for s in says):,} px differ; {sum(s[3] for s in says):,} by more than {BOUND} levels; on a word {sum(s[4][0] for s in says):,}; in the box of a picture or a pip {sum(s[5][0] for s in says):,}'
+              + (f'; on a picture\'s or a pip\'s own px {sum(s[6][0] for s in says):,}' if all(s[6] for s in says) else ''))
+        return
     f_title, f_text, f_small = font(34), font(22), font(19)
     width = PAD * 2 + CUT[0] * 3 + GAP * 2
     files_h = max(whole.height, short.height)
