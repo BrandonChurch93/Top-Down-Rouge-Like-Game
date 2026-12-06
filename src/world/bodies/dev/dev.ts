@@ -1588,11 +1588,11 @@ const leveredEdges = new Map<string, Texture>();
  * edge, or its edge alone: the body as the game lays it is the baked frame, from the game's pack.
  */
 const twins = new Map<string, { t: Texture; wL: number; hL: number; ax: number; ay: number }>();
-async function loadTwins(base: string): Promise<number> {
+async function loadTwins(base: string, packs: string[]): Promise<number> {
   twins.clear();
-  for (const pack of PACKS) {
+  for (const pack of packs) {
     const said = await fetch(`${base}${pack}/pack.json`);
-    if (!said.ok) continue;
+    if (!said.ok) throw new Error(`the twins' pack "${pack}" is not at ${base}`);
     const json = (await said.json()) as { sheets: { file: string }[]; frames: Record<string, { sheet: number; x: number; y: number; w: number; h: number; wL: number; hL: number; ax: number; ay: number }> };
     const sheets: Texture[] = [];
     for (const sheet of json.sheets) {

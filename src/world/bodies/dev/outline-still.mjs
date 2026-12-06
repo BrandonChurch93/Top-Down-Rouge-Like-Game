@@ -90,7 +90,7 @@ try {
     await page.goto(`${base}/src/world/bodies/dev/index.html`);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 120000 });
     await page.evaluate(() => window.bodiesDev.load());
-    if (twins) await page.evaluate((base) => window.bodiesDev.loadTwins(base), twins.base);
+    if (twins) await page.evaluate(([base, packs]) => window.bodiesDev.loadTwins(base, packs), [twins.base, twins.packs]);
     const cam = await page.evaluate(([s, row]) => { window.bodiesDev.ride('round'); window.bodiesDev.startRun(row, s, false); return window.bodiesDev.rideTo(0); }, [seed, pageRowOf(name)]);
     const win = { widthPx: width, heightPx: height, capRow: pageRowOf(name) };
     const still = (bodies, under, how, parts = 'sbe') => page.evaluate(([b, p, fl, w, h, pa]) => window.bodiesDev.outlineStill(b, p, fl, w, h, pa), [bodies, cam.pxPerL, under, win, how, parts]);

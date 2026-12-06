@@ -58,5 +58,7 @@ export function makeTwins() {
   }
   const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', TWIN_SRC, '--out', TWIN_PACK, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
   if (packed.status !== 0) throw new Error(`the twins did not pack: ${packed.stdout}${packed.stderr}`);
-  return { parts, base: `/${TWIN_PACK}/` };
+  // the packs the twins were packed into (a folder each), as the page asks them by name
+  const packs = readdirSync(at(TWIN_PACK), { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(at(`${TWIN_PACK}/${d.name}/pack.json`))).map((d) => d.name).sort();
+  return { parts, packs, base: `/${TWIN_PACK}/` };
 }
