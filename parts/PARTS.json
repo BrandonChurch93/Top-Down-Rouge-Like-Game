@@ -196,8 +196,8 @@
       ],
       "parts": 268,
       "by_state": {
-        "built": 36,
-        "stand-in": 232
+        "built": 38,
+        "stand-in": 230
       }
     },
     {
@@ -370,8 +370,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 192,
-      "stand-in": 2118
+      "built": 194,
+      "stand-in": 2116
     }
   },
   "parts": [
@@ -392,10 +392,10 @@
     {"id":"enemy_la1_giant_battering_rammer","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null},
     {"id":"enemy_la1_siege_breaker_ogre","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null,"sample":true},
     {"id":"enemy_la1_brigand_quarrelmaster","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null},
-    {"id":"enemy_la1_powder_badger","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
+    {"id":"enemy_la1_powder_badger","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null},
     {"id":"enemy_la1_battlement_gargoyle","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null},
     {"id":"enemy_la1_skull_banner_warchief","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null},
-    {"id":"enemy_la1_fox_plunder_rider","kind":"body","row":"bodies","unit":"land-1","state":"stand-in","file":null,"hash":null},
+    {"id":"enemy_la1_fox_plunder_rider","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null},
     {"id":"enemy_la1_castellan_vane","kind":"body","row":"bodies","unit":"land-1","state":"built","file":null,"hash":null},
     {"id":"enemy_la2_briar_thrall","kind":"body","row":"bodies","unit":"land-2","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la2_dire_wolf","kind":"body","row":"bodies","unit":"land-2","state":"stand-in","file":null,"hash":null},
