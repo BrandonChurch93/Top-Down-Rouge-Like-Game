@@ -4,10 +4,11 @@
 // It reads no clock: the still script times the draws from outside the page.
 import { Container, Point } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
-import { settingNumber, settingNumbers } from '../../../data/index';
+import { levels, settingNumber, settingNumbers } from '../../../data/index';
 import { STEER_GRID, addHazard, solidCapsule, solidCircle, wayForward } from '../../../sim/contract/index';
 import type { AnyShape, Enemy, Hazard, InputBody, ReplayFile, Shape, SimEvent, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
+import { HEAD_OFF_KEY, headOff } from '../../../sim/boss/runner-la1';
 import { fieldNumbersPt } from '../../../app/field-numbers';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../ui/window-rule';
@@ -26,6 +27,7 @@ import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
 import { aimAngle } from '../aim';
+import { foxTrailOf } from '../fox-trail';
 import { laidBoxOf, laidStrongest } from '../measure';
 import { MOUNT_BAR_ID, mountBar } from '../mount-bar';
 import type { LaidBox } from '../measure';
@@ -1627,6 +1629,100 @@ function aimRide(row: string, seed: number, weapon: string, form: string, line: 
   };
 }
 
+/** The role a Runner's fight is named by in the levels' table (src/data/levels.ts, Fight.role). */
+const RUNNER_ROLE = 'Runner';
+
+/**
+ * THE FOX'S TRAIL'S RIDE (dev/fox-trail-still.mjs; the lead's order of Dec 6, 2026, 1:47 PM MT: "one still"):
+ * a run of the real rules on the level of the Fox's fight (the land of the signature, src/sim/boss/
+ * runner-la1.ts, headOff; its Runner that is no stronger form), the fights before it marked done and the
+ * wave's clock put one tick before it (the recipe of tests/scenes/level/fox-trail.test.ts), the knight kept
+ * alive, ridden by the dev rider to the first tick on which the fight's bag holds a trail of `places` places
+ * at the least and the Runner's body and the trail's far end both stand in the window, `edge` of his radii
+ * inside it; or `most` steps. What it gives: the level, the tick, how many places the trail holds, and where
+ * the Runner, the trail's far end and the knight stand on the canvas at the tick's own picture (alpha 1).
+ * A page's ride for a still: nothing of it is the game's.
+ */
+function foxRide(row: string, seed: number, hudTopShare: number, places: number, edge: number, most: number): Record<string, number | string | boolean> {
+  const land = levels.find((l) => l.number === headOff().land);
+  const lv = land?.levels.find((l) => l.fights.some((f) => f.role === RUNNER_ROLE && !f.strongerForm));
+  if (!land || !lv) throw new Error('foxRide: the data holds no fight of the Fox');
+  const fightAt = lv.fights.findIndex((f) => f.role === RUNNER_ROLE && !f.strongerForm);
+  const level = `LA${land.number}.${lv.level}` as ReturnType<typeof firstRideStart>['level'];
+  replayInputs = null;
+  run = createSim({ ...firstRideStart(), level, firstRun: false, view: viewOf(width / height, undefined, hudTopShare), keptAlive: true }, seed, capRow(row), buildModules());
+  const sim = run;
+  const state = sim.state;
+  state.fightsDone = lv.fights.map((_, i) => i).filter((i) => i < fightAt);
+  state.clock.wave = ticksOf(sim.data.level(level).fights[fightAt]!.atS) - 1;
+  scene.reset();
+  shown = state;
+  const perL = (): number => Math.max(width / state.view.w, height / state.view.h);
+  const on = (x: number, y: number): { x: number; y: number } => ({ x: width / 2 + (x - state.view.x) * perL(), y: height / 2 + (y - state.view.y) * perL() });
+  const inside = (p: { x: number; y: number }, room: number): boolean => p.x >= room && p.x <= width - room && p.y >= room && p.y <= height - room;
+  const until = (): boolean => {
+    const fight = state.boss;
+    const trail = foxTrailOf(fight);
+    if (fight === null || trail === null || trail.length < places) return false;
+    const body = state.enemies.find((e) => e.id === fight.enemyId);
+    if (!body) return false;
+    const room = edge * body.radius * perL();
+    const far = trail[trail.length - 1]!;
+    return inside(on(body.pos.x, body.pos.y), room) && inside(on(far.x, far.y), room);
+  };
+  const out = rideUntil(sim, settingNumber('sim_step_hz'), most, until, (st, events) => scene.tick(st, events));
+  const fight = state.boss;
+  const trail = foxTrailOf(fight) ?? [];
+  const body = fight ? state.enemies.find((e) => e.id === fight.enemyId) : undefined;
+  const far = trail.length > 0 ? trail[trail.length - 1]! : { x: NaN, y: NaN };
+  const b = body ? on(body.pos.x, body.pos.y) : { x: NaN, y: NaN };
+  const f = on(far.x, far.y);
+  const k = on(state.rider.pos.x, state.rider.pos.y);
+  return {
+    found: out.end === 'reached', end: out.end, steps: out.steps, level, tick: state.clock.tick, places: trail.length, zoom: state.view.zoom, pxPerL: perL(),
+    runnerX: b.x, runnerY: b.y, runnerR: body ? body.radius : 0, farX: f.x, farY: f.y, knightX: k.x, knightY: k.y,
+    stage: fight ? fight.stage : 'none', hazards: state.hazards.length, enemies: state.enemies.length,
+  };
+}
+
+/**
+ * THE PROOF THAT THE TRAIL IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
+ * the state): the picture of the ride in hand at alpha 1 is read from the graphics card twice, as the state
+ * stands and with the list of the fight's bag held aside for that one picture (the page's own doing, put back
+ * before it answers: the rules never see it), and the pixels that differ are counted, with the box they lie
+ * in. No trail in the bag: nothing is drawn and the count is -1.
+ */
+function foxTrailProof(): { differ: number; x0: number; y0: number; x1: number; y1: number } {
+  const state = need();
+  const fight = state.boss;
+  const none = { differ: -1, x0: 0, y0: 0, x1: 0, y1: 0 };
+  if (fight === null || foxTrailOf(fight) === null) return none;
+  const bag = fight.own[HEAD_OFF_KEY] as { trail: unknown[] };
+  const read = (): Uint8Array => {
+    sceneDev.show(1, 'none');
+    const px = new Uint8Array(width * height * 4);
+    stage.gl.readPixels(0, 0, width, height, stage.gl.RGBA, stage.gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const withTrail = read();
+  const kept = bag.trail;
+  bag.trail = [];
+  const without = read();
+  bag.trail = kept;
+  const out = { differ: 0, x0: width, y0: height, x1: -1, y1: -1 };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      if (withTrail[i] === without[i] && withTrail[i + 1] === without[i + 1] && withTrail[i + 2] === without[i + 2]) continue;
+      // The graphics card counts the rows from the bottom.
+      const row = height - 1 - y;
+      out.differ++;
+      out.x0 = Math.min(out.x0, x); out.x1 = Math.max(out.x1, x); out.y0 = Math.min(out.y0, row); out.y1 = Math.max(out.y1, row);
+    }
+  }
+  return out;
+}
+
 /** One step of the stored ride in hand with the file's inputs, the scene ticked with its events; nothing of the state is written. */
 function replayOne(sim: Sim): void {
   if (!replayInputs) throw new Error('No stored ride is started: call sceneDev.startReplay first');
@@ -2084,6 +2180,8 @@ const sceneDev = {
   startRun,
   startReplay,
   aimRide,
+  foxRide,
+  foxTrailProof,
   replayTo,
   replayOn,
   groundNow,
