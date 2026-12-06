@@ -1,5 +1,39 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 7:53 AM MT: T52 CUT: the one sha measured again on itself; the heap under the keg's rule of the smoke TRIED AND NOT OFFERED
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 7:53 AM MT (clock read 7:53 AM). Start 2:32 AM MT, Dec 3; 4640 working minutes at 7:52 AM. Takes: 36 made in all (STATED from my own notes), none new, none in this work.
+
+THE ORDER (the lead to every builder, 7:49 AM MT): one mail headed "T52 CUT" by 8:45 AM with one sha, measured on exactly that sha. Sent 7:52 AM.
+
+THE SHA: 4e80a7d285b36ddc4aca67dbb30635226db67e5e (the head of agent/world-effects when the mail went; main fe55e8f662cc799016622cd89effe24964f967b4 merged in it by 8d6d2100). This section is written after it and rides in a later commit that holds this report alone: nothing the game loads moves after 62731c0e.
+
+MEASURED on exactly 4e80a7d2, the tree clean (`git status --short` empty), 7:49 to 7:51 AM MT:
+- `npx tsc --noEmit -p .`: 0.
+- `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 34 files passed; 569 passed, 0 failed, 0 skipped, 5 expected fail (574).
+- `npm run build`: 0. `npm run marks`: PASS.
+- `git diff origin/main HEAD -- src/data/MANIFEST.json`: empty.
+- The trailer: once in each of the 32 commits of `origin/main..HEAD` (counted by script on the commit texts).
+- Files outside my folders that differ from main: `kit/REQUESTS.md` (one line, R193, by the lead's word of 5:47 AM), `ASSETS.md` (four rows added at its end), this report.
+NOT RUN: the whole npm test (the lead's order of 3:36 AM), the page check, programs, a still or film of the game on this main.
+UNKNOWN: the sheets builder's count after the two new frames of the common pack (`fx-hatchet/flight` 57 by 50 px, `fx-glaive/flight` 76 by 64 px); asked 7:43 AM, not answered when the mail went.
+
+THE LEAD'S RULING OF 7:48 AM, noted: a frame drawn at most half a pixel over its whole-pixel cut is inside "never drawn larger than its file"; `ROUNDED` stays named once; if the sheets builder later rounds a frame up, the pick leaves.
+
+TRIED AND NOT OFFERED: THE HEAP'S SMOKE UNDER THE KEG'S RULE (the fault of the heap's sheets: a warning's edge two fifths to a half covered).
+- What it was: every pop going on handed together, its puffs cut by `smokeUnderRule` of `src/world/effects/great.ts` so that no point lies under more than a given most of smoke. In the working tree alone (`deadfuse.ts`, `dev/dev.ts`, a flag of `dev/still.mjs`), taken out again before the measure above; nothing of it is committed.
+- Stills: the same rides and ticks as the heap's sheets, the stand-in mark under the heap (`out/work/heap_<w|p>_rule80`, `_rule65`, `_rule`; not committed). On this tree (main fe55e8f6); the built and the 0.6 stills beside them are of main 06f459f6.
+- STATED by the dev page's own count (not recounted by a script, so no sheet): the dark edge read through its nearest pale pixel at 3:1, computer then upright phone: built 68.5 and 59.4 percent; peak 0.6: 76.3 and 77.1; the rule at most 0.8: 97.1 and 94.8; at 0.65: 100.0 and 99.6; at 0.5: 100.0 and 100.0 (the phone's at tick 7093, the others at 7088). The heap's share of the window, computer: 3.08, 3.03, 2.78, 2.48, 2.10 percent.
+- The marks' judge: PASS as built, at 0.6 and at the rule's 0.8; FAIL on the phone at 0.65 (94.2 percent of the dark edge has its pale edge within 12 px, at least 95 wanted) and on both windows at 0.5 (93.7 and 85.1). My reading, not proved: the judge counts only pixels of the mark's exact colours, and a thin veil takes the pale edge off its colour where a thick puff took dark and pale out together.
+- WHAT A FRESH EYE WOULD FAULT (looked at 100 percent, the four states side by side): EMPTY OR UNFINISHED AREA: under the rule the smoke of a chain is a ghost, at 0.65 and 0.5 nearly gone, while a lone pop keeps its full puff: the bigger the chain, the less smoke. FLICKER OR POP, not judged on stills: each new pop born in the heap cuts every older puff on one tick. And the build would need the scene to hand a chain's pops together, since a painter sees one item.
+- MY PICK stands: the lower peak, 0.6, built red first on the lead's word.
+
+CORRECTION of my question 2 of 7:28 AM (two greys by the pop's count), sent in the T52 CUT mail: a tint can only darken a picture, so a paler grey for a heap is not to be had by code. By code there is the lower peak, or the keg's older, softer puff picture (`fx-keg/puff-2`, in land 1's pack).
+
+NOT DONE: as in the section below.
+
 ## Dec 6, 2026, 7:42 AM MT: T52, THE ONE CHILD ON MAIN fe55e8f6 (T51 landed): the word of the closer cut, the bound at the game's own start, R193
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
