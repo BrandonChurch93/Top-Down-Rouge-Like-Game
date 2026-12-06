@@ -11,7 +11,7 @@ import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, g
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
@@ -2835,6 +2835,12 @@ export class SceneModel {
     // PICK (the ruling names no order with a line's splash, the one other thing listed here): over the
     // splash, a ring about the knight over a stain of a death. To undo: move this one line above the splash's.
     for (const fx of this.effects) if (isRingUnderMarks(fx)) this.effect(fx, flashNow, a, rx, ry);
+    // The knight's weapons' shapes that lie on the ground under the marks (kinds.ts, SHAPES_UNDER_THE_MARKS: the
+    // Pyre Nova's ring; the effects' painter's ask of Dec 6, 2026, 2:18 AM MT): after the floor and what lies
+    // flat on it, before the first mark's fill, so under every hazard's fill, every body and the knight.
+    // PICK (the ask names no order with the Level Up ring and a line's splash, the other things listed here):
+    // over both, the knight's own fire over a ring about him and over a stain. To undo: move this one call.
+    this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underMarks);
     // Each mark of rule 6 is listed once more as its line, after the bodies (below; R123, addendum 029): where
     // its items stand in the list is kept.
     const lined = this.lined;
@@ -3724,8 +3730,8 @@ export class SceneModel {
   }
 
   /**
-   * The knight's weapons' shapes of one layer (shapeLayer): those that lie on the ground, those listed under
-   * the knight, or the others. Those of the rules' list in its order (slot order), then those that left it,
+   * The knight's weapons' shapes of one layer (shapeLayer): those on the ground under the marks, those that lie
+   * on the ground over them, those listed under the knight, or the others. Those of the rules' list in its order (slot order), then those that left it,
    * kept on for the scene's short time. Every shape is of one layer and no other, so it is listed once.
    */
   private shapes(state: State, now: number, a: number, rx: number, ry: number, layer: ShapeLayer): void {
@@ -4652,8 +4658,8 @@ function holeOf(shape: HazardShape): DrawItem['hole'] {
   return { x: box.x0, y: box.y0, x2: box.x1, y2: box.y1, size: box.r, size2: box.half ?? 0, angle: box.way ?? 0 };
 }
 
-/** The three places of the list a weapon's shape is listed at (list; shapes). */
-const SHAPE_LAYER = { ground: 'ground', underKnight: 'underKnight', over: 'over' } as const;
+/** The four places of the list a weapon's shape is listed at (list; shapes). */
+const SHAPE_LAYER = { underMarks: 'underMarks', ground: 'ground', underKnight: 'underKnight', over: 'over' } as const;
 type ShapeLayer = (typeof SHAPE_LAYER)[keyof typeof SHAPE_LAYER];
 
 /**
@@ -4665,6 +4671,8 @@ type ShapeLayer = (typeof SHAPE_LAYER)[keyof typeof SHAPE_LAYER];
  */
 function shapeLayer(look: string, kind: string | undefined): ShapeLayer {
   if (isGroundShape(look)) return SHAPE_LAYER.ground;
+  // On the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS): the Pyre Nova's ring.
+  if (isShapeUnderTheMarks(look, kind)) return SHAPE_LAYER.underMarks;
   return isShapeUnderTheKnight(look, kind) ? SHAPE_LAYER.underKnight : SHAPE_LAYER.over;
 }
 
