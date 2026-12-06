@@ -226,6 +226,16 @@ export function stripWords<F extends { elements: LayoutElement[] }>(file: F, cle
   return underTheShade(leftOfTheControl(onTheRow(laid === null ? file : { ...file, elements: laid })));
 }
 
+/** A slot of the top strip, by the part its files name. */
+export const SLOT_PART = 'slot.hud';
+/** What a card shows over the strip's row: its frame and its wax seal, by the parts their files name (a part, or one of its family). */
+export const CARD_PARTS: readonly string[] = ['card.frame', 'seal'];
+
+/** THE CARDS WITH THEIR SEALS STAY CLEAR OF THE SLOTS: not yet built (the red test stands first: tests/ui/cards-clear-of-slots.test.ts). */
+export function slotsClear<F extends { elements: LayoutElement[] }>(file: F): F {
+  return file;
+}
+
 /** A boxed control of the strip: the part its files name for the Pause box, and any of its family. */
 export const BOXED_CONTROL = 'button.iconbox.';
 /** The wordless pieces of the strip that stand on no plate, by the parts their files name: the experience bar across the window's head, and the clock's flourishes. */
