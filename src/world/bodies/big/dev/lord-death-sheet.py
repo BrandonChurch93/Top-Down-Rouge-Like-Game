@@ -15,9 +15,10 @@ frame's pixels, READ BY EYE (STATED): the one place this sheet is told.
 
 This script lays NOTHING over the frames: a cell is the game's pixels, at 100 percent, or each pixel three times
 (nearest) at 300. The scene's camera follows the knight, so the lord's place in the window moves; from the told
-frame it is followed by the floor itself: the shift of the whole frame from one picture to the next (phase
-correlation of the two grey pictures), summed. The lord does not move while he dies (PROVED from the facts: one
-place in every row of `dying`).
+frame it is followed by the floor round him: the shift of a square of the frame about his place from one picture
+to the next (phase correlation of the two grey squares under a window that fades to their edges), summed. The
+square and not the whole frame, because the camera's zoom changes at his end and the whole frame then has no one
+shift. The lord does not move while he dies (PROVED from the facts: one place in every row of `dying`).
 
 PROVED before a sheet is written: the clip was made from the facts' own ride (one sha256) and begins no earlier
 than the facts; the
@@ -45,6 +46,7 @@ import sheet as S    # noqa: E402
 
 SMALL = (-150, -130, 110, 40)     # a cell at 100 percent, from his ground point
 LARGE = (-135, -120, 105, 35)     # a cell at 300 percent
+SQUARE = 384                      # the square of the floor round him that is followed, px
 WIDTH, LABEL, BACK = 3000, 28, (14, 14, 14)
 PROOF = os.path.join(ROOT, 'tests', 'world', 'bodies', 'big', 'proof')
 
@@ -53,9 +55,19 @@ def sha(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()
 
 
+def square(path, place):
+    """The grey square of SQUARE px about a place of a frame, faded to its edges; the script stops where it leaves the frame."""
+    im, half = Image.open(path).convert('L'), SQUARE // 2
+    x, y = place
+    if x - half < 0 or y - half < 0 or x + half > im.width or y + half > im.height:
+        sys.exit(f'STOPPED: the square about ({x}, {y}) leaves the frame {os.path.basename(path)}')
+    a = np.asarray(im.crop((x - half, y - half, x + half, y + half)), dtype=np.float32)
+    return (a - a.mean()) * np.outer(np.hanning(SQUARE), np.hanning(SQUARE)).astype(np.float32)
+
+
 def shift(a, b):
     """(dx, dy, peak): how far the picture's content moved from a to b, by phase correlation."""
-    A, B = np.fft.rfft2(a - a.mean()), np.fft.rfft2(b - b.mean())
+    A, B = np.fft.rfft2(a), np.fft.rfft2(b)
     R = B * np.conj(A)
     R /= np.abs(R) + 1e-6
     c = np.fft.irfft2(R, s=a.shape)
@@ -122,16 +134,15 @@ def main(facts_path, frames_dir, view_path, part, told, large, seen):
     if step_of[-1] < kill + fall:
         sys.exit(f'STOPPED: the clip\'s last frame (step {step_of[-1]}) does not stand past the fall\'s end (step {kill + fall})')
 
-    # the lord's place in each frame: the told place, carried by the floor's own shift
-    grey = [np.asarray(Image.open(p).convert('L'), dtype=np.float32) for p in files]
-    cum, peaks = [(0, 0)], [None]
-    for i in range(1, n):
-        dx, dy, peak = shift(grey[i - 1], grey[i])
-        cum.append((cum[-1][0] + dx, cum[-1][1] + dy))
-        peaks.append(round(peak, 3))
+    # the lord's place in each frame: the told place, carried by the shift of the floor round him
     t, tx, ty = told
-    at = [(tx + cum[i][0] - cum[t][0], ty + cum[i][1] - cum[t][1]) for i in range(n)]
-    del grey
+    at, peaks = {t: (tx, ty)}, {t: None}
+    for i in range(t + 1, n):
+        dx, dy, peak = shift(square(files[i - 1], at[i - 1]), square(files[i], at[i - 1]))
+        at[i], peaks[i] = (at[i - 1][0] + dx, at[i - 1][1] + dy), round(peak, 3)
+    for i in range(t - 1, -1, -1):
+        dx, dy, peak = shift(square(files[i], at[i + 1]), square(files[i + 1], at[i + 1]))
+        at[i], peaks[i] = (at[i + 1][0] - dx, at[i + 1][1] - dy), round(peak, 3)
 
     def cell(i, box):
         im = Image.open(files[i]).convert('RGB')
@@ -167,7 +178,7 @@ def main(facts_path, frames_dir, view_path, part, told, large, seen):
         f'before the clip\'s last picture. How much of him is left in a picture is for the eye: not measured.',
         seen,
         f'THE GAME\'S OWN FRAMES: tools/view.mjs, unedited, the game built from the tree of commit {view["commit"]}{" with uncommitted files" if view.get("dirty") else ", no uncommitted file"} and the ride played again in its page, {clip["width"]}x{clip["height"]} (wide window), the interface off; the pack is the committed la1. '
-        f'The lord\'s place in a frame is followed by the floor\'s own shift from the one place told by eye (frame {t}: {tx}, {ty}). This tree was made from {main_}.',
+        f'The lord\'s place in a frame is followed by the shift of the floor round him from the one place told by eye (frame {t}: {tx}, {ty}). This tree was made from {main_}.',
     ]
     out = S.legend(stacked(parts), f'Dusk Knight - WORK IN PROGRESS - {body}: {what}', legend)
     title = f'Dusk Knight - Work In Progress - {body}, {what}, a test ride with the knight kept alive, wide window, 100 and 300 percent, {main_} - {out.width}x{out.height}.jpg'
@@ -180,7 +191,7 @@ def main(facts_path, frames_dir, view_path, part, told, large, seen):
                'framesAt300': large, 'framesMadeOn': view['commit'], 'factsSha256': sha(facts_path), 'viewSha256': sha(view_path)},
               open(os.path.join(PROOF, 'lord-death-sheet.json'), 'w'), indent=1)
     print(title, size)
-    print('MEASURED the weakest peak of a shift:', min(p for p in peaks if p is not None))
+    print('MEASURED the weakest peak of a shift:', min(p for p in peaks.values() if p is not None))
 
 
 if __name__ == '__main__':
