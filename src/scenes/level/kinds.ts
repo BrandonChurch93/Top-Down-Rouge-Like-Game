@@ -1,8 +1,8 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
+import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
-import { CAP_ROW_NAMES } from '../../sim/contract/index';
+import { CAP_ROW_NAMES, stepSeconds } from '../../sim/contract/index';
 import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
@@ -109,6 +109,14 @@ export interface DrawItem {
   clearedAt: number | undefined;
   /** kind prop: the tick it broke (src/contracts/world.ts, WorldItem.brokenAt). */
   brokenAt: number | undefined;
+  /**
+   * A raised solid that is a block of the Skylord (skylord-blocks.ts; the floors' builder's ask of Dec 5,
+   * 2026, 11:20 AM MT, on the lead's yes of 11:19 AM MT): the first tick a lane ended at it, as the rules
+   * hold it in fight.own.skylord (`blocks[n].lanedAt` while it lies, `gone[n].lanedAt` once it is gone).
+   * Undefined while no lane has ended at it and on every other thing. The contract's item has no such word
+   * yet (a need): its painter reads it from the scene's item.
+   */
+  lanedAt: number | undefined;
   /** kinds hazard, warning and shot: the rules' two ticks of the mark (src/contracts/world.ts, WorldItem.liveAt; kit/REQUESTS.md R29). */
   liveAt: number | undefined;
   /**
@@ -338,7 +346,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
   };
@@ -1292,6 +1300,14 @@ export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: A
   ['mutation_frost', 'sector'],
 ];
 
+/**
+ * The knight's weapon's shape that is laid from the mount's muzzle, by its look and the kind of its shape
+ * (kit/REQUESTS.md R112 and R122; BUILD-56, point 4: "the frost breath is the mount's and leaves the
+ * muzzle"): the breath's sector, the second row of SHAPES_UNDER_THE_KNIGHT. Its item names the muzzle's
+ * point in its second place (model.ts, list).
+ */
+export const BREATH_FROM_THE_MUZZLE: readonly [look: string, shape: 'sector'] = ['mutation_frost', 'sector'];
+
 /** True for a weapon's shape of that look and kind that is listed under the knight (SHAPES_UNDER_THE_KNIGHT). */
 export function isShapeUnderTheKnight(look: string, shape: string | undefined): boolean {
   for (const [l, s] of SHAPES_UNDER_THE_KNIGHT) if (l === look && s === shape) return true;
@@ -1472,6 +1488,27 @@ export function numberColours(): { big: number; plain: number } {
 /** The seconds of the cross-fade that stands for the zoom's ease under Reduce motion (game-plan/GAME-PLAN-settings.md l.101). */
 export function cutFadeS(): number {
   return proseNumber('reduce_motion_boss_camera_crossfade_s');
+}
+
+/**
+ * The name of the most the field's zoom moves in a second (kit/addenda/031; the rider's rule,
+ * src/sim/rider/field-zoom.ts, reads the same name guarded).
+ */
+export const FIELD_ZOOM_RATE = 'field_zoom_rate_per_s';
+
+/**
+ * The most the field's zoom moves in one tick: `field_zoom_rate_per_s` times the step's seconds (kit/addenda/031,
+ * rule 8; the lead's YES of Dec 5, 2026, 1:01 PM MT). A change of the rules' zoom no larger than this is a drift
+ * of the field and no step: Reduce motion's cross-fade is not laid over it (model.ts, the cut).
+ * READ GUARDED, as the rider's rule reads it: a data that holds no such name has no such rule, and this is 0,
+ * under which the cut's detector is the one of before the rule, to the bit. A name that is no number throws.
+ * `table`: the settings read; the data's own unless a test hands another.
+ */
+export function fieldDriftPerTick(table: Readonly<Record<string, { readonly kind: string; readonly value: unknown } | undefined>> = settings): number {
+  const s = table[FIELD_ZOOM_RATE];
+  if (s === undefined) return 0;
+  if (s.kind !== 'number' || typeof s.value !== 'number') throw new Error(`setting ${FIELD_ZOOM_RATE} is not a number in src/data/settings.json`);
+  return s.value * stepSeconds();
 }
 
 /** The most bodies of any cap row, for a pool's first size (the cap rows of the plan, read from the data). */

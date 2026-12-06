@@ -113,14 +113,20 @@ describe('the Skylord\'s Block Drop in a land whose block is long (LA2-blackwood
     expect(blockDist(block, at(0, -block.r * OVER))).toBeGreaterThan(block.r);
   });
 
-  it('in a land whose card names no length nothing of it is told, and the block is round', () => {
+  // The scene builder's ask of Dec 5, 2026, 11:39 AM MT: the ring's bag says the ground of a ROUND block too,
+  // so the scene reads one word, `footprint`, for both. Before it the bag of a round block's ring was empty
+  // (this test asked `{}`): that one expectation is changed to the circle, by the ask.
+  it('in a land whose card names no length the ring\'s bag tells the round block\'s ground: a circle of the kit\'s half width on the locked spot, the very ground of the block that then lies', () => {
     const f = fixture(PLAIN[0]!);
     const middle = { x: f.fight.ring!.x, y: f.fight.ring!.y };
     const { o, ring } = locked(f, middle);
-    expect(ring.own).toEqual({});
+    expect(ring.own).toEqual({ footprint: { kind: 'circle', x: middle.x, y: middle.y, r: f.kit.drop.blockR } });
+    expect(JSON.parse(JSON.stringify(ring.own))).toEqual(ring.own);
     expect(o.lay).toBeNull();
+    const told = (ring.own as { footprint?: Shape }).footprint!;
     until(f, () => o.phase === 'flight', 'the flight');
     const block = o.blocks[0]!;
+    expect(blockShape(block)).toEqual(told);
     expect(block.hx).toBeUndefined();
     expect(block.hy).toBeUndefined();
     expect(blockShape(block)).toEqual({ kind: 'circle', x: middle.x, y: middle.y, r: f.kit.drop.blockR });

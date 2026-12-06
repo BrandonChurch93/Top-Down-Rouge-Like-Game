@@ -4,9 +4,13 @@
 // What is held: his line of the register (the look of the data, the scene's form of a lord, land 1's pack); the
 // key of every step of his fight, by his phase, from the sets his part holds; the plan's times of the gates', the
 // death's and the recoveries' keys; and WHAT HE SHOWS since the rules write `act` on a lord's body (the lords' builder's 487ace88).
+// And WHAT HE SHOWS ONCE HE IS DEAD (the giants' painter, by the lead's word of Dec 5, 2026, 2:26 PM MT): the
+// scene lists his dead body with `deadAt` and no step, and he lay in no key of his death there: he stood up in his guard.
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { settingNumber } from '../../../src/data/index';
+import { deadBodyListedTicks } from '../../../src/scenes/level/bodies';
 import { buildData } from '../../../src/sim/contract/data';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { timesOf } from '../../../src/sim/boss/lords/cards';
@@ -15,7 +19,7 @@ import { FLAG } from '../../../src/world/index';
 import { tellKeys } from '../../../src/world/bodies/clip';
 import { bodyLines } from '../../../src/world/bodies/index';
 import { HELD_WITHOUT_ACT, LORDS, lordBody, lordPainter } from '../../../src/world/bodies/lord';
-import { codeMotionOfRegular, drawnLengthL, lineNumber } from '../../../src/world/bodies/plan';
+import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, lineNumber } from '../../../src/world/bodies/plan';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { SHADOW_FRAME } from '../../../src/world/bodies/regular';
 import { enter, lordBody as rulesBody, lordFixture, untilStep } from '../../sim/boss/lords/helpers';
@@ -293,6 +297,62 @@ describe('WHAT HE SHOWS SINCE THE RULES WRITE `act` ON A LORD\'S BODY: his item 
     expect(keyAt({ state: 'a word of tomorrow', picture: 3 }, 3)).toBe('p3-guard-1');
     // a card of another phase, a card he does not have: the guard, not nothing
     expect(keyAt({ state: 'tell', card: 'V4', stateSince: 0, until: 60 }, 3)).toBe('p1-guard-1');
+  });
+});
+
+describe('ONCE HE IS DEAD: the scene lists his dead body with `deadAt` and no step (src/scenes/level/model.ts, layDead), and he does not stand up again', () => {
+  /** What the painter lays for an item at a tick: each name within his part (the shadow by its own name) and its alpha. */
+  const laidWith = (over: Record<string, unknown>, now: number, frames: FrameBook = book): [string, number][] => {
+    const laid: [string, number][] = [];
+    lordPainter(body, frames)(item(over), { now, picture: (name: string, _x: number, _y: number, _w: number, _h: number, _r: number, _rgb: number, alpha: number) => { laid.push([name.startsWith(`${VANE.part}/`) ? name.slice(VANE.part.length + 1) : name, alpha]); } } as unknown as WorldSink);
+    return laid;
+  };
+  const deadAt = 5000, whole = ticksOf(kit.deathS), fall = ticksOf(settingNumber('boss_death_fall_s')), listed = deadBodyListedTicks(VANE.form);
+  const LAST = `death-${SETS['death']!}`;
+  /** The item of his dead body as the scene makes it: no step, no phase, no card; the last hit he took began his death. */
+  const dead = { deadAt, hitAt: deadAt - whole, since: 0, speed: 0 };
+
+  it('the scene lists him longer than the fall lasts, so the time he stood in his guard was a time a player sees', () => {
+    expect(fall).toBeGreaterThan(0);
+    expect(listed).toBeGreaterThan(fall);
+  });
+
+  it('through the whole listing he is laid in the last key of his death or not at all, and never in a guard', () => {
+    for (let t = 0; t < listed; t++) {
+      const laid = laidWith(dead, deadAt + t);
+      if (t < fall) expect(laid.map(([name]) => name), `tick ${t}`).toEqual([SHADOW_FRAME, LAST, `edge-${LAST}`]);
+      else expect(laid, `tick ${t}`).toEqual([]);
+    }
+  });
+
+  it('the last key lies whole on the tick he dies, as on the last tick of his death, and fades to nothing by the end of the boss\'s fall, never brighter again', () => {
+    const dying = laidWith({ state: 'dying', picture: 3, stateSince: deadAt - whole, until: deadAt }, deadAt - 1);
+    expect(dying.map(([name]) => name)).toEqual([SHADOW_FRAME, LAST, `edge-${LAST}`]);
+    expect(dying[1]![1]).toBe(1);
+    expect(laidWith(dead, deadAt)[1]![1]).toBe(1);
+    let before = 1;
+    for (let t = 0; t < fall; t++) {
+      const [shadow, key, edge] = laidWith(dead, deadAt + t);
+      expect(key![1], `tick ${t}`).toBeGreaterThan(0);
+      expect(key![1], `tick ${t}`).toBeLessThanOrEqual(before);
+      // his outline frame and his shadow go with him
+      expect(edge![1]).toBe(key![1]);
+      expect(shadow![1]).toBeCloseTo(edgeAndShadow().shadowAlpha * key![1], 12);
+      before = key![1];
+    }
+    expect(before).toBeLessThan(1 / 2);
+    expect(laidWith(dead, deadAt + fall)).toEqual([]);
+  });
+
+  it('`deadAt` outranks every word of the item: a dead item that still says a step, a phase or a card lies as well', () => {
+    for (const over of [{ picture: 3 }, { state: 'rest', picture: 2 }, { state: 'tell', card: 'V1', stateSince: deadAt, until: deadAt + 60 }, { state: 'a word of tomorrow' }]) {
+      expect(laidWith({ ...dead, ...over }, deadAt + 1).map(([name]) => name), JSON.stringify(over)).toEqual([SHADOW_FRAME, LAST, `edge-${LAST}`]);
+    }
+  });
+
+  it('a part that holds no key of the death lays nothing for his dead body: no guard stands in', () => {
+    const noDeath: FrameBook = (name) => (name.includes('/death-') || name.includes('/edge-death-') ? null : book(name));
+    for (const t of [0, 1, fall - 1, fall, listed - 1]) expect(laidWith(dead, deadAt + t, noDeath), `tick ${t}`).toEqual([]);
   });
 });
 

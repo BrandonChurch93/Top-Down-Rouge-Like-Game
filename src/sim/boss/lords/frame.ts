@@ -11,7 +11,7 @@
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
-import type { AnyShape, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
+import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
@@ -466,6 +466,14 @@ export function spend(c: CardCtx, h: Hazard): void {
 }
 
 /**
+ * T49 (src/sim/contract/types.ts, BARRIER_WHATS: "'pikes', a lord's solid prop (ENEMIES-lords.md l.87)"; the
+ * contract builder's words of Dec 5, 2026, 11:13 AM MT: "each maker its what"): the word a lord's solid prop
+ * says of itself in the ask of its raise. The field copies it onto the barrier and tells it at the barrier's
+ * end (the event barrierEnded: 'lowered' by sinkProps, which says no word of its own).
+ */
+const SOLID_PROP: BarrierWhat = 'pikes';
+
+/**
  * A card stands a thing in the ring for a while (V3's upright pikes). A solid one is laid with the field as a
  * barrier (contract 3, S1: `field.raise?`), which "blocks and never hurts": a round-ended row shape of a card
  * (geometry.ts `lane`) is the barrier's capsule point for point.
@@ -490,7 +498,7 @@ export function standProp(c: CardCtx, prop: LordProp): void {
     shape = { kind: 'capsule', x: row.x, y: row.y, hx: row.hx * part, hy: row.hy * part, r };
   }
   if (prop.solid && shape !== null) {
-    const id = ctx.modules.field.raise?.(state, ctx, { shape, until: prop.until, owner: 'boss', ownerId: body.id, passUntilClear: true });
+    const id = ctx.modules.field.raise?.(state, ctx, { shape, until: prop.until, owner: 'boss', ownerId: body.id, passUntilClear: true, what: SOLID_PROP });
     if (id !== undefined) prop.barrier = id;
   }
   c.own.props.push(prop);
