@@ -51,8 +51,11 @@ describe('WorldItem.stand: the item of a boss\'s part says how the part stands',
     expect(words).toMatch(/Absent/);
     expect(words).toMatch(/as it did before the word/);
     expect(words).toMatch(/keeps no memory/);
-    // A dead part says none: its death is drawn from `deadAt`, as before the word.
-    expect(words).toMatch(/a dead part's item carries no stand/);
+    // A dead part keeps its last word (the scene's builder's no of Dec 6, 2026, 1:08 AM MT to the pick this
+    // file first held, "a dead part's item carries no stand": a standard that lay when its boss was killed
+    // would else be drawn standing, to tilt and fall a second time).
+    expect(words).toMatch(/a dead part's item keeps the word of its last living tick/);
+    expect(words).not.toMatch(/carries no stand/);
   });
 
   it('the three words of the item are the rules\' own list, PART_STANDS, word for word (both ways, held by tsc)', () => {
@@ -80,6 +83,16 @@ describe('WorldItem.stand: the item of a boss\'s part says how the part stands',
     expect((heaved.stand?.until ?? SINCE) - SINCE).toBeGreaterThan(0);
     const planted: WorldItem = { ...part, stand: { how: 'planted', since: UNTIL } };
     expect('until' in (planted.stand ?? {})).toBe(false);
+  });
+
+  it('a dead part\'s item keeps the word it had: a standard that lay when its boss was killed is a dead item that lies, its ticks as they stood', () => {
+    const lay: ItemStand = { how: 'lie', since: SINCE, until: UNTIL };
+    const living: WorldItem = { ...part, stand: lay };
+    const dead: WorldItem = { ...living, deadAt: SINCE + 1 };
+    expect(dead.stand).toEqual(lay);
+    expect(dead.deadAt).toBeGreaterThan(lay.since);
+    // The tick it would have stood again may lie past its death: the word is kept, not mended.
+    expect(dead.stand?.until).toBeGreaterThan(dead.deadAt ?? UNTIL);
   });
 
   it('an item with no word is the item as before: the key is a may, on a part and on every other thing', () => {
