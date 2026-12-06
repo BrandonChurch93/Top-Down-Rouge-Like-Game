@@ -17,12 +17,13 @@
 // here holds the role's bolts under his look, called as the frame calls it, once a tick after the role's move.
 import { describe, expect, it, vi } from 'vitest';
 import { cardOverride, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
-import { leftOf } from '../../../src/sim/contract/index';
+import { leftOf, pieceStrays, piecesOf, thingOf } from '../../../src/sim/contract/index';
 import type { Bounds, Hazard, Vec } from '../../../src/sim/contract/index';
 import { PIECE_OF, beatsBegin, sayMarks } from '../../../src/sim/boss/beats';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Flown, MarksmanKit, MarksmanSeams, Shot } from '../../../src/sim/boss/marksman';
 import { LINE_SHAPE, lureArc, lureLines, lurePieces } from '../../../src/sim/boss/marksman-la7-lure';
+import { rolesOn } from '../../../src/sim/boss/roles';
 import { mayLand, ofSpentGroup, wordsBegin, wordsLanded } from '../../../src/sim/rider/words';
 import type { WordsOwn } from '../../../src/sim/rider/words';
 import { at, fightOf, hazardById, inside, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
@@ -581,6 +582,56 @@ describe('the sounds of a bent bolt (beats.ts: a mark laid as several hazards is
   });
 });
 
+describe('the picture of a bent bolt (the contract, types.ts, Hazard.pieceOf: the lead\'s ruling of Dec 6, 2026, 12:29 PM MT)', () => {
+  for (const strong of [false, true]) {
+    it(`${strong ? 'the stronger form' : 'the plain form'}: every further piece of a bent bolt says the contract's word, the id of the piece laid first; the contract's one reading puts each bolt together first piece first, and its guard finds no fault on any tick`, () => {
+      const f = fixture(strong);
+      const faults: string[] = [];
+      /** The guard, as the bed asks it: of the state's hazards on every tick. */
+      const guard = (): void => {
+        for (const fault of pieceStrays(f.state.hazards)) faults.push(`tick ${f.state.clock.tick}: ${fault}`);
+      };
+      show(f, apart(f), guard);
+      const all = bolts(f);
+      expect(all).toHaveLength(f.kit.burst.count);
+      for (const pieces of all) {
+        expect(pieces.length).toBeGreaterThan(1);
+        const head = pieces[0]!.hazard;
+        // "a piece of the one drawn thing whose first piece has this id, laid first piece first": the role
+        // writes it on every further piece, beside the word of its own bag the look reads (beats.ts, PIECE_OF).
+        for (const [i, p] of pieces.entries()) {
+          expect(p.hazard.pieceOf, `piece ${i} of the bolt of hazard ${head.id}`).toBe(i === 0 ? undefined : head.id);
+          expect(p.hazard.pieceOf).toBe(p.hazard.own[PIECE_OF]);
+          expect(thingOf(p.hazard)).toBe(head.id);
+        }
+        // The one reading: the bolt's pieces, in the order they join.
+        expect(piecesOf(f.state.hazards, head.id).map((h) => h.id)).toEqual(pieces.map((p) => p.hazard.id));
+      }
+      // Through the flight of every bolt, to the tick after the last one's end.
+      const end = Math.max(...all.map((pieces) => pieces[pieces.length - 1]!.hazard.endAt));
+      while (f.state.clock.tick <= end) {
+        tick(f);
+        guard();
+      }
+      expect(faults).toEqual([]);
+      // A bolt that flew is still one thing by the number, though its pieces are spent.
+      for (const pieces of all) expect(new Set(pieces.map((p) => thingOf(p.hazard))).size).toBe(1);
+    });
+  }
+
+  it('a straight line of the kit says no such word: a whole bolt is a thing of its own', () => {
+    const f = fixture(false, {}, LAND, true);
+    show(f);
+    const all = bolts(f);
+    expect(all).toHaveLength(f.kit.burst.count);
+    for (const pieces of all) {
+      expect(pieces).toHaveLength(1);
+      expect(pieces[0]!.hazard.pieceOf).toBeUndefined();
+      expect('pieceOf' in pieces[0]!.hazard).toBe(false);
+    }
+  });
+});
+
 describe('where the arc of the plan cannot be laid the kit\'s straight line is told (the PICKs of lureArc)', () => {
   /** A ring as the fixture's, and the row's bow. */
   const ground = () => {
@@ -653,6 +704,39 @@ describe('where the arc of the plan cannot be laid the kit\'s straight line is t
   });
 });
 
+describe('the table of roles hands the Courtier the arc (roles.ts, rolesOn; marksman-la7.ts, the signs\' builder\'s one line, `lines: lureLines`, in the seams of Follow Her Through)', () => {
+  /** The Marksman as it is built, with every land's signature, in its fight of her land. */
+  const built = (strong: boolean): F => roleFixture((frame) => rolesOn(frame).Marksman!, 'Marksman', strong, LAND) as unknown as F;
+
+  for (const strong of [false, true]) {
+    it(`${strong ? 'the stronger form' : 'the plain form'}: on the role as it is built, with every seam of her signature, her burst locks as bent bolts, as many as the kit's count, each one thing by the contract's word, and they are the very lines the arc alone lays in the same scene`, () => {
+      const f = built(strong);
+      const faults: string[] = [];
+      show(f, apart(f), () => {
+        for (const fault of pieceStrays(f.state.hazards)) faults.push(`tick ${f.state.clock.tick}: ${fault}`);
+      });
+      const all = bolts(f);
+      expect(all).toHaveLength(f.kit.burst.count);
+      for (const pieces of all) {
+        expect(pieces.length).toBeGreaterThan(1);
+        const head = pieces[0]!.hazard;
+        for (const [i, p] of pieces.entries()) {
+          expect(p.hazard.pieceOf, `piece ${i} of the bolt of hazard ${head.id}`).toBe(i === 0 ? undefined : head.id);
+          expect(thingOf(p.hazard)).toBe(head.id);
+          // One bolt: each piece begins where the one before it ends.
+          if (i > 0) expect(first(p.shot)).toEqual(last(pieces[i - 1]!.shot));
+        }
+      }
+      expect(faults).toEqual([]);
+      // The arc alone, in the same scene: the same lines, piece for piece.
+      const alone = fixture(strong);
+      show(alone, apart(alone));
+      const lines = (x: F) => bolts(x).map((pieces) => pieces.map((p) => [p.shot.x0, p.shot.y0, p.shot.x1, p.shot.y1]));
+      expect(lines(f)).toEqual(lines(alone));
+    });
+  }
+});
+
 describe('what waits for another hand', () => {
-  it.todo('the table of roles hands the Courtier the arc with her signature, and on the real loop her burst is three bent bolts (roles.ts and marksman-la7.ts are the signs\' builder\'s: his one line, `lines: lureLines`)');
+  it.todo('on the real loop, in her fight of a level, her burst is bent bolts (a ride of the Courtier\'s fight by the riders: the lead\'s word of Dec 6, 2026, 12:19 PM MT; asked of the riders\' builder)');
 });

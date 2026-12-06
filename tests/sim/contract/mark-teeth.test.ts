@@ -144,7 +144,7 @@ describe('`teeth`: the word of a lane in whose tell teeth stand, written by its 
       'in a lord\'s fight (BossFight.phases written)',
       'No maker but a lord\'s writes it yet',
       'teethStrays',
-      'Nobody writes it in this cut',
+      'WRITER of \'teeth\':',
     ]) expect(said, bound).toContain(bound);
   });
 });
