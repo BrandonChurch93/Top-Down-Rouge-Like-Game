@@ -1409,6 +1409,12 @@ export interface Hazard {
    * hurts, is told, is spent and ends as a hazard of its own (`group`, `again`, `clip` and `mark` say what
    * they said). It is for the picture alone: the scene and the painters may draw the pieces as one thing.
    * The ONE reading is thingOf and piecesOf of pieces.ts; the guard is pieceStrays there.
+   * THE JOINTS (the scene builder's ask of 1:00 PM MT, the lead's yes of 1:04 PM MT; the second boss
+   * roles' builder's word of 1:03 PM MT on his maker): where the pieces have two ends (a capsule, a box:
+   * pieceEndsOf of pieces.ts) the first end of each piece lies on the last end of the piece before it, to
+   * a rounding, while both are in their tell: the told thing is one unbroken middle line, and a length
+   * along it is a true length. From the tick a piece is live its maker may write its shape
+   * anew each tick (the part flown on that tick), so a live piece is not asked.
    * PICK (the lead's mail of Dec 6, 2026, 12:29 PM MT, "a piece of the one drawn thing whose first piece
    * has this id, laid first piece first"; the plan is silent, game-plan/ENEMIES-lords.md l.31 asks only
    * that a card marks its danger): the first piece may say its own id or say none, and reads the same;

@@ -71,7 +71,8 @@ function sentenceOfPiece(): string {
 /**
  * A drawn thing of capsules along a slanted line, laid as the marksman lays a bent bolt's pieces: each
  * piece's two ends reckoned from its own joints, out by half the breadth and in again, so that an end is on
- * its joint to a rounding and not to the bit.
+ * its joint to a rounding and not to the bit. So that the rounding is there on every machine, the first end
+ * of each later piece is moved by the last bit of its number (lastBit).
  */
 function slanted(f: Fixture): Piece[] {
   const at = f.state.rider.pos;
@@ -79,11 +80,12 @@ function slanted(f: Fixture): Piece[] {
   const uy = sin(BEARING);
   const half = BODY / PIECES.length;
   const joint = (i: number): { x: number; y: number } => ({ x: at.x + ux * BODY * i, y: at.y + uy * BODY * i });
+  const lastBit = (v: number, i: number): number => (i > 0 ? v + Math.abs(v) * Number.EPSILON : v);
   const made = PIECES.map((_, i) => {
     const a = joint(i);
     const b = joint(i + 1);
     const p = piece(f, i);
-    p.shape = { kind: 'capsule', x0: a.x - ux * half + ux * half, y0: a.y - uy * half + uy * half, x1: b.x + ux * half - ux * half, y1: b.y + uy * half - uy * half, r: half };
+    p.shape = { kind: 'capsule', x0: lastBit(a.x - ux * half + ux * half, i), y0: lastBit(a.y - uy * half + uy * half, i), x1: b.x + ux * half - ux * half, y1: b.y + uy * half - uy * half, r: half };
     return p;
   });
   for (const p of made) if (p !== made[0]) p.pieceOf = made[0]!.id;
