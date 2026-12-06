@@ -2,6 +2,29 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## MAIN 054cb0ea MERGED; the whole run on c38a1f07; the callers of field.lower; the weapons builder's two rows (Dec 5, 2026, 10:45 PM MT)
+
+THE MERGE (the lead's order of 10:05 PM MT): main 054cb0eab64119687111e5304adfd9751b198574 merged into agent/helper-rows2 (a merge, no rebase, no force). Over that main this branch holds three files: `tests/sim/boss/barrier-sides-six-signatures.test.ts`, `tests/sim/director/lesson-late-tell.test.ts`, this report. No src, no data; src/data/MANIFEST.json is main's.
+- MEASURED on the merge, 10:37 to 10:40 PM MT (/tmp/merge-check.sh): `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/boss/barrier-sides-six-signatures.test.ts tests/sim/director/lesson-late-tell.test.ts` 2 files, 8 of 8, 72.55 s as the data stands (field_zoom_start 1) and 8 of 8, 72.54 s with field_zoom_start 0.75 laid over src/data/settings.json (committed nowhere, put back); `npm run build` exit 0.
+- NOT RUN on the merge: the whole `npm test`. The merge brought 20 files of main, none under src/sim; the two test files of this branch read src/sim alone (STATED, by the merge's file list).
+
+THE WHOLE RUN ON c38a1f07 (owed by the lead's mail of 9:03 PM MT). MEASURED, ALONE (no node and no test beside it; reading, one git fetch and mail only), 9:19:14 PM to 10:32:21 PM MT: `nice -n 15 npm test` Test Files 1 failed | 1,452 passed (1,453); Tests 1 failed | 23,497 passed | 8 expected fail | 103 skipped | 15 todo (23,624); 4,345.79 s; exit 1. `npm run build` exit 0.
+- The one red, read to its cause: `tests/world/kit/ui_kit.portraits.test.ts` l.117, "ENOENT ... references/approved/MANIFEST.sha256". This clone is sparse and never checks out references/ (the standing rule), so the file the test reads is absent HERE; the sha holds it. MEASURED 10:32 PM MT: with that one file laid from HEAD by `git show`, `npx vitest run tests/world/kit/ui_kit.portraits.test.ts` 6 of 6; the file taken away again. So the run is green on a full tree by that one rerun, not by one whole run.
+
+THE CALLERS OF field.lower IN src/sim (the lead's read-only row of 9:18 PM MT; mailed 9:22 PM, mended 9:28 PM to the lead and the scene builder). STATED (read on c38a1f07, not run): 13 call sites in 11 files, and none passes a word of how the barrier ended.
+- boss roles builder: skylord.ts l.312 (keepBlocks; it holds 'shattered' | 'spent' | 'taken' and drops it), skylord.ts l.333 (holdBlock, a re-lay), runner.ts l.1467.
+- cards builder: marksman-la2.ts l.260, marksman-la4.ts l.288, breaker-la3.ts l.168, bombardier-la5.ts l.208.
+- scaffold builder: breaker-la7.ts l.110, breaker-la8.ts l.186 and l.294.
+- lords builder: lords/frame.ts l.522 (sinkProps).
+- enemies builder: enemies/ridges.ts l.254, enemies/elites/play.ts l.1621.
+- The contract's words: src/sim/contract/modules.ts l.455 to l.462, types.ts l.1383 to l.1398. The scene builder's hand-in (agent/scene-t50 dee1a915, STATED by him 9:27 PM) reads barrierEnded with LOWERED_IS_SPENT false, so a row ended early still sinks.
+
+THE WEAPONS BUILDER'S TWO ROWS (his yes of 10:14 PM MT; handed to HIM, not to the lead, 10:36 PM MT): origin agent/helper-aim f98e4aebf7254c8f199fb2cdee40134f49d922a5, three commits on his agent/weapons 5b3bff75. It is his to merge; it is not on this branch.
+- ROW 1: `src/sim/weapons/rime_glaive.ts`, `loose`: the way to a foe standing on the knight is `facingDir(state)` of frame.ts (the direction last ridden, GAME-PLAN-systems.md l.92), no longer the side his picture shows. RED FIRST in `tests/sim/weapons/rime_glaive_facing.test.ts` (commit d3ce58ab): MEASURED 10 of 15 red on 5b3bff75's src; 15 of 15 after the mend (8f2031ad).
+- ROW 2: `tests/sim/weapons/facing_lines.test.ts` (17 tests): the Frost line's breath (every stage) and the Storm line's gallop (stage 1) on a direction ridden along the height both ways and aslant. MEASURED 17 of 17 on his src; 16 of 17 red with all of src/sim/weapons as main 054cb0ea holds it (the cone a quarter and three eighths of a turn off; no Shock from a gallop off the field's width). With frame.ts and mutation.ts of main alone the Frost rows die on a TypeError (his longbow.ts reads facingDir), which is a crash and no proof, so the wider take was used.
+- MEASURED on f98e4aeb, 10:35 PM MT: tsc 0; plan-values 0; those two files with facing_turned, mutation, rime_glaive and longbow tests, 6 files, 287 of 287, as the data stands and with 0.75 laid; rime_glaive.real.test.ts 4 of 4. NOT RUN there: the whole npm test, the build.
+- No PICK made in either row.
+
 ## NO SOLID OF A SIGNATURE HAS A SIDE OF NOTHING: the six makers no test held (Dec 5, 2026, 8:58 PM MT)
 
 Ordered by the lead (mail of 8:44 PM MT). TESTS ALONE: one new file over main bb9f84f1, `tests/sim/boss/barrier-sides-six-signatures.test.ts` (4 tests). No src, no data; src/data/MANIFEST.json is main's. Its name collides with neither `tests/sim/boss/barrier-sides.test.ts` (the roles' builder's) nor the cards builder's draft (`signs-a-barrier-sides`), which stays his.
