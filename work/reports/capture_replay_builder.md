@@ -7,6 +7,18 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## T51'S THIRD HEAD ebe45feb: tests/capture WHOLE AND `judged --check`, ALL GREEN (the lead's order of 6:06 and 6:07 AM); written Dec 6, 2026, 6:22 AM MT (sandbox clock by `TZ=America/Boise date`)
+
+Head: origin trial/t51c ebe45feb9a429af5d879d4f8982cd0c675acf792, tree d01f2a86cc81c353ff029bbb73a707a4fc19a144 (read back equal from my checkout). The second head f009e439 was fetched and not run: the lead's 6:07 mail moved the head before a run began. MANIFEST not moved by me. Mailed 6:22 AM.
+
+- MEASURED on ebe45feb, detached in /tmp/wt3, real node_modules, ALONE on my machine, tree clean before and after:
+  - `npm run build` exit 0 (6:08 AM). Dist 3,785 files, 145,592,020 bytes, sha256 065654dffa8a6626c06cc449a81ded8f299a9c5f9a85d3a28a295f24d9ea6be1.
+  - `npx vitest run tests/capture tests/tools/gate.test.ts tests/tools/gate2.test.ts tests/sim/integration/stored-rides.test.ts tests/sim/director/walls-ride.test.ts`, 6:08 to 6:16 AM: 25 files, 538 passed, 0 failed, 0 skipped, 448.7 s. Of them tests/capture: 21 files, 400 passed, 0 failed, 0 skipped. players-ride 22 of 22 (446 s): the 13 reds of the first head 586bae19 are green on the riders builder's four rides recorded anew (1b0ff4ea). stored-rides 2 of 2, walls-ride 5 of 5, gate 39 of 39, gate2 92 of 92.
+  - `node tools/judged.mjs --check`, 6:16 to 6:22 AM, exit 0: "PASS 22 views of the config found again at their seconds in their replays; 6 of 6 views of a screen stand on the built page in their windows as the config names them". It wrote nothing (git status empty after).
+- NOT RUN: the whole `npm test` (the lead's rule of 3:31 AM); `judged --set` (the six rides are cb76c974's, in the head, found again by the check).
+- Free disk 4.7 GB.
+- HEARD, for T52 (the lords builder, 6:02 AM, low): Castellan Vane's fans V1 and V5 and his Pike Wall V3 carry a new `Hazard.mark` on agent/lords-held 62913c4e; the hash of a ride that holds one moves when it lands. UNKNOWN whether a judged ride of mine reaches one; the judged rides are recorded anew on the head that holds it, by the standing order.
+
 ## T52, NOT HANDED YET: THE WALK PARTS ITS EQUAL STILLS INTO THREE KINDS; THE OPEN BRACE'S RED TEST; THE 14 STILLS THAT DIFFER WALK TO WALK, MEASURED; written Dec 6, 2026, 5:50 AM MT (sandbox clock by `TZ=America/Boise date`)
 
 Branch `agent/capture-t52`, pushed, head 8a0ef8372592ee4c810c46acedf56344bd388f7f over my T51 hand-in c02123c9 (commits 52248cf2, bab5aaa9, 0a1d2996, 8a0ef837). NOT a hand-in: it holds main 06f459f6 and not T51's landing; it is handed as ONE sha after the merge, with its runs made anew. MANIFEST not moved. Files: tools/walk.mjs, tools/lib/walk-list.mjs, tests/capture/walk-holds.test.ts, tests/capture/walk-braces.test.ts (all mine or lent).
