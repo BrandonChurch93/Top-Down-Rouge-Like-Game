@@ -100,6 +100,16 @@ export interface LevelScene {
    */
   setBlood?(on: boolean | null): void;
   /**
+   * The player's Health bar under mount, on or off (game-plan/GAME-PLAN-settings.md l.32,
+   * `show_mount_health_bar`: "Shows or hides the thin health bar under the mount during a run"): true, the
+   * scene lists the bar; false, none; from its next picture on. Called once before the first picture and
+   * again at each change; null takes it back to the setting's start. It is the player's word and stands
+   * through `reset()`. Its caller is the screens' app (src/app/), with the stored setting. Absent on a scene
+   * that reads no such word. (The scene's ask of Dec 5, 2026, 4:43 PM MT, in its words; the lead's ruling of
+   * 4:23 PM MT.)
+   */
+  setMountHealthBar?(on: boolean | null): void;
+  /**
    * The player's Guide arrows, on or off (game-plan/GAME-PLAN-settings.md l.39, `offscreen_arrows`: the edge
    * arrows for off-screen chests and elites; game-plan/GAME-PLAN-exact-rules.md l.236, J30; the manager's
    * BUILD-37, point 3 (f): the scene's own gold cues of an elite going off and coming on are the plan's elite
