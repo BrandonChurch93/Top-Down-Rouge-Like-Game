@@ -64,7 +64,6 @@ const file = doorFile as unknown as {
   ZOOM_CAPTION: string;
   ZOOM_TODAY: string;
 };
-
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const DATA = buildData();
 const ROWS = fieldZoomChoices(DATA);
@@ -93,8 +92,21 @@ const REVIEW_START = 'field_zoom_review_start';
 const SETTINGS = DATA.tables.settings as unknown as Record<string, { kind: string; value: unknown } | undefined>;
 const PICKED = SETTINGS[REVIEW_START]?.value as number;
 /** The game's data with some settings laid over it and some left out. */
-const dataWith = (over: Record<string, unknown>, without: readonly string[] = []): SimData =>
-  ({ ...DATA, tables: { ...DATA.tables, settings: { ...Object.fromEntries(Object.entries(SETTINGS).filter(([name]) => !without.includes(name))), ...over } as never } });
+// The field zoom's two settings go through the contract's own helper (tests/sim/contract/field-zoom-data.ts
+// `withFieldZoom`: both of the data's doors, the readers `number` and `numbers` and the table itself), since the
+// contract reads them plain by the readers from the guard's end on (agent/contract-t50) and refuses a data that
+// lacks one. The review door's own setting is read from the table alone (src/app/review-door.ts) and is laid there.
+const ZOOM_LIST = 'field_zoom_start_choices';
+const dataWith = (over: Record<string, unknown>, without: readonly string[] = []): SimData => {
+  const zoom = withFieldZoom({
+    ...(ZOOM_LIST in over ? { choices: (over[ZOOM_LIST] as { value: unknown }).value } : {}),
+    lacking: without.includes(ZOOM_LIST) ? [ZOOM_LIST] : [],
+  }, DATA);
+  const rows: Record<string, unknown> = { ...(zoom.tables.settings as unknown as Record<string, unknown>) };
+  for (const [name, row] of Object.entries(over)) if (name !== ZOOM_LIST) rows[name] = row;
+  for (const name of without) delete rows[name];
+  return { ...zoom, tables: { ...zoom.tables, settings: rows as never } };
+};
 const startOf = (core: Core): RunStart => core.state()!.meta.start;
 const control = (core: Core, id: string) => composed(core).controls.find((c) => c.id === id);
 const rowOf = (value: number): string => file.zoomControl(ROWS.indexOf(value));
@@ -204,7 +216,7 @@ describe('the review door\'s choice: what a start carries (rules 3, 4 and 5)', (
     expect(made().door.fieldZoom()).toBe(PICKED);
   }, RIDES_LOOP_MS);
 
-  it('addendum 034, rule 1, as before: the door opens with none chosen where the list does not hold the row, where no test has ridden it, where the data holds no such setting or no list', () => {
+  it('addendum 034, rule 1, as before: the door opens with none chosen where the list does not hold the row, where no test has ridden it, where the data holds no such setting; a data with no list is refused', () => {
     const HALF = 2; // a midpoint, not a number of the game
     const unridden = (ROWS.at(-1)! + ROWS.at(-2)!) / HALF;
     const list = SETTINGS['field_zoom_start_choices']!;
@@ -213,8 +225,9 @@ describe('the review door\'s choice: what a start carries (rules 3, 4 and 5)', (
       'the list does not hold the row': dataWith({ field_zoom_start_choices: { ...list, value: ROWS.filter((r) => r !== PICKED) } }),
       'no test has ridden the row': dataWith({ field_zoom_start_choices: { ...list, value: [...ROWS.slice(0, -1), unridden, ROWS.at(-1)!] }, [REVIEW_START]: { ...row, value: unridden } }),
       'the data holds no such setting': dataWith({}, [REVIEW_START]),
-      'the data holds no list': dataWith({}, ['field_zoom_start_choices']),
     };
+    // The list itself left out: the contract refuses such a data where it is read, and the door with it.
+    expect(() => file.reviewDoor(undefined, dataWith({}, [ZOOM_LIST]))).toThrow();
     expect(fieldZoomChoices(cases['no test has ridden the row']!)).toContain(unridden);
     expect(fieldZoomRidden(cases['no test has ridden the row']!)).not.toContain(unridden);
     for (const [name, data] of Object.entries(cases)) {
@@ -335,12 +348,8 @@ describe('the review door\'s choice: a row no test has ridden is dim and takes n
   /** The game's data with one row more in its list, a row between two of its own: no test has ridden it. */
   const HALF = 2; // a midpoint, not a number of the game
   const NEW_ROW = (ROWS.at(-1)! + ROWS.at(-2)!) / HALF;
-  // T50, the guard's end (the contract's README: fieldZoomChoices and fieldZoomStart read the data's own
-  // doors, `numbers` and `number`, and a data that lacks the name is refused). Laid by the contract's builder
-  // with the app builder's yes of Dec 5, 2026, 10:59 PM MT: both datas are made by the contract's helper,
-  // which lays a value through both doors of the data.
   const WIDER: SimData = withFieldZoom({ choices: [...ROWS.slice(0, -1), NEW_ROW, ROWS.at(-1)!] }, DATA);
-  const NONE: SimData = withFieldZoom({ lacking: ['field_zoom_start_choices'] }, DATA);
+  const NONE: SimData = withFieldZoom({ lacking: [ZOOM_LIST] }, DATA);
 
   it('the fact gives the game\'s rows of that data and not the new one', () => {
     expect(fieldZoomChoices(WIDER)).toContain(NEW_ROW);
@@ -368,7 +377,7 @@ describe('the review door\'s choice: a row no test has ridden is dim and takes n
     expect(door.fieldZoom()).toBe(ROWS[0]);
   }, RIDES_LOOP_MS);
 
-  it('a data with no list is refused: the door is not made of it', () => {
+  it('a data with no list is refused where the contract reads it, and the door with it (the guard\'s end, agent/contract-t50)', () => {
     expect(() => file.reviewDoor(undefined, NONE)).toThrow();
   }, READS_FILES_MS);
 });
