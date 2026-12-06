@@ -176,8 +176,9 @@ describe("a swept cone's beam: the stripe of the tell", () => {
           expect(Math.abs(near(d.rot - p.rot))).toBeLessThan(EPS);
           expect(d.sx).toBeCloseTo(p.sx + w.surround * 2, 6);
           expect(d.sy).toBeCloseTo(p.sy + w.surround * 2, 6);
-          const all = laid(row(b, t, word));
-          expect(all.indexOf(d)).toBeLessThan(all.indexOf(p));
+          const all = laid(row(b, t, word)).map(key);
+          expect(all.indexOf(key(d))).toBeGreaterThanOrEqual(0);
+          expect(all.indexOf(key(d))).toBeLessThan(all.indexOf(key(p)));
         }
       });
       it(`${name}, "${word}": at the first frame its outer side lies on the card's entering side, at the end on the card's far side`, () => {
@@ -266,8 +267,9 @@ describe("a swept cone's beam: Reduce Motion, and what is no such cone", () => {
       for (const [word] of WAYS) {
         for (let k = 0; k <= 30; k++) {
           const t = k / 30;
-          const still = laid(row(b, chevronStep(t), word)).filter((p) => p.shape === 'box' && (isPale(p) || isDark(p))).map(key);
-          const stepped = laid(row(b, t, word, { flags: REDUCE_MOTION_BIT })).filter((p) => p.shape === 'box' && (isPale(p) || isDark(p))).map(key);
+          // The stripe alone: what the cone without the word does not lay (its rim's straight lines are boxes too).
+          const still = own(row(b, chevronStep(t), word), row(b, chevronStep(t), undefined)).map(key);
+          const stepped = own(row(b, t, word, { flags: REDUCE_MOTION_BIT }), row(b, t, undefined, { flags: REDUCE_MOTION_BIT })).map(key);
           expect(still).toHaveLength(2);
           expect(stepped).toEqual(still);
         }

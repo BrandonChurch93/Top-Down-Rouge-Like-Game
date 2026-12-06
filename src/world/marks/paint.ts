@@ -19,7 +19,7 @@ import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
 import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
-import { sweepAsk, sweepFront, sweepPart, sweepStrike, type SweepAsk, type SweepPart } from './sweep';
+import { beamFront, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
 import { gust } from './gust';
 import { trail } from './trail';
 import { wallsOf } from './wall-cut';
@@ -743,10 +743,15 @@ function sweepOf(it: WorldItem, card: Card): Sweep | null {
   if (card.kind !== 'wedge' || it.mark === undefined) return null;
   const ask = sweepAsk(it.mark, (it.flags & REDUCE_MOTION_BIT) !== 0);
   if (ask === null) return null;
-  if (it.form !== 'live') return { ask, part: null };
+  if (ask.beam) {
+    // A beam (sweep.ts): only where its breadth is handed beside the word, and in its strike its middle line too.
+    const beam = beamPart(it);
+    return beam === null || (it.form === 'live' && beam.angle === null) ? null : { ask, part: null, beam };
+  }
+  if (it.form !== 'live') return { ask, part: null, beam: null };
   // The strike: only where the part the blade has crossed is handed beside the whole fan (sweep.ts, sweepStrike).
   const part = sweepPart(it);
-  return part === null ? null : { ask, part };
+  return part === null ? null : { ask, part, beam: null };
 }
 
 /**
@@ -759,8 +764,8 @@ function teethOf(it: WorldItem, card: Card): TeethAsk | null {
   return teethAsk(it.mark, (it.flags & REDUCE_MOTION_BIT) !== 0);
 }
 
-/** A cone's swept edge as asked, and in its strike the part its blade has crossed. */
-export interface Sweep { readonly ask: SweepAsk; readonly part: SweepPart | null }
+/** A cone's swept edge as asked, and in its strike the part its blade has crossed; or its beam (sweep.ts, the beam). */
+export interface Sweep { readonly ask: SweepAsk; readonly part: SweepPart | null; readonly beam: BeamPart | null }
 
 /**
  * The share of a live mark's time that is spent (src/contracts/world.ts, WorldItem.liveAt: "the share of its
@@ -801,7 +806,10 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     const stop = card.r + n.outsetL - n.coneInsetL;
     // A swept edge (sweep.ts): the edge crosses the cone from the side the blade enters at; where the cone
     // cannot hold it, the crescent as every cone without the word wears it.
-    if (sweep && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask))) return;
+    if (sweep && sweep.beam) {
+      // A beam (sweep.ts): its stripe in the edge's place and no fill; in the strike the core on the beam alone.
+      if (live ? sweep.beam.angle !== null && beamStrike(card, sweep.beam.angle, core, sweep.beam.wide) : beamFront(card, p, dark, pale, w, sweep.ask, sweep.beam.wide)) return;
+    } else if (sweep && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask))) return;
     const r = coneShare(p) * stop;
     const half = card.half - n.coneSideRad;
     if (half <= 0) return;
@@ -812,7 +820,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   // A swept edge on a cone with a hole (sweep.ts, the Brand Warden's W2): the edge crosses the band between
   // the hole and the reach and the pocket is never filled; where the cone cannot hold it (wider than a half
   // turn), or where its strike hands no part crossed, the mark as every such cone without the word wears it.
-  if (sweep && card.kind === 'wedge' && build === 'band' && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask))) return;
+  if (sweep && !sweep.beam && card.kind === 'wedge' && build === 'band' && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask))) return;
   const painted = card.r + n.outsetL;
   const most = card.r + under;
   if (live) {
