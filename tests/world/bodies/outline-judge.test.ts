@@ -8,7 +8,7 @@
 // after the judge's run is red until the judge has run again), of the data's strength, of the four windows and
 // both places of land 1's painted floor, and that no number of it is under the gate.
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { BODY_TEST_LIMIT_MS } from './limit';
@@ -53,6 +53,7 @@ interface Judge {
   solids: Record<string, { tick: number; solids: { id: number; class: string; cleared: boolean }[] }>;
   cutsBeside: Record<string, Record<string, { sideL: number; sidePx: number; palest: [number, number]; darkest: [number, number] }>>;
   bodies: Record<string, { part: string; cut: { pack: string; sizeL: number; pxPerL: number; baked: boolean }; edges: string | null; windows: Record<string, InWindow> }>;
+  land: string; notJudged: { why: string; bodies: string[] };
 }
 /**
  * THE PLACES OF THE WHOLE FLOOR UNDER THE GATE THAT THE RULES ALLOW A BODY TO STAND AT, as named to the lead on Dec 5,
@@ -100,18 +101,21 @@ const NAMED_WHOLE: string[] = [
 // front of a solid stay named in the test's list, each with its place and figure; they are a row of the Phase 3 look
 // list; no picture is mended now"): each with the lowest figure of its walk (`p10`, to two places), the same by the old
 // reading of 2 px (`was`), the corner of the body's box on the still (`px`), the solid it stands in front of and the still.
+// WITH THE DARK EDGE BAKED INTO THE KEYS of the eleven parts of the baked-edge row (the judge's run of Dec 6, 2026, 3:58 to
+// 4:11 AM MT on d4c2891d): 13. The Gargoyle Hound on the upright phone (1.99 to 2.08) and the Siege Sapper on the computer
+// (1.82 to 2.10) left the list; the Camp Looter on the computer (2.06 to 1.96) entered it, NAMED to the lead with that rev's
+// mail (rule 7 of kit/addenda/027). No other body's figure moved.
 const NAMED_TOUCHING_AT: { at: string; p10: string; was: string; px: [number, number]; solid: string; still: string }[] = [
-  { at: 'body-la1-gargoyle-hound.regular, phoneUpright', p10: '1.99', was: '1.90', px: [613, 1271], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-warhorn-herald.regular, wide', p10: '1.92', was: '1.92', px: [1033, 449], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.90', was: '1.82', px: [1078, 687], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.93', was: '1.82', px: [575, 1228], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.83', was: '1.80', px: [1268, 544], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-siege-sapper.regular, wide', p10: '1.82', was: '1.82', px: [985, 504], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-rookery-gargoyle.regular, wide', p10: '1.92', was: '1.92', px: [870, 506], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.80', was: '1.80', px: [891, 528], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.76', was: '1.75', px: [938, 752], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.90', was: '1.83', px: [412, 114], solid: 'long 7', still: 'over-long' },
-  { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.73', was: '1.73', px: [1193, 572], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-rookery-gargoyle.regular, wide', p10: '1.95', was: '1.95', px: [899, 481], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-camp-looter.regular, wide', p10: '1.96', was: '1.96', px: [1039, 473], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.82', was: '1.82', px: [891, 528], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.75', was: '1.73', px: [938, 752], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.94', was: '1.86', px: [412, 114], solid: 'long 7', still: 'over-long' },
+  { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.72', was: '1.72', px: [1193, 572], solid: 'small 5', still: 'over-small' },
   { at: 'enemy_la1_siege_breaker_ogre.boss, ipad', p10: '1.94', was: '1.91', px: [963, 659], solid: 'long 3', still: 'over-long' },
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.86', was: '1.75', px: [312, 1133], solid: 'small 5', still: 'over-small' },
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.93', was: '1.75', px: [1001, 444], solid: 'small 5', still: 'over-small' },
@@ -357,4 +361,84 @@ describe('the judge of the outline as baked', () => {
       expect(b.windows[w]![f as 'palest' | 'darkest'].worst, `${name}, ${w}, ${f}`).toBeGreaterThanOrEqual(judge!.gate);
     }
   });
+
+  // EVERY PAINTED BODY THE PACKS HOLD (the lead, Dec 6, 2026, 5:19 AM MT: "the judge's test asks every painted body the
+  // packs hold, so a record that lacks a body is red"). THE GAP IT CLOSES: the record names the bodies the judge's
+  // still-maker found on the tree it ran on, and every line above asks the bodies OF THE RECORD; a body packed after
+  // the judge's last run was asked by none of them (the Fox Plunder-Rider and the Powder-Badger on the first head of
+  // T51, found only because the judge was run again by hand). Asked here of the game's own packs: a part named
+  // `body-<land>-...` of the judged land is a body of the record or is named below with its reason; a part of another
+  // land is a body the record says it did not judge.
+  it('asks every painted body the packs hold: each is in the record, or the record says it is of another land, or it is named here with its reason', () => {
+    const packs = packedBodyParts();
+    expect(packs.length).toBeGreaterThan(0);
+    expect(lackingOf(judge!, packs)).toEqual([]);
+    // a name of the list that the packs hold no more, or that the record has since judged, comes off the list
+    const held = new Set(packs.map((p) => p.part));
+    const judged = new Set(Object.values(judge!.bodies).map((b) => b.part));
+    for (const [part, why] of Object.entries(NOT_JUDGED_PARTS)) {
+      expect(why.trim().length, `${part}: no reason`).toBeGreaterThan(0);
+      expect(held.has(part), `${part} is named not judged and no pack holds it`).toBe(true);
+      expect(judged.has(part), `${part} is named not judged and the record judges it`).toBe(false);
+    }
+  });
+
+  it('RED CONTROL: the same question of the same packs names a body the record has lost, and a body of another land the record does not name', () => {
+    const packs = packedBodyParts();
+    const [lostName, lost] = Object.entries(judge!.bodies).find(([, b]) => packs.some((p) => p.part === b.part))!;
+    const fewer = { ...judge!, bodies: Object.fromEntries(Object.entries(judge!.bodies).filter(([name]) => name !== lostName)) };
+    expect(lackingOf(fewer, packs)).toEqual([`${lost.part} (pack ${lost.cut.pack}): no body of the record is of this part`]);
+    const other = packs.find((p) => p.land !== judge!.land.toLowerCase());
+    if (other !== undefined) {
+      const silent = { ...judge!, notJudged: { ...judge!.notJudged, bodies: [] } };
+      expect(lackingOf(silent, packs)).toContain(`${other.part} (pack ${other.pack}): of another land, and the record does not say it left it unjudged`);
+    }
+  });
 });
+
+/**
+ * THE PARTS NAMED `body-<land>-...` OF THE JUDGED LAND THAT THE RECORD HOLDS NO BODY OF, each with its reason. A PICK of
+ * the bodies' painter (Dec 6, 2026; named to the lead in the hand-in of T52): the judge's still-maker
+ * (src/world/bodies/dev/outline-still.mjs) asks the dev page for the bodies of the register and of the giants' painter's
+ * book, and these stand in neither.
+ */
+const NOT_JUDGED_PARTS: Readonly<Record<string, string>> = {
+  'body-la1-warchief-standard': 'a thing a boss stands up, no body of the rules\' roster: the record names it (notJudged, "a boss\'s part, no body")',
+  'body-la1-castellan-vane': 'the lord: his painter (lord.ts) is laid by the lord\'s own still-maker, not by the judge\'s; NOT JUDGED, owed',
+  'body-la1-castellan-vane-pikes': 'the lord\'s pikes, a thing he sets down, no body of the rules\' roster; NOT JUDGED with him',
+  'body-la1-brigand-crossbowman-tougher': 'a tougher form: no line of the game draws it yet (work/OWED.md, O1438), so the page lays none; NOT JUDGED, owed',
+  'body-la1-warhorn-herald-tougher': 'a tougher form: no line of the game draws it yet (work/OWED.md, O1438), so the page lays none; NOT JUDGED, owed',
+};
+
+/** Every part named `body-<land>-...` of every pack of the game (public/assets/<pack>/pack.json), with its land. */
+function packedBodyParts(): { pack: string; part: string; land: string }[] {
+  const out: { pack: string; part: string; land: string }[] = [];
+  const base = join(ROOT, 'public/assets');
+  for (const pack of readdirSync(base).sort()) {
+    const file = join(base, pack, 'pack.json');
+    if (!existsSync(file)) continue;
+    const parts = (JSON.parse(readFileSync(file, 'utf8')) as { parts?: Record<string, unknown> }).parts;
+    if (parts === undefined) continue;
+    for (const part of Object.keys(parts).sort()) {
+      const land = /^body-(la\d+)-/.exec(part)?.[1];
+      if (land !== undefined) out.push({ pack, part, land });
+    }
+  }
+  return out;
+}
+
+/** The packed bodies a record does not answer for, each in one line. */
+function lackingOf(record: Pick<Judge, 'bodies' | 'land' | 'notJudged'>, packs: readonly { pack: string; part: string; land: string }[]): string[] {
+  const judged = new Set(Object.values(record.bodies).map((b) => b.part));
+  const lacking: string[] = [];
+  for (const p of packs) {
+    if (p.land === record.land.toLowerCase()) {
+      if (!judged.has(p.part) && NOT_JUDGED_PARTS[p.part] === undefined) lacking.push(`${p.part} (pack ${p.pack}): no body of the record is of this part`);
+    } else {
+      // the giants' painter names a body `enemy_<land>_<name>`, its part `body-<land>-<name>`
+      const id = `enemy_${p.part.slice('body-'.length).replace(/-/g, '_')}.`;
+      if (!record.notJudged.bodies.some((b) => b.startsWith(id))) lacking.push(`${p.part} (pack ${p.pack}): of another land, and the record does not say it left it unjudged`);
+    }
+  }
+  return lacking;
+}

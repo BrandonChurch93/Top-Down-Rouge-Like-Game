@@ -25,7 +25,7 @@
 //                 one figure a moment asked;
 //   bodies        each painted body: its id, its part, its attack's card and times, its clips' lengths.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
-import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
+import { Application, Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
@@ -35,11 +35,11 @@ import type { LevelView } from '../../../scenes/level/view';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { paintFloors } from '../../floors/index';
 import { bodyTopL } from '../top';
-import type { FrameBook } from '../regular';
+import type { FrameBook, FrameFacts } from '../regular';
 import { catalogue, enemyAttackNumber } from '../../../data/index';
 import type { EnemyAttackCard } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
-import { ANY, enter, entered, frame, frameInfo, lookFor, register, unregister } from '../../index';
+import { ANY, enter, entered, frame, frameInfo, lookFor, paint as worldPaint, register, unregister } from '../../index';
 import { installField, installMarks } from '../../marks/index';
 import { installEffects } from '../../effects/index';
 import { installRider } from '../../rider/index';
@@ -55,7 +55,7 @@ import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lin
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FLASH, flashFrom, flashOf } from '../flash';
-import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
+import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceTint, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
 import { BODIES as GIANT_LINES } from '../big/index';
@@ -104,8 +104,21 @@ const takeName = (name: string): string => {
 async function load(base: string = PACK_BASE): Promise<{ named: number; entered: string[]; pxPerL: number; flashFrames: number }> {
   // `base`: another folder of packs than still.mjs's (flash-out-still.mjs: the packs with the flash frames the
   // draw can make put back, beside the packs as the source names them)
-  const named = installBodies();
+  // THE PAINTERS OF THE LEVEL READ THE PAGE'S BOOK (pageBook, below): until the sheets' frameInfo says `baked` itself,
+  // a painter named with the sheets' own book took a baked key for a plain one (seen Dec 6, 2026, 4:50 AM MT on the
+  // level's stills of the baked edge's proof: an elite's rim laid as round a plain key). With the word in the sheets
+  // the page's book adds nothing, and this is `installBodies()` again.
+  const named = installBodies({ paint: worldPaint, frameInfo: pageBook });
   for (const name of PACKS) await enter(name, base);
+  // the stand-in for the pack's word (BAKED_PARTS): each body's own part.json, as the page's server gives it
+  for (const b of BODIES) {
+    const said = await fetch(`/assets-src/${b.part}/part.json`);
+    if (!said.ok) continue;
+    // a tree that holds no such part (a sparse one) is answered with the page itself, which is no JSON: no word then
+    let edge: string | undefined;
+    try { edge = (JSON.parse(await said.text()) as { edge?: string }).edge; } catch { edge = undefined; }
+    if (edge === 'baked') BAKED_PARTS.add(b.part);
+  }
   const json = (await (await fetch(`${base}${BOAR.pack}/pack.json`)).json()) as { pxPerL: number; frames: Record<string, unknown> };
   // how many flash frames the draw can make this pack holds for the bodies of this page (0 since the lead's ruling of Dec 4, 2026, 11:12 PM MT)
   const flashFrames = Object.keys(json.frames).filter((n) => BODIES.some((b) => n.startsWith(`${b.part}/`)) && isFlashFrame(n) && flashFrom(n) !== null).length;
@@ -115,17 +128,29 @@ async function load(base: string = PACK_BASE): Promise<{ named: number; entered:
 /** The page's own: how far apart two bodies of neighbouring ids begin their attack, as a share of the cycle. */
 const APART = 0.381966;
 
+/**
+ * THE PAGE'S STAND-IN FOR THE PACK'S WORD of a baked edge (the lead's ruling of Dec 6, 2026, 12:49 AM MT), until the
+ * sheets' frameInfo says `baked` of a frame itself (the sheets builder's agent/world-sheets-t51): the parts whose
+ * part.json says `"edge": "baked"` (read at `load`), and the frame book that says it of their frames. Where the
+ * sheets say the word themselves this adds nothing.
+ */
+const BAKED_PARTS = new Set<string>();
+const pageBook: FrameBook = (name) => {
+  const f: FrameFacts | null = frameInfo(name);
+  return f !== null && f.baked !== true && BAKED_PARTS.has(name.slice(0, name.indexOf('/'))) ? { ...f, baked: true } : f;
+};
+
 /** One painted body as the page holds it: the game's painter, the first attack of its card, and the page's cycle. */
 function pageBody(b: (typeof PAINTED)[number]) {
   const body = regularBody(b.id, b.part, b.elite === true);
-  const real = regularPainter(body, frameInfo);
+  const real = regularPainter(body, pageBook);
   const bare = regularPainter(body, bareFrames);
   /** The same body with the ice of code, whatever the page's packs hold (the sheets set it beside the painted ice). */
   const code = regularPainter(body, codeFrames);
   /** The same body with the third take's pieces standing for the clusters (takeFrames): a sheet's alone, nothing cut. */
   const take = regularPainter(body, takeFrames);
   /** The same body as a veteran (LR202), for the strip of the veteran ring: no line of the register is one yet. */
-  const veteran = b.elite === true ? regularPainter(regularBody(b.id, b.part, true, true), frameInfo) : null;
+  const veteran = b.elite === true ? regularPainter(regularBody(b.id, b.part, true, true), pageBook) : null;
   // the body's own first card: a regular's Hook or Cut-in, an elite's own (its role's elite card stands first)
   const hook = body.clips.attacks.values().next().value!;
   /**
@@ -224,6 +249,63 @@ const pageInfo: FrameBook = (name) => { const from = madeFrom(name); return fram
 function worded<S extends { picture: WorldSink['picture'] }>(sink: S): S & { shapeOf: NonNullable<WorldSink['shapeOf']> } {
   return { ...sink, shapeOf: (name, x, y, sx, sy, rot, colour, alpha, ax, ay, add) => { sink.picture(flashNameOf(name), x, y, sx, sy, rot, colour, alpha, ax, ay, add); } };
 }
+/**
+ * A TRIAL OF THE PAGE, NOTHING OF THE GAME (the lead's line of Dec 6, 2026, 1:27 AM MT: "ONE TRIAL OF A FLASH THAT
+ * KEEPS THE EDGE DARK ...: the flash laid as the baked frame ADDED onto itself (blend add, once or twice)"; and the
+ * same for the ice's wash, the bodies' painter's pick (a) of 6:51 AM MT). A body whose key holds its dark edge (the
+ * sheets' word `baked`) is struck white ALL OVER by the white shape, edge and all, and its wash pales the edge too. Under
+ * this lever the page lays, for such a body, the KEY ITSELF over itself by the blend `add` in the place of the shape: a
+ * dark pixel added to itself stays dark, a lit one goes toward white. `hit`: how many times the key is added for a hit's
+ * shape (the white of `on`, the capped one of `reduced` at its own opacity); `veil`: the same for the ice's wash, the key
+ * in the wash's colour. 0: as built. The painters lay what they lay: the page reads the shape's name and colour.
+ * SINCE THE TRIAL the veil's way 2 is BUILT (../ice.ts, iceTint: a held baked body lays no wash), so `veil` finds no wash
+ * of a baked body to change and the veil's stills cannot be made again from this page; `hit` works as it did.
+ */
+let edgeDark: { hit: number; veil: number } = { hit: 0, veil: 0 };
+function edgeDarkOn(hit: number, veil: number): { hit: number; veil: number } {
+  if (![hit, veil].every((n) => Number.isInteger(n) && n >= 0) || veil >= VEIL_WAYS.length) throw new Error('the trial of the dark edge is asked by two whole counts of adds, 0 for as built');
+  edgeDark = { hit, veil };
+  return edgeDark;
+}
+/**
+ * THE VEIL'S WAYS under the trial (`veil`), each the KEY in the wash's colour laid over the body in the place of the
+ * body's shape in that colour: 1, added once at the wash's own opacity; 2, LAID OVER whole (what a body drawn in the
+ * wash's colour as its tint would be: the colour times the key, so dark stays dark); 3, way 2 and then added at the
+ * wash's own opacity; 4, way 2 and then added whole. `whole`: the lay is at the whole strength and not at the wash's.
+ */
+const VEIL_WAYS: readonly (readonly { add: boolean; whole: boolean }[])[] = [
+  [],
+  [{ add: true, whole: false }],
+  [{ add: false, whole: true }],
+  [{ add: false, whole: true }, { add: true, whole: false }],
+  [{ add: false, whole: true }, { add: true, whole: true }],
+];
+/** What the page lays for a picture under the trial: null as built; else the plain key and its lays, in their order. */
+function darkEdged(name: string, tint: number): { t: Texture; lays: readonly { add: boolean; whole: boolean }[] } | null {
+  const from = madeFrom(name);
+  if (from === null) return null;
+  const lays = tint === PLAIN_TINT ? Array.from({ length: edgeDark.hit }, () => ({ add: true, whole: false })) : tint === iceVeil().rgb ? VEIL_WAYS[edgeDark.veil]! : [];
+  if (lays.length === 0 || frameInfo(from)?.baked !== true) return null;
+  const t = frame(from);
+  return t ? { t, lays } : null;
+}
+/** One picture of a sink of the page as a sprite of `row`, at `px` pixels a L; `add`: the contract's blend (and the trial's, darkEdged). */
+function laySprite(row: Container, t: Texture, name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number, ay: number, px: number, add?: boolean): void {
+  const dark = darkEdged(name, tint);
+  const u = dark?.t ?? t;
+  // `whole`: at the whole strength (a held body stands whole: the trial's stills hold no fading held body)
+  for (const lay of dark?.lays ?? [{ add: add === true, whole: false }]) {
+    const s = new Sprite(u);
+    s.anchor.set(ax, ay);
+    s.position.set(x * px, y * px);
+    s.scale.set((sx * px) / u.width, (sy * px) / u.height);
+    s.rotation = rot;
+    s.tint = tint;
+    s.alpha = lay.whole ? 1 : alpha;
+    if (lay.add) s.blendMode = 'add';
+    row.addChild(s);
+  }
+}
 function flashAs(sink: WorldSink, how: FlashAs): WorldSink {
   const { shapeOf, ...wordless } = sink;
   const note = (x: number, y: number, colour: number): void => {
@@ -282,6 +364,13 @@ const NONE: WorldPainter = () => {};
 /** The ice's veil over a rimmed body's own shape (../ice.ts, iceVeil): the one picture of a body's shape in the plan's ice. */
 const isVeil = (name: string, tint: number): boolean => name.includes('/flash-') && tint === iceVeil().rgb;
 /**
+ * THE VEIL OF A BAKED BODY (../regular.ts, ../ice.ts: iceTint): a held body whose key holds its dark edge lays no wash;
+ * its own picture is drawn in the ice's colour. The page's levers that take the wash off, or lay it at a share, do the
+ * same to that colour: `plainOf` is the colour a body is drawn in with no veil.
+ */
+const isTinted = (name: string, tint: number): boolean => tint === iceTint() && !name.includes('/flash-') && !isGlass(name) && frameInfo(name)?.baked === true;
+const plainOf = (name: string, tint: number): number => (isTinted(name, tint) ? PLAIN_TINT : tint);
+/**
  * A sink that lays nothing of the ice: no shape (a body lays shapes for its ice alone) and no veil; and where the
  * sink makes a frame's shape at the draw (the contract's `shapeOf`: the flash, ../flash.ts), no shape in the
  * veil's colour, which is the veil made at the draw.
@@ -289,7 +378,7 @@ const isVeil = (name: string, tint: number): boolean => name.includes('/flash-')
 const noIce = (sink: WorldSink): WorldSink => ({
   ...sink,
   add: () => {},
-  picture: (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (!isVeil(name, tint) && !isGlass(name)) sink.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add); },
+  picture: (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (!isVeil(name, tint) && !isGlass(name)) sink.picture(name, x, y, sx, sy, rot, plainOf(name, tint), alpha, ax, ay, add); },
   ...(sink.shapeOf === undefined ? {} : { shapeOf: (name: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, ax?: number, ay?: number, add?: boolean) => { if (colour !== iceVeil().rgb) sink.shapeOf!(name, x, y, sx, sy, rot, colour, alpha, ax, ay, add); } }),
 });
 let iceHeld = false;
@@ -744,10 +833,11 @@ function rideToHit(seconds: number, part: string, form: 'regular' | 'elite', alo
  * Ride on, a tick at a time, until a painted body stands well inside the view and clear of the knight
  * (rideToFrozen's framing) as the proof asks: `elite`, an elite (who wears a health mark); `danger`, a body
  * whose place lies in a mark of danger on the ground that still warns (a hazard of the rules in its tell,
- * whoever made it), and has for `into` ticks. At most `seconds` more of the rules' clock. What was found, or
- * null. For the stand-in of `standIn`.
+ * whoever made it), and has for `into` ticks; `line`, a body the border of such a mark crosses (its place outside
+ * the mark, its own circle of the rules touching it: the mark's pale line runs by its feet). At most `seconds` more of the rules' clock. What was found, or
+ * null. For the stand-in of `standIn`. `parts`: only a body of one of these parts (the baked edge's proof asks a baked one).
  */
-function rideToTell(seconds: number, into: number, want: 'elite' | 'danger'): { tick: number; clockS: number; id: number; look: string; form: string; part: string; x: number; y: number; pxPerL: number; tells: { id: number; attack: string; phase: string; liveAt: number; ownerId: number }[] } | null {
+function rideToTell(seconds: number, into: number, want: 'elite' | 'danger' | 'line', parts?: readonly string[]): { tick: number; clockS: number; id: number; look: string; form: string; part: string; x: number; y: number; pxPerL: number; tells: { id: number; attack: string; phase: string; liveAt: number; ownerId: number }[] } | null {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   const until = sim.state.clock.tick + seconds * hz;
@@ -759,13 +849,16 @@ function rideToTell(seconds: number, into: number, want: 'elite' | 'danger'): { 
     const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
     const inside = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(e.pos.y - v.y) < (INSIDE * height) / k / 2;
     const under = (e: { pos: { x: number; y: number } }) => st.hazards.filter((h) => h.phase === 'tell' && shapeTouches(h.shape, e.pos, 0));
-    const asked = st.enemies.filter((e) => e.hp > 0 && BODIES.some((b) => b.id === e.body && b.forms.includes(e.form)) && (want === 'elite' ? e.form === 'elite' : under(e).length > 0));
+    // `line`: the mark's border crosses the body's own circle of the rules (its place outside the mark, its circle touching it)
+    const onLine = (e: { pos: { x: number; y: number }; radius: number }) => st.hazards.filter((h) => h.phase === 'tell' && shapeTouches(h.shape, e.pos, e.radius) && !shapeTouches(h.shape, e.pos, 0));
+    const marks = want === 'line' ? onLine : under;
+    const asked = st.enemies.filter((e) => e.hp > 0 && BODIES.some((b) => b.id === e.body && b.forms.includes(e.form) && (parts === undefined || parts.includes(b.part))) && (want === 'elite' ? e.form === 'elite' : marks(e).length > 0));
     for (const id of since.keys()) if (!asked.some((e) => e.id === id)) since.delete(id);
     for (const e of asked) {
       if (!since.has(e.id)) since.set(e.id, now);
       if (now - since.get(e.id)! < into || !inside(e) || Math.hypot(e.pos.x - v.x, e.pos.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
       const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form))!;
-      const tells = under(e).map((h) => ({ id: h.id, attack: h.attack, phase: h.phase, liveAt: h.liveAt, ownerId: h.ownerId }));
+      const tells = marks(e).map((h) => ({ id: h.id, attack: h.attack, phase: h.phase, liveAt: h.liveAt, ownerId: h.ownerId }));
       return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, x: e.pos.x, y: e.pos.y, pxPerL: k, tells };
     }
   }
@@ -1088,7 +1181,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         row.addChild(g);
         shapes++;
       },
-      picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
+      picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5, add) => {
         const t = pageFrame(name);
         if (!t) return;
         if (more.noShadow === true && name.includes('shadow')) return;
@@ -1107,14 +1200,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
             y = item.y + (dy / len) * r;
           }
         }
-        const s = new Sprite(t);
-        s.anchor.set(ax, ay);
-        s.position.set(x * px, y * px);
-        s.scale.set((sx * px) / t.width, (sy * px) / t.height);
-        s.rotation = rot;
-        s.tint = tint;
-        s.alpha = alpha;
-        row.addChild(s);
+        laySprite(row, t, name, x, y, sx, sy, rot, tint, alpha, ax, ay, px, add);
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
       },
     };
@@ -1267,7 +1353,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
         ...(win.capRow === undefined ? {} : { capRow: win.capRow }),
         add: (shape: string, sx0: number, sy0: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => { ice++; to.add({ shape: shape as Call['shape'], x: sx0, y: sy0, sx, sy, rot, colour, alpha }); },
         picture: (name: string, x0: number, y0: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean) => {
-          if (isVeil(name, tint)) throw new Error('a thawed body is drawn free: the page found the wash of the ice on it');
+          if (isVeil(name, tint) || isTinted(name, tint)) throw new Error('a thawed body is drawn free: the page found the wash of the ice on it');
           if (isGlass(name)) ice++;
           to.picture(name, x0, y0, sx, sy, rot, tint, alpha, ax, ay, add);
         },
@@ -1333,6 +1419,8 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
           if (lever.drop !== undefined && lever.drop.some((d) => name.startsWith(`${GLASS.part}/${d}`))) return;
           // the wash at a share of its strength
           if (lever.wash !== undefined && isVeil(name, tint)) alpha *= lever.wash;
+          // (a baked body's veil is its colour: the same share of the way from plain to the ice's)
+          if (lever.wash !== undefined && isTinted(name, tint)) tint = mixRgb(PLAIN_TINT, tint, lever.wash);
           // a column for the eye, what the game laid before the lead's ruling of 4:12 PM MT: the wash at half, as on a body clear of
           // every mark, on a body whose cluster gave way; the cluster is laid before the body, so none counted here is one that gave way
           if (lever.washOnMark === 'half' && isVeil(name, tint) && clusters === 0) alpha *= GLASS.wash / GLASS.washOnMark;
@@ -1355,9 +1443,12 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
             said = { id, piece: name.slice(GLASS.part.length + 1), highL: Math.abs(sy), wideL: Math.abs(sx), boxWL: 0, boxHL: 0, pressed: p !== null && Math.abs(sx) / Math.abs(sy) < (p.wL / p.hL) * (1 - PRESSED_BY) };
           }
         }
+        const withVeil = as === 'built' || as === 'code' || as === 'wash' || as === 'held' || as === 'glass';
         if (isVeil(name, tint)) veiled = true;
         else if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) own = { name, x: x0, y: y0, sx, sy, rot, alpha };
-        if (as === 'built' || as === 'code' || as === 'wash' || as === 'held' || as === 'glass' || !isVeil(name, tint)) out.picture(taken && as === 'built' ? takeName(name) : name, x0, y0, sx, sy, rot, tint, alpha, ax, ay, add);
+        // a baked body wears its veil as its colour: it is veiled, and with no veil asked it is drawn plain
+        if (isTinted(name, tint)) veiled = true;
+        if (withVeil || !isVeil(name, tint)) out.picture(taken && as === 'built' ? takeName(name) : name, x0, y0, sx, sy, rot, withVeil ? tint : plainOf(name, tint), alpha, ax, ay, add);
       },
     } as unknown as WorldSink;
     const item = { kind: 'enemy', id, x, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: FLAG.stunned, speed: 0 } as WorldItem;
@@ -1513,17 +1604,10 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
       g.alpha = c.alpha;
       row.addChild(g);
     },
-    picture: ((name, x, y, sx, sy, rot, tint, alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
+    picture: ((name, x, y, sx, sy, rot, tint, alpha, ax = HALF_UNIT, ay = HALF_UNIT, add) => {
       const t = pageFrame(name) ?? pieceTexture(name);
       if (!t) return;
-      const s = new Sprite(t);
-      s.anchor.set(ax, ay);
-      s.position.set(x * px, y * px);
-      s.scale.set((sx * px) / t.width, (sy * px) / t.height);
-      s.rotation = rot;
-      s.tint = tint;
-      s.alpha = alpha;
-      row.addChild(s);
+      laySprite(row, t, name, x, y, sx, sy, rot, tint, alpha, ax, ay, px, add);
       if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
     }) as WorldSink['picture'],
   };
@@ -1562,6 +1646,39 @@ type OutlineHow = 'pair' | 'dark' | 'third' | 'none';
 const THIRD = 1 / 3;
 const PALE_SHARE: Record<OutlineHow, number> = { pair: 1, dark: 0, third: THIRD, none: 0 };
 const leveredEdges = new Map<string, Texture>();
+/**
+ * THE TWINS OF THE BAKED PARTS (twin.mjs), for the outline's measure alone: a baked part's pack holds one frame a key,
+ * its edge laid over its plain key, and the plan's measure wants the two apart (the contour is the plain key's, the ink
+ * the edge's). The still-maker packs of each baked part a twin whose key and edge are two frames again, by the sheets'
+ * own packer; the page reads those frames here, by name, beside the game's packs and never through the sheets (which
+ * hold the game's packs alone). `outlineStill` asks a twin only where a still lays a baked body's plain key without its
+ * edge, or its edge alone: the body as the game lays it is the baked frame, from the game's pack.
+ */
+const twins = new Map<string, { t: Texture; wL: number; hL: number; ax: number; ay: number }>();
+async function loadTwins(base: string, packs: string[]): Promise<number> {
+  twins.clear();
+  for (const pack of packs) {
+    const said = await fetch(`${base}${pack}/pack.json`);
+    if (!said.ok) throw new Error(`the twins' pack "${pack}" is not at ${base}`);
+    const json = (await said.json()) as { sheets: { file: string }[]; frames: Record<string, { sheet: number; x: number; y: number; w: number; h: number; wL: number; hL: number; ax: number; ay: number }> };
+    const sheets: Texture[] = [];
+    for (const sheet of json.sheets) {
+      const img = new Image();
+      img.src = `${base}${pack}/${sheet.file}`;
+      await img.decode();
+      sheets.push(Texture.from(img));
+    }
+    for (const [name, f] of Object.entries(json.frames)) twins.set(name, { t: new Texture({ source: sheets[f.sheet]!.source, frame: new Rectangle(f.x, f.y, f.w, f.h) }), wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay });
+  }
+  return twins.size;
+}
+/** The twin's frames of a baked key: its plain key and its edge, or nothing where the frame is no baked key or no twin was loaded. */
+function twinOf(name: string): { key: NonNullable<ReturnType<typeof twins.get>>; edge: NonNullable<ReturnType<typeof twins.get>> } | null {
+  const slash = name.indexOf('/');
+  if (slash < 0 || !BAKED_PARTS.has(name.slice(0, slash))) return null;
+  const key = twins.get(name), edge = twins.get(`${name.slice(0, slash)}/edge-${name.slice(slash + 1)}`);
+  return key && edge ? { key, edge } : null;
+}
 const BYTE = 255, CHANNELS = 4;
 function leveredEdge(name: string, share: number): Texture | null {
   const t = frame(name);
@@ -1678,7 +1795,39 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
   let edges = 0;
   const frames: string[] = [];
   const share = PALE_SHARE[how];
+  const lay = (t: Texture, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number, ay: number): void => {
+    const s = new Sprite(t);
+    s.anchor.set(ax, ay);
+    s.position.set(x * px, y * px);
+    s.scale.set((sx * px) / t.width, (sy * px) / t.height);
+    s.rotation = rot;
+    s.tint = tint;
+    s.alpha = alpha;
+    row.addChild(s);
+  };
   const picture = ((name, x, y, sx, sy, rot, tint, alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
+    // A BAKED KEY holds the body and its edge in one frame. With both asked and the edge as it lies, it is laid as the game
+    // lays it (below) and counts as a frame of the outline. With the plain key alone or the edge alone asked (a measure's
+    // stills), the twin's frame is laid at the same ground point, turned and scaled as the painter scaled the baked frame.
+    const baked = twinOf(name);
+    if (baked) {
+      const wantBody = parts.includes('b'), wantEdge = parts.includes('e') && how !== 'none';
+      if (!wantBody && !wantEdge) return;
+      if (!(wantBody && wantEdge && share === 1)) {
+        if (wantEdge && share !== 1) throw new Error(`"${name}": the lever of the pale line (${how}) is not built for a baked body: its edge is in its key`);
+        const info = frameInfo(name);
+        if (!info) throw new Error(`"${name}": the sheets hold no such frame`);
+        const fx = sx / info.wL, fy = sy / info.hL;
+        const one = wantBody ? baked.key : baked.edge;
+        lay(one.t, x, y, fx * one.wL, fy * one.hL, rot, tint, alpha, one.ax, one.ay);
+        if (wantEdge) edges++;
+        if (wantBody) frames.push(name);
+        return;
+      }
+      edges++;
+    } else if (BAKED_PARTS.has(name.slice(0, Math.max(0, name.indexOf('/')))) && twins.size === 0 && !(parts.includes('b') && parts.includes('e') && how !== 'none') && !name.includes('shadow')) {
+      throw new Error(`"${name}" is of a baked part and no twin is loaded: a still of its plain key or of its edge alone cannot be laid (twin.mjs, loadTwins)`);
+    }
     const edge = name.includes('/edge-'), shadow = name.includes('shadow');
     if (!parts.includes(edge ? 'e' : shadow ? 's' : 'b')) return;
     if (edge && how === 'none') return;
@@ -1725,7 +1874,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, gameOn, marksOn, hold, paint, laid, flashes, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToHit, rideToPose, fightBody, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
