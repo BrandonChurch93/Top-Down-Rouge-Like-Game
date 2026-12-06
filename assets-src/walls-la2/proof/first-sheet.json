@@ -1,0 +1,95 @@
+{
+ "made": "python3 assets-src/walls-la2/proof_first.py",
+ "tree": "ff0f36aa1085a0f350d7a0ea1485d00b9cada05f",
+ "main_in_it": "054cb0eab64119687111e5304adfd9751b198574",
+ "model": "gpt_image_2_6_sunburst",
+ "take": {
+  "file": "assets-src/walls-la2/original/rim_look_t1.png",
+  "sha256": "03a04372c325b5edc83f6eb168b16c17fbe46d78be08190f49cd3b8cab473582",
+  "px": [
+   1672,
+   941
+  ],
+  "mode": "RGB",
+  "bytes": 3752921
+ },
+ "made_over": {
+  "file": "assets-src/walls-la2/prompts/take1_input_still.png",
+  "sha256": "dab7ad4451757214419415ae1a420a3859efa88ab0f3b2b43616aac5b74c792e",
+  "px": [
+   1920,
+   1080
+  ],
+  "by": "python3 assets-src/walls-la2/look_input.py",
+  "facts": {
+   "la1_still_px": [
+    1440,
+    810
+   ],
+   "foot_row_there": 328,
+   "inner_column_there": 118,
+   "window": [
+    1920,
+    1080
+   ],
+   "px_to_one_L": 80,
+   "the_upper_bands_foot_row": 437,
+   "the_left_bands_inner_column": 157,
+   "the_knight_at_px": [
+    877.0,
+    677.0
+   ],
+   "the_upper_band_L": 5.463,
+   "the_left_band_L": 1.962,
+   "sha256": "dab7ad4451757214419415ae1a420a3859efa88ab0f3b2b43616aac5b74c792e"
+  }
+ },
+ "prompt": {
+  "file": "assets-src/walls-la2/prompts/take1_look.txt",
+  "sha256": "f9e2f5147d2c2c2ef10a8cf17b7143db7191463921628f825732c49e91fb5139"
+ },
+ "approved": {
+  "file": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+  "sha256": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950"
+ },
+ "the_take_is_not_the_still_px_for_px": true,
+ "read_on_the_take_against_the_still_scaled_to_it": {
+  "the_bands": {
+   "px": 713752,
+   "apart_a_channel_in_the_mean_of_255": 91.4,
+   "share_of_px_apart_by_more_than_12": 0.996,
+   "median_luminance_on_the_still": 0.2334,
+   "median_luminance_on_the_take": 0.0315
+  },
+  "the_clearing_but_for_the_strip_at_the_foot": {
+   "px": 805875,
+   "apart_a_channel_in_the_mean_of_255": 23.49,
+   "share_of_px_apart_by_more_than_12": 0.783,
+   "median_luminance_on_the_still": 0.1344,
+   "median_luminance_on_the_take": 0.1233
+  },
+  "the_strip_of_half_a_L_under_the_upper_foot": {
+   "px": 53725,
+   "apart_a_channel_in_the_mean_of_255": 24.15,
+   "share_of_px_apart_by_more_than_12": 0.785,
+   "median_luminance_on_the_still": 0.1337,
+   "median_luminance_on_the_take": 0.1157
+  }
+ },
+ "on_the_takes_px": {
+  "the_upper_bands_foot_row": 381,
+  "the_left_bands_inner_column": 137,
+  "px_to_one_L": 69.667
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, first sheet, a look painted over a still by script, the bodies as on main 054cb0ea - 1728x2880.jpg",
+   "bytes": 1816239,
+   "quality": 92,
+   "size": [
+    1728,
+    2880
+   ]
+  }
+ ]
+}

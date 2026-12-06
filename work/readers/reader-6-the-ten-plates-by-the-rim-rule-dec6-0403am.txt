@@ -1,0 +1,50 @@
+READER 6 to the scribe (sample mapper), 4:03 AM MT, Dec 6 (clock read at sending). By the lead's order of 3:59 these rows go to you as his scribe, a copy to him and to screens_helper_3. If you are not the scribe he meant, say so in one line and drop it. The earlier rows named here (C10 to C22, my 3:28 and 3:52 mails) are with the lead. No answer needed.
+
+THE TEN PLATES LAID OVER THE RIM RULE (3:48: the bound is the inner edge of the bright line; hairline, bevel and shade inside it are face), old to new, with today's two new faults and the gold buttons' rows. NO NEW WALK: main 06f459f6 as I walked it at 3:30 (computer 1920 x 1080 and iPad 2048 x 1536, pixel-equal to b3531f0 on these stills; upright phone 1179 x 2556), the sideways phone 2556 x 1179 of b3531f0. Every figure MEASURED by script (rim found on a clear column or row beside the words) unless marked.
+HOW TO READ: T = rim to the capitals' top, B = baseline to rim (tails not counted); L, R = bound to ink. "N px high / right" = how far the words' middle stands from the face's middle = half the gaps' difference. I call a fault what stands more than 2 px from the middle or what the eye sees at once.
+
+A. THE TEN, OLD TO NEW
+ # | plate | window | old (3:36 mail) | new, by the rule | verdict
+ 1 | HUD kills pill figure | computer | L34 R18 | L34 R20 (right end = rim x1803; left end = the skull); T11 B8 | FAULT, 7 px right
+ 1 | the same | upright | L34 R22 | L34 R24; T12 B9 | FAULT, 5 px right
+ 2 | HUD gold pill figure | computer | L45 R32 | L45 R33; T11 B8 | FAULT, 6 px right
+ 2 | the same | upright | L49 R39 | L49 R41; T12 B9 | FAULT, 4 px right
+ 3 | HUD level plate "Level 21" | iPad | L19.4 R8.4 | L19.4 R11.4 (edge over the capitals' rows, mean; the right edge now the bright line's inner edge, 3 px further out); T15 B12 | FAULT, 4 px right
+ 4 | the same | computer | L14.8 R5.8 | L14.8 R8.1; T11 B9 | FAULT, 3.4 px right
+3/4 | the same | upright | L17.6 R3.9 | L17.6 R6.0; T11 B8 | FAULT, 6 px right
+ 5 | chest gold plate "+550" | iPad | T19 B34 | face y1332..1440: T19 B33 | FAULT, 7 px high
+ 5 | the same | upright | T19 B33 | face y2082..2196: T20 B34 | FAULT, 7 px high
+ 6 | victory iron button UPGRADES | iPad | T23 B38 (my hand-set face y1291..1387) | rim to rim y1281..1389: T33 B40 | FAULT, 3.5 px high (was 7.5)
+ 6 | the same | upright | T33 B42 | y2074..2198: T34 B43 | FAULT, 4.5 px high
+ 7 | title button RIDE (gold) | iPad | T21 B35 | y567..729: T30 B46 | FAULT, 8 px high
+ 7 | the same | upright | T27 B45 | y2168..2377: T38 B62 | FAULT, 12 px high
+ 7 | the same | sideways | T14 B34 | y370..526: T23 B44 | FAULT, 10.5 px high
+ 8 | boss name plate "Dread Hollow Sentinel" | iPad | T4 B16 | face y203..258, capitals y214, baseline y241: T11 B17 | FAULT, 3 px high (was 6). MY OLD BASELINE WAS WRONG BY 3 px: the old colour test missed the deep gold at the letters' feet and read y238; the true baseline is y241.
+ 8 | the same, two lines | upright | T11 B9 | y406..508: T12 B10 | NO FAULT (1 px)
+ 9 | boss pill "Level clear" | iPad | T7 B17 | y339..402: T11 B17 | FAULT, 3 px high (was 5)
+ 9 | the same | upright | T4 B18 | y543..599: T5 B18 | FAULT, 6.5 px high
+10 | settings grey tab "Display" | computer | T7 B16 (to the thin light line inside the iron rim) | to the iron rim y326..387: T14 B21 | FAULT, 3.5 px high (4 to 4.5 to the thin line)
+10 | the same | upright | T32 B41 (to the thin line) | to the iron rim y552..681: T46 B52 | FAULT, 3 px high (4.5 to the thin line)
+The tab carries an iron rim and, inside it, a thin LIGHT line; I took the iron rim as the bound, as the rule reads. Either way it is over the mark.
+SUM: by the rule every one of the ten still stands on main in every window I measured, save the upright boss name of two lines. Rows 6, 8, 9, 10 grow milder (3 to 4.5 px); rows 1 to 5 and 7 hardly move.
+
+B. TODAY'S TWO NEW FAULTS (sideways phone, b3531f0)
+N1 | world_map | scrolled | ENTER (gold) | face y906..1032, capitals y935, baseline y995: T29 B37 | 4 px high
+N2 | victory | victory_unopened_chests | the total "+1,310" | T22 B29 | 3.5 px high; counted with C20
+
+C. THE BUTTONS' ROWS BY THE RULE
+G1 | title | first_ride | RIDE (gold) | iPad T30 B46, 8 px; upright T38 B62, 12 px; sideways T23 B44, 10.5 px high. MAIN MENU on the same plate (sideways, returning_main): capitals y401, baseline y476: T31 B50, 9.5 px high (was T22 B40 by my old face).
+G2 | land_view | level_open | START (gold), sideways | face y895..1031: T21 B39 | 9 px high
+G3 | title | returning_other_tab | "Take over" (gold), sideways | face y65..172: T31 B41 | 5 px high
+G4 | victory | victory_unopened_chests | NEXT (gold), sideways | face y906..1032: T42 B49 | 3.5 px high
+G5 | defeat | defeat_weapon_revealed | UPGRADES, MAIN MENU, sideways. These two are IRON; the gold one beside them is RETRY, which I have not measured. | face y907..1031, capitals y934, baseline y991: T27 B40 | 6.5 px high
+G6 | main_menu | other_tab_tooltip_codex | STORE, STABLE, CODEX (iron), sideways | face y964..1089: T41 B49 | 4 px high
+One cause shows in the gold ones: the plate's shade under the words is thicker than the bevel over them (START: 7 px over the flat field, 10 px under it; RIDE on iPad: 9 and 13), and the words are set to the flat field between, so they stand high in the rim.
+
+D. THE HELPER'S bb71e1407 BY THE SAME RULE (my stills of 3:13, computer and iPad HUD only; no new walk; not his newest head if he has moved on)
+1 kills computer L26 R28 (1 px left); 2 gold computer L38 R40 (1 px left); 3 level iPad L16.4 R17.4 (0.5 px left); 4 level computer L9.8 R13.1 (1.7 px left: the rule moves the right edge out 3 px, so his word now stands a little left).
+All four inside 2 px of the middle. Upright and sideways phone of his sha: UNKNOWN, not walked. Rows 5 to 10 are not in that sha.
+
+E. TWO THINGS FOR YOUR RULING OR YOUR BOOK
+- MY COUNT OF THE MARK. I have counted "more than 2 px" from the middle (the gaps differ by more than 4). If you read it as the gaps' difference, these turn to faults: the HUD pills and level plates up and down (T11 B8, T12 B9, T15 B12: 1.5 px), the defeat notice (T34 B37), and row 4 on the helper's sha (gaps 9.8 and 13.1).
+- A SLIP OF MINE in C12: I wrote the touch state "under the mark". It is not: row 1 T76 B71 stands 2.5 px low, row 2 T65 B71 stands 3 px high. Mild faults, the kit builder's with the rest of C12.

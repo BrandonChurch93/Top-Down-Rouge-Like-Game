@@ -1,0 +1,23 @@
+{
+ "name": "Dusk Knight - The knight at the closer view on the iPad, today beside his keys cut at that size, {floor}, 100 and 300 percent - {w}x{h}.jpg",
+ "head": "THE KNIGHT AT THE CLOSER VIEW ON THE IPAD: TODAY BESIDE HIS KEYS CUT AT THAT SIZE",
+ "sub": "The game's own stills, {window} {w}x{h}, the field at the zoom row {row}, {floor}, his picture alone at the gallop. Nothing built: the right cell is drawn from a scratch pack cut by the packer's own cutter, in no pack of the game.",
+ "today": "TODAY: his keys cut at {a} px a L, drawn at {b} px a L ({over} percent over the cut)",
+ "closer": "THE LARGER CUT: his keys cut at {b} px a L, drawn at {b} px a L (pixel for pixel)",
+ "at100": "100 percent: the size of the game",
+ "at300": "300 percent: every pixel thrice, nothing smoothed",
+ "floors": [
+  "the palest floor",
+  "the darkest floor"
+ ],
+ "cost": [
+  "MEASURED by the packer's own cutter (pipeline/art/pack.mjs, read and not changed; its cut at today's size equals the pack's {frames} frames of his two parts, one for one):",
+  "his frames today {t_px} px, {t_mb} MB loaded.   {rows}",
+  "THE SHEET, which is what the ledger of picture memory counts (MEASURED by the packer's own packing of the shared pack with his two parts alone cut for the row {row}): {sheet_a} becomes {sheet_b}, {sheet_more} MB more loaded.",
+  "The download (STATED, by the shared pack's own ratio of file to loaded bytes today, {ratio}): today about {t_dl} MB of him; then {dl}",
+  "His painted source is {src} px a L (the horse's {src2}): NO TAKE and no new painting; the keys are cut again by code.",
+  "MEASURED on these two stills inside his cut: {differ} pixels differ; STATED (this sheet's own probe, the mean step from a pixel to its neighbour on his pixels): today {s_a}, the larger cut {s_b}."
+ ],
+ "todayShort": "TODAY",
+ "closerShort": "THE LARGER CUT"
+}
