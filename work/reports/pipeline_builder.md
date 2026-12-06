@@ -12,7 +12,7 @@ The code commit is 957421e71392dca1f50c09591c76cc8cd67c453a; it sits on the merg
 - The setting `chest_show_ground_black`: number, raw "0.85", value 0.85, no unit; provenance kit/addenda/045-the-chests-show-on-a-darker-ground.md line 11, source addendum. Settings 1,355 -> 1,356; from addenda 74 -> 75.
 - The style `dim_layer_chest` of src/data/ui/styles.json: `{ _note, blur: 0, color: "rgba(0,0,0,.85)" }`, made by the new reader `pipeline/lib/stylesadded.mjs` from the one row of the new `pipeline/styles-added.where.tsv` (style, setting, like, note, why). The black is the setting's value, the blur is dim_layer_play's own, the colour is dim_layer_play's with its last figure written anew as that file writes a figure (no nought before the point). Nothing the composed styles hold is changed (held by two tests against research/round7/compose/styles.json); provenance/ui.json keeps the carried file's hash and names the added style under `styles.added`.
 - One row of `pipeline/settings-unread.read.tsv` (137 lines with the header): the setting is unbuilt in the code, the page and the test of rule 5 being the apps builder's.
-- Tests: `tests/data/chest-show-ground.test.ts` (4 clauses, each naming 60,000 ms), `pipeline/tests/stylesadded.test.mjs` (4 tests, 20 stops). A paragraph of pipeline/README.md.
+- Tests: `tests/data/chest-show-ground.test.ts` (4 clauses, each naming 60,000 ms), `pipeline/tests/stylesadded.test.mjs` (4 tests, 19 stops, counted). A paragraph of pipeline/README.md.
 
 ### The pick (marked PICK in pipeline/lib/stylesadded.mjs and in the row's why)
 
