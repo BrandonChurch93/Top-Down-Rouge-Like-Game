@@ -664,6 +664,19 @@ export function lineBase(item: { rect: Rect; sizePx: number; lineHeight: number;
   return Math.round((item.rect.y + (item.rect.height - line * fit) / HALF + under * fit) / unit) * unit;
 }
 
+/**
+ * THE PLATES WHOSE WORD CHANGES IN PLACE under the player's eye, as "screen part" (src/ui/tail-plates.json
+ * `turning`; the lead's bound (2) of Dec 6, 2026, 10:11 AM MT; held by tests/ui/caps-on-plates.test.ts).
+ */
+const TURNING_PLATES = new Set(Object.entries((tailPlates as unknown as { turning: Record<string, string[]> }).turning).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
+/**
+ * Whether a tail can come into a word when it changes in place: it holds a small letter (one that has a capital
+ * of its own). A count of figures and a word in capitals ("79 / 100", "LT") hold none whatever they turn to:
+ * "a count of figures has no tail and is held by its middle" (the same bound).
+ */
+export function canTail(text: string): boolean {
+  return [...text].some((ch) => ch !== ch.toUpperCase());
+}
 /** How far a tail keeps from the foot of its plate's face, in the window's own pixels (the lead's ruling of Dec 6, 2026, 4:09 AM MT: "nearer than 2 px to the inner rim"). */
 export const TAIL_CLEAR_PX = 2;
 /** What a sum of laid lengths may add, in px: far under a pixel. */
@@ -746,6 +759,8 @@ export function faceRows(drawn: Drawn, box: Rect): { top: number; foot: number }
 
 /** What `capsOnPlates` asks of the kit about a thing that is drawn. */
 export interface PlateWords {
+  /** The screen the words are of (the carried file's own `screen_id`). */
+  screen: string;
   /** A plate of the kit: a button, a tab, a pill, a strip, a bar's track (the register's own word). */
   plate(item: Item): boolean;
   /** A plate with a well: a bar's track, whose fill is laid in it. */
@@ -808,7 +823,12 @@ export interface PlateWords {
  * strip's name, "Greatsword", stood 3 px over the middle, lifted "as if a tail could come"; "a word with no
  * letter that hangs below the line is held by its middle alone; the lift comes only for a word that has a
  * tail"). So the line of a tail is the line of a word that holds a tail itself (`tailOf`); every other word
- * stands by (i), whatever its plate holds at another moment, and is lifted only as one of a row.
+ * stands by (i) and is lifted only as one of a row.
+ * A PLATE WHOSE WORD CHANGES IN PLACE KEEPS ONE LINE (his bound (2) of 10:11 AM MT: "a plate whose word CHANGES IN
+ * PLACE under the player's eye (a cycled value of Settings, a toggle such as On and Off, a button whose label
+ * turns, a name plate that swaps in a twin's fight) keeps ONE line for all the words it can show: the lifted
+ * line if any of them has a tail, else the middle; no word hops when it changes"): on such a plate
+ * (`TURNING_PLATES`) a word of small letters (`canTail`) stands on the line a word with a tail would.
  * A FRAME THAT IS A PLATE OF ONE LINE (the lesson's plate; `LINE_FRAMES`; the lead's order of Dec 6, 2026, 8:40 AM
  * MT, row (4), on the sixth reader's thirteenth table: its words stood 5 and 6 px high) is a plate here: a word
  * of one line alone in its middle keeps its mark. The table tells no face of it, so nothing is lifted on it:
@@ -876,7 +896,8 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     rows.set(row, of);
     marks.push({ word: item, plate, size, row: of });
     // A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of 9:11 AM MT): it stands by (i), and is lifted only with its row.
-    if (tailOf(item.text, size, item.weight) === null) return;
+    // ... but for a word of small letters on A PLATE WHOSE WORD CHANGES IN PLACE (his bound (2) of 10:11 AM MT): it keeps the line a word with a tail would stand on, so that no word hops when it changes.
+    if (tailOf(item.text, size, item.weight) === null && !(canTail(item.text) && plate.kind !== 'text' && plate.piece !== undefined && TURNING_PLATES.has(`${kit.screen} ${plate.piece.part}`))) return;
     // THE PLATE'S LINE OF A TAIL: by the face's deepest tail at this size, whichever tail the word holds.
     const tail = deepTail(size, item.weight);
     const face = tail === null ? null : kit.face(plate);
