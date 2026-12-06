@@ -64,9 +64,20 @@ const hears = (signals: readonly Signal[], word: string): boolean => signals.som
  *  - The senders say it for every tick or for none: once a tick anywhere says so, every ride whose ticks do
  *    not all say so is named.
  */
-export function tickFaults(_rides: readonly TickRide[]): string[] {
-  // THE SEAM of the red rev: the judge finds nothing.
-  return [];
+export function tickFaults(rides: readonly TickRide[]): string[] {
+  const out: string[] = [];
+  const marked = rides.reduce((sum, r) => sum + r.marked, 0);
+  for (const r of rides) {
+    const name = `${r.sender}, ${r.status}`;
+    const plain = r.told - r.marked;
+    if (r.laid === 0) out.push(`${name}: the status never took hold`);
+    if (r.heardLaid !== r.laid) out.push(`${name}: the status took hold ${r.laid} times and was heard ${r.heardLaid} times`);
+    if (r.told === 0) out.push(`${name}: no tick was told`);
+    if (r.loud > 0) out.push(`${name}: ${r.loud} ticks say they are ticks and are heard as hits`);
+    if (r.mute > 0) out.push(`${name}: ${r.mute} hits that do not say they are ticks are heard as no hit`);
+    if (marked > 0 && plain > 0) out.push(`${name}: ${plain} of ${r.told} ticks do not say they are ticks, and ${marked} ticks of the rides do: the senders say it for all or for none`);
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------------------------------------
