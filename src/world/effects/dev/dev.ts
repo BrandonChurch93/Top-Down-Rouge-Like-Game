@@ -77,7 +77,7 @@ import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
 import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
-import { REACH_STATE, greatswordReach } from '../reach';
+import { REACH, REACH_STATE, greatswordReach } from '../reach';
 import { lightLeft } from '../weapons';
 import { STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone } from '../stones';
 import { pyreRing } from '../pyre';
@@ -545,6 +545,23 @@ const reachTwins = new Map<number, { dir: number; half: number }>();
 const REACH_TWIN_BASE = Number.MAX_SAFE_INTEGER - 5000;
 const reachFill = greatswordReach(lightLeft);
 let reachStoodIn = false;
+/**
+ * A SHEET'S WORDS, NOTHING OF THE GAME (the lead's row for T54 of Dec 6, 2026, 12:05 PM MT: "the Greatsword s reach on the palest paving ... today beside
+ * two ways to be found on pale ground (the fill stronger up to its bound; a thin darker line at the wedge s far arc alone, no fill change) ... nothing built
+ * before my word"). `stronger`: the game's own painter of the fill with the strength named in the place of REACH.alpha, for the pictures of this page alone
+ * (the game's own set back by `built`). `line`: the fill as built and, laid by THE PAGE over it for the stand-in's twin, one thin arc inside the wedge's rim,
+ * shorter at each side by the fill's own softening, going out with the fill. The line's three numbers are the sheet's picks, typed here and nowhere in the game.
+ */
+const GAME_REACH_ALPHA: number = REACH.alpha;
+const REACH_LINE = { colour: 0x2e3848, alpha: 0.5, wideL: 0.035 } as const;
+let reachLine = false;
+function reachLineOf(item: WorldItem, sink: WorldSink, dir: number, half: number): void {
+  if (!reachLine || !(item.size > 0)) return;
+  const left = lightLeft({ ...item, look: 'greatsword', shape: 'sector', angle: dir, arc: half, state: REACH_STATE } as WorldItem, sink);
+  if (!(left > 0)) return;
+  const round = half >= Math.PI;
+  sink.add('sector', item.x, item.y, item.size, item.size, dir, REACH_LINE.colour, REACH_LINE.alpha * left, round ? Math.PI : Math.max(0, half - REACH.softRad), 1 - REACH_LINE.wideL / item.size);
+}
 function withReachTwins(st: State): State {
   if (!reachStoodIn) return st;
   const twins: unknown[] = [];
@@ -2427,8 +2444,14 @@ const effectsDev = {
    */
   reach(mode: 'today' | 'ground'): { stoodIn: boolean } {
     reachStoodIn = mode === 'ground';
-    if (reachStoodIn) register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = reachTwins.get(item.id); if (w) reachFill({ ...item, look: 'greatsword', shape: 'sector', angle: w.dir, arc: w.half, state: REACH_STATE } as WorldItem, sink); });
+    if (reachStoodIn) register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = reachTwins.get(item.id); if (w) { reachFill({ ...item, look: 'greatsword', shape: 'sector', angle: w.dir, arc: w.half, state: REACH_STATE } as WorldItem, sink); reachLineOf(item, sink, w.dir, w.half); } });
     return { stoodIn: reachStoodIn };
+  },
+  /** A sheet's word (see REACH_LINE): `built`, the game's own; `stronger`, the fill at the strength named; `line`, the page's thin arc over the fill as built. */
+  reachWay(way: 'built' | 'stronger' | 'line', strength?: number): { alpha: number; line: boolean; lineOf: typeof REACH_LINE } {
+    (REACH as { alpha: number }).alpha = way === 'stronger' && strength !== undefined && strength > 0 && strength <= 1 ? strength : GAME_REACH_ALPHA;
+    reachLine = way === 'line';
+    return { alpha: REACH.alpha, line: reachLine, lineOf: REACH_LINE };
   },
   blowHidden(look: string): void { register('shape', look, ANY, () => { /* nothing */ }); },
   /** The picture without the missiles in flight (true) or with them again (false): see `shotsHidden`. */
