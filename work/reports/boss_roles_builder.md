@@ -118,6 +118,131 @@ and flown for my roles' shots and BossFight.entryMarks for a role's call: not as
 **SLIPS OF MINE, said.** My mail to the lead on the Great Barrel was stamped 4:21 PM MT without a read of
 the clock in that step; the clock stood at 4:17 to 4:18 PM.
 
+## J2: T51 ROW 4, THE STANDARD SAYS HOW IT STANDS (`Enemy.stand`); the paused run on f59701bc; the seat's two hands (Dec 6, 2026, 4:10 AM MT)
+
+WHERE THIS BLOCK STANDS. It is the newest block of J2 and stands below the T50 block and not at the top:
+J2b's blocks of the same night are laid at the top on agent/boss-2b, and a block of mine laid in the same
+place on this branch would meet his in the lead's merge. Signed J2 throughout.
+
+### 1. Row 4: what was built
+
+The sha: the child of 6cf9121f2e2ee0c48e6678d5c072fec5eacbd374 that holds this block, on agent/boss-2 (the full sha is in the mail; the code is 6cf9121f's). Its base: origin main 06f459f6 (T50 landed, 3:28
+AM MT) joined to agent/contract-t51 c0122670 (the contract builder's own merge of that main; it holds
+`Enemy.stand`, `PartStand`, `partStandStrays`). agent/boss-2 was moved forward to c0122670 with no merge
+commit of mine (a fast-forward), then two commits: 54c13287 the red test alone, 6cf9121f the cure.
+
+Paths: src/sim/boss/warlord.ts; tests/sim/boss/warlord-standard-stand.test.ts (new); this file.
+
+The word, written by the role beside the part's `facing` (warlord.ts, `sayStand`, called in `tend`):
+
+| the bag says | `how` | `since` | `until` |
+| --- | --- | --- | --- |
+| `toppled` | 'lie' | the tick it toppled (a hit's own tick: `tend` writes it in the hit) | none on the run to it (`toBanner`); through the heave (`raise`) the bag's `until`, the tick the heave ends |
+| `planted`, not toppled | 'planted' | the tick it came to stand planted | none |
+| neither | 'held' | the tick he took it up (the Roar, the Muster Line) | none |
+
+THE CONTRACT'S PICK FITS MY STEPS, MEASURED (clause 3): the role's step of the tick `until` ends the heave
+(`next`, case 'raise', sets `toppled` false) before `tend` writes the word, so the state of the tick
+`until` is the first that holds it 'planted', with `since` that tick. No order was mailed to the contract
+builder: none was needed.
+
+A FREEZE IN THE HEAVE. role.ts `held` holds the heave (it is no tell and no strike) and moves the bag's
+`until` a tick on. `tend` is called on a held tick too (it stands outside `stepBody`), so the word's `until`
+moves with it. MEASURED (clause 4): frozen for longer than the heave had left, `until` was ahead of the
+state's tick on every tick and `partStandStrays` stayed false.
+
+A BODY THAT LEAVES THE FIELD (the Warlord died; the signature gives the standard up; another module removed
+the body): it keeps the word it had and loses its `until` (`standLeft`), so a faded part still in the state
+at the old `until` is no stray. MEASURED (clause 5) for the death in the heave. A Rise again while it lies
+plants it on that tick (`rest` calls `tend`): MEASURED (clause 5).
+
+PICK (game-plan/boss-cards/LA1-borderland-keep.md l.149 names the heave alone as the time it lies before it
+"stands again"; the contract's "Absent while its boss runs to it ... given through the heave"): a standard
+a signature's stagger laid down (WarlordSeams.staggers, `toppled`) lies with NO `until`: no heave raises it,
+it stands again where the stand ends. To undo: the stand's end is told there. Where a wrong pick costs
+little: a reader with no `until` shows it lying, which it is.
+
+No key on a part whose maker says nothing: the clapper (the same file's other part) says no word. A Warlord
+with no standard as a body says the word on no body (clause 6).
+
+### 2. Row 4: what was run (MEASURED unless marked)
+
+- Red before the cure, 3:42 AM: tests/sim/boss/warlord-standard-stand.test.ts 6 failed of 6 ("expected
+  undefined to deeply equal { how: 'planted', since: 1 }").
+- Green after it: 6 of 6. No mutation was run beyond the red.
+- The Warlord's files and the contract's two (tests/sim/boss/warlord*, tests/sim/contract/part-stand.test.ts,
+  world-part-stand.test.ts), 3:44:40 to 3:44:58 AM: 20 files, 404 passed, 8 skipped, 3 todo.
+- The quick list, alone: tests/sim/boss, tests/sim/weapons, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/sound,
+  tests/sim/contract/part-stand.test.ts, world-part-stand.test.ts, tests/sim/integration/bed-riders.test.ts, on 6cf9121f,
+  3:45:21 to 4:08:58 AM: EXIT 0, 362 files of 362, 7,324 passed, 22 skipped, 11 todo, 1,414.01 s. Nothing ran
+  beside it on this machine but a log read each minute and the writing of this block.
+- tsc: exit 0, no error line (after the quick list). Build: npm run build EXIT 0 at 4:09:31 AM.
+- NOT RUN: npm test whole (the lead's rule of 3:36 AM MT: no owner runs it for T51), the replay on this sha,
+  Chromium, the page check.
+- STATED, not measured: the stored rides that move. The word is hashed where given, so every stored ride
+  in which the Warchief's standard has a body ends on another hash from the tick the body is made. By the
+  lines of the replay on 9d7d8858 (the main before T50) the two death rides end at ticks 12,737 and 13,059
+  and the eight others clear at tick 37,869 or later: I take the eight to reach the fight and the two not
+  to, and have not run it on this main. The replay on
+  this sha is the measure and is run after the hand-in.
+- Free disk at the hand-in: 4.7G free of 25G.
+
+### 3. The paused run on f59701bc (the lead's rulings of 1:37 and 2:47 AM MT)
+
+It is NOT the seat's whole run: the machine stood frozen from about 8:54 PM Dec 5 to 1:27 AM Dec 6, and
+after the wake my review runs of J2b's shas ran beside it in a second tree. MEASURED, from its log:
+started 8:18:51 PM Dec 5, ended 2:09:47 AM Dec 6, EXIT 1, 21,038 s by vitest's count. Test Files 4 failed,
+1,451 passed (1,455). Tests 2 failed, 23,484 passed, 8 expected fail, 123 skipped, 15 todo (23,632).
+
+The reds, every one a time limit, none in tests/sim/boss:
+
+| file | what | limit |
+| --- | --- | --- |
+| tests/capture/rates.test.ts | beforeAll timed out, then afterAll on an undefined `rules` | 10,000 ms |
+| tests/sim/integration/run-wide.test.ts | a hook timed out | 600,000 ms |
+| tests/sim/weapons/censer.real.test.ts | "the ride" | 240,000 ms |
+| tests/sim/weapons/cinder_hatchets.real.test.ts | "its replay" | 240,000 ms |
+
+Build after it: EXIT 0 at 2:10:21 AM. Replay after it, 2:10:21 to 2:45:30 AM: EXIT 0, 10 of 10 equal.
+The four red files run again ALONE: NOT YET RUN at this block's writing; they run after the replay of row 4 and come in a
+mail with both times.
+
+### 4. Slips of mine, said plainly
+
+- THE DISK. The review tree I made at 1:37 AM first checked out assets-src, and the disk stood at 2.2 GB
+  free from about 1:39 to 1:43 AM beside the paused run, under the lead's 3 GB. Cured by a sparse tree
+  (about 290 MB). No "No space left" line in the run's log (count 0).
+- A STAMP. My mail to J2b of this morning says "3:46 AM" over a clock read of 3:45:21.
+- Two older stamp slips of Dec 5 (the 4:21 PM mail; a try "at your mail" that was made just before it)
+  are STATED from my notes; I cannot show them from a log.
+- A replay stopped by my own hand: the one on e11ec351 at 6 of 10 PASS when J2b's head moved; it is no
+  result.
+
+### 5. The seat's two hands, and what I read and ran of J2b's
+
+The lead's rulings: 1:11 AM (the rows go to J2b, branch agent/boss-2b from f59701bc), 1:24 AM (one report
+file, his blocks signed J2b), 1:37 AM (J2b keeps rows 1 to 3; J2 is head of the seat, reads and runs every
+sha of his, and takes row 4; warlord.ts has one writer at a time).
+
+| his sha | what | MEASURED by J2 |
+| --- | --- | --- |
+| ea22ef44 | row 1, barrier-sides clauses 4 and 5 | 5 of 5; red by my hand change (clause 4, 0.000244140625 against the least side); tsc 0 |
+| 3bda2e3b | row 2, mouth and flown | 4 files 14 of 14; red again 10 failed of 10 with the three src files set back; tsc 0 |
+| db05b3a7 | row 3, the Skylord's part | 3 files 11 of 11; red again 4 failed, 1 passed of 5; tsc 0 |
+| e11ec351 | a beat tells its helpers' entry marks | 2 files 11 of 11; red again 5 failed, 1 passed of 6; tsc 0 |
+| 9d7d8858 | ground laid live at once; the watch owes a beat its key | 3 files 16 of 16; clause 5 red with beat.ts set back; tsc 0; replay 3:07:53 to 3:43:21 AM EXIT 0, 10 of 10 equal |
+| 8e10a27b | main 06f459f6 merged; a comment; two test lines | 6 files 27 of 27; tsc 0; the diff read |
+
+The replay on 9d7d8858 was not alone from 3:38 AM: a fetch, a checkout and one small test file ran in my
+other tree. NOT RUN by me on any sha of his: npm test, the build, the folder, the quick list (he ran the
+folder and names his own counts in his blocks).
+
+By reading: `held` holds nothing in a beat's tell or strike, so a beat's key keeps true ticks; no built
+signature lays travelling ground live at once (marksman-la5 and bombardier-la8 have a tell read by name;
+the two grounds with `told: true` do not travel).
+
+The Warlord's entry marks (the rest of row 3) are J2b's, cut over what lands of row 4: for T52.
+
 ## FOR T49, ONE sha: main c2535c66 joined; the gates from the lock; the fuse; the pose word; the whole run as it is (Dec 5, 2026, 3:40 PM MT)
 
 THE HAND-IN is the sha of the commit that carries this section (a report alone over
