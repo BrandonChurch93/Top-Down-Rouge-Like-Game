@@ -4,6 +4,121 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 46 (THE SWEPT CONE AFTER THE LEAD'S RULING: three cures, the strike that keeps the fan, films and sheets for the look; nothing wired) (Dec 6, 2026, 4:35 AM MT)
+
+The lead's ruling of 3:15 AM MT on MARKS 44 (WITH the fill; the swept edge takes the crescent's place on V1 and
+V5; three cures before it is wired; a row for the strike; owed for the look: a clip at true speed and Reduce
+Motion's three steps as stills) and his mail of 3:59 AM MT (the two request lines go to the contract builder for
+T52; "Nothing of the swept cone rides a round before my look at the clip").
+Branch `agent/world-marks-vane`, head 5431487f4 at the measure (it holds main 06f459f6 and the T51 hand-in
+78d619b5). It is NOT handed in for a round.
+
+THE THREE CURES (red 7c33e154d: 36 failed of 62; green e664ec4e4: 62 passed), sweep.ts:
+- (a) the edge runs over the PAINTED fan: it lies on the painted entering side at the tell's first frame, slides in
+  to the card's side, turns about the apex across the card's angle, and slides out to the painted far side, at one
+  speed measured at the card's reach. At 0 no fill; at the end the whole painted fan is filled.
+- (b) no single pixels at the entering side's join. Cause (STATED): the old slice ran from the apex to the grown
+  rim along the box's side and the corner's side, one line with three ends. Now a whole slice is two made sectors
+  that never change, the slice the edge stands in is two `tri`s and a `box`, and a round corner is laid whole once
+  the edge is within SWEEP.hideOf (0.6) of half the edge's breadth of the side.
+- (c) the early fill is not fainter: the wash is laid part for part as without the word and every piece of the fill
+  at the core's whole strength (tests).
+
+THE STRIKE (the lead's row; red 03da24647: 12 failed of 92; green 975b61e15: 92 passed), sweep.ts sweepStrike,
+paint.ts: a live cone that carries the word and, beside the WHOLE fan, the part its blade has crossed
+(`WorldItem.part`, middle and half angle of the live fan) wears the whole fan's wash and rim to its end, and the
+core once on the part crossed, in the crescent's place. PICK (no line of the plan says what a strike that crosses
+wears inside): the core at its whole strength, no line (the blade itself is there). With no part, a part that
+cannot be read or one that does not begin at the entering side, the strike is laid as without the word; it never
+throws.
+
+THE NAMES: the contract builder took R-SWEEP-1 and R-SWEEP-2 for T52 (his mails of 4:14, 4:16, 4:32 AM):
+DANGER_MARK_KINDS gains `sweep` and `sweep.against` behind `cone`; `WorldItem.part?: { angle, arc }`. He asked one
+row of mine alone over main: `agent/world-marks-sweep-row` e2ee8f87f1d625b468c827aca8c14fdd5a58b66b
+(tests/world/marks/footprints.test.ts alone: the two words in KINDS and with the dress words; red first 4:15 AM,
+1 failed of 6; then 7 of 7, tsc 0, on main and on a trial merge into his bc66375f). He merged it: agent/contract-t52
+5d0528bb. On this branch the same row is tied to the painter's own words (e60256432); the two meet in that one
+file at a later round and the join is mine.
+
+MEASURED on 5431487f4, alone, niced, 4:32 to 4:33 AM MT: tsc exit 0; `npx vitest run tests/world/marks
+tests/scenes/level/standins.test.ts tests/sim/cards/outside-rides.test.ts` 63 files, 1,755 passed, 8 failed, 0
+skipped. The 8 are all tests/world/marks/teeth.test.ts: the standing RED of V3's teeth (f801d4231), not built.
+NOT RUN: the whole `npm test` (ruled 3:36 AM), `npm run build`, the gate, any ride. Free disk 1.5 GB.
+
+MEASURED on the drawn stills (dev/sweep-holes.py; the tool's own constants; a figure of a tool, no test holds it):
+- on e664ec4e4, no lord, V1 and V5, computer and upright phone, shares 0/25/50/75/100 (20 stills): holes 0,
+  doubles 0.
+- on 9e34ff467, the lord at the apex, shares 0/3/97/100 (16 stills): px of the fill at share 0: 0 in all four; at
+  100: 116,108 / 132,798 / 168,780 / 193,151. Holes 0 at 0, 3 and 100. AT 97 (the far slide) the tool counts 1 or 2
+  px in each of the four, AT THE APEX: seen at 800 percent it is a bare wedge about 15 px long and 5 px wide at its
+  broad end, between the entering half of the apex's round and the far strip, under the lord's front foot. It
+  stands for the far slide (about 3 ticks of 75) until the far half of the round is laid whole. Doubles: 0 on the
+  phone; on the computer 61 to 692 px a still about the apex, where the lord's shadow lies on the fill (STATED:
+  the same stills without the lord had none).
+- the sheets' proof (dev/sweep-look-sheet.py, differ.py): 27 pairs a tell's sheet, 30 a strike's, all differ.
+
+THE LOOK'S FILES (HAND-SET: the page hands the word and the part; no builder writes them yet. The lord is main
+06f459f6's painted Castellan Vane, set with his front foot at the apex; he runs no rules):
+- four films, not committed (out/work/marks/clip/): LA1 V1 and V5, computer 1920x1080 (the closer view: the data's
+  field_zoom_start 0.75, 106.67 px to one L) and upright phone 1179x2556 (the film is 1178 wide: one column cut for
+  the coder); a picture a tick at the rules' 60 a second: 24 of the lord alone, 75 of the tell, 21 (V1) or 24 (V5)
+  of the strike, 36 of the lord alone; 885,158 / 901,511 / 1,085,751 / 1,102,384 B.
+- eight sheets in assets-src/marks/proof/ (5431487f4), each under 3,000,000 B: `Dusk Knight - swept cone tell
+  <card> <window> - WxH.png` (the tell at 0, 3, 25, 50, 75, 97, 100 of 100 at the game's size, and four closes laid
+  3 by 3) and `... strike <card> <window> ...` (today's strike over the hand-set one at its first tick, half and
+  last tick; the tell moving over the same ticks with Reduce Motion's bit, standing at the steps 0, 50, 90).
+- Tools (dev, no file of the game reads them): sweep-lay.ts layLord; sweep-hand.ts (the strike as the whole fan
+  with the part; Reduce Motion's bit); sweep-still.mjs --set look | clip, --shares, --lord; sweep-look-sheet.py;
+  sweep-holes.py.
+
+A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- "flicker or pop": at the strike's first tick the fan that stood wholly filled at the tell's end falls back to its
+  wash and fills a second time in 0.35 s, and its rim turns pale for that tick (the strike's own flash, as today).
+- "flicker or pop": between the tell's last picture and the strike's first the whole picture lies a few px off
+  (the scene's, the same today without the word: no still of the bare floor answers a strike's still px for px).
+- "visible seam or edge", small: the bare wedge at the apex in the far slide (above); and in the entering slide
+  the entering half of the apex's round is bare for about 4 ticks before it is laid whole.
+- "one thing reads as another": on the upright phone the strike's sheets are laid at half size (the weight); read
+  the films for the phone.
+- The edge's angle is not the plain share of the card's angle: each slide takes its share of the tell (at 25 of
+  100 the edge stands about 4 degrees behind a plain turn).
+- The tell's last DRAWN tick is 74 of 75: the far strip is then 0.8 crossed and the far corner bare for that one
+  picture (share 1 is the snap frame, LR274/LR167).
+
+THE CARDS THAT DECIDE (the lead: "Before you build W2, F1, A1, A6 send me one line each with the card's line"),
+game-plan/ENEMIES-lords.md, read in the tree:
+- W2 Crooked Axe, l.153 "A wedge moves left to right through the edge", l.155 "The axe toe hooks through the warned
+  outer arc": a blade crosses: SWEPT. Its cone has a hole (the outer 1.05 L to 2.5 L); sweep.ts fills a cone with no
+  hole today: a build of its own.
+- F1 Boreal Sweep, l.387 "A 0.75 L bright preview stripe turns from the start edge to the stop edge inside the
+  fan", l.389 "only the beam hurts": a beam crosses: SWEPT, and the card words its own front: a stripe 0.75 L broad.
+  PICK: the stripe in the edge's place and NO fill behind it (only the beam hurts; a fill would say the ground
+  behind it does).
+- A1 Furnace Lance's rear cone, l.476 "two reverse crescent ticks mark the delayed censer sparks behind the stop",
+  l.478 "its rear spark fan goes live within the marked cone for 0.22 s": nothing crosses it: KEEPS THE CRESCENT.
+- A6 Hung Chain's cone, l.531 "a separate crescent builds in the fan ... two [notches] the sweep", l.533 "its
+  leading head, a 13 degree wedge ..., enters the marked fan ... catches the shaft at the far edge": a blade
+  crosses, and the card's tell words a crescent. PICK: SWEPT by the lead's rule (the strike decides), the two
+  notches kept; the lead rules.
+
+LOGGED FOR MY ROWS, the elites builder's readings (no round named):
+- 3:57 AM, land 5 (agent/elites 67f0a92e): a `boltLine` tell is painted as a band about 1 L wide where the rule's
+  mark is a capsule of r 0.09 L (Crystal Hail Fan's five; the Jarl's three splinters); the fan's bands meet near
+  the Blizzard Caller and the 45 degree wedges look narrower than they are (ENEMIES-elites.md l.309, l.339). The
+  Jarl's Frost-Splinters are plain bands where l.309 says "double-notched crimson frost-ray lines". The fan's shots
+  are darts where l.341 says "crystal shard disks (0.18 L diameter each)" (a shot is not a mark of mine: STATED).
+- 4:22 AM, lands 6 to 8 (agent/elites ffa7b2e7): land 6 the Tri-Orb's Bolt line and orb as land 5's (l.407). Land 7:
+  the Huntsman's Glamour Spear-Vault prints `chevrons` and the two arrowheads are SEEN in all four windows; the
+  Ring-Volley's two pairs of Bolt lines (r 0.11 L) run into one band a side, so l.484's "44-degree open central
+  archway" looks narrower. Land 8: (a) Harmonic Cadence's aura is a round of broken pale dashes where l.552 says
+  "octagonal broken bone-gold aura"; (b) the Judgement Halberd-Cross's four `fissure` arms carry lines across them
+  where l.519 says "lengthwise faults race outward"; (c) no thread from the planted Chime-Staff to the Caller
+  (l.541 "a thin neutral bone-gold harmonic thread"): whose row it is, is not known to me (UNKNOWN; a thread
+  between two bodies is no footprint on the ground; asked of the lead).
+  The broad Bolt-line band is the row known here as the Bolt's track not wired (numbers.ts).
+
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,265 working minutes at the writing.
+
 ## MARKS 45, T51 HAND-IN: the soft edge and the cut lane's line, ONE sha over the landed main (Dec 6, 2026, 3:38 AM MT)
 
 The lead's landing mail of 3:29 AM MT (main 06f459f6, T50 landed) and his ruling of 3:36 AM MT ("NO OWNER RUNS THE
