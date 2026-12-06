@@ -4,6 +4,50 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 78: THE ROWS OF A THING OVER A MARK COPY THE HEAP THE GAME DRAWS (Dec 6, 2026; written 3:49 PM MT, clock read)
+
+Branch `agent/world-marks-over`, on MARKS 76 70f6fe8211196b58a86103357fc12c80fe772ed2; it takes MARKS 76's
+place as my one sha for the round after T53 (the lead's word of 3:38 PM MT). (MARKS 77 is the strike of a
+swept cone that keeps the tell's fill, on `agent/world-marks-sweep-strike`, not handed in yet.)
+
+- WHY: STATED by the effects' painter at 3:35 PM MT: neither `on` cut that MARKS 76 copied is the heap
+  T53's head draws (they were of 790eaac6 and bede9dc8; T53 holds src/world/effects/deadfuse.ts of a817a5af,
+  the older puff with its rim feathered, "the three cures built"). MY WORDS "the heap as built" and the THIN
+  pass of 76.3 / 77.1 in MARKS 76 WERE OF A HEAP THE GAME NO LONGER DRAWS: I named a cut by its file's
+  words without asking its maker whether it was today's. He cut anew at 3:38 PM (agent/world-effects
+  01657ca79be26f901d3c7326ca011696586dd1b7, with the packs of trial/t53 1d699623).
+- THE LEAD'S RULING, 3:38 PM MT: "an over row runs THE READ-THROUGH alone (at least 75.0, the longest run at
+  most 25.0), not the first judge of the paired edges: that judge is of a mark on a floor, and a haze over
+  the edge softens the pair by design." Quoted in the note of screens.json. The gate already runs so
+  (tools/mark-floor.mjs, checkOf: the first judge on `marked` against `bare`, the second count on each
+  `over`). STATED by the effects' painter: the first judge on his new `on` against `onBare` reads 94.97%
+  and 92.34% paired (95 wanted): not a row of the list, by the ruling.
+- RED FIRST: e95f1b9fdb29fc4e304c83b6fbcde4132c32ea8c: screens.json names the new sources and blobs.
+  MEASURED: tests/world/marks/screens.test.ts 3 failed / 1 passed (the copies not in the tree).
+- THE CURE: 16a64c750bdd9710b6e964d80273da4d83fd75e2: six copies in (the mark alone, neither, the mark
+  under the heap; computer 430 x 294, 19 pops, tick 6390; upright phone 302 x 526, 22 pops, tick 7088), the
+  eight of the older heaps out; one `over` a row. MEASURED by the script that fetched them (the raw header,
+  no pack): git hash-object of each is the blob the folder's listing gives at 01657ca7. The sheet made
+  anew (1346x1165, 1,123,849 B; 6 pairs of pictures proved to differ, the least 54,868 of 126,420 px); the
+  sheet of the older heaps is out of the tree. Seen by me whole at about six sevenths.
+  - MEASURED on this line, 3:43 to 3:45 PM MT, alone, niced: the list with tests/tools/mark-floor.test.ts,
+    158 files, 2,758 passed / 2 failed (tests/world/marks/ring-fence-wired.test.ts, the two clauses that
+    wait on the scene) / 0 skipped, 3 expected fail; tsc 0; mark-floor --check 5 pairs, 5 passed.
+  - MEASURED OVER T53'S SECOND HEAD bb6033471442e706363891b0ad43d649b8ea8364 (a merge of 16a64c75 into it,
+    clean, NOT COMMITTED, aborted after), 3:46 to 3:48 PM MT, alone, niced: the same list, 158 files, 2,771
+    passed / 0 failed / 0 skipped, 3 expected fail; tsc 0; node tools/mark-floor.mjs --check: 5 pairs, 5
+    passed, 0 faults; the second count: computer 3813 of 4618 pairs read through at 3:1, 82.6%, the longest
+    unread run 4.8%; upright phone 5361 of 6033, 88.9%, run 2.9% (the floor 75.0%, a run at most 25.0%).
+    The first judge of the two new pairs: 3.75:1 colour / 3.73:1 grey, 99.4% paired (computer); 3.49 /
+    3.46, 100.0% (upright phone). The effects' painter measured the same two counts on his side.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md kinds), on the new sheet: the haze greys the pale line where
+  it lies under it (upper arc, computer; the ring is still followed round); on the upright phone a pale
+  patch at the lower middle washes the inner ring's lower arc (one thing reads as another, small); the
+  mark is a STAND-IN of a dev page, no still of the game (does not match the approved picture: there is
+  none of a mark under a heap).
+- NOT RUN: the whole npm test; the build. UNKNOWN: a real GPU. NOT DONE: an `over` still of the game itself
+  (when the scene tells a pop; not ordered).
+
 ## MARKS 76: THE FIRST ROWS WITH A THING OVER A MARK, TWO LANDS UNDER THE DEAD FUSE'S HEAP (Dec 6, 2026; written 3:31 PM MT, clock read)
 
 Branch `agent/world-marks-over`, from MARKS 73 1630f1c01fddcaccb9109167b1236f28eebbc6ee (taken for the round
