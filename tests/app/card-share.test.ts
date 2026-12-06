@@ -11,7 +11,15 @@
 // which the plan gives every item, and without it, on the two cards of supplies):
 //   - a card whose lines hold at their full size is not set smaller;
 //   - a card set smaller holds at its share, and does not hold one step larger (the binder's own `FIT_STEP`).
-// It prints by window how many cards are set smaller and the smallest share.
+// It prints by window and Text size how many cards are set smaller and the smallest share.
+//
+// BEFORE ANY LINE IS SET SMALLER THE FOOT RULE RISES (the lead's YES of 7:07 PM MT to the pick of 7:06 PM;
+// game-plan/GAME-PLAN-text.md l.34, never smaller type before the hand gives way). MEASURED on the upright
+// phone's middle place: the card held at no share from the whole down to three tenths, for its description kept
+// the whole box of the sample's lines, its foot rule stood where the sample's stands, and the mount's line, the
+// partner's picture and the padding under it needed more than the card has; the search alone then set it at
+// about 0.22. So "hold" is judged here with the rule risen as far as it may (to the body's own end and the
+// file's own room between a body and its rule): a card that holds whole so is not set smaller.
 //
 // Nothing of the game is typed here: the items, ranks, stages and lines are the data's, the files the carried ones.
 import '../ui/fit/limit-loop';
@@ -34,7 +42,7 @@ import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { layoutFile, makeCore, toHand } from './helpers';
 
 /** The binder's door of the fitting, read by cast so that this file compiles before the door stands. */
-interface CardFit { card: string; share: number; holds(share: number): boolean }
+interface CardFit { card: string; share: number; holds(share: number, risen?: boolean): boolean }
 const door = level as unknown as {
   FIT_STEP?: number;
   handFits?(elements: LayoutElement[], ctx: BindContext, tell?: (state: State, card: HandCard) => CardTold): CardFit[];
@@ -46,6 +54,8 @@ const MOMENTS = ['hand_standard', 'hand_pick_hold', 'hand_pick_banish', 'hand_to
 const SUPPLIES_MOMENT = 'hand_fallback_only';
 /** The whole of a line's size. */
 const WHOLE = 1;
+/** A share judged with the foot rule risen as far as it may. */
+const RISEN = true;
 /** The time each of the walks below may take, in ms: each lays every card in every place of every moment, and the first rides the real loop to its hand. */
 const WALK_MS = RIDES_LOOP_MS;
 
@@ -112,7 +122,7 @@ describe('where a card\'s lines are set smaller, they are set at the largest sha
     it(`${family} at ${scale}: every card in every place of every moment, with each line of the mount and with none`, () => {
       const step = door.FIT_STEP!;
       const found: string[] = [];
-      const tally = (smaller[family] ??= { cards: 0, of: 0, least: WHOLE, which: '' });
+      const tally = (smaller[`${family} at ${scale}`] ??= { cards: 0, of: 0, least: WHOLE, which: '' });
       let seen = 0;
       /** A hand laid on a moment's file, each of its cards judged. */
       const walk = (moment: string, hand: HandCard[], told: CardTold): void => {
@@ -128,15 +138,16 @@ describe('where a card\'s lines are set smaller, they are set at the largest sha
             seen += 1;
             tally.of += 1;
             const where = `${moment} place ${place + WHOLE} ${c.item ?? c.kind} rank ${c.rank}${told.mount === null ? '' : ` with the mount's stage ${told.mount.stage}`}`;
-            if (fit.holds(WHOLE)) {
-              if (fit.share !== WHOLE) found.push(`${where}: its lines hold whole and are set at ${fit.share.toFixed(3)}`);
+            // The count printed is of the cards as bound: every one whose lines are set under their whole size.
+            if (fit.share < WHOLE) tally.cards += 1;
+            if (fit.share < tally.least) { tally.least = fit.share; tally.which = where; }
+            if (fit.holds(WHOLE, RISEN)) {
+              if (fit.share !== WHOLE) found.push(`${where}: its lines hold whole (the foot rule risen where they need it) and are set at ${fit.share.toFixed(3)}`);
               return;
             }
-            tally.cards += 1;
-            if (fit.share < tally.least) { tally.least = fit.share; tally.which = `${where} at Text size ${scale}`; }
             if (!(fit.share < WHOLE)) found.push(`${where}: its lines do not hold whole and are set at ${fit.share}`);
-            else if (!fit.holds(fit.share)) found.push(`${where}: its lines do not hold at the share they are set at, ${fit.share.toFixed(3)}`);
-            else if (fit.holds(Math.min(WHOLE, fit.share + step))) found.push(`${where}: set at ${fit.share.toFixed(3)}, and they hold a step larger (${Math.min(WHOLE, fit.share + step).toFixed(3)})`);
+            else if (!fit.holds(fit.share, RISEN)) found.push(`${where}: its lines do not hold at the share they are set at, ${fit.share.toFixed(3)}`);
+            else if (fit.holds(Math.min(WHOLE, fit.share + step), RISEN)) found.push(`${where}: set at ${fit.share.toFixed(3)}, and they hold a step larger (${Math.min(WHOLE, fit.share + step).toFixed(3)})`);
           });
       };
       for (const moment of MOMENTS) for (const c of every) for (const told of tellings(c)) walk(moment, [c, c, c], told);
@@ -150,8 +161,8 @@ describe('where a card\'s lines are set smaller, they are set at the largest sha
   }
 
   afterAll(() => {
-    for (const [family, t] of Object.entries(smaller)) {
-      console.log(`card-share: ${family}: ${t.cards} of ${t.of} cards laid are set smaller; the smallest share ${t.least.toFixed(3)}${t.which === '' ? '' : ` (${t.which})`}`);
+    for (const [where, t] of Object.entries(smaller)) {
+      console.log(`card-share: ${where}: ${t.cards} of ${t.of} cards laid are set smaller; the smallest share ${t.least.toFixed(3)}${t.which === '' ? '' : ` (${t.which})`}`);
     }
   });
 });

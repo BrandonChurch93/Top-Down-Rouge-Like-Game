@@ -75,7 +75,7 @@ const HALVES = 2;
  * set at, and whether the lines would hold in the card's room at another share. A door for the tests and the
  * measures (`handFits`); the page reads it nowhere.
  */
-export interface CardFit { card: string; share: number; holds(share: number): boolean }
+export interface CardFit { card: string; share: number; /** `risen`: with the foot rule come up as far as it may. */ holds(share: number, risen?: boolean): boolean }
 
 /**
  * What the hand's file tells of a card's form, from any card of it that carries the thing: the height of one
@@ -153,8 +153,11 @@ interface Lower { lines: LayoutElement[]; rule: number | undefined; foot: { box:
  * that ends lower; the foot is its pictures, then its words, set as the sample sets them (from the left on
  * the phones, one centred group on the iPad and the computer: research/round7/compose/look/level_up/RULES.md
  * l.95, P2C-56 (b)), so the words never stand on a picture.
+ * `rise` is how far the foot rule may come up from where the sample's stands, into the room the body leaves
+ * empty: never higher than the body's own end and the file's own room between a body and its rule. With none
+ * the rule stands where the sample's stands, or under a body that ends lower.
  */
-function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: Line[], partner: Line | null, mount: Line | null, form: CardForm, share: number): Lower {
+function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: Line[], partner: Line | null, mount: Line | null, form: CardForm, share: number, rise = 0): Lower {
   const slots = [...p.body].sort((a, b) => (a.box?.[Y] ?? 0) - (b.box?.[Y] ?? 0));
   const first = boxOf(slots[0]);
   const made: LayoutElement[] = [];
@@ -174,7 +177,10 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
       const takes = linesIn(wide(line, form.drawn(copy, size)), width, may);
       // A description that stands alone has the whole room of the sample's lines, and every line it may take.
       const alone = isDesc && lines.length === 1;
-      const h = alone ? Math.max(lineH * takes, sampleEnd - top) : lineH * takes;
+      // Risen, it gives up the room of the sample's lines its own words do not fill (as the face measures them
+      // where its widths have come, else as the stand-in face tells), and no more of it than the rise.
+      const own = !alone || rise <= 0 ? 0 : Math.max(lineH * takes, form.need({ ...copy, box: [x, y, width, lineH * takes], lines: may, size, text: undefined, text_key: line.key, vars: line.vars })?.height ?? 0);
+      const h = alone ? Math.max(lineH * takes, sampleEnd - top - rise, own) : lineH * takes;
       copy.box = [x, y, width, h];
       copy.lines = alone ? may : takes;
       if (copy.size !== undefined) copy.size = size;
@@ -196,7 +202,7 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
   const rule = boxOf(p['footRule']);
   // The partner line takes the first foot's place where the sample's card held another line over it.
   const firstTop = Math.min(...p.feet.map((el) => el.box?.[Y] ?? Infinity));
-  if (rule !== undefined) out.rule = under && made.length > 0 ? Math.max(rule[Y], bodyEnd + form.ruleGap) : rule[Y];
+  if (rule !== undefined) out.rule = under && made.length > 0 ? Math.max(rule[Y] - rise, bodyEnd + form.ruleGap) : rule[Y];
   const top = out.rule === undefined || rule === undefined ? Math.max(firstTop, under ? bodyEnd : firstTop) : out.rule + (firstTop - rule[Y]) * share;
   const [areaX, , areaW] = rule ?? footBox;
   // The mount's line stands first, as the file's card that holds both lines has them (the stage's line, then the
@@ -501,7 +507,7 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   }
   if (seen !== undefined && asFiled !== undefined) {
     const parts = cardParts(asFiled);
-    seen.push({ card: card.name, share, holds: (at) => !over(layLower(asFiled, parts, lines, partner, mount, form, at)) });
+    seen.push({ card: card.name, share, holds: (at, risen = false) => !over(layLower(asFiled, parts, lines, partner, mount, form, at, risen ? Infinity : 0)) });
   }
   card.children = [...kids(card).filter((k) => !p.body.includes(k) && !p.pictures.includes(k)), ...lower.lines];
   const foot = lower.foot === null ? undefined : p.feet.find((el) => el.text_key?.startsWith('run.card.partner_'));
