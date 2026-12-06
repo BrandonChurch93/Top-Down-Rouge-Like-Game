@@ -760,6 +760,27 @@ export function clearSteer(state: State, x: number, y: number): readonly [number
   return best;
 }
 
+/**
+ * The way to the nearest gem the knight can reach, a steer of length 1 (the gatherer's, EveryTickRider): of
+ * the gems on the ground, inside the wall of a ring that holds him, the one nearest him; null where there
+ * is none or he stands on it.
+ * A rider's reckoning and no rule: it reads the state and writes nothing.
+ */
+function gemWay(state: State): readonly [number, number] | null {
+  const p = state.rider.pos;
+  const wall = wallOf(state);
+  let best: readonly [number, number] | null = null;
+  let least = Number.POSITIVE_INFINITY;
+  for (const gem of state.field.gems) {
+    if (wall !== null && hypot(gem.pos.x - wall.x, gem.pos.y - wall.y) > Math.max(0, wall.r - BODY_L)) continue;
+    const dx = gem.pos.x - p.x;
+    const dy = gem.pos.y - p.y;
+    const d = hypot(dx, dy);
+    if (d > 0 && d < least) { least = d; best = [dx / d, dy / d]; }
+  }
+  return best;
+}
+
 /** The legs of the scripted steering: the eight ways of the compass, each ridden for LEG_S seconds, then the next. */
 const DIAGONAL = Math.round(STEER_GRID * Math.SQRT1_2);
 const LEGS: readonly (readonly [number, number])[] = [
@@ -796,7 +817,15 @@ export class EveryTickRider implements BedRider {
   private readonly stream: Stream;
   private heading = 0;
 
-  constructor(seed: number) {
+  /**
+   * `gathers` (the lead's ruling of Dec 6, 2026, 3:36 AM MT: "one more rider of the bed, the kiter who turns
+   * to the nearest gem when no body stands within lookOf, used by the ONE named ride alone"): false, the
+   * bed's kiter as he always rode, who seeks no gem and takes what he rides over; true, the gatherer, who
+   * rides to the nearest gem he can reach, at full tilt, while no body stands within his look, and is the
+   * kiter again while one does. The draws of his stream are the same in both, so a kiter rides as before
+   * the word, and a gatherer with no gem on the ground rides as the kiter.
+   */
+  constructor(seed: number, private readonly gathers = false) {
     this.stream = new Stream(seed, 'bed.rider');
   }
 
@@ -808,6 +837,8 @@ export class EveryTickRider implements BedRider {
     let tilt = this.stream.next();
     let x = cos(this.heading);
     let y = sin(this.heading);
+    // The kiter's wanted way is his drawn heading; the gatherer's, where a gem lies, is to the nearest one.
+    const gem = this.gathers ? gemWay(state) : null;
     // Away from every body within a look (lookOf: a quarter of the view's narrower side), the nearer the stronger.
     const near = lookOf(state);
     let awayX = 0;
@@ -827,6 +858,10 @@ export class EveryTickRider implements BedRider {
       const n = hypot(x, y);
       x /= n;
       y /= n;
+      tilt = 1;
+    } else if (gem !== null) {
+      // No body within his look: the gatherer rides to the gem at full tilt.
+      [x, y] = gem;
       tilt = 1;
     }
     // Round a solid that stands in the way, and out of a pocket between a solid and a ring's wall.

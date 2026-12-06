@@ -1383,3 +1383,33 @@ What the cure costs, said plainly: the one ride of the bed that ended by a Clear
 
 A weapon's shape says when it is a show (2:53 AM MT, Dec 6; the lead's rulings of 2:10 and 2:34 AM MT): `WeaponShape.show?: true` in `src/sim/contract/types.ts`, the guard `shapeShowStrays(was, now)` in `src/sim/contract/shapes.ts`, a row of `stateFaults` in `tests/sim/integration/bed.ts` (the watch keeps a copy of the last tick's shapes), and the scene's one sentence in `src/contracts/world.ts` at the item's `shape`. Red first (`b1de1b84`, 5 of 7). No module fills the word yet, so no ride moves by this rev; the rev of the weapons that fills it moves every end hash of a ride that lays a show (the word is hashed with its shape, rule 9).
 
+
+The bed's one ride that ends by a Clear, and the gatherer (4:11 AM MT, Dec 6; the lead's order of 3:04 AM MT, "the bed must not lose its one ride that ends by a Clear without a test noticing ... if none of twenty seeds clears, stop and mail me the table", and his ruling of 3:36 AM MT on the cause and the pick): `tests/sim/integration/run-clear.test.ts` names the ride (the gatherer, seed 20261204, the wide window under the composed block, the data's own start: CLEAR at tick 50573, 50,713 calls, both bosses killed, fights 18180 to 24571 and 42751 to 50501, 1371 kills, 19 hits, lowest health 21 of 100, no revive, 7 hands, hash 98ec6bbc6ebb272a), and `tests/sim/integration/bed-gather.test.ts` holds the gatherer's clauses (8 tests). The gatherer is `new EveryTickRider(seed, true)`: the kiter, who rides to the nearest gem he can reach at full tilt while no body stands within `lookOf`, and is the kiter while one does; his stream's draws are the kiter's, so every other ride of the bed is as it was. The rules and the data are not touched. Red first: `14811094` (9 red of 27, tsc 2 lines).
+
+MEASURED, twenty seeds each on the wide window (18 x 10.125 L at the data's start 0.75, the look 2.53125 L; the cap 72,000 calls), by a probe of mine that is not committed (the kiter 3:07:37 to 3:19:50 AM on a scratch join of `03962d7b` and `trial/t50`; the gatherer 3:46:10 to 4:01:27 AM on `61c11396` with the gatherer laid in, two processes side by side; bed faults 0 in every ride of the gatherer):
+
+| seed | the kiter | the gatherer |
+|---|---|---|
+| 20261202 | death at 35069 calls, 1 boss, 425 kills | death at 40067 calls, 1 boss, 1736 kills |
+| 20261203 | death at 21694 calls, 0 bosses, 655 kills | death at 44132 calls, 1 boss, 1473 kills |
+| 20261204 | death at 53365 calls, 1 boss, 1461 kills | CLEAR at 50713 calls, 2 bosses, 1371 kills |
+| 20261205 | death at 31746 calls, 1 boss, 533 kills | death at 42572 calls, 1 boss, 1710 kills |
+| 20261206 | capped at 72000 calls, 0 bosses, 13 kills | capped at 72000 calls, 0 bosses, 57 kills |
+| 20261207 | capped at 72000 calls, 0 bosses, 92 kills | death at 38974 calls, 0 bosses, 71 kills |
+| 20261208 | capped at 72000 calls, 0 bosses, 26 kills | capped at 72000 calls, 0 bosses, 16 kills |
+| 20261209 | capped at 72000 calls, 0 bosses, 27 kills | capped at 72000 calls, 0 bosses, 15 kills |
+| 20261210 | death at 50884 calls, 1 boss, 395 kills | CLEAR at 58508 calls, 2 bosses, 977 kills |
+| 20261211 | capped at 72000 calls, 0 bosses, 21 kills | capped at 72000 calls, 0 bosses, 31 kills |
+| 20261212 | death at 63562 calls, 0 bosses, 42 kills | death at 47535 calls, 1 boss, 1313 kills |
+| 20261213 | death at 37246 calls, 0 bosses, 217 kills | death at 53882 calls, 1 boss, 865 kills |
+| 20261214 | death at 28931 calls, 1 boss, 168 kills | death at 52370 calls, 1 boss, 568 kills |
+| 20261215 | capped at 72000 calls, 0 bosses, 14 kills | capped at 72000 calls, 0 bosses, 39 kills |
+| 20261216 | capped at 72000 calls, 0 bosses, 56 kills | death at 62441 calls, 1 boss, 809 kills |
+| 20261217 | capped at 72000 calls, 1 boss, 296 kills | capped at 72000 calls, 1 boss, 615 kills |
+| 20261218 | death at 56328 calls, 1 boss, 410 kills | death at 60518 calls, 1 boss, 448 kills |
+| 20261219 | death at 37523 calls, 0 bosses, 121 kills | capped at 72000 calls, 0 bosses, 215 kills |
+| 20261220 | capped at 72000 calls, 0 bosses, 13 kills | capped at 72000 calls, 0 bosses, 39 kills |
+| 20261221 | death at 42083 calls, 1 boss, 820 kills | death at 42408 calls, 1 boss, 1452 kills |
+| in all | CLEAR 0, death 11, capped 9 | CLEAR 2, death 10, capped 8 |
+
+THE CAUSE, as read (STATED until a test holds a figure of it): it is the rider's look and not the view. On the same start and the same view the kiter with the OLD look (a quarter of the width, 4.5 L) rode five seeds to 1 Clear (20261202, 54,899 calls), 4 deaths and no cap. The kiter seeks no gem: in a capped ride (20261206) he comes to the first giant at tick 18180 with experience 8 and one hand, 6 gems taken of 99, and then circles him for fifteen minutes (103 openings, 1,213.9 damage in the whole ride, 7 hits taken, bed faults 0). With the old look the same weak rides died in the ring; the shorter look turns him later, he is hit less, and a death became a cap, while the one strong ride lost its Clear to a death. That a rider who earns no hand can circle a giant without end is the plan's own choice (`game-plan/ENEMIES-bosses.md` l.1256, D10 "No boss timer and no slow-kill"); no fault of the rules at 0.75 was found. A look shaped as the screen (4.5 L sideways, 2.53 L up and down) was tried on ten seeds and is no cure (0 Clear, 6 deaths, 4 capped), so it is dropped. NOT MEASURED: the narrow look at a start of 1.00.
