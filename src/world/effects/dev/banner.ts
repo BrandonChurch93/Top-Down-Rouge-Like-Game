@@ -26,7 +26,6 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/worl
 import { settingWord } from '../../../data/index';
 import { CUE, NEUTRAL, paintNumbers } from '../../marks/numbers';
 import { widths } from '../../marks/paint';
-import { BONE as GAME_BONE } from '../banner';
 import { PENNANT as GAME_PENNANT, iconSizeL, pulseOf, type PennantFacts } from '../status';
 
 const TURN = Math.PI * 2;
@@ -249,7 +248,7 @@ export type PennantWords = { readonly [K in keyof typeof GAME_PENNANT]: number }
 const UNTARGETABLE = 8;
 export function pennantWith(words: PennantWords, facts: PennantFacts): WorldPainter {
   const p = words;
-  const cloth0 = mix(GAME_BONE, BONE_WHITE, p.clothPale);
+  const cloth0 = mix(BONE_WHITE, GOLD, p.clothGold);
   const staff = mix(NEUTRAL.outer, BONE_WHITE, p.staffLight);
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0)) return;

@@ -878,7 +878,9 @@ def write_part(folder, part, px, frames, index, with_edge, pick, more=()):
         src = own[0] if own else AURA_SHEET                 # a piece of the aura comes from the rings' sheet; a frost frame names its take
         out.append(dict(name=name, file=file, anchor=anchor, **{'from': src}))
         marks[f'{rel}/{file}'] = dict(original=f'{rel}/{src}', sha256=sha(os.path.join(folder, src)))
-    manifest = dict(part=part, pack='common', size=dict(px=round(px, 2), L=1, pick=pick), frames=out)
+    # THE CLOSER CUT (the lead's order of Dec 6, 2026, 1:53 AM MT; the packer's word, pipeline/art/PACK.md): both parts
+    # are cut at the pack's size over the start of the level's view, named and never typed.
+    manifest = dict(part=part, pack='common', size=dict(px=round(px, 2), L=1, closer='field_zoom_start', pick=pick), frames=out)
     json.dump(manifest, open(os.path.join(folder, 'part.json'), 'w'), indent=2)
     json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each key: the tool\'s untouched sheet it was cut from, that sheet\'s sha256, its box on the sheet and how much it was scaled.', keys=index), open(os.path.join(folder, 'keys', 'index.json'), 'w'), indent=1)
     json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Every made picture with the tool\'s untouched file it comes from.', files=marks), open(os.path.join(folder, 'marks.json'), 'w'), indent=1)

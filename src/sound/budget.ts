@@ -130,6 +130,13 @@ const GROUP_COLUMN = 'group';
 /** The list's group of the knight and his mount, and of the ambience. */
 const MOUNT_GROUP = 'M';
 const AMBIENCE_GROUP = 'A';
+/** The column of a row's name, and the plan's words for the many gems that arrive at once (l.170: "a flood of gems is one sound"). */
+const NAME_COLUMN = 'name';
+// PICK (l.170 names "a flood of gems" and no row of the list; the list has one row for it, "A flood of gems
+// arrives at once", game-plan/sound/cues.tsv l.1181, and its lines of the pairing are a horn's, a boss's death and
+// a level cleared, which other rows share): the flood is the row whose name holds the plan's own words, in any
+// case of letters, and is told by no id. To undo: the line of `flood` in factsOf.
+const FLOOD_WORDS = 'flood of gems';
 /** The kind an experience gem is collected as (src/sim/contract/events.ts, pickupCollected; src/sound/signals.ts). */
 const GEM_KIND = 'gem';
 /** The trigger of a gem that is large or merged: only a gem has a size. */
@@ -151,6 +158,8 @@ export interface CueFacts {
   gem: boolean;
   /** True for a mount effect (l.170). */
   mount: boolean;
+  /** True for the flood of gems (l.170). */
+  flood: boolean;
 }
 
 const cueRows = soundCues as Readonly<Record<string, Record<string, string | number | null> | undefined>>;
@@ -164,7 +173,7 @@ const eventsOf = (cue: string): (string | undefined)[] => (pairing[cue] ?? []).m
  *
  * A HIT ROW (l.166) is a cue a line of which is told from a hit on an enemy. THE HURT SOUND is a cue a line of
  * which is told from a hit on the knight; it stands in the first group whatever its group of the list. A GEM TICK is
- * a cue of a collected gem. A MOUNT EFFECT is a cue of the list's group of the knight and his mount that is played
+ * a cue of a collected gem. THE FLOOD is the row the list names a flood of gems. A MOUNT EFFECT is a cue of the list's group of the knight and his mount that is played
  * once and is not the hurt sound. AN EFFECT VOICE is every voice but the music's and an ambience loop's ("beside
  * the music and one ambience bed", l.164).
  */
@@ -189,6 +198,7 @@ export function factsOf(cue: string): CueFacts {
     hurt,
     gem: (pairing[cue] ?? []).some((pair) => pair.trigger === GEM_SIZE_TRIGGER || (pair.trigger === 'pickupCollected' && pair.key === GEM_KIND)),
     mount: letter === MOUNT_GROUP && !isLoop(cue) && !hurt,
+    flood: !music && String(cueRows[cue]?.[NAME_COLUMN] ?? '').toLowerCase().includes(FLOOD_WORDS),
   };
   known.set(cue, facts);
   return facts;

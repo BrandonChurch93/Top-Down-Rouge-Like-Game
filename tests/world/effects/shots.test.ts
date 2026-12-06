@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import { PACK, installEffects } from '../../../src/world/effects/index';
-import { PAINTED, QUARREL, SHOTS_KEPT, roundShot, shotFactsOf, shotPainter } from '../../../src/world/effects/shots';
+import { PAINTED, QUARREL, roundShot, shotPainter } from '../../../src/world/effects/shots';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { paintNumbers } from '../../../src/world/marks/numbers';
 
@@ -122,23 +122,27 @@ describe('an enemy\'s shot in the game', () => {
   });
 });
 
-describe('the way of a shot, read from the item of today', () => {
-  it('is the line from the place it was to its head', () => {
-    const seen = new Map();
-    expect(shotFactsOf(shot(), RELEASE + 5, seen)!.way).toBeCloseTo(WAY, 12);
-    const back = shot({ id: 10, x2: AT.x + STEP, y2: AT.y });
-    expect(Math.abs(shotFactsOf(back, RELEASE + 5, seen)!.way)).toBeCloseTo(Math.PI, 12);
+describe('the way of a shot, read from the scene\'s item (src/contracts/world.ts, `from` and `flown`: with them `angle` says the missile\'s way)', () => {
+  it('is the scene\'s own word where the scene has seen the missile, also where its two places meet (a picture at the very start of a tick) and for a painter that never drew it before: no pop to a round (RED before the build: the painter kept the way itself and a fresh one drew a round)', () => {
+    const other = WAY + 1;
+    const { sink, parts } = sinkOf(RELEASE + 6);
+    shotPainter(none)(shot({ x2: AT.x, y2: AT.y, angle: other, from: { x: AT.x - 1, y: AT.y - 1 }, flown: 1 }), sink);
+    expect(tris(parts).length).toBeGreaterThan(0);
+    for (const p of tris(parts)) expect(p.rot).toBeCloseTo(other, 12);
+    // and the scene's word is read before the item's two places: a way the places do not give
+    const b = sinkOf(RELEASE + 6.5);
+    shotPainter(none)(shot({ angle: other, from: { x: AT.x - 1, y: AT.y - 1 }, flown: 1 }), b.sink);
+    for (const p of tris(b.parts)) expect(p.rot).toBeCloseTo(other, 12);
   });
 
-  it('is kept where the two places meet (a picture at the very start of a tick): the arrow does not pop to a round', () => {
-    const painter = shotPainter(none);
-    const a = sinkOf(RELEASE + 5.5);
-    painter(shot(), a.sink);
-    // the next tick's first picture: the head on the place it was
-    const b = sinkOf(RELEASE + 6);
-    painter(shot({ x: AT.x + 1, y: AT.y + 1, x2: AT.x + 1, y2: AT.y + 1 }), b.sink);
-    expect(tris(b.parts).length).toBe(tris(a.parts).length);
-    for (const p of tris(b.parts)) expect(p.rot).toBeCloseTo(WAY, 12);
+  it('is the line from the place it was to its head on an item the scene has seen at no tick (no `from`, no `flown`: a state shown by hand)', () => {
+    const a = sinkOf(RELEASE + 5);
+    shotPainter(none)(shot(), a.sink);
+    expect(tris(a.parts).length).toBeGreaterThan(0);
+    for (const p of tris(a.parts)) expect(p.rot).toBeCloseTo(WAY, 12);
+    const b = sinkOf(RELEASE + 5);
+    shotPainter(none)(shot({ id: 10, x2: AT.x + STEP, y2: AT.y }), b.sink);
+    for (const p of tris(b.parts)) expect(Math.abs(p.rot)).toBeCloseTo(Math.PI, 12);
   });
 
   it('is not told for a shot never seen with a way: it is drawn round, the collision disk itself with the two lines as its edge, lifted, over its shadow', () => {
@@ -161,37 +165,31 @@ describe('the way of a shot, read from the item of today', () => {
     expect(again.parts).toEqual(parts);
   });
 
-  it('is not carried over to another shot of the same id (another release)', () => {
+  it('keeps nothing between two pictures: the same painter, after a shot with a way, draws round a shot with no way and no word of the scene (RED before the build: it remembered the way by the shot\'s id)', () => {
     const painter = shotPainter(none);
     painter(shot(), sinkOf(RELEASE + 5.5).sink);
-    const b = sinkOf(RELEASE + 400);
-    painter(shot({ liveAt: RELEASE + 400, x2: AT.x, y2: AT.y }), b.sink);
+    const b = sinkOf(RELEASE + 6);
+    painter(shot({ x2: AT.x, y2: AT.y }), b.sink);
     expect(tris(b.parts)).toEqual([]);
   });
 
-  it('remembers no more than SHOTS_KEPT shots, the oldest dropped first', () => {
-    const seen = new Map();
-    for (let id = 0; id <= SHOTS_KEPT; id++) shotFactsOf(shot({ id }), RELEASE + 5, seen);
-    expect(seen.size).toBe(SHOTS_KEPT);
-    const meet = { x2: AT.x, y2: AT.y };
-    expect(shotFactsOf(shot({ id: 0, ...meet }), RELEASE + 6, seen)).toBeNull();
-    expect(shotFactsOf(shot({ id: SHOTS_KEPT, ...meet }), RELEASE + 6, seen)!.way).toBeCloseTo(WAY, 12);
+  it('has no memory in its file: no map, and neither of the two names of the memory it had (RED before the build)', () => {
+    const source = readFileSync(fileURLToPath(new URL('../../../src/world/effects/shots.ts', import.meta.url)), 'utf8');
+    expect(source).not.toMatch(/new Map|SHOTS_KEPT|shotFactsOf/);
   });
 });
 
 describe('the tail of a shot', () => {
-  it('is never longer than the flight for a shot seen from its release, and grows to the plan\'s length', () => {
-    const painter = shotPainter(none);
+  it('is as long as the scene\'s `flown` and never longer, up to the plan\'s length, from a fresh painter at every picture and however late the shot is first drawn (RED before the build: a shot first drawn late was given its whole tail)', () => {
     const most = settingNumber('shot_tail_len_L');
     const from = { x: AT.x, y: AT.y };
     let before = -1;
-    // the first tick: the place it was is the bowman's; then a step a tick, the place it was following the head
     for (let tick = 0; tick < 12; tick++) {
       const flown = STEP * (tick + 0.5);
       const head = { x: from.x + Math.cos(WAY) * flown, y: from.y + Math.sin(WAY) * flown };
       const was = { x: from.x + Math.cos(WAY) * STEP * tick, y: from.y + Math.sin(WAY) * STEP * tick };
-      const s = sinkOf(RELEASE + tick + 0.5);
-      painter(shot({ x: head.x, y: head.y, x2: was.x, y2: was.y }), s.sink);
+      const s = sinkOf(RELEASE + 30 + tick + 0.5);
+      shotPainter(none)(shot({ x: head.x, y: head.y, x2: was.x, y2: was.y, angle: WAY, from, flown }), s.sink);
       const len = tailLen(s.parts);
       expect(len).toBeLessThanOrEqual(flown + 1e-9);
       expect(len).toBeCloseTo(Math.min(most, flown), 9);
@@ -201,7 +199,7 @@ describe('the tail of a shot', () => {
     expect(before).toBeCloseTo(most, 9);
   });
 
-  it('is whole for a shot first seen later than its first two ticks; it is the palette\'s core, fading to nothing, with no rim', () => {
+  it('is whole on an item with no `flown` (a state shown by hand); it is the palette\'s core, fading to nothing, with no rim', () => {
     const { sink, parts } = sinkOf(RELEASE + 30);
     shotPainter(none)(shot(), sink);
     const t = tail(parts);

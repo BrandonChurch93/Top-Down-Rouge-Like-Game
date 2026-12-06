@@ -135,8 +135,17 @@ describe('no rule of a lord raises a barrier with a side under its card\'s state
   it('1. the census: one call that raises (frame.ts, standProp), one card that stands a solid prop (vane.ts)', () => {
     // The one ask of the field to raise a barrier.
     expect(census(/field\.raise\b/g)).toEqual({ 'frame.ts': 1 });
-    // No barrier is written past the field.
-    expect(census(/field\.barriers\b|class:\s*'barrier'|raiseBarrier/g)).toEqual({});
+    // No barrier is made past the field.
+    expect(census(/class:\s*'barrier'|raiseBarrier/g)).toEqual({});
+    // The field's list is read on one line alone, the frame's hold of a held lord (frame.ts, holdProps; the
+    // lead's yes of Dec 6, 2026, 12:26 AM MT): it finds the barrier a prop of his was laid as, by the id the
+    // raise gave, his owner's word and his own body, and makes none; the one word it writes is the `until`,
+    // by the one tick his clock is held, so no side of a barrier is written there.
+    expect(census(/field\.barriers\b/g)).toEqual({ 'frame.ts': 1 });
+    expect(code('frame.ts').filter((line) => /field\.barriers\b/.test(line)).map((line) => line.trim())).toEqual([
+      "const standing = state.field.barriers?.find((b) => b.id === prop.barrier && b.owner === 'boss' && b.ownerId === body.id);",
+    ]);
+    expect(code('frame.ts').filter((line) => /\bstanding\b/.test(line) && !/const standing =/.test(line)).map((line) => line.trim())).toEqual(['if (standing !== undefined) standing.until += 1;']);
     // The one caller of standProp beside its own line.
     expect(census(/(?<!function )\bstandProp\(/g)).toEqual({ 'vane.ts': 1 });
     // A prop's `solid` is said plainly, true or false, so that this census can read it: no other word. The

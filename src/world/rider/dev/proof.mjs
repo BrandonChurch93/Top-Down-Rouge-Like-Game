@@ -51,6 +51,12 @@
 //     --revive <step> ... --near <L>               who stands within <L> of him by the rules on each picture, into revive.json
 //     --floor <step> [--place "dx,dy;dx,dy" --after 30]   no still: the field at <step>; with --place his picture alone on those pieces of it, plain and with the aura
 //     --floor ... --place ... --gallop          each piece once more with his item made to say the whole riding speed by the page's hand (gallop-<i>.png)
+//     --floor ... --place ... --ways            each piece six times more, at the gallop by the page's hand, riding up, down and the four aslant, with the
+//                                               blade on the ground along the way, and the blade alone (level.ts, `pose`, `way`); for assets-src/rider/lance-turn-sheet.py
+//     --floor ... --place ... --sides           each piece twice more, at the gallop by the page's hand, looking right and looking left (level.ts, `pose`):
+//                                               right-<i>.png, left-<i>.png: HIS TWO PAINTED SIDES on one piece of the floor
+//     --zoom <row>                              with any of the others: MY OWN RIDE WHOSE FIELD STARTS AT THAT ZOOM (a row of the setting
+//                                               `field_zoom_start_choices`; the start's own `fieldZoomStart`, kit/addenda/032): the closer view
 //     --floor ... --gold "name=key:value,key:value;name=..."   THE GOLD AFTER A RISE ON A SHEET (BUILD-43, 5; level.ts, `gold`): beside each picture
 //                                               of the game's look, the same moment with each of those (gold-<name>-<i>.png). A key is a lever of
 //                                               rig.json's `look`, or `ring` (1: the ring by the page's hand in his own item) or `across` (the
@@ -101,6 +107,8 @@ const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
 // --gold "name=key:value,...;...": the looks of a sheet of the gold after a rise (level.ts, `gold`), by name
+// --ways: the six ways of the sheet of the lance that turns, by the steering's sides (the field's y grows down the screen)
+const WAYS = [['up', 0, -1], ['up-right', 1, -1], ['down-right', 1, 1], ['down', 0, 1], ['down-left', -1, 1], ['up-left', -1, -1]];
 const gilts = typeof a.gold !== 'string' ? [] : a.gold.split(';').map((one) => {
   const [name, pairs] = one.split('=');
   const how = { look: {} };
@@ -113,7 +121,7 @@ const gilts = typeof a.gold !== 'string' ? [] : a.gold.split(';').map((one) => {
   return [name, how];
 });
 const capeLook = a.cape === 'bare' ? 'bare' : 'edged';
-const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : '', a.frost === undefined ? '' : `frost=${Number(a.frost)}`].filter(Boolean).join('&');
+const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : '', a.frost === undefined ? '' : `frost=${Number(a.frost)}`, a.zoom === undefined ? '' : `zoom=${Number(a.zoom)}`].filter(Boolean).join('&');
 const LEVEL = `/src/world/rider/dev/level.html${asked ? `?${asked}` : ''}`;
 
 const server = await createServer({
@@ -516,6 +524,30 @@ try {
             await page.evaluate(() => window.riderLevel.gallop(true));
             (fact.gallop ??= []).push(await shot(`gallop-${i}`));
             await page.evaluate(() => window.riderLevel.gallop(false));
+          }
+          // --sides: the same piece at the gallop, looking right and looking left by the page's hand (level.ts, `pose`)
+          if (a.sides) {
+            for (const [word, facing] of [['right', 1], ['left', -1]]) {
+              await page.evaluate((f) => window.riderLevel.pose('gallop', f), facing);
+              (fact[word] ??= []).push(await shot(`${word}-${i}`));
+            }
+            await page.evaluate(() => window.riderLevel.pose(null, null));
+          }
+          // --ways: the same piece at the gallop riding up, down and the four aslant by the page's hand (level.ts, `pose`,
+          // `way`): his picture on the side the way has (up and down: looking right) with the blade on the ground along the
+          // way (way-<word>-<i>), then the blade alone, his picture laid off the view (blade-<word>-<i>)
+          if (a.ways) {
+            for (const [word, sx, sy] of WAYS) {
+              const facing = sx < 0 ? -1 : 1, angle = Math.atan2(sy, sx);
+              await page.evaluate(([f, w, x, y]) => { window.riderLevel.pose('gallop', f); window.riderLevel.way(w, x, y); }, [facing, angle, dx, dy]);
+              const got = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { rider: counts.rider, lance: counts.lance, pose: counts.pose, url: window.riderLevel.png(0) }; });
+              writeFileSync(at(`${dir}/way-${word}-${i}.png`), pngBytes(got.url));
+              ((fact.ways ??= [])[i] ??= {})[word] = { facing, angle, rider: got.rider, lance: got.lance, pose: got.pose };
+              await page.evaluate(() => window.riderLevel.away(3));
+              await shot(`blade-${word}-${i}`);
+              await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [dx, dy]);
+            }
+            await page.evaluate(() => { window.riderLevel.pose(null, null); window.riderLevel.way(null); });
           }
         }
         await page.evaluate(() => window.riderLevel.place(null, 0));

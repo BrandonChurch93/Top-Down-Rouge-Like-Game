@@ -20,15 +20,14 @@
 //
 // No number of the game is typed: the rides, the windows and the made state are the data's and the dev
 // page's; the shares of a tick are the test's own.
-import { readFileSync, readdirSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { InputEvent, ReplayFile } from '../../../src/sim/contract/index';
-import { buildModules, createSim } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { FACING_MARK_LOOK, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
+import { storedRide } from './stored-ride';
 
 const REPLAYS = 'replays';
 /** The kinds a danger mark is listed as. */
@@ -105,22 +104,16 @@ describe('a danger mark is listed under the rider, never over him (ENEMIES-lords
 
   for (const name of rides) {
     it(`the stored ride ${name}: at every step no mark stands after the knight in the list`, () => {
-      const file = JSON.parse(readFileSync(`${REPLAYS}/${name}`, 'utf8')) as ReplayFile;
-      const sim = createSim(file.start, file.seed, file.capRow, buildModules());
-      // The inputs of a step are those of its gate tick (src/sim/loop/sim.ts).
-      const at = new Map<number, InputEvent[]>();
-      for (const input of file.inputs) {
-        const list = at.get(input.tick);
-        if (list) list.push(input);
-        else at.set(input.tick, [input]);
-      }
+      // The ride is made again at the view it was recorded at, read from the ride itself (stored-ride.ts): as the
+      // data stands, and with another start laid over the data. The inputs of a step are those of its gate tick.
+      const { file, sim, inputsAt } = storedRide(`${REPLAYS}/${name}`);
       const model = new SceneModel();
       const state = sim.state;
       const faults: string[] = [];
       let withMarks = 0;
       const after: Partial<Record<ItemKind, number>> = {};
       for (let step = 0; step < file.steps; step++) {
-        const report = sim.step(at.get(state.run.gateTick) ?? []);
+        const report = sim.step(inputsAt(state.run.gateTick));
         model.tick(state, report.events);
         const list = model.list(state, 1);
         const knight = list.findIndex(isKnight);

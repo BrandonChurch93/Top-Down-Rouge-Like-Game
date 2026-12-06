@@ -76,6 +76,10 @@ No picture was generated: the frame is cut again by script from the kept origina
 - What a fresh eye would fault, for Brandon's eye: under the cap the trail is a warm stain and not the bright band of the approved picture (MU5-6, "Mutation on the horse Fire step 3"); on paving it reads as stones stained orange; nothing says how long a patch has left; the band's edge is harder and a little wider to the eye; the oldest stamps stay as patches with an edge and a gap.
 - UNKNOWN: stage 3 (no ride reaches it); the other three windows; brightness under 1; every floor that is not LA1.1's grass or paving.
 
+## The second cut, `pieces/front.png` (Dec 6, 2026; NO TAKE)
+
+`python3 assets-src/fx-trail/cut_front.py` reads `pieces/trail.png` as `cut.py` wrote it and multiplies its ALPHA by a ramp down the rows: whole from the top to 6 rows under the seam's row, then a half cosine to nothing over 12 rows more (both PICKS of the script, of the picture and none a number of the game). No colour is touched, nothing is scaled, nothing is painted in. What is left is the white-hot seam and ONE side of its flame: the piece of a fire that travels, the Pyre Nova's ring (`src/world/effects/pyre.ts`; the lead's cure (d) of Dec 6, 2026, 1:53 AM MT, "the approved picture's flame leans OUTWARD, the way the ring travels, with its bright seam toward the inner side ... Try it by laying the piece off its middle or by a second piece"). The frame `front` of `part.json` has the same anchor as `trail`, the seam. MEASURED by the script (`pieces/front.json`): paint on rows 28 to 188 of 340, 0.4176 of the frame's height over the seam and 0.0529 under it; the flame's body (the rows on which at least half of the columns hold paint of over a quarter of full alpha) 0.3294 over the seam. FIRST CUT, SET ASIDE on the first stills of the ring: 10 rows and a fade of 24; the roots of the other side's tongues stood under the seam as a red patch on every chord. Held by `tests/world/effects/pyre.test.ts` (the piece's file against the frame the pack makes of it) and by `tests/world/effects/mutations.test.ts` (the part's frames).
+
 ## The prompt, whole
 
 ### `t1_trail.png`
