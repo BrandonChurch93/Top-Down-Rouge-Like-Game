@@ -159,4 +159,7 @@ function block(f: Fire): boolean {
   return true;
 }
 
-export const unbrokenCharge: WeaponDef = { id: 'unbroken_charge', key: 'unbroken', prefix: 'f', tick, block };
+export const unbrokenCharge: WeaponDef = {
+  id: 'unbroken_charge', key: 'unbroken', prefix: 'f', tick, block,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'mountSpeed'],
+};

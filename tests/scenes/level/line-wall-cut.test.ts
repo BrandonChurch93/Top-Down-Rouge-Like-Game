@@ -74,6 +74,9 @@ function bed(window: string, zoom: number, open = false): Bed {
   const v = state.view;
   state.hazards = [];
   state.field.solids = [];
+  // No fight: the demo's ring stands locked, and a mark at a wall of this bed lies past its fence, which
+  // the scene says on the mark too (ring-fence-cut.test.ts holds that word; this file holds the walls').
+  state.boss = null;
   const bounds: Bounds = { x0: open ? null : v.x - v.w / 4, y0: v.y - v.h / 4, x1: open ? null : v.x + v.w / 4, y1: v.y + v.h / 4 };
   state.field.bounds = bounds;
   const model = new SceneModel();

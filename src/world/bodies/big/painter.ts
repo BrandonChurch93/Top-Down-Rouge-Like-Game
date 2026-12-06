@@ -44,7 +44,7 @@ export type Behind = (item: WorldItem, sink: WorldSink, pose: BigPose, scale: nu
  * says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test);
  * `behind`, where given, lays what the body holds behind it.
  */
-export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open), behind?: Behind): WorldPainter {
+export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned), behind?: Behind): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint();
   return (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;

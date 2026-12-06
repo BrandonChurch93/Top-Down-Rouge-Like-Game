@@ -87,7 +87,26 @@ export interface DecalKind {
    * pillar's own height" (beside a pillar a group of slabs read as a piece fallen from it).
    */
   readonly offFeet?: boolean;
+  /**
+   * The kind lies as LOTS of its groups' pieces (the lead's ruling of Dec 6, 2026, 10:18 AM MT, on the sheet of two
+   * ways to break the paving groups' repeat: "WAY B ...: the pieces in place of the groups (about 0 MB), a few more
+   * lots so the slabs cover today's share of the window, the worn earth cut to the pieces"). Each group is cut by
+   * script along its joints into pieces, and a lot is some of one group's pieces that hang together, or the whole
+   * group (assets-src/floor-la1/pieces.py; frames.json, `lots`). A cell's lot is the one its place in the lots'
+   * row gives it (layout.ts): six outlines become as many as there are lots, and the same lot comes again only far
+   * off. `frames` names the groups the lots are of. What lies under a lot is drawn smaller as the lot is smaller
+   * than its whole group. A kind of lots is not turned.
+   */
+  readonly lots?: boolean;
 }
+
+/**
+ * THE TWO BOUNDS OF THE LOTS (the lead's ruling of Dec 6, 2026, 10:18 AM MT): `least`, "no lot of fewer than 3 slabs
+ * (the crumbs: a lone or a double slab is joined to a neighbour or left out)"; `twins`, "at the whole field on the
+ * wide window no more than a quarter of the lots wholly in view have a twin". Held by tests/world/floors/lots.test.ts
+ * on the lots as made and on the lay; the lay's own picks stand in PAVING and in assets-src/floor-la1/pieces.py.
+ */
+export const LOT_BOUNDS = { least: 3, twins: 0.25 } as const;
 
 /**
  * How solid the wear lies on the grass at its cores. PICK of the floors' builder, by eye beside the approved
@@ -101,7 +120,7 @@ export interface DecalKind {
 const WEAR_ALPHA = 0.7;
 
 /** The paving of the field (its picks: the comment over DECALS). */
-const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], cellL: 2.8, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2, offFeet: true };
+const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], lots: true, cellL: 2.3, share: 0.65, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2, offFeet: true };
 
 /**
  * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the
@@ -120,6 +139,15 @@ const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'pa
  * group (2.46 L) and `apartL` fit in one: then a cell's eight neighbours are all that can lie too near.
  * The two long strips of slabs (paving_b, paving_c) are each one frame of ten, the four blocks two of ten:
  * LA1's groups are blocks; a strip seen often reads as one stamp.
+ * THE LOTS (the lead's ruling of Dec 6, 2026, 10:18 AM MT; `lots` of DecalKind): the paving lies as lots of its
+ * groups' pieces, a cell's lot by its place in the lots' row and no longer by `frames`' order (which still names the
+ * groups, and the deck's row by it). PICK: the cell is 2.3 L, from 2.8, so that with lots smaller than their groups
+ * the slabs cover nearer today's share of the window ("a few more lots"; the thick and thin stretches as before);
+ * a lot wider than a cell is kept apart from the cells two away as well (layout.ts). The same figure stands in
+ * assets-src/floor-la1/pieces.py, where the row's order is searched for it (frames.json, lots.cellL): a test holds
+ * the two equal. `share` is, as before, what then lies and no hand on the lay (`tries` is): of the smaller cells the
+ * lots, kept apart box to box, fill 0.513 (MEASURED by tests/world/floors/floor.test.ts on the lay), which is 0.65
+ * times the stretches' 0.65 + 0.35 x 0.4, from 0.77 with the groups.
  */
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4, share: 0.9, turns: 'any', alpha: WEAR_ALPHA, roam: true },

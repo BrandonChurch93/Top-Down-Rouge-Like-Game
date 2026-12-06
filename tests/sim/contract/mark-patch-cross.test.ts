@@ -112,7 +112,7 @@ describe('`patch.cross`: the word of a patch laid as a crossed X, written by its
       'Its MAKER writes it in place of \'patch\', on the Hex-Cross Root Glyph alone',
       'the Briar Snags keep \'patch\'',
       'a reader that asks whether a mark is a patch asks markFamilyOf',
-      'Nobody writes it in this cut',
+      'WRITER of \'patch.cross\':',
     ]) expect(said, bound).toContain(bound);
   });
 });
