@@ -11,7 +11,7 @@ import type { Enemy, Fixture, Vec } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
-import { checkRows, fusionRow, rideStraight, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, forward, fusionRow, rideStraight, rowSetting, run, still, weaponFixture } from './helper';
 import type { CheckRow, Landed, WeaponFixture } from './helper';
 
 type Sent = Landed;
@@ -39,10 +39,13 @@ function rideOn(fx: WeaponFixture, ticks: number): Ride {
   const knightAt = new Map<number, Vec>();
   run(fx, ticks, (f: Fixture) => {
     const r = f.state.rider;
-    const step = f.state.build.derived.mountSpeed * stepSeconds() * r.facing;
+    const step = f.state.build.derived.mountSpeed * stepSeconds();
+    const way = forward(f);
     r.prev = { ...r.pos };
-    r.pos.x += step;
-    f.state.view.x += step;
+    r.pos.x += step * way.x;
+    r.pos.y += step * way.y;
+    f.state.view.x += step * way.x;
+    f.state.view.y += step * way.y;
     knightAt.set(f.state.clock.tick, { ...r.pos });
   });
   return { fx, hits: fx.hits as Sent[], knightAt };

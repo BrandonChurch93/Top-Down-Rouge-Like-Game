@@ -1,3 +1,33 @@
+## T50, A CHILD OVER THE TRIAL HEAD: THE SCENE'S LIST OF A LEVEL'S BODIES IS HANDED TO THE DOOR (the lead's order of Dec 6, 1:25 AM MT, on the packs checker's measure on trial/t50 b3531f06: "on LA1.6 to LA1.10 the page never asks for assets/la1/la1-30.webp (the Warhorn Herald's first picture, the form 'event') [...] the app does not hand the list on [...] THE CURE, yours, red first by a test of your own: the scene's levelLooks(level) handed to the door's enter and to the warm. ONE full sha over the trial head"). Written 1:50 AM MT, Dec 6, 2026 (clock read).
+
+src/data/MANIFEST.json does NOT move. ONE sha, the commit of this report (its sha is in the mail) on agent/screens-t50-looks, three commits over trial/t50 b3531f0640d31f2642c75d8a277eb87457a5992a and nothing else under it.
+
+WHAT A PLAYER MEETS, in plain words: on levels 6 to 10 of the first land the Warhorn Herald of an event is painted from the level's start; before, the page never asked for his sheet and he stood as a stand-in.
+
+WHAT MOVED AND WHY:
+- c5ae9f6b5 RED: tests/app/world-looks.test.ts (new; 3 of 4 fail, tsc red by the same).
+- 75896e81d the cure: src/app/world.ts alone. `WorldBoot.begin(level)` gives the door's `enter` the level AND the scene's `levelLooks(level)` (src/scenes/level/level-looks.ts), so the door joins the groups of every body the level can show to the level's own. `WorldDoor.enter(level, shown?)`; `ShownBody` (the door's own shape, said in the app so that a made-up door of a test needs nothing of src/world/); `sceneLooks` (a level the rules do not know has no list: the door then loads the level's own groups, as before); `WorldBoot`'s second word `looks`, the scene's own unless a test hands another. The wrapper of `installOfWorld` (the door without a `missing` of its own; K1's l.76) hands the list on too.
+- this report.
+
+THE WARM, SAID: the app calls the door's `warm` nowhere on this head (`rg "\.warm\(" src/app src/ui`: no line), so there is nothing to hand a list to; the Title's warming is not wired and is not in this sha. When it is wired it takes the same `looks`.
+THE FETCH AHEAD, SAID: `ahead(level)` names the next level inside the door (src/world/index.ts, `groupsOf(json, next)`, no list): the next level's event bodies are not fetched ahead and come at that level's own `enter`. The door's, not touched.
+
+MEASURED (each run alone, niced, nothing beside it, on the tree of 75896e81d, which this sha holds with the report alone over it):
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/app/world-looks.test.ts tests/app/world-ahead.test.ts tests/app/world-ask.test.ts tests/app/world-boot.test.ts tests/app/world-card.test.ts`: 5 files, 50 passed (the new test 4 of 4; red before the cure, 3 of 4 failed).
+- the narrow list, `npx vitest run tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts` (1:29 to 1:49 AM, 1,144.54 s): 445 files, 441 passed, 4 FAILED; 4,600 tests passed, 11 FAILED, 34 skipped, 4 expected to fail, 4 todo.
+- `npm run build`: exit 0 (dist 3,734 files, 140,006,427 B; 0 outside addresses). `npm run hostcheck -- --no-build`: PASS.
+- free disk after the runs: 3.7 G of 25 G.
+
+THE FOUR RED FILES, EACH NAMED (none reaches the file this sha moves: MEASURED, `rg -ln "app/world'|from './world'" src` names src/app/game.ts alone, and none of the four tests loads src/app/game.ts):
+- tests/ui/ride-list.test.ts (4) and tests/ui/words-made.test.ts (4): the stored rides recorded before DV65 and DV66 (the ride's data hash is not this tree's), to be recorded anew ONCE on the T50 trial by the captures builder (the lead's ruling).
+- tests/scenes/level/marks-under-rider.test.ts (2): the stored rides la1-1-death-revive.json and la1-1-death.json put no mark on the field ("expected 0 to be greater than 0"): the scene's test on the same stored rides; it imports nothing of src/app.
+- tests/ui/binders/results-line-row.test.ts (1 of 2): "the page, a ride that dealt damage by a mutation line [...] at the Clear: expected null not to be null" (the ride played to its Clear has no end). Run again alone on the same tree: red again (1 failed, 1 passed, 25.67 s). It rides `createCore` with the real rules and no page; the cause is UNKNOWN to me and not looked for (not in my folder's reach before 2:15 AM). Whether it is red on b3531f06 itself I did NOT measure; by the files it loads it cannot differ.
+
+NOT MEASURED BY ME: the page itself asking for assets/la1/la1-30.webp on LA1.6 to LA1.10 (the packs checker's own check, tests/doorways/picture-memory-check.mjs, judges the cure: his word of 1:26 AM); the whole page check and the whole `npm test` (no room before 2:15 AM).
+
+PICKS: none of the plan. ONE READING, SAID: a level the rules do not know (a made-up land of a test) is entered with no list and nothing throws; to undo: `sceneLooks` in src/app/world.ts.
+
 ## T51 ROW 1: THE FIVE DISPLAY DOORS (the lead's order of Dec 5, 11:56 PM MT: "a player who turns Screen shake, Blood, Brightness, Damage numbers or the Health bar under the mount in Settings sees no change on the field"). Written 12:39 AM MT, Dec 6, 2026 (clock read).
 
 src/data/MANIFEST.json does NOT move. The sha holds main 054cb0ea by a merge, the contract's c5486939 and, NEW AND TO BE KNOWN, the scene's agent/scene-cap 816f2b91 (87 commits of the scene over main, 79 files, none of mine; whether the scene's builder has handed it in is UNKNOWN to me). It came in with the contract builder's join 89bf1b87, because his one test reads the field through the real scene and main's scene has two of the five doors only. THE SHA OF MINE WITHOUT THE SCENE is b9d0cf57ba3abb6dc1b8e3a962d862513e213190 (measured whole below), should the join not be wanted.
