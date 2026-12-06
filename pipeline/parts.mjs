@@ -422,10 +422,11 @@ export function waiting(register, kinds = KINDS, waits = WAITS) {
 /**
  * What no rule holds yet, by name and number: every kind of the register with no line of RULED, and of a kind
  * ruled by classes the classes with none (`of`). The lines that stand are counted; a line marked gone is not.
- * A kind of WAITS is not said here: it waits on Brandon, not on a rule.
+ * A kind of WAITS is not said here: it waits on Brandon, not on a rule. A part in the state `fallback` is not
+ * counted here either: it is said under its own heading (fallbackLines) and is no stand-in left.
  */
 export function notRuled(register, kinds = KINDS, ruled = RULED, waits = WAITS) {
-  const live = register.parts.filter((p) => !p.gone);
+  const live = register.parts.filter((p) => !p.gone && p.state !== FALLBACK_STATE);
   const lines = new Map(ruled.map((r) => [r.kind, r]));
   const held = new Set(waits.map((w) => w.kind));
   const out = [];
@@ -442,14 +443,53 @@ export function notRuled(register, kinds = KINDS, ruled = RULED, waits = WAITS) 
   return out;
 }
 
-/** The lines of the printed head that say it: the kinds a rule holds, then each kind and class none holds, with its number. */
+/**
+ * THE FALLBACKS (the lead's ruling of Dec 6, 2026, 2:10 AM MT, to the mapper: "level.ground (the first land's
+ * ground drawn by code) is a FALLBACK, kept and marked, not a stand-in left"; "your tool lists fallbacks under a
+ * heading of their own, with the reason each is kept, and never counts one among the stand-ins left"). The list
+ * is the scene's own: `FALLBACKS` of src/scenes/level/standins.ts, read here from the file's text, an id a line;
+ * the reason is what that id's line says ends it, behind the scene's FALLBACK_WORD. A list that names an id
+ * with no such line stops the script. The state is the third of kit/05-ARCHITECTURE.md l.106 and moves, as
+ * every state, by --state alone: tests/tools/parts-fallbacks.test.ts holds the register equal to the list and
+ * says the line. PICK (the mapper's; kit/05-ARCHITECTURE.md l.106): the check says a difference in the line
+ * of the heading and does not fail on it, as with the painted bodies: the test is what holds it.
+ */
+export const FALLBACK_STATE = 'fallback';
+export const FALLBACK_KIND = 'scene_stand_in';
+export const FALLBACKS_HEAD = 'FALLBACKS';
+export function fallbacks(text) {
+  const list = /export const FALLBACKS[^=]*=\s*\[([\s\S]*?)\];/.exec(text);
+  const ids = list ? [...list[1].matchAll(/'([^']+)'/g)].map((m) => m[1]) : [];
+  const lines = text.split('\n');
+  return ids.map((id) => {
+    const line = lines.find((l) => l.trimStart().startsWith(`{ id: '${id}',`));
+    const why = line ? /endsWhen: `\$\{FALLBACK_WORD\}: ([^`$]*)`/.exec(line) : null;
+    if (!why) throw new Error(`${SCENE_STAND_INS_FILE}: FALLBACKS names "${id}", and no line of that id says what ends it behind FALLBACK_WORD`);
+    return { key: `${FALLBACK_KIND}:${id}`, id, why: why[1] };
+  });
+}
+
+/** The fallbacks' line of the printed head: none where the scene names none. A part the register counts otherwise is said in it, with the line that moves it. */
+export function fallbackLines(register, falls) {
+  if (!falls.length) return [];
+  const state = new Map(register.parts.filter((p) => !p.gone).map((p) => [`${p.kind}:${p.id}`, p.state]));
+  const one = (f) => `${f.key}: ${f.why}${state.get(f.key) === FALLBACK_STATE ? '' : ` (COUNTED ${state.get(f.key) ?? 'NO PART'} IN THE REGISTER. Run: ${stateCommand([f.key], FALLBACK_STATE)})`}`;
+  return [`parts: ${FALLBACKS_HEAD}, ${falls.length} of the parts (${SCENE_STAND_INS_FILE}, FALLBACKS): each is kept and marked, is drawn only where the painted piece that answers for it does not stand, and is never counted among the stand-ins left; each with the reason it is kept: ${falls.map(one).join('; ')}`];
+}
+
+/** The fallbacks as the tree's own file names them. */
+export function fallbacksOf(root) {
+  return fallbacks(recordText(root, SCENE_STAND_INS_FILE));
+}
+
 /** The screens' table as committed, or null where it is not there. */
 export function screensText(root) {
   const file = path.join(root, SCREENS_FILE);
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
 }
 
-export function ruleLines(register, screens = null) {
+/** The lines of the printed head that say it: the kinds a rule holds, the screens' numbers, each kind and class no rule holds with its number, the kinds that wait, and the fallbacks. */
+export function ruleLines(register, screens = null, falls = []) {
   const silent = notRuled(register);
   const whole = silent.filter((s) => s.of === undefined);
   const classes = silent.filter((s) => s.of !== undefined);
@@ -462,6 +502,7 @@ export function ruleLines(register, screens = null) {
     `parts: ${(screens ?? '').split('\n').find((line) => line.startsWith(SCREENS_NUMBERS)) ?? `${SCREENS_NUMBERS} not read: ${SCREENS_FILE} is not there or holds no such line`}`,
     `parts: NOT RULED YET, ${whole.length} kinds${classes.length ? ` and ${classes.length} classes of the icons` : ''}, ${parts} parts: no rule says what builds them, so each stands a stand-in whatever is painted, and none is to be read as built or as owed: ${whole.map((s) => `${s.kind} ${s.parts}`).join(', ')}${classes.length ? `; of the icons: ${classes.map((s) => `${s.of} ${s.parts}`).join(', ')}` : ''}`,
     ...(held.length ? [`parts: WAITS ON ${names.join(' AND ').toUpperCase()}, ${held.length} kinds, ${held.reduce((n, h) => n + h.parts, 0)} parts: no builder owes a rule for these, so none is to be read as built, as owed or as not ruled: ${held.map((h) => `${h.kind} ${h.parts} (${h.what})`).join(', ')}`] : []),
+    ...fallbackLines(register, falls),
   ];
 }
 
@@ -759,7 +800,7 @@ function main() {
   const c = register.counts;
   const table = () => {
     console.log(`parts: ${c.parts} parts in ${Object.keys(c.by_kind).length} kinds; by state: ${Object.entries(c.by_state).map(([s, n]) => `${s} ${n}`).join(', ')}; lines kept of parts the sources no longer name: ${c.gone}`);
-    for (const line of ruleLines(register, screensText(root))) console.log(line);
+    for (const line of ruleLines(register, screensText(root), fallbacksOf(root))) console.log(line);
     for (const k of register.kinds) console.log(`parts:   ${k.kind.padEnd(16)} ${k.on ? String(c.by_kind[k.kind] ?? 0).padStart(5) : '    -'}  ${k.on ? k.from : `NOT REGISTERED: ${k.waits}`}`);
     console.log(`parts: by row of the table of ${METHOD_FILE} (the first level's are the parts marked sample, which stand in their own rows too):`);
     for (const r of register.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.name}`);
@@ -813,7 +854,7 @@ function main() {
     console.log(`parts:   ${'total'.padEnd(16)} ${String(record.register.total).padStart(5)} ${String(record.data.total).padStart(5)}  ${record.register.total === record.data.total ? 'equal' : 'DIFFERS'}`);
     console.log(`parts: by row of the table of ${METHOD_FILE}, the parts of the register in each:`);
     for (const r of record.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.parts ? 'has parts' : 'NO PART '}  ${r.name}`);
-    if (committed !== null) for (const line of ruleLines(JSON.parse(committed), screensText(root))) console.log(line);
+    if (committed !== null) for (const line of ruleLines(JSON.parse(committed), screensText(root), fallbacksOf(root))) console.log(line);
     console.log(`parts: by state: ${Object.entries(record.register.byState).map(([s, n]) => `${s} ${n}`).join(', ') || 'none'}; lines kept of parts the data no longer names: ${record.gone.length}`);
     // Said, not failed on (PICK: the gate's step stays the register beside the data; tests/tools/parts-painted.test.ts
     // is what holds a painted body out of the stand-ins, so that a new pack is red in a test and not in the gate's step).

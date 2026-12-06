@@ -250,7 +250,8 @@ describe('the parts register and the one rule', () => {
     const whole = silent.filter((s) => s.of === undefined);
     for (const s of whole) {
       expect(ruledKinds.has(s.kind), `${s.kind} is ruled and said not ruled`).toBe(false);
-      expect(s.parts).toBe(live.filter((p) => p.kind === s.kind).length);
+      // a fallback stands under its own heading (tests/tools/parts-fallbacks.test.ts) and is not in this number
+      expect(s.parts).toBe(live.filter((p) => p.kind === s.kind && p.state !== 'fallback').length);
     }
     // the classes of the icons no line rules, each by its number
     for (const s of silent.filter((x) => x.of !== undefined)) {
@@ -261,7 +262,8 @@ describe('the parts register and the one rule', () => {
     const ruled = live.filter((p) => ruledKinds.has(p.kind) && !(p.kind === 'icon' && iconLine?.classes?.[p.id.slice(0, p.id.indexOf('.'))] === undefined)).length;
     // a kind that waits on Brandon is neither: it stands under its own heading (the next test)
     const held = ((waiting?.(register) ?? []) as { parts: number }[]).reduce((n, w) => n + w.parts, 0);
-    expect(ruled + silent.reduce((n, s) => n + s.parts, 0) + held).toBe(live.length);
+    const fallen = live.filter((p) => p.state === 'fallback' && !ruledKinds.has(p.kind)).length;
+    expect(ruled + silent.reduce((n, s) => n + s.parts, 0) + held + fallen).toBe(live.length);
     // no part of a kind no rule holds is counted built
     const notRuledKinds = new Set(whole.map((s) => s.kind));
     expect(live.filter((p) => notRuledKinds.has(p.kind) && p.state === 'built').map((p) => `${p.kind}:${p.id}`)).toEqual([]);

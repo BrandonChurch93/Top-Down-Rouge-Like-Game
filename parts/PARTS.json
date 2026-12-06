@@ -178,7 +178,8 @@
       "parts": 20,
       "by_state": {
         "built": 1,
-        "stand-in": 19
+        "stand-in": 18,
+        "fallback": 1
       }
     },
     {
@@ -371,7 +372,8 @@
     },
     "by_state": {
       "built": 239,
-      "stand-in": 2071
+      "stand-in": 2070,
+      "fallback": 1
     }
   },
   "parts": [
@@ -1296,7 +1298,7 @@
     {"id":"achievement_medals.achievement_slayer_of_hosts","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"achievement_medals.achievement_keeper_of_the_bestiary","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"achievement_medals.achievement_unbroken_oath","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
-    {"id":"level.ground","kind":"scene_stand_in","row":"ground","unit":"land-1","state":"stand-in","file":null,"hash":null},
+    {"id":"level.ground","kind":"scene_stand_in","row":"ground","unit":"land-1","state":"fallback","file":null,"hash":null},
     {"id":"level.rider","kind":"scene_stand_in","row":"rider","unit":"rider","state":"stand-in","file":null,"hash":null,"sample":true},
     {"id":"level.enemy","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"level.enemy.form","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
