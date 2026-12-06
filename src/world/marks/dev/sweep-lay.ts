@@ -17,19 +17,25 @@
 // the reads of src/sim/boss/lords/warden.ts (the card W2: the angle, the reach and the near edge of its
 // Tell, its blade with the state's growing angle), mirrored here line for line.
 //
+// THE CONE OF A BEAM (the same ruling: "F1 Boreal Sweep: SWEPT, a stripe 0.75 L broad in the thin edge's place
+// and NO fill behind it: only the beam hurts"): the Winter Sovereign's F1, by the same tools, its measures the
+// reads of src/sim/boss/lords/sovereign.ts (borealSweep: the angle and the reach of its Tell, the breadth and
+// the seconds of its Strike; the fan of the beam's whole sweep from a point behind his front foot; in the
+// strike the beam alone, a lane from the foot, with the state's growing angle), mirrored here line for line.
+//
 // A dev tool: no file of the game reads it.
 import { levels, settingNumber } from '../../../data/index';
 import { addEnemy, addHazard, parseLevelId } from '../../../sim/contract/index';
 import type { DamageClass, Enemy, Hazard, Shape, SimData, State, Vec } from '../../../sim/contract/index';
 import { bodyIdOf } from '../../../sim/boss/kit';
 import { classOf, nameOf } from '../../../sim/boss/lords/cards';
-import { fan, rad } from '../../../sim/boss/lords/geometry';
+import { along, fan, lane, rad } from '../../../sim/boss/lords/geometry';
 import { PLACE, lordHealth, lordKit, lordSection, measure, named } from '../../../sim/boss/lords/numbers';
 
-export type SweepWhich = 'V1' | 'V5' | 'W2';
+export type SweepWhich = 'V1' | 'V5' | 'W2' | 'F1';
 
-/** vane.ts, the cards V1 and V5, and warden.ts, the card W2: the way each blade crosses. */
-const TURN_OF: Readonly<Record<SweepWhich, 1 | -1>> = { V1: 1, V5: -1, W2: 1 };
+/** vane.ts, the cards V1 and V5, warden.ts, the card W2, and sovereign.ts, the card F1: the way each blade crosses. */
+const TURN_OF: Readonly<Record<SweepWhich, 1 | -1>> = { V1: 1, V5: -1, W2: 1, F1: 1 };
 
 export interface SweepCard {
   code: SweepWhich;
@@ -40,10 +46,15 @@ export interface SweepCard {
   reach: number;
   /** The fan's near edge in L: 0 where it has no hole. */
   inner: number;
+  /** The beam's breadth in L, of a cone only a beam hurts in; else 0. `reach` is then the beam's length from the foot. */
+  wide: number;
   tellS: number;
   strikeS: number;
   turn: 1 | -1;
 }
+
+/** Of a beam's cone: how far behind the foot the fan of its whole sweep is drawn from (sovereign.ts, borealSweep: `back`); else 0. */
+export const backOf = (card: SweepCard): number => (card.wide > 0 ? card.wide / 2 / Math.sin(card.full / 2) : 0);
 
 /** The card as the data holds it. Throws where the data names no such card or no class for it. */
 export function sweepCardOf(which: SweepWhich): SweepCard {
@@ -60,8 +71,20 @@ export function sweepCardOf(which: SweepWhich): SweepCard {
       full: rad(named(heading, 'Tell', 'angle_deg')),
       reach: named(heading, 'Tell', 'to_L'),
       inner: measure(heading, 'Tell', 'L', PLACE.FIRST),
+      wide: 0,
       tellS: named(heading, 'Tell', 'time_s'),
       strikeS: named(heading, 'Strike', 'duration_s'),
+      turn: TURN_OF[which],
+    };
+    // sovereign.ts, borealSweep: the same reads of the card's Tell and of its Strike; cards.ts, timesOf: of its Tell's time.
+    if (which === 'F1') return {
+      code: which, name: nameOf(heading), cls,
+      full: rad(measure(heading, 'Tell', 'degree', PLACE.FIRST)),
+      reach: measure(heading, 'Tell', 'L', PLACE.FIRST),
+      inner: 0,
+      wide: measure(heading, 'Strike', 'L', PLACE.FIRST),
+      tellS: named(heading, 'Tell', 'time_s'),
+      strikeS: measure(heading, 'Strike', 's', PLACE.FIRST),
       turn: TURN_OF[which],
     };
     return {
@@ -70,6 +93,7 @@ export function sweepCardOf(which: SweepWhich): SweepCard {
       full: rad(named(heading, 'Strike', 'angle_deg')),
       reach: named(heading, 'Strike', 'to_L'),
       inner: 0,
+      wide: 0,
       tellS: named(heading, 'Tell', 'time_s'),
       strikeS: named(heading, 'Strike', 'duration_s'),
       turn: TURN_OF[which],
@@ -89,6 +113,21 @@ export interface SweepAsk {
   live: boolean;
   share: number;
   spent: number;
+  /**
+   * Of a beam's cone in its strike: true, the hazard stays the WHOLE fan (what the request asks of the rules,
+   * for the painter with the word); else it is the beam alone, as the rules hold it today.
+   */
+  whole?: boolean;
+}
+
+/** The tick of a strike of `of` ticks at `spent` of its time run. */
+const tickOf = (of: number, spent: number): number => Math.min(of - 1, Math.round((of - 1) * (spent > 0 ? (spent < 1 ? spent : 1) : 0)));
+
+/** Of a beam's cone in its strike at `spent` of its time: the beam's middle line about the aim (sovereign.ts, borealSweep, strike: `dir`). */
+export function beamLine(card: SweepCard, aim: number, spent: number): number {
+  const of = Math.max(1, Math.round(card.strikeS * settingNumber('sim_step_hz')));
+  const share = of > 1 ? tickOf(of, spent) / (of - 1) : 1;
+  return aim - (card.turn * card.full) / 2 + card.turn * card.full * Math.min(1, share);
 }
 
 /** Lay the cone into a state, in its tell at the share asked or in its strike. */
@@ -101,7 +140,17 @@ export function laySweep(state: State, card: SweepCard, ask: SweepAsk): Hazard {
   const arc = (dir: number, half: number): Shape => ({ ...fan(ask.at, dir, half, card.reach), rInner: card.inner });
   let shape = arc(ask.aim, card.full / 2);
   let liveAt = ask.tick + run - Math.round(run * held(ask.share));
-  if (ask.live) {
+  if (card.wide > 0) {
+    // sovereign.ts, borealSweep: the fan of the beam's whole sweep, from a point behind the foot; in the
+    // strike the beam alone, a lane from the foot.
+    const back = backOf(card);
+    const from = along(ask.at, ask.aim, -back);
+    shape = { kind: 'sector', x: from.x, y: from.y, rInner: 0, rOuter: card.reach + back, dir: ask.aim, halfAngle: card.full / 2 };
+    if (ask.live) {
+      liveAt = ask.tick - tickOf(of, ask.spent);
+      if (ask.whole !== true) shape = lane(ask.at, beamLine(card, ask.aim, ask.spent), card.reach, card.wide);
+    }
+  } else if (ask.live) {
     // cards.ts, fanCard, strike: at the strike's tick `t` the fan is live from the edge the blade entered at
     // to its leading edge.
     const t = Math.min(of - 1, Math.round((of - 1) * held(ask.spent)));

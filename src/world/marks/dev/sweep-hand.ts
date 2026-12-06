@@ -19,6 +19,8 @@ let word: string | null = null;
 /** The cone's whole angle, where its strike is handed as the whole fan with the part crossed beside it; else 0. */
 let full = 0;
 let turned: 1 | -1 = 1;
+/** Of a beam's cone: the beam's breadth in L and, in its strike, its middle line; else null. */
+let beam: { wide: number; line: number | null } | null = null;
 let reduce = false;
 let built: WorldPainter | null = null;
 let handed = 0;
@@ -27,7 +29,14 @@ const over: WorldPainter = (it, sink) => {
   if (built === null) return;
   if (word !== null && it.form === 'tell' && !it.line && it.look.startsWith('sector')) {
     handed++;
-    built({ ...it, mark: word, flags: reduce ? it.flags | REDUCE_MOTION_BIT : it.flags } as WorldItem, sink);
+    built({ ...it, mark: word, flags: reduce ? it.flags | REDUCE_MOTION_BIT : it.flags, ...(beam ? { part: { wide: beam.wide } } : {}) } as WorldItem, sink);
+    return;
+  }
+  if (word !== null && beam !== null && beam.line !== null && it.form === 'live' && it.look.startsWith('sector')) {
+    // A beam's strike as the request asks it of the rules and the scene (the report, MARKS 50): the item is
+    // the WHOLE fan as locked, and beside it the beam's breadth and the middle line the rules hold it at.
+    if (!it.line) handed++;
+    built({ ...it, mark: word, part: { wide: beam.wide, angle: beam.line } } as unknown as WorldItem, sink);
     return;
   }
   if (word !== null && full > 0 && it.form === 'live' && it.look.startsWith('sector')) {
@@ -47,11 +56,14 @@ const over: WorldPainter = (it, sink) => {
  * crescent): `turn` 1 with the state's growing angle, -1 against it; `look` by its name, the lever's where
  * it is left out. `more.full`: the cone's whole angle in radians; given, the cone's STRIKE is handed as the
  * whole fan with the word and the part crossed beside it (left out: the strike goes as the game hands it
- * today). `more.reduce`: the cone's tell is handed with Reduce Motion's bit. To be called once the door
- * was, and after the page's other views of a mark.
+ * today). `more.reduce`: the cone's tell is handed with Reduce Motion's bit.
+ * `more.beam`: the cone is one only a beam hurts in: its breadth in L and, where its strike is handed with
+ * the word, the beam's middle line then (null: the strike goes as the game hands it today); the word is the
+ * beam's and no look is read. To be called once the door was, and after the page's other views of a mark.
  */
-export function sweepsOver(turn: 1 | -1 | null, look?: SweepLook, more: { full?: number; reduce?: boolean } = {}): void {
-  full = turn !== null && more.full !== undefined && more.full > 0 ? more.full : 0;
+export function sweepsOver(turn: 1 | -1 | null, look?: SweepLook, more: { full?: number; reduce?: boolean; beam?: { wide: number; line: number | null } } = {}): void {
+  full = turn !== null && more.full !== undefined && more.full > 0 && !more.beam ? more.full : 0;
+  beam = turn !== null && more.beam ? more.beam : null;
   reduce = more.reduce === true;
   if (turn === null) {
     word = null;
@@ -60,7 +72,8 @@ export function sweepsOver(turn: 1 | -1 | null, look?: SweepLook, more: { full?:
   turned = turn;
   const parts: string[] = [SWEEP.word];
   if (turn === -1) parts.push(SWEEP.asAgainst);
-  if (look === 'bare') parts.push(SWEEP.asBare);
+  if (beam) parts.push(SWEEP.asBeam);
+  else if (look === 'bare') parts.push(SWEEP.asBare);
   else if (look === 'filled') parts.push(SWEEP.asFilled);
   else if (look !== undefined) throw new Error(`There is no look of the sweep named "${String(look)}": bare, filled`);
   word = parts.join('.');

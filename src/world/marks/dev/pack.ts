@@ -17,7 +17,7 @@ import { kitCardDurationS, kitCardNumber, levels, settingNumber } from '../../..
 import type { State } from '../../../sim/contract/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import { install } from '../../index';
-import { packState } from './pack-state';
+import { packState, sweepLine } from './pack-state';
 import type { Asked } from './pack-state';
 import type { CapName } from './pack-places';
 import { makerIn } from './maker';
@@ -34,7 +34,7 @@ import { chevronsHanded, chevronsOver } from './chevron-hand';
 import { laneCardOf } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
 import { sweepsHanded, sweepsOver } from './sweep-hand';
-import { sweepCardOf } from './sweep-lay';
+import { backOf, sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
 import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
@@ -80,7 +80,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   chevronsOver(asked.lay === 'lane' && asked.word !== false, asked.chevrons);
   // A swept cone's edge by hand (dev/sweep-hand.ts): asked of the lay `sweep` alone, and not with `word` false.
   const swept = asked.lay === 'sweep' && asked.word !== false ? sweepCardOf(asked.sweep ?? 'V1') : null;
-  sweepsOver(swept ? swept.turn : null, asked.edge, swept ? { ...(asked.part === true ? { full: swept.full } : {}), reduce: asked.reduce === true } : {});
+  // Of a beam's cone (F1) the beam's middle line in its strike is the lay's own (dev/pack-state.ts, sweepLine).
+  sweepsOver(swept ? swept.turn : null, asked.edge, swept ? { ...(asked.part === true ? { full: swept.full } : {}), reduce: asked.reduce === true, ...(swept.wide > 0 ? { beam: { wide: swept.wide, line: asked.part === true && asked.marks === 'live' ? sweepLine(asked, width / height) : null } } : {}) } : {});
   // A lane's teeth by hand (dev/teeth-hand.ts): asked of the lay `teeth` alone, and not with `word` false.
   // `wired`: the word stands in the state and nothing is handed by hand; Reduce Motion is then the scene's own.
   teethOver(asked.lay === 'teeth' && asked.word !== false && asked.wired !== true, asked.reduce === true);
@@ -168,10 +169,10 @@ const packDev = {
   /** How many cones the page handed the painter with the word of the sweep since it began (dev/sweep-hand.ts). */
   sweepsHanded,
   /** Of the lay `sweep` (dev/sweep-lay.ts): the card's name, the rules' ticks in a second, how many its tell and its strike last, and its near edge as a share of its reach (0: no hole). */
-  sweepCard(which: SweepWhich): { name: string; hz: number; tell: number; strike: number; turn: number; hole: number } {
+  sweepCard(which: SweepWhich): { name: string; hz: number; tell: number; strike: number; turn: number; hole: number; wide: number; back: number; reach: number } {
     const hz = settingNumber('sim_step_hz');
     const card = sweepCardOf(which);
-    return { name: card.name, hz, tell: Math.max(1, Math.round(card.tellS * hz)), strike: Math.max(1, Math.round(card.strikeS * hz)), turn: card.turn, hole: card.reach > 0 ? card.inner / card.reach : 0 };
+    return { name: card.name, hz, tell: Math.max(1, Math.round(card.tellS * hz)), strike: Math.max(1, Math.round(card.strikeS * hz)), turn: card.turn, hole: card.reach > 0 ? card.inner / card.reach : 0, wide: card.wide, back: backOf(card), reach: card.reach };
   },
   /** How many lanes the page handed the painter with the word of the teeth since it began (dev/teeth-hand.ts). */
   teethHanded,

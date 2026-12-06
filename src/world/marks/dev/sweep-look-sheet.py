@@ -19,6 +19,13 @@ A card with a hole (W2; the stills' FACTS say its near edge as a share of its re
 over the hand-set row the tell as the game draws such a cone TODAY at three shares, each set against the
 hand-set still of the same tick; its closes are the two corners on the hole and the edge's near end; and it
 reads from the stills how near the apex the nearest px lies that the mark changed (the pocket).
+A beam's cone (F1; the stills' FACTS say the beam's breadth, its length and how far behind the foot the fan
+is drawn from): the sheet `tell` has over the hand-set row the tell as the game draws such a cone TODAY at
+three shares, each set against the hand-set still of the same tick; the hand-set row is the stripe at five
+shares; its closes are the stripe's near end at the foot, its far end, and its outer side on the fan's two
+sides at the first and the last frame; and it reads from the stills that NO FILL lies behind the stripe: every
+px of the fan well inside its rim and well clear of the stripe is the bare floor's. The sheet `strike` names
+its first row as the beam alone, which is what the rules hold live.
 `--hand`, `--body`: what the sheet's head says of who writes the word and of the body drawn at the apex (a
 stand-in is said as READ FROM THE DRAWN PICTURE). `--also`: a second folder of stills of the same card and
 window (another floor, no lord), laid as one more row of the sheet `tell` under the words of `--also-said`.
@@ -58,6 +65,13 @@ SPENT = [0, 50, 100]
 STEPS = [25, 70, 95]
 # Of a card with a hole: the shares of the tell shown as the game draws it today.
 HOLED = [25, 50, 75]
+# Of a beam's cone: the shares of the tell shown hand-set; how far inside the fan's rim lines and how far
+# clear of the stripe a px is read as the floor's, in L (the sheet's own).
+BEAM_TELL = [0, 25, 50, 75, 100]
+CLEAR_L = 0.2
+# Of the same reading: how far about the lord's front foot and about the knight no px is read, in L (their
+# pictures and their shadows lie over the mark).
+FOOT_L, KNIGHT_L = 2.0, 1.6
 
 
 def font(size, bold=False):
@@ -124,9 +138,66 @@ def main():
     name = f"{a.card} {any_row['name']}"
     hole = float(any_row.get("hole") or 0)
     toward = lambda p, q, k: {"x": p["x"] + (q["x"] - p["x"]) * k, "y": p["y"] + (q["y"] - p["y"]) * k}  # noqa: E731
+    beam = float(any_row.get("beamWide") or 0)
+    if beam > 0:
+        # The fan's own point, the foot the beam turns about, and the angles of its two sides on the screen.
+        back_px, long_px, wide_px = any_row["beamBack"] * px, any_row["beamLong"] * px, beam * px
+        am = math.atan2(mid["y"] - apex["y"], mid["x"] - apex["x"])
+        a0 = math.atan2(any_row["enters"]["y"] - apex["y"], any_row["enters"]["x"] - apex["x"])
+        a1 = math.atan2(any_row["leaves"]["y"] - apex["y"], any_row["leaves"]["x"] - apex["x"])
+        wrapd = lambda v: (v + math.pi) % (2 * math.pi) - math.pi  # noqa: E731
+        foot = {"x": apex["x"] + math.cos(am) * back_px, "y": apex["y"] + math.sin(am) * back_px}
+        # The beam's middle line at a share of the tell: it is level with the entering side at 0, with the far side at 1.
+        line_at = lambda p: a0 + wrapd(a1 - a0) * p  # noqa: E731
+        out = lambda ang, d: {"x": foot["x"] + math.cos(ang) * d, "y": foot["y"] + math.sin(ang) * d}  # noqa: E731
     if a.sheet == "tell":
-        cells = [(f"{s} of 100 of the tell run", cut(still(f"filled-{s:02d}"))) for s in TELL]
+        cells = [(f"{s} of 100 of the tell run", cut(still(f"filled-{s:02d}"))) for s in (BEAM_TELL if beam > 0 else TELL)]
         said += refuse_equal([(c[0], c[1]) for c in cells], "sweep look sheet")
+        if beam > 0:
+            today = [(f"{s} of 100 of the tell run", cut(still(f"today-{s:02d}"))) for s in HOLED]
+            said += refuse_equal([("today, " + c[0], c[1]) for c in today] + [("hand-set, " + f"{s} of 100 of the tell run", cut(still(f"filled-{s:02d}"))) for s in HOLED], "sweep look sheet")
+            grid.append(("TODAY: the tell as the game draws every cone (the fill from the apex outward, the arc at its head)", today))
+            # NO FILL BEHIND THE STRIPE. The fan wears one wash over its whole face, which grows stronger with
+            # the tell; a fill behind the stripe would be a second tone on the part crossed. So, of every px
+            # of the fan at least CLEAR_L inside its two sides and its arc and at least CLEAR_L clear of the
+            # stripe, less the px within FOOT_L of the lord's front foot and KNIGHT_L of the knight and the px
+            # that are the floor's own (the bodies and their shadows are drawn over a mark): the px AHEAD of the stripe give the wash, as the straight line a level of the floor goes
+            # to (least squares, each of the three colours), and the px BEHIND it are read against that line.
+            floor = still("floor").astype(int)
+            yy, xx = np.mgrid[0:H, 0:W]
+            dx, dy = xx - apex["x"], yy - apex["y"]
+            dist = np.hypot(dx, dy)
+            off = (np.arctan2(dy, dx) - am + math.pi) % (2 * math.pi) - math.pi
+            half_fan = abs(wrapd(a1 - a0)) / 2
+            clear = CLEAR_L * px
+            inside = (dist < back_px + long_px - clear) & (np.abs(off) < half_fan) & (dist * np.sin(half_fan - np.abs(off)) > clear)
+            sign = 1 if wrapd(a1 - a0) > 0 else -1
+            worst_behind, worst_ahead, n_behind, n_ahead = 0.0, 0.0, 0, 0
+            for sh in HOLED:
+                la = line_at(sh / 100)
+                fx, fy = xx - foot["x"], yy - foot["y"]
+                al = fx * math.cos(la) + fy * math.sin(la)
+                ac = (-fx * math.sin(la) + fy * math.cos(la)) * sign   # > 0: ahead of the stripe, the way it turns
+                shot = still(f"filled-{sh:02d}").astype(int)
+                on_body = (shot == floor).all(axis=2) | (np.hypot(fx, fy) < FOOT_L * px) | (np.hypot(xx - any_row["rider"]["x"], yy - any_row["rider"]["y"]) < KNIGHT_L * px)
+                near = (al > -clear) & (al < long_px + clear) & (np.abs(ac) < wide_px / 2 + clear)
+                if (np.abs(shot - floor).sum(axis=2)[near & inside] == 0).all():
+                    raise SystemExit(f"sweep look sheet: the hand-set still at {sh} of 100 shows no stripe where the beam lies")
+                ahead = inside & ~near & ~on_body & (ac > 0)
+                behind = inside & ~near & ~on_body & (ac < 0)
+                if ahead.sum() < 1000 or behind.sum() < 1000:
+                    raise SystemExit(f"sweep look sheet: too few px of the fan to read ahead of or behind the stripe at {sh} of 100")
+                for c in range(3):
+                    m, k = np.polyfit(floor[..., c][ahead], shot[..., c][ahead], 1)
+                    worst_ahead = max(worst_ahead, float(np.abs(shot[..., c][ahead] - (m * floor[..., c][ahead] + k)).max()))
+                    worst_behind = max(worst_behind, float(np.abs(shot[..., c][behind] - (m * floor[..., c][behind] + k)).max()))
+                n_ahead += int(ahead.sum())
+                n_behind += int(behind.sum())
+            measures.append(f"MEASURED on the stills: NO FILL BEHIND THE STRIPE. At {', '.join(str(v) for v in HOLED)} of 100, of the fan's px {CLEAR_L:g} L and more inside its two sides and its arc and {CLEAR_L:g} L and more clear of the stripe (less those within {FOOT_L:g} L of the lord's front foot and {KNIGHT_L:g} L of the knight, whose pictures lie over the mark), "
+                            f"the {n_ahead} ahead of the stripe give the fan's wash as a straight line from the floor's levels, off it by {worst_ahead:.1f} of 255 at the most; the {n_behind} behind the stripe lie off that same line by {worst_behind:.1f} of 255 at the most: one wash on both sides.")
+            # The sheet's own: a second tone behind the stripe would stand some levels off the wash's line.
+            if worst_behind > max(3.0, worst_ahead + 2.0):
+                raise SystemExit(f"sweep look sheet: behind the stripe the px lie {worst_behind:.1f} of 255 off the wash ahead of it ({worst_ahead:.1f}): something is laid behind the stripe")
         if hole > 0:
             # The cone with a hole as the game draws it today, each set against the hand-set still of its tick.
             today = [(f"{s} of 100 of the tell run", cut(still(f"today-{s:02d}"))) for s in HOLED]
@@ -159,7 +230,7 @@ def main():
                 raise SystemExit("sweep look sheet: no hand-set still of the tell differs from the floor's along any line from the apex")
             measures.append(f"MEASURED on the stills: THE POCKET STAYS BARE. In the {len(TELL) + len(STEPS)} hand-set stills of the tell, read along 21 lines from the apex across the fan's angle and a little beside it ({read} lines read), "
                             f"the nearest px the mark changed lies {nearest:.1f} px from the apex; the card's hole is {hole * reach_px:.1f} px from it there ({px:.1f} px to one L), so the paint begins {hole * reach_px - nearest:.1f} px inside the hole's own line: the rim's two lines stand there (that no fill lies nearer the apex than the hole's pale line is the law of tests/world/marks/sweep.test.ts, not read here).")
-        grid.append(("HAND-SET: the tell, the swept edge with its fill", cells))
+        grid.append(("HAND-SET: the tell, the beam's stripe in the thin edge's place and no fill behind it" if beam > 0 else "HAND-SET: the tell, the swept edge with its fill", cells))
         if a.also:
             more = json.load(open(os.path.join(a.also, "FACTS.json")))
             others = {s["shot"]: s for s in more["stills"] if s["window"] == a.window and s["card"] == a.card}
@@ -181,7 +252,12 @@ def main():
             y0 = min(max(0, int(at["y"] - CLOSE[1] / 2)), H - CLOSE[1])
             closes.append((what, still(shot)[y0:y0 + CLOSE[1], x0:x0 + CLOSE[0]]))
         half = lambda p, q: {"x": (p["x"] + q["x"]) / 2, "y": (p["y"] + q["y"]) / 2}  # noqa: E731
-        if hole > 0:
+        if beam > 0:
+            close("filled-00", toward(foot, out(line_at(0), long_px), 0.5), "0 of 100: the stripe on the side it enters at, at its middle")
+            close("filled-50", foot, "50 of 100: the stripe's near end, at the lord's front foot")
+            close("filled-50", out(line_at(0.5), long_px), "50 of 100: the stripe's far end, on the fan's arc")
+            close("filled-100", toward(foot, out(line_at(1), long_px), 0.5), "100 of 100: the stripe on the far side, at its middle")
+        elif hole > 0:
             close("filled-25", toward(apex, any_row["enters"], hole), "25 of 100: the entering side's corner on the hole")
             close("filled-50", toward(apex, mid, hole), "50 of 100: the edge's near end, at the hole")
             close("filled-100", toward(apex, any_row["leaves"], hole), "100 of 100: the far side's corner on the hole")
@@ -189,15 +265,19 @@ def main():
             close("filled-25", half(apex, any_row["enters"]), "25 of 100: the side the edge entered at, at its middle")
             close("filled-25", apex, "25 of 100: at the apex")
             close("filled-100", half(apex, any_row["leaves"]), "100 of 100: the far side, at its middle")
-        close("filled-100", any_row["leaves"], "100 of 100: the far side's outer corner")
+        if beam > 0:
+            close("filled-100", out(line_at(1), long_px), "100 of 100: the stripe's far end at the far side's outer corner")
+        else:
+            close("filled-100", any_row["leaves"], "100 of 100: the far side's outer corner")
         said += refuse_equal([(c[0], c[1]) for c in closes], "sweep look sheet")
     else:
         today = [(f"the strike's {w}", still(f"live-{s:02d}")) for s, w in zip(SPENT, ("first tick", "half", "last tick"))]
         hand = [(f"the strike's {w}", still(f"strike-{s:02d}")) for s, w in zip(SPENT, ("first tick", "half", "last tick"))]
         said += refuse_equal([("today, " + c[0], cut(c[1])) for c in today] + [("hand-set, " + c[0], cut(c[1])) for c in hand], "sweep look sheet")
-        measures.append("NOT MEASURED on the stills: that the hand-set strike's outline stands whole at every tick and its fill lies once on the part crossed (the scene lays a strike's picture a little off its tell's, so no still of the bare floor answers px for px); held by tests/world/marks/sweep.test.ts")
-        grid.append(("TODAY: the strike as the game draws it (the fan the rules hold live)", [(c[0], cut(c[1])) for c in today]))
-        grid.append(("HAND-SET: the whole fan with the word, the part crossed beside it", [(c[0], cut(c[1])) for c in hand]))
+        measures.append(("NOT MEASURED on the stills: that the hand-set strike's outline stands whole at every tick and its core lies once on the beam alone, in the beam's own shape (the scene lays a strike's picture a little off its tell's, so no still of the bare floor answers px for px); held by tests/world/marks/sweep-beam.test.ts" if beam > 0 else
+                         "NOT MEASURED on the stills: that the hand-set strike's outline stands whole at every tick and its fill lies once on the part crossed (the scene lays a strike's picture a little off its tell's, so no still of the bare floor answers px for px); held by tests/world/marks/sweep.test.ts"))
+        grid.append(("TODAY: the strike as the scene draws the lane the rules hold live: as a MISSILE at the beam's middle, and no mark on the ground (STATED of the game: the lay mirrors the rules' hazard, no ride of the rules was run)" if beam > 0 else "TODAY: the strike as the game draws it (the fan the rules hold live)", [(c[0], cut(c[1])) for c in today]))
+        grid.append(("HAND-SET: the whole fan with the word, the beam's breadth and its middle line beside it" if beam > 0 else "HAND-SET: the whole fan with the word, the part crossed beside it", [(c[0], cut(c[1])) for c in hand]))
         moving = [(f"{s} of 100 of the tell run", cut(still(f"plain-{s:02d}"))) for s in STEPS]
         stood = [(f"{s} of 100 of the tell run", cut(still(f"reduce-{s:02d}"))) for s in STEPS]
         said += refuse_equal([("moving, " + c[0], c[1]) for c in moving] + [("Reduce Motion, " + c[0], c[1]) for c in stood], "sweep look sheet")

@@ -74,7 +74,7 @@ if (SET === 'sheet') {
     SHOTS.push([`reduce-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', reduce: true, lord: true }]);
   }
 }
-// Of a card with a hole, in the set `look`: the tell as the game draws it today.
+// Of a card with a hole or of a beam's cone, in the set `look`: the tell as the game draws it today.
 const HOLED = [25, 50, 75].map((pc) => [`today-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, word: false, lord: true }]);
 // The film's pictures of the lord alone, before the tell and after the strike.
 const BEFORE = 24;
@@ -143,7 +143,7 @@ try {
           console.log(`sweep still: ${file} ${width}x${height}, ${asks.length} pictures at ${hz} a second (${BEFORE} before, ${said.tell} of the tell, ${said.strike} of the strike, ${AFTER} after), ${hazards} with the mark, ${enemies} bodies, ${size} bytes`);
           continue;
         }
-        for (const [shot, given] of SET === 'look' && said.hole > 0 ? [...SHOTS, ...HOLED] : SHOTS) {
+        for (const [shot, given] of SET === 'look' && (said.hole > 0 || said.wide > 0) ? [...SHOTS, ...HOLED] : SHOTS) {
           if (ONLY && shot !== 'floor' && !ONLY.includes(shot)) continue;
           const ask = a.nolord ? { ...given, lord: false } : given;
           const before = await page.evaluate(() => window.packDev.sweepsHanded());
@@ -157,7 +157,7 @@ try {
           const wanted = ask.word !== false && (ask.marks === 'tell' || (ask.marks === 'live' && ask.part === true));
           if (wanted ? handed === 0 : handed !== 0) throw new Error(`${shot}: the page handed ${handed} cones with the word`);
           const [apex, rider, mid, enters, leaves] = loaded.packs;
-          facts.push({ file, land, window: name, width, height, card, name: said.name, turn: said.turn, hole: said.hole, tellTicks: said.tell, strikeTicks: said.strike, shot, share: ask.share ?? null, spent: ask.spent ?? null, edge: wanted ? ask.edge : null, live: ask.marks === 'live', hazards: loaded.hazards, enemies: loaded.enemies, pxPerL: loaded.pxPerL, apex, rider, mid, enters, leaves, handed, sha256_16: sha });
+          facts.push({ file, land, window: name, width, height, card, name: said.name, turn: said.turn, hole: said.hole, beamWide: said.wide, beamBack: said.back, beamLong: said.reach, tellTicks: said.tell, strikeTicks: said.strike, shot, share: ask.share ?? null, spent: ask.spent ?? null, edge: wanted ? ask.edge : null, live: ask.marks === 'live', hazards: loaded.hazards, enemies: loaded.enemies, pxPerL: loaded.pxPerL, apex, rider, mid, enters, leaves, handed, sha256_16: sha });
           console.log(`sweep still: ${file} ${width}x${height}, ${loaded.hazards} hazards, ${handed} handed, ${bytes.length} bytes, sha256 ${sha}`);
         }
       }

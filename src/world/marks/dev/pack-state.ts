@@ -18,7 +18,7 @@ import type { EntryHow } from './entry-hand';
 import { layRoar } from './gust-lay';
 import { laneCardOf, layLane } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
-import { layLord, laySweep, sweepCardOf } from './sweep-lay';
+import { backOf, beamLine, layLord, laySweep, sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
 import { layTeeth, teethCardOf } from './teeth-lay';
 
@@ -185,8 +185,8 @@ export interface Asked {
   lane?: LaneWhich;
   /**
    * Of the lay `sweep` alone (dev/sweep-lay.ts: one of Castellan Vane's two swept cones, V1 or V5, or the
-   * Horned Warden's cone with a hole, W2, with nothing else of danger and no lord: the apex up the fan's aim
-   * from the rider, who stands inside it;
+   * Horned Warden's cone with a hole, W2, or the Winter Sovereign's cone of a beam, F1, with nothing else of
+   * danger and no lord: the apex up the fan's aim from the rider, who stands inside it;
    * `marks` 'tell' at the `share` of its tell run, or 'live': its strike with `spent` of the strike's time
    * run, the fan the rules hold live then). `edge`, read by the page and not the state (dev/sweep-hand.ts):
    * the look of the swept edge the page hands the cone in its tell, `bare` or `filled`; left out, the lever's.
@@ -198,8 +198,9 @@ export interface Asked {
   /**
    * Of the lay `sweep`: `lord` true, the lord whose cone it is stands with his front foot at the apex
    * (dev/sweep-lay.ts, layLord). Read by the page and not the state (dev/sweep-hand.ts): `part` true, the
-   * strike is handed as the whole fan with the word and the part crossed beside it; `reduce` true, the tell
-   * is handed with Reduce Motion's bit.
+   * strike is handed as the whole fan with the word and the part crossed beside it (of F1: the whole fan
+   * with the beam's breadth and its middle line beside it; without `part` F1's strike is the beam alone, as
+   * the rules hold it today); `reduce` true, the tell is handed with Reduce Motion's bit.
    */
   lord?: boolean;
   part?: boolean;
@@ -232,7 +233,16 @@ const TEETH_LAY = { rider: 0.12, lord: 1.1, end: 0.3 } as const;
  * stands and where the window looks, each a share of the fan's reach; how far beside the aim the rider
  * stands, a share of the reach too.
  */
-const SWEEP_LAY = { aimWide: 0.06, aimTall: 0.2, rider: 0.62, look: 0.5, aside: 0.18 } as const;
+const SWEEP_LAY = { aimWide: 0.06, aimTall: 0.2, rider: 0.62, look: 0.5, aside: 0.18, beamWide: 0, beamTall: 0.25 } as const;
+
+/** The lay `sweep`: the aim of a card's fan in a window (a beam's fan, as broad as it is long, lies along the window's long side). */
+const sweepAim = (wide: number, tall: boolean): number => (wide > 0 ? (tall ? SWEEP_LAY.beamTall : SWEEP_LAY.beamWide) : tall ? SWEEP_LAY.aimTall : SWEEP_LAY.aimWide) * Math.PI * 2;
+
+/** Of the lay `sweep` and a beam's cone in its strike: the beam's middle line at the `spent` asked, in a window of that shape. */
+export function sweepLine(asked: Asked, aspect: number): number {
+  const card = sweepCardOf(asked.sweep ?? 'V1');
+  return beamLine(card, sweepAim(card.wide, aspect < 1), asked.spent ?? 0);
+}
 
 /**
  * The lay `lane`, the page's own and no number of the game: the way of the lane's length in a wide and in an
@@ -468,19 +478,22 @@ export function packState(asked: Asked, aspect: number): PackState {
     return { state, tick, at: [mid, from, rider, ...bodies] };
   } else if (asked.lay === 'sweep') {
     const card = sweepCardOf(asked.sweep ?? 'V1');
-    const aim = (v.w >= v.h ? SWEEP_LAY.aimWide : SWEEP_LAY.aimTall) * Math.PI * 2;
+    const aim = sweepAim(card.wide, v.w < v.h);
     const u = { x: Math.cos(aim), y: Math.sin(aim) };
     // The rider stays where the fixture put him, and the fan is laid over him: its apex up the aim from him.
+    // (Of a beam's cone `apex` is the lord's front foot, which the beam turns about; the fan's own point lies behind it.)
     const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
     const apex = { x: rider.x - u.x * card.reach * SWEEP_LAY.rider + u.y * card.reach * SWEEP_LAY.aside, y: rider.y - u.y * card.reach * SWEEP_LAY.rider - u.x * card.reach * SWEEP_LAY.aside };
     state.view.x = apex.x + u.x * card.reach * SWEEP_LAY.look;
     state.view.y = apex.y + u.y * card.reach * SWEEP_LAY.look;
-    if (asked.marks !== 'none') laySweep(state, card, { at: apex, aim, tick, live: asked.marks === 'live', share: asked.share ?? 0, spent: asked.spent ?? 0 });
+    if (asked.marks !== 'none') laySweep(state, card, { at: apex, aim, tick, live: asked.marks === 'live', share: asked.share ?? 0, spent: asked.spent ?? 0, whole: asked.part === true && asked.word !== false });
     if (asked.lord === true) layLord(state, data, apex, aim);
     // The apex, the rider's place, then the far end of the fan's middle line and of its two sides (the side
     // the blade enters at first): the sheet reads the picture there.
-    const end = (a: number): { x: number; y: number } => ({ x: apex.x + Math.cos(a) * card.reach, y: apex.y + Math.sin(a) * card.reach });
-    return { state, tick, at: [apex, rider, end(aim), end(aim - card.turn * card.full / 2), end(aim + card.turn * card.full / 2)] };
+    const back = backOf(card);
+    const point = { x: apex.x - u.x * back, y: apex.y - u.y * back };
+    const end = (a: number): { x: number; y: number } => ({ x: point.x + Math.cos(a) * (card.reach + back), y: point.y + Math.sin(a) * (card.reach + back) });
+    return { state, tick, at: [point, rider, end(aim), end(aim - card.turn * card.full / 2), end(aim + card.turn * card.full / 2)] };
   } else if (asked.lay === 'teeth') {
     const card = teethCardOf();
     // The rider stays where the fixture put him: the gap's middle lies a little up the screen from him.
