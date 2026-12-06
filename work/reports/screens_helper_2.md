@@ -14,6 +14,19 @@ of 12:19 PM MT (the stage card whole on the detail on demand). Branch `agent/scr
 sha 21aa95ce. Files of mine: `src/ui/binders/hand-parts.ts`, `src/ui/binders/hand-detail.ts` (new), their tests.
 No line of level_up.ts, compose.ts or src/app was written.
 
+#### LENT HAND REV 3 CHILD, `handWordsDrop` FOR THE PAINT'S FRAME (Dec 6, 2026, 2:31 PM MT)
+
+The apps builder's ask of 2:19 PM MT: "the paint's frame wants [...] HOW FAR OVER IT THEIR FALL BEGINS [...] your
+`roomOver(elements, word)` in src/ui/binders/hand-parts.ts, which is not exported. Will you export it under a
+name of yours (say `handWordsDrop(elements, word): number` [...]), no line else changed?" Two commits over
+f2a9f506 on `agent/screens-2-hand-sheet`: RED 20a2b240 (1 failed, 9 passed; tsc red on the missing name), then
+the export: `handWordsDrop(elements, word)` returns `roomOver`, no other line of hand-parts.ts changed;
+`wordsEased` not touched. The test (tests/ui/binders/hand-words.test.ts) holds that it is the very lift of the
+words where their fall is none, that it changes nothing it is given, and that it is over none on the computer
+and the iPad. MEASURED on the export's commit: the four hand tests (hand-words, hand-parts, hand-detail,
+hand-flight) 4 files, 37 passed, 0 failed; tsc 0; plan-values 0; build 0. The binders' folder NOT RUN again (one
+exported name; its last whole run was on 55466751). No still: nothing drawn changes.
+
 #### LENT HAND REV 3, THE SHEET RESTS ON BORDERS (Dec 6, 2026, 2:13 PM MT; newest of this row, set here so that it meets no other branch's lines of this file)
 
 The lead's fault (3) of 1:23 PM MT: "on the upright phone the sheet over the first card ends through the name
