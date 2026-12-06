@@ -47,6 +47,11 @@ const TURN = Math.PI * 2;
 const WAYS = Array.from({ length: 48 }, (_, i) => (i / 48) * TURN - Math.PI);
 const EPS = 1e-9;
 
+/** How far two ways lie apart, in radians, the short way round. */
+function off(a: number, b: number): number {
+  return Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+}
+
 /** The oval about his picture, as the law says it: under 1 inside, 1 on its line. */
 function oval(n: blade.Blade, dx: number, dy: number): number {
   return (dx / n.halfWideL) ** 2 + ((dy + n.upL) / n.halfHighL) ** 2;
@@ -84,7 +89,7 @@ describe('the facing blade: two parts by code, the hair and then the core', () =
       const [hair, core] = parts as [Part, Part];
       expect([hair.colour, hair.alpha]).toEqual([N.hair, N.hairStrength]);
       expect([core.colour, core.alpha]).toEqual([N.core, N.strength]);
-      for (const p of parts) expect(Math.abs(Math.atan2(Math.sin(p.rot - way), Math.cos(p.rot - way)))).toBeLessThan(EPS);
+      for (const p of parts) expect(off(p.rot, way)).toBeLessThan(EPS);
     }
   }, READ_LIMIT_MS);
 
@@ -128,8 +133,8 @@ describe('the facing blade: on the way he rides, clear of his picture', () => {
       expect(Math.hypot(foot.x - AT.x, foot.y - AT.y)).toBeCloseTo(want, 7);
       expect(Math.hypot(point.x - AT.x, point.y - AT.y)).toBeCloseTo(want + N.longL, 7);
       // On the way, ahead of him: the foot and the point lie on the ray from his place.
-      expect(Math.atan2(point.y - AT.y, point.x - AT.x)).toBeCloseTo(Math.atan2(Math.sin(way), Math.cos(way)), 7);
-      expect(Math.atan2(foot.y - AT.y, foot.x - AT.x)).toBeCloseTo(Math.atan2(Math.sin(way), Math.cos(way)), 7);
+      expect(off(Math.atan2(point.y - AT.y, point.x - AT.x), way)).toBeLessThan(1e-7);
+      expect(off(Math.atan2(foot.y - AT.y, foot.x - AT.x), way)).toBeLessThan(1e-7);
       expect(reach.near).toBeCloseTo(want, 7);
       expect(reach.far).toBeCloseTo(want + N.longL, 7);
     }

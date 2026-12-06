@@ -1,0 +1,116 @@
+// THE FACING BLADE: the quiet mark of the way the knight rides (the lead's row of Dec 5, 2026, 10:01 PM MT,
+// on Brandon's words of 9:31 PM MT after playing: "I have no way to know where my attack is coming from,
+// unless I watch it happen once and then readjust from there"). "A THE BLADE, one slim sliver on the way he
+// rides, CLEAR OF HIS PICTURE, in the tone of his contact shadow ..., still, no pulse, under every body and
+// every danger mark, drawn by code." Look A of the facing aid's sheets (dev/aid-hand.ts on the sheet line:
+// AID_LOOK.blade, the orbit `clear`, the tone `shadow`), now a piece of the game.
+//
+// Every size, place and strength is the data's, read by its name (bladeNumbers); the only numbers typed here
+// are the look's own shares of the hair (FACING), which are no number of the game. The painter keeps nothing
+// and reads no clock: the blade is where the item's angle says, in the same picture (the facing is instant),
+// and it is the same at every moment (no pulse). The order under the bodies and the danger marks is the
+// scene's listing; the switch is the scene's.
+//
+// tests/world/marks/facing-blade.test.ts holds the law.
+import type { WorldItem, WorldKind, WorldSink } from '../../contracts/world';
+import { settingNumber, settingWord } from '../../data/settings';
+
+/**
+ * The look's own: the scene's word for the item (`look`), and how far the pale hair shows about the core, in
+ * shares of the hair's width (`hairL` of the data): `hairLong` along the blade, both ends together, and
+ * `hairWide` across its foot, both sides together. A leaf's slanting sides need more than the width twice
+ * for the hair to show as wide along them as at the foot.
+ */
+export const FACING = { look: 'facing', hairLong: 4, hairWide: 2.6 } as const;
+
+/** The kind of the scene's row the blade is listed in. */
+export const FACING_KIND: WorldKind = 'shape';
+
+/** The blade's numbers: lengths in L, colours as 0xRRGGBB, strengths 0 to 1. */
+export interface Blade {
+  /** The core's length from its foot to its point. */
+  readonly longL: number;
+  /** The core's breadth at its foot. */
+  readonly wideL: number;
+  /** The foot is never nearer his place than this. */
+  readonly nearL: number;
+  /** The foot lies this far outside the oval about his picture. */
+  readonly gapL: number;
+  /** The oval about his picture: its middle this far over his place (up the screen), and its two halves. */
+  readonly upL: number;
+  readonly halfWideL: number;
+  readonly halfHighL: number;
+  /** The core: the tone of his contact shadow, and its strength. */
+  readonly core: number;
+  readonly strength: number;
+  /** The pale hair about the core: its width, its tone and its strength. */
+  readonly hairL: number;
+  readonly hair: number;
+  readonly hairStrength: number;
+}
+
+function rgb(word: string): number {
+  return parseInt(word.replace('#', ''), 16);
+}
+
+let held: Blade | null = null;
+
+/** The blade's numbers, every one read by its name from src/data; read once. */
+export function bladeNumbers(): Blade {
+  held ??= {
+    longL: settingNumber('facing_blade_length_L'),
+    wideL: settingNumber('facing_blade_width_L'),
+    nearL: settingNumber('facing_blade_near_L'),
+    gapL: settingNumber('facing_blade_clear_gap_L'),
+    upL: settingNumber('facing_blade_clear_up_L'),
+    halfWideL: settingNumber('facing_blade_clear_half_w_L'),
+    halfHighL: settingNumber('facing_blade_clear_half_h_L'),
+    core: rgb(settingWord('contact_shadow_rgb')),
+    strength: settingNumber('facing_blade_strength'),
+    hairL: settingNumber('facing_blade_hair_L'),
+    hair: rgb(settingWord('facing_blade_hair_rgb')),
+    hairStrength: settingNumber('facing_blade_hair_strength'),
+  };
+  return held;
+}
+
+/**
+ * How far from his place the blade's foot lies on the way `way` (radians: 0 to the right, a quarter turn
+ * down the screen): `gapL` outside the oval about his picture, and never nearer than `nearL`. His picture
+ * stands over the ground above his place, so the foot is farther off riding up than riding down.
+ */
+export function bladeFoot(way: number, n: Blade = bladeNumbers()): number {
+  // The ray from his place (0, 0) along the way meets the oval about (0, -upL): the root ahead.
+  const ux = Math.cos(way) / n.halfWideL;
+  const uy = Math.sin(way) / n.halfHighL;
+  const oy = n.upL / n.halfHighL;
+  const a = ux * ux + uy * uy;
+  const b = 2 * uy * oy;
+  const k = oy * oy - 1;
+  const under = b * b - 4 * a * k;
+  // His place outside the oval and the way missing it (a set of numbers no sheet has shown): the least reach.
+  const end = under >= 0 && a > 0 ? (-b + Math.sqrt(under)) / (2 * a) : 0;
+  return Math.max(n.nearL, end + n.gapL);
+}
+
+/**
+ * The blade for a knight at (x, y) riding the way `way`: the hair, then the core over it, both the seam's
+ * `tri` with its broad end the foot and its point ahead. Gives how far from his place the core's foot and
+ * its point lie, in L (0 and 0 where nothing was laid: a way that is no number).
+ */
+export function paintBlade(sink: WorldSink, x: number, y: number, way: number, n: Blade = bladeNumbers()): { near: number; far: number } {
+  if (!Number.isFinite(way) || !Number.isFinite(x) || !Number.isFinite(y)) return { near: 0, far: 0 };
+  const near = bladeFoot(way, n);
+  if (!Number.isFinite(near) || !(n.longL > 0) || !(n.wideL > 0)) return { near: 0, far: 0 };
+  const mid = near + n.longL / 2;
+  const mx = x + Math.cos(way) * mid;
+  const my = y + Math.sin(way) * mid;
+  sink.add('tri', mx, my, n.longL + n.hairL * FACING.hairLong, n.wideL + n.hairL * FACING.hairWide, way, n.hair, n.hairStrength);
+  sink.add('tri', mx, my, n.longL, n.wideL, way, n.core, n.strength);
+  return { near, far: near + n.longL };
+}
+
+/** The painter of the scene's item: the blade at the item's place along its `angle`. Nothing else is read. */
+export function facing(it: WorldItem, sink: WorldSink): void {
+  paintBlade(sink, it.x, it.y, it.angle);
+}
