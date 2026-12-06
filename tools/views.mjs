@@ -28,7 +28,7 @@ import { mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
-import { call, keepStill, openGamePage, sha256, windowsAsked } from './lib/game-page.mjs';
+import { SCROLLS, call, keepStill, openGamePage, sha256, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
 import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
 import { raiseBook, raiseWords } from './lib/judged-ride.mjs';
 import {
@@ -213,6 +213,9 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
             flashing = job.flashing;
           } else if (job.flashingMust === true) throw new Error(`the game's page has no call for the setting Flashing (window.showcase.setFlashing): the app's Game has no setFlashing and flashings, so "${job.flashing}" can not be told to the scene`);
         }
+        // A list turned to its end is of a ride's still (tools/lib/game-page.mjs, turnToEnd): a word of SCROLLS.
+        if (view.scroll !== undefined && !SCROLLS.includes(view.scroll)) throw new Error(`the view asks its list at "${view.scroll}": the words are ${SCROLLS.join(', ')}`);
+        if (view.scroll !== undefined && (job.replay === null || kind !== 'still')) throw new Error(`the view asks its list at its ${view.scroll}, and that is of a still of a ride: ${job.replay === null ? 'a screen opened at a fixed moment is laid as its file stands' : 'a clip is the ride as it runs'}`);
         if (job.replay === null) {
           await call(opened.page, 'openScreen', view.screen, ...(typeof view.moment === 'string' ? [view.moment] : []));
           loaded = null;
@@ -238,10 +241,17 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         const from = { replay: path, replaySha256: fileHash(path), seed: replay.seed, level: replay.start.level, second, step, ownWindow, diagnostic, flashing: job.flashing ?? null, interface: job.interface !== false };
         if (kind === 'still') {
           const now = await call(opened.page, 'toTick', step);
+          // The list turned as a player's wheel turns it, before the picture is kept; turned back after it, the
+          // picture held against the one before, so that the next still of this page is not a turned one unsaid.
+          const hand = view.scroll === undefined ? null : wheelHand(opened.page, window, picture);
+          const turned = hand === null ? null : await turnToEnd(hand);
           const still = await keepStill(opened.page, file, picture);
+          if (turned !== null && still.sha256 !== turned.end) throw new Error(`the still kept (${still.sha256.slice(0, 12)}) is not the picture the list ended on (${turned.end.slice(0, 12)}): the page draws two pictures of one standing moment`);
+          const screen = await call(opened.page, 'screen');
+          if (hand !== null) await turnBack(hand, turned);
           const proof = await stateProof(opened.page, path, replay, step, headless);
           const flashingTold = await toldFlashing(opened.page, job.flashing);
-          done.push({ ...base, ...from, flashingTold, run: now, screen: await call(opened.page, 'screen'), ...proof, bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
+          done.push({ ...base, ...from, flashingTold, run: now, screen, ...proof, ...(turned === null ? {} : { scroll: view.scroll, turns: turned.turns, plainSha256: turned.first }), bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
           continue;
         }
         // The clip: its pictures one after another, then the encoder.
@@ -380,7 +390,7 @@ export async function main(a = args()) {
   const pass = results.length > 0 && written.length === results.length;
   for (const r of results) {
     if (r.fault) console.log(`views:   FAIL  ${r.name}${r.window ? ` (${r.window})` : ''}: ${r.fault}`);
-    else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
+    else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}${turnedWords(r)}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
     else console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; the screen ${r.screen.id}/${r.screen.moment}`);
   }
   writeJson(`${out}/views.json`, record({ made: mt(), unit, from: where, trial, stepHz: hz, clipFps: fps, encoder, browser: launched?.version ?? null, drawing: launched?.drawing ?? null, pass, views: results }));
