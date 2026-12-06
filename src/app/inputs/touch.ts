@@ -3,6 +3,7 @@
 // the finger landed and comes after a finger dragged far (the chase, below). Its lean, past the dead zone and
 // times the sensitivity, is the steering.
 import { settingNumber, settingWord } from '../../data/index';
+import { touchStickRadiusPt } from '../open';
 import { STEER_GRID } from '../../sim/contract/index';
 
 const PCT = 100; // per cent: a unit
@@ -12,14 +13,15 @@ export function stickZoneTop(heightPx: number): number {
   return heightPx * (1 - settingNumber('touch_stick_zone_pct') / PCT);
 }
 
-const MODE = 'touch_stick_mode', SENSITIVITY = 'touch_stick_sensitivity', DEAD_ZONE = 'touch_stick_deadzone';
+const MODE = 'touch_stick_mode', SIZE = 'touch_stick_size', SENSITIVITY = 'touch_stick_sensitivity', DEAD_ZONE = 'touch_stick_deadzone';
 
 /**
- * A value of a setting of the stick, by its name. With no reader handed, the stick reads the data's start
- * values, as it did before.
+ * The player's value of a setting of the stick, by its name: the app hands the store's (src/app/game.ts), so
+ * that the mode, the size, the dead zone and the sensitivity are the ones the Settings' rows set
+ * (GAME-PLAN-settings.md l.45 to 48). With no reader handed, the data's start values.
  */
 export type ReadSetting = (name: string) => string | number;
-const atStart: ReadSetting = (name) => (name === MODE ? settingWord(MODE) : name === SENSITIVITY ? settingNumber(SENSITIVITY) : settingNumber(DEAD_ZONE));
+const atStart: ReadSetting = (name) => (name === MODE ? settingWord(MODE) : name === SIZE ? settingWord(SIZE) : name === SENSITIVITY ? settingNumber(SENSITIVITY) : settingNumber(DEAD_ZONE));
 
 /**
  * THE CHASE (game-plan/BALANCE-feel.md l.270: "in `floating` mode the anchor softly chases the thumb if
@@ -54,6 +56,13 @@ export class TouchStick {
   /** `reachPx`: the stick's radius, how far the finger travels for a full lean at the sensitivity of one. `read`: the player's settings. */
   constructor(private reachPx: number, private readonly read: ReadSetting = atStart) {}
   setReach(px: number): void { this.reachPx = px; }
+  /**
+   * The radius of the player's size of the stick (BALANCE-feel.md l.271), in the px the finger is told in:
+   * `pxPerPt` is the layout's scale times the window's device scale, the app's to hand.
+   */
+  fit(pxPerPt: number): void { this.reachPx = touchStickRadiusPt(String(this.read(SIZE))) * pxPerPt; }
+  /** The stick's radius as it stands, in the px the finger is told in. */
+  reach(): number { return this.reachPx; }
   begin(id: number, x: number, y: number, restAt: { x: number; y: number }): void {
     this.pointer = id;
     // floating: the stick is where the finger landed; fixed: it stands at its place and the finger leans from there.
@@ -106,10 +115,10 @@ export class TouchStick {
 }
 
 /**
- * The app's stick, on the player's own settings (`setting`: the store's reader, src/app/game.ts). It reads the
- * player's MODE (GAME-PLAN-settings.md l.45), so that the stick of a player who chose `fixed` does not move
- * under the chase; the sensitivity and the dead zone are still the data's start here.
+ * The app's stick, on the player's own settings (`setting`: the store's reader, src/app/game.ts): the four
+ * rows of the Settings' Controls that are the stick's (GAME-PLAN-settings.md l.45 to 48). The mode is read as a
+ * finger lands, the dead zone and the sensitivity at each reading of the steer, the size at each `fit`.
  */
 export function playerStick(setting: ReadSetting): TouchStick {
-  return new TouchStick(1, (name) => (name === MODE ? setting(name) : atStart(name)));
+  return new TouchStick(1, setting);
 }
