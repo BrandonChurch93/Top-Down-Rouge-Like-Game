@@ -244,14 +244,14 @@ def main():
         note = f"the still {r['px_a_L']} px a L, one px of the tile over {r['one_px_of_the_tile_is_drawn_over_px_of_the_window']} px of the window"
         blocks = [(f"{WINDOWS[w]}, {said_view[word]}: at 100 percent, about the knight",
                    two(pics['today'].crop(cut), pics['new'].crop(cut), f"TODAY'S TAKE (take 9) at 8.33 L, at 100 percent; {note}", f"THE NEW TAKE ({offer['take']}) at 8.33 L, at 100 percent; {note}", (word, w, 'knight'))),
-                  (f"THE GRASS ITSELF AT 300 PERCENT: the bare field, one box of {GRASS[0]} by {GRASS[1]} px of the still, the plainest grass found by script",
+                  (f"THE GRASS AT 300 PERCENT: the bare field, a box of {GRASS[0]} by {GRASS[1]} px, the plainest found by script",
                    two(big('today_bare', g), big('new_bare', g), f"TODAY'S TAKE at 300 percent (each px of the still three by three); mean step between neighbours {t['mean_step_between_neighbours_in_the_grass_box']} of 255",
                        f"THE NEW TAKE at 300 percent (each px of the still three by three); mean step between neighbours {nw['mean_step_between_neighbours_in_the_grass_box']} of 255", (word, w, 'grass')))]
         if 'the_box_of_the_wear_and_the_paving' in r:
             th = r['the_box_of_the_wear_and_the_paving']; b = tuple(th['box'])
             wide_cut = about(b, PANEL[w], W, H)
-            blocks.append((f"THE WEAR AND THE PAVING LYING IN THE GRASS, at 100 percent: the still as the game draws it, about the box found by script where the worn earth, the paving and the grass lie most evenly together",
-                           two(pics['today'].crop(wide_cut), pics['new'].crop(wide_cut), "IN TODAY'S GRASS, at 100 percent: the same wear and paving files", "IN THE NEW GRASS, at 100 percent: the same wear and paving files", (word, w, 'things'))))
+            blocks.append(("THE WEAR AND THE PAVING LYING IN THE GRASS, at 100 percent: the still as the game draws it",
+                           two(pics['today'].crop(wide_cut), pics['new'].crop(wide_cut), "IN TODAY'S GRASS, at 100 percent, about the box found by script where the worn earth, the paving and the grass lie most evenly together: the same wear and paving files", "IN THE NEW GRASS, at 100 percent, about the same box: the same wear and paving files", (word, w, 'things'))))
             blocks.append((f"THE WEAR AND THE PAVING AT 300 PERCENT: the bare field, that box of {GRASS[0]} by {GRASS[1]} px",
                            two(big('today_bare', b), big('new_bare', b), f"IN TODAY'S GRASS at 300 percent; mean step between neighbours in the box {th['mean_step_between_neighbours_today']} of 255",
                                f"IN THE NEW GRASS at 300 percent; mean step between neighbours in the box {th['mean_step_between_neighbours_new']} of 255", (word, w, 'things 300'))))
@@ -262,8 +262,8 @@ def main():
     small = lambda k: pics[k].resize((WIDE_W, round(pics[k].height * share)), Image.LANCZOS)
     a, b = small('today'), small('new')
     assert not np.array_equal(np.asarray(a), np.asarray(b)), 'the two whole windows are equal'
-    blocks = [(f"THE COMPUTER 1920x1080, {said_view['start']}: the whole window scaled to {share * 100:.0f} percent (not the still's own px)",
-               [[(f"TODAY'S TAKE (take 9) at 8.33 L, the whole window at {share * 100:.0f} percent", a, [])], [(f"THE NEW TAKE ({offer['take']}) at 8.33 L, the whole window at {share * 100:.0f} percent", b, [])]])]
+    blocks = [(f"THE COMPUTER 1920x1080, {said_view['start']}: the whole window at {share * 100:.0f} percent",
+               [[(f"TODAY'S TAKE (take 9) at 8.33 L, the whole window scaled to {share * 100:.0f} percent (not the still's own px)", a, [])], [(f"THE NEW TAKE ({offer['take']}) at 8.33 L, the whole window scaled to {share * 100:.0f} percent (not the still's own px)", b, [])]])]
     title = f"Dusk Knight - Working - The grass painted firmer, one new take of the base beside today's, both at 8.33 L, LA1.3, page {total} of {total}, the computer, the closer start, the whole window, {main_said}"
     p35.page(title, under, legend([('start', WIDE)]), blocks, title, numbers)
     json.dump(numbers, open(os.path.join(p35.OUT, 'firm-sheet.json'), 'w'), indent=1)
