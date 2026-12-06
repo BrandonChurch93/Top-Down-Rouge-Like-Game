@@ -1,0 +1,233 @@
+// node tests/app/hand-finger-check.mjs [--window=<name>] [--stills=<folder>]
+// THE FINGER ON THE OPEN HAND, ON THE REAL PAGE (kit/addenda/037, rule 4: "the sheet over the card, wherever a
+// finger rests on a card for `level_up_long_press_s`, on every shape. A long press never chooses, and lifting
+// the finger closes the sheet"; rule 5: a dimmed tool keeps "their reason on demand"). tests/app/hand-rest.test.ts
+// holds the count step by step on the app's core under Node; this holds that the BUILT PAGE, running by its own
+// clock (mode=live, a fresh save), takes a finger so: a ride begun from the Title, the knight left standing
+// until the first hand opens and its moment is at rest, then the pointers of a finger (pointerType touch) sent
+// to the page's own canvas and window, where the page listens.
+// The ride before the first hand is hastened, and a Pause the page lays on itself for a stalled picture is
+// resumed, as tests/app/hand-page-check.mjs does and says; from the step a hand opens no step is asked beside
+// the loop's.
+// The proof holds when:
+//   1. a finger that lands on a card and rests chooses nothing at its landing, and the fact
+//      `ui().handDetail` says the card from some picture on, the hand and its moment at rest as they were;
+//   2. the picture with the detail is not the picture without it;
+//   3. the lift closes it: the fact says nothing more, and the same hand stands at rest, nothing chosen;
+//   4. a finger that lands on a card and slides off its landing before it lifts chooses nothing;
+//   5. a finger that rests on a tool is told the tool by its name of the layout, and its lift acts on nothing
+//      (the charges and the cards stand as they were);
+//   6. a tap, down and up at once, chooses: the choice is told.
+// Last line: `hand-finger: PASS` or `hand-finger: FAIL`; exit code 0 only on PASS.
+import { createHash } from 'node:crypto';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
+import { config } from '../../tools/lib.mjs';
+
+// The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
+const PATIENCE_MS = 240000;
+const REST_MS = 50;
+/** The steps the watch asks of the page's core on each picture before the first hand opens. */
+const HASTE = 30;
+/** The pictures waited after a lift before the hand is read again (the check's own). */
+const AFTER = 4;
+/** The times a part is tried again where the page paused itself under the finger (software drawing). */
+const TRIES = 3;
+const FIRST_CARD = 'card:0';
+const TOOL = 'run.card.tool_reroll';
+const WINDOW = 'phoneUpright';
+/** The finger's own number among the pointers (the check's own). */
+const FINGER = 7;
+
+/** Put in the page before its own code: the ride to the first hand hastened, the page's own Pause resumed, both counted. */
+const WATCH_SCRIPT = `(() => {
+  const W = (window.__handFinger = { resumed: 0, hastened: 0, faults: [], pictures: 0 });
+  const look = () => {
+    try {
+      W.pictures += 1;
+      const g = window.game;
+      const state = g && g.state ? g.state() : null;
+      if (state) {
+        const ui = g.core.ui();
+        if (state.run.pause !== null && (ui.selfPause ?? null) !== null && g.pressControl('run.pause.resume')) W.resumed += 1;
+        if (state.run.overlay === null && !W.met) {
+          for (let i = 0; i < ${HASTE}; i++) {
+            const now = g.state();
+            if (now === null || now.run.overlay !== null || now.run.pause !== null || now.run.end !== null) break;
+            g.core.step();
+            W.hastened += 1;
+          }
+        } else if (state.run.overlay !== null && state.run.overlay.kind === 'hand') W.met = true;
+      }
+    } catch (e) { W.faults.push(String(e && e.message ? e.message : e).slice(0, 200)); }
+    requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
+})()`;
+
+const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? null;
+const only = arg('window') ?? WINDOW;
+const stills = arg('stills');
+
+ensureBuilt();
+const site = await serveDist();
+const { browser, drawing } = await launch({});
+let bad = 0;
+const say = (ok, text) => { if (!ok) bad += 1; console.log(`hand-finger: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
+console.log(`hand-finger: drawing with ${drawing}`);
+
+try {
+  const win = config().windows[only];
+  if (typeof win !== 'object') throw new Error(`No window named ${only} in config/showcase.json.`);
+  const name = only;
+  const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+  await context.addInitScript(WATCH_SCRIPT);
+  const page = await context.newPage();
+  const faults = [];
+  page.on('pageerror', (e) => faults.push(String(e.message).slice(0, 200)));
+  await page.goto(`${site.url}?mode=live&window=${name}`);
+  const until = async (what, test, given) => {
+    const t0 = Date.now();
+    for (;;) {
+      if (await page.evaluate(test, given)) return true;
+      if (Date.now() - t0 > PATIENCE_MS) { say(false, `${name}: ${what} did not come in ${PATIENCE_MS} ms`); return false; }
+      await new Promise((r) => setTimeout(r, REST_MS));
+    }
+  };
+  /** The hand as the page stands: its number, its cards, the charges, the moment's part, the fact and the Pause. */
+  const read = () => page.evaluate(() => {
+    const g = window.game;
+    const state = g.state();
+    const open = state === null ? null : state.run.overlay;
+    const hand = open !== null && open.kind === 'hand' ? open : null;
+    const ui = g.core.ui();
+    return {
+      hand: hand === null ? null : hand.handNo,
+      cards: hand === null ? null : JSON.stringify(hand.cards),
+      charges: state === null ? null : JSON.stringify(state.charges),
+      part: (ui.handMoment ?? null) === null ? null : ui.handMoment.name,
+      detail: ui.handDetail ?? null,
+      paused: state !== null && state.run.pause !== null,
+      pictures: window.__handFinger.pictures,
+    };
+  });
+  /** A pointer of the finger, on the middle of a control as the page lays it and `slide` of its width aside. */
+  const finger = (type, id, slide = 0) => page.evaluate(({ type, id, slide, pointer }) => {
+    const canvas = document.getElementById('stage');
+    const k = window.game.controls().find((b) => b.id === id);
+    if (!k || !canvas) return false;
+    const r = canvas.getBoundingClientRect();
+    const at = { clientX: r.left + r.width * (k.x + k.width / 2 + slide * k.width) / canvas.width, clientY: r.top + r.height * (k.y + k.height / 2) / canvas.height };
+    (type === 'pointerdown' ? canvas : window).dispatchEvent(new PointerEvent(type, { pointerId: pointer, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, button: 0, ...at }));
+    return true;
+  }, { type, id, slide, pointer: FINGER });
+  /** The picture the game draws, by its hash; written where stills are asked for. */
+  const still = async (word) => {
+    const url = await page.evaluate(() => window.showcase.gamePng()).catch((e) => `fault: ${String(e.message ?? e).slice(0, 120)}`);
+    if (!url.startsWith('data:')) return url;
+    const bytes = Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
+    if (stills !== null) { mkdirSync(stills, { recursive: true }); writeFileSync(join(stills, `${name}-${word}.png`), bytes); }
+    return createHash('sha256').update(bytes).digest('hex');
+  };
+  const atRest = () => until('the hand at rest, unpaused', () => {
+    const g = window.game;
+    const s = g && g.state ? g.state() : null;
+    const ui = s ? g.core.ui() : null;
+    return !!s && s.run.pause === null && s.run.overlay !== null && s.run.overlay.kind === 'hand' && (ui.handMoment ?? null) !== null && ui.handMoment.name === 'rest';
+  });
+  const pictures = async (n) => until(`${n} pictures more`, (to) => window.__handFinger.pictures >= to, (await read()).pictures + n);
+  /**
+   * A finger rests on a control until the fact stands, then lifts. Tried again where the page paused itself
+   * under the finger (the Pause ends the rest, as it must: the hand's screen does not stand under it).
+   */
+  const restOn = async (id, word) => {
+    for (let i = 0; i < TRIES; i++) {
+      if (!await atRest()) return null;
+      const before = await read();
+      const plain = await still(`${word}-before`);
+      if (!await finger('pointerdown', id)) return { before, fault: `the page lays no control ${id}` };
+      const landed = await read();
+      // The wait ends too where the hand did not stay as it was: a Pause, a choice, another hand, none.
+      const stood = await until(`the detail of ${id}`, (hand) => {
+        const g = window.game;
+        const s = g.state();
+        const ui = g.core.ui();
+        return (ui.handDetail ?? null) !== null || s === null || s.run.pause !== null || s.run.overlay === null || s.run.overlay.handNo !== hand || (ui.handMoment ?? null) === null || ui.handMoment.name !== 'rest';
+      }, before.hand);
+      const told = await read();
+      const shown = told.detail === null ? null : await still(`${word}-detail`);
+      await finger('pointerup', id);
+      const lifted = await read();
+      await pictures(AFTER);
+      const after = await read();
+      if (stood && told.detail === null && told.paused) continue;
+      return { before, landed, told, lifted, after, plain, shown };
+    }
+    return { fault: `the page paused itself under the finger ${TRIES} times` };
+  };
+
+  const title = await until('the Title', () => !!window.game && window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride'));
+  const began = title && await page.evaluate(() => window.game.pressControl('menu.title.ride'));
+  say(began === true, `${name}: RIDE pressed on the Title of a fresh save`);
+
+  // 1 to 3. A finger rests on a card.
+  const card = began === true ? await restOn(FIRST_CARD, 'card') : null;
+  const same = (a, b) => a.hand === b.hand && a.cards === b.cards && a.charges === b.charges;
+  say(card !== null && card.fault === undefined && card.landed.part === 'rest' && same(card.before, card.landed) && card.landed.detail === null,
+    `${name}: a finger landed on ${FIRST_CARD} chooses nothing at its landing (${JSON.stringify(card?.fault ?? { part: card?.landed.part, hand: card?.landed.hand, detail: card?.landed.detail })})`);
+  say(card !== null && card.fault === undefined && JSON.stringify(card.told.detail) === JSON.stringify({ card: 0 }) && card.told.part === 'rest' && same(card.before, card.told),
+    `${name}: resting, the fact says the card and the hand stands at rest as it was (${JSON.stringify(card?.told?.detail ?? null)}, ${card?.told?.part}, ${card ? card.told.pictures - card.landed.pictures : '-'} pictures after the landing)`);
+  say(card !== null && card.fault === undefined && typeof card.plain === 'string' && typeof card.shown === 'string' && !card.plain.startsWith('fault') && !card.shown.startsWith('fault') && card.plain !== card.shown,
+    `${name}: the picture with the detail is not the picture without it (${String(card?.plain).slice(0, 12)} and ${String(card?.shown).slice(0, 12)})`);
+  say(card !== null && card.fault === undefined && card.lifted.detail === null && card.after.detail === null && card.after.part === 'rest' && same(card.before, card.after),
+    `${name}: the lift closed it and nothing was chosen (${JSON.stringify({ detail: card?.after?.detail ?? null, part: card?.after?.part, hand: card?.after?.hand })})`);
+
+  // 4. A finger that slides off its landing chooses nothing.
+  let slid = null;
+  if (card !== null && card.fault === undefined && await atRest()) {
+    const before = await read();
+    await finger('pointerdown', FIRST_CARD);
+    await finger('pointermove', FIRST_CARD, 1);
+    await finger('pointerup', FIRST_CARD, 1);
+    await pictures(AFTER);
+    slid = { before, after: await read() };
+  }
+  say(slid !== null && (slid.after.paused || (slid.after.part === 'rest' && same(slid.before, slid.after) && slid.after.detail === null)),
+    `${name}: a finger that slid a card's width off its landing and lifted chose nothing (${JSON.stringify(slid === null ? null : { part: slid.after.part, hand: slid.after.hand, paused: slid.after.paused })})`);
+
+  // 5. A finger rests on a tool.
+  const tool = slid !== null ? await restOn(TOOL, 'tool') : null;
+  const toolName = tool !== null && tool.fault === undefined && tool.told.detail !== null ? tool.told.detail.tool : undefined;
+  say(tool !== null && tool.fault === undefined && typeof toolName === 'string' && toolName.endsWith(TOOL.slice(TOOL.lastIndexOf('_') + 1)) && tool.after.detail === null && tool.after.part === 'rest' && same(tool.before, tool.after),
+    `${name}: a finger resting on ${TOOL} is told the tool by its name of the layout (${JSON.stringify(tool?.fault ?? tool?.told?.detail ?? null)}), and its lift acted on nothing (${JSON.stringify({ part: tool?.after?.part, charges: tool?.after?.charges })})`);
+  say(tool !== null && tool.fault === undefined && typeof tool.plain === 'string' && typeof tool.shown === 'string' && !tool.plain.startsWith('fault') && !tool.shown.startsWith('fault') && tool.plain !== tool.shown,
+    `${name}: the picture with the tool's caption is not the picture without it (${String(tool?.plain).slice(0, 12)} and ${String(tool?.shown).slice(0, 12)})`);
+
+  // 6. A tap chooses.
+  let tap = null;
+  if (tool !== null && tool.fault === undefined && await atRest()) {
+    const before = await read();
+    await finger('pointerdown', FIRST_CARD);
+    await finger('pointerup', FIRST_CARD);
+    const chose = await until('the choice', () => {
+      const g = window.game;
+      const s = g.state();
+      const ui = g.core.ui();
+      return ((ui.handMoment ?? null) !== null && ui.handMoment.name === 'choice') || s === null || s.run.overlay === null;
+    });
+    tap = { before, chose, after: await read() };
+  }
+  say(tap !== null && tap.chose && (tap.after.part === 'choice' || tap.after.hand !== tap.before.hand),
+    `${name}: a tap on ${FIRST_CARD} chose (${JSON.stringify(tap === null ? null : { part: tap.after.part, hand: tap.after.hand, from: tap.before.hand })})`);
+
+  const told = await page.evaluate(() => window.__handFinger);
+  console.log(`hand-finger: NOTE  ${name}: the ride before the first hand was hastened by ${told.hastened} steps of the page's own core; the page paused itself on a stalled picture and was resumed ${told.resumed} times (software drawing)`);
+  say(faults.length === 0 && told.faults.length === 0, `${name}: the page threw nothing (${JSON.stringify([...faults, ...told.faults].slice(0, 3))})`);
+  await context.close();
+} finally {
+  await browser.close();
+  await site.close();
+}
+console.log(`hand-finger: ${bad === 0 ? 'PASS' : 'FAIL'}`);
+process.exit(bad === 0 ? 0 : 1);
