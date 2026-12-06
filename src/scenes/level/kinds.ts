@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
-import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -260,6 +260,18 @@ export interface DrawItem {
    */
   paintCut: WorldItem['paintCut'];
   /**
+   * kind hazard, a LIVE item whose printed mark is a word of the sweep (src/contracts/world.ts, WorldItem.part,
+   * T52; src/sim/contract/marks.ts, sweepTurnOf): the part of the printed fan that hurts on this tick, `angle`
+   * its middle and `arc` its half angle, copied from the hazard's own live shape (a sector: `dir`,
+   * `halfAngle`); nothing reckoned, nothing laid between two ticks. Undefined in the tell, on every other
+   * mark and on every other kind. The object is the model's own, used again at the next picture.
+   * T53, the five words more of a mark kept whole (marks.ts, markFrontOf; model.ts, frontPart): a beam's
+   * `wide` from the tell's first tick and its `angle` in the strike; a head's `angle` and `arc` in the
+   * strike; a band's `angle`, `arc`, `inner` and `outer` (a fan's) or `inner` and `outer` (a ring's) in the
+   * strike. A key that is not its word's is absent.
+   */
+  part: WorldItem['part'];
+  /**
    * kind enemy, ON A BOSS'S PART ALONE (the form `part`), living or dead: HOW THE PART STANDS, as the rules
    * say it (src/sim/contract/types.ts, Enemy.stand, T51: `how` one of 'planted', 'held', 'lie'; `since` the
    * tick it came to stand so; `until`, on a lying part alone and once known, the tick it stands again). The
@@ -397,7 +409,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined,
   };
 }
 
@@ -967,6 +979,34 @@ export function isChargeShield(it: { look: string; shape?: string | undefined })
  */
 export const SHAPE_KEPT_S = 0.1;
 
+/** The phase of a weapon's shape that hurts (src/sim/contract/types.ts, WeaponShape.phase). */
+export const SHAPE_LIVE = 'live' satisfies WeaponShape['phase'];
+
+/**
+ * The knight's weapons' shapes that the scene lists on, after they left the rules' list, FOR AS LONG AS THE
+ * RULES TOLD THEM LIVE, each by its look and the kind of its shape (the effects' painter's ask of Dec 6,
+ * 2026, 10:38 AM MT, row 2: "[LANCE_LOOK, 'capsule'] kept for the thrust's own live time (8 ticks by the
+ * rules' data today, read by its name, not typed)"; the lead's yes of 10:37 AM MT: "the kept length is the
+ * shape's own told life (its until less its from), no row of the data typed; the kept lane stays in the
+ * world where it lay on its last live step ... and does not turn with him"): the Lance's lane, the jab's
+ * and the couched thrust's alike, each its own time.
+ * PICK (the two mails name one length two ways: "8 ticks" is the lane's ticks with both ends counted,
+ * `until` less `from` and the tick of `from` itself; "its until less its from" alone is one fewer): the
+ * ticks it was live, both ends counted, as a shape of one tick is live one tick (src/sim/contract/ticks.ts,
+ * "every timer counts from the tick it starts"). To undo: the one sum in model.ts, keptAfter.
+ * PICK (the ask names the thrust's LIVE time; the Lance lays its wind-up as a capsule of the same look in
+ * the phase `tell`, src/sim/weapons/knight_lance.ts): the row is of a shape in the phase SHAPE_LIVE; the
+ * wind-up's capsule is kept the scene's short time, as it was. To undo: drop the phase from keptAfter.
+ */
+export const SHAPES_KEPT_THEIR_LIFE: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [LANCE_LOOK, 'capsule'],
+];
+
+/** True for a weapon's shape of that look and kind that is kept on for as long as it was live (SHAPES_KEPT_THEIR_LIFE). */
+export function isShapeKeptItsLife(look: string, shape: string | undefined): boolean {
+  return SHAPES_KEPT_THEIR_LIFE.some(([l, k]) => l === look && k === shape);
+}
+
 /**
  * The longest whole life, in ticks, of a weapon's shape that is a SHORT SHOW of the rules: one the scene lets
  * run out on its own clock where the world stands (model.ts, shapes; the effects' painter's ask of Dec 6,
@@ -1011,12 +1051,12 @@ export const RING_STONE_BOUNCE = 'stoneBounce';
  * LIFT for a pose that stands fewer than 20 steps: the bar keeps its place and is drawn over the weapon. (b)
  * A lift for a pose of 20 steps or more is kept (the Ogre's raised club was the fault it cures), and it
  * EASES: up over 8 steps, down over 8 steps, never in one step; the frozen body's lift the same").
- * The two counts are the ruling's own, in steps of the rules; they are no row of the plan and no setting of
- * the data yet (asked of the lead by mail: two settings to read them from). PICK until then: named here,
- * once each. To undo: read them from the data.
+ * The two counts are the ruling's own, in steps of the rules, read from the data by their names
+ * (kit/addenda/039; the settings `bar_lift_pose_steps` and `bar_lift_ease_steps`, in the data since round
+ * T52; the data builder's row of Dec 6, 2026, 11:23 AM MT). The PICK that typed them here is gone.
  */
-export const BAR_LIFT_POSE_STEPS = 20;
-export const BAR_LIFT_EASE_STEPS = 8;
+export const BAR_LIFT_POSE_STEPS = settingNumber('bar_lift_pose_steps');
+export const BAR_LIFT_EASE_STEPS = settingNumber('bar_lift_ease_steps');
 
 /**
  * The role word of a lord's fight (src/sim/contract/types.ts, BossFight.role: "a lord fills 'lord'"; the
@@ -1093,6 +1133,24 @@ export const WARNING_SOLID = 'solid';
  * `neutral` is one look for all of them, as before.
  */
 export const WARNING_NEUTRAL = 'neutral';
+
+/** The contract's word of a broken neutral aura about a body (src/sim/contract/types.ts, NEUTRAL_MARK_KINDS), as the item's `mark` carries it. */
+export const AURA_MARK = 'aura' satisfies NeutralMarkKind;
+
+/**
+ * THE GAP BETWEEN AN AURA'S LINE, WHERE IT BEGINS, AND THE SMALL BAR OF THE BODY IT STANDS ABOUT, in L (the
+ * lead's rulings of Dec 6, 2026, 9:58 AM MT: "the Rally's aura rim begins clear of the boss's bar by a named
+ * gap; the bar stays", and of 10:23 AM MT on the sheet of both ways: "THE GAP 0.10 L: YOUR PICK YES, as a
+ * NAMED value of the scene's in one place with its PICK line (not typed where it is used), the same in L in
+ * every window"). The scene writes the bar's farthest corner from the aura's middle and this gap as the
+ * item's `size2` (model.ts, auraBegins; src/contracts/world.ts, WorldItem.size2 on an aura: the radius the
+ * whole of the line stands outside when it begins); the line's breadth is the painter's alone.
+ * PICK (no line of the plan names a gap between a harmless cue and a body's bar; game-plan/ENEMIES-elites.md
+ * l.43 gives the aura its radius and its time alone): a tenth of a L, the gap of way A on that sheet (MEASURED
+ * there from the drawn pictures: 9, 10 and 13 px on the computer, the upright phone and the iPad). To undo:
+ * this one value; 0 lays the line against the bar's corner.
+ */
+export const AURA_BAR_GAP_L = 0.1;
 
 /**
  * Every look of the row `warning`: the four shapes of an event's mark, the entry mark, a solid's mark, the
@@ -1462,6 +1520,37 @@ export const PYRE_LOOK = 'pyre_nova';
 export const SHAPES_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   [PYRE_LOOK, 'ring'],
 ];
+
+/** The Greatsword: the look of its shapes, the weapon's id (src/sim/weapons/greatsword.ts), plain and evolved alike. */
+export const SWORD_LOOK = 'greatsword';
+
+/**
+ * The word of a weapon's shape listed ONCE MORE as its reach on the ground (the item's `state`; the first
+ * listing keeps the rules' phase). It is a shape of the knight's weapon and no mark: no reader of danger
+ * reads it (the lead's bound of Dec 6, 2026, 10:37 AM MT).
+ */
+export const SHAPE_REACH = 'reach';
+
+/**
+ * The knight's weapons' shapes that are listed A SECOND TIME, ON THE GROUND UNDER THE DANGER MARKS, each by
+ * its look and the kind of its shape (the effects' painter's ask of Dec 6, 2026, 10:38 AM MT, row 1, on the
+ * lead's ruling of the reach sheet: "Brandon could not tell where his weapons hit"; the lead's yes of 10:37
+ * AM MT): the Greatsword's sector, plain and evolved alike (one look), live and kept alike. The first
+ * listing stays where it is, over the bodies ("the cut's arc stays over the bodies"); the second lies where
+ * the Pyre Nova's ring does (SHAPES_UNDER_THE_MARKS) and carries the first's every word but `state`, which
+ * says SHAPE_REACH. It is listed on the pictures the first is listed on and on no other.
+ * PICK (no plan line names a reach on the ground for the sword: game-plan/BALANCE-weapons.md gives its
+ * rules alone): the ask as it is worded; the row is the look WITH its kind. To undo: drop the row.
+ */
+export const SHAPES_REACH_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [SWORD_LOOK, 'sector'],
+];
+
+/** True for a weapon's shape of that look and kind that is listed once more as its reach under the marks (SHAPES_REACH_UNDER_THE_MARKS). */
+export function isShapeReachUnderTheMarks(look: string, shape: string | undefined): boolean {
+  for (const [l, s] of SHAPES_REACH_UNDER_THE_MARKS) if (l === look && s === shape) return true;
+  return false;
+}
 
 /** True for a weapon's shape of that look and kind that is listed on the ground under the marks (SHAPES_UNDER_THE_MARKS). */
 export function isShapeUnderTheMarks(look: string, shape: string | undefined): boolean {

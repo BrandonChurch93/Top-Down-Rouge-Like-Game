@@ -5,6 +5,10 @@
 // frame `<key>` of keys/<key>.png, its dark edge the frame `edge-<key>` of edge/<key>.png, each with the sheet it is
 // from; the white shape of a hit is made by the draw (src/world/bodies/flash.ts) and is no frame of a part.
 // What is held here is read from each folder as it lies: keys/index.json names the keys, and no count is typed.
+// SINCE THE BAKE (the lead's ruling of Dec 6, 2026, 12:49 AM MT, and his word of 8:59 AM MT for these folders): the
+// dark edge is baked into its key by assets-src/body-common/bake.py, so a key is the frame `<key>` of
+// baked/<key>.png, made `of` keys/<key>.png and edge/<key>.png, and the part names no frame `edge-<key>`; the
+// bake itself is held by tests/world/rider/bodies-baked.test.ts.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -17,7 +21,7 @@ vi.setConfig({ testTimeout: LIMIT_MS });
 const ROOT = join(__dirname, '..', '..', '..');
 const BODIES = ['body-la1-brigand-crossbowman', 'body-la1-warhorn-herald'] as const;
 
-interface Frame { name: string; file: string; from?: string }
+interface Frame { name: string; file: string; from?: string; of?: string[] }
 interface Part { part: string; frames: Frame[]; looks: { sets: Record<string, string[]> }[] }
 const json = <T>(rel: string): T => JSON.parse(readFileSync(join(ROOT, rel), 'utf8')) as T;
 
@@ -33,22 +37,24 @@ describe.each(BODIES)('%s: its part as the pack reads it', (body) => {
     expect(part().part).toBe(body);
   });
 
-  it('names every cut key as the frame of its own picture under keys/', () => {
+  it('names every cut key as the frame of its baked picture, made of its own picture under keys/ and its dark edge under edge/', () => {
     const frames = new Map(part().frames.map((f) => [f.name, f]));
-    for (const key of Object.keys(keys())) expect(frames.get(key)?.file, key).toBe(`keys/${key}.png`);
+    for (const key of Object.keys(keys())) {
+      expect(frames.get(key)?.file, key).toBe(`baked/${key}.png`);
+      expect(frames.get(key)?.of, key).toEqual([`keys/${key}.png`, `edge/${key}.png`]);
+    }
   });
 
-  it('names every key\'s dark edge as the frame edge-<key> of its picture under edge/', () => {
-    const frames = new Map(part().frames.map((f) => [f.name, f]));
-    for (const key of Object.keys(keys())) expect(frames.get(`edge-${key}`)?.file, key).toBe(`edge/${key}.png`);
+  it('names no key\'s dark edge as a frame of its own: the edge is in the key', () => {
+    expect(part().frames.filter((f) => f.name.startsWith('edge-')).map((f) => f.name)).toEqual([]);
   });
 
   it('names no flash frame: the draw makes the white shape of a hit from the key', () => {
     expect(part().frames.filter((f) => f.name.startsWith('flash-') || f.file.startsWith('flash/')).map((f) => f.name)).toEqual([]);
   });
 
-  it('names nothing beside a key and its edge, and no frame twice', () => {
-    const want = Object.keys(keys()).flatMap((key) => [key, `edge-${key}`]).sort();
+  it('names nothing beside a key, and no frame twice', () => {
+    const want = Object.keys(keys()).sort();
     expect(part().frames.map((f) => f.name).sort()).toEqual(want);
   });
 
@@ -56,7 +62,8 @@ describe.each(BODIES)('%s: its part as the pack reads it', (body) => {
     const cut = keys();
     for (const f of part().frames) {
       expect(existsSync(join(ROOT, dir, f.file)), f.file).toBe(true);
-      expect(f.from, f.name).toBe(cut[f.name.replace(/^edge-/, '')]?.sheet);
+      for (const of of f.of ?? ['no file it is made of']) expect(existsSync(join(ROOT, dir, of)), `${f.name}: ${of}`).toBe(true);
+      expect(f.from, f.name).toBe(cut[f.name]?.sheet);
       expect(existsSync(join(ROOT, dir, f.from ?? 'no sheet')), `${f.name}: ${f.from}`).toBe(true);
     }
   });

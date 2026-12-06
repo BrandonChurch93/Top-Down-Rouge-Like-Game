@@ -315,7 +315,16 @@ function hungChain(code: string, heading: string): LordCard {
       // rear cone is drawn.
       c.own.mem['x'] = c.body.pos.x;
       c.own.mem['y'] = c.body.pos.y;
-      lay(c, this, fan(c.body.pos, c.own.aim + TURN / 2, full / 2, reach), strikeAt, of).own['part'] = 'sweep';
+      const sweep = lay(c, this, fan(c.body.pos, c.own.aim + TURN / 2, full / 2, reach), strikeAt, of);
+      sweep.own['part'] = 'sweep';
+      // The fan's mark (the contract's T53, DANGER_MARK_KINDS; the lead's order of Dec 6, 2026, 10:42 AM
+      // MT): the WHOLE fan as laid at this lock, from this tick, kept to the hazard's last tick (l.31 "Marks
+      // that outlast the wind-up remain as an active outline until the last damaging frame"). The strike
+      // rewrites `shape`, the head that hurts, and never this.
+      // PICK (l.533 names the far edge and no side; the strike's PICK below): the head turns with the
+      // state's growing angle, so the word is the head's of that turn; the word of a head that turns
+      // against it is written by no card of this file. To undo: the word, with the strike's turn.
+      sweep.mark = { kind: 'sweep.head', shape: { ...sweep.shape }, from: c.state.clock.tick };
       return of;
     },
     strike(c, t, of) {

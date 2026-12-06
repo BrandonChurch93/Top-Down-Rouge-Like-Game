@@ -51,22 +51,36 @@ const POINT_L = 1 / 96;
 const EPS = 1e-6;
 const DEG = Math.PI / 180;
 
-interface Cone { x: number; y: number; r: number; half: number; dir: number }
-const CONES: Record<string, Cone> = {
+interface Cone { x: number; y: number; r: number; half: number; dir: number; hole: number }
+const PIES: Record<string, Cone> = {
   // V1 Gate Sweep (l.66: "a 115-degree fan out to 2.6 L").
-  v1: { x: 1.3, y: -0.7, r: 2.6, half: 57.5 * DEG, dir: 0.4 },
+  v1: { x: 1.3, y: -0.7, r: 2.6, half: 57.5 * DEG, dir: 0.4, hole: 0 },
   // V5 Banner Reversal (l.110: "a 145-degree fan out to 2.5 L").
-  v5: { x: -4.2, y: 3.1, r: 2.5, half: 72.5 * DEG, dir: -2.2 },
+  v5: { x: -4.2, y: 3.1, r: 2.5, half: 72.5 * DEG, dir: -2.2, hole: 0 },
   // A narrow one, up the screen.
-  thin: { x: 0.5, y: 0.25, r: 1.2, half: 20 * DEG, dir: -Math.PI / 2 + 0.1 },
+  thin: { x: 0.5, y: 0.25, r: 1.2, half: 20 * DEG, dir: -Math.PI / 2 + 0.1, hole: 0 },
 };
+// THE CONE WITH THE HOLE (the lead's ruling of Dec 6, 2026, 4:36 AM MT: "W2 Crooked Axe: SWEPT, a build of its
+// own for the cone with the hole (the pocket under the haft stays unfilled), red first";
+// game-plan/ENEMIES-lords.md l.153: "Warn the outer 1.05 L to 2.5 L of a 100-degree sweep, with the unfilled
+// pocket under the haft. A wedge moves left to right through the edge"). The same law on the band between the
+// hole and the reach: the edge runs from under the hole's edge to under the rim, the fill lies on the painted
+// band alone, each side ends on the hole with a round corner in the round apex's place, and NOTHING of the
+// sweep lies in the pocket. RED FIRST, Dec 6, 2026 (the stamp is in the report).
+const BANDS: Record<string, Cone> = {
+  // W2 Crooked Axe (l.153).
+  w2: { x: -0.9, y: 1.4, r: 2.5, half: 50 * DEG, dir: 2.1, hole: 1.05 },
+  // A thin band far out, down the screen.
+  far: { x: 2.2, y: -3.3, r: 3.1, half: 32 * DEG, dir: Math.PI / 2 - 0.3, hole: 2.2 },
+};
+const CONES: Record<string, Cone> = { ...PIES, ...BANDS };
 
 const WITH = SWEEP.word;
 const AGAINST = `${SWEEP.word}.${SWEEP.asAgainst}`;
 const named = (word: string, look: string): string => `${word}.${look}`;
 
 function row(c: Cone, t: number, word: string | undefined, more: Partial<WorldItem> = {}): WorldItem {
-  return item('hazard', { look: 'sector.Heavy', form: 'tell', t, x: c.x, y: c.y, size: c.r, size2: 0, angle: c.dir, arc: c.half, ...(word === undefined ? {} : { mark: word }), ...more } as Partial<WorldItem>);
+  return item('hazard', { look: 'sector.Heavy', form: 'tell', t, x: c.x, y: c.y, size: c.r, size2: c.hole, angle: c.dir, arc: c.half, ...(word === undefined ? {} : { mark: word }), ...more } as Partial<WorldItem>);
 }
 
 /** What the game's painter lays of an item, its wash apart. */
@@ -93,6 +107,12 @@ function own(it: WorldItem, other: WorldItem): Part[] {
 
 /** The sweep's own parts at a share of the tell: what the plain cone of the same row does not lay. */
 const swept = (c: Cone, t: number, word: string, more: Partial<WorldItem> = {}): Part[] => own(row(c, t, word, more), row(c, t, undefined, more));
+/**
+ * Every part of a cone asked with the fill, at a share of the tell: the fill is read of these and not of the
+ * sweep's own parts, since a plain cone with a hole lays a box of its own on a side's grown strip that the
+ * sweep lays too once the strip is whole (the two would be struck out as one).
+ */
+const filled = (c: Cone, t: number, word: string): Part[] => laid(row(c, t, named(word, SWEEP.asFilled)));
 
 const n = paintNumbers();
 const w = widths(n, POINT_L, true);
@@ -129,7 +149,8 @@ const on = (parts: Part[], x: number, y: number): number => parts.reduce((got, p
 function corners(p: Part): { x: number; y: number }[] {
   const unit = p.shape === 'box' ? [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]
     : p.shape === 'tri' ? [[0.5, 0], [-0.5, -0.5], [-0.5, 0.5]]
-      : p.shape === 'sector' ? [[0, 0], ...Array.from({ length: 9 }, (_, i) => { const a = -p.p0 + (p.p0 * 2 * i) / 8; return [Math.cos(a), Math.sin(a)]; })]
+      // A made sector with a hole of its own has its inner rim in the centre's place.
+      : p.shape === 'sector' ? [...(p.p1 > 0 ? [-1, 0, 1].map((k) => [Math.cos(k * p.p0) * p.p1, Math.sin(k * p.p0) * p.p1]) : [[0, 0]]), ...Array.from({ length: 9 }, (_, i) => { const a = -p.p0 + (p.p0 * 2 * i) / 8; return [Math.cos(a), Math.sin(a)]; })]
         : null;
   if (unit === null) throw new Error(`the test reads no corners of "${p.shape}"`);
   const c = Math.cos(p.rot);
@@ -139,7 +160,7 @@ function corners(p: Part): { x: number; y: number }[] {
 
 /** A place in a cone's own frame: `a` along a side from the apex, `b` across it the way `side` (radians from the side's line). */
 const frame = (c: Cone, line: number, across: number) => (a: number, b: number): [number, number] => [c.x + Math.cos(line) * a + Math.cos(across) * b, c.y + Math.sin(line) * a + Math.sin(across) * b];
-const cardOf = (c: Cone) => ({ kind: 'wedge' as const, x: c.x, y: c.y, r: c.r, hole: 0, dir: c.dir, half: c.half });
+const cardOf = (c: Cone) => ({ kind: 'wedge' as const, x: c.x, y: c.y, r: c.r, hole: c.hole, dir: c.dir, half: c.half });
 const WAYS: [string, 1 | -1][] = [[WITH, 1], [AGAINST, -1]];
 
 /** What is translucent ends here outside the card (paint.ts, paintDanger); half the edge's breadth with its surround. */
@@ -171,7 +192,8 @@ function lineAt(c: Cone, t: number, turn: 1 | -1): { ax: number; ay: number; bx:
   const from = c.dir - turn * c.half;
   const far = c.dir + turn * c.half;
   // How far behind the apex and beyond the card's reach a line beside a side runs inside the painted outline.
-  const back = (off: number): number => -Math.min(Math.sqrt(Math.max(0, under * under - off * off)), off / Math.tan(c.half));
+  // A side of a cone with a hole ends on the hole with a round corner: the line runs that far short of it.
+  const back = (off: number): number => c.hole > 0 ? c.hole - Math.sqrt(Math.max(0, under * under - off * off)) : -Math.min(Math.sqrt(Math.max(0, under * under - off * off)), off / Math.tan(c.half));
   const fore = (off: number): number => c.r + Math.sqrt(Math.max(0, under * under - off * off));
   if (st.lam > 0) {
     const at = frame(c, from, from - turn * (Math.PI / 2));
@@ -186,7 +208,9 @@ function lineAt(c: Cone, t: number, turn: 1 | -1): { ax: number; ay: number; bx:
     return { ax, ay, bx, by };
   }
   const head = from + turn * st.span;
-  return { ax: c.x, ay: c.y, bx: c.x + Math.cos(head) * (c.r + under), by: c.y + Math.sin(head) * (c.r + under) };
+  // Turning: from the apex, or from under the hole's edge, out to under the rim.
+  const near = c.hole > 0 ? c.hole - under : 0;
+  return { ax: c.x + Math.cos(head) * near, ay: c.y + Math.sin(head) * near, bx: c.x + Math.cos(head) * (c.r + under), by: c.y + Math.sin(head) * (c.r + under) };
 }
 const toLine = (l: { ax: number; ay: number; bx: number; by: number }, x: number, y: number): number => {
   const vx = l.bx - l.ax;
@@ -219,14 +243,14 @@ function owedAt(c: Cone, st: Stand, line: Side, turn: 1 | -1, x: number, y: numb
   let phi = turn * (Math.atan2(dy, dx) - from);
   while (phi <= backAt) phi += Math.PI * 2;
   while (phi > backAt + Math.PI * 2) phi -= Math.PI * 2;
-  if (d < AWAY * 3 || Math.min(phi - backAt, backAt + Math.PI * 2 - phi) * d < AWAY * 3) return null;
+  if (c.hole === 0 && (d < AWAY * 3 || Math.min(phi - backAt, backAt + Math.PI * 2 - phi) * d < AWAY * 3)) return null;
   const a = dx * Math.cos(from) + dy * Math.sin(from);
   if (phi < 0) {
     // Outside the entering side.
     if (!(st.lam > 0)) return 1;
     const off = -(dx * Math.cos(from + turn * (Math.PI / 2)) + dy * Math.sin(from + turn * (Math.PI / 2)));
     if (off < st.lam) return 0;
-    return a >= 0 && a <= c.r ? 1 : null;
+    return a >= c.hole && a <= c.r ? 1 : null;
   }
   if (phi <= 2 * c.half) {
     if (st.lam > 0) return 0;
@@ -238,7 +262,7 @@ function owedAt(c: Cone, st: Stand, line: Side, turn: 1 | -1, x: number, y: numb
   const a2 = dx * Math.cos(far) + dy * Math.sin(far);
   const off2 = dx * Math.cos(far + turn * (Math.PI / 2)) + dy * Math.sin(far + turn * (Math.PI / 2));
   if (off2 > st.mu) return 0;
-  return a2 >= 0 && a2 <= c.r ? 1 : null;
+  return a2 >= c.hole && a2 <= c.r ? 1 : null;
 }
 
 const owed = (c: Cone, t: number, turn: 1 | -1, x: number, y: number): 0 | 1 | null => owedAt(c, standAt(c, t), lineAt(c, t, turn), turn, x, y);
@@ -285,8 +309,16 @@ describe("a swept cone's edge: the words", () => {
     expect(SWEEP.hideOf).toBeLessThan(1);
   });
 
+  it('a guard against a green for nothing: the plain cone with a hole lays the head of its fill from the hole outward, and the core behind it', () => {
+    for (const c of Object.values(BANDS)) {
+      const plain = laid(row(c, 0.5, undefined));
+      expect(plain.filter(isPale).some((p) => p.shape !== 'box')).toBe(true);
+      expect(plain.filter((p) => p.colour === n.palette.core).length).toBeGreaterThan(0);
+    }
+  });
+
   it('a guard against a green for nothing: the plain cone lays its crescent, and no core in its tell', () => {
-    for (const c of Object.values(CONES)) {
+    for (const c of Object.values(PIES)) {
       const plain = laid(row(c, 0.5, undefined));
       const r = ((0.25 + 0.46 * 0.5) / 0.71) * (c.r + n.outsetL - n.coneInsetL);
       // The crescent's middle, on the cone's own middle line.
@@ -340,17 +372,34 @@ describe("a swept cone's edge: the line (cure a)", () => {
       it(`${name}, "${word}": at the first frame it lies on the painted entering side, a breath before the end (faded all but out) on the painted far side, at half the tell on the cone's middle line`, () => {
         const sideAt = (side: 1 | -1, s: number): [number, number] => {
           const e = c.dir + side * c.half;
-          return frame(c, e, e + side * (Math.PI / 2))(s * c.r, under);
+          return frame(c, e, e + side * (Math.PI / 2))(c.hole + s * (c.r - c.hole), under);
         };
         for (const s of [0.1, 0.5, 0.9]) {
           expect(on(swept(c, 0, word).filter(isPale), ...sideAt(-turn as 1 | -1, s)), `the entering side at ${s}`).toBe(1);
           expect(on(swept(c, 1 - LAST_BREATH, word).filter((p) => p.colour === n.palette.bright && p.alpha > 0 && p.alpha < 1), ...sideAt(turn, s)), `the far side at ${s}`).toBe(1);
-          expect(on(swept(c, 0.5, word).filter(isPale), c.x + Math.cos(c.dir) * s * (c.r + under), c.y + Math.sin(c.dir) * s * (c.r + under)), `the middle line at ${s}`).toBe(1);
+          const d = (c.hole > 0 ? c.hole - under : 0) + s * (c.r + under - (c.hole > 0 ? c.hole - under : 0));
+          expect(on(swept(c, 0.5, word).filter(isPale), c.x + Math.cos(c.dir) * d, c.y + Math.sin(c.dir) * d), `the middle line at ${s}`).toBe(1);
         }
       });
     }
 
-    it(`${name}: the crescent is gone where the edge is asked`, () => {
+    if (c.hole > 0) {
+      it(`${name}: the head of the fill from the hole outward is gone where the edge is asked, and nothing of the sweep lies in the pocket`, () => {
+        for (const t of sharesOf(c)) {
+          const mine = swept(c, t, WITH);
+          // The sweep's own pale is the one straight line.
+          expect(mine.filter(isPale).every((p) => p.shape === 'box'), `share ${t}`).toBe(true);
+          // The pocket: every place nearer the apex than the hole's painted edge, across the card's angle and beside it.
+          for (const k of [-1.4, -0.9, -0.4, 0, 0.4, 0.9, 1.4]) {
+            for (const d of [0.05, 0.3, 0.6, 0.9]) {
+              const at = d * (c.hole - n.outsetL - AWAY * 3);
+              if (!(at > 0)) continue;
+              expect(on(mine, c.x + Math.cos(c.dir + k * c.half) * at, c.y + Math.sin(c.dir + k * c.half) * at), `share ${t}, the pocket at ${k}, ${d}`).toBe(0);
+            }
+          }
+        }
+      });
+    } else it(`${name}: the crescent is gone where the edge is asked`, () => {
       const r = ((0.25 + 0.46 * 0.5) / 0.71) * (c.r + n.outsetL - n.coneInsetL);
       const mine = laid(row(c, 0.5, WITH)).filter(isPale);
       // A place on the crescent well aside of the edge (the edge stands on the middle line at half the tell).
@@ -364,12 +413,12 @@ describe("a swept cone's edge: the fill behind it (cure a)", () => {
     const reach = c.r + n.outsetL + 0.05;
     for (const [word, turn] of WAYS) {
       it(`${name}, "${word}": at the first frame no fill at all`, () => {
-        expect(swept(c, 0, named(word, SWEEP.asFilled)).filter((p) => p.colour === n.palette.core)).toHaveLength(0);
+        expect(filled(c, 0, word).filter((p) => p.colour === n.palette.core)).toHaveLength(0);
       });
 
       it(`${name}, "${word}": the core once on every place of the painted fan the edge has crossed, none ahead of it, none outside the painted fan`, () => {
         for (const t of sharesOf(c)) {
-          const core = swept(c, t, named(word, SWEEP.asFilled)).filter(isCore);
+          const core = filled(c, t, word).filter(isCore);
           let asked = 0;
           for (let y = c.y - reach + 0.0137; y <= c.y + reach; y += 0.0531) {
             for (let x = c.x - reach + 0.0071; x <= c.x + reach; x += 0.0531) {
@@ -384,21 +433,23 @@ describe("a swept cone's edge: the fill behind it (cure a)", () => {
         }
       });
 
-      it(`${name}, "${word}": at the tell's end the whole painted fan is filled: both grown sides, both round corners, the round apex`, () => {
-        const core = swept(c, 1, named(word, SWEEP.asFilled)).filter(isCore);
+      it(`${name}, "${word}": at the tell's end the whole painted fan is filled: both grown sides, both round corners, the round apex or the two corners on the hole`, () => {
+        const core = filled(c, 1, word).filter(isCore);
         for (const side of [-1, 1] as const) {
           const e = c.dir + side * c.half;
           const at = frame(c, e, e + side * (Math.PI / 2));
           // The grown side, its round corner, its half of the round apex.
-          for (const s of [0.05, 0.5, 0.95]) expect(on(core, ...at(s * c.r, under * 0.8)), `side ${side}, the strip at ${s}`).toBe(1);
+          for (const s of [0.05, 0.5, 0.95]) expect(on(core, ...at(c.hole + s * (c.r - c.hole), under * 0.8)), `side ${side}, the strip at ${s}`).toBe(1);
           expect(on(core, ...at(c.r + under * 0.55, under * 0.55)), `side ${side}, the corner`).toBe(1);
-          expect(on(core, c.x - Math.cos(c.dir - side * 0.2) * under * 0.7, c.y - Math.sin(c.dir - side * 0.2) * under * 0.7), `side ${side}, the apex`).toBe(1);
+          // A cone with a hole: the round corner where the side ends on the hole. Without one: the round apex.
+          if (c.hole > 0) expect(on(core, ...at(c.hole - under * 0.55, under * 0.55)), `side ${side}, the corner on the hole`).toBe(1);
+          else expect(on(core, c.x - Math.cos(c.dir - side * 0.2) * under * 0.7, c.y - Math.sin(c.dir - side * 0.2) * under * 0.7), `side ${side}, the apex`).toBe(1);
         }
       });
 
       it(`${name}, "${word}": no place wears the core twice, at any tick of a tell of 75`, () => {
         for (let i = 0; i <= 75; i += 1) {
-          const core = swept(c, i / 75, named(word, SWEEP.asFilled)).filter((p) => p.colour === n.palette.core);
+          const core = filled(c, i / 75, word).filter((p) => p.colour === n.palette.core);
           for (let y = c.y - reach + 0.0137; y <= c.y + reach; y += 0.0931) {
             for (let x = c.x - reach + 0.0071; x <= c.x + reach; x += 0.0931) expect(on(core, x, y), `tick ${i}`).toBeLessThanOrEqual(1);
           }
@@ -431,7 +482,7 @@ describe("a swept cone's edge: no piece of the fill ends on the middle of anothe
         const card = cardOf(c);
         for (let i = 0; i <= 75; i += 1) {
           const t = i / 75;
-          const core = swept(c, t, named(word, SWEEP.asFilled)).filter((p) => p.colour === n.palette.core);
+          const core = filled(c, t, word).filter((p) => p.colour === n.palette.core);
           const edge = lineAt(c, t, turn);
           const hidden = (x: number, y: number): boolean => outside(card, x, y) >= under - w.pale / 2 - NEAR || toLine(edge, x, y) <= bandHalf + NEAR;
           const all = core.map(sidesOf);
@@ -492,7 +543,7 @@ describe("a swept cone's edge: its strength (cure c)", () => {
     for (const c of Object.values(CONES)) {
       for (const [word] of WAYS) {
         for (let i = 1; i <= 75; i += 1) {
-          const core = swept(c, i / 75, named(word, SWEEP.asFilled)).filter((p) => p.colour === n.palette.core);
+          const core = filled(c, i / 75, word).filter((p) => p.colour === n.palette.core);
           expect(core.length, `tick ${i}`).toBeGreaterThan(0);
           for (const p of core) expect(p.alpha, `tick ${i}`).toBeCloseTo(n.coreStrength, 9);
         }
@@ -547,7 +598,8 @@ describe("a swept cone's strike (the lead's row of Dec 6, 2026, 3:15 AM MT)", ()
   }
   const headOf = (c: Cone, turn: 1 | -1, i: number): Side => {
     const head = c.dir - turn * c.half + turn * ((2 * c.half * (i + 1)) / OF);
-    return { ax: c.x, ay: c.y, bx: c.x + Math.cos(head) * (c.r + under), by: c.y + Math.sin(head) * (c.r + under) };
+    const near = c.hole > 0 ? c.hole - under : 0;
+    return { ax: c.x + Math.cos(head) * near, ay: c.y + Math.sin(head) * near, bx: c.x + Math.cos(head) * (c.r + under), by: c.y + Math.sin(head) * (c.r + under) };
   };
 
   for (const [name, c] of Object.entries(CONES)) {
@@ -562,9 +614,11 @@ describe("a swept cone's strike (the lead's row of Dec 6, 2026, 3:15 AM MT)", ()
             const at: [number, number][] = [];
             for (const side of [-1, 1] as const) {
               const e = c.dir + side * c.half;
-              for (const k of [0.1, 0.5, 0.9]) at.push(frame(c, e, e + side * (Math.PI / 2))(k * c.r, out));
+              for (const k of [0.1, 0.5, 0.9]) at.push(frame(c, e, e + side * (Math.PI / 2))(c.hole + k * (c.r - c.hole), out));
             }
             for (const k of [-0.9, -0.5, 0, 0.5, 0.9]) at.push([c.x + Math.cos(c.dir + k * c.half) * (c.r + out), c.y + Math.sin(c.dir + k * c.half) * (c.r + out)]);
+            // The hole's own edge.
+            if (c.hole > 0) for (const k of [-0.9, -0.5, 0, 0.5, 0.9]) at.push([c.x + Math.cos(c.dir + k * c.half) * (c.hole - out), c.y + Math.sin(c.dir + k * c.half) * (c.hole - out)]);
             return at;
           };
           for (const [x, y] of rim(under)) expect(on(pale, x, y), `tick ${i}, the pale edge`).toBeGreaterThan(0);
@@ -602,6 +656,7 @@ describe("a swept cone's strike (the lead's row of Dec 6, 2026, 3:15 AM MT)", ()
             expect(p.colour, `tick ${i}, a ${p.shape}`).toBe(n.palette.core);
             expect(p.alpha).toBeCloseTo(n.coreStrength, 9);
           }
+          if (c.hole > 0) continue;
           // The crescent of the plain strike is not laid: a place on it, on the cone's middle line.
           const stop = c.r + n.outsetL - n.coneInsetL;
           expect(on(plain.filter(isPale), c.x + Math.cos(c.dir) * stop, c.y + Math.sin(c.dir) * stop)).toBeGreaterThan(0);
@@ -674,10 +729,13 @@ describe("a swept cone's edge: Reduce Motion, the strike, and the marks that are
     for (const c of Object.values(CONES)) {
       for (const [word] of WAYS) {
         for (const t of [0, 0.2, 0.49, 0.5, 0.7, 0.89, 0.9, 0.99]) {
-          const stepped = swept(c, t, word, { flags: REDUCE_MOTION_BIT });
-          const smooth = swept(c, chevronStep(t), word);
+          // The front's parts alone (the fill, the edge and its surround): what the cone's strike of the same
+          // row does not lay beside its own fill. The rim is the same at every share.
+          const front = (it: WorldItem): string[] => own(it, row(c, 1, undefined, { form: 'live', flags: it.flags })).map(key);
+          const stepped = front(row(c, t, word, { flags: REDUCE_MOTION_BIT }));
+          const smooth = front(row(c, chevronStep(t), word));
           expect(stepped.length).toBeGreaterThan(0);
-          expect(stepped.map(key)).toEqual(smooth.map(key));
+          expect(stepped).toEqual(smooth);
         }
       }
     }
@@ -691,9 +749,11 @@ describe("a swept cone's edge: Reduce Motion, the strike, and the marks that are
     }
   });
 
-  it('a cone with a hole, a round mark and a ring are laid as without the word', () => {
+  it('a round mark, a ring, and a cone wider than a half turn with a hole or without are laid as without the word', () => {
+    // A cone with a hole no wider than a half turn wears the edge from Dec 6, 2026 (BANDS above; before that
+    // round this test held it as laid without the word).
     const others: Partial<WorldItem>[] = [
-      { look: 'sector.Heavy', size: 4, size2: 1.6, angle: 1, arc: 0.9 },
+      { look: 'sector.Heavy', size: 4, size2: 1.6, angle: 1, arc: 2.0 },
       { look: 'circle.Heavy', size: 2 },
       { look: 'ring.Hit', size: 2.5, size2: 1.2 },
       // A cone wider than a half turn is no pie (shapes.ts, wedgeBuild).

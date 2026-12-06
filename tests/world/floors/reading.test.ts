@@ -12,12 +12,12 @@
 // a HARD seam planted in it: "a straight cut where the picture does not carry on (a shift of part of a tile, not
 // a soft step of tone) ... keep every planted seam at least a quarter of the window from its edges".
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
 import { settingNumber } from '../../../src/data/settings';
-import { LAYERS, PAINTED_L, decals, keepShare, tiles } from '../../../src/world/floors/layout';
+import { LAYERS, PAINTED_L, decals, keepShare, lotsIn, tiles } from '../../../src/world/floors/layout';
 import { READ_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -110,13 +110,37 @@ interface Key { layouts_sha256: string; seed: number; packet?: number; base_repe
 describe.each(PACKETS)('packet $number of the blind reading (LR330 (1), Proof 1; reading_packet.py)', (packet) => {
   const PICTURES = packet.pictures;
   const file = join(HERE, packet.layouts);
-  const text = `${JSON.stringify(layouts(PICTURES), null, 1)}\n`;
-  if (process.env.FLOORS_WRITE) writeFileSync(file, text);
+  // THE PAVING THE READERS READ: the six painted groups, each whole. Since the lead's ruling of Dec 6, 2026,
+  // 10:18 AM MT the game lays lots of the groups' pieces in their place (look.ts, `lots`); like the base's side
+  // (READ_L) the packets stay the record of what was read: the file is no longer written again, its sha stands in
+  // the key, and it is held to today's lay in everything but the paving. The lots have had no blind reading.
   const key = (): Key => JSON.parse(readFileSync(join(ROOT, 'assets-src', 'floor-la1', 'proof', packet.key), 'utf8')) as Key;
 
-  it(`${packet.layouts} is what the layout gives today`, { timeout: READ_MS }, () => {
+  it(`${packet.layouts} is the lay that was read: but for the paving (then the six groups, each whole) it is what the layout gives today`, { timeout: READ_MS }, () => {
     expect(existsSync(file)).toBe(true);
-    expect(readFileSync(file, 'utf8')).toBe(text);
+    type Part = { frame: string; x: number; y: number };
+    type Picture = { window: string; cx: number; cy: number; parts: Part[] };
+    const record = (JSON.parse(readFileSync(file, 'utf8')) as { made_by: string; pictures: Picture[] });
+    const today = layouts(PICTURES) as { made_by: string; pictures: Picture[] };
+    expect(record.made_by).toBe(today.made_by);
+    expect(record.pictures).toHaveLength(today.pictures.length);
+    const paved = (q: Part): boolean => q.frame.includes('/paving_');
+    const at = (q: { x: number; y: number }): string => `${round(q.x)},${round(q.y)}`;
+    let groups = 0;
+    for (const [i, was] of record.pictures.entries()) {
+      const now = today.pictures[i]!;
+      expect({ ...was, parts: 0 }).toEqual({ ...now, parts: 0 });
+      // the record: a group, and what lies under it at its own place; today: a lot's pieces, and what lies under the lot at the lot's place
+      const whole = new Set(was.parts.filter(paved).map(at));
+      const w = windows[now.window]!;
+      const v = visibleArea(w.width, w.height, rule);
+      const lots = new Set(lotsIn(now.cx, now.cy, v.widthL, v.heightL, 'high').map(at));
+      for (const q of was.parts.filter(paved)) expect(q.frame, q.frame).toMatch(/\/paving_[a-z]$/);
+      expect(was.parts.filter((q) => !paved(q) && !whole.has(at(q)))).toEqual(now.parts.filter((q) => !paved(q) && !lots.has(at(q))));
+      groups += whole.size;
+      expect(lots.size).toBeGreaterThan(0);
+    }
+    expect(groups).toBeGreaterThan(0);
   });
 
   it('holds the eight pictures the lead ordered, each at its own place', { timeout: READ_MS }, () => {

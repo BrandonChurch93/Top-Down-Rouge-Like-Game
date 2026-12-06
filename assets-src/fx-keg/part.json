@@ -131,6 +131,11 @@
       "name": "puff-2",
       "file": "smoke/puff-2.png",
       "from": "original/t1_badger_keg.png"
+    },
+    {
+      "name": "puff-soft",
+      "file": "smoke/puff-soft.png",
+      "from": "original/t1_badger_keg.png"
     }
   ]
 }

@@ -40,6 +40,21 @@ export const TILE_L = PAINTED_L * BASE_LAY.side;
 export const UNDER = parseInt(meta.under.slice(1), 16);
 const SIZES = meta.frames as Readonly<Record<string, { readonly wL: number; readonly hL: number }>>;
 
+/** One picture of a lot: its frame, its size as drawn and where its middle lies from the lot's, in L. */
+interface LotPart { readonly frame: string; readonly wL: number; readonly hL: number; readonly xL: number; readonly yL: number }
+/** One lot of a group's pieces (assets-src/floor-la1/pieces.py): its group, which of its pieces, its slabs, its box in L and its pictures. */
+export interface Lot { readonly group: string; readonly pieces: readonly number[]; readonly slabs: number; readonly paintL2: number; readonly wL: number; readonly hL: number; readonly parts: readonly LotPart[] }
+/** The lots in their row, and the row's two steps a cell along x and along y (frames.json, `lots`: made by script). */
+export const LOTS: readonly Lot[] = meta.lots.row;
+const LOT_STEP: readonly number[] = meta.lots.step;
+/** The widest and the highest lot, in L: how far a lot's box can reach. */
+const LOT_WIDE = Math.max(...LOTS.map((l) => l.wL));
+const LOT_HIGH = Math.max(...LOTS.map((l) => l.hL));
+/** The lot of a cell: its place in the row, round and round (the same lot comes again only where the two steps bring the row round). */
+const lotOf = (ix: number, iy: number): number => (((ix * LOT_STEP[0]! + iy * LOT_STEP[1]!) % LOTS.length) + LOTS.length) % LOTS.length;
+/** A lot as it lies: its place and box in L, its number in the row and whether it lies mirrored. */
+export interface LaidLot { readonly x: number; readonly y: number; readonly wide: number; readonly high: number; readonly lot: number; readonly mirrored: boolean }
+
 const frameName = (name: string): string => `${PART}/${name}`;
 
 /** A whole number from a cell and a salt: the same cell gives the same number. */
@@ -79,8 +94,8 @@ export function keepShare(quality: string): number {
 }
 
 /** One cell's decal as it would lie: whether the cell tries for one, its two numbers, its frame, place, turn and box. */
-interface Spot { on: boolean; n: number; m: number; name: string; x: number; y: number; rot: number; wide: number; high: number }
-const spot = (): Spot => ({ on: false, n: 0, m: 0, name: '', x: 0, y: 0, rot: 0, wide: 0, high: 0 });
+interface Spot { on: boolean; n: number; m: number; name: string; x: number; y: number; rot: number; wide: number; high: number; lot: number }
+const spot = (): Spot => ({ on: false, n: 0, m: 0, name: '', x: 0, y: 0, rot: 0, wide: 0, high: 0, lot: -1 });
 const MINE = spot();
 const NEXT = spot();
 
@@ -117,14 +132,25 @@ function spotOf(kind: DecalKind, k: number, ix: number, iy: number, s: Spot): vo
   if (!s.on) return;
   const m = cellHash(ix, iy, k + 101);
   s.m = m;
-  s.name = kind.frames[(n >>> 8) % kind.frames.length]!;
-  const size = SIZES[s.name]!;
-  // The turn: none, one of four quarter turns, or one of 256 angles, all from the cell's number.
-  s.rot = kind.turns === 'none' ? 0 : kind.turns === 'quarter' ? (((n >>> 12) & 3) * Math.PI) / 2 : share8(n, 12) * 2 * Math.PI;
-  const cos = Math.abs(Math.cos(s.rot));
-  const sin = Math.abs(Math.sin(s.rot));
-  s.wide = size.wL * cos + size.hL * sin;
-  s.high = size.wL * sin + size.hL * cos;
+  if (kind.lots) {
+    // A lot of a group's pieces (look.ts, `lots`): by the cell's place in the lots' row, not turned, its box its own.
+    s.lot = lotOf(ix, iy);
+    const lot = LOTS[s.lot]!;
+    s.name = lot.group;
+    s.rot = 0;
+    s.wide = lot.wL;
+    s.high = lot.hL;
+  } else {
+    s.lot = -1;
+    s.name = kind.frames[(n >>> 8) % kind.frames.length]!;
+    const size = SIZES[s.name]!;
+    // The turn: none, one of four quarter turns, or one of 256 angles, all from the cell's number.
+    s.rot = kind.turns === 'none' ? 0 : kind.turns === 'quarter' ? (((n >>> 12) & 3) * Math.PI) / 2 : share8(n, 12) * 2 * Math.PI;
+    const cos = Math.abs(Math.cos(s.rot));
+    const sin = Math.abs(Math.sin(s.rot));
+    s.wide = size.wL * cos + size.hL * sin;
+    s.high = size.wL * sin + size.hL * cos;
+  }
   // Its centre: anywhere in the cell that keeps it inside the cell (a decal larger than a cell sits mid cell);
   // a kind that roams lies with its centre anywhere in its cell, whatever its size.
   const fx = kind.roam ? c : Math.max(0, c - s.wide);
@@ -146,16 +172,16 @@ function spotOf(kind: DecalKind, k: number, ix: number, iy: number, s: Spot): vo
  * foot than the foot's `r` is not laid, nor what lies under it. As with the player's word, that only takes
  * decals away: which of two too near each other lies is settled before it, so none moves and none is brought.
  */
-export function decals(cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[] = [], deck?: Deck, feet?: readonly Foot[]): FloorPart[] {
+export function decals(cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[] = [], deck?: Deck, feet?: readonly Foot[], seen?: LaidLot[]): FloorPart[] {
   for (let k = 0; k < DECALS.length; k++) {
     const field = DECALS[k]!;
     const split = deck !== undefined && ON_DECK[k] !== field;
-    if (deck === undefined) { lay(field, k, cx, cy, w, h, keep, out, undefined, false, feet); continue; }
-    if (!split) { lay(field, k, cx, cy, w, h, keep, out, undefined, false, feet); continue; }
-    lay(ON_DECK[k]!, k, cx, cy, w, h, keep, out, deck, true, feet);
+    if (deck === undefined) { lay(field, k, cx, cy, w, h, keep, out, undefined, false, feet, seen); continue; }
+    if (!split) { lay(field, k, cx, cy, w, h, keep, out, undefined, false, feet, seen); continue; }
+    lay(ON_DECK[k]!, k, cx, cy, w, h, keep, out, deck, true, feet, seen);
     // The deck's outermost rows of cells reach half a cell past its walls (under the wall's picture): the field's row keeps off them too.
     const past = cellH(ON_DECK[k]!) / 2;
-    lay(field, k, cx, cy, w, h, keep, out, { y0: deck.y0 - past, y1: deck.y1 + past }, false, feet);
+    lay(field, k, cx, cy, w, h, keep, out, { y0: deck.y0 - past, y1: deck.y1 + past }, false, feet, seen);
   }
   return out;
 }
@@ -170,8 +196,18 @@ function byFoot(feet: readonly Foot[], x: number, y: number, wide: number, high:
   return false;
 }
 
-/** One kind's decals that touch the box. With `deck`: `on` true, the cells whose middle lies on the deck alone; false, the decals whose box keeps off it. */
-function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[], deck: Deck | undefined, on: boolean, feet?: readonly Foot[]): void {
+/**
+ * The lots that lie in a box, as the floor lays them there (a test's and a proof's reading of the lay; the game's
+ * painter asks for the pictures alone): the same sum, with each lot that is laid written down beside its pictures.
+ */
+export function lotsIn(cx: number, cy: number, w: number, h: number, quality: string, deck?: Deck, feet?: readonly Foot[]): LaidLot[] {
+  const seen: LaidLot[] = [];
+  decals(cx, cy, w, h, keepShare(quality), [], deck, feet, seen);
+  return seen;
+}
+
+/** One kind's decals that touch the box. With `deck`: `on` true, the cells whose middle lies on the deck alone; false, the decals whose box keeps off it. `seen`: where a kind of lots writes down each lot it lays. */
+function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[], deck: Deck | undefined, on: boolean, feet?: readonly Foot[], seen?: LaidLot[]): void {
   const c = kind.cellL;
   const ch = cellH(kind);
   let reach = 0;
@@ -195,10 +231,14 @@ function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: n
       if (deck !== undefined && !on && y + MINE.high / 2 > deck.y0 && y - MINE.high / 2 < deck.y1) continue;
       if (feet !== undefined && kind.offFeet && byFoot(feet, x, y, MINE.wide, MINE.high)) continue;
       if (kind.apartL !== undefined) {
-        // Its eight neighbours' cells: a neighbour that lies too near and has the larger number takes the place.
+        // Its neighbours' cells: a neighbour that lies too near and has the larger number takes the place. The eight
+        // about it, where a decal and `apartL` fit in a cell; a kind of lots, whose widest lot is wider than its cell,
+        // as many cells each way as the widest and the highest lot can reach across.
+        const nx = kind.lots ? Math.max(1, Math.ceil((LOT_WIDE + kind.apartL) / c)) : 1;
+        const ny = kind.lots ? Math.max(1, Math.ceil((LOT_HIGH + kind.apartL) / ch)) : 1;
         let taken = false;
-        for (let dy = -1; dy <= 1 && !taken; dy++) {
-          for (let dx = -1; dx <= 1 && !taken; dx++) {
+        for (let dy = -ny; dy <= ny && !taken; dy++) {
+          for (let dx = -nx; dx <= nx && !taken; dx++) {
             if (dx === 0 && dy === 0) continue;
             spotOf(kind, k, ix + dx, iy + dy, NEXT);
             if (!NEXT.on) continue;
@@ -210,13 +250,22 @@ function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: n
         if (taken) continue;
       }
       const size = SIZES[name]!;
+      const mirrored = ((n >>> 16) & 1) !== 0;
+      // A lot smaller than its whole group has what lies under it drawn smaller by as much: the diagonal of its box over its group's.
+      const fit = MINE.lot < 0 ? 1 : Math.min(1, Math.hypot(MINE.wide, MINE.high) / Math.hypot(size.wL, size.hL));
       if (kind.under && share8(m, 24) < (kind.underShare ?? 1)) {
         // What lies under it, at its own place, turned any way: one more picture, dropped with it.
         const u = kind.under[(n >>> 20) % kind.under.length]!;
         const us = SIZES[u]!;
-        out.push({ frame: frameName(u), x, y, sx: (n >>> 17) & 1 ? -us.wL : us.wL, sy: us.hL, rot: share8(n, 24) * 2 * Math.PI, alpha: kind.underAlpha ?? kind.alpha });
+        out.push({ frame: frameName(u), x, y, sx: ((n >>> 17) & 1 ? -us.wL : us.wL) * fit, sy: us.hL * fit, rot: share8(n, 24) * 2 * Math.PI, alpha: kind.underAlpha ?? kind.alpha });
       }
-      out.push({ frame: frameName(name), x, y, sx: (n >>> 16) & 1 ? -size.wL : size.wL, sy: size.hL, rot, alpha: kind.alpha });
+      if (MINE.lot < 0) {
+        out.push({ frame: frameName(name), x, y, sx: mirrored ? -size.wL : size.wL, sy: size.hL, rot, alpha: kind.alpha });
+        continue;
+      }
+      // A lot: each of its pictures where it lies from the lot's middle; mirrored, on the other side of it.
+      for (const part of LOTS[MINE.lot]!.parts) out.push({ frame: frameName(part.frame), x: x + (mirrored ? -part.xL : part.xL), y: y + part.yL, sx: mirrored ? -part.wL : part.wL, sy: part.hL, rot: 0, alpha: kind.alpha });
+      if (seen) seen.push({ x, y, wide: MINE.wide, high: MINE.high, lot: MINE.lot, mirrored });
     }
   }
 }
