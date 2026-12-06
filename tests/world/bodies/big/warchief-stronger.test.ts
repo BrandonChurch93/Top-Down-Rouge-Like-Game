@@ -19,6 +19,7 @@ import { landOf, partKeys } from '../../../../src/world/bodies/big/plan';
 import { STANDARD_PART, standardBody, standardKeyAt, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
 import { partPaintedTopL, partReach, partWholeTopL } from '../../../../src/world/bodies/big/top';
 import { groundOf, mark, reachOfFile } from '../../../../src/world/bodies/big/tops.mjs';
+import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { PLAIN, STRONGER, WARCHIEF_PART, strongerKey, warchiefBody } from '../../../../src/world/bodies/big/warchief';
 
 /** The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT): the runner's, no number of the game. */
@@ -72,7 +73,7 @@ describe('the stronger Warchief\'s keys', () => {
 
   it('stands every key on its canvas, none cut by it: a clip on a larger canvas of its own says so in the index, and its frames carry that canvas\'s foot where it is not the part\'s', () => {
     for (const name of [P, S]) {
-      const part = read<Part>(name, 'part.json'), index = read<Index>(name, 'keys/index.json'), spec = read<Spec>(name, 'keys.json');
+      const part = wholePart(name) as Part, index = read<Index>(name, 'keys/index.json'), spec = read<Spec>(name, 'keys.json');
       expect(part.anchor).toEqual([index.canvas.footX, index.canvas.footY]);
       let larger = 0;
       for (const [key, k] of Object.entries(index.keys)) {
@@ -102,7 +103,7 @@ describe('the stronger Warchief\'s keys', () => {
   });
 
   it('reads the top of a key on a canvas of its own from that canvas\'s foot, and tops.json stands on the parts as they are', () => {
-    const part = read<Part>(P, 'part.json'), reach = partReach(P), perPx = part.size.L / part.size.px;
+    const part = wholePart(P) as Part, reach = partReach(P), perPx = part.size.L / part.size.px;
     const f = part.frames.find((g) => g.name === 'dreadentry-1')!, edge = part.frames.find((g) => g.name === 'edge-dreadentry-1')!;
     expect(f.anchor![1]).toBeGreaterThan(part.anchor[1]);
     const own = reachOfFile(process.cwd(), P, edge.file, groundOf(part, edge))!, wrong = reachOfFile(process.cwd(), P, edge.file, part.anchor)!;
@@ -171,7 +172,7 @@ describe('the stronger Warchief\'s poses', () => {
 });
 
 describe('the stronger Warchief\'s painter', () => {
-  const part = read<Part>(P, 'part.json');
+  const part = wholePart(P) as Part;
   const item = (over: Record<string, unknown>): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: body.id, form: 'boss', t: 0, value: 1, flags: FLAG.flash, speed: 0, ...over } as WorldItem);
   /** The frames the painter lays for the item at `now`, with a book that holds `held`. */
   const laid = (held: (name: string) => boolean, it: WorldItem, now: number): string[] => {

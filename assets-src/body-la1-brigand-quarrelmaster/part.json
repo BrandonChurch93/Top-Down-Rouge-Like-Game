@@ -92,31 +92,6 @@
       "from": "original/t1_open.png"
     },
     {
-      "name": "dreaddeath-1",
-      "file": "keys/dreaddeath-1.png",
-      "from": "original/t1_dread_death.png"
-    },
-    {
-      "name": "dreaddeath-2",
-      "file": "keys/dreaddeath-2.png",
-      "from": "original/t1_dread_death.png"
-    },
-    {
-      "name": "dreaddeath-3",
-      "file": "keys/dreaddeath-3.png",
-      "from": "original/t1_dread_death.png"
-    },
-    {
-      "name": "dreadopen-1",
-      "file": "keys/dreadopen-1.png",
-      "from": "original/t1_dread_open.png"
-    },
-    {
-      "name": "dreadopen-2",
-      "file": "keys/dreadopen-2.png",
-      "from": "original/t1_dread_open.png"
-    },
-    {
       "name": "brace-1",
       "file": "layers/body.png",
       "from": "original/t1_body.png"
@@ -170,51 +145,6 @@
       "name": "hood-1",
       "file": "layers/hood.png",
       "from": "original/t1_body.png"
-    },
-    {
-      "name": "dreadbow-1",
-      "file": "layers/dreadbow.png",
-      "from": "original/t3_dread_arms.png",
-      "anchor": [
-        630.8,
-        485.5
-      ]
-    },
-    {
-      "name": "dreadbow-2",
-      "file": "layers/dreadbow-2.png",
-      "from": "original/t3_dread_arms.png",
-      "anchor": [
-        630.8,
-        485.5
-      ]
-    },
-    {
-      "name": "dreadbow-3",
-      "file": "layers/dreadbow-3.png",
-      "from": "original/t3_dread_arms.png",
-      "anchor": [
-        630.8,
-        485.5
-      ]
-    },
-    {
-      "name": "dreadbow-4",
-      "file": "layers/dreadbow-4.png",
-      "from": "original/t3_dread_arms.png",
-      "anchor": [
-        630.8,
-        485.5
-      ]
-    },
-    {
-      "name": "dreadbowdown-1",
-      "file": "layers/dreadbow-down.png",
-      "from": "original/t1_dread_aim_down.png",
-      "anchor": [
-        630.8,
-        485.5
-      ]
     },
     {
       "name": "edge-move-1",
@@ -297,31 +227,6 @@
       "from": "original/t1_open.png"
     },
     {
-      "name": "edge-dreaddeath-1",
-      "file": "edge/dreaddeath-1.png",
-      "from": "original/t1_dread_death.png"
-    },
-    {
-      "name": "edge-dreaddeath-2",
-      "file": "edge/dreaddeath-2.png",
-      "from": "original/t1_dread_death.png"
-    },
-    {
-      "name": "edge-dreaddeath-3",
-      "file": "edge/dreaddeath-3.png",
-      "from": "original/t1_dread_death.png"
-    },
-    {
-      "name": "edge-dreadopen-1",
-      "file": "edge/dreadopen-1.png",
-      "from": "original/t1_dread_open.png"
-    },
-    {
-      "name": "edge-dreadopen-2",
-      "file": "edge/dreadopen-2.png",
-      "from": "original/t1_dread_open.png"
-    },
-    {
       "name": "edge-brace-1",
       "file": "edge/brace-1.png",
       "from": "original/t1_body.png"
@@ -375,51 +280,6 @@
       "name": "edge-hood-1",
       "file": "edge/hood-1.png",
       "from": "original/t1_body.png"
-    },
-    {
-      "name": "edge-dreadbow-1",
-      "file": "edge/dreadbow-1.png",
-      "from": "original/t3_dread_arms.png",
-      "anchor": [
-        630.8,
-        485.5
-      ]
-    },
-    {
-      "name": "edge-dreadbow-2",
-      "file": "edge/dreadbow-2.png",
-      "from": "original/t3_dread_arms.png",
-      "anchor": [
-        630.8,
-        485.5
-      ]
-    },
-    {
-      "name": "edge-dreadbow-3",
-      "file": "edge/dreadbow-3.png",
-      "from": "original/t3_dread_arms.png",
-      "anchor": [
-        630.8,
-        485.5
-      ]
-    },
-    {
-      "name": "edge-dreadbow-4",
-      "file": "edge/dreadbow-4.png",
-      "from": "original/t3_dread_arms.png",
-      "anchor": [
-        630.8,
-        485.5
-      ]
-    },
-    {
-      "name": "edge-dreadbowdown-1",
-      "file": "edge/dreadbowdown-1.png",
-      "from": "original/t1_dread_aim_down.png",
-      "anchor": [
-        630.8,
-        485.5
-      ]
     }
   ],
   "looks": [
@@ -456,15 +316,6 @@
           "open-1",
           "open-2"
         ],
-        "dreaddeath": [
-          "dreaddeath-1",
-          "dreaddeath-2",
-          "dreaddeath-3"
-        ],
-        "dreadopen": [
-          "dreadopen-1",
-          "dreadopen-2"
-        ],
         "brace": [
           "brace-1"
         ],
@@ -479,15 +330,6 @@
         ],
         "hood": [
           "hood-1"
-        ],
-        "dreadbow": [
-          "dreadbow-1",
-          "dreadbow-2",
-          "dreadbow-3",
-          "dreadbow-4"
-        ],
-        "dreadbowdown": [
-          "dreadbowdown-1"
         ]
       }
     }

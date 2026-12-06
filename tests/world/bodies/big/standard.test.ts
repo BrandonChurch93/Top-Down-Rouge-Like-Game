@@ -3,6 +3,7 @@
 // painter lays, call for call; and what it does not read (the facing, the flag `untargetable`).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { settingNumber } from '../../../../src/data';
@@ -60,7 +61,7 @@ describe('the Warchief\'s standard: a part of the boss with a painter of its own
     expect(line).toHaveLength(1);
     expect((JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs).toContain(line[0]!.pack);
     const held = new Set(Object.keys((JSON.parse(readFileSync(join(ROOT, 'public/assets', line[0]!.pack, 'pack.json'), 'utf8')) as { frames: Record<string, unknown> }).frames));
-    const part = (JSON.parse(readFileSync(join(ROOT, 'assets-src', P, 'part.json'), 'utf8')) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`);
+    const part = (wholePart(P, ROOT) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`);
     const later = FURTHER.find((f) => f.look === keys.look && f.form === keys.form);
     expect(later).toBeDefined();
     const owed = part.filter((f) => !later!.is(f.slice(P.length + 1)));

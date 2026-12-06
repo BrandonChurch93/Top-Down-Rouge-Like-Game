@@ -34,8 +34,21 @@ _spec = importlib.util.spec_from_file_location('first_sheet', os.path.join(HERE,
 FS = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(FS)
 
+
+def whole_part(home):
+    """part.json with the frames and the sets of further.json after its own (the stronger form's, which the game's
+    packer does not read: make-part.py; src/world/bodies/big/whole-part.mjs reads the two files the same way)."""
+    part = json.load(open(os.path.join(home, 'part.json')))
+    aside = os.path.join(home, 'further.json')
+    if os.path.exists(aside):
+        more = json.load(open(aside))
+        part['frames'] = part['frames'] + more['frames']
+        part['looks'][0]['sets'] = {**part['looks'][0]['sets'], **more['sets']}
+    return part
+
+
 STILL, PX_L, TOP, WORDS, TAKES = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4], sys.argv[5]
-PART = json.load(open(os.path.join(HERE, 'part.json')))
+PART = whole_part(HERE)
 ROW = json.load(open(os.path.join(ROOT, 'src/world/bodies/big/layers.json')))['parts'][os.path.basename(HERE)]
 KEYS = json.load(open(os.path.join(HERE, 'keys.json')))
 FRAMES = {f['name']: f for f in PART['frames']}

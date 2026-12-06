@@ -187,18 +187,23 @@ export const WAITING: readonly WaitingLine[] = [
 ];
 const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
 
-/** A line whose part holds frames of a further picture that its pack on disk does not hold: `is` says which frames of the part they are. */
+/** A line whose part holds frames of a further picture that its pack does not hold: `is` says which frames of the part they are. */
 export interface FurtherFrames { readonly look: string; readonly form: string; readonly is: (frame: string) => boolean; readonly why: string }
 
 /**
  * The lines whose part holds a FURTHER PICTURE of the body (a boss's stronger form; src/contracts/world.ts,
- * WorldItem.picture) that the pack on disk does not hold yet. Such a line does NOT wait: its painter lays a
+ * WorldItem.picture) that the pack does not hold yet. WHERE THE FRAMES STAND: in assets-src/<part>/further.json,
+ * beside part.json and in its words, and part.json names none of them, so the game's packer, which reads
+ * part.json alone, packs none (the lead's ruling of Dec 5, 2026, 8:48 PM MT: "NOTHING A PLAYER CANNOT SEE IS
+ * PACKED"; ./whole-part.mjs reads the two files as one for the counts, the tops and the tests). They move into
+ * part.json in the round in which the scene shows the stronger form. Such a line does NOT wait: its painter lays a
  * further picture only where the book holds it and the body's first picture otherwise, frame by frame
  * (./layered.ts, strongerLaid; ./painter.ts with ./big.ts, BigPose.plain; ./standard.ts; the contract: "A
  * painter that has no further picture of a body draws its first"), so the body is seen at play with the pack
  * as it stands, in its first picture.
- * tests/world/bodies/big/packed.test.ts asks of the pack every OTHER frame of the part and holds the painter
- * to that fallback. A pack that holds the further frames is no fault of a row here (a list that fails on the
+ * tests/world/bodies/big/packed.test.ts asks of the pack every OTHER frame of the part, holds a row's frames
+ * to be further.json's and no other, and holds the painter to that fallback. A pack that holds the further
+ * frames is no fault of a row here (a list that fails on the
  * pack turns a round red, as WAITING did in T49): the row then says nothing and leaves at leisure.
  */
 /** A frame's key: its name without the word of a baked edge before it (the painters ask `edge-<key>` beside `<key>`). */
@@ -206,9 +211,9 @@ const EDGE_WORD = 'edge-';
 const keyOfFrame = (frame: string): string => (frame.startsWith(EDGE_WORD) ? frame.slice(EDGE_WORD.length) : frame);
 
 export const FURTHER: readonly FurtherFrames[] = [
-  { look: QUARRELMASTER.look, form: QUARRELMASTER.form, is: isStrongerFrame, why: 'the pack la1 on disk was made before his stronger form (EN9-2, the doubled crossbow) was painted: it holds none of its frames' },
-  { look: WARCHIEF.look, form: WARCHIEF.form, is: (frame) => strongerKey(keyOfFrame(frame)), why: 'the pack la1 on disk was made before his stronger form (EN10-2, the three-tier standard in his arrival and in the Muster Line) was painted: it holds none of its frames' },
-  { look: STANDARD.look, form: STANDARD.form, is: (frame) => strongerStandardKey(keyOfFrame(frame)), why: 'the pack la1 on disk was made before the stronger form\'s standard (EN10-2, three crossbars and three banners) was painted: it holds none of its frames' },
+  { look: QUARRELMASTER.look, form: QUARRELMASTER.form, is: isStrongerFrame, why: 'the frames of his stronger form (EN9-2, the doubled crossbow) stand in further.json, which the packer does not read, until a scene shows it' },
+  { look: WARCHIEF.look, form: WARCHIEF.form, is: (frame) => strongerKey(keyOfFrame(frame)), why: 'the frames of his stronger form (EN10-2, the three-tier standard in his arrival and in the Muster Line) stand in further.json, which the packer does not read, until a scene shows it' },
+  { look: STANDARD.look, form: STANDARD.form, is: (frame) => strongerStandardKey(keyOfFrame(frame)), why: 'the frames of the stronger form\'s standard (EN10-2, three crossbars and three banners) stand in further.json, which the packer does not read, until a scene shows it' },
 ];
 
 /** The lines the game names (src/world/bodies/index.ts reads this list): every line of LINES that does not wait. */
