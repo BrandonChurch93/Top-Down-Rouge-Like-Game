@@ -28,6 +28,12 @@
 //   --laned a,b,c  which ticks after a lane first ended at a block are drawn (default 0,1,6,24)
 //   --tell N   a still every N ticks of the Block Drop's tell (its mark stands, not yet live), and at its last tick;
 //              named b<mark>-tell-k, k the ticks before the mark is live; 0 or not given: none.
+//   --leave [share]  THE KNIGHT LEAVES THE PLACE (the lead's word of Dec 5, 2026, 5:07 PM MT: "one ride where the
+//              knight LEAVES the place at the tells first third"): at each Block Drop the page follows, once that
+//              share of its tell has run (default a third; the tell counted from the tick the mark was first seen),
+//              he rides straight off the mark, away from the boss's body, to a place LEAVE.offL beyond its edge,
+//              stands there, and rides on as before LEAVE.afterTicks after the mark's end. By inputs alone. Each
+//              still's facts say whether he had left (`leave`).
 // THE RIDE IS FOLLOWED TICK BY TICK: a still is made at every tick that is a moment of some block (so many ticks
 // after it was first seen, before its end, after a lane first ended at it, after it went), one still a tick
 // however many blocks call for it. A still is named <window>-t<tick>.png; which moments of which block it holds
@@ -57,6 +63,8 @@ const PAINTERS = Object.fromEntries(['src/world/floors/raised.ts', 'src/world/fl
 const DROP = { attack: 'drop', phase: 'strike', spent: 'spent' };
 const FALL = typeof a.fall === 'string' ? Number(a.fall) : 1;
 const TELL = typeof a.tell === 'string' ? Number(a.tell) : 0;
+/** The knight's leaving (--leave): the rider's way, no number of the game. */
+const LEAVE = a.leave === undefined ? null : { share: typeof a.leave === 'string' ? Number(a.leave) : 1 / 3, offL: 3.5, nearL: 0.5, afterTicks: 12 };
 /**
  * The sheet's own way, no number of the game: how far from the boss's body and at which angle round him the
  * knight rides, the most seconds of the rules' clock a ride may take, the ticks between two lines of the probe,
@@ -116,6 +124,8 @@ try {
     const sky = () => page.evaluate(() => window.blockDev.sky());
     const drop = () => page.evaluate(() => window.blockDev.drop());
     const ride = (stop, n) => page.evaluate(([w, an, st, k, u]) => window.blockDev.rideFight(w, an, st, k, u), [WAY.awayL, WAY.angle, stop, n, WAY.untilS]);
+    const rideTo = (to) => page.evaluate(([w, an, u, t]) => window.blockDev.rideFight(w, an, 'ticks', 1, u, undefined, t), [WAY.awayL, WAY.angle, WAY.untilS, to]);
+    const tells = new Map();
     const line = (f, s) => `tick ${f.tick}: ${f.stage ?? 'no fight'}${f.lord ? `, the boss ${Math.round(f.lord.hp)} of ${Math.round(f.lord.maxHp)}` : ''}, the knight ${Math.round(f.hp)}, raised ${f.barriers.map((b) => `#${b.id} until ${b.until}`).join(' ') || 'none'}${s ? `; ${s.attack || 'no attack'} ${s.air}; blocks ${s.blocks.map((b) => `${b.id}(solid ${b.solid}, until ${b.until}, laned ${b.lanedAt})`).join(' ') || 'none'}; gone ${s.gone.map((g) => `${g.id} ${g.ended} at ${g.at}`).join(' ') || 'none'}` : ''}`;
     const more = { window: name, width, height, seed, level: started.level, keptAlive: started.keptAlive, door, bare: Boolean(a.bare), painterOwn: own };
     const still = async (state, states) => {
@@ -191,16 +201,40 @@ try {
         const k = w.mark.liveAt - f.tick;
         if (k % TELL === 0 || k === 1) states.push(`b${w.mark.id}-tell-${k}`);
       }
+      // THE KNIGHT LEAVES THE PLACE (--leave): which mark he is off, and where he stands meanwhile.
+      let off = null;
+      if (LEAVE) {
+        const q = d ?? w ?? await drop();
+        if (q && q.attack === DROP.attack && q.mark) {
+          let t = tells.get(q.mark.id);
+          if (!t && f.tick < q.mark.liveAt) { t = { id: q.mark.id, since: f.tick, liveAt: q.mark.liveAt, endAt: q.mark.endAt, x: q.mark.x, y: q.mark.y, r: q.mark.r, to: null, leftAt: -1 }; tells.set(q.mark.id, t); }
+          if (t && t.to === null && f.tick - t.since >= Math.floor((t.liveAt - t.since) * LEAVE.share)) {
+            // Away from the boss's body; where he stands on the place itself, the way the knight already stands off it; else to the right.
+            let dx = f.lord ? t.x - f.lord.x : 0, dy = f.lord ? t.y - f.lord.y : 0;
+            if (Math.hypot(dx, dy) < LEAVE.nearL) { dx = f.rider.x - t.x; dy = f.rider.y - t.y; }
+            if (Math.hypot(dx, dy) < LEAVE.nearL) { dx = 1; dy = 0; }
+            const n = Math.hypot(dx, dy);
+            t.to = { x: t.x + (dx / n) * (t.r + LEAVE.offL), y: t.y + (dy / n) * (t.r + LEAVE.offL) };
+            t.leftAt = f.tick;
+            console.log(`block game still: the knight leaves the mark ${t.id} at tick ${f.tick} (the tell seen from ${t.since}, live at ${t.liveAt}): from ${f.rider.x.toFixed(2)}, ${f.rider.y.toFixed(2)} to ${t.to.x.toFixed(2)}, ${t.to.y.toFixed(2)}; the mark at ${t.x.toFixed(2)}, ${t.y.toFixed(2)} (r ${t.r})`);
+          }
+        }
+        off = [...tells.values()].find((t) => t.to !== null && f.tick <= t.endAt + LEAVE.afterTicks) ?? null;
+        if (off && !f.ring) throw new Error('--leave: the fight holds no ring to say the place by');
+      }
       for (const g of s.gone) {
         const m = seen.get(g.id);
         if (!m) continue;
         m.goneAt = g.at; m.ended = g.ended;
         if (WAY.gone.includes(f.tick - g.at)) states.push(`b${g.id}-gone+${f.tick - g.at}`);
       }
-      if (states.length) await still(`t${f.tick}`, states);
+      if (states.length) {
+        await still(`t${f.tick}`, states);
+        if (LEAVE) facts.at(-1).leave = off ? { mark: off.id, tellSeenFrom: off.since, liveAt: off.liveAt, leftAt: off.leftAt, to: off.to, the_mark: { x: off.x, y: off.y, r: off.r } } : null;
+      }
       if ([...seen.values()].filter((m) => m.goneAt !== undefined && f.tick - m.goneAt >= lastGone).length >= WAY.ends) break;
       if (a.raise && [...seen.values()].some((m) => f.tick - m.since >= Math.max(...WAY.after))) break;
-      const r = await ride('ticks', 1);
+      const r = off ? await rideTo({ x: off.to.x - f.ring.x, y: off.to.y - f.ring.y }) : await ride('ticks', 1);
       if (r.end !== 'ticks') break;
     }
     console.log(`block game still: the blocks followed: ${[...seen].map(([id, m]) => `${id} seen ${m.since}, ${m.ended ?? 'not ended'} at ${m.goneAt ?? '-'}`).join('; ')}`);
