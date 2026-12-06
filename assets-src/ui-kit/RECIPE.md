@@ -1605,6 +1605,14 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 78: the fallen knight with his sword cut free of his own ground, WIRED for the computer, the iPad and the sideways phone; nothing generated, no take, no model
+
+Written 1:27 PM MT by the clock, Dec 6, 2026. By the lead's rulings of 12:56 PM, 1:00 PM and 1:15 PM MT.
+
+- THE PIECE: `pieces/art.defeat.knight.sword.png`, 410 x 194, sha256 `223a1eedadb013aaf3648c806f8681259de0d26b8135f166f52d0c340f487838`, made by `pieces/make.py` (`free`) through `free/cut.py`: the same box of the picked picture as before (x 50 to 460, y 418 to 612); the alpha by the hand-set outline of `free/outline.json` (KIT 77: no net, no model); the shadow, the outline's own shape blurred 5 px and dropped 2 right and 4 down, 0.80 of whole at its darkest; the pool, as broad as the box, 0.45 of whole (`cut.POOL_DARK`), to nothing at the four sides over 0.30 of the shorter side; both of the one ink (14, 10, 8). The piece is px for px the `low` way of KIT 77's sheet (MEASURED: 0 values differ).
+- NOT TOUCHED: `pieces/art.defeat.knight.png`, the upright phone's piece, its ground and its matte (the lead, 1:15 PM MT).
+- THE SHEET: `proof/Dusk Knight - the fallen knight on Defeat cut free of his own ground and wired, computer, iPad and sideways phone on paving and on grass, beside the matte, not approved, main 7e5612b0 - 2240x3916.webp` (1,310,674 B, WebP at quality 92), by `proof_defeat_free.py sheet`. BEFORE: the stills of the build before KIT 78 (made for KIT 75's sheet from the same main; they hold no px of a net). WIRED: stills of the build of fb77e8ff, the pack as committed, nothing answered by hand. MEASURED by the script before it wrote: paving, computer 75,429 px differ, iPad 31,166, sideways phone 24,942; grass 75,281, 31,030, 24,816; the upright phone 0 px on both grounds.
+
 ## KIT 77: the fallen knight's outline made again with no net (the net's licence read, the net dropped); a darker shadow; a pool of dusk, a trial and its one sheet; nothing generated, no take, no model, nothing wired
 
 Written 1:12 PM MT by the clock, Dec 6, 2026. By the lead's mails of 12:56 PM and 1:00 PM MT.

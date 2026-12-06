@@ -5,6 +5,30 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 78: THE FALLEN KNIGHT WITH HIS SWORD CUT FREE OF HIS OWN GROUND, WIRED FOR THE COMPUTER, THE IPAD AND THE SIDEWAYS PHONE; RED FIRST; THE UPRIGHT PHONE'S PICTURE UNTOUCHED (written 1:27 PM MT by the clock, Dec 6, 2026); holds main 7e5612b0
+
+By the lead's rulings of 12:56 PM, 1:00 PM and 1:15 PM MT. For the round after T53. The measures of the handed sha are in the hand-in's mail (they are run on the sha this section is committed in, so they cannot stand in it); they are written here in the next commit.
+
+THE COMMITS: 2ed45875 the red (the test, and its output kept); 465a8800 the piece and its sources; fb77e8ff the pack (public/assets/ui alone: kit/art.defeat.knight.sword.png, kit/register.json, pack.json); then this one (the sheet, the script, the recipe, this section).
+
+1. THE RED, its output written before the cure: assets-src/ui-kit/red/KIT 78 the fallen knight with his sword, the cut still on its own ground, before the cure.txt. On the matte: 22,532 px of ground whole outside the outline, 435 px not whole deep inside it. SAID PLAINLY: "clear pixels at its border on all four sides" was already true of the matte (its outermost px are nothing), so that line alone was never red; the red is the ground.
+2. THE TEST (tests/world/kit/ui_kit.test.ts, in the test of the Defeat art; FREE, OUTLINE, SOFT_SHARE): the cut with the sword lies at one place of the picked picture (its whole px are the picture's); every point of the hand-set outline lies in the box, deeper than the cleared rim from each side (THE BOX HOLDS HIM WHOLE); the border is clear on all four sides and one px in holds at most a thirty-second of whole (no straight edge of his shadow shows where the box ends); deep inside the outline every px is whole and the picture's colour; outside it by more than a px nothing is whole and what is not clear is ONE ink; more px are clear than the border holds. The other cut keeps its matte's test.
+3. THE CURE: pieces/make.py `free` (free/cut.py, POOL_DARK 0.45); binds.json's row says it; kit.json by --take; ASSETS.md's row says it. The piece's size is as it was (410 x 194, 318,160 B loaded: STATED, width times height times four), so no box of a layout and no megabyte moves.
+4. THE SHADOW AT THE BOX'S FOOT, a figure of my own probe (STATED): under the sword's point the shadow would meet the foot of the box at 33 of 255 and its right side at 18 of 255 if nothing eased it; the piece takes it to nothing over its outermost 6 px (cut.EDGE). So the shadow is whole to the eye, not to the last px. A box 4 px higher would hold it to the last px and would change the picture's size: not done.
+5. THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the fallen knight on Defeat cut free of his own ground and wired, computer, iPad and sideways phone on paving and on grass, beside the matte, not approved, main 7e5612b0 - 2240x3916.webp (1,310,674 B). MEASURED by its script before it wrote: the build before and the wired build differ in all six rows (paving: computer 75,429 px, iPad 31,166, sideways phone 24,942; grass: 75,281, 31,030, 24,816); on the upright phone 0 px differ on both grounds.
+6. NOT MINE, SEEN: `python3 tests/ui/fit/part-edges.py --check` says src/ui/part-edges.json is not what the pictures give. It said so BEFORE this piece was made (read on the tree of 2ed45875's pack), so it is not this rev's; and its row of art.defeat.knight.sword will read other edges after this rev (the size is the same). The table is the screens': it is made again by its owner at the join.
+7. LISTED, no cure now (the lead, 1:15 PM MT): a pickup of the field under him shows through a clear gap of his outline (the gem at his elbow on the grass rows of the sheet).
+
+MY LIST OF FAULTS on this sheet (the trial's categories):
+
+| # | Where | What | Category | Grade | Seen on | Status |
+|---|---|---|---|---|---|---|
+| 1 | Defeat on LA1.1, computer, iPad and sideways phone | a gem of the field shows between his cloak and his elbow, and coins at the sword's hilt | parts pass through each other | not graded | the sheet, rows 4 to 6 | open, listed by the lead, no cure now |
+| 2 | Defeat, upright phone | the picture is still the patch on its own ground, and in a ring it lies across the wall | does not match the approved picture | not graded | KIT 77's sheet, row 2 | open: the upright phone's sheet is owed |
+| 3 | Defeat, the three windows | the pool reads a little darker on the pale paving of the ring than on grass | effect too weak | not graded | the sheet, rows 1 to 3 | open, the working look ruled at 0.45 |
+
+NOT DONE: the upright phone (ruled: kept until its sheet is ruled); the sheet of the whole upright window three ways beside today (owed next; the second helper's room is read: the box [16, 60, 361, 88.5] of 393 x 852 units, lowest top 68.0 without meeting the crest, 91.0 without meeting the panel's frame; STATED by him, 1:20 PM MT).
+
 ## KIT 77: A SHEET, NO REV. THE FALLEN KNIGHT'S OUTLINE MADE AGAIN WITH NO NET (THE LICENCE READ, THE NET DROPPED), A DARKER SHADOW, A POOL OF DUSK AT TWO STRENGTHS (written 1:12 PM MT by the clock, Dec 6, 2026); stills from the build of agent/world-kit over main 7e5612b0
 
 By the lead's mails of 12:56 PM and 1:00 PM MT. A sheet rides in no round. Nothing wired; the pack untouched.

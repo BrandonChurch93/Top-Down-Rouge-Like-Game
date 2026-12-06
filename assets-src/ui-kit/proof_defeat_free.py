@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""THE FALLEN KNIGHT ON DEFEAT CUT FREE OF HIS OWN GROUND, WITH A SOFT SHADOW OF HIS OWN: A SHEET FOR THE LEAD'S
+"""THE FALLEN KNIGHT ON DEFEAT CUT FREE OF HIS OWN GROUND. SINCE KIT 78 `sheet` DRAWS THE WIRING: the build before
+it (the matte, out/work/free/today/) beside the build of the head (out/work/free/wired/), on the three windows that
+draw the cut with the sword, on paving and on grass; and it proves that no px differs on the upright phone, whose
+picture is kept (the lead's ruling of Dec 6, 2026, 1:15 PM MT). `pieces` is the trial's tool still (the upright
+phone's larger box, UPRIGHT_BOX, is in no piece of the game). WHAT FOLLOWS IS THE RECORD OF KIT 75, whose sheet
+has left the tree.
+
+KIT 75: THE FALLEN KNIGHT ON DEFEAT CUT FREE OF HIS OWN GROUND, WITH A SOFT SHADOW OF HIS OWN: A SHEET FOR THE LEAD'S
 WORD BEFORE ANYTHING IS WIRED (KIT 75; the lead's row of Dec 6, 2026, 11:42 AM MT: "the fallen knight on Defeat cut
 free of his own ground, with a soft shadow of his own, so that he lies on the paving of a ring with no green patch
 under him, and a larger cut for the upright phone; a sheet first (the four windows, on paving and on grass, beside
@@ -112,41 +119,43 @@ def wrapped(draw, words, f, width):
     return lines + [line]
 
 
+# KIT 78. The windows that draw the cut with the sword, which is the one cut free; and the one that draws the other.
+WIRED = [w for w in WINDOWS if w[0] != 'phoneUpright']
+KEPT = [w for w in WINDOWS if w[0] == 'phoneUpright']
+
+
 def sheet(main, head):
+    """KIT 78's sheet: the build before the wiring (the matte, `today`) beside the build of the head (`wired`)."""
     rows, said = [], []
     for floor, floor_words in FLOORS:
-        for window, called, zoom in WINDOWS:
-            today, free = still('today', floor, window), still('free', floor, window)
-            n, box, most = differ(today, free)
-            if not n: raise SystemExit(f'{floor} {window}: today\'s still and the cut-free one do not differ: no sheet')
-            cuts = [('TODAY (the matte of KIT 68)', today), ('CUT FREE, with his shadow', free)]
+        for window, called, zoom in WIRED:
+            today, wired = still('today', floor, window), still('wired', floor, window)
+            n, box, most = differ(today, wired)
+            if not n: raise SystemExit(f'{floor} {window}: the still before the wiring and the wired one do not differ: no sheet')
             words = f'{n:,} px differ, all in x {box[0]} to {box[2]}, y {box[1]} to {box[3]} of the still {today.size[0]} x {today.size[1]} (the most {most} levels)'
-            if window == 'phoneUpright':
-                wide = still('wide', floor, window)
-                n2, box2, _ = differ(today, wide)
-                if not n2: raise SystemExit(f'{floor} {window}: the cut with the sword does not differ from today')
-                cuts.append(('CUT FREE, the cut with his sword laid in the same place', wide))
-                box = (min(box[0], box2[0]), min(box[1], box2[1]), max(box[2], box2[2]), max(box[3], box2[3]))
-                words += f'; with the sword {n2:,} px differ from today'
             w, h = today.size
             crop = (max(0, box[0] - ROOM), max(0, box[1] - ROOM), min(w, box[2] + ROOM), min(h, box[3] + ROOM))
+            cuts = [('BEFORE (the matte of KIT 70, on its own ground)', today), ('WIRED: cut free, his shadow, the pool of dusk', wired)]
             rows.append((f'{floor_words}. {called.upper()}, shown at {zoom * 100} percent, px for px. {words}.', [(t, im.crop(crop).resize(((crop[2] - crop[0]) * zoom, (crop[3] - crop[1]) * zoom), Image.NEAREST)) for t, im in cuts]))
             said.append(f'{floor} {window}: {words}')
-    made = {name: Image.open(WORK / 'pieces' / f'{name}.png') for name in PIECES}
-    today_px = [(410, 194), (410, 141)]
-    bytes_of = lambda s: s[0] * s[1] * BYTES_A_PX
+    kept = []
+    for floor, _ in FLOORS:
+        for window, called, _ in KEPT:
+            n, _, _ = differ(still('today', floor, window), still('wired', floor, window))
+            if n: raise SystemExit(f'{floor} {window}: {n} px differ on the window whose picture is kept: no sheet')
+            kept.append(f'{floor} {window}: 0 px differ')
+    said += kept
     head_lines = [
-        'ORDERED 11:42 AM: "the fallen knight on Defeat cut free of his own ground, with a soft shadow of his own, so that he lies on the paving of a ring with no green patch under him, and a larger cut for the upright phone; a sheet first ... nothing wired before my look; say its megabytes".',
-        'THE CUT: every colour is a px of the picture Brandon picked, not scaled, not painted; the alpha alone is new (the knight\'s and his sword\'s outline, found by a net that tells a thing from its ground; no picture generated, no take). The shadow is his own outline, blurred, dropped and laid dark under him by the script.',
-        f'THE MEGABYTES: the cut with the sword stays {made["art.defeat.knight.sword"].size[0]} x {made["art.defeat.knight.sword"].size[1]}: {bytes_of(made["art.defeat.knight.sword"].size):,} B loaded, as today. The upright phone\'s cut: today {today_px[1][0]} x {today_px[1][1]} ({bytes_of(today_px[1]):,} B), its box ends 4 px over the foot of the knight\'s hand; cut free {made["art.defeat.knight"].size[0]} x {made["art.defeat.knight"].size[1]} ({bytes_of(made["art.defeat.knight"].size):,} B, {bytes_of(made["art.defeat.knight"].size) - bytes_of(today_px[1]):,} B more) with the hand and the shadow whole. The layout lays a cut whole inside its place, so a higher cut is drawn smaller there until the place is given more room (the layout\'s, not the kit\'s).']
+        'RULED 12:56 PM, 1:00 PM and 1:15 PM, Dec 6, 2026: the knight "CUT FREE WITH HIS OWN SHADOW"; the outline made with no net; "the hand outline, the shadow at 0.80, the pool at 0.45" as the working look; "the upright phone KEEPS THE PICTURE OF TODAY ...; the wiring you build now is for the computer, the iPad and the phone held sideways alone".',
+        f'THE PIECE: art.defeat.knight.sword, the same box of the picked picture ({SWORD_CUT[2] - SWORD_CUT[0]} x {SWORD_CUT[3] - SWORD_CUT[1]}, {(SWORD_CUT[2] - SWORD_CUT[0]) * (SWORD_CUT[3] - SWORD_CUT[1]) * BYTES_A_PX:,} B loaded, as before). Every colour of the knight and his sword is the picked picture\'s px; the alpha is an outline set by hand (free/outline.json: no net, no model); the shadow ({cut.SHADOW_DARK} of whole at its darkest) and the pool ({cut.POOL_DARK}) are one ink laid by free/cut.py.']
     foot_lines = [
-        f'The stills are the game\'s own pictures of a ride that ended, from the build of {head}. TODAY is that build as it is. CUT FREE is the same build with the two pictures\' files under dist/ answered by the trial pieces for the time of the stills and set back (checked byte for byte): the tool\'s trial, NOT a state of the game. Nothing wired, nothing of the pack moved, nothing of src/ touched.',
-        'MEASURED by this script before the sheet was written: today\'s still and the cut-free one differ in every one of the 8 rows (the counts stand over each row).',
+        f'The stills are the game\'s own pictures of a ride that ended (tools/views.mjs screens-run, still5 to still8; replays/la1-1-death.json at its end). BEFORE: the build of this branch over {main} before KIT 78, the pack as it was. WIRED: the build of {head}, the pack as committed, nothing answered by hand.',
+        f'MEASURED by this script before the sheet was written: the two stills differ in every one of the {len(rows)} rows (the counts stand over each row); and on the upright phone, whose picture is kept, no px differs on either ground ({"; ".join(kept)}).',
         STATUS]
     pad, gap, f_title, f_text = 28, 16, font(34), font(19)
     width = max(sum(im.width for _, im in pics) + gap * (len(pics) - 1) for _, pics in rows) + 2 * pad
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
-    title = 'Dusk Knight: the fallen knight on Defeat, today and cut free of his own ground. NOT APPROVED: a trial, nothing wired.'
+    title = 'Dusk Knight: the fallen knight on Defeat cut free of his own ground, wired for the computer, the iPad and the sideways phone. NOT APPROVED: a working picture.'
     blocks = [('title', wrapped(probe, title, f_title, width - 2 * pad))] + [('text', wrapped(probe, l, f_text, width - 2 * pad)) for l in head_lines]
     height = pad + sum(len(l) * (44 if k == 'title' else 26) + 8 for k, l in blocks)
     for words, pics in rows:
@@ -175,8 +184,8 @@ def sheet(main, head):
             d.text((pad, y), line, font=f_text, fill=(200, 194, 184)); y += 26
         y += 6
     PROOF.mkdir(exist_ok=True)
-    name = f'Dusk Knight - the fallen knight on Defeat today and cut free of his own ground with a shadow of his own, the four windows on paving and on grass, not approved, {main} - {width}x{height}.webp'
-    for q in (92, 88, 84, 80):
+    name = f'Dusk Knight - the fallen knight on Defeat cut free of his own ground and wired, computer, iPad and sideways phone on paving and on grass, beside the matte, not approved, {main} - {width}x{height}.webp'
+    for q in (92, 88, 84, 80, 74):
         out.save(PROOF / name, 'WEBP', quality=q, method=6)
         if (PROOF / name).stat().st_size < 2_900_000: break
     for line in said: print(line)
