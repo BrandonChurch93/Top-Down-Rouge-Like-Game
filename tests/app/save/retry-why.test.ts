@@ -5,8 +5,9 @@
 //   shut   the store still does not answer, or a write to it failed: the banner stays as it is.
 //   moved  the store answers and the profile in it is not the one this page last knew: nothing is written;
 //          the offers are H7's (the export of what memory holds, or the return to the stored profile).
-//   held   the profile is not this page's to write: another page holds the claim (H6, l.129), or this
-//          page's loop has stopped. A Retry save has nothing to do here; the page's other notice speaks.
+//   held   the profile is not this page's to write: another page holds the claim or has written it since
+//          (H6, l.129), this page's loop has stopped, or the store holds a record this build may not replace
+//          (H9, l.135). A Retry save has nothing to do here; the page's other notice speaks.
 // An answer that saved carries no reason.
 import { describe, expect, it, vi } from 'vitest';
 import { createSaves } from '../../../src/app/save/index';
@@ -140,6 +141,21 @@ describe('O1130: Retry save says why it did not save (exact-rules H7, l.131)', (
     await saves.open();
     saves.halt();
     expect(await saves.retry()).toEqual({ saved: false, why: 'held' });
+  });
+
+  it('held: the store holds a record this build may not read, which is not replaced (H9, l.135)', async () => {
+    const store = lastingStore();
+    const first = createSaves({ door: store.door(), rules });
+    await first.open();
+    await first.changeAccount((draft) => { draft.gold = 11; });
+    // Every record of the store is cut short: none reads whole.
+    for (const [key, text] of [...store.kept]) store.kept.set(key, text.slice(0, -2));
+    const stored = whole(store.kept);
+    const saves = createSaves({ door: store.door(), rules });
+    expect(await saves.open()).toMatchObject({ local: 'invalid' });
+    await saves.changeAccount((draft) => { draft.gold = 1; });
+    expect(await saves.retry()).toEqual({ saved: false, why: 'held' });
+    expect(whole(store.kept)).toEqual(stored);
   });
 
   it('held: a write of the retry finds the profile written by another page since', async () => {
