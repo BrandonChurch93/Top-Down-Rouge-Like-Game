@@ -426,3 +426,47 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     expect(lying[2]).toEqual({ ...lying[0]!, by: 'shapeOf' });
   });
 });
+
+// THE TOPPLED KEY AS IT IS CUT (assets-src/body-la1-warchief-standard/cut-keys.py, keys.json `reach`): the tool painted
+// the toppled standard shorter than the planted one; it is cut so that it reaches as far from its foot as the planted
+// key stands tall, so the painter's rule above (standardLieScale) answers 1 on a pack made of these keys and no
+// picture of it is laid larger than it is cut. Read from the part's own files; no number typed.
+describe('the standard\'s toppled key as it is cut', () => {
+  interface Canvas { width: number; height: number; footX: number; footY: number }
+  interface Key { box: [number, number, number, number]; factor: number; canvas?: Canvas; reach?: { as: string; sheetFactor: number; tallPx: number; reachPx: number } }
+  const folder = join(ROOT, 'assets-src', P);
+  const index = JSON.parse(readFileSync(join(folder, 'keys', 'index.json'), 'utf8')) as { canvas: Canvas; keys: Record<string, Key> };
+  const spec = JSON.parse(readFileSync(join(folder, 'keys.json'), 'utf8')) as { reach?: Record<string, string> };
+  const planted = `stand-${body.ripple[0]}`, toppled = 'lie-1';
+  /** How tall a planted key stands over its foot and how far a toppled key reaches from its foot, in the part's px. */
+  const tallOf = (k: Key): number => (k.canvas ?? index.canvas).footY - k.box[1];
+  const reachOf = (k: Key): number => k.box[0] + k.box[2] - (k.canvas ?? index.canvas).footX;
+
+  it('reaches as far from its foot as the planted key stands tall, to a pixel of the part, and says by which key it was cut so', () => {
+    const up = index.keys[planted]!, flat = index.keys[toppled]!;
+    expect(spec.reach?.[toppled]).toBe(planted);
+    expect(flat.reach?.as).toBe(planted);
+    expect(Math.abs(reachOf(flat) - tallOf(up))).toBeLessThanOrEqual(1);
+    // the planted keys are cut by the sheet's one factor; the toppled key by that factor and the two figures' own px
+    expect(up.reach).toBeUndefined();
+    expect(flat.reach!.sheetFactor).toBe(up.factor);
+    expect(flat.factor).toBeCloseTo(up.factor * flat.reach!.tallPx / flat.reach!.reachPx, 4);
+    // red control: cut by the sheet's factor alone, as it was, it falls short by far more than a pixel
+    const asPainted = flat.reach!.reachPx * flat.reach!.sheetFactor;
+    expect(tallOf(up) - asPainted).toBeGreaterThan(tallOf(up) / 5);
+  });
+
+  it('makes the painter\'s rule answer 1 to a pixel on frames cut of these keys, and the kept reach of the part says the same of the pictures', () => {
+    const perPx = 1 / tallOf(index.keys[planted]!);
+    const frameOf = (k: Key): { wL: number; hL: number; ax: number; ay: number } => {
+      const cv = k.canvas ?? index.canvas, [x, y, w, h] = k.box;
+      return { wL: w, hL: h, ax: (cv.footX - x) / w, ay: (cv.footY - y) / h };
+    };
+    const cut: FrameBook = (name) => (name === `${P}/${toppled}` ? frameOf(index.keys[toppled]!) : name === `${P}/${planted}` ? frameOf(index.keys[planted]!) : null);
+    expect(Math.abs(standardLieScale(body, cut) - 1)).toBeLessThanOrEqual(perPx);
+    // tops.json, read from the pictures pixel by pixel (edge and key): the toppled key's reach out is the planted key's up
+    const reach = partReach(P), up = reach.keys[planted]![0]!, flat = reach.keys[toppled]![0]!;
+    const px = wholePart(P).size.L / wholePart(P).size.px;
+    expect(Math.abs(flat[1] - up[0])).toBeLessThanOrEqual(px + 1e-9);
+  });
+});

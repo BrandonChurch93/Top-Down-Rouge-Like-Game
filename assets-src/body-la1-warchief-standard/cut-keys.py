@@ -156,6 +156,16 @@ def main():
             if name == 'cal' or name == 'unused':
                 continue
             cv = larger.get(name.rsplit('-', 1)[0], spec['canvas'])
+            sheet_factor = factor
+            tall = spec.get('reach', {}).get(name)
+            if tall:
+                # A toppled key the tool painted smaller than the planted one (keys.json `reach`): it is cut so that it
+                # reaches as far from its foot as the named planted key of its own sheet stands tall over its foot, by
+                # the two figures' own px on the sheet. One thing that falls: it does not change length as it lands.
+                foot = spec['stance'][name]
+                reach_px = x1 - (foot[0] + foot[1]) / 2
+                tall_px = parts[names.index(tall)][1].height
+                factor = sheet_factor * tall_px / reach_px
             w, h = max(1, round(part.width * factor)), max(1, round(part.height * factor))
             part = part.resize((w, h), Image.LANCZOS)
             # A pose the tool painted facing the other way is turned over (keys.json `mirror`): the game turns a
@@ -203,6 +213,9 @@ def main():
             canvas.save(os.path.join(HERE, 'keys', name + '.png'), optimize=True)
             index[name] = {'sheet': 'original/' + sheet, 'sheetSha256': sha, 'sheetBox': [x0, y0, x1, y1],
                            'factor': round(factor, 5), 'calBodyPx': int(cal_body), 'calPx': int(cal[3] - cal[1]), 'box': [ox, oy, w, h], 'stance': round(float(stance), 1)}
+            if tall:
+                index[name]['reach'] = {'as': tall, 'sheetFactor': round(sheet_factor, 5), 'tallPx': int(tall_px), 'reachPx': round(float(reach_px), 1)}
+                factor = sheet_factor
             if turned:
                 index[name]['mirrored'] = True
             if cv is not spec['canvas']:
