@@ -611,6 +611,72 @@ export function linesFallen(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 
   return told(el, file, said, true);
 }
 
+/** What two boxes that only touch may share, in the layout's units: a sum's rounding. */
+const MEET = 1e-3;
+
+/** A box in the layout's units. */
+interface Block { x: number; y: number; width: number; height: number }
+
+/**
+ * The box of a word's lines as the painter lays them (src/ui/paint.ts `word`): each line as tall as the word's
+ * size times its line height, the whole made smaller until its widest line is as wide as its room (and, given
+ * more lines than one, until it is as tall as its box), set in its box by its `align` and `valign`. In the
+ * layout's units; the room is the box less the element's own `pad`. Null where the word's measure is not known.
+ */
+function linesBlock(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, lines: readonly string[], given: number): Block | null {
+  const e: Told = el;
+  if (e.box === undefined || e.size === undefined) return null;
+  const measure = lineMeasure(e.style, e.weight, e.tracking_em);
+  if (measure === null) return null;
+  const [x, top, width, height] = e.box as [number, number, number, number];
+  const size = sizeAt(e, file);
+  const pad = e.pad ?? 0;
+  const left = typeof pad === 'number' ? pad : pad[0] ?? 0;
+  const right = typeof pad === 'number' ? pad : pad[1] ?? left;
+  const room = Math.max(0, width - left - right);
+  const widest = Math.max(0, ...lines.map((line) => measure(line, size)));
+  const tall = size * Math.max(e.line_height ?? LINE_HEIGHT, 1) * lines.length;
+  const fit = Math.min(1, room > 0 && widest > 0 ? room / widest : 1, given > 1 && height > 0 && tall > 0 ? Math.max(height, size * given) / tall : 1);
+  const w = widest * fit;
+  const h = tall * fit;
+  return {
+    x: e.align === 'left' ? x + left : e.align === 'right' ? x + width - right - w : x + left + (room - w) / 2,
+    y: e.valign === 'top' ? top : e.valign === 'bottom' ? top + height - h : top + (height - h) / 2,
+    width: w, height: h,
+  };
+}
+
+/**
+ * Whether the `lines` told of a word that is given `given` lines, fewer than its own (compose.ts `clearLines`: a
+ * word under it starts inside its box), meet a word under it as the painter lays both: box of lines on box of
+ * lines. The words under it are `clearLines`' own choice of them, and of those the ones on the word's own
+ * ground: nothing set between the two in the file covers the word's whole box (a dim layer under a prompt: the
+ * word behind it stands as it stood before the prompt came; the prompt's words are not its neighbours).
+ * The lead's rule of Dec 5, 2026, 7:04 PM MT: "a word that stood whole and clear of its neighbours before the
+ * cure is NOT set smaller by it; only a word whose told lines met the piece under it is moved", "by their boxes".
+ * `said`: the words an element shows, null where it shows none.
+ */
+export function toldMeet(el: LayoutElement, siblings: readonly LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, lines: readonly string[], given: number, said: (other: LayoutElement) => string | null): boolean {
+  const mine = linesBlock(el, file, lines, given);
+  if (mine === null || el.box === undefined) return false;
+  const [x, top, width, height] = el.box as [number, number, number, number];
+  const at = siblings.indexOf(el);
+  const covers = (other: LayoutElement): boolean => other.box !== undefined && other.hidden !== true
+    && other.box[0]! <= x && other.box[1]! <= top && other.box[0]! + other.box[2]! >= x + width && other.box[1]! + other.box[3]! >= top + height;
+  return siblings.some((other, index) => {
+    if (other === el || other.box === undefined || other.size === undefined || other.hidden === true) return false;
+    const words = said(other);
+    if (words === null) return false;
+    const [ox, oTop, oWidth, oHeight] = other.box as [number, number, number, number];
+    if (oTop <= top || oTop >= top + height || ox >= x + width || ox + oWidth <= x) return false;
+    if (siblings.slice(Math.min(at, index) + 1, Math.max(at, index)).some(covers)) return false;
+    const own = other.lines ?? 1;
+    const theirs = linesBlock(other, file, linesTold(other, file, words) ?? (own > 1 ? linesFallen(other, file, words) : null) ?? [words], own) ?? { x: ox, y: oTop, width: oWidth, height: oHeight };
+    return Math.min(mine.x + mine.width, theirs.x + theirs.width) - Math.max(mine.x, theirs.x) > MEET
+      && Math.min(mine.y + mine.height, theirs.y + theirs.height) - Math.max(mine.y, theirs.y) > MEET;
+  });
+}
+
 function told(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string, alone: boolean, taken?: number): string[] | null {
   const e: Told = el;
   const lines = e.lines ?? 1;
