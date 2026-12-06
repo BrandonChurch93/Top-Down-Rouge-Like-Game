@@ -3,6 +3,73 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AQ: LA1.10 AGAIN: THE DRAWS IN THE LORD'S FIGHT, AND EACH SHIELD SHOVE THAT LANDED WITH NO DRAW (Dec 6, 2026, 3:52 PM MT)
+
+The lead's ruling of 3:35 PM, points (1) and (2). First, MEASURED on the second head trial/t53
+bb6033471442e706363891b0ad43d649b8ea8364 (fetched by its full sha, 4,801 MB free after, detached, tree clean, nothing
+else running): `NO_COLOR=1 npx vitest run tests/bots` ALONE 3:35:44 to 3:40:02 PM: 28 files of 28 passed, 360 tests of
+360 passed, exit 0. NOT RUN on it: the whole npm test, tsc, the build, the stored rides twice.
+
+The rest is STATED: my own probe (scratch /tmp/t53h/lord2.mjs, never committed), held by no test. The ride of
+RIDERS-AP once more, on bb603347 (data 133022e5), 3:40:15 to 3:51:30 PM, four side by side, nothing else running:
+expected rider, the campaign's bank (12,581.9 gold, 13 ranks), wide, seeds 0 to 19. The 20 rides end at the same
+steps as RIDERS-AP's on 527e8a53 (compared ride by ride): 15 clear, seeds 5, 9, 10, 11, 12 die in fight 1.
+
+What is counted: the rider draws once for each hazard of the lists (a mark in its tell, or a strike) the first time he
+stands in it or within his own width of it (bots/policy.ts, see: a PICK of ruling O10); a draw MADE means he steers by
+that hazard, a draw FAILED means he does not see it. A hit is laid to the hazards of its body and attack that stood in
+the list before the step.
+
+### (1) The draws, fight by fight
+
+| Fight | Fights | Draws for the boss's own hazards | Made | Failed | Failed and hit | Made and hit |
+|---|---|---|---|---|---|---|
+| Fight 1, the Warlord stronger (Skull-Banner Warchief) | 20 | 190 | 164 | 26 | 21 | 3 |
+| Fight 2, the Breaker stronger (Siege-Breaker Ogre) | 15 | 107 | 89 | 18 | 8 | 6 |
+| Fight 3, THE LORD (Castellan Vane) | 15 | 387 | 348 | 39 | 4 | 0 |
+
+- THE LORD: 387 draws in 15 fights (15 to 44 a fight); 348 made (0.90; the data's `dodge_lord` is 0.88), 39 failed.
+  Of the 39 failed, 4 were hit and 35 passed him by. Of the 348 made, none was hit. By attack (made; failed; failed
+  and hit): Gate Thrust 149; 17; 0. Gate Sweep 100; 10; 0. Banner Reversal 54; 6; 2. Last Gate 45; 6; 2.
+- So a failed draw at the lord lands 1 time in 10; a failed draw at the Warchief lands 4 times in 5 (Muster Line: 22
+  failed, 17 hit; Scimitar Reave: 4 failed, 4 hit). The Gate Thrust and the Gate Sweep never landed on a rider who
+  did not see them (27 failed draws, 0 hits): UNKNOWN why (he is in motion and out of the shape before it strikes, or
+  the strike's shape is narrower than the width he draws at; not looked into).
+- The model's lord takes a mean of 87% of the rider's health (the data builder's figure). If its rider is hit by
+  every strike he fails to dodge, that is the difference: here 35 of 39 failed dodges cost nothing.
+
+### (2) The Shield Shoves that landed with no draw made: 24 (22 in fight 1, 2 in the waves)
+
+All 30 Shoves that landed in the 20 rides are the Ogre Knight's card `Shield Shove, Heavy Shieldbearer`: 28 in fight 1
+(the Warchief's helpers), 2 in the waves (regulars). 24 landed with no draw made, 5 after a draw made, 1 after a draw
+failed. For the 24:
+
+| Measure | Least | Median | Most |
+|---|---|---|---|
+| Ticks from the first tick of its tell (Enemy.act, state `tell`) to the step of the hit | 50 | 50 | 51 |
+| Length of the tell in ticks (Enemy.act.until less since) | 51 | 51 | 51 |
+| Distance, middle of the Ogre Knight to middle of the rider, at the tell's first tick (L) | 0.74 | 0.99 | 1.00 |
+| Gap between the two bodies' rims at that tick (L) | 0.04 | 0.29 | 0.30 |
+| The rider before its face (cosine of the angle from its facing) | 1.00 | 1.00 | 1.00 |
+| The rider's speed at that tick (L a second) | 0.00 | 2.83 | 4.22 |
+| Distance at the hit (L) | 0.85 | 1.00 | 1.17 |
+
+- A MARK IN THE LISTS: none, in 24 of 24, through every tick of the tell. In 20 of the 24 no hazard of that body stood
+  in the list at any tick from the tell's start to the hit (the strike's hazard is laid and lands in one step); in 4 the
+  strike's hazard stood one tick, live, with the mark `none`. The 5 made and the 1 failed drew on that one live tick:
+  too late to leave (the strike is the first tick after the tell).
+- THE PLAN'S LINE: game-plan/ENEMIES-behaviours.md l.168, the Shield Shove's Tell: "No ground mark for a regular
+  (LR467 (1)). The wind-up is the warning, 0.85 s." (0.85 s at the data's 60 steps a second is the 51 ticks.) l.169:
+  the mark is laid "when an elite, a giant, a boss or a lord uses this move". l.167, When: "Rider in front within
+  1.00 L". l.174, the rider's answer: "turn away when it rocks back behind the angled shield, before the shove lands".
+  The rules do as the lines say (src/sim/enemies/bodies.ts, CardDef.mark).
+- WHAT IT IS: the fault is the rider's, not the rules'. My riders read the hazards of the lists and nothing else; they
+  do not read a body's wind-up, though the state says it (Enemy.act: state, since, until, card, dir). A regular's Hook
+  and Cut-in lay no mark either (l.81, l.130): 5 Hooks landed with no draw in these rides. UNKNOWN: whether the scene
+  draws the wind-up of a helper Ogre Knight so that a player reads it in the Warchief's crowd; not looked at.
+- NOT DONE, and not begun unasked: a rider that reads Enemy.act and draws for a tell that lays no mark. It would move
+  the table of sixty and every stored ride.
+
 ## RIDERS-AP: LA1.10, WHERE THE RIDER'S HEALTH GOES FIGHT BY FIGHT, AND WHO REACHES THE LORD (Dec 6, 2026, 3:33 PM MT)
 
 The lead's order of 2:11 PM, and three columns the data builder asked at 2:23 PM. All of it is STATED: my own probe
