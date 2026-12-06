@@ -41,6 +41,17 @@ WHAT IS DONE TO A TAKE, in this order, and nothing else. No size is worked out h
     wells/make.py reads the record's tracks by (the same text, by the blob wells.json names), and with that
     script's own rules (the one piece that holds the middle; a hole one row deep closed). Its bounds are the
     row's `well`.
+(7) A SHORT OUTERMOST ROW IS CUT from the mask of the tracks `SHORT_ROW` names and of no other (KIT 87; the lead's
+    yes of Dec 6, 2026, 3:14 PM MT on the sixth reader's E3: "a picture, red first"), by the rule wells/make.py
+    cuts the record's XP and boss tracks by (its head, A THIRD THING; the lead's rulings of Dec 4, 2026). Why, on
+    bar.escape.track painted for 1651 x 104: its row 15 is a soft row between the rim's gold and the floor's
+    dark; the measure reads a few px of it as well, the closing of holes one row deep makes a run of them from
+    column 93 to 1587, and the row under it begins at column 58. The rim's picture (rims/make.py: the track with
+    the well cut clear) then kept row 15 over 35 columns alone, and a fill covered the row beside them: a piece
+    of rim one row low at the left end of the fill. With the row cut the well begins on the row under it, whole
+    from end to end, and the soft row is the rim's all along. The table is this script's own and not
+    wells/make.py's: the record's picture of the same track holds no such row, and the script stops where a
+    named row is not short.
 
 The record's file is read and never written. Needs Pillow and numpy. Reads no clock and no random number: the
 same sources give the same pixels.
@@ -62,6 +73,9 @@ ROOT = os.path.dirname(os.path.dirname(SRC))
 FOLDER = 'redrawn'
 ASKED = os.path.join(SRC, 'trim', 'asked.json')
 INDEX = 'redrawn.json'
+# The tracks painted again whose mask loses a short outermost row, each with the row (`first`, the topmost row of
+# the well; `last`, the bottommost). See the head, (7).
+SHORT_ROW = {'bar.escape.track': 'first'}
 # An alpha this high is whole: the tool's inside is 250 to 254 (pieces/make.py, the same word).
 WHOLE = 250
 # A pixel fainter than this is not drawn: the drawn box is cut by it (pieces/make.py, the same word).
@@ -233,7 +247,7 @@ def make(encoded=True):
                 raise SystemExit(f'{out}: {len(tracks)} rows with a well draw it: one track is read')
             track = tracks[0]
             caps = a['rows'][track]['caps']
-            mask, well, own, dropped, closed, cut = wells.read_well(Tool, track, {'kind': 'plate', 'caps': caps}, made)
+            mask, well, own, dropped, closed, cut = wells.read_well(Tool, track, {'kind': 'plate', 'caps': caps}, made, SHORT_ROW)
             png = wells.png_of(mask)
             mask_file = f'{FOLDER}/{track}.well.png'
             files[mask_file] = (png, pixels(png))

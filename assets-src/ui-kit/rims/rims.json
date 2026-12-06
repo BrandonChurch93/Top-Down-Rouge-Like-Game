@@ -34,7 +34,7 @@
       "of": "kit/bar.escape.track.png",
       "of_sha256": "54f9423e33971283831c948f478a0bf2f98095aad09ffeeaae9bb4eb82012390",
       "mask": "kit/bar.escape.track.well.png",
-      "mask_sha256": "0cb784e5f71fe8e1e1b6783444c2cb9b5f037262d2c70dd3c28a5c76f8b0732e",
+      "mask_sha256": "baa9311826dccbf657871453ce29fc30bffddcf44c08bd09f237f25a7968e6c5",
       "size": [
         1651,
         104
@@ -44,7 +44,7 @@
       "middle": 2,
       "rim": {
         "file": "rims/bar.escape.track.rim.png",
-        "sha256": "37452a83664fe64d3bd5b0670ac752d1aae360d5b95762a174449556caec9c67",
+        "sha256": "dcbce8029628afaf6df041965621fedfdf8e004f0066f7fbe3d19f24bc85e23c",
         "size": [
           1651,
           104
@@ -52,7 +52,7 @@
       },
       "shape": {
         "file": "rims/bar.escape.track.well.under.png",
-        "sha256": "0d9d44c27038cde47b8203217dcb2125e1edaf2d516b826c1e654d2597b80ef4",
+        "sha256": "b3732125e9c59872a375096c215fd292dc0c12d7b907f5b252873bf9880c8ec6",
         "size": [
           286,
           104
