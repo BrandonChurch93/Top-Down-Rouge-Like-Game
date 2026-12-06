@@ -34,7 +34,7 @@ import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
 import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
-import { AURA_BAR_GAP_L, AURA_MARK, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { AURA_BAR_GAP_L, AURA_MARK, SHAPE_REACH, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -2976,6 +2976,9 @@ export class SceneModel {
     // PICK (the ask names no order with the Level Up ring and a line's splash, the other things listed here):
     // over both, the knight's own fire over a ring about him and over a stain. To undo: move this one call.
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underMarks);
+    // And the reach of a weapon whose shape is listed once more there (kinds.ts, SHAPES_REACH_UNDER_THE_MARKS:
+    // the Greatsword's sector), its first listing left where it is.
+    this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underMarks, true);
     // Each mark of rule 6 is listed once more as its line, after the bodies (below; R123, addendum 029): where
     // its items stand in the list is kept.
     const lined = this.lined;
@@ -3873,9 +3876,14 @@ export class SceneModel {
   /**
    * The knight's weapons' shapes of one layer (shapeLayer): those on the ground under the marks, those that lie
    * on the ground over them, those listed under the knight, or the others. Those of the rules' list in its order (slot order), then those that left it,
-   * kept on for the scene's short time. Every shape is of one layer and no other, so it is listed once.
+   * kept on for the scene's short time. Every shape is of one layer and no other, so it is listed once there.
+   * With `reach`: the
+   * shapes that are listed ONCE MORE as their reach (kinds.ts, SHAPES_REACH_UNDER_THE_MARKS), whatever their
+   * own layer, each as its first listing is in this picture but for the word in `state` (SHAPE_REACH): so
+   * the second is listed on the pictures the first is, and on no other.
    */
-  private shapes(state: State, now: number, a: number, rx: number, ry: number, layer: ShapeLayer): void {
+  private shapes(state: State, now: number, a: number, rx: number, ry: number, layer: ShapeLayer, reach = false): void {
+    const ofThis = (look: string, kind: string | undefined): boolean => (reach ? isShapeReachUnderTheMarks(look, kind) : shapeLayer(look, kind) === layer);
     // The flash of the Charge's block (kinds.ts, CHARGE_BLOCK), by the marks' own count as a spark is: it
     // plays out where the world stands. While it is listed the waiting shield (`armed`) is not.
     const block = this.chargeBlock;
@@ -3885,7 +3893,7 @@ export class SceneModel {
     // tick and this (Effect, `born`).
     const stood = this.stoodBefore + this.stoodFor(state);
     for (const sh of state.shapes ?? NO_SHAPES) {
-      if (shapeLayer(sh.weapon, sh.shape.kind) !== layer) continue;
+      if (!ofThis(sh.weapon, sh.shape.kind)) continue;
       if (blocking && sh.phase === CHARGE_ARMED && sh.weapon === CHARGE_LOOK && sh.shape.kind === CHARGE_SHIELD_SHAPE) continue;
       const seen = this.shapesSeen.get(sh.id);
       const kept = seen !== undefined && seen.tick === now;
@@ -3934,9 +3942,10 @@ export class SceneModel {
       } else {
         it.t = span > 0 ? clamp01((now + a - (sh.from - off)) / span) : 1;
       }
+      if (reach) it.state = SHAPE_REACH;
     }
     for (const [id, seen] of this.shapesSeen) {
-      if (seen.tick >= now || shapeLayer(seen.item.look, seen.item.shape) !== layer) continue;
+      if (seen.tick >= now || !ofThis(seen.item.look, seen.item.shape)) continue;
       const from = seen.item;
       // What the world has stood since the shape left the rules' list, and what the scene's clock is ahead
       // for it: a short show's since its clock began, any other's since it left. Its end by that clock, in
@@ -3961,8 +3970,9 @@ export class SceneModel {
       // A kept circle too (R48): where the knight is shown now, not where he was when it left the list.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
       if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
+      if (reach) it.state = SHAPE_REACH;
     }
-    if (blocking && shapeLayer(CHARGE_LOOK, CHARGE_SHIELD_SHAPE) === layer) {
+    if (!reach && blocking && shapeLayer(CHARGE_LOOK, CHARGE_SHIELD_SHAPE) === layer) {
       // An id no shape of the rules bears (theirs count up from 1): under 0, one for each slot.
       const it = this.item('shape', -1 - block.slot, rx, ry, 0);
       it.x2 = rx; it.y2 = ry;
