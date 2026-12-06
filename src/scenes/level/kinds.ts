@@ -265,6 +265,10 @@ export interface DrawItem {
    * its middle and `arc` its half angle, copied from the hazard's own live shape (a sector: `dir`,
    * `halfAngle`); nothing reckoned, nothing laid between two ticks. Undefined in the tell, on every other
    * mark and on every other kind. The object is the model's own, used again at the next picture.
+   * T53, the five words more of a mark kept whole (marks.ts, markFrontOf; model.ts, frontPart): a beam's
+   * `wide` from the tell's first tick and its `angle` in the strike; a head's `angle` and `arc` in the
+   * strike; a band's `angle`, `arc`, `inner` and `outer` (a fan's) or `inner` and `outer` (a ring's) in the
+   * strike. A key that is not its word's is absent.
    */
   part: WorldItem['part'];
   /**

@@ -7,8 +7,9 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, hudOverGround, isHoled, leftOf, markFamilyOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
-import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
+import { atan2 } from '../../core/math';
+import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, hudOverGround, isHoled, leftOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
@@ -589,8 +590,13 @@ export class SceneModel {
   private readonly pool: DrawItem[] = [];
   private used = 0;
   /** The parts of the swept fans of a picture (DrawItem.part), used again at the next: `partsUsed` of them are in this one. */
-  private readonly parts: { angle: number; arc: number }[] = [];
-  private partsUsed = 0;
+  /**
+   * The parts handed on in a picture (frontPart), kept by the keys they carry so that "A key that is not
+   * named for a word is absent on it" (src/contracts/world.ts, WorldItem.part) and nothing is made a picture:
+   * one list and one count for each set of keys (PART_KEYS).
+   */
+  private readonly parts: FrontPart[][] = PART_KEYS.map(() => []);
+  private readonly partsUsed: number[] = PART_KEYS.map(() => 0);
   private out: DrawItem[] = [];
   private readonly bodies: Enemy[] = [];
   /** The items of the bodies with a health mark in the picture being listed (list, the health marks): by a body's id, his own item as his painter is handed it. */
@@ -2807,7 +2813,7 @@ export class SceneModel {
     // `flashNow` is `now` again, and the stamps of the hits their events' own ticks.
     const flashNow = now + this.stoodBefore + this.stoodFor(state);
     this.used = 0;
-    this.partsUsed = 0;
+    this.partsUsed.fill(0);
     this.out.length = 0;
     this.auras.length = 0;
     this.barBodies.clear();
@@ -4451,17 +4457,9 @@ export class SceneModel {
     // A swept fan's part that hurts (kinds.ts, DrawItem.part; src/contracts/world.ts, WorldItem.part, T52): on
     // a live fan whose printed word is of the sweep, the middle and the half angle of the rules' own live
     // shape, copied; the item's places and sizes stay the printed fan's (`s` above).
-    if (printed && h.phase === 'live' && sweepTurnOf(printed.kind) !== 0 && h.shape.kind === 'sector') {
-      let part = this.parts[this.partsUsed];
-      if (part === undefined) {
-        part = { angle: 0, arc: 0 };
-        this.parts.push(part);
-      }
-      this.partsUsed++;
-      part.angle = h.shape.dir;
-      part.arc = h.shape.halfAngle;
-      it.part = part;
-    }
+    // The five words more of T53 (frontPart): a beam's breadth from the tell's first tick and its way in the
+    // strike, a head's middle and half angle, a band's angles and radii.
+    if (printed) it.part = this.frontPart(h, printed);
     // A patch of a cast: the discs of the whole cast (kinds.ts, DrawItem.cast; castsOf).
     if (h.group !== undefined && isCastDisc(h)) {
       const discs = this.casts.get(h.group);
@@ -4543,6 +4541,80 @@ export class SceneModel {
       const f = this.fence;
       if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, shape === 'capsule') > f.r) it.paintCut = this.fenceCut;
     }
+  }
+
+  /**
+   * THE PART OF A MARK THAT HURTS ON THIS TICK (kinds.ts, DrawItem.part; src/contracts/world.ts, WorldItem.part,
+   * T52 and T53), copied from the state and never reckoned: the item's places and sizes stay the printed
+   * mark's, whole. Word by word, by what the word says of itself (src/sim/contract/marks.ts, sweepTurnOf and
+   * markFrontOf: no pointed word is compared by name here):
+   *  - a swept fan (`sweep`, `sweep.against`) and a HEAD that turns across a fan (`sweep.head`,
+   *    `sweep.against.head`), live: `angle` and `arc`, the live sector's `dir` and `halfAngle`;
+   *  - a BEAM that turns across a fan (`sweep.beam`): `wide`, the breadth its maker wrote (Hazard.mark.wide),
+   *    from the tell's first tick; live, `angle` beside it: the bearing of the capsule that hurts, from the
+   *    fan's point;
+   *  - a BAND, live: of a fan (`cone.front`) `angle`, `arc`, `inner` and `outer`; of a ring (`ring.front`)
+   *    `inner` and `outer`: the live shape's own.
+   * Undefined on every other word, in the tell of every word but the beam's, and where the live shape is not
+   * the form its word asks (the rules hold a maker to it: marks.ts, sweepStrays and frontStrays; a painter
+   * then "lays the whole mark as its family's") or a beam's mark carries no breadth.
+   */
+  private frontPart(h: Hazard, printed: HazardMark): DrawItem['part'] {
+    const front = markFrontOf(printed.kind);
+    const live = h.phase === 'live';
+    const s = h.shape;
+    if (front === 'beam') {
+      const wide = printed.wide;
+      if (wide === undefined) return undefined;
+      if (live && s.kind === 'capsule') {
+        const part = this.partFor(PART.beamLive);
+        part.wide = wide;
+        // The way as the contract measures it (world.ts: "ways in radians as atan2(y, x) of src/core/math.ts").
+        part.angle = atan2(s.y1 - s.y0, s.x1 - s.x0);
+        return part;
+      }
+      const part = this.partFor(PART.beam);
+      part.wide = wide;
+      return part;
+    }
+    if (!live) return undefined;
+    if (front === 'head' || (front === null && sweepTurnOf(printed.kind) !== 0)) {
+      if (s.kind !== 'sector') return undefined;
+      const part = this.partFor(PART.fan);
+      part.angle = s.dir;
+      part.arc = s.halfAngle;
+      return part;
+    }
+    if (front !== 'band') return undefined;
+    if (s.kind === 'sector') {
+      const part = this.partFor(PART.fanBand);
+      part.angle = s.dir;
+      part.arc = s.halfAngle;
+      part.inner = s.rInner;
+      part.outer = s.rOuter;
+      return part;
+    }
+    if (s.kind === 'ring') {
+      const part = this.partFor(PART.ringBand);
+      part.inner = s.rInner;
+      part.outer = s.rOuter;
+      return part;
+    }
+    return undefined;
+  }
+
+  /** A part of this picture with the keys of the set `set` (PART_KEYS) and no other: from the pool, or made once. */
+  private partFor(set: number): FrontPart {
+    const pool = this.parts[set]!;
+    const used = this.partsUsed[set]!;
+    let part = pool[used];
+    if (part === undefined) {
+      part = {};
+      for (const key of PART_KEYS[set]!) part[key] = 0;
+      pool.push(part);
+    }
+    this.partsUsed[set] = used + 1;
+    return part;
   }
 
   /**
@@ -4782,6 +4854,16 @@ function shapeInto(it: DrawItem, sh: WeaponShape): void {
       throw new Error(`The scene has no row for the weapon's shape "${(s as { kind: string }).kind}" (shape ${sh.id} of ${sh.weapon})`);
   }
 }
+
+/** A part as the scene fills one (kinds.ts, DrawItem.part): the keys of its set and no other. */
+type FrontPart = { angle?: number; arc?: number; wide?: number; inner?: number; outer?: number };
+/**
+ * The sets of keys a part carries, word by word (src/contracts/world.ts, WorldItem.part), and the place of
+ * each in PART_KEYS: a swept fan's and a head's; a beam's in its tell; a beam's in its strike; a fan's band;
+ * a ring's band.
+ */
+const PART = { fan: 0, beam: 1, beamLive: 2, fanBand: 3, ringBand: 4 } as const;
+const PART_KEYS: readonly (readonly (keyof FrontPart)[])[] = [['angle', 'arc'], ['wide'], ['wide', 'angle'], ['angle', 'arc', 'inner', 'outer'], ['inner', 'outer']];
 
 /**
  * The sense of a sector's sweep: 1 = clockwise as the player sees it, -1 = against the clock; 1 for every

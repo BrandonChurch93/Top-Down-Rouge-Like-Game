@@ -13,7 +13,7 @@
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import type { WorldItem } from '../../../src/contracts/world';
-import { DANGER_MARK_KINDS, addHazard, sweepStrays, sweepTurnOf } from '../../../src/sim/contract/index';
+import { DANGER_MARK_KINDS, addHazard, markFrontOf, sweepStrays, sweepTurnOf } from '../../../src/sim/contract/index';
 import type { Hazard, HazardMark, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
@@ -28,8 +28,8 @@ const AT = { inner: 1, outer: 6, step: 14, half: 1 / 3, part: 1 / 12, grown: 1 /
 
 /** The words of the sweep, as the contract's list holds them: every word whose turn is not nought. */
 const SWEEPS = DANGER_MARK_KINDS.filter((k) => sweepTurnOf(k) !== 0);
-/** Every other word of the list. */
-const OTHERS = DANGER_MARK_KINDS.filter((k) => sweepTurnOf(k) === 0);
+/** Every other word of the list that carries no part of its own (T53: a word with a front does, held by mark-fronts.test.ts). */
+const OTHERS = DANGER_MARK_KINDS.filter((k) => sweepTurnOf(k) === 0 && markFrontOf(k) === null);
 
 interface Fan { word: HazardMark['kind']; live: boolean; /** The half angle of the part that hurts, as a share of a half turn. */ part?: number }
 interface Made { state: State; model: SceneModel; fans: Hazard[] }
