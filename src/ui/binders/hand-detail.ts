@@ -158,14 +158,17 @@ function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, 
   ];
   // PICK D2 (rule 4, "the sheet over the card"; point 17 of the planning's mail, "the full text opens over it"):
   // the sheet is as wide as its card and each line takes the lines its words need in it; it begins where the
-  // card does with its tags (so no half of a tag shows over it) and is as tall as its lines; it stays on the page.
+  // card does with its tags (so no half of a tag shows over it) and is as tall as its lines, never shorter than
+  // the card (so no line of the card shows under it); it stays on the page.
   const wide = card.box[W]!;
   const lines = groups();
   const laid = stack(lines, wide, p.pad, file);
   const page = pageOf(elements);
   const x = kept(card.box[X]!, wide, page[X], page[W]);
   const top = card.box[Y]! + Math.min(0, ...kids(card).filter((el) => el.hidden !== true && el.box !== undefined).map((el) => el.box![Y]!));
-  const sheet: LayoutElement = { name, box: [x, kept(top, laid.height, page[Y], page[H]), wide, laid.height], role: READ, children: lines.flat() };
+  // Never shorter than its card: no line of the card shows under the sheet.
+  const tall = Math.max(laid.height, card.box[Y]! + card.box[H]! - top);
+  const sheet: LayoutElement = { name, box: [x, kept(top, tall, page[Y], page[H]), wide, tall], role: READ, children: lines.flat() };
   if (card.part !== undefined) sheet.part = card.part;
   if (card.slice_pt !== undefined) sheet.slice_pt = card.slice_pt;
   return sheet;
