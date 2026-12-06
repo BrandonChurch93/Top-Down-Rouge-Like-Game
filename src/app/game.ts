@@ -56,7 +56,7 @@ import type { Side } from './inputs/face';
 import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
-import { TouchStick, stickZoneTop } from './inputs/touch';
+import { playerStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
 import { TapWatch } from './inputs/tap';
 import { createLevelScene } from './scene';
@@ -222,7 +222,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const focus = new Focus();
   const keys = new KeySteer();
   const pad = new PadReader();
-  const stick = new TouchStick(1);
+  // The stick reads the player's own mode of it (the Settings' row), not the data's start.
+  const stick = playerStick((name) => core.store.setting(name));
   const ringColor = parsePaint(styles.focus_ring.gold)!.color;
   let stage: Stage | null = null;
   let composed: Composed | null = null;
