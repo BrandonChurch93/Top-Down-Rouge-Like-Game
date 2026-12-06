@@ -1,26 +1,44 @@
 /**
- * A MEASURE, NO CURE (the lead's row of Dec 6, 2026, 12:59 AM MT): "for each boss and giant of land 1, on the
- * upright phone and the sideways phone, the share of the steps of its tells on which the whole of its warning
- * mark lies inside the window under the top strip, and the worst step named; a number a boss".
+ * A MEASURE, NO CURE (the lead's rows of Dec 6, 2026, 12:59 AM and 1:48 AM MT): "for each boss and giant of
+ * land 1 ... the share of the steps of its tells on which the whole of its warning mark lies inside the
+ * window under the top strip, and the worst step named; a number a boss"; then "the iPad and the computer
+ * windows; the lord of LA1.10", and "for every tell that lies out of the window ... what of the mark lies
+ * out (its far rim, its source, the whole of it), whether the knight can ride clear by what he sees in the
+ * window, and the view at which the mark would stand whole".
  *
  * IT RUNS ONLY WHEN ASKED: `BOSS_MARKS_MEASURE=all npx vitest run tests/sim/boss/marks-in-window.measure.test.ts`
- * (or a level's id in the place of `all`, such as LA1.2, for that level's rides alone). Without the word it
- * is skipped whole: it rides sixteen levels on the real loop, minutes of a machine, and holds no rule. What
- * it prints is the measure; what it holds is only that the rides came to each fight they were sent to.
+ * (or levels' ids with commas between in the place of `all`, such as LA1.2,LA1.4; and, to ride some of the
+ * windows alone, BOSS_MARKS_WINDOWS with their names, commas between). Without the word it is skipped
+ * whole: it rides every level of the land that first has a boss, on every judged window, on the real loop:
+ * the better part of an hour of a machine, and it holds no rule. What it prints is the measure; what it
+ * holds is only that the rides came to each fight they were sent to.
  *
  * WHAT IS RIDDEN. The bosses of the first land are the kinds its fights name (a role, or the giant of an
- * enemy); each is met in the first fight of the land that has it, the earliest in its level first, so that
- * the fewest fights lie before it. A fight that names neither (a lord's) is not this module's and is said in
- * the print. Each level is ridden from its first step on every real module by the bed's every-tick rider
- * (tests/sim/integration/bed.ts), on the window of the judged ride of that name (judged/*.json: its view
- * with the HUD's strip, its cap row, its seed), with the field's start value the data's own
- * (`field_zoom_start`; none is given by the start). THE ONE SWITCH OF A TEST: RunStart.keptAlive (the
- * contract's: "the knight's health never falls under 1"), so that a ride reaches a fight that lies behind
- * another and rides it to the boss's end; a hit still lands and pushes as it does. The ride ends when the
- * last fight it was sent to is over (the boss killed or gone), or at the bed's cap of steps for that level
- * (twice its length). THE SEEDS: the judged ride's own first; where that ride leaves a boss it was sent to
- * unmet, or met with no step of a tell (a boss ahead of it not killed in the cap; a Runner gone before it
- * told), the bed's other seeds are ridden in their order until each has a number, and every ride is printed.
+ * enemy), and the fight that names neither (the lord's); each is met in the first fight of the land that
+ * has it, the earliest in its level first, so that the fewest fights lie before it. Each level is ridden
+ * from its first step on every real module, on the window of each judged ride (judged/*.json of the least
+ * seed: its view with the HUD's strip, its cap row, its seed), with the field's start value the data's own
+ * (`field_zoom_start`; none is given by the start).
+ * THE RIDER is the bed's every-tick rider (tests/sim/integration/bed.ts) WITH ONE THING OF HIS EYES CHANGED
+ * (NarrowEyes below): he turns away from every body within a quarter of the window's NARROWER side at
+ * 1.00x, on every window alike. The bed's own line reads a quarter of the width of the view shown, which in
+ * a ring on the sideways phone is near three times the upright phone's, and holds him at the far wall out
+ * of his weapons' reach (measured Dec 6, 2026, 1:54 AM MT: no hit on the Marksman in 59,221 steps), so the
+ * boss ahead is never killed and the window is measured from one place. The rules are untouched: he sends
+ * the same kind of input, and nothing but the rider reads the copy.
+ * PICK, "at 1.00x" and not "after the zoom" (the lead's mail of Dec 6, 2026, 1:58 AM MT leaves it to this
+ * file): the reach is read from the window itself, so it is one length through a whole ride and does not
+ * grow when a ring's view widens; a measure of what a wider view would show must not move the rider it
+ * measures with. To undo: the one line of NarrowEyes that reads base.
+ * RIDDEN BEFORE the contract builder's mend of the bed's line (his rider to read the narrower side of the
+ * view after the zoom, ruled the same mail): every figure of this file's rows in work/reports/boss_builder.md
+ * (J 63) is NarrowEyes'. When his sha is in main this file reads his function and keeps no copy.
+ * THE ONE SWITCH OF A TEST: RunStart.keptAlive (the contract's: "the knight's health never falls under 1"),
+ * so that a ride reaches a fight that lies behind another and rides it to the boss's end; a hit still lands
+ * and pushes as it does. The ride ends when the last fight it was sent to is over (the boss killed or
+ * gone), or at the bed's cap of steps for that level (twice its length). THE SEEDS: the judged ride's own
+ * first; where that ride leaves a boss it was sent to unmet, or met with no step of a tell, the bed's other
+ * seeds are ridden in their order until each has a number, and every ride is printed.
  *
  * WHAT IS COUNTED, on every step a fight of the level's stands: the hazards the boss's module owns that are
  * in their tell and show a warning mark (marks-window.ts, warningMark). A step with one or more is a step of
@@ -28,13 +46,28 @@
  * window under the top strip (windowUnderStrip: the view shown, less base.hudTop times the zoom under its
  * top). The worst step is the one where a mark lies furthest out at its worst side, in L. Beside them: the
  * steps of its tells on which the view shown was closer than the window itself (the field's closer view not
- * yet eased out), and how many of those were not whole inside.
+ * yet eased out), and how many of those were not whole inside; and HOW FAR FROM THE BOSS THE RIDER STOOD on
+ * those steps, the tenth to the ninetieth of them (the lead's word of 1:55 AM MT: "a share measured with a
+ * bot says where THAT bot stood").
+ * FOR EACH CARD OF A BOSS (the lines MEASURE-TELL), a mark a step: how many of its marks' steps were not
+ * whole inside, and of those: THE WHOLE OF IT OUT (nothing of its rectangle in the window), ITS MIDDLE OUT
+ * (some of it shows, the middle of its rectangle does not), ITS RIM ALONE OUT (the middle shows); the mean
+ * share of its rectangle that showed; whether the boss's own body stood out of the window (where the tell
+ * comes from); THE KNIGHT: on how many of them he stood in the mark's shape, and on how many of those his
+ * nearest clear ground (wayOut: the nearest way out of the shape) lay in the window; THE VIEW THAT WOULD
+ * HOLD IT: the zoom at which the mark would lie whole under the strip with the camera where it stood
+ * (zoomToHold), the most of all its steps and the middle one of its steps that lay out; and the widest and
+ * the tallest its rectangle was. FOR THE RING (MEASURE-RING): its radius, the share of the fight's steps on
+ * which the whole ring lay in the window, and the most zoom that would have held it.
  * NOT COUNTED: the entry marks of a giant's call (BossFight.entryMarks: no hazard); the HUD's parts that lie
  * over the field under the strip (hudOver); a mark's rounded ends (a capsule is taken by its rectangle, so a
  * mark is never said inside when it is not; it may be said out by less than the hair of a corner).
  * PICK (the lead's words name "the top strip" and no foot): the strip is base.hudTop, the block as it stands
  * in a ring fight, on every step a fight stands, the warning's steps too. To undo: one line of
  * windowUnderStrip.
+ * PICK (the lead's row asks "a bed that brings the Giant Charger and the Runner to their tells on the
+ * sideways phone" and names none): the rider above, the same on every window, and no hand laid on the
+ * state. To undo: NarrowEyes.
  *
  * No number of the game is typed.
  */
@@ -42,52 +75,103 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { buildModules, createSim, ticksOf } from '../../../src/sim/index';
-import type { CapRowName, LevelId, ReplayFile, RunStart } from '../../../src/sim/index';
+import type { AnyShape, CapRowName, InputBody, LevelId, ReplayFile, RunStart, State } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider } from '../integration/bed';
-import { extentOf, outBy, warningMark, windowUnderStrip } from './marks-window';
+import { extentOf, holds, outBy, shown, warningMark, wayOut, windowUnderStrip, within, zoomToHold } from './marks-window';
+import type { Rect } from './marks-window';
 
-/** The word that turns the measure on: `all`, or a level's id. Absent or empty: the file is skipped. */
-const ASKED = process.env['BOSS_MARKS_MEASURE'] ?? '';
+/** The word that turns the measure on: `all`, or levels' ids with commas between. Absent or empty: the file is skipped. */
+const ASKED = (process.env['BOSS_MARKS_MEASURE'] ?? '').split(',').map((s) => s.trim()).filter((s) => s !== '');
+/** The windows to ride, by the names of the judged rides, commas between. Absent or empty: every one. */
+const ASKED_WINDOWS = (process.env['BOSS_MARKS_WINDOWS'] ?? '').split(',').map((s) => s.trim()).filter((s) => s !== '');
 
-/** A ride's own limit, a test's clock: a level kept alive to the bed's cap of steps on the real loop. */
-const MEASURE_RIDE_MS = 900_000;
+/** A test's own limit, a test's clock: a level kept alive to the bed's cap of steps on the real loop, by each of the bed's seeds. */
+const MEASURE_RIDE_MS = 1_800_000;
 vi.setConfig({ testTimeout: MEASURE_RIDE_MS });
 
-/** The windows asked for, by the names of the judged rides. */
-const WINDOWS = ['phone-upright', 'phone-sideways'] as const;
 const DIR = 'judged';
 const NAMED = /-seed-(\d+)-(.+)\.json$/;
 
 interface Judged { name: string; start: RunStart; capRow: CapRowName; seed: number }
 
-/** The judged ride of a window: of the least seed that has one. */
-function judged(name: string): Judged {
-  const rides = readdirSync(DIR).filter((f) => NAMED.exec(f)?.[2] === name).map((f) => JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as ReplayFile);
-  if (rides.length === 0) throw new Error(`no judged ride of the window ${name} under ${DIR}/`);
-  const ride = rides.reduce((a, b) => (a.seed <= b.seed ? a : b));
-  return { name, start: ride.start, capRow: ride.capRow, seed: ride.seed };
+/** The judged rides of the least seed that has any: a window each, by its name. */
+function judgedWindows(): Judged[] {
+  const files = readdirSync(DIR).filter((f) => NAMED.test(f));
+  if (files.length === 0) throw new Error(`no judged ride under ${DIR}/`);
+  const least = Math.min(...files.map((f) => Number(NAMED.exec(f)![1])));
+  return files
+    .filter((f) => Number(NAMED.exec(f)![1]) === least)
+    .map((f) => {
+      const ride = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as ReplayFile;
+      return { name: NAMED.exec(f)![2]!, start: ride.start, capRow: ride.capRow, seed: ride.seed };
+    })
+    .sort((a, b) => (a.name < b.name ? -1 : 1));
+}
+
+/**
+ * The bed's every-tick rider, his eyes narrowed: the state he reads is a copy whose view is as wide as the
+ * window's narrower side at 1.00x, so that the bed's "away from every body within a quarter of the view's
+ * width" is one reach on every window. Nothing else of the copy differs, and the rules never see it.
+ */
+class NarrowEyes {
+  private readonly bed: EveryTickRider;
+
+  constructor(seed: number) {
+    this.bed = new EveryTickRider(seed);
+  }
+
+  inputs(state: State): InputBody[] {
+    const side = Math.min(state.view.base.w, state.view.base.h);
+    const eyes = Object.assign(Object.create(Object.getPrototypeOf(state) as object) as State, state, { view: { ...state.view, w: side } });
+    return this.bed.inputs(eyes);
+  }
 }
 
 interface Want { kind: string; level: LevelId; fight: number }
 
-/** The bosses of the first land, each at the first fight that has it (the least place in a level, then the least level), and the fights that name none. */
-function wanted(): { wants: Want[]; unnamed: string[] } {
+/** The name of the fight that names no role and no giant. */
+const LORD = 'The lord';
+
+/** The bosses of the first land, each at the first fight that has it (the least place in a level, then the least level). */
+function wanted(): Want[] {
   const land = levels.reduce((a, b) => (a.number <= b.number ? a : b));
   const wants = new Map<string, Want>();
-  const unnamed: string[] = [];
   for (const lv of land.levels) {
     const level = `LA${land.number}.${lv.level}` as LevelId;
     lv.fights.forEach((x, fight) => {
-      const kind = x.giantOf?.[0] !== undefined ? `Giant ${x.giantOf[0]}` : x.role;
-      if (kind === undefined) {
-        unnamed.push(`${level} fight ${fight}`);
-        return;
-      }
+      const kind = x.giantOf?.[0] !== undefined ? `Giant ${x.giantOf[0]}` : x.role ?? LORD;
       const have = wants.get(kind);
       if (have === undefined || fight < have.fight) wants.set(kind, { kind, level, fight });
     });
   }
-  return { wants: [...wants.values()], unnamed };
+  return [...wants.values()];
+}
+
+/** A card's marks in a fight: a mark a step. */
+interface Tell {
+  /** The shapes its marks had: the mark's word (or that none is written) and the shape's kind. */
+  shapes: Set<string>;
+  /** Its marks' steps, and those not whole inside. */
+  steps: number;
+  out: number;
+  /** Of those out: nothing of the rectangle in the window; some of it but not its middle; its middle in. */
+  whole: number;
+  middle: number;
+  rim: number;
+  /** The sum, over the steps out, of the share of the rectangle that showed. */
+  shownSum: number;
+  /** Of those out: the boss's own body stood out of the window. */
+  bossOut: number;
+  /** Of those out: the knight stood in the mark's shape; and of those, his nearest clear ground lay in the window. */
+  knightIn: number;
+  wayShown: number;
+  /** Of all its steps: the knight stood in the mark's shape. */
+  knightInAny: number;
+  /** The zoom that would hold it: the most of all its steps; each of its steps out. */
+  zoomMost: number;
+  zoomsOut: number[];
+  widest: number;
+  tallest: number;
 }
 
 interface Count {
@@ -109,23 +193,38 @@ interface Count {
   killed: number;
   /** The first tick on which the fight no longer stood; -1 while it stands. */
   over: number;
+  tells: Map<string, Tell>;
+  /** The ring: its radius, the steps it stood, those on which the whole of it lay in the window, the most zoom that would hold it. */
+  ringR: number;
+  ringSteps: number;
+  ringInside: number;
+  ringZoom: number;
+  /** How far the rider stood from the boss's body, in L, on each step of its tells: where THIS rider stood, of whom the share is. */
+  apart: number[];
 }
 
-const { wants, unnamed } = wanted();
+const wants = wanted();
 const byLevel = new Map<LevelId, Want[]>();
 for (const w of wants) byLevel.set(w.level, [...(byLevel.get(w.level) ?? []), w]);
-const rides = [...byLevel.entries()].filter(([level]) => ASKED === 'all' || ASKED === level).flatMap(([level, list]) => WINDOWS.map((window) => ({ level, list, window })));
+const windows = ASKED.length > 0 ? judgedWindows().filter((j) => ASKED_WINDOWS.length === 0 || ASKED_WINDOWS.includes(j.name)) : [];
+const rides = [...byLevel.entries()].filter(([level]) => ASKED.includes('all') || ASKED.includes(level)).flatMap(([level, list]) => windows.map((j) => ({ level, list, window: j.name, j })));
+
+function newTell(): Tell {
+  return { shapes: new Set(), steps: 0, out: 0, whole: 0, middle: 0, rim: 0, shownSum: 0, bossOut: 0, knightIn: 0, wayShown: 0, knightInAny: 0, zoomMost: 0, zoomsOut: [], widest: 0, tallest: 0 };
+}
 
 /** One ride of a level on a window by a seed: the count of each fight of the list it came to, and how it ended. */
 function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): { counts: Map<number, Count>; steps: number; cap: number; ended: string; zoomStart: string } {
   const sim = createSim({ ...j.start, level, firstRun: false, keptAlive: true }, seed, j.capRow, buildModules());
   const state = sim.state;
-  const rider = new EveryTickRider(seed);
+  const rider = new NarrowEyes(seed);
   const last = Math.max(...list.map((w) => w.fight));
   const counts = new Map<number, Count>();
   const cap = (1 + 1) * ticksOf(sim.data.level(level).lengthS);
   let steps = 0;
   let done = false;
+  /** Every fight of the level that stood on a step of the ride, with its first tick: said where a fight was not met. */
+  const stood = new Map<number, number>();
   for (; steps < cap && state.run.end === null && !done; steps++) {
     const events = sim.step(rider.inputs(state)).events;
     const tick = state.clock.tick;
@@ -135,6 +234,7 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): {
       if (c !== undefined) c.killed = tick;
     }
     const fight = state.boss;
+    if (fight !== null && !stood.has(fight.fight)) stood.set(fight.fight, tick);
     for (const [n, c] of counts) {
       if (c.over < 0 && (fight === null || fight.fight !== n)) c.over = tick;
     }
@@ -142,28 +242,70 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): {
     if (fight === null || !list.some((w) => w.fight === fight.fight)) continue;
     let c = counts.get(fight.fight);
     if (c === undefined) {
-      c = { steps: 0, inside: 0, marks: 0, closer: 0, closerOut: 0, worst: null, zoomLeast: state.view.zoom, zoomMost: state.view.zoom, card: fight.card, body: '', from: tick, killed: -1, over: -1 };
+      c = {
+        steps: 0, inside: 0, marks: 0, closer: 0, closerOut: 0, worst: null, zoomLeast: state.view.zoom, zoomMost: state.view.zoom, card: fight.card, body: '', from: tick, killed: -1, over: -1,
+        tells: new Map(), ringR: 0, ringSteps: 0, ringInside: 0, ringZoom: 0, apart: [],
+      };
       counts.set(fight.fight, c);
     }
-    if (c.body === '') c.body = state.enemies.find((e) => e.id === fight.enemyId)?.body ?? '';
+    const body = state.enemies.find((e) => e.id === fight.enemyId);
+    if (c.body === '') c.body = body?.body ?? '';
     const win = windowUnderStrip(state);
+    if (fight.ring !== null && fight.ring.locked) {
+      const ring: Rect = extentOf({ kind: 'circle', x: fight.ring.x, y: fight.ring.y, r: fight.ring.r });
+      c.ringR = fight.ring.r;
+      c.ringSteps += 1;
+      if (outBy(ring, win) <= 0) c.ringInside += 1;
+      c.ringZoom = Math.max(c.ringZoom, zoomToHold(ring, state));
+    }
+    const bossOut = body !== undefined && !within(win, body.pos.x, body.pos.y);
+    const knight = state.rider.pos;
     let told = 0;
     let out = 0;
     let which = '';
     for (const h of state.hazards) {
       if (h.owner !== 'boss') continue;
-      const mark = warningMark(h, tick);
+      const mark: AnyShape | null = warningMark(h, tick);
       if (mark === null) continue;
       told += 1;
-      const by = outBy(extentOf(mark), win);
+      const extent = extentOf(mark);
+      const by = outBy(extent, win);
       if (by > out || which === '') {
         out = by;
         which = h.attack;
+      }
+      let t = c.tells.get(h.attack);
+      if (t === undefined) {
+        t = newTell();
+        c.tells.set(h.attack, t);
+      }
+      t.shapes.add(`${h.mark?.kind ?? 'no mark written'}, a ${mark.kind}`);
+      t.steps += 1;
+      t.widest = Math.max(t.widest, extent.right - extent.left);
+      t.tallest = Math.max(t.tallest, extent.bottom - extent.top);
+      const zoom = zoomToHold(extent, state);
+      t.zoomMost = Math.max(t.zoomMost, zoom);
+      const stands = holds(mark, knight.x, knight.y);
+      if (stands) t.knightInAny += 1;
+      if (by <= 0) continue;
+      t.out += 1;
+      t.zoomsOut.push(zoom);
+      const what = shown(extent, win);
+      t.shownSum += what.share;
+      if (what.share <= 0) t.whole += 1;
+      else if (!what.middle) t.middle += 1;
+      else t.rim += 1;
+      if (bossOut) t.bossOut += 1;
+      if (stands) {
+        t.knightIn += 1;
+        const way = wayOut(mark, knight.x, knight.y);
+        if (way !== null && within(win, way.x, way.y)) t.wayShown += 1;
       }
     }
     if (told === 0) continue;
     c.steps += 1;
     c.marks += told;
+    if (body !== undefined) c.apart.push(Math.hypot(knight.x - body.pos.x, knight.y - body.pos.y));
     if (out <= 0) c.inside += 1;
     // Closer than the window itself: the rectangle shown is narrower than the base's.
     if (state.view.w < state.view.base.w) {
@@ -175,20 +317,33 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, seed: number): {
     c.zoomLeast = c.steps === 1 ? state.view.zoom : Math.min(c.zoomLeast, state.view.zoom);
     c.zoomMost = c.steps === 1 ? state.view.zoom : Math.max(c.zoomMost, state.view.zoom);
   }
-  const ended = state.run.end !== null ? `the run ended (${state.run.end.route}) at tick ${state.clock.tick}` : done ? `its last fight over at tick ${state.clock.tick}` : `the cap of ${cap} steps`;
+  const how = state.run.end !== null ? `the run ended (${state.run.end.route}) at tick ${state.clock.tick}` : done ? `its last fight over at tick ${state.clock.tick}` : `the cap of ${cap} steps`;
+  const fights = [...stood].map(([n, from]) => `fight ${n} from tick ${from}`).join(', ');
+  const ended = `${how}; the fights that stood: ${fights === '' ? 'none' : fights}${state.boss !== null ? `; fight ${state.boss.fight} still stood at the end` : ''}`;
   return { counts, steps, cap, ended, zoomStart: String(sim.data.number('field_zoom_start')) };
 }
 
-describe.runIf(ASKED !== '')('a measure: the warning marks of the bosses of the first land in the window under the top strip', () => {
+const PLACES = 1 + 1;
+const percent = (part: number, of: number): string => (of > 0 ? `${((100 * part) / of).toFixed(1 + 0)} %` : 'none');
+/** The middle one of a list of numbers; of an even count, the lower of the two. */
+const middleOf = (list: readonly number[]): number => [...list].sort((a, b) => a - b)[Math.floor((list.length - 1) / (1 + 1))]!;
+/** The measure's own cut of a list, no number of the game: its tenth and its ninetieth of a hundred, by rank. */
+const TENTHS = 10;
+const tenthToNinetieth = (list: readonly number[]): string => {
+  if (list.length === 0) return 'none';
+  const sorted = [...list].sort((a, b) => a - b);
+  const at = (tenths: number): string => sorted[Math.floor(((sorted.length - 1) * tenths) / TENTHS)]!.toFixed(PLACES);
+  return `${at(1)} to ${at(TENTHS - 1)} L`;
+};
+
+describe.runIf(ASKED.length > 0)('a measure: the warning marks of the bosses of the first land in the window under the top strip', () => {
   it('names what it rides', () => {
-    console.log(`MEASURE the bosses of the first land: ${wants.map((w) => `${w.kind} at ${w.level} fight ${w.fight}`).join('; ')}. Named by no role and no giant, not measured: ${unnamed.join(', ') || 'none'}.`);
+    console.log(`MEASURE the bosses of the first land: ${wants.map((w) => `${w.kind} at ${w.level} fight ${w.fight}`).join('; ')}. The windows: ${windows.map((j) => `${j.name} (${j.start.view.w.toFixed(PLACES)} x ${j.start.view.h.toFixed(PLACES)} L, strip ${(j.start.view.hudTop ?? 0).toFixed(PLACES)} L, cap row ${j.capRow})`).join('; ')}.`);
     expect(rides.length).toBeGreaterThan(0);
   });
 
-  it.each(rides)('$level on the $window', ({ level, list, window }) => {
-    const j = judged(window);
+  it.each(rides)('$level on the $window', ({ level, list, window, j }) => {
     const seeds = [j.seed, ...BED_SEEDS.filter((s) => s !== j.seed)];
-    const places = 1 + 1;
     /** The fights of the list that a ride came to, and those that have a step of a tell. */
     const met = new Set<number>();
     const numbered = new Set<number>();
@@ -197,20 +352,27 @@ describe.runIf(ASKED !== '')('a measure: the warning marks of the bosses of the 
       const r = ride(level, list, j, seed);
       for (const w of list) {
         const c = r.counts.get(w.fight);
-        const what = `MEASURE ${w.kind} | ${level} fight ${w.fight} | ${window} | seed ${seed} | field_zoom_start ${r.zoomStart}`;
+        const where = `${w.kind} | ${level} fight ${w.fight} | ${window} | seed ${seed}`;
         if (c === undefined) {
-          console.log(`${what} | NOT MET: the ride ended at ${r.ended} after ${r.steps} steps`);
+          console.log(`MEASURE ${where} | field_zoom_start ${r.zoomStart} | NOT MET: the ride ended at ${r.ended} after ${r.steps} steps`);
           continue;
         }
         met.add(w.fight);
         if (c.steps > 0) numbered.add(w.fight);
-        const share = c.steps > 0 ? `${((100 * c.inside) / c.steps).toFixed(1 + 0)} %` : 'no step of a tell';
+        const share = c.steps > 0 ? percent(c.inside, c.steps) : 'no step of a tell';
         const worst = c.worst === null ? 'none' : c.worst.out > 0
-          ? `tick ${c.worst.tick}, ${c.worst.attack}, out by ${c.worst.out.toFixed(places + 1)} L at zoom ${c.worst.zoom.toFixed(places + 1)}`
+          ? `tick ${c.worst.tick}, ${c.worst.attack}, out by ${c.worst.out.toFixed(PLACES + 1)} L at zoom ${c.worst.zoom.toFixed(PLACES + 1)}`
           : 'none lies out';
-        const zooms = c.steps > 0 ? `${c.zoomLeast.toFixed(places + 1)} to ${c.zoomMost.toFixed(places + 1)}` : 'none';
+        const zooms = c.steps > 0 ? `${c.zoomLeast.toFixed(PLACES + 1)} to ${c.zoomMost.toFixed(PLACES + 1)}` : 'none';
         const end = c.killed >= 0 ? `killed at tick ${c.killed}` : c.over >= 0 ? `not killed, the fight over at tick ${c.over}` : `not killed in ${r.steps} steps (the cap ${r.cap})`;
-        console.log(`${what} | ${c.card} | ${c.body || 'no body seen'} | steps of its tells ${c.steps} | whole inside ${c.inside} | share ${share} | marks ${c.marks} | worst: ${worst} | zoom on those steps ${zooms} | of them under a closer view ${c.closer}, not whole inside ${c.closerOut} | fight from tick ${c.from} | ${end}`);
+        console.log(`MEASURE ${where} | field_zoom_start ${r.zoomStart} | ${c.card} | ${c.body || 'no body seen'} | steps of its tells ${c.steps} | whole inside ${c.inside} | share ${share} | marks ${c.marks} | worst: ${worst} | zoom on those steps ${zooms} | of them under a closer view ${c.closer}, not whole inside ${c.closerOut} | the rider stood from the boss, tenth to ninetieth of those steps, ${tenthToNinetieth(c.apart)} | fight from tick ${c.from} | ${end}`);
+        console.log(`MEASURE-RING ${where} | radius ${c.ringR.toFixed(PLACES)} L | steps locked ${c.ringSteps} | the whole ring in the window ${c.ringInside} (${percent(c.ringInside, c.ringSteps)}) | the most zoom to hold it ${c.ringZoom.toFixed(PLACES + 1)}`);
+        for (const [attack, t] of c.tells) {
+          const outs = t.out > 0
+            ? ` | of those: the whole of it out ${t.whole}, its middle out ${t.middle}, its rim alone ${t.rim} | mean share shown ${percent(t.shownSum, t.out)} | the boss's body out of the window ${t.bossOut} | the knight stood in it ${t.knightIn}, his nearest clear ground in the window ${t.wayShown} | zoom to hold: the middle of the steps out ${middleOf(t.zoomsOut).toFixed(PLACES + 1)}`
+            : '';
+          console.log(`MEASURE-TELL ${where} | ${attack} | ${[...t.shapes].join('; ')} | at most ${t.widest.toFixed(PLACES)} x ${t.tallest.toFixed(PLACES)} L | its marks' steps ${t.steps} | not whole inside ${t.out} (${percent(t.out, t.steps)}) | zoom to hold: the most ${t.zoomMost.toFixed(PLACES + 1)} | the knight stood in it on ${t.knightInAny} of all${outs}`);
+        }
       }
     }
     for (const w of list) {

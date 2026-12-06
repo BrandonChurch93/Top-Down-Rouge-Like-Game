@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { DANGER_MARK_KINDS, NEUTRAL_MARK_KINDS, shapeBox } from '../../../src/sim/index';
 import type { AnyShape, Hazard, State } from '../../../src/sim/index';
 import { bossFixture } from './helpers';
-import { WHOLE_TURN, extentOf, outBy, warningMark, windowUnderStrip } from './marks-window';
+import { WHOLE_TURN, extentOf, holds, outBy, shown, warningMark, wayOut, windowUnderStrip, zoomToHold } from './marks-window';
 
 const CLOSE = 9;
 const near = (got: { left: number; right: number; top: number; bottom: number }, want: [number, number, number, number]): void => {
@@ -80,6 +80,106 @@ describe('the window under the top strip', () => {
     expect(outBy(extentOf({ kind: 'circle', x: 100, y: 43, r: 2 }), win)).toBeCloseTo(3, CLOSE);
     // The worst side stands: out by 1 to the right and by 3 at the top.
     expect(outBy(extentOf({ kind: 'circle', x: 104, y: 43, r: 2 }), win)).toBeCloseTo(3, CLOSE);
+  });
+});
+
+describe('the zoom that would hold a mark, and what of a mark shows', () => {
+  const view = (zoom: number): State => {
+    const f = bossFixture();
+    const base = { w: 10, h: 20, hudTop: 4 };
+    f.state.view = { x: 100, y: 50, w: base.w * zoom, h: base.h * zoom, zoom, base };
+    return f.state;
+  };
+  const at = (state: State, zoom: number): State => {
+    state.view.zoom = zoom;
+    state.view.w = state.view.base.w * zoom;
+    state.view.h = state.view.base.h * zoom;
+    return state;
+  };
+
+  it('the zoom to hold a mark is the least at which it lies whole under the strip, the camera where it stands', () => {
+    const marks = [
+      extentOf({ kind: 'circle', x: 104, y: 52, r: 2 }), // out to the right
+      extentOf({ kind: 'circle', x: 100, y: 43, r: 2 }), // behind the strip
+      extentOf({ kind: 'circle', x: 100, y: 61, r: 2 }), // out at the foot
+      extentOf({ kind: 'circle', x: 92, y: 40, r: 1 }), // out at a corner
+    ];
+    const HAIR = 1e-6;
+    for (const e of marks) {
+      const state = view(1);
+      const z = zoomToHold(e, state);
+      expect(z).toBeGreaterThan(1);
+      expect(outBy(e, windowUnderStrip(at(state, z + HAIR)))).toBe(0);
+      expect(outBy(e, windowUnderStrip(at(state, z - HAIR)))).toBeGreaterThan(0);
+    }
+    // A mark that lies whole inside asks no more than the zoom that stands; the answer does not read that zoom.
+    const inside = extentOf({ kind: 'circle', x: 100, y: 52, r: 2 });
+    expect(zoomToHold(inside, view(1))).toBeLessThanOrEqual(1);
+    expect(zoomToHold(inside, view(2))).toBeCloseTo(zoomToHold(inside, view(1)), CLOSE);
+    // To the right alone: the far side over the half width of the base.
+    expect(zoomToHold(marks[0]!, view(1))).toBeCloseTo(6 / 5, CLOSE);
+  });
+
+  it('what shows of a mark: the share of its rectangle inside, and whether its middle is', () => {
+    const win = windowUnderStrip(view(1));
+    expect(shown(extentOf({ kind: 'circle', x: 100, y: 52, r: 2 }), win)).toEqual({ share: 1, middle: true });
+    // Half out to the right, its middle on the side: the side is inside.
+    const half = shown(extentOf({ kind: 'circle', x: 105, y: 52, r: 2 }), win);
+    expect(half.share).toBeCloseTo(1 / 2, CLOSE);
+    expect(half.middle).toBe(true);
+    // Most of it out: the middle out, a quarter shows.
+    const rim = shown(extentOf({ kind: 'circle', x: 106, y: 52, r: 2 }), win);
+    expect(rim.share).toBeCloseTo(1 / 4, CLOSE);
+    expect(rim.middle).toBe(false);
+    // The whole of it out.
+    expect(shown(extentOf({ kind: 'circle', x: 120, y: 52, r: 2 }), win)).toEqual({ share: 0, middle: false });
+    // Behind the strip is out.
+    expect(shown(extentOf({ kind: 'circle', x: 100, y: 41, r: 1 }), win)).toEqual({ share: 0, middle: false });
+  });
+});
+
+describe('a point in a shape, and the nearest clear ground', () => {
+  it('each shape of the contract holds its inside and its rim, and nothing else', () => {
+    expect(holds({ kind: 'circle', x: 0, y: 0, r: 2 }, 2, 0)).toBe(true);
+    expect(holds({ kind: 'circle', x: 0, y: 0, r: 2 }, 2, 1)).toBe(false);
+    const ring: AnyShape = { kind: 'ring', x: 0, y: 0, rInner: 2, rOuter: 4 };
+    expect([holds(ring, 0, 0), holds(ring, 0, 3), holds(ring, 5, 0)]).toEqual([false, true, false]);
+    const capsule: AnyShape = { kind: 'capsule', x0: 0, y0: 0, x1: 6, y1: 0, r: 1 };
+    expect([holds(capsule, 3, 1), holds(capsule, -1, 0), holds(capsule, 7, 0), holds(capsule, 3, 2), holds(capsule, 7, 1)]).toEqual([true, true, true, false, false]);
+    // A box has square ends: the corner a capsule rounds off is the box's.
+    const box = shapeBox(0, 0, 6, 0, 1);
+    expect([holds(box, 6, 1), holds(box, 0, -1), holds(box, 7, 0), holds(box, 3, 2)]).toEqual([true, true, false, false]);
+    // Turned a quarter: along +y.
+    const up = shapeBox(0, 0, 0, 6, 1);
+    expect([holds(up, 1, 3), holds(up, 2, 3), holds(up, 0, 7)]).toEqual([true, false, false]);
+    // A sector about +x, an eighth of a turn each way, between two radii.
+    const sector: AnyShape = { kind: 'sector', x: 0, y: 0, rInner: 1, rOuter: 4, dir: 0, halfAngle: WHOLE_TURN / 8 };
+    expect([holds(sector, 3, 0), holds(sector, 2, 1), holds(sector, 0, 3), holds(sector, 5, 0), holds(sector, 0.5, 0), holds(sector, -3, 0)]).toEqual([true, true, false, false, false, false]);
+    // A sector about -x holds across the seam of the turn.
+    const back: AnyShape = { kind: 'sector', x: 0, y: 0, rInner: 0, rOuter: 4, dir: WHOLE_TURN / 2, halfAngle: WHOLE_TURN / 8 };
+    expect([holds(back, -3, 0.5), holds(back, -3, -0.5), holds(back, 3, 0)]).toEqual([true, true, false]);
+    // A whole turn is a ring.
+    expect(holds({ kind: 'sector', x: 0, y: 0, rInner: 0, rOuter: 4, dir: 0, halfAngle: WHOLE_TURN / 2 }, -3, 0)).toBe(true);
+  });
+
+  it('the nearest clear ground: none for a point that stands clear; else the nearest way out, within a stride', () => {
+    const lane = shapeBox(0, 0, 8, 0, 1);
+    expect(wayOut(lane, 4, 3)).toBeNull();
+    // In the lane, nearer its upper side: out across that side, a little over the gap.
+    const out = wayOut(lane, 4, 0.5)!;
+    expect(holds(lane, out.x, out.y)).toBe(false);
+    expect(out.d).toBeGreaterThan(1 / 2);
+    expect(out.d).toBeLessThan(1 / 2 + 1 / 10);
+    expect(out.y).toBeGreaterThan(1);
+    // In a ring's band, nearer the hole: into the hole.
+    const band: AnyShape = { kind: 'ring', x: 0, y: 0, rInner: 2, rOuter: 6 };
+    const hole = wayOut(band, 2.5, 0)!;
+    expect(Math.hypot(hole.x, hole.y)).toBeLessThan(2);
+    expect(hole.d).toBeLessThan(1 / 2 + 1 / 10);
+    // In a circle's middle: out by its radius, a little over.
+    const round = wayOut({ kind: 'circle', x: 0, y: 0, r: 3 }, 0, 0)!;
+    expect(round.d).toBeGreaterThan(3);
+    expect(round.d).toBeLessThan(3 + 1 / 10);
   });
 });
 
