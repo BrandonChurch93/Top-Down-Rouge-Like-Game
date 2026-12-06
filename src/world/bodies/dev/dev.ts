@@ -27,7 +27,8 @@
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
-import { settingNumber } from '../../../data/index';
+import { proseNumber, settingNumber } from '../../../data/index';
+import { measuresTop } from '../../../scenes/level/measure';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, EnemyForm, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
@@ -52,7 +53,7 @@ import type { Moment } from '../clip';
 import { PAINTED, bodyLines, furtherPictures, installBodies } from '../index';
 import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
-import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
+import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, FLASHING_REDUCED, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FLASH, flashFrom, flashOf } from '../flash';
@@ -1213,6 +1214,77 @@ function flagsThrough(steps: number, look: string, form: string): { from: number
   return { from, to: replayed, said };
 }
 
+// ---- the crowd at its fullest (the lead's row of Dec 6, 2026, 2:14 PM MT: the crowd at the size of the upright phone) ----
+/**
+ * Play the stored ride on to `steps` and say at which of the steps played the most living bodies stand with their
+ * ground point in the view (the first such step), and how many. The rules are read; nothing is drawn.
+ */
+function fullestThrough(steps: number): { from: number; to: number; step: number; inView: number } {
+  const sim = need();
+  if (replayInputs === null) throw new Error('No stored ride is started: call bodiesDev.startReplay first');
+  const from = replayed;
+  let step = replayed, most = -1;
+  while (replayed < steps) {
+    replayTo(replayed + 1);
+    const v = sim.state.view;
+    const n = sim.state.enemies.filter((e) => !e.gone && e.hp > 0 && Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length;
+    if (n > most) { most = n; step = replayed; }
+  }
+  return { from, to: replayed, step, inView: most };
+}
+/** The living bodies whose ground point lies in the view at the tick the run stands at, each where the window draws it. Read, nothing written. */
+function crowdNow(): { tick: number; pxPerL: number; bodies: { id: number; look: string; form: string; px: number; py: number; radiusPx: number }[] } {
+  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+  const bodies = st.enemies.filter((e) => !e.gone && e.hp > 0 && Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2)
+    .map((e) => ({ id: e.id, look: e.body, form: e.form, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, radiusPx: e.radius * k }));
+  return { tick: st.clock.tick, pxPerL: k, bodies };
+}
+
+/**
+ * THE WAYS THE PAGE CAN LAY A BOSS'S HIT, for the sheet of that row (nothing of the game is changed: a lever of this
+ * page round the game's own painter of `look` and `form`):
+ *  - 'built': the game's own, the whole white shape while the scene's flag stands.
+ *  - 'capped': the same flag, and the look Flashing `reduced` has today in its place (plan.ts, hitLookOf,
+ *    reducedHitTint: the white shape at the capped opacity, the body's picture read through it).
+ *  - 'rest': the whole white shape, and of the scene's flashes only one that begins the rest of Flashing `reduced`
+ *    or longer after the last one shown (the plan's `flash_vignette_pulse_max_per_s`, the count the scene rests
+ *    by under `reduced`: src/scenes/level/kinds.ts, hitFlashMostPerS), each step judged once by the sink's tick.
+ * `bossHitSaid`: what the lever let the painter see since it was set, a step a sign ('1' the flag, '0' none).
+ */
+type BossHit = 'built' | 'capped' | 'rest';
+let bossHitWas: { look: string; form: string; was: WorldPainter } | null = null;
+let bossHitNote = '';
+function bossHit(look: string, form: string, way: BossHit): { way: BossHit; restSteps: number } {
+  if (bossHitWas !== null) { register('enemy', bossHitWas.look, bossHitWas.form, bossHitWas.was); bossHitWas = null; }
+  const rest = Math.ceil(settingNumber('sim_step_hz') / proseNumber('flash_vignette_pulse_max_per_s'));
+  bossHitNote = '';
+  const was = lookFor('enemy', look, form);
+  if (was === null) throw new Error(`No painter is registered for the enemy "${look}" of form "${form}"`);
+  bossHitWas = { look, form, was };
+  let at = -Infinity, flagged = false, through = false, began = -Infinity;
+  register('enemy', look, form, (it, s) => {
+    const flag = (it.flags & FLAG.flash) !== 0;
+    // a step is judged once, by the tick of the sink that draws; the sink the scene measures a body's top into
+    // (src/scenes/level/measure.ts: asked outside the draw, at a moment that may not be the picture's) is answered
+    // as the step was judged, and is not noted
+    const now = s.now;
+    if (now !== undefined && now !== at && !measuresTop(s)) {
+      if (flag && !flagged) { through = way !== 'rest' || now - began >= rest; if (through) began = now; }
+      flagged = flag;
+      at = now;
+      bossHitNote += flag && through ? '1' : '0';
+    }
+    const item = flag && !through ? { ...it, flags: it.flags & ~FLAG.flash } : it;
+    if (way !== 'capped') { was(item, s); return; }
+    // the sink is the scene's own but for the word of Flashing (its methods stay its own: a made object, not a copy)
+    const capped = Object.create(s) as WorldSink;
+    (capped as { flashing: WorldSink['flashing'] }).flashing = FLASHING_REDUCED;
+    was(item, capped);
+  });
+  return { way, restSteps: way === 'rest' ? rest : 0 };
+}
+function bossHitSaid(): string { return bossHitNote; }
+
 /** Where the living body `id` of the rules stands in the picture, in px, and its radius in px; null when it does not live. */
 function placeOf(id: number): { px: number; py: number; radiusPx: number; pxPerL: number; hp: number; tick: number } | null {
   const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
@@ -2056,7 +2128,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, fullestThrough, crowdNow,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

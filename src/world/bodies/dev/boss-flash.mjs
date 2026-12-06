@@ -32,6 +32,8 @@ const WINDOW = typeof a.window === 'string' ? a.window : 'phoneUpright';
 const BOSS = 'boss';
 /** The box kept round the boss, in his body's radii each way. The page's own, no number of the game. */
 const BOX_RADII = 3;
+/** The ways drawn: the game's own and the page's two levers (dev.ts, bossHit). */
+const WAYS = ['built', 'capped', 'rest'];
 const setting = (name) => JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8'))[name].value;
 const HZ = setting('sim_step_hz');
 
@@ -125,22 +127,38 @@ try {
   };
   console.log(`bodies boss flash: THE FLAG, steps ${facts.flag.from} to ${facts.flag.to}: ${facts.flag.flagged} of ${facts.flag.flagged + facts.flag.plain} listed steps carry it (${(100 * facts.flag.share).toFixed(1)} percent; ${facts.flag.notListed} steps not listed); ${white.length} flashes of ${facts.flag.flashStepsLeast} to ${facts.flag.flashStepsMost} steps, start to start at least ${facts.flag.startToStartLeast} steps; the fullest second from step ${fullest.from}: ${fullest.flagged} of ${HZ}`);
 
-  // 2. THE PICTURE, every step of the thickest second
-  await page.evaluate((f) => window.bodiesDev.startReplay(f), file);
-  await page.evaluate((n) => window.bodiesDev.replayTo(n), fight.thick.from - 1);
-  facts.stills = [];
+  // 2. THE PICTURE, every step of the thickest second, the game's own way and the page's two levers (dev.ts, bossHit)
+  facts.ways = {};
   let box = null;
-  for (let s = fight.thick.from; s < fight.thick.from + HZ; s++) {
-    await page.evaluate((n) => window.bodiesDev.replayTo(n), s);
-    const place = await page.evaluate((id) => window.bodiesDev.placeOf(id), fight.id);
-    if (place === null) { failed = true; console.error(`bodies boss flash: the boss does not live at step ${s}`); break; }
-    if (box === null) { const side = Math.round(2 * BOX_RADII * place.radiusPx); box = { side, radiusPx: place.radiusPx, pxPerL: place.pxPerL }; }
-    const x = Math.max(0, Math.min(width - box.side, Math.round(place.px - box.side / 2))), y = Math.max(0, Math.min(height - box.side, Math.round(place.py - box.side / 2)));
-    const url = await page.evaluate(([bx, by, side]) => window.bodiesDev.cut(0, bx, by, side, side), [x, y, box.side]);
-    const bytes = pngBytes(url);
-    const name = `${OUT}/boss-${s}.png`;
-    writeFileSync(at(name), bytes);
-    facts.stills.push({ step: s, tick: place.tick, file: name, sha256: createHash('sha256').update(bytes).digest('hex'), x, y, flag: said[s - flags.from - 1] ?? '?', hit: fight.hits.includes(s) });
+  for (const way of WAYS) {
+    await page.evaluate((f) => window.bodiesDev.startReplay(f), file);
+    await page.evaluate((n) => window.bodiesDev.replayTo(n), fight.first - 1);
+    const lever = await page.evaluate(([look, form, w]) => window.bodiesDev.bossHit(look, form, w), [fight.body, BOSS, way]);
+    // the lever sees every step of the fight before the second, so that its rest is the fight's and not the second's
+    await page.evaluate(([n, look, form]) => window.bodiesDev.flagsThrough(n, look, form).to, [fight.thick.from - 1, fight.body, BOSS]);
+    const stills = [];
+    for (let s = fight.thick.from; s < fight.thick.from + HZ; s++) {
+      await page.evaluate((n) => window.bodiesDev.replayTo(n), s);
+      const place = await page.evaluate((id) => window.bodiesDev.placeOf(id), fight.id);
+      if (place === null) { failed = true; console.error(`bodies boss flash: the boss does not live at step ${s}`); break; }
+      if (box === null) box = { side: Math.round(2 * BOX_RADII * place.radiusPx), radiusPx: place.radiusPx, pxPerL: place.pxPerL };
+      const x = Math.max(0, Math.min(width - box.side, Math.round(place.px - box.side / 2))), y = Math.max(0, Math.min(height - box.side, Math.round(place.py - box.side / 2)));
+      const url = await page.evaluate(([bx, by, side]) => window.bodiesDev.cut(0, bx, by, side, side), [x, y, box.side]);
+      const bytes = pngBytes(url);
+      const name = `${OUT}/boss-${way}-${s}.png`;
+      writeFileSync(at(name), bytes);
+      stills.push({ step: s, tick: place.tick, file: name, sha256: createHash('sha256').update(bytes).digest('hex'), x, y, flag: said[s - flags.from - 1] ?? '?', hit: fight.hits.includes(s) });
+    }
+    // and on to the fight's end with no picture rendered: what the lever let through, the whole fight
+    await page.evaluate(([n, look, form]) => window.bodiesDev.flagsThrough(n, look, form).to, [fight.last, fight.body, BOSS]);
+    const let_ = await page.evaluate(() => window.bodiesDev.bossHitSaid());
+    const shown = [...let_].filter((c) => c === '1').length;
+    let full = 0;
+    for (let i = 0; i + HZ <= let_.length; i++) full = Math.max(full, [...let_.slice(i, i + HZ)].filter((c) => c === '1').length);
+    const inSecond = let_.slice(fight.thick.from - fight.first, fight.thick.from - fight.first + HZ);
+    facts.ways[way] = { lever, steps: let_.length, shown, share: shown / let_.length, fullestSecond: full, theSecond: inSecond, stills };
+    console.log(`bodies boss flash: ${way}: the white is let through on ${shown} of ${let_.length} steps of the fight (${(100 * shown / let_.length).toFixed(1)} percent), at most ${full} of ${HZ} in a second; the thickest second: ${inSecond}`);
+    await page.evaluate(([look, form]) => window.bodiesDev.bossHit(look, form, 'built'), [fight.body, BOSS]);
   }
   facts.box = box;
   if (errors.length) { failed = true; console.error(`bodies boss flash: the page said: ${errors.join(' | ')}`); }
