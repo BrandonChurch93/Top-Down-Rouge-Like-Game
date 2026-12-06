@@ -124,6 +124,54 @@
    "original": "assets-src/body-la1-skull-banner-warchief/original/t1_death.png",
    "sha256": "ababf6f8de582ffab14717b2b0cac54cb34d33fdc134140044ce2ac83d4406df"
   },
+  "assets-src/body-la1-skull-banner-warchief/keys/dreadentry-1.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_dreadentry.png",
+   "sha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57"
+  },
+  "assets-src/body-la1-skull-banner-warchief/edge/dreadentry-1.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_dreadentry.png",
+   "sha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57"
+  },
+  "assets-src/body-la1-skull-banner-warchief/flash/dreadentry-1.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_dreadentry.png",
+   "sha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57"
+  },
+  "assets-src/body-la1-skull-banner-warchief/keys/dreadentry-2.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_dreadentry.png",
+   "sha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57"
+  },
+  "assets-src/body-la1-skull-banner-warchief/edge/dreadentry-2.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_dreadentry.png",
+   "sha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57"
+  },
+  "assets-src/body-la1-skull-banner-warchief/flash/dreadentry-2.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_dreadentry.png",
+   "sha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57"
+  },
+  "assets-src/body-la1-skull-banner-warchief/keys/dreadentry-3.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_dreadentry.png",
+   "sha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57"
+  },
+  "assets-src/body-la1-skull-banner-warchief/edge/dreadentry-3.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_dreadentry.png",
+   "sha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57"
+  },
+  "assets-src/body-la1-skull-banner-warchief/flash/dreadentry-3.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_dreadentry.png",
+   "sha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57"
+  },
+  "assets-src/body-la1-skull-banner-warchief/keys/dreadentry-4.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_dreadentry.png",
+   "sha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57"
+  },
+  "assets-src/body-la1-skull-banner-warchief/edge/dreadentry-4.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_dreadentry.png",
+   "sha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57"
+  },
+  "assets-src/body-la1-skull-banner-warchief/flash/dreadentry-4.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_dreadentry.png",
+   "sha256": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57"
+  },
   "assets-src/body-la1-skull-banner-warchief/keys/entry-1.png": {
    "original": "assets-src/body-la1-skull-banner-warchief/original/t1_entry.png",
    "sha256": "5263498f51b016a6c273d48d65423f84152fc06bd86b8b4539fba86aa309accf"
@@ -291,6 +339,66 @@
   "assets-src/body-la1-skull-banner-warchief/flash/move-4.png": {
    "original": "assets-src/body-la1-skull-banner-warchief/original/t1_move.png",
    "sha256": "0432c558514e71b6232a07d67d87a5d34fd4da3f2b7de423851fa7649e81d957"
+  },
+  "assets-src/body-la1-skull-banner-warchief/keys/muster-strike-1.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_musterd.png",
+   "sha256": "fdd00b7a2519ae45179c6ba41fed80c86e26cb799892b454e4be01636ac865e2"
+  },
+  "assets-src/body-la1-skull-banner-warchief/edge/muster-strike-1.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_musterd.png",
+   "sha256": "fdd00b7a2519ae45179c6ba41fed80c86e26cb799892b454e4be01636ac865e2"
+  },
+  "assets-src/body-la1-skull-banner-warchief/flash/muster-strike-1.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_musterd.png",
+   "sha256": "fdd00b7a2519ae45179c6ba41fed80c86e26cb799892b454e4be01636ac865e2"
+  },
+  "assets-src/body-la1-skull-banner-warchief/keys/muster-tell-1.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t1_mustera.png",
+   "sha256": "a928fe28c009d71b19b80ff4eb85ffd8eb5ef31a863fbbcbdef31ef63b123486"
+  },
+  "assets-src/body-la1-skull-banner-warchief/edge/muster-tell-1.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t1_mustera.png",
+   "sha256": "a928fe28c009d71b19b80ff4eb85ffd8eb5ef31a863fbbcbdef31ef63b123486"
+  },
+  "assets-src/body-la1-skull-banner-warchief/flash/muster-tell-1.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t1_mustera.png",
+   "sha256": "a928fe28c009d71b19b80ff4eb85ffd8eb5ef31a863fbbcbdef31ef63b123486"
+  },
+  "assets-src/body-la1-skull-banner-warchief/keys/muster-tell-2.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t1_mustera.png",
+   "sha256": "a928fe28c009d71b19b80ff4eb85ffd8eb5ef31a863fbbcbdef31ef63b123486"
+  },
+  "assets-src/body-la1-skull-banner-warchief/edge/muster-tell-2.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t1_mustera.png",
+   "sha256": "a928fe28c009d71b19b80ff4eb85ffd8eb5ef31a863fbbcbdef31ef63b123486"
+  },
+  "assets-src/body-la1-skull-banner-warchief/flash/muster-tell-2.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t1_mustera.png",
+   "sha256": "a928fe28c009d71b19b80ff4eb85ffd8eb5ef31a863fbbcbdef31ef63b123486"
+  },
+  "assets-src/body-la1-skull-banner-warchief/keys/muster-tell-3.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t1_musterb.png",
+   "sha256": "620c44f92c0609a3975f281982162a9de7d92b31502e27f9f23ee45a61f827c1"
+  },
+  "assets-src/body-la1-skull-banner-warchief/edge/muster-tell-3.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t1_musterb.png",
+   "sha256": "620c44f92c0609a3975f281982162a9de7d92b31502e27f9f23ee45a61f827c1"
+  },
+  "assets-src/body-la1-skull-banner-warchief/flash/muster-tell-3.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t1_musterb.png",
+   "sha256": "620c44f92c0609a3975f281982162a9de7d92b31502e27f9f23ee45a61f827c1"
+  },
+  "assets-src/body-la1-skull-banner-warchief/keys/muster-tell-4.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_musterc.png",
+   "sha256": "89bfac464e80166abff7f01b2890542ea86e82bea57a4734ce2ea9c31f2e8c59"
+  },
+  "assets-src/body-la1-skull-banner-warchief/edge/muster-tell-4.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_musterc.png",
+   "sha256": "89bfac464e80166abff7f01b2890542ea86e82bea57a4734ce2ea9c31f2e8c59"
+  },
+  "assets-src/body-la1-skull-banner-warchief/flash/muster-tell-4.png": {
+   "original": "assets-src/body-la1-skull-banner-warchief/original/t2_musterc.png",
+   "sha256": "89bfac464e80166abff7f01b2890542ea86e82bea57a4734ce2ea9c31f2e8c59"
   },
   "assets-src/body-la1-skull-banner-warchief/keys/open-1.png": {
    "original": "assets-src/body-la1-skull-banner-warchief/original/t1_rest.png",

@@ -13,13 +13,13 @@ import { FLAG } from '../../../../src/world/index';
 import { drawnLengthL, edgeAndShadow } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { attackOf } from '../../../../src/world/bodies/big/big';
+import { STRONGER_PICTURE, attackOf } from '../../../../src/world/bodies/big/big';
 import type { BigMoment, BigPose } from '../../../../src/world/bodies/big/big';
-import { BODIES, LINES, TOPS, WAITING, bigTopL } from '../../../../src/world/bodies/big/index';
+import { BODIES, FURTHER, LINES, TOPS, WAITING, bigTopL } from '../../../../src/world/bodies/big/index';
 import { bigPainter } from '../../../../src/world/bodies/big/painter';
 import { bigTimes, codeMotionOfBig, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
-import { partReach, partTopL, partWholeTopL } from '../../../../src/world/bodies/big/top';
-import { WARCHIEF_PART, warchiefBody } from '../../../../src/world/bodies/big/warchief';
+import { partReach, partWholeTopL } from '../../../../src/world/bodies/big/top';
+import { WARCHIEF_PART, strongerKey, warchiefBody } from '../../../../src/world/bodies/big/warchief';
 
 /** The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT): the runner's, no number of the game. */
 const FILE_MS = 120_000;
@@ -72,8 +72,8 @@ describe('the Skull-Banner Warchief\'s clips are timed by the rules\' kit of a W
     expect(clips.deathKeys).toBe(keys.death);
   });
 
-  it('gives each of the three attacks its card\'s own times, by the bag\'s word, the card\'s name and its code', () => {
-    const cards = [['call', 'W1', kit.call], ['roar', 'W2', kit.roar], ['reave', 'W3', kit.reave]] as const;
+  it('gives each of the three attacks, and the Muster Line of the stronger form, its card\'s own times, by the bag\'s word, the card\'s name and its code', () => {
+    const cards = [['call', 'W1', kit.call], ['roar', 'W2', kit.roar], ['reave', 'W3', kit.reave], ['muster', 'W4', kit.muster]] as const;
     expect(clips.attacks).toHaveLength(cards.length);
     for (const [word, code, card] of cards) {
       for (const name of [word, code, card.name]) expect(attackOf(clips, name)!.prefix, name).toBe(word);
@@ -83,6 +83,8 @@ describe('the Skull-Banner Warchief\'s clips are timed by the rules\' kit of a W
     }
     // Call to Arms has no strike of its own in the rules: a tick, as the least a strike is
     expect(call.strike.ticks).toBe(1);
+    // the Muster Line's strike lasts as long as its row marches, no time of the card: a tick, and its one key holds
+    expect(attackOf(clips, 'muster')!.strike.ticks).toBe(1);
     expect(roar.strike.ticks).toBe(Math.max(1, ticksOf(kit.roar.strikeS)));
     expect(reave.strike.ticks).toBe(Math.max(1, ticksOf(kit.reave.strikeS)));
   });
@@ -152,7 +154,7 @@ describe('the phases of his own', () => {
 describe('the Skull-Banner Warchief\'s painter', () => {
   const part = JSON.parse(readFileSync(`assets-src/${P}/part.json`, 'utf8')) as { frames: { name: string }[] };
 
-  it('asks only for frames the part holds, through every state of a fight, walking and dying, and shows every painted key', () => {
+  it('asks only for frames the part holds, through every state of a fight in both forms, walking and dying, and shows every painted key', () => {
     const held = new Set(part.frames.map((f) => `${P}/${f.name}`));
     held.add(SHADOW_FRAME);
     const asked = new Set<string>();
@@ -164,11 +166,11 @@ describe('the Skull-Banner Warchief\'s painter', () => {
       paint(it, { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: () => { n += 1; }, shapeOf: () => { n += 1; } } as WorldSink);
       return n;
     };
-    for (const [state, card, ticks, open] of states()) for (let now = T0; now < T0 + ticks; now++) {
+    for (const picture of [undefined, STRONGER_PICTURE]) for (const [state, card, ticks, open] of states()) for (let now = T0; now < T0 + ticks; now++) {
       const flags = FLAG.flash | (open ? FLAG.open : 0);
       // the shadow, the key, its edge and the hit's shape
-      expect(lay(item({ state, stateSince: T0, until: T0 + ticks, card, flags }), now), `${state} ${card} at ${now}`).toBe(4);
-      expect(lay(item({ state, stateSince: T0, until: T0 + ticks, card, flags, hitAt: T0 }), now), `${state} ${card} hit at ${now}`).toBe(4);
+      expect(lay(item({ state, stateSince: T0, until: T0 + ticks, card, flags, picture }), now), `${state} ${card} at ${now}`).toBe(4);
+      expect(lay(item({ state, stateSince: T0, until: T0 + ticks, card, flags, picture, hitAt: T0 }), now), `${state} ${card} hit at ${now}`).toBe(4);
     }
     for (let now = T0; now < T0 + Math.ceil(clips.move.ticks); now++) expect(lay(item({ state: 'rest', stateSince: T0, until: T0 + 500, speed: 1 }), now)).toBe(4);
     for (let now = T0; now < T0 + clips.flinch.ticks; now++) expect(lay(item({ state: 'rest', stateSince: T0, until: T0 + 500, hitAt: T0 }), now)).toBe(4);
@@ -205,25 +207,35 @@ describe('the Skull-Banner Warchief\'s painter', () => {
 
 describe('his line, and his top', () => {
   // The pack la1 of the T49 trial (06dea629, Dec 5, 2026) holds his part: he is the game's, and he waits no more.
-  it('is the game\'s: the pack on disk holds every frame of his part, his line is one of BODIES and of TOPS, and he does not wait', () => {
+  // The keys his stronger form alone shows were painted after that pack: a further picture (FURTHER), laid only
+  // where the book holds it, which the pack does not owe.
+  it('is the game\'s: the pack on disk holds every frame of his part but his stronger form\'s, his line is one of BODIES and of TOPS, and he does not wait', () => {
     const k = partKeys(P);
     const line = LINES.filter((l) => l.look === k.look && l.form === k.form);
     expect(line).toHaveLength(1);
     expect((JSON.parse(readFileSync('src/world/sheets/packs.json', 'utf8')) as { packs: string[] }).packs).toContain(line[0]!.pack);
     const held = new Set(Object.keys((JSON.parse(readFileSync(`public/assets/${line[0]!.pack}/pack.json`, 'utf8')) as { frames: Record<string, unknown> }).frames));
     const part = (JSON.parse(readFileSync(`assets-src/${P}/part.json`, 'utf8')) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`);
-    expect(part.length).toBeGreaterThan(0);
-    expect(part.filter((f) => !held.has(f))).toEqual([]);
+    const later = FURTHER.find((f) => f.look === k.look && f.form === k.form);
+    expect(later).toBeDefined();
+    const owed = part.filter((f) => !later!.is(f.slice(P.length + 1)));
+    expect(owed.length).toBeGreaterThan(0);
+    expect(owed.length).toBeLessThan(part.length);
+    expect(owed.filter((f) => !held.has(f))).toEqual([]);
     expect(WAITING.some((w) => w.look === k.look && w.form === k.form)).toBe(false);
     expect(BODIES.filter((l) => l.look === k.look && l.form === k.form)).toHaveLength(1);
     expect(TOPS.filter((t) => t.look === k.look && t.form === k.form)).toHaveLength(1);
-    expect(bigTopL(k.look, k.form)).toBe(partWholeTopL(P));
+    // one top for both forms, the plain form's (./index.ts, TOP_LINES)
+    expect(bigTopL(k.look, k.form)).toBe(partWholeTopL(P, (key) => !strongerKey(key)));
   }, FILE_MS);
 
-  it('stands under one top whatever key a pose shows: every key of the part with both of the plan\'s limits whole', () => {
-    const reach = partReach(P), top = partWholeTopL(P);
-    expect(top).toBeGreaterThanOrEqual(partTopL(P));
-    expect(top).toBeGreaterThan(reach.topL);
+  it('stands under one top whatever key a pose of the plain form shows: every key of the plain form with both of the plan\'s limits whole', () => {
+    const reach = partReach(P), top = partWholeTopL(P, (key) => !strongerKey(key));
+    const plainKeys = Object.keys(reach.keys).filter((key) => !strongerKey(key));
+    // the keys the stronger form alone shows are in the part and not under this top: the three-tier standard lifted in his arrival stands higher
+    expect(plainKeys.length).toBeLessThan(Object.keys(reach.keys).length);
+    expect(partWholeTopL(P)).toBeGreaterThan(top);
+    expect(top).toBeGreaterThan(Math.max(...plainKeys.map((key) => reach.keys[key]![0]![0]!)));
     let high = 0;
     const seen = new Set<string>();
     const walk = (m: BigMoment, from: number, to: number): void => {
@@ -237,8 +249,8 @@ describe('his line, and his top', () => {
     walk(at({ state: 'rest', stateSince: T0, until: T0 + 500, speed: 1 }), T0, T0 + Math.ceil(clips.move.ticks));
     walk(at({ state: 'rest', stateSince: T0, until: T0 + 500, hitAt: T0 }), T0, T0 + clips.flinch.ticks);
     walk(at({ deadAt: T0 }), T0, T0 + times.deathHitstop + times.deathFall);
-    expect([...seen].sort()).toEqual(Object.keys(reach.keys).sort());
-    expect(high).toBeGreaterThan(reach.topL * (1 - motion.squashShare));
+    expect([...seen].sort()).toEqual(plainKeys.sort());
+    expect(high).toBeGreaterThan(Math.max(...plainKeys.map((key) => reach.keys[key]![0]![0]!)) * (1 - motion.squashShare));
     expect(high).toBeLessThanOrEqual(top + EPS);
   }, FILE_MS);
 });

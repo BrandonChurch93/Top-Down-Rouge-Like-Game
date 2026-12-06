@@ -1,5 +1,5 @@
 {
- "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Skull-Banner Warchief of EN5 (EN5-2), standard in hand; the height of its BODY (the mantle's top to the boots, cut-keys.py `body_top`) sets the sheet's scale and it is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose boots the script cannot read alone (the foot of the pole on the ground beside them), the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet under the boots where a pose does not stand on it. 'steady' names the clips whose keys keep one upper body and differ in the legs alone (the walk). The keys hold NO standard but the entry's four, where he carries it in: the standard is a body of its own in the rules and a part of its own here (assets-src/body-la1-warchief-standard/). 'like' names, for a key with one boot in the air, the key of its own sheet whose upper body's place over the boots it takes. The run's lunge (lunge-1) is in the air on one toe: its stance is the middle of the whole figure.",
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Skull-Banner Warchief of EN5 (EN5-2), standard in hand; the height of its BODY (the mantle's top to the boots, cut-keys.py `body_top`) sets the sheet's scale and it is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose boots the script cannot read alone (the foot of the pole on the ground beside them), the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet under the boots where a pose does not stand on it. 'steady' names the clips whose keys keep one upper body and differ in the legs alone (the walk). The keys hold NO standard but the entry's four, where he carries it in: the standard is a body of its own in the rules and a part of its own here (assets-src/body-la1-warchief-standard/). HIS STRONGER FORM (EN10-2, the three-tier standard): the arrival's four keys (dreadentry) and the Muster Line's five (muster-tell, muster-strike) hold the three-tier standard, their scale figure being the pose of EN10-2 scaled as every sheet's by the height of its BODY; 'canvases' names a clip whose keys stand on a larger canvas of their own, with its own foot point where the canvas is taller. 'like' names, for a key with one boot in the air, the key of its own sheet whose upper body's place over the boots it takes. The run's lunge (lunge-1) is in the air on one toe: its stance is the middle of the whole figure.",
  "reference": {
   "key": "EN5-2 Skull-Banner Warchief, the body (the mantle's top to the boots)",
   "heightPx": 512
@@ -88,6 +88,37 @@
    "reave-rec-2",
    "reave-rec-3",
    "heave-2"
+  ],
+  "t2_dreadentry.png": [
+   "cal",
+   "dreadentry-1",
+   "dreadentry-2",
+   "dreadentry-3",
+   "dreadentry-4"
+  ],
+  "t1_mustera.png": [
+   "cal",
+   "muster-tell-1",
+   "muster-tell-2"
+  ],
+  "t1_musterb.png": [
+   "cal",
+   "muster-tell-3",
+   "unused",
+   "unused"
+  ],
+  "t1_musterc.png": [
+   "cal",
+   "unused",
+   "unused"
+  ],
+  "t2_musterc.png": [
+   "cal",
+   "muster-tell-4"
+  ],
+  "t2_musterd.png": [
+   "cal",
+   "muster-strike-1"
   ]
  },
  "stance": {
@@ -98,5 +129,13 @@
  },
  "like": {
   "call-tell-1": "call-tell-2"
+ },
+ "canvases": {
+  "dreadentry": {
+   "width": 1800,
+   "height": 1400,
+   "footX": 900,
+   "footY": 1300
+  }
  }
 }

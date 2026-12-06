@@ -427,7 +427,10 @@
     "heave": 2,
     "reave-tell": 3,
     "reave-strike": 1,
-    "reave-rec": 3
+    "reave-rec": 3,
+    "dreadentry": 4,
+    "muster-tell": 4,
+    "muster-strike": 1
    }
   },
   "body-la1-warchief-standard": {
@@ -436,7 +439,9 @@
    "form": "part",
    "clips": {
     "stand": 3,
-    "lie": 1
+    "lie": 1,
+    "dreadstand": 3,
+    "dreadlie": 1
    }
   },
   "body-la1-fox-plunder-rider": {

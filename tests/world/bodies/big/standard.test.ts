@@ -13,10 +13,10 @@ import { FLAG } from '../../../../src/world/index';
 import { edgeAndShadow, reducedHitTint } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { BODIES, LINES, TOPS, WAITING, bigDeathBoxL, bigTopL } from '../../../../src/world/bodies/big/index';
+import { BODIES, FURTHER, LINES, TOPS, WAITING, bigDeathBoxL, bigTopL } from '../../../../src/world/bodies/big/index';
 import { partKeys } from '../../../../src/world/bodies/big/plan';
-import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardPainter } from '../../../../src/world/bodies/big/standard';
-import { partReach } from '../../../../src/world/bodies/big/top';
+import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
+import { partPaintedTopL, partReach } from '../../../../src/world/bodies/big/top';
 import { WARCHIEF_PART } from '../../../../src/world/bodies/big/warchief';
 
 const ROOT = join(__dirname, '..', '..', '..', '..');
@@ -53,19 +53,26 @@ describe('the Warchief\'s standard: a part of the boss with a painter of its own
   });
 
   // The pack la1 of the T49 trial (06dea629, Dec 5, 2026) holds its part: it is the game's, and it waits no more.
-  it('is the game\'s: the pack on disk holds every frame of its part, its line is one of BODIES and of TOPS, and it does not wait', () => {
+  // The stronger form's standard was painted after that pack: a further picture (FURTHER), laid only where the
+  // book holds it, which the pack does not owe.
+  it('is the game\'s: the pack on disk holds every frame of its part but the stronger form\'s, its line is one of BODIES and of TOPS, and it does not wait', () => {
     const line = LINES.filter((l) => l.look === keys.look && l.form === keys.form);
     expect(line).toHaveLength(1);
     expect((JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs).toContain(line[0]!.pack);
     const held = new Set(Object.keys((JSON.parse(readFileSync(join(ROOT, 'public/assets', line[0]!.pack, 'pack.json'), 'utf8')) as { frames: Record<string, unknown> }).frames));
     const part = (JSON.parse(readFileSync(join(ROOT, 'assets-src', P, 'part.json'), 'utf8')) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`);
-    expect(part.length).toBeGreaterThan(0);
-    expect(part.filter((f) => !held.has(f))).toEqual([]);
+    const later = FURTHER.find((f) => f.look === keys.look && f.form === keys.form);
+    expect(later).toBeDefined();
+    const owed = part.filter((f) => !later!.is(f.slice(P.length + 1)));
+    expect(owed.length).toBeGreaterThan(0);
+    expect(owed.length).toBeLessThan(part.length);
+    expect(owed.filter((f) => !held.has(f))).toEqual([]);
     expect(WAITING.some((w) => w.look === keys.look && w.form === keys.form)).toBe(false);
     expect(BODIES.filter((l) => l.look === keys.look && l.form === keys.form)).toHaveLength(1);
     expect(TOPS.filter((t) => t.look === keys.look && t.form === keys.form)).toHaveLength(1);
-    // it stands as painted, by no squash and no lean: the top of its keys
-    expect(bigTopL(keys.look, keys.form)).toBe(partReach(P).topL);
+    // it stands as painted, by no squash and no lean: the top of the plain standard's keys, for both forms
+    expect(bigTopL(keys.look, keys.form)).toBe(partPaintedTopL(P, (key) => !strongerStandardKey(key)));
+    expect(bigTopL(keys.look, keys.form)).toBeLessThanOrEqual(partReach(P).topL);
   }, 120_000);
 
   it('is painted at the Warchief\'s own scale: the same pixels a length as his body\'s part', () => {

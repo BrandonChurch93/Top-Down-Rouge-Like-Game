@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Writes part.json from keys.json and keys/index.json: every key, its edge and its flash as a frame, each with the
 tool's untouched file it was cut from; the sets the painter asks by clip. Run after cut-keys.py, before derive.py.
-The size is the class's drawn length, read from the plan's table by its row, not typed: game-plan/BALANCE-feel.md,
+A key of a clip that stands on a canvas of its own (keys.json, `canvases`) whose foot is not the part's carries that
+canvas's foot as its frame's own `anchor` and the clip's name as its `canvas`; every other frame stands on the part's. The size is the class's drawn length, read from the plan's table by its row, not typed: game-plan/BALANCE-feel.md,
 table Enemy class, row Boss, column Drawn length (L)."""
 import json, os, re
 
@@ -36,6 +37,12 @@ def main():
     for sub, pre in (('keys', ''), ('edge', 'edge-')):
         for n in names:
             frames.append({'name': pre + n, 'file': f'{sub}/{n}.png', 'from': INDEX[n]['sheet']})
+            clip = n.rsplit('-', 1)[0]
+            cv = SPEC.get('canvases', {}).get(clip)
+            if cv and [cv['footX'], cv['footY']] != [SPEC['canvas']['footX'], SPEC['canvas']['footY']]:
+                # `canvas` says the anchor is this frame's ground point (src/world/bodies/big/tops.mjs, groundOf)
+                frames[-1]['canvas'] = clip
+                frames[-1]['anchor'] = [cv['footX'], cv['footY']]
     for n in names:
         sets.setdefault(n.rsplit('-', 1)[0], []).append(n)
     for keys in sets.values():
