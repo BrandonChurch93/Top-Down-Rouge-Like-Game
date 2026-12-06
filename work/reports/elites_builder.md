@@ -2,7 +2,7 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES 44, for T53: the glyph's word on the real loop, held by a test (Dec 6, 2026, 9:19 AM MT)
+## ELITES 44, for T53: the glyph's word on the real loop, held by a test (Dec 6, 2026, 9:18 AM MT)
 
 THE ROW: mine by my pick, the lead's yes of 9:11 AM MT ("YES, your pick (the real-loop test of the Witch's glyph and the Briar Snags at both views), on your own line until the landing").
 THE CODE SHA: agent/elites 96433acd6e3216146e2a70331b037f65980f59ae = the T52 hand-in 80df9fee, a report commit (b7cbc7b8), and ONE new file, tests/sim/enemies/elites/glyph-loop.test.ts (3 tests). No file of src/ is touched; no hash moves; MANIFEST not moved. This block's commit comes over it and changes this file alone.
