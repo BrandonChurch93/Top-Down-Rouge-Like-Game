@@ -59,6 +59,18 @@ describe("Castellan Vane, the four single keys whose helm stands over the guard'
     }
   });
 
+  // THE CUT (the lead's rulings of Dec 6, 2026, 3:17 AM MT): the sheets are made anew after it, and say so
+  it('says of each single key the cut keys.json holds for it, and names the hand-in its bare rows set beside it', () => {
+    const spec = read('keys.json');
+    const cut: Record<string, number> = {};
+    for (const row of Object.values(spec.headOver) as any[]) for (const [k, v] of Object.entries(row.keys ?? {})) if (say.single.includes(k)) cut[k] = v as number;
+    expect(Object.keys(cut).sort()).toEqual([...say.single].sort());
+    expect(record.cutBy).toEqual(cut);
+    expect(record.was).toMatch(/^[0-9a-f]{40}$/);
+    for (const name of WINDOWS) for (const s of record.windows[name].stills) expect(s.cutBy, `${name} ${s.key}`).toBe(cut[s.key]);
+    for (const sheet of record.sheets) expect(sheet.file, sheet.file).toContain('cut smaller by code');
+  });
+
   it('holds every sheet its record names, of the bytes it says, under the most a proof may weigh', () => {
     expect(record.sheets.length).toBeGreaterThan(0);
     for (const sheet of record.sheets) {
