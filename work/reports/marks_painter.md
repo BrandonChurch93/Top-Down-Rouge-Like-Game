@@ -42,7 +42,7 @@ every pixel differs because the view follows the fleeing hero: the floor moves u
 The rules wrote the word `sweep.against` at all six stills of each window; the tell 75 ticks, the strike 24;
 a mark of the lord stood at 24 of the strike's 24 ticks (the hero fled and the strike was not spent on him).
 
-LOOKED AT (4:33 to 4:38 PM MT): the computer's sheet whole at about 73 of 100; the two of the upright phone
+LOOKED AT (4:31 to 4:37 PM MT, by the files' stamps and the clock read after): the computer's sheet whole at about 73 of 100; the two of the upright phone
 whole at about 67 of 100, and the apex of the tell's last tick on the phone at its own size. What a fresh eye
 would fault, by kit/FAULTS.md:
 - PARTS PASS THROUGH EACH OTHER / ONE THING READS AS ANOTHER: from the tell's last tick through the whole
