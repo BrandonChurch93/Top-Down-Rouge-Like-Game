@@ -77,8 +77,15 @@ function byPaint(parts: readonly Part[]): Map<string, Part[]> {
 
 /** Holds one lane cut at the ring's face: nothing past it, the whole mark's own before it. Gives how many places the cut took. */
 function held(it: WorldItem, ring: { x: number; y: number; r: number }, cut: NonNullable<WorldItem['paintCut']>): number {
-  const before = byPaint(paint(it));
-  const after = byPaint(paint({ ...it, paintCut: cut } as WorldItem));
+  // THE WHOLE MARK is the item bared of the word: since the scene hands the ring itself on such a lane
+  // (the scene builder's e0eec44b, Dec 6, 2026, 12:02 PM MT: `paintCut = { ring }` on the first listing of
+  // a mark that passes a locked ring's face), the item as listed is the cut one already, and painted as
+  // "the whole mark" it took no place at all (RED on the joined head, Dec 6, 2026, 12:04 PM MT: 3 failed,
+  // "expected 0 to be greater than 0"). Where the scene hands a word of its own it is the rules' ring.
+  const { paintCut: own, ...bare } = it;
+  if (own !== undefined) expect(own.ring, `lane ${it.id}: the scene's own word`).toEqual(cut.ring);
+  const before = byPaint(paint(bare as WorldItem));
+  const after = byPaint(paint({ ...bare, paintCut: cut } as WorldItem));
   const reach = Math.hypot(it.x2 - it.x, it.y2 - it.y) + it.size + n.outsetL + STEP;
   const faults: string[] = [];
   let taken = 0;

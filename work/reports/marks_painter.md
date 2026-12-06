@@ -4,6 +4,183 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 66: THE CURE OF FIVE REDS OF MY TESTS THAT THE SCENE'S WIRING OF paintCut.ring SHOWS ON THE JOINED HEAD (Dec 6, 2026; written 12:10 PM MT, clock read)
+
+Branch `agent/world-marks-vane`, over MARKS 65 bcd43f75 (itself over MARKS 63 25065972, the T53 sha, with
+two sheets and their tool between: no file of the game). The scene builder's mail of 12:02 PM MT: his
+e0eec44b137d0a605861632071aa58b4deca666d (agent/scene-line-wall, over main 7e5612b0 and my 25065972) hands
+`paintCut = { ring }` on the first listing of every mark of the ground that passes a locked ring's face;
+my two ring-fence-wired reds go green on it, and five tests of mine go red, "the cure yours".
+
+- THE RED, MEASURED by me on a scratch join (a local branch of bcd43f75 with origin/agent/scene-line-wall
+  e0eec44b merged in, never pushed, deleted after), 12:03:33 to 12:04:10 PM, the three files alone: 5 failed,
+  8 passed: tests/world/marks/cross-swoop.test.ts 3 ("the Cross Swoop's two lanes stop at the ring wall
+  (MARKS 22)": at the first moment; half way through the first lane's tell; once the second lane fills:
+  "expected 0 to be greater than 0") and tests/world/marks/role-lanes.test.ts 2 ("the Stampede's mark of
+  the Skylord's dives is the card's rectangle grown by the outset (BUILD-36)": S1 Swoop; S4 Cross Swoop: "a
+  place of the card's grown rectangle has no paint"). ring-fence-wired.test.ts 3 of 3 green there.
+- THE CAUSE, both mine, in the tests alone (the painter and the scene do as ruled): each painted the
+  scene's item as listed and called that "the whole mark"; the item as listed carries the ring now, so it
+  is the cut mark already.
+- THE CURE (tests alone; no file of src/): cross-swoop.test.ts `held`: the whole mark is the item bared of
+  the word, the cut one is the bared item with the stand-in's cut, and where the scene hands a word of its
+  own its ring must be the rules' ring (a new line of the law). role-lanes.test.ts `ride`: the row is
+  painted bared of the word: that file asks the card's whole rectangle of the painter; the fence is held
+  by cross-swoop.test.ts and ring-fence-wired.test.ts.
+- MEASURED after, each alone, niced, nothing beside it on my machine:
+  ON THE SCRATCH JOIN (bcd43f75 + scene e0eec44b + this cure): the three files 12:04:25 to 12:05:02: 13
+  passed, 0 failed. My list (tests/world/marks, standins, outside-rides, tests/sim/contract, the scene's
+  aura file, no-clock, engine-math) 12:05:10 to 12:07:07: 151 files, 2,641 passed, 4 failed, 0 skipped: the
+  four of sweep-beam-wired.test.ts (wait the scene's reading of the five words). tsc 0 (12:07:17).
+  ON THIS COMMIT'S OWN TREE (but for this section's lines): the list 12:07:28 to 12:09:18: 151 files, 2,639
+  passed, 6 failed, 0 skipped (the six named: sweep-beam-wired 4, ring-fence-wired 2); tsc 0 (12:09:28).
+- THE LEAD'S LOOK AT MARKS 65 (12:03 PM, the computer page at 60 percent; the upright phone page not looked
+  at): (a) the line alone is enough for the cone: YES; a lane with no word whose last tell step and strike
+  differ by a line alone is a KNOWN LIMIT, judged on a ride; (b) the swept edge waits the BUILT sheet, with
+  his leaning: "the live beam must be the strongest thing in the fan from its first step ... On the BUILT
+  sheet show today beside the edge at two lower strengths; the beam is not brightened beyond its bound."
+  OWED on the BUILT sheet by me: those two lower strengths beside today's.
+- THE CONTRACT BUILDER (12:03 and 12:06 PM): under the new reading the beam turns about the fan's point (a
+  capsule from wide/2 to radius - wide/2 along part.angle, the sides included); it rides a round only with
+  my widened print, until then the lords' F1 keeps the wider cone; inBeamPrint and markPadOf stand at
+  agent/contract-t53 6b6c6664. THIS SHA HOLDS THE OLD READING STILL (the wider cone, as T53's F1): the
+  widened print is the next row and is built over it, red first.
+- NOT RUN: the whole npm test; the build; tests/scenes whole on the join (the scene builder's, MEASURED by
+  him: green); the join with the contract's newest. NOT DONE: the widened print; the BUILT sheet.
+- Free disk 1.4 GB. Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,720 working minutes at 12:10 PM MT.
+
+## MARKS 65: A MEND OF MARKS 64: THE LANE HAS TWO TELLS, AND THE FULLEST ONE WEARS THE LIVE FILL (Dec 6, 2026; written 12:02 PM MT, clock read)
+
+Branch `agent/world-marks-vane`, over MARKS 64 24fc7fa1 (pushed 11:52 AM, never mailed). A sheet and its
+tool again; no file of the game, no test changed.
+
+- THE FAULT OF MARKS 64's WORDS, mine, found a minute after its push and before any mail: its sheet set the
+  live part against a lane's tell handed WITH the chevrons' word (way A: a wash and the chevrons, body
+  143.9 on land 5). The game draws a lane two ways (READ: src/sim/enemies/bodies.ts laneWay, elites/play.ts
+  printedOf, boss/index.ts LungeWord: the word 'chevrons' where the card's line names way A, else 'lane');
+  WITHOUT the word the tell is the band that fills the lane, and at its last step THAT is the tell which
+  "stands fullest and nearest the fill" (the lead's ruling of 11:42 AM). MARKS 64's line "SO: the live
+  part's fill stands exactly as far from the fan's wash as a live lane's from its own tell at its last
+  step" holds of a lane with the word alone; its line "This corrects MARKS 62 ... (143.9)" is WITHDRAWN:
+  which lane's tell MARKS 62's 124.0 was read from is not measured again here (UNKNOWN).
+- THE SHEETS AGAIN (dev/apart-sheet.py, a column more; stills by dev/chevron-still.mjs `--lanes charge`,
+  shots floor, a-100, b-100, live-a, and by dev/sweep-still.mjs as before; lands LA5 and LA2, windows wide
+  and phoneUpright; software, SwiftShader, browser 159.0.8154.6): on each floor, at the game's own size:
+  a lane's tell at its last step with the word | the same with no word (the band at its fullest) | the lane
+  live | F1's fan at its tell's last step | its strike half run.
+  assets-src/marks/proof/"Dusk Knight - live part against a tell at its last step, palest and darkest floor,
+  computer - 3066x1840.png" (491,902 B) and "... upright phone - 2389x2890.png" (541,502 B); the two of
+  MARKS 64 (2670x1812, 2028x2834) are taken out. Looked at by me, both, whole.
+- MEASURED by the script before each sheet was written: every picture of a sheet differs from every other
+  (rows.py, refuse_equal); the script refuses a lane whose tell (either way) and live are one picture.
+- THE FIGURES, STATED (the tool's read of drawn pictures; no test holds them; the same to the tenth in both
+  windows; the lane's body is read over the bare floor alone, since on the upright phone a pale patch of
+  land 5 lies under a part of the lane and moved the middle figure of a first pass to 134.4). Light of
+  255; colour apart by CIE76:
+  LA5, the palest (bare floor 168.7): lane's tell with the word 143.9; with no word 121.9; live 121.9.
+  LA2, the darkest (bare floor 73.5): 81.6; 79.5; 79.5.
+  The lane live against its fullest band: 0.0 of light and 0.0 of colour on both floors; 70 and 69 of 100
+  of the body's pixels are the very same pixel in both on the computer (LA5, LA2), 67 on the upright phone;
+  the rest is the band's soft far end. What differs is the outline: across the lane's middle the tell wears
+  a dark line (6 to 7 px a side on the computer, 4 on the upright phone, by a walk across the stills), the
+  live lane a pale one (9 to 10 px a side on the computer, 8 to 9 on the phone, light 180.3).
+  The cone's live beam (fill 121.9 / 79.5, line 180.3): from the fan's wash and from a lane's tell with the
+  word 22.0 of light and 17.4 of colour (LA5), 2.1 and 15.1 (LA2); from a lane's fullest band 0.0 and 0.0.
+- SO, against the ruling's measure ("the two must tell apart there at 100 percent on the palest and the
+  darkest floor, upright phone and computer"): BY FILL the live part and the fullest tell of a lane do NOT
+  tell apart: they are one fill, on every floor and in both windows. BY THE LINE they do, by my look at
+  both sheets at 100 percent: a hard dark outline against a broad pale one. That is the lane's own way B as
+  it stands in the game (the band fills up to the live fill; the strike is the line turning pale), not a
+  thing of the swept cone; the cone's live part inherits it by the bound of 10:16 AM. Not settled by me.
+- A fresh eye would fault, by kit/FAULTS.md, beside MARKS 64's four (which stand): (5) ONE THING READS AS
+  ANOTHER: a lane with no word in the last step of its tell and the same lane live are told apart by the
+  colour of a line a few px broad and nothing else; on the upright phone the tell's dark line is the
+  thinner.
+- QUESTIONS to the lead, each with my pick: (a) is the line alone enough where the tell is the fullest band?
+  MY PICK: YES for the cone (its tell is never a band: the fan's wash stands 22.0 / 2.1 of light and 17.4 /
+  15.1 of colour from the live beam, and the beam's pale line is on it), and nothing is built for the lane
+  now; the lane's way B is his to look at on this sheet. (b) MARKS 64's question (the tell's bright swept
+  edge outshouts the strike a tick later) stands with its pick: left for the BUILT sheet's look.
+- MEASURED on the tree of this commit but for this section's own lines, each alone, nothing beside it: my
+  list (tests/world/marks, standins, outside-rides, tests/sim/contract, the scene's aura file, no-clock,
+  engine-math) 11:57:44 to 11:59:41 AM: 151 files, 2,639 passed, 6 failed, 0 skipped (the six named:
+  sweep-beam-wired 4, ring-fence-wired 2); tsc 0 (11:59:50).
+- ALSO SAID (the lead's question of 11:54 AM, answered 11:56): 7dd7d16c5d274c2adf17f6d6d730fef5515bd608
+  (the five words of T53 in KINDS of tests/world/marks/footprints.test.ts) is an ancestor of MARKS 63
+  25065972, MEASURED by git merge-base; the lead measured the same at 11:57.
+- NEXT ROW, ordered by the lead at 11:59 AM (and the contract builder's reading of 11:58, answered YES at
+  12:01): under `sweep.beam` the printed fan is the plan's cone widened by half of part.wide a side and
+  round about its point, the rim not moved out; red first. My beam of today turns about a foot up the
+  fan's middle (the wider cone): under the new reading it turns about the fan's point. Not begun here.
+- NOT RUN: the whole npm test; the build; a real GPU (UNKNOWN); the iPad and the wide phone; a ride of the
+  rules (hand-set stills alone). NOT DONE: the BUILT sheet; A6's head on these two floors; a stampede's
+  lane on these floors.
+- Free disk 1.4 GB. Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,712 working minutes at 12:02 PM MT.
+
+## MARKS 64: THE LIVE PART AGAINST A TELL AT ITS LAST STEP, ON THE PALEST AND THE DARKEST FLOOR, A HAND SHEET FOR EACH WINDOW (Dec 6, 2026; written 11:53 AM MT, clock read)
+
+Branch `agent/world-marks-vane`, over MARKS 63 25065972 (handed, taken for T53 at 11:42 AM; not merged into).
+A sheet and its tool; no file of the game, no test changed. The lead's ruling of 11:42 AM MT on MARKS 62's
+question: "YES, your pick: the fill of the live part is judged against the tell of a lane at the LAST step
+of the tell, where the tell stands fullest and nearest the fill; the two must tell apart there at 100
+percent on the palest and the darkest floor, upright phone and computer." My next row, named by me (no
+other row given; the BUILT sheet still waits the wirings): that measure, hand-set, now.
+
+- THE SHEETS (dev/apart-sheet.py, new; the stills by dev/chevron-still.mjs `--lanes charge` and
+  dev/sweep-still.mjs `--set look --cards F1 --only filled-100,strike-50`, lands LA5 and LA2, windows wide
+  and phoneUpright; drawn in software, SwiftShader, browser 159.0.8154.6; the palest and the darkest floor
+  are those MEASURED for the sheets under ice, LA5 and LA2): at the game's own size, nothing made larger, on
+  each floor: a Cut-in's lane at its tell's last step | the same lane live | F1 Boreal Sweep's fan at its
+  tell's last step | its strike half run.
+  assets-src/marks/proof/"Dusk Knight - live part against a tell at its last step, palest and darkest floor,
+  computer - 2670x1812.png" (423,709 B) and "... upright phone - 2028x2834.png" (464,410 B). Looked at by
+  me, both, whole.
+- MEASURED by the script before each sheet was written: every picture of a sheet differs from every other
+  (rows.py, refuse_equal); the lane's pair differs in 36,122 px on the computer and 52,490 on the upright
+  phone (each floor); the cone's pair in 274,858 and 338,539 px (computer, LA5 and LA2) and 377,897 and
+  491,107 (upright phone).
+- THE FIGURES, STATED (the tool's read of the drawn pictures; no test holds them; the same to the tenth in
+  both windows). Light is of 255; "colour" is how far two middle colours stand apart by CIE76 (the distance
+  in L*a*b*; about 2.3 is the least a trained eye tells on flat fields side by side):
+  LA5, the palest (bare floor 168.7): a lane's tell at its last step 143.9, the lane live 121.9: 22.0 of
+  light, 17.4 of colour. The fan at its tell's last step where the beam will lie 143.9; the live beam's fill
+  121.9: 22.0 and 17.4 from the fan's tell, from the lane's tell and from the fan's wash beside it alike;
+  its pale line 180.3.
+  LA2, the darkest (bare floor 73.5): a lane's tell 81.6, live 79.5: 2.1 of light, 15.1 of colour. The live
+  beam's fill 79.5: 2.1 and 15.1 from the fan's tell, the lane's tell and the wash alike; its line 180.3.
+  [MENDED in MARKS 65 above: the next lines hold of a lane handed with the chevrons' word alone.]
+  SO: the live part's fill stands exactly as far from the fan's wash as a live lane's from its own tell at
+  its last step (the bound's "no less than": equal, the same layers); on the darkest floor the two are
+  told apart by redness and by the line, NOT by light (2.1 of 255). This corrects MARKS 62, which set a
+  lane's tell "fill" at 124.0 on land 5: that was the swept fill of a tell half run on another lay, not the
+  wash a tell stands at on its last step here (143.9).
+- DO THE TWO TELL APART AT THE GAME'S SIZE, by my look at both sheets: YES on both floors and in both
+  windows, the lane and the cone: the tell wears a dark outline and (the lane) chevrons, the live part a
+  pale outline and a redder, deeper fill. Not settled by me: the lead's look.
+- A fresh eye would fault, by kit/FAULTS.md: (1) ONE THING READS AS ANOTHER: at the tell's last step the
+  swept edge is a bright pale-rose bar in a dark outline, by far the strongest thing on the screen; a tick
+  later the bar that HURTS is a dull deeper rose with a thin pale line, the weaker of the two: the warning
+  outshouts the strike (the bound's "the part that hurts now is the strongest thing in the mark" is met
+  inside the strike's own picture only against the wash, not against the picture a tick before); (2) on
+  the palest floor the live beam's fill and the fan's wash are both dull rose and the thin line carries
+  the difference (flat); (3) on both, the fan's dark outline is still the heaviest stroke of the strike;
+  (4) the lord's dark cloud hides the near end of both bars (parts pass through each other: the mark under
+  a body, as ruled, said only).
+- QUESTION to the lead (fault 1), my pick: leave it for the BUILT sheet's look, no build now (the edge's
+  bright fill is the tell's look he took as working at 10:16 AM; the live part wears a live lane's look as
+  he ordered). The way if he wants the strike the stronger: the live part's fill laid at the edge's own
+  pale strength under the lane's pale line, red first.
+- MENDS OF MARKS 63's WORDS (below): it says "FOUR HANDED SHAS" and lists five: FIVE; the free disk after
+  the stills were thrown away was 1.5 GB MEASURED, not 1.4.
+- MEASURED on the final tree, each alone, nothing beside it: my list (tests/world/marks, standins,
+  outside-rides, tests/sim/contract, the scene's aura file, no-clock, engine-math) 11:50:08 to 11:51:54 AM:
+  151 files, 2,639 passed, 6 failed, 0 skipped (the six named: sweep-beam-wired 4, ring-fence-wired 2);
+  tsc 0 (11:52:06).
+- NOT RUN: the whole npm test; the build; a real GPU (UNKNOWN); the iPad and the wide phone; a ride of the
+  rules (hand-set stills alone). NOT DONE: the BUILT sheet; A6's head on these two floors; the lane at
+  Text or Marks settings other than the page's own.
+- Free disk 1.5 GB. Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,703 working minutes at 11:53 AM MT.
+
 ## MARKS 63: T53 HAND-IN OVER THE LANDED MAIN 7e5612b0, AND THE CURE OF A RED OF MINE IN tests/no-clock.test.ts (Dec 6, 2026; written 11:23 AM MT, clock read)
 
 Branch `agent/world-marks-vane`. The lead's landing notice of 11:16 AM MT (round T52 on main 7e5612b0);
