@@ -1,3 +1,27 @@
+## T53, THE BRACES CASE AND ROW (d), THE GAME PAUSING ITSELF (Dec 6, 2026, 9:53 to 10:16 AM MT; clock read 10:16 AM)
+
+THE SHAS, on agent/screens-t53: the braces red 0ca39d6c, their cure f41d8f9228d8135cf4a321d4af98f2a3c4332ff2 (it changes src/ui/layouts: twelve files of land_view/level_locked_*, MANIFEST.json, CARRY.json: named to the sheets' painter); row (d)'s check is this rev. src/data/MANIFEST.json: not touched.
+
+THE BRACES (the mapper's O1756, the captures builder's expected fail): RED FIRST, MEASURED `npx vitest run tests/ui/carried-blanks.test.ts` on 0ca39d6c: 5 failed, 1 passed. CURE: the carry (src/ui/carry-layouts.mjs `fills`, src/ui/layouts/CARRY.json `fills.land_view.level_locked`) lays `vars.level` on the lock line of the twelve files, the level before the locked one, counted from the file and src/data/levels.json; MANIFEST names each `filled: true`; every other line of the twelve is the planning's own, held by tests/ui/carry.test.ts. MEASURED on f41d8f92: carried-blanks, carry, carry-screen: 3 files, 23 passed; land_view-road, seat-moments, level-lock-blank: 3 files, 19 passed; `node src/ui/carry-layouts.mjs --check`: 0 copies differ (1,044 layouts); tsc 0. PICK, marked in carry-layouts.mjs (GAME-PLAN-text.md l.42): the value is the carry's. NOT RUN: the quick list on it; the walk's test (tests/capture/walk-braces.test.ts: its `it.fails` turns to `it` in my merge of the landed main, by the captures builder's word of 10:06 AM).
+
+ROW (d), WHAT WAS MEASURED (software Chromium, SwiftShader; `nice -n 15 node tests/app/first-frames-measure.mjs window=wide runs=3`, log out/work/chase/t53-first-frames-what.log, and the twelve runs of the morning, out/work/chase/t52-first-frames{,-2,-3}.log):
+| the window | the middle picture of the first 5 s | draws in it | script in it |
+|---|---|---|---|
+| computer | 233 to 283 ms | 5 to 7 | 3 to 19 ms |
+| iPad | 350 ms | 7 | 3 to 13 ms |
+| upright phone | 317 to 333 ms | 7 | 3 to 13 ms |
+| sideways phone | 600 to 617 ms | 8 to 9 | 3 to 13 ms |
+- NO FIRST PICTURE IS THE LONG ONE: every picture of the ride is long. The browser's own long-animation-frame says the time lies before the picture's script runs (256 to 664 ms of wait on the drawing), with no script named.
+- In the first five seconds: 0 programs made; pictures sent only at each whole second of the ride's clock (3 of 98,304 px in all; 6 on the computer in two seconds), 0.6 to 1.9 ms in the call.
+- ONE picture is drawn for the first time in the ride, at ticks 67 to 73: 256 by 552 px, an ImageBitmap made 3.4 to 3.9 s after the page began (before the first step, on the card already), and no list of the rules changes its length in that picture: a picture of the screens' (the lesson's by the tick), 0 px sent. NOT NAMED to its file: no file of dist has that size, it is cut from a pack.
+- The land's own first picture is not counted by the stall rule already (src/app/frame-clock.ts `onePicture`).
+- So a picture of 483 to 1,017 ms comes by chance among pictures of 233 to 617 ms, and the plan's 0.50 s (game-plan/BALANCE-feel.md l.412) lays the Pause: 7 of 10 runs this morning; the computer's window in 2 of 4 runs at 10:1x (ticks 33 and 50); in the check's run below the iPad at tick 32, the upright phone at 33, the sideways phone at 8.
+
+THE RULING (the lead, 10:12 AM MT): no change to the plan's rule; row (d) is a CHECK of what was measured, GREEN AT BIRTH and said so; the Pause line's figure tells a real device's reading. What a real card takes: UNKNOWN.
+
+THE CHECK: `node tests/app/first-frames-measure.mjs check=1` (the measure with a judgement; code 1 where it does not hold). Of the ride's pictures up to the first at whose end a Pause stands: (1) no program is made; (2) a picture is sent to the card only where a whole second of the ride's clock turned (`sim_step_hz` by its name in src/data/settings.json); (3) none sent is as large as the measure's own LARGE (512 px a side, the measure's, no number of the game). It judges NO length. NOT RED FIRST: it was never red on the app; its first run was red by a fault of its own (it read a picture shorter than one step as the clock standing: 0 pictures judged in three windows), cured before this rev by reading the rules' `run.pause`.
+MEASURED 10:14 to 10:16 AM, alone, niced (out/work/chase/t53-first-frames-check.log): exit 0, `every window holds`: computer 20 pictures judged, 2 of them sending, both at a whole second; iPad 6 judged (Pause from tick 32); upright phone 6 (Pause from tick 33); sideways phone 2 (Pause from tick 8). WHAT IT DOES NOT HOLD: where the software card lays the Pause early, few pictures are judged (2 on the sideways phone), and it says the count; it is no proof of a real device.
+
 ## THE JOINED HEAD OF T52 (trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06): MY PROOFS, THE WAIT AFTER RIDE, THE HEALTH MARK, THE BARS (Dec 6, 2026, 8:57 to 9:49 AM MT; clock read 9:49 AM)
 
 THE TREE SAID BACK: 810cb2678973854ca7ef8126934790d49d2be636 (MEASURED, `git rev-parse 797e7172^{tree}`; fetched by its sha, checked out detached, no file changed, nothing merged into it by me; my b1fee03f is an ancestor of it). src/data/MANIFEST.json: not touched by me. NO SHA OF A CURE: no red on it is mine.
