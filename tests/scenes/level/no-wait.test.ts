@@ -246,8 +246,8 @@ describe('no wait inside a ride: the program of a shape in one colour, and the g
   // 5, 2026, 11:55 PM MT: "the ground look by a made state"). Until then it played replays/la1-1-all-seed-0.json
   // to its first ground look, and stood on that ride's fortune: on the tree of the T50 trial (the forward
   // weapons strike the way he rides, the closer view) the stored inputs play another ride, which shows no
-  // ground look in its steps (MEASURED on Dec 5 and 6, 2026: `expected null not to be null`; it stops at a
-  // hand of cards no stored input answers). Now: the stored ride's start, seed and cap row, with the first
+  // ground look in its steps (MEASURED on Dec 5 and 6, 2026: `expected null not to be null`; after its 39,365
+  // steps a hand of cards is up and its clock stands at tick 23,705). Now: the stored ride's start, seed and cap row, with the first
   // weapon of the ground looks (kinds.ts, GROUND_SHAPE_LOOKS: one that is no mutation line) carried from the
   // start, stepped by the real rules with no input. Its ground look is the rules' own, and no fortune's.
   it('the ground cap: before a ride\'s first step one pixel of the canvas stands under a filter of the engine\'s cap class that lays nothing (the cap of the picture before a cut); from the first step on it is not shown, and the ride\'s first ground look stands under no filter at all: it is shown by one picture of the scene\'s own kind, drawn by the batch', () => {
