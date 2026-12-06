@@ -10,7 +10,7 @@ import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
   EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
-  partStandStrays, resumeSim, riderDirStrays, shapeShowStrays, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
+  partStandStrays, resumeSim, riderDirStrays, shapeShowStrays, shotStrays, sweepStrays, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
@@ -306,6 +306,8 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   if (live && worldTick) for (const hazard of state.hazards) if (hazard.phase === 'spent') faults.push(`hazard ${hazard.id} (${hazard.attack}) is spent and still in the list after the clean-up`);
   // T49, Hazard.flown: a shot's way flown is a number, never under nought.
   for (const hazard of state.hazards) if (shotStrays(hazard)) faults.push(`hazard ${hazard.id} (${hazard.attack}) says a way flown of ${String(hazard.flown)}`);
+  // T52, the swept fan: its mark is the whole fan and the part that hurts on a live tick lies in it.
+  for (const hazard of state.hazards) for (const fault of sweepStrays(hazard)) faults.push(`hazard ${hazard.id} (${hazard.attack}) at the world tick ${state.clock.tick}: ${fault}`);
   // T49, Barrier.from: a barrier was raised at or before this tick and before its own end.
   for (const barrier of state.field.barriers ?? []) if (barrierStrays(barrier, state.clock.tick)) faults.push(`barrier ${barrier.id} says it was raised at tick ${String(barrier.from)}, at the world tick ${state.clock.tick}, with its end at ${barrier.until}`);
   // T49, BossFight.entryMarks: a call's marks hold a point and their ticks never run backwards. T50: and

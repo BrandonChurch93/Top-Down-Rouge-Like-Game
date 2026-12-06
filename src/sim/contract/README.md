@@ -1032,6 +1032,7 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - Nobody writes the words in this cut: the lords' builder writes them in his own rev (`src/sim/boss/lords/cards.ts`, `fanCard`), and the hash of a ride that holds such a fan moves with it there. Nothing of the swept cone rides a round before the lead's look at the clip.
 - `tests/world/marks/footprints.test.ts` l.29 (the marks' painter's) is red at tsc on a tree that holds the words without their rows, as it was built to be: this round's hand-in stands on the marks' painter's sha that rows them.
 - Held by `tests/sim/contract/mark-sweep.test.ts` (11 tests). Red first: 7 of 11 and tsc red.
+- The rule as a function: `sweepStrays(hazard)` (`src/sim/contract/marks.ts`) names what a hazard of the two words breaks: its mark's shape is a sector, the whole fan; on a live tick the shape that hurts is a sector from the fan's point between its two edges, of a half angle over nought, inside the whole fan (the angles read round the circle). In the tell the shape is not asked, and the side the part grows from is its maker's. The bed asks it of every hazard of every ride (`tests/sim/integration/bed.ts`, `stateFaults`). Held by `tests/sim/contract/mark-sweep-part.test.ts` (10 tests). Red first: 10 of 10 and tsc 1 line.
 
 ### Words of `src/contracts/world.ts` for T48: `cast`, `gates`, the kind `arenaWall`, the marks `patch` and `fuse`, the flag `leaving` (Dec 5, 2026, 7:11 AM MT; lent by the lead by name, 4:45 and 6:15 AM MT; the scene's builder's words written as sent)
 
