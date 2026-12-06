@@ -146,6 +146,49 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: J2b's O703 READ AND RUN, and joined to the seat's head (Dec 6, 2026, 12:39 PM MT)
+
+Signed J2. His sha `9338cc8b6d275ee59f8f960903a9f8636351a48c` (agent/boss-2b; his block is the next below)
+is merged into the seat's head `90bbd257` (the Lure Bolts' arc, J's 61912407 in it): the merge is
+`8129c7cf9c95bb7f61b9819f89b0fe23f9ca2da2`, clean but for this file, where both blocks are kept. This block
+rides one commit over the merge and moves no other file. `src/data/MANIFEST.json` is main's, not moved.
+
+**READ** (his two files of src, every line of the cure, against e0e9ea7c):
+- `bombardier.ts`: `rollStands` reads the bag alone (`roll.id`, `roll.liveAt`, a blast of the roll); the three
+  places that say the `end` cannot say it twice: `rest()` empties the blasts and unsets the roll after it,
+  the foot of `clocks` says it only on the tick the word turns false, and no move follows `died`. A roll
+  cut in its tell says none: the stagger's `cut` unsets the roll and clears its unlit ring.
+- `skylord.ts`: `laneLocks` is called after the lane's hazard is laid, in `startSwoop`, in `startCross` for
+  the first lane, and inside the way-out branch where the second lane's fill starts.
+- Both send through J's `sayKeyedBeat` alone; no `ctx.emit`, no body, no number typed (by search).
+- ONE THING NOT HELD BY A TEST, STATED by reading: `rollStands` is false for a new roll in its tell while a
+  ring of the roll before it still stood; the old roll's `end` would then never be said. It cannot happen
+  on the kit as it is (the burst stands one tick: his probe, 618 to 619), and no signature lays a second
+  roll over a standing burst (by reading, not searched whole).
+
+**MEASURED BY J2**
+
+| Head | Command | Clock (MT, Dec 6) | Result |
+| --- | --- | --- | --- |
+| 9338cc8b, the review tree | `npx tsc --noEmit` | 12:30 PM | exit 0 |
+| 9338cc8b | his two new files | 12:30 PM | 2 files, 39 passed, 0 failed |
+| 9338cc8b, the two cures set aside by my hand (the two files of e0e9ea7c), restored | the same two files | 12:31 PM | RED AGAIN: 17 failed, 22 passed of 39 (his: 15 and 2) |
+| 8129c7cf (the merge) | `npx tsc --noEmit` | 12:31 PM | exit 0 |
+| 8129c7cf | `nice -n 10 npx vitest run tests/sim/boss`, alone | 12:31:44 to 12:38:20 PM, 394.04 s | EXIT 0: 269 files, 267 passed, 2 skipped; 4,552 passed, 0 failed, 23 skipped, 12 todo |
+
+NOT RUN BY J2: `npm run replay` (his: 14 of 14 on his sha, STATED by him; not run again on the merge, where
+the Lure Bolts' code and J's fold lie beside his, neither handed to any body of a stored ride), the quick
+list, `npm run build`, the whole `npm test`. Free disk 3.66 GB.
+
+**HIS PICKS, J2's WORD**: all six TAKEN as built. Pick 4 (the second lane's `lock` on the tick its own fill
+starts) bends my bound (b) and I take the bend: the cue's row cuts at "each lane of S4", and two locks on
+one tick would be one cut. The lead may turn it; the undo is one line.
+
+**WHAT THE CURE DOES NOT DO, said plainly** (his finding (b), below; STATED from his reading of
+`src/sound/loops.ts` and `count.ts`, not heard): the Queen's buzz (B137) is still never cut. The data
+starts it at the `tell` and ends it at the `lock` of the same lane, and both fall on one tick, the `lock`
+first. The role now says the beat the data asks for; the pairing is the sound's owner's row.
+
 ## J2b: FOR T53: the Fuse Roll says its `end`, the Swoop and each lane of the Cross Swoop their `lock`, where the data keys them (O703; Dec 6, 2026, 12:27 PM MT)
 
 Signed J2b. The lead's standing order of 9:29 AM MT (the first open row of the mapper's list), named to him
