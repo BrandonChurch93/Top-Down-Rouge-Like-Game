@@ -116,8 +116,8 @@ ON MY OWN TREE (field_zoom_start 1), /tmp/g109.log:
 - Warlord, LA1.8 fight 0, sideways, seed 20261202: tell steps 54, whole inside 54, share 100.0 %; worst: none lies out; not killed in 72000 steps (the cap 72000)
 
 WHAT THE MEASURE SAYS, each line read from the prints above:
-1. THE CLOSER VIEW REACHES NO TELL OF A BOSS. Over the trial's head, of every step of a tell counted (22 lines
-   of the print), the count "of them under a closer view" is 0 on each: the view shown was never narrower
+1. THE CLOSER VIEW REACHES NO TELL OF A BOSS. Over the trial's head, of every step of a tell counted (the 20
+   lines of the print that came to a fight), the count "of them under a closer view" is 0 on each: the view shown was never narrower
    than the window itself on a step of a boss's tell. The zoom on those steps was 1.000 on the upright phone
    and 1.250 on the sideways phone on every line, with the start at 0.75 and with the start at 1 alike. So
    the shares are those of the ring's view, not of the closer start; the two tables differ as two rides differ
