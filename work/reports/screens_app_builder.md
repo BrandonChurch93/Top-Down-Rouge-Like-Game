@@ -1,3 +1,62 @@
+## T50 TO THE CUT: THE RIDE'S PICTURES AT THE PRESS (c), THE LEVEL AFTER AT THE FIRST STEP (a), THE MARK THAT THE PRESS WAS TAKEN, NO PAUSE FROM A STALL UNDER A HAND (the lead's orders of Dec 5, 8:37, 8:39, 9:05, 9:10, 9:14 and 10:08 PM MT). Written 11:25 PM MT, Dec 5, 2026 (clock read).
+
+src/data/MANIFEST.json MOVES ONLY AS MAIN'S AND THE DATA'S MERGES DO (main 054cb0ea merged here at 25ac052b; DV68 under it); no line of mine touches it. No file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit/ moves: no sha owed to the sheets' painter.
+
+HAND-IN: agent/screens-t50, the commit of this report (its full sha is in the mail), over e9775d4068926b4f1f13e29776fe9b14c6b19197 (the page check's net case alone) over 25ac052bb2e69f044eadf74d97a90145241285f2, the last sha that moves src: the merge of main 054cb0eab64119687111e5304adfd9751b198574 into 08417481f82cfb120f04575a9164b76f1f77a81d. Never rebased, never forced.
+
+RED FIRST, said before the rest:
+- TWO FILES ARE RED ON THIS HEAD AND NOT BY A LINE OF MINE, as on 576333c4 and 90fbf149: tests/ui/ride-list.test.ts (4 tests) and tests/ui/words-made.test.ts (4 tests), every one at "is of this tree's data": the stored rides are of an older data set (DV65 and after; DV70 moves it again). Recorded anew ONCE on the T50 trial by the captures builder (the lead's standing rule); no edit of mine.
+- THE WHOLE PAGE CHECK WAS RED ON 25ac052b BY MY ROW (a): 709 PASS, 6 FAIL, all six in the case `net`: "(1) from the cut on the page asks the site for nothing: 7 asks: assets/la1/la1-6.webp, ..." in the four windows, and "the Text size changed to 125 in the Settings over Pause with the net cut: ... and none other" in wide and ipad (the same seven files counted). CAUSE, READ: the case cut the net after the press and BEFORE the ride's first step; since 002da184 the level after is fetched at that step (the ruling), so its seven files were asked for after the cut. THE CHECK is cured, not the app: e9775d40, tests/app/page-check.mjs alone: the case takes the first step with the net there, holds that every file asked at it is of a land's pack, waits for them, then cuts. MEASURED after it, alone, on the same build: `node tests/app/page-check.mjs only=net` 40 PASS, 0 FAIL (11:18 to 11:25 PM). THE WHOLE PAGE CHECK WAS NOT RUN AGAIN on e9775d40; the other 709 lines are of 25ac052b, whose src and build are the same.
+- WHAT THE RED RUN SHOWED OF THE GAME, and what it did not: with the net gone between the press and the first step the ride went on in all four windows (a level earned at 603 steps, the hand laid, a card picked, Pause and Settings pressed, page faults 0). NOT MEASURED: what the level after looks like when its files fetched ahead did not come and the net is still gone at its door. The cured case names this as not held.
+- A SLIP OF MINE IN TWO MAILS: the mails stamped "10:59 PM" (to the contract builder) and "11:00 PM" (to the lead) were written without a read of the clock; the true time was near 10:57 to 10:58 PM.
+- A CHAIN OF MINE WAS STOPPED BY ME AND THROWN AWAY, no red: 10:26 to 10:31 PM on 08417481. I saw that main stood at 054cb0ea (named in the lead's mails of 10:01 and 10:23 PM) and that my branch held bb9f84f1 alone; I merged it and began the chain anew on the merge, alone, at 10:32 PM. Nothing of the stopped chain is counted below.
+- THE BAR'S RED ON THE PAGE IS NOT MEASURED. The page's case `only=taken` was begun on the red tree (441e4d8b: the test of the module that did not exist yet, and so no build) against 002da184's build; it did not end in 16 minutes (a press whose files are held never draws there) and I stopped it. The red that IS measured: tests/ui/press-taken.test.ts fails whole on 002da184's src (the module does not exist), and tsc and the build with it.
+- A FAULT OF MINE IN 576333c4 (the report of ROW B, handed in 9:50 PM): that commit wrote the file with the ROW B section ALONE and left every older section out. They stand again from the merge 25ac052b on, from 576333c4's parent and from main, no word of them changed.
+- tests/ui/binders/results-line-row.test.ts l.217 is said red by the weapons builder on his agent/weapons-aim-proof c6b6d5ce (his aim rule moves the stored ride it plays). NOT on this tree, NOT measured by me on his; cured when the captures builder records the rides anew on the T50 trial (the lead's standing rule), no edit of mine.
+
+THE LINE on agent/screens-t50 after 576333c4 (ROW B, taken 10:01 PM):
+1. 0a259d66: RED (c). MEASURED on 61d73e8f's src: tests/app/ride-at-press.test.ts 11 failed of 11; page `only=press` 2 FAIL, 1 PASS (0 single pictures asked beside the land, 42 after it).
+2. 60641ef3: the cure (c). src/app/core.ts `wantedStart()`, src/app/ride-list.ts `startPictures(start)`, src/app/game.ts `asksLand` asks the ride's list beside the land and the layouts. 11 of 11; `only=press` 3 PASS (42 beside, 0 after).
+3. 936b2556: RED (a). tests/app/world-ahead.test.ts on made-up doors. MEASURED on 60641ef3's src: 16 failed of 16.
+4. 002da184: the cure (a). src/app/world.ts: `begin` no longer tells the door at the land's answer; `stepped()` tells it once a beginning of a level, at the first step; src/app/game.ts tells every step. 16 of 16. The page's own witness joined `only=press`: on 60641ef3's build 8 files of the land's pack were asked for before the ride's first step and 0 after (FAIL); on this src 1 before and 7 after (PASS).
+5. 441e4d8b: RED, the mark that the press was taken (see RED FIRST for what of it is measured).
+6. 8185b9e6: the cure. src/ui/press-taken.ts (new), src/app/core.ts (`acting`, `onLandAsk(level, control)`), src/app/game.ts (the mark laid from the first picture after the press until the field stands; `window.game.taken()`, `window.game.drawNow()`), src/app/world.ts (`landParts`), src/app/forms.ts (`tally`), src/ui/compose.ts (`grooveHigh` exported). MEASURED: the test and three beside it 122 of 122; `only=taken` 30 PASS, 0 FAIL in the four windows and live.
+7. f9459bd6: RED, the stall under a hand. MEASURED on 8185b9e6's src: tests/app/stall-under-hand.test.ts 1 failed of 4 (the ride was told focusLost once under the hand).
+8. 08417481: the cure, src/app/core.ts `frame` and `standsUnder`. 4 of 4; with away and frame-clock 19 of 19.
+9. 25ac052b: the merge of main 054cb0ea (one conflict, this file: both kept).
+10. e9775d40: the page check's net case takes the ride's first step before the cut (tests/app/page-check.mjs alone; see RED FIRST).
+11. this report.
+
+WHAT IT HOLDS:
+- (c) THE ICONS ARE ASKED AT THE PRESS BESIDE THE LAND: the ride's own single pictures (the rider's start as the profile holds it) are asked for in the same turn as the land's pack and the layouts, not after the land's answer.
+- (a) THE LEVEL AFTER IS FETCHED AHEAD AT THE RIDE'S FIRST STEP, not at the land's answer: one call moved in src/app/world.ts and one line in src/app/game.ts.
+- THE MARK THAT THE PRESS WAS TAKEN: from the first picture after RIDE is pressed on the Title until the field stands, RIDE is drawn in the kit's pressed state (styles.json states.pressed) and under it the kit's groove (bar.groove.track) with the gold fill (bar.fill.gold) shows the share of files come: the layouts, the land, the ride's pictures. No new screen, no new form, no word. The share never goes backward (held by the test and by the page check on the page's own pictures). `takenBox(file: LayoutFile, control: string)` is exported for the sheets builder, who was named 08417481 at 10:30 PM for the sheet in the four windows.
+- STAND-IN, registered as `app.land-parts` in `window.game.standIns()`: the land counts as ONE part until the door of the lands names its files (`WorldDoor.coming?(level)`); with the land held the bar stands near 7% in the driven windows and jumps when the land answers. Asked of the sheets builder; no edit of the app is needed when it comes.
+- NO PAUSE FROM A STALL UNDER A HAND: a frame over the stall while the run stands under a hand, a chest, the revive prompt, or after the ride, tells the ride nothing; in a running field it pauses as built; the page out of sight pauses as built. RIDDEN in the test: the hand, the ended ride, the running field, the page out of sight. NOT RIDDEN: a chest and the revive prompt (the same one field of the contract, `run.overlay`).
+
+PICKS (each marked in the code):
+(1) The marked press is the Title's RIDE alone (src/ui/press-taken.ts `MARKED`).
+(2) The bar is as wide as RIDE, as high as the family's groove, one groove under RIDE's foot (`takenBox`); the ruling gives no measure.
+(3) A window turned to another family while the mark stands ends the mark (src/app/game.ts).
+(4) ASK, MARKED: the text plan holds no word for this wait, so a bar alone (the ruling's own way out).
+(5) The stall: what counts as "under a hand" is `run.overlay !== null` or the run's phase victory, defeat or ended; a Pause that stands and a freeze are not (src/app/core.ts `standsUnder`; game-plan/BALANCE-feel.md l.412, l.536).
+(6) The level after is told once a beginning of a level, at the first step after the land answered; a level begun again tells again (src/app/world.ts `stepped`).
+
+MEASURED ON 25ac052b (one chain, ALONE, niced, 10:32 PM to 11:17 PM MT; beside it only file writing, mails and reads of under a second):
+- `npx tsc --noEmit`: exit 0.
+- the narrow list `npx vitest run tests/ui tests/app`: 245 files, 2 failed, 243 passed; 3,246 tests, 8 failed (the stored rides' two files above), 3,236 passed, 2 expected fail (G3's `it.fails` in tests/ui/binders/results-figures.test.ts l.211 and tests/ui/warning-names.test.ts l.196), 0 skipped; 634.53 s.
+- `npm run build`: exit 0; paths not relative 0, outside addresses 0.
+- `npm run hostcheck -- --no-build`: PASS; the largest committed file 4.47 MiB.
+- THE WHOLE PAGE CHECK `node tests/app/page-check.mjs` (10:43 to 11:17 PM): 709 PASS, 6 FAIL (the `net` case, above); its cases of this stretch on that run: `press` 4 PASS, `taken` 30 PASS, 0 FAIL in either.
+- after the chain, alone, on e9775d40 (the check's file alone moved; src and dist as measured): `only=net` 40 PASS, 0 FAIL. tsc, the narrow list, the build and hostcheck were NOT run again on e9775d40: it moves no file they read.
+NOT MEASURED: the whole `npm test` (tests/sim, tests/data and the rest outside my two folders); the bar's red on the page (above); a chest and the revive prompt under a stall; the mark on a real phone.
+Free disk: 4.7 G of 25 G (MEASURED `df -h /home/user`, 11:25 PM).
+
+HELD FROM EARLIER HAND-INS, named again: G2's CARRY lines are G2's; the stand-in `ui.chest-lines` is reworded at the cut that holds G2's 310d0a47; the field `ui.chestShow` comes with ROW C; the review door marks the data's value "(today)" by itself (my mail of 10:04 PM; nothing built on the door until addendum 035 is read).
+
+NOT DONE, RIDES T51 by the lead's word of 10:08 PM: the kit in two parts; the chest's show (ROW C, on the cards builder's 457a3729 once he mails it green); the sideways card and ROW D; O1687; the marker's foot at the closer view; the warning plate; the sideways Title's line; the wallet line; O1130 H7; the door's words on a plate (the lead's finding (3) of 10:01 PM, a still first); the page in a frame of another origin with storage refused (my pick of 10:27 PM, taken 10:30 PM); the five display doors of the contract's 6243fdc5 called from Settings (owed to the contract builder: the sha and the place).
+OWED BY OTHERS: the data's row for the stick's strength at rest (the pipelines builder waits for the addendum's line; my pick of its form: a share, `touch_stick_rest_strength` 0.5); the lands' count of files (the sheets builder).
+
 ## T50, ROW B: THE STICK DRAWN (LR338; the lead's order of Dec 5, 8:26 PM MT, his picks (1) to (6) ALL YES of 8:48 PM, his ruling of 8:56 PM on the fixed stick at rest, DV68 by his word of 9:05 PM). Written 9:50 PM MT, Dec 5, 2026 (clock read before writing).
 
 src/data/MANIFEST.json MOVES ONLY AS THE DATA'S MERGES DO (DV65, DV66 under c0b922f1; DV67 and DV68 1b148cc3d0454cf7fb19375933fe4a15291c76f5 merged here at 55df0e72); no line of mine touches it. No layout, kit part or style moves: no sha owed to the sheets' painter.
