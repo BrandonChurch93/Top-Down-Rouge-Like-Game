@@ -13,12 +13,12 @@
 //      its box at the file's Text size, and over no other thing drawn: not the head's parts, not a plate, a tab,
 //      the list or a button. No button moves for it and nothing that was drawn is lost.
 import '../fit/limit-files';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { bind, screens } from '../../../src/ui/binders/pause';
 import { each, named } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
-import { lineCount } from '../../../src/ui/own-words';
+import { lineCount, widths } from '../../../src/ui/own-words';
 import { sizeAt } from '../../../src/ui/text-size';
 import { words } from '../../../src/ui/words';
 import { makeCore } from '../../app/helpers';
@@ -75,6 +75,8 @@ describe('PAUSE SAYS WHY when the game paused itself', () => {
   const state = core.state()!;
   const ui = core.ui();
   const files = screens.flatMap((screen) => carried(screen).map((of) => ({ screen, of })));
+  // The table of the faces' widths, by which the binder and this test count the lines.
+  beforeAll(async () => { await widths(); }, G2_READS_FILES_MS);
 
   it('ABSENT on a player\'s pause: no element says the key, with the fact absent and with it null', () => {
     expect(files.length).toBeGreaterThan(0);
@@ -120,8 +122,10 @@ describe('PAUSE SAYS WHY when the game paused itself', () => {
       else if (line.el.lines !== undefined && takes > line.el.lines) faults.push(`${at(of)}: ${takes} lines where the element allows ${line.el.lines}`);
       // Over nothing else that is drawn: every drawn thing that meets it holds it whole (the field, the dim, the panel) or is its own.
       const hidden = new Set([...each(elements)].filter((el) => el.hidden === true).flatMap((el) => [...each([el])]));
+      // (What is drawn before the panel lies under it: the field and its dim.)
+      const front = elements.slice(elements.indexOf(panel.el));
       for (const other of all) {
-        if (other.el === line.el || hidden.has(other.el) || other.top.pin !== undefined) continue;
+        if (other.el === line.el || hidden.has(other.el) || other.top.pin !== undefined || !front.includes(other.top)) continue;
         if (laps(other.box, line.box) && !holds(other.box, line.box)) faults.push(`${at(of)}: the line ${JSON.stringify(line.box)} lies over ${other.el.name} ${JSON.stringify(other.box)}`);
       }
       // No button moves; nothing that was drawn is lost.
