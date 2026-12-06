@@ -232,10 +232,23 @@ function arrivalsCap(state: State, ctx: Ctx): number {
   return Math.min(ordinaryCap(state), state.meta.capRow.event - promised(state)) - promisedBirths(state, ctx);
 }
 
-/** The rider's heading: where he rides, or where he faces when he stands still. */
+/**
+ * The rider's heading: where he rides, or the way forward when he stands still (BALANCE.md l.338, "the 120
+ * degree arc ahead of where the knight is riding"; GAME-PLAN-systems.md l.92, "Facing is the last direction
+ * ridden; he keeps it while standing still"; addendum 036, rule 6: rider.dir, the contract's word).
+ * PICK (addendum 036, rule 6 names the reader and leaves the reading to its owner; the lead took this one on
+ * Dec 5, 2026, 10:57 PM MT): a rider who moves gives his velocity as before; one who stands gives the way
+ * forward: rider.dir, or the told side, level, while a side is told (rider.faceTold; addendum 036, rule 5).
+ * To undo: the last lines back to `state.rider.facing > 0 ? 0 : Math.PI`.
+ * The way forward here is a stand-in on my side (the director never imports the enemies' folder, so it is
+ * the director's own): addendum 036 says the contract's builder lays one function of it for every reader
+ * in T51; when it stands these lines read the contract's.
+ */
 function heading(state: State): number {
-  const v = state.rider.vel;
-  return v.x !== 0 || v.y !== 0 ? atan2(v.y, v.x) : state.rider.facing > 0 ? 0 : Math.PI;
+  const rider = state.rider;
+  if (rider.vel.x !== 0 || rider.vel.y !== 0) return atan2(rider.vel.y, rider.vel.x);
+  if (rider.faceTold !== undefined) return rider.faceTold > 0 ? 0 : Math.PI;
+  return atan2(rider.dir.y, rider.dir.x);
 }
 
 /**

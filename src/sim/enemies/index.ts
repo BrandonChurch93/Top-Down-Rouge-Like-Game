@@ -1095,11 +1095,30 @@ function guardHalfOf(state: State, ctx: Ctx, def: BodyDef): number {
   return state.meta.level.level >= ctx.data.number('tier2_from_level') ? def.guardHalfTough : def.guardHalf;
 }
 
-/** The rider's line: his heading, or his facing when he stands still. */
+/**
+ * The rider's line: his heading, or the way forward when he stands still (ENEMIES-behaviours.md l.125, "With
+ * the rider still, use its last facing to pick sides"; GAME-PLAN-systems.md l.92, "Facing is the last
+ * direction ridden; he keeps it while standing still"; addendum 036, rule 6: a rule outside the weapons that
+ * reads the facing where the plan's words mean it reads the way forward, rider.dir, the contract's word).
+ * PICK (addendum 036, rule 6 names the reader and leaves the reading to its owner; the lead took this one on
+ * Dec 5, 2026, 10:57 PM MT): a rider who moves gives his velocity as before; one who stands gives the way
+ * forward, wayForward below. To undo: the last term back to `{ x: rider.facing, y: 0 }`.
+ */
 function riderLine(state: State): Vec {
   const rider = state.rider;
   const speed = hypot(rider.vel.x, rider.vel.y);
-  return speed > 0 ? { x: rider.vel.x / speed, y: rider.vel.y / speed } : { x: rider.facing, y: 0 };
+  return speed > 0 ? { x: rider.vel.x / speed, y: rider.vel.y / speed } : wayForward(state);
+}
+
+/**
+ * The way forward of the rider (addendum 036, rule 5): rider.dir, the last direction he rode, or the told
+ * side, level, while a side is told (rider.faceTold; the option of GAME-PLAN-systems.md l.93).
+ * A stand-in on my side: addendum 036 says the contract's builder lays one function of the way forward for
+ * every reader in T51; when it stands this one goes and its one caller reads the contract's.
+ */
+function wayForward(state: State): Vec {
+  const rider = state.rider;
+  return rider.faceTold !== undefined ? { x: rider.faceTold, y: 0 } : rider.dir;
 }
 
 /** Where a body in pursuit heads. */
