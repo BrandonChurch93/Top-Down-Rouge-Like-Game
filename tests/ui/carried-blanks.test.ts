@@ -16,6 +16,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import carry from '../../src/ui/layouts/CARRY.json';
+import manifest from '../../src/ui/layouts/MANIFEST.json';
 import * as carryTool from '../../src/ui/carry-layouts.mjs';
 import { SOURCE, momentOf, sourceOf } from '../../src/ui/carry-screen.mjs';
 import { levels } from '../../src/data/index';
@@ -116,6 +117,12 @@ describe('a value the carry lays (CARRY.json `fills`)', () => {
       // A copy for every family and every Text size.
       expect(copiesOf(screen, moment).length, `${screen}/${moment}`).toBe(carry.families.length * carry.textSizes.length);
     }
+  });
+
+  it('is named by file: MANIFEST.json names each copy that holds a laid value `filled`, and no other', () => {
+    const told = Object.entries((manifest as unknown as { files: Record<string, { filled?: true }> }).files).filter(([, f]) => f.filled === true).map(([name]) => name);
+    expect(told.sort()).toEqual([...new Set(named.flatMap(([screen, moment]) => copiesOf(screen, moment)))].sort());
+    expect(told.length).toBeGreaterThan(0);
   });
 
   it('is laid once: a file that gives the value is carried as it stands, and a file of a moment with no fill is carried as it stands', () => {
