@@ -341,6 +341,20 @@ export interface DrawItem {
    */
   gates: readonly RingGate[] | undefined;
   /**
+   * kind arenaWall alone (src/contracts/world.ts, WorldItem.solids; wall-solids.ts): the solids of the map
+   * that keep their place and reach the band of the wall, each the five numbers of its own item, in the
+   * field's order. Undefined where none reaches and on every other kind. The scene's own list, used again
+   * from picture to picture: a reader reads it and never keeps or writes it.
+   */
+  solids: readonly { readonly x: number; readonly y: number; readonly size: number; readonly x2: number; readonly y2: number }[] | undefined;
+  /**
+   * kinds hazard and warning, on an item listed for a hazard of the state (src/contracts/world.ts,
+   * WorldItem.seen; src/sim/contract/types.ts, Hazard.seen): 'spent' from the tick the hazard's own word
+   * says 'spent' (seenSpent) to the end of its strike: the strike is shown still and hurts no more.
+   * Undefined on a hazard that hurts or can hurt still and on every other kind; never 'hurting'.
+   */
+  seen: 'spent' | undefined;
+  /**
    * kind shot (shot-flights.ts; the effects' painter's ask by the mapper's row O1398): the bow's mouth, the
    * place the scene first saw the missile leave from, in L. With it `angle` says the missile's way (in
    * radians as a sector's `dir`; the way of its last step where it stands for a tick) and `flown` the
@@ -452,7 +466,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
   };
 }
 
