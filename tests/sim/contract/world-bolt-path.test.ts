@@ -8,7 +8,8 @@
 // THE NAME (1:13 PM MT, a fault of mine found by tsc before any hand-in): the word was first typed `path`,
 // the scene builder's name. That name is already read off the type as another list: the fox's dust trail
 // (src/world/marks/trail.ts: `path`, the places { x, y } the Runner will stand on), and two of the trail's
-// tests stopped compiling. So the bolt's word has a name of its own, and `path` stays untyped as it was.
+// tests stopped compiling. So the bolt's word has a name of its own. The trail's `path` is typed as the
+// trail reads it by the row behind this one (tests/sim/contract/world-trail-path.test.ts).
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -123,11 +124,12 @@ describe('WorldItem.boltPath: the middle line of a bolt of several pieces', () =
     ]) expect(said, bound).toContain(bound);
   });
 
-  it('the name is the bolt\'s own: the seam types no `path`, the name the fox\'s trail reads as a list of places, and no painter or scene reads the bolt\'s word off the type', () => {
+  it('the name is the bolt\'s own: `path` is the fox\'s trail\'s word, a list of places and no list of numbers, and no painter or scene reads the bolt\'s word off the type', () => {
     const seam = fs.readFileSync(path.join(ROOT, 'src/contracts/world.ts'), 'utf8');
     const typed = (name: string): number => seam.split('\n').filter((line) => line.trimStart().startsWith(`readonly ${name}?:`)).length;
     expect(typed(WORD), `lines that type ${WORD}`).toBe([WORD].length);
-    expect(typed(TAKEN), `lines that type ${TAKEN}`).toBe(0);
+    const lines = (name: string): string[] => seam.split('\n').filter((line) => line.trimStart().startsWith(`readonly ${name}?:`));
+    expect(lines(TAKEN).map((line) => line.includes('readonly number[]')), `the lines that type ${TAKEN}, each: a list of numbers?`).toEqual([false]);
     const offType = `{ ${WORD}?: unknown }`;
     const readers: string[] = [];
     const walk = (dir: string): void => {
