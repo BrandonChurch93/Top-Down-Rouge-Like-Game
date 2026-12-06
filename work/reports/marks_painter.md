@@ -4,6 +4,21 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 43 RULED: it rides the soft edge's ONE sha (Dec 6, 2026, 1:54 AM MT)
+
+The lead, 1:53 AM MT Dec 6: "MARKS 43 LOOKED AT ... with the cure the side line is 2 px again on both sides and
+stops at the wall's face; as built it stood 4 px. YES: d6be2b86 rides the soft edge's ONE sha, as you asked, for
+the next round; the round on trial tonight takes nothing more of yours." And one thing he saw that I had not
+named as a thing to keep: "in all three cells the lane's dark rim and pale line run on UNDER the wall's own shade
+for 24 px ...; that is right for a mark on the ground under a wall's face, keep it." KEPT: nothing of the cure
+moves it (the cut is the scene's box at the wall's face; the shade is the floor's, laid over).
+
+- The ONE sha is cut on `agent/world-marks-weight` (it holds the soft edge 959a69ec and the weight cure d6be2b86).
+- STATED, the order I hold to (the lead, 1:03 AM): T50's landing is mailed, that main is merged in, THEN the whole
+  run alone on the union. MEASURED at 1:53 AM: origin/main is still 054cb0ea (T49), origin/trial/t50 b3531f06;
+  no whole run is started, and none has been run on any soft or weight sha.
+- NOT RUN since d6be2b86: anything (only this report moved).
+
 ## MARKS 43 (A CUT LANE'S LINE KEEPS ITS WEIGHT; a row for T51, red first, a sheet first): found by the scene's builder (Dec 6, 2026, 1:31 AM MT)
 
 The scene's builder, 1:00 AM MT Dec 6 (low, no answer owed): "ONE THING OF YOURS TO JUDGE ...: on the ground's
