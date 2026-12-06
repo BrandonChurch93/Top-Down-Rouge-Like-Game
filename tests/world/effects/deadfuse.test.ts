@@ -123,14 +123,17 @@ describe('the Dead Fuse\'s pop: what it is and how long it lives', () => {
     }
   });
 
-  it('the soft puff is the file the script wrote of the keg\'s older puff (assets-src/fx-keg/soft.py, no take): the same box, so it is laid as the older one is', () => {
+  it('the soft puff is the file the script wrote of the keg\'s older puff (assets-src/fx-keg/soft.py, no take): the pack cuts it to its paint, a little inside the older puff\'s box, at the same pixels a L', () => {
     const sha = (file: string): string => createHash('sha256').update(readFileSync(join(ROOT, 'assets-src', 'fx-keg', file))).digest('hex');
     expect(DEAD_FUSE_PUFF_SOFT).toBe('fx-keg/puff-soft');
     expect(sha(soft.file)).toBe(soft.sha256);
     expect(sha(soft.from)).toBe(soft.fromSha256);
     expect(soft.coloursMoved).toBe(0);
     expect(soft.pixelsWhoseAlphaFell).toBeGreaterThan(0);
-    expect([SOFT.wPx, SOFT.hPx, SOFT.wL, SOFT.hL, SOFT.ax, SOFT.ay]).toEqual([PUFF.wPx, PUFF.hPx, PUFF.wL, PUFF.hL, PUFF.ax, PUFF.ay]);
+    for (const [mine, older] of [[SOFT.wPx, PUFF.wPx], [SOFT.hPx, PUFF.hPx]] as const) { expect(mine).toBeLessThanOrEqual(older); expect(mine).toBeGreaterThan(older * 0.95); }
+    expect((SOFT.wL / SOFT.wPx) / (PUFF.wL / PUFF.wPx)).toBeCloseTo(1, 2);
+    expect((SOFT.hL / SOFT.hPx) / (PUFF.hL / PUFF.hPx)).toBeCloseTo(1, 2);
+    expect([SOFT.ax, SOFT.ay]).toEqual([PUFF.ax, PUFF.ay]);
   });
 });
 
@@ -316,7 +319,14 @@ describe('S2, the smoke, on the smoke look: the lead\'s three changes of Dec 6, 
       expect(puffs(ago).map((p) => p.frame)).toEqual(Array(2 * DEAD_FUSE.puffs).fill(DEAD_FUSE_PUFF_SOFT));
       const before = lay(SMOKE, ago, {}, land1Before).pics;
       expect(before.map((p) => p.frame)).toEqual(Array(2 * DEAD_FUSE.puffs).fill(DEAD_FUSE_PUFF));
-      expect(before.map((p) => ({ ...p, frame: '' }))).toEqual(puffs(ago).map((p) => ({ ...p, frame: '' })));
+      // the same places, turns and strengths; the soft one laid narrower by its own cut, so a pixel of it is as large as a pixel of the older puff
+      const bare = (p: Pic): Pic => ({ ...p, frame: '', sx: 0, sy: 0 });
+      expect(before.map(bare)).toEqual(puffs(ago).map(bare));
+      puffs(ago).forEach((p, i) => {
+        expect(p.sx / before[i]!.sx).toBeCloseTo(SOFT.wL / PUFF.wL, 12);
+        expect(p.sy / p.sx).toBeCloseTo(SOFT.hL / SOFT.wL, 12);
+        expect(before[i]!.sy / before[i]!.sx).toBeCloseTo(PUFF.hL / PUFF.wL, 12);
+      });
       expect(lay(GROUND, ago).pics).toEqual([]);
     }
     expect(DEAD_FUSE.puffs).toBe(5);
@@ -408,7 +418,7 @@ describe('S2, the smoke, on the smoke look: the lead\'s three changes of Dec 6, 
       expect(sizes[0]).toBeCloseTo(DEAD_FUSE.puffLeast, 12);
       expect(sizes[sizes.length - 1]).toBeCloseTo(DEAD_FUSE.puffMost, 12);
       for (let i = 1; i < sizes.length; i++) expect(sizes[i]! - sizes[i - 1]!).toBeGreaterThan(0.05);
-      const drawn = firstsOf(lay(SMOKE, STRIKE, { id }).pics).map((p) => Math.abs(p.sx) / (R * DEAD_FUSE.puffSize * DEAD_FUSE.puffWide)).sort((a, b) => a - b);
+      const drawn = firstsOf(lay(SMOKE, STRIKE, { id }, land1Before).pics).map((p) => Math.abs(p.sx) / (R * DEAD_FUSE.puffSize * DEAD_FUSE.puffWide)).sort((a, b) => a - b);
       drawn.forEach((s, i) => expect(s).toBeCloseTo(sizes[i]!, 12));
     }
     // the ruling of 8:14 AM MT: the older puff is laid as WIDE as the young one was (the width one named pick, 1.0), its height by its own shape

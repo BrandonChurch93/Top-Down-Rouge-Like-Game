@@ -1,5 +1,41 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 10:17 AM MT: THE DEAD FUSE, ALL THREE CURES BUILT (the lead's ruling of 9:58 AM MT), red first; one frame more for land 1's pack, NOT PACKED (the sheets builder's pen)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 10:17 AM MT (clock read 10:17 AM). Start 2:32 AM MT, Dec 3; 4,785 working minutes at 10:17 AM. Takes: 36 made in all (STATED from my own notes), none new: the frame is a script's.
+
+THE RULING (9:58 AM): "ALL THREE cures together (the rim feathered; each puff drawn twice and turning from under the flash; the grit as specks): YES, built once, red first, T53 ... (ii): one frame more in land 1's pack, the keg untouched, AFTER the sheets builder's count ... it joins T53's pack commit, his pen".
+
+WHAT IS BUILT (`src/world/effects/deadfuse.ts`, `tests/world/effects/deadfuse.test.ts`, 27 clauses):
+- THE RIM FEATHERED: a new frame `fx-keg/puff-soft` (`assets-src/fx-keg/smoke/puff-soft.png`, 1481x1596, 1,367,379 B, sha256 58ba14ebb63b41681a3569858949aded296678d801108c8be424f587be5fe009), made by `assets-src/fx-keg/soft.py` from the keg's older puff, NO TAKE: the alpha rises smoothly from 0 at the picture's edge to whole at 12 px of the pack in (88.42 px of the file); no colour moved; the alpha of 669,307 of 1,520,406 painted pixels fell, none rose (MEASURED by the script, `smoke/soft.json`). The keg's own frames are untouched. `part.json` names 20 frames (19 before).
+- PICK: UNTIL THE PACK HOLDS THE NEW FRAME the pop lays the older puff (`fx-keg/puff-2`) in the same places, turns and strengths, so no head goes without smoke; where a pack holds neither (lands 2 to 8) the flash and the specks alone, as ruled at 4:37 AM.
+- PICK: the pack cuts a frame to its paint and the feathered puff's paint ends inside the older one's (MEASURED on a working pack: 197x213 px against 201x217): the soft puff is laid narrower by that share, so a pixel of it is as large as a pixel of the older puff and the smoke is the size the sheet showed.
+- EACH PUFF TWICE AND TURNING, FROM UNDER THE FLASH: nothing of the smoke on the tick the pop goes off, the peak after a third of the strike (`puffRises`: 2 of its 6 ticks, as on the sheet); each of the five puffs laid twice, the second under the first: a quarter of the strike behind it (`puffLate`), 1.35 times as large (`puffLarger`), a quarter turn off and turning the other way; each turns half a radian over the pop's life (`puffSpin`); the first's share of the pair falls from 0.75 to 0.3 over the recovery (`puffCoreFrom`, `puffCoreTo`). The pair together is never stronger than the one puff was: the ruled 0.6 stands as the most (`first + second·(1 − first) = whole`, held by a clause on every tick and count).
+- THE GRIT AS SPECKS: three to five a pop by the pop's own count (`specksLeast`, `specksMost`), the code's own solid discs in one dark earth (`speckColour`), from the tick after the flash is born; each on its own way between two puffs, small (0.02 of the radius, to 1.4 times that), drawn out along its way while it flies and round where it lies; it flies through the strike, never past the radius. THE FADE RULE OF 8:37 AM STANDS (the grit fades with the smoke; `gritMeets`). No picture of grit is laid any more: the frames `fx-keg/grit` and the dashed streak are named by no line of the painter (`DEAD_FUSE_GRIT`, `DEAD_FUSE_CUT` are gone; tsc 0 says nothing else named them).
+- PICK: the trial's steps of ticks are said as SHARES OF THE STRIKE, read by name from the card (ENEMIES-behaviours.md l.305), so a longer strike keeps the look; no tick is typed.
+- UNCHANGED: the flash; the order (flash and specks on the ground look under the bodies, smoke over them); the width 1.0; the sizes 0.7 to 1.1; the uneven angles; Effect brightness and the player's flashing.
+
+MEASURED on this head (10:10 to 10:17 AM):
+- RED FIRST: 1abc84808 holds the clauses and the frame; `tests/world/effects/deadfuse.test.ts` there: 20 failed, 7 passed. GREEN on this head: 27 passed, 0 failed, 0 skipped.
+- `npx tsc --noEmit -p .`: 0.
+- my list, `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 34 files, 578 passed, 0 failed, 0 skipped, 5 expected fail (573 before: five clauses more).
+- `node tools/build.mjs`: 0. `node tools/marks.mjs`: PASS, 1011 pictures.
+- `src/data/MANIFEST.json`: does not move (`git diff 7ff8d206 -- src/data`: 0 lines).
+- THE BOUND: "no picture of it is drawn larger than its file" (the elite's pop, the sharpest window, the start view, every tick) PASSES with the second puff 1.35 larger.
+
+A RED THAT THE FRAME'S ROW BRINGS UNTIL IT IS PACKED (MEASURED, said so that no head joins the row without the pack): the pack's own check (`checkAll` of `pipeline/art/pack.mjs`, which `tests/world/sheets/held.test.ts` and `passed.test.ts` call on the whole tree) names three faults for `public/assets/la1`: "the source assets-src/fx-keg/part.json has changed since the pack", "the source assets-src/fx-keg/smoke/puff-soft.png is not in pack.json", "the frame fx-keg/puff-soft is named by the manifest and is not in the pack". They go when the sheets builder's pack commit rides with this sha; I commit no pack. NOT MEASURED on a whole tree: my clone is sparse, the check names 685 faults here of which 682 are the folders I do not hold and the two flight frames this main's pack does not hold yet; `tests/world/sheets` and `tests/packs` here: 26 files, 234 passed, 3 failed (close, held, passed: the three that read the whole tree).
+
+A FAULT OF MINE, CURED BY A ROW ADDED: `npm run marks` faulted the row I wrote for the new frame in the red commit (its cell Tool and model named no model, and the check reads the last row that names the original). A row is added under it that says the model as the original's own row does; none is rewritten. PASS after.
+
+THE ROOM OF LAND 1 (the sheets builder, 9:49 AM, a dry sum, NOT PACKED): la1 holds 2,443 frames in 34 sheets (MEASURED on his T52 head), one more is 2,444; the frame's box 174,468 B; worst case growth 1,810,432 B; the peak at the T52 cut 294,279,724 B, worst case 296.09 MB, under his 297.0 line and under 300 (STATED). His MEASURED answer after packing is asked for by mail at the hand-in and is written here when it comes.
+
+NOT DONE: no new still and no film of the built pop (the ruling: "built once"; the sheet's column "A, B and C together" was a trial with the same picks, and the build says the trial's ticks as shares of the strike: at the card's 6 ticks the second puff is 1.5 ticks behind, as on the sheet); the phones, the films and the lower halves are NOT LOOKED AT by the lead (his words); iPad and sideways phone; the interface film (waits on the scene's row on a main).
+UNKNOWN: how the packer's own resize renders the feather (the sheet's working frame against the script's Lanczos: mean difference 3.08 of 255, largest 29.9, 822 of 43,617 px more than 16 apart).
+
+THE DATA BUILDER'S QUESTION (10:12 AM), answered by mail: `steel_blood_fade_s` is NOT BUILT by that name. The Steel death's whole life is the scene's typed `LIFE_S.burst` 0.3 s (`src/scenes/level/standin-style.ts` l.125); my painter reads only the share of life the scene gives (`item.t`), and `fadeFrom: 0.55` (`src/world/effects/steel.ts` l.90) is a share of that life, a pick of the look.
+
 ## Dec 6, 2026, 9:39 AM MT: THE DEAD FUSE'S ONE SHEET (the lead's order of 9:11 AM MT): the build beside A, B, C and all three, eight pages; NOTHING BUILT. And the half hour before it
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
