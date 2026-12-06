@@ -377,6 +377,12 @@ describe('a word is set up and down by its capitals only where it stands alone i
     expect(told(high)).toEqual(told([]));
   }, CAPS_MS);
 
+  it('A PLATE WHOSE ROW OF THE REGISTER NAMES ITS HEIGHT IN ITS WORD\'S SIZE (`words_tall`; the lead\'s ruling of 7:21 AM MT on the strip "Escaping": "no fewer than 2 clear rows of the face over the capital as well as under the tail") is not too low for its letters, in any window at any Text size', () => {
+    const tall = Object.entries(COMMITTED.parts as Record<string, { words_tall?: number }>).filter(([, row]) => row.words_tall !== undefined).map(([part]) => part);
+    expect(tall.length).toBeGreaterThan(0);
+    expect(tall.filter((part) => short.has(part)).map((part) => `${part}: ${short.get(part)} words on a face too low`)).toEqual([]);
+  }, CAPS_MS);
+
   it('A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead\'s ruling of 9:11 AM MT: "line (ii) binds a plate only where the word carries a letter with a tail"; the seventh reader\'s rows 310 and 311, the one large strip\'s name 3 px over the middle): it is lifted only where a word of its row holds a tail', () => {
     console.log(`caps-on-plates: marked words with no tail of their own: ${tailless}; of them lifted with a word of their row that holds one: ${liftedBare}`);
     console.log(`caps-on-plates: words that keep the middle where a tail, had they one, would be short of 2 rows, by plate: ${[...spared.entries()].sort().map(([part, count]) => `${part} ${count}`).join(', ') || 'none'}`);
