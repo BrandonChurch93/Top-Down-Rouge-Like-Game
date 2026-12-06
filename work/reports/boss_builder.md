@@ -1,5 +1,61 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 69: keyedBeat AND sayKeyedBeat IN beats.ts, THE ONE READER OF "DOES THE DATA KEY THIS attackBeat" (O703) (Dec 6, 2026, 11:16 AM MT)
+
+THE ASK: the second boss roles builder's mail of 11:06 AM (O703: no file of src/sim/boss sends an attackBeat
+'lock' or 'end', and the data keys loop-ends to them; he builds the sends in skylord.ts and bombardier.ts
+through sayBeat and asks whether the reader of the data belongs in beats.ts beside MOMENTS). MY ANSWER: YES,
+mailed to him 11:07 AM with the two names; the sha with this report.
+
+THE HEAD: agent/boss-39 = b14cc8bd (J 68, on T52's FIRST head 797e7172) and on it ONE rev,
+0e018f226b4ec2c94765aa5204b22fcbf179e0d4, then this report. TWO FILES: src/sim/boss/beats.ts,
+tests/sim/boss/beats.test.ts. src/data/MANIFEST.json, work/PICKS.md, tests/sound/owed.json: not touched. No
+file of another touched.
+
+WHAT IT HOLDS:
+- beats.ts, a set of the data's keys under `attackBeat`, of soundTriggers.cues and of soundEnds.ends alike,
+  made as MOMENTS is made.
+- `keyedBeat(body, attack, beat)` (beats.ts l.128): true where a line is keyed to the body or to every body,
+  to the card or to every card (the data's own word for any, SOUND_KEY_ANY; the parts joined by
+  SOUND_KEY_JOIN), and to the beat. `attack` is the kit's own name of the card, as Hazard.attack carries it.
+- `sayKeyedBeat(ctx, body, attack, cls, beat, pos, liveAt?)` (beats.ts l.173): sends through sayBeat where
+  keyedBeat is true and nowhere else; returns whether it sent.
+- NO FILE CALLS THEM YET: this rev sends nothing new and moves no rule (STATED: `rg -n "keyedBeat|sayKeyedBeat"
+  src` names beats.ts alone at this sha). The two sends and the lowering of tests/sound/owed.json by its tool
+  in the same sha are the second boss roles builder's.
+- beats.test.ts, four new cases, every expected value read off the data's lines: (1) the data holds lines
+  under attackBeat, of beats the contract names, and of each of 'lock' and 'end'; (2) every line is keyed for
+  its own body, a line of every body for any; (3) a 'lock' or 'end' is keyed for no body, card or beat but
+  those of its lines (a body the data does not hold, every other body of the data's lines, the other of the
+  two beats, a card of no line); (4) sayKeyedBeat says what sayBeat says where keyed, says so, and says
+  nothing where not.
+
+MEASURED:
+- RED FIRST, on the tests alone before the code: `nice npx vitest run tests/sim/boss/beats.test.ts -t
+  "keyedBeat"`: 3 failed, 1 passed, 28 skipped of 32 ("keyedBeat is not a function" twice, "sayKeyedBeat is
+  not a function" once).
+- With the code: `nice npx tsc --noEmit` exit 0; `nice npx vitest run tests/sim/boss/beats.test.ts` 32 passed
+  of 32.
+- The folder and the quick list, ALONE (`nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`, /tmp/g149.log): 266 files:
+  263 passed, 2 failed, 1 skipped; 4,487 passed, 24 failed, 22 skipped, 11 todo; 406.90 s. The 24 reds are
+  the same 24 by name as J 68's on this base (23 of tests/capture/players-ride.test.ts, and
+  tests/sim/boss/skylord-block-what.test.ts case 6): the first joined head's own, cured on T52's second head
+  by the lead's word of 10:11 AM. 4 passed more than J 68's 4,483: the four new cases.
+- `nice npm run build` exit 0; tsc again after it exit 0. tests/sound/owed.test.ts passed (it is in the list;
+  no red of it).
+- Free disk 2.7 GB (under 3 GB, said before: no new clone or tree).
+
+STATED (read in the data, not held by a test of its own count): 9 lines of 'lock' or 'end' under attackBeat,
+all in src/data/sound-ends.json: B137 the Bloodfen Mosquito Queen's Swoop and Cross Swoop 'lock'; Fuse Roll
+'end' of B443 (three bodies), B584, B603, B670; and E096 enemy_la8_marble_acolyte|Geometric Formation|end,
+which is a body of src/sim/enemies/ (Geometric Formation is named in formation.ts and others there), not of
+this folder: the enemies builder's row if it is owed, said to the lead.
+
+PICKS: 0 new. NOT DONE: the whole `npm test` NOT RUN (the lead's word of 3:36 AM); the full marks measure not
+ridden again on this rev (it reads no line of beats.ts's two new calls, and no file calls them); the merge of
+the landed main (awaited). The clones' gc.auto 0 and maintenance.auto false: set in both of mine at 11:07 AM.
+
 ## J 68: ON trial/t52 797e7172: THE MEASURE RIDDEN ON THE JOINED HEAD; THE MARKER'S REACH AND SHARE READ FROM THE DATA, THE TYPED LINE GONE (Dec 6, 2026, 10:08 AM MT)
 
 THE ORDERS: the lead's mails of 8:20 AM ("ride the full measure on it ... then your next row, reach and share
