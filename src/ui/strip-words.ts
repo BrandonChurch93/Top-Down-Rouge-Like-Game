@@ -279,7 +279,8 @@ export function slotsClear<F extends { elements: LayoutElement[] }>(file: F): F 
  * A part of the file's top row whose row names the figure, and on which a one-line word of the top row stands
  * (the word's middle on the part), is laid `timesOf` times that word's size high (`sizeOf`: as drawn at the
  * file's Text size), its top edge kept; the word and every piece that stands with it on the part (laid after
- * it, their middles on it: the chevrons) go down by half of what the part grew, so they keep its middle row.
+ * it, their middles on it: the chevrons) go down by half of what the part grew and by what the middle of the part's lit flat face stands under the
+ * middle of its picture (src/ui/part-edges.json `flat`), so they keep the face's middle row.
  * A part with no word on it (the gate's clock while it runs) and a file with no such part are given back as they are.
  */
 export function tallPlates<F extends { elements: LayoutElement[] }>(file: F, timesOf: (part: LayoutElement) => number | null, sizeOf: (word: LayoutElement) => number | null): F {
@@ -296,7 +297,13 @@ export function tallPlates<F extends { elements: LayoutElement[] }>(file: F, tim
     if (grown === 0) return;
     laid ??= file.elements.slice();
     laid[at] = { ...plate, box: [box[0], box[1], box[2], box[3] + grown] };
-    for (const p of on) laid[p.k] = { ...p.el, box: [p.own[0], p.own[1] + grown / HALF, p.own[2], p.own[3]] };
+    // THE MIDDLE ROW IS THE LIT FLAT FACE'S, not the box's (the lead's row of Dec 6, 2026, 3:19 PM MT: "in tallPlates the word goes to the middle of the lit flat
+    // face by the flat of the table ... on every window"): where the table of edges tells the part's face (`flat`) the word and its pieces stand as much lower
+    // (or higher) as the face's middle stands off the picture's middle at the height the part is drawn.
+    const edge = EDGES[plate.part!];
+    const high = box[3] + grown;
+    const off = edge?.flat === undefined ? 0 : ((edge.flat[0] - edge.flat[1]) / HALF / edge.size[1]) * high;
+    for (const p of on) laid[p.k] = { ...p.el, box: [p.own[0], p.own[1] + grown / HALF + off, p.own[2], p.own[3]] };
   });
   return laid === null ? file : { ...file, elements: laid };
 }
@@ -1047,7 +1054,10 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     const on = item.alpha > 0 ? stands[n]! : under(n);
     const plate = on >= 0 ? items[on]! : null;
     const alone = plate !== null && ((count.get(on) ?? 0) <= (item.alpha > 0 ? 1 : 0) || (item.alpha > 0 && grouped.has(on)));
-    const middle = plate !== null && Math.abs(midOf(plate.rect).y - midOf(item.rect).y) <= (item.unit ?? 1) / HALF;
+    // IN THE MIDDLE: the word's middle row on the plate's, or on the middle row of the plate's lit flat face where that stands off the picture's middle
+    // (a plate whose top shade is the deeper: the gate clock's strip, src/ui/strip-words.ts `tallPlates`).
+    const faced = plate === null || plate.kind === 'text' || plate.piece === undefined ? null : kit.face(plate);
+    const middle = plate !== null && (Math.abs(midOf(plate.rect).y - midOf(item.rect).y) <= (item.unit ?? 1) / HALF || (faced !== null && Math.abs((faced.top + faced.foot) / HALF - midOf(item.rect).y) <= (item.unit ?? 1) / HALF));
     if (plate === null || !alone || !middle || !LETTER.test(item.text)) { delete item.caps; delete item.fit; return; }
     // As the painter draws it: a word wider than its room is drawn smaller, its capitals and its tail with it.
     const fit = item.fit ?? 1;

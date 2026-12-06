@@ -133,6 +133,15 @@ const isGroup = (a: Word, b: Word): boolean => {
   return first.lines === 1 && second.lines === 1 && first.valign === 'middle' && second.valign === 'middle' && Math.abs(midY(first.rect) - midY(second.rect)) <= HAIR
     && first.align === 'center' && first.icon === undefined && second.align === 'left' && second.icon !== undefined && second.icon.side === 'left' && first.rect.x + first.rect.width <= second.rect.x + HAIR;
 };
+/** The middle row of a plate's lit flat face as laid (src/ui/part-edges.json `flat`), the plate's own middle row where the table tells no face. */
+function faceMid(plate: Thing): number {
+  const laid = plate.kind === 'text' || plate.piece === undefined ? null : lay(COMMITTED, plate.piece, plate.rect);
+  const edge = laid !== null && (laid.kind === 'slices' || laid.kind === 'whole') ? EDGES[laid.part] : undefined;
+  if (laid === null || (laid.kind !== 'slices' && laid.kind !== 'whole') || edge?.flat === undefined) return midY(plate.rect);
+  const scale = laid.kind === 'slices' ? laid.scale : laid.height / edge.size[1];
+  return (Math.max(plate.rect.y, laid.y) + edge.flat[0] * scale + Math.min(plate.rect.y + plate.rect.height, laid.y + laid.height) - edge.flat[1] * scale) / HALF;
+}
+
 /** The words of such groups in the middle of a plate of the kit, counted; and those of them that are not marked. */
 let grouped = 0;
 const ungrouped: string[] = [];
@@ -214,7 +223,9 @@ beforeAll(async () => {
         const on = under(items, n);
         const told = `${screen}/${name}: "${item.text}"`;
         const plate = on >= 0 ? items[on]! : null;
-        const middle = plate !== null && plate.kind !== 'text' && plate.piece !== undefined && Math.abs(midY(plate.rect) - midY(item.rect)) <= half;
+        // IN THE MIDDLE: on the plate's middle row, or on the middle row of its lit flat face where that stands off the picture's middle (a part drawn so
+        // many times its word's size high, tests/ui/words-tall.test.ts: the lead's row of Dec 6, 2026, 3:19 PM MT).
+        const middle = plate !== null && plate.kind !== 'text' && plate.piece !== undefined && (Math.abs(midY(plate.rect) - midY(item.rect)) <= half || Math.abs(faceMid(plate) - midY(item.rect)) <= half);
         const onPlate = middle && plate !== null && isPlate(plate);
         const beside = plate === null ? [] : words.filter((w) => w.n !== n && under(items, w.n) === on);
         // A word of one line in the middle of its box, alone in the middle of what it stands on, with a letter or a figure.
