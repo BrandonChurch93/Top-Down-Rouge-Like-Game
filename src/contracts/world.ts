@@ -445,8 +445,28 @@ export interface WorldItem {
    * burning down while `t` runs through its third (1/3 of the tell each: bombardier.barrel.tell_s over
    * three), wherever on the rim the painter sets them. No second item; nothing of the barrel's own picture
    * is in it.
+   * `sweep` and `sweep.against` (T52; the lead's ruling of Dec 6, 2026, 3:15 AM MT and his word of 3:29 AM
+   * MT; the marks' painter's lines of 3:24 and 3:48 AM MT): a word the MAKER of a hazard writes on a cone
+   * whose tell a bright edge crosses, with the state's growing angle (`sweep`) or against it
+   * (`sweep.against`); the scene writes it on no hazard of its own choosing. The item is the printed fan's
+   * own, whole, in the tell and in the strike (Hazard.mark.shape, a sector: `x`, `y` its apex, `size` the
+   * outer radius, `size2` the inner, `angle` its middle, `arc` its half angle), `t` the share of the tell
+   * that is spent, 1 from the strike on; what of the fan hurts on a live tick: see `part`.
    */
   readonly mark?: string | undefined;
+  /**
+   * kind hazard, on a LIVE item whose printed mark is `sweep` or `sweep.against` (see `mark`; T52, the marks'
+   * painter's line of Dec 6, 2026, 3:48 AM MT): the part of the fan the blade has already crossed in the
+   * strike, which is what hurts on this tick: `angle` its middle and `arc` its half angle, in radians as
+   * atan2 on the state's ground, about the item's own apex. The scene copies them from the hazard's shape
+   * that hurts as the rules hold it on that tick (Hazard.shape of src/sim/contract/types.ts, a sector: its
+   * `dir` and its `halfAngle`), while the item's places and sizes stay the printed fan's. Nothing is
+   * reckoned from ticks and nothing is laid between two ticks: the part shown is the part that hurts.
+   * Absent in the tell, on a hazard of any other mark and on every other kind; where it is absent on a live
+   * item of the two words a painter lays the strike as before the word. The object is the scene's own, used
+   * again at the next picture: read it, do not keep it.
+   */
+  readonly part?: { readonly angle: number; readonly arc: number } | undefined;
   /**
    * kind hazard, on a mark whose shape is a circle, a ring or a sector and whose hazard carries the walls'
    * clip (src/sim/contract/types.ts, Hazard.clip; src/sim/contract/clip.ts): what the walls leave of the mark,

@@ -1005,8 +1005,26 @@ export type HazardShape = AnyShape | HoledShape;
  *    lane's. A reader that asks a mark whether it is a lane takes 'chevrons' with 'lane'
  *    (src/scenes/level/footprint.ts, CUT_BEHIND): the scene's line, in the round the word rides.
  * Nobody writes it in this cut: each maker writes it in his own rev, and the hash moves with it there.
+ * T52 (the lead's ruling of Dec 6, 2026, 3:15 AM MT on the swept cone and his word of 3:29 AM MT; the marks'
+ * painter's lines of 3:24 and 3:48 AM MT, written as sent):
+ *  - 'sweep' and 'sweep.against': a cone whose tell a bright edge crosses (game-plan/ENEMIES-lords.md l.64,
+ *    "A bright edge sweeps through the fill in the blade's direction"; l.108, "A pale stripe sweeps in the
+ *    opposite direction to V1"). 'sweep': through the TELL the edge crosses the cone from its side at dir
+ *    less halfAngle to its side at dir plus halfAngle, WITH the state's growing angle (atan2 on the state's
+ *    ground, y down the screen: clockwise on the screen), evenly with the tell's share, and the fill follows
+ *    behind it. 'sweep.against': the same from dir plus halfAngle to dir less halfAngle, against the growing
+ *    angle. The word says the way and nothing of the look: fill, breadth and steps are the painter's. Its
+ *    MAKER writes it, as 'patch' and 'chevrons', by the turn his blade holds (sweepWordOf of marks.ts; a
+ *    reader asks sweepTurnOf), with mark.shape the WHOLE fan as laid at the lock and mark.from the tell's
+ *    tick; he does not move mark.shape in the strike, and the part that hurts on a live tick stays
+ *    Hazard.shape, as before the words (the picture's seam hands it on: src/contracts/world.ts,
+ *    WorldItem.part). The second word is the first, a point and one word more: a painter splits it there.
+ *    The two stand right behind 'cone', whose swept kind they are, and 'chevrons' stays the list's last word:
+ *    no reader of src reads a word's place, and three tests read 'chevrons' at the end.
+ * Nobody writes them in this cut: the maker writes them in his own rev (src/sim/boss/lords/cards.ts,
+ * fanCard), and the hash moves with it there.
  */
-export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'patch', 'fuse', 'chevrons'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'patch', 'fuse', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**
