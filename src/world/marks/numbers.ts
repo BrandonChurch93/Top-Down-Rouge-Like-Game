@@ -1205,3 +1205,35 @@ export const SWEEP = {
   filled: true as boolean,
   sliceRad: Math.PI / 48,
 } as const;
+
+// A LANE'S TEETH (Castellan Vane's V3 Pike Wall; the mapper's row O1474, the marks' table of land 1, row 33:
+// his rows are drawn as the generic lane). teeth.ts.
+// THE PLAN: game-plan/ENEMIES-lords.md l.86 (V3): "Tell: Stampede lane silhouette in two segments, 1.25 s.
+// The fill slides from the wide gap outward to the rim, with short iron teeth ticking upward inside it. The
+// gap stays clear"; l.88 (the strike): "when the pike tips breach inside the two 0.8 L wide segments";
+// l.90: "Paint a separate pike row rising, standing and sinking" (the pikes are a prop's, not a mark's);
+// game-plan/GAME-PLAN-settings.md l.137: "Every pale line is `Bright interior motion` at full strength,
+// with the dark surround ... All of it lies inside the two edge lines"; l.103 (Reduce Motion): "a steady
+// positional step at 0%, 50% and 90% of the authored tell".
+// BUILT ALREADY, and kept: the fill slides from the lane's first end to its far end (paint.ts, laneFront),
+// and the rules lay each row from the gap out to the rim (src/sim/boss/lords/vane.ts, pikeWall, `rows`).
+// PICK 76 (mine until ruled; a sheet to the lead first, NOTHING IS WIRED: no builder writes the word):
+//   `word`: the word of an item's `mark` that asks the teeth in the tell of a lane: over the lane's own
+//     fill and front, which stay as they are. In the strike, on every other shape and with a part after
+//     the word that teeth.ts does not know: nothing.
+//   A tooth is one pale triangle in its dark surround, its tip UP THE SCREEN whatever the lane's way
+//     ("ticking upward"; a pike's tip through the paving), its middle on the lane's middle line.
+//   `stepOf`: the room from one tooth to the next along the lane, in the card's breadths; the first stands
+//     half of it from the lane's first end, and no tooth where a whole step is not left.
+//   `highOf`: a whole tooth's height, in the card's breadths (never taller than leaves its surround under
+//     the rim); `baseOf`: its base, in its heights.
+//   `riseOf`: a tooth comes up from its foot, its proportions kept, while the fill's head runs this share
+//     of a step past it; so the teeth tick up one after another behind the head, none ahead of it, and all
+//     stand whole at the tell's end. Reduce Motion: the head's place is the chevrons' three steps.
+export const TEETH = {
+  word: 'teeth',
+  stepOf: 1,
+  highOf: 0.6,
+  baseOf: 0.5,
+  riseOf: 0.5,
+} as const;
