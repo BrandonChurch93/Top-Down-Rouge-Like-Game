@@ -1,3 +1,68 @@
+## THE HAND'S CARD CURE (the lead's first-ten-minutes order of 6:56 PM MT, amended 7:07 PM MT), over trial/t49c c95ca204 = the tree of main bb9f84f1. Written 7:44 PM MT, Dec 5, 2026 (clock read before this line was written)
+
+src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves: no sha owed to the sheets' painter. Code and tests alone: src/ui/binders/level_up.ts and tests/app/card-share.test.ts, nothing else.
+
+THE HAND-IN: da22e0e27e002333f8effc8c7b16dbde010660dd, the head of agent/screens-hand-share, a plain line of seven commits over c95ca20446fd6522cb96f7d7aa1019deab13071d (no merge: main bb9f84f1's tree is c95ca204's by the lead's word; I did not compare the two trees).
+
+THE COMMITS, each cure behind its own failing test:
+- e3677fbaeda3c8871a4327a74976a603c1186d14 RED 1. tests/app/card-share.test.ts and the door it reads (`handFits`, `FIT_STEP` = one hundredth, in the binder; no rule changed). MEASURED: 7 failed, 7 passed of 14.
+- 98f107f762039c7049fd9baf141a1b332174e449 THE SEARCH. The share is found by halving between the last that failed and the first that held, to within one hundredth: the largest that holds; the step named is FIT_STEP, and the test holds that the lines one step larger do not hold and that no card whose lines hold at full size is set smaller. MEASURED: 14 of 14. Alone it made the upright phone WORSE (smallest 0.397 to 0.219: the still's middle card holds at no share from 1.00 down to 0.30), which is why it is not the cure by itself.
+- 5c5cf329289b486a1a7282ac56ed08a340962885 RED 2. The test judges "holds" with the foot rule risen. MEASURED: 5 failed, 9 passed of 14.
+- 32e8fcde6674215738fbd0c0c4104ff4b9c3419c THE RISE (the lead's YES of 7:07 PM MT; PICK marked in `bindCard`, game-plan/GAME-PLAN-text.md l.34; undo: `rise` stays 0). Before any line is set smaller the foot rule comes up into the room the body leaves empty, no higher than the body's own measured end and the file's own gap, only as far as the feet need; lines are set smaller only under a rule risen all the way. MEASURED: 14 of 14.
+- 55da85ed39769d88c4ef98c8a4a62da8aa720239 the test prints the first-three-hands line. 15 tests.
+- 655e44ef40438e1533f49ed5b8c948af25f794a8 RED 3, MY OWN FAULT in the rise, SEEN on the sideways phone's still at 7:28 PM MT: there the feet stand BESIDE the body, the rule has nowhere to rise to, yet a lone description gave up its box and moved to the card's top (SEEN: Blight Curse's two lines stood higher than the trial's, for nothing). MEASURED: 1 failed, 15 passed of 16.
+- da22e0e27e002333f8effc8c7b16dbde010660dd its cure: a lone description gives up room only where the rule lies under the body. MEASURED: 16 of 16.
+
+THE CAUSE, MEASURED (upright phone, the middle place, Blight Curse with the mount's line): the card's room is 121 pt (card 129, pad 8). The description kept the sample's 62 pt box though its words fill two lines; the rule stood at the sample's 103 pt; the mount's line, the partner's picture (13.5 pt, never set smaller) and the gaps end at 136.5 pt. The old loop made eight passes, ended at 0.438 and still did not hold. It was not "one share too small by a step": the room was spent on an empty box.
+
+MEASURED ON da22e0e27e002333f8effc8c7b16dbde010660dd (narrow checks only, as ordered; nothing of mine beside the run but file writing):
+- `npx tsc --noEmit`: 0.
+- `npx vitest run tests/ui tests/app`: 237 files passed, 0 failed; 3,091 tests passed, 0 failed, 0 skipped (619 s; out/work/chase/hand-narrow2.log).
+- `npm run build`: 0; 0 outside addresses that could be loaded.
+NOT RUN: the whole npm test, hostcheck, the page check (the order said narrow only; the rounds trial is its whole run).
+
+CARDS SET SMALLER AND THE SMALLEST SHARE, printed by the test (`card-share: ` lines), of 7,652 cards laid per window and Text size (every item, every rank, with and without the mount's line, with and without the partner's, in every place of every file of the hand). Before = the trial's binder behind the same door.
+
+| window, Text | before: set smaller (smallest) | after: set smaller (smallest) | the smallest after is |
+|---|---|---|---|
+| computer 100 | 1,605 (0.878) | 165 (0.954) | hand_standard place 1, knight_lance rank 3, mount's stage 2 |
+| computer 125 | 1,185 (0.878) | 150 (0.977) | the same |
+| computer 150 | 3,630 (0.733) | 750 (0.835) | hand_standard place 1, cinder_hatchets rank 5, mount's stage 2 |
+| iPad 100 | 90 (0.839) | 90 (0.839) | hand_standard place 1, knight_lance rank 3, mount's stage 1 |
+| iPad 125 | 3,630 (0.740) | 870 (0.845) | hand_standard place 1, cinder_hatchets rank 5, mount's stage 2 |
+| iPad 150 | 0 | 0 | |
+| upright phone 100 | 3,387 (0.397) | 582 (0.676) | hand_standard place 3, knight_lance rank 3, mount's stage 1 |
+| upright phone 125 | 42 (0.837) | 42 (0.837) | hand_standard place 1, knight_lance rank 3, mount's stage 1 |
+| upright phone 150 | 30 (0.873) | 30 (0.968) | hand_standard place 1, knight_lance rank 3, mount's stage 2 |
+| sideways phone 100 | 3,213 (0.585) | 3,213 (0.689) | hand_pick_hold place 2, rune_stones rank 1, mount's stage 3 |
+| sideways phone 125 | 0 | 0 | |
+| sideways phone 150 | 0 | 0 | |
+
+THE LEAD'S ONE LINE: on the upright phone at Text 100, of the 105 cards the rules can deal in the first three hands of a fresh save (an item, its rank, what its pick tells; I did not ask whether each is LEGAL in a given hand, so the count errs high), 53 were set smaller before and 15 are after, ALL in place 3 (the lowest card): relic_fletching, relic_trolls_heart, relic_gamblers_bones at ranks 1, 2 and 3 (0.993; rank 2 of fletching holds whole); blight_curse, iron_bulwark, rime_glaive, spiked_flail rank 3 with the mount's stage 2 (0.991); fireball rank 3 stage 2 (0.972); greatsword rank 3 stage 2 (0.803); knight_lance rank 3 stage 2 (0.676). No rank 1 weapon is set smaller in any place: the FIRST hand a player meets has no weapon's lines set smaller; a relic in place 3 stands at 0.993.
+
+UNDER THREE QUARTERS AFTER (the T50 row: arrival, pictures, padding, strip):
+- upright phone, Text 100: knight_lance rank 3 with the mount's line, place 3, 0.676.
+- sideways phone, Text 100: rune_stones rank 1 with the mount's stage 3, place 2 of hand_pick_hold, 0.689.
+Only the smallest of each window is known: the full list of cards under 0.75 is NOT computed.
+
+THE SIDEWAYS PHONE IS NOT CURED TONIGHT, said plainly. Its feet stand beside the body, so the rise does nothing there; the search alone lifted its smallest share from 0.585 to 0.689 and left its count at 3,213. MEASURED: the still of its first hand of the same ride (tick 603; Knight's Lance, Blight Curse, Troll's Heart) is BYTE FOR BYTE the trial's (`cmp`: equal). MEASURED by the door (`handFits`): its middle card, Blight Curse rank 1 with the mount's stage 1, stands at 0.716, its lowest at 0.867, its first whole; Knight's Lance the same by place. SEEN there: Blight Curse's description and feet are still smaller than its neighbours'. The cause READ in the binder: one share is laid on every line of a card, so a foot that is too wide for its column makes the description small too, though the description has room. That is a rule of its own (set smaller only the lines that do not hold) and is not built: my pick for T50, with the lead's four (arrival, pictures, padding, strip).
+
+THE STILLS (not committed; made by /tmp/hand/drive.mjs through `window.showcase.gamePng()` at 100 percent on the built pages, a fresh save, the page's own seed 20261202, Title, RIDE OUT, stepped until the hand's gate has passed):
+- upright phone: tick 473 (the prober's step 447 is the hand's arrival; the gate ends 26 steps on), the cards knight_lance rank 1, blight_curse rank 1, relic_trolls_heart rank 1. Sheet /tmp/hand/final/hand-first-before-after--main-bb9f84f1-tree-c95ca204-phoneUpright.jpg (1,655,931 B, 2394 x 2650; a JPEG because two whole stills as a PNG weigh more than 3,000,000 B), made by /tmp/hand/sheet.py which PROVES both stills are one hand and that they differ: MEASURED 33,761 px differ, rows 1358 to 1588, columns 432 to 1043 (the middle card alone); the after still of da22e0e2 is byte for byte that of 55da85ed (`cmp`: equal).
+- sideways phone: tick 603, the same three cards; before and after EQUAL byte for byte, so no sheet sets two states side by side: the one still is /tmp/hand/fin/before-phoneSideways.png; the script lays it twice in /tmp/hand/final/hand-first-before-after--main-bb9f84f1-tree-c95ca204-phoneSideways.jpg and its proof says 0 px differ.
+SEEN on the upright sheet: before, Blight Curse's description and both feet are tiny over an empty middle; after, the description stands on two lines at its neighbours' size, both feet at full size, the rule risen under the words.
+
+PICKS (1): src/ui/binders/level_up.ts, `bindCard`: the foot rule rises before a line is set smaller (GAME-PLAN-text.md l.34; the lead's YES of 7:07 PM MT).
+
+NOT DONE, NOT MEASURED:
+- The T50 question (which of arrival, pictures, padding, strip the build can do on the upright phone so that no card needs a smaller line at Text 100, with a count): NOT measured.
+- The sideways phone, as above.
+- The full list under three quarters.
+- The whole npm test, hostcheck, the page check on this sha.
+- The first-three-hands count takes every item at ranks 1 to 3, not only what a fresh save's first three hands can legally deal.
+
+Free space: 4.9G free of 25 G.
+
 ## THE VIEW'S CHOICE ON THE REVIEW DOOR (addendum 032; the lead's ruling of Dec 5, 3:01 PM MT), over the field rule's 031e0cc6. Written 3:45 PM MT, Dec 5, 2026 (clock read before this line was written).
 
 src/data/MANIFEST.json MOVES ONLY AS 031e0cc6's (no line of mine touches it). No layout, kit part or style moves by my lines: no sha owed to the sheets' painter.
