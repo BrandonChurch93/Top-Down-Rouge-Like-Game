@@ -30,6 +30,7 @@ import { buildModules, createSim, frame, frameRules } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundSession } from '../sound/session';
 import { createEliteCues } from './elite-cue';
+import { createSlotsUnder } from './slots-under';
 import type { Leaving } from '../ui/edge-marker';
 import { withStandInXp, xpIsStandIn } from './standins/modules';
 import { inputOf as reviveInput } from '../ui/binders/revive_prompt';
@@ -247,6 +248,8 @@ export interface Core {
   packThings(): readonly string[];
   /** The elites that withdrew at the boss's warning that stands, for their edge cue (src/app/elite-cue.ts); none outside a run. */
   leaving(): readonly Leaving[];
+  /** How strongly each row of slots is drawn, by its part's name, while a big body stands under it (src/app/slots-under.ts); every row whole from a run's begin. */
+  slotsUnder(): Readonly<Record<string, number>>;
   stateHash(): string | null;
   replay(): ReplayFile | null;
   soundCounts(): Record<string, number>;
@@ -347,6 +350,7 @@ export function createCore(options: CoreOptions): Core {
   const store: Store = savedSettings ?? createStore();
   const sounds = new SoundSession();
   const cues = createEliteCues();
+  const rowsUnder = createSlotsUnder();
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
   const modules = options.modules ?? ((): Modules => withStandInXp(buildModules()));
   const rules: FrameRules = frameRules(data, frameStallPauseS());
@@ -607,6 +611,7 @@ export function createCore(options: CoreOptions): Core {
     skipOwed = false;
     bar = barMemoAtStart(data.level(start.level).fights);
     cues.reset();
+    rowsUnder.reset();
     store.countRun();
     sounds.runBegins(start);
     core.onRun?.();
@@ -1388,6 +1393,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) lessonStep(state);
     if (sim !== null) ruleStep(state, report.events);
     cues.note(state, report.events);
+    rowsUnder.note(state, optionsNow().reduceMotion);
     core.onStep?.(state, report.events);
     return true;
   }
@@ -1666,6 +1672,7 @@ export function createCore(options: CoreOptions): Core {
     state: () => (sim === null ? null : sim.state),
     packThings: () => packThings ?? [],
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
+    slotsUnder: () => rowsUnder.strengths(),
     stateHash: () => (sim === null ? null : sim.hash()),
     replay: () => (sim === null ? null : sim.replay()),
     soundCounts: () => sounds.counts(),

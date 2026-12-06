@@ -17,6 +17,7 @@ import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import { barKindOf, barMomentsOf, hudRowShare } from '../ui/hud-top';
+import { thinUnder } from '../ui/slots-thin';
 import type { BarKind } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments } from '../ui/layouts';
@@ -477,6 +478,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
     if (state !== null && LIVE.includes(screen.id)) {
+      // A row of slots a big body stands under is thinned so the body reads through it (src/ui/slots-thin.ts
+      // `thinUnder`; the lead's ruling of Dec 5, 2026, 12:51 PM MT), before the border's markers are laid: they keep their strength.
+      const thin = thinUnder(laid.elements, core.slotsUnder(), screen.id);
+      if (thin !== laid.elements) laid = { ...laid, elements: thin };
       const formFile = (source: { id: string; moment: string }): LayoutFile | null => borrow(source.id, source.moment, pct);
       // The guide arrows to chests and elites show only while the setting is on; the danger marks always.
       const arrows = core.store.guideArrows();
@@ -501,8 +506,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
       // An elite whose coming cue the scene draws has no arrow of the app's: one cue where both would say it.
-      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cuedOf(scene as NamesCued), cut));
-      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row));
+      // An elite whose going cue the scene draws has no square of the app's either, while the scene names him (O1662).
+      const cued = cuedOf(scene as NamesCued);
+      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cued, cut));
+      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row, cued));
       // A danger mark lies on top of a gold one where they meet (inDrawOrder).
       const more = inDrawOrder(danger, gold);
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };

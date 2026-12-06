@@ -107,6 +107,74 @@ NOT DONE, said as it is:
 - No still sheet of the choice was made for a mail; the page check's stills of it lie under out/work/screens/review--<window>--field-view.png on my machine (not committed). SEEN by me: wide and upright phone, the caption and four rows under the line, 67 in gold.
 
 NAMED TO ME FOR T50 while this ran, not started: the four display doors on LevelView (damage numbers, screen shake, brightness, blood: scene 7953e4b0, contract 0176a20f), the calls from Settings and at a ride's start and the one test in tests/app.
+## THE SLOTS GO SEE-THROUGH OVER A BIG BODY, at the share 0.4 (the lead's rulings of Dec 5, 12:51 PM and 3:01 PM MT), over O1662. Written 4:59 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves: no sha owed to the sheets' painter.
+
+HOLDS: main c2535c66 by the held child ba34075e; O1662 (480f4b54) by the merge 14d45dd5; the red 5b24b4625f7bd455a7cb78c27e657bccbca5b279; the cure a848e1698e8b445c6b07e752cef1ab8c695a8b0a; then this report. FOR T50 (it holds no main of T49: the stored rides its stills ride are refused on the data of 031e0cc6).
+
+RED FIRST: 5b24b462, tests/app/slots-under.test.ts alone. MEASURED on 14d45dd5's src (the cure stashed): 24 failed of 24. On the cure: 24 passed of 24.
+
+THE CURE: a848e169.
+- src/ui/hud-top.ts: `UNDER_BODY_SHARE` 0.4, the ONE number of the rule; `UNDER_BODY_EASE_STEPS`; `partsUnderBody(state)`: the rows of the HUD on the ground (hudOverGround: the weapons' row, the relics' row, each alone) that the box of a big body meets (form boss or giant, class Lord, the fight's own body; none gone; the box the scene's own: as high as its class is drawn, as wide as high, feet at its place).
+- src/ui/slots-thin.ts (new): `thinUnder(elements, strengths, screen)`: the pieces of such a row at that share of their own strength, on a screen of live play alone ("never under a panel"), every other piece the very one.
+- src/app/slots-under.ts (new): the app's memory of each row's strength, a step of the page a step: down to the share and back up over the ease's steps; under Reduce motion at once; a new ride whole. `core.slotsUnder()` says it.
+- src/app/game.ts: the rows are thinned before the border's markers are laid, so the boss's own marker keeps its strength. The boss's block, the clock and Pause are no pieces of a row.
+- THE TEST'S ONE CHANGE AT THE CURE, said: the red read `thinUnder` as a name of src/ui/hud-top.ts; it is read from src/ui/slots-thin.ts now (hud-top cannot read the screens of live play: src/ui/flow.ts reads hud-top). Nothing else of the test moved.
+- A FIRST CURE THROWN AWAY, said: it moved LIVE_SCREENS out of src/ui/flow.ts into a file of its own; the quick list on it (4:23 to 4:39 PM MT, alone) was RED in 2 files of the prober's, tests/doorways/live-screens.test.ts and heavy-ride.test.ts (1 test each), which read that list from flow.ts's own text. flow.ts is not touched now; that commit was never pushed.
+
+BEFORE AND AFTER, MEASURED (`/tmp/boss/stills.mjs` and `/tmp/boss/ba.py`; the giants' painter's stored rides on the dist of 14d45dd5 and of a848e169; stills by `window.showcase.gamePng()`; sheet `slots-under-before-after--main-c2535c66.png`, 1,270,261 B, mailed, not committed; proof beside it). The script PROVES:
+- wide, step 13596 (boss_bar/bar_runner_running): the stills differ in 62,125 px, 0 of them outside the two rows' boxes; the share that stands, (after - field) / (before - field), median 0.4 in each row.
+- upright phone, step 13218: 62,138 px, 0 outside; median 0.4 in each row.
+- `gamePng({ interface: false })` is the same file before and after in both windows: the field is not touched.
+
+MEASURED on a848e169 (the run alone on this machine, 4:42 to 4:59 PM MT; nothing beside it but reading and files written outside the tree):
+- `npx tsc --noEmit`: 0.
+- `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`: 465 files, 465 passed, 0 failed; 6,846 passed, 0 failed, 2 expected fail, 43 skipped; 989 s. No red file.
+- `npm run build`: 0. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- NOT RUN: the whole npm test; the whole page check on this sha.
+- Free space after the run: 6.1 G of 25 G (`df -h`).
+
+PICKS: 1 new. `UNDER_BODY_EASE_STEPS` = 6 (src/ui/hud-top.ts): the ruling says "eased over a few steps of the page" and no count. To undo: that number.
+
+NOT DONE, said as it is:
+- Not ridden on the iPad and the sideways phone on the page (held there by tests/app/slots-under.test.ts in all four windows, under Node).
+- The ease itself is not shown by a still (the two stills stand at the share); it is held by the test's steps.
+- In both stills the box meets BOTH rows, so both are thin: no still shows one row thin and the other whole (the test does).
+- The body's box is the ruling's square about the drawn height. A Runner's ring on the ground reaches past it: where the ring alone lies under a row, the row stays whole.
+- No whole npm test, no whole page check on this sha.
+
+## O1662: ONE CUE ON A GOING (the gold chevron under the lesson's plate on the iPad at the first boss's lesson), over the held child ba34075e. Written 4:16 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves (src/ui/edge-marker.ts and src/app/game.ts alone): no sha owed to the sheets' painter.
+
+HOLDS: ba34075ef3b300cb22b346191f12b416c31e4a54 (the held child on main c2535c66, taken for T49), then the red 6f86a4f8fa9ccc2c43476b302871a89989635727, the cure b51d029ff253a8f9a95ea29f57bd621a705dd445, then this report. No merge. MEASURED by `git merge-tree --write-tree`: it joins eb3c21d1 (the view's choice, taken for T49) and 972cabe0 with no conflict.
+
+THE ROW NAMED. SEEN and MEASURED on the built page (window ipad, level 6 of land 1 ridden by the page's own controls with the knight kept alive, the first boss's lesson `teach_captions/teach_first_boss` from tick 12625):
+- THE GOLD CHEVRON IS THE SCENE'S: the going cue of the elite that withdrew at the warning (id 787), drawn in the field under his body as he rides off by the bottom edge. `window.showcase.gamePng({ interface: false })` at tick 12665 holds it; the field lies under every piece of the HUD, so he and his chevron pass under the lesson's plate (ticks 12745 to 12775). That is the picture's order, not a marker of the app's under a plate.
+- THE FAULT WAS BESIDE IT: the app's own square for the same elite (src/ui/edge-marker.ts `withdrawCues`, the dim square with the arrow, stood over the plate by the foot's rule of 10:43 AM) stood on the border at the same time: two cues on one body. The contract says one (src/contracts/level-scene.ts, `cuedBodies`: "an elite coming on; one soon going off where the scene lists its cue at the edge ... lays none on a body named here"; the lead's YES of Dec 4, 12:30 AM MT, on the scene's ask (e)). The app took the scene's names for a coming alone (my commit 650a2989 of Dec 4); the going's half was never built on my side.
+
+RED FIRST: 6f86a4f8f, tests/ui/going-cued.test.ts alone. MEASURED on ba34075e's src: 4 failed of 4 (`npx vitest run tests/ui/going-cued.test.ts`). On the cure: 4 passed of 4.
+
+THE CURE: b51d029ff.
+- src/ui/edge-marker.ts `withdrawCues(form, state, lay, leaving, stripShare?, cued = [])`: an elite the scene names has no square; when the scene names him no more his square stands again where it stood.
+- src/app/game.ts: the scene's names are read once a drawing (`cuedOf(scene)`) and given to the arrows and to the squares alike.
+
+BEFORE AND AFTER, MEASURED (`/tmp/o1662/drive.mjs`, the same ride on the dist of ba34075e and of b51d029f, stills by `window.showcase.gamePng()`; sheet `o1662-before-after--main-c2535c66-ipad.png`, 2,351,205 B, mailed, not committed; proof beside it): at ticks 12625, 12665, 12705 and 12745 the two stills differ in 6,473 to 6,478 px of the crop, all inside one box of 82 x 82 px, the square's (it is gone while the scene cues him); at tick 12765 the two stills are the same file (sha256 1c9cfd4389518d0d...): the scene names him no more and the square stands again. So the scene DID name him at those ticks: the wire in game.ts is seen working on the page.
+
+MEASURED on b51d029f (the run alone on this machine: started 3:58 PM MT, nothing beside it but reading):
+- `npx tsc --noEmit`: 0.
+- `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`: 464 files, 464 passed, 0 failed; 6,822 passed, 0 failed, 2 expected fail, 43 skipped; 1,018 s. No red file.
+- `npm run build`: 0. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- NOT RUN: the whole npm test, and the whole page check on this sha (it could not end before 4:45 PM, so by the lead's word of 4:01 PM this is for T50, where it rides the page check of the sha that joins it).
+- Free space after the run: 2.1 G of 25 G (`df -h`).
+
+PICKS: none new.
+
+NOT DONE, said as it is:
+- The wire's one line in src/app/game.ts is held by no test of the page check: it is MEASURED once by the drive above. A played check would ride three and a half minutes of a level a window.
+- Only the iPad was ridden. The other three windows are held by tests/ui/going-cued.test.ts alone.
+- The elite and his chevron still pass UNDER the lesson's plate: the field is under the HUD. If the plate should yield to a body as the slots do, that is a ruling, not built.
 
 ## THE HELD CHILD ON MAIN c2535c66 (T48): THE WHOLE RUN AND THE PAGE CHECK. Written 2:58 PM MT, Dec 5, 2026 (clock read before this line was written).
 
