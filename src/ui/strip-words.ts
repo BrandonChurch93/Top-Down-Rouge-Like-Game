@@ -215,6 +215,8 @@ export function stripWords<F extends { elements: LayoutElement[] }>(file: F, cle
 
 /** A boxed control of the strip: the part its files name for the Pause box, and any of its family. */
 export const BOXED_CONTROL = 'button.iconbox.';
+/** The wordless pieces of the strip that stand on no plate, by the parts their files name: the experience bar across the window's head, and the clock's flourishes. */
+export const STRIP_BARE: readonly string[] = ['bar.xp.', 'timer.flourish'];
 
 /**
  * A boxed control on the row of the strip's plates shares their middle line (the lead's order of Dec 6, 2026,
