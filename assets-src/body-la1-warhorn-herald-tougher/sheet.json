@@ -1,0 +1,20 @@
+{
+ "title": "Dusk Knight: the Warhorn Herald, the tougher form beside the plain form at the game's size, on the palest and the darkest place of land 1's floor (the mapper's row O1431)",
+ "file": "Warhorn Herald tougher form beside the plain form on the palest and the darkest floor",
+ "says": "WHAT IT IS: the tougher form of level 6 and on (approved EN8-1), painted by the body's own recipe: every sheet of the plain form redrawn figure for figure by the tool, cut by the plain form's own script to the same keys at the same size. No larger body.",
+ "faults": "flat or plastic material (the black surcoat and the black banner hold little modelling at the game's size: two flat dark shapes with a pale edge); one thing reads as another (the pale device on the black banner is a few pixels at the game's size and reads as a blot, as the regular's does); does not match the approved picture (the keys' poses are the regular's, not EN8-1's one pose; by the ruling). The plan's two gates hold on all 23 keys. OF THIS SHEET, not of the game: the first pair of the palest place stands on a low wall of the floor; the two places differ by 3.2 of 100 in lightness, land 1's floor being one mid tone on this still.",
+ "keys": [
+  "move-1",
+  "idle-1",
+  "hit-1",
+  "arrival-2",
+  "windup-2",
+  "strike-2",
+  "recovery-2",
+  "death-2"
+ ],
+ "floor": {
+  "still": "out/work/bodies-q4/fox/floor-wide",
+  "facts": "out/work/bodies-q4/banner/herald-wide.facts.json"
+ }
+}
