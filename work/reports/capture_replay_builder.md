@@ -16,6 +16,8 @@
 - MEASURED after the cure, alone: `npx tsc --noEmit -p .` exit 0; the file's doubles (`-t "by doubles"`) 6 passed as the data stands (1.00) and 6 passed with the one line field_zoom_start 0.75 laid over src/data/settings.json (committed nowhere, put back by git checkout); the WHOLE file as the data stands 13 passed of 13 in 128.06 s (its last test rides the real loop twice, 126.1 s).
 - NOT RUN on this sha: the rest of tests/capture, npm test, npm run build, the six replays, the twelve pairs. The whole file was not run at 0.75 (the doubles were).
 - src/data/MANIFEST.json not moved by me. Free disk 2.5 GB.
+- STATED (the lead's mail, 12:02 AM, Dec 6): 107f48b364261cf02d07c1907aba05455b2121d8 TAKEN for T50 in the place of 7a78e1b9; the dry join with it clean (36 merges, head 2c339503).
+- ADDED Dec 6, 12:07 AM MT (clock read before this line), MEASURED, alone, on 107f48b3 as the data stands (1.00): `npx vitest run tests/capture` 20 files passed of 20, 390 tests passed of 390, 432.78 s. Still NOT RUN on this sha: npm test whole, npm run build, the six replays at every rate, the twelve pairs, the folder at 0.75.
 
 ## THE DRY RUN OF THE RECORDER FOR T50 (0.75 and the forward weapons together), AND 7a78e1b9 FOR T50; written Dec 5, 2026, 11:36 PM MT (sandbox clock by `TZ=America/Boise date`, read before this line was written)
 
