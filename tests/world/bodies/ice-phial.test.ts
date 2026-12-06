@@ -30,7 +30,7 @@ const TENTH = 1.1;
 /** The draw calls an added picture costs: it ends a batch before it and after it. */
 const A_BODY = 2;
 /** The real Freezes (the rules' own, by a Stillwater Phial of a stored ride) and the page's stand-in for a fuller screen than any stored ride gives. */
-const REAL = ['wide', 'phoneUpright'] as const;
+const REAL = ['wide', 'phoneUpright', 'phoneSideways'] as const;
 const STAND_IN = 'cap';
 const ALL = [...REAL, STAND_IN];
 
@@ -43,7 +43,7 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     expect(M.tree).toMatch(/^[0-9a-f]{40}, no uncommitted file of src\/ or assets-src\/$/);
   });
 
-  it('the Freezes: the rules\' own on the computer and the upright phone, every held body in view of a baked part or nearly; the fuller screen is the page\'s stand-in and is said so', () => {
+  it('the Freezes: the rules\' own on the computer, the upright phone and the sideways phone, every held body in view of a baked part or nearly; the fuller screen is the page\'s stand-in and is said so', () => {
     expect(Object.keys(M.cases).sort()).toEqual([...ALL].sort());
     for (const name of REAL) {
       const c = M.cases[name]!;

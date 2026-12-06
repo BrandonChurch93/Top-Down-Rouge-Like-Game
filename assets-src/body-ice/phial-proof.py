@@ -56,7 +56,7 @@ WAYS = {
     'shape': "THE TRIAL: the same, and the body's SHAPE in the ice's colour added at that strength",
 }
 FLOORS = {'palest': 'THE PALEST FLOOR under a held body', 'darkest': 'THE DARKEST FLOOR under a held body'}
-CASES = ['wide', 'phoneUpright']
+CASES = ['wide', 'phoneUpright', 'phoneSideways']
 
 
 def lum(a):

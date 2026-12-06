@@ -55,6 +55,9 @@ const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies/phial';
 const CASES = {
   wide: { window: 'wide', rides: ['replays/la1-1-none-seed-0.json'], standIn: false },
   phoneUpright: { window: 'phoneUpright', rides: ['judged/la1-1-none-seed-20261202-phone-upright.json', 'judged/la1-1-none-seed-20261203-phone-upright.json'], standIn: false },
+  // the heaviest Freeze by a Phial any stored ride gives (the scan of every ride, alone, Dec 6, 2026, 1:13 PM MT): the
+  // lead's row of 1:10 PM MT, what the game's way of today costs at its worst
+  phoneSideways: { window: 'phoneSideways', rides: ['judged/la1-1-none-seed-20261202-phone-sideways.json'], standIn: false },
   cap: { window: 'wide', rides: ['judged/la1-1-none-seed-20261202-wide.json'], standIn: true },
 };
 const NAMES = typeof a.cases === 'string' ? a.cases.split(',') : Object.keys(CASES);
