@@ -15,7 +15,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/settings';
 import meta from '../../../src/world/floors/frames.json';
 import { paintGround } from '../../../src/world/floors/index';
-import { PART, feetOf, floor, type FloorPart, type Foot } from '../../../src/world/floors/layout';
+import { PART, feetOf, floor, lotsIn, type FloorPart, type Foot, type LaidLot } from '../../../src/world/floors/layout';
 import { DECALS, KEEP } from '../../../src/world/floors/look';
 import solids from '../../../src/world/floors/solids.json';
 import { PILLAR, startCourtyard } from './dev/courtyard-ride';
@@ -26,7 +26,8 @@ const SEED = (JSON.parse(readFileSync(join(ROOT, 'config', 'showcase.json'), 'ut
 const SIZES = meta.frames as Readonly<Record<string, { readonly wL: number; readonly hL: number }>>;
 const PAVING = DECALS.find((k) => k.name === 'paving')!;
 const short = (frame: string): string => frame.slice(PART.length + 1);
-const isPaving = (p: FloorPart): boolean => PAVING.frames.includes(short(p.frame));
+// a paving picture: a group's, or one of a group's pieces (the paving lies as lots of its groups' pieces: look.ts, `lots`)
+const isPaving = (p: FloorPart): boolean => PAVING.frames.some((f) => short(p.frame) === f || short(p.frame).startsWith(`${f}_p`));
 const isUnder = (p: FloorPart): boolean => (PAVING.under ?? []).includes(short(p.frame));
 const key = (p: FloorPart): string => `${p.frame}@${p.x.toFixed(6)},${p.y.toFixed(6)},${p.sx.toFixed(6)},${p.sy.toFixed(6)},${p.rot.toFixed(6)},${p.alpha}`;
 
@@ -35,7 +36,9 @@ function fromBox(p: FloorPart, x: number, y: number): number {
   const size = SIZES[short(p.frame)]!;
   return Math.hypot(Math.max(Math.abs(x - p.x) - size.wL / 2, 0), Math.max(Math.abs(y - p.y) - size.hL / 2, 0));
 }
-/** The paving groups of a list that lie nearer a foot than the foot's own reach. */
+/** How far a place lies from a lot's box. */
+const fromLot = (l: LaidLot, x: number, y: number): number => Math.hypot(Math.max(Math.abs(x - l.x) - l.wide / 2, 0), Math.max(Math.abs(y - l.y) - l.high / 2, 0));
+/** The paving pictures of a list that lie nearer a foot than the foot's own reach. */
 const near = (parts: readonly FloorPart[], feet: readonly Foot[]): FloorPart[] => parts.filter((p) => isPaving(p) && feet.some((f) => fromBox(p, f.x, f.y) < f.r));
 
 /** The rows of the pillars' class as the painter reads them (src/world/floors/solids.ts: a pillar wears the row of its id). */
@@ -85,16 +88,21 @@ describe('no loose paving by a pillar\'s foot (the lead\'s ruling of Dec 6, 2026
     }
   });
 
-  it('only those groups go, each with the patch of wear under it; every other picture lies where it lay, in the same order: nothing is moved and none is brought', { timeout: SUMS_MS }, () => {
+  it('only those lots go, each whole and with the patch of wear under it; every other picture lies where it lay, in the same order: nothing is moved and none is brought', { timeout: SUMS_MS }, () => {
     const was = floor(box.cx, box.cy, box.w, box.h, 'high');
     const now = floor(box.cx, box.cy, box.w, box.h, 'high', undefined, feet);
-    const gone = near(was, feet!);
-    // a group's patch of wear is the picture laid just before it, at its own place
-    const patches = gone.map((g) => was[was.indexOf(g) - 1]!).filter((u) => isUnder(u) && gone.some((g) => g.x === u.x && g.y === u.y));
-    const dropped = new Set([...gone, ...patches]);
+    // the lots whose box lies nearer a foot than its reach: the lay's own bound (a lot goes whole, never a piece of it alone)
+    const lots = lotsIn(box.cx, box.cy, box.w, box.h, 'high');
+    const gone = lots.filter((l) => feet!.some((f) => fromLot(l, f.x, f.y) < f.r));
+    expect(lotsIn(box.cx, box.cy, box.w, box.h, 'high', undefined, feet)).toEqual(lots.filter((l) => !gone.includes(l)));
+    // a lot's pictures lie in its box (two lots lie apart, box to box); its patch of wear at its own place
+    const mine = (l: LaidLot, p: FloorPart): boolean => (isPaving(p) && Math.abs(p.x - l.x) <= l.wide / 2 && Math.abs(p.y - l.y) <= l.high / 2) || (isUnder(p) && p.x === l.x && p.y === l.y);
+    const dropped = new Set(was.filter((p) => gone.some((l) => mine(l, p))));
     expect(now.map(key)).toEqual(was.filter((p) => !dropped.has(p)).map(key));
-    expect(was.length - now.length).toBe(gone.length + patches.length);
-    expect(patches.length).toBeGreaterThan(0);
+    // every picture that lay too near went with its lot
+    for (const p of near(was, feet!)) expect(dropped.has(p), key(p)).toBe(true);
+    expect(gone.length).toBeGreaterThan(0);
+    expect([...dropped].some(isUnder)).toBe(true);
   });
 
   it('the ground\'s painter lays it so on a ground that carries the Courtyard\'s legal ground, and lays every other ground as before', { timeout: SUMS_MS }, () => {
