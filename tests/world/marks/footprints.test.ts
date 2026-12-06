@@ -31,6 +31,7 @@ const KINDS: Record<MarkKind, true> & Record<string, true> = {
   spark: true, aura: true, spot: true, bracket: true,
   patch: true, fuse: true,
   chevrons: true,
+  sweep: true, 'sweep.against': true,
 };
 /** The neutral families: no footprint of the data's attack cards words them; the looks answer for them. */
 const neutralWord = (k: string): boolean => (NEUTRAL_WORDS as readonly string[]).includes(k);
