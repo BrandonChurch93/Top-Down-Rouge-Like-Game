@@ -2,6 +2,14 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## After ELITES 46, Dec 6, 2026, 12:21 PM MT: the rides of sim/integration, sim/loop and sim/boss do not turn by the cure
+
+MEASURED alone, niced, on 0a0ed6c9 (code 3dc0187a; the lead's yes of 12:09 PM, "one line only if a ride turns"):
+tests/sim/integration + tests/sim/loop + tests/sim/boss: 314 files, 313 passed, 0 failed, 1 skipped; 5,048 tests,
+4,974 passed, 0 failed, 59 skipped, 15 todo (835 s). No ride of the three folders turned, so no mail was sent.
+NOT RUN, still: the whole npm test, tests/bots, tests/app, tests/scenes, the page check, the film.
+
+
 ## ELITES 46, Dec 6, 2026, 12:06 PM MT: an elite's children keep their card's grace and pay nothing (code 3dc0187a, over the T53 hand-in e192410b)
 
 THE FAULT (found by my own probe on e192410b's code, mailed to the lead 11:48 AM; the lead's YES 11:54 AM; D's yes for his key 11:49 AM).
