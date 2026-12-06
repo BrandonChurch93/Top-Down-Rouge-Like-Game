@@ -48,7 +48,11 @@ describe('the words of a still of the walk, laid as its file stands', () => {
     expect([...kept].filter((file) => !read.has(file))).toEqual([]);
   });
 
-  it('shows no open brace: every blank of every word of every layout file has its value in the file', () => {
+  // AN EXPECTED FAIL (the lead's word of Dec 6, 2026, 8:33 AM MT: no red on main in round T52): the twelve files
+  // src/ui/layouts/land_view/level_locked_* (four layout families, three text sizes) read "Win Level {level} first":
+  // their "lock line" (menu.land.level_lock) holds no value for {level}. The cure is the apps builder's, a first
+  // row of T53. When it lands this case turns red by itself: `it.fails` then goes back to `it`, and nothing else moves.
+  it.fails('shows no open brace: every blank of every word of every layout file has its value in the file', () => {
     let seen = 0;
     const open: string[] = [];
     for (const [file, elements] of files) for (const el of each(elements)) {
