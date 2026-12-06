@@ -220,6 +220,66 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     }
   }, G2_READS_FILES_MS);
 
+  it('A TOOL\'S PLATE RESTS AS THE SHEET DOES: its top and its foot cut through no line of words and no other tool of the hand under it; its foot rests as near over its tool\'s top edge as that lets it, it is no taller than that asks, and its words stand together in its middle', () => {
+    // The lead's ruling of Dec 6, 2026, 2:16 PM MT on the fault "the tool's caption lies over the last line of
+    // the card above it": "it rests as the sheet does, its top on a border of a line of the card above; red first".
+    interface Span { name: string; x: number; right: number; top: number; foot: number }
+    const spanOf = (el: LayoutElement, x = NONE, y = NONE): Span => ({ name: el.name, x: x + el.box![X]!, right: x + el.box![X]! + el.box![W]!, top: y + el.box![Y]!, foot: y + el.box![Y]! + el.box![H]! });
+    const shownKids = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => k.hidden !== true && k.box !== undefined);
+    const wordsOf = (el: LayoutElement, x: number, y: number): Span[] => [
+      ...(said(el) !== '' || el.name_id !== undefined ? [spanOf(el, x, y)] : []),
+      ...shownKids(el).flatMap((k) => wordsOf(k, x + el.box![X]!, y + el.box![Y]!)),
+    ];
+    const faults: string[] = [];
+    let moved = NONE;
+    let stood = NONE;
+    for (const h of hands) {
+      const over = h.elements.slice(h.elements.findIndex((el) => el.name === PAGE) + ONE).filter((el) => el.hidden !== true && el.box !== undefined);
+      for (const tool of h.tools) {
+        // What the hand lays under a tool's plate: every other tool, whole, and every line of words.
+        const things: Span[] = over.filter((el) => el.name !== tool.name).flatMap((el) => (isTool(el) ? [spanOf(el)] : wordsOf(el, NONE, NONE)));
+        for (const off of [false, true]) {
+          const dimmed: Laid = { ...h, elements: structuredClone(h.elements) };
+          const mine = dimmed.elements.find((el) => el.name === tool.name)!;
+          if (off) mine.off = true; else delete mine.off;
+          const { sheet } = sheetOf(dimmed, { tool: tool.name });
+          const at = `${h.at} ${tool.name} ${off ? 'off' : 'on'}`;
+          const [left, right, top, foot] = [sheet!.box![X]!, sheet!.box![X]! + sheet!.box![W]!, sheet!.box![Y]!, sheet!.box![Y]! + sheet!.box![H]!];
+          const under = things.filter((t) => t.x < right - DUST && left < t.right - DUST);
+          const cuts = (edge: number): string[] => under.filter((t) => t.top + DUST < edge && edge < t.foot - DUST).map((t) => t.name);
+          // Its words together in its middle: the air over the first line is the air under the last.
+          const lines = shownKids(sheet!);
+          const [first, last] = [Math.min(...lines.map((el) => el.box![Y]!)), Math.max(...lines.map((el) => el.box![Y]! + el.box![H]!))];
+          if (Math.abs(first - (sheet!.box![H]! - last)) > DUST) faults.push(`${at}: the air over its words is ${first}, under them ${sheet!.box![H]! - last}`);
+          // As tall as its lines with the air of its sides about them, it was laid with its foot half that
+          // air over its tool: from `laidTop` to `laidFoot`.
+          const air = Math.min(...lines.map((el) => el.box![X]!));
+          const need = last - first + air * (ONE + ONE);
+          const laidFoot = tool.box![Y]! - air / (ONE + ONE);
+          const laidTop = laidFoot - need;
+          const edges = [h.page[Y]!, ...under.flatMap((t) => [t.top, t.foot])];
+          const rests = (edge: number): boolean => edge >= h.page[Y]! - DUST && cuts(edge).length === NONE;
+          /** The tops a plate that ends at `end` may rest on, the nearest first. */
+          const topsFor = (end: number): number[] => [end - need, ...edges].filter((edge) => edge <= end - need + DUST && rests(edge)).sort((a, b) => b - a);
+          const feet = [laidFoot, ...edges].filter((edge) => edge <= laidFoot + DUST && rests(edge) && topsFor(edge).length > NONE).sort((a, b) => b - a);
+          if (feet.length === NONE) {
+            // No rest on the page: it stands as it was laid.
+            if (Math.abs(top - laidTop) > DUST || Math.abs(foot - laidFoot) > DUST) faults.push(`${at}: no rest on the page, and it stands from ${top} to ${foot}, laid from ${laidTop} to ${laidFoot}`);
+            continue;
+          }
+          if (cuts(top).length > NONE) faults.push(`${at}: its top at ${top} cuts ${cuts(top).join(', ')}`);
+          if (cuts(foot).length > NONE) faults.push(`${at}: its foot at ${foot} cuts ${cuts(foot).join(', ')}`);
+          if (Math.abs(foot - feet[NONE]!) > DUST) faults.push(`${at}: its foot at ${foot}, the nearest rest over its tool is ${feet[NONE]}`);
+          else if (Math.abs(top - topsFor(foot)[NONE]!) > DUST) faults.push(`${at}: its top at ${top}, the nearest rest for its lines is ${topsFor(foot)[NONE]}`);
+          if (Math.abs(top - laidTop) < DUST && Math.abs(foot - laidFoot) < DUST) stood += ONE; else moved += ONE;
+        }
+      }
+    }
+    expect(faults).toEqual([]);
+    // The test meets both: plates that stand as they were laid, and plates that had to give.
+    expect([stood > NONE, moved > NONE]).toEqual([true, true]);
+  }, G2_READS_FILES_MS);
+
   it('reads the rules by their own door and the plan by its lines: no rule is worked out in the drawing', () => {
     expect(importsOf(FILE).filter((from) => !MAY_READ.includes(from))).toEqual([]);
   });
