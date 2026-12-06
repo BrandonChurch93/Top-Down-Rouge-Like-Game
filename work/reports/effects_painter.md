@@ -1,5 +1,18 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 4:11 AM MT: THE HATCHETS' ONE MORE COLUMN (the head 1.3 times as large within the hit circle, the fan born at the saddle); the lead's word on the Pyre's listing
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 4:06 AM: the Pyre's two sheets with the knight and the stone's sheet received, not looked at yet; my finding of the ground taken as written; MY PICK STANDS AS A REQUEST (the scene lists the Pyre Nova's ring twice, under and over, with a word that tells the two; the scribe writes the line into kit/REQUESTS.md; the scene builder builds it in T52; the Pyre stays out of the register until his look); the stone's shadow to the Phase 3 look list; say at once if the disk comes within 1 GB again.
+
+- THE COLUMN (assets-src/fx-hatchet/sheet_column.py, by script, NO TAKE, nothing built): `assets-src/fx-hatchet/proof/Dusk Knight - Cinder Hatchets A as mailed beside the head 1.3 times as large and the fan born at the saddle, laid by script, computer at the closer view - main 06f459f6 - 2542x3945.png` (1,050,175 B); `assets-src/fx-hatchet/proof/Dusk Knight - Cinder Hatchets A as mailed beside the head 1.3 times as large and the fan born at the saddle, laid by script, upright phone at the closer view - main 06f459f6 - 2542x4359.png` (1,039,381 B).
+- MEASURED on the drawn picture: computer, A [44, 43] px, farthest paint 27.4 of the hit radius 26.6, head [25, 27]; the other [46, 40] px, farthest paint 25.6, head [33, 34]: 1.263 times by the root of its paint's count, 1.29 by its box. Upright phone: A [53, 51], 32.5 of 32.1, head [31, 32]; the other [56, 49], 31.5, head [40, 42]: 1.29 and 1.301. Every picture differs from the bare still; every two of a row differ.
+- HOW: a hatchet 1.3 times as large cannot be whole within the hit circle (A is already as long as the circle is wide), so the script takes 148 of the 557 px of its length out of the wrapped haft; the head is not touched.
+- A FIND ABOUT A: its farthest paint stands 0.8 px past the hit radius on the computer and 0.4 on the phone; the other is laid with a rim and stays within.
+- MY PICK: the other, for the head and for the birth at the saddle, red first, no take; its eight faults are in assets-src/fx-hatchet/faults/column.txt. NOTHING IS BUILT before the lead rules A or that.
+- NOT DONE: as below, less the column.
+
 ## Dec 6, 2026, 4:02 AM MT: THE PYRE WITH THE KNIGHT (a new fault: the ring hides him); the stone beside him; land 1's ground on my sheets was NOT the game's; the disk at 0
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
