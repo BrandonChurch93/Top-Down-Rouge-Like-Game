@@ -33,7 +33,8 @@ import { gustOver, gustsHanded } from './gust-hand';
 import { chevronsHanded, chevronsOver } from './chevron-hand';
 import { laneCardOf } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
-import { aidFacts, aidOver } from './aid-hand';
+import { aidFacts, aidOver, aidTurn } from './aid-hand';
+import { rideAid } from './aid-lay';
 import type { AidOrbit, AidTone, AidWay } from './aid-hand';
 import { gustSettleReachL, gustSettleStepOf } from '../gust';
 
@@ -46,6 +47,8 @@ const scene = createLevelScene();
 top.addChild(scene.root);
 scene.resize(width, height);
 let shown: State | null = null;
+/** The tick the last state was laid at: a ride by hand counts from it (aidRide). */
+let laidAt = 0;
 
 // The world's door, as the app calls it: the shared pack and la1's (the pack's bodies are la1's).
 const door = install('/assets/');
@@ -86,6 +89,7 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   state.run.gateTick = tick;
   scene.tick(state, []);
   shown = state;
+  laidAt = tick;
   const px = Math.max(width / v.w, height / v.h);
   return {
     land: asked.land, enemies: state.enemies.length, hazards: state.hazards.length,
@@ -143,6 +147,25 @@ const packDev = {
   chevronsHanded,
   /** What the page laid of the facing aid since it began, and where the knight's item stood (dev/aid-hand.ts). */
   aidFacts,
+  /**
+   * The facing aid's ride by hand, a tick on (dev/aid-lay.ts, rideAid; dev/aid-clip.mjs): of the lay `aid`
+   * alone, on the state the last `load` laid. The scene is ticked once, as the game ticks it; the picture is
+   * then asked as every picture of this page. `way` in degrees of the state. Returns the tick and where his
+   * shown feet lie in the window, in px.
+   */
+  aidRide(q: { way: number; gallop: boolean; sweep?: boolean }): { tick: number; x: number; y: number; shapes: number } {
+    if (!shown || shown.hazards.length === 0) throw new Error('Nothing of the lay aid is loaded: call packDev.load first');
+    const state = shown;
+    state.clock.tick += 1;
+    state.clock.wave = state.clock.tick;
+    const way = (q.way * Math.PI) / 180;
+    const feet = rideAid(state, state.hazards[0]!.id, laidAt + 1, { way, gallop: q.gallop, sweep: q.sweep === true }, 0.5);
+    aidTurn(way, feet.x, feet.y);
+    scene.tick(state, []);
+    const v = state.view;
+    const px = Math.max(width / v.w, height / v.h);
+    return { tick: state.clock.tick, x: width / 2 + (feet.x - v.x) * px, y: height / 2 + (feet.y - v.y) * px, shapes: state.shapes.length };
+  },
   /** The Rallying Roar's times by the data's names, for the clip of its gust: the rules' ticks in a second, and how many its tell and its strike last (dev/gust-lay.ts lays them so). */
   roarTicks(): { hz: number; tell: number; strike: number; settle: number; share: number } {
     const hz = settingNumber('sim_step_hz');

@@ -4,6 +4,63 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 30 CLIP: the facing aid in motion, by hand (Dec 5, 2026, 6:20 PM MT)
+
+A SHEET REV, NOT A HAND-IN: nothing built, nothing wired, no painter of the game touched, no take. The lead, 6:03 PM
+MT: "THE CLIP: YES, and FIRST, before the threes ... About 4 s on the upright phone, the pick turning with the stick
+through a full turn and a halt, beside the Greatswords cut; and the SAME ride twice side by side, steel left and the
+contact shadows tone right, on the palest and on the darkest floor ... Say how many minutes it takes".
+
+HOW LONG: 6:04 PM to 6:20 PM MT by the clock: 16 minutes with the looking and this report (under the 40 of the order,
+so no stills went ahead). The frames took about 8 of them (960 pictures, software GL), the films and strips about 2.
+
+WHAT THE REV HOLDS (a child of e1597f18, MARKS 29; main not merged into it):
+- dev tools, reached by no game file: aid-lay.ts `rideAid` (the rider moved a tick by hand at the data's mount speed,
+  the aid's row held at his shown feet, the Greatsword's two side cuts listed about the way every
+  `w_greatsword_cooldown_s`, each for its `w_greatsword_cut<n>_hit_from_s` to `_to_s`, unscaled), aid-hand.ts
+  `aidTurn`, pack.ts `packDev.aidRide`, aid-clip.mjs (the frames: 4 rides of 240 ticks, one clock tick and one
+  scene tick a picture, so no still is drawn by draw() alone), aid-clip.py (the films and the strips).
+- 2 strips in assets-src/marks/proof/: `Dusk Knight - facing aid by hand, stills of the clip, steel over shadow
+  tone, upright phone, <palest|darkest> floor on main c2535c66 - 2046x768.png` (8 ticks, at 100 percent, each cell cut
+  out about his feet). The 2 films (.mp4, 1124x624, 4.00 s at 60 a second, about 4.5 MB each) are mailed, committed
+  nowhere.
+
+THE RIDE (my picks, a dev page's, nothing of the game): the blade, clear of his picture (the ruled offer); the way
+goes once round with the clock from right in 3 s while he gallops a ring of 1.91 L (the mount speed over that turn),
+then he stands 1 s with the aid as it last pointed; upright phone at 100 percent, the 559x579 px about him; his bar
+under the mount at 70 of 100; the palest and the darkest place of land 1's floor as on the MARKS 29 sheets.
+
+MEASURED by aid-clip.py on the pictures (tool figures: STATED until a test holds them):
+- at every one of the 240 ticks the two tones differ (405 px at the least on the pale floor, 402 on the dark): the
+  tool refuses a film where they do not; the 16 cells of each strip differ, each from each (120 pairs).
+- 226 of the 240 pictures of a ride are unlike each other (the alike ones stand in the halt); a cut is listed in 72.
+- the aid's middle moves 2.3 px a tick at the middle and 7.2 px (0.075 L) at the most, into tick 143 at 287 degrees;
+  it is over twice the middle speed in 55 of the 239 steps. So no jump of more than 0.075 L a tick, but at its
+  fastest (going up past his picture) it runs about three times its middle speed.
+
+WHAT I SEE ON THE STILLS (I read stills, I cannot watch a film: the motion itself is UNSEEN by me):
+- STEEL IS LOST IN THE GREATSWORD'S CUT: the cut is drawn over the aid and is white; at 287 degrees (tick
+  143) the steel blade inside it is all but gone and at 321 it is weak at the cut's edge; the shadow tone reads
+  through it at both. kit/FAULTS kind: a mark that
+  cannot be read against what lies on it.
+- the shadow tone reads as HIS (his contact shadow's family) on both floors and is never taken for the cut; its
+  fault: on the darkest grass it is the quieter of the two at 100 percent, and it is a dark spike near his horse.
+- BOTH: beside the ends of his bar (about 20 and 155 degrees) the blade's butt comes within a few px of the bar's
+  point and the two can be read as one arrow-ended bar: the bar's look of its own (plain ends, the 4:23 PM row)
+  would part them; so would a wider gap of the oval below him.
+- BOTH: straight up it stands about 2 L over his feet, above the plume: read alone it is a thing in the air.
+- his picture flips left and right as the way crosses up and down: the aid then is the only thing that says up.
+MY PICK, changed by the clip: THE SHADOW TONE, because the forward weapons' own white would hide the steel just when
+he strikes. The lead rules the tone.
+
+MEASURED 6:18 to 6:19 PM MT, alone, niced: tsc exit 0; the marks' quick list (tests/world/marks, standins, walls,
+outside-rides): 58 files, 57 passed, 1 failed; 1,596 tests, 1,595 passed, 1 failed: tests/sim/cards/outside-rides
+(`src/world/marks/dev/aid-lay.ts: place` has no row in SIGNS A's list; the row is with the cards' builder since 6:00
+PM MT, no answer yet). NOT RUN: the whole npm test, the build (a sheet rev), a real phone, hardware GL.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 3,650 working minutes at 6:20 PM MT. Disk: 3.7 GB free (the frames
+deleted).
+
+
 ## MARKS 29 SHEET: the facing aid, by hand, for Brandon (Dec 5, 2026, 6:00 PM MT)
 
 A SHEET REV, NOT A HAND-IN: nothing built, nothing wired, no painter of the game touched, no take. The lead, 4:54 PM

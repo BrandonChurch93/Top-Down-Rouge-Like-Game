@@ -171,5 +171,13 @@ export function aidOver(to: AidSet | null): void {
   }
 }
 
+/**
+ * The ride's next tick (dev/aid-lay.ts, rideAid; dev/aid-clip.mjs): the aid turns to `way` at his shown feet.
+ * Nothing where no aid is put.
+ */
+export function aidTurn(way: number, x: number, y: number): void {
+  if (set !== null) set = { ...set, way, x, y };
+}
+
 /** What the page laid since it began, and where the knight's item stood in the last picture. */
 export const aidFacts = (): { aids: number; bars: number; knightAt: { x: number; y: number } | null; reach: { near: number; far: number }; hz: number } => ({ aids, bars, knightAt, reach: { ...reach }, hz: settingNumber('sim_step_hz') });

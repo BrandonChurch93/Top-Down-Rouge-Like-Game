@@ -121,3 +121,68 @@ export function layAid(state: State, ask: AidAsk, shownAt: number): AidLaid {
   }
   return { row: row.id, feet, rider, mark, bodies };
 }
+
+/** The Greatsword's side cuts of a ride by hand: the tick an attack begins, and its way then. */
+export interface AidRide { way: number; gallop: boolean; sweep: boolean }
+
+/**
+ * THE RIDE BY HAND, a tick on (dev/aid-clip.mjs: the clip of the aid turning with the stick; the lead's word
+ * of Dec 5, 2026, 6:03 PM MT: "the pick turning with the stick through a full turn and a halt, beside the
+ * Greatswords cut"). The state is one `layAid` laid, its clock already moved a tick on by the page. No rule
+ * of the game runs: the rider is moved by hand a tick's ride along `way` at the data's mount speed (or
+ * stands), his picture's side the rules' own word as in `layAid`, the window's middle on him; the aid's row
+ * is held in its tell at his shown feet; and with `sweep` the Greatsword's two side cuts are listed as the
+ * weapon lists them (src/sim/weapons/greatsword.ts l.55 to l.70: a sector a cut, for its window of the
+ * attack, about the rider's place and his facing ON EACH TICK), `way` in the place of the rules' left or
+ * right, an attack beginning every `w_greatsword_cooldown_s` from the ride's first tick. PICK (the page's
+ * own): the windows are the data's as written, not scaled to the period as the weapon scales them
+ * (greatsword.ts, animScale), which changes nothing while the attack is shorter than its period.
+ * Returns his shown feet.
+ */
+export function rideAid(state: State, row: number, since: number, ask: AidRide, shownAt: number): { x: number; y: number } {
+  const hz = settingNumber('sim_step_hz');
+  const tick = state.clock.tick;
+  const u = { x: Math.cos(ask.way), y: Math.sin(ask.way) };
+  const step = ask.gallop ? state.build.derived.mountSpeed / hz : 0;
+  const from = { ...state.rider.pos };
+  const to = { x: from.x + u.x * step, y: from.y + u.y * step };
+  state.rider.prev = from;
+  state.rider.pos = to;
+  state.rider.vel = { x: u.x * step * hz, y: u.y * step * hz };
+  if (Math.abs(u.x) > 1e-6) state.rider.facing = u.x > 0 ? 1 : -1;
+  state.view.x = to.x;
+  state.view.y = to.y;
+  const feet = { x: from.x + (to.x - from.x) * shownAt, y: from.y + (to.y - from.y) * shownAt };
+  const own = state.hazards.find((h) => h.id === row);
+  if (own && own.shape.kind === 'circle') {
+    own.shape.x = feet.x;
+    own.shape.y = feet.y;
+    // Held in its tell: its strike is always as far off as the lay put it.
+    own.liveAt = tick + hz;
+    own.endAt = tick + hz * 3;
+  }
+  const shapes: WeaponShape[] = [];
+  if (ask.sweep) {
+    const DEG = Math.PI / 180;
+    const radius = settingNumbers('w_greatsword_radius_L')[0]!;
+    const arc = settingNumbers('w_greatsword_arc_deg')[0]! * DEG;
+    const over = (settingNumber('w_greatsword_overlap_deg') * DEG) / 2;
+    const period = Math.max(1, Math.round(settingNumbers('w_greatsword_cooldown_s')[0]! * hz));
+    const nth = Math.floor((tick - since) / period);
+    const began = since + nth * period;
+    for (const cut of [1, 2] as const) {
+      const first = began + Math.round(proseNumber(`w_greatsword_cut${cut}_hit_from_s`) * hz);
+      const last = began + Math.round(proseNumber(`w_greatsword_cut${cut}_hit_to_s`) * hz) - 1;
+      if (tick < first || tick > last) continue;
+      const left = cut === 1;
+      const lo = left ? ask.way - arc + over : ask.way - over;
+      const hi = left ? ask.way + over : ask.way + arc - over;
+      shapes.push({
+        id: nth * 2 + cut, slot: 0, weapon: 'greatsword', form: 'base', from: first, until: last, phase: 'live',
+        shape: { kind: 'sector', x: to.x, y: to.y, rInner: 0, rOuter: radius, dir: (lo + hi) / 2, halfAngle: (hi - lo) / 2 },
+      } as WeaponShape);
+    }
+  }
+  state.shapes = shapes;
+  return feet;
+}
