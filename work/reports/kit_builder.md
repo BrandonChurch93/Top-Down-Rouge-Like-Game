@@ -5,6 +5,20 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 85: icon.close.light, THE CLOSE MARK IN A LIGHT INK FOR THE KIT'S DARK ICON BOX; RED FIRST; NOT WIRED (written 2:47 PM MT by the clock, Dec 6, 2026); HOLDS MAIN 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee; a child of KIT 84 1cf5ac05 (and so of KIT 78 2327b1e4, taken for T54)
+
+FIRST: no test of `npm test` holds the base's table; its `--check` is in the 21 checks, run on this rev (below).
+
+- ORDERED (the lead, 2:32 PM): "icon.close.light, a copy by code in the light ink of icon.hold.light, red first: YES, build it for the round after T53; the apps builder binds it on dark boxes."
+- RED FIRST (commit 876ce3a49): tests/world/kit/ui_kit.close_light.test.ts, 3 tests, 2 failed, 1 passed; the output written before the cure: `assets-src/ui-kit/red/KIT 85 the close mark in a light ink, the register holds no such row, before the cure.txt`.
+- THE FAULT IN NUMBERS (MEASURED by the test's own reading, WCAG's ratio, the floor `contrast.large` of src/data/ui/rules.json, 3): the dark mark (the middle of its picture, 63 33 8) on the face of `button.iconbox` (23 19 15) is 1.26 to 1; the light ink (#f4ecd8) on it is 15.69 to 1. On `button.small.gold` the dark mark is 8.48 to 1 and stays.
+- THE CURE (commit 1206f2711, kit.json and pipeline/art/ui_kit.mjs): a row `icon.close.light` of kit.json (`copy_of` icon.close, `ink` as icon.hold.light, `by_code`), and its row of LAID_BY_CODE: awaited by `abandon_confirm` and `resume_panel`, the two screens whose carried layouts lay the dark mark on the dark box; the test holds that list to the layouts. THE PACK, a commit of its own (10d59aebf): register.json gains the one row (file kit/icon.close.png, 86 x 86, ink true, ink_colour #f4ecd8, asked_by none, awaited_by those two, hold run), pack.json's two hashes; NO PICTURE MOVES. 236 parts on 234 pictures.
+- NOT WIRED: no layout names it and none is changed; the apps builder's binding lays it where a layout lays icon.close on `button.iconbox` (90 carried layouts: 66 of resume_panel, 24 of abandon_confirm, counted by my probe, STATED).
+- MEASURED ALONE on 10d59aebf6bada636b6d26e660161a4428881dca, 2:42 to 2:47 PM, nothing beside it, 0 files dirty: the 21 checks all exit 0 (kit --check "236 parts on 234 pictures, 7 by code, 0 lacking, 239 files, 30502332 bytes, whole"; trim, redrawn, rims, tall, faces, inset, base table whole; tsc exit 0). Tests: 37 files (the 32 of tests/world/kit without ui_kit.lay.test.ts, tests/ui/paint-kit, kit_lacking, paint-rims, tests/engine-math, tests/no-clock), 347 passed, 0 failed, 1 expected fail, 81.53 s.
+- NOT RUN: tests/world/kit/ui_kit.lay.test.ts (the ride), `npm run marks`, the build, the whole `npm test`. OWED before it rides a round: a child with the landed main merged, measured whole.
+- Files outside my folders: public/assets/ui (register.json, pack.json). src/data/MANIFEST.json and the rides' hashes: not touched.
+
+
 ## KIT 84: A SHEET, NO REV. DEFEAT IN A RING, THE FIELD ALONE UNDER MORE OR LESS BLACK; AND A FAULT OF MY KIT 79 FOUND: DEFEAT ALREADY DIMS ITS FIELD (written 2:36 PM MT by the clock, Dec 6, 2026); stills from the build of 0d1d3de1 (no code over KIT 78 2327b1e4) over main 7e5612b0
 
 By the lead's ruling of 2:11 PM MT ("a second hand sheet, the field dimmed under the whole Defeat screen at 0.35 and at 0.50 ...; the knight, the seal and the panel not dimmed; the cut at 91.0; upright phone and computer; nothing built before my look"). A sheet rides in no round. Nothing built, no layout moved.

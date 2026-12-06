@@ -1605,6 +1605,10 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 85: icon.close.light, the close mark's own picture drawn by code in a light ink; nothing generated, no picture made
+
+No take, no call of a model, no new file of a picture. `icon.close.light` is a row of `kit.json` (`copy_of` icon.close, `ink` #f4ecd8 as `icon.hold.light`, `icon.banish.light` and `icon.reroll.light`): the register gives the dark mark's file with `ink` and `ink_colour`, and the game's painter draws the picture's shape in that colour, its alpha kept. Who waits for it is `LAID_BY_CODE` of `pipeline/art/ui_kit.mjs`. Then `npm run kit`. Held by `tests/world/kit/ui_kit.close_light.test.ts`.
+
 ## KIT 84: Defeat in a ring, the field alone under more or less black, the knight, the seal and the panel as they are; a sheet by hand, nothing built, nothing generated
 
 Written 2:37 PM MT by the clock, Dec 6, 2026. By the lead's ruling of 2:11 PM MT. No take, no call of a model.
