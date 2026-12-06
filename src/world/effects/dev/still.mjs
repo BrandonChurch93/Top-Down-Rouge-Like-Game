@@ -54,6 +54,8 @@ const stun = typeof a.stun === 'string' ? Number(a.stun) : 0;
 const weaveAt = typeof a.weave === 'string' ? Number(a.weave) : -1;
 /** --halt 1500: from that tick the page's rider stands still (dev.ts, halt): another ride from then on, said in the facts. */
 const haltAt = typeof a.halt === 'string' ? Number(a.halt) : -1;
+/** --meet 900: from that tick the page's rider rides at the bodies nearest him (dev.ts, meet): another ride from then on, said in the facts. */
+const meetAt = typeof a.meet === 'string' ? Number(a.meet) : -1;
 const more = typeof a.more === 'string' ? a.more.split(',').map(Number).filter((t) => t > tick).sort((x, y) => x - y) : [];
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const blood = a.blood !== 'off';
@@ -123,6 +125,7 @@ async function open(name) {
     await page.evaluate(([w]) => window.effectsDev.want(w), [want]);
     await page.evaluate(([t]) => window.effectsDev.weave(t), [weaveAt]);
     await page.evaluate(([t]) => window.effectsDev.halt(t), [haltAt]);
+    await page.evaluate(([t]) => window.effectsDev.meet(t), [meetAt]);
     // --level 1.4: the page's own rider on land 1's level 4, kept alive by the contract's test switch (dev.ts, startRun): not a ride of a stored replay
     const lvl = typeof a.level === 'string' ? a.level.split('.').map(Number) : null;
     // --zoom 0.75: the ride starts at that row of `field_zoom_start_choices` (RunStart.fieldZoomStart): the closer view
@@ -130,7 +133,7 @@ async function open(name) {
     // --starter rime_glaive: the ride begins with that weapon in the place of the first ride's (dev.ts, startRun)
     const starter = typeof a.starter === 'string' ? a.starter : null;
     await page.evaluate(([s, f, l, z, st]) => window.effectsDev.startRun('computer', s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined, z ?? undefined, st ?? undefined), [seed, field ? field.width / field.height : null, lvl, zoom, starter]);
-    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}${starter ? `, begun with the weapon ${starter} in the place of the first ride's starter` : ''}`;
+    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}${starter ? `, begun with the weapon ${starter} in the place of the first ride's starter` : ''}${meetAt >= 0 ? `, from tick ${meetAt} steered at the bodies nearest him (dev.ts, meet)` : ''}`;
   }
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
@@ -1434,6 +1437,61 @@ try {
       urls.forEach((u, i) => writeFileSync(`${OUT}/four-${name}-t${at}-${which[i]}.png`, Buffer.from(u.split(',')[1], 'base64')));
       writeFileSync(`${OUT}/four-${name}-t${at}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, replay: typeof a.replay === 'string' ? a.replay : null, ...sum, bodies: got.enemies }, null, 1));
       console.log(`effects still: ${name}: four: tick ${sum.tick}: ${sum.mean.toFixed(3)} by the mean of the channels at pixel ${sum.meanAt.join(',')} (the strongest channel ${sum.most.toFixed(3)} at ${sum.mostAt.join(',')}), the cap ${sum.cap}, ${sum.over} of ${sum.floor} floor pixels over the cap, listed ${JSON.stringify(sum.listed)}, the knight at ${sum.rider.join(',')}, ${sum.pxPerL.toFixed(2)} px a L`);
+      await w.context.close();
+    }
+  }
+  // --reach greatsword --starter greatsword --reachfrom 900 --reachages 1,4,8,11 [--reachnear 2.5 --reachcrowd 6] [--reachstate today|trial|thin|over|none] [--reachalpha 0]:
+  // WHERE A WEAPON OF HIS STRIKES (the lead's order of Dec 6, 2026, 9:28 AM MT), A BLOW OF A REAL RIDE: the page's own rider with that weapon from the start; from
+  // the tick named the ride goes on a tick at a time until the RULES list a shape of the weapon they did not list the tick before (a blow begins) while --reachcrowd bodies
+  // or more stood in it the tick before and --reachleft or more still live in it (dev.ts, blowNow: aimed, ahead; a flying shape's lane is carried on to --reachnear L) and no older shape of the weapon is listed (--reachphase tell: and the new shape is of that phase); the picture is then drawn at each of --reachages STEPS of the rules (dev.ts, rideOn: a step is a tick of the world but while a hand of cards holds the world still, when the scene's own clock runs the show on; the json says how many of the steps the world stood)
+  // after it, as <out>/reach-<window>-<look>-<state>-a<age>.png. The blow is found by the state alone, so every state of the sheet finds the same one (the
+  // sheet's script checks the tick). `today`: the game's painters. `none`: a painter that lays nothing for the weapon's shapes (the bare twin a sheet's script reads
+  // the paint against). `trial`, `thin`, `over`: the switches of the trial code (dev.ts, reach; laid by assets-src/fx-greatsword/reach_code.py, refused without it).
+  // Every state draws at the same ticks the same number of times, so the scene's shake is the same in all of them. <out>/reach-<window>-<look>-<state>.json says each.
+  if (typeof a.reach === 'string') {
+    const look = a.reach;
+    const ages = (typeof a.reachages === 'string' ? a.reachages : '1,4,8').split(',').map(Number).sort((x, y) => x - y);
+    const nearL = typeof a.reachnear === 'string' ? Number(a.reachnear) : 2.5;
+    const crowd = typeof a.reachcrowd === 'string' ? Number(a.reachcrowd) : 6;
+    const state = typeof a.reachstate === 'string' ? a.reachstate : 'today';
+    const alpha = typeof a.reachalpha === 'string' ? Number(a.reachalpha) : 0;
+    const phase = typeof a.reachphase === 'string' ? a.reachphase : '';
+    const left = typeof a.reachleft === 'string' ? Number(a.reachleft) : 0;
+    const from = typeof a.reachfrom === 'string' ? Number(a.reachfrom) : 600;
+    const within = typeof a.reachwithin === 'string' ? Number(a.reachwithin) : 3600;
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const has = await w.page.evaluate(() => typeof window.effectsDev.reach === 'function');
+      if (state !== 'today' && state !== 'none' && !has) { failed = true; console.error(`effects still: ${name}: the state "${state}" is of the trial code, which this tree does not hold (python3 assets-src/fx-greatsword/reach_code.py lay)`); await w.context.close(); continue; }
+      const switches = has ? await w.page.evaluate(([m]) => window.effectsDev.reach(m), [state === 'none' ? 'today' : state]) : null;
+      if (state === 'none') await w.page.evaluate(([l]) => window.effectsDev.blowHidden(l), [look]);
+      let got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
+      let before = new Set((await w.page.evaluate(([l, n]) => window.effectsDev.blowNow(l, n), [look, nearL])).ids);
+      let begun = null, begunStep = 0;
+      const passed = [];
+      for (let t = from + 1; t <= from + within && got.end === 'reached'; t++) {
+        got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        const now = await w.page.evaluate(([l, n]) => window.effectsDev.blowNow(l, n), [look, nearL]);
+        const fresh = now.ids.filter((id) => !before.has(id));
+        if (fresh.length && fresh.length === now.ids.length && (!phase || now.shapes.every((x) => x.phase === phase))) {
+          if (now.aimed >= crowd && now.ahead >= left) { begun = now; begunStep = got.step; break; }
+          passed.push([now.tick, now.aimed, now.ahead, now.near]);
+        }
+        before = new Set(now.ids);
+      }
+      if (!begun) { failed = true; console.error(`effects still: ${name}: no blow of ${look} began aimed at ${crowd} bodies within ${nearL} L from tick ${from} in ${within} ticks (${got.end}); blows passed [tick, bodies of the tick before in it, living bodies in it, bodies near]: ${JSON.stringify(passed.slice(-400))}`); await w.context.close(); continue; }
+      const said = [];
+      for (const age of ages) {
+        got = await w.page.evaluate(([x]) => window.effectsDev.rideOn(x), [begunStep + age - got.step]);
+        const shot = await w.page.evaluate(([al, l, n]) => { const d = window.effectsDev; const url = d.png(al); return { url, drawn: d.blowsDrawn([l, 'pyre_nova']), rules: d.blowNow(l, n), rider: d.riderNow(), bodies: d.bodies() }; }, [alpha, look, nearL]);
+        const file = `${OUT}/reach-${name}-${look}-${state}-a${age}.png`;
+        const bytes = pngBytes(shot.url);
+        writeFileSync(at(file), bytes);
+        said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), age, tick: got.tick, step: got.step, stood: begunStep + age - got.step === 0 ? age - (got.tick - begun.tick) : null, drawn: shot.drawn, rules: shot.rules, rider: shot.rider, bodies: shot.bodies });
+        console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}  step ${got.step}, ${age - (got.tick - begun.tick)} of the ${age} steps since the blow the world stood  (the blow began at ${begun.tick} aimed at ${begun.aimed} bodies of the tick before, ${begun.ahead} of the living in it, ${begun.near} within ${nearL} L)`);
+      }
+      writeFileSync(at(`${OUT}/reach-${name}-${look}-${state}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, switches, alpha, by: 'a blow of the ride itself: the rules\' own shapes, nothing laid by the page but, in the states trial and thin, the twin of the Greatsword\'s sector on the ground (dev.ts, withReachTwins)', from, nearL, crowd, began: begun, passed, pxPerL: got.pxPerL, stills: said }, null, 1) + '\n');
       await w.context.close();
     }
   }

@@ -77,6 +77,8 @@ import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
 import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
+import { REACH_TRIAL, greatswordReach } from '../reach';
+import { lightLeft } from '../weapons';
 import { STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone } from '../stones';
 import { pyreRing } from '../pyre';
 import { FIREBALL_PART_SETTING } from '../open';
@@ -118,6 +120,11 @@ let weaveFrom = -1;
 /** From this tick the page's rider stands still (`halt`); -1: never. */
 let haltFrom = -1;
 const WEAVE_TURN = (4 * Math.PI) / 5;
+/** From this tick the page's rider rides at the bodies nearest him (`meet`); -1: never. The bodies whose middle he steers at: his way of riding. */
+let meetFrom = -1;
+/** Where the living bodies stood at the last `blowNow`, each with its radius. */
+let blowStood: { x: number; y: number; r: number }[] = [];
+const MEET_BODIES = 12;
 function inputs(state: State, hz: number): InputBody[] {
   const overlay = state.run.overlay;
   if (overlay !== null) {
@@ -150,6 +157,17 @@ function inputs(state: State, hz: number): InputBody[] {
     const a = (weaveFrom / (ROUND_S * hz)) * 2 * Math.PI + leg * WEAVE_TURN;
     return [{ type: 'steer', x: Math.round(Math.cos(a) * STEER_GRID) + 0, y: Math.round(Math.sin(a) * STEER_GRID) + 0 }];
   }
+  // `meet`: from that tick the rider steers at the middle of the living bodies nearest him (MEET_BODIES of them): he rides INTO the crowd in place of round it, so
+  // that a blow aimed by his way forward has bodies in it (for the sheet of where his weapons strike; another ride from that tick on, said in the facts).
+  if (meetFrom >= 0 && state.clock.tick >= meetFrom) {
+    const at = state.rider.pos;
+    const near = state.enemies.filter((e) => (e as unknown as { hp: number }).hp > 0).map((e) => ({ x: e.pos.x - at.x, y: e.pos.y - at.y })).sort((p, q) => Math.hypot(p.x, p.y) - Math.hypot(q.x, q.y)).slice(0, MEET_BODIES);
+    if (near.length) {
+      const mx = near.reduce((sum, p) => sum + p.x, 0) / near.length, my = near.reduce((sum, p) => sum + p.y, 0) / near.length;
+      const long = Math.hypot(mx, my);
+      if (long > 0) return [{ type: 'steer', x: Math.round((mx / long) * STEER_GRID) + 0, y: Math.round((my / long) * STEER_GRID) + 0 }];
+    }
+  }
   // `halt`: from that tick the rider steers nowhere and stands (for a still of a close strike that reaches
   // him: the page's own rider rides off during every tell; another ride from that tick on, said in the facts).
   if (haltFrom >= 0 && state.clock.tick >= haltFrom) return [{ type: 'steer', x: 0, y: 0 }];
@@ -161,6 +179,8 @@ function inputs(state: State, hz: number): InputBody[] {
 /** The inputs of a replay on hand, by the tick of the gate each was taken at; null while the page's own rider rides. */
 let replayInputs: Map<number, InputBody[]> | null = null;
 let played = 0;
+/** `rideOn`: the count of steps the ride stops at, or -1 (rideToTick stops at its tick alone). */
+let stepStop = -1;
 
 /** The ids of the bodies shown to the scene as held (`stunHere`), for a still alone; none in a ride. */
 let held: number[] = [];
@@ -512,8 +532,31 @@ function shownState(): State {
   return { ...st, enemies, hazards: [...st.hazards, ...q.hazards] } as unknown as State;
 }
 
+/**
+ * TRIAL (../reach.ts; the sheet of where his weapons strike): THE WEDGE'S FILL UNDER THE BODIES. The scene lists the Greatsword's sector over the bodies, the knight
+ * and the shots, so a fill its own painter lays lies over them. For the sheet the page lists A TWIN of each sector in a copy of the list, as a ring of the Pyre Nova's
+ * look, which the scene lists on the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS), with the sector's own ticks; a painter of the page lays the
+ * fill for it by the sector's own way and half angle, kept here by the twin's id. NOT OF THE GAME: the game needs the scene's row for it. No ride of the sheet
+ * carries a Pyre Nova.
+ */
+const reachTwins = new Map<number, { dir: number; half: number }>();
+const REACH_TWIN_BASE = Number.MAX_SAFE_INTEGER - 5000;
+const reachFill = greatswordReach(lightLeft);
+function withReachTwins(st: State): State {
+  if (!REACH_TRIAL.great || !REACH_TRIAL.twin) return st;
+  const twins: unknown[] = [];
+  for (const sh of st.shapes ?? []) {
+    if (sh.weapon !== 'greatsword' || sh.shape.kind !== 'sector') continue;
+    const sec = sh.shape as unknown as { x: number; y: number; rOuter: number; dir: number; halfAngle: number };
+    const id = REACH_TWIN_BASE - (sh.id % 1000);
+    reachTwins.set(id, { dir: sec.dir, half: sec.halfAngle });
+    twins.push({ ...sh, id, weapon: PYRE_LOOK, shape: { kind: 'ring', x: sec.x, y: sec.y, rInner: 0, rOuter: sec.rOuter } });
+  }
+  return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
+}
+
 function shownState0(): State {
-  const real = need().state;
+  const real = withReachTwins(need().state);
   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
   const st1 = marked && marked.on && marked.tick === real.clock.tick ? ({ ...st0, hazards: [...st0.hazards, marked.hazard] } as unknown as State) : st0;
   // the Banner's stand-in is laid FIRST of the two, as the rules would have laid an outline whose tell began before the mark's
@@ -839,6 +882,16 @@ const effectsDev = {
   },
   /** Ride the run to a tick of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
   /**
+   * The ride played on by exactly `n` steps of the rules, wherever the world's tick stands after them: a step is a
+   * tick of the gate, and while a hand of cards is open the world's tick stands still and the scene's own clock
+   * runs on (src/scenes/level/model.ts, stoodFor), so a short show of a weapon plays out over a world that stands.
+   * For a still a step after a blow began (still.mjs, --reach).
+   */
+  rideOn(n: number): { end: string; tick: number; step: number; hz: number; enemies: number; pxPerL: number } {
+    stepStop = played + Math.max(0, Math.floor(n));
+    try { return this.rideToTick(Number.MAX_SAFE_INTEGER); } finally { stepStop = -1; }
+  },
+  /**
    * `rideToStep`: the ride played on until so many steps of the rules are played (the count of an input of a
    * replay: tools/view.mjs, `--clock step`, its default), world tick by world tick. The world tick stands
    * still while a hand of cards is open, so the step asked for may lie in such a stand: the answer names the
@@ -854,6 +907,7 @@ const effectsDev = {
     const hz = settingNumber('sim_step_hz');
     let end = 'stepCap';
     for (let steps = 0; steps < 2 * tick + hz; steps++) {
+      if (stepStop >= 0 && played >= stepStop) { end = 'reached'; break; }
       if (sim.state.clock.tick >= tick) { end = 'reached'; break; }
       if (sim.state.run.end !== null) { end = 'runOver'; break; }
       // the forms of the bodies before the step: a body a hit kills is gone after it
@@ -920,7 +974,7 @@ const effectsDev = {
       const shown = spreads.length
         ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
         : sim.state;
-      scene.tick(shown, reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
+      scene.tick(withReachTwins(shown), reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, step: played, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
@@ -2184,6 +2238,8 @@ const effectsDev = {
   weave(fromTick: number): number { weaveFrom = fromTick; return weaveFrom; },
   /** From this tick the page's rider stands still (`inputs`); -1: never. Said before the run is ridden. */
   halt(fromTick: number): number { haltFrom = fromTick; return haltFrom; },
+  /** From this tick the page's rider rides at the bodies nearest him (`inputs`); -1: never. Said before the run is ridden. */
+  meet(fromTick: number): number { meetFrom = fromTick; return meetFrom; },
   /**
    * THE CONTROL of the trail's cap, for a still alone: true names for the fire line's shapes the same painter
    * with every stamp laid whole, as if alone (mutations.ts, `trailFire`, `asOne` false: what the game never
@@ -2303,6 +2359,79 @@ const effectsDev = {
     const second = (it: WorldItem): { p2x: number; p2y: number } => { const q = place({ ...it, x: it.x2, y: it.y2 } as WorldItem); return { p2x: q.px, p2y: q.py }; };
     return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}) }));
   },
+  /**
+   * FOR A SHEET OF WHERE A WEAPON OF HIS STRIKES (the lead's order of Dec 6, 2026, 9:28 AM MT): the shapes of that weapon the RULES list on this tick (the state's
+   * own, read only), by id, with the tick each is listed from, its phase and its kind; the living bodies within `nearL` of the knight, and those of them the blow is aimed at (`ahead`). A still's script calls it
+   * every tick and takes a blow by the first tick an id is listed.
+   */
+  blowNow(look: string, nearL: number): { tick: number; ids: number[]; shapes: { id: number; kind: string; phase: string; from: number; until: number }[]; near: number; ahead: number; aimed: number; bodies: number } {
+    const st = need().state, at = st.rider.pos;
+    const shapes = (st.shapes ?? []).filter((sh) => sh.weapon === look).map((sh) => ({ id: sh.id, kind: String(sh.shape.kind), phase: String((sh as unknown as { phase?: string }).phase ?? ''), from: sh.from, until: sh.until }));
+    const living = st.enemies.filter((e) => (e as unknown as { hp: number }).hp > 0);
+    // the bodies the blow is aimed at: in a sector as the rules lay it, in a capsule's lane (a capsule in flight: its lane carried on to `nearL` from him), each by
+    // its own radius; `ahead` of the living, `aimed` of the bodies AS THEY STOOD AT THE LAST CALL (a blow of the rules strikes on the tick it is listed: who it
+    // kills is gone from the living by now)
+    const geo = (st.shapes ?? []).filter((sh) => sh.weapon === look).map((sh) => ({ g: sh.shape as unknown as { kind: string; x?: number; y?: number; rOuter?: number; dir?: number; halfAngle?: number; x0?: number; y0?: number; x1?: number; y1?: number; r?: number }, flight: (sh as unknown as { flight?: boolean }).flight === true }));
+    const off = (p: number, q: number): number => Math.abs(Math.atan2(Math.sin(p - q), Math.cos(p - q)));
+    const inBlow = (e: { x: number; y: number; r: number }): boolean => geo.some(({ g, flight }) => {
+      if (g.kind === 'sector') return Math.hypot(e.x - (g.x ?? 0), e.y - (g.y ?? 0)) <= (g.rOuter ?? 0) + e.r && off(Math.atan2(e.y - (g.y ?? 0), e.x - (g.x ?? 0)), g.dir ?? 0) <= (g.halfAngle ?? 0);
+      if (g.kind !== 'capsule') return false;
+      const x0 = g.x0 ?? 0, y0 = g.y0 ?? 0;
+      let dx = (g.x1 ?? 0) - x0, dy = (g.y1 ?? 0) - y0;
+      const long = Math.hypot(dx, dy);
+      if (!(long > 0)) return false;
+      if (flight) { dx = (dx / long) * nearL; dy = (dy / long) * nearL; }
+      const u = Math.max(0, Math.min(1, ((e.x - x0) * dx + (e.y - y0) * dy) / (dx * dx + dy * dy)));
+      return Math.hypot(e.x - (x0 + dx * u), e.y - (y0 + dy * u)) <= (g.r ?? 0) + e.r;
+    });
+    const stand = living.map((e) => ({ x: e.pos.x, y: e.pos.y, r: e.radius }));
+    const near = stand.filter((e) => Math.hypot(e.x - at.x, e.y - at.y) <= nearL);
+    const ahead = near.filter(inBlow).length;
+    const aimed = blowStood.filter(inBlow).length;
+    blowStood = stand;
+    return { tick: st.clock.tick, ids: shapes.map((x) => x.id), shapes, near: near.length, ahead, aimed, bodies: living.length };
+  },
+  /**
+   * The items of the kind `shape` with one of those looks in the picture just drawn (the scene's own list, read only), each with its two places as points of this
+   * picture (the shake in them, as `shapesListed`), its lengths in px, its way, its half angle and its ticks; and the knight's point and the px a L. A sheet's script
+   * reads the DRAWN paint against these.
+   */
+  blowsDrawn(looks: string[]): { pxPerL: number; knight: { px: number; py: number } | null; items: { id: number; look: string; shape: string; state: string; t: number; px: number; py: number; p2x: number; p2y: number; sizePx: number; size2Px: number; angle: number; arc: number; facing: number; stateSince?: number; until?: number; endAt?: number; keptUntil?: number }[] } {
+    const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
+    const cam = model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const shake = (scene as LevelView).shake();
+    const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
+    const place = (x: number, y: number): { px: number; py: number } => {
+      const dx = (x - cam.x - shake.x) * k, dy = (y - cam.y - shake.y) * k;
+      return { px: width / 2 + dx * cos - dy * sin, py: height / 2 + dx * sin + dy * cos };
+    };
+    const knight = model.out.find((it) => it.kind === 'rider');
+    return {
+      pxPerL: k,
+      knight: knight ? place(knight.x, knight.y) : null,
+      items: model.out.filter((it) => it.kind === 'shape' && looks.includes(it.look)).map((it) => {
+        const q = place(it.x2, it.y2);
+        return { id: it.id, look: it.look, shape: String(it.shape), state: String(it.state ?? ''), t: it.t, ...place(it.x, it.y), p2x: q.px, p2y: q.py, sizePx: it.size * k, size2Px: (it.size2 ?? 0) * k, angle: it.angle + shake.roll, arc: it.arc, facing: it.facing, ...(it.stateSince !== undefined ? { stateSince: it.stateSince } : {}), ...(it.until !== undefined ? { until: it.until } : {}), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}) };
+      }),
+    };
+  },
+  /**
+   * TRIAL (../reach.ts): the switches of the sheet of where his weapons strike. `today` the build; `trial` the wedge's fill under the bodies (by the page's twin),
+   * the Lance's after-light held, the hatchet on the far end and its tongue alone; `thin` as `trial` with the hatchets' sparks kept, weaker and shorter lived;
+   * `over` as `trial` with the fill laid by the cut's own item, over the bodies, as the game would lay it with no row of the scene.
+   */
+  reach(mode: 'today' | 'trial' | 'thin' | 'over'): typeof REACH_TRIAL {
+    const on = mode !== 'today';
+    REACH_TRIAL.great = on;
+    REACH_TRIAL.twin = mode === 'trial' || mode === 'thin';
+    REACH_TRIAL.lance = on;
+    REACH_TRIAL.hatchets = mode === 'thin' ? 'thin' : on ? 'inside' : 'today';
+    if (REACH_TRIAL.twin) register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = reachTwins.get(item.id); if (w) reachFill({ ...item, shape: 'sector', angle: w.dir, arc: w.half } as WorldItem, sink); });
+    return { ...REACH_TRIAL };
+  },
+  /** For a sheet's bare twin: a painter that lays NOTHING is named for the shapes of that look (the scene's stand-in is not drawn either). The page is loaded anew to have the game's again. */
+  blowHidden(look: string): void { register('shape', look, ANY, () => { /* nothing */ }); },
   /** The picture without the missiles in flight (true) or with them again (false): see `shotsHidden`. */
   shotsHide(on: boolean): void { shotsHidden = on; },
   /** A sheet's word (`quarrelsHere`, `shaft`): the game's painter's shaft for the pictures of this page from here on; 0 sets the game's own back. Nothing of it in the game. */
