@@ -28,7 +28,7 @@
 //     game" (the body and the glint are laid here BY CODE for the sheet: no take without the lead's word).
 //
 // Every painter is a function of its item, of the facts it is handed and of the sink: no clock of the
-// wall, no random number; the one memory is `shotPainter`'s, of what it drew (said there). No length, speed or time of the game is typed here: every figure below
+// wall, no random number, no memory. No length, speed or time of the game is typed here: every figure below
 // is a share (of the plan's own lengths, read by name) or a colour of the missile's own paint.
 import type { WorldItem, WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
@@ -291,55 +291,29 @@ export function sightGlint(sink: WorldSink, x: number, y: number, share: number,
 // ---------------------------------------------------------------------------------------------------
 // IN THE GAME: the painter of the kind `shot` (index.ts).
 
-/** What `shotPainter` keeps of a shot it drew: the way it flew when last it could be read, and where it was first seen. */
-interface SeenShot { liveAt: number; way: number; fromX: number | null; fromY: number | null }
-
 /**
- * How many shots `shotPainter` remembers, the oldest dropped first: a size of the painter's own memory and no
- * number of the game (a field of the plan holds far fewer missiles at once; a dropped one is read anew).
- */
-export const SHOTS_KEPT = 256;
-
-/**
- * The facts of a shot read from the scene's item of TODAY alone (src/scenes/level/model.ts, hazard: `x`, `y`
- * the head between the place it was and the place it is, `x2`, `y2` the place it was, `liveAt` its release),
- * with `seen`, the painter's memory of what it drew. Null: a shot whose way cannot be told yet.
+ * The facts of a shot read from the scene's item ALONE (src/contracts/world.ts, the kind `shot`: `from` the
+ * bow's mouth, `flown` the length of the way behind its head, and with them `angle` the missile's way, also
+ * where it stands for a tick; src/scenes/level/model.ts fills the three from its own memory of the flight).
+ * Null: a shot whose way cannot be told. The painter keeps nothing between two pictures: the memory it had of
+ * a shot's way and of the place it was first seen (PICKS S1 and S2 of the first build) went when the scene's
+ * item came to say both.
  *
- * PICK S1 (BALANCE-feel.md l.201 "the tail ... behind it"; the item says no way): the way is the line from the
- * place it was to its head. The two meet in a picture drawn at the very start of a tick (the loop's share 0;
- * a still by `draw()` alone): the way is then the one this painter read for the same shot (same id, same
- * release) in a picture before, so a flight does not pop to a round and back (kit/FAULTS.md "flicker or pop").
- * A shot never seen with a way is drawn round (`roundShot`). To undo: with the way on the item (the seam of
- * the scene's T48) this memory goes.
- * PICK S2 (l.201 the tail; the dev sheet's "never behind the bow it left"): how far it has flown is counted
- * from the place it was when first seen, if that was within its first two ticks (then that place is the
- * bowman's, or one step short of it: the tail is never longer than the flight); a shot first seen later is
- * given its whole tail. To undo: with the release place on the item this goes too.
- * NOT TOLD by today's item, so not drawn: the ease from the bow's mouth (no maker on a shot's item: it is
- * born at the flight height over its ground point), and WHICH missile it is: every enemy's shot is laid as the
- * arrow (the Toad's Acid Glob too: kit/FAULTS.md "one thing reads as another", said in the hand-in).
+ * PICK S1 (BALANCE-feel.md l.201 "the tail ... behind it"): where the scene has seen the missile, its way is
+ * the scene's word and its tail is never longer than the way it has flown. On an item the scene has seen at
+ * no tick (neither `from` nor `flown`: a state shown by hand) the way is the line from the place it was to
+ * its head and the tail is whole; where those two places meet as well, no way is told and the shot is drawn
+ * round (`roundShot`).
+ * NOT TOLD by the item, so not drawn: the ease from the bow's mouth (no height of the mouth on a shot's item:
+ * it is born at the flight height over its ground point), and WHICH missile it is: every enemy's shot is laid
+ * as the arrow (the Toad's Acid Glob too: kit/FAULTS.md "one thing reads as another", said in the hand-in).
  */
-export function shotFactsOf(item: WorldItem, now: number, seen: Map<number, SeenShot>): QuarrelFacts | null {
-  const liveAt = item.liveAt ?? Number.NEGATIVE_INFINITY;
+export function shotFacts(item: WorldItem): QuarrelFacts | null {
+  if (item.from !== undefined && item.flown !== undefined) return { travelled: item.flown, way: item.angle };
   const dx = item.x - item.x2, dy = item.y - item.y2;
-  let kept = seen.get(item.id);
-  if (kept && kept.liveAt !== liveAt) kept = undefined;
-  const told = dx !== 0 || dy !== 0;
-  if (!kept) {
-    if (!told) return null;
-    const early = now - liveAt < FIRST_TICKS;
-    kept = { liveAt, way: Math.atan2(dy, dx), fromX: early ? item.x2 : null, fromY: early ? item.y2 : null };
-    seen.delete(item.id);
-    seen.set(item.id, kept);
-    if (seen.size > SHOTS_KEPT) for (const first of seen.keys()) { seen.delete(first); break; }
-  } else if (told) {
-    kept.way = Math.atan2(dy, dx);
-  }
-  const travelled = kept.fromX !== null && kept.fromY !== null ? Math.hypot(item.x - kept.fromX, item.y - kept.fromY) : Number.POSITIVE_INFINITY;
-  return { travelled, way: kept.way };
+  if (dx === 0 && dy === 0) return null;
+  return { travelled: Number.POSITIVE_INFINITY, way: Math.atan2(dy, dx) };
 }
-/** S2: a shot first seen within this many ticks of its release is counted from the place it then was. */
-const FIRST_TICKS = 2;
 
 /**
  * A shot whose way is not told yet (PICK S1): its shadow, and at the flight height the collision disk itself as
@@ -363,14 +337,13 @@ export function roundShot(item: WorldItem, sink: WorldSink): void {
  * danger colour; the fit and the gauge pass in the four windows"): the look `arrowed` of `quarrelPainter`,
  * the code arrow's own two lines and tail with the painted quarrel inside them where the pack holds the piece
  * (`fx-quarrel/quarrel`), the arrow's own dark paint alone where it does not. It reads the item and the
- * sink; what it keeps between two pictures is its own (S1, S2) and nothing of the state.
+ * sink and keeps nothing between two pictures (`facts` below is set and read within one call).
  */
 export function shotPainter(book?: FrameBook): WorldPainter {
-  const seen = new Map<number, SeenShot>();
   let facts: QuarrelFacts | null = null;
   const arrow = quarrelPainter(() => facts, book, () => 'arrowed');
   return (item, sink): void => {
-    facts = shotFactsOf(item, sink.now ?? 0, seen);
+    facts = shotFacts(item);
     if (facts) arrow(item, sink);
     else roundShot(item, sink);
   };

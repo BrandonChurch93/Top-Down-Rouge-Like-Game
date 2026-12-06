@@ -1,5 +1,15 @@
 # effects_painter: report (newest on top)
 
+## Q7 T51: THE SHOT'S PAINTER KEEPS NOTHING (PUSHED, NOT HANDED IN: NO WHOLE RUN YET)
+
+Written 12:14 AM MT, Dec 6, 2026 (clock read). Start 2:32 AM MT, Dec 3; 4182 working minutes at this writing. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY: the scene's item of a shot says the missile's way (`angle`), the bow's mouth (`from`) and the length flown behind its head (`flown`) since the stick round (src/contracts/world.ts l.572-583; src/scenes/level/model.ts l.2958-2971). My painter still kept its own memory of each (a map by the shot's id, `SHOTS_KEPT`, `shotFactsOf`): two memories of one fact, and a still drawn by a fresh painter (a replay stepped to a tick) could show a round where the game shows an arrow, and a whole tail on a shot a step from the bow.
+- WHAT MOVED: `src/world/effects/shots.ts`: `shotFactsOf`, `SeenShot`, `SHOTS_KEPT` and the map are gone; `shotFacts(item)` reads the item alone. Where `from` and `flown` are both said: the way is `angle`, the tail no longer than `flown`. Where neither is said (a state shown by hand): the way is the line from the place it was to the head and the tail is whole; where those two places meet as well, the round shot as before. `tests/world/effects/shots.test.ts`: the tests of the memory rewritten.
+- RED FIRST, MEASURED: before the build 4 failed of 16 in that file (a fresh painter drew a round where the item said a way; the same painter remembered a way by the id; the file held the map; a shot first drawn late had its whole tail). After: tsc clean (no output); quick list (`tests/world/effects`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`) 29 files, 474 passed, 0 failed, 0 skipped, 3 expected fail.
+- NOT DONE: no whole run (a file the game loads moved, so it is owed before a hand-in: I make it once, on the main of T50 merged in, in the re-pointed tree; the disk has under 1 GB free and no new tree fits). No still of a shot remade: STATED, not measured on a picture, that the game's own play looks as before (there the scene's word and my old memory agreed).
+- PICK (mine, a wrong one costs little): an item with `from` and `flown` is believed over its two places (the contract's line: "With it `angle` says the missile's way").
+
 ## Q7 T51: THE PENNANT'S CLOTH FROM PALE TO GOLD, A SHEET (NOTHING BUILT); THE FORWARD WEAPONS' WHITE OUTLINES, WHICH ARE IN MY TABLE; THE LEAD'S WORD ON THE LEVEL UP SHEETS
 
 Written 12:10 AM MT, Dec 6, 2026 (clock read). Start 2:32 AM MT, Dec 3; 4178 working minutes at this writing. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
