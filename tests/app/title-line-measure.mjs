@@ -12,7 +12,7 @@
 // in the step it stood in (ASK_STEP_MS before it or later): what the page begins when its first screen stands.
 // It judges nothing: it prints lines that begin `title-line:` and, last, one line of JSON.
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { launch } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
@@ -33,6 +33,15 @@ const READ_MS = Number(arg('read', '0'));
 /** `shot=<folder>`: with `ride=1`, the page as it is seen SHOT_MS after the press is written there, one a window of run 1. */
 const SHOT = arg('shot');
 const SHOT_MS = 3000;
+/** `window=<name>`: that window alone. */
+const ONLY = arg('window');
+/**
+ * The names of the carried layouts (src/ui/layouts/<screen>/<name>.json): the build makes one .js file for each
+ * by the lazy glob of src/ui/layouts.ts, named `<name>-<hash>.js`. Read to tell such a file from the code's own.
+ */
+const LAYOUT_NAMES = new Set(readdirSync(at('src', 'ui', 'layouts'), { withFileTypes: true }).filter((e) => e.isDirectory())
+  .flatMap((e) => readdirSync(at('src', 'ui', 'layouts', e.name)).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -'.json'.length))));
+const layoutOf = (path) => { const m = /\/([^/]+)-[A-Za-z0-9_-]+\.js$/.exec(path); return m !== null && LAYOUT_NAMES.has(m[1]) ? m[1] : null; };
 const STAND_MS = 600000;
 const ASK_STEP_MS = 100;
 if (!existsSync(join(dir, 'index.html'))) { console.log(`title-line: no built site at ${dir}`); process.exit(1); }
@@ -84,7 +93,7 @@ const sum = (rows) => rows.reduce((n, r) => n + r.bytes, 0);
 const folderOf = (path) => { const m = /assets\/([^/]+)\//.exec(path); return m ? m[1] : extname(path).slice(1) || 'page'; };
 try {
   for (let run = 1; run <= RUNS; run++) {
-    for (const name of ['wide', 'ipad', 'phoneUpright', 'phoneSideways']) {
+    for (const name of ['wide', 'ipad', 'phoneUpright', 'phoneSideways'].filter((w) => ONLY === null || w === ONLY)) {
       const win = windows[name];
       const family = Object.keys(rules.shapes).find((f) => rules.shapes[f].pt[0] * rules.shapes[f].px_per_pt === win.width && rules.shapes[f].pt[1] * rules.shapes[f].px_per_pt === win.height);
       if (!family) { console.log(`title-line: ${name}: no family of rules.json has a reference window of ${win.width} by ${win.height} px`); continue; }
@@ -156,6 +165,21 @@ try {
           const byPress = all.filter((r) => r.done !== null && r.done <= pressed);
           console.log(`title-line: ${TAG}: run ${run}: ${name}: read ${READ_MS} ms: the press came ${pressed - stood.at} ms after the Title stood; come by the press ${byPress.length} files, ${sum(byPress)} B; by folder against the stand ${JSON.stringify(folders)}`);
           const rideLine = { tag: TAG, rate: RATE, run, window: name, ride: true, stateMs: rode.state === null ? null : rode.state - pressed, stepMs: rode.step === null ? null : rode.step - pressed, come: inWait.length, comeBytes: sum(inWait), uiAfterState: late.length, twice: twice.length, twiceBytes: sum(twice), kit: rode.kit ?? null, readMs: READ_MS, pressAfterStandMs: pressed - stood.at, folders };
+          // THE JS FILES (the lead's row of Dec 6, 2026, 8:30 AM MT: "what the lazy glob of src/ui/layouts.ts costs
+          // after RIDE in requests and seconds on the slow line"): the .js answers by when they were asked (before
+          // the Title stood, while it was read, after the press), the layouts' files apart from the code's, and
+          // when the last of each came after the press. The seconds of a class are its bytes on this line alone.
+          const js = all.filter((r) => extname(r.path) === '.js');
+          const when = (r) => (r.asked <= stood.at ? 'beforeStand' : r.asked <= pressed ? 'whileRead' : r.asked <= end ? 'afterPress' : 'afterStep');
+          const jsBy = {};
+          for (const r of js) {
+            const o = ((jsBy[when(r)] ??= {})[layoutOf(r.path) === null ? 'code' : 'layouts'] ??= { files: 0, bytes: 0, lineS: 0, lastComeMs: null });
+            o.files += 1; o.bytes += r.bytes; o.lineS = Math.round((o.bytes / RATE) * 10) / 10;
+            if (r.done !== null) o.lastComeMs = Math.max(o.lastComeMs ?? -Infinity, r.done - pressed);
+          }
+          const screensAfter = [...new Set(js.filter((r) => r.asked > pressed && layoutOf(r.path) !== null).map((r) => layoutOf(r.path).replace(/_(computer|ipad|sideways_phone|upright_phone)(_t\d+)?$/, '')))].sort();
+          rideLine.js = jsBy; rideLine.layoutsAfterPress = screensAfter;
+          console.log(`title-line: ${TAG}: run ${run}: ${name}: the .js answers ${JSON.stringify(jsBy)}; the layouts asked after the press: ${screensAfter.length} moments: ${screensAfter.join(' ')}`);
           table.push(rideLine);
           console.log(`title-line: ${TAG}: run ${run}: ${name}: RIDE pressed by the pointer: the ride's state stood after ${rideLine.stateMs} ms, its first step after ${rideLine.stepMs} ms${rode.step === null ? ` (NOT REACHED; laid ${rode.laid}${rode.fault ? `; ${rode.fault}` : ''})` : ''}; come in that wait ${rideLine.come} files, ${rideLine.comeBytes} B; files of assets/ui asked after the state stood ${late.length}${late.length ? ` (${late.slice(0, 3).map((r) => r.path.split('/').pop()).join(', ')} ...)` : ''}; files asked twice ${twice.length}, ${rideLine.twiceBytes} B${twice.length ? ` (${[...new Set(twice.map((r) => folderOf(r.path)))].join(', ')})` : ''}; the kit ${JSON.stringify(rode.kit ?? null)}; faults ${faults.length}`);
         }
