@@ -30,8 +30,13 @@ const MATTE_SHARE = 1 / 8;
  * of Dec 6, 2026, 12:56 PM MT, (1): "YES, CUT FREE WITH HIS OWN SHADOW ... red first where a test can hold it (the file
  * carries clear pixels at its border on all four sides; the box of the layout holds the hand and the shadow whole)";
  * and of 1:15 PM MT: "the upright phone KEEPS THE PICTURE OF TODAY (its own file, the patch with its ground) ...; the
- * wiring you build now is for the computer, the iPad and the phone held sideways alone"). The other cut keeps its matte. */
-const FREE = ['art.defeat.knight.sword'];
+ * wiring you build now is for the computer, the iPad and the phone held sideways alone").
+ * KIT 88. The upright phone's cut too (his ruling of 2:58 PM MT, a change of that of 1:15 PM: "with the field at 0.60
+ * the upright phone takes the knight cut free at 91.0 as the working look too, so the four windows wear one look"; of
+ * 3:25 PM MT: "THE PIECE cut free on the upright phone: yours, red first, as KIT 78 made the other"). Each with the
+ * outlines of the hand-set file it holds: the one the knight and his sword, the other the knight alone (the sword
+ * lies under its box's foot and is no part of it). No cut keeps the matte now; its test stays for one that takes it. */
+const FREE: Record<string, string[]> = { 'art.defeat.knight.sword': ['knight', 'sword'], 'art.defeat.knight': ['knight'] };
 /** The hand-set outline the free cut is made by, a file of the kit's folder (assets-src/ui-kit/free/cut.py reads it). */
 const OUTLINE = 'free/outline.json';
 /** The share of whole a px one in from a free cut's border may hold at most, so that no straight edge of its shadow
@@ -580,7 +585,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     }
   });
 
-  it('holds the Defeat art as two cuts of the picture Brandon picked, every colour pixel for pixel, the one faded to nothing at its four sides, the one with the sword cut free of its ground by the hand-set outline, registered not approved, asked by the placeholder\'s name', () => {
+  it('holds the Defeat art as two cuts of the picture Brandon picked, every colour pixel for pixel, each cut free of its ground by the hand-set outline, the one with his sword, the other the knight alone, registered not approved, asked by the placeholder\'s name', () => {
     const binds = JSON.parse(readFileSync(join(ROOT, SRC, 'binds.json'), 'utf8')).rows as Record<string, { piece: string; take: string; take_from?: string; status: string }>;
     const asks = asksOf(ROOT);
     // Every name of the Defeat art STOOD_FOR gives is one of the two, and each is asked by Defeat alone: by the placeholder's name or by the part itself.
@@ -595,7 +600,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     const placed = new Map<string, [number, number]>();
     for (const name of CUT) {
       const b = binds[name]!, row = register.parts[name]! as Row & { status?: string; asked_by?: string[] };
-      const free = FREE.includes(name);
+      const free = Object.hasOwn(FREE, name);
       expect(asking(name).length, name).toBeGreaterThan(0);
       expect(asks.get(name)?.screens, name).toEqual(['defeat']);
       expect(row.asked_by, name).toEqual(['defeat']);
@@ -652,19 +657,19 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       }
       expect(faults, `${name}: px with ink at an edge, whole nearer a side than ${band} px, not whole farther in, falling on the way in`).toEqual({ edge: 0, soon: 0, late: 0, falls: 0 });
     }
-    // The two are one knight: the same left edge, top and width; the one without the sword is the shorter.
+    // The two are one knight: the same left edge and width; the one without the sword is the shorter.
     const [knight, sword] = [register.parts['art.defeat.knight']!, register.parts['art.defeat.knight.sword']!];
     expect(knight.size[0]).toBe(sword.size[0]);
     expect(knight.size[1]).toBeLessThan(sword.size[1]);
-    expect(FREE.every((n) => CUT.includes(n))).toBe(true);
+    expect(Object.keys(FREE).every((n) => CUT.includes(n))).toBe(true);
+    expect(placed.get('art.defeat.knight')![0]).toBe(placed.get('art.defeat.knight.sword')![0]);
 
     // KIT 78. THE CUT MADE FREE OF ITS OWN GROUND. Its alpha is the hand-set outline's (assets-src/ui-kit/free/outline.json:
     // points typed on the picked picture, in its own px; no net, no model), over a shadow of one ink.
     const outline = JSON.parse(readFileSync(join(ROOT, SRC, OUTLINE), 'utf8')) as { picture: string; ground: { rim: number }; outlines: Record<string, [number, number][]> };
-    const rings = Object.values(outline.outlines);
-    expect(rings.length).toBeGreaterThan(0);
+    expect(Object.keys(outline.outlines).length).toBeGreaterThan(0);
     /** Whether a place of the picture lies inside one of the outlines (even-odd, a ray to the right). */
-    const inside = (px: number, py: number): boolean => rings.some((ring) => {
+    const inside = (rings: [number, number][][], px: number, py: number): boolean => rings.some((ring) => {
       let odd = false;
       for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
         const [xi, yi] = ring[i]!, [xj, yj] = ring[j]!;
@@ -673,7 +678,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       return odd;
     });
     /** How far a place of the picture lies from the nearest line of an outline, in the picture's px. */
-    const off = (px: number, py: number): number => {
+    const off = (rings: [number, number][][], px: number, py: number): number => {
       let least = Infinity;
       for (const ring of rings) for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
         const [ax, ay] = ring[j]!, [bx, by] = ring[i]!;
@@ -687,8 +692,11 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // that many px reaches its diagonal, and the line's own px is one more. Deeper than that every px is the knight's.
     const deep = outline.ground.rim * Math.SQRT2 + 1;
     const HALF = 0.5;     // a px's middle
-    for (const name of FREE) {
+    for (const [name, holds] of Object.entries(FREE)) {
       const b = binds[name]!, row = register.parts[name]!;
+      // The outlines this cut holds, each one of the hand-set file.
+      const rings = holds.map((held) => outline.outlines[held]!);
+      expect(rings.every((ring) => Array.isArray(ring) && ring.length > 0), `${name}: its outlines ${holds.join(', ')}`).toBe(true);
       expect(outline.picture, name).toBe(b.take);
       const cut = decodePng(Buffer.from(files.get(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
       const [x0, y0] = placed.get(name)!;
@@ -708,7 +716,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
         if (side === 0 && a !== 0) faults.edge += 1;
         if (side === 1 && a > WHOLE_ALPHA * SOFT_SHARE) faults.hard += 1;
         const [px, py] = [x0 + x + HALF, y0 + y + HALF];
-        const within = inside(px, py), far = off(px, py);
+        const within = inside(rings, px, py), far = off(rings, px, py);
         if (within && far > deep) {
           // Deep inside the outline: the knight, whole, in the picked picture's own colour.
           if (a !== WHOLE_ALPHA) faults.holed += 1;
