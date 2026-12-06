@@ -140,7 +140,9 @@ test('picks: a number laid by an order is the figures of its own row, one plain 
     for (const cell of [`${e.value}x`, `-${e.value}`, `+${e.value}`, `${e.value}.`, `.${e.value}`, `${e.value} times`, `about ${e.value}`]) fails(put(cell), /holds a figure and is no one plain number/);
     fails(put(e.value.replace(/[1-9]/g, '0')), /is not above 0/);
     // under a colour's name the figures are no colour
-    fails((a) => { a.where = whereText.replace(row, [`${name}_rgb`, ...cells.slice(1)].join('\t')); }, /is named as a colour and .* is no colour/);
+    // (a unit's capital stands only at a name's end, so the colour's name is made of the name without it)
+    fails((a) => { a.where = whereText.replace(row, [`${name.replace(/_[A-Z]+$/, '')}_rgb`, ...cells.slice(1)].join('\t')); }, /is named as a colour and .* is no colour/);
+    if (/_[A-Z]+$/.test(name)) fails((a) => { a.where = whereText.replace(row, [`${name}_rgb`, ...cells.slice(1)].join('\t')); }, /is no name/);
     // the words of the plan it completes must stand, as for every pick
     const served = p.plan[0];
     fails((a) => { const l = a.plan.get(served.file).lines; l[served.line - 1] = l[served.line - 1].replace(served.words, ''); }, /stand on 0 lines/);
@@ -152,4 +154,27 @@ test('picks: a number laid by an order is the figures of its own row, one plain 
   const word = view.order.find((n) => !prov.values[n].read && !prov.values[n].laid && !/\d/.test(view.values[n].value));
   assert.ok(word && !('number' in view.values[word]));
   console.log(`picks: ${laid.length} a number laid by an order: ${laid.map((n) => `${n} = ${view.values[n].value}`).join('; ')}`);
+});
+
+// The giants' painter's ask of Dec 6, 2026, 3:59 PM MT, by the lead's ruling of 3:56 PM ("ask the data builder for
+// the one row with that figure; the rules read the row"): a measure in lengths is named as the plan names its own
+// (a capital letter of a unit at the name's end, as the settings of the data bear it).
+test('picks: a name is written as the plan writes a setting\'s name, with a unit\'s capital letter at its end where it has one; the reader stops by name on another', () => {
+  // the ends the settings' own names bear in capitals with that unit written in their value
+  const ends = [...new Set(Object.entries(settings).map(([k, v]) => [/_([A-Z]+)$/.exec(k)?.[1], v.unitInValue]).filter(([e, u]) => e && e === u).map(([e]) => e))];
+  assert.ok(ends.length > 0);
+  const laid = view.order.filter((n) => prov.values[n].laid);
+  assert.ok(laid.length > 0);
+  const row = whereText.split('\n')[prov.values[laid[0]].line - 1], cells = row.split('\t');
+  const named = (name) => (a) => { a.where = whereText.replace(row, [name, ...cells.slice(1)].join('\t')); };
+  for (const end of ends) {
+    const name = `${cells[0]}_x.y_${end}`;
+    assert.equal(run(named(name)).value.values[name].number, Number(cells[1]), name);
+  }
+  for (const name of [`${ends[0]}${cells[0]}`, `${cells[0]} x`, `${cells[0]}-x`, `_${cells[0]}`, `.${cells[0]}`, `1${cells[0]}`]) fails(named(name), /is no name/);
+  // the made picks: a name that ends as a setting in a unit ends is a number
+  const inUnit = view.order.filter((n) => ends.some((e) => n.endsWith(`_${e}`)));
+  assert.ok(inUnit.length > 0, 'a pick named in a unit');
+  for (const n of inUnit) assert.equal(typeof view.values[n].number, 'number', n);
+  console.log(`picks: ${inUnit.length} named in a unit as the plan names a setting: ${inUnit.map((n) => `${n} = ${view.values[n].value}`).join('; ')}`);
 });

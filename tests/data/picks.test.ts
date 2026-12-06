@@ -86,6 +86,32 @@ describe('picks', () => {
     }
   }, READS_MADE_DATA_MS);
 
+  // The giants' painter's ask of Dec 6, 2026, 3:59 PM MT, by the lead's ruling of 3:56 PM MT ("THE ONE DATUM, the
+  // reach of the lying pole: you measure it on your cut picture at the game size ... and ask the data builder for
+  // the one row with that figure; the rules read the row; no number is typed in the rules or in your painter"):
+  // a measure of a picture in the unit of the plan is a pick named as the plan names a setting in that unit (the
+  // unit's capital letter at the name's end), read by pickNumber; the thing it is a measure of is a thing of the
+  // plan (the name's first part, before its full stop, opens a setting's name too) and it is no setting.
+  it('gives a measure named in a unit by pickNumber: a pick whose name ends as the plan\'s settings in that unit end is a number above 0 of a thing the plan names', () => {
+    const ends = [...new Set(Object.entries(settings as unknown as Record<string, { unitInValue?: string }>).map(([k, v]) => [/_([A-Z]+)$/.exec(k)?.[1], v.unitInValue] as const).filter(([e, u]) => e !== undefined && e === u).map(([e]) => e!))];
+    expect(ends.length).toBeGreaterThan(0);
+    const inUnit = views.picks.order.filter((n) => ends.some((e) => n.endsWith(`_${e}`)));
+    expect(inUnit.length, 'a pick named in a unit').toBeGreaterThan(0);
+    for (const name of inUnit) {
+      const e = values[name]!, p = prov.values[name]!;
+      expect(pickNumber(name)).toBeGreaterThan(0);
+      expect(e.value).toMatch(/^\d+(?:\.\d+)?$/);
+      expect(p.laid!.how).toBeTruthy();
+      expect(name in settings).toBe(false);
+      const thing = name.includes('.') ? name.slice(0, name.indexOf('.') + 1) : null;
+      expect(thing, `${name}: the thing before the full stop`).not.toBeNull();
+      expect(Object.keys(settings).some((k) => k.startsWith(thing!)), `${name}: a setting of the plan or an addendum opens "${thing}"`).toBe(true);
+      expect(e.source.startsWith('PICK: ')).toBe(true);
+      for (const s of p.plan) expect(fs.readFileSync(s.file, 'utf8').split('\n')[s.line - 1]!.includes(s.words)).toBe(true);
+      console.log(`pick, a measure named in a unit: ${name} = ${pickNumber(name)} (${p.file} line ${p.line}; it completes ${p.plan.map((s) => `${s.file} line ${s.line}`).join(', ')})`);
+    }
+  }, READS_MADE_DATA_MS);
+
   // A colour the plan names in words and gives no figures (the marks' painter's ask of Dec 4, 2026, 10:36 PM MT,
   // by the lead's yes of 10:32 PM: "a colour word of the aura own in the data, warm bone, read by name"): a pick
   // whose name ends as the plan's colour settings end holds a colour as the plan writes one, and is no setting.

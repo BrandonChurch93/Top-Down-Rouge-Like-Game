@@ -18,6 +18,11 @@
 // then holds the figures as its value and the number beside them. A value cell that holds a figure and is none of
 // a plain number, a colour under a colour's name and a read stops the build by name, so that no figure with a
 // letter beside it passes as a word.
+// A number laid by an order may be a measure in a unit of the plan (the lead's ruling to the giants' painter of
+// Dec 6, 2026, 3:56 PM MT: "you measure it on your cut picture at the game size ... and ask the data builder for the
+// one row with that figure; the rules read the row"): its name then ends as the plan's settings in that unit end,
+// with the unit's capital letter (_L), which a name may bear at its end and nowhere else. The value cell stays one
+// plain number, and the unit is said by the name alone.
 import { parseTsv } from './util.mjs';
 
 export class PickError extends Error {}
@@ -27,6 +32,8 @@ const MARK = 'PICK: ';
 const READ = '=plan value of ';
 const COLOUR_NAME = /_rgb$/, COLOUR = /^#[0-9A-F]{6}$/;
 const PLAIN = /^\d+(?:\.\d+)?$/;
+// a name as the plan writes a setting's: small letters, figures, _ and full stops, and at its end the capital letter of a unit where it has one (_L)
+const NAME = /^[a-z][a-z0-9_.]*(?:_[A-Z]+)?$/;
 
 /**
  * @param where { path, text } of pipeline/picks.where.tsv
@@ -43,7 +50,7 @@ export function readPicks(where, plan, taken, record = { settings: {}, provenanc
     const at = `${where.path}:${r.line}`;
     const [name, value, planFile, planWords, source] = r.cells;
     if (r.cells.length !== header.length || r.cells.some((c) => !c)) throw new PickError(`${at}: a row needs ${header.join(', ')}`);
-    if (!/^[a-z][a-z0-9_.]*$/.test(name)) throw new PickError(`${at}: "${name}" is no name`);
+    if (!NAME.test(name)) throw new PickError(`${at}: "${name}" is no name`);
     if (name in values) throw new PickError(`${at}: the name ${name} stands on two rows`);
     if (taken.has(name)) throw new PickError(`${at}: the name ${name} is already a setting or a value of the prose`);
     if (!source.startsWith(MARK)) throw new PickError(`${at}: the source of ${name} must open "${MARK}"`);
