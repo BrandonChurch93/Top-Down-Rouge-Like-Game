@@ -146,6 +146,133 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2b: FOR T53: the Fuse Roll says its `end`, the Swoop and each lane of the Cross Swoop their `lock`, where the data keys them (O703; Dec 6, 2026, 12:27 PM MT)
+
+Signed J2b. The lead's standing order of 9:29 AM MT (the first open row of the mapper's list), named to him
+at 11:02 AM MT; J2's YES and bounds of 11:05 AM MT (`skylord.ts` and `bombardier.ts` mine for this row, one
+writer; the send through J's sender, never `ctx.emit` by hand); J's reader of 11:07 AM MT; the lead's rulings
+of 11:16 and 11:18 AM MT (no cherry-pick: J's sha is MERGED) and his yes to the Fuse Roll pick "as a working
+rule".
+
+**THE ROW** (work/OWED.md rev 147, O703, J's words there): "`lock` (Swoop, Cross Swoop) and `end` (Fuse
+Roll) are not said by looking (the contract: sent only by a card whose cue needs them): OWED by the cards'
+owner through `sayBeat`". Before this cure nothing of `src/sim/boss/` said either beat (MEASURED by reading
+and by the two red tests), so the eight lines the data keys to them under `attackBeat`
+(`src/data/sound-ends.json`) ended no loop: the loop of a rolling keg and the Queen's flight loop sounded on
+until `lastGone.body` or `runEnded`. **It is cured for the eight lines of the two roles.** The ninth keyed
+line (E096, the Marble Acolyte's Geometric Formation, `end`) is no role's and goes to the enemies builder by
+the lead's word of 11:18 AM MT.
+
+**WHAT THE HEAD HOLDS BY MERGE** (never a rebase, never a force; each merge commit carries the trailer):
+- the landed main of round T52, `7e5612b0fc7f53c9d56addfdd78797b7e3e184ee` (32ee201b);
+- `agent/boss-39` (J's) up to `3550731f924838afa6899656b07e78b94c67f356`: his reader `keyedBeat` and sender
+  `sayKeyedBeat` in `src/sim/boss/beats.ts`, with his tests and his report; none of it is written by me
+  (ed1ad409 merged his 0e018f22 first, fefd37d0 his sha with the landed main in it);
+- `agent/boss-2` (the seat's T53 sha) up to `fac728217c9a61518d5c567014f0a34214277f94` (e0e9ea7c), by J2's
+  word of 11:27 AM MT.
+
+**WHAT IS BUILT** (four paths of the seat; no file of another seat, no file of `src/data`, `src/sound`,
+`tests/sound`; `src/data/MANIFEST.json` is main's, not moved, by `git diff --stat origin/main`):
+
+1. `src/sim/boss/bombardier.ts` (38 lines in, 1 out): `rollStands(own, tick)` is true while something stands of a
+   Fuse Roll whose keg has travelled (the keg from the tick its lane is live; then a ring of the roll that
+   has not burst out); `rollEnds` says the card's `end` through `sayKeyedBeat` at the keg's last place, with
+   the lane's class. It is said in three places: at the foot of `clocks`, on the tick `rollStands` turns
+   false; in `rest()` (a Rise again) and in `died()` while it is true. No field is added to the bag: the
+   state's hash moves for no body, keyed or not.
+2. `src/sim/boss/skylord.ts` (24 lines in, 1 out): `laneLocks` says the card's `lock` through `sayKeyedBeat` at the
+   lane's start, with the card's class. It is said in `startSwoop`, in `startCross` for the first lane, and
+   where the second lane's fill starts.
+3. `tests/sim/boss/bombardier-roll-end.test.ts`, new, 22 tests on the REAL boss module, every Bombardier's
+   fight of the data in both forms: the data keys the line for some bodies and for some none (read, none
+   typed); a keyed body says one `end` a roll, on the tick the last thing of the roll is over, and no LOOP
+   of the roll sounds after it (the test keeps the loops the data starts and ends, by the data's own keys);
+   an unkeyed body says none; and the cut cases: a Rise again while the keg travels (once, on that tick), a
+   Rise again in the roll's tell (none), the body's death while the keg travels (once, before the kill is
+   said), a stagger while the keg travels (the burst is cleared, the keg rolls out: once, at the travel's
+   end), a stagger in the tell (none).
+4. `tests/sim/boss/skylord-swoop-lock.test.ts`, new, 17 tests on the real module, every Skylord's fight of
+   the data in both forms: a keyed body says one `lock` a lane, on the first tick of that lane's tell (the
+   Swoop twice, the Cross Swoop's two lanes); an unkeyed body says none.
+
+No body, no card's name and no number of the game is typed in either file or in the cure: the keyed bodies
+are read from `soundEnds` and the cards from the kit.
+
+**RED FIRST, MEASURED**
+- `bombardier-roll-end.test.ts` before the cure (11:13 AM MT): 15 failed, 7 passed of 22.
+- `skylord-swoop-lock.test.ts` with the cure of `skylord.ts` set aside (11:26:39 AM MT; the file was written
+  beside its cure, so its red was shown afterwards by taking the cure out once and putting it back by its
+  own patch): 2 failed, 15 passed of 17. The two are the Queen's fights, LA3.2 and LA3.5; the 15 that pass
+  without the cure are the data's own clause and the 14 fights of bodies with no keyed line.
+- The reds were never committed alone: tests and cure are one commit.
+
+**MEASURED ON THE MERGED HEAD** (`e0e9ea7c` with the four paths; every run alone, `nice -n 15`):
+
+| Command | Result | Clock (MT) |
+| --- | --- | --- |
+| `npx tsc --noEmit -p .` | exit 0 | 11:27 AM |
+| `npx vitest run tests/sim/boss` | 266 files passed, 2 skipped; 4,524 tests passed, 0 failed, 23 skipped, 11 todo | 11:27:13 to 11:33:54 AM (6 min 41 s) |
+| the quick list (work/INTEGRATION.md l.1059) | 153 files passed; 1,321 tests passed, 0 failed, 37 skipped, 4 todo | 11:34:04 to 11:45:27 AM (11 min 23 s) |
+| `npm run replay` | PASS: 14 of 14 replays equal at every checkpoint and at the end, twice, and at 30, 60 and 120 pictures a second | 11:46:20 AM to 12:27:02 PM (40 min 42 s) |
+| `npm run build` | exit 0; 0 outside addresses in dist/ that could be loaded | 12:27:12 to 12:27:28 PM (16 s) |
+
+In the quick list `tests/sound` is green as it stands: `tests/sound/owed.json` holds 6 lines (one `tell`
+of a giant and five `bossBeat` moments; MEASURED by reading it), none of `lock` or `end`: its lists are of
+lines that START a cue. So nothing is lowered and the file is not touched. J's
+clause in `beats.test.ts` that no file of the folder but `beats.ts` emits `attackBeat` is green (in the
+folder's run).
+
+**THE REPLAYS** (J2's bound (c)): NO RIDE MOVED. `npm run replay` was run alone after the cure: the 4 files of
+`replays/` and the 10 of `judged/` (6 of LA1.1, 4 of LA1.5) are met again at every checkpoint with the same
+hash and end the same. The cure adds no field to the bag and no hazard; an event is no part of the state's
+hash (STATED from the result, not read in the hashing code). Nothing is asked of the capture builder.
+
+**NOT RUN**: the whole `npm test` (the lead's order of 3:36 AM MT); `npm run check`; no browser, no device,
+nothing heard by an ear. Whether the loops stop in the sounding game is NOT MEASURED: the tests hold the
+events and the data's keys, not `src/sound`.
+
+**MEASURED IN A PROBE** (the real module, LA1.3, the Powder-Badger; a probe file of mine, deleted, never
+committed): the Fuse Roll's lane is told at tick 414; its `strike` (class Hit) at 486; the keg's travel is
+over at 618, and on that same tick the burst's ring says `strike` under the card's own name (class Heavy),
+by the frame's look, AFTER the role's move; the burst is gone at 619. With the cure the `end` is said at 619.
+
+**PICKS** (each said in the code with its line and its undo)
+1. **The Fuse Roll's `end` is said once a roll, on the tick the LAST thing of the roll is over**: after the
+   burst where the roll bursts; at the travel's end where a stagger cleared the burst (ENEMIES-bosses.md
+   l.161); at once at a Rise again (l.196) or the body's death while the keg travels or its burst stands.
+   The contract (`events.ts` l.13) names "the attack's travelling or standing thing" and the card has two.
+   The lead's yes of 11:16 AM MT "as a working rule". It differs from J2's earlier word in O703 ("on the
+   tick the keg's travel ends"): said at the travel's end, the `end` would be followed on the same tick by
+   the burst's `strike`, which starts the loop again, and the loop would sound on. Undo: say it where
+   `roll.id` is unset in `clocks`.
+2. **A roll cut in its tell says no `end`**: nothing travelled and no `strike` was said, so no loop began.
+3. **The `end` carries the keg's last place and the lane's class**; hazard -1 is the sender's own.
+4. **The second lane of a Cross Swoop says its `lock` on the tick its own fill starts**, not on the tick
+   both lanes are outlined. ENEMIES-bosses.md l.152 and l.465 lock both lanes in world space at the first
+   moment; l.465 also makes the second lane "a preview until its own fill starts" and l.468 gives it a
+   "second tell"; the cue's row (game-plan/sound/cues.tsv) cuts "at the lock of the S1 tell (and of each
+   lane of S4)", and J2's bound (b) says "each lane of a Cross Swoop by its own lock". So `lock` is the
+   first tick of a lane's own TELL. This is the pick J2 and the lead may turn. Undo: say the second lane's
+   with the first's, in `startCross`.
+5. **The `lock` carries the lane's start and the card's class.**
+6. **No field of the bag is added**: `rollStands` reads what the bag already holds.
+
+**TWO FINDINGS FOR THE OWNER OF THE SOUND PAIRING** (not mine to cure; mailed to the lead at 11:11 AM MT,
+who sends them on with pick 1):
+- (a) `<body>|Fuse Roll|strike` starts the loop of the keg's travel, and the burst's ring says `strike`
+  under the same card's name on the tick the travel ends. With pick 1 the `end` comes after both, so the
+  loop is cut; but between the travel's end and the burst's end the loop is asked for again (held if it
+  sounds). Whether the burst should start the travel's loop is the pairing's.
+- (b) B137 (the Queen's buzz) starts at `Swoop|tell` and `Cross Swoop|tell` and ends at their `lock`. The
+  two fall on ONE tick, the `lock` first (the role's move comes before the frame's look, which says the
+  `tell`): the `end` finds no loop sounding ("An end of a loop that does not sound is no end",
+  `src/sound/loops.ts`) and the `tell` then starts it. As the pairing stands the `lock` stops only a buzz
+  left from an EARLIER lane, and the `tell` of the same tick starts it again: the buzz is never cut.
+  SOUND.md l.720 says "the flight loop from entry on", which the pairing does not do. STATED from reading
+  `src/sound/count.ts` and `loops.ts`; not heard.
+
+**OPEN, HELD AS THEY ARE** (the lead's order of 9:29 AM MT): the two rows with no caller, in the block "THE
+OPEN ROWS OF ROWS 2 AND 3" above.
 ## J2: THE LURE BOLTS' ARC, as the pieces of one bolt (the lead's YES of Dec 6, 2026, 11:42 AM MT; written 12:17 PM MT)
 
 Signed J2. The head measured is `08f3d058753ba4efb1cec70dd56bf89eaf76145a`; this block rides one commit

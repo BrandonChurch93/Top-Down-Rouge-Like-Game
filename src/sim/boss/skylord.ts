@@ -37,7 +37,7 @@ import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kit
 import { addHazard, enemyById, wholeOf } from '../contract/index';
 import type { BarrierWhat, BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
-import { sayChain, sayMoment } from './beats';
+import { sayChain, sayKeyedBeat, sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
@@ -983,6 +983,25 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
   }
 
   /**
+   * The 'lock' of a lane of the Swoop or of the Cross Swoop (the contract, src/sim/contract/events.ts l.12
+   * and l.14: "'lock' when a tell locks", "sent only by a card whose cue needs them"): said at the lane's
+   * start, through the frame's sender, which sends it for a body the data keys a line to under this card
+   * and this beat and for no other (beats.ts, sayKeyedBeat). The data ends a loop by it (game-plan/sound/
+   * cues.tsv: "the cut is the moment the loop stops, at the lock of the S1 tell (and of each lane of S4)");
+   * no body is named here.
+   * PICK (l.152 "every mark locks in world space at the first moment of its tell"; l.465 "Both are outlined
+   * from the first moment and locked there", and the second lane "is a preview until its own fill starts";
+   * l.468 "second tell from the end of the first dive"; events.ts names no moment for a lane that is locked
+   * before its tell): a lane's 'lock' is said on the first tick of that lane's own TELL: the Swoop's and
+   * the Cross Swoop's first lane on the tick they are laid, the second lane on the tick its fill starts,
+   * where the frame says its 'tell' (events.ts l.11) and the cue's row asks a cut for "each lane". To undo:
+   * say the second lane's with the first's, in `startCross`.
+   */
+  function laneLocks(ctx: Ctx, body: Enemy, card: { name: string; class: DamageClass }, lane: Lane): void {
+    sayKeyedBeat(ctx, body, card.name, card.class, 'lock', { x: lane.x0, y: lane.y0 });
+  }
+
+  /**
    * Card S1, Swoop (l.429 to l.437): a lane from ring wall to ring wall through the rider's place, along the
    * line from the Skylord through him; it starts at the wall behind the Skylord. In the wind-up it climbs out
    * of the view and its shadow slides to the start of the lane.
@@ -1015,6 +1034,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       mark: laneMark(lane, s.wideL, tick),
     });
     own.hazard = hazard.id;
+    laneLocks(ctx, body, s, lane);
     holdBlock(state, ctx, body, own, stop, hazard.endAt);
     own.phase = 'tell';
     own.from = tick;
@@ -1071,6 +1091,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     });
     own.hazard = hazard.id;
     own.preview = preview.id;
+    laneLocks(ctx, body, c, first);
     holdBlock(state, ctx, body, own, stop, hazard.endAt);
     holdBlock(state, ctx, body, own, secondStop, preview.endAt);
     own.phase = 'tell';
@@ -1410,6 +1431,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           if (second && lane && frame.wayOut(state, ctx, fight, state.rider.pos, tellS, [lane])) {
             second.own['mark_state'] = 'tell';
             if (second.mark) delete second.mark.preview;
+            // The second lane's tell begins: its 'lock' (`laneLocks`).
+            laneLocks(ctx, body, kit.cross, own.second);
             own.hazard = second.id;
             own.dive = 2;
             // It banks out of the view at the end of the first lane; its shadow slides to the second's start.
