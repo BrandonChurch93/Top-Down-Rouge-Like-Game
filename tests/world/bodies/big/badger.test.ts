@@ -180,6 +180,29 @@ describe('the stands: Hold Still and a blast of his own', () => {
     }
   });
 
+  it('hunts for a rider he has lost under a word of its own: he listens, sniffs left, sniffs right, and the fuse is a stub on the tick the keg drops', () => {
+    const c = clips.own!.lost!;
+    // the rules' own length of it: lost a gap after a throw, the keg dropped when that throw's ring has burst
+    const hunt = ticksOf(kit.lob.tellS) + Math.max(1, ticksOf(kit.lob.strikeS)) - gap;
+    expect(hunt).toBeGreaterThanOrEqual(keys.hunt!);
+    expect(c.prefix).toBe('hunt');
+    expect(c.clip.ticks).toBe(hunt);
+    expect(keys.hunt).toBe(3);
+    const m = at({ state: 'lost', card: 'Bo1', stateSince: T0, until: T0 + hunt });
+    expect(shown(m, T0, T0 + hunt)).toEqual(named('hunt'));
+    // evenly, and no key shorter than the others by more than a tick
+    const stood = named('hunt').map((f) => Array.from({ length: hunt }, (_, k) => pose(m, T0 + k).frame).filter((x) => x === f).length);
+    expect(Math.max(...stood) - Math.min(...stood)).toBeLessThanOrEqual(1);
+    expect(pose(m, T0 + hunt - 1).frame).toBe('hunt-3');
+    // a longer hunt (the first loop's longer tell) holds the first key for the more and ends the same
+    const long = at({ state: 'lost', card: 'Bo1', stateSince: T0, until: T0 + hunt + times.extraTell });
+    expect(shown(long, T0, T0 + hunt + times.extraTell)).toEqual(named('hunt'));
+    expect(pose(long, T0 + times.extraTell).frame).toBe('hunt-1');
+    expect(pose(long, T0 + hunt + times.extraTell - 1).frame).toBe('hunt-3');
+    // by the tick it ends alone: the tick it began moves nothing
+    for (let k = 0; k < hunt; k++) expect(pose({ ...m, stateSince: T0 - 7 }, T0 + k).frame).toBe(pose(m, T0 + k).frame);
+  });
+
   it('holds the self-blast\'s four keys under the stand\'s own word, evenly over the stun', () => {
     const c = clips.own!.blasted!;
     expect(c.clip.ticks).toBe(stun);
@@ -222,6 +245,7 @@ describe('the Powder-Badger\'s painter', () => {
       ['entry', undefined, clips.entry.ticks, false], ['start', undefined, 4, false], ['rest', undefined, clips.rest.ticks, false],
       ['opening', undefined, times.opening, true], ['windup', 'Bo1', clips.own!.windup!.clip.ticks, false],
       ['beat', undefined, clips.own!.beat!.clip.ticks, true], ['beat', undefined, 40, false], ['blasted', undefined, clips.own!.blasted!.clip.ticks, true],
+      ['lost', 'Bo1', clips.own!.lost!.clip.ticks, false],
     ];
     for (const a of clips.attacks) for (const state of ['tell', 'strike', 'recovery'] as const) out.push([state, a.names[2], Math.max(a[state].ticks, 1), false]);
     return out;
@@ -307,7 +331,7 @@ describe('his line, and his top', () => {
     const fight: [string, string | undefined, number, boolean][] = [
       ['entry', undefined, clips.entry.ticks, false], ['rest', undefined, clips.rest.ticks, false], ['opening', undefined, times.opening, true],
       ['windup', 'Bo1', clips.own!.windup!.clip.ticks, false], ['beat', undefined, clips.own!.beat!.clip.ticks, true], ['beat', undefined, 40, false],
-      ['blasted', undefined, clips.own!.blasted!.clip.ticks, true],
+      ['blasted', undefined, clips.own!.blasted!.clip.ticks, true], ['lost', 'Bo1', clips.own!.lost!.clip.ticks, false],
     ];
     for (const a of clips.attacks) for (const state of ['tell', 'strike', 'recovery'] as const) fight.push([state, a.names[2], Math.max(a[state].ticks, 1), false]);
     for (const [state, card, ticks, open] of fight) walk(at({ state, stateSince: T0, until: T0 + ticks, card, open }), T0, T0 + ticks);

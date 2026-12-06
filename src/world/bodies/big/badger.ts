@@ -15,6 +15,11 @@
 //    the word the role's stand already carries, bombardier.ts selfBlast), which no item says today.
 //  - Whether a keg of a Keg Lob was thrown: a throw the rider lost him at (Hold Still, a later throw) and a
 //    throw the way-out check cancelled still show the throw's poses, on the kit's own ticks.
+//  - That he has lost the rider (Hold Still, l.94: "It holds the lit keg, sniffing, until the fuse burns its
+//    paw"; l.97, poses 1 and 2). The rules keep the tick (bombardier-la1.ts, HoldStillOwn.lost) and the bag's
+//    phase stays the Keg Lob's tell and strike, so the item says a throw. The three keys of the hunt are in the
+//    part and play under a word of their own (`lost`, asked of the lead for kit/REQUESTS.md on Dec 5, 2026: the
+//    bag's pose from the tick it loses him, `until` the tick the keg drops), which no item says today.
 import { settingNumber } from '../../../data/index';
 import { bombardierKit } from '../../../sim/boss/bombardier';
 import { buildData } from '../../../sim/contract/data';
@@ -43,6 +48,8 @@ const WINDUP = 'windup';
 const BEAT = 'beat';
 /** The word the role's stand carries for the stun of a blast of his own (bombardier.ts, selfBlast): no item says it today. */
 const BLASTED = 'blasted';
+/** The word asked for the time he has lost the rider and hunts for him, the lit keg in his paw (Hold Still): no item says it today. */
+const LOST = 'lost';
 /** The clips of his own poses: the throws of a Keg Lob, the singed paw, the first poses of the opening, the sniff. */
 const THROWS = 'lob-throw';
 const SINGED = 'singed';
@@ -118,6 +125,10 @@ export function badgerBody(part: PartName = BADGER_PART): BigBody {
     cardAttack(word, word, { name: c.name, code: CODES[word], tellS: c.tellS, strikeS, recoveryS: c.recoveryS }, poses, times);
   const gap = ticksOf(kit.lob.gapS), kegs = kit.lob.count, quick = ticksOf(settingNumber('boss_flinch_s'));
   const singed = ticksOf(settingNumber('badger.singed_paw_open_s'));
+  // THE HUNT'S LENGTH, by the rules (bombardier.ts, lobOn and `next`; bombardier-la1.ts, `rings` and `recovers`):
+  // he loses the rider on the tick of a later throw, a gap after the throw before it, and drops the keg when
+  // the ring of that throw before has burst, its tell and its strike after it was thrown.
+  const hunt = Math.max(ticksOf(kit.lob.tellS) + Math.max(1, ticksOf(kit.lob.strikeS)) - gap, 1);
   const clips: BigClips = {
     entry: even(n('entry'), n('entry') * times.entryKey),
     move: even(n('move'), (n('move') * stepHz()) / bossMovePoseRate(), true),
@@ -142,6 +153,12 @@ export function badgerBody(part: PartName = BADGER_PART): BigBody {
       [BEAT]: { prefix: SINGED, clip: singedClip(singed, quick) },
       // PICK (the card, l.98, orders the self-blast's four keys and times none): they split the stun evenly.
       [BLASTED]: { prefix: 'blast', clip: even(n('blast'), Math.max(1, ticksOf(kit.stunS ?? 0))) },
+      // HOLD STILL, THE HUNT (l.93 "the Badger's ears swing about, hunting"; l.97 "sniffing left and right, the
+      // fuse burning short"): he listens, sniffs to the left, sniffs to the right, and the keg's fuse is long,
+      // half and a stub. PICK (the card orders the poses and times none): they split the hunt evenly and end
+      // on the tick the keg drops (`until`), so the stub is what he holds as he yelps; a hunt the first loop's
+      // longer tell made longer holds its first key for the more. To undo: other starts here.
+      [LOST]: { prefix: 'hunt', clip: even(n('hunt'), hunt) },
     },
     times,
     motion: m,

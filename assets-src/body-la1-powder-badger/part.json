@@ -222,6 +222,21 @@
       "from": "original/t1_blast.png"
     },
     {
+      "name": "hunt-1",
+      "file": "keys/hunt-1.png",
+      "from": "original/t1_hunt.png"
+    },
+    {
+      "name": "hunt-2",
+      "file": "keys/hunt-2.png",
+      "from": "original/t1_hunt.png"
+    },
+    {
+      "name": "hunt-3",
+      "file": "keys/hunt-3.png",
+      "from": "original/t1_hunt.png"
+    },
+    {
       "name": "edge-move-1",
       "file": "edge/move-1.png",
       "from": "original/t1_move.png"
@@ -430,6 +445,21 @@
       "name": "edge-blast-4",
       "file": "edge/blast-4.png",
       "from": "original/t1_blast.png"
+    },
+    {
+      "name": "edge-hunt-1",
+      "file": "edge/hunt-1.png",
+      "from": "original/t1_hunt.png"
+    },
+    {
+      "name": "edge-hunt-2",
+      "file": "edge/hunt-2.png",
+      "from": "original/t1_hunt.png"
+    },
+    {
+      "name": "edge-hunt-3",
+      "file": "edge/hunt-3.png",
+      "from": "original/t1_hunt.png"
     }
   ],
   "looks": [
@@ -515,6 +545,11 @@
           "blast-2",
           "blast-3",
           "blast-4"
+        ],
+        "hunt": [
+          "hunt-1",
+          "hunt-2",
+          "hunt-3"
         ]
       }
     }
