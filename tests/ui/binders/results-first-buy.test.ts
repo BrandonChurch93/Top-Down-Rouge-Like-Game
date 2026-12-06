@@ -68,6 +68,7 @@ const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.l
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
 const HALVES = 2;
+const ONE_LINE = 1;
 /** A line of the gold in the results' list, by its key. */
 const GOLD_LINE = 'run.result.gold_kept';
 /** The ring's files that keep their own buttons (the lead's yes of Dec 6, 2026, 2:14 PM MT): the sideways phone at a larger Text size. */
@@ -226,7 +227,7 @@ describe('The hint of the first defeat', () => {
           expect(button.hidden, `${c.name}: ${BUTTONS[i]!}`).not.toBe(true);
         });
         expect([line.style, line.size, line.valign, line.align, line.scales], c.name).toEqual([formLine.style, formLine.size, formLine.valign, formLine.align, formLine.scales]);
-        expect(line.lines, `${c.name}: the line's lines`).toBe(FIRST);
+        expect(line.lines, `${c.name}: the line's lines`).toBe(ONE_LINE);
         expect(Math.abs(line.box![H]! - up), `${c.name}: the buttons rise by the line's height`).toBeLessThan(NEAR);
         expect(Math.abs(footOf(line) - Math.max(...was.map(footOf))), `${c.name}: the line's foot`).toBeLessThan(NEAR);
         expect(Math.abs(line.box![X]! + line.box![W]! / HALVES - plate.box![X]! - plate.box![W]! / HALVES), `${c.name}: about the plate's middle`).toBeLessThan(NEAR);

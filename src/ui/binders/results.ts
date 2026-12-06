@@ -692,7 +692,7 @@ function fadeAtFoot(home: LayoutElement[], pane: LayoutElement, file: Pick<Layou
  * them and do not scroll, as at the smaller sizes. NOT BUILT: a file where they leave no room for the sum (the
  * sideways phone, the largest Text size, a weapon revealed) stays as composed.
  */
-function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): void {
+function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set()): void {
   const pane = elements.find((el) => isWindow(el) && el.box !== undefined && kids(el).some((k) => SUM_BLOCK.test(k.name)));
   if (pane?.box === undefined) return;
   const list = kids(pane).filter((k) => k.box !== undefined);
@@ -711,9 +711,15 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   const buttons = elements.filter((el) => el.box !== undefined && (el.role === 'primary' || el.role === 'secondary') && el.box[Y]! >= footOf(pane) - HAIR);
   const lower = hint === undefined || buttons.length === 0 ? 0 : Math.max(0, footOf(hint) - Math.max(...buttons.map(footOf)));
   let room = pane.box[H]! + lower - lead;
-  const inset = footOf(box) - footOf(sum);
   const sumLead = Math.min(...kids(sum).filter((k) => k.box !== undefined && !SUM_RULE.test(k.name)).map((k) => k.box![Y]!));
-  const sumNeeds = sum.box![H]! - sumLead + inset + inset;
+  const bare = sum.box![H]! - sumLead;
+  // A window the hint of the first buy made shorter (lineOfTheForm) where the sum and its two insets no longer
+  // have the room: the sum stands in its box with what room is left about it, shared over and under it.
+  // PICK (no line rules the inset of the sum in a box lower than the composer laid it): the sum whole beside
+  // the list rather than the list as composed, which shows only its heads there.
+  const full = footOf(box) - footOf(sum);
+  const inset = shorter.has(pane) && room < bare + full + full && room >= bare ? (room - bare) / HALF : full;
+  const sumNeeds = bare + inset + inset;
   // Where what stands across the two boxes leaves the sum no room (the largest Text size with a weapon revealed:
   // the three stats and the things won), the first row across stays on the page and what lies under it (the
   // things won) heads the list, at the list's width (the lead's word of Dec 6, 2026, 10:44 AM MT, question 2:
@@ -783,7 +789,7 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
 
 /** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest on the sideways phone and in a window made `shorter` (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
 function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set()): void {
-  sumOutside(elements, file);
+  sumOutside(elements, file, shorter);
   const homes = [elements, ...[...each(elements)].map(kids)];
   for (const pane of [...each(elements)].filter((el) => isWindow(el) && el.box !== undefined)) {
     if (file.shape === SIDEWAYS) restWhole(pane);
@@ -867,7 +873,7 @@ const isButton = (el: LayoutElement): boolean => el.box !== undefined && el.text
  * shorter: they rest on whole things (listsAtRest).
  * Nothing is done where the form holds no line, or the buttons of the two are not the same.
  */
-function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null): LayoutElement[] {
+function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null, file: Pick<LayoutFile, 'shape' | 'text_scale'>): LayoutElement[] {
   const shorter: LayoutElement[] = [];
   const line = like?.elements.find((el) => el.text_key === HINT && el.box !== undefined);
   if (like === null || line?.box === undefined) return shorter;
@@ -880,7 +886,16 @@ function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null): Layo
   if (plate === undefined) return shorter;
   const down = Math.max(...own.map(footOf)) - Math.max(footOf(line), ...theirs.map((b) => footOf(b!)));
   const wasTop = Math.min(...own.map((b) => b.box![Y]!));
-  const top = Math.min(...theirs.map((b) => b!.box![Y]!)) + down;
+  // THE SIDEWAYS PHONE AT A LARGER TEXT SIZE KEEPS ITS OWN BUTTONS (the lead's yes of Dec 6, 2026, 2:14 PM MT:
+  // "the sideways phone at Text 125 and 150 in a ring keeps its own buttons and the line stands under its own
+  // UPGRADES"): the form's line takes two lines of words there, and with the form's buttons the list over them
+  // showed only its heads. The ring's file leaves no room under its buttons, so the three rise by the height of
+  // the line and no more. PICK (no line rules the width of a line under a plate narrower than its words): the
+  // line stands in ONE line of words about the middle of the plate of UPGRADES, as wide as the row of the
+  // buttons lets it be on both sides of that middle, its foot where the buttons' foot stood.
+  const keeps = file.shape === SIDEWAYS && file.text_scale > Math.min(...rules.text_scales);
+  const tall = lineOf(line, file);
+  const top = keeps ? wasTop - tall : Math.min(...theirs.map((b) => b!.box![Y]!)) + down;
   const give = wasTop - top;
   if (give > HAIR) {
     const over = elements.filter((el) => el.box !== undefined && !own.includes(el) && footOf(el) <= wasTop + HAIR);
@@ -898,14 +913,23 @@ function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null): Layo
       }
     }
   }
-  own.forEach((b, i) => {
-    const form = theirs[i]!;
-    b.box = [form.box![X]!, form.box![Y]! + down, form.box![W]!, form.box![H]!];
-    if (form.size !== undefined) b.size = form.size;
-  });
   const laid = structuredClone(line);
-  laid.box = [line.box[X]!, line.box[Y]! + down, line.box[W]!, line.box[H]!];
   delete laid.hidden;
+  if (keeps) {
+    const [left, right, foot] = [Math.min(...own.map((b) => b.box![X]!)), Math.max(...own.map(rightOf)), Math.max(...own.map(footOf))];
+    const middle = plate.box![X]! + plate.box![W]! / HALF;
+    const half = Math.min(middle - left, right - middle);
+    for (const b of own) b.box = [b.box![X]!, b.box![Y]! - give, b.box![W]!, b.box![H]!];
+    laid.box = [middle - half, foot - tall, half * HALF, tall];
+    laid.lines = 1;
+  } else {
+    own.forEach((b, i) => {
+      const form = theirs[i]!;
+      b.box = [form.box![X]!, form.box![Y]! + down, form.box![W]!, form.box![H]!];
+      if (form.size !== undefined) b.size = form.size;
+    });
+    laid.box = [line.box[X]!, line.box[Y]! + down, line.box[W]!, line.box[H]!];
+  }
   elements.splice(elements.indexOf(plate) + 1, 0, laid);
   return shorter;
 }
@@ -915,7 +939,7 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   if (end === null) return;
   // The hint of the first buy: what it names, and its place in a file that holds none (a defeat inside a ring).
   const buy = firstBuyName(state, ui);
-  const shorter = new Set(buy !== null && !elements.some((el) => el.text_key === HINT) ? lineOfTheForm(elements, like) : []);
+  const shorter = new Set(buy !== null && !elements.some((el) => el.text_key === HINT) ? lineOfTheForm(elements, like, file) : []);
   // TIME is the ride's own length, on Victory and Defeat alike (the lead's ruling of Dec 6, 2026, 7:25 AM MT, (b);
   // game-plan/SCREENS-run.md l.806: "`16:59` total run time ... with a `119 s` lord fight"; LR68): the tick of
   // the ride's end, not the wave clock, which stands still through a boss's warning and fight
