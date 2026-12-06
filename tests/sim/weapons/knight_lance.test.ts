@@ -3,7 +3,7 @@
 // from the data or from the plan's check.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { BED_VIEW, checkRows, checkTolerance, closerViews, crowdReads, readPlan, rideStraight, rowSetting, run, settled, still, weaponFixture } from './helper';
+import { BED_VIEW, checkRows, checkTolerance, closerViews, crowdReads, forward, readPlan, rideStraight, rowSetting, run, settled, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 const ID = 'knight_lance';
@@ -102,12 +102,12 @@ describe('Sunderlance: the line ends where it leaves the view, on the window and
     const fx = weaponFixture(ID, r.rank, r.form, { start: { fieldZoomStart: view } });
     const v = fx.state.view;
     expect(v.w).toBe(v.base.w * view);
-    const foe = still(fx, at * fx.state.rider.facing, 0);
+    const foe = still(fx, at * forward(fx).x, 0);
     let reached = 0;
     const ticks = fx.ctx.ticks(cooldown(r)) * (1 + 1);
     for (let i = 0; i < ticks; i++) {
       run(fx, 1, rideStraight);
-      for (const s of fx.state.shapes) if (s.shape.kind === 'capsule') reached = Math.max(reached, (s.shape.x1 - s.shape.x0) * fx.state.rider.facing);
+      for (const s of fx.state.shapes) if (s.shape.kind === 'capsule') reached = Math.max(reached, (s.shape.x1 - s.shape.x0) * forward(fx).x);
     }
     return { reached, edge: v.w / 2, hits: fx.hits.filter((h) => h.enemyId === foe.id).length };
   }
