@@ -28,10 +28,23 @@
 // PICK (the ruling names where the RIDE bar stands, under RIDE's foot, and not where the boot mark stands;
 // before a script the page does not know its block): the mark stands in the middle of the window.
 //
+// THE NAME OVER THE BAR (the lead's ruling of Dec 6, 2026, 12:49 AM MT: "The name of the game over the bar, as on
+// your sheet"; pipeline/art/proof, "the boot mark bare and with the game's name over it"). The page draws the
+// Title's own words (text key menu.title.logo) by the outlines of the page's own type, typed into index.html:
+// no font file and no picture is asked for. The outlines are a made file, pipeline/art/boot-name.json (made by
+// pipeline/art/dev/boot-name.py from public/assets/ui/fonts/); the page is held to it letter by letter.
+//   wide   as the bar (so as RIDE); high as the outlines' own box makes it
+//   gold   the ramp bar.fill.gold of the kit's register, its top over its bottom
+//   gap    one bar's height between the name's foot and the bar
+// PICK (the sheet showed three bar heights between, a number typed by me for the offer; the data holds no
+// such gap. MEASURED on the press-taken sheets of this night, pipeline/art/proof/press-taken-sheet.json: the
+// apps builder's bar stands ONE bar's height under RIDE's foot in each of the four windows, so the one look
+// is one bar's height, and no number is typed). To undo: the last rule of `#boot svg` in index.html.
+//
 // What a browser alone can say (a still on a held line is not one colour before the Title stands; the mark is
 // gone at the step the Title stands; the share it shows) is tests/page/boot-mark-check.mjs, run on the build.
 import { execFile } from 'node:child_process';
-import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -58,6 +71,10 @@ const TRACK = 'bar.groove.track';
 const FILL = 'bar.fill.gold';
 /** The text key of RIDE on the Title (src/ui/layouts/title/). */
 const RIDE = 'menu.title.ride';
+/** The text key of the game's name on the Title; the made file of its outlines; the name of the gold in the mark. */
+const LOGO = 'menu.title.logo';
+const NAME = ['pipeline', 'art', 'boot-name.json'] as const;
+const GOLD = 'boot-gold';
 /** The built site of this test alone: under out/work (ignored), a folder of this process. */
 const BUILT = join(ROOT, 'out', 'work', 'page-boot-mark', String(process.pid));
 
@@ -82,6 +99,21 @@ function rideWide(family: Family): number {
   const ride = find(json<{ elements: Element[] }>('src', 'ui', 'layouts', 'title', `first_ride_${family}.json`).elements);
   if (!ride) throw new Error(`The Title of ${family} holds no ${RIDE}.`);
   return ride.box[2];
+}
+
+/** A text of the game by its key (src/data/text.json), wherever the file holds it. */
+function wordsOf(key: string): string | null {
+  const seek = (node: unknown): string | null => {
+    if (node === null || typeof node !== 'object') return null;
+    const own = (node as Record<string, unknown>)[key];
+    if (typeof own === 'string') return own;
+    for (const under of Object.values(node as Record<string, unknown>)) {
+      const found = seek(under);
+      if (found !== null) return found;
+    }
+    return null;
+  };
+  return seek(json<unknown>('src', 'data', 'text.json'));
 }
 
 const hex = (r: number, g: number, b: number): string => `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
@@ -110,7 +142,9 @@ describe('the boot mark: the page is not one colour while its files come', () =>
     expect(script === -1 || at < script, 'the mark stands before the first script of the body').toBe(true);
     // no word: tags alone; no picture and no font: no address in the element and none in the page's styles
     expect(mark!.replace(/<[^>]*>/g, '').trim()).toBe('');
-    expect(mark).not.toMatch(/\b(src|href|srcset|poster)\s*=|url\(/i);
+    // the one address the mark may hold is to a thing of its own: the gold of the name, defined inside it (no file)
+    expect(mark).toContain(`id="${GOLD}"`);
+    expect(mark!.split(`url(#${GOLD})`).join('')).not.toMatch(/\b(src|href|srcset|poster)\s*=|url\(/i);
     expect(styles(page)).not.toMatch(/url\(|@import|@font-face/i);
     // nothing a player presses lies under it, and a reader of the screen is told nothing of it
     expect(mark).toMatch(/aria-hidden="true"/);
@@ -164,6 +198,27 @@ describe('the boot mark: the page is not one colour while its files come', () =>
     expect(css).toContain(`#${MARK} i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--fill); }`);
     // the ground is the page's own, typed once (the body's): the mark's is taken from it
     expect(css).toMatch(new RegExp(`#${MARK} \\{[^}]*background: inherit`));
+  }, READ_MS);
+
+  it('the name of the game stands over the bar, drawn by the page alone: the outlines of its own type, the bar\'s gold, as wide as the bar', () => {
+    const page = text(PAGE);
+    const mark = markOf(page);
+    expect(mark).not.toBeNull();
+    const name = json<{ words: string; type: string; box: [number, number, number, number]; d: string }>(...NAME);
+    // the words are the Title's own, the type a file the page ships
+    expect(name.words).toBe(wordsOf(LOGO));
+    expect(existsSync(join(ROOT, name.type)), name.type).toBe(true);
+    // a path of lines and curves alone: nothing in it can ask for a file
+    expect(name.d).toMatch(/^M[-\d. MLHVQZ]+Z$/);
+    // the gold: the ramp of the bar's fill, its top over its bottom, down the name's own box
+    const ramp = register.by_code[FILL]!;
+    const drawn = `<svg viewBox="${name.box.join(' ')}"><linearGradient id="${GOLD}" x2="0" y2="1"><stop stop-color="${ramp.top}"/><stop offset="1" stop-color="${ramp.bottom}"/></linearGradient><path fill="url(#${GOLD})" d="${name.d}"/></svg>`;
+    // the name is the mark's first thing and the track lies after it: nothing else is in the mark
+    expect(mark!.replace(/^<div id="boot"[^>]*>/, '')).toBe(`${drawn}<div><i></i></div></div>`);
+    // laid one over the other in the middle of the window; the name as wide as the bar, one bar's height over it
+    const css = styles(page);
+    expect(css).toMatch(new RegExp(`#${MARK} \\{[^}]*display: flex; flex-direction: column; align-items: center; justify-content: center;`));
+    expect(css).toContain(`#${MARK} svg { display: block; width: calc(var(--w) * var(--k)); margin-bottom: calc(var(--h) * var(--k)); }`);
   }, READ_MS);
 
   it('no number of the mark is typed beside the data\'s', () => {
