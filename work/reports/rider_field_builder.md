@@ -2,6 +2,28 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 8:00 PM MT: B RING C 2: rule C with main bb9f84f1 (T49 landed), for T50; narrow run only
+
+WHAT IT HOLDS: 2870092f (B RING C 1, taken for T50) merged with origin/main bb9f84f150ca31cc1bc0f703a460adb27c46fc08:
+the merge b37e1193e907da1e89be6be0a453bb1cc02b59d9 (two parents, no conflict, no rebase, no force), and report
+children. The merge moved eight paths, none of mine and none of the rules: parts/PARTS.json,
+pipeline/PICTURE-MEMORY.page.json and .tsv, src/world/bodies/big/index.ts, three tests of tests/world/bodies/big,
+work/OWED.md (MEASURED: `git diff --name-only 2870092f b37e1193`). No line of code of mine is new since 2870092f.
+
+MEASURED on b37e1193's tree in the sparse clone, niced, with no other test, tsc, build or node beside it (beside it:
+the report written, one commit and push of the report, polls): `npx tsc --noEmit` exit 0 (7:49:51 to 7:50:06 PM MT);
+`npx vitest run tests/sim/rider tests/sim/field` 7:50:06 to 7:59:43 PM MT: 86 files, 86 passed, 0 failed;
+1,821 tests passed, 6 expected fail, 0 skipped; 574.88 s.
+
+NOT RUN on this sha: the whole npm test, the plan-values check, the build, the replay of the ten stored rides and
+the second narrow run (integration, contract, the stored-ride tests): they were green on 2870092f (the entry of
+6:29 PM MT below), and the merge moved no path they read but the three tests of tests/world/bodies/big, which are not
+mine and were not run here. No path of src/data moved. PICKS: none new.
+
+NEXT (the lead, 7:55 PM MT): my ten red files at 0.75, on a branch over this sha: first camera-foot-ease l.233 red
+first and cured, second camera-knight-clear l.485 read to its cause, then the eight that lay a view of 1; one sha,
+a whole run alone when the machine is free.
+
 ## Dec 5, 2026, 7:51 PM MT: THE SCRATCH WHOLE RUN AT field_zoom_start 0.75 (the lead's order 5 of 5:35 PM MT; NOT a hand-in), and two loops that do not end there
 
 WHAT WAS RUN (MEASURED). In the whole-run clone (art whole), detached at 2870092f (rule C over trial/t49 06dea629; NOT
