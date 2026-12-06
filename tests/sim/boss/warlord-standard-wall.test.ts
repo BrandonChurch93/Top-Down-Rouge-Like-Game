@@ -11,6 +11,15 @@
 // The side is the contract's `fall` on the part's stand (warlord-standard-fall.test.ts holds the side away
 // from the rider and its two doors); this file holds the wall.
 //
+// THE PLAN GOES FIRST (the lead's ruling of 4:55 PM MT on my measure that a standard at the wall, the rider
+// on its inner side, fell to the rider's side and lay over him; LA1-borderland-keep.md l.151 "a toppled
+// standard never falls on the rider"): "away from the rider; where the lying pole would cross the wall, the
+// other side, BUT ONLY where the lying pole does not cover the rider (... the lying pole's box against his
+// body circle); where it would cover him, it falls away from the rider and the pole lies out through the
+// wall, which is the lesser fault and a fault of look alone". The lying pole's box, as the rules count it:
+// from the standard's place to the pole's far end along the level line, as wide as the standard's body.
+// His body circle is the data's `rider_body_radius_L` about his place.
+//
 // The Warchief of land 1 has the standard as a body (warlord-la1.ts), in both forms. Every length of a
 // test's stage is the ring's own, the body's or the data's; no number of the game is typed.
 import { describe, expect, it, vi } from 'vitest';
@@ -122,6 +131,22 @@ function keeps(f: F, side: Side, what: string): void {
   expect(seen, what).toBeGreaterThan(6);
 }
 
+/** The standard's body radius and the rider's, in L, by the data. */
+const radiusOf = (f: F, strong: boolean): number => f.data.number(strong ? 'warchief.standard_radius_strong_L' : 'warchief.standard_radius_L');
+const riderR = (f: F): number => f.data.number('rider_body_radius_L');
+
+/**
+ * Whether the pole lying to a side would cover a place of the rider's: its box (from the standard's place
+ * to its far end, as wide as the standard's body) against his body circle, counted by the test.
+ */
+function covered(f: F, strong: boolean, side: Side, at: Vec): boolean {
+  const foot = own(f).banner;
+  const end = foot.x + side * lieOf(f, strong);
+  const along = Math.max(Math.min(foot.x, end) - at.x, 0, at.x - Math.max(foot.x, end));
+  const across = Math.max(Math.abs(at.y - foot.y) - radiusOf(f, strong), 0);
+  return along * along + across * across <= riderR(f) * riderR(f);
+}
+
 /** A place on the pole's level line, a share of that side's floor from the standard's place. */
 const beside = (f: F, side: Side, share: number): Vec => ({ x: own(f).banner.x + side * room(f, side) * share, y: own(f).banner.y });
 
@@ -147,23 +172,56 @@ describe('the toppled standard at the ring\'s wall: the side it falls to keeps t
     }
   });
 
-  it('where the pole fallen away from the rider would cross the wall, it falls to the other side', () => {
+  it('where the pole fallen away from the rider would cross the wall, it falls to the other side, the rider clear of where it comes to lie', () => {
     for (const strong of FORMS) {
       for (const wall of SIDES) {
-        const what = `${strong ? 'the stronger form' : 'the Warchief'}, the wall on the side ${wall}`;
-        const f = chief(strong);
-        const ring = f.fight.ring!;
-        const lie = lieOf(f, strong);
-        // Planted half the lying pole's length from the wall on that side, the ring's middle line.
-        plantedAt(f, { x: ring.x + wall * (ring.r - lie / 2), y: ring.y }, { x: ring.x, y: ring.y });
-        // The stage: the pole has no floor to the wall's side, and has it to the other.
-        expect(room(f, wall), `${what}: the floor to the wall`).toBeLessThan(lie);
-        expect(room(f, -wall as Side), `${what}: the floor to the ring's inside`).toBeGreaterThanOrEqual(lie);
-        // The knight inside of it: away from him is the wall's side.
-        struckDown(f, () => beside(f, -wall as Side, 1 / 4));
-        expect(Math.sign(f.state.rider.pos.x - own(f).banner.x), `${what}: the knight's side`).toBe(-wall);
-        expect(standard(f).stand?.fall, `${what}: on the tick it topples`).toBe(-wall);
-        keeps(f, -wall as Side, what);
+        // The knight inside of it, clear of the lying pole: past its far end on its line; beside it, off its line.
+        for (const where of ['past its far end', 'beside it'] as const) {
+          const what = `${strong ? 'the stronger form' : 'the Warchief'}, the wall on the side ${wall}, the knight ${where}`;
+          const f = chief(strong);
+          const ring = f.fight.ring!;
+          const lie = lieOf(f, strong);
+          // Planted half the lying pole's length from the wall on that side, the ring's middle line.
+          plantedAt(f, { x: ring.x + wall * (ring.r - lie / 2), y: ring.y }, { x: ring.x, y: ring.y });
+          // The stage: the pole has no floor to the wall's side, and has it to the other.
+          expect(room(f, wall), `${what}: the floor to the wall`).toBeLessThan(lie);
+          expect(room(f, -wall as Side), `${what}: the floor to the ring's inside`).toBeGreaterThanOrEqual(lie);
+          const clear = 2 * (radiusOf(f, strong) + riderR(f));
+          const knight = (): Vec => (where === 'past its far end'
+            ? { x: own(f).banner.x - wall * (lie + clear), y: own(f).banner.y }
+            : { x: own(f).banner.x - (wall * lie) / 2, y: own(f).banner.y + clear });
+          // Away from him is the wall's side.
+          struckDown(f, knight);
+          expect(Math.sign(f.state.rider.pos.x - own(f).banner.x), `${what}: the knight's side`).toBe(-wall);
+          expect(covered(f, strong, -wall as Side, f.state.rider.pos), `${what}: the stage, he is clear of the pole`).toBe(false);
+          expect(standard(f).stand?.fall, `${what}: on the tick it topples`).toBe(-wall);
+          keeps(f, -wall as Side, what);
+        }
+      }
+    }
+  });
+
+  it('never on the rider (l.151): where the pole fallen to the other side would cover him, it falls away from him and lies out through the wall', () => {
+    for (const strong of FORMS) {
+      for (const wall of SIDES) {
+        // The knight inside of it, where the pole would come to lie: on its line; off its line by less than the
+        // standard is wide; his circle touching the pole's edge.
+        for (const where of ['on its line', 'within its width', 'his circle on its edge'] as const) {
+          const what = `${strong ? 'the stronger form' : 'the Warchief'}, the wall on the side ${wall}, the knight ${where}`;
+          const f = chief(strong);
+          const ring = f.fight.ring!;
+          const lie = lieOf(f, strong);
+          plantedAt(f, { x: ring.x + wall * (ring.r - lie / 2), y: ring.y }, { x: ring.x, y: ring.y });
+          expect(room(f, wall), `${what}: the floor to the wall`).toBeLessThan(lie);
+          expect(room(f, -wall as Side), `${what}: the floor to the ring's inside`).toBeGreaterThanOrEqual(lie);
+          const off = where === 'on its line' ? 0 : where === 'within its width' ? radiusOf(f, strong) / 2 : radiusOf(f, strong) + riderR(f) / 2;
+          struckDown(f, () => ({ x: own(f).banner.x - (wall * lie) / 2, y: own(f).banner.y + off }));
+          expect(Math.sign(f.state.rider.pos.x - own(f).banner.x), `${what}: the knight's side`).toBe(-wall);
+          expect(covered(f, strong, -wall as Side, f.state.rider.pos), `${what}: the stage, the pole would cover him`).toBe(true);
+          // Away from him: the wall's side, the pole out through the wall (the lesser fault, of look alone).
+          expect(standard(f).stand?.fall, `${what}: on the tick it topples`).toBe(wall);
+          keeps(f, wall, what);
+        }
       }
     }
   });
@@ -185,11 +243,13 @@ describe('the toppled standard at the ring\'s wall: the side it falls to keeps t
     }
   });
 
-  it('where the pole would cross the wall on both sides, it falls to the side that keeps more of it inside, wherever the rider stands', () => {
+  it('where the pole would cross the wall on both sides, it falls to the side that keeps more of it inside, and never on the rider', () => {
     for (const strong of FORMS) {
       for (const near of SIDES) {
-        for (const knight of SIDES) {
-          const what = `${strong ? 'the stronger form' : 'the Warchief'}, the nearer wall on the side ${near}, the knight on the side ${knight}`;
+        // The knight on the side of the nearer wall (away from him is the longer floor); on the other side
+        // clear of where the pole comes to lie; on the other side where it would cover him.
+        for (const where of ['on the nearer wall\'s side', 'on the longer floor, clear of the pole', 'on the longer floor, under the pole'] as const) {
+          const what = `${strong ? 'the stronger form' : 'the Warchief'}, the nearer wall on the side ${near}, the knight ${where}`;
           const f = chief(strong);
           const ring = f.fight.ring!;
           const lie = lieOf(f, strong);
@@ -200,10 +260,19 @@ describe('the toppled standard at the ring\'s wall: the side it falls to keeps t
           // The stage: the pole has no floor on either side, and more of it on the side away from the nearer wall.
           for (const s of SIDES) expect(room(f, s), `${what}: the floor on the side ${s}`).toBeLessThan(lie);
           expect(room(f, -near as Side), `${what}: the longer floor`).toBeGreaterThan(room(f, near));
-          struckDown(f, () => beside(f, knight, 1 / 2));
-          expect(Math.sign(f.state.rider.pos.x - own(f).banner.x), `${what}: the knight's side`).toBe(knight);
-          expect(standard(f).stand?.fall, `${what}: on the tick it topples`).toBe(-near);
-          keeps(f, -near as Side, what);
+          const far = -near as Side;
+          const clear = 2 * (radiusOf(f, strong) + riderR(f));
+          const knight = (): Vec => (where === 'on the nearer wall\'s side' ? beside(f, near, 1 / 2)
+            : where === 'on the longer floor, clear of the pole' ? { x: beside(f, far, 1 / 2).x, y: own(f).banner.y - clear }
+              : beside(f, far, 1 / 2));
+          struckDown(f, knight);
+          const side = where === 'on the nearer wall\'s side' ? near : far;
+          expect(Math.sign(f.state.rider.pos.x - own(f).banner.x), `${what}: the knight's side`).toBe(side);
+          expect(covered(f, strong, far, f.state.rider.pos), `${what}: the stage, the pole on the longer floor and he`).toBe(where === 'on the longer floor, under the pole');
+          // Under the pole he is not: it falls away from him, to the shorter floor.
+          const falls = where === 'on the longer floor, under the pole' ? near : far;
+          expect(standard(f).stand?.fall, `${what}: on the tick it topples`).toBe(falls);
+          keeps(f, falls, what);
         }
       }
     }
@@ -224,6 +293,7 @@ describe('the toppled standard at the ring\'s wall: the side it falls to keeps t
       struckDown(f, () => ({ x: own(f).banner.x, y: own(f).banner.y + ring.r / 4 }), put);
       expect(f.state.rider.pos.x, what).toBe(own(f).banner.x);
       expect(f.body.pos.x, what).toBe(own(f).banner.x);
+      for (const s of SIDES) expect(covered(f, false, s, f.state.rider.pos), `${what}: the stage, he is clear of the pole on the side ${s}`).toBe(false);
       expect(standard(f).stand?.fall, `${what}: on the tick it topples`).toBe(-wall);
     }
   });
