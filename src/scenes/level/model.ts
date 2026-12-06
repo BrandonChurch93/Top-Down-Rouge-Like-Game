@@ -32,11 +32,12 @@ import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
 import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
-import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
 import { markOutsetL } from './in-mark';
+import { aimAngle, aimWay, angleOfWay } from './aim';
 import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
@@ -1161,7 +1162,7 @@ export class SceneModel {
       const px = it.x;
       const py = it.y;
       shapeInto(it, sh);
-      seen.sense = sweepSense(sh, state.rider.facing);
+      seen.sense = sweepSense(sh, aimAngle(state));
       if (follows) {
         seen.dx = it.x - px;
         seen.dy = it.y - py;
@@ -1333,7 +1334,9 @@ export class SceneModel {
         // the two settings out again. A need of the contract, if this is ever wrong by a tick: the tick on
         // the event. To undo: one line.
         this.riderHitSafeUntil = state.rider.safetyUntil;
-        this.riderHitAngle = ax !== 0 || ay !== 0 ? Math.atan2(ay, ax) : state.rider.facing > 0 ? Math.PI : 0;
+        // Against the way he rides, of any angle (aim.ts): along the field's width it is the number it was.
+        const way = aimWay(state);
+        this.riderHitAngle = ax !== 0 || ay !== 0 ? Math.atan2(ay, ax) : angleOfWay({ x: -way.x, y: -way.y });
         // By the hit's class, whoever deals it (kinds.ts, riderHitShakeL; game-plan/SOUND.md l.259).
         this.jolt(riderHitShakeL(this.shakeBy, e.class));
         // No ring on the floor at his hit (kit/addenda/012-sizes-and-lengths.md rule 7: the hurt is "drawn
@@ -2427,6 +2430,24 @@ export class SceneModel {
       }
     }
 
+    // THE QUIET MARK OF HIS FACING (kinds.ts, FACING_MARK; the lead's order of Dec 5, 2026, 10:01 PM MT, (c),
+    // ruled at 10:08 PM MT): one item at his shown place, its angle the way his forward weapons go (aim.ts),
+    // listed here: over the floor and the feet that lie flat on it, before the first danger mark, every other
+    // warning and everything that stands or lies loose. Only where a painter of that very look answers.
+    // PICK (the ruling says "under the first danger mark and every body" and names no place among the floor's
+    // own things; no plan line): right after the feet and before the solids that lie flat, the props and a
+    // boss's ring, so that nothing with a height is under it; a ground look (the Censer's smoke) lies over it.
+    // To undo: move these lines.
+    if (FACING_MARK) {
+      const facingPainter = lookFor('warning', FACING_MARK_LOOK, '');
+      if (facingPainter !== null && facingPainter !== lookFor('warning', '', '')) {
+        const it = this.item('warning', FACING_MARK_ID, rx, ry, this.riderR);
+        it.look = FACING_MARK_LOOK;
+        it.angle = aimAngle(state);
+        it.flags = 0;
+      }
+    }
+
     // The solid props near the view (the window the field keeps: src/sim/contract/README.md, "The solids").
     // They do not move: no place between two ticks.
     // A solid that stands (kinds.ts, STANDING_SOLIDS) is not listed here: it is kept for the bodies' order
@@ -3473,7 +3494,7 @@ export class SceneModel {
         it.y2 -= seen.dy * back;
         it.facing = seen.sense;
       } else {
-        it.facing = sweepSense(sh, state.rider.facing);
+        it.facing = sweepSense(sh, aimAngle(state));
       }
       // A circle's second place is the knight's shown place in this picture (kit/REQUESTS.md R48): the far
       // end of a ball's chain, the start of a fall from him. A circle has no second place of its own.
@@ -3508,7 +3529,8 @@ export class SceneModel {
       it.shape = CHARGE_SHIELD_SHAPE;
       it.state = CHARGE_BLOCK;
       it.stateSince = block.tick;
-      it.angle = state.rider.facing > 0 ? 0 : Math.PI;
+      // The way his forward weapons go, of any angle (aim.ts): the Charge's lanes lie on it, and so its block.
+      it.angle = aimAngle(state);
       it.facing = 1;
       it.t = clamp01((blockAge + a) / this.life.spark);
     }
@@ -4010,7 +4032,7 @@ function blowAngle(state: State, x: number, y: number): number {
   const r = state.rider.pos;
   const dx = x - r.x;
   const dy = y - r.y;
-  return dx !== 0 || dy !== 0 ? Math.atan2(dy, dx) : state.rider.facing > 0 ? 0 : Math.PI;
+  return dx !== 0 || dy !== 0 ? Math.atan2(dy, dx) : aimAngle(state);
 }
 
 const NO_SOLIDS: readonly Solid[] = [];
@@ -4103,15 +4125,15 @@ function shapeInto(it: DrawItem, sh: WeaponShape): void {
  * (game-plan/BALANCE-weapons.md l.124: cut 1, on the left side, sweeps from the left of the facing to the
  * right; cut 2 mirrors it; the evolved third cut is a full circle turning clockwise), so a sector whose
  * middle lies to the knight's left of his facing sweeps to his right, with the clock, and one whose middle
- * lies to his right sweeps against it.
+ * lies to his right sweeps against it. `face` is the way his forward weapons go as an angle (aim.ts), of any
+ * direction: the rules lay the cut about that way (src/sim/weapons/frame.ts, facingAngle), not about a side.
  * PICK (the same line; a sector's middle may lie on the facing itself, as the whole round's does where its
  * owner writes it so): a sector that is the whole round, and one whose middle is neither to the left nor to
  * the right, turn clockwise, the one sense the plan names for a round.
  */
-function sweepSense(sh: WeaponShape, facing: 1 | -1): 1 | -1 {
+function sweepSense(sh: WeaponShape, face: number): 1 | -1 {
   const s = sh.shape;
   if (s.kind !== 'sector' || s.halfAngle >= Math.PI) return 1;
-  const face = facing === 1 ? 0 : Math.PI;
   // The side of the middle: the sine of its turn from the facing, in the sense of the left.
   const side = Math.sin(s.dir - face) * Math.sign(leftOf(0));
   // To the left: side > 0. A sweep from the left to the right turns the way of the right: with the clock.

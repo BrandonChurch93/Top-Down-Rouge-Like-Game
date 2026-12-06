@@ -1314,10 +1314,23 @@ export function isGroundShape(look: string): boolean {
  * other look of his weapons"). The pulse's CAPSULE (the bundle of a pushed body) is not of the row (the
  * lead's ruling of 5:34 PM MT, point 2: "It stays as (iii) of 4:00 PM says"). It rests on that word and on
  * no plan line. To undo: an empty list.
+ *
+ * AND THE LANCE'S BEAM (the lead's order of Dec 5, 2026, 10:01 PM MT, (a), after Brandon's word of 9:31 PM
+ * MT: "the Lances beam laid under the knight where it would cross his picture: build it now"): the Lance's
+ * capsule, its thrust and its tell, live and kept alike. The rules root the lane at his place on the ground
+ * (src/sim/weapons/knight_lance.ts) and lay it the way he rides, of any angle: ridden up the screen it runs
+ * through his whole picture, and listed over him it hid him. Under him it is seen wherever his picture is
+ * not, and it stays over every enemy and its marks.
+ * PICK (the order names the Lance; no plan line): the Unbroken Charge's capsule with it (its couched lane and
+ * its thrust: the fusion's lane is the Lance's own, rooted at the same place the same way,
+ * src/sim/weapons/unbroken_charge.ts). The Sunder's burst and the Charge's wave are circles at the lane's far
+ * end and stay over him. To undo: drop the row.
  */
 export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   ['mutation_steel', 'circle'],
   ['mutation_frost', 'sector'],
+  [LANCE_LOOK, 'capsule'],
+  [CHARGE_LOOK, 'capsule'],
 ];
 
 /**
