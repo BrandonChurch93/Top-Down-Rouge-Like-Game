@@ -5,7 +5,8 @@ import { cmp } from './util.mjs';
 
 const union = (names) => (names.length ? names.sort(cmp).map((n) => `\n  | ${JSON.stringify(n)}`).join('') : ' never');
 
-function wholeText({ soundTriggers, attackCards, ownTables, views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music }) {
+function wholeText({ soundTriggers, attackCards, ownTables, views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music, nameInSentence }) {
+  if (typeof nameInSentence?.ts !== 'string') throw new Error('index.ts: the function of a name inside a sentence was not read (pipeline/lib/nameinsentence.mjs)');
   const kinds = [...new Set(Object.values(settings).map((s) => s.kind))];
   // A switch is on or off: the two words are the plan's own (the Values cells of its flag settings name them).
   const flagWords = { on: true, off: false };
@@ -525,6 +526,7 @@ export function pickNumber(name: string): number {
   if (typeof e.number !== 'number') throw new Error('the pick ' + name + ' is a word and no number');
   return e.number;
 }
+${nameInSentence.ts}
 /** What opens an entry of the store or a mount, by its id (greatsword, armour_default, mount_aurochs). Throws for an id neither table holds. */
 export function unlockOf(id: string): Unlock {
   const e = (views.unlocks.locks as Record<string, Unlock | undefined>)[id];
