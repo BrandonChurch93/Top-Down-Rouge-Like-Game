@@ -146,6 +146,81 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2b: A TOPPLED STANDARD FALLS AWAY FROM THE RIDER: the rules write the side, `stand.fall` (LA1 l.151; Dec 6, 2026, 4:03 PM MT)
+
+Signed J2b. The lead's row of 2:16 PM MT (by J2's mail of 2:25 PM MT): "THE TOPPLED STANDARD FALLS TOWARD THE
+RIDER AND LIES UNDER HIM", against `game-plan/boss-cards/LA1-borderland-keep.md` l.151 "a toppled standard
+never falls on the rider". The lead's ruling of 3:05 PM MT, the sentence the sign stands on: "I rule YES, that
+the side the standard falls to is A SIGN OF ITS OWN written by the rules on the topple tick, NOT the facing of
+the part turned on that tick". The word is the contract builder's `PartStand.fall?: 1 | -1` (and the same key
+on `WorldItem.stand`), his `3cc9457d85d8375e78762102d192d64d1bea0043` on `agent/contract-t55`, HANDED to the
+lead by his mail of 3:38 PM MT (STATED) and named standing by the lead at 3:38 PM MT. For J2's read and run;
+not a hand-in until he names it.
+
+### What moves
+
+| Commit | What |
+|---|---|
+| `7dbe84ee19e661d6d87d16cea0b0199acc4997d5` | my merge of the contract's `3cc9457d` (198 commits of his chain, 775 files; it holds main `7e5612b0`, not T53's heads) |
+| `c2af13b724d5317703fdfdb035a7c875ccc4e629` | RED: `tests/sim/boss/warlord-standard-fall.test.ts` (new, 4 tests); 4 expects of `tests/sim/boss/warlord-standard-stand.test.ts` TURNED |
+| `ce3745f032b654534a98bc5e65951982c5e23fa7` | the cure: `src/sim/boss/warlord.ts` (`sayStand`, `fallSide`) |
+
+- **The cure**: `sayStand` writes `part.stand.fall` on the tick the word becomes `lie`, by either door (`topple`
+  through a signature's `struck`; a signature's stagger with `toppled`): `fallSide`, 1 where the rider stands
+  to the left of the pole's foot (the banner's place) on that tick, -1 where he stands to its right. The lying
+  stand is kept as it is, so the side holds through the lie and the heave wherever he rides; it goes with the
+  stand when the standard is planted again (the contract's guard `partStandStrays`). The part's `facing` is not
+  turned. No length of the pole is read or typed.
+- **The red test**: struck down with the knight at six places by the foot (right, left, off its level line on
+  either side, nearer its line than the foot is wide): `fall` is the side away from him on the topple tick and
+  on every tick it lies while he rides round the pole, through the heave (`until` set), the `facing` as it was;
+  planted again, no `fall`. The rider on the pole's line: away from the Warchief. Both on the line: `lie` and
+  no `fall`. The stagger's door (a signature of the test's own over the Keep's): the same.
+- **EXPECTS TURNED by this row** (said as the house's rule asks): `warlord-standard-stand.test.ts` (my T51
+  file) held the whole lying word, `{ how: 'lie', since }` at l.146, l.151 and l.248 and `{ how, since, until }`
+  at l.166. Each now holds `fall` too, the side counted by the test from the knight's place (`away`): exact as
+  before, one key more. None loosened, none removed.
+
+### PICKS
+
+1. J2's (2:25 PM MT; l.151 names no side for a rider on the pole's own line): there it falls away from the
+   Warlord's own body. To undo: one side named for the line.
+2. The rider and the Warlord both on the pole's line: NO side is named (the contract's sentence "absent ... on
+   a lying part whose maker names no side"), the painter draws it as it stood. J2's word was "the side it
+   had", which was the facing's; with a sign of its own that is the absent key. To undo: a side named there.
+3. The side is counted from the pole's foot (`own.banner`), not from the Warchief's body.
+
+### MEASURED (Dec 6, 2026, Mountain Time; one machine, each run alone)
+
+| What | Clock | Result |
+|---|---|---|
+| RED on `7dbe84ee` + the tests, the three standard files | 3:39:46 to 3:39:50 PM | 5 failed, 11 passed of 16 (fall 3 of 4 red: "expected undefined to be -1"; stand 2 of 6 red; facing 6 of 6 green); tsc exit 0 |
+| the cure, tsc and the three standard files | 3:40:21 to 3:40:35 PM | tsc exit 0; 16 of 16 passed |
+| `nice -n 15 npx vitest run tests/sim/boss` on `ce3745f0` | 3:41:02 to 3:47:59 PM | exit 0; 275 files passed, 4 skipped; 4,671 tests passed, 37 skipped, 12 todo |
+| the quick list (work/INTEGRATION.md l.1059) on `ce3745f0` | 3:47:59 to 4:01:19 PM | exit 0; 160 files passed; 1,395 tests passed, 37 skipped, 4 todo |
+| `npm run build` on `ce3745f0` | 4:01:19 to 4:01:39 PM | exit 0 |
+
+- **The stored rides, by READING** (the contract builder's word: the key is hashed where given, so a ride whose
+  standard topples moves its hash from the cure): on this tree `replays/` holds 4 files, all LA1.1, and
+  `judged/` 10 files, LA1.1 and LA1.5; the Warchief fights on LA1.6, LA1.8, LA1.9 and LA1.10 alone
+  (`src/data/levels.json`). None meets him. T53's second head records the stored rides anew: NOT READ there.
+- Before the contract's sha, on `6964392f` with the draft: the boss folder 3:13:30 to 3:20:25 PM, 1 file failed
+  (the T51 file's two whole-word expects, turned since), 274 passed.
+
+### NOT RUN
+
+- `npm run replay`; the whole `npm test` (the lead's order); anything over T53's heads (J2's word of 3:42 PM
+  MT: the join over `bb603347` is his, once, for the seat; I do not merge it).
+
+### OPEN, RULED BY THE LEAD AT 3:56 PM MT, built on top of this sha
+
+1. `body.facing` of the Warchief through the heave (`raise`): he faces the side the standard fell to. Today
+   the role writes no `facing` on his body on any tick (MEASURED by rg); red first.
+2. The side at the ring's wall: away from the rider first; where the lying pole's reach on that side would
+   cross the wall, the other side; where both cross, the side that keeps more of it inside. The reach is one
+   row of the data (the giants painter measures it, the data builder writes it; the name agreed first); the
+   red test against the row's name, the cure when the row is in.
+
 ## J2b: W4 MUSTER LINE, EACH SIDE CARRIES ITS MARK: the floor ahead of the row stays marked, behind it it clears (O790 (C), the cure; Dec 6, 2026, 2:56 PM MT)
 
 Signed J2b. The lead's ruling of 1:23 PM MT, (C): "the floor AHEAD of the row stays marked while the row marches
