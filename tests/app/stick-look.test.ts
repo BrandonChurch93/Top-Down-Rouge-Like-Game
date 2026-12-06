@@ -9,7 +9,7 @@ import { TouchStick } from '../../src/app/inputs/touch';
 import * as touch from '../../src/app/inputs/touch';
 import { touchStickRadiusPt } from '../../src/app/open';
 import { settingNumber, settingWord } from '../../src/data/index';
-import { touchStickPlace } from '../../src/data/views';
+import { proseNumber, touchStickPlace } from '../../src/data/views';
 import styles from '../../src/data/ui/styles.json';
 import { settingRow } from '../../src/ui/settings-rows';
 import type { ChoiceRow } from '../../src/ui/settings-rows';
@@ -96,6 +96,9 @@ describe('the touch stick drawn: the numbers are the plan\'s (BALANCE-feel.md l.
       expect(outer.r - outer.line!.width / HALF, size).toBeCloseTo(line.r + line.line!.width / HALF, NEAR);
       expect(inside.r, size).toBeCloseTo(reach, NEAR);
       expect(Math.round(disc.r * HALF / K), size).toBe(KNOBS[i]);
+      // The data's own rows of the two diameters (DV68) say the plan's pt too.
+      expect(proseNumber(`touch_ring_diameter_${size}_pt` as never), size).toBe(DIAMETERS[i]);
+      expect(proseNumber(`touch_knob_diameter_${size}_pt` as never), size).toBe(KNOBS[i]);
       expect(rim.r + rim.line!.width / HALF, size).toBeCloseTo(disc.r, NEAR);
     }
   }, READS_FILES_MS);

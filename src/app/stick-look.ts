@@ -10,20 +10,27 @@
 // The lead's order of Dec 5, 2026, 7:49 PM MT (a row of the first ten minutes for a player by touch).
 //
 // This file says WHAT is drawn, as circles in the canvas's px; src/app/game.ts draws them. It holds no state.
-import { touchStickPlace } from '../data/views';
+import { proseNumber, touchStickPlace } from '../data/views';
 import styles from '../data/ui/styles.json';
 import type { WindowLayout } from '../ui/window-rule';
 import { stickZoneTop } from './inputs/touch';
 
+/** Per cent: a unit, not a number of the game. */
+const PCT = 100;
 /**
- * STAND-IN (the data holds no row for these numbers: they stand in the plan's two sentences alone; asked of the
- * data's builder, Dec 5, 2026, as values read from those lines): typed here once, each held to the plan's own
- * line by tests/app/stick-look.test.ts, which reads the file. To undo: read the data's values here.
- * The ring's diameters are NOT typed: the ring is as wide as the stick reaches (BALANCE-feel.md l.271: the
- * radius of the size, src/app/open.ts `touchStickRadiusPt`), which the test holds to l.274's three diameters.
+ * The plan's two sentences as the data holds them (src/data/views.json `prose`, the data's DV68: fourteen values
+ * read from BALANCE-feel.md l.274 and l.275; a strength is the plan's per cent). tests/app/stick-look.test.ts
+ * holds each to the plan's own line, which it reads from the file.
+ * The ring's diameters are NOT read here: the ring is as wide as the stick reaches (BALANCE-feel.md l.271: the
+ * radius of the size, src/app/open.ts `touchStickRadiusPt`), which the test holds to l.274's three diameters,
+ * and the knob's to l.275's three by the share below.
  */
-export const RING_LOOK = { linePt: 3, lineShare: 0.65, outerPt: 1, outerShare: 0.35, insideShare: 0.1 } as const;
-export const KNOB_LOOK = { discShare: 0.75, rimPt: 2, ofRing: 0.4 } as const;
+export const RING_LOOK = {
+  linePt: proseNumber('touch_ring_line_pt'), lineShare: proseNumber('touch_ring_line_pct') / PCT,
+  outerPt: proseNumber('touch_ring_outer_line_pt'), outerShare: proseNumber('touch_ring_outer_line_pct') / PCT,
+  insideShare: proseNumber('touch_ring_inside_pct') / PCT,
+} as const;
+export const KNOB_LOOK = { discShare: proseNumber('touch_knob_disc_pct') / PCT, rimPt: proseNumber('touch_knob_rim_pt'), ofRing: proseNumber('touch_knob_of_ring_pct') / PCT } as const;
 
 /**
  * The colours, by the plan's words. PICKS (BALANCE-feel.md l.274 and l.275 name colours in words and no value;
