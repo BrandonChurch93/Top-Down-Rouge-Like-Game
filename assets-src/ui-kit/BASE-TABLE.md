@@ -2,11 +2,11 @@
 
 Made by `node pipeline/art/ui_kit.base_table.mjs` from the kit as built and the carried layouts; never edited by hand. MEASURED on the files; the times a screen stands in a ride are PICKS of the script (its `WHEN`, with their places). A picture costs its width times its height times 4 bytes while it is loaded; MB is 1,000,000 bytes, as in the picture ledger.
 
-THE BASE OF THE KIT: 120 files, 60,587,152 B (60.6 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
+THE BASE OF THE KIT: 121 files, 61,998,172 B (62.0 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
 
 | When it is first needed in a ride | Files | Bytes loaded | MB |
 |---|---:|---:|---:|
-| LIVE: the ride goes on under it | 50 | 12,622,784 | 12.6 |
+| LIVE: the ride goes on under it | 51 | 14,033,804 | 14.0 |
 | OPENS OUT OF PLAY: in one step, the ride standing still under it | 63 | 45,244,880 | 45.2 |
 | FROM AN OPEN PAUSE only | 1 | 1,241,280 | 1.2 |
 | THE RIDE'S END only | 0 | 0 | 0.0 |
@@ -32,7 +32,7 @@ The widest draw of a file is its own width times the largest scale it is drawn a
 
 CUT WIDER THAN ANY USE: 21 files, 14,379,908 B loaded (14.4 MB). REASONED from the measure, nothing cut: each at its widest draw would load 13,194,500 B, 1,185,408 B less (1.2 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
 
-DRAWN LARGER THAN CUT in some window: 51 files; in a judged window: 31. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 9.
+DRAWN LARGER THAN CUT in some window: 51 files; in a judged window: 31. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 10.
 
 The largest free trims, by the bytes a cut to the widest draw would give back:
 
@@ -121,6 +121,7 @@ The 51 files by the share each is drawn over its cut, the largest first (the lea
 
 | File | px | Bytes loaded | Widest draw, px wide (scale; window; layout) | In the four judged windows alone | px the file has over its widest draw | Live | Opens out of play | From an open Pause | The ride's end | Why held, where no moment of a ride names it |
 |---|---|---:|---|---:|---:|---|---|---|---|---|
+| `kit/plate.boss_name.tall.png` | 1809 x 195 | 1,411,020 | not drawn by the page |  |  | hud (awaited) |  |  |  |  |
 | `kit/bar.boss.dread.png` | 1875 x 152 | 1,140,000 | 2098 (1.118; 3840 x 2160; boss_bar/bar_dread_computer) | 1333 | -223 | boss_bar |  |  |  |  |
 | `kit/bar.boss.dread.well.png` | 1875 x 152 | 1,140,000 | 2098 (1.118; 3840 x 2160; boss_bar/bar_dread_computer) | 1333 | -223 | boss_bar |  |  |  |  |
 | `kit/plate.boss_name.png` | 1674 x 147 | 984,312 | 1664 (0.994; 1290 x 2796; boss_bar/bar_dread_upright_phone) | 1521 | 10 | boss_bar, hud |  |  |  |  |

@@ -365,6 +365,9 @@ export const LAID_BY_CODE = {
   'icon.chevrons.danger': { screens: ['hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules'], by: 'src/ui/flow.ts LIVE_SCREENS; game-plan/BALANCE-feel.md l.127' },
   'icon.guide_arrow.elite': { screens: ['hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules'], by: 'src/ui/flow.ts LIVE_SCREENS; src/ui/edge-marker.ts guideMarkers; game-plan/LEAD-RULINGS.md l.96' },
   'banner.danger.tall': { screens: ['boss_warning'], what: 'part', by: 'src/ui/compose.ts, where a boss\'s name takes two lines; the lead\'s order of Dec 5, 2026, 7:55 PM MT' },
+  // KIT 53: the two-line name plate of a boss, the kept plate `plate.boss_name` made taller of its own px with its studs at the middle
+  // (assets-src/ui-kit/tall/make.py `taller_moved`): laid in the place of `plate.boss_name` where a boss's name takes two lines.
+  'plate.boss_name.tall': { screens: ['hud'], what: 'part', by: 'src/ui/compose.ts, where a boss\'s name takes two lines on its plate (the layouts of boss_bar); the lead\'s rule of Dec 6, 2026, 1:50 AM MT, point 4, and his word of 2:05 AM MT' },
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names
@@ -381,7 +384,11 @@ export const LAID_BY_CODE = {
  * row with `words` is not trimmed and not narrowed (a fault of the build where it is).
  */
 export const WORDS = 'tall/words.json';
-export const WORDS_KEYS = ['lines', 'name', 'kind', 'studs', 'taller'];
+// KIT 53: a plate with no kind word says no `kind`; a plate with one stud at each end says two studs; and a taller
+// plate whose one-line plate the kit makes smaller (so that the one-line row carries no px of rooms) says
+// `one_line`, the height in px of the one-line plate at the taller picture's own scale: the painter lays the taller
+// plate as high as the one-line plate's box times the taller picture's height over `one_line`.
+export const WORDS_KEYS = ['lines', 'name', 'kind', 'studs', 'taller', 'one_line'];
 export function wordsOf(root = ROOT) {
   const path = join(root, SRC, WORDS);
   if (!existsSync(path)) return {};
@@ -394,12 +401,50 @@ export function wordsOf(root = ROOT) {
     for (const word of Object.keys(w)) if (!WORDS_KEYS.includes(word)) throw fault(`say ${word}, no word of a plate's rooms (${WORDS_KEYS.join(', ')})`);
     if (!(Number.isInteger(w.lines) && w.lines >= 1)) throw fault('give no whole number of lines from 1');
     const sides = ['left', 'top', 'right', 'bottom'];
-    for (const room of ['name', 'kind']) if (!(Array.isArray(w[room]) && w[room].length === sides.length && w[room].every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0))) throw fault(`give no ${room} room of four px in from the sides (${sides.join(', ')})`);
-    if (!(Array.isArray(w.studs) && w.studs.length === sides.length && w.studs.every((b) => Array.isArray(b) && b.length === sides.length && b.every((n) => Number.isInteger(n) && n >= 0) && b[2] > 0 && b[3] > 0))) throw fault('give no four boxes of studs [x, y, w, h] in whole px');
+    for (const room of ['name', 'kind']) if (!(room === 'kind' && w.kind === undefined) && !(Array.isArray(w[room]) && w[room].length === sides.length && w[room].every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0))) throw fault(`give no ${room} room of four px in from the sides (${sides.join(', ')})`);
+    if (!(Array.isArray(w.studs) && (w.studs.length === sides.length || w.studs.length === 2) && w.studs.every((b) => Array.isArray(b) && b.length === sides.length && b.every((n) => Number.isInteger(n) && n >= 0) && b[2] > 0 && b[3] > 0))) throw fault('give no four boxes of studs, nor two, [x, y, w, h] in whole px');
+    if (w.one_line !== undefined && !(Number.isInteger(w.one_line) && w.one_line >= 1)) throw fault('give no whole px of the one-line plate\'s height');
     if (w.taller !== undefined && !(typeof w.taller === 'string' && w.taller !== name && rows[w.taller]?.words && rows[w.taller].words.taller === undefined)) throw fault(`name the taller plate ${JSON.stringify(w.taller)}, no other row with words of its own and no taller plate`);
     out[name] = w;
   }
   return out;
+}
+/**
+ * THE PAINTED FACE OF A LABEL PLATE (KIT 53; the lead's rule of a word in its box, Dec 6, 2026, 1:50 AM MT: "a word
+ * alone on a label plate stands in the middle of the plate's PAINTED FACE ... the ink ends equally far from the
+ * face's painted ends or the nearest painted thing"; his word of 2:02 AM MT: a fault of lay is cured by a rule of
+ * the composer, and the kit's for such a row are the red test that measures the painted still and "the rows of
+ * the painted faces"). assets-src/ui-kit/faces/make.py MEASURES the face on the picture the kit ships and writes
+ * faces/faces.json (held to the pictures by its --check and by tests/world/kit/ui_kit.faces.test.ts); this script
+ * lays four words on the row of the register, each px of the SHIPPED picture, so no trim moves them:
+ *   `face`      [left, top, right, bottom], px IN from the picture's sides to the face's painted ends: the rim's
+ *               inner line, a stud's inner end, the root of a point (so it holds at any run);
+ *   `face_air`  the share of the face's own height a word keeps from the face's left and right ends (my pick,
+ *               KIT 53 row (d): no pt typed), where the plate is a tab or a button;
+ *   `band`      the same room as a box [x, y, w, h], where the screens' builder asked it so (header.plate);
+ *   `face_point` on a plate that ends in a point (plate.level): px IN from the right side to the point's inner tip
+ *               on the picture's middle row. The face's right end is the point's ROOT: no letter of any height
+ *               meets the slant inside it. Which of the two a figure's room ends at is the lead's to rule.
+ * A build given other pictures than the kit ships (a test's, the measure's) lays none of the four.
+ */
+export const FACES = 'faces/faces.json';
+export const FACE_KEYS = ['file', 'sha256', 'size', 'face', 'air', 'band', 'point'];
+export function facesOf(root = ROOT) {
+  const path = join(root, SRC, FACES);
+  if (!existsSync(path)) return {};
+  const rows = JSON.parse(readFileSync(path, 'utf8')).rows ?? {};
+  const whole = (list, n) => Array.isArray(list) && list.length === n && list.every((v) => Number.isInteger(v) && v >= 0);
+  for (const [name, row] of Object.entries(rows)) {
+    const fault = (why) => new Error(`${SRC}/${FACES}: ${name}: its face ${why} (run python3 ${SRC}/faces/make.py)`);
+    if (row === null || typeof row !== 'object' || Array.isArray(row)) throw fault('is no row');
+    for (const word of Object.keys(row)) if (!FACE_KEYS.includes(word)) throw fault(`says ${word}, no word of a face (${FACE_KEYS.join(', ')})`);
+    if (typeof row.file !== 'string' || typeof row.sha256 !== 'string' || !whole(row.size, 2)) throw fault('names no picture with its sha256 and its size');
+    if (!whole(row.face, 4) || row.face[0] + row.face[2] >= row.size[0] || row.face[1] + row.face[3] >= row.size[1]) throw fault('gives no four whole px in from the sides that leave a room');
+    if (row.air !== undefined && !(typeof row.air === 'number' && row.air > 0 && row.air < 1)) throw fault('gives no air as a share of its height between 0 and 1');
+    if (row.point !== undefined && !(Number.isInteger(row.point) && row.point >= 0 && row.point <= row.face[2])) throw fault('gives a point\'s tip that is no whole px in from the right side, or farther in than its root');
+    if (row.band !== undefined && !(whole(row.band, 4) && row.band[0] === row.face[0] && row.band[1] === row.face[1] && row.band[2] === row.size[0] - row.face[0] - row.face[2] && row.band[3] === row.size[1] - row.face[1] - row.face[3])) throw fault('gives a band that is not its face as a box');
+  }
+  return rows;
 }
 /**
  * THE KIT'S OWN CAPS OVER THE RECORD'S (the lead's yes of Dec 5, 2026, 5:12 AM MT: "THE PILLS: YES, equal caps
@@ -1323,6 +1368,7 @@ export function build(root = ROOT, given = {}) {
   const sizeIn = (name) => { const row = kit.rows[name]; const n = narrow[row.original]; return n && row.turned !== true ? [row.size[0] - n.by, row.size[1]] : own(row); };
   // The pictures made smaller (TRIM), by the file they ship as. `given.trim` is a test's and the measure's: the build with other rows, or none.
   const words = given.words ?? wordsOf(root);
+  const faces = given.faces ?? facesOf(root);
   const trim = given.trim ?? (existsSync(join(root, SRC, TRIM)) ? readJson(join(root, SRC, TRIM)).rows ?? {} : {});
   /** Where the bytes of each shipped picture come from, before any trim: the path under the tree (read by pipeline/art/ui_kit.trim.mjs). */
   const sources = new Map();
@@ -1553,6 +1599,15 @@ export function build(root = ROOT, given = {}) {
       if (said.taller !== undefined && !kit.rows[said.taller]) faults.push(`${name}: ${SRC}/${WORDS} names its taller plate ${said.taller}, and the kit holds no row of it (bind it in ${SRC}/${BINDS} and run --take)`);
       out.words = said;
     }
+    // The painted face (`facesOf`): px of the picture as the kit ships it, measured on that file.
+    const face = faces[name];
+    if (face && asShipped) {
+      if (face.file !== pic.file || face.size[0] !== w || face.size[1] !== h) faults.push(`${name}: ${SRC}/${FACES} measured its face on ${face.file} of ${face.size.join(' x ')}, and the kit ships ${pic.file} of ${w} x ${h} (run python3 ${SRC}/faces/make.py)`);
+      out.face = face.face;
+      if (face.air !== undefined) out.face_air = face.air;
+      if (face.band !== undefined) out.band = face.band;
+      if (face.point !== undefined) out.face_point = face.point;
+    }
     // The kit's own caps (OWN_CAPS): the right cap as short as the left, the run what they leave; the record's said beside them.
     if (kind === 'plate' && OWN_CAPS.includes(name)) {
       const cap = Math.min(...row.caps);
@@ -1728,6 +1783,8 @@ export function build(root = ROOT, given = {}) {
     if (!row) { faults.push(`${name}: laid by a binder's code (LAID_BY_CODE), and the kit holds no row of it (bind it in ${SRC}/${BINDS} and run --take)`); continue; }
     if (asks.get(name).screens.length === 0) row.awaited_by = asks.get(name).awaited;
   }
+  // A face (`facesOf`) is a row of the register.
+  if (asShipped) for (const name of Object.keys(faces)) if (!parts[name]) faults.push(`${name}: ${SRC}/${FACES} gives it a face, and the register holds no row of it`);
   // A row of words (`wordsOf`) is a row of the register.
   for (const name of Object.keys(words)) if (!parts[name]) faults.push(`${name}: ${SRC}/${WORDS} gives it words, and the register holds no row of it`);
   // A name offered ahead of its layouts (OFFERED) says who waits for it the same way: the screens that hold its stand-in.
