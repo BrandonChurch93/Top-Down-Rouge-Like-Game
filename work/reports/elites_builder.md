@@ -2,6 +2,39 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 42: the three rushes the plan gives FX6-2 print 'chevrons' (Dec 6, 2026, 3:26 AM MT), branch agent/elites, code rev 61c04c81deed928a17e2169db0e49f372b8eedfb
+
+The lead's order of 3:04 AM MT: "where the plan's line gives the card FX6-2 it prints 'chevrons' as the Houndmaster's lash does. ORDERED: red first by the line of tests/sim/enemies/elites/lane-chevrons.test.ts that moves with them, the three cards, one sha for the round after tonight's". Built on ELITES 41 (4aaf6b36) and the three report commits over it; origin/main 054cb0ea is in this head; src/data/MANIFEST.json not moved.
+
+WHAT CHANGED
+- The three: ENEMIES-elites.md l.109 Triple Briar Lunge, Alpha Dire Wolf (each of his three lunges); l.115 the veteran's Fourth Snapping Lunge of the same card; l.440 Glamour Spear-Vault, Huntsman of the Glade. Each prints `Hazard.mark.kind` 'chevrons' where it printed 'lane'. The shape (the card's rectangle, the contract's box), the tick it is told from, the hurt and every time are as they were.
+- HOW THE RULE KNOWS: a rush's mark carries `chevrons` (cards.ts, `Mark.chevrons`) when the line that gives it its lane names a code of the plan's way A; `printedOf` (play.ts) prints the word for it. The read is the new file src/sim/enemies/elites/way.ts, `eliteLaneChevrons(heading, field)`: the codes of the row of the plan's table of the two ways that names "travelling chevrons" (ENEMIES-behaviours.md l.48, "FX6-2/4"), looked for among the words of the card's Tell (the card's own lanes) or its Changes (the lane its veteran trim adds). No card's name and no number is typed in src/. PICK (one, new, in way.ts): no view of the data names a lane's FX code, so the code is found among the card's words, as the enemies' module finds a regular's (src/sim/enemies/bodies.ts, `laneWay`). To undo: return false.
+- WHY A NEW FILE: tests/sim/enemies/elites/reads.test.ts holds that reads.ts asks the views alone ("no card's words"). MEASURED: with the read in reads.ts that test went red (1 failed). I did not loosen it; the one read by words stands in its own file and says so.
+- Every other rush keeps 'lane': Acid Stampede (l.175, FX6-3), Obsidian Lance-Charge (l.241, FX6-3) and its veteran's Turnback Lance (l.247, "FX6-3 lane", read from its Changes), the rush of l.373 and the rush of l.508 (both FX6-3). The Houndmaster's lash and its Cross-Snap are untouched.
+
+RED FIRST: 30643a3014bc205f9e35f5d52c92911a747a64f5 (the test alone). MEASURED on it: tests/sim/enemies/elites/lane-chevrons.test.ts 4 failed, 6 passed; each of the four at "expected 'lane' to be 'chevrons'". On 61c04c81 the file is 10 passed.
+
+TESTS
+- lane-chevrons.test.ts, 5 new: the cards of way A, found by the code their Tell names, are the lash and the two rush cards the file names (a plan that gives another card the code turns it red); the Wolf below the veteran's level lays as many rushes as his Tell counts (the data's count of the mark) and each prints 'chevrons' on a box from the tick its tell began; the veteran lays one more and all print it; the Huntsman, plain and veteran, lays one, on the card's rectangle from his boots. The two older "no other card" tests now skip the three and hold 'lane' for every other rush.
+- lanes.test.ts moved with them: a rush of the two cards is expected to print the lash's word. MEASURED (the file as it stood at 30643a30 on the code of 61c04c81, 3:27 AM, then put back): 2 failed, 22 passed ("expected 'chevrons' to be 'lane'": Triple Briar Lunge, Glamour Spear-Vault), so that file was the second line that moves.
+
+MEASURED on 61c04c81 (nothing else running on my machine; times by my clock)
+- The folder, tests/sim/enemies/elites, start 0.75: 49 files, 2,542 passed, 1 skipped, 0 failed. At start 1.00 (an overlay on src/data/settings.json, committed nowhere, put back): 49 files, 2,540 passed, 1 skipped, 0 failed.
+- The quick list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock): 227 files, 5,664 passed, 1 skipped, 0 failed.
+- tsc --noEmit: exit 0.
+- NOT RUN: the whole npm test, npm run build (the lead's word of 1:37 AM; I run both alone if asked). Disk 6.2 GB free.
+
+DOES A STORED RIDE MOVE
+- The ten stored rides (replays/ 4, judged/ 6) are all LA1.1 (READ: each file's level). The Wolf is of land 2, the Huntsman of land 7: none of the ten holds either card. Played they were not: tests/sim/integration/stored-rides.test.ts SKIPS its play on this tree (the rides are of another data set; MEASURED with warlord-stored-rides beside it: 2 files, 5 passed, 1 skipped), so "none moves" is READ, not MEASURED.
+- A ride that holds the Wolf DOES move, by the word alone. MEASURED with my own kept ride of LA2.1 (wide, made on 0b587f56, 126 checkpoints) played on 61c04c81 by tools/replay.mjs: the first checkpoint that differs is 23 of 126 (step 6173); the play has the same 39,092 steps and the same end (clear at tick 38182, gold 1583, level 33, kills 5767). The word is in the state's hash; nothing else of the ride differs that the end shows. My kept ride of LA4.1 (no card of the three) plays equal at 127 of 127 checkpoints and the end. So: any ride of land 2 or land 7 stored or held by hash after this lands is made anew; none is stored today.
+
+SEEN, one still (wide, LA2.1, step 5812, the first lunge's tell, the same ride before and after): before, the lane with a line across it; after, the same lane with two arrowheads along it. The two pictures differ inside a box of 151 by 217 px about the lane and nowhere else.
+
+READERS OF THE WORD (READ on this tree, not mine): src/scenes/level/footprint.ts `CUT_BEHIND` lists 'chevrons' beside 'lane' and 'stampede' (the scene builder's 3:09 AM mail: on his branch since 1ea9539d; main 054cb0ea reads ['lane', 'stampede'] by his word, STATED). src/sim/enemies/formation.ts `downAxis` asks `mark.kind === 'lane'` (l.202); by my reading of 3:20 AM it is asked of no elite's lane, and I did not run it against one. src/world/marks/numbers.ts holds the painter's row for the word. I found no bot that reads it (rg over src and tools for `mark.kind`).
+
+PICKS: 83 (play.ts 57, cards.ts 24, reads.ts 1, way.ts 1), one more than ELITES 41.
+NOT DONE: lands 5 and 6 of the looking row (next); the whole run; a still of the Huntsman's lane (land 7 not ridden).
+
 ## The elites of land 4 looked at in the four windows (Dec 6, 2026, 3:09 AM MT), branch agent/elites, code rev 0b587f56db849bbb74a55cab951ceddb88243ab9
 
 The same row, the same way as lands 2 and 3 below. No code and no test changed. The sheet lies under out/work/elites-lands/la4/ on my machine (untracked): elites-la4-sheet.jpg (1.6 MB, 10 rows, four windows across).
