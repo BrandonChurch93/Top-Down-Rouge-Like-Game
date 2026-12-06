@@ -76,6 +76,83 @@ signature's own key (SIGNS B's Lost in the Dust key 3); it says the moment for t
 types the cue at one place of the folder. `Role.entry?(state, ctx, fight, body)` (`role.ts`): a tick of the
 entry, optional, called by the frame (the boss builder's one line) on every tick of the entry.
 
+## J2b: ROW 1, TESTS ALONE: a fallen block is asked of itself, its own depth and length (Dec 6, 2026, 1:36 AM MT)
+
+Signed J2b, the second roles' builder (`/root/floor_reader_5`), on branch `agent/boss-2b`, cut from
+`agent/boss-2` at f59701bc8995b754764bf52790482b3deeb6b72e (the lead's rulings of Dec 6, 1:11 and 1:24 AM MT:
+one report file for the seat, each block of mine signed J2b; and of 1:37 AM MT: rows 1 to 3 are mine, J2 is
+head of the seat and reads and runs each sha before it goes to the lead).
+
+**What moved.** `tests/sim/boss/barrier-sides.test.ts` alone, in commit
+7c7feaa81b3814033db606dc2b50d17e1ee76b56; this block rides its child. No source, no seam, no data, no
+checkpoint and no stored ride moves. Clauses 1 to 3 stand word for word.
+
+**Why.** Clause 2 judges the box about a block (`sidesOf`). A capsule turned off the axes keeps a broad box
+however thin it is: its spine alone spans the box both ways. The weapons helper's test of the six signatures'
+makers (`barrier-sides-six-signatures.test.ts`, `measuresOf`) already asks a solid of itself; the roles' two
+makers did not.
+
+**The two clauses.**
+
+- 4, by the ride of clause 2 (every land and form with the built signatures, three loops, the rider rounding
+  the ring): every barrier that says `block` has its own depth (twice its radius) and its own length (its
+  spine and both round ends, by the core's `hypot`, `src/core/math.ts`) at least the same least,
+  `rider_body_radius_L`; and where the kit's `drop.logL` is longer than the block is across, blocks lay,
+  each a capsule, and one at least lay turned off the axes.
+- 5, the judge's teeth: a thin block turned off the axes whose box clause 2's judge lets by is refused; so
+  are a thin block along an axis, a block of no depth, a depth or a length that is no number, a depth without
+  end and a depth a hair under the least; a round and a turned block as deep as the least are let through.
+
+**RED FIRST, MEASURED** (Dec 6, 2026, 1:29:16 to 1:29:18 AM MT; `npx vitest run
+tests/sim/boss/barrier-sides.test.ts`, exit 1, `Tests  1 failed | 4 passed (5)`), by a hand change that was
+never committed (`src/sim/boss/skylord.ts`, `raiseBlock`, the capsule: its spine laid on the diagonal at its
+own length, `r` cut to a 4096th; taken back by `git checkout -q src/sim/boss/skylord.ts`): clause 2 stayed
+green, printing `land 2: 3 blocks, sides 0.7073509218115475 to 0.7073509218115476 L`; clause 4 failed with
+`a block's own depth, land 2: expected 0.000244140625 to be greater than or equal to 0.36`. Both outputs
+stand in the commit's message.
+
+**MEASURED on 7c7feaa8, the code as built.**
+
+| Command | Clock (MT, Dec 6) | Result |
+| --- | --- | --- |
+| `npx vitest run tests/sim/boss/barrier-sides.test.ts` | 1:29:51 AM, 1.18 s | exit 0, 5 passed (5) |
+| `npx tsc --noEmit` | before the commit, 1:29 AM | exit 0 |
+| `nice -n 15 npx vitest run tests/sim/boss` | 1:30:07 to 1:35:23 AM, 315.01 s | exit 0, 238 of 238 files; 4,313 passed, 21 skipped, 11 todo (4,345) |
+
+The same folder on f59701bc, 1:19:39 to 1:25:13 AM MT: 238 files; 4,311 passed, 21 skipped, 11 todo (4,343).
+So the two new tests are the whole difference. Beside the folder's run the machine did reads alone (`rg`,
+`sed`). What clause 4 printed: in every land but 2 and 7, `3 blocks, depth 1 to 1 L, length 1 to 1 L, 0 turned
+off the axes`; in land 2, on both forms, `3 blocks, depth 1 to 1 L, length 2 to 2 L, 2 turned off the axes`;
+in land 7, `0 blocks` (as clause 2 prints it).
+
+**NOT RUN.** `npm test` whole (the lead's word of 1:37 AM MT: none by me), `npm run build`, `npm run replay`,
+the quick list beyond `tests/sim/boss`, the probe. `node tools/picks.mjs` ran, exit 0, and `work/PICKS.md` was
+taken back by `git checkout -q`.
+
+**PICKS.**
+
+1. TURNED: a block lies turned where the lesser side of its box is more than its own depth by at least the
+   lead's side of nothing, 1/1024 L (his row of Dec 5, 8:13 PM MT). No line of the plan says how far off the
+   axes a block lies. To undo: another bound of the test; no rule reads it.
+2. Clause 4 rides the ride of clause 2 again in its own test, word for word, where it could have shared one
+   ride with it: clause 2 stays untouched, so the red above shows the old clause green beside the new one.
+   The file's five tests take 0.5 s. To undo: one ride for both.
+3. The length is asked beside the depth although a length is never less than its depth: it catches a spine
+   that is no number, which the depth alone lets by (clause 5 holds it).
+
+**WHERE THE FILE AND THE HANDOVER DIFFER** (the file is right; said to both): the handover names the core's
+`length`; `src/core/math.ts` has no such name, its word is `hypot`, and the clause reads that.
+
+**THE LEAD'S QUESTION OF 10:05 PM MT, Dec 5, FOR THE SEAT'S TESTS** (does any lay a view of 1.00 by a typed
+number, or read the side the knight faces to know where a forward weapon strikes). MEASURED by `rg` over the
+seat's 52 test files (J2's rule by name, his mail of 1:28 AM MT), on 7c7feaa8: NO to both. `state.view`,
+`zoom`, `field_zoom`: 0 hits in the 52. Of the knight the 52 read `pos`, `x`, `y`, `hp`, `maxHp`, `inputs` and
+`prev` alone; `.facing` is read in `warlord-standard-facing.test.ts` alone, of the Warlord and of his standard.
+Five of the 52 ride the real loop by `createSim` and so take whatever view and facing it lays:
+`bombardier-run.test.ts` (it lays `frost_horn` into the build and counts the slows), `warlord-ride.ts`,
+`runner-gap-hunt.test.ts`, `runner-lock-sweep.test.ts`, `warlord-stored-rides.test.ts`. Whether their counts
+move on a main with a new start view or a new facing is UNKNOWN until they are run on it.
+
 ## FOR T50, IN HAND, NOT HANDED IN: the fallen block says `block`, the wall says `bramble`, `shattered` at a crash (Dec 5, 2026, 4:25 PM MT)
 
 Children of 0b531dd7 (taken for T49) on agent/boss-2. NOT a hand-in: by the lead's word of 4:18 PM MT the
