@@ -1,7 +1,7 @@
-diff --git b/src/world/effects/dev/dev.ts a/src/world/effects/dev/dev.ts
-index 79d2ca2a9..a6fe03708 100644
---- b/src/world/effects/dev/dev.ts
-+++ a/src/world/effects/dev/dev.ts
+diff --git a/src/world/effects/dev/dev.ts b/src/world/effects/dev/dev.ts
+index 79d2ca2a9..225183a60 100644
+--- a/src/world/effects/dev/dev.ts
++++ b/src/world/effects/dev/dev.ts
 @@ -77,6 +77,8 @@ import { greatBurst, greatBurstLife } from './great';
  import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
  import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
@@ -53,19 +53,21 @@ index 79d2ca2a9..a6fe03708 100644
      }
      const v = sim.state.view;
      return { end, tick: sim.state.clock.tick, step: played, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
-@@ -2391,6 +2416,20 @@ const effectsDev = {
+@@ -2391,6 +2416,22 @@ const effectsDev = {
        }),
      };
    },
 +  /**
 +   * TRIAL (../reach.ts): the switches of the sheet of where his weapons strike. `today` the build; `trial` the wedge's fill under the bodies (by the page's twin),
 +   * the Lance's after-light held, the hatchet on the far end and its tongue alone; `thin` as `trial` with the hatchets' sparks kept, weaker and shorter lived;
-+   * `over` as `trial` with the fill laid by the cut's own item, over the bodies, as the game would lay it with no row of the scene.
++   * `over` as `trial` with the fill laid by the cut's own item, over the bodies, as the game would lay it with no row of the scene; `strong` as `trial` with the
++   * fill at its second strength.
 +   */
-+  reach(mode: 'today' | 'trial' | 'thin' | 'over'): typeof REACH_TRIAL {
++  reach(mode: 'today' | 'trial' | 'thin' | 'over' | 'strong'): typeof REACH_TRIAL {
 +    const on = mode !== 'today';
 +    REACH_TRIAL.great = on;
-+    REACH_TRIAL.twin = mode === 'trial' || mode === 'thin';
++    REACH_TRIAL.twin = mode === 'trial' || mode === 'thin' || mode === 'strong';
++    REACH_TRIAL.strong = mode === 'strong';
 +    REACH_TRIAL.lance = on;
 +    REACH_TRIAL.hatchets = mode === 'thin' ? 'thin' : on ? 'inside' : 'today';
 +    if (REACH_TRIAL.twin) register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = reachTwins.get(item.id); if (w) reachFill({ ...item, shape: 'sector', angle: w.dir, arc: w.half } as WorldItem, sink); });
@@ -74,10 +76,10 @@ index 79d2ca2a9..a6fe03708 100644
    /** For a sheet's bare twin: a painter that lays NOTHING is named for the shapes of that look (the scene's stand-in is not drawn either). The page is loaded anew to have the game's again. */
    blowHidden(look: string): void { register('shape', look, ANY, () => { /* nothing */ }); },
    /** The picture without the missiles in flight (true) or with them again (false): see `shotsHidden`. */
-diff --git b/src/world/effects/hatchets.ts a/src/world/effects/hatchets.ts
+diff --git a/src/world/effects/hatchets.ts b/src/world/effects/hatchets.ts
 index c9fec963c..ca999d6d5 100644
---- b/src/world/effects/hatchets.ts
-+++ a/src/world/effects/hatchets.ts
+--- a/src/world/effects/hatchets.ts
++++ b/src/world/effects/hatchets.ts
 @@ -24,6 +24,7 @@ import { settingNumber } from '../../data/index';
  import { edgeAndShadow } from '../bodies/plan';
  import RIG from '../rider/rig.json';
@@ -119,10 +121,10 @@ index c9fec963c..ca999d6d5 100644
        }
        const [hx, hy] = heelAt(rot);
        sink.picture(HATCHET_TONGUE, at.x + hx, at.y + hy, ball.wL * ts, ball.hL * ts, way, WHITE, left, ball.ax, ball.ay, false);
-diff --git b/src/world/effects/index.ts a/src/world/effects/index.ts
+diff --git a/src/world/effects/index.ts b/src/world/effects/index.ts
 index 6f9621bef..fa0d5f7d1 100644
---- b/src/world/effects/index.ts
-+++ a/src/world/effects/index.ts
+--- a/src/world/effects/index.ts
++++ b/src/world/effects/index.ts
 @@ -274,6 +274,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
    return shapeLines({
      greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
@@ -131,12 +133,12 @@ index 6f9621bef..fa0d5f7d1 100644
      sunder: (s) => sunderBurst(book, s, settingNumber(SUNDER_PART_SETTING)),
      flail: (s) => flailBall(book, s, settingNumber(FLAIL_PART_SETTING)),
      arrow: () => arrowFlight(book, settingNumber(ARROW_PART_SETTING)),
-diff --git b/src/world/effects/reach.ts a/src/world/effects/reach.ts
+diff --git a/src/world/effects/reach.ts b/src/world/effects/reach.ts
 new file mode 100644
-index 000000000..f81a55931
+index 000000000..96c2dcc62
 --- /dev/null
-+++ a/src/world/effects/reach.ts
-@@ -0,0 +1,68 @@
++++ b/src/world/effects/reach.ts
+@@ -0,0 +1,72 @@
 +// A TRIAL FOR ONE SHEET, NOTHING OF IT RULED AND NOTHING OF IT IN A HANDED SHA (the lead's order of Dec 6, 2026,
 +// 9:28 AM MT: "WHERE THE KNIGHT'S OWN WEAPONS STRIKE ... ONE SHEET before any build, with today beside each:
 +// (1) Greatsword, the rules' own wedge as a faint fill under the cut while it is live ... (2) Lance, the lane's
@@ -149,11 +151,13 @@ index 000000000..f81a55931
 +import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 +
 +/** The switches of the trial; the dev page sets them for a still (dev.ts, `reach`). As they stand here: the whole trial. */
-+export const REACH_TRIAL: { great: boolean; twin: boolean; lance: boolean; hatchets: 'today' | 'inside' | 'thin' } = {
++export const REACH_TRIAL: { great: boolean; twin: boolean; strong: boolean; lance: boolean; hatchets: 'today' | 'inside' | 'thin' } = {
 +  /** The Greatsword's wedge is filled. */
 +  great: true,
 +  /** The fill is laid by a twin of the sector that a page lists on the ground (dev.ts), not by the cut's own item, which the scene lists over the bodies. */
 +  twin: false,
++  /** The fill at the stronger of its two picks (`alphaStrong`), the sheet's second strength. */
++  strong: false,
 +  /** The Lance's after-light holds for the time the scene keeps its lane. */
 +  lance: true,
 +  /** The hatchet lies on the far end of its capsule; its trail: `inside` the tongue alone, `thin` the sparks weaker and shorter lived. `today`: the build. */
@@ -166,6 +170,8 @@ index 000000000..f81a55931
 +  colour: 0xe4ecf6,
 +  /** The fill's opacity where its layers lie over each other: faint. */
 +  alpha: 0.16,
++  /** The sheet's second strength: twice the faint one. */
++  alphaStrong: 0.32,
 +  /** The fill is laid this many times, each a little smaller, so that it has no rim: its edge comes up over `softR` of the radius a layer and `softRad` radians a layer, INSIDE the rules' wedge. */
 +  layers: 3,
 +  softR: 0.04,
@@ -184,7 +190,7 @@ index 000000000..f81a55931
 +export function greatswordReach(left: (item: WorldItem, sink: WorldSink) => number): WorldPainter {
 +  return (item: WorldItem, sink: WorldSink): void => {
 +    if (!(item.size > 0) || !(item.arc > 0)) return;
-+    const a = REACH.alpha * left(item, sink);
++    const a = (REACH_TRIAL.strong ? REACH.alphaStrong : REACH.alpha) * left(item, sink);
 +    if (!(a > 0)) return;
 +    const each = 1 - Math.pow(1 - (a > 1 ? 1 : a), 1 / REACH.layers);
 +    const round = item.arc >= Math.PI;
@@ -205,10 +211,10 @@ index 000000000..f81a55931
 +  if (spent <= REACH.heldTo) return 1;
 +  return spent >= 1 ? 0 : (1 - spent) / (1 - REACH.heldTo);
 +}
-diff --git b/src/world/effects/starters.ts a/src/world/effects/starters.ts
+diff --git a/src/world/effects/starters.ts b/src/world/effects/starters.ts
 index bef1fcd8a..628ef411f 100644
---- b/src/world/effects/starters.ts
-+++ a/src/world/effects/starters.ts
+--- a/src/world/effects/starters.ts
++++ b/src/world/effects/starters.ts
 @@ -9,6 +9,8 @@
  // on the dev page (src/world/effects/dev/) and named for no row of the seam.
  import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
@@ -248,10 +254,10 @@ index bef1fcd8a..628ef411f 100644
      // the streak from the knight to where the point begins, stretched along the lane; then the point
      lay(`${LANCE_PART}/thrust-body`, body, px - ux * tipL, py - uy * tipL, out - tipL, light);
      lay(`${LANCE_PART}/thrust-tip`, tip, px, py, tipL, light);
-diff --git b/src/world/effects/weapons.ts a/src/world/effects/weapons.ts
+diff --git a/src/world/effects/weapons.ts b/src/world/effects/weapons.ts
 index 366126b33..2a5093890 100644
---- b/src/world/effects/weapons.ts
-+++ a/src/world/effects/weapons.ts
+--- a/src/world/effects/weapons.ts
++++ b/src/world/effects/weapons.ts
 @@ -10,6 +10,7 @@
  // `left` below is set and read within one call).
  import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';

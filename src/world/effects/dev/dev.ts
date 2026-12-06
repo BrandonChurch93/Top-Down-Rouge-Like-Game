@@ -77,6 +77,8 @@ import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
 import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
+import { REACH_STATE, greatswordReach } from '../reach';
+import { lightLeft } from '../weapons';
 import { STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone } from '../stones';
 import { pyreRing } from '../pyre';
 import { FIREBALL_PART_SETTING } from '../open';
@@ -530,8 +532,34 @@ function shownState(): State {
   return { ...st, enemies, hazards: [...st.hazards, ...q.hazards] } as unknown as State;
 }
 
+/**
+ * A STAND-IN OF THE PAGE FOR A ROW OF THE SCENE THAT IS ORDERED AND NOT YET ON A MAIN (the lead's ruling of Dec 6, 2026, 10:35 AM MT: "the Greatsword's sector
+ * listed once more on the ground under the marks"; the scene builder's mail of 10:37 AM MT: the second item carries the state `reach`). Until that row stands, the
+ * scene lists the cut's sector over the bodies alone and the game lays no fill. For a sheet and a film of the fill where it will lie, the page (switch `reach`,
+ * below; off as the page loads) lists A TWIN of each sector of the Greatsword in a copy of the list, as a ring of the Pyre Nova's look, which the scene lists on
+ * the ground under the danger marks today (kinds.ts, SHAPES_UNDER_THE_MARKS), with the sector's own ticks; a painter of the page hands the twin to THE GAME'S OWN
+ * painter of the fill (../reach.ts, greatswordReach) as the item the scene will list: the sector's way and half angle, the state `reach`. NOT OF THE GAME, and
+ * taken out when the scene's row is on a main. No ride of a sheet that uses it carries a Pyre Nova.
+ */
+const reachTwins = new Map<number, { dir: number; half: number }>();
+const REACH_TWIN_BASE = Number.MAX_SAFE_INTEGER - 5000;
+const reachFill = greatswordReach(lightLeft);
+let reachStoodIn = false;
+function withReachTwins(st: State): State {
+  if (!reachStoodIn) return st;
+  const twins: unknown[] = [];
+  for (const sh of st.shapes ?? []) {
+    if (sh.weapon !== 'greatsword' || sh.shape.kind !== 'sector') continue;
+    const sec = sh.shape as unknown as { x: number; y: number; rOuter: number; dir: number; halfAngle: number };
+    const id = REACH_TWIN_BASE - (sh.id % 1000);
+    reachTwins.set(id, { dir: sec.dir, half: sec.halfAngle });
+    twins.push({ ...sh, id, weapon: PYRE_LOOK, shape: { kind: 'ring', x: sec.x, y: sec.y, rInner: 0, rOuter: sec.rOuter } });
+  }
+  return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
+}
+
 function shownState0(): State {
-  const real = need().state;
+  const real = withReachTwins(need().state);
   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
   const st1 = marked && marked.on && marked.tick === real.clock.tick ? ({ ...st0, hazards: [...st0.hazards, marked.hazard] } as unknown as State) : st0;
   // the Banner's stand-in is laid FIRST of the two, as the rules would have laid an outline whose tell began before the mark's
@@ -949,7 +977,7 @@ const effectsDev = {
       const shown = spreads.length
         ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
         : sim.state;
-      scene.tick(shown, reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
+      scene.tick(withReachTwins(shown), reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, step: played, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
@@ -2392,6 +2420,16 @@ const effectsDev = {
     };
   },
   /** For a sheet's bare twin: a painter that lays NOTHING is named for the shapes of that look (the scene's stand-in is not drawn either). The page is loaded anew to have the game's again. */
+  /**
+   * The page's stand-in for the scene's row of the Greatsword's reach (see `withReachTwins`): `ground` lists the twin on the ground under the marks and hands it
+   * to the game's own painter of the fill; `today` is the game as this tree draws it (no item of the state `reach` is listed until the scene's row stands, so no
+   * fill). The Lance's band needs no stand-in: it is laid for the lane's own item.
+   */
+  reach(mode: 'today' | 'ground'): { stoodIn: boolean } {
+    reachStoodIn = mode === 'ground';
+    if (reachStoodIn) register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = reachTwins.get(item.id); if (w) reachFill({ ...item, look: 'greatsword', shape: 'sector', angle: w.dir, arc: w.half, state: REACH_STATE } as WorldItem, sink); });
+    return { stoodIn: reachStoodIn };
+  },
   blowHidden(look: string): void { register('shape', look, ANY, () => { /* nothing */ }); },
   /** The picture without the missiles in flight (true) or with them again (false): see `shotsHidden`. */
   shotsHide(on: boolean): void { shotsHidden = on; },

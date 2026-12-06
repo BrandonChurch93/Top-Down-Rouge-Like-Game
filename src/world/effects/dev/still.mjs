@@ -1440,13 +1440,13 @@ try {
       await w.context.close();
     }
   }
-  // --reach greatsword --starter greatsword --reachfrom 900 --reachages 1,4,8,11 [--reachnear 2.5 --reachcrowd 6] [--reachstate today|trial|thin|over|none] [--reachalpha 0]:
+  // --reach greatsword --starter greatsword --reachfrom 900 --reachages 1,4,8,11 [--reachnear 2.5 --reachcrowd 6] [--reachstate today|ground|none] [--reachalpha 0]:
   // WHERE A WEAPON OF HIS STRIKES (the lead's order of Dec 6, 2026, 9:28 AM MT), A BLOW OF A REAL RIDE: the page's own rider with that weapon from the start; from
   // the tick named the ride goes on a tick at a time until the RULES list a shape of the weapon they did not list the tick before (a blow begins) while --reachcrowd bodies
   // or more stood in it the tick before and --reachleft or more still live in it (dev.ts, blowNow: aimed, ahead; a flying shape's lane is carried on to --reachnear L) and no older shape of the weapon is listed (--reachphase tell: and the new shape is of that phase); the picture is then drawn at each of --reachages STEPS of the rules (dev.ts, rideOn: a step is a tick of the world but while a hand of cards holds the world still, when the scene's own clock runs the show on; the json says how many of the steps the world stood)
   // after it, as <out>/reach-<window>-<look>-<state>-a<age>.png. The blow is found by the state alone, so every state of the sheet finds the same one (the
   // sheet's script checks the tick). `today`: the game's painters. `none`: a painter that lays nothing for the weapon's shapes (the bare twin a sheet's script reads
-  // the paint against). `trial`, `thin`, `over`: the switches of the trial code (dev.ts, reach; laid by assets-src/fx-greatsword/reach_code.py, refused without it).
+  // the paint against). `ground`: the page's stand-in for the scene's ordered row of the Greatsword's reach (dev.ts, reach: a twin of the sector listed on the ground under the marks, handed to the game's own painter of the fill); the Lance's band needs none. The states of the first sheet's trial code (`trial`, `thin`, `over`, `strong`; assets-src/fx-greatsword/reach-trial.patch) are refused: this tree holds the build.
   // Every state draws at the same ticks the same number of times, so the scene's shake is the same in all of them. <out>/reach-<window>-<look>-<state>.json says each.
   if (typeof a.reach === 'string') {
     const look = a.reach;
@@ -1463,10 +1463,31 @@ try {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       const has = await w.page.evaluate(() => typeof window.effectsDev.reach === 'function');
-      if (state !== 'today' && state !== 'none' && !has) { failed = true; console.error(`effects still: ${name}: the state "${state}" is of the trial code, which this tree does not hold (python3 assets-src/fx-greatsword/reach_code.py lay)`); await w.context.close(); continue; }
+      if ((state !== 'today' && state !== 'none' && state !== 'ground') || !has) { failed = true; console.error(`effects still: ${name}: the state "${state}" is not of this tree (today, ground, none)`); await w.context.close(); continue; }
       const switches = has ? await w.page.evaluate(([m]) => window.effectsDev.reach(m), [state === 'none' ? 'today' : state]) : null;
       if (state === 'none') await w.page.evaluate(([l]) => window.effectsDev.blowHidden(l), [look]);
       let got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
+      // --reachfilm 300: no blow is looked for; from the tick named the ride goes on that many STEPS and every step is one picture, as
+      // <out>/reachfilm-<window>-<look>-<state>/NNNN.png (the caller sets them to a film at the rules' ticks a second; no film is committed).
+      // <out>/reachfilm-<window>-<look>-<state>.json says each picture's tick and step and the weapon's shapes the rules list at it.
+      if (typeof a.reachfilm === 'string') {
+        const frames = Number(a.reachfilm);
+        const dir = `${OUT}/reachfilm-${name}-${look}-${state}`;
+        rmSync(at(dir), { recursive: true, force: true });
+        mkdirSync(at(dir), { recursive: true });
+        const said = [];
+        for (let i = 0; i < frames && got.end === 'reached'; i++) {
+          got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
+          const shot = await w.page.evaluate(([al, l, n]) => { const d = window.effectsDev; const url = d.png(al); const b = d.blowNow(l, n); return { url, shapes: b.shapes }; }, [alpha, look, nearL]);
+          writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(shot.url));
+          said.push({ frame: i, tick: got.tick, step: got.step, shapes: shot.shapes });
+        }
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
+        writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, switches, from, frames: said.length, perSecond: got.hz ?? null, pxPerL: got.pxPerL, pictures: said }, null, 1) + '\n');
+        console.log(`effects still: ${dir}: ${said.length} pictures, one a step, from tick ${from}`);
+        await w.context.close();
+        continue;
+      }
       let before = new Set((await w.page.evaluate(([l, n]) => window.effectsDev.blowNow(l, n), [look, nearL])).ids);
       let begun = null, begunStep = 0;
       const passed = [];
@@ -1491,7 +1512,7 @@ try {
         said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), age, tick: got.tick, step: got.step, stood: begunStep + age - got.step === 0 ? age - (got.tick - begun.tick) : null, drawn: shot.drawn, rules: shot.rules, rider: shot.rider, bodies: shot.bodies });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}  step ${got.step}, ${age - (got.tick - begun.tick)} of the ${age} steps since the blow the world stood  (the blow began at ${begun.tick} aimed at ${begun.aimed} bodies of the tick before, ${begun.ahead} of the living in it, ${begun.near} within ${nearL} L)`);
       }
-      writeFileSync(at(`${OUT}/reach-${name}-${look}-${state}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, switches, alpha, by: 'a blow of the ride itself: the rules\' own shapes, nothing laid by the page but, in the states trial and thin, the twin of the Greatsword\'s sector on the ground (dev.ts, withReachTwins)', from, nearL, crowd, began: begun, passed, pxPerL: got.pxPerL, stills: said }, null, 1) + '\n');
+      writeFileSync(at(`${OUT}/reach-${name}-${look}-${state}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, switches, alpha, by: 'a blow of the ride itself: the rules\' own shapes, nothing laid by the page but, in the state ground, the twin of the Greatsword\'s sector on the ground under the marks (dev.ts, withReachTwins: the stand-in for the scene\'s row)', from, nearL, crowd, began: begun, passed, pxPerL: got.pxPerL, stills: said }, null, 1) + '\n');
       await w.context.close();
     }
   }

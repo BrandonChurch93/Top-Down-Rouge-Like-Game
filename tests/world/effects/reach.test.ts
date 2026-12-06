@@ -1,0 +1,326 @@
+// WHERE THE KNIGHT'S OWN WEAPONS STRIKE (the lead's ruling of Dec 6, 2026, 10:35 AM MT, on the sheet of
+// assets-src/fx-greatsword/proof/): "(a) GREATSWORD: YES, the stronger fill 0.32, under the bodies and under
+// every danger mark, its two sides softened until no ruled line shows at 300 percent, whole from the first
+// live step and gone with the cut's light, never after it. BOUND: it must not read as a danger mark: no rim,
+// no red, the cut's own pale steel. ... (b) LANCE: YES, the held light as a pale band of the lane's own width,
+// with this BOUND ...: the band lies in the world where the thrust was live at its last live step and does
+// NOT turn or travel with him afterwards; it fades over the kept steps; no stronger than the Greatsword's
+// fill." The scene lists the wedge a second time, on the ground under the marks, with the word `reach` for
+// its state (the scene builder's mail of 10:37 AM MT); the fill is laid for that item and for no other.
+import { describe, expect, it, vi } from 'vitest';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
+import { REACH, REACH_STATE, greatswordReach, keptLeft, lanceBand } from '../../../src/world/effects/reach';
+import { LANCE, LANCE_PART, lanceOutL } from '../../../src/world/effects/starters';
+import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
+import { AFTER, lightLeft, shapeLines } from '../../../src/world/effects/weapons';
+import type { ShapePainters } from '../../../src/world/effects/weapons';
+import { weaponLines } from '../../../src/world/effects/index';
+
+// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
+const OWN_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: OWN_LIMIT_MS });
+
+const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'shape', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: 'base', t: 0, value: 0, flags: 0, ...over } as WorldItem);
+type Shape = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number; p0: number | undefined; p1: number | undefined };
+type Laid = { shapes: Shape[]; pictures: string[] };
+function run(painter: WorldPainter, it0: WorldItem, now: number): Laid {
+  const laid: Laid = { shapes: [], pictures: [] };
+  const sink: WorldSink = {
+    now,
+    add: (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => { laid.shapes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); },
+    picture: (frame) => { laid.pictures.push(frame); },
+  };
+  painter(it0, sink);
+  return laid;
+}
+/** The strength where every layer lies over the others: one less the product of what each lets through. */
+const stacked = (l: Shape[]): number => 1 - l.reduce((through, s) => through * (1 - s.alpha), 1);
+const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
+const dim = (): EffectSettings => ({ blood: true, brightness: 0.5 });
+const FACTS = { fireballHitTicks: 12, fireballLobShare: 0.5, sunderLifeTicks: 8, curseLifeTicks: 6 };
+type Seen = { who: string; state: string | undefined };
+/** The register's lines over painters that only say they were called; the fill and the band are the real ones. */
+function lines(seen: Seen[], settings: () => EffectSettings = bright) {
+  const spy = (who: string) => (): WorldPainter => (it0) => { seen.push({ who, state: it0.state }); };
+  const of: ShapePainters = {
+    greatsword: spy('greatsword'), lance: spy('lance'), sunder: spy('sunder'), flail: spy('flail'), arrow: spy('arrow'), fireballBlast: spy('blast'),
+    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'),
+    pyre: spy('pyre'), stone: spy('stone'), hatchet: spy('hatchet'), glaive: spy('glaive'),
+    greatswordReach: () => greatswordReach(lightLeft), lanceBand: () => lanceBand(() => true),
+  } as unknown as ShapePainters;
+  return shapeLines(of, settings, FACTS);
+}
+const lineOf = (look: string, seen: Seen[] = [], settings: () => EffectSettings = bright): WorldPainter => lines(seen, settings).find((l) => l.look === look)!.painter;
+
+// a wedge of the Greatsword as the scene lists it: at the knight, its way, its half angle, its ticks
+const WEDGE = { look: 'greatsword', shape: 'sector', x: 3, y: -2, size: 2.5, angle: 0.7, arc: 0.9, stateSince: 100, until: 107 } as const;
+
+describe("the Greatsword's reach: the rules' own wedge, filled, for the item the scene lists on the ground", () => {
+  it('the word of the scene is `reach`', () => {
+    expect(REACH_STATE).toBe('reach');
+  });
+  it('is laid for the item of the state `reach` and for no other; the cut is laid for every other state and never for `reach`', () => {
+    const seen: Seen[] = [];
+    const paint = lineOf('greatsword', seen);
+    const fill = run(paint, item({ ...WEDGE, state: REACH_STATE }), 100);
+    expect(fill.shapes.length).toBeGreaterThan(0);
+    expect(fill.pictures).toEqual([]);
+    expect(seen).toEqual([]);
+    for (const state of ['live', undefined, 'tell']) {
+      const cut = run(paint, item({ ...WEDGE, state } as Partial<WorldItem>), 100);
+      expect(cut.shapes).toEqual([]);
+    }
+    expect(seen.map((s) => s.who)).toEqual(['greatsword', 'greatsword', 'greatsword']);
+    // another geometry under the same look and word: nothing
+    expect(run(paint, item({ ...WEDGE, shape: 'circle', state: REACH_STATE }), 100).shapes).toEqual([]);
+  });
+  it('lies inside the wedge of the rules, every layer: no further than its radius, no wider than its half angle, at its point', () => {
+    const l = run(greatswordReach(lightLeft), item({ ...WEDGE, state: REACH_STATE }), 103).shapes;
+    for (const s of l) {
+      expect(s.shape).toBe('sector');
+      expect([s.x, s.y]).toEqual([WEDGE.x, WEDGE.y]);
+      expect(s.sx).toBe(s.sy);
+      expect(s.sx).toBeLessThanOrEqual(WEDGE.size + 1e-12);
+      expect(s.p1 ?? 0).toBe(0);
+      // the layer's own two sides, both inside the rules' two sides
+      expect(s.rot + s.p0!).toBeLessThanOrEqual(WEDGE.angle + WEDGE.arc + 1e-12);
+      expect(s.rot - s.p0!).toBeGreaterThanOrEqual(WEDGE.angle - WEDGE.arc - 1e-12);
+    }
+    // and it reaches the rules' rim and both of the rules' sides: the fill is the whole wedge, not a smaller one
+    expect(Math.max(...l.map((s) => s.sx))).toBeCloseTo(WEDGE.size, 12);
+    expect(Math.max(...l.map((s) => s.rot + s.p0!))).toBeCloseTo(WEDGE.angle + WEDGE.arc, 12);
+    expect(Math.min(...l.map((s) => s.rot - s.p0!))).toBeCloseTo(WEDGE.angle - WEDGE.arc, 12);
+  });
+  it('its strength where the layers lie over each other is the ruled 0.32, from the first live step to the last', () => {
+    expect(REACH.alpha).toBe(0.32);
+    for (const now of [100, 103, 107]) expect(stacked(run(greatswordReach(lightLeft), item({ ...WEDGE, state: REACH_STATE, t: (now - 100) / 7 }), now).shapes)).toBeCloseTo(REACH.alpha, 12);
+  });
+  it("goes out with the cut's light and is never laid after it", () => {
+    const gone = item({ ...WEDGE, state: REACH_STATE, t: 1, endAt: 107, keptUntil: 113 });
+    const span = (107 - 100 + 1) * AFTER.share;
+    expect(stacked(run(greatswordReach(lightLeft), gone, 107).shapes)).toBeCloseTo(REACH.alpha, 12);
+    const half = stacked(run(greatswordReach(lightLeft), gone, 107 + span / 2).shapes);
+    expect(half).toBeCloseTo(REACH.alpha * lightLeft(gone, { now: 107 + span / 2 }), 12);
+    expect(half).toBeLessThan(REACH.alpha);
+    expect(run(greatswordReach(lightLeft), gone, 107 + span).shapes).toEqual([]);
+    expect(run(greatswordReach(lightLeft), gone, 113).shapes).toEqual([]);
+  });
+  it('no ruled line: many thin layers, none stronger than a thirtieth, their sides and their rims spread evenly over the soft band', () => {
+    const l = run(greatswordReach(lightLeft), item({ ...WEDGE, state: REACH_STATE }), 103).shapes;
+    expect(l.length).toBe(REACH.layers);
+    expect(REACH.layers).toBeGreaterThanOrEqual(12);
+    for (const s of l) expect(s.alpha).toBeLessThanOrEqual(1 / 30);
+    // every layer wears ONE made shape (one half angle): the scene makes a sector's shape for each half angle asked
+    expect(new Set(l.map((s) => s.p0)).size).toBe(1);
+    // the sides: the layers' own sides step evenly from the rules' side inward, over twice `softRad`
+    const sides = l.map((s) => WEDGE.angle + WEDGE.arc - (s.rot + s.p0!)).sort((a, b) => a - b);
+    const step = (2 * REACH.softRad) / (REACH.layers - 1);
+    sides.forEach((v, i) => expect(v).toBeCloseTo(i * step, 9));
+    // the rim: the layers' radii step evenly from the rules' radius inward, over `softR` of it
+    const rims = l.map((s) => (WEDGE.size - s.sx) / WEDGE.size).sort((a, b) => a - b);
+    rims.forEach((v, i) => expect(v).toBeCloseTo((i * REACH.softR) / (REACH.layers - 1), 9));
+  });
+  // MEASURED on the stills of Dec 6, 2026 (out/work/build_*, step 10 of the cut): sixteen layers of a fading fill were each so weak that the glass's
+  // 256 levels rounded their red and green away and kept their blue: the fill went out BLUE. So a fading fill wears fewer layers, none weaker than `least`.
+  it('fading, no layer is weaker than `least` (a weaker one is lost in the rounding of the glass and the steel turns blue): fewer layers, the same strength, the same soft band', () => {
+    expect(REACH.least).toBeGreaterThan(0);
+    expect(1 - Math.pow(1 - REACH.least, REACH.layers)).toBeLessThanOrEqual(REACH.alpha);
+    const gone = item({ ...WEDGE, state: REACH_STATE, t: 1, endAt: 107, keptUntil: 113 });
+    const span = (107 - 100 + 1) * AFTER.share;
+    let before = REACH.layers + 1;
+    for (const share of [0, 0.2, 0.4, 0.6, 0.8, 0.9, 0.97]) {
+      const now = 107 + span * share;
+      const l = run(greatswordReach(lightLeft), gone, now).shapes;
+      const whole = REACH.alpha * lightLeft(gone, { now });
+      expect(stacked(l)).toBeCloseTo(whole, 12);
+      expect(l.length).toBeGreaterThanOrEqual(1);
+      expect(l.length).toBeLessThanOrEqual(before);
+      before = l.length;
+      if (l.length > 1) for (const sh of l) expect(sh.alpha).toBeGreaterThanOrEqual(REACH.least);
+      else expect(l[0]!.alpha).toBeCloseTo(whole, 12);
+      // the soft band is the same: the outermost sides reach the rules' sides, the longest layer the rules' rim; one layer stands on the middle
+      const sides = l.map((sh) => WEDGE.angle + WEDGE.arc - (sh.rot + sh.p0!));
+      if (l.length > 1) { expect(Math.min(...sides)).toBeCloseTo(0, 9); expect(Math.max(...sides)).toBeCloseTo(2 * REACH.softRad, 9); }
+      else expect(sides[0]).toBeCloseTo(REACH.softRad, 9);
+      expect(Math.max(...l.map((sh) => sh.sx))).toBeCloseTo(WEDGE.size, 9);
+      for (const sh of l) { expect(sh.sx).toBeLessThanOrEqual(WEDGE.size + 1e-9); expect(sh.sx).toBeGreaterThanOrEqual(WEDGE.size * (1 - REACH.softR) - 1e-9); }
+    }
+    expect(before).toBe(1);
+  });
+  it('a wedge narrower than its soft band is still inside the rules: the layers stand on its middle line', () => {
+    const thin = item({ ...WEDGE, arc: REACH.softRad / 2, state: REACH_STATE });
+    for (const s of run(greatswordReach(lightLeft), thin, 103).shapes) {
+      expect(s.rot + s.p0!).toBeLessThanOrEqual(WEDGE.angle + thin.arc + 1e-12);
+      expect(s.rot - s.p0!).toBeGreaterThanOrEqual(WEDGE.angle - thin.arc - 1e-12);
+    }
+  });
+  it('the evolved cut all the way round is a whole round: no side to soften, the rim alone', () => {
+    const l = run(greatswordReach(lightLeft), item({ ...WEDGE, arc: Math.PI, state: REACH_STATE }), 103).shapes;
+    expect(l.length).toBe(REACH.layers);
+    for (const s of l) expect(s.p0).toBe(Math.PI);
+    expect(stacked(l)).toBeCloseTo(REACH.alpha, 12);
+  });
+  it("is the cut's own pale steel: no red in it (blue over green over red), one colour, no rim", () => {
+    const l = run(greatswordReach(lightLeft), item({ ...WEDGE, state: REACH_STATE }), 103).shapes;
+    expect(new Set(l.map((s) => s.colour))).toEqual(new Set([REACH.colour]));
+    const r = (REACH.colour >> 16) & 255, g = (REACH.colour >> 8) & 255, b = REACH.colour & 255;
+    expect(b).toBeGreaterThanOrEqual(g);
+    expect(g).toBeGreaterThan(r);
+    expect(r).toBeGreaterThan(200);
+    // no rim: no ring is laid, and no layer is stronger than another
+    expect(l.filter((s) => s.shape !== 'sector')).toEqual([]);
+    expect(new Set(l.map((s) => s.alpha)).size).toBe(1);
+  });
+  it('is the same under every Effect brightness (my PICK: it says where the blow lands; the light of the cut is what the player dims)', () => {
+    const a = run(lineOf('greatsword', [], bright), item({ ...WEDGE, state: REACH_STATE }), 103).shapes;
+    const b = run(lineOf('greatsword', [], dim), item({ ...WEDGE, state: REACH_STATE }), 103).shapes;
+    expect(b).toEqual(a);
+  });
+  it('lays nothing for a wedge with no radius or no angle', () => {
+    expect(run(greatswordReach(lightLeft), item({ ...WEDGE, size: 0, state: REACH_STATE }), 103).shapes).toEqual([]);
+    expect(run(greatswordReach(lightLeft), item({ ...WEDGE, arc: 0, state: REACH_STATE }), 103).shapes).toEqual([]);
+  });
+});
+
+// a lane of the Lance as the scene lists it: from the knight to the far end's middle, its HALF width, its ticks
+const LANE = { look: 'knight_lance', shape: 'capsule', x: 1, y: 2, x2: 1 + 3.2, y2: 2 + 2.4, size: 0.3, stateSince: 200, until: 211 } as const;
+const laneLength = Math.hypot(LANE.x2 - LANE.x, LANE.y2 - LANE.y);
+const laneRot = Math.atan2(LANE.y2 - LANE.y, LANE.x2 - LANE.x);
+
+describe("the Lance's held light: a pale band of the lane's own width", () => {
+  const band = lanceBand(() => true);
+  it('nothing before the blow: the shape of the wind-up lays no band', () => {
+    expect(run(lineOf('knight_lance'), item({ ...LANE, state: 'tell' }), 195).shapes).toEqual([]);
+  });
+  it('while the thrust is live the band lies behind the point: from the near end as far as the point has gone, along the lane, as wide as the lane', () => {
+    for (const t of [0, LANCE.outBy / 2, LANCE.outBy, 1]) {
+      const it0 = item({ ...LANE, state: 'live', t });
+      const l = run(band, it0, 200 + t * 11).shapes;
+      expect(l.length).toBe(REACH.bandLayers);
+      const out = lanceOutL(it0);
+      for (const s of l) {
+        expect(s.shape).toBe('box');
+        expect(s.rot).toBeCloseTo(laneRot, 12);
+        expect(s.sy).toBeLessThanOrEqual(LANE.size * 2 + 1e-12);
+        expect(s.sx).toBeLessThanOrEqual(out + 1e-12);
+        // its near end stands on the lane's near end, its middle on the lane's middle line
+        const nearX = s.x - (Math.cos(laneRot) * s.sx) / 2, nearY = s.y - (Math.sin(laneRot) * s.sx) / 2;
+        expect(nearX).toBeCloseTo(LANE.x, 9);
+        expect(nearY).toBeCloseTo(LANE.y, 9);
+      }
+      expect(Math.max(...l.map((s) => s.sy))).toBeCloseTo(LANE.size * 2, 12);
+      expect(Math.max(...l.map((s) => s.sx))).toBeCloseTo(out, 12);
+    }
+    // once the point is out, the band is as long as the hit: the lane and its round end
+    expect(lanceOutL(item({ ...LANE, t: 1 }))).toBeCloseTo(laneLength + LANE.size * LANCE.cap, 12);
+  });
+  it('is never stronger than the Greatsword\'s fill, and whole from the first live step', () => {
+    expect(REACH.band).toBeLessThanOrEqual(1);
+    for (const t of [0, 0.5, 1]) {
+      const a = stacked(run(band, item({ ...LANE, state: 'live', t }), 200 + t * 11).shapes);
+      expect(a).toBeCloseTo(REACH.alpha * REACH.band, 12);
+      expect(a).toBeLessThanOrEqual(REACH.alpha);
+    }
+  });
+  it('held after the last live step: it fades evenly over the steps the scene keeps the lane, and is gone after the last of them', () => {
+    const kept = item({ ...LANE, state: 'live', t: 1, endAt: 211, keptUntil: 219 });
+    const whole = REACH.alpha * REACH.band;
+    const at = (now: number): number => stacked(run(band, kept, now).shapes);
+    expect(at(211)).toBeCloseTo(whole, 12);
+    let before = whole;
+    for (let now = 212; now <= 219; now++) {
+      const a = at(now);
+      expect(a).toBeLessThan(before);
+      expect(a).toBeGreaterThan(0);
+      expect(a).toBeCloseTo(whole * (1 - (now - 211) / (219 - 211 + 1)), 12);
+      before = a;
+    }
+    expect(run(band, kept, 220).shapes).toEqual([]);
+    expect(keptLeft(kept, { now: 215 })).toBeCloseTo(1 - 4 / 9, 12);
+    // a lane the scene keeps no step: nothing after its last live step
+    expect(run(band, item({ ...LANE, t: 1, endAt: 211 }), 212).shapes).toEqual([]);
+    expect(keptLeft(item({ ...LANE }), { now: 205 })).toBe(1);
+  });
+  it('fading, no layer of the band is weaker than `least`: fewer layers, the same strength, down to one on the last kept step (MEASURED: twelve layers of the last kept step laid no paint at all)', () => {
+    const kept = item({ ...LANE, state: 'live', t: 1, endAt: 211, keptUntil: 219 });
+    let before = REACH.bandLayers + 1;
+    for (let now = 211; now <= 219; now++) {
+      const l = run(band, kept, now).shapes;
+      const whole = REACH.alpha * REACH.band * keptLeft(kept, { now });
+      expect(stacked(l)).toBeCloseTo(whole, 12);
+      expect(l.length).toBeGreaterThanOrEqual(1);
+      expect(l.length).toBeLessThanOrEqual(before);
+      before = l.length;
+      if (l.length > 1) for (const sh of l) expect(sh.alpha).toBeGreaterThanOrEqual(REACH.least);
+      // the widest layer is the lane's own width, whatever the count
+      expect(Math.max(...l.map((sh) => sh.sy))).toBeCloseTo(LANE.size * 2, 9);
+      if (l.length > 1) expect(Math.min(...l.map((sh) => sh.sy))).toBeCloseTo(LANE.size * 2 * (1 - REACH.bandSoft), 9);
+    }
+    expect(before).toBeLessThan(REACH.bandLayers);
+  });
+  it('does not turn or travel after the last live step: the kept band is laid where the item lies, read from the item alone', () => {
+    const kept = item({ ...LANE, state: 'live', t: 1, endAt: 211, keptUntil: 219 });
+    // the band's own outline is its widest layer; a fading band wears fewer layers, and every one of them lies on the same line from the same near end
+    const outline = (now: number) => { const l = run(band, kept, now).shapes; const w = l.reduce((m, s) => (s.sy > m.sy ? s : m)); return { w: [w.x, w.y, w.sx, w.sy, w.rot], rots: new Set(l.map((s) => s.rot)), nears: l.map((s) => [s.x - (Math.cos(s.rot) * s.sx) / 2, s.y - (Math.sin(s.rot) * s.sx) / 2]) }; };
+    const first = outline(211);
+    for (let now = 212; now <= 219; now++) {
+      const o = outline(now);
+      expect(o.w).toEqual(first.w);
+      expect(o.rots).toEqual(first.rots);
+      for (const n of o.nears) { expect(n[0]).toBeCloseTo(LANE.x, 9); expect(n[1]).toBeCloseTo(LANE.y, 9); }
+    }
+  });
+  it('no ruled line: thin layers, each narrower and shorter than the one before, evenly; one pale steel, the Greatsword\'s', () => {
+    const l = run(band, item({ ...LANE, state: 'live', t: 1 }), 211).shapes;
+    expect(REACH.bandLayers).toBeGreaterThanOrEqual(10);
+    for (const s of l) expect(s.alpha).toBeLessThanOrEqual(1 / 30);
+    const wides = l.map((s) => s.sy).sort((a, b) => b - a);
+    wides.forEach((v, i) => expect(v).toBeCloseTo(LANE.size * 2 * (1 - (REACH.bandSoft * i) / (REACH.bandLayers - 1)), 9));
+    const longs = l.map((s) => s.sx).sort((a, b) => b - a);
+    const out = lanceOutL(item({ ...LANE, t: 1 }));
+    longs.forEach((v, i) => expect(v).toBeCloseTo(out - (LANE.size * REACH.bandSoft * i) / (REACH.bandLayers - 1), 9));
+    expect(new Set(l.map((s) => s.colour))).toEqual(new Set([REACH.colour]));
+  });
+  it('lies under the thrust: on the line of the register the band is laid before the thrust, live and kept', () => {
+    const order: string[] = [];
+    const spy = (who: string) => (): WorldPainter => () => { order.push(who); };
+    const painters = {
+      greatsword: spy('greatsword'), lance: spy('lance'), sunder: spy('sunder'), flail: spy('flail'), arrow: spy('arrow'), fireballBlast: spy('blast'), fireballFlight: spy('flight'),
+      horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'), pyre: spy('pyre'), stone: spy('stone'),
+      hatchet: spy('hatchet'), glaive: spy('glaive'), greatswordReach: spy('reach'), lanceBand: spy('band'),
+    } as unknown as ShapePainters;
+    const paint = shapeLines(painters, bright, FACTS).find((l) => l.look === 'knight_lance')!.painter;
+    run(paint, item({ ...LANE, state: 'live', t: 0.5 }), 205);
+    expect(order).toEqual(['band', 'lance']);
+    // kept: the thrust's light is gone before the band's (AFTER.share of its life); the band is still called
+    order.length = 0;
+    run(paint, item({ ...LANE, state: 'live', t: 1, endAt: 211, keptUntil: 219 }), 218);
+    expect(order).toEqual(['band']);
+    // the burst of the evolved line (a circle) has no band
+    order.length = 0;
+    run(paint, item({ ...LANE, shape: 'circle', state: 'live', stateSince: 200 }), 203);
+    expect(order).toEqual(['sunder']);
+  });
+  it('lays nothing without a lane or a width', () => {
+    expect(run(band, item({ ...LANE, x2: LANE.x, y2: LANE.y }), 205).shapes).toEqual([]);
+    expect(run(band, item({ ...LANE, size: 0 }), 205).shapes).toEqual([]);
+  });
+});
+
+describe('the lines of the game', () => {
+  const frames: FrameBook = (name) => (name.startsWith(`${LANCE_PART}/`) ? { wL: 1, hL: 0.4, ax: 1, ay: 0.5 } : null);
+  it('the Greatsword\'s line of the game fills the wedge of the state `reach` with no frame of the pack', () => {
+    const paint = weaponLines(() => null).find((l) => l.look === 'greatsword')!.painter;
+    const l = run(paint, item({ ...WEDGE, state: REACH_STATE }), 103);
+    expect(stacked(l.shapes)).toBeCloseTo(REACH.alpha, 12);
+    expect(l.pictures).toEqual([]);
+  });
+  it("the Lance's line of the game lays the band with the thrust's pictures and no band where the pack holds no thrust (a band with no thrust is no weapon)", () => {
+    const withPack = weaponLines(frames).find((l) => l.look === 'knight_lance')!.painter;
+    const live = run(withPack, item({ ...LANE, state: 'live', t: 0.5 }), 205);
+    expect(live.shapes.length).toBe(REACH.bandLayers);
+    expect(live.pictures.length).toBeGreaterThan(0);
+    const bare = weaponLines(() => null).find((l) => l.look === 'knight_lance')!.painter;
+    expect(run(bare, item({ ...LANE, state: 'live', t: 0.5 }), 205)).toEqual({ shapes: [], pictures: [] });
+  });
+});
