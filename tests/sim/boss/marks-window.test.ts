@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { DANGER_MARK_KINDS, NEUTRAL_MARK_KINDS, shapeBox } from '../../../src/sim/index';
 import type { AnyShape, Hazard, State } from '../../../src/sim/index';
 import { bossFixture } from './helpers';
-import { WHOLE_TURN, extentOf, gapTo, holds, outBy, partIn, shown, warningMark, wayOut, windowUnderStrip, zoomToHold } from './marks-window';
+import { SHARE_GRID, WHOLE_TURN, extentOf, gapTo, hiddenShare, holds, outBy, partIn, shown, warningMark, wayOut, windowUnderStrip, zoomToHold } from './marks-window';
 
 const CLOSE = 9;
 const near = (got: { left: number; right: number; top: number; bottom: number }, want: [number, number, number, number]): void => {
@@ -268,6 +268,42 @@ describe('whether any part of a shape lies in a window, and how far a point lies
     for (const s of shapes) {
       for (let x = -REACH; x <= REACH; x += SLIDE) for (let y = -REACH; y <= REACH; y += SLIDE) expect(gapTo(s, x, y) === 0, `${s.kind} at ${x.toFixed(1)}, ${y.toFixed(1)}`).toBe(holds(s, x, y));
     }
+  });
+});
+
+describe('the share of a mark\'s paint that lies out of a window', () => {
+  const win = { left: -10, right: 10, top: -5, bottom: 5 };
+  /** The reading is on a grid: a share is right to within one row of it. */
+  const ROW = 1 / SHARE_GRID;
+
+  it('a mark whole in the window hides nothing; one with no part in it is hidden whole', () => {
+    expect(hiddenShare({ kind: 'circle', x: 0, y: 0, r: 2 }, win)).toBe(0);
+    expect(hiddenShare({ kind: 'circle', x: 20, y: 0, r: 2 }, win)).toBe(1);
+    // A ring about the window, the window in its hole: no part of its paint is in.
+    expect(hiddenShare({ kind: 'ring', x: 0, y: 0, rInner: 12, rOuter: 13 }, win)).toBe(1);
+  });
+
+  it('a disc on the window\'s side is hidden by half; a lane a quarter of whose length lies past the side, by a quarter', () => {
+    expect(Math.abs(hiddenShare({ kind: 'circle', x: 10, y: 0, r: 2 }, win) - 1 / 2)).toBeLessThanOrEqual(ROW);
+    expect(Math.abs(hiddenShare({ kind: 'circle', x: 0, y: -5, r: 3 }, win) - 1 / 2)).toBeLessThanOrEqual(ROW);
+    // A lane from x 4 to x 12, a unit to each side: its last quarter lies past the right side.
+    expect(Math.abs(hiddenShare(shapeBox(4, 0, 12, 0, 1), win) - 1 / 4)).toBeLessThanOrEqual(ROW);
+  });
+
+  it('it is the paint that is read, not the mark\'s upright rectangle', () => {
+    // A lane askew whose far end leaves by the corner: of its rectangle more lies out than of its paint.
+    const lane = shapeBox(4, 0, 12, 6, 1);
+    const paint = hiddenShare(lane, win);
+    expect(paint).toBeGreaterThan(0);
+    expect(paint).toBeLessThan(1 - shown(extentOf(lane), win).share);
+    // A ring cut by the side through its middle: half of its paint, though its hole is no paint at all.
+    expect(Math.abs(hiddenShare({ kind: 'ring', x: 10, y: 0, rInner: 1, rOuter: 3 }, win) - 1 / 2)).toBeLessThanOrEqual(ROW);
+  });
+
+  it('a mark too thin for the grid is hidden whole or not at all, as it has a part in the window or none', () => {
+    const thin: AnyShape = { kind: 'box', x: 0, y: 0, hx: 3, hy: 0, w: 0 };
+    expect(hiddenShare(thin, win)).toBe(0);
+    expect(hiddenShare({ ...thin, x: 30 }, win)).toBe(1);
   });
 });
 
