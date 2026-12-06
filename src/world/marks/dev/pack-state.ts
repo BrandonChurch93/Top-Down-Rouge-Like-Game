@@ -19,6 +19,7 @@ import { layRoar } from './gust-lay';
 import { laneCardOf, layLane } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
 import { layAid } from './aid-lay';
+import { throughView } from '../../../sim/enemies/crow';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -411,18 +412,29 @@ export function packState(asked: Asked, aspect: number): PackState {
     const u = { x: Math.cos(way), y: Math.sin(way) };
     const short = Math.min(v.w, v.h);
     const live = asked.marks === 'live';
-    // A Cut-in runs its card's length from its maker's feet; a crossing from beyond one edge of the window to beyond the other.
-    const long = which === 'charge' ? card.reachL : Math.hypot(v.w, v.h) + card.wideL * 2;
+    // A Cut-in runs its card's length from its maker's feet. A crossing runs as the crows' hand locks it
+    // (src/sim/enemies/crow.ts, laneOf; ENEMIES-behaviours.md l.117: "straight from entry edge to the
+    // opposite camera boundary sampled at lock"): from where its middle line enters the view to where it
+    // leaves it, found below, once the window is set. (Until Dec 5, 2026, 9 PM MT the page laid it from
+    // beyond one edge to beyond the other: the strip's stills showed the first chevrons out of the window
+    // for the tell's first ticks, and with Reduce Motion for its first half, which the game's lane is not.)
+    let long = which === 'charge' ? card.reachL : 0;
     // The rider stays where the fixture put him, and the lane is laid by him: a Cut-in's far end beside him
     // (it locks toward him and he rides sideways out), a crossing's middle beside him.
     const painted = card.wideL / 2 + settingNumber('mark_paint_outset_L');
     const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
     const near = { x: rider.x + u.y * painted * LANE.riderAside, y: rider.y - u.x * painted * LANE.riderAside };
     const mid = which === 'charge' ? { x: near.x - u.x * long / 2, y: near.y - u.y * long / 2 } : near;
-    const from = { x: mid.x - u.x * long / 2, y: mid.y - u.y * long / 2 };
     // The window: the lane's middle at the lay's own place in it.
     state.view.x = mid.x - LANE.middle.x * short;
     state.view.y = mid.y - LANE.middle.y * short;
+    let from = { x: mid.x - u.x * long / 2, y: mid.y - u.y * long / 2 };
+    if (which !== 'charge') {
+      const cut = throughView(state.view, mid, u);
+      if (cut === null) throw new Error('The lay lane: the crossing\'s middle line misses the window');
+      from = { x: mid.x + u.x * cut.enter, y: mid.y + u.y * cut.enter };
+      long = cut.leave - cut.enter;
+    }
     const maker = which === 'charge' && asked.pack !== 'none' ? placeHound(state, from.x, from.y, 'elite') : null;
     if (maker) hold(maker);
     if (asked.marks !== 'none') layLane(state, { which, from, way, long, tick, live, share: asked.share ?? 0, maker: maker ? maker.id : -1 });

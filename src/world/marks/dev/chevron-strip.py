@@ -14,9 +14,11 @@ chevrons stand, not their pixels; the pixels are the third sheet's). A Cut-in's 
 about the lane, each pixel laid `--big` times.
 Everything the sheet says of two rows is READ FROM THE STILLS (the lead's rule of Dec 3, 2026, 11:33 PM MT):
 how many pixels of the band a row differs in from the row above it, and a reduced row from the moving row of
-the same tick; where two rows are one picture the sheet says so in the row's words. It writes no sheet where
-the moving series holds two rows that are one picture, nor where the reduced series is the moving one row
-for row. Every number is read from the pictures or the facts; none is a number of the game. PIL and numpy.
+the same tick, in all and PLAINLY (by more than PLAIN of 255: under it lies the fill's slow climb through the
+tell, which Reduce Motion does not stop); where two rows are plainly one picture the sheet says so in the row's
+words. It writes no sheet where no row of the moving series differs plainly from the row above it, nor where the
+reduced series is plainly the moving one row for row. `--colours N`: the sheet is laid in N colours (its
+size). Every number is read from the pictures or the facts; none is a number of the game. PIL and numpy.
 """
 import json
 import math
@@ -35,6 +37,11 @@ MOST_BYTES = 2_900_000
 BAND_L = {"stampede": 2.1, "charge": 1.8}
 # A Cut-in's box along its lane, in L.
 BOX_L = 2.8
+# Two stills' pixel is PLAINLY unlike where a channel differs by more than this of 255 (the sheet's own). Under
+# it lies the fill's slow climb through the tell (numbers.ts, washFrom and washClimb: the data's
+# `mark_fill_from_pct` on), which Reduce Motion does not stop: MEASURED on the crossing's stills, a level or two
+# of 255 from one fifth tick to the next, over the whole footprint.
+PLAIN = 8
 
 
 def arg(argv, name, default=None):
@@ -72,6 +79,7 @@ def main(argv):
     scale = float(arg(argv, "--scale", "1"))
     big = int(arg(argv, "--big", "1"))
     cols = int(arg(argv, "--cols", "1"))
+    colours = int(arg(argv, "--colours", "0"))
     title = arg(argv, "--title", "")
     out = arg(argv, "--out")
     facts = json.load(open(os.path.join(d, "FACTS.json")))
@@ -109,7 +117,7 @@ def main(argv):
             turned = load(s).rotate(math.degrees(way), resample=Image.BICUBIC, center=(mx, my))
             cut = turned.crop((int(mx - back), int(my - half), int(mx + fore), int(my + half)))
             return cut.resize((max(1, round(cut.width * scale)), max(1, round(cut.height * scale))), Image.LANCZOS) if scale != 1 else cut
-        how = f"each row is its still turned by {math.degrees(way):.1f} degrees about the lane's middle so that the lane lies level, a band {BAND_L[lane]} L across the lane, at {scale * 100:.0f} percent (turned and scaled: resampled, it shows where the chevrons stand; their pixels are the third sheet's)"
+        how = f"each row is its still turned by {math.degrees(way):.1f} degrees about the lane's middle so that the lane lies level, a band {BAND_L[lane]} L across the lane, at {scale * 100:.0f} percent (turned and scaled: resampled, it shows where the chevrons stand; their pixels are the third sheet's; black at a row's ends is outside the window)"
     else:
         bw, bh = round(BOX_L * ppl), round(BAND_L[lane] * ppl)
         x0 = int(min(max(0, mx - bw / 2), w - bw))
@@ -123,9 +131,11 @@ def main(argv):
     # What is read of two stills: the pixels of the WHOLE still that differ (the stills, not the rows laid).
     def unlike(a, b):
         pa, pb = np.asarray(load(a), dtype=np.int16), np.asarray(load(b), dtype=np.int16)
-        return int((np.abs(pa - pb).max(axis=2) > 0).sum())
+        d = np.abs(pa - pb).max(axis=2)
+        return int((d > 0).sum()), int((d > PLAIN).sum())
 
     notes = []
+    moved = 0
     says = {name: [] for name in series}
     moving = {s["tick"]: s for s in rows.get("motion", [])}
     for name in series:
@@ -133,18 +143,25 @@ def main(argv):
             pc = 100 * s["tick"] / tell
             words = [f"tick {s['tick']} of {tell} (tell {pc:.0f}%)"]
             if k > 0:
-                n = unlike(rows[name][k - 1], s)
-                words.append(f"differs from the row above in {n} px" if n else "THE SAME PICTURE as the row above")
-                notes.append(f"{name}: tick {rows[name][k - 1]['tick']} and tick {s['tick']}: {n} px differ")
-                if name == "motion" and n == 0:
-                    sys.exit(f"chevron strip: REFUSED: the moving lane's ticks {rows[name][k - 1]['tick']} and {s['tick']} are one picture")
+                n, plain = unlike(rows[name][k - 1], s)
+                if n == 0:
+                    words.append("THE SAME PICTURE as the row above")
+                elif plain == 0:
+                    words.append(f"PLAINLY THE SAME PICTURE as the row above: no px differs by more than {PLAIN} of 255 ({n} px by less: the fill's slow climb)")
+                else:
+                    words.append(f"differs plainly from the row above in {plain} px ({n} px in all)")
+                notes.append(f"{name}: tick {rows[name][k - 1]['tick']} and tick {s['tick']}: {n} px differ, {plain} plainly (by more than {PLAIN} of 255)")
+                if name == "motion" and plain > 0:
+                    moved += 1
             if name == "reduced" and s["tick"] in moving:
-                n = unlike(moving[s["tick"]], s)
-                words.append(f"differs from the moving lane at this tick in {n} px" if n else "the same picture as the moving lane at this tick")
-                notes.append(f"reduced against motion at tick {s['tick']}: {n} px differ")
+                n, plain = unlike(moving[s["tick"]], s)
+                words.append(f"differs plainly from the moving lane at this tick in {plain} px" if plain else "plainly the same picture as the moving lane at this tick")
+                notes.append(f"reduced against motion at tick {s['tick']}: {n} px differ, {plain} plainly")
             says[name].append(words)
+    if "motion" in series and moved == 0:
+        sys.exit("chevron strip: REFUSED: no row of the moving lane differs plainly from the row above it")
     if "reduced" in series and "motion" in series:
-        if not any("differs from the moving" in " ".join(wd) for wd in says["reduced"]):
+        if not any("differs plainly from the moving" in " ".join(wd) for wd in says["reduced"]):
             sys.exit("chevron strip: REFUSED: the reduced series is the moving one, row for row")
 
     small, head = font(13), font(17)
@@ -152,13 +169,18 @@ def main(argv):
     cw, ch = pics[series[0]][0].size
     probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     cell_w = cw
-    text_h = 16 * max(len(wd) for name in series for wd in says[name]) if cols > 1 else 18
+    # A row's words, folded to the row's width: one sentence in one column, a phrase a line in more.
+    for name in series:
+        says[name] = [wrap(probe, "; ".join(wd), small, cell_w) if cols == 1 else [line for phrase in wd for line in wrap(probe, phrase, small, cell_w)] for wd in says[name]]
+    text_h = 16 * max(len(wd) for name in series for wd in says[name])
     blocks = []
     for name in series:
         n = len(pics[name])
         per = math.ceil(n / cols)
         blocks.append((name, per))
     sheet_w = GUTTER * 2 + cols * cell_w + (cols - 1) * GUTTER
+    if colours:
+        how += f"; the sheet is laid in {colours} colours, so that it is under 3 MB: read no single pixel's colour off it"
     title_lines = wrap(probe, title + " " + how[0].upper() + how[1:] + ".", head, sheet_w - GUTTER * 2)
     y = 10 + len(title_lines) * 22 + 8
     lay = []
@@ -182,13 +204,12 @@ def main(argv):
         else:
             im, words = what
             sheet.paste(im, (x, yy))
-            if cols > 1:
-                for q, line in enumerate(words):
-                    pen.text((x, yy + ch + 2 + q * 16), line, fill=INK if q == 0 else SOFT, font=small)
-            else:
-                pen.text((x, yy + ch + 2), "; ".join(words), fill=INK, font=small)
+            for q, line in enumerate(words):
+                pen.text((x, yy + ch + 2 + q * 16), line, fill=INK if q == 0 or cols == 1 else SOFT, font=small)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     name = out.replace("@W@", str(sheet.width)).replace("@H@", str(sheet.height))
+    if colours:
+        sheet = sheet.quantize(colors=colours, method=Image.MEDIANCUT, dither=Image.Dither.NONE)
     sheet.save(name, optimize=True)
     size = os.path.getsize(name)
     print(f"chevron strip: wrote {name}, {sheet.width} x {sheet.height}, {size} B")
