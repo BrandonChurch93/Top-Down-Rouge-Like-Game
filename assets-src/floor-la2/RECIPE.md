@@ -1,4 +1,4 @@
-# Recipe: land 2's ground (Blackwood Weald), the first, the second and the third sheet
+# Recipe: land 2's ground (Blackwood Weald), the first, the second, the third and the fourth sheet
 
 By floors_builder (Q2). WORKING pictures, not approved: what Brandon has not seen is not approved. Nothing here is packed and nothing of it is in `src/`: no `part.json`, so the packer does not take this folder.
 
@@ -171,3 +171,25 @@ The fault list on the pages is `third-sheet-faults.txt`, written by me after the
 - The roads held as (a): the slabs as frames and a figure as a list of slabs in the data (the sheets builder's pick too).
 - The cut: the packer's own 98.53 px to one L unless the lead rules the closer cut for land 2's floor.
 - The hem of a road: lay the bed's own colour into the joint earth at the road's edge, so no olive line runs round it; the plants turned and mirrored by the hash; roots only at a rim, with the trees.
+
+## FOURTH SHEET (the lead's mails of Dec 6, 2026, 2:34, 2:41 and 2:45 AM MT; made from 2:41 AM MT; the pages' last making is in the report)
+
+Nothing packed, nothing in `src/`. WORKING pictures, not approved: what Brandon has not seen is not approved. What the sheet answers: my own list of what a fresh eye would fault on the third sheet, and the lead's rulings: the cut is the packer's own (98.53 px to one L, as land 1's floor); the roads are slab frames and a figure is a list of slabs, the lists in the floor's own part file and its pack and never in `src/data`; roots only at a rim with the trees; no pack until land 2 is back on the game's list; (2:45 AM) the lifted bed stands, the dusk comes back by layers above and at the edges, the bed's hue a little toward the approved picture's at the same lightness, the roads fewer and broken at their ends into the bed.
+
+ONE TAKE, model `gpt_image_2_6_sunburst` named in the call (never the tool's default), kept as the tool gave it (bytes untouched) in `original/`:
+
+- `floor2_growth_t2.png` (1983x793, RGBA, 16:9 asked, background transparent; sha256 `0fc6e29f5e267aba46784de52b580b8f7be2f031ca49559970ded7e38ddb1b70`; Dec 6, 2026, 2:42 AM MT): twelve more small plants and grasses on nothing, in two rows; the prompt whole in `prompts/prompt growth take 2.txt`; passed in: the approved picture (key LA2), `passed-in/ref_rim.png`, `passed-in/ref_rim2.png`, `original/floor2_bits_t1.png` (so that the new plants match the first six). Looked at whole and its four quarters at their own px before it was kept: twelve distinct plants, one a ring of five single mushrooms (read as one thing by a wider joining reach).
+
+Takes of the fourth sheet: 1 made, 1 kept as working, 0 approved. Land 2 so far: 11 made, 11 kept as working, 0 approved.
+
+BY SCRIPT, `ground4.py` (it reads `ground3.py` and `ground2.py`; `ground3.py` gained three hooks whose defaults leave the third sheet's figures as they were: the sha256 of what `figures()` gives was read before and after and is equal), every look value a PICK at its head:
+
+1. THE BED: the third sheet's tile, its balance moved 0.5 of the way to the WHOLE approved picture's median colour, gained again to the third sheet's median luminance (asserted within 0.002), brought to the packer's cut with its edges wrapped so that it still repeats (1134 px).
+2. THE ROADS: each slab of the take is ONE FRAME: its top (the px the read of the take gives it), a soft rim of the take's joint earth mixed toward the bed's dark (whole to 2.5 px of the take from the top, nothing at 9), never over another slab's top, the top's inner edge a little darker (it reads sunk). A FIGURE IS A LIST of (frame, x, y in L from its middle); the script draws each list back and asserts it equal to the figure px for px. Toward a FREE END a slab stays by a falling share, and what stays is PART TAKEN by the bed (a low noise from its edge: two more frames of that slab at most). Off the ends a slab stays only where two of the road's slabs beside it lie beside each other. The kinds: two runs of each bearing, two cells apart both ways on the square of four by four, six bends, six forks. A figure in 0.4 of the great cells (the third sheet: 0.62).
+3. THE GROWTH: the six plants of take 1 and the twelve of take 2 in four families; the nine single leaves at eight turns and three dull tints (the frames stay nine: the game would turn and tint at the draw). NO ROOT on the open ground.
+
+`proof_fourth.py` makes the eight pages, `proof/fourth-sheet.json` and `proof/fourth-sheet-roads.json` (the lists, a working file) and PROVES before a page is written: each still is not the third sheet's still of the same window, view and place px for px; the bed's median luminance; no figure twice and no two runs of one bearing in a window at 4000 places of each of the four windows at the far view; fewer figures in a window in the mean than on the third sheet; the bodies' sizes on the wide window's two stills as the views' ratio.
+
+WHAT A FRESH EYE WOULD FAULT: `fourth-sheet-faults.txt`, word for word on every page. WHICH LAYER OF THE DUSK IS WHOSE: `fourth-sheet-dusk.txt`, on every page.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

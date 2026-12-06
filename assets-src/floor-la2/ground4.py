@@ -50,7 +50,7 @@ FAMILIES = (('violet_big', 'violet_small', 'violet_lean', 'violet_wide', 'violet
             ('grass_big', 'grass_small', 'grass_small', 'fern_young', 'white_sprig'))
 # THE LEAVES: each of the nine single leaves at so many turns and in these tints (gains of red, green, blue).
 LEAF_TURNS = 8
-LEAF_TINTS = ((1.12, 0.86, 0.7), (0.86, 0.8, 0.74), (1.08, 1.0, 0.7))
+LEAF_TINTS = ((0.95, 0.76, 0.62), (0.76, 0.69, 0.63), (0.9, 0.84, 0.62))
 LAYERS = ('beds', 'roads', 'leaves', 'growth')   # no roots on the open ground
 
 
