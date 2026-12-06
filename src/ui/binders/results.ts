@@ -10,7 +10,7 @@ import { ITEM_IDS, showItem, shownItem } from '../item-art';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { LINE_HEIGHT, growOwnWords, needOf, over, panesOf, widestPiece, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
-import { nameOf } from '../words';
+import { nameOf, words } from '../words';
 import { LAST_ROW_SHOWS } from './chest';
 import { ITEMS } from './store';
 
@@ -469,6 +469,33 @@ function boxesOfTheForm(elements: LayoutElement[], rows: LayoutElement[], like: 
   }
 }
 
+/**
+ * A weapon's total as the list Damage by weapon writes it (kit/addenda/040-a-weapons-total-written-short.md, the
+ * lead's ruling of Dec 6, 2026, 5:45 AM MT): whole with its comma under ten thousand (rule 4); from there three
+ * figures and the letter of its key, in thousands to 999,999 and in millions from 1,000,000 (rules 2, 3: "12.3K",
+ * "152K", "1.23M", "12.3M", "123M"); cut, never rounded up (rule 5); each total by its own size (rule 7). Only
+ * this binder writes it (rule 9): every sum and every ride holds the whole number.
+ * The figures here are the addendum's form, none of the game's. The letters are the text file's, by their keys.
+ * PICK (rule 5, "A total never reads as more than it is", and rule 6, "Five characters at most", name no
+ * fraction of a point of damage): the total is first the whole number the list wrote till now (`count`, the
+ * nearest), so that 9,999.6 reads "10.0K" and not "10,000" of six characters; the cut is of that whole number.
+ */
+const TOTAL_K = 'run.result.damage_total_k';
+const TOTAL_M = 'run.result.damage_total_m';
+const TOTAL_FIGURES = 3; // "three figures" (rules 2, 3)
+const TEN = 10; // the base of the figures
+const TOTAL_STEP = TEN ** TOTAL_FIGURES; // a letter stands for three figures: a thousand, a million
+const TOTAL_WHOLE_UNDER = TEN * TOTAL_STEP; // "Under ten thousand a total is written whole" (rule 4)
+function totalText(total: number): string {
+  const whole = Math.round(total);
+  if (whole < TOTAL_WHOLE_UNDER) return count(whole);
+  const [key, unit] = whole < TOTAL_STEP * TOTAL_STEP ? [TOTAL_K, TOTAL_STEP] : [TOTAL_M, TOTAL_STEP * TOTAL_STEP];
+  // The figures after the full stop: what three figures leave after those before it.
+  const after = Math.max(0, TOTAL_FIGURES - String(Math.floor(whole / unit)).length);
+  // Cut: whole numbers alone are divided and floored; the sign and its place are the number's own form.
+  return words(key, { n: (Math.floor(whole / (unit / TEN ** after)) / TEN ** after).toFixed(after) });
+}
+
 function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: Pick<LayoutFile, 'shape' | 'text_scale'>, like: LayoutFile | null): void {
   const end = state.run.end;
   if (end === null) return;
@@ -517,7 +544,7 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
     for (const k of kids(row)) {
       if (/^damage name /.test(k.name)) setText(k, nameOf(item));
       else if (k.text_key === 'run.result.damage_dps') { if (heldS > 0) k.vars = { dps: count(damage / heldS) }; else k.hidden = true; }
-      else if (/^damage (?!art |row )/.test(k.name) && k.text !== undefined) setText(k, count(damage));
+      else if (/^damage (?!art |row )/.test(k.name) && k.text !== undefined) setText(k, totalText(damage));
       // PICK (K5, the lead's ruling of Dec 5, 2026, 5:35 AM MT: "On a results row with no picture of its own
       // (a mutation's line) the picture's place is left EMPTY: no dark box, no plate, no ring; the row's rule,
       // name and total stand where the others' do"; game-plan/SCREENS-run.md, Screens 12 and 13, name no

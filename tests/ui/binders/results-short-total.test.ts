@@ -18,9 +18,9 @@
 //   NOTHING SCROLLS AT TEXT 100 (the lead's order of Dec 6, 2026, 6:52 AM MT: "no list of six of the three
 //   families scrolls at Text 100 in the computer's and the iPad's windows at the model's largest totals ... and
 //   at 7 digits"; LR494 (2)(h)): in no carried file of the two windows at Text 100 does the binder make a
-//   window about a list of six, every weapon of the data in the rows, each dealt five, six and seven digits of
-//   the widest digit (wider than any total of as many digits the plan's model gives) at the plan's longest
-//   damage a second; and every name of those lists stands on one line.
+//   window about a list of six, every weapon of the data in the rows, each dealt five and six digits of the
+//   widest digit (wider than any total of as many digits the plan's model gives) at the plan's longest damage a
+//   second; at seven digits the computer's holds, the iPad's is OPEN (an expected fail, its figures printed).
 //   THE TABLE (printed, not held): of the lists of figures of mixed lengths of every carried file, how many
 //   stand in a window the binder made, by window and Text size.
 // No number of the game is typed: the totals are the test's own digits; the damage a second is the longest the
@@ -205,16 +205,17 @@ describe('Victory and Defeat: a weapon\'s total written short from ten thousand 
     expect(faults).toEqual([]);
   });
 
-  it('NOTHING SCROLLS AT TEXT 100 in the computer\'s and the iPad\'s windows: no list of six of every weapon of the data, at five, six and seven digits of the widest digit, stands in a window the binder made, and every name of it stands on one line', () => {
+  /** The lists of six of every weapon of the data in the carried files of some windows at Text 100, each weapon dealt as many digits of the widest digit: which stand in a window the binder made, or end under their list. */
+  function scrolling(families: readonly string[], digitsOf: readonly number[]): { lists: number; faults: string[]; two: Map<string, number> } {
     const { state, ui } = ended();
     const faults: string[] = [];
     let lists = 0;
     const two = new Map<string, number>();
     for (const held of all) {
-      if (held.size !== TEXT_SIZES[0] || !FAMILIES.slice(0, 2).includes(held.family as (typeof FAMILIES)[number])) continue;
+      if (held.size !== TEXT_SIZES[0] || !families.includes(held.family)) continue;
       const places = rowsOf(held.file.elements).length;
       const sample = damageIn(rowsOf(held.file.elements)[0]!)!;
-      for (const digits of SCROLL_DIGITS) for (let from = 0; from < IDS.length; from += places) {
+      for (const digits of digitsOf) for (let from = 0; from < IDS.length; from += places) {
         const ids = IDS.slice(from, from + places);
         const total = figure(sample, held.file, digits);
         const elements = bound(state, ui, held, ids, ids.map(() => total));
@@ -222,16 +223,45 @@ describe('Victory and Defeat: a weapon\'s total written short from ten thousand 
         const at = `${held.name} from ${ids[0]}, ${count(total)}`;
         expect(rows.length, at).toBe(ids.length);
         lists += 1;
-        if (windowMade(elements, rows, held.file)) faults.push(`${at}: the list scrolls`);
         const holder = [...each(elements)].find((el) => kids(el).includes(rows[0]!))!;
         const foot = Math.max(...rows.map((row) => row.box![Y]! + row.box![H]!));
-        if (!windowMade(elements, rows, held.file) && panesOf(elements).every((p) => !holds(kids(p), rows[0]!)) && foot > holder.box![H]! + NEAR) faults.push(`${at}: the rows end at ${foot} in a list of ${holder.box![H]}`);
-        for (const row of rows) if (needOf(nameIn(row)!, held.file)!.lines > 1) two.set(`${held.family}, ${digits} digits`, (two.get(`${held.family}, ${digits} digits`) ?? 0) + 1);
+        if (windowMade(elements, rows, held.file)) faults.push(`${at}: the list scrolls`);
+        else if (panesOf(elements).every((p) => !holds(kids(p), rows[0]!)) && foot > holder.box![H]! + NEAR) faults.push(`${at}: the rows end at ${foot} in a list of ${holder.box![H]}`);
+        for (const row of rows) {
+          const title = nameIn(row)!;
+          if (needOf(title, held.file)!.lines > 1) two.set(`${held.family}, ${digits} digits, ${title.text}: ${wordWidth(title, held.file)!.toFixed(2)} units of words in a box of ${title.box![W]} beside ${damageIn(row)!.text}`, (two.get(`${held.family}, ${digits} digits, ${title.text}: ${wordWidth(title, held.file)!.toFixed(2)} units of words in a box of ${title.box![W]} beside ${damageIn(row)!.text}`) ?? 0) + 1);
+        }
       }
     }
-    console.log(`short total: Text 100, the computer's and the iPad's: ${lists} lists of six; names on more lines than one: ${two.size === 0 ? 'none' : [...two].map(([k, n]) => `${k}: ${n}`).join('; ')}; ${tell(faults)}`);
-    expect(lists).toBeGreaterThan(0);
-    expect(faults).toEqual([]);
+    return { lists, faults, two };
+  }
+  const said = (got: ReturnType<typeof scrolling>): string => `${got.lists} lists of six; names on more lines than one: ${got.two.size === 0 ? 'none' : [...got.two].map(([k, n]) => `${k} (${n} rows)`).join('; ')}; ${tell(got.faults)}`;
+
+  it('NOTHING SCROLLS AT TEXT 100 in the computer\'s and the iPad\'s windows at the model\'s largest totals: no list of six of every weapon of the data, at five and six digits of the widest digit, stands in a window the binder made', () => {
+    const got = scrolling(FAMILIES.slice(0, 2), SCROLL_DIGITS.slice(0, 2));
+    console.log(`short total: Text 100, the computer's and the iPad's, five and six digits: ${said(got)}`);
+    expect(got.lists).toBeGreaterThan(0);
+    expect(got.faults).toEqual([]);
+  });
+
+  it('NOTHING SCROLLS AT TEXT 100 at seven digits in the computer\'s window', () => {
+    const got = scrolling(FAMILIES.slice(0, 1), SCROLL_DIGITS.slice(2));
+    console.log(`short total: Text 100, the computer's, seven digits: ${said(got)}`);
+    expect(got.lists).toBeGreaterThan(0);
+    expect(got.faults).toEqual([]);
+  });
+
+  // OPEN, the lead's (mailed Dec 6, 2026, with the figures; his order of 7:14 AM MT: "do not shrink the letters
+  // and do not build round it; mail me the figures"): in the iPad's window at Text 100 a total of seven or of
+  // eight digits reads five characters with the wider letter of the millions' key; beside it the longest name of
+  // the data lacks room on one line, takes a second, its row grows and the list of six scrolls. By the plan's
+  // model no total of a won level reaches seven digits (addendum 040, The fact). The clause is written as it
+  // must hold and fails till the lead rules the millions' form or the row.
+  it.fails('NOTHING SCROLLS AT TEXT 100 at seven digits in the iPad\'s window (OPEN: the longest name beside a total of the millions with a full stop)', () => {
+    const got = scrolling(FAMILIES.slice(1, 2), SCROLL_DIGITS.slice(2));
+    console.log(`short total: Text 100, the iPad's, seven digits (OPEN): ${said(got)}`);
+    expect(got.lists).toBeGreaterThan(0);
+    expect(got.faults).toEqual([]);
   });
 
   it('THE TABLE (printed): of the lists of every carried file, at figures of mixed lengths and at six digits throughout, how many stand in a window the binder made, by window and Text size', () => {

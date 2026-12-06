@@ -165,7 +165,11 @@ describe('the results: the figures that grow', () => {
           // right edge"): the row's damage stands at the edge of the first row's, aligned as it is.
           const first = damageIn(rows[0]!)!;
           const at = `${name}: ${damage.name} ${count(n)}`;
-          expect(damage.text, at).toBe(count(n));
+          // Addendum 040 (kit/addenda/040-a-weapons-total-written-short.md): a total reads whole, or its first
+          // figures and a letter; the form itself is held by tests/ui/binders/results-short-total.test.ts.
+          const figures = [...(damage.text ?? '')].filter((c) => DIGITS.includes(c)).join('');
+          if (figures.length === String(n).length) expect(damage.text, at).toBe(count(n));
+          else expect(figures.length > 0 && String(n).startsWith(figures), `${at} reads ${damage.text}`).toBe(true);
           const need = wordWidth(damage, file)!;
           held += 1;
           if (over(need, damage.box![W]!)) narrow.push(`${at}: ${need.toFixed(2)} units of words in a box of ${damage.box![W]}`);
