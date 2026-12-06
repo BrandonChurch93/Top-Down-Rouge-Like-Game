@@ -1,0 +1,636 @@
+{
+ "made_by": "singles-sheet.py",
+ "stillsBy": "clip-stills.mjs --clips singles.json",
+ "tree": "abe73522",
+ "single": [
+  "p2-v2-tell-3",
+  "p2-v3-tell-1",
+  "p2-v3-strike-1",
+  "p3-v2-rec-1"
+ ],
+ "tablesLine": 1.08,
+ "helmOverTheGuard": {
+  "p2-v2-tell-3": 1.101,
+  "p2-v3-tell-1": 1.086,
+  "p2-v3-strike-1": 1.081,
+  "p3-v2-rec-1": 1.102
+ },
+ "windows": {
+  "wide": {
+   "width": 1920,
+   "height": 1080,
+   "level": "LA1.10",
+   "seed": 1,
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "stills": [
+    {
+     "clip": "Phase II, the thrust",
+     "key": "p2-guard-1",
+     "single": false,
+     "helmOverTheGuard": 1.0,
+     "tick": 66663,
+     "keyFirstTick": 66663,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      893,
+      146,
+      1047,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/wide/clip-wide-1-1-p2-guard-1.png"
+    },
+    {
+     "clip": "Phase II, the thrust",
+     "key": "p2-v2-tell-2",
+     "single": false,
+     "helmOverTheGuard": 1.003,
+     "tick": 66534,
+     "keyFirstTick": 66534,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      894,
+      146,
+      1064,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/wide/clip-wide-1-3-p2-v2-tell-2.png"
+    },
+    {
+     "clip": "Phase II, the thrust",
+     "key": "p2-v2-tell-3",
+     "single": true,
+     "helmOverTheGuard": 1.101,
+     "tick": 66559,
+     "keyFirstTick": 66559,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      901,
+      140,
+      1096,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/wide/clip-wide-1-2-p2-v2-tell-3.png"
+    },
+    {
+     "clip": "Phase II, the thrust",
+     "key": "p2-v2-strike-1",
+     "single": false,
+     "helmOverTheGuard": 1.031,
+     "tick": 66571,
+     "keyFirstTick": 66571,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "strike",
+     "cell": [
+      902,
+      146,
+      1124,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/wide/clip-wide-1-4-p2-v2-strike-1.png"
+    },
+    {
+     "clip": "Phase II, the pikes",
+     "key": "p2-guard-1",
+     "single": false,
+     "helmOverTheGuard": 1.0,
+     "tick": 66185,
+     "keyFirstTick": 66185,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      893,
+      146,
+      1047,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/wide/clip-wide-2-1-p2-guard-1.png"
+    },
+    {
+     "clip": "Phase II, the pikes",
+     "key": "p2-v3-tell-1",
+     "single": true,
+     "helmOverTheGuard": 1.086,
+     "tick": 66039,
+     "keyFirstTick": 66036,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      888,
+      89,
+      1054,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/wide/clip-wide-2-2-p2-v3-tell-1.png"
+    },
+    {
+     "clip": "Phase II, the pikes",
+     "key": "p2-v3-tell-2",
+     "single": false,
+     "helmOverTheGuard": null,
+     "tick": 66056,
+     "keyFirstTick": 66056,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      899,
+      92,
+      1039,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/wide/clip-wide-2-4-p2-v3-tell-2.png"
+    },
+    {
+     "clip": "Phase II, the pikes",
+     "key": "p2-v3-strike-1",
+     "single": true,
+     "helmOverTheGuard": 1.081,
+     "tick": 66111,
+     "keyFirstTick": 66111,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "strike",
+     "cell": [
+      897,
+      92,
+      1044,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/wide/clip-wide-2-3-p2-v3-strike-1.png"
+    },
+    {
+     "clip": "Phase II, the pikes",
+     "key": "p2-v3-rec-1",
+     "single": false,
+     "helmOverTheGuard": 1.043,
+     "tick": 66132,
+     "keyFirstTick": 66132,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      889,
+      132,
+      1031,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/wide/clip-wide-2-5-p2-v3-rec-1.png"
+    },
+    {
+     "clip": "Phase III, the thrust",
+     "key": "p3-guard-1",
+     "single": false,
+     "helmOverTheGuard": 1.0,
+     "tick": 71629,
+     "keyFirstTick": 71629,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      902,
+      171,
+      1030,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/wide/clip-wide-3-1-p3-guard-1.png"
+    },
+    {
+     "clip": "Phase III, the thrust",
+     "key": "p3-v2-strike-2",
+     "single": false,
+     "helmOverTheGuard": 1.018,
+     "tick": 71569,
+     "keyFirstTick": 71569,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "strike",
+     "cell": [
+      894,
+      177,
+      1112,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/wide/clip-wide-3-3-p3-v2-strike-2.png"
+    },
+    {
+     "clip": "Phase III, the thrust",
+     "key": "p3-v2-rec-1",
+     "single": true,
+     "helmOverTheGuard": 1.102,
+     "tick": 71578,
+     "keyFirstTick": 71578,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      912,
+      156,
+      1053,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/wide/clip-wide-3-2-p3-v2-rec-1.png"
+    }
+   ]
+  },
+  "phoneUpright": {
+   "width": 1179,
+   "height": 2556,
+   "level": "LA1.10",
+   "seed": 1,
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "stills": [
+    {
+     "clip": "Phase II, the thrust",
+     "key": "p2-guard-1",
+     "single": false,
+     "helmOverTheGuard": 1.0,
+     "tick": 68041,
+     "keyFirstTick": 68038,
+     "feetPx": [
+      589.5,
+      1305.48
+     ],
+     "pxPerL": 96.442,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      489,
+      1093,
+      720,
+      1349
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-1-1-p2-guard-1.png"
+    },
+    {
+     "clip": "Phase II, the thrust",
+     "key": "p2-v2-tell-2",
+     "single": false,
+     "helmOverTheGuard": 1.003,
+     "tick": 67909,
+     "keyFirstTick": 67909,
+     "feetPx": [
+      589.5,
+      1215.42
+     ],
+     "pxPerL": 96.442,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      491,
+      1004,
+      746,
+      1259
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-1-3-p2-v2-tell-2.png"
+    },
+    {
+     "clip": "Phase II, the thrust",
+     "key": "p2-v2-tell-3",
+     "single": true,
+     "helmOverTheGuard": 1.101,
+     "tick": 67934,
+     "keyFirstTick": 67934,
+     "feetPx": [
+      589.5,
+      1284.64
+     ],
+     "pxPerL": 96.442,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      501,
+      1065,
+      794,
+      1328
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-1-2-p2-v2-tell-3.png"
+    },
+    {
+     "clip": "Phase II, the thrust",
+     "key": "p2-v2-strike-1",
+     "single": false,
+     "helmOverTheGuard": 1.031,
+     "tick": 67946,
+     "keyFirstTick": 67946,
+     "feetPx": [
+      589.5,
+      1298.54
+     ],
+     "pxPerL": 96.442,
+     "facing": 1,
+     "state": "strike",
+     "cell": [
+      503,
+      1087,
+      837,
+      1342
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-1-4-p2-v2-strike-1.png"
+    },
+    {
+     "clip": "Phase II, the pikes",
+     "key": "p2-guard-1",
+     "single": false,
+     "helmOverTheGuard": 1.0,
+     "tick": 67560,
+     "keyFirstTick": 67560,
+     "feetPx": [
+      589.5,
+      1097.16
+     ],
+     "pxPerL": 96.442,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      489,
+      885,
+      720,
+      1141
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-2-1-p2-guard-1.png"
+    },
+    {
+     "clip": "Phase II, the pikes",
+     "key": "p2-v3-tell-1",
+     "single": true,
+     "helmOverTheGuard": 1.086,
+     "tick": 67414,
+     "keyFirstTick": 67411,
+     "feetPx": [
+      589.5,
+      1098.62
+     ],
+     "pxPerL": 96.442,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      482,
+      802,
+      731,
+      1142
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-2-2-p2-v3-tell-1.png"
+    },
+    {
+     "clip": "Phase II, the pikes",
+     "key": "p2-v3-tell-2",
+     "single": false,
+     "helmOverTheGuard": null,
+     "tick": 67431,
+     "keyFirstTick": 67431,
+     "feetPx": [
+      589.5,
+      1097.47
+     ],
+     "pxPerL": 96.442,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      498,
+      805,
+      708,
+      1141
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-2-4-p2-v3-tell-2.png"
+    },
+    {
+     "clip": "Phase II, the pikes",
+     "key": "p2-v3-strike-1",
+     "single": true,
+     "helmOverTheGuard": 1.081,
+     "tick": 67486,
+     "keyFirstTick": 67486,
+     "feetPx": [
+      589.5,
+      1097.16
+     ],
+     "pxPerL": 96.442,
+     "facing": 1,
+     "state": "strike",
+     "cell": [
+      495,
+      804,
+      716,
+      1141
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-2-3-p2-v3-strike-1.png"
+    },
+    {
+     "clip": "Phase II, the pikes",
+     "key": "p2-v3-rec-1",
+     "single": false,
+     "helmOverTheGuard": 1.043,
+     "tick": 67507,
+     "keyFirstTick": 67507,
+     "feetPx": [
+      589.5,
+      1097.16
+     ],
+     "pxPerL": 96.442,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      483,
+      865,
+      696,
+      1141
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-2-5-p2-v3-rec-1.png"
+    },
+    {
+     "clip": "Phase III, the thrust",
+     "key": "p3-guard-1",
+     "single": false,
+     "helmOverTheGuard": 1.0,
+     "tick": 74291,
+     "keyFirstTick": 74291,
+     "feetPx": [
+      589.5,
+      1274.58
+     ],
+     "pxPerL": 96.442,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      502,
+      1101,
+      695,
+      1318
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-3-1-p3-guard-1.png"
+    },
+    {
+     "clip": "Phase III, the thrust",
+     "key": "p3-v2-strike-2",
+     "single": false,
+     "helmOverTheGuard": 1.018,
+     "tick": 74231,
+     "keyFirstTick": 74231,
+     "feetPx": [
+      589.5,
+      1231.06
+     ],
+     "pxPerL": 96.442,
+     "facing": 1,
+     "state": "strike",
+     "cell": [
+      489,
+      1066,
+      819,
+      1274
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-3-3-p3-v2-strike-2.png"
+    },
+    {
+     "clip": "Phase III, the thrust",
+     "key": "p3-v2-rec-1",
+     "single": true,
+     "helmOverTheGuard": 1.102,
+     "tick": 74240,
+     "keyFirstTick": 74240,
+     "feetPx": [
+      589.5,
+      1183.96
+     ],
+     "pxPerL": 96.442,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      517,
+      988,
+      730,
+      1227
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-3-2-p3-v2-rec-1.png"
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "proof/Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase, wide window at 100 percent - 1500x2148.jpg",
+   "bytes": 606486,
+   "window": "wide",
+   "percent": 100,
+   "rows": "the game and bare"
+  },
+  {
+   "file": "proof/Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase, wide window at 300 percent, the game - 2355x2366.jpg",
+   "bytes": 1385250,
+   "window": "wide",
+   "percent": 300,
+   "rows": "the game"
+  },
+  {
+   "file": "proof/Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase, wide window at 300 percent, bare - 2355x2306.jpg",
+   "bytes": 743777,
+   "window": "wide",
+   "percent": 300,
+   "rows": "bare"
+  },
+  {
+   "file": "proof/Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase, upright phone at 100 percent - 1500x2712.jpg",
+   "bytes": 848685,
+   "window": "phoneUpright",
+   "percent": 100,
+   "rows": "the game and bare"
+  },
+  {
+   "file": "proof/Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase, upright phone at 300 percent, the game - 3480x3174.jpg",
+   "bytes": 2231329,
+   "window": "phoneUpright",
+   "percent": 300,
+   "rows": "the game"
+  },
+  {
+   "file": "proof/Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase, upright phone at 300 percent, bare - 3480x3114.jpg",
+   "bytes": 1236167,
+   "window": "phoneUpright",
+   "percent": 300,
+   "rows": "bare"
+  }
+ ]
+}

@@ -406,6 +406,30 @@
   "t1_p2bannertell.png": {
    "over": 0.934,
    "say": "Cure 2 (the lead, Dec 5, 2026, 8:29 PM MT, on the trial's sheets of cure2-game-sheet.py: `YES, YOUR PICK: cut larger the Banners tells 1, 3 and 4 ALONE. NOT tell 2, NOT the strike, NOT the ends of Phase I`; `in your pick row he keeps one size through the clip`). The measure is proof/helm-table.json as it stood before this cut (helm-table.py on heads.json's boxes, the hand-in 807b6289): this sheet's three keys, the Banner's tell 1, 3 and 4, stood with their helm at 0.945, 0.934 and 0.922 of the guard's of Phase II (the root of the width's share times the height's share), and the sheet is cut over the middle one, UNDER one, so the keys come LARGER. No picture is retaken: the same take is resized by cut-keys.py in one resize and laid with its boots on the same ground point."
+  },
+  "t1_p2thrusttell.png": {
+   "keys": {
+    "p2-v2-tell-3": 1.101
+   },
+   "say": "The lead, Dec 6, 2026, 3:17 AM MT, on the stills of the four single keys beside the guard (singles-sheet.py): `measure the BODY beside the helm ... Where the body is over the guard's by a like share (1.05 or more), the whole key was drawn larger: cut it by code to the guard's helm`. body-table.py (proof/body-table.json, read before this cut): the body of p2-v2-tell-3 stood 1.09 over the guard's (its front boot 1.064, its cloak's clasp 1.116). The key ALONE is cut, by the helm's factor against the guard of Phase II as proof/helm-table.json held it before this cut (1.101); the sheet's other keys stay."
+  },
+  "t2_p2piketell.png": {
+   "keys": {
+    "p2-v3-tell-1": 1.086
+   },
+   "say": "The lead, Dec 6, 2026, 3:17 AM MT, on the stills of the four single keys beside the guard (singles-sheet.py): `measure the BODY beside the helm ... Where the body is over the guard's by a like share (1.05 or more), the whole key was drawn larger: cut it by code to the guard's helm`. body-table.py (proof/body-table.json, read before this cut): the body of p2-v3-tell-1 stood 1.122 over the guard's (its front boot 1.073, its cloak's clasp 1.173). The key ALONE is cut, by the helm's factor against the guard of Phase II as proof/helm-table.json held it before this cut (1.086); the sheet's other keys stay."
+  },
+  "t2_p2pike.png": {
+   "keys": {
+    "p2-v3-strike-1": 1.081
+   },
+   "say": "The lead, Dec 6, 2026, 3:17 AM MT, on the stills of the four single keys beside the guard (singles-sheet.py): `measure the BODY beside the helm ... Where the body is over the guard's by a like share (1.05 or more), the whole key was drawn larger: cut it by code to the guard's helm`. body-table.py (proof/body-table.json, read before this cut): the body of p2-v3-strike-1 stood 1.094 over the guard's (its front boot 1.073, its cloak's clasp 1.116). The key ALONE is cut, by the helm's factor against the guard of Phase II as proof/helm-table.json held it before this cut (1.081); the sheet's other keys stay."
+  },
+  "t1_p3thrust.png": {
+   "keys": {
+    "p3-v2-rec-1": 1.102
+   },
+   "say": "The lead, Dec 6, 2026, 3:17 AM MT, on the stills of the four single keys beside the guard (singles-sheet.py): `I see p3-v2-rec-1's bare head plainly larger than his guard's`; `p3-v2-rec-1 is cut smaller by code to the guard's helm, no take`. The key ALONE is cut, by the head's factor against the guard of Phase III as proof/helm-table.json held it before this cut (1.102); the sheet's other key stays."
   }
  },
  "stanceSay": "named where one boot alone shows or stands on the line (the other leg is folded under him or thrown up): from the planted boot's outer column to the forward knee's or the lifted boot's, so that his hips stand over the anchor as in the keys beside it",
