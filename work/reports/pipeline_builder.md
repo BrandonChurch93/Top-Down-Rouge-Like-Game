@@ -2,6 +2,44 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 7:35 AM MT: T52 HAND-IN: main fe55e8f6 merged once (round T51 landed), and the rows of addenda 039, 040 and 041, red first. THE DATA SET MOVES.
+
+By the lead's mails of 6:06, 6:26 and 7:14 AM MT, the scene builder's of 6:00 AM and the second screens helper's of 7:06 AM. Two commits over 60447015 on agent/data-views: the merge 74dfcb9f (main fe55e8f662cc799016622cd89effe24964f967b4, tree b992b34f) and the rows.
+
+THE DATA SET: 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57 becomes 87946a4e710b8dd457faaae3e738ef37dc2f3c5774f13075947736c0548b16ee. `src/data/MANIFEST.json` moves. MEASURED by `git diff --numstat -- src/data`: settings.json +25 -0, text.json +2 -0, settings.ts +4 -0, text.ts +2 -0, the two provenance files +44 -0 and +42 -0: additive only, no entry there before changes its shape or kind, no export is renamed. Settings 1,350 (69 from addenda), strings 811 (3 from addenda).
+
+THE ADDENDA OF THIS MERGE, read from the landed main (kit/addenda/039, 040, 041; 040 is the one mended at its line 16):
+- 039, "## The settings": `bar_lift_pose_steps` = 20 (line 11), `bar_lift_ease_steps` = 8 (line 12): two numbers with no unit, read with `settingNumber('bar_lift_pose_steps')` and `settingNumber('bar_lift_ease_steps')` of `src/data/index`. Row 15 of `pipeline/addenda.where.tsv`.
+- 041, "## The settings": `hidden_hazard_marker_share` = 0.33 (line 11), `hidden_hazard_marker_reach_L` = 3.5 L (line 12, the unit in the value: `unitInValue` "L", the number 3.5 by `settingNumber`). Row 16 of the same file. No `sound_` name in any of the three.
+- 040, "## The words": `run.result.damage_total_k` = `{n}K` (line 13), `run.result.damage_total_m` = `{n}M` (line 14), strings of `src/data/text.json`, Room 51/16/1 as the cells write it, source "addendum". Row 3 of `pipeline/addenda-words.where.tsv`. The reader judges no fit (the lead's ruling of 7:14 AM MT).
+
+THE FAULT OF ADDENDUM 040's LINE 16, found before it landed (mailed 7:11 AM MT, mended by the lead at 7:15 AM MT, b63abb2b): MEASURED with `pipeline/lib/wordoverrides.mjs` (`readLengthModel`, `atLongest`, `fitOf`, which is `game-plan/model/check_text.py` line 93): `99.9K` and `99.9M` are strings in capitals by that check (k 0.66), so 51/16, 69/22 and 106/34 each hold 4 characters by the model, and `9,999` (k 0.52) holds at 5. Five characters with the letter need 56 wide at 16, or size 14 at 51 wide. The mended line says so; the fit on real widths is the second screens helper's test.
+
+RED FIRST: on a scratch of trial/t51e at 7:12:42 AM MT (11 failed), and again on the merge of the landed main at 7:32:05 AM MT: `tests/data/bar-lift-and-marker-settings.test.ts` and `tests/data/damage-total-words.test.ts`, 2 files failed, 12 tests failed ("the one row of pipeline/addenda.where.tsv that names addendum 039: expected [] to have a length of 1"); then the three rows, `npm run data`, green.
+
+THE TESTS (no name, word or number of an addendum is typed; each is read from its list, table and rules):
+- `tests/data/bar-lift-and-marker-settings.test.ts`, 7 clauses. 039: the list at the line's writing and the count the addendum says ("Two, both new"); whole counts above nought with no unit, each named by a rule; the addendum's own sentence ("`sim_step_hz` says how many stand in a second: 60 today, so 20 steps ... and 8 steps") against the plan's setting and the list; an ease of more than one step (rule 3). 041: the list; one share above nought and no more than 1 and one length in L whose name ends _L, both in the rule "When it shows."; the reach equal to the fact's start value and no shorter than the farthest paint the fact names (3.155 L, read from the line).
+- `tests/data/damage-total-words.test.ts`, 5 clauses: each row a string of the data from the addendum's file and line, the count the addendum says ("Two rows, new"); one blank and one capital letter with no space, the two letters apart; the longest (the row's own "Longest:") within rule 6's count of characters and the blank within the figures the row says; each key in one rule, and `run.result.damage_dps` (rule 1) a word of the plan; the two counts of characters of line 16 (five with no letter, four with its letter) against the text file's model (its line 30) for each row's Room.
+- `tests/data/addendum-list.ts`: the shared reading of an addendum's list, taken out of `tests/data/level-up-settings.test.ts` (its 6 clauses unchanged and green; the count's word now also reads "both new").
+- `tests/data/addenda-words.test.ts` and `tests/data/addenda-settings.test.ts` hold the new rows as they hold every row, unchanged.
+
+MEASURED on the merge with the rows, nothing beside it on this machine, 7:32 to 7:35 AM MT:
+- `npm run data`: exit 0; node tests 233 passed, 0 failed; settings that differ from the plan plus the overrides: 0.
+- `npm run data:check` 0; `node tools/plan-values.mjs --check` 0; `node src/app/doorways/touch-wordings.mjs --check` 0 ("app-wordings.json is current", K1); `npx tsc --noEmit` 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 75 files, 355 passed, 0 failed, 0 skipped (the red of `tests/data/word-overrides.test.ts` on 60447015 is gone with main).
+- `npm run build`: exit 0; dist/ 3,785 files, 145,593,158 B.
+- Other owners' tests that read the words and the settings, run once to see the new entries harm none: `tests/ui/fit.test.ts`, `tests/ui/fit-measure.test.ts`, `tests/doorways/app-wordings.test.ts`, `tests/sound/plan-budget.test.ts`, `tests/tools`: 32 files, 644 passed, 0 failed, 1 skipped.
+- The whole `npm test`: NOT RUN (the lead's rule of 3:36 AM MT).
+
+ALSO MEASURED this hour, not ordered: trial/t51d 0df73e11 (tree e1da0f32), alone, 7:07 to 7:08 AM MT: data 0 (220 node tests), check 0, plan-values 0, touch 0, tsc 0, 73 files and 343 tests passed.
+
+NOT DONE:
+- `pipeline/DRAWN-OVER-CUT.md` is not made anew on fe55e8f6: it says what it said from ebe45feb (made 6:14 AM MT). UNKNOWN whether a pack moved between ebe45feb and the landing; the file names its tree.
+- No code reads the six new entries yet: the scene builder's two counts (039), the results' binder's two keys (040), and nothing of 041 is built.
+- Older rows, none asked: addendum 022's `censer_smoke_alpha_max_outside_mark` (ruled to wait for R87 and R88), `regular_move_pose_rate_per_s`, lawful lines for 030 to 038.
+
+PICKS: none new.
+
 ## Dec 6, 2026, 6:19 AM MT: T52 ROW, THE SUMS FOR THE REGULARS OF THE FIRST 300 S AND THE COMMON EFFECTS: section (e) of pipeline/DRAWN-OVER-CUT.md; and T51's THIRD HEAD ebe45feb GREEN in my folders (src/data/MANIFEST.json does NOT move)
 
 By the lead's mails of 6:06 and 6:07 AM MT. One commit over fc121744 on agent/data-views. Not a hand-in. The data set stays 7cfd53aeee9ed802663a4eb207a909313a282ccc15b83bdd9a7b20569f296b57.

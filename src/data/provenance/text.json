@@ -12554,6 +12554,48 @@
     ],
     "status": "PROPOSAL (D55)"
   },
+  "run.result.damage_total_k": {
+    "file": "kit/addenda/040-a-weapons-total-written-short.md",
+    "fills": "A weapon's total in the results' list Damage by weapon, from 10,000 up to 999,999, in thousands. Longest: `{n}` `99.9`. The blank holds three figures and at most one full stop, written by rules 2 to 5 of addendum 040; no space stands between the figures and the letter. No full stop at the end",
+    "heading": "## The words",
+    "line": 13,
+    "room": {
+      "lines": 1,
+      "sizePt": 16,
+      "widthPt": 51
+    },
+    "section": [
+      "Addendum 040: a weapon's total is written short from ten thousand up",
+      "The words"
+    ],
+    "source": "addendum",
+    "status": "PROPOSAL (the lead's ruling of Dec 6, 2026, 5:45 AM MT; addendum 040, rule 2)",
+    "where": {
+      "file": "pipeline/addenda-words.where.tsv",
+      "line": 3
+    }
+  },
+  "run.result.damage_total_m": {
+    "file": "kit/addenda/040-a-weapons-total-written-short.md",
+    "fills": "A weapon's total in the results' list Damage by weapon, from 1,000,000 up, in millions. Longest: `{n}` `99.9`. The blank holds three figures and at most one full stop, written by rules 3 to 5 of addendum 040; no space stands between the figures and the letter. No full stop at the end",
+    "heading": "## The words",
+    "line": 14,
+    "room": {
+      "lines": 1,
+      "sizePt": 16,
+      "widthPt": 51
+    },
+    "section": [
+      "Addendum 040: a weapon's total is written short from ten thousand up",
+      "The words"
+    ],
+    "source": "addendum",
+    "status": "PROPOSAL (the lead's ruling of Dec 6, 2026, 5:45 AM MT; addendum 040, rule 3)",
+    "where": {
+      "file": "pipeline/addenda-words.where.tsv",
+      "line": 3
+    }
+  },
   "run.result.first_clear_bonus": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "`first_clear_bonus`, `lord_first_clear_bonus`",
