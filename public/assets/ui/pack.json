@@ -1451,8 +1451,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 273063,
-      "sha256": "984f588a52f945d24c4517ca68fa2d3001df6c0a43d50d5104888c6d9e014628"
+      "bytes": 273050,
+      "sha256": "d222605515a725236b994314fbb290344f90c099e6365382c653c9c5f91c7b36"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -1608,7 +1608,7 @@
       "file": "kit/well.art.chosen.png",
       "bytes": 231712,
       "sha256": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358",
-      "hold": "run"
+      "hold": "menus"
     },
     {
       "file": "kit/well.art.locked.png",

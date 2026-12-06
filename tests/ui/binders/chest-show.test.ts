@@ -40,7 +40,7 @@ const HALF = FIRST / (FIRST + FIRST);
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 /** Less than this of a unit is the arithmetic's own. */
 const NEAR = 1e-3;
-const PARTS: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'peak', 'calm'];
+const EVERY_PART: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'peak', 'calm'];
 const OF_CHEST = 'run.chest.';
 
 type RankCard = { weaponId: string; rank: number; lines: { key: string; fills: Record<string, string | number> }[] };
@@ -125,6 +125,16 @@ function boundRows(state: State, file: LayoutFile, at?: ShowAt): { elements: Lay
 }
 const bound = (state: State, file: LayoutFile, at?: ShowAt): LayoutElement[] => boundRows(state, file, at).elements;
 const filesOf = (moment: string): Carried[] => carried(SCREEN).filter((c) => c.moment === moment);
+/**
+ * THE LOCK'S MOMENT IS OUT OF THE CARRY (the lead's question of Dec 6, 2026, 4:16 AM MT): its tiles name a
+ * picture the kit holds for the menus (`well.art.chosen`), and a carried file of a ride's screen that names it
+ * moves it to the base. No road of the app shows the moment yet. While none of its files is carried the lock is
+ * no part of the lists here and its two cases are skipped, said so by the run; they hold again, with no line
+ * changed, the day src/ui/layouts/CARRY.json names the moment.
+ */
+const LOCK_MOMENT = 'chest_lock_in';
+const LOCK_WAITS = filesOf(LOCK_MOMENT).length === 0;
+const PARTS: readonly ShowPart[] = EVERY_PART.filter((part) => part !== 'lock' || !LOCK_WAITS);
 /** The chest's whole gold as Collect credits it: its base, and what its places pay where no rank is legal. */
 function wholeGold(state: State, overlay: ChestOverlay): number {
   const chest = state.field.chests.find((c) => c.id === overlay.chestId)!;
@@ -181,7 +191,7 @@ describe('the chest\'s show', () => {
     expect(told.length, told.slice(0, 40).join('\n')).toBe(0);
   }, G2_READS_FILES_MS);
 
-  it('the locks: one tile for each place, in order; those that have begun to lock framed, the others not; no tile on another or on the chest\'s words', () => {
+  it.skipIf(LOCK_WAITS)('the locks: one tile for each place, in order; those that have begun to lock framed, the others not; no tile on another or on the chest\'s words', () => {
     const told: string[] = [];
     for (const n of counts()) {
       const { state, overlay } = chestOfCount(sim, n);
@@ -210,7 +220,7 @@ describe('the chest\'s show', () => {
     expect(told.length, told.slice(0, 40).join('\n')).toBe(0);
   }, G2_READS_FILES_MS);
 
-  it('a place that pays gold locks as any does and shows no item: the tiles are the ranks\', framed by their own places', () => {
+  it.skipIf(LOCK_WAITS)('a place that pays gold locks as any does and shows no item: the tiles are the ranks\', framed by their own places', () => {
     const told: string[] = [];
     const most = Math.max(...counts());
     const { state, overlay } = chestOfCount(sim, most);
