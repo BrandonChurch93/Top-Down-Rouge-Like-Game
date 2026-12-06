@@ -1,5 +1,56 @@
 # effects_painter: report (newest on top)
 
+## Q7 LEVEL UP: THE PAINT OF THE MOMENT, NINE SHEETS (SHEETS FIRST, NOTHING CUT INTO THE GAME), STILLS OF MAIN bb9f84f1
+
+Written 11:52 PM MT, Dec 5. Start 2:32 AM MT, Dec 3; 4160 working minutes at this writing. Takes: 35 made, none new (no picture model was used for these sheets). Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE ROW (the lead's mail of 10:55 PM MT, addendum 037 at origin lead/addenda-037 = 4e0866a547e811cc0d669a68be8fac2ce72d6033): the paint of the moment, (a) the slow rays behind the heading, (b) the sparks, at most 40 alive, (c) the gold ring that runs out from the knight in 0.35 s, (d) the one sweep of light across the letters, (e) the pulse of the newest pip, (f) the one gold pulse of the XP bar; the entrance at 0.12, 0.30, 0.48, 0.64 and 0.80 s, the choice at 0.15, 0.30 and 0.40 s; the palest and the darkest floor of land 1; computer and upright phone at 100 percent; the calm forms on the same sheet.
+
+WHAT I RAN: `node assets-src/fx-levelup/stills.mjs` in the worktree of main bb9f84f1 (built there earlier; no new tree: 1.1 GB free on the disk) for the stills; `DK_MAIN=bb9f84f1 python3 -u assets-src/fx-levelup/sheet.py` for the sheets (EXIT 0). NOT RUN for this: npm test, tsc, build; no file the game loads moved, so there is no rev and no whole run. The stills are of main bb9f84f1, not of 054cb0ea (the 9:28 PM main or later is asked of a sheet that shows a body: these show the knight and foes under the paint, from the older main, and the names say so).
+
+THE SHEETS (assets-src/fx-levelup/proof/, each under 3,000,000 B; the largest 2,962,107 B):
+- computer, pale ground: heading (1620x2002); ring, bar, pips, choice (1620x3164).
+- computer, dark ground: heading (1620x2002); ring, bar, pips, choice (1620x3165).
+- upright phone, pale ground: heading (1774x2298); ring, bar, pips, choice (1914x3376).
+- upright phone, dark ground: heading (1774x2298); ring, bar, pips, choice (1914x3376).
+- the whole window scaled, both windows (2966x1443): where the paint lies; no look is judged on it.
+- level-up-measures.json: every figure below, by window and ground.
+
+MINE on the sheets: rays, sparks, ring, sweep, pip's pulse, XP bar's pulse. STAND-INS, not mine: the words, the plate, the pill, the cards, the pips, the tools, the dim, the strip's centre fading.
+
+MEASURED (by the script, on the stills it drew; a figure of my own script, held by no test of the repo):
+- Every pair of stills set side by side differs: least pixels differing, heading 36,100 (computer) and 18,006 (upright phone); ring, bar, pips and choice 11,210 and 11,320 (computer pale, dark), 10,410 and 11,190 (phone pale, dark).
+- The ring, read back from the drawn still: radius 202 px of 202.7 wanted at 0.12 s and 318 of 318.3 at 0.30 s (computer); 221 of 221.3 and 347 of 347.4 (upright phone). Its middle stands at most 0.7 px from the knight's ground point (0 wanted).
+- The XP bar as drawn minus the layout's box: 0, 0, 0, 0 px. The heading's middle minus the window's middle: 0.5 px (computer), -0.5 px (phone).
+- Sparks: 60 dealt, 48 born (a spark that would pass the cap is not born), most alive 40 of 40 allowed, sampled 60 times a second; alive at 0.12, 0.30, 0.48, 0.64, 0.80 s: 2, 20, 39, 22, 0; the last dies at 0.78 s.
+- Reduce Motion: 0 pixels of the heading's crop differ between 0.40 and 0.80 s (the rays stand). The choice: 0 pixels of the window left of the paint at 0.40 s.
+- THE LIGHT RULE: the paint moves at most 5.63 % and 5.68 % of the window (computer pale, dark) and 4.30 % and 4.33 % (phone) in any state shown (a channel moved by more than 8 of 255); the most is the steady form at 0.48 s, the full form's most is 5.09 % and 5.14 % (computer, the bar's pulse with the ring at 0.06 s) and 3.23 % and 3.26 % (phone). It raises 0 pixels past its palest gold (234, 211, 169): never white. Its nearest colour stands 112.7 of RGB distance from a danger colour (addendum line 117).
+
+THE GROUND, a finding: land 1 has ONE floor (`floor-la1`). "Palest" and "darkest" here are the palest and the darkest level-up moments of the la1-1 ride by the mean light of the drawn field under the paint: computer 132.4 (under the heading) and 128.0 (under the ring) against 118.6 and 123.3; upright phone 126.2 and 127.9 against 109.0 and 124.7, of 255. They differ little; the dark ones are the crowded ones.
+
+THE KNIGHT'S PLACE IN THE RING: the ring is centred on the rules' ground point under the horse; his red cloth, as drawn, stands from that point +29, -70 px (computer pale), -31, -68 (computer dark), -40, -87 (phone pale), -39, -77 (phone dark).
+
+MY OWN FAULTS (by the kinds of kit/FAULTS.md; no picture gets a number; the full lists stand at each sheet's foot and in assets-src/fx-levelup/faults/):
+- Flat or plastic material: the rays are one fan of soft wedges in one gold; the sparks one four-point star; the ring one even line that reads as a drawn circle more than light on the ground.
+- Parts pass through each other: the ring, drawn by the app over the field, lies over the knight, the foes and the pickups alike.
+- One thing reads as another: at 0.12 s of the entrance and 0.30 s of the choice the stand-in words and the strip's clock stand in each other (not my paint); the steady highlight and the steady rim of the calm forms are hard to tell from the plain words and the bar's own frame; the knight rides in the ring's upper half.
+- Empty or unfinished area, visible seam or edge: on the computer the heading stands against the window's top and the fan is cut to its lower half; on the phone the lit build rows cut the fan's upper left.
+- Flicker or pop, motion that stutters or floats: NOT JUDGED, stills show neither. Does not match the approved picture: no picture of this screen is approved.
+- On the phone's dark ground the field's own dimmed danger mark lies under the plate and the rays; the paint holds none of that colour.
+
+PICKS: 30, all in the `LOOK` table of assets-src/fx-levelup/sheet.py (lines 36 to 67), each with its line; none is a setting of the game.
+
+QUESTIONS, each with my pick (I build on the pick unless the lead says no):
+1. Palest and darkest floor, with one floor in land 1: the palest and darkest level-up moments of the ride. Pick: stands.
+2. The order: plate under the rays, then rays, sparks, words. Pick: so; the gold reads alike on both grounds.
+3. The ring's middle: the rules' ground point, no new door of the scene. Pick: so; lifted by the knight's height if Brandon faults it.
+4. The calm forms where the mail is silent: under Reduce Motion no sweep (it moves) and the XP bar's pulse stays; under Flashing reduced the ring, the rays and the sparks stay. Pick: so.
+5. The sweep runs once from the middle of the heading's time for level_up_heading_s; the pip breathes once in 1.2 s and stops at the choice. Pick: so.
+6. The clock and the words crossing at 0.12 s: the strip's owner's. Pick: the strip's centre is gone before the words begin.
+7. The XP bar and the build rows are shown lit while the rest of the strip dims: a stand-in's guess. Pick: so until the kit builder's forms stand.
+
+NOT DONE: nothing cut into the game; no film (motion not shown); the sideways phone and the iPad (not asked); the kit builder's forms (stand-ins here); the Great Barrel clip of T50 (waits on a tree with the scene's keg items); the pennant's cloth sheet of T51.
+
 ## THE ZOOM ROW: WHICH PICTURES ARE DRAWN LARGER THAN THEY ARE CUT AT A CLOSER START (READ AND MEASURED ONLY, NOTHING BUILT), ON MAIN bb9f84f1; AND THE MERGE OF MAIN 054cb0ea, 32180ba44bb89325acb24275a01b5ab1ad21dcb0 (written 11:19 PM MT, Dec 5, clock read)
 
 Start 2:32 AM MT, Dec 3; 4127 working minutes at this writing. Takes: 35 made, none new. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -56,12 +56,13 @@ LOOK = {
     'sweep_light': 0.95,       # its strongest share of pale gold over the letters
     'steady_light': 0.40,      # the steady highlight on the letters' upper part where no sweep runs
     'pip_period_s': 1.2,       # one breath of the newest pip
-    'pip_halo': (0.55, 0.95),  # the halo's soft radius at its low and its high, in sizes of the pip
+    'pip_halo': (0.50, 0.78),  # the halo's soft radius at its low and its high, in sizes of the pip
     'pip_light': (0.18, 0.62), # the halo's share of gold at its low and its high
     'pip_steady': 0.5,         # where between low and high the steady highlight stands
-    'xp_light': 0.62,          # the XP bar's pulse, strongest share of gold over the bar
+    'xp_light': 0.80,          # the XP bar's pulse, strongest share of gold on the bar's rim
+    'xp_fill': 0.18,           # how much of it lies on the bar's fill, as a share of the rim's
     'xp_glow_pt': 2.0,         # the soft edge of light outside the bar, in points
-    'xp_steady': 0.24,         # the steady highlight of the bar where no pulse runs
+    'xp_steady': 0.55,         # the steady highlight of the bar where no pulse runs
     'peak_share': 0.6,         # STAND-IN (the apps builder's easing): the heading is at its largest at this share of its time
 }
 MOVED = 8  # a pixel counts as lit by the paint where a channel moved by more than this of 255
@@ -558,18 +559,21 @@ def draw_cards(img, g, m, paint):
 
 
 def draw_xp(img, g, m):
+    """The bar's one gold pulse: light on the bar's RIM and just outside it; its fill keeps its own colour."""
     x, y, w, h = [int(v) for v in g.xp]
-    if m['xp'] is not None:
-        s = math.sin(math.pi * m['xp'])
-        pad = int(2.2 * LOOK['xp_glow_pt'] * g.p)
-        yy, xx = np.mgrid[0:h + 2 * pad, 0:w + 2 * pad].astype(np.float32)
-        dx = np.maximum(np.abs(xx + 0.5 - (w / 2 + pad)) - w / 2, 0)
-        dy = np.maximum(np.abs(yy + 0.5 - (h / 2 + pad)) - h / 2, 0)
-        d = np.hypot(dx, dy)
-        a = np.where(d <= 0, LOOK['xp_light'], 0.5 * LOOK['xp_light'] * np.exp(-(d / (LOOK['xp_glow_pt'] * g.p)) ** 2)) * s
-        over(img, x - pad, y - pad, mix(GOLD, BONE, 0.5), a.astype(np.float32))
-    elif m['xp_steady'] > 0:
-        over(img, x, y, mix(GOLD, BONE, 0.5), np.full((h, w), LOOK['xp_steady'] * m['xp_steady'], np.float32))
+    s = math.sin(math.pi * m['xp']) if m['xp'] is not None else 0.0
+    steady = m['xp_steady'] if m['xp'] is None else 0.0
+    if s <= 0 and steady <= 0:
+        return
+    glow = LOOK['xp_glow_pt'] * g.p
+    pad = int(2.2 * glow)
+    yy, xx = np.mgrid[0:h + 2 * pad, 0:w + 2 * pad].astype(np.float32)
+    ex, ey = np.abs(xx + 0.5 - (w / 2 + pad)) - w / 2, np.abs(yy + 0.5 - (h / 2 + pad)) - h / 2
+    out = np.hypot(np.maximum(ex, 0), np.maximum(ey, 0))                 # how far outside the bar
+    inn = -np.maximum(ex, ey)                                            # how far inside its rim
+    rim = np.where(out > 0, np.exp(-(out / glow) ** 2), LOOK['xp_fill'] + (1 - LOOK['xp_fill']) * np.exp(-(inn / (0.6 * glow)) ** 2))
+    a = rim * (LOOK['xp_light'] * s + LOOK['xp_steady'] * steady * (out <= 0))
+    over(img, x - pad, y - pad, mix(GOLD, BONE, 0.5), a.astype(np.float32))
 
 
 ALL = frozenset(('ring', 'rays', 'sparks', 'sweep', 'pip', 'xp'))
@@ -612,7 +616,7 @@ def heading_box(g):
 
 def ring_box(g, t):
     u = t / S['level_up_ring_s']
-    r = g.r0 + (g.R - g.r0) * (1 - (1 - u) ** 2) + 36
+    r = g.r0 + (g.R - g.r0) * (1 - (1 - u) ** 2) + 22
     return (int(g.knight[0] - r), int(g.knight[1] - r), int(g.knight[0] + r), int(g.knight[1] + r))
 
 
@@ -629,6 +633,13 @@ def pip_box(g):
 
 def crop(a, b):
     return a[b[1]:b[3], b[0]:b[2]]
+
+
+def under(a):
+    out = np.zeros((a.shape[0] * 3, a.shape[1] + 8, 3), np.uint8)
+    out[:] = BG
+    out[:a.shape[0], :a.shape[1]] = a
+    return out
 
 
 def times3(a, k=3):
@@ -724,9 +735,12 @@ def differ(pics, where):
 
 
 def lit_share(g, a, b):
-    moved = np.any(np.abs(a.astype(np.int16) - b.astype(np.int16)) > MOVED, axis=2)
-    palest = int(a[moved].min(axis=1).max()) if moved.any() else 0
-    return float(moved.mean()), palest
+    """Of one still against the same with no paint: the share of the window the paint moved, and the pixels where it
+    RAISED a channel past its own palest gold (0 wanted: never white)."""
+    A, B = a.astype(np.int16), b.astype(np.int16)
+    moved = np.any(np.abs(A - B) > MOVED, axis=2)
+    past = int(np.any((A > B) & (A > np.ceil(BONE)[None, None, :] + 1), axis=2).sum())
+    return float(moved.mean()), past
 
 
 def read_ring(g, t):
@@ -802,11 +816,11 @@ def main():
             def state(phase, t, form='full'):
                 a, m = compose(g, phase, t, form)
                 b, _ = compose(g, phase, t, form, paint=frozenset())
-                sh, palest = lit_share(g, a, b)
-                shares[f'{phase} {form} {cap_t(t)}'] = {'share_of_window_lit_percent': round(100 * sh, 2), 'palest_lit_pixel_least_channel': palest}
+                sh, past = lit_share(g, a, b)
+                shares[f'{phase} {form} {cap_t(t)}'] = {'share_of_window_lit_percent': round(100 * sh, 2), 'pixels_raised_past_the_palest_gold': past}
                 return a, m, sh
 
-            says = {0.12: 'the ring half way out, the XP pulse just over, the words begin to drop', 0.30: 'the ring near its end, the words near their largest, the sweep enters',
+            says = {0.12: 'the ring half way out, the XP pulse just over, the words begin to drop', 0.30: 'the ring near its end, the words near their largest (the sweep has begun at the left edge and does not show yet)',
                     0.48: 'the words at rest, the sweep on the middle letters, the sparks at their most', 0.64: 'the sweep leaves, the last sparks, the first card has landed',
                     0.80: 'the gate opens: the rays turn slowly and nothing else moves but the pips'}
             ent = []
@@ -825,6 +839,7 @@ def main():
                     f'the {floor} ground of the two picked: mean light of the drawn field {M["floor_under_heading"]} under the heading and {M["floor_under_ring"]} under the ring, of 255. Land 1 has ONE floor; the two differ little (see the report).',
                     'MINE (shown for the look): the rays, the sparks, the ring, the sweep, the pip\'s pulse, the XP bar\'s pulse. STAND-INS, not mine: the words, the plate, the pill, the cards, the pips, the tools, the dim, the strip\'s centre fading. '
                     f'Times and shares by name from addendum 037 ({ADD_FROM.split(" = ")[-1][:12]}); the layout from its line {g.lay["line"]}; seed {SEED}. Nothing is cut into the game.',
+                    'THE LIGHT RULE, MEASURED on the stills of this window and ground (each against the same still with no paint): @LIGHT@',
                     LINE]
 
             def faults(part):
@@ -834,24 +849,25 @@ def main():
             stem = f'Dusk Knight - LEVEL UP paint - {SAYS[window]} - {floor} ground - %s - main {MAIN}'
             rows = [('THE ENTRANCE: the rays, the sparks, the sweep (full form)', ent[0:2]), ('', ent[2:4]), ('', ent[4:5] + calm[0:1]), ('THE CALM FORMS (the first stands beside 0.80 s above)', calm[1:3])]
             M['side_by_side_least_pixels_differing'] = {'heading': min(differ(ent, key), differ(calm, key), differ([ent[4], calm[0]], key), differ([ent[2], calm[2]], key))}
-            made.append(save(build_sheet(f'LEVEL UP, THE PAINT OF THE MOMENT: THE HEADING. {SAYS[window]}, {floor} ground.', head, rows, faults('heading')), stem % 'heading'))
+            pending = [(rows, f'LEVEL UP, THE PAINT OF THE MOMENT: THE HEADING. {SAYS[window]}, {floor} ground.', 'heading', 'heading')]
 
             # the ring, the XP bar, the pips, the choice
-            ring = [(f'{cap_t(t)}: radius read back from the still {r["radius_px"]} px (wanted {r["wanted_px"]}); its middle {r["middle_off_px"][0]:+.1f}, {r["middle_off_px"][1]:+.1f} px from the knight\'s ground point (0 wanted).', crop(frames[t], ring_box(g, t)))
+            cloth = '' if red is None else f'; his red cloth, as drawn, stands {red[0]:+.0f}, {red[1]:+.0f} px from that point: the ring is centred on the ground under the horse'
+            ring = [(f'{cap_t(t)}: radius read back from the still {r["radius_px"]} px (wanted {r["wanted_px"]}); its middle {r["middle_off_px"][0]:+.1f}, {r["middle_off_px"][1]:+.1f} px from the knight\'s ground point (0 wanted){cloth}.', crop(frames[t], ring_box(g, t)))
                     for t, r in zip(ENTRANCE[:2], M['ring'])]
             xb = xp_box(g)
             x0, _, _ = state('in', 0.0)
             x1, _, shx = state('in', S['level_up_xp_pulse_s'] / 2)
             x3, _, _ = state('in', S['level_up_xp_pulse_s'] / 2, 'steady')
             xp = [('0.00 s: the bar as built (its left part).', crop(x0, xb)), (f'{cap_t(S["level_up_xp_pulse_s"] / 2)}: the pulse at its height (a moment of mine between the lead\'s; at 0.12 s it is over). Lit {100 * shx:.2f} % of the window, with the ring.', crop(x1, xb)),
-                  ('FLASHING REDUCED OR OFF: no pulse, a steady gold wash while the hand stands.', crop(x3, xb))]
+                  ('FLASHING REDUCED OR OFF: no pulse, a steady gold rim while the hand stands.', crop(x3, xb))]
             pb = pip_box(g)
             T = LOOK['pip_period_s']
             p_lo, _, _ = state('in', T)
             p_hi, _, _ = state('in', 1.5 * T)
             p_rm, _, _ = state('in', 1.5 * T, 'calm')
             p_fl, _, _ = state('in', 1.5 * T, 'steady')
-            pips = [(c, np.concatenate([np.pad(crop(a, pb), ((0, 2 * (pb[3] - pb[1])), (0, 8), (0, 0))), times3(crop(a, pb))], axis=1)) for c, a in (
+            pips = [(c, np.concatenate([under(crop(a, pb)), times3(crop(a, pb))], axis=1)) for c, a in (
                 (f'0.80 s (left at 100 percent, right 3 times, nearest)', frames[0.80]), (f'at rest, the low of the breath ({T:.1f} s a breath)', p_lo), ('at rest, the high of the breath', p_hi),
                 ('REDUCE MOTION: its own state, no pulse', p_rm), ('FLASHING REDUCED OR OFF: a steady highlight', p_fl))]
             cho = []
@@ -861,11 +877,18 @@ def main():
                         0.40: f'the ride goes on: {M["pixels_left_at_choice_end"]} pixels of the whole window differ from the still as built'}[t]
                 cho.append((f'THE CHOICE, {cap_t(t)}: {what}. Lit {100 * sh:.2f} %.', crop(a, hb)))
             rows = [('THE RING from the knight, over the field, under the cards (full form; under Reduce Motion no ring runs)', ring), ('THE XP BAR\'S ONE GOLD PULSE', xp[0:2]), ('', xp[2:3]),
-                    ('THE NEWEST PIP of the middle stand-in card (the third of five)', pips[0:3]), ('', pips[3:5]), ('THE CHOICE (the middle card chosen): nothing new is lit', cho[0:2]), ('', cho[2:3])]
+                    ('THE NEWEST PIP of the middle stand-in card (the third of five)', pips[0:2]), ('', pips[2:4]), ('', pips[4:5]), ('THE CHOICE (the middle card chosen): nothing new is lit', cho[0:2]), ('', cho[2:3])]
             M['side_by_side_least_pixels_differing']['ring_xp_pips_choice'] = min(differ(xp, key), differ(pips, key), differ(cho, key))
             M['lit'] = shares
             M['most_lit_percent'] = max(v['share_of_window_lit_percent'] for v in shares.values())
-            M['palest_lit_least_channel'] = max(v['palest_lit_pixel_least_channel'] for v in shares.values())
+            M['pixels_raised_past_the_palest_gold'] = sum(v['pixels_raised_past_the_palest_gold'] for v in shares.values())
+            if M['pixels_raised_past_the_palest_gold']:
+                die('the paint raised a pixel past its palest gold')
+            light = (f'the paint moves at most {M["most_lit_percent"]:.2f} % of the window in any state shown (a channel moved by more than {MOVED} of 255; the most is the steady rim of the XP bar or the bar\'s pulse with the ring); '
+                     f'it raises {M["pixels_raised_past_the_palest_gold"]} pixels past its palest gold ({", ".join(str(round(float(v))) for v in BONE)}; 0 wanted: never white); its nearest colour stands {danger:.1f} of RGB distance from a danger colour (addendum line {DANGER_LINE}).')
+            head = [h.replace('@LIGHT@', light) for h in head]
+            for sheet_rows, title, part, name in pending:
+                made.append(save(build_sheet(title, head, sheet_rows, faults(part)), stem % name))
             made.append(save(build_sheet(f'LEVEL UP, THE PAINT OF THE MOMENT: THE RING, THE XP BAR, THE PIPS, THE CHOICE. {SAYS[window]}, {floor} ground.', head, rows, faults('ring')), stem % 'ring, bar, pips, choice'))
             k = 0.375 if window == 'wide' else 0.25
             for t in (0.30, 0.80):
