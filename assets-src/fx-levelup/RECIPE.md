@@ -98,3 +98,36 @@ Nothing here is a take: no picture was generated. The paint is drawn by the game
 
 The bottom row of each page is the FIRST BUILD (the same asks, made before the sweep had a colour of its own and with a
 white cut of the letters as the mask); its stills are not kept in the repo.
+
+## The films of the built show and their page (Dec 6, 2026; the lead's ruling of 11:42 AM MT: "then the film")
+
+Films are not committed (the lead's rule). What is committed is `film_check.py`, the two pages of `proof/` named
+"Level Up moment, eight steps of each film", `proof/film-measures.json` and `faults/film.txt`.
+
+1. The page's folder and the schedule's shares as for the sweep's sheet (steps 1 to 4 above).
+2. The asks: `DK_STEP=asks python3 assets-src/fx-levelup/film_check.py` writes `out/work/lu_film/<window>.asks.json`:
+   the stills the measures are read from (the whole show with and without the paint, the ring alone, the sparks alone,
+   each cut to a box) and three films a window (moving; Flashing off; Reduce Motion), each the entrance at true speed
+   and then every step four times.
+3. A window: `node src/world/effects/dev/levelup-still.mjs --window <window> --page out/work/lu_page --shares
+   out/work/lu_page/shares.json --out out/work/lu_film/<window> --asks out/work/lu_film/<window>.asks.json`. The
+   film's pictures go straight to ffmpeg (libx264, 60 a second); a window of an odd side gets one black column or row
+   more (the upright phone's films are 1180 wide), said in `facts.json`.
+4. The measures: `DK_STEP=measure DK_WIN=<window> python3 assets-src/fx-levelup/film_check.py`. It dies if a still
+   without the paint differs between Flashing on and off, if a tile that claims paint equals its still without it, if
+   the moving tile equals a calm one on the ring's step, or if on a measured step the paint adds more brightness to a
+   pixel off the words than the words' brightest pixel has, or if a pixel a spark lit stands brighter than that pixel or
+   darker than without the sparks. Everything else it writes is MEASURED and gated by nothing.
+5. The page: `DK_MAIN=7e5612b0 DK_PARTS=bf1a49a1 DK_OUT=assets-src/fx-levelup/proof python3
+   assets-src/fx-levelup/film_check.py`. The faults were written after the pages and cuts of the stills at 100 percent
+   were looked at; no film was watched at speed by its maker.
+
+Two runs of the films came before these and none of their films was sent. In the first (the sparks added light, their
+strongest corner 0.9) step 4 died on the computer: the paint added 212 of 255 where sparks cross, the words' brightest
+pixel being 181. In the second (the corner 0.6) it died on the upright phone at 189, and on the computer the picture
+where sparks cross stood at 255, 235, 125. The cure was not the corner: the sparks are drawn as the lighter of the two
+(`blendMode` `max` in `src/app/level-up-show.ts`), red first, the corner back at 0.9; step 4 now also dies if a pixel a
+spark lit is brighter than the words' brightest pixel or darker than without the sparks.
+
+In step 4 the pixel "the paint adds most to" is read with every part drawn; the sparks' own gate is read on the stills of
+the sparks alone.
