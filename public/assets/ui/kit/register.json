@@ -996,8 +996,8 @@
       ],
       "status": "not approved",
       "face_inset": [
-        20,
-        14
+        26,
+        17
       ],
       "words_tall": 2,
       "rim": "kit/bar.escape.track.rim.png",

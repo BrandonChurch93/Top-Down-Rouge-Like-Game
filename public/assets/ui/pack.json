@@ -389,20 +389,20 @@
     },
     {
       "file": "kit/bar.escape.track.png",
-      "bytes": 86977,
-      "sha256": "7503236a8aeef024d401a33243a071d0876ef89fd2179f6238f5144a7eb76d0a",
+      "bytes": 140275,
+      "sha256": "54f9423e33971283831c948f478a0bf2f98095aad09ffeeaae9bb4eb82012390",
       "hold": "run"
     },
     {
       "file": "kit/bar.escape.track.rim.png",
-      "bytes": 45316,
-      "sha256": "d5a295e98dbbc145d01b11e8c91574d869cfbd1131ae9736888203b1924d120c",
+      "bytes": 68859,
+      "sha256": "37452a83664fe64d3bd5b0670ac752d1aae360d5b95762a174449556caec9c67",
       "hold": "run"
     },
     {
       "file": "kit/bar.escape.track.well.under.png",
-      "bytes": 400,
-      "sha256": "afa2e7454b88b83efc7fdf1102b5fdc141f37bba606ac35d1a79c82142d299a8",
+      "bytes": 570,
+      "sha256": "0d9d44c27038cde47b8203217dcb2125e1edaf2d516b826c1e654d2597b80ef4",
       "hold": "run"
     },
     {
@@ -1457,8 +1457,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 283382,
-      "sha256": "1fb4734faf4640fdd5a585cfc9d2752a70b36dacdfe413a924d2c284f766bf59"
+      "bytes": 283385,
+      "sha256": "1d61e0bef787fae9ff5212973971d209b527b4eaf522b118c15578976d4924a6"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -1936,8 +1936,8 @@
       "sheet": 30,
       "x": 0,
       "y": 0,
-      "w": 1271,
-      "h": 80,
+      "w": 1651,
+      "h": 104,
       "from": [
         "assets-src/ui-kit/original/takes/bar_escape_track_t1.png",
         "assets-src/ui-kit/original/redraw/bar.escape.track.track.png"
@@ -1947,8 +1947,8 @@
       "sheet": 31,
       "x": 0,
       "y": 0,
-      "w": 1271,
-      "h": 80,
+      "w": 1651,
+      "h": 104,
       "from": [
         "assets-src/ui-kit/original/takes/bar_escape_track_t1.png",
         "assets-src/ui-kit/original/redraw/bar.escape.track.track.png"
@@ -1958,8 +1958,8 @@
       "sheet": 32,
       "x": 0,
       "y": 0,
-      "w": 222,
-      "h": 80,
+      "w": 286,
+      "h": 104,
       "from": [
         "assets-src/ui-kit/original/takes/bar_escape_track_t1.png",
         "assets-src/ui-kit/original/redraw/bar.escape.track.track.png"
