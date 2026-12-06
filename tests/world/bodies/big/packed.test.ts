@@ -72,10 +72,11 @@ describe('the big bodies the game names and the packs on disk', () => {
   });
 
   // A further picture the pack lacks is no reason to wait and no hole at play: the painter lays the first picture
-  // in its place (stronger.test.ts holds that to a book without the further frames). The row is a debt with an
-  // end: it names frames the part holds, and it leaves FURTHER when the pack holds them.
-  it('holds in FURTHER only lines whose part holds such frames, none that waits, and none whose pack on disk holds them all', () => {
-    const paid: string[] = [];
+  // in its place (stronger.test.ts holds that to a book without the further frames). The row names frames the
+  // part holds. A PACK THAT HOLDS THEM IS NO FAULT HERE (Dec 5, 2026: a list that fails the moment the sheets'
+  // builder packs the frames turns the round red on the pack, as WAITING did in T49): the row then says nothing
+  // and leaves at leisure; with or without it the painter lays what the book holds.
+  it('holds in FURTHER only lines whose part holds such frames and none that waits; a pack that holds them is no fault', () => {
     for (const f of FURTHER) {
       const line = LINES.find((l) => l.look === f.look && l.form === f.form);
       expect(line, f.look).toBeDefined();
@@ -83,10 +84,10 @@ describe('the big bodies the game names and the packs on disk', () => {
       const later = furtherOf(f.look, f.form);
       expect(later.length, `${f.look}: frames of a further picture in its part`).toBeGreaterThan(0);
       expect(later.length, `${f.look}: its first picture's frames`).toBeLessThan(partFrames(partOf(f.look, f.form)!).length);
-      const frames = framesOf(line!.pack);
-      if (frames && later.every((name) => frames.has(name))) paid.push(`${f.look} (${f.form}) stands in FURTHER, and pack ${line!.pack} holds every frame of its further picture`);
+      // every frame of the further picture is a frame of the part (the pack is asked for none of them above)
+      const whole = new Set(partFrames(partOf(f.look, f.form)!));
+      for (const name of later) expect(whole.has(name), name).toBe(true);
     }
-    expect(paid).toEqual([]);
   });
 
   it('holds in WAITING only lines of a pack on the game\'s list', () => {

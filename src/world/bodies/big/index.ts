@@ -197,9 +197,9 @@ export interface FurtherFrames { readonly look: string; readonly form: string; r
  * (./layered.ts, strongerLaid; ./painter.ts with ./big.ts, BigPose.plain; ./standard.ts; the contract: "A
  * painter that has no further picture of a body draws its first"), so the body is seen at play with the pack
  * as it stands, in its first picture.
- * tests/world/bodies/big/packed.test.ts asks of the pack every OTHER frame of the part, holds the painter to
- * that fallback, and fails where a row stands here whose pack holds the further frames: a row leaves this list
- * in the rev that follows the pack that holds them.
+ * tests/world/bodies/big/packed.test.ts asks of the pack every OTHER frame of the part and holds the painter
+ * to that fallback. A pack that holds the further frames is no fault of a row here (a list that fails on the
+ * pack turns a round red, as WAITING did in T49): the row then says nothing and leaves at leisure.
  */
 /** A frame's key: its name without the word of a baked edge before it (the painters ask `edge-<key>` beside `<key>`). */
 const EDGE_WORD = 'edge-';
