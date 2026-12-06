@@ -4,6 +4,83 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 59: THE DEAD FUSE'S SPARK, CURE 2 BUILT: LOZENGES ON A STAR HALF AS LARGE, EACH STAR TURNED BY ITS PLACE (Dec 6, 2026; written 10:22 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's ruling of 9:58 AM MT after his look at the sheet of MARKS
+57 (the computer, the darkest floor, the upper half; NOT looked at: the phones, the palest floor, the lower
+half): "CURE 2 (the lozenges, the star half as large): YES, red first, T53. A spark under a danger wash stays
+UNDER it, tinted. Each star turned by its place ONLY if the plan's line (ENEMIES-behaviours.md l.303) names
+no bearing; if it names one, leave it."
+
+- THE PLAN'S LINE NAMES NO BEARING (game-plan/ENEMIES-behaviours.md l.303, read: "Show a neutral broken spark
+  at the death point ... Chain links show a growing neutral spark during their 0.10 s delay"): so each star
+  is turned by its place.
+- RED 6ad751725fa59eb6ea82dbc8da656907e6160c52: tests/world/marks/looks.test.ts: six clauses red (each ray
+  two triangles base to base, pointed at both ends, on the star's bearings, long and short by turns; the
+  star within half the footprint's radius; the pale a lozenge within the dark; where the sink says a device
+  pixel the two triangles lie over each other and the points stand; the star's bearing is of its place, one
+  through the tell and the strike, and a heap of seven stands on more than half as many bearings; the family's
+  clause of shapes). The clause of the bare floor about the centre asks of a spark the share its rays begin
+  at (SPARK.from) where it asked a quarter of the radius: the cure is "drawn in to the death point".
+- GREEN 9341eb843851ec8878497703eeef5632c2ec2859: src/world/marks/paint.ts (`cueLozenge`: two triangles, the
+  one that points out first, each base a lap beyond the lozenge's middle on its own sides' lines so that no
+  bare line lies across it, the pale one a dark edge within on every side; the star's turn by
+  `grain(card, 0)` of trail.ts, a share of the two rays' turn after which a star is itself again);
+  src/world/marks/numbers.ts (SPARK: from 0.12, long 0.42, short 0.28 of the radius, where they were 0.3,
+  0.8, 0.55; `broad` 1.3 of the cue's line: the sheet's shares of dev/spark-hand.ts, the cure `small`).
+  ONE CLAUSE OF THE RED WAS REWRITTEN IN THE GREEN, and I say so: "no ray touches another" counted the pairs
+  of triangles that touch and expected one a ray; the two triangles of one ray share a base, which the
+  test's measure sees or not by a hair of rounding (6 of 8), so the clause now asks each two RAYS apart.
+- WHY TRIANGLES AND NOT THE SCENE'S `diamond`: the cut (hole.ts, cut) knows a box and a triangle; a shape it
+  does not know is laid whole behind a wall. The spark is clipped at solid terrain as before.
+- PICKS (each the sheet's, on which the lead ruled): the star's shares 0.12, 0.42, 0.28 and the lozenge's
+  breadth 1.3 of the cue's line (ENEMIES-behaviours.md l.303 names no size of the spark; numbers.ts, PICK 21
+  amended); the turn a share of 90 degrees by the place's own number (the same line names no bearing).
+- UNDER A DANGER WASH: nothing to build. STATED, read from the scene's code and held by no test of mine:
+  src/scenes/level/model.ts l.289 and l.2867 lay every mark of the look `neutral` under the others. On my
+  page the ring is laid after the pops by hand; the sheet's two "washed" cells show that order.
+
+THE FOUR SHEETS (software drawing, SwiftShader, browser 159.0.8154.6; the darkest floor of MARKS 57; the
+pops HAND-SET by the rules' call, the game's own painter and no cure by hand; before = the marks' source at
+6ad75172, after = at 9341eb84; assets-src/marks/proof/):
+- Dusk Knight - Dead Fuse neutral spark built before and after cure 2, a link and the heap, the darkest floor, computer - 1586x2016.png (1,714,708 B)
+- ... the heap under a danger ring, the darkest floor, computer - 1556x888.png (1,009,788 B)
+- ... a link and the heap, the darkest floor, upright phone - 1888x2378.png (2,283,105 B)
+- ... the heap under a danger ring, the darkest floor, upright phone - 1864x1042.png (1,341,852 B)
+The tool dev/spark-wired-sheet.py REFUSES a sheet where two of its cells are one picture or a cell is the
+bare floor (dev/differ.py, refuse_equal): MEASURED by running it, 34 pairs of cells differ in each window,
+none equal. It ends where a line of words would be cut by the sheet's edge (my first two sheets had cut
+lines; made anew). Its counts on the stills (STATED until a test holds them): the box of the px the link's
+last tick changed: computer, before 230 x 230 px = 1.60 of the pop's radius, after 118 x 118 px = 0.82;
+upright phone, before 277 x 278 px = 1.60, after 144 x 142 px = 0.83 x 0.82.
+NOT ON THE SHEETS: the palest floor; a spark cut by a wall; the elite's radius (1.80 L); the whole phone's
+window (the cells are boxes about the pop at true size).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, the kinds of rule 40; no picture gets a number), my own look:
+- One thing reads as another: a small bright star of eight may read as a sparkle of something to pick up
+  (the lead's own word on the sheet: "small sparkles standing apart").
+- Empty or unfinished area: under the danger ring's wash the stars are nearly lost (thin dark, tinted pale):
+  the ruling's own order; a rider reads the ring, not the pops.
+- Flicker or pop, NOT SEEN, a still shows none: the growth from tick 0 to tick 11 is slight (the rays begin
+  at a third of their length; three cells of a row look alike at a glance).
+- Parts pass through each other: none seen; but turned by place, two neighbours' long rays point nearly at
+  each other in a few pairs of the heap and stand a few px apart.
+- THE DRAWING: SwiftShader on every still. A real GPU: UNKNOWN.
+
+MEASURED alone, niced, nothing beside: tsc 0 (10:20 AM MT); the marks' list on the final tree 147 files,
+2,610 passed, 4 failed, 0 skipped (10:20 to 10:22 AM MT; beside it only the writing of this text). On the GREEN itself, 10:14 to 10:16 AM MT: 147 files,
+2,610 passed, 4 failed, 0 skipped. The four are tests/world/marks/sweep-beam-wired.test.ts, as before (the
+contract's R-SWEEP-3 and R-SWEEP-4 and T53's wirings turn them green: the lead's mail of 10:16 AM MT).
+NOT RUN: the whole npm test, the build, any real GPU, the game itself with a Sapper killed (the ride that
+shows a Dead Fuse in play is nobody's sheet yet). Free disk 1.6 GB at the writing (under 3 GB, said before; my stills of MARKS 58 and 59 are thrown away after this hand-in; I stop under 1 GB). Takes: 0 made, 0 kept.
+
+RECEIVED SINCE MARKS 58, for the next rows: the aura's field is `WorldItem.size2` (the contract builder,
+10:13 AM MT; I asked that it mean the radius no paint of the aura lies within at the tell's first step, so
+that the scene need not know my line's width: his word is awaited); the swept cone rides T53 as hand-set,
+with one bound (the lead, 10:16 AM MT: in the strike the part that hurts now wears a live lane's look and
+is the strongest thing in the mark, the two figures said on the first built sheet).
+
+
 ## MARKS 58: THE CUT CONE'S CURE: THE CUT LEARNS THE THREE PIECES (Dec 6, 2026; written 10:08 AM MT, clock read)
 
 Branch `agent/world-marks-vane` (T53). The lead's ruling of 8:52 AM MT: "the cut cone's cure (the cut learns

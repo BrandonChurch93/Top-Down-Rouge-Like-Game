@@ -7,6 +7,11 @@
 // look `neutral`) and, asked a cure by its name, lays a mark that carries the word `spark` ITSELF, in the
 // cure's form, through the same sink; every other item goes to the game's painter as it came. A cure the lead takes is built into paint.ts red
 // first; this file is then no more than the sheet's record.
+// SINCE MARKS 59 (the lead's ruling of Dec 6, 2026, 9:58 AM MT: cure 2) the game's painter lays the cure
+// `small` itself, each star turned by its place, and SPARK holds its shares: the look `built` of this page is
+// then cure 2, `small` here is the same star on the one bearing of the sheet, and `pointed` rides on SPARK's
+// new shares (a small star of darts, which no sheet showed). The sheet of MARKS 57 is made anew only from
+// the source of 5f22a094.
 //
 // Both cures keep what the plan and the rulings ask of a neutral cue (numbers.ts, SPARK and CUE: the cue's
 // two colours, the graphite outside and the off-white within; separate pieces, never closed, nothing at the
