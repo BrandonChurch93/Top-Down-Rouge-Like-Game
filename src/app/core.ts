@@ -122,6 +122,15 @@ export interface CoreOptions {
    * rules, as before the moment (a still's page, a tool, a test that counts the rules' steps).
    */
   handMoment?: boolean;
+  /**
+   * Whether this core counts the rise of a results screen (kit/addenda/043: "All three are counted from the
+   * first picture on which Defeat or Victory stands"): `RunFacts.resultsRise` then says the shares of the
+   * ground and of the panel on every step until both are whole.
+   * PICK (043 names no maker of a core; its rule 4: "At rest nothing has moved"): as the Level Up moment, the
+   * page that runs by its own loop gives the word (src/app/game.ts); absent, no rise is counted and a results
+   * screen stands whole on its first picture (a still's page, a tool, a test that reads the screen at rest).
+   */
+  resultsRise?: boolean;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */

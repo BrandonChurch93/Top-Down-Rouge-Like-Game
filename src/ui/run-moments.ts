@@ -59,6 +59,16 @@ export interface RunFacts {
    * is drawn at rest, whole, as its layout holds it.
    */
   handMoment?: HandMomentNow | null;
+  /**
+   * A RESULTS SCREEN RISES (kit/addenda/043): how far the coming of Defeat or Victory is on this step, as
+   * shares of time gone, none to the whole and not eased: `dim` of `results_dim_s` (the ground between the
+   * field and the panel), `panel` of `results_panel_s` (the panel and all laid with it); under Reduce motion
+   * both of `results_reduce_motion_fade_s`, and `moves` false: no place changes (rule 6). Counted from the
+   * first step on which the screen stands (rule 1). The app's alone (src/app/core.ts): no state of the rules,
+   * in no save. Null or absent: no results screen stands, the rise has ended, or the app counts none (a
+   * still's page): the screen at rest, as its layout holds it. Drawn by src/ui/binders/results.ts `rise`.
+   */
+  resultsRise?: { dim: number; panel: number; moves: boolean } | null;
 }
 export type RunUiFacts = RunUi & RunFacts;
 
