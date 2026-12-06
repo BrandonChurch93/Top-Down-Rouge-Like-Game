@@ -2,6 +2,10 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 86, on the second head of T53 (1d699623 joined with b00cdd7e): the escape track's inset measured again
+
+Nothing generated, no take, no model, no picture changed. By the kit's scripts alone, in this order: python3 assets-src/ui-kit/faces/inset.py (faces/insets.json: the inset of bar.escape.track read on the 1651 x 104 picture, [26, 17]); npm run kit (the register's one field, the pack); node pipeline/art/ui_kit.base_table.mjs (BASE-TABLE.md). The red's output is under red/.
+
 ## KIT 83, on the cut of T53 (fe7c362f): the escape track painted again larger
 
 No call of a model. `bar.escape.track` is made again at 1651 x 104 from the kept take `original/takes/bar_escape_track_t1.png` by: `node pipeline/art/ui_kit.trim.mjs`, then `python3 assets-src/ui-kit/redrawn/make.py`, then `python3 assets-src/ui-kit/rims/make.py`, then `npm run kit`, then `node pipeline/art/ui_kit.base_table.mjs`; each has its `--check`. The sheet: `python3 assets-src/ui-kit/proof_escape_track.py "<the head in words>"` over stills of `node tests/world/kit/stills.mjs --source --windows ipad --out out/work/t53/{old,new} boss_bar/bar_runner_escaping`.
