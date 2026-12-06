@@ -7,7 +7,7 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
-## T53 HAND-IN 6dcd32b3 OVER e80d2ce9 (main 7e5612b0): LAND 1'S STILL OF A CHEST DROPPING SHOWS THE CHEST BARE AND THE NAMED ELITE WHOLE; THE CLIP'S PICTURES GO STRAIGHT TO THE ENCODER; written Dec 6, 2026, 1:45 PM MT (sandbox clock by `TZ=America/Boise date`)
+## T53 HAND-IN 6dcd32b3 OVER e80d2ce9 (main 7e5612b0): LAND 1'S STILL OF A CHEST DROPPING SHOWS THE CHEST BARE AND THE NAMED ELITE WHOLE; THE CLIP'S PICTURES GO STRAIGHT TO THE ENCODER; written Dec 6, 2026, 1:42 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 Orders: the lead's mail of 12:16 PM (e80d2ce9 TAKEN; still4 "NOT AS IT STANDS: the chest is not seen ... ADD THE CLAUSE: the body of the chest is seen in the picture (not under the star, not under a body) with the named elite in the view; take the step that holds both, the first after the show at which the chest lies bare if need be"; by 2:30 PM; "the 6.4 megabyte frames of the recorder: your row, yes"), 12:32 PM (the disk rules), 1:34 and 1:38 PM (the four of `replays/` are the riders builder's, as at T52; I hand in the still4 head alone and set `judged/` on the first join when its sha is mailed). Handed 1:41 PM with one JPG.
 
