@@ -27,6 +27,26 @@ export interface BoltPath {
   readonly ids: number[];
   /** The last tick a piece of it was in the state. */
   seenAt: number;
+  /**
+   * The thing's first piece as it stands in the state at the last tick, while it is in its tell; null from
+   * the tick it is live, spent or out of the state (src/contracts/world.ts, WorldItem.boltTold: the share of
+   * ITS tell is the thing's, "1 from the tick that piece is live, and after it is over and out of the state").
+   */
+  first: Hazard | null;
+  /**
+   * How many of its pieces, from the first and with none skipped, are over at the last tick (WorldItem.boltOver).
+   * PICK (the word says "over and out of the state"; a piece that is spent and stands in the state a tick
+   * more is listed no more by the scene, model.ts, so the line's end toward the mouth is as open as with
+   * the piece gone): a spent piece is over. To undo: `overOf` counts the absent alone.
+   */
+  over: number;
+}
+
+/** The pieces of a kept line, from its first and with none skipped, that stand no more among `pieces` (the thing's pieces of the state that are not spent). */
+function overOf(ids: readonly number[], pieces: readonly Hazard[]): number {
+  let n = 0;
+  while (n < ids.length && !pieces.some((h) => h.id === ids[n])) n++;
+  return n;
 }
 
 /** Where the x and the y of a place stand in the list, and how many numbers a place is. */
@@ -98,18 +118,27 @@ export class BoltPaths {
     for (const thing of things) {
       const pieces = piecesOf(state.hazards, thing).filter((h) => h.phase !== 'spent');
       const kept = this.paths.get(thing);
-      if (kept !== undefined) kept.seenAt = now;
+      if (kept !== undefined) {
+        kept.seenAt = now;
+        // The two numbers of the line (WorldItem.boltTold, WorldItem.boltOver), of this tick: the first piece
+        // while it is told, and the pieces over from the first, by the ids kept from the tell.
+        kept.first = pieces.find((h) => h.id === thing && h.phase === 'tell') ?? null;
+        kept.over = overOf(kept.ids, pieces);
+      }
       if (pieces.some((h) => h.phase !== 'tell') || (kept !== undefined && pieces.length < kept.ids.length)) continue;
       const raw = piecePathOf(pieces);
       if (raw === null) continue;
       tipsOut(raw, pieces[0]!, pieces[pieces.length - 1]!);
-      const into = kept ?? { path: [], mouth: { x: 0, y: 0 }, ids: [], seenAt: now };
+      const into = kept ?? { path: [], mouth: { x: 0, y: 0 }, ids: [], seenAt: now, first: null, over: 0 };
       into.path.length = raw.length;
       for (let i = 0; i < raw.length; i++) into.path[i] = raw[i]!;
       into.mouth.x = raw[X]!;
       into.mouth.y = raw[Y]!;
       into.ids.length = pieces.length;
       for (let i = 0; i < pieces.length; i++) into.ids[i] = pieces[i]!.id;
+      // Read whole in the tell: every piece stands, the first among them.
+      into.first = pieces.find((h) => h.id === thing) ?? null;
+      into.over = 0;
       if (kept === undefined) this.paths.set(thing, into);
     }
     if (this.paths.size > 0) for (const [thing, p] of this.paths) if (p.seenAt !== now) this.paths.delete(thing);

@@ -26,6 +26,7 @@ import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
 import { ShotFlights } from './shot-flights';
 import { BoltPaths, flownBefore, namedAfter, stepOf } from './bolt-paths';
+import type { BoltPath } from './bolt-paths';
 import { GateLeavers } from './gate-leaving';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
 import type { BodyCircle } from './footprint';
@@ -2792,7 +2793,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined;
-    it.line = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.path = undefined;
+    it.line = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -4600,7 +4601,14 @@ export class SceneModel {
     it.form = h.phase;
     // A piece of a bolt of several, on the ground (its tell): the line of the whole, the same array on each
     // of the thing's pieces and on its shot (kinds.ts, DrawItem.boltPath; bolt-paths.ts).
-    if (!shot && !this.boltPaths.none) it.boltPath = this.boltPaths.of(thingOf(h))?.path;
+    // With it the two numbers of the one line (boltNumbers).
+    if (!shot && !this.boltPaths.none) {
+      const line = this.boltPaths.of(thingOf(h));
+      if (line !== undefined) {
+        it.boltPath = line.path;
+        this.boltNumbers(it, line, now, alpha);
+      }
+    }
     if (printed) it.mark = printed.kind;
     // An aura about the body that made it (kinds.ts, AURA_MARK): where its line begins is said once his small
     // bar is listed (auraBegins), so the hazard and its maker are kept for this picture alone.
@@ -4665,20 +4673,7 @@ export class SceneModel {
       // for one of the field"); none on a boss's mark.
       if (!shot && h.owner === 'enemies' && h.ownerId >= 0) it.maker = h.ownerId;
     }
-    if (h.phase !== 'tell') {
-      it.t = 1;
-    } else if (printed && printed.preview === true) {
-      // A footprint shown ahead of its tell (types.ts l.655, HazardMark.preview: "shown as an outline only
-      // and cannot hurt yet"; the lead's ruling of Dec 3, 2026, 8:14 AM MT: "a preview is drawn whole").
-      // PICK (the seam has no word for an outline only): the mark at the first moment of its tell, `t` 0,
-      // where nothing has grown; the item's `mark` says its kind. A need of the seam: a word.
-      it.t = 0;
-    } else {
-      // The tick its tell began: the one its maker wrote (Hazard.tellAt, H6), else the first the scene saw it.
-      const from = h.tellAt ?? this.hazardSeen.get(h.id) ?? now;
-      const span = h.liveAt - from;
-      it.t = span > 0 ? clamp01((now + alpha - from) / span) : 1;
-    }
+    it.t = this.toldShare(h, printed, now, alpha);
     // A spawn mark turns in place over its tell and stands turned through its strike (entry-marks.ts).
     if (spawn) it.angle = spawnMarkTurn(it.t);
     // THE LOCKED RING'S FENCE (fenceOf): on a mark of the ground whose grown circle passes the face, the face
@@ -4693,6 +4688,34 @@ export class SceneModel {
       if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, shape === 'capsule') > f.r) it.paintCut = this.fenceCut;
     }
     return it;
+  }
+
+  /**
+   * How far a hazard's tell has run at a picture, 0 to 1 (the item's `t`): 1 from the tick it is live.
+   */
+  private toldShare(h: Hazard, printed: HazardMark | null, now: number, alpha: number): number {
+    if (h.phase !== 'tell') return 1;
+    // A footprint shown ahead of its tell (types.ts l.655, HazardMark.preview: "shown as an outline only
+    // and cannot hurt yet"; the lead's ruling of Dec 3, 2026, 8:14 AM MT: "a preview is drawn whole").
+    // PICK (the seam has no word for an outline only): the mark at the first moment of its tell, `t` 0,
+    // where nothing has grown; the item's `mark` says its kind. A need of the seam: a word.
+    if (printed && printed.preview === true) return 0;
+    // The tick its tell began: the one its maker wrote (Hazard.tellAt, H6), else the first the scene saw it.
+    const from = h.tellAt ?? this.hazardSeen.get(h.id) ?? now;
+    const span = h.liveAt - from;
+    return span > 0 ? clamp01((now + alpha - from) / span) : 1;
+  }
+
+  /**
+   * THE TWO NUMBERS OF A BOLT DRAWN AS ONE LINE (kinds.ts, DrawItem.boltTold and DrawItem.boltOver;
+   * src/contracts/world.ts, the marks' painter's R-BOLT-1 and R-BOLT-2), on an item that carries the line:
+   * the share of the FIRST piece's tell run at this picture, reckoned as that piece's own `t` is (toldShare),
+   * 1 once it is told no more; and the count of the thing's pieces over from its first (bolt-paths.ts).
+   */
+  private boltNumbers(it: DrawItem, line: BoltPath, now: number, alpha: number): void {
+    const first = line.first;
+    it.boltTold = first !== null ? this.toldShare(first, printedOf(first), now, alpha) : 1;
+    it.boltOver = line.over;
   }
 
   /**
@@ -4774,6 +4797,7 @@ export class SceneModel {
     const line = this.boltPaths.of(thing);
     if (line === undefined) return;
     it.boltPath = line.path;
+    this.boltNumbers(it, line, now, alpha);
     if (head.mouth === undefined) it.from = line.mouth;
     if (head.flown === undefined) {
       const flown = this.boltPaths.flownTo(line, head.id, it.x, it.y);

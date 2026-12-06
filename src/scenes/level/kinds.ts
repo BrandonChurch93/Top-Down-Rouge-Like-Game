@@ -352,6 +352,15 @@ export interface DrawItem {
    */
   boltPath: readonly number[] | undefined;
   /**
+   * On an item that carries `boltPath` alone (src/contracts/world.ts, WorldItem.boltTold and WorldItem.boltOver;
+   * the marks' painter's R-BOLT-1 and R-BOLT-2; bolt-paths.ts): how far the tell of the thing's FIRST piece
+   * has run, 0 to 1, as `t` is of that piece's own item, 1 from the tick it is live; and how many of the
+   * thing's pieces, from its first and with none skipped, are over. The same two on every item of the thing
+   * in one picture. Undefined on every item with no `boltPath`.
+   */
+  boltTold: number | undefined;
+  boltOver: number | undefined;
+  /**
    * kind warning, look `trail` alone (src/contracts/world.ts, WorldItem.path; fox-trail.ts): the places the
    * Runner will stand on, in L, nearest first: the rules' own list as it stands (src/sim/boss/runner-la1.ts,
    * fight.own['runner.la1'].trail), handed and not copied. Undefined on every other item. A reader reads it
@@ -434,7 +443,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined, boltPath: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
   };
 }
 
