@@ -1,5 +1,27 @@
 # effects_painter: report (newest on top)
 
+## Dec 6, 2026, 4:35 AM MT: THE LEAD'S RULING ON THE GLAIVE AND THE HATCHETS (both by my picks, one sha for T52); THE DEAD FUSE'S POP ON A SHEET
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, 4:30 AM (looked at the two computer sheets; the phone sheets not looked at). RULED for T52:
+
+- RIME GLAIVE: B, the short haft (169 px of the haft out, the head untouched), built red first; the trace twice as wide over a 1 px dark edge; the chips stay as drawn; the icon on a card stays the whole cut.
+- CINDER HATCHETS: the other (148 px of the wrapped haft out, the head 1.3 times as large) and the fan born at the saddle, built red first, no take.
+- ONE RULE FOR BOTH: "a thrown weapon's body in flight may be cut shorter in the haft by script so its head reads at 100 percent in the closer view; the head's pixels are never touched and the card's icon is never touched. Say in your report which weapons use it." THE WEAPONS THAT USE IT: Cinder Hatchets, Rime Glaive (two; none other yet).
+- NOT RULED, owed to the Phase 3 look list (a row of mine, not built): the glaive's broad arc of ice in the plan's draft picture WE4-2 against the thin trace; the draft picture is no approved picture; the trace as ruled stands for the blockout.
+- My own faults lists on both sheets are rows of mine for T52. Both handed in as ONE sha for T52 (by the hour the lead names after T51 lands, about 8:30 AM), each with its red test first and the pack's memory said in megabytes.
+
+THE DEAD FUSE'S POP (the lead's order of 12:30 AM; assets-src/fx-keg/pop_sheet.py, by script, NO TAKE, nothing built):
+
+- THE SHEETS (bare stills of 4:29 AM, level 3 of land 1, the knight and land 1's own ground in view, looked at): `assets-src/fx-keg/proof/Dusk Knight - Dead Fuse pop the plan's words and the draft laid by script from kept pieces, computer at the closer view - main 06f459f6 - 3006x3141.png` (2,107,174 B); `assets-src/fx-keg/proof/Dusk Knight - Dead Fuse pop the plan's words and the draft laid by script from kept pieces, upright phone at the closer view - main 06f459f6 - 3598x2956.png` (2,480,318 B). Numbers: `assets-src/fx-keg/proof/deadfuse-pop-measures.json`.
+- THE DRAFT: S1 a warm-white flash by code ([98, 78] px on the computer), S2 five of the keg's young puff and five streaks of the steel part's grit thrown apart, gone with the recovery; a chain of three, a link the strike's time apart; under reduced flashing the flash at a fifth under the smoke. S3 and the residue are NOT drawn.
+- MEASURED on the drawn picture: the pop's farthest paint 136.1 px of its radius 143.7 on the computer, 167.6 of 173.4 on the upright phone; the flash off its place by [-0.5, -0.5] and [-0.5, -0.5] px (0 wanted); nothing left at the last tick; every two pictures of a row differ.
+- FINDS: no Sapper stood in the stills of level 1.3 at tick 1500 nor 3300, so the pop is laid on a Boar Raider of the crowd; the keg's puff rides land 1's pack ALONE and a Sapper is on every land's roster.
+- THE FAULTS (eight, assets-src/fx-keg/faults/pop.txt) and MY PICK: build as drawn, red first, no take, when the scene hands the pop as an item.
+- NO FILE THE GAME LOADS MOVED. Takes: none since 2:48 AM.
+- NEXT: the build of the hatchets and the glaive, red first, one sha for T52.
+
 ## Dec 6, 2026, 4:24 AM MT: THE RIME GLAIVE ON A SHEET (the plan's words, the plan's picture, a draft laid by script; no take, nothing built); the sheets builder's word on upToTimes
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
