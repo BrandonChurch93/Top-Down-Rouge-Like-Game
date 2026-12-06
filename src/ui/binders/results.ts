@@ -567,11 +567,13 @@ function thingsOf(pane: LayoutElement, apart = false): Thing[] {
 }
 
 /**
- * A row of the damage taller by `more`: as `layRing` grows one. What spans its middle grows; a ground or a rule
- * under its middle goes down by it, one over it stays. The WORDS that stand over or under the middle (the name
- * over its figures) go down together by half of it, to the half unit, so the name and its figures stay as near
- * as they stood and the room the row gained is shared over and under them (seen on the iPad at Text 125 with
- * six weapons, Dec 6, 2026: the name at the row's top, the figures at its foot, 23 apart).
+ * A row of the damage taller by `more`: as `layRing` grows one. A ground or a rule that spans its middle grows;
+ * one under its middle goes down by it, one over it stays. The WORDS, wherever they stand (the name over its
+ * figures, or a name of two lines across the middle), go down together by half of it, to the half unit, so the
+ * name and its figures stay as near as they stood and the room the row gained is shared over and under them
+ * (seen on the iPad at Text 125 with six weapons, Dec 6, 2026: the name at the row's top, the figures at its
+ * foot, 23 apart). THE PICTURE KEEPS ITS SIZE and goes down with the words (the lead's yes of Dec 6, 2026,
+ * 3:52 PM MT to my question (b): "the picture keeps its size in a grown row").
  */
 function tallerRow(row: LayoutElement, more: number): void {
   const was = row.box![H]!;
@@ -580,8 +582,8 @@ function tallerRow(row: LayoutElement, more: number): void {
   for (const k of kids(row)) {
     if (k.box === undefined) continue;
     const spans = k.box[Y]! < was / HALF && footOf(k) > was / HALF;
-    if (spans) k.box = [k.box[X]!, k.box[Y]!, k.box[W]!, k.box[H]! + more];
-    else if (saysWords(k)) k.box = [k.box[X]!, k.box[Y]! + lift, k.box[W]!, k.box[H]!];
+    if (saysWords(k) || isArt(k)) k.box = [k.box[X]!, k.box[Y]! + lift, k.box[W]!, k.box[H]!];
+    else if (spans) k.box = [k.box[X]!, k.box[Y]!, k.box[W]!, k.box[H]! + more];
     else if (k.box[Y]! >= was / HALF) k.box = [k.box[X]!, k.box[Y]! + more, k.box[W]!, k.box[H]!];
   }
 }
@@ -594,15 +596,20 @@ function tallerRow(row: LayoutElement, more: number): void {
  * row's foot"; a line of words grows by the room under it), in halves of a unit, the odd halves to the first.
  * At its end: where the window's top would cut a row, the list is longer by what brings its top to the next
  * row's top (a bare foot under the last row, at the list's end alone).
- * A window of two lists side by side is not rested (none is left on the sideways phone but the one not built).
+ * A window of two lists side by side is not rested (none is left on the sideways phone but the one not built);
+ * with `endToo` a window that holds things side by side (the stats over the upright phone's list) grows no row
+ * and still rests at its end.
  */
-function restWhole(pane: LayoutElement, apart = false): void {
+function restWhole(pane: LayoutElement, apart = false, endToo = false): void {
   const things = thingsOf(pane, apart);
-  if (things.some((t, i) => i > 0 && t.top < things[i - 1]!.foot - HAIR)) return;
+  // Things side by side (two lists; the three stats that head the upright phone's list): no row grows.
+  // `endToo`: the window still rests on a whole row at its end.
+  const beside = things.some((t, i) => i > 0 && t.top < things[i - 1]!.foot - HAIR);
+  if (beside && !endToo) return;
   const room = pane.box![H]!;
   const cut = things.findIndex((t) => t.foot > room + HAIR);
   if (cut < 0) return;
-  if (cut > 0 && things[cut]!.top < room - HAIR) {
+  if (!beside && cut > 0 && things[cut]!.top < room - HAIR) {
     const slack = room - things[cut - 1]!.foot;
     const alike = Math.floor((slack / cut) * HALF) / HALF;
     const odd = Math.round((slack - alike * cut) * HALF);
@@ -799,7 +806,7 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
 /** The window of the damage's rows that the hint of the first buy made shorter: the composed one, or the one layRing made of a box made shorter. */
 const ofTheDamage = (pane: LayoutElement, shorter: ReadonlySet<LayoutElement>): boolean => pane.name === ROWS_WINDOW && (shorter.has(pane) || kids(pane).some((k) => shorter.has(k)));
 
-/** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest on the sideways phone and in a window made `shorter` (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
+/** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest in every window (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
 function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set()): void {
   sumOutside(elements, file, shorter);
   const homes = [elements, ...[...each(elements)].map(kids)];
@@ -810,6 +817,11 @@ function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' |
     // third of a row (LR494 (2)(h)). It keeps its height: no row of it is given up for a bare band.
     const damage = ofTheDamage(pane, shorter);
     if (file.shape === SIDEWAYS || damage) restWhole(pane);
+    // EVERY OTHER WINDOW (the lead's word of Dec 6, 2026, 4:12 PM MT, on two rows of reader 6: "by my rule of
+    // 8:50 AM (what scrolls rests on whole rows) [...] on the upright phone the fold of the scrolling list cuts
+    // the gold total through its figures [...]; at Text 100 a damage row cut"): the computer's, the iPad's and
+    // the upright phone's lists rest as the sideways phone's do, the plate of the gold's sum and its note each a thing.
+    else if (!shorter.has(pane)) restWhole(pane, true, true);
     // A window the hint of the first buy made shorter than the composer laid it (lineOfTheForm) rests on whole
     // things on every shape (the lead's row (2) of Dec 6, 2026, 8:51 AM MT: "NO ROW CUT THROUGH ITS WORDS at
     // rest"), the plate of the gold's sum and its note each a thing: the plate stands whole where its note is cut.
