@@ -188,10 +188,33 @@ export const ICON_CLASSES = [
   { has: /^Roast Haunch/, unit: 'screens-run' },
   { has: /^Button icons$/, unit: 'screens-run' },
   { has: /^Input icons$/, unit: 'screens-run' },
-  { has: /^Stats$/, unit: 'screens-menus' },
+  { has: /^Stats$/, unit: 'screens-menus', words: (d, c) => [...tableIds(d, 'upgrades'), ...c.names.slice(1)] },
   { has: /^Marks$/, unit: 'screens-menus' },
   { has: /^Menu icons$/, unit: 'screens-menus' },
 ];
+
+/**
+ * What the kit calls each icon, by the icon's id: the kit's own words where it names each icon of a class, the
+ * data's id where the class stands one for one with a list of the data, and for a class the kit counts and does
+ * not name one by one the words its line gives (`words`). PICK (the mapper's; references/kit/KIT-PARTS.md l.281,
+ * the class Stats: "upgrade 1 to 10 (ten icons, names from the Upgrades table)"): the first name of Stats stands
+ * for the rows of the data's table `upgrades`, in the plan's order, and the kit's other names follow it. A class
+ * whose words do not come to its count stops the script.
+ */
+export function iconNames(d) {
+  const out = new Map();
+  for (const c of d.kit.icons) {
+    const line = ICON_CLASSES.find((l) => l.has.test(c.cls));
+    if (!line) throw new Error(`${KIT_PARTS_FILE}: the icon class "${c.cls}" is in no line of ICON_CLASSES (pipeline/parts.mjs)`);
+    const cls = slug(bare(c.cls));
+    const named = c.names?.length === c.count;
+    const ids = line.ids ? line.ids(d) : named ? c.names.map((n) => slug(bare(n))) : Array.from({ length: c.count }, (_, i) => String(i + 1));
+    const words = line.ids ? ids : named ? c.names : line.words?.(d, c);
+    if (words?.length !== c.count) throw new Error(`${KIT_PARTS_FILE}: the icon class "${c.cls}" counts ${c.count} icons and its words name ${words?.length ?? 0} (ICON_CLASSES, pipeline/parts.mjs)`);
+    ids.forEach((n, i) => out.set(`${cls}.${n}`, words[i]));
+  }
+  return out;
+}
 
 export function iconParts(d) {
   return d.kit.icons.flatMap((c) => {
@@ -332,10 +355,20 @@ export const KINDS = [
  * names the game's own table its rule reads and the test that holds its line to the pack. A part of a kind with no
  * line is moved by no rule and stands a stand-in whatever is painted; the count says each such kind in its printed
  * head (notRuled). `classes` (the icons): the classes a line rules, each by how: `item`, the item's single picture
- * (an icon's picture builds the icon alone, never the weapon, the relic or the effect of the same id), or
- * `<the head of the kit register's rows>|<the head the icon's own name drops>`.
+ * (an icon's picture builds the icon alone, never the weapon, the relic or the effect of the same id),
+ * `<the head of the kit register's rows>|<the head the icon's own name drops>`, or `map`: the row of the kit's
+ * register that the icon's line of ICONS_FILE names; an icon with no row there stands a stand-in, and a row the
+ * register draws by code builds its icon only when it is judged final (FINAL_STATUSES).
  */
 const RULE_TEST = 'tests/tools/parts-rule.test.ts';
+/**
+ * THE ICONS' MAP (the lead's ruling of Dec 6, 2026, 4:23 AM MT, on the mapper's pick G: "build G (parts/ICONS.json,
+ * a pick by name a line, held by a test)"). One line an icon of the classes the kit names one by one: `icon` the
+ * id, `is` the kit's own words for it (iconNames), `row` the row of public/assets/ui/kit/register.json that draws
+ * it, or null where none does, `pick` why. Every line is a PICK of the mapper's, by name; written by hand,
+ * held line by line by the test of the icons' line of RULED.
+ */
+export const ICONS_FILE = 'parts/ICONS.json';
 /** The screens' table, piece by piece, as tests/tools/parts-screens.test.ts makes and holds it. */
 export const SCREENS_FILE = 'parts/SCREENS.md';
 /** The word at the head of that table (the lead's mail of Dec 6, 2026, 1:24 AM MT): what BUILT says of a screen, and what it does not. */
@@ -357,8 +390,9 @@ export const RULED = [
   { kind: 'weapon_effect', table: 'src/world/effects/weapons.ts, shapeLines: a line a weapon, by its id of the data', test: RULE_TEST },
   { kind: 'kit_piece', table: 'public/assets/ui/kit/register.json, parts (src/ui/kit-register.ts, COMMITTED and lay)', test: RULE_TEST },
   { kind: 'screen', table: 'src/ui/layouts/<screen>/, composed by src/ui/compose.ts, each piece asked of public/assets/ui/kit/register.json (src/ui/kit-register.ts, lay)', test: 'tests/tools/parts-screens.test.ts' },
-  { kind: 'icon', table: 'src/ui/item-art.ts, ITEM_IDS (an item\'s single picture); public/assets/ui/kit/register.json, the rows icon.achievement.* and icon.element.*', test: RULE_TEST,
-    classes: { evolved_weapons: 'item', fused_weapons: 'item', base_weapons: 'item', relics: 'item', achievement_medals: 'icon.achievement.|achievement_', mutation_elements: 'icon.element.|' } },
+  { kind: 'icon', table: `src/ui/item-art.ts, ITEM_IDS (an item's single picture); public/assets/ui/kit/register.json, the rows icon.achievement.* and icon.element.*, and for the other classes the row that the icon's line of ${ICONS_FILE} names`, test: RULE_TEST,
+    classes: { evolved_weapons: 'item', fused_weapons: 'item', base_weapons: 'item', relics: 'item', achievement_medals: 'icon.achievement.|achievement_', mutation_elements: 'icon.element.|',
+      currency: 'map', stats: 'map', status_marks: 'map', roast_haunch: 'map', button_icons: 'map', marks: 'map', menu_icons: 'map', input_icons: 'map' } },
 ];
 
 /**
