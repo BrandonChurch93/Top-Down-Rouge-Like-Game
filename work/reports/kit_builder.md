@@ -5,6 +5,41 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 69: A SHEET, NO REV. THE BOSS'S NAME PLATE AS IT STANDS AND AS THE TALL PLATE THE PACK SHIPS, OVER THE BOSS'S BAR, FOUR WINDOWS (written 9:53 AM MT by the clock, Dec 6, 2026); stills made on agent/world-kit 3614720a, which HOLDS T52's JOINED HEAD 797e71729274bd59c1f731250efa93e05b2f2d06 (and with it main fe55e8f6)
+
+A sheet rides in no round. Nothing is wired: no row of the register, no layout, no pack, nothing of src/.
+
+- THE ORDER (the lead, 8:45 AM): "plate.boss_name.tall (lit face 112 rows of 195, no take) is the first thing to try for the five name plates: show it on a sheet in the four windows over a boss's bar before it is wired, with what it does to the bar under it." 8:38 AM: "with the name plate's bar and the bar under it moved as one piece so nothing else of the top of a ride shifts." 8:40 AM: "the face grows, the word does not shrink."
+- THE TRIAL (`assets-src/ui-kit/proof_tall.py`, the stills tool's `--lay`): the element `boss name plate` drawn as plate.boss_name.tall, its top edge kept, as high as its name asks; every element under it inside the boss bar's columns (the bar; the gate's tile, strip and word where the moment has them) moved down by what the plate grew, as one piece; nothing else moved. The five names: boss_bar/bar_giant, bar_runner_escaping, bar_twin, bar_dread, bar_level_clear; four windows; Text 100 and 150 (the carried layouts of boss_bar are the same at both): 40 cells. Two moments are shown as cuts (bar_giant: a name on two lines on the upright phone; bar_runner_escaping: the gate's strip under the bar), the other three are measured and said on the sheet.
+- THE HEIGHT IS READ, NOT TYPED: the name's own rows, a tail's room (the greatest tail here, 0.353 of its capital, given to a name with none), 2 clear rows over and under, over the picture's share of lit flat face (rows 42 to 153 of 195, read as faces/inset.py reads), raised to a half unit, and one spare row.
+- MEASURED on the stills (px of the still; clear rows over the capital / under a tail's room; a minus is rows PAST the face):
+
+| window, name | as it stands: px high, over / under | the tall plate: px high, times the name's size, over / under | the bar under it |
+|---|---|---|---|
+| computer, one line (5 names) | 54; -5 / -2 | 65; 1.90; 3 / 1 | 12 px lower |
+| iPad, one line (5) | 72; -6 / -4 | 86; 1.95; 4 / 2 | 14 px lower |
+| upright phone, one line (3) | 75; -6 / -5 | 93; 1.94; 6 / 1 | 18 px lower |
+| sideways phone, one line (5) | 76; -7 / -4 | 94; 1.94; 5 / 2 | 18 px lower |
+| upright phone, Giant Battering Rammer on two lines | 133; -22 / -20 | 197; 4.09 (2.05 a line); 4 / 3 | 63 px lower |
+| upright phone, Dread Hollow Sentinel on two lines | 133; -22 / -19 | 193; 4.03; 1 / 5 | 60 px lower |
+
+- THE PLATE HAS THE ROWS IN ALL 40 CELLS (MEASURED: 4 or more beside the name and a tail's room; the script stops where it has not). THE LINE IS THE COMPOSER'S, and in 18 of the 40 cells it leaves fewer than 2 on one side by the still's count, the rows being there: the computer and the upright phone's one-line names 1 row under the tail (the composer's count of the face's last row and the reader's stand a row apart, as the third helper wrote me at 9:45 AM of the ribbon), and Dread Hollow Sentinel on two lines 1 over and 5 under (a name on two lines is laid by its box: no lift, no rule). Both are the third helper's rule, not the plate.
+- HOW THE LINE WAS DRAWN, and what it tells: T52's composer lifts a one-line word for a tail by the plate's face rows in src/ui/part-edges.json; plate.boss_name.tall is NO ROW of that table and not in src/ui/tail-plates.json, so on the head no lift comes (MEASURED there: the tail's room 1 or 2 rows PAST the face in every one-line cell). For the sheet's stills a throwaway second tree of 3614720a was given the row (`python3 tests/ui/fit/part-edges.py`, the tall plate's `flat` set to [42, 41], the plate's name added to tail-plates.json); nothing of that tree is committed. SO THE WIRING NEEDS, beside a layout or a rule that draws the tall part: the tall plate's rows in the third helper's two tables, and from me a `face_inset` row of plate.boss_name.tall in the register ([42, 41] by this script; the kit's own reading by faces/inset.py is my next commit, red first).
+- FOUND BESIDE IT, MEASURED: `python3 tests/ui/fit/part-edges.py --check` is RED on T52's joined head's pictures: the table holds chest.front.open as 653x539 and section.strip and section.strip.iron as 1523x159, the pack ships 816x674 and 1896x198; the tall plate is missing. No test of tests/ui runs that check (STATED: I found none by name). The third helper's; told him.
+- AGAINST THE SEVENTH READER'S RECKONING (the lead, 9:32 AM: plate.boss_name one line short by 13 rows upright and 12 sideways, two lines by 42; his file has not reached me, I have the lead's lines): he counts capitals + tail + 2. By my stills, with 2 over the capital AS WELL (7:21 AM) and the greatest tail's room: 15 rows short upright (6 + 2 over, 5 + 2 under), 15 sideways, 46 and 45 on two lines: his figures and 2 to 4 more, the 2 over the capital and a row or two of rounding; none of his reckonings reads wrong to me. The tall plate gives the one-line names 18 rows more face on the phones (35 to 53) and the two-line names 47 to 49 more (63 to 110 and 112).
+- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - the boss name plate as it stands and as the tall plate over the boss bar, the four windows, not approved, world-kit 3614720a holding T52 joined head 797e7172 - 1948x4603.webp` (1,404,426 B, WebP at quality 92; the cuts px for px). PROVED by the script before it wrote: the two cuts differ in every one of the 40 cells, 4,542,948 px together. LOOKED AT by me at its own px: the head, the eight pairs, the foot.
+- MY FAULT LIST, in the rows of kit/FAULTS.md (I grade nothing and close nothing):
+
+| # | View | Place | Kind | Grave | Crop | Seen on | State | Note |
+|---|---|---|---|---|---|---|---|---|
+| 1 | boss bar, upright phone, a name on two lines | the tall plate whole | does not match the approved picture | not graded | the sheet, bar_giant upright phone, right | 3614720a, the trial | open | the plate is drawn whole at its height: 193 to 197 px high, its rim and studs 1.47 times those of the one-line plate and heavier than the bar's rim under it; the bar stands 60 to 63 px lower |
+| 2 | boss bar, computer and upright phone, one line | the name's tail | parts pass through each other | not graded | the sheet, the pairs of the computer | the same | open | 1 clear row under a tail's room where 2 are asked; the rows are there, the line is the composer's |
+| 3 | boss bar, upright phone, Dread Hollow Sentinel | the first line's capitals | parts pass through each other | not graded | not shown as a cut; measured, the sheet's foot | the same | open | 1 clear row over the capital, 5 under: a two-line name is laid by its box |
+| 4 | boss bar, every window | the bar and what hangs under it | does not match the approved picture | not graded | the sheet, every pair | the same | open | they stand 12 to 18 px lower (one line). What else of a ride's top they then meet is UNKNOWN: boss_bar is drawn alone here, not over a ride's HUD |
+
+  Looked for and NOT FOUND in the eight pairs: a word over a rim; a stud cut; a seam where the plate's 36 laid-in rows stand; a change of the bar, the gate's tile or the strip beyond their place.
+- NOT RUN for this commit: the 21 checks, the quick list, marks, the build (a script of proof and one picture).
+
 ## KIT 68: A SHEET, NO REV. THE FALLEN KNIGHT ON DEFEAT (CUT B) AS IT STANDS AND WITH A SOFT MATTE AT ITS FOUR SIDES (written 9:44 AM MT by the clock, Dec 6, 2026); on agent/world-kit, which holds T52's joined head 797e7172; the stills hold MAIN fe55e8f662cc799016622cd89effe24964f967b4
 
 A sheet rides in no round. Nothing is wired: no row of the register, no piece of the kit, no pack, no layout, nothing of src/.

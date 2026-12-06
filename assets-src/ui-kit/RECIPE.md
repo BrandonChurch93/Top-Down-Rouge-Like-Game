@@ -1605,6 +1605,12 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 69: a sheet of the boss's name plate as it stands and as the tall plate; nothing generated, no take, no model
+
+- No picture was generated; no call of a picture tool was made. plate.boss_name.tall is the kit's own (KIT 53, assets-src/ui-kit/tall/make.py).
+- The steps stand at the head of `assets-src/ui-kit/proof_tall.py`: the stills tool with `--source --text 150` and `--lay`, each with its words and `--wordless`; the right-hand stills in a throwaway second tree whose composer's tables were given the tall plate's row (never committed).
+- `python3 assets-src/ui-kit/proof_tall.py sheet "world-kit 3614720a holding T52 joined head 797e7172"`: measures 40 cells, proves the cuts differ, stops where the tall plate's face lacks the rows, writes the sheet.
+
 ## KIT 68: a sheet of the fallen knight on Defeat with a soft matte; nothing generated, no take, no model
 
 - No picture was generated; no call of a picture tool was made. The matte sets the alpha alone of the kit's two cuts of the picture Brandon picked.
