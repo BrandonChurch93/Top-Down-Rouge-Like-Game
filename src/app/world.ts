@@ -78,6 +78,14 @@ export interface WorldDoor {
    * land as one part.
    */
   coming?(level: string): { asked: number; come: number };
+  /**
+   * THE WARMING (src/world/index.ts, the lead's YES of Dec 5, 2026, 9:10 PM MT: "for the one who knows a level
+   * before it is entered (the Title, before RIDE is pressed)"): the land's list and the sheets
+   * `enter(level, shown)` would load are asked of the net and left to the browser; nothing is decoded, no
+   * texture is made, nothing is for the card, and the level's own `enter` asks for the same files. It answers
+   * nothing and never throws. Absent on a door that warms nothing.
+   */
+  warm?(level: string, shown?: readonly ShownBody[]): void;
 }
 /**
  * The renderer's own call that lays a picture on the card now (PixiJS 8: `renderer.texture.initSource` of the
@@ -106,7 +114,7 @@ export const installOfWorld = (): Install => (base) => {
   const missing = (level: string): readonly string[] =>
     [...new Set([SHARED, packOf(level)])].filter((pack) => !entered(pack) && door.faults().some((line) => line.startsWith(`${pack}: `)));
   // `ready` is read when it is asked for, never here: a read of it asks the door for the shared pack (`WorldDoor.common`).
-  return { get ready() { return door.ready; }, enter: (level, shown) => door.enter(level, shown), leave: (level) => door.leave(level), faults: () => door.faults(), missing, ...(door.common === undefined ? {} : { common: () => door.common!() }) };
+  return { get ready() { return door.ready; }, enter: (level, shown) => door.enter(level, shown), leave: (level) => door.leave(level), faults: () => door.faults(), missing, ...(door.common === undefined ? {} : { common: () => door.common!() }), ...(door.warm === undefined ? {} : { warm: (level: string, shown?: readonly ShownBody[]) => door.warm!(level, shown) }) };
 };
 
 /** The part of a scene that takes the player's graphics quality (the level's view; absent on a scene that has none). */
@@ -190,6 +198,8 @@ export class WorldBoot {
   private asks = 0;
   /** The renderer's call that lays a sheet on the card (`card`); none in Node and in a test. */
   private toCard: ToCard | null = null;
+  /** The levels the door was told to warm (`warm`): once a level. */
+  private readonly warmed = new Set<string>();
   /** The level a ride began on (`begin`): its land may go to the card. A land asked for at a press (`ask`) is none until its ride begins. */
   private ridden: string | null = null;
   /** The land that stands was sent to the card (`lay`): once a load. */
@@ -210,6 +220,27 @@ export class WorldBoot {
    */
   common(): void { void this.door.common?.().catch(() => false); }
 
+  /**
+   * THE LAND A PLAYER IS LIKELY TO RIDE FIRST IS ASKED OF THE NET BEFORE THE PRESS (the lead's ruling of Dec 6,
+   * 2026, 6:58 AM MT, on the measure of the Title on a held line: a player who presses RIDE at once waits 36 s
+   * at 1,500,000 B a second while 53 million B come: "the land is asked as soon as the Title stands, beside
+   * the ride's rows of the kit and before the menus' rows"). The page says the level when its first screen
+   * stands (src/app/game.ts `kitHolds`); the door's own word `warm` asks the net for the land's list and the
+   * sheets its `enter` would load and leaves them to the browser: nothing is decoded and nothing is on the
+   * card, so the menus' pictures and a land's are not held together (row O619), and the press's own asking
+   * (`ask`) finds the files in the browser's store. Once a level; nothing for a level that is entered or
+   * asked for (its own load asks for its files), nothing on a door without the word, and a word that throws
+   * stops nothing.
+   * PICK (the ruling says "asked"; it names no word of the door): `warm`, the door's word made for the Title,
+   * not `enter`: an `enter` before the press would hold a land decoded beside the menus (the ledger's peak is
+   * the base and the HEAVIER of the two, never both). What it costs: on a host that forbids the browser to keep
+   * its answers (`no-store`) the land's files come twice. Easiest to undo: the one call in `kitHolds`.
+   */
+  warm(level: string): void {
+    if (this.level === level || this.warmed.has(level)) return;
+    this.warmed.add(level);
+    try { this.door.warm?.(level, this.looks(level)); } catch { /* the land's own load asks for its files */ }
+  }
   /**
    * EACH SHEET OF A PACK IS SENT TO THE CARD BEFORE THE LAND'S FIRST STEP (the lead's ruling of Dec 4, 2026,
    * 4:56 PM MT, cure (b) of the 2048 px packs, as the sheets builder names it, 7:34 PM MT: a land lies on

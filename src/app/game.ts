@@ -8,7 +8,7 @@ import type { SceneStandIn } from '../contracts/level-scene';
 import { createStage, finish } from '../core/renderer';
 import type { Stage } from '../core/renderer';
 import { noInsets } from '../core/window';
-import { levelId, optionOn } from '../sim/contract/index';
+import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar } from '../ui/compose';
@@ -400,6 +400,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!takes(next, () => { lackingKey = key; }, () => { if (lackingKey === key) lackingKey = null; })) return false;
     if (!firstLaid) {
       firstLaid = true;
+      // THE LAND IS ASKED AS SOON AS THE TITLE STANDS (the lead's ruling of Dec 6, 2026, 6:58 AM MT: "beside the
+      // ride's rows of the kit and before the menus' rows. Which land: the one the save's Resume names, else
+      // land 1"): the door's warming (src/app/world.ts `warm`), before the kit is told to fetch its rest.
+      // PICK (the same ruling; game-plan/GAME-PLAN-exact-rules.md l.145, I3): Resume is on no road yet
+      // (src/app/core.ts `account`), so every save's land is land 1's first level, the level of a first ride.
+      world.warm(firstRideStart(core.data).level);
       void kit.rest?.();
       world.common();
       void everyBar();
