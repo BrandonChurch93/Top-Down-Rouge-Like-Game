@@ -1440,13 +1440,13 @@ try {
       await w.context.close();
     }
   }
-  // --reach greatsword --starter greatsword --reachfrom 900 --reachages 1,4,8,11 [--reachnear 2.5 --reachcrowd 6] [--reachstate today|trial|thin|over|none] [--reachalpha 0]:
+  // --reach greatsword --starter greatsword --reachfrom 900 --reachages 1,4,8,11 [--reachnear 2.5 --reachcrowd 6] [--reachstate today|trial|thin|over|strong|none] [--reachalpha 0]:
   // WHERE A WEAPON OF HIS STRIKES (the lead's order of Dec 6, 2026, 9:28 AM MT), A BLOW OF A REAL RIDE: the page's own rider with that weapon from the start; from
   // the tick named the ride goes on a tick at a time until the RULES list a shape of the weapon they did not list the tick before (a blow begins) while --reachcrowd bodies
   // or more stood in it the tick before and --reachleft or more still live in it (dev.ts, blowNow: aimed, ahead; a flying shape's lane is carried on to --reachnear L) and no older shape of the weapon is listed (--reachphase tell: and the new shape is of that phase); the picture is then drawn at each of --reachages STEPS of the rules (dev.ts, rideOn: a step is a tick of the world but while a hand of cards holds the world still, when the scene's own clock runs the show on; the json says how many of the steps the world stood)
   // after it, as <out>/reach-<window>-<look>-<state>-a<age>.png. The blow is found by the state alone, so every state of the sheet finds the same one (the
   // sheet's script checks the tick). `today`: the game's painters. `none`: a painter that lays nothing for the weapon's shapes (the bare twin a sheet's script reads
-  // the paint against). `trial`, `thin`, `over`: the switches of the trial code (dev.ts, reach; laid by assets-src/fx-greatsword/reach_code.py, refused without it).
+  // the paint against). `trial`, `thin`, `over`, `strong`: the switches of the trial code (dev.ts, reach; laid by assets-src/fx-greatsword/reach_code.py, refused without it).
   // Every state draws at the same ticks the same number of times, so the scene's shake is the same in all of them. <out>/reach-<window>-<look>-<state>.json says each.
   if (typeof a.reach === 'string') {
     const look = a.reach;

@@ -9,6 +9,8 @@
 // on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { FrameBook, SettingsOf } from './steel';
+import { heldLeft } from './reach';
+import { lightLeft } from './weapons';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
 export const LANCE_PART = 'fx-lance';
@@ -60,7 +62,7 @@ export const LANCE = {
  * as the hit and no longer. The burst at the point is as wide as the lane (part.json's PICK, take 2); the
  * streak behind it is thinner: a lance is thin.
  */
-export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: number): WorldPainter {
+export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: number, held = false): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const lane = Math.hypot(dx, dy);
@@ -76,7 +78,10 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     // how far the point has gone, and how much of the thrust's light is left
     const out = length * (LANCE.from + (1 - LANCE.from) * thrown(t / LANCE.outBy));
     const late = clamp01((t - LANCE.fadeFrom) / (1 - LANCE.fadeFrom));
-    const light = (1 - late * (1 - LANCE.fadeTo)) * brightness;
+    // TRIAL (reach.ts): `held`, a lane the rules have let go: the thrust goes out as every light does, the after-light holds
+    const gone = held && item.endAt !== undefined;
+    const light = (1 - late * (1 - LANCE.fadeTo)) * brightness * (gone ? lightLeft(item, sink) : 1);
+    const stays = gone ? heldLeft(item, sink) : 1;
     const tipL = Math.min(tip.wL * k, out);
     const px = item.x + ux * out, py = item.y + uy * out;
     const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, x: number, y: number, wL: number, alpha: number): void => {
@@ -86,7 +91,7 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
       sink.picture(name, x, y, wL, f.hL * k, rot, WHITE, a * LANCE.glow, f.ax, f.ay, true);
     };
     // the afterimage under the thrust: the whole of the lane the point has passed, stronger as the thrust thins
-    lay(`${LANCE_PART}/after`, after, px, py, out, late * LANCE.after * brightness);
+    lay(`${LANCE_PART}/after`, after, px, py, out, late * LANCE.after * brightness * stays);
     // the streak from the knight to where the point begins, stretched along the lane; then the point
     lay(`${LANCE_PART}/thrust-body`, body, px - ux * tipL, py - uy * tipL, out - tipL, light);
     lay(`${LANCE_PART}/thrust-tip`, tip, px, py, tipL, light);
