@@ -12,18 +12,32 @@
 //  (2) AS BUILT, lever off: he at the floor's foot, the top of the outer ring lies under the foot of the
 //      window's own top interface (the fault the row names);
 //  (3) lever on, once the camera rests in the locked ring: on no tick of a ride down to the wall, along it,
-//      back and down again does the top of the outer ring lie under that foot;
-//  (4) lever on, he at the floor's foot: the top of the outer ring lies ON the foot (the stop costs no more
-//      of the view than the wall asks) and the whole outer ring is in the window under the foot;
-//  (5) lever on, where he stands in the window at the floor's foot: his ring's reach, the outer ring and the
-//      foot, over the window's height (the figure the lead asked to have MEASURED; printed);
+//      back and down again does the top of the outer ring lie under that foot while he stands above the
+//      line of (9);
+//  (4) lever on, he as low in the floor as he can stand above the line of (9): the top of the outer ring
+//      lies ON the foot (the stop costs no more of the view than the wall asks);
+//  (5) lever on, where he stands in the window at the floor's foot (the figure the lead asked to have
+//      MEASURED; printed);
 //  (6) lever on, nothing jumps: when the ring comes, locks and goes the rectangle moves by the catch-up
 //      alone, on no step farther than the catch-up's share of the way to where it is going;
-//  (7) lever on, a ring taller than the HUD-clear rectangle: the stop gives way before he is nearer the
-//      window's lower edge than the plan's least (l.176, "never letting the knight get closer than 3.0 L to
-//      the edge");
+//  (7) lever on, a ring taller than the HUD-clear rectangle: he at the floor's foot stands on the line of
+//      (9), which is no nearer the window's lower edge than the plan's least (l.176, "never letting the
+//      knight get closer than 3.0 L to the edge");
 //  (8) lever on, every other window and the upright phone outside a ring: the rectangle of every tick is the
 //      one of the lever off, to the bit.
+// REV 2 (the lead's ruling of Dec 6, 2026, 3:29 PM MT: "(i) THE GIVE-WAY IS THE THUMB ZONE: the stop yields so
+// that he never stands lower in the window than the line where the thumb zone begins (the 60 percent of
+// SCREENS-run.md l.1297 ...) so at the foot of the floor the top of the ring passes under the bar by the 2.1
+// to 2.7 L you measured, and nowhere else; (ii) THE RELEASE at the end of a fight eased over
+// boss_camera_ease_s"). The line is the setting's (touch_stick_zone_pct, BALANCE-feel.md l.270, l.525: the
+// lower share of the window where the stick may anchor), so:
+//  (9) lever on: on no tick of a ride in the ring does he stand lower in the window than the line where the
+//      thumb zone begins; he at the floor's foot stands ON it, and the top of the outer ring then lies under
+//      the foot by his reach across the floor, the outer ring and the foot less the line's depth, and by
+//      nothing on any tick he stands above the line ((3));
+//  (10) lever on, the fight ends with him at the floor's foot: the place the camera goes to is let go over
+//      boss_camera_ease_s by the camera's own smooth step, so on no step after the end does the rectangle
+//      move farther than the steepest of that curve gives, and it comes to his rest place.
 // The windows are the showcase's own, each with the whole view the app hands the rules, under every kind of
 // bar. No number is typed: every length is a setting's or the layout's.
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -58,6 +72,8 @@ const BODY = settingNumber('rider_body_radius_L');
 const KEEP = proseNumber('camera_ring_knight_min_edge_L');
 const REST_Y = settingNumber('camera_rest_y_portrait');
 const ZONE = settingNumber('touch_stick_zone_pct') / PER_CENT;
+/** The line where the thumb zone begins, as a share of the window's height from its top. */
+const LINE = 1 - ZONE;
 const EASE = ticksOf(settingNumber('boss_camera_ease_s'));
 const WARNING = ticksOf(settingNumber('boss_warning_s'));
 /** What the catch-up leaves of a gap in one step (BALANCE-feel.md l.174). */
@@ -178,29 +194,57 @@ describe('(1), (2) the lever is off, and what the build shows today', () => {
 describe('(3) to (5) the lever on: the top of the ring is held at the foot', () => {
   for (const w of UPRIGHT) {
     for (const [r, ring] of [[RING_R, 'the standard ring'], [LORD_R, 'a lord\'s ring']] as const) {
-      it(`${w.name} ${w.kind}, ${ring}: on no tick of a ride down to the wall, along it, back and down again does the top of the outer ring lie under the foot`, () => on(() => {
+      it(`${w.name} ${w.kind}, ${ring}: on no tick of a ride down to the wall, along it, back and down again does he stand lower than the line where the thumb zone begins, and the top of the outer ring lies under the foot only while he stands on that line`, () => on(() => {
         const f = fight(w, r);
         expect(clearH(f)).toBeGreaterThan((r + BAND) * TWO);
         let worst = -Infinity;
+        let lowest = -Infinity;
+        let onLine = 0;
         const each = (): void => {
-          worst = Math.max(worst, hidden(f));
+          lowest = Math.max(lowest, share(f));
+          if (share(f) < LINE - SMALL) worst = Math.max(worst, hidden(f));
+          else onLine += 1;
         };
         for (const [x, y] of [[0, 1], [1, 1], [-1, 1], [0, -1], [1, 0], [0, 1], [-1, 0], [0, 1]] as const) {
           steer(f, x, y);
           tick(f, LONG, each);
         }
+        expect(lowest).toBeLessThanOrEqual(LINE + SMALL);
         expect(worst).toBeLessThanOrEqual(SMALL);
+        // He comes to the line where the floor reaches under it: where the line with the ring's top on the foot
+        // lies above the floor's foot.
+        const foot = hudFoot(f.state) * f.state.view.zoom;
+        expect(onLine > 0).toBe(LINE * f.state.view.h - foot - (r + BAND) < r - BODY);
       }));
     }
 
-    it(`${w.name} ${w.kind}: he at the floor's foot, the top of the outer ring lies on the foot and the whole outer ring is in the window`, () => on(() => {
+    it(`${w.name} ${w.kind}: he at the floor's foot stands on the line where the thumb zone begins, the top of the outer ring under the foot by what the line asks and no more, the whole outer ring's foot in the window`, () => on(() => {
       const f = fight(w);
       toFoot(f);
-      expect(hidden(f)).toBeCloseTo(0, 9);
-      expect(bottom(f.state.view)).toBeGreaterThan(ringFoot(f));
-      // Where he stands: his reach across the floor, the outer ring above its middle and the foot, over the height.
+      expect(f.state.rider.pos.y).toBeCloseTo(f.state.boss!.ring!.y + RING_R - BODY, 9);
+      expect(share(f)).toBeCloseTo(LINE, 9);
+      // What lies under the foot: his reach across the floor, the outer ring above its middle and the foot,
+      // less the line's depth in the window. With no give-way he would stand that much inside the zone.
       const foot = hudFoot(f.state) * f.state.view.zoom;
-      expect(share(f)).toBeCloseTo((RING_R - BODY + RING_R + BAND + foot) / f.state.view.h, 9);
+      const under = RING_R - BODY + RING_R + BAND + foot - LINE * f.state.view.h;
+      expect(under).toBeGreaterThan(0);
+      expect(hidden(f)).toBeCloseTo(under, 9);
+      expect(bottom(f.state.view)).toBeGreaterThan(ringFoot(f));
+    }));
+
+    it(`${w.name} ${w.kind}: he as low in the floor as the line lets the stop hold, the top of the outer ring lies on the foot`, () => on(() => {
+      const f = fight(w);
+      const foot = hudFoot(f.state) * f.state.view.zoom;
+      // Where he stands on the line with the top of the outer ring on the foot: so far under the ring's middle.
+      const low = LINE * f.state.view.h - foot - (RING_R + BAND);
+      expect(low).toBeGreaterThan(0);
+      expect(low).toBeLessThan(RING_R - BODY);
+      // He is set there, a hair above it, and the camera comes to rest.
+      f.state.rider.pos.y = f.state.boss!.ring!.y + low - SMALL;
+      steer(f, 0, 0);
+      tick(f, LONG);
+      expect(hidden(f)).toBeCloseTo(0, 9);
+      expect(share(f)).toBeCloseTo(LINE, 9);
     }));
   }
 });
@@ -235,13 +279,28 @@ describe('(6) the lever on: nothing jumps when the ring comes, locks and goes', 
       lock(f);
       tick(f, EASE, each);
       toFoot(f, each);
-      // The fight ends with him at the floor's foot: the stop lets go, and the camera goes to him by the catch-up.
+      // The fight ends with him at the floor's foot: the stop lets go over boss_camera_ease_s (rev 2, (10)),
+      // and the camera comes to his rest place. He stands, so every step of the rectangle is the camera's own.
       f.state.boss = null;
       steer(f, 0, 0);
       const held = f.state.view.y;
+      const gap = f.state.rider.pos.y + (f.state.view.h / TWO - REST_Y * f.state.view.h) - held;
+      expect(gap).toBeGreaterThan(0);
+      // The steepest of the smooth step t x t x (3 - 2t) is three halves of its mean: the most the place the
+      // camera goes to moves in one step, and the catch-up behind it moves no faster.
+      const steepest = ((TWO + 1) / TWO) * (gap / EASE);
+      let after = 0;
       tick(f, 1, each);
       atEnd = Math.abs(f.state.view.y - held);
-      tick(f, LONG, each);
+      let last = f.state.view.y;
+      tick(f, LONG - 1, () => {
+        each();
+        after = Math.max(after, Math.abs(f.state.view.y - last));
+        last = f.state.view.y;
+      });
+      expect(Math.max(after, atEnd)).toBeLessThanOrEqual(steepest + SMALL);
+      // And that is less than the first step the catch-up alone would take over the same way (the swoop of rev 1).
+      expect(steepest).toBeLessThan((1 - LEFT) * gap);
       expect(share(f)).toBeCloseTo(REST_Y, 6);
       expect(most).toBeGreaterThan(0);
       console.log(`RING TOP STEP ${w.name} ${w.kind}: the largest step of the rectangle over the ring's coming, lock, a ride to the floor's foot and the fight's end: ${most.toFixed(4)} L; the step on the tick the fight ends, he at the foot: ${atEnd.toFixed(4)} L; his own step at his card's speed: ${(f.state.build.derived.mountSpeed * stepSeconds()).toFixed(4)} L`);
@@ -251,7 +310,7 @@ describe('(6) the lever on: nothing jumps when the ring comes, locks and goes', 
 
 describe('(7) the lever on: a ring taller than the HUD-clear rectangle', () => {
   for (const w of UPRIGHT) {
-    it(`${w.name} ${w.kind}: he at the floor's foot stands no nearer the window's lower edge than the plan's least`, () => on(() => {
+    it(`${w.name} ${w.kind}: he at the floor's foot stands on the line where the thumb zone begins, no nearer the window's lower edge than the plan's least`, () => on(() => {
       const probe = fixture(w);
       // A floor as wide as the rectangle under the foot is tall: with its band the outer ring is taller.
       const r = (probe.state.view.base.h - hudFoot(probe.state)) / TWO;
@@ -259,8 +318,9 @@ describe('(7) the lever on: a ring taller than the HUD-clear rectangle', () => {
       expect((r + BAND) * TWO).toBeGreaterThan(clearH(f));
       toFoot(f);
       expect(f.state.rider.pos.y).toBeCloseTo(f.state.boss!.ring!.y + r - BODY, 9);
-      // The catch-up has come to rest on it: his distance from the lower edge is the least, and no less.
-      expect(bottom(f.state.view) - f.state.rider.pos.y).toBeCloseTo(KEEP, 6);
+      // The camera rests on it: he stands on the line, which is farther from the lower edge than the least.
+      expect(share(f)).toBeCloseTo(LINE, 9);
+      expect(bottom(f.state.view) - f.state.rider.pos.y).toBeGreaterThanOrEqual(KEEP);
     }));
   }
 });
@@ -324,7 +384,7 @@ describe('THE MEASURE (printed): where he stands at the floor\'s foot, and what 
       console.log(`RING TOP ${w.name} ${w.kind}: window ${v.w.toFixed(3)} x ${v.h.toFixed(3)} L, foot ${foot.toFixed(3)} L (strip ${f.state.view.base.hudTop.toFixed(3)}), clear ${(v.h - foot).toFixed(3)} L, outer ring ${((RING_R + BAND) * TWO).toFixed(3)} L; `
         + `OFF: the top passes under the foot once he stands ${first.toFixed(3)} L under the ring's middle; at the floor's foot ${hiddenOff.toFixed(3)} L of the ring's top lie under the foot; below him ${belowOff.toFixed(3)} L riding into the wall, ${restBelow.toFixed(3)} L standing; `
         + `ON: he stands ${(at * PER_CENT).toFixed(1)} per cent down the window (rest ${(REST_Y * PER_CENT).toFixed(1)}), ${(bottom(v) - f.state.rider.pos.y).toFixed(3)} L of window below him, ${(bottom(v) - ringFoot(f)).toFixed(3)} L of them past the ring's outer foot; `
-        + `the stick's zone begins ${((1 - ZONE) * PER_CENT).toFixed(1)} per cent down: he is ${((at - (1 - ZONE)) * v.h).toFixed(3)} L inside it`);
+        + `the stick's zone begins ${(LINE * PER_CENT).toFixed(1)} per cent down: he is ${((at - LINE) * v.h).toFixed(3)} L inside it; the top of the ring lies ${hidden(f).toFixed(3)} L under the foot (with no give-way he would stand ${(RING_R - BODY + RING_R + BAND + foot - LINE * v.h).toFixed(3)} L inside the zone)`);
       expect(at).toBeGreaterThan(REST_Y);
     }
   });
