@@ -5,6 +5,27 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 84: A SHEET, NO REV. DEFEAT IN A RING, THE FIELD ALONE UNDER MORE OR LESS BLACK; AND A FAULT OF MY KIT 79 FOUND: DEFEAT ALREADY DIMS ITS FIELD (written 2:36 PM MT by the clock, Dec 6, 2026); stills from the build of 0d1d3de1 (no code over KIT 78 2327b1e4) over main 7e5612b0
+
+By the lead's ruling of 2:11 PM MT ("a second hand sheet, the field dimmed under the whole Defeat screen at 0.35 and at 0.50 ...; the knight, the seal and the panel not dimmed; the cut at 91.0; upright phone and computer; nothing built before my look"). A sheet rides in no round. Nothing built, no layout moved.
+
+FOUND BEFORE IT WAS DRAWN: DEFEAT ALREADY LAYS VICTORY'S BLACK OF 0.50 OVER ITS FIELD. READ: src/ui/binders/results.ts (`FIELD_DIM = 'victory'`, laid on Defeat's owed ground; the knight's piece is laid over the dimmed field) and src/data/ui/styles.json `dim_layer_victory`. MEASURED on the stills with no knight: of 984,201 px of field on the upright phone 12 are brighter than a white under that black could be, of 819,369 on the computer 10. KIT 79 said the field was not darkened ("the field darkened under the whole Defeat screen ... is not drawn here"): THAT WAS WRONG, AND MINE; my own block of KIT 68 had the figure. So of the two ruled cells 0.50 is today's field and 0.35 is LIGHTER than today. I added two darker cells, MINE, each a black styles.json names already: 0.60 (`dim_layer`) and 0.75 (`dim_layer_play`).
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - Defeat in a ring, the field alone under black of 0.35, 0.50 as today, 0.60 and 0.75, the knight, the seal and the panel not dimmed, upright phone and computer, by hand, not approved, nothing built, main 7e5612b0 - 4820x3695.webp (2333476 B). Script: assets-src/ui-kit/proof_defeat_dim.py. Recipe: RECIPE.md, KIT 84.
+
+MEASURED by the script before it wrote: the computer's cell at 0.50 against the game's own still of today differs in 73,227 px (the most 23 levels; 2,072 px by more than 8), all where the knight is laid (how true the hand is); every cell differs from the cell at its left (the upright phone 904,581, 904,274 and 904,567 px; the computer 777,427, 777,307 and 777,365 px).
+
+WHAT I SEE:
+- 0.35: the wall, the gate and the palisade stand as bright as the knight; the panel loses its hold; worse than today on both windows.
+- 0.50, today: as KIT 79's cell at 91.0 on the upright phone; the computer as the game draws it.
+- 0.60: the field falls back a step, the knight and the panel stand forward; the wall under him is still read as a wall. The knight still lies ON the ground: his shadow reads.
+- 0.75: the field is near night; the knight, painted in daylight, reads as a picture laid on the screen and his shadow is lost in the dark; on the computer the paving's drawing is nearly gone.
+
+MY PICK: 0.60 for Defeat alone, as a row of its own beside `dim_layer_victory` (the data builder's row, the apps builder's reading; nothing built by me), with the cut at 91.0 on the upright phone. If one black for Victory and Defeat is wanted: stay at 0.50, and the upright phone gains by the place alone.
+
+NOT DONE / UNKNOWN: nothing built; the iPad and the sideways phone; the grass of LA1.1; Text 125 and 150; Victory under 0.60. NOT RUN: any test (a script and a picture only).
+
+
 ## KIT 82: A SHEET, NO REV. THE SEVEN ROWS THE KIT DRAWS BY CODE AS THE GAME DRAWS THEM TODAY, THE LOOK O1712 OWES (written 2:11 PM MT by the clock, Dec 6, 2026); stills from the source of db2060de over main 7e5612b0
 
 WHY NOW: no rev in hand; KIT 79, 80 and 81 wait on the lead's word; work/OWED.md O1712 (l.2384) owes "one sheet from the kit's builder" of the rows by code that are not judged, and the mapper's pick sets the three with no status on the same sheet. Nothing is built, nothing changed: no row of the register, no file of the pack, no line of `pipeline/art/ui_kit.mjs`.

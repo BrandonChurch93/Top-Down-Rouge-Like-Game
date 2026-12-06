@@ -1605,6 +1605,16 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 84: Defeat in a ring, the field alone under more or less black, the knight, the seal and the panel as they are; a sheet by hand, nothing built, nothing generated
+
+Written 2:37 PM MT by the clock, Dec 6, 2026. By the lead's ruling of 2:11 PM MT. No take, no call of a model.
+
+- THE STILLS: `node tools/views.mjs screens-run --only still5` (the computer) on the build of 0d1d3de1 with `dist/assets/ui/kit/art.defeat.knight.sword.png` answered by a clear picture of its size (410 x 194, alpha 0) for the time of the still and set back from `public/` (`cmp`, `diff -rq public/assets/ui dist/assets/ui` clean): `out/work/free/bare/ring/wide.png`. The first try made the still with the knight in it: the tool built `dist/` anew before the still and so wrote the picture back; made again on the fresh build, it differs from today in 108,877 px. The upright phone's still with no knight is KIT 79's. The two floors that tell the panel from the field are KIT 78's stills (`out/work/free/wired/{ring,level1}/`).
+- BY HAND (`proof_defeat_dim.py`): the field is every px outside the panel (inside the layout's box `Defeat panel`, the largest piece that is the same on both floors within 4 levels, holes filled) and the seal (the piece that is the same on both floors and stands on the middle of the panel's top). Its px are multiplied by (1 - black) / (1 - today's black); today's black is read from `src/data/ui/styles.json` `dim_layer_victory`, and the script stops if `src/ui/binders/results.ts` no longer lays it on Defeat. The blacks: 0.35 (the ruling), 0.50 (today), and `dim_layer` and `dim_layer_play` of the same file (mine). The knight is laid over the field, bilinear on colour times alpha, at the box's own place to a part of a px: the computer, the pack's piece in the layout's box `PLACEHOLDER Defeat art`; the upright phone, KIT 79's cut free with its box's top at 91.0 units, the seal laid back over him.
+- MEASURED by the script before it wrote: the hand's cell at 0.50 on the computer against the game's own still, 73,227 px differ, the most 23 levels, 2,072 px by more than 8; every cell differs from the cell at its left.
+- THE SHEET: `proof/Dusk Knight - Defeat in a ring, the field alone under black of 0.35, 0.50 as today, 0.60 and 0.75, the knight, the seal and the panel not dimmed, upright phone and computer, by hand, not approved, nothing built, main 7e5612b0 - 4820x3695.webp` (2333476 B, WebP at quality 88). Not approved; nothing built.
+- `PYTHONDONTWRITEBYTECODE=1 python3 assets-src/ui-kit/proof_defeat_dim.py sheet "main 7e5612b0" "<the head in words>"`
+
 ## KIT 82: the seven rows the kit draws by code, as the game's painter draws them today; the look O1712 owes; a sheet, nothing built, nothing generated
 
 Written 2:11 PM MT by the clock, Dec 6, 2026.
