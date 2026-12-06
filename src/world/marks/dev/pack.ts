@@ -10,14 +10,14 @@
 // The bodies are la1's (the only land with a pack), so the page enters la1 whatever floor is asked: the
 // floor is the state's own land's (the scene's stand-in by code for the lands that have no pack yet).
 // The state it lays is dev/pack-state.ts's (no pixi there), so that the rides' measure can read under Node
-// the very state these stills draw (dev/rides-cover.mjs --dense). It reads no clock.
+// the very state these stills draw (dev/rides-cover.mjs --dense). It reads no clock and is handed none (the measure times its calls from its own side).
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { kitCardDurationS, kitCardNumber, levels, settingNumber } from '../../../data/index';
 import type { State } from '../../../sim/contract/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import { install } from '../../index';
-import { packState } from './pack-state';
+import { packState, sweepHead, sweepLine } from './pack-state';
 import type { Asked } from './pack-state';
 import type { CapName } from './pack-places';
 import { makerIn } from './maker';
@@ -34,10 +34,12 @@ import { chevronsHanded, chevronsOver } from './chevron-hand';
 import { laneCardOf } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
 import { sweepsHanded, sweepsOver } from './sweep-hand';
-import { sweepCardOf } from './sweep-lay';
+import { backOf, sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
 import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
+import { sparkOver, sparksHanded } from './spark-hand';
+import { sparkCard } from './spark-lay';
 import { gustSettleReachL, gustSettleStepOf } from '../gust';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -49,6 +51,8 @@ const scene = createLevelScene();
 top.addChild(scene.root);
 scene.resize(width, height);
 let shown: State | null = null;
+/** The states of the measure's ride (rideLoad), in their order. */
+let ridden: State[] = [];
 
 // The world's door, as the app calls it: the shared pack and la1's (the pack's bodies are la1's).
 const door = install('/assets/');
@@ -80,11 +84,14 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   chevronsOver(asked.lay === 'lane' && asked.word !== false, asked.chevrons);
   // A swept cone's edge by hand (dev/sweep-hand.ts): asked of the lay `sweep` alone, and not with `word` false.
   const swept = asked.lay === 'sweep' && asked.word !== false ? sweepCardOf(asked.sweep ?? 'V1') : null;
-  sweepsOver(swept ? swept.turn : null, asked.edge, swept ? { ...(asked.part === true ? { full: swept.full } : {}), reduce: asked.reduce === true } : {});
+  // Of a beam's cone (F1) the beam's middle line in its strike is the lay's own (dev/pack-state.ts, sweepLine).
+  sweepsOver(swept ? swept.turn : null, asked.edge, swept ? { ...(asked.part === true ? { full: swept.full } : {}), reduce: asked.reduce === true, ...(swept.wide > 0 ? { beam: { wide: swept.wide, line: asked.part === true && asked.marks === 'live' ? sweepLine(asked, width / height) : null } } : {}), ...(swept.disk > 0 ? { head: asked.part === true && asked.marks === 'live' ? sweepHead(asked, width / height) : null, notches: asked.notch !== false } : {}) } : {});
   // A lane's teeth by hand (dev/teeth-hand.ts): asked of the lay `teeth` alone, and not with `word` false.
   // `wired`: the word stands in the state and nothing is handed by hand; Reduce Motion is then the scene's own.
   teethOver(asked.lay === 'teeth' && asked.word !== false && asked.wired !== true, asked.reduce === true);
   scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
+  // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
+  sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;
@@ -167,11 +174,11 @@ const packDev = {
   },
   /** How many cones the page handed the painter with the word of the sweep since it began (dev/sweep-hand.ts). */
   sweepsHanded,
-  /** Of the lay `sweep` (dev/sweep-lay.ts): the card's name, the rules' ticks in a second, and how many its tell and its strike last. */
-  sweepCard(which: SweepWhich): { name: string; hz: number; tell: number; strike: number; turn: number } {
+  /** Of the lay `sweep` (dev/sweep-lay.ts): the card's name, the rules' ticks in a second, how many its tell and its strike last, and its near edge as a share of its reach (0: no hole). */
+  sweepCard(which: SweepWhich): { name: string; hz: number; tell: number; strike: number; turn: number; hole: number; wide: number; back: number; reach: number; disk: number; wedge: number; diskOff: number; headOn: number } {
     const hz = settingNumber('sim_step_hz');
     const card = sweepCardOf(which);
-    return { name: card.name, hz, tell: Math.max(1, Math.round(card.tellS * hz)), strike: Math.max(1, Math.round(card.strikeS * hz)), turn: card.turn };
+    return { name: card.name, hz, tell: Math.max(1, Math.round(card.tellS * hz)), strike: Math.max(1, Math.round(card.strikeS * hz)), turn: card.turn, hole: card.reach > 0 ? card.inner / card.reach : 0, wide: card.wide, back: backOf(card), reach: card.reach, disk: card.disk, wedge: card.wedge, diskOff: Math.round(card.diskOffS * hz), headOn: Math.round(card.headOnS * hz) };
   },
   /** How many lanes the page handed the painter with the word of the teeth since it began (dev/teeth-hand.ts). */
   teethHanded,
@@ -180,6 +187,13 @@ const packDev = {
     const hz = settingNumber('sim_step_hz');
     const card = teethCardOf();
     return { name: card.name, gap: card.gap, wide: card.wide, hz, tell: Math.max(1, Math.round(card.tellS * hz)), stamp: Math.round(card.stampS * hz) };
+  },
+  /** How many sparks the page laid in a cure since it began (dev/spark-hand.ts). */
+  sparksHanded,
+  /** Of the lay `spark` (dev/spark-lay.ts): the pop's radius in L, the rules' ticks in a second, how many a link's delay and a pop's strike last. */
+  sparkCard(): { name: string; radius: number; hz: number; delay: number; strike: number } {
+    const card = sparkCard();
+    return { name: card.name, radius: card.radiusL, hz: card.hz, delay: card.delayTicks, strike: card.strikeTicks };
   },
   /** How many second items of a danger mark (R123) reached the page while a view was set. */
   linesSeen,
@@ -200,6 +214,42 @@ const packDev = {
   drawOnly(n: number): void {
     if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
     for (let i = 0; i < n; i++) scene.draw(shown, 0.5);
+  },
+  /**
+   * A ride for the measure of a step's time (dev/sweep-cost.mjs): the states of `asks` in their order, each
+   * stepped and drawn to its end on the card as the game does a step (the scene's tick, its draw, the card's),
+   * with no new load between them: what a mark makes anew from one step to the next is in the time. The first
+   * ask is loaded as every still's is (the page's hands are set by it and stay). The page reads no clock and
+   * is handed none (tests/no-clock.test.ts: no file of src/ names one): the measure times each call from its
+   * own side, so a step is two calls, `rideList` (the scene's tick and draw alone: the list made and laid, the
+   * shapes made; nothing asked of the card yet) and `rideCard` (the card's work to its end), and what a call
+   * costs by itself is `nothing`'s. Said: how many states the ride holds.
+   */
+  rideLoad(asks: Asked[]): number {
+    ridden = [];
+    if (asks.length === 0) return 0;
+    load(asks[0]!);
+    ridden = asks.map((ask) => {
+      const { state, tick } = packState(ask, width / height);
+      state.clock.tick = tick;
+      state.clock.wave = tick;
+      state.run.gateTick = tick;
+      return state;
+    });
+    return ridden.length;
+  },
+  /** The scene's tick and its draw of the ride's state `i`: the first half of a step. */
+  rideList(i: number): void {
+    const state = ridden[i];
+    if (!state) throw new Error(`The ride holds no state ${i}: call packDev.rideLoad first`);
+    scene.tick(state, []);
+    scene.draw(state, 0.5);
+    shown = state;
+  },
+  /** The card's work on what was last laid, to its end: the second half of a step. */
+  rideCard(): void {
+    stage.renderer.render(top);
+    finish(stage);
   },
   /** Nothing: what a call into the page costs by itself. */
   nothing(): number { return 0; },

@@ -1,0 +1,13 @@
+KIT 73, RED FIRST: row (h) of tests/world/kit/lay_measure.mjs, the level plate, as it was read BEFORE the lead's ruling of Dec 6, 2026, 3:23 AM MT was built into the measure.
+Written before the measure was changed. Run: node tests/world/kit/lay_measure.mjs --from out/work/tests/lay, 11:15 AM MT, on the stills of agent/world-kit 48036801 (holds main fe55e8f6). The same L and R stand on the stills of eb582fea (holds main 7e5612b0, T52), drawn 11:29 AM MT: the new measure prints them in brackets.
+The old measure: the least reach over the face's WHOLE height, which ends at the root of the plate's point, under and over the capitals. The ruling: the room is read at the plate's edge over the capitals' rows.
+
+(h) Text 100: DOES NOT HOLD: the level plate: "Level 21" between the seal and the root of the point
+    FAULT hud/hud_wave wide: ink x99..209, L8 R4 to the nearest painted thing (on the capitals' rows alone L10 R11): L and R 4 px apart, the word right of the room's middle
+    FAULT hud/hud_wave ipad: ink x130..278, L11 R4 to the nearest painted thing (on the capitals' rows alone L15 R13): L and R 7 px apart, the word right of the room's middle
+    FAULT hud/hud_wave phoneUpright: ink x143..298, L9 R5 to the nearest painted thing (on the capitals' rows alone L13 R12): L and R 4 px apart, the word right of the room's middle
+    FAULT hud/hud_wave phoneSideways: ink x272..427, L9 R6.5 to the nearest painted thing (on the capitals' rows alone L13 R13.5): L and R 2.5 px apart, the word right of the room's middle
+    FAULT hud/hud_wave.level1 wide: ink x108..202, L17 R11 to the nearest painted thing (on the capitals' rows alone L19 R18): L and R 6 px apart, the word right of the room's middle
+    FAULT hud/hud_wave.level1 ipad: ink x141..267, L22 R15 to the nearest painted thing (on the capitals' rows alone L26 R24): L and R 7 px apart, the word right of the room's middle
+    FAULT hud/hud_wave.level1 phoneUpright: ink x154..286, L20 R17 to the nearest painted thing (on the capitals' rows alone L24 R24): L and R 3 px apart, the word right of the room's middle
+    FAULT hud/hud_wave.level1 phoneSideways: ink x284..416, L21 R17.5 to the nearest painted thing (on the capitals' rows alone L25 R24.5): L and R 3.5 px apart, the word right of the room's middle

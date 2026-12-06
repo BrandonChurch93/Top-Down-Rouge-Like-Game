@@ -40,27 +40,26 @@
 // What the field does with the word (the copy at the raise, the telling at an end) is the field's and the
 // contract's stub's, and their own tests hold it; in clauses 1 to 5 the role's ask is held through the stub.
 // Every expected number is read from the data by its name.
-import fs from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 // THE TIME LIMITS of the tests of this file, in milliseconds: named numbers of the file's own (the lead's
 // rule 1 of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop, at least 60,000
 // for one that reads a pack, a carried file"). FILE_MS, clauses 1 to 5 and the reading of the carried rides:
 // they ride a fixture. REAL_RIDE_MS, clause 6 and each ride of clause 7: the real loop with every real
-// module. No number of the game.
+// module; it is word-watch.ts's, one number for the files that ask the watch. No number of the game.
 const FILE_MS = 60_000;
-const REAL_RIDE_MS = 240_000;
 vi.setConfig({ testTimeout: FILE_MS });
 import { bossCards } from '../../../src/data/index';
-import { BARRIER_WHATS, ReplayDataSetError, ticksOf } from '../../../src/sim/contract/index';
-import type { Barrier, ReplayFile, SimEvent, State, Vec } from '../../../src/sim/contract/index';
-import { buildModules, createSim, refuseReplay } from '../../../src/sim/index';
+import { BARRIER_WHATS, ticksOf } from '../../../src/sim/contract/index';
+import type { Barrier, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { buildModules, createSim } from '../../../src/sim/index';
 import { SKYLORD_KEY, skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Block, SkylordKit } from '../../../src/sim/boss/skylord';
 import { stoneOnStone } from '../../../src/sim/boss/skylord-la1';
-import { BED_SEEDS, EveryTickRider, data, inputsByTick, start } from '../integration/bed';
+import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 import { events, fightOf, hazardById, rideTo, roleFixture, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
+import { REAL_RIDE_MS, newSeen, ofThisDataSet, playedUnderWatch, startsWith, stored, watch } from './word-watch';
+import type { Maker } from './word-watch';
 
 type F = RoleFixture<SkylordKit>;
 type Ended = Extract<SimEvent, { type: 'barrierEnded' }>;
@@ -113,90 +112,19 @@ function bait(f: F, block: Block, during: () => void = () => {}) {
 }
 
 // ---------------------------------------------------------------------------------------------------
-// The watch of a play on the real loop (clauses 6 and 7)
+// The watch of a play on the real loop (clauses 6 and 7): word-watch.ts, asked with the Skylord's word
 
 /** The ends of a block's barrier the ridden fight of clause 6 is ridden to: a count of the test, no number of the game. */
 const ENDS = 2;
 
-/** What the watch saw in a play. */
-interface Seen {
-  /** The numbers of the solids the role's blocks held, on any tick so far. */
-  solids: Set<number>;
-  /** Those of them that lay in the field as a barrier. */
-  lain: Set<number>;
-  /** The ends told of such barriers. */
-  ended: number;
-  /** The steps after which a Skylord's fight stood with its bag. */
-  fought: number;
-  /** What was not as the clause says, each with its tick: the first few. */
-  faults: string[];
-}
-const newSeen = (): Seen => ({ solids: new Set(), lain: new Set(), ended: 0, fought: 0, faults: [] });
-/** The faults a play keeps by name: a count of the test, no number of the game. */
-const KEPT = 8;
-
-/**
- * One step of a play, read after it: the state as it stands and the events the step told.
- * THERE: each block in the role's bag that holds a solid has a barrier of that number in the field.
- * RIGHT: a barrier of such a number carries the word and no other barrier does; an end told of such a
- * number carries the word and no other end does.
- */
-function watch(state: State, told: readonly SimEvent[], seen: Seen): void {
-  const at = state.clock.tick;
-  const fault = (words: string) => { if (seen.faults.length < KEPT) seen.faults.push(`tick ${at}: ${words}`); };
-  const fight = state.boss;
-  const field: Barrier[] = state.field.barriers ?? [];
-  if (fight !== null && fight.own[SKYLORD_KEY] !== undefined) {
-    seen.fought += 1;
-    for (const block of skylordOwn(fight).blocks) {
-      if (block.solid === undefined) continue;
-      seen.solids.add(block.solid);
-      if (!field.some((b) => b.id === block.solid)) fault(`block ${block.id} holds the solid ${block.solid} and the field holds no such barrier`);
-    }
-  }
-  for (const b of field) {
-    if (seen.solids.has(b.id)) {
-      seen.lain.add(b.id);
-      if (b.what !== WORD) fault(`the block's barrier ${b.id} carries ${String(b.what)}`);
-    } else if (b.what === WORD) fault(`the barrier ${b.id}, no block of the role's, carries the word`);
-  }
-  for (const e of told) {
-    if (e.type !== 'barrierEnded') continue;
-    if (seen.solids.has(e.id)) {
-      seen.ended += 1;
-      if (e.what !== WORD) fault(`the end of the block's barrier ${e.id} is told with ${String(e.what)}`);
-    } else if (e.what === WORD) fault(`the end of the barrier ${e.id}, no block of the role's, is told with the word`);
-  }
-}
+/** The maker the watch is asked of: the Skylord's bag and the solids its blocks hold. */
+const BLOCK: Maker = { word: WORD, key: SKYLORD_KEY, solids: (fight) => skylordOwn(fight).blocks.map((b) => b.solid) };
 
 // ---------------------------------------------------------------------------------------------------
 // The stored rides (clause 7)
 
-interface Stored { name: string; file: ReplayFile }
-const ROOT = path.resolve(__dirname, '../../..');
-const stored: Stored[] = ['replays', 'judged'].flatMap((folder) => {
-  const full = path.join(ROOT, folder);
-  if (!fs.existsSync(full)) return [];
-  return fs.readdirSync(full).filter((name) => name.endsWith('.json')).sort().map((name) => ({
-    name: `${folder}/${name}`,
-    file: JSON.parse(fs.readFileSync(path.join(full, name), 'utf8')) as ReplayFile,
-  }));
-});
-/** The place of the Skylord's fight among a level's fights; under 0 where the level has none. */
-const skylordAt = (level: ReplayFile['start']['level']) => data.level(level).fights.findIndex((x) => x.row.role === 'Skylord');
 /** The stored rides that start in a level with a Skylord's fight. */
-const startThere = stored.filter((s) => skylordAt(s.file.start.level) >= 0);
-
-/** Whether a file is a ride of this tree's data set; any other refusal of the loop's is thrown on. */
-function ofThisDataSet(file: ReplayFile): boolean {
-  try {
-    refuseReplay(file, data);
-    return true;
-  } catch (e) {
-    if (e instanceof ReplayDataSetError) return false;
-    throw e;
-  }
-}
+const startThere = stored.filter((s) => startsWith('Skylord', s.file));
 
 describe('the Skylord\'s fallen block says what it is (T49, Barrier.what)', () => {
   it('1. the round block\'s barrier carries the word block, a word of the contract\'s list, from the tick it lies', () => {
@@ -281,7 +209,7 @@ describe('the Skylord\'s fallen block says what it is (T49, Barrier.what)', () =
     for (let steps = 0; state.run.end === null && steps < cap && seen.ended < ENDS; steps++) {
       state.rider.hp = state.rider.maxHp;
       const told = sim.step(rider.inputs(state)).events;
-      watch(state, told, seen);
+      watch(BLOCK, state, told, seen);
       if (told.some((e) => e.type === 'bossKilled' && e.fight === where.fight)) break;
     }
     expect(seen.faults).toEqual([]);
@@ -293,18 +221,14 @@ describe('the Skylord\'s fallen block says what it is (T49, Barrier.what)', () =
   it('7. there are stored rides to speak of, and the data holds levels with a Skylord\'s fight: a ride may start in one', () => {
     expect(stored.length).toBeGreaterThan(0);
     const f = plain();
-    expect(skylordAt(f.state.meta.start.level)).toBeGreaterThanOrEqual(0);
+    expect(data.level(f.state.meta.start.level).fights.some((x) => x.row.role === 'Skylord')).toBe(true);
     // Every stored ride's start names a level of the data, with or without such a fight.
-    for (const s of stored) expect(() => skylordAt(s.file.start.level), s.name).not.toThrow();
+    for (const s of stored) expect(() => startsWith('Skylord', s.file), s.name).not.toThrow();
   });
 
   for (const s of startThere) {
     it.skipIf(!ofThisDataSet(s.file))(`7. ${s.name}, which starts in a level with a Skylord's fight, played anew: every block the role holds lies as a barrier with the word, no other barrier carries it, and each end of such a barrier is told with it`, () => {
-      const { file } = s;
-      const inputs = inputsByTick(file);
-      const sim = createSim(file.start, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
-      const seen = newSeen();
-      for (let played = 0; played < file.steps; played++) watch(sim.state, sim.step(inputs.get(played) ?? []).events, seen);
+      const seen = playedUnderWatch(BLOCK, s.file);
       expect(seen.faults, s.name).toEqual([]);
       // A play in which the Skylord's fight never stood holds no block, and so no word.
       if (seen.fought === 0) expect(seen.lain.size, s.name).toBe(0);

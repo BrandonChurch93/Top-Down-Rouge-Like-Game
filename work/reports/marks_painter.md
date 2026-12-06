@@ -4,6 +4,1015 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 67: THREE SENTENCES OF sweep-beam-wired HELD AS WAITING TESTS FOR T53 (Dec 6, 2026; written 12:24 PM MT, clock read)
+
+Branch `agent/world-marks-t53`, a child of MARKS 66 164e09abeb3356350ad0871ea1e2a0e4c0d52b3b and nothing
+else (the red-first tests of the widened print, 5c948459 on `agent/world-marks-vane`, are NOT under it).
+The lead's order of 12:16 PM MT: the Sovereign does not print the word `sweep.beam` in T53 (it rides T54
+with the contract's inBeamPrint and my widened print), T53 must carry no red, so the sentences that wait on
+that word are held as the repo holds a waiting test (tests/world/effects/glaive.test.ts l.183).
+
+- WHICH WAIT, MEASURED by me on a scratch join (a local branch of 164e09ab with the scene's
+  383f3d58d087bce0c7ba0b6f648a8cb7dd8b5fee merged in, never pushed, deleted after), 12:18:17 to 12:18:55 PM,
+  sweep-beam-wired.test.ts and ring-fence-wired.test.ts alone: 3 failed, 5 passed. The three, all of
+  sweep-beam-wired.test.ts: "at every tick of the strike the scene lists one mark on the ground: live, the
+  word of the sweep's beam ..." (the word: expected 'cone' to be 'sweep.beam'); "at every tick of the tell
+  the scene lists one mark on the ground, in its tell, with the word of the sweep's beam ..." (the same);
+  "at every tick of the strike the painter lays the core once on every place the rules' beam hurts at ..."
+  (no core without the word: expected +0 to be 1). The guard and "no missile" pass there; ring-fence-wired
+  3 of 3 pass there.
+- WHAT MOVED: tests/world/marks/sweep-beam-wired.test.ts, three `it(` into `it.fails(` with the name
+  beginning "EXPECTED FAIL until the lords print sweep.beam with the widened print: ". No other line; no
+  file of src/. They turn back into plain tests in the sha that makes them green (mine, with the widened
+  print, for T54).
+- MEASURED after, each alone, niced, nothing beside it on my machine:
+  - this tree (3d71d777), 12:19:21 to 12:21:07 PM, the list: 151 files, 2,639 passed, 3 failed, 3 expected
+    fail, 0 skipped; tsc 0. The three reds wait the scene's wiring and are green on the join:
+    ring-fence-wired.test.ts 2 ("at every tick a boss's mark passes the face the scene's item of it
+    carries the ring"; "at every tick the painter lays ... nothing beyond the face"), sweep-beam-wired.test.ts
+    1 ("at every tick of the strike the scene lists no missile for the beam").
+  - the scratch join (3d71d777 + scene 383f3d58), 12:21:36 to 12:23:39 PM, the list: 155 files, 2,677
+    passed, 0 failed, 3 expected fail, 0 skipped; tsc 0.
+- NOT RUN: the whole npm test (as ruled); the build; no still, no sheet. The scene's newest head 5c3884ff
+  was not joined (the order names 383f3d58).
+- DISK, MEASURED: 856 MB free at 12:19 PM after throwing away my own old scratch stills, 927 MB at 12:23 PM;
+  under the 1 GB bound, said to the lead at 12:19 PM, who ruled: the child first, the sheet of the widened
+  print waits for space.
+- MANIFEST: src/data/MANIFEST.json, package.json and the lock do not move.
+- Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,734 working minutes at 12:24 PM MT Dec 6.
+
+
+## MARKS 66: THE CURE OF FIVE REDS OF MY TESTS THAT THE SCENE'S WIRING OF paintCut.ring SHOWS ON THE JOINED HEAD (Dec 6, 2026; written 12:10 PM MT, clock read)
+
+Branch `agent/world-marks-vane`, over MARKS 65 bcd43f75 (itself over MARKS 63 25065972, the T53 sha, with
+two sheets and their tool between: no file of the game). The scene builder's mail of 12:02 PM MT: his
+e0eec44b137d0a605861632071aa58b4deca666d (agent/scene-line-wall, over main 7e5612b0 and my 25065972) hands
+`paintCut = { ring }` on the first listing of every mark of the ground that passes a locked ring's face;
+my two ring-fence-wired reds go green on it, and five tests of mine go red, "the cure yours".
+
+- THE RED, MEASURED by me on a scratch join (a local branch of bcd43f75 with origin/agent/scene-line-wall
+  e0eec44b merged in, never pushed, deleted after), 12:03:33 to 12:04:10 PM, the three files alone: 5 failed,
+  8 passed: tests/world/marks/cross-swoop.test.ts 3 ("the Cross Swoop's two lanes stop at the ring wall
+  (MARKS 22)": at the first moment; half way through the first lane's tell; once the second lane fills:
+  "expected 0 to be greater than 0") and tests/world/marks/role-lanes.test.ts 2 ("the Stampede's mark of
+  the Skylord's dives is the card's rectangle grown by the outset (BUILD-36)": S1 Swoop; S4 Cross Swoop: "a
+  place of the card's grown rectangle has no paint"). ring-fence-wired.test.ts 3 of 3 green there.
+- THE CAUSE, both mine, in the tests alone (the painter and the scene do as ruled): each painted the
+  scene's item as listed and called that "the whole mark"; the item as listed carries the ring now, so it
+  is the cut mark already.
+- THE CURE (tests alone; no file of src/): cross-swoop.test.ts `held`: the whole mark is the item bared of
+  the word, the cut one is the bared item with the stand-in's cut, and where the scene hands a word of its
+  own its ring must be the rules' ring (a new line of the law). role-lanes.test.ts `ride`: the row is
+  painted bared of the word: that file asks the card's whole rectangle of the painter; the fence is held
+  by cross-swoop.test.ts and ring-fence-wired.test.ts.
+- MEASURED after, each alone, niced, nothing beside it on my machine:
+  ON THE SCRATCH JOIN (bcd43f75 + scene e0eec44b + this cure): the three files 12:04:25 to 12:05:02: 13
+  passed, 0 failed. My list (tests/world/marks, standins, outside-rides, tests/sim/contract, the scene's
+  aura file, no-clock, engine-math) 12:05:10 to 12:07:07: 151 files, 2,641 passed, 4 failed, 0 skipped: the
+  four of sweep-beam-wired.test.ts (wait the scene's reading of the five words). tsc 0 (12:07:17).
+  ON THIS COMMIT'S OWN TREE (but for this section's lines): the list 12:07:28 to 12:09:18: 151 files, 2,639
+  passed, 6 failed, 0 skipped (the six named: sweep-beam-wired 4, ring-fence-wired 2); tsc 0 (12:09:28).
+- THE LEAD'S LOOK AT MARKS 65 (12:03 PM, the computer page at 60 percent; the upright phone page not looked
+  at): (a) the line alone is enough for the cone: YES; a lane with no word whose last tell step and strike
+  differ by a line alone is a KNOWN LIMIT, judged on a ride; (b) the swept edge waits the BUILT sheet, with
+  his leaning: "the live beam must be the strongest thing in the fan from its first step ... On the BUILT
+  sheet show today beside the edge at two lower strengths; the beam is not brightened beyond its bound."
+  OWED on the BUILT sheet by me: those two lower strengths beside today's.
+- THE CONTRACT BUILDER (12:03 and 12:06 PM): under the new reading the beam turns about the fan's point (a
+  capsule from wide/2 to radius - wide/2 along part.angle, the sides included); it rides a round only with
+  my widened print, until then the lords' F1 keeps the wider cone; inBeamPrint and markPadOf stand at
+  agent/contract-t53 6b6c6664. THIS SHA HOLDS THE OLD READING STILL (the wider cone, as T53's F1): the
+  widened print is the next row and is built over it, red first.
+- NOT RUN: the whole npm test; the build; tests/scenes whole on the join (the scene builder's, MEASURED by
+  him: green); the join with the contract's newest. NOT DONE: the widened print; the BUILT sheet.
+- Free disk 1.4 GB. Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,720 working minutes at 12:10 PM MT.
+
+## MARKS 65: A MEND OF MARKS 64: THE LANE HAS TWO TELLS, AND THE FULLEST ONE WEARS THE LIVE FILL (Dec 6, 2026; written 12:02 PM MT, clock read)
+
+Branch `agent/world-marks-vane`, over MARKS 64 24fc7fa1 (pushed 11:52 AM, never mailed). A sheet and its
+tool again; no file of the game, no test changed.
+
+- THE FAULT OF MARKS 64's WORDS, mine, found a minute after its push and before any mail: its sheet set the
+  live part against a lane's tell handed WITH the chevrons' word (way A: a wash and the chevrons, body
+  143.9 on land 5). The game draws a lane two ways (READ: src/sim/enemies/bodies.ts laneWay, elites/play.ts
+  printedOf, boss/index.ts LungeWord: the word 'chevrons' where the card's line names way A, else 'lane');
+  WITHOUT the word the tell is the band that fills the lane, and at its last step THAT is the tell which
+  "stands fullest and nearest the fill" (the lead's ruling of 11:42 AM). MARKS 64's line "SO: the live
+  part's fill stands exactly as far from the fan's wash as a live lane's from its own tell at its last
+  step" holds of a lane with the word alone; its line "This corrects MARKS 62 ... (143.9)" is WITHDRAWN:
+  which lane's tell MARKS 62's 124.0 was read from is not measured again here (UNKNOWN).
+- THE SHEETS AGAIN (dev/apart-sheet.py, a column more; stills by dev/chevron-still.mjs `--lanes charge`,
+  shots floor, a-100, b-100, live-a, and by dev/sweep-still.mjs as before; lands LA5 and LA2, windows wide
+  and phoneUpright; software, SwiftShader, browser 159.0.8154.6): on each floor, at the game's own size:
+  a lane's tell at its last step with the word | the same with no word (the band at its fullest) | the lane
+  live | F1's fan at its tell's last step | its strike half run.
+  assets-src/marks/proof/"Dusk Knight - live part against a tell at its last step, palest and darkest floor,
+  computer - 3066x1840.png" (491,902 B) and "... upright phone - 2389x2890.png" (541,502 B); the two of
+  MARKS 64 (2670x1812, 2028x2834) are taken out. Looked at by me, both, whole.
+- MEASURED by the script before each sheet was written: every picture of a sheet differs from every other
+  (rows.py, refuse_equal); the script refuses a lane whose tell (either way) and live are one picture.
+- THE FIGURES, STATED (the tool's read of drawn pictures; no test holds them; the same to the tenth in both
+  windows; the lane's body is read over the bare floor alone, since on the upright phone a pale patch of
+  land 5 lies under a part of the lane and moved the middle figure of a first pass to 134.4). Light of
+  255; colour apart by CIE76:
+  LA5, the palest (bare floor 168.7): lane's tell with the word 143.9; with no word 121.9; live 121.9.
+  LA2, the darkest (bare floor 73.5): 81.6; 79.5; 79.5.
+  The lane live against its fullest band: 0.0 of light and 0.0 of colour on both floors; 70 and 69 of 100
+  of the body's pixels are the very same pixel in both on the computer (LA5, LA2), 67 on the upright phone;
+  the rest is the band's soft far end. What differs is the outline: across the lane's middle the tell wears
+  a dark line (6 to 7 px a side on the computer, 4 on the upright phone, by a walk across the stills), the
+  live lane a pale one (9 to 10 px a side on the computer, 8 to 9 on the phone, light 180.3).
+  The cone's live beam (fill 121.9 / 79.5, line 180.3): from the fan's wash and from a lane's tell with the
+  word 22.0 of light and 17.4 of colour (LA5), 2.1 and 15.1 (LA2); from a lane's fullest band 0.0 and 0.0.
+- SO, against the ruling's measure ("the two must tell apart there at 100 percent on the palest and the
+  darkest floor, upright phone and computer"): BY FILL the live part and the fullest tell of a lane do NOT
+  tell apart: they are one fill, on every floor and in both windows. BY THE LINE they do, by my look at
+  both sheets at 100 percent: a hard dark outline against a broad pale one. That is the lane's own way B as
+  it stands in the game (the band fills up to the live fill; the strike is the line turning pale), not a
+  thing of the swept cone; the cone's live part inherits it by the bound of 10:16 AM. Not settled by me.
+- A fresh eye would fault, by kit/FAULTS.md, beside MARKS 64's four (which stand): (5) ONE THING READS AS
+  ANOTHER: a lane with no word in the last step of its tell and the same lane live are told apart by the
+  colour of a line a few px broad and nothing else; on the upright phone the tell's dark line is the
+  thinner.
+- QUESTIONS to the lead, each with my pick: (a) is the line alone enough where the tell is the fullest band?
+  MY PICK: YES for the cone (its tell is never a band: the fan's wash stands 22.0 / 2.1 of light and 17.4 /
+  15.1 of colour from the live beam, and the beam's pale line is on it), and nothing is built for the lane
+  now; the lane's way B is his to look at on this sheet. (b) MARKS 64's question (the tell's bright swept
+  edge outshouts the strike a tick later) stands with its pick: left for the BUILT sheet's look.
+- MEASURED on the tree of this commit but for this section's own lines, each alone, nothing beside it: my
+  list (tests/world/marks, standins, outside-rides, tests/sim/contract, the scene's aura file, no-clock,
+  engine-math) 11:57:44 to 11:59:41 AM: 151 files, 2,639 passed, 6 failed, 0 skipped (the six named:
+  sweep-beam-wired 4, ring-fence-wired 2); tsc 0 (11:59:50).
+- ALSO SAID (the lead's question of 11:54 AM, answered 11:56): 7dd7d16c5d274c2adf17f6d6d730fef5515bd608
+  (the five words of T53 in KINDS of tests/world/marks/footprints.test.ts) is an ancestor of MARKS 63
+  25065972, MEASURED by git merge-base; the lead measured the same at 11:57.
+- NEXT ROW, ordered by the lead at 11:59 AM (and the contract builder's reading of 11:58, answered YES at
+  12:01): under `sweep.beam` the printed fan is the plan's cone widened by half of part.wide a side and
+  round about its point, the rim not moved out; red first. My beam of today turns about a foot up the
+  fan's middle (the wider cone): under the new reading it turns about the fan's point. Not begun here.
+- NOT RUN: the whole npm test; the build; a real GPU (UNKNOWN); the iPad and the wide phone; a ride of the
+  rules (hand-set stills alone). NOT DONE: the BUILT sheet; A6's head on these two floors; a stampede's
+  lane on these floors.
+- Free disk 1.4 GB. Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,712 working minutes at 12:02 PM MT.
+
+## MARKS 64: THE LIVE PART AGAINST A TELL AT ITS LAST STEP, ON THE PALEST AND THE DARKEST FLOOR, A HAND SHEET FOR EACH WINDOW (Dec 6, 2026; written 11:53 AM MT, clock read)
+
+Branch `agent/world-marks-vane`, over MARKS 63 25065972 (handed, taken for T53 at 11:42 AM; not merged into).
+A sheet and its tool; no file of the game, no test changed. The lead's ruling of 11:42 AM MT on MARKS 62's
+question: "YES, your pick: the fill of the live part is judged against the tell of a lane at the LAST step
+of the tell, where the tell stands fullest and nearest the fill; the two must tell apart there at 100
+percent on the palest and the darkest floor, upright phone and computer." My next row, named by me (no
+other row given; the BUILT sheet still waits the wirings): that measure, hand-set, now.
+
+- THE SHEETS (dev/apart-sheet.py, new; the stills by dev/chevron-still.mjs `--lanes charge` and
+  dev/sweep-still.mjs `--set look --cards F1 --only filled-100,strike-50`, lands LA5 and LA2, windows wide
+  and phoneUpright; drawn in software, SwiftShader, browser 159.0.8154.6; the palest and the darkest floor
+  are those MEASURED for the sheets under ice, LA5 and LA2): at the game's own size, nothing made larger, on
+  each floor: a Cut-in's lane at its tell's last step | the same lane live | F1 Boreal Sweep's fan at its
+  tell's last step | its strike half run.
+  assets-src/marks/proof/"Dusk Knight - live part against a tell at its last step, palest and darkest floor,
+  computer - 2670x1812.png" (423,709 B) and "... upright phone - 2028x2834.png" (464,410 B). Looked at by
+  me, both, whole.
+- MEASURED by the script before each sheet was written: every picture of a sheet differs from every other
+  (rows.py, refuse_equal); the lane's pair differs in 36,122 px on the computer and 52,490 on the upright
+  phone (each floor); the cone's pair in 274,858 and 338,539 px (computer, LA5 and LA2) and 377,897 and
+  491,107 (upright phone).
+- THE FIGURES, STATED (the tool's read of the drawn pictures; no test holds them; the same to the tenth in
+  both windows). Light is of 255; "colour" is how far two middle colours stand apart by CIE76 (the distance
+  in L*a*b*; about 2.3 is the least a trained eye tells on flat fields side by side):
+  LA5, the palest (bare floor 168.7): a lane's tell at its last step 143.9, the lane live 121.9: 22.0 of
+  light, 17.4 of colour. The fan at its tell's last step where the beam will lie 143.9; the live beam's fill
+  121.9: 22.0 and 17.4 from the fan's tell, from the lane's tell and from the fan's wash beside it alike;
+  its pale line 180.3.
+  LA2, the darkest (bare floor 73.5): a lane's tell 81.6, live 79.5: 2.1 of light, 15.1 of colour. The live
+  beam's fill 79.5: 2.1 and 15.1 from the fan's tell, the lane's tell and the wash alike; its line 180.3.
+  [MENDED in MARKS 65 above: the next lines hold of a lane handed with the chevrons' word alone.]
+  SO: the live part's fill stands exactly as far from the fan's wash as a live lane's from its own tell at
+  its last step (the bound's "no less than": equal, the same layers); on the darkest floor the two are
+  told apart by redness and by the line, NOT by light (2.1 of 255). This corrects MARKS 62, which set a
+  lane's tell "fill" at 124.0 on land 5: that was the swept fill of a tell half run on another lay, not the
+  wash a tell stands at on its last step here (143.9).
+- DO THE TWO TELL APART AT THE GAME'S SIZE, by my look at both sheets: YES on both floors and in both
+  windows, the lane and the cone: the tell wears a dark outline and (the lane) chevrons, the live part a
+  pale outline and a redder, deeper fill. Not settled by me: the lead's look.
+- A fresh eye would fault, by kit/FAULTS.md: (1) ONE THING READS AS ANOTHER: at the tell's last step the
+  swept edge is a bright pale-rose bar in a dark outline, by far the strongest thing on the screen; a tick
+  later the bar that HURTS is a dull deeper rose with a thin pale line, the weaker of the two: the warning
+  outshouts the strike (the bound's "the part that hurts now is the strongest thing in the mark" is met
+  inside the strike's own picture only against the wash, not against the picture a tick before); (2) on
+  the palest floor the live beam's fill and the fan's wash are both dull rose and the thin line carries
+  the difference (flat); (3) on both, the fan's dark outline is still the heaviest stroke of the strike;
+  (4) the lord's dark cloud hides the near end of both bars (parts pass through each other: the mark under
+  a body, as ruled, said only).
+- QUESTION to the lead (fault 1), my pick: leave it for the BUILT sheet's look, no build now (the edge's
+  bright fill is the tell's look he took as working at 10:16 AM; the live part wears a live lane's look as
+  he ordered). The way if he wants the strike the stronger: the live part's fill laid at the edge's own
+  pale strength under the lane's pale line, red first.
+- MENDS OF MARKS 63's WORDS (below): it says "FOUR HANDED SHAS" and lists five: FIVE; the free disk after
+  the stills were thrown away was 1.5 GB MEASURED, not 1.4.
+- MEASURED on the final tree, each alone, nothing beside it: my list (tests/world/marks, standins,
+  outside-rides, tests/sim/contract, the scene's aura file, no-clock, engine-math) 11:50:08 to 11:51:54 AM:
+  151 files, 2,639 passed, 6 failed, 0 skipped (the six named: sweep-beam-wired 4, ring-fence-wired 2);
+  tsc 0 (11:52:06).
+- NOT RUN: the whole npm test; the build; a real GPU (UNKNOWN); the iPad and the wide phone; a ride of the
+  rules (hand-set stills alone). NOT DONE: the BUILT sheet; A6's head on these two floors; the lane at
+  Text or Marks settings other than the page's own.
+- Free disk 1.5 GB. Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,703 working minutes at 11:53 AM MT.
+
+## MARKS 63: T53 HAND-IN OVER THE LANDED MAIN 7e5612b0, AND THE CURE OF A RED OF MINE IN tests/no-clock.test.ts (Dec 6, 2026; written 11:23 AM MT, clock read)
+
+Branch `agent/world-marks-vane`. The lead's landing notice of 11:16 AM MT (round T52 on main 7e5612b0);
+the scene builder's mail of 11:18 AM MT (a red in my ff67e43a).
+
+- THE MERGE edcc603f: main 7e5612b0 into MARKS 62 b12591a9, by git merge, no clash; no file of the marks'
+  folders moves by it; the scene builder's line of tests/world/marks/rim.test.ts l.120 stands as he wrote it.
+- A RED OF MINE, FOUND BY THE SCENE BUILDER, IN FOUR HANDED SHAS (16c07cab MARKS 58, f2127603, 074ed139,
+  ff67e43a, and b12591a9): tests/no-clock.test.ts, "finds none of them": src/world/marks/dev/sweep-cost.mjs
+  l.95 handed the dev page a clock of the page's own. MEASURED by me on the merged head before the cure
+  (11:18 AM, the file with tests/engine-math.test.ts): 1 failed, 15 passed; the one hit is that line.
+  MY FAULT, TWICE: the tool is a measure and reaches no pixel, but the search reads every file of src/ and
+  the rule of Dec 3 (kit/PROGRESS.md 199) puts tests/no-clock.test.ts and tests/engine-math.test.ts in every
+  quick list; my list did not hold them, so four hand-ins said "list green but the six" over a red I had not
+  run. Both are in my list from this rev on.
+- THE CURE (this rev; dev/pack.ts and dev/sweep-cost.mjs alone, no file of the game): the page is handed no
+  clock and reads none; pack.ts `ride(asks, rounds, now)` is gone and stands as `rideLoad`, `rideList` (the
+  scene's tick and draw) and `rideCard` (the card's work to its end); the tool times each call from its own
+  side by Node's clock and says what a call that does nothing costs (200 calls), taking nothing off.
+  MEASURED after: the tool run once, alone, 11:19:44 to 11:20:07 AM (a window of its own 480x270, 3 rounds,
+  software drawing), exit 0, six rides said. Its figures are STATED and are NOT laid beside those of MARKS 58
+  (made by the first form inside the page, with no call in them): here a call that does nothing is 0.665 ms
+  at the median, a step about 20 ms at that window, the scene's tick and draw alone about 2 ms.
+- MEASURED on the final tree, each alone, nothing beside it: my list with the two files added (tests/world/marks,
+  standins, outside-rides, tests/sim/contract, the scene's aura file, no-clock, engine-math) 11:20:14 to
+  11:22:08 AM: 151 files, 2,639 passed, 6 failed, 0 skipped; the six are the named ones (sweep-beam-wired 4,
+  ring-fence-wired 2), waiting on the contract's and the scene's wirings; tsc 0 (11:22:19).
+- A SCRATCH JOIN, MEASURED 11:03 to 11:05 AM (a local branch, deleted, never pushed): MARKS 62 b12591a9 with
+  the contract's 3cb49b16 and the scene's 2c48b65f: tsc 0; my list of then 153 files, 2,657 passed, 7 failed,
+  0 skipped: my six and one of the contract builder's, tests/sim/contract/writers-named.test.ts, "a file
+  named as a writer ... holds the text in its code", four lines (rune_stones.ts `beatWay(`, lords/cards.ts
+  `kind: sweepWordOf(`, lords/vane.ts `'teeth'`, elites/cards.ts `'patch.cross'`): it waits the weapons',
+  the lords' and the elites' shas, none of them mine. Not run again over the landed main.
+- WHAT MOVES: src/data/MANIFEST.json no; package.json and package-lock.json no; no file of src/sim, src/scenes
+  or src/ui by my commits; a ride's hash no.
+- NOT RUN: the whole npm test; the build; a real GPU (UNKNOWN); the whole page check; the tool at a window of
+  the game. NOT DONE: as MARKS 62 (the BUILT sheet of the swept cone in both windows).
+- DISK: 1.2 GB free after the merge (said: under 3 GB); my own stills of the kegs' sheets thrown away
+  (out/work/marks/fence, 216 MB, never in the repo; the two sheets are committed): 1.4 GB free.
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,673 working minutes at 11:23 AM MT.
+
+## MARKS 62: THE BOUND OF A SWEPT CONE'S LIVE PART (the pale line of a live lane on F1's beam and A6's head), RED FIRST, AND ITS HAND SHEET (Dec 6, 2026; written 11:02 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53), over MARKS 61 ff67e43a (handed; not merged into). The lead's ruling
+of 10:16 AM MT: "ONE BOUND, to be shown on the first BUILT sheet at true size in both windows: THE PART THAT
+HURTS NOW is the strongest thing in the mark ... in the strike the live part wears the live look a lane has
+when it strikes (its fill and its pale line), and its difference in light from the fan's wash is no less
+than a live lane's from its own tell; say the two figures on the sheet."
+
+- RED a784ad1cd908ef3dad5d5d4658521770c61a48ec: one clause for each beam and way in
+  tests/world/marks/sweep-beam.test.ts (4) and one for each cone in tests/world/marks/sweep-notch.test.ts
+  (2): the live part lays a line of its own, pale at full strength, over the core, of the rim's pale
+  breadth: the beam's inward from the beam's own outline, round its two ends; the head's wedge's inward from
+  each of its two sides, from where the two fit side by side to under the rim; nothing else of its own. The
+  two clauses that held "the rim as a swept cone's strike wears it" now take the live part's own line out
+  before they compare. MEASURED on the red: the two files 74 passed, 6 failed (no line of their own).
+- THE CURE 199782f91cb8333856086f308e1580105ccad2fa (src/world/marks/sweep.ts beamStrike, sweepStrike's head;
+  paint.ts hands the pale layer): the beam's line is shapes.ts `stroke` on the beam's capsule, not grown
+  (GAME-PLAN-settings.md l.146 "Do not widen the hitbox"); the wedge's two lines are a box each. No number
+  typed: the breadth is the rim's pale line's (paint.ts, widths). MY MISS IN THE RED, mended in the cure's
+  commit: the beam's clause walked the middle line past each round end on BOTH halves of its walk across,
+  and the half that lies inside the beam's middle stretch asked a line where there is fill: now the outward
+  half alone.
+- PICKS (sweep.ts, the head of the file): (1) no dark line beside the pale one (the ruling names the fill
+  and the pale line; a live lane's dark edge lies outside its footprint, which here is the fan's own wash);
+  (2) the beam's line INSIDE the breadth the rules' beam hurts in; (3) the wedge's rim wears no second line
+  (the fan's own pale edge stands there), and its two lines begin where both fit (nearer the apex the wedge
+  is narrower than two lines).
+- THE HAND SHEET (dev/bound-sheet.py, new; stills by dev/sweep-still.mjs, the strikes hand-set on the dev
+  page, drawn in software, SwiftShader; "before" is the same tool on the painter's two files as they stood
+  at a784ad1c, set back after and the tree read clean): F1's strike half run (land 5) and A6's strike 65
+  hundredths run (land 6), before and after at the game's size and a part of each at three times, the
+  computer and the upright phone. MEASURED by the script before each sheet was written: every pair differs
+  (computer 4,380 and 2,195 px; upright phone 6,797 and 3,187 px); the floors of before and after are one
+  picture (differ.py refuses them: the control).
+  assets-src/marks/proof/"Dusk Knight - swept cone live part bound before and after, computer - 1832x2186.png"
+  (185,377 B) and "... upright phone - 1058x3229.png" (178,486 B). Looked at by me, both.
+- THE TWO FIGURES, STATED (a tool's read of drawn pictures, middle light of 255, no test holds them; the
+  computer; the upright phone's first figure is the same to the tenth):
+  land 5 (floor 168.7): the fan's wash 143.9, the live beam's fill 121.9: 22.0 apart; its pale line 180.3:
+  36.4 from the wash. A live lane on that floor (dev/pack-still.mjs, the lay `pair`): its fill 121.9; its
+  own tell's wash at half the tell 147.0: 25.1 apart; its tell's fill 124.0.
+  land 6 (floor 84.2): the fan's wash 88.7, the live wedge's fill 84.1: 4.6 apart; its line 180.3. A live
+  lane there: its fill 84.1, its tell's wash at half the tell 88.1: 4.0 apart.
+  SO: the live part's FILL is the same paint over the same wash as a live lane's (the core once at
+  coreStrength, held by the tests); against a lane's tell at its last step the two differences are one;
+  against a lane's tell at half run the fill alone is 3.1 short on land 5 and 0.6 over on land 6, since a
+  tell's wash is still climbing and a strike's fan stands at the wash's whole strength. The pale line is
+  over the figure everywhere. Whether the fill alone must meet the lane's tell at every step: QUESTION to
+  the lead, my pick: no (the bound names the live look a lane has, and this is that look; the way to more,
+  if wanted, is a named share more of the core on the live part alone, red first).
+- A fresh eye would fault, by kit/FAULTS.md: (1) A6: the wedge's two pale lines run to a needle's point on
+  the lord and read as an arrow's head pointing at him (one thing reads as another); (2) on both, the
+  fan's dark rim is still the heaviest stroke of the picture, heavier than the live part's line (does not
+  match the ordered bound, "the strongest thing in the mark", if strength is read as weight of stroke);
+  (3) land 6: the wedge's fill is 4.6 of 255 from the wash: without its lines the live part is nearly lost
+  (flat); (4) F1: the beam's line thins against the floor's pale patches under the wash (blurry where it
+  should be sharp), slight.
+- MEASURED, final tree, each alone, nothing beside it: the two files 80 passed, 0 failed (10:53); my list
+  and the scene's aura file 10:59:24 to 11:01:09: 149 files, 2,623 passed, 6 failed, 0 skipped (the six
+  named in MARKS 61, waiting on the contract's and the scene's wirings); tsc 0 (11:01).
+- NOT RUN: the whole npm test; the build; a real GPU (UNKNOWN); the iPad and the wide phone; no ride of the
+  rules (the word reaches no strike in the game yet: sweep-beam-wired's four reds); the BUILT sheet in both
+  windows with the two figures is NOT DONE and waits R-SWEEP-3 and 4 and the wirings.
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,652 working minutes at 11:02 AM MT. Free disk 1.8 GB.
+
+## MARKS 61: THE AURA BEGINS CLEAR OF THE BAR OF THE BODY IT STANDS ABOUT (size2), RED FIRST (Dec 6, 2026; written 10:49 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53), over MARKS 60 074ed139 and over the scene builder's
+agent/scene-line-wall 37b13b5e1e3194793d8c6ca20ac0c8c227061388 (merged in two merges, 64323774 then
+37b13b5e; fetched before each). The lead's rulings of 9:58 AM MT ("the aura's rim BEGINS CLEAR of the bar by
+a named gap; the bar stays") and 10:29 AM MT ("way A ...: the rim begins at the bar's far corner plus a gap
+of 0.10 L plus the line's width and grows to 3.00 L over the whole tell; size2 is the radius the line stands
+clear of, the line's inner edge"); the contract builder's word of 10:25 AM MT (WorldItem.size2 on an aura:
+"you begin the rim at this and your line's breadth, or where it began before if that is farther out, never
+past `size`; 0: not told").
+
+- RED edee27de0ff5d9f42c2c1cf917bbfaa55b093c81: one clause more in tests/world/marks/looks.test.ts (the
+  painter's half on the test's own circle: three radii told, 55 steps each: the whole line, its dark edge
+  too, outside the radius told; never past the whole aura's own reach; the same share of the way on every
+  step; it grows; twelve segments; the strike whole whatever is told; 0, a negative, NaN and infinity: as it
+  was). MEASURED on it: looks.test.ts alone 78 passed, 1 failed ("clear of 2.25, step 0: expected 1.3125 to
+  be greater than 2.249999999"); the scene builder's tests/scenes/level/aura-clear-of-bar.test.ts 2 passed,
+  1 failed on his own sha (his measure, STATED here: 1.32 L against 1.958 L at tell step 0, computer).
+- THE CURE (src/world/marks/paint.ts, auraClear and the case `aura` of brokenMark; no number typed, the
+  gap is the scene's, kinds.ts AURA_BAR_GAP_L): the rim's outer side begins at the greater of where it began
+  before (AURA.from of its radius) and the radius told and the line's own breadth, never past its radius,
+  and runs out from there by the same share of the way on every step of the tell. The radius is read on
+  every step as the scene writes it (a bar lifted over a raised pose says a greater radius on that step), so
+  the line stands clear on every step and not at the first alone. Not told (0): as it was, to the bit (the
+  clause holds it).
+- MEASURED, final tree, each alone (nothing beside it on this machine): looks.test.ts and the scene's
+  aura-clear-of-bar.test.ts together 2 files, 82 passed, 0 failed (10:46); my list and the scene's file
+  (tests/world/marks, tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts,
+  tests/sim/contract, tests/scenes/level/aura-clear-of-bar.test.ts) 10:46:25 to 10:48:18: 149 files, 2,617
+  passed, 6 failed, 0 skipped; the six are named and wait on others' wirings: 4 of
+  sweep-beam-wired.test.ts (R-SWEEP-3 and 4, the contract builder's, and the scene's wiring), 2 of
+  ring-fence-wired.test.ts (the scene's `paintCut.ring`); tsc 0 (10:48).
+- NOT RUN: the whole npm test; the build; the rest of tests/scenes (the scene builder's measure on 37b13b5e
+  is his); a real GPU (UNKNOWN); no still and no sheet of the BUILT aura: the sheet the lead ruled way A on
+  was the scene builder's hand-set one, and his tool rides the Captain's real Rally; PICK: the built sheet at
+  true size is made with his tool on the joined head, not by a second tool of mine.
+- THE SIX REDS AT THE CUT (the lead's question of 10:43 AM MT): MY PICK: my sha joins T53 with the
+  contract's and the scene's shas that turn them green, unmarked (a mark of "expected" hides a red and costs
+  two commits more in my folder when the wiring comes); if at the cut a wiring is not in, I mark what is left
+  expected by name in one commit on the lead's word.
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,639 working minutes at 10:49 AM MT. Free disk 1.8 GB.
+
+## MARKS 60: THE POWDER-BADGER'S KEGS AT THE LOCKED RING'S FENCE: THE RED AND THE SHEET; AND THE FIVE WORDS OF T53 IN KINDS (Dec 6, 2026; written 10:41 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's order of 9:58 AM MT: "THE POWDER-BADGER'S KEGS: the plan
+stands (ENEMIES-bosses.md l.397): a keg may land outside the locked ring; nothing in the rules moves; THE
+DRAWING is cut: the part of a mark outside a locked ring's fence is not drawn. A sheet before and after, red
+first."
+
+- WHAT WAS FOUND, READ: the contract has the word since R95 (src/contracts/world.ts, WorldItem.paintCut:
+  "`ring`: the ring wall's inner FACE ..., while a ring wall stands locked and that circle passes the face:
+  the paint lies inside the face"), and the marks' painter cuts by it since MARKS 22 (wall-cut.ts; held by
+  paint-cut.test.ts, line.test.ts, cut-weight.test.ts, cross-swoop.test.ts). The SCENE hands it on no mark
+  (src/scenes/level/model.ts l.2412: "NOT SAID ...: the ring wall's face"; `paintCut` stands on a lined
+  mark's second listing alone, with map walls' boxes). A boss's mark has no second listing (kinds.ts,
+  isLined: the enemies' module's marks alone), so the word is wanted on the FIRST listing.
+- THE CURE IS THE SCENE BUILDER'S WIRING and no line of the painter: asked of him by mail at 10:28 AM MT
+  (stamp typed without a clock read: the clock said 10:26 at the next read; my miss) and of the lead as a
+  line for kit/REQUESTS.md: "the scene hands `paintCut.ring` = the fight's ring (x, y, r) on the first
+  listing of every mark of the kinds hazard and warning while the ring stands locked and the circle about
+  the grown mark passes the face (world.ts, paintCut)".
+- RED a7cfd85a9f626e7df31f16e218a8632ffa549c24: tests/world/marks/ring-fence-wired.test.ts, a ride of the
+  Bombardier's role in the Keep's fight (tests/sim/boss/role-helpers.ts, roleFixture; the role with no
+  signature handed, so that a rider who stands still is thrown at), the scene's model ticked beside it,
+  the rider at nine tenths of the ring's radius. Three clauses: the guard (each of Bo1 Keg Lob, Bo2 Fuse
+  Roll, Bo3 Powder Ring lays a mark that passes the face in its tell and its strike, and the painter does
+  lay paint beyond the face with no word); the word on the scene's item at every such tick; no paint beyond
+  the face at every tick and inside it the whole mark's. MEASURED 10:28 AM MT, the file alone: 1 passed, 2
+  failed (1,824 listings with no word; 1,826 with paint beyond the face, 967 places on the first).
+  MEASURED with the word handed by hand in a scratch copy (not committed; the seam then 0.006 L): 3 of 3
+  passed, 848 of 9,085,004 places inside the face differ beside a round edge (the clause allows 2 of 1,000).
+  In the final tree the seam is 0.02 L (a probe of the painter's parts, STATED: the farthest corner of a cut
+  piece lies 0.0075 L past the face with no device pixel said and 0.013 L with one of an eightieth of an L:
+  the round cut's straight sides, a quarter of the pale line's breadth by wall-cut.ts); the scratch copy was
+  NOT run again at 0.02.
+- THE SHEET, by tools that stood (dev/cut-still.mjs, dev/cut-sheet.py of MARKS 22) with one new row kind:
+  `at:<file>` lays the window's own view about a place handed with the state (dev/cut-state.ts, view `at`;
+  a STAND-IN for the game's camera). The states are the rules' own: the test with MARKS_FENCE_DUMP=<dir>
+  rides the fight a second time and writes the state at the middle tick each card's farthest mark stands
+  in each phase. On the page the word is handed by the page's stand-in for the scene's filling
+  (dev/cut-of.ts), NOT by the scene.
+- A FINDING OF THE TOOL, cured in the tool: the sheet tool REFUSED the strike rows ("with the word the marks
+  paint 3.75 px past the ring wall's face", 5.69 px on Bo3). Cause, MEASURED on the stills: the strike
+  SHAKES the picture (the bare stills of a card's tell and strike lie 4.9, -1.3 px apart by phase
+  correlation; view.ts: "the picture moved and rolled about its centre"), and the tool holds the drawn cut
+  against the face where the STATE holds it. dev/cut.ts now hands the scene no Screen shake (said on every
+  still's facts: shake 0, 0) and the same rows pass. The paint was not at fault; the game's shake is
+  untouched.
+- MEASURED on the drawn stills by dev/cut-sheet.py (software GPU; the tool refuses equal stills and a cut
+  that paints more than 3 px past the face), px painted past the face with no word / with the word, and the
+  farthest painted px with the word:
+  computer (80.0 px a L): Bo1 tell 23,004 / 11, 0.23 px; Bo2 end ring's strike 66,458 / 19, 0.25 px; Bo3
+  tell 63,091 / 1, 0.04 px; Bo3 strike 64,057 / 1, 0.04 px.
+  upright phone (96.4 px a L): Bo1 tell 33,477 / 21, 0.33 px; Bo2 strike 96,659 / 28, 0.45 px; Bo3 tell
+  91,802 / 9, 0.12 px; Bo3 strike 93,217 / 9, 0.12 px.
+  All three stills of every row differ (whole, cut, bare), said by the tool before the sheet is written.
+- PROOFS (assets-src/marks/proof/): "Dusk Knight - Powder-Badger kegs at the locked ring fence before and
+  after, computer - 1656x2046.png" (2,224,872 B), "... upright phone - 1656x2149.png" (2,403,171 B). The
+  whole pictures stand at 100, 77 and 65 to 93 percent on the sheet (said in each row's name); the places
+  where paint meets wall at 300 percent are true pixels.
+- WHAT A FRESH EYE WOULD FAULT on the sheet with the word (kit/FAULTS.md kinds): (1) one thing reads as
+  another: where a tell's dark rim ends at the fence it runs into the fence's own dark inner line, so the
+  mark's outline and the fence's read as one stroke (ruled Dec 4, 8:53 AM MT: "no edge line where the paint
+  ends at a wall"); (2) empty or unfinished area: Bo2's end ring keeps less than half of its disc inside the
+  fence and reads as a half ring with a flat side; (3) one thing reads as another: on Bo3 the keg of the
+  ring that lies outside stands at the fence with almost no mark about it (the keg is not mine).
+- THE FIVE WORDS OF T53 (the contract builder's mails of 10:25 and 10:29 AM MT):
+  7dd7d16c5d274c2adf17f6d6d730fef5515bd608, tests/world/marks/footprints.test.ts alone: `sweep.beam`, `sweep.head`,
+  `sweep.against.head`, `cone.front`, `ring.front` stand in KINDS ahead of the contract; the sweep's three
+  in the list of the words the painter reads (from numbers.ts, SWEEP), the front's two as words of the
+  cone's and the ring's family (markFamilyOf) painted whole. RED FIRST with the row alone: 1 failed of 9;
+  then 10 of 10. NOT BUILT: no painter reads `part.inner` or `part.outer`. The contract builder hands in
+  with the one tsc line named and the lead joins this sha before his (his way (c), my yes at 10:38).
+- THE AURA'S START (`size2`): agreed with the contract builder (10:25, 10:29) and the scene builder (10:25):
+  the radius the WHOLE line stands outside at the tell's first step; I begin the rim's outer side at size2
+  plus my line's breadth, or where it began before if that is farther out, never past `size`, growing to
+  `size` over the whole tell; 0 not told. NOT BUILT: waits for the scene builder's sha (his red in
+  tests/scenes/level/ over the registered painters) and the contract's.
+- MEASURED, the final tree, 10:39 to 10:41 AM MT, each alone: the list (tests/world/marks,
+  tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts, tests/sim/contract): 148
+  files, 2,613 passed, 6 failed, 0 skipped: 4 of sweep-beam-wired.test.ts (R-SWEEP-3 and 4 and T53's
+  wirings) and 2 of ring-fence-wired.test.ts (the scene's wiring). tsc 0.
+- NOT RUN: the whole npm test, the build, a real GPU (UNKNOWN), the iPad and the wide phone, the scratch
+  copy at the final seam. Free disk 1.8 GB. Takes 0 made, 0 kept. Working minutes 4,631 at 10:41 AM MT.
+- PICKS: (1) the role with no signature handed in the Keep's fight (the order names the Powder-Badger;
+  bombardier-la1.ts: with Hold Still a rider who stands is not thrown at, and the test's rider stands);
+  (2) every mark of the boss is asked, a capsule too, not the Landing rings alone (the order: "the part of
+  a mark outside a locked ring's fence is not drawn"); (3) the sheet's four rows of six states (Bo1 tell,
+  Bo2 strike, Bo3 tell and strike: the cap of a proof); (4) the dev page holds the picture still.
+
+
+## MARKS 59: THE DEAD FUSE'S SPARK, CURE 2 BUILT: LOZENGES ON A STAR HALF AS LARGE, EACH STAR TURNED BY ITS PLACE (Dec 6, 2026; written 10:22 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's ruling of 9:58 AM MT after his look at the sheet of MARKS
+57 (the computer, the darkest floor, the upper half; NOT looked at: the phones, the palest floor, the lower
+half): "CURE 2 (the lozenges, the star half as large): YES, red first, T53. A spark under a danger wash stays
+UNDER it, tinted. Each star turned by its place ONLY if the plan's line (ENEMIES-behaviours.md l.303) names
+no bearing; if it names one, leave it."
+
+- THE PLAN'S LINE NAMES NO BEARING (game-plan/ENEMIES-behaviours.md l.303, read: "Show a neutral broken spark
+  at the death point ... Chain links show a growing neutral spark during their 0.10 s delay"): so each star
+  is turned by its place.
+- RED 6ad751725fa59eb6ea82dbc8da656907e6160c52: tests/world/marks/looks.test.ts: six clauses red (each ray
+  two triangles base to base, pointed at both ends, on the star's bearings, long and short by turns; the
+  star within half the footprint's radius; the pale a lozenge within the dark; where the sink says a device
+  pixel the two triangles lie over each other and the points stand; the star's bearing is of its place, one
+  through the tell and the strike, and a heap of seven stands on more than half as many bearings; the family's
+  clause of shapes). The clause of the bare floor about the centre asks of a spark the share its rays begin
+  at (SPARK.from) where it asked a quarter of the radius: the cure is "drawn in to the death point".
+- GREEN 9341eb843851ec8878497703eeef5632c2ec2859: src/world/marks/paint.ts (`cueLozenge`: two triangles, the
+  one that points out first, each base a lap beyond the lozenge's middle on its own sides' lines so that no
+  bare line lies across it, the pale one a dark edge within on every side; the star's turn by
+  `grain(card, 0)` of trail.ts, a share of the two rays' turn after which a star is itself again);
+  src/world/marks/numbers.ts (SPARK: from 0.12, long 0.42, short 0.28 of the radius, where they were 0.3,
+  0.8, 0.55; `broad` 1.3 of the cue's line: the sheet's shares of dev/spark-hand.ts, the cure `small`).
+  ONE CLAUSE OF THE RED WAS REWRITTEN IN THE GREEN, and I say so: "no ray touches another" counted the pairs
+  of triangles that touch and expected one a ray; the two triangles of one ray share a base, which the
+  test's measure sees or not by a hair of rounding (6 of 8), so the clause now asks each two RAYS apart.
+- WHY TRIANGLES AND NOT THE SCENE'S `diamond`: the cut (hole.ts, cut) knows a box and a triangle; a shape it
+  does not know is laid whole behind a wall. The spark is clipped at solid terrain as before.
+- PICKS (each the sheet's, on which the lead ruled): the star's shares 0.12, 0.42, 0.28 and the lozenge's
+  breadth 1.3 of the cue's line (ENEMIES-behaviours.md l.303 names no size of the spark; numbers.ts, PICK 21
+  amended); the turn a share of 90 degrees by the place's own number (the same line names no bearing).
+- UNDER A DANGER WASH: nothing to build. STATED, read from the scene's code and held by no test of mine:
+  src/scenes/level/model.ts l.289 and l.2867 lay every mark of the look `neutral` under the others. On my
+  page the ring is laid after the pops by hand; the sheet's two "washed" cells show that order.
+
+THE FOUR SHEETS (software drawing, SwiftShader, browser 159.0.8154.6; the darkest floor of MARKS 57; the
+pops HAND-SET by the rules' call, the game's own painter and no cure by hand; before = the marks' source at
+6ad75172, after = at 9341eb84; assets-src/marks/proof/):
+- Dusk Knight - Dead Fuse neutral spark built before and after cure 2, a link and the heap, the darkest floor, computer - 1586x2016.png (1,714,708 B)
+- ... the heap under a danger ring, the darkest floor, computer - 1556x888.png (1,009,788 B)
+- ... a link and the heap, the darkest floor, upright phone - 1888x2378.png (2,283,105 B)
+- ... the heap under a danger ring, the darkest floor, upright phone - 1864x1042.png (1,341,852 B)
+The tool dev/spark-wired-sheet.py REFUSES a sheet where two of its cells are one picture or a cell is the
+bare floor (dev/differ.py, refuse_equal): MEASURED by running it, 34 pairs of cells differ in each window,
+none equal. It ends where a line of words would be cut by the sheet's edge (my first two sheets had cut
+lines; made anew). Its counts on the stills (STATED until a test holds them): the box of the px the link's
+last tick changed: computer, before 230 x 230 px = 1.60 of the pop's radius, after 118 x 118 px = 0.82;
+upright phone, before 277 x 278 px = 1.60, after 144 x 142 px = 0.83 x 0.82.
+NOT ON THE SHEETS: the palest floor; a spark cut by a wall; the elite's radius (1.80 L); the whole phone's
+window (the cells are boxes about the pop at true size).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, the kinds of rule 40; no picture gets a number), my own look:
+- One thing reads as another: a small bright star of eight may read as a sparkle of something to pick up
+  (the lead's own word on the sheet: "small sparkles standing apart").
+- Empty or unfinished area: under the danger ring's wash the stars are nearly lost (thin dark, tinted pale):
+  the ruling's own order; a rider reads the ring, not the pops.
+- Flicker or pop, NOT SEEN, a still shows none: the growth from tick 0 to tick 11 is slight (the rays begin
+  at a third of their length; three cells of a row look alike at a glance).
+- Parts pass through each other: none seen; but turned by place, two neighbours' long rays point nearly at
+  each other in a few pairs of the heap and stand a few px apart.
+- THE DRAWING: SwiftShader on every still. A real GPU: UNKNOWN.
+
+MEASURED alone, niced, nothing beside: tsc 0 (10:20 AM MT); the marks' list on the final tree 147 files,
+2,610 passed, 4 failed, 0 skipped (10:20 to 10:22 AM MT; beside it only the writing of this text). On the GREEN itself, 10:14 to 10:16 AM MT: 147 files,
+2,610 passed, 4 failed, 0 skipped. The four are tests/world/marks/sweep-beam-wired.test.ts, as before (the
+contract's R-SWEEP-3 and R-SWEEP-4 and T53's wirings turn them green: the lead's mail of 10:16 AM MT).
+NOT RUN: the whole npm test, the build, any real GPU, the game itself with a Sapper killed (the ride that
+shows a Dead Fuse in play is nobody's sheet yet). Free disk 1.6 GB at the writing (under 3 GB, said before; my stills of MARKS 58 and 59 are thrown away after this hand-in; I stop under 1 GB). Takes: 0 made, 0 kept.
+
+RECEIVED SINCE MARKS 58, for the next rows: the aura's field is `WorldItem.size2` (the contract builder,
+10:13 AM MT; I asked that it mean the radius no paint of the aura lies within at the tell's first step, so
+that the scene need not know my line's width: his word is awaited); the swept cone rides T53 as hand-set,
+with one bound (the lead, 10:16 AM MT: in the strike the part that hurts now wears a live lane's look and
+is the strongest thing in the mark, the two figures said on the first built sheet).
+
+
+## MARKS 58: THE CUT CONE'S CURE: THE CUT LEARNS THE THREE PIECES (Dec 6, 2026; written 10:08 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's ruling of 8:52 AM MT: "the cut cone's cure (the cut learns
+the three pieces) is a row of its own, red first, after the Dead Fuse spark sheet". THE FAULT (MARKS 55, held
+as it stood by tests/world/marks/fill-join.test.ts): a cone's fill is parted in three (its middle and a strip
+at each side that turns with the side, so that the wash does not swim against the side's line while the reach
+changes); a cone that a stone, a wall or a prop cuts was filled whole from one fan, as before the parting, so
+its wash left bare floor at the entering side's line.
+
+- RED 545e116ee0f531382dfc818377752012012795bb: tests/world/marks/fill-join.test.ts, a new describe "a cone's
+  fill through a sink that cuts it: the cut learns the three pieces": 16 clauses red (the sides' law: at the
+  side, between the line's inner edge and the wash, no bare place), 14 green from the start (once on every
+  place and along the circles where the cone's pieces meet).
+- GREEN 3d844720314394f5367c5f6e735c93cc3f4576e1: src/world/marks/hole.ts (`CUTS` of a sink holds what it
+  cuts by, its tolerance and its lap; `over()`; `bands()`; the exported `bandsOf(sink, colour, alpha, wash)`),
+  src/world/marks/shapes.ts (`export type Bands`; `fill(lay, card, g, bands: Bands | null = null)`: the flag
+  `whole` is gone), src/world/marks/paint.ts (`cutBands()` in the place of `cutsHere()` at the wash and at the
+  strike's core). The holders of the old fault in fill-join.test.ts are rewritten as "a cone's fill: which
+  sink cuts it".
+- THE WAY AS BUILT, WHICH IS NOT THE WORDING I GAVE THE LEAD BEFORE (I said the cut would be handed the three
+  pieces one by one): the three pieces go to the cut as ONE. A slice of the cone that the cutter meets is laid
+  straight from the innermost circle to the outermost, exactly as the whole cone's was: so no chord lies on a
+  circle that two pieces share, the cutter's own shorter way (`slices`) still serves, and a cut costs no more
+  parts than it did. A slice the cutter does not meet is laid as true sectors, one for each ring (two more
+  sectors for each run of unmet slices): so beside a side the cutter does not reach, the strip and the corner
+  share whole sides, as in the uncut cone. WHY NOT THE FIRST WAY: every met column laid straight band by band
+  passed the new clauses and broke three others in the list (tests/world/marks/paint-cut.test.ts: 3,200 parts
+  over the ceiling of 2,500 for "a ring with its gap, two walls, one of them round", 1,298 over 1,200 for the
+  shadow of wedges; tests/world/marks/limits.test.ts on a line of my own test). Both were cured before the
+  GREEN was committed; no ceiling was raised.
+- NOT CURED, AND WHAT A FRESH EYE COULD FAULT (kit/FAULTS.md, the kinds of rule 40: visible seam or edge; empty or unfinished area):
+  (1) where the cutter meets the side's OWN slice the straight pieces meet the strip at T-joins: lapped for
+  the wash and for a full-strength layer; the strike's translucent core lies beside its neighbour with no lap,
+  as every cut translucent piece did before (a lap of a translucent layer would show as a darker line);
+  (2) a cone with no hole has no core in its strike (the crescent alone), so the live clauses pass it by;
+  (3) the closing wedge with an open hole stays THE FAULT AS IT STANDS in fill-join.test.ts (r 4, half 2.6,
+  dir 0.7, the hole g x 1.5): not this row.
+
+THE DEV PAGE (this rev): src/world/marks/dev/sweep-lay.ts (`SweepAsk.stone`, `STONE`: the strip behind a
+stand-in stone on the cone's middle way, cut out of the cone as the rules cut the lee of a stone, its width
+read by the data's name boggart.lee_width_L; the page's own two shares of the reach, no size of the game),
+dev/pack-state.ts (`stone`), dev/sweep-still.mjs (`--stone`), dev/sweep-cost.mjs (`--stone`; the tool's
+sha256 now holds shapes.ts and hole.ts), dev/cut-cone-sheet.py (new). No card of the game lays a stone in a
+cone today on this page: THE STONE IS HAND-SET, and both sheets say so in their second line.
+
+THE STILLS AND THE TWO SHEETS (software drawing, SwiftShader; LA1; the cards W2 Crooked Axe and V1 Gate
+Sweep; the shots floor, today-50, today-100, bare-50; the computer and the upright phone), the marks' three
+source files at 545e116e (before) and at 3d844720 (after). The sheet's tool REFUSES to write where the two
+stills are one picture, px for px, and where the two floors differ; it counts on the stills (its own figures:
+STATED until a test holds them, though the sheet's refusal is the tool's deed, MEASURED by running it):
+- the computer, W2, the tell half run: 5 px differ, at 938,435, 975,415, 1012,395, 1049,375, 1086,355: all
+  five bare floor before and of the wash after, none the other way; px of the fill 78,890 before, 78,895
+  after. They lie on the join of the middle and the entering side's strip, one every 37 px along it.
+- the computer, V1, the tell half run: 7 px differ (848,579, 869,688, 874,457, 874,714, 879,740, 890,797,
+  1055,326), all seven bare before and of the wash after; px of the fill 100,038 before, 100,045 after.
+- the upright phone, W2 and V1: the two stills are one picture; the tool wrote NO sheet (exit 1). In this
+  pose and at this size no such px shows; I claim no cure seen on the phone.
+- the wall cone of dev/cut-still.mjs (`--rows cone=wall:tell`, the computer and the upright phone, six
+  stills): 0 px differ before and after: the cut itself draws as it did.
+WHAT THE SHEETS SHOW, SAID PLAINLY: the cure is of single px. A player would have seen, at most, a faint
+dotted line of floor colour along the entering side of a cut cone on a large screen; I did not see it by eye
+at true size before I counted it. The V1 sheet's zoomed box holds 3 of the 7 px (they lie far apart).
+Proofs: assets-src/marks/proof/Dusk Knight - cut cone W2 behind a hand-set stone before and after the cure,
+computer - 1872x1351.png (383,707 B) and ... V1 ... - 1872x1406.png (457,280 B).
+
+THE COST (the lead's rule of 8:52 AM MT: "if a cone whose reach changes costs more than it did by a tenth of
+a step's time, say so and offer the way"). dev/sweep-cost.mjs --stone --windows "" --small 96x54 --rounds 30,
+V1 cut by the stand-in stone, software drawing, two runs before (sha256 06a1687c14458cef) and two after
+(681f70d296b66c75), alone, niced; out/work/marks/cost-cut/. The tool's own figures, STATED. The median of the
+scene's tick and draw alone, in ms, before (run 1, run 2) and after (run 1, run 2); a step of the rules is
+16.667 ms, a tenth of it 1.667 ms:
+- one cone: the tell 0.4, 0.4 and 0.5, 0.4; the strike 0.6, 0.5 and 0.5, 0.5; the part 0.5, 0.5 and 0.5, 0.4.
+- four at once: the tell 1.8, 1.8 and 1.9, 1.8; the strike 2.2, 1.9 and 2.1, 1.9; the part 2.9, 2.5 and
+  2.5, 2.4.
+No ride differs before and after by more than the two runs of one rev differ from each other (0.4 ms at the
+most); none comes near 1.667 ms. An UNCUT cone's fill is the same code as before (`cutBands()` hands null and
+`fill()` goes the way of MARKS 55). THE REAL GPU: UNKNOWN (no still and no measure of one).
+
+MEASURED alone, niced, nothing beside: tsc 0 (10:01 AM MT); the marks' list on the final tree 147 files,
+2,606 passed, 4 failed, 0 skipped, twice (10:01 to 10:03 AM MT, alone; and 10:06 to 10:08 AM MT after the
+edit of dev/sweep-cost.mjs, with nothing beside it but the writing of this text) (the four of tests/world/marks/sweep-beam-wired.test.ts, as
+before: they wait for the three wirings of T53). On the GREEN itself, 9:53 to 9:55 AM MT: 147 files, 2,606
+passed, 4 failed, 0 skipped. NOT RUN: the whole npm test (the lead's rule of 3:36 AM MT), the build (dist/
+was thrown away for room), any real GPU, the game itself with a stone in a cone (no card lays one on my
+page; in play the cutter is a prop, a wall or a stone of the level: tests/world/marks/fill-join.test.ts
+holds the pieces, no still of the game holds the px). Free disk 1.8 GB at the writing (under 3 GB, said before; I stop under 1 GB). Takes: 0 made, 0 kept.
+
+PICKS: none new. The stand-in stone's two shares of the reach (dev/sweep-lay.ts, STONE) are the page's own.
+
+NEXT (the lead's mail of 9:58 AM MT): the Dead Fuse spark's CURE 2 into paint.ts, red first; then the
+Captain's Rally sheet of both ways with the scene builder; then the Powder-Badger's kegs, red first.
+
+
+## MARKS 57: THE DEAD FUSE'S NEUTRAL SPARK, AS BUILT BESIDE TWO CURES: A SHEET, HAND-SET, NOTHING WIRED (Dec 6, 2026; written 9:35 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's ruling of 6:58 AM MT: the Dead Fuse's neutral spark "reads
+as dominoes": "a sheet first: the spark as built beside one or two cures at 100 and 300 percent on the palest
+and darkest floor, nothing wired"; and of 9:14 AM MT: "your sheet is the SPARK and the warning alone" (the
+puffs and the grit are the effects painter's). NO FILE OF THE GAME IS CHANGED: paint.ts, numbers.ts and
+shapes.ts are as MARKS 56 left them. Dev files alone:
+
+- src/world/marks/dev/spark-lay.ts (new): the Dead Fuse's pops laid as the Sapper's rules lay them
+  (src/sim/enemies/sapper.ts, died: a hazard of the enemies that is never live, effect 'none', the mark
+  `spark` on the pop's own disk from the tick of the death; a link waits the chain's delay), with the
+  card's numbers read by the names the rules read them by (radius_L, chainDelay_s, strike_s); and a heap
+  (the page's own: about a first pop a ring of 6 links and a ring of 12).
+- src/world/marks/dev/spark-hand.ts (new): the two cures by hand. The page's painter stands on the register's
+  line of the neutral marks (row `warning`, look `neutral`) and, asked a cure, lays a mark that carries the
+  word `spark` in the cure's piece through the same sink; everything else goes to the game's painter.
+- src/world/marks/dev/pack-state.ts, pack.ts: the lay `spark` (`place`, `step`, `link`, `heap`, `washed`,
+  `cure`), `level`, the page's `sparkCard()` and `sparksHanded()`.
+- src/world/marks/dev/spark-still.mjs (new), spark-sheet.py (new): the stills and the sheets. The sheet's
+  tool REFUSES to write where two cells it lays side by side are one picture (dev/differ.py, refuse_equal)
+  and where a look left the floor as it was; it measures on the stills the size its words claim.
+
+MEASURED alone, niced, nothing beside: tsc 0 (9:33 AM MT); the marks' list 147 files, 2,573 passed,
+4 failed, 0 skipped (9:33 to 9:35 AM MT), the four of tests/world/marks/sweep-beam-wired.test.ts as before
+(they wait for the three wirings of T53). NOT RUN: the whole
+npm test, the build (no file of the game changed; dist/ was thrown away for room at about 9:02 AM MT).
+
+THE FLOORS. The effects painter holds (his mail of 9:17 AM MT) the darkest place on LA1.1 (grass, 118.86 of
+255) and the palest on LA1.5 (paving, 143.97), as offsets from the knight on tick 40 of his own page's ride;
+"the two sheets need the same two FLOORS, not the same pixel". My dev page lays the land's field with no
+level's own map: LA1.1 and LA1.5 give one and the same floor still there (MEASURED: one sha256,
+a5bf04ad85037883, for both). So my two places are the darkest and the palest disk of a pop's size on that
+field, found as he found his (mean lightness of the disk, a grid of 12 px, the rider's place left out; the
+tool's own figures, STATED): the darkest, grass, 115.93 of 255, at 5.6344, 2.8219 L of the world; the
+palest, worn earth with a group of paving, 133.43, at -7.3031, 0.9094 L. THE SAME KINDS OF FLOOR AS HIS, NOT
+HIS PLACES, and my palest is less pale than his by 10.5 of 255 (a paved court of level 5 is not on my page).
+THE SIZE: my page shows the view the contract's viewOf gives a window (106.67 px to one L on the computer,
+128.59 on the upright phone); his ride stood at 90.80 px to one L on the computer (STATED, his facts of
+8:31 AM MT), so a pop on his sheet is 0.85 of the size of mine. Which of the two the game shows in play I
+have not read: UNKNOWN.
+
+THE STEPS (read from the data by name: 60 ticks a second, the chain's delay 6 ticks, the strike 6 ticks, the
+radius 1.35 L): a link on tick 0 (its Sapper died), tick 6 (it goes off), tick 11 (its last); the heap 9
+ticks after its first pop died (the first pop is spent; the ring of 6 in its strike, the ring of 12 in its
+delay: 18 pops stand), bare and with a danger ring in its tell laid after the pops over its right half.
+
+THE TWO CURES (shares of paint, the page's own; the cue's two colours, the eight rays, their bearings and
+their growth from a third are the game's in both):
+- CURE 1: each ray a dart, its foot where the bar's inner end is and its point where the bar's outer end
+  is. PICK (game-plan/ENEMIES-behaviours.md l.303, "a neutral broken spark at the death point", names no
+  piece): the foot 1.3 of the cue's line broad.
+- CURE 2: each ray a lozenge, pointed at both ends, on a star half as large, drawn in to the death point.
+  PICK (the same line: "at the death point"; the mark's shape stays the pop's own disk): the star from 0.12
+  to 0.42 (long rays) and 0.28 (short rays) of the pop's radius, where the game's is 0.3 to 0.8 and 0.55.
+MEASURED on the stills (the box of the pixels a look changed against the bare floor, the link's last tick):
+computer, built 230 x 230 px = 1.60 of the pop's radius, cure 1 224 x 224 px = 1.56, cure 2 118 x 118 px =
+0.82; upright phone, built 277 x 278 px = 1.60, cure 1 269 x 272 px = 1.55 x 1.57, cure 2 141 x 144 px =
+0.81 x 0.83. PROVED before each sheet was written: 42 pairs of the cells of its place and window differ
+pixel for pixel (every two looks of a shot, the three ticks of a look, the heap bare and washed, each
+against the bare floor), on each of the 6 sheets, none equal.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, the kinds of rule 40; no picture gets a number):
+- AS BUILT. One thing reads as another: eight oblongs with square ends, a pale bar in a dark one: dominoes,
+  as ruled; in a heap a spilt box of them. Parts pass through each other: the bars of neighbouring pops lie
+  across one another (the pops of a heap stand 0.8 of a radius apart and a spark spans 1.6).
+- CURE 1. One thing reads as another: no domino, but a dart is mostly dark (the short ones hold a speck of
+  pale), and a heap of them is a thicket of thorns: it may read as caltrops, a thing that hurts, which a
+  neutral mark must not. Parts pass through each other: as built, the darts of neighbours cross.
+- CURE 2. Each spark stands apart in the heap and reads as a small burst. Faults: under a danger ring's wash
+  the small stars are nearly lost (thin dark, tinted pale); on the computer at 100 percent a short lozenge's
+  pale is a few px across (by eye); a ring of them may read as a sparkle of something to pick up.
+- ALL THREE. Every spark has the same bearings, so a heap is one star laid 18 times on a lattice. The growth
+  from tick 0 to tick 11 is slight in all three (the rays begin at a third of their length). The tint under
+  the danger ring is this page's order (the ring laid after the pops); the game's order between a pop and a
+  danger mark is the scene's listing, which I have not read: UNKNOWN.
+- THE DRAWING: SwiftShader on every still (browser 159.0.8154.6). A real GPU: UNKNOWN.
+
+NOT DONE: nothing is wired and no test holds a cure (a sheet first, by the ruling); the puff and the grit are
+not mine and not on the sheet; the elite's radius (1.80 L) was not shot; the lone first pop (no wait) was not
+shot apart from a link (the same spark, grown over the strike alone).
+
+THE SHEETS (assets-src/marks/proof/, each under 3,000,000 B; the stills were scratch and are thrown away):
+- Dusk Knight - Dead Fuse neutral spark as built beside two cures hand-set, the darkest floor, computer - 2566x3676.png (2,670,056 B)
+- ... the palest floor, computer - 2566x3676.png (2,775,857 B)
+- ... the darkest floor, upright phone, a link and the heap's middle - 3070x2584.png (903,528 B)
+- ... the darkest floor, upright phone, the heap - 3070x1920.png (2,661,166 B)
+- ... the palest floor, upright phone, a link and the heap's middle - 3070x2584.png (961,025 B)
+- ... the palest floor, upright phone, the heap - 3070x1920.png (2,757,873 B)
+
+THE DISK: 1.2 GB free at 9:14 AM MT; 2.1 GB after node_modules/.vitest-cache (915 MB, the list's own cache,
+made anew by each run) and my stills of this sheet were thrown away; 2.1 GB at the hand-in (9:35 AM MT).
+
+QUESTIONS, each with my pick:
+1. Which cure goes into paint.ts (red first, a rev of its own, after your look)? MY PICK: CURE 2.
+2. A spark under a danger mark's wash: MY PICK: it stays under, tinted (BUILD-56: "the mark itself is never
+   dimmed"; the neutral one gives way).
+3. One star laid many times: MY PICK: leave the bearings as they are unless you fault the lattice; turning
+   each star by its own place is a few lines in paint.ts and no ask of the scene.
+
+THE CAPTAIN'S BAR (your 9:28 AM MT; STATED, read from the code): the ring's dash is laid twice. Under the
+bodies the whole mark; then its pale line once more after the last body and BEFORE the first health mark
+(addendum 029 rule 5, src/scenes/level/model.ts l.3420), and for a mark with a maker that second laying is
+cut by the maker's own laid box (paint.ts, lineOf: the sink's laidBox). So the bar is drawn over the dash by
+rule, and whether the dash shows beside the bar turns on what box the scene says for the Captain.
+
+## MARKS 56: WHAT THE PARTED FILL COSTS A STEP, MEASURED; MY LIST ON THE TRIAL OF T52 (Dec 6, 2026; written 9:13 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's order of 8:52 AM MT: "the time of a drawn step with one
+such live cone (Vane's Gate Sweep) and with four at once, before and after, on software drawing, by the
+game's own counter if it has one; if a cone whose reach changes costs more than it did by a tenth of a
+step's time, say so and offer the way to keep the three pieces from being made anew each step."
+
+- THE TOOL d45c18b751ad2c362ff6431652b11ab266e01d42: src/world/marks/dev/sweep-cost.mjs (new), the page's
+  ride() in dev/pack.ts (the states of a ride stepped and drawn with no new load between them; the clock is
+  handed by the measure, the page reads none), `fans` in dev/pack-state.ts (the cone laid four times about
+  one apex, each a quarter turn on and one tick further run, so that no two are one made shape). Dev files
+  alone; no file of the game changed.
+  MEASURED alone, niced, nothing beside: tsc 0 (9:01 AM MT); the marks' list 147 files, 2,573 passed, 4
+  failed, 0 skipped (9:11 to 9:13 AM MT), the four of tests/world/marks/sweep-beam-wired.test.ts as before.
+  NOT RUN: the whole npm test, the build.
+- THE GAME HAS NO COUNTER of a step's time (tools/measure-scene.mjs times a captured frame of the built
+  site); the measure's clock is the browser's own, in steps of a tenth of a millisecond.
+- WHICH CONE MAKES ANEW (STATED, read from the code): the Gate Sweep's tell stands (its reach and its angle
+  do not change: the three pieces are made once and kept); its STRIKE, as the rules hold the live fan, grows
+  its angle each tick, so every tick its fill is made anew: before one made sector a call of fill(), after
+  three. The measure rides both, and the strike handed with the part crossed (`part`).
+
+THE FIGURES (STATED: a tool's, held by no test; SwiftShader, browser 159.0.8154.6; V1 on LA1; the tell 75
+pictures a round, the strike 21; the first round left out; before = shapes.ts of the RED 68ae42c4 (sha256
+736a0752958764cb), after = of the GREEN 3db07e26 (e8a27ae82949828f); two runs each, taken in turns). A step
+of the rules is 16.667 ms; a tenth of it 1.667 ms.
+
+1. THE COMPUTER'S WINDOW, 1920x1080 (one run, after alone, 3 rounds timed): a step is 223 to 249 ms in the
+   middle, its 95th of 100 265 to 298 ms: the card's work on the pixels. Software drawing is fourteen
+   times too slow for a step here whatever the fill does, and nothing of a tenth of a step can be told in it.
+2. A WINDOW OF THE MEASURE'S OWN, 96x54 (no window of the game; the card's work falls with the pixels, the
+   making does not), 29 rounds timed, the middle step in ms, before | after:
+
+   | ride | one cone, before | one cone, after | four at once, before | four at once, after |
+   |---|---|---|---|---|
+   | tell (stands) | 1.7, 1.8 | 1.6, 1.6 | 2.0, 2.3 | 2.0, 2.0 |
+   | strike (made anew each tick) | 1.9, 2.2 | 1.9, 1.9 | 2.5, 2.6 | 2.5, 2.5 |
+   | strike with the part | 1.8, 1.9 | 1.7, 1.7 | 2.9, 3.2 | 4.1, 3.0 |
+
+   The scene's tick and draw alone (the list made, the shapes made), the middle: 0.2 to 0.3 before and 0.2
+   after for one cone; four at once 0.2 (the tell), 0.3 (the strike), 0.4 to 0.5 (the part) before and 0.2,
+   0.4, 0.4 to 0.6 after: a tenth of a millisecond more where the fill is made anew.
+3. 480x270, 11 rounds timed: the middle step 17.1 to 21.3 ms before and 17.2 to 23.8 ms after; two runs of
+   ONE code stand up to 3.3 ms apart there, so this window says nothing either way.
+
+WHAT IT SAYS: one live Gate Sweep costs no more than it did (the middle step is the same or less in every
+ride, by no more than the runs stand apart). Four at once: the same in the tell and in the strike; in the strike with
+the part one run of two stands 0.9 to 1.2 ms over the before's and the other inside it: UNDER A TENTH OF A
+STEP in the worst run, and not shown in the other. So no cone costs more than it did by a tenth of a step,
+by this measure. UNKNOWN: a real GPU; the game's own page (the lay is a dev page's, no bodies, no lord); how
+many shapes were made (the page has no count of them: STATED from the code alone).
+THE WAY, if it is ever wanted (not owed by the measure, not built): the fan's body laid as sectors of a
+fixed step of angle, whose keys come again, and one small piece for what is left over, so that a growing
+fan makes one small shape a tick; a rev of its own, red first.
+
+MY LIST ON trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06 (the lead's order of 8:56 AM MT; mailed 9:04 AM
+MT): run once, alone, niced, 9:02 to 9:04 AM MT: 142 files; 2,391 passed, 1 failed, 0 skipped. THE RED, not
+mine: tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the players' way,
+or sets a state by hand, is listed": pipeline/drawn-over-cut.mjs has no row in
+tests/sim/cards/outside-rides.list.ts (the cards and chests builder's list). Every file of tests/world/marks
+is green on that head.
+
+THE DISK: the trial's checkout took it to 950 MB (under the stop); I threw away my own dist and my old stills
+of landed rounds (out/work, nothing of the repo, nothing another seat reads): 1.2 GB free at this writing.
+
+PICKS: none new. TAKES: 0 made, 0 kept.
+NEXT: the Dead Fuse spark sheet, to the lead first, nothing wired; then the cut cone's cure, red first.
+
+
+## MARKS 55: THE CURE OF fill(), A CONE'S FILL PARTED WHERE ITS SIDES' STRIPS BEGIN AND END; WHAT IS NOT CURED; MY COUNT ON THE OLDER PUFF (Dec 6, 2026; written 8:49 AM MT, clock read; set right 8:50 AM MT: the first stamp said 8:52, a guess of mine, not the clock)
+
+Branch `agent/world-marks-vane` (T53). The lead's word of 6:58 AM MT: the fill() cure YES, red first, a rev of
+its own, after the cards; "The GPU stays UNKNOWN in your report until a still of a real one shows it." The
+fault it cures is MARKS 49's: single bare pixels on a cone's straight side where the wash's one sector met
+the sides' strips in the middle of a side (a T-join; the software GPU leaves a pixel open there).
+
+- THE RED 68ae42c4ec02e79a1f246072dab98ca5fba7393f: tests/world/marks/fill-join.test.ts, new; the law in
+  words: two pieces of fill() that lie on one line share the whole side end for end, and two arcs of one
+  circle are one arc; eight cones (V1, V5, W2 and my own), grown by the outset and by `under`.
+  tests/world/marks/raster.ts gained sidesOf, lapOf and SAME_END (a named nearness, no number of the game).
+  MEASURED 8:32 AM MT: 16 of 22 red, the six guards green; tsc 0.
+- THE GREEN 3db07e266f32d27238ec78fc94acfff5063262fe: src/world/marks/shapes.ts fill(lay, card, g, whole):
+  an uncut cone's sector is laid in THREE, from under the hole to where a side's strip begins, from there
+  to the reach, from the reach to the reach and the outset; every end at its true share; with no outset one
+  sector as before. src/world/marks/hole.ts cutting(sink, x, y, reach): true where a cutter of that sink
+  meets the square about the cone. src/world/marks/paint.ts cutsHere(): the wash (l.264) and the strike's
+  core (l.854) hand `whole` where the sink cuts the cone.
+  fill-join.test.ts: 25 of 25 (three new, on `whole`, on cutting() and on the painter).
+  MEASURED 8:41 to 8:46 AM MT, alone, niced, nothing beside: tsc 0; the marks' list 147 files, 2,573
+  passed, 4 failed, 0 skipped; the four are tests/world/marks/sweep-beam-wired.test.ts, the clauses "no
+  missile for the beam", "one mark on the ground ... the rules' breadth and the beam's own way", "the painter
+  lays the core once on every place the rules' beam hurts at" and "at every tick of the tell ... the
+  breadth": the red of MARKS 53 that waits for the three wirings of T53's first hour. A side set of 18
+  files of tests/scenes/level and tests/tools that read a wash or count parts: 139 passed, 0 failed.
+  NOT RUN: the whole npm test, the build. Free disk 1.6 GB (under 3 GB, said before; no new clone or tree).
+
+NOT CURED, AND WHY (said before it is built round, as the rule asks):
+1. A CONE THAT IS CUT (a stone's hole in it, a wall across it) is laid WHOLE as before, so its join keeps the
+   open pixel. The parted fill went red on tests/world/marks/hole.test.ts: "the pieces of a cut where they
+   meet" (2 reds: three sectors cut apart do not lap as one does) and "a hole that does not reach the mark"
+   (1 red, cured: the cutter is asked whether it reaches the cone). To cure a cut cone the cut itself must
+   learn the three pieces: a rev of its own, red first.
+2. A CLOSING WEDGE WITH AN OPEN HOLE: fill-join.test.ts holds it as "THE FAULT AS IT STANDS".
+
+THE MEASURE ON THE SOFTWARE GPU (STATED: a scratch of mine, held by no test; SwiftShader, browser
+159.0.8154.6; the same 20 stills shot twice, at the RED's shapes.ts and at the GREEN's, src/world/marks/dev/
+sweep-still.mjs, lands LA1 and LA2, the computer 1920x1080 and the upright phone 1179x2556; the stills
+thrown away after, for the disk). Before against after, pixel by pixel:
+- The floors alone: no pixel differs in any of the 6.
+- W2, the computer: the wash at a quarter and at three quarters and the strike at a half: 5, 4 and 5 pixels
+  differ; 4, 4 and 5 of them were the floor's bare colour before and are washed after; they are MARKS 49's
+  five places, (1086,355), (1049,375), (1012,395), (975,415), (938,435).
+- V1, the computer, the wash at 0 and at a half: 7 and 7 pixels, all bare before, washed after.
+- V5, the computer: 3 and 3, all bare before, washed after.
+- The upright phone: W2's strike at a half 4 pixels differ (1 bare before; 3 others, the doubled ones of
+  MARKS 49, STATED); W2's wash, V1 and V5: no pixel differs.
+- Nothing else in any still moved. W2's pixels on the computer are MARKS 49's places on the cone's straight
+  side; the others stand in straight lines as a side's would, but I did not lay them against the cones'
+  sides: UNKNOWN.
+- My scratch's other count (a floor-coloured pixel with six of eight neighbours changed) stands at 113 to
+  245 a still before and after alike: those are the dashes' and the rims' own gaps, not this fault; the
+  count is no measure of it and I name it so that nobody reads it as one.
+THE GPU: UNKNOWN. No still of a real one was made; whether a real GPU ever opened these pixels is not known.
+
+THE COST (STATED, read from the code, not measured): an uncut cone's wash asks three made shapes of the
+scene instead of one; a cone whose reach changes each tick asks three new ones each tick, and the scene
+drops the unasked ones each tick as before (src/scenes/level/view.ts dropUnaskedShapes).
+
+MY COUNT ON THE EFFECTS PAINTER'S EIGHT CUTS OF THE OLDER PUFF AT 0.6 (agent/world-effects 1035c8c9,
+assets-src/fx-keg/proof/for-marks/, his mail of 8:31 AM MT; src/world/marks/dev/read-through-of.mjs; STATED,
+a tool's figure): the computer, tick 6390: 3,808 of 4,660 pairs read, 81.7 percent, the longest unread run
+4.7 percent; the upright phone, tick 7088: 4,979 of 6,032, 82.5 percent, the longest unread run 5.2 percent.
+Both pass the working floor (0.75) by 6.7 and 7.5, and both figures are his own count's, pair for pair.
+
+PICKS: none new. TAKES: 0 made, 0 kept.
+NEXT: the Dead Fuse spark sheet (as built beside one or two cures, 100 and 300 percent, the palest and the
+darkest floor, nothing wired), to the lead first.
+
+
+## MARKS 54: THE JUDGE'S SECOND COUNT, THE SHARE OF A MARK'S EDGE READ THROUGH WHAT LIES OVER IT; THE MEASURE AND THE FLOOR (Dec 6, 2026; written 8:29 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's order of 7:53 AM MT: "YOUR JUDGE CANNOT FAIL A COVERED EDGE. It
+counts only what is still of the mark's two colours ... Widen it, red first: a second count, the share of the
+edge's pairs read through (as his sheet counts it), with a floor as ONE named pick that you propose from a
+measure over your own cases and his heap."
+
+- THE RED 82139efd51ea7015c451ec758522f76348b2b7f2: tests/world/marks/read-through.test.ts, 13 of 15 red at
+  8:20 AM MT, the two guards green; one of them holds THE FAULT AS IT STANDS: the judge of today (screenOf)
+  passes a ring with four tenths of its edge under a cover in one piece.
+- A CURE OF A RED OF MINE 5172a2c7379a8ea9be4eadfcf08b7698efc781ed: tests/world/marks/limits.test.ts
+  knew a ride only by the roles' helper and asked sweep-beam-wired.test.ts (the red 6861cee4, MARKS 53) the
+  reader's limit; that file rides the lords' fixture and names the ride's limit, as it must. THE FAULT WAS
+  MINE: at 6861cee4 I ran the one file and tsc, not the list, so the handed red held FIVE reds in the list
+  and I said four. The limits' test now knows a ride by the lords' fixture too.
+- THE GREEN 17b3da3971a7068e64a392d730179e0de17de3be: src/world/marks/dev/read-through.mjs (the count, pure:
+  three pictures in, numbers and faults in words out), read-through-of.mjs (the count of three files in one
+  line, ends with 1 where it fails), read-through-measure.mjs (the measure below). The test file: 18 of 18,
+  three of them new and green from the first (the two tools over the judge's own pairs).
+  MEASURED 8:26 to 8:28 AM MT, alone, niced, nothing beside: tsc 0; the marks' list 146 files, 2,547 passed,
+  4 failed, 0 skipped; the four are tests/world/marks/sweep-beam-wired.test.ts, the clauses "no missile for
+  the beam", "one mark on the ground ... the rules' breadth and the beam's own way", "the painter lays the
+  core once on every place the rules' beam hurts at" and "at every tick of the tell ... the breadth": the red
+  of MARKS 53 that waits for the three wirings of T53's first hour. NOT RUN: the whole npm test, the build,
+  any still of the game. Free disk 1.6 GB (under 3 GB, said before; no new clone or tree).
+
+THE COUNT (read-through.mjs, as the effects painter's still.mjs l.1688 to l.1723 makes it; his mail of 8:15 AM):
+of three stills of one tick, `off` (the mark alone), `offBare` (neither), `on` (the mark with the thing over
+it): a PAIR is a pixel of the dark edge as painted with its nearest pale pixel within the plan's distance; a
+pair is READ where the two places on `on` stand at the plan's ratio; THE SHARE is read over pairs; THE LONGEST
+UNREAD RUN: the pairs set round their middle in stretches of equal angle, a stretch unread where under a named
+share of its pairs is read, the most pairs in unread stretches side by side over all the pairs. The plan's
+distance and ratio are read as the judge reads them (lawOf); none is typed.
+
+THE MEASURE (node src/world/marks/dev/read-through-measure.mjs --heap <his eight cuts>; run 8:22 AM MT):
+- A. HIS HEAP AS DRAWN (the Dead Fuse's puffs at peak 0.6, a stand-in mark under 19 pops on the computer and
+  22 on the upright phone; agent/world-effects fc046bb7, assets-src/fx-keg/proof/for-marks/, the eight files'
+  sha256 as his for-marks.json says). STATED (his cuts are not in my tree, so no test of mine holds them):
+  computer 3,557 of 4,660 pairs, 76.3 in 100, longest unread run 9.5 in 100; phone 4,649 of 6,032, 77.1 in
+  100, run 5.9. HIS COUNT IS MET PAIR FOR PAIR on both. With no heap: 100 and 100, run 0.
+- B. THE SAME HEAP MADE WEAKER AND STRONGER, A MODEL (every pixel moved from `off` by the peak asked over
+  the peak drawn; layers over each other are not quite a straight line, so it is a model). STATED. Share / run,
+  computer then phone:
+  peak 0.40: 96.7 / 0.8, 97.6 / 0.0;  0.50: 87.7 / 7.9, 89.5 / 2.9;  0.55: 82.7 / 7.9, 85.2 / 2.9;
+  0.60: 76.3 / 9.5, 77.1 / 5.9;  0.65: 73.2 / 9.5, 67.9 / 5.9;  0.70: 71.6 / 9.5, 63.0 / 10.2;
+  0.80: 68.5 / 9.5, 59.3 / 10.2;  1.00: 59.7 / 8.0, 56.1 / 10.2.
+  The model at 0.8 stands within a point of his own count of the heap drawn at 0.8 (69 and 59).
+- C. THE JUDGE'S OWN PAIRS (screens.json; LA1 1920x1080, land 2, land 8), nothing over them: 6,558 of 6,558,
+  8,664 of 8,664, 8,632 of 8,632: 100 in 100 each. HELD BY A TEST (the count is whole and passes; under a flat
+  veil it turns over in one step, never a share between). Under a flat veil of the heap's own colour as drawn
+  (79, 73, 70): read whole at a strength of 0.5, not at all at 0.6 (STATED; the test holds the same on a grey).
+  By the two colours alone (a scratch, not kept; STATED): the default palette is read up to a veil of 0.57
+  of that colour (0.46 under near white, 0.52 under near black); red_green 0.63; blue_yellow 0.65.
+- D. EVERY PALETTE of the plan's table, dark rim against bright line with nothing over: default 9.66 to 1,
+  red_green 13.37, blue_yellow 13.93 (the plan asks 3). HELD BY A TEST as "over the plan's ratio".
+- E. THE FINENESS OF THE RUN (a scratch, not kept; STATED), his heap, computer and phone: 36 stretches 8.8 and
+  4.6; 72 (as built) 9.5 and 5.9; 144: 7.2 and 4.9; a stretch unread under a quarter read: 6.4 and 4.0; under
+  three quarters: 20.1 and 7.4. The share does not move with any of them.
+
+PICKS (4; none has a line of the plan: its screen, game-plan/GAME-PLAN-settings.md `Paint dimensions and
+checks`, asks "at least 95% paired samples" of a mark with nothing over it and says nothing of a thing over it):
+1. THE FLOOR, the ONE named pick: READ_THROUGH.floor = 0.75 of the pairs read, on any one still. WHY: it fails
+   what the lead's order names the fault (69 and 59 at peak 0.8) and the keg's older puff made wider (72 and
+   72, the effects painter's count, not mine); it holds the keg's older puff at 0.6 that rides in T53 (82 and
+   83, his count) by 7 and 8 points. It holds the Dead Fuse at 0.6 by 1.3 and 2.1 points only: THIN, and said. NOT
+   70: 70 would pass the model's computer heap up to peak 0.75 and stands one point over the 69 the order
+   names. To undo: READ_THROUGH.floor, or `how.floor` at a call.
+2. THE RUN'S MOST: READ_THROUGH.run = 0.25 (the effects painter's "a quarter"). WHAT THE MEASURE SAYS: nothing
+   to move it. A heap of puffs never comes near it (5.9 to 10.2 in 100 at every strength of the model); it
+   fails by the share long before. The clause bites on ONE thing over ONE side (the test: three tenths of the
+   turn in one piece with six tenths of its pairs hidden: the share holds, the run fails). UNKNOWN: no still
+   of the game with such a cover was measured (a lord's body, a wall of an effect); an eighth would stand
+   3 points over the heap's own 9.5 and was not picked for that.
+3. `stretches` = 72 (five degrees each) and 4. `stretchRead` = 0.5: how a run is counted, a fineness. E above:
+   the run moves by 2 points between 36 and 144 stretches; at three quarters it doubles on the computer.
+WHAT THE COUNT DOES NOT KNOW (STATED, in its head): the run is counted round ONE middle, so of a still with
+several marks, or of a cross of two lanes, it says less than of one mark; the share does not suffer from it.
+
+A RULE THAT CANNOT BE BUILT AS WRITTEN: "Widen it" (the judge). The judge is tools/lib/mark-floor.mjs and
+tools/mark-floor.mjs, the tools' and not the marks' folder (rule 47). So the count lives in
+src/world/marks/dev/read-through.mjs beside it, and `npm run mark-floor` does not read it yet.
+ONE LINE FOR kit/REQUESTS.md: "tools/mark-floor.mjs --check: a row of src/world/marks/dev/screens.json that
+names `over` (a still of the same tick and window with the thing over the mark) is also counted by
+readThroughOf of src/world/marks/dev/read-through.mjs (on = over, off = marked, offBare = bare) and fails on
+its faults, said in the judge's own lines; a row with no `over` is judged as today."
+Until then a seat holds its own stills by importing readThroughOf in its own test (the effects painter's
+puffs: his test, his stills; the lead's word of 7:53 AM: "Until it lands his puffs' peak of 0.6 rides on his
+own test").
+
+NOT DONE (the rows after this one, in the lead's order): the fill() cure (red first, a rev of its own; the GPU
+UNKNOWN); the Dead Fuse spark sheet (as built beside one or two cures, 100 and 300 percent, palest and darkest
+floor, nothing wired); the rim's straight pieces on large fans; the endless-parts guard; after T52 lands the
+sheet from a ride of the rules for V1 and V5. Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3; 4,499 working
+minutes at 8:29 AM MT.
+
+
+## MARKS 53: F1'S BEAM IN A RIDE OF THE RULES, THE RED; THE T52 HEAD MERGED INTO THE VANE BRANCH (Dec 6, 2026; written 8:15 AM MT, clock read)
+
+Branch `agent/world-marks-vane`. The lead's order of 7:53 AM MT: "THE CURE IS ORDERED, red first: a test that at
+every step of F1's strike the scene draws a ground mark of the rules' breadth and no missile. You write the red
+and the picture; the scene builder wires it (I tell him). It rides in T53, or in T52 only if both of you name
+it green by 8:45." It is NOT green by 8:45: T53.
+
+- THE T52 CUT was mailed at 8:07 AM MT: head 692ba2a5f97f75fe31473d70aaf693b9c4b01d80 of agent/world-marks-t52
+  (MARKS 52 below; its report line "4,472 working minutes" at 8:04 AM was two short by the count: 4,474).
+- THE MERGE dee2af6b3cee0233e8ae78d1ae948cbe2680c105: the T52 head (with main fe55e8f6) into this branch.
+  Conflicts in numbers.ts, paint.ts, sweep.ts, sweep.test.ts and this report, resolved by hand. The edge's
+  fade into the rim over the tell's last tenth (ruled 7:53 AM: "YES on V1, V5, W2 and A6") is the rule of
+  every swept cone here too, the hole's and the head's; the word `fading` of A6's sheet is gone from
+  numbers.ts, sweep.ts, the dev lay (sweep-hand.ts, pack.ts, pack-state.ts, sweep-still.mjs, chain-sheet.py)
+  and sweep-notch.test.ts, whose fade tests now ask the rule on the plain word and on the head's. The beam has
+  no thin edge and none to fade. MEASURED on that tree, alone, niced, 8:09 to 8:11 AM MT: tsc 0; the marks'
+  list 144 files, 2,526 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, the build, any still: the
+  A6 and W2 sheets in assets-src/marks/proof/ show the edge BEFORE the fade was the rule (A6's show it as
+  "the one cure offered"); no sheet was made anew.
+- THE RED 6861cee4f456952d38930d13e67bc5f8bf588fa5: tests/world/marks/sweep-beam-wired.test.ts, new. It
+  rides the Winter Sovereign's own fight by the rules' loop (tests/sim/boss/lords/helpers.ts, READ, not
+  edited), the scene's model ticked beside it, nothing handed by hand, and asks at every tick of F1's strike:
+  no item `shot` of the card's hazard; ONE item `hazard`, live, the word `sweep.beam`, its places and sizes
+  the fan's the tell laid; `part.wide` the breadth of the rules' capsule of that tick and `part.angle` its
+  way; the painter's core once on every place the rules' capsule hurts at and on none it does not (a hair
+  about its outline not asked); and at every tick of the tell one item with the word and `part.wide`.
+  MEASURED 8:15 AM MT: 4 of 5 red, the guard green; tsc 0. THE FINDING OF 7:24 AM IS NOW MEASURED by a ride
+  of the rules: at tick 0 of the strike the scene lists one `shot` and no `hazard` for the beam.
+- THE PICTURE: needs no change. MEASURED on a scratch copy of the test, not committed, that hands the item by
+  hand (the tell's fan, the word, the breadth and the way read off the rules' capsule): 5 of 5 green on the
+  painter as it stands on this branch (sweep.ts beamFront, beamStrike; MARKS 50).
+- WHAT THE WIRING NEEDS, STATED (a read of src/scenes/level/model.ts l.4095 to l.4170 and footprint.ts l.61):
+  (1) the contract names the word `sweep.beam` (and `sweep.against.beam`) among the danger marks' kinds and
+  widens WorldItem.part to `{ angle?, arc?, wide? }` (R-SWEEP-3); (2) the rules print the fan on F1's hazard
+  (Hazard.mark: the kind, the fan as its shape, from the tell's first tick): a printed footprint is ground
+  and no missile, and the scene already draws a printed shape whole through the strike; (3) the scene writes
+  `part`: in the strike `wide` twice the live capsule's radius and `angle` its way. OPEN: in the TELL the
+  rules' hazard holds no breadth for the scene to copy (its shape is the fan). PICK: the maker writes the
+  breadth beside the word (the contract names where), the scene copies it; no painter reads a card.
+- NOT RUN: the whole npm test (ruled); the marks' list on the red's own sha (it differs from the merge's tree
+  by the one new file, run alone); the build; any still or film of this tree; any ride on a GPU.
+- NEXT, in this order: the judge's second count, red first (the effects painter's count taken as he makes
+  it; his pick of the floor 75 in 100 on a still and a second clause, no unread run longer than a quarter of
+  the edge: both taken as working figures at 8:15 AM, my own measure owed to the lead about 9:30 AM); the
+  fill() cure; the Dead Fuse's spark sheet; the rim's straight pieces; the endless parts.
+- Free disk 1.6 GB (under 3 GB, said before). Takes: 0 made, 0 kept.
+
 ## MARKS 52: THE T52 CUT (branch agent/world-marks-t52; Dec 6, 2026; written 8:04 AM MT, clock read)
 
 The lead's mails of 7:39, 7:48, 7:49 and 7:53 AM and the contract builder's of 7:43 and 7:58 AM are LOGGED
@@ -67,6 +1076,369 @@ here. ONE head for the round, a child of the T52 hand-in 4ddb6096 (MARKS 48), ne
 - Free disk 1.6 GB (under 3 GB, said; own old stills and caches thrown away at 7:47 AM after a branch switch
   left 978 MB; no new clone or tree). Takes: 0 made, 0 kept. 4,472 working minutes at this writing.
 
+
+## MARKS 51: A6 HUNG CHAIN, THE SWEPT CONE WITH A HEAD AND THE ORDER NOTCHES, ON A DEV LAY (Dec 6, 2026; written 7:46 AM MT)
+
+NOTHING WIRED: no builder writes the words; every sheet is HAND-SET on the marks' dev page. The lead's order
+(4:36 AM): "A6 Hung Chain's cone: SWEPT, the strike's blade decides, the card's two notches kept on it; say on
+its sheet how the two notches read beside the moving edge at 100 percent on the upright phone"; (6:58 AM) the
+doubled rim: "offer one cure on the next sheet: the edge's line fades into the rim over the last tenth, or the
+rim yields where the edge stands on it".
+
+- A RULE THAT COULD NOT BE BUILT AS WRITTEN, said before the build round it: "the card's two notches KEPT on
+  it". MEASURED by reading src/world/marks/ and src/sim/boss/lords/monarch.ts (hungChain): no order notch was
+  ever painted or asked in the game; A6's tell today is the disk's closing ring and the cone's crescent, no
+  notch on either. So the notches were BUILT (red first), from the plan's line and the fixture's figures.
+- THE REVS, on agent/world-marks-vane, each a child of the one before (the base is MARKS 50's 2ebf1fc6):
+  - RED 82509a83567d486c09ce898dc5e0f2c8846f488e: tests/world/marks/sweep-notch.test.ts new; 26 of 33 failed.
+  - GREEN 3a9524aae1da1effc74ed449268c6580eeba99b1: numbers.ts, notch.ts (new), sweep.ts, paint.ts;
+    sweep-notch 33 of 33, tsc 0. A FAULT OF MINE ON THIS REV: I committed before I read the list's log. The
+    marks' list on it was 140 files, 139 passed, 1 failed; 2,472 passed, 1 failed:
+    tests/world/marks/entry.test.ts, "nothing of the notch rides: numbers.ts names no NOTCH" (the entry
+    ring's old rule; my new constant's name broke it, no picture did).
+  - 4dc9b615793d116f60e1ce8634abae0fcd624953: the constant is ORDER_NOTCH; no other change.
+  - 90f86ac2b07a4693b7e159a18d7ef81c77455d75: the dev lay only (src/world/marks/dev/: sweep-lay.ts A6 by the
+    reads of monarch.ts hungChain, sweep-hand.ts, pack.ts, pack-state.ts, sweep-still.mjs --set chain,
+    chain-sheet.py new); no file of the painter.
+- HOW IT IS BUILT (STATED, held by the test where the test says so).
+  - THE NOTCHES (notch.ts; numbers.ts ORDER_NOTCH). The words come last in an item's `mark`: `notch.one` on
+    the disk, `sweep.head.notch.two` on the cone. Each notch is a short pale line along the rim's inside in
+    its dark surround, round at both ends; one sits at 12 o'clock of a round mark, two about a cone's middle
+    line with a bare gap between. The same at every share of the tell and with Reduce Motion; none in the
+    strike. Laid after the mark's front (so OVER the moving edge) and under the two rim lines. A mark too
+    small for them, a lane, a ring with a hole, a count the file does not know: nothing, as without the word.
+    PICKS (mine until ruled): the length 22 degrees at 1.11 L and the gap 17 degrees:
+    research/round6/tools/mark_paint.py l.292 (FX6-6's notch arc) and l.294 (its ticks 17 degrees apart);
+    not scaled with the mark: GAME-PLAN-settings.md l.136 ("A glyph's own size ... and every line weight are
+    not scaled"); the breadth and the inset from the rim are the fuse marks' own (FUSE.cordOfPale,
+    FUSE.insetL), so no new figure of a line; pale in dark: l.137. One on the disk, two on the cone:
+    ENEMIES-lords.md l.531 ("One notch marks the disk, two the sweep").
+  - THE HEAD (sweep.ts; SWEEP.asHead). In the strike the item stays the WHOLE fan and carries
+    `part {angle, arc}`, the head's middle line and its breadth; the fan keeps its wash and rim and the core
+    is laid once on the head's wedge alone. No part, or one outside the card's angle: as without the word.
+    PICK: ENEMIES-lords.md l.533 ("its leading head, a 13 degree wedge ..., enters the marked fan. At
+    1.35 s the opposite elbow catches the shaft at the far edge, ending damage").
+  - THE ONE CURE OF THE DOUBLED RIM (SWEEP.asFading, SWEEP.fadeOf): of the lead's two I offer the FIRST: the
+    edge's dark and pale lose strength evenly over the tell's last tenth and are gone at its end. Why not the
+    second: a rim that yields opens the mark's outline where the hit is about to land, and BUILD-57 keeps a
+    danger mark's outline whole.
+- MEASURED on tree 90f86ac2, alone on this machine (nothing beside it), niced, 7:42 to 7:44 AM MT: tsc 0;
+  npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/sim/cards/outside-rides.test.ts
+  tests/sim/contract: 140 files, 2,473 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test (the lead's
+  ruling of 3:36 AM), npm run build, the gate, any ride of the rules, any film; nothing on the union with
+  the landed main fe55e8f6 (this tree holds main 06f459f6; the merge is the next rev). Free disk 1.2 GB
+  (under 3 GB, said before; no new clone or tree).
+- THE FOUR SHEETS (assets-src/marks/proof/, each under 3 MB, made by src/world/marks/dev/chain-sheet.py from
+  72 stills of sweep-still.mjs --set chain, drawn in software (SwiftShader, browser 159.0.8154.6), land 6;
+  whole cells at 1 of the game's size; all four LOOKED AT by me before mailing as drafts with the same
+  cells, the phone's tell closes at full size, the final headers read):
+  - `Dusk Knight - swept cone tell A6 wide - 4585x3144.png`
+  - `Dusk Knight - swept cone tell A6 phoneUpright - 4010x4113.png`
+  - `Dusk Knight - swept cone strike A6 wide - 5500x1516.png`
+  - `Dusk Knight - swept cone strike A6 phoneUpright - 4810x2388.png`
+  MEASURED by the tool that makes them (differ.py, refuse_equal): tell sheets, 77 pairs of pictures laid side
+  by side differ, the least "as built, 100 of 100" against "the cure, 100 of 100" (607 of 31,737 px wide,
+  853 of 46,260 px on the phone: the cure's still was shot on its own page and the floor's motes moved; the
+  mark itself is one there, as it must be: STATED by my look, not held by a test); strike sheets, 66 pairs
+  differ. READ FROM THE DRAWN PICTURE: the floor of land 6 and the lord are STAND-INS of the dev page.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md kinds), my own look:
+  1. One thing reads as another: the notches are pale oblongs in a dark edge, the very form the lead faulted
+     as "dominoes" on the Dead Fuse's spark; two on a rim can read as a rim's broken second line.
+  2. Visible seam or edge: the moving edge passes UNDER the notches; at 44 and 56 of 100 it runs into one and
+     is cut by it; at 50 of 100 it stands in the gap and the three read as one sign.
+  3. One thing reads as another (the strike, hand-set row): the fan stands whole and full through the wait
+     (0.85 s by the card) though nothing in it hurts then; the rules keep the cone in its tell at share 1
+     until the head enters.
+  4. Flicker or pop: when the head enters, the full fan drops to its wash with the wedge in it; today the fan
+     vanishes and the head's wedge alone is the mark.
+  5. Flat material: the head's wedge has no line of its own and is weak on the wash on both windows.
+  6. The cure's own fault: at 95 and 97 of 100 the fading line is a grey ghost (blurry where it should be
+     sharp), and the edge is weakest just before the hit; the fill still reaches the rim at full strength.
+  7. The doubled rim as built: plain at 95 and 97 of 100 on both windows, as on W2.
+  8. No cure asked: the lord's body covers the cone's point; the knight's picture lies over the disk's ring.
+- THE EFFECTS PAINTER'S MAIL (7:29 AM) IS LOGGED: MEASURED by him on four stills of one tick (land 1 level 3,
+  seed 20261202; computer tick 6373, phone tick 7080; his branch 63bb1258, main 06f459f6): the Dead Fuse's
+  dashes stand with no pop told to his painter, stand with the enemies' danger marks left out, and are gone
+  with the pops' own hazards (`sapper.dead`) left out. SETTLED: the picture is mine (paint.ts, the neutral
+  form `spark`). His two faults are rows of the spark's sheet: forty or so dashes heaped at a chain's first
+  ring; tinted under a danger mark's wash. He offers stills (still.mjs --heap). My answer (low): mine, the
+  sheet after A6.
+- THE CONTRACT BUILDER'S MAIL (7:43 AM) IS LOGGED: 'patch.cross' ruled YES by the lead at 7:41 AM (his word;
+  no mail of the lead's to me yet); mine: one small branch over his 2d41bd8e, red first (the KINDS row of
+  footprints.test.ts; paint.ts l.679 and dev/patch-cast.ts l.30 ask markFamilyOf). NEXT, before the merge.
+- THE LEAD'S MAIL (7:39 AM) IS LOGGED: T51 is on main fe55e8f6; merge it and build on; the T52 hand-in
+  4ddb6096 stays named unless the merge touches a file of mine.
+- QUESTIONS, each with my pick:
+  1. The notches' form after the "dominoes" fault. PICK: keep the short line (the plan's notch is a short arc
+     of the rim), and the spark's sheet cures the spark, not the notch.
+  2. The cure of the doubled rim. PICK: YES, the fading, on every swept cone (V1, V5, W2, A6); F1's stripe
+     has no doubled rim.
+  3. The wait. PICK: the lords' rules hand the cone a tell that ends when the head enters (the edge then
+     reaches the far side as the head starts), so no full fan stands 0.85 s without hurting; else it stays.
+  4. The strike with the head needs a request as R-SWEEP: the item stays the whole fan and carries
+     `part {angle, arc}`. PICK: asked after the lead's look, not before.
+- NOT DONE: A1's rear cone (keeps the crescent: nothing to build); the fill() cure; the spark's sheet;
+  'patch.cross'; the merge of main; the rules-ride sheet after T52 lands. A7 (l.542) and the cards of l.353
+  and l.715 also name order notches: not asked.
+- Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,456 working minutes at this writing.
+
+
+## MARKS 50: F1 BOREAL SWEEP, THE CONE OF A BEAM, ON A DEV LAY (Dec 6, 2026; written 7:24 AM MT)
+
+NOTHING WIRED: no builder writes the word nor the beam's breadth; every sheet is HAND-SET on the marks' dev
+page. The lead's order (4:36 AM): "F1 Boreal Sweep: SWEPT, a stripe 0.75 L broad in the thin edge's place and
+NO fill behind it: only the beam hurts (l.389)", "a sheet first for each and nothing wired before my look".
+The lead's mail of 6:58 AM is LOGGED here: the fill() cure YES (after the three cards, red first, a rev of its
+own; the GPU stays UNKNOWN); the hole's rounded corners YES; the two W2 rows kept (the doubled rim at 95 of
+100, one cure to be offered; the knight over the hole's rim, no cure asked); the new row of the Dead Fuse's
+neutral spark reading as dominoes (a sheet first, after F1 and A6; the crop was LOOKED AT: the oblongs are
+this painter's strokes).
+
+- THE REVS, on agent/world-marks-vane, each a child of the one before (the base is MARKS 49's b6fa58e4):
+  - RED 36e7e653cb4e9508f13408553e1294b2de2088b8: tests/world/marks/sweep-beam.test.ts new, numbers.ts
+    SWEEP.asBeam; 21 of 39 failed.
+  - GREEN 4fcb7febe6fb1ddf52205e56e7ba692df3f7215e: sweep.ts (the beam's stripe and the strike's core) and
+    paint.ts (the beam's branch); 39 of 39.
+  - RED 24f4e9a5cc28d63fd9da26177bd5a595771b4c39: the first red asked a stripe with SQUARE ends; the rules'
+    beam is a capsule (src/sim/boss/lords/geometry.ts, lane: "the capsule's round ends lie inside the stated
+    length"; sovereign.ts l.70), so the test now reads the stripe, its surround and the strike's core place
+    by place against that shape; 8 of 35 failed. A FAULT OF MINE ON THIS REV: tsc was red on it (an unused
+    helper of the test), and five comments named W2's lord wrongly (the Horned Warden; mended in it).
+  - GREEN fc9b97bb11b24e082f2230600969d6736c02e3b4: sweep.ts lays the three through shapes.ts fill() on a
+    lane's card; 35 of 35. Mended in the test after the red, both artifacts of the test: the unused helper,
+    and Reduce Motion's row counted two parts where a round stripe is six.
+  - 134a11eb1be0a972615f256d470fb61457a3ed82: the dev lay only (src/world/marks/dev/: sweep-lay.ts F1 by the
+    reads of sovereign.ts borealSweep, sweep-hand.ts, pack.ts, pack-state.ts, sweep-still.mjs,
+    sweep-look-sheet.py); no file of the painter.
+- HOW IT IS BUILT (STATED, held by the test where the test says so). The word is `sweep.beam` (against the
+  state's growing angle: `sweep.against.beam`); the item carries `part.wide`, the beam's breadth, and in the
+  strike `part.angle`, the beam's middle line. The fan is the rules' own (sovereign.ts l.50 to l.58: the fan
+  of the beam's whole sweep, drawn from a point behind the front foot); the painter finds the foot again
+  from the fan and the breadth. THE TELL: the fan's wash and its two edges as every cone's; in the
+  crescent's place ONE stripe, the rules' beam's own shape (0.75 L broad, from the foot to 6.5 L, round at
+  both ends), `Bright interior motion` at full strength over the front's dark surround, each laid once,
+  turning about the foot at a steady pace from the side the beam enters at to the far side; nothing follows
+  it. With Reduce Motion it stands at the data's steps. THE STRIKE: the whole fan's wash and rim as the
+  swept cone's strike wears them, no crescent, and the core at its whole strength once on the beam's own
+  shape at the middle line handed. No breadth, a breadth that is none, a fan too short, a hole, a half turn
+  or more, no middle line or one outside the fan: as without the word. No number of the game typed: the
+  angle, the reach, the breadth and the seconds are the card's reads (the dev lay; sovereign.ts).
+  PICKS: the stripe's look and breadth: game-plan/ENEMIES-lords.md l.387 ("A 0.75 L bright preview stripe
+  turns from the start edge to the stop edge inside the fan"), GAME-PLAN-settings.md l.137 (every pale line
+  at full strength), l.146 ("Do not widen the hitbox": the stripe is the card's breadth, not grown), l.154
+  ("two ends are round ... and the surround follows round them"). The strike's look: ENEMIES-lords.md l.389
+  ("only the beam hurts"): the core on the beam alone.
+- MEASURED on tree 134a11eb, alone on this machine (nothing beside it), niced, 7:21 to 7:23 AM MT: tsc 0;
+  npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/sim/cards/outside-rides.test.ts
+  tests/sim/contract: 139 files, 2,439 passed, 0 failed, 0 skipped. The same figures on fc9b97bb, 7:11 to
+  7:13 AM. NOT RUN: the whole npm test (the lead's ruling of 3:36 AM), npm run build, the gate, any ride of
+  the rules, any film. Free disk 1.3 GB (under 3 GB, said before; no new clone or tree).
+- THE FOUR SHEETS (assets-src/marks/proof/, each under 3 MB, made by src/world/marks/dev/sweep-look-sheet.py
+  from stills of sweep-still.mjs, drawn in software (SwiftShader), land 5; cells at 1 of the game's size;
+  all four LOOKED AT by me before mailing, the two strike sheets at half size, the tells' closes at full):
+  - `Dusk Knight - swept cone tell F1 wide - 5705x2787.png`
+  - `Dusk Knight - swept cone strike F1 wide - 3427x4658.png`
+  - `Dusk Knight - swept cone tell F1 phoneUpright - 5955x3641.png`
+  - `Dusk Knight - swept cone strike F1 phoneUpright - 3577x6366.png`
+  MEASURED by the sheet's script on the stills: the cells differ, each from each of its row and of the row it
+  is set against (35 pairs read on each tell sheet, 30 on each strike sheet; differ.py refuses a sheet where
+  two are one). NO FILL BEHIND THE STRIPE, read at 25, 50 and 75 of 100: the fan's px ahead of the stripe
+  give the fan's wash as a straight line from the floor's levels, and the px behind the stripe lie off that
+  same line by 1.1 of 255 at the most on the computer (198,310 px ahead, 337,844 behind) and 1.0 on the
+  phone (288,176 and 491,035): one wash on both sides. Not read: the px within 0.2 L of the stripe and of
+  the fan's rim, within 2 L of the lord's front foot and 1.6 L of the knight.
+  READ FROM THE DRAWN PICTURE: the floor of land 5 and the lord are STAND-INS of this tree (a flat blue-grey
+  floor with pale ovals and lines; a dark body with violet spikes and a tan staff); the knight is painted.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds; of the stills, no film was made, so nothing is said of
+  the motion):
+  1. Flat or plastic material: the stripe is a flat opaque pink slab with a hard dark line about it, 80 px
+     broad on the computer and 96 on the phone, the brightest and flattest thing on the screen; it hides the
+     floor under it whole, and on the phone at 50 of 100 the knight's own aim mark beside him.
+  2. One thing reads as another: the tell's stripe reads as the beam that hurts (it is the card's own
+     "preview stripe", l.387); and in the strike the beam that does hurt is a dull band with no edge, quieter
+     than its warning. On these stand-ins there is no picture of the beam itself (l.391 "the separate staff
+     head and beam"), which would lie over it.
+  3. Visible seam or edge: the fan's far rim is laid in straight pieces whose corners show, on both windows,
+     and in TODAY's cone as much: the painter's arc at a radius of some 7.5 L. A fault of the painter in the
+     game today on the largest cones. PICK: a rev of its own, red first, after the cards (the arc's pieces
+     by how far a straight piece may stand off its arc, a named length).
+  4. Parts pass through each other: the stripe's near end lies under the lord's body (ruled right for a
+     body over a mark).
+  5. Empty or unfinished area: the floor and the lord are stand-ins: nothing is known of a pale pink stripe
+     on the painted snow of land 5 (UNKNOWN until a pack of that land stands).
+  6. On the upright phone the card's two far corners stand 4 px inside the window's sides and the painted
+     rim's corners, 0.47 L farther out, lie off it: at 0 and at 100 of 100 the stripe's far end stands at
+     the screen's edge.
+- THE DOUBLED RIM (the lead, 6:58 AM: "offer one cure on the next sheet"): NOT ON THIS SHEET, and why: the
+  beam has no thin line; at 0 and at 100 of 100 its stripe stands 0.47 L inside the rim's lines (the closes
+  show it), so nothing here doubles the rim. The one cure is offered on A6's sheet, whose edge is the thin
+  line.
+- A FINDING, STATED (a read of the code and a still of the dev lay, which mirrors the rules' hazard; no ride
+  of the rules was run): in the game as built the Winter Sovereign's beam in its strike is drawn as a
+  MISSILE, a shot's stand-in at the beam's middle, with no mark on the ground. The rules set the live
+  hazard's shape to a lane (sovereign.ts l.70) on a hazard laid by frame.ts lay() (l.301 to l.317: `once`
+  true, no printed footprint), and the scene reads a live capsule spent by its first hit with no printed
+  footprint as a missile (src/scenes/level/footprint.ts l.61 to l.66). The sheets' row TODAY of the strike
+  shows it. Not a fault of the first ten minutes (land 5). Whose: the lords' rules or the scene; the request
+  below cures it for this card.
+- THE REQUEST, one line for kit/REQUESTS.md, AFTER the lead's look (R-SWEEP-3): of F1 Boreal Sweep the rules
+  say the mark's word `sweep.beam` and the scene's item is the WHOLE fan the tell laid, through the tell and
+  the strike; `part` carries `wide` (the beam's breadth in L) from the tell's first tick and in the strike
+  `angle` beside it (the beam's middle line, radians); what hurts stays the rules' lane. PICK: the
+  contract's WorldItem.part widened to `{ angle?, arc?, wide? }`.
+- FINDING HELD OVER FROM THE BUILD, STATED (a worker of the test ran out of memory): today's painter lays
+  parts without end for a sector, a circle or a ring whose `size` is Infinity or 1e9 in its tell. The rules
+  hand no such size. PICK: a rev of its own, red first, after the cards (a size that is no finite number or
+  beyond a named cap lays nothing).
+- QUESTIONS, each with my pick: (1) the request above: YES after the look. (2) The strike's beam on the
+  ground: keep the core as built; the beam's own picture carries the strike; whose that picture is I do not
+  know. (3) The stripe at full strength hides the floor: keep it (l.387 "bright", l.137) until it is seen
+  on the painted snow.
+- NOT DONE: nothing of F1 wired; no film; A6 Hung Chain (next, with the doubled rim's cure on its sheet);
+  the fill() cure; the rim's straight pieces; the endless parts; the Dead Fuse's spark sheet; the T52 child
+  and the sheet from a ride of the rules; patch.cross.
+- TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,434 working minutes at 7:24 AM MT Dec 6.
+
+## MARKS 49: W2 CROOKED AXE, THE SWEPT CONE WITH THE HOLE, ON A DEV LAY (Dec 6, 2026; written 6:54 AM MT)
+
+NOTHING WIRED: the rules print no mark on W2 (the lords builder, 6:02 AM: "W2 prints no mark"); every sheet is
+HAND-SET on the marks' dev page. The lead's order (4:36 AM): "W2 Crooked Axe: SWEPT, a build of its own for the
+cone with the hole (the pocket under the haft stays unfilled), red first", "a sheet first ... nothing wired
+before my look at it".
+
+- THE REVS, on agent/world-marks-vane, each a child of the one before (the base is the report's df614f6c, over
+  the T52 hand-in 4ddb6096, which is not touched):
+  - RED 6ac46a5a5ef89e512689b6c2469b7b6fdcdf668b: tests/world/marks/sweep.test.ts with W2's cone (reach 2.5 L,
+    half 50 degrees, hole 1.05 L: game-plan/ENEMIES-lords.md l.153) and a far one; 26 of 149 failed.
+  - GREEN 4f35e069b968f3d95b422e51fd7ae17b608eedae: src/world/marks/sweep.ts (the band's build) and paint.ts
+    (the band's branch of the front); 149 of 149. Three clauses of the test were mended after the red, said
+    here: the read of the fill takes every part, the sector's corners take the inner rim, Reduce Motion reads
+    the front's parts.
+  - 59ae009caa367cad7a8f57e56aad21fa85e1486c and 188e2a6d947c0632d74248c492bcda8156388cdc: the dev lay only
+    (src/world/marks/dev/: sweep-lay.ts W2 by hand, pack.ts, pack-state.ts, sweep-still.mjs, sweep-look-sheet.py);
+    no file of the painter.
+- HOW IT IS BUILT (STATED, held by the test where the test says so): the swept edge runs from under the hole's
+  pale line to the reach; the fill behind it is laid in slices parted at the hole and at the reach, so no
+  slice lies in the pocket; the corners sit on the hole's rim; the edge turns at the same one speed at the
+  reach as V1's. No number of the game typed: the reach, the angle and the hole are the card's reads (the dev
+  lay reads src/sim/boss/lords/warden.ts, card W2: Tell angle_deg, Tell to_L, the Tell's first L, Strike
+  duration_s); the painter's levers are SWEEP's of numbers.ts, none new. The edge crosses from the lord's left
+  to his right (l.153: "A wedge moves left to right through the edge"): TURN_OF W2 = 1 in the dev lay, READ
+  FROM THE DRAWN PICTURE on both windows.
+- MEASURED on tree 188e2a6d, alone on this machine (nothing beside it), niced, 6:51 to 6:53 AM MT: tsc 0;
+  npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/sim/cards/outside-rides.test.ts
+  tests/sim/contract: 138 files, 2,403 passed, 0 failed, 0 skipped. The same figures on 4f35e069, 6:39 to 6:41 AM (my note of that run).
+  NOT RUN: the whole npm test (the lead's ruling of 3:36 AM), npm run build, the gate, any ride of the rules.
+  Free disk 1.27 GB (under 3 GB, said before; no new clone or tree; own old stills thrown away).
+- THE FOUR SHEETS (assets-src/marks/proof/, each under 3 MB, made by src/world/marks/dev/sweep-look-sheet.py
+  from stills of sweep-still.mjs, drawn in software (SwiftShader); cells at 1 of the game's size; all four
+  LOOKED AT by me before mailing):
+  - Dusk Knight - swept cone tell W2 wide - 4329x2539.png
+  - Dusk Knight - swept cone strike W2 wide - 1861x2837.png
+  - Dusk Knight - swept cone tell W2 phoneUpright - 4798x3349.png
+  - Dusk Knight - swept cone strike W2 phoneUpright - 2062x3898.png
+  MEASURED by the sheet's script on the stills: the cells differ, each from each of its row and of the row it
+  is set against: 45 pairs on each tell sheet, 30 on each strike sheet. The least of the tell: 97 of 100 against
+  100 of 100, 9,056 of 376,340 px (computer), 14,118 of 599,860 px (phone). The least of the strike: today's
+  last tick against the hand-set last tick, 5 px (computer), 9 px (phone): by design the same picture, the whole
+  band filled; the few px are the finding below.
+  THE POCKET (the script's figure on the stills, STATED until a test holds it; the test holds that no part of
+  the fill lies inside the hole): the nearest px the mark changed lies 61.0 px from the apex on the computer
+  (the hole at 112.0 px, 106.7 px to 1 L) and 73.5 px on the phone (the hole at 135.0 px, 128.6 px to 1 L): the
+  rim's own lines only, no fill.
+  sweep-holes.py on the stills of --set sheet, both windows: land 2's stand-in floor, 10 stills, holes 0,
+  doubles 0; land 1's painted floor, 10 stills, holes 0, doubles 0 (the tool's figures, STATED).
+- READ FROM THE DRAWN PICTURE: on this dev page land 2's floor is a STAND-IN (grey with tufts) and the lord is
+  a STAND-IN (the violet body with the club and the bar over it); MEASURED by ls: public/assets holds la1, la4
+  and la5, no pack of land 2. The tell sheets carry a row of the same cone on land 1's PAINTED floor with no
+  lord (the Warden is not of land 1). The knight is the painted one. The lord runs no rules on this page.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds):
+  - one thing reads as another: at 95 of 100 the moving edge's line runs a few px beside the far side's rim,
+    two pale lines side by side, which reads for those ticks as a doubled rim (both windows; whether V1's
+    does the same was NOT looked at again for this sheet).
+  - one thing reads as another: today's row (the fill from the hole outward) reads as a ring that grows; the
+    hand-set reads as a blade's travel. That is the point of the row, said so on the sheet.
+  - parts pass through each other: the stand-in lord's club lies over the pocket and the cone's upper corner
+    (a stand-in; the painted Warden's haft is not in this tree, so how the hole reads under it is UNKNOWN).
+  - flat or plastic material: on the stand-in's grey floor and on land 1's brown soil the crossed part and the
+    part not yet crossed differ modestly; W2 on grass was NOT shot.
+  - empty or unfinished area: the strike's first tick of TODAY's row shows only the small live piece the rules
+    hold at that tick, away from the knight; the hand-set row shows the whole fan with the crossed part.
+  - on the upright phone the knight at the hole's rim covers the inner rim's line for about his width; the
+    hole still reads by the two corners beside him.
+- A FINDING OF TODAY'S GAME, NOT OF THIS BUILD (MEASURED on the dev page's stills, SwiftShader; on a GPU
+  UNKNOWN): the wash and the strike of EVERY wedge as the game draws them today leave single bare px along a
+  side's join (src/world/marks/shapes.ts fill(): the one sector's straight side runs from under the hole to
+  past the reach against the side's box and the two corners). W2, computer: 5 px of bare floor (72,74,73) on
+  the entering side at (1086,355), (1049,375), (1012,395), (975,415), (938,435), in the wash at every share and
+  in today's strike; the hand-set tell and strike cover them. Phone: today's strike has 9 doubled px along both
+  sides, the hand-set none. V1's wash at share 0, computer: 4 bare px; V5's: 2; on the phone none bare.
+  Not judged a fault of the first ten minutes (single px, the mark's shape whole). MY PICK, put to the lead:
+  cure fill() by parting its sector at the hole and at the reach as the sweep's fill is parted (the cure (b)
+  of 3:15 AM: "the single pixels along the entering side's join: none"), red first, a rev of its own, AFTER
+  the three cards, since single px of every cone's wash and strike change.
+- PICKS (design, no number): the swept edge begins under the hole's pale line and not at the apex (l.153:
+  "the unfilled pocket under the haft"; the lead, 4:36 AM); the hole's corners rounded as the outer ones are
+  (the mark's one outline); wider cones than a half turn and cones without a hole are laid as before.
+- NEXT: F1 Boreal Sweep (a stripe 0.75 L broad in the thin edge's place, no fill behind: l.387 to 389) and A6
+  Hung Chain (swept, the two notches kept: l.531 to 533), each red first on the dev lay, a sheet first. A1 keeps
+  the crescent. Owed after T52's landing: the sheet from a ride of the rules.
+
+## THE LORDS BUILDER'S CLOSE RIDER (Dec 6, 2026, his mail of 6:29 AM MT, low; logged 6:54 AM MT)
+
+- agent/lords-held 68d496c69c8a66d1fb69707a945cc75c983f2f95 (tests only): `import { closeRide } from
+  tests/sim/boss/lords/close-ride.ts; const c = closeRide(1, reach)` (reach from the plan by name, see
+  close-ride.test.ts l.28); `c.step()` once a tick; `c.ride.state`; `c.ride.strike()` takes Vane to his next
+  gate; `c.told[]` holds each tell (tick, phase, asked, card, fallback, away). The real loop, SEED 20261204,
+  'computer'.
+- HIS FIGURES (STATED, not run by me): V1's tells begin at ticks 196, 402, 822, 1016, 1412, 1606, 2002, 2196,
+  2592, 2786, 3182, 3376; V5's at 8171, 8783, 9395, 10007, 10619, 11231, 11843.
+- His word of the lead's 6:29 AM: the swept cone's look is a working look until seen at play from a ride of the
+  rules, not hand-set. USED BY ME FOR: the sheet owed after T52's landing. NOT YET FETCHED, NOT YET RUN.
+
+## THE LEAD'S LOOK AT THE SWEPT CONE (Dec 6, 2026, 6:29 AM MT; logged 6:30 AM MT)
+
+- LOOKED AT by him: the sheets of 4:35 AM: the tell V1 wide whole at 45 percent, the strike and Reduce Motion V1
+  wide whole at 62 percent, the tell V5 upright phone whole at 36 percent, my own close cells at 3 by 3 inside
+  them; the four films and the three other sheets NOT looked at.
+- RULED: "as hand-set it may ride; no fault seen at those sizes: the rim holds on grass and paving, the swept
+  edge reads apart from the rim, the knight and his bar stand over the fill."
+- The lords' 62913c4e (V1 `sweep`, V5 `sweep.against`, V3 `teeth`) goes into T52's list, so my wired cut 4ddb6096
+  rides with it. OWED AFTER T52's LANDING: one sheet from a ride of the rules (not hand-set), the computer and
+  the upright phone, the tell at three moments and the strike at three, at true size.
+- The third head's green (61 files, 1,638 passed) taken.
+- MY READING (STATED): the three questions of MARKS 46 are answered by "as hand-set it may ride": the strike as
+  built (filled), the bare wedge at the apex left, the scene's few pixels at the strike's first tick left. The
+  word that held the four cards (4:36 AM: "Build none of the four cards before that word") is given: W2, F1 and
+  A6 are begun, each red first on a dev lay with the word by hand, a sheet first, nothing wired before his look.
+
+## ON T51's SECOND AND THIRD HEADS (Dec 6, 2026; mailed and logged 6:10 AM MT)
+
+- The lead, 6:06 AM: the second head trial/t51b f009e439cdb2571cb7eb4a32e594b95fdc5c91ea (tree fdac4e90); my
+  folder's tests on it by 6:30 AM. Laid by path (a first try broke on a 503 of the remote; the second held);
+  tsc 0 at 6:07 AM; the tests were STOPPED at his word of 6:07 AM (the head moved), no figure kept.
+- The lead, 6:07 AM: the third head trial/t51c ebe45feb9a429af5d879d4f8982cd0c675acf792, tree
+  d01f2a86cc81c353ff029bbb73a707a4fc19a144 (f009e439 and one join; src/ui/binders/results.ts and
+  tests/ui/binders/results-ring-rows.test.ts differ, READ by git diff). MEASURED alone, niced, 6:08 to 6:09 AM
+  MT: tsc 0; tests/world/marks, tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts:
+  61 files, 1,638 passed, 0 failed, 0 skipped. outside-rides, red on the first head, passes. How laid: the head's
+  files by path into my clone (git checkout --no-overlay), 0 files differing from the head outside assets-src;
+  of assets-src only marks/, ui-kit/ and every .json; my branch put back whole (clean, 3c0c578e).
+  NOT RUN: the whole npm test, npm run build, the gate, any ride. Free disk 1.2 GB.
+- The lords builder, 6:02 AM (low): both words are written by their maker on agent/lords-held 62913c4e (for T52,
+  over the contract's 1fb0a78e): V1 `sweep`, V5 `sweep.against`, the mark's shape the WHOLE fan from the tell's
+  first tick, Hazard.shape the part that hurts; W2 prints no mark; V3's two rows say `teeth`, each box's first end
+  the gap's (his figures, STATED here). He mails the sha of a test rider who stays within V1's reach.
+
+## THE LEAD'S WORD ON MARKS 48 (Dec 6, 2026, 5:47 AM MT; logged 5:48 AM MT)
+
+- "MARKS 48 4ddb60966d44dfb50d068d88c5d9fc70b70034e4 IS YOUR T52 HAND-IN (the teeth wired, on the contract's
+  1fb0a78e); a child when I name T52's base." Never to be touched from here: 4ddb6096.
+- LOOKED AT by him: MARKS 47b's phone sheet whole (reduced): "the teeth read as pale spikes inside the lane on
+  the phone as on the computer"; the phone's film and the wired cut NOT looked at yet.
+- MY QUESTION: "YES, the swept cone's painter rides asleep on this sha; my look at the sweep's clip is kept by
+  holding the lords' row for V1 and V5, not by a second sha of yours."
+- OWED: the second head of T51 comes about 6:05 AM: my folders' tests on it, reds by name.
 
 ## MARKS 48 (THE TEETH WIRED FOR T52: the painter on the contract's word, a state that carries it; a hand-in) (Dec 6, 2026, 5:46 AM MT)
 

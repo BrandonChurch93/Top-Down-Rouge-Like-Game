@@ -13,13 +13,17 @@
 import { describe, expect, it, vi } from 'vitest';
 import { kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import { buildData } from '../../../src/sim/contract/index';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
+import type { LevelId } from '../../../src/sim/index';
+import { PULSE, carriesCinder, cinderMeasures } from '../../../src/sim/enemies/landrule';
 import type { Enemy, Hazard } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { bannerAuraOwn, emptyTheBanner, EMBER_RIFT, EMPTY_THE_BANNER_KEY } from '../../../src/sim/boss/warlord-la6';
-import { at, NEAR, rideTo, tick } from './role-helpers';
+import { at, NEAR, fightOf, rideTo, tick } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { cueAsks, landFixture, named, saidAt, turns, unnamed, withStandIns } from './signs-b-helpers';
+import { BED_SEEDS, EveryTickRider } from '../integration/bed';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
 // 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
@@ -27,6 +31,10 @@ import { cueAsks, landFixture, named, saidAt, turns, unnamed, withStandIns } fro
 // has made such files many times slower; no limit nobody named may redden it. No number of the game.
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
+/** A ride of the real loop: its own limit, in milliseconds (the lead's rule: 240,000 at the least). No number of the game. */
+const RIDE_MS = 240_000;
+/** The seed of the real loop's ride: the bed's first (tests/sim/integration/bed.ts). */
+const SEED = BED_SEEDS[0];
 
 type F = RoleFixture<WarlordKit>;
 
@@ -521,8 +529,97 @@ describe('Empty the Banner, Never (LA6 l.135)', () => {
     expect(a.state.rider).toEqual(rider);
   });
 
-  it.todo('never triggers Cinder Fall when any called guard dies (l.135): the land\'s rule on a helper\'s death is the enemies\' and the frame\'s (WAITS FOR CONTRACT 3)');
+  // The land's rule is the enemies' (src/sim/enemies/landrule.ts, Cinder Fall, ENEMIES-behaviours.md l.581 to
+  // l.590) and the guards are the frame's bodies: no seam of the role or of the signature is asked at a
+  // guard's death, so the clause is proved where it lives, in the real loop: `createSim` with
+  // `buildModules()`, a level of land 6 stepped to the Marshal's fight as the game steps it (as
+  // signs-la1-loop.test.ts steps to its fights), his own Call to Arms calling the guards. Each guard is killed
+  // by the enemies' own kill, the doorway a weapon's lethal hit comes through. That the rule would have
+  // played is proved beside it: a regular of the same body, put where the guard fell and killed the same
+  // way, leaves the pulse. The measure's hands: the rider's health and the Marshal's are filled every tick.
+  it('never triggers Cinder Fall when any called guard dies (l.135), in the real loop: every guard he calls is a helper; killed by the enemies\' own kill it leaves no pulse, and a regular of the same body killed where it fell leaves one', () => {
+    const seen = cinderRide();
+    expect(seen.reached, 'the Marshal called guards of a body that carries the land\'s rule').toBe(true);
+    expect(seen.guards.length).toBeGreaterThan([].length);
+    // Every guard he called is the frame's helper, and no rule of the land is carried by one.
+    expect(seen.guards.filter((g) => g.form !== 'helper')).toEqual([]);
+    expect(seen.guards.filter((g) => g.carried)).toEqual([]);
+    // At least one of them is a body whose death plays the rule in this land (the three of l.583).
+    const carriers = seen.guards.filter((g) => g.carrier);
+    expect(carriers.length).toBeGreaterThan([].length);
+    // Each died by the kill, and no pulse lay after any of them, on that tick or through the pulse's whole tell.
+    expect(seen.guards.filter((g) => !g.died)).toEqual([]);
+    expect(seen.guards.filter((g) => g.pulses !== [].length)).toEqual([]);
+    expect(seen.after).toBe([].length);
+    // The rule was there to play: the regular twin of a carrier, killed where that guard fell, left its pulse.
+    expect(seen.twin).toEqual({ carried: true, pulses: [seen].length, own: true });
+  }, RIDE_MS);
 });
+
+interface GuardSeen { body: string; form: string; carried: boolean; carrier: boolean; died: boolean; pulses: number }
+interface CinderSeen {
+  reached: boolean;
+  guards: GuardSeen[];
+  /** The pulses that lay at the end of the pulse's tell after the last guard fell. */
+  after: number;
+  /** The regular twin of the first carrier among the guards, killed where that guard fell. */
+  twin: { carried: boolean; pulses: number; own: boolean } | null;
+}
+
+/**
+ * Land 6's fight of the Warlord in its plain form, in the real loop, to the tick his called guards stand
+ * with a carrier of Cinder Fall among them: then each is killed by the enemies' own kill, and a regular of
+ * the first carrier's body is put where it fell and killed too.
+ */
+function cinderRide(): CinderSeen {
+  const where = fightOf('Warlord', false, LAND);
+  const row = real.level(where.level);
+  const sim = createSim({ ...firstRideStart(real), level: where.level as LevelId, firstRun: false }, SEED, 'computer', buildModules());
+  const { state, ctx } = sim;
+  state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < where.fight);
+  state.clock.wave = ctx.ticks(row.fights[where.fight]!.atS) - [where].length;
+  const bed = new EveryTickRider(SEED);
+  const pulses = (): Hazard[] => state.hazards.filter((h) => h.own['hand'] === PULSE);
+  const out: CinderSeen = { reached: false, guards: [], after: -1, twin: null };
+  const cap = ctx.ticks(real.number('boss_warning_s')) + ctx.ticks(row.lengthS);
+  for (let i = 0; i < cap && state.run.end === null; i += 1) {
+    state.rider.hp = state.rider.maxHp;
+    const fight = state.boss;
+    const stood = fight !== null && fight.stage === 'fight' ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
+    if (stood !== undefined) stood.hp = stood.maxHp;
+    sim.step(bed.inputs(state));
+    if (fight === null || fight.stage !== 'fight' || fight.ring === null || stood === undefined) continue;
+    const called = warlordOwn(fight).guards.map((g) => state.enemies.find((e) => e.id === g.id)).filter((e): e is Enemy => e !== undefined && !e.gone && e.hp > 0);
+    // A regular of a guard's body, as the land's rule reads it (the body's name is the roster's, by its id).
+    const carrier = (e: Enemy): boolean => carriesCinder(ctx, { ...e, form: 'regular' });
+    if (!called.some(carrier)) continue;
+    out.reached = true;
+    expect(pulses(), 'no pulse lies before a guard falls').toEqual([]);
+    let fell: Enemy | null = null;
+    for (const g of called) {
+      const seen: GuardSeen = { body: g.body, form: g.form, carried: carriesCinder(ctx, g), carrier: carrier(g), died: false, pulses: -1 };
+      ctx.modules.enemies.kill(state, ctx, g.id, null);
+      seen.died = g.gone || g.hp <= 0;
+      seen.pulses = pulses().length;
+      if (seen.carrier && fell === null) fell = g;
+      out.guards.push(seen);
+    }
+    // The twin: a regular of the first carrier's body where that guard fell, killed by the same doorway.
+    const twin = ctx.modules.enemies.spawn(state, ctx, { body: fell!.body, form: 'regular', pos: { ...fell!.pos }, hpMult: [fell].length, hp: null, slot: -[fell].length });
+    const carried = carriesCinder(ctx, twin);
+    ctx.modules.enemies.kill(state, ctx, twin.id, null);
+    out.twin = { carried, pulses: pulses().length, own: pulses().every((h) => h.ownerId === twin.id) };
+    // Through the pulse's whole tell and strike no pulse of a guard comes after: only the twin's lies, and is spent.
+    const m = cinderMeasures();
+    for (let k = ctx.ticks(m.tell) + ctx.ticks(m.strike); k > 0 && state.run.end === null; k -= 1) {
+      state.rider.hp = state.rider.maxHp;
+      sim.step(bed.inputs(state));
+    }
+    out.after = pulses().filter((h) => h.ownerId !== twin.id).length;
+    return out;
+  }
+  return out;
+}
 
 describe('Empty the Banner, the stronger form and the role (LA6 l.136)', () => {
   it('the Dread Marshal\'s banner empties by the same rule, and its rifts are laid the same', () => {

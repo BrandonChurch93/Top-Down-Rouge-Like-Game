@@ -59,6 +59,13 @@ export interface PackPart {
   /** Whether the part's folder of assets-src/ holds cut keys: a body of keys in the game. */
   keyed: boolean;
   frames: OutlineFrame[];
+  /**
+   * The pack says of the part `edge: 'baked'` (pack.json, parts.<part>.edge; the lead's ruling of Dec 6, 2026,
+   * 12:49 AM MT): its outline is painted into its keys and it names no frame `edge-...`. What is laid of its
+   * outline is then held at the source: its edge/ files by walkSource, and each baked key to its key and its
+   * edge file, pixel for pixel, by baked.test.ts.
+   */
+  edgeInKeys: boolean;
 }
 
 function measure(part: string, at: string, pic: Picture, x: number, y: number, w: number, h: number): OutlineFrame {
@@ -181,7 +188,8 @@ export function walkPacks(root: string): PackPart[] {
           measured.push({ part, at, laid: 0, opaque: 0, pale: 0, paleLaid: 0, unread: String((e as Error).message) });
         }
       }
-      out.push({ pack, part, keyed, frames: measured });
+      const said = Array.isArray(json.parts) ? undefined : (json.parts?.[part] as { edge?: unknown } | undefined)?.edge;
+      out.push({ pack, part, keyed, frames: measured, edgeInKeys: said === 'baked' });
     }
   }
   return out;

@@ -130,7 +130,33 @@ export function inkOf(worded, bare, rect) {
   const held = (share) => [...rows[which]].filter(([, n]) => n >= fullest * share).map(([y]) => y);
   box.cap = Math.min(...held(CAP_SHARE));
   box.base = Math.max(...held(BASE_SHARE));
+  box.rows = rows[which];
   return box;
+}
+
+/**
+ * The lines of a word's ink, top to bottom: the runs of rows that hold a letter's px (`rows` of inkOf), each with
+ * its `top` and `end`, its `cap` and `base` by the same two shares of its own fullest row, and `tail`, the rows
+ * its ink hangs under the line its letters stand on. A name of one line is one run.
+ */
+export function linesOf(ink) {
+  const ys = [...ink.rows.keys()].sort((a, b) => a - b);
+  const runs = [];
+  for (const y of ys) {
+    const last = runs[runs.length - 1];
+    if (last && y === last.end + 1) last.end = y; else runs.push({ top: y, end: y });
+  }
+  return runs.map((run) => {
+    let fullest = 0;
+    for (let y = run.top; y <= run.end; y++) fullest = Math.max(fullest, ink.rows.get(y));
+    let cap = run.end, base = run.top;
+    for (let y = run.top; y <= run.end; y++) {
+      const n = ink.rows.get(y);
+      if (n >= fullest * CAP_SHARE && y < cap) cap = y;
+      if (n >= fullest * BASE_SHARE && y > base) base = y;
+    }
+    return { ...run, cap, base, tail: run.end - base, capital: base - cap + 1 };
+  });
 }
 
 /** The paint at (x, y) as the mean of SMOOTH px across a walk along (dx, dy): the grain of leather and of hammered gold is no step. */
@@ -237,6 +263,16 @@ const across = (word) => (dir, cell, text) => {
   const [l, r] = face.leastGaps;
   return { off: Math.abs(l - r), says: `ink x${ink[0]}..${ink[2]}, L${round1(l)} R${round1(r)} to the nearest painted thing (on the capitals' rows alone L${round1(face.gaps[0])} R${round1(face.gaps[2])}): L and R ${round1(Math.abs(l - r))} px apart, the word ${l > r ? 'right' : 'left'} of the room's middle` };
 };
+/**
+ * Across, on a plate that ends in a point: the room is read ON THE CAPITALS' ROWS ALONE (the lead's ruling of Dec 6,
+ * 2026, 3:23 AM MT, on the level plate: its room ends at the plate's edge over the capitals' rows, not at the root
+ * of the point, which lies under and over them). The median reach over the ink's rows, the readers' gap.
+ */
+const acrossCapitals = (word) => (dir, cell, text) => {
+  const { ink, face } = read(dir, cell, text).word(word(cell));
+  const l = face.gaps[0], r = face.gaps[2];
+  return { off: Math.abs(l - r), says: `ink x${ink[0]}..${ink[2]}, L${round1(l)} R${round1(r)} to the nearest painted thing on the capitals' rows (over the face's whole height L${round1(face.leastGaps[0])} R${round1(face.leastGaps[1])}): L and R ${round1(Math.abs(l - r))} px apart, the word ${l > r ? 'right' : 'left'} of the room's middle` };
+};
 const air = (word) => (dir, cell, text) => {
   const { ink, face } = read(dir, cell, text).word(word(cell));
   const share = register()[cell.part].face_air;
@@ -282,6 +318,64 @@ const tailRoom = (word) => (dir, cell, text) => {
   while (foot < r.bare.height - 1 && Math.abs(rowLight(foot + 1) - own) <= FACE_LIT) foot++;
   const over = ink[1] - top, under = foot - ink[3];
   return { off: Math.min(over, under) - TAIL_CLEAR, least: true, says: `letters y${ink[1]}..${ink[3]}, the lit flat face y${top}..${foot} (${foot - top + 1} rows): ${over < 0 ? `${-over} rows of the letters over the face's top` : `${over} rows clear over the capital`}, ${under < 0 ? `${-under} rows of a tail under the face's foot` : `${under} rows clear under the tail`}, ${TAIL_CLEAR} asked of each` };
+};
+/**
+ * (u), (v), (w): A PLATE IS HIGH ENOUGH FOR ITS WORD (the lead's rows of Dec 6, 2026, 8:38 and 8:40 AM MT, on the
+ * readers' tables: "ten plates in all ... too short for their words ... the face grows, the word does not shrink").
+ * What a plate must hold is the lead's rule of 6:41 AM MT, ONE PLATE, ONE LINE: "(iii) a word with no tail stands on
+ * the same line as a word with one", with 2 clear rows of the lit flat face under the tail and, by 7:21 AM MT, over
+ * the capital as well. So a word with no tail is given the ROOM of a tail: the greatest share a tail takes of its
+ * line's capital among the cells of the row, at the same Text size (`tails`: measured on the stills, never typed).
+ * The capital is the first line's (`linesOf`), the tail the last line's. The face is read on the wordless still
+ * under the word's own columns, about the middle row of the ink, as row (r) reads it; and its last row by the
+ * lead's bound of 8:08 AM MT ("the last row whose light is within 4 levels of the face's light beside the word's
+ * foot"): where the row the letters stand on lies on the face so read, the walk down goes on from that row by
+ * that row's own light, and the walk up from the capital's first row by its own. A face that darkens to its foot by
+ * degrees is one face: the letters' row is on it where the last row so read leads to it with no step of light. The figure is the lesser of the
+ * rows clear over the capital and under the tail's room, each less TAIL_CLEAR, and holds at 0 or more.
+ */
+const plateHolds = (word, cellsOf) => {
+  const shares = new Map();
+  const lines = (dir, cell, text) => {
+    const r = read(dir, cell, text);
+    const { ink } = r.word(word(cell));
+    // The word's own lines: a run of rows that lies wholly outside the word's box of the layout is the edge of a
+    // neighbour's letters caught in the SEARCH px about the box, and is no line of this word.
+    const box = named(r.els, word(cell)).px;
+    const own = linesOf(ink).filter((run) => run.end >= box[1] && run.top <= box[3]);
+    if (own.length === 0) throw new Error(`${cell.moment} ${cell.window}: no line of "${word(cell)}" stands in its box of the layout`);
+    return { r, ink, lines: own };
+  };
+  /** The greatest share a tail takes of its capital among the row's cells at the Text size of `text`. */
+  const tails = (dir, text) => {
+    const key = `${dir}|${text}`;
+    if (!shares.has(key)) {
+      shares.set(key, Math.max(0, ...cellsOf().filter((c) => (c.text ?? '') === text).map((c) => {
+        try { const last = lines(dir, c, text).lines.at(-1); return last.tail / last.capital; } catch { return 0; }
+      })));
+    }
+    return shares.get(key);
+  };
+  return (dir, cell, text) => {
+    const { r, ink, lines: runs } = lines(dir, cell, text);
+    const first = runs[0], last = runs.at(-1);
+    const rowLight = (y) => { let sum = 0; for (let x = ink[0]; x <= ink[2]; x++) sum += light(at(r.bare, x, y)); return sum / (ink[2] - ink[0] + 1) / 3; };
+    const mid = Math.round((first.top + last.end) / 2), own = rowLight(mid);
+    let top = mid, foot = mid;
+    while (top > 0 && Math.abs(rowLight(top - 1) - own) <= FACE_LIT) top--;
+    while (foot < r.bare.height - 1 && Math.abs(rowLight(foot + 1) - own) <= FACE_LIT) foot++;
+    // The row the letters stand on is on the face as well where the face's last row so read leads to it without a
+    // step: every row from that one down to it within FACE_LIT of that one's light (a face that darkens to its foot
+    // by degrees is one face; the frame under it is a step).
+    if (last.base > foot) { const edge = rowLight(foot); let y = foot; while (y < last.base && Math.abs(rowLight(y + 1) - edge) <= FACE_LIT) y++; if (y === last.base) foot = y; }
+    if (last.base <= foot) { const beside = rowLight(last.base); foot = last.base; while (foot < r.bare.height - 1 && Math.abs(rowLight(foot + 1) - beside) <= FACE_LIT) foot++; }
+    if (first.cap >= top) { const beside = rowLight(first.cap); top = first.cap; while (top > 0 && Math.abs(rowLight(top - 1) - beside) <= FACE_LIT) top--; }
+    const room = Math.max(last.tail, Math.round(tails(dir, text) * last.capital));
+    const over = first.cap - top, under = foot - (last.base + room);
+    const short = 2 * TAIL_CLEAR - (over + under);
+    const verdict = short > 0 ? `the face is ${short} row${short === 1 ? '' : 's'} too low for its word` : Math.min(over, under) < TAIL_CLEAR ? 'the face is high enough and the word stands off its line' : 'the plate holds its word';
+    return { off: Math.min(over, under) - TAIL_CLEAR, least: true, short, says: `${runs.length} line${runs.length === 1 ? '' : 's'}; the capital from y${first.cap}, the letters stand on y${last.base}, a tail of ${last.tail} rows and a tail's room of ${room}; the lit flat face y${top}..${foot} (${foot - top + 1} rows): ${over < 0 ? `${-over} rows of the capital over the face's top` : `${over} rows clear over the capital`}, ${under < 0 ? `${-under} rows of a tail's room under the face's foot` : `${under} rows clear under a tail's room`}; ${TAIL_CLEAR} are asked of each: ${verdict}` };
+  };
 };
 /**
  * (p): ONE PANEL, ONE MIDDLE (the lead's ruling of Dec 6, 2026, 2:47 AM MT: "the title stands on the window's
@@ -388,9 +482,40 @@ const textMost = (at) => {
 export const AT_TEXT = { variant: '.text', moment: escaping, text: textMost(escaping) };
 
 const four = (moment, more = {}) => WINDOWS.map((window) => ({ moment, window, ...more }));
+/** A moment's four windows at Text 100 and again at the largest Text size (the stills of AT_TEXT's variant). */
+const fourAtBoth = (moment, more = {}) => {
+  if (textMost(moment) !== AT_TEXT.text) throw new Error(`the carried layouts of ${moment} name ${textMost(moment)} as their largest Text size, and the gate clock's ${AT_TEXT.text}`);
+  return [...four(moment, more), ...four(moment, { ...more, variant: AT_TEXT.variant, text: AT_TEXT.text })];
+};
+/** The five moments that show a boss's name on its plate. The boss bar's carried layouts are one at every Text size
+ * (it is not a thing that scales), so the row is asked at Text 100 alone. */
+const BOSS_NAMES = ['bar_level_clear', 'bar_runner_escaping', 'bar_giant', 'bar_twin', 'bar_dread'].flatMap((moment) => four(`boss_bar/${moment}`));
+/** The words on the pills under a boss's bar: three moments, the four windows (on the upright phone the layout
+ * draws them on the plain dark pill, in the three other windows on the section's pill). None of the four words
+ * hangs a tail, so each is given a tail's room, and the tail's share of its capital is measured on the chest's
+ * names beside them (the row's `cellsOf`), never typed. Like the boss's name, the pills are one at every Text size. */
+const BOSS_PILLS = [['bar_level_clear', 'Level clear'], ['bar_twin', 'One health for both'], ['bar_lord_guarded', 'Guarded'], ['bar_lord_guarded', 'phase tag']].flatMap(([moment, name]) => four(`boss_bar/${moment}`, { name }));
+const PALE_PILLS = ['Knight\'s Lance kind', 'Greatsword kind'].flatMap((name) => fourAtBoth('level_up/hand_standard', { name }));
+/** The chest's name plates that stand upright on the still: the one card of the one-item chest and the middle card
+ * of three in every window, and the first card of three on the two phones, where the three stand in rows (on the
+ * computer and the iPad the two side cards of the fan are turned, and a turned plate is not read by rows). The
+ * first card's name hangs a tail; the middle card's hangs none and is given a tail's room.
+ * KIT 73: and the names of the Treasure summary and of the chest that overflows (the sixth reader's C25, P25 and
+ * P26 on the landed main 7e5612b0: "the tail stands on the face's last row, 0 clear"), one with a tail and one
+ * without in each: the same ribbon, upright in every window. Not where the carried layout lays the summary as
+ * lines with no ribbon (the phone held sideways at the largest Text size: NO_RIBBON, read from the layouts). */
+const UPRIGHT_ROWS = ['phoneUpright', 'phoneSideways'];
+const ribboned = (cell) => elementsOf(...cell.moment.split('/'), cell.window, cell.text, 1).some((el) => el.name === cell.name);
+const CHEST_NAMES = [
+  ...fourAtBoth('chest/chest_peak_one', { name: 'Greatsword name' }),
+  ...fourAtBoth('chest/chest_peak_three', { name: 'Greatsword name' }),
+  ...fourAtBoth('chest/chest_peak_three', { name: 'Knight\'s Lance name' }).filter((cell) => UPRIGHT_ROWS.includes(cell.window)),
+  ...['Knight\'s Lance name', 'Greatsword name'].flatMap((name) => fourAtBoth('chest/chest_summary_no_redraw', { name })).filter(ribboned),
+  ...['Gilded Spurs name', 'Greatsword name'].flatMap((name) => fourAtBoth('chest/chest_overflow', { name })).filter(ribboned),
+];
 export const ROWS = [
-  { row: 'h', what: 'the level plate: "Level 21" between the seal and the root of the point', rule: `the figure as far from the seal as from the root of the point, to ${WITHIN_PX} px, at two figures and at one`,
-    cells: [...four('hud/hud_wave'), ...four('hud/hud_wave', { variant: LEVEL_ONE.variant })], measure: across(() => 'level') },
+  { row: 'h', what: 'the level plate: "Level 21" between the seal and the plate\'s edge over the capitals\' rows', rule: `the figure as far from the seal as from the plate's edge on the capitals' rows, to ${WITHIN_PX} px, at two figures and at one`,
+    cells: [...four('hud/hud_wave'), ...four('hud/hud_wave', { variant: LEVEL_ONE.variant })], measure: acrossCapitals(() => 'level') },
   { row: 'b', what: 'a head word on the middle of what it crowns (the upright phone)', rule: `the head's middle within ${WITHIN_PX} px of the middle of the seal, or of the line it stands over`,
     cells: [
       { moment: 'land_view/level_open', window: 'phoneUpright', crown: { seal: 'header crest seal' } },
@@ -428,12 +553,22 @@ export const ROWS = [
     cells: [['list_not_approved', 'Move Left slot 1'], ['after_reset_not_approved', 'Move Left slot 1'], ['swap_not_approved', 'Hold slot 1']].map(([moment, cut]) => ({ moment: `remap_keys/${moment}`, window: 'phoneSideways', list: 'action list', cut })), measure: softEnd },
   { row: 'r', what: 'the gate clock\'s word "Escaping" within its strip\'s lit flat face (the lead\'s row of 6:41 AM)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under the tail, at Text 100 and ${AT_TEXT.text}`,
     cells: [...four(escaping), ...four(escaping, { variant: AT_TEXT.variant, text: AT_TEXT.text })], measure: tailRoom(() => 'Escaping') },
+  { row: 'u', what: 'the boss\'s name plate high enough for its name (the lead\'s rows of 8:38 AM; the readers\' tables)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room, in the five moments and the four windows`,
+    cells: BOSS_NAMES, measure: plateHolds(() => 'boss name', () => BOSS_NAMES) },
+  { row: 'v', what: 'the pale pill on a Level Up card high enough for its word (the lead\'s row of 8:40 AM; the sixth reader\'s C21)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room, at Text 100 and ${AT_TEXT.text}`,
+    cells: PALE_PILLS, measure: plateHolds((cell) => cell.name, () => PALE_PILLS) },
+  { row: 'w', what: 'the chest\'s name plate high enough for its name (the lead\'s row of 8:40 AM; the sixth reader\'s C30 and P30)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room, at Text 100 and ${AT_TEXT.text}`,
+    cells: CHEST_NAMES, measure: plateHolds((cell) => cell.name, () => CHEST_NAMES) },
+  { row: 'x', what: 'the pill under a boss\'s bar high enough for its word (the lead\'s row of 10:42 AM; the seventh reader\'s row 3)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room, in the three moments and the four windows`,
+    cells: BOSS_PILLS, measure: plateHolds((cell) => cell.name, () => [...BOSS_PILLS, ...CHEST_NAMES]) },
   { row: 'g', what: 'the TREASURE plate\'s seal and the experience bar (the phone held sideways)', rule: 'the seal\'s wax clear of a painted experience bar',
     cells: [{ moment: 'chest/chest_summary_one', window: 'phoneSideways', seal: 'title banner crest seal', bar: 'experience bar' }], measure: clear },
 ];
 
 /** The moments the rows are measured in, for the stills tool. */
 export const MOMENTS = [...new Set(ROWS.flatMap((r) => r.cells.map((c) => c.moment)))];
+/** The moments that are measured at the largest Text size as well (the stills of AT_TEXT's variant). */
+export const TEXT_MOMENTS = [...new Set(ROWS.flatMap((r) => r.cells.filter((c) => c.variant === AT_TEXT.variant).map((c) => c.moment)))];
 
 /** A row measured in every cell: each cell's figure and words, and the worst cell (the greatest fault). */
 export function measureRow(row, dir, text = '') {
@@ -457,7 +592,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       let m;
       try { m = measureRow(row, dir, text); } catch (e) { console.log(`(${row.row}) Text ${text || '100'}: NOT MEASURED: ${e.message}`); continue; }
       console.log(`(${row.row}) Text ${text || '100'}: ${m.holds ? 'HOLDS' : 'DOES NOT HOLD'}: ${row.what}`);
-      for (const c of m.cells) console.log(`    ${c.holds ? 'holds' : 'FAULT'} ${c.moment} ${c.window}: ${c.says}`);
+      for (const c of m.cells) console.log(`    ${c.holds ? 'holds' : 'FAULT'} ${c.moment}${c.variant ?? ''}${c.name ? ` "${c.name}"` : ''} ${c.window}: ${c.says}`);
     }
   }
 }

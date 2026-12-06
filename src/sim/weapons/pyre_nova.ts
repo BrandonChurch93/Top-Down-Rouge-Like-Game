@@ -67,4 +67,7 @@ function tick(f: Fire): void {
   f.own['rings'] = rings.filter((r) => f.now < r.at + from + span - 1) as Json;
 }
 
-export const pyreNova: WeaponDef = { id: 'pyre_nova', key: 'pyre', prefix: 'w', tick };
+export const pyreNova: WeaponDef = {
+  id: 'pyre_nova', key: 'pyre', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
+};

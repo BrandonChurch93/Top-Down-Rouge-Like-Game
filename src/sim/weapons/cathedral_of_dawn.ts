@@ -73,4 +73,7 @@ function tick(f: Fire): void {
   star(f);
 }
 
-export const cathedralOfDawn: WeaponDef = { id: 'cathedral_of_dawn', key: 'cathedral', prefix: 'f', tick };
+export const cathedralOfDawn: WeaponDef = {
+  id: 'cathedral_of_dawn', key: 'cathedral', prefix: 'f', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
+};
