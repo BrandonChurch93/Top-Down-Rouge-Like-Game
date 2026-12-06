@@ -69,6 +69,10 @@ export const ROWS: readonly Row[] = [
     reason: 'The lay of the sheet of the falling block\'s shadow (card S2): on pack-state.ts\'s state it lays the Block Drop\'s ring by hand and places the rider under it.',
   },
   {
+    file: 'src/world/marks/dev/aid-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['place'],
+    reason: 'The lay of the sheet and the clip of the facing aid by hand (nothing of the game): on pack-state.ts\'s state it places the rider, standing or moved a tick\'s ride by hand, and lays the aid\'s own row at his feet.',
+  },
+  {
     file: 'src/world/marks/dev/cut-state.ts', owner: 'the marks\' painter (Q6)', sets: ['bare', 'place'],
     reason: 'The states of the sheet of the paint cut at walls (MARKS 22): a fixture with the view held at a wall and the rider placed in it.',
   },
