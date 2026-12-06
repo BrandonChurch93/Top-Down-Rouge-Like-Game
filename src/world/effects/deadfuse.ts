@@ -135,8 +135,15 @@ export const DEAD_FUSE = {
   gritOff: 0.15,
   /** l.67: a streak's length as a share of the radius. */
   gritSize: 0.34,
-  /** l.68: the grit lies whole for this share of the recovery, then thins. */
-  gritStays: 0.6,
+  /**
+   * THE GRIT FADES WITH THE SMOKE (the lead's order of Dec 6, 2026, 8:37 AM MT on the lone pop's sheets, assets-src/fx-keg/lone_sheet.py: "from the
+   * thirteenth tick the grit's speckled streaks are the strongest thing left and read as insects or scratches ... no streak is drawn after the
+   * smoke's last drawn tick, and from the thirteenth tick on no streak is stronger than the smoke at the same tick"). The grit is whole through the
+   * strike, falls evenly to the smoke's own strength by this share of the recovery, and from there on is as strong as the smoke. PICK: a third, which
+   * on the card's two times (6 and 21 ticks, read by name by whoever names the painter) is the thirteenth tick; held to that tick by the test. The
+   * draft's l.68 (whole for 0.6 of the recovery, then thinning) is set aside by the order.
+   */
+  gritMeets: 1 / 3,
 } as const;
 
 /** What the painters need of the game's numbers, read by name from src/data by whoever names them (index.ts, deadFuseFacts). */
@@ -220,6 +227,9 @@ export interface DeadFusePop {
   readonly bright?: number;
 }
 
+/** The smoke's strength at this share of the recovery, before the player's brightness: the peak through the strike, thinning to nothing with the recovery. The grit reads it too. */
+const smokeLeft = (rec: number): number => DEAD_FUSE.puffPeak * Math.pow(1 - rec, DEAD_FUSE.puffThins);
+
 /**
  * ONE PART OF A POP. `ground`: S1's flash and S2's grit. `smoke`: S2's puffs.
  *
@@ -243,7 +253,7 @@ export function deadFusePop(sink: WorldSink, book: FrameBook, p: DeadFusePop, pa
     const spent = clamp01(p.ago / strike);
     const out = 1 - (1 - spent) * (1 - spent);
     const grown = mix(DEAD_FUSE.puffBorn, 1, spent) * mix(1, DEAD_FUSE.puffLast / DEAD_FUSE.puffSize, rec);
-    const alpha = DEAD_FUSE.puffPeak * Math.pow(1 - rec, DEAD_FUSE.puffThins) * bright;
+    const alpha = smokeLeft(rec) * bright;
     const d = r * (mix(DEAD_FUSE.puffFrom, DEAD_FUSE.puffTo, out) + DEAD_FUSE.puffDrift * rec);
     const up = (r * DEAD_FUSE.puffRise * (out + rec)) / 2;
     for (const puff of popPuffs(p.id)) {
@@ -267,7 +277,8 @@ export function deadFusePop(sink: WorldSink, book: FrameBook, p: DeadFusePop, pa
   if (g && p.ago >= 1) {
     const spent = clamp01((p.ago - 1) / Math.max(1, strike - 1));
     const out = 1 - (1 - spent) * (1 - spent);
-    const alpha = (rec <= DEAD_FUSE.gritStays ? 1 : clamp01(1 - (rec - DEAD_FUSE.gritStays) / (1 - DEAD_FUSE.gritStays))) * bright;
+    // whole through the strike; then down to the smoke's own strength by the pick's share of the recovery, and with the smoke from there on
+    const alpha = (rec >= DEAD_FUSE.gritMeets ? smokeLeft(rec) : mix(1, smokeLeft(DEAD_FUSE.gritMeets), rec / DEAD_FUSE.gritMeets)) * bright;
     const s = (r * DEAD_FUSE.gritSize) / (DEAD_FUSE_CUT.gritLong * g.wL);
     for (const grit of popGrits(p.id)) {
       const d = r * mix(DEAD_FUSE.gritFrom, DEAD_FUSE.gritTo, out) * grit.far;
