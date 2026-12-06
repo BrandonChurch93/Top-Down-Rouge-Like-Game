@@ -53,7 +53,7 @@ import type { Moment } from '../clip';
 import { PAINTED, bodyLines, furtherPictures, installBodies, plainLines } from '../index';
 import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
-import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
+import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, paintedAs, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FLASH, flashFrom, flashOf } from '../flash';
@@ -69,13 +69,14 @@ import { LORDS as LORD_ROWS, LORD_FORM, lordBody, lordPainter } from '../lord';
  * register's own line): the giants' painter's (../big/index.ts), the boss that flies (../battlement.ts) and the
  * lords (../lord.ts), so the outline judge and the ice read them as they read the others.
  */
-const BIG_LINES: readonly BodyLine[] = [
+const BIG_LINES: readonly BodyLine[] = ([
   ...GIANT_LINES,
   { pack: BATTLEMENT.pack, look: BATTLEMENT.id, form: BATTLEMENT.form, painter: (frames) => battlementPainter(frames) },
   // THE LORDS (../lord.ts; the lead's order for T53: "Castellan Vane ... into the judge"): each by the register's own
   // line (../index.ts, bodyLines), so the outline judge lays him as the game does, at the first tick of his first phase
   ...LORD_ROWS.map((l): BodyLine => { const body = lordBody(l.id, l.part, l.land); return { pack: l.pack, look: l.id, form: LORD_FORM, painter: (frames) => lordPainter(body, frames) }; }),
-];
+  // each drawing as a body of its form, as the register's line does (../plan.ts, paintedAs: the hit of a boss)
+] as BodyLine[]).map((line): BodyLine => ({ ...line, painter: (frames) => paintedAs(line.form, line.painter(frames)) }));
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
 const PACK_BASE = '/out/work/bodies/pack/';
@@ -442,7 +443,7 @@ function paint(mode: 'off' | 'on' | 'hook' | 'bare', page: PageHands = {}): void
   // The lords (../lord.ts): the game's own painter of each, counted so that `where` says his place and the key laid.
   for (const l of LORD_ROWS) {
     if (mode === 'off') unregister('enemy', l.id, LORD_FORM);
-    else register('enemy', l.id, LORD_FORM, counted(l.part, lordPainter(lordBody(l.id, l.part, l.land), frameInfo)));
+    else register('enemy', l.id, LORD_FORM, counted(l.part, paintedAs(LORD_FORM, lordPainter(lordBody(l.id, l.part, l.land), frameInfo))));
   }
 }
 
