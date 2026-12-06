@@ -6,15 +6,22 @@
 // ornament, a pill's tails onto its rim, the lower of two words on a plate onto the plate's foot.
 // WHAT IS READ: every carried layout file, composed in its own window. A word the composer marks (`caps`) must
 // (i) stand on a plate of the kit (what it stands on, the last thing drawn before it that is no word and holds
-// its middle, is a piece the register calls a plate, and has its middle row); (iii) stand there alone (no other word's middle on that plate: two words share a
-// plate by the file's own lines, not by one word's capitals); (ii) hold no letter with a tail (the lead's
-// ruling of 4:09 AM names them: g, y, p, q, j): such a word keeps main's baseline until the rule that lifts it
-// clear of the rim is laid (T52).
+// its middle, is a piece the register calls a plate, and has its middle row); (iii) stand there alone (no other
+// word's middle on that plate: two words share a plate by the file's own lines, not by one word's capitals).
+// (ii) THE TAIL RULE (the lead's ruling of 4:09 AM: "a tail (g, y, p, q, j) may not touch a rim; where capitals
+// in the middle put a tail nearer than 2 px to the inner rim, the word is lifted just enough to clear 2 px and
+// the row is named as that exception, no fault"; the bound is the plate's LIT FLAT FACE): a word with a tail
+// that stands alone in the middle of a plate is marked AS ITS NEIGHBOURS ARE (a row of like plates, "Blackwood
+// Weald" beside "Blighted Mire", keeps one rule), and where its tail, with its capitals in the middle, would
+// come nearer than 2 px to the foot of the plate's face (src/ui/part-edges.json `face`, at the plate's drawn
+// height) it carries a `lift` that clears it, and no more than that by a whole pixel.
 // No word and no number of the game is typed.
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
+import ink from '../../src/ui/face-ink.json';
 import { COMMITTED, rowOf } from '../../src/ui/kit-register';
 import type { LayoutFile } from '../../src/ui/layouts';
+import edges from '../../src/ui/part-edges.json';
 import { composed, holds, ready, type Word } from './warning-walk';
 
 /** The limit of each test here, its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT): every carried file is read and composed. */
@@ -24,6 +31,12 @@ const SHOWN = 8;
 const HALF = 2;
 /** The letters with a tail, as the lead's ruling of Dec 6, 2026, 4:09 AM MT names them. */
 const TAILS = /[gypqj]/u;
+/** How far a tail keeps from the foot of its plate's face, in the window's own pixels (the same ruling: "nearer than 2 px"). */
+const CLEAR_PX = 2;
+/** A whole pixel: a word is put on whole rows. */
+const WHOLE_PX = 1;
+const FACES = (ink as unknown as { weights: Record<string, { caps: number; tails: Record<string, number> } | undefined> }).weights;
+const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; face?: [number, number, number, number] } | undefined> }).parts;
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 const midY = (r: { y: number; height: number }): number => r.y + r.height / HALF;
 
@@ -38,7 +51,12 @@ function under(items: ReturnType<typeof composed>, n: number): number {
 
 const bare: string[] = [];
 const crowded: string[] = [];
-const tailed: string[] = [];
+const unmarked: string[] = [];
+const low: string[] = [];
+const high: string[] = [];
+/** The rows of the ruled exception: the words that are lifted, by their plate's part. */
+const lifted = new Map<string, number>();
+let tails = 0;
 const shapes = new Set<string>();
 let marked = 0;
 let files = 0;
@@ -56,16 +74,32 @@ beforeAll(async () => {
       shapes.add(file.shape);
       const words = items.map((item, n) => ({ item, n })).filter((w): w is { item: Word; n: number } => w.item.kind === 'text' && w.item.alpha > 0);
       for (const { item, n } of words) {
-        if (item.caps !== true) continue;
-        marked += 1;
         const half = (item.unit ?? 1) / HALF;
         const on = under(items, n);
         const told = `${screen}/${name}: "${item.text}"`;
         const plate = on >= 0 ? items[on]! : null;
-        if (plate === null || plate.kind === 'text' || plate.piece === undefined || rowOf(COMMITTED, plate.piece)?.row.kind !== 'plate' || Math.abs(midY(plate.rect) - midY(item.rect)) > half) { bare.push(told); continue; }
-        const beside = words.filter((w) => w.n !== n && under(items, w.n) === on);
+        const onPlate = plate !== null && plate.kind !== 'text' && plate.piece !== undefined && rowOf(COMMITTED, plate.piece)?.row.kind === 'plate' && Math.abs(midY(plate.rect) - midY(item.rect)) <= half;
+        const beside = plate === null ? [] : words.filter((w) => w.n !== n && under(items, w.n) === on);
+        if (item.caps !== true) {
+          // A word of one line in the middle of its box, alone in the middle of a plate, is marked, tail or none.
+          if (onPlate && beside.length === 0 && TAILS.test(item.text) && item.lines === 1 && item.valign === 'middle' && (item.icon === undefined || item.icon.side !== 'top')) unmarked.push(told);
+          continue;
+        }
+        marked += 1;
+        if (!onPlate || plate === null || plate.kind === 'text' || plate.piece === undefined) { bare.push(told); continue; }
         if (beside.length > 0) crowded.push(`${told} with "${beside[0]!.item.text}" on ${plate.piece.part}`);
-        if (TAILS.test(item.text)) tailed.push(told);
+        const face = FACES[String(item.weight)];
+        const edge = EDGES[plate.piece.part];
+        const deep = face === undefined ? [] : [...item.text].map((ch) => face.tails[ch]).filter((d): d is number => d !== undefined);
+        if (face === undefined || edge?.face === undefined || deep.length === 0) continue;
+        tails += 1;
+        // The tail's last row with the capitals in the middle of the word's box, less the lift; the foot of the plate's face.
+        const lift = (item as { lift?: number }).lift ?? 0;
+        const tail = midY(item.rect) + (face.caps * item.sizePx) / HALF + Math.max(...deep) * item.sizePx - lift;
+        const foot = plate.rect.y + plate.rect.height - edge.face[3] * (plate.rect.height / edge.size[1]);
+        if (lift > 0) lifted.set(plate.piece.part, (lifted.get(plate.piece.part) ?? 0) + 1);
+        if (tail > foot - CLEAR_PX + WHOLE_PX) low.push(`${told} on ${plate.piece.part}: its tail ends ${(foot - tail).toFixed(1)} px over the face's foot`);
+        if (lift > 0 && tail < foot - CLEAR_PX - WHOLE_PX) high.push(`${told} on ${plate.piece.part}: lifted ${lift} px, its tail ${(foot - tail).toFixed(1)} px over the face's foot`);
       }
     }
   }
@@ -88,7 +122,14 @@ describe('a word is set up and down by its capitals only where it stands alone i
     expect(told(crowded)).toEqual(told([]));
   }, CAPS_MS);
 
-  it('(ii) a marked word holds no letter with a tail', () => {
-    expect(told(tailed)).toEqual(told([]));
+  it('(ii) a word with a tail, alone in the middle of a plate, is marked as its neighbours are', () => {
+    expect(tails).toBeGreaterThan(shapes.size);
+    expect(told(unmarked)).toEqual(told([]));
+  }, CAPS_MS);
+
+  it('(ii) the tail rule: no tail of a marked word comes nearer than 2 px to the foot of its plate\'s face, and a lifted word is lifted no more than that', () => {
+    console.log(`caps-on-plates: the ruled exception, words lifted by their plate: ${[...lifted.entries()].sort().map(([part, count]) => `${part} ${count}`).join(', ') || 'none'}`);
+    expect(told(low)).toEqual(told([]));
+    expect(told(high)).toEqual(told([]));
   }, CAPS_MS);
 });
