@@ -64,6 +64,16 @@ const MOMENT_PX = 2;
 const LINE = ink as unknown as { rise: number; fall: number };
 const FACES = (ink as unknown as { weights: Record<string, { caps: number; tails: Record<string, number> } | undefined> }).weights;
 const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; face?: [number, number, number, number]; flat?: [number, number] } | undefined> }).parts;
+/**
+ * THE PLATES WHOSE WORD CHANGES IN PLACE under the player's eye, as "screen part" (src/ui/tail-plates.json `turning`; the lead's bound (2) of 10:11 AM MT: "a cycled value of Settings, a toggle
+ * such as On and Off, a button whose label turns, a name plate that swaps in a twin's fight"; his D3 of 8:08 AM: "the key caps keep the rule's line (a cap may say Space)"): such a plate
+ * "keeps ONE line for all the words it can show: the lifted line if any of them has a tail".
+ */
+const TURNING = new Set(Object.entries((tailPlates as unknown as { turning: Record<string, string[]> }).turning).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
+/** A word a tail can come into when it changes: it holds a small letter (one with a capital of its own). A count of figures and a word in capitals hold none. */
+const canTail = (text: string): boolean => [...text].some((ch) => ch !== ch.toUpperCase());
+/** The turning plates of the table a marked word of small letters was seen on. */
+const turningSeen = new Set<string>();
 /** Whether python3 with Pillow answers here (the script that reads the kit's pictures needs both; as tests/world/kit/ui_kit.proof.test.ts asks it). */
 const PILLOW = spawnSync('python3', ['-c', 'import PIL'], { encoding: 'utf8' }).status === 0;
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
@@ -146,13 +156,15 @@ const twinless: string[] = [];
 const moments = new Map<string, { least: number; most: number; at: string; files: Set<string> }>();
 let tails = 0;
 /** A marked word alone on its plate, as its row is judged: its baseline's row after its lift; whether it holds a tail itself; and by the face's deepest tail at its size, where the plate's face is told: the rows clear under that tail, and the rows of the face over the capitals' first. */
-interface InRow { told: string; part: string; /** Whether the word stands on its plate's line of a tail: it holds a letter with a tail itself (the lead's ruling of 9:11 AM MT). */ judged: boolean; base: number; /** The baseline's row on the line main draws the word on (the painter's `lineBox` and `wordPlace`, the face's rise and fall). */ main: number; lift: number; own: boolean; line: { clear: number; over: number } | null }
+interface InRow { told: string; part: string; /** Whether the word stands on its plate's line of a tail: it holds a letter with a tail itself (the lead's ruling of 9:11 AM MT), or it holds a small letter on a plate whose word changes in place (his bound (2) of 10:11 AM MT). */ judged: boolean; base: number; /** The baseline's row on the line main draws the word on (the painter's `lineBox` and `wordPlace`, the face's rise and fall). */ main: number; lift: number; own: boolean; line: { clear: number; over: number } | null }
 const rowsOf = new Map<string, InRow[]>();
 /** The rows of two words or more, counted; and those whose baselines are not one row. */
 let evenRows = 0;
 const uneven: string[] = [];
 /** The words short of 2 clear rows under their tail that stand lower than main draws them. */
 const lower: string[] = [];
+/** By screen, window, Text size and a plate's own box: the words it shows at the moments of the carried files, each with the row of its capitals' middle. */
+const places = new Map<string, Map<string, number>>();
 /** The files the sixth reader named for it (his ninth table: the names of a chest's cards, the chips of a hand), by their own names; and those of them a row was judged in. */
 const NAMED = ['chest/chest_summary_no_redraw_computer.json', 'chest/chest_summary_no_redraw_ipad.json', 'chest/chest_overflow_computer.json', 'chest/chest_overflow_ipad.json', 'level_up/hand_standard_computer.json', 'level_up/hand_standard_ipad.json'];
 const named = new Set<string>();
@@ -231,8 +243,14 @@ beforeAll(async () => {
         const unit = item.unit ?? 1;
         const line = item.sizePx * Math.max(item.lineHeight, 1);
         const main = paint.wordPlace(item.rect, 'center', 'middle', 0, paint.lineBox(line, 1, { ascent: 0, content: line }, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit }), fit).y;
-        const word: InRow = { told, part: plate.piece.part, judged: own, base, main, lift, own, line: null };
+        const word: InRow = { told, part: plate.piece.part, judged: own || (canTail(item.text) && TURNING.has(`${file.screen_id} ${plate.piece.part}`)), base, main, lift, own, line: null };
+        if (canTail(item.text) && TURNING.has(`${file.screen_id} ${plate.piece.part}`)) turningSeen.add(`${file.screen_id} ${plate.piece.part}`);
         row.push(word);
+        // ONE PLACE AT TWO MOMENTS: the words one plate shows at one place of one screen, window and Text size, each with the row of its capitals' middle.
+        const place = [screen, file.shape, file.text_scale, plate.piece.part, plate.rect.x, plate.rect.y, plate.rect.width, plate.rect.height].join(' ');
+        const shown = places.get(place) ?? new Map<string, number>();
+        places.set(place, shown);
+        shown.set(item.text, base - caps / HALF);
         // ONE PLATE AT TWO MOMENTS: how far under its plate's top the baseline stands, by window, plate and letters' size.
         const like = [file.shape, word.judged ? 'on a tail\'s line' : lift > 0 ? 'with its row on a tail\'s line' : 'in the middle', plate.piece.part, plate.piece.state ?? '', plate.rect.height, item.rect.y - plate.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ');
         const bothKey = [file.shape, plate.piece.part, plate.rect.height, item.rect.y - plate.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ');
@@ -389,6 +407,19 @@ describe('a word is set up and down by its capitals only where it stands alone i
   it.skipIf(!PILLOW)('THE BOUND OF A PLATE THAT FADES (the lead\'s D1 of 8:08 AM MT): the carried table of the faces\' rows is what the script reads from the kit\'s own pictures, a row of the face while its light is within 4 levels of the face\'s light beside the word', () => {
     const said = spawnSync('python3', [fileURLToPath(new URL('./fit/part-edges.py', import.meta.url)), '--check'], { encoding: 'utf8' });
     expect(`${said.status} ${said.stdout.trim()}`).toMatch(/^0 part-edges: \d+ parts, as carried$/);
+  }, CAPS_MS);
+
+  it('A PLATE WHOSE WORD CHANGES IN PLACE KEEPS ONE LINE (the lead\'s bound (2) of 10:11 AM MT: "a plate whose word changes in place under the player\'s eye [...] keeps ONE line for all the words it can show: the lifted line if any of them has a tail, else the middle; no word hops when it changes"): the words one plate shows at one place of one screen, in one window and Text size, at the moments of the carried files stand by their capitals on one line (a word drawn smaller stands in the same middle)', () => {
+    const turned = [...places.entries()].filter(([, shown]) => shown.size > 1);
+    const hops = turned.filter(([, shown]) => Math.max(...shown.values()) - Math.min(...shown.values()) >= WHOLE_PX - HAIR).map(([place, shown]) => `${place}: ${[...shown.entries()].map(([text, base]) => `"${text}" at y ${base}`).join(', ')}`);
+    console.log(`caps-on-plates: places where one plate shows two words or more at two moments: ${turned.length}; with a hop: ${hops.length}${hops.slice(0, SHOWN).map((h) => `\n  ${h}`).join('')}`);
+    expect(turned.length).toBeGreaterThan(shapes.size);
+    expect(told(hops)).toEqual(told([]));
+  }, CAPS_MS);
+
+  it('every plate the table calls one whose word changes in place (src/ui/tail-plates.json `turning`) carries a marked word of small letters in its screen\'s carried files', () => {
+    expect(TURNING.size).toBeGreaterThan(0);
+    expect([...TURNING].filter((key) => !turningSeen.has(key)).sort()).toEqual([]);
   }, CAPS_MS);
 
   it('ONE BASELINE IN A ROW: the marked words that stand alone on plates of one row, their letters of one size, stand on one baseline (a lift is the row\'s)', () => {
