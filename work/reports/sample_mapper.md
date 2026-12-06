@@ -6,6 +6,23 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LANDRULES rev 30 IN WORK: rows O1506 and O1509 built, the whole run under way (Dec 5, 2026, 6:21 PM MT)
+
+`src/data/MANIFEST.json` not moved by me. Branch `agent/land-rules-swept`, cut from `agent/land-rules-door`
+efdb06dc4ea8bd37de66fe0e75b83688b11d46ba (rev 29, in the T49 trial); head 6e0798f894261d3a18f5f9a1f62a52a1f96c1f8d,
+pushed (MEASURED by ls-remote, 6:07 PM MT). Not handed in: the whole `npm test` started 6:11 PM MT, alone.
+
+- O1506, a failing test first: 799d9307012f15b293c76307c30a642bd48bca84 (tests only, 3 red by design), then
+  8b6cac6b73a4583f08f00e1ca360c9db753384d8 (`src/sim/enemies/glamour.ts`: a weapon's circle that hits is also
+  read as the capsule between its middle a tick ago and now; kept on the copy's hazard for one tick).
+- O1509, a failing test first: a15039a5a39b8b351d148e14f2bc818445b8ca0e (tests only, 8 red by design: 7 on the
+  bed, 1 in the real loop), then 6e0798f894261d3a18f5f9a1f62a52a1f96c1f8d (`src/sim/enemies/formation.ts`,
+  `ruleland.ts`: a giant's Ram counts only where the lane the boss printed runs down the rule's axis; the
+  axis is closed with its lane).
+- MEASURED so far: tsc exit 0; the near tests (tests/sim/enemies, tests/sim/contract, the stored rides, the
+  boss's rule and giant files) 216 files, 4,387 passed, 1 skipped, 1 todo, exit 0, 6:11 PM MT.
+- NOT RUN yet: the whole `npm test`, `npm run build`.
+
 ## UPDATE 29 of kit/PROGRESS.md laid as the lead's scribe, handed in (Dec 5, 2026, 5:49 PM MT)
 
 `src/data/MANIFEST.json` not moved by me. Not land-rules work: the lead's order of 5:13 PM MT (with his word
