@@ -15,6 +15,7 @@
 // and is not asked here.
 // Played in the real enemies' module. Every number of the game is read from the data.
 import { describe, expect, it, vi } from 'vitest';
+import { ZOOM_NONE } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
 import { GLAMOUR_CARRIERS, copyOf, formed, glamourMeasures } from '../../../src/sim/enemies/glamour';
@@ -41,9 +42,21 @@ const idOf = (bed: Bed, name: string) => bodyId(bed.data, LAND, name);
 const graceTicks = (bed: Bed): number => bed.ctx.ticks(bed.data.number('arrival_grace_s'));
 const appearTicks = (bed: Bed): number => bed.ctx.ticks(glamourMeasures().appear);
 
-/** A bed on the rule's land at the first level where the rule's own cap holds (l.523: levels 4 to 10). */
+/**
+ * A bed on the rule's land at the first level where the rule's own cap holds (l.523: levels 4 to 10).
+ * THE VIEW IS LAID AT THE WINDOW ITSELF, BY NAME (the rider and field builder's lines, in this file lent to
+ * him by the lead's order of Dec 5, 2026, 10:01 PM MT; the lead's rule of 7:56 PM MT: a test that is not about
+ * the field's start value "lays its bed at a view of 1 BY NAME"): this file is about a hold, and `put` below
+ * lays its body by the view's width, a card's reach and a sixth of the width from the rider. At a closer start
+ * of the data (field_zoom_start under 1.00) that place is past the view's edge, the body never comes on
+ * screen and its grace never begins. The bed's rider is a stub, so no step writes the view after this.
+ */
 function bedAt(): Bed {
   const bed = makeBed();
+  const view = bed.state.view;
+  view.zoom = ZOOM_NONE;
+  view.w = view.base.w * ZOOM_NONE;
+  view.h = view.base.h * ZOOM_NONE;
   bed.state.meta.level = { ...bed.state.meta.level, land: landNumber(LAND), level: 1 };
   const own = bed.data.number(CAP);
   for (let level = 1; ruleCap(bed.state, bed.ctx, CAP) !== own; level++) bed.state.meta.level = { ...bed.state.meta.level, level };
@@ -119,7 +132,16 @@ describe('Fae Glamour, a held carrier and its outline (BALANCE-build.md l.94, LR
     const e = put(bed, name, form);
     // Through the grace at its zero speed (a hold inside the grace would keep the grace from ending: the
     // enemies' index.ts, `graceOver`), then held from the first tick after it.
-    while (e.onScreenTick < 0 || bed.state.clock.tick + 1 < e.onScreenTick + graceTicks(bed)) step(bed, e);
+    // THE LOOP IS BOUNDED (the lead's order of Dec 5, 2026, 10:05 PM MT): a body laid in the view is on
+    // screen at the end of its first tick, so the grace and one tick are steps enough, as `begun` counts
+    // them. A body laid past the view's edge stands there at its zero speed for ever: this loop then waited
+    // without end and no limit of the clock could stop it, for it never gave the hand back (MEASURED Dec 5,
+    // 2026, with the data's field_zoom_start at a closer row and no view laid by name: the file did not
+    // end and was stopped by hand). Now it throws.
+    for (let i = 0; e.onScreenTick < 0 || bed.state.clock.tick + 1 < e.onScreenTick + graceTicks(bed); i++) {
+      if (i > graceTicks(bed) + 1) throw new Error(`the body's grace did not end in the grace and one tick: on screen at tick ${e.onScreenTick}, now tick ${bed.state.clock.tick}`);
+      step(bed, e);
+    }
     expect(copyOf(bed.state, e)).toBeUndefined();
     const hold = graceTicks(bed) + appearTicks(bed) + 1;
     e.stunUntil = bed.state.clock.tick + 1 + hold;
