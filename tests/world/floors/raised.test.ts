@@ -58,7 +58,7 @@ function pikesPack(): { packer: number; pack: string; frames: Record<string, obj
   return { packer: 1, pack: 'pikes-test', frames };
 }
 
-type More = Partial<Pick<WorldItem, 'since' | 'until' | 'state' | 'stateSince' | 'brokenAt' | 't' | 'hole' | 'form'>> & { lanedAt?: number };
+type More = Partial<Pick<WorldItem, 'since' | 'until' | 'state' | 'stateSince' | 'brokenAt' | 't' | 'hole' | 'form' | 'lanedAt'>>;
 
 /** A raised barrier's item: its middle, its radius, its half spine (0, 0: round), and what the scene's words add. */
 function raised(x: number, y: number, r: number, hx: number, hy: number, more: More = {}): WorldItem {

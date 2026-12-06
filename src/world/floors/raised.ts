@@ -22,7 +22,7 @@
 //     that stops a body is never unseen.
 // THE FALLEN BLOCK (look.ts, FALLEN_BLOCK; the walls' part): one picture over the plan's contact shadow, as every
 // solid of this painter (solids.ts), its ground pivot on the place the rules hold: whole, and cracked from the
-// tick a lane first ended at it (`lanedAt`, the item's own word from the scene's T49 on; without it the block
+// tick a lane first ended at it (`lanedAt`, the contract's word; without it the block
 // stays whole). Gone (the scene's kept item, flat under every mark and body): a heap with its middle on the
 // place, by the share of the show that is spent, no shadow. WHILE IT FALLS (the item of the form and state
 // `falling`, laid by a painter of its own over every body): the whole block coming down over its place by the
@@ -152,11 +152,6 @@ function row(item: WorldItem, sink: WorldSink): void {
   pikes(sink, clumps, now, left);
 }
 
-/** The tick a lane first ended at a block, where the scene hands it (`WorldItem.lanedAt`, a word of the contract from T49 on: the cast goes with it). */
-function lanedAt(item: WorldItem): number | undefined {
-  return (item as WorldItem & { readonly lanedAt?: number | undefined }).lanedAt;
-}
-
 function blockOf(item: WorldItem, sink: WorldSink): void {
   const now = sink.now ?? 0;
   if (item.brokenAt !== undefined) {
@@ -171,7 +166,8 @@ function blockOf(item: WorldItem, sink: WorldSink): void {
     sink.picture(frame, item.x, item.y, f.wL, f.hL, 0, WHITE, alpha, f.ax, f.ay);
     return;
   }
-  const laned = lanedAt(item);
+  // The tick a lane first ended at the block, where the scene hands it (the contract's word `lanedAt`, src/contracts/world.ts).
+  const laned = item.lanedAt;
   const frame = named(FALLEN_BLOCK.part, laned !== undefined && now >= laned ? FALLEN_BLOCK.cracked : FALLEN_BLOCK.whole);
   const f = frameInfo(frame);
   if (!f) {
