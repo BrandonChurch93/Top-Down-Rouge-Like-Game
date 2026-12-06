@@ -612,10 +612,120 @@
         17
       ],
       "status": "not judged",
+      "words": {
+        "lines": 1,
+        "name": [
+          51,
+          9,
+          52,
+          62.5
+        ],
+        "kind": [
+          224,
+          90.5,
+          224,
+          4.5
+        ],
+        "studs": [
+          [
+            20,
+            22,
+            20,
+            19
+          ],
+          [
+            673,
+            22,
+            20,
+            18
+          ],
+          [
+            21,
+            114,
+            20,
+            19
+          ],
+          [
+            674,
+            113,
+            19,
+            19
+          ]
+        ],
+        "taller": "banner.danger.tall"
+      },
       "from": "assets-src/ui-kit/original/redraw/banner.danger.plate.png",
       "asked_by": [
         "boss_warning",
         "teach_captions"
+      ],
+      "hold": "run"
+    },
+    "banner.danger.tall": {
+      "file": "kit/banner.danger.tall.png",
+      "size": [
+        715,
+        240
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 715,
+        "h": 240
+      },
+      "kind": "plate",
+      "caps": [
+        270,
+        77
+      ],
+      "status": "not approved",
+      "bound": "KIT 47. THE TWO-LINE WARNING PLATE: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 5, 2026, 7:55 PM MT: \"on a bosss warning banner ... a long name fitted on one line is set small ... a taller plate of the same family for each of the two files, made by the kits own composer from the KEPT plates pieces (corners, studs, edges, the red field), no new painting if the pieces allow it\"; his ruling of 8:26 PM MT after his look at the sheet: \"the taller plate reads as one plate, no seam or band seen in its middle ... (a) YES one taller picture of 240 px for the four windows; (b) YES banner.danger.tall, bound like the kept plate\"). No tool's take and nothing generated, painted or stretched: the kept plate `banner.danger` (its `take` here, the kit's own picture under original/, which stays as it came) with 87 rows of its own middle laid in by assets-src/ui-kit/tall/make.py, walked down and up so that no seam is cut; every row of it is a row of the kept plate, every column keeps its place, so its caps are the kept plate's (held by the make). No layout names it: the screens' painter lays it in the place of `banner.danger` where a boss's name takes two lines, at the one-line plate's own scale, so frame and studs are alike px for px (pipeline/art/ui_kit.mjs `LAID_BY_CODE`; the one-line plate's `words` name it, `taller`). The rooms of its words and of the one-line plate's stand in assets-src/ui-kit/tall/words.json.",
+      "take": "original/redraw/banner.danger.plate.png",
+      "words": {
+        "lines": 2,
+        "name": [
+          51,
+          9,
+          52,
+          68
+        ],
+        "kind": [
+          224,
+          172,
+          224,
+          4
+        ],
+        "studs": [
+          [
+            20,
+            22,
+            20,
+            19
+          ],
+          [
+            673,
+            22,
+            20,
+            18
+          ],
+          [
+            21,
+            201,
+            20,
+            19
+          ],
+          [
+            674,
+            200,
+            19,
+            19
+          ]
+        ]
+      },
+      "from": "assets-src/ui-kit/original/redraw/banner.danger.plate.png",
+      "asked_by": [],
+      "awaited_by": [
+        "boss_warning"
       ],
       "hold": "run"
     },
