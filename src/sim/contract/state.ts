@@ -67,18 +67,12 @@ export const ZOOM_NONE = 1;
 
 /**
  * The field zoom's two settings (Brandon's word of Dec 5, 2026, 11:53 AM MT, "start more zoomed in and then
- * slowly zoom out as you progress"; the lead's order of 1:06 PM MT and its addendum 032): the start value
- * of a ride that gives none, and the rows a ride may give in its place. Neither is a row of src/data at
- * this cut, so each is read by its name through the made data and GUARDED: with no such setting the start
- * value is the window itself, and with no list a ride may give none.
+ * slowly zoom out as you progress"; kit/addenda/031 and 032): the start value of a ride that carries none,
+ * and the rows a ride may carry in its place. Each is read plain by its name through the data's readers: a
+ * data set that lacks one is refused where the start is made, and no value stands in for it.
  */
 const FIELD_ZOOM_START = 'field_zoom_start';
 const FIELD_ZOOM_CHOICES = 'field_zoom_start_choices';
-
-/** A setting the data may not hold yet, by its name: the row as it stands, or undefined. */
-function settingRow(data: SimData, name: string): { kind?: unknown; value?: unknown } | undefined {
-  return (data.tables.settings as Record<string, { kind?: unknown; value?: unknown } | undefined>)[name];
-}
 
 /** A zoom of the field: above nought and no wider than the window itself. Anything else is a fault and throws. */
 function fieldZoomOf(value: unknown, name: string): number {
@@ -88,20 +82,19 @@ function fieldZoomOf(value: unknown, name: string): number {
   return value;
 }
 
-/** The rows a ride may give as its field zoom's start value (the list `field_zoom_start_choices`); none where the data holds no list. */
+/** The rows a ride may carry as its field zoom's start value (the list `field_zoom_start_choices`), as the data holds them. */
 export function fieldZoomChoices(data: SimData): readonly number[] {
-  const row = settingRow(data, FIELD_ZOOM_CHOICES);
-  if (row === undefined) return [];
-  if (row.kind !== 'list' || !Array.isArray(row.value)) throw new Error(`The setting ${FIELD_ZOOM_CHOICES} is not a list of numbers`);
-  return row.value.map((value) => fieldZoomOf(value, FIELD_ZOOM_CHOICES));
+  const rows: unknown = data.numbers(FIELD_ZOOM_CHOICES);
+  if (!Array.isArray(rows)) throw new Error(`The setting ${FIELD_ZOOM_CHOICES} is not a list of numbers`);
+  return rows.map((value) => fieldZoomOf(value, FIELD_ZOOM_CHOICES));
 }
 
 /**
- * The zoom a ride's field starts at: the row the ride gave (RunStart.fieldZoomStart), else the setting
- * `field_zoom_start`, else (the data holds no such setting yet) the window itself. The one reader: makeState
- * makes the view of tick 0 by it, since the director's spawn of the first tick runs before the rider's step
- * 5 and reads the rectangle shown; the rider's rule starts from it. A value given that is no row of the
- * list is a fault of the start and throws: no screen types a number.
+ * The zoom a ride's field starts at: the row the ride carried (RunStart.fieldZoomStart), else the setting
+ * `field_zoom_start`. The one reader: makeState makes the view of tick 0 by it, since the director's spawn
+ * of the first tick runs before the rider's step 5 and reads the rectangle shown; the rider's rule starts
+ * from it. A value carried that is no row of the list is a fault of the start and throws: it is compared
+ * as the data holds it, never rounded, clamped or taken for the nearest (addendum 032, rule 2).
  */
 export function fieldZoomStart(start: RunStart, data: SimData): number {
   const given = start.fieldZoomStart;
@@ -111,10 +104,7 @@ export function fieldZoomStart(start: RunStart, data: SimData): number {
     }
     return given;
   }
-  const row = settingRow(data, FIELD_ZOOM_START);
-  if (row === undefined) return ZOOM_NONE;
-  if (row.kind !== 'number') throw new Error(`The setting ${FIELD_ZOOM_START} is not a number`);
-  return fieldZoomOf(row.value, FIELD_ZOOM_START);
+  return fieldZoomOf(data.number(FIELD_ZOOM_START), FIELD_ZOOM_START);
 }
 
 /**
@@ -447,10 +437,16 @@ export function entryMarksOf(fight: BossFight | null): EntryMarks | null {
  * T49, BossFight.entryMarks: true when a fight's entry marks hold no point, or their ticks run backwards
  * (the tell's start, then its end, then the marks' end; each may equal the one before). False for a fight
  * that tells no call. The bed asks it of every fight of every ride.
+ * T50: asked with the world's tick (state.clock.tick, as a state holds it between two steps), true also
+ * when the marks' end is behind it: the key is taken off in the step of the tick `endAt` (the sentence at
+ * BossFight.entryMarks), so no state holds marks whose end has been stepped. With no tick the form alone
+ * is judged.
  */
-export function entryMarksStray(fight: BossFight | null): boolean {
+export function entryMarksStray(fight: BossFight | null, tick?: Tick): boolean {
   const told = entryMarksOf(fight);
-  return told !== null && !(told.marks.length > 0 && told.from <= told.liveAt && told.liveAt <= told.endAt);
+  if (told === null) return false;
+  if (!(told.marks.length > 0 && told.from <= told.liveAt && told.liveAt <= told.endAt)) return true;
+  return tick !== undefined && told.endAt < tick;
 }
 
 const HELPER_FORM: EnemyForm = 'helper';

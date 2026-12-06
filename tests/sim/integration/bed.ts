@@ -303,8 +303,9 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   for (const hazard of state.hazards) if (shotStrays(hazard)) faults.push(`hazard ${hazard.id} (${hazard.attack}) says a way flown of ${String(hazard.flown)}`);
   // T49, Barrier.from: a barrier was raised at or before this tick and before its own end.
   for (const barrier of state.field.barriers ?? []) if (barrierStrays(barrier, state.clock.tick)) faults.push(`barrier ${barrier.id} says it was raised at tick ${String(barrier.from)}, at the world tick ${state.clock.tick}, with its end at ${barrier.until}`);
-  // T49, BossFight.entryMarks: a call's marks hold a point and their ticks never run backwards.
-  if (entryMarksStray(state.boss)) faults.push(`the fight's entry marks stray: ${state.boss!.entryMarks!.marks.length} points, from ${state.boss!.entryMarks!.from}, live at ${state.boss!.entryMarks!.liveAt}, end at ${state.boss!.entryMarks!.endAt}`);
+  // T49, BossFight.entryMarks: a call's marks hold a point and their ticks never run backwards. T50: and
+  // no state holds marks whose end has been stepped (the key goes in the step of the tick endAt).
+  if (entryMarksStray(state.boss, state.clock.tick)) faults.push(`the fight's entry marks stray: ${state.boss!.entryMarks!.marks.length} points, from ${state.boss!.entryMarks!.from}, live at ${state.boss!.entryMarks!.liveAt}, end at ${state.boss!.entryMarks!.endAt}, at the world tick ${state.clock.tick}`);
   // The contract's revision 1: state.departed holds the last tick's leavings and this one's, in the order they left.
   let leftAt = state.clock.tick - 1;
   for (const d of state.departed) {
