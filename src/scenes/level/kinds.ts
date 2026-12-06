@@ -932,6 +932,8 @@ export const WEAPON_SHAPE_PHASES = ['tell', 'armed', 'live'] as const satisfies 
 export const CHARGE_LOOK = 'unbroken_charge';
 /** The Knight's Lance: the look of its shapes, the weapon's id (src/sim/weapons/knight_lance.ts). */
 export const LANCE_LOOK = 'knight_lance';
+/** The Frost Horn: the look of its shapes, the weapon's id (src/sim/weapons/frost_horn.ts), plain and evolved alike. */
+export const HORN_LOOK = 'frost_horn';
 export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
 export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
 export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
