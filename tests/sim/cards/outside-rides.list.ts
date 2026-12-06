@@ -49,6 +49,10 @@ export const ROWS: readonly Row[] = [
     reason: 'A ride of the rules alone, the stick never touched, in which one Brigand Crossbowman walks, winds up, strikes and recovers whole in the window, kept as a replay and its facts for the sheet of his lifted keys (the game\'s own stills, tick by tick): beside-ride.mjs\'s ride, rule for rule, a stored ride\'s start with its level changed, firstRun false, the app\'s own view of the window (src/world/rider/dev/ride-view.mjs) and, with --kept, keptAlive. A replay it writes is not a player\'s ride. The row is carried by its file\'s owner by the lead\'s ruling of Dec 5, 2026, 3:31 PM MT.',
   },
   {
+    file: 'pipeline/drawn-over-cut.mjs', owner: 'the screens\' helper (G2)', sets: ['bare'],
+    reason: 'The table of what is drawn above its cut at the closer start (the lead\'s row of Dec 6, 2026, 5:18 AM MT: a table by script, nothing built): directorPlan makes the rules\' own fixture for its reader of the data alone, to ask the director\'s plan of each level\'s seconds; the fixture\'s state is not kept, no step is ridden and no figure of the table is a ride\'s ("No ride", its own words).',
+  },
+  {
     file: 'src/scenes/level/dev/demo-state.ts', owner: 'the scene\'s builder (F)', sets: ['bare', 'wave', 'boss', 'health'],
     reason: 'The demo states of the scene\'s dev page, stills and tests: a fixture with bodies, marks and things laid by the adders, the wave\'s clock, the boss\'s record and three healths written; "No module of the rules runs here" (its head).',
   },
