@@ -129,8 +129,8 @@ const BEAT = 'attackBeat';
  * moment: Platform Crew", B263 the rift flame, B264 "signature or counter moment: Empty the Banner").
  */
 const SIGNATURES: readonly { word: string; cues: readonly string[] }[] = [
-  { word: PLATFORM_CREW, cues: [] },
-  { word: EMBER_RIFT, cues: [] },
+  { word: PLATFORM_CREW, cues: ['B236', 'B237'] },
+  { word: EMBER_RIFT, cues: ['B263', 'B264'] },
 ];
 /** The bosses whose rides send a beat of an attack of this name. */
 const sendersOf = (word: string): Boss[] => bosses.filter((boss) => boss.rides.some((ride) => ride.events.some((event) => event.type === BEAT && event.attack === word)));
