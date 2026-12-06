@@ -1,11 +1,15 @@
 // THE PYRE NOVA'S RING OF FLAME (game-plan/BALANCE-weapons.md l.422 to l.465, l.130; the catalogue's l.21: "An
 // expanding ring of orange fire."; the lead's order of Dec 6, 2026, 12:30 AM MT: on a sheet first, then built
-// red first). What the painter lays for the rules' ring: the fire trail's band in chords on the middle of the
-// band that hits, never squeezed past its pick, never thinner than the band that hits, the Fireball's embers at
-// the birth alone, and nothing by a clock of the wall or by dice.
+// red first; his cure (d) of 1:53 AM MT: the flame leans outward, the seam toward the inner side). What the
+// painter lays for the rules' ring: the one-sided cut of the fire trail's band in chords, the seam near the inner
+// edge of the band that hits and the flame over all of it, never squeezed past its pick, the Fireball's embers
+// at the birth alone, and nothing by a clock of the wall or by dice.
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import embersRing from '../../../assets-src/fx-pyre/embers-ring.json';
+import frontPiece from '../../../assets-src/fx-trail/pieces/front.json';
 import trailPieces from '../../../assets-src/fx-trail/pieces/index.json';
+import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import { bandAt } from '../../../src/sim/weapons/pyre_nova';
@@ -33,11 +37,19 @@ function sink(now: number, over: Partial<WorldSink> = {}): { laid: Laid[]; sink:
     },
   };
 }
-const BAND = `${TRAIL_PART}/trail`;
+const BAND = `${TRAIL_PART}/front`;
 const EMBERS = `${FIREBALL_PART}/embers`;
-// The frames as the pack keeps them: the trail's band a frame of the piece's own shape with its spine on the anchor, the embers a square round theirs.
-const TRAIL_FRAME = { wL: (trailPieces.frame[0]! / trailPieces.bandPx) * trailBandL(), hL: (trailPieces.frame[1]! / trailPieces.bandPx) * trailBandL(), ax: 0.5, ay: 0.5 };
-const book: FrameBook = (name) => (name === BAND ? TRAIL_FRAME : name === EMBERS ? { wL: 6, hL: 6, ax: 0.5, ay: 0.5 } : null);
+// The ring's frame as the pack's own script makes it of the part (pipeline/art/pack.mjs: trimmed to its paint, its
+// anchor as part.json says), not as this file thinks it is: its seam's place in it is the pack's word.
+const FRONT_FRAME = (() => {
+  const read = readPart(join(ROOT, 'assets-src', TRAIL_PART)) as { part: unknown; faults: string[] };
+  if (read.faults.length) throw new Error(read.faults.join('; '));
+  const frames = (buildPart(read.part, sharpest()) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
+  const f = frames.find((x) => x.key === BAND);
+  if (!f) throw new Error('the pack holds no frame of the one-sided flame');
+  return { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay };
+})();
+const book: FrameBook = (name) => (name === BAND ? FRONT_FRAME : name === EMBERS ? { wL: 6, hL: 6, ax: 0.5, ay: 0.5 } : null);
 const AT = { x: 5, y: 6 };
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'shape', id: 1, x: AT.x, y: AT.y, x2: AT.x, y2: AT.y, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look: PYRE_LOOK, form: 'base', t: 0, value: 0, shape: 'ring', ...over } as WorldItem);
 const line = (b: FrameBook = book) => {
@@ -59,8 +71,20 @@ function ringAt(last: number, into: number, from = 400): Partial<WorldItem> {
 const steps = (): number[] => Array.from({ length: SPAN }, (_, i) => i);
 const chords = (laid: Laid[]): Laid[] => laid.filter((l) => l.frame === BAND);
 const embers = (laid: Laid[]): Laid[] => laid.filter((l) => l.frame === EMBERS);
-/** The piece's own length, at the width the painter lays it for the rule's band. */
-const OWN_LENGTH = TRAIL_FRAME.wL * (BAND_L / trailBandL());
+/** The radius the seam lies on: its pick's share of the band from the band's inner edge. */
+const seamOf = (it: Partial<WorldItem>): number => it.size2! + PYRE.seam * (it.size! - it.size2!);
+
+describe('the one-sided cut of the trail (assets-src/fx-trail/cut_front.py)', () => {
+  it('is the trail\'s own frame with the seam on the same row, its flame over the seam and a short foot under it; the pack keeps the seam as the anchor', () => {
+    expect(frontPiece.frame).toEqual(trailPieces.frame);
+    expect(frontPiece.seamRow).toBe(trailPieces.frame[1]! / 2);
+    expect(frontPiece.paintedRows[0]).toBe(trailPieces.paintedRows[0]);
+    expect(frontPiece.underOfFrame).toBeLessThan(frontPiece.overOfFrame / 2);
+    // the frame the pack keeps is trimmed to the paint: the seam's share of its height is the flame's share of the paint
+    expect(FRONT_FRAME.ay).toBeCloseTo(frontPiece.overOfFrame / (frontPiece.overOfFrame + frontPiece.underOfFrame), 2);
+    expect(FRONT_FRAME.hL).toBeCloseTo((frontPiece.overOfFrame + frontPiece.underOfFrame) * (trailPieces.frame[1]! / trailPieces.bandPx) * trailBandL(), 2);
+  });
+});
 
 describe('the Pyre Nova in the weapons\' register', () => {
   it('has one line, named by the weapon\'s id of the data, and the plan lists it as held down inside a danger mark (BALANCE-weapons.md l.1208)', () => {
@@ -88,22 +112,26 @@ describe('the ring of flame on the rule\'s band', () => {
     }
   });
 
-  it('every chord\'s spine lies on the middle of the band that hits, round the knight, square to its spoke', () => {
+  it('every chord\'s seam lies near the inner edge of the band that hits, round the knight, square to its spoke, the flame away from the knight', () => {
     let seen = 0;
     for (const last of LASTS) for (const into of steps()) {
       const it = ringAt(last, into);
-      const mid = (it.size! + it.size2!) / 2;
+      const seam = seamOf(it);
       for (const c of chords(lay(it))) {
         const dx = c.x - AT.x, dy = c.y - AT.y;
-        expect(Math.hypot(dx, dy)).toBeCloseTo(mid, 9);
+        expect(Math.hypot(dx, dy)).toBeCloseTo(seam, 9);
         // the picture's length runs along the ring: its turn is the spoke's angle and a quarter turn
         expect(Math.cos(c.rot - Math.atan2(dy, dx) - Math.PI / 2)).toBeCloseTo(1, 9);
-        expect(c.ax).toBe(TRAIL_FRAME.ax);
-        expect(c.ay).toBe(TRAIL_FRAME.ay);
+        // the picture's seam is its anchor, and its height is never turned over: the flame stays on the far side of the seam
+        expect(c.ax).toBe(FRONT_FRAME.ax);
+        expect(c.ay).toBe(FRONT_FRAME.ay);
+        expect(c.sy).toBeGreaterThan(0);
         seen++;
       }
     }
     expect(seen).toBeGreaterThan(0);
+    expect(PYRE.seam).toBeGreaterThan(0);
+    expect(PYRE.seam).toBeLessThan(0.25);
   });
 
   it('the chords of one count go once round, evenly, an even number of them, every second end for end', () => {
@@ -122,29 +150,46 @@ describe('the ring of flame on the rule\'s band', () => {
     }
   });
 
-  it('no chord laid at more than half its strength is squeezed below the pick of its own length, on any step of any ring (the sheet\'s fault 2)', () => {
+  it('no chord\'s paint is squeezed below the pick of the picture\'s own shape, on any step of any ring (the sheet\'s fault 2), and none is so long that its seam leaves the seam\'s circle', () => {
     let least = Infinity;
     for (const last of LASTS) for (const into of steps()) {
-      const laid = lay(ringAt(last, into));
-      const full = Math.max(...laid.filter((l) => !l.add).map((l) => l.alpha));
-      for (const c of chords(laid).filter((c) => !c.add && c.alpha > full / 2)) least = Math.min(least, Math.abs(c.sx) / OWN_LENGTH);
+      const it = ringAt(last, into);
+      for (const c of chords(lay(it)).filter((c) => !c.add)) {
+        least = Math.min(least, Math.abs(c.sx) / c.sy / (FRONT_FRAME.wL / FRONT_FRAME.hL));
+        // a straight chord's ends stand off the circle its middle lies on: by less than the band is wide from its inner edge to the seam, twice
+        expect((Math.abs(c.sx) / 2) ** 2 / (2 * seamOf(it)), `${last} L, step ${into}`).toBeLessThanOrEqual(2 * PYRE.seam * (it.size! - it.size2!));
+      }
     }
-    expect(least).toBeGreaterThanOrEqual(PYRE.squeeze.from);
+    expect(least).toBeGreaterThanOrEqual(PYRE.squeeze.from - 1e-9);
     expect(PYRE.squeeze.from).toBeGreaterThanOrEqual(0.4);
+    // the fewest chords: a pick of the EYE, made on the stills of the build (16 chords stood as a cog with a polygon for a seam); the
+    // test holds the pick, the stills hold the reason (assets-src/fx-pyre/RECIPE.md)
+    expect(Math.min(...PYRE.counts)).toBeGreaterThanOrEqual(32);
+    for (let c = 1; c < PYRE.counts.length; c++) expect(PYRE.counts[c]).toBe(2 * PYRE.counts[c - 1]!);
   });
 
-  it('the band of the picture is the band that hits while the ring burns whole, and the paint is never thinner than the band that hits (the sheet\'s fault 4)', () => {
-    const whole = TRAIL_FRAME.hL * (BAND_L / trailBandL());
+  it('on every step the paint covers the band that hits, from its inner edge to its outer edge or past it, the lower chords too (the sheet\'s fault 4)', () => {
+    const whole = FRONT_FRAME.hL * (BAND_L / trailBandL()) * PYRE.tall;
     for (const last of LASTS) for (const into of steps()) {
       const it = ringAt(last, into);
       const cs = chords(lay(it)).filter((c) => !c.add);
       if (cs.length === 0) continue;
       const widest = Math.max(...cs.map((c) => c.sy));
       if (it.t! <= PYRE.thin.from) expect(widest).toBeCloseTo(whole, 9);
-      // the picture's paint is `paintedOfFrame` of the frame (assets-src/fx-trail/pieces/index.json, MEASURED by its cut.py)
-      for (const c of cs) expect(c.sy * trailPieces.paintedOfFrame, `${last} L, step ${into}`).toBeGreaterThanOrEqual(BAND_L);
+      // the frame is trimmed to its paint: over the seam the paint reaches the anchor's share of the height laid, under it the rest.
+      // THE FLAME'S BODY, not its tongue tips, is what covers: the rows on which at least half of the picture's columns hold paint
+      // (MEASURED on the piece by cut_front.py, `halfCoveredOfFrame`; on the first stills of (d) the tips alone stood on the outer
+      // quarter of the band at the last step; with the higher chords' body alone at the edge the still's body, MEASURED by
+      // assets-src/fx-pyre/sheet_built.py, ended 6 px inside it). Every chord's body reaches the outer edge on every step, the lower
+      // chords' too.
+      const body = (frontPiece.halfCoveredOfFrame / (frontPiece.overOfFrame + frontPiece.underOfFrame));
+      for (const c of cs) {
+        expect(seamOf(it) + c.sy * body, `${last} L, step ${into}: the chord's body`).toBeGreaterThanOrEqual(it.size!);
+        expect(seamOf(it) - c.sy * (1 - FRONT_FRAME.ay), `${last} L, step ${into}: the foot`).toBeLessThanOrEqual(it.size2!);
+      }
     }
-    expect(PYRE.thin.to * PYRE.narrow * trailPieces.paintedOfFrame).toBeGreaterThanOrEqual(trailPieces.bandOfFrame);
+    expect(PYRE.thin.to).toBeLessThan(1);
+    expect(PYRE.narrow).toBeLessThan(1);
   });
 
   it('at the birth the Fireball\'s embers stand for the ring, their paint\'s middle on the band\'s middle; they have handed over to the chords by the last step', () => {
@@ -206,7 +251,7 @@ describe('the ring of flame on the rule\'s band', () => {
         // no pop: every step takes the same share of the light, the last one too
         expect(before - s).toBeCloseTo(alive / (kept + 1), 9);
         before = s;
-        for (const c of chords(laid)) expect(Math.hypot(c.x - AT.x, c.y - AT.y)).toBeCloseTo((end.size! + end.size2!) / 2, 9);
+        for (const c of chords(laid)) expect(Math.hypot(c.x - AT.x, c.y - AT.y)).toBeCloseTo(seamOf(end), 9);
       }
       expect(before).toBeGreaterThan(0);
       expect(before).toBeCloseTo(alive / (kept + 1), 9);
@@ -227,17 +272,17 @@ describe('the ring of flame on the rule\'s band', () => {
   it('a chord\'s paint closes the wedge to its neighbour out in the fringe, and its light is laid at the side\'s own length: no bead at a joint, no cog', () => {
     for (const last of LASTS) for (const into of steps()) {
       const it = ringAt(last, into);
-      const mid = (it.size! + it.size2!) / 2;
+      const seam = seamOf(it);
       const all = chords(lay(it));
       const paint = all.filter((c) => !c.add), light = all.filter((c) => c.add);
       expect(light.length).toBe(paint.length);
       for (let i = 0; i < paint.length; i++) {
         const n = paint.filter((o) => Math.abs(Math.abs(o.sx) - Math.abs(paint[i]!.sx)) < 1e-9).length;
-        const side = 2 * mid * Math.tan(Math.PI / n);
+        const side = 2 * seam * Math.tan(Math.PI / n);
         expect(Math.abs(light[i]!.sx)).toBeCloseTo(side, 9);
-        // two chords' ends meet where the ring is `reach` wider than at the spine: the paint is at least that much longer than the side
+        // two chords' ends meet where the ring is the flame's reach wider than at the seam: the paint is at least that much longer than the side
         const widest = Math.max(...paint.map((c) => c.sy));
-        expect(Math.abs(paint[i]!.sx) / side).toBeGreaterThanOrEqual(1 + (PYRE.closed * widest) / 2 / mid - 1e-9);
+        expect(Math.abs(paint[i]!.sx) / side).toBeGreaterThanOrEqual(1 + (PYRE.closed * widest * FRONT_FRAME.ay) / seam - 1e-9);
       }
     }
     expect(PYRE.closed).toBeGreaterThan(0);

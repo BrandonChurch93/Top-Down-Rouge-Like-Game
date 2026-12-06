@@ -29,3 +29,29 @@ DK_MAIN=054cb0ea python3 -u assets-src/fx-pyre/sheet.py
 3. THIRD (`pyre_w`, `pyre_p`; the two rows of the windows on the sheet): the chords thin together from 0.7 of the growth, to half their strength and to 0.4 of their width. MY PICK, with the cures the fault list names.
 
 A mishap, said: the first stills of all showed no ring. The scene reads the list of shapes anew at every draw, and the page kept its laid shapes only for the Censer; `dev.ts` now keeps them for the ring too. And one tsc ran beside two still jobs (1:18 AM); those stills were thrown away and made again.
+
+## The build (Dec 6, 2026; `src/world/effects/pyre.ts`, the game's painter; NO TAKE)
+
+The lead, 1:53 AM MT: "BUILD IT, red first, with your cures (a) the count of chords doubling as the ring grows, (b) the thinning stopped at the width of the band that hits and embers left in its wake, (c) every second chord a little narrower; AND ONE MORE FROM ME, (d): the approved picture's flame leans OUTWARD, the way the ring travels, with its bright seam toward the inner side ... Try it by laying the piece off its middle or by a second piece; one take is yours if the piece cannot give it; show me (d) beside the draft on the computer's steps 12, 20 and 36 before the hand-in."
+
+The stills of the build, each with its twin with nothing laid (`--bare`), the words `pyre1g<step>b` (the `b`: the game's painter, `dev.ts` `pyreBy('built')`):
+
+```
+K="900:pyre1g0b,900:pyre1g2b,900:pyre1g3b,900:pyre1g4b,900:pyre1g5b,900:pyre1g6b,900:pyre1g7b,900:pyre1g9b,900:pyre1g11b,900:pyre1g12b,900:pyre1g15b,900:pyre1g18b,900:pyre1g19b,900:pyre1g24b,900:pyre1g27b,900:pyre1g30b,900:pyre1g31b,900:pyreEg33b,900:pyre1g35b@0+1+2+3+4+5+6+7"
+node src/world/effects/dev/still.mjs --windows wide --level 1.5 --zoom 0.75 --out out/work/pyreb_w_d --keys "$K" --after 0
+node src/world/effects/dev/still.mjs --windows phoneUpright --level 1.5 --zoom 0.75 --out out/work/pyreb_p_d --keys "$K" --after 0
+... the twins: --keys "900:pyre1g35b@0+1+2+3+4+5+6+7" --bare into out/work/pyreb_w_dbare and pyreb_p_dbare
+DK_LOOK=1 DK_MAIN=054cb0ea python3 -u assets-src/fx-pyre/sheet_built.py     the rows alone, to be looked at before faults/built.txt is written
+DK_MAIN=054cb0ea python3 -u assets-src/fx-pyre/sheet_built.py
+```
+
+The makes of the build, in their order (picks of `PYRE`; shares and counts of the look, none a number of the game):
+
+1. FIRST (`out/work/pyreb_w_make1`, `pyreb_p_make1`): the trail's whole band on the middle of the band that hits, counts of 16, 32 and 64 chords, the Fireball's embers as a wake behind the ring, the light falling over `AFTER.share` of the ring's life. SET ASIDE: 16 chords stood as a cog (the wedges between two chords open); the wake, magnified past its own size at the last radius, read as pools of burning ground inside the ring; and the ring popped out at two thirds of its light (the scene lists a let-go shape for 6 ticks, the light counted 18).
+2. SECOND (`pyreb_w_sym`, `pyreb_p_sym`; pushed as 8864df61, not handed in): the wedges closed by paint longer than the side, no wake, the going out by the item's `keptUntil`. SET ASIDE by the lead's cure (d), and by the stills: at 16 chords the seam stood as a polygon and the flame as a sunflower on step 4 to 6.
+3. THIRD, cure (d), first stills (`pyreb_w_d08`, `pyreb_p_d08`): the second cut of the trail (`fx-trail/front`: the seam and one side of its flame), the seam 0.12 of the band from its inner edge, the picture 1.5 times as high as the trail's band is for the band that hits, thinning to 0.8 of that, counts of 32 and 64. SET ASIDE: on the last step the flame's body (the radii on whose ring at least half of the pixels are painted) ended 13 px inside the outer edge of a band of 53 px: tongue tips alone on its outer quarter.
+4. FOURTH (`pyreb_w_d09`, `pyreb_p_d09`): thinning to 0.9. SET ASIDE: the body MEASURED on the last step's still ended 6 px inside the edge.
+5. FIFTH (`pyreb_w_d10`, `pyreb_p_d10`): 1.6 times as high, thinning to 0.95: every chord's body reaches the outer edge on every step (held by `tests/world/effects/pyre.test.ts` against the piece's own measure, `halfCoveredOfFrame` of `assets-src/fx-trail/pieces/front.json`). The ring dies by its strength (to 0.6 on the last step), hardly by its width.
+6. SIXTH (`pyreb_w_d`, `pyreb_p_d`; the sheet): the same picks, the piece cut closer under its seam (`assets-src/fx-trail/cut_front.py`: 6 rows kept and a fade of 12, where the fifth had 10 and 24). On the fifth's stills at four times their size the roots of the trail's other side stood under the seam as a red patch on every chord.
+
+A mishap, said: at 1:44 AM four still jobs ran for some seconds (a launch reported as killed had left two alive); all four were killed and the stills made again. And a fault of the still tool, found and mended: a key asked for a tick the ride had passed (named after a key with after-ticks of its own) was made where the ride stood and named for its own tick; `still.mjs` now refuses it, and `sheet_built.py` stops when a twin's rider is not where the still's is.

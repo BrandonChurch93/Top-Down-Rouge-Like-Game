@@ -13,19 +13,29 @@
  * of which ring of an attack it is: the evolved second ring is painted as the first until it does (asked of
  * the lead for kit/REQUESTS.md on Dec 6, 2026, 1:34 AM MT).
  *
- * NO NEW PICTURE. The ring is the fire trail's band (assets-src/fx-trail: a band of fire with a white-hot
- * spine) laid as chords on the middle of the band that hits, every second one end for end, as wide as the
- * rule's band, as paint and as light. The three cures of the sheet's faults:
- *  1. THE COUNT OF CHORDS DOUBLES AS THE RING GROWS (the sheet's fault 2, "stretched or smeared surface": one
- *     count for the whole growth squeezed the fire's lumps to a fifth of their length in the first steps). A
- *     count is laid only while its chords keep `squeeze.from` of the picture's own length; at the birth, where
- *     no count does, the Fireball's ring of embers stands for the ring. And a chord's paint is as much longer
- *     than its side as closes the wedge between two chords out in the fringe: sixteen chords laid at their
- *     side's length stood as a cog on the first stills of the build (Dec 6, 2026, 1:48 AM MT).
+ * NO TAKE. The ring is `fx-trail/front`: a second cut of the fire trail's kept picture (assets-src/fx-trail,
+ * cut_front.py), the band's white-hot seam and ONE side of its flame, laid as chords with the seam near the
+ * inner edge of the band that hits and the flame toward the way the ring travels (THE LEAD'S CURE (d), Dec 6,
+ * 2026, 1:53 AM MT: "the approved picture's flame leans OUTWARD, the way the ring travels, with its bright seam
+ * toward the inner side; a band with its seam down the middle and tongues both sides reads as a wheel, not as
+ * a wave going out"; the plan's own words for the picture, references/drafts/round-3/prompts/WE3_t1.txt: "Its
+ * gold-white inner seam stays close to the ground"). Every second chord end for end, as paint and as light.
+ * The cures of the sheet's faults:
+ *  1. NO CHORD IS SQUEEZED PAST THE PICK (the sheet's fault 2, "stretched or smeared surface": the draft's 32
+ *     chords, each as long as its side, stood as bristles in the first third of the growth). A chord's paint
+ *     is never shorter than `squeeze.from` of the picture's own length at the height laid: on a small ring the
+ *     chords lie over each other, which paint may. Its light is laid at the side's own length: light laid
+ *     twice at a joint stood as a bead on every joint. And the paint is as much longer than its side as closes
+ *     the wedge between two chords out in the flame. The count doubles where the chords of the last count
+ *     would be longer than whole. TRIED AND SET ASIDE on the stills of the build: 16 chords on the small ring
+ *     (the seam stood as a polygon and the flame as a cog).
  *  2. THE THINNING STOPS AT THE BAND'S WIDTH (fault 4, "one thing reads as another": on the last steps the
- *     draft painted 22 px of a band of 53 px that still hit): the paint is never thinner than the band that hits.
- *  3. EVERY SECOND CHORD IS A LITTLE NARROWER (fault 3, "flat or plastic material": an even hoop): the ring's
- *     edge is tongues, not a rail.
+ *     draft painted 22 px of a band of 53 px that still hit): on every step the flame's body reaches from the
+ *     band's inner edge to its outer edge, and its tongue tips past it.
+ *  3. EVERY SECOND CHORD IS A LITTLE LOWER (fault 3 and the lead's "even scallop"): the flame's edge is
+ *     tongues, not a rail.
+ *  4. THE BIRTH: while the ring is smaller than its own flame is high the chords would stand as a fan over
+ *     the knight; the Fireball's ring of embers stands for the ring until then.
  * And the ring does not vanish on the step the rules let it go (fault 5, "flicker or pop"): it stays where it
  * ended and goes out evenly over the time the scene lists it on, read from the item (`keptUntil`,
  * kit/REQUESTS.md R94): on the last tick it is listed it still shows, a step from nothing.
@@ -51,34 +61,45 @@ const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 /** PICKS of the look: shares and counts of the picture, none a size or a time of the game. */
 export const PYRE = {
   /** The counts of chords a ring can be laid in, each twice the one before: even, so that every second chord is end for end and the fire runs on. */
-  counts: [16, 32, 64],
+  counts: [32, 64],
   /**
-   * A count comes in while its chords' paint is between `from` and `whole` of the picture's own length (at the
-   * width laid), and the count before it goes out as it does. PICK: `from` is where the trail's lumps still
-   * read as flame on the sheet's stills (the draft's 32 chords at 0.43 of their length two thirds of the way
-   * out read as flame; at 0.28 a third of the way out they stood as bristles).
+   * `from`: a chord's paint is never shorter than this share of the picture's own length at the height laid.
+   * PICK, from the first sheet's stills: the draft's chords at 0.43 of their length read as flame, at 0.28
+   * they stood as bristles. The next count comes in while its chords would be between `from` and `whole`.
    */
-  squeeze: { from: 0.42, whole: 0.52 },
-  /** A chord's paint is this many times as long as the side of the ring's own polygon, at the least: the ends lie over each other. Its light is laid at the side's own length: light laid twice at a joint stood as a bead on every joint (the first stills of the sheet). */
+  squeeze: { from: 0.4, whole: 0.5 },
+  /** A chord's paint is this many times as long as the side of the ring's own polygon, at the least: the ends lie over each other. */
   over: 1.06,
-  /** And as much longer again as closes the wedge between two chords this share of the way from the spine to the frame's edge. */
+  /** And as much longer again as closes the wedge between two chords this share of the way from the seam to the flame's tips. */
   closed: 0.7,
-  /** Every second chord is this share as wide as its neighbours. */
-  narrow: 0.88,
+  /** Every second chord is this share as high as its neighbours. */
+  narrow: 0.9,
   /** Of the ring's strength, the share laid as paint and the share laid as light. */
   body: 0.8,
   glow: 0.55,
+  /** The seam lies this share of the band that hits from the band's inner edge: the picture's soft foot under the seam reaches the edge. */
+  seam: 0.12,
+  /**
+   * The picture is laid this many times as high as the trail's own band is for the band that hits: the one
+   * side of flame fills the band and its tips lick past the outer edge, the way the ring travels.
+   */
+  tall: 1.6,
   /**
    * "thins and dies as it spreads" (cues.tsv l.40): the ring burns whole until `from` of its growth and on its
-   * last step is `to` of its own width and `strength` of its own strength. `to` is held by
-   * tests/world/effects/pyre.test.ts: the narrower chord's paint is still the band that hits.
+   * last step is `to` of its own height and `strength` of its own strength. `to` is held by
+   * tests/world/effects/pyre.test.ts: on the last step the flame's BODY (the rows of the picture at least half
+   * painted, MEASURED on the piece by assets-src/fx-trail/cut_front.py) still reaches the outer edge of the band
+   * that hits, on the lower chords too. At 0.8, on the first stills of (d), tongue tips alone stood on the band's
+   * outer quarter; at 0.9 the body MEASURED on the still ended 6 px inside the edge. The ring dies by its strength.
    */
-  thin: { from: 0.7, to: 0.7, strength: 0.6 },
+  thin: { from: 0.7, to: 0.95, strength: 0.6 },
   /** The ring turns by this share of one chord's angle over its growth: the fire's lumps do not ride straight out. */
   turn: 0.5,
+  /** The chords come in while the seam's radius is between these shares of the flame's own height over the seam; before, the embers. */
+  birth: { from: 0.6, whole: 1 },
   /**
-   * The Fireball's ring of embers (assets-src/fx-fireball, `embers`). `midOfPart`, `toOfPart`: where its paint
-   * lies as shares of its part's own radius, MEASURED on the piece by assets-src/fx-pyre/embers_read.py
+   * The Fireball's ring of embers (assets-src/fx-fireball, `embers`). `midOfPart`: where the middle of its
+   * paint lies as a share of its part's own radius, MEASURED on the piece by assets-src/fx-pyre/embers_read.py
    * (embers-ring.json; held to it by the test). At the birth it is laid with the middle of its paint on the
    * middle of the band that hits.
    */
@@ -107,51 +128,55 @@ export function ringLeft(item: WorldItem, sink: Pick<WorldSink, 'now'>): number 
  * (its part's setting, read by name by whoever names this painter).
  */
 export function pyreRing(book: FrameBook, settings: SettingsOf, bandL: number, embersPartL: number): WorldPainter {
-  const BAND = `${TRAIL_PART}/trail`, EMBERS = `${FIREBALL_PART}/embers`;
+  const FRONT = `${TRAIL_PART}/front`, EMBERS = `${FIREBALL_PART}/embers`;
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'ring') return;
     const outer = item.size, inner = item.size2 ?? 0, band = outer - inner;
     if (!(band > 0) || !(bandL > 0)) return;
-    const f = book(BAND);
+    const f = book(FRONT);
     if (!f) return;
     const left = ringLeft(item, sink);
     if (!(left > 0)) return;
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;
     const t = clamp01(item.t);
-    const mid = (outer + inner) / 2;
     const late = clamp01((t - PYRE.thin.from) / (1 - PYRE.thin.from));
     // the ring's strength on this step: whole, thinned as it spreads, and what is left of its light once the rules let it go
     const strength = (1 - late * (1 - PYRE.thin.strength)) * left * bright;
+    // the picture as laid for the band that hits: its height, its own length at that height, and how far its flame reaches over the seam
+    const scale = (band / bandL) * PYRE.tall * (1 - late * (1 - PYRE.thin.to));
+    const high = f.hL * scale, own = f.wL * scale, reach = f.ay * high;
+    const seam = inner + PYRE.seam * band;
+    // the birth: while the ring is smaller than its flame is high the embers stand for it, the middle of their paint on the middle of the band
+    const born = clamp01((seam / reach - PYRE.birth.from) / (PYRE.birth.whole - PYRE.birth.from));
     const e = embersPartL > 0 ? book(EMBERS) : null;
-    const high = f.hL * (band / bandL) * (1 - late * (1 - PYRE.thin.to));
-    // a chord's paint over its side: the ends lie over each other, and the wedge between two chords is closed out in the fringe
-    const over = PYRE.over * (1 + (PYRE.closed * high) / 2 / mid);
-    // how whole each count's chords are on this step: 0 squeezed past the pick, 1 whole
-    const own = f.wL * (band / bandL);
-    const up = PYRE.counts.map((n) => clamp01(((2 * mid * Math.tan(Math.PI / n) * over) / own - PYRE.squeeze.from) / (PYRE.squeeze.whole - PYRE.squeeze.from)));
-    // the birth: what no count carries yet is the embers' ring, the middle of its paint on the middle of the band
-    const born = (1 - (up[0] ?? 0)) * strength;
-    if (e && born > 0) {
-      const k = mid / (PYRE.embers.midOfPart * embersPartL);
-      sink.picture(EMBERS, item.x, item.y, e.wL * k, e.hL * k, 0, WHITE, born * PYRE.body, e.ax, e.ay, false);
-      sink.picture(EMBERS, item.x, item.y, e.wL * k, e.hL * k, 0, WHITE, born * PYRE.glow, e.ax, e.ay, true);
+    if (e && born < 1) {
+      const k = (outer + inner) / 2 / (PYRE.embers.midOfPart * embersPartL), a = (1 - born) * strength;
+      sink.picture(EMBERS, item.x, item.y, e.wL * k, e.hL * k, 0, WHITE, a * PYRE.body, e.ax, e.ay, false);
+      sink.picture(EMBERS, item.x, item.y, e.wL * k, e.hL * k, 0, WHITE, a * PYRE.glow, e.ax, e.ay, true);
     }
+    if (!(born > 0)) return;
+    // a chord's paint over its side: the ends lie over each other, and the wedge between two chords is closed out in the flame
+    const over = PYRE.over * (1 + (PYRE.closed * reach) / seam);
+    const least = own * PYRE.squeeze.from;
+    const sideOf = (n: number): number => 2 * seam * Math.tan(Math.PI / n);
+    // how much of the ring each count carries: the first all of it, the next as its chords come to be whole; a count goes out as the next comes in
+    const up = PYRE.counts.map((n, c) => (c === 0 ? 1 : clamp01(((sideOf(n) * over) / own - PYRE.squeeze.from) / (PYRE.squeeze.whole - PYRE.squeeze.from))));
     for (let c = 0; c < PYRE.counts.length; c++) {
-      // a count goes out as the next comes in: the shares of the birth and of all counts are one whole
       const share = (up[c] ?? 0) - (up[c + 1] ?? 0);
       if (!(share > 0)) continue;
       const n = PYRE.counts[c]!;
-      const side = 2 * mid * Math.tan(Math.PI / n);
+      const side = sideOf(n), long = Math.max(side * over, least);
       const turn = (PYRE.turn * t * TURN) / n;
-      const alpha = share * strength;
+      const alpha = share * born * strength;
       for (let i = 0; i < n; i++) {
         const th = turn + (i * TURN) / n;
-        const x = item.x + Math.cos(th) * mid, y = item.y + Math.sin(th) * mid;
+        const x = item.x + Math.cos(th) * seam, y = item.y + Math.sin(th) * seam;
         const odd = i % 2 !== 0;
         const flip = odd ? -1 : 1, tall = odd ? high * PYRE.narrow : high;
-        sink.picture(BAND, x, y, flip * side * over, tall, th + Math.PI / 2, WHITE, alpha * PYRE.body, f.ax, f.ay, false);
-        sink.picture(BAND, x, y, flip * side, tall, th + Math.PI / 2, WHITE, alpha * PYRE.glow, f.ax, f.ay, true);
+        // the picture's length along the ring, its upper side (the flame) away from the knight
+        sink.picture(FRONT, x, y, flip * long, tall, th + Math.PI / 2, WHITE, alpha * PYRE.body, f.ax, f.ay, false);
+        sink.picture(FRONT, x, y, flip * side, tall, th + Math.PI / 2, WHITE, alpha * PYRE.glow, f.ax, f.ay, true);
       }
     }
   };

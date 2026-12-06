@@ -1453,6 +1453,9 @@ try {
       for (const l of lays) {
         const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick]);
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${l.tick} was not reached (${got.end})`); break; }
+        // a ride goes on and never back: a key asked for a tick the ride has passed (a key after one with after-ticks of its own) would be made
+        // where the ride stands and still be named for its own tick (seen Dec 6, 2026, 2:07 AM MT on a bare twin). It is refused.
+        if (got.tick !== l.tick) { failed = true; console.error(`effects still: ${name}: the key ${l.tick}:${l.what} is asked after the ride passed its tick (the ride stands at ${got.tick}): name the keys with after-ticks last`); break; }
         const at0 = await w.page.evaluate(() => window.effectsDev.riderNow());
         let laid = null;
         // THE BARE STILL IS SHOWN ITS TICK A SECOND TIME TOO, with nothing laid (flashHere of no word): the scene's shake loses a tick's part at every showing
