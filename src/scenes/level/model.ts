@@ -11,7 +11,7 @@ import { CLOCKWISE, ZOOM_NONE, clipCentre, clipWalls, enemyById, entryMarksOf, g
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
@@ -1483,6 +1483,13 @@ export class SceneModel {
       case 'weaponFired': {
         // The shield's flash of the Unbroken Charge (kinds.ts, CHARGE_BLOCK): from the tick of the fusion's
         // beat `block`. No other beat and no other weapon's block is read.
+        // A Rune Stone's bounce (kinds.ts, RING_STONE_BOUNCE: the effects' painter's ask of Dec 6, 2026, 2:47
+        // AM MT): one ring at the event's place for a spark's life. Its `angle` stays 0: the event tells no
+        // way, and the scene does not guess which stone it was.
+        if (e.weapon === RUNE_STONES_LOOK && e.beat === RUNE_STONES_BOUNCE) {
+          this.add('ring', RING_STONE_BOUNCE, e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+          break;
+        }
         if (e.weapon !== CHARGE_LOOK || e.beat !== CHARGE_BLOCK) break;
         const b = this.chargeBlock;
         b.born = e.tick + this.stoodBefore;
@@ -3821,6 +3828,14 @@ export class SceneModel {
         it.x2 -= seen.dx * back;
         it.y2 -= seen.dy * back;
         it.facing = seen.sense;
+        // A CIRCLE IN FLIGHT SAYS ITS LAST STEP (the effects' painter's ask of Dec 6, 2026, 2:47 AM MT, (B):
+        // "`angle` = atan2(dy, dx) and `size2` = the step's length in L (0 = not told)"): the move the scene
+        // saw from the tick before to this one, whole, the same at every picture between the two ticks. Not
+        // told (0 and 0) on its first tick, where it stood, and on a circle the rules give no `flight`.
+        if (sh.flight === true && it.shape === 'circle' && (seen.dx !== 0 || seen.dy !== 0)) {
+          it.angle = Math.atan2(seen.dy, seen.dx);
+          it.size2 = Math.hypot(seen.dx, seen.dy);
+        }
       } else {
         it.facing = sweepSense(sh, aimAngle(state));
       }
