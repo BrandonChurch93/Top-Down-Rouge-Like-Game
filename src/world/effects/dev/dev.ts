@@ -479,8 +479,17 @@ function withPops(st: State): State {
 /** `shotsHide`: the picture without an enemy's shot in flight (a sheet's bare still of a real ride): the live missiles are left out of the copy the scene is shown, the state itself untouched. */
 let shotsHidden = false;
 
+/**
+ * `dangerShown(false)`: the picture without the enemies' danger marks and shots (a twin for the marks' own screen, tools/mark-floor.mjs:
+ * "the same still with the painted floor and no mark"): they are left out of the copy the scene is shown; a Dead Fuse's own pop stays, so that
+ * the heap of a chain stands in both stills. The state itself is untouched.
+ */
+let dangerHidden = false;
+/** With `dangerHidden`: the pops' own hazards are left out too (whose picture a thing at a pop is: with them gone, what stays is neither the marks' nor the pop's). */
+let popsHidden = false;
 function shownState(): State {
-  const st000 = withPops(shownState0());
+  const st0000 = shownState0();
+  const st000 = withPops(dangerHidden ? ({ ...st0000, hazards: st0000.hazards.filter((h) => h.owner !== 'enemies' || (!popsHidden && h.own['hand'] === POP_HAND)) } as unknown as State) : st0000);
   const st00 = shotsHidden ? ({ ...st000, hazards: st000.hazards.filter((h) => !isShot(h)) } as unknown as State) : st000;
   const st = kegged && kegged.tick === st00.clock.tick ? ({ ...st00, hazards: [...st00.hazards, ...kegged.hazards], ...(kegged.props?.length || kegged.gold?.length ? { field: { ...st00.field, props: [...st00.field.props, ...(kegged.props ?? [])], coins: [...st00.field.coins, ...(kegged.gold ?? [])] } } : {}) } as unknown as State) : st00;
   const q = quarrelled;
@@ -2445,6 +2454,16 @@ const effectsDev = {
       const p = popSmokeOf.get(it.id);
       if (p) smoke(popItem(p, need().state.clock.tick) as never, sink); else shotWas?.(it, sink);
     });
+  },
+  /** After `tellDeadFuses`: false shows the scene the state without the pops' items again (the twin of a still of the heap), true with them. */
+  fusesShown(on: boolean): boolean { popsTold = on; return popsTold; },
+  /** False: the scene is shown the state without the enemies' danger marks and shots, the pops' own kept (`dangerHidden`) or, with `popsToo`, left out as well; true: as it is. */
+  dangerShown(on: boolean, popsToo = false): boolean { dangerHidden = !on; popsHidden = !on && popsToo; return on; },
+  /** The pops going on this tick (from the tick each goes off to the end of its life), each with its place as a point of this window NOW and its age in ticks. */
+  popsNow(): { id: number; ago: number; link: boolean; px: number; py: number; rPx: number }[] {
+    const st = need().state, now = st.clock.tick, life = deadFuseLifeTicks();
+    const k = Math.max(width / st.view.w, height / st.view.h);
+    return [...popsSeen.values()].filter((p) => popAgo(p, now) >= 0 && popAgo(p, now) < life).map((p) => ({ id: p.id, ago: popAgo(p, now), link: p.link, px: Math.round(width / 2 + (p.x - st.view.x) * k), py: Math.round(height / 2 + (p.y - st.view.y) * k), rPx: Math.round(p.r * k) }));
   },
   /** Every pop of a Dead Fuse the page saw of the ride so far (watchPops), each with its place as a point of this window ON THE TICK OF ITS DEATH (the view as it stood then). */
   pops(): { id: number; at: number; seen: number; link: boolean; r: number; px: number; py: number; inView: boolean }[] {
