@@ -543,6 +543,8 @@ function shownState(): State {
  */
 const reachTwins = new Map<number, { dir: number; half: number }>();
 const REACH_TWIN_BASE = Number.MAX_SAFE_INTEGER - 5000;
+/** The look of the Lance's lane, as the game's line names it (weapons.ts, shapeLines). */
+const LANCE_STAND_IN_LOOK = 'knight_lance';
 const reachFill = greatswordReach(lightLeft);
 let reachStoodIn = false;
 /**
@@ -2440,10 +2442,17 @@ const effectsDev = {
   /**
    * The page's stand-in for the scene's row of the Greatsword's reach (see `withReachTwins`): `ground` lists the twin on the ground under the marks and hands it
    * to the game's own painter of the fill; `today` is the game as this tree draws it (no item of the state `reach` is listed until the scene's row stands, so no
-   * fill). The Lance's band needs no stand-in: it is laid for the lane's own item.
+   * fill). THE LANCE (from Dec 6, 2026, 1:15 PM MT the game's line lays the band for the item of the state `reach` alone, which the scene's row e4a4f23a lists
+   * and this tree does not): under `ground` the page hands the lane's own item to THE GAME'S OWN line twice, first with the state `reach` and every other word
+   * its own (the band alone), then as it is (the thrust alone). So the band lies at the lane's own item, where the build of 12:03 PM laid it; WHERE it lies among
+   * the bodies and the marks is the scene's and is not shown by this stand-in. Taken out with `withReachTwins`.
    */
   reach(mode: 'today' | 'ground'): { stoodIn: boolean } {
     reachStoodIn = mode === 'ground';
+    if (reachStoodIn) {
+      const lance = weaponLines(frameInfo).find((l) => l.look === LANCE_STAND_IN_LOOK)?.painter;
+      if (lance) register('shape', LANCE_STAND_IN_LOOK, ANY, (item, sink) => { lance({ ...item, state: REACH_STATE } as WorldItem, sink); lance(item, sink); });
+    }
     if (reachStoodIn) register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = reachTwins.get(item.id); if (w) { reachFill({ ...item, look: 'greatsword', shape: 'sector', angle: w.dir, arc: w.half, state: REACH_STATE } as WorldItem, sink); reachLineOf(item, sink, w.dir, w.half); } });
     return { stoodIn: reachStoodIn };
   },
