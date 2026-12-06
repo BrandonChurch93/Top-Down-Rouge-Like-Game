@@ -3,6 +3,176 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## T50: THE CONTRACT'S T49 WORDS READ, THE GUST'S SETTLE, THE PIKE ROW'S BOX, THE LOOP CURE MERGED (written Dec 5, 9:15 PM MT by my clock; a hand-in)
+
+Branch agent/scene-t50, sha dee1a915c3f35d8b929cfb54bcdae37569860854. It holds main
+bb9f84f150ca31cc1bc0f703a460adb27c46fc08 by a merge (be0ffa67) and the loop cure 834eeabf by a merge (32609540);
+main had not moved when the run ended (MEASURED 9:14 PM: `git fetch origin main; git rev-parse origin/main`).
+src/data/MANIFEST.json not moved.
+
+### 0. MEASURED
+
+- THE WHOLE RUN, ALONE, on dee1a915 (`nice -n 15 npm test`, then `nice -n 15 npm run build`), 8:02:08 PM to
+  9:14:31 PM MT: plan-values check passed, tsc 0, vitest **1,476 files passed of 1,476; 23,571 tests passed,
+  0 failed, 103 skipped, 8 expected fail, 15 todo** (4,319 s); `npm run build` exit 0 (dist 3,727 files,
+  137,108,994 B, 0 paths not relative, 0 outside addresses that could be loaded). Beside it I did only light
+  work and say so plainly: reading files, writing scratch files under out/work (git ignores it), three mails,
+  two `git fetch` of main. No vitest, no browser, no build beside it. Nothing under src/ or tests/ was edited.
+- A whole run A, 7:13 to 7:17 PM, was thrown away (I worked beside it and cut it; both times named).
+- The quick list on the same tree before it, 7:53 to 8:01 PM: 335 files, 4,305 passed, 44 skipped, 1 expected
+  fail, 0 failed.
+- PICKS: 194 of src/scenes/level and tests/scenes/level (`node tools/picks.mjs`, 8:02 PM on dee1a915; 170 at T49;
+  work/PICKS.md put back with `git checkout`).
+- Free space of my disk: 3,752 MB (`df -m .`, 9:14 PM).
+
+### 1. What the rev holds, a line a thing (each red first unless said; the commit named)
+
+- The Rallying Roar's gust handed to the marks' painter, tell and strike (83e8d8b1), and ITS SETTLE (08a00efd, on the landed main; red first: "LA1.6 Warlord, tick 523, alpha 0: one gust at rest: expected +0 to be 1").
+- held(look, form) (36c86db8). setDamageNumbers (2ece76a1), fieldDamageNumbers (2a64e522), setScreenShake
+  (7953e4b0), setMountHealthBar (dd50d85c): the scene's doors of the Display group.
+- The numbers' stack with its cap (f2530833, 264c6beb, ef4824ad), and its sheet's script (ede79d8f).
+- The health bar under the mount: stand-in and sheet (dfbaf187, d5f9221c), then wired (dd50d85c).
+- FLOORS 37: the Block Drop's shadow item (cc6008d9). The Gargoyle aloft: NOT built (he has no picture yet).
+- FX 40: the Great Barrel on its spot, its burst, the blast of each keg (46c87b50); the keg in the air and the
+  keg set on the ground (5531ce85); the rolling keg of the Fuse Roll (383f36fd).
+- MARKS 27, the scene's piece: the Reduce Motion bit on every hazard and warning row (5b1fd7ff).
+- THE LENT LINE: tests/world/marks/rim.test.ts l.120 (0bd4e4fd), lent by the lead's mail of 5:15 PM for one
+  change: the count of rows of kind health skips the look `mount`. Nothing else of tests/world/marks is touched.
+- The ring's fade at every end of a ring, read from ringFell (49d3498c; the lead's row of 5:23 PM).
+- A dead enemy's item says whether the body died aloft: `state` 'aloft' where DeadBody.air is set (8b8335d4;
+  the lead's row of 6:00 PM; bodies.ts DEAD_ALOFT). The doc line of src/contracts/world.ts is ASKED of the
+  contract builder (6:06 PM): WorldItem.state says today "absent ... on a dead body".
+- A boss's part inside its boss's own body circle is laid right before its boss (de2507cb; the lead's ruling
+  of 6:19 PM on the Warchief's standard laid over him). tests/scenes/level/part-under-boss.test.ts, red first:
+  "wide, alpha 0: on his place: expected [ 7, 36 ] to deeply equal [ 36, 7 ]".
+- A boss's item says where its body is and the tick that word began (9a11eaa0; the lead's row of 6:57 PM, IN):
+  DrawItem.pose (Enemy.pose: 'air', 'out'; nothing on the ground) and DrawItem.poseSince. The two fields of
+  WorldItem are ASKED of the contract builder (7:08 PM); until then a painter reads them through a cast.
+- The part under its boss, held on the real ride (1de7166e): LA1.6 Warlord, seed 20261202, a part's item read
+  125,932 times inside his circle (113,881 on his very place), 17,588 outside; red control on the model of
+  8b8335d4: "tick 241, alpha 0, part 2: inside his circle, right before him: expected 1 to be -1".
+- THE LOOP CURE (834eeabf, handed in 7:38 PM, its own section below) is merged here (32609540).
+- THE PIKE ROW'S BOX IS THE BOX OF ALL ITS STANDING PICTURES (dee1a915; the lead's row of 7:45 PM, red first).
+  tests/scenes/level/pike-row-box.test.ts, 4 tests on the la1 pack with the floors' raised painter; red on
+  493dc96a, 3 of 4 (MEASURED 8:01 PM with src/scenes/level stashed): "wide: expected [ undefined ] to deeply
+  equal [ 'under', 'over' ]" (the knight behind the row's middle was under nothing), the same for a row turned
+  a sixth of a half turn, and "expected undefined to be defined" (a danger mark under the row's west end
+  thinned nothing). Cause: the floors' raised painter lays a standing row as one picture a clump (15 for
+  Vane's row) and the scene took the LAST picture alone as the solid.
+- THE CONTRACT'S T49 WORDS, read by the scene on the landed main (bb9f84f1; commits 703b3b02, 81fee1d4, 4c34bec7, 493dc96a), each red first:
+  the gust's settle (gustSettleStepOf, gustSettleReachL of the marks' painter); BossFight.entryMarks by
+  entryMarksOf; Barrier.what, Barrier.from and the event barrierEnded; Hazard.mouth and Hazard.flown;
+  WorldPainter.wholeOverFoes.
+
+### 2. The reds I made and what I had not run
+
+- seam-bodies red: made at f2530833 (the numbers' stack), found 4:37 PM, cured. I had not run that file.
+- tests/world/marks/rim.test.ts red: made at dd50d85c (the mount bar is a row of kind health, look `mount`,
+  id 0), found by the quick list at 5:14 PM. I HAD NOT RUN the marks' folder after dd50d85c. Cured by the lent line.
+- tests/scenes/level/seam-rider.test.ts: its "on him alone" for the Reduce Motion bit is now him and every
+  hazard and warning row (5b1fd7ff).
+
+### 3. PICKS and readings to name (the count: 194 of src/ and tests/scenes/level by tools/picks.mjs; 170 at T49)
+
+- The mount's bar: length = contact_shadow_w_L (0.75 L), height 0.1355 L (MEASURED from FACTS), top on the
+  shadow's lower edge, corner radius 0.2743 L; the item's look `mount`, kind health, id 0; no Revive prompt
+  drawn; the level-up hand and chest panel: drawn with it.
+- The numbers: NUMBER_CLEAR_PX = 2 is canvas pixels; the ruling's three numbers are named in kinds.ts and have
+  no plan row; a number in flight holds its body's look in held(); the stack is laid on the tick by that
+  tick's painters; the drop shadow.
+- setScreenShake: the whole is the setting's start.
+- The kegs (kegs.ts, header): the let-go tick; what a keg is; the barrel among the bodies by its foot; the life
+  of a burst asked of the effects' module by name (`greatBurstLifeTicks`, `kegBlastLifeTicks`); a strike of a
+  ring gone from the state is drawn from where it stood last (86 of the ride's strikes); a keg set off early
+  is held only by the hand-laid test (0 on the real ride); keg_lob's x2, y2 = the owner's place at the scene's
+  first sight of the ring (the contract hands no lock place); keg_set from the tell's FIRST tick (Bo3's
+  wind-up "0.8 s inside the tell" is a note in the data; the rules run no clock of it); none on a Fuse
+  Roll's end ring.
+- The rolling keg (kegs.ts, header, rollOf): the lane is the printed mark's box; the front point is as far
+  along the heading as the live shape reaches; no keg in the tell; between two ticks it lies between the
+  front of the tick before and this tick's; among the bodies by its front point.
+- The ring's fade: bossKilled is read beside ringFell (the same tick wherever both are sent), so a stream with
+  no ringFell (TELLS_NEW_EVENTS off, a test's hand) still fades; a ring that never locked fades nothing.
+- fight.own READINGS, by name: the Warlord's `attack`, `phase`, `from`, `until`, `banner`, `gust` (roar-gust.ts;
+  one row to the contract builder); the Skylord's, unchanged: `attack`, `hazard`, `phase`, `blocks`, `gone`.
+- The dead body aloft: the word rides WorldItem.state (a dead body's item had none); to undo, one line of
+  layDead. If the contract builder gives it a field of its own, it moves in one commit.
+- The part under its boss (model.ts, heldParts): the boss of a part is Enemy.parent and, where none is
+  written, the fight's body (BossFight.enemyId); inside = the part's own place nearer the boss's than his body
+  radius, in the picture listed; only where the two lie at one level of the order (a boss aloft, a part that
+  winds up: as before); the part takes its boss's height in the order, so a body between the two by its feet
+  lies under both.
+- The boss's pose: a body of the form `boss` alone (a giant, a part and a helper say neither); 'under' is
+  handed on as written; the step is given for the ground too; the names `pose`, `poseSince` are mine.
+- The T49 words: (1) an entry mark is listed for as long as the fight carries the word (form ENTRY_TELL before
+  liveAt, ENTRY_LIVE after); the bag readings stay as the fallback for a fight that carries none. CORRECTED: on
+  main bb9f84f1 the Warlord, the Bombardier and the Skylord DO write BossFight.entryMarks (STATED: `rg -ln
+  entryMarks src/sim` names warlord.ts, skylord.ts, bombardier.ts); my earlier line "no boss module writes it"
+  was read on an older tree. (2) LOWERED_IS_SPENT = false (gone-barriers.ts): an end told 'lowered' is read by
+  the old two-tick reading (early = shattered), see NEEDS. (3) Hazard.flown is read as the way behind the
+  capsule's second end at the tick. (4) wholeOverFoes is read beside the round-raised-solid stand-in, which
+  stays until a painter says the word (none does: STATED, `rg -ln wholeOverFoes src` names the contract, the
+  README and my model.ts alone).
+- THE PIKE ROW'S BOX (model.ts decideGives, measure.ts turnedBoxOf): no painter's word says how many of a
+  solid's pictures stand. The stand-in: a solid of class barrier whose shape is a capsule takes the box of
+  EVERY picture its painter lays (GiveWay.flat 0); every other solid keeps the old reading, the LAST picture
+  alone (flat = pictures - 1). To undo: one line (allStand). The need is listed below.
+- FORMS_OF_KIND stays a PICK.
+
+### 4. NOT DONE, and needs
+
+- A NEED (the rolling keg is built on a stand-in): the Bombardier writes no Hazard.mouth or Hazard.flown for
+  the rolling keg (STATED: read in the T49 trial head 06dea629, src/sim/boss/bombardier.ts names neither).
+  The scene reads the front from the hazard's own shape on its printed lane box; no bag is read.
+- A NEED: every field.lower of src/sim is called with no word (STATED: the lords' frame.ts, skylord.ts, the
+  ridges, the elites), so every early end of a barrier is told 'lowered'. Read as spent, the lords' pike
+  rows would stop sinking (the lead's ruling of 9:29 AM (4)). The owners say 'shattered' where a thing breaks;
+  then LOWERED_IS_SPENT turns true in one line.
+- A NEED: addPart (src/sim/boss/role.ts) writes no Enemy.parent, which contract 3A3 gives a part ("the id of
+  the body that holds it"). The scene falls back to the fight's first body: right for the Warlord, a guess for
+  a part of a second body of a shared bar.
+- A NEED: the Skylord's block says no Barrier.what (only the lords' pikes and the elites' ridge do), so the
+  falling block's item carries none.
+- A NEW NEED: a painter's word for how many of its pictures stand (or that all do). Until it is said the scene
+  reads class barrier + capsule as "all stand" (the pike row's box above).
+- A FINDING: the floors' one painter of the look `barrier` serves pike rows and blocks, so wholeOverFoes on
+  that painter cannot tell them apart; the word wants a painter of the block's own, or the scene's stand-in stays.
+- roundBlockRadius (skylord-blocks.ts) stays until boss-2 is on main.
+- The Gargoyle aloft (FLOORS 37): waits for his picture.
+- The app calls none of setMountHealthBar, setDamageNumbers, setScreenShake, setBrightness, setBlood yet (the
+  mapper's rows O1675 to O1679): the doors stand on my side; the callers are the app builder's. His answer on
+  the ONE test of the Display group: not received.
+- Numbers over the knight and over his bar: Phase 3 look rows, the lead's.
+- No still of the ring's break at an escape: the floors builder's sheet 41, made again, is its proof.
+- The whole jpegs of the evolved big_hits sheets are over 3,000,000 B and were never attached; the PART pngs were.
+- The marks painter's note of 7:27 PM (MARKS 31, e1babfbc: a `warning` row of look capsule, form tell, mark
+  `stampede` wears the chevron train from the row's first end toward its second): NOT acted on. No order of
+  the lead names that row for the scene yet, and the scene lists no such row today (STATED).
+- THE CLOSER VIEW (the lead's low note of 7:56 PM, my eight rows at field_zoom_start 0.75): NOT in this rev;
+  the round after. READ, not run (STATED): the doubt of model.test is the TEST's bound and no fault of the
+  scene. model.ts l.2342 to 2345: the move is trauma x maxL x min(1, zoom) (so that it keeps its share of the
+  window in a closer view, the ruling of Dec 4, 1:01 PM), the roll is trauma x maxRad x noise with no zoom in
+  it: the picture rolls by the SAME angle at 0.75 as at 1.00. The test reads the trauma back as
+  amplitudeL / maxL, which is the trauma only at a view of 1 and over; at 0.75 it reads three quarters of it,
+  so the bound comes out a quarter too tight (the rider and field builder's own figures agree: 0.00785 / 0.75 = 0.01047, over the 0.01036 got). Cure, with the eight rows: the bound
+  divides by min(1, zoom) too, and ONE more test of the shake at the closer view.
+- Backlog, unchanged: R115, the ice's form, O1452, paintCut (agent/scene-paintcut 5a42ad9b), R129, B668,
+  markOver's fill, O1194, O1336, O1378's stored rides, O1620, the standard's health item.
+
+### 5. Said after the run began (mails of 8:05 to 8:40 PM), none of it in this sha
+
+- THE GROUND CAP (the lead's high row of 8:18 PM): a child over this sha; red first; its own section when handed.
+- The eight closer-view rows, the word `chevrons` in CUT_BEHIND (footprint.ts l.38, in the round the
+  contract's word rides), O1693 (the pale warning mark over Castellan Vane's legs at a tell of his sweep): after it.
+- THE SKYLORD'S BLOCK ON boss-2 99a55400 (the roles' builder's line of 8:30 PM, answered 8:30 PM; his yes of
+  8:40 PM; STATED, nothing run against boss-2): (b) a block told 'shattered' is drawn shattered; one told
+  'lowered' falls to the bag's gone[n].ended as today, so a time that is over and a signature's take are
+  drawn spent: read as it is, the role builds nothing. (c) a block a Swoop's lane ends at is lowered and
+  raised again in ONE tick under a NEW barrier id: today the scene would list the old id as a block that went
+  and give the new one a new `since`. MY ROW for the round boss-2 lands in, red first: a barrier that went in
+  a tick in which blocks[] still holds its number under another solid is no end, and the new barrier's item
+  keeps the old one's `since`. Readings: blocks[n].id and blocks[n].solid alone, both already listed.
+
 ## THE LOOP CURE: THE ROUNDS A DANGER MARK IS ASKED UNDER A SOLID'S BOX ARE BOUNDED (written Dec 5, 7:38 PM MT by my clock; a hand-in)
 
 Branch agent/scene-markunder, sha 834eeabffd7bb4c2f8c198377a2bd16bc3a3ae28: ONE child of trial/t49c
