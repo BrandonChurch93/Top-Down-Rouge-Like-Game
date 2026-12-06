@@ -131,3 +131,14 @@ spark lit is brighter than the words' brightest pixel or darker than without the
 
 In step 4 the pixel "the paint adds most to" is read with every part drawn; the sparks' own gate is read on the stills of
 the sparks alone.
+
+## The films made again for the sparks' longer light (Dec 6, 2026, 2:10 to 2:23 PM MT; the lead's working pick of 1:47 PM)
+
+`LEVEL_UP.sparks.hold` 3 (src/world/effects/levelup.ts, commit 3c1171bf). Steps 3 and 4 above for the computer and the
+upright phone, one window at a time, then the page under a NEW name and with its own faults and numbers:
+`DK_WORD=", the sparks keeping their light longer" DK_TAG=longer-light DK_FAULTS=film-longer-light.txt DK_MAIN=7e5612b0
+DK_PARTS=bf1a49a1 DK_OUT=assets-src/fx-levelup/proof python3 assets-src/fx-levelup/film_check.py`. The pages of
+1:44 PM, `proof/film-measures.json` and `faults/film.txt` stand untouched. (As run, the DK_OUT word was left out: the
+two pages and their numbers were written into assets-src/fx-greatsword/proof/ and moved here by `mv`, bytes untouched.) The cuts looked at were taken from the films
+(`ffmpeg -i moving.mp4 -vf "select='eq(n,24)+eq(n,30)+eq(n,34)+eq(n,38)+eq(n,42)'" -vsync 0`): the stills were thrown
+away once measured. The Reduce Motion films came out byte for byte the films of 1:44 PM (`cmp`), both windows.
