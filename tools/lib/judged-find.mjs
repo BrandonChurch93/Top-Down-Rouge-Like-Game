@@ -88,6 +88,13 @@ function spans(trace, take) {
 }
 
 /**
+ * The moment of the Defeat screen that stands when the knight falls inside a boss's ring: its id in the plan's
+ * list of the run's screens (src/data/ui/screens_run.json, the screen `defeat`), the one src/ui/flow.ts
+ * (runScreen) gives where a boss stands with his ring. A name of the plan, held by a test against the list.
+ */
+export const RING_DEFEAT = 'defeat_boss_ring';
+
+/**
  * The rules, by name. Each takes the trace and gives { step, words } (and `atEnd` where the step is the ride's
  * end): the step whose picture the view is, and what stands there in plain words; it throws, by what the ride lacks, when the ride never shows it.
  * A rule of a clip that lays the clip round a moment also takes `ask.clipSteps`, the clip's length in steps,
@@ -183,6 +190,18 @@ export const FINDERS = {
     const last = trace.at(-1);
     if (!last || !last.ended) throw new Error('the ride reaches no end');
     return { step: last.step, words: 'the end of the ride', atEnd: true };
+  },
+  /**
+   * "Defeat inside a boss's ring" (the lead's row of Dec 6, 2026, 6:26 AM MT: "A STORED RIDE THAT ENDS IN A
+   * DEFEAT INSIDE A BOSS'S RING ... named in the judged list as a view of a screen in the four windows"): the
+   * ride's last step, as "the Results" is, and `endMoment` asks the caller to hold the moment of the screen
+   * that stands there, as the game's page picks it (src/ui/flow.ts, runScreen: the ring keeps its moment on
+   * Defeat). A ride that ends elsewhere, a clear or a death outside a ring, lacks the view.
+   */
+  defeatInRing(trace) {
+    const last = trace.at(-1);
+    if (!last || !last.ended) throw new Error('the ride reaches no end');
+    return { step: last.step, words: 'the end of the ride', atEnd: true, endMoment: RING_DEFEAT };
   },
   /**
    * "a mutation at its third stage in play": the most enemies in the view while the world moves and a mutation

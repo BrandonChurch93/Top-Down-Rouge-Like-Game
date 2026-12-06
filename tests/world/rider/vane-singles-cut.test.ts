@@ -30,12 +30,16 @@ interface Key { sheet: string; sheetBox: [number, number, number, number]; facto
 interface Keys { canvas: Canvas; headOver?: Record<string, { over?: number; keys?: Record<string, number>; say: string }>; ground?: Record<string, number> }
 interface Yard { size: number; row: string; headOver?: number; headOverOfKeys?: Record<string, number> }
 interface Index { canvasOverApproved: number; yardsticks: Record<string, Yard>; keys: Record<string, Key> }
-interface Heads { boxes: Record<string, [number, number, number, number]>; singles?: { say: string; keys: string[]; before: Record<string, number[]> } }
+interface Heads { boxes: Record<string, [number, number, number, number]>; singles?: { say: string; keys: string[]; before: Record<string, number[]>; sayOfBody?: string } }
 interface Table { caughtLine: number; rows: { each?: Record<string, number> }[] }
 interface Body { larger: number; rows: { key: string; single: boolean; bodyOverTheGuard: number; drawnLarger: boolean }[] }
 const json = <T>(rel: string): T => JSON.parse(readFileSync(join(DIR, rel), 'utf8')) as T;
 const index = (): Index => json<Index>('keys/index.json');
 const single = (): string[] => [...json<{ single: string[] }>('singles.json').single].sort();
+/** The keys cut by their BODY's factor: a key over the lead's line whose head is turned, so that the helm's table holds no factor of it (singles.json, `body`). */
+const byBody = (): string[] => [...(json<{ body?: string[] }>('singles.json').body ?? [])].sort();
+/** The body's factor of a key against the guard's, as the body's table held it before the cuts (proof/body-table.json stands as the measure the cuts were read from). */
+const bodyOf = (k: string): number | undefined => json<Body>('proof/body-table.json').rows.find((r) => r.key === k)?.bodyOverTheGuard;
 const sheetOf = (k: string): string => index().keys[k]!.sheet.replace(/^original\//, '');
 /** The helm's factor of a key against its phase's guard, as the table held it before the cut (proof/helm-table.json stands as the measure the cut was read from). */
 const helmOf = (k: string): number | undefined => json<Table>('proof/helm-table.json').rows.map((r) => r.each?.[k]).find((v) => v !== undefined);
@@ -86,7 +90,7 @@ describe('Castellan Vane: the four single keys cut smaller by code, each to the 
     let others = 0;
     for (const [k, key] of Object.entries(ix.keys)) {
       const sheet = key.sheet.replace(/^original\//, '');
-      if (!sheets.has(sheet) || single().includes(k)) continue;
+      if (!sheets.has(sheet) || single().includes(k) || byBody().includes(k)) continue;
       others += 1;
       const yard = ix.yardsticks[sheet]!;
       expect(spec.headOver?.[sheet]?.over, sheet).toBeUndefined();
@@ -116,7 +120,7 @@ describe('Castellan Vane: the four single keys cut smaller by code, each to the 
   it('heads.json says the four boxes were carried into the smaller keys, keeps the boxes as they were, and each head\'s box lies in its key\'s box with paint in each of its halves', () => {
     const heads = json<Heads>('heads.json');
     const ix = index();
-    expect([...(heads.singles?.keys ?? [])].sort()).toEqual(single());
+    expect([...(heads.singles?.keys ?? [])].sort()).toEqual([...single(), ...byBody()].sort());
     expect((heads.singles?.say ?? '').length).toBeGreaterThan(0);
     for (const k of single()) {
       const [hx0, hy0, hx1, hy1] = heads.boxes[k]!;
@@ -143,6 +147,70 @@ describe('Castellan Vane: the four single keys cut smaller by code, each to the 
     for (const r of three) {
       expect(r.bodyOverTheGuard, r.key).toBeGreaterThanOrEqual(body.larger);
       expect(r.drawnLarger, r.key).toBe(true);
+    }
+  });
+});
+
+// THE PIKES' TELL 2 (my pick of Dec 6, 2026, 4:21 AM MT in the T51 hand-in; the lead, 4:23 AM MT: "yes, cut by code by
+// its body's factor in T52"): after the
+// two keys about it were cut, the uncut key between them read the largest of its clip. Its head is turned, so the helm's
+// table holds no factor of it; the body's table does, and it stood over the lead's line. It is cut by THAT factor.
+describe('Castellan Vane: a key over the lead\'s line whose head is turned is cut smaller by its body\'s factor', () => {
+  it('singles.json names it apart from the single keys, the helm\'s table holds no factor of it, and the body\'s table held it at or over the lead\'s line', () => {
+    const body = json<Body>('proof/body-table.json');
+    expect(byBody().length).toBeGreaterThan(0);
+    for (const k of byBody()) {
+      expect(single().includes(k), k).toBe(false);
+      expect(helmOf(k), k).toBeUndefined();
+      expect(bodyOf(k), k).toBeGreaterThanOrEqual(body.larger);
+      expect(body.rows.find((r) => r.key === k)!.drawnLarger, k).toBe(true);
+    }
+  });
+
+  it('keys.json names it under its sheet with the body\'s factor and a reason, and it is cut by its sheet\'s size times that', () => {
+    const spec = json<Keys>('keys.json');
+    const ix = index();
+    expect(byBody().length).toBeGreaterThan(0);
+    for (const k of byBody()) {
+      const row = spec.headOver?.[sheetOf(k)];
+      expect(row?.keys?.[k], k).toBe(bodyOf(k));
+      expect(row!.say, k).toContain(k);
+      const key = ix.keys[k]!;
+      const yard = ix.yardsticks[sheetOf(k)]!;
+      expect(yard.headOverOfKeys?.[k], k).toBe(bodyOf(k));
+      expect(Math.abs(key.factor - ix.canvasOverApproved / (json<{ scale: number }>(yard.row).scale * yard.size * bodyOf(k)!)), k).toBeLessThanOrEqual(FACTOR_SLACK);
+      const [sx0, sy0, sx1, sy1] = key.sheetBox;
+      const p = paintOf(k);
+      const [x0, y0, x1, y1] = p.box;
+      expect(Math.abs((x1 - x0 + 1) - (sx1 - sx0) * key.factor), `${k}: the paint's breadth`).toBeLessThanOrEqual(BOX_SLACK_PX);
+      expect(Math.abs((y1 - y0 + 1) - (sy1 - sy0) * key.factor), `${k}: the paint's height`).toBeLessThanOrEqual(BOX_SLACK_PX);
+      expect(spec.ground?.[k], k).toBeUndefined();
+      expect(key.box[1] + key.box[3], k).toBe(spec.canvas.footY);
+      expect(Math.abs(key.box[0] + key.stance - spec.canvas.footX), `${k}: the stance's middle`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('heads.json carries its head\'s box into the smaller key and keeps the box as it was', () => {
+    const heads = json<Heads>('heads.json');
+    const ix = index();
+    expect((heads.singles?.sayOfBody ?? '').length).toBeGreaterThan(0);
+    for (const k of byBody()) {
+      const [hx0, hy0, hx1, hy1] = heads.boxes[k]!;
+      const was = heads.singles!.before[k]!;
+      expect(Math.abs((hx1 - hx0) - (was[2]! - was[0]!) / bodyOf(k)!), `${k}: the carried box's breadth`).toBeLessThanOrEqual(1);
+      expect(Math.abs((hy1 - hy0) - (was[3]! - was[1]!) / bodyOf(k)!), `${k}: the carried box's height`).toBeLessThanOrEqual(1);
+      const [bx, by, bw, bh] = ix.keys[k]!.box;
+      expect(hx0 >= bx && hy0 >= by && hx1 <= bx + bw && hy1 <= by + bh, `${k}: the head's box leaves the key's`).toBe(true);
+    }
+  });
+
+  it('after the cut the body\'s table reads it nearer the guard\'s than before, and under the lead\'s line', () => {
+    const after = json<Body>('proof/body-table-cut.json');
+    expect(byBody().length).toBeGreaterThan(0);
+    for (const k of byBody()) {
+      const now = after.rows.find((r) => r.key === k)!.bodyOverTheGuard;
+      expect(now, k).toBeLessThan(after.larger);
+      expect(Math.abs(now - 1), k).toBeLessThan(Math.abs(bodyOf(k)! - 1));
     }
   });
 });

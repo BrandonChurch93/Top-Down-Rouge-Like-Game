@@ -10,6 +10,9 @@
  * before, the shape itself, from the tell"; HazardMark: "`kind` 'none' says no mark at all", "`from` is the
  * tick it shows from"; NEUTRAL_MARK_KINDS: "a mark that hurts nobody"): the mark's shape where one of a
  * danger family is printed and shows by now, the hazard's shape where no mark is written, nothing else.
+ * WHETHER A MARK CAN BE SEEN (the lead's ruling of Dec 6, 2026, 5:13 AM MT: "What a player is owed is not a
+ * whole ring but a warning he can see"): partIn, any part of the shape itself in the window; and gapTo, how
+ * far a point (the knight) lies from a shape.
  */
 import { NEUTRAL_MARK_KINDS } from '../../../src/sim/index';
 import type { AnyShape, Hazard, State } from '../../../src/sim/index';
@@ -173,6 +176,140 @@ export function wayOut(s: AnyShape, x: number, y: number): { x: number; y: numbe
     }
   }
   return best;
+}
+
+/** How far a point lies from a rectangle, in L: 0 inside it. */
+function fromRect(win: Rect, x: number, y: number): number {
+  return Math.hypot(Math.max(win.left - x, 0, x - win.right), Math.max(win.top - y, 0, y - win.bottom));
+}
+
+/** How far a point lies from a stretch between two points. */
+function fromStretch(x: number, y: number, x0: number, y0: number, x1: number, y1: number): number {
+  const ax = x1 - x0;
+  const ay = y1 - y0;
+  const len2 = ax * ax + ay * ay;
+  const t = len2 > 0 ? Math.max(0, Math.min(1, ((x - x0) * ax + (y - y0) * ay) / len2)) : 0;
+  return Math.hypot(x - (x0 + t * ax), y - (y0 + t * ay));
+}
+
+/** Whether a stretch between two points has a part in a rectangle: the stretch cut by each side in turn. */
+function stretchIn(win: Rect, x0: number, y0: number, x1: number, y1: number): boolean {
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  let from = 0;
+  let to = 1;
+  // Each side: `speed` is how fast the stretch runs toward the inside of it, `gap` how far outside it begins.
+  for (const [speed, gap] of [[dx, win.left - x0], [-dx, x0 - win.right], [dy, win.top - y0], [-dy, y0 - win.bottom]] as const) {
+    if (speed === 0) {
+      if (gap > 0) return false;
+      continue;
+    }
+    const at = gap / speed;
+    if (speed > 0) from = Math.max(from, at);
+    else to = Math.min(to, at);
+  }
+  return from <= to;
+}
+
+/** How far a stretch lies from a rectangle: 0 where they meet, else the least of an end from the rectangle and a corner from the stretch. */
+function stretchFromRect(win: Rect, x0: number, y0: number, x1: number, y1: number): number {
+  if (stretchIn(win, x0, y0, x1, y1)) return 0;
+  return Math.min(
+    fromRect(win, x0, y0), fromRect(win, x1, y1),
+    fromStretch(win.left, win.top, x0, y0, x1, y1), fromStretch(win.right, win.top, x0, y0, x1, y1),
+    fromStretch(win.left, win.bottom, x0, y0, x1, y1), fromStretch(win.right, win.bottom, x0, y0, x1, y1),
+  );
+}
+
+/** The turn from a sector's middle to a bearing, brought into half a turn each way. */
+function turnFrom(dir: number, bearing: number): number {
+  let turn = (bearing - dir) % TURN;
+  if (turn > Math.PI) turn -= TURN;
+  if (turn < -Math.PI) turn += TURN;
+  return turn;
+}
+
+/** Whether an arc (a middle, a radius, a middle bearing and half its turn) crosses a side of a rectangle. */
+function arcCrosses(win: Rect, x: number, y: number, r: number, dir: number, halfAngle: number): boolean {
+  const onArc = (px: number, py: number): boolean => Math.abs(turnFrom(dir, Math.atan2(py - y, px - x))) <= halfAngle;
+  // A level side at `at` from `low` to `high`, and an upright one: where the circle meets its line.
+  for (const at of [win.top, win.bottom]) {
+    const off = r * r - (at - y) * (at - y);
+    if (off < 0) continue;
+    for (const px of [x - Math.sqrt(off), x + Math.sqrt(off)]) if (px >= win.left && px <= win.right && onArc(px, at)) return true;
+  }
+  for (const at of [win.left, win.right]) {
+    const off = r * r - (at - x) * (at - x);
+    if (off < 0) continue;
+    for (const py of [y - Math.sqrt(off), y + Math.sqrt(off)]) if (py >= win.top && py <= win.bottom && onArc(at, py)) return true;
+  }
+  return false;
+}
+
+/**
+ * Whether any part of a shape lies in a rectangle, their rims included: the shape itself, not its upright
+ * rectangle (a lane that runs askew past a window's corner has no part in it, though its rectangle has).
+ */
+export function partIn(s: AnyShape, win: Rect): boolean {
+  const corners: (readonly [number, number])[] = [[win.left, win.top], [win.right, win.top], [win.left, win.bottom], [win.right, win.bottom]];
+  switch (s.kind) {
+    case 'circle':
+      return fromRect(win, s.x, s.y) <= s.r;
+    case 'ring':
+      // The outer disc reaches the rectangle, and the rectangle is not wholly in the hole.
+      return fromRect(win, s.x, s.y) <= s.rOuter && corners.some(([cx, cy]) => Math.hypot(cx - s.x, cy - s.y) >= s.rInner);
+    case 'capsule':
+      return stretchFromRect(win, s.x0, s.y0, s.x1, s.y1) <= s.r;
+    case 'box': {
+      const len = Math.hypot(s.hx, s.hy);
+      if (len <= 0) return within(win, s.x, s.y);
+      const e = extentOf(s);
+      if (e.left > win.right || e.right < win.left || e.top > win.bottom || e.bottom < win.top) return false;
+      // The box's own two ways: the rectangle's corners along and across them, against the box's half sides.
+      const along = corners.map(([cx, cy]) => ((cx - s.x) * s.hx + (cy - s.y) * s.hy) / len);
+      const across = corners.map(([cx, cy]) => ((cx - s.x) * -s.hy + (cy - s.y) * s.hx) / len);
+      return Math.min(...along) <= len && Math.max(...along) >= -len && Math.min(...across) <= s.w && Math.max(...across) >= -s.w;
+    }
+    case 'sector': {
+      if (s.halfAngle >= Math.PI) return partIn({ kind: 'ring', x: s.x, y: s.y, rInner: s.rInner, rOuter: s.rOuter }, win);
+      // A corner of the rectangle in the sector; or a side of the sector in the rectangle: its two straight
+      // sides, its outer arc, its inner arc.
+      if (corners.some(([cx, cy]) => holds(s, cx, cy))) return true;
+      for (const a of [s.dir - s.halfAngle, s.dir + s.halfAngle]) {
+        if (stretchIn(win, s.x + s.rInner * Math.cos(a), s.y + s.rInner * Math.sin(a), s.x + s.rOuter * Math.cos(a), s.y + s.rOuter * Math.sin(a))) return true;
+      }
+      return arcCrosses(win, s.x, s.y, s.rOuter, s.dir, s.halfAngle) || (s.rInner > 0 && arcCrosses(win, s.x, s.y, s.rInner, s.dir, s.halfAngle));
+    }
+  }
+}
+
+/** How far a point lies from a shape, in L: 0 where the shape holds it. */
+export function gapTo(s: AnyShape, x: number, y: number): number {
+  switch (s.kind) {
+    case 'circle':
+      return Math.max(0, Math.hypot(x - s.x, y - s.y) - s.r);
+    case 'ring': {
+      const d = Math.hypot(x - s.x, y - s.y);
+      return Math.max(0, d - s.rOuter, s.rInner - d);
+    }
+    case 'capsule':
+      return Math.max(0, fromStretch(x, y, s.x0, s.y0, s.x1, s.y1) - s.r);
+    case 'box': {
+      const len = Math.hypot(s.hx, s.hy);
+      if (len <= 0) return Math.hypot(x - s.x, y - s.y);
+      const along = ((x - s.x) * s.hx + (y - s.y) * s.hy) / len;
+      const across = ((x - s.x) * -s.hy + (y - s.y) * s.hx) / len;
+      return Math.hypot(Math.max(0, Math.abs(along) - len), Math.max(0, Math.abs(across) - s.w));
+    }
+    case 'sector': {
+      const d = Math.hypot(x - s.x, y - s.y);
+      if (s.halfAngle >= Math.PI) return Math.max(0, d - s.rOuter, s.rInner - d);
+      if (holds(s, x, y)) return 0;
+      // Between its two straight sides the nearest of it is on an arc; else on a straight side.
+      if (d > 0 && Math.abs(turnFrom(s.dir, Math.atan2(y - s.y, x - s.x))) <= s.halfAngle) return Math.max(d - s.rOuter, s.rInner - d);
+      return Math.min(...[s.dir - s.halfAngle, s.dir + s.halfAngle].map((a) => fromStretch(x, y, s.x + s.rInner * Math.cos(a), s.y + s.rInner * Math.sin(a), s.x + s.rOuter * Math.cos(a), s.y + s.rOuter * Math.sin(a))));
+    }
+  }
 }
 
 /** A whole turn, for a test of the sector. */

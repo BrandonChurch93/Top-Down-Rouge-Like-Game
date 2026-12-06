@@ -32,8 +32,8 @@ describe("Castellan Vane, the four single keys whose helm stands over the guard'
     expect([...say.single].sort()).toEqual(over.sort());
   });
 
-  it('names each single key under a card whose keys begin as it does', () => {
-    for (const key of say.single) {
+  it('names each single key, and each key cut by its body, under a card whose keys begin as it does', () => {
+    for (const key of [...say.single, ...(say.body ?? [])]) {
       const clip = say.clips.find((c: any) => c.keys.includes(key));
       expect(clip, key).toBeDefined();
       expect(key.startsWith(clip.card), key).toBe(true);
@@ -53,18 +53,26 @@ describe("Castellan Vane, the four single keys whose helm stands over the guard'
           const s = stills.find((x: any) => x.key === key);
           expect(s, `${name} ${key}`).toBeDefined();
           expect(s.cellMeetsTheWindowsEdge, `${name} ${key}`).toBe(false);
-          expect(s.helmOverTheGuard, `${name} ${key}`).toBe(record.helmOverTheGuard[key]);
+          if (say.single.includes(key)) expect(s.helmOverTheGuard, `${name} ${key}`).toBe(record.helmOverTheGuard[key]);
+          else expect(s.bodyOverTheGuard, `${name} ${key}`).toBe(record.bodyOverTheGuard[key]);
         }
       }
     }
   });
 
   // THE CUT (the lead's rulings of Dec 6, 2026, 3:17 AM MT): the sheets are made anew after it, and say so
-  it('says of each single key the cut keys.json holds for it, and names the hand-in its bare rows set beside it', () => {
+  // THE PIKES' TELL 2 (my pick in the T51 hand-in; the lead, Dec 6, 2026, 4:23 AM MT: "yes, cut by code by its body's factor
+  // in T52"): a key cut by its body's factor is stilled and said as the single keys are
+  it('says of each single key, and of each key cut by its body, the cut keys.json holds for it, and names the hand-in its bare rows set beside it', () => {
     const spec = read('keys.json');
+    const named: string[] = [...say.single, ...(say.body ?? [])];
+    expect((say.body ?? []).length).toBeGreaterThan(0);
     const cut: Record<string, number> = {};
-    for (const row of Object.values(spec.headOver) as any[]) for (const [k, v] of Object.entries(row.keys ?? {})) if (say.single.includes(k)) cut[k] = v as number;
-    expect(Object.keys(cut).sort()).toEqual([...say.single].sort());
+    for (const row of Object.values(spec.headOver) as any[]) for (const [k, v] of Object.entries(row.keys ?? {})) if (named.includes(k)) cut[k] = v as number;
+    expect(Object.keys(cut).sort()).toEqual([...named].sort());
+    expect([...(record.body ?? [])].sort()).toEqual([...say.body].sort());
+    const table = read('proof', 'body-table.json');
+    for (const k of say.body) expect(record.bodyOverTheGuard?.[k], k).toBe(table.rows.find((r: any) => r.key === k).bodyOverTheGuard);
     expect(record.cutBy).toEqual(cut);
     expect(record.was).toMatch(/^[0-9a-f]{40}$/);
     for (const name of WINDOWS) for (const s of record.windows[name].stills) expect(s.cutBy, `${name} ${s.key}`).toBe(cut[s.key]);

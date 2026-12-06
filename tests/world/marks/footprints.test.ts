@@ -6,8 +6,8 @@
 // data is held against it, so that a footprint of a shape the painter has no answer for is met here first.
 import { describe, expect, it, vi } from 'vitest';
 import { attackCards, type AttackMark, type AttackMarkShape } from '../../../src/data/index';
-import { NEUTRAL_WORDS, ROUND_SHAPE, shapesOf, squareEnded } from '../../../src/world/marks/paint';
-import { CHEVRON, FUSE, PATCH } from '../../../src/world/marks/numbers';
+import { NEUTRAL_WORDS, ROUND_SHAPE, patchWord, shapesOf, squareEnded } from '../../../src/world/marks/paint';
+import { CHEVRON, FUSE, PATCH, SWEEP, TEETH } from '../../../src/world/marks/numbers';
 import type { MarkKind } from '../../../src/world/marks/seam';
 import { READ_LIMIT_MS } from './limits';
 
@@ -26,11 +26,29 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS });
 // Hazard.mark chevrons") stands here the same way, ahead of the contract on a base that has it not yet.
 // RED FIRST, 9:13 PM MT, with the row alone: 1 failed of 5 ("the kind chevrons: expected [] to have a length
 // of 1"): the word is a dress word (below), and stood in no list of them.
+// `sweep` and `sweep.against` (the contract builder's mail of Dec 6, 2026, 4:14 AM MT: the two words right
+// behind `cone` in DANGER_MARK_KINDS on his tree for round T52; the lead's ruling of 3:15 AM MT, point 3: "the
+// cone's item carries the mark word and the rules write it from the turn they hold") stand here the same way.
+// RED FIRST, 4:15 AM MT, with the row alone: 1 failed of 6 ("the kind sweep: expected [] to have a length of 1").
+// `teeth` (the contract builder's mail of Dec 6, 2026, 5:30 AM MT: the word right behind `stampede` in
+// DANGER_MARK_KINDS on agent/contract-t52 47411030, for round T52; the lead's ruling of 5:23 AM MT: "THE WORD
+// teeth IS WIRED, T52: the contract builder names the word and its place on a lane's telling; the lords
+// builder writes it for Castellan Vane's Pike Wall alone") stands here the same way. RED FIRST, 5:35 AM MT, on
+// the merge of the contract's tree, with the row alone: 1 failed of 7 ("the kind teeth: expected [] to have a
+// length of 1").
+// `patch.cross` (the contract builder's mail of Dec 6, 2026, 7:43 AM MT: the word behind `fuse` in
+// DANGER_MARK_KINDS on agent/contract-t52 2d41bd8e, for round T52; the lead's ruling of 7:41 AM MT as he
+// mailed it: the Hex-Cross Root Glyph's own word, of the patch's family) stands here the same way.
+// RED FIRST, 7:49 AM MT, with the row alone (456dd4a3): 1 failed of 7 ("the kind patch.cross: expected [] to
+// have a length of 1").
 const KINDS: Record<MarkKind, true> & Record<string, true> = {
   none: true, cone: true, lane: true, ring: true, boltLine: true, fissure: true, clamp: true, stampede: true,
   spark: true, aura: true, spot: true, bracket: true,
   patch: true, fuse: true,
   chevrons: true,
+  sweep: true, 'sweep.against': true,
+  teeth: true,
+  'patch.cross': true,
 };
 /** The neutral families: no footprint of the data's attack cards words them; the looks answer for them. */
 const neutralWord = (k: string): boolean => (NEUTRAL_WORDS as readonly string[]).includes(k);
@@ -41,13 +59,27 @@ const neutralWord = (k: string): boolean => (NEUTRAL_WORDS as readonly string[])
  * either word, so neither has a shape here and neither is a lane with ends. One dresses a LANE: `chevrons`,
  * a Charge lane whose tell wears way A's travelling chevrons (game-plan/ENEMIES-behaviours.md l.48, l.131).
  * The cards word the Charge lane under it; no term holds the word; and a lane that carries it keeps the
- * Charge lane's square ends (the last test). THE PAINTER'S OWN WORDS (numbers.ts, PATCH.word,
+ * Charge lane's square ends (the test after the last). Two dress a CONE: `sweep` and `sweep.against`, a cone whose blade crosses
+ * it, with the state's growing angle or against it (game-plan/ENEMIES-lords.md l.64, l.108): its tell wears
+ * the swept edge in the crescent's place (sweep.ts). The cards word the cone under them; no term holds
+ * either; and a cone that carries one is read as the cone is (the test before the last). One dresses a
+ * STAMPEDE lane: `teeth`, Castellan Vane's Pike Wall, whose tell wears teeth behind its fill
+ * (game-plan/ENEMIES-lords.md l.86; teeth.ts). The card words the Stampede lane under it; no term holds the
+ * word; and a lane that carries it keeps the Stampede lane's ends (the last test). THE PAINTER'S OWN WORDS (numbers.ts, PATCH.word,
  * FUSE.word and CHEVRON.word; tied Dec 5, 2026, 8:48 AM MT, for T48, where the two words become the contract's and the scene
  * hands them): the list is read from the painter, and KINDS above still types the two as the maker writes
  * them, so a painter that listens for another word than the maker's is red here ("the painter listens for
  * the maker's two words").
  */
-const DRESS_WORDS: readonly string[] = [PATCH.word, FUSE.word, CHEVRON.word];
+/** The words the painter listens for by name, read from the painter (numbers.ts). */
+const PAINTED_DRESS: readonly string[] = [PATCH.word, FUSE.word, CHEVRON.word, SWEEP.word, `${SWEEP.word}.${SWEEP.asAgainst}`, TEETH.word];
+/**
+ * The word of the patch's family that dresses a round mark, as the maker writes it (src/sim/contract/types.ts,
+ * DANGER_MARK_KINDS, from T52): `patch.cross`, the Hex-Cross Root Glyph. The cards word the ring under it; no
+ * term holds the word; the painter asks the family and no pointed word by name (paint.ts, patchWord).
+ */
+const PATCH_DRESS: readonly string[] = ['patch.cross'];
+const DRESS_WORDS: readonly string[] = [...PAINTED_DRESS, ...PATCH_DRESS];
 const dressWord = (k: string): boolean => DRESS_WORDS.includes(k);
 const kinds = Object.keys(KINDS) as MarkKind[];
 
@@ -76,10 +108,10 @@ describe('the ends of a lane against the footprints of the data', () => {
     for (const w of NEUTRAL_WORDS) expect(kinds as string[], `the neutral family ${w}`).toContain(w);
   });
 
-  it('the painter listens for the maker\'s words: PATCH.word is `patch`, FUSE.word is `fuse`, CHEVRON.word is `chevrons`, three words and no two alike', () => {
+  it('the painter listens for the maker\'s words: PATCH.word is `patch`, FUSE.word is `fuse`, CHEVRON.word is `chevrons`, SWEEP.word is `sweep` and with SWEEP.asAgainst `sweep.against`, TEETH.word is `teeth`, six words and no two alike', () => {
     // The words as the maker of a hazard writes them (KINDS, typed above from the contract builder's mails).
-    const MAKERS: Record<string, true> = { patch: true, fuse: true, chevrons: true };
-    expect([...DRESS_WORDS].sort()).toEqual(Object.keys(MAKERS).sort());
+    const MAKERS: Record<string, true> = { patch: true, fuse: true, chevrons: true, sweep: true, 'sweep.against': true, teeth: true };
+    expect([...PAINTED_DRESS].sort()).toEqual(Object.keys(MAKERS).sort());
     expect(new Set(DRESS_WORDS).size).toBe(DRESS_WORDS.length);
     for (const w of DRESS_WORDS) expect(KINDS[w], `the word ${w}`).toBe(true);
   });
@@ -112,5 +144,33 @@ describe('the ends of a lane against the footprints of the data', () => {
     expect(ENDS.lane).toBe('square');
     expect(squareEnded('lane')).toBe(true);
     expect(squareEnded(CHEVRON.word)).toBe(squareEnded('lane'));
+  });
+
+  it('a cone that carries `sweep` or `sweep.against` is read as the kind `cone` is: a shape with no ends, and no round one', () => {
+    // The word takes the place of `cone` in Hazard.mark.kind: were it read as a round-ended line, a painter
+    // that asks the ends of a row's mark would change the footprint with the dress.
+    expect(shapesOf('cone')).toEqual(['cone']);
+    expect(ENDS.cone).toBe('none');
+    for (const w of [SWEEP.word, `${SWEEP.word}.${SWEEP.asAgainst}`]) expect(squareEnded(w), `the word ${w}`).toBe(squareEnded('cone'));
+  });
+
+  it('a round mark that carries `patch.cross` is of the patch\'s family and is read as `patch` is: no lane, no ends', () => {
+    for (const w of PATCH_DRESS) {
+      expect(KINDS[w], `the word ${w}`).toBe(true);
+      expect(patchWord(w), `the word ${w}`).toBe(true);
+      expect(squareEnded(w), `the word ${w}`).toBe(squareEnded(PATCH.word));
+      expect(shapesOf(w as MarkKind), `the word ${w}`).toEqual(shapesOf(PATCH.word as MarkKind));
+    }
+    expect(patchWord(PATCH.word)).toBe(true);
+    for (const w of [SWEEP.word, `${SWEEP.word}.${SWEEP.asAgainst}`, TEETH.word, FUSE.word, CHEVRON.word, 'none']) expect(patchWord(w), `the word ${w}`).toBe(false);
+  });
+
+  it('a lane that carries `teeth` keeps the Stampede lane\'s ends: square, as the kind `stampede` is painted', () => {
+    // The word takes the place of `stampede` in Hazard.mark.kind on the Pike Wall's two rows: were its ends
+    // another's, the footprint would change with the dress.
+    expect(shapesOf('stampede')).toEqual(['lane']);
+    expect(ENDS.lane).toBe('square');
+    expect(squareEnded('stampede')).toBe(true);
+    expect(squareEnded(TEETH.word)).toBe(squareEnded('stampede'));
   });
 });
