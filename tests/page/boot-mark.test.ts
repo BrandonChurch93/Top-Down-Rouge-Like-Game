@@ -41,16 +41,28 @@
 // apps builder's bar stands ONE bar's height under RIDE's foot in each of the four windows, so the one look
 // is one bar's height, and no number is typed). To undo: the last rule of `#boot svg` in index.html.
 //
+// THE BAR MOVES BY BYTES (the lead's rulings of Dec 6, 2026, 5:18 and 6:26 AM MT: "the count is not typed; the
+// page takes it from its own list"; "each file's size from the list made at the build; fill = bytes come /
+// bytes of the list; a file in transit counted by what has come where the page can read it", "above 0 from
+// the first file"). MEASURED before it (the lead's boot check on trial/t51c ebe45feb, 1,000,000 bytes a second):
+// the fill stood at 24.4% at 2 s and at 35.6% at 6 s, 16 files of 45 come, while the Title stood after 12.6 to
+// 15.7 s: a file counted one whatever its size. The list is made by pipeline/art/boot-list.mjs inside the build
+// (the page's own bytes; the bytes of every script the entry's lines load, by the bundle's own graph and in its
+// order; the face of the words, which every first screen waits for) and typed into the mark (`data-list`). A
+// file the list does not name is counted when it has come, by its own bytes, into both sums. The fill never
+// runs backwards. No script in transit can be read by a page: nothing of a file is counted before it has come.
+//
 // What a browser alone can say (a still on a held line is not one colour before the Title stands; the mark is
 // gone at the step the Title stands; the share it shows) is tests/page/boot-mark-check.mjs, run on the build.
 import { execFile } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../tools/lib/png.mjs';
-import { bootShare, watchBoot } from '../../src/app/boot-mark';
-import type { BootPage } from '../../src/app/boot-mark';
+import { firstOf, listInto, LIST_WORD } from '../../pipeline/art/boot-list.mjs';
+import { BOOT_BYTES, BOOT_SAID, BOOT_WHOLE, bootShare, listOf, watchBoot } from '../../src/app/boot-mark';
+import type { BootFile, BootPage } from '../../src/app/boot-mark';
 import { rampRows } from '../../src/ui/kit-register';
 import type { Ramp } from '../../src/ui/kit-register';
 import { FAMILIES } from '../../src/ui/window-rule';
@@ -79,6 +91,8 @@ const GOLD = 'boot-gold';
 const BUILT = join(ROOT, 'out', 'work', 'page-boot-mark', String(process.pid));
 
 const text = (...rel: string[]): string => readFileSync(join(ROOT, ...rel), 'utf8');
+/** How many files lie directly in a folder. */
+const readdirCount = (dir: string): number => readdirSync(dir).length;
 const json = <T>(...rel: string[]): T => JSON.parse(text(...rel)) as T;
 
 interface Shape { pt: [number, number]; touch: boolean; sizes: { slider: { groove: number } } }
@@ -240,60 +254,108 @@ describe('the boot mark: the page is not one colour while its files come', () =>
 });
 
 describe('the boot mark fills as the files come and goes when the page stands', () => {
-  /** A page's double: the mark's fill, the files the page says it loads first, and the browser's telling of each file come. */
-  function double(files: string | null): { page: BootPage; tell(n: number): void; widths: string[]; gone(): boolean; said(): string | undefined; stopped(): boolean } {
+  /** A page's double: the mark's fill, the list the page carries, and the browser's telling of each file come. */
+  function double(list: string | null): { page: BootPage; tell(...files: BootFile[]): void; widths: string[]; gone(): boolean; said(): Record<string, string>; stopped(): boolean } {
     const widths: string[] = [];
     let gone = false;
     let stopped = false;
-    let said: string | undefined;
-    let told: ((n: number) => void) | null = null;
+    const said: Record<string, string> = {};
+    let told: ((files: readonly BootFile[]) => void) | null = null;
     const page: BootPage = {
-      mark: { files, fill: (share) => { widths.push(share); }, remove: () => { gone = true; } },
+      mark: { list, fill: (share) => { widths.push(share); }, remove: () => { gone = true; } },
       watch: (each) => { told = each; return () => { stopped = true; told = null; }; },
-      say: (come) => { said = come; },
+      say: (word, value) => { said[word] = value; },
     };
-    return { page, tell: (n) => told?.(n), widths, gone: () => gone, said: () => said, stopped: () => stopped };
+    return { page, tell: (...files) => told?.(files), widths, gone: () => gone, said: () => said, stopped: () => stopped };
   }
+  /** A made-up list: a page of 100 bytes and three files, one of them most of the load. */
+  const LIST = JSON.stringify({ page: 100, first: { 'a.js': 100, 'big.js': 700, 'c.js': 100 } });
+  const pct = (come: number, whole: number): string => `${bootShare(come, whole) * 100}%`;
 
-  it('the share is the files come of the files the page loads first: whole files, never over the whole, never smaller', () => {
+  it('the share is the bytes come of the bytes of the list: never over the whole, never under nothing', () => {
     expect(bootShare(0, 8)).toBe(0);
     expect(bootShare(2, 8)).toBe(2 / 8);
     expect(bootShare(8, 8)).toBe(1);
     expect(bootShare(11, 8)).toBe(1);
-    // a page that does not say how many: nothing is claimed
+    // a page that does not say how much: nothing is claimed
     for (const none of [0, -3, Number.NaN, Number.POSITIVE_INFINITY]) expect(bootShare(5, none)).toBe(0);
     for (const none of [-1, Number.NaN]) expect(bootShare(none, 8)).toBe(0);
   });
 
-  it('each file the browser tells of moves the fill; at the page\'s standing the mark is gone and the count is said', () => {
-    const d = double('4');
+  it('the list is read as the build typed it, and a word that is no list is no list', () => {
+    expect(listOf(LIST)).toEqual({ page: 100, first: { 'a.js': 100, 'big.js': 700, 'c.js': 100 } });
+    for (const none of [null, '', '45', '{}', '{"page":0,"first":{}}', '{"page":10}', '{"page":10,"first":{"a.js":-1}}', '{"page":10,"first":{"a.js":"3"}}', '{"page":10,"first":[]}', 'not a list']) expect(listOf(none), String(none)).toBeNull();
+  });
+
+  it('the fill is above nothing from the first file, the page itself, and each file moves it by its own bytes', () => {
+    const d = double(LIST);
     const boot = watchBoot(d.page);
-    expect(d.widths).toEqual([]);
-    d.tell(1);
-    d.tell(2);
-    expect(d.widths).toEqual(['25%', '75%']);
-    d.tell(3);
+    // the page has come when its script runs: its bytes of the whole, before any file is told
+    expect(d.widths).toEqual([pct(100, 1000)]);
+    // a small file and the large one do not move the fill alike: by count each was a third
+    d.tell({ address: 'a.js', bytes: 100 });
+    expect(d.widths.at(-1)).toBe(pct(200, 1000));
+    d.tell({ address: 'big.js', bytes: 700 });
+    expect(d.widths.at(-1)).toBe(pct(900, 1000));
+    d.tell({ address: 'c.js', bytes: 100 });
     expect(d.widths.at(-1)).toBe('100%');
     expect(d.gone()).toBe(false);
     boot.stood();
     expect(d.gone()).toBe(true);
     expect(d.stopped()).toBe(true);
-    expect(d.said()).toBe('6');
+    expect(d.said()).toEqual({ [BOOT_SAID]: '3', [BOOT_WHOLE]: '3', [BOOT_BYTES]: '1000/1000' });
     // told again, and a file after it: nothing more
+    const n = d.widths.length;
     boot.stood();
-    d.tell(1);
-    expect(d.widths.length).toBe(3);
+    d.tell({ address: 'late.js', bytes: 5 });
+    expect(d.widths.length).toBe(n);
   });
 
-  it('a page with no mark, and a page that says no count, is left as it is and never throws', () => {
+  it('a listed file is counted by the list\'s bytes whatever the line says of it, and once however often it is told', () => {
+    const d = double(LIST);
+    watchBoot(d.page);
+    // a host that packs its answers tells fewer bytes on the line: the list's size is the file's
+    d.tell({ address: 'big.js', bytes: 90 }, { address: 'big.js', bytes: 90 });
+    expect(d.widths.at(-1)).toBe(pct(800, 1000));
+    d.tell({ address: 'big.js', bytes: 700 });
+    expect(d.widths.at(-1)).toBe(pct(800, 1000));
+  });
+
+  it('a file the list does not name is counted when it has come, into both sums, and the fill never runs backwards', () => {
+    const d = double(LIST);
+    const boot = watchBoot(d.page);
+    d.tell({ address: 'a.js', bytes: 100 }, { address: 'big.js', bytes: 700 });
+    expect(d.widths.at(-1)).toBe(pct(900, 1000));
+    // 100 bytes more come of 100 more to come: 1000 of 1100, over 900 of 1000
+    d.tell({ address: 'picture.webp', bytes: 100 });
+    expect(d.widths.at(-1)).toBe(pct(1000, 1100));
+    // a large unlisted file after a small listed share: the share by the sums alone would fall; the fill stays
+    const e = double(JSON.stringify({ page: 100, first: { 'a.js': 100 } }));
+    watchBoot(e.page);
+    expect(e.widths).toEqual([pct(100, 200)]);
+    e.tell({ address: 'x.webp', bytes: 0 });
+    e.tell({ address: 'a.js', bytes: 100 }, { address: 'y.webp', bytes: 300 });
+    const shares = e.widths.map((w) => Number.parseFloat(w));
+    for (let i = 1; i < shares.length; i += 1) expect(shares[i]!).toBeGreaterThanOrEqual(shares[i - 1]!);
+    expect(e.widths.at(-1)).toBe('100%');
+    // the bar's whole is the list's files and every other that came; a listed file that never came is said
+    boot.stood();
+    expect(d.said()).toEqual({ [BOOT_SAID]: '3', [BOOT_WHOLE]: '4', [BOOT_BYTES]: '1000/1100' });
+  });
+
+  it('a page with no mark, and a page that carries no list, is left as it is and never throws', () => {
     const bare: BootPage = { mark: null, watch: () => () => undefined, say: () => undefined };
     expect(() => watchBoot(bare).stood()).not.toThrow();
-    const d = double(null);
-    const boot = watchBoot(d.page);
-    d.tell(5);
-    expect(d.widths).toEqual(['0%']);
-    boot.stood();
-    expect(d.gone()).toBe(true);
+    for (const none of [null, '', '45']) {
+      const d = double(none);
+      const boot = watchBoot(d.page);
+      d.tell({ address: 'a.js', bytes: 5 });
+      // no share is claimed that is not known: the fill is never moved
+      expect(d.widths).toEqual([]);
+      boot.stood();
+      expect(d.gone()).toBe(true);
+      expect(d.said()[BOOT_SAID]).toBe('1');
+    }
     expect(() => watchBoot(null).stood()).not.toThrow();
   });
 
@@ -303,9 +365,51 @@ describe('the boot mark fills as the files come and goes when the page stands', 
     expect(starts, `${MAIN} starts the watch`).toBeGreaterThan(-1);
     expect(starts).toBeLessThan(main.indexOf('startGame(canvas, address, ask)'));
     expect(main).toMatch(/ready\.then\(boot\.stood, boot\.stood\)/);
-    // the mark's count is the page's own word, read by the entry: no count is typed in the code
-    expect(text(PAGE)).toMatch(new RegExp(`<div id="${MARK}"[^>]* data-files="\\d+"`));
+    // the list is the build's: the page as it is typed carries the word empty, and no count is typed anywhere
+    const mark = markOf(text(PAGE))!;
+    expect(mark).toMatch(new RegExp(`^<div id="${MARK}"[^>]* ${LIST_WORD}=""`));
+    expect(mark).not.toMatch(/data-files/);
+    expect(text('src', 'app', 'boot-mark.ts')).not.toMatch(/data-files/);
   }, READ_MS);
+});
+
+describe('the list made at the build', () => {
+  /** A made-up bundle: an entry over two chunks, one of them shared; a chunk the entry asks for later, over a chunk of its own; one nobody of the entry's lines asks for. */
+  const chunk = (fileName: string, code: string, imports: string[] = [], dynamicImports: string[] = []): { type: 'chunk'; fileName: string; code: string; imports: string[]; dynamicImports: string[] } => ({ type: 'chunk', fileName, code, imports, dynamicImports });
+  const BUNDLE = {
+    'assets/entry.js': chunk('assets/entry.js', 'e'.repeat(40), ['assets/shared.js', 'assets/leaf.js'], ['assets/game.js']),
+    'assets/shared.js': chunk('assets/shared.js', 's'.repeat(30), ['assets/leaf.js']),
+    'assets/leaf.js': chunk('assets/leaf.js', 'l'.repeat(7)),
+    'assets/game.js': chunk('assets/game.js', 'g'.repeat(900), ['assets/data.js', 'assets/shared.js'], ['assets/layout.js']),
+    'assets/data.js': chunk('assets/data.js', '\u00e9'.repeat(100)),
+    'assets/layout.js': chunk('assets/layout.js', 'x'.repeat(50)),
+    'index.html': { type: 'asset' as const, fileName: 'index.html', source: '<html>' },
+  };
+
+  it('names every script the entry\'s lines load, each after the ones it imports, with its bytes; nothing a later screen asks for', () => {
+    const first = firstOf(BUNDLE['assets/entry.js'], BUNDLE);
+    // the order is the bundle's own: a file's imports before the file; the entry's, then what it asks for later
+    expect(Object.keys(first)).toEqual(['assets/leaf.js', 'assets/shared.js', 'assets/entry.js', 'assets/data.js', 'assets/game.js']);
+    // bytes as the file lies on the line, not letters
+    expect(first).toEqual({ 'assets/leaf.js': 7, 'assets/shared.js': 30, 'assets/entry.js': 40, 'assets/data.js': 200, 'assets/game.js': 900 });
+    expect(() => firstOf(chunk('assets/entry.js', 'e', ['assets/gone.js']), BUNDLE)).toThrow(/assets\/gone\.js/);
+  });
+
+  it('types the list into the mark with the page\'s own bytes, and the fill begins at the page\'s share', () => {
+    const typed = `<body><div id="${MARK}" aria-hidden="true" ${LIST_WORD}=""><svg></svg><div><i></i></div></div><script type="module" src="./assets/entry.js"></script></body>`;
+    const first = { 'assets/entry.js': 40, "it's & more.js": 60 };
+    const made = listInto(typed, first);
+    const word = new RegExp(` ${LIST_WORD}='([^']*)'`).exec(made)?.[1];
+    expect(word, 'the list is typed into the mark').toBeDefined();
+    const list = listOf(word!.replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
+    expect(list).toEqual({ page: Buffer.byteLength(made), first });
+    expect(made).toContain(`<i style="width:${bootShare(list!.page, list!.page + 100) * 100}%"></i>`);
+    // nothing else of the page is touched
+    expect(made.replace(/ data-list='[^']*'/, ` ${LIST_WORD}=""`).replace(/<i style="[^"]*">/, '<i>')).toBe(typed);
+    // a page with no mark to type it into stops the build; a list with no file too
+    expect(() => listInto('<body></body>', first)).toThrow();
+    expect(() => listInto(typed, {})).toThrow();
+  });
 });
 
 describe('the built page', () => {
@@ -327,7 +431,10 @@ describe('the built page', () => {
   it('holds the mark, drawn before any script comes: its styles lie in the page and every script of the page is a module', () => {
     const typed = markOf(text(PAGE));
     expect(typed).not.toBeNull();
-    expect(markOf(page), 'the build keeps the mark as it is typed').toBe(typed);
+    // the build keeps the mark as it is typed, but for the list it types in and the width the fill begins at
+    const built = markOf(page);
+    expect(built).not.toBeNull();
+    expect(built!.replace(new RegExp(` ${LIST_WORD}='[^']*'`), ` ${LIST_WORD}=""`).replace(/<i style="[^"]*">/, '<i>')).toBe(typed);
     // the mark's styles came with the page itself: no sheet of styles is asked for
     expect(page).not.toMatch(/<link\b[^>]*rel="stylesheet"/i);
     expect(styles(page)).toMatch(new RegExp(`#${MARK}\\b`));
@@ -337,5 +444,31 @@ describe('the built page', () => {
     const scripts = [...page.matchAll(/<script\b[^>]*>/gi)].map((m) => m[0]);
     expect(scripts.length).toBeGreaterThan(0);
     for (const s of scripts) expect(s).toMatch(/type="module"/);
+  }, READ_MS);
+
+  it('carries the list made at the build: the page\'s own bytes, and each first file by the bytes it has in the build', () => {
+    const word = new RegExp(`<div id="${MARK}"[^>]* ${LIST_WORD}='([^']*)'`).exec(page)?.[1];
+    expect(word, 'the built page carries the list').toBeDefined();
+    const list = listOf(word!.replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
+    expect(list).not.toBeNull();
+    expect(list!.page).toBe(statSync(join(BUILT, PAGE)).size);
+    const names = Object.keys(list!.first);
+    for (const name of names) {
+      expect(existsSync(join(BUILT, name)), `${name} is a file of the build`).toBe(true);
+      expect(list!.first[name], name).toBe(statSync(join(BUILT, name)).size);
+    }
+    // every script the page itself names is in it: the entry and each it asks the browser to bring with it
+    const own = [...page.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="\.\/([^"]+\.js)"/gi)].map((m) => m[1]!);
+    expect(own.length).toBeGreaterThan(0);
+    for (const name of own) expect(names, `the list names ${name}`).toContain(name);
+    // the face of the words, which every first screen waits for (src/ui/paint.ts, the kit's `take`): the register's own file
+    const face = (json<{ fonts: { display: { file: string } } }>('public', 'assets', 'ui', 'kit', 'register.json')).fonts.display.file;
+    expect(names.filter((n) => n.endsWith(face))).toHaveLength(1);
+    // a layout is asked for by the screen that needs it, not by the entry's lines: none is in the first list
+    expect(names.length).toBeLessThan(readdirCount(join(BUILT, 'assets')));
+    // the fill begins at the page's own share of the list's bytes: above nothing before any script has come
+    const whole = list!.page + names.reduce((n, name) => n + list!.first[name]!, 0);
+    expect(page).toContain(`<i style="width:${bootShare(list!.page, whole) * 100}%"></i>`);
+    expect(bootShare(list!.page, whole)).toBeGreaterThan(0);
   }, READ_MS);
 });
