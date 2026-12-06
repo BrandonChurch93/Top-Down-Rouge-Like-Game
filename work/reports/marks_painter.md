@@ -4,6 +4,67 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 37 HAND-IN: THE QUIET MARK, the facing blade's painter on the data's eleven names (Dec 5, 2026, 10:55 PM MT)
+
+The lead, 10:01 PM MT: "THE QUIET MARK IS BUILT ... A THE BLADE, one slim sliver on the way he rides, CLEAR OF HIS
+PICTURE, in the tone of his contact shadow ..., still, no pulse, under every body and every danger mark, drawn by
+code. BUILD IT AS A PIECE OF THE GAME ... HAND-IN FOR T50 if it stands by the cut (tsc 0, your marks list, build 0;
+the whole npm test is the trials)". The lead, 10:44 PM MT: "YOUR HAND-IN FOR T50: name ONE sha once tsc is green on
+that data (the facing line 21eecec2 or what you say), holding MARKS 32." The data's builder, 10:53 PM MT: "DV70
+846db94d9c54cfe5725b3962e79ff6c6335fc046 on origin agent/data-views ... holds DV69 ... and addendum 036 ... with its
+eleven settings".
+
+THE HAND-IN IS ONE SHA: the head of agent/world-marks-facing that holds this report. It is a child of
+62bc24f4844c985969b425cab6b50f34b4a43225, THE MERGE of 21eecec27dac7c3dc4d9c073e0beab5e5f9164b1 (the facing line:
+MARKS 32 09a45a20, checked by git merge-base --is-ancestor, with the painter and its red tests) with DV70 846db94d
+(fetched right before the merge; automatic, no conflict; nothing of src/world/marks/ or tests/world/marks/ changed by
+it). DV70 brings main 054cb0ea (T49s landed), addenda 035 and 036 and the data made anew. The head differs from
+62bc24f4 by this report file alone. NOT in it: the scene's laying of the item (agent/scene-cap, its builder's); with
+the scene's switch absent the row is registered and nothing asks it.
+
+WHAT IT HOLDS (src/world/marks/, tests/world/marks/, nothing else of mine):
+- src/world/marks/facing.ts: the painter of the scene's item (kind warning, look facing). Two of the seam's `tri`,
+  the pale hair and the dark core over it, foot toward him, point along the item's angle. bladeFoot: the foot lies
+  facing_blade_clear_gap_L outside the oval about his picture (middle facing_blade_clear_up_L over his place, halves
+  facing_blade_clear_half_w_L and facing_blade_clear_half_h_L) and never nearer than facing_blade_near_L. No clock,
+  nothing kept: still, and the turn whole in the same picture. An item listed a second time as a pale line lays
+  nothing. The eleven names and contact_shadow_rgb are read by name; no number of the game is typed.
+- src/world/marks/index.ts: the row [warning, facing] under the guard (a throw stops no picture).
+- tests/world/marks/facing-blade.test.ts (15 tests, red first on 21eecec2's line: 5 red on the names, tsc 22 errors,
+  all the eleven names not in SettingName) and tests/world/marks/marks.test.ts (the row asked by its own look, the
+  scene's switch on or off).
+
+MEASURED on 62bc24f4, each alone on this machine, nothing beside it, niced (nice -n 15), gc off:
+- tsc (npx tsc --noEmit -p .), 10:53 PM MT: exit 0, no line printed (21eecec2 alone: exit 1, 22 errors).
+- the marks list (npx vitest run tests/world/marks tests/scenes/level/standins.test.ts
+  tests/sim/cards/outside-rides.test.ts), 10:53 to 10:54 PM MT, 63 s: 59 files passed of 59; 1,611 tests passed,
+  0 failed, 0 skipped. facing-blade.test.ts 15 passed.
+- npm run build, 10:54 PM MT: exit 0 (dist/ 3,727 files, 130.76 MiB; 0 paths not relative; 0 outside addresses).
+- git status clean after each. Disk 2.9 GB free (df); no new tree, clone or node_modules was made.
+NOT RUN: the whole npm test (the lead's row: "the whole npm test is the trials"); no browser, no still and no sheet
+on this sha (the sheet of the built mark is made on the union with the scene's laying, and the stills owed on the
+trial's head after the cut); no ride, no real phone.
+
+READ against addendum 036 (kit/addenda/036-forward-weapons-strike-the-way-he-rides.md at DV70): l.11 to l.21 the
+eleven names and values, l.23 what each is (the oval, the foot, the core's tone, the hair): as facing.ts reads them.
+Rule 7 (l.43): foot toward him, point along the way, clear of his picture on every way, farther riding up than down,
+by code, still: held by facing-blade.test.ts l.136, l.158, l.175, l.191, l.196. "no setting of Reduce Motion,
+Flashing or Effect brightness changes it": the painter reads none of them (STATED by reading; whether the scene's
+canvas dims it under Effect brightness is the scene's and UNKNOWN to me). Rule 8 (l.44): the item, the order, the
+switch and the bar's rule are the scene's; the painter draws at the item's place along its angle. Rule 9 (l.45): the
+hair at its start values.
+
+PICK 73 (the facing blade; each the look's own, no number of the game):
+- the shape is the seam's `tri`, a leaf with its broad end the foot (kit/addenda/036 l.43: "a slim sliver lying on
+  the ground, its foot toward him and its point along the way forward");
+- the hair is the same leaf grown by FACING.hairLong 4 and FACING.hairWide 2.6 widths of facing_blade_hair_L, so it
+  shows about as wide along the slanting sides as at the foot (036 l.23: "About the core lies one pale hair,
+  facing_blade_hair_L wide"; the two shares are typed in facing.ts l.24 and are the lead's to say no to);
+- a way that misses the oval (numbers no sheet has shown) takes the least reach facing_blade_near_L (036 l.23:
+  "never nearer his place than facing_blade_near_L");
+- a second listing as a pale line lays nothing (kit/addenda/029; 036 l.44: "under every danger mark, every body").
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3.
 ## MARKS 36 (SHEETS): the Bolt's track by hand beside the Bolt lines as built, on an elite Skirmisher's Fan Shot (Dec 5, 2026, 10:50 PM MT)
 
 The lead, 1:19 PM MT: "the Bolts track red first, a sheet to me first"; 5:23 PM MT: PICK 67 unruled until its
