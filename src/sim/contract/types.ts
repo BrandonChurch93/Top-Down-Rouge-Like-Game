@@ -1023,8 +1023,33 @@ export type HazardShape = AnyShape | HoledShape;
  *    no reader of src reads a word's place, and three tests read 'chevrons' at the end.
  * Nobody writes them in this cut: the maker writes them in his own rev (src/sim/boss/lords/cards.ts,
  * fanCard), and the hash moves with it there.
+ * T52, the teeth (the lead's row of Dec 6, 2026, 5:23 AM MT, ruled on the marks' painter's sheets, MARKS
+ * 47b: "a lane hazard may say that teeth stand in it while its tell runs"; the painter's line of 5:24 AM
+ * MT):
+ *  - 'teeth': a lane in whose tell teeth stand (game-plan/ENEMIES-lords.md l.86, Castellan Vane's Pike
+ *    Wall: "The fill slides from the wide gap outward to the rim, with short iron teeth ticking upward
+ *    inside it"). It says the dress of the TELL and neither a count nor a look: rows, colour and steps are
+ *    the painter's. The teeth run with the lane as the fill slides, from its first end (a box's middle less
+ *    its half vector, a capsule's x0, y0) to its far end. The strike wears none: on a live tick the lane is
+ *    drawn as a lane, and the word stays on the mark, which is state. Its MAKER writes it in place of the
+ *    lane's own word ('stampede' on the Pike Wall's two rows), as 'chevrons' stands in place of 'lane'; a
+ *    lane without it is the lane it was. Its bounds, held by teethStrays of marks.ts and asked by the bed of
+ *    every hazard of every ride: the mark's shape is a lane, a box or a capsule; the hazard is the boss
+ *    module's (Hazard.owner 'boss') in a lord's fight (BossFight.phases written). No maker but a lord's
+ *    writes it yet (the lead's row): a scan holds that no file of src/sim outside this folder and
+ *    src/sim/boss/lords names the word (tests/sim/contract/mark-teeth.test.ts).
+ *    What a reader of 'stampede' loses on those two rows: nothing a player sees. The edge's chevron reads a
+ *    lord's lane by Hazard.owner (src/ui/edge-marker.ts, bossLane) and not by the word; the scene cuts a
+ *    live lane of a run behind what hurts (src/scenes/level/footprint.ts, CUT_BEHIND), and the Pike Wall's
+ *    rows hurt whole on one tick (ENEMIES-lords.md l.87, "Heavy once"), so nothing of them is cut.
+ * PICK (the row leaves the "name and field" to the contract): a word of this list, right behind 'stampede',
+ * and no field of its own on the mark. To undo: take the word out; its maker writes 'stampede' again.
+ * Not ruled here, and no part of the word: the plan names teeth in two tells that are no lanes
+ * (ENEMIES-lords.md l.231, a ring's "Foam teeth advance inward"; l.442, an arc's "FX6-8 teeth run inward").
+ * Nobody writes it in this cut: the lords' builder writes it in his own rev (src/sim/boss/lords/vane.ts),
+ * and the hash moves with it there.
  */
-export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'patch', 'fuse', 'chevrons'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**

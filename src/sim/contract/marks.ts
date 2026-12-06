@@ -3,7 +3,7 @@
 // NEUTRAL_MARK_KINDS of types.ts. Pure functions: they read a hazard and write nothing.
 import { TAU } from '../../core/math';
 import { DANGER_MARK_KINDS, NEUTRAL_MARK_KINDS } from './types';
-import type { DangerMarkKind, Hazard, HazardMarkKind, NeutralMarkKind } from './types';
+import type { BossFight, DangerMarkKind, Hazard, HazardMarkKind, NeutralMarkKind } from './types';
 
 const DANGER: readonly string[] = DANGER_MARK_KINDS;
 const NEUTRAL: readonly string[] = NEUTRAL_MARK_KINDS;
@@ -25,6 +25,29 @@ export function isNeutralMarkKind(kind: HazardMarkKind): kind is NeutralMarkKind
  */
 export function neutralMarkStrays(hazard: Hazard): boolean {
   return hazard.mark !== undefined && isNeutralMarkKind(hazard.mark.kind) && hazard.effect === undefined;
+}
+
+/** T52: the word of a lane in whose tell teeth stand (types.ts, DANGER_MARK_KINDS). */
+const TEETH: HazardMarkKind = 'teeth';
+
+/**
+ * T52, the bounds of the word 'teeth' as a function: what a hazard breaks of the sentence at
+ * DANGER_MARK_KINDS (types.ts), one line for each; empty when it breaks none. Asked of a hazard whose mark
+ * says 'teeth' alone; every other hazard breaks nothing. `fight` is the state's (state.boss).
+ *  - the mark's shape is a lane: a box or a capsule;
+ *  - the hazard is the boss module's, and the fight that stands is a lord's (BossFight.phases written): no
+ *    maker but a lord's writes the word yet (the lead's row of Dec 6, 2026, 5:23 AM MT).
+ * The phase is not asked: the word stays on the mark through the strike, and what a painter makes of it
+ * there is the painter's (the strike wears none). The bed asks this of every hazard of every ride.
+ */
+export function teethStrays(hazard: Hazard, fight: BossFight | null): string[] {
+  const mark = hazard.mark;
+  if (mark === undefined || mark.kind !== TEETH) return [];
+  const faults: string[] = [];
+  if (mark.shape.kind !== 'box' && mark.shape.kind !== 'capsule') faults.push(`the mark says ${TEETH} and its shape is a ${mark.shape.kind}, no lane`);
+  if (hazard.owner !== 'boss') faults.push(`the mark says ${TEETH} and the hazard is the module ${hazard.owner}'s: no maker but a lord's writes the word`);
+  else if (fight === null || fight.phases === undefined) faults.push(`the mark says ${TEETH} and ${fight === null ? 'no fight stands' : `the fight of the card ${fight.card} has no phases`}: no maker but a lord's writes the word`);
+  return faults;
 }
 
 /** The word of a swept fan whose blade crosses with the state's growing angle, and of one that crosses against it. */
