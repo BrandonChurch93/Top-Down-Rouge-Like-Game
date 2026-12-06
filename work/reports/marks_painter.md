@@ -4,6 +4,28 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 45, T51 HAND-IN: the soft edge and the cut lane's line, ONE sha over the landed main (Dec 6, 2026, 3:39 AM MT)
+
+The lead's landing mail of 3:29 AM MT (main 06f459f6, T50 landed) and his ruling of 3:36 AM MT ("NO OWNER RUNS THE
+WHOLE npm test BEFORE HANDING IN ... name the whole run NOT RUN ... FOR YOU: ... do not start it after either").
+
+- Fetched; merged origin/main 06f459f606e86668a4520d2e1f8d8023a53359e4 into `agent/world-marks-weight` (200d59ac):
+  merge ceb00640797375a661b23a7c233146fd823d9fc9, no conflict; the scene builder's line at rim.test.ts l.120 stands.
+  MEASURED (git diff --stat against main): 14 files differ from main, all in src/world/marks/, tests/world/marks/,
+  assets-src/marks/proof/ and this report.
+- WHAT IT HOLDS: (1) the facing blade's soft edge, 4 tones, in the game's own painter (ruled 12:32 AM MT; facing.ts,
+  tests/world/marks/facing-soft.test.ts; soft 959a69ec); (2) a cut lane's line keeps its weight (MARKS 43, ruled
+  1:53 AM MT; hole.ts, paint.ts, tests/world/marks/cut-weight.test.ts; green d6be2b86).
+- MEASURED on the merge ceb00640, alone, niced (nothing beside it on this machine), 3:35 to 3:37 AM MT: tsc exit 0
+  (7 s); `npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/sim/cards/outside-rides.test.ts`
+  61 files, 1,637 passed, 0 failed, 0 skipped (67 s); `npm run build` exit 0 (17 s). Free disk 2.0 GB after it.
+- NOT RUN: the whole `npm test` (ruled so); the whole page check; the gate; any ride; no still was made anew on the
+  merge (the sheets are those of 959a69ec and d6be2b86, on trial/t50 b3531f06: the bodies in them are that tree's).
+- NOT IN IT: the swept edge (MARKS 44, `agent/world-marks-vane`), which waits on the lead's next look; the teeth.
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 4,208 working minutes at the writing.
+- A fresh eye would fault (kit/FAULTS.md): nothing new named on these sheets beyond what MARKS 41 and 43 say; the
+  stepped slanting sides at 300 percent are softened, not gone ("visible seam or edge", small).
+
 ## MARKS 43 RULED: it rides the soft edge's ONE sha (Dec 6, 2026, 1:54 AM MT)
 
 The lead, 1:53 AM MT Dec 6: "MARKS 43 LOOKED AT ... with the cure the side line is 2 px again on both sides and
