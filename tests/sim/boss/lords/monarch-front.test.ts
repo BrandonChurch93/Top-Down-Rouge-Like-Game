@@ -25,3 +25,4 @@ function toA2(f: LordFixture): void {
 // His order (monarch.ts): I: A1, A2, A4. II: A6, A4, A2, A3. III: A5, A4, A6, A7.
 frontMarkSuite({ name: 'A2 Iron Thurible', land: LAND, card: 'A2', phase: 1, word: 'cone.front', prints: (f) => hazards(f), reach: toA2 });
 frontMarkSuite({ name: 'A7 Last Draught', land: LAND, card: 'A7', phase: 3, word: 'cone.front', prints: (f) => hazards(f) });
+frontMarkSuite({ name: 'A3 Bellows Close', land: LAND, card: 'A3', phase: 2, word: 'ring.front', prints: (f) => hazards(f) });
