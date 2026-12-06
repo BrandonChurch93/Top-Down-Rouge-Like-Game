@@ -1,5 +1,962 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 67: T52 CUT: MAIN fe55e8f6 MERGED; THE MEASURE RIDES THE BED'S OWN RIDER (lookOf); THE ROWS RIDDEN ONCE MORE (Dec 6, 2026, 8:19 AM MT)
+
+THE ORDERS: the lead's mails of 7:39 AM (merge main fe55e8f6), 7:48 AM (J 66 noted; the pick taken; the cut
+8:45 AM), 7:49 AM ("T52 CUT": one head, measured alone on exactly that sha), and of 4:06 AM ("when lookOf is
+in main the measure reads it, drops its copy and the pick, rows ridden once more").
+
+THE HEAD: agent/boss-39. On top of J 66's report e1b38223: the merge of main
+34581bc6297c9b8cf947ab04b6de9fb3517bcd61 (two parents e1b38223 and fe55e8f6; no conflict; the trailer once),
+then 9859c3bf73c4b659dc282980ebdb4dd6b282af87 (the measure on the bed's rider), then this report. TESTS ALONE, NO
+src. Against main the head moves five files of tests/sim/boss/ (marks-in-window.measure.test.ts,
+marks-seen.ts, marks-seen.test.ts, marks-window.ts, marks-window.test.ts) and this report; nothing else.
+src/data/MANIFEST.json, work/PICKS.md, tests/sound/owed.json: not touched. The merge moved no file of mine
+(of the folder it moved the roles builder's: beat.ts, role.ts, marksman.ts, runner.ts, skylord.ts,
+skylord-la5.ts, warlord.ts and tests of his).
+
+WHAT MOVED IN THE MEASURE: NarrowEyes (my copy of the rider's eyes, the narrower side at 1.00x) and its pick
+are gone; the rider is the bed's every-tick rider as it stands, who since T51 turns from bodies within
+lookOf (a quarter of the narrower side of the view AFTER the zoom). The measure keeps no copy of that share.
+PICKS: 2 now (the strip; the rider is the bed's), one dropped ("at 1.00x"), none new
+(tests/sim/boss/marks-in-window.measure.test.ts). The reach MARKER_REACH_L = 3.5 stays one named line, the
+lead's stand-in, A NUMBER OF THE GAME TYPED IN A TEST until the data's row is on main (the data builder's
+eacd2e13 carries hidden_hazard_marker_reach_L; after T52 lands one rev of mine reads it and the line leaves).
+
+MEASURED ON 9859c3bf (nothing else of mine beside each; niced):
+- `npx tsc --noEmit` exit 0 (8:09 AM).
+- THE FULL MEASURE, 7:50 to 8:09 AM, two processes side by side (`BOSS_MARKS_MEASURE=all
+  BOSS_MARKS_WINDOWS=phone-upright,phone-sideways BOSS_MARKS_NEAR_L=1.0 BOSS_MARKS_CAP_WHATIF=1.35` and the
+  same with `ipad,wide`): 19 tests passed of 19 in each, 0 failed (1,096.80 s and 1,128.44 s; /tmp/g144a.log,
+  /tmp/g144b.log). So THE TWO FIGURES HOLD on main's rules and the bed's rider: (1) no strike that reached
+  the knight or passed within 1.0 L came with a warning shorter than its tell; (2) the nearest mark with no
+  part in the window lay 5.61 L from his body (Pike Wall, upright phone), outside the reach 3.5 L.
+- `npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`, 8:09 to 8:18 AM: 262 files passed, 1 skipped (263); 4,474 tests
+  passed, 0 failed, 22 skipped, 11 todo (4,507); 538.53 s; then `npm run build` exit 0 (/tmp/g145.log).
+- THE WHOLE npm test: NOT RUN on this sha (the lead's word of 3:36 AM; no src of mine moved). 3.1 GB free.
+Every figure below is the measure's print; no test holds one but the two clauses above.
+
+THE ROWS RIDDEN ONCE MORE, WHAT MOVED (the rider is another, so the rides are others; J 65's figures were
+NarrowEyes' on the old main):
+- (a) Counted strikes (reached his body + passed within 1.0 L): upright phone 158 + 234 of 1,216 (22 rows, a
+  card a ride); sideways phone 217 + 278 of 1,231 (26 rows); iPad 623 + 1,109 of 4,007 (26 rows); computer
+  556 + 1,167 of 3,718 (25 rows). Of all of them: a warning shorter than the tell 0; no part of the mark
+  seen before 0; no mark at all 0; MEASURE-UNWARNED: none. Pike Wall: tell 1.25 s, warning 1.25 / 1.25 s
+  (least / middle) on all four windows; Gate Thrust: tell 1.05 to 1.25 s, warning 1.05 / 1.05 s on all four.
+- (b) A mark with no part in the window: upright phone alone, 9,196 of 87,239 marks' steps (10.5 %):
+  Pike Wall 8,325 of 27,520 (30.3 %; the boss's marker 7,301, neither 1,024; nearest 5.61 L); Gate Thrust
+  569 of 32,481 (1.8 %; marker on all; 6.30 L); the Bombardier's Powder Ring 157 of 3,408 (4.6 %; neither
+  157; 5.64 L); the Skylord's Rookery Call 45 of 606 (7.4 %; marker on all; 5.94 L) and Swoop 100 of 1,628
+  (6.1 %; marker 42, neither 58; 5.72 L). Sideways phone, iPad, computer: 0 of 84,903, 242,421 and 226,575.
+  A chevron on no unseen step; no step of a tell with no mark shown.
+- (4) THE 6 L RING, the whole outer ring in the window at the cap 1.25: iPad 386,482 of 386,487 locked steps
+  (9 rides; 5 steps short in five rides, at the worst out by 0.013 L), computer 328,989 of 328,997 (9 rides;
+  8 steps short in three rides, at the worst out by 0.213 L); at 1.35
+  the same counts, the sum's zoom unmoved. Sideways phone 0 of 177,045; upright phone 0 of 96,339. THE ZOOM
+  on the locked steps, least / most: iPad 1.085 / 1.085; computer 1.232 / 1.232; sideways phone 1.250 /
+  1.250; upright phone 1.000 / 1.000 (the lord's ring 1.026 / 1.250 on the sideways phone, the iPad and the
+  computer while the camera eases). STILL NO CAP TO ASK OF BRANDON.
+- THE KNIGHT: his place and every part of his body in the window on every step of every fight.
+
+ONE THING SEEN, THE BED'S AND NOT MINE (STATED from the measure's print, held by no test; for the contract
+builder): the bed's rider, kept alive, did not end the level's FIRST fight in three rides of seed 20261202
+and so never came to the boss behind it: LA1.4 on the iPad and on the computer (the Marksman's fight still
+stood at the cap of 144,000 steps) and LA1.10 on the upright phone (fight 0 still stood at 324,000 steps).
+The next seed (20261203) came through on each, which is why every boss still has its number. With my old
+copy of his eyes (at 1.00x) seed 20261202 came through on the iPad and the computer. Not a fault a player
+meets: no player is kept alive; it says the bed's rider stands off a boss on some rides.
+
+NOT DONE:
+- The reach and the share read from the data (after T52 lands, by the lead's word).
+- The whole npm test on this sha.
+- No figure of the tables is held by a test but the two clauses.
+
+THE WHOLE TABLES (from /tmp/g144a.log and /tmp/g144b.log, a row a card, a window and a ride):
+
+(a) THE STRIKES. A row a card, a window and a ride. "counted" = the strikes that reached the knight's body or passed within the near length given; seconds; "least / middle". The last four columns are of ALL the card's strikes of the ride, wherever the knight stood.
+
+| boss | card | window | seed | strikes | tells lifted | reached his body | passed near, not reached | the tell as laid, s | counted: warning to the live step, least / middle, s | counted: to the step it reached or passed him, least / middle, s | counted: shorter than the tell | counted: no part of the mark seen before | counted: no mark at all | all: warning to the live step, least / middle, s | all: shorter than the tell | all: no part seen before the live step | all: no mark at all |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| The lord (LA1.10 fight 2) | Pike Wall | upright phone | 20261203 | 320 | 0 | 18 | 28 | 1.25 | 1.25 / 1.25 | 1.43 / 1.43 | 0 | 0 | 0 | 0.00 / 1.25 | 102 | 69 | 0 |
+| The lord (LA1.10 fight 2) | Pike Wall | sideways phone | 20261202 | 124 | 0 | 11 | 13 | 1.25 | 1.25 / 1.25 | 1.43 / 1.43 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Pike Wall | iPad | 20261202 | 194 | 0 | 15 | 16 | 1.25 | 1.25 / 1.25 | 1.43 / 1.43 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Pike Wall | computer | 20261202 | 242 | 0 | 13 | 23 | 1.25 | 1.25 / 1.25 | 1.43 / 1.43 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | upright phone | 20261203 | 515 | 0 | 71 | 90 | 1.05 to 1.25 | 1.05 / 1.05 | 1.10 / 1.20 | 0 | 0 | 0 | 0.00 / 1.05 | 11 | 5 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | sideways phone | 20261202 | 179 | 1 | 25 | 33 | 1.05 to 1.25 | 1.05 / 1.05 | 1.18 / 1.25 | 0 | 0 | 0 | 1.05 / 1.05 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | iPad | 20261202 | 253 | 1 | 0 | 34 | 1.05 to 1.25 | 1.05 / 1.05 | 1.28 / 1.33 | 0 | 0 | 0 | 1.05 / 1.05 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | computer | 20261202 | 288 | 0 | 0 | 79 | 1.05 to 1.25 | 1.05 / 1.05 | 1.22 / 1.28 | 0 | 0 | 0 | 1.05 / 1.05 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Banner Reversal | sideways phone | 20261202 | 2 | 0 | 0 | 2 | 1.25 | 1.25 / 1.25 | 1.25 / 1.25 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Banner Reversal | iPad | 20261202 | 2 | 0 | 0 | 1 | 1.25 | 1.25 / 1.25 | 1.60 / 1.60 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Sweep | upright phone | 20261203 | 26 | 0 | 9 | 13 | 1.25 | 1.25 / 1.25 | 1.25 / 1.30 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Sweep | sideways phone | 20261202 | 3 | 0 | 1 | 1 | 1.25 | 1.25 / 1.25 | 1.25 / 1.25 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Sweep | computer | 20261202 | 2 | 0 | 1 | 0 | 1.25 | 1.25 / 1.25 | 1.25 / 1.25 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Last Gate | sideways phone | 20261202 | 24 | 0 | 1 | 3 | 1.45 | 1.45 / 1.45 | 1.72 / 1.73 | 0 | 0 | 0 | 1.45 / 1.45 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Last Gate | iPad | 20261202 | 34 | 0 | 1 | 6 | 1.45 | 1.45 / 1.45 | 1.78 / 1.87 | 0 | 0 | 0 | 1.45 / 1.45 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Last Gate | computer | 20261202 | 35 | 0 | 3 | 6 | 1.45 | 1.45 / 1.45 | 1.75 / 1.87 | 0 | 0 | 0 | 1.45 / 1.45 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | upright phone | 20261202 | 6 | 0 | 1 | 3 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | sideways phone | 20261202 | 29 | 0 | 7 | 6 | 0.90 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | iPad | 20261202 | 33 | 0 | 7 | 8 | 0.90 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | computer | 20261202 | 13 | 0 | 4 | 4 | 0.90 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | upright phone | 20261202 | 12 | 0 | 0 | 8 | 0.90 to 1.10 | 0.90 / 0.90 | 1.22 / 1.28 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | sideways phone | 20261202 | 41 | 0 | 0 | 12 | 0.90 to 1.10 | 0.90 / 0.90 | 1.27 / 1.35 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | iPad | 20261202 | 43 | 0 | 0 | 2 | 0.90 to 1.10 | 0.90 / 0.90 | 1.32 / 1.32 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | computer | 20261202 | 21 | 0 | 0 | 0 | 0.90 to 1.10 | none counted | - | - | - | - | 0.90 / 0.90 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | upright phone | 20261202 | 9 | 0 | 3 | 2 | 1.10 to 1.30 | 1.10 / 1.10 | 1.42 / 1.45 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | sideways phone | 20261202 | 4 | 0 | 0 | 0 | 1.10 to 1.30 | none counted | - | - | - | - | 1.10 / 1.10 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | iPad | 20261202 | 8 | 0 | 1 | 1 | 1.10 to 1.30 | 1.10 / 1.10 | 1.62 / 1.62 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | computer | 20261202 | 8 | 0 | 1 | 2 | 1.10 to 1.30 | 1.10 / 1.10 | 1.58 / 1.68 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Overhead Smash | sideways phone | 20261202 | 1 | 0 | 1 | 0 | 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | upright phone | 20261202 | 4 | 0 | 1 | 1 | 1.00 to 1.20 | 1.00 / 1.00 | 1.25 / 1.25 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | sideways phone | 20261202 | 5 | 0 | 3 | 0 | 1.00 to 1.20 | 1.00 / 1.00 | 1.40 / 1.42 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | iPad | 20261202 | 4 | 0 | 3 | 0 | 1.00 to 1.20 | 1.00 / 1.00 | 1.48 / 1.70 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | computer | 20261202 | 5 | 0 | 2 | 2 | 1.00 to 1.20 | 1.00 / 1.00 | 1.28 / 1.47 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | upright phone | 20261202 | 2 | 0 | 0 | 1 | 0.90 to 1.10 | 0.90 / 0.90 | 1.02 / 1.02 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | sideways phone | 20261202 | 3 | 0 | 0 | 1 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | iPad | 20261202 | 68 | 0 | 0 | 8 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | computer | 20261202 | 16 | 0 | 0 | 5 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | upright phone | 20261202 | 10 | 0 | 0 | 1 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | sideways phone | 20261202 | 10 | 0 | 0 | 0 | 0.90 to 1.10 | none counted | - | - | - | - | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | iPad | 20261202 | 246 | 0 | 0 | 4 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | computer | 20261202 | 55 | 0 | 0 | 2 | 0.90 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | upright phone | 20261202 | 85 | 0 | 10 | 31 | 0.90 to 1.10 | 0.90 / 0.90 | 0.97 / 1.05 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | sideways phone | 20261202 | 230 | 0 | 41 | 93 | 0.90 to 1.10 | 0.90 / 0.90 | 0.95 / 1.05 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | iPad | 20261202 | 1020 | 0 | 170 | 404 | 0.90 to 1.10 | 0.90 / 0.90 | 0.97 / 1.02 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | iPad | 20261203 | 150 | 0 | 24 | 73 | 0.90 to 1.10 | 0.90 / 0.90 | 0.97 / 1.00 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | computer | 20261202 | 905 | 0 | 161 | 365 | 0.90 to 1.10 | 0.90 / 0.90 | 0.97 / 1.03 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | computer | 20261203 | 175 | 0 | 32 | 73 | 0.90 to 1.10 | 0.90 / 0.90 | 0.97 / 1.03 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | upright phone | 20261202 | 66 | 1 | 10 | 18 | 0.90 to 1.10 | 0.90 / 0.90 | 0.93 / 1.05 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | sideways phone | 20261202 | 240 | 0 | 58 | 67 | 0.90 to 1.10 | 0.90 / 0.90 | 0.95 / 1.05 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | iPad | 20261202 | 1197 | 0 | 253 | 391 | 0.90 to 1.10 | 0.90 / 0.90 | 0.95 / 1.02 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | iPad | 20261203 | 289 | 2 | 82 | 81 | 0.90 to 1.10 | 0.90 / 0.90 | 0.95 / 1.03 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | computer | 20261202 | 1248 | 0 | 242 | 437 | 0.90 to 1.10 | 0.90 / 0.90 | 0.95 / 1.05 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | computer | 20261203 | 297 | 0 | 43 | 113 | 0.90 to 1.10 | 0.90 / 0.90 | 0.95 / 1.05 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | upright phone | 20261202 | 3 | 0 | 1 | 1 | 1.10 | 1.10 / 1.10 | 1.45 / 1.45 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | sideways phone | 20261204 | 5 | 0 | 0 | 0 | 1.10 | none counted | - | - | - | - | 1.10 / 1.10 | 0 | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | iPad | 20261207 | 3 | 0 | 0 | 1 | 1.10 | 1.10 / 1.10 | 1.10 / 1.10 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | computer | 20261202 | 3 | 0 | 0 | 1 | 1.10 | 1.10 / 1.10 | 2.05 / 2.05 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Runner (LA1.6 fight 0) | Knife Flick | sideways phone | 20261204 | 3 | 0 | 1 | 0 | 1.10 | 1.10 / 1.10 | 1.15 / 1.15 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Runner (LA1.6 fight 0) | Knife Flick | iPad | 20261207 | 3 | 0 | 0 | 3 | 1.10 | 1.10 / 1.10 | 1.10 / 1.10 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | upright phone | 20261202 | 14 | 0 | 7 | 2 | 1.00 to 3.40 | 1.00 / 2.22 | 1.47 / 2.30 | 0 | 0 | 0 | 1.00 / 1.20 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | sideways phone | 20261202 | 16 | 0 | 2 | 5 | 1.00 to 3.40 | 1.00 / 2.12 | 1.75 / 2.40 | 0 | 0 | 0 | 1.00 / 1.20 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | iPad | 20261202 | 21 | 1 | 5 | 6 | 1.00 to 3.40 | 1.00 / 2.12 | 1.57 / 2.13 | 0 | 0 | 0 | 1.00 / 1.20 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | computer | 20261202 | 14 | 0 | 3 | 5 | 1.00 to 3.40 | 1.00 / 2.13 | 2.02 / 2.23 | 0 | 0 | 0 | 1.00 / 1.20 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | upright phone | 20261202 | 21 | 0 | 15 | 5 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | sideways phone | 20261202 | 24 | 0 | 15 | 5 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | iPad | 20261202 | 33 | 0 | 19 | 13 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | computer | 20261202 | 21 | 0 | 10 | 9 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | upright phone | 20261202 | 28 | 0 | 1 | 4 | 2.00 to 2.20 | 2.00 / 2.00 | 2.00 / 2.00 | 0 | 0 | 0 | 1.43 / 2.00 | 1 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | sideways phone | 20261202 | 28 | 0 | 1 | 4 | 2.00 to 2.20 | 2.00 / 2.00 | 2.00 / 2.00 | 0 | 0 | 0 | 2.00 / 2.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | iPad | 20261202 | 40 | 0 | 1 | 4 | 2.00 to 2.20 | 2.00 / 2.00 | 2.00 / 2.00 | 0 | 0 | 0 | 2.00 / 2.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | computer | 20261202 | 28 | 0 | 1 | 2 | 2.00 to 2.20 | 2.00 / 2.00 | 2.00 / 2.00 | 0 | 0 | 0 | 2.00 / 2.00 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | upright phone | 20261202 | 14 | 0 | 1 | 8 | 1.00 to 1.20 | 1.00 / 1.00 | 1.20 / 1.33 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | sideways phone | 20261202 | 14 | 0 | 0 | 1 | 1.00 to 1.20 | 1.00 / 1.00 | 1.45 / 1.45 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | iPad | 20261203 | 43 | 0 | 0 | 8 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.38 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | computer | 20261203 | 41 | 0 | 0 | 8 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.38 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | upright phone | 20261202 | 12 | 0 | 2 | 2 | 1.10 to 1.83 | 1.65 / 1.68 | 1.65 / 1.68 | 0 | 0 | 0 | 1.10 / 1.30 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | sideways phone | 20261202 | 12 | 2 | 2 | 2 | 1.10 to 2.00 | 1.10 / 1.10 | 1.48 / 1.62 | 0 | 0 | 0 | 1.10 / 1.30 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | iPad | 20261203 | 48 | 0 | 5 | 6 | 1.10 to 1.98 | 1.10 / 1.80 | 1.47 / 1.80 | 0 | 0 | 0 | 1.10 / 1.13 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | computer | 20261203 | 42 | 0 | 1 | 8 | 1.10 to 2.00 | 1.55 / 1.80 | 1.55 / 1.80 | 0 | 0 | 0 | 1.10 / 1.30 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | upright phone | 20261202 | 11 | 1 | 6 | 3 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | sideways phone | 20261202 | 39 | 0 | 27 | 4 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | iPad | 20261202 | 47 | 0 | 3 | 12 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | computer | 20261202 | 43 | 0 | 19 | 5 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | upright phone | 20261202 | 22 | 0 | 2 | 6 | 1.20 to 1.40 | 1.20 / 1.20 | 1.62 / 1.80 | 0 | 0 | 0 | 1.20 / 1.40 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | sideways phone | 20261202 | 76 | 0 | 14 | 12 | 1.20 to 1.40 | 1.20 / 1.20 | 1.33 / 2.08 | 0 | 0 | 0 | 1.20 / 1.40 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | iPad | 20261202 | 89 | 1 | 9 | 8 | 1.20 to 1.40 | 1.20 / 1.20 | 1.28 / 1.35 | 0 | 0 | 0 | 1.20 / 1.40 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | computer | 20261202 | 86 | 0 | 13 | 11 | 1.20 to 1.40 | 1.20 / 1.20 | 1.33 / 2.22 | 0 | 0 | 0 | 1.20 / 1.40 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | upright phone | 20261202 | 11 | 0 | 0 | 2 | 0.90 to 1.10 | 0.90 / 0.90 | 1.35 / 1.35 | 0 | 0 | 0 | 0.43 / 0.90 | 2 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | sideways phone | 20261202 | 39 | 0 | 1 | 6 | 0.90 to 1.10 | 0.90 / 0.90 | 1.28 / 1.37 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | iPad | 20261202 | 46 | 0 | 17 | 8 | 0.90 to 1.10 | 0.90 / 0.90 | 1.22 / 1.35 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | computer | 20261202 | 43 | 0 | 1 | 2 | 0.90 to 1.10 | 0.90 / 0.90 | 1.28 / 1.35 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | upright phone | 20261202 | 22 | 0 | 0 | 3 | 1.20 to 1.40 | 1.20 / 1.20 | 1.63 / 1.65 | 0 | 0 | 0 | 0.37 / 1.20 | 1 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | sideways phone | 20261202 | 78 | 0 | 6 | 7 | 1.20 to 1.40 | 1.20 / 1.20 | 1.42 / 1.90 | 0 | 0 | 0 | 1.20 / 1.20 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | iPad | 20261202 | 91 | 0 | 8 | 9 | 1.20 to 1.40 | 1.20 / 1.20 | 1.30 / 1.50 | 0 | 0 | 0 | 1.20 / 1.20 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | computer | 20261202 | 86 | 0 | 6 | 5 | 1.20 to 1.40 | 1.20 / 1.20 | 1.32 / 1.95 | 0 | 0 | 0 | 1.20 / 1.20 | 0 | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | upright phone | 20261203 | 3 | 1 | 0 | 2 | 0.90 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | sideways phone | 20261202 | 2 | 1 | 0 | 1 | 0.90 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | iPad | 20261202 | 2 | 1 | 0 | 2 | 0.90 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | computer | 20261202 | 1 | 1 | 0 | 0 | 0.90 | none counted | - | - | - | - | 0.90 / 0.90 | 0 | 0 | 0 |
+
+(b) THE TELLS. A mark a step. "no part in the window" = no part of the mark's own shape in the window under the strip.
+
+| boss | card | window | seed | its marks' steps | no part in the window | of those: an attack-entry chevron stood for it | the boss's marker stood | neither | the nearest such mark to his body | the nearest with neither | of ALL its marks' steps: a chevron stood for it | steps of its tells with no mark shown |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| The lord (LA1.10 fight 2) | Pike Wall | upright phone | 20261203 | 27520 | 8325 (30.3 %) | 0 | 7301 | 1024 | 5.61 L | 5.61 L | 686 | 0 |
+| The lord (LA1.10 fight 2) | Pike Wall | sideways phone | 20261202 | 10664 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Pike Wall | iPad | 20261202 | 16684 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Pike Wall | computer | 20261202 | 20812 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | upright phone | 20261203 | 32481 | 569 (1.8 %) | 0 | 569 | 0 | 6.30 L | none | 2126 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | sideways phone | 20261202 | 11344 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | iPad | 20261202 | 16007 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | computer | 20261202 | 18180 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Banner Reversal | sideways phone | 20261202 | 150 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Banner Reversal | iPad | 20261202 | 150 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Sweep | upright phone | 20261203 | 1950 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Sweep | sideways phone | 20261202 | 225 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Sweep | computer | 20261202 | 150 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Last Gate | sideways phone | 20261202 | 2088 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Last Gate | iPad | 20261202 | 2958 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 39 | 0 |
+| The lord (LA1.10 fight 2) | Last Gate | computer | 20261202 | 3045 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | upright phone | 20261202 | 336 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | sideways phone | 20261202 | 1566 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | iPad | 20261202 | 1782 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | computer | 20261202 | 702 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | upright phone | 20261202 | 660 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | sideways phone | 20261202 | 2226 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | iPad | 20261202 | 2334 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | computer | 20261202 | 1146 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | upright phone | 20261202 | 618 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 32 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | sideways phone | 20261202 | 276 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | iPad | 20261202 | 552 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | computer | 20261202 | 552 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Overhead Smash | sideways phone | 20261202 | 60 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | upright phone | 20261202 | 252 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | sideways phone | 20261202 | 312 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | iPad | 20261202 | 252 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | computer | 20261202 | 312 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | upright phone | 20261202 | 120 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | sideways phone | 20261202 | 174 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | iPad | 20261202 | 3684 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | computer | 20261202 | 888 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | upright phone | 20261202 | 576 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | sideways phone | 20261202 | 564 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | iPad | 20261202 | 13320 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | computer | 20261202 | 2970 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | upright phone | 20261202 | 4650 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | sideways phone | 20261202 | 12480 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | iPad | 20261202 | 55140 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | iPad | 20261203 | 8260 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | computer | 20261202 | 48930 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | computer | 20261203 | 9570 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | upright phone | 20261202 | 3702 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 358 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | sideways phone | 20261202 | 13032 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | iPad | 20261202 | 64710 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | iPad | 20261203 | 15782 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | computer | 20261202 | 67464 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | computer | 20261203 | 16094 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | upright phone | 20261202 | 198 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | sideways phone | 20261204 | 330 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | iPad | 20261207 | 198 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | computer | 20261202 | 198 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Runner (LA1.6 fight 0) | Knife Flick | sideways phone | 20261204 | 198 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Runner (LA1.6 fight 0) | Knife Flick | iPad | 20261207 | 198 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | upright phone | 20261202 | 1485 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | sideways phone | 20261202 | 1688 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | iPad | 20261202 | 2274 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | computer | 20261202 | 1523 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | upright phone | 20261202 | 1296 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | sideways phone | 20261202 | 1476 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | iPad | 20261202 | 2016 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | computer | 20261202 | 1296 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | upright phone | 20261202 | 3408 | 157 (4.6 %) | 0 | 0 | 157 | 5.64 L | 5.64 L | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | sideways phone | 20261202 | 3408 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | iPad | 20261202 | 4848 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | computer | 20261202 | 3408 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | upright phone | 20261202 | 864 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | sideways phone | 20261202 | 864 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | iPad | 20261203 | 2592 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | computer | 20261203 | 2484 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | upright phone | 20261202 | 1042 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | sideways phone | 20261202 | 1075 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | iPad | 20261203 | 4117 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | computer | 20261203 | 3653 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | upright phone | 20261202 | 696 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | sideways phone | 20261202 | 2352 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | iPad | 20261202 | 2832 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | computer | 20261202 | 2592 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | upright phone | 20261202 | 2982 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 483 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | sideways phone | 20261202 | 10469 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 775 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | iPad | 20261202 | 12541 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | computer | 20261202 | 11981 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | upright phone | 20261202 | 606 | 45 (7.4 %) | 0 | 45 | 0 | 5.94 L | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | sideways phone | 20261202 | 2118 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | iPad | 20261202 | 2496 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | computer | 20261202 | 2334 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | upright phone | 20261202 | 1628 | 100 (6.1 %) | 0 | 42 | 58 | 5.72 L | 5.72 L | 388 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | sideways phone | 20261202 | 5640 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 111 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | iPad | 20261202 | 6576 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 144 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | computer | 20261202 | 6216 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | upright phone | 20261203 | 169 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | sideways phone | 20261202 | 124 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | iPad | 20261202 | 118 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | computer | 20261202 | 75 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+
+THE OUTER RING AND THE ZOOM (point 4, and the lead's word of 5:18 AM). A row a fight, a window and a ride.
+
+| boss | window | seed | ring | outer | the strip, of the window | need | cap | the sum's zoom | steps locked | the zoom on those steps: least / middle / most | the whole outer ring in the window | at the other cap: the sum's zoom | the whole outer ring would lie in the window | steps of the fight | the knight's place out of the window | some part of his body out |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| The lord (LA1.10 fight 2) | upright phone | 20261203 | 8.00 L | 16.80 L | 5.96 L of 12.23 x 26.50 L | 1.374 | 1.00 | 1.000 (fits across false, down true) | 196283 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 10.109 L) | not asked | - | 196463 | 0 (0.0 %) | 0 (0.0 %) |
+| The lord (LA1.10 fight 2) | sideways phone | 20261202 | 8.00 L | 16.80 L | 2.94 L of 26.50 x 12.23 L | 1.809 | 1.25 | 1.250 (fits across true, down false) | 75196 | 1.026 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 10.010 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 75376 | 0 (0.0 %) | 0 (0.0 %) |
+| The lord (LA1.10 fight 2) | iPad | 20261202 | 8.00 L | 16.80 L | 3.21 L of 20.78 x 15.59 L | 1.357 | 1.25 | 1.250 (fits across true, down false) | 109419 | 1.026 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 6.424 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 109599 | 0 (0.0 %) | 0 (0.0 %) |
+| The lord (LA1.10 fight 2) | computer | 20261202 | 8.00 L | 16.80 L | 2.59 L of 24.00 x 13.50 L | 1.540 | 1.25 | 1.250 (fits across true, down false) | 128081 | 1.026 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 7.902 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 128261 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Swarmer (LA1.1 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 7352 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 5.999 L) | not asked | - | 7552 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Swarmer (LA1.1 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 22435 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.671 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 22615 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Swarmer (LA1.1 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 23896 | 1.085 / 1.085 / 1.085 | 23895 (100.0 %; at its worst out by 0.008 L) | 1.085 (cap 1.35) | 23895 (100.0 %) | 24076 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Swarmer (LA1.1 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 12116 | 1.232 / 1.232 / 1.232 | 12116 (100.0 %; at its worst out by 0.000 L) | 1.232 (cap 1.35) | 12116 (100.0 %) | 12296 | 0 (0.0 %) | 0 (0.0 %) |
+| Breaker (LA1.3 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 3277 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.066 L) | not asked | - | 3477 | 0 (0.0 %) | 0 (0.0 %) |
+| Breaker (LA1.3 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 2866 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.669 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 3066 | 0 (0.0 %) | 0 (0.0 %) |
+| Breaker (LA1.3 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 2847 | 1.085 / 1.085 / 1.085 | 2847 (100.0 %; at its worst out by 0.000 L) | 1.085 (cap 1.35) | 2847 (100.0 %) | 3047 | 0 (0.0 %) | 0 (0.0 %) |
+| Breaker (LA1.3 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 3496 | 1.232 / 1.232 / 1.232 | 3496 (100.0 %; at its worst out by 0.000 L) | 1.232 (cap 1.35) | 3496 (100.0 %) | 3676 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Pack Flanker (LA1.2 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 2912 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 5.859 L) | not asked | - | 3092 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Pack Flanker (LA1.2 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 4150 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.833 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 4330 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Pack Flanker (LA1.2 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 53821 | 1.085 / 1.085 / 1.085 | 53820 (100.0 %; at its worst out by 0.005 L) | 1.085 (cap 1.35) | 53820 (100.0 %) | 54001 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Pack Flanker (LA1.2 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 14062 | 1.232 / 1.232 / 1.232 | 14062 (100.0 %; at its worst out by 0.000 L) | 1.232 (cap 1.35) | 14062 (100.0 %) | 14242 | 0 (0.0 %) | 0 (0.0 %) |
+| Marksman (LA1.4 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 8456 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.074 L) | not asked | - | 8636 | 0 (0.0 %) | 0 (0.0 %) |
+| Marksman (LA1.4 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 27292 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.833 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 27472 | 0 (0.0 %) | 0 (0.0 %) |
+| Marksman (LA1.4 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 131221 | 1.085 / 1.085 / 1.085 | 131221 (100.0 %; at its worst out by 0.000 L) | 1.085 (cap 1.35) | 131221 (100.0 %) | 131401 | 0 (0.0 %) | 0 (0.0 %) |
+| Marksman (LA1.4 fight 0) | iPad | 20261203 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 28405 | 1.085 / 1.085 / 1.085 | 28404 (100.0 %; at its worst out by 0.005 L) | 1.085 (cap 1.35) | 28404 (100.0 %) | 28585 | 0 (0.0 %) | 0 (0.0 %) |
+| Marksman (LA1.4 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 131221 | 1.232 / 1.232 / 1.232 | 131220 (100.0 %; at its worst out by 0.038 L) | 1.232 (cap 1.35) | 131220 (100.0 %) | 131401 | 0 (0.0 %) | 0 (0.0 %) |
+| Marksman (LA1.4 fight 0) | computer | 20261203 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 29841 | 1.232 / 1.232 / 1.232 | 29841 (100.0 %; at its worst out by 0.000 L) | 1.232 (cap 1.35) | 29841 (100.0 %) | 30021 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | upright phone | 20261202 | 9.00 L | 18.80 L | 5.96 L of 12.23 x 26.50 L | 1.538 | 1.00 | 1.000 (fits across false, down true) | 2110 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 12.073 L) | not asked | - | 2310 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | sideways phone | 20261202 | 9.00 L | 18.80 L | 2.94 L of 26.50 x 12.23 L | 2.025 | 1.25 | 1.250 (fits across true, down false) | 1967 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 9.998 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2147 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | sideways phone | 20261203 | 9.00 L | 18.80 L | 2.94 L of 26.50 x 12.23 L | 2.025 | 1.25 | 1.250 (fits across true, down false) | 1889 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 9.518 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2069 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | sideways phone | 20261204 | 9.00 L | 18.80 L | 2.94 L of 26.50 x 12.23 L | 2.025 | 1.25 | 1.250 (fits across true, down false) | 1972 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 8.693 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2172 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | iPad | 20261202 | 9.00 L | 18.80 L | 3.21 L of 20.78 x 15.59 L | 1.518 | 1.25 | 1.250 (fits across true, down false) | 2104 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 8.073 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2304 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | iPad | 20261203 | 9.00 L | 18.80 L | 3.21 L of 20.78 x 15.59 L | 1.518 | 1.25 | 1.250 (fits across true, down false) | 1865 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 7.651 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2045 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | iPad | 20261204 | 9.00 L | 18.80 L | 3.21 L of 20.78 x 15.59 L | 1.518 | 1.25 | 1.250 (fits across true, down false) | 1888 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 6.346 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2088 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | iPad | 20261205 | 9.00 L | 18.80 L | 3.21 L of 20.78 x 15.59 L | 1.518 | 1.25 | 1.250 (fits across true, down false) | 2013 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 4.823 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2193 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | iPad | 20261206 | 9.00 L | 18.80 L | 3.21 L of 20.78 x 15.59 L | 1.518 | 1.25 | 1.250 (fits across true, down false) | 2009 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 7.617 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2209 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | iPad | 20261207 | 9.00 L | 18.80 L | 3.21 L of 20.78 x 15.59 L | 1.518 | 1.25 | 1.250 (fits across true, down false) | 2223 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 6.531 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2403 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | computer | 20261202 | 9.00 L | 18.80 L | 2.59 L of 24.00 x 13.50 L | 1.724 | 1.25 | 1.250 (fits across true, down false) | 2141 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 6.667 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2341 | 0 (0.0 %) | 0 (0.0 %) |
+| Bombardier (LA1.5 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 5149 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.014 L) | not asked | - | 5329 | 0 (0.0 %) | 0 (0.0 %) |
+| Bombardier (LA1.5 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 5583 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.822 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 5763 | 0 (0.0 %) | 0 (0.0 %) |
+| Bombardier (LA1.5 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 7633 | 1.085 / 1.085 / 1.085 | 7633 (100.0 %; at its worst out by 0.000 L) | 1.085 (cap 1.35) | 7633 (100.0 %) | 7813 | 0 (0.0 %) | 0 (0.0 %) |
+| Bombardier (LA1.5 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 5160 | 1.232 / 1.232 / 1.232 | 5160 (100.0 %; at its worst out by 0.000 L) | 1.232 (cap 1.35) | 5160 (100.0 %) | 5360 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Charger (LA1.4 fight 1) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 4938 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.026 L) | not asked | - | 5118 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Charger (LA1.4 fight 1) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 5076 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.750 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 5256 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Charger (LA1.4 fight 1) | iPad | 20261203 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 20262 | 1.085 / 1.085 / 1.085 | 20261 (100.0 %; at its worst out by 0.004 L) | 1.085 (cap 1.35) | 20261 (100.0 %) | 20442 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Charger (LA1.4 fight 1) | computer | 20261203 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 17472 | 1.232 / 1.232 / 1.232 | 17472 (100.0 %; at its worst out by 0.000 L) | 1.232 (cap 1.35) | 17472 (100.0 %) | 17652 | 0 (0.0 %) | 0 (0.0 %) |
+| Skylord (LA1.7 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 14729 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.144 L) | not asked | - | 14909 | 0 (0.0 %) | 0 (0.0 %) |
+| Skylord (LA1.7 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 50482 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.819 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 50662 | 0 (0.0 %) | 0 (0.0 %) |
+| Skylord (LA1.7 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 59221 | 1.085 / 1.085 / 1.085 | 59220 (100.0 %; at its worst out by 0.013 L) | 1.085 (cap 1.35) | 59220 (100.0 %) | 59401 | 0 (0.0 %) | 0 (0.0 %) |
+| Skylord (LA1.7 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 56468 | 1.232 / 1.232 / 1.232 | 56462 (100.0 %; at its worst out by 0.213 L) | 1.232 (cap 1.35) | 56462 (100.0 %) | 56648 | 0 (0.0 %) | 0 (0.0 %) |
+| Warlord (LA1.8 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 24594 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 5.837 L) | not asked | - | 24794 | 0 (0.0 %) | 0 (0.0 %) |
+| Warlord (LA1.8 fight 0) | upright phone | 20261203 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 24932 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.158 L) | not asked | - | 25112 | 0 (0.0 %) | 0 (0.0 %) |
+| Warlord (LA1.8 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 59161 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.833 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 59341 | 0 (0.0 %) | 0 (0.0 %) |
+| Warlord (LA1.8 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 59181 | 1.085 / 1.085 / 1.085 | 59181 (100.0 %; at its worst out by 0.000 L) | 1.085 (cap 1.35) | 59181 (100.0 %) | 59361 | 0 (0.0 %) | 0 (0.0 %) |
+| Warlord (LA1.8 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 59161 | 1.232 / 1.232 / 1.232 | 59160 (100.0 %; at its worst out by 0.047 L) | 1.232 (cap 1.35) | 59160 (100.0 %) | 59341 | 0 (0.0 %) | 0 (0.0 %) |
+
+STRIKES THAT REACHED HIS BODY WITH NO PART OF THEIR MARK SEEN BEFORE (MEASURE-UNWARNED, the first six of a card): none.
+
+TOTALS A WINDOW (sums of the rows above).
+
+| window | cards | strikes | tells lifted | reached his body | passed near | counted: shorter than the tell | counted: no part seen before | counted: no mark | all: shorter than the tell | all: no part seen before the live step | marks' steps | no part in the window | chevron stood | boss's marker stood | neither | chevron on all steps | steps with no mark |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| upright phone | 22 | 1216 | 3 | 158 | 234 | 0 | 0 | 0 | 117 | 74 | 87239 | 9196 | 0 | 7957 | 1239 | 4073 | 0 |
+| sideways phone | 26 | 1231 | 4 | 217 | 278 | 0 | 0 | 0 | 0 | 0 | 84903 | 0 | 0 | 0 | 0 | 886 | 0 |
+| iPad | 26 | 4007 | 6 | 623 | 1109 | 0 | 0 | 0 | 0 | 0 | 242421 | 0 | 0 | 0 | 0 | 183 | 0 |
+| computer | 25 | 3718 | 1 | 556 | 1167 | 0 | 0 | 0 | 0 | 0 | 226575 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+## J 66: THE MEASURE HOLDS THE TWO FIGURES AS A TEST (the lead's clause of 7:06 AM) (Dec 6, 2026, 7:37 AM MT)
+
+THE ORDER (the lead, 7:06 AM MT): "ONE CLAUSE INSTEAD, yours, in T52: your measure HOLDS the two figures as a
+test, so that a later change shows: (1) no strike that reaches the knight or passes within 1.0 L comes with a
+warning shorter than its tell; (2) the nearest mark with no part in the window lies farther from him than the
+reach of addendum 041 (read from the data when the data builder's row stands; 3.5 L until then, named, not
+typed twice). If (2) ever fails, THAT is the row for a marker." And the question of J 65, RULED: no row for
+the marks painter or the kit builder now.
+
+TESTS ALONE, NO src: one commit, d25e2e67e0b2f67c992ce8a6c2076a3cf502158b, on agent/boss-39 on top of J 65's
+report (9afa8633). This report is one commit on top and moves no code. src/data/MANIFEST.json,
+work/PICKS.md, tests/sound/owed.json: not touched.
+
+WHAT IT HOLDS:
+- marks-seen.ts, `owedFaults(count, reach)`: of one card's count, the faults in words: (1) a strike that
+  reached him or passed near with a warning shorter than its tell (a mark never seen, or no mark at all, is
+  such a warning: nothing); (2) a mark with no part in the window that lay within the reach of his body.
+  Held by marks-seen.test.ts on made-up hazards (the short warning is a fault; the unseen mark is one only
+  within the reach asked; the two-row card owes nothing).
+- marks-in-window.measure.test.ts: every ride's test gathers the faults of every card and ends
+  `expect(owed).toEqual([])` after its lines are printed, so that a red names the boss, the level, the
+  window, the seed and the card. (1) is held at the near length given at the asking (yours, 1.0 L; with none
+  given, of the strikes that reached him alone).
+- THE REACH is one named line, `MARKER_REACH_L = 3.5`, with your words above it: A STAND-IN BY YOUR WORD, A
+  NUMBER OF THE GAME TYPED IN A TEST until the data's row stands (no row of src/data says it on main or on
+  trial/t51c: I looked). It is measured from his body's rim, the harder reading (a mark within the reach of
+  his place is within it of his rim).
+
+WHAT THIS DOES NOT DO, SAID PLAINLY: the measure runs only when asked (BOSS_MARKS_MEASURE); it is skipped
+whole in `npm test`. So "a later change shows" WHEN THE MEASURE IS RIDDEN (about 18 minutes, two processes),
+not on every `npm test`. MY PICK, built on: it stays so (the whole ride in the folder would add its 18
+minutes to every run of the folder and of npm test). To undo: one line, the `describe.runIf`.
+
+MEASURED ON d25e2e67 (nothing else of mine beside each; niced):
+- `npx tsc --noEmit` exit 0 (7:27 AM).
+- THE FULL MEASURE WITH THE CLAUSE IN IT, 7:08 to 7:26 AM, two processes side by side (`BOSS_MARKS_MEASURE=all
+  BOSS_MARKS_WINDOWS=phone-upright,phone-sideways BOSS_MARKS_NEAR_L=1.0 BOSS_MARKS_CAP_WHATIF=1.35` and the
+  same with `ipad,wide`): 19 tests passed of 19 in each, 0 failed (1,095.38 s and 950.23 s; /tmp/g141a.log,
+  /tmp/g141b.log). So both figures hold on every ride of every window.
+- THE CLAUSE BITES: with the reach set by hand to 6 (in my tree alone, set back before the commit, the file's
+  sha256 the same as before), `BOSS_MARKS_MEASURE=LA1.7 BOSS_MARKS_WINDOWS=phone-upright BOSS_MARKS_NEAR_L=1.0`
+  ends RED, 1 failed and 1 passed of 2 (27.94 s; /tmp/g142.log), naming the Skylord's Swoop (5.68 L) and Cross
+  Swoop (5.63 L) on the upright phone, seed 20261202. At 3.5 the same ride is green in the full measure.
+- `npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`, 7:27 to 7:36 AM: 253 files passed, 1 skipped (254); 4,421 tests
+  passed, 0 failed, 22 skipped, 11 todo (4,454); 541.40 s; then `npm run build` exit 0 (/tmp/g143.log).
+- THE WHOLE npm test: NOT RUN on this sha (your word of 3:36 AM; no src moved). 3.4 GB free.
+- THE TABLES OF J 65 STAND: the tables made by the same script from this run and from J 65's
+  (/tmp/g138a/b.log) are the same to the last figure (`diff`: no line).
+
+PICKS: 3, none new and none dropped (tests/sim/boss/marks-in-window.measure.test.ts). The reach is your
+stand-in, not a pick of mine, and is named here so that it is not lost.
+
+NOT DONE:
+- The reach read from the data (no row yet; when the data builder's row stands, one line).
+- The whole npm test on this sha.
+- lookOf in the measure (not in main).
+- Pike Wall's 25.1 in 100 of unseen steps on the upright phone: named in J 65 as it is; no cure asked.
+
+## J 65: WHETHER A WARNING CAN BE SEEN BEFORE ITS STRIKE: THE RING RULING'S TABLE (a), (b), THE LINE FOR (4), THE ZOOM (Dec 6, 2026, 6:58 AM MT)
+
+THE ORDER (the lead's ring ruling, 5:13 AM MT, and his word of 5:18 AM MT: "YOUR SEVEN READINGS: ALL YES ...
+THE TABLE BY 7:15 AM is right; it is T52's, tests alone"). TESTS ALONE, NO src. Two commits on agent/boss-39
+on top of the T52 hand-in 2c73d73e: 99edcf35 (the counting, the outer ring and the zoom) and
+d812bd364020d1c4abaf6a84e89b67c703b6aece (who takes a hit; the strikes with no warning printed; how near an unseen mark
+lay). This report is one commit on top and moves no code. src/data/MANIFEST.json, work/PICKS.md,
+tests/sound/owed.json: not touched.
+
+WHAT IS IN THE TWO COMMITS (tests/sim/boss/ alone):
+- marks-window.ts: `partIn` (whether any part of a mark's own shape lies in a rectangle) and `gapTo` (the
+  gap between a shape and a point), held by marks-window.test.ts (16 tests).
+- marks-seen.ts (new): the counting, class `Seen`, its seven readings in its header as you took them;
+  held by marks-seen.test.ts (7 tests, on made-up hazards walked step by step).
+- marks-in-window.measure.test.ts: prints MEASURE-STRIKE, MEASURE-UNWARNED, MEASURE-UNSEEN, MEASURE-KNIGHT
+  and MEASURE-OUTER beside what it printed before. The near length and the other cap are typed in no file:
+  `BOSS_MARKS_NEAR_L=1.0 BOSS_MARKS_CAP_WHATIF=1.35` at the asking.
+
+ONE FAULT OF MY OWN COUNTING, FOUND AND MENDED BEFORE THIS TABLE (its figure went into no mail):
+the first full run (on 99edcf35) said of Pike Wall on the upright phone "3 strikes reached his body with no
+part of the mark seen before". That was the measure, not the game. A lord's row is made live, lands and is
+swept from the state within one step, while its fellow row stands live on the far side of the gap: my
+counting gave the rules' word of a hit to the fellow (the only row it still saw) and counted the row that
+landed "a tell lifted" (7 lifted beside 7 reached was the sign). Now the row gone on the step of the hit is
+measured where it last stood, and a mark still in its tell takes no hit; a test of two rows holds it
+(marks-seen.test.ts, "a card of two rows"). The whole measure was ridden again on the mended counting; every
+figure below is of that run.
+
+MEASURED ON d812bd36 (nothing else of mine beside each; niced):
+- `npx tsc --noEmit` exit 0 (6:48 AM).
+- `npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`, 6:48 to 6:57 AM: 253 files passed, 1 skipped (254); 4,421 tests
+  passed, 0 failed, 22 skipped, 11 todo (4,454); 541.57 s; then `npm run build` exit 0 (/tmp/g139.log).
+- THE FULL MEASURE, 6:29 to 6:48 AM, two processes side by side (`BOSS_MARKS_MEASURE=all
+  BOSS_MARKS_WINDOWS=phone-upright,phone-sideways BOSS_MARKS_NEAR_L=1.0 BOSS_MARKS_CAP_WHATIF=1.35` and the
+  same with `ipad,wide`): 19 tests passed of 19 in each, 0 failed (1,089.64 s and 926.92 s; /tmp/g138a.log,
+  /tmp/g138b.log). The two ran beside each other and beside nothing else.
+- THE WHOLE npm test: NOT RUN on this sha (your word of 3:36 AM; no src moved; the measure is skipped whole
+  in it). 3.4 GB free.
+- On the trial head trial/t51c ebe45feb (tree d01f2a86), 6:09 to 6:16 AM, mailed 6:16 AM: tsc 0;
+  tests/sim/boss 258 files passed, 1 skipped; 4,430 passed, 0 failed, 22 skipped, 11 todo; no red.
+WHAT HOLDS WHAT: the geometry (partIn, gapTo, the window under the strip) and the counting are held by the
+two tests named above. EVERY FIGURE OF THE TABLES IS THE MEASURE'S PRINT, HELD BY NO TEST (a probe's, as you
+said: "a table first"). The sums "need" and "the sum's zoom" are ringFit's own, read by the measure, STATED
+by the rule and MEASURED where the table says "the zoom on those steps".
+
+THE RIDES: the measure's own, kept alive (J 64): land 1's six bosses, the three giants beside them and
+Castellan Vane (LA1.10, fight 2), seeds 20261202 and where a window met no boss with it 20261203 (and
+20261204 for the Runner on the computer). No ride from the all-upgrades start (your word of 4:58 AM).
+
+THE HEAD: THE WINDOWS AND THE ZOOM EACH STOOD AT THROUGH THE FIGHTS (least and most on the steps the camera
+was locked on the ring; MEASURED beside the sum STATED by ringFit):
+| window | L wide x tall | the strip | 6 L ring: need | the sum's zoom (STATED) | the zoom, least / most (MEASURED) | the lord's 8 L ring: need | the zoom, least / most (MEASURED) | the Runner's 9 L: need | the zoom, least / most |
+|---|---|---|---|---|---|---|---|---|---|
+| upright phone | 12.23 x 26.50 | 5.96 L | 1.047 | 1.000 (the cap 1.00) | 1.000 / 1.000 | 1.374 | 1.000 / 1.000 | 1.538 | 1.000 / 1.000 |
+| sideways phone | 26.50 x 12.23 | 2.94 L | 1.379 | 1.250 (held at the cap 1.25) | 1.250 / 1.250 | 1.809 | 1.250 / 1.250 | 2.025 | 1.250 / 1.250 |
+| iPad | 20.78 x 15.59 | 3.21 L | 1.034 | 1.085 | 1.085 / 1.085 | 1.357 | 1.026 / 1.250 | 1.518 | 1.250 / 1.250 |
+| computer | 24.00 x 13.50 | 2.59 L | 1.174 | 1.232 | 1.232 / 1.232 | 1.540 | 1.026 / 1.250 | 1.724 | 1.250 / 1.250 |
+So your 1.232 and 1.085 are MEASURED on every locked step of every 6 L ring fight on the computer and the
+iPad (the least, the middle and the most are the same figure). The lord's 1.026 is the camera easing out to
+the cap at the fight's start; its middle is 1.250.
+
+(a) IN SHORT: NO STRIKE THAT REACHED THE KNIGHT OR PASSED WITHIN 1.0 L OF HIM CAME WITH A WARNING SHORTER
+THAN ITS TELL, ON ANY WINDOW. Counted strikes (reached his body + passed within 1.0 L): upright phone
+610 + 1,213 of 3,525 strikes (26 rows, a card a ride); sideways phone 303 + 397 of 1,903 (22 rows); iPad
+206 + 335 of 1,452 (23 rows); computer 134 + 171 of 870 (23 rows). Of all of them: a warning shorter than the tell as
+laid 0; no part of the mark seen before 0; no mark shown at all 0.
+PIKE WALL AND GATE THRUST FIRST (the lord; seconds; least / middle):
+| card | window | strikes | reached | passed within 1.0 L | the tell as laid | warning to the live step | to the step it reached or passed him | shorter than the tell | never seen |
+|---|---|---|---|---|---|---|---|---|---|
+| Pike Wall | upright phone | 126 | 7 | 8 | 1.25 | 1.25 / 1.25 | 1.43 / 1.43 | 0 | 0 |
+| Pike Wall | sideways phone | 320 | 26 | 28 | 1.25 | 1.25 / 1.25 | 1.43 / 1.43 | 0 | 0 |
+| Pike Wall | iPad | 166 | 10 | 7 | 1.25 | 1.25 / 1.25 | 1.43 / 1.43 | 0 | 0 |
+| Pike Wall | computer | 168 | 10 | 11 | 1.25 | 1.25 / 1.25 | 1.43 / 1.43 | 0 | 0 |
+| Gate Thrust | upright phone | 187 | 26 | 38 | 1.05 to 1.25 | 1.05 / 1.05 | 1.10 / 1.22 | 0 | 0 |
+| Gate Thrust | sideways phone | 499 | 64 | 83 | 1.05 to 1.25 | 1.05 / 1.05 | 1.08 / 1.18 | 0 | 0 |
+| Gate Thrust | iPad | 221 | 24 | 40 | 1.05 to 1.25 | 1.05 / 1.05 | 1.10 / 1.27 | 0 | 0 |
+| Gate Thrust | computer | 243 | 48 | 48 | 1.05 to 1.25 | 1.05 / 1.05 | 1.20 / 1.22 | 0 | 0 |
+(A row of Pike Wall and of Gate Thrust is a strike of its own: a card lays several. Pike Wall's 1.43 s is its
+tell and the 0.18 s to the pike tips, through which the mark stays shown.)
+WHERE A WARNING WAS SHORT IT WAS OF A STRIKE THAT CAME NOWHERE NEAR HIM (of ALL strikes, wherever he stood;
+none of these reached him or passed within 1.0 L): upright phone: Pike Wall 29 of 126 shorter than the tell,
+24 of them never seen; Gate Thrust 5 and 3 of 187; the Skylord's Rookery Call 5 and 3 of 36; its Swoop 2
+and 2 of 72. Sideways phone: the Skylord's Swoop 1 and 1 of 92. iPad and computer: none. Every other card: 0.
+
+(b) IN SHORT: A MARK WITH NO PART IN THE WINDOW WAS MET ON THE UPRIGHT PHONE (3,892 of 209,705 marks' steps,
+1.9 %) AND ONCE ON THE SIDEWAYS PHONE (226 of 132,989, 0.2 %); NEVER ON THE iPad (0 of 98,149) OR THE COMPUTER
+(0 of 61,400). No step of any tell showed no mark at all.
+| boss | card | window | its marks' steps | no part in the window | an attack-entry chevron stood for it | the boss's marker stood | neither | the nearest such mark to his body |
+|---|---|---|---|---|---|---|---|---|
+| The lord | Pike Wall | upright phone | 10,836 | 2,719 (25.1 %) | 0 | 1,895 | 824 | 5.83 L |
+| The lord | Gate Thrust | upright phone | 11,817 | 318 (2.7 %) | 0 | 318 | 0 | 6.14 L |
+| The lord | Last Gate | upright phone | 2,436 | 61 (2.5 %) | 0 | 61 | 0 | 5.95 L |
+| Skylord | Cross Swoop | upright phone | 9,717 | 90 (0.9 %) | 0 | 90 | 0 | 5.63 L |
+| Skylord | Rookery Call | upright phone | 1,956 | 281 (14.4 %) | 0 | 281 | 0 | 6.07 L |
+| Skylord | Swoop | upright phone | 5,208 | 423 (8.1 %) | 0 | 382 | 41 | 5.68 L |
+| Skylord | Swoop | sideways phone | 6,648 | 226 (3.4 %) | 0 | 0 | 226 | 8.43 L |
+Every other card on every window: 0 such steps. What the rows say:
+- TELLS WITH NO MARKER AT ALL (the cure you route to the marker's and the mark's owners): Pike Wall on the
+  upright phone, 824 steps; the Skylord's Swoop, 41 steps on the upright phone and 226 on the sideways
+  phone. On those steps the boss itself was in the window (so its marker does not stand) and the mark was
+  not. The nearest of them lay 5.68 L from his body (Swoop, upright), 5.83 L (Pike Wall) and 8.43 L (Swoop,
+  sideways): none was near him on such a step. And every strike that did reach him or pass within 1.0 L
+  had its mark in the window from the first step of its tell (table (a): his warning equal to the tell).
+- AN ATTACK-ENTRY CHEVRON STOOD ON NO UNSEEN STEP, and by its own rule it cannot: it stands where a lane's
+  middle line enters the HUD-safe rectangle, which lies inside the window, so a mark with no part in the
+  window has none (STATED from src/ui/edge-marker.ts; MEASURED as the 0 of that column on 4,118 steps). It
+  does stand beside marks that ARE partly in view: of all marks' steps, upright phone 16,480 (the Marksman's
+  Tracking Burst 9,758 and 2,558; the Skylord's Cross Swoop 2,025, Swoop 1,040; Gate Thrust 763; Last Gate
+  262; Pike Wall 70; the Giant Charger's Wall Breaker 4), sideways phone 248 (Cross Swoop 227, Gate Thrust
+  21), iPad and computer 0.
+- THE KNIGHT HIMSELF: his place and every part of his body lay in the window under the strip on every step
+  of every fight on every window (0 steps out).
+
+(4) THE LINE FOR BRANDON. THE 6 L RING, THE WHOLE OUTER RING (the floor and its band, 12.80 L across) IN THE
+HUD-CLEAR WINDOW, at the cap 1.25 as built, and at 1.35 by the rule's own sum (no code moved):
+| window | 6 L ring fights ridden | steps locked on the ring | the whole outer ring in the window, cap 1.25 | at the cap 1.35 |
+|---|---|---|---|---|
+| iPad | 8 | 153,020 | 153,017 (100.0 %; 99.998 %) | 153,017: the same, the sum's zoom still 1.085 |
+| computer | 8 | 75,814 | 75,812 (100.0 %; 99.997 %) | 75,812: the same, the sum's zoom still 1.232 |
+| sideways phone | 8 | 156,528 | 0 (0.0 %; out by 1.73 to 1.83 L at its worst) | 0 (0.0 %): the zoom 1.350, the ring asks 1.379 |
+| upright phone | 10 | 294,953 | 0 (0.0 %; out by 5.55 to 6.17 L at its worst) | not asked: its cap is 1.00 |
+(The 3 and 2 steps short of all on the iPad and the computer are single steps of five rides, out by 0.018 to
+0.037 L. Of ALL the steps of those fights, locked or not: iPad 153,017 of 154,480, 99.05 %; computer 75,812
+of 77,314, 98.06 %: the rest are the steps before the camera has locked.)
+SO: on the computer and the iPad a 6 L ring already lies whole in the window at the cap 1.25, and a cap of
+1.35 would move neither zoom nor share. I see nothing in the measured share that asks a cap of Brandon; your
+recommendation of 5:18 AM stands on these figures. The lord's 8 L ring (16.80 L) and the Runner's 9 L
+(18.80 L) lie whole on no window at 1.25 or 1.35 (they ask 1.357 to 2.025); that is the plan's own, not a
+fault.
+
+PICKS: 3, none new and none dropped (J 63: the strip; the rider; "at 1.00x"). The seven readings are yours
+of 5:18 AM, in marks-seen.ts's header. The measure still reads its own rider (NarrowEyes): lookOf is not in
+main.
+
+NOT DONE:
+- No figure of these tables is held by a test (a probe's). If you want one held (say "no counted strike of
+  land 1 with a warning shorter than its tell, on the four windows"), it is a ride of about 18 minutes in the
+  folder: say so and I build it as a measure-backed test with its own named limit.
+- The whole npm test on this sha.
+- lookOf in the measure (when it is in main: the measure reads it, drops its copy and the pick, rows ridden
+  once more).
+
+QUESTIONS, each with my pick:
+1. The 824 + 41 + 226 steps of a mark out of the window with no marker: a row for the marks painter and the
+   kit builder? The plan names markers for off-screen "lanes", and the chevron as built stands only for a
+   lane that enters the window; against that, the nearest such mark lay 5.68 L from him and every strike
+   that came within 1.0 L was warned its whole tell. MY PICK: a low row, Pike Wall's alone (a lane), after
+   every row a player meets in his first ten minutes; none for the Skylord's Swoop.
+
+THE WHOLE TABLES (made from /tmp/g138a.log and /tmp/g138b.log by a script of mine, a row a card, a window
+and a ride):
+
+(a) THE STRIKES. A row a card, a window and a ride. "counted" = the strikes that reached the knight's body or passed within the near length given; seconds; "least / middle". The last four columns are of ALL the card's strikes of the ride, wherever the knight stood.
+
+| boss | card | window | seed | strikes | tells lifted | reached his body | passed near, not reached | the tell as laid, s | counted: warning to the live step, least / middle, s | counted: to the step it reached or passed him, least / middle, s | counted: shorter than the tell | counted: no part of the mark seen before | counted: no mark at all | all: warning to the live step, least / middle, s | all: shorter than the tell | all: no part seen before the live step | all: no mark at all |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| The lord (LA1.10 fight 2) | Pike Wall | upright phone | 20261202 | 126 | 0 | 7 | 8 | 1.25 | 1.25 / 1.25 | 1.43 / 1.43 | 0 | 0 | 0 | 0.00 / 1.25 | 29 | 24 | 0 |
+| The lord (LA1.10 fight 2) | Pike Wall | sideways phone | 20261203 | 320 | 0 | 26 | 28 | 1.25 | 1.25 / 1.25 | 1.43 / 1.43 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Pike Wall | iPad | 20261202 | 166 | 0 | 10 | 7 | 1.25 | 1.25 / 1.25 | 1.43 / 1.43 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Pike Wall | computer | 20261202 | 168 | 0 | 10 | 11 | 1.25 | 1.25 / 1.25 | 1.43 / 1.43 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | upright phone | 20261202 | 187 | 0 | 26 | 38 | 1.05 to 1.25 | 1.05 / 1.05 | 1.10 / 1.22 | 0 | 0 | 0 | 0.00 / 1.05 | 5 | 3 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | sideways phone | 20261203 | 499 | 0 | 64 | 83 | 1.05 to 1.25 | 1.05 / 1.05 | 1.08 / 1.18 | 0 | 0 | 0 | 1.05 / 1.05 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | iPad | 20261202 | 221 | 0 | 24 | 40 | 1.05 to 1.25 | 1.05 / 1.05 | 1.10 / 1.27 | 0 | 0 | 0 | 1.05 / 1.05 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | computer | 20261202 | 243 | 0 | 48 | 48 | 1.05 to 1.25 | 1.05 / 1.05 | 1.20 / 1.22 | 0 | 0 | 0 | 1.05 / 1.05 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Banner Reversal | iPad | 20261202 | 1 | 0 | 0 | 0 | 1.25 | none counted | - | - | - | - | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Banner Reversal | computer | 20261202 | 1 | 0 | 0 | 1 | 1.25 | 1.25 / 1.25 | 1.50 / 1.50 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Sweep | upright phone | 20261202 | 4 | 0 | 2 | 1 | 1.25 | 1.25 / 1.25 | 1.25 / 1.42 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Sweep | sideways phone | 20261203 | 22 | 0 | 12 | 10 | 1.25 | 1.25 / 1.25 | 1.25 / 1.28 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Sweep | computer | 20261202 | 2 | 0 | 2 | 0 | 1.25 | 1.25 / 1.25 | 1.25 / 1.25 | 0 | 0 | 0 | 1.25 / 1.25 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Last Gate | upright phone | 20261202 | 28 | 0 | 1 | 5 | 1.45 | 1.45 / 1.45 | 1.73 / 1.80 | 0 | 0 | 0 | 1.45 / 1.45 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Last Gate | iPad | 20261202 | 30 | 0 | 1 | 5 | 1.45 | 1.45 / 1.45 | 1.70 / 1.82 | 0 | 0 | 0 | 1.45 / 1.45 | 0 | 0 | 0 |
+| The lord (LA1.10 fight 2) | Last Gate | computer | 20261202 | 33 | 0 | 3 | 8 | 1.45 | 1.45 / 1.45 | 1.65 / 1.73 | 0 | 0 | 0 | 1.45 / 1.45 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | upright phone | 20261202 | 36 | 0 | 10 | 17 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | sideways phone | 20261202 | 5 | 0 | 0 | 3 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | iPad | 20261202 | 13 | 0 | 2 | 4 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | upright phone | 20261202 | 37 | 0 | 4 | 20 | 0.90 to 1.10 | 0.90 / 0.90 | 1.17 / 1.25 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | sideways phone | 20261202 | 15 | 0 | 0 | 7 | 0.90 to 1.10 | 0.90 / 0.90 | 1.22 / 1.35 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | iPad | 20261202 | 21 | 1 | 0 | 5 | 0.90 to 1.10 | 0.90 / 0.90 | 1.30 / 1.33 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | computer | 20261202 | 7 | 0 | 0 | 3 | 0.90 to 1.10 | 0.90 / 0.90 | 1.27 / 1.28 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | upright phone | 20261202 | 8 | 0 | 1 | 3 | 1.10 to 1.30 | 1.10 / 1.10 | 1.37 / 1.43 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | sideways phone | 20261202 | 9 | 0 | 1 | 1 | 1.10 to 1.30 | 1.10 / 1.10 | 1.52 / 1.52 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | iPad | 20261202 | 8 | 0 | 1 | 1 | 1.10 to 1.30 | 1.10 / 1.10 | 1.60 / 1.60 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | computer | 20261202 | 6 | 0 | 0 | 2 | 1.10 to 1.30 | 1.10 / 1.10 | 1.40 / 1.40 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | upright phone | 20261202 | 4 | 0 | 3 | 0 | 1.00 to 1.20 | 1.00 / 1.00 | 1.25 / 1.33 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | sideways phone | 20261202 | 4 | 0 | 2 | 1 | 1.00 to 1.20 | 1.00 / 1.00 | 1.25 / 1.25 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | iPad | 20261202 | 5 | 0 | 3 | 0 | 1.00 to 1.20 | 1.00 / 1.00 | 1.43 / 1.45 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | computer | 20261202 | 4 | 0 | 2 | 2 | 1.00 to 1.20 | 1.00 / 1.00 | 1.30 / 1.43 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | upright phone | 20261202 | 4 | 0 | 0 | 2 | 0.90 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | sideways phone | 20261202 | 18 | 0 | 0 | 1 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | iPad | 20261202 | 19 | 0 | 0 | 3 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | computer | 20261202 | 15 | 0 | 0 | 0 | 0.90 to 1.10 | none counted | - | - | - | - | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | upright phone | 20261202 | 20 | 0 | 0 | 0 | 0.90 to 1.10 | none counted | - | - | - | - | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | sideways phone | 20261202 | 59 | 2 | 0 | 1 | 0.90 to 1.10 | 0.90 / 0.90 | 1.08 / 1.08 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | iPad | 20261202 | 65 | 0 | 0 | 3 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | computer | 20261202 | 70 | 0 | 0 | 3 | 0.90 to 1.10 | 0.90 / 0.90 | 0.90 / 1.05 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | upright phone | 20261202 | 1005 | 0 | 172 | 423 | 0.90 to 1.10 | 0.90 / 0.90 | 0.93 / 1.00 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | upright phone | 20261203 | 205 | 0 | 29 | 85 | 0.90 to 1.10 | 0.90 / 0.90 | 0.93 / 1.00 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | sideways phone | 20261202 | 250 | 0 | 49 | 101 | 0.90 to 1.10 | 0.90 / 0.90 | 0.93 / 1.02 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | iPad | 20261202 | 255 | 0 | 46 | 109 | 0.90 to 1.10 | 0.90 / 0.90 | 0.95 / 1.05 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | computer | 20261202 | 85 | 0 | 15 | 35 | 0.90 to 1.10 | 0.90 / 0.90 | 0.95 / 1.03 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | upright phone | 20261202 | 1203 | 0 | 244 | 428 | 0.90 to 1.10 | 0.90 / 0.90 | 0.93 / 1.05 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | upright phone | 20261203 | 276 | 0 | 42 | 94 | 0.90 to 1.10 | 0.90 / 0.90 | 0.92 / 1.07 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | sideways phone | 20261202 | 297 | 0 | 68 | 118 | 0.90 to 1.10 | 0.90 / 0.90 | 0.93 / 1.07 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | iPad | 20261202 | 342 | 0 | 61 | 116 | 0.90 to 1.10 | 0.90 / 0.90 | 0.97 / 1.07 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | computer | 20261202 | 90 | 1 | 18 | 33 | 0.90 to 1.10 | 0.90 / 0.90 | 0.93 / 1.07 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | upright phone | 20261202 | 5 | 0 | 1 | 1 | 1.10 | 1.10 / 1.10 | 1.10 / 1.10 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | sideways phone | 20261202 | 3 | 0 | 0 | 0 | 1.10 | none counted | - | - | - | - | 1.10 / 1.10 | 0 | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | iPad | 20261202 | 3 | 0 | 0 | 2 | 1.10 | 1.10 / 1.10 | 2.55 / 2.55 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | computer | 20261204 | 2 | 0 | 0 | 0 | 1.10 | none counted | - | - | - | - | 1.10 / 1.10 | 0 | 0 | 0 |
+| Runner (LA1.6 fight 0) | Knife Flick | upright phone | 20261202 | 3 | 0 | 1 | 2 | 1.10 | 1.10 / 1.10 | 1.10 / 1.10 | 0 | 0 | 0 | 1.10 / 1.10 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | upright phone | 20261202 | 14 | 0 | 7 | 3 | 1.00 to 3.40 | 1.00 / 1.00 | 1.47 / 2.17 | 0 | 0 | 0 | 1.00 / 1.20 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | sideways phone | 20261202 | 22 | 0 | 10 | 6 | 1.00 to 3.40 | 1.00 / 1.20 | 1.47 / 2.12 | 0 | 0 | 0 | 1.00 / 1.20 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | iPad | 20261202 | 16 | 0 | 5 | 4 | 1.00 to 3.40 | 1.00 / 2.12 | 1.57 / 2.12 | 0 | 0 | 0 | 1.00 / 1.20 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | computer | 20261202 | 12 | 0 | 3 | 4 | 1.00 to 3.40 | 1.00 / 1.00 | 1.55 / 2.05 | 0 | 0 | 0 | 1.00 / 1.20 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | upright phone | 20261202 | 21 | 0 | 9 | 11 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | sideways phone | 20261202 | 33 | 0 | 22 | 10 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | iPad | 20261202 | 24 | 0 | 16 | 4 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | computer | 20261202 | 18 | 0 | 13 | 3 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | upright phone | 20261202 | 28 | 0 | 2 | 6 | 2.00 to 2.20 | 2.00 / 2.00 | 2.00 / 2.00 | 0 | 0 | 0 | 2.00 / 2.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | sideways phone | 20261202 | 44 | 0 | 3 | 4 | 2.00 to 2.20 | 2.00 / 2.00 | 2.00 / 2.00 | 0 | 0 | 0 | 2.00 / 2.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | iPad | 20261202 | 28 | 4 | 2 | 2 | 2.00 to 2.20 | 2.00 / 2.00 | 2.00 / 2.00 | 0 | 0 | 0 | 2.00 / 2.00 | 0 | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | computer | 20261202 | 24 | 0 | 0 | 4 | 2.00 to 2.20 | 2.00 / 2.00 | 2.00 / 2.00 | 0 | 0 | 0 | 2.00 / 2.00 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | upright phone | 20261203 | 47 | 0 | 1 | 15 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.33 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | sideways phone | 20261202 | 14 | 0 | 0 | 3 | 1.00 to 1.20 | 1.00 / 1.00 | 1.25 / 1.35 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | iPad | 20261202 | 11 | 0 | 0 | 2 | 1.00 to 1.20 | 1.00 / 1.00 | 1.32 / 1.32 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | computer | 20261202 | 11 | 1 | 1 | 2 | 1.00 to 1.20 | 1.00 / 1.00 | 1.27 / 1.37 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | upright phone | 20261203 | 46 | 0 | 9 | 12 | 1.10 to 1.82 | 1.10 / 1.60 | 1.30 / 1.62 | 0 | 0 | 0 | 1.10 / 1.20 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | sideways phone | 20261202 | 12 | 0 | 0 | 2 | 1.10 to 2.00 | 1.80 / 1.80 | 1.80 / 1.80 | 0 | 0 | 0 | 1.10 / 1.30 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | iPad | 20261202 | 12 | 0 | 1 | 1 | 1.10 to 2.00 | 1.73 / 1.73 | 1.73 / 1.73 | 0 | 0 | 0 | 1.10 / 1.27 | 0 | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | computer | 20261202 | 12 | 0 | 1 | 3 | 1.10 to 2.00 | 1.10 / 1.80 | 1.58 / 1.80 | 0 | 0 | 0 | 1.10 / 1.30 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | upright phone | 20261202 | 36 | 1 | 16 | 9 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | sideways phone | 20261202 | 47 | 0 | 0 | 11 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | iPad | 20261202 | 36 | 0 | 19 | 0 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | computer | 20261202 | 11 | 0 | 7 | 3 | 1.00 to 1.20 | 1.00 / 1.00 | 1.00 / 1.00 | 0 | 0 | 0 | 1.00 / 1.00 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | upright phone | 20261202 | 72 | 0 | 13 | 13 | 1.20 to 1.40 | 1.20 / 1.20 | 1.38 / 2.07 | 0 | 0 | 0 | 1.20 / 1.40 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | sideways phone | 20261202 | 92 | 0 | 3 | 5 | 1.20 to 1.40 | 1.20 / 3.33 | 1.90 / 3.42 | 0 | 0 | 0 | 1.20 / 1.40 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | iPad | 20261202 | 70 | 0 | 10 | 11 | 1.20 to 1.40 | 1.20 / 3.07 | 1.55 / 3.23 | 0 | 0 | 0 | 1.20 / 1.40 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | computer | 20261202 | 22 | 0 | 6 | 4 | 1.20 to 1.40 | 1.20 / 1.20 | 1.67 / 2.17 | 0 | 0 | 0 | 1.20 / 1.40 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | upright phone | 20261202 | 36 | 0 | 9 | 8 | 0.90 to 1.10 | 0.90 / 0.90 | 1.18 / 1.25 | 0 | 0 | 0 | 0.00 / 0.90 | 5 | 3 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | sideways phone | 20261202 | 46 | 0 | 1 | 0 | 0.90 to 1.10 | 1.10 / 1.10 | 1.50 / 1.50 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | iPad | 20261202 | 35 | 0 | 4 | 9 | 0.90 to 1.10 | 0.90 / 0.90 | 1.28 / 1.38 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | computer | 20261202 | 11 | 0 | 3 | 0 | 0.90 to 1.10 | 0.90 / 0.90 | 1.23 / 1.23 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | upright phone | 20261202 | 72 | 0 | 1 | 7 | 1.20 to 1.40 | 1.20 / 1.20 | 1.58 / 1.85 | 0 | 0 | 0 | 0.00 / 1.20 | 2 | 2 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | sideways phone | 20261202 | 92 | 0 | 42 | 2 | 1.20 to 1.40 | 1.20 / 1.20 | 1.32 / 1.38 | 0 | 0 | 0 | 0.00 / 1.20 | 1 | 1 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | iPad | 20261202 | 70 | 0 | 1 | 7 | 1.20 to 1.40 | 1.20 / 1.20 | 1.30 / 1.98 | 0 | 0 | 0 | 1.20 / 1.20 | 0 | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | computer | 20261202 | 22 | 0 | 1 | 2 | 1.20 to 1.40 | 1.20 / 1.20 | 1.58 / 1.62 | 0 | 0 | 0 | 1.20 / 1.20 | 0 | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | upright phone | 20261203 | 2 | 0 | 0 | 2 | 0.90 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | sideways phone | 20261202 | 0 | 1 | 0 | 0 | - | none counted | - | - | - | - | - | - | - | - |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | iPad | 20261202 | 1 | 0 | 0 | 0 | 0.90 | none counted | - | - | - | - | 0.90 / 0.90 | 0 | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | computer | 20261202 | 1 | 0 | 1 | 0 | 0.90 | 0.90 / 0.90 | 0.90 / 0.90 | 0 | 0 | 0 | 0.90 / 0.90 | 0 | 0 | 0 |
+
+(b) THE TELLS. A mark a step. "no part in the window" = no part of the mark's own shape in the window under the strip.
+
+| boss | card | window | seed | its marks' steps | no part in the window | of those: an attack-entry chevron stood for it | the boss's marker stood | neither | the nearest such mark to his body | the nearest with neither | of ALL its marks' steps: a chevron stood for it | steps of its tells with no mark shown |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| The lord (LA1.10 fight 2) | Pike Wall | upright phone | 20261202 | 10836 | 2719 (25.1 %) | 0 | 1895 | 824 | 5.83 L | 5.83 L | 70 | 0 |
+| The lord (LA1.10 fight 2) | Pike Wall | sideways phone | 20261203 | 27520 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Pike Wall | iPad | 20261202 | 14276 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Pike Wall | computer | 20261202 | 14448 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | upright phone | 20261202 | 11817 | 318 (2.7 %) | 0 | 318 | 0 | 6.14 L | none | 763 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | sideways phone | 20261203 | 31473 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 21 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | iPad | 20261202 | 13959 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Thrust | computer | 20261202 | 15345 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Banner Reversal | iPad | 20261202 | 75 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Banner Reversal | computer | 20261202 | 75 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Sweep | upright phone | 20261202 | 300 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Sweep | sideways phone | 20261203 | 1650 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Gate Sweep | computer | 20261202 | 150 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Last Gate | upright phone | 20261202 | 2436 | 61 (2.5 %) | 0 | 61 | 0 | 5.95 L | none | 262 | 0 |
+| The lord (LA1.10 fight 2) | Last Gate | iPad | 20261202 | 2610 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| The lord (LA1.10 fight 2) | Last Gate | computer | 20261202 | 2871 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | upright phone | 20261202 | 1956 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | sideways phone | 20261202 | 282 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Giant Hook | iPad | 20261202 | 714 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | upright phone | 20261202 | 2010 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | sideways phone | 20261202 | 822 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | iPad | 20261202 | 1182 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Swarmer (LA1.1 fight 0) | Warcry Rally | computer | 20261202 | 390 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | upright phone | 20261202 | 552 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | sideways phone | 20261202 | 618 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | iPad | 20261202 | 552 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Breaker Charge | computer | 20261202 | 408 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | upright phone | 20261202 | 272 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | sideways phone | 20261202 | 252 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | iPad | 20261202 | 312 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Breaker (LA1.3 fight 0) | Quake Stomp | computer | 20261202 | 252 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | upright phone | 20261202 | 216 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | sideways phone | 20261202 | 984 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | iPad | 20261202 | 1038 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Giant Cut-in | computer | 20261202 | 822 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | upright phone | 20261202 | 1116 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | sideways phone | 20261202 | 3283 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | iPad | 20261202 | 3562 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Pack Flanker (LA1.2 fight 0) | Pounce Chain | computer | 20261202 | 3816 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | upright phone | 20261202 | 54330 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | upright phone | 20261203 | 11190 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | sideways phone | 20261202 | 13560 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | iPad | 20261202 | 13830 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Fan Volley | computer | 20261202 | 4650 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | upright phone | 20261202 | 65034 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 9758 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | upright phone | 20261203 | 15040 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 2558 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | sideways phone | 20261202 | 16110 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | iPad | 20261202 | 18540 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Marksman (LA1.4 fight 0) | Tracking Burst | computer | 20261202 | 4933 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | upright phone | 20261202 | 330 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | sideways phone | 20261202 | 198 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | iPad | 20261202 | 198 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Runner (LA1.6 fight 0) | Caltrop Spill | computer | 20261204 | 132 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Runner (LA1.6 fight 0) | Knife Flick | upright phone | 20261202 | 198 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | upright phone | 20261202 | 1567 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | sideways phone | 20261202 | 2273 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | iPad | 20261202 | 1672 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Fuse Roll | computer | 20261202 | 1364 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | upright phone | 20261202 | 1296 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | sideways phone | 20261202 | 2016 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | iPad | 20261202 | 1476 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Keg Lob | computer | 20261202 | 1116 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | upright phone | 20261202 | 3408 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | sideways phone | 20261202 | 5328 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | iPad | 20261202 | 3720 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Bombardier (LA1.5 fight 0) | Powder Ring | computer | 20261202 | 2928 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | upright phone | 20261203 | 2844 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | sideways phone | 20261202 | 864 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | iPad | 20261202 | 672 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Giant Ram | computer | 20261202 | 695 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | upright phone | 20261203 | 3756 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 4 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | sideways phone | 20261202 | 1054 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | iPad | 20261202 | 1032 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Giant Charger (LA1.4 fight 1) | Wall Breaker | computer | 20261202 | 1068 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | upright phone | 20261202 | 2212 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | sideways phone | 20261202 | 2832 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | iPad | 20261202 | 2172 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Block Drop | computer | 20261202 | 672 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | upright phone | 20261202 | 9717 | 90 (0.9 %) | 0 | 90 | 0 | 5.63 L | none | 2025 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | sideways phone | 20261202 | 12722 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 227 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | iPad | 20261202 | 9537 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Cross Swoop | computer | 20261202 | 2997 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | upright phone | 20261202 | 1956 | 281 (14.4 %) | 0 | 281 | 0 | 6.07 L | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | sideways phone | 20261202 | 2496 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | iPad | 20261202 | 1902 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Rookery Call | computer | 20261202 | 606 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | upright phone | 20261202 | 5208 | 423 (8.1 %) | 0 | 382 | 41 | 5.68 L | 5.68 L | 1040 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | sideways phone | 20261202 | 6648 | 226 (3.4 %) | 0 | 0 | 226 | 8.43 L | 8.43 L | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | iPad | 20261202 | 5064 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Skylord (LA1.7 fight 0) | Swoop | computer | 20261202 | 1608 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | upright phone | 20261203 | 108 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | sideways phone | 20261202 | 4 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | iPad | 20261202 | 54 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+| Warlord (LA1.8 fight 0) | Scimitar Reave | computer | 20261202 | 54 | 0 (0.0 %) | 0 | 0 | 0 | none | none | 0 | 0 |
+
+THE OUTER RING AND THE ZOOM (point 4, and the lead's word of 5:18 AM). A row a fight, a window and a ride.
+
+| boss | window | seed | ring | outer | the strip, of the window | need | cap | the sum's zoom | steps locked | the zoom on those steps: least / middle / most | the whole outer ring in the window | at the other cap: the sum's zoom | the whole outer ring would lie in the window | steps of the fight | the knight's place out of the window | some part of his body out |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| The lord (LA1.10 fight 2) | upright phone | 20261202 | 8.00 L | 16.80 L | 5.96 L of 12.23 x 26.50 L | 1.374 | 1.00 | 1.000 (fits across false, down true) | 78234 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 10.096 L) | not asked | - | 78414 | 0 (0.0 %) | 0 (0.0 %) |
+| The lord (LA1.10 fight 2) | sideways phone | 20261203 | 8.00 L | 16.80 L | 2.94 L of 26.50 x 12.23 L | 1.809 | 1.25 | 1.250 (fits across true, down false) | 191492 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 8.359 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 191672 | 0 (0.0 %) | 0 (0.0 %) |
+| The lord (LA1.10 fight 2) | iPad | 20261202 | 8.00 L | 16.80 L | 3.21 L of 20.78 x 15.59 L | 1.357 | 1.25 | 1.250 (fits across true, down false) | 94291 | 1.026 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 6.424 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 94471 | 0 (0.0 %) | 0 (0.0 %) |
+| The lord (LA1.10 fight 2) | computer | 20261202 | 8.00 L | 16.80 L | 2.59 L of 24.00 x 13.50 L | 1.540 | 1.25 | 1.250 (fits across true, down false) | 101102 | 1.026 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 9.945 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 101282 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Swarmer (LA1.1 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 20307 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.075 L) | not asked | - | 20487 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Swarmer (LA1.1 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 8261 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.833 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 8441 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Swarmer (LA1.1 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 11582 | 1.085 / 1.085 / 1.085 | 11582 (100.0 %; at its worst out by 0.000 L) | 1.085 (cap 1.35) | 11582 (100.0 %) | 11762 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Swarmer (LA1.1 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 3896 | 1.232 / 1.232 / 1.232 | 3896 (100.0 %; at its worst out by 0.000 L) | 1.232 (cap 1.35) | 3896 (100.0 %) | 4116 | 0 (0.0 %) | 0 (0.0 %) |
+| Breaker (LA1.3 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 2998 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 5.967 L) | not asked | - | 3178 | 0 (0.0 %) | 0 (0.0 %) |
+| Breaker (LA1.3 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 3172 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.799 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 3352 | 0 (0.0 %) | 0 (0.0 %) |
+| Breaker (LA1.3 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 3339 | 1.085 / 1.085 / 1.085 | 3339 (100.0 %; at its worst out by 0.000 L) | 1.085 (cap 1.35) | 3339 (100.0 %) | 3519 | 0 (0.0 %) | 0 (0.0 %) |
+| Breaker (LA1.3 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 2707 | 1.232 / 1.232 / 1.232 | 2707 (100.0 %; at its worst out by 0.000 L) | 1.232 (cap 1.35) | 2707 (100.0 %) | 2907 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Pack Flanker (LA1.2 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 5251 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.051 L) | not asked | - | 5431 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Pack Flanker (LA1.2 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 13872 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.833 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 14052 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Pack Flanker (LA1.2 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 16924 | 1.085 / 1.085 / 1.085 | 16923 (100.0 %; at its worst out by 0.020 L) | 1.085 (cap 1.35) | 16923 (100.0 %) | 17104 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Pack Flanker (LA1.2 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 15197 | 1.232 / 1.232 / 1.232 | 15197 (100.0 %; at its worst out by 0.000 L) | 1.232 (cap 1.35) | 15197 (100.0 %) | 15377 | 0 (0.0 %) | 0 (0.0 %) |
+| Marksman (LA1.4 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 131221 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.101 L) | not asked | - | 131401 | 0 (0.0 %) | 0 (0.0 %) |
+| Marksman (LA1.4 fight 0) | upright phone | 20261203 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 29255 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.027 L) | not asked | - | 29435 | 0 (0.0 %) | 0 (0.0 %) |
+| Marksman (LA1.4 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 32460 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.833 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 32640 | 0 (0.0 %) | 0 (0.0 %) |
+| Marksman (LA1.4 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 36173 | 1.085 / 1.085 / 1.085 | 36172 (100.0 %; at its worst out by 0.018 L) | 1.085 (cap 1.35) | 36172 (100.0 %) | 36353 | 0 (0.0 %) | 0 (0.0 %) |
+| Marksman (LA1.4 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 10259 | 1.232 / 1.232 / 1.232 | 10259 (100.0 %; at its worst out by 0.000 L) | 1.232 (cap 1.35) | 10259 (100.0 %) | 10439 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | upright phone | 20261202 | 9.00 L | 18.80 L | 5.96 L of 12.23 x 26.50 L | 1.538 | 1.00 | 1.000 (fits across false, down true) | 2163 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 12.042 L) | not asked | - | 2343 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | sideways phone | 20261202 | 9.00 L | 18.80 L | 2.94 L of 26.50 x 12.23 L | 2.025 | 1.25 | 1.250 (fits across true, down false) | 2121 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 10.005 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2301 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | iPad | 20261202 | 9.00 L | 18.80 L | 3.21 L of 20.78 x 15.59 L | 1.518 | 1.25 | 1.250 (fits across true, down false) | 2024 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 4.823 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2204 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | computer | 20261202 | 9.00 L | 18.80 L | 2.59 L of 24.00 x 13.50 L | 1.724 | 1.25 | 1.250 (fits across true, down false) | 2080 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 8.483 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2260 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | computer | 20261203 | 9.00 L | 18.80 L | 2.59 L of 24.00 x 13.50 L | 1.724 | 1.25 | 1.250 (fits across true, down false) | 2151 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 8.339 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2331 | 0 (0.0 %) | 0 (0.0 %) |
+| Runner (LA1.6 fight 0) | computer | 20261204 | 9.00 L | 18.80 L | 2.59 L of 24.00 x 13.50 L | 1.724 | 1.25 | 1.250 (fits across true, down false) | 2157 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 8.173 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 2337 | 0 (0.0 %) | 0 (0.0 %) |
+| Bombardier (LA1.5 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 5158 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 5.545 L) | not asked | - | 5338 | 0 (0.0 %) | 0 (0.0 %) |
+| Bombardier (LA1.5 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 7889 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.730 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 8069 | 0 (0.0 %) | 0 (0.0 %) |
+| Bombardier (LA1.5 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 5661 | 1.085 / 1.085 / 1.085 | 5660 (100.0 %; at its worst out by 0.037 L) | 1.085 (cap 1.35) | 5660 (100.0 %) | 5841 | 0 (0.0 %) | 0 (0.0 %) |
+| Bombardier (LA1.5 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 4474 | 1.232 / 1.232 / 1.232 | 4473 (100.0 %; at its worst out by 0.033 L) | 1.232 (cap 1.35) | 4473 (100.0 %) | 4654 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Charger (LA1.4 fight 1) | upright phone | 20261203 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 18558 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.114 L) | not asked | - | 18738 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Charger (LA1.4 fight 1) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 5101 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.833 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 5281 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Charger (LA1.4 fight 1) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 5383 | 1.085 / 1.085 / 1.085 | 5383 (100.0 %; at its worst out by 0.000 L) | 1.085 (cap 1.35) | 5383 (100.0 %) | 5563 | 0 (0.0 %) | 0 (0.0 %) |
+| Giant Charger (LA1.4 fight 1) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 4681 | 1.232 / 1.232 / 1.232 | 4681 (100.0 %; at its worst out by 0.000 L) | 1.232 (cap 1.35) | 4681 (100.0 %) | 4861 | 0 (0.0 %) | 0 (0.0 %) |
+| Skylord (LA1.7 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 46934 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.167 L) | not asked | - | 47114 | 0 (0.0 %) | 0 (0.0 %) |
+| Skylord (LA1.7 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 59221 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.769 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 59401 | 0 (0.0 %) | 0 (0.0 %) |
+| Skylord (LA1.7 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 45748 | 1.085 / 1.085 / 1.085 | 45748 (100.0 %; at its worst out by 0.000 L) | 1.085 (cap 1.35) | 45748 (100.0 %) | 45928 | 0 (0.0 %) | 0 (0.0 %) |
+| Skylord (LA1.7 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 14497 | 1.232 / 1.232 / 1.232 | 14496 (100.0 %; at its worst out by 0.034 L) | 1.232 (cap 1.35) | 14496 (100.0 %) | 14677 | 0 (0.0 %) | 0 (0.0 %) |
+| Warlord (LA1.8 fight 0) | upright phone | 20261202 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 14097 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 6.146 L) | not asked | - | 14277 | 0 (0.0 %) | 0 (0.0 %) |
+| Warlord (LA1.8 fight 0) | upright phone | 20261203 | 6.00 L | 12.80 L | 5.96 L of 12.23 x 26.50 L | 1.047 | 1.00 | 1.000 (fits across false, down true) | 21174 | 1.000 / 1.000 / 1.000 | 0 (0.0 %; at its worst out by 5.984 L) | not asked | - | 21354 | 0 (0.0 %) | 0 (0.0 %) |
+| Warlord (LA1.8 fight 0) | sideways phone | 20261202 | 6.00 L | 12.80 L | 2.94 L of 26.50 x 12.23 L | 1.379 | 1.25 | 1.250 (fits across true, down false, held at the cap) | 26552 | 1.250 / 1.250 / 1.250 | 0 (0.0 %; at its worst out by 1.833 L) | 1.350 (cap 1.35) | 0 (0.0 %) | 26732 | 0 (0.0 %) | 0 (0.0 %) |
+| Warlord (LA1.8 fight 0) | iPad | 20261202 | 6.00 L | 12.80 L | 3.21 L of 20.78 x 15.59 L | 1.034 | 1.25 | 1.085 (fits across true, down true) | 28210 | 1.085 / 1.085 / 1.085 | 28210 (100.0 %; at its worst out by 0.000 L) | 1.085 (cap 1.35) | 28210 (100.0 %) | 28410 | 0 (0.0 %) | 0 (0.0 %) |
+| Warlord (LA1.8 fight 0) | computer | 20261202 | 6.00 L | 12.80 L | 2.59 L of 24.00 x 13.50 L | 1.174 | 1.25 | 1.232 (fits across true, down true) | 20103 | 1.232 / 1.232 / 1.232 | 20103 (100.0 %; at its worst out by 0.000 L) | 1.232 (cap 1.35) | 20103 (100.0 %) | 20283 | 0 (0.0 %) | 0 (0.0 %) |
+
+STRIKES THAT REACHED HIS BODY WITH NO PART OF THEIR MARK SEEN BEFORE (MEASURE-UNWARNED, the first six of a card): none.
+
+TOTALS A WINDOW (sums of the rows above).
+
+| window | cards | strikes | tells lifted | reached his body | passed near | counted: shorter than the tell | counted: no part seen before | counted: no mark | all: shorter than the tell | all: no part seen before the live step | marks' steps | no part in the window | chevron stood | boss's marker stood | neither | chevron on all steps | steps with no mark |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| upright phone | 26 | 3525 | 1 | 610 | 1213 | 0 | 0 | 0 | 41 | 32 | 209705 | 3892 | 0 | 3027 | 865 | 16480 | 0 |
+| sideways phone | 22 | 1903 | 3 | 303 | 397 | 0 | 0 | 0 | 1 | 1 | 132989 | 226 | 0 | 0 | 226 | 248 | 0 |
+| iPad | 23 | 1452 | 5 | 206 | 335 | 0 | 0 | 0 | 0 | 0 | 98149 | 0 | 0 | 0 | 0 | 0 | 0 |
+| computer | 23 | 870 | 2 | 134 | 171 | 0 | 0 | 0 | 0 | 0 | 61400 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+## J 64: THE MEASURE'S TWO ROWS OF T52: THE LORD OF LA1.10 HAS A NUMBER ON ALL FOUR WINDOWS, THE RUNNER ONE ON THE COMPUTER'S (Dec 6, 2026, 4:50 AM MT)
+
+THE ROWS (the lead's mail of 4:06 AM MT): "The lord of LA1.10 in the measure and the Runner on the computer:
+rows for T52." TESTS ALONE, NO src: one file moved, tests/sim/boss/marks-in-window.measure.test.ts, by
+a8749dae20a3d0ab9de4a4219740ac8beaa6e1bf on agent/boss-39 (its parent the T51 hand-in fca67203). This report
+is one commit on top and moves no code. src/data/MANIFEST.json, work/PICKS.md, tests/sound/owed.json: not
+touched.
+
+WHAT MOVED IN THE MEASURE (three things, said in its header):
+- A RIDE'S CAP OF STEPS is the bed's cap for the level (twice its length) FOR EACH FIGHT THE RIDE MUST COME
+  THROUGH, the last it is sent to with them. Why: the wave's clock stands while a fight stands and a fight has
+  no end but the boss's, so one cap for the whole cut the rides to the lord (the level's third fight) short in
+  the first or the second fight (J 63: met in one ride of seven). A level whose boss is its first fight keeps
+  the cap it had; LA1.4 (the Giant Charger its second fight) has twice it, LA1.10 three times it.
+- THE SEEDS: after the judged ride's own and the bed's other, the seeds that follow the bed's greatest, one
+  by one, SEEDS_MORE of them (4, the measure's own count), ridden only for a boss that still has no number;
+  as the judged list finds a view (judged/README.md, BUILD-40, point 6).
+- EACH LINE SAYS BESIDE the rider's distance on the steps of the tells THE SAME OF EVERY STEP OF THE FIGHT,
+  which says, where a boss showed no tell, how near this rider came to it.
+No PICK is added and none dropped: the three of J 63 stand (the strip; the rider; "at 1.00x"). The measure
+still reads its own rider (NarrowEyes): the contract builder's lookOf is not in main.
+
+MEASURED ON a8749dae (nothing else of mine running beside each; niced):
+- `npx tsc --noEmit` exit 0 (4:23 AM).
+- `npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`, 4:23 to 4:32 AM: 252 files passed, 1 skipped (253); 4,411 tests
+  passed, 0 failed, 22 skipped, 11 todo (4,444); 525.14 s; then `npm run build` exit 0 (/tmp/g126.log).
+- THE FULL MEASURE, 4:32 to 4:49 AM, two processes side by side (`BOSS_MARKS_MEASURE=all
+  BOSS_MARKS_WINDOWS=phone-upright,phone-sideways` and `...=ipad,wide`): 19 tests passed of 19 in each, 0
+  failed (1,050.93 s and 893.04 s; /tmp/g127a.log, /tmp/g127b.log). The measure no longer ends red: every
+  boss of the land was met on every window. 3.7 GB free before it.
+- THE WHOLE npm test: NOT RUN on this sha (no src moved; the measure is skipped whole in it).
+- EVERY OTHER ROW IS J 63's TO THE LAST FIGURE: the tables made by the same script from the two runs
+  (/tmp/g122a/b.log of 54dd4bf8, /tmp/g127a/b.log of a8749dae) differ only in the lines below (`diff`, then
+  the lines that name neither the lord, the Runner, nor the Marksman or the Giant Charger on the upright
+  phone: none).
+The figures below are the measure's print; no test holds one (as J 63).
+
+WHAT THE ROWS SAY.
+- THE LORD (Castellan Vane, LA1.10 fight 2, ring 8.00 L), share of the steps of its tells whole inside the
+  window under the strip: upright phone 56.3 % (19,971 steps), sideways phone 86.5 % (46,883; the second
+  seed; not killed in the cap), iPad 96.9 % (23,782), computer 95.4 % (25,665). J 63's 100 % on the iPad was
+  3,816 steps of one card, the ride cut by the old cap; it is replaced.
+- ITS WORST CARD ON THE UPRIGHT PHONE IS THE PIKE WALL: 68.0 % of its marks' steps not whole inside (7,366 of
+  10,836); THE WHOLE OF THE MARK OUT on 2,719, its middle out on 2,480; the lord's body out of the window on
+  4,160; the worst step out by 9.532 L; the view that would hold it at the most 2.559 (today's 1.000). On the
+  sideways phone 5.2 %, rim alone; on the iPad and the computer never out.
+- GATE THRUST lies out on every window: 22.1 % upright (the whole of it out on 318 steps), 17.7 % sideways,
+  4.3 % iPad, 7.1 % computer; on every one of those steps the lord's own body stood out of the window; to
+  hold it at the most 1.591 | 2.258 | 1.512 | 1.707. LAST GATE: 28.4 % upright (the whole of it out on 61),
+  4.9 % iPad, 3.0 % computer; at the most 2.026 upright. Gate Sweep: sideways alone, 3.5 %, rim alone.
+  Banner Reversal: never out where it was played (iPad, computer).
+- THE KNIGHT stood in a mark of the lord's that lay out on 119 steps (the Pike Wall, upright), and on all 119
+  his nearest clear ground lay in the window.
+- THE LORD'S RING (8.00 L) was whole in the window on NO step on any of the four windows; the view shown on
+  the steps of its tells was 1.000 on the upright phone and 1.250 on the other three.
+- HOW LONG THIS RIDER TOOK (kept alive, a new save's start, no permanent rank; a figure of the rider, not of
+  the game's balance): the lord's fight came at tick 112,955 (upright), 132,209 (sideways, second seed),
+  93,644 (iPad), 166,489 (computer), against the 54,000 of a wave never held; the lord was killed after
+  78,341, 94,398 and 101,209 steps of its fight on three windows and stood yet after 191,672 on the sideways
+  phone. On the sideways phone's first seed the stronger Warlord of fight 0 stood from tick 18,000 to the cap
+  of 324,000 and the lord was not met.
+- THE RUNNER ON THE COMPUTER'S WINDOW: 100 % of 66 steps (one Caltrop Spill, seed 20261204, the first after
+  the bed's). WHY THE BED'S TWO SEEDS SHOWED NO TELL: the rider stood 9.41 to 15.98 L and 10.50 to 16.70 L
+  from the Runner (tenth to ninetieth of the fight's steps), never near enough for a card. On every window
+  the Runner got away with one or two tells played (66 or 132 steps): its cell is thin everywhere, and a
+  Knife Flick was measured on the upright phone alone.
+- LA1.4 ON THE UPRIGHT PHONE, the cap now twice the old: the Marksman of the first seed was still not killed
+  (144,000 steps), its share 77.3 % of 56,604 steps (J 63: 79.1 % of 25,474), the Tracking Burst out on
+  24.3 % of its marks' steps (J 63: 21.8 %); the Giant Charger (second seed) is now ridden to its death:
+  97.1 % of 5,070 (J 63: 96.9 % of 4,625, cut by the cap).
+
+NOT DONE: the measure reads the contract builder's lookOf and drops its own rider and the pick (220c1f14 is
+not in main); a number for the lord under a start with permanent ranks (bots/riders.ts says the expected
+rider's ranks at a later level are not built; the all-upgrades start is there and was not ridden); more than
+one or two tells of the Runner in a cell; no figure of the measure is held by a test.
+
+THE ROWS THAT MOVED (made by a script from the printed lines of /tmp/g127a.log and /tmp/g127b.log).
+
+ROW 1.
+
+| boss (level, fight) | window | seed | steps of its tells | whole inside | share | worst step | zoom on those steps | rider from the boss, 10th to 90th | the fight ended |
+|---|---|---|---|---|---|---|---|---|---|
+| Marksman (LA1.4 fight 0) | phone-upright | 20261202 | 56604 | 43759 | 77.3 % | tick 80954, Tracking Burst, out by 3.728 L at zoom 1.000 | 1.000 to 1.000 | 3.70 to 9.62 L | not killed in 144000 steps (the cap 144000) |
+| Marksman (LA1.4 fight 0) | phone-upright | 20261203 | 12798 | 8506 | 66.5 % | tick 33356, Tracking Burst, out by 3.324 L at zoom 1.000 | 1.000 to 1.000 | 3.93 to 9.89 L | killed at tick 41975 |
+| Runner (LA1.6 fight 0) | wide | 20261202 | 0 | 0 | - | none | - | - | not killed, the fight over at tick 14840 |
+| Runner (LA1.6 fight 0) | wide | 20261203 | 0 | 0 | - | none | - | - | not killed, the fight over at tick 14931 |
+| Runner (LA1.6 fight 0) | wide | 20261204 | 66 | 66 | 100.0 % | none lies out | 1.250 to 1.250 | 4.51 to 5.57 L | not killed, the fight over at tick 14917 |
+| Giant Charger (LA1.4 fight 1) | phone-upright | 20261202 | field_zoom_start 0.75 ; NOT MET: the ride ended at the cap of 144000 steps; the fights that stood: fight 0 from tick 12600; fight 0 still stood at the end after 144000 steps | | | | | | |
+| Giant Charger (LA1.4 fight 1) | phone-upright | 20261203 | 5070 | 4923 | 97.1 % | tick 69658, Wall Breaker, out by 1.532 L at zoom 1.000 | 1.000 to 1.000 | 3.41 to 5.20 L | killed at tick 73313 |
+| The lord (LA1.10 fight 2) | phone-upright | 20261202 | 19971 | 11243 | 56.3 % | tick 158045, Pike Wall, out by 9.532 L at zoom 1.000 | 1.000 to 1.000 | 3.78 to 10.38 L | killed at tick 191296 |
+| The lord (LA1.10 fight 2) | phone-sideways | 20261202 | field_zoom_start 0.75 ; NOT MET: the ride ended at the cap of 324000 steps; the fights that stood: fight 0 from tick 18000; fight 0 still stood at the end after 324000 steps | | | | | | |
+| The lord (LA1.10 fight 2) | phone-sideways | 20261203 | 46883 | 40537 | 86.5 % | tick 254897, Gate Thrust, out by 3.199 L at zoom 1.250 | 1.250 to 1.250 | 3.77 to 10.56 L | not killed in 324000 steps (the cap 324000) |
+| The lord (LA1.10 fight 2) | ipad | 20261202 | 23782 | 23056 | 96.9 % | tick 181185, Last Gate, out by 1.801 L at zoom 1.250 | 1.250 to 1.250 | 4.62 to 10.50 L | killed at tick 188042 |
+| The lord (LA1.10 fight 2) | wide | 20261202 | 25665 | 24491 | 95.4 % | tick 209169, Gate Thrust, out by 1.899 L at zoom 1.250 | 1.250 to 1.250 | 4.09 to 9.84 L | killed at tick 267698 |
+
+THE RING.
+
+| boss | window | seed | radius | steps locked | the whole ring in the window | the most zoom to hold it | that view, L |
+|---|---|---|---|---|---|---|---|
+| Marksman (LA1.4 fight 0) | phone-upright | 20261202 | 6.00 L | 131221 | 1355 (1.0 %) | 1.933 | 23.64 x 51.22 |
+| Marksman (LA1.4 fight 0) | phone-upright | 20261203 | 6.00 L | 29255 | 159 (0.5 %) | 1.921 | 23.49 x 50.91 |
+| Runner (LA1.6 fight 0) | wide | 20261202 | 9.00 L | 2080 | 0 (0.0 %) | 3.195 | 76.68 x 43.13 |
+| Runner (LA1.6 fight 0) | wide | 20261203 | 9.00 L | 2151 | 0 (0.0 %) | 3.160 | 75.84 x 42.66 |
+| Runner (LA1.6 fight 0) | wide | 20261204 | 9.00 L | 2157 | 0 (0.0 %) | 3.120 | 74.88 x 42.12 |
+| Giant Charger (LA1.4 fight 1) | phone-upright | 20261203 | 6.00 L | 18558 | 102 (0.5 %) | 1.935 | 23.67 x 51.28 |
+| The lord (LA1.10 fight 2) | phone-upright | 20261202 | 8.00 L | 78234 | 0 (0.0 %) | 2.586 | 31.63 x 68.53 |
+| The lord (LA1.10 fight 2) | phone-sideways | 20261203 | 8.00 L | 191492 | 0 (0.0 %) | 3.759 | 99.61 x 45.97 |
+| The lord (LA1.10 fight 2) | ipad | 20261202 | 8.00 L | 94291 | 0 (0.0 %) | 2.563 | 53.26 x 39.96 |
+| The lord (LA1.10 fight 2) | wide | 20261202 | 8.00 L | 101102 | 0 (0.0 %) | 3.323 | 79.75 x 44.86 |
+
+ROW 2, every card of these that lay out on one step or more.
+
+| boss | card (mark, shape; at most) | window | seed | its marks' steps | not whole inside | the whole of it out | its middle out | its rim alone | mean share shown | the boss's body out | the knight stood in it (of the steps out) | his nearest clear ground in the window | zoom to hold: middle of the steps out | zoom to hold: the most | that view, L |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marksman | Fan Volley (no mark written, a capsule; 10.48 x 10.53 L) | phone-upright | 20261202 | 54330 | 3169 (5.8 %) | 0 | 0 | 3169 | 92.1 % | 123 | 150 | 150 | 1.096 | 1.416 | 17.32 x 37.52 |
+| Marksman | Fan Volley (no mark written, a capsule; 10.64 x 10.49 L) | phone-upright | 20261203 | 11190 | 1499 (13.4 %) | 0 | 0 | 1499 | 90.2 % | 0 | 92 | 92 | 1.141 | 1.421 | 17.38 x 37.66 |
+| Marksman | Tracking Burst (no mark written, a capsule; 10.60 x 10.59 L) | phone-upright | 20261202 | 65034 | 15823 (24.3 %) | 0 | 0 | 15823 | 87.0 % | 15211 | 2394 | 2394 | 1.136 | 1.610 | 19.69 x 42.66 |
+| Marksman | Tracking Burst (no mark written, a capsule; 9.44 x 10.55 L) | phone-upright | 20261203 | 15040 | 5360 (35.6 %) | 0 | 0 | 5360 | 84.8 % | 5289 | 863 | 863 | 1.197 | 1.457 | 17.82 x 38.61 |
+| Giant Charger | Giant Ram (lane, a box; 5.15 x 5.16 L) | phone-upright | 20261203 | 2844 | 8 (0.3 %) | 0 | 0 | 8 | 97.0 % | 0 | 0 | 0 | 1.020 | 1.048 | 12.82 x 27.77 |
+| Giant Charger | Wall Breaker (lane, a box; ring, a circle; 5.13 x 5.08 L) | phone-upright | 20261203 | 3756 | 145 (3.9 %) | 0 | 0 | 145 | 89.2 % | 63 | 0 | 0 | 1.064 | 1.251 | 15.30 x 33.15 |
+| The lord | Gate Sweep (no mark written, a sector; 4.38 x 4.38 L) | phone-sideways | 20261203 | 1650 | 58 (3.5 %) | 0 | 0 | 58 | 94.8 % | 0 | 0 | 0 | 1.310 | 1.453 | 38.50 x 17.77 |
+| The lord | Gate Thrust (lane, a box; 3.64 x 3.64 L) | phone-upright | 20261202 | 11817 | 2617 (22.1 %) | 318 | 395 | 1904 | 61.6 % | 2617 | 0 | 0 | 1.140 | 1.591 | 19.46 x 42.16 |
+| The lord | Gate Thrust (lane, a box; 3.64 x 3.64 L) | phone-sideways | 20261203 | 31473 | 5579 (17.7 %) | 0 | 2369 | 3210 | 57.0 % | 5579 | 0 | 0 | 1.738 | 2.258 | 59.84 x 27.62 |
+| The lord | Gate Thrust (lane, a box; 3.64 x 3.64 L) | ipad | 20261202 | 13959 | 597 (4.3 %) | 0 | 0 | 597 | 80.5 % | 597 | 0 | 0 | 1.423 | 1.512 | 31.42 x 23.57 |
+| The lord | Gate Thrust (lane, a box; 3.64 x 3.64 L) | wide | 20261202 | 15345 | 1087 (7.1 %) | 0 | 59 | 1028 | 77.3 % | 1087 | 0 | 0 | 1.450 | 1.707 | 40.97 x 23.04 |
+| The lord | Last Gate (lane, a box; 5.22 x 5.22 L) | phone-upright | 20261202 | 2436 | 693 (28.4 %) | 61 | 225 | 407 | 55.1 % | 693 | 0 | 0 | 1.302 | 2.026 | 24.78 x 53.69 |
+| The lord | Last Gate (lane, a box; 5.22 x 5.20 L) | ipad | 20261202 | 2610 | 129 (4.9 %) | 0 | 0 | 129 | 86.0 % | 129 | 0 | 0 | 1.382 | 1.643 | 34.14 x 25.61 |
+| The lord | Last Gate (lane, a box; 5.22 x 5.21 L) | wide | 20261202 | 2871 | 87 (3.0 %) | 0 | 0 | 87 | 86.3 % | 87 | 0 | 0 | 1.420 | 1.644 | 39.46 x 22.19 |
+| The lord | Pike Wall (stampede, a box; 6.95 x 0.80 L) | phone-upright | 20261202 | 10836 | 7366 (68.0 %) | 2719 | 2480 | 2167 | 31.1 % | 4160 | 119 | 119 | 1.738 | 2.559 | 31.30 x 67.81 |
+| The lord | Pike Wall (stampede, a box; 6.95 x 0.80 L) | phone-sideways | 20261203 | 27520 | 1418 (5.2 %) | 0 | 0 | 1418 | 76.6 % | 1418 | 0 | 0 | 1.308 | 1.363 | 36.12 x 16.67 |
+
+Never out, or out on some windows and never on these:
+- Runner, Caltrop Spill: phone-upright (330 steps, zoom to hold at most 0.872); phone-sideways (198 steps, zoom to hold at most 1.039); ipad (198 steps, zoom to hold at most 0.846); wide (132 steps, zoom to hold at most 1.121)
+- Runner, Knife Flick: phone-upright (198 steps, zoom to hold at most 0.748)
+- The lord, Banner Reversal: ipad (75 steps, zoom to hold at most 0.651); wide (75 steps, zoom to hold at most 0.760)
+- The lord, Gate Sweep: phone-upright (300 steps, zoom to hold at most 0.794); wide (150 steps, zoom to hold at most 0.710)
+- The lord, Pike Wall: ipad (14276 steps, zoom to hold at most 0.906); wide (14448 steps, zoom to hold at most 1.049)
+
 ## J 63: THE EVENT enemyHit SAYS A TICK OF A STATUS ON THE BOSS'S HITS; THE MEASURE'S ROWS 1 AND 2 (four windows, the lord, every tell that lies out, the ring) (Dec 6, 2026, 4:03 AM MT)
 
 HEAD OF THE CODE: agent/boss-39 54dd4bf8c6a6eb1e8c5cfc7d6262a39071ee1670, a merge of two parents (1ef47b79 and

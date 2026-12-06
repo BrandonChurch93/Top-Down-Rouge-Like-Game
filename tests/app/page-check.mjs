@@ -3127,6 +3127,36 @@ try {
           say(inBar > 0 && inRide > 0,
             `${name}: taken: the picture itself shows it: px that differ from the Title before the press, in the bar's box ${inBar}, in RIDE's box ${inRide}, on the whole picture ${differ(before, after, { x: 0, y: 0, width: before.width, height: before.height })}`);
         }
+        // THE WAIT HAS A WAY BACK (the lead's ruling of Dec 6, 2026, 7:23 AM MT, on the floor reader's finding
+        // "NO press does anything (the cog, RIDE again, Escape, Enter) ... RULED: the wait carries a word and a
+        // way back ... Escape or the back control returning to the Title with the load going on behind"). With
+        // the land's files still held: Enter and RIDE again take nothing; Escape returns to the Title, which
+        // takes presses again; RIDE asks again; the arrow where the cog stood returns by the pointer, and RIDE
+        // and the bar's place are drawn as before the first press; RIDE asks a third time and the check goes on.
+        const stand = () => run((driven) => { if (driven) window.game.drawNow(); return { asking: window.game.core.asking(), taken: window.game.taken() !== null, screen: window.game.screen().id, live: window.game.controls().filter((k) => k.enabled).length, tick: window.game.state()?.clock.tick ?? null }; }, driven);
+        const settle = async (want) => { await until((want) => window.game.core.asking() === want, ASK_MS, want); if (!driven) await run(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(null))))); return stand(); };
+        const cog = title.controls.find((k) => k.id === 'settings');
+        if (asking && bar !== null && cog !== undefined) {
+          await page.keyboard.press('Enter');
+          await page.mouse.click(ride.x + ride.width / 2, ride.y + ride.height / 2);
+          const still = await stand();
+          await page.keyboard.press('Escape');
+          const byKey = await settle(false);
+          await page.mouse.click(ride.x + ride.width / 2, ride.y + ride.height / 2);
+          const again = await settle(true);
+          const marked = await shot(page, stills ? `${out}/taken--${name}--way-back.png` : null);
+          const arrow = differ(before, marked, cog);
+          await page.mouse.click(cog.x + cog.width / 2, cog.y + cog.height / 2);
+          const byArrow = await settle(false);
+          const backed = await shot(page, null);
+          const [rideNow, barNow] = [differ(before, backed, ride), differ(before, backed, bar)];
+          await page.mouse.click(ride.x + ride.width / 2, ride.y + ride.height / 2);
+          const third = await settle(true);
+          const waits = (s) => !s.fault && s.asking === true && s.taken === true && s.screen === 'title' && s.live === 0 && s.tick === null;
+          const stands = (s) => !s.fault && s.asking === false && s.taken === false && s.screen === 'title' && s.live === title.controls.length && s.tick === null;
+          say(waits(still) && stands(byKey) && waits(again) && arrow > 0 && stands(byArrow) && rideNow === 0 && barNow === 0 && waits(third),
+            `${name}: taken: the wait has a way back: Enter and RIDE again take nothing, Escape returns to the Title with its controls live and no ride begun, RIDE asks again and the arrow is drawn where the cog stood (${arrow} px differ), a press on it returns the same way and RIDE and the bar's place are drawn as before the press (${rideNow} and ${barNow} px differ), RIDE asks a third time: ${JSON.stringify({ still, byKey, again, byArrow, third }).slice(0, 700)}`);
+        }
         // THE FILES COME, one let through at a time: the share the bar shows and the width of its fill never go backward.
         const shares = t === null ? [] : [{ share: t.share, fill: t.fill }];
         holding = false;

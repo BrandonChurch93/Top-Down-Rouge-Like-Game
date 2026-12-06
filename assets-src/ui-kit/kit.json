@@ -78,6 +78,18 @@
       "as": "icon"
     }
   },
+  "rules": {
+    "list_fade": {
+      "pt": 24,
+      "says": "the length of the soft end of a list that is cut (the layout's `clip`), in the layout's unit: over this length, at the cut edge, what the list holds goes over into the ground behind it, none of it standing on the list's last row. A rule of the painter, drawn by code: the kit ships no picture for it and names the length alone (the lead's ruling of Dec 6, 2026, 4:27 AM MT)"
+    },
+    "words_tall": {
+      "rows": {
+        "bar.escape.track": 2
+      },
+      "says": "the height of a plate where it holds a word, as a multiple of the size of that word in the layout: the composer lays the plate that many times its word's size high, its top edge kept where the layout has it, and the word on the plate's one line. A rule of the composer: the kit paints no new picture for it and names the figure alone, a row a figure (the lead's rulings of Dec 6, 2026, 7:21 AM MT)"
+    }
+  },
   "rows": {
     "badge": {
       "states": {
