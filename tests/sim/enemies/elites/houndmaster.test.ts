@@ -3,6 +3,7 @@
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
 import { half, prove } from './bed';
+import { summonPrintsSpots } from './looks';
 
 describe('Houndmaster (ENEMIES-elites.md l.64)', () => {
   it('Kennel Call: a neutral circle a child, then the births through the host', () => {
@@ -18,6 +19,12 @@ describe('Houndmaster (ENEMIES-elites.md l.64)', () => {
         expect(seen.laid.every((l) => l.form === 'mark')).toBe(true);
       },
     });
+  });
+  // "No red danger mark. One neutral broken spawn circle per clamped hound (1 to 3 circles, radius 0.35 L each),
+  // rotating inward for 1.15 s" (l.75). The lead's ruling of Dec 5, 2026, 5:55 AM MT: "The summons' circles
+  // carry the contract's 'spot'" (R71; ENEMIES-behaviours.md l.378, "neutral broken circles"; l.21).
+  it('Kennel Call: every circle of its tell prints the contract\'s neutral mark `spot`, one a hound told, from the tell\'s first tick to its last (l.75, l.21; R71)', () => {
+    summonPrintsSpots('Kennel Call, Houndmaster');
   });
   it('Chain-Collar Lash: a lane; the feet stay and the head sweeps it', () => {
     prove({
