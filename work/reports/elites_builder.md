@@ -71,6 +71,80 @@ WHAT THE PLAN SAYS OF A SNAG AT A WALL (read on this head, each line by its numb
   call leaveSnag). A DIFFERENCE BETWEEN THE TWO SNAGS stands in the plan's own lines; my pick: the elite's
   stays as l.111 until the lead rules.
 
+## BRIAR 1: the Briar Snag at a solid is laid and clipped, on agent/elites-briar over D's 94feaed4 (Dec 6, 2026, 2:37 PM MT, clock read)
+
+THE ROW is the enemies builder's (D), taken by the lead's orders of 1:29 and 1:47 PM while D's machine was
+away; for T54 (the lead, 2:11 PM). This branch is NOT agent/elites: it stands over agent/enemies-t54
+94feaed4b30308eae21a96834d7a2389113e72db and holds main's copy of this report, not the blocks of ELITES 44
+to 47 (they are on agent/elites, head 48dfc313).
+
+THE RULING (the lead, 12:05 PM and 1:47 PM): "a snag that meets a solid is LAID AND CLIPPED, not left out
+(ENEMIES-behaviours.md l.540: 0.60 s broken amber root circle, 0.90 L diameter, clipped to dry playable
+floor at lock)". Before: leaveSnag asked onFloor (the field's free place of the disk) and laid nothing when
+the disk met ANY solid of the field.
+
+RED FIRST 98efdf4c2d1b35bc29d45076ca0ed4bc85fb3135 (MEASURED, the two files alone: 5 failed, 21 passed):
+- tests/sim/enemies/snag-walls.test.ts, new, 4 cases, 4 red: (1) a snag whose disk meets a map's wall is
+  laid whole at its anchor with the key 'walls', clipStrays false, mark.shape the whole disk, cut past the
+  wall and not before it nor beside its middle; (2) a snag whose disk meets a prop (class 'medium') is laid
+  whole and cut nowhere; (3) a snag whose anchor stands inside a wall is laid the carrier's own radius
+  before the wall's face on the way from its feet, its middle clear, the floor before the wall not cut;
+  (4) no solid near: the snag as before, the key beside it. Beds at the view of 1 by name; the limit is
+  RIDE_LIMIT_MS (240,000) by name; the bed's freePlace is doubled by the contract's own words of it.
+- tests/sim/enemies/briar-snags.test.ts: the one case that held the refusal ("nor where the field gives no
+  free floor") now asks for the snag at its anchor with the key: red.
+THE MEND b8b076083be4f1107b8e7d91c88c796248ecd204, src/sim/enemies/landrule.ts:
+- leaveSnag: the onFloor test is gone; the hazard carries `clip: 'walls'`; shape and mark.shape are the
+  whole disk at the lock (as cinderFall and leaveBile of the same file). Imports clipWalls, firstHit,
+  solidGap of the contract's index. No other function of the file is changed in code.
+- onFloor: ONE LINE OF WORDS added to its comment ("The Briar Snag reads this no more"); glamour.ts and
+  ridges.ts read it as before. This is outside "leaveSnag alone" by one comment line: said here.
+- briar-snags.test.ts, in the mend's commit: the last line of the turned case (`expect(lay(bed, e))
+  .not.toBeNull()`, the old control that the bed lays a snag where the floor is free) is gone. It went red
+  with the mend because the first snag now stands and the second is refused by the cap, not by the floor;
+  the laid snag is the control now. Not a looser expect of the rule: the cap's own cases hold the cap.
+
+PICK, new, 1 (src/sim/enemies/landrule.ts, at leaveSnag; ENEMIES-behaviours.md l.539, l.266, l.519): an
+anchor that stands in or on a wall or a gate (l.539 names "Hook fan tip, bolt terminal ground point or
+Clamp box far-face midpoint", none kept out of a wall; the contract's key cuts a shape whose centre stands
+inside a wall from EVERY place, so a snag laid there would be laid and cut whole) is locked at the last
+place on the straight way from its carrier's feet to it where the carrier's own body stands clear of every
+wall (firstHit with the carrier's radius; the Toad's pool, l.266, "at its last legal ground point"); if
+that place stands in a wall too, no snag (l.519). To undo: leave such a snag out, or lay it at the anchor.
+No number is typed: the clearance is the carrier's own radius.
+
+MEASURED on b8b07608, alone on this machine, niced, one after another, 1:55 to 2:36 PM:
+- npx tsc --noEmit: exit 0.
+- tests/sim/enemies + tests/sim/director at field_zoom_start 0.75: 210 files passed, 5,851 passed, 0
+  failed, 1 skipped (611.50 s). (94feaed4: 209 files, 5,847; +1 file, +4 cases.)
+- the same at 1.00 (the overlay on src/data/settings.json, committed nowhere, put back, tree clean after):
+  1 file failed, 209 passed; 1 failed, 5,848 passed, 1 skipped (655.10 s). The one red is main's own under
+  the overlay, as on 94feaed4: tests/sim/director/walls-ride.test.ts, replays/la1-1-death.json, played
+  4c0af57e54375877, recorded b719109c14486b50 (the same two hashes as on 94feaed4).
+- the list (tests/sim/enemies tests/sim/contract tests/sim/rider/walls-clip.test.ts
+  tests/sim/boss/elites-t0.test.ts tests/engine-math.test.ts tests/no-clock.test.ts): 252 files passed,
+  5,910 passed, 0 failed, 1 skipped (221.37 s).
+- npm run build: exit 0 (dist/ 3,785 files).
+- tests/world/marks + tests/sim/integration/stored-rides.test.ts: 65 files, 1,799 passed, 0 failed.
+- tests/sim/integration + tests/sim/loop + tests/sim/boss: 313 files passed, 1 skipped; 4,974 passed, 0
+  failed, 59 skipped, 15 todo (802.26 s). NO STORED RIDE AND NO HASH OF THESE FOLDERS TURNED.
+- THE BITE: the red commit itself (98efdf4c: 5 failed of 26 in the two files; b8b07608: 0 failed).
+- Disk 5.0 GB free before and after. src/data/MANIFEST.json not moved.
+NOT RUN: the whole npm test (the lead's rule of Dec 6); tests/scene, tests/world beyond marks, tests/ui,
+the rider's own folder beyond walls-clip.test.ts. Nothing at a third view.
+
+NOT HELD / NOT BUILT, said plainly:
+- No ride of a walled level of LA2 on the real loop holds a carrier's own anchor at a wall (the Hook's fan
+  tip, the Clamp's far face, a bolt's end): the cases lay snags by hand on the module's bed. The callers
+  (index.ts snagAtTip, splitter.ts, snagsWhereShotsEnd) are untouched and unread by a test of this row.
+- THE RIDER'S SLOW DOES NOT READ THE KEY: src/sim/rider/words.ts, slowShare, takes the whole disk
+  (shapeTouchesRider) and no clippedAt. A rider cannot stand in a map's wall, so at a bound it costs
+  nothing; behind a GATE (the key cuts at gates too) he would be slowed by a snag the picture cuts there.
+  The rider builder's row; my pick: slowShare skips a hazard that clippedAt says is cut at his pivot.
+- The scene's cut of the snag's picture: not looked at (the scene's).
+- "dry": the field holds no water (as before).
+- A snag whose disk leaves the field's BOUNDS where no wall solid stands (an open field): laid whole and
+  uncut, since the key cuts at walls and gates alone. STATED by the code read, not held by a case.
 ## After the measure for D, Dec 6, 2026, 1:30 PM MT: what "the overlay" is; his sha and mine merged in scratch
 
 THE OVERLAY (the lead's word of 1:29 PM, so that no reader takes it for a red of the tree): it is an edit of
