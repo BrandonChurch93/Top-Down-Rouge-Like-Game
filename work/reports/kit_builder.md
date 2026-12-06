@@ -5,6 +5,26 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 76: A SHEET, NO REV. THE REWARD CARD'S PICTURE TILE, TODAY AND TWO WAYS, THE LONGBOW AND A BROAD PICTURE, COMPUTER AND UPRIGHT PHONE (written 12:58 PM MT by the clock, Dec 6, 2026); stills from the source of agent/world-kit over main 7e5612b0
+
+By the lead's row of 12:00 PM MT. A sheet rides in no round. Nothing built, nothing wired, no layout written.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the reward card picture tile today and two ways, the Longbow and a broad picture, computer and upright phone, not approved, nothing built, main 7e5612b0 - 2420x3836.webp (1,305,860 B). Script: assets-src/ui-kit/proof_chest_tile.py. Recipe: RECIPE.md, KIT 76.
+
+MEASURED (the script, before it wrote): every way's still differs from today's of the same item and window: the computer, the Longbow: well 58,371 px, tall 170,070, side 6,776, both 58,915; the Gilded Spurs: well 53,852, tall 189,694. The upright phone, the Longbow: well 210,430, tall 358,897, side 17,765, both 211,873; the Gilded Spurs: well 199,000, tall 404,773.
+
+STATED (the script's arithmetic, held by no test): the share of the tile the picture fills: the Longbow 17 percent today on the computer (72 x 137 px in 383 x 153), 27 in the taller tile, 61 laid on its side; on the upright phone 12, 20, 44. The Gilded Spurs 44 today, 71 taller; on the upright phone 32, 53.
+
+WHAT I SEE ON THE SHEET:
+1. WAY 1 (the redrawn well.art) gives the bare field a lit middle and a rim of its own; the Longbow is no larger, but it no longer stands in a flat brown. On the upright phone the well's corners are round where the stroke's are cut: it reads as a set-in window.
+2. WAY 2a (taller) makes every picture half again as large, and costs the card's height: on the computer the chest moves down 76.5 design px and its foot stands at y 1019 of 1080; on the upright phone there is room. The Longbow is still a thin thing in a wide field (27 percent).
+3. WAY 2b (on its side) is the one that fills the field with a long picture (61 percent) and moves nothing else. A bow on its side reads as a bow. It needs a rule of the composer (a picture more than a named share higher than wide is laid turned), or a `rotate` in the moment: the app's, not mine.
+4. Of the 56 pictures under public/assets/items, 3 are more than 1.5 times as high as wide by their own px: longbow (228 x 432), relic_reliquary (186 x 432), relic_hourglass (245 x 429). MEASURED by a listing of mine, held by no test.
+
+MY PICK: WAYS 1 AND 2b TOGETHER (the fifth cell of the Longbow rows): no size of the card changes, no chest moves, the well is a part the pack already carries. The taller tile is not taken: it buys the Longbow little and spends the computer's height.
+
+NOT DONE: no test, no layout, no pack change. The three lines under the name are the carried Greatsword's in every cell. The sideways phone and the iPad are not drawn (you ordered the computer and the upright phone).
+
 ## KIT 75: A SHEET, NO REV. THE FALLEN KNIGHT ON DEFEAT CUT FREE OF HIS OWN GROUND, WITH A SHADOW OF HIS OWN, BESIDE TODAY'S MATTE; FOUR WINDOWS ON PAVING AND ON GRASS (written 12:50 PM MT by the clock, Dec 6, 2026); stills from the build of agent/world-kit a5a07c9c, which holds main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee. NOTHING WIRED, NOTHING OF THE PACK MOVED
 
 By the lead's row of 11:42 AM MT. A sheet rides in no round.

@@ -1605,6 +1605,16 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 76: the reward card's picture tile, today and two ways, a trial and its one sheet; nothing generated, no take, no model, nothing built
+
+Written 12:58 PM MT by the clock, Dec 6, 2026. By the lead's row of 12:00 PM MT (the words stand in the head of the script).
+
+- SCRIPT: `assets-src/ui-kit/proof_chest_tile.py` (`lay`, then the stills tool once a file, then `sheet "<main>" "<head>"`; the calls stand in its head). Every still is the game's own composer and painter from the source, the carried moment chest/chest_peak_one through `node tests/world/kit/stills.mjs --source --windows wide,phoneUpright --lay <file>`: no layout written, nothing of src/ touched.
+- THE WAYS: `now` (today's flat fill and stroke); `well` (the tile as the kit's part `well.art.field`, the redrawn well.art as nine slices, KIT 24, in the pack, drawn by no layout today); `tall` (the tile 1.5 times as high, MINE; the card as much higher, the chest moved down by what the card would cover); `side` (a picture more than 1.5 times as high as wide, MINE, turned a quarter in the same box); `both` (`well` and `side`).
+- THE ITEMS: the Longbow (`public/assets/items/longbow.webp`, its own px 228 x 432) and the Gilded Spurs (`relic_gilded_spurs.webp`, 432 x 317): the card's picture and its name_id are swapped in the trial lay, in today's drawing too.
+- MEASURED by the script before it wrote: every way's still differs from today's of the same item and window (the counts stand on the sheet). STATED (the script's arithmetic from boxes and the picture's own px): the Longbow fills 17 percent of the tile on the computer today, 27 taller, 61 on its side; on the upright phone 12, 20, 44. The Gilded Spurs 44 percent today, 71 taller (computer); 32 and 53 (upright phone).
+- THE SHEET: `proof/Dusk Knight - the reward card picture tile today and two ways, the Longbow and a broad picture, computer and upright phone, not approved, nothing built, main 7e5612b0 - 2420x3836.webp` (1,305,860 B, WebP at quality 92). Not approved; nothing wired.
+
 ## KIT 75: the fallen knight of Defeat cut free of his own ground, a trial and its one sheet; nothing generated, no take; the outline by a net, named
 
 - No picture was generated; no call of a picture tool was made. Every colour of the trial pieces is a px of `assets-src/ui-kit/original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png`, not scaled, not painted. The alpha alone is new, and the shadow under the knight is his own outline blurred, dropped and laid dark by the script.
