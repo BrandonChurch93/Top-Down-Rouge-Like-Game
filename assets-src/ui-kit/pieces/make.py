@@ -22,7 +22,8 @@ A CUT piece (`cut`, the Defeat art; the lead's order of Dec 3, 2026, 8:14 PM MT)
 box of the picture Brandon picked (`take`, its byte copy under original/picked/), pixel for pixel: no pixel
 is made, scaled or repainted. The boxes are those of cut B of the working sheet (proof_defeat_art.py,
 KNIGHT_AND_SWORD and KNIGHT with that script's 7 px above and below; READ on the picture, RECIPE of the sheet).
-A CUT MADE FREE (`free`, KIT 78: the fallen knight with his sword) is that box under an alpha of its own: the
+A CUT MADE FREE (`free`, KIT 78: the fallen knight with his sword; KIT 88: the knight alone, in a box of his
+own that holds his lower hand and his shadow) is that box under an alpha of its own: the
 hand-set outline of free/outline.json (free/cut.py: no net, no model), over a shadow and a pool of one ink. The
 knight's and the sword's colours are the picked picture's px; the ground's are gone.
 A FIGURE CUT ALONE (`alone`, the Title's default rider; the lead's ruling of Dec 5, 2026, 12:51 AM MT, (6): "you
@@ -177,9 +178,17 @@ PIECES = {
     # file, the patch with its ground) ...; the wiring you build now is for the computer, the iPad and the phone held
     # sideways alone"). The same box of the picked picture as before, so the layout's box holds it as it did; the
     # alpha is the hand-set outline's (free/outline.json, free/cut.py: no net, no model), over a shadow and a pool of
-    # one ink; every colour of the knight and of his sword is the picked picture's px. The other cut keeps its matte.
-    'art.defeat.knight.sword.png': {'take': PICKED, 'cut': (50, 418, 460, 612), 'free': True},
-    'art.defeat.knight.png': {'take': PICKED, 'cut': (50, 418, 460, 559), 'matte': True},
+    # one ink; every colour of the knight and of his sword is the picked picture's px.
+    # KIT 88. THE UPRIGHT PHONE'S CUT IS FREE TOO (the lead's ruling of Dec 6, 2026, 2:58 PM MT, a change of that of
+    # 1:15 PM: "with the field at 0.60 the upright phone takes the knight cut free at 91.0 as the working look too, so
+    # the four windows wear one look"; 3:25 PM MT: "THE PIECE cut free on the upright phone: yours, red first, as KIT 78
+    # made the other"). The knight ALONE: his sword lies under this box's foot and is no part of it. The box is the one
+    # the sheets of KIT 79 and KIT 84 drew by hand, on which he was ruled (proof_defeat_free.py, UPRIGHT_BOX): the
+    # matte's box cut his lower hand (the outline reaches y 563.3), so its foot is 15 px lower, at y 574, where his
+    # shadow ends, and its top 3 px lower, at y 421: 410 x 153 where the matte was 410 x 141. `free` names the
+    # outlines of free/outline.json a cut holds. No cut keeps the matte now (`matted` stays for one that takes it).
+    'art.defeat.knight.sword.png': {'take': PICKED, 'cut': (50, 418, 460, 612), 'free': ('knight', 'sword')},
+    'art.defeat.knight.png': {'take': PICKED, 'cut': (50, 421, 460, 574), 'free': ('knight',)},
     # The Title's default rider: the approved KN1-1 alone on clear (the record's row `knight`, its box as left,
     # top, right, bottom; `alone` is the record's `join`). NOT APPROVED as a cut.
     'art.title.rider.png': {'take': KN1, 'cut': (38, 238, 38 + 792, 238 + 543), 'alone': 6},
@@ -641,14 +650,15 @@ def matted(im):
     return im
 
 
-def freed(box):
-    """The box of the picked picture cut free of its ground (free/cut.py): the knight and his sword under the hand-set
-    outline, over their shadow, over the pool at the strength the lead ruled."""
+def freed(box, holds):
+    """The box of the picked picture cut free of its ground (free/cut.py): the knight, and his sword where the cut
+    holds it, under the hand-set outline, over their shadow, over the pool at the strength the lead ruled."""
     sys.path.insert(0, os.path.join(SRC, 'free'))
     import cut
     if os.path.join(SRC, PICKED) != str(cut.PICKED): raise SystemExit('pieces: free/outline.json names another picture than the cut\'s take')
     knight, sword = cut.alphas()
-    return cut.piece(box, True, knight, sword, pool=cut.POOL_DARK)
+    if holds not in (('knight', 'sword'), ('knight',)): raise SystemExit(f'pieces: a free cut holds the knight, or the knight and his sword, not {holds}')
+    return cut.piece(box, 'sword' in holds, knight, sword, pool=cut.POOL_DARK)
 
 
 def make(spec):
@@ -659,7 +669,7 @@ def make(spec):
     if spec.get('cut'):
         im = Image.open(os.path.join(SRC, spec['take']))
         if spec.get('alone'): im = alone(im.convert('RGBA'), spec['cut'], spec['alone'])
-        im = freed(spec['cut']) if spec.get('free') else im.crop(spec['cut'])
+        im = freed(spec['cut'], spec['free']) if spec.get('free') else im.crop(spec['cut'])
         if spec.get('matte'): im = matted(im)
         out = io.BytesIO()
         im.save(out, 'PNG', optimize=False, compress_level=9)

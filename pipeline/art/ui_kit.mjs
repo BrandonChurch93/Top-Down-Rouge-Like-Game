@@ -1259,6 +1259,20 @@ export function take(root = ROOT, rev = 'origin/main') {
     // A bind stands for a name the screens ask. Or, where it says so (IN_PLACE), in the place of a row of the
     // record that the screens ask as a state of a part (`badge.iron`, KIT 36): the record's row and its file
     // stay in the kit, untouched under original/, and the bound row says what the record's row held (`record_row`).
+    // KIT 88. A LIGHT COPY (`copy_of`, `ink_of`): no picture of its own and no take; the picture of another row of the
+    // kit, drawn by code in the ink of a light copy the record holds (KIT 85's icon.close.light, which that rev wrote
+    // into kit.json by hand: the next take dropped it, since this file writes kit.json whole). The row is the
+    // record's own form of a light copy: `copy_of`, `ink`, `by_code`.
+    if (b.copy_of !== undefined || b.ink_of !== undefined) {
+      if (!asks.has(bound)) throw new Error(`${BINDS}: ${bound} is a name no screen of the order asks`);
+      if (rows[bound] !== undefined) throw new Error(`${BINDS}: ${bound} is a light copy, and the kit holds a row of that name already`);
+      if (rows[b.copy_of]?.original === undefined) throw new Error(`${BINDS}: ${bound} is a copy of ${JSON.stringify(b.copy_of)}, no row of the kit with a picture (a row bound before it, or one of the record)`);
+      const ink = rows[b.ink_of]?.ink;
+      if (typeof ink !== 'string' || typeof rows[b.ink_of]?.copy_of !== 'string') throw new Error(`${BINDS}: ${bound} takes the ink of ${JSON.stringify(b.ink_of)}, no light copy of the kit`);
+      if (typeof b.why !== 'string' || b.why === '') throw new Error(`${BINDS}: ${bound} says no why`);
+      rows[bound] = { copy_of: b.copy_of, ink, by_code: true };
+      continue;
+    }
     const inPlace = b[IN_PLACE] === true;
     if (inPlace ? !want.has(bound) || asks.has(bound) || !rows[bound]?.original : !asks.has(bound)) throw new Error(inPlace ? `${BINDS}: ${bound} says ${IN_PLACE}, and is no picture of the record that the screens ask as a state of a part` : `${BINDS}: ${bound} is a name no screen of the order asks`);
     if (!inPlace && rows[bound]?.original !== undefined) throw new Error(`${BINDS}: ${bound} is a picture of the record (${rows[bound].original}); a bind that stands in its place says ${IN_PLACE}`);

@@ -1051,8 +1051,15 @@ export const ART_OF: Readonly<Record<string, string>> = {
 };
 /** The piece of the tall box, which lies to the window's left edge. */
 const EDGE_ART = ART_OF['PLACEHOLDER Defeat art']!;
-/** The dim Victory's layout lays over the field (src/data/ui/styles.json, `dim_layer_victory`, P2-14). */
-const FIELD_DIM = 'victory';
+/**
+ * The dim Defeat lays over its ended field: the styles' `dim_layer` (`"dim": true`, src/data/ui/styles.json), a
+ * step stronger than the one Victory's layout lays (`dim_layer_victory`, P2-14), which Defeat wore until the
+ * lead's ruling of Dec 6, 2026, 2:58 PM MT on the kit's sheet of KIT 84: "black of 0.60 over the field for
+ * DEFEAT ALONE, all four windows, a working value; Victory keeps 0.50"; and of 3:25 PM MT: "Defeat takes dim_layer
+ * of the styles (black 60 percent), no new key ...: if dim_layer is tuned later, Defeat follows it". Written by
+ * the kit's builder by the lead's leave by name; held by tests/world/kit/ui_kit.defeat_look.test.ts.
+ */
+const FIELD_DIM = true;
 export const bind: Binder = (elements, { state, ui, file, sibling }) => {
   if (state === null) return;
   bindResults(elements, state, ui, file, sibling?.(ROWS_FORM) ?? null);
@@ -1084,6 +1091,18 @@ export const bind: Binder = (elements, { state, ui, file, sibling }) => {
       // The computer's box begins at the edge as composed ("the computer as it is"); the upright phone's lying
       // band is another piece, laid over the panel's width, and is the file's own.
       if (el.part === EDGE_ART && el.bleed === true && el.box !== undefined && el.box[X]! > 0) el.box = [0, el.box[Y]!, el.box[X]! + el.box[W]!, el.box[H]!];
+      // The lying knight of the upright phone stands with his foot on the panel's frame (the lead's ruling of
+      // Dec 6, 2026, 2:58 PM MT on the kit's sheets of KIT 79 and KIT 84: "the upright phone takes the knight cut
+      // free at 91.0 as the working look too, so the four windows wear one look"; of 3:25 PM MT: "the box of the
+      // knight on the upright phone moved down until its foot stands on the frame of the panel; no number
+      // typed"). In the file's box he lay across whatever the ride left above the panel (in a ring its outer
+      // wall); lower, he lies on the ground before the panel, and the crest, laid after him, stands over his hem.
+      // The box keeps its breadth and its height; a panel that begins above his foot moves nothing. Written by
+      // the kit's builder by the lead's leave by name; held by tests/world/kit/ui_kit.defeat_look.test.ts.
+      if (el.part !== EDGE_ART && el.box !== undefined) {
+        const panel = elements.find((other) => other.part === PANEL)?.box;
+        if (panel !== undefined && panel[Y]! > el.box[Y]! + el.box[H]!) el.box = [el.box[X]!, panel[Y]! - el.box[H]!, el.box[W]!, el.box[H]!];
+      }
       continue;
     }
     if (el.bleed !== true || !OWED_GROUND.test(el.name)) continue;

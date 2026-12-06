@@ -24,9 +24,12 @@ import type { State } from '../../../src/sim/contract/index';
 import { WINDOW_NAMES, composed, layoutFile, makeCore } from '../../app/helpers';
 import { carried, composedOf, type Carried } from '../../ui/binders/g2-kit';
 
-/** Every test of this file steps the app's own core to an ended ride: the limit of a test that rides the real loop,
- * named here in ms (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real
- * loop ...; none stands on vitest's own 5,000"). */
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). */
+const READS_MS = 60_000;
+/** The two tests that step the app's own core to an ended ride stand under the limit of a test that rides the real
+ * loop (the same rule: "at least 240,000 for a test that rides the real loop"). */
 const RIDES_MS = 240_000;
 /** The four judged windows (config/showcase.json). */
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
@@ -66,7 +69,7 @@ function bound(c: Carried, all: Carried[], state: State, ui: ReturnType<Core['ui
   return elements;
 }
 
-describe('the look of Defeat', { timeout: RIDES_MS }, () => {
+describe('the look of Defeat', { timeout: READS_MS }, () => {
   it('the two blacks are two: each a black of the styles by its name, Defeat\'s the stronger', () => {
     expect(BLACK.defeat).toMatch(BLACK_OF);
     expect(BLACK.victory).toMatch(BLACK_OF);
@@ -92,7 +95,7 @@ describe('the look of Defeat', { timeout: RIDES_MS }, () => {
       expect(mine!.color, `${window}: Defeat's black is the colour of Victory's`).toBe(theirs!.color);
     }
     console.log(`the blacks over an ended field:\n  ${said.join('\n  ')}`);
-  });
+    }, RIDES_MS);
 
   it('on the upright phone the lying knight is moved down until his foot stands on the panel\'s frame: in every carried file that asks him his box ends at the panel\'s top, as broad and as high as the file has it; composed, his picture ends at the panel\'s top or above it, lies under the window\'s top and within the panel\'s breadth, and is laid before the panel, so the crest stands over him', () => {
     const core = defeated();
@@ -125,5 +128,5 @@ describe('the look of Defeat', { timeout: RIDES_MS }, () => {
     }
     expect(files).toBeGreaterThan(0);
     expect(faults).toEqual([]);
-  });
+    }, RIDES_MS);
 });
