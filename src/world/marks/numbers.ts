@@ -342,6 +342,35 @@ export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner
 // (hole.ts, `sharp`), so that long thin pieces meet side to side and not corner to side.
 export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, lap: 1 / 8, lapMost: 4 } as const;
 
+// THE LANE'S WAY A: TWO TRAVELLING CHEVRONS (FX6-2 and FX6-4; game-plan/ENEMIES-behaviours.md l.48: "A:
+// travelling chevrons, FX6-2/4 | Chevrons point along the attack path and reach the far rim at release";
+// l.131, an elite's Cut-in: "two chevrons slide down the line and stop at the far rim"; l.115, the Crow
+// Sweep: "moving chevrons cover the crossing"; GAME-PLAN-settings.md l.103: "Fixed footprint with moving Way
+// A chevrons/ticks or Way B advancing fill"; l.136: "The fixtures are those of research/round6/tools/
+// mark_paint.py (function fixture): a lane's chevrons ... A glyph's own size (a chevron's arms, a tick's
+// length) and every line weight are not scaled"). The mapper's row O1630 ("a danger lane has no sign of its
+// way"), the lead's order of Dec 5, 2026, 11:58 AM MT: "the lanes travelling chevrons as a SHEET FIRST (way
+// A ...; no arrowhead, the plan has no line for one)". The numbers are the fixture's own, in L:
+//   `count`: two (mark_paint.py l.284 and l.285: "s.chevron(x, 0, ...)" and "s.chevron(x - .24, 0, ...)").
+//   `gapL`: the second stands so far behind the first (l.285, ".24").
+//   `armL`, `clearL`: an arm reaches so far to each side of the lane's middle line, and no nearer the edge
+//     than so far (l.284: "min(.24, half - .12)"; settings l.136: "What the fixture keeps at a set distance
+//     from the shape's edge keeps that distance, in L, from the painted outline").
+//   `back`, `tip`: a chevron's two arm ends lie so many arms behind the fixture's place of it and its point
+//     so many ahead (l.253 to l.255: "(x - s * .65, y - s), (x + s * .55, y), (x - s * .65, y + s)").
+//   `word`: the item's `mark` that says a lane's tell wears them. MINE UNTIL RULED, as PATCH.word is: no
+//     builder writes it, so no lane of the game wears a chevron: every lane wears way B's band (the pick of
+//     MARKS 1: the level's cards name no way).
+// PICK 59 (where the two stand along the lane; the fixture's is a sheet's three stages, "f = .10 + .80 * t"
+// of a card's length, l.270, which at release stands a tenth short of the far end, against l.48 "reach the
+// far rim at release" and l.131 "stop at the far rim"; settings l.137: "All of it lies inside the two edge
+// lines"): the lead chevron's point runs evenly with the tell from where the two first stand whole inside
+// the two edge lines at the attacker's end to where the point's surround touches the far rim's edge lines,
+// so the two are whole and inside the lines at every share of the tell and the point is at the far rim at
+// release. A lane too short or too thin to hold the two whole wears way B's band: never a tell without a
+// front. To undo: the fixture's share in paint.ts, laneChevrons.
+export const CHEVRON = { word: 'chevrons', count: 2, gapL: 0.24, armL: 0.24, clearL: 0.12, back: 0.65, tip: 0.55 } as const;
+
 // THE STRIPED LINGERING PATCH (FX8-4; game-plan/ENEMIES-behaviours.md l.55: "the separate pale rim arc drains;
 // the outline and stripes hold"; GAME-PLAN-settings.md l.136: the fixtures "are those of
 // research/round6/tools/mark_paint.py (function `fixture`): ... a lingering patch's stripes and draining arc.
@@ -453,54 +482,113 @@ export const FUSE = {
 // read from its own place alone (trail.ts), so the Runner rides the dust off and nothing slides with it.
 //   `look`: the look of the row `warning` that is the trail; the places come in the item's `path`, nearest
 //     first (the scene lists none yet: every picture of it is a dev lay's until its builder says yes).
-// PICK 47 (no line of the plan gives a size, a spacing or a tone of the dust):
+// THE SECOND LOOK (the lead's ruling of Dec 5, 2026, 8:54 AM MT, (B), on the first sheet, whose grey-white
+// round puffs "read as cotton or popcorn laid in a row": "(1) THE TONE: the lands dust tan as the gusts. (2)
+// THE SHAPE: each puff low and broad and DRAWN OUT ALONG THE PATHS WAY (dust lying on the ground seen from
+// above and in front: longer along the path than across it, uneven soft lobes, a weak heart, no stepped
+// rim), so that the row reads as a way to ride and not as stones ... (3) YOUR D3 CURE: YES, the last half L
+// at the far end thinner by its distance from the end, and the same at the near end if a puff pops under
+// the Runner. (4) YOUR D1: YES to your pick, still first ... (5) YOUR D9: YES to your pick, no edge.").
+// PICK 47, rewritten for it (no line of the plan gives a size or a spacing of the dust):
 //   `everyL`: about one whole puff in so much of the path. Half of this is how far from a place the painter
 //     looks for another puff, so two whole puffs are never nearer than half of it.
-//   `puffL`: the most a puff is across, its shade with it: under half the breadth of the game's own puff of
-//     dust (the pack's frame `fx-steel/dust-2`, `wL` 0.98 in public/assets/common/pack.json of main
-//     739c642a), so that a row of them is a trail and no cloud. `smallOfPuff`: a small puff's size in a
+//   `longL`: a whole puff's LENGTH along the path's way, least and most; `broadOf`: its breadth, a share of
+//     its length, least and most: longer along the way than across. `smallOfPuff`: a small puff's size in a
 //     whole one's (it wears a lobe fewer). The small ones are a second row that does not ask after the
-//     whole ones: so a small one may lie on a whole one, and none comes or goes late as the trail grows.
-//   `lobes`: the discs a puff is made of; `lobeOfPuff`: a lobe's breadth in the puff's, least and most;
-//     `flat`: how far up and down the screen a lobe lies from the puff's middle, in how far it lies to the
-//     sides: a puff is broader than it is tall, as dust that lies on the ground seen from above the way the
-//     game looks at it (the pack's own puff is 0.98 by 0.68 L);
-//     `steps`, `stepIn` and `stepAlpha`: a lobe is so many discs one in another, the innermost so far in (a
-//     share of the lobe), each of this strength, so that its rim is soft as the game's own dust is.
-//   `lightOfLobe`, `lightUp`, `lightAlpha`: the paler heart of a lobe: its breadth in the lobe's, how far up
-//     the screen from the lobe's middle it lies (a share of the room it has) and its strength.
-//   `asideL`: how far a puff's middle may lie off the path's line. With half a puff it is less than the
-//     rider's body radius (`rider_body_radius_L`, the Head Off's touch: src/sim/boss/runner-la1.ts, shies),
-//     so a rider who stands on dust stands on the trail; the test holds it against the data's name.
+//     whole ones: so a small one may lie on a whole one (the first sheet's D7, left as it is), and none
+//     comes or goes late as the trail grows.
+//   `lobes`: the lobes of a whole puff, strung along the way from its back to its front, each a filled
+//     round longer than broad whose long way is the path's at its own place (so a puff bends with the
+//     path); `lobeLongOf`, `lobeBroadOf`: a lobe's length and breadth in the puff's, least and most (with
+//     `broadOf` they leave every lobe half again as long as broad, at the least: a test holds it);
+//     `tiltDeg`: how far a lobe's long way may be turned off the path's, either side: uneven.
+//     `bendL`, `bendSteps`: where the path bends, a lobe whose ends would leave the path by more than
+//     `bendL` is laid smaller, by these shares of its size in turn, and not at all where none fits.
+//   `lobeAlpha`: a lobe's strength: soft, and where two lobes of a puff lap the dust is thicker (no lobe
+//     lies in another about one middle: no stepped rim). `heartOf`, `heartAlpha`: the weak paler heart: its
+//     length and breadth in the puff's, and its strength, less than a lobe's.
+//   NO CAST SHADE: dust that lies on the ground casts none (the first look's shade made a raised ball of
+//     each puff).
+//   `asideL`: how far a puff's middle may lie off the path's line, either side.
+//   `offMostL`: THE BOUND: no place of the dust lies farther from the path's line than this (a test rounds
+//     every part's rim). It is no more than the rider's body radius (`rider_body_radius_L`, the Head Off's
+//     touch: src/sim/boss/runner-la1.ts, shies), so a rider who stands on dust stands on the trail; the
+//     test holds it against the data's name.
+//   `thinL` (the cure of D3): the dust thins toward the trail's far end over so much of the path: nothing
+//     where a puff first can lie (half of `everyL` from the end: a puff is weighed among its neighbours to
+//     both sides), its full strength this much farther from the end; a loose fleck from nothing at the end
+//     itself. So no dust comes whole: it comes faint and thickens as the trail grows beyond it. AT THE NEAR
+//     END the same from where a puff goes (half of `everyL` ahead of the Runner's place) to the Runner's
+//     body's rim (the item's `size`): what thins lies under the body that rides it off, and no dust outside
+//     the body is taken away or thinned before the body is at it (l.178, "never a lie").
 //   `fleckShare`, `fleckL`, `fleckAsideL`, `fleckAlpha`: the share of the places that wear a loose fleck,
 //     the most it is across, how far off the line it may lie and its strength.
 //   `gapMostL`: the longest stretch of the path's own line that may lie bare of dust (a test's bound).
 //   `underLeast`, `underMost`: the share of the path's places that lie under dust: enough to read as a
 //     path, never so much that it is a band (a test's bounds).
-//   `shadeDropL`, `shadeAlpha`: how far down the screen a puff's shade lies under it, and its strength: a
-//     cast shade, not an outline.
 //   `partsMost`: the most parts the plan's whole trail may be (a test's bound on its cost).
-// PICK 48, the three tones (LR328 (8) leaves the litter's colour to the painter "within the land's palette",
-// and names LA1's "road dust and straw"; no table of src/data carries a dust): THE GAME'S OWN DUST, so that
-// the trail and the dust of a blow are one dust. MEASURED Dec 5, 2026, on the pack's frame `fx-steel/dust-2`
-// (public/assets/common/common-0.webp of main 739c642a) over the pixels more than half opaque: `dust` is
-// their mean (185, 159, 128); `shade` the mean of their darkest tenth (159, 135, 109) half way to black:
-// the frame's own darkest is still lighter than LA1's floor, and a cast shade must be darker than the
-// ground it lies on; `light` the mean of their lightest tenth (205, 178, 144) half way to the neutral
-// cue's off-white (`neutral_cue_inner_rgb`): with the frame's own lightest the puffs stood 1.15 to 1.38
-// to 1 against land 1's floor on the first stills (a tool's reading, STATED), and LR290 (3) says a
-// harmless cue stays visible and names 1.5 to 1 as the least it is meant to have. To undo: these words.
+// PICK 48 IS TAKEN OUT (the trail's three tones of its own, read off the pack's frame `fx-steel/dust-2`,
+// "the game's own dust"): the lead's eye found them grey-white; the trail wears the land's one dust
+// (LAND_DUST below). The pack's frame is the effects painter's and stays as it is: this painter raises no
+// dust at a blow.
 const mixRgb = (a: number, b: number, t: number): number => {
   const ch = (shift: number): number => Math.round(((a >> shift) & 255) * (1 - t) + ((b >> shift) & 255) * t);
   return (ch(16) << 16) | (ch(8) << 8) | ch(0);
 };
+/** A tone lit: each of its three channels raised by one factor (so its hue and its warmth stay), none past the full. */
+function lifted(rgb: number, by: number): number {
+  const c = (shift: number): number => Math.min(0xff, Math.round(((rgb >> shift) & 0xff) * by));
+  return (c(16) << 16) | (c(8) << 8) | c(0);
+}
+
+// ONE DUST TONE FOR A LAND (the lead's ruling of Dec 5, 2026, 8:54 AM MT, (b), on the gust's second sheet:
+// "YES, ONE DUST TONE FOR A LAND, read from that lands road and named once in your numbers (land 1 the tan
+// of this sheet; lands 2 to 8 when their floors are built), for the gust, the Foxs trail and any dust your
+// painter raises from the ground at a blow. NOT yours to retone: a painted frame of the effects painters
+// pack"). Named HERE and nowhere else: the gust (gust.ts) and the Fox's trail (trail.ts) read it.
+//   `road`: the land's road as its floor was made. LAND 1: the take's tan, (205, 151, 78), which the
+//     floor's maker leads to the land's dense earth, (176, 137, 69) (assets-src/floor-la1/make.py l.102 to
+//     l.103 and l.112 to l.113). No picture is read at the game's run: the tone is written here.
+//   PICK 54 (the lead's ruling of 7:54 AM MT, (c)(1): "the dust in the tan of land 1s road ..., not
+//   grey-white"; the tan and its heart TAKEN by his ruling of 8:54 AM MT on the second sheet):
+//   `DUST_TONE.pale`: the dust is the road's tan so far toward white; `lift`: its heart is the dust LIT,
+//     each channel raised by one factor, so it stays as warm as the dust and does not grey.
+//   WHY NOT THE ROAD'S TAN ITSELF: three stills of Dec 5, 2026 (STATED, by eye): the dense earth and the
+//     take's tan as they are cannot be seen on land 1's floor, a third of which IS that earth; a twelfth
+//     toward white is still unseen at 300 percent. A fifth was the least that a wisp is seen at 100 percent
+//     on the grass, and it stood on the gust's second sheet.
+//   THE LIFT IS TWO FIFTHS (the lead's ruling of Dec 5, 2026, 9:35 AM MT, on the sheet of three lifts,
+//     fb2c30cd: "THE LIFT IS 0.4 (two fifths toward white), your pick and mine. It is the lands ONE tone
+//     for the gust and the trail both; DUST_TONE.pale is the one figure that moves. A LEADS RULING"): at a
+//     fifth the Fox's trail was not seen on the bare earth by the paving (his fault E1); at three fifths
+//     the sheet read as flour (src/world/marks/dev/dust-faults.txt). The dust stays warm, (red - blue) /
+//     red at least 0.30, which two fifths passes (0.34) and three fifths does not (0.22): held by
+//     tests/world/marks/dust.test.ts, restated before this figure moved.
+//   LANDS 2 TO 8 are not here: their floors are not built. PICK 56 (the ruling's "lands 2 to 8 when their
+//   floors are built" names no answer until then): until a land's road is read, `landDust` answers
+//   land 1's for it (never a throw; a picture in the wrong tan, never a picture lost), and the painters
+//   ask with no land: no item and no sink names the land to a mark's painter today (a question for the
+//   contract when land 2's floor is built).
+export const DUST_TONE = { pale: 0.4, lift: 1.12 } as const;
+export interface LandDust { readonly road: number; readonly dust: number; readonly light: number }
+function dustFrom(road: number): LandDust {
+  const dust = mixRgb(road, 0xffffff, DUST_TONE.pale);
+  return { road, dust, light: lifted(dust, DUST_TONE.lift) };
+}
+export const LAND_DUST: Readonly<Record<string, LandDust>> = { LA1: dustFrom(0xcd974e) };
+/** The dust of a land (`LA1` to `LA8`): its own where its road is read, else land 1's. Never a throw. */
+export function landDust(land?: string): LandDust {
+  const own = typeof land === 'string' && Object.prototype.hasOwnProperty.call(LAND_DUST, land) ? LAND_DUST[land] : undefined;
+  return own ?? LAND_DUST.LA1!;
+}
+
 export const TRAIL = {
   look: 'trail',
-  everyL: 0.5, puffL: 0.44, smallOfPuff: 0.65, lobes: 3, lobeOfPuff: [0.5, 0.7], flat: 0.55, steps: 4, stepIn: 0.7, stepAlpha: 0.34,
-  lightOfLobe: 0.7, lightUp: 0.3, lightAlpha: 0.6,
-  asideL: 0.05, fleckShare: 0.22, fleckL: 0.08, fleckAsideL: 0.1, fleckAlpha: 0.5,
-  gapMostL: 1, underLeast: 0.2, underMost: 0.8, shadeDropL: 0.035, shadeAlpha: 0.2, partsMost: 320,
-  dust: 0xb99f80, light: mixRgb(0xcdb290, NEUTRAL.inner, 1 / 2), shade: mixRgb(0x9f876d, 0x000000, 1 / 2),
+  everyL: 0.6, longL: [0.4, 0.52], broadOf: [0.4, 0.44], smallOfPuff: 0.65, lobes: 3,
+  lobeLongOf: [0.6, 0.85], lobeBroadOf: [0.75, 0.9], tiltDeg: 8, bendL: 0.04, bendSteps: [1, 0.7, 0.5, 0.35],
+  lobeAlpha: 0.5, heartOf: [0.45, 0.5], heartAlpha: 0.45,
+  asideL: 0.05, offMostL: 0.26, thinL: 0.5, fleckShare: 0.22, fleckL: 0.08, fleckAsideL: 0.1, fleckAlpha: 0.5,
+  gapMostL: 1, underLeast: 0.2, underMost: 0.8, partsMost: 320,
 } as const;
 
 // THE RALLYING ROAR'S GUST (card W2, game-plan/ENEMIES-bosses.md l.500: "nothing is drawn on the floor but
@@ -543,6 +631,73 @@ export const TRAIL = {
 //     the room). No part of it is round and no shade lies under it: thin and pale (l.500). It was three to
 //     five round discs with stepped rims (the first sheet, aed8da79): pebbles, the lead's eye said.
 //   `askAt`: at how many fronts between two places' first and last shared one `apartL` is asked (and the two).
+//   `sectors`: the round is kept in so many shares by bearing, so a place's litter is asked against the
+//     litter near its bearing alone (a way of working: it changes no answer, only how many are asked).
+//   THE HANG (the lead's ruling of Dec 5, 2026, 8:54 AM MT, on sheet 10: "a puff may outlive the fronts
+//     back, as a look alone, inside these bounds ...: (1) nothing is ever drawn ahead of the fronts leading
+//     edge ...; (2) at every tick the strongest puff lies inside the cards 0.4 L; (3) behind that band a puff
+//     is at most half the bands strength and thins to nothing by 1.0 L behind the bands back, slowing as it
+//     falls behind (dust that hangs, not a second front); (4) no line, edge, fill, glow or danger colour ...
+//     THE PLANS WORD OF 0.4 L STANDS FOR THE FRONT; the hang behind it is the leads ruling of today"; the
+//     card W2 is not edited). `hangL`: THE RULING'S 1.0 L: the dust is gone by so far behind the band's
+//     back. `hangMost`: THE RULING'S HALF: behind the band a puff is at most this share of the band's
+//     strongest at that tick (the painter holds it at every tick, whatever the band holds).
+//     PICK 57 (the ruling gives the two bounds, not how the dust falls between them): `hangOf`: a puff that
+//     hangs thins in the band to this share of its own strength and no further, and from there to nothing
+//     as it falls behind, evenly with its distance. Two fifths, under the ruling's half: with a puff's tail
+//     and head laid one over the other the place is covered 0.48 where the band's most covered is 0.99 (the
+//     painter's own reading; the test holds only "at most half"), so it is under half as the eye meets
+//     it too, not only part for part. SLOWING: behind the band a puff's
+//     way out slows evenly from the band's `drift` to rest, over just so much of the front's way that it
+//     comes to rest as it lies `hangL` behind the band's back (no number of its own). ONLY THE DUST HANGS:
+//     the paler heart and the straws are the front's and are gone at its back as before. A PUFF HANGS ONLY
+//     WHERE IT STAYS APART (`apartL`) FROM WHAT HANGS ALREADY (asked in the order the puffs leave the band,
+//     every `hangAskL` of the front's way while the two lie abreast), so no two hanging puffs touch or lap;
+//     a puff that would is gone at the band's back as before. THE BAND'S OWN LITTER IS NOT ASKED: a puff
+//     lifted in the band where one still hangs lies over it for the ticks it takes the band to pass (asked
+//     of all litter, one puff in ten or fewer hung in the middle of the room, and the fault of the sheet
+//     stood). THE FRONT ITSELF is the same litter in the same places as on the sheet the lead took: a puff
+//     that hangs is only the stronger at the band's back, where it thins to `hangOf` and not to nothing.
+//     PAST THE CARD'S REACH, THE SETTLE (PICK 58, the marks painter's; the lead's yes of Dec 5, 2026,
+//     11:29 AM MT: "my bounds (2) and (3) of 8:54 AM stand word for word for every tick OF THE STRIKE and no
+//     paint of the strike moves, held by a test; past the cards reach nothing is lifted anew, nothing lies
+//     beyond the reach or ahead of the carried front, what hung at the strikes last tick thins by the same
+//     rule and is never stronger than it was"): the rules hand no front past the reach (warlord.ts); the
+//     scene may carry the item's size on after the strike's last tick, as a look alone. THE GUST IS SPENT
+//     AT ITS REACH: what hung at the strike's last tick is carried no farther (dust at rest) and thins by
+//     the hang's own rule as the carried front leaves it behind, held to `hangMost` of the band's
+//     strongest AT THE STRIKE'S LAST TICK. It was: the hang went with the band's last litter over the
+//     stretch in which the band empties, and at the strike's last tick, with no front handed on, all of
+//     it was gone at once (G3 of the third sheet, H4 of the second: a pop). (The first child, cde54ed9,
+//     carried the band's own litter on with the front and cut it at the reach, and ended the settle the
+//     band's depth later: the bright part of the gust was gone in two ticks, S1 of the settle's sheet.)
+//     THE SETTLE, RULED (the lead, Dec 5, 2026, 12:11 PM MT, on the settle's sheet and its two clips; this
+//     bends the cut at the reach "for the band alone"). (2) "the bands own dashes
+//     rest where they stood at the strikes last tick and thin by the hangs own rule ...: no dash lies beyond
+//     the reach; no dash is stronger at any tick after the last than it was at the last; no dash is born
+//     after the last tick; nothing of the settle is left 30 ticks after the last; no paint of the strikes
+//     own ticks moves by one pixel". So after the strike's last tick NOTHING MOVES: every part the strike
+//     laid at its last tick (dust, paler hearts, straws, and what hung) lies where it lay and thins evenly
+//     with the carried front's way; the band's own parts are nothing when that front has gone `hangL` past
+//     the card's reach (the hang's rule read from the strike's last tick: read from the band's back, a dash
+//     at the band's front would be left 36 ticks, over the ruling's 30); what hung thins as before. The
+//     settle's reach is the card's reach and `hangL` (gust.ts, `gustSettleReachL`: no number of its own).
+//     PICK 60 (the lead's ruling (1): "the carried front goes on by a third of its last step. The share is
+//     ONE named number in the rules or the painters own table, not typed twice, a PICK ..., Brandons
+//     lever"): `settleStepOf`: THE SHARE OF ITS LAST STEP THE CARRIED FRONT GOES ON BY, A TICK, after the
+//     strike's last tick. The scene reads it by gust.ts, `gustSettleStepOf` (its piece is not built). A
+//     third: the lead's MEASURE on the two clips of the settle's first child (pixels more than 12 levels
+//     of 255 off the bare floor, counted from the strike's last frame): with the front on its own step
+//     10,221 at the last frame, then 5,679, 3,065, 1,865, 544 and 0 at 1, 2, 4, 6 and 8 frames after (the
+//     brightest pixel falls from 148 levels to 52 in two frames: the pop); with the front on a third of
+//     its step 10,246, then 9,020, 7,079, 5,859, 4,541, 3,342, 2,094, 1,299, 586, 48 and 0 at 1, 2, 3, 4,
+//     6, 12, 16, 20, 24 and 26 frames after (brightest 138 at 4 frames, 52 at 6): "a fall over 0.43 s with
+//     no step in it". With `hangL` and the strike's step it is thirty ticks to nothing (gust-rest.test.ts).
+//     `restLeast`: AT REST A PART THINS TO NOTHING AND IS NOT CUT: the table's `faint` would take every
+//     part two ticks' worth of thinning before it was nothing, all at once (the child's own stills: 28 to
+//     29 ticks after, the brightest pixel fell 19 levels of 255 to nothing). A part the strike's last tick
+//     laid is laid until it is weaker than this: half a level of 255, under which it moves no pixel (a
+//     fact of the picture, not a figure of the game).
 //   `strawEvery`, `strawL`, `strawThinL`, `strawAlpha`, `strawTurns`: one place in so many holds a straw
 //     and no puff; a straw's length, its thickness and strength, and how many turns it tumbles in its life.
 //   `footL`, `footFlecks`, `footStraws`, `footTurns`, `fleckL`, `fleckAlpha`: THE TELL: so many flecks of
@@ -559,47 +714,22 @@ export const TRAIL = {
 //   THE FIRST NUMBERS were smaller and fewer (puffs 0.14 to 0.26 L, a place in 1.1 L): the first stills
 //     (Dec 5, 2026) showed some 2,500 px of litter in two million, specks a fresh eye does not see. These
 //     are the second: broader puffs, the places close, the bare ones left to `apartL`.
-//   The tones: `dust`, `light`: PICK 54 below. `straw`: the lightest tenth of land 1's floor inside the ring
+//   The tones: the dust and its lit heart are the LAND'S ONE DUST (LAND_DUST above, PICK 54). `straw`: the lightest tenth of land 1's floor inside the ring
 //     (196, 153, 87, MEASURED Dec 5, 2026 on the dev still out/work/marks/entry/LA1-wide-arms-nobody.png of
 //     main 5c604899, a tool's reading) a third of the way to the neutral cue's off-white: within the land's
 //     palette (LR328 (8)) and paler than the floor it lies on. LAND 1's litter alone: the seven other
 //     lands' (dead leaves, marsh mist, sand, powder snow, ash, petals, stone dust) are not built.
-// PICK 54 (the lead's ruling of Dec 5, 2026, 7:54 AM MT, (c)(1): "the dust in the tan of land 1s road, the
-// trails own tones, as the plan says road dust and straw, not grey-white"; no file of src/data names a
-// land's palette, and the trail is not drawn on land 1's floor today, so "the trail's own tones" is read as
-// the tones of the trodden earth, the road):
-//   `road`: land 1's road as its floor was made: the take's tan, (205, 151, 78), which the floor's maker
-//     leads to the land's dense earth, (176, 137, 69) (assets-src/floor-la1/make.py l.102 to l.103 and
-//     l.112 to l.113, read in this tree). No picture is read at the game's run: the tone is written here.
-//   `dustPale`: the dust is that tan so far toward white; `heartLift`: its heart is the dust LIT, each
-//     channel raised by one factor, so it stays as warm as the dust and does not grey.
-//   WHY NOT THE ROAD'S TAN ITSELF: three stills of Dec 5, 2026 (STATED, by eye): the dense earth and the
-//     take's tan as they are cannot be seen on land 1's floor, a third of which IS that earth; a twelfth
-//     toward white is still unseen at 300 percent. A fifth is the least that a wisp is seen at 100
-//     percent. A test holds that both tones are warm (red over green over blue), far from a grey, and not
-//     the trail's two (gust-wisps.test.ts).
-//   The gust's dust was the trail's (PICK 48, "one dust"): the trail and the dust of a blow keep theirs
-//     until the lead rules on the trail's sheet (sheet 5).
-/** Land 1's road: the tan of the floor's take before it is led to the land's dense earth (assets-src/floor-la1/make.py l.112 to l.113, "(205,151,78)"). */
-const ROAD_LA1 = 0xcd974e;
-/** A tone lit: each of its three channels raised by one factor (so its hue and its warmth stay), none past the full. */
-function lifted(rgb: number, by: number): number {
-  const c = (shift: number): number => Math.min(0xff, Math.round(((rgb >> shift) & 0xff) * by));
-  return (c(16) << 16) | (c(8) << 8) | c(0);
-}
-/** PICK 54: how far the gust's dust is the road's tan led toward white, and how far its heart is lit. */
-const GUST_TONE = { pale: 0.2, lift: 1.12 } as const;
-const GUST_DUST = mixRgb(ROAD_LA1, 0xffffff, GUST_TONE.pale);
 export const GUST = {
   look: 'gust', card: 'W2',
   rowL: 0.08, alongL: 0.18, asideOf: 0.3, fewest: 3, apartL: 0.06,
   puffL: [0.2, 0.38], broadOf: [0.3, 0.45], deepOf: [0.6, 1], drift: 0.9, rise: 0.15, fall: 0.3,
-  headOf: 0.72, tailBroadOf: 0.6, heartOf: [0.45, 0.5], heartOut: 0.5, tailAlpha: 0.6, headAlpha: 0.8, lightAlpha: 0.9, askAt: 3,
+  headOf: 0.72, tailBroadOf: 0.6, heartOf: [0.45, 0.5], heartOut: 0.5, tailAlpha: 0.6, headAlpha: 0.8, lightAlpha: 0.9, askAt: 3, sectors: 90,
+  hangL: 1, hangMost: 0.5, hangOf: 0.4, hangAskL: 0.03, settleStepOf: 1 / 3, restLeast: 1 / 510,
   strawEvery: 4, strawL: 0.22, strawThinL: 0.035, strawAlpha: 0.9, strawTurns: 0.75,
   footL: 0.35, footOff: 0.35, footFlecks: 8, footStraws: 4, footTurns: 1.5, fleckL: 0.11, fleckAlpha: 0.7,
-  tiltDeg: 10, dustPale: GUST_TONE.pale, heartLift: GUST_TONE.lift,
+  tiltDeg: 10,
   faint: 0.03, underLeast: 0.12, underMost: 0.6, bareMostL: 2.25, thingEveryL: 0.7, partsMost: 900,
-  road: ROAD_LA1, dust: GUST_DUST, light: lifted(GUST_DUST, GUST_TONE.lift), straw: mixRgb(0xc49957, NEUTRAL.inner, 1 / 3),
+  straw: mixRgb(0xc49957, NEUTRAL.inner, 1 / 3),
 } as const;
 
 /** What the kit says of the gust: where it starts, how far it goes and how deep its front is; null where it names none (never a throw). */

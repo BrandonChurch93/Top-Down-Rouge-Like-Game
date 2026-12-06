@@ -154,24 +154,22 @@ describe('the pictures cut wider than any window draws them', { timeout: READS_M
     expect(rows).toBeGreaterThan(0);
   });
 
-  it('a picture a test of the screens measures in px of its cut is left as it is, and the plan says why: the page\'s frame', () => {
-    // tests/ui/binders/codex_bestiary.test.ts holds the band of panel.frame as tests/ui/binders/codex_band.json
-    // measured it, "in px of the picture" as cut (1439 by 917), against the row's top slice: a trim of the frame
-    // (to 0.952 of its sides, 395,500 B loaded) turned that test red (MEASURED, Dec 5, 2026, 4:12 AM MT).
-    expect(Object.keys(MEASURED_AS_CUT)).toEqual(['kit/panel.frame.webp']);
+  it('no picture is left as cut for a test of the screens any more: the page\'s frame is trimmed as the plan asks, and its rows say what it was', () => {
+    // KIT 32 left kit/panel.frame.webp as cut (1439 by 917) because tests/ui/binders/codex_bestiary.test.ts held
+    // its band "in px of the picture" as cut (tests/ui/binders/codex_band.json). Since the third screens helper's
+    // d669ea3e (on main 1fe21cdc) that test reads the row's own px and what the row says it was, so the line of
+    // MEASURED_AS_CUT goes (his mail of Dec 5, 2026, 6:20 AM MT: "yours to drop when you like").
+    expect(Object.keys(MEASURED_AS_CUT)).toEqual([]);
+    const FRAME = 'kit/panel.frame.webp';
     const asked = JSON.parse(readFileSync(join(ROOT, SRC, ASKED), 'utf8')) as { rows: Record<string, unknown>; left: { file: string; why: string }[] };
-    const index = JSON.parse(readFileSync(join(ROOT, SRC, INDEX), 'utf8')) as { rows: Record<string, unknown> };
-    for (const [file, why] of Object.entries(MEASURED_AS_CUT as Record<string, string>)) {
-      expect(asked.rows[file], file).toBeUndefined();
-      expect(index.rows[file], file).toBeUndefined();
-      expect(asked.left.find((l) => l.file === file)?.why, file).toBe(why);
-      const rows = Object.entries(parts).filter(([, row]) => row.file === file);
-      expect(rows.length, file).toBeGreaterThan(0);
-      for (const [name, row] of rows) {
-        expect(row.trimmed, name).toBeUndefined();
-        expect(sizeOf(made.files.get(file)!, file), name).toEqual(row.size);
-        expect(row.size, name).toEqual(bare.register.parts[name]!.size);
-      }
+    expect(asked.rows[FRAME], 'the plan asks the frame smaller').toBeDefined();
+    expect(asked.left.find((l) => l.file === FRAME), 'the plan leaves the frame no more').toBeUndefined();
+    const rows = Object.entries(parts).filter(([, row]) => row.file === FRAME);
+    expect(rows.length).toBeGreaterThan(0);
+    for (const [name, row] of rows) {
+      expect(row.trimmed, `${name}: says what it was`).toBeDefined();
+      expect(sizeOf(made.files.get(FRAME)!, FRAME), name).toEqual(row.size);
+      expect(row.size![0]! < bare.register.parts[name]!.size![0]!, `${name}: narrower than as cut`).toBe(true);
     }
   }, READS_MS);
 

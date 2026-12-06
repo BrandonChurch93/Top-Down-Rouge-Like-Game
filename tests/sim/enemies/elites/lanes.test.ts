@@ -16,7 +16,7 @@
 // less than the mark's own half width is not, nor one standing as far clear of its beginning. Every place is
 // made of what the card itself says; no size is typed.
 import { describe, expect, it } from 'vitest';
-import { shapeBox } from '../../../../src/sim/contract/index';
+import { isNeutralMarkKind, shapeBox } from '../../../../src/sim/contract/index';
 import type { Hazard, Vec } from '../../../../src/sim/contract/index';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
@@ -191,8 +191,12 @@ describe('the elites\' lanes reach their length and no farther, and nothing behi
     for (const f of FORMS) expect(cards.some((c) => formsOf(c).includes(f)), f).toBe(true);
   });
 
-  it('a mark whose shape is no capsule and no box prints no footprint of its own: a cone, a disk, a ring', () => {
+  // A mark that never hurts (Hazard.effect written) is no danger mark: it prints nothing, or one of the
+  // contract's neutral words alone (R71; the summons' circles print 'spot' by the lead's ruling of Dec 5, 2026,
+  // 5:55 AM MT, held in ./looks.ts and the cards' own tests).
+  it('a mark whose shape is no capsule and no box prints no footprint of its own: a cone, a disk, a ring; one that never hurts prints nothing or a neutral word alone', () => {
     let seen = 0;
+    let neutral = 0;
     for (const card of all.filter((c) => formsOf(c).length === 0 && c.acts.some((a) => a.marks.some((m) => m.cls !== null)))) {
       for (const spot of riderSpots(card.heading)) {
         const bed = makeEliteBed(card.elite);
@@ -206,6 +210,11 @@ describe('the elites\' lanes reach their length and no farther, and nothing behi
         runOut(bed, index, () => {
           for (const h of bed.hazards()) {
             if (h.shape.kind === 'capsule' || h.shape.kind === 'box') continue;
+            if (h.effect !== undefined) {
+              neutral += 1;
+              expect(h.mark === undefined || isNeutralMarkKind(h.mark.kind), `${card.heading}: a ${h.shape.kind} that never hurts`).toBe(true);
+              continue;
+            }
             seen += 1;
             expect(h.mark, `${card.heading}: a ${h.shape.kind}`).toBeUndefined();
           }
@@ -214,6 +223,7 @@ describe('the elites\' lanes reach their length and no farther, and nothing behi
       }
     }
     expect(seen).toBeGreaterThan(0);
+    expect(neutral).toBeGreaterThan(0);
   });
 
   for (const card of cards) {

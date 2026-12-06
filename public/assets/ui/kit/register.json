@@ -1552,12 +1552,15 @@
           "icon.crossed_swords"
         ],
         "across": 0.47,
+        "across_least": 0.076,
         "in": 0.65,
         "icon": 0.58,
         "rule_in": 1.08,
         "rule_tall": 0.59,
         "rule_thick": 0.024,
         "rule_fill": "linear-gradient(#0000,#b58a2e,#0000)",
+        "rule_edge": "linear-gradient(#0000,#261d14,#0000)",
+        "rule_edge_thick": 0.054,
         "gap": 0.17
       },
       "from": "assets-src/ui-kit/original/takes/icon_seat_t1.png",
@@ -2198,7 +2201,7 @@
         "widest": {
           "window": "3840 x 2160",
           "layout": "chest/chest_lands_computer",
-          "how": "stand-in"
+          "how": "composed"
         },
         "before": {},
         "says": "made of 1098 x 685 px at 860 x 537: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
@@ -2236,7 +2239,7 @@
         "widest": {
           "window": "3840 x 2160",
           "layout": "chest/chest_summary_one_computer",
-          "how": "stand-in"
+          "how": "composed"
         },
         "before": {},
         "says": "made of 1098 x 906 px at 653 x 539: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
@@ -3101,6 +3104,36 @@
       "from": "assets-src/ui-kit/original/redraw/mark.chevron.mark.png",
       "asked_by": [
         "boss_bar"
+      ],
+      "hold": "run"
+    },
+    "icon.chevrons.danger": {
+      "file": "kit/icon.chevrons.danger.png",
+      "size": [
+        128,
+        96
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 42. THE ATTACK-ENTRY CHEVRONS' PICTURE: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 5, 2026, 12:32 PM MT: \"the attack-entry chevrons at the windows border (BALANCE-feel.md l.127, pulsing danger-coloured chevrons) are to be drawn from the kits icon.chevrons, the double chevron, in the styles danger colour ... with a dark edge and no box; my pick of his WAY 2. The painter inks only register rows with ink true and icon.chevrons is not one. YOURS: the row he needs, your pick how (the row made inkable, or a danger row of its own with the dark edge painted in), a working look, NOT APPROVED; and the cut large enough for the largest place it is drawn\"). PICK: a row of its own with the dark edge painted in: an inked row is one colour, so its edge would be the painter's to draw by code, and the kit's own light and shade would be lost. No tool's take, nothing generated: the kit's own picture of the double chevron (the row `icon.chevrons`) drawn anew by pieces/make.py (`restyled`) at twice its size, its face in the colour of the style `fill_of` names (src/data/ui/styles.json, `treatments`, read by name at the making) in the picture's own light and shade, its own dark edge as wide again outside the shape, on a clear ground with a margin of whole px for the wider edge. It points right, as icon.chevrons does. Laid by the binder's code on the screens of live play (pipeline/art/ui_kit.mjs `LAID_BY_CODE`); no layout names it.",
+      "take": "original/redraw/mark.chevron.mark.png",
+      "fill_of": "danger",
+      "from": "assets-src/ui-kit/original/redraw/mark.chevron.mark.png",
+      "asked_by": [],
+      "awaited_by": [
+        "hud",
+        "boss_bar",
+        "boss_warning",
+        "teach_captions",
+        "post_revive",
+        "found_banner",
+        "land_rules"
       ],
       "hold": "run"
     },
@@ -4855,29 +4888,29 @@
     "panel.frame": {
       "file": "kit/panel.frame.webp",
       "size": [
-        1439,
-        917
+        1384,
+        882
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1439,
-        "h": 917
+        "w": 1384,
+        "h": 882
       },
       "kind": "frame",
       "slice": {
-        "left": 124,
-        "top": 100,
-        "right": 124,
-        "bottom": 96
+        "left": 120,
+        "top": 96,
+        "right": 120,
+        "bottom": 93
       },
       "slice_pt": 29,
       "floor": "floor.iron",
       "floor_inset_pt": 10.5,
       "inner_shadow_pt": 31.5,
       "run": [
-        1191,
-        721
+        1144,
+        693
       ],
       "status": "fault",
       "band_pt": [
@@ -4887,12 +4920,44 @@
         13.63
       ],
       "band_px": [
-        48,
-        48,
-        49,
-        47
+        46,
+        46,
+        47,
+        46
       ],
       "band_from": "picture",
+      "trimmed": {
+        "from": [
+          1439,
+          917
+        ],
+        "of": "assets-src/ui-kit/original/panel.frame.frame.webp",
+        "scale": 0.9519083969465647,
+        "widest": {
+          "window": "1290 x 2796",
+          "layout": "abandon_confirm/abandon_and_ride_upright_phone",
+          "how": "composed"
+        },
+        "before": {
+          "slice": {
+            "left": 124,
+            "top": 100,
+            "right": 124,
+            "bottom": 96
+          },
+          "band_px": [
+            48,
+            48,
+            49,
+            47
+          ],
+          "run": [
+            1191,
+            721
+          ]
+        },
+        "says": "made of 1439 x 917 px at 1384 x 882: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/panel.frame.frame.webp",
       "asked_by": [
         "level_up",
