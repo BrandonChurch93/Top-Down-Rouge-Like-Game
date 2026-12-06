@@ -28,7 +28,7 @@ the list before the step.
 | Fight 2, the Breaker stronger (Siege-Breaker Ogre) | 15 | 107 | 89 | 18 | 8 | 6 |
 | Fight 3, THE LORD (Castellan Vane) | 15 | 387 | 348 | 39 | 4 | 0 |
 
-- THE LORD: 387 draws in 15 fights (15 to 44 a fight); 348 made (0.90; the data's `dodge_lord` is 0.88), 39 failed.
+- THE LORD: 387 draws in 15 fights (16 to 44 a fight); 348 made (0.90; the data's `dodge_lord` is 0.88), 39 failed.
   Of the 39 failed, 4 were hit and 35 passed him by. Of the 348 made, none was hit. By attack (made; failed; failed
   and hit): Gate Thrust 149; 17; 0. Gate Sweep 100; 10; 0. Banner Reversal 54; 6; 2. Last Gate 45; 6; 2.
 - So a failed draw at the lord lands 1 time in 10; a failed draw at the Warchief lands 4 times in 5 (Muster Line: 22
