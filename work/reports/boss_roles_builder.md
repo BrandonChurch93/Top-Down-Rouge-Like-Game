@@ -89,6 +89,31 @@ lands, by the two words `tellEntryMarks` and `keepEntryMarks` of `role.ts`. A si
 deletes the key. Helpers a signature's beat brings (`Beat.helpers`) and the Bombardier's come with no tell of
 their own and write no key; a signature whose card tells entry marks of its own asks the seat for it.
 
+## J2b: THE OPEN ROWS OF ROWS 2 AND 3 (kept by name; the lead's word of Dec 6, 2026, 2:12 AM MT; written 2:13 AM MT)
+
+Signed J2b. A row here is open until a sha closes it; the block that closes it names the row.
+
+- **OPEN: A GROUND LAID LIVE AT ONCE AND SENT AS A SHOT** (row 2's pick 5, below). A `Ground` with
+  `travels` `as: 'shot'` that is laid live at once (`told`, or a tell of no length) is first laid as the
+  piece of its lane on the tick AFTER, a step along: its `Hazard.mouth` is written then, a tick late, and its
+  `Hazard.flown` is that one step, not nought. No signature asks such a ground today (STATED, by a search of
+  `src/sim/boss` for `travels`: `marksman-la5.ts` l.164 tells its shards, `bombardier-la8.ts` l.185 sends a
+  roll); NOT TESTED. THE FIRST CALLER OWES A RED TEST FIRST, in `tests/sim/boss/beat-travel-mouth.test.ts`
+  (mouth and nought on the tick the ground is laid), and asks the seat for the cure: `layGround` of
+  `beat.ts` writes the mouth and nought on the tick it lays such a shot. A signature's builder never mends
+  `beat.ts` himself.
+- **OPEN: THE MERGE FOR T51** (the lead's order of 2:12 AM MT). `agent/boss-2b` is cut from the main of Dec
+  5, 7:31 PM MT (bb9f84f1) and lacks the main of 9:27 PM (054cb0ea, 28 commits: MEASURED by the lead) and
+  the trial's head. When the lead mails that T50 has landed: main merged in (a merge, never a rebase, never
+  a force), `tests/sim/boss` and the three outside files of row 2 run again on the merged head, and that ONE
+  sha, with row 3 on it, is T51's.
+- **OPEN: THE WARLORD'S CALL TO ARMS WRITES NO `BossFight.entryMarks`** (row 3's other part). Waits for J2's
+  row 4 sha (`warlord.ts`, one writer at a time); red first in `tests/sim/boss/warlord-entry-marks.test.ts`.
+- **OPEN: `entryMarksStray(fight, tick)`** (the contract's c365001c) is asked by no test of the seat: not in
+  this base. After the merge `skylord-entry-marks.test.ts` asks it with the tick.
+- **OPEN, NOT MINE TO RULE: LAND 5's FLIERS COME WITH NO ENTRY MARK TOLD** (row 3's pick 2, MEASURED). The
+  lead's and SIGNS A's to say; mailed to J2 at 2:13 AM MT.
+
 ## J2b: ROW 3, THE SKYLORD'S PART: the Rookery Call writes `BossFight.entryMarks` (Dec 6, 2026, 2:12 AM MT)
 
 Signed J2b, on branch `agent/boss-2b`, three commits over 3bda2e3b907ae41ccd3af162446468b46a14a3dd; this block
