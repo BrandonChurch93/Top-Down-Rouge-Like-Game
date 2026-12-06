@@ -67,7 +67,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../../tools/browser.mjs';
 import { AT_TEXT, LEVEL_ONE, MOMENTS, ROOT, ROWS, TEXT_MOMENTS, levelOneLay, measureRow } from './lay_measure.mjs';
 
@@ -171,6 +171,11 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
     // The moments asked at the largest Text size as well (rows r, v and w), both ways.
     await Promise.all([draw(['--text', AT_TEXT.text, '--out', join(DIR, `words${AT_TEXT.variant}`), ...(TEXT_MOMENTS as string[])]), draw(['--wordless', '--text', AT_TEXT.text, '--out', join(DIR, `bare${AT_TEXT.variant}`), ...(TEXT_MOMENTS as string[])])]);
   }, DRAWS_MS);
+
+  /** The stills are this file's own and no other reads them: they go when the rows are measured, held or not
+   * (the lead's row of Dec 6, 2026, 4:46 PM MT; the folder was 777 MB). To look at a row's stills, draw them by
+   * the stills tool into a folder of your own and read them with lay_measure.mjs --from. */
+  afterAll(() => rmSync(DIR, { recursive: true, force: true }));
 
   it('names a figure of today for every row of the table, and no other', () => {
     expect(Object.keys(TODAY).sort()).toEqual((ROWS as Row[]).map((r) => r.row).sort());
