@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { LAYERS, MAX_SIDE, PAD, PLAN_SIDE, ROOT, setOf } from '../../../pipeline/art/pack.mjs';
-import { LAYS, layBy, tightest, together } from '../../../pipeline/art/lib/image.mjs';
+import { LAYS, WIDTH_STEP, layBy, tightest, together, widthsOf } from '../../../pipeline/art/lib/image.mjs';
 import { settingNumber } from '../../../src/data/index';
 import { PACKS } from '../../../src/world/sheets/load';
 import { groupOfPart, overSide, type PackJson } from '../../../src/world/sheets/pack';
@@ -155,7 +155,7 @@ describe('the lay of the sheets: 2048 px a side, a key\'s layers on one sheet, a
 // THE TIGHTER LAY (the lead's word of Dec 6, 2026, 5:09 AM MT, on the sheets builder's pick of 5:05 AM: "the
 // tighter lay of your own sheets, the same pixels"). A sheet's frames were laid ONE way (the tallest first, the
 // lowest free rectangle and then the leftmost). Now a sheet is laid by every order and every placing rule of
-// LAYS at every width of a power of two, and the fewest pixels are kept. Every frame keeps its size and its
+// LAYS at every width `widthsOf` names, and the fewest pixels are kept. Every frame keeps its size and its
 // sheet: no picture is made smaller, only the empty rows go.
 type Laid = { width: number; height: number; at: Map<string, [number, number]>; by?: string };
 /** A list of frames of many sizes, made from a seed by whole-number steps (no Math.random): the same list every run. */
@@ -168,10 +168,9 @@ function made(count: number, seed: number): { key: string; w: number; h: number;
   });
 }
 const pixels = (s: { width: number; height: number }): number => s.width * s.height;
-const widthsOf = (max: number): number[] => { const w: number[] = []; for (let x = max; x >= 64; x /= 2) w.push(x); return w; };
 
 describe('the tighter lay: a sheet is laid by every way of LAYS and the fewest pixels are kept', () => {
-  it('names its ways, the old way first, and keeps the fewest pixels of all of them at every width of a power of two', () => {
+  it('names its ways, the old way first, and keeps the fewest pixels of all of them at every width it tries', () => {
     expect(LAYS[0]).toBe('height/low');
     expect(new Set(LAYS).size).toBe(LAYS.length);
     expect(LAYS.length).toBeGreaterThan(1);
@@ -180,7 +179,7 @@ describe('the tighter lay: a sheet is laid by every way of LAYS and the fewest p
       const items = made(200, seed);
       const best = tightest(items, PAD, MAX_SIDE) as Laid;
       const old = layBy(items, PAD, MAX_SIDE, MAX_SIDE, LAYS[0]) as Laid | null;
-      for (const width of widthsOf(MAX_SIDE)) for (const by of LAYS) {
+      for (const width of widthsOf(items, PAD, MAX_SIDE) as number[]) for (const by of LAYS) {
         const one = layBy(items, PAD, width, MAX_SIDE, by) as Laid | null;
         if (one) expect(pixels(best), `seed ${seed}: ${by} at ${width}`).toBeLessThanOrEqual(pixels(one));
       }
@@ -201,6 +200,22 @@ describe('the tighter lay: a sheet is laid by every way of LAYS and the fewest p
     }
     // the ways are not all one: on these lists another way beats the old one at least once
     expect(tighter).toBeGreaterThan(0);
+  });
+
+  it('tries the widths from the full side down by WIDTH_STEP to the widest frame with its border: a sheet\'s width is no power of two by rule', () => {
+    // THE SECOND STEP OF THE LAY: no reader of the game needs a power of two (PACK.md, The lay), so the
+    // widths between two powers are tried too; the step is the packer's own named number.
+    expect(Number.isInteger(WIDTH_STEP) && WIDTH_STEP > 0).toBe(true);
+    expect(MAX_SIDE % WIDTH_STEP).toBe(0);
+    const items = made(200, 20261202);
+    const widest = Math.max(...items.map((it) => it.w + 2 * PAD));
+    const widths = widthsOf(items, PAD, MAX_SIDE) as number[];
+    expect(widths[0]).toBe(MAX_SIDE);
+    for (let i = 1; i < widths.length; i++) expect(widths[i - 1]! - widths[i]!).toBe(WIDTH_STEP);
+    expect(widths[widths.length - 1]!).toBeGreaterThanOrEqual(widest);
+    expect(widths[widths.length - 1]! - WIDTH_STEP).toBeLessThan(widest);
+    // a frame alone on a list gets the one width that holds it tightest among the steps
+    expect((widthsOf([{ key: 'a/one', w: MAX_SIDE - 2 * PAD, h: 8 }], PAD, MAX_SIDE) as number[])).toEqual([MAX_SIDE]);
   });
 
   it('is what `together` lays: each of its sheets is the tightest lay of the frames it holds', () => {
