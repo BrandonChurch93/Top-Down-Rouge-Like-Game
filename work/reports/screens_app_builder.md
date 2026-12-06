@@ -41,6 +41,36 @@ THE FIGURES (pt; MEASURED by `npx vitest run --config out/work/fit/vitest.config
 - iPad | D, one panel | 125% | width 836, room 815.3, line 21.1 pt on 25.3 | most rows 7 (Knight's Lance Rank 2 to 3, 7 lines with the mount's); the tallest panel needs 239.1 pt with its name and pads, the middle one 163; the Take 2 card's height 255 leaves 15.9 over the tallest panel for the row of icons (the icon 109: 118 of 152 panels with it are taller than 255)
 - iPad | D, one panel | 150% | width 836, room 815.3, line 25.3 pt on 30.4 | most rows 7 (Knight's Lance Rank 2 to 3, 7 lines with the mount's); the tallest panel needs 282.8 pt with its name and pads, the middle one 191.5; the Take 2 card's height 255 leaves -27.8 over the tallest panel for the row of icons (the icon 109: 150 of 152 panels with it are taller than 255)
 
+## T50, A CHILD OVER THE TRIAL HEAD: THE SCENE'S LIST OF A LEVEL'S BODIES IS HANDED TO THE DOOR (the lead's order of Dec 6, 1:25 AM MT, on the packs checker's measure on trial/t50 b3531f06: "on LA1.6 to LA1.10 the page never asks for assets/la1/la1-30.webp (the Warhorn Herald's first picture, the form 'event') [...] the app does not hand the list on [...] THE CURE, yours, red first by a test of your own: the scene's levelLooks(level) handed to the door's enter and to the warm. ONE full sha over the trial head"). Written 1:50 AM MT, Dec 6, 2026 (clock read).
+
+src/data/MANIFEST.json does NOT move. ONE sha, the commit of this report (its sha is in the mail) on agent/screens-t50-looks, three commits over trial/t50 b3531f0640d31f2642c75d8a277eb87457a5992a and nothing else under it.
+
+WHAT A PLAYER MEETS, in plain words: on levels 6 to 10 of the first land the Warhorn Herald of an event is painted from the level's start; before, the page never asked for his sheet and he stood as a stand-in.
+
+WHAT MOVED AND WHY:
+- c5ae9f6b5 RED: tests/app/world-looks.test.ts (new; 3 of 4 fail, tsc red by the same).
+- 75896e81d the cure: src/app/world.ts alone. `WorldBoot.begin(level)` gives the door's `enter` the level AND the scene's `levelLooks(level)` (src/scenes/level/level-looks.ts), so the door joins the groups of every body the level can show to the level's own. `WorldDoor.enter(level, shown?)`; `ShownBody` (the door's own shape, said in the app so that a made-up door of a test needs nothing of src/world/); `sceneLooks` (a level the rules do not know has no list: the door then loads the level's own groups, as before); `WorldBoot`'s second word `looks`, the scene's own unless a test hands another. The wrapper of `installOfWorld` (the door without a `missing` of its own; K1's l.76) hands the list on too.
+- this report.
+
+THE WARM, SAID: the app calls the door's `warm` nowhere on this head (`rg "\.warm\(" src/app src/ui`: no line), so there is nothing to hand a list to; the Title's warming is not wired and is not in this sha. When it is wired it takes the same `looks`.
+THE FETCH AHEAD, SAID: `ahead(level)` names the next level inside the door (src/world/index.ts, `groupsOf(json, next)`, no list): the next level's event bodies are not fetched ahead and come at that level's own `enter`. The door's, not touched.
+
+MEASURED (each run alone, niced, nothing beside it, on the tree of 75896e81d, which this sha holds with the report alone over it):
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/app/world-looks.test.ts tests/app/world-ahead.test.ts tests/app/world-ask.test.ts tests/app/world-boot.test.ts tests/app/world-card.test.ts`: 5 files, 50 passed (the new test 4 of 4; red before the cure, 3 of 4 failed).
+- the narrow list, `npx vitest run tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts` (1:29 to 1:49 AM, 1,144.54 s): 445 files, 441 passed, 4 FAILED; 4,600 tests passed, 11 FAILED, 34 skipped, 4 expected to fail, 4 todo.
+- `npm run build`: exit 0 (dist 3,734 files, 140,006,427 B; 0 outside addresses). `npm run hostcheck -- --no-build`: PASS.
+- free disk after the runs: 3.7 G of 25 G.
+
+THE FOUR RED FILES, EACH NAMED (none reaches the file this sha moves: MEASURED, `rg -ln "app/world'|from './world'" src` names src/app/game.ts alone, and none of the four tests loads src/app/game.ts):
+- tests/ui/ride-list.test.ts (4) and tests/ui/words-made.test.ts (4): the stored rides recorded before DV65 and DV66 (the ride's data hash is not this tree's), to be recorded anew ONCE on the T50 trial by the captures builder (the lead's ruling).
+- tests/scenes/level/marks-under-rider.test.ts (2): the stored rides la1-1-death-revive.json and la1-1-death.json put no mark on the field ("expected 0 to be greater than 0"): the scene's test on the same stored rides; it imports nothing of src/app.
+- tests/ui/binders/results-line-row.test.ts (1 of 2): "the page, a ride that dealt damage by a mutation line [...] at the Clear: expected null not to be null" (the ride played to its Clear has no end). Run again alone on the same tree: red again (1 failed, 1 passed, 25.67 s). It rides `createCore` with the real rules and no page; the cause is UNKNOWN to me and not looked for (not in my folder's reach before 2:15 AM). Whether it is red on b3531f06 itself I did NOT measure; by the files it loads it cannot differ.
+
+NOT MEASURED BY ME: the page itself asking for assets/la1/la1-30.webp on LA1.6 to LA1.10 (the packs checker's own check, tests/doorways/picture-memory-check.mjs, judges the cure: his word of 1:26 AM); the whole page check and the whole `npm test` (no room before 2:15 AM).
+
+PICKS: none of the plan. ONE READING, SAID: a level the rules do not know (a made-up land of a test) is entered with no list and nothing throws; to undo: `sceneLooks` in src/app/world.ts.
+
 ## T51 ROW 1: THE FIVE DISPLAY DOORS (the lead's order of Dec 5, 11:56 PM MT: "a player who turns Screen shake, Blood, Brightness, Damage numbers or the Health bar under the mount in Settings sees no change on the field"). Written 12:39 AM MT, Dec 6, 2026 (clock read).
 
 src/data/MANIFEST.json does NOT move. The sha holds main 054cb0ea by a merge, the contract's c5486939 and, NEW AND TO BE KNOWN, the scene's agent/scene-cap 816f2b91 (87 commits of the scene over main, 79 files, none of mine; whether the scene's builder has handed it in is UNKNOWN to me). It came in with the contract builder's join 89bf1b87, because his one test reads the field through the real scene and main's scene has two of the five doors only. THE SHA OF MINE WITHOUT THE SCENE is b9d0cf57ba3abb6dc1b8e3a962d862513e213190 (measured whole below), should the join not be wanted.
@@ -480,6 +510,74 @@ NOT DONE, said as it is:
 - No still sheet of the choice was made for a mail; the page check's stills of it lie under out/work/screens/review--<window>--field-view.png on my machine (not committed). SEEN by me: wide and upright phone, the caption and four rows under the line, 67 in gold.
 
 NAMED TO ME FOR T50 while this ran, not started: the four display doors on LevelView (damage numbers, screen shake, brightness, blood: scene 7953e4b0, contract 0176a20f), the calls from Settings and at a ride's start and the one test in tests/app.
+## THE SLOTS GO SEE-THROUGH OVER A BIG BODY, at the share 0.4 (the lead's rulings of Dec 5, 12:51 PM and 3:01 PM MT), over O1662. Written 4:59 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves: no sha owed to the sheets' painter.
+
+HOLDS: main c2535c66 by the held child ba34075e; O1662 (480f4b54) by the merge 14d45dd5; the red 5b24b4625f7bd455a7cb78c27e657bccbca5b279; the cure a848e1698e8b445c6b07e752cef1ab8c695a8b0a; then this report. FOR T50 (it holds no main of T49: the stored rides its stills ride are refused on the data of 031e0cc6).
+
+RED FIRST: 5b24b462, tests/app/slots-under.test.ts alone. MEASURED on 14d45dd5's src (the cure stashed): 24 failed of 24. On the cure: 24 passed of 24.
+
+THE CURE: a848e169.
+- src/ui/hud-top.ts: `UNDER_BODY_SHARE` 0.4, the ONE number of the rule; `UNDER_BODY_EASE_STEPS`; `partsUnderBody(state)`: the rows of the HUD on the ground (hudOverGround: the weapons' row, the relics' row, each alone) that the box of a big body meets (form boss or giant, class Lord, the fight's own body; none gone; the box the scene's own: as high as its class is drawn, as wide as high, feet at its place).
+- src/ui/slots-thin.ts (new): `thinUnder(elements, strengths, screen)`: the pieces of such a row at that share of their own strength, on a screen of live play alone ("never under a panel"), every other piece the very one.
+- src/app/slots-under.ts (new): the app's memory of each row's strength, a step of the page a step: down to the share and back up over the ease's steps; under Reduce motion at once; a new ride whole. `core.slotsUnder()` says it.
+- src/app/game.ts: the rows are thinned before the border's markers are laid, so the boss's own marker keeps its strength. The boss's block, the clock and Pause are no pieces of a row.
+- THE TEST'S ONE CHANGE AT THE CURE, said: the red read `thinUnder` as a name of src/ui/hud-top.ts; it is read from src/ui/slots-thin.ts now (hud-top cannot read the screens of live play: src/ui/flow.ts reads hud-top). Nothing else of the test moved.
+- A FIRST CURE THROWN AWAY, said: it moved LIVE_SCREENS out of src/ui/flow.ts into a file of its own; the quick list on it (4:23 to 4:39 PM MT, alone) was RED in 2 files of the prober's, tests/doorways/live-screens.test.ts and heavy-ride.test.ts (1 test each), which read that list from flow.ts's own text. flow.ts is not touched now; that commit was never pushed.
+
+BEFORE AND AFTER, MEASURED (`/tmp/boss/stills.mjs` and `/tmp/boss/ba.py`; the giants' painter's stored rides on the dist of 14d45dd5 and of a848e169; stills by `window.showcase.gamePng()`; sheet `slots-under-before-after--main-c2535c66.png`, 1,270,261 B, mailed, not committed; proof beside it). The script PROVES:
+- wide, step 13596 (boss_bar/bar_runner_running): the stills differ in 62,125 px, 0 of them outside the two rows' boxes; the share that stands, (after - field) / (before - field), median 0.4 in each row.
+- upright phone, step 13218: 62,138 px, 0 outside; median 0.4 in each row.
+- `gamePng({ interface: false })` is the same file before and after in both windows: the field is not touched.
+
+MEASURED on a848e169 (the run alone on this machine, 4:42 to 4:59 PM MT; nothing beside it but reading and files written outside the tree):
+- `npx tsc --noEmit`: 0.
+- `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`: 465 files, 465 passed, 0 failed; 6,846 passed, 0 failed, 2 expected fail, 43 skipped; 989 s. No red file.
+- `npm run build`: 0. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- NOT RUN: the whole npm test; the whole page check on this sha.
+- Free space after the run: 6.1 G of 25 G (`df -h`).
+
+PICKS: 1 new. `UNDER_BODY_EASE_STEPS` = 6 (src/ui/hud-top.ts): the ruling says "eased over a few steps of the page" and no count. To undo: that number.
+
+NOT DONE, said as it is:
+- Not ridden on the iPad and the sideways phone on the page (held there by tests/app/slots-under.test.ts in all four windows, under Node).
+- The ease itself is not shown by a still (the two stills stand at the share); it is held by the test's steps.
+- In both stills the box meets BOTH rows, so both are thin: no still shows one row thin and the other whole (the test does).
+- The body's box is the ruling's square about the drawn height. A Runner's ring on the ground reaches past it: where the ring alone lies under a row, the row stays whole.
+- No whole npm test, no whole page check on this sha.
+
+## O1662: ONE CUE ON A GOING (the gold chevron under the lesson's plate on the iPad at the first boss's lesson), over the held child ba34075e. Written 4:16 PM MT, Dec 5, 2026 (clock read before this line was written).
+
+src/data/MANIFEST.json DOES NOT MOVE. No layout, kit part or style moves (src/ui/edge-marker.ts and src/app/game.ts alone): no sha owed to the sheets' painter.
+
+HOLDS: ba34075ef3b300cb22b346191f12b416c31e4a54 (the held child on main c2535c66, taken for T49), then the red 6f86a4f8fa9ccc2c43476b302871a89989635727, the cure b51d029ff253a8f9a95ea29f57bd621a705dd445, then this report. No merge. MEASURED by `git merge-tree --write-tree`: it joins eb3c21d1 (the view's choice, taken for T49) and 972cabe0 with no conflict.
+
+THE ROW NAMED. SEEN and MEASURED on the built page (window ipad, level 6 of land 1 ridden by the page's own controls with the knight kept alive, the first boss's lesson `teach_captions/teach_first_boss` from tick 12625):
+- THE GOLD CHEVRON IS THE SCENE'S: the going cue of the elite that withdrew at the warning (id 787), drawn in the field under his body as he rides off by the bottom edge. `window.showcase.gamePng({ interface: false })` at tick 12665 holds it; the field lies under every piece of the HUD, so he and his chevron pass under the lesson's plate (ticks 12745 to 12775). That is the picture's order, not a marker of the app's under a plate.
+- THE FAULT WAS BESIDE IT: the app's own square for the same elite (src/ui/edge-marker.ts `withdrawCues`, the dim square with the arrow, stood over the plate by the foot's rule of 10:43 AM) stood on the border at the same time: two cues on one body. The contract says one (src/contracts/level-scene.ts, `cuedBodies`: "an elite coming on; one soon going off where the scene lists its cue at the edge ... lays none on a body named here"; the lead's YES of Dec 4, 12:30 AM MT, on the scene's ask (e)). The app took the scene's names for a coming alone (my commit 650a2989 of Dec 4); the going's half was never built on my side.
+
+RED FIRST: 6f86a4f8f, tests/ui/going-cued.test.ts alone. MEASURED on ba34075e's src: 4 failed of 4 (`npx vitest run tests/ui/going-cued.test.ts`). On the cure: 4 passed of 4.
+
+THE CURE: b51d029ff.
+- src/ui/edge-marker.ts `withdrawCues(form, state, lay, leaving, stripShare?, cued = [])`: an elite the scene names has no square; when the scene names him no more his square stands again where it stood.
+- src/app/game.ts: the scene's names are read once a drawing (`cuedOf(scene)`) and given to the arrows and to the squares alike.
+
+BEFORE AND AFTER, MEASURED (`/tmp/o1662/drive.mjs`, the same ride on the dist of ba34075e and of b51d029f, stills by `window.showcase.gamePng()`; sheet `o1662-before-after--main-c2535c66-ipad.png`, 2,351,205 B, mailed, not committed; proof beside it): at ticks 12625, 12665, 12705 and 12745 the two stills differ in 6,473 to 6,478 px of the crop, all inside one box of 82 x 82 px, the square's (it is gone while the scene cues him); at tick 12765 the two stills are the same file (sha256 1c9cfd4389518d0d...): the scene names him no more and the square stands again. So the scene DID name him at those ticks: the wire in game.ts is seen working on the page.
+
+MEASURED on b51d029f (the run alone on this machine: started 3:58 PM MT, nothing beside it but reading):
+- `npx tsc --noEmit`: 0.
+- `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`: 464 files, 464 passed, 0 failed; 6,822 passed, 0 failed, 2 expected fail, 43 skipped; 1,018 s. No red file.
+- `npm run build`: 0. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- NOT RUN: the whole npm test, and the whole page check on this sha (it could not end before 4:45 PM, so by the lead's word of 4:01 PM this is for T50, where it rides the page check of the sha that joins it).
+- Free space after the run: 2.1 G of 25 G (`df -h`).
+
+PICKS: none new.
+
+NOT DONE, said as it is:
+- The wire's one line in src/app/game.ts is held by no test of the page check: it is MEASURED once by the drive above. A played check would ride three and a half minutes of a level a window.
+- Only the iPad was ridden. The other three windows are held by tests/ui/going-cued.test.ts alone.
+- The elite and his chevron still pass UNDER the lesson's plate: the field is under the HUD. If the plate should yield to a body as the slots do, that is a ruling, not built.
 
 ## THE HELD CHILD ON MAIN c2535c66 (T48): THE WHOLE RUN AND THE PAGE CHECK. Written 2:58 PM MT, Dec 5, 2026 (clock read before this line was written).
 
@@ -566,4 +664,48 @@ NOT DONE:
 - On the phones a place the file composed for one foot sets its lines smaller to hold two instead of the row growing.
 - `cardTold` copies the build for every card at every bind: UNKNOWN cost on a phone, not measured.
 - The fusion strip's test on a READY build and the Armoury's test were green before the cure (guards, not reds).
+## T50, ROW B: THE STICK DRAWN (LR338; the lead's order of Dec 5, 8:26 PM MT, his picks (1) to (6) ALL YES of 8:48 PM, his ruling of 8:56 PM on the fixed stick at rest, DV68 by his word of 9:05 PM). Written 9:50 PM MT, Dec 5, 2026 (clock read before writing).
+
+src/data/MANIFEST.json MOVES ONLY AS THE DATA'S MERGES DO (DV65, DV66 under c0b922f1; DV67 and DV68 1b148cc3d0454cf7fb19375933fe4a15291c76f5 merged here at 55df0e72); no line of mine touches it. No layout, kit part or style moves: no sha owed to the sheets' painter.
+
+HAND-IN: agent/screens-t50, the commit of this report (its full sha is in the mail), over 61d73e8f62558d969d5b82f2e0ccfad08c5e0290, the last sha that moves src. It holds main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 by the merge cf44388f; never rebased, never forced.
+
+RED FIRST, said before the rest:
+- TWO FILES ARE RED ON THIS HEAD AND NOT BY A LINE OF MINE, as on 90fbf149: tests/ui/ride-list.test.ts (4 tests) and tests/ui/words-made.test.ts (4 tests), every one at "is of this tree's data": the stored rides of replays/ carry the data's hash of before DV65 to DV68. They are recorded anew ONCE on the T50 trial by the captures builder (the lead's rule); I build on.
+- Two whole chains of mine were STOPPED by me and thrown away, neither a red: 8:54 to 8:56 PM on fb8c7755 (the lead's ruling of 8:56 PM changed the tree), 9:01 to 9:04 PM on e84a95f0 (DV68 arrived). Nothing of them is counted below.
+
+THE LINE on agent/screens-t50 after 90fbf149 (the 034 row, taken 8:44 PM):
+1. 2f68a5e2: RED, the stick drawn. MEASURED: tests/app/stick-look.test.ts 11 failed, 1 passed of 12; page `only=stick` 1 FAIL, 2 PASS.
+2. 19150ff7: the cure. src/app/stick-look.ts (new: what is drawn, no rule of steering), src/app/game.ts (`stickNow`, `showStick`, `window.game.stick().drawn`), src/app/inputs/touch.ts (`STICK_MODE`, `finger()`).
+3. ee000993: RED, the fixed place by the data's `touchStickPlace`. MEASURED: 4 failed, 13 passed of 17.
+4. dd209e85: the cure, `stickRest(win, lay)`: ONE value for the steer's middle and the drawing.
+5. fb8c7755: the page check holds the ONE place in the three touch windows.
+6. 2f529989: RED, half strength at rest (the ruling of 8:56 PM). MEASURED: stick-look 1 failed, 18 passed of 19; page `only=stick` 3 FAIL, 6 PASS.
+7. e84a95f0: the cure, `REST_STRENGTH` in src/app/stick-look.ts. 19 of 19; `only=stick` 9 PASS, 0 FAIL.
+8. 55df0e72: the merge of DV68 1b148cc3 (agent/data-views).
+9. 61d73e8f: the ring's and the knob's look read the data's fourteen values by name (`proseNumber(...)`, the per cents divided by 100 on my side); my stand-ins of them are gone, and the test holds the data's diameter rows too.
+10. this report.
+
+WHAT IT HOLDS:
+- The stick is drawn on a touch window inside a ride: the ring (its line, its dark line outside, its inside), the knob (its disc, its rim), by the values of BALANCE-feel.md l.274 and l.275 as DV68 names them. FLOATING: nothing with no finger, the plan's strength with one, the ring where the finger landed. FIXED: the ring at the data's `touchStickPlace`, at HALF the plan's strength with no finger, the plan's strength from the step a finger lands, half again from the step it lifts, no easing (the ruling of 8:56 PM (1)).
+- THE HALF IS ONE NAMED VALUE IN ONE PLACE: `export const REST_STRENGTH` in src/app/stick-look.ts, held by tests/app/stick-look.test.ts (red first, 6 above) and by the page check's case (fixed, no finger, in the three touch windows). A ROW OWED TO THE DATA: it goes into the stick's addendum with the rest (the ruling (2)); until the data names it, it is my STAND-IN, marked there.
+- THE STICK READS DV68 BY A MERGE IN THIS HAND-IN (my pick of the two the lead offered at 9:05 PM): 55df0e72 and 61d73e8f. No value of the look is typed in my folder but `REST_STRENGTH`.
+- THE FIXED PLACE, as measured before the cure dd209e85 and TAKEN by the ruling (4): the upright phone's middle stood 33.4 pt higher than the data's (589.5, 2044.8 px against 589.5, 2145); the sideways phone's 264 pt to the right and 48.4 pt lower (1278, 943.2 against 486, 798); the iPad's 399 pt to the right and 25.6 pt higher (1024, 1228.8 against 226, 1280). Cured: steer and drawing read `stickRest`.
+- A STORED RIDE OR A PROOF BY FINGER THAT MOVES (the order asked me to name them): READ, not run: a stored ride holds steer inputs, which the look does not touch; tools/playproof.mjs and the page check's `devices` ride the FLOATING stick, whose middle is the finger's landing as before. The fixed place moves the steer of a FIXED stick only; no stored ride I know of is recorded on one. UNKNOWN: a proof by finger of another builder on the fixed mode.
+
+PICKS (all marked in the code; (1) to (6) said YES by the lead at 8:48 PM, the seventh at 8:56 PM (3)):
+(1) to (6) as in my mail of 8:36 PM (src/app/stick-look.ts, head of the file; src/app/inputs/touch.ts `chaseRadii`).
+(7) A window of a family LR338 names no place for keeps the middle of the zone (src/app/stick-look.ts `stickRest`).
+
+THE SHEET OF THE BUILT THING (the ruling (5); not committed, attached to the mail): stick-fixed-built--t50-e84a95f0-over-main-bb9f84f1.jpg, made by /tmp/t50/built-drive.mjs and built-sheet.py from the page built on e84a95f0 (the look's code of 61d73e8f is the same but for where its fourteen values are read; the values are equal, held by the test). The fixed stick at rest over a foe and with a finger down, in the three touch windows at 100 per cent. THE SCRIPT PROVES THE STILLS DIFFER, MEASURED: differing px in the box, no stick against at rest, at rest against finger down: upright phone 152,278 and 152,282; sideways phone 152,293 and 152,295; iPad 67,586 and 67,627; at rest against after the lift: 0 in all three. Strengths read from the page: at rest inside .05, line .325, outer line .175, disc .375, rim .375; finger down .1, .65, .35, .75, .75. SEEN by me on the sheet: at rest the ring and knob read as a quiet mark over the foe; with a finger the knob stands under the finger. What I did not measure: the still at rest stands a mean 0.44 steps of 255 (largest 31 to 33) from the mean of no stick and finger down; the parts overlap, so half the strength is not half the difference everywhere.
+
+MEASURED ON 61d73e8f (one chain, ALONE, niced, 9:06 PM to 9:50 PM MT; beside it only file writing and reads of under a second):
+- `npx tsc --noEmit`: 0 (9:05 PM, before the chain). `npm run build`: 0 (the same).
+- `npx vitest run tests/ui tests/app`: 239 files, 2 failed, 237 passed; 3,126 tests, 8 failed, 3,118 passed, 0 skipped; 599.78 s. The 8 are the stored rides' (above); no other red.
+- `npm run hostcheck -- --no-build`: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- THE WHOLE PAGE CHECK, `node tests/app/page-check.mjs`: 681 PASS, 0 FAIL, "page-check: all passed" (9:16 to 9:50 PM; by window: wide 166, ipad 145, phoneUpright 153, phoneSideways 153, live 19, the rest under other names). On c8f36946 it was 670.
+NOT MEASURED: the whole `npm test` (tests/sim, tests/data and the rest outside my two folders, but tests/data/touch-stick-look with my three stick files: 47 of 47 at 9:05 PM).
+Free disk: 4.7 G of 25 G.
+
+NOT DONE / OWED BY OTHERS: the data's row for the half strength at rest; the Phase 3 look sample's rows (the lead's to write).
 

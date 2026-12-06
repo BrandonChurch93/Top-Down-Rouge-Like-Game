@@ -2529,6 +2529,80 @@
     "unit": "deg/s",
     "value": 360
   },
+  "facing_blade_clear_gap_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.06 L",
+    "unitInValue": "L",
+    "value": 0.06
+  },
+  "facing_blade_clear_half_h_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.84 L",
+    "unitInValue": "L",
+    "value": 0.84
+  },
+  "facing_blade_clear_half_w_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.78 L",
+    "unitInValue": "L",
+    "value": 0.78
+  },
+  "facing_blade_clear_up_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60 L",
+    "unitInValue": "L",
+    "value": 0.6
+  },
+  "facing_blade_hair_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.022 L",
+    "unitInValue": "L",
+    "value": 0.022
+  },
+  "facing_blade_hair_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#C6CED8",
+    "value": "#C6CED8"
+  },
+  "facing_blade_hair_strength": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.70",
+    "value": 0.7
+  },
+  "facing_blade_length_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.48 L",
+    "unitInValue": "L",
+    "value": 0.48
+  },
+  "facing_blade_near_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.52 L",
+    "unitInValue": "L",
+    "value": 0.52
+  },
+  "facing_blade_strength": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.78",
+    "value": 0.78
+  },
+  "facing_blade_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.13 L",
+    "unitInValue": "L",
+    "value": 0.13
+  },
   "facing_flip_deadzone": {
     "kind": "number",
     "parsed": true,
@@ -2632,8 +2706,8 @@
   "field_zoom_start": {
     "kind": "number",
     "parsed": true,
-    "raw": "1.00",
-    "value": 1
+    "raw": "0.75",
+    "value": 0.75
   },
   "field_zoom_start_choices": {
     "kind": "list",

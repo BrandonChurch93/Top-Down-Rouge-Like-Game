@@ -3,7 +3,7 @@
 // from the data or from the plan's check.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { checkRows, checkTolerance, crowdReads, readPlan, rideStraight, rowSetting, run, settled, still, weaponFixture } from './helper';
+import { BED_VIEW, checkRows, checkTolerance, closerViews, crowdReads, forward, readPlan, rideStraight, rowSetting, run, settled, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 const ID = 'knight_lance';
@@ -86,4 +86,57 @@ describe('the Knight\'s Lance: jab and couch', () => {
       expect(couched).toBeCloseTo(rowSetting('w_lance_couch_damage', row) * (smite ? 1 + settingNumber('status_smite_bonus') : 1));
     }
   });
+});
+
+// The lead's rule of Dec 5, 2026, 7:55 PM MT, (ii): "where a rule itself reads the view ... add ONE test of that
+// rule at the closer view". The rule (w_lance_burst_at_evolved, "where the line leaves the view, or 12.0 L";
+// knight_lance.ts): Sunderlance's line ends at the edge of the rectangle SHOWN, or at its own length where that
+// is nearer. On a ride that starts at a closer view the edge is nearer the knight, and so the line is shorter.
+describe('Sunderlance: the line ends where it leaves the view, on the window and at each closer view a ride may start at', () => {
+  const r = rows.find((x) => x.form === 'evolved')!;
+  const length = rowSetting('w_lance_couch_length_L', r);
+  const burst = rowSetting('w_lance_burst_radius_L', r);
+
+  /** The knight rides straight for two attacks at the view `view`: how far his longest lane reached, and the hits on a body `at` L down the lane. */
+  function thrust(view: number, at: number): { reached: number; edge: number; hits: number } {
+    const fx = weaponFixture(ID, r.rank, r.form, { start: { fieldZoomStart: view } });
+    const v = fx.state.view;
+    expect(v.w).toBe(v.base.w * view);
+    const foe = still(fx, at * forward(fx).x, 0);
+    let reached = 0;
+    const ticks = fx.ctx.ticks(cooldown(r)) * (1 + 1);
+    for (let i = 0; i < ticks; i++) {
+      run(fx, 1, rideStraight);
+      for (const s of fx.state.shapes) if (s.shape.kind === 'capsule') reached = Math.max(reached, (s.shape.x1 - s.shape.x0) * forward(fx).x);
+    }
+    return { reached, edge: v.w / 2, hits: fx.hits.filter((h) => h.enemyId === foe.id).length };
+  }
+
+  it('the data holds a view closer than the window (the rows the tests below stand on)', () => {
+    expect(closerViews().length).toBeGreaterThan(0);
+  });
+
+  it('on the window: the line ends at the edge of the view, which is nearer than its own length', () => {
+    const whole = thrust(BED_VIEW, length);
+    expect(whole.edge).toBeLessThan(length);
+    expect(whole.reached).toBeCloseTo(whole.edge);
+  });
+
+  for (const z of closerViews()) {
+    it(`at the view ${z}: the line ends at the nearer edge; a body past it and past the burst, on the window's line, takes no hit, and on the window it does`, () => {
+      const whole = thrust(BED_VIEW, length);
+      const close = thrust(z, length);
+      expect(close.edge).toBeLessThan(whole.edge);
+      expect(close.reached).toBeCloseTo(close.edge);
+      // A body past the closer line's end and its burst, on the line of the window.
+      const from = close.edge + burst;
+      const to = Math.min(whole.edge, length);
+      expect(from).toBeLessThan(to);
+      const at = (from + to) / 2;
+      expect(thrust(z, at).hits).toBe(0);
+      expect(thrust(BED_VIEW, at).hits).toBeGreaterThan(0);
+      // And a body on the closer line is hit at the closer view.
+      expect(thrust(z, close.edge / 2).hits).toBeGreaterThan(0);
+    });
+  }
 });

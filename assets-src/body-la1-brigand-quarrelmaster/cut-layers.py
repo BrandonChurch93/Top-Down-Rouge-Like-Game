@@ -112,7 +112,9 @@ def main():
                     'lineFrom': on_canvas(bow['line']['from']), 'mouth': on_canvas(bow['line']['tip'])}
     # the painted aims (the lead, Dec 5, 2026, 4:02 and 4:17 AM MT): each a bow with its arms lifted off a whole man of its
     # own sheet (the third figure), scaled by that sheet's scale figure, turned about the level layer's pivot
-    for name, out_name in (('bowUp', 'bow-up'), ('bowDown', 'bow-down')):
+    # and the layers of his stronger form (layers.json, dreadBow and dreadBowDown): the level one lies over its own
+    # scale figure (it names no whole man), and both sheets are scaled from the hood's top (keys.json, hoodScale)
+    for name, out_name in (('bowUp', 'bow-up'), ('bowDown', 'bow-down'), ('dreadBow', 'dreadbow'), ('dreadBowDown', 'dreadbow-down')):
         more = spec.get(name)
         if not more:
             continue
@@ -120,8 +122,8 @@ def main():
         found = islands(os.path.join(HERE, 'original', sheet), len(more['figures']))
         cal = found[more['figures'].index('cal')][2]
         lx, ly, lay = found[more['figures'].index('bow')]
-        whole = found[more['figures'].index('whole')][2]
-        f = ref_h / cal.shape[0]
+        whole = found[more['figures'].index('whole')][2] if 'whole' in more['figures'] else cal
+        f = ref_h / (cal.shape[0] - CK.hood_top(keys, sheet, cal[..., 3]))
         hsv = cv2.cvtColor(lay[..., :3], cv2.COLOR_RGB2HSV)
         green = (hsv[..., 0] > 60) & (hsv[..., 0] < 95) & (hsv[..., 1] > 60) & (lay[..., 3] > FIRM)
         green[:, int(lay.shape[1] * more['capShare']):] = False

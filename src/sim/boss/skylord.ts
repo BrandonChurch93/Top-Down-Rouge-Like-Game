@@ -35,7 +35,7 @@
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById, wholeOf } from '../contract/index';
-import type { BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { BarrierWhat, BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import { sayChain, sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
@@ -273,17 +273,23 @@ export type GoneBlock = { id: number; x: number; y: number; r: number; hx?: numb
  */
 export const BLOCK_PART = 'block';
 
+/** T49: the contract's word for the barrier a fallen block is (types.ts, BARRIER_WHATS). */
+const BLOCK_WHAT: BarrierWhat = 'block';
+
 /**
  * A block stands as a solid of the field to its `until` (l.444 "a solid obstacle ... solid to the knight and
  * to helpers on the ground; Fliers pass over it. The way-out check counts it as solid"): a barrier, which
  * blocks and never hurts and stops no shot. Whoever it lands on passes it until he is once clear of it (the
  * barrier's `passUntilClear`): kit/addenda/008, no body is pinned and a role shoves nobody.
+ * It says what it is in the ask (T49, src/sim/contract/types.ts, BARRIER_WHATS: "'block', the Skylord's
+ * fallen block (ENEMIES-bosses.md l.444)"): the field copies the word onto the barrier and tells it at the
+ * barrier's end. A block laid again (`holdBlock`) says it again.
  */
 function raiseBlock(state: State, ctx: Ctx, body: Enemy, block: Block, until: Tick = block.until): void {
   const shape = block.hx === undefined || block.hy === undefined
     ? { kind: 'circle' as const, x: block.x, y: block.y, r: block.r }
     : { kind: 'capsule' as const, x: block.x, y: block.y, hx: block.hx, hy: block.hy, r: block.r };
-  const id = ctx.modules.field.raise?.(state, ctx, { shape, until, owner: 'boss', ownerId: body.id, passUntilClear: true });
+  const id = ctx.modules.field.raise?.(state, ctx, { shape, until, owner: 'boss', ownerId: body.id, passUntilClear: true, what: BLOCK_WHAT });
   if (id === undefined) delete block.solid;
   else block.solid = id;
 }
@@ -309,7 +315,17 @@ function keepBlocks(state: State, ctx: Ctx, own: { blocks: Block[]; gone?: GoneB
     }
     if (block.lanedAt !== undefined) went.lanedAt = block.lanedAt;
     (own.gone ??= []).push(went);
-    if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid);
+    // T49 (types.ts, BARRIER_ENDS: "'shattered': its owner had it taken off and says it broke"): a block that
+    // shattered says so at the lowering.
+    // PICK (LA6-ashen-citadel.md l.107 "The cracked slab breaks" names no word of the barrier's end, and the
+    // contract's sentence names the dive of LA1-borderland-keep.md l.122 alone): a block a weapon broke is
+    // told as shattered too, as the bag's `gone` says it (BlockEnd). To undo: say the word for a crash alone.
+    // PICK (ENEMIES-bosses.md l.444 "for 6.0 s" names no word of the end's telling): of a block whose time
+    // is over and of one its signature took the role says no word, and the field tells the end as lowered:
+    // the role takes the block's solid off in its own step of the tick, before the field's step 15 would
+    // tell it spent, and a block a lane ends at lies past its barrier's first `until`. To undo: leave a
+    // block whose barrier's `until` has come to the field's step.
+    if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid, ended === 'shattered' ? 'shattered' : undefined);
     // Its target goes with it, with no kill and no reward.
     const part = block.part === undefined ? undefined : enemyById(state, block.part);
     if (part) fadePart(state, ctx, part);

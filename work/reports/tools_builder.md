@@ -1,5 +1,163 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T50: THE PROOF OF THE GATE BY RECORDS ON 1fe21cdc (NOT EQUAL BY THE LETTER: M9, ONE ORDER OF SENTENCES); THE WALK OF THE GIT READERS; THE FILES NAMED AND NOT WRITTEN OUT (Dec 5, 2026, 1:54 PM to 10:10 PM MT)
+
+- THE WHOLE RUN ON T48'S MAIN c2535c66, by main's own maker, ALONE, 1:54 to 3:29 PM MT (MEASURED, mailed
+  3:07 and 3:30 PM): npm test exit 1, 3,748.1 s; 1,374 files, 1 failed; 22,484 tests: 22,361 passed, 6 expected
+  fails, 1 failed, 101 skipped, 15 todo; the sound's deep rides exit 0 (1,185.4 s, 10 of 10); the lords' exit 0
+  (768.9 s, 63 passed, 14 skipped). THE ONE RED, the gate's side and not the game's:
+  tests/world/sheets/items.test.ts reads research/round7/compose/art/art_index.json from the commit by name
+  (git show HEAD:...), the blob e2921d4c was outside this sparse clone and the word forbids the fetch. The file
+  alone with the blob held: 17 of 17. So: 0 failed in two runs, not in one. Every gate before it had ridden
+  in a clone that wrote the file out, so the trace never named the read.
+- THE PROGRAMS RECORD on 1fe21cdc: FAIL, not handed (MEASURED): "programs: FAIL  ipad: its small copy of 240 by
+  180 is of the family sideways_phone, the window of ipad: nothing was ridden"; the three other windows PASS.
+  The same red on c2535c66. The guard's (src/ui/window-rule.ts l.144 `ipad_from`), cured by its owner in T49
+  (STATED by the lead's mail of 7:33 PM: programs PASS on c95ca204).
+
+### The proof (the lead's ruling of 2:11 and 2:23 PM MT)
+
+- THE TWO SIDES, one tree (1fe21cdc, tree 95ec2ed7, clean before and after on both):
+  - WHOLE-LENGTH, the scaffold's machine (STATED by its builder's mail of 5:52 PM; the two files MEASURED
+    here by sha256): `export GIT_NO_LAZY_FETCH=1`; `nice -n 5 npm run build`; `nice -n 5 node tools/walk.mjs`;
+    `nice -n 5 node tools/playproof.mjs --lands`; `nice -n 5 npm run gate -- --phase 2 --play-record
+    /tmp/g/play.json`; the gate's command 10:27:39 AM to 5:50:16 PM MT (7 h 22 min), exit 1. phase-2.json
+    30,825 bytes, sha256 7e64fa85e1ec7c50d9b58710b427c67bc9fa792bae240655d5adc3b4ee43fbc1; phase-2.log
+    5,879,548 bytes, sha256 aaf2c7acf85167fae7000e0332d8cf9a8f8aa2502c3f0c80ea71001dd931369a. Read line by
+    line before the second gate was launched (mailed 5:54 PM): 40 lines, each with id, state and words; 37
+    PASS, 1 NOT DUE (M12.15), 2 FAIL (MARKS, PROGRAMS); no line by a record but PLAY; 0 lines of ENOSPC or
+    "No space left" in the log; its git reads: fault none, 1 off the list (compose.py, held there, not red).
+  - BY RECORDS, this machine, ALONE (polls and reads of files beside it, nothing else; MEASURED): the same
+    four commands with `--tests-record --replay-record --levels-record --held-record` added (no
+    --programs-record: PROGRAMS was ridden); build 5:54:51 PM, walk to 6:05:59, lands to 6:19:35, the gate
+    6:19:35 to 8:19:39 PM MT (2 h 0 min), exit 1. phase-2.json 37,941 bytes, sha256
+    df0142691df174d44263b369bfee8586a084d46a2dbb42480e44da1981dee849. Held by a record, 26 lines: tests 19
+    (M1, DEEP, M7, M8, M9, M11, M12.3, M12.4, M12.5, M12.7 to M12.13, M12.16, M12.17, M13), replay 3 (M4,
+    M12.6, JUDGED), levels 3 (M6, M10, LEVELS), held 1 (HELD). Its git reads: 316 calls, 85 by name, fault
+    none, 0 off the list. Lowest free disk seen 4,407 MB.
+- THE RECORDS (sha256, all read by the gate as standing for this tree):
+  - tests: tools_builder, this machine, 1:21 PM; 1,546,580 bytes; e85c3d9bb6fd0ce3c41354c84293a4d494d2ca43bba283b3c4e98d989fe2561d.
+  - replay: capture_replay_builder, 1:41 PM; 6,578 bytes; 8b042f2d2d1028e00553515544d446e918e27b9297fc63c0bd4a3c56d3323754.
+  - levels: tools_builder, this machine, ALONE 3:30:11 to 5:53:54 PM (exit 0, 8,622.1 s); 272,908 bytes;
+    2f0ba513ede767b2df5cca7449f50f9f429b79b3ee9825c526b1298eea9729c9. Beside it: reads of files and of git's
+    trees, two `git grep` of the commit, four short node scans at nice 19 in /tmp (the drafts of the walk);
+    no ride, no test, no build.
+  - held: riders_builder, 11:07 AM; 67,247 bytes; 260e4b2431ed95ae16c83aff20f4f7676a95eee674f1b8c332b027d607679612.
+  - play (both sides): of e540cad4, an equal site; 67,565 bytes; 64fba991c181a33f666a9529da3aad76dd005779fb7a790d392a665eb70ed304.
+- THE VERDICT OF THE TOOL (MEASURED: `GIT_NO_LAZY_FETCH=1 node tools/gate-record.mjs equal
+  /tmp/g/proof/whole-phase-2.json /tmp/g/proof/by-records-phase-2.json`, exit 1): "FAIL ... 40 lines, 26 held by
+  a record, 1 differences". Its one line, word for word:
+  `gate-record: differs  M9: the words differ from character 1861: whole "Horse-Thief, LA8 Treasury Chariot | M9: enemies' hands: with a ground mark 27 (the list's 27; 21 laid it before the hit,", by records "Horse-Thief, LA8 Treasury Chariot | M9: the named elites' hand: with a ground mark 23 (the plan's 23), without 9 (the pl"`
+- WHAT THE DIFFERENCE IS (MEASURED by a scratch compare of the two lines; held by no test of the two files):
+  both sides PASS; the same 7 sentences and the same 477-letter tail (the list's counts), equal as a set; the
+  sentence of the named elites' hand stands 7th on the whole side and 4th by records. The gate laid the lines
+  a measure's tests print in the order npm test printed them, and that order is of the run (which of the four
+  workers ends first), not of the tree. A fault of the gate's words (mine), not of the game, not of a record.
+- THE TWO RED LINES, equal and red, NOT a pass (the lead's condition 2): MARKS FAIL on both sides (npm run
+  marks exit 1, 5 faults of kept originals with no block, the same words); PROGRAMS FAIL on both sides, ridden
+  on both, the same iPad line in both logs (whole l.145403, by records l.145992).
+- SO: NOT PROVED BY THE LETTER. 40 states equal, 39 lines' words equal, 1 line the same sentences in another
+  order. `equal` was not changed to pass files it had already read.
+- WHAT THIS DOES NOT PROVE, even with M9 taken: a green gate (both sides FAIL); PROGRAMS by a record; PLAY (a
+  record on both sides); T48's and later tools (this was T47's tools/gate.mjs); the records of other machines
+  but the riders' and the capture's (the tests and levels records and the gate by records are of one
+  machine, the whole side of another); any line whose words hang on the order of a run and happened to agree.
+- THE SCAFFOLD'S 6: its phase-2-tests.json holds numPassedTests 21,074 and M1 says 21,068: vitest counts its
+  6 expected fails among the passed; the gate's count leaves them out (STATED: the same rule as my counts of
+  T48, not measured on its file).
+
+### The cure of M9's order (red first)
+
+- tests/tools/gate2.test.ts, "lays the lines a measure printed in one order, whichever test file ended
+  first": RED on the old code (1 failed of 92), green after. `printedBy` (tools/lib/gate2.mjs) lays the lines
+  in the order of their letters (by code unit). M7, M8 and M9 take their printed lines from it.
+- OWED: the proof again, on a tree where this gate stands (one whole-length gate and the records of that
+  tree). Until it reads equal, a gate by records closes no phase. tools/GATE-2.md says so.
+
+### The walk (the lead's yes of 3:07 PM) and the files named and not written out (his yes of 3:38 PM)
+
+- HOW THE LIST IS NOW MADE: as before, by rows of `gitReadList`, each taking its paths from the file its
+  reader takes them from; NEW: the code is read before a run. A test of npm test
+  (tests/tools/git-reads.test.ts, "THE WALK") reads every file of code under tests/, src/, pipeline/, tools/
+  and bots/ for a call of `git show` or `git cat-file` (`gitCallsIn`), and each such file must stand in the
+  register `GIT_READERS` (tools/lib/git-hold.mjs): held by named rows of the list, with the count of its
+  calls, or not, with the reason in words. A file that calls with no row, a row whose file calls no more, a
+  count that moved: each a red of that test, by name and line.
+- RED FIRST (MEASURED 8:21 PM on bb9f84f1 with my drafts): the walk with an EMPTY register: 1 failed of 39,
+  "expected [ ...(27) ] to deeply equal []": 27 files of the code call git for an object by name. With the
+  register: 39 of 39. T49's main added no caller (the same 27 as on c2535c66).
+- THE REGISTER, 27 rows: 8 held by rows of the list (pipeline/lib/build.mjs, pipeline/parts.mjs,
+  pipeline/tests/helpers.mjs, src/ui/carry-screen.mjs, tests/world/kit/ui_kit.ramp.test.ts,
+  tests/world/sheets/items.test.ts, tools/marks.mjs, tools/gate.mjs), 19 `not` with a reason (a builder's
+  script run by hand; a test's repo of its own making; a commit asked and no blob; the holder itself).
+- THREE NEW ROWS OF THE LIST, step M1 (held in the first minutes by the gate and by the maker):
+  - items-index: the planning's index tests/world/sheets/items.test.ts reads from the commit (the path from
+    pipeline/art/items.mjs `ITEMS.recipe` and that recipe's `index.path`): the red of c2535c66.
+  - kit-ramps: the blobs the kit's rows name by their own sha (`gloss_from.blob` of kit.json under
+    pipeline/art/ui_kit.mjs `SRC`), read by tests/world/kit/ui_kit.ramp.test.ts by git cat-file.
+  - layouts: the folder src/ui/carry-screen.mjs `SOURCE` names (3,914 files); its `gather` fetched them by
+    its own explicit fetch during npm test: now held before the run.
+- "THE READERS OF 5 EACH GET A ROW" (the lead, 3:38 PM): each has a row of the register. Two are `not`, with
+  the reason, by a later reading than my mail (STATED, read at c2535c66, held by no run): pipeline/art/ui_kit.mjs
+  l.910 calls git only in `take` (--take, by hand); tools/known-items.mjs reads only in `main`, which no test
+  and no script starts. The ramp test has its row of the list (kit-ramps).
+- THE OTHER KIND (tests/world/kit/ui_kit.portraits.test.ts, ENOENT references/approved/MANIFEST.sha256 in
+  three builders' clones): a note and a naming, no FAIL of their own.
+  - Before the run (`namedNotWritten`): the files of the commit that the code names by a whole quoted path
+    and this clone has not written out. Nothing fetched, nothing written, the clone judged by no list of
+    patterns. `pathsNamedIn` now reads endings of up to twelve letters (`.sha256` was missed).
+  - After npm test, where it is red (`redsOfTheClone`): "OF THE CLONE, not of the game, <n>: ..." names each
+    failed test or unloaded file whose words say ENOENT of a file the commit holds and this clone has not
+    written out. M1 reads what it read: a red stays a red.
+- WHAT THE WALK AND THE NOTES DO NOT SEE, said as it is: a path joined from parts or read out of a file (on
+  the list only by the row its reader was given); a file read by a folder's listing; whether "no test and no
+  step starts it" still holds (STATED in the row; git's trace of every gate, and now of every record's maker,
+  names the read that proves it false); a call of git spelled another way than `show` / `cat-file`.
+- THE MAKER NOW SAYS ITS GIT READS: it rides with git's trace on
+  (out/work/gate/record-<kind>-git-trace.jsonl) and ends with `git reads: ...`, as the gate does.
+
+### The whole run on this rev (the hand-in's)
+
+- THE REV: 7f495638b17b432c197e369cfc3778d643ec1ffb = main bb9f84f1 (T49) and one commit of tools/ and
+  tests/tools/. THE HAND-IN: the merge of main 054cb0ea (the stick round) into it, 3c5e109f, and this report
+  in the commit after it. No file of src/ is touched by the rev.
+- MEASURED ON 7f495638, ALONE (one `git push` of this branch at 8:26 PM was the one thing beside it; polls
+  and reads of the log otherwise), by the maker of a record, which exports the word itself:
+  `GIT_NO_LAZY_FETCH=1 node tools/gate-record.mjs tests --maker tools_builder --out
+  /tmp/g/cure/record-tests-t50.json`, 8:25:15 to 10:08:28 PM MT, exit 0:
+  - npm run build exit code 0; npm test exit code 0, 4,355.8 s: 1,452 files, 0 failed; 23,641 tests: 23,516
+    passed, 8 expected fails, 0 failed, 102 skipped, 15 todo.
+  - the sound's deep rides exit code 0, 1,067.2 s (10 of 10); the lords' exit code 0, 752.6 s (63 passed, 14
+    skipped).
+  - its last lines, word for word: "gate-record: git reads: the runs of this record called git 676 times; 50
+    asked git show or git cat-file for an object by name, 114 gave their objects by stdin; other calls that
+    can read a blob by the way: checkout 10; no blob was read by name that the first minutes did not hold
+    (4082 blobs) or this clone did not check out" and "gate-record: PASS  tests by tools_builder; record
+    /tmp/g/cure/record-tests-t50.json, 1718322 bytes, sha256
+    6a626c36140e0bc1e8bb33c4e835dbd6f4569007860610a4df017f3d49d6f692; hand it to the gate as --tests-record
+    <file>".
+  - the first minutes held every row with 0 blobs missing and 0 fetched (this clone held them all already:
+    the fetch of a missing blob is measured only by the tests in repos of their own making), and named 16
+    files of 422 that the code names by a whole path and this clone has not written out (all under
+    research/round7/compose/). No red, so no line "OF THE CLONE" was printed: those words are measured by
+    their tests alone.
+  - `npm run build` alone after it: exit code 0.
+- MEASURED ON THE MERGE 3c5e109f (10:09 PM MT, under the word): `npx tsc --noEmit -p .` exit 0; `npx vitest
+  run tests/tools`: 21 files, 481 passed, 0 failed (20.0 s; the walk finds the same 27 callers on the stick
+  round's main); `npm run build` exit code 0.
+- NOT RUN on the merge or on the hand-in's sha: the whole npm test, the deep rides, a gate. Named so that a
+  red a whole run would have found is not a surprise: the stick round's files rode no whole run of mine.
+- The lead's rulings of 8:26 PM MT: (a) the proof is NOT made by this run and `equal` is not changed; (b) the
+  fixed order rides T50; the proof again with the scaffold builder's whole-length gate on the T50 landing as
+  one side (told in one line, 8:27 PM, what to keep of it) and my records as the other.
+- Free disk at the hand-in: 6,996 MB.
+
+- PICKS: 0 new.
+- NOT DONE: the proof again (owed, above); a gate on this tree; a run in a FRESH clone of the documented
+  sparse set (the notes were measured only in my clone, where references/approved/ is written out); the walk
+  of calls of git spelled otherwise.
+- src/data/MANIFEST.json: not moved. Nothing written outside tools/, tests/tools/ and this file.
+
 ## T48: THE GATE AND THE MAKER RIDE WITH GIT_NO_LAZY_FETCH=1 THEMSELVES; THE WHOLE TEST UNDER THE GATE'S M1 WORDS ON T47'S TREES (Dec 5, 2026, 7:29 to 11:44 AM MT)
 
 - WHY: the closing gate on main 5c604899 was launched with the word exported (the lead's ruling of 1:11 AM MT)

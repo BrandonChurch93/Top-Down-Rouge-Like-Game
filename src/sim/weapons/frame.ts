@@ -382,9 +382,41 @@ export function densestSpot(f: Fire, radius: number, skipSpots: readonly Vec[] =
   return best?.spot;
 }
 
-/** The knight's facing as an angle. */
+/**
+ * THE WAY FORWARD (GAME-PLAN-systems.md l.92: "Facing is the last direction ridden; he keeps it while standing
+ * still. Forward weapons use it. Each run starts facing right"; kit/addenda/036): the direction the knight's
+ * forward weapons take, of length 1. The lead's order of Dec 5, 2026, 10:01 PM MT (Brandon's words of 9:31 PM
+ * MT, after playing: "I have no way to know where my attack is coming from"); proven on his order of 4:46 PM.
+ *  - While the player tells a side (rider.faceTold, R101; SYS l.93), that side, level. SYS l.93 is built as a
+ *    told SIDE alone; a told direction of any angle is not built.
+ *  - Else rider.dir, the contract's word (types.ts, Rider.dir): the last direction ridden, kept at a
+ *    standstill, (1, 0) at a run's start; the rider's step writes it.
+ * THE ONE DOOR: no weapon reads the side his PICTURE shows (rider.facing; BALANCE-feel.md l.263) for a
+ * direction, and none reads the rider module's own pair. No fall back to the side stands: makeState lays
+ * (1, 0), a run's start, where the side is the right as well. A fresh Vec is handed out: a weapon may keep it.
+ */
+export function facingDir(state: State): Vec {
+  const r = state.rider;
+  if (r.faceTold !== undefined) return { x: r.faceTold, y: 0 };
+  return { x: r.dir.x, y: r.dir.y };
+}
+
+/** The knight's facing as an angle: of facingDir. A direction along the field's width is 0 or half a turn, bit for bit as when the facing was a side. */
 export function facingAngle(state: State): number {
-  return state.rider.facing === 1 ? 0 : Math.PI;
+  const d = facingDir(state);
+  if (d.y === 0) return d.x > 0 ? 0 : Math.PI;
+  return atan2(d.y, d.x);
+}
+
+/**
+ * How far from a place, along a direction of length 1, the view's rectangle ends (the Sunderlance's
+ * line "ends where it leaves the view", on any facing). Along the field's width it is the sum it was.
+ */
+export function toViewEdge(state: State, from: Vec, d: Vec): number {
+  const v = state.view;
+  const alongX = d.x > 0 ? (v.x + v.w / 2 - from.x) / d.x : d.x < 0 ? (v.x - v.w / 2 - from.x) / d.x : Infinity;
+  const alongY = d.y > 0 ? (v.y + v.h / 2 - from.y) / d.y : d.y < 0 ? (v.y - v.h / 2 - from.y) / d.y : Infinity;
+  return Math.min(alongX, alongY);
 }
 
 // ---------------------------------------------------------------------------------------------------

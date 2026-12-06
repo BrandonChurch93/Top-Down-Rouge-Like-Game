@@ -2,6 +2,65 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 5, 2026, 10:51 PM MT: DV70, the eleven settings of the quiet mark (addendum 036), red first
+
+Ordered by the lead at 10:44 PM MT: merge lead/addenda-036 476a1553d3fb7c7946a7c39a6cceb7cd85fc89e2 (one child of 348beb8c, two paths), one row of pipeline/addenda.where.tsv, the data made anew, ONE sha in the place of DV69; then the whole run alone on THAT sha.
+
+What it holds:
+- merge 69b6e06f of lead/addenda-036 (kit/addenda/036-forward-weapons-strike-the-way-he-rides.md and kit/addenda/README.md, byte for byte, unedited).
+- row 11 of pipeline/addenda.where.tsv: the file, the heading "## The settings", why.
+- eleven settings, each from its own line of the addendum: facing_blade_length_L 0.48 L (l.11), facing_blade_width_L 0.13 L (l.12), facing_blade_near_L 0.52 L (l.13), facing_blade_clear_gap_L 0.06 L (l.14), facing_blade_clear_up_L 0.60 L (l.15), facing_blade_clear_half_w_L 0.78 L (l.16), facing_blade_clear_half_h_L 0.84 L (l.17), facing_blade_strength 0.78 (l.18), facing_blade_hair_L 0.022 L (l.19), facing_blade_hair_rgb #C6CED8 (l.20, kind colour, the first colour an addendum lays), facing_blade_hair_strength 0.70 (l.21). Lengths carry unitInValue "L".
+- the reader (pipeline/lib/addenda.mjs) is unchanged: it already parses a line's value by pipeline/lib/value.mjs. Two tests of mine held every single value of an addendum to be a number; both now hold a line of six signs as a colour of the line's own writing (pipeline/tests/addenda.test.mjs, tests/data/addenda-settings.test.ts).
+- new test tests/data/facing-blade-settings.test.ts (3 tests): no name and no value typed; it reads the row, the list and the count the addendum says ("Eleven, all new") and holds lengths in L above 0, strengths shares of 1, one colour, a blade longer than broad, a hair thinner than the core, the foot farther riding up than riding down (rule 7), and the core's colour a setting of the plan the data already holds.
+- pipeline/README.md: one paragraph.
+
+Red first, MEASURED: with the row laid and the addendum's file absent, node --test pipeline/tests/addenda.test.mjs: 5 of 6 red. With the file merged and the data not yet made, tests/data/facing-blade-settings.test.ts: 3 of 3 red (facing_blade_length_L: expected undefined to be defined). After the first make, node test 1 red by name (facing_blade_hair_rgb: 'colour' against 'number'): the test's own narrowness, mended as above. One clause of my new test was wrong and is gone: I had held that the addendum's prose names every setting in code marks; it names the length and the width in words only.
+
+MEASURED on the tree of this commit:
+- npm run data: exit 0, 208 node tests passed, 0 failed, 0 settings that differ from the plan plus the overrides.
+- data set sha256 dda77d72c031a061eeff027b8efa88cdabf6fb64db7f79ebcce783117062521b (before: 01421f6c143555108bbe3574a64ead9a12a4a104be5d84371ebd6efbddcab7e7). src/data/MANIFEST.json MOVES.
+- additive: settings 1,295 to 1,306, added 11, gone 0, changed 0, order kept; provenance the same; src/data/views.json byte for byte the same; manifest counts moved: settings, settingsParsed 1,271 to 1,282, settingsFromAddenda 23 to 34, planFilesRead 70 to 71, addendaRead (one file more), settingsByFile.
+- npm run data:check: equals a fresh build, 99 files. tools/plan-values.mjs --check: passes. touch-wordings --check: current. tsc: 0.
+- tests/data + tests/sound/plan-budget.test.ts + tests/engine-math.test.ts + tests/no-clock.test.ts, 10:50:47 to 10:50:59 PM: 67 files, 66 passed, 1 red (the wrong clause above); after the mend the three addenda tests alone: 3 files, 14 passed.
+
+Thrown away, as the lead ordered the 036 child first: the whole run begun on DV69 e03e2bbc at 10:38:40 PM was stopped at 10:47:33 PM; no figure of it is used.
+
+One line for the lead: the addendum calls contact_shadow_rgb "of the plan". The VALUE is the plan's (game-plan/BALANCE-feel.md l.216); the NAME is the data's pick (the plan gives the value no name; provenance nameIsAPick). Nothing to change in the data.
+
+NOT DONE: the whole run, build and hostcheck on this sha (begun alone at once after the push); the fixed stick's strength at rest (waits for its addendum).
+
+## Dec 5, 2026, 10:38 PM MT: DV69: step 2 of addendum 031: `field_zoom_start` = 0.75 by addendum 035, the newest addendum's line read; main 054cb0ea merged in; for T50
+
+MOVES src/data/MANIFEST.json: data set 1979bb2f70aea059a79e12b371797ad6b9b0113bda0c37e1e22b81eb9a2c62e0 (DV68) to 01421f6c143555108bbe3574a64ead9a12a4a104be5d84371ebd6efbddcab7e7. Over DV68's whole-run report 89d31426: the merge 2db83687 of main 054cb0eab64119687111e5304adfd9751b198574, the merge c0a855b5 of the lead's addendum 035 (lead/addenda-035 348beb8c, his mail of 10:18 PM MT: two paths, kit/addenda/035-the-start-value-is-three-quarters.md and one line of kit/addenda/README.md, laid by the merge and not touched by me), and this commit.
+
+- THE VALUE (MEASURED in src/data/settings.json): `field_zoom_start` = 0.75 (raw "0.75", kind number), read from kit/addenda/035-the-start-value-is-three-quarters.md line 11 ("- `field_zoom_start` = 0.75") under "## The setting", by row 10 of `pipeline/addenda.where.tsv`. It was 1.00, from kit/addenda/031 line 11; that line stands unedited and is read no more for this name.
+- HOW IT READS (the lead's ruling of Dec 4, 2026, built now as it says, with the first such addendum): `pipeline/lib/addenda.mjs` takes, for a name two addenda lay, the NEWER addendum's line. Newer is by the number the file's name opens with. The reader stops by name where the addendum that lays a name again (a) is not newer, (b) does not name the older in its own words ("addendum 031"), (c) changes the setting's kind or unit; a name twice in one addendum stops as before. No override row is used and no addendum is edited.
+- THE SHAPE STANDS, MEASURED against DV68: settings 1,295 to 1,295, 0 added, 0 gone, the order kept; ONE entry changed, `field_zoom_start`, its keys and their kinds the same (value and raw alone); provenance: that one entry, the same keys (file, heading, line, ownerBy, source, where), now the newer file and line; no view changed. NEW, additive: `MANIFEST.json`, `counts.addendaSetAnew`: a list of the older lines set anew, each with name, file, line and `by` (the newer file and line): one row today. settingsFromAddenda stays 23; addendaRead 8 to 9.
+- RED FIRST, MEASURED: (1) on made files, before the reader was changed: `pipeline/tests/addenda.test.mjs`, the two new tests failed of six ("... is laid by kit/addenda/012-sizes-and-lengths.md line 13 already"; "/does not name addendum/"), then six of six. The made newer file is numbered one above the highest row; it gives the first row's first setting the written value of another setting of the same kind and unit; no name or number of the game is typed. (2) on the real data, before addendum 035 and its row were in the tree: `tests/data/addenda-settings.test.ts`, the new test failed ("the lines of an addendum that a newer addendum set anew: expected 0 to be greater than 0"), 10 others passed.
+- THE TESTS MENDED for a line set anew (mine): `pipeline/tests/addenda.test.mjs` and `tests/data/addenda-settings.test.ts` hold an older line whose setting names a newer file only where the manifest lists it as set anew; `tests/data/field-zoom-settings.test.ts` (addendum 031) takes its seven settings from the addendum's own list and holds a line set anew at the newer line's number.
+- GREEN, MEASURED: `npm run data` exit 0, 208 node tests pass (206 and the two new), 0 fail, 0 settings that differ; data:check 0; plan-values --check 0; touch-wordings --check 0; tsc 0; measure-places 747 rows, 0 moved; assets-rows 834 rows, 0 twice.
+- MY NARROW LIST AND THE TESTS OF THE FIELD'S VIEW, MEASURED 10:21:15 to 10:36:58 PM MT, nothing beside it (tests/tools, tests/data, tests/sound, engine-math, no-clock, line-break, tests/sim/rider/field-zoom*, tests/sim/contract/field-zoom.test.ts, tests/sim/integration/field-zoom-same.test.ts, tests/app/review-zoom.test.ts): 118 files, 113 passed, 5 failed; 1,236 tests passed, 6 failed, 1 skipped. ONE of the five was mine (tests/data/field-zoom-settings.test.ts, a line that still took the addendum's file from the first setting's provenance): mended, and the two data files run again: 2 files, 11 passed.
+- THE FOUR RED FILES OF OTHER OWNERS, each the value's own doing (addendum 035, rule 3: "A test that stood on the view at 1.00 ... Its owner cures it"):
+  1. tests/sound/glamour.test.ts (2 tests; the sound builder): "enemy_la7_will_o_wisp: no whole copy": its bed lays a body by the view.
+  2. tests/sim/contract/field-zoom.test.ts (1; the contract builder): "with the setting at the window itself the state hashes as with no setting": it takes the data as it stands for the window itself; the hash differs (9334a4233e63f9ab against ef00f4ddba42844e).
+  3. tests/sim/integration/field-zoom-same.test.ts (1): "a ride on the data as it stands and one whose data says a start value of ZOOM_NONE hash the same at every call": they part at call 0, as they must at 0.75.
+  4. tests/sim/rider/field-zoom-ride.test.ts (1; the rider field builder): "(b) seed 20261203 ...": "expected 0.9793914105434561 to be undefined".
+- EXPECTED RED besides, not measured on this sha: every stored ride and the riders' table (data set), and what else stood on 1.00 across the suite: UNKNOWN until the whole run that follows this push.
+- NOT RUN on this sha (UNKNOWN): the whole suite, the build, the host check.
+- Free disk at this stamp: 7.0G of 25 GB.
+
+## Dec 5, 2026, 10:15 PM MT: the whole run alone on DV68 1b148cc3 (taken for T50): 4 files red, the four expected
+
+DOES NOT MOVE src/data/MANIFEST.json: this commit is this report alone, a child of DV68 1b148cc3d0454cf7fb19375933fe4a15291c76f5 (data set 1979bb2f70aea059a79e12b371797ad6b9b0113bda0c37e1e22b81eb9a2c62e0; holds main bb9f84f1).
+
+- THE RUN, MEASURED: 9:04:27 PM to 10:15:24 PM MT, ALONE (nothing beside it on this machine but reads of files, one git fetch and mails; no file of the tree changed; niced 10), the same sha 1b148cc3 at both ends.
+- data:check 0; tools/plan-values.mjs --check 0; touch-wordings --check 0; tsc 0; build 0 (0 paths not relative); hostcheck 0 (PASS).
+- npm test, MEASURED: 1,455 files, 1,451 passed, 4 failed; 23,472 tests passed, 28 failed, 104 skipped, 8 expected fails, 15 todo (23,627); vitest's own duration 4,190.93 s.
+- THE FOUR RED FILES, one cause, the four expected: tests/capture/players-ride.test.ts (19 tests), tests/ui/ride-list.test.ts (4), tests/ui/words-made.test.ts (4), tests/bots/table-data.test.ts (1): the stored rides and bots/out/LA1.1.md are of data set 19436012 and this tree's is 1979bb2f. Owed anew ONCE on the T50 trial by their owners (the lead's word of 9:05 PM MT).
+- Rule 9's known file tests/world/kit/ui_kit.icon.test.ts passed, 8 of 8.
+- WHAT FOLLOWS (the lead's order of 10:01 and 10:05 PM MT): step 2 of addendum 031: `field_zoom_start` = 0.75 by ADDENDUM 035 (033 and 034 stand already), read by a row of pipeline/addenda.where.tsv; the reader takes, for a setting two addenda lay, the newer addendum's line where the newer names the older in its words. Built red first, as one child over this head with main 054cb0ea merged in.
+- Free disk at this stamp: 7.1G of 25 GB.
+
 ## Dec 5, 2026, 9:03 PM MT: DV68: the look of the touch stick (its ring and its knob) as fourteen values of the prose, one child over the T50 data child, for the apps builder's row of T50
 
 MOVES src/data/MANIFEST.json: data set 19a839cb560990fe0ff0e4f6bab99e86ecf9a2cc052b668738cfc6863c59640d (DV67, the T50 child 00a9874b) to 1979bb2f70aea059a79e12b371797ad6b9b0113bda0c37e1e22b81eb9a2c62e0. One child over 3850a020 (the report of 00a9874b's whole run); holds main bb9f84f1.

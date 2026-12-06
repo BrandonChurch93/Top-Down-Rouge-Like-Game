@@ -6,7 +6,8 @@
 // Beside it, the HUD's parts that lie over the field under the strip (R82, ViewSize.hudOver): hudOverPx, windowView.
 import type { WindowSpec } from '../core/window';
 import { bossCards } from '../data/boss-cards';
-import { ticksOf, viewOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
+import { drawnHeightL } from '../scenes/level/bodies';
+import { hudOverGround, ticksOf, viewOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
 import type { HudRect, InputBody, SimData, State, ViewSize } from '../sim/contract/index';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { heldLayout, layoutPath, layoutPathsOf, layoutsOf, loadLayoutPath } from './layouts';
@@ -270,6 +271,43 @@ export function hudOverPx(lay: WindowLayout, textPct: number): HudRect[] {
     if (right > left && bottom > top) out.push({ part, x: left, y: top, w: right - left, h: bottom - top });
   }
   return out;
+}
+
+/**
+ * THE SLOTS OVER A BIG BODY (a fault of a ride, the lead's mail of Dec 5, 2026, 12:27 PM MT: "the boss is
+ * wholly hidden behind the weapon slots through the tell, strike and recovery of Knife Flick"; his ruling of
+ * 12:51 PM MT, a working pick that goes to Brandon, and of 3:01 PM MT, the share): a row of slots whose
+ * rectangle a big body's box meets is drawn at this share of its own strength, so that the body reads through
+ * it. The ONE number of the rule, and the one place to change it.
+ */
+export const UNDER_BODY_SHARE = 0.4;
+/**
+ * The steps of the page over which a row goes down to the share and comes back up.
+ * PICK (the ruling says "eased over a few steps of the page" and no count; no plan file names one): a tenth
+ * of a second of the rules' sixty steps, short enough that the body is never hidden for a beat and long
+ * enough that the row does not blink. Under Reduce motion there is no ease (the ruling). To undo: this number.
+ */
+export const UNDER_BODY_EASE_STEPS = 6;
+const HALF_OF = 2; // a box as wide as high about its middle: half its side
+
+/**
+ * The parts of the HUD over the field (hudOverGround) that a big body stands under now, in the order of their
+ * names. The bodies are the ruling's: a body of the form `boss` or `giant`, one of the class Lord, and the body
+ * the fight on hand names (a Runner's own), none that is gone. The body's box is the scene's own
+ * (src/scenes/level/model.ts `bodyBox`): as high as its class is drawn, as wide as high, its feet at its place.
+ */
+export function partsUnderBody(state: State): string[] {
+  const rows = hudOverGround(state);
+  if (rows.length === 0) return [];
+  const named = state.boss?.enemyId;
+  const met = new Set<string>();
+  for (const e of state.enemies) {
+    if (e.gone || !(e.form === 'boss' || e.form === 'giant' || e.hpClass === 'Lord' || e.id === named)) continue;
+    const high = drawnHeightL(e.radius);
+    const left = e.pos.x - high / HALF_OF, right = e.pos.x + high / HALF_OF, up = e.pos.y - high, down = e.pos.y;
+    for (const r of rows) if (left < r.x + r.w && right > r.x && up < r.y + r.h && down > r.y) met.add(r.part);
+  }
+  return [...met].sort();
 }
 
 /** The same in L at 1.00x on a view of that window: each side as its share of the window, laid on the view's. */
