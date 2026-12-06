@@ -6,6 +6,217 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T51 WITHOUT THE LOCK: chest_lock_in out of the carry, the kit's pack as main has it (Dec 6, 2026, 4:42 AM MT)
+
+ASKED: the lead's question of 4:16 AM MT (ef260b7b moves ONE picture, assets/ui/kit/well.art.chosen.png, 564x540,
+1,218,240 B loaded, from the hold "menus" to the base, and the round's join passes his line by 967,616 B, the
+sheets builder's sum) and his ruling of 4:21 AM MT: "(b). The move of well.art.chosen WAITS A ROUND ... YOUR
+CHILD WITHOUT chest_lock_in IS T51's HAND-IN in the place of ef260b7b: pack.json, register.json AND
+assets-src/ui-kit/BASE-TABLE.md as main has them".
+Branch `agent/screens-2-chest-nolock`, a child of ef260b7b320a3f08f0fa69917580733aaaf3210e. The sha RUN is
+6d1e04998b8b9dd3b87c4d63ba8f61834ef9e737, and its child 328a57fdb2772c7f9204b7ee2d91d76b09116663 (one held count, below);
+the head adds this report alone.
+
+WHY THE PICTURE MOVED (READ, ef260b7b and main 06f459f6): the 12 carried files of the moment chest_lock_in name
+the part `well.art.chosen` three times each (the show's fourth moment, three gold-lit tiles). The kit's rule
+(tests/world/kit/ui_kit.hold.test.ts) holds a picture a ride's screen names as `run`, so the kit's pack made on
+the join (the loan, abcd7633) moved it. NO ROAD DRAWS THE MOMENT IN A RIDE: main has no such file and
+src/ui/flow.ts l.191 shows chest_lands through the whole reveal; nothing of src/app calls the binder's
+`showMoment`. So a player saw nothing of it, on main or on ef260b7b.
+
+WHAT 6d1e0499 HOLDS over ef260b7b:
+- src/ui/layouts/CARRY.json: the line "chest_lock_in" gone; the 12 files src/ui/layouts/chest/chest_lock_in_*.json
+  removed; src/ui/layouts/MANIFEST.json by `node src/ui/carry-layouts.mjs` (48 lines less; `--check`: 1044
+  layouts, 0 copies differ, MEASURED).
+- public/assets/ui/pack.json, public/assets/ui/kit/register.json, assets-src/ui-kit/BASE-TABLE.md: each
+  `git checkout 06f459f6 -- <file>`, byte for byte main's. No loan of the kit rides in them now.
+  assets-src/ui-kit/RECIPE.md and proof_levelup_forms.py (KIT 50's forms) ride as in ef260b7b.
+- pipeline/PICTURE-MEMORY.tsv by its maker, `node src/app/doorways/picture-memory.mjs`, nothing by hand. Its
+  print: "peak 295.4 MB of 300 MB (the base 72.3 MB ...)"; "played: ipad held 113.4 MB beside its land at
+  chest/chest_lands; with the heaviest land ... 256.9 MB of the tripwire of 290 MB"; PASS.
+- tests/ui/binders/chest-show.test.ts: the lock is no part of the test's lists while no file of chest_lock_in
+  is carried, and its two cases ("the locks: one tile for each place ...", "a place that pays gold locks as any
+  does ...") are skipped by `it.skipIf`, counted as skipped by the run. They hold again with no line changed the
+  day CARRY.json names the moment.
+- NOT CHANGED: src/ui/binders/chest.ts. `PARTS.lock` still names chest_lock_in and the binder still lays tiles
+  on a file that holds them; with the moment out of the carry `showMoment('lock', ...)` names a file that is not
+  there. Nothing calls it today. The apps builder must not wire the lock before the moment is carried again.
+
+MEASURED on 6d1e0499 (Dec 6, 2026, MT):
+- `npx tsc --noEmit`: exit 0.
+- The quick list (tests/world/sheets/items, lay, pictures; tests/doorways/picture-memory, picture-forecast,
+  over-let-go; tests/world/kit): 31 files passed; 277 passed, 0 failed, 1 expected fail; 4:24:02 to 4:26:03 AM.
+- `npm run build`: exit 0.
+- `npx vitest run tests/ui tests/app`: 262 files, 261 passed, 1 FAILED; 3,499 passed, 2 FAILED, 4 expected
+  fail, 4 skipped (2 of them the lock's cases); 4:26:33 to 4:42:23 AM. Both failures are
+  tests/ui/turned-pieces.test.ts, my own held count of turned elements (3755), which counted the lock's files.
+MEASURED on 328a57fd (the count held anew: 3719; the lock's twelve files held 36, none with children):
+- tests/ui/turned-pieces.test.ts and tests/ui/turned-groups.test.ts: 2 files passed; 106 passed, 0 failed;
+  4:42:29 to 4:42:42 AM.
+- NOT RUN on 328a57fd: tsc, the build, the whole of tests/ui and tests/app, the quick list. Its one change over
+  6d1e0499 is that constant and its comment in a test file.
+- The whole `npm test`: NOT RUN (the lead's word of 3:36 AM MT).
+
+FOR T52 (the lead: "chest_lock_in comes back in T52 with the road that draws it, and with the picture's room
+found first"): (1) the composer's 36 lines, `well.art` (kit/well.art.png, 564x540, of the base for Level Up and
+Pause) under the file's own `glow_gold_soft`: 0 B, the chosen picture's gold rim lost; the carried copies are
+held by sha, so the change is the composer's. (2) the picture loaded at half size, 282x270: 304,560 B, 913,680 B
+less (my sum, STATED; no test holds it), 53,936 B short of the 967,616 B the join was over.
+
+THE KIT'S TRIM CHECK (the lead's "one thing more", READ, nothing built): kit/chest.front.open.png at 1.2486 on
+chest/chest_burst_computer is the composed file's own size of the open chest (816 px across on a window of
+3840x2160 over a cut of 653): laid at its cut the chest would be a fifth smaller there, which is seen, and its
+size is the question of ONE CHEST, ONE SIZE. kit/section.strip.iron.webp at 1.2453 on
+chest/chest_peak_three_sideways_phone_t150 is a card's ribbon, a plate as high as its words at Text 150 (66
+units; 27.5 at Text 100): laid at its cut it would be lower than its words. Neither can be laid at its cut with
+no change a player sees.
+
+MY OWN FAULT, SAID: at 4:18 AM MT, turning to the lead's question, I ran `git checkout -- .` in the tree of
+`agent/screens-2-ringrows` and threw away the uncommitted cure of ROW 4 (the ring's damage rows) and its
+reworked test. Nothing pushed or mailed was touched. Before it, MEASURED in that tree at 4:14 AM: the new test
+6 of 6 passed, tests/ui/binders 72 files, 648 passed, 4 expected fail, tsc 0. The cure's block and its patch are
+kept outside the repo (/tmp/child2) and are laid again next; the test's reworked half is written again.
+
+### G2 ROW 2 and the cards child: the five moments of the chest's show, and no line of a chest's card set smaller (Dec 6, 2026, 4:01 AM MT)
+
+ASKED: the lead's mail of Dec 5, 8:30 PM MT, ROW 2 ("Carry the five with their binders so that the chest's show
+can be drawn": chest_open, chest_burst, chest_lock_in, chest_peak_one, chest_peak_three; "the lesson
+teach_first_chest_reveal STAYS held back"); his words of 9:14 PM and 11:56 PM MT on the child ("no line is set
+smaller"; "COLLECT stays in sight without a scroll, and a card cut by the fold shows that more is below"; "a
+chest's cards may scroll at 100 percent where a rank of the data brings more lines than the page holds;
+COLLECT, Redraw, Skip and the gold never scroll; no type goes smaller. Bring one still of the worst list of
+five on the upright phone with the child").
+Branch `agent/screens-2-chest`, over ROW 1 (20b1765e, landed with T50). The sha RUN is
+726745c5e500559ea7ea0e0df9f624f4a6aef636: my join 5f757517 (46bfe34e with the kit's loan agent/world-kit-chest
+32f88f14, the cap, the sheets builder's test) merged with main 06f459f606e86668a4520d2e1f8d8023a53359e4 (d0788d0d;
+the one conflict, pipeline/PICTURE-MEMORY.tsv, taken as main has it), the tell's src/ui half joined so that one
+sha is handed in (ca33e1c4: agent/screens-2-tell e28df582), and the ledger made by its maker (726745c5). The head
+adds this file only.
+
+`src/ui/layouts/MANIFEST.json` and `src/ui/layouts/CARRY.json` MOVED in d308e843 (five lines of CARRY.json, 60
+files under src/ui/layouts/chest/); src/data/MANIFEST.json did not move. public/assets/ui/kit/register.json and
+public/assets/ui/pack.json moved with them, made by the kit builder in his abcd7633 (not by me).
+
+THE CAP (the lead's ruling of Dec 6, 2:17 AM MT, "a picture is never drawn larger than its file; where a carried
+layout's box is larger than the file, the picture is drawn at its file's size in the middle of its box"): the
+first whole run of the join (67968f6b, 1:00 to 2:15 AM MT) was RED by four: tests/world/sheets/items.test.ts (the
+burst on the upright phone lays its rising items in boxes of 447 px over files of 432) and three of the ledger
+(pipeline/PICTURE-MEMORY.tsv behind the kit's loan by 2 rows). Ruled: the files are not raised; the cap is in the
+draw; the ledger is made by its maker as one commit apart.
+- No cap stood in the common drawer (READ): `art()` of src/ui/paint.ts laid by min(box / file) with no ceiling.
+- New: `src/ui/art-size.ts`, `artSize(box, file)` (the sheets builder's shape: scale = min(1, box.width /
+  file.width, box.height / file.height), device px). `art()` lays by it (the import and the one call, lent by the
+  apps builder at 2:25 AM MT; nothing else of paint.ts). One made-up file of tests/ui/item-art.test.ts (the apps
+  builder's) was a quarter of its box and is made its box's width; told to him and to the lead.
+- RED FIRST, MEASURED: c2ac8d92 (tests/ui/art-size.test.ts): 4 failed, 3 passed, 9 not run of 16; 3ad8a913: 16
+  passed.
+- The sheets builder's test reads the drawn size by `artSize` from his own sha, joined here (5f757517 of origin agent/world-sheets-items-drawn).
+THE LEDGER: 50b0c27b (on the old main) and 726745c5 (on the merge of main 06f459f6) are each
+`node src/app/doorways/picture-memory.mjs` and nothing by hand (the lead's mail of 2:18 AM MT: the proof that the
+join is green and nothing more). As the maker printed on the merge: 323 pictures, peak 296.4 MB of 300 MB (the
+lead's trial of main alone: 295.4); LA1's heaviest level, 10, FORECAST 313.0 to 314.9 MB of 300 MB as sheets,
+307.3 to 309.2 MB with the flash made at the draw (pipeline/PICTURE-MEMORY.tsv l.417).
+THE TELL (the lead's row of Dec 6, 12:57 AM MT, (3); his word of 2:17 AM: "yes"): `src/ui/slots-thin.ts` names the
+pieces of the top strip an elite in his tell stands under and what is thinned (to UNDER_BODY_SHARE, eased over
+the six steps, at once under Reduce motion, live play only, never under a panel). RED FIRST, MEASURED: d757cf3c
+(tests/ui/strip-thin.test.ts) 25 failed of 25; e28df582 green. PICKS 2 (in slots-thin.ts). NOT DONE: the page
+thins nothing until the apps builder's wire stands (his mail of 2:25 AM MT: three lines over e28df582).
+THE WHOLE RUN: NOT RUN. Whole run 3 (begun 2:41 AM MT on 5f757517) was STOPPED at 3:37 AM MT by the lead's ruling
+of 3:31 AM; nothing red stood among what had run, which is no measure.
+MY TREE (disk): the fetch and the merge of main took the free disk to 0.45 GB; I threw away my own old stills and
+left `assets-src/*/proof/` out of my sparse checkout (2.2 GB; no file of the repo changes by it). A test that
+reads a proof sheet is NOT RUN by me.
+STAMPS RECKONED, NOT READ: my mails to the lead "2:18 AM" and to the kit builder "2:20 AM" and "2:21 AM" (the
+clock read 2:19 AM after them; disclosed to the lead at 2:22 AM MT), and my mail to the lead on the disk, stamped
+"3:41 AM" (the clock read 3:38 AM after it).
+
+THE CHILD'S FIRST LINE, what the plan says of a page that asks more than its window (READ):
+game-plan/GAME-PLAN-text.md l.34, "A screen answers in this order: a row or card grows in height ... never
+smaller type"; game-plan/LEAD-RULINGS.md l.653, LR494 (2)(h), "At 100% nothing scrolls" and "the last row in
+the window at rest shows a third of its height or more, or nothing, with no bare band under the last whole
+row"; the lead's working pick of Dec 5, 11:56 PM MT changes (2)(h) in the one point that a chest's cards may
+scroll at 100 percent.
+
+WHAT A PLAYER SEES
+- ROW 2: the binder can draw the chest's show on the five moments (the lid, the burst, the lock of each place,
+  the peak of one and of three) for a chest of one, three or five, with the gold as the app hands it. Nothing
+  of it shows in the game until the cards builder's player and the apps builder's wiring stand.
+- The child: no line of a chest's card is drawn smaller than the file sets it. A card of the page first gives
+  its picture's field down to two thirds, all cards of the page alike, then grows; the rows of cards stay equal
+  high. Where the cards then ask more than the room over COLLECT, Redraw and the gold, they stand in a window
+  that scrolls; its last card at rest shows a third or more, the bar beside the cards. COLLECT, Redraw, Skip
+  and the gold stand where the file has them.
+- The first chest of a first ride on the upright phone no longer shows cards with unlike picture fields.
+
+RED FIRST, MEASURED
+- ROW 2: d308e843 (the five carried, tests/ui/binders/chest-show.test.ts): 7 failed of 8; faf16ee0: 8 passed.
+- The child: dbd81e58 (tests/ui/binders/chest-lines.test.ts rewritten, tests/ui/binders/chest-lines-smaller.json
+  taken away): 2 failed of 3 (559 and 762 faults named); with the cure 3 passed. The fourth test (places of
+  unlike ranks) and the check of the fields alike, with `evenFields` switched off: 4 failed of 4 (321 and 938
+  faults named); 46bfe34e: 4 passed.
+- The count of ROW 1 (375 cards set smaller) is 0 now and is held as none (the test fails on any line smaller).
+
+WHERE A WINDOW ARISES (STATED: a probe of mine in /tmp, every place the same rank; the test holds the rule, not
+these counts): at 100 percent on the summary of the upright phone (23 of the 120 ranks the data pays), the
+summary of one on the sideways phone (6), the war chest on the sideways phone (3); at the larger Text sizes
+also the overflow (computer 150: 2; upright 125 and 150: 2 each), the summary on the iPad at 150 (1), the war
+chest (computer 125: 2; iPad 125: 1) and the peak of one on the sideways phone at 150 (19).
+The worst ranks: knight_lance to 3 and to 4 (5 lines), knight_lance to 5, greatsword to 3 and to 5,
+cinder_hatchets to 5 (4 lines).
+
+STILLS (by the game's own painter in a real ride to its first chest, the places set by the script; MEASURED,
+looked at by me, all eight): the worst list of five (knight_lance 3, 4, 5, greatsword 3, 5) and the worst three
+(knight_lance 3, 4, 5) in the four windows at 100 percent on 46bfe34e's build; the two of the upright phone made again on 726745c5's
+build. Sent with the mail: the list of five on the upright
+phone (all five rows whole, no scroll, the gold and COLLECT in sight) and the three on the upright phone (two
+cards across, the third cut by the fold with more than a third showing, the bar beside the cards). Not
+committed (scratch).
+
+PICKS, ROW 2 (5, src/ui/binders/chest.ts, each marked there with its line)
+1. The fan and the tiles of a chest of one and of five stand on the file's own steps, made smaller together
+   where they pass the side margin (upright phone, five: 0.826 of the burst, 0.713 of the lock; STATED, a probe).
+2. A place not yet locked shows its picture without the frame.
+3. A gold of null draws +0 (game-plan/SCREENS-run.md l.447 to l.449).
+4. `chestShow` is read from RunUi by a typed intersection (`showAt(ui)`), the field being the apps builder's.
+5. At rest a file shows its moment's end.
+PICKS, the child (4, the same file)
+1. The window at every Text size (the lead's working pick, which changes LR494 (2)(h)).
+2. The room kept under the window is the least the file keeps about its cards.
+3. The window reaches right of the cards by twice the family's bar where the design box and the family's own
+   margin have the room (LR515 (c)), else the bar stands on the last card's edge.
+4. Two thirds of the picture's field as the file has it (the painted share is not carried), and every card of
+   the page gives as much as the one that gave most.
+
+EXPORTS for the cards builder and the apps builder (src/ui/binders/chest.ts): `ShowPart`, `ShowAt { locked,
+gold: number | null }`, `showAt`, `showMoment(part, overlay)`, `chestCounts`.
+
+NOT DONE
+- ROW 2: the peak's cards beyond the rewards are hidden, not recentred. chest_burst shows the file's
+  PLACEHOLDER "ART light burst" as laid. The player and the wiring are the cards builder's and the apps
+  builder's. teach_first_chest_reveal stays held back.
+- The child: a window can stand on a peak (chest_peak_one, sideways phone, Text 150: 19 of 120 ranks, STATED):
+  left, the summary follows. `src/ui/chest-extras.ts` `lower` still says in its words that the lines are not
+  shown (not my file). On the computer and the iPad the composed rule over the rank words is 11 and 8 high, so
+  its diamond stands half under the first line: as the files have it, not touched.
+- ONE CHEST, ONE SIZE (the lead's row of 2:52 AM and his word of 3:15 AM MT): not in this sha; the sheet of the
+  three ways went to him first, nothing is built before his look.
+- The kit's pieces laid by `lay` of src/ui/kit-register.ts (contain, no ceiling; not my file) are not capped by
+  `artSize`: left to its owner as a row.
+- The ring rows of Defeat (the lead's ROW 4) and Defeat's knight (his row of 12:57 AM MT, (1); the kit's cut has
+  not come): drafts in scratch, nothing committed.
+
+DISCLOSED (mailed to the lead and the kit builder at 12:17 AM MT): I ran `node pipeline/art/ui_kit.mjs` once
+without `--check` in my tree; it wrote register.json and pack.json, not my files; restored at once by git
+checkout, nothing of it committed.
+
+MEASURED on 726745c5, niced, alone on the machine
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0. `node tools/plan-values.mjs --check`: OK.
+- `npx vitest run tests/ui tests/app`: 262 files passed; 3,503 passed, 0 failed, 4 expected fail, 2 skipped;
+  3:43:01 to 3:55:18 AM MT.
+- The quick list (tests/world/sheets/items, lay, pictures; tests/doorways/picture-memory, picture-forecast,
+  over-let-go; tests/world/kit): 31 files passed; 277 passed, 0 failed, 1 expected fail; 3:57:41 to 3:58:57 AM MT.
+- The whole `npm test`: NOT RUN (above).
+
 ### G2 T50, the sweep's tests: the HUD, the words with gold, the figures that fit (Dec 5, 2026, 8:56 PM MT)
 
 Three children over the wallet's head `1b6ec5c2`, each a test alone (no file of src/ is touched), by the lead's

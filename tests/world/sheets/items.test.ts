@@ -11,6 +11,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { ITEMS, ROOT, buildItems, checkItems, isolate, readRecipe, webpSize, writeItems } from '../../../pipeline/art/items.mjs';
 import { mine } from '../../../pipeline/art/pack.mjs';
 import { ASKED, HOLD_FIELD, holdsOf } from '../../../src/app/doorways/picture-memory.mjs';
+import { artSize } from '../../../src/ui/art-size';
 
 /**
  * The time limit of every test of this file, a named number of its own (the lead's rule of
@@ -277,6 +278,20 @@ describe('the item icons: the files of public/assets/items/', () => {
   }, SLOW_MS);
 });
 
+/** A share of a device px: the room for a sum's rounding, no size of the game. */
+const EPS_PX = 1e-6;
+/** The layouts whose boxes may be larger than a scaled-down file, RULED by the lead on Dec 6, 2026, 2:17 AM MT: the chest's burst. */
+const RULED_LARGER = /^chest\/chest_burst_/;
+/**
+ * The asks of an item whose file is its whole cut (nothing was scaled down) and whose box is larger than it:
+ * drawn at the file's own size in the middle of the box by the lead's rule (told to him on Dec 6, 2026, 2:22 AM MT).
+ */
+const WHOLE_CUT_LARGER: readonly { id: string; layout: RegExp }[] = [
+  { id: 'fireball', layout: /^fusion\/fusion_m[12]_(ipad|sideways_phone)(_t\d+)?\.json$/ },
+  { id: 'pyre_nova', layout: /^buy_confirm\/found_weapon_over_loadout_upright_phone_t150\.json$/ },
+  { id: 'rune_stones', layout: /^buy_confirm\/found_weapon_over_loadout_upright_phone_t150\.json$/ },
+];
+
 describe('the item icons: what the screens ask', () => {
   type Element = { box?: number[]; picture?: string; fit?: string; [k: string]: unknown };
   const rules = JSON.parse(readFileSync(join(ROOT, 'src/data/ui/rules.json'), 'utf8')) as { shapes: Record<string, { px_per_pt: number }> };
@@ -308,26 +323,79 @@ describe('the item icons: what the screens ask', () => {
     expect([...ids].filter((id) => !mineOnly.some((a) => a.id === id))).toEqual([]);
   });
 
-  /** Each ask that draws an item larger than its file though the file was scaled down; `shrink` makes the files smaller for the control. */
-  const tooLarge = (shrink: number): string[] => {
-    const over: string[] = [];
-    for (const a of mineOnly) {
+  // THE RULE OF THE DRAWING (the lead's ruling of Dec 6, 2026, 2:17 AM MT, on the red the chest's burst made of
+  // this test: three rising items in boxes of 149 pt, 447 px on the upright phone, from files of 432 px): "never
+  // drawn larger than its file; where a carried layout's box is larger, the picture stands at its file's size
+  // in the middle of its box". `max.px` is not raised and no item is made again (the picture room). So this
+  // test reads the DRAWN size, the drawer's own sum `artSize` (src/ui/art-size.ts, the one sum `art()` of
+  // src/ui/paint.ts lays a picture by), and not the layout's box: it stays the guard of "never up" and is
+  // green by the cap, never by a larger file.
+  /** Each ask as the drawer lays it: the box in device px, the file, and the size `artSize` gives; `shrink` makes the files smaller for the control. */
+  const drawn = (shrink: number, size: typeof artSize = artSize): { a: (typeof mineOnly)[number]; box: { width: number; height: number }; file: { width: number; height: number }; is: { width: number; height: number } }[] =>
+    mineOnly.map((a) => {
       const s = pack.sheets.find((x) => x.file === `${a.id}.webp`)!;
-      const px = rules.shapes[a.shape]?.px_per_pt;
-      if (px === undefined || a.fit !== 'contain') { over.push(`${a.file}: ${a.id} on the shape ${JSON.stringify(a.shape)} with the fit ${JSON.stringify(a.fit)} is not read by this test`); continue; }
-      const k = Math.min(a.w / (s.width / shrink), a.h / (s.height / shrink)) * px;
-      const item = recipe.items.find((i) => i.id === a.id)!;
-      const scaledDown = item.box === null || Math.max(item.box[2], item.box[3]) > recipe.max.px;
-      if (k > 1 && (scaledDown || shrink > 1)) over.push(`${a.file}: ${a.id} is drawn ${(k * Math.max(s.width, s.height) / shrink).toFixed(1)} px long from a file of ${Math.max(s.width, s.height) / shrink} px that was scaled down`);
-    }
-    return over;
-  };
+      const px = rules.shapes[a.shape]?.px_per_pt ?? Number.NaN;
+      const box = { width: a.w * px, height: a.h * px };
+      const file = { width: s.width / shrink, height: s.height / shrink };
+      return { a, box, file, is: size(box, file) };
+    });
+  /** Each ask the drawer would lay larger than its file. */
+  const tooLarge = (shrink: number, size: typeof artSize = artSize): string[] =>
+    drawn(shrink, size).filter((d) => !(d.is.width <= d.file.width + EPS_PX && d.is.height <= d.file.height + EPS_PX))
+      .map((d) => `${d.a.file}: ${d.a.id} is drawn ${Math.max(d.is.width, d.is.height).toFixed(1)} px long from a file of ${Math.max(d.file.width, d.file.height)} px`);
 
-  it('draws no item larger than its file, on any window (a file as large as its cut is all there is)', () => {
+  it('reads every ask: each is on a shape of the rules and lies whole in its box (`contain`)', () => {
+    expect(mineOnly.filter((a) => rules.shapes[a.shape]?.px_per_pt === undefined || a.fit !== 'contain').map((a) => `${a.file}: ${a.id} on the shape ${JSON.stringify(a.shape)} with the fit ${JSON.stringify(a.fit)}`)).toEqual([]);
+  });
+
+  it('draws no item larger than its file, on any window, by the drawer\'s own sum', () => {
     expect(tooLarge(1)).toEqual([]);
   });
 
-  it('would say so were the files smaller (the red control: the same files at half the size)', () => {
-    expect(tooLarge(2).length).toBeGreaterThan(0);
+  it('lays each item whole in its box with its shape kept, and as large as the box and the file let it', () => {
+    for (const d of drawn(1)) {
+      const where = `${d.a.file}: ${d.a.id}`;
+      expect(d.is.width, where).toBeLessThanOrEqual(d.box.width + EPS_PX);
+      expect(d.is.height, where).toBeLessThanOrEqual(d.box.height + EPS_PX);
+      expect(d.is.width / d.is.height, where).toBeCloseTo(d.file.width / d.file.height, 6);
+      // it fills its box by one side, or stands at its file's own size
+      const fills = Math.abs(d.is.width - d.box.width) <= EPS_PX || Math.abs(d.is.height - d.box.height) <= EPS_PX;
+      const whole = Math.abs(d.is.width - d.file.width) <= EPS_PX && Math.abs(d.is.height - d.file.height) <= EPS_PX;
+      expect(fills || whole, where).toBe(true);
+    }
+  });
+
+  it('is the one sum the painter lays an item\'s picture by', () => {
+    const paint = readFileSync(join(ROOT, 'src/ui/paint.ts'), 'utf8');
+    expect(paint).toMatch(/import \{[^}]*\bartSize\b[^}]*\} from '\.\/art-size'/);
+    const from = paint.indexOf('private art(');
+    expect(from).toBeGreaterThan(0);
+    const body = paint.slice(from, paint.indexOf('\n  }\n', from));
+    expect(body).toContain('artSize(');
+    // no sum of its own: the painter divides no side of the box by a side of the file
+    expect(body).not.toMatch(/\/\s*texture\.(width|height)/);
+  });
+
+  it('would say so were there no cap (the red control: the box\'s share of the file alone, the files at half the size)', () => {
+    const uncapped: typeof artSize = (box, file) => {
+      const k = Math.min(box.width / file.width, box.height / file.height);
+      return { width: file.width * k, height: file.height * k };
+    };
+    expect(tooLarge(2, uncapped).length).toBeGreaterThan(0);
+    expect(tooLarge(2)).toEqual([]);
+  });
+
+  it('names every box that is larger than its file: the chest\'s burst and the fourteen whose file is its whole cut (a new one is the lead\'s to rule)', () => {
+    const larger = drawn(1).filter((d) => Math.min(d.box.width / d.file.width, d.box.height / d.file.height) > 1 + EPS_PX);
+    const scaledDown = (id: string): boolean => {
+      const item = recipe.items.find((i) => i.id === id)!;
+      return item.box === null || Math.max(item.box[2], item.box[3]) > recipe.max.px;
+    };
+    // a file that was scaled down holds fewer pixels than its cut: the chest's burst alone asks more of one
+    expect(larger.filter((d) => scaledDown(d.a.id) && !RULED_LARGER.test(d.a.file)).map((d) => `${d.a.file}: ${d.a.id}`)).toEqual([]);
+    // a file that is its whole cut is all there is: the layouts that ask more of one, MEASURED on Dec 6, 2026
+    const whole = larger.filter((d) => !scaledDown(d.a.id));
+    expect(whole.filter((d) => !WHOLE_CUT_LARGER.some((w) => w.id === d.a.id && w.layout.test(d.a.file))).map((d) => `${d.a.file}: ${d.a.id}`)).toEqual([]);
+    for (const w of WHOLE_CUT_LARGER) expect(whole.some((d) => w.id === d.a.id && w.layout.test(d.a.file)), `${w.id}: the row is stale`).toBe(true);
   });
 });
