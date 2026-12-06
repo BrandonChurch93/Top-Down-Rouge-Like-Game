@@ -3,7 +3,7 @@
 // chest's gold, and Redraw with the line that says why it is dim. What a file of the chest borrows from another
 // (Redraw on a chest of five, the note) is laid before the binder runs, by src/ui/chest-extras.ts. See src/ui/bind.ts for a binder's shape. Everything is read from the open ChestOverlay and the
 // build as it stands: nothing of a chest takes effect before Collect (exact-rules D5).
-import { relics, settingNumber, settings } from '../../data/index';
+import { pickNumber, relics, settingNumber, settings } from '../../data/index';
 import rules from '../../data/ui/rules.json';
 import { isRankTarget } from '../../sim/cards/hand';
 import type { ChestOverlay, DataId, State } from '../../sim/contract/index';
@@ -14,6 +14,7 @@ import type { Line } from '../card-lines';
 import type { RunUi } from '../flow';
 import { standInPart } from '../compose';
 import { ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
+import { tallnessOf } from '../item-shapes';
 import { COMMITTED } from '../kit-register';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { lineCount, wordWidth } from '../own-words';
@@ -928,6 +929,106 @@ function halfHidden(elements: LayoutElement[], chest: LayoutElement): boolean {
   return under * HALF > wide * high + HAIR;
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// THE PICTURE'S FIELD (the lead's row of Dec 6, 2026, 1:04 PM MT): "the tile (the element item picture tile of
+// src/ui/layouts/chest/*.json, a flat fill today [...]) is drawn as the part well.art.field of the kit (nine
+// slices [...]); [...] in the binder chest.ts [...], where the item is known: a WEAPON whose picture is more than
+// a named measure as high as wide is laid on its side in the broad tile; NO relic is ever turned (the Reliquary
+// and the Hourglass stand). [...] no size of the card changes, no chest moves".
+
+/** The kit's name of the picture's field as nine slices (public/assets/ui/kit/register.json, KIT 24). */
+export const FIELD_PART = 'well.art.field';
+/**
+ * How thick the field's band is drawn, to the line the file gives its field (the kit's register, the row of
+ * `well.art.field`: "`slice_pt` 6 is a PICK: the top slice [...] drawn 6 units high draws the rim [...] about 2
+ * units thick, the line by code of the wide window's tile at the plain size of the words"; "the rim as thick as
+ * the layout's line", the lead's word of Dec 4, 2026, 7:47 AM MT, there). The kit's measure of its own picture,
+ * no number of the game; tests/ui/binders/chest-tile.test.ts holds it to the register's row and that tile.
+ */
+const BAND_OF_A_LINE = 3; // eslint-disable-line @typescript-eslint/no-magic-numbers
+/** The data's pick: a weapon whose picture is MORE than this as high as wide is laid on its side. */
+const ON_SIDE = 'chest_reward_weapon_laid_on_side_ratio_min';
+/** A quarter of a whole turn, in the layouts' degrees clockwise (src/ui/layouts.ts `rotate`), and the half turn in radians' terms: geometry, no number of the game. */
+const QUARTER_TURN = 90; // eslint-disable-line @typescript-eslint/no-magic-numbers
+const HALF_TURN = QUARTER_TURN + QUARTER_TURN;
+
+/** The way from a list down to an element: every element that holds it, the outermost first, and itself last. */
+function wayTo(list: readonly LayoutElement[], to: LayoutElement): LayoutElement[] | null {
+  for (const el of list) {
+    if (el === to) return [el];
+    const under = wayTo(kids(el), to);
+    if (under !== null) return [el, ...under];
+  }
+  return null;
+}
+
+/**
+ * The fields of the shown cards, after the cards are laid: each drawn as the kit's part, and the picture of a
+ * tall weapon laid on its side in a broad one.
+ *   THE PART. A field is the element that holds a row's picture and is drawn by code in the file (a fill and a
+ * line of its own, the files' STAND-IN of well.art): it names the part, its band as thick as its own line asks,
+ * and gives up its fill and its line. Its box is not touched. A tree whose kit holds no such part keeps the
+ * file's field.
+ *   THE TURN. A reward that is no relic, whose picture's file is more than the data's measure as high as wide,
+ * in a room broader than high: the picture is given the box of its own shape lying (as long as the room lets it,
+ * in the room's middle), turned back upright, and a quarter turn clockwise, so that the painter, who turns a
+ * picture about the middle of its box, draws it lying in the room.
+ * PICK (the row says "laid on its side" and names no way): clockwise, the top of the picture to the right (the
+ * Longbow's string then lies under its stave, as a bow rests on a table; looked at both ways on the picture).
+ * PICK (the row says "a WEAPON" and "NO relic"; an evolved form and a fusion are weapons' pictures): every
+ * reward that is no relic.
+ * PICK (the row says "the broad tile"): a room broader than high; in a square or an upright room (the phones'
+ * small tiles) a tall picture stands as it does today.
+ *   A CARD OF THE FAN (the peak's cards are turned about their own middles, and the composer tells an item one
+ * turn, the innermost: src/ui/compose.ts `tellTurn`): the picture takes the card's turn onto its own, and its
+ * box is moved to where the card's turn carries its middle, so it lies in its field as the field is drawn.
+ *   NOT BUILT, each said in the hand-in: in a window that cuts (a page's cards that scroll) the picture stands,
+ * since the composer cuts a turned item by its upright box (src/ui/compose.ts `sight`), which is not the room it
+ * is drawn in; under more than one turned holder (no carried file has one) it stands too.
+ */
+function layFields(elements: readonly LayoutElement[], rows: readonly LayoutElement[], rewards: readonly Reward[]): void {
+  const kit = COMMITTED.parts[FIELD_PART] !== undefined;
+  rows.forEach((row, i) => {
+    const reward = rewards[i];
+    if (reward === undefined || row.hidden === true) return;
+    const art = find(kids(row), (k) => k.picture !== undefined);
+    const way = art === null ? null : wayTo(elements, art);
+    if (art === null || way === null) return;
+    const field = way[way.length - 1 - 1];
+    if (field === undefined || field === row || !way.includes(row) || field.part !== undefined || field.fill === undefined || field.stroke_w === undefined) return;
+    if (kit) {
+      field.part = FIELD_PART;
+      field.slice_pt = field.stroke_w * BAND_OF_A_LINE;
+      delete field.fill;
+      delete field.stroke;
+      delete field.stroke_w;
+      delete (field as { note?: string }).note;
+    }
+    const tall = tallnessOf(reward.item);
+    if (tall === null || !(tall > pickNumber(ON_SIDE)) || (relics.items as Record<string, unknown>)[reward.item] !== undefined) return;
+    const [x, y, w, h] = boxOf(art) as [number, number, number, number];
+    if (!(w > h + HAIR)) return;
+    const above = way.slice(0, -1);
+    const turned = above.filter((el) => el.rotate !== undefined && Math.abs(el.rotate) > HAIR);
+    if (above.some(isPane) || turned.length > 1) return;
+    // Lying, the picture is as long as the room lets it and as high as its shape then asks; its box is that shape upright, about the room's middle.
+    const long = Math.min(w, h * tall);
+    const high = long / tall;
+    art.box = [x + (w - high) / HALF, y + (h - long) / HALF, high, long];
+    art.rotate = QUARTER_TURN;
+    const holder = turned[0];
+    if (holder === undefined) return;
+    // From the holder's middle to the picture's, in the holder's own units: the boxes between them are each laid from the corner of the one above.
+    const between = above.slice(above.indexOf(holder) + 1);
+    const from = [x + w / HALF - boxOf(holder)[W]! / HALF, y + h / HALF - boxOf(holder)[H]! / HALF] as [number, number];
+    for (const el of between) { from[X] += boxOf(el)[X]!; from[Y] += boxOf(el)[Y]!; }
+    const by = (holder.rotate! * Math.PI) / HALF_TURN;
+    const carried = [from[X] * Math.cos(by) - from[Y] * Math.sin(by), from[X] * Math.sin(by) + from[Y] * Math.cos(by)];
+    art.box = [art.box[X]! + carried[X]! - from[X], art.box[Y]! + carried[Y]! - from[Y], high, long];
+    art.rotate = QUARTER_TURN + holder.rotate!;
+  });
+}
+
 /**
  * THE PEAK'S CARDS STAND CLEAR OF THE CHEST (the lead's row (3) of Dec 6, 2026, 8:38 and 8:45 AM MT: "the peak's
  * cards lifted together clear of the chest, no card out of its window, no word smaller", built in the binder:
@@ -1118,5 +1219,7 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   // moment"): the file is the lid's (chest_open), and its Skip is not shown where the app names the calm part.
   // The part is the app's word beside its count (`chestShow.part`, as src/ui/flow.ts names it on the cards and chests' wiring).
   if ((show as (ShowAt & { part?: ShowPart }) | null)?.part === CALM_PART) for (const el of byKey(elements, KEY_SKIP)) el.hidden = true;
+  // The pictures' fields, last: the cards stand where they stay.
+  layFields(elements, rows, rewards);
   return stand;
 }
