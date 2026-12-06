@@ -4,6 +4,84 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 72: A BOLT OF SEVERAL PIECES PAINTED AS ONE LINE, EACH PIECE ITS SHARE, BEHIND A LEVER THAT IS OFF; A SHEET FOR THE LEAD'S LOOK (Dec 6, 2026; written 2:20 PM MT, clock read)
+
+Branch `agent/world-marks-bolt-one`, on MARKS 69 a9b6bdc1c318f1de2c4740cd1acd23741a8ddc1d (the lords' join that
+holds the scene's d297c198 and the contract's e3661a3b). No round: a sheet for the lead's look, nothing wired.
+The row was named by me in MARKS 71's mail and the lead said YES at 2:14 PM. NOT IN THIS FILE: MARKS 70 lives
+on `agent/world-marks-front` 9ec10e37 and MARKS 71 on `agent/world-marks-stripe` e4581aa6 (their sections are
+in the report of those branches).
+
+- RED FIRST: 2add3077f9196e637cdb5e9e209a75553a6cd611, MEASURED 2:04:36 to 2:04:50 PM with limits.test.ts:
+  6 failed, 6 passed of the file's 12; tsc 0. THE CURE: 83180d25858e6dfbf38c7ae43c52b3fda86bfd7f, 12 of 12.
+  ONE EDIT OF THE RED'S TEST AT THE CURE, said in the file: the outline's test asks the tell's first frame
+  (at half the tell the middle piece's own head line lay under six of the places asked on the first piece's
+  round end, a dark part that is no edge). Run again on the painter of before the cure, 2:06:47 PM: red there
+  too ("expected 2 to be 1").
+- WHAT IT HOLDS
+  - src/world/marks/bolt-one.ts (new), `boltShare`: a round-ended lane's tell that carries the scene's
+    `boltPath` finds its own place in the list by its two ends and is cut straight at each joint on the line
+    through the joint that halves the bend (hole.ts, lessOf). Two pieces of one breadth are each other's
+    picture in that line, so together the shares are the capsules as one shape. It never throws.
+  - numbers.ts, `BOLT_ONE`: `word` 'one', `inGame` false (THE LEVER), `meetL` (a painter's tolerance).
+  - paint.ts: `oneOf` adds the cuts to the mark's (dangerOf) and to the pale line's above the bodies (lineOf);
+    `laneCard` holds the name `boltLine.one` round-ended, as the Bolt line it is.
+  - tests/world/marks/bolt-one.test.ts (12): the lever (under the plain word a piece with its list is painted
+    as with none, part for part); the wash once on every place of the three pieces' union and nowhere bare;
+    ONE dark outline; the pale line item on the one outline alone; the front each piece's own inside its
+    share; the strike as with no list; a list that is no list, or that the piece does not stand on: no throw
+    and painted as with none; a bend too sharp; a square-ended piece; the cost bounded.
+  - dev: bolt-lay.ts (three capsules by hand, the breadth card M1's by name, the tell `marksman.fan.tell_s`
+    by name; each piece goes live later along the line), bolt-hand.ts (hands the name and the list),
+    bolt-still.mjs, bolt-sheet.py; pack-state.ts and pack.ts know the lay `bolt`.
+- WHAT I SAID AND CANNOT BUILD AS SAID: my word to the scene builder of 1:40 PM (pieces grouped by the
+  list's identity, "a missing piece shortens from the mouth's side") cannot be built: a painter "keeps no
+  memory between askings and reads nothing but its item and its sink" (src/contracts/world.ts, WorldPainter).
+  So each piece lays its share by geometry alone. Corrected to him at 2:02 PM.
+- PICKS (each mine; the file and line of what they rest on)
+  1. JOIN ALWAYS in the tell: the scene builder's facts of 2:01 PM (STATED by him, model.ts l.4536 to 4547 of
+     his head): a listed piece's share is under 1 on every picture; its neighbour toward the tip always
+     stands; only its neighbour toward the mouth can be gone.
+  2. The lever off, the name by hand: the lead's rule of Dec 5, 3:56 AM ("I look before one is wired").
+  3. Round-ended pieces only: the Baron's wakes (src/sim/boss/lords/baron.ts l.243) are boxes and painted as
+     today.
+  4. A bend is parted only where each of the two pieces, times the cosine of half the bend, is no shorter than
+     the painted half breadth (the card's r and mark_paint_outset_L); else both pieces whole, as today.
+- MEASURED, each alone, niced, nothing beside it on my machine, on the tree of this hand-in:
+  - tsc 0 (2:16:38 to 2:16:49 PM).
+  - the list, 2:16:49 to 2:18:58 PM: 158 files, 2,739 passed, 1 failed, 0 skipped. THE RED IS NOT OF MY
+    FOLDERS and stands on a9b6bdc1 without my lines (my diff from it touches no file it reads):
+    tests/sim/contract/writers-named.test.ts, "a word with no writer yet has none: no file of the rules
+    outside the contract holds the text in its code": "src/sim/contract/types.ts l.1126:
+    src/sim/boss/lords/sovereign.ts holds `kind: 'sweep.beam'`". It is the contract's sentence against the
+    lords' F1 on their join. Whether MARKS 69's mail named it I cannot show from this tree's report: UNKNOWN.
+  - the stills, 2:13:49 to 2:14:19 PM: 28, each `one` still "3 handed" (2 with the first piece flown), each
+    `today` still 0; the sheets PROVED every two pictures differ (rows.py) before they were written.
+  - free space 16,911 MB.
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM); the build; a real GPU (UNKNOWN: SwiftShader).
+- STATED (my eye on the four sheets, whole and the joints three times larger): the wash lies once and the
+  outline is one, round on the outer side of a bend and a corner on the inner.
+- WHAT A FRESH EYE FAULTS (kit/FAULTS.md)
+  1. One thing reads as another / visible edge: THREE fills, each from its own piece's start, each with its
+     own head line; the edge of a fill runs along the cut, and a head line ends in the body at the cut with a
+     bare wedge beyond it. Each piece carries its own share and no piece knows another's.
+  2. Empty or unfinished area: with the first piece flown the next piece ends FLAT at the cut with no
+     outline. The scene builder says the bolt's own body lies on that joint then (STATED; this page does not
+     draw it).
+  3. The Bolt's track by name (`boltLine.track`) is not joined: one name at a time.
+- REQUESTS for kit/REQUESTS.md, each one line, each with my pick
+  - R-BOLT-1 (the scene's or the contract's): on every piece of a bolt, the share of the FIRST piece's tell
+    that is run (1 once it is flown). MY PICK: ONE fill along the whole line by that share, one head line; the
+    pieces that still stand are then full and no edge of a fill lies on a cut.
+  - R-BOLT-2 (the same seat): on every piece, how many of the list's first places are flown. MY PICK: the
+    end toward the mouth is then closed round with its outline, as a capsule's.
+- NOT DONE: the one fill and the closed end (they wait the two words); the track by name joined; square-ended
+  pieces; T-joins; the closing wedge with an open hole; the row with `over` in dev/screens.json; the rules-ride
+  sheet for V1/V5.
+- Proofs, `assets-src/marks/proof/` (git add --sparse):
+  `Dusk Knight - bolt of three pieces as one line {palest|darkest} floor {computer - 1636x2452|upright phone - 1636x3646}.png`.
+- Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3. Working minutes at the writing: 4,850.
+
 ## MARKS 68: THE PRINT OF A BEAM'S FAN (sweep.beam), OVER THE CONTRACT'S 6b6c6664, FOR T54 (Dec 6, 2026; written 12:42 PM MT, clock read)
 
 Branch `agent/world-marks-vane`. Under it: MARKS 67 53f92b12b37a737718528bb884295e61abe4da33 and the
