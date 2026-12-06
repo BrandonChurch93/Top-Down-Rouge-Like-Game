@@ -39,6 +39,12 @@ TIMES = 2
 # A count of pixels of the made files, no number of the game: both bodies are scaled down to this width, well
 # above what the sharpest window draws (pipeline/art/pack.mjs scales it down once more, to that window).
 BODY_PX = 360
+# THE WORD OF THE CLOSER CUT (the lead's ruling of Dec 6, 2026, 2:03 AM MT, as the sheets builder mailed it at
+# 3:32 AM: land 1's props take the word; the floor and the walls do not): part.json's size names the start of the
+# view, and the packer cuts the part at min(px / sizeL, the pack's px to one L * upTo / that setting's value). The
+# made files hold BODY_PX for two radii, which is more than that asks: no picture is scaled up. The pack is the
+# sheets builder's alone.
+CLOSER = 'field_zoom_start'
 PX_PER_L = BODY_PX / (TIMES * SETTINGS[SETTING]['value'])
 # The body is the solid paint: alpha at or above this of 255. A painted shadow is see-through and lies under it.
 SOLID = 250
@@ -398,7 +404,7 @@ def build():
     part = {
         'part': 'props-la1',
         'pack': 'la1',
-        'size': {'px': BODY_PX, 'setting': SETTING, 'times': TIMES},
+        'size': {'px': BODY_PX, 'setting': SETTING, 'times': TIMES, 'closer': CLOSER},
         'anchor': 'centre',
         'stand': STAND,
         'frames': frames,

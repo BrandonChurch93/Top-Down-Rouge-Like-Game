@@ -74,6 +74,13 @@ import { laneTold } from '../../../sim/boss/role';
 import { COIN, coinAt, coinDropTicks, coinLifeTicks, coinStray, flickLeg, legAt, legPieceOf } from './strays';
 import type { LegLook } from './strays';
 import { greatBurst, greatBurstLife } from './great';
+import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
+import { STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone } from '../stones';
+import { pyreRing } from '../pyre';
+import { FIREBALL_PART_SETTING } from '../open';
+import type { PyreWords } from './pyre';
+import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
+import { planWord } from '../../../sim/weapons/plan_words';
 import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
 import { KEG_PUFFS } from '../kegs';
 import type { GreatLook } from './great';
@@ -268,6 +275,10 @@ function layGamePennant(item: WorldItem, sink: WorldSink): void {
 /** The ids of the bodies shown to the scene as frozen (`iceHere`), for a still alone; none in a ride. */
 let iced: number[] = [];
 const FROZEN_LOOK = 'frozen';
+/** Where the page lays its stand-in Rune Stones, in L from the knight (the key `stones1t20`): two close as the two of one throw, one below him, one above. */
+/** The strength of the round disc a sheet sets beside the plan's shadow (assets-src/fx-stone/sheet_take.py, RIM_FILL: what the lead looked at). */
+const STONE_ROUND_DISC = 0.2;
+const STONE_PLACES: readonly (readonly [number, number])[] = [[1.5, -0.55], [1.95, 0.1], [-1.35, 0.9], [0.35, -1.6]];
 /** The lines of the bodies' painters the page has laid its pennant behind, so that none is wrapped twice. */
 const pennantLines = new Set<string>();
 /** `groundShownAs`: the strength the page shows the ground looks' one layer at in place of the scene's own (view.ts, GROUND_LAYER); null: the scene's own. */
@@ -327,6 +338,15 @@ let kegged: Kegged | null = null;
  * flown). The scene hands no such item before its T49: the page builds it from the same facts, STATED on the sheet.
  */
 let kegsBy: 'draft' | 'game' = 'draft';
+/** The picks of the Pyre Nova's draft (dev/pyre.ts) the page's painters read, and the naming of its painter (`pyreAs`; a word of `flashHere`). */
+let pyreWords: PyreWords = PYRE_WORDS;
+function pyreBy(by: 'band' | 'embers' | 'rule' | 'built'): void {
+  // `built`: the game's own painter (src/world/effects/pyre.ts), named as index.ts names it
+  if (by === 'built') { register('shape', PYRE_LOOK, ANY, pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING))); return; }
+  if (by === 'band') register('shape', PYRE_LOOK, ANY, pyreBand(frameInfo, effects, () => pyreWords, trailBandL(), settingNumber(FIREBALL_PART_SETTING)));
+  else if (by === 'embers') register('shape', PYRE_LOOK, ANY, pyreEmbers(frameInfo, effects, () => pyreWords));
+  else unregister('shape', PYRE_LOOK, ANY);
+}
 const GAME_FLASH_BY = GAME_KEG_FLASH.by;
 const GAME_FLASH_REDUCED = GAME_KEG_FLASH.reduced;
 type KegItemOfScene = { id: number; x: number; y: number; x2: number; y2: number; size: number; angle: number; t: number; flown: number };
@@ -686,10 +706,10 @@ const effectsDev = {
    * and leave); absent: this window's own. One run shown in several windows is played in one field, as the
    * capture's `npm run view` shows one replay in the four windows; the drawing is this window's.
    */
-  startRun(rowName: string, seed: number, fieldAspect?: number, at?: { land: number; level: number }): { w: number; h: number } {
+  startRun(rowName: string, seed: number, fieldAspect?: number, at?: { land: number; level: number }, fieldZoomStart?: number): { w: number; h: number } {
     if (!(CAP_ROW_NAMES as readonly string[]).includes(rowName)) throw new Error(`There is no cap row "${rowName}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
     // `at`: another level than the first ride's, with the test's switch `keptAlive` (the contract's, types.ts: a hit lands and is counted, the health never falls under 1), so that the page's own rider reaches the level's later bodies: said in the facts of every still of it
-    run = createSim({ ...firstRideStart(), ...(at ? { level: levelId(at), keptAlive: true } : {}), view: viewOf(fieldAspect ?? width / height) }, seed, rowName as CapRowName, buildModules());
+    run = createSim({ ...firstRideStart(), ...(at ? { level: levelId(at), keptAlive: true } : {}), ...(fieldZoomStart ? { fieldZoomStart } : {}), view: viewOf(fieldAspect ?? width / height) }, seed, rowName as CapRowName, buildModules());
     replayInputs = null;
     scene.reset();
     seen = [];
@@ -1029,6 +1049,9 @@ const effectsDev = {
   pennantsCured(words: Partial<PennantWords> | null): PennantWords {
     const all = { ...PENNANT_WORDS, ...(words ?? {}) } as PennantWords;
     curedPennant = words ? pennantWith(all, pennantFacts()) : null;
+    // The ride's OWN pennants (the scene's items of the kind `status` and the look `rallied`, where a Rally stands at the still's tick) go under the
+    // same words: a cure's still shows no pennant of the game's beside the cure's. null lays the game's painter again, as index.ts names it.
+    register(STATUS_KIND as WorldKind, RALLIED_LOOK, ANY, curedPennant ?? gamePennant);
     return all;
   },
   /** Who paints the pennants of `pennantsHere` from now on: the sheet's painter or the game's (see `pennantsBy`). */
@@ -1121,9 +1144,44 @@ const effectsDev = {
     const now = st.clock.tick;
     const at = st.rider.pos;
     const near = [...st.enemies].filter((e) => (e as unknown as { hp: number }).hp > 0).sort((a, b) => Math.hypot(a.pos.x - at.x, a.pos.y - at.y) - Math.hypot(b.pos.x - at.x, b.pos.y - at.y))[0]?.pos ?? { x: at.x + 1, y: at.y };
-    const laid: { what: string; weapon: string; shape: unknown }[] = [];
-    const lay = (what: string, weapon: string, shape: unknown): void => { laid.push({ what, weapon, shape }); };
+    const laid: { what: string; weapon: string; shape: unknown; life?: { from: number; until: number }; form?: string }[] = [];
+    const lay = (what: string, weapon: string, shape: unknown, life?: { from: number; until: number }, form?: string): void => { laid.push({ what, weapon, shape, ...(life ? { life } : {}), ...(form ? { form } : {}) }); };
     for (const what of whats) {
+      // THE PYRE NOVA'S RING (dev/pyre.ts, a draft): `pyre1g20` the ring of the first rank on tick 20 of its growth, `pyreEg32` the evolved row's rings on tick 32 of the
+      // first's growth (the second starts `w_pyre_second_ring_after_s` after it), as the rules lay them (src/sim/weapons/pyre_nova.ts: bandAt, the life of the growth),
+      // the last radius the row's own with no Area, under the weapon's cap; the page's switch `pyreAs` names the painter
+      // a word's last letter names another painter for it: `pyre1g20e` the embers, `pyre1g20r` none (the rule's ring as the game showed it before the build),
+      // `pyre1g20b` THE BUILT ONE (src/world/effects/pyre.ts)
+      const pyre = /^pyre([1-9E])g(\d+)([erb]?)$/.exec(what);
+      if (pyre) {
+        pyreBy(pyre[3] === 'e' ? 'embers' : pyre[3] === 'r' ? 'rule' : pyre[3] === 'b' ? 'built' : 'band');
+        const evolved = pyre[1] === 'E';
+        const radius = evolved ? settingNumber('w_pyre_radius_L_evolved') : settingNumbers('w_pyre_radius_L')[Number(pyre[1]) - 1] ?? 0;
+        const last = Math.min(radius, settingNumber('w_pyre_radius_cap_L'));
+        const span = ticksOf(settingNumber('w_pyre_hit_s'));
+        const rings = evolved ? settingNumber('w_pyre_rings_evolved') : 1;
+        for (let no = 0; no < rings; no++) {
+          const into = Number(pyre[2]) - ticksOf(no * planWord('w_pyre_second_ring_after_s'));
+          if (into < 0 || into >= span) continue;
+          const { inner, outer } = pyreBandAt(last, into, span);
+          lay(what, PYRE_LOOK, { kind: 'ring', x: at.x, y: at.y, rInner: inner, rOuter: outer }, { from: now - into, until: now - into + span - 1 }, evolved ? 'evolved' : 'base');
+        }
+      }
+      // THE RUNE STONES' STONES (../stones.ts, the game's painter): `stones1t20` four stones about the knight as the rules lay one in flight (src/sim/weapons/rune_stones.ts
+      // l.250: a circle of the hit radius), each 20 ticks and a few more into its life, with no Area; `stonesCt20` the same with Area at its cap (`area_mult_cap`).
+      // Two stand close as the two of one throw do. PLACES OF THE PAGE, not of a ride: no ride of the page's rider reaches the weapon's card.
+      const stones = /^stones([1C])t(\d+)(o?)$/.exec(what);
+      if (stones) {
+        // a last `o`: the same stones over A ROUND DISC of the hit circle at the second sheet's strength (the lead's words of 3:02 AM MT, withdrawn at 3:04 AM for the
+        // plan's law), for the sheet that sets the two side by side; with no `o` the game's own painter stands as index.ts names it
+        if (stones[3] === 'o') register('shape', STONE_LOOK, ANY, runeStone(frameInfo, settingNumber(STONE_PART_SETTING), ticksOf(1), () => ({ ...planShadow(), tall: planShadow().wide, strength: STONE_ROUND_DISC })));
+        const r = settingNumber(STONE_PART_SETTING) * (stones[1] === 'C' ? settingNumber('area_mult_cap') : 1);
+        const span = ticksOf(settingNumber('w_runestones_life_s'));
+        STONE_PLACES.forEach(([dx, dy], i) => {
+          const into = Number(stones[2]) + i * STONE_PLACES.length;
+          lay(what, STONE_LOOK, { kind: 'circle', x: at.x + dx, y: at.y + dy, r }, { from: now - into, until: now - into + span - 1 });
+        });
+      }
       if (what === 'storm') lay(what, 'mutation_storm', { kind: 'circle', x: at.x, y: at.y, r: settingNumbers('mutation_storm_static_charge')[2] ?? 0 });
       if (what === 'holy') {
         const [, reach, wide] = settingNumbers('mutation_holy_wings_of_light');
@@ -1151,13 +1209,14 @@ const effectsDev = {
       if (what === 'curse') lay(what, 'blight_curse', { kind: 'capsule', x0: at.x, y0: at.y, x1: near.x, y1: near.y, r: 0 });
       if (what === 'return') lay(what, 'blight_curse', { kind: 'capsule', x0: near.x, y0: near.y, x1: near.x, y1: near.y, r: 0 });
     }
-    const shapes = laid.map((l, i) => ({ id: Number.MAX_SAFE_INTEGER - 1 - i, slot: l.weapon.startsWith('mutation_') ? -1 : 0, weapon: l.weapon, form: 'base', from: now, until: now, phase: 'live', shape: l.shape }));
+    const shapes = laid.map((l, i) => ({ id: Number.MAX_SAFE_INTEGER - 1 - i, slot: l.weapon.startsWith('mutation_') ? -1 : 0, weapon: l.weapon, form: l.form ?? 'base', from: l.life?.from ?? now, until: l.life?.until ?? now, phase: 'live', shape: l.shape }));
     // a Censer laid here stands IN THE PLACE of the ride's own (its circle is taken out of the copy), so one circle of smoke is shown, at the row's radius
     // `censerNone`: the ride's own circle is taken out and none is laid: the still WITHOUT the smoke, against which a sheet's script measures where the smoke lies on the still with it
     const mine = laid.some((l) => l.weapon === 'censer') || whats.includes('censerNone');
     const kept = (st.shapes ?? []).filter((sh) => !(mine && (sh as unknown as { weapon: string }).weapon === 'censer'));
     scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, []);
-    stood = mine ? { tick: now, shapes: [...kept, ...shapes] } : null;
+    // the Pyre Nova's ring stands for the picture as the Censer's circle does: the scene reads the list of shapes anew at every draw
+    stood = mine || laid.some((l) => l.weapon === PYRE_LOOK || l.weapon === STONE_LOOK) ? { tick: now, shapes: [...kept, ...shapes] } : null;
     return laid;
   },
   /**
@@ -1564,6 +1623,15 @@ const effectsDev = {
   },
   /** By whose painters the stills of `kegsHere` and `kegsRide` are laid from the next call on: `draft` (dev/kegs.ts, sheets 1 to 4) or `game` (src/world/effects/kegs.ts, the painters `installEffects()` names). */
   kegsAs(by: 'draft' | 'game'): string { kegsBy = by === 'game' ? 'game' : 'draft'; return kegsBy; },
+  /**
+   * By whose painter the Pyre Nova's ring is laid from the next call on (dev/pyre.ts, drafts): `band` the fire trail's band in chords, `embers` the Fireball's ring of
+   * embers scaled, `rule` no painter named (as the game shows the ring today). `words`: picks of the look to try, over PYRE_WORDS.
+   */
+  pyreAs(by: 'band' | 'embers' | 'rule' | 'built', words: Partial<PyreWords> = {}): string {
+    pyreWords = { ...PYRE_WORDS, ...words };
+    pyreBy(by);
+    return by;
+  },
   /** A sheet's word: the blast's flash of the game's painter by other pieces for the stills of THIS page (kegs.ts, KEG_FLASH); '' sets the game's own again. The game's file is not touched. */
   kegFlashAs(by: string): string { GAME_KEG_FLASH.by = by === 'steel' || by === 'fire' ? by : GAME_FLASH_BY; return GAME_KEG_FLASH.by; },
   /** For a sheet alone: how the game's blast lays its flash under `flashing` reduced from the next still on: `over` (as it stood at 9af3c3ea) or `none`; anything else: the game's own (kegs.ts, KEG_FLASH.reduced). */

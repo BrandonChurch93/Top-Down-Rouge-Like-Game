@@ -1476,6 +1476,13 @@
         84
       ],
       "status": "not judged",
+      "face": [
+        85,
+        39,
+        85,
+        36
+      ],
+      "face_air": 0.25,
       "from": "assets-src/ui-kit/original/redraw/button.gold.normal.png",
       "asked_by": [
         "chest",
@@ -1626,6 +1633,13 @@
         61
       ],
       "status": "not judged",
+      "face": [
+        58,
+        14,
+        58,
+        19
+      ],
+      "face_air": 0.25,
       "from": "assets-src/ui-kit/original/redraw/button.iron.normal.png",
       "asked_by": [
         "victory",
@@ -1854,6 +1868,13 @@
         61
       ],
       "status": "not judged",
+      "face": [
+        58,
+        14,
+        58,
+        19
+      ],
+      "face_air": 0.25,
       "from": "assets-src/ui-kit/original/redraw/button.iron.normal.png",
       "copy_of": "button.iron",
       "asked_by": [
@@ -2817,6 +2838,18 @@
         41
       ],
       "status": "not judged",
+      "face": [
+        77,
+        34,
+        76,
+        35
+      ],
+      "band": [
+        77,
+        34,
+        1237,
+        171
+      ],
       "from": "assets-src/ui-kit/original/redraw/header.plate.plate.png",
       "asked_by": [
         "level_up",
@@ -5951,6 +5984,63 @@
       ],
       "hold": "run"
     },
+    "plate.boss_name.tall": {
+      "file": "kit/plate.boss_name.tall.png",
+      "size": [
+        1809,
+        195
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1809,
+        "h": 195
+      },
+      "kind": "plate",
+      "caps": [
+        75,
+        75
+      ],
+      "status": "not approved",
+      "bound": "KIT 53. THE TWO-LINE NAME PLATE OF A BOSS: a WORKING PICTURE, NOT APPROVED (the lead's rule of Dec 6, 2026, 1:50 AM MT, point 4: \"No ink on a border: a name too long for its plate goes to a smaller size down to the kit's least size or to a plate made for two lines, never over the rim\"; the seventh reader's row 4, on the upright phone the two-line names \"Dread / Hollow Sentinel\" and \"Giant Battering / Rammer\" stand 8 px over the plate's upper rim and 1 px over its lower; the kit builder's table of 2:04 AM MT, row (a), and the lead's word of 2:05 AM MT: \"KIT 53's TABLE STANDS\"). No tool's take and nothing generated, painted or stretched: the kept plate `plate.boss_name` (its `take` here, the kit's own picture under original/, which stays as it came) with 36 rows of its own laid in by assets-src/ui-kit/tall/make.py (`taller_moved`), 18 over its two studs and 18 under them, so that each stud stands with its whole shade at the middle of the taller height; every px is a px of the same column of the kept plate, and its caps are the kept plate's as the take has them (held by the make). No layout names it: the screens' painter lays it in the place of `plate.boss_name` where a boss's name takes two lines, at the one-line plate's own scale (its box as high as the one-line plate's box times this picture's height over `words.one_line`), so rim and studs are alike (pipeline/art/ui_kit.mjs `LAID_BY_CODE`). The room of its name stands in assets-src/ui-kit/tall/words.json.",
+      "take": "original/redraw/plate.boss_name.png",
+      "name_words": {
+        "lines": 2,
+        "name": [
+          96,
+          27,
+          97,
+          29
+        ],
+        "studs": [
+          [
+            35,
+            76,
+            40,
+            41
+          ],
+          [
+            1733,
+            76,
+            41,
+            41
+          ]
+        ],
+        "one_line": 159
+      },
+      "face": [
+        75,
+        25,
+        75,
+        28
+      ],
+      "from": "assets-src/ui-kit/original/redraw/plate.boss_name.png",
+      "asked_by": [],
+      "awaited_by": [
+        "hud"
+      ],
+      "hold": "run"
+    },
     "plate.lesson": {
       "file": "kit/plate.lesson.png",
       "size": [
@@ -6044,6 +6134,13 @@
         20
       ],
       "status": "not judged",
+      "face": [
+        13,
+        15,
+        36,
+        15
+      ],
+      "face_point": 18,
       "trimmed": {
         "from": [
           1017,
@@ -6962,6 +7059,12 @@
         80
       ],
       "status": "not judged",
+      "face": [
+        78,
+        18,
+        78,
+        19
+      ],
       "narrowed": {
         "from": [
           2078,
@@ -7033,6 +7136,12 @@
         102
       ],
       "status": "not judged",
+      "face": [
+        60,
+        15,
+        60,
+        15
+      ],
       "from": "assets-src/ui-kit/original/redraw/section.strip.gold.strip.png",
       "hold": "over"
     },
@@ -7060,6 +7169,12 @@
         80
       ],
       "status": "not judged",
+      "face": [
+        78,
+        18,
+        78,
+        19
+      ],
       "narrowed": {
         "from": [
           2078,
@@ -7324,6 +7439,13 @@
         54
       ],
       "status": "not judged",
+      "face": [
+        55,
+        27,
+        56,
+        29
+      ],
+      "face_air": 0.25,
       "trimmed": {
         "from": [
           671,
@@ -7398,6 +7520,13 @@
         58
       ],
       "status": "not judged",
+      "face": [
+        58,
+        28,
+        59,
+        29
+      ],
+      "face_air": 0.25,
       "trimmed": {
         "from": [
           677,
@@ -7449,6 +7578,13 @@
         54
       ],
       "status": "not judged",
+      "face": [
+        55,
+        27,
+        56,
+        29
+      ],
+      "face_air": 0.25,
       "trimmed": {
         "from": [
           671,
