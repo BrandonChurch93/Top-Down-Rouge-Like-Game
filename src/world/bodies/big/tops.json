@@ -976,13 +976,13 @@
   "body-la1-powder-badger": {
    "look": "enemy_la1_powder_badger",
    "form": "boss",
-   "frames": 90,
-   "topPx": 571,
-   "topFrame": "lob-tell-3",
-   "sidePx": 305,
-   "sideFrame": "edge-roll-strike-1",
-   "topL": 2.063184,
-   "sideL": 1.102051,
+   "frames": 118,
+   "topPx": 587,
+   "topFrame": "dreadentry-3",
+   "sidePx": 365,
+   "sideFrame": "edge-barrel-tell-3",
+   "topL": 2.120996,
+   "sideL": 1.318848,
    "keys": {
     "move-1": [[1.842773, 0.805762]],
     "move-2": [[1.86084, 0.805762]],
@@ -1028,9 +1028,23 @@
     "blast-4": [[1.868066, 0.722656]],
     "hunt-1": [[1.759668, 0.809375]],
     "hunt-2": [[1.756055, 0.802148]],
-    "hunt-3": [[1.756055, 0.820215]]
+    "hunt-3": [[1.756055, 0.820215]],
+    "dreadentry-1": [[2.099316, 0.794922]],
+    "dreadentry-2": [[2.117383, 0.773242], [2.10293, 0.780469]],
+    "dreadentry-3": [[2.120996, 0.823828]],
+    "dreadentry-4": [[2.077637, 0.69375]],
+    "barrel-tell-1": [[2.084863, 0.697363], [2.07041, 0.70459]],
+    "barrel-tell-2": [[1.423633, 1.221289], [1.412793, 1.228516]],
+    "barrel-tell-3": [[1.904199, 1.311621], [1.878906, 1.318848]],
+    "barrel-tell-4": [[1.947559, 1.17793], [1.904199, 1.185156]],
+    "barrel-turn-1": [[1.676563, 0.939453], [1.658496, 0.94668]],
+    "barrel-look-1": [[1.59707, 0.635938], [1.589844, 0.643164]],
+    "barrel-run-1": [[1.510352, 1.065918], [1.499512, 1.073145]],
+    "barrel-run-2": [[1.438086, 0.982813]],
+    "barrel-run-3": [[1.513965, 1.073145]],
+    "barrel-run-4": [[1.513965, 0.997266]]
    },
-   "framesSha256": "e4ca6667ec3675c4f8f2585ffb409b1b0abc4344807d63dc5c90f34e4bed3c26"
+   "framesSha256": "673f6a13708fdd96c77507cdcf0ddac75025a17dbf707a9ddb3a22d334554c28"
   },
   "body-la1-skull-banner-warchief": {
    "look": "enemy_la1_skull_banner_warchief",

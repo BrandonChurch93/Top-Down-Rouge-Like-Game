@@ -327,7 +327,15 @@ PROMPTS = {
 
 if __name__ == '__main__':
     os.makedirs(os.path.join(HERE, 'original'), exist_ok=True)
-    with open(os.path.join(HERE, 'original', 'prompts.json'), 'w', encoding='utf8') as f:
-        json.dump(PROMPTS, f, indent=1, ensure_ascii=False)
+    path = os.path.join(HERE, 'original', 'prompts.json')
+    # THE STRONGER FORM'S EIGHT PROMPTS (t1_dreadentry.png, t1_barrela.png and the six after them) were written at
+    # the call, on Dec 5, 2026, and are kept in the file as they were asked: this script writes its own and leaves
+    # every other entry of the file as it stands, after its own.
+    kept = {}
+    if os.path.exists(path):
+        with open(path, encoding='utf8') as f:
+            kept = {name: text for name, text in json.load(f).items() if name not in PROMPTS}
+    with open(path, 'w', encoding='utf8') as f:
+        json.dump({**PROMPTS, **kept}, f, indent=1, ensure_ascii=False)
         f.write('\n')
-    print(f'{len(PROMPTS)} prompts written')
+    print(f'{len(PROMPTS)} prompts written, {len(kept)} kept as they stood')

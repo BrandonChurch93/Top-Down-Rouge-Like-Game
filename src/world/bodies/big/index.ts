@@ -17,7 +17,7 @@ import { deathTicks } from './big';
 import { CAPTAIN_PART, captainBody } from './captain';
 import { GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
-import { BADGER_PART, badgerBody } from './badger';
+import { BADGER_PART, badgerBody, strongerBadgerKey } from './badger';
 import { elitePainter } from './elite';
 import { FOX_PART, foxBody, saddleRiseL } from './fox';
 import { GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
@@ -250,7 +250,11 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
     topL: () => layeredTopL(quarrelmasterOnce().layers, partTopL(QUARRELMASTER_PART), codeMotionOfBig().squashShare),
   },
   // he shows a key outside its own clip (./badger.ts, SHOWN): every key with both limits whole
-  { part: BADGER_PART, keys: BADGER, radiusL: () => badgerOnce().radiusL, deathTicks: () => deathTicks(badgerOnce().clips), topL: () => partWholeTopL(BADGER_PART) },
+  // THE PLAIN FORM'S TOP, for both forms, as the Warchief's below (the scene asks a top by the look, the form and the
+  // size, and by no picture: bigTopL): the keys the stronger form alone shows are left out, the great barrel on his
+  // back and in his arms among them. WOULD FAULT: in the stronger form a thing the scene lifts by this top lies on
+  // the great barrel's fuses while he carries it in. To undo: no `keep` here.
+  { part: BADGER_PART, keys: BADGER, radiusL: () => badgerOnce().radiusL, deathTicks: () => deathTicks(badgerOnce().clips), topL: () => partWholeTopL(BADGER_PART, (key) => !strongerBadgerKey(key)) },
   // he shows a key outside its own clip (./warchief.ts, SHOWN): every key with both limits whole
   // THE PLAIN FORM'S TOP, for both forms. PICK (the scene asks a top by the look, the form and the size, and by no
   // picture: bigTopL): the keys the stronger form alone shows are left out, the three-tier standard lifted in its

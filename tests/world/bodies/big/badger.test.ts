@@ -2,7 +2,6 @@
 // the poses that stand on a key of another clip, the throws of a Keg Lob, the opening that begins with a cough,
 // the singed paw of Hold Still, and what his painter lays. Every number here is read by name from the data, from
 // the kit or from the part.
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { settingNumber } from '../../../../src/data';
@@ -13,13 +12,14 @@ import { FLAG } from '../../../../src/world/index';
 import { drawnLengthL, edgeAndShadow } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { attackOf } from '../../../../src/world/bodies/big/big';
+import { STRONGER_PICTURE, attackOf } from '../../../../src/world/bodies/big/big';
 import type { BigMoment, BigPose } from '../../../../src/world/bodies/big/big';
-import { BADGER_PART, badgerBody } from '../../../../src/world/bodies/big/badger';
+import { BADGER_PART, badgerBody, strongerBadgerKey } from '../../../../src/world/bodies/big/badger';
+import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { BODIES, LINES, TOPS, WAITING, bigTopL } from '../../../../src/world/bodies/big/index';
 import { bigPainter } from '../../../../src/world/bodies/big/painter';
 import { bigTimes, codeMotionOfBig, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
-import { partReach, partTopL, partWholeTopL } from '../../../../src/world/bodies/big/top';
+import { partReach, partWholeTopL } from '../../../../src/world/bodies/big/top';
 
 /** The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT): the runner's, no number of the game. */
 const FILE_MS = 120_000;
@@ -62,8 +62,8 @@ describe('the Powder-Badger\'s clips are timed by the rules\' kit of a Bombardie
     expect(clips.deathKeys).toBe(keys.death);
   });
 
-  it('gives each of the three attacks its card\'s own times, by the bag\'s word, the card\'s name and its code', () => {
-    const cards = [['lob', 'Bo1', kit.lob], ['roll', 'Bo2', kit.roll], ['ring', 'Bo3', kit.ring]] as const;
+  it('gives each of the three attacks, and the Great Barrel of the stronger form, its card\'s own times, by the bag\'s word, the card\'s name and its code', () => {
+    const cards = [['lob', 'Bo1', kit.lob], ['roll', 'Bo2', kit.roll], ['ring', 'Bo3', kit.ring], ['barrel', 'Bo4', kit.barrel]] as const;
     expect(clips.attacks).toHaveLength(cards.length);
     for (const [word, code, card] of cards) {
       for (const name of [word, code, card.name]) expect(attackOf(clips, name)!.prefix, name).toBe(word);
@@ -75,6 +75,7 @@ describe('the Powder-Badger\'s clips are timed by the rules\' kit of a Bombardie
     expect(lob.strike.ticks).toBe(ticksOf((kegs - 1) * kit.lob.gapS) + Math.max(1, ticksOf(kit.lob.strikeS)));
     expect(roll.strike.ticks).toBe(Math.max(1, ticksOf(kit.roll.longL / kit.runLs)));
     expect(ring.strike.ticks).toBe(Math.max(1, ticksOf(kit.ring.strikeS)));
+    expect(attackOf(clips, 'barrel')!.strike.ticks).toBe(Math.max(1, ticksOf(kit.barrel.strikeS)));
     expect(kegs).toBeGreaterThan(1);
     expect(gap).toBeGreaterThan(0);
   });
@@ -238,7 +239,7 @@ describe('the rest, the walk, the entry and the death', () => {
 });
 
 describe('the Powder-Badger\'s painter', () => {
-  const part = JSON.parse(readFileSync(`assets-src/${P}/part.json`, 'utf8')) as { frames: { name: string }[] };
+  const part = wholePart(P) as { frames: { name: string }[] };   // with the stronger form's frames (further.json)
   /** Every state of a fight with its card and its length: the bag's words, the fight's entry, the stand's own word. */
   const states = (): [string, string | undefined, number, boolean][] => {
     const out: [string, string | undefined, number, boolean][] = [
@@ -247,11 +248,14 @@ describe('the Powder-Badger\'s painter', () => {
       ['beat', undefined, clips.own!.beat!.clip.ticks, true], ['beat', undefined, 40, false], ['blasted', undefined, clips.own!.blasted!.clip.ticks, true],
       ['lost', 'Bo1', clips.own!.lost!.clip.ticks, false],
     ];
-    for (const a of clips.attacks) for (const state of ['tell', 'strike', 'recovery'] as const) out.push([state, a.names[2], Math.max(a[state].ticks, 1), false]);
+    for (const a of clips.attacks.filter((x) => x.prefix !== 'barrel')) for (const state of ['tell', 'strike', 'recovery'] as const) out.push([state, a.names[2], Math.max(a[state].ticks, 1), false]);
     return out;
   };
+  /** The Great Barrel's states, which the stronger form's loop alone plays (src/sim/boss/bombardier.ts, orderOf). */
+  const barrel = attackOf(clips, 'barrel')!;
+  const great = (): [string, string | undefined, number, boolean][] => (['tell', 'strike', 'recovery'] as const).map((state) => [state, barrel.names[2], Math.max(barrel[state].ticks, 1), false]);
 
-  it('asks only for frames the part holds, through every state of a fight, walking and dying, and shows every painted key', () => {
+  it('asks only for frames the part holds, through every state of a fight in both forms, walking and dying, and shows every painted key', () => {
     const held = new Set(part.frames.map((f) => `${P}/${f.name}`));
     held.add(SHADOW_FRAME);
     const asked = new Set<string>();
@@ -263,11 +267,11 @@ describe('the Powder-Badger\'s painter', () => {
       paint(it, { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: () => { n += 1; }, shapeOf: () => { n += 1; } } as WorldSink);
       return n;
     };
-    for (const [state, card, ticks, open] of states()) for (let now = T0; now < T0 + ticks; now++) {
+    for (const picture of [undefined, STRONGER_PICTURE]) for (const [state, card, ticks, open] of [...states(), ...great()]) for (const speed of state === 'tell' && card === barrel.names[2] ? [0, 1] : [0]) for (let now = T0; now < T0 + ticks; now++) {
       const flags = FLAG.flash | (open ? FLAG.open : 0);
       // the shadow, the key, its edge and the hit's shape
-      expect(lay(item({ state, stateSince: T0, until: T0 + ticks, card, flags }), now), `${state} ${card} at ${now}`).toBe(4);
-      expect(lay(item({ state, stateSince: T0, until: T0 + ticks, card, flags, hitAt: T0 }), now), `${state} ${card} hit at ${now}`).toBe(4);
+      expect(lay(item({ state, stateSince: T0, until: T0 + ticks, card, flags, picture, speed }), now), `${state} ${card} at ${now}`).toBe(4);
+      expect(lay(item({ state, stateSince: T0, until: T0 + ticks, card, flags, picture, speed, hitAt: T0 }), now), `${state} ${card} hit at ${now}`).toBe(4);
     }
     for (let now = T0; now < T0 + Math.ceil(clips.move.ticks); now++) expect(lay(item({ state: 'rest', stateSince: T0, until: T0 + 500, speed: 1 }), now)).toBe(4);
     for (let now = T0; now < T0 + clips.flinch.ticks; now++) expect(lay(item({ state: 'rest', stateSince: T0, until: T0 + 500, hitAt: T0 }), now)).toBe(4);
@@ -278,10 +282,13 @@ describe('the Powder-Badger\'s painter', () => {
   }, FILE_MS);
 
   it('never stands frozen longer than boss_max_still_s while he lives, and stays within the plan\'s squash and tilt, hit or not', () => {
-    for (const [state, card, ticks, open] of states()) {
+    // the Great Barrel in the stronger form's own keys, stood and run
+    const asked: [string, string | undefined, number, boolean, number | undefined, number][] = states().map(([state, card, ticks, open]) => [state, card, ticks, open, undefined, 0]);
+    for (const [state, card, ticks, open] of great()) for (const speed of state === 'tell' ? [0, 1] : [0]) asked.push([state, card, ticks, open, STRONGER_PICTURE, speed]);
+    for (const [state, card, ticks, open, picture, speed] of asked) {
       let still = 0, before = '';
       for (let now = T0; now < T0 + ticks; now++) {
-        const m = at({ state, stateSince: T0, until: T0 + ticks, card, open });
+        const m = at({ state, stateSince: T0, until: T0 + ticks, card, open, picture, speed });
         const p = pose(m, now), word = `${p.frame} ${p.squash} ${p.tilt}`;
         still = word === before ? still + 1 : 0;
         before = word;
@@ -312,13 +319,17 @@ describe('his line, and his top', () => {
     expect(bigTopL(k.look, k.form)).toBeUndefined();
   });
 
-  it('stands under one top whatever key a pose shows: every key of the part with both of the plan\'s limits whole', () => {
-    const reach = partReach(P), top = partWholeTopL(P);
-    // a pose of his shows a key outside its own clip (the grin in a recovery, the rest in another), so the top
-    // that gives each key the motion of its own clip (partTopL) is not his bound: this one is, and it is the higher
-    expect(top).toBeGreaterThanOrEqual(partTopL(P));
-    expect(top).toBeLessThan(reach.topL * (1 + motion.squashShare) + reach.sideL * Math.sin(motion.tiltRad) + EPS);
-    expect(top).toBeGreaterThan(reach.topL);
+  it('stands under one top whatever key a pose of the plain form shows: every key of the plain form with both of the plan\'s limits whole', () => {
+    const reach = partReach(P), top = partWholeTopL(P, (key) => !strongerBadgerKey(key));
+    const plainKeys = Object.keys(reach.keys).filter((key) => !strongerBadgerKey(key));
+    const plainTop = Math.max(...plainKeys.map((key) => reach.keys[key]![0]![0]!));
+    // a pose of his shows a key outside its own clip (the grin in a recovery, the rest in another), so one top
+    // bounds every key of the plain form with both limits whole. The keys the stronger form alone shows are in
+    // the part and not under this top: the great barrel on his back stands higher.
+    expect(plainKeys.length).toBeLessThan(Object.keys(reach.keys).length);
+    expect(partWholeTopL(P)).toBeGreaterThan(top);
+    expect(top).toBeLessThan(plainTop * (1 + motion.squashShare) + reach.sideL * Math.sin(motion.tiltRad) + EPS);
+    expect(top).toBeGreaterThan(plainTop);
     let high = 0;
     const seen = new Set<string>();
     const walk = (m: BigMoment, from: number, to: number): void => {
@@ -333,12 +344,13 @@ describe('his line, and his top', () => {
       ['windup', 'Bo1', clips.own!.windup!.clip.ticks, false], ['beat', undefined, clips.own!.beat!.clip.ticks, true], ['beat', undefined, 40, false],
       ['blasted', undefined, clips.own!.blasted!.clip.ticks, true], ['lost', 'Bo1', clips.own!.lost!.clip.ticks, false],
     ];
+    // the Great Barrel too, as the plain form would show it (the Powder Ring's tell, the walk, the watch)
     for (const a of clips.attacks) for (const state of ['tell', 'strike', 'recovery'] as const) fight.push([state, a.names[2], Math.max(a[state].ticks, 1), false]);
-    for (const [state, card, ticks, open] of fight) walk(at({ state, stateSince: T0, until: T0 + ticks, card, open }), T0, T0 + ticks);
+    for (const [state, card, ticks, open] of fight) for (const speed of [0, 1]) walk(at({ state, stateSince: T0, until: T0 + ticks, card, open, speed }), T0, T0 + ticks);
     walk(at({ state: 'rest', stateSince: T0, until: T0 + 500, speed: 1 }), T0, T0 + Math.ceil(clips.move.ticks));
     walk(at({ deadAt: T0 }), T0, T0 + times.deathHitstop + times.deathFall);
-    expect([...seen].sort()).toEqual(Object.keys(reach.keys).sort());
-    expect(high).toBeGreaterThan(reach.topL * (1 - motion.squashShare));
+    expect([...seen].sort()).toEqual(plainKeys.sort());
+    expect(high).toBeGreaterThan(plainTop * (1 - motion.squashShare));
     expect(high).toBeLessThanOrEqual(top + EPS);
   }, FILE_MS);
 });

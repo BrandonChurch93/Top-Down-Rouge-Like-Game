@@ -815,6 +815,258 @@
     484
    ],
    "stance": 137.0
+  },
+  "dreadentry-1": {
+   "sheet": "original/t1_dreadentry.png",
+   "sheetSha256": "30cf31a6fc019487b9621765465d6c95710b3a7a6b712c0274f0206c56c73e3a",
+   "sheetBox": [
+    350,
+    241,
+    665,
+    701
+   ],
+   "factor": 1.26339,
+   "box": [
+    480,
+    319,
+    398,
+    581
+   ],
+   "stance": 220.5
+  },
+  "dreadentry-2": {
+   "sheet": "original/t1_dreadentry.png",
+   "sheetSha256": "30cf31a6fc019487b9621765465d6c95710b3a7a6b712c0274f0206c56c73e3a",
+   "sheetBox": [
+    684,
+    242,
+    998,
+    706
+   ],
+   "factor": 1.26339,
+   "box": [
+    486,
+    314,
+    397,
+    586
+   ],
+   "stance": 213.5
+  },
+  "dreadentry-3": {
+   "sheet": "original/t1_dreadentry.png",
+   "sheetSha256": "30cf31a6fc019487b9621765465d6c95710b3a7a6b712c0274f0206c56c73e3a",
+   "sheetBox": [
+    1043,
+    240,
+    1345,
+    705
+   ],
+   "factor": 1.26339,
+   "box": [
+    546,
+    313,
+    382,
+    587
+   ],
+   "stance": 154.0
+  },
+  "dreadentry-4": {
+   "sheet": "original/t1_dreadentry.png",
+   "sheetSha256": "30cf31a6fc019487b9621765465d6c95710b3a7a6b712c0274f0206c56c73e3a",
+   "sheetBox": [
+    1379,
+    249,
+    1663,
+    704
+   ],
+   "factor": 1.26339,
+   "box": [
+    533,
+    325,
+    359,
+    575
+   ],
+   "stance": 167.0
+  },
+  "barrel-tell-1": {
+   "sheet": "original/t2_barrela.png",
+   "sheetSha256": "8930fec0739be03b64d3b3967a1e00b317b4bde5cca0be6fde29576e5271f665",
+   "sheetBox": [
+    597,
+    104,
+    1070,
+    831
+   ],
+   "factor": 0.79341,
+   "box": [
+    507,
+    323,
+    375,
+    577
+   ],
+   "stance": 193.0
+  },
+  "barrel-tell-2": {
+   "sheet": "original/t2_barrela.png",
+   "sheetSha256": "8930fec0739be03b64d3b3967a1e00b317b4bde5cca0be6fde29576e5271f665",
+   "sheetBox": [
+    1107,
+    340,
+    1661,
+    836
+   ],
+   "factor": 0.79341,
+   "box": [
+    362,
+    506,
+    440,
+    394
+   ],
+   "stance": 337.6
+  },
+  "barrel-tell-3": {
+   "sheet": "original/t3_barrelb.png",
+   "sheetSha256": "c1dc2a4ca0fd07c93ca2953ed4dcc2a919a8ad590c2c2b0b6dd683e9fdd8af24",
+   "sheetBox": [
+    540,
+    199,
+    1077,
+    787
+   ],
+   "factor": 0.8955,
+   "box": [
+    337,
+    373,
+    481,
+    527
+   ],
+   "stance": 362.7
+  },
+  "barrel-tell-4": {
+   "sheet": "original/t3_barrelb.png",
+   "sheetSha256": "c1dc2a4ca0fd07c93ca2953ed4dcc2a919a8ad590c2c2b0b6dd683e9fdd8af24",
+   "sheetBox": [
+    1156,
+    185,
+    1652,
+    787
+   ],
+   "factor": 0.8955,
+   "box": [
+    374,
+    361,
+    444,
+    539
+   ],
+   "stance": 326.4
+  },
+  "barrel-turn-1": {
+   "sheet": "original/t1_barrelc.png",
+   "sheetSha256": "8bc5de040ef9103ec8b1014d5561d375b17ecb79a0247281af21431bef326529",
+   "sheetBox": [
+    658,
+    245,
+    1197,
+    862
+   ],
+   "factor": 0.75276,
+   "box": [
+    554,
+    436,
+    406,
+    464
+   ],
+   "stance": 146.5
+  },
+  "barrel-look-1": {
+   "sheet": "original/t1_barrelc.png",
+   "sheetSha256": "8bc5de040ef9103ec8b1014d5561d375b17ecb79a0247281af21431bef326529",
+   "sheetBox": [
+    1189,
+    278,
+    1635,
+    863
+   ],
+   "factor": 0.75276,
+   "box": [
+    542,
+    460,
+    336,
+    440
+   ],
+   "stance": 158.5
+  },
+  "barrel-run-1": {
+   "sheet": "original/t1_barrelrun.png",
+   "sheetSha256": "186dada5e9a4ad317fc85cf428924677894d8cdede5e133f668f70dd25ebf207",
+   "sheetBox": [
+    328,
+    373,
+    665,
+    671
+   ],
+   "factor": 1.39195,
+   "box": [
+    528,
+    485,
+    469,
+    415
+   ],
+   "stance": 172.2
+  },
+  "barrel-run-2": {
+   "sheet": "original/t1_barrelrun.png",
+   "sheetSha256": "186dada5e9a4ad317fc85cf428924677894d8cdede5e133f668f70dd25ebf207",
+   "sheetBox": [
+    704,
+    366,
+    980,
+    651
+   ],
+   "factor": 1.39195,
+   "box": [
+    588,
+    503,
+    384,
+    397
+   ],
+   "stance": 112.2
+  },
+  "barrel-run-3": {
+   "sheet": "original/t1_barrelrun.png",
+   "sheetSha256": "186dada5e9a4ad317fc85cf428924677894d8cdede5e133f668f70dd25ebf207",
+   "sheetBox": [
+    970,
+    366,
+    1333,
+    667
+   ],
+   "factor": 1.39195,
+   "box": [
+    492,
+    481,
+    505,
+    419
+   ],
+   "stance": 207.8
+  },
+  "barrel-run-4": {
+   "sheet": "original/t1_barrelrun.png",
+   "sheetSha256": "186dada5e9a4ad317fc85cf428924677894d8cdede5e133f668f70dd25ebf207",
+   "sheetBox": [
+    1380,
+    371,
+    1657,
+    671
+   ],
+   "factor": 1.39195,
+   "box": [
+    590,
+    482,
+    386,
+    418
+   ],
+   "stance": 109.8
   }
  }
 }
