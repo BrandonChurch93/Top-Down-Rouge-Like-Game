@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## T52 HAND-IN of `agent/parts`, second (4:38 AM MT, Dec 6, 2026): the head of `parts/ICONS.json` says first that built is not approved
+
+- `src/data/MANIFEST.json`: NOT MOVED by me.
+- THE SHA IS THE HEAD OF `agent/parts` THAT HOLDS THIS BLOCK; the tree measured is its parent's, 7ddaf81cbab37159608e06f24e2982f75c3edfbf, and this block alone is added over it. It holds the first T52 hand-in 6408976239cd36aca7a58789d6d360c0b11b3c75 and the T51 hand-in 7d868b80.
+- THE ORDER (the lead's mail to me of 4:37 AM MT, Dec 6, STATED): "BUILT says the picture is in the site and nothing of judgement: write that sentence at the head of parts/ICONS.json so no reader takes built for approved."
+- RED FIRST: 2d342386 (the test alone: 1 failed, 7 passed in `tests/tools/parts-rule.test.ts`), then 7ddaf81c: the file's first field `built_means` begins with the lead's sentence, which `pipeline/parts.mjs` exports (`ICONS_BUILT`) and the test holds. No line of the map and no state moves.
+- MEASURED on 7ddaf81c, alone on my machine, niced, one at a time: `tests/tools/parts*.test.ts` 6 files, 48 passed, 0 failed, 0 skipped; `npm run parts -- --check` exit 0, PASS; `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0. The whole npm test NOT RUN.
+- FREE DISK: 2.9G.
+
 ## T52 HAND-IN of `agent/parts` (4:36 AM MT, Dec 6, 2026): O1708's G and F built, red first; 44 icons moved to built
 
 - `src/data/MANIFEST.json`: NOT MOVED by me.
