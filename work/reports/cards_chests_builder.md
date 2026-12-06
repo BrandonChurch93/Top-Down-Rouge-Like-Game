@@ -2,6 +2,15 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 6, 2026, 9:06 AM MT: T52's joined head (trial/t52 797e7172): two reds of my list's run, one mine with its cure
+
+- THE HEAD (the lead, 8:56 AM MT, STATED; the tree MEASURED by git rev-parse on my fetch): origin trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06, tree 810cb2678973854ca7ef8126934790d49d2be636. It holds my ad76142c, my row 6cbf1e9b and the riders' ef084673 (MEASURED by git merge-base --is-ancestor).
+- MEASURED on 797e7172, alone on my machine, 8:56:51 to 9:03:40 AM MT, my own list (tests/sim/boss whole, tests/sim/cards, tests/sim/chests, tests/app/hand-moment, tests/app/chest-show, the quick list, tests/sound/matriarch.test.ts, tests/scenes/level/entry-mark.test.ts, tests/sim/contract/entry-marks.test.ts): tsc exit 0; files 298 passed, 2 failed, 1 skipped (301); tests 5512 passed, 2 failed, 22 skipped, 12 todo (5548). NOT RUN: the build, the whole npm test.
+- RED, MINE: tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the players' way, or sets a state by hand, is listed": pipeline/drawn-over-cut.mjs (the screens' helper's T52 row, new in the join) calls makeFixture and had no row. The lead's order of 9:05 AM MT (crossed with my mail of the same minute; the marks' painter met the same red at 9:04, STATED) is the same cure.
+- THE CURE: 8b9d5558d46aa6228fcd3ddf2094adcb72b4152b on agent/signs-a-t52-list-2 (pushed), ONE commit over 797e7172 itself, one file: tests/sim/cards/outside-rides.list.ts, the row of pipeline/drawn-over-cut.mjs, sets 'bare'. STATED by reading the script: directorPlan makes the rules' fixture for its reader of the data alone, to ask the director's plan of each level's seconds; no state is kept, no step ridden; a measure alone, nothing the game loads. Red first is the head's own red. MANIFEST does not move.
+- MEASURED on 8b9d5558, alone, 9:04:47 to 9:05:32 AM MT: tsc exit 0; outside-rides.test.ts 45 of 45; tests/app/hand-moment, tests/app/chest-show, tests/sim/cards, tests/sim/chests and the quick list: 35 of 35 files, 1043 passed, 0 failed, 1 todo. NOT RUN on it: tests/sim/boss, the build, the whole npm test.
+- RED, NOT MINE: tests/sim/boss/skylord-block-what.test.ts (the boss roles' builder's 03d0d26e), "6. no stored ride starts in a level with a Skylord's fight: the word is written into none of them": the four new judged/la1-5-none-seed-20261202-(ipad, phone-sideways, phone-upright, wide).json (b1a79ee9) start in LA1.5. Told to the lead and to its owner at 9:05 AM MT; I touch nothing of it.
+
 ## Dec 6, 2026, 7:59 AM MT: T52 CUT, one sha: the rule of 1:12 AM over the landed main; the row of my list out, riding in the riders' sha
 
 - THE LANDING (the lead, 7:39 AM MT, STATED): T51 is on main fe55e8f662cc799016622cd89effe24964f967b4. THE CUT of T52 is 8:45 AM MT (the lead, 7:49 AM MT, STATED).
