@@ -4,7 +4,7 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
-## MARKS 49: W2 CROOKED AXE, THE SWEPT CONE WITH THE HOLE, ON A DEV LAY (Dec 6, 2026; written 6:55 AM MT)
+## MARKS 49: W2 CROOKED AXE, THE SWEPT CONE WITH THE HOLE, ON A DEV LAY (Dec 6, 2026; written 6:54 AM MT)
 
 NOTHING WIRED: the rules print no mark on W2 (the lords builder, 6:02 AM: "W2 prints no mark"); every sheet is
 HAND-SET on the marks' dev page. The lead's order (4:36 AM): "W2 Crooked Axe: SWEPT, a build of its own for the
@@ -32,7 +32,7 @@ before my look at it".
   FROM THE DRAWN PICTURE on both windows.
 - MEASURED on tree 188e2a6d, alone on this machine (nothing beside it), niced, 6:51 to 6:53 AM MT: tsc 0;
   npx vitest run tests/world/marks tests/scenes/level/standins.test.ts tests/sim/cards/outside-rides.test.ts
-  tests/sim/contract: 138 files, 2,403 passed, 0 failed, 0 skipped. The same figures on 4f35e069, 6:39 to 6:41 AM.
+  tests/sim/contract: 138 files, 2,403 passed, 0 failed, 0 skipped. The same figures on 4f35e069, 6:39 to 6:41 AM (my note of that run).
   NOT RUN: the whole npm test (the lead's ruling of 3:36 AM), npm run build, the gate, any ride of the rules.
   Free disk 1.27 GB (under 3 GB, said before; no new clone or tree; own old stills thrown away).
 - THE FOUR SHEETS (assets-src/marks/proof/, each under 3 MB, made by src/world/marks/dev/sweep-look-sheet.py
@@ -59,13 +59,14 @@ before my look at it".
   lord (the Warden is not of land 1). The knight is the painted one. The lord runs no rules on this page.
 - WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds):
   - one thing reads as another: at 95 of 100 the moving edge's line runs a few px beside the far side's rim,
-    two pale lines side by side, which reads for those ticks as a doubled rim (both windows; V1 has the same).
+    two pale lines side by side, which reads for those ticks as a doubled rim (both windows; whether V1's
+    does the same was NOT looked at again for this sheet).
   - one thing reads as another: today's row (the fill from the hole outward) reads as a ring that grows; the
     hand-set reads as a blade's travel. That is the point of the row, said so on the sheet.
   - parts pass through each other: the stand-in lord's club lies over the pocket and the cone's upper corner
     (a stand-in; the painted Warden's haft is not in this tree, so how the hole reads under it is UNKNOWN).
   - flat or plastic material: on the stand-in's grey floor and on land 1's brown soil the crossed part and the
-    part not yet crossed differ modestly (as V1's on paving); on grass they part well.
+    part not yet crossed differ modestly; W2 on grass was NOT shot.
   - empty or unfinished area: the strike's first tick of TODAY's row shows only the small live piece the rules
     hold at that tick, away from the knight; the hand-set row shows the whole fan with the crossed part.
   - on the upright phone the knight at the hole's rim covers the inner rim's line for about his width; the
@@ -88,7 +89,7 @@ before my look at it".
   Hung Chain (swept, the two notches kept: l.531 to 533), each red first on the dev lay, a sheet first. A1 keeps
   the crescent. Owed after T52's landing: the sheet from a ride of the rules.
 
-## THE LORDS BUILDER'S CLOSE RIDER (Dec 6, 2026, his mail of 6:29 AM MT, low; logged 6:55 AM MT)
+## THE LORDS BUILDER'S CLOSE RIDER (Dec 6, 2026, his mail of 6:29 AM MT, low; logged 6:54 AM MT)
 
 - agent/lords-held 68d496c69c8a66d1fb69707a945cc75c983f2f95 (tests only): `import { closeRide } from
   tests/sim/boss/lords/close-ride.ts; const c = closeRide(1, reach)` (reach from the plan by name, see
