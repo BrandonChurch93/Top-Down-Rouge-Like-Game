@@ -4,6 +4,62 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 43 (A CUT LANE'S LINE KEEPS ITS WEIGHT; a row for T51, red first, a sheet first): found by the scene's builder (Dec 6, 2026, 1:32 AM MT)
+
+The scene's builder, 1:00 AM MT Dec 6 (low, no answer owed): "ONE THING OF YOURS TO JUDGE ...: on the ground's
+side the CUT line's rim is not the whole line's raster, 1 px aside ... phoneUpright 919/80 (1-px lines down a
+lane's long sides among them)".
+
+JUDGED, a fault of mine, small, of the kind "flicker or pop" (kit/FAULTS.md): READ on his own stills
+(`node src/scenes/level/dev/line-wall.mjs --windows wide,phoneUpright` on his commit 40432586, run by me alone,
+niced): on the upright phone the lane's pale side line is 2 px across whole and 4 px across once the map's wall
+cuts the lane's far end, down the lane's whole length; a lane that comes to a wall would turn its line twice as
+heavy in one frame. It is NOT his cut: the same stood on main wherever anything cut a danger mark (a strip behind
+a stone, a ring wall's face), in the first listing's edges and in the line.
+
+WHY (READ, hole.ts `cut` and `lapped`; numbers.ts PICK 28): every straight piece of a cut at full strength is
+laid out over its neighbours by an eighth of a device pixel at EVERY side, the sides that are a line's own
+outline too. Along the pixels that eighth is a whole column of them, at one place in eight across a pixel.
+
+RED FIRST (branch agent/world-marks-weight, off agent/world-marks-soft 959a69ec, each a rev):
+- 5353083c RED: tests/world/marks/cut-weight.test.ts, 11 tests, 11 red (worst: 964 px gained of 1,488).
+- bff713d3 RED, sharper: pixel for pixel in all five lays; read about the parts' own corners (10 s, niced).
+- 2fc24af9 RED, the wash apart: a line's px exact; the wash gains none clear of the mark's edges. 11 of 11 red.
+- d6be2b86 GREEN: hole.ts `barIn`, `halved`, `straight(..., bar)`, `cut`/`cutSink`/`holedSink(..., bar)`;
+  paint.ts `barOf` and the danger mark's three cut sinks. No value of the data moves; the renderer, the
+  scene and the contract unmoved.
+
+THE CURE: a box at full strength no wider than the mark's widest line (dark, pale, surround: `barOf`) and longer
+than two of its widths is a BAR OF A LINE: its two long sides are moved IN by the lap before it is cut, and it
+is halved along its length while the cutter meets the half, so its pieces are laid out again to where the whole
+bar's sides lie and no further. Its ends (where its neighbours stand) and the sides the cut makes lie out by the
+lap as before. The wash, the fill, the entry marks and the gaps of the boss's ring are laid as before.
+TWO WAYS TRIED AND LEFT (MEASURED): (1) every straight piece moved in at every side: hole.test.ts "the pieces of
+a cut where they meet" went red in 2 tests (a wash's piece no longer lay over its neighbour: a bare pixel now and
+then); (2) a bar moved in but not halved: a lane's line cut by a ring wall's round face LOST 3 in 100 of its
+px along its whole length (2,251 of 73,314), the cut's long thin triangles lying out by less than the lap.
+
+MEASURED, alone, niced, on d6be2b86: tsc exit 0; the marks list (tests/world/marks, standins, outside-rides)
+61 files, 1,637 passed, 0 failed, 0 skipped; `npm run build` exit 0. NOT RUN: the whole `npm test` (it rides the
+hand-in's whole run on T50's landed main, the lead's mail of 1:03 AM MT).
+
+ON THE PAGE (the scene's tool again, his tree with the green rev's two files laid over it uncommitted, then
+taken off; MEASURED by src/world/marks/dev/weight-sheet.py on the drawn stills, upright phone, view 1): px of the
+line's colour on the ground's side of the wall: whole 7,066; cut as built 7,909 (919 gained, 76 lost); cut with
+the cure 7,221 (231 gained, 76 lost); the lane's two side lines 2, 4, 2 px across. His tool's own count: 919/80
+before, 231/80 now. The computer's window: 166 gained before and after (no lane's line among them there).
+THE SHEET (assets-src/marks/proof/): "Dusk Knight - a cut lane's pale line whole, as built and with the cure,
+upright phone view 1.00 - 1208x1213.png": the game's own page (LA1.1), nothing set by hand; bodies of main
+054cb0ea (T49) with the scene's 40432586. The nine cells differ each from each in their rows (MEASURED, 9 pairs).
+
+NOT CURED, and why: the 231 px still gained and 76 lost on the phone, and the computer's 166, lie along the ROUND
+rims of the two round marks: a cut round rim is laid in straight slices, each out by the lap; READ at 800%:
+single px at the steps of the rim's stair, no run of them. To a fresh eye the round rims are the same in the
+three. A row of its own if the lead wants the round rim exact (not proposed).
+A FRESH EYE WOULD STILL FAULT: nothing new on this sheet; the line's stepped sides stand as everywhere.
+Disk: 2.1 GB free. Takes 0 made, 0 kept.
+
+
 ## MARKS 42 (STILLS OWED ON THE TRIAL'S HEAD OF T50): the facing blade as built in T50, the closer view, the four windows (Dec 6, 2026, 1:00 AM MT)
 
 The lead, Dec 5, 10:44 PM MT: "OWED BY YOU on the trials head ...: stills of the BUILT game with the blade drawn by
