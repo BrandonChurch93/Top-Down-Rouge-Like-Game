@@ -26,6 +26,13 @@
 // edge of a thing that rolls, role.ts leadingBand, is none, as the kegs are none by his word): a mark that
 // travels as a roll, or with no word of how, says neither. To undo: clause 3's first half.
 //
+// A GROUND LAID LIVE AT ONCE (clause 5; the seat's open row of Dec 6, 2026, 2:13 AM MT, row 2's pick 5): a
+// ground with no tell of its own (`told`: laid on a place told) or with a tell of no length has its first
+// tick of life on the tick it is laid. A mark of it that travels is laid on THAT tick as the first piece of
+// its lane, live: a shot says its mouth and nought there, and a mark that rolls is its leading band at the
+// first step, not the whole lane; on the tick after, each is one step along. Before the cure the whole lane
+// stood for that tick and the first step was never laid as a piece.
+//
 // One clause, one test:
 //   1. a ground of the test's own with a mark that stays and two that fly as shots: neither word on any mark
 //      through the tell; on the release tick each shot's mouth is its lane's first point, a point of the
@@ -36,7 +43,10 @@
 //   3. a mark that travels as a roll, and one with no word of how, say neither on any tick; a shot whose lane
 //      has no length says its mouth and nought;
 //   4. the Marksman as it is built, in every land and form: shots of a signature's ground flew, the same held
-//      of each on every tick, and no hazard of the fight strays (shotStrays) on any tick.
+//      of each on every tick, and no hazard of the fight strays (shotStrays) on any tick;
+//   5. a ground laid live at once, by a tell of no length in a later loop and as `told` ground: on the tick
+//      it is laid a shot is live, says its mouth and nought, and is the first piece of its lane; a mark that
+//      rolls is live and its leading band at the first step; every later tick as clause 1 holds it.
 // No number of the game is typed here: the ground's seconds and lengths are the test's own stand-ins.
 import { describe, expect, it, vi } from 'vitest';
 import { TAU, hypot } from '../../../src/core/math';
@@ -45,7 +55,7 @@ import { shotStrays } from '../../../src/sim/contract/index';
 import type { AnyShape, Hazard, Vec } from '../../../src/sim/contract/index';
 import type { Ground, Travel } from '../../../src/sim/boss/beat';
 import type { RoleName } from '../../../src/sim/boss/role';
-import { spend } from '../../../src/sim/boss/role';
+import { flownPart, leadingBand, spend } from '../../../src/sim/boss/role';
 import { rolesOn } from '../../../src/sim/boss/roles';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { MarksmanKit, MarksmanSeams } from '../../../src/sim/boss/marksman';
@@ -175,13 +185,15 @@ const circleAt = (p: Vec): AnyShape => ({ kind: 'circle', x: p.x, y: p.y, r: T.w
  * A fight whose signature answers the role's `flown` once with the ground `make` gives (the Marksman asks it
  * on the tick a line's strike is over): played, the rider parked, to the tick the ground is laid, then on,
  * each tick read, to `beyond` ticks after its life's end. Gives every mark of the ground in its order.
+ * `late`: the signature answers only once it holds; `watch`: called after every reading, the first too (the
+ * tick the ground was laid on).
  */
-function play(make: (f: F) => Ground, meddle?: (f: F, marks: Map<number, Mark>) => void): { f: F; marks: Mark[] } {
+function play(make: (f: F) => Ground, meddle?: (f: F, marks: Map<number, Mark>) => void, late?: (f: F) => boolean, watch?: (f: F) => void): { f: F; marks: Mark[] } {
   const seams: MarksmanSeams = {};
   const f = fixture(seams);
   let askedOn = -1;
   seams.flown = () => {
-    if (askedOn >= 0) return null;
+    if (askedOn >= 0 || (late !== undefined && !late(f))) return null;
     askedOn = f.state.clock.tick;
     return make(f);
   };
@@ -194,6 +206,7 @@ function play(make: (f: F) => Ground, meddle?: (f: F, marks: Map<number, Mark>) 
   const marks = new Map<number, Mark>();
   const done: Mark[] = [];
   read(f, marks, done);
+  watch?.(f);
   expect(marks.size).toBe(laid.length);
   const endAt = laid[0]!.endAt;
   // Two ticks beyond its end: a spent mark is read as spent.
@@ -201,6 +214,7 @@ function play(make: (f: F) => Ground, meddle?: (f: F, marks: Map<number, Mark>) 
     park(f);
     tick(f);
     read(f, marks, done);
+    watch?.(f);
     meddle?.(f, marks);
   }
   const all = [...done, ...marks.values()];
@@ -341,5 +355,66 @@ describe('a shot a signature\'s ground sends along a lane says its mouth and how
     console.info(`beat-travel-mouth, the built Marksman:\n${rows.join('\n')}`);
     // A signature's ground sends shots today (the header: land 5's two shards); were there none, this clause would hold nothing.
     expect(flewInAll, 'shots of a signature\'s ground that flew, all lands and forms').toBeGreaterThan(0);
+  });
+  it('5. a ground laid live at once (a tell of no length in a later loop; `told` ground): on the tick it is laid a shot is live, says its mouth and nought and is the first piece of its lane; a roll is its leading band at the first step', () => {
+    for (const how of ['no tell', 'told'] as const) {
+      for (const as of ['shot', 'roll'] as const) {
+        let end: { from: Vec; to: Vec } = { from: { x: 0, y: 0 }, to: { x: 0, y: 0 } };
+        let laidOn = -1;
+        /** What the mark was on each tick from the one it was laid on: its phase and shape, and the tick. */
+        const seen: { tick: number; phase: string; shape: AnyShape }[] = [];
+        const { f, marks } = play((fx) => {
+          end = lanesOf(fx).ends[0]!;
+          laidOn = fx.state.clock.tick;
+          const lane = capsuleOf(end);
+          // `told` ground is laid only on a place told: the lane stood its whole tell, counted (beat.ts, ToldMark).
+          if (how === 'told') (own(fx).told ??= []).push({ shape: { ...lane }, from: laidOn - fx.ctx.ticks(T.tell), liveAt: laidOn, counted: true });
+          const ground: Ground = {
+            name: NAME, class: 'Graze', tellS: 0, lifeS: T.life, once: true, marks: [lane],
+            travels: { from: { ...end.from }, to: { ...end.to }, wideL: T.wide, as },
+          };
+          if (how === 'told') ground.told = true;
+          // A tell of no length leaves the knight no time to leave the lane: the way-out check is the laying
+          // signature's to pass, and is answered here by the test (role-helpers.ts, `answer`).
+          else fx.answer = () => true;
+          return ground;
+        // A tell of no length is none only after the first loop (role.ts, tellSeconds: the first loop's is longer).
+        }, undefined, (fx) => loopOf(fx).loop >= 1, (fx) => {
+          const h = fx.state.hazards.find((x) => x.attack === NAME);
+          if (h) seen.push({ tick: fx.state.clock.tick, phase: h.phase, shape: { ...h.shape } });
+        });
+        const label = `${how}, as a ${as}`;
+        expect(laidOn, `${label}: the ground was asked`).toBeGreaterThanOrEqual(0);
+        expect(marks).toHaveLength(1);
+        const m = marks[0]!;
+        // Its life began on the tick it was laid: no tell.
+        expect(m.liveAt, `${label}: live on the tick it is laid`).toBe(laidOn);
+        const span = m.endAt - m.liveAt;
+        expect(span).toBe(f.ctx.ticks(T.life));
+        expect(span).toBeGreaterThan(2);
+        expect(m.shot).toBe(as === 'shot');
+        const long = hypot(end.to.x - end.from.x, end.to.y - end.from.y);
+        const lane = { x0: end.from.x, y0: end.from.y, x1: end.to.x, y1: end.to.y, length: long };
+        const step = long / span;
+        const deep = Math.min(f.data.number('boss_leading_edge_L'), long);
+        const pieceAt = (t: number): AnyShape => (as === 'shot' ? flownPart(lane, T.wide, step * t, step * (t + 1)) : leadingBand(lane, T.wide, deep, step * (t + 1)));
+        // The watch saw it on the tick it was laid and on every tick of its life after: live, and the piece of
+        // its lane of that tick, the first piece on the first.
+        expect(seen[0]?.tick, `${label}: seen on the tick it was laid`).toBe(laidOn);
+        for (let t = 0; t < span; t++) {
+          expect(seen[t]!.tick).toBe(laidOn + t);
+          expect(seen[t]!.phase, `${label}: live, tick ${t} of its life`).toBe('live');
+          expect(seen[t]!.shape, `${label}: the piece of its lane, tick ${t} of its life`).toEqual(pieceAt(t));
+        }
+        expect(seen[span]!.phase, `${label}: spent at its life's end`).toBe('spent');
+        // A shot: `read` held it live with its mouth and nought on the tick it was laid, and to the way behind it
+        // on every tick after.
+        if (as === 'shot') {
+          expect(m.released, `${label}: released`).toBe(true);
+          expect(whole([m]), `${label}: read on every tick of its life, from the first`).toHaveLength(1);
+          expect(m.mouth).toEqual(end.from);
+        }
+      }
+    }
   });
 });
