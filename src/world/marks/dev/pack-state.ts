@@ -157,6 +157,8 @@ export interface Asked {
      * closer view of kit/addenda/031: under 1 shows less of the field, larger).
      */
     built?: boolean; on?: boolean; zoom?: number;
+    /** With `built`: false takes the blade's row out of the register, for the still without the mark (dev/blade-seen.ts). */
+    blade?: boolean;
   };
   cast?: boolean;
   offer?: boolean;
