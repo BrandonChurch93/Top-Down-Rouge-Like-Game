@@ -9,7 +9,7 @@ By my NEXT of the 10:06 AM mail. Read on agent/data-views 96acd4f5 (main fe55e8f
 STRUCK, the plan's own words say no frame reads it (3): `lord_attack_every_s`, `lord_attack_every_s_land8` (game-plan/BALANCE.md l.981, "Model only: how often a boss or lord attack can land"), `lord_no_damage_s` (l.1039, "Model only").
 STRUCK, read under another name (11):
 - `summoner_raise_every_s` (6): src/sim/enemies/summoner.ts l.237 reads `num(heading, 'cooldown_s')` off the card; the card "Raise, Summoner" of enemy-card-measures.json holds `cooldown_s` 6.
-- `w_greatsword_windup_s` (0.12): src/sim/weapons/greatsword.ts l.25 to l.27 and l.49 read the cuts' own windows (`w_greatsword_cut1_hit_from_s` and on, of views.json, from the plan's row "greatsword | 0.12 | 0.15 | 0.65").
+- `w_greatsword_windup_s` (0.12): src/sim/weapons/greatsword.ts l.25 to l.27 and l.53 (corrected 10:09 AM: l.53, not l.49) read the cuts' own windows (`w_greatsword_cut1_hit_from_s` and on, of views.json, from the plan's row "greatsword | 0.12 | 0.15 | 0.65").
 - `runner_chest_min` (3): src/sim/chests/index.ts l.85 to l.89 reads `war_chest_odds` ("three places or five and never one") and `runner.dread_chest`.
 - `price_banner`, `price_card_frame`, `price_dye`, `price_finish_dye`, `price_horse_cloth`, `price_starter_weapon`: the shop reads each item's own `Price (gold)` of catalogue.json (src/ui/binders/store.ts l.137, buy_confirm.ts l.47). The catalogue's rows agree with the six: banners 12 at 200, card frames 6 at 400, dyes 10 at 250 and 10 at 400, horse cloths 5 at 300, three weapons at 200.
 - `key_remap_enabled` (on): by the plan's own words a mirror of `key_bindings` (BALANCE-feel.md l.527), which src/app/inputs/intents.ts, src/app/roads.ts and src/app/save/setting-rules.ts name.
