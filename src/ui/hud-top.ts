@@ -125,6 +125,8 @@ export interface BarFight { card?: string; row: { lord?: boolean; strongerForm?:
 
 /** The piece of the Twins' composed bar that holds the boss's name, and the name it is drawn with. */
 const TWIN_NAME = 'boss name';
+/** The Twins' card once it was read (`twinCard`): the word is the same in every file of the moment, so it is read once. */
+let twin: string | undefined;
 /**
  * The card of the bosses that share one bar with the line `One health for both` (game-plan/SCREENS-run.md
  * l.976, game-plan/ENEMIES-bosses.md l.98: "Twin bosses (the Twin Forge-Wardens) share one bar").
@@ -135,10 +137,12 @@ const TWIN_NAME = 'boss name';
  * data when a card or a row says it.
  */
 export function twinCard(): string {
+  if (twin !== undefined) return twin;
   // Any file of the moment: every family and Text size is drawn for the same boss (tests/ui/bar-kinds.test.ts).
   const path = layoutPathsOf(SCREEN, `${MOMENTS_OF.twin[0]}_`).find((p) => barAt(p) !== undefined);
   const name = (path === undefined ? undefined : barAt(path))?.elements.find((el) => el.name === TWIN_NAME)?.vars?.boss;
   if (typeof name !== 'string' || name === '') throw new Error(`The layout "${SCREEN}/${MOMENTS_OF.twin[0]}" names no boss in its piece "${TWIN_NAME}".`);
+  twin = name;
   return name;
 }
 
