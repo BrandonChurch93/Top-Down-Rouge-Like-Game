@@ -51,6 +51,7 @@ import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
+import { readAddendaWords, AddendumWordError } from './addendawords.mjs';
 import { readAttackCards } from './attackcards.mjs';
 import { readSoundTriggers } from './soundtriggers.mjs';
 import { readSoundEnds, SoundEndError, triggersThatWait } from './soundends.mjs';
@@ -178,9 +179,19 @@ export function buildData(root, opt = {}) {
   try {
     wordPicks = readWordPicks({ path: wordPicksWhere, text: fs.readFileSync(path.join(root, wordPicksWhere), 'utf8') }, { ...words.strings, ...otherWords.strings }, new Set(Object.keys(words.rankCards)));
   } catch (e) { if (e instanceof WordPickError) throw new BuildError(e.message); throw e; }
-  // Every string of the data and its source: the text file's, the other plan files', the picks'.
-  const allStrings = { ...words.strings, ...otherWords.strings, ...wordPicks.strings };
-  const allStringsProv = { ...words.provenance, ...otherWords.provenance, ...wordPicks.provenance };
+  // The words an addendum of the kit lays (pipeline/addenda-words.where.tsv): one table in the text file's own form
+  // under a heading of the addendum, read by the plan's own reader of a table of words. A key the plan or a pick
+  // holds stops the build. An addendum that is read is a source of the manifest beside the plan's files.
+  const addendaWordsWhere = 'pipeline/addenda-words.where.tsv';
+  let addendaWords;
+  try {
+    addendaWords = readAddendaWords((p) => (fs.existsSync(path.join(root, p)) ? readSource(p) : null), config.paths.addenda.replace(/\/$/, ''),
+      { ...words.strings, ...otherWords.strings }, new Set(Object.keys(words.rankCards)), wordPicks.strings,
+      { path: addendaWordsWhere, text: fs.readFileSync(path.join(root, addendaWordsWhere), 'utf8') });
+  } catch (e) { if (e instanceof AddendumWordError) throw new BuildError(e.message); throw e; }
+  // Every string of the data and its source: the text file's, the other plan files', the picks', the addenda's.
+  const allStrings = { ...words.strings, ...otherWords.strings, ...wordPicks.strings, ...addendaWords.strings };
+  const allStringsProv = { ...words.provenance, ...otherWords.provenance, ...wordPicks.provenance, ...addendaWords.provenance };
   for (const d of words.double) notParsed.push({ what: 'words', name: d.key, file: d.file, line: d.line, why: 'the key is in the text file twice; the first stands' });
 
   // 4. The sound events and the list of music.
@@ -884,6 +895,9 @@ export function buildData(root, opt = {}) {
     stringsInTextFile: Object.keys(words.strings).length,
     stringsInOtherFiles: Object.keys(otherWords.strings).length,
     stringsLaidAsPicks: wordPicks.order.length,
+    stringsFromAddenda: addendaWords.order.length,
+    addendaWordsRead: addendaWords.files,
+    addendaWordsSetAnew: addendaWords.setAnew,
     rankCards: Object.keys(words.rankCards).length,
     placeholders: Object.keys(words.placeholders).length,
     soundCues: cues.order.length,

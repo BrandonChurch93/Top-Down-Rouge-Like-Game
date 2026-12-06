@@ -2,6 +2,27 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 12:42 AM MT: DV71, the T51 row: addendum 037's thirty settings, addendum 038's setting and its one line of words (src/data/MANIFEST.json MOVES)
+
+By the lead's orders of Dec 5, 10:55 PM, 10:59 PM, 11:30 PM and Dec 6, 12:28 AM MT. Built over the report child eb210299 (DV70 846db94d under it), with a merge of origin lead/addenda-038 7f9f5434 (037 4e0866a5 in it) first. Not pushed until the lead says T50 has landed.
+
+What it holds:
+- pipeline/addenda.where.tsv: one row for 037 ("## The settings", thirty level_up_*: twenty-nine numbers and level_up_heading_scales, a list of three) and one for 038 ("## The setting", touch_stick_rest_strength, a share of 1).
+- THE WORDS OF AN ADDENDUM (the pick the lead took whole at 10:59 PM): pipeline/addenda-words.where.tsv (addendum_file, heading, why; one row: 038, "## The words") read by the new pipeline/lib/addendawords.mjs, which reads the table with the SAME reader as the plan's text tables (pipeline/lib/words.mjs). The word is a string of src/data/text.json like every other: run.card.hint_read_all, room 355/11/2, no full stop; provenance names kit/addenda/038-level-up-keeps-one-margin.md l.21, the heading, source "addendum" and the where-file's row. No word is typed in code, a test or a pipeline table.
+- Named faults of the words' reader (each held by a made file in pipeline/tests/addendawords.test.mjs): the where-file's header; a row without three columns; no heading; a file twice; an addendum not in the clone; a heading not once; no table or more than one; a table not in the text file's form; a table with no row; a row not five cells or not key and words in code marks; empty words; a Room not width/size/lines; a key twice; a key the plan, a rank card or a marked pick holds; a key an older addendum laid unless the newer names "addendum NNN" of it (then the data takes the newest and MANIFEST.counts.addendaWordsSetAnew says so).
+- pipeline/lib/build.mjs: the words joined to the strings; MANIFEST.counts gains stringsFromAddenda, addendaWordsRead, addendaWordsSetAnew.
+- tests/data/level-up-settings.test.ts (6), tests/data/addenda-words.test.ts (3), pipeline/tests/addendawords.test.mjs (5 node tests); tests/data/word-picks.test.ts mended: its last test held that every string not a pick is the plan's own, and now takes a string whose source is "addendum" and whose file is under kit/addenda/.
+- pipeline/README.md: a paragraph on the thirty and the one, a section "The words an addendum lays".
+
+MEASURED:
+- Data set sha256 6f8400cc74fcafc6e92acc3202df7bfdf7ab0569fe3695f72622294471c1fdf4 (DV70: dda77d72). npm run data 0, 0 differing settings, node tests 213 of 213; data:check 0 (99 files equal a fresh build); plan-values --check 0; touch-wordings --check 0 (K1); tsc 0.
+- Additive: settings 1,306 to 1,337, added 31, gone 0, changed 0, order kept; strings 808 to 809, added run.card.hint_read_all, gone 0, changed 0; placeholders 57 and rank cards 72 the same; views.json byte the same; provenance of settings +31 and of text +1, none changed. MANIFEST.counts that moved: settings, settingsParsed, settingsFromAddenda 34 to 65, planFilesRead 71 to 73, strings, addendaRead, settingsByFile; three new counts.
+- Red first: with the two rows written and the data not made, the node addenda test 5 of 6 red and tests/data/level-up-settings.test.ts 5 of 6 red; the words' node test red with no where-file. NOT red first, said plainly: the reader addendawords.mjs was written before its made-file tests, and those passed at their first run. tests/data/word-picks.test.ts went red on the new string before I mended it (run.card.hint_read_all: expected false to be true).
+- Narrow list (tests/tools, tests/data, tests/sound, engine-math, no-clock, ui/line-break, ui/fit), niced, 12:33:47 to 12:41:07 AM; I wrote the README beside it, so it is no whole run: 110 files, 109 passed, 1 red; 995 tests, 992 passed, 2 failed, 1 skipped. The red is tests/sound/glamour.test.ts (2 tests, Will-o'-Wisp), one of the four value-held reds of the DV70 run above, not of this row.
+- No test or source outside src/data and tests/data reads level_up_, touch_stick_rest_strength or hint_read_all yet (rg, 0 files); no name of 037 or 038 begins sound_.
+- Free disk 7.0 GB of 25.
+
+NOT DONE: the whole run alone on this sha (owed with its hand-in, after T50 lands); the push.
 ## Dec 6, 2026, 12:26 AM MT: the whole run on DV70 846db94d: npm test does not end at a start of 0.75 on main 054cb0ea; 54 red files named
 
 The whole run, alone and niced (nothing beside it on this machine but light reads of files and two fetches of one branch each, with GIT_NO_LAZY_FETCH=1): begun 10:52:14 PM, Dec 5; STOPPED by me at 12:20:27 AM, Dec 6, with npm test not ended. Free disk 7.0 GB of 25 before and after.

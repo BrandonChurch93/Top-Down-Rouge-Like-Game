@@ -10,7 +10,9 @@
       "kit/addenda/032-the-start-values-a-ride-may-carry.md",
       "kit/addenda/034-the-review-copy-opens-closer.md",
       "kit/addenda/035-the-start-value-is-three-quarters.md",
-      "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md"
+      "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+      "kit/addenda/037-level-up-is-a-moment.md",
+      "kit/addenda/038-level-up-keeps-one-margin.md"
     ],
     "addendaSetAnew": [
       {
@@ -23,6 +25,10 @@
         "name": "field_zoom_start"
       }
     ],
+    "addendaWordsRead": [
+      "kit/addenda/038-level-up-keeps-one-margin.md"
+    ],
+    "addendaWordsSetAnew": [],
     "attackCards": {
       "behaviours": 41,
       "bossAttacks": 240,
@@ -122,7 +128,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 71,
+    "planFilesRead": 73,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -131,7 +137,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1306,
+    "settings": 1337,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 129,
@@ -165,14 +171,16 @@
       "kit/addenda/032-the-start-values-a-ride-may-carry.md": 1,
       "kit/addenda/034-the-review-copy-opens-closer.md": 1,
       "kit/addenda/035-the-start-value-is-three-quarters.md": 1,
-      "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md": 11
+      "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md": 11,
+      "kit/addenda/037-level-up-is-a-moment.md": 30,
+      "kit/addenda/038-level-up-keeps-one-margin.md": 1
     },
-    "settingsFromAddenda": 34,
+    "settingsFromAddenda": 65,
     "settingsFromProse": 158,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1282,
+    "settingsParsed": 1313,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 16,
@@ -314,7 +322,8 @@
       "music": 24,
       "unresolved": 0
     },
-    "strings": 808,
+    "strings": 809,
+    "stringsFromAddenda": 1,
     "stringsInOtherFiles": 7,
     "stringsInTextFile": 792,
     "stringsLaidAsPicks": 9,
@@ -325,7 +334,7 @@
       "views": 54
     }
   },
-  "dataSetHash": "dda77d72c031a061eeff027b8efa88cdabf6fb64db7f79ebcce783117062521b",
+  "dataSetHash": "6f8400cc74fcafc6e92acc3202df7bfdf7ab0569fe3695f72622294471c1fdf4",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -378,23 +387,23 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "a06429f01b2d69865cf9db5266fa68f9c3bbbcb89390828abb85e7e7636b5a1f",
+    "provenance/settings.json": "719e0cef9adf54b0efa8ab0fe04e9a5ec83f6566b97c57d5c0f883cfb947d76d",
     "provenance/sound-ends.json": "e3b00f69c8ac909c71fc1a1d70b30153848811c466e80a63a8ac664b05302455",
     "provenance/sound-triggers.json": "1948f78befd898d3e4697ccb137de3b04816aa8903728de269b4dc0ee90edd43",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
     "provenance/tables.json": "3ef15ff5a74738db813cf7f3a4ee2250429b2148155053c24783cdfe55c29b05",
-    "provenance/text.json": "258116e39c589d6de203a36d52aaad9bf9148021e7b12b90cb8af89a19d77183",
+    "provenance/text.json": "dc7228bd36aff5adab068bf0d794bbf2f6f15fed9f43cbe9aa61d4c061ebbe84",
     "provenance/ui.json": "5eaf33cb37307df09810ce460936d237b04f3451279be8d9a3cfee48b83147ed",
     "provenance/views.json": "51eab7d33b380265d6e7c3f9fb3419ff835558c68db58b3528217c3bca23e3e0",
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "2ae0e26dc4ebc041fa16277188b8ace9a6b02df32342cebdb0483bf645271357",
+    "settings.json": "88f6dd0df8f8cde0912f7b85cc24e39f10ba7bb420e7e393bcc099c332e93f6e",
     "sound-ends.json": "213c94c81e00c782ad8564eea6b08bc958c74c0ededfb5f71799edf9a12c235c",
     "sound-triggers.json": "ef06c461202ca98a29371d4439ec8bcdfc5d6fc6f5ca01c44c3d38e909ef810b",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
     "tables.json": "a0594d559318cbec802877d953ff128ab5d00ce380ba5ce2c0bcc4bdd45042ad",
-    "text.json": "bdf9a3c238a6b1f4c85013e8797f69e69d4e692ba02c27fb25be14d51f0b401b",
+    "text.json": "f1464d0227cba8994a50df8f6d555e3d45cdf3ecc66cbab53c29561f461e5fdb",
     "ui/icons.json": "c34878037a261e98b1c4ad11b1c8c33cb00bf6265bbef72e6fdd1db11662e025",
     "ui/kit_parts.json": "138ffedeb3116debaaf3698e3ba8579dd430354c6c84e67214153b433fda7bf4",
     "ui/rules.json": "0883374f2f8a9b2e8193e65f834d7e938f49f5414bf8169d159d1053ad60a7a0",
@@ -419,7 +428,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "eb30f884cfb09052739f496ca505636be19f0c2b66c6d9076ffc4e9c931a0ae6",
+  "provenanceHash": "b60513cdf7ea125d01666db78a6d987abf81465407dd667a7ec889dbade0e15d",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -726,6 +735,16 @@
       "bytes": 16637,
       "sha256": "023a8bb93ffd1e6426ecc257db48fa4460991a5fef1415ce60f184bfe3b0bd2f"
     },
+    "kit/addenda/037-level-up-is-a-moment.md": {
+      "atPlanCommit": false,
+      "bytes": 29450,
+      "sha256": "a530242a9980ba120ac57a9dce680d388887fa3fb802eaba7b954fe711168567"
+    },
+    "kit/addenda/038-level-up-keeps-one-margin.md": {
+      "atPlanCommit": false,
+      "bytes": 16743,
+      "sha256": "90a6c191e1384ca941861ff42c1626cb776e4a13aaa38a8a134907ac8760afde"
+    },
     "references/kit/kit_parts.json": {
       "atPlanCommit": true,
       "bytes": 144020,
@@ -791,12 +810,12 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "f34bc90eb998ea76473bdfa7196f173e817a60aa8f243c1ad70c0cf4e1d6c19e",
+    "settings.ts": "558da6b0006e7787c5b19bbbf5e83afdafe518999cd8afa9b0f75a4e4b3b6c68",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "784650bb76474f18a13ecd3bc989efe0beca7ddf141e784797d7bcc5eb1ea2e2",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",
     "tables.ts": "99ae27ed6efa78dafeecbcb279bfb9eda8884b8f00d436cc6b05c8cad6b188ab",
-    "text.ts": "11c3a304ab54de5b2e597c81688ac6ac3d6a21bafec52ccda0c99c8db33ae673",
+    "text.ts": "5bd479a4de0d908713d73ae02ccda5eaffd0982c3e2362855d33e87fa397e5ec",
     "types.ts": "7cf87026f0e6101703e08e792cf10de3d3e95682bf515e25b4eb3a44551b319f",
     "views.ts": "23d0538733ad35efc6f4427b38830c7d0a824a692f26d42a61fe596036645f94",
     "weapons.ts": "25af2340f599810ff6f57c1db6767c77b75d7e4d450bce30005e6f60d6877915"

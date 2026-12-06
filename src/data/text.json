@@ -2809,6 +2809,7 @@
     "run.card.help_hold": "Save an item for the next hand.",
     "run.card.help_reroll": "Redraw unheld choices. Guarantees stay.",
     "run.card.help_skip": "Pass and regain part of this level's experience.",
+    "run.card.hint_read_all": "Keep a finger on a card to read everything it does",
     "run.card.mutation_line": "Your mount gains {stage}.",
     "run.card.partner_evolve": "Evolves with {relic}",
     "run.card.partner_evolves_one": "Evolves {base_weapon}",

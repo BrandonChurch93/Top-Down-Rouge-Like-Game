@@ -10665,6 +10665,27 @@
     ],
     "status": "PROPOSAL (exact rules C6)"
   },
+  "run.card.hint_read_all": {
+    "file": "kit/addenda/038-level-up-keeps-one-margin.md",
+    "fills": "The hint over the cards of a level-up hand, on a hand where a finger was the last input. No full stop. It never stands with the first hand's teaching caption: the lesson, when one is due, stands in its place (addendum 037, rule 15). One line at Text size 100% and 125%; a second line is allowed at 150%",
+    "heading": "## The words",
+    "line": 21,
+    "room": {
+      "lines": 2,
+      "sizePt": 11,
+      "widthPt": 355
+    },
+    "section": [
+      "Addendum 038: Level Up keeps one margin, the hint's word, the stick at rest",
+      "The words"
+    ],
+    "source": "addendum",
+    "status": "PROPOSAL (the planning chat's plan of Dec 5, 2026, point 12; addendum 037, rule 15)",
+    "where": {
+      "file": "pipeline/addenda-words.where.tsv",
+      "line": 2
+    }
+  },
   "run.card.mutation_line": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "Stage this card's pick would show (section 14)",
