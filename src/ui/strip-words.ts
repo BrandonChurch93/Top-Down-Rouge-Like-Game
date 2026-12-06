@@ -476,6 +476,45 @@ function pairMoved(plate: LayoutElement, kids: readonly LayoutElement[], wideOf:
   return moved;
 }
 
+/**
+ * A PLATE'S OWN WORD THAT KEEPS THE SAME ROOM AT BOTH ENDS STANDS IN THE MIDDLE OF THE PLATE (the lead's rule
+ * of a word in its box, Dec 6, 2026, 1:50 AM MT, points 1, 5 and 6: a head word stands on the middle of what
+ * it crowns, a head plate with studs holds its word in the middle; the sixth reader's row B23: the word of the
+ * gold head plate kept one distance from the plate's left end however long the plate was, 87.5 px left of the
+ * middle on the computer's Victory). The files set such a word left (or right) in a box that keeps one pad at
+ * both ends, the studs' room: the two pads say the word is meant between them, and on a plate longer than the
+ * word the side it is set to is the layout tool's cut to the word, no place. Here the word is set in the
+ * middle of that room, and the room is widened at one end by the difference of the first and the last
+ * letter's own margins, so that THE INK has its middle at the plate's.
+ * At any depth. Left as laid: a word on more lines than one, a word with an icon, a pad that is no pair of one
+ * length, a word set in the middle already.
+ */
+export function headWords<F extends { elements: LayoutElement[] }>(file: F, sidesOf: (word: LayoutElement) => { left: number; right: number } | null): F {
+  const laid = headsIn(file.elements, sidesOf);
+  return laid === null ? file : { ...file, elements: laid };
+}
+function headsIn(elements: readonly LayoutElement[], sidesOf: (word: LayoutElement) => { left: number; right: number } | null): LayoutElement[] | null {
+  let laid: LayoutElement[] | null = null;
+  elements.forEach((el, at) => {
+    const under = el.children === undefined ? null : headsIn(el.children, sidesOf);
+    const pad = el.pad;
+    const head = el.part !== undefined && isWord(el) && el.size !== undefined && (el.lines ?? 1) === 1 && el.icon === undefined && (el.align === 'left' || el.align === 'right')
+      && Array.isArray(pad) && pad.length === HALF && pad[0] === pad[1] && pad[0]! > 0;
+    if (under === null && !head) return;
+    laid ??= elements.slice();
+    const kids = under === null ? {} : { children: under };
+    if (!head) { laid[at] = { ...el, ...kids }; return; }
+    const room = (pad as number[])[0]!;
+    const sides = sidesOf(el);
+    // The ink begins `left` after the letters' start and ends `right` before their end: the letters' middle
+    // stands half the difference before the ink's, so the room gives that difference at the end it is owed.
+    const more = sides === null ? 0 : sides.left - sides.right;
+    const ends: [number, number] = Math.abs(more) >= room ? [room, room] : more > 0 ? [room - more, room] : [room, room + more];
+    laid[at] = { ...el, ...kids, align: 'center', pad: ends };
+  });
+  return laid;
+}
+
 /** Where a word's ink stands in its letters, in px at the word's size: how far after the first letter's start it begins, how far before the last letter's end it ends, and how high its capitals and figures stand over the baseline. */
 export interface WordInk { left: number; right: number; caps: number }
 interface FaceInk { caps: number; sides: Record<string, [number, number] | undefined>; tails?: Record<string, number | undefined> }
