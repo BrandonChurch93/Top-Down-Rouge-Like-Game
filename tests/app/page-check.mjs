@@ -2733,7 +2733,10 @@ try {
     const PICTURES = 240;
     /** The window a window turns to: the two phones turn to each other; the others are not turned. */
     const TURNS = { phoneUpright: 'phoneSideways', phoneSideways: 'phoneUpright' };
-    const layoutFile = /_(computer|ipad|upright_phone|sideways_phone)(_t\d+)?-[^/]*\.js$/;
+    // A layout's own chunk, by its name in the build, in both cuts of the build's chunks: `<screen>_<family>
+    // [_t<size>]-<hash>.js` until T53, `layouts-<family>[_t<size>]-<screen>-<hash>.js` since (vite.config.ts, the
+    // sheets builder's cut of the layouts by family, size and screen). The first group is the family.
+    const layoutFile = /(?:_|\/layouts-)(computer|ipad|upright_phone|sideways_phone)(_t\d+)?-[^/]*\.js$/;
     const open = async (name) => {
       const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
       const page = await context.newPage();
@@ -2793,9 +2796,11 @@ try {
         // on the page before the net can go, asked no more than once: since T52 the Title's own words are
         // measured by it (src/ui/compose.ts, the one-line words), so it is asked at the Title and no more at
         // the press. The count is of every answer from the page's opening to the first step, and the line says
-        // where it was asked.
+        // where it was asked. Since T53 the build cuts the table in more files than one (the table's own chunk
+        // and what it shares with the data): each file of it is to come, and none twice.
         const tables = all.filter((r) => /face-table[^/]*\.js$/.test(r.url));
-        return { begun, files: came.length, bytes: came.reduce((sum, r) => sum + r.bytes, 0), forms: forms.length, formBytes: forms.reduce((sum, r) => sum + r.bytes, 0), table: tables.length, tableAt: tables.map((r) => r.phase), kinds: kindsOf(came.filter((r) => !layoutFile.test(r.url))) };
+        const tableFiles = new Set(tables.map((r) => r.url)).size;
+        return { begun, files: came.length, bytes: came.reduce((sum, r) => sum + r.bytes, 0), forms: forms.length, formBytes: forms.reduce((sum, r) => sum + r.bytes, 0), table: tables.length, tableFiles, tableAt: tables.map((r) => r.phase), kinds: kindsOf(came.filter((r) => !layoutFile.test(r.url))) };
       };
       /** What stands, drawn: the screen, what is laid, the controls that take a press. */
       const stands = () => run(async () => {
@@ -2832,15 +2837,15 @@ try {
         }, [to, CHUNK * 4]);
         const now = await q.stands();
         const forms = inRide(q).filter((a) => layoutFile.test(a.url));
-        say(start2.begun.riding === true && turned.window === to && now.family !== was.family && now.canvas?.[0] === now.window?.[0] && now.canvas?.[1] === now.window?.[1] && forms.length > 0 && forms.every((a) => a.url.includes(`_${now.family}`)) && turned.ticks?.[1] > turned.ticks?.[0] && q.faults.length === 0,
+        say(start2.begun.riding === true && turned.window === to && now.family !== was.family && now.canvas?.[0] === now.window?.[0] && now.canvas?.[1] === now.window?.[1] && forms.length > 0 && forms.every((a) => layoutFile.exec(a.url)?.[1] === now.family) && turned.ticks?.[1] > turned.ticks?.[0] && q.faults.length === 0,
           `${name}: net: (2) turned to ${to} with the net there: ${forms.length} layouts of ${now.family} are asked at the turn, the ride waits on them, takes the family and goes on: ${JSON.stringify({ was: was.family, now: now.family, window: now.window, canvas: now.canvas, turned, faults: q.faults, fault: turned.fault ?? now.fault })}`);
         other = now.family ?? null;
         await q.context.close();
       }
       const p = await open(name);
       const start = await p.begin();
-      say(start.begun.riding === true && start.forms > 0 && start.table === 1,
-        `${name}: net: (1) before the ride's first step the page asks the site for ${start.forms} layouts of ${start.begun.family}, ${start.formBytes} bytes, and the widths' table has come once from the page's opening on (${start.table}, asked at ${JSON.stringify(start.tableAt)}); in all ${start.files} files, ${start.bytes} bytes, from the press of RIDE to the first step (the files that are no layouts, [files, bytes] by kind: ${JSON.stringify(start.kinds)}): ${JSON.stringify(start.begun)}`);
+      say(start.begun.riding === true && start.forms > 0 && start.table > 0 && start.table === start.tableFiles,
+        `${name}: net: (1) before the ride's first step the page asks the site for ${start.forms} layouts of ${start.begun.family}, ${start.formBytes} bytes, and the widths' table has come, each file of it once, from the page's opening on (${start.table} answers of ${start.tableFiles} files, asked at ${JSON.stringify(start.tableAt)}); in all ${start.files} files, ${start.bytes} bytes, from the press of RIDE to the first step (the files that are no layouts, [files, bytes] by kind: ${JSON.stringify(start.kinds)}): ${JSON.stringify(start.begun)}`);
       // THE RIDE'S FIRST STEP IS TAKEN WITH THE NET THERE. At it the level after is fetched ahead (row (a), the
       // lead's ruling of Dec 5, 2026, 9:10 PM MT: "ahead is called at the rides first step, not at the lands
       // answer"), so those files are asked for after the press BY DESIGN; before the ruling they were asked for
