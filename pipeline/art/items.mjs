@@ -10,6 +10,9 @@
 // planning's index holds them (research/round7/compose/art/art_index.json). The cut is the planning's own
 // rule (research/round7/compose/art/artlib.py, piece()) and nothing more: no pixel is repainted. Then the
 // picture is scaled down to the recipe's long side, never up, and written as WebP.
+// A row may name its own `size` [width, height] (the mount cue's 18 stages: the lead's rulings of Dec 6, 2026,
+// 2:46 and 3:02 AM MT): then the cut is scaled down to that size and no other; never up, and its shape kept
+// to within the rounding of a side to whole pixels. The size is the row's, typed nowhere here.
 // It reads no clock and no random number: the same recipe and originals give the same files.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -28,6 +31,8 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 // own (src/app/doorways/picture-memory.mjs), read here and typed nowhere else in the pack.
 export const ITEMS = { part: 'assets-src/items', recipe: 'assets-src/items/recipe.json', out: 'public/assets/items', folder: 'items', packer: 'items', json: 'pack.json', hold: ASKED };
 const CHANNELS = 4;
+/** Half a pixel: what rounding a side to whole pixels can move it by. A limit of the sum, not of the game. */
+const ROUND_PX = 0.5;
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 /**
@@ -91,6 +96,22 @@ export function isolate(img, box, grow, over) {
   return { img: out, cleared, kept, pieces: held };
 }
 
+/**
+ * What is wrong with a row's own `size` for a cut of this size, or null: it is never larger than the cut
+ * (nothing is scaled up), never longer than the recipe's long side, and it keeps the cut's shape: each side is
+ * the cut's side by one scale, to within the half pixel a rounding to whole pixels can move it.
+ * @param {[number, number]} cut @param {[number, number]} size @param {number} maxPx
+ * @returns {string | null}
+ */
+export function sizeFault(cut, size, maxPx) {
+  const [cw, ch] = cut, [w, h] = size;
+  if (w > cw || h > ch) return `its \`size\` ${w} by ${h} is larger than its cut of ${cw} by ${ch}: nothing is scaled up`;
+  if (Math.max(w, h) > maxPx) return `its \`size\` ${w} by ${h} is over the recipe's ${maxPx} px`;
+  const k = Math.min(w / cw, h / ch);
+  if (Math.abs(cw * k - w) > ROUND_PX || Math.abs(ch * k - h) > ROUND_PX) return `its \`size\` ${w} by ${h} does not keep the shape of its cut of ${cw} by ${ch}`;
+  return null;
+}
+
 /** The recipe, read and held to its own form. */
 export function readRecipe(root = ROOT) {
   const faults = [];
@@ -114,6 +135,7 @@ export function readRecipe(root = ROOT) {
     if (it.box !== null && !(Array.isArray(it.box) && it.box.length === 4 && it.box.every((v) => Number.isInteger(v) && v >= 0))) say(`${it.id}: \`box\` is neither null nor [x, y, w, h] in whole px`);
     if (it.box !== null && !Number.isInteger(it.join)) say(`${it.id}: a box asks a \`join\` in whole px`);
     if (typeof it.status !== 'string' || !it.status) say(`${it.id}: \`status\` says nothing`);
+    if (it.size !== undefined && !(Array.isArray(it.size) && it.size.length === 2 && it.size.every((v) => Number.isInteger(v) && v >= 1))) say(`${it.id}: \`size\` is no [width, height] in whole px`);
   }
   return { recipe, faults };
 }
@@ -164,8 +186,16 @@ export function buildItems(root = ROOT) {
     }
     const cutSize = [img.width, img.height];
     const long = Math.max(img.width, img.height);
-    const scaled = long > recipe.max.px;
-    if (scaled) img = resize(img, Math.max(1, Math.round((img.width * recipe.max.px) / long)), Math.max(1, Math.round((img.height * recipe.max.px) / long)));
+    let scaled = false;
+    if (it.size !== undefined) {
+      const fault = sizeFault(cutSize, it.size, recipe.max.px);
+      if (fault !== null) { faults.push(`${it.id}: ${fault}`); continue; }
+      scaled = it.size[0] !== img.width || it.size[1] !== img.height;
+      if (scaled) img = resize(img, it.size[0], it.size[1]);
+    } else {
+      scaled = long > recipe.max.px;
+      if (scaled) img = resize(img, Math.max(1, Math.round((img.width * recipe.max.px) / long)), Math.max(1, Math.round((img.height * recipe.max.px) / long)));
+    }
     const bytes = encodeWebpAlpha(img, recipe.quality.webp, recipe.quality.method);
     const file = `${it.id}.webp`;
     files.set(file, bytes);
@@ -227,6 +257,11 @@ export function checkItems({ root = ROOT, out = join(root, ITEMS.out) } = {}) {
     if (!f || sheets[f.sheet]?.file !== `${it.id}.webp` || f.from?.[0] !== `${ITEMS.part}/${it.original}`) faults.push(`${where}: ${it.id} is in the recipe and pack.json does not trace ${it.id}.webp to its original; run npm run art`);
   }
   if (sheets.length !== recipe.items.length) faults.push(`${where}: pack.json names ${sheets.length} files, the recipe ${recipe.items.length} items; run npm run art`);
+  for (const it of recipe.items) {
+    if (it.size === undefined) continue;
+    const s = sheets.find((x) => x.file === `${it.id}.webp`);
+    if (s && (s.width !== it.size[0] || s.height !== it.size[1])) faults.push(`${where}/${it.id}.webp is ${s.width} by ${s.height} in pack.json; the recipe's row says ${it.size[0]} by ${it.size[1]}; run npm run art`);
+  }
   for (const n of existsSync(out) ? readdirSync(out) : []) if (!named.has(n)) faults.push(`${where}/${n} is not named by pack.json (the folder is written by the script alone)`);
   let files = 0, bytes = 0;
   for (const s of sheets) {

@@ -3,7 +3,7 @@
  "folder": "items",
  "packer": "items",
  "status": "working pick, not approved",
- "note": "The 54 item icons (OWED O798; the lead's yes of Dec 3, 2026, 6:48 PM MT) and the two pick-up pictures of the level-up screens (`pickup_heal`, `pickup_gold`; OWED O1456, the screens' ask of Dec 5, 2026, 8:50 AM MT, built on the sheets builder's own pick, the lead not yet having ruled): each a plain crop of a picture of references/drafts/, by the planning's own index. Nothing is repainted. Every one is a working pick and not approved (the index's status_rule: a shown take with no word of Brandon's on that picture). Written by pipeline/art/items.mjs inside npm run art; never by hand.",
+ "note": "The 54 item icons (OWED O798; the lead's yes of Dec 3, 2026, 6:48 PM MT) and the two pick-up pictures of the level-up screens (`pickup_heal`, `pickup_gold`; OWED O1456, the screens' ask of Dec 5, 2026, 8:50 AM MT, built on the sheets builder's own pick, the lead not yet having ruled): each a plain crop of a picture of references/drafts/, by the planning's own index. Nothing is repainted. Every one of these 56 is a working pick and not approved (the index's status_rule: a shown take with no word of Brandon's on that picture). Written by pipeline/art/items.mjs inside npm run art; never by hand. THE MOUNT CUE (OWED O1717, O1718; the lead's rulings of Dec 6, 2026, 2:46, 2:52 and 3:02 AM MT): the 18 stages of the six mutation lines (`mutation_<line>_<stage>`, the data's own ids, src/data/tables.json), each the whole picture of its approved copy under references/approved/ (the same blob as the index's piece), scaled down to its row's own `size`: whole in the largest square the cue's three screens ask in the four windows, its shape kept, never up (tests/world/sheets/cue.test.ts reads the layouts and holds each size). These 18 carry the index's status `passed` (Brandon's pick of Nov 28, 2026, a lock for drawing; the index's own words: a pick is not a final approval); the other 56 stay working picks.",
  "index": {
   "path": "research/round7/compose/art/art_index.json",
   "made": "Dec 1, 2026, 1:25 AM MT",
@@ -852,6 +852,294 @@
    "join": 6,
    "status": "working pick",
    "tile": "PA3-4"
+  },
+  {
+   "id": "mutation_fire_ember_hooves",
+   "kind": "card picture",
+   "name": "Ember Hooves",
+   "original": "original/Dusk Knight - Approved - MU5-4 - Mutation on the horse Fire step 1 - 1448x1086.png",
+   "from": "references/approved/Dusk Knight - Approved - MU5-4 - Mutation on the horse Fire step 1 - 1448x1086.png",
+   "sha256": "6a65a669f5a7637e914bc4d866fc6d29a0533c22cca0bbb5564580d404560051",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU5-4",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_fire_blazing_hooves",
+   "kind": "card picture",
+   "name": "Blazing Hooves",
+   "original": "original/Dusk Knight - Approved - MU5-5 - Mutation on the horse Fire step 2 - 1448x1086.png",
+   "from": "references/approved/Dusk Knight - Approved - MU5-5 - Mutation on the horse Fire step 2 - 1448x1086.png",
+   "sha256": "a45452e4bb1e320514501a436b72cdcf321f423e723e3674a46d883aff816ef7",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU5-5",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_fire_scorched_earth",
+   "kind": "card picture",
+   "name": "Scorched Earth",
+   "original": "original/Dusk Knight - Approved - MU5-6 - Mutation on the horse Fire step 3 - 1448x1086.png",
+   "from": "references/approved/Dusk Knight - Approved - MU5-6 - Mutation on the horse Fire step 3 - 1448x1086.png",
+   "sha256": "be3aafea8d2809b7b372cf8ab24a5b89c01c76772ff637bcb5f771cc28c1e6cc",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU5-6",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_storm_static_charge",
+   "kind": "card picture",
+   "name": "Static Charge",
+   "original": "original/Dusk Knight - Approved - MU7-4 - Mutation on the horse Storm step 1 - 1449x1085.png",
+   "from": "references/approved/Dusk Knight - Approved - MU7-4 - Mutation on the horse Storm step 1 - 1449x1085.png",
+   "sha256": "03708a21885f57b28648914f3ec776b5ba8ba9ce5fe9a36d889a2cb86d908512",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU7-4",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_storm_stormcrest",
+   "kind": "card picture",
+   "name": "Stormcrest",
+   "original": "original/Dusk Knight - Approved - MU7-5 - Mutation on the horse Storm step 2 - 1450x1085.png",
+   "from": "references/approved/Dusk Knight - Approved - MU7-5 - Mutation on the horse Storm step 2 - 1450x1085.png",
+   "sha256": "69c940fdb207443498896bc9ca5ae9bf3eb8470316215998ba9b9df4bcc0607c",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU7-5",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_storm_living_lightning",
+   "kind": "card picture",
+   "name": "Living Lightning",
+   "original": "original/Dusk Knight - Approved - MU7-6 - Mutation on the horse Storm step 3 - 1450x1085.png",
+   "from": "references/approved/Dusk Knight - Approved - MU7-6 - Mutation on the horse Storm step 3 - 1450x1085.png",
+   "sha256": "20c83642ed5da337d84578c7166bc2eec2a1a8d2330fb285b11c0aacd6692ed6",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU7-6",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_steel_forged_plate",
+   "kind": "card picture",
+   "name": "Forged Plate",
+   "original": "original/Dusk Knight - Approved - MU5-1 - Mutation on the horse Steel step 1 - 1448x1086.png",
+   "from": "references/approved/Dusk Knight - Approved - MU5-1 - Mutation on the horse Steel step 1 - 1448x1086.png",
+   "sha256": "848dec89c3128334f467499777f3aa0ebe8dc24acf17afc42e5315df87440a92",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU5-1",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_steel_war_barding",
+   "kind": "card picture",
+   "name": "War Barding",
+   "original": "original/Dusk Knight - Approved - MU5-2 - Mutation on the horse Steel step 2 - 1448x1086.png",
+   "from": "references/approved/Dusk Knight - Approved - MU5-2 - Mutation on the horse Steel step 2 - 1448x1086.png",
+   "sha256": "fe1e6b69c761c1b84159432304855789330faeb0508363360381bac8334cd2e7",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU5-2",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_steel_ironclad",
+   "kind": "card picture",
+   "name": "Ironclad",
+   "original": "original/Dusk Knight - Approved - MU5-3 - Mutation on the horse Steel step 3 - 1448x1086.png",
+   "from": "references/approved/Dusk Knight - Approved - MU5-3 - Mutation on the horse Steel step 3 - 1448x1086.png",
+   "sha256": "131238c2cd792769561f0966c5368b8b7d98e520aeacc9358c643409017db74d",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU5-3",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_blight_blight_veins",
+   "kind": "card picture",
+   "name": "Blight Veins",
+   "original": "original/Dusk Knight - Approved - MU7-1 - Mutation on the horse Blight step 1 - 1449x1085.png",
+   "from": "references/approved/Dusk Knight - Approved - MU7-1 - Mutation on the horse Blight step 1 - 1449x1085.png",
+   "sha256": "20d7facf50b03225a4a9c71357acd4d736a25d7a45d72bbbf4b224602e5f8653",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU7-1",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_blight_plague_hide",
+   "kind": "card picture",
+   "name": "Plague Hide",
+   "original": "original/Dusk Knight - Approved - MU7-2 - Mutation on the horse Blight step 2 - 1450x1085.png",
+   "from": "references/approved/Dusk Knight - Approved - MU7-2 - Mutation on the horse Blight step 2 - 1450x1085.png",
+   "sha256": "fca541ff9221f036f427a43922861d17101abff82b7ef835c7051d6c989d9152",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU7-2",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_blight_blightborn",
+   "kind": "card picture",
+   "name": "Blightborn",
+   "original": "original/Dusk Knight - Approved - MU7-3 - Mutation on the horse Blight step 3 - 1450x1085.png",
+   "from": "references/approved/Dusk Knight - Approved - MU7-3 - Mutation on the horse Blight step 3 - 1450x1085.png",
+   "sha256": "f85eaa9baaf9c40f45dd19af26d11716695ce05923f0780e97b4ab9b79c9d14b",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU7-3",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_frost_frost_breath",
+   "kind": "card picture",
+   "name": "Frost Breath",
+   "original": "original/Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png",
+   "from": "references/approved/Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png",
+   "sha256": "39459dea3a534e05d1d5ec0743b68f041997def5bc14f34ef4d3657871c9e59c",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU6-1",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_frost_rime_horns",
+   "kind": "card picture",
+   "name": "Rime Horns",
+   "original": "original/Dusk Knight - Approved - MU6-2 - Mutation on the horse Frost step 2 - 1450x1085.png",
+   "from": "references/approved/Dusk Knight - Approved - MU6-2 - Mutation on the horse Frost step 2 - 1450x1085.png",
+   "sha256": "9bb8430dc8a35fb0ed26928dfdbff621b0d80af2478fadf213cc848e73a3130b",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU6-2",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_frost_winter_crown",
+   "kind": "card picture",
+   "name": "Winter Crown",
+   "original": "original/Dusk Knight - Approved - MU6-3 - Mutation on the horse Frost step 3 - 1450x1085.png",
+   "from": "references/approved/Dusk Knight - Approved - MU6-3 - Mutation on the horse Frost step 3 - 1450x1085.png",
+   "sha256": "06ce828ad917a879324603503e3732c531be25a97d355f72b0e008145d9324b9",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU6-3",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_holy_halo",
+   "kind": "card picture",
+   "name": "Halo",
+   "original": "original/Dusk Knight - Approved - MU6-4 - Mutation on the horse Holy step 1 - 1449x1085.png",
+   "from": "references/approved/Dusk Knight - Approved - MU6-4 - Mutation on the horse Holy step 1 - 1449x1085.png",
+   "sha256": "b633c9f2a8c6ced47c13162c91618bef3be16f93c3572c3644a410d863a80852",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU6-4 take 2",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_holy_wings_of_light",
+   "kind": "card picture",
+   "name": "Wings Of Light",
+   "original": "original/Dusk Knight - Approved - MU6-5 - Mutation on the horse Holy step 2 - 1450x1085.png",
+   "from": "references/approved/Dusk Knight - Approved - MU6-5 - Mutation on the horse Holy step 2 - 1450x1085.png",
+   "sha256": "0de9e9d916f0ea11eecd418dd3d4f88ea165d3f013b133b457890c4bddfa239e",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU6-5 take 2",
+   "size": [
+    144,
+    108
+   ]
+  },
+  {
+   "id": "mutation_holy_radiant_glory",
+   "kind": "card picture",
+   "name": "Radiant Glory",
+   "original": "original/Dusk Knight - Approved - MU6-6 - Mutation on the horse Holy step 3 - 1450x1085.png",
+   "from": "references/approved/Dusk Knight - Approved - MU6-6 - Mutation on the horse Holy step 3 - 1450x1085.png",
+   "sha256": "08d7f75639b5e2dc771b4c50f0cc49e1920d4a59df1f984bef2ee9fa04bfbf06",
+   "box": null,
+   "join": null,
+   "status": "passed",
+   "tile": "MU6-6 take 2",
+   "size": [
+    144,
+    108
+   ]
   }
  ]
 }

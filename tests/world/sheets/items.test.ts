@@ -1,8 +1,10 @@
 // The item icons (OWED O798; pipeline/art/items.mjs inside npm run art): 54 single pictures a screen places
 // by name, and the two pick-up pictures the level-up screens place (OWED O1456, the screens' ask of Dec 5,
-// 2026): 56. Held here: the recipe's 56 are whole and are working picks, not approved; every original is the
-// planning record's own file, byte for byte; the planning's rule clears a neighbour's paint and nothing else;
-// the files are the ones the script makes; no layout draws an item larger than its file.
+// 2026): 56; and the mount cue's 18 stages (OWED O1717, O1718; the lead's rulings of Dec 6, 2026, 2:46 and
+// 3:02 AM MT), each at its row's own size: 74. Held here: the recipe's 74 are whole; the 56 are working picks,
+// not approved, the 18 carry the index's `passed`; every original is the planning record's own file, byte for
+// byte; the planning's rule clears a neighbour's paint and nothing else; the files are the ones the script
+// makes; no layout draws an item larger than its file (the 18 stages: tests/world/sheets/cue.test.ts).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -22,7 +24,7 @@ const FILE_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 
-type Item = { id: string; kind: string; original: string; from: string; sha256: string; box: [number, number, number, number] | null; join: number | null; status: string; tile?: string };
+type Item = { id: string; kind: string; original: string; from: string; sha256: string; box: [number, number, number, number] | null; join: number | null; status: string; tile?: string; size?: [number, number] };
 type Sheet = { file: string; width: number; height: number; bytes: number; sha256: string; hold?: string };
 
 const WORK = join(ROOT, 'out/work/items-vitest');
@@ -34,6 +36,12 @@ const INDEX_MAX_BYTES = 64 * 1024 * 1024;
 /** The time allowed a test that cuts pictures and writes files, on a machine that also runs the whole set. */
 const SLOW_MS = 120_000;
 const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT }).toString().trim();
+/** The kind and the status the planning's index gives a stage of the mount cue, and the words ASSETS.md says of its original. */
+const STAGE_KIND = 'card picture';
+const STAGE_STATUS = 'passed';
+const STAGE_SAID = 'PASSED, NOT A FINAL APPROVAL';
+/** The head of a stage's id in the data (src/data/tables.json, `mutations.rows.<line>.stages[].id`). */
+const STAGE_HEAD = 'mutation_';
 
 afterAll(() => rmSync(WORK, { recursive: true, force: true }));
 
@@ -46,12 +54,14 @@ function picture(w: number, h: number, rects: [number, number, number, number, n
 const alphaAt = (img: { width: number; data: Uint8Array }, x: number, y: number) => img.data[(y * img.width + x) * 4 + 3];
 
 describe('the item icons: the recipe', () => {
-  it('names 56 items once each: 18 weapons, 18 evolved, 6 fused, 12 relics, 2 pick-ups', () => {
+  it('names 74 items once each: 18 weapons, 18 evolved, 6 fused, 12 relics, 2 pick-ups, the mount cue\'s 18 stages', () => {
     expect(readRecipe().faults).toEqual([]);
     expect(new Set(recipe.items.map((i) => i.id)).size).toBe(recipe.items.length);
     const kinds: Record<string, number> = {};
     for (const i of recipe.items) kinds[i.kind] = (kinds[i.kind] ?? 0) + 1;
-    expect(kinds).toEqual({ 'weapon icon': 18, 'evolved icon': 18, 'fused icon': 6, 'relic icon': 12, pickup: 2 });
+    expect(kinds).toEqual({ 'weapon icon': 18, 'evolved icon': 18, 'fused icon': 6, 'relic icon': 12, pickup: 2, [STAGE_KIND]: 18 });
+    // a row with a size of its own is a stage of the mount cue and no other (tests/world/sheets/cue.test.ts holds each size)
+    expect(recipe.items.filter((i) => (i.size !== undefined) !== (i.kind === STAGE_KIND)).map((i) => i.id)).toEqual([]);
   });
 
   it('names each item by the data\'s own id: a weapon, its evolved form, a fusion, a relic (the screens\' ask, Dec 3, 2026)', () => {
@@ -111,20 +121,25 @@ describe('the item icons: the recipe', () => {
     }
   });
 
-  it('says of the whole and of each item that it is a working pick, not approved', () => {
+  it('says of the whole and of each item that it is a working pick, not approved; of a stage of the mount cue, that it is passed and not finally approved', () => {
     expect(recipe.status).toMatch(/working pick/);
     expect(recipe.status).toMatch(/not approved/);
-    expect(recipe.items.filter((i) => i.status !== 'working pick').map((i) => i.id)).toEqual([]);
+    // the 18 stages carry the planning index's own status (tests/world/sheets/cue.test.ts holds each to its piece); every other row is a working pick
+    expect(recipe.items.filter((i) => i.status !== (i.kind === STAGE_KIND ? STAGE_STATUS : 'working pick')).map((i) => i.id)).toEqual([]);
     expect(pack.status).toBe(recipe.status);
     const ledger = readFileSync(join(ROOT, 'ASSETS.md'), 'utf8').split('\n');
-    const unsaid = [...new Set(recipe.items.map((i) => `${ITEMS.part}/${i.original}`))].filter((p) => !ledger.some((l) => l.startsWith(`| \`${p}\``) && l.includes('WORKING PICK, NOT APPROVED')));
+    const said = (kind: string) => (kind === STAGE_KIND ? STAGE_SAID : 'WORKING PICK, NOT APPROVED');
+    const unsaid = [...new Map(recipe.items.map((i) => [`${ITEMS.part}/${i.original}`, said(i.kind)])).entries()].filter(([p, words]) => !ledger.some((l) => l.startsWith(`| \`${p}\``) && l.includes(words))).map(([p]) => p);
     expect(unsaid).toEqual([]);
+    // and no original of a stage is said to be a working pick, nor one of the others to be passed
+    const crossed = [...new Map(recipe.items.map((i) => [`${ITEMS.part}/${i.original}`, said(i.kind === STAGE_KIND ? '' : STAGE_KIND)])).entries()].filter(([p, words]) => ledger.some((l) => l.startsWith(`| \`${p}\``) && l.includes(words))).map(([p]) => p);
+    expect(crossed).toEqual([]);
   });
 
   it('holds every original as the planning record\'s own file, byte for byte (git\'s own sum of each)', () => {
     const pairs = [...new Map(recipe.items.map((i) => [i.original, i.from])).entries()];
-    expect(pairs).toHaveLength(33);
-    // two calls of git for the 33: the sums of the copies as files, the sums of the record's own in the commit
+    expect(pairs).toHaveLength(51);
+    // two calls of git for the 51: the sums of the copies as files, the sums of the record's own in the commit
     const copies = git('hash-object', '--', ...pairs.map(([original]) => join(ITEMS.part, original))).split('\n');
     const record = new Map(git('ls-tree', '-r', '-z', 'HEAD', '--', ...new Set(pairs.map(([, from]) => from.slice(0, from.lastIndexOf('/'))))).split('\0').filter((l) => l !== '').map((l) => { const [head, path] = l.split('\t'); return [path, head.split(' ')[2]] as [string, string]; }));
     expect(copies).toHaveLength(pairs.length);
@@ -217,7 +232,10 @@ describe('the item icons: the files of public/assets/items/', () => {
       const [cw, ch] = i.box ? [i.box[2], i.box[3]] : sizeOf(i.original);
       const long = Math.max(cw, ch);
       const k = long > recipe.max.px ? recipe.max.px / long : 1;
-      expect([i.id, w, h]).toEqual([i.id, Math.max(1, Math.round(cw * k)), Math.max(1, Math.round(ch * k))]);
+      // a row's own size is its file's size (the mount cue's stages), and is never larger than its cut
+      const [ew, eh] = i.size ?? [Math.max(1, Math.round(cw * k)), Math.max(1, Math.round(ch * k))];
+      expect([i.id, w, h]).toEqual([i.id, ew, eh]);
+      expect(w <= cw && h <= ch, `${i.id}: never scaled up`).toBe(true);
       expect(Math.max(w, h)).toBeLessThanOrEqual(recipe.max.px);
       memory += w * h * 4;
     }
@@ -301,11 +319,25 @@ describe('the item icons: what the screens ask', () => {
     }
   }
   const ids = new Set(recipe.items.map((i) => i.id));
-  const mineOnly = asked.filter((a) => ids.has(a.id));
+  /** The tail by which a layout names a larger cut of a picture (research/round7/compose/dk/art.py l.39). */
+  const CUT_TAIL = /_\d+$/;
+  // The mount cue's 18 stages are cut at the cue's own size (their rows' `size`), and the Stable asks them
+  // larger: what a layout may ask of those is held whole by tests/world/sheets/cue.test.ts (no window's cue
+  // asks one larger than its file; the Stable alone does, and there a picture is never drawn larger than its
+  // file). The cap below is held for every other item, as before.
+  const staged = new Set(recipe.items.filter((i) => i.size !== undefined).map((i) => i.id));
+  const mineOnly = asked.filter((a) => ids.has(a.id) && !staged.has(a.id));
 
-  it('finds the layouts\' items, and each of the 56 is asked by a layout', () => {
+  it('finds the layouts\' items: each of the 56 is asked by a layout, and each stage of the mount cue a layout names is one of the 18', () => {
     expect(mineOnly.length).toBeGreaterThan(recipe.items.length);
-    expect([...ids].filter((id) => !mineOnly.some((a) => a.id === id))).toEqual([]);
+    expect([...ids].filter((id) => !staged.has(id) && !mineOnly.some((a) => a.id === id))).toEqual([]);
+    // The layouts are composed states: they show some of the 18 stages, and in the game any stage can stand in
+    // the cue's square (tests/world/sheets/cue.test.ts). A layout names a larger cut of a picture by a tail of
+    // its side (`<id>_1280.webp`; src/ui/item-art.ts, CUT: every cut of an item is that item's one file).
+    expect(staged.size).toBe(recipe.items.filter((i) => i.kind === STAGE_KIND).length);
+    const stages = [...new Set(asked.map((a) => a.id).filter((id) => id.startsWith(STAGE_HEAD)).map((id) => (ids.has(id) ? id : id.replace(CUT_TAIL, ''))))];
+    expect(stages.length).toBeGreaterThan(0);
+    expect(stages.filter((id) => !staged.has(id))).toEqual([]);
   });
 
   /** Each ask that draws an item larger than its file though the file was scaled down; `shrink` makes the files smaller for the control. */

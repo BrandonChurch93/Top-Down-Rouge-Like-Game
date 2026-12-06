@@ -29,6 +29,19 @@ EVERY ONE OF THE 56 IS A WORKING PICK AND IS NOT APPROVED. The planning's index 
 PICK, the long side of 432 px: the largest any layout of src/ui/layouts draws an item, MEASURED on WORLD 14 97f43fcb by the layouts' boxes (fit contain) times px_per_pt of src/data/ui/rules.json: computer 351 px, ipad 430 px, the phones 430 px; tests/world/sheets/items.test.ts holds that no layout draws one larger than its file. A picture is scaled down to this long side, never up.
 PICK, the file's form: lossy WebP of quality 90 by the writer's method 4, the alpha kept whole, as the planning's own cache was written (research/round7/compose/art/artlib.py: quality=90, method=4). Method 6 was measured: 3.3 s a file against 0.07 s for a hundredth less bytes; not taken.
 
+## The mount cue's 18 stages (OWED O1717, O1718; Dec 6, 2026)
+
+The lead's rulings of Dec 6, 2026, 2:46, 2:52 and 3:02 AM MT: the square before "Your mount gains ..." on the screens that stand over a ride (`evolution`, `evolve_fuse_choice`, `fusion`) shows the stage's own picture, cut at the cue's own size; a picture is never drawn larger than its file.
+
+- `original/` holds 18 more pictures (51 in all): the approved copies `references/approved/Dusk Knight - Approved - MU<n>-<m> - Mutation on the horse <Line> step <n> - <W>x<H>.png`, byte copies, each the same blob as the planning index's piece (`references/drafts/round-4/clean/`; for the Holy line, take 2). 16,192,556 bytes; the largest 1,180,761. MEASURED on each file's own block (`tools/lib/c2pa.mjs`): model `gpt-image-2.6-flare`, `OpenAI Media Service API`, made Nov 28, 2026, 3:31 to 3:36 PM MT.
+- `recipe.json` holds 18 more rows (74 in all): `id` is the data's own (`src/data/tables.json`, `mutations.rows.<line>.stages[].id`), `kind` and `status` the index's (`card picture`, `passed`), `box` and `join` null (the whole picture), and a field no other row has: `size`, [width, height].
+- `size` is the source whole in the largest square the cue's three screens ask in the four windows, its shape kept, never up: 144 by 108 for all 18 (the phones' `evolve_fuse_choice` asks 144 by 112.5 px: 48 by 37.5 pt at 3 px a pt). `tests/world/sheets/cue.test.ts` reads the layouts and holds each row's size to that sum; no number of it is typed in the script.
+- `pipeline/art/items.mjs` scales a row with a `size` down to that size and no other; it stops where a size is larger than its cut, longer than the recipe's long side, or does not keep the cut's shape to within the half pixel of a rounding (`sizeFault`). `--check` holds each file to its row's size.
+- STATUS: `passed`, the index's own word: Brandon's pick of Nov 28, 2026 ("All the new effects, mutations look great to me"), a lock for drawing. A pick is not a final approval (the index's record says so), and the 18 at this size were never shown to him.
+- THE STABLE asks the same 18 in boxes of up to 822 by 616.5 px. There a stage stands at its file's size, 144 by 108, in the middle of its box (the lead's cap of Dec 6, 2:17 AM MT). A larger cut for the Stable is the lead's to rule; none is made here.
+- WHAT IT COSTS (MEASURED, `node pipeline/art/items.mjs --report`): 18 files, 106,056 bytes; 1,119,744 bytes of picture memory if all 18 are held at once (the ledger's group `asked` counts them so).
+- NOT BOUND YET: `src/ui/item-art.ts` (the screens') names the weapons, the evolved, the fusions, the relics and the two pick-ups as single files; a mutation's id is not among them, so no screen asks for these 18 until the screens' builder binds them.
+
 ## What the rule cleared, and what it could not judge (MEASURED, `node pipeline/art/items.mjs --report`)
 
 - All 32 boxed pictures are ONE joined piece each; none is cut by its box (a piece the box cuts is never kept in part, and the script stops when the rule keeps no paint).

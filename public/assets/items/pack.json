@@ -5,7 +5,7 @@
  "note": "Single pictures a screen places by name, made by pipeline/art/items.mjs inside npm run art from assets-src/items/recipe.json; never by hand. Each is a plain crop of its original by the planning's own index; nothing is repainted. `sheets[]` is the list of the files, `frames{}` traces each to its original (tools/marks.mjs).",
  "maxPx": 432,
  "sources": {
-  "assets-src/items/recipe.json": "abb5ba57fd410090404fd8e6b59f7aba6e7cc35c4a733b0dfa78b03ab50d5a0a"
+  "assets-src/items/recipe.json": "e05dadbd929f7168422e30170e2ecde7cff59a95e654448b133a01f7b3500de3"
  },
  "originals": {
   "assets-src/items/original/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png": "b5e2ad11e5749887240fd8dfc8b574053d3b8c3bc9796d5392cbca0575ebf168",
@@ -33,6 +33,24 @@
   "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png": "801dcb97d5352b816d714e5487f15cccd06991a3a3359845c436eaa3e25ae9fa",
   "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-3 - Clean - 1254x1254.png": "17307b04a2c77bf6462950f4d16ac897dd8efa50c35840935f101a281fa17dd3",
   "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png": "d3edd91204ef9ffc43ff4d520e6173e82d078717b6c80f535bf2e6c6545f5141",
+  "assets-src/items/original/Dusk Knight - Approved - MU7-1 - Mutation on the horse Blight step 1 - 1449x1085.png": "20d7facf50b03225a4a9c71357acd4d736a25d7a45d72bbbf4b224602e5f8653",
+  "assets-src/items/original/Dusk Knight - Approved - MU7-3 - Mutation on the horse Blight step 3 - 1450x1085.png": "f85eaa9baaf9c40f45dd19af26d11716695ce05923f0780e97b4ab9b79c9d14b",
+  "assets-src/items/original/Dusk Knight - Approved - MU7-2 - Mutation on the horse Blight step 2 - 1450x1085.png": "fca541ff9221f036f427a43922861d17101abff82b7ef835c7051d6c989d9152",
+  "assets-src/items/original/Dusk Knight - Approved - MU5-5 - Mutation on the horse Fire step 2 - 1448x1086.png": "a45452e4bb1e320514501a436b72cdcf321f423e723e3674a46d883aff816ef7",
+  "assets-src/items/original/Dusk Knight - Approved - MU5-4 - Mutation on the horse Fire step 1 - 1448x1086.png": "6a65a669f5a7637e914bc4d866fc6d29a0533c22cca0bbb5564580d404560051",
+  "assets-src/items/original/Dusk Knight - Approved - MU5-6 - Mutation on the horse Fire step 3 - 1448x1086.png": "be3aafea8d2809b7b372cf8ab24a5b89c01c76772ff637bcb5f771cc28c1e6cc",
+  "assets-src/items/original/Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png": "39459dea3a534e05d1d5ec0743b68f041997def5bc14f34ef4d3657871c9e59c",
+  "assets-src/items/original/Dusk Knight - Approved - MU6-2 - Mutation on the horse Frost step 2 - 1450x1085.png": "9bb8430dc8a35fb0ed26928dfdbff621b0d80af2478fadf213cc848e73a3130b",
+  "assets-src/items/original/Dusk Knight - Approved - MU6-3 - Mutation on the horse Frost step 3 - 1450x1085.png": "06ce828ad917a879324603503e3732c531be25a97d355f72b0e008145d9324b9",
+  "assets-src/items/original/Dusk Knight - Approved - MU6-4 - Mutation on the horse Holy step 1 - 1449x1085.png": "b633c9f2a8c6ced47c13162c91618bef3be16f93c3572c3644a410d863a80852",
+  "assets-src/items/original/Dusk Knight - Approved - MU6-6 - Mutation on the horse Holy step 3 - 1450x1085.png": "08d7f75639b5e2dc771b4c50f0cc49e1920d4a59df1f984bef2ee9fa04bfbf06",
+  "assets-src/items/original/Dusk Knight - Approved - MU6-5 - Mutation on the horse Holy step 2 - 1450x1085.png": "0de9e9d916f0ea11eecd418dd3d4f88ea165d3f013b133b457890c4bddfa239e",
+  "assets-src/items/original/Dusk Knight - Approved - MU5-1 - Mutation on the horse Steel step 1 - 1448x1086.png": "848dec89c3128334f467499777f3aa0ebe8dc24acf17afc42e5315df87440a92",
+  "assets-src/items/original/Dusk Knight - Approved - MU5-3 - Mutation on the horse Steel step 3 - 1448x1086.png": "131238c2cd792769561f0966c5368b8b7d98e520aeacc9358c643409017db74d",
+  "assets-src/items/original/Dusk Knight - Approved - MU5-2 - Mutation on the horse Steel step 2 - 1448x1086.png": "fe1e6b69c761c1b84159432304855789330faeb0508363360381bac8334cd2e7",
+  "assets-src/items/original/Dusk Knight - Approved - MU7-6 - Mutation on the horse Storm step 3 - 1450x1085.png": "20c83642ed5da337d84578c7166bc2eec2a1a8d2330fb285b11c0aacd6692ed6",
+  "assets-src/items/original/Dusk Knight - Approved - MU7-4 - Mutation on the horse Storm step 1 - 1449x1085.png": "03708a21885f57b28648914f3ec776b5ba8ba9ce5fe9a36d889a2cb86d908512",
+  "assets-src/items/original/Dusk Knight - Approved - MU7-5 - Mutation on the horse Storm step 2 - 1450x1085.png": "69c940fdb207443498896bc9ca5ae9bf3eb8470316215998ba9b9df4bcc0607c",
   "assets-src/items/original/Rouge lite Game - Round 3 PA3 - Clean - 1672x941.png": "767ebeaa14840f883407bc456991b1603853cac05dca41dd01ffd93443d8f2db",
   "assets-src/items/original/Rouge lite Game - Round 3 PA4 - Clean - 1672x941.png": "acbd1e8f008d721a4fb043be96d360950f0cbb42148afe5e098349ee49ae4e59",
   "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png": "872faaa51d83d533905656b752b9327c7c859e60ea23e13f59f505592babe9b0",
@@ -289,6 +307,150 @@
    "height": 432,
    "bytes": 24474,
    "sha256": "af56769d1c0a06a255dd4d27e8e6913cbe14925d0defbf3caf829879ff9ff89d",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_blight_blight_veins.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 5094,
+   "sha256": "6d3cf3a06939a9a8d0cebf0726ecb11df2a09f9c7828b0dd6cc1b77e9011a4d8",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_blight_blightborn.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 5378,
+   "sha256": "cc72720f3af889e5ec5ff911ba67be6c98d145aa941e74be954bcfb6fd053ed6",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_blight_plague_hide.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 5084,
+   "sha256": "b0b35b95f18d6c6d2568bbe6c3d2202fc504393250037bf4faebb87512c4bacf",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_fire_blazing_hooves.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 6440,
+   "sha256": "28207d7e06169b488a8c073c7e7ac0a841de373e6f2a41fa0e6d49193b3aa8dc",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_fire_ember_hooves.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 5834,
+   "sha256": "e906bab37bebce1f988f203b1a067001b299f40bddaa28b23c3ea3050b9104ef",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_fire_scorched_earth.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 6720,
+   "sha256": "97c9fb65cff1559bb2976bb3d7722789045e027826ad72878f22a685b2d47850",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_frost_frost_breath.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 5338,
+   "sha256": "5af72ef94e124070a5683021688292316b38dbb885bc8760729a647473fb159a",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_frost_rime_horns.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 6330,
+   "sha256": "e0239ffb5e8ed5754338e4bc4d1fb65ccaff30c3ffac9786217efca83d15237f",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_frost_winter_crown.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 6770,
+   "sha256": "b867992dfe7e759a5a3376924d9ce305d17a63aca90ffdf45515a1505ee2a473",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_holy_halo.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 5128,
+   "sha256": "edc6da3f0271244ec84e8ea1a55f0ad55d3d0642b62bc19b8aa4fe5cfa772d7a",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_holy_radiant_glory.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 5692,
+   "sha256": "24096e8a3ec39db734b75a66e5ceeb02e133586b081459b7a7a854b91053016a",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_holy_wings_of_light.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 5024,
+   "sha256": "811da26eb3af6464198eb42e68825b4e1c68db928b54ca773f922169b04335ec",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_steel_forged_plate.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 5162,
+   "sha256": "37c1eacd005da33ab040b5d2c683dee52b0e5a716683013a8494b9349168790d",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_steel_ironclad.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 5482,
+   "sha256": "82da62bcc5037ec8da931141180f2ae2378e4e6ef371c7f8fc5a883fbb13207d",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_steel_war_barding.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 5148,
+   "sha256": "66f9071e78f0755a55d661fa7c3e52411f663b319bba10637476bff32da1ea61",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_storm_living_lightning.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 7654,
+   "sha256": "959d273537ac275a58a61a56ebff58d74a88a5e0ac01000f4686164fc13a6f03",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_storm_static_charge.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 6898,
+   "sha256": "dd8f5fa3f2c69dd90f2c632571248278c6af7eeb5e0716ac8c15bcd8e6b3543d",
+   "hold": "asked"
+  },
+  {
+   "file": "mutation_storm_stormcrest.webp",
+   "width": 144,
+   "height": 108,
+   "bytes": 6880,
+   "sha256": "c6d307f57ab7ed9af2011cedcfda8863ebfbe816eea81c9abdaae4bfa7d18633",
    "hold": "asked"
   },
   {
@@ -679,156 +841,264 @@
     "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png"
    ]
   },
-  "pickup_gold/whole": {
+  "mutation_blight_blight_veins/whole": {
    "sheet": 31,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU7-1 - Mutation on the horse Blight step 1 - 1449x1085.png"
+   ]
+  },
+  "mutation_blight_blightborn/whole": {
+   "sheet": 32,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU7-3 - Mutation on the horse Blight step 3 - 1450x1085.png"
+   ]
+  },
+  "mutation_blight_plague_hide/whole": {
+   "sheet": 33,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU7-2 - Mutation on the horse Blight step 2 - 1450x1085.png"
+   ]
+  },
+  "mutation_fire_blazing_hooves/whole": {
+   "sheet": 34,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU5-5 - Mutation on the horse Fire step 2 - 1448x1086.png"
+   ]
+  },
+  "mutation_fire_ember_hooves/whole": {
+   "sheet": 35,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU5-4 - Mutation on the horse Fire step 1 - 1448x1086.png"
+   ]
+  },
+  "mutation_fire_scorched_earth/whole": {
+   "sheet": 36,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU5-6 - Mutation on the horse Fire step 3 - 1448x1086.png"
+   ]
+  },
+  "mutation_frost_frost_breath/whole": {
+   "sheet": 37,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png"
+   ]
+  },
+  "mutation_frost_rime_horns/whole": {
+   "sheet": 38,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU6-2 - Mutation on the horse Frost step 2 - 1450x1085.png"
+   ]
+  },
+  "mutation_frost_winter_crown/whole": {
+   "sheet": 39,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU6-3 - Mutation on the horse Frost step 3 - 1450x1085.png"
+   ]
+  },
+  "mutation_holy_halo/whole": {
+   "sheet": 40,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU6-4 - Mutation on the horse Holy step 1 - 1449x1085.png"
+   ]
+  },
+  "mutation_holy_radiant_glory/whole": {
+   "sheet": 41,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU6-6 - Mutation on the horse Holy step 3 - 1450x1085.png"
+   ]
+  },
+  "mutation_holy_wings_of_light/whole": {
+   "sheet": 42,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU6-5 - Mutation on the horse Holy step 2 - 1450x1085.png"
+   ]
+  },
+  "mutation_steel_forged_plate/whole": {
+   "sheet": 43,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU5-1 - Mutation on the horse Steel step 1 - 1448x1086.png"
+   ]
+  },
+  "mutation_steel_ironclad/whole": {
+   "sheet": 44,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU5-3 - Mutation on the horse Steel step 3 - 1448x1086.png"
+   ]
+  },
+  "mutation_steel_war_barding/whole": {
+   "sheet": 45,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU5-2 - Mutation on the horse Steel step 2 - 1448x1086.png"
+   ]
+  },
+  "mutation_storm_living_lightning/whole": {
+   "sheet": 46,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU7-6 - Mutation on the horse Storm step 3 - 1450x1085.png"
+   ]
+  },
+  "mutation_storm_static_charge/whole": {
+   "sheet": 47,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU7-4 - Mutation on the horse Storm step 1 - 1449x1085.png"
+   ]
+  },
+  "mutation_storm_stormcrest/whole": {
+   "sheet": 48,
+   "from": [
+    "assets-src/items/original/Dusk Knight - Approved - MU7-5 - Mutation on the horse Storm step 2 - 1450x1085.png"
+   ]
+  },
+  "pickup_gold/whole": {
+   "sheet": 49,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 PA3 - Clean - 1672x941.png"
    ]
   },
   "pickup_heal/whole": {
-   "sheet": 32,
+   "sheet": 50,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 PA4 - Clean - 1672x941.png"
    ]
   },
   "plague_mire/whole": {
-   "sheet": 33,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
-   ]
-  },
-  "pyre_nova/whole": {
-   "sheet": 34,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png"
-   ]
-  },
-  "relic_barding/whole": {
-   "sheet": 35,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_fletching/whole": {
-   "sheet": 36,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_gamblers_bones/whole": {
-   "sheet": 37,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_gilded_spurs/whole": {
-   "sheet": 38,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_grimoire/whole": {
-   "sheet": 39,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_hourglass/whole": {
-   "sheet": 40,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_lodestone/whole": {
-   "sheet": 41,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_quiver/whole": {
-   "sheet": 42,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_reliquary/whole": {
-   "sheet": 43,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_scholars_crown/whole": {
-   "sheet": 44,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_trolls_heart/whole": {
-   "sheet": 45,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
-   ]
-  },
-  "relic_whetstone/whole": {
-   "sheet": 46,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
-   ]
-  },
-  "rime_glaive/whole": {
-   "sheet": 47,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
-   ]
-  },
-  "rune_stones/whole": {
-   "sheet": 48,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png"
-   ]
-  },
-  "saints_ray/whole": {
-   "sheet": 49,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
-   ]
-  },
-  "spiked_flail/whole": {
-   "sheet": 50,
-   "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png"
-   ]
-  },
-  "storm_falcons/whole": {
    "sheet": 51,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
    ]
   },
-  "stormward_snares/whole": {
+  "pyre_nova/whole": {
    "sheet": 52,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "relic_barding/whole": {
+   "sheet": 53,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_fletching/whole": {
+   "sheet": 54,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_gamblers_bones/whole": {
+   "sheet": 55,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_gilded_spurs/whole": {
+   "sheet": 56,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_grimoire/whole": {
+   "sheet": 57,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_hourglass/whole": {
+   "sheet": 58,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_lodestone/whole": {
+   "sheet": 59,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_quiver/whole": {
+   "sheet": 60,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_reliquary/whole": {
+   "sheet": 61,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_scholars_crown/whole": {
+   "sheet": 62,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_trolls_heart/whole": {
+   "sheet": 63,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_whetstone/whole": {
+   "sheet": 64,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
+   ]
+  },
+  "rime_glaive/whole": {
+   "sheet": 65,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "rune_stones/whole": {
+   "sheet": 66,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "saints_ray/whole": {
+   "sheet": 67,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "spiked_flail/whole": {
+   "sheet": 68,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "storm_falcons/whole": {
+   "sheet": 69,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "stormward_snares/whole": {
+   "sheet": 70,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-2 - Clean - 1254x1254.png"
    ]
   },
   "the_wild_hunt/whole": {
-   "sheet": 53,
+   "sheet": 71,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 4 WE-FU4-1 - Clean - 1254x1254.png"
    ]
   },
   "thunder_bell/whole": {
-   "sheet": 54,
+   "sheet": 72,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png"
    ]
   },
   "unbroken_charge/whole": {
-   "sheet": 55,
+   "sheet": 73,
    "from": [
     "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-1 - Clean - 1254x1254.png"
    ]
   }
  },
- "memoryBytes": 36341620
+ "memoryBytes": 37461364
 }
