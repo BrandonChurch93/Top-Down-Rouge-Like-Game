@@ -16,7 +16,7 @@
 // No number of the game is typed here.
 import { rosters } from '../../../src/data/index';
 import { stubModules, ticksOf } from '../../../src/sim/contract/index';
-import type { DataId, Enemy, InputBody, LevelId, SimEvent, Slot, Vec } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, InputBody, LevelId, RunStart, SimEvent, Slot, Vec } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import type { Modules, Sim } from '../../../src/sim/index';
 import { bodyId } from '../../../src/sim/enemies/index';
@@ -66,10 +66,14 @@ export interface Made {
   put: Enemy[];
 }
 
-/** The loop on a level: every real module but the director; the knight carries `weapon` alone, or nothing. */
-export function made(level: LevelId, weapon: { id: DataId; rank: number; form: Form } | null): Made {
+/**
+ * The loop on a level: every real module but the director; the knight carries `weapon` alone, or nothing.
+ * `over` is a case's own words of the start, laid over the bed's (a test about the view gives its window and
+ * its view: `view`, `fieldZoomStart`); a case that gives none stands on the view of 1 by name.
+ */
+export function made(level: LevelId, weapon: { id: DataId; rank: number; form: Form } | null, over: Partial<RunStart> = {}): Made {
   const modules: Modules = { ...buildModules(), director: stubModules().director };
-  const sim = createSim({ ...start, level, firstRun: false, fieldZoomStart: BED_VIEW }, SEED, 'computer', modules);
+  const sim = createSim({ ...start, level, firstRun: false, fieldZoomStart: BED_VIEW, ...over }, SEED, 'computer', modules);
   const { state, ctx } = sim;
   const slot: Slot | null = weapon === null ? null : { item: weapon.id, rank: weapon.rank, form: weapon.form, since: state.clock.tick, own: {} };
   state.build.weapons = slot === null ? [] : [slot];
