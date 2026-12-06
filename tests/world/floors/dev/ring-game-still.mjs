@@ -12,6 +12,11 @@
 //              <window>-<subject>-<at>-break+<ticks since the fight's end>, over the band's fade (--every N: one every
 //              N ticks). HOW the fight ended (the boss killed, or got away) is read from the rules' own list and
 //              stands in each still's facts (`fight.ended`): a Runner's fight can end with the Runner gone.
+//   --before T one still more, named <window>-<subject>-<at>-before1: THE TICK BEFORE THE FIGHT'S END. T is the tick
+//              an earlier ride of the same seed said the fight ended at: from a little before T the ride goes tick by
+//              tick and holds each tick's still, and writes the last one held when the fight ends (the knight is
+//              steered once a call of the ride, so this ride may end some ticks off T: the still is the tick before
+//              ITS OWN end, or none is written)
 //   --bare     the same ride with the wall's painter switched off by the page (the sheet's script reads the wall
 //              back as what differs)
 //   --probe    no still: the ride alone, a line whenever the ring's state changes
@@ -139,10 +144,21 @@ try {
       const fade = r.fadeTicks;
       let diedAt = -1;
       const took = new Set();
+      const wanted = typeof a.before === 'string' ? Number(a.before) : -1;
+      let held = null;
       for (;;) {
         r = await ringNow();
         const f = await fight();
         if (diedAt < 0 && (r === null || r.stage === 'dead')) { diedAt = f.tick; console.log(`ring game still: the fight ended at tick ${diedAt} (the boss ${f.ended.at(-1) ?? 'UNKNOWN'}, the rules' own list); the band fades in ${fade} ticks; ${line(r, f)}`); }
+        if (held !== null && diedAt === f.tick && held.fight.tick === diedAt - 1) {
+          const file = `${OUT}/${name}-${subject}-${where}-before1.png`;
+          if (!a.probe) writeFileSync(at(file), pngBytes(held.url));
+          facts.push({ file, before: 1, ring: held.ring, view: held.view, counts: held.counts, fight: held.fight, ...more });
+          console.log(`ring game still: ${name}-${subject}-${where}-before1 at tick ${held.fight.tick}  pictures ${held.counts.pictures}, px/L ${held.view.pxPerL.toFixed(3)}`);
+        }
+        if (diedAt < 0 && wanted >= 0 && f.tick >= wanted - WAY.fightTicks) {
+          held = { ring: r, fight: f, view: await page.evaluate(() => window.blockDev.viewNow()), url: await page.evaluate(() => window.blockDev.png(1)), counts: await page.evaluate(() => window.blockDev.show(1)) };
+        } else held = null;
         if (diedAt >= 0) {
           const since = f.tick - diedAt;
           // One still a tick: the rules hold the clock still for some frames at a boss's death (the same tick is read again).
@@ -158,7 +174,7 @@ try {
           }
           if (since >= fade + Math.max(...WAY.breakAfter)) break;
         }
-        const near = diedAt >= 0 || (f.lord !== null && f.lord.hp <= f.lord.maxHp * WAY.nearShare);
+        const near = diedAt >= 0 || (f.lord !== null && f.lord.hp <= f.lord.maxHp * WAY.nearShare) || (wanted >= 0 && f.tick >= wanted - WAY.fightTicks);
         const q = await ride(near ? 1 : WAY.fightTicks, null);
         if (q.end !== 'ticks') { console.log(`ring game still: the ride ended (${q.end}) at tick ${f.tick}`); break; }
         if (diedAt < 0 && f.tick % 1200 < WAY.fightTicks) console.log(`ring game still: ${line(r, f)}`);
