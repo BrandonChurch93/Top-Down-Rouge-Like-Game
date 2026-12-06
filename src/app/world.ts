@@ -38,6 +38,14 @@ export interface WorldDoor {
    * throws, never rejects, writes no fault"). Absent on a door that fetches nothing ahead.
    */
   ahead?(level: string): void;
+  /**
+   * The files a level's `enter` asks of the net and how many of them have answered (asked of the sheets builder
+   * Dec 5, 2026, 9:08 PM MT, for the mark of a press that starts a level, src/ui/press-taken.ts: "each
+   * pack.json and each sheet of the groups it loads, the shared pack's too where it is still coming; whole
+   * numbers, come never above asked"). Absent on a door that counts none: `WorldBoot.landParts` then counts the
+   * land as one part.
+   */
+  coming?(level: string): { asked: number; come: number };
 }
 /**
  * The renderer's own call that lays a picture on the card now (PixiJS 8: `renderer.texture.initSource` of the
@@ -271,6 +279,16 @@ export class WorldBoot {
 
   /** The level whose land is entered or asked for; null between levels. */
   at(): string | null { return this.level; }
+  /**
+   * The files of a level's land asked of the net and how many have come, by the door's own count where it has
+   * one. STAND-IN (the door names no count yet: asked of the sheets builder, see `WorldDoor.coming`): the land
+   * is ONE part, come when the door has answered for it. Ends when the door's word stands; no edit here then.
+   */
+  landParts(level: string): { asked: number; come: number } {
+    const told = this.door.coming?.(level);
+    if (told !== undefined) return { asked: Math.max(0, told.asked), come: Math.max(0, Math.min(told.asked, told.come)) };
+    return { asked: 1, come: this.level === level && this.entered ? 1 : 0 };
+  }
   /**
    * True from a level's begin until its land has answered, and until the ride's list of single pictures has
    * come (`holds`): the scene is not shown yet and no step is taken.

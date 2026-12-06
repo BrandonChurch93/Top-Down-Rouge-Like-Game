@@ -257,11 +257,11 @@ export interface Core {
   /** Called when a run starts: the scene is reset. */
   onRun: (() => void) | null;
   /**
-   * Called at the press that starts a level, with the level, where the page asks the door for its land before
+   * Called at the press that starts a level, with the level and the control pressed, where the page asks the door for its land before
    * the ride (R119, the lead's ruling of Dec 4, 2026, 2:58 PM MT: "every pack that level draws from ... must
    * stand"). The page answers by `landAnswer`. Null: no page asks, and the press rides at once (Node, a tool).
    */
-  onLandAsk: ((level: string) => void) | null;
+  onLandAsk: ((level: string, control: string | null) => void) | null;
   /** True from that press until the page has answered: the screen before (or the plate) stays and takes no press. */
   asking(): boolean;
   /** The level whose land did not load while the plate of it stands (src/ui/land-refused.ts); null else. */
@@ -635,12 +635,14 @@ export function createCore(options: CoreOptions): Core {
   let landAsked = false;
   /** The plate stands: the door answered no, and until the land stands or the player goes back. */
   let plate = false;
+  /** The control whose press is being taken (`act`); null outside a press. The page marks the press by it (src/ui/press-taken.ts). */
+  let acting: string | null = null;
   function atPress(level: string, go: () => void, start: () => RunStart): void {
     const ask = core.onLandAsk;
     if (ask === null) { go(); return; }
     wanted = { level, go, start };
     landAsked = true;
-    ask(level);
+    ask(level, acting);
   }
   /**
    * The view's two actions: the door asked again, and the way back. No control of another screen is one of its own.
@@ -654,7 +656,7 @@ export function createCore(options: CoreOptions): Core {
       const ask = core.onLandAsk;
       if (ask === null) { const go = wanted.go; wanted = null; plate = false; go(); return 'screen'; }
       landAsked = true;
-      ask(wanted.level);
+      ask(wanted.level, control);
       return 'screen';
     }
     if (control !== BACK) return 'none';
@@ -1647,7 +1649,9 @@ export function createCore(options: CoreOptions): Core {
       if (landAsked) return 'none';
       if (wanted !== null) return actOnPlate(control);
       if (playback && sim !== null) return 'none';
-      return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along);
+      // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.
+      acting = control;
+      try { return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along); } finally { acting = null; }
     },
     setAttached(now) { attached = { ...attached, ...now }; },
     exported(made) {
