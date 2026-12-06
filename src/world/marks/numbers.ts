@@ -1204,11 +1204,24 @@ export function trackGhost(land?: string): number {
 //     whole once the edge is that near the card's side. Under 1, so a pixel's rounding shows no seam.
 //   Reduce Motion: the edge and its fill stand at the last of the data's three steps the tell has reached
 //     (chevronStep above), as a lane's chevrons do.
+//   `asBeam`: THE BEAM (the Winter Sovereign's F1 Boreal Sweep; the lead's ruling of Dec 6, 2026, 4:36 AM MT:
+//     "F1 Boreal Sweep: SWEPT, a stripe 0.75 L broad in the thin edge's place and NO fill behind it: only the
+//     beam hurts (l.389)"; game-plan/ENEMIES-lords.md l.387: "A 0.75 L bright preview stripe turns from the
+//     start edge to the stop edge inside the fan"; l.389: "A 0.75 L wide fixed-length beam sweeps the marked
+//     angle at steady pace; only the beam hurts"). With this word after the sweep's, and the beam's breadth
+//     handed beside it (the item's `part.wide`, in L: a number of the card, read by its maker), the tell
+//     wears a STRIPE of the beam's own breadth and length in the thin edge's place and no fill, and the
+//     strike the core on the beam alone (`part.angle`: its middle line then). PICK (no line says what the
+//     stripe is painted in but "bright"; GAME-PLAN-settings.md l.154 has the Bolt's own narrow beam "in the
+//     palette's `Bright interior motion` colour ... at full strength", l.137 "with the dark surround", l.146
+//     "Do not widen the hitbox"): `Bright interior motion` at full strength in the front's dark surround,
+//     the card's breadth, not grown. A sheet to the lead first, NOTHING IS WIRED: no builder writes the word.
 export const SWEEP = {
   word: 'sweep',
   asAgainst: 'against',
   asBare: 'bare',
   asFilled: 'filled',
+  asBeam: 'beam',
   filled: true as boolean,
   sliceRad: Math.PI / 48,
   hideOf: 0.6,
