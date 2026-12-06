@@ -180,12 +180,26 @@ export const SEAM = {
    */
   stickLandsAt: (layout, zonePct) => ({ x: layout.widthPx / 2, y: layout.heightPx * (1 - zonePct / 200) }),
   /**
-   * PICK: how far the finger moves for full tilt, in device pixels. The stick's radius is not in the data
-   * (G: "the radius is not in the data; open"; BALANCE-feel.md l.522 gives touch_stick_size as a word, not a
-   * number), so the proof takes a share of the lower part's height that stays inside the window; the app
-   * clamps a longer reach to full tilt and reads a shorter one as a lesser tilt.
+   * How far the finger moves for a full lean, in device pixels: the stick's OWN reach as the app sets it (the
+   * radius in points of the stick's size, times the layout's scale, times the window's device scale:
+   * src/app/game.ts, fit), divided by the stick's sensitivity (src/app/inputs/touch.ts: the lean is the
+   * travel over the reach, times the sensitivity). A full lean of the rider is then a lean of 1 on the page
+   * and a lesser lean its own share, and the finger never leaves reach / sensitivity of where it landed.
+   * `stick` is what stickOnPage below reads at the page's own door, with the radius the data names for the
+   * size's word: no number is typed here.
+   * PICK (game-plan/BALANCE-feel.md l.270: in floating mode the stick's middle comes after a thumb dragged
+   * beyond 1.35 radii; the lead's ruling of Dec 5, 2026, 5:03 PM MT and the apps builder's mail of 5:06 PM):
+   * until then this was a share of the lower part's height (0.2 of the window's height: 2.35 radii on the
+   * upright phone), which the app clamped to a full lean. Under the chase that finger would drag the middle
+   * after it and the next steer, reckoned from the landing, would be skewed. One line to change.
    */
-  stickReachPx: (layout, zonePct) => (layout.heightPx * zonePct) / 100 / 2,
+  stickReachPx: (layout, stick) => {
+    const parts = { scale: layout?.scale, radiusPt: stick?.radiusPt, deviceScale: stick?.deviceScale, sensitivity: stick?.sensitivity };
+    for (const [name, value] of Object.entries(parts)) {
+      if (!(typeof value === 'number' && Number.isFinite(value) && value > 0)) throw new Error(`the touch stick's reach cannot be reckoned: ${name} is ${JSON.stringify(value)}, not a number above 0`);
+    }
+    return (parts.radiusPt * parts.scale * parts.deviceScale) / parts.sensitivity;
+  },
 };
 
 // ----------------------------------------------------------------------------------------------------------
@@ -224,6 +238,30 @@ export function axesOf(x, y, grid) {
 /** A steering as the offset of a held finger from where it came down, in pixels. */
 export function stickOffset(x, y, grid, reachPx) {
   return { dx: (x / grid) * reachPx, dy: (y / grid) * reachPx };
+}
+
+/**
+ * What the page's own door says of the touch stick as the finger lands: the word of its size and its
+ * sensitivity as the profile holds them (window.game.core.store.setting: the data's start on a fresh
+ * profile, the player's own rows where he moved them) and the window's device scale. Null where the page
+ * gives no such door.
+ */
+export function stickOnPage(page) {
+  return page.evaluate(() => {
+    const core = window.game?.core;
+    if (typeof core?.store?.setting !== 'function' || typeof core?.window !== 'function') return null;
+    return { size: core.store.setting('touch_stick_size'), sensitivity: core.store.setting('touch_stick_sensitivity'), deviceScale: core.window().deviceScale };
+  });
+}
+
+/**
+ * What the touch finger needs of the rules: the share of the window that is the stick's zone, and the radius
+ * in points the data names for a word of the stick's size (src/data/views.ts, touchStickRadiusPt).
+ * @param {{ data: { number: (name: any) => number }, load: (file: string) => Promise<any> }} rules
+ */
+export async function stickRules(rules) {
+  const views = await rules.load('src/data/views.ts');
+  return { zonePct: rules.data.number('touch_stick_zone_pct'), radiusPt: (word) => views.touchStickRadiusPt(word) };
 }
 
 /**
@@ -793,7 +831,7 @@ function needControl(controls, id, what) {
  * controls) for every picture the proof draws, and a count of its events. `look` gives the screen and its
  * controls afresh; a press gives false when the control went or takes no press by the time the focus is there.
  */
-function driver(input, { page, cdp }, grid, zonePct, settle = null) {
+function driver(input, { page, cdp }, grid, stick, settle = null) {
   const sent = { events: 0 };
   // The focus of the keys and the controller is read from the page (window.showcase.focus(), a thin call onto
   // Game.focus(); the lead's ruling of Dec 2, 11:06 PM MT, point 2). The follower above reckons it beside the
@@ -866,7 +904,11 @@ function driver(input, { page, cdp }, grid, zonePct, settle = null) {
     // touch event. The browser hands a finger's move to the page with its next picture frame, not when the
     // event is sent (measured: without this wait the page took 72 of 247 moves).
     const frame = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
-    const touch = async (type, points) => { await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y), id: 1 })) }); await frame(); sent.events += 1; };
+    // The finger's point goes to the page as it is reckoned, not rounded to a whole pixel: the stick's reach
+    // is some hundred pixels and the steering grid far finer, so a whole pixel is several numbers of the
+    // grid (measured on the wide window: 334 of 5,854 steers number for number with whole pixels, 5,806 of
+    // 5,806 without the rounding; the page reads a finger's point in parts of a pixel).
+    const touch = async (type, points) => { await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map((p) => ({ x: p.x, y: p.y, id: 1 })) }); await frame(); sent.events += 1; };
     const lift = async () => { if (finger !== null) { await touch('touchEnd', []); finger = null; } };
     return {
       sent,
@@ -884,9 +926,12 @@ function driver(input, { page, cdp }, grid, zonePct, settle = null) {
         if (x === 0 && y === 0) return lift();
         if (finger === null) {
           const layout = await call(page, 'layout');
-          const c = SEAM.stickLandsAt(layout, zonePct);
+          const c = SEAM.stickLandsAt(layout, stick.zonePct);
+          // The stick as it stands on the page when the finger lands: the app sets its reach anew at each landing.
+          const now = await stickOnPage(page);
+          if (now === null) throw new Error('the page gives no door to the touch stick\'s size and sensitivity (window.game.core.store.setting, window.game.core.window)');
           finger = { down: await pagePoint(page, c.x, c.y), reach: null };
-          const far = await pagePoint(page, c.x + SEAM.stickReachPx(layout, zonePct), c.y);
+          const far = await pagePoint(page, c.x + SEAM.stickReachPx(layout, { radiusPt: stick.radiusPt(now.size), deviceScale: now.deviceScale, sensitivity: now.sensitivity }), c.y);
           finger.reach = far.x - finger.down.x;
           await touch('touchStart', [finger.down]);
         }
@@ -954,6 +999,20 @@ async function still(page, dir, name, stills) {
 const LIVE_CHUNK = 600;
 /** PICK: how far a heading the page took may lie from the rider's and still count as his, in units of the steering grid. It is counted for the report only. */
 const STEER_NEAR = 10;
+/**
+ * Of the steers a state-reading rider gave (`asked`: each with its step and its x, y on the steering grid),
+ * how many the page took, by the steer inputs of the page's own replay: `asGiven`, the heading the page took
+ * at that step or the next lies within STEER_NEAR of the rider's on each axis (a stick gives 384 where he
+ * said 383); `exact`, it is the rider's number for number.
+ */
+export function steersTaken(asked, inputs) {
+  const took = new Map();
+  for (const i of inputs) if (i.type === 'steer') took.set(i.tick, i);
+  const near = (e, t, by) => t !== undefined && Math.abs(t.x - e.x) <= by && Math.abs(t.y - e.y) <= by;
+  const count = (by) => asked.filter((e) => near(e, took.get(e.step), by) || near(e, took.get(e.step + 1), by)).length;
+  return { asked: asked.length, asGiven: count(STEER_NEAR), exact: count(0) };
+}
+
 /** PICK: how many times running the rider may give one answer on one screen before the proof says the page does not take it. */
 const LIVE_STALL = 600;
 
@@ -1208,15 +1267,8 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
 
   const run = await call(page, 'run');
   const file = await call(page, 'gameReplay');
-  // Of the steers the state-reading rider gave, how many the page took as given (the same heading, at that step or the next).
-  let steers = null;
-  if (asked !== null) {
-    // "As given": the heading the page took at that step or the next lies within a hundredth of the grid of the rider's (a stick gives 384 where he said 383).
-    const took = new Map();
-    for (const i of file.inputs) if (i.type === 'steer') took.set(i.tick, i);
-    const near = (e, t) => t !== undefined && Math.abs(t.x - e.x) <= STEER_NEAR && Math.abs(t.y - e.y) <= STEER_NEAR;
-    steers = { asked: asked.length, asGiven: asked.filter((e) => near(e, took.get(e.step)) || near(e, took.get(e.step + 1))).length };
-  }
+  // Of the steers the state-reading rider gave, how many the page took as given (steersTaken, above).
+  const steers = asked !== null ? steersTaken(asked, file.inputs) : null;
   // What the page took of the answers the state-reading rider gave.
   const taken = asked !== null ? { ...answersTaken(file.inputs, answers, stood), focus: device.sent.focus ?? 'none', focusApart: device.sent.focusApart ?? 0 } : null;
   // The view the run carries (work/CAMERA.md): the start's, and the inputs of type view the page recorded. The
@@ -1466,7 +1518,7 @@ async function realFrames(browser, baseUrl, window, input, rules, dir, { holder 
     // --throttle RATE: the browser's own CPU throttle (the page's thread RATE times slower), from before the Ride is pressed.
     if (throttle !== null) await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
     const picture = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))));
-    const device = driver(input, { page, cdp }, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'), picture);
+    const device = driver(input, { page, cdp }, rules.sim.STEER_GRID, await stickRules(rules), picture);
     const look = async () => ({ screen: await call(page, 'screen'), controls: await call(page, 'controls') });
     const title = await look();
     await device.press(needControl(title.controls, ride, 'the Ride of the Title'), title.controls, title.screen, look);
@@ -1534,7 +1586,7 @@ async function closePage(opened, result) {
 async function measure(browser, baseUrl, window, tape, hz, everies) {
   const opened = await openPage(browser, baseUrl, window, 'keyboard');
   try {
-    const device = driver('keyboard', opened, 1, 0);
+    const device = driver('keyboard', opened, 1, null);
     const run = async (every) => {
       // A fresh run each time: the first-launch route's one press, by the keyboard.
       await opened.page.reload({ waitUntil: 'load' });
@@ -1957,7 +2009,7 @@ export async function main(a = args()) {
             // A fresh page for each route: a run on hand does not end when a screen is opened from outside.
             if (opened) await closePage(opened, result);
             opened = await openPage(browser, server.url, window, input);
-            let device = driver(input, opened, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'));
+            let device = driver(input, opened, rules.sim.STEER_GRID, await stickRules(rules));
             if (device.connect) await device.connect();
             // What the page itself names as a stand-in (Game.standIns()): said once, kept with each result.
             result.standIns = await opened.page.evaluate(() => Object.values(window.showcase.info().game?.standIns ?? {}).flat().map((s) => String(s.id ?? s)));
@@ -1976,7 +2028,7 @@ export async function main(a = args()) {
                 for (const file of played.stills) rmSync(at(file), { force: true });
                 await closePage(opened, result);
                 opened = await openPage(browser, server.url, window, input);
-                device = driver(input, opened, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'));
+                device = driver(input, opened, rules.sim.STEER_GRID, await stickRules(rules));
                 if (device.connect) await device.connect();
               }
               // Under --gate a ride has its time (GATE_TIME): past it its page is closed and the pair is NOT GREEN.
@@ -2028,7 +2080,7 @@ export async function main(a = args()) {
         }
         if (!result.pass) failed++;
         results.push(result);
-        const said = result.routes.map((r) => `${r.route}: ${live ? `seed ${r.seed}${r.tried.length > 1 ? ` (tried before: ${r.tried.slice(0, -1).map((t) => `seed ${t.seed} ${t.end} at step ${t.steps}`).join(', ')})` : ''}, ` : ''}end ${r.end ? r.end.route : 'none'}${live ? (r.end?.route === 'clear' ? ' (CLEARED: the whole level)' : ' (NOT cleared)') : ''}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.steers ? `${r.steers.asGiven} of the rider's ${r.steers.asked} steers taken as given, ` : ''}${r.answers ? `${r.answers.asGiven} of the rider's ${r.answers.given} answers taken as given, ${r.answers.never ? `${r.answers.never} INPUT(S) THE RIDER NEVER GAVE (${Object.entries(r.answers.neverGiven).map(([k, n]) => `${n} ${k}`).join(', ')})` : '0 inputs the rider never gave'}${r.answers.focus === 'none' ? '' : `, the focus ${r.answers.focus}${r.answers.focus === 'read' ? ` (${r.answers.focusApart} time(s) not where the proof's presses put it)` : ''}`}, ` : ''}${r.view ? `view at start ${r.view.start ? `${r.view.start.w} x ${r.view.start.h}, ${r.view.start.hudTop === undefined ? 'no hudTop' : `hudTop ${r.view.start.hudTop}`}` : 'none'}, ${r.view.inputs} view input(s), ${r.view.withHudTop} with hudTop${r.view.list.length ? ` (${r.view.list.map((v) => `tick ${v.tick}: ${v.w} x ${v.h}, hudTop ${v.hudTop}`).join('; ')})` : ''}, ` : ''}${r.options && (r.options.start || r.options.given.length || r.options.inputs.length) ? `options: at start ${r.options.start ? JSON.stringify(r.options.start) : 'none'}, given by the proof ${r.options.given.map((g) => JSON.stringify(g)).join(' ') || 'none'}, in the page's replay ${r.options.inputs.map((g) => JSON.stringify(g)).join(' ') || 'none'}, ` : ''}${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
+        const said = result.routes.map((r) => `${r.route}: ${live ? `seed ${r.seed}${r.tried.length > 1 ? ` (tried before: ${r.tried.slice(0, -1).map((t) => `seed ${t.seed} ${t.end} at step ${t.steps}`).join(', ')})` : ''}, ` : ''}end ${r.end ? r.end.route : 'none'}${live ? (r.end?.route === 'clear' ? ' (CLEARED: the whole level)' : ' (NOT cleared)') : ''}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.steers ? `${r.steers.asGiven} of the rider's ${r.steers.asked} steers taken as given (${r.steers.exact} of them number for number), ` : ''}${r.answers ? `${r.answers.asGiven} of the rider's ${r.answers.given} answers taken as given, ${r.answers.never ? `${r.answers.never} INPUT(S) THE RIDER NEVER GAVE (${Object.entries(r.answers.neverGiven).map(([k, n]) => `${n} ${k}`).join(', ')})` : '0 inputs the rider never gave'}${r.answers.focus === 'none' ? '' : `, the focus ${r.answers.focus}${r.answers.focus === 'read' ? ` (${r.answers.focusApart} time(s) not where the proof's presses put it)` : ''}`}, ` : ''}${r.view ? `view at start ${r.view.start ? `${r.view.start.w} x ${r.view.start.h}, ${r.view.start.hudTop === undefined ? 'no hudTop' : `hudTop ${r.view.start.hudTop}`}` : 'none'}, ${r.view.inputs} view input(s), ${r.view.withHudTop} with hudTop${r.view.list.length ? ` (${r.view.list.map((v) => `tick ${v.tick}: ${v.w} x ${v.h}, hudTop ${v.hudTop}`).join('; ')})` : ''}, ` : ''}${r.options && (r.options.start || r.options.given.length || r.options.inputs.length) ? `options: at start ${r.options.start ? JSON.stringify(r.options.start) : 'none'}, given by the proof ${r.options.given.map((g) => JSON.stringify(g)).join(' ') || 'none'}, in the page's replay ${r.options.inputs.map((g) => JSON.stringify(g)).join(' ') || 'none'}, ` : ''}${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
         const line = `playproof: ${result.pass ? 'PASS' : result.pastTime ? 'NOT GREEN' : 'FAIL'}  ${name}  ${said}${result.faults.length ? `${said ? ' | ' : ''}${result.faults.join('; ')}` : ''}`;
         lines.push(line);
         console.log(line);
