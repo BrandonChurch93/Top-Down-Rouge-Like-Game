@@ -21,7 +21,7 @@ And beside them, plain arithmetic of the records: how many px of the tool's own 
 (one over (the key's factor times the pack's px a L over the key's)). Over one, the frame is still a reduction of
 the take and the cut has paint to draw on; under one, the game would show the take enlarged.
 
-    python3 assets-src/body-la1-castellan-vane/cure2-soft.py keep asis|cut    the frames of the pack that lies in out/work/bodies/pack, kept under out/work/bodies-q4/vane-cure2/frames-<row>/
+    python3 assets-src/body-la1-castellan-vane/cure2-soft.py keep asis|cut|final    the frames of the pack that lies in out/work/bodies/pack, kept under out/work/bodies-q4/vane-cure2/frames-<row>/
     python3 assets-src/body-la1-castellan-vane/cure2-soft.py                  the measure: prints it and writes proof/cure2-soft.json
 """
 import json, os, shutil, sys
@@ -104,6 +104,6 @@ def measure():
 
 
 if __name__ == '__main__':
-    if len(sys.argv) == 3 and sys.argv[1] == 'keep' and sys.argv[2] in ('asis', 'cut'): keep(sys.argv[2])
+    if len(sys.argv) == 3 and sys.argv[1] == 'keep' and sys.argv[2] in ('asis', 'cut', 'final'): keep(sys.argv[2])
     elif len(sys.argv) == 1: measure()
     else: print(__doc__)

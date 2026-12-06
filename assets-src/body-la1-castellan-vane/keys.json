@@ -402,6 +402,10 @@
   "t1_p1sweepmid.png": {
    "over": 1.088,
    "say": "As t1_p1sweeptell.png: this sheet's one key (the sweep's tell 3) stood 1.088 over Phase I's middle helm. The lead, 5:05 PM MT: `Tell 3s large boot stays a look row too: its helm is the eyes anchor, keep 1.088`."
+  },
+  "t1_p2bannertell.png": {
+   "over": 0.934,
+   "say": "Cure 2 (the lead, Dec 5, 2026, 8:29 PM MT, on the trial's sheets of cure2-game-sheet.py: `YES, YOUR PICK: cut larger the Banners tells 1, 3 and 4 ALONE. NOT tell 2, NOT the strike, NOT the ends of Phase I`; `in your pick row he keeps one size through the clip`). The measure is proof/helm-table.json as it stood before this cut (helm-table.py on heads.json's boxes, the hand-in 807b6289): this sheet's three keys, the Banner's tell 1, 3 and 4, stood with their helm at 0.945, 0.934 and 0.922 of the guard's of Phase II (the root of the width's share times the height's share), and the sheet is cut over the middle one, UNDER one, so the keys come LARGER. No picture is retaken: the same take is resized by cut-keys.py in one resize and laid with its boots on the same ground point."
   }
  },
  "stanceSay": "named where one boot alone shows or stands on the line (the other leg is folded under him or thrown up): from the planted boot's outer column to the forward knee's or the lifted boot's, so that his hips stand over the anchor as in the keys beside it",

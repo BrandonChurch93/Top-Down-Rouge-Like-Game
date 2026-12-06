@@ -4,6 +4,8 @@ Kept by knight_painter (Q4), by the lead's order of Dec 5, 2026, 3:44 AM MT (O11
 
 Every picture of `original/` but `approved-EN6.png` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
+STATE (Dec 5, 2026, 8:55 PM MT): THE BANNER'S TELLS 1, 3 AND 4 CUT LARGER BY CODE, no take (the lead's YES of 8:29 PM MT on the trial's sheets; `Cure 2, THE CUT` below): `p2-v6-tell-1`, `-3` and `-4` are cut by one row more of `keys.json`, `headOver` (their sheet, under one), each with its edge and its flash made anew; the 90 other keys, edges and flashes are byte for byte 807b6289's, `part.json` and `marks.json` unmoved; three boxes of `heads.json` carried by code. 51 takes made, 37 kept, none new. What stood before:
+
 STATE (Dec 5, 2026, 8:22 PM MT): A TRIAL OF CURE 2 STANDS BESIDE THE CUT, NOTHING CUT (the lead's word of 7:06 PM MT; `Cure 2, A TRIAL` below): `keys.json`, `keys/`, `edge/`, `flash/`, `part.json` and `marks.json` are 807b6289's byte for byte; `cut-keys.py` learned to cut one key of a sheet by its own measure and writes the same 93 keys from the same `keys.json`. 51 takes made, 37 kept, none new. What stood before:
 
 STATE (Dec 5, 2026, 5:52 PM MT): PHASE I'S SWEEP TELL CUT SMALLER BY CODE, no take (the lead's YES of 5:05 PM MT; `Phase I's sweep tell CUT smaller by code` below): `p1-v1-tell-1` to `-4` are cut by two rows more of `keys.json`, `headOver` (1.111 and 1.088), each with its edge and its flash made anew; the 89 other keys, edges and flashes are byte for byte KNIGHT T50a 696a8146's, `part.json` and `marks.json` unmoved; four boxes of `heads.json` carried by code. 51 takes made, 37 kept, none new. What stood before:
@@ -185,6 +187,24 @@ STATE (Dec 5, 2026, 8:52 AM MT): THE PART AS THE LEAD RULED IT (Dec 5, 2026, 8:1
 - `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, upright phone at 100 percent - 1618x1234.jpg` (658,479 B)
 - `proof/Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills as it was and cut smaller by code, upright phone at 300 percent - 4682x2288.jpg` (2,482,495 B)
 - `proof/cure1-game-sheet.json`: the record (each pair of stills: tick, key, place, px a L, the cell, how many px stand apart).
+
+## Cure 2, THE CUT: the Banner's tells 1, 3 and 4 cut LARGER by code, no take (the lead's YES of Dec 5, 2026, 8:29 PM MT on the trial's sheets)
+
+The lead: `YES, YOUR PICK: cut larger the Banners tells 1, 3 and 4 ALONE. NOT tell 2, NOT the strike, NOT the ends of Phase I (a drawn reach that grows past an unmoved hit shape tells a player a lie): those and your four single keys are look rows for Phase 3`.
+
+- `keys.json`, `headOver`: one row more, `t1_p2bannertell.png` (the tool's sheet whose three figures are the three keys), over its helm's factor against the guard of Phase II as `proof/helm-table.json` held it before this cut, UNDER one; the row says its reason. `cut-keys.py`, `make-part.py` and `derive.py` run as they lay.
+- MEASURED: the index moved in `p2-v6-tell-1`, `-3`, `-4` and in no other; each key's box grew by 1.0707 (356x636 to 381x681; 594x676 to 635x724; 583x886 to 624x948); its lowest paint on the same line, its stance on the same column. git's status: those three keys with their edge and flash (nine pictures), `keys.json`, `keys/index.json`, `heads.json`; `part.json` and `marks.json` unmoved.
+- `heads.json`, `cure2`: the three boxes CARRIED by code as cure 1's were (a point keeps its place from the left of the key's box and from the foot's line, times the factor after over the factor before); the boxes before stand there under `before`.
+- `tests/world/rider/vane-cure2.test.ts`, red first (3 of 5 red before the cut: the factor, the cut's index and paint, the heads' boxes; the ground point and `ALONE` held before and hold after): the factor is under one with its reason and the index carries it; each key is cut by the sheet's size times it; the ground point is where it was; the heads' boxes lie in their keys with paint in each half; ALONE: no key ruled NOT cut carries a factor.
+- THE STILLS (`clip-stills.mjs`, a ride of the tree as handed in; `cure2-cut-sheet.py`): the Banner's clip beside the guard, wide window and upright phone, 100 and 300 percent. ONE STATE: no row `as it was` stands beside it, since the trial's rides were ridden before main bb9f84f1 was merged and on this main his fight plays at other ticks (MEASURED: the Banner's first tell at tick 66229 in the wide window against 66091, 67606 on the phone against 65901). PROVEN INSTEAD by the sheet's script on the pack's own frames: each cut key's frame is px for px the trial's frame of it cut larger (of whose stills the pick row the lead ruled on was made); the frames of the guard, tell 2, the strike and the recovery are px for px the trial's frames of the keys as they were.
+- SEEN at the size of the game, both windows: he keeps one size from the guard through the four tells and the strike. No fault of kit/FAULTS.md's kinds seen that the cut brings. What a fresh eye would still fault: the helm of tell 2 and of the strike is small on its body (look rows for Phase 3).
+- `cure2-trial.py` and `cure2-game-sheet.py` are the trial's record: they stop on a folder that holds the cut. `proof/helm-table.json` stands as it was before the cut (the measure the row was read from); `helm-table.py` run again would show this sheet at the guard's.
+
+Proof (made by `cure2-cut-sheet.py`, quality 92; `proof/cure2-cut-sheet.json` beside them):
+- `proof/Dusk Knight - Castellan Vane Phase II, the Banner's clip with tells 1, 3 and 4 cut larger by code, the game's own stills beside the guard, upright phone at 100 percent - 1677x905.jpg` (494,947 B)
+- `proof/Dusk Knight - Castellan Vane Phase II, the Banner's clip with tells 1, 3 and 4 cut larger by code, the game's own stills beside the guard, upright phone at 300 percent - 4847x1489.jpg` (1,563,189 B)
+- `proof/Dusk Knight - Castellan Vane Phase II, the Banner's clip with tells 1, 3 and 4 cut larger by code, the game's own stills beside the guard, wide window at 100 percent - 1500x855.jpg` (367,223 B)
+- `proof/Dusk Knight - Castellan Vane Phase II, the Banner's clip with tells 1, 3 and 4 cut larger by code, the game's own stills beside the guard, wide window at 300 percent - 3251x1141.jpg` (985,859 B)
 
 ## Cure 2, A TRIAL: the keys under the guard's helm cut LARGER by code, nothing cut (the lead's word of Dec 5, 2026, 7:06 PM MT)
 

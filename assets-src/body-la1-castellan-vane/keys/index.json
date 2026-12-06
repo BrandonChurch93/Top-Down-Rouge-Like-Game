@@ -142,7 +142,8 @@
    "agrees": 0.651,
    "boxTall": 1.1139,
    "boxBroad": 1.0543,
-   "row": "passed-in/p2-four.json"
+   "row": "passed-in/p2-four.json",
+   "headOver": 0.934
   },
   "t2_p2heads.png": {
    "size": 1.02,
@@ -1091,14 +1092,14 @@
     973,
     673
    ],
-   "factor": 1.35822,
+   "factor": 1.45419,
    "box": [
-    844,
-    464,
-    356,
-    636
+    833,
+    419,
+    381,
+    681
    ],
-   "stance": 156.0
+   "stance": 167.0
   },
   "p2-v6-tell-3": {
    "sheet": "original/t1_p2bannertell.png",
@@ -1109,14 +1110,14 @@
     1534,
     673
    ],
-   "factor": 1.35822,
+   "factor": 1.45419,
    "box": [
-    595,
-    424,
-    594,
-    676
+    567,
+    376,
+    635,
+    724
    ],
-   "stance": 405.0
+   "stance": 433.0
   },
   "p2-v6-tell-4": {
    "sheet": "original/t1_p2bannertell.png",
@@ -1127,14 +1128,14 @@
     2108,
     673
    ],
-   "factor": 1.35822,
+   "factor": 1.45419,
    "box": [
-    641,
-    214,
-    583,
-    886
+    616,
+    152,
+    624,
+    948
    ],
-   "stance": 359.0
+   "stance": 384.5
   },
   "p2-v2-tell-1": {
    "sheet": "original/t2_p2heads.png",
