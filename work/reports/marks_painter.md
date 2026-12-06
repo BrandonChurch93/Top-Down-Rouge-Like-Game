@@ -4,6 +4,69 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 38 (SHEETS): the facing blade AS BUILT, in the game's own picture, the four windows (Dec 5, 2026, 11:03 PM MT)
+
+The lead, 10:01 PM MT: "A sheet of the BUILT mark in the game (not by hand): the four windows at 100 percent, riding
+right, up, up-left and at a halt, on the palest and the darkest floor, in a pack and on a danger mark, at the closer
+view (0.75) and at 1.00. One mail with it." "KNOWN FAULTS TO SHOW, not to hide: in a pack the blade is hardly found;
+on the wash of a Heavy circle it takes the rose; riding straight up it lies at the tip of his lance."
+
+NOT A HAND-IN. On agent/world-marks-dense: the union of MARKS 36 e2f1920a, MARKS 37 e2cf0d99 (the painter on DV70
+846db94d, main 054cb0ea) and the scene builder's agent/scene-cap 6b96135a (his laying of the item, his aim by
+rider.dir, the mark hidden with the bar); both merges automatic but for this report file (both sections kept). His
+line of tests/world/marks/rim.test.ts l.120 is kept: the file is byte the same as his.
+
+WHAT IS BUILT AND WHAT IS HAND-SET (each sheet's head says it): HAND-SET is the state, by the marks' dev page (his
+place, his way as rider.dir, the pack, the Heavy circle, the view's zoom). BUILT is the picture: the scene's own
+listing with its switch FACING_MARK, its item (warning, facing) and the marks' painter as the game registers it.
+blade-still.mjs REFUSES a still where the scene handed the painter no item, where the page laid a px by hand, or
+where the item's angle is not the state's way; each still with the mark is made beside the same state with the
+blade's row out of the register.
+
+THE SHEETS (assets-src/marks/proof/, each "Dusk Knight - the facing blade as built, <window> <view> - WxH.png"):
+computer view 1.00 932x1374 (1,218,120 B) and closer view 0.75 1208x1614 (1,880,207 B); iPad 1124x1527 (1,657,725 B)
+and 1468x1815 (2,584,795 B); sideways phone 1104x1505 (1,615,624 B) and 1436x1784 (2,495,766 B); upright phone
+1104x1505 (1,616,238 B) and 1436x1784 (2,492,280 B). Each: four ways down, across the palest and the darkest floor
+of land 1, each in a pack (60 bodies of land 1 within 3.4 L) and on a Heavy circle's wash; cells at 100 percent.
+
+MEASURED by the sheet's script on the stills (it writes no sheet otherwise): the 16 cells of each sheet differ, each
+from each (120 pairs a sheet, 8 sheets); each still differs from the same state without the blade's row; every px
+that differs to the eye lies ahead of his feet on the cell's way and within 0.5 L of its line; 8 parts hold the whole
+picture's px at their place.
+The tool's figures under the cells (STATED until a test holds them), over the four windows and both views and floors:
+- riding right: in a pack 92 to 95 percent of the blade's shape changed to the eye, by 77 to 86 levels of 255; on the
+  wash 80 to 83 percent, by 50 to 53; it lies 0.56 to 1.12 L from his feet;
+- riding up: in a pack 49 to 51 percent (a body of the pack stands on its foot: read at 400 percent), on the mark 78
+  to 81 percent (the circle's rim lies over its foot); 1.52 to 2.02 L from his feet;
+- riding up-left: 85 to 86 percent in a pack, 73 to 74 on the mark; 1.10 to 1.67 L;
+- at a halt (he rode down-left): 91 to 93 percent in a pack, 85 to 87 on the wash by 49 to 53; 0.48 to 1.04 L.
+
+MEASURED on the union: tsc exit 0 (before the tools' two files changed; they are .mjs and .py); the marks list after
+them, alone, niced, 72 s: 61 files, 1,638 tests passed, 0 failed. NOT RUN: build, the whole npm test; no ride; no
+real phone. The browser is the tools' own (software drawing). Disk 2.9 GB free.
+
+A FRESH EYE (kit/FAULTS.md):
+- one thing reads as another: riding up-left the blade lies at the tip of the painted lance and reads as a second
+  lance head; riding up it stands 1.5 to 2 L over his feet, above his plume, and reads as a thing of the floor more
+  than as his; riding right it lies at the hooves, half an L under the lance's line, so two points show to the right
+  at two heights; his picture keeps its side (he looks right while the blade says up: addendum 036 rule 4);
+- flat material: on the Heavy circle's wash the blade takes the rose and the pale hair is nearly lost: a dull sliver;
+- empty or unfinished: in a pack a body covers a part (riding up half; riding right its point runs under a wolf);
+  the pale foot is what is found;
+- visible edge: at 300 percent the slanting sides are stepped (no smoothing of the seam's `tri`); at 100 percent it
+  reads as a thin pale rim.
+- not seen as faults here: no flicker (stills), no seam, nothing of the blade over a body or a danger mark.
+Approved picture: none exists of the blade; the lead's look at the hand-laid sheets is the measure (036 l.31).
+
+THE TOOLS (src/world/marks/dev/): blade-still.mjs takes --grounds, --ways, --zooms (a ground `alone` added) and
+blade-sheet.py --layout owed, for the stills owed on the trial's head (the lead, 10:44 PM MT: "standing and at the
+gallop, alone and in a pack, at 100 percent with one cell at 300"): the closer view, at a halt and riding right, alone
+and in a pack, both floors, and under them one cell at 300 percent (the darkest floor, alone, at a halt) beside the
+same state without the blade's row. Tried on this union for all four windows (28 pairs differ each); the trial's
+sheets are kept nowhere: the owed ones are made on the trial's head.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
 ## MARKS 37 HAND-IN: THE QUIET MARK, the facing blade's painter on the data's eleven names (Dec 5, 2026, 10:55 PM MT)
 
 The lead, 10:01 PM MT: "THE QUIET MARK IS BUILT ... A THE BLADE, one slim sliver on the way he rides, CLEAR OF HIS

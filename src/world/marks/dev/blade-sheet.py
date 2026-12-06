@@ -51,9 +51,17 @@ ZOOM_NAMES = {"100": "view 1.00", "075": "closer view 0.75"}
 FLOORS = ["pale", "dark"]
 FLOOR_WORDS = {"pale": "PALEST FLOOR", "dark": "DARKEST FLOOR"}
 GROUNDS = ["pack", "mark"]
-GROUND_WORDS = {"pack": "in a pack", "mark": "on a Heavy circle's wash"}
+GROUND_WORDS = {"pack": "in a pack", "mark": "on a Heavy circle's wash", "alone": "alone"}
 WAYS = ["E", "N", "NW", "halt"]
 WAY_WORDS = {"E": ["riding", "right"], "N": ["riding", "up"], "NW": ["riding", "up-left"], "halt": ["at a halt", "(he rode", "down-left)"]}
+# THE STILLS OWED ON A TRIAL'S HEAD (--layout owed; the lead's mail of Dec 5, 2026, 10:44 PM MT: "stills of the
+# BUILT game with the blade drawn by your painter, start 0.75, palest and darkest floor of land 1, the four
+# windows, standing and at the gallop, alone and in a pack, at 100 percent with one cell at 300"): the closer
+# view alone, standing and riding right, alone and in a pack; and under them one cell at 300 percent, the
+# darkest floor, alone, at a halt (where the dark core has least to stand against: the pale hair is judged
+# there), beside the same state with the blade's row out.
+OWED = {"grounds": ["alone", "pack"], "ways": ["halt", "E"], "zooms": ["075"], "big": ("dark", "alone", "halt"), "times": 3, "side": 1.3}
+LAYOUT = "row"
 GAP, CAP, FOOT, SIDE = 4, 38, 34, 84
 
 
@@ -102,7 +110,8 @@ def measure(st, key, hair_px):
     # Ahead of him, on the way: every px the mark changes lies ahead of his feet and near the way's line.
     if along.min() <= 0 or np.abs(aside).max() > 0.5:
         raise SystemExit(f"{WHO}: REFUSED: {key}: px that differ lie {along.min():.2f} L along and {np.abs(aside).max():.2f} L aside of the way: not the blade alone")
-    shown = None if hair_px is None else len(xs) / (hair_px * f["pxPerL"] ** 2)
+    # The whole shape is counted as a leaf's area; the edge's thin px can make the count a hair more: no more than the whole.
+    shown = None if hair_px is None else min(1.0, len(xs) / (hair_px * f["pxPerL"] ** 2))
     return shown, float(diff[ys, xs].mean()), float(along.min()), float(along.max()), int(len(xs))
 
 
@@ -126,8 +135,10 @@ def sheet(st, window, zoom, floors, trees, trial, hair_area, out):
     title = f"{'TRIAL BY HAND, NOT THE BUILT MARK  ·  ' if trial else ''}DUSK KNIGHT  ·  THE FACING BLADE AS BUILT  ·  {WINDOW_WORDS[window]} {f0['width']}x{f0['height']} at 100%, {ZOOM_WORDS[zoom]}, {f0['pxPerL']:.1f} px a L"
     notes = [
         f"{trees.rstrip('. ')}. HAND-SET: the state, by the marks' dev page (his place, his way as the rules tell it, the pack, the danger mark, the view). BUILT: the picture is the scene's own listing and the blade the marks' painter as the game registers it; no px is laid by hand.",
-        f"Each cell is a part of the drawn window about his shown feet. In a pack: {grid[0][0][1]['enemies']} bodies of land 1 within 3.4 L of him. On a danger mark: a Heavy circle in its tell, half run, its middle at his feet.",
+        f"Each cell is a part of the drawn window about his shown feet. In a pack: {next(f for (fl, g), (_, f, _) in zip(cols, grid[0]) if g == 'pack')['enemies']} bodies of land 1 within 3.4 L of him. On a danger mark: a Heavy circle in its tell, half run, its middle at his feet.",
     ]
+    if any(g == "alone" for _, g in cols):
+        notes[1] = notes[1].replace(" On a danger mark: a Heavy circle in its tell, half run, its middle at his feet.", " Alone: no body and no mark about him.")
     head = head_of(w, title, notes, small, mid, bold, big)
     body = Image.new("RGB", (w, CAP + sum(h + FOOT + GAP for h in heights)), PAPER)
     d = ImageDraw.Draw(body)
@@ -154,8 +165,34 @@ def sheet(st, window, zoom, floors, trees, trial, hair_area, out):
         f"MEASURED on these stills: the {len(named)} cells differ, each from each ({len(proof)} pairs, differ.py); each differs from the same state without the blade's row, and every px that differs to the eye (more than {TO_THE_EYE} levels of 255) lies ahead of his feet on the cell's way.",
         "Under a cell (the tool's figures, STATED): shown, the share of the blade's whole shape that the mark changes to the eye in that picture; by, the mean change of those px in levels of 255; reach, the nearest and the farthest of them from his shown feet along the way.",
     ], small, mid, bold, mid)
-    done = stack([head, body, foot])
+    parts = [head, body, foot]
+    if LAYOUT == "owed" and OWED["big"][0] in floors:
+        fl, g, way = OWED["big"]
+        key = (window, zoom, fl, g, way)
+        f = st.fact(*key, True)
+        _, _, near, far, _ = measure(st, key, hair_area)
+        rad = np.deg2rad(f["deg"])
+        mid_l = (near + far) / 2
+        cx, cy = f["feet"]["x"] + np.cos(rad) * mid_l * f["pxPerL"], f["feet"]["y"] + np.sin(rad) * mid_l * f["pxPerL"]
+        side = int(round(OWED["side"] * f["pxPerL"]))
+        x0, y0 = int(round(cx - side / 2)), int(round(cy - side / 2))
+        x0, y0 = max(0, min(x0, f["part"]["w"] - side)), max(0, min(y0, f["part"]["h"] - side))
+        cells = [st.px(*key, on)[y0:y0 + side, x0:x0 + side] for on in (True, False)]
+        if np.array_equal(cells[0], cells[1]):
+            raise SystemExit(f"{WHO}: REFUSED: {key}: the cell at {OWED['times'] * 100}% holds no px of the blade")
+        t = OWED["times"]
+        strip = Image.new("RGB", (w, 24 + side * t + GAP), PAPER)
+        ds = ImageDraw.Draw(strip)
+        for k, (c, word) in enumerate(zip(cells, ("AS BUILT", "the same state, the blade's row out of the register"))):
+            x = SIDE + k * (side * t + GAP)
+            ds.text((x + 4, 4), f"AT {t * 100}%  ·  {FLOOR_WORDS[fl]}, {GROUND_WORDS[g]}, {WAY_WORDS[way][0]}  ·  {word}", font=bold if k == 0 else small, fill=INK)
+            strip.paste(Image.fromarray(np.repeat(np.repeat(c, t, axis=0), t, axis=1)), (x, 24))
+        note = head_of(w, "", [f"The two cells at {t * 100}%: {OWED['side']:.1f} L a side of the drawn window about the blade, every px laid {t} by {t}, none smoothed; MEASURED: they differ."], small, mid, bold, mid)
+        parts = [head, body, strip, note, foot]
+    done = stack(parts)
     floor_word = "" if len(floors) == 2 else f", {floors[0]} floor"
+    if LAYOUT == "owed":
+        floor_word = ", standing and at the gallop, alone and in a pack" + floor_word
     path = os.path.join(out, f"Dusk Knight - the facing blade as built{' (TRIAL by hand)' if trial else ''}, {WINDOW_WORDS[window].replace('the ', '')} {ZOOM_NAMES[zoom]}{floor_word} - {done.width}x{done.height}.png")
     done.save(path, optimize=True)
     n = os.path.getsize(path)
@@ -174,7 +211,13 @@ def main():
     ap.add_argument("--windows", default="")
     ap.add_argument("--data", default=os.path.join(HERE, "..", "..", "..", "data", "settings.json"))
     ap.add_argument("--trial", action="store_true")
+    ap.add_argument("--layout", default="row", choices=["row", "owed"])
     a = ap.parse_args()
+    global LAYOUT, GROUNDS, WAYS
+    LAYOUT = a.layout
+    zooms = list(ZOOM_WORDS)
+    if LAYOUT == "owed":
+        GROUNDS, WAYS, zooms = OWED["grounds"], OWED["ways"], OWED["zooms"]
     st = Stills(a.dir)
     hand = bool(st.facts.get("hand"))
     if hand and not a.trial:
@@ -198,7 +241,7 @@ def main():
     windows = [w for w in (a.windows.split(",") if a.windows else sorted({f["window"] for f in st.facts["stills"]}))]
     lines = []
     for window in windows:
-        for zoom in ZOOM_WORDS:
+        for zoom in zooms:
             path, said = sheet(st, window, zoom, FLOORS, a.trees, hand, hair_area, a.out)
             if path is None:
                 said = []

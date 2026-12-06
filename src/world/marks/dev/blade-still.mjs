@@ -15,7 +15,7 @@
 // same state with the blade's row out of the register, which the sheet reads the paint against.
 //   zoom     100: today's view; 075: the closer view (kit/addenda/031: three quarters of its width and height)
 //   floor    pale, dark: the palest and the darkest piece of land 1's floor
-//   ground   pack: about sixty bodies about him; mark: a Heavy circle in its tell under him
+//   ground   pack: about sixty bodies about him; mark: a Heavy circle in its tell under him; alone: nothing about him
 //   way      E riding right, N riding up, NW riding up-left; halt: standing, after riding down-left (the way kept)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/. The PNGs go
 // to out/work/marks/blade/ (git ignores it) with FACTS.json, for the sheet (dev/blade-sheet.py), which reads
@@ -41,11 +41,22 @@ const ZOOMS = { '100': 1, '075': 0.75 };
 const WAYS = { E: { deg: 0, gallop: true }, N: { deg: 270, gallop: true }, NW: { deg: 225, gallop: true }, halt: { deg: 135, gallop: false } };
 // A part's reach about his shown feet, in L: left, right, up, down. As high as the way's blade asks.
 const PART = { E: [1.3, 1.3, 1.75, 0.7], N: [1.3, 1.3, 2.25, 0.7], NW: [1.3, 1.3, 1.75, 0.7], halt: [1.3, 1.3, 1.75, 1.1] };
-const GROUNDS = { pack: { pack: 'free', marks: 'none' }, mark: { pack: 'none', marks: 'tell' } };
+const GROUNDS = { pack: { pack: 'free', marks: 'none' }, mark: { pack: 'none', marks: 'tell' }, alone: { pack: 'none', marks: 'none' } };
+// What is asked: --grounds, --ways, --zooms, each a list by commas (the row's sheet where none is said: in a
+// pack and on a danger mark, the four ways, both views; the stills owed on a trial's head: --grounds
+// alone,pack --ways halt,E --zooms 075, the lead's mail of Dec 5, 2026, 10:44 PM MT).
+const pick = (said, all, by) => {
+  const list = typeof said === 'string' ? said.split(',') : by;
+  for (const k of list) if (!(k in all)) { console.error(`blade still: there is no "${k}" among ${Object.keys(all).join(', ')}`); process.exit(1); }
+  return list;
+};
+const ASK_GROUNDS = pick(a.grounds, GROUNDS, ['pack', 'mark']);
+const ASK_WAYS = pick(a.ways, WAYS, Object.keys(WAYS));
+const ASK_ZOOMS = pick(typeof a.zooms === 'number' ? String(a.zooms).padStart(3, '0') : a.zooms, ZOOMS, Object.keys(ZOOMS));
 
 function shots() {
   const out = [];
-  for (const zoom of Object.keys(ZOOMS)) for (const floor of Object.keys(PLACES)) for (const ground of Object.keys(GROUNDS)) for (const way of Object.keys(WAYS)) for (const on of [true, false]) {
+  for (const zoom of ASK_ZOOMS) for (const floor of Object.keys(PLACES)) for (const ground of ASK_GROUNDS) for (const way of ASK_WAYS) for (const on of [true, false]) {
     const aid = HAND
       ? { way: WAYS[way].deg, gallop: WAYS[way].gallop, look: on ? 'blade' : 'none', orbit: 'clear', tone: 'shadow', on: true, zoom: ZOOMS[zoom] }
       : { way: WAYS[way].deg, gallop: WAYS[way].gallop, look: 'none', built: true, blade: on, on: true, zoom: ZOOMS[zoom] };
