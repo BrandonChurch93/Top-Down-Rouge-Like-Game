@@ -80,7 +80,16 @@ export interface SolidStops {
  * rider's floor shots too. The table says WHAT is stopped and nothing of how: by the ruling a snare's jaw
  * is laid at the wall's face, an arrow and a hatchet end at it, the glaive turns back; a beam, a swing and
  * a falcon stay as they were, and the scene cuts their picture. Which thing does which is the weapons'
- * own, by the helper's list, and no word of this table.
+ * own, by the weapons' helper's list as he sent it (Dec 6, 2026, 10:30 AM MT), and no word of this table:
+ * "A weapon of the player is stopped by a map's wall as listed here, by the lead's ruling of Dec 6, 2026,
+ * 9:58 AM MT, the plan silent (BALANCE-weapons.md has no word of a map's wall): (1) a Rune Stone turns at
+ * the wall's inner face, its rim on it; (2) an arrow of the Longbow or of The Wild Hunt and a Cinder
+ * Hatchet end where the shot's MIDDLE meets the face; (3) a Rime Glaive on its way out turns back there;
+ * (4) a snare of the Iron Snares or the Stormward Snares that would lie past the face is laid at it, its
+ * trigger circle's rim inside. A gate is the wall to each. No place is excepted. Every other weapon (a
+ * beam, a swing, what the knight carries, what falls from above, a falcon) reads no wall. A prop and a
+ * boss's ring stop none of them (a ring turns no stone: the lead, 5:29 AM)." His readers:
+ * src/sim/weapons/frame.ts (`wallStop`, the shots), iron_snares.ts (`laid`), rune_stones.ts (its own).
  * THE WALL'S FACE FOR A THING THAT FLIES FAR: state.field.solids is a window about the view (solidsReach),
  * so a thing that outflies the window meets no solid of the wall there; state.field.bounds is the ONE
  * statement of the inner faces (types.ts, Field), whole on every side that has a wall, and a weapon reads
