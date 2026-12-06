@@ -12114,9 +12114,9 @@
   },
   "run.pause.stalled": {
     "file": "pipeline/words.picks.tsv",
-    "fills": "The why-line of a Pause the game itself took at a stalled frame, on the Pause screen (the screen of `run.pause.title`); one sentence, one element: it breaks only where the words do not fit",
+    "fills": "The why-line of a Pause the game itself laid when a picture stalled, on the Pause screen (the screen of `run.pause.title`), shown only when the game paused itself and not at the player's press; one sentence, one element: it breaks only where the words do not fit",
     "line": 9,
-    "pick": "PICK: the why-line of a Pause the game took at a stalled frame. No line of the plan gives these words. They are the screens' builder's, by the lead's order to it of Dec 4, 2026, 11:29 PM MT, as the screens' builder's mail of Dec 4, 2026, 11:30 PM MT carries it: \"the why-line of a Pause the game took at a stalled frame; working words, put to Brandon at 11:27 PM\"; \"A marked pick as the three of the fault's plate were (DV49)\". Working words until Brandon's word; the key's name is the screens' builder's pick. One sentence, so it bears no mark of the sentence lines: that mark is of words of two sentences or more",
+    "pick": "PICK: the why-line of a Pause the game laid by itself at a stalled picture. No line of the plan gives these words. They are the lead's working words, in its order to the data's builder of Dec 6, 2026, 7:48 AM MT (on its ruling of 7:39 AM MT: \"when a picture takes over half a second the ride pauses, and the Pause screen says nothing of why\"): \"one plain line for the Pause screen, shown only when the game paused itself and not at the player's press. Working words: \"The game stalled and paused itself.\" No blank.\" They take the place of the screens' builder's working words, which this row held from Dec 4, 2026, 11:29 PM MT by the lead's order to it (\"The picture stalled, so the ride was paused.\"; put to Brandon at 11:27 PM that day), under the same key: one line, one key, and no code read the key before. The key's name is the screens' builder's pick. Working words until Brandon's word. One sentence, so it bears no mark of the sentence lines: that mark is of words of two sentences or more",
     "section": [
       "pipeline/words.picks.tsv"
     ],
@@ -12572,6 +12572,25 @@
       "9. Victory and Defeat (Screens 13 and 14)"
     ],
     "status": "PROPOSAL (D55)"
+  },
+  "run.result.damage_mount": {
+    "blanks": [
+      {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 78,
+        "longest": "Storm",
+        "name": "element"
+      }
+    ],
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The name of the mount's row in the results' list `run.result.damage_heading` on Victory and Defeat: the damage of the mount's own line, counted apart from the weapons; one line. `{element}`: the element word of the mount's line (Fire, Storm, Steel, Blight, Frost or Holy)",
+    "line": 12,
+    "pick": "PICK: the name of the mount's row in the results' list of damage. No line of the plan names that row: the plan lists \"each weapon carried with icon, final rank, total damage, and DPS\" (game-plan/SCREENS-run.md, the right column of Victory and Defeat) and says nothing of the mount's damage. Until now the row showed the bare element word, a pick of the words' reader (src/ui/words.ts). The words are the lead's working words, in its order to the data's builder of Dec 6, 2026, 7:48 AM MT: \"my working words: \"Mount: {line}\" if the plan's table of blanks has such a blank\". The plan's blank of a line's name is `{element}` (the text file's table of blanks: \"Element word\"), and the word before it is the plan's own word for the mount, `menu.loadout.mount`, in mixed case. The key's name is the data builder's pick. The second screens helper lays it with the element's mark as its picture (the lead's ruling of 7:25 AM MT). Working words until Brandon's word",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
   },
   "run.result.damage_total_k": {
     "file": "kit/addenda/040-a-weapons-total-written-short.md",
