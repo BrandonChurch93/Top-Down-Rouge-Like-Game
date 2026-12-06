@@ -9,9 +9,10 @@
 // (assets-src/body-common/baked-proof.py) sets the stills of the two side by side and proves they differ.
 // Each body is laid by the game's own painter from the pack made of this tree's sources, on land 1's painted floor at
 // its palest and its darkest place (floors.json: body-ice/painted-proof.py floors), at the window's own px a L, with
-// no zoom and enlarged three times by the nearest pixel (dev.ts, strip). The same strip is drawn once more on flat
-// black with no floor: the sheet reads each body's own box from it.
-// Writes, under out/work/bodies/baked/<way>/: <body>-<window>-<floor|black>-z<zoom>.png and BAKED.json.
+// no zoom and enlarged three times by the nearest pixel (dev.ts, strip), ONE STILL A MOMENT (the floor's cut is laid
+// about a still's middle). The same still is drawn once more on flat black with no floor and no zoom: the sheet
+// reads each body's own box from it.
+// Writes, under out/work/bodies/baked/<way>/: <body>-<window>-m<moment>-<floor|black>-z<zoom>.png and BAKED.json.
 // No number of the game is typed: the moments are the clips' own ticks, read from the page.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -93,23 +94,30 @@ try {
         { what: 'at a hit, flashing reduced', m: { hit: 0, flashing: 'reduced' } },
         ...fades.map((m, n) => ({ what: `the fade of its death, step ${n + 1} of ${fades.length}`, m })),
       ];
-      const list = moments.map((x) => x.m);
+      // ONE STILL A MOMENT: the floor's cut is laid about a still's middle and is no wider than a few bodies, so a
+      // body alone in its still stands on the painted floor whichever moment it is
+      for (const [n, moment] of moments.entries()) {
+      const list = [moment.m];
       const keep = (ground, zoom, s, floorFile) => {
-        const file = `${OUT}/${part}-${name}-${ground}-z${zoom}.png`;
+        const file = `${OUT}/${part}-${name}-m${n}-${ground}-z${zoom}.png`;
         if (!s.url.startsWith('data:image/png')) throw new Error(`${file}: the page gave no PNG (the page said: ${errors.join(' | ')})`);
         const bytes = pngBytes(s.url);
         writeFileSync(at(file), bytes);
-        stills.push({ file, way: WAY, part, elite: b.elite, window: name, ground, floorFile: floorFile ?? null, zoom, pxPerL: cam.pxPerL, cameraZoom: cam.zoom, width: s.width, height: s.height, cells: moments.length, moments, frames: s.frames, shapes: s.shapes, sha256: createHash('sha256').update(bytes).digest('hex') });
+        stills.push({ file, way: WAY, part, elite: b.elite, window: name, ground, floorFile: floorFile ?? null, zoom, pxPerL: cam.pxPerL, cameraZoom: cam.zoom, width: s.width, height: s.height, moment: n, what: moment.what, asked: moment.m, frames: s.frames, shapes: s.shapes, sha256: createHash('sha256').update(bytes).digest('hex') });
         console.log(`bodies baked: ${file}  ${s.width}x${s.height}; ${s.frames.length} frames laid; ${cam.pxPerL.toFixed(2)} px a L`);
       };
       for (const zoom of ZOOMS) {
-        const black = await page.evaluate(([m, px, z, g, id, w]) => window.bodiesDev.strip(m, px, z, g, 1, id, false, w), [list, cam.pxPerL, zoom, BLACK, part, win]);
-        keep('black', zoom, black);
+        if (zoom === 1) {
+          // on flat black, for the body's own box (the sheet cuts both ways by it)
+          const black = await page.evaluate(([m, px, z, g, id, w]) => window.bodiesDev.strip(m, px, z, g, 1, id, false, w), [list, cam.pxPerL, zoom, BLACK, part, win]);
+          keep('black', zoom, black);
+        }
         for (const [floor, f] of Object.entries(FLOORS[name])) {
           const more = { floor: `data:image/png;base64,${readFileSync(at(f.file)).toString('base64')}` };
           const s = await page.evaluate(([m, px, z, g, id, w, mo]) => window.bodiesDev.strip(m, px, z, g, 1, id, false, w, mo), [list, cam.pxPerL, zoom, GROUND, part, win, more]);
           keep(floor, zoom, s, f.file);
         }
+      }
       }
     }
     if (errors.length) { failed = true; console.error(`bodies baked: the page said (${name}): ${errors.join(' | ')}`); }
@@ -117,7 +125,7 @@ try {
   }
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
   const dirty = spawnSync('git', ['status', '--porcelain', '--', 'src', 'assets-src', 'pipeline/art/pack.mjs'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  writeFileSync(at(`${OUT}/BAKED.json`), JSON.stringify({ way: WAY, tree: `${tree}${dirty ? ', WITH UNCOMMITTED FILES of src/ or assets-src/' : ', no uncommitted file of src/ or assets-src/'}`, browser: version, drawing, seed, windows: WINDOWS, parts: PARTS, words, pack: packFacts, zooms: ZOOMS, fade: FADE, floors: `${a.floors}/floors.json`, stills }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/BAKED.json`), JSON.stringify({ way: WAY, tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, browser: version, drawing, seed, windows: WINDOWS, parts: PARTS, words, pack: packFacts, zooms: ZOOMS, fade: FADE, floors: `${a.floors}/floors.json`, stills }, null, 1) + '\n');
   console.log(`bodies baked: ${version}, ${drawing}; ${stills.length} stills, the way ${WAY}`);
 } finally {
   await browser.close();

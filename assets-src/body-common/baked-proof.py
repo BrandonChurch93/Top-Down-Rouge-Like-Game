@@ -26,7 +26,7 @@ STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026.
 MB = 1e6
 WINDOW_WORDS = {'wide': 'computer, 1920x1080', 'ipad': 'iPad, 2048x1536', 'phoneUpright': 'upright phone, 1179x2556', 'phoneSideways': 'sideways phone, 2556x1179'}
 # the sheet's own: the room round a body's box in px of the still at 100 percent, the gaps and the paper
-ROOM, GAP, PAD, PAPER, INK, HEAD = 5, 10, 16, (14, 14, 16), (236, 236, 230), (240, 214, 140)
+ROOM, GAP, PAD, PAPER, INK, HEAD = 10, 10, 16, (14, 14, 16), (236, 236, 230), (240, 214, 140)
 # the sheet's own: which moments an elite is shown in at 300 percent (the others at 100 alone would say nothing of its rim)
 ELITE_SHOWN = ('standing', 'at a hit, flashing on')
 LEAVE_OUT = ('at a hit, flashing reduced',)
@@ -82,26 +82,25 @@ def main(args):
     if said['two']['seed'] != said['baked']['seed'] or said['two']['windows'] != said['baked']['windows'] or said['two']['parts'] != said['baked']['parts']:
         raise SystemExit('the two runs are not of one seed, one list of windows and one list of bodies')
 
-    def still(way, part, window, ground, zoom):
-        s = next(x for x in said[way]['stills'] if x['part'] == part and x['window'] == window and x['ground'] == ground and x['zoom'] == zoom)
+    def still(way, part, window, ground, zoom, moment):
+        s = next(x for x in said[way]['stills'] if x['part'] == part and x['window'] == window and x['ground'] == ground and x['zoom'] == zoom and x['moment'] == moment)
         return s, Image.open(os.path.join(opt[way], os.path.basename(s['file']))).convert('RGB')
 
     floors = sorted({s['ground'] for s in said['two']['stills'] if s['ground'] != 'black'}, key=lambda f: (f != 'palest', f))
     pairs, same = [], 0
     for window in said['two']['windows']:
         for part in said['two']['parts']:
-            s1, b_two = still('two', part, window, 'black', 1)
-            _, b_baked = still('baked', part, window, 'black', 1)
-            if b_two.size != b_baked.size:
-                raise SystemExit(f'{part}, {window}: the two ways\' strips are {b_two.size} and {b_baked.size}')
-            cells = s1['cells']
-            bx = [(a, b) for a, b in zip(boxes(b_two, cells), boxes(b_baked, cells))]
-            for floor in floors:
-                at = {(way, z): still(way, part, window, floor, z)[1] for way in ('two', 'baked') for z in said['two']['zooms']}
-                for n, m in enumerate(s1['moments']):
-                    a, b = bx[n]
-                    if a is None or b is None:
-                        continue
+            for n in sorted({x['moment'] for x in said['two']['stills'] if x['part'] == part and x['window'] == window}):
+                s1, b_two = still('two', part, window, 'black', 1, n)
+                _, b_baked = still('baked', part, window, 'black', 1, n)
+                if b_two.size != b_baked.size:
+                    raise SystemExit(f'{part}, {window}, {s1["what"]}: the two ways\' stills are {b_two.size} and {b_baked.size}')
+                a, b = boxes(b_two, 1)[0], boxes(b_baked, 1)[0]
+                if a is None or b is None:
+                    raise SystemExit(f'{part}, {window}, {s1["what"]}: a still on flat black holds no body')
+                m = {'what': s1['what']}
+                for floor in floors:
+                    at = {(way, z): still(way, part, window, floor, z, n)[1] for way in ('two', 'baked') for z in said['two']['zooms']}
                     box = (max(0, min(a[0], b[0]) - ROOM), max(0, min(a[1], b[1]) - ROOM), min(b_two.width, max(a[2], b[2]) + ROOM), min(b_two.height, max(a[3], b[3]) + ROOM))
                     one = {w: np.asarray(at[(w, 1)].crop(box)).astype(int) for w in ('two', 'baked')}
                     d = np.abs(one['two'] - one['baked']).max(-1)
@@ -129,9 +128,14 @@ def main(args):
                 lines.append(line); line = word
         return lines + ([line] if line else [])
 
-    worst = sorted(pairs, key=lambda p: (-p['pxOver15'], -p['most'], -p['pxDiffer']))
-    hit = next((p for p in worst if p['moment'].startswith('at a hit, flashing on') and not p['elite']), None)
     shown = [p for p in pairs if p['moment'] not in LEAVE_OUT]
+    worst = sorted(shown, key=lambda p: (-p['pxOver15'], -p['most'], -p['pxDiffer']))
+    hit = next((p for p in worst if p['moment'].startswith('at a hit, flashing on') and not p['elite']), None)
+
+    def named(part, elite):
+        body = ' '.join(w.capitalize() for w in part.split('-')[2:] if w != 'elite')
+        return f'THE {body.upper()} AS AN ELITE, with its rim (the line by code)' if elite else f'THE {body.upper()}'
+    elite_of = {p['part']: p['elite'] for p in pairs}
     zooms = sorted(said['two']['zooms'], reverse=True)
     WIDTH = 0
     blocks = []
@@ -162,7 +166,7 @@ def main(args):
         f'MADE BY assets-src/body-common/baked-proof.py from the stills of src/world/bodies/dev/baked-still.mjs (the game\'s own painter and the pack made of each tree\'s sources; seed {said["two"]["seed"]}; {said["two"]["browser"]}). TWO-LAYERED: the tree {said["two"]["tree"]}. BAKED: the tree {said["baked"]["tree"]}. Both hold main {opt["main"]}.',
         'EACH PAIR: left the body as today (its key, then its dark edge, a frame of its own), right the same body with the edge baked into the key (one frame). Both by the same painter\'s rules; the floor is land 1\'s painted floor as the game\'s window draws it, cut at its palest and its darkest place. ' + ', '.join(f'{WINDOW_WORDS.get(w, w)} at {v:.1f} px a L' for w, v in px.items()) + '. The 300 percent is the page\'s nearest pixel.',
         'MEASURED, the megabytes: ' + '; '.join(mbs) + '. ' + peaks,
-        f'MEASURED, the differences (on the stills at 100 percent, in each body\'s box): {len(pairs) - same} of {len(pairs)} pairs differ. Under each pair: the pixels that differ at all, those that differ by more than 15 of 255, and the most any channel differs.',
+        f'MEASURED, the differences (on the stills at 100 percent, in each body\'s box): {len(pairs) - same} of {len(pairs)} pairs differ ({len(pairs) - len(shown)} pairs, {", ".join(LEAVE_OUT)}, are measured in baked-edge.json and not drawn here). Under each pair: the pixels that differ at all, those that differ by more than 15 of 255, and the most any channel differs.',
         'WORST FIRST: ' + '; '.join(f'{("the elite" if p["elite"] else "the regular")} {p["moment"]}, {WINDOW_WORDS.get(p["window"], p["window"]).split(",")[0]}, {p["floor"]} floor: {p["pxOver15"]} px over 15, the most {p["most"]}' for p in worst[:4]) + '.',
         'The pictures are generated working pictures, NOT APPROVED. ' + STATUS,
     ]
@@ -175,7 +179,7 @@ def main(args):
         hit_h = hit_cut['two'].height + 60
     height = PAD + 30 + len(lines) * 19 + hit_h
     for window, floor, rows in blocks:
-        height += 34 + sum(max(p['cut'][('two', z)].height for p in row) + 44 + 22 for _, z, row in rows)
+        height += 34 + sum(max(p['cut'][('two', z)].height for p in row) + 56 + 22 for _, z, row in rows)
     sheet = Image.new('RGB', (WIDTH, height + PAD), PAPER)
     d = ImageDraw.Draw(sheet)
     y = PAD
@@ -192,7 +196,7 @@ def main(args):
     for window, floor, rows in blocks:
         d.text((PAD, y), f'{WINDOW_WORDS.get(window, window).upper()}, THE {floor.upper()} FLOOR', font=head, fill=HEAD); y += 34
         for part, z, row in rows:
-            d.text((PAD, y), f'{part}, at {z * 100} percent', font=font, fill=HEAD); y += 22
+            d.text((PAD, y), f'{named(part, elite_of[part])}, at {z * 100} percent', font=font, fill=HEAD); y += 22
             x, hmax = PAD, max(p['cut'][('two', z)].height for p in row)
             for p in row:
                 a, b = p['cut'][('two', z)], p['cut'][('baked', z)]
@@ -203,7 +207,7 @@ def main(args):
                 if z > 1:
                     d.text((x, y + hmax + 3 + 28, ), f'{p["pxDiffer"]} px differ, {p["pxOver15"]} over 15, most {p["most"]}', font=small, fill=(170, 170, 160))
                 x += wpair + 2 * GAP
-            y += hmax + 44
+            y += hmax + (56 if z > 1 else 14)
     sheet = sheet.crop((0, 0, WIDTH, y + PAD))
     out_dir = opt.get('out', os.path.join(HERE, 'proof'))
     os.makedirs(out_dir, exist_ok=True)
