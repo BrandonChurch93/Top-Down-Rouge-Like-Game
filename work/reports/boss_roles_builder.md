@@ -76,6 +76,535 @@ signature's own key (SIGNS B's Lost in the Dust key 3); it says the moment for t
 types the cue at one place of the folder. `Role.entry?(state, ctx, fight, body)` (`role.ts`): a tick of the
 entry, optional, called by the frame (the boss builder's one line) on every tick of the entry.
 
+`Hazard.mouth` and `Hazard.flown` (the contract's T49) are written by the roles since J2b's ROW 2, below, of
+every travelling shot they make: the Runner's knives (`runner.ts`, `act`), the Marksman's bolts, a signature's
+own lines among them (`marksman.ts`, `clocks`), and a mark of a `Ground` sent along its lane `as: 'shot'`
+(`beat.ts`, `pre`; `Ground.travels`). A signature never writes either word of a shot the role or the beats
+lay; a signature that lays a travelling shot of its own by `addHazard` owes both itself. A mark that rolls
+and a keg say neither.
+
+`BossFight.entryMarks` (the contract's T49) is written by a role that tells a call since J2b's ROW 3, below:
+the Skylord's Rookery Call today (`skylord.ts`, `startCall`, `move`), the Warlord's Call to Arms when its part
+lands, by the two words `tellEntryMarks` and `keepEntryMarks` of `role.ts`. A signature never writes or
+deletes the key.
+
+**A BEAT THAT BRINGS HELPERS TELLS THEIR ENTRY MARKS BY ONE WORD: `helpers: { ..., marks: true }`** (J2b's
+block of Dec 6, 2:35 AM MT, below; the lead's ruling of 2:19 AM MT: "a helper that enters during a fight
+enters on a mark that was told through the beat's tell, unless the land's card says by name that it does
+not"). The points are fixed on the beat's first tick (the beat's own `at`, or the role's:
+`BeatHost.entryPoints`, the Skylord's alone today), stand as `BossFight.entryMarks` through the tell and the
+strike to the tick the helpers step in, and go on the tick a hit, a `BeatEnd`, a stand or a Rise again ends
+the beat, with no helper. A beat that leaves the word out tells no mark, as before: its land's card must say
+so by name. On a role without `entryPoints` (the Bombardier, the Runner, the Marksman, the Warlord today)
+the beat names its places in `at`, or the beat throws on its first tick. The signature writes the one word
+and never the key. The Bombardier's own loop-start helpers and land 5's Runner's Cut Loose tell no mark and
+write no key (the lead's ruling of 2:37 AM MT).
+
+## J2b: THE OPEN ROWS OF ROWS 2 AND 3 (kept by name; the lead's word of Dec 6, 2026, 2:12 AM MT; written 2:13 AM MT)
+
+Signed J2b. A row here is open until a sha closes it; the block that closes it names the row.
+
+- **CLOSED (6c71b4e6, the block below): A GROUND LAID LIVE AT ONCE AND SENT AS A SHOT** (row 2's pick 5). A
+  travelling mark of ground whose life begins on the tick it is laid is laid there as the first piece of
+  its lane, live, a shot with its mouth and nought; a roll the same, its leading band. The pick is gone.
+- **OPEN: GROUND THAT STAYS, LAID WITH A TELL OF NO LENGTH**, is 'tell' on the tick it is laid and live on
+  the next (`layGround` lays it 'tell'; `pre` of that tick is past). Left as it was, by a pick in
+  `layGround`: I did not measure which built ground has a tell of no length after the first loop, so I did
+  not move it. UNKNOWN whether any does. The first builder whom the tick hurts owes the red test.
+- **CLOSED (c2ba9348, the block below): THE MERGE FOR T51** (the lead's order of 2:12 AM MT, his landing mail
+  of 3:29 AM MT). Origin main 06f459f6 (T50 landed) is merged into `agent/boss-2b`, clean, no conflict; the
+  folder, the quick list, tsc and the build are MEASURED on the merged head.
+- **OPEN, RIDES T52: THE WARLORD'S CALL TO ARMS WRITES NO `BossFight.entryMarks`** (row 3's other part). J2's
+  word of 3:46 AM MT: his row 4 (6cf9121f on `agent/boss-2`, STATED by him) is handed in by him for T51 and is
+  NOT merged here before the hand-in; after the cut the Warlord's part is cut over what lands, red first in
+  `tests/sim/boss/warlord-entry-marks.test.ts` (kept out of the tree until then: a red test without its cure).
+- **CLOSED (8e10a27b, the block below): `entryMarksStray(fight, tick)`** (the contract's c365001c) is asked
+  with the tick by `skylord-entry-marks.test.ts` and `beat-helpers-marks.test.ts`, on the merged head.
+- **CLOSED ON THE SEAT'S SIDE (d3c43276, the block below): LAND 5's FLIERS COME WITH NO ENTRY MARK TOLD**
+  (row 3's pick 2, MEASURED). Ruled by the lead at 2:19 AM MT; the beats have the word. OPEN FOR SIGNS A: the
+  one line `marks: true` in `src/sim/boss/skylord-la5.ts` l.118, over the seat's sha, with their test.
+- **OPEN: A ROLE WITH NO ENTRY POINTS OF ITS OWN** (`BeatHost.entryPoints`): the Bombardier, the Runner, the
+  Marksman and, until its part lands, the Warlord. A beat of theirs that asks `marks: true` with no `at`
+  THROWS on its first tick (MEASURED, clause 6 of `beat-helpers-marks.test.ts`). No signature asks today
+  (STATED, by a search of `src/sim/boss` for `helpers:`). The first caller names its places in `at`, or asks
+  the seat for the role's `entryPoints`, red first.
+- **OPEN: A DEATH IN A BEAT'S TELL ON A ROLE OTHER THAN THE SKYLORD** leaves the beat's key until the frame
+  takes it off at the fight's end (`index.ts`, clearMade, J's 948f885c: in the tree since the merge
+  c2ba9348, read at l.3380; that it clears a beat's key on these roles is NOT TESTED by the seat). The
+  Skylord's `died` deletes it (MEASURED, clause 3); the Warlord's will with its part; the other three roles
+  have no `died` line for it and no caller. NOT TESTED on them. The first caller owes the red test.
+- **CLOSED BY THE LEAD'S RULING OF 2:37 AM MT: LAND 5's RUNNER'S CUT LOOSE** (`src/sim/boss/runner-la5.ts`
+  l.111, two Snow Stalkers by a beat with `at` and no `marks`): "they stay as they are, no mark: they were in
+  sight in the traces and the 0.9 s release ring is their tell." Nothing built; the ruling stands in
+  `role.ts` over `tellEntryMarks`.
+- **CLOSED BY THE SAME RULING: THE BOMBARDIER'S LOOP-START HELPERS**: "no mark and no key: the plan names
+  their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
+  Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
+
+## J2b: FOR T51, THE MERGE OF THE LANDED MAIN 06f459f6; the key's watch asks `entryMarksStray` (Dec 6, 2026, 3:49 AM MT)
+
+Signed J2b. The lead's landing mail of 3:29 AM MT and his rule of 3:36 AM MT (no whole `npm test` by an
+owner before the hand-in).
+
+- **c2ba93489ff256707d38ef1987fd68003ae89846**: origin main 06f459f606e86668a4520d2e1f8d8023a53359e4 (T50
+  landed, 3:28 AM MT) merged into `agent/boss-2b` (9d7d8858). A merge, clean, no conflict, no hand of mine in
+  it; never a rebase, never a force.
+- **8e10a27b2076a8c04ee251f752938ecc87fe4ef0**: tests and one comment. `skylord-entry-marks.test.ts` and
+  `beat-helpers-marks.test.ts` ask `entryMarksStray(fight, tick)` (closes the open row); the PICK over
+  `keepTold` in `beat.ts` names the plan's lines beside the ruling (J2's small thing of 3:10 AM MT). No
+  line of the game's code moved by it.
+- **WHAT THE HEAD MOVES OVER THE LANDED MAIN** (MEASURED, `git diff --stat origin/main HEAD`, 12 files, all
+  the seat's): `src/sim/boss` beat.ts, marksman.ts, role.ts, runner.ts, skylord.ts; `tests/sim/boss`
+  barrier-sides, beat-helpers-marks, beat-travel-mouth, marksman-shot-mouth, runner-flick-mouth,
+  skylord-entry-marks; this report. Rows 1, 2 and 3 (the Skylord's part), the beats' word, the ground laid
+  live at once.
+- **THE SCENE** reads the key already: `src/scenes/level/model.ts` l.3596, `entryMarksOf(fight)` (READ on the
+  merged head). Nothing is owed by the scenes for the Skylord's marks or the beats'.
+
+MEASURED on 8e10a27b, each run alone, the clock from `TZ=America/Boise date`:
+
+- `npx tsc --noEmit`: exit 0 (3:31 AM, and again 3:48 AM).
+- `npx vitest run tests/sim/boss`, 3:31:19 to 3:37:02 AM, exit 0: 249 of 249 files, 4,377 passed, 0 failed,
+  21 skipped, 11 todo (4,409), 341.69 s.
+- THE QUICK LIST (work/INTEGRATION.md l.1059: `tests/sim/contract tests/sim/integration tests/sim/loop
+  tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts
+  tests/sim/rider/walls-clip.test.ts`), 3:37:39 to 3:47:48 AM, exit 0: 132 of 132 files, 1,139 passed, 0
+  failed, 33 skipped, 4 todo (1,176), 608.10 s. Row 2's three outside files of the contract are in it.
+- `tests/scenes/level` shot-flight, entry-mark (two files), role-entry-marks, 3:47:54 to 3:47:58 AM, exit 0:
+  4 files, 9 of 9.
+- `npm run build`, 3:48:01 to 3:48:14 AM, exit 0: dist holds 3,734 files, 4 replays.
+- `node tools/plan-values.mjs --check`: exit 0. `node tools/picks.mjs`: 2,458 picks in 530 files (the file
+  set back after; `work/PICKS.md` is the lead's).
+- MEASURED BY J2, his words of 3:46 AM MT: the replay on 9d7d8858, 3:07:53 to 3:43:21 AM, exit 0, 10 of 10
+  equal at every checkpoint and at the end, at 30, 60, 120; on 8e10a27b six of the seat's files 27 of 27 and
+  tsc exit 0; the diff 9d7d8858..8e10a27b read. His yes is on 8e10a27b.
+
+NOT RUN: the whole `npm test` (the lead's rule of 3:36 AM MT); the replay on the merged head, by me or by J2
+(it is MEASURED on 9d7d8858 alone; between the two lie main's merge, one comment and two test lines);
+Chromium; no picture taken.
+
+PICKS: none new. The picks of the blocks below stand as written.
+
+## J2b: GROUND LAID LIVE AT ONCE; THE SKYLORD'S WATCH OWES A BEAT ITS KEY; TWO RULINGS (Dec 6, 2026, 3:01 AM MT)
+
+Signed J2b. Branch `agent/boss-2b`, over e11ec351; five commits and this block: db202e16 (the lead's two
+rulings, comments and report), b62e2f2e and 162894e6 (red tests), c6cb6451 (a test's mend), 6c71b4e6 (cure).
+
+**1. THE LEAD'S RULINGS OF 2:37 AM MT** (db202e16): the Bombardier's loop-start helpers, no mark and no key;
+land 5's Runner's Cut Loose, no mark. `role.ts` says the ruling where the pick stood; no code moved.
+
+**2. A TRAVELLING MARK OF GROUND LAID LIVE AT ONCE** (the seat's open row; the lead's word of 2:46 AM MT to
+take the next row of my own list). `src/sim/boss/beat.ts`: the lines of `pre` that keep one mark of ground
+on a tick are one inner function, `keepGround`, moved whole; `layGround` calls it for a travelling mark
+whose life begins on the tick it is laid (`told` ground, or a tell of no length). Before: such a mark stood
+as its WHOLE lane on that tick (`told`: live, the whole lane; no tell: 'tell' with its life already
+running), the first step of its lane was never laid as a piece, and a shot said its mouth a tick late with
+one step flown. Now: live on that tick, the first piece, a shot with its mouth and nought.
+`tests/sim/boss/beat-travel-mouth.test.ts`, clause 5, new; `play` takes two more words (`late`, `watch`).
+
+**3. THE SKYLORD'S ENTRY-MARKS WATCH** (c6cb6451, `tests/sim/boss/skylord-entry-marks.test.ts`, the test
+alone). SIGNS A's finding, mailed 2:52 AM MT: over their one line in `skylord-la5.ts` (7390520e on
+`agent/signs-a-rookery-marks`) clause 5 of my file went red, "no key outside a call's tell, tick 400 (the
+bag: beat Interruptible Frost Breath)". A FAULT OF MINE: I built the beats' word and left this file's watch
+holding the key to a call's tell alone. `read` now OWES the key while the bag's phase is 'beat' and its beat
+has told helpers still to come (its tell or its strike): the bag's points, copies, the beat's ticks; a key
+anywhere else is a stray, as before. No check taken out.
+
+**RED FIRST, MEASURED.**
+
+- Ground: b62e2f2e on db202e16, 2:50:30 to 2:50:33 AM MT, the file: 1 failed, 4 passed of 5, "expected
+  'tell' to be 'live'". Each of the four cases alone (no tell or told, a shot or a roll), in a scratch copy
+  of the file since removed, red: "expected 'tell' to be 'live'" twice; "a shot's mouth, tick 0 of its life:
+  expected undefined"; "the piece of its lane, tick 0 of its life".
+- A FAULT OF MINE in that red file, found over the cure in the working tree, the cure not committed: it held
+  a piece bit for bit against sums of its own and failed at tick 2 by the last bits. Mended to nine places
+  (`sameCapsule`), red measured again with the cure stashed, 2:52:31 to 2:52:43 AM MT, the same five and
+  four; committed (162894e6) before the cure.
+- The watch: in a scratch tree outside the clone (this tree with SIGNS A's two files of 7390520e laid
+  over), 2:53:58 to 2:54:04 AM MT: my file as it was, 1 failed, 4 passed of 5, SIGNS A's assertion word for
+  word; as mended, with `skylord-la5.test.ts` and `beat-helpers-marks.test.ts`, 37 of 37, land 5 both forms
+  "3 beats told their helpers' marks" in 3 loops.
+
+**MEASURED, the code as built (6c71b4e6).**
+
+- Five files in this tree (beat-travel-mouth, skylord-entry-marks, beat-helpers-marks, marksman-la5,
+  bombardier-la8), 2:54:25 to 2:54:29 AM MT: 69 of 69. Land 5's Marksman: 66 and 74 shots of ground flew
+  their whole life, as before the cure moved the lines.
+- `npx tsc --noEmit`: exit 0.
+- `nice -n 15 npx vitest run tests/sim/boss`, alone (polls beside it only), 2:55:01 to 3:00:23 AM MT: exit
+  0, 243 of 243 files, 4,335 passed, 21 skipped, 11 todo (4,367), 321.36 s: the run before and clause 5.
+- Row 2's three outside files and the two entry-mark files (`tests/sim/contract/shot-mouth-flown`,
+  `world-shot-flight`, `entry-marks`; `tests/scenes/level/shot-flight`, `entry-mark`), 3:00:29 to 3:00:33
+  AM MT: 16 of 16.
+- `node tools/picks.mjs`: "2322 picks in 495 files"; `work/PICKS.md` put back.
+
+**NOT RUN.** `npm test` whole, `npm run build`, the replay, the Chromium suites. No mutation run of the
+ground's cure beyond the red itself (the cure stashed is the cure taken out). SIGNS A's head 7390520e whole
+with this mend: theirs to run. Which stored rides move: none, STATED: no built signature lays a travelling
+mark live at once (the two callers of `Ground.travels`, `marksman-la5.ts` l.164 and `bombardier-la8.ts`
+l.185, tell `frostbow.shard_tell_s` and `chainbearer.haul_tell_s`, 0.9 s each by the cards' tables), and
+the lines of `pre` were moved whole.
+
+**PICKS.**
+
+1. A mark of the same ground that does not travel keeps its tick (the open row above). Undo: in
+   `layGround`, every mark whose tell is over on the tick it is laid is laid live.
+2. A roll laid live at once is laid as its leading band on that tick, as a shot is its piece: the row named
+   the shot alone; the whole lane live for a tick is the same fault. Undo: `travel.shot` in the one line.
+3. In clause 5 a tell of no length passes the way-out check by the test's own answer: with no tell the
+   knight has no time to leave a lane he stands in, and the check is the laying signature's to pass.
+
+**A SLIP OF MINE, said.** My mail to the lead on beginning this row was stamped 2:50 AM MT without a read of
+the clock; the read in the next step said 2:49:30.
+
+## J2b: A BEAT TELLS ITS HELPERS' ENTRY MARKS, `Beat.helpers.marks` (Dec 6, 2026, 2:35 AM MT)
+
+Signed J2b. Branch `agent/boss-2b`, over row 3's db05b3a7; two commits and this block: 9e50e565 (the red
+test alone), d3c43276 (the cure). The lead's ruling of 2:19 AM MT on land 5's Skylord, and its general rule.
+
+**What moved.**
+
+- `src/sim/boss/beat.ts`: `Beat.helpers` gains `marks?: true`; `Interlude.helpers` gains `told?: true`
+  (written only where a beat asks: the bag of every beat built today is as it was); `BeatHost` gains the
+  optional `entryPoints(state, ctx, fight, body, count)`; one inner function `keepTold` keeps the key, called
+  where a beat or a stand is laid, the tell ends, the helpers come, the beat is ended early or is over;
+  `clear` (a Rise again) takes the key off.
+- `src/sim/boss/role.ts`: `tellEntryMarks(fight, marks, from, liveAt, endAt = liveAt)`; the PICK over it
+  rewritten (J2's word of 2:21 AM MT: the old one, "a signature's beat that brings helpers ... writes no
+  key", is overtaken). What is left of it: the Bombardier's loop-start helpers.
+- `src/sim/boss/skylord.ts`: the host's `entryPoints` (round the wall from the way she faces on the beat's
+  first tick, `entryMarks(fight, aim, count)`, as her call's); in `move` the role's own keep line runs only
+  while the phase is not 'beat' (in a beat the key is the beats').
+- `tests/sim/boss/beat-helpers-marks.test.ts`, new, six clauses.
+
+**The rule built.** A beat with `helpers.marks` fixes its points on its first tick, at most `count` of them,
+copies. The key: `from` the beat's first tick, `liveAt` the tick its tell ends, `endAt` the tick its strike
+ends, on which the helpers step in, each at a point told, in order, as many as the cap leaves room for; the
+state of that tick is the first without the key. A hit that cuts the beat, a `BeatEnd`, a stand, a Rise
+again: the key is gone on that tick and no helper comes. A beat or a stand laid over a role's call in its
+tell takes the call's key off, as the role's line did.
+
+**DOES THE SCENE DRAW IT (the lead's question).** MEASURED by reading, two answers. On this branch's base
+(bb9f84f1) NO: `src/scenes/level/model.ts` `wallMarks` (l.2870) reads the role's bag (`phase` 'tell',
+`attack` 'call') and the giant's, never the key, so a beat's marks are not drawn there. On tonight's trial
+(origin/trial/t50 b3531f06) YES: `wallMarks` (l.3588 to l.3603) reads `entryMarksOf(fight)` first, draws
+every point as `ENTRY_TELL` before `liveAt` and `ENTRY_LIVE` from `liveAt`, "for as long as the fight
+carries the word". So once T50 has landed the marks painter and the scene builder are owed nothing new: a
+beat's marks are drawn as a tell through the tell and as live through the strike. NOT RUN: no scene test
+over a beat's key (the scene is not my path, and the base's scene does not read it).
+
+**RED FIRST, MEASURED** (db05b3a7 with the test alone, Dec 6, 2:25:20 to 2:25:22 AM MT, `npx vitest run
+tests/sim/boss/beat-helpers-marks.test.ts`): 5 failed, 1 passed of 6 (clause 5, a beat that does not ask,
+is green before and after by its nature). First assertion: "the key through the beat's tell, tick 400 (the
+beat began at 400; the bag's part from 400 to 466): expected null not to be null".
+
+**MEASURED, the code as built (d3c43276).**
+
+- The file and `skylord-entry-marks.test.ts`, 2:26:30 to 2:26:34 AM MT: 6 of 6 and 5 of 5.
+- Mutations of the cure, each put back (2:26:34 to 2:26:57 AM MT; the file restored, `cmp` equal): no
+  take-off at a cut, clause 2 red; none at the strike's end, clauses 1, 3, 4, 6 red; none in `clear`,
+  clause 6 red; no re-stamp where the tell ends, 6 of 6: it writes the values the tell's stamp wrote, an
+  equal mutant under these clauses, NOT CAUGHT by any test.
+- `npx tsc --noEmit`: exit 0, nothing printed.
+- `nice -n 15 npx vitest run tests/sim/boss`, alone on the machine (reads beside it only), 2:28:02 to
+  2:33:24 AM MT: exit 0, 243 of 243 files, 4,334 passed, 21 skipped, 11 todo (4,366), 320.92 s. Row 3's run
+  was 242 files and 4,328 passed: the one new file and its six.
+- `tests/sim/contract/entry-marks.test.ts` and `tests/scenes/level/entry-mark.test.ts`, 2:33:29 to 2:33:32
+  AM MT: 6 of 6.
+- `node tools/picks.mjs`: "2323 picks in 495 files" (row 3: 2322); `work/PICKS.md` put back, not committed.
+
+**NOT RUN.** `npm test` whole (the lead's word of 1:37 AM MT), `npm run build`, the replay of the stored
+rides, the Chromium suites, any land-5 ride with the word asked (`skylord-la5.ts` is SIGNS A's and does not
+ask it yet). Which stored rides move: none, STATED by reading: no built beat asks the word, and a beat that
+does not ask writes nothing new into the bag or the fight (clause 5, MEASURED on one beat).
+
+**PICKS.**
+
+1. The marks stand to the tick the helpers step in, the strike's end, not only to the tell's end. The ruling
+   names the tell ("STAND through her 1.0 s inhale"); a beat's helpers come at its strike's end, and a mark
+   gone before its helper enters tells nothing. As a giant's call's. Undo: `endAt` is `liveAt` in
+   `keepTold` and the key goes where the tell ends.
+2. Every point of `count` is told whatever room the cap leaves; the helpers that come take the first
+   points. Undo: tell only the points the cap leaves room for on the first tick.
+3. The word is opt-in: a beat built today tells nothing new until its builder writes `marks: true`. The
+   ruling's "unless the land's card says by name" is then the builder's to answer, beat by beat. Undo: the
+   word's sense turned, `marks: false` to leave them out.
+4. A beat that asks with no points at all throws, it does not come silent. Undo: no mark and the helpers
+   as before.
+5. The points are the role's as its own call lays them (the Skylord: round the wall from her facing on the
+   beat's first tick), fixed there; the helpers then enter at those points and not at ones laid anew at the
+   strike's end. Undo: none short of the ruling's.
+
+## J2b: ROW 3, THE SKYLORD'S PART: the Rookery Call writes `BossFight.entryMarks` (Dec 6, 2026, 2:12 AM MT)
+
+Signed J2b, on branch `agent/boss-2b`, three commits over 3bda2e3b907ae41ccd3af162446468b46a14a3dd; this block
+rides their child. Row 3 of the handover: the contract's T49 word `BossFight.entryMarks`
+(`src/sim/contract/types.ts`, `EntryMarks`), which no role wrote. The Warlord's part is NOT in this: by the
+lead's ruling of 1:37 AM MT `warlord.ts` has one writer at a time, and I cut it over J2's row 4 sha when he
+mails it. `warlord.ts` is untouched.
+
+**What moved.**
+
+| Commit | Paths | What |
+| --- | --- | --- |
+| a5ab89240779d5c970cf3c25d95d7eae46a26803 | `tests/sim/boss/skylord-entry-marks.test.ts` (new) | RED: five clauses |
+| 7fcdf7da05762af8ade0245540e189ad1c79b362 | the same file | RED still: a mistake of mine in it mended before the cure (below) |
+| 47b3335bdcc6cb535df527c0771a8bdef9473274 | `src/sim/boss/role.ts` (`tellEntryMarks`, `keepEntryMarks`, new), `src/sim/boss/skylord.ts` (`startCall`, `move`, the Rise again's rest, `died`) | the cure |
+
+No seam, no data, no shape, no clock, no hit and no file of another seat moves. One key is new on the fight
+through the tell of a Skylord's call: a checkpoint taken in such a tell hashes it. The bag's own `marks`,
+`from` and `until` stay as they were, so the scene, which reads the bag on this base
+(`src/scenes/level/model.ts`, `wallMarks`), shows what it showed.
+
+**The rule built.** On the tick the call's tell starts the role writes the key: the marks a list and points
+of its own in the bag's order (the order the Fliers take them), `from` that tick, `liveAt` and `endAt` the
+tick the tell ends (the contract: "A call with no strike of its own (a role's ...) has `endAt` equal to
+`liveAt`"). Last on every tick of the role, a held tick too, the key is kept or deleted: it stands exactly
+while the bag says the tell of a call is under way, and is gone on the tick the tell ends, the tick the
+Fliers step in, so `endAt` is always ahead of the tick the state holds. A Rise again, the death and a
+stagger out of the tell take it off at once. A call the way-out check refuses writes none.
+
+**A FAULT OF MINE, mended before the cure.** The red file of a5ab8924 asked that at least one Flier step in
+at the end of EVERY call. That is not the game: `callFliers` (`skylord.ts` l.1131 to l.1141) calls the lesser
+of the call's Fliers and the cap less the live helpers, and nothing kills a helper in the fixture, so a later
+call into a full cap brings none (ENEMIES-bosses.md l.455, l.107). I found it by running the file over the
+cure in the working tree, took the cure back out, mended the file, measured it red again and committed it
+(7fcdf7da) before the cure. The check is moved, not dropped: every Flier that comes, comes at the points the
+key told, in their order; clause 1 asks that Fliers came in the ride; clause 4 asks the first call's.
+
+**MEASURED.**
+
+- RED, a5ab8924, 2:02:56 to 2:02:58 AM MT, `npx vitest run tests/sim/boss/skylord-entry-marks.test.ts`, exit
+  1: 4 failed, 1 passed of 5. RED, 7fcdf7da, 2:04:22 to 2:04:24 AM MT, the same command, exit 1: 4 failed, 1
+  passed of 5; the first line, "the key through a call's tell, tick 400 (the bag's tell from 400 to 466):
+  expected null not to be null". Clause 3 (a refused call writes no key) is green before the cure and after.
+- GREEN, 47b3335b, 2:05:47 to 2:05:51 AM MT, the same command, exit 0: 5 passed of 5. `npx tsc --noEmit`
+  exit 0.
+- Clause 5's ride of the built Skylord, three loops, both forms: lands 1 to 4 and 6 to 8, 3 calls told, 3
+  ended on the tick told, 4 Fliers came at the points told, 3 points; land 5, 0 calls told (below).
+- The seat's folder on 47b3335b, alone on the machine but for reads and five mails:
+  `nice -n 15 npx vitest run tests/sim/boss`, 2:06:07 to 2:11:30 AM MT, exit 0: 242 of 242 files, 4,328
+  passed, 21 skipped, 11 todo (4,360), 321.66 s. The log: `/home/user/j2b-row3-boss.log` (my machine).
+- Two files outside the folder that read the word, `tests/sim/contract/entry-marks.test.ts` and
+  `tests/scenes/level/entry-mark.test.ts`: 6 passed of 6, 2:11:47 to 2:11:50 AM MT.
+- `node tools/picks.mjs` exit 0 ("2322 picks in 495 files", one more than row 2's 2,321); `work/PICKS.md`
+  taken back, not committed.
+
+**NOT RUN.** `npm test`, `npm run build`, the replay of the stored rides, the Chromium suites. STATED by
+reading, not measured: no stored ride moves (the ten are LA1.1, a giant and the Breaker; no Skylord).
+
+**PICKS.**
+
+1. The key stands exactly while the bag says tell and call: what the scene read from the bag. Undo: the one
+   `keepEntryMarks` line of `move`.
+2. Helpers that come with no tell of their own write no key (written as a PICK at `tellEntryMarks`): the
+   Bombardier's, at each loop's start (l.362), and a signature's beat that brings helpers at its strike's end.
+   MEASURED in clause 5: land 5 tells no call in three loops on either form, because SIGNS A's Interruptible
+   Frost Breath plays in place of S3 (`skylord-la5.ts`; LA5-frostpeak-pass.md l.106 to l.109 name the cone as
+   its mark and no entry mark) and its Fliers come by `Beat.helpers`. So the Matriarch's Fliers enter with no
+   entry mark told, today and before this row. Whether her card owes one is the lead's and SIGNS A's to say;
+   the undo is one call of `tellEntryMarks` where that beat's tell begins.
+3. The key is deleted by the role, not by the frame: J's 948f885c (index.ts, clearMade, the key off at the
+   fight's end) is not in this base; it joins when main is merged in. Until then the death's delete is the
+   role's own (`died`), which stays right after the merge.
+4. The tests' rides: the fixture kills no helper, the test moves no rider, and the way-out check is answered
+   yes (clause 3 answers no). The test asks the base's `entryMarksStray(fight)` on every tick as well.
+
+**OPEN.** `entryMarksStray(fight, tick)` (the contract's c365001c, true where `endAt <= tick`) is not in this
+base; the test asks the same by hand (`endAt` ahead of the tick) and can ask the word itself after the merge.
+The Warlord's part waits for J2's row 4 sha.
+
+## J2b: ROW 2: the knives, the bolts and a ground's shots say their mouth and the way behind them (Dec 6, 2026, 1:58 AM MT)
+
+Signed J2b, on branch `agent/boss-2b`, four commits over ea22ef444b6dadc4eced256721f02ff1454c8b08; this block
+rides their child. Row 2 of the handover: the contract's T49 words `Hazard.mouth` and `Hazard.flown`
+(`src/sim/contract/types.ts` l.1121 to l.1133), which no maker of the seat wrote.
+
+**What moved.**
+
+| Commit | Paths | What |
+| --- | --- | --- |
+| 92d82d48da3b8a951f7b840d10ab0f50123230c0 | `tests/sim/boss/runner-flick-mouth.test.ts`, `tests/sim/boss/marksman-shot-mouth.test.ts` (new) | RED: three clauses each |
+| b73a245707e5f774b582a81e49702c62ce8f7377 | `src/sim/boss/runner.ts` (`act`, the flick's strike), `src/sim/boss/marksman.ts` (`clocks`, a live bolt) | the cure |
+| 1e183930ac8dbc226b685fecf4841d2aad6ce5c6 | `tests/sim/boss/beat-travel-mouth.test.ts` (new) | RED: four clauses |
+| f00cb527c9ad88d0a538b2717b0342499d73605d | `src/sim/boss/beat.ts` (`pre`, a ground's travelling mark) | the cure |
+
+No seam, no data, no shape, no clock, no hit and no file of another seat moves. Two keys are new on a hazard
+of a knife, a bolt and a ground's shot while it flies and after: a checkpoint taken while such a hazard
+stands hashes them.
+
+**The rule built, the same in all three makers.** On each tick the shot is laid live as the piece of its
+line: `mouth` is the line's first point, a point of the hazard's own, written once (`??=`) and never moved;
+`flown` is the line's length by the share of the strike behind this tick: nought on the release tick, the
+line less the last step on the last tick. Nothing through the tell. A shot a hit has spent is laid no more
+and keeps both as they stood; so does one whose strike is over.
+
+**FILE AGAINST HANDOVER (told to J2 and the lead).** The handover named two makers, the knives and the
+bolts. The file shows a third in the seat's own path: `beat.ts` lays a mark of a `Ground` sent `as: 'shot'`
+(`Ground.travels`) every tick as the piece of its lane, by the same `flownPart`. Its one caller today is
+SIGNS A's Wall Shatter Ricochet (`marksman-la5.ts` l.164, the two shards): STATED, by a search of
+`src/sim/boss` for `travels` (the one other caller, `bombardier-la8.ts` l.185, sends a roll). I built it red
+first, as a pick. MEASURED in clause 4's ride of the built Marksman (three loops, the rider rounding the
+ring): land 5, 66 shards flew their whole life on the first form and 74 on the stronger; in no other land
+does a ground send a shot (land 3: 3 marks of ground on each form, none sent as a shot).
+
+**RED FIRST, MEASURED.**
+
+| Commit | Command | Clock (MT, Dec 6) | Result |
+| --- | --- | --- | --- |
+| 92d82d48 | `npx vitest run tests/sim/boss/runner-flick-mouth.test.ts tests/sim/boss/marksman-shot-mouth.test.ts` | 1:42:04 to 1:42:06 AM | exit 1, 2 files failed of 2, 6 tests failed of 6 |
+| 1e183930 | `npx vitest run tests/sim/boss/beat-travel-mouth.test.ts` | 1:51:22 to 1:51:24 AM | exit 1, 1 file failed of 1, 4 tests failed of 4 |
+
+Each fails at a shot's release tick, on the first word asked: `a knife's mouth, tick 0 of the strike:
+expected undefined to deeply equal { x: 6.8200488941213, …(1) }`; `a bolt's mouth, burst, tick 0 of its
+strike: expected undefined to deeply equal { x: 4.6000000000000005, …(1) }`; `a shot's mouth, tick 0 of its
+life: expected undefined to deeply equal { x: -0.4161468365471424, …(1) }` (in clause 3 the two rolls before
+the shot of no length were read through and held; clause 4 fails at a built land's shard, `x:
+-6.000000000000001`). `npx tsc --noEmit` exit 0 on both red commits.
+
+**MEASURED, the code as built.**
+
+| Commit | Command | Clock (MT, Dec 6) | Result |
+| --- | --- | --- | --- |
+| b73a2457 | the two files of 92d82d48 | 1:43:42 to 1:43:46 AM | exit 0, 2 files, 6 passed (6) |
+| b73a2457 | `nice -n 15 npx vitest run tests/sim/boss` | 1:43:58 to 1:49:17 AM, 318.34 s | exit 0, 240 of 240 files; 4,319 passed, 21 skipped, 11 todo (4,351) |
+| f00cb527 | the three new files | 1:52:00 to 1:52:04 AM | exit 0, 3 files, 10 passed (10) |
+| f00cb527 | `npx tsc --noEmit` | before the commit, ended 1:52:00 AM | exit 0 |
+| f00cb527 | `nice -n 15 npx vitest run tests/sim/boss` | 1:52:17 to 1:57:43 AM, 324.20 s | exit 0, 241 of 241 files; 4,323 passed, 21 skipped, 11 todo (4,355) |
+| f00cb527 | `npx vitest run tests/sim/contract/shot-mouth-flown.test.ts tests/sim/contract/world-shot-flight.test.ts tests/scenes/level/shot-flight.test.ts` | 1:58:01 to 1:58:03 AM | exit 0, 3 files, 10 passed (10) |
+| f00cb527 | `node tools/picks.mjs` | 1:57 AM | exit 0, "2321 picks in 495 files"; `work/PICKS.md` taken back by `git checkout -q` |
+
+Row 1's folder on 7c7feaa8 was 238 files, 4,313 passed: the three new files and their ten tests are the
+whole difference, and no test that stood moved. Beside each folder's run the machine did reads alone (`rg`,
+`sed`, one small `python3` reading of `src/data/levels.json`); beside the first, the red and green of the
+third maker were not yet begun.
+
+**What the rides printed (MEASURED, f00cb527).** Runner, every land and form with the built signatures:
+3 flicks, 9 knives flew; flown on the last tick 1.26 to 4.62 L of lines 1.35 to 4.95 L in lands 1 to 7, and
+3.91 to 6.67 L of lines 4.19 to 7.15 L in land 8. Marksman, first form: 33 of 34 lines locked flew (burst,
+fan) in lands 1, 2, 3, 5, 6, 7, 39 of 40 in land 4, 11 of 11 in land 8; stronger: 63 of 68 to 71 of 76
+(burst, fan, wall) in lands 1 to 7, 51 of 51 in land 8; the rest were not released in the ride (still in
+their tell at its end, or taken in it: which, NOT MEASURED) and say neither word, held by the watch.
+
+**NOT RUN.** `npm test` whole (the lead's word of 1:37 AM MT: none by me); `npm run build`; `npm run replay`;
+the quick list beyond `tests/sim/boss` and the three files above; J2's type probe (row 2 lays no shape and
+reads none). No test lays a ground's shot live at once (pick 5).
+
+**Which stored rides may move.** None, STATED by reading: the ten stored rides (`replays/`, `judged/`) are
+all LA1.1, whose two fights are a giant and the Breaker (`src/data/levels.json`, read); no knife, bolt or
+shard is laid in them. `npm run replay` NOT RUN. UNKNOWN: a hash of a ride of a Runner's or a Marksman's
+level pinned in a test outside `tests/sim/boss`; the round's whole run on the readers' machines shows it.
+
+**For the other seats (STATED by searches, not built by me).**
+
+- The scene does not read the two words yet: `src/scenes/level/model.ts` l.2992 and l.2993 fill the item
+  from its own memory (`shot-flights.ts`). The scenes' builder's to take up.
+- A signature's own travelling shot laid by `addHazard` in a file of lands 2 to 8 owes both words itself;
+  which of them lay one is UNKNOWN to me (not my paths). The three makers above cover every shot the roles
+  and the beats lay.
+
+**PICKS.**
+
+1. FLOWN IS THE NEAR END: on a tick, the way from the mouth to the near end of that tick's piece, where the
+   shot stood as the tick began (types.ts l.1129 to l.1131 does not say whether a tick's own step is behind
+   the shot on that tick). The contract's builder, Dec 6, 1:41 AM MT: it stands; he sharpens the contract's
+   words on `agent/contract-t51`. To undo: the far end, one name in each maker (`share` for `before` in
+   runner.ts, `b` for `a` in marksman.ts, `is` for `was` in beat.ts) and `flownAt` in each test.
+2. THE KEGS AND WHAT ROLLS SAY NEITHER: the Bombardier's kegs, the Skylord's drum, a `Ground` mark that
+   travels as a roll or with no word of how. The contract's builder, the same mail: "only a hazard laid each
+   tick, live and once, as the capsule piece of its line with no ground mark" owes them. To undo for a roll:
+   clause 3's first half of `beat-travel-mouth.test.ts` and `shot === true` in beat.ts.
+3. THE BEATS' SHOT says both whatever its ground's `once` and `mark` are: the maker does not judge what the
+   scene lists as a missile (`src/scenes/level/footprint.ts`, `isShot`). Today's one caller is once and
+   carries no mark. To undo: a test of `once` and `mark` beside `shot === true`.
+4. `flown` is reckoned whole on each tick (length by ticks over span), not summed step by step: the same
+   arithmetic as the piece laid, so the two never drift apart. A line of no length says its mouth and
+   flown 0 (held for a ground's shot in clause 3; a knife or a bolt of no length is not made by any ride).
+5. GROUND LAID LIVE AT ONCE (`told`, or a tell of no length) and sent as a shot is first laid as a piece
+   on the tick after, a step along its lane: its mouth is written then and its flown is that step, so the
+   two give the piece's near end. No line of the plan; no signature asks it today (STATED); NOT TESTED. To
+   undo: `layGround` writes the mouth and nought on the tick it lays such a shot.
+6. The tests' watch retires a shot once it is read spent, and rides three loops with the rider rounding the
+   ring at half its radius (the Runner's: kept behind it within half the flick's reach): bounds of the tests
+   alone.
+
+## J2b: ROW 1, TESTS ALONE: a fallen block is asked of itself, its own depth and length (Dec 6, 2026, 1:36 AM MT)
+
+Signed J2b, the second roles' builder (`/root/floor_reader_5`), on branch `agent/boss-2b`, cut from
+`agent/boss-2` at f59701bc8995b754764bf52790482b3deeb6b72e (the lead's rulings of Dec 6, 1:11 and 1:24 AM MT:
+one report file for the seat, each block of mine signed J2b; and of 1:37 AM MT: rows 1 to 3 are mine, J2 is
+head of the seat and reads and runs each sha before it goes to the lead).
+
+**What moved.** `tests/sim/boss/barrier-sides.test.ts` alone, in commit
+7c7feaa81b3814033db606dc2b50d17e1ee76b56; this block rides its child. No source, no seam, no data, no
+checkpoint and no stored ride moves. Clauses 1 to 3 stand word for word.
+
+**Why.** Clause 2 judges the box about a block (`sidesOf`). A capsule turned off the axes keeps a broad box
+however thin it is: its spine alone spans the box both ways. The weapons helper's test of the six signatures'
+makers (`barrier-sides-six-signatures.test.ts`, `measuresOf`) already asks a solid of itself; the roles' two
+makers did not.
+
+**The two clauses.**
+
+- 4, by the ride of clause 2 (every land and form with the built signatures, three loops, the rider rounding
+  the ring): every barrier that says `block` has its own depth (twice its radius) and its own length (its
+  spine and both round ends, by the core's `hypot`, `src/core/math.ts`) at least the same least,
+  `rider_body_radius_L`; and where the kit's `drop.logL` is longer than the block is across, blocks lay,
+  each a capsule, and one at least lay turned off the axes.
+- 5, the judge's teeth: a thin block turned off the axes whose box clause 2's judge lets by is refused; so
+  are a thin block along an axis, a block of no depth, a depth or a length that is no number, a depth without
+  end and a depth a hair under the least; a round and a turned block as deep as the least are let through.
+
+**RED FIRST, MEASURED** (Dec 6, 2026, 1:29:16 to 1:29:18 AM MT; `npx vitest run
+tests/sim/boss/barrier-sides.test.ts`, exit 1, `Tests  1 failed | 4 passed (5)`), by a hand change that was
+never committed (`src/sim/boss/skylord.ts`, `raiseBlock`, the capsule: its spine laid on the diagonal at its
+own length, `r` cut to a 4096th; taken back by `git checkout -q src/sim/boss/skylord.ts`): clause 2 stayed
+green, printing `land 2: 3 blocks, sides 0.7073509218115475 to 0.7073509218115476 L`; clause 4 failed with
+`a block's own depth, land 2: expected 0.000244140625 to be greater than or equal to 0.36`. Both outputs
+stand in the commit's message.
+
+**MEASURED on 7c7feaa8, the code as built.**
+
+| Command | Clock (MT, Dec 6) | Result |
+| --- | --- | --- |
+| `npx vitest run tests/sim/boss/barrier-sides.test.ts` | 1:29:51 AM, 1.18 s | exit 0, 5 passed (5) |
+| `npx tsc --noEmit` | before the commit, 1:29 AM | exit 0 |
+| `nice -n 15 npx vitest run tests/sim/boss` | 1:30:07 to 1:35:23 AM, 315.01 s | exit 0, 238 of 238 files; 4,313 passed, 21 skipped, 11 todo (4,345) |
+
+The same folder on f59701bc, 1:19:39 to 1:25:13 AM MT: 238 files; 4,311 passed, 21 skipped, 11 todo (4,343).
+So the two new tests are the whole difference. Beside the folder's run the machine did reads alone (`rg`,
+`sed`). What clause 4 printed: in every land but 2 and 7, `3 blocks, depth 1 to 1 L, length 1 to 1 L, 0 turned
+off the axes`; in land 2, on both forms, `3 blocks, depth 1 to 1 L, length 2 to 2 L, 2 turned off the axes`;
+in land 7, `0 blocks` (as clause 2 prints it).
+
+**NOT RUN.** `npm test` whole (the lead's word of 1:37 AM MT: none by me), `npm run build`, `npm run replay`,
+the quick list beyond `tests/sim/boss`, the probe. `node tools/picks.mjs` ran, exit 0, and `work/PICKS.md` was
+taken back by `git checkout -q`.
+
+**PICKS.**
+
+1. TURNED: a block lies turned where the lesser side of its box is more than its own depth by at least the
+   lead's side of nothing, 1/1024 L (his row of Dec 5, 8:13 PM MT). No line of the plan says how far off the
+   axes a block lies. To undo: another bound of the test; no rule reads it.
+2. Clause 4 rides the ride of clause 2 again in its own test, word for word, where it could have shared one
+   ride with it: clause 2 stays untouched, so the red above shows the old clause green beside the new one.
+   The file's five tests take 0.5 s. To undo: one ride for both.
+3. The length is asked beside the depth although a length is never less than its depth: it catches a spine
+   that is no number, which the depth alone lets by (clause 5 holds it).
+
+**WHERE THE FILE AND THE HANDOVER DIFFER** (the file is right; said to both): the handover names the core's
+`length`; `src/core/math.ts` has no such name, its word is `hypot`, and the clause reads that.
+
+**THE LEAD'S QUESTION OF 10:05 PM MT, Dec 5, FOR THE SEAT'S TESTS** (does any lay a view of 1.00 by a typed
+number, or read the side the knight faces to know where a forward weapon strikes). MEASURED by `rg` over the
+seat's 52 test files (J2's rule by name, his mail of 1:28 AM MT), on 7c7feaa8: NO to both. `state.view`,
+`zoom`, `field_zoom`: 0 hits in the 52. Of the knight the 52 read `pos`, `x`, `y`, `hp`, `maxHp`, `inputs` and
+`prev` alone; `.facing` is read in `warlord-standard-facing.test.ts` alone, of the Warlord and of his standard.
+Five of the 52 ride the real loop by `createSim` and so take whatever view and facing it lays:
+`bombardier-run.test.ts` (it lays `frost_horn` into the build and counts the slows), `warlord-ride.ts`,
+`runner-gap-hunt.test.ts`, `runner-lock-sweep.test.ts`, `warlord-stored-rides.test.ts`. Whether their counts
+move on a main with a new start view or a new facing is UNKNOWN until they are run on it.
+
 ## FOR T50, IN HAND, NOT HANDED IN: the fallen block says `block`, the wall says `bramble`, `shattered` at a crash (Dec 5, 2026, 4:25 PM MT)
 
 Children of 0b531dd7 (taken for T49) on agent/boss-2. NOT a hand-in: by the lead's word of 4:18 PM MT the
