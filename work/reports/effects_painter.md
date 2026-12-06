@@ -32,8 +32,8 @@ THE FOUR FILMS (never committed; out/work/films; 4 seconds at true speed, then t
 
 - `Dusk Knight - Dead Fuse one pop, true speed then a quarter, computer - main 06f459f6 - 1920x1080.mp4` (43,366,848 B): from tick 6900; the knight's own kill pops at tick 6933.
 - `Dusk Knight - Dead Fuse a chain of five, true speed then a quarter, computer - main 06f459f6 - 1920x1080.mp4` (42,046,825 B): from tick 5550; five pops at ticks 5585 to 5591.
-- `Dusk Knight - Dead Fuse one pop, true speed then a quarter, upright phone - main 06f459f6 - 1180x2556.mp4` (54,338,367 B): from tick 6070; the knight's own kill pops at tick 6106, and he rides through it.
-- `Dusk Knight - Dead Fuse a chain of three, true speed then a quarter, upright phone - main 06f459f6 - 1180x2556.mp4` (52,568,641 B): from tick 6250; three pops at ticks 6286 to 6298, the knight's kill first.
+- `Dusk Knight - Dead Fuse one pop, true speed then a quarter, upright phone - main 06f459f6 - 1180x2556.mp4` (37,153,568 B; first coded at crf 18 as 54,338,367 B, coded a second time at crf 21 to pass the mail's bound of 50 MiB): from tick 6070; the knight's own kill pops at tick 6106, and he rides through it.
+- `Dusk Knight - Dead Fuse a chain of three, true speed then a quarter, upright phone - main 06f459f6 - 1180x2556.mp4` (35,921,110 B; first 52,568,641 B, coded a second time at crf 21 for the same bound): from tick 6250; three pops at ticks 6286 to 6298, the knight's kill first.
 - The phone's films are 1180 wide: the window is 1179 and the film's coder wants an even width; one black column is added at the right, no picture is scaled.
 - The ticks and places are MEASURED by the page's own list (`effectsDev.pops()`, `--pops true`), a figure of my own probe: STATED until a test holds it.
 - MY FAULTS AND MY PICK: `assets-src/fx-keg/faults/pop-built-films.txt` (eight; the first three are the ones a fresh eye meets).
