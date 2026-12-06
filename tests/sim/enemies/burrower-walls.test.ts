@@ -180,6 +180,26 @@ describe.each(['regular', 'elite'] as const)('the Fissure strip of a %s Burrower
   }, FILE_MS);
 });
 
+describe('a seam that stands in a wall (l.467: a strip cut to nothing is no strip)', () => {
+  it.each(['regular', 'elite'] as const)('a %s Burrower lays no strip there and comes up harmless; with no wall it lays one', (form) => {
+    for (const walled of [false, true]) {
+      const heading = headingOf(form);
+      const { bed, e } = bedWith(form);
+      // The bed's field names no free place (Field.freePlace is not there), so the hand alone answers.
+      expect(bed.ctx.modules.field.freePlace).toBeUndefined();
+      if (walled) bed.state.field.solids = [solidAt(bed, 'wall', band(heading), 0, QUARTER, num(heading, 'stripWidth_L'))];
+      const laid: number[] = [];
+      expect(bed.until(() => {
+        laid.push(...bed.hazardsOf(e).map((h) => h.id));
+        return e.targetable && keysOf(e).st !== 'tell' && keysOf(e).st !== 'strike' && bed.state.clock.tick > bed.ctx.ticks(num(heading, 'dig_s'));
+      })).toBe(true);
+      expect(laid.length > 0, String(walled)).toBe(!walled);
+      // He stands on the seam: the strip that is laid strikes him, the emergence with none does not.
+      expect(bed.touches.length > 0, String(walled)).toBe(!walled);
+    }
+  }, FILE_MS);
+});
+
 describe('the second strip of a Double Break at a map\'s wall (l.478, "Clip against terrain before either tell")', () => {
   /** An elite's two strips, with a wall across the second's bearing at a share of its reach ahead of the first seam, or none. */
   function second(walled: boolean): { h: Hazard; seam: Vec; dir: Vec; face: number; ahead: number; back: number; width: number } {
