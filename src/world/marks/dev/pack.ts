@@ -35,7 +35,7 @@ import { laneCardOf } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
 import { aidFacts, aidOver, aidTurn } from './aid-hand';
 import { rideAid } from './aid-lay';
-import type { AidOrbit, AidTone, AidWay } from './aid-hand';
+import type { AidOrbit, AidTone, AidWay, BarLook } from './aid-hand';
 import { gustSettleReachL, gustSettleStepOf } from '../gust';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -79,7 +79,7 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // The lane's chevrons by hand (dev/chevron-hand.ts): asked of the lay `lane` alone, and not with `word` false.
   chevronsOver(asked.lay === 'lane' && asked.word !== false, asked.chevrons, asked.reduce === true);
   // The facing aid by hand (dev/aid-hand.ts): asked of the lay `aid` alone; its row is the state's first hazard.
-  aidOver(asked.lay === 'aid' && asked.aid ? { row: state.hazards[0]!.id, way: (asked.aid.way * Math.PI) / 180, look: asked.aid.look as AidWay, orbit: (asked.aid.orbit ?? 'feet') as AidOrbit, tone: (asked.aid.tone ?? 'steel') as AidTone, x: at[0]!.x, y: at[0]!.y, bar: asked.aid.bar ?? null, knight: asked.aid.knight !== false } : null);
+  aidOver(asked.lay === 'aid' && asked.aid ? { row: state.hazards[0]!.id, way: (asked.aid.way * Math.PI) / 180, look: asked.aid.look as AidWay, orbit: (asked.aid.orbit ?? 'feet') as AidOrbit, tone: (asked.aid.tone ?? 'steel') as AidTone, x: at[0]!.x, y: at[0]!.y, bar: asked.aid.bar ?? null, knight: asked.aid.knight !== false, barLook: (asked.aid.barLook ?? 'enemy') as BarLook, far: asked.aid.far ?? null } : null);
   const v = state.view;
   scene.reset();
   state.clock.tick = 0;

@@ -37,6 +37,12 @@ const AID = {
   turn: 0.381966,
   /** The aid's own row: a hazard too small to see were it ever drawn, in L. */
   speck: 0.01,
+  /**
+   * The bar sheet's bodies, their feet from the rider's in L (the lead's row of Dec 5, 2026, 4:23 PM MT: "over a
+   * wolf and beside an ELITES own mark in the same cell"): a plain wolf whose back lies where the bar under
+   * the mount lies, and an elite one beside, whose own health mark the scene lays.
+   */
+  wolf: { x: 0.12, y: 0.5 }, elite: { x: 1.25, y: 0.95 },
 } as const;
 
 export interface AidAsk {
@@ -51,6 +57,9 @@ export interface AidAsk {
   /** The Greatsword's cut: 0 none, 1 the left side's, 2 the right side's, 3 both at once (by hand: the rules lay one after the other). */
   sweep: 0 | 1 | 2 | 3;
   tick: number;
+  /** The bar sheet's: a plain wolf under the horse, an elite beside (left out: neither). */
+  wolf?: boolean;
+  elite?: boolean;
 }
 
 export interface AidLaid {
@@ -86,6 +95,12 @@ export function layAid(state: State, ask: AidAsk, shownAt: number): AidLaid {
     addHazard(state, { ownerId: -1, owner: 'enemies', attack: 'a mark near the aid', class: 'Heavy', phase: 'tell', shape: { kind: 'circle', x: mark.x, y: mark.y, r: mark.r } as AnyShape, liveAt: ask.tick * 2, endAt: ask.tick * 4, once: false, own: {} });
   }
   const bodies: { x: number; y: number }[] = [];
+  for (const [on, at, form] of [[ask.wolf === true, AID.wolf, 'regular'], [ask.elite === true, AID.elite, 'elite']] as const) {
+    if (!on) continue;
+    const p = { x: rider.x + at.x, y: rider.y + at.y };
+    bodies.push(p);
+    placeHound(state, p.x, p.y, form);
+  }
   if (ask.pack) {
     for (let k = 0; k < AID.bodies; k++) {
       const r = AID.near + (AID.far - AID.near) * Math.sqrt((k + 0.5) / AID.bodies);

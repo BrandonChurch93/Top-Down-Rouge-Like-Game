@@ -20,6 +20,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/worl
 import { settingNumber, settingWord } from '../../../data/index';
 import { ANY, lookFor, register } from '../../index';
 import { paintHealth } from '../field';
+import { MOUNT_BAR } from '../numbers';
 import { overOwnMark } from './own-mark';
 
 /** The three ways, by the names the sheet asks them by; `none`: the picture bare of the aid. */
@@ -56,11 +57,20 @@ export const AID_LOOK = {
 /** The scene builder's figures of the bar under the mount (his mail of 4:58 PM MT): under the knight's place, and paintHealth's radius. */
 const BAR = { down: 0.188, radius: 0.2743 } as const;
 
+/**
+ * THE BAR'S LOOK, by hand (the lead's row of Dec 5, 2026, 4:23 PM MT; dev/bar-still.mjs). `enemy`: as the scene
+ * laid it, an enemy's mark. `mount`: the look of its own (numbers.ts, MOUNT_BAR, behind its lever), as long
+ * as the scene's bar is (the data's `contact_shadow_w_L`, read by its name: the scene builder's figure).
+ * `layout`: the same look as long as the plan's HUD layout draws the bar, MOUNT_BAR.longPt points of the
+ * screen.
+ */
+export type BarLook = 'enemy' | 'mount' | 'layout';
+
 /** Where the look sits, and its tone. */
 export type AidOrbit = 'feet' | 'clear';
 export type AidTone = 'steel' | 'shadow';
 
-interface AidSet { row: number; way: number; look: AidWay; orbit: AidOrbit; tone: AidTone; x: number; y: number; bar: number | null; knight: boolean }
+interface AidSet { row: number; way: number; look: AidWay; orbit: AidOrbit; tone: AidTone; x: number; y: number; bar: number | null; knight: boolean; barLook?: BarLook; far?: number | null }
 
 /** How far from his feet the oval about his picture ends along `way`. */
 function clearAt(way: number): number {
@@ -80,6 +90,8 @@ let built: WorldPainter | null = null;
 let knight: WorldPainter | null = null;
 let aids = 0;
 let bars = 0;
+/** Half the length handed to the last bar laid, in L (an enemy's mark: its radius). */
+let barHalf = 0;
 /** Where the knight's own item stood in the last picture: the sheet proves the aid lay at his shown feet. */
 let knightAt: { x: number; y: number } | null = null;
 /** How far from his feet the last aid's near end and far end lay, in L. */
@@ -89,14 +101,16 @@ let reach = { near: 0, far: 0 };
  * The aid of one look at his feet (x, y), pointing along `way` (radians of the state). Returns how far from
  * his feet its near end and its far end lie, in L (0, 0 for `none`).
  */
-export function paintAid(sink: WorldSink, x: number, y: number, way: number, look: AidWay, orbit: AidOrbit = 'feet', tone: AidTone = 'steel'): { near: number; far: number } {
+export function paintAid(sink: WorldSink, x: number, y: number, way: number, look: AidWay, orbit: AidOrbit = 'feet', tone: AidTone = 'steel', far: number | null = null): { near: number; far: number } {
   const L = AID_LOOK;
   const T = L[tone];
   const ux = Math.cos(way);
   const uy = Math.sin(way);
   const nearOf = look === 'blade' ? L.blade.from : look === 'bow' ? L.bow.inner : look === 'studs' ? L.studs[0][0] - L.studs[0][1] : 0;
   const farOf = look === 'blade' ? L.blade.to : look === 'bow' ? L.bow.beadAt + L.bow.bead : look === 'studs' ? L.studs[2][0] + L.studs[2][1] : 0;
-  const move = orbit === 'clear' ? Math.max(0, clearAt(way) + L.clear.gap - nearOf) : 0;
+  // `far`: a reach by hand, the look's far end so far from his feet whatever the orbit says (the bar sheet's row
+  // of the shorter reach riding up: the lead, Dec 5, 2026, 6:24 PM MT).
+  const move = far !== null ? far - farOf : orbit === 'clear' ? Math.max(0, clearAt(way) + L.clear.gap - nearOf) : 0;
   if (look === 'blade') {
     const b = L.blade;
     const mid = (b.from + b.to) / 2 + move;
@@ -137,7 +151,7 @@ const over: WorldPainter = (it, sink) => {
     // The lay's own row: no painter of the game is handed it. Its second listing (the pale line) lays nothing.
     if (it.line) return;
     if (ground === null) ground = sink;
-    if (sink === ground) { aids++; reach = paintAid(sink, set.x, set.y, set.way, set.look, set.orbit, set.tone); }
+    if (sink === ground) { aids++; reach = paintAid(sink, set.x, set.y, set.way, set.look, set.orbit, set.tone, set.far ?? null); }
     return;
   }
   if (built !== null) built(it, sink);
@@ -148,7 +162,10 @@ const overKnight: WorldPainter = (it: WorldItem, sink) => {
   // `knight` false: the ground alone, for the sheet's measure of his outline and of the aid whole.
   if (set !== null && !set.knight) return;
   if (set !== null && set.bar !== null) {
-    if (paintHealth(sink, it.x, it.y + BAR.down, BAR.radius, set.bar)) bars++;
+    const look = set.barLook ?? 'enemy';
+    // The look of its own is asked BY HAND (MOUNT_BAR.inGame is false: nothing is wired).
+    const half = look === 'mount' ? settingNumber('contact_shadow_w_L') / 2 : look === 'layout' ? (MOUNT_BAR.longPt * (sink.pointL ?? 0)) / 2 : BAR.radius;
+    if (look === 'enemy' ? paintHealth(sink, it.x, it.y + BAR.down, half, set.bar) : paintHealth(sink, it.x, it.y + BAR.down, half, set.bar, 1, MOUNT_BAR.look)) { bars++; barHalf = half; }
   }
   if (knight !== null) knight(it, sink);
 };
@@ -180,4 +197,4 @@ export function aidTurn(way: number, x: number, y: number): void {
 }
 
 /** What the page laid since it began, and where the knight's item stood in the last picture. */
-export const aidFacts = (): { aids: number; bars: number; knightAt: { x: number; y: number } | null; reach: { near: number; far: number }; hz: number } => ({ aids, bars, knightAt, reach: { ...reach }, hz: settingNumber('sim_step_hz') });
+export const aidFacts = (): { aids: number; bars: number; barHalf: number; knightAt: { x: number; y: number } | null; reach: { near: number; far: number }; hz: number } => ({ aids, bars, barHalf, knightAt, reach: { ...reach }, hz: settingNumber('sim_step_hz') });

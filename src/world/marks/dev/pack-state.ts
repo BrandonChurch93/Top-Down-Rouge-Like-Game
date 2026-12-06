@@ -124,7 +124,16 @@ export interface Asked {
    * (`bar`; left out: no bar); where it sits (`orbit`: `feet`, where left out, or `clear`), its `tone` (`steel`,
    * where left out, or `shadow`), and `knight` false for the ground alone, his picture not drawn. `marks` not `none`: a danger mark near him; `pack` not `none`: about sixty bodies.
    */
-  aid?: { way: number; gallop?: boolean; sweep?: 0 | 1 | 2 | 3; look: string; bar?: number; orbit?: string; tone?: string; knight?: boolean };
+  aid?: {
+    way: number; gallop?: boolean; sweep?: 0 | 1 | 2 | 3; look: string; bar?: number; orbit?: string; tone?: string; knight?: boolean;
+    /**
+     * The bar sheet's (dev/bar-still.mjs; the lead's row of Dec 5, 2026, 4:23 PM MT): the bar's look (`enemy`,
+     * where left out; `mount`; `layout`: dev/aid-hand.ts, BarLook), a plain wolf lying under the horse where the
+     * bar lies (`wolf`), an elite with its own health mark beside him (`elite`), and the look's far end by hand
+     * in L from his feet (`far`).
+     */
+    barLook?: string; wolf?: boolean; elite?: boolean; far?: number;
+  };
   cast?: boolean;
   offer?: boolean;
   /**
@@ -280,6 +289,7 @@ export function packState(asked: Asked, aspect: number): PackState {
     const laid = layAid(state, {
       place: asked.place ?? { x: 0, y: 0 }, way: (asked.aid.way * Math.PI) / 180, gallop: asked.aid.gallop === true,
       mark: asked.marks !== 'none', pack: asked.pack !== 'none', sweep: asked.aid.sweep ?? 0, tick,
+      wolf: asked.aid.wolf === true, elite: asked.aid.elite === true,
     }, 0.5);
     // His shown feet, his place in the rules, the mark's middle (his feet where there is none), then every body.
     return { state, tick, at: [laid.feet, laid.rider, laid.mark ?? laid.feet, ...laid.bodies] };
