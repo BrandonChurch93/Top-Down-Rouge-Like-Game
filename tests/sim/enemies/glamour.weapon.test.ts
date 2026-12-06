@@ -434,6 +434,150 @@ describe('Fae Glamour, a weapon\'s touch: when and on whom', () => {
 });
 
 /**
+ * THE WAY OF A SHAPE BETWEEN TWO TICKS (the map's row O1506; l.597, "a swept rider weapon hitbox touching that
+ * circle"). Some weapons hit by the whole way their ball or shot went in the tick and say to the list only
+ * the circle where it ended (src/sim/weapons/spiked_flail.ts, `swing`: the hit is the capsule from the
+ * tick's start to its end, the shape "the ball where it is"; the Rune Stones and the Rime Glaive the same).
+ * So the rule reads a circle that hit on the tick before and hits now, under the one id that is the shape's
+ * own for its whole life (contract 3, W1), as the way between its two places.
+ * The sizes here are shares of the copy's own circle and no number of the game.
+ */
+describe('Fae Glamour, a weapon\'s touch: the way a ball went between two ticks (the map\'s row O1506)', () => {
+  /** The ball: half the copy's size. */
+  const ballR = (h: Hazard): number => radius(h) / 2;
+  /**
+   * A point beside the copy: `out` copy circles from its middle on the far side from its body, `along`
+   * copy circles to one hand of that line. The line `out` = one half passes through the copy; a point
+   * `along` = FAR on it stands clear of the copy by more than the ball.
+   */
+  function beside(e: Enemy, h: Hazard, out: number, along: number): Vec {
+    const c = at(h);
+    const len = gap(c, e.pos);
+    const u = { x: (c.x - e.pos.x) / len, y: (c.y - e.pos.y) / len };
+    return { x: c.x + (u.x * out - u.y * along) * radius(h), y: c.y + (u.y * out + u.x * along) * radius(h) };
+  }
+  /** The list as the weapons would have written it: one circle of the knight's first weapon under `id`. */
+  function ball(bed: Bed, h: Hazard, p: Vec, id = 1, phase: WeaponShape['phase'] = 'live', slot = 0): void {
+    const tick = bed.state.clock.tick;
+    bed.state.shapes = [{ id, slot, weapon: bed.state.meta.start.loadout.starter, form: 'base', from: tick, until: tick, phase, shape: { kind: 'circle', x: p.x, y: p.y, r: ballR(h) } }];
+  }
+  const HALF = 1 / 2;
+  const clear = (h: Hazard, p: Vec): boolean => gap(p, at(h)) > radius(h) + ballR(h);
+
+  it('a ball that stood clear of the copy on one hand and stands clear on the other a tick later, its way between through the copy, pops it (l.597, "a swept rider weapon hitbox touching that circle")', () => {
+    const { bed, e, h } = whole();
+    const a = beside(e, h, HALF, -FAR);
+    const b = beside(e, h, HALF, FAR);
+    expect(clear(h, a) && clear(h, b)).toBe(true);
+    ball(bed, h, a);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    ball(bed, h, b);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBe('pop');
+    expect(glamourStage(e)).toBe('over');
+    expect(e.hp).toBe(e.maxHp);
+  });
+
+  it('the pop of a way says its one word where the copy stood', () => {
+    const { bed, e, h } = whole();
+    const stood = at(h);
+    ball(bed, h, beside(e, h, HALF, -FAR));
+    stand(bed, e, 1);
+    ball(bed, h, beside(e, h, HALF, FAR));
+    stand(bed, e, 1);
+    expect(words(bed)).toEqual([{ type: 'attackBeat', id: e.id, hazard: -1, body: e.body, attack: GLAMOUR_RULE, class: 'none', beat: 'strike', pos: stood, tick: bed.state.clock.tick }]);
+  });
+
+  it('a way that passes the copy by pops nothing (l.597, "touching that circle")', () => {
+    const { bed, e, h } = whole();
+    ball(bed, h, beside(e, h, FAR, -FAR));
+    stand(bed, e, 1);
+    ball(bed, h, beside(e, h, FAR, FAR));
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(glamourStage(e)).toBe('copy');
+  });
+
+  it('two shapes are no way: one on each hand of the copy under two ids pops nothing (contract 3, W1: the id "is the shape\'s own for its whole life")', () => {
+    const { bed, e, h } = whole();
+    ball(bed, h, beside(e, h, HALF, -FAR), 1);
+    stand(bed, e, 1);
+    ball(bed, h, beside(e, h, HALF, FAR), 2);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(glamourStage(e)).toBe('copy');
+  });
+
+  it.each(['tell', 'armed'] as const)('a shape that hit nothing on the tick before (its %s) has no way that hits: live on the other hand a tick later, it pops nothing', (phase) => {
+    const { bed, e, h } = whole();
+    ball(bed, h, beside(e, h, HALF, -FAR), 1, phase);
+    stand(bed, e, 1);
+    ball(bed, h, beside(e, h, HALF, FAR), 1);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(glamourStage(e)).toBe('copy');
+  });
+
+  it('the way is one tick\'s: a ball the list did not hold on the tick between pops nothing', () => {
+    const { bed, e, h } = whole();
+    ball(bed, h, beside(e, h, HALF, -FAR));
+    stand(bed, e, 1);
+    bed.state.shapes = [];
+    stand(bed, e, 1);
+    ball(bed, h, beside(e, h, HALF, FAR));
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+    expect(glamourStage(e)).toBe('copy');
+  });
+
+  it('a mutation line\'s circle that goes the same way pops nothing (the slot stays asked: the line\'s shape is the mount\'s)', () => {
+    const { bed, e, h } = whole();
+    ball(bed, h, beside(e, h, HALF, -FAR), 1, 'live', LINE_SLOT);
+    stand(bed, e, 1);
+    ball(bed, h, beside(e, h, HALF, FAR), 1, 'live', LINE_SLOT);
+    stand(bed, e, 1);
+    expect(h.own['out']).toBeUndefined();
+  });
+
+  it('a ball that stands still beside the copy tick after tick pops nothing, and the copy that stands keeps no more of the list than its last tick', () => {
+    const { bed, e, h } = whole();
+    const a = beside(e, h, HALF, -FAR);
+    for (let i = 0; i < FAR; i++) {
+      ball(bed, h, a);
+      stand(bed, e, 1);
+    }
+    expect(h.own['out']).toBeUndefined();
+    const kept = JSON.stringify(h.own);
+    ball(bed, h, a);
+    stand(bed, e, 1);
+    expect(JSON.stringify(h.own)).toBe(kept);
+    bed.state.shapes = [];
+    stand(bed, e, 1);
+    const bare = JSON.stringify(h.own);
+    stand(bed, e, 1);
+    expect(JSON.stringify(h.own)).toBe(bare);
+  });
+
+  it('while the body steps to its copy a ball\'s way through the outline pops it (l.600, "strike the outline before the step finishes")', () => {
+    const { bed, e, h } = whole(false);
+    lure(bed, e);
+    bed.step(1);
+    expect(glamourStage(e)).toBe('step');
+    const a = beside(e, h, HALF, -FAR);
+    const b = beside(e, h, HALF, FAR);
+    ball(bed, h, a);
+    bed.step(1);
+    expect(h.own['out']).toBeUndefined();
+    expect(clear(h, b)).toBe(true);
+    ball(bed, h, b);
+    bed.step(1);
+    expect(h.own['out']).toBe('pop');
+    expect(glamourStage(e)).toBe('over');
+  });
+});
+
+/**
  * The real loop (createSim, sim.step) with every module of the registry but the director, whose place the
  * contract's stub takes, so that the one body of the ride is the one the test puts. The knight is handed no
  * input and stands where the run starts him; he carries one weapon, or none. The enemies' module is the real
