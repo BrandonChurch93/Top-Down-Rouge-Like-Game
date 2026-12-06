@@ -78,7 +78,7 @@ export function weaponFixture(weapon: string, rank: number, form: Form = 'base',
   fx.state.build.derived.critChancePct = 0;
   // THE PICTURE'S SIDE IS LAID AGAINST THE WAY FORWARD, by name: the side his picture shows (rider.facing;
   // BALANCE-feel.md l.263) is no direction of a weapon (game-plan/GAME-PLAN-systems.md l.92; frame.ts,
-  // facingDir), so on this bed it shows the side he has NOT ridden to. A test that lays a body ahead of him
+  // wayForward), so on this bed it shows the side he has NOT ridden to. A test that lays a body ahead of him
   // by the picture's side then lays it behind him and goes red: the body is laid by `forward(fx)`.
   // (A run's start shows the side of its way forward, state.ts: the bed turns that side about.)
   fx.state.rider.facing = -fx.state.rider.facing as 1 | -1;
