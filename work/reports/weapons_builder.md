@@ -2,6 +2,54 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T53: WHAT A WEAPON READS IS SAID ON ITS WeaponDef (the lead's row of 9:32 AM MT, Dec 6, 2026)
+
+Written at 11:07 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME.
+
+The order: "put what a weapon reads on its WeaponDef, so his table can go. Name the shape to him first; no number of the rules moves". The shape was named to the cards and chests builder at 10:27 before a line was written; no "no" came.
+
+### What is built (commit 58be5269804103694b80e09fa463cad92cf2591f)
+
+- src/sim/weapons/frame.ts: `export type Figure` (a key of build.derived; a key of `more` as `more.<key>`: the cards builder's own type, letter for letter), `export const FRAME_READS` (damageMult, attackRateMult, critChancePct) and ONE new required field of WeaponDef: `reads: readonly Figure[]`.
+- One row on each of the 24 definitions (the file's last statement, nothing else of a weapon's file touched; no import line moved, so the helper's work on five of those files merges clean unless he changed that one line).
+- tests/sim/weapons/reads.test.ts, five tests, one clause each.
+- No number of the rules, no field of the state, no event, no hashed key: a list of names on a definition.
+
+### How a row is held
+
+1. BY A MEASURE: the weapon carried alone at the rank cap, every relic of the data beside it at the cap, still bodies on a lattice about the knight, build.derived wrapped so that every key the rules get while step 7 runs is noted. The row is those keys, no more and no fewer, over the base and the evolved form (a fusion: its one form).
+2. BY THE TEXT, from below: a figure the weapon's own file names is in its row.
+3. BY THE TEXT, from above: a row holds no figure the text cannot reach (own file, a helper it calls, a kin's file it imports from).
+4. The frame's list is the figures frame.ts names, and every row holds it.
+5. Every row names figures of build.derived, each once.
+
+### MEASURED
+
+- Red first: `npx vitest run tests/sim/weapons/reads.test.ts` before the rows: 4 failed, 1 passed (the fifth, the fence from above, cannot fail on an empty row). After: 5 passed.
+- Each clause shown red again by a cut, and green when put back: Greatsword without areaMult (test 3 red); Comet Flail with extraCount (3 red, the text fence green: the text over-reads there); Blight Curse with armour (3 and the fence from above red); Lance without mountSpeed (3 and the fence from below red); FRAME_READS without critChancePct (4 red); a figure named twice (5 and 3 red).
+- The measure is the same at 5, 10 and 20 s, at rank 1 and at the cap, base and evolved (a probe outside the repo, /tmp/reads/probe.test.ts; STATED for the spans the test does not run: the test runs 10 s at the cap).
+- `npx tsc --noEmit`: exit 0.
+- The new test with the one line 1.00 laid over src/data/settings.json and put back: 5 passed.
+- My folder alone at 0.75, nothing beside it: `npx vitest run tests/sim/weapons`, 10:35:33 to 10:50:17: 95 files, 3,002 passed, 0 failed, 1 skipped.
+- My folder alone with the one line 1.00 laid over src/data/settings.json (committed nowhere, put back, the tree clean after), nothing beside it, 10:51:16 to 11:06:52: 95 files, 3,002 passed, 0 failed, 1 skipped.
+- `npm run build`: exit 0 (built in 11.85 s).
+
+### A FINDING for the cards and chests builder (mailed to him 10:51)
+
+His table says the Comet Flail reads extraCount and more.quiverHitShare. MEASURED: it gets neither. It imports `blastsAt` and `burst` from the Fireball's file; the Fireball reads the count and the share in its own tick, which the Comet does not call. His reading of the text says "reads" wherever a weapon imports from a kin's file. With the rows a Quiver's card beside a Comet Flail alone is unread; his pair test will show that one pair red when he merges, and the expect is his to move. UNKNOWN: whether the plan means the Comet Flail to take the Quiver; the code does not, and no number moved here.
+
+Two rows carry more than his table: knight_lance and unbroken_charge read mountSpeed (the Lance's PICK of WPN l.193, the couch read against the mount's speed). The other 21 rows are his table's.
+
+### PICKS
+
+None new. (The bed's own sizes, 4 cells aside and 10 s, are named in the test and are no number of the game; the lattice's step is rider_body_radius_L of the data.)
+
+### NOT RUN / NOT DONE
+
+- The whole `npm test` and the other folders' tests: NOT RUN. The cards' tests against the rows: NOT RUN (his file is not on my tree).
+- The merge of main after T52's landing: NOT DONE at this writing; the hand-in sha follows it.
+- `WEAPON_FIGURES` (the union of the rows) is not built: offered to him, not asked.
+
 ## THE EFFECTS PAINTER'S TRIAL WEIGHED, and ONE CORRECTION of my reading below (his ask of 10:22 AM MT; Dec 6, 2026)
 
 Written at 10:26 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No build, no file of the game written; this commit is the report alone.
