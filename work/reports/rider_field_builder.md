@@ -2,6 +2,205 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 5, 2026, 5:22 PM MT: THE TABLE FOR STEP 2 (the lead's order of 2:32 PM): the field's value at the start of every ring of every level of land 1, in three columns of rule; my pick is C; nothing of B or C is built
+
+WHAT THE FIGURES ARE. Every figure marked "ridden" below is A PROBE'S FIGURE: run here, and STATED until a test holds
+it (the lead's rule of Dec 5). No test of the tree holds a figure of this entry. The probe was an untracked file in
+dk-run (tests/sim/rider/zz-rings.test.ts; taken off again, `git status --short` clean): the bed's EveryTickRider kept
+alive, seed 20261202 of the judged rides, the start's own line (`fieldZoomStart: value`), the four judged windows,
+the three values under 1.00 of the made data's list, the level's cap of steps. For column B the probe laid
+field_zoom_full_share 0.40 over the made data (the number AND the table's row); no file of the tree was moved.
+The sums are the rule's own (src/sim/rider/field-zoom.ts, fieldZoomStep): start + (1 - start) x smooth step of
+(wave seconds - field_zoom_hold_s) / (field_zoom_full_share x the level's length - field_zoom_hold_s).
+
+RUN HERE (dk-run at 031e0cc6, niced, probes two at a time, NOT whole runs; no whole run was beside them):
+- A, 120 rides (10 levels x 4 windows x 3 values), each to the field's first tick at 1.00 or the cap:
+  4:11:33 PM to 4:48:45 PM (2,229 s) and to 5:02:55 PM (3,079 s).
+- B, 120 rides: LA1.1, 1.2, 1.3, 1.6, 1.9 (60 rides) to the field's first tick at 1.00; LA1.4, 1.5, 1.7, 1.8, 1.10
+  (60 rides) to the first ring's fight only, to spare the clock. 4:49:20 PM to 5:21:27 PM. One of its runs was
+  ended from outside after 9 rides (EXIT 143 at 5:03:07 PM; why: UNKNOWN) and its 15 rides were ridden again
+  (5:08:16 PM to 5:12:12 PM).
+- C: NOT RIDDEN. It asks code, and the lead's word is "No code for B or C before my ruling". It is by the sum alone.
+- "fell" (ticks on which the field's value went down): 0 on all 240 rides.
+
+### THE ONE TABLE
+
+The three figures of a cell are the starts 0.67 / 0.75 / 0.83, by the rule's own sum, at the first tick of the ring's
+warning. "ridden 12" = the four windows x the three starts; "equal" = the ride's figure is the sum's to four places.
+Where a ride stood over the sum, the crowd lifted it (the rule's second floor), and the window and the figure are named.
+For a second and a third ring: "at 1.00 before this ring's hour" = the ride's field first stood at 1.00 at a wave
+clock before the ring's; the ride was ended there, so the figure at that ring's own tick stands on the law "never
+falls" (fell 0), not on a tick ridden.
+
+| level | ring, wave clock | A: the numbers as they are | B: field_zoom_full_share 0.40 | C: A, and a ring's warning lifts the value to 1.00 for good |
+|---|---|---|---|---|
+| LA1.1 | 1, 5:00 | 0.9728 / 0.9794 / 0.9860. ridden 12: 10 equal; the crowd lifted iPad 0.83: 0.9876, phone upright 0.83: 0.9992 | 1.0000 / 1.0000 / 1.0000. ridden 12: 12 equal | 0.9728 / 0.9794 / 0.9860 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.1 | 2, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.2 | 1, 5:00 | 0.9728 / 0.9794 / 0.9860. ridden 12: 10 equal; the crowd lifted phone upright 0.67: 1.0000, phone upright 0.75: 0.9803 | 1.0000 / 1.0000 / 1.0000. ridden 12: 12 equal | 0.9728 / 0.9794 / 0.9860 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.2 | 2, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.3 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 12 equal | 0.9833 / 0.9873 / 0.9914. ridden 12: 12 equal | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.3 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.3 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.4 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 9 equal; the crowd lifted iPad 0.67: 0.8746, phone upright 0.67: 0.9092, phone upright 0.75: 0.9266 | 0.9833 / 0.9873 / 0.9914. ridden 12: 12 equal | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.4 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 6 at 1.00 before this ring's hour, 6 never left ring 1 (the bot) | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.4 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 6 at 1.00 before this ring's hour, 6 never left ring 1 (the bot) | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.5 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 12 equal | 0.9833 / 0.9873 / 0.9914. ridden 12: 12 equal | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.5 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 11 at 1.00 before this ring's hour, 1 never left ring 1 (the bot) | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.5 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 11 at 1.00 before this ring's hour, 1 never left ring 1 (the bot) | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.6 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 12 equal | 0.9833 / 0.9873 / 0.9914. ridden 12: 12 equal | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.6 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.6 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.7 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 8 equal; the crowd lifted phone upright 0.67: 0.9266, phone upright 0.75: 0.9541, phone upright 0.83: 0.9805, wide 0.83: 0.9316 | 0.9833 / 0.9873 / 0.9914. ridden 12: 11 equal; the crowd lifted phone upright 0.67: 0.9919 | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.7 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.7 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.8 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 12 equal | 0.9833 / 0.9873 / 0.9914. ridden 12: 12 equal | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.8 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.8 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.9 | 1, 3:30 | 0.8640 / 0.8970 / 0.9299. ridden 12: 9 equal; the crowd lifted phone sideways 0.67: 0.8650, phone upright 0.75: 0.9120, phone upright 0.83: 0.9333 | 0.9833 / 0.9873 / 0.9914. ridden 12: 12 equal | 0.8640 / 0.8970 / 0.9299 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.9 | 2, 7:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.9 | 3, 10:00 | 1.00 (the sum: full at wave 6:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 4:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.10 | 1, 5:00 | 0.8540 / 0.8894 / 0.9248. ridden 12: 6 equal; the crowd lifted iPad 0.67: 0.8559, iPad 0.75: 0.9228, iPad 0.83: 0.9251, phone upright 0.67: 0.8782, phone upright 0.75: 0.9547, phone upright 0.83: 0.9998 | 0.9728 / 0.9794 / 0.9860. ridden 12: 11 equal; the crowd lifted phone upright 0.83: 0.9998 | 0.8540 / 0.8894 / 0.9248 at the warning's first tick (as A), 1.00 by the fight's first tick and after it. Not ridden: no code |
+| LA1.10 | 2, 10:00 | 1.00 (the sum: full at wave 9:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 6:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+| LA1.10 | 3, 15:00 | 1.00 (the sum: full at wave 9:00). ridden 12: 12 at 1.00 before this ring's hour | 1.00 (the sum: full at wave 6:00). ridden 12: 0 at 1.00 before this ring's hour, 12 ridden to ring 1 only | 1.00 (from ring 1 on). Not ridden: no code |
+
+### WHAT THE COLUMNS COST AND GIVE (the question is the way back)
+
+In every column the ring's fight itself is shown at the ring's own zoom, never closer than the window (ridden, all
+240: 1.0855 iPad, 1.2500 sideways phone, 1.0000 upright phone, 1.2323 wide; 1.2500 on LA1.6's iPad and wide). The
+columns differ in what the view comes back in to when the first ring ends, and in how long the close view lasts.
+
+| | A: as they are | B: full_share 0.40 | C: the warning lifts it for good |
+|---|---|---|---|
+| the view after the first ring comes back in to (0.67 / 0.75 / 0.83), LA1.3 to LA1.9 | 0.8661 / 0.8986 / 0.9310 (ridden) | 0.9848 / 0.9885 / 0.9922 (ridden on LA1.3, 1.6, 1.9) | 1.00 (the sum) |
+| the same, LA1.10 | 0.8554 / 0.8905 / 0.9255 (ridden) | 0.9741 / 0.9803 / 0.9866 (the same sum as A's LA1.1 and LA1.2, ridden there; here ridden to the fight only) | 1.00 (the sum) |
+| the same, LA1.1 and LA1.2 | 0.9741 / 0.9803 / 0.9866 (ridden) | 1.00 (ridden) | 1.00 (the sum) |
+| the field is at 1.00 from wave | 6:00 (LA1.10: 9:00) | 4:00 (LA1.10: 6:00) | the first ring: 3:30 on LA1.3 to 1.9, 5:00 on LA1.1, 1.2 and 1.10; no later than A |
+| the value at wave 2:00 from 0.67 (the sum) | 0.7388 (LA1.10: 0.7019) | 0.8126 (LA1.10: 0.7388) | as A |
+| what it asks | nothing | one number of the plan moved | code in src/sim/rider/ and no new number: the ease is boss_camera_ease_s, the ring's own |
+
+MY PICK: C. It ends the way back whole (after a ring the view is never closer than it is in the game of today at
+1.00), it leaves the opening as step 1 has it (B shortens the close view on every level, with or without a ring in
+it), and it moves no number of the plan. What it costs: on LA1.3 to LA1.9 the close view ends at 3:30 where A holds
+some of it to 6:00, and on LA1.10 at 5:00 where A holds it to 9:00. The law of the field's value (never falls)
+stands under C as under A and B. NOTHING OF IT IS BUILT; it waits on addendum 033.
+
+### MY "B RING" OF 2:31 PM, SET RIGHT (said to the lead at 4:10 PM as B RING 3)
+
+I wrote that the first ring is fought under 0.90. That was wrong. A ring's fight is never shown closer than the
+window: from the warning's first tick the view eases to the ring's own fit (src/sim/rider/index.ts, the ease of
+boss_camera_ease_s inside boss_warning_s). The figures under 0.90 are (1) the field's value at the warning's first
+tick, where the widening starts from, and (2) the value the view comes back in to when the ring ends. (2) is the
+question of step 2.
+
+### THE RINGS THE BED'S RIDER NEVER ENDS: THE BOT'S, NOT THE RULE'S, AND NOT A FAULT A PLAYER MEETS (a probe's figures)
+
+Seven of A's 120 rides never left the first ring in 288,000 steps: LA1.4 on the sideways phone and on wide at all
+three starts, and LA1.5 on the upright phone at 0.83. Read on LA1.4 (the Marksman's card, "Brigand Quarrelmaster")
+by a second probe at a field of 1.00, 30,000 steps a window:
+- the boss's body is targetable and stands inside the weapons' aim box on every tick of the fight (17,221 of 17,221
+  on wide, the sideways phone and iPad; 15,587 on the upright phone);
+- its health never moves on wide, the sideways phone and the upright phone (2,556.4 of 2,556.4); on iPad it fell
+  555 times in the same ticks;
+- the rider holds the greatsword alone and never comes nearer the body than 5.40 L (wide), 5.68 L (sideways phone),
+  3.59 L (upright phone), 5.54 L (iPad). The bed's rider steers away from every body within a quarter of the view's
+  width (tests/sim/integration/bed.ts, EveryTickRider), and in a ring the boss is the one body there is.
+So the bot, kept alive by the test's switch at 1 health, circles a boss it will not close with: at 1.00 as at 0.67.
+A player closes with it, or dies. UNKNOWN: why LA1.5's one ride stalls (not read; the same kind by its shape), and
+the greatsword's reach in L (not read). Not my part; no mail of its own was sent for it.
+
+### A, ridden: every first ring (the value at the warning; the value the view comes back in to; the ride clock at which the field first stood at 1.00)
+
+| level, window | first ring (wave) | zoom shown at the fight | start 0.67 | start 0.75 | start 0.83 |
+|---|---|---|---|---|---|
+| LA1.1 ipad | 5:00 | 1.0855 | 0.9728; back to 0.9741; 1.00 at 7:44 | 0.9794; back to 0.9803; 1.00 at 8:20 | 0.9876; back to 0.9876; 1.00 at 7:43 |
+| LA1.1 phone-sideways | 5:00 | 1.2500 | 0.9728; back to 0.9741; 1.00 at 10:39 | 0.9794; back to 0.9803; 1.00 at 8:04 | 0.9860; back to 0.9866; 1.00 at 8:00 |
+| LA1.1 phone-upright | 5:00 | 1.0000 | 0.9728; back to 0.9740; 1.00 at 6:58 | 0.9794; back to 0.9803; 1.00 at 7:06 | 0.9992; back to 0.9992; 1.00 at 7:17 |
+| LA1.1 wide | 5:00 | 1.2323 | 0.9728; back to 0.9741; 1.00 at 7:54 | 0.9794; back to 0.9803; 1.00 at 7:44 | 0.9860; back to 0.9866; 1.00 at 10:30 |
+| LA1.2 ipad | 5:00 | 1.0855 | 0.9728; back to 0.9741; 1.00 at 7:09 | 0.9794; back to 0.9803; 1.00 at 9:45 | 0.9860; back to 0.9866; 1.00 at 7:12 |
+| LA1.2 phone-sideways | 5:00 | 1.2500 | 0.9728; back to 0.9741; 1.00 at 7:27 | 0.9794; back to 0.9803; 1.00 at 10:21 | 0.9860; back to 0.9866; 1.00 at 10:30 |
+| LA1.2 phone-upright | 5:00 | 1.0000 | 1.0000; at 1.00 before the ring; 1.00 at 4:25 | 0.9803; back to 0.9803; 1.00 at 9:53 | 0.9860; back to 0.9866; 1.00 at 6:52 |
+| LA1.2 wide | 5:00 | 1.2323 | 0.9728; back to 0.9741; 1.00 at 7:33 | 0.9794; back to 0.9803; 1.00 at 11:09 | 0.9860; back to 0.9866; 1.00 at 7:08 |
+| LA1.3 ipad | 3:30 | 1.0855 | 0.8640; back to 0.8661; 1.00 at 6:56 | 0.8970; back to 0.8986; 1.00 at 6:50 | 0.9299; back to 0.9310; 1.00 at 6:44 |
+| LA1.3 phone-sideways | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 7:15 | 0.8970; back to 0.8986; 1.00 at 7:56 | 0.9299; back to 0.9310; 1.00 at 6:59 |
+| LA1.3 phone-upright | 3:30 | 1.0000 | 0.8640; back to 0.8661; 1.00 at 6:46 | 0.8970; back to 0.8986; 1.00 at 6:48 | 0.9299; back to 0.9310; 1.00 at 6:48 |
+| LA1.3 wide | 3:30 | 1.2323 | 0.8640; back to 0.8661; 1.00 at 6:41 | 0.8970; back to 0.8986; 1.00 at 7:46 | 0.9299; back to 0.9310; 1.00 at 7:13 |
+| LA1.4 ipad | 3:30 | 1.0855 | 0.8746; back to 0.8793; 1.00 at 13:24 | 0.8970; back to 0.8986; 1.00 at 8:36 | 0.9299; back to 0.9310; 1.00 at 14:43 |
+| LA1.4 phone-sideways | 3:30 | 1.2500 | 0.8640; ring not ended; never 1.00 in the ride | 0.8970; ring not ended; never 1.00 in the ride | 0.9299; ring not ended; never 1.00 in the ride |
+| LA1.4 phone-upright | 3:30 | 1.0000 | 0.9092; back to 0.9092; 1.00 at 9:06 | 0.9266; back to 0.9324; 1.00 at 15:26 | 0.9299; back to 0.9310; 1.00 at 7:45 |
+| LA1.4 wide | 3:30 | 1.2323 | 0.8640; ring not ended; never 1.00 in the ride | 0.8970; ring not ended; never 1.00 in the ride | 0.9299; ring not ended; never 1.00 in the ride |
+| LA1.5 ipad | 3:30 | 1.0855 | 0.8640; back to 0.8661; 1.00 at 7:29 | 0.8970; back to 0.8986; 1.00 at 7:34 | 0.9299; back to 0.9310; 1.00 at 7:36 |
+| LA1.5 phone-sideways | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 7:45 | 0.8970; back to 0.8986; 1.00 at 7:10 | 0.9299; back to 0.9310; 1.00 at 7:44 |
+| LA1.5 phone-upright | 3:30 | 1.0000 | 0.8640; back to 0.8661; 1.00 at 7:31 | 0.8970; back to 0.8986; 1.00 at 7:52 | 0.9299; ring not ended; never 1.00 in the ride |
+| LA1.5 wide | 3:30 | 1.2323 | 0.8640; back to 0.8661; 1.00 at 7:41 | 0.8970; back to 0.8986; 1.00 at 7:44 | 0.9299; back to 0.9310; 1.00 at 7:46 |
+| LA1.6 ipad | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 6:36 | 0.8970; back to 0.8986; 1.00 at 6:39 | 0.9299; back to 0.9310; 1.00 at 6:36 |
+| LA1.6 phone-sideways | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 6:37 | 0.8970; back to 0.8986; 1.00 at 6:38 | 0.9299; back to 0.9310; 1.00 at 6:37 |
+| LA1.6 phone-upright | 3:30 | 1.0000 | 0.8640; back to 0.8661; 1.00 at 6:38 | 0.8970; back to 0.8986; 1.00 at 6:36 | 0.9299; back to 0.9310; 1.00 at 6:36 |
+| LA1.6 wide | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 6:37 | 0.8970; back to 0.8986; 1.00 at 6:36 | 0.9299; back to 0.9310; 1.00 at 6:37 |
+| LA1.7 ipad | 3:30 | 1.0855 | 0.8640; back to 0.8661; 1.00 at 19:58 | 0.8970; back to 0.8986; 1.00 at 47:37 | 0.9299; back to 0.9310; 1.00 at 75:10 |
+| LA1.7 phone-sideways | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 41:55 | 0.8970; back to 0.8986; 1.00 at 14:52 | 0.9299; back to 0.9310; 1.00 at 13:05 |
+| LA1.7 phone-upright | 3:30 | 1.0000 | 0.9266; back to 0.9266; 1.00 at 19:04 | 0.9541; back to 0.9541; 1.00 at 19:01 | 0.9805; back to 0.9805; 1.00 at 18:24 |
+| LA1.7 wide | 3:30 | 1.2323 | 0.8640; back to 0.8661; 1.00 at 29:56 | 0.8970; back to 0.8986; 1.00 at 12:41 | 0.9316; back to 0.9316; 1.00 at 12:47 |
+| LA1.8 ipad | 3:30 | 1.0855 | 0.8640; back to 0.8661; 1.00 at 17:50 | 0.8970; back to 0.8986; 1.00 at 13:34 | 0.9299; back to 0.9310; 1.00 at 16:29 |
+| LA1.8 phone-sideways | 3:30 | 1.2500 | 0.8640; back to 0.8661; 1.00 at 17:38 | 0.8970; back to 0.8986; 1.00 at 44:08 | 0.9299; back to 0.9310; 1.00 at 19:17 |
+| LA1.8 phone-upright | 3:30 | 1.0000 | 0.8640; back to 0.8661; 1.00 at 14:05 | 0.8970; back to 0.8986; 1.00 at 12:24 | 0.9299; back to 0.9310; 1.00 at 29:05 |
+| LA1.8 wide | 3:30 | 1.2323 | 0.8640; back to 0.8661; 1.00 at 21:02 | 0.8970; back to 0.8986; 1.00 at 19:08 | 0.9299; back to 0.9310; 1.00 at 17:52 |
+| LA1.9 ipad | 3:30 | 1.0855 | 0.8640; back to 0.8661; 1.00 at 7:44 | 0.8970; back to 0.8986; 1.00 at 7:52 | 0.9299; back to 0.9310; 1.00 at 7:50 |
+| LA1.9 phone-sideways | 3:30 | 1.2500 | 0.8650; back to 0.8661; 1.00 at 8:58 | 0.8970; back to 0.8986; 1.00 at 8:41 | 0.9299; back to 0.9310; 1.00 at 9:22 |
+| LA1.9 phone-upright | 3:30 | 1.0000 | 0.8640; back to 0.8661; 1.00 at 7:44 | 0.9120; back to 0.9120; 1.00 at 7:53 | 0.9333; back to 0.9333; 1.00 at 7:27 |
+| LA1.9 wide | 3:30 | 1.2323 | 0.8640; back to 0.8661; 1.00 at 8:16 | 0.8970; back to 0.8986; 1.00 at 8:22 | 0.9299; back to 0.9310; 1.00 at 8:38 |
+| LA1.10 ipad | 5:00 | 1.0855 | 0.8559; back to 0.8559; 1.00 at 48:34 | 0.9228; back to 0.9228; 1.00 at 18:32 | 0.9251; back to 0.9255; 1.00 at 59:49 |
+| LA1.10 phone-sideways | 5:00 | 1.2500 | 0.8540; back to 0.8554; 1.00 at 45:59 | 0.8894; back to 0.8905; 1.00 at 53:07 | 0.9248; back to 0.9255; 1.00 at 53:56 |
+| LA1.10 phone-upright | 5:00 | 1.0000 | 0.8782; back to 0.8782; 1.00 at 53:51 | 0.9547; back to 0.9547; 1.00 at 15:09 | 0.9998; back to 0.9998; 1.00 at 22:35 |
+| LA1.10 wide | 5:00 | 1.2323 | 0.8540; back to 0.8554; 1.00 at 73:11 | 0.8894; back to 0.8905; 1.00 at 57:06 | 0.9248; back to 0.9255; 1.00 at 60:50 |
+
+### B (field_zoom_full_share 0.40 laid over the data by the probe), ridden
+
+| level, window | first ring (wave) | zoom shown at the fight | start 0.67 | start 0.75 | start 0.83 |
+|---|---|---|---|---|---|
+| LA1.1 ipad | 5:00 | 1.0855 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.1 phone-sideways | 5:00 | 1.2500 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.1 phone-upright | 5:00 | 1.0000 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.1 wide | 5:00 | 1.2323 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.2 ipad | 5:00 | 1.0855 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.2 phone-sideways | 5:00 | 1.2500 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.2 phone-upright | 5:00 | 1.0000 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.2 wide | 5:00 | 1.2323 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 | 1.0000; at 1.00 before the ring; 1.00 at 4:00 |
+| LA1.3 ipad | 3:30 | 1.0855 | 0.9833; back to 0.9848; 1.00 at 4:56 | 0.9873; back to 0.9885; 1.00 at 4:53 | 0.9914; back to 0.9922; 1.00 at 4:55 |
+| LA1.3 phone-sideways | 3:30 | 1.2500 | 0.9833; back to 0.9848; 1.00 at 4:57 | 0.9873; back to 0.9885; 1.00 at 5:02 | 0.9914; back to 0.9922; 1.00 at 5:17 |
+| LA1.3 phone-upright | 3:30 | 1.0000 | 0.9833; back to 0.9848; 1.00 at 4:40 | 0.9873; back to 0.9885; 1.00 at 4:51 | 0.9914; back to 0.9922; 1.00 at 4:53 |
+| LA1.3 wide | 3:30 | 1.2323 | 0.9833; back to 0.9848; 1.00 at 5:10 | 0.9873; back to 0.9885; 1.00 at 5:32 | 0.9914; back to 0.9922; 1.00 at 5:02 |
+| LA1.4 ipad | 3:30 | 1.0855 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.4 phone-sideways | 3:30 | 1.2500 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.4 phone-upright | 3:30 | 1.0000 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.4 wide | 3:30 | 1.2323 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.5 ipad | 3:30 | 1.0855 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.5 phone-sideways | 3:30 | 1.2500 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.5 phone-upright | 3:30 | 1.0000 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.5 wide | 3:30 | 1.2323 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.6 ipad | 3:30 | 1.2500 | 0.9833; back to 0.9848; 1.00 at 4:36 | 0.9873; back to 0.9885; 1.00 at 4:35 | 0.9914; back to 0.9922; 1.00 at 4:37 |
+| LA1.6 phone-sideways | 3:30 | 1.2500 | 0.9833; back to 0.9848; 1.00 at 4:36 | 0.9873; back to 0.9885; 1.00 at 4:34 | 0.9914; back to 0.9922; 1.00 at 4:34 |
+| LA1.6 phone-upright | 3:30 | 1.0000 | 0.9833; back to 0.9848; 1.00 at 4:36 | 0.9873; back to 0.9885; 1.00 at 4:38 | 0.9914; back to 0.9922; 1.00 at 4:38 |
+| LA1.6 wide | 3:30 | 1.2500 | 0.9833; back to 0.9848; 1.00 at 4:35 | 0.9873; back to 0.9885; 1.00 at 4:36 | 0.9914; back to 0.9922; 1.00 at 4:37 |
+| LA1.7 ipad | 3:30 | 1.0855 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.7 phone-sideways | 3:30 | 1.2500 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.7 phone-upright | 3:30 | 1.0000 | 0.9919; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.7 wide | 3:30 | 1.2323 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.8 ipad | 3:30 | 1.0855 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.8 phone-sideways | 3:30 | 1.2500 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.8 phone-upright | 3:30 | 1.0000 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.8 wide | 3:30 | 1.2323 | 0.9833; ridden to the ring's fight only | 0.9873; ridden to the ring's fight only | 0.9914; ridden to the ring's fight only |
+| LA1.9 ipad | 3:30 | 1.0855 | 0.9833; back to 0.9848; 1.00 at 5:59 | 0.9873; back to 0.9885; 1.00 at 5:47 | 0.9914; back to 0.9922; 1.00 at 5:45 |
+| LA1.9 phone-sideways | 3:30 | 1.2500 | 0.9833; back to 0.9848; 1.00 at 6:53 | 0.9873; back to 0.9885; 1.00 at 7:13 | 0.9914; back to 0.9922; 1.00 at 6:47 |
+| LA1.9 phone-upright | 3:30 | 1.0000 | 0.9833; back to 0.9848; 1.00 at 5:49 | 0.9873; back to 0.9885; 1.00 at 5:56 | 0.9914; back to 0.9922; 1.00 at 5:53 |
+| LA1.9 wide | 3:30 | 1.2323 | 0.9833; back to 0.9848; 1.00 at 6:48 | 0.9873; back to 0.9885; 1.00 at 6:27 | 0.9914; back to 0.9922; 1.00 at 6:25 |
+| LA1.10 ipad | 5:00 | 1.0855 | 0.9728; ridden to the ring's fight only | 0.9794; ridden to the ring's fight only | 0.9860; ridden to the ring's fight only |
+| LA1.10 phone-sideways | 5:00 | 1.2500 | 0.9728; ridden to the ring's fight only | 0.9794; ridden to the ring's fight only | 0.9860; ridden to the ring's fight only |
+| LA1.10 phone-upright | 5:00 | 1.0000 | 0.9728; ridden to the ring's fight only | 0.9794; ridden to the ring's fight only | 0.9998; ridden to the ring's fight only |
+| LA1.10 wide | 5:00 | 1.2323 | 0.9728; ridden to the ring's fight only | 0.9794; ridden to the ring's fight only | 0.9860; ridden to the ring's fight only |
+
+NOT DONE: no code for B or C; no test holds a figure of this entry; rings 2 and 3 were not ridden to their own
+ticks (see the table's words); the levels of lands 2 and up were not ridden (the order names land 1).
+
 ## Dec 5, 2026, 4:05 PM MT: B ZOOM 1, THE HAND-IN: the whole run on 031e0cc6 (the join with trial/t49-rides a3db6945: the rule, the barrier's words, the door's fact); this commit is report-only over the measured sha
 
 MEASURED in dk-run (the clone with the assets whole), detached at 031e0cc6304cf13cb5b1e1ded2713bc7dfb46b83, niced,
