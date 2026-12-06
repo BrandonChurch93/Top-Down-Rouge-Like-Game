@@ -15,6 +15,7 @@
 // sets a marked word by `inkPlace` (src/ui/paint.ts). No Pixi here: plain data and sums.
 import ink from './face-ink.json';
 import edges from './part-edges.json';
+import tailPlates from './tail-plates.json';
 import type { Item } from './compose';
 import type { LayoutElement } from './layouts';
 import type { Rect } from './window-rule';
@@ -588,6 +589,8 @@ export function lineBase(item: { rect: Rect; sizePx: number; lineHeight: number;
   return Math.round((item.rect.y + (item.rect.height - line * fit) / HALF + under * fit) / unit) * unit;
 }
 
+/** The plates of the kit a word with a tail stands on at some moment of the carried files, by part (src/ui/tail-plates.json, held by tests/ui/caps-on-plates.test.ts). */
+const TAIL_PLATES = new Set((tailPlates as unknown as { parts: string[] }).parts);
 /** How far a tail keeps from the foot of its plate's face, in the window's own pixels (the lead's ruling of Dec 6, 2026, 4:09 AM MT: "nearer than 2 px to the inner rim"). */
 export const TAIL_CLEAR_PX = 2;
 /** What a sum of laid lengths may add, in px: far under a pixel. */
@@ -603,8 +606,51 @@ export function tailOf(text: string, sizePx: number, weight: number): number | n
   return deep.length === 0 ? null : Math.max(...deep) * sizePx;
 }
 
-/** The faint row the canvas draws under an outline's last (a letter's edge is drawn soft): a reader of the still counts it as the tail's ink. */
-export const TAIL_SOFT_PX = 1;
+/**
+ * How far the DEEPEST tail of the face (g, j, y) reaches under the baseline at a size and weight, in px; null
+ * where the table has no such weight. The line of a plate's words is told by it whatever word stands there (the
+ * lead's ruling of Dec 6, 2026, 6:41 AM MT, ONE PLATE, ONE LINE: "fixed by the plate and its text size, never by
+ * the word that stands on it").
+ */
+export function deepTail(sizePx: number, weight: number): number | null {
+  const tails = FACES[String(weight)]?.tails;
+  const deep = tails === undefined ? [] : Object.values(tails).filter((d): d is number => d !== undefined);
+  return deep.length === 0 ? null : Math.max(...deep) * sizePx;
+}
+
+/**
+ * Whether a word is of the kind a tail can stand in: it holds a small letter (one that has a capital of its
+ * own). A word in capitals and figures only ("CONTINUE", "79 / 100", "LT") cannot, whatever it says at another
+ * moment: a lift of it would be "a lift with no need" (the lead's Twin ruling), so its plate's line is (i).
+ */
+export function canTail(text: string): boolean {
+  return [...text].some((ch) => ch !== ch.toUpperCase());
+}
+
+/**
+ * The share of a row of the window that must be the lit flat face for the row to count as the face's (the same
+ * ruling: "a row counts as the lit flat face when its light is within 4 of the face's own": the seventh
+ * reader's y460 at 27 beside 29 to 31 counts, the row at 17 does not). By the readers' rows on the stills of
+ * 441a7ebf: a last row of which 0.43 is the face's by the lay's sum counts, one of 0.33 and less does not.
+ */
+export const FACE_ROW_SHARE = 0.4;
+
+/**
+ * THE ROWS OF A PLATE'S LIT FLAT FACE, WHOLE, as a reader counts them on the still: the first row that is the
+ * face's from its top on, and the last row of which `FACE_ROW_SHARE` is the face's.
+ */
+export function litRows(face: { top: number; foot: number }): { first: number; last: number } {
+  return { first: Math.ceil(face.top - FILL_HAIR_PX), last: Math.floor(face.foot + (1 - FACE_ROW_SHARE)) - 1 };
+}
+
+/**
+ * The last inked row of a tail under a baseline, as a reader counts it on the still: the painter's baseline is
+ * the row UNDER the capitals' last, and a tail of so many px inks so many rows from it, to the nearest whole
+ * (by the readers' rows on 441a7ebf: every tail of the eleventh tables stands on this row).
+ */
+export function tailRow(base: number, tail: number): number {
+  return base + Math.round(tail) - 1;
+}
 
 /**
  * The LIT FLAT FACE of a plate as the part is laid on `box`, up and down (src/ui/part-edges.json `face`; the
@@ -630,6 +676,8 @@ export interface PlateWords {
   plate(item: Item): boolean;
   /** A plate with a well: a bar's track, whose fill is laid in it. */
   well(item: Item): boolean;
+  /** A piece painted as the dead form of a plate and no plate of the kit's register itself: the empty twin of a lit plate (a spent tool's dashed box). */
+  dead(item: Item): boolean;
   /** The plate's lit flat face as laid, up and down; null where the table does not tell it. */
   face(item: Item): { top: number; foot: number } | null;
 }
@@ -653,29 +701,37 @@ export interface PlateWords {
  * plate: a figure on a bar keeps its mark whatever share the fill shows.
  * A DASH IS NOT MARKED: a word with no letter and no figure has no capital to stand by, and set by a capital's
  * height it lands where a hyphen sits, under the middle (the sixth and seventh readers, on 870c50b92).
- * THE TAIL RULE (the same ruling: "a tail (g, y, p, q, j) may not touch a rim; where capitals in the middle put
- * a tail nearer than 2 px to the inner rim, the word is lifted just enough to clear 2 px"; row 141), COUNTED IN
- * WHOLE ROWS as a reader counts them on the still: the baseline's row is the painter's (`inkRow`: the
- * capitals' middle at the box's middle, on a whole pixel); the tail's last row is its outline's deepest
- * (`tailOf`) and one faint row more (`TAIL_SOFT_PX`); the face's last row is the last whole one over its foot
- * (`face`). A marked word with fewer than `TAIL_CLEAR_PX` rows clear under its tail carries a `lift`, in whole
- * pixels, that leaves just so many. ON A PLATE TOO LOW FOR ITS LETTERS (the capitals and the tail and 2 rows
- * each way are more than the face holds) the lift ends where the word's ink, capitals' top to tail's end,
- * stands in the middle of the face: the capitals are not pushed on the plate's top to clear its foot; OR, where
- * that is higher, on the line main draws the word on (`lineBase`: the lead's rule of the round, "nothing rides
- * that makes a thing worse than main": on the phones' escape bar and boss's name plate the ink's middle of the
- * flat face lay 2 px under main's line, the tail on the face's last row). Such a
- * row is the kit's (the plate is too low). A plate whose face the table does not tell lifts nothing. A word
- * wider than its room is counted as the painter draws it, smaller (`fit`, by the widths' table: the first make
- * counted it at its whole size, and "Twin Forge-Wardens" on the upright phone stood a pixel higher than on main
- * with 6 rows clear, the seventh reader's tenth table).
- * ONE BASELINE IN A ROW (the lead's ruling of Dec 6, 2026, 5:37 AM MT, on the sixth reader's ninth table: "words
- * that stand on like plates in one row (the cards' names of one hand or one chest, chips side by side) share
- * ONE baseline, as main had them. A word is set by its capitals; a lift for a tail is the ROW's and not the
- * word's: every word of the row is lifted by the most any of them needs, or none is"): the marked words whose
- * plates stand on the same rows, whose own boxes stand on the same rows, and whose letters are of one size and
- * weight (so their baselines are one row before any lift) are one row, and each carries the greatest lift of
- * them, a word with no tail too.
+ * ONE PLATE, ONE LINE (the lead's ruling of Dec 6, 2026, 6:41 AM MT, over his tail rule of 4:09 AM: "The line of
+ * a plate's words is fixed by the plate and its text size, never by the word that stands on it and never by the
+ * moment: (i) the capitals' box stands in the middle of the lit flat face where a tail on that line would leave
+ * 2 clear rows of the face under it; (ii) where it would not, the line is the highest that leaves a tail
+ * exactly 2 clear rows, and no higher; (iii) a word with no tail stands on the same line as a word with one, so
+ * two like plates in a row, and one plate at two moments, read level"), COUNTED IN WHOLE ROWS as a reader
+ * counts them on the still: the baseline's row is the painter's (`inkRow`: the capitals' middle at the box's
+ * middle, on a whole pixel); the tail is the face's deepest at the word's drawn size (`deepTail`), whatever
+ * letters the word holds, and its last row is `tailRow`; the face's rows are `litRows` of the plate as laid
+ * where it stands (so one plate at two places of half a pixel apart leaves the same rows clear). A marked word
+ * whose line would leave a tail fewer than `TAIL_CLEAR_PX` rows carries a `lift`, in whole pixels, that leaves
+ * just so many. ON A PLATE TOO LOW FOR ITS LETTERS (so lifted, the capitals would stand over the first row of
+ * the face) the lift ends where the word's ink, capitals' top to tail's end, stands in the middle of the face,
+ * OR, where that is higher, on the line main draws the word on (`lineBase`: the lead's rule of the round,
+ * "nothing rides that makes a thing worse than main"), and never past what the tail needs. Such a row is the
+ * kit's (the plate is too low). A plate whose face the table does not tell lifts nothing. A word wider than
+ * its room is counted as the painter draws it, smaller (`fit`, by the widths' table).
+ * ONE BASELINE IN A ROW (the lead's ruling of Dec 6, 2026, 5:37 AM MT: "words that stand on like plates in one
+ * row share ONE baseline, as main had them [...] a lift for a tail is the ROW's and not the word's"): the
+ * marked words whose plates stand on the same rows, whose own boxes stand on the same rows, and whose letters
+ * are of one size and weight are one row, and each carries the greatest lift of them.
+ * A LIT PLATE AND ITS EMPTY TWIN ARE LIKE PLATES (the 6:41 AM ruling, the seventh reader's row 156: "Hold 0"
+ * moves with "Reroll 2"): a word alone in the middle of a piece painted as the dead form of a plate, no plate
+ * of the kit's register itself (`dead`: a spent tool's dashed box), keeps its mark where a marked word of the same size and weight stands on a plate of the kit of
+ * the same size, its box as far under the plate's top and as high: it is drawn on that word's line, with its
+ * lift.
+ * A LIFT WITH NO NEED COMES BACK (the same ruling, of the Twin): the line of a tail is the line of a word that
+ * holds a tail, and of a word of small letters (`canTail`) on a plate a tail stands on at some moment of the
+ * carried files (src/ui/tail-plates.json: a chip, a name's plate, a pill). A word in capitals and figures only
+ * ("CONTINUE", "79 / 100"), and a word on a plate no tail ever stands on (the strip's "Level 21"), stands by
+ * (i): no tail can come on its line; it is lifted only as one of a row.
  * The marks are changed in `items` in place.
  */
 export function capsOnPlates(items: Item[], kit: PlateWords): void {
@@ -694,10 +750,14 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     return first;
   };
   if (!items.some((item) => item.kind === 'text' && item.caps === true)) return;
+  type Text = Item & { kind: 'text' };
   const stands = items.map((item, n) => (item.kind === 'text' && item.alpha > 0 ? under(n) : -1));
   const count = new Map<number, number>();
   for (const on of stands) if (on >= 0) count.set(on, (count.get(on) ?? 0) + 1);
-  const rows = new Map<string, { words: (Item & { kind: 'text' })[]; lift: number }>();
+  const rows = new Map<string, { words: Text[]; lift: number }>();
+  /** The marked words on plates of the kit, each with its plate and its row; and the words on a piece that is no plate, to be told as a twin or not. */
+  const marks: { word: Text; plate: Item; size: number; row: { lift: number } }[] = [];
+  const twins: { word: Text; plate: Item; size: number }[] = [];
   items.forEach((item, n) => {
     if (item.kind !== 'text') return;
     if (item.caps !== true) { delete item.fit; return; }
@@ -705,29 +765,52 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     const plate = on >= 0 ? items[on]! : null;
     const alone = plate !== null && (count.get(on) ?? 0) <= (item.alpha > 0 ? 1 : 0);
     const middle = plate !== null && Math.abs(midOf(plate.rect).y - midOf(item.rect).y) <= (item.unit ?? 1) / HALF;
-    if (plate === null || !kit.plate(plate) || !alone || !middle || !LETTER.test(item.text)) { delete item.caps; delete item.fit; return; }
+    if (plate === null || !alone || !middle || !LETTER.test(item.text)) { delete item.caps; delete item.fit; return; }
     // As the painter draws it: a word wider than its room is drawn smaller, its capitals and its tail with it.
     const fit = item.fit ?? 1;
-    const caps = capsOf(item.sizePx * fit, item.weight);
+    const size = item.sizePx * fit;
+    if (!kit.plate(plate)) {
+      if (kit.dead(plate)) twins.push({ word: item, plate, size });
+      else { delete item.caps; delete item.fit; }
+      return;
+    }
+    const caps = capsOf(size, item.weight);
     if (caps === null) return;
-    // The baseline's row with the capitals in the middle of the box, as the painter rounds it.
+    // (i) The baseline's row with the capitals in the middle of the box, as the painter rounds it.
     const base = Math.round(midOf(item.rect).y + caps / HALF);
     // ONE BASELINE IN A ROW: the words that stand so on plates of one row (the plates' rows the same, the words' boxes and letters the same).
     const row = [plate.rect.y, plate.rect.height, item.rect.y, item.rect.height, base, item.weight].join(' ');
     const of = rows.get(row) ?? { words: [], lift: 0 };
     of.words.push(item);
     rows.set(row, of);
-    const tail = tailOf(item.text, item.sizePx * fit, item.weight);
+    marks.push({ word: item, plate, size, row: of });
+    // A LIFT WITH NO NEED: a word in capitals and figures only holds no tail, and on a plate no tail stands on at any moment none comes: it stands by (i), and is lifted only with its row.
+    if (tailOf(item.text, size, item.weight) === null && !(canTail(item.text) && plate.kind !== 'text' && plate.piece !== undefined && TAIL_PLATES.has(plate.piece.part))) return;
+    // THE PLATE'S LINE: by the face's deepest tail at this size, whatever letters the word holds.
+    const tail = deepTail(size, item.weight);
     const face = tail === null ? null : kit.face(plate);
     if (tail === null || face === null) return;
-    const need = base + Math.ceil(tail) - 1 + TAIL_SOFT_PX + TAIL_CLEAR_PX - (Math.floor(face.foot) - 1);
+    const lit = litRows(face);
+    // (ii) So many rows short of 2 clear under a tail: the line is the highest that leaves exactly 2, and no higher.
+    const need = tailRow(base, tail) + TAIL_CLEAR_PX - lit.last;
     if (need <= 0) return;
-    // Where the ink stands in the middle of the face: the capitals' top as far under the face's top as the tail's end over its foot.
-    const centred = Math.max(0, Math.round(base - (face.top + face.foot + caps - tail) / HALF));
-    // NOTHING WORSE THAN MAIN: nor is a tail short of its rows left lower than on the line main draws the word on.
+    // The capitals' first row, and how far it may rise and stay on the face.
+    const top = base - Math.round(caps);
+    if (need <= top - lit.first) { of.lift = Math.max(of.lift, need); return; }
+    // THE PLATE IS TOO LOW FOR ITS LETTERS: the ink in the middle of the face (the capitals' first row as far under the face's first as the tail's last over the face's last) ...
+    const centred = Math.max(0, Math.round((top - lit.first - (lit.last - tailRow(base, tail))) / HALF));
+    // ... or, NOTHING WORSE THAN MAIN, the line main draws the word on where that is higher.
     const main = lineBase(item, fit);
     const kept = main === null ? 0 : Math.max(0, base - main);
     of.lift = Math.max(of.lift, Math.min(need, Math.max(centred, kept)));
   });
   for (const { words, lift } of rows.values()) if (lift > 0) for (const word of words) word.lift = lift;
+  // A LIT PLATE AND ITS EMPTY TWIN: the word on a piece that is no plate takes the line of a marked word on a plate of the same size, or loses its mark.
+  const same = (a: number, b: number): boolean => Math.abs(a - b) <= FILL_HAIR_PX;
+  for (const twin of twins) {
+    const like = marks.find((m) => m.word.weight === twin.word.weight && same(m.size, twin.size) && same(m.plate.rect.width, twin.plate.rect.width) && same(m.plate.rect.height, twin.plate.rect.height)
+      && same(m.word.rect.y - m.plate.rect.y, twin.word.rect.y - twin.plate.rect.y) && same(m.word.rect.height, twin.word.rect.height));
+    if (like === undefined) { delete twin.word.caps; delete twin.word.fit; continue; }
+    if (like.row.lift > 0) twin.word.lift = like.row.lift;
+  }
 }

@@ -1452,10 +1452,12 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   }));
   // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit
   // (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT; src/ui/strip-words.ts `capsOnPlates`), and a word
-  // with a tail is lifted clear of the foot of its plate's lit face (the tail rule of the same ruling).
+  // on a tail's line is lifted clear of the foot of its plate's lit face (his ruling of 6:41 AM MT, ONE PLATE, ONE
+  // LINE); the word on a lit plate's empty twin (a plate painted dead) stands on the lit plate's line.
   capsOnPlates(items, {
     plate: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
     well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
+    dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),
     face: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
   });
   return { items, controls, scrolls };

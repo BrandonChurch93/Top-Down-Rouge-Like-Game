@@ -28,6 +28,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import ink from '../../src/ui/face-ink.json';
+import { PAINTED_DEAD } from '../../src/ui/compose';
 import { COMMITTED, lay, rowOf } from '../../src/ui/kit-register';
 import type { LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
@@ -121,6 +122,8 @@ const tailed = new Set<string>();
 const needless: string[] = [];
 /** Words in capitals and figures only, or on a plate no tail stands on at any moment, that keep the middle where a tail would be short of 2 rows, by plate. */
 const spared = new Map<string, number>();
+/** By window, plate as laid and letters' size: a word that stands on a tail's line and a word that keeps the middle (capitals and figures), where one plate and size holds both at two moments. */
+const both = new Map<string, { judged: string; kept: string }>();
 let twins = 0;
 const twinless: string[] = [];
 /** ONE PLATE AT TWO MOMENTS: by window, plate, its height as laid, the word's box in it and its letters' size: how far under the plate's top the baseline stands, at its least and its most, and where. */
@@ -169,8 +172,8 @@ beforeAll(async () => {
         const beside = plate === null ? [] : words.filter((w) => w.n !== n && under(items, w.n) === on);
         // A word of one line in the middle of its box, alone in the middle of what it stands on, with a letter or a figure.
         const fits = beside.length === 0 && LETTER.test(item.text) && item.lines === 1 && item.valign === 'middle' && (item.icon === undefined || item.icon.side !== 'top');
-        // On a piece that is no plate of the kit: the empty twin of a lit plate, or a word of a card or a frame; told when the file is read through.
-        if (middle && !onPlate && fits && plate !== null) { offPlates.push({ item, plate, told }); continue; }
+        // On a piece painted as the dead form of a plate that is no plate of the register: the empty twin of a lit plate; told when the file is read through.
+        if (middle && !onPlate && fits && plate !== null && plate.piece !== undefined && PAINTED_DEAD.includes(plate.piece.part)) { offPlates.push({ item, plate, told }); continue; }
         if (item.caps !== true) {
           // Alone in the middle of a plate, it is marked, tail or none.
           if (fits && onPlate && TAILS.test(item.text)) unmarked.push(told);
@@ -213,7 +216,11 @@ beforeAll(async () => {
         const word: InRow = { told, part: plate.piece.part, judged: own || (canTail(item.text) && TAIL_PLATES.has(plate.piece.part)), base, main, lift, own, line: null };
         row.push(word);
         // ONE PLATE AT TWO MOMENTS: how far under its plate's top the baseline stands, by window, plate and letters' size.
-        const like = [file.shape, plate.piece.part, plate.piece.state ?? '', plate.rect.height, item.rect.y - plate.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ');
+        const like = [file.shape, word.judged ? 'on a tail\'s line' : 'in the middle', plate.piece.part, plate.piece.state ?? '', plate.rect.height, item.rect.y - plate.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ');
+        const bothKey = [file.shape, plate.piece.part, plate.rect.height, item.rect.y - plate.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ');
+        const kinds = both.get(bothKey) ?? { judged: '', kept: '' };
+        both.set(bothKey, kinds);
+        if (word.judged) kinds.judged ||= told; else kinds.kept ||= told;
         const seen = moments.get(like) ?? { least: Infinity, most: -Infinity, at: told, files: new Set<string>() };
         moments.set(like, seen);
         seen.files.add(`${screen}/${name}`);
@@ -350,7 +357,9 @@ describe('a word is set up and down by its capitals only where it stands alone i
     expect(told(twinless)).toEqual(told([]));
   }, CAPS_MS);
 
-  it('(iii) one plate at two moments: in one window the words of one size on one plate stand as far under the plate\'s top, to the rows the plate itself falls on', () => {
+  it('(iii) one plate at two moments: in one window the words of one size and kind on one plate stand as far under the plate\'s top, to the rows the plate itself falls on', () => {
+    const mixed = [...both.values()].filter((k) => k.judged !== '' && k.kept !== '');
+    console.log(`caps-on-plates: a plate and letters' size that hold a word on a tail's line at one moment and a word of capitals or figures in the middle at another (PICK: a lift with no need): ${mixed.length}${mixed.slice(0, SHOWN).map((k) => `\n  ${k.judged} and ${k.kept}`).join('')}`);
     const shared = [...moments.entries()].filter(([, m]) => m.files.size > 1);
     const apart = shared.filter(([, m]) => m.most - m.least >= MOMENT_PX - HAIR).map(([key, m]) => `${m.at} (${key}): ${(m.most - m.least).toFixed(1)} px between its lines in ${m.files.size} files`);
     console.log(`caps-on-plates: plates that carry words of one size in two files or more of one window: ${shared.length}; the farthest apart ${Math.max(0, ...shared.map(([, m]) => m.most - m.least)).toFixed(1)} px`);
