@@ -2,6 +2,61 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## NO SOLID OF A SIGNATURE HAS A SIDE OF NOTHING: the six makers no test held (Dec 5, 2026, 8:58 PM MT)
+
+Ordered by the lead (mail of 8:44 PM MT). TESTS ALONE: one new file over main bb9f84f1, `tests/sim/boss/barrier-sides-six-signatures.test.ts` (4 tests). No src, no data; src/data/MANIFEST.json is main's. Its name collides with neither `tests/sim/boss/barrier-sides.test.ts` (the roles' builder's) nor the cards builder's draft (`signs-a-barrier-sides`), which stays his.
+
+THE ANSWER (one line): by the data as it stands NO maker of the six can raise a barrier with a side of nothing; nothing to cure, no red test written, no owner mailed for a fault.
+
+EACH MAKER, CHECKED FIRST BY READING (STATED, main bb9f84f1), THEN BY THE RIDE (MEASURED, both forms, its own land):
+
+| maker | where it raises | shape, from | by the ride: solids, box sides, depth |
+|---|---|---|---|
+| stake, land 2 | marksman-la2.ts `shot` l.237 to 241 | circle, `huntmistress.stake_diameter_L` (0.35 L) | 2; 0.35 by 0.35 L; 0.35 L |
+| mirror, land 4 | marksman-la4.ts `stand` l.144 to 150 | capsule, `sunarcher.mirror_width_L` (1 L) by `sunarcher.mirror_thick_L` (0.3 L), turned by `sunarcher.mirror_angle_deg` | 2; 0.795 by 0.795 L (the box of the turned capsule); 0.3 L, length 1 L |
+| sinkhole disk, land 3 | breaker-la3.ts `struck` l.133 | circle, the Smash's own ring (card B2, radius 2 L); raised only where the lip was shown, so the empty own (r 0) is never raised | 1; 4 by 4 L; 4 L |
+| spike cluster, land 5 | bombardier-la5.ts `clusterOf` l.119 | circle, `mortarman.spike_across_L` (1 L) | 8 through the loop to its opening; 1 by 1 L; 1 L |
+| standing stone, land 7 | breaker-la7.ts `plant` l.134 to 155 | circle, `boggart.stone_across_L` (1.5 L) | 1; 1.5 by 1.5 L; 1.5 L |
+| drum, land 8 | breaker-la8.ts `drumShape` l.89 | capsule, `titan.drum_long_L` (1 L) by `titan.drum_across_L` (0.7 L), along a compass axis | 1; 0.7 by 1 L; 0.7 L |
+
+The same figures on the plain and the stronger form of each. The lengths in brackets are what the test printed from the data, not typed in it. The census (clause 1, by the files' text): of `src/sim/boss/*.ts` the files that call `field.raise` are these six and `runner.ts`, `skylord.ts` (the roles' two, held by the roles' builder's test).
+
+THE FOUR CLAUSES: (1) the census; (2) by the data, each length a maker reads is a number, at least NOTHING, a capsule at least as long as deep, and no barrier that stands as a fight of the three roles begins has a side of nothing, every land and form; (3) by the ride, each maker raised a solid (found by the signature's own state: `thornOwn().stakes[].solid`, `mirrorOwn().mirrors[].solid`, `sinkholeOwn().solid`, `boxInOwn().spikes[].solid`, `standingStoneOwn().solid`, `looseDrumOwn().drums[].solid`), and every one has its box's sides and its own depth at least NOTHING, its depth no less than its maker's least, its length and its box's greater side no more than its maker's greatest; (4) the judge refuses a round of no radius, a capsule of no depth (flat and turned), a side that is no number, a side a hair under NOTHING, and lets NOTHING itself through.
+
+NOTHING is the lead's own bound, 1/1024 L, a named constant of the test cited to his mail (the row's, no number of the game).
+
+TWO THINGS FOUND:
+- THE KNIGHT'S BODY RADIUS IS NOT A LEAST FOR THESE SIX. The roles' builder's pick of least (the knight's body radius, `rider_body_radius_L`, 0.36 L by the data), which the cards builder's draft copies, would FAIL two sound makers: the stake is 0.35 L across and the mirror 0.3 L deep. My test prints the three lengths and judges none by it. The cards builder's draft, run as written, would be red on those two (STATED: read, not run).
+- THE BOX ALONE LETS A THIN TURNED CAPSULE BY. The models judge the box that holds the shape. The mirrors stand turned, so their box is 0.795 by 0.795 L whatever their depth. MEASURED by a hand change (mirror depth over 4,096): the box's sides stayed whole and only the depth clause went red. So my judge asks the solid's own depth as well (twice its radius; never more than the box's lesser side). UNKNOWN, not my row, not read to its end: whether the Skylord's block (a capsule with both spine parts where its `hx`, `hy` are set) can stand turned and thin under the roles' own test.
+
+TEETH, BY HAND CHANGES OF src (each one change, one run of the file, put back by `git checkout -- src`; none committed; `git status` after: the new file alone). MEASURED, all ten red, exit 1:
+
+| hand change | red at |
+|---|---|
+| stake radius times 0 | clause 3: "a solid's lesser side, stake, land 2: expected 0 to be greater than or equal to 0.0009765625" |
+| stake radius over 1,024 | clause 3: the same line, 0.000341796875 |
+| mirror depth over 4,096 | clauses 2 and 3: "a solid's depth ... expected 0.0000732421875" (the box did not catch it) |
+| sinkhole disk radius times 0 | clause 3: lesser side 0, land 3 |
+| spike cluster radius times 0 | clause 3: lesser side 0, land 5 |
+| standing stone radius times 0 | clause 3: lesser side 0, land 7 |
+| drum depth over 4,096 | clause 3: lesser side 0.00017089843750006122, land 8 |
+| standing stone radius times 2 | clause 3: "a solid's length against its maker's greatest ... expected 3 to be less than or equal to 1.500000001" |
+| a `field.raise()` call added to breaker-la1.ts | clause 1: nine files against the list's eight |
+| the data's `huntmistress.stake_diameter_L` value 0 | clauses 2 and 3 |
+
+MEASURED on the tree of this rev (the new file over 65b6c282; main bb9f84f1 is in it and `git fetch` at 8:57 PM shows main unmoved):
+- `npx vitest run tests/sim/boss/barrier-sides-six-signatures.test.ts`: 4 of 4 green, 1.1 to 1.4 s a run, exit 0, as the data stands (1.00).
+- The same with `field_zoom_start` 0.75 laid over the working tree's settings.json (put back after): 4 of 4 green, and its printed lines the same to the letter as at 1.00 (`diff`, all but the clock's lines).
+- `npx vitest run tests/sim/boss` (the whole boss folder, the lords' too; niced, nothing beside it): 236 files passed of 236; 4,302 tests passed, 21 skipped, 11 todo of 4,334; 339.88 s; exit 0 (8:51:34 to 8:57:17 PM).
+- `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (8:57 PM).
+- NOT RUN: the whole `npm test` on this sha (the rev moves no src; my last whole run is on 55913a9a, T47's main).
+
+PICKS (new, both in the test's header):
+- THE LEAST OF A MAKER: no line of the plan names a least side of a barrier. Mine: the least of the lengths the maker's own card states for its solid, as the data holds them, asked of the solid's own depth; and its length no more than the greatest. The lords' builder's pick for his one maker is the same in kind. To undo: another least a maker in the list `MAKERS`.
+- THE DISK'S LENGTH: the sinkhole disk has no size of its own in the data; the test takes twice the Smash's radius of card B2 (`planNumber('breaker.smash.radius_L')`), as the maker itself takes the Smash's ring.
+
+NOT MET BY NAME, SAID PLAINLY (the rule ruled 7:54 PM): the test is not about the view, and its beds are the boss folder's own fixtures (`bossFixture` of tests/sim/boss/helpers.ts, `roleFixture` of role-helpers.ts, the boss roles builder's), which take no view in their start. I did not touch them. The test holds at 0.75 and at 1.00 with the same figures (above); every loop in it is a list or the fixtures' `until`, bound by the level's length.
+
 ## THE LATE TELL'S RIDE AT THE CLOSER VIEW: its beds name the view of 1, its loop counts its steps (Dec 5, 2026, 8:41 PM MT)
 
 Ordered by the lead (mail of 8:06 PM MT; the rule ruled 7:54 PM). Test only: ONE file moved over main bb9f84f1, `tests/sim/director/lesson-late-tell.test.ts`. No src, no data; src/data/MANIFEST.json is main's. The one line `field_zoom_start` raw "0.75", value 0.75 was laid over `src/data/settings.json` in the working tree for the runs named so, committed nowhere and put back each time by `git checkout -- src/data/settings.json` (`git diff --quiet HEAD -- src/data/settings.json`, exit 0, at 8:40 PM).
