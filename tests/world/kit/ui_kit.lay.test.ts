@@ -40,8 +40,8 @@
 // alike within 2 px (lay_measure.mjs, WITHIN_PX), a head's middle within as many of what it crowns, or the air
 // at least what the register's row asks; an EXPECTED FAIL while its name says today's figure
 // (MEASURED Dec 6, 2026, on the child of main 054cb0ea, by tests/world/kit/lay_measure.mjs), and it turns red the
-// day every cell of the row holds: the rule has landed, and the row is made a plain test. A rule that cures some
-// cells and not all leaves it an expected fail: the test asks every cell.
+// day every cell of the row holds: the rule has landed, and the row's letter goes into CURED (below), which makes
+// it a plain test. A rule that cures some cells and not all leaves it an expected fail: the test asks every cell.
 //
 // NOT HELD HERE: the Text sizes 125 and 150 (the measure reads them on stills drawn with --text:
 // `node tests/world/kit/lay_measure.mjs --from <dir> --text 125,150`; the kit's report says the figures), and a
@@ -99,6 +99,11 @@ const TODAY: Record<string, string> = {
   g: 'on the phone held sideways 28 px of the seal stand on the painted experience bar',
 };
 
+// THE ROWS A RULE HAS CURED. When a rule of the composer lands and every cell of a row holds, the row's expected
+// fail goes red: the row's letter is written here IN THE COMMIT THAT CURES IT, and the row is a plain test from
+// then on, red the day a cell falls back. A letter written here before every cell holds is red too.
+const CURED: string[] = [];
+
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   const measured = new Map<string, Measured>();
   const measureOf = (row: Row): Measured => {
@@ -123,6 +128,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
 
   it('names a figure of today for every row of the table, and no other', () => {
     expect(Object.keys(TODAY).sort()).toEqual((ROWS as Row[]).map((r) => r.row).sort());
+    expect(CURED.filter((r) => !(r in TODAY))).toEqual([]);
   });
 
   for (const row of ROWS as Row[]) {
@@ -135,7 +141,8 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
       }
     });
 
-    (browser ? it.fails : it.skip)(`(${row.row}) ${row.rule}: holds in every cell. TODAY: ${TODAY[row.row]}`, () => {
+    const held = CURED.includes(row.row);
+    (browser ? (held ? it : it.fails) : it.skip)(`(${row.row}) ${row.rule}: holds in every cell. ${held ? 'CURED; before the rule' : 'TODAY'}: ${TODAY[row.row]}`, () => {
       // Nothing here can fail but the rule: the measure is green in the test above, on the same stills.
       const m = measureOf(row);
       expect(m.cells.filter((c) => !c.holds).map((c) => `${c.moment}${c.variant ?? ''} ${c.window}`), table(m)).toEqual([]);
