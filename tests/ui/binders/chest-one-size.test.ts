@@ -185,13 +185,14 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
     shows = out;
   }, G2_READS_FILES_MS);
 
-  it('every show has its landing carried, and the landing draws the chest as wide as its file has it', () => {
+  // Whether the landing's chest is drawn is the whole showing's matter (clause 3): here it is held, at its file's width.
+  it('every show has its landing carried, and the landing holds the chest as wide as its file has it', () => {
     expect(shows.length).toBe(FAMILIES.length * TEXT_SIZES.length * counts().length);
     const faults: string[] = [];
     for (const show of shows) {
-      const lands = show.lands === null ? [] : chestsOf(show.lands.elements).filter((c) => c.el.hidden !== true);
+      const lands = show.lands === null ? [] : chestsOf(show.lands.elements);
       const was = show.lands === null ? [] : chestsOf(show.lands.file.elements);
-      if (lands.length !== FIRST || was.length !== FIRST) { faults.push(`${show.at}: ${lands.length} chests drawn on the landing of ${was.length} in its file`); continue; }
+      if (lands.length !== FIRST || was.length !== FIRST) { faults.push(`${show.at}: ${lands.length} chests on the landing of ${was.length} in its file`); continue; }
       if (Math.abs(box(lands[0]!.el)[W]! - box(was[0]!.el)[W]!) > NEAR) faults.push(`${show.at}: the landing's chest ${box(lands[0]!.el)[W]} wide, ${box(was[0]!.el)[W]} in its file`);
     }
     console.log(`one chest: ${shows.length} shows, ${shows.reduce((n, s) => n + s.files.length, 0)} files bound; the landing: ${faults.length} faults${faults.length > 0 ? `, the first: ${faults[0]}` : ''}`);
@@ -245,7 +246,7 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
     const summaries = new Set(all.filter((c) => c.file.elements.some((el) => el.text_key === KEY_COLLECT)).map((c) => c.moment));
     const faults: string[] = [];
     const reached = new Set<string>();
-    const [gone, under, left, back] = [new Map<string, number>(), [] as string[], [] as string[], [] as string[]];
+    const [gone, under, left, back] = [[] as string[], [] as string[], [] as string[], [] as string[]];
     let [showings, held, drawn] = [0, 0, 0];
     const covered: string[] = [];
     const near: string[] = [];
@@ -287,7 +288,7 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
           const cameBack = after.filter((f) => f.chest!.hidden !== true);
           if (cameBack.length > 0) faults.push(`${at}: it left at ${frames[firstNone]!.moment}, which holds none, and is drawn again on ${cameBack.map((f) => f.moment).join(', ')}`);
         }
-        if (holds.length > 0 && shown.length === 0) gone.set(at, holds.length);
+        if (holds.length > 0 && shown.length === 0) gone.push(at);
         // Said, not judged here: a drawn chest with the half of its box or more under the peak's cards, and the
         // files of a showing that hold no chest (the ruling's (i): a file that holds no chest is given none).
         for (const f of shown) if (f.share >= HALF - NEAR) under.push(`${family}${size || ' at Text 100'} ${f.moment} ${Math.round(f.share * PERCENT)}%`);
@@ -301,7 +302,7 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
       }
     }
     const once = (list: string[]): string[] => [...new Set(list)];
-    console.log(`one chest: the whole showing: ${showings} showings to ${reached.size} of ${summaries.size} summaries, ${held} chests held, ${drawn} drawn, ${gone.size} showings draw none; ${faults.length} faults${faults.length > 0 ? `, the first: ${faults[0]}` : ''}`);
+    console.log(`one chest: the whole showing: ${showings} showings to ${reached.size} of ${summaries.size} summaries, ${held} chests held, ${drawn} drawn, ${gone.length} showings draw none (${[...new Set(gone.map((g) => g.split(' to ')[0]))].join('; ')}); ${faults.length} faults${faults.length > 0 ? `, the first: ${faults[0]}` : ''}`);
     console.log(`one chest: drawn with the half or more under the cards: ${once(under).length} files (${once(under).join('; ')})`);
     console.log(`one chest: files that hold no chest: the chest leaves and stays away in ${left.length} showings; it leaves and comes back in ${back.length} (${back.join('; ')})`);
     console.log(`one chest: showings whose chest lies more than half under what is over it at some file (they draw none): ${covered.length} of ${showings}\n  ${covered.join('\n  ')}\n  a quarter to a half: ${once(near).join('; ')}`);
