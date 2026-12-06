@@ -261,8 +261,12 @@ describe('the real rules\' clearing, ridden: the scene keeps an ash of every bod
     let removed = 0;
     let ids: number[] = [];
     let after = 0;
+    let leftBehind = 0;
+    const wholeIn = (b: { x: number; y: number; radius: number }, v: { x: number; y: number; w: number; h: number }): boolean =>
+      Math.abs(b.x - v.x) + b.radius <= v.w / 2 && Math.abs(b.y - v.y) + b.radius <= v.h / 2;
     while (state.run.end === null && steps < cap && after <= ASH_TICKS) {
       state.rider.hp = state.rider.maxHp;
+      const viewBefore = { x: state.view.x, y: state.view.y, w: state.view.w, h: state.view.h };
       const events = sim.step(rider.inputs(state)).events;
       steps += 1;
       model.tick(state, events);
@@ -295,14 +299,25 @@ describe('the real rules\' clearing, ridden: the scene keeps an ash of every bod
           const what = `tick ${now}, ${after} of the ash, alpha ${alpha}`;
           if (after + alpha >= ASH_TICKS) expect(got.length, `${what}: the ash's time is over`).toBe(0);
           else {
-            expect(got.map((it) => it.id).sort((p, q) => p - q), `${what}: every ash in the picture`).toEqual([...ids].sort((p, q) => p - q));
+            // In the picture: every ash, but one the window has left behind (the knight rides on and the ash
+            // stays where the body stood; the list holds nothing that lies outside the picture). Such a one
+            // does not lie whole inside the view of this tick and of the tick before, between which the
+            // picture is drawn; and no item is an ash of another body.
+            const drawn = new Set(got.map((it) => it.id));
+            expect(drawn.size, `${what}: an ash is listed once`).toBe(got.length);
+            for (const it of got) expect(ids, `${what}: ash ${it.id} is a body of the clearing`).toContain(it.id);
+            for (const kept of model.ashes()) {
+              if (drawn.has(kept.id)) continue;
+              leftBehind += 1;
+              expect(wholeIn(kept, viewBefore) && wholeIn(kept, state.view), `${what}: ash ${kept.id} stands whole in the window and is not in the picture`).toBe(false);
+            }
             for (const it of got) expect(it.ash, what).toBeCloseTo((after + alpha) / ASH_TICKS, 12);
           }
         }
         after += 1;
       }
     }
-    console.log(`cleared-ash: ${level}, ${steps} steps, the clearing at tick ${at}: ${removed} bodies taken off, ${left} left on the screen, ${ids.length} ashes kept for ${ASH_TICKS} ticks`);
+    console.log(`cleared-ash: ${level}, ${steps} steps, the clearing at tick ${at}: ${removed} bodies taken off, ${left} left on the screen, ${ids.length} ashes kept for ${ASH_TICKS} ticks; ${leftBehind} looks at an ash the window had left behind`);
     expect(at, 'the ride reached a clearing').toBeGreaterThanOrEqual(0);
     expect(left, 'a crowd stood on the screen').toBeGreaterThan(0);
     expect(removed, 'and bodies off it, which leave no ash').toBeGreaterThan(left);
