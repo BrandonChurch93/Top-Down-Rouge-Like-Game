@@ -493,11 +493,6 @@ let rider: 'round' | 'meet' | 'cross' = 'round';
  * main 7fcf9876, seed 20261202: with 'meet' the elite Gargoyle Hound lands on him and plays one cut alone.
  */
 let crossPart: string | null = null;
-/**
- * THE PHIAL'S RIDER (rideToPhial): the tick from which he rides at a Stillwater Phial lying on the field, and the least
- * crowd in the view he waits for before he sets off (once off he rides on to it). Off until rideToPhial names them.
- */
-const phial = { from: Infinity, least: 0, going: false };
 /** The forms whose fight locks a ring (the rules' own words of a body's form, EnemyForm): the meeting rider rides at them. */
 const LORDS: readonly EnemyForm[] = ['giant', 'boss'];
 function ride(mode: 'round' | 'meet' | 'cross', part: string | null = null): void {
@@ -520,20 +515,6 @@ function inputs(state: State, hz: number): InputBody[] {
     if (overlay.banishAsk !== null) return [{ type: 'cancel' }];
     if (overlay.cards.length === 0) return [{ type: 'skip' }];
     return [{ type: 'pick', position: 0 }];
-  }
-  // THE PHIAL'S RIDER (rideToPhial): from the tick named, and with the least crowd in view named, at the nearest
-  // Stillwater Phial that lies on the field; else as the rider's word says.
-  if (state.clock.tick >= phial.from) {
-    const v = state.view;
-    const crowd = state.enemies.filter((e) => !e.gone && e.hp > 0 && Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length;
-    const lying = state.field.pickups.filter((p) => p.kind === PICKUP.phial);
-    if (lying.length > 0 && (crowd >= phial.least || phial.going)) {
-      phial.going = true;
-      const near = lying.reduce((a, b) => (Math.hypot(a.pos.x - state.rider.pos.x, a.pos.y - state.rider.pos.y) <= Math.hypot(b.pos.x - state.rider.pos.x, b.pos.y - state.rider.pos.y) ? a : b));
-      const dx = near.pos.x - state.rider.pos.x, dy = near.pos.y - state.rider.pos.y, d = Math.hypot(dx, dy) || 1;
-      return [{ type: 'steer', x: Math.round((dx / d) * STEER_GRID) + 0, y: Math.round((dy / d) * STEER_GRID) + 0 }];
-    }
-    phial.going = false;
   }
   // The meeting rider: towards the first living elite of a painted body while it moves, still while it attacks.
   if (rider === 'cross') {
@@ -974,55 +955,29 @@ function flockOf(look: string): { tick: number; pxPerL: number; bodies: { id: nu
 function standIn(id: number | null): void { staged = id; }
 
 /**
- * ON TO A FREEZE OF THE WHOLE SCREEN BY THE RULES THEMSELVES (the lead's order of Dec 6, 2026, 8:18 AM MT: "a real level
- * with a Freeze at its fullest"): the Stillwater Phial (src/sim/field/index.ts: every ordinary body on screen is asked
- * the Freeze once). The page's rider rides as his word says until a Phial lies on the field, `fromS` seconds are past and
- * `least` bodies are in the view; then at the Phial. Answers the tick `into` ticks after the touch (the touch: a Phial
- * fewer on the field and more bodies held than the step before), with every body the rules hold then; or null within
- * `seconds`. `scout`: the crowd and the Phials every `SCOUT_S` seconds on the way, and every touch met.
- * Nothing of the run is written: the rider's inputs alone.
+ * THE BODIES THE RULES HOLD AT THE TICK THE RUN STANDS AT (Enemy.stunUntil), each with its place on the canvas, for the
+ * stills of a real Freeze of the whole screen (the lead's order of Dec 6, 2026, 8:18 AM MT: "a real level with a Freeze
+ * at its fullest"): the Stillwater Phial (src/sim/field/index.ts asks every ordinary body on screen the Freeze once),
+ * touched in a stored ride that the page plays (startReplay, replayTo). `baked`: its part holds its dark edge in its
+ * keys, so the veil of the ice is its own picture in the ice's colour (../regular.ts). Read, nothing written.
  */
-const SCOUT_S = 20;
 type HeldBody = { id: number; look: string; form: string; part: string | null; baked: boolean; until: number; px: number; py: number; radiusPx: number; inView: boolean };
-function rideToPhial(seconds: number, fromS: number, least: number, into: number, nth = 0): { tick: number; touchedAt: number; clockS: number; pxPerL: number; enemies: number; inView: number; held: HeldBody[]; scout: { s: number; enemies: number; inView: number; phials: number }[]; touches: { tick: number; held: number; heldInView: number; inView: number }[]; born: number[] } | { tick: null; scout: { s: number; enemies: number; inView: number; phials: number }[]; touches: { tick: number; held: number; heldInView: number; inView: number }[]; born: number[] } {
-  const sim = need();
-  const hz = settingNumber('sim_step_hz');
-  const until = sim.state.clock.tick + seconds * hz;
-  phial.from = fromS * hz; phial.least = least; phial.going = false;
-  const scout: { s: number; enemies: number; inView: number; phials: number }[] = [];
-  const touches: { tick: number; held: number; heldInView: number; inView: number }[] = [];
-  const count = (st: State): { phials: number; held: number } => ({ phials: st.field.pickups.filter((p) => p.kind === PICKUP.phial).length, held: st.enemies.filter((e) => !e.gone && e.hp > 0 && e.stunUntil > st.clock.tick).length });
-  /** The ticks at which a Phial more lay on the field than the step before. */
-  const born: number[] = [];
-  let touched: number | null = null;
-  try {
-    while (sim.state.clock.tick < until && sim.state.run.end === null) {
-      const before = count(sim.state);
-      const report = sim.step(inputs(sim.state, hz));
-      scene.tick(sim.state, report.events);
-      follow(sim.state);
-      const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
-      const inView = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2;
-      const live = st.enemies.filter((e) => !e.gone && e.hp > 0);
-      const after = count(st);
-      if (now % (SCOUT_S * hz) === 0) scout.push({ s: now / hz, enemies: live.length, inView: live.filter(inView).length, phials: after.phials });
-      if (after.phials > before.phials) born.push(now);
-      if (after.phials < before.phials && after.held > before.held) {
-        touches.push({ tick: now, held: after.held, heldInView: live.filter((e) => e.stunUntil > now && inView(e)).length, inView: live.filter(inView).length });
-        if (touches.length - 1 === nth) touched = now;
-      }
-      if (touched === null || now - touched < into) continue;
-      const held = live.filter((e) => e.stunUntil > now).map((e): HeldBody => {
-        const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form));
-        return { id: e.id, look: e.body, form: e.form, part: b ? b.part : null, baked: b ? BAKED_PARTS.has(b.part) : false, until: e.stunUntil, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, radiusPx: e.radius * k, inView: inView(e) };
-      });
-      return { tick: now, touchedAt: touched, clockS: now / hz, pxPerL: k, enemies: live.length, inView: live.filter(inView).length, held, scout, touches, born };
-    }
-    return { tick: null, scout, touches, born };
-  } finally {
-    phial.from = Infinity; phial.going = false;
-  }
+function heldNow(): { tick: number; clockS: number; pxPerL: number; enemies: number; inView: number; phials: number; held: HeldBody[] } {
+  const st = need().state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
+  const inView = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2;
+  const live = st.enemies.filter((e) => !e.gone && e.hp > 0);
+  const held = live.filter((e) => e.stunUntil > now || stagedAll).map((e): HeldBody => {
+    const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form));
+    return { id: e.id, look: e.body, form: e.form, part: b ? b.part : null, baked: b ? BAKED_PARTS.has(b.part) : false, until: e.stunUntil, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, radiusPx: e.radius * k, inView: inView(e) };
+  });
+  return { tick: now, clockS: now / settingNumber('sim_step_hz'), pxPerL: k, enemies: live.length, inView: live.filter(inView).length, phials: st.field.pickups.filter((p) => p.kind === PICKUP.phial).length, held };
 }
+/**
+ * A STAND-IN OF THE PAGE, said wherever it is used: every living body shown frozen in a COPY of the state (as standIn
+ * does one), for the cost of a Freeze fuller than any stored ride gives. The run's state is not touched.
+ */
+let stagedAll = false;
+function standInAll(on: boolean): void { stagedAll = on; }
 
 /**
  * THE WAYS OF THE VEIL ON A HELD BAKED BODY, for a measure of what the added lay costs and a trial beside it (the lead's
@@ -1102,8 +1057,13 @@ function pictures(n: number, alpha: number): number {
 }
 function pictured(): State {
   const state = need().state;
-  if (staged === null && over === null) return state;
+  if (staged === null && over === null && !stagedAll) return state;
   const copy = structuredClone(state);
+  if (stagedAll) for (const e of copy.enemies) {
+    if (e.gone || e.hp <= 0) continue;
+    e.shown = [...(e.shown ?? []).filter((w) => w !== FROZEN_ITEM.look), FROZEN_ITEM.look] as typeof e.shown;
+    e.stunUntil = Math.max(e.stunUntil, copy.clock.tick + 1);
+  }
   // the page's view over a solid: the copy's rectangle is moved, the rules' own is not (the scene shows a state
   // "shown by hand" at its view as it stands, src/scenes/level/model.ts cameraAt)
   if (over !== null) { copy.view.x = over.x; copy.view.y = over.y; }
@@ -2027,7 +1987,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, rideToPhial, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

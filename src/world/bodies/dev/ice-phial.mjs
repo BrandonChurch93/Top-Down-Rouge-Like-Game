@@ -1,19 +1,25 @@
 // A REAL LEVEL WITH A FREEZE AT ITS FULLEST (the lead's order of Dec 6, 2026, 8:18 AM MT, for the fifth way of the
-// ice's veil: "the draws MEASURED, not read ... on a real level with a Freeze at its fullest ..., frame at the 95th
-// and draw calls a frame before and after"; "a real level with a Freeze, stills at 100 and 300 percent, computer
-// and upright phone, palest and darkest floor"; "ONE trial beside it ...: the added lay in the ice's colour and not
-// the body's own"). The real level of land 1 on the page of the bodies (dev.ts): the game's own painted floor, marks,
-// effects, knight and great bodies, the real rules riding the seed by the page's rider, kept alive. THE FREEZE IS THE
-// RULES' OWN: the rider rides at a Stillwater Phial that lies on the field (dev.ts, rideToPhial), and the tick drawn
-// is `--into` ticks after its touch. Nothing of the run is written.
-//   node src/world/bodies/dev/ice-phial.mjs --seed <seed> [--windows wide,phoneUpright] [--seconds 900] [--from 0] [--least 0] [--rider round] [--starter <weapon id>] [--nth 0] [--into 12] [--pictures 120] [--scout] [--out out/work/bodies/phial]
-// `--scout`: the ride alone, no picture: the crowd every 20 s and every Phial touched, so that `--from`, `--least` and
-// `--nth` (which touch of the ride) can name the fullest Freeze the ride gives.
-// Of the tick found, in each window:
-//  - THE STILLS (PNG): the veil's ways (dev.ts, veilWay): `built` (the fifth way: the body in the ice's colour and the
-//    same picture added), `tint` (the colour alone), `shape` (the frame's shape in the ice's colour added in the added
-//    picture's place); and `floor`: no body, no ice, no health mark, no mark of danger (dev.ts, hold), for the floor
-//    under each held body.
+// ice's veil: "the draws MEASURED, not read ... on a real level with a Freeze at its fullest (139 held at once if a
+// ride gives it), frame at the 95th and draw calls a frame before and after"; "a real level with a Freeze, stills at
+// 100 and 300 percent, computer and upright phone, palest and darkest floor"; "ONE trial beside it ...: the added lay
+// in the ice's colour and not the body's own"). The real level of land 1 on the page of the bodies (dev.ts): the
+// game's own painted floor, marks, effects, knight and great bodies, the real rules. THE FREEZE IS THE RULES' OWN: the
+// Stillwater Phial (src/sim/field/index.ts: every ordinary body on screen is asked the Freeze once), touched in a
+// STORED RIDE of the repo that the page plays step for step (dev.ts, startReplay, replayTo). Nothing is written.
+//   node src/world/bodies/dev/ice-phial.mjs [--cases wide,phoneUpright,cap] [--into 12] [--pictures 120] [--out out/work/bodies/phial]
+// WHICH RIDES (CASES, below). MEASURED Dec 6, 2026, 8:55 AM MT on main fe55e8f6 by playing every committed ride with
+// the rules alone (each step: the Phials on the field and the bodies held, before and after): the fullest Freeze a
+// committed ride gives is, on the computer, 103 held in view of 103 (replays/la1-1-none-seed-0.json, step 35200); on
+// the upright phone 52 of 52 (judged/la1-1-none-seed-20261202-phone-upright.json, step 40992). The judged ride of the
+// computer (seed 20261202) meets no Phial at all, and the page's own rider met none in 900 s of that seed (no Phial
+// lay on the field). NO RIDE GIVES 139 HELD AT ONCE. So a third case, `cap`, is A STAND-IN OF THE PAGE and is said so
+// wherever its figures stand: the judged ride of the computer at the step of its fullest view (142 bodies in view,
+// step 41166), every living body shown frozen in a copy of the state (dev.ts, standInAll); it is timed, not shown.
+// Of each case's tick (`--into` steps after the touch, so that the ice stands whole):
+//  - THE STILLS (PNG; not of `cap`): the veil's ways (dev.ts, veilWay): `built` (the fifth way: the body in the ice's
+//    colour and the same picture added), `tint` (the colour alone), `shape` (the frame's shape in the ice's colour
+//    added in the added picture's place); and `floor`: no body, no ice, no health mark, no mark of danger (dev.ts,
+//    hold), for the floor under each held body.
 //  - THE DRAW CALLS of one picture in each way and in `game` (no wrap of the page at all), counted on the canvas'
 //    own context.
 //  - THE TIME of one picture in each way, each picture one call timed from outside the page (the page reads no clock),
@@ -21,24 +27,28 @@
 // Facts to <out>/PHIAL.json. The page is served by Vite's dev server (not the built site).
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
-import { pageRowOf } from './rows.mjs';
 
 const a = args();
 const cfg = config();
 const num = (v, d) => (typeof v === 'string' ? Number(v) : d);
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies/phial';
-const seed = num(a.seed, 1);
-const WINDOWS = typeof a.windows === 'string' ? a.windows.split(',') : ['wide', 'phoneUpright'];
-const SECONDS = num(a.seconds, 900), FROM = num(a.from, 0), LEAST = num(a.least, 0), NTH = num(a.nth, 0), INTO = num(a.into, 12), PICTURES = num(a.pictures, 120);
+/**
+ * The cases: a window, a stored ride of the repo, the step at which the rules hold the bodies (the step after which a
+ * Phial fewer lies on the field and the bodies are held: see above), and whether the Freeze is the page's stand-in.
+ */
+const CASES = {
+  wide: { window: 'wide', ride: 'replays/la1-1-none-seed-0.json', step: 35200, standIn: false },
+  phoneUpright: { window: 'phoneUpright', ride: 'judged/la1-1-none-seed-20261202-phone-upright.json', step: 40992, standIn: false },
+  cap: { window: 'wide', ride: 'judged/la1-1-none-seed-20261202-wide.json', step: 41166, standIn: true },
+};
+const NAMES = typeof a.cases === 'string' ? a.cases.split(',') : Object.keys(CASES);
+const INTO = num(a.into, 12), PICTURES = num(a.pictures, 120);
 /** How many pictures of one way are timed before the next way's turn. The page's own, no number of the game. */
 const TURN = 10;
-/** How the page's rider rides while no Phial is ridden at (dev.ts, ride), and the starter weapon (null: the first ride's own). */
-const RIDER = typeof a.rider === 'string' ? a.rider : 'round';
-const STARTER = typeof a.starter === 'string' ? a.starter : null;
 const WAYS = ['game', 'built', 'tint', 'shape'];
 
 const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
@@ -56,15 +66,17 @@ const mid = (list) => sorted(list)[Math.floor(list.length / 2)];
 const round = (n) => Math.round(n * 1000) / 1000;
 const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
 const dirty = spawnSync('git', ['status', '--porcelain', '--', 'src', 'assets-src', 'pipeline/art/pack.mjs'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-const facts = { tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, seed, rider: RIDER, starter: STARTER ?? 'the first ride\'s own', keptAlive: true, level: 'the first ride\'s', from: FROM, least: LEAST, nth: NTH, into: INTO, browser: version, drawing, page: 'Vite\'s dev server, not the built site', picturesTimed: PICTURES, windows: {} };
+const facts = { tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, into: INTO, browser: version, drawing, page: 'Vite\'s dev server, not the built site', picturesTimed: PICTURES, cases: {} };
 let failed = false;
 try {
   mkdirSync(at(OUT), { recursive: true });
   await server.listen();
   const base = `http://127.0.0.1:${server.httpServer.address().port}`;
-  for (const name of WINDOWS) {
-    const { width, height } = cfg.windows[name];
-    const row = pageRowOf(name);
+  for (const name of NAMES) {
+    const c = CASES[name];
+    if (!c) throw new Error(`there is no case "${name}" (${Object.keys(CASES).join(', ')})`);
+    const { width, height } = cfg.windows[c.window];
+    const file = JSON.parse(readFileSync(at(c.ride), 'utf8'));
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const errors = [];
@@ -81,22 +93,22 @@ try {
     // painters are the game's own lines (load: installBodies), not the page's counted ones (no paint('on'))
     const marks = await page.evaluate(() => { window.bodiesDev.floorOn(); return window.bodiesDev.marksOn(); });
     const game = await page.evaluate(() => window.bodiesDev.gameOn());
-    await page.evaluate(([s, r, rd, st]) => { window.bodiesDev.ride(rd); window.bodiesDev.startRun(r, s, true, st); }, [seed, row, RIDER, STARTER]);
     const t0 = process.hrtime.bigint();
-    const found = await page.evaluate(([sec, from, least, into, nth]) => window.bodiesDev.rideToPhial(sec, from, least, into, nth), [SECONDS, FROM, LEAST, INTO, NTH]);
-    const w = { width, height, capRow: row, marks, game, rideMs: round(ms(t0)), scout: found.scout, touches: found.touches, phialsBorn: found.born };
-    facts.windows[name] = w;
-    console.log(`bodies ice phial: ${name}: the ride (${(w.rideMs / 1000).toFixed(0)} s): crowd in view every 20 s: ${found.scout.map((s) => `${s.s}:${s.inView}/${s.enemies}${s.phials ? `p${s.phials}` : ''}`).join(' ')}`);
-    console.log(`bodies ice phial: ${name}: Phials touched: ${found.touches.map((t) => `tick ${t.tick}: ${t.heldInView} held in view of ${t.inView} (${t.held} held in all)`).join('; ') || 'none'}; a Phial more on the field at ticks: ${found.born.join(', ') || 'never'}`);
-    if (found.tick === null) { if (!a.scout) { failed = true; console.error(`bodies ice phial: ${name}: the ride touched no Phial number ${NTH} within ${SECONDS} s`); } await context.close(); continue; }
+    await page.evaluate((f) => window.bodiesDev.startReplay(f), file);
+    const before = await page.evaluate((n) => { window.bodiesDev.replayTo(n); return window.bodiesDev.heldNow(); }, c.step - 1);
+    const touch = await page.evaluate((n) => { window.bodiesDev.replayTo(n); return window.bodiesDev.heldNow(); }, c.step);
+    const found = await page.evaluate(([n, all]) => { window.bodiesDev.replayTo(n); window.bodiesDev.standInAll(all); return window.bodiesDev.heldNow(); }, [c.step + (c.standIn ? 0 : INTO), c.standIn]);
     const heldInView = found.held.filter((h) => h.inView);
-    w.tick = found.tick; w.touchedAt = found.touchedAt; w.clockS = found.clockS; w.pxPerL = found.pxPerL; w.enemies = found.enemies; w.inView = found.inView;
-    w.held = { all: found.held.length, inView: heldInView.length, bakedInView: heldInView.filter((h) => h.baked).length, bodies: found.held };
-    console.log(`bodies ice phial: ${name}: tick ${found.tick} (${INTO} ticks after the touch): ${heldInView.length} held in view (${w.held.bakedInView} of baked parts) of ${found.inView} bodies in view; ${found.pxPerL.toFixed(2)} px a L`);
-    if (a.scout) { await context.close(); continue; }
+    const w = { window: c.window, width, height, ride: c.ride, seed: file.seed, capRow: file.capRow, step: c.step + (c.standIn ? 0 : INTO), freeze: c.standIn ? 'A STAND-IN OF THE PAGE: every living body shown frozen in a copy of the state' : `the rules' own: the Stillwater Phial touched at step ${c.step} (held ${before.held.length} before the step, ${touch.held.length} after; Phials on the field ${before.phials} and ${touch.phials})`,
+      marks, game, rideMs: round(ms(t0)), tick: found.tick, clockS: found.clockS, pxPerL: found.pxPerL, enemies: found.enemies, inView: found.inView,
+      held: { all: found.held.length, inView: heldInView.length, bakedInView: heldInView.filter((h) => h.baked).length, bodies: found.held } };
+    facts.cases[name] = w;
+    console.log(`bodies ice phial: ${name}: ${c.ride} to step ${w.step} (tick ${found.tick}; ${(w.rideMs / 1000).toFixed(0)} s): ${w.freeze}; ${heldInView.length} held in view (${w.held.bakedInView} of baked parts) of ${found.inView} bodies in view; ${found.pxPerL.toFixed(2)} px a L`);
+    if (!c.standIn && !(touch.held.length > before.held.length && touch.phials < before.phials)) { failed = true; console.error(`bodies ice phial: ${name}: step ${c.step} of ${c.ride} is no touch of a Phial on this tree (held ${before.held.length} to ${touch.held.length}, Phials ${before.phials} to ${touch.phials})`); await context.close(); continue; }
+    if (heldInView.length === 0) { failed = true; console.error(`bodies ice phial: ${name}: no body is held in view`); await context.close(); continue; }
     // THE STILLS
     w.stills = {};
-    for (const [what, way, held] of [['built', 'built', []], ['tint', 'tint', []], ['shape', 'shape', []], ['floor', 'game', ['bodies', 'ice', 'health', 'danger']]]) {
+    for (const [what, way, held] of c.standIn ? [] : [['built', 'built', []], ['tint', 'tint', []], ['shape', 'shape', []], ['floor', 'game', ['bodies', 'ice', 'health', 'danger']]]) {
       const shot = await page.evaluate(([wy, h]) => { window.bodiesDev.hold([]); const wrapped = window.bodiesDev.veilWay(wy); const off = window.bodiesDev.hold(h); window.bodiesDev.glCalls(true); const url = window.bodiesDev.png(0); const calls = window.bodiesDev.glCalls(true); window.bodiesDev.hold([]); return { url, off, wrapped, calls }; }, [way, held]);
       const bytes = pngBytes(shot.url);
       const file = `${OUT}/phial-${name}-${what}.png`;
@@ -140,7 +152,7 @@ try {
     if (errors.length) { failed = true; console.error(`bodies ice phial: the page said: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/PHIAL${a.scout ? '-SCOUT' : ''}.json`), JSON.stringify(facts, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/PHIAL.json`), JSON.stringify(facts, null, 1) + '\n');
   console.log(`bodies ice phial: ${version}, ${drawing}`);
 } finally {
   await browser.close();
