@@ -36,6 +36,10 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS });
 // teeth IS WIRED, T52: the contract builder names the word and its place on a lane's telling; the lords
 // builder writes it for Castellan Vane's Pike Wall alone") stands here the same way. RED FIRST, 5:31 AM MT,
 // with the row alone: 1 failed of 7 ("the kind teeth: expected [] to have a length of 1").
+// `patch.cross` (the contract builder's mail of Dec 6, 2026, 7:43 AM MT: the word behind `fuse` in
+// DANGER_MARK_KINDS on agent/contract-t52 2d41bd8e, for round T52; the lead's ruling of 7:41 AM MT as he
+// mailed it: the Hex-Cross Root Glyph's own word, of the patch's family) stands here the same way.
+// RED FIRST, with the row alone.
 const KINDS: Record<MarkKind, true> & Record<string, true> = {
   none: true, cone: true, lane: true, ring: true, boltLine: true, fissure: true, clamp: true, stampede: true,
   spark: true, aura: true, spot: true, bracket: true,
@@ -43,6 +47,7 @@ const KINDS: Record<MarkKind, true> & Record<string, true> = {
   chevrons: true,
   sweep: true, 'sweep.against': true,
   teeth: true,
+  'patch.cross': true,
 };
 /** The neutral families: no footprint of the data's attack cards words them; the looks answer for them. */
 const neutralWord = (k: string): boolean => (NEUTRAL_WORDS as readonly string[]).includes(k);
