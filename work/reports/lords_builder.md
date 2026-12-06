@@ -3,6 +3,45 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 57, THE T52 CUT: LORD 54, 55 and 56 as one head over main fe55e8f6 and the contract's 62420992
+
+Written 8:23 AM MT, Dec 6 (clock read). The lead's mail of 7:49 AM MT (the cut of T52 at 8:45 AM MT; one mail
+headed "T52 CUT"); his mail of 7:39 AM MT (T51 on main fe55e8f662cc799016622cd89effe24964f967b4); the
+contract builder's mail of 7:58 AM MT ("Build over this sha": agent/contract-t52
+62420992ce1b7cccd53c4ffcb503878b03b1719c).
+
+- THE MERGES, neither rebased, the trailer once on each: f90997ea0b859da2005c2b67acbf95892562946d = LORD 56
+  68d496c6 + main fe55e8f6 (no conflict; no file of my folders touched by main; src/data/MANIFEST.json comes
+  from main, equal to main's). 2f2c7799ebaed86f7f9aa611cf7cdb4220d86274 = f90997ea + the contract's 62420992
+  (no conflict; no file of my folders touched).
+- WHAT THE HEAD HOLDS OF MINE: LORD 54 (src/sim/boss/lords/cards.ts: V1 and V5 print the swept cone's mark);
+  LORD 55 (src/sim/boss/lords/vane.ts: the Pike Wall's two rows say 'teeth'); LORD 56 (the close rider,
+  tests only). The files of my own commits: src/sim/boss/lords/cards.ts, vane.ts;
+  tests/sim/boss/lords/sweep-mark.test.ts, teeth-word.test.ts, lane-marks.test.ts, close-ride.ts,
+  close-ride.test.ts; this report. Nothing outside my folders by my own hand; the merges carry main and the
+  contract builder's files.
+- MEASURED on f90997ea (main merged), each alone: tsc --noEmit exit 0; my quick list (tests/sim/boss/lords,
+  tests/sim/enemies/ridges, shards, sand-ridges), 7:49 to 7:52 AM MT: 89 files, 1371 passed, 0 failed, 11
+  skipped, 135.42 s; npm run build exit 0, dist 3785 files, 145592220 bytes; the four whole rides, 7:52 to
+  8:05 AM MT: 63 passed, 0 failed, 14 skipped, 785.14 s, 84 lines, 84 of 84 equal to the lines of T51's
+  third head ebe45feb (35 of 84 differ from LORD 55's on the old main: main moved them, as on T51's heads).
+- MEASURED on 2f2c7799 (the contract's head merged too), each alone: tsc --noEmit exit 0; my quick list, 8:06
+  to 8:08 AM MT: 89 files, 1371 passed, 0 failed, 11 skipped, 134.56 s; npm run build exit 0, dist 3785
+  files, 145592284 bytes; the four whole rides, 8:09 to 8:22 AM MT: 63 passed, 0 failed, 14 skipped, 778.72
+  s, 84 lines, 84 of 84 equal to f90997ea's; all four windows end 'clear', faults none on 8 of 8 lines.
+- NOT RUN on either merged sha: the whole npm test; the readers of a mark (tests/sim/contract,
+  tests/sim/integration, tests/scenes/level, tests/world/marks, the three edge tests of tests/ui): last run
+  by me on c9da7a38 over the old main, green there.
+- DOES A RIDE'S HASH MOVE: the state moves. Every state that holds a V1 Gate Sweep or V5 Banner Reversal fan
+  of Castellan Vane holds Hazard.mark ('sweep' or 'sweep.against', the whole fan, from the tell's first
+  tick); every state that holds a Pike Wall row holds 'teeth' where it held 'stampede'. So a stored or judged
+  ride whose hash reads the hazards through LA1.10's fight moves. UNKNOWN which stored or judged files
+  reach that fight: the riders builder and the capture builder were told at 6:02 AM MT and own that list.
+  MEASURED: my own ride lines hold no hash and are equal.
+- KNOWN, not cured here: with a rider who keeps far off, most slots of V1 fall back to the plain V2 by the
+  plan's own approach rule (LORD 54's probe, STATED); the close rider of LORD 56 is the ride that shows the
+  sweep.
+
 ## LORD 56, FOR T52: the close rider, one ride of Castellan Vane inside the reach of his swept fans
 
 Written 6:29 AM MT, Dec 6 (clock read). Over LORD 55 62913c4eb8e43f9572c3c6d6cdbd6f34d26231c0; the code is
