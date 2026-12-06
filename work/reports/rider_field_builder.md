@@ -2,6 +2,81 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 6, 2026, 11:43 AM MT: 042 FOR T53 OVER THE LANDED MAIN (T52), and O447's COST MEASURED (over the bar: stopped for the lead's ruling)
+
+Branch `agent/rider-field-042`: 9bc52b8e8340881c1e22a25a3220186ef09a9e0d is the merge of main
+7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (the landing of T52) into the hand-in 2639947f (a merge with the
+trailer; never rebased, never forced). The merge was clean. Against main the head differs by six files: the
+addendum's two (kit/addenda), src/sim/rider/index.ts, tests/sim/rider/start-safe.test.ts,
+tests/sim/field/loop.test.ts and this report. src/data is main's (MANIFEST not moved by me). My T52 cure
+(641f4f71) came in with main. This report is the one commit after 9bc52b8e; no code and no test in it.
+
+MEASURED on 9bc52b8e (11:18:02 to 11:41:35 AM, niced, alone):
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field tests/sim/enemies/hazard-ended.test.ts
+  tests/sim/weapons/made_7e_grid.test.ts`: 92 files: 90 passed (every file of my two folders), 2 failed;
+  2,579 passed, 2 failed, 6 expected fail; 847 s. The two reds are the two of the hand-in, as they were:
+  hazard-ended.test.ts 1 failed of 10, made_7e_grid.test.ts 1 failed of 641. They are with their owners (the
+  lead's word of 11:16 AM: one step of steer before the ride is his default).
+- `npm run build`: exit 0.
+- THE LEAD'S QUESTION OF 11:16 AM, whether the four LA1.5 judged rides and the rides T52 made anew replay
+  equal with the switch on: THEY DO. `node tools/replay.mjs replays/*.json judged/*.json`, 11:33:11 to
+  11:41:35 AM: PASS, 14 of 14 replays equal at every checkpoint and at the end, exit 0: the four of replays/
+  and the six LA1.1 of judged/ (all ten made anew by T52: `git diff --name-status fe55e8f6 7e5612b0 --
+  replays judged` says M for each) and the four LA1.5 of judged/ that T52 added.
+NOT RUN on the merged head: the whole `npm test` (the whole run of this morning was on 1135fc4c, before the
+merge; a whole run on the merged head is begun after this mail, alone, and its reds are mailed if it shows
+any beyond the two named and the clone's own); `npm run bots`; the play proof; the real page.
+UNKNOWN: whether a test that T52 brought to another owner's folder rides a standing knight into a hit in a
+level's first 5.0 s (only the whole run says).
+
+O447, THE COST OF THE HALF-SIZE SQUARES (the lead's order of 8:02 AM): OVER THE BAR. Not built; stopped for
+the ruling.
+- THE BAR: a twentieth of a step. 1,000 / sim_step_hz = 16.667 ms; a twentieth 0.833 ms.
+- THE MEASURE (a hand's bench, not committed and held by no test, for a time is this machine's: so the
+  figures are MEASURED here and STATED to any other machine). Whole rides of level 6 in the real loop, every
+  module the real one, the all-upgrades rider steered by the riders' own mind, seed 1 (the machinery of
+  tests/sim/rider/way-out-door-rides.test.ts). Every asking a hand of the game makes is timed as built and
+  with the half-size squares (the probe's step halved, as tests/sim/rider/way-out-door.ts, halfSquares),
+  three times each in turn; the hand gets the answer as built. Run 11:10:56 to 11:17:08 AM, not niced, alone,
+  on the code of 2639947f with a knob in my working copy (thrown away after). LA1.6, LA2.6, LA3.6 and
+  LA4.6, each cleared; 543 + 674 + 690 + 642 = 2,549 askings; the most bodies on the field 152, 130, 143,
+  146; at most 3 askings in one step. The run of the other lands was stopped by me for the landing's merge.
+- THE FIGURES, thousandths of a second an asking, the least of the three timings of each asking (the
+  asking's own cost, the machine's pauses left out), by level:
+  as built: median 0.030, 0.039, 0.042, 0.036; the worst 0.310, 0.719, 0.261, 0.846.
+  half-size: median 0.058, 0.076, 0.088, 0.058; the worst 0.711, 1.056, 0.579, 2.631.
+  THE WORST OF ALL 2,549 ASKINGS, HALF-SIZE: 2.631 ms (LA4.6), three times the bar; as built 0.846 ms, which
+  is at the bar itself. With the machine's pauses left in (the worst of the three timings) the worst is 3.795
+  ms half-size and 12.030 ms as built (one pause).
+  The worst sum of the askings of one step is the worst asking in each of the four rides.
+- WHAT THE HALF-SIZE SQUARES WOULD BUY (MEASURED by a second bench of the same working copy, the made doors
+  of tests/sim/rider/way-out-door.ts, 33 places a row): open doors missed 99 of 1,584 for 244 as built; the
+  plan's own width (way_out_clear_L) missed 2 of 396 for 88 as built. So NEITHER of the two wanted tests
+  (the `it.fails` of tests/sim/rider/way-out-door.test.ts) turns green by them: a door 1/8 of a step wider
+  than his padded body is still missed at 97 places, and the plan's width at 2 (the mount at its cap, a
+  step 0.48 L). No shut door is found by any size (the limit still errs one way only).
+  Other sizes, the same bench: a third of the step: open doors missed 15 of 1,584, the plan's width 0 of
+  396; cost on the four rides median 0.094 to 0.150 ms, the worst 4.529 ms. Half the step and squares a
+  quarter: 59 and 0; the worst 4.839 ms. The plan's step kept and the squares alone made smaller (a half, a
+  third, a quarter): 169, 130, 118 and 41, 17, 16: far less gained.
+- ON THE FOUR RIDES NO ASKING IS ANSWERED NONE, by any size (0 of 2,549): the half-size squares buy nothing
+  there and cost twice the time.
+- A WORD ON THE PLAN: every smaller square rides a step shorter than ENEMIES-behaviours.md l.39 names
+  ("Use `route_probe_step_s` 0.10 s"): it is a reading of the plan's number that the lead must own.
+- THE CHOICES, for the lead's ruling:
+  (a) leave it as built: O447's limit stays a measured limit, the two `it.fails` stand. No cost.
+  (b) the half-size squares everywhere: over the bar (2.631 ms the worst), and both wanted tests stay red.
+  (c) MY PICK: a second, closer look ONLY where the squares answer none (a third of the step): an asking
+      that finds a way costs what it costs today; only a none is asked again, and on the four rides there
+      was none at all. By the made doors it would find the plan's width at every place (396 of 396) and
+      miss 15 of 1,584 of the narrower open doors (all of them 1/8 of a step, 0.05 L, wider than his padded
+      body). The second wanted test turns green; the first ("every door wider than his padded body") no
+      square of any size can hold, and I would turn it to the plan's own width with the lead's yes (it is my
+      own test). UNKNOWN and to be measured red first if (c) is taken: the cost of a none (a pen floods the
+      whole reach, and a hand that is delayed asks again).
+  Until the ruling: (a) stands, nothing of O447 is built, and O931 is next.
+
 ## Dec 6, 2026, 11:07 AM MT: ADDENDUM 042 HAND-IN FOR T53: no hurt at a level's start before the knight first steers
 
 Branch `agent/rider-field-042`, made from main fe55e8f662cc799016622cd89effe24964f967b4 (the landing of T51), the
