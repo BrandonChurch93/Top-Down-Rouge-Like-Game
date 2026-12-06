@@ -2,6 +2,31 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## The elites of land 3 looked at in the four windows (Dec 6, 2026, 3:00 AM MT), branch agent/elites, code rev 0b587f56db849bbb74a55cab951ceddb88243ab9
+
+The same row, the same way as land 2 below. No code and no test changed. The sheet lies under out/work/elites-lands/la3/ on my machine (untracked): elites-la3-sheet.jpg (1.8 MB, 11 rows, four windows across).
+
+HOW (head 4aaf6b36 with this file over it, the trial's data, field_zoom_start 0.75):
+- Own rides of LA3.1 (Bile-Belly Troll, slot 0) and LA3.2 (Coven Mire-Witch, slot 0) in the four windows; bot `none`, rider kept alive, seed 20261202. MEASURED: 8 rides, each ends `clear`, none thrown. ONE RIDE DIED THE FIRST TIME (LA3.1 ipad: no line written, no error, when eight rides ran at once on 8 GB); run again alone it ended clear. I call it my machine's memory, UNKNOWN beyond that; rides now go four at a time.
+- Stills: MEASURED 44 asked, 44 files written, no FAIL line.
+- NOT RUN: npm test, the folder's tests, tsc, build. The start of 1.00 was not ridden for this land.
+
+THE VIEW AT THE CARDS (STATED): 0.778 to 0.80 at the first cards (steps 5585 to 6094); 1.00 by the second elite of LA3.2 (step 24532).
+
+SEEN, in all four windows unless said:
+- Rim, pennant and bar as on lands 1 and 2.
+- Acid Stampede: the lane as a rose box, deeper when live; the acid pools as crimson striped discs with a pale draining line, rose in their tell, drawn under bodies and whole round the Troll where he lays one under himself.
+- Belly Belch: a wide crimson band round him with a clear middle, in tell and live.
+- Drowned Toll: the broken ring of the aura and two or three broken spots by her raft; the drowned rise at the strike.
+- Mire Grasp: two crimson discs that fill from the middle, laid ahead of the rider the way his picture faces (the cure of ELITES 41 is on this head).
+- The iPad still at step 6506 shows the level-up panel over the field: the ride's own level-up, no fault.
+
+FAULTS AND READINGS BY OWNER
+- MINE, no fault of a rule seen. STATED: of 171 tells of the three cards that hurt (Acid Stampede 72, Belly Belch 23, Mire Grasp 76), 0 begin with her or his middle off the window or the top of the body under the strip. Of 57 tells of Drowned Toll (hurts nothing): middle under the strip 4 (wide 2, sideways 2), none off the window; the lead's word of 2:39 AM holds it.
+- MINE, a reading, then probed (3:02 AM): the first Drowned Toll rallied no body in any of the four windows, the second one body in three of them (STATED, the places my probe wrote). A second probe of the wide ride of LA3.2 (scratch, committed nowhere; it ran beside land 4's rides) wrote, at each of her first 8 Tolls going live, every body inside the aura by body, gait of the roster, born of another or not, linked or not. STATED: bodies inside 4, 30, 35, 45, 46, 47, 49, 19; of them Mire Trolls (gait Slow) 2, 27, 32, 42, 39, 39, 39, 14; Bog Drowned that are her own children 2, 3, 3, 3, 5, 6, 4, 2; Marsh Leeches (gait Run) 0, 0, 0, 0, 0, 2, 5, 3; Bog Drowned of the level itself (gait Walk, born of no other) 0, 0, 0, 0, 2, 0, 1, 0, and each of those three was linked. No body that walks, is a regular and came of no other stood unlinked inside the aura at any of the 8. So the rule does what its lines say: the card tolls when "at least one unlinked mire regular is inside 3.00 L" (ENEMIES-elites.md l.206, any gait) and links "walking regulars" (l.206, l.209; gait Walk, cards.ts `WALKERS`), not "children" (l.42). WHAT A PLAYER MEETS ON LA3.2: the bell tolls and the aura stands about a crowd of Mire Trolls, and most times no pennant comes up, since a Mire Troll's gait is Slow. A reading of the plan for the lead, my pick: it stands as the plan words it; no rule changed.
+- THE MARKS' PAINTER, a reading for his look list: the aura of Drowned Toll is the same off-white broken ring as the Wolf's howl ring; the card says "broken bone-green aura circle" (l.207), the Wolf's "warm-ivory" (l.120).
+- Nothing new for the scene or the screens.
+
 ## The elites of land 2 looked at in the four windows (Dec 6, 2026, 2:38 AM MT), branch agent/elites, code rev 0b587f56db849bbb74a55cab951ceddb88243ab9
 
 The row I named at 2:12 AM MT: lands 2 to 6 the way land 1 was. No code and no test changed; nothing committed but this file. The sheet and the stills lie under out/work/elites-lands/la2/ on my machine (untracked): elites-la2-sheet.jpg (2.3 MB, 16 rows, four windows across) and la2-patch-crops.png.
