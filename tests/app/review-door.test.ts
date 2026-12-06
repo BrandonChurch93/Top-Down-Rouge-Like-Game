@@ -11,10 +11,12 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { BACK, createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { Focus } from '../../src/app/inputs/intents';
-import { REVIEW_LINE, REVIEW_LINE_STAND_IN, REVIEW_MAIN, REVIEW_NAME, reviewDoor } from '../../src/app/review-door';
+import { REVIEW_LINE, REVIEW_LINE_STAND_IN, REVIEW_MAIN, REVIEW_NAME, reviewDoor, zoomControl } from '../../src/app/review-door';
+import type { ReviewDoor } from '../../src/app/review-door';
 import { ROADS } from '../../src/app/roads';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
+import { buildData, fieldZoomChoices } from '../../src/sim/contract/index';
 import { firstRideStart } from '../../src/sim/index';
 import { emptyKept, levelName } from '../../src/ui/binders/g2/account';
 import * as land from '../../src/ui/binders/land_view';
@@ -163,11 +165,12 @@ describe('the review door: (2) the word given, Level Select lets every level of 
 });
 
 describe('the review door: (3) the word given, nothing of the save differs from a fresh save\'s', () => {
-  async function page(review: boolean): Promise<{ saves: Saves; core: Core; map: Map<string, string> }> {
+  async function page(review: boolean): Promise<{ saves: Saves; core: Core; map: Map<string, string>; door: ReviewDoor | null }> {
     const store = new Map<string, string>();
     const saves = createSaves({ door: memoryDoor(store) });
     await saves.open();
-    return { saves, map: store, core: createCore({ window: windowOf('wide'), seed: SEED, saves, ...(review ? { review: reviewDoor() } : {}) }) };
+    const door = review ? reviewDoor() : null;
+    return { saves, map: store, door, core: createCore({ window: windowOf('wide'), seed: SEED, saves, ...(door === null ? {} : { review: door }) }) };
   }
   /** Every byte the store holds, when all that was asked of it is written. */
   async function bytes(saves: Saves, store: Map<string, string>): Promise<string> {
@@ -193,14 +196,42 @@ describe('the review door: (3) the word given, nothing of the save differs from 
     }
   }, RIDES_LOOP_MS);
 
-  it('the first press of RIDE rides level 1 as without the word: the same start, the same state, the same bytes kept', async () => {
+  // Addendum 034 (kit/addenda/034-the-review-copy-opens-closer.md), rules 1 and 2: the copy opens with a row of
+  // the field's view chosen, so its first ride's START carries that row and nothing else of it differs; with that
+  // row let go the ride is the plain game's whole, as addendum 032's rule 4 had it for none chosen.
+  it('the first press of RIDE, the row the copy opened at let go, rides level 1 as without the word: the same start, the same state, the same bytes kept', async () => {
     const [plain, review] = [await page(false), await page(true)];
+    const opened = review.door!.fieldZoom();
+    if (opened !== null) {
+      expect(review.core.act(zoomControl(fieldZoomChoices(buildData()).indexOf(opened)))).toBe('screen');
+      expect(review.door!.fieldZoom()).toBeNull();
+    }
     expect(plain.core.act(title.RIDE)).toBe('screen');
     expect(review.core.act(title.RIDE)).toBe('screen');
     expect(String(review.core.state()!.meta.start.level)).toBe(String(firstRideStart().level));
     expect(JSON.stringify(review.core.state())).toBe(JSON.stringify(plain.core.state()));
     expect(review.core.screen()).toEqual(plain.core.screen());
     expect(await bytes(review.saves, review.map)).toBe(await bytes(plain.saves, plain.map));
+  }, RIDES_LOOP_MS);
+
+  it('the first press of RIDE with no row pressed rides level 1 with the plain start and the row the copy opened at, nothing else; the same screen; every entry the store keeps is byte for byte the plain page\'s but the ride kept', async () => {
+    const [plain, review] = [await page(false), await page(true)];
+    const opened = review.door!.fieldZoom();
+    expect(plain.core.act(title.RIDE)).toBe('screen');
+    expect(review.core.act(title.RIDE)).toBe('screen');
+    const [was, is] = [plain.core.state()!.meta.start, review.core.state()!.meta.start];
+    expect(String(is.level)).toBe(String(firstRideStart().level));
+    expect(JSON.stringify(is)).toBe(JSON.stringify(opened === null ? was : { ...was, fieldZoomStart: opened }));
+    expect(review.core.screen()).toEqual(plain.core.screen());
+    await bytes(plain.saves, plain.map);
+    await bytes(review.saves, review.map);
+    // The two pages keep the same entries by name, and every one is the plain page's to the byte but ONE: the
+    // ride kept, which is the ride's own (it holds the start, and the start carries the row).
+    expect([...review.map.keys()].sort()).toEqual([...plain.map.keys()].sort());
+    const differ = [...plain.map.keys()].filter((name) => review.map.get(name) !== plain.map.get(name));
+    expect(differ.length).toBe(opened === null ? 0 : 1);
+    for (const name of differ) expect(plain.map.get(name)!.includes(String(was.level)), name).toBe(true);
+    expect(plain.map.size).toBeGreaterThan(differ.length);
   }, RIDES_LOOP_MS);
 });
 

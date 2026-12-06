@@ -10,7 +10,7 @@ import type { Enemy, Fixture } from '../../../src/sim/contract/index';
 import { DEG, facingAngle, LEFT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { planWord, planWords } from '../../../src/sim/weapons/plan_words';
-import { checkRows, checkTolerance, crowdReads, rideStraight, rowSetting, run, settled, still, testEnemies, weaponFixture } from './helper';
+import { checkRows, checkTolerance, crowdReads, forward, rideStraight, rowSetting, run, settled, still, testEnemies, weaponFixture } from './helper';
 import type { CheckRow, Landed, WeaponFixture } from './helper';
 
 const ID = 'iron_snares';
@@ -37,7 +37,7 @@ const bleedTick = (r: CheckRow, hits: number) =>
   (hits * settingNumber('status_bleed_dps_share') * damage(r) * settingNumber('status_dot_tick_s')) / cooldown(r);
 
 /** The place of snare `i` of a base row's drop, as an offset from the knight at the drop. */
-const behind = (fx: Fixture, i: number) => -(first + i * gap) * fx.state.rider.facing;
+const behind = (fx: Fixture, i: number) => -(first + i * gap) * forward(fx).x;
 
 /** The place of jaw `i` of the Maw's drop, as an offset from the knight. */
 function jaw(fx: Fixture, i: number, ring = planWord('w_snares_ring_L_evolved')): { x: number; y: number } {
@@ -55,7 +55,7 @@ function followed(r: CheckRow, n: number): number {
   const speed = fx.state.build.derived.mountSpeed;
   const back = first + (count(r) - 1) * gap + trigger + speed * (settingNumber('w_snares_windup_s') + planWord('w_snares_armed_after_s')) * (1 + 1);
   expect(back / speed).toBeLessThan(settingNumber('w_snares_armed_s'));
-  for (let i = 0; i < n; i++) still(fx, -back * fx.state.rider.facing, 0);
+  for (let i = 0; i < n; i++) still(fx, -back * forward(fx).x, 0);
   return settled(fx, cooldown(r), rideStraight);
 }
 

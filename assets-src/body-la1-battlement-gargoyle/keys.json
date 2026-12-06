@@ -1,0 +1,186 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right), and how each is set on the keys' one canvas. 'cal' is the pose asked as an unchanged copy of the reference without the block (original/t2_ref.png, itself the pose of EN5-1); it sets the sheet's scale and is no key; `calAt` names the scale figure of a sheet whose scale figure is a key too (the hover's first state is the reference's own pose). reference.lengthPx: the width of EN5-1 on the approved sheet, wing tip to beak, measured by cut-keys.py on passed-in/EN5-1-crop-alpha.png (the cut fails if it parts from it). The canvas and its foot point are the keys' own layout. NO KEY HOLDS THE BLOCK: it is one picture laid by the painter (grip.py, grip.json). `calBy` names a sheet whose scale figure is measured by its horn and not by its width (its wing was painted drawn in); `keyBy` a key painted larger than its sheet, brought to its sheet's scale by its horn (cut-keys.py `horn`). `carried`: the keys the block is laid under in the claws (a key's whole name, or a set's name and '-'): every flying key from the tear to the release (the lead's working pick of Dec 5, 2026, 2:32 PM MT). NOT IN THE DIVE (the lead's ruling of Dec 5, 2026, 4:09 PM MT: \"NO BLOCK IN THE TWO DIVE KEYS (swoop-strike-1, swoop-strike-2): YES. With the block before the talons the dive reads as a ram with the block, and the plans word is talons forward\"): the two keys of the dive carry none; that the block is gone for the dive and stands behind him at the perch is a lapse the lead takes, a row of the Phase 3 look list. Its grip point is found by grip.py (the claw tips of the hind foot that hangs lowest), but where the lowest paint is the tail's barb or the feet are not the lowest paint: there `gripAt` is A MARK, the point between the hind talons' tips read by eye off the key at 100 percent on a 50 px grid of the keys' canvas (a mark of a picture, as a head's pivot is; no size of the game). `levels`: the takes that came back paler than the others; cut-keys.py `level` moves their keys along one curve of lightness a group, measured on the bare stone and the horn against the other takes' keys, and keys/index.json says each key's curve and means. `stoodBy`: the keys on the ground, where the block stands on the ground behind his hind feet: the canvas column between his hind feet, a mark read the same way.",
+ "reference": {
+  "key": "EN5-1",
+  "lengthPx": 632,
+  "take": "t2_ref.png"
+ },
+ "canvas": {
+  "width": 1536,
+  "height": 1152,
+  "footX": 768,
+  "footY": 1000
+ },
+ "sheets": {
+  "t5_hover.png": [
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4"
+  ],
+  "t6_rest.png": [
+   "cal",
+   "rest-1",
+   "rest-2",
+   "entry-1",
+   "entry-2"
+  ],
+  "t7_open.png": [
+   "cal",
+   "unused",
+   "unused",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3"
+  ],
+  "t8_death.png": [
+   "cal",
+   "death-1",
+   "death-2",
+   "death-3",
+   "death-4"
+  ],
+  "t9_swoop.png": [
+   "cal",
+   "swoop-tell-1",
+   "swoop-tell-2",
+   "swoop-strike-1",
+   "swoop-strike-2"
+  ],
+  "t10_call.png": [
+   "cal",
+   "call-tell-1",
+   "call-tell-2",
+   "call-tell-3",
+   "call-strike-1"
+  ],
+  "t11_ground.png": [
+   "cal",
+   "perch-1",
+   "perch-2",
+   "perch-3",
+   "call-recovery-1",
+   "call-recovery-2",
+   "call-recovery-3"
+  ],
+  "t12_drop.png": [
+   "cal",
+   "open-1",
+   "open-2",
+   "drop-tell-1",
+   "drop-strike-1",
+   "drop-recovery-1",
+   "drop-recovery-2"
+  ],
+  "t13_crash.png": [
+   "cal",
+   "crash-1",
+   "crash-2",
+   "crash-3",
+   "crash-4"
+  ]
+ },
+ "calAt": {
+  "t5_hover.png": 0
+ },
+ "set": {
+  "move-1": "hang",
+  "move-2": "hang",
+  "move-3": "hang",
+  "move-4": "hang",
+  "rest-1": "hang",
+  "rest-2": "hang",
+  "entry-1": "air",
+  "entry-2": "air",
+  "flinch-1": "air",
+  "flinch-2": "air",
+  "flinch-3": "air",
+  "death-1": "air",
+  "death-2": "ground",
+  "death-3": "ground",
+  "death-4": "ground",
+  "swoop-tell-1": "air",
+  "swoop-tell-2": "air",
+  "swoop-strike-1": "air",
+  "swoop-strike-2": "air",
+  "call-tell-1": "ground",
+  "call-tell-2": "ground",
+  "call-tell-3": "ground",
+  "call-strike-1": "ground",
+  "perch-1": "ground",
+  "perch-2": "ground",
+  "perch-3": "ground",
+  "call-recovery-1": "ground",
+  "call-recovery-2": "ground",
+  "call-recovery-3": "air",
+  "open-1": "ground",
+  "open-2": "ground",
+  "drop-tell-1": "air",
+  "drop-strike-1": "air",
+  "drop-recovery-1": "air",
+  "drop-recovery-2": "air",
+  "crash-1": "air",
+  "crash-2": "ground",
+  "crash-3": "ground",
+  "crash-4": "ground"
+ },
+ "calBy": {
+  "t11_ground.png": "horn"
+ },
+ "keyBy": {
+  "entry-1": "horn"
+ },
+ "carried": [
+  "move-",
+  "rest-",
+  "entry-",
+  "flinch-",
+  "death-1",
+  "swoop-tell-",
+  "call-recovery-3",
+  "drop-tell-1",
+  "drop-recovery-2"
+ ],
+ "gripAt": {
+  "flinch-2": [
+   965,
+   792
+  ],
+  "swoop-tell-1": [
+   775,
+   925
+  ],
+  "swoop-tell-2": [
+   640,
+   860
+  ],
+  "drop-recovery-2": [
+   868,
+   855
+  ],
+  "call-recovery-3": [
+   632,
+   872
+  ],
+  "death-1": [
+   700,
+   960
+  ]
+ },
+ "stoodKeys": [
+  "perch-1",
+  "perch-2",
+  "perch-3",
+  "call-tell-1",
+  "call-tell-2",
+  "call-tell-3",
+  "call-strike-1",
+  "call-recovery-1",
+  "call-recovery-2",
+  "open-1",
+  "open-2"
+ ],
+ "levels": [
+  "t12_drop.png"
+ ]
+}

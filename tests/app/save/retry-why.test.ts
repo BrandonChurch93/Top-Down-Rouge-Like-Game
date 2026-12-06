@@ -1,0 +1,179 @@
+// O1130: Retry save's answer says WHY it did not save, so the app can say the right thing under the banner
+// `Progress cannot be saved` (game-plan/GAME-PLAN-exact-rules.md l.131, H7: "... Retry save ... If shared
+// progress changed while blocked, do not overwrite it automatically; offer export of temporary progress or
+// return to the existing saved profile"). One clause, one test. The three answers:
+//   shut   the store still does not answer, or a write to it failed: the banner stays as it is.
+//   moved  the store answers and the profile in it is not the one this page last knew: nothing is written;
+//          the offers are H7's (the export of what memory holds, or the return to the stored profile).
+//   held   the profile is not this page's to write: another page holds the claim or has written it since
+//          (H6, l.129), this page's loop has stopped, or the store holds a record this build may not replace
+//          (H9, l.135). A Retry save has nothing to do here; the page's other notice speaks.
+// An answer that saved carries no reason.
+import { describe, expect, it, vi } from 'vitest';
+import { createSaves } from '../../../src/app/save/index';
+import type { WriterClaim } from '../../../src/app/save/index';
+import { faultyDoor, lastingStore } from './kit';
+import { LONG, browser, openPage, rules } from './web';
+
+// THE TIME LIMIT of every test of this file is LONG, a number of its own (the lead's rule 1 of Dec 4, 2026,
+// 1:22 AM MT; tests/app/save/web.ts): none stands on vitest's own.
+vi.setConfig({ testTimeout: LONG });
+
+const whole = (kept: Map<string, string>): string[] => [...kept.entries()].map(([k, v]) => `${k}=${v}`).sort();
+
+describe('O1130: Retry save says why it did not save (exact-rules H7, l.131)', () => {
+  it('shut: the store still takes no write; and the answer that saved carries no reason', async () => {
+    const store = lastingStore();
+    const door = faultyDoor(store.door());
+    const saves = createSaves({ door, rules });
+    await saves.open();
+    door.failWrites = true;
+    expect((await saves.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(false);
+    expect(saves.status()).toBe('cannotSave');
+    expect(await saves.retry()).toEqual({ saved: false, why: 'shut' });
+    door.failWrites = false;
+    expect(await saves.retry()).toEqual({ saved: true });
+  });
+
+  it('shut: a store that could not be read at launch and still cannot be read', async () => {
+    const store = lastingStore();
+    const door = faultyDoor(store.door());
+    door.failReads = true;
+    const saves = createSaves({ door, rules });
+    expect(await saves.open()).toMatchObject({ status: 'cannotSave', local: 'unreachable' });
+    expect(await saves.retry()).toEqual({ saved: false, why: 'shut' });
+  });
+
+  it('shut: a page among others whose store still takes no write asks for no claim', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const door = faultyDoor(store.door());
+    door.failWrites = true;
+    const b = await openPage(door, web.tab());
+    expect(b.saves.status()).toBe('cannotSave');
+    expect(await b.saves.retry()).toEqual({ saved: false, why: 'shut' });
+    expect(web.holder()).toBeNull();
+  });
+
+  it('moved: a store that could not be read at launch answers now and holds a profile this page never read', async () => {
+    const store = lastingStore();
+    const first = createSaves({ door: store.door(), rules });
+    await first.open();
+    await first.changeAccount((draft) => { draft.gold = 11; });
+    const door = faultyDoor(store.door());
+    door.failReads = true;
+    const saves = createSaves({ door, rules });
+    expect(await saves.open()).toMatchObject({ status: 'cannotSave', local: 'unreachable' });
+    await saves.changeAccount((draft) => { draft.gold = 1; });
+    door.failReads = false;
+    const stored = whole(store.kept);
+    expect(await saves.retry()).toEqual({ saved: false, why: 'moved' });
+    expect(whole(store.kept)).toEqual(stored);
+  });
+
+  it('moved: another page had the profile while this one was blocked, changed the wallet and is gone', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const first = await openPage(store.door(), web.tab());
+    expect((await first.saves.changeAccount((draft) => { draft.gold = 1; })).saved).toBe(true);
+    first.tab.end();
+    const door = faultyDoor(store.door());
+    door.failWrites = true;
+    const b = await openPage(door, web.tab());
+    expect(b.saves.status()).toBe('cannotSave');
+    expect((await b.saves.changeAccount((draft) => { draft.gold = 11; })).saved).toBe(false);
+    const c = await openPage(store.door(), web.tab());
+    expect((await c.saves.changeAccount((draft) => { draft.gold = 22; })).saved).toBe(true);
+    c.tab.end();
+    door.failWrites = false;
+    const stored = whole(store.kept);
+    expect(await b.saves.retry()).toEqual({ saved: false, why: 'moved' });
+    expect(whole(store.kept)).toEqual(stored);
+    expect(web.holder()).toBeNull();
+  });
+
+  it('held: the store answers again and another page holds the claim', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const doors = [faultyDoor(store.door()), faultyDoor(store.door())];
+    for (const door of doors) door.failWrites = true;
+    const b = await openPage(doors[0]!, web.tab());
+    const c = await openPage(doors[1]!, web.tab());
+    expect(b.saves.status()).toBe('cannotSave');
+    expect(c.saves.status()).toBe('cannotSave');
+    for (const door of doors) door.failWrites = false;
+    expect(await b.saves.retry()).toEqual({ saved: true });
+    const stored = whole(store.kept);
+    expect(await c.saves.retry()).toEqual({ saved: false, why: 'held' });
+    expect(c.saves.status()).toBe('cannotSave');
+    expect(whole(store.kept)).toEqual(stored);
+  });
+
+  it('held: the browser gives the claim and says at the taking that it is not this page\'s', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const door = faultyDoor(store.door());
+    door.failWrites = true;
+    const tab = web.tab();
+    const claim: WriterClaim = { ...tab.tabs.claim, holds: () => Promise.resolve(false) };
+    const c = await openPage(door, { ...tab, tabs: { ...tab.tabs, claim } });
+    expect(c.saves.status()).toBe('cannotSave');
+    door.failWrites = false;
+    const stored = whole(store.kept);
+    expect(await c.saves.retry()).toEqual({ saved: false, why: 'held' });
+    expect(whole(store.kept)).toEqual(stored);
+    expect(web.holder()).toBeNull();
+  });
+
+  it('held: a page that reads only, the profile being another page\'s', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const a = await openPage(store.door(), web.tab());
+    expect(a.saves.status()).toBe('saved');
+    const b = await openPage(store.door(), web.tab());
+    expect(b.saves.status()).toBe('elsewhere');
+    expect(await b.saves.retry()).toEqual({ saved: false, why: 'held' });
+  });
+
+  it('held: a page whose loop has stopped', async () => {
+    const store = lastingStore();
+    const saves = createSaves({ door: store.door(), rules });
+    await saves.open();
+    saves.halt();
+    expect(await saves.retry()).toEqual({ saved: false, why: 'held' });
+  });
+
+  it('held: the store holds a record this build may not read, which is not replaced (H9, l.135)', async () => {
+    const store = lastingStore();
+    const first = createSaves({ door: store.door(), rules });
+    await first.open();
+    await first.changeAccount((draft) => { draft.gold = 11; });
+    // Every record of the store is cut short: none reads whole.
+    for (const [key, text] of [...store.kept]) store.kept.set(key, text.slice(0, -2));
+    const stored = whole(store.kept);
+    const saves = createSaves({ door: store.door(), rules });
+    expect(await saves.open()).toMatchObject({ local: 'invalid' });
+    await saves.changeAccount((draft) => { draft.gold = 1; });
+    expect(await saves.retry()).toEqual({ saved: false, why: 'held' });
+    expect(whole(store.kept)).toEqual(stored);
+  });
+
+  it('held: a write of the retry finds the profile written by another page since', async () => {
+    const store = lastingStore();
+    const one = createSaves({ door: store.door(), rules });
+    await one.open();
+    await one.changeAccount((draft) => { draft.gold = 1; });
+    const door = faultyDoor(store.door());
+    const two = createSaves({ door, rules });
+    await two.open();
+    door.failWrites = true;
+    expect((await two.changeAccount((draft) => { draft.gold = 2; })).saved).toBe(false);
+    expect(two.status()).toBe('cannotSave');
+    await one.changeAccount((draft) => { draft.gold = 20; });
+    door.failWrites = false;
+    const stored = whole(store.kept);
+    expect(await two.retry()).toEqual({ saved: false, why: 'held' });
+    expect(two.status()).toBe('elsewhere');
+    expect(whole(store.kept)).toEqual(stored);
+  });
+});
