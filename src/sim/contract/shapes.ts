@@ -85,3 +85,25 @@ export function wholeOf(shape: HazardShape): AnyShape {
 export function shapeHits(state: State, ctx: Ctx, shape: WeaponShape): boolean {
   return ctx.modules.weapons.shapeHits?.(state, shape) ?? shape.phase === 'live';
 }
+
+/**
+ * T51, WeaponShape.show: true when a shape of `now` holds the key `show` with anything but true, says it
+ * is a show and a shot in flight at once, is a show listed again with a later `until` than `was` held for
+ * its id, or says the word where `was` did not for its id, or no longer says it where `was` did (the word
+ * is the shape's on every tick it is listed). False where no shape of either list holds the key: as
+ * before the word. `was` is the list of the tick before, empty where there was none; a show gone from the
+ * list does not stray. The bed asks it of every state of every ride. It reads the two lists and writes
+ * nothing.
+ */
+export function shapeShowStrays(was: readonly WeaponShape[], now: readonly WeaponShape[]): boolean {
+  for (const shape of now) {
+    const told = 'show' in shape;
+    if (told && (shape.show !== true || shape.flight === true)) return true;
+    const before = was.find((w) => w.id === shape.id);
+    if (before === undefined) continue;
+    if (told !== (before.show === true)) return true;
+    if (told && shape.until > before.until) return true;
+  }
+  return false;
+}
+

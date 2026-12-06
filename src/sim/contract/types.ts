@@ -532,6 +532,18 @@ export interface Build {
  *  - `from`, `until`: the tick it began and the last tick it is live.
  *  - `phase`: 'tell' before it can hit, 'armed' while it waits, 'live' while it hits.
  *  - `flight`: true on a shot in flight; absent on anything else.
+ *  - `show` (T51; the lead's rulings of Dec 6, 2026, 2:10 and 2:34 AM MT on the scene builder's finding):
+ *    true on a shape that is a SHOW, the picture of a thing that happened on its ticks (a burst, a thread,
+ *    a beam's flash); absent on a thing that STANDS in the world (a zone, an aura, a tell, a shot in
+ *    flight), which the rules may list again with a later `until`. A show is never listed again with a
+ *    later `until`; it says the word on every tick it is listed; it is no `flight`. Why the word: while the
+ *    world stands (a hand, a pause, a chest) the scene runs a short show out on its own clock, and a show
+ *    of ONE step (`from` and `until` both the tick it was made) could not be told from a standing thing's
+ *    first step by its ticks alone, so it hung through the stand. Absent on every shape reads as before the
+ *    word: the scene tells a show by its ticks. The weapons fill it; no rule reads it. The guard is
+ *    shapeShowStrays of shapes.ts, which the bed asks of every state of every ride. The word is hashed
+ *    with its shape (hash.ts, rule 9: no word of the state is left out of the hash for a look's sake), so
+ *    the rev that fills it moves the end hash of every ride that lays such a shape.
  *  - `shape`: the shapes a hazard carries and the box (AnyShape); every angle in radians, a sector's `dir`
  *    and `halfAngle` as there, a sweep running from dir - halfAngle to dir + halfAngle.
  * PICK (work/CONTRACT-3-ASKS.md, section 4, "One habit for a box and a capsule in Shape, SolidShape and
@@ -549,6 +561,7 @@ export interface WeaponShape {
   until: Tick;
   phase: 'tell' | 'armed' | 'live';
   flight?: true;
+  show?: true;
   shape: AnyShape;
 }
 
@@ -1219,6 +1232,15 @@ export interface Hazard {
    * T49 (the same): the length of the way behind a travelling shot, in L, from its mouth along the path it
    * flew (not the straight line, where it turns): nought at the release, and its maker adds each tick's step
    * on the tick it lays the shot again. Never under nought (shotStrays of state.ts). Absent as `mouth` is.
+   * T51 (the second boss roles' builder's question of Dec 6, 2026, 1:36 AM MT, which end): a shot is laid
+   * each tick as the piece of its line flown in that tick, and `flown` is the way from the mouth to the
+   * first end of the piece laid on that tick (the place of `prev`), not to the shot's place now. So it is
+   * nought on the tick of the release, whose piece runs from the mouth; on the last tick it is the line's
+   * length less the last step; and the mouth and `flown` along the path are the piece's first end on every
+   * tick. It is the count the scene kept in the word's place (src/scenes/level/shot-flights.ts), which adds
+   * the share of the tick's piece for the head in a picture.
+   * Who owes the two words: a travelling shot alone, a hazard laid live and once as such a piece. A mark on
+   * the ground with a clock (a thrown or a rolling keg) owes neither.
    */
   flown?: number;
   /**
