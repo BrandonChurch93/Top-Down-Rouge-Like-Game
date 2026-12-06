@@ -1605,6 +1605,16 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
 
+## KIT 64: three card frames short, the two cuts of the trim check, `words_tall`, the carry row of the elements' marks; nothing generated, no take, no model
+
+- No picture was generated; no call of a picture tool was made. Every picture of this rev is the kit's own, made of its original by script.
+- The short runs: `pipeline/art/ui_kit.trim.mjs` (its SHORT list: the four card frames, a run of 64 px) writes the plan, `python3 assets-src/ui-kit/trim/make.py` makes the pictures (card.frame.gold 126x124, card.frame.evolved 410x382, card.frame.dark 99x98), `node pipeline/art/ui_kit.mjs` ships them, `node pipeline/art/ui_kit.base_table.mjs` writes the base's table. One picture a commit, its pack a commit of its own. The sheets: `python3 assets-src/ui-kit/proof_short.py` (short beside whole in the four windows; `--count` prints the px that differ by more than 64 levels and those on a word, a picture or a pip).
+- panel.frame was tried at a middle of 256 and of 512 px for two sheets and taken back each time: it ships whole.
+- The two cuts on the landed main of T51: the same four commands; chest.front.open 816x674, section.strip.iron 1896x198, the strip's face read again by `python3 assets-src/ui-kit/faces/make.py`.
+- `words_tall` and the carry rows are words of pipeline/art/ui_kit.mjs (WORDS_TALL, LAID_BY_CODE): `node pipeline/art/ui_kit.mjs --take` writes kit.json, `node pipeline/art/ui_kit.mjs` the register.
+- The Escaping sheet: `python3 assets-src/ui-kit/proof_escape.py lay`, `line`, then `sheet <main's sha>`: stills of the game's own painter (tests/world/kit/stills.mjs, `--lay` a trial of the carried layout written under out/work/, never into src/ui/layouts), the strip cut out of each, and the script's count that the two states differ before it writes.
+- The reds' outputs, each written before its cure: assets-src/ui-kit/red/.
+
 ## KIT 62: card.frame.default SHIPPED WITH A SHORT RUN; nothing generated, no take, no model: the kit's own picture made of its original by the trim's make
 
 - THE ORDER: the lead, Dec 6, 2026, 5:18 AM MT (the megabytes; pipeline/art/ui_kit.trim.mjs `SHORT` holds its words). NOT APPROVED: a working picture, and it rides only with the lead's yes.
