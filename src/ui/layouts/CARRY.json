@@ -142,5 +142,13 @@
     "teach_captions": {
       "teach_first_chest_reveal": "on the upright phone it draws two items longer than their files (tests/world/sheets/items.test.ts: greatsword and longbow 447.0 px from files of 432 px), and the flow answers no lesson over the chest yet (src/ui/flow.ts, lessonStands, OWED)"
     }
+  },
+  "_fills_note": "Values the carry lays in its copies, by screen and moment (src/ui/carry-layouts.mjs, `filled`): the blank of the words of a text key that the planning's file gives no value for, because the data's words gained the blank after the moment was composed. `is` names how the value is read from the same file and the data; nothing else of the copy differs from its source, and MANIFEST.json names each such copy `filled`. The day the planning's file gives the value the line is taken out and the screen carried again.",
+  "fills": {
+    "land_view": {
+      "level_locked": [
+        { "text_key": "menu.land.level_lock", "blank": "level", "is": "level_before", "of": { "text_key": "menu.land.level", "blank": "level" }, "land": { "text_key": "menu.map.land_name", "blank": "land_caps" } }
+      ]
+    }
   }
 }
