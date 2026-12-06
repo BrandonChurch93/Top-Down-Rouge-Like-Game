@@ -74,6 +74,98 @@ export function encoderWords(from, fps, file) {
 }
 
 /**
+ * The time a clip holds a Level Up hand. The rider of a judged ride picks at once: in the clip of land-1 his
+ * hand stood 21 pictures of 1,200 (0.35 s; the capture report of Dec 6, 2026, 1:56 PM MT), and no eye reads a
+ * hand in that. The time is the ruling's, a property of the recorder and no number of the game: nothing of the
+ * ride moves by it, the replay is played as it is.
+ * PICK (the ruling names the hand and the time, not what becomes of the clip's length): the stretch of the ride
+ * a clip shows stays the config's (`second`, `lengthSeconds`), and the held pictures are ADDED, so a clip with
+ * a hand held plays longer than its stretch by them; so no rule of the judged list that reckons with the
+ * clip's stretch moves (tools/lib/judged-find.mjs). To undo: give writeClip the ride's count again.
+ * PICK (the ruling says "a hand"): the Level Up hand alone, as the page names it (ClockNow.handNo,
+ * src/capture/game-interface.ts); a chest's screens are not held.
+ */
+export const HAND_HELD = {
+  seconds: 2.5,
+  said: 'the lead\'s ruling of Dec 6, 2026, 2:14 PM MT ("the recorder holds a hand a named time, 2.5 s, said in the caption of the clip; a clip shows the read of a player, not of the bot")',
+};
+
+/** The pictures a held hand stands in a clip of `fps` pictures a second. */
+export function heldCount(fps) {
+  if (!(fps > 0)) throw new Error(`A clip's picture rate is above 0, got ${fps}.`);
+  return Math.max(1, Math.round(HAND_HELD.seconds * fps));
+}
+
+/**
+ * The pictures of a clip with its hands held. `look(j)` draws the j-th picture of the ride's stretch and
+ * gives { png, hand, step }: the picture's bytes, the name of the hand that stands open on it (null for
+ * none) and the ride's step. `picture(k)` gives the clip's k-th picture, and null after its last: the ride's
+ * pictures in their order, each drawn once, and where a hand stood fewer than `hold` pictures before it
+ * closed (or before another opened, or before the stretch ended) its last picture again until it has stood
+ * `hold`. `held` lists each hand held: { hand, step, stood, added }.
+ * @param {{ count: number, hold: number, look: (j: number) => Promise<{ png: Buffer, hand: string | null, step: number }> }} ask
+ */
+export function heldSource(ask) {
+  const { count, hold, look } = ask;
+  if (!Number.isInteger(count) || count < 1) throw new Error(`the count of a clip's pictures is a whole number above 0, got ${count}`);
+  if (!Number.isInteger(hold) || hold < 1) throw new Error(`the pictures a clip may hold a hand are a whole number above 0, got ${hold}`);
+  const held = [];
+  /** The pictures to give before the next is drawn. */
+  const waiting = [];
+  /** The hand that stands on the last picture given, with its pictures so far. */
+  let stands = null;
+  let next = 0;
+  let given = 0;
+  const close = () => {
+    if (stands === null) return;
+    const added = hold - stands.stood;
+    if (added > 0) {
+      held.push({ hand: stands.hand, step: stands.step, stood: stands.stood, added });
+      for (let i = 0; i < added; i++) waiting.push(stands.png);
+    }
+    stands = null;
+  };
+  return {
+    held,
+    /** How many pictures of the ride were drawn so far. */
+    drawn: () => next,
+    /** @param {number} k the clip's picture asked, in its order from 0 */
+    async picture(k) {
+      if (k !== given) throw new Error(`a clip's pictures are asked in their order: picture ${k} is asked where ${given} is next`);
+      given += 1;
+      if (waiting.length === 0 && next < count) {
+        const seen = await look(next);
+        if (!seen || !(seen.png instanceof Uint8Array)) throw new Error(`the ride gave no picture ${next}`);
+        next += 1;
+        if (stands !== null && seen.hand !== stands.hand) close();
+        if (seen.hand !== null && seen.hand !== undefined) stands = { hand: seen.hand, step: seen.step, stood: (stands?.stood ?? 0) + 1, png: seen.png };
+        waiting.push(seen.png);
+        // The stretch's last picture: a hand still open on it is held as one that closed.
+        if (next === count) close();
+      }
+      return waiting.length === 0 ? null : waiting.shift();
+    },
+  };
+}
+
+/**
+ * A clip's length in a line: its stretch of the ride and its pictures, and where hands are held how long it plays.
+ * @param {{ lengthSeconds: number, pictures: number, ridePictures?: number, playsSeconds?: number, fps: number }} r
+ */
+export function clipLength(r) {
+  const ride = r.ridePictures ?? r.pictures;
+  if (ride === r.pictures) return `${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second`;
+  return `${r.lengthSeconds} s of the ride as ${ride} pictures at ${r.fps} a second, ${r.pictures} pictures with the held ones: it plays ${r.playsSeconds} s`;
+}
+
+/** What a clip says of its held hands; nothing where none was held. */
+export function heldWords(held, fps) {
+  if (!Array.isArray(held) || held.length === 0) return '';
+  const each = held.map((h) => `the hand at step ${h.step} stood ${h.stood} ${h.stood === 1 ? 'picture' : 'pictures'} in the ride and is held ${h.added} ${h.added === 1 ? 'picture' : 'pictures'} more`);
+  return `; ${held.length} Level Up ${held.length === 1 ? 'hand' : 'hands'} held ${HAND_HELD.seconds} s by the recorder (${heldCount(fps)} pictures), the ride itself played as it is: ${each.join(', ')}; by ${HAND_HELD.said}`;
+}
+
+/**
  * A clip written as its pictures come. `picture(k)` gives the k-th picture's PNG bytes; each is handed to the
  * encoder before the next is asked for, and none is kept on the disk unless `framesDir` names a folder (then
  * each lies there as it was given). Gives { width, height, pictures }. When a picture cannot be drawn or the
@@ -84,9 +176,12 @@ export function encoderWords(from, fps, file) {
  * report of Dec 6, 2026, 12:11 PM MT).
  */
 export async function writeClip(ask) {
-  const { count, fps, file, picture } = ask;
+  const { fps, file, picture } = ask;
+  // With no count the clip is written until `picture` gives null: a clip whose hands are held (heldSource)
+  // knows its length only as the ride is played.
+  const count = ask.count === undefined ? null : ask.count;
   const framesDir = typeof ask.framesDir === 'string' ? ask.framesDir : null;
-  if (!(count > 0)) throw new Error('a clip that holds no picture is not written');
+  if (count !== null && !(count > 0)) throw new Error('a clip that holds no picture is not written');
   mkdirSync(dirname(at(file)), { recursive: true });
   rmSync(at(file), { force: true });
   if (framesDir !== null) {
@@ -112,16 +207,23 @@ export async function writeClip(ask) {
   });
   let size = null;
   try {
-    for (let k = 0; k < count; k++) {
+    let given = 0;
+    for (let k = 0; count === null || k < count; k++) {
       const bytes = await picture(k);
+      if (bytes === null) {
+        if (count !== null) throw new Error(`picture ${k} of ${count} is not given`);
+        break;
+      }
       size ??= pngSize(bytes);
       if (framesDir !== null) writeFileSync(at(framesDir, frameName(k)), bytes);
       await hand(bytes);
+      given += 1;
     }
+    if (given === 0) throw new Error('a clip that holds no picture is not written');
     child.stdin.end();
     const end = await ended;
     if (end.code !== 0) throw new Error(end.fault === null ? refusal() : `the encoder failed: ${end.fault}`);
-    return { ...size, pictures: count };
+    return { ...size, pictures: given };
   } catch (e) {
     child.stdin.destroy();
     child.kill();
@@ -366,20 +468,27 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         rmSync(at(framesDir), { recursive: true, force: true });
         let first = null;
         let end = null;
-        const written = await writeClip({
-          count: pictures.length, fps, file, framesDir: keepFrames ? framesDir : null,
-          picture: async (k) => {
-            end = await call(opened.page, 'toTick', pictures[k].step);
+        // The ride's pictures in their order, a Level Up hand held its time (HAND_HELD): the clip's own length
+        // is known when its last picture is given.
+        const source = heldSource({
+          count: pictures.length, hold: heldCount(fps),
+          look: async (j) => {
+            end = await call(opened.page, 'toTick', pictures[j].step);
             first ??= end;
-            return (await stillBytes(opened.page, { ...picture, alpha: pictures[k].alpha })).png;
+            const clock = await call(opened.page, 'clock');
+            const png = (await stillBytes(opened.page, { ...picture, alpha: pictures[j].alpha })).png;
+            return { png, hand: Number.isInteger(clock?.handNo) ? `hand ${clock.handNo}` : null, step: pictures[j].step };
           },
         });
+        const written = await writeClip({ fps, file, framesDir: keepFrames ? framesDir : null, picture: source.picture });
+        if (source.drawn() !== pictures.length) throw new Error(`the clip ended after ${source.drawn()} of the ${pictures.length} pictures of its stretch`);
         const size = { width: written.width, height: written.height };
         const picturesSeconds = secondsSince(startedAt);
         const proof = await stateProof(opened.page, path, replay, last.step, headless);
         const flashingTold = await toldFlashing(opened.page, job.flashing);
         done.push({
-          ...base, ...from, flashingTold, lengthSeconds: view.lengthSeconds, fps, pictures: pictures.length, firstStep: pictures[0].step, lastStep: last.step,
+          ...base, ...from, flashingTold, lengthSeconds: view.lengthSeconds, fps, pictures: written.pictures, ridePictures: pictures.length,
+          playsSeconds: Number((written.pictures / fps).toFixed(3)), held: source.held, heldSeconds: HAND_HELD.seconds, firstStep: pictures[0].step, lastStep: last.step,
           firstTick: first.tick, lastTick: end.tick, ...proof, ...size, bytes: statSync(at(file)).size, sha256: fileHash(file),
           frames: keepFrames ? framesDir : null, seconds: secondsSince(startedAt), picturesSeconds,
         });
@@ -492,7 +601,7 @@ export async function main(a = args()) {
   const pass = results.length > 0 && written.length === results.length;
   for (const r of results) {
     if (r.fault) console.log(`views:   FAIL  ${r.name}${r.window ? ` (${r.window})` : ''}: ${r.fault}`);
-    else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}${turnedWords(r)}${afterEndSaid(r)}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
+    else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${clipLength(r)}${heldWords(r.held, r.fps)}` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}${turnedWords(r)}${afterEndSaid(r)}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
     else console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; the screen ${r.screen.id}/${r.screen.moment}`);
   }
   writeJson(`${out}/views.json`, record({ made: mt(), unit, from: where, trial, stepHz: hz, clipFps: fps, encoder, browser: launched?.version ?? null, drawing: launched?.drawing ?? null, pass, views: results }));

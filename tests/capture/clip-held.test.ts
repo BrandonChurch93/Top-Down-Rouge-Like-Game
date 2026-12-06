@@ -9,7 +9,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:
 import { join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { at } from '../../tools/lib.mjs';
-import { ENCODER, HAND_HELD, encoderFound, heldCount, heldSource, heldWords, writeClip } from '../../tools/views.mjs';
+import { ENCODER, HAND_HELD, clipLength, encoderFound, heldCount, heldSource, heldWords, writeClip } from '../../tools/views.mjs';
 
 /** The time one case may take: the encoder is started once on pictures of a thumb's size. */
 const CASE_MS = 60_000;
@@ -100,6 +100,9 @@ describe('a clip\'s pictures with its hands held', () => {
     expect(() => heldSource({ count: 3, hold: 0, look: ride.look })).toThrow(/hold/);
     const empty = heldSource({ count: 3, hold: HOLD, look: async () => ({ png: null as unknown as Buffer, hand: null, step: 1 }) });
     await expect(empty.picture(0)).rejects.toThrow(/no picture/);
+    const order = heldSource({ count: 3, hold: HOLD, look: ride.look });
+    await order.picture(0);
+    await expect(order.picture(2)).rejects.toThrow(/in their order/);
   });
 });
 
@@ -115,6 +118,20 @@ describe('what a clip says of its held hands', () => {
     expect(words).toContain(`${HAND_HELD.seconds} s`);
     expect(words).toContain(HAND_HELD.said);
     expect(words).toContain(`${HOLD - 2} pictures more`);
+  });
+});
+
+describe('a clip\'s length in its line', () => {
+  it('is its stretch and its pictures where no hand is held, as before', () => {
+    expect(clipLength({ lengthSeconds: 3, pictures: 3 * FPS, fps: FPS })).toBe(`3 s as ${3 * FPS} pictures at ${FPS} a second`);
+    expect(clipLength({ lengthSeconds: 3, pictures: 3 * FPS, ridePictures: 3 * FPS, playsSeconds: 3, fps: FPS })).toBe(`3 s as ${3 * FPS} pictures at ${FPS} a second`);
+  });
+
+  it('says the stretch of the ride and how long the clip plays where hands are held', () => {
+    const words = clipLength({ lengthSeconds: 3, pictures: 3 * FPS + HOLD - 2, ridePictures: 3 * FPS, playsSeconds: (3 * FPS + HOLD - 2) / FPS, fps: FPS });
+    expect(words).toContain(`3 s of the ride as ${3 * FPS} pictures`);
+    expect(words).toContain(`${3 * FPS + HOLD - 2} pictures with the held ones`);
+    expect(words).toContain(`it plays ${(3 * FPS + HOLD - 2) / FPS} s`);
   });
 });
 
