@@ -7,6 +7,41 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## T52 CUT: ONE SHA b1a79ee9 OVER MAIN fe55e8f6 (the walk's three kinds; the open brace's test; Defeat inside a boss's ring in the four windows and the first land's boss with its marks in the judged list); written Dec 6, 2026, 8:31 AM MT (sandbox clock by `TZ=America/Boise date`)
+
+Head: origin agent/capture-t52 b1a79ee920fbef9a2cd8ee31452e972e4cb6c3da. It holds main fe55e8f662cc799016622cd89effe24964f967b4 by the merge b2c2c544a (no conflict; never rebased, never forced). Six commits over main, the trailer once on each (MEASURED by a count). 21 paths differ from main: config/showcase.json (units.*.views and viewsNote alone), judged/ (11), tests/capture/ (4), tools/walk.mjs, tools/judged.mjs, tools/lib/walk-list.mjs, judged-find.mjs, judged-list.mjs. No file under src/. src/data/MANIFEST.json not moved.
+
+### 1. What it holds
+- O1743 (the mapper's row): the walk parts its equal stills into three kinds, each still in one (commits 52248cf2, bab5aaa9, 8a0ef837; block of 5:50 AM below).
+- The open brace's test, tests/capture/walk-braces.test.ts (0a1d2996): RED on this main, as it was handed: the twelve files src/ui/layouts/land_view/level_locked_* read "Win Level {level} first". Its cure is the apps builder's (his cure (a) of 5:50 AM); his branch agent/screens-t52 at 2f1e11a8 does not hold it yet (READ 8:11 AM: no land_view file in its difference from main).
+- The lead's row of 6:26 and 7:14 AM (b1a79ee9): a stored ride that ends in a Defeat inside a boss's ring, in the four windows, and a ride that meets a boss of land 1 painted.
+  - PICK: both from ONE level, "the middle level of the first land", found by a word of the plan (`MIDDLE_OF_LAND` in tools/judged.mjs: the level at floor((n-1)/2) of the first level's land, in the data's order), typed nowhere; on the data set 7cfd53aeee9e it is LA1.5. The lead named LA1.4 or LA1.7 and a second level for the boss; one level gives both rows from four rides, and kit/PROGRESS.md already asks land-1's clip of "one of the land's middle levels". Easy to undo: one word in PLAN.
+  - screens-run still5 (wide), still6 (iPad), still7 (upright phone), still8 (sideways phone): rule `defeatInRing` (tools/lib/judged-find.mjs): the ride's last step when its end is a death and the page's own word for the end is `defeat_boss_ring`. The view carries `end: "Defeat"` and a NEW field `endMoment`; `--set` passes a seed over when the ride's end is another moment; `--check` holds the level, the end and the moment against the replay.
+  - land-1 still2 (wide): rule `firstBossMarks` on the LA1.5 wide ride.
+  - MEASURED by `node tools/judged.mjs --set all`, alone, 7:41:42 to 8:02:19 AM, exit 0, "PASS 7 units set from 10 rides": LA1.5, rider none, seed 20261202 dies at step 17014 (wide), 17588 (iPad), 17554 (upright phone), 18146 (sideways phone), each "the screen Defeat, the moment defeat_boss_ring"; land-1 still2 at second 225.3 (step 13518), "the first boss (fight 1) with 4 of its marks on the ground, the most of the fight". Every older view "was found again by its rule where it stood".
+  - MEASURED, a thing of main and not of this rev: the six LA1.1 judged rides made anew on fe55e8f6 differ from the files main holds in `buildCommit` and in EVERY checkpoint's hash from tick 0 (wide seed 20261202: 121 of 121); inputs, steps and end are equal. So T51's landing moved the state's hash; this sha holds the rides of this main. Whether `judged --check` is red on main fe55e8f6 alone: NOT RUN.
+
+### 2. MEASURED alone on b1a79ee9 (nothing beside any run; a real node_modules; free disk 4.6 GB)
+- tsc 0 (8:03 AM). Build exit 0: 3,785 files (7:41 AM on the merge; again inside the check, 145,634,342 bytes with the four new replays).
+- `npx vitest run tests/capture tests/tools/gate.test.ts tests/tools/gate2.test.ts tests/sim/integration/stored-rides.test.ts tests/sim/director/walls-ride.test.ts`, 8:03:14 to 8:11:25 AM, 487.5 s: 27 files, 563 tests, 562 passed, 1 FAILED. The one red, word for word: "tests/capture/walk-braces.test.ts > the words of a still of the walk, laid as its file stands > shows no open brace: every blank of every word of every layout file has its value in the file: AssertionError: expected [ …(12) ] to deeply equal []" (the twelve level_locked files of 1).
+- `node tools/judged.mjs --check`, 8:11:38 to 8:18:59 AM, exit 0: "PASS 27 views of the config found again at their seconds in their replays; 6 of 6 views of a screen stand on the built page in their windows as the config names them".
+- THE WHOLE WALK, `node tools/walk.mjs`, 8:19:06 to 8:30:25 AM, exit 0: "PASS 1133 stills of 47 of the 47 composed screens in 4 windows, 0 failed" (wide 282, iPad 284, upright phone 283, sideways phone 284). "86 stills equal an earlier still of their window and text size byte for byte; ... 31 are one layout under two names, 52 show nothing of their own ..., 3 with no cause read". Record kept at out/work/mail/t52-walk/walk-b1a79ee9.json; the stills deleted.
+- NOT RUN: the whole npm test (the lead's rule of 3:31 AM), the gate, playproof, determinism, the page check.
+
+### 3. For the join (the lead's ask of 7:49 AM): the judged rides made anew
+- `npm run build && node tools/judged.mjs --set all`: MEASURED 20.6 minutes on my four cores; the rides run one after another in one process, so two cores should take about the same (STATED, not measured on two). Writes judged/*.json (ten rides), judged/README.md, and in config/showcase.json the views and viewsNote of the seven units. A view not found on the first seed is tried on the next and said so; exit 0 and "PASS 7 units set from N rides" is the good end.
+- The check that proves them: `node tools/judged.mjs --check`, 7.4 minutes, exit 0, the PASS line of 2.
+- When the data set moves, LA1.5 may no longer die in a ring on seed 20261202: the command then says which seed it took, or fails naming the view. That line is to be read.
+
+### 4. What the lead's and other seats' files need (asked, not done by me)
+- kit/PROGRESS.md, Judged list (the lead's file): four new rows `screens-run.still5` to `still8`, and `land-1.still2` set. Until then tools/lib/gate2.mjs readJudged says the list does not name four views (READ in its code; the gate NOT RUN).
+- tools/review-lib.mjs knows a unit's views by the names still1 to still4 and clip (another seat's tool; READ).
+- O1743's other half: the app's `openScreen` at a fixed moment sets a list's place and the focus from the file (src/app/game.ts, the apps builder's).
+
+### 5. Still open on my side
+- Four true-size stills of the Defeat inside the ring, one a window, and the Badger's still, from these judged rides: next, by mail.
+- The Fox's Knife Flick clip (LA1.6); Vane's LA1.10 judged ride; the judged rides anew when the lords' 62913c4e and the weapons' `show` land; the 14 stills that differ walk to walk (cause UNKNOWN).
+
 ## FOUR STILLS FOR THE STATUS OF 7:50 AM (the lead's order of 7:05 AM), SENT 7:12 AM, TAKEN 7:14 AM; AND THE T52 ROW "DEFEAT INSIDE A RING", SCOUTED; written Dec 6, 2026, 7:27 AM MT (sandbox clock by `TZ=America/Boise date`)
 
 No commit of code; nothing of the tree moved for the stills. src/data/MANIFEST.json not moved.
