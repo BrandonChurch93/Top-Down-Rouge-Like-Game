@@ -2,6 +2,67 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 4:13 PM MT: T53, THE SECOND HEAD: my list all green; the played ledger written anew, NOT committed (the lead's word of 3:52 PM)
+
+THE HEAD: trial/t53 bb6033471442e706363891b0ad43d649b8ea8364, fetched by its full sha (free disk 4.15 GB before,
+4.13 GB after), tree read back as 4b9d53e4bfbeec79f16ad2867fa94b7484c1cf8c. By GitHub's compare it is 66 commits
+ahead of the capture builder's 173f684a and none behind (90 files).
+
+MY LIST, MEASURED, alone on my machine, 3:44:54 to 3:49:06 PM: `npx tsc --noEmit` 0; the quick list 33 files,
+218 passed, 0 failed, 3 expected fail; `npm run build` exit 0 (dist 944 files, 145,782,675 B);
+`node src/app/doorways/picture-memory.mjs --check` PASS, peak 281.0 MB of 300 (first head 281.6; T52 291.4), the
+base 71.2 MB (first head 72.3), LA1.10 129.3 MB (whole 193.4), 327 pictures (first head 326);
+`node tests/doorways/stand-in-check.mjs` 3:45:51 to 3:48:11 PM, exit 0, 54 PASS, 0 FAIL (the menu's first frame
+after the press, ride 1: 16,207; 15,720; 16,228; 15,541 ms on its slow line);
+`node tests/doorways/lost-context-check.mjs` exit 0, 21 PASS, 0 FAIL.
+
+THE PLAYED LEDGER, `node tests/doorways/picture-memory-check.mjs --write`, MEASURED, alone, 3:49:19 to 4:12:08 PM:
+exit 0, picture-memory PASS, 110 lines PASS, 0 FAIL; then the ledger made again and --check PASS.
+- the peak 281.0 MB of 300, not moved by the write;
+- played, ipad: 112.3 MB beside its land at chest/chest_open (112,284,900 B); with LA1.10 (129.3 MB) 241.6 MB of
+  the tripwire of 290. The head's row said 116.4 MB at chest/chest_lands, 245.7 MB;
+- by moment on ipad, MB: ride 108.9, level_up 109.4, chest 112.3, pause 108.3, settings 110.3, leave_prompt
+  111.5, end_run_confirm 112.1, defeat 106.9; held in all 180.6 MB, 68.3 MB of them the land's own sheets;
+- through Next 181.3 MB (233.0 with LA1.10), through Retry 178.8 MB (239.8), the lord's Victory by Retry and by
+  Continue 240.4 MB each: all under 290.
+THE WRITE MOVES TWO FILES AND NO OTHER (git status): pipeline/PICTURE-MEMORY.page.json, 5 lines: `played.beside`
+of each window falls by the same 4,134,096 B (wide 109,918,640 to 105,784,544; ipad 116,418,996 to 112,284,900;
+phoneUpright 121,190,820 to 117,056,724; phoneSideways 118,274,468 to 114,140,372) and ipad's `at` turns to
+chest/chest_open; the page's own textures not moved. pipeline/PICTURE-MEMORY.tsv, 5 lines: the two played lines
+and the three forecast lines that read the played figure (LA1 250.1 to 251.0 MB of 290; LA4 122.0; LA5 120.9).
+The head's row is not red by it: the check without --write is red for a tenth of a MB MORE than the row, and the
+ride holds less (STATED from the check's lines; the run without --write NOT RUN).
+NOT COMMITTED: the lead's word, "nothing of it is committed before I say". The two files are kept on my machine
+(sha256 page.json 7c4cfa9c78da..., tsv aa79429c04e1...). The landing is of the tools builder's
+eea2d7e7918e9c9fb911a496a3ec9f3c4cfd1f8d (bb603347 and tools/lib/git-hold.mjs, the lead's MEASURED word); my pick
+for the row's parent is that sha.
+
+BESIDE, MEASURED, OF NO ROW: the same played check with --write on the capture builder's
+173f684ac87b186d3dc13b4666155a9350a29c11 (the first head and his ten judged rides), 3:21:42 to 3:44:20 PM, alone,
+begun on the lead's order of 2:41 PM before the second head was named and let end: exit 0, 110 lines PASS, 0 FAIL;
+ledger peak 281.6 MB of 300; played ipad 113.3 MB beside its land at chest/chest_open (113,314,724 B), 242.2 MB of
+290. Its written files were thrown away. So of the fall of 4,134,096 B, 3,104,272 B stand already on the first
+head and 1,029,824 B come with the six pieces of the second (the same on all four windows). Which picture each
+is: UNKNOWN, not looked for.
+
+NOT RUN on the second head: the whole npm test, the whole page check, the draw-cost check, the played check on
+eea2d7e7. MANIFEST not moved by me. Free disk 4.1 GB.
+
+A FAULT OF MINE ON MY DISK, 4:14 to 4:16 PM, MEASURED: to commit this entry without leaving the second head's
+tree I built the commit by `git read-tree` into an index of its own and `git write-tree`. `git write-tree` without
+--missing-ok asks for every blob of the tree, and in this clone (blob:none) that became a fetch of the whole
+repository: .git/objects/pack/tmp_pack_usI0tD grew to 4,317,171,712 B and the disk stood at 0 free ("No space
+left on device"). No run stood beside it; nothing was committed or pushed by it. By the lead's rule of 12:32 PM
+(4) I removed that one tmp_pack file and nothing else; free disk 4.1 GB again; the two kept files of the row read
+back by the same sha256. The commit was then made with GIT_NO_LAZY_FETCH=1 and `git write-tree --missing-ok`,
+no fetch. The rule I take from it: a git call of plumbing in this clone carries GIT_NO_LAZY_FETCH=1, run or no run.
+
+THE LEAD'S WORD OF 4:16 PM: the written row is NOT in this landing (the head's row is not red, 4.1 MB on the safe
+side; his trial's long check passed the played check on it). I hold the two files; when he names the new main,
+ONE commit of them over it, no new ride, the commit saying the head the ride was played on.
+
+A STAMP CORRECTED: the entry below headed 3:18 PM was written at 3:17:29 PM by the machine's clock.
+
 ## Dec 6, 2026, 3:18 PM MT: T53, MY LIST ON THE FIRST HEAD (the lead's order of 2:41 PM): all green; the peak row goes to the round after T53
 
 THE HEAD: trial/t53 1d69962390fcda9e4e4d4a4ccc46800800ee3726, fetched by its full sha (free disk 4.2 GB before it,
