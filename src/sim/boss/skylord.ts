@@ -996,6 +996,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
    * the Cross Swoop's first lane on the tick they are laid, the second lane on the tick its fill starts,
    * where the frame says its 'tell' (events.ts l.11) and the cue's row asks a cut for "each lane". To undo:
    * say the second lane's with the first's, in `startCross`.
+   * RULED by the lead, Dec 6, 2026, 12:49 PM MT: it stands, on SOUND.md l.720 (B137) and l.465 ("as S1, twice").
    */
   function laneLocks(ctx: Ctx, body: Enemy, card: { name: string; class: DamageClass }, lane: Lane): void {
     sayKeyedBeat(ctx, body, card.name, card.class, 'lock', { x: lane.x0, y: lane.y0 });
