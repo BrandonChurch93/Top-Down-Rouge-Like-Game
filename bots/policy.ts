@@ -140,8 +140,6 @@ export interface Mind {
   tally: Record<AttackKind, AttackTally>;
   /** The steering last given, on the grid. */
   steer: Vec;
-  /** The direction he last rode in, of length 1, as the state's own steering told it (steerOf); null before any ride. */
-  faced: Vec | null;
   /** The way he rides round a boss: 1 a quarter turn on, -1 a quarter turn back (goalOf turns it at a locked ring's wall). */
   round: 1 | -1;
   /** The reach in L of a weapon by rank (the plan's w_<weapon>_radius_L); an empty list for a weapon with no such row. */
@@ -180,7 +178,6 @@ export function makeMind(options: MindOptions): Mind {
     bodies: new Map(),
     tally: { contact: { met: 0, reacted: 0 }, tell: { met: 0, reacted: 0 }, boss: { met: 0, reacted: 0 } },
     steer: { x: 0, y: 0 },
-    faced: null,
     round: 1,
     strikeOf: strikes(options.data),
     holds: options.holds ?? null,
@@ -658,29 +655,26 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
  * The direction his forward weapons take on a heading of the grid, of length 1 (game-plan/GAME-PLAN-systems.md
  * l.92: "Facing is the last direction ridden; he keeps it while standing still. Forward weapons use it."):
  *  - a side the player tells (the contract's Rider.faceTold, R101; SYS l.93) stands over the ride, as in the rules;
- *  - else the heading itself, on any angle: the rider's step turns to it at once (rider_turn_instant);
- *  - else (no heading: he stands) the direction he last rode in, as his memory holds it (Mind.faced);
- *  - else (he has not ridden yet) the side the knight starts on, along the field's width.
- * PICK (the lead's ruling of Dec 5, 2026, 10:10 PM MT gives the state the word rider.dir, and no rev holds its write yet; game-plan/GAME-PLAN-systems.md l.92): the direction kept at a standstill is his own memory of the state's steering (state.rider.steer, read at each
- * choice of a heading), since nothing but the weapons' rule and the scene may read the rider module's private
- * pair. The two differ only while a carry moves him (the carried step turns no heading). To undo: `mind.faced`
- * gives way to `state.rider.dir` once the rider's step writes it.
+ *  - else the heading itself, on any angle: the rider's step turns to it at once (rider_turn_instant), but
+ *    under a carry (the contract's Rider.carry: the carried step reads no steering);
+ *  - else (no heading: he stands, or a carry moves him) the direction the state tells, the last one he rode in
+ *    (the contract's Rider.dir, written by the rider's step alone; (1, 0) at a run's start, the side the knight
+ *    starts on). What is handed back is a copy: a judge that writes it moves nothing of the state.
+ * Till the rider's step wrote that word he kept his own memory of the state's steering, which a stick held
+ * through a carry turned and the weapons' direction did not.
  */
-export function facedOn(state: State, mind: Mind, sx: number, sy: number): Vec {
+export function facedOn(state: State, sx: number, sy: number): Vec {
   const told = state.rider.faceTold;
   if (told !== undefined) return { x: told, y: 0 };
   const len = hypot(sx, sy);
-  if (len > 0) return { x: sx / len, y: sy / len };
-  return mind.faced ?? { x: state.rider.facing, y: 0 };
+  if (len > 0 && state.rider.carry === undefined) return { x: sx / len, y: sy / len };
+  return { x: state.rider.dir.x, y: state.rider.dir.y };
 }
 
 /** The steering of this tick, on the grid of STEER_GRID. */
 export function steerOf(state: State, mind: Mind): Vec {
   const senses = mind.senses;
   const seen = see(state, mind);
-  // The steering the state holds is the one he rides by: its direction is the one he keeps when he stands (facedOn).
-  const ridden = hypot(state.rider.steer.x, state.rider.steer.y);
-  if (ridden > 0) mind.faced = { x: state.rider.steer.x / ridden, y: state.rider.steer.y / ridden };
   const p = state.rider.pos;
   const reach = state.build.derived.mountSpeed * senses.lookS;
   // PICK (the plan gives the rider no fight rule; game-plan/GAME-PLAN-systems.md l.92, "Forward weapons use it", the facing): the reach of the weapon he started with, at its rank (w_<weapon>_radius_L): he fights where bodies are inside it before him, on the direction he faces
@@ -754,7 +748,7 @@ export function steerOf(state: State, mind: Mind): Vec {
       if (d < pile) cost -= OWN.pilePull * (1 - d / pile);
     }
     if (strike > 0) {
-      const faced = facedOn(state, mind, sx, sy);
+      const faced = facedOn(state, sx, sy);
       for (const f of seen.foes) {
         const ahead = (f.x - x) * faced.x + (f.y - y) * faced.y;
         if (ahead > 0 && dist(x, y, f.x, f.y) < strike + f.r) cost -= OWN.fightPull * (f.elite ? OWN.eliteWeight : 1);
