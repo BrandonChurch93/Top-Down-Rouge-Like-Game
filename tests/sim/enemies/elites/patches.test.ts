@@ -194,6 +194,7 @@ describe('the Briar Snag of Triple Briar Lunge, Alpha Dire Wolf (ENEMIES-elites.
     const patch = reads(h, 'snag', 'snagDiameter_L');
     expect(patch.beat).toBe('snag');
     expect(patch.rule).toBe(true);
+    expect(patch.word).toBe(PATCH);
     expect(patch.at).toBe('stop');
   });
 
@@ -414,6 +415,8 @@ describe('the Hex-Cross Root Glyph of Crossed Hex-Wands, Elder Briar Witch (ENEM
     const patch = reads(h, 'glyph', 'glyphAcross_L');
     expect(patch.beat).toBe('glyph');
     expect(patch.rule).toBe(false);
+    // The one patch the plan lays as a crossed X (l.143): the word of the patch's family for it.
+    expect(patch.word).toBe(CROSS);
     expect(patch.at).toBe('cross');
     // "Separately named" (l.143): not under the rule's name.
     expect(patch.of).not.toBe(makeEliteBed('Alpha Dire Wolf').cards.find((c) => c.patch !== null)!.patch!.of);
