@@ -4,6 +4,74 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 55: THE CURE OF fill(), A CONE'S FILL PARTED WHERE ITS SIDES' STRIPS BEGIN AND END; WHAT IS NOT CURED; MY COUNT ON THE OLDER PUFF (Dec 6, 2026; written 8:52 AM MT, clock read)
+
+Branch `agent/world-marks-vane` (T53). The lead's word of 6:58 AM MT: the fill() cure YES, red first, a rev of
+its own, after the cards; "The GPU stays UNKNOWN in your report until a still of a real one shows it." The
+fault it cures is MARKS 49's: single bare pixels on a cone's straight side where the wash's one sector met
+the sides' strips in the middle of a side (a T-join; the software GPU leaves a pixel open there).
+
+- THE RED 68ae42c4ec02e79a1f246072dab98ca5fba7393f: tests/world/marks/fill-join.test.ts, new; the law in
+  words: two pieces of fill() that lie on one line share the whole side end for end, and two arcs of one
+  circle are one arc; eight cones (V1, V5, W2 and my own), grown by the outset and by `under`.
+  tests/world/marks/raster.ts gained sidesOf, lapOf and SAME_END (a named nearness, no number of the game).
+  MEASURED 8:32 AM MT: 16 of 22 red, the six guards green; tsc 0.
+- THE GREEN 3db07e266f32d27238ec78fc94acfff5063262fe: src/world/marks/shapes.ts fill(lay, card, g, whole):
+  an uncut cone's sector is laid in THREE, from under the hole to where a side's strip begins, from there
+  to the reach, from the reach to the reach and the outset; every end at its true share; with no outset one
+  sector as before. src/world/marks/hole.ts cutting(sink, x, y, reach): true where a cutter of that sink
+  meets the square about the cone. src/world/marks/paint.ts cutsHere(): the wash (l.264) and the strike's
+  core (l.854) hand `whole` where the sink cuts the cone.
+  fill-join.test.ts: 25 of 25 (three new, on `whole`, on cutting() and on the painter).
+  MEASURED 8:41 to 8:46 AM MT, alone, niced, nothing beside: tsc 0; the marks' list 147 files, 2,573
+  passed, 4 failed, 0 skipped; the four are tests/world/marks/sweep-beam-wired.test.ts, the clauses "no
+  missile for the beam", "one mark on the ground ... the rules' breadth and the beam's own way", "the painter
+  lays the core once on every place the rules' beam hurts at" and "at every tick of the tell ... the
+  breadth": the red of MARKS 53 that waits for the three wirings of T53's first hour. A side set of 18
+  files of tests/scenes/level and tests/tools that read a wash or count parts: 139 passed, 0 failed.
+  NOT RUN: the whole npm test, the build. Free disk 1.6 GB (under 3 GB, said before; no new clone or tree).
+
+NOT CURED, AND WHY (said before it is built round, as the rule asks):
+1. A CONE THAT IS CUT (a stone's hole in it, a wall across it) is laid WHOLE as before, so its join keeps the
+   open pixel. The parted fill went red on tests/world/marks/hole.test.ts: "the pieces of a cut where they
+   meet" (2 reds: three sectors cut apart do not lap as one does) and "a hole that does not reach the mark"
+   (1 red, cured: the cutter is asked whether it reaches the cone). To cure a cut cone the cut itself must
+   learn the three pieces: a rev of its own, red first.
+2. A CLOSING WEDGE WITH AN OPEN HOLE: fill-join.test.ts holds it as "THE FAULT AS IT STANDS".
+
+THE MEASURE ON THE SOFTWARE GPU (STATED: a scratch of mine, held by no test; SwiftShader, browser
+159.0.8154.6; the same 40 stills shot at the RED's shapes.ts and at the GREEN's, src/world/marks/dev/
+sweep-still.mjs, lands LA1 and LA2, the computer 1920x1080 and the upright phone 1179x2556; the stills
+thrown away after, for the disk). Before against after, pixel by pixel:
+- The floors alone: no pixel differs in any of the 6.
+- W2, the computer: the wash at a quarter and at three quarters and the strike at a half: 5, 4 and 5 pixels
+  differ; 4, 4 and 5 of them were the floor's bare colour before and are washed after; they are MARKS 49's
+  five places, (1086,355), (1049,375), (1012,395), (975,415), (938,435).
+- V1, the computer, the wash at 0 and at a half: 7 and 7 pixels, all bare before, washed after.
+- V5, the computer: 3 and 3, all bare before, washed after.
+- The upright phone: W2's strike at a half 4 pixels differ (1 bare before; 3 others, the doubled ones of
+  MARKS 49, STATED); W2's wash, V1 and V5: no pixel differs.
+- Nothing else in any still moved: every pixel that differs lies on a cone's straight side.
+- My scratch's other count (a floor-coloured pixel with six of eight neighbours changed) stands at 113 to
+  245 a still before and after alike: those are the dashes' and the rims' own gaps, not this fault; the
+  count is no measure of it and I name it so that nobody reads it as one.
+THE GPU: UNKNOWN. No still of a real one was made; whether a real GPU ever opened these pixels is not known.
+
+THE COST (STATED, read from the code, not measured): an uncut cone's wash asks three made shapes of the
+scene instead of one; a cone whose reach changes each tick asks three new ones each tick, and the scene
+drops the unasked ones each tick as before (src/scenes/level/view.ts dropUnaskedShapes).
+
+MY COUNT ON THE EFFECTS PAINTER'S EIGHT CUTS OF THE OLDER PUFF AT 0.6 (agent/world-effects 1035c8c9,
+assets-src/fx-keg/proof/for-marks/, his mail of 8:31 AM MT; src/world/marks/dev/read-through-of.mjs; STATED,
+a tool's figure): the computer, tick 6390: 3,808 of 4,660 pairs read, 81.7 percent, the longest unread run
+4.7 percent; the upright phone, tick 7088: 4,979 of 6,032, 82.5 percent, the longest unread run 5.2 percent.
+Both pass the working floor (0.75) by 6.7 and 7.5, and both figures are his own count's, pair for pair.
+
+PICKS: none new. TAKES: 0 made, 0 kept.
+NEXT: the Dead Fuse spark sheet (as built beside one or two cures, 100 and 300 percent, the palest and the
+darkest floor, nothing wired), to the lead first.
+
+
 ## MARKS 54: THE JUDGE'S SECOND COUNT, THE SHARE OF A MARK'S EDGE READ THROUGH WHAT LIES OVER IT; THE MEASURE AND THE FLOOR (Dec 6, 2026; written 8:29 AM MT, clock read)
 
 Branch `agent/world-marks-vane` (T53). The lead's order of 7:53 AM MT: "YOUR JUDGE CANNOT FAIL A COVERED EDGE. It
