@@ -61,10 +61,12 @@ interface Line {
 
 /**
  * The footprint each form prints, by the word its cards' Tells give it (ENEMIES-elites.md): "Bolt lines" for
- * the shots, "Charge lane" for the rushes and the lash (l.86), "Fissure strip" and "Fissure-style arms" for
- * the strips (l.252, l.519). The lead's rulings of Dec 3, 2026, 7:59 and 8:22 AM MT.
+ * the shots, "Charge lane" for the rushes, "Fissure strip" and "Fissure-style arms" for the strips (l.252,
+ * l.519). The lead's rulings of Dec 3, 2026, 7:59 and 8:22 AM MT. The lash's Charge lane is told by
+ * travelling chevrons (l.86), the plan's way A, and says so by the contract's word of T50 (the lead's row of
+ * Dec 5, 2026, 8:05 PM MT; tests/sim/enemies/elites/lane-chevrons.test.ts): the same rectangle, another word.
  */
-const PRINTS: Record<LaneForm, NonNullable<Hazard['mark']>['kind']> = { shot: 'boltLine', rush: 'lane', lash: 'lane', strip: 'fissure' };
+const PRINTS: Record<LaneForm, NonNullable<Hazard['mark']>['kind']> = { shot: 'boltLine', rush: 'lane', lash: 'chevrons', strip: 'fissure' };
 
 /** The places a rider may stand for a card to begin, of the card's own numbers. */
 function riderSpots(heading: string): Vec[] {

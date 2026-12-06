@@ -13,7 +13,7 @@ import { fusions, weapons as weaponRows } from '../../data/index';
 import { clipWalls, cutFrom, shapeBox, stepSeconds } from '../contract/index';
 import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, Solid, State, Vec } from '../contract/index';
 import {
-  addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, foes,
+  addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, facingDir, foes,
   freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, mutationId, nearestFirst, num,
   noteSmite, nums, ownList, ownNumber, push, pushEnd, show, smites,
 } from './frame';
@@ -431,7 +431,9 @@ function storm(m: M, stage: number, own: JsonObject): void {
   const at = m.state.rider.pos;
   // The gallop: forward travel at the threshold or over, unbroken for gallopS.
   const r = m.state.rider;
-  const forward = ((r.pos.x - r.prev.x) * r.facing) / stepSeconds();
+  // The facing (frame.ts, facingDir): forward is along the direction last ridden, not along one of two sides.
+  const way = facingDir(m.state);
+  const forward = ((r.pos.x - r.prev.x) * way.x + (r.pos.y - r.prev.y) * way.y) / stepSeconds();
   if (forward < minSpeed!) delete own['gallopFrom'];
   else own['gallopFrom'] = ownNumber(own, 'gallopFrom', m.now);
   const galloping = typeof own['gallopFrom'] === 'number' && m.now - own['gallopFrom'] >= m.ctx.ticks(gallopS!);
@@ -539,14 +541,23 @@ function holy(m: M, stage: number, own: JsonObject): void {
     if (every(m, own, 'wingsAt', period!)) {
       const body = num('rider_body_radius_L');
       beat(f, 'fire', r.pos);
+      // A flank is the knight's side as he rides (frame.ts, facingDir: the way forward), and front to back is
+      // along his way (BLD l.159, "each lateral box's reach and front-to-back width"): `across` is a quarter
+      // turn from the way forward. On a way along the field's width the sums are the ones they were.
+      const way = facingDir(m.state);
+      const across = { x: -way.y, y: way.x };
+      const long = body + reach! * m.pw.G;
       for (const side of [1, -1]) {
         // A box out from the flank, across the facing: the nearest small foes in it are swept outward.
-        const inBox = foes(m.state).filter((e) => small(e) && Math.abs(e.pos.x - r.pos.x) <= (width! * m.pw.G) / 2 && (e.pos.y - r.pos.y) * side > 0 && (e.pos.y - r.pos.y) * side <= body + reach! * m.pw.G);
+        const along = (e: { pos: Vec }): number => (e.pos.x - r.pos.x) * way.x + (e.pos.y - r.pos.y) * way.y;
+        const out = (e: { pos: Vec }): number => ((e.pos.x - r.pos.x) * across.x + (e.pos.y - r.pos.y) * across.y) * side;
+        const inBox = foes(m.state).filter((e) => small(e) && Math.abs(along(e)) <= (width! * m.pw.G) / 2 && out(e) > 0 && out(e) <= long);
         // PICK (BLD l.142; the contract's clipCentre names no point for a box): a wing is cut from the
         // knight's place, where its box begins (the shape below). To undo: drop `open`.
-        for (const e of open(m, inBox, r.pos).sort(byNearThenOld(r.pos)).slice(0, most)) push(f, e, { x: e.pos.x, y: r.pos.y }, pushOf(m, e, pushL!));
+        // Outward is straight away from his way: the push comes from the body's own foot on the line of his way.
+        for (const e of open(m, inBox, r.pos).sort(byNearThenOld(r.pos)).slice(0, most)) push(f, e, { x: e.pos.x - across.x * side * out(e), y: e.pos.y - across.y * side * out(e) }, pushOf(m, e, pushL!));
         // For the scene (contract 3, W1): the wing's box on its one tick, out from the knight across the facing.
-        show(f, `wing${side}@${m.now}`, shapeBox(r.pos.x, r.pos.y, r.pos.x, r.pos.y + side * (body + reach! * m.pw.G), (width! * m.pw.G) / 2), { from: m.now, until: m.now });
+        show(f, `wing${side}@${m.now}`, shapeBox(r.pos.x, r.pos.y, r.pos.x + across.x * side * long, r.pos.y + across.y * side * long, (width! * m.pw.G) / 2), { from: m.now, until: m.now });
       }
     }
   }

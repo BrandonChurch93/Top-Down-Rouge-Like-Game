@@ -140,6 +140,22 @@ export interface Saved {
 }
 
 /**
+ * Why a Retry save did not save (O1130; exact-rules l.131, H7), for what the app says under the banner.
+ * `shut`: the store still does not answer, or a write to it failed; the banner stays as it is. `moved`: the
+ * store answers and the profile in it is not the one this page last knew ("If shared progress changed while
+ * blocked, do not overwrite it automatically; offer export of temporary progress or return to the existing
+ * saved profile"): nothing was written. `held`: the profile is not this page's to write: another page holds
+ * the claim or has written it since (H6, l.129), this page's loop has stopped, or the store holds a record
+ * this build may not replace (H9, l.135); a Retry save has nothing to do there.
+ * PICK (exact-rules l.131, H7, names the offers and no word for the cases): three words, of the code alone;
+ * no screen shows them.
+ */
+export type RetryWhy = 'shut' | 'moved' | 'held';
+
+/** Retry save's answer: saved, or not saved and why. It is a Saved, so a caller that reads `saved` alone goes on. */
+export type Retried = { saved: true } | { saved: false; why: RetryWhy };
+
+/**
  * What a page that writes the profile is told when the profile goes to another page (H6). `asked`: another
  * page's Take over asks this one to checkpoint and let go; the page may still write: the listener pauses
  * the ride and gives its checkpoint, and when it has answered everything is committed and the claim is let
@@ -225,8 +241,8 @@ export interface Saves {
   deleteAll(): Promise<Saved>;
   /** The explicit reset of local data this build may not read (H9). */
   reset(): Promise<Saved>;
-  /** Retry save (H7): commit everything of memory that the store lacks. */
-  retry(): Promise<Saved>;
+  /** Retry save (H7): commit everything of memory that the store lacks. Not saved, it says why (O1130). */
+  retry(): Promise<Retried>;
   /**
    * The deliberate Take over of a page that reads only (H6): ask the page that writes to checkpoint and
    * let go, wait for the claim, then read the store again; no ride of this page is kept beside the store's.
@@ -1227,16 +1243,17 @@ export function createSaves(options: SavesOptions): Saves {
     },
 
     retry() {
-      return queued(async () => {
-        if (refuses()) return { saved: false };
+      return queued(async (): Promise<Retried> => {
+        const not = (why: RetryWhy): Retried => ({ saved: false, why });
+        if (refuses()) return not('held');
         if (local === 'unreachable') {
           // The store could not be read at launch. If it now answers and holds a profile, that profile is not
           // overwritten by the ride in memory (H7): the caller offers the export or opens the stored profile again.
           try {
             const found = await accountShown(tabs === undefined ? null : await door.read(KEY.claim));
-            if (found.kept !== null || found.torn) return { saved: false };
+            if (found.kept !== null || found.torn) return not('moved');
           } catch {
-            return { saved: false };
+            return not('shut');
           }
           held = false;
           local = 'new';
@@ -1248,7 +1265,7 @@ export function createSaves(options: SavesOptions): Saves {
             // The store answers again and the profile may be another page's by now. What this page holds is not
             // written over it and is not thrown away (H7, l.131: "do not overwrite it automatically; offer
             // export of temporary progress"): without the claim the banner stays.
-            if (!(await tabs.claim.take())) return { saved: false };
+            if (!(await tabs.claim.take())) return not('held');
             try {
               // "If shared progress changed while blocked, do not overwrite it automatically" (H7, l.131):
               // under the browser's claim and before anything is written, the store is compared with what
@@ -1259,13 +1276,13 @@ export function createSaves(options: SavesOptions): Saves {
               // the banner's own, and `open()` is the return.
               if (await movedSince()) {
                 tabs.claim.release();
-                return { saved: false };
+                return not('moved');
               }
               const taken = await seize();
               if (taken === null) {
                 token = null;
                 tabs.claim.release();
-                return { saved: false };
+                return not('held');
               }
               // What the store held stands under this page's name now, the account and the ride: memory's
               // are written after them, each on the record the taking brought.
@@ -1274,12 +1291,15 @@ export function createSaves(options: SavesOptions): Saves {
             } catch {
               token = null;
               tabs.claim.release();
-              return { saved: false };
+              return not('shut');
             }
           }
           status = 'saved';
         }
-        return commitAll();
+        if ((await commitAll()).saved) return { saved: true };
+        // Memory is not all in the store. The profile went to another page at a write (`lose`), or it holds a
+        // record that is not replaced (`held`): held. Else the store did not answer or a write failed: shut.
+        return not(refuses() || held ? 'held' : 'shut');
       });
     },
 

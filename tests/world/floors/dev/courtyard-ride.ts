@@ -4,7 +4,7 @@
 // rules' own tick is its only time. The shares, the seconds and the reach a caller gives are the rider's way
 // and the test's own measure, no number of the game.
 import { courtyardPillars, levels, planTable, settingNumber } from '../../../../src/data/index';
-import { STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../../src/sim/index';
+import { STEER_GRID, ZOOM_NONE, buildModules, createSim, firstRideStart, viewOf } from '../../../../src/sim/index';
 import type { CapRowName, InputBody, Sim, State } from '../../../../src/sim/index';
 import { levelId } from '../../../../src/sim/contract/data';
 import { planPoint } from '../../../../src/sim/contract/ground';
@@ -23,10 +23,19 @@ export function firstCourtyard(): number {
   return Number(row[table.header.indexOf('Level')]);
 }
 
+/**
+ * The view a Courtyard's run starts at: 'one' is THE BED of the page, of its stills and of their tests, the view
+ * of 1.00 BY NAME (the contract's ZOOM_NONE, given as the ride's own row RunStart.fieldZoomStart), so that the
+ * still's ride is one ride whatever the setting `field_zoom_start` holds (the lead's rule of Dec 5, 2026,
+ * 7:56 PM MT: "a test not about the view lays its bed at a view of 1 BY NAME"); 'data' gives no row, and the
+ * rules start the field at the setting itself.
+ */
+export type StartView = 'one' | 'data';
 /** A run of the real rules at the first land's first Walled Courtyard, in a window of the given width over height. */
-export function startCourtyard(aspect: number, seed: number, row: CapRowName): Sim {
+export function startCourtyard(aspect: number, seed: number, row: CapRowName, view: StartView = 'one'): Sim {
   const level = levelId({ land: levels[0]!.number, level: firstCourtyard() });
-  return createSim({ ...firstRideStart(), level, view: viewOf(aspect) }, seed, row, buildModules());
+  const start = { ...firstRideStart(), level, view: viewOf(aspect) };
+  return createSim(view === 'one' ? { ...start, fieldZoomStart: ZOOM_NONE } : start, seed, row, buildModules());
 }
 
 /** A pillar where the plan pins it; `inField` says whether the rules hold a solid of the class with that id now. */
@@ -146,36 +155,61 @@ export function rideRound(sim: Sim, id: number, ring: Ring, seconds: number, eac
 }
 
 /** The bodies about a pillar. */
-export interface Crowd { pillar: number; within: number; inView: number; over: number; under: number; left: number; right: number; nearestL: number }
+export interface Crowd { pillar: number; within: number; seen: number; inView: number; over: number; under: number; left: number; right: number; nearestL: number }
 /**
  * The enemies about the pillar `id` as the state stands: `within` counts those whose middle lies within
  * `reachL` of the pillar's middle; of them `over` stand lower on the screen than the pillar's foot (the
  * greater y: drawn over it by the ground anchor's order, kit/02-SUBJECT.md l.82) and `under` higher (drawn
- * under it); `left` and `right` of its middle likewise. `inView` counts every enemy inside the view. `reachL` is the caller's own measure.
+ * under it); `left` and `right` of its middle likewise. `inView` counts every enemy inside the view,
+ * `seen` those of `within` whose middle lies inside the view. `reachL` is the caller's own measure.
  */
 export function crowdAbout(state: State, id: number, reachL: number): Crowd {
   const p = pillarsOf(state).find((q) => q.id === id);
   if (!p) throw new Error(`the Courtyard has no pillar ${id}`);
   const v = state.view;
-  let within = 0, inView = 0, over = 0, under = 0, left = 0, right = 0, nearestL = Infinity;
+  let within = 0, seen = 0, inView = 0, over = 0, under = 0, left = 0, right = 0, nearestL = Infinity;
   for (const e of state.enemies) {
-    if (Math.abs(e.pos.x - v.x) <= v.w / 2 && Math.abs(e.pos.y - v.y) <= v.h / 2) inView++;
+    const inside = Math.abs(e.pos.x - v.x) <= v.w / 2 && Math.abs(e.pos.y - v.y) <= v.h / 2;
+    if (inside) inView++;
     const d = Math.hypot(e.pos.x - p.x, e.pos.y - p.y);
     nearestL = Math.min(nearestL, d);
     if (d > reachL) continue;
     within++;
+    if (inside) seen++;
     if (e.pos.y > p.y) over++; else under++;
     if (e.pos.x < p.x) left++; else right++;
   }
-  return { pillar: id, within, inView, over, under, left, right, nearestL };
+  return { pillar: id, within, seen, inView, over, under, left, right, nearestL };
 }
 
-/** The way of the still of a pillar against a crowd (courtyard-crowd.json). */
-export interface CrowdWay { pillar: number; share: number; seconds: number; ring: Ring; capS: number; reachL: number; atLeast: number; eachSide: number }
-/** True where the crowd stands about the way's pillar as its measure says: enough bodies within its reach, and enough of them on each of its four sides. */
+/**
+ * The way of the still of a pillar against a crowd (courtyard-crowd.json; at a closer start of the field,
+ * courtyard-crowd-closer.json). `rings` names a ring of its own for a window by the window's key of
+ * config/showcase.json (wayIn); `seen` asks that the ride stop only where the pillar stands whole in the view
+ * and every body the measure counts stands inside the view.
+ */
+export interface CrowdWay { pillar: number; share: number; seconds: number; ring: Ring; capS: number; reachL: number; atLeast: number; eachSide: number; rings?: Record<string, Ring>; seen?: boolean }
+/** The way as a window rides it: the ring the way names for that window where it names one, else the way's own. */
+export function wayIn(way: CrowdWay, window: string): CrowdWay {
+  const own = way.rings?.[window];
+  return own === undefined ? way : { ...way, ring: own };
+}
+/** True where the pillar `id` stands whole inside the view (its middle and its radius, the rules' own). */
+export function pillarWhole(state: State, id: number): boolean {
+  const p = pillarsOf(state).find((q) => q.id === id);
+  if (!p) throw new Error(`the Courtyard has no pillar ${id}`);
+  const v = state.view;
+  return Math.abs(p.x - v.x) + p.r < v.w / 2 && Math.abs(p.y - v.y) + p.r < v.h / 2;
+}
+/**
+ * True where the crowd stands about the way's pillar as its measure says: enough bodies within its reach, and
+ * enough of them on each of its four sides; where the way asks `seen`, the pillar whole in the view and every
+ * one of those bodies inside the view besides.
+ */
 export function crowdStands(state: State, way: CrowdWay): boolean {
   const q = crowdAbout(state, way.pillar, way.reachL);
-  return q.within >= way.atLeast && Math.min(q.left, q.right) >= way.eachSide && Math.min(q.over, q.under) >= way.eachSide;
+  if (!(q.within >= way.atLeast && Math.min(q.left, q.right) >= way.eachSide && Math.min(q.over, q.under) >= way.eachSide)) return false;
+  return way.seen !== true || (q.seen === q.within && pillarWhole(state, way.pillar));
 }
 /** The whole ride of that still: toward the pillar, then the ring until the crowd stands about the pillar (or the way's cap of seconds). */
 export function rideToCrowd(sim: Sim, way: CrowdWay, each: Step = NO_STEP): { to: Ridden; round: Ridden; crowd: Crowd } {

@@ -4,6 +4,8 @@
 // and the place it is (src/sim/contract/types.ts, Hazard.prev, H9) and no word of where it left the bow or
 // how far it has come. So the scene keeps, for every missile it sees, the place it first saw it leave from,
 // the way it flies and the length of the way behind it.
+// T49: the rules now have the two words (types.ts, Hazard.mouth, Hazard.flown); where a shot's maker writes
+// them the scene hands those on (model.ts, hazard) and this memory is for a shot whose maker writes none.
 // Everything here moves in ticks of the rules: the same run gives the same list at any picture rate.
 import type { State } from '../../sim/contract/index';
 import { isShot } from './footprint';

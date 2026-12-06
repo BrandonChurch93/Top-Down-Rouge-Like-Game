@@ -14,6 +14,7 @@ import { clearedOf, lastLand } from './g2/account';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 
 export const screens = ['world_map'] as const;
 
@@ -342,7 +343,9 @@ export function show(elements: LayoutElement[], view: MapView, shape: Family): v
   showLands(elements, view, shape);
 }
 
-export const bind: Binder = (elements, ctx) => show(elements, viewIn<MapView>(ctx) ?? newSaveView(), ctx.file.shape);
+const laid: Binder = (elements, ctx) => show(elements, viewIn<MapView>(ctx) ?? newSaveView(), ctx.file.shape);
+/** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
+export const bind: Binder = walleted(laid);
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

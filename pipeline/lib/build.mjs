@@ -867,6 +867,7 @@ export function buildData(root, opt = {}) {
     settingsFromProse: proseSettings.count,
     settingsFromAddenda: addendaSettings.count,
     addendaRead: addendaSettings.files,
+    addendaSetAnew: addendaSettings.setAnew,
     ownTables: ownTables.counts,
     attackCards: attackCards.counts,
     soundTriggers: soundTriggers.counts,

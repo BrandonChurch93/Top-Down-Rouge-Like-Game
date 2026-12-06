@@ -7,7 +7,7 @@ import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import { BELLSIDE_SINKHOLE_KEY, bellsideSinkhole, sinkholeOwn } from '../../../src/sim/boss/breaker-la3';
 import { RIDER_PASSING, solidCircle } from '../../../src/sim/contract/index';
-import type { Barrier, LevelId, Solid, Vec } from '../../../src/sim/contract/index';
+import type { Barrier, BarrierWhat, LevelId, Solid, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, hazard, hit, own, phaseLog, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -39,6 +39,9 @@ function colossus(strong = false): BossFixture {
 function ringOf(f: BossFixture): { x: number; y: number; r: number } {
   return f.state.boss!.ring!;
 }
+
+/** T49: the sinkhole's word of the contract's closed list (types.ts, BARRIER_WHATS); tsc holds the name. */
+const DISK: BarrierWhat = 'disk';
 
 function barriers(f: BossFixture): Barrier[] {
   return f.state.field.barriers ?? [];
@@ -136,6 +139,8 @@ describe('Bellside Sinkhole: the disk (l.33)', () => {
     expect(laid.length).toBe(1);
     const b = laid[0]!;
     expect(b.class).toBe('barrier');
+    // T49: the maker says what it raises (the contract's BARRIER_WHATS), and the field copies the word.
+    expect(b.what).toBe(DISK);
     expect(b.shape).toEqual(solidCircle(sinkholeOwn(f.state.boss!).x, sinkholeOwn(f.state.boss!).y, o.r));
     expect(b.until - f.state.clock.tick).toBe(f.ctx.ticks(f.data.number('colossus.sinkhole.life_s')));
     expect(b.owner).toBe('boss');
