@@ -121,6 +121,11 @@ export const LEVEL_UP = {
     /** The stations along a ray; its light along it is (1 - the share of its length)^`fade`: it fades to nothing. */
     stations: 7,
     fade: 1.3,
+    /**
+     * PICK (the sweep's sheet of Dec 6, 2026: the rays met in a hub of thin lines behind the middle letters): a ray
+     * has no light at the words' middle and comes up over this share of its length, slowly at first (by the square).
+     */
+    root: 0.3,
     /** A ray's strongest corner at the whole light. */
     light: 0.5,
     /** How pale it is at its root. */
@@ -340,6 +345,9 @@ export function raysLight(words: { light: number; fall: number } | null): number
   return words === null ? 0 : clamp(words.light) * smooth(words.fall);
 }
 
+/** The stations of a ray's root: its first, its middle and its end. */
+const ROOT_STATIONS = 3;
+
 /**
  * THE RAYS behind the words: `rays` is the schedule's word; `turn` the share that goes round (addendum 044; read
  * where they turn, never where they stand still); `light` 0 to 1, given by the layer (`raysLight`). A fan of
@@ -359,11 +367,13 @@ export function levelUpRays(rays: 'turning' | 'still' | null, turn: number | nul
     const length = between(k.length, dealt(i, 13));
     let last = -1;
     for (let st = 0; st < k.stations; st++) {
-      const along = st / (k.stations - 1);
+      // the stations: the middle, half way up the root, the root's end, then evenly to the ray's end
+      const along = st < ROOT_STATIONS ? (k.root * st) / (ROOT_STATIONS - 1) : k.root + ((1 - k.root) * (st - ROOT_STATIONS + 1)) / (k.stations - ROOT_STATIONS);
+      const up = Math.min(1, along / k.root);
       const far = along * length;
       const at = (a: number, strength: number, pale: number): number => corner(lights, cx + far * rx * Math.cos(a), cy + far * ry * Math.sin(a), strength, pale);
       const first = at(angle - half, 0, 0);
-      at(angle, whole * Math.pow(1 - along, k.fade), k.pale * (1 - along));
+      at(angle, whole * up * up * Math.pow(1 - along, k.fade), k.pale * (1 - along));
       at(angle + half, 0, 0);
       if (last >= 0) lights.indices.push(last, first, last + 1, last + 1, first, first + 1, last + 1, first + 1, last + 2, last + 2, first + 1, first + 2);
       last = first;
