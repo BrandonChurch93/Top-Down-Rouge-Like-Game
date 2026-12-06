@@ -4,6 +4,7 @@
   "size": {
     "px": 544,
     "L": 0.7,
+    "closer": "field_zoom_start",
     "pick": "game-plan/BALANCE-feel.md l.236: Light, drawn length 0.70 L, and no setting holds it; l.244: among `Size: 1x` regulars the health class picks the row, and the Rookery Gargoyle is of Light health (game-plan/ENEMIES-rosters.md l.98 to l.104). 544 px is EN2-3's width on the approved sheet (tail tip to the far wing's tip; the drawn length is laid along the width of this body, RECIPE.md, SIZE), measured by cut-keys.py on passed-in/EN2-3-crop-alpha.png, to which it scales the scale figure of every sheet. tests/world/bodies/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
   },
   "anchor": [
