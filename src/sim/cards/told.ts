@@ -22,9 +22,16 @@
 //       the pick that is not ready now"): undone by asking card.kind === 'weapon' in `cardTold`.
 //   (b) ready is said of EVOLUTIONS alone: a pick that makes a fusion ready shows no tag and no HUD mark:
 //       undone in `evolutions`, by dropping its test of the kind.
-import type { Ctx, DataId, HandCard, SimEventBody, State } from '../contract/index';
+//
+// THE DOOR OF THE HAND'S FOUR TOOLS (the lead's row of Dec 6, 2026, 1:47 PM MT), `toolTold`, at the foot of
+// this file: why each of Reroll, Hold, Banish and Skip stands ready or dim on the standing hand. The rules of
+// section C of game-plan/GAME-PLAN-exact-rules.md are written there ONCE: the cards' four refusals
+// (index.ts: skip, reroll, hold, and Banish at its ask and at its confirm) read it, and the screen binds its dim
+// lines to it (game-plan/GAME-PLAN-text.md, run.card.tool_dim_reroll, _used, _hold, _banish, _skip). Read-only
+// as the rest of the file: no word of the state, no event, no hashed key, no line of the contract.
+import type { Ctx, DataId, HandCard, HandOverlay, SimEventBody, State } from '../contract/index';
 import { readyRecipes, updateMutation } from '../weapons/recipes';
-import { place } from './hand';
+import { canReroll, place } from './hand';
 
 /** What a card tells of its pick beyond its rank. */
 export interface CardTold {
@@ -93,4 +100,53 @@ export function cardTold(state: State, card: HandCard): CardTold {
 /** True when the carried weapon stands ready to evolve now: the same word as the hand's tag, for the HUD's slot. */
 export function slotReady(state: State, item: DataId): boolean {
   return evolutions(state).includes(item);
+}
+
+/**
+ * Why a tool of the hand stands as it does:
+ *   ready   it acts when pressed (Hold and Banish on a card of an item);
+ *   used    its charge is spent (run.card.tool_dim_used);
+ *   noItem  the hand holds fallbacks alone, so no tool has an item to work on (exact-rules C1; the lines
+ *           run.card.tool_dim_hold, _banish, _skip, and _reroll: "No choices to redraw");
+ *   fixed   Reroll alone: a Reroll would change no place (exact-rules C2: every item is pinned, or no legal
+ *           item stands outside the hand), so it is dim and spends nothing;
+ *   held    Hold alone: a reserve is going out already (exact-rules C3, at most one).
+ */
+export type ToolWord = 'ready' | 'used' | 'noItem' | 'fixed' | 'held';
+
+/** What the four tools of a hand tell, each by the name of its input. */
+export interface ToolTold {
+  reroll: ToolWord;
+  hold: ToolWord;
+  banish: ToolWord;
+  skip: ToolWord;
+}
+
+/**
+ * What each tool of the standing hand tells. The reasons are tried in the order the lead ruled (Dec 6, 2026,
+ * 1:47 PM MT): used, noItem, fixed, held; "a tool with no charge says used first". So at the plan's one charge
+ * of Hold (starting_holds, game-plan/BALANCE.md l.1048) a reserve going out has spent it, and Hold says used,
+ * never held (tests/sim/cards/tool-told.test.ts); held is told the day a Ride is given a second charge.
+ *
+ * The door tells the TOOL, not a place of the hand: a Hold or a Banish told ready and pressed on a fallback
+ * of a mixed hand is still refused, by the one line of index.ts that reads the pressed card. The guard of the
+ * input (exact-rules B5) and the standing confirm of a Banish (C6) are not told here either: they hold every
+ * input alike, not a tool.
+ *
+ * PICK (game-plan/GAME-PLAN-exact-rules.md l.33, C1, names no reason of Reroll's own on a fallback-only
+ * hand; game-plan/GAME-PLAN-text.md l.167 gives Reroll the one dim line, "All shown cards are fixed"): on a
+ * hand of fallbacks alone Reroll tells noItem, not fixed, so that all four tools give one reason there.
+ * Undone by dropping `bare` from the line of reroll; both words take the same line of the screen.
+ * PICK (exact-rules l.33, C1: "Skip has no charge or counter"; the lead's five words name no sixth): Skip is
+ * never used; it tells noItem or ready.
+ */
+export function toolTold(state: State, hand: HandOverlay): ToolTold {
+  const bare = !hand.cards.some((card) => card.item !== null);
+  const spent = (tool: 'reroll' | 'hold' | 'banish'): boolean => state.charges[tool] <= 0;
+  return {
+    reroll: spent('reroll') ? 'used' : bare ? 'noItem' : !canReroll(state, hand.cards, hand.handNo) ? 'fixed' : 'ready',
+    hold: spent('hold') ? 'used' : bare ? 'noItem' : state.xp.held !== null ? 'held' : 'ready',
+    banish: spent('banish') ? 'used' : bare ? 'noItem' : 'ready',
+    skip: bare ? 'noItem' : 'ready',
+  };
 }

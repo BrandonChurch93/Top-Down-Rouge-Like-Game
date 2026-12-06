@@ -21,7 +21,7 @@ import type { HandOverlay, State } from '../../../src/sim/contract/index';
 import { poolOf } from '../../../src/sim/cards/hand';
 import { toolTold } from '../../../src/sim/cards/told';
 import type { ToolTold } from '../../../src/sim/cards/told';
-import { answer, cap, carry, fullBuild, handOf, openQueued, resume, rig } from './helpers';
+import { answer, arm, cap, carry, fullBuild, handOf, openQueued, resume, rig } from './helpers';
 import type { Rig } from './helpers';
 import { CARRIED_FILE_MS } from './helpers';
 
@@ -72,6 +72,8 @@ const itemPlace = (hand: HandOverlay): number => Math.max(NONE, hand.cards.findI
 /** A tool pressed on a copy of the ride (Close and Resume's own copy): true when the press left the copy other than it was. */
 function acts(r: Rig, tool: Tool): boolean {
   const copy = resume(r);
+  // The guard is let run out first (helpers.ts, arm), so that what differs after is the press's own.
+  arm(copy.state);
   const before = JSON.stringify(copy.state);
   answer(copy, tool === 'reroll' || tool === 'skip' ? { type: tool } : { type: tool, position: itemPlace(handOf(copy.state)) });
   return JSON.stringify(copy.state) !== before;
@@ -132,13 +134,13 @@ describe('toolTold: what each tool of the standing hand tells (exact-rules, sect
   it('is read-only: the state\'s hash, its every word and its events stand as they were', () => {
     for (const r of [start(), fallbacksAlone(), nothingOutside()]) {
       if (r.state.run.overlay === null) openQueued(r);
-      r.ctx.takeEvents();
+      r.ctx.events.length = NONE;
       const hash = hashState(r.state);
       const words = JSON.stringify(r.state);
       told(r);
       expect(hashState(r.state)).toBe(hash);
       expect(JSON.stringify(r.state)).toBe(words);
-      expect(r.ctx.takeEvents()).toEqual([]);
+      expect(r.ctx.events).toEqual([]);
     }
   });
 });
