@@ -36,13 +36,13 @@
 // passes through it on every ride that starts closer (src/sim/rider/field-zoom.ts). To undo: ORDERED.
 // Without WARNING_SAY the file holds the measure's own bed on one window (the control and the bounds of a
 // share); with it, it measures everything and writes out/work/scene/t52/warning-seen.json.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { settingNumber } from '../../../src/data/index';
 import { riderRadius } from '../../../src/scenes/level/kinds';
 import { STEER_GRID, ZOOM_NONE, buildData, fieldZoomStart, firstRideStart, makeFixture, viewAtStart, wholeOf } from '../../../src/sim/contract/index';
-import type { Fixture, Hazard, HazardShape, SimData, ViewSize } from '../../../src/sim/contract/index';
+import type { Fixture, Hazard, HazardShape, SimData, State, ViewSize } from '../../../src/sim/contract/index';
 import { eliteHas, eliteNumber } from '../../../src/sim/enemies/elites/index';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { rider } from '../../../src/sim/rider/index';
@@ -50,6 +50,7 @@ import { windowView } from '../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { NEVER, PLAYS, makeEliteBed, stepWhile } from '../../sim/enemies/elites/bed';
 import type { EliteBed, Play } from '../../sim/enemies/elites/bed';
+import { storedRide } from './stored-ride';
 
 /** A test of this file rides no loop of the game but many beds: its own limit, in milliseconds. */
 const RIDE_MS = 1_200_000;
@@ -154,7 +155,7 @@ const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') 
 const harmOf = (bed: EliteBed, heading: string): Hazard[] => bed.hazards().filter((h) => h.card === heading && h.own['harm'] === true);
 
 /** The share of a painted shape (grown by `grow`) that lies outside the window, and under the strip inside it; counted on the grid. */
-function hidden(shape: HazardShape, grow: number, v: EliteBed['state']['view'], from?: { x: number; y: number }): { out: number; strip: number; gap: number } {
+function hidden(shape: HazardShape, grow: number, v: State['view'], from?: { x: number; y: number }): { out: number; strip: number; gap: number } {
   const s = wholeOf(shape);
   let x0: number; let y0: number; let x1: number; let y1: number;
   if (s.kind === 'circle') { x0 = s.x - s.r; x1 = s.x + s.r; y0 = s.y - s.r; y1 = s.y + s.r; }
@@ -293,5 +294,34 @@ describe('how much of an elite\'s warning can be hidden at the step it begins to
       lines.push(`${win.name} ${view} ${way}: worst ${pct(worst.hid)} (out ${pct(worst.out)}, strip ${pct(worst.strip)}; body ${pct(worst.bodyHid)}) ${worst.card}, ${worst.side}, at ${worst.share} of its distance, ${worst.steps} steps; cards of ${cards.size} with any hidden ${over(Number.MIN_VALUE)}, a quarter ${over(1 / 4)}, a half ${over(1 / 2)}, all ${whole}`);
     }
     console.log(lines.join('\n'));
+  }, RIDE_MS);
+
+  it.runIf(SAY)('MET ON THE STORED RIDES, written out: every mark of an elite, a named elite or a boss at the step it begins to hurt, as the ride was recorded', () => {
+    const met: { ride: string; step: number; tick: number; window: string; view: number; attack: string; card: string | undefined; body: string; form: string; out: number; strip: number; hid: number; bodyHid: number; gap: number; lasts: number; shape: Hazard['shape']; at: { x: number; y: number; w: number; h: number; strip: number }; knight: { x: number; y: number }; by: { x: number; y: number; r: number } }[] = [];
+    let marks = 0;
+    for (const name of readdirSync('replays').filter((f) => f.endsWith('.json')).sort()) {
+      const { file, sim, inputsAt } = storedRide(`replays/${name}`);
+      const seen = new Set<number>();
+      // The loop is bound by the ride's own length.
+      for (let n = 0; n < file.steps && sim.state.run.end === null; n++) {
+        sim.step(inputsAt(sim.state.run.gateTick));
+        const st = sim.state;
+        for (const h of st.hazards) {
+          if (h.phase !== 'live' || seen.has(h.id)) continue;
+          seen.add(h.id);
+          const by = st.enemies.find((e) => e.id === h.ownerId);
+          if (by === undefined || by.form === 'regular') continue;
+          marks++;
+          const got = hidden(h.shape, PAINT, st.view, st.rider.pos);
+          const body = hidden({ kind: 'circle', x: by.pos.x, y: by.pos.y, r: by.radius }, 0, st.view);
+          met.push({ ride: name, step: st.run.gateTick, tick: st.clock.tick, window: file.capRow, view: st.view.zoom, attack: h.attack, card: h.card, body: by.body, form: by.form, out: got.out, strip: got.strip, hid: got.out + got.strip, bodyHid: body.out + body.strip, gap: got.gap, lasts: h.endAt - h.liveAt, shape: h.shape, at: { x: st.view.x, y: st.view.y, w: st.view.w, h: st.view.h, strip: st.view.base.hudTop * st.view.zoom }, knight: { x: st.rider.pos.x, y: st.rider.pos.y }, by: { x: by.pos.x, y: by.pos.y, r: by.radius } });
+        }
+      }
+    }
+    mkdirSync('out/work/scene/t52', { recursive: true });
+    writeFileSync('out/work/scene/t52/warning-met.json', JSON.stringify({ marks, met }));
+    const some = met.filter((m) => m.hid > 0);
+    console.log(`stored rides: ${marks} marks of an elite or a boss began to hurt; ${some.length} with some of the paint hidden, ${met.filter((m) => m.hid >= 1 / 2).length} with half or more, ${met.filter((m) => m.hid >= 1).length} whole`);
+    expect(marks).toBeGreaterThan(0);
   }, RIDE_MS);
 });
