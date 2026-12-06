@@ -3,6 +3,99 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## T50, ONE SHA MORE: THE AIM BY THE CONTRACT'S WORD, THE QUIET MARK'S RULES, THE CLOSER VIEW'S ROWS (written Dec 5, 11:26 PM MT by my clock; a hand-in)
+
+Branch agent/scene-cap, sha af213ec016d652aaefc70365887e67369e37c433, over the taken bec6f8fe. It holds main
+054cb0eab64119687111e5304adfd9751b198574, the contract's agent/contract-t50 f9681fcd742a84ca6edf30c5265322b5468d5497
+by a merge (89003f5c) and the rider's agent/rider-field-dir f8ab88035a60cc5f78e7ba4847dc473c26dbd195 by a merge
+(b4a78056) (MEASURED: `git merge-base --is-ancestor` each, exit 0). src/data/MANIFEST.json not moved.
+It does NOT hold DV70, the weapons' facingDir or the marks painter's blade: the union is the trial's.
+
+### 0. MEASURED (the gate ruled at 10:08 PM; THE WHOLE npm test: NOT RUN, it is the trial's)
+
+- tsc: `npx tsc --noEmit -p .` exit 0 on af213ec0.
+- tests/scenes whole (`nice -n 15 npx vitest run tests/scenes`), 11:13:50 to 11:17:23 PM on af213ec0, the data as
+  it stands (field_zoom_start 1.00): **151 files passed of 151; 810 tests passed, 0 failed** (211 s).
+- The quick list (the command of every hand-in of mine), 11:17:23 to 11:25:21 PM on af213ec0:
+  **342 files passed of 342; 4,799 tests passed, 0 failed, 44 skipped, 1 expected fail** (476 s).
+- `nice -n 15 npm run build`: exit 0 at 11:25:36 PM on af213ec0 (dist 3,727 files, 137,118,285 B, 0 paths not
+  relative, 0 outside addresses that could be loaded).
+- Beside those three, which ran one after another: reading files, reading addendum 037, `git ls-remote`, this
+  report's draft. Nothing written under src/ or tests/, no browser, no other vitest.
+- THE CLOSER VIEW (the rule of 7:56 PM), with the one line `field_zoom_start` 0.75 laid over
+  src/data/settings.json, committed nowhere and put back (`git status --short` empty after):
+  - before the cures, on 6b96135a: tests/scenes **8 files failed, 14 tests failed, 792 passed**
+    (out/work/scene/cap/closer-075.log);
+  - after them, on 7e3b2a71, 11:03:23 to 11:05:57 PM: **1 file failed of 151; 2 tests failed, 808 passed**
+    (out/work/scene/cap/closer-075-cured2.log). The two are the stored rides la1-1-death.json and
+    la1-1-death-revive.json of tests/scenes/level/marks-under-rider.test.ts, l.141 `expected 0 to be greater
+    than 0`: played at a view the ride was not recorded at, the knight meets no danger mark before he dies
+    (0 steps with a mark listed of 12,957 and of 14,059; at 1.00 it is 1,956 and 2,023). No mark was listed
+    over him. NOT CURED BY ME: the rides are recorded anew once on the T50 trial (addendum 036, rule 10) and the
+    test is the guard against an empty field; it will be red on a tree that holds DV70 until then.
+  - af213ec0 differs from 7e3b2a71 by that one test file alone (below); it was not run again at 0.75.
+- PICKS of the scene: 198 (`node tools/picks.mjs`, counted, work/PICKS.md put back).
+- Disk: 3,426 MB free at 11:25 PM (`df -m`).
+
+### 1. WHAT IT HOLDS
+
+1. THE PRIVATE PAIR IS UNDONE (the ruling of 10:44 PM). src/scenes/level/aim.ts is one line:
+   `aimWay(state) = rider.faceTold !== undefined ? { x: rider.faceTold, y: 0 } : rider.dir`. No line of the scene
+   reads rider.own for it; AIM_FROM_THE_PRIVATE_PAIR is gone. Every place of the scene that knew two sides reads
+   it: the quiet mark's angle (model.ts l.2465), the sweeps' sense (l.1167, l.3528), the Charge's block (l.1340),
+   the Lance's and a blow's angle (l.3564, l.4066).
+   RED FIRST: 2d0464aa, tests/scenes/level/aim-way.test.ts 7 failed, 4 passed of 11 (the bed lays the private
+   pair a quarter turned from rider.dir; and the lead's test, "a told side with a ride straight up: the mark
+   lies level to the told side"). CURE d17e31e9: 3 files, 17 passed.
+2. THE QUIET MARK GOES WITH THE BAR UNDER HIS MOUNT (addendum 036, rule 8). model.ts `mountBarHidden(state)`
+   (health 0 or the rider down, or the Revive prompt) is the one rule of the bar and of the mark.
+   RED FIRST df561a0d (1 failed, 11 passed of 12); cure 6b96135a.
+3. THE LEAD'S LINE OF 10:57 PM: MY LAYER DOES NOT DIM THE ITEM (warning, facing). The scene multiplies nothing
+   by Effect brightness: it hands `sink.brightnessPct` to the painters, and the dim inside a danger mark lays a
+   second time only a look whose painter says `dimInMark`. Held by the new
+   tests/scenes/level/facing-mark-plain.test.ts (2 tests): the item is the same under Reduce motion, every
+   Flashing word and Guide arrows off; inside a live danger mark, under every Effect brightness, its painter's
+   part reaches the picture ONCE at the strength asked, with a red control (a listed look is laid twice, the
+   second at `effect_in_mark_alpha`). No cure was needed, so no red of the scene stands before it.
+4. THE BOSS BUILDER'S ROW J 59 (the lead's mail of 11:09 PM): ALREADY HELD. CUT_BEHIND (footprint.ts l.41) is
+   `['lane', 'stampede', 'chevrons']` since 1ea9539d, which is in the taken bec6f8fe and not yet in main
+   (MEASURED: `git merge-base --is-ancestor`); model.ts l.3809 cuts by it; tests/scenes/level/hazard-mark.test.ts
+   l.272 on holds the list and the cut of every kind. His reading was of main.
+5. THE CLOSER VIEW'S ROWS (the rule of 7:56 PM; addendum 035, rule 3). demoScene and capScene take the zoom a
+   field starts at. Laid at ZOOM_NONE by name, not being about the view: ground-layer's bed, view (2 tests),
+   seam (1), map-walls' bed, model (the shake's amounts; the sizes), screen-shake-door's bed. The causes: at a
+   closer view the demo's marks lie across its solids, so the view lays the 20 parts of a line's cut about a
+   solid that the table does not give (the counts 560/540, 568/548, 438/418); no window is larger than the map
+   at 0.75; a hand stands during the elite's cue at 0.75 (coming.test.ts now reads the picture's own moment and
+   camera). ONE MORE TEST where the rule reads the view: screen-shake-door, "at a closer view (every row of
+   field_zoom_start_choices): the move is the plan's amount times the zoom; the roll is the same angle".
+6. TESTS THAT TURNED THE KNIGHT BY HIS PICTURE'S SIDE ALONE turn rider.dir with it (run.ts, `rideLevel`):
+   charge-seams (3 places), seam-marks, seam-rider, weapon-shapes (2). They were red under the undo, rightly.
+7. marks-under-rider: the knight's own quiet mark is held under him like every mark and is NOT counted as a mark
+   the ride put on the field (with the painter laid it is listed at every step, and the guard against an empty
+   field would have passed on it alone).
+8. THE DEV PAGE'S AIM RIDE and src/scenes/level/dev/aim-stills.mjs (8b1249ca, e451bad4): each forward weapon
+   carried alone, ridden right, up, down and aslant; the script proves the panels of a sheet differ or exits 1.
+
+### 2. PICKS (198 of the scene; one new, one gone)
+
+- NEW, model.ts at the quiet mark (addendum 036, rule 8: "hidden where that bar is hidden, by the scene's rule
+  for that bar"; "No setting for the player is added"): the player's Health bar under mount turned OFF, and a
+  pack with no health mark, do NOT take the mark away (rule 7 has it "always" point where the weapons strike).
+  To undo: `this.mountBarOn &&` before the rule's call.
+- GONE: AIM_FROM_THE_PRIVATE_PAIR.
+
+### 3. NOT DONE
+
+- The whole npm test: NOT RUN (the trial's, by the ruling of 10:08 PM).
+- The stills of each forward weapon up, down and aslant beside the knight: owed at the cut, mailed apart; the
+  ones made so far are of a probe (the weapons' c6b6d5ce patch over main 054cb0ea) and are STATED.
+- The two stored rides at 0.75 (0 MEASURED above): the trial's recording.
+- Frost Horn's cone is painted OVER the knight when he rides up (seen on the probe's sheet; T51, my pick: its
+  sector joins SHAPES_UNDER_THE_KNIGHT).
+- The 6, 7 and 8 pixels by 1 of 255: the cause is not named (a row of T51, by the lead's word).
+- Addendum 037 (Level Up): read; no row of it is the scene's ("no new door of the scene").
+
 ## T50: THE GROUND CAP, AND THE WAY HIS FORWARD WEAPONS GO IN THE SCENE (written Dec 5, 10:36 PM MT by my clock; a hand-in)
 
 Branch agent/scene-cap, sha bec6f8fe5a50205bfc26b17a40d6272ecf3536aa. It holds main 054cb0eab64119687111e5304adfd9751b198574 by a merge
