@@ -192,4 +192,19 @@ BY SCRIPT, `ground4.py` (it reads `ground3.py` and `ground2.py`; `ground3.py` ga
 
 WHAT A FRESH EYE WOULD FAULT: `fourth-sheet-faults.txt`, word for word on every page. WHICH LAYER OF THE DUSK IS WHOSE: `fourth-sheet-dusk.txt`, on every page.
 
+## THE DUSK AS A MOCK, ONE PAGE FOR BRANDON (the lead's mail of Dec 6, 2026, 3:04 AM MT, (3); made from 3:05 AM MT; the page's last making is in the report)
+
+NO TAKE was made. `python3 assets-src/floor-la2/dusk_mock.py` makes ONE PAGE and `proof/dusk-mock.json`: the wide window at the closer start; at the left the approved picture (key LA2, read from git, held to `references/approved/APPROVED.tsv`), at the right the fourth sheet's ground (the calls of `proof_fourth.py`, the same place, the knight and the two bodies) with the five layers of the dusk LAID BY THE SCRIPT AS A MOCK and marked so on the page; under them, small, the same still without the layers and (my addition) the washes alone without a rim.
+
+THE FIVE LAYERS as the mock lays them (the picks stand at the head of `dusk_mock.py`, each a pick of the mock and no number of the game):
+1. (b) THE GROUND UNDER THE RIM: the bed darker in a soft band at the rim.
+2. THE BODIES.
+3. (a) THE RIM OF TREES AND ROOTS: the approved picture's own pieces: all of it outside a figure drawn by hand about its open ground (`OPEN`, 46 points), with a soft edge, over the bodies.
+4. (c) THE MIST: eight pale ovals. (d) THE PALE SHAFTS: three pale bars, down to the left as in the approved picture. (e) THE DARK TOWARD THE WINDOW'S EDGES, a little blue.
+No layer is laid in an oval about the bodies (`CLEAR_L`): the ground under their feet is the working ground as it is.
+
+PROVED before the page is written: the mock is not the still without the layers px for px; each of the five layers alone changes the still; within a fifth of a L of every body's px the mock IS the still without the layers px for px; the still without the layers is the fourth sheet's still (the ground and the bodies laid as `proof_fourth.py` lays them). The two pictures are shown as large as the limit of bytes allows (the script steps their size down until the page is under it).
+
+WHAT A FRESH EYE WOULD FAULT: `dusk-mock-faults.txt`, word for word on the page.
+
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
