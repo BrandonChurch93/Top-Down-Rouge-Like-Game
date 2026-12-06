@@ -27,16 +27,26 @@
 //   facing(it, sink)   the painter of the scene's item: the blade at the item's place along its `angle`
 //       (radians as atan2(y, x) on the state's ground: 0 to the right, a quarter turn down the screen), with
 //       the numbers of the data. Nothing else of the item is read.
+//   THE ROW (index.ts, MARK_ROWS; the scene builder's mail of Dec 5, 2026, 10:07 PM MT: "ONE ITEM, kind
+//       `warning`, look `facing`, form '' ... LISTED ONLY where a painter answers for (warning, facing, '')
+//       that is NOT the kind's painter for any look: register it by its own look"; `size` is the knight's
+//       radius, which the blade does not read): the marks register (warning, facing) for every form, after
+//       the kind's own row for every look, with a painter that is not that row's. An item listed a second
+//       time as a pale line over the bodies (`line`, addendum 029) lays nothing: the blade lies under every
+//       body. A throw inside it stops no picture, is kept in painterFaults, and lays NO plain line in its
+//       place (the blade is no danger: nothing the player must see).
 //
 // Written BEFORE the painter (red first). No picture is read.
 // THE RED, Dec 5, 2026, 10:04 PM MT, on the tree before the painter (09a45a20): the file fails whole, no test
 // runs (src/world/marks/facing.ts is not there). The two tests of the data's names stay red until the names
 // stand in src/data (addendum 034, the lead's).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingWord } from '../../../src/data/settings';
 import * as blade from '../../../src/world/marks/facing';
 import { FACING } from '../../../src/world/marks/facing';
+import { ANY } from '../../../src/world/index';
+import { MARK_ROWS, painterFaults } from '../../../src/world/marks/index';
 import { READ_LIMIT_MS } from './limits';
 import { inPart, item, recorder, type Part } from './raster';
 
@@ -233,6 +243,57 @@ describe('the facing blade: its numbers are the data\'s, read by name', () => {
       const other = recorder(0, 999);
       blade.facing(item(blade.FACING_KIND, { look: FACING.look, x: AT.x, y: AT.y, angle: way, size: 9, size2: 4, x2: 7, y2: 7, t: 55, value: 3, flags: 255, facing: -1, arc: 1 }), other.sink);
       expect(other.parts).toEqual(want.parts);
+    }
+  }, READ_LIMIT_MS);
+});
+
+describe('the facing blade: a row of the marks, by its own look', () => {
+  const row = MARK_ROWS.find(([kind, look]) => kind === blade.FACING_KIND && look === FACING.look);
+  const any = MARK_ROWS.find(([kind, look]) => kind === blade.FACING_KIND && look === ANY);
+
+  it('is the kind warning with the look facing, as the scene lists it', () => {
+    expect(blade.FACING_KIND).toBe('warning');
+    expect(FACING.look).toBe('facing');
+  }, READ_LIMIT_MS);
+
+  it('has a painter of its own, after the kind\'s row for every look and not that row\'s painter', () => {
+    expect(row).toBeDefined();
+    expect(any).toBeDefined();
+    expect(row![2]).not.toBe(any![2]);
+    expect(MARK_ROWS.indexOf(row!)).toBeGreaterThan(MARK_ROWS.indexOf(any!));
+    // The first row of the kind stays the kind's own (the tests of the pale line read it so).
+    expect(MARK_ROWS.find(([kind]) => kind === blade.FACING_KIND)).toBe(any);
+  }, READ_LIMIT_MS);
+
+  it('lays the blade for the scene\'s item, and nothing for its second listing as a pale line', () => {
+    const want = recorder();
+    blade.paintBlade(want.sink, AT.x, AT.y, -0.9, blade.bladeNumbers());
+    const got = recorder();
+    row![2](item(blade.FACING_KIND, { id: 0, look: FACING.look, x: AT.x, y: AT.y, angle: -0.9, size: 0.4 }), got.sink);
+    expect(got.parts).toEqual(want.parts);
+    expect(got.parts.length).toBe(2);
+    const over = recorder();
+    row![2](item(blade.FACING_KIND, { id: 0, look: FACING.look, x: AT.x, y: AT.y, angle: -0.9, size: 0.4, line: true } as never), over.sink);
+    expect(over.parts).toEqual([]);
+  }, READ_LIMIT_MS);
+
+  it('stops no picture where it throws, says so once, and lays no plain line in its place', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const before = painterFaults().length;
+      const laidAfter: string[] = [];
+      const sink: WorldSink = {
+        add(shape) { if (shape === 'tri') throw new Error('the test\'s own throw in the blade'); laidAfter.push(shape); },
+        picture() { throw new Error('the blade lays no picture'); }, now: 0, pointL: 0,
+      };
+      const it0 = item(blade.FACING_KIND, { id: 0, look: FACING.look, x: AT.x, y: AT.y, angle: 0.2, size: 0.4 });
+      expect(() => row![2](it0, sink)).not.toThrow();
+      expect(() => row![2](it0, sink)).not.toThrow();
+      expect(laidAfter).toEqual([]);
+      expect(painterFaults().length).toBe(before + 1);
+      expect(painterFaults()[before]).toContain('the test\'s own throw in the blade');
+    } finally {
+      warn.mockRestore();
     }
   }, READ_LIMIT_MS);
 });

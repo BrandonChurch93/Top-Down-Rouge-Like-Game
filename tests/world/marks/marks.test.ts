@@ -558,7 +558,8 @@ describe('the rows', () => {
   it('registers its rows through the seam, and a second call changes nothing', () => {
     const seen: string[] = [];
     expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(MARK_ROWS.length);
-    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*']);
+    // The facing blade's row (facing.ts; the scene's item of kind warning with the look facing) comes last.
+    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*', 'warning|facing|*']);
     // The ring of a hit on the rider is no row of this part since MARKS 13 (index.ts, MARK_ROWS).
     expect(seen.join(' ')).not.toContain('riderHit');
     try {
@@ -824,7 +825,11 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
     // row's looks and has not that word yet (main from T32 to T33: SCENE 28 alone) lists no `coming`, and the
     // marks' row is then ahead of the scene's list and asked for its own look. Where the scene has the word,
     // its list must hold the look, and a look the list holds not is 0 cases and red.
-    const ahead = isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look);
+    // The facing blade is the same case (facing.ts; the scene's switch FACING_MARK of its kinds.ts, its
+    // builder's mail of Dec 5, 2026, 10:07 PM MT): a base whose scene has not that switch yet lists no look
+    // `facing`, and the row is asked for its own look; where the scene has the switch its list must hold it.
+    const aheadFacing = isList && look === 'facing' && !('FACING_MARK' in sceneKinds) && !listed.some(([l]) => l === look);
+    const ahead = aheadFacing || (isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look));
     const cases: [string, string][] = isList && !ahead ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
     it(`the row ${kind}${look === ANY ? '' : ` ${look}`}: the scene names its looks, ${cases.length} cases`, () => {
       expect(cases.length).toBeGreaterThan(0);
