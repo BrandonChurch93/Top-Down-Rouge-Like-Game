@@ -1071,8 +1071,57 @@ export type HazardShape = AnyShape | HoledShape;
  * The elites' builder writes it as the glyph's card's own word (Patch.word), and the hash of a ride that
  * holds the glyph moves with it.
  * WRITER of 'patch.cross': `'patch.cross'` in src/sim/enemies/elites/cards.ts.
+ * T53 (kit/REQUESTS.md R198 and R199, the marks' painter's R-SWEEP-3 and R-SWEEP-4, ruled by the lead Dec 6,
+ * 2026, 7:53 AM MT and ordered 10:16 AM MT; and, by the same order, the word the lords' builder asked for a
+ * front travelling inside a kept mark, his LORD 59): five words of a mark that is KEPT WHOLE while what
+ * hurts moves inside it. For all five the MAKER writes mark.shape the WHOLE footprint as laid at the lock
+ * and mark.from the tell's tick; he does not move mark.shape, in the tell or in the strike, to the hazard's
+ * last tick, and what hurts on a live tick stays Hazard.shape, rewritten by him each live tick. In the tell
+ * Hazard.shape is not ruled (the whole footprint, or what he likes: nothing hurts). The picture's seam shows
+ * the whole mark in every phase and hands what hurts on beside it (src/contracts/world.ts, WorldItem.part).
+ *  - 'sweep.beam': a cone whose strike is a beam turning across it (game-plan/ENEMIES-lords.md, F1 Boreal
+ *    Sweep; the fault the lead took at 7:53 AM MT: the strike was a missile over bare ground and a player
+ *    could not see where it hurt). The mark carries mark.wide the beam's whole breadth in L, from the lock
+ *    (HazardMark.wide), so that a reader has it from the tell's first tick. On a live tick Hazard.shape is
+ *    the beam: a capsule from the fan's point (x0, y0 the mark's x, y) to a far end no farther from it than
+ *    the fan's rOuter, its middle line between the fan's two sides, its r half of mark.wide. The word says
+ *    no turn: which way the beam crosses is read from the state, tick by tick.
+ *  - 'sweep.head' and 'sweep.against.head': a cone across which a narrow head turns (ENEMIES-lords.md, A6
+ *    Hung Chain), with the state's growing angle or against it, as 'sweep' and 'sweep.against' say it: the
+ *    words are those two, a point and one word more. On a live tick Hazard.shape is the head: a sector from
+ *    the fan's point between its two radii, anywhere inside the fan (x, y, rInner and rOuter the mark's, a
+ *    half angle over nought, neither side past a side of the fan).
+ *  - 'cone.front' and 'ring.front': a footprint that stays marked whole to its last live tick while the
+ *    front that hurts travels inside it (game-plan/ENEMIES-lords.md l.31, "Every card marks its exact
+ *    reachable danger"; before the words the told footprint left the scene's list at the strike's first
+ *    tick and the moving front alone was listed, MEASURED by the lords' builder on eight cards). The mark is
+ *    a sector ('cone.front') or a ring ('ring.front'). On a live tick Hazard.shape is the front: a shape of
+ *    the mark's own form about its x, y, its rInner under its rOuter and both inside the mark's; a fan's
+ *    front too of a half angle over nought, neither side past a side of the fan. So a band that moves in or
+ *    out, a wedge that crosses, and the whole footprint itself are fronts.
+ *  Each is its family's word, a point and more: a reader that knows the family alone (markFamilyOf of
+ *  marks.ts) shows the cone, the ring or the sweep it showed before, whole to the last live tick. What the
+ *  front of a word is, a reader asks markFrontOf of marks.ts ('band', 'head', 'beam'; null of every other
+ *  word) and compares no pointed word by name. The rule above is a function, frontStrays of marks.ts, asked
+ *  by the bed of every hazard of every ride. sweepTurnOf says a turn of 'sweep' and 'sweep.against' alone,
+ *  as before, and sweepStrays is asked of those two alone.
+ * PICK (R198 names `wide` on the picture's part "from the tell's first tick" and no place of the state the
+ * scene reads it from): HazardMark.wide, written by the maker with the mark. To undo: take the field out;
+ * the scene reads the breadth of the live capsule and the tell says none.
+ * PICK (the order names "the word for a front travelling inside a kept mark" and no word): two words, one
+ * in each family that has such a card today, and none for a lane (a lane's run is cut behind what hurts
+ * by the scene, 'chevrons'). No word is added for the dress of a tell (the plan's FX6-8 and FX6-5 on four of
+ * the eight cards): teeth in an arc are not ruled (see 'teeth'), and those cards say 'cone.front'. To undo:
+ * take the two words out; their maker writes 'cone' and 'ring' again.
+ * PICK (the place in the list): the sweep's three right behind 'sweep.against' and 'cone.front' behind
+ * them, the cone's kin together; 'ring.front' right behind 'ring'. No reader of src reads a word's place.
+ * WRITER of 'sweep.beam': none yet (`kind: 'sweep.beam'`).
+ * WRITER of 'sweep.head': none yet (`kind: 'sweep.head'`).
+ * WRITER of 'sweep.against.head': none yet (`kind: 'sweep.against.head'`).
+ * WRITER of 'cone.front': none yet (`kind: 'cone.front'`).
+ * WRITER of 'ring.front': none yet (`kind: 'ring.front'`).
  */
-export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**
@@ -1120,6 +1169,14 @@ export interface HazardMark {
   shape: AnyShape;
   from: Tick;
   preview?: boolean;
+  /**
+   * T53 (kit/REQUESTS.md R198; DANGER_MARK_KINDS, 'sweep.beam'): on a mark that says 'sweep.beam' alone, the
+   * beam's whole breadth in L (twice the r of the capsule that hurts in the strike), over nought, written by
+   * the maker with the mark at the lock and not moved after. The scene hands it on from the tell's first
+   * tick (src/contracts/world.ts, WorldItem.part, `wide`). Absent on every other mark: frontStrays of
+   * marks.ts names a beam's mark without it and another word's mark with it.
+   */
+  wide?: number;
 }
 
 /**

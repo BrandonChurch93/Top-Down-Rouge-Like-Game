@@ -346,6 +346,8 @@ describe('the sentences of the three rows, and an item that says each form of `p
       'sweep and sweep.against: on a LIVE item',
       'sweep.beam (kit/REQUESTS.md R198): wide, the beam\'s whole breadth in L, from the tell\'s first tick; on a LIVE item angle beside it',
       'sweep.head and sweep.against.head (R199): on a LIVE item angle and arc',
+      'the beam\'s MIDDLE line and no side of it',
+      'the head\'s MIDDLE way and its half angle, as angle and arc of a sector are',
       'cone.front: on a LIVE item angle, arc, inner and outer',
       'ring.front: on a LIVE item inner and outer',
       'The item is the WHOLE mark in every phase',

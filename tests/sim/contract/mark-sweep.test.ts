@@ -173,7 +173,8 @@ describe('WorldItem.mark and WorldItem.part: the swept fan in the picture', () =
       'The scene copies them from the hazard\'s shape that hurts as the rules hold it on that tick (Hazard.shape',
       'its dir and its halfAngle',
       'Nothing is reckoned from ticks and nothing is laid between two ticks',
-      'Absent in the tell, on a hazard of any other mark and on every other kind',
+      'Absent on an item of the two words in the tell',
+      'Absent on a hazard of every other mark and on every other kind',
     ]) expect(said, bound).toContain(bound);
   });
 
