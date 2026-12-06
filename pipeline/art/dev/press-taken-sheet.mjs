@@ -56,8 +56,8 @@ for (const n of names) {
   const t = first.taken;
   const bar = { x: title.left + t.bar.x * title.kx, y: title.top + t.bar.y * title.ky, width: t.bar.width * title.kx, height: t.bar.height * title.ky };
   const shares = [[t.share, t.fill]];
-  holding = false;
-  let ended = false; let stillAt = null; let stillHeld = false;
+  // The land's files stay held and are let through one at a time, so every share the mark shows is seen.
+  let ended = false; let stillAt = null; let stillHeld = false; let midAt = null;
   for (const end = Date.now() + RIDE_MS; !ended && Date.now() < end;) {
     const route = held.shift();
     if (route !== undefined) await route.continue().catch(() => undefined);
@@ -66,6 +66,8 @@ for (const n of names) {
     if (now.taken === null) ended = true;
     else if (shares.at(-1)[0] !== now.taken.share) {
       shares.push([now.taken.share, now.taken.fill]);
+      // The middle: the first share at or over the half, where the mark shows one.
+      if (midAt === null && now.taken.share >= 1 / 2 && now.screen === 'title') { await shot('mid'); midAt = now.taken.share; }
       await shot('come');
       // The still is the mark's only if the mark still stands at the same share after it was taken.
       const after = await page.evaluate(() => window.game.taken());
@@ -76,14 +78,14 @@ for (const n of names) {
   await page.evaluate(() => { window.game.drawNow(); });
   await shot('field');
   const screen = await page.evaluate(() => window.game.screen().id);
-  facts[n] = { window: `${size.width}x${size.height}`, ride, bar, asking, first: { screen: first.screen, live: first.live, tick: first.tick, pressed: t.pressed, control: t.control }, shares, heldFiles: heldN, comeStill: { share: stillAt, drawnByTheLookBeforeIt: true, theMarkStillStoodAfterIt: stillHeld }, ended, begun, screenAfter: screen, faults };
+  facts[n] = { window: `${size.width}x${size.height}`, ride, bar, asking, first: { screen: first.screen, live: first.live, tick: first.tick, pressed: t.pressed, control: t.control }, shares, heldFiles: heldN, midStill: midAt, comeStill: { share: stillAt, drawnByTheLookBeforeIt: true, theMarkStillStoodAfterIt: stillHeld }, ended, begun, screenAfter: screen, faults };
   console.log(n, JSON.stringify(facts[n]));
   await context.close();
 }
 await browser.close();
 await site.close?.();
 const SH = 420, GAP = 30, LABEL = 56, TOP = 170, PAD = 36;
-const MOMENTS = [['before', 'the Title before the press', 'before'], ['first', 'the first picture after the press', 'after the press'], ['come', "the land's files come: the last share the mark shows", 'files come'], ['field', 'the field stands, the mark is gone', 'the field']];
+const MOMENTS = [['before', 'the Title before the press', 'before'], ['first', 'the first picture after the press', 'after the press'], ['mid', "the land's files come: the first share over the half", 'half'], ['come', 'the last share the mark shows', 'the last'], ['field', 'the field stands, the mark is gone', 'the field']];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const parts = []; const text = [];
 let y = TOP; let W = 0;
@@ -91,10 +93,11 @@ for (const n of names) {
   const w = windows[n]; const f = facts[n];
   const k = SH / w.height; const sw = Math.round(w.width * k);
   text.push(`<text x="${GAP}" y="${y + 40}" font-size="36" fill="#e39627" font-family="DejaVu Sans, sans-serif" font-weight="bold">${esc(`${n} ${w.width}x${w.height}`)}</text>`);
-  text.push(`<text x="${GAP + 640}" y="${y + 40}" font-size="26" fill="#b9ad8e" font-family="DejaVu Sans, sans-serif">${esc(`the bar ${f.bar.width} x ${f.bar.height} px at ${f.bar.x}, ${f.bar.y}; the share shown ${f.shares.map((s) => `${Math.round(s[0] * 1000) / 10}%`).join(' then ')}; files of the land held: ${f.heldFiles}; nothing of the Title can be pressed while it stands (${f.first.live} live controls); page faults ${f.faults.length}`)}</text>`);
+  text.push(`<text x="${GAP + 640}" y="${y + 40}" font-size="26" fill="#b9ad8e" font-family="DejaVu Sans, sans-serif">${esc(`the bar ${f.bar.width} x ${f.bar.height} px at ${f.bar.x}, ${f.bar.y}; ${f.shares.length} shares shown, ${Math.round(f.shares[0][0] * 1000) / 10}% to ${Math.round(f.shares.at(-1)[0] * 1000) / 10}%, the largest step ${Math.round(Math.max(...f.shares.slice(1).map((s, i) => s[0] - f.shares[i][0])) * 1000) / 10}%; files of the land held: ${f.heldFiles}; nothing of the Title can be pressed while it stands (${f.first.live} live controls); page faults ${f.faults.length}`)}</text>`);
   y += LABEL;
   let x = GAP;
   for (const [m, said, short] of MOMENTS) {
+    if (!existsSync(join(OUT, `taken--${n}--${m}.png`))) continue;
     const png = readFileSync(join(OUT, `taken--${n}--${m}.png`));
     text.push(`<text x="${x}" y="${y + 24}" font-size="22" fill="#f2e6c8" font-family="DejaVu Sans, sans-serif">${esc(sw < 560 ? short : said)}</text>`);
     text.push(`<rect x="${x - 1}" y="${y + 35}" width="${sw + 2}" height="${SH + 2}" fill="none" stroke="#5a5140" stroke-width="2"/>`);
@@ -108,8 +111,9 @@ for (const n of names) {
   box.width = Math.min(w.width - box.left, Math.ceil(Math.max(f.ride.x + f.ride.width, f.bar.x + f.bar.width) + PAD) - box.left);
   box.height = Math.min(w.height - box.top, Math.ceil(f.bar.y + f.bar.height + PAD) - box.top);
   x = GAP;
-  text.push(`<text x="${x}" y="${y + 24}" font-size="22" fill="#f2e6c8" font-family="DejaVu Sans, sans-serif">${esc('RIDE and the bar under it at the window\'s own pixels: before the press, the first picture after it, the last share shown')}</text>`);
-  for (const [m] of MOMENTS.slice(0, 3)) {
+  text.push(`<text x="${x}" y="${y + 24}" font-size="22" fill="#f2e6c8" font-family="DejaVu Sans, sans-serif">${esc('RIDE and the bar under it at the window\'s own pixels: before the press, the first picture after it, the half (where shown), the last share shown')}</text>`);
+  for (const [m] of MOMENTS.slice(0, 4)) {
+    if (!existsSync(join(OUT, `taken--${n}--${m}.png`))) continue;
     const png = readFileSync(join(OUT, `taken--${n}--${m}.png`));
     text.push(`<rect x="${x - 1}" y="${y + 35}" width="${box.width + 2}" height="${box.height + 2}" fill="none" stroke="#5a5140" stroke-width="2"/>`);
     parts.push({ input: await sharp(png).extract(box).png().toBuffer(), left: x, top: y + 36 });
