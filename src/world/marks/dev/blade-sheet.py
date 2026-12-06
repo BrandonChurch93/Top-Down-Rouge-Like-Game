@@ -71,7 +71,7 @@ class Stills:
         self.facts = json.load(open(os.path.join(folder, "FACTS.json")))
         self.by = {}
         for f in self.facts["stills"]:
-            if "wholeOf" in f:
+            if "wholeOf" in f or f.get("soft", 1) != 1:
                 continue
             self.by[(f["window"], f["zoom"], f["floor"], f["ground"], f["way"], f["on"])] = f
 

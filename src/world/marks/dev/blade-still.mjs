@@ -52,6 +52,11 @@ const pick = (said, all, by) => {
 };
 const ASK_GROUNDS = pick(a.grounds, GROUNDS, ['pack', 'mark']);
 const ASK_WAYS = pick(a.ways, WAYS, Object.keys(WAYS));
+// --soft 2,4: beside each still with the mark, the same state with the blade laid BY HAND with its sides in
+// that many tones (dev/blade-soft.ts, the soft edge's trial; named ...-soft<n>.png; for dev/blade-edge-sheet.py
+// alone: the sheets of the built mark read none of them).
+const SOFT = (typeof a.soft === 'string' ? a.soft.split(',') : typeof a.soft === 'number' ? [String(a.soft)] : []).map(Number);
+for (const n of SOFT) if (!Number.isInteger(n) || n < 2) { console.error(`blade still: --soft asks whole numbers from 2, not "${n}"`); process.exit(1); }
 const ASK_ZOOMS = pick(typeof a.zooms === 'number' ? String(a.zooms).padStart(3, '0') : a.zooms, ZOOMS, Object.keys(ZOOMS));
 
 function shots() {
@@ -60,7 +65,8 @@ function shots() {
     const aid = HAND
       ? { way: WAYS[way].deg, gallop: WAYS[way].gallop, look: on ? 'blade' : 'none', orbit: 'clear', tone: 'shadow', on: true, zoom: ZOOMS[zoom] }
       : { way: WAYS[way].deg, gallop: WAYS[way].gallop, look: 'none', built: true, blade: on, on: true, zoom: ZOOMS[zoom] };
-    out.push({ zoom, floor, ground, way, on, part: PART[way], ask: { land: LAND, lay: 'aid', place: PLACES[floor], ...GROUNDS[ground], aid } });
+    out.push({ zoom, floor, ground, way, on, soft: 1, part: PART[way], ask: { land: LAND, lay: 'aid', place: PLACES[floor], ...GROUNDS[ground], aid } });
+    if (on && !HAND) for (const n of SOFT) out.push({ zoom, floor, ground, way, on, soft: n, part: PART[way], ask: { land: LAND, lay: 'aid', place: PLACES[floor], ...GROUNDS[ground], aid: { ...aid, soft: n } } });
   }
   return out;
 }
@@ -111,7 +117,7 @@ try {
       const h = Math.min(height - y, Math.round((u + d) * px));
       const bytes = pngBytes(await page.evaluate((q) => window.packDev.pngPart(q.x, q.y, q.w, q.h), { x, y, w, h }));
       const after = await page.evaluate(() => ({ ...window.packDev.bladeSeen(), aids: window.packDev.aidFacts().aids, knightAt: window.packDev.aidFacts().knightAt }));
-      const file = `${OUT}/${name}-${s.zoom}-${s.floor}-${s.ground}-${s.way}-${s.on ? 'on' : 'off'}.png`;
+      const file = `${OUT}/${name}-${s.zoom}-${s.floor}-${s.ground}-${s.way}-${s.soft > 1 ? `soft${s.soft}` : s.on ? 'on' : 'off'}.png`;
       writeFileSync(at(file), bytes);
       const seen = after.seen - before.seen;
       const byHand = after.aids - before.aids;
@@ -126,11 +132,11 @@ try {
         if (off > 1e-6 || after.last.line) throw new Error(`${file}: the scene's item points ${after.last.angle} and the state's way is ${rad}${after.last.line ? ', listed as a pale line' : ''}`);
       }
       facts.push({
-        file, window: name, width, height, pxPerL: px, zoom: s.zoom, floor: s.floor, ground: s.ground, way: s.way, deg: WAYS[s.way].deg, gallop: WAYS[s.way].gallop, on: s.on, hand: HAND,
+        file, window: name, width, height, pxPerL: px, zoom: s.zoom, floor: s.floor, ground: s.ground, way: s.way, deg: WAYS[s.way].deg, gallop: WAYS[s.way].gallop, on: s.on, soft: s.soft, hand: HAND,
         part: { x, y, w, h }, feet: { x: feet.x - x, y: feet.y - y }, seen, item: s.on && !HAND ? after.last : null, enemies: loaded.enemies, hazards: loaded.hazards,
         sha: createHash('sha256').update(bytes).digest('hex').slice(0, 16),
       });
-      if (s.on && !proved.has(s.zoom)) {
+      if (s.on && s.soft === 1 && !proved.has(s.zoom)) {
         // The part against the whole picture, once a window and zoom: the same state, the same px (the sheet holds them equal).
         const whole = pngBytes(await page.evaluate(() => window.packDev.png()));
         writeFileSync(at(`${OUT}/whole-${name}-${s.zoom}.png`), whole);

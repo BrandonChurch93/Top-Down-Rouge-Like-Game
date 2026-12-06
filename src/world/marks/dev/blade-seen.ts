@@ -9,6 +9,7 @@ import type { WorldItem, WorldPainter } from '../../../contracts/world';
 import { ANY, register, unregister } from '../../index';
 import { FACING, FACING_KIND } from '../facing';
 import { MARK_ROWS } from '../index';
+import { paintBladeSoft } from './blade-soft';
 
 const game: WorldPainter | null = MARK_ROWS.find(([kind, look]) => kind === FACING_KIND && look === FACING.look)?.[2] ?? null;
 let seen = 0;
@@ -20,11 +21,23 @@ const counting: WorldPainter = (it: WorldItem, sink) => {
   if (game !== null) game(it, sink);
 };
 
-/** `count`: the game's painter, counted. `off`: the row out of the register. `game`: the row as the marks registered it. */
-export function bladeOver(how: 'count' | 'off' | 'game'): void {
+// BY HAND, for the sheet of the soft edge (dev/blade-soft.ts): the scene's item, the blade laid with its sides in `bands` tones.
+let bands = 1;
+const soft: WorldPainter = (it: WorldItem, sink) => {
+  seen++;
+  last = { x: it.x, y: it.y, angle: it.angle, size: it.size, line: it.line === true };
+  if (!it.line) paintBladeSoft(sink, it.x, it.y, it.angle, bands);
+};
+
+/**
+ * `count`: the game's painter, counted. `off`: the row out of the register. `game`: the row as the marks
+ * registered it. `soft`: NOT the game's painter: the soft edge's trial by hand, in `softBands` tones.
+ */
+export function bladeOver(how: 'count' | 'off' | 'game' | 'soft', softBands = 1): void {
   if (game === null) return;
+  bands = softBands;
   if (how === 'off') unregister(FACING_KIND, FACING.look, ANY);
-  else register(FACING_KIND, FACING.look, ANY, how === 'count' ? counting : game);
+  else register(FACING_KIND, FACING.look, ANY, how === 'count' ? counting : how === 'soft' ? soft : game);
 }
 
 /** How many times the scene handed the blade's painter an item since the page began, and the last item's place, way and size. */

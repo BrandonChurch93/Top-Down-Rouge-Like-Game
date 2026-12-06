@@ -4,6 +4,56 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 40 (A SHEET FIRST, a T51 row, NOTHING WIRED): the blade's stepped slanting sides, as built and a soft edge laid by hand (Dec 6, 2026, 12:21 AM MT)
+
+The lead, Dec 5, 11:05 PM MT, on MARKS 38: "The stepped slanting sides at 300 percent: a row of yours for T51, your
+pick of the cure, a sheet first."
+
+WHY IT IS STEPPED (READ: src/core/renderer.ts l.23 to l.25, `antialias: false`, `resolution: 1`; the scene's `tri`
+is a plain filled shape, src/scenes/level/shapes.ts l.131): every shape laid by code fills a px wholly or not at
+all. Every code-drawn mark has the stair (a danger mark's rim too); the blade is the one mark that is two slanting
+sides and little else, 5 to 17 px broad, lying still beside him.
+
+THE CURE TRIED, my pick (PICK 74, proposed): the painter's own; nothing of the renderer, the scene or the contract
+moves, no value of the data moves. Each of the blade's two leaves (hair, core) is laid as 4 leaves of the same shape
+about the leaf's own middle, their sides one after another across ONE px about the true side (the sink's `pixelL`),
+each at the strength that brings the leaves to an even share of the whole. 8 of the seam's `tri` instead of 2. The
+4 would be a constant of the look in FACING beside hairLong and hairWide (no size, speed or time of the game).
+
+WHAT IS BUILT (dev only, not the game): `src/world/marks/dev/blade-soft.ts` (paintBladeSoft), the how `soft` of
+`dev/blade-seen.ts`, the ask's `aid.soft` (dev/pack-state.ts, dev/pack.ts), `--soft 2,4` of `dev/blade-still.mjs`,
+the sheet's tool `dev/blade-edge-sheet.py`; `tests/world/marks/blade-soft.test.ts` (5 tests: with one band or no px
+it is the game's blade part for part; 2 x bands of `tri` in the leaf's colour; the three sides of each leaf lie
+evenly across one px about the true side; the strengths come to the leaf's own in even shares; NaN lays nothing).
+The test was written AFTER the dev painter (not red first: a sheet's tool); the game's painter, if ruled, is red first.
+
+THE SHEETS (assets-src/marks/proof/, four, 0.7 to 1.4 MB): "Dusk Knight - the facing blade's sides as built and a
+soft edge by hand, <computer|upright phone> <view 1.00|closer view 0.75> - WxH.png". Rows: riding right, up,
+up-left, at a halt; across: palest and darkest floor, each AS BUILT, BY HAND 2 tones, BY HAND 4 tones; above at
+100% (2.22 L a side), below at 300% (0.74 L a side, every px 3 by 3, none smoothed). HAND-SET: the state (dev page;
+alone, no body, no mark). AS BUILT: the scene's listing and the game's painter. BY HAND: the dev painter.
+MEASURED by the tool on the stills: 24 cells at 100% and 24 at 300% differ each from each (552 pairs a sheet); each
+differs from the same state without the blade's row. STATED (tool's figure): px changed, e.g. computer 0.75 riding
+right 616 built, 640 in 2 tones, 660 in 4 (the outermost leaf stands 3/8 px outside the built side, faintly).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- As built: visible seam or edge: the stair on both slanting sides at every way but worst up-left and at a halt;
+  riding right the hair's point is a 1 px pale tail past the core.
+- 2 tones: the stair is halved, still read at 300% on the up-left and halt blades; at 100% hardly told from built.
+- 4 tones: the slanting sides read as lines at 300%. Blurry where it should be sharp: the straight foot (riding
+  right and up, where the built foot is a clean row) takes a soft row of px; the hair, 2 px broad at view 1.00,
+  is fainter along the sides (on the darkest floor the blade stands a little less clear of the grass).
+- At 100% on a still the three are near one another; the gain is for the eye at the closer view and in motion
+  (the stair crawls as he turns), which no still shows: NOT MEASURED, no film made.
+
+MEASURED on the tree of this rev (agent/world-marks-dense, alone, niced): tsc exit 0; the marks list 62 files,
+1,650 passed, 0 failed, 0 skipped. NOT RUN: `npm run build`, the whole `npm test` (dev files and a test only; no
+game file moved). Stills: 132 (two windows, two views, two floors, four ways, off/built/2/4), Chromium 159 in
+software (SwiftShader). Disk 3.0 GB free. Takes 0 made, 0 kept.
+
+OPEN: the same stair stands on every danger mark's rim; the cure there is another row (a ring's feather costs more
+parts) and is not proposed here.
+
 ## MARKS 39 (A TEST, a T51 row): the pale line ends at a map's wall given among paintCut.boxes (Dec 6, 2026, 12:08 AM MT)
 
 The lead, 12:02 AM MT (the floors' builder's find on a still of land 1's level 3: a Demolition Sapper's fuse circle

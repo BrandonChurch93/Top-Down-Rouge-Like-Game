@@ -175,6 +175,8 @@ export interface Asked {
     built?: boolean; on?: boolean; zoom?: number;
     /** With `built`: false takes the blade's row out of the register, for the still without the mark (dev/blade-seen.ts). */
     blade?: boolean;
+    /** The soft edge's trial BY HAND (dev/blade-soft.ts): the blade's sides in this many tones; 1 or left out, the game's painter. */
+    soft?: number;
   };
   cast?: boolean;
   offer?: boolean;
