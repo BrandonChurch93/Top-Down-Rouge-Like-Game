@@ -111,15 +111,15 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   the next (`layGround` lays it 'tell'; `pre` of that tick is past). Left as it was, by a pick in
   `layGround`: I did not measure which built ground has a tell of no length after the first loop, so I did
   not move it. UNKNOWN whether any does. The first builder whom the tick hurts owes the red test.
-- **OPEN: THE MERGE FOR T51** (the lead's order of 2:12 AM MT). `agent/boss-2b` is cut from the main of Dec
-  5, 7:31 PM MT (bb9f84f1) and lacks the main of 9:27 PM (054cb0ea, 28 commits: MEASURED by the lead) and
-  the trial's head. When the lead mails that T50 has landed: main merged in (a merge, never a rebase, never
-  a force), `tests/sim/boss` and the three outside files of row 2 run again on the merged head, and that ONE
-  sha, with row 3 on it, is T51's.
-- **OPEN: THE WARLORD'S CALL TO ARMS WRITES NO `BossFight.entryMarks`** (row 3's other part). Waits for J2's
-  row 4 sha (`warlord.ts`, one writer at a time); red first in `tests/sim/boss/warlord-entry-marks.test.ts`.
-- **OPEN: `entryMarksStray(fight, tick)`** (the contract's c365001c) is asked by no test of the seat: not in
-  this base. After the merge `skylord-entry-marks.test.ts` asks it with the tick.
+- **CLOSED (c2ba9348, the block below): THE MERGE FOR T51** (the lead's order of 2:12 AM MT, his landing mail
+  of 3:29 AM MT). Origin main 06f459f6 (T50 landed) is merged into `agent/boss-2b`, clean, no conflict; the
+  folder, the quick list, tsc and the build are MEASURED on the merged head.
+- **OPEN, RIDES T52: THE WARLORD'S CALL TO ARMS WRITES NO `BossFight.entryMarks`** (row 3's other part). J2's
+  word of 3:46 AM MT: his row 4 (6cf9121f on `agent/boss-2`, STATED by him) is handed in by him for T51 and is
+  NOT merged here before the hand-in; after the cut the Warlord's part is cut over what lands, red first in
+  `tests/sim/boss/warlord-entry-marks.test.ts` (kept out of the tree until then: a red test without its cure).
+- **CLOSED (8e10a27b, the block below): `entryMarksStray(fight, tick)`** (the contract's c365001c) is asked
+  with the tick by `skylord-entry-marks.test.ts` and `beat-helpers-marks.test.ts`, on the merged head.
 - **CLOSED ON THE SEAT'S SIDE (d3c43276, the block below): LAND 5's FLIERS COME WITH NO ENTRY MARK TOLD**
   (row 3's pick 2, MEASURED). Ruled by the lead at 2:19 AM MT; the beats have the word. OPEN FOR SIGNS A: the
   one line `marks: true` in `src/sim/boss/skylord-la5.ts` l.118, over the seat's sha, with their test.
@@ -129,7 +129,8 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   (STATED, by a search of `src/sim/boss` for `helpers:`). The first caller names its places in `at`, or asks
   the seat for the role's `entryPoints`, red first.
 - **OPEN: A DEATH IN A BEAT'S TELL ON A ROLE OTHER THAN THE SKYLORD** leaves the beat's key until the frame
-  takes it off at the fight's end (`index.ts`, clearMade, J's 948f885c: in main, NOT in this base). The
+  takes it off at the fight's end (`index.ts`, clearMade, J's 948f885c: in the tree since the merge
+  c2ba9348, read at l.3380; that it clears a beat's key on these roles is NOT TESTED by the seat). The
   Skylord's `died` deletes it (MEASURED, clause 3); the Warlord's will with its part; the other three roles
   have no `died` line for it and no caller. NOT TESTED on them. The first caller owes the red test.
 - **CLOSED BY THE LEAD'S RULING OF 2:37 AM MT: LAND 5's RUNNER'S CUT LOOSE** (`src/sim/boss/runner-la5.ts`
@@ -139,6 +140,50 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
 - **CLOSED BY THE SAME RULING: THE BOMBARDIER'S LOOP-START HELPERS**: "no mark and no key: the plan names
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
+
+## J2b: FOR T51, THE MERGE OF THE LANDED MAIN 06f459f6; the key's watch asks `entryMarksStray` (Dec 6, 2026, 3:49 AM MT)
+
+Signed J2b. The lead's landing mail of 3:29 AM MT and his rule of 3:36 AM MT (no whole `npm test` by an
+owner before the hand-in).
+
+- **c2ba93489ff256707d38ef1987fd68003ae89846**: origin main 06f459f606e86668a4520d2e1f8d8023a53359e4 (T50
+  landed, 3:28 AM MT) merged into `agent/boss-2b` (9d7d8858). A merge, clean, no conflict, no hand of mine in
+  it; never a rebase, never a force.
+- **8e10a27b2076a8c04ee251f752938ecc87fe4ef0**: tests and one comment. `skylord-entry-marks.test.ts` and
+  `beat-helpers-marks.test.ts` ask `entryMarksStray(fight, tick)` (closes the open row); the PICK over
+  `keepTold` in `beat.ts` names the plan's lines beside the ruling (J2's small thing of 3:10 AM MT). No
+  line of the game's code moved by it.
+- **WHAT THE HEAD MOVES OVER THE LANDED MAIN** (MEASURED, `git diff --stat origin/main HEAD`, 12 files, all
+  the seat's): `src/sim/boss` beat.ts, marksman.ts, role.ts, runner.ts, skylord.ts; `tests/sim/boss`
+  barrier-sides, beat-helpers-marks, beat-travel-mouth, marksman-shot-mouth, runner-flick-mouth,
+  skylord-entry-marks; this report. Rows 1, 2 and 3 (the Skylord's part), the beats' word, the ground laid
+  live at once.
+- **THE SCENE** reads the key already: `src/scenes/level/model.ts` l.3596, `entryMarksOf(fight)` (READ on the
+  merged head). Nothing is owed by the scenes for the Skylord's marks or the beats'.
+
+MEASURED on 8e10a27b, each run alone, the clock from `TZ=America/Boise date`:
+
+- `npx tsc --noEmit`: exit 0 (3:31 AM, and again 3:48 AM).
+- `npx vitest run tests/sim/boss`, 3:31:19 to 3:37:02 AM, exit 0: 249 of 249 files, 4,377 passed, 0 failed,
+  21 skipped, 11 todo (4,409), 341.69 s.
+- THE QUICK LIST (work/INTEGRATION.md l.1059: `tests/sim/contract tests/sim/integration tests/sim/loop
+  tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts
+  tests/sim/rider/walls-clip.test.ts`), 3:37:39 to 3:47:48 AM, exit 0: 132 of 132 files, 1,139 passed, 0
+  failed, 33 skipped, 4 todo (1,176), 608.10 s. Row 2's three outside files of the contract are in it.
+- `tests/scenes/level` shot-flight, entry-mark (two files), role-entry-marks, 3:47:54 to 3:47:58 AM, exit 0:
+  4 files, 9 of 9.
+- `npm run build`, 3:48:01 to 3:48:14 AM, exit 0: dist holds 3,734 files, 4 replays.
+- `node tools/plan-values.mjs --check`: exit 0. `node tools/picks.mjs`: 2,458 picks in 530 files (the file
+  set back after; `work/PICKS.md` is the lead's).
+- MEASURED BY J2, his words of 3:46 AM MT: the replay on 9d7d8858, 3:07:53 to 3:43:21 AM, exit 0, 10 of 10
+  equal at every checkpoint and at the end, at 30, 60, 120; on 8e10a27b six of the seat's files 27 of 27 and
+  tsc exit 0; the diff 9d7d8858..8e10a27b read. His yes is on 8e10a27b.
+
+NOT RUN: the whole `npm test` (the lead's rule of 3:36 AM MT); the replay on the merged head, by me or by J2
+(it is MEASURED on 9d7d8858 alone; between the two lie main's merge, one comment and two test lines);
+Chromium; no picture taken.
+
+PICKS: none new. The picks of the blocks below stand as written.
 
 ## J2b: GROUND LAID LIVE AT ONCE; THE SKYLORD'S WATCH OWES A BEAT ITS KEY; TWO RULINGS (Dec 6, 2026, 3:01 AM MT)
 
