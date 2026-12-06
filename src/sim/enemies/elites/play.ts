@@ -150,14 +150,18 @@ function lockOn(state: State, e: Enemy): Lock {
   const dx = r.pos.x - e.pos.x;
   const dy = r.pos.y - e.pos.y;
   const d = hypot(dx, dy);
-  // PICK (ENEMIES-elites.md l.218 "falls back to the rider's last facing bearing"): the rider's facing is left
-  // or right, so the fallback is the ground's x that way.
+  // "If rider speed is zero, falls back to the rider's last facing bearing" (ENEMIES-elites.md l.218): the
+  // plan's facing is "the last direction ridden; he keeps it while standing still" (GAME-PLAN-systems.md
+  // l.92), which the state tells as `rider.dir`, of length 1 (addendum 036, rules 1 and 6). `rider.facing` is
+  // the side his picture shows and is not read. The side the option tells (`rider.faceTold`) is not read
+  // either: it "sets the facing for forward weapons only" (l.93; the lead's yes of Dec 5, 2026, 11:20 PM MT:
+  // "rider.dir alone, the way he last rode, and not the told side").
   const speed = hypot(r.vel.x, r.vel.y);
   return {
     ox: e.pos.x, oy: e.pos.y,
     ux: d > 0 ? dx / d : k.fx, uy: d > 0 ? dy / d : k.fy,
     ax: r.pos.x, ay: r.pos.y,
-    vx: speed > 0 ? r.vel.x / speed : r.facing, vy: speed > 0 ? r.vel.y / speed : 0,
+    vx: speed > 0 ? r.vel.x / speed : r.dir.x, vy: speed > 0 ? r.vel.y / speed : r.dir.y,
   };
 }
 
