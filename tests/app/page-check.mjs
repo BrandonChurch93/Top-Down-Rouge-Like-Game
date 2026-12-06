@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=stick | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -33,7 +33,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -565,6 +565,101 @@ try {
         `devices: Pause on focus loss off: a focus lost lets the held key go and the ride goes on; the key pressed again steers: ${JSON.stringify({ set, held, blurred, lateUp, again, faults })}`);
       await context.close();
     }
+  }
+  // THE STICK READS THE PLAYER'S FOUR ROWS OF CONTROLS ON THE BUILT PAGE (the lead's order of Dec 5, 2026, 5:03 PM MT;
+  // game-plan/GAME-PLAN-settings.md l.45 to 48; tests/app/touch-rows.test.ts holds the stick's half). In a window
+  // that has touch, each row is pressed in the Settings as its list presses it; then a finger rides and the stick
+  // is read (window.game.stick()): the placement fixed, the size's radius, the dead zone, the sensitivity.
+  if (only === null || only === 'stick') {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+    // The first of the judged windows that has touch.
+    let name = null;
+    for (const [n] of windows) {
+      await page.goto(`${site.url}?mode=capture&window=${n}&scene=game`);
+      if ((await run(async () => { await window.showcase.ready; return window.game.core.window().touch; })) === true) { name = n; break; }
+    }
+    const ROWS = ['touch_stick_mode', 'touch_stick_size', 'touch_stick_deadzone', 'touch_stick_sensitivity'];
+    const [MODE, SIZE, DEAD, SENS] = ROWS;
+    const sizes = JSON.parse(readFileSync(at('src', 'data', 'views.json'), 'utf8')).touchStickSize.sizes;
+    // A finger at a point of the canvas, in its px; `tap` is down and up at one point, as a thumb presses a control.
+    const finger = (type, at) => run(({ type, at }) => {
+      const canvas = document.getElementById('stage');
+      const r = canvas.getBoundingClientRect();
+      const target = type === 'pointerdown' ? canvas : window;
+      target.dispatchEvent(new PointerEvent(type, { pointerId: 1, pointerType: 'touch', clientX: r.left + (at.x / canvas.width) * r.width, clientY: r.top + (at.y / canvas.height) * r.height, bubbles: true, cancelable: true }));
+      return window.game.stick();
+    }, { type, at });
+    const tap = async (at) => { await finger('pointerdown', at); await finger('pointerup', at); await run(async () => { await window.game.draw(); }); };
+    const opened = await run(async (rows) => {
+      const g = window.game;
+      const reach = g.stick().reachPx;
+      const was = Object.fromEntries(rows.map((r) => [r, g.core.store.setting(r)]));
+      g.openScreen('title', 'first_ride');
+      await g.draw();
+      g.pressControl('settings');
+      await g.draw();
+      g.pressControl('menu.settings.group_controls');
+      await g.draw();
+      return { was, reach, screen: g.screen() };
+    }, ROWS);
+    // Each row's own control of the list, tapped once by the finger: a stepper's next choice, a slider's groove
+    // three quarters along (GAME-PLAN-settings.md l.297, "tap its groove").
+    const laid = [];
+    for (const r of ROWS) {
+      const box = await run((r) => {
+        const all = window.game.controls();
+        const c = all.find((k) => k.id === `setting:${r}:more` && k.enabled) ?? all.find((k) => k.id === `setting:${r}` && k.enabled) ?? null;
+        return c === null ? null : { id: c.id, x: c.x, y: c.y, width: c.width, height: c.height };
+      }, r);
+      laid.push(box?.id ?? null);
+      if (box && !box.fault) await tap({ x: box.x + box.width * (box.id.endsWith(':more') ? 1 / 2 : 3 / 4), y: box.y + box.height / 2 });
+    }
+    const rode = await run(async (rows) => {
+      const g = window.game;
+      const now = Object.fromEntries(rows.map((r) => [r, g.core.store.setting(r)]));
+      g.pressControl('back');
+      await g.draw();
+      g.pressControl('menu.title.ride');
+      const limit = g.handLimitSteps();
+      for (let n = 0; g.screen().id !== 'level_up' && n < limit; n++) g.advance(1);
+      for (let n = 0; g.state().run.overlay !== null && g.state().run.gateTick < g.state().run.overlay.inputFrom && n < limit; n++) g.advance(1);
+      await g.draw();
+      g.pressControl('card:0');
+      g.advance(3);
+      await g.draw();
+      const c = document.getElementById('stage');
+      return { now, tilt: g.core.data.number('steer_full_tilt'), riding: g.screen().id, canvas: [c.width, c.height] };
+    }, ROWS);
+    const set = opened.fault || rode.fault ? { fault: opened.fault ?? rode.fault } : { ...opened, ...rode, laid };
+    let read = null;
+    if (!set.fault && set.riding === 'hud') {
+      // The finger lands in the stick's zone, a quarter across: not on the fixed stick's place.
+      const land = { x: set.canvas[0] / 4, y: (set.canvas[1] * 9) / 10 };
+      const down = await finger('pointerdown', land);
+      const mid = down.middle ?? land;
+      const lean = (share) => ({ x: mid.x + (share * down.reachPx) / Number(set.now[SENS]), y: mid.y });
+      // Between the dead zone of the data's start and the player's: nothing steers under the player's.
+      const inDead = await finger('pointermove', lean((Number(set.was[DEAD]) + Number(set.now[DEAD])) / 2));
+      // At the full tilt's share of the radius over the player's sensitivity: the full tilt.
+      const atTilt = await finger('pointermove', lean(set.tilt));
+      // Far to the right: the whole lean, and the fixed stick's middle where it stood.
+      const far = await finger('pointermove', { x: set.canvas[0], y: mid.y });
+      await finger('pointerup', { x: set.canvas[0], y: mid.y });
+      read = { land, down, inDead: inDead.steer, atTilt: atTilt.steer, far };
+    }
+    const rowsSet = !set.fault && ROWS.every((r) => set.now[r] !== set.was[r]) && set.laid.every((l) => l !== null);
+    say(name !== null && rowsSet && set.now[MODE] === 'fixed', `stick: in the Settings' Controls of ${name} each of the stick's four rows is laid and takes a finger's tap: ${JSON.stringify(set)}`);
+    say(read !== null && faults.length === 0
+      && read.down.middle !== null && read.down.middle.x !== read.land.x && read.far.middle.x === read.down.middle.x && read.far.middle.y === read.down.middle.y
+      && Math.abs(read.down.reachPx / set.reach - sizes[set.now[SIZE]].radius_pt / sizes[set.was[SIZE]].radius_pt) < 1e-9
+      && read.inDead.x === 0 && read.inDead.y === 0
+      && read.far.steer.x > 0 && read.far.steer.y === 0 && read.atTilt.x === Math.round(set.tilt * read.far.steer.x) && read.atTilt.y === 0,
+      `stick: under a finger the stick is the player's: fixed, its middle stands at its place (not where the finger landed) through a far drag; its radius is ${set.now?.[SIZE]}'s (${read?.down.reachPx} px, was ${set.reach}); inside the player's dead zone ${set.now?.[DEAD]} nothing steers; the full tilt at its share of the radius over ${set.now?.[SENS]}: ${JSON.stringify({ read, faults })}`);
+    await context.close();
   }
   // Defeat acts on a fresh press alone (the lead's ruling of Dec 3, 2026, on BUILD-31; tests/app/defeat-fresh.test.ts
   // holds the core's half): a key, a thumb and a controller's button held from the ride through the death moment
@@ -2084,6 +2179,16 @@ try {
     const plainHolds = mark === null ? ['?'] : [...holding(at('dist'), mark), ...holding(at('dist'), 'review-door')];
     const reviewHolds = mark === null || made.status !== 0 ? [] : holding(reviewAt, mark);
     say(plainHolds.length === 0 && reviewHolds.length > 0, `review: the plain build holds no line of the door (no script of dist/ holds its line's name or names its file: ${plainHolds.length}); the review copy holds it in ${reviewHolds.join(', ') || 'none'}`);
+    // THE DOOR'S ONE CHOICE, the field's view at a level's start (kit/addenda/032, rule 3: "the store build holds
+    // neither the choice nor a way to send a value: the test that holds the store build free of the review door
+    // holds this as well"): the caption's name and the rows' control are the door's file's, read from it.
+    const zoomMark = /export const ZOOM_CAPTION_NAME = '([^']+)'/.exec(source)?.[1] ?? null;
+    const zoomId = /export const zoomControl = \(row: number\): string => `([^$`]+)\$\{row\}`/.exec(source)?.[1] ?? null;
+    const plainZoom = zoomMark === null || zoomId === null ? ['?'] : [...holding(at('dist'), zoomMark), ...holding(at('dist'), zoomId)];
+    const reviewZoom = zoomMark === null || zoomId === null || made.status !== 0 ? [] : holding(reviewAt, zoomMark).filter((f) => holding(reviewAt, zoomId).includes(f));
+    say(plainZoom.length === 0 && reviewZoom.length > 0, `review: the plain build holds neither the door's choice of the field's view nor its rows' control (no script of dist/ holds the caption's name or the control's: ${plainZoom.length}); the review copy holds both in ${reviewZoom.join(', ') || 'none'}`);
+    // The rows of the list as the data holds them (src/data/settings.json `field_zoom_start_choices`): no value is typed here.
+    const zoomRows = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8')).field_zoom_start_choices?.value ?? [];
     // The lands the door opens: the lands whose pack is on the list `npm run art` wrote (src/world/sheets/packs.json).
     const listed = JSON.parse(readFileSync(at('src', 'world', 'sheets', 'packs.json'), 'utf8')).packs;
     if (made.status === 0) {
@@ -2111,7 +2216,7 @@ try {
           g.pressControl('menu.title.ride');
           const TRIES = 600;
           for (let n = 0; n < TRIES && g.state() === null; n++) await g.draw();
-          return { level: g.state() === null ? null : String(g.state().meta.start.level), screen: g.screen().id };
+          return { level: g.state() === null ? null : String(g.state().meta.start.level), screen: g.screen().id, carries: g.state() === null ? null : 'fieldZoomStart' in g.state().meta.start };
         });
         const plain = await open(site.url);
         const plainTitle = await titleOf(plain);
@@ -2129,6 +2234,58 @@ try {
         say(plainRide.level !== null && reviewRide.level === plainRide.level && first.faults.length === 0,
           `${name}: review: the first press of RIDE rides the level the plain page's rides: ${JSON.stringify({ plain: plainRide, review: reviewRide, faults: first.faults })}`);
         await first.context.close();
+
+        // THE DOOR'S CHOICE, PLAYED (addendum 032, rules 4 and 8): the door opens with none chosen and the ride above
+        // carried none; here the closest row of the list is pressed on the fresh Title, the Title stays and says so,
+        // and RIDE's start carries that row, the field of the ride standing closer than the window itself.
+        const zoomed = await open(reviewSite.url);
+        const chose = await zoomed.run(async (prefix) => {
+          const g = window.game;
+          await g.draw();
+          const rows = g.controls().filter((c) => c.id.startsWith(prefix));
+          const row = rows.find((c) => c.id === `${prefix}0`);
+          const pressed = row === undefined ? false : g.pressControl(row.id);
+          await g.draw();
+          return { rows: rows.map((c) => ({ id: c.id, enabled: c.enabled })), pressed, screen: g.screen().id };
+        }, zoomId);
+        await still(zoomed.page, `review--${name}--field-view`);
+        const zoomRide = await zoomed.run(async () => {
+          const g = window.game;
+          g.pressControl('menu.title.ride');
+          const TRIES = 600;
+          for (let n = 0; n < TRIES && g.state() === null; n++) await g.draw();
+          const state = g.state();
+          return state === null ? { start: null } : { start: state.meta.start.fieldZoomStart ?? null, zoom: state.view.zoom, tick: state.clock.tick, level: String(state.meta.start.level) };
+        });
+        say(zoomRows.length > 1 && (chose.rows ?? []).length === zoomRows.length && (chose.rows ?? []).every((c) => c.enabled) && chose.pressed === true && chose.screen === 'title'
+          && plainRide.carries === false && reviewRide.carries === false
+          && zoomRide.start === zoomRows[0] && zoomRide.zoom >= zoomRows[0] && zoomRide.zoom < zoomRows[zoomRows.length - 1] && zoomRide.level === plainRide.level && zoomed.faults.length === 0,
+          `${name}: review: the fresh Title shows the ${zoomRows.length} rows of the field's view, each taking a press; with none chosen the ride's start carries none (the plain page's too); the closest row pressed, the Title stays and RIDE's start carries ${zoomRows[0]}, the field standing closer than the window: ${JSON.stringify({ chose, ride: zoomRide, faults: zoomed.faults }).slice(0, 500)}`);
+        // RESTART FROM PAUSE (the door's pick 5 (c); the lead's word of Dec 5, 2026, 3:54 PM MT: "play it in your
+        // whole page check"): the ride above is ridden on, paused and restarted by its own controls; the ride that
+        // begins is a new one from its first tick, and its start carries the row the door still says.
+        const again = await zoomed.run(async () => {
+          const g = window.game;
+          const SOME = 60;
+          g.advance(SOME);
+          await g.draw();
+          const before = g.state() === null ? null : { tick: g.state().clock.tick, seed: g.state().meta.seed ?? null };
+          const walk = [];
+          for (const id of ['pause', 'run.pause.restart', 'run.pause.restart_btn']) {
+            const took = g.pressControl(id);
+            g.advance(1);
+            await g.draw();
+            walk.push({ id, took, screen: g.screen().id });
+          }
+          const TRIES = 600;
+          for (let n = 0; n < TRIES && (g.state() === null || g.state().run.end !== null); n++) await g.draw();
+          const state = g.state();
+          return { before, walk, after: state === null ? null : { tick: state.clock.tick, seed: state.meta.seed ?? null, start: state.meta.start.fieldZoomStart ?? null, zoom: state.view.zoom, level: String(state.meta.start.level), ended: state.run.end !== null } };
+        });
+        say(again.before !== null && again.after !== null && (again.walk ?? []).every((w) => w.took === true) && again.after.ended === false
+          && again.after.tick < again.before.tick && again.after.level === zoomRide.level && again.after.start === zoomRows[0] && again.after.zoom >= zoomRows[0] && again.after.zoom < zoomRows[zoomRows.length - 1] && zoomed.faults.length === 0,
+          `${name}: review: Restart from Pause (Pause, Restart, its confirm, each taking its press) begins the level anew from its first ticks, and that start carries the row the door says (${zoomRows[0]}): ${JSON.stringify({ ...again, faults: zoomed.faults }).slice(0, 600)}`);
+        await zoomed.context.close();
 
         // The walk of Level Select: every land of the World Map, by its plaque; ENTER where it takes a press.
         const at2 = await open(reviewSite.url);

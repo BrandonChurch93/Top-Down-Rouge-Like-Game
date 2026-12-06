@@ -9,7 +9,7 @@
 //
 // A signal is a trigger with a key: the id the event carries (a body, a weapon, a land, a card), parts joined
 // by `|`. In the pairing a part may be `*`: any.
-import type { SimEvent } from '../sim/contract/index';
+import type { EnemyForm, SimEvent } from '../sim/contract/index';
 
 type EventType = SimEvent['type'];
 
@@ -162,6 +162,12 @@ export interface Signal {
    * (src/sound/pairing.ts, `cuesOf`). Absent on every other signal.
    */
   after?: Signal;
+  /**
+   * On a beat of a body's own (`enemyBeat`): the form of the body that said it, where the sound saw that body
+   * come. A beat's key holds the body and the beat and no form; what goes low at an elite's move reads the form
+   * here (src/sound/low.ts). Absent on every other signal, and on the beat of a body the sound never saw come.
+   */
+  form?: EnemyForm;
 }
 
 /** One line of the pairing: this cue is fired by this trigger with this key (`*` in a part: any). */

@@ -300,16 +300,20 @@ describe('the rules of the register', () => {
     try {
       const out = join(dir, 'PARTS.json');
       copyFileSync(join(root, REGISTER_FILE), out);
-      const first = held[0]!;
+      // The first part the register still counts a stand-in: since the bodies a pack paints are built
+      // (tests/tools/parts-painted.test.ts), the register's first line is one no longer.
+      const at = parts.findIndex((p) => !p.gone && p.state === 'stand-in');
+      const first = parts[at]!;
+      const builtBefore = held.filter((p) => p.state === 'built').length;
       const run = (...moves: string[]) => spawnSync(process.execPath, [join(root, 'pipeline/parts.mjs'), '--out', out, '--state', ...moves], { encoding: 'utf8' });
       expect(run(`${first.kind}:${first.id}=built`).status).toBe(0);
       const moved = JSON.parse(readFileSync(out, 'utf8'));
-      expect(moved.parts[0].state).toBe('built');
-      expect(moved.counts.by_state.built).toBe(1);
+      expect(moved.parts[at].state).toBe('built');
+      expect(moved.counts.by_state.built).toBe(builtBefore + 1);
       expect(moved.parts.length).toBe(parts.length);
       expect(run(`${first.kind}:no_such_part=built`).status).toBe(1);
       expect(run(`${first.kind}:${first.id}=approved`).status).toBe(1);
-      expect(JSON.parse(readFileSync(out, 'utf8')).parts[0].state).toBe('built');
+      expect(JSON.parse(readFileSync(out, 'utf8')).parts[at].state).toBe('built');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

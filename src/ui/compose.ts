@@ -9,7 +9,7 @@ import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { linesTold } from './line-break';
+import { linesTold, toldMeet } from './line-break';
 import { LINE_HEIGHT } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
@@ -234,24 +234,33 @@ const must = (css: string): Paint => parsePaint(css)!;
 
 /**
  * A fill of gradients that each fade from a side of the box to nothing within a few px ("linear-gradient(to
- * right, C, C0 Npx)") is an edge, not a ground: one band a side, as deep as the fade, at the mean of the fade
- * (half the colour's strength). Null for every other fill.
+ * right, C, C0 Npx)") is an edge, not a ground: one band a side, as deep as the fade, and in it the fade itself,
+ * the colour's whole strength at the box's side falling to nothing at the band's inner side (O1624, the lead's
+ * order of Dec 5, 2026, 11:40 AM MT: "the fade drawn AS a fade ... no hard inner edge"; before it each band was
+ * one flat colour at the mean of the fade). The bands lie one over another in the corners, as the fill's layers
+ * do on a page. Null for every other fill.
+ * PICK (game-plan/SCREENS-run.md l.943, "a soft danger-red edge vignette"; no line says how the painter is told
+ * it): each band is told as one `wash` of one sweep, which the painter already lays as a fading picture, so the
+ * painter is not moved. To undo: give each band its flat `fill` again.
  */
-export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; fill: Paint }[] | null {
+export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; wash: Wash }[] | null {
   const found = [...css.matchAll(/linear-gradient\(to (right|left|bottom|top),\s*(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}),\s*(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})\s+([\d.]+)px\)/g)];
   if (found.length === 0) return null;
-  const bands: { rect: Rect; fill: Paint }[] = [];
+  const bands: { rect: Rect; wash: Wash }[] = [];
   for (const [, to, from, until, px] of found) {
     const start = parsePaint(from!);
     const end = parsePaint(until!);
     if (start === null || end === null || end.alpha !== 0) return null;
     const deep = Number(px) * scale;
-    const fill = { color: start.color, alpha: start.alpha / 2 };
-    // "to right" starts at the left side, and so on.
-    if (to === 'right') bands.push({ rect: { x: box.x, y: box.y, width: deep, height: box.height }, fill });
-    else if (to === 'left') bands.push({ rect: { x: box.x + box.width - deep, y: box.y, width: deep, height: box.height }, fill });
-    else if (to === 'bottom') bands.push({ rect: { x: box.x, y: box.y, width: box.width, height: deep }, fill });
-    else bands.push({ rect: { x: box.x, y: box.y + box.height - deep, width: box.width, height: deep }, fill });
+    const right = box.x + box.width;
+    const foot = box.y + box.height;
+    // The band, and the line of its fade from the box's side inward. "to right" starts at the left side, and so on.
+    const [rect, line]: [Rect, Pick<Sweep, 'from' | 'to'>] =
+      to === 'right' ? [{ x: box.x, y: box.y, width: deep, height: box.height }, { from: { x: box.x, y: box.y }, to: { x: box.x + deep, y: box.y } }]
+      : to === 'left' ? [{ x: right - deep, y: box.y, width: deep, height: box.height }, { from: { x: right, y: box.y }, to: { x: right - deep, y: box.y } }]
+      : to === 'bottom' ? [{ x: box.x, y: box.y, width: box.width, height: deep }, { from: { x: box.x, y: box.y }, to: { x: box.x, y: box.y + deep } }]
+      : [{ x: box.x, y: foot - deep, width: box.width, height: deep }, { from: { x: box.x, y: foot }, to: { x: box.x, y: foot - deep } }];
+    bands.push({ rect, wash: { layers: [{ ...line, stops: [{ at: 0, paint: start }, { at: 1, paint: end }] }], ground: null } });
   }
   return bands;
 }
@@ -331,6 +340,16 @@ function stopsOf(colours: readonly string[], spread: boolean): Radial['stops'] |
 
 /** A half turn in degrees, as a layout writes an angle: the page's unit, not a number of the game. */
 const HALF_TURN = 180;
+/**
+ * THE PARTS THAT ARE TURNED BY THEIR ELEMENT'S `rotate` (the lead's mail of Dec 5, 2026, 11:56 AM MT, the second
+ * eye's stills of the iPad's first road: the chest's plate at the left border pointed INTO the window and the
+ * one on the bottom border lay unturned in its upright box; src/ui/edge-marker.ts `place` gives the plate its
+ * side's turn, and no part was ever turned here).
+ * PICK (research/round7/compose/SCHEMA.md gives `rotate` to any element; R118's pick below turned an icon that
+ * stands alone and nothing else): the one part the fault names. `tooltip.pointer` and `path.dash` carry a turn
+ * in the committed files too and stay as they were, a row of their own. To undo: empty the list.
+ */
+export const TURNING_PARTS: readonly string[] = ['marker.chest'];
 const SWEEP = /^linear-gradient\(\s*(?:(-?[\d.]+)deg\s*,)?(.*)\)$/;
 const PLAIN = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})$/;
 
@@ -540,6 +559,8 @@ const OFF_STATES = ['disabled', 'dimmed'];
 export const DIM_STATES: readonly string[] = [...OFF_STATES, 'locked'];
 /** The state a control a binder turned off asks of the kit (the lead's mail of Dec 3, 2026, 8:46 AM MT, Q8). */
 export const DEAD_STATE = OFF_STATES[0]!;
+/** The state of a thing shown dimmer than its neighbours and whole (src/data/ui/styles.json `states`, `dimmed`: its filter takes the part, no strength is taken off it). */
+export const DIMMED_STATE = OFF_STATES[1]!;
 /**
  * The kit's plates that are painted in the dead state already (research/round7/compose/SCHEMA.md l.555,
  * `painted_as`): the state's grey is not laid on them a second time, so they are drawn whole, not dim.
@@ -1063,6 +1084,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           fill = { ...FACE.dark, alpha: 0 };
         }
       }
+      // A turning part (TURNING_PARTS) is told its turn, as an icon is, and the painter draws it turned about its
+      // box's middle; where the turn lays it on its side (a quarter, three quarters) the box it is given is the
+      // element's own turned back, so the picture keeps its shape and fills the element's box once turned.
+      const turnBy = part !== undefined && TURNING_PARTS.includes(part) && el.rotate !== undefined && el.rotate % (HALF_TURN + HALF_TURN) !== 0 ? el.rotate : null;
+      const onSide = turnBy !== null && turnBy % HALF_TURN !== 0 && (turnBy + turnBy) % HALF_TURN === 0;
+      const laidIn: Rect = onSide ? { x: rect.x + (rect.width - rect.height) / 2, y: rect.y + (rect.height - rect.width) / 2, width: rect.height, height: rect.width } : rect;
       const edges = el.fill !== undefined && el.part === undefined ? edgeBands(el.fill, rect, scale) : null;
       // A plain box whose fill is one radial gradient is drawn as that gradient (the FALLEN prompt's red edge and
       // the dim behind a panel over the field). PICK (the lead's ruling, Dec 3, 2026, 11:38 PM MT: "post_revive's
@@ -1077,12 +1104,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       // stroke over it. To undo: drop the `stroke === null` and draw the stroke over the wash.
       const wash = glow === null && stroke === null && (shape === 'rect' || shape === 'ellipse') && el.fill !== undefined && el.fill.includes('gradient(') && el.part === undefined && el.picture === undefined && edges === null ? washOf(el.fill, rect, { width: el.box?.[2] ?? 0, height: el.box?.[3] ?? 0 }, shape === 'ellipse') : null;
       if (edges !== null) {
-        for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
+        for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: a, wash: band.wash });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
         // A line is its stroke alone, from its first point to its second where its box stands (lineOf).
         const here = (at: [number, number]): { x: number; y: number } => ({ x: rect.x + (at[0] - bx) * scale, y: rect.y + (at[1] - by) * scale });
         const line: Line | null = drawnLine === null ? null : { from: here(drawnLine.from), to: here(drawnLine.to), cap: drawnLine.cap, ...(drawnLine.dash !== null ? { dash: drawnLine.dash.map((d) => d * scale) } : {}) };
-        items.push({ kind: shape, rect, fill: shape === 'ring' || line !== null ? null : fill, stroke: shape === 'ring' || line !== null ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, ...(line !== null ? { line } : {}), alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
+        items.push({ kind: shape, rect: laidIn, fill: shape === 'ring' || line !== null ? null : fill, stroke: shape === 'ring' || line !== null ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, ...(line !== null ? { line } : {}), alpha: dimmed ? a / 2 : a, ...(turnBy !== null ? { turn: turnBy } : {}), ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       // A stepper's two arrows, each in its end cell (STEPPER_PLATE's note). The icon's own box is told to the
@@ -1174,7 +1201,17 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         // `taken`): none of it under an icon that stands over the words; not told where the page gives no width.
         const taken = mark !== null || beside === null || options.iconWidth === undefined ? undefined
           : beside.side === 'top' ? 0 : (options.iconWidth(beside.piece, beside.h) + beside.gap) / scale;
-        const told = mark !== null ? null : linesTold(el, file, words, taken);
+        const broken = mark !== null ? null : linesTold(el, file, words, taken);
+        // A word given fewer lines than its own (clearLines: a word under it starts inside its box) is not told the
+        // breaker's lines where they are more than stand clear AND meet a word under it on its own ground
+        // (src/ui/line-break.ts `toldMeet`, by the boxes of their lines): the breaker counts by the element's own
+        // `lines`, and the painter draws told lines as they are told, so the lines over lay on the word below (the
+        // lead's order of Dec 5, 2026, 6:56 PM MT: SIEGE-BREAKER / OGRE in the boss warning's banner, OGRE under
+        // the kind word). Untold, the painter sets the word on its clear lines, smaller (clearLines' own note). A
+        // word whose told lines stand clear stays on them (the lead's rule of 7:04 PM MT: a name behind a prompt's dim layer).
+        const told = broken !== null && lines < (el.lines ?? 1) && broken.length > lines
+          && toldMeet(el, file.elements, file, broken, lines, (other) => (other.text !== undefined ? other.text : other.text_key !== undefined ? options.words(other.text_key, other.vars) : other.name_id !== undefined ? options.nameOf(other.name_id) : null))
+          ? null : broken;
         if (mark !== null) items.push(...mark);
         else items.push({
           kind: 'text', rect: room, text: words, color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
