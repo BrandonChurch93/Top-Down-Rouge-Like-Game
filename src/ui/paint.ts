@@ -34,6 +34,7 @@
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import styles from '../data/ui/styles.json';
+import { artSize } from './art-size';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
@@ -1212,9 +1213,9 @@ export class ScreenPainter {
     const texture = this.kit.texture(art.address);
     if (texture === undefined) { this.kit.ask?.(art.address); return null; }
     const drawn = new Sprite(texture);
-    const scale = Math.min(item.rect.width / texture.width, item.rect.height / texture.height);
+    const size = artSize(item.rect, texture);
     drawn.label = art.address;
-    drawn.setSize(texture.width * scale, texture.height * scale);
+    drawn.setSize(size.width, size.height);
     drawn.position.set(item.rect.x + (item.rect.width - drawn.width) / 2, item.rect.y + (item.rect.height - drawn.height) / 2);
     drawn.alpha = item.alpha;
     const level = Math.round((1 - art.darken) * WHITE_LEVEL);
