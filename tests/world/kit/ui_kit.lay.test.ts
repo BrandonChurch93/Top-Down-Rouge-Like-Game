@@ -65,7 +65,7 @@
 // `node tests/world/kit/lay_measure.mjs --from <dir> --text 125,150`; the kit's report says the figures), and a
 // value of every length but the level's two. No size of the game is typed: see lay_measure.mjs.
 import { spawn } from 'node:child_process';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../../tools/browser.mjs';
@@ -194,4 +194,13 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
       expect(m.cells.filter((c) => !c.holds).map(label), table(m)).toEqual([]);
     });
   }
+});
+
+/** The lead's row of Dec 6, 2026, 4:46 PM MT: "tests/world/kit/ui_kit.lay.test.ts l.88 writes out/work/tests/lay
+ * (777 MB on reader 2's disk) and removes nothing; it clears what it wrote when it ends." This block stands after
+ * the one that draws, so it is run when that one has ended (a file's blocks run in their order). */
+describe('the faults of lay leave nothing on the disk when they are measured', { timeout: READS_MS }, () => {
+  it('the folder the stills were drawn into is gone', () => {
+    expect(existsSync(DIR), `${DIR} is left on the disk after the rows are measured`).toBe(false);
+  });
 });
