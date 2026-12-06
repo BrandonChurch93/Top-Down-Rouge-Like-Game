@@ -76,8 +76,11 @@ import { AT_TEXT, LEVEL_ONE, MOMENTS, ROOT, ROWS, TEXT_MOMENTS, levelOneLay, mea
  * vitest's own 5,000"). */
 const READS_MS = 60_000;
 /** The drawing before the tests rides the page in a browser (the same rule: "at least 240,000 for a test that
- * rides the real loop"): four runs of the stills tool, two at a time. MEASURED Dec 6, 2026: see the kit's report. */
-const DRAWS_MS = 600_000;
+ * rides the real loop"): six runs of the stills tool, two at a time. MEASURED Dec 6, 2026, 10:23 AM MT, with rows
+ * (u), (v) and (w) and their four moments at the largest Text size: this file whole in 530,285 ms beside the 40
+ * other files of the kit's list (it was about 400,000 before them). Twice that and more, so a slower machine or a
+ * whole run beside it is no red of time. */
+const DRAWS_MS = 1_200_000;
 
 /** The browser the stills tool would ride; null where none is found (the tests are then skipped by name). */
 const browser = (() => { try { return findBrowser() as { path: string; from: string }; } catch { return null; } })();
