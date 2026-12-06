@@ -2,6 +2,185 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 3:11 PM MT: T53, THE PEAK ROW (the menus' rows skipped by a ride begun at the Title; their bytes alone from the ride's first step), handed to the apps builder
+
+THE BRANCH: `agent/packs-t53`. It stands on the data builder's f1d5f93b (the forecast's test reads the danger line
+and the tripwire by name; his row, joined, not mine), then the merge of main 7e5612b0 (round T52 landed) 8a5f83d5,
+then five commits of mine: fac8b280 (the red test and the measure), df6edae7 and e804329f (the cure of the 9:59 AM
+ruling), 53c720bd (the 12:29 PM ruling, red first: the stand-in check's line 2 and the measure's frames) and
+250d7f9c (the cure of the 12:29 PM ruling). src/data/MANIFEST.json is NOT moved.
+
+THE RULINGS, in order (the lead, Dec 6): 8:13 AM "the Title's pictures let go at the press of RIDE and a ride
+skipping the menus' rows"; 9:59 AM the lend of src/ui/paint.ts (the rest) and src/app/game.ts (`asksLand`,
+`toolWaits`) from the apps builder, "no menus' file asked from a ride's beginning on ... the menus' files are asked
+from the step the ride ENDS", with the bound "if the result screen's wait at 1,500,000 B a second is over 8
+seconds, say so"; I measured 8.0 to 8.6 s and said so at 12:27 PM with my pick; 12:29 PM "YES, the bytes alone from
+the first step of the ride, a gang of 6, no picture made, nothing to the card; line 2 of the stand-in check reads
+as you wrote it".
+
+WHAT IS BUILT. src/ui/paint.ts, the kit's rest: `Kit.short()` (the rest from then on asks for no row that neither a
+ride nor the time over one holds; `ready` and `whole` settle when the rows of a ride and of the time over it, and
+what was on its way, have come), `Kit.rest()` after it (the rows left are asked for again: the way back to the
+Title out of the wait), `Kit.bring()` (the BYTES of the rows left by the loader's new word `keep`, no more than
+`REST_AT_ONCE` at once, no picture made), and in `hold`: the menus told while the cut stands ask for none of the
+rows left; the menus told after a ride end the cut and load every row. src/app/game.ts: `asksLand` and `toolWaits`
+wait on `kit.short` where the kit is not whole; in `refresh` two lines: the cut is taken back (`kit.rest`) when the
+asking is answered with no ride, and `kit.bring` is told once a ride at its first step.
+THE TEST: tests/doorways/ride-first-kit.test.ts, 10 clauses, each with a named time limit of its own. RED FIRST,
+MEASURED: on 8a5f83d5 8 failed, 1 passed (9 clauses then); clause 10 (the menus told at boot still asked for the
+rows left) red on df6edae7; on e804329f and on 250d7f9c 10 passed.
+
+THE MEASURE: tests/doorways/ride-first-measure.mjs (a measure, it judges nothing): a built site served on a line of
+so many bytes a second, the page opened as a player opens it, RIDE pressed as the Title stood, the ride left by
+Pause, Leave, End the run, End the run again, the Defeat screen's Main menu pressed the moment it could be.
+Windows wide, ipad, phoneUpright, phoneSideways, in that order below. "Before" is main 7e5612b0's build; "from the
+end" is e804329f (the 9:59 AM ruling); "first step" is 250d7f9c (the 12:29 PM ruling). All MEASURED on my machine
+(7,957 MB, no swap, 4 cores, a software card: SwiftShader, Chromium 159.0.8154.6), each run alone.
+
+| | before | from the end | first step |
+|---|---|---|---|
+| wait after RIDE, 1,500,000 B/s, s | 37.5, 37.9, 36.8, 37.5 | 29.7, 30.0, 29.9, 30.2 | 29.9, 30.1, 29.9, 30.2 |
+| wait after RIDE, 100,000,000 B/s, s | 3.6, 4.0, 3.8, 3.5 | 3.2, 3.5, 3.4, 3.8 | 3.1, 3.6, 3.1, 3.6 |
+| menus' files come in that wait | 67 (10,558,046 B) | 0 | 0 |
+| menus' files asked in the ride / from its end | 0 / 0 | 0 / 67 | 67 / 0 (a ride of 16 s) |
+| Main menu laid after the press on the way back, slow line, s | 2.3, 3.0, 2.3, 3.2 | 8.6, 8.4, 8.0, 8.6 | 2.4, 3.3, 2.3, 3.2 |
+| the same, fast line, s | 2.4, 3.2, 2.2, 3.1 | 2.3, 3.2, 2.2, 3.4 | 2.3, 3.1, 2.2, 3.0 |
+| frames of the way back laid on the menu with fewer pictures than it holds | 0 | 0 | 0 |
+| frames holding the menus' and a land's pictures together | 0 | 0 | 0 |
+| the card's peak, LA1.1, B | 175,853,736; 177,115,304; 172,771,496; 178,262,184 | the same | the same on the slow line |
+
+The card's peak is the land's and is not moved by the row: it moves with the length of the ride (a ride of 16 s:
+up to 178,990,760 B at phoneSideways, with the asking and without alike: 177,582,248 at ipad without).
+THE WAIT AFTER RIDE on the slow line is 6.9 to 7.8 s shorter of 36.8 to 37.9 (the 67 files of the menus alone,
+10,558,046 B, are no longer waited for); on the fast line -0.1 to 0.7 s (two runs of one build differ by up to 0.4
+s at a window).
+A SHORT RIDE ON THE SLOW LINE, MEASURED once (wide, a ride of 2 s left by the four presses, first step): 1 file of
+the menus had been asked by the ride's end, 66 from it on (the browser holds six askings to a site at once, and
+the next level's sheets, below, are before them); the Main menu was laid 9.6 s after the ride's end (the press
+came 3.3 s after the end, a still being taken; 6.3 s after the press). So the way back is 2.3 to 3.3 s for a ride
+of 16 s on the slow line (1.6 to 2.4 s after one of 12 s, the trial of 12:11 PM), and up to what is left of those
+12 s more for a shorter one. A ride that a player ends by hand inside 12 s meets it. UNKNOWN to me: whether a
+knight can fall inside 12 s on land 1.
+
+THE FRAMES OF A RIDE'S FIRST 15 SECONDS, WITH AND WITHOUT THE ASKING (the 12:29 PM order), MEASURED. "With" is
+250d7f9c's build, "without" e804329f's (it asks nothing in the ride). A frame is counted over when it came more
+than 33 ms after the frame before.
+IN THE FOUR JUDGED WINDOWS on this machine the measure says nothing: the software card paints a frame of them in
+330 to 540 ms, so every frame is over 33 ms with and without (27 to 44 frames in the 15 s), and the ride pauses
+itself (0 to 253 steps of the rules taken, by no rule I could tie to the asking: with 6, 67, 31, 103 slow and 60,
+0, 0, 234 fast; without 78, 228, 246, 108 slow and 104, 133, 253, 30 fast). Mean frame, ms: with 407, 499, 456, 458
+slow and 349, 542, 445, 373 fast; without 355, 377, 357, 451 slow and 328, 413, 347, 518 fast. The longest, ms:
+with 811, 879, 848, 953 and 734, 680, 761, 466; without 874, 463, 442, 776 and 635, 1030, 434, 1075.
+IN A WINDOW OF 320x180 (the card is no bound there: the middle frame is 16.7 ms), three runs each, the frames on a
+screen of the ride itself (the ride takes 470 steps and then a Level Up stands; 452 to 458 frames):
+
+| | with, over 33 ms | with, longest ms | without, over 33 ms | without, longest ms |
+|---|---|---|---|---|
+| 1,500,000 B/s | 4, 3, 6 | 87.7, 83.2, 83.2 | 5, 8, 9 | 107.5, 90.9, 89.6 |
+| 100,000,000 B/s | 8, 7, 6 | 68.9, 97.0, 91.2 | 6, 5, 6 | 131.3, 86.7, 106.0 |
+
+All frames of the 15 s (842 to 857): over 33 ms with 13, 13, 16 slow and 18, 15, 14 fast; without 12, 15, 16 slow
+and 13, 12, 14 fast; the longest with 98.8, 100.5, 102.5 and 96.6, 112.7, 106.3 ms; without 123.9, 109.5, 89.6 and
+131.3, 96.8, 121.3 ms. On the fast line the bytes are on the line for the ride's first 0.23 to 0.27 s: 11 to 14
+frames, 1, 1, 2 of them over 33 ms, the longest 34.7, 39.0, 47.3 ms. So: on the slow line no more of the ride's
+frames are over with the asking than without (3 to 6 against 5 to 9); on the fast line 6 to 8 against 5 to 6, of
+which 1 to 2 while the bytes were on the line, none of those longer than 47.3 ms; the longest frames are not the
+asking's, with or without. The server of the measure runs on the machine that draws: its own work is in "with".
+NOT MEASURED: a real card in a judged window (this machine has none).
+WHAT THE ASKING DOES COST, MEASURED (320x180, the slow line, one run each): the line is not empty at the ride's
+first step. Seven sheets of land 1 (la1/la1-8, -21, -22, -25 ... .webp; 7,268,702 B) are asked at that step: the
+NEXT level's, fetched ahead (src/app/world.ts `ahead`, the lead's ruling of Dec 5, 9:10 PM). Without the asking
+their last byte comes 4.8 s after the first step; with it 9.1 s after; the menus' last byte comes 11.8 s after
+the first step (10,558,046 B alone would take 7.0 s). Nothing the ride draws waits for either (STATED by reading
+`ahead`: what it fetches is used at the next level's own `enter`).
+
+THE STAND-IN CHECK (tests/doorways/stand-in-check.mjs), LINE 2 MOVED TWICE BY THE RULINGS. It read "no file of the
+menus is asked of the server from the ride's beginning on". Now: "no file of the menus is asked of the server
+AGAIN from the ride's beginning on, and no picture of them is made in the ride once they are let go", and the
+asking does not wait for the ride's end (rows left of which every one is first asked from the end on is red: the
+page of the 9:59 AM ruling). No other line is touched. MEASURED, alone, niced:
+on e804329f's build, 12:26:37 to 12:33:46 PM, exit 0, 54 PASS, 0 FAIL (the line as the 9:59 AM ruling had it: ride
+1 of each window 0 asked in the ride, 0 asked again, 67 for the first time from the end; the menu's first frame
+87,392 ms after the press at ipad on the check's own line of 200,000 B a second);
+on 250d7f9c's build: 1:17:57 to 1:25:04 PM, exit 0, 54 PASS, 0 FAIL: ride 1 of each window 0
+asked again, 67 asked for the first time (0 before the ride stood, 6 in the ride, 61 from its end on: the check
+slows its line to 200,000 B a second once the land stands, and the next level's sheets are on it first), 0 frames
+of the ride with a picture of the menus after the first that held none; ride 2 of each window 0 and 0. The menu's
+first frame after the press, ride 1: 88,272; 87,334; 87,951; 87,660 ms on that line; ride 2: 1,036 to 1,488 ms.
+The lost-context check on the same build, 1:25:15 to 1:26:09 PM: exit 0, 21 PASS, 0 FAIL.
+
+THE UNPACKED BITMAPS BESIDE THE CARD, STATED (the measure's own count of the bitmaps the page made and has not
+closed; no test holds it): before 151.6 MB at most; first step 125.1 MB; the card and the bitmaps in one frame
+277.6 to 281.8 MB at most (on the way back, the Defeat screen standing), before and after alike. The lead's YES
+of 12:29 PM: a row of its own after T53, named as an open risk on the iPad.
+
+THE DEFEAT SCREEN ON THE WAY BACK (the lead's ruling of 12:49 PM: "on the way back nothing of Defeat stands alone
+on black"; a row for the round after T53). MEASURED, stills on my machine (/tmp/t53/stills, not committed): before
+the press the Defeat panel and its picture stand on the stilled field; from the press until the menu is laid the
+field is gone and the panel stands on black with its picture as a strip at the left edge (wide on main and on
+this head; ipad looked at on this head). Main 7e5612b0 shows the same, for 2.3, 3.0, 2.3, 3.2 s on the slow line and 2.4, 3.2, 2.2, 3.1 s on the fast one
+(it is the making of the menus' pictures, not the line). The two ways to cure it are NOT measured yet.
+
+THE DRAW-COST CHECK ON THE LANDED MAIN 7e5612b0 (the standing order: on a landed main whenever a pack or the
+scenes listing moved), MEASURED alone, 11:18:10 to 11:32:03 AM, exit 0: 31.61 draw calls a frame; the 95th frame
+510.70 ms (three goes: 510.70, 503.80, 526.80); by the body 3.91 ms; the step's mean 3.03 ms; 1 of 300 frames over.
+The ride judged/la1-1-none-seed-20261202-ipad.json was recorded anew in T52 (154 bodies at step 39385; 107 to 154
+in the window), so the row is not to be set beside T51's (22.60 draw calls; 155 to 159 bodies). Whole output
+/tmp/dc-main-t52.log on my machine.
+
+WHAT I RAN ON 250d7f9c, MEASURED: tests/doorways/ride-first-kit.test.ts 10 passed; my quick list
+(tests/doorways, tests/packs, tests/tools/seams.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts,
+tests/data/assets-rows.test.ts) 34 files, 228 passed, 0 failed, 3 expected fail; `npx tsc --noEmit` 0; `npm run
+build` 0 (12:36 to 12:37 PM, of the tree that became 250d7f9c; only the two .mjs of tests/doorways moved after it).
+THE WHOLE `npm test`, niced, alone on my machine (nothing beside it but the reading of its log's tail and of the
+free space), 1:26:21 to 3:03:06 PM (96 min 45 s), EXIT 1: files 1727 passed, 3 failed, 1 skipped (1731); tests
+28,514 passed, 1 failed, 22 expected fail, 157 skipped, 16 todo (28,710). THE THREE RED FILES ARE TIME LIMITS, none
+mine, each run again alone at once and GREEN, both times named:
+tests/ui/binders/results-ring-wide.test.ts: its hook timed out at 10,000 ms (the file 10,562 ms, 5 tests skipped);
+alone, 3:03 PM: 5 passed, the whole file 4.29 s.
+tests/world/kit/ui_kit.faces.test.ts ("refuses to ship a picture whose face was measured at another size ...
+(T52)"): timed out at 60,000 ms (the file 94,304 ms); alone, 3:03 PM: 8 passed, the whole file 10.22 s.
+tests/world/kit/ui_kit.lay.test.ts: its hook timed out at 600,000 ms (31 tests skipped); alone, 3:03:46 to 3:10:01
+PM: 18 passed, 13 expected fail, 371.14 s.
+So no red of code is shown, and the whole run is NOT green: said so in the hand-in. Why three files met their
+limits inside the whole run: UNKNOWN, not chased.
+NOT RUN on it: the played check (picture-memory-check: its row is made anew with --write on T53's joined head, as
+ruled at 9:55 AM), the draw-cost check, the whole page check, the apps builder's title-line-measure. STATED: the
+whole page check's lines on the kit's parts ("the kit is whole", the files asked before a ride's first step) may
+meet the cut; they are the apps builder's.
+BESIDE THE RUNS: the "before" and "after" measures of 11:38 AM to 12:25 PM each ran alone; a text edit of the
+measure file was made beside the list run of 11:46 to 12:00. FREE DISK: 3.4 GB at the whole run's start, 2.9 GB at
+its end (the tests' own files under out/work, 804 MB); 4.2 GB after I deleted old stills and a kept build of mine
+under /tmp.
+
+THE LINES OF THE TWO LENT FILES, for the apps builder's joining (his word of 10:01 AM). src/ui/paint.ts: `KitIo.keep?`;
+in `keptIo` `packedOf`, `fetching`, `keep`; the docs of `Kit.short?`, `Kit.bring?`; the rest's block rewritten
+(`queue`, `reached`, `going`, `round`, `roundCome`, `cut`, `rides`, `skipped`, `next`, `begin`, `rest`, `short`,
+`bring`); `tally` counts what the short rest asks while the cut stands; in `hold` three places (`if (turned && word
+=== MENUS && at !== null) { cut = false; skipped = []; }`, `const shortened = cut && word === MENUS;`, the `held`
+filter); `NOT_AGAIN` gone; the kit's return gains `short, bring`. src/app/game.ts: `let cutShort`, `let brought`
+above `asksLand`; in `asksLand` and in `toolWaits` `kit.short?.() ?? kit.rest?.()` and `cutShort = true`; in
+`refresh`, after `const riding = core.state();`, the `cutShort` line and the `brought` lines. BEYOND THE STRICT
+LEND, said to him: `hold`, `tally`, and the lines in `refresh`.
+
+PICKS (2): (1) src/app/game.ts `refresh`: the cut is taken back when the asking is answered with no ride (the way
+back to the Title out of the wait, or a land that did not load), the lead's 8:13 AM line "a way back to the Title
+after a ride must not show an empty Title" read for the wait too. (2) tests/doorways/stand-in-check.mjs line 2's
+third clause (the bytes do not wait for the ride's end), so that the 12:29 PM ruling is held by a check and not
+by the measure alone.
+
+MY FAULTS AND CORRECTIONS: the measure's first stamp of the ride's end was the page's frame after it, late by a
+frame of this machine's drawing: the first gang of the bytes was counted "in the ride" on the from-the-end build;
+the stamp is now the player's last press of the leaving, and the figures above are of runs after that mend. The
+first small-window runs on the slow line (1:02 PM) ended with "the Title did not stand" for a patience I set too
+short; run again. No "042 for the rise" stands in a file, a test name or a report of mine.
+
+THE FORECAST (STATED until T53's joined head is ridden with --write): the ledger's peak is not moved by this row
+(LA1.10 291.4 of 300 MB by the ledger's sum; the played iPad 252.0 of 290 MB, T52's row 798e4875): the row takes
+nothing off the card at the peak, since the menus' pictures were already let go there. What it takes off is the
+wait after RIDE on a slow line, 6.9 to 7.8 s of 36.8 to 37.9, and 26.5 MB of the bitmaps unpacked beside the card
+(151.6 to 125.1 MB at most, STATED by the measure's own count).
+
 ## Dec 6, 2026, 11:12 AM MT: T52, THE WHOLE PAGE CHECK ON THE SECOND HEAD (the lead's order of 10:25 AM): exit 1, 10 FAIL of three kinds
 
 THE HEAD: origin trial/t52 ccf2bd12140e8bfbadcf4111f8591f4f9ecb234b, tree read back as
