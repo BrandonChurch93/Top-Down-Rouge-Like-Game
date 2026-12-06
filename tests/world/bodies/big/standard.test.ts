@@ -2,7 +2,7 @@
 // laid as an item of its own. Its size, its ripple and its shadow are read from the data and the part; what its
 // painter lays, call for call; and what it does not read (the facing, the flag `untargetable`).
 // HOW IT STANDS AND HOW IT DIES (the second block): the words a boss's part is to carry (kit/REQUESTS.md, the row
-// the lead took on Dec 5, 2026, 10:55 PM MT: `state` lie with `stateSince`, `until`, and `deadAt`), handed here by
+// the lead took on Dec 5, 2026, 10:55 PM MT; named by the contract `stand`: `how` lie with `since`, `until`; and `deadAt`), handed here by
 // the test; no rules and no scene hand them on the tree this was written on.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -19,7 +19,7 @@ import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { BODIES, FURTHER, LINES, TOPS, WAITING, bigDeathBoxL, bigTopL } from '../../../../src/world/bodies/big/index';
 import { partKeys } from '../../../../src/world/bodies/big/plan';
-import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
+import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardMomentOf, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
 import { partPaintedTopL, partReach } from '../../../../src/world/bodies/big/top';
 import { WARCHIEF_PART, warchiefBody } from '../../../../src/world/bodies/big/warchief';
 import { STRONGER_PICTURE, deathTicks } from '../../../../src/world/bodies/big/big';
@@ -187,13 +187,30 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
   const quick = ticksOf(settingNumber('boss_flinch_s'));
   const QUARTER = Math.PI / 2;
   const x = 3 + body.radiusL;
-  const lay = (over: Record<string, unknown>, now: number, held: FrameBook = book): Call[] => { const s = sinkOf(now); standardPainter(body, held)(itemOf(over), s.sink); return s.calls; };
+  /** The item's word of how the part stands, as the contract names it (`stand`: `how`, `since`, `until`), from the short words of these tests. */
+  const worded = (over: Record<string, unknown>): Record<string, unknown> => {
+    const { state, stateSince, until, ...rest } = over;
+    return state === undefined ? rest : { ...rest, stand: { how: state, since: stateSince, until } };
+  };
+  const lay = (over: Record<string, unknown>, now: number, held: FrameBook = book): Call[] => { const s = sinkOf(now); standardPainter(body, held)(itemOf(worded(over)), s.sink); return s.calls; };
+  const layItem = (over: Record<string, unknown>, now: number): Call[] => { const s = sinkOf(now); standardPainter(body, book)(itemOf(over), s.sink); return s.calls; };
   const rot = (c: Call): number => c.numbers[4]!;
   const strength = (c: Call): number => c.numbers[6]!;
   /** A call with its turn and its strength taken out: what must stay as it stood. */
   const rest = (c: Call): Call => ({ ...c, numbers: c.numbers.map((n, i) => (i === 4 || i === 6 ? 0 : n)) });
   const down = (now: number): Call[] => lay({ state: 'lie' }, now);
   const chief = warchiefBody();
+
+  it('reads the part\'s own word `stand` (how, since, until) and never the item\'s `state`', () => {
+    const T0 = 3 * body.hold + 2;
+    expect(standardMomentOf(itemOf({ stand: { how: 'lie', since: T0, until: T0 + 90 }, deadAt: 7 }))).toEqual({ state: 'lie', stateSince: T0, until: T0 + 90, deadAt: 7 });
+    expect(standardMomentOf(itemOf({ state: 'lie', stateSince: T0, until: T0 + 90 }))).toEqual({ deadAt: undefined });
+    // the word lies it down; red control: the same words as the item's own state leave it standing
+    expect(layItem({ stand: { how: 'lie', since: 0 } }, 40 * quick)).toEqual(down(0));
+    expect(layItem({ state: 'lie', stateSince: 0 }, 40 * quick)).toEqual(layItem({}, 40 * quick));
+    expect(layItem({ stand: { how: 'planted', since: 0 } }, 40)).toEqual(layItem({}, 40));
+    expect(layItem({ stand: { how: 'held', since: 0 } }, 40)).toEqual(layItem({}, 40));
+  });
 
   it('lies in the painted toppled key where the item says `lie` and no more: no shadow under a thing that lies, the key and its edge on the pole\'s foot', () => {
     expect(quick).toBeGreaterThan(2);
@@ -363,7 +380,7 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
   });
 
   it('lays the hit on the key it shows, turned as it is turned', () => {
-    const T0 = body.hold, run = (over: Record<string, unknown>, now: number): Call[] => { const s = sinkOf(now); standardPainter(body, book)(itemOf({ flags: FLAG.flash, ...over }), s.sink); return s.calls; };
+    const T0 = body.hold, run = (over: Record<string, unknown>, now: number): Call[] => { const s = sinkOf(now); standardPainter(body, book)(itemOf({ flags: FLAG.flash, ...worded(over) }), s.sink); return s.calls; };
     const falling = run({ state: 'lie', stateSince: T0 }, T0 + 2);
     expect(falling).toHaveLength(4);
     expect(falling[3]).toEqual({ ...falling[1]!, by: 'shapeOf' });
