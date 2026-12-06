@@ -566,14 +566,23 @@ function thingsOf(pane: LayoutElement, apart = false): Thing[] {
   return out.sort((a, b) => a.top - b.top);
 }
 
-/** A row of the damage taller by `more`: as `layRing` grows one (what spans its middle grows, what stands under it goes down). */
+/**
+ * A row of the damage taller by `more`: as `layRing` grows one. What spans its middle grows; a ground or a rule
+ * under its middle goes down by it, one over it stays. The WORDS that stand over or under the middle (the name
+ * over its figures) go down together by half of it, to the half unit, so the name and its figures stay as near
+ * as they stood and the room the row gained is shared over and under them (seen on the iPad at Text 125 with
+ * six weapons, Dec 6, 2026: the name at the row's top, the figures at its foot, 23 apart).
+ */
 function tallerRow(row: LayoutElement, more: number): void {
   const was = row.box![H]!;
+  const lift = toHalf(more / HALF);
   row.box = [row.box![X]!, row.box![Y]!, row.box![W]!, was + more];
   for (const k of kids(row)) {
     if (k.box === undefined) continue;
-    if (k.box[Y]! >= was / HALF) k.box = [k.box[X]!, k.box[Y]! + more, k.box[W]!, k.box[H]!];
-    else if (footOf(k) > was / HALF) k.box = [k.box[X]!, k.box[Y]!, k.box[W]!, k.box[H]! + more];
+    const spans = k.box[Y]! < was / HALF && footOf(k) > was / HALF;
+    if (spans) k.box = [k.box[X]!, k.box[Y]!, k.box[W]!, k.box[H]! + more];
+    else if (saysWords(k)) k.box = [k.box[X]!, k.box[Y]! + lift, k.box[W]!, k.box[H]!];
+    else if (k.box[Y]! >= was / HALF) k.box = [k.box[X]!, k.box[Y]! + more, k.box[W]!, k.box[H]!];
   }
 }
 
