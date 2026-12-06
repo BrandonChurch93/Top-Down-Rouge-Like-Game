@@ -29,7 +29,7 @@ const OVER_IT: readonly ItemKind[] = ['hazard', 'warning', 'gem', 'coin', 'picku
 /** What it lies over: the floor. */
 const UNDER_IT: readonly ItemKind[] = ['ground'];
 /** What the thrust, the first listing, stays over: every enemy and its marks (SHAPES_UNDER_THE_KNIGHT). */
-const UNDER_THE_THRUST: readonly ItemKind[] = ['hazard', 'enemy', 'health'];
+const UNDER_THE_THRUST: readonly ItemKind[] = ['enemy', 'health'];
 const R = riderRadius();
 /** A lane's half breadth as a share of the knight's radius: the test's own, no number of the game. */
 const SHARE = 1 / 2;
@@ -69,7 +69,8 @@ function begin(name: (typeof PHASE_1_WINDOWS)[number]): { state: State; model: S
 }
 
 const shapesOf = (list: DrawItem[], id: number): DrawItem[] => list.filter((it) => it.kind === 'shape' && it.id === id);
-const placesOf = (list: DrawItem[], kinds: readonly ItemKind[]): number[] => list.flatMap((it, i) => (kinds.includes(it.kind) ? [i] : []));
+/** Where the things of those kinds stand in a list. The striking part of a body that winds up is laid over the knight (model.ts): it is no body under him. */
+const placesOf = (list: DrawItem[], kinds: readonly ItemKind[]): number[] => list.flatMap((it, i) => (kinds.includes(it.kind) && it.windPart !== true ? [i] : []));
 
 /** The row's terms on one picture's list. */
 function held(list: DrawItem[], where: string): void {

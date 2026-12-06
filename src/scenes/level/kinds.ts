@@ -1541,9 +1541,21 @@ export const SHAPE_REACH = 'reach';
  * says SHAPE_REACH. It is listed on the pictures the first is listed on and on no other.
  * PICK (no plan line names a reach on the ground for the sword: game-plan/BALANCE-weapons.md gives its
  * rules alone): the ask as it is worded; the row is the look WITH its kind. To undo: drop the row.
+ *
+ * AND THE LANCE'S LANE (the lead's row of Dec 6, 2026, 12:16 PM MT, for the short round after T53, with the
+ * effects' painter: "the kept band of the Lance ... lies OVER the bodies in the lane and greys them; it goes
+ * on the ground under the bodies and the marks, as the reach of the Greatsword is listed; the live thrust
+ * stays where it is"): the Lance's capsule, plain and evolved alike (one look), live and kept alike, as the
+ * sword's sector is. The first listing stays under the knight and over the enemies (SHAPES_UNDER_THE_KNIGHT);
+ * the second carries its every word but `state` and lies where it lay on its last live tick for the kept
+ * steps, as the first does (the lead's bound of 10:35 AM MT: the band "does NOT turn or travel with him").
+ * Which of the two the band is laid for is the painter's (src/world/effects/weapons.ts).
+ * PICK (the row names the Lance; no plan line): the Unbroken Charge's capsule is NOT of the row, though it
+ * is under the knight with the Lance's: no band is ruled for the fusion's lane. To undo: its row here.
  */
 export const SHAPES_REACH_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   [SWORD_LOOK, 'sector'],
+  [LANCE_LOOK, 'capsule'],
 ];
 
 /** True for a weapon's shape of that look and kind that is listed once more as its reach under the marks (SHAPES_REACH_UNDER_THE_MARKS). */
