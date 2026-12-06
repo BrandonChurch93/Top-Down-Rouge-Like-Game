@@ -26,6 +26,9 @@ writes a second, small sheet: one cut of one window's two stills (x, y, w, h in 
 on a long run of the band and said on the sheet), each px shown as BAND_TIMES by BAND_TIMES px with no smoothing,
 the whole file's over the short file's, and the count of the px of the cut that differ. For a look at the grain.
 
+    ... --say "<words>"
+adds the words to the sheet's name after the part's, so that a second cut of one picture keeps a sheet of its own.
+
     python3 assets-src/ui-kit/proof_short.py --names <screen>/<moment>
 prints those names for --without (every element of the four carried layouts with a `picture`, the field's tiles
 left out, or whose part is a pip).
@@ -76,6 +79,7 @@ STEP = 10                   # the worst place is looked for at every STEP px
 PAD, GAP = 28, 12
 GROUND, INK, SOFT, RULE = (24, 22, 20), (236, 228, 210), (170, 162, 146), (70, 64, 56)
 BYTES_A_PX = 4
+SAY = ''
 
 
 def font(size):
@@ -133,7 +137,7 @@ def band(part, moment, main_sha, window, x, y, w, h):
     PAD, GAP, INK, SOFT = 20, 10, (236, 230, 216), (168, 160, 144)
     f_head, f_small = font(22), font(17)
     big = (w * BAND_TIMES, h * BAND_TIMES)
-    lines = [(f'Dusk Knight: the band of {part}, whole over short, each px {BAND_TIMES} by {BAND_TIMES}. NOT APPROVED: a working picture.', f_head, INK),
+    lines = [(f'Dusk Knight: the band of {part}{SAY}, whole over short, each px {BAND_TIMES} by {BAND_TIMES}. NOT APPROVED: a working picture.', f_head, INK),
              (f'{called}, {a.width} x {a.height}: the cut {w} x {h} px of the still at ({x}, {y}), chosen by hand on a long run of the band.', f_small, SOFT),
              (f'MEASURED by this script before the sheet was written: {differ:,} of its {w * h:,} px differ; {int((d > SMALL).sum()):,} by more than {SMALL} levels, {int((d > BOUND).sum()):,} by more than {BOUND}; the largest {int(d.max())} of 255.', f_small, INK)]
     foot = [f'The moment: {moment}, the game\'s own page served from the source, main {main_sha}. The field\'s two numbers (damage number, mount health bar) are left out of both stills.',
@@ -154,13 +158,18 @@ def band(part, moment, main_sha, window, x, y, w, h):
     for line in foot:
         draw.text((PAD, yy), line, font=f_small, fill=SOFT)
         yy += 28
-    out = PROOF / f'Dusk Knight - the band of {part} whole over short, {moment.replace("/", " ")}, {called}, not approved, main {main_sha} - {width}x{height}.png'
+    out = PROOF / f'Dusk Knight - the band of {part}{SAY} whole over short, {moment.replace("/", " ")}, {called}, not approved, main {main_sha} - {width}x{height}.png'
     sheet.save(out, optimize=True)
     print(f'MEASURED {called}: {differ:,} of the cut\'s {w * h:,} px differ; the largest {int(d.max())} of 255')
     print('WROTE', out.relative_to(ROOT), out.stat().st_size, 'B')
 
 
 def main(argv):
+    global SAY
+    if '--say' in argv:                # words added to the sheet's name after the part's (`--say "at 512"`): a second cut of one picture keeps a name of its own
+        i = argv.index('--say')
+        SAY = ' ' + argv[i + 1]
+        argv = argv[:i] + argv[i + 2:]
     if argv[0] == '--names':
         names = []
         for name in FAMILY:
@@ -263,7 +272,7 @@ def main(argv):
     for line in foot:
         draw.text((PAD, y), line, font=f_small, fill=SOFT)
         y += 30
-    out = PROOF / f'Dusk Knight - the {KIND} {part} short beside whole, {moment.replace("/", " ")}, the four windows, not approved, main {main_sha} - {width}x{height}.png'
+    out = PROOF / f'Dusk Knight - the {KIND} {part}{SAY} short beside whole, {moment.replace("/", " ")}, the four windows, not approved, main {main_sha} - {width}x{height}.png'
     sheet.save(out, optimize=True)
     print('WROTE', out.relative_to(ROOT), out.stat().st_size, 'B')
 
