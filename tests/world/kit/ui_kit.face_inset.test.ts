@@ -51,6 +51,11 @@ const ORDERED = ['chip', 'pill.dark', 'section.pill', 'stepper.plate', 'plate.bo
  * plate in the register, red first, its own pack commit"). */
 const NAME_PLATE = 'plate.boss_name';
 const TALL_NAME_PLATE = 'plate.boss_name.tall';
+/** KIT 71: the chest ribbon and its tall kind (the lead's row of Dec 6, 2026, 10:17 AM MT: "EVERY CHEST RIBBON IS TOO LOW
+ * FOR A NAME WITH A TAIL ... THE FACE GROWS, THE WORD DOES NOT SHRINK: a tall kind of the chest ribbon"; his word of
+ * 10:42 AM MT: "the name section.strip.iron.tall, a working picture NOT APPROVED, bound like plate.boss_name.tall: YES"). */
+const RIBBON = 'section.strip.iron';
+const TALL_RIBBON = 'section.strip.iron.tall';
 /** The lead's 6:41 AM and 8:08 AM MT: a row is of the lit flat face when its light is within this many levels of the face's own. */
 const FLAT = 4;
 /** A word stands in the middle third of a plate's rows: the face's own light is read there. */
@@ -155,6 +160,22 @@ describe('the flat face of a plate up and down, the word face_inset (KIT 65)', {
       return (row.size[1] - top - bottom) / row.size[0];
     };
     expect(share(TALL_NAME_PLATE)).toBeGreaterThan(share(NAME_PLATE));
+  });
+
+  it('asks the tall chest ribbon as well: the kept ribbon\'s width and caps, and every row it is higher is a row of its flat face', () => {
+    expect(table).toBeDefined();
+    expect(table!.asked).toContain(TALL_RIBBON);
+    const kept = parts[RIBBON]!;
+    const tall = parts[TALL_RIBBON];
+    expect(tall, `${TALL_RIBBON}: no row of the register`).toBeDefined();
+    expect(tall!.size[0]).toBe(kept.size[0]);
+    expect(tall!.caps).toEqual(kept.caps);
+    expect(tall!.size[1]).toBeGreaterThan(kept.size[1]);
+    expect(kept.face_inset, RIBBON).toBeDefined();
+    expect(tall!.face_inset, TALL_RIBBON).toBeDefined();
+    // The rims over the face and under it are the kept ribbon's: what the tall one is higher, its flat face is higher.
+    const rim = (row: Row): number => row.face_inset![0] + row.face_inset![1];
+    expect(rim(tall!)).toBe(rim(kept));
   });
 
   it('measured each on the very bytes the kit ships, and the register\'s row says what the table says', () => {
