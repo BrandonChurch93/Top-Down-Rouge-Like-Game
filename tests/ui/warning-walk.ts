@@ -9,7 +9,7 @@ import { levels } from '../../src/data/index';
 import { buildData, levelId } from '../../src/sim/contract/index';
 import type { State } from '../../src/sim/contract/index';
 import { fightName, kindKey } from '../../src/ui/binders/boss_warning';
-import { compose, type Item } from '../../src/ui/compose';
+import { compose, type ComposeOptions, type Item } from '../../src/ui/compose';
 import { COMMITTED, wellOf, type Piece } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { linesFallen } from '../../src/ui/line-break';
@@ -84,7 +84,7 @@ export async function ready(): Promise<void> {
 }
 
 /** A carried file as the app composes it in its family's own window, over the field. */
-export function composed(file: LayoutFile): Item[] {
+export function composed(file: LayoutFile, rooms?: ComposeOptions['rooms']): Item[] {
   const family = file.shape as Family;
   const ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
@@ -92,6 +92,7 @@ export function composed(file: LayoutFile): Item[] {
     overScene: true, words, nameOf, deviceScale: win.deviceScale,
     cut: (part: string): boolean => COMMITTED.parts[part] !== undefined,
     well: (piece: Piece, rect: Rect): Rect => wellOf(COMMITTED, piece, rect),
+    ...(rooms !== undefined ? { rooms } : {}),
   }).items;
 }
 

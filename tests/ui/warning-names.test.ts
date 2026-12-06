@@ -17,6 +17,7 @@ import { byKey } from '../../src/ui/bind';
 import { bind } from '../../src/ui/binders/boss_warning';
 import { clearLines } from '../../src/ui/compose';
 import { freshRunUi } from '../../src/ui/flow';
+import { COMMITTED, plateRooms, type PlateRooms } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { linesTold } from '../../src/ui/line-break';
 import type { Family, Rect } from '../../src/ui/window-rule';
@@ -75,14 +76,17 @@ describe('the name in the boss warning\'s banner, for every fight of every land'
         expect(kind, `${held.name}: the kind word of ${one.name} is drawn`).toBeDefined();
         // The banner's plate: the last piece drawn before the name that holds the name's room's middle.
         let plate: Rect | null = null;
+        let rooms: PlateRooms | null = null;
         for (let i = at - 1; i >= 0 && plate === null; i -= 1) {
           const item = made.items[i]!;
-          if (item.kind !== 'text' && item.piece !== undefined && holds(item.rect, name!.rect)) plate = item.rect;
+          if (item.kind !== 'text' && item.piece !== undefined && holds(item.rect, name!.rect)) { plate = item.rect; rooms = plateRooms(COMMITTED, item.piece, item.rect); }
         }
         expect(plate, `${held.name}: the banner's plate under ${one.name}`).not.toBeNull();
         judged += 1;
         const lines = linesOf(name!, nameEl!, file);
-        const clear = clearLines(nameEl!, file.elements);
+        // The lines that stand clear: the lines the plate's own row of the kit's register keeps a room for (the
+        // two-line plate, the lead's order of Dec 5, 2026, 7:55 PM MT), else the file's own clear lines.
+        const clear = (rooms as PlateRooms | null)?.lines ?? clearLines(nameEl!, file.elements);
         const block = blockOf(name!, nameEl!, lines);
         const kindBlock = blockOf(kind!, kindEl!, linesOf(kind!, kindEl!, file));
         const said: string[] = [];
@@ -112,9 +116,8 @@ describe('the name in the boss warning\'s banner, for every fight of every land'
 
   // (b) the lead's bound of 7:00 PM MT: "no name falls under four fifths of its size: if one does, do not shrink
   // further, name it and I rule (a wider plate is the composers)". Judged on what the test above measured.
-  // EXPECTED FAIL until the lead rules (G3's mail of Dec 5, 2026, 7:04 PM MT): on one clear line of the plate the
-  // longest names are set under four fifths in every window; the cure does not shrink further than one line by
-  // width. This turns red the hour the plate is wider or the kind word clears two lines: take `.fails` off then.
+  // RULED Dec 5, 2026, 7:55 PM MT: such a name goes on two lines on the taller plate at its full size
+  // (tests/ui/warning-plate.test.ts holds how). Red until the kit's register names the taller plate.
   it('no name is set under four fifths of its size, in any window', () => {
     expect(under, 'the test above ran').not.toBeNull();
     expect(under).toEqual([]);

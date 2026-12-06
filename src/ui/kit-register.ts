@@ -671,15 +671,19 @@ export function wellOf(register: KitRegister, piece: Piece | undefined, rect: Re
   return inner.width > 0 && inner.height > 0 ? inner : rect;
 }
 
-/** The rooms of a plate's words as drawn: the name's lines, the kind word's line and the studs' ink, in the units of the rect given. */
-export interface PlateRooms { lines: number; name: Rect; kind: Rect; studs: Rect[]; taller: string | null }
+/**
+ * The rooms of a plate's words as drawn, in the units of the rect given: the name's lines, the kind word's line
+ * and the studs' ink; and the plate made for one line more: its part, and how tall it stands at the scale this
+ * one is drawn at (so its ends and its studs are the size of this one's).
+ */
+export interface PlateRooms { lines: number; name: Rect; kind: Rect; studs: Rect[]; taller: { part: string; height: number } | null }
 
 /**
  * Where a plate that holds a name and its kind word keeps them, in the rect it is drawn in (`KitPart.words`), or
- * null where its row names no rooms, the part is not in the register or is not drawn by its picture. A plate
- * is drawn at the scale of its height with its ends at their painted shape (`lay`): a room given in from the
- * picture's sides is laid in from the drawn plate's sides at that scale, and a stud of the right half keeps its
- * distance from the right end.
+ * null where its row names no rooms, the part is not in the register or is not drawn as a plate by its picture.
+ * A plate is drawn at the scale of its height with its ends at their painted shape (`lay`): a room given in
+ * from the picture's sides is laid in from the drawn picture's sides at that scale (as `wellOf` lays a well),
+ * and a stud of the picture's right half keeps its distance from the right end.
  */
 export function plateRooms(register: KitRegister, piece: Piece | undefined, rect: Rect): PlateRooms | null {
   if (piece === undefined) return null;
@@ -687,10 +691,16 @@ export function plateRooms(register: KitRegister, piece: Piece | undefined, rect
   const laid = lay(register, piece, rect);
   if (row?.words === undefined || laid.kind !== 'slices') return null;
   const s = laid.scale;
-  const [w] = row.size;
-  const room = ([left, top, right, bottom]: [number, number, number, number]): Rect => ({ x: rect.x + left * s, y: rect.y + top * s, width: rect.width - (left + right) * s, height: rect.height - (top + bottom) * s });
-  const stud = ([x, y, width, height]: [number, number, number, number]): Rect => ({ x: x + width / 2 > w / 2 ? rect.x + rect.width - (w - x) * s : rect.x + x * s, y: rect.y + y * s, width: width * s, height: height * s });
-  return { lines: row.words.lines, name: room(row.words.name), kind: room(row.words.kind), studs: row.words.studs.map(stud), taller: row.words.taller ?? null };
+  const [w, h] = row.size;
+  const [width, height] = [laid.width * s, laid.height * s];
+  const room = ([left, top, right, bottom]: [number, number, number, number]): Rect => ({ x: laid.x + left * s, y: laid.y + top * s, width: width - (left + right) * s, height: height - (top + bottom) * s });
+  const stud = ([x, y, wide, tall]: [number, number, number, number]): Rect => ({ x: x + wide / 2 > w / 2 ? laid.x + width - (w - x) * s : laid.x + x * s, y: laid.y + y * s, width: wide * s, height: tall * s });
+  const tall = row.words.taller !== undefined ? register.parts[row.words.taller] : undefined;
+  const bleed = (part: KitPart): number => (part.bleed?.top ?? 0) + (part.bleed?.bottom ?? 0);
+  return {
+    lines: row.words.lines, name: room(row.words.name), kind: room(row.words.kind), studs: row.words.studs.map(stud),
+    taller: tall !== undefined && row.words.taller !== undefined ? { part: row.words.taller, height: (tall.size[1] - bleed(tall)) * (rect.height / (h - bleed(row))) } : null,
+  };
 }
 
 /**
