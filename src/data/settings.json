@@ -1122,6 +1122,12 @@
     "unitInValue": "s",
     "value": 0.2
   },
+  "chest_show_ground_black": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.85",
+    "value": 0.85
+  },
   "clear_bonus": {
     "cell": "150, 200",
     "kind": "number",
@@ -3935,6 +3941,20 @@
     "unitInValue": "s",
     "value": 0.15
   },
+  "level_up_pip_breath_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 s",
+    "unitInValue": "s",
+    "value": 1.2
+  },
+  "level_up_rays_turn_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "48 s",
+    "unitInValue": "s",
+    "value": 48
+  },
   "level_up_reduce_motion_fade_s": {
     "kind": "number",
     "parsed": true,
@@ -3959,9 +3979,9 @@
   "level_up_sparks_from_s": {
     "kind": "number",
     "parsed": true,
-    "raw": "0.08 s",
+    "raw": "0.28 s",
     "unitInValue": "s",
-    "value": 0.08
+    "value": 0.28
   },
   "level_up_sparks_most": {
     "kind": "number",
@@ -3972,9 +3992,9 @@
   "level_up_sparks_s": {
     "kind": "number",
     "parsed": true,
-    "raw": "0.70 s",
+    "raw": "0.50 s",
     "unitInValue": "s",
-    "value": 0.7
+    "value": 0.5
   },
   "level_up_tools_fade_s": {
     "kind": "number",
@@ -5782,6 +5802,27 @@
       "Rank 4": 32,
       "Rank 5": 40
     }
+  },
+  "results_dim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 s",
+    "unitInValue": "s",
+    "value": 0.25
+  },
+  "results_panel_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.30 s",
+    "unitInValue": "s",
+    "value": 0.3
+  },
+  "results_reduce_motion_fade_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15 s",
+    "unitInValue": "s",
+    "value": 0.15
   },
   "revive_aura_across_L": {
     "kind": "number",
