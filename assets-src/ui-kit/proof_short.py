@@ -21,6 +21,11 @@ field's two numbers left out (every Level Up drawing is made without them: the l
     python3 assets-src/ui-kit/proof_short.py --count <part> <screen>/<moment> <main, short sha> <whole file>
 prints the counts of one more moment and writes no sheet.
 
+    python3 assets-src/ui-kit/proof_short.py --band <part> <screen>/<moment> <main, short sha> <window> <x> <y> <w> <h>
+writes a second, small sheet: one cut of one window's two stills (x, y, w, h in px of the still, chosen by hand
+on a long run of the band and said on the sheet), each px shown as BAND_TIMES by BAND_TIMES px with no smoothing,
+the whole file's over the short file's, and the count of the px of the cut that differ. For a look at the grain.
+
     python3 assets-src/ui-kit/proof_short.py --names <screen>/<moment>
 prints those names for --without (every element of the four carried layouts with a `picture`, the field's tiles
 left out, or whose part is a pip).
@@ -65,6 +70,7 @@ LAYOUTS = ROOT / 'src/ui/layouts'
 FAMILY = {'wide': 'computer', 'ipad': 'ipad', 'phoneUpright': 'upright_phone', 'phoneSideways': 'sideways_phone'}
 PIPS = ('pips',)            # the parts of the carried layouts that are a pip
 CUT = (600, 230)            # a window's cut on the sheet, px of the still, shown px for px
+BAND_TIMES = 2              # --band shows each px of its cut as this many px across and down
 TIMES = 6                   # the third cut shows the difference this many times as strong
 STEP = 10                   # the worst place is looked for at every STEP px
 PAD, GAP = 28, 12
@@ -113,6 +119,47 @@ def pictures(moment, name, shape, names=None):
     return mask
 
 
+def band(part, moment, main_sha, window, x, y, w, h):
+    x, y, w, h = int(x), int(y), int(w), int(h)
+    called = dict(WINDOWS)[window]
+    a = Image.open(STILLS / 'whole' / f'{moment}_{window}.png').convert('RGB')
+    b = Image.open(STILLS / 'short' / f'{moment}_{window}.png').convert('RGB')
+    box = (x, y, x + w, y + h)
+    ca, cb = a.crop(box), b.crop(box)
+    d = np.abs(np.asarray(ca).astype(int) - np.asarray(cb).astype(int)).max(axis=2)
+    differ = int((d > 0).sum())
+    if differ == 0:
+        raise SystemExit(f'{called}: the two cuts are the same px for px; no sheet is written')
+    PAD, GAP, INK, SOFT = 20, 10, (236, 230, 216), (168, 160, 144)
+    f_head, f_small = font(22), font(17)
+    big = (w * BAND_TIMES, h * BAND_TIMES)
+    lines = [(f'Dusk Knight: the band of {part}, whole over short, each px {BAND_TIMES} by {BAND_TIMES}. NOT APPROVED: a working picture.', f_head, INK),
+             (f'{called}, {a.width} x {a.height}: the cut {w} x {h} px of the still at ({x}, {y}), chosen by hand on a long run of the band.', f_small, SOFT),
+             (f'MEASURED by this script before the sheet was written: {differ:,} of its {w * h:,} px differ; {int((d > SMALL).sum()):,} by more than {SMALL} levels, {int((d > BOUND).sum()):,} by more than {BOUND}; the largest {int(d.max())} of 255.', f_small, INK)]
+    foot = [f'The moment: {moment}, the game\'s own page served from the source, main {main_sha}. The field\'s two numbers (damage number, mount health bar) are left out of both stills.',
+            'Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing.']
+    width = max(big[0] + PAD * 2, 1500)
+    height = PAD + 34 + 26 * 2 + (26 + big[1] + GAP) * 2 + 28 * len(foot) + PAD
+    sheet = Image.new('RGB', (width, height), (22, 21, 20))
+    draw = ImageDraw.Draw(sheet)
+    yy = PAD
+    for words, f, ink in lines:
+        draw.text((PAD, yy), words, font=f, fill=ink)
+        yy += 34 if f is f_head else 26
+    for words, im in (('with the whole file', ca), ('with the short file', cb)):
+        draw.text((PAD, yy), words, font=f_small, fill=SOFT)
+        yy += 26
+        sheet.paste(im.resize(big, Image.NEAREST), (PAD, yy))
+        yy += big[1] + GAP
+    for line in foot:
+        draw.text((PAD, yy), line, font=f_small, fill=SOFT)
+        yy += 28
+    out = PROOF / f'Dusk Knight - the band of {part} whole over short, {moment.replace("/", " ")}, {called}, not approved, main {main_sha} - {width}x{height}.png'
+    sheet.save(out, optimize=True)
+    print(f'MEASURED {called}: {differ:,} of the cut\'s {w * h:,} px differ; the largest {int(d.max())} of 255')
+    print('WROTE', out.relative_to(ROOT), out.stat().st_size, 'B')
+
+
 def main(argv):
     if argv[0] == '--names':
         names = []
@@ -120,6 +167,9 @@ def main(argv):
             lay = json.loads((LAYOUTS / f'{argv[1]}_{FAMILY[name]}.json').read_text())
             pictures(argv[1], name, (1, int(lay['elements'][0]['box'][2])), names)
         print(','.join(names))
+        return
+    if argv[0] == '--band':
+        band(*argv[1:])
         return
     count_only = argv[0] == '--count'      # the counts of one more moment, printed; no sheet is written
     part, moment, main_sha, whole_file = argv[1:] if count_only else argv
