@@ -1,5 +1,33 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 5, 2026, 9:24 PM MT. D T50, the Hook at the closer views on the real loop (agent/enemies-t50)
+
+A child of the hand-in 084ff521: one new file, tests/sim/enemies/hook-closer-view.test.ts (9 tests), no src
+file moved, src/data/MANIFEST.json does not move. The row was NOT DONE in the section below.
+
+WHAT IT ASKS: the first minute of the first ride of a new save (LA1.1, the bed's own start) and of the level
+the sample of the files counts its Hooks on (LA8.3, found by formation.share's lowLevel), on the real loop
+with every module the game's own, at every view of field_zoom_start_choices, on the bed's two seeds. A knight
+who stands and fights (his health filled each step): Hooks begun and completed, none begun out of sight. The
+bed's kiter beside him: no Hook begun out of sight (his count is logged, not asked: it is his luck).
+
+MEASURED by the test's log, alone, 9:21 to 9:22 PM MT as the data stands (9 of 9, 82 s) and 9:22 to 9:24 PM
+MT with field_zoom_start 0.75 laid uncommitted and put back (9 of 9, 81 s; the same lines to the letter, the
+rides lay their view by name). tsc --noEmit exit 0. NOT RUN: npm test whole, npm run build.
+The knight who stands, Hooks begun / completed in the minute, seeds 20261202 and 20261203:
+- LA1.1: view 1: 16 / 3 and 50 / 20; 0.83: 21 / 5 and 54 / 23; 0.75: 19 / 4 and 53 / 22; 0.67: 23 / 3 and
+  59 / 23. The first tell at tick 272 and 275 (view 1), 219 and 222 (0.75), 203 and 205 (0.67).
+- LA8.3: view 1: 92 / 29 and 116 / 59; 0.83: 122 / 38 and 122 / 59; 0.75: 116 / 36 and 121 / 55; 0.67:
+  142 / 40 and 134 / 60.
+Out of sight: 0 on every one of the 32 rides. So at a closer view the Hooks come no later and no fewer: NO
+fault of the rules shown.
+The kiter (logged only): LA1.1: no Hook at any view, 1 included (2 or 3 kills in the minute: he keeps off).
+LA8.3: view 1: 13 and 11 begun; 0.83: 3 and 3; 0.75: 7 and 21; 0.67: 6 and 8. So the 0 of my earlier probe
+(the sample's ride, the upright phone, 0.75) is the luck of that ride and no gate of the view: STATED still,
+since no test rides that window at 0.75.
+
+PICK (1): the test's limit, 480,000 ms (twice the least the rule names: one test rides a minute four times).
+
 ## Dec 5, 2026, 8:54 PM MT. D T50, the closer view: eleven rows hold at 0.75 and at 1.00 (agent/enemies-t50)
 
 THE CODE is the commit 1f829dd424f19a4a0bf8b794352937c28e901436 (tests only, 15 files, no src file moved) on
