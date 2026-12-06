@@ -110,7 +110,7 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
 
   it('THE FIFTH WAY (the lead\'s order of Dec 6, 2026, 7:53 AM MT: "the tint AND the key added at the wash\'s opacity"): a held baked body is laid once more, ADDED, in the ice\'s colour at the opacity its wash had: at half clear of a mark, whole over one', () => {
     const ice = iceVeil().rgb;
-    const heldOn = (book: FrameBook, over: boolean, flags = FLAG.stunned): Laid[] => {
+    const heldOn = (book: FrameBook, over: boolean, flags: number = FLAG.stunned): Laid[] => {
       const s = sink(0, { markOver: () => over });
       regularPainter(body, book)(item(BOAR.id, 'regular', { flags }), s.sink);
       return s.laid.filter((l) => l.frame.startsWith(`${BOAR.part}/`));
