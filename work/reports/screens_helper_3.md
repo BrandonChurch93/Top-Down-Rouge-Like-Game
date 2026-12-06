@@ -2,6 +2,124 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## T51 STRIP ON THE PAINTED STILL: every word of the top strip in the middle of the room the eye sees (the lead's orders of 1:45, 1:50, 2:23 and 2:27 AM MT, Dec 6, 2026; branch `agent/screens-3-ink`, code sha ed3a6061e, over the ink rev af17089f2; main 054cb0ea)
+
+The orders: "every word of the top strip stands in the middle of the room the eye sees, which is from the ink to the nearest other thing at each side, to within 2 px left against right and top against bottom, at every length of value, in the four windows and the three Text sizes; the Pause box and the pills of its row share one middle line, or the row is laid so that it reads meant [...] Red first, with a test that measures the INK ON THE PAINTED STILL of the walk and of a real ride, not the lay's numbers"; "the room's ends are the PAINTED edges at the word's rows, read from the kit's pictures by a script into a carried table"; (3a) "A FIGURE THAT CHANGES DURING PLAY beside an icon fixed at its side [...]: the icon never moves; the figure's middle stands on the middle of THE ROOM FROM THE ICON'S END TO THE FACE'S INNER EDGE, to 2 px, whatever its length"; and "a painting or a backdrop is never a strip's piece".
+
+WHAT IT HOLDS (a line a thing):
+- `tests/ui/fit/part-edges.py` and `src/ui/part-edges.json` (new, mine; 212 parts, 290 KB): the table of the kit's painted edges, read from the pictures of public/assets/ui/kit by the script (`--check` exits 0 on the carried file). Per part, in the picture's own px in from each side: `paint` [left, top, right, foot] (alpha 128 and up); for a piece `lit` and `lit_rows` (its paint the eye tells from the dark ground of the strip's pill, read at two fifths of the picture's size, as a window draws it) and `lit_on` (the same on the level plate's ground, where it differs); for a plate `face` and `face_rows` (the flat face inside rim, bevel, stud and chevron; a bar's track: the hole of its `rim` picture, which is all of a fill the eye sees), and `paint_rows`. The rows are 72 runs from top to foot, so a round seal, a stack of coins, a chevron's point are told AT THE WORD'S ROWS.
+- `src/ui/strip-words.ts` (mine): `paintedClear` (the table at the scale a part is drawn); `stripWords` lays a word's room from WHERE THE LIT PAINT OF ITS SEAL OR ICON ENDS at the rows of the word's capitals (or the paint of a plate laid over this one's head: the level's plate over the health bar) to the plate's painted inner edge at those rows; the word keeps the file's gap from its icon at BOTH ends, so the middle of its box is the room's middle, at every length; `stripParts`: a backdrop (a box that holds every box of the file, or a layer that carries a `picture`) is never a part of the strip; `onTheRow` and `BOXED_CONTROL`: Pause takes the middle line of the strip's plates of its row where they stand on one line.
+- `src/ui/compose.ts` (the app's builder's, lent): the strip's step is given `paintedClear` of each part as the register lays it, and the capitals' height of each word. Three lines.
+- `src/ui/paint.ts` (lent): one line, a fault of my strip rev: a word shrunk to fit had its width scaled twice by `inkPlace`, and the longest gold stood right (wide L27 R3 on af17089f; now L14 R13).
+- `tests/ui/strip-still.mjs` (new, mine): a program on the built page, as tests/app/page-check.mjs is. In the four windows at the three Text sizes it paints the walk's still of hud/hud_wave, a real ride of the first level as it begins (seed 7, 30 steps) and the same ride with every figure at the longest the text file names; and measures ON THE STILL'S PIXELS, the sixth reader's way, the ink of the level, health, gold and kills words against the first pixel outward that is not the plate's ground (median over the ink's rows and columns), and the Pause sign's middle against the pills' figures. 198 judgments; exit 1 on any over 2 px.
+- `tests/ui/strip-backdrop.test.ts` (new, mine; limit 240,000 ms): in every carried file that holds a word of the strip, every field, painting and picture layer is drawn as a part of the kit (the register's first piece, its first plate), one at a time; no word of the file may move.
+- `tests/ui/strip-centred.test.ts` (mine): its room is now the painted room, worked out on its own from the table; across to one device px (it reads other rows than the rule), up and down to half.
+
+WHICH RULE EACH PLATE IS LAID BY:
+- (3a), a figure that changes beside a fixed icon: the level's word (the seal), gold (the coin), kills (the skull). The icon is not moved across; the figure's middle is the middle of the room from the icon's lit end to the face's inner edge.
+- A figure alone on its bar: health (no icon): the middle of the bar's face between the level plate's painted end and the rim's inner edge.
+- The clock: on no plate; in its own box by its ink, as before. NOT measured on the still by my test (the field is behind it: no ground to read); the backdrop test holds that no painting becomes its room.
+- (3b), a word that does not change beside its icon: none on the strip.
+- Pause: on the pills' middle line in the wide window, on the iPad and the sideways phone. ON THE UPRIGHT PHONE the pills stand on two rows (gold over kills) and Pause is the corner's block beside both: left as the file lays it: its top on the XP bar's top (y 60 of the file), 48 units high, so its middle (84) stands 20 units over the middle of the pair of pills (104) and its foot (108) between the two pills; see the crop. Say if it is to be centred on the pair instead.
+
+RED FIRST (MEASURED):
+- 7478da7eb: the still test alone, as first written, on af17089f's page: 189 of 198 over 2 px. The test was tuned after that commit (to read solid ink, a bar's two grounds, a dark rim on a bright fill); THE TEST AS HANDED IN, on af17089f's page (/tmp/dist-ink-after): 162 of 198 red (2:53 to 2:56 AM). Both named.
+- 4aa2928c7: the backdrop test alone: 1,003 faults (the clock's room becomes the whole window), read on the tree with the strip's cure and without `stripParts`.
+- GREEN on ed3a6061e: the still test 0 of 198 (2:50 to 2:53 AM; every |L - R| and |T - B| at most 2); the backdrop test 2 of 2.
+
+MEASURED ON THE STILLS (my test's lines, Text 100; the three Text sizes give the same figures: the strip's sizes do not change with Text size, STATED from the files). L, R, T, B in device px, before (af17089f) to after:
+- upright phone, a ride as it begins: level L31 R18 to L25 R24; health L17 R14 to L17 R15; gold L71 R62 to L67 R66; kills L74 R62 to L68 R68. The walk (Level 21, 79 / 100, 624, 2,504): level L20 R6 to L14 R12; gold L48 R39 to L43 R44; kills L33 R21 to L27 R27. The longest (Level 10, 9,999,999, 99,999): level L19 R6 to L13 R12; gold L26 R3 to L10 R9; kills L22 R9 to L16 R15.
+- wide, a ride: level L23 R14 to L19 R18; gold L64 R50 to L57 R57; kills L66 R51 to L59 R58; the walk: level L15 R6 to L10 R11; gold L45 R32 to L38 R39; kills L33 R18 to L25 R26; the longest: gold L27 R3 to L14 R13; kills L24 R8 to L17 R15.
+- iPad, a ride: level L31 R19 to L25 R25; gold L84 R66 to L75 R75; kills L88 R66 to L77 R77; the walk: level L20 R8 to L14 R14; gold L60 R41 to L51 R50; kills L46 R23 to L35 R34.
+- sideways phone, a ride: level L32 R19 to L26 R25; gold L80 R63 to L72 R71; kills L82 R63 to L73 R72; the walk: level L21 R7 to L14 R14; gold L57 R40 to L48 R49; kills L41 R22 to L32 R31.
+- up and down, all windows: T and B within 2 of each other before and after (wide gold T9 B7; phones T10 B9; iPad T11 B12).
+- Pause's sign against the pills' figures, the middle line: wide y 98.5 against 79 to 78.5 against 78/79; iPad 137.5 against 141 to 141.5 against 141; sideways 107.5 against 109 to 108.5 against 109.
+- NOT in my test's cases: a figure of three digits without a comma other than the walk's 624; the level at one figure is the ride's "Level 1", at two the walk's and the longest's.
+
+WHY 72 ROWS AND TWO GROUNDS (found on the upright phone, where a pixel is a third of a unit): the seal's edge is scalloped and its lower right rim is in its own dark shade; with the paint's box the level's word stood 6 px right; with its paint by alpha, 1.5; told from the level plate's ground at the drawn size, within 1.
+
+MEASURED on ed3a6061e (each run ALONE on my machine and niced):
+- vitest `tests/ui tests/app`, 2:56:25 to 3:08:17 AM MT (709 s), on the tree that was then committed unchanged as ed3a6061e; beside it I wrote this entry's text and read two mails, no other run: 247 files: 246 passed, 1 failed; 3,148 tests: 3,144 passed, 1 failed, 2 skipped, 1 expected fail. THE ONE RED is `tests/ui/kills-room.test.ts`, the test of O1688: a file of mine that is NOT in this sha (untracked in my tree, picked up by the run). See O1688 below. Every file of the sha: green.
+- `npx tsc --noEmit`: 0 (3:09 AM).
+- `npm run build`: exit 0 (2:51 AM, after the last change of a file of src; the files of tests changed after it, src did not).
+- `python3 tests/ui/fit/part-edges.py --check`: exit 0.
+- NOT RUN on this sha, and named so: the whole `npm test` and the whole page check (tests/app/page-check.mjs). The whole `npm test` on af17089f (12:20 to 1:31 AM) had the ledger's three reds of tests/doorways and no other; what this sha adds to it is not measured until the whole run that starts after the hand-in, alone.
+- free disk: 6,867 MB free on /home/user at 3:11 AM.
+
+ONE STRIP, ONE STATE (the lead's line of 2:51 AM; what each piece does today on Level Up, the chest and Pause, BY THE CARRIED FILES, read in the computer's files of the three folders; the composer draws a file's elements in the file's order, and I change nothing here): the Pause box is element 1, laid BEFORE the dim layer (element 2, `dim: play`, the whole window) and in the state `dimmed`: it is under the shade and dimmed besides. Every other piece of the strip (the XP bar, the health bar and its figure, the level plate, the seal, its star or the count of level-ups waiting, the clock and its two flourishes, the gold pill with its coin and figure, the kills pill with its skull and figure) is laid AFTER the dim layer, with no state: over the shade, bright. Pause's files hold no clock. So today: one piece dimmed twice, the rest bright.
+
+PICKS (each on the order's line):
+1. THE ROOM'S ENDS are painted edges at the rows of the word's capitals, each the middle one of 45 rows read from the table. Order of 1:50, "the PAINTED edges at the word's rows".
+2. A PIECE'S END is its LIT paint on the ground of the plate it lies on, read at the size a window draws it; its paint by alpha stood a pixel or two further out than a reader's eye and a still's pixels take it. Order of 1:48, "the room the eye sees".
+3. A BAR'S FACE is the hole of its rim. Order of 1:50, "the flat face the eye sees inside the rim".
+4. THE WORD KEEPS THE FILE'S GAP from its icon at both ends of its room (so the longest figure does not touch the coin). (3a): the middle is unchanged by it.
+5. UP AND DOWN the strip's words stay in the middle of the plate's box: the faces of the strip's plates stand in the middle of their boxes to under a pixel as drawn, and the readers found them good (T9 B8). (B) moves the middle to the face for the other plates.
+6. PAUSE on the upright phone is left as laid (two rows of pills). Order of 1:48, "or the row is laid so that it reads meant".
+7. A BACKDROP: a box that holds every box of its file, or a layer with a `picture`. Order of 2:27.
+8. THE TITLE'S CLOCK rides this same sha (the order's choice).
+
+O1688, THE TEST'S FIRST RUN, AND A FAULT OF THIS SHA IT NAMES (MEASURED 3:09 to 3:11 AM; the test is not in the sha, no cure made: the order says to mail first):
+- On af17089f: red by 4, all in defeat at Text 150: the stat KILLS value 99,999 is 206.65 px wide in a room of 197.00 on the iPad (defeat_boss_ring, defeat_standard, defeat_weapon_revealed) and 237.04 in 198.00 on the sideways phone (defeat_boss_ring). The files are the kit builder's (the carried layouts); the room of a stat's value is my rule of the ink rev (`statWords`) and my binder shrinks the word on a ride (`roomForStat`), so the player sees a smaller figure, not a cut one.
+- On ed3a6061e: red by 386: the same 4, and 382 that THIS SHA MAKES: the strip's kills figure in every file that carries the strip, at five digits: 103.33 px wide in a box of 102.88 on the computer (148 files), 133.72 in 133.08 on the iPad (146), 127.64 in 127.47 on the sideways phone (88); the upright phone has room. The cause is my pick 4: the box keeps the icon's gap at both ends, and the gap is counted from the icon's LIT end, a little more than the file's. The painter shrinks the figure to its box, by under half of one percent; on the still it stands L17 R15 (computer), so nothing is cut and nothing leans. It is still a figure with no room by O1688's clause.
+- MY PICK for the cure (in the next sha, red first by this test, on the lead's word): the gap kept at both ends is the file's own gap, counted from the icon's box and not from its lit end; the word's middle does not move by it.
+
+NOT DONE: the cure of O1688's 386; the whole `npm test` and the whole page check on this sha; the title / first_ride_starting still itself (the layout test holds it; no still of mine); a real graphics card (SwiftShader only: UNKNOWN); (B), points 1 to 3 on every screen; O1688; ONE STRIP, ONE STATE (a row for the Level Up rev); the skull's ink to the coin's height; the header band's box.
+
+QUESTIONS, each with my pick:
+1. Pause on the upright phone, beside two rows of pills: my pick: as laid (the corner's block; the crop shows it). The other reading: its middle on the middle of the pair.
+2. The table is 290 KB of the bundle's source (72 rows a part, 212 parts). My pick: keep; it can be cut to the parts the strip reads if the bundle's size is counted.
+3. The kit builder offered to carry the faces in the register beside `clear_from`. My pick: no, for now: the table is made by a script from the pictures and `--check` holds it; (B) widens it, and a second home would be two truths.
+4. O1688's cure: as picked above; and the 4 of defeat at Text 150: my pick: the stat's label and value go on two lines there, or the plate widens: the kit builder's file, his pick.
+
+BY WHEN, (B): points 1 to 3 on every screen, ONE sha by 8:30 AM MT, Dec 6, red first by a test on the walk's painted stills (at least one word on each kind of plate in each window); the whole `npm test` and the whole page check of this sha run before it, alone.
+
+A CORRECTION OF TWO STAMPS OF MINE: the mails I stamped "1:52" and "1:58 AM" tonight were written without a read of the clock and stood about 7 minutes ahead of it; every time in this entry was read from `TZ=America/Boise date`.
+
+THE SHEETS (not committed; made by out/work/strip-sheet.py, which proves each pair of stills differs before it writes: 6,506 to 17,426 pixels differ a pair): /tmp/still/sheets/strip-main-054cb0ea-head-ed3a6061-{phoneUpright,wide,ipad,phoneSideways}.jpg (0.63 to 1.15 MB), BEFORE (af17089f) over AFTER at true size, three cases a window; and pause-crop-main-054cb0ea-head-ed3a6061.png (0.72 MB): Pause and the pills on the computer, the corner on the upright phone.
+
+## T51 INK rev 1: every one-line word in the middle of its box is set by its ink (the lead's ruling of 11:52 PM MT, Dec 5, 2026; branch `agent/screens-3-ink`, code sha af17089f2, over the strip's e19f8a9e and the list's feffd6bf; main 054cb0ea)
+
+The ruling: "(1) UP AND DOWN: one rule, as you propose: the composer marks every one-line word that stands in the middle of its box and the painter sets it by its ink (the strips inkPlace, the capitals height). Red first: one test over the carried files of the 13 folders that holds the ink within half a point of the plates middle up and down, with the classes it does not judge named in it [...] (2) ACROSS: the stat plates cured in the same child (label and figure in the middle of the room right of the icon) [...] (3) THE HEADER PLATE: no move [...] (4) The READY pill: leave".
+
+WHAT IT HOLDS (a line a thing):
+- `src/ui/strip-words.ts` (mine): `capsOf(sizePx, weight)` (the capitals' height of the face, by the face's ink table), `inkRow(room, caps, baseline, fit)` (the top of a line so that its capitals stand in the middle of the room; `inkPlace` of the strip now reads it, one sum), `STAT_PLATE`, `statWords(file, clearOf, sidesOf)`: a top-level stat plate with an icon moves its word children as one, so that the middle of their ink is the middle of the room from the last piece before the words (the icon or its rule) to the plate's inner right edge; on one row each word's box is also put at the plate's middle up and down.
+- `src/ui/compose.ts` (the app's builder's, lent): a text item gets the mark `caps` where the layout tells it no more than one line, its box sets it in the middle up and down, and no icon stands on top of it; the step `statWords` after `stripWords`.
+- `src/ui/paint.ts` (the app's builder's, lent): `word()` sets a marked word that is DRAWN on one line by `inkRow` in its box; `beside()` does the same for a word beside its icon; the two seat paths (a title under a seal, a title after one) pass `byLine` and are not moved (the header plate: ruling 3).
+- `tests/ui/fit/face-ink.py` and `src/ui/face-ink.json`: the ink of every character of the widths' table (110), `--check` passes.
+- `tests/ui/ink-middle.test.ts`: three tests, each with a limit of its own (480,000 ms): (a) every judged word of the carried files of the 13 folders, in the four windows at Text 100, 125 and 150, stands with the middle of its capitals within half a point of its plate's middle, up and down; (b) the stat plates' label and figure stand within half a point of the middle of the room right of the icon, across; (c) the classes not judged are named and counted.
+
+RED FIRST (MEASURED, cf9196575, the test before the cure): 3,522 of 4,876 judged words over half a point off up and down; 195 stat pairs off across. GREEN on af17089f2.
+THE CLASSES THE TEST DOES NOT JUDGE, with the counts it printed: out of sight 1,564; a dash 832; a word on more lines than one 386; a word at an edge of its box (not in the middle) 695; a word with no plate under it 279; a word of a panel, card or list (a plate that holds other rows) about 3,574; a title on a seat 0; unmeasured 0.
+
+MEASURED on af17089f2 (each whole run ALONE on my machine and niced; beside the `npm test` run I read files and sent two mails, no other run):
+- `npx tsc --noEmit`: 0.
+- vitest `tests/ui tests/app`, 12:05:36 to 12:16:54 AM MT, Dec 6: 245 files passed, 0 failed; 3,140 tests passed, 0 failed, 2 skipped, 1 expected fail. So NO TEST OF ANOTHER OWNER OF A WORD'S PLACE MOVED: the list the ruling asks for is empty.
+- `npm run build`: exit 0 (12:17 AM).
+- `npm test` whole, 12:20:09 to 1:31:47 AM MT (vitest 4,286 s): plan-values --check passed, tsc 0, vitest 1,465 files: 1,462 passed, 3 failed; 23,710 tests: 23,581 passed, 3 failed, 102 skipped, 9 expected fail, 15 todo. THE THREE REDS are the ledger of picture memory, the same three as at my hand-in of 10:15 PM and not of my paths: tests/doorways/picture-memory, picture-forecast and one-window; `pipeline/PICTURE-MEMORY.tsv` lacks the row of `assets/ui/kit/banner.danger.tall.png` (the kit's 21de35a6); the trial of T50 makes the ledger anew (its 8ee4ac67, STATED by the lead).
+- the page check whole: NOT RUN on af17089f: by the lead's word of 1:53 AM it is owed on the strip's sha that rides over it (the entry above).
+- free disk: 6,954 MB free on /home/user at 2:54 AM, Dec 6.
+
+STATED (a probe of mine on stills of the built page, upright phone; no test holds it): before (the build of 53c7d887) the capitals stood 6.5 to 8.5 device px above the plate's middle (NEXT LEVEL 6.5, MAIN MENU 6.5, END THE RUN 8.5, +461 7.5, Hold 1 7.5); after, all within 0.5 px.
+
+THE SHEET FOR BRANDON (not committed; /tmp/ink/six-plates-upright-phone-main-054cb0ea-head-af17089f.png, 2,166 x 1,717 px, 1.35 MB): BEFORE beside AFTER at full size on the upright phone, six plates with plain names (Victory NEXT LEVEL, Victory MAIN MENU, Leaving a run END THE RUN, Level Up Hold, Defeat gold earned, Victory KILLS). Its script proved each pair differs before the sheet was written: 20,303, 24,232, 38,992, 6,802, 10,063 and 9,643 px. The stills are of the built page by its own frames (SwiftShader), main 054cb0ea.
+
+WHAT THE RULE REACHES BEYOND THE 13 FOLDERS (say it plainly): the mark is the composer's, so every screen takes it (menus, store, settings, the map, the title), and so do the dashes and the one-line words of panels, cards and lists, which the test does not judge. tests/ui and tests/app whole are green on it; no still of those screens was looked at by me.
+
+PICKS (each on the ruling's line 1 or 2):
+1. THE MARK: a word the layout tells no more than one line, in a box that sets it in the middle; the painter moves it only where it is drawn on ONE line. So a name with room for two lines that is drawn on one is set too (a boss's name, the chest's note, a fallback card of Level Up). Line 1, "every one-line word that stands in the middle of its box".
+2. THE STAT ROOM: from the icon's rule (the last piece before the words) to the plate's inner right edge, by the register's `clear_from`. Line 2, "the middle of the room right of the icon".
+3. A stat row's words are also put at the plate's middle up and down (the label stood a quarter point off). Line 2.
+4. The face's ink table grows to every character of the widths' table, so no word is unmeasured. Line 1.
+5. "ITS PLATE" in the test: the piece under the word whose middle the word's box shares to a quarter point, the nearest where two do (a bar's track and its fill). Line 1.
+6. Dashes and the words of panels, cards and lists are moved by the rule though not judged. Line 1 names them as classes not judged, not as classes not moved.
+7. A header plate's title is kept by its line in the painter (`byLine`). Line 3, "no move".
+
+NOT DONE: a real graphics card (SwiftShader only: UNKNOWN); Text 125 and 150 on a still (the test holds them, no picture); the test of O1688 (next); the skull's ink to the coin's height (the round after); the header band's box (asked of the kit's builder, 12:27 AM, no answer yet); words on MANY lines in the middle of their box; the Level Up second round (waits for the lead's word).
+
+QUESTIONS, each with my pick:
+1. A word on MANY lines in the middle of its box stands high the same way (a two-line notice about 1.4 pt). Pick: leave until ruled; the same sum would cure it (the block's first capitals to its last baseline).
+2. compose.ts and paint.ts are touched in more than the one function of the standing rule (the mark and one step; `word`, `beside` and the two seat calls). Pick: it stands, the ruling names composer and painter; one line to the app's builder.
+
 ## THE OTHER BOXES OF THE RIDE-TIME INTERFACE: A READ, NOTHING CURED (the lead's row of 10:20 PM MT, Dec 5, 2026; read on 53c7d887, the strip's code)
 
 The lead's row: "READ every other box of the ride-time interface that holds a word or a figure [...] and LIST each whose text is not centred in the clear room of its plate, both ways, in the four windows, with a crop each at full size; ONE sheet and the list by mail, NOTHING cured before I rule on the list".
