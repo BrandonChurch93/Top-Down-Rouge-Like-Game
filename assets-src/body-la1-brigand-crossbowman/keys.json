@@ -90,5 +90,15 @@
       "arrival-3",
       "recovery-3"
     ]
+  },
+  "dangerCue": {
+    "note": "THE DANGER'S CUE OF THIS BODY, read by derive.py (the lead's ruling of Dec 4, 2026, 9:45 PM MT: the inner strip of the dark edge is not laid over the crimson of a danger's cue on a body; the outer strip always stands, so the silhouette stays closed; switched on by a named entry in that body's own data, this body alone). `innerStripOff`: true switches it on; with the entry gone or false the bake is as it was. `cue`: what the cue is. `boxes`: the file that holds the cue's box on each key, written by quarrel.py. `red`: the cue's crimson, inside its box, is the plan's own danger colour (research/round6/tools/danger_check.py, its window) and, beside it, the key's paint that is red by the count of the proof sheets (edge-sheet.py: its red `atLeast` this, and this much `overGreenAndBlue`); MEASURED Dec 4, 2026: the plan's window alone left 23 to 96 of a key's 182 to 261 red pixels under the inner strip (the quarrel's paler and pinker reds lie outside it).",
+    "innerStripOff": true,
+    "cue": "quarrel",
+    "boxes": "keys/quarrel.json",
+    "red": {
+      "atLeast": 160,
+      "overGreenAndBlue": 70
+    }
   }
 }

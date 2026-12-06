@@ -1,0 +1,255 @@
+// A big body PAINTED IN LAYERS: a body without its weapon and arms, and over it the weapon with both arms as a
+// picture of its own that turns about the shoulder to the aim the rules lock. The first is the Brigand
+// Quarrelmaster (game-plan/boss-cards/LA1-borderland-keep.md l.50, "Painted apart: the crossbow (aims on its own
+// pivot at the shoulder); the crank handle (spins on its own)"; the lead's rulings of Dec 5, 2026, 4:02, 4:17,
+// 4:27 and 4:34 AM MT). This file is the laying; what a body shows at a moment is its own file's (quarrelmaster.ts).
+//
+// THE ORDER, as ruled at 4:34 AM MT: the body, the bow, the hood. THE AIM, as the scene's builder says it (the
+// item's `angle`: radians, atan2 of the way, 0 to the right, above 0 down the screen, NOT mirrored by `facing`):
+// folded here for a body that looks left, so that every angle below is in the picture's own space, 0 toward his
+// facing and above 0 down the screen.
+//
+// The numbers of the layers (the shoulder from the feet, its move in each body key, each layer's painted aim and
+// mouth, where the level layer hands over to the layer painted for a steep aim down, how wide the easing is) are
+// the part's: src/world/bodies/big/layers.json, written by the part's make-part.py from its measured files.
+//
+// It reads the item and the moment (`sink.now`) and changes nothing; it keeps no memory, so the same run gives
+// the same pictures.
+import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import { settingNumber } from '../../../data/index';
+import { FLAG } from '../../index';
+import { noteBody } from '../ice';
+import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
+import type { FrameBook } from '../regular';
+import { SHADOW_FRAME } from '../regular';
+import type { BigMoment, BigPose } from './big';
+import { bigMomentOf, bigPoseAt } from './big';
+import type { BigBody } from './painter';
+import { boxOf } from './painter';
+import { layShape } from './shape';
+import layersJson from './layers.json';
+
+export type LayeredPart = keyof typeof layersJson.parts;
+
+/** One layer of the weapon as it was painted: the aim it was painted at, and its mouth from the shoulder, in L. */
+export interface BowLayer { readonly paintedRad: number; readonly mouthL: readonly number[] }
+
+/** What layers.json keeps of a part (the part's make-part.py says each). */
+export interface Layers {
+  readonly pivotL: readonly number[];
+  readonly keys: Readonly<Record<string, readonly number[]>>;
+  readonly level: BowLayer;
+  readonly down: BowLayer;
+  readonly handOverRad: number;
+  readonly easeRad: number;
+  readonly restRad: number;
+  readonly kickRad: number;
+  readonly dipRad: number;
+  readonly tipRad: number;
+  readonly crankTurn: readonly string[];
+  /** How far the weapon ever reaches from the shoulder, in L, whatever its angle. */
+  readonly reachL: number;
+}
+export function layersOf(part: LayeredPart): Layers {
+  return layersJson.parts[part];
+}
+
+/** The frames of the layers within a part (the part's make-part.py names them). */
+export const DOWN_FRAME = 'bowdown-1';
+export const HOOD_FRAME = 'hood-1';
+/** The body key the hood was cut from: the hood is laid over the bow on this key alone. */
+export const BRACE_FRAME = 'brace-1';
+const EDGE = 'edge-';
+
+/** What a layered body shows at a moment. */
+export interface Laid {
+  /** The body's frame within the part. */
+  readonly body: string;
+  /**
+   * The weapon over it: `rad`, the angle it is drawn at in the picture's own space; `turn`, how far the crank
+   * has turned, in turns (its whole part is dropped); `of`, the aim whose picture it shows where that is not
+   * `rad` (a kick lifts the bow off its locked aim and must not change the picture for those few ticks).
+   * Absent: the key holds the weapon itself (a death, an opening), and nothing is laid over it.
+   */
+  readonly bow?: { readonly rad: number; readonly turn: number; readonly of?: number | undefined } | undefined;
+}
+
+export interface LayeredBody extends BigBody {
+  readonly layers: Layers;
+  /** What it shows in the pose `pose` (bigPoseAt of its clips) with its aim at `aim`, in the picture's own space. */
+  readonly lay: (pose: BigPose, at: BigMoment, aim: number, now: number) => Laid;
+  /** The moment the clips are asked with, where the body reads a state otherwise than the item says it. */
+  readonly momentOf?: ((at: BigMoment) => BigMoment) | undefined;
+  /** The pose of a state the clips do not hold (a signature's own), or undefined. */
+  readonly ownPose?: ((at: BigMoment, now: number) => BigPose | undefined) | undefined;
+}
+
+const WHITE = 0xffffff;
+const TURN = 2 * Math.PI;
+const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), hi);
+/** An angle brought into (-pi, pi]. */
+function wrapped(a: number): number {
+  const w = a - TURN * Math.floor((a + Math.PI) / TURN);
+  return w <= -Math.PI ? w + TURN : w > Math.PI ? w - TURN : w;
+}
+/** A point turned by `a` in a space whose y runs down: above 0 turns the way of x toward the way of y. */
+function turned(p: readonly number[], a: number): readonly [number, number] {
+  const c = Math.cos(a), s = Math.sin(a), x = p[0] ?? 0, y = p[1] ?? 0;
+  return [x * c - y * s, x * s + y * c];
+}
+
+/**
+ * How far past straight up and straight down the bow still turns before it stops.
+ * The lead's line of Dec 5, 2026, 4:17 AM MT, (a): "at an aim straight up or down he keeps the facing he had,
+ * flips only past a named margin". The facing is the scene's (the item's `facing`), and the scene turns a body
+ * only once its way leans sideways by the data's `facing_flip_deadzone` of its length (src/scenes/level/
+ * bodies.ts, facingDeadShare): that share IS the named margin. Inside it the aim lies past straight up or
+ * down while he still looks the way he did, and the bow follows it there; an aim farther behind him (the turn
+ * the scene still holds back by its hold between two turns) stops at the margin.
+ */
+export function aimMarginRad(): number {
+  return Math.asin(clamp(settingNumber('facing_flip_deadzone'), 0, 1));
+}
+
+/** The item's aim in the picture's own space: folded for a body that looks left, stopped at the margin behind him. */
+export function aimOf(angle: number, facing: number, margin: number): number {
+  const local = wrapped(facing < 0 ? Math.PI - angle : angle);
+  return clamp(local, -Math.PI / 2 - margin, Math.PI / 2 + margin);
+}
+
+/** Which picture of the weapon an aim shows, turned how far from its painting, and moved by how much, in L of the picture's own space. */
+export interface BowLay { readonly frame: string; readonly rot: number; readonly dx: number; readonly dy: number; readonly mouth: readonly [number, number] }
+
+/**
+ * The weapon's picture at the aim `rad` (the lead's rulings of 4:27 and 4:34 AM MT): the level layer from the
+ * hand-over up to straight up; past the hand-over, down the screen, the layer painted for a steep aim down. AT
+ * the hand-over the down layer is laid moved so that its mouth lies where the level layer's mouth lies, and
+ * the move fades evenly to nothing over `easeRad`, so no pop is seen where the pictures change.
+ * (b) of the lead's line of 4:17 AM MT ("a hand-over is not crossed back and forth in consecutive steps") holds
+ * by what the rules give: an aim is LOCKED at a tell and stands through its strike and its recovery, and at
+ * rest the bow is held low at one angle whatever the aim, so the hand-over is crossed once in a swing; and a
+ * kick off a locked aim keeps the picture of that aim (`of`), so it crosses nothing.
+ * `mouth`: where the mouth lies from the shoulder, in L.
+ */
+export function bowAt(l: Layers, rad: number, turn: number, of: number = rad): BowLay {
+  if (of <= l.handOverRad) {
+    const n = l.crankTurn.length, at = Math.floor((turn - Math.floor(turn)) * n);
+    const frame = l.crankTurn[clamp(at, 0, n - 1)] ?? DOWN_FRAME;
+    return { frame, rot: rad - l.level.paintedRad, dx: 0, dy: 0, mouth: turned(l.level.mouthL, rad - l.level.paintedRad) };
+  }
+  const levelMouth = turned(l.level.mouthL, l.handOverRad - l.level.paintedRad);
+  const downMouth = turned(l.down.mouthL, l.handOverRad - l.down.paintedRad);
+  const left = l.easeRad > 0 ? clamp(1 - (rad - l.handOverRad) / l.easeRad, 0, 1) : 0;
+  const dx = (levelMouth[0] - downMouth[0]) * left, dy = (levelMouth[1] - downMouth[1]) * left;
+  const mouth = turned(l.down.mouthL, rad - l.down.paintedRad);
+  return { frame: DOWN_FRAME, rot: rad - l.down.paintedRad, dx, dy, mouth: [mouth[0] + dx, mouth[1] + dy] };
+}
+
+/** The shoulder of a body key from the feet, in L of the picture's own space: the braced stance's, moved by the key's own. */
+export function shoulderOf(l: Layers, key: string): readonly [number, number] {
+  const move = l.keys[key];
+  return [(l.pivotL[0] ?? 0) + (move?.[0] ?? 0), (l.pivotL[1] ?? 0) + (move?.[1] ?? 0)];
+}
+
+/** The pose of a layered body at a moment: its own state's where it has one, else its clips'; through the hitstop of a death the pose of the tick it died. */
+export function layeredPoseAt(body: LayeredBody, at: BigMoment, now: number): BigPose {
+  const asked = body.momentOf ? body.momentOf(at) : at;
+  if (asked.deadAt !== undefined && now - asked.deadAt < body.clips.times.deathHitstop) {
+    const alive = { ...asked, deadAt: undefined };
+    return body.ownPose?.(alive, asked.deadAt) ?? bigPoseAt(body.clips, alive, asked.deadAt);
+  }
+  if (asked.deadAt === undefined) {
+    const own = body.ownPose?.(asked, now);
+    if (own) return own;
+  }
+  return bigPoseAt(body.clips, asked, now);
+}
+
+/**
+ * The painter of a layered body: the shadow, the body's key and its dark edge, the weapon and its dark edge,
+ * the hood, the flash of a hit over body and weapon, as bigPainter lays a whole key (painter.ts).
+ */
+export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open)): WorldPainter {
+  const look = edgeAndShadow(), tint = reducedHitTint(), margin = aimMarginRad(), l = body.layers;
+  return (item: WorldItem, sink: WorldSink): void => {
+    const at = moment(item), now = sink.now ?? 0;
+    const pose = layeredPoseAt(body, at, now);
+    if (pose.alpha <= 0) return;
+    const laid = body.lay(pose, at, aimOf(item.angle, item.facing, margin), now);
+    const f = frames(`${body.part}/${laid.body}`);
+    if (!f) return;
+    const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
+    const gone = (item.flags & FLAG.untargetable) !== 0 ? look.contourAlpha : 1;
+    const alpha = pose.alpha * gone;
+    const shadow = frames(SHADOW_FRAME);
+    if (shadow) {
+      sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
+    }
+    // the height alone takes the squash, about the feet; the lean turns the picture about the feet
+    const tall = 1 + pose.squash, rot = pose.tilt * item.facing;
+    const lays: { name: string; x: number; y: number; rot: number; tall: number; f: NonNullable<ReturnType<FrameBook>> }[] = [];
+    const put = (name: string, x: number, y: number, r: number, high: number, shaped: boolean): void => {
+      const g = frames(`${body.part}/${name}`);
+      if (!g) return;
+      sink.picture(`${body.part}/${name}`, x, y, g.wL * scale * item.facing, g.hL * scale * high, r, WHITE, alpha, g.ax, g.ay);
+      if (shaped) lays.push({ name, x, y, rot: r, tall: high, f: g });
+    };
+    put(laid.body, item.x, item.y, rot, tall, true);
+    put(EDGE + laid.body, item.x, item.y, rot, tall, false);
+    if (laid.bow) {
+      const bow = bowAt(l, laid.bow.rad, laid.bow.turn, laid.bow.of);
+      // The shoulder: from the feet as the key stands, lowered or raised by the squash with the body and leaned
+      // about the feet with the body. The bow hangs on it by its own anchor and turns about it to its angle:
+      // it takes neither the squash nor the lean, so that it points where the rules' lines go.
+      const s = shoulderOf(l, laid.body);
+      const [sx, sy] = turned([(s[0] + bow.dx) * scale, (s[1] + bow.dy) * scale * tall], pose.tilt);
+      const x = item.x + sx * item.facing, y = item.y + sy, r = bow.rot * item.facing;
+      put(bow.frame, x, y, r, 1, true);
+      put(EDGE + bow.frame, x, y, r, 1, false);
+      // the hood over the bow, where the body is the key it was cut from and the bow is the level layer; it
+      // lies inside the body's own shape, so the flash needs no shape of it
+      if (laid.body === BRACE_FRAME && bow.frame !== DOWN_FRAME) {
+        put(HOOD_FRAME, item.x, item.y, rot, tall, false);
+        put(EDGE + HOOD_FRAME, item.x, item.y, rot, tall, false);
+      }
+    }
+    // The hit, as bigPainter lays it: the white shape of the body and of the weapon, each made at the draw from
+    // its own frame (shape.ts); under `reduced` the bodies' tint for the tint's own time; under `off` nothing.
+    if ((item.flags & FLAG.flash) !== 0) {
+      const hit = hitLookOf(sink.flashing);
+      const shown = hit === 'white' || (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks));
+      if (shown) for (const p of lays) layShape(sink, frames, body.part, p.name, p.f, (g) => [g.wL * scale * item.facing, g.hL * scale * p.tall], p.x, p.y, p.rot, hit === 'tint' ? tint.rgb : WHITE, hit === 'tint' ? alpha * tint.alpha : alpha);
+    }
+    // A stunned body tells the box of the key it stands in (ice.ts, noteBody), as bigPainter does: the body's own key.
+    if ((item.flags & FLAG.stunned) !== 0) {
+      const [cx, cy, w, h] = boxOf(f, item, scale, tall);
+      noteBody(sink, item.id, cx, cy, w, h, alpha);
+    }
+  };
+}
+
+/**
+ * The bow's mouth from the feet at an aim, in L of the picture's own space, in the braced stance: what the
+ * effects' painter is told (the lead's ruling of 4:17 AM MT: "the bolt leaves by a release point measured from
+ * the cut key").
+ */
+export function mouthOf(l: Layers, rad: number): readonly [number, number] {
+  const s = shoulderOf(l, BRACE_FRAME), m = bowAt(l, rad, 0).mouth;
+  return [s[0] + m[0], s[1] + m[1]];
+}
+
+/**
+ * How high a layered body is ever drawn above its ground point, in L at its radius of the data: its shoulder
+ * as far from the feet as its farthest key has it, stretched by the whole squash limit (a lean about the feet
+ * lifts it no higher than that length), and above it the weapon's farthest reach from the shoulder (`reachL`
+ * of layers.json: the farthest painted pixel of any picture of the weapon, with its edge, from its anchor),
+ * whatever the angle; or the highest key as its frames stand, where that is higher (`keysTopL`, top.ts).
+ */
+export function layeredTopL(l: Layers, keysTopL: number, squashShare: number): number {
+  let far = 0;
+  for (const key of ['', ...Object.keys(l.keys)]) {
+    const s = shoulderOf(l, key);
+    far = Math.max(far, Math.hypot(s[0], s[1]));
+  }
+  return Math.max(far * (1 + squashShare) + l.reachL, keysTopL);
+}

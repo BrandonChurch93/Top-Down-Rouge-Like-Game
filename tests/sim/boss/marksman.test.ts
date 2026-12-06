@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from 'vitest';
 // whole run on two cores has made a file many times slower. No number of the game.
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, levels } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { CLOCKWISE } from '../../../src/sim/contract/index';
 import type { AnyShape, Shape, Vec } from '../../../src/sim/contract/index';
@@ -18,7 +18,7 @@ import type { Ground } from '../../../src/sim/boss/beat';
 import { dist, spend, tellSeconds } from '../../../src/sim/boss/role';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Bolt, Flown, Leap, MarksmanKit, MarksmanSeams } from '../../../src/sim/boss/marksman';
-import { at, events, fightOf, hazardById, inside, NEAR, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
+import { at, events, fightOf, hazardById, inside, momentsNamed, momentsSince, NEAR, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, tickSaid, ticks, timesSaid, toldOfLane, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -2047,5 +2047,44 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     }, 'the beat\'s end');
     expect(played).toBe(true);
     expect(f.calls.helpers).toHaveLength(Math.min(2, bossHelperCap('Marksman')));
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The Marksman's moments (the contract's `bossBeat`; the lead's order of Dec 4, 2026, 8:58 PM MT: a sender
+// for every line of the data's sound triggers that stands at a tick of this role). The moment is named by
+// the plan's own words of its cue (game-plan/sound/cues.tsv); no cue's id is typed here.
+describe('the Marksman\'s moments (game-plan/sound/cues.tsv; card M3, l.338)', () => {
+  /** The plan's words of the family's cue of the caltrops ("Marksman Fall Back, Runner Caltrop Spill"). */
+  const CALTROPS = /the patch is thrown and lands/;
+  /** The lands whose levels hold a fight of the plain Marksman. */
+  const lands = levels.filter((l) => l.levels.some((lv) => lv.fights.some((x) => x.role === 'Marksman' && x.strongerForm === false))).map((l) => l.number);
+  /** The kit alone, no signature, in a land: the body is the land's own. */
+  const inLand = (land: number): F => roleFixture((frame) => marksman(frame, []), 'Marksman', false, land);
+
+  it('the data keys the caltrops\' cue to the Marksman of one land at least', () => {
+    expect(lands.filter((land) => momentsNamed(inLand(land).body.body, CALTROPS).length > 0).length).toBeGreaterThan(0);
+  });
+
+  it.each(lands)('land %i, "the caltrops land in the four rings" (l.338): a Fall Back says the body\'s cue of the caltrops once, on the tick its tell ends and they lie, and on no tick of the tell or after', (land) => {
+    const f = inLand(land);
+    const words = momentsNamed(f.body.body, CALTROPS);
+    lastTickOf(f, 'recovery', 'fan');
+    stage(f, middle(f), at(middle(f), 2 / 3, kitCardNumber('M3', 'When', 'within_L') / 2));
+    const from = f.ctx.events.length;
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fallback' });
+    const liveAt = hazardById(f, own(f).patches[0]!.id).liveAt;
+    until(f, () => f.state.clock.tick === liveAt - 1, 'the last tick of the tell');
+    for (const w of words) expect(timesSaid(momentsSince(f, from), w)).toBe(0);
+    const said = tickSaid(f);
+    expect(own(f)).toMatchObject({ phase: 'strike', attack: 'fallback' });
+    for (const w of words) expect(timesSaid(said, w)).toBe(1);
+    // A body the data keys no such cue to says none; and none says more while they lie.
+    const after = f.ctx.events.length;
+    untilPhase(f, 'recovery', 'fallback');
+    lastTickOf(f, 'recovery', 'fallback');
+    for (const w of words) expect(timesSaid(momentsSince(f, after), w)).toBe(0);
+    expect(momentsSince(f, from).filter((m) => words.includes(m))).toHaveLength(words.length);
   });
 });

@@ -11,7 +11,7 @@ import { bodyDef, bodyId, cardDef } from '../../../src/sim/enemies/bodies';
 import { HANDS } from '../../../src/sim/enemies/hands';
 import { num, unmarked } from '../../../src/sim/enemies/reads';
 import { hazardsOf, makeBed } from './driver';
-import { makeHandBed } from './handbed';
+import { makeHandBed, spendBurst } from './handbed';
 import type { HandBed } from './handbed';
 
 const SET = 'behaviours';
@@ -69,7 +69,10 @@ const wraith = (form: EnemyForm) => (bed: HandBed): Enemy => {
 };
 const looter = (form: EnemyForm) => (bed: HandBed): Enemy => {
   bed.rider({ x: 0 - num('Back Kick, Plunderer', 'range_L') / 2, y: 0 });
-  return bed.put('LA1', 'Camp Looter', form, ORIGIN);
+  const e = bed.put('LA1', 'Camp Looter', form, ORIGIN);
+  // Its burst spent: a body in a Sprint burst kicks at no one (ENEMIES-behaviours.md l.492).
+  spendBurst(bed, e);
+  return e;
 };
 const shooter = (land: string, name: string, heading: string) => (bed: HandBed): Enemy => {
   bed.rider(ORIGIN);

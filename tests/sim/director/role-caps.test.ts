@@ -9,6 +9,7 @@ import { levelId, makeFixture } from '../../../src/sim/contract/index';
 import type { LevelData } from '../../../src/sim/contract/index';
 import { LESSON_COMPANION, LIVE_NONE, goldRunner, goldTimesS, liveShares, minutePlan, rowsOfLevel } from '../../../src/sim/director/index';
 import type { LiveNow, MinutePlan } from '../../../src/sim/director/index';
+import { sweepBody } from '../../../src/sim/director/sweep';
 import { RIDE_LIMIT_MS } from './driver';
 
 const { data } = makeFixture();
@@ -94,12 +95,24 @@ describe('the roles of a block (ENEMIES-behaviours.md l.649), over the data\'s r
     expect(over).toEqual([]);
   }, RIDE_LIMIT_MS);
 
-  // NOT HELD, and not built (a QUESTION to the lead in the hand-in of this file's rev): the same of an event-only
-  // flock. MEASURED Dec 4, 2026, 4:57 AM MT with `live({ scripted: true })` over every minute of a level that
-  // has a Crow Sweep (sweepBody): 10 minutes hold one place more than the block may, LA1 levels 5, 6 and 7 in
-  // minutes 4, 6 and 8 (three roles and the flock's place) and LA1 level 10 in minute 14 (four and the
-  // place). The rows name a slot an event takes in three minutes alone (l.661, l.666), and
-  // tests/sim/director/minute-live.test.ts holds that a scripted event changes no other row. The plan names
-  // no slot that yields elsewhere, and does not say whether the flock waits instead.
-  it.todo('the same of an event-only flock: with a Crow Sweep in play, in every minute of a level that has one, the roles and its place are within the block\'s count');
+  // RULED by the lead on Dec 4, 2026, 8:57 PM MT (the mapper's row O1100, question 2): "While it is active in
+  // a minute whose slots already fill the blocks count it REPLACES a slot". Before the ruling, MEASURED Dec 4,
+  // 2026, 4:57 AM MT: 10 minutes held one place more than the block may (LA1 levels 5, 6 and 7 in minutes 4,
+  // 6 and 8, LA1 level 10 in minute 14). Which slot it takes: ./flock-place.test.ts.
+  it('"An event-only flock ... takes one role place while active": with a Crow Sweep in play, in every minute of a level that has one, the roles and its place are within the block\'s count', () => {
+    const over: string[] = [];
+    let asked = 0;
+    let gave = 0;
+    for (const m of minutes) {
+      if (sweepBody(data, m.level) === null) continue;
+      asked += 1;
+      const with_ = roles(m.plan, live({ scripted: true, flock: true })).size;
+      if (with_ + caps.eventRolePlaces > capOf(m.level)) over.push(`${where(m)}: ${with_ + caps.eventRolePlaces} places`);
+      if (with_ < roles(m.plan, LIVE_NONE).size) gave += 1;
+    }
+    expect(asked).toBeGreaterThan(0);
+    expect(over).toEqual([]);
+    // The rule is seen at work: a minute of such a level gives the flock a slot.
+    expect(gave).toBeGreaterThan(0);
+  }, RIDE_LIMIT_MS);
 });

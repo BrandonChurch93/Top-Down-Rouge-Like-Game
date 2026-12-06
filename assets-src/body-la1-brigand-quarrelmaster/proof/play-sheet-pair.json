@@ -1,0 +1,71 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Brigand Quarrelmaster at play, his aim without and with the angle of the scene, wide window, 300 percent - 2640x1150.jpg",
+ "bytes": 943035,
+ "main": "739c642a341e7e1b8c9d7a00e1d868af4a47ebbf",
+ "stills": [
+  {
+   "file": "out/work/giants/qm/fight0-wide-item.png",
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "replay": "out/work/giants/qm/la1-4-none-seed-0-wide.json",
+   "step": 13180,
+   "tick": 12899,
+   "waveS": 210,
+   "fight": 0,
+   "phase": "tell",
+   "attack": "M1",
+   "until": 12906,
+   "loop": 0,
+   "body": {
+    "id": "enemy_la1_brigand_quarrelmaster",
+    "form": "boss",
+    "x": -5.131744228805979,
+    "y": 3.39728288404638,
+    "radius": 0.6,
+    "health": 2513.2
+   },
+   "view": {
+    "x": 0.26825577119402144,
+    "y": 1.479116694934632,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "pxPerL": 64.91815476190476,
+   "painter": "item",
+   "sha256": "f4844cd023da792cef0e2670491b99d65079b6ddf486acd0d842bb3bbbc20de1"
+  },
+  {
+   "file": "out/work/giants/qm/fight0-wide-rules.png",
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "replay": "out/work/giants/qm/la1-4-none-seed-0-wide.json",
+   "step": 13180,
+   "tick": 12899,
+   "waveS": 210,
+   "fight": 0,
+   "phase": "tell",
+   "attack": "M1",
+   "until": 12906,
+   "loop": 0,
+   "body": {
+    "id": "enemy_la1_brigand_quarrelmaster",
+    "form": "boss",
+    "x": -5.131744228805979,
+    "y": 3.39728288404638,
+    "radius": 0.6,
+    "health": 2513.2
+   },
+   "view": {
+    "x": 0.26825577119402144,
+    "y": 1.479116694934632,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "pxPerL": 64.91815476190476,
+   "painter": "rules",
+   "sha256": "1837fe9b087c62dc68620e573d9376ba850592fbe1aeeb6c523c13d1520dbe40"
+  }
+ ]
+}

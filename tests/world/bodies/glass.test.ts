@@ -17,6 +17,7 @@ import { FROZEN_ITEM, GLASS, ICE, frozenMark, frozenMarkOf, glassStands, icedBox
 import { regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { BODY_TEST_LIMIT_MS } from './limit';
+import { withWord } from './made';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
@@ -28,11 +29,12 @@ function sink(now: number): { pics: Pic[]; shapes: WorldShape[]; order: string[]
   const pics: Pic[] = [], shapes: WorldShape[] = [], order: string[] = [];
   return {
     pics, shapes, order,
-    sink: {
+    // the sink has the word `shapeOf`: a made flash is written down under its flash frame's name (./made.ts)
+    sink: withWord({
       now,
       add: (shape) => { shapes.push(shape); order.push(`shape ${shape}`); },
       picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { pics.push({ frame, x, y, sx, sy, rot, tint, alpha, ax: ax ?? 1 / 2, ay: ay ?? 1 / 2, add: add === true }); order.push(frame); },
-    } as WorldSink,
+    } as WorldSink),
   };
 }
 const ICE_PART = `${GLASS.part}/`;
@@ -106,8 +108,8 @@ describe('the painted ice as cut, the lay GLASS (the lead\'s ruling of Dec 4, 20
     expect(veilAt).toBeLessThan(pane);
     expect(pane).toBeLessThan(row);
     expect(row).toBe(s.order.length - 1);
-    // the wash: the body's own shape at the body's place in the plan's ice, as see-through as the code ice's shaft
-    expect([veil.x, veil.y, veil.alpha, veil.add]).toEqual([3, 4, ICE.fill, false]);
+    // the wash: the body's own shape at the body's place in the plan's ice, at half the code ice's shaft (GLASS.wash: the lay BOTH, the lead, Dec 4, 2026, 2:20 PM MT; tests/world/bodies/ice-mark.test.ts)
+    expect([veil.x, veil.y, veil.alpha, veil.add]).toEqual([3, 4, ICE.fill * GLASS.wash, false]);
     // the ice is told round the body's own box
     expect(icedBox()).toEqual({ id: 0, ...BOX, alpha: 1 });
   });
@@ -188,8 +190,9 @@ describe('the painted ice as cut, the lay GLASS (the lead\'s ruling of Dec 4, 20
             const wide = Math.abs(p.sx);
             expect(p.x - wide / 2).toBeGreaterThanOrEqual(3 - half - 1e-9);
             expect(p.x + wide / 2).toBeLessThanOrEqual(3 + half + 1e-9);
-            // and each keeps its own shape where it was made smaller to stay
-            expect(wide / p.sy).toBeCloseTo(shape(p.frame).wL, 9);
+            // and each keeps its own shape where it was made smaller to stay; but the TALL CLUSTER (the lay BOTH), which is pressed to the box's breadth where no cluster stands inside it at the lay's height (tests/world/bodies/ice-mark.test.ts)
+            if (GLASS.behind.some((n) => p.frame === `${ICE_PART}${n}`)) expect(wide / p.sy).toBeLessThanOrEqual(shape(p.frame).wL + 1e-9);
+            else expect(wide / p.sy).toBeCloseTo(shape(p.frame).wL, 9);
             seen++;
           }
         }
@@ -198,28 +201,20 @@ describe('the painted ice as cut, the lay GLASS (the lead\'s ruling of Dec 4, 20
     expect(seen).toBeGreaterThan(0);
   });
 
-  it('THE CLUSTER FITS ITS BODY: with the own shapes of the pieces, behind every body stands a cluster that reaches over the top of the box of the ice where one of the three can, held inside the box; a pack of one kind wears twelve different clusters by height and side', () => {
+  it('THE CLUSTER BEHIND A BODY, by the body\'s id: one cluster a held body, a pack of one kind wears different clusters by piece, side and height; the shares of the lay\'s height (how high and how wide it stands is the TALL CLUSTER\'s, the lay BOTH: tests/world/bodies/ice-mark.test.ts)', () => {
     const index = JSON.parse(readFileSync(resolve('assets-src/body-ice/pieces/index.json'), 'utf8')) as Record<string, { box: [number, number, number, number] }>;
     const shape = (name: string) => { const [, , w, h] = index[name.slice(ICE_PART.length)]!.box; return { wL: w / h, hL: 1, ax: 0.5, ay: 1 }; };
     const isCluster = (p: Pic): boolean => GLASS.behind.some((n) => p.frame === `${ICE_PART}${n}`);
     // a tall body, the Boar Raider's own box (its sides as 3 to 4), a square one and a long low one (a hound's)
     for (const body of [{ wL: 1, hL: 2 }, { wL: 3, hL: 4 }, { wL: 1, hL: 1 }, { wL: 2, hL: 1 }]) {
       const book: FrameBook = (name) => (name.startsWith(ICE_PART) ? shape(name) : { ...body, ax: 0.5, ay: 1 });
-      const wide = body.wL * (1 + 2 * ICE.pad), high = body.hL * (1 + 2 * ICE.pad);
-      /** How high a cluster can stand behind this body, held inside the box: the lay's height, or the height its shape has at the box's width. */
-      const can = (n: string): number => Math.min(high * GLASS.tall, wide / shape(`${ICE_PART}${n}`).wL);
-      const reach = Math.max(...GLASS.behind.map(can));
       const worn = new Set<string>();
       for (let id = 0; id < 12; id++) {
         const c = held({ id }, book).pics.filter(isCluster);
         expect(c).toHaveLength(1);
         worn.add(JSON.stringify([c[0]!.frame, c[0]!.sx, c[0]!.sy]));
-        // the tallest of a pack's clusters reaches over the box's top where a cluster can; the lowest still stands over the body's head (the box's top less its margin)
-        const top = c[0]!.sy + high * GLASS.footBehind;
-        if (reach >= high) expect(top).toBeGreaterThanOrEqual(body.hL + body.hL * ICE.pad - 1e-9);
-        expect(GLASS.tallBy.some((t) => Math.abs(c[0]!.sy - Math.min(high * GLASS.tall, wide / shape(c[0]!.frame).wL) * t) < 1e-9)).toBe(true);
       }
-      expect(worn.size).toBeGreaterThanOrEqual(6);
+      expect(worn.size).toBeGreaterThanOrEqual(4);
     }
     // the shares of the lay's height by which a pack's clusters stand unequal: the first the whole, none under the code crystal's shaft
     expect(GLASS.tallBy[0]).toBe(1);

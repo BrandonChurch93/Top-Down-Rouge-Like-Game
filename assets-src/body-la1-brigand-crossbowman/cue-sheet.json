@@ -1,0 +1,10 @@
+{
+ "title": "THE BRIGAND CROSSBOWMAN on main e72159e3: the quarrel's red point under the dark edge, as it was and as baked now (no inner strip on its crimson), at the game's size on land 1's floor, at 100 and 300 percent",
+ "what": "The Brigand Crossbowman on main e72159e3, the quarrel's red point with no edge beside the dark edge as it was and as baked with no inner strip on its crimson, wide window and iPad",
+ "keys": [
+  "move-1",
+  "windup-3"
+ ],
+ "says": "HOW IT IS LAID: by this script, not by the game's painter (he is listed in no part yet): the key and its edge frame scaled by one factor (an area mean) and laid one over the other on the bare floor of land 1, level 1 (the rider's floor stills made on a tree that holds main e72159e3), no contact shadow. AS IT WAS is the same bake with the body's entry not read (derive.py --no-cue), byte for byte the frames of BODIES 5. AS BAKED: keys.json, dangerCue.innerStripOff; the crimson is the plan's danger colour and the paint that is red by this count, inside the quarrel's own box of the key; the outer strip is not touched.",
+ "faults": "Looked at whole in four cuts at its own size. (1) ONE THING READS AS ANOTHER, lessened and not gone: as baked the point is a bright crimson dot again where it was a dim dark red, but it is still smaller than with no edge (5 of 8 px in the wide window, 10 of 14 on the iPad on the walk's first key): the painting's own dark line round the head still carries the inner strip, and the outer strip closes round it, so the head sits in a black socket and reads as a red bead on the bow's end more than as a quarrel's head. (2) On the kneel (windup-3) in the wide window the count does not rise (5 and 5 of 7 and 6): the gain there is in the red's strength, not in its size; on the iPad it rises from 6 to 9 of 12. (3) At 100 percent in the wide window the point is 5 pixels: a player who does not know it is there will not find it against the grass at both places; the cue of his shot is the kneel and the line of the shot, which are not this sheet's. Blurry, a seam, parts through each other, flat or plastic: none seen. No letter, no number, no brand, no person."
+}

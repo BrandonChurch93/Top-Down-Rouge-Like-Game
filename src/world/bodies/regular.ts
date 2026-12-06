@@ -10,7 +10,7 @@ import type { BodyClips, Moment } from './clip';
 import { clipsOf, frameOf, poseAt } from './clip';
 import { mixRgb } from './colour';
 import { FLASH, flashFrom } from './flash';
-import { glassStands, iceVeil, layIce, noteBody } from './ice';
+import { glassStands, iceOverMark, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
@@ -164,16 +164,12 @@ export function eliteLines(): { readonly rim: readonly Line[]; readonly ring: re
  */
 export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0, veteran = veteranBit()): WorldPainter {
   const look = edgeAndShadow();
-  // Which plain frame a flash frame of this body is the shape of, where the draw can make it and the book holds
-  // that frame (flash.ts, flashFrom; null: it stays stored): asked once a frame's name, kept for the painter.
+  // Which plain frame a flash frame of this body is the shape of, where the draw can make it (flash.ts,
+  // flashFrom; null: a layer whose flash stays stored): asked once a frame's name, kept for the painter.
   const made = new Map<string, string | null>();
   const madeOf = (flash: string): string | null => {
     let from = made.get(flash);
-    if (from === undefined) {
-      from = flashFrom(flash);
-      if (from !== null && !frames(from)) from = null;
-      made.set(flash, from);
-    }
+    if (from === undefined) made.set(flash, (from = flashFrom(flash)));
     return from;
   };
   // PICK (game-plan/BALANCE-feel.md l.222 gives one shadow, 0.75 L wide, for every enemy; l.235 gives the
@@ -216,17 +212,19 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // One picture of the key, moved by (sx, sy) L of the picture's own space: it moves by its anchor, so the
     // facing's mirror, the squash and the lean take a moved head with the body.
     // THE FLASH MADE AT THE DRAW (flash.ts; the contract's WorldSink.shapeOf): a flash frame is its plain frame's
-    // shape in one colour, so where the sink has the word and the draw can make it (madeOf: not a layer of
-    // FLASH.stored), the plain frame's shape is asked by the flash frame's own numbers, in its place of the
-    // order; where the sink has not the word, the stored frame as before it. No look changes.
+    // shape in one colour. Where the draw can make it (madeOf: not a layer of FLASH.stored) NO PACK HOLDS IT (the
+    // lead's ruling of Dec 4, 2026, 11:12 PM MT; tests/world/bodies/flash-out.test.ts): the plain frame's shape is
+    // asked of the sink by the plain frame's own numbers (flash.ts: a made flash's box, size and anchor are its
+    // plain frame's), in the flash's place of the order. A SINK WITHOUT THE WORD LAYS NO SUCH FLASH: there is no
+    // stored frame to lay in its stead. The layers of FLASH.stored are laid by `picture`, as before.
     const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0): void => {
       const frame = `${body.part}/${name}`;
-      const p = frames(frame);
+      const from = name.startsWith(FLASH.prefix) ? madeOf(frame) : null;
+      const p = frames(from ?? frame);
       if (!p) return;
       const w = p.wL * scale * item.facing, h = p.hL * scale * (1 + pose.squash), ax = p.ax - sx / p.wL, ay = p.ay - sy / p.hL;
-      const from = sink.shapeOf !== undefined && name.startsWith(FLASH.prefix) ? madeOf(frame) : null;
-      if (from !== null) sink.shapeOf!(from, x, y, w, h, rot, rgb, a, ax, ay);
-      else sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
+      if (from === null) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
+      else if (sink.shapeOf !== undefined) sink.shapeOf(from, x, y, w, h, rot, rgb, a, ax, ay);
     };
     // One layer of the key (`kind` empty, `edge-` or `flash-`): the whole key's, or, while the head travels,
     // what stays and the head moved by its shift.
@@ -253,8 +251,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       // The ring's lines are the plan's own px in every window (BUILD-46, 12 (b)): nothing of the window's
       // width, height or cap row is read for them.
       const rings = worn ? lines.ring : rimLines;
-      const shape = rings.length ? frames(`${body.part}/flash-${key}`) : null;
-      if (shape) {
+      if (rings.length) {
         const dark = pose.rimDark ?? 0;
         const pixelL = sink.pixelL ?? 0;
         for (const line of rings) {
@@ -296,7 +293,9 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, lines !== null || glassStands(frames));
     if (stunned) {
       if (within) {
-        const veil = iceVeil();
+        // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
+        // over a danger mark, where the cluster gives way, at the whole strength (GLASS.washOnMark): the one answer a body a tick
+        const veil = iceVeil(frames, glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id));
         lay('flash-', item.x, item.y, veil.rgb, veil.alpha * alpha);
         layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);

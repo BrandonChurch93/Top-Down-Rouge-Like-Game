@@ -6,6 +6,717 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T48, the ONE sha: run on `d69771620b07b46c3d4b14baf2bd3e00e6c04ba1`, the head adds this file only (Dec 5, 2026, 11:19 AM MT)
+
+ASKED by the lead's mails of 9:29 AM and 9:54 AM MT: "ONE sha on this main: G2 4fe4fdb0 with the reveals cure
+575d9cad and the two pick-up pictures of O1456 from the sheets builder, your whole run alone on it".
+
+HOLDS
+- main `1fe21cdc332245c9fd7e1812825e96689e230025` (T47 landed) by the merge `4a70075d`; `14bd1215` takes ASSETS.md as
+  main's (the merge had written three rows twice).
+- the sheets builder's `cfb10198b8ae4ef2777b709ac4c97c458ca867ad` (agent/world-sheets-t48: the two pickup
+  pictures, pack.json, recipe, proof sheet, ASSETS.md rows, its test) by the merge `d6977162`. Its files are
+  the painter's, not mine; I moved none.
+- `4fe4fdb0` as handed at 8:44 AM (the section below).
+- O1456: `f476e9b5` RED, `463f7ee3` GREEN (`supplyOf`, `SUPPLY_KINDS`, `SUPPLY_IDS` in src/ui/item-art.ts; level_up.ts
+  reads them; tests/ui/item-art.test.ts, tests/ui/supplies-art.test.ts).
+- the larger cut (O1567): `d4e46513` RED, `575d9cad` GREEN (`itemOf` in src/ui/item-art.ts; tests/ui/item-art-cut.test.ts,
+  tests/ui/reveal-art.test.ts).
+- O1342 second half: `ddff0efa`, tests/ui/binders/hud-sideways-hand.test.ts, no code moved.
+
+MEASURED on d6977162, the whole `npm test` ALONE on this machine (nothing beside it; I only read its log, the
+clock and the free space while it ran), niced (nice -n 15): start 10:07:53 AM MT, end 11:18:56 AM MT, exit 0.
+- Test Files 1,294 passed of 1,294, 0 failed. Tests 21,473: 21,361 passed, 0 failed, 6 expected fail, 90 skipped,
+  16 todo. Duration 4,248.01 s. plan-values --check and tsc --noEmit are the run's first two steps (exit 0).
+- No line of the log holds ENOSPC or "no space" (a count: 0), so the 10:08 to 10:10 AM empty disk reddened nothing.
+- `npm run build` after it, niced: exit 0 (dist 3,685 files, 120,005,648 bytes; removed after).
+- `node pipeline/assets-rows.mjs`: 671 rows, 0 twice. `git diff --name-only origin/main -- research/ references/
+  game-plan/ prompts/ PLAN.md`: prints nothing. No file of src/ui/layouts, CARRY.json, MANIFEST.json, kit_parts.json,
+  styles.json or assets-src/ui-kit/ differs from main.
+- Free space: 1.6 GB at the run's start, 1.5 GB at the hand-in (no new tree made).
+- STATED, not mine: G3's whole run alone on agent/screens-3-rims 65dd22a44 (10:02 to 11:06 AM) had
+  tests/ui/item-art.test.ts 16 green (its mail of 11:07 AM).
+
+PICKS: 3. Two in src/ui/compose.ts (the inner turn; points, dash and cap by the cast), one in src/ui/item-art.ts
+(`supplyOf`'s names, research/round7/compose/art/ART-INDEX.md l.107 and l.116). All are of earlier commits; none new since.
+
+NOT DONE: the look round's sheet of revive_prompt and the 125 % sheets were made but not looked at; land_rule_la2
+not looked at. The ride-list's line for the two supply pictures is G's (asked 9:02 AM). The purple PLACEHOLDER boxes
+of the reveal and the World Map's rest on a phone are ordered of the app screens builder (the lead, 9:29 AM).
+
+### The larger cut of an item's picture (the lead's finding of 9:09 AM MT) and O1456, on the branch, not yet the T48 sha (Dec 5, 2026, 9:25 AM MT)
+
+ASKED by the lead's mail of 9:09 AM MT, point (5): on the iPad and the upright phone the new card's well of
+evolution_m3 and fusion_m3 is empty in the game's own stills; "is it the stills moment ... or does the game not
+draw it there; whose piece it is; is a row of the owed map already open for it".
+
+- WHAT IT IS (MEASURED by a read of the committed files, counted by `tests/ui/item-art-cut.test.ts`): where a
+  picture's box asks more than the first cut holds, the composing names a larger cut of the same piece
+  (research/round7/compose/dk/art.py l.39: `f'{pid}_{max_px}.webp'`). 31 places in 27 files name one:
+  `evolved_sunderlance_1280` (16), `comet_flail_1280` (9), `unbroken_charge_1280` (6), in evolution m3 (iPad,
+  upright phone) and m4 (upright phone), fusion m3 and m4 the same, and evolve_fuse_choice (the upright phone's two
+  single choices; choice_two_changes of the computer and the iPad). `itemOf` of `src/ui/item-art.ts` (mine)
+  knew the id alone, so the composer told the painter no file: the plain plate stood. Not the still's moment, not
+  the layout, not the kit's pack.
+- A LIVE RIDE WAS NOT TOUCHED BY IT (MEASURED, `tests/ui/reveal-art.test.ts`, 9 of 9 green BEFORE the cure): the
+  binders of the three screens name the made thing's own file (`<id>.webp`) over the sample's name, so at the
+  choice, on the new card (Moment 3) and on the card at rest (Moment 4) the painter is told the file in the four
+  windows. The empty well was met where the file's sample is shown unbound: the stills' door (`openScreen`).
+- NO ROW of work/OWED.md on origin/main 5c604899 names it (a search for `_1280`; MEASURED: no line).
+- CURE: `d4e46513` RED (2 of 5 red: "each is told as its item", "the composer tells the painter the item's own
+  file for each"), `575d9cad` GREEN: `itemOf` takes a larger cut of an item for the item (the id first, then the
+  id without the cut's tail; the site keeps one file an item, pipeline/art/PACK.md). No layout, no binder moved.
+- MEASURED: item-art-cut 5 of 5, reveal-art 9 of 9; tests/ui whole with tests/app/{item-binding, ride-pictures,
+  card-fit, reveal} and tests/world/sheets/items: 163 files, 162 passed, 1 failed; 2,084 tests, 2,081 passed,
+  2 skipped, 1 failed (`tests/ui/supplies-art.test.ts`, "each has its file in the site": the two files the
+  sheets' painter brings after T47 lands); 416.37 s; tsc 0; `npm run build` exit 0 on 575d9cad. item-art.test's
+  count of places rose from 10,705 to 10,736 (the 31).
+- SEEN (scratch, not committed): stills by the capture's door of builds of 4fe4fdb0 and 575d9cad, the iPad and
+  the upright phone, evolution_m3 and fusion_m3: a script proved each pair differs (42,469 to 108,023 pixels, all
+  in the card's box); the weapon stands in the well after.
+- SEEN BESIDE IT, NOT MINE: the files of the reveal hold `PLACEHOLDER vortex`, `PLACEHOLDER flash`, `PLACEHOLDER
+  rays` (24 files each; a box of purple with a bright rim round the card), and no binder hides them (a search of
+  src for the names: none). Whose: the reveal's binders are G's (O512), the effects the effects painter's.
+
+THE WORLD MAP ON A PHONE (point (6a)), by a READ of src/app/game.ts and src/ui/compose.ts, no test and no probe:
+the map opens AT REST every time the screen is entered (the kept places are emptied on a new screen, game.ts
+l.463 to l.471; compose reads `options.scroll?.[name] ?? 0`, l.1229; the file's own `scroll` is the sample's and
+is not read). It is moved to a control only when the keys' or the pad's focus comes to it (l.556 to l.566; never
+for a touch), or by a drag, a wheel or the bar. LR501: "A land is always picked: on entry the knight's land":
+picked, but out of sight on the upright phone from the fourth land on (the file's window holds two plaques whole
+and the third in part). Owner: G (`src/app/game.ts`).
+
+O1342, SECOND HALF (the sideways phone's lone red bar): AS COMPOSED, held by a test, no code moved: `ddff0efa`,
+`tests/ui/binders/hud-sideways-hand.test.ts`, 3 of 3 green (MEASURED): every file of the sideways hands and of
+Pause keeps of the HUD's own top pieces the health bar and its words alone (a red control: a hand of another
+window holds more); bound over a live ride the words say the rider's health of the most and stand on the bar.
+
+THE LOOK THAT WAS NOT DONE at the 8:44 AM hand-in (scratch, nothing committed): 144 pairs of stills by the
+capture's door, builds of main 5c604899 (before) and 4fe4fdb0 (after), four windows: land_view/level_locked, four
+main_menu tooltip moments and boss_warning/warning_giant at 100, 125 and 150 %; chest_peak_five, evolution_m1,
+evolution_m3, land_rule_la2, land_rule_la5, level_open, locked_row_tooltip, revive_prompt and world_map/fully_open
+at 125 and 150 %. MEASURED by a script: 98 pairs differ, 46 are the same to the pixel (boss_warning in all; the
+tooltips on the two phones; chest_peak_five on the iPad and the upright phone; evolution_m1 on the sideways phone).
+SEEN by me on 8 sheets cut to the box that differs (evolution_m1 and m3, chest_peak_five, world_map and land_rule_la5
+at 150 %, level_locked, a tooltip): the cards turned, the chest's five in their arc, the road and the path's dashes
+drawn by their points, the beams of the fifth land fanned, the tooltip's tail turned to its row. No fault seen of
+the change. NOT LOOKED AT: revive_prompt's sheet, the 125 % sheets, land_rule_la2. No picture of the plan stands at
+125 or 150 % in research/round7/compose/gallery/world_map (MEASURED by its tree), so those are judged by eye alone.
+
+O1456 (on the branch, in the same T48 sha if the painter's files have come): `f476e9b5` RED,
+`463f7ee3` GREEN: `SUPPLY_KINDS`, `supplyOf`, `SUPPLY_IDS` in `src/ui/item-art.ts`; `src/ui/binders/level_up.ts`
+names the two by `supplyOf`; the files `public/assets/items/pickup_heal.webp` and `pickup_gold.webp` are the
+sheets' painter's (its yes of 8:51 AM MT, after T47 lands). The ride's list (src/app/ride-list.ts) is G's, asked.
+
+### The turn and the lines (K2, K1, K3 of O1280) and the moved grounds (O1488), ONE sha for T48 (Dec 5, 2026, 8:44 AM MT)
+
+ORDERED by the lead's rulings of Dec 5, 4:22 AM MT (order K2, K1, K3, "each red first, each its own commit, ONE
+sha at the end"; "(7) the line by its points WITH the turn"; "let K2's and K3's tests hold the counts they
+cure"), 5:05 AM (compose.ts AND paint.ts are mine for this build, built ON the third screens helper's code sha
+dcd421b14, head 6ac870c6), 5:49 AM and 6:08 AM (the gold rule lost on a wheeled list "is mended red first with
+the turn, a commit of its own, with a still of the list wheeled before and after on both phones", for T48).
+
+THE ONE SHA is the head of `agent/screens-2` that carries this section, named whole in the hand-in mail; its
+last commit before this report is `e3434efeaed74ded31e46365b8fcad7cc5542bc0`. It holds main `5c6048991dc6201c6fff1fdd63265e876e0c529c` (T46) and the third screens
+helper's `6ac870c6472e11fe5a6b1c94d42fdc798b84fd8b` (merge `761ce143`). It does NOT hold the T47 landing.
+
+WHAT IT HOLDS, a commit a thing (over the K5 report `c16bdeed`):
+- `cdd4d003` O1488 RED, `tests/ui/moved-ground.test.ts` (48 cases): each item's fading ground (`wash`, `glow`)
+  equals the ground of a file's fill laid in the item's OWN box, at rest and with every list and window at its
+  end. MEASURED red: at rest 0 astray in 3,363 files; moved, 4,241 astray on 25 screens (store 1,314, settings
+  445, buy_confirm 369, remap_keys 301, world_map 296, codex_armoury 192, codex_achievements 181, defeat 164,
+  codex_bestiary 160, land_view 137, upgrades 120, victory 112, pause 106, and twelve more). OWN UP: this red
+  commit's test held a tsc fault, mended in the cure's commit.
+- `c24e12ac` O1488 CURE, `src/ui/compose.ts`: WHICH FILE DROPPED THE RULE: compose.ts (MEASURED by the test). A
+  moved list shifted an item's rect, clip and well and left its ground where the list stood at rest. One mover,
+  `carry(item, dx, dy)`, now moves rect, clip, about, well, the glow's centre and the wash's layers; the
+  `clip: 'y'` list and the told window both use it. 48 of 48.
+- `1d484e0d` K2 RED, `tests/ui/turned-kit.ts` (helper) and `tests/ui/turned-pieces.test.ts` (52 cases): holds
+  TURNED 3,539 elements (134 groups, 3,405 leaves). MEASURED red: 26 screens and 4 cases of the painter.
+- `727e9573` K2 CURE: compose.ts tells the turn of every element on the items it lays (`tellTurn`, at the end
+  of `walk`); the lone icon's special case is gone; a round mark on the turn's point is told none (the same
+  picture turned; keeps G's `tests/ui/icon-turn.test.ts` green, not edited). paint.ts: a plain shape with a
+  `turn` is drawn in a Graphics of its own, turned.
+- `8ebd1c9e` K1 RED, `tests/ui/turned-groups.test.ts` (53 cases; 134 groups, 870 items, 180 words): 6 red.
+- `c09051d2` K1 CURE: Item gains `about` (the point of the turn where it is not the item's middle), words gain
+  `turn` and `about`; `tellTurn` covers the children's items; paint.ts `turned(about, degrees, drawn)` turns
+  any kind about that point; a moved list carries `about`.
+- `05f4cd4e` K3 RED, `tests/ui/lines.test.ts`: holds LINES 7,692 (world_map 6,552 in 78 files, land_rules
+  1,140 in 60 files). MEASURED red: 11 of 57.
+- `0e930dd9` K3 CURE: compose.ts `lineOf(el)`: a `shape: line` is placed by the record's box of its two points
+  (research/round7/compose/compose.py l.1253 to l.1258) and tells the painter `line: { from, to, cap, dash? }`
+  (new `Line`); paint.ts `stroke()`: one stroke from end to end, dash by dash; no box drawn.
+- `fd531abf` K3, one clause more of the test (a moved window carries its lines: the middle of a line is the
+  middle of its box). SAID, NOT HIDDEN: the clause of `carry()` it holds was written with the cure, before the
+  test; the test was then run with the clause taken out: red (world_map: 2,106 lines moved in 54 files, 2,106
+  astray); with it, 105 of 105.
+
+MEASURED, targeted: tests/ui whole on `0e930dd9`: 155 files, 1,927 passed, 2 skipped, 0 failed, 395 s; tsc 0;
+`npm run build` exit 0. On the riders builder's child of the T47 union (`07d68872`): K4's and K5's files, 2
+files, 4 passed, 0 failed (mailed 7:20 AM MT).
+
+MEASURED, THE WHOLE RUN, alone on my machine (nothing beside it) and niced (nice -n 15), on `fd531abf`, 7:38 to
+8:42 AM MT, 3,831.58 s; free disk 1.9 GB before and after: `npm test` = plan-values --check ok, tsc 0, vitest
+1,242 files: 1,240 passed, 2 failed; 20,833 tests: 20,729 passed, 2 failed, 79 skipped, 6 expected fail, 17 todo.
+THE TWO REDS:
+1. `tests/data/assets-rows.test.ts` ("holds no table row twice"): MINE BY THE MERGE. The join `761ce143` laid
+   the row of KIT 29 twice in ASSETS.md (l.685 and l.698; the file merges by union). CURED in `e3434efe` by the
+   ledger's own tool, `node pipeline/assets-rows.mjs --write` (one line out, no other byte). MEASURED after, on
+   `e3434efe`: the six test files that read ASSETS.md, 6 files, 187 passed, 0 failed; `npm run build` exit 0.
+   NOT RUN: a second whole run on `e3434efe` (it differs from `fd531abf` by that one line of ASSETS.md).
+2. `tests/world/kit/ui_kit.test.ts` ("holds what lies in public/assets/ui/"): KIT 31's own, named by the lead's
+   mail of 5:05 AM: the Title's five pictures are not under public/assets/ui/kit/ and register.json and
+   pack.json are not what the sources give now. Not mine; it stands red on this sha.
+
+THE SHEETS (scratch, not committed; mailed to the lead):
+- THE AFTER SHEET, nine sheets, BEFORE (trial/t46 7e959ab6) | AFTER (0e930dd9) | the plan's picture, four
+  windows at 100 percent, the same cuts as the fault sheets'. Stills: the built page, capture mode,
+  `openScreen(id, moment)`, `window.game.draw({ alpha: 1 })`. MEASURED by the sheet's script: 66 cuts, 58 differ
+  between BEFORE and AFTER, 8 are the same picture (the boss marker's arrow 5, which was turned before; the
+  chest on iPad and upright phone 2 and Main's tooltip on the sideways phone 1, whose files carry no turn).
+  OWN UP: my 7:37 AM mail said 56; counted after, 58; corrected by mail at once.
+- O1488, three sheets, both phones at 100 percent, BEFORE 65331ccb | AFTER c24e12ac (both on main 5c604899):
+  Victory and Defeat with Damage by weapon wheeled to its end (the stored ride la1-1-all-seed-0 played on the
+  page; 414 and 555 px differ on Victory, 888 and 750 on Defeat; at rest 0), and the World Map's fog with the
+  map moved to its end (296,234 and 184,509 px differ; at rest 0). The script proves each pair differs moved
+  and is the same picture at rest.
+
+PICKS (2):
+- `src/ui/compose.ts` `tellTurn`: an item under two turns keeps the inner one (no line of the record says how
+  two turns of one branch meet; no carried file nests turns, and `tests/ui/turned-groups.test.ts` holds that).
+- `src/ui/compose.ts` `lineOf`: the three fields `points`, `dash`, `cap` are read by a cast, since
+  `src/ui/layouts.ts` (G's) does not name them. G may add them to `LayoutElement`; the cast then goes.
+
+NOT BUILT / NOT DONE:
+- The `fade` of a window that stands inside a moved list (no carried file holds one; said in `carry`'s note).
+- Turned hit boxes: `rect` and `clip` stay upright by design; the only role inside a turned piece is `read`.
+- By the 4:22 AM ruling, after this round: Text sizes 125 and 150 on the sheets, the locked level, the
+  tooltips' four moments, the giant's warning, lands 2, 3, 6 over a live ride.
+- O1342 (the HUD's seal without its star under a hand; the sideways phone's lone red bar), O1456 (the fallback
+  cards Heal and Gold), THE MARK row: not begun.
+
+SEEN, NOT MINE:
+- `tests/world/kit/ui_kit.test.ts` is red on this sha (above): KIT 31's, which the sha holds through 6ac870c6.
+  My own commits touch no file of src/ui/layouts, kit_parts.json, styles.json or assets-src/ui-kit/.
+- The third screens helper's Title child `f1dd296c` (on trial/t47 0d29d5a0) does not touch
+  `src/ui/binders/title.ts` (MEASURED by name: src/app/game.ts, src/app/title-art.ts, src/app/world.ts,
+  tests/app/title-art.test.ts, its report).
+- UNKNOWN whether a player meets it: in the capture moment `world_map/fully_open` on the sideways phone the
+  file's own pan bar thumb stands at its end while the map stands at rest (before and after alike). On a
+  player's own map at rest the thumb stands at its start (the O1488 stills). A row for the mapper.
+- The plan's picture of `world_map/fully_open` on the two phones shows the map moved to the chosen land; the
+  page opens the moment at rest: the same cut shows another stretch of the road (said on the sheet).
+
+FOR THE CHEST'S BUILDER (mailed 7:29 AM MT): in compose.ts `faceOf` is l.424, `const named = …` l.993,
+`if (part !== undefined) {` l.1008; their words are unchanged.
+
+### K5: on Victory and on Defeat a mutation line's row of Damage by weapon lays no empty dark box (Dec 5, 2026, 6:58 AM MT)
+
+ORDERED by the lead's mails of Dec 5, 4:54 AM and 5:35 AM MT (pick (b), RULED: "On a results row with no picture
+of its own (a mutation's line) the picture's place is left EMPTY: no dark box, no plate, no ring; the row's rule,
+name and total stand where the others' do").
+
+WHAT IT HOLDS (two commits over K4's 71d16127):
+- `d3d807c5` RED: `tests/ui/binders/results-line-row.test.ts`, new, mine (first import `../fit/limit-loop`).
+- `2f376616` THE CURE, `src/ui/binders/results.ts` (the lead's order of 4:54 AM): in the rows' loop a kid with a
+  picture, on a row whose thing is no item with a picture (`ITEM_IDS`, src/ui/item-art.ts), is hidden instead
+  of being handed the stem of a picture that is not there. PICK marked in the code with the ruling. Nothing else
+  of the row is touched. The same commit ends the test (below).
+
+THE TEST, two cases:
+1. EVERY CARRIED FILE of Victory and Defeat whose damage rows hold a picture (MEASURED: 60 files, 300 rows of a
+   line bound): a list of one weapon and then the lines; the weapon's row keeps its own picture; a line's row
+   shows no picture, its damage per second is hidden, every other piece of it stands as carried (name, box,
+   hidden); composing the bound file equals composing it with the lines' pictures taken out (no plate laid).
+2. THE PAGE, by the app's own core (`makeCore`, `composed(core)` of tests/app/helpers.ts), the stored ride
+   `replays/la1-1-all-seed-0.json` played as the page plays one, in each of the four windows:
+   DEFEAT, the ride ended by End the run at the first step a line has dealt damage (MEASURED: step 5,834; the
+   list is the ride's own, five entries, Steel the fifth; 0 weapons taken out);
+   VICTORY, the ride played to its Clear (MEASURED: `victory_first_clear`; the ride's list holds eight entries
+   and the files six places, Holy and Steel are the seventh and eighth, so the test takes the ride's two weapons
+   of least damage out of the list, SAID PLAINLY in the test and here: entries are taken out, no figure changed).
+   What the page composes equals composing the bound file with the lines' pictures taken out, at each stand of
+   each list that scrolls (the phones), and each line's word and total are among the words drawn.
+   OWNED UP: the test as first committed red (d3d807c5) read the page at the list's top only and asked for the
+   weapon's picture in every file; on the upright phone the rows under the list's box are not laid, so two of
+   its own clauses were wrong. 2f376616 mends them (each stand of the list is read). MEASURED again red on the
+   mended test with the cure put aside: both cases fail ("expected [ 'art/cache/mutation_fire.webp' ] to deeply
+   equal []"; "expected [ …(83) ] to deeply equal [ …(82) ]").
+
+THE THREE THINGS ASKED, each MEASURED:
+1. THE NUMBER. After K5 a line's row shows its name and its TOTAL ALONE. The damage per second is not told of
+   it: the binder tells it from the slot that holds the weapon (`heldS`), and no slot holds a line, so the
+   piece is hidden (it was hidden before K5 too; game-plan/GAME-PLAN-text.md l.303: "Optional value in the
+   existing results row when known"). Held by case 1 (every piece with a text key of a line's row is hidden;
+   the total's box is the carried one, so the total stands in the others' column). On the stills (below) every
+   pixel that differs between before and after lies in the picture's place of a line's row (the script proves
+   it: the count inside the place's box equals the whole count), so nothing is added or left in the place of
+   the damage per second: it is the row's own ground, no gap closed and no mark.
+2. THE NAME. Left as it is (src/ui/words.ts l.87 to l.90). The six rows read, in the data's order of the lines:
+   Fire, Storm, Steel, Blight, Frost, Holy. Held by case 1: each is `card.element.<line>`, no two are alike, and
+   none is the shown name of any item with a picture (54 names: the weapons, their evolved forms, the fusions,
+   the relics; `ITEM_IDS`). So no line's
+   row shares a name with a weapon's row. NEAR, said plainly: the weapon Blight Curse and the line Blight can
+   stand in one list (they do in the stored ride's whole list), and Frost Horn beside Frost; the words differ.
+   CLIPPED: none, looked at on stills of the built page in the four windows with all six lines in the list (a
+   list put in by hand for this measure alone, each line given one of the ride's own six greatest figures).
+3. THE MARK (my (a)), NOT BUILT. ONE ROW FOR THE MAPPER, mine and the kit's builder's: "The element's mark on a
+   mutation line's results row. The six rows `icon.element.<line>` of the kit's register are of hold `menus`
+   (asked_by `stable`); Victory and Defeat are drawn at the time `over` (`over_screens`), which lets the
+   pictures of `menus` go (src/ui/kit-register.ts, `LET_GO`). To show the mark, the kit's builder moves those
+   six rows' hold so that they are held at `over`; the results' binder (src/ui/binders/results.ts) then shows
+   the mark in the picture's place of the line's row. Judged with the screens' unit of Phase 4." MEASURED in
+   the built register (dist/assets/ui/kit/register.json of 19c3e549): the six rows are of hold `menus`.
+
+STILLS (the built page, `npm run build` then the true still door `g.draw({ alpha: 1 })` twice; before = 19c3e549,
+K4's code; after = the cure; both on main 739c642a; mailed, not committed, each under 3 MB):
+- "Dusk Knight - Victory, a mutation line's row of Damage by weapon, before and after K5, four windows at 100
+  percent, agent screens-2 on main 739c642a.jpg" and the same of Defeat. Made by a script that PROVES each pair
+  differs and that every differing pixel is in the cut. MEASURED px that differ, Victory: wide 507, iPad 613,
+  upright phone 1,676, sideways phone 1,730; Defeat: 312, 428, 838, 837. On the phones the list was wheeled to
+  its end (the lines stand under the list's box at its top).
+- "Dusk Knight - Victory, the six mutation lines' names ... after K5 ...jpg": the six names, after only.
+LOOKED AT by me first: before, a dark square stands left of Holy and of Steel in every window; after, the
+place is the row's own ground and the name, total and row plate stand where they did.
+
+A FAULT SEEN, NOT K5'S AND NOT MENDED HERE (one line to the lead 5:48 AM, its YES 5:49 AM): on the two phones,
+when the list Damage by weapon is wheeled off its top, the thin gold rule between a row's picture and its name
+is drawn on no row (weapons' rows too; before K5 and after it). It is mended red first with the turn (K2, K1,
+K3), a commit of its own. So on the phones' stills here, wheeled, no row shows its rule: that is this fault.
+
+MEASURED:
+- THE WHOLE RUN (`npm test`), on `2f3766161df74fa7db23c0b552b85a448c4d1392`, ALONE and niced, 5:50:46 to 6:55:43 AM MT
+  (beside it on my machine: file reads, the writing of this text outside the repo, my mails; no test, build,
+  browser or tree-wide git call): plan-values passed, tsc 0, vitest 1,233 files, 1,232 passed, 1 failed; tests
+  20,327 passed, 2 failed, 79 skipped, 6 expected fail, 17 todo. THE ONE RED FILE is
+  tests/sim/weapons/made_7e_grid.test.ts, its two cells of the Plunderer under a Freeze: the join's, cured on
+  main 5c604899 (the lead's mails of 4:49 and 6:08 AM), not mine and not run alone. Free disk at its end 2.4 GB.
+- Before it, on the same tree: tsc 0; the new file 2 of 2; the quick list 5 files, 19 passed (results-line-row,
+  results_rows, item-binding, limits, limits3); `npm run build` 0 (on the cure's src, before the test's last
+  edit, which is no part of the build).
+- THE MERGE OF MAIN: `65331ccb1b00e0e8c78623dc73cfdb5974175e7f` = 2f376616 + main
+  `5c6048991dc6201c6fff1fdd63265e876e0c529c` (the landing of T46), a merge, no rebase. By name it differs from
+  2f376616 in four files, none mine (src/sim/enemies/plunderer.ts, tests/sim/enemies/plunderer.test.ts,
+  tests/sim/weapons/made_7e_grid.test.ts, work/reports/enemies_builder.md). MEASURED on it: tsc 0; 5 files, 12
+  passed (results-line-row, results_rows, land-rule-field, limits, limits3); `npm run build` 0. NO whole run on
+  the merged tree. BUILD-27: `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/
+  PLAN.md` prints nothing.
+- HANDED IN for T47 at 6:48 AM MT as 2f376616 (the lead's mail of 6:44 AM asked it so); the whole run's
+  figures mailed 6:57 AM.
+- NAMED for T47's join: the new test plays the stored ride `replays/la1-1-all-seed-0.json`; where a round moves
+  the real rides it is green only after that ride is recorded anew (it must reach its Clear and a line must
+  deal damage in it).
+- The time limit of the page case is named (`TWO_RIDES_MS`, twice `RIDES_LOOP_MS` of tests/ui/fit/patience.ts);
+  MEASURED 43.4 s alone, and it passed inside the whole run.
+
+NOT DONE: the mark of the element (3 above); the rule lost in a wheeled list (above); K2, K1, K3 and the after
+sheet; text sizes 125 and 150 on stills (the test's first case holds their files).
+
+### K4 (O1280, fault 8): the land's rule notice paints nothing of its file's stand-in field over a live ride (Dec 5, 2026, 5:28 AM MT)
+
+ORDERED by the lead's ruling of Dec 5, 4:22 AM MT: "(8) AT ONCE as its own small rev, the binder alone, RED FIRST
+by a page case (a ride on and the notice up: no loose stand-in piece of the notice's file is drawn; and with no
+ride on, the pieces stand as before)".
+
+WHAT IT HOLDS (three commits and one merge over the report's 5240272f):
+- `54b30d80` RED: `tests/ui/binders/land-rule-field.test.ts`, new, mine. Two cases. (1) THE PAGE, through the
+  app's own core in each of the showcase's four windows: the screen opened with no ride on composes as the carried
+  file does; then a real ride of the first ruled land's first level (the data's, no number typed) is stepped
+  until the notice stands, and what the page composes (`composed(core)`, tests/app/helpers.ts) must equal the
+  composing of the same file with no loose piece in it. MEASURED red before the cure: wide, 194 items against 44.
+  (2) EVERY FILE of the notice (84: 7 lands, 4 families, 3 Text sizes), a ride on its land: each loose piece is
+  hidden, the rest is as the binder lays the file without them; with no ride the binder changes nothing.
+  MEASURED red: 259 loose pieces not hidden in the first file.
+- `701f023a` THE CURE, `src/ui/binders/land_rules.ts` alone: `looseOfField(el)` (a piece of the file's top with
+  `bleed`, no `pin`, no `dim`) and, with a ride on, `hidden = true` on each. PICK marked in the code with its
+  lines (SCREENS-run.md l.1004 to l.1027; research/round7/compose/SCHEMA.md l.34). With `state === null` the
+  binder returns as before. The same commit mends the red test's second case: it asked that NO other piece be
+  hidden, and the HUD's binder hides pieces of its own on a ride; it now asks that the rest equal the binder's
+  laying of the file without the loose pieces. OWNED UP: that clause of my red test was wrong, not the code.
+- `10918445` the merge of the joined head of trial t46 `7e959ab6802eceb2bc1645ef1c90c078322a1de7` (the lead's
+  mail of 4:14 AM MT: "Build on it"). It holds main 739c642a. A first merge of the trial's own merge commit
+  98fa2d80 (same tree by name) was made by mistake, never pushed, and undone before this one.
+- `19c3e549` the test reads the files by my own lister (`carried`, tests/ui/binders/g2-kit.ts) and no longer by
+  the third helper's `everyFile`: `tests/ui/limits3.test.ts` counts every file that imports its helpers among
+  the third helper's and asks `fit/limit-files` first; mine rides the loop and imports `fit/limit-loop` first.
+
+WHAT IS LOOSE, COUNTED (MEASURED by a scratch read of the 84 files, STATED until a test holds a count; the
+test holds only "more than none" a file): 19,884 loose pieces: 9,324 ellipses, 9,180 pictures, 1,140 lines by
+points, 240 rects. The 2,646 kept pieces all carry a `pin`.
+
+MEASURED (all niced, nothing else running on the machine beside each):
+- WHOLE RUN 1, `npm test` on `10918445`, ALONE, 4:31:30 to 5:25:42 AM MT (vitest 3,233.92 s): plan-values exit 0,
+  tsc exit 0, vitest 1,232 files: 1,230 passed, 2 failed; 20,429 tests: 20,324 passed, 3 failed, 6 expected
+  fail, 79 skipped, 17 todo. THE THREE: (a) `tests/ui/limits3.test.ts` "is taken by the first import of every
+  test file of G3": MINE, my new test's import of the third helper's lister; cured by `19c3e549`. (b), (c)
+  `tests/sim/weapons/made_7e_grid.test.ts`, the Camp Looter's Freeze by frost_horn (step 28) and by
+  frostfire_maelstrom (step 170): THE JOIN'S, known and traced by the lead (mail of 4:49 AM MT: cured in the
+  new cut of T46); my rev moves no file of src/sim, src/data or tests/sim. Free disk at its start 2.8 GB.
+- NO SECOND WHOLE RUN was made on `19c3e549` or on this sha (said plainly). After `19c3e549`, alone:
+  `tests/ui/binders/land-rule-field.test.ts`, `tests/ui/limits3.test.ts`, `tests/ui/limits.test.ts`,
+  `tests/ui/binders/land_rules.test.ts`: 4 files, 15 tests passed, 0 failed, 0 skipped; `tsc --noEmit` exit 0;
+  `plan-values --check` exit 0; `npm run build` exit 0.
+- Before the merge, on `701f023a`: the new file, `tests/ui/binders/land_rules.test.ts` and G's
+  `tests/app/land-rule-ride.test.ts` (no expect of either moved): 3 files, 11 passed.
+- BUILD-27: `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints
+  nothing. `git diff --name-only 7e959ab6 HEAD`: land_rules.ts, the new test, this file. No layout, CARRY.json,
+  MANIFEST.json, register or pack is moved, so the sheets' painter is owed nothing.
+
+THE STILLS (the built page of `701f023a`, which holds main 739c642a; `window.game.draw({ alpha: 1 })` two ticks
+after the meeting, the same ticks as the before set of the O1280 sheet): 16 after stills (LA4.1, LA5.1, LA7.1,
+LA8.1, four windows). Four sheets, before beside after at 100 percent, made by a script that PROVES each pair
+differs before laying it (36,909 to 94,018 px differ a pair): sent with the mail, not committed, each under
+3 MB: "Dusk Knight - land rule notice of land <4|5|7|8> over a live ride, before and after K4, four windows at
+100 percent, on main 739c642a.jpg". LOOKED AT by me (land 4): the fixed shadows, the red bar under the rider
+and the ground marks are gone; the field, the bodies and the numbers are the world's own in both.
+
+NOT DONE: lands 2, 3 and 6 are not drawn over a live ride (the test's page case rides the first ruled land in
+each window; its second case holds all seven lands' files by the binder). K5 (the results' mutation row), then
+K2, K1, K3 on a merge of the third helper's 6ac870c6, as ordered.
+
+NOTE, not a fault I can judge: with the stand-in gone no mount health bar is drawn under the rider while the
+notice is up; that is what the plain HUD does over a ride too (its files hold the bar in the field's group,
+which the composer leaves out over a run: STATED by my read of the files). Whether the world owes one is the
+field's question.
+
+### O1280: the sheet of the turned pieces of the carried layouts (Dec 5, 2026, 4:19 AM MT)
+
+ASKED by the lead's mail of 3:53 AM MT, point (2), on Decision 270 (a): find every turned piece of the carried
+layouts on trial/t46, draw each as it stands today in the four windows at 100 percent through the game's own
+page (`window.game.draw({ alpha: 1 })`), beside the plan's or the approved picture's piece, with my list of
+faults and my pick of a cure for each. NO CODE AND NO LAYOUT IS TOUCHED: this rev of the branch adds this section
+alone; the handed sha of T46 (78eb8aaf) is not moved by a line under `src/` or `tests/`.
+
+MADE ON the joined head of trial/t46 `7e959ab6802eceb2bc1645ef1c90c078322a1de7` (the lead's mail of 4:14 AM MT;
+it holds main 739c642a: MEASURED by `git merge-base --is-ancestor`). A first set made on the cut 7df387d3 was
+thrown away. `npm run build` on 7e959ab6: exit 0 (MEASURED, niced, alone). The tree was a detached checkout for
+drawing only; nothing was built on the trial's branch and nothing of it is pushed. `src/ui/layouts` on the trial
+is the same as on my head (MEASURED by name on 7df387d3; 7e959ab6 moves no file under `src/` over it).
+
+HOW A STILL IS MADE (scratch scripts, not committed): the built site served by `tools/browser.mjs`, the page at
+`?mode=capture&window=<wide|ipad|phoneUpright|phoneSideways>&scene=game`, `openScreen(id, moment)`,
+`await draw({ alpha: 1 })`, the canvas as PNG. 81 stills of 20 moments (`resume_panel/tile_name` has a file for
+the sideways phone alone) and the World map. For the land rules' notice over a live ride: `core.rideAt(level,
+true)`, stepped until the notice stands (as `tests/app/page-check.mjs` does), drawn two ticks after the
+meeting: 16 stills (LA4.1, LA5.1, LA7.1, LA8.1 in the four windows). The plan's pictures are the composing's own
+draws of the same layout files (`research/round7/compose/gallery/<screen>/<moment>_<shape>.webp`, read by
+`git show origin/main:`), of the same pixel size as the window, so each cut is the same box of both, 1 px a px
+(a row that is shown larger says so). The approved pictures (`references/approved`: UI13-4, UI14-1_m1/m3/m4,
+UI14-2_m1/m3/m4, UI12-1) stand whole under their sheets, scaled, and say so.
+
+THE TEN SHEETS (mailed to the lead; none committed; each a jpg under 3 MB, the largest 2,982,361 bytes). Each is
+named "Dusk Knight - turned pieces of the carried layouts, <piece>, the game beside the plan's picture, four
+windows at 100 percent, trial t46 7e959ab6 on main 739c642a.jpg", <piece> being: the chest's five cards; the
+evolution's two parts; the evolution's new card; the fusion's two parts; the fusion's new card; the tooltips'
+pointers, the FALLEN ring's points and the boss marker's arrow; the land view's dashed ways; the land rules'
+ground marks, no ride under them; the land rules' ground marks over a live ride; the World map's road.
+
+THE INVENTORY. Every figure here is of MY PROBE over `src/ui/layouts` (a script; STATED until a test holds it).
+3,539 elements carry `rotate`; none stands inside another turned element; no control stands in a turned piece;
+180 elements of words and 22 of role `read` stand inside one (the chest's, the evolution's and the fusion's).
+
+| kind | where | elements | turn, degrees | the game today |
+|---|---|---|---|---|
+| a part with children | chest/chest_peak_five, the five cards (`card.frame.dark`); the computer's and the sideways phone's files (6 with the text sizes); the iPad's and the upright phone's carry no tilt | 24 | -4.5, -1.75, 1.75, 4.5 (computer); -5.5, -2.5, 2.5, 5.5 (sideways phone); less at 125 and 150 | upright: FAULT 1 |
+| a group (no part of its own) | evolution and fusion, m1 and m2 "part 1", "part 2"; m3 "new card with its seal"; all four windows | 110 | -8, 8; 5 | upright: FAULT 2 |
+| a part alone | main_menu, `tooltip.pointer` of the six tooltip moments, the computer's and the iPad's files; resume_panel/tile_name, the sideways phone (the binder `resume_panel.ts` l.344 sets it) | 39 | 180 | unturned: FAULT 3 |
+| a plain fill | revive_prompt, the FALLEN ring's four points | 48 | 45 | unturned: FAULT 4 |
+| a part alone | land_view (level_open, level_cleared, level_locked), `path.dash`, "way N to M" | 678 | about 76 angles | unturned: FAULT 5 |
+| a plain fill | land_rules la4 (ridge footprint), la5 (three shard lines), la7 (cut-in lane), la8 (Cantor bolt line) | 72 | -22; -47, -12, 23; -14; 180 | unturned: FAULT 6 (la8's 180 shows no change) |
+| an icon alone | boss_warning, teach_captions: `icon.guide_arrow` | 48 | 90 | TURNED (R118; `compose.ts` l.1020 to l.1026): no fault |
+| a picture | the field's stand-in tiles (`art/field_*.jpg`), 22 screens | 2,520 | 180 | no fault to see: a picture is a plain plate, half a turn fills the same box, and a ride leaves the group out |
+
+NOT `rotate`, THE SAME FAMILY, FOUND ON THE WAY: 7,692 elements are a line by its points (`shape: line`,
+`points`): the borders, brackets and circles of the land rules' ground marks (1,140, land_rules la2, la4, la5,
+la7, la8) and the World map's road ("road piece N (STAND-IN by code)", 6,552 in 78 files). `flip` (11,405) is
+handled (O539) and was not looked at again.
+
+THE FAULTS, each with my pick of a cure. What a sheet shows is MEASURED by the still; the why is STATED from the
+code I read (`src/ui/compose.ts`, `src/ui/paint.ts`), which I did not change or run a test on.
+
+1. THE CHEST'S FIVE CARDS STAND SQUARE (computer, sideways phone). The fan of UI13-4 is lost. CURE K1.
+2. THE EVOLUTION'S AND THE FUSION'S TWO PARTS AND THE NEW CARD STAND SQUARE (four windows). The parts do not
+   lean into the vortex; the new card does not tilt. CURE K1.
+3. A TOOLTIP THAT HANGS UNDER ITS ROW POINTS INTO ITSELF (Main's locked rows, computer and iPad; the Resume
+   panel's tile name, sideways phone): the pointer is drawn unturned, point down, at the tooltip's top. CURE K2.
+4. THE FALLEN RING'S FOUR POINTS ARE SQUARES, not diamonds. Seen only where the page shows the prompt with no
+   ride under it: they lie in the field's stand-in group, which a ride leaves out. CURE K2 (or none: my pick is
+   K2, it costs nothing more).
+5. EVERY DASH OF THE LAND VIEW'S WAYS LIES FLAT: a way that climbs is a ladder of flat dashes, a slanted way a
+   stair. A player sees it on every land (the first minutes). CURE K2.
+6. THE LAND RULES' GROUND MARKS' FILLS ARE UNTURNED. CURE: none of their own; see 8 (over a ride they should
+   not be drawn at all), K2 turns them on the page with no ride.
+7. A LINE BY ITS POINTS IS NOT DRAWN AT ALL: the game reads no `points` (no line of `src/ui` or `src/app`
+   reads the field but the icons' strokes). The World map shows no road between its lands; the land rules' marks
+   have no border. CURE K3.
+8. THE LAND RULES' NOTICE PAINTS ITS FILE'S STAND-IN FIELD OVER THE LIVE FIELD (a player meets it on the first
+   ride of lands 4, 5, 7, 8, and, by the files, the shadows on lands 2, 3 and 6 too, which I did not draw; LA8.1 two ticks after its meeting, the
+   others about a minute in). While the notice stands, at fixed spots of the window: the unturned pink fills,
+   about a hundred ground shadows with no body, the rider's shadow, and a mount health bar whose fill is the
+   file's own (MY PROBE of the LA8 wide still: red from x 919 to 984 and dark from 985 to 1001 of 84 px, while
+   the HUD reads 100 / 100). MY PROBE of the wide stills: at 98 of 104 (LA4), 91 of 101 (LA5), 99 of 105 (LA7),
+   103 of 105 (LA8) of the file's crowd shadows the pixel is 0.55 to 0.70 of its neighbour (the file's
+   rgba(0,0,0,.38) gives 0.62). WHY (STATED): over a ride the composer leaves out a top-level `bleed` piece only
+   when it has children or a picture (`compose.ts` l.859); the land rules' files lay these pieces loose at the
+   top, where the HUD's files hold theirs in the field's group. CURE K4.
+
+THE CURES, my picks (PICK on `research/round7/compose/SCHEMA.md` l.54, "`rotate`: degrees clockwise about the
+box's centre", given to any element, and `compose.py` l.1287, a CSS turn of the element with its children):
+
+- K2, a piece alone: the composer tells the turn on the item of ANY element that carries `rotate`, not on the
+  lone icon alone (today's PICK at `compose.ts` l.1020 to l.1026); the painter already turns an item that is
+  not words about its box's middle (`paint.ts` l.1088, `turned()` l.1627). One clause, three kinds
+  (`path.dash`, `tooltip.pointer`, a plain fill), a test each, red first.
+- K1, a piece with children: every item laid inside a turned element carries that element's turn and the middle
+  of THAT element's box; the painter turns about the given middle and turns words too (today words stay
+  upright). The boxes the checks read stay the upright ones (SCHEMA.md l.606). No control and no second turn
+  stands inside one today (my probe), so no press box moves.
+- K3, a line by its points: the composer reads `shape: line` with `points`, `stroke`, `stroke_w`, `cap` and
+  gives a line item; the painter strokes it. The road is the file's own stand-in by code: drawn until the
+  painted road lands.
+- K4, the stand-in field under the land rules' notice: in the binder (`src/ui/binders/land_rules.ts`), with a
+  ride on, every top-level piece of the file that is `bleed`, has no `pin` and is no dim is hidden. PICK over
+  the two other ways (the files regrouped as the HUD's are: a layouts rev; or the composer's rule widened: it
+  would take the boss warning's edge and ring with it).
+- THE ORDER I pick: K4 (a player meets it), K2, K1, K3.
+
+NOT DONE, NOT LOOKED AT: the text sizes 125 and 150 (the same pieces; the chest's tilt is smaller there);
+land_view/level_locked; the four tooltip moments named "not_approved" (cannot_save_tooltip*, other_tab_tooltip*)
+warning_giant and teach_first_boss_alt; fusion_m2 and
+evolution_m2 beyond the wide window. No test was written or run for this: every count above is a probe's.
+A thing seen and not followed: the plan's picture of Main's tooltip shows a focus ring on the row above, the
+game's still none (the state of the capture, not a turn).
+
+WHOSE THE BUILD IS: asked of the third screens' helper by mail; the answer goes to the lead in one line.
+
+OWNED UP: my mail to the mapper of this morning was stamped "3:57 AM" by hand; the clock read 3:53 to 3:54 AM
+then. Every stamp since is read from the clock.
+
+Free disk after the work, my branch checked out whole again: 2.9 GB (the trial's `dist/` and the first set of
+stills removed).
+
+### T46: the seal's star (d) and Settings' Sound (g), with KIT 30 (Dec 5, 2026, 2:32 AM MT)
+
+THE FIRST LINES. Holds main `739c642a341e7e1b8c9d7a00e1d868af4a47ebbf` (the landing of T45) and the kit builder's
+KIT 30 `b59a9b46ce21a40eb0dff054334df1e068d23580` (on KIT 29 8d6a64a1), each by a merge; KIT 30 by the lead's
+ruling of 12:51 AM MT ("merge KIT 30's sha the moment the kit builder names it ... ONE sha for T46 with (d) and
+(g) together"). Code sha `a3d2a938285fa3cc782b65866a0013c96140dec3`; the handed sha adds this section alone.
+`src/data/MANIFEST.json` not moved.
+
+THE FILES OF MINE IN IT, over main: `src/ui/bind.ts` (the seal's clause), `src/ui/compose.ts` (the slider's and
+the switch's branch), `tests/ui/binders/hud-seal.test.ts`, `tests/ui/binders/slider-toggle.test.ts`,
+`tests/ui/binders/g2-kit.ts` and this report. The rest over main is KIT 30's (`pipeline/art/ui_kit.mjs`,
+`assets-src/ui-kit/RECIPE.md`, `assets-src/ui-kit/narrow/make.py`, `tests/world/kit/ui_kit.roled.test.ts`,
+`tests/world/kit/ui_kit.side.test.ts`, the kit's report) and ONE line of `ASSETS.md` (below). NO LINE OF MINE
+UNDER `src/` MOVED AFTER THE WHOLE RUN on 86f72cba: the merge of main 739c642a (d7cf0b89) moves neither of my two
+files of `src/ui` nor a test of mine, and a3d2a938 moves `ASSETS.md` alone.
+
+THE SHA IS GREEN ONLY WITH THREE MADE FILES MADE ANEW, which are not mine to commit and are not in it: the
+kit's register and pack (`node pipeline/art/ui_kit.mjs`; KIT 30 moves them, and takes
+`public/assets/ui/kit/slider.track.png` away) and the picture ledger (`node src/app/doorways/picture-memory.mjs`).
+Every run below stood on a tree with the three made so, uncommitted.
+
+`ASSETS.md`, A FAULT OF THE JOIN, CURED IN a3d2a938 (not my file; my merge made it). The file merges by union,
+and the join of main 739c642a laid three lines that differ in a word from their newer selves, so
+`node pipeline/assets-rows.mjs` (which takes out a line only when every byte is the same) printed "0 stand more
+than once": main's row of KIT 29 beside KIT 30's newer one (KIT 30 adds the words on `slider.track`), and the
+Giant Snow Stalker's older row (of main f66c178e) beside main's newer one. Now the file is main's with its one
+row of KIT 29 replaced by KIT 30's, the only line KIT 30 moves in it: `git diff --numstat origin/main` gives 1
+and 1. UNKNOWN whether the lead's own join of KIT 30 into the trial lays the same lines; the same two
+histories meet there.
+
+FOLLOWED, where SCHEMA.md and the record's compose.py differ: the switch is drawn as both have it (SCHEMA.md
+l.189, compose.py l.1308 to l.1311). The slider's track is SCHEMA.md's `bar.groove.track` (l.193 to l.195), not
+compose.py's `slider.track` (l.1314, its kit switch of Dec 1), and its fill lies in the track's well by SCHEMA.md
+l.544, not in compose.py's box (l.1316: two units lower than the groove, one clear of its top): the lead's ruling
+of Dec 4, 2026, 11:48 PM MT on a sheet of both ("RULED: B, bar.groove.track, with the fill laid in the groove's
+well as the bars' fills are"), because on `slider.track`, a bright gold tube, the filled part did not read as
+filled. It goes to Brandon once with that sheet, and his word replaces it.
+
+Both edits of mine are in files of G's, by the lead's ruling of Dec 4, 11:12 PM MT and G's yes of 11:14 PM MT
+(said again 12:17 AM MT), each inside its one clause. No layout, `kit_parts.json` or `styles.json` is touched
+by me; `assets-src/ui-kit/` and `pipeline/art/ui_kit.mjs` move by KIT 29 and 30 alone. The sheets' painter was
+told at 12:55 AM MT.
+
+(d) The level's seal under a hand with no level-up waiting (row O1342's first half). RULED by the lead on its
+sheet, 12:59 AM MT: "GOOD and accepted".
+- Red first: `tests/ui/binders/hud-seal.test.ts` (5 tests; a133b2cd), then the mend (95b47ca3).
+- `src/ui/bind.ts`: `laySealStar(elements, count)`, called from `bindHud`'s count clause when none waits. It
+  copies the HUD's own `level seal star` (the files `layouts/hud/hud_wave_*.json` of the same family, whose
+  `level seal` has the same part, box and pin) and lays it before the hidden count. No number is typed.
+- Nothing is laid where the file holds no seal, holds a star already, no HUD file of the family matches, or the
+  matches differ. MEASURED where nothing is laid as composed: the hands of the sideways phone (their HUD is the
+  health bar alone) and the upright phone's files of Text size 150 of the hand and of banish.
+
+(g) Settings, Sound: the slider and the switch (row O1340; O1353's sheet). RULED by the lead on its sheet,
+12:59 AM MT: it "reads well in the four windows"; "THE BUILT RIGHT END OF THE SLIDER STANDS (no mirror of the
+left end)".
+- Red first twice: `tests/ui/binders/slider-toggle.test.ts` as the record has it (d38d6e3f, mend 08349d16), then
+  red again by the ruling of 11:48 PM MT (9810dc3a, mend 04f82845). 4 tests.
+- `src/ui/compose.ts`, one branch beside the stepper's arrows, for an element with a `role` and no part:
+  `roledPieces` gives a switch its `toggle.track` in the state off or on and `knob.round` at its left or right;
+  a slider its `bar.groove.track` as high as the family's groove, `bar.fill.gold` in the groove's well from the
+  well's left end to the knob's middle, and `knob.round` at the value. The fill's item names its track (`well`),
+  so the painter cuts it to the well's shape as it cuts a bar's. Sizes by name from
+  `rules.json shapes.<family>.sizes`.
+- `tests/ui/binders/g2-kit.ts`: `composedOf` takes more options of `compose` (the kit's `well`).
+
+WHY KIT 30 IS IN IT. MEASURED on 018dd246 (my code on main f66c178e alone), whole `npm test` niced, alone,
+Dec 4, 11:57 PM to Dec 5, 12:37 AM MT, exit 1: 1,154 files, 1 failed; 18,373 passed, 12 FAILED, 6 expected fail,
+77 skipped, 15 todo; 2,401.73 s. The red: `tests/ui/paint-hold-ride.test.ts` 12 of 18: Settings, which stands
+over a pause, asked `assets/ui/kit/bar.groove.track.png` and its `.well.png`, which that main's register holds
+as "menus": in a ride the groove would have been its stand-in. A true fault of B on that main. KIT 30 names the
+groove for the role `slider` (`ROLED.slider.part`), so the register made anew holds it in a ride.
+
+THE DEPARTURE'S RECORD: `assets-src/ui-kit/RECIPE.md`, section "KIT 30: the slider's track is the groove, a
+marked departure from the record" (the kit builder's; none stood before), with the `by` of `ROLED.slider` in
+`pipeline/art/ui_kit.mjs` and `TOGGLE_TRACK`'s note in `src/ui/compose.ts`, which says how to undo it.
+
+FAULTS on the sheet of Settings' Sound, as ruled by the lead at 12:59 AM MT:
+1. A WART, NOT CURED (the lead: "cure it if it is cheap inside your one sha, else a row in your report with the
+   pixel named"). Under the fill lies one row of the track that the fill does not cover, between the fill's
+   last row and the groove's pale lower rim. MEASURED on the stills of 018dd246: wide, the slider at whole,
+   x 1164 to 1171 and x 1258, y 435, colour (91, 80, 54) between the fill's (212, 131, 27) at y 434 and the rim's
+   (246, 220, 151) at y 436; upright phone, x 399, y 1700, colour (150, 138, 95) between (210, 129, 26) at
+   y 1699 and (255, 239, 172) at y 1701. One dark pixel at the fill's lower left: upright phone x 154, y 1699,
+   colour (74, 53, 26). It is not cheap in my clause: the fill's box is the well's own (`wellIn`), and what is
+   shown of it is cut by the painter to the well's mask, whose last row falls on a part of a pixel at these
+   scales; both are the painter's and the kit's (`src/ui/paint.ts`, `src/ui/kit-register.ts`). UNKNOWN whether
+   the HUD's bars show the same row; not looked at.
+2. At the value none the knob hides the groove's left end: stands as composed (the lead).
+3. The built right end stands (the lead).
+4. Sideways phone: the switch's row lies under the list's window and is reached by scrolling: stands as composed.
+5. The switch's stand-in face on main f66c178e: cured by KIT 29's picture, which this sha holds.
+
+MEASURED, the register, the pack and the ledger made anew in the tree, uncommitted:
+- The whole `npm test` niced, ALONE (nothing beside it on my machine), on `86f72cba` (main f66c178e and KIT 30
+  by merges; my code as it stands in the handed sha), Dec 5, 1:40:01 to 2:20:22 AM MT, exit 0: 1,155 files,
+  1,155 passed, 0 failed; 18,389 passed, 0 failed, 6 expected fail, 77 skipped, 15 todo; 2,412.22 s.
+- The whole run before it, alone, on the same sha with the register and the pack made anew and the ledger not,
+  12:58:34 to 1:38:49 AM MT, exit 1: 1,155 files, 1,153 passed, 2 failed; 18,387 passed, 2 FAILED, 6 expected
+  fail, 77 skipped, 15 todo; 2,406.59 s. The reds: `tests/doorways/picture-forecast.test.ts` and
+  `tests/doorways/picture-memory.test.ts`, one test each: `pipeline/PICTURE-MEMORY.tsv` was not current once the
+  groove, its well and the switch's two pictures are held in a ride. `paint-hold-ride` green.
+- NOT RUN: the whole `npm test` on the merge head of main 739c642a (it would have ended after the cut of 3:10
+  AM; the lead's yes of 2:21 AM MT: "no second whole run for T46"). RUN on it instead, on `d7cf0b89` with the
+  three made files anew, niced, alone:
+  - `npx tsc --noEmit -p .`: 0. `node tools/plan-values.mjs --check`: 0.
+  - `npx vitest run tests/ui tests/app tests/tools tests/packs tests/world/kit tests/doorways
+    tests/engine-math.test.ts tests/no-clock.test.ts`, 2:21:51 to 2:31:11 AM MT, exit 0: 254 files, 254 passed;
+    2,858 passed, 1 expected fail, 2 skipped; 557.30 s.
+  - `npm run build` exit 0 and `node tools/hostcheck.mjs` PASS.
+  - With `ASSETS.md` as a3d2a938 has it: `npx vitest run tests/data/assets-rows.test.ts` 1 file, 3 of 3;
+    `node pipeline/assets-rows.mjs`: 632 table rows, 0 stand more than once.
+- The kit made anew: 205 parts on 198 pictures, 7 by code, 0 lacking, 203 files, 27,904,906 bytes;
+  `bar.groove.track` and `toggle.track` hold "run"; `slider.track` has no row.
+- The ledger made anew on the merge head: PASS, 267 pictures, peak 289.1 MB of 300 MB; the iPad's played row
+  254.8 MB of the tripwire of 290 MB (the script's own lines). On 86f72cba, before main 739c642a: 257 pictures,
+  peak 290.3 MB of 300 MB.
+- BUILD-27: `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints nothing.
+- Free disk: 3.1G free of 25G after the runs (3.1 GB when the whole run began).
+
+SHEETS (mailed to the lead, not committed; each script stops if a pair it calls different is the same picture):
+- The seal, before and after, four windows, main f66c178e: 469 (wide), 903 (iPad), 692 (upright phone) pixels
+  differ, all inside the seal; sideways phone 0, as it must be.
+- Settings' Sound, before and after, four windows, with ONE row of the right end mirrored (scratch, never in the
+  rev), main f66c178e; and the same with KIT 30's kit made anew, where the switch's track is the kit's picture.
+- The sheet of both tracks side by side (A `slider.track`, B `bar.groove.track`) is the one mailed to the lead
+  on Dec 4 at 11:47 PM MT, a scratch of main aad6367d with KIT 29; my copy of it is gone from my disk.
+
+PICKS: 0. NOT DONE: a cure of fault 1 (not mine; named above); a whole `npm test` on the merge head of main
+739c642a (named above).
+
+### The probe of T44, the reading (Dec 4, 2026, 11:12 PM MT); no rev, 5dd9cfd2 stands as handed
+
+The lead's job of 11:03 PM MT: eight things a fresh eye saw on the built page of trial/t44 a3d67a98; read each
+against the composed layouts and the plan, then mend the faults for T46. Read on main aad6367d with my O78
+(`git diff --name-only HEAD origin/trial/t44 -- src/ui` names my four binders alone). MEASURED where it says so,
+by two scratch tests that are not committed (a hand bound with `bound('level_up', ...)` as tests/app/card-fit
+does; `compose` of `settings/group_sound`).
+
+| | What was seen | Reading | Where it stands |
+|---|---|---|---|
+| a | A new card says New twice | AS COMPOSED | `level_up/hand_standard_*`: the card Whetstone holds the tag `run.card.badge_new` and the rank words `run.card.rank_new`; game-plan/GAME-PLAN-text.md l.145, l.146 ("the rank line still reads `New`") |
+| b | Evolves Censer beside Evolves with Gilded Spurs | AS COMPOSED | text.md l.148 `run.card.partner_evolve` (a weapon's card) and l.149 `run.card.partner_evolves_one` (a relic's card); `censer` is named Censer (catalogue l.192) |
+| c | Troll's Heart's four lines tight to the card's edge, both phones | AS COMPOSED in its room | MEASURED: bound in places 2 and 3 its lowest line ends 8.0 pt over the card's lower edge on both phones; every composed phone card leaves 8.0 pt (upright 157.5/129/128.5 high, sideways 96.5/78/80). The binder keeps the sample's height a place and sets the four lines smaller to hold them: 13.9 pt of 14 upright, 12.8 pt of 14 sideways (the foot 11.9 and 10.9 of 12) |
+| d | Under a hand the level seal is a blank red disc | DROPPED BY THE BUILD | The 24 composed hands of wide, iPad and upright phone hold `level seal` (part `seal`) with `level-ups waiting` (+2) on it and no star; `src/ui/bind.ts` l.117 hides the count when none waits and lays nothing in its place. The HUD's files without a count and Pause's hold `level seal star` (part `seal.star.pale`) |
+| e | Sideways phone: the hand and Pause leave one red bar with no label | AS COMPOSED | The 8 sideways hands and Pause's sideways files hold of the HUD `health bar` and `health` (`run.hud.health`, `{hp} / {max_hp}`) alone; SCREENS-run.md l.329 makes the composed file the layout of record |
+| f | iPad Title: RIDE off the axis of the centred title | AS COMPOSED | All 8 iPad files of `title`: `lettering word` x 24 to 1000 pt, `RIDE` or `MAIN MENU` x 24 to 480 pt, the rider's layer x 531 to 987 pt |
+| g | Settings, Sound: no slider, track or switch; upright phone rows half empty | DROPPED BY THE BUILD | The composed rows hold `... slider` (role `slider`, `value`) and `Mute in background toggle` (role `toggle`, `on`); on the upright phone the slider's box is the row's lower half ([12, 36, 287, 48] of a row 92 high). MEASURED: `compose` lays 0 items inside each of the three sliders' boxes and the toggle's, wide and upright phone; it makes the sliders' press things and the row's. `src/ui/binders/settings.ts` sets `value`, `control`, `on` and the words. research/round7/compose/SCHEMA.md l.189 to 195: a toggle is `toggle.track` (on or off) and `knob.round`; a slider is `bar.groove.track`, `bar.fill.gold` up to the value and `knob.round`. `assets-src/ui-kit/kit.json` holds `bar.groove.track`, `bar.fill.gold`, `knob.round`; it holds no `toggle.track` |
+| h | A dead tool's key chip keeps its bright letter | ruled by the lead, nothing to build | |
+
+Whose: `src/ui/bind.ts` (d) and `src/ui/compose.ts` (g) are G's. Asked G's yes at 11:12 PM MT with a pick for
+each; nothing of his is touched before his word. The toggle's track is art the kit does not hold.
+
+### O78 (Dec 4, 2026, 11:06 PM MT): my four binders ask the data what opens a thing (`unlockOf`)
+
+Holds main `aad6367d97d430eb96b43568613295a3f8cc0951` by a merge (`a6bb46ab`; before it main e72159e3 by
+`52f60a75`). `src/data/MANIFEST.json` not moved. Code sha `a6bb46ab5ec760c795fbe28c9e157026b9f494fb`; the
+handed sha adds this section alone.
+
+What changed (row O78 of work/OWED.md; the mapper's rev 105 put the value in `src/data/views.ts`):
+- `src/ui/binders/store.ts`: a row's lock is `unlockOf(id)`: its kind by `LOCK_KINDS` (exported; the data's
+  five kinds `views.unlocks.kinds` to the lock's kinds), a lord's land by `opens.land`, an achievement by
+  `opens.achievement`. The reading of the cell's first words and its PICK comment are gone.
+- `src/ui/binders/stable.ts`: a mount's land is `unlockOf(id).land`.
+- `src/ui/binders/loadout.ts`: `STARTERS` is the weapons in the catalogue's order whose `unlockOf(id).starter`
+  is true; the pattern of the cell's word is gone.
+- `src/ui/binders/mount_won.ts`: `landOfMount` is `unlockOf(id).land`, `MOUNTS` is `dataTableIds('mounts')`;
+  the read of the catalogue's cell and the pattern of a land's code are gone.
+- `tests/ui/binders/data-tables.test.ts`: two tests. One of values (each item's lock against `unlockOf`, each
+  mount's land in the Stable and in Mount won, the starters, the mounts' order). One of the four sources (each
+  holds `unlockOf(`, none holds `views.unlocks.cell` nor the pattern of `views.unlocks.starterWord`).
+
+Red first, MEASURED: `b0de3acd` (2 tests red: store, stable, loadout), mend `66f6c4ba`; then
+`926c7161` (1 test red: mount_won named as the fourth), mend `3048898c`.
+
+MEASURED:
+- Whole `npm test` on `a6bb46ab`, niced, alone (nothing beside it), 10:27 to 11:06 PM MT: 1,125 files passed;
+  17,666 passed, 0 failed, 6 expected fail, 77 skipped, 15 todo; exit 0 (plan-values --check and tsc in it).
+- Before it, whole `npm test` on `66f6c4ba` (three binders, main e72159e3), alone, 9:44 to 10:24 PM MT: the
+  same counts, exit 0.
+- `npx tsc --noEmit -p .` 0; `npm run build` exit 0; `node tools/hostcheck.mjs` PASS (on `a6bb46ab`).
+- BUILD-27: `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints
+  nothing. Free disk 3.5 GB after the run.
+
+A fault of mine, said plainly: my note of 9:30 PM held Mount won's binder as another owner's. `git log` shows
+it is G2's (f7b3a79f8 and after), so it is mended here; that cost a second whole run.
+
+NOT DONE, and whose:
+- `src/ui/binders/codex_armoury.ts` l.33 (`const OPENED = 'Opened by'`) is G3's (commits SCREENS-3 / G3). Not
+  touched.
+- `src/ui/binders/evolution.ts` l.9 holds the two words in a sentence of a comment ("Opened by its id with no
+  reveal held"); it reads no cell. Nothing to swap.
+- `tests/ui/binders/store.test.ts` l.60 still reads the catalogue's cell: a test's own second reading of the
+  plan against the lock, left as it is.
+
+PICKS: none new (one PICK comment of store.ts went with the reading it marked).
+
+### The look goes on (Dec 4, 2026, 4:23 PM MT): Text 150%, the Loadout and the Outfitter live; no new rev, a379c83e stands as handed
+
+No file of the game or of a test changed after a379c83e; this section alone is added. All of it MEASURED by
+looking at stills of the build of 01b6161c with the packs, bound live from a fresh save, made by a scratch walk
+outside the repo (presses of the controls by id; nothing committed), after the whole run had ended.
+
+- **The UNKNOWN of MEDALLION 1 is read: no fault.** Composing the 24 carried Loadout files: in each of the 13
+  that tell fewer than four starter tiles' pictures, the pickers are a list that scrolls and the starter tiles
+  lie below its window (`unseen`, cut by it); they are reached by moving the list. The 11 others hold them in
+  sight.
+- **Text 150%, the four windows:** Main with each lock tip, the World Map, the Land view, the Loadout, the Buy
+  prompt over it, Upgrades (a rank and Revive), the Store (weapons with the medallion filled, armour, dyes),
+  Settings (sound, display, controls). No word cut, no control under another, nothing of mine a player would
+  call broken. Lists that do not fit scroll with their thumb shown (Upgrades' rows, Revive's words on the
+  sideways phone, Settings' rows).
+- **Upgrades, computer 150%:** the row MIGHT lies on one line (name, price, squares above the price) and the
+  rows under it on two. STATED by the planning's own file `refund_none_computer_t150.json` (the same row, the
+  same boxes): the composer keeps a row on one line where its name and its value fit. As composed; not mine to
+  change.
+- **Loadout and Outfitter, 100%, the four windows:** as composed; the rider, the mounts and the looks are
+  stand-ins (art owed), the four starter weapons show their pictures, a starter not owned opens the Buy prompt
+  with the weapon's picture in it.
+- **Not looked at:** Text 125% live; a save with gold, bought things, a found weapon or an earned door (the
+  walk is a fresh save's).
+
 ### MEDALLION 1 (Dec 4, 2026, 4:16 PM MT): the Store's medallion and the Buy prompt's thing were empty; O469's condition held by a test
 
 For the round after t41 (the lead's mails of 2:39, 2:56, 3:20 and 3:27 PM MT). The code is

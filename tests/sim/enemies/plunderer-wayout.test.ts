@@ -10,7 +10,7 @@ import type { Laid } from '../../../src/sim/enemies/frame';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { plunderer } from '../../../src/sim/enemies/plunderer';
 import { num } from '../../../src/sim/enemies/reads';
-import { makeHandBed } from './handbed';
+import { makeHandBed, spendBurst } from './handbed';
 import type { HandBed } from './handbed';
 
 const KICK = 'Back Kick, Plunderer';
@@ -27,6 +27,8 @@ function doorWith(back: number, form: 'regular' | 'elite' = 'regular'): Door {
   const bed = makeHandBed([plunderer]);
   bed.rider({ x: 0 - back, y: 0 });
   const e = bed.put(LAND, BODY, form, { x: 0, y: 0 });
+  // Its burst spent (by its owner's yes of Dec 4, 2026, 11:28 PM MT): a body in a Sprint burst kicks at no one (l.492).
+  spendBurst(bed, e);
   const asked: Door['asked'] = [];
   const clear = { is: false };
   bed.host.place = (_e, laid) => {

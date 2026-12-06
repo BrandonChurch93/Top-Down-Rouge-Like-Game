@@ -56,14 +56,21 @@ export function pinOnBorder(safe: SafeRect, p: { x: number; y: number }): { x: n
 
 type Pinned = { x: number; y: number; side: Side };
 const SIDES = Object.keys(TURNS).length;
-const OPPOSITE: Record<Side, Side> = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' };
+export const OPPOSITE: Record<Side, Side> = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' };
 
 /**
  * The composed marker laid at a pinned place of the border: it keeps the composed size and stands inside the
  * rectangle with its outer side on the border, as the composed marker of the right side stands at the design
  * box's edge; its guide arrow is turned to `pointing` by quarter turns. `keep` names the parts that stay.
+ * THE WHOLE BOX LIES INSIDE THE RECTANGLE (`safe`, the rectangle the point was pinned on; the lead's order of
+ * Dec 5, 2026, 8:01 AM MT; game-plan/BALANCE-feel.md l.405: "pins its marker cleanly along that border" of the
+ * "HUD-safe" rectangle): along the border the box is centred on the pinned point, and where the point is nearer
+ * a corner than half the marker it is held at the corner, its side on the next side of the rectangle. The point
+ * alone was held before, so a marker near a corner hung over the next side by up to half its size (found by the
+ * lords' builder on the upright phone, the top marker over the right side). A rectangle shorter than the marker
+ * (no window of the plan) keeps the marker in its middle.
  */
-function place(form: LayoutElement, name: string, pin: Pinned, pointing: Side, view: State['view'], lay: WindowLayout, keep: (child: LayoutElement) => boolean): LayoutElement {
+export function place(form: LayoutElement, name: string, pin: Pinned, pointing: Side, view: State['view'], lay: WindowLayout, keep: (child: LayoutElement) => boolean, safe: SafeRect): LayoutElement {
   const HALF = 2;
   const [, , w, h] = (form.box ?? [0, 0, 0, 0]) as [number, number, number, number];
   // The arrow: the composed one points right and stands toward the right side; each side is a quarter turn on.
@@ -73,11 +80,15 @@ function place(form: LayoutElement, name: string, pin: Pinned, pointing: Side, v
   const [mw, mh] = lying ? [h, w] : [w, h];
   // Ground to window: the view's rectangle fills the window.
   const k = lay.pxPerUnit;
-  const px = ((pin.x - (view.x - view.w / HALF)) / view.w) * lay.widthPx;
-  const py = ((pin.y - (view.y - view.h / HALF)) / view.h) * lay.heightPx;
   // The marker's box in the window: centred on the pinned point along the border, its outer side on it.
-  const left = pin.side === 'left' ? px : pin.side === 'right' ? px - mw * k : px - (mw * k) / HALF;
-  const top = pin.side === 'top' ? py : pin.side === 'bottom' ? py - mh * k : py - (mh * k) / HALF;
+  // Along the border the box is held between the rectangle's two ends: no side of it hangs over the next side.
+  const toX = (x: number): number => ((x - (view.x - view.w / HALF)) / view.w) * lay.widthPx;
+  const toY = (y: number): number => ((y - (view.y - view.h / HALF)) / view.h) * lay.heightPx;
+  const held = (at: number, low: number, high: number, size: number): number => (high - low < size ? (low + high - size) / HALF : Math.min(high - size, Math.max(low, at)));
+  const px = toX(pin.x);
+  const py = toY(pin.y);
+  const left = pin.side === 'left' ? px : pin.side === 'right' ? px - mw * k : held(px - (mw * k) / HALF, toX(safe.left), toX(safe.right), mw * k);
+  const top = pin.side === 'top' ? py : pin.side === 'bottom' ? py - mh * k : held(py - (mh * k) / HALF, toY(safe.top), toY(safe.bottom), mh * k);
   const design = designBox(lay.family);
   const marker = structuredClone(form);
   marker.name = name;
@@ -133,7 +144,7 @@ export function bossMarker(form: LayoutElement, state: State, lay: WindowLayout,
   if (overlap(pictureBox(body), safe)) return null;
   const pin = pinOnBorder(safe, body.pos);
   if (pin === null) return null;
-  return place(form, `${FORM}, ${pin.side}`, pin, pin.side, view, lay, () => true);
+  return place(form, `${FORM}, ${pin.side}`, pin, pin.side, view, lay, () => true, safe);
 }
 /** The HUD-safe rectangle the boss's marker is pinned on: the view's own strip (the boss's block), or another share when one is given. */
 export const bossSafe = (view: State['view'], barShare?: number): SafeRect => hudSafe(view, barShare === undefined ? view.base.hudTop : barShare * view.base.h);
@@ -177,7 +188,7 @@ function markedLane(h: Hazard): Extract<Hazard['shape'], { kind: 'capsule' | 'bo
 /** True when a mark that may carry chevrons stands in the state: an event's, a boss's or a lord's lane, or a lane marked as a stampede's. */
 export const eventMarks = (state: State): boolean => state.hazards.some((h) => h.phase === 'tell' && (EVENTS.includes(h.own['event']) || bossLane(h) || markedLane(h) !== null));
 const CHEVRON_PARTS = /backing|arrow/;
-const isChevronPart = (child: LayoutElement): boolean => CHEVRON_PARTS.test(child.name);
+export const isChevronPart = (child: LayoutElement): boolean => CHEVRON_PARTS.test(child.name);
 
 /** Where the way from `a` to `b` first comes into the rectangle, and through which side; null when it never does or begins inside. */
 export function entryOf(safe: SafeRect, a: { x: number; y: number }, b: { x: number; y: number }): Pinned | null {
@@ -252,7 +263,7 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
   // boss's block stands; with none given it is the view's own strip (the boss's block).
   const safe = hudSafe(view, stripShare === undefined ? view.base.hudTop : stripShare * view.base.h);
   const out: LayoutElement[] = [];
-  const add = (pin: Pinned): void => { out.push(place(form, `${CHEVRON}, ${pin.side}`, pin, OPPOSITE[pin.side], view, lay, isChevronPart)); };
+  const add = (pin: Pinned): void => { out.push(place(form, `${CHEVRON}, ${pin.side}`, pin, OPPOSITE[pin.side], view, lay, isChevronPart, safe)); };
   for (const h of state.hazards) {
     if (h.phase !== 'tell') continue;
     const event = h.own['event'];
@@ -361,7 +372,7 @@ export function guideMarkers(forms: { chest: LayoutElement | null; elite: Layout
       if (pinOnBorder(shown, thing.pos) === null) continue;
       const pin = pinOnBorder(safe, thing.pos);
       if (pin === null) continue;
-      const marker = place(form, `${name}, ${pin.side}`, pin, pin.side, view, lay, keep);
+      const marker = place(form, `${name}, ${pin.side}`, pin, pin.side, view, lay, keep, safe);
       marker.off = true;
       out.push(marker);
     }
@@ -431,7 +442,7 @@ export function withdrawCues(form: LayoutElement, state: State, lay: WindowLayou
   const safe = hudSafe(view, stripShare === undefined ? view.base.hudTop : stripShare * view.base.h);
   return leaving.map((left) => {
     const pin = leavingPin(view, safe, left);
-    const cue = place(form, `${WITHDRAW_CUE}, ${pin.side}`, pin, pin.side, view, lay, isChevronPart);
+    const cue = place(form, `${WITHDRAW_CUE}, ${pin.side}`, pin, pin.side, view, lay, isChevronPart, safe);
     cue.off = true;
     return cue;
   });
@@ -446,6 +457,9 @@ export function withdrawCues(form: LayoutElement, state: State, lay: WindowLayou
  */
 export const inDrawOrder = (danger: readonly LayoutElement[], gold: readonly LayoutElement[]): LayoutElement[] => [...gold, ...danger];
 
+/** The pins of a piece that stands at the window's foot (src/ui/window-rule.ts `PINS`). */
+export const FOOT_PINS: readonly Pin[] = ['span_bottom', 'bottom', 'bottom_left', 'bottom_right'];
+
 /**
  * A marker stands on no part of the HUD: one whose box would lie over a piece pinned to the window's top (the
  * build's slots, the boss's block, the row) goes under that piece instead, by the inset the plan keeps under
@@ -453,6 +467,14 @@ export const inDrawOrder = (danger: readonly LayoutElement[], gold: readonly Lay
  * marker stands on no HUD part and goes under the part instead (beside the boss's block on the three wide
  * shapes, under it on the upright phone)"; game-plan/SCREENS-run.md l.277 and l.1296 keep the chest's arrow
  * under the boss's bar and clear of Pause. `hud` is the screen's own elements as they are shown.
+ * AT THE FOOT TOO (the lead's ruling of Dec 5, 2026, 10:43 AM MT, on the first boss's lesson, which its files pin
+ * to the foot on the sideways phone, the iPad and the computer: research/round7/compose/look/teach_captions/
+ * RULES.md l.59 to l.68, P2C-101 (a)): "a marker whose box would lie over a part pinned to the window's foot goes
+ * OVER that part, to the field's side, by the same inset the plan keeps under the top strip"; the part does not
+ * move (its place is composed).
+ * PICK (game-plan/BALANCE-feel.md l.405 names an inset under the top strip and from the left, right and bottom
+ * edges, and none over a part of the foot): the inset over a foot part is `edge_marker_inset_below_top_hud_L`,
+ * read by name, as the lead ruled it.
  */
 export function clearOfHud(markers: LayoutElement[], hud: readonly LayoutElement[], lay: WindowLayout, view: State['view']): LayoutElement[] {
   type Box = [number, number, number, number];
@@ -460,7 +482,9 @@ export function clearOfHud(markers: LayoutElement[], hud: readonly LayoutElement
     const [x, y, width, height] = (el.box ?? [0, 0, 0, 0]) as Box;
     return pinnedRect(lay, { x, y, width, height }, el.pin as Pin);
   };
-  const parts = hud.filter((el) => el.hidden !== true && el.box !== undefined && el.pin !== undefined && TOP_PINS.includes(el.pin as Pin)).map(rectOf);
+  const shown = (pins: readonly Pin[]): ReturnType<typeof rectOf>[] => hud.filter((el) => el.hidden !== true && el.box !== undefined && el.pin !== undefined && pins.includes(el.pin as Pin)).map(rectOf);
+  const parts = shown(TOP_PINS);
+  const feet = shown(FOOT_PINS);
   // The inset under a part, in the window: the plan's L on the ground as the view shows it.
   const under = (proseNumber('edge_marker_inset_below_top_hud_L') / view.h) * lay.heightPx;
   return markers.map((marker) => {
@@ -471,6 +495,14 @@ export function clearOfHud(markers: LayoutElement[], hud: readonly LayoutElement
       const over = parts.filter((p) => rect.x < p.x + p.width && p.x < rect.x + rect.width && rect.y < p.y + p.height && p.y < rect.y + rect.height);
       if (over.length === 0) break;
       const top = Math.max(...over.map((p) => p.y + p.height)) + under;
+      moved += top - rect.y;
+      rect = { ...rect, y: top };
+    }
+    // Each pass goes over every part of the foot the box lies over; the same ending.
+    for (let pass = 0; pass <= feet.length; pass++) {
+      const over = feet.filter((p) => rect.x < p.x + p.width && p.x < rect.x + rect.width && rect.y < p.y + p.height && p.y < rect.y + rect.height);
+      if (over.length === 0) break;
+      const top = Math.min(...over.map((p) => p.y)) - under - rect.height;
       moved += top - rect.y;
       rect = { ...rect, y: top };
     }

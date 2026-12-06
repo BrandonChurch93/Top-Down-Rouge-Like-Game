@@ -1,0 +1,15 @@
+{
+ "measure": "height",
+ "px": 430,
+ "anchor": "boots",
+ "leaveOut": {
+  "t2_rest": [
+   [
+    1228,
+    738,
+    1299,
+    752
+   ]
+  ]
+ }
+}

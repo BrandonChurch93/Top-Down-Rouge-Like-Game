@@ -11,6 +11,7 @@ import { cos, sin } from '../../../src/core/math';
 import { enemyCards, proseNumber, settingNumber } from '../../../src/data/index';
 import { wholeOf } from '../../../src/sim/contract/index';
 import type { AnyShape, Enemy, EnemyForm, Hazard, HazardShape, State, Vec } from '../../../src/sim/contract/index';
+import { gaitSpeed } from '../../../src/sim/enemies/bodies';
 import { HANDS } from '../../../src/sim/enemies/hands';
 import { hasRoom, mayBegin } from '../../../src/sim/enemies/hand';
 import { bodyDef, bodyId, enemies, hostOf, startGapS, wayHeld } from '../../../src/sim/enemies/index';
@@ -19,7 +20,7 @@ import { routeProbeStepS } from '../../../src/sim/enemies/plan';
 import { num } from '../../../src/sim/enemies/reads';
 import { hazardsOf, makeBed } from './driver';
 import type { Bed } from './driver';
-import { makeHandBed } from './handbed';
+import { makeHandBed, spendBurst } from './handbed';
 import type { HandBed } from './handbed';
 
 interface Ask { tick: number; laid: Laid[]; stage: unknown; hazards: number }
@@ -146,7 +147,12 @@ describe('Keep a way out: a card of the module\'s own', () => {
         if (e.ai['way'] !== undefined && (e.pos.x !== e.prev.x || e.pos.y !== e.prev.y)) walked.set(e.id, walked.get(e.id)! + 1);
       }
     };
+    // The rider walks off at half the Boar's own stride, so that a held body has a way to go: where he stands
+    // still the two come to rest at the crowd's distance and neither slides on the spot (./pack.test.ts).
+    const stride = gaitSpeed(bed.data, bodyDef(bed.data, near.body, 'regular').gait) / bed.data.stepHz;
     for (let i = graceTicks(bed) + bed.ctx.ticks(proseNumber('lesson_beat_s')); i > 0 && asked.get(far.id)!.length <= rounds; i--) {
+      bed.state.rider.prev = { ...bed.state.rider.pos };
+      bed.state.rider.pos = { x: bed.state.rider.pos.x - stride / 2, y: bed.state.rider.pos.y };
       bed.step();
       watch();
     }
@@ -391,7 +397,13 @@ const wraith = body('LA4', 'Sand Wraith', () => ORIGIN, () => ({ x: num('Shell S
 const weaver = body('LA7', 'Ring-Weaver', () => ORIGIN, (h) => ({ x: mid(h), y: 0 }));
 const gargoyle = body('LA1', 'Rookery Gargoyle', () => ORIGIN, (h) => ({ x: mid(h), y: 0 }));
 const creeper = body('LA2', 'Root Creeper', () => ORIGIN, (h) => ({ x: (num(h, 'digFrom_L') + num(h, 'digTo_L')) / 2, y: 0 }));
-const looter = body('LA1', 'Camp Looter', () => ORIGIN, (h) => ({ x: 0 - num(h, 'range_L') / 2, y: 0 }));
+const runner = body('LA1', 'Camp Looter', () => ORIGIN, (h) => ({ x: 0 - num(h, 'range_L') / 2, y: 0 }));
+/** The Plunderer for its kick: its burst spent, since a body in a Sprint burst kicks at no one (l.492). */
+const looter = (form: EnemyForm) => (bed: HandBed, heading: string): Enemy => {
+  const e = runner(form)(bed, heading);
+  spendBurst(bed, e);
+  return e;
+};
 
 const SCENES: readonly Scene[] = [
   { heading: 'Single Bolt, Skirmisher', form: 'regular', lay: shooter('regular'), asks: 1, shape: 'within' },

@@ -56,7 +56,8 @@ export function verifyData(dataDir, root, overridesFile) {
       } else if (p.numberInAWord) {
         // the plan writes this number as a word: the words hold the word, and the word is the value's number
         if (number === null || !p.words.includes(number) || WORD_NUMBERS[number.toLowerCase()] !== s.value) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)} as a number in a word` });
-      } else if (number === null || !p.words.includes(number) || Number(number.replace(/,/g, '')) !== s.value) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)}` });
+      // a share in hundredths bears its sign in the value's text ("8%"): the words hold it with the sign
+      } else if (number === null || !p.words.includes(number) || Number((s.unitInValue === '%' ? number.replace(/%$/, '') : number).replace(/,/g, '')) !== s.value) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)}` });
       proseSettings++;
       continue;
     }

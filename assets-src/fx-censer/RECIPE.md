@@ -99,6 +99,15 @@ By the kinds of `kit/FAULTS.md`, on the sheet of `proof/` (the piece on the data
 
 No take; stills of the dev page and a script. The stills: `node src/world/effects/dev/still.mjs --windows wide --replay replays/la1-1-none-seed-0.json --seed 0 --tick <21600|12600> --marks --mark sector,1.5,0.9,0.5 --caps 0.45,0.55,0.65 --out out/work/mark/<pale_wide|dark_wide>`; the phone: `--windows phoneUpright --seed 20261202 --want censer --tick 11000` (`pale_phoneUpright`); the darkest floor at the phone's size: the wide line with `--times <the phone's px a L over the wide window's>` (`dark_phoneSize`). The sheet: `python3 assets-src/fx-censer/mark_proof.py out/work/mark "<the tree, in words>"`; its words: `mark_words.json`. What it proves before it writes: the head of `mark_proof.py`. The measures and the three files with their sha256: `work/reports/effects_painter.md`, FX 25.
 
+## The sheet of the smoke at 0.55 outside a mark on calm floor (the lead, 4:00 PM MT, Dec 4, 2026; nothing built; written 4:44 PM MT)
+
+- THE STILLS: `node src/world/effects/dev/still.mjs --windows <window> --replay judged/la1-1-none-seed-20261202-<window>.json --tick <18150|18450> --clock step --mark sector,4,0,0.5 --caps 0.45,0.55 --marks true` (`--clock step` reads `--tick` as the ride's step, as tools/view.mjs does; the facts name the world tick). Of each folder the sheet uses the stills without the page's stand-in mark (`-bare`): no ground look, the cap as built, 0.45 and 0.55 by the page's layer.
+- THE SHEET, two parts: `proof/Dusk Knight - The Censer smoke on calm floor outside a danger mark at the cap as built and at 0.45 and 0.55 stills of the dev page on the rides wide and upright phone 100 and 200 percent nothing built part N of 2`, by `python3 assets-src/fx-censer/calm_proof.py <stills> "<the tree>"` with the words of `calm_words.json`. MEASURED by the script on the drawn stills before it wrote (`proof/calm-measured.json`): the four stills of a moment differ each from each; outside the smoke's circle they are equal pixel for pixel; the strength read on the still 0.448 for 0.45 and 0.550 for 0.55; the smoke's middle within 0.5 px of the knight's drawn place (0 wanted); the scene answers "inside a mark" on 0 px of the smoke.
+- THE FILMS (mailed, not committed): `still.mjs --film <world tick>:none:300 --groundas 0.55`, five seconds at the game's speed from the world tick of step 18150 in each window.
+- NOT THE CAPTURE'S FRAMES: its film was built on main a5415529 with that main's rides; this tree holds the trial's rides made anew; same steps and minute, other frames.
+
+WHAT A FRESH EYE WOULD FAULT and MY PICK (0.45): the sheet's last row, word for word from `calm_words.json`.
+
 ## The prompt, whole
 
 ### `t1_censer.png`

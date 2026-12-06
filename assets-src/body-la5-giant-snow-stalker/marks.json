@@ -1,0 +1,427 @@
+{
+ "made_by": [
+  "src/world/bodies/big/dev/build.py"
+ ],
+ "files": {
+  "assets-src/body-la5-giant-snow-stalker/keys/move-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_move.png",
+   "sha256": "893ec41f65213f2f8c1b4a204b8b9c6b5f567b76a12d435ab38553b690cc5d6a"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/move-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_move.png",
+   "sha256": "893ec41f65213f2f8c1b4a204b8b9c6b5f567b76a12d435ab38553b690cc5d6a"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/move-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_move.png",
+   "sha256": "893ec41f65213f2f8c1b4a204b8b9c6b5f567b76a12d435ab38553b690cc5d6a"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/move-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_move.png",
+   "sha256": "893ec41f65213f2f8c1b4a204b8b9c6b5f567b76a12d435ab38553b690cc5d6a"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/move-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_move.png",
+   "sha256": "893ec41f65213f2f8c1b4a204b8b9c6b5f567b76a12d435ab38553b690cc5d6a"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/move-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_move.png",
+   "sha256": "893ec41f65213f2f8c1b4a204b8b9c6b5f567b76a12d435ab38553b690cc5d6a"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/move-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_move.png",
+   "sha256": "893ec41f65213f2f8c1b4a204b8b9c6b5f567b76a12d435ab38553b690cc5d6a"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/move-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_move.png",
+   "sha256": "893ec41f65213f2f8c1b4a204b8b9c6b5f567b76a12d435ab38553b690cc5d6a"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/move-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_move.png",
+   "sha256": "893ec41f65213f2f8c1b4a204b8b9c6b5f567b76a12d435ab38553b690cc5d6a"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/pace-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pace.png",
+   "sha256": "12dfe6ea27f0ddc17fd1e09484da9f9043badfacf946d36af89277f6b3cdbb79"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/pace-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pace.png",
+   "sha256": "12dfe6ea27f0ddc17fd1e09484da9f9043badfacf946d36af89277f6b3cdbb79"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/pace-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pace.png",
+   "sha256": "12dfe6ea27f0ddc17fd1e09484da9f9043badfacf946d36af89277f6b3cdbb79"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/pace-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pace.png",
+   "sha256": "12dfe6ea27f0ddc17fd1e09484da9f9043badfacf946d36af89277f6b3cdbb79"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/pace-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pace.png",
+   "sha256": "12dfe6ea27f0ddc17fd1e09484da9f9043badfacf946d36af89277f6b3cdbb79"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/pace-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pace.png",
+   "sha256": "12dfe6ea27f0ddc17fd1e09484da9f9043badfacf946d36af89277f6b3cdbb79"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/pace-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pace.png",
+   "sha256": "12dfe6ea27f0ddc17fd1e09484da9f9043badfacf946d36af89277f6b3cdbb79"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/pace-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pace.png",
+   "sha256": "12dfe6ea27f0ddc17fd1e09484da9f9043badfacf946d36af89277f6b3cdbb79"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/pace-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pace.png",
+   "sha256": "12dfe6ea27f0ddc17fd1e09484da9f9043badfacf946d36af89277f6b3cdbb79"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/entry-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_entry.png",
+   "sha256": "6d38aee387ec5a4552f3c3cc5a2eb98465d575543ec97ecbf1ec687f7ee32c76"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/entry-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_entry.png",
+   "sha256": "6d38aee387ec5a4552f3c3cc5a2eb98465d575543ec97ecbf1ec687f7ee32c76"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/entry-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_entry.png",
+   "sha256": "6d38aee387ec5a4552f3c3cc5a2eb98465d575543ec97ecbf1ec687f7ee32c76"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/entry-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_entry.png",
+   "sha256": "6d38aee387ec5a4552f3c3cc5a2eb98465d575543ec97ecbf1ec687f7ee32c76"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/entry-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_entry.png",
+   "sha256": "6d38aee387ec5a4552f3c3cc5a2eb98465d575543ec97ecbf1ec687f7ee32c76"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/entry-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_entry.png",
+   "sha256": "6d38aee387ec5a4552f3c3cc5a2eb98465d575543ec97ecbf1ec687f7ee32c76"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/entry-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_entry.png",
+   "sha256": "6d38aee387ec5a4552f3c3cc5a2eb98465d575543ec97ecbf1ec687f7ee32c76"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/entry-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_entry.png",
+   "sha256": "6d38aee387ec5a4552f3c3cc5a2eb98465d575543ec97ecbf1ec687f7ee32c76"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/entry-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_entry.png",
+   "sha256": "6d38aee387ec5a4552f3c3cc5a2eb98465d575543ec97ecbf1ec687f7ee32c76"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/rest-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_rest.png",
+   "sha256": "141d1bd0ea340758a9b95097eba540f237c487c5e85392ab18a90825abf86de0"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/rest-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_rest.png",
+   "sha256": "141d1bd0ea340758a9b95097eba540f237c487c5e85392ab18a90825abf86de0"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/rest-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_rest.png",
+   "sha256": "141d1bd0ea340758a9b95097eba540f237c487c5e85392ab18a90825abf86de0"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/rest-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_rest.png",
+   "sha256": "141d1bd0ea340758a9b95097eba540f237c487c5e85392ab18a90825abf86de0"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/rest-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_rest.png",
+   "sha256": "141d1bd0ea340758a9b95097eba540f237c487c5e85392ab18a90825abf86de0"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/rest-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_rest.png",
+   "sha256": "141d1bd0ea340758a9b95097eba540f237c487c5e85392ab18a90825abf86de0"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/open-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_opening.png",
+   "sha256": "4eef6362bf3d148d3a979f5d895c1a329a7a63703d55b127aa0a11eeffe11a44"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/open-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_opening.png",
+   "sha256": "4eef6362bf3d148d3a979f5d895c1a329a7a63703d55b127aa0a11eeffe11a44"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/open-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_opening.png",
+   "sha256": "4eef6362bf3d148d3a979f5d895c1a329a7a63703d55b127aa0a11eeffe11a44"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/open-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_opening.png",
+   "sha256": "4eef6362bf3d148d3a979f5d895c1a329a7a63703d55b127aa0a11eeffe11a44"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/open-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_opening.png",
+   "sha256": "4eef6362bf3d148d3a979f5d895c1a329a7a63703d55b127aa0a11eeffe11a44"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/open-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_opening.png",
+   "sha256": "4eef6362bf3d148d3a979f5d895c1a329a7a63703d55b127aa0a11eeffe11a44"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/cutin-tell-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutintell.png",
+   "sha256": "ba7d3d9e6f12362a3c9b5fba942f40799c934ec30b05a580160ffc49a5ab3eaf"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/cutin-tell-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutintell.png",
+   "sha256": "ba7d3d9e6f12362a3c9b5fba942f40799c934ec30b05a580160ffc49a5ab3eaf"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/cutin-tell-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutintell.png",
+   "sha256": "ba7d3d9e6f12362a3c9b5fba942f40799c934ec30b05a580160ffc49a5ab3eaf"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/cutin-tell-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutintell.png",
+   "sha256": "ba7d3d9e6f12362a3c9b5fba942f40799c934ec30b05a580160ffc49a5ab3eaf"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/cutin-tell-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutintell.png",
+   "sha256": "ba7d3d9e6f12362a3c9b5fba942f40799c934ec30b05a580160ffc49a5ab3eaf"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/cutin-tell-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutintell.png",
+   "sha256": "ba7d3d9e6f12362a3c9b5fba942f40799c934ec30b05a580160ffc49a5ab3eaf"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/cutin-tell-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutintell.png",
+   "sha256": "ba7d3d9e6f12362a3c9b5fba942f40799c934ec30b05a580160ffc49a5ab3eaf"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/cutin-tell-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutintell.png",
+   "sha256": "ba7d3d9e6f12362a3c9b5fba942f40799c934ec30b05a580160ffc49a5ab3eaf"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/cutin-tell-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutintell.png",
+   "sha256": "ba7d3d9e6f12362a3c9b5fba942f40799c934ec30b05a580160ffc49a5ab3eaf"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/cutin-strike-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutinstrike.png",
+   "sha256": "3bf26233ade272a6256d1d94fa3d5d5ab9f39df1e44f178aa11877c701f4c434"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/cutin-strike-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutinstrike.png",
+   "sha256": "3bf26233ade272a6256d1d94fa3d5d5ab9f39df1e44f178aa11877c701f4c434"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/cutin-strike-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutinstrike.png",
+   "sha256": "3bf26233ade272a6256d1d94fa3d5d5ab9f39df1e44f178aa11877c701f4c434"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/cutin-strike-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutinstrike.png",
+   "sha256": "3bf26233ade272a6256d1d94fa3d5d5ab9f39df1e44f178aa11877c701f4c434"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/cutin-strike-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutinstrike.png",
+   "sha256": "3bf26233ade272a6256d1d94fa3d5d5ab9f39df1e44f178aa11877c701f4c434"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/cutin-strike-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_cutinstrike.png",
+   "sha256": "3bf26233ade272a6256d1d94fa3d5d5ab9f39df1e44f178aa11877c701f4c434"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/pounce-tell-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncetell.png",
+   "sha256": "2acd7e0417f6f828c3c9d514cd2b13e29ba064d822e002f310c42e06f5b71d24"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/pounce-tell-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncetell.png",
+   "sha256": "2acd7e0417f6f828c3c9d514cd2b13e29ba064d822e002f310c42e06f5b71d24"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/pounce-tell-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncetell.png",
+   "sha256": "2acd7e0417f6f828c3c9d514cd2b13e29ba064d822e002f310c42e06f5b71d24"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/pounce-tell-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncetell.png",
+   "sha256": "2acd7e0417f6f828c3c9d514cd2b13e29ba064d822e002f310c42e06f5b71d24"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/pounce-tell-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncetell.png",
+   "sha256": "2acd7e0417f6f828c3c9d514cd2b13e29ba064d822e002f310c42e06f5b71d24"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/pounce-tell-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncetell.png",
+   "sha256": "2acd7e0417f6f828c3c9d514cd2b13e29ba064d822e002f310c42e06f5b71d24"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/pounce-tell-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncetell.png",
+   "sha256": "2acd7e0417f6f828c3c9d514cd2b13e29ba064d822e002f310c42e06f5b71d24"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/pounce-tell-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncetell.png",
+   "sha256": "2acd7e0417f6f828c3c9d514cd2b13e29ba064d822e002f310c42e06f5b71d24"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/pounce-tell-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncetell.png",
+   "sha256": "2acd7e0417f6f828c3c9d514cd2b13e29ba064d822e002f310c42e06f5b71d24"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/pounce-travel-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncestrike.png",
+   "sha256": "8be85a0dc9a396696af7d0fdd119ebb7121b83db7f3eaef4af7dc8764ff67db6"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/pounce-travel-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncestrike.png",
+   "sha256": "8be85a0dc9a396696af7d0fdd119ebb7121b83db7f3eaef4af7dc8764ff67db6"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/pounce-travel-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncestrike.png",
+   "sha256": "8be85a0dc9a396696af7d0fdd119ebb7121b83db7f3eaef4af7dc8764ff67db6"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/pounce-strike-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncestrike.png",
+   "sha256": "8be85a0dc9a396696af7d0fdd119ebb7121b83db7f3eaef4af7dc8764ff67db6"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/pounce-strike-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncestrike.png",
+   "sha256": "8be85a0dc9a396696af7d0fdd119ebb7121b83db7f3eaef4af7dc8764ff67db6"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/pounce-strike-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncestrike.png",
+   "sha256": "8be85a0dc9a396696af7d0fdd119ebb7121b83db7f3eaef4af7dc8764ff67db6"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/pounce-crouch-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncestrike.png",
+   "sha256": "8be85a0dc9a396696af7d0fdd119ebb7121b83db7f3eaef4af7dc8764ff67db6"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/pounce-crouch-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncestrike.png",
+   "sha256": "8be85a0dc9a396696af7d0fdd119ebb7121b83db7f3eaef4af7dc8764ff67db6"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/pounce-crouch-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncestrike.png",
+   "sha256": "8be85a0dc9a396696af7d0fdd119ebb7121b83db7f3eaef4af7dc8764ff67db6"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/pounce-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncerecovery.png",
+   "sha256": "c16f19ee755b1025d13ac94c2e768b53b50b3b7b50402270e035baa7e9d8941b"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/pounce-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncerecovery.png",
+   "sha256": "c16f19ee755b1025d13ac94c2e768b53b50b3b7b50402270e035baa7e9d8941b"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/pounce-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncerecovery.png",
+   "sha256": "c16f19ee755b1025d13ac94c2e768b53b50b3b7b50402270e035baa7e9d8941b"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/pounce-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncerecovery.png",
+   "sha256": "c16f19ee755b1025d13ac94c2e768b53b50b3b7b50402270e035baa7e9d8941b"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/pounce-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncerecovery.png",
+   "sha256": "c16f19ee755b1025d13ac94c2e768b53b50b3b7b50402270e035baa7e9d8941b"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/pounce-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncerecovery.png",
+   "sha256": "c16f19ee755b1025d13ac94c2e768b53b50b3b7b50402270e035baa7e9d8941b"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/pounce-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncerecovery.png",
+   "sha256": "c16f19ee755b1025d13ac94c2e768b53b50b3b7b50402270e035baa7e9d8941b"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/pounce-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncerecovery.png",
+   "sha256": "c16f19ee755b1025d13ac94c2e768b53b50b3b7b50402270e035baa7e9d8941b"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/pounce-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_pouncerecovery.png",
+   "sha256": "c16f19ee755b1025d13ac94c2e768b53b50b3b7b50402270e035baa7e9d8941b"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/death-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_death.png",
+   "sha256": "2a869c22b91953354f87162d6298c1e56d9f125c1bfb425a872e2d18533a6e53"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/death-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_death.png",
+   "sha256": "2a869c22b91953354f87162d6298c1e56d9f125c1bfb425a872e2d18533a6e53"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/death-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_death.png",
+   "sha256": "2a869c22b91953354f87162d6298c1e56d9f125c1bfb425a872e2d18533a6e53"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/death-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_death.png",
+   "sha256": "2a869c22b91953354f87162d6298c1e56d9f125c1bfb425a872e2d18533a6e53"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/death-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_death.png",
+   "sha256": "2a869c22b91953354f87162d6298c1e56d9f125c1bfb425a872e2d18533a6e53"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/death-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_death.png",
+   "sha256": "2a869c22b91953354f87162d6298c1e56d9f125c1bfb425a872e2d18533a6e53"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/death-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_death.png",
+   "sha256": "2a869c22b91953354f87162d6298c1e56d9f125c1bfb425a872e2d18533a6e53"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/death-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_death.png",
+   "sha256": "2a869c22b91953354f87162d6298c1e56d9f125c1bfb425a872e2d18533a6e53"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/death-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t1_death.png",
+   "sha256": "2a869c22b91953354f87162d6298c1e56d9f125c1bfb425a872e2d18533a6e53"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/flinch-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_flinch.png",
+   "sha256": "109c83787718c3c196c6caf88d1c568061989d52ad31357447811dcda20385c7"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/flinch-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_flinch.png",
+   "sha256": "109c83787718c3c196c6caf88d1c568061989d52ad31357447811dcda20385c7"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/flinch-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_flinch.png",
+   "sha256": "109c83787718c3c196c6caf88d1c568061989d52ad31357447811dcda20385c7"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/flinch-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_flinch.png",
+   "sha256": "109c83787718c3c196c6caf88d1c568061989d52ad31357447811dcda20385c7"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/flinch-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_flinch.png",
+   "sha256": "109c83787718c3c196c6caf88d1c568061989d52ad31357447811dcda20385c7"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/flinch-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_flinch.png",
+   "sha256": "109c83787718c3c196c6caf88d1c568061989d52ad31357447811dcda20385c7"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/cutin-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_cutinrecovery.png",
+   "sha256": "2559a1358f0347c547e540d3bcb8e8aed6fdc6951fa5fdbbf52267e53156b7cc"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/cutin-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_cutinrecovery.png",
+   "sha256": "2559a1358f0347c547e540d3bcb8e8aed6fdc6951fa5fdbbf52267e53156b7cc"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/cutin-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_cutinrecovery.png",
+   "sha256": "2559a1358f0347c547e540d3bcb8e8aed6fdc6951fa5fdbbf52267e53156b7cc"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/cutin-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_cutinrecovery.png",
+   "sha256": "2559a1358f0347c547e540d3bcb8e8aed6fdc6951fa5fdbbf52267e53156b7cc"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/cutin-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_cutinrecovery.png",
+   "sha256": "2559a1358f0347c547e540d3bcb8e8aed6fdc6951fa5fdbbf52267e53156b7cc"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/cutin-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_cutinrecovery.png",
+   "sha256": "2559a1358f0347c547e540d3bcb8e8aed6fdc6951fa5fdbbf52267e53156b7cc"
+  },
+  "assets-src/body-la5-giant-snow-stalker/keys/cutin-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_cutinrecovery.png",
+   "sha256": "2559a1358f0347c547e540d3bcb8e8aed6fdc6951fa5fdbbf52267e53156b7cc"
+  },
+  "assets-src/body-la5-giant-snow-stalker/edge/cutin-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_cutinrecovery.png",
+   "sha256": "2559a1358f0347c547e540d3bcb8e8aed6fdc6951fa5fdbbf52267e53156b7cc"
+  },
+  "assets-src/body-la5-giant-snow-stalker/flash/cutin-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-snow-stalker/original/t2_cutinrecovery.png",
+   "sha256": "2559a1358f0347c547e540d3bcb8e8aed6fdc6951fa5fdbbf52267e53156b7cc"
+  }
+ }
+}

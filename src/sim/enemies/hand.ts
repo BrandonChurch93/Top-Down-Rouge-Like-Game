@@ -299,11 +299,15 @@ export function insideRing(state: State, p: Vec, r: number): boolean {
  * Clear ground for a body to appear on (ENEMIES-behaviours.md l.340, "clear ground not inside the rider or a
  * live hazard"): no solid of the field, not on the rider's body, in no live hazard, and inside the wall of a
  * locked ring.
+ * A live hazard of effect 'none' closes no ground (the lead's ruling of Dec 5, 2026, 8:00 AM MT, on the
+ * elites' builder's finding: an aura's ring is live for its card's Strike and hurts nobody, and a Splitter's
+ * children and a Summoner's spots under it were moved or skipped): a mark that does nothing is no hazard of
+ * l.340. A slow patch and a solid close their ground as before.
  */
 export function clearAt(state: State, ctx: Ctx, p: Vec, r: number): boolean {
   if (!insideRing(state, p, r)) return false;
   const free = ctx.modules.field.freePlace?.(state, ctx, p, r);
   if (free !== undefined && (free.x !== p.x || free.y !== p.y)) return false;
   if (dist(p, state.rider.pos) < r + ctx.data.number('rider_body_radius_L')) return false;
-  return !state.hazards.some((h) => h.phase === 'live' && shapeTouches(h.shape, p, r));
+  return !state.hazards.some((h) => h.phase === 'live' && h.effect !== 'none' && shapeTouches(h.shape, p, r));
 }

@@ -58,7 +58,7 @@ describe('npm run art', () => {
     expect(Object.keys(json.sources)).toContain('pipeline/art/test-part/test-body/turn.png');
   });
 
-  it('keeps every sheet at 4096 a side or under, every frame inside its sheet with its border', () => {
+  it('keeps every sheet at the largest side of the packer or under, every frame inside its sheet with its border', () => {
     for (const s of json.sheets) { expect(s.width).toBeLessThanOrEqual(MAX_SIDE); expect(s.height).toBeLessThanOrEqual(MAX_SIDE); }
     for (const [name, f] of Object.entries(json.frames) as [string, { sheet: number; x: number; y: number; w: number; h: number }][]) {
       const s = json.sheets[f.sheet];

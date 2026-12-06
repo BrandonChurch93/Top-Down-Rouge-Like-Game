@@ -2,8 +2,7 @@
 // A menu: no run is on hand (state is null); the screen shows a plain view of the account, and until the save
 // holds one, the view of a new save. Every thing, its price and what opens it are the rows of the data's Store table; every
 // state a tile takes is the look of a tile of that state in the same file. See src/ui/bind.ts for a binder's shape.
-import { dataTable, dataTableHas, dataTableIds, dataTableRow, levels, settingNumber } from '../../data/index';
-import type { DataTableRow } from '../../data/index';
+import { dataTable, dataTableHas, dataTableIds, dataTableRow, levels, settingNumber, unlockOf } from '../../data/index';
 import type { LandLevels } from '../../data/levels';
 import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
@@ -41,9 +40,8 @@ export interface StoreView {
   fresh: readonly string[];
 }
 
-/** The Store's table of the data, and the two cells of a row read here, by the plan's own headers. */
+/** The Store's table of the data, and the cells of a row read here, by the plan's own headers. */
 const STORE = dataTable('store');
-const OPENED_BY = 'Opened by';
 const PRICE_CELL = 'Price (gold)';
 const TARGET = 'Target and unit';
 const KEY = 'menu.store.';
@@ -64,26 +62,27 @@ export type Lock =
   | { kind: 'deed'; deed: string };
 export interface Item { id: string; tab: string; price: number | null; lock: Lock }
 
+/** The kind of a lock for each kind of opening the data tells (src/data/views.ts, `unlockOf(id).kind`), in the data's order. */
+export const LOCK_KINDS: Readonly<Record<string, Lock['kind']>> = { ownedFromStart: 'start', start: 'none', lord: 'lord', found: 'reveal', achievement: 'deed' };
 /**
- * What opens a row: the Store's table of the data (`dataTable('store')`, game-plan/GAME-PLAN-catalogue.md,
- * Store and Outfitter) gives the row's "Opened by" cell and the lands the row names; an achievement is an id
- * of the achievements' table. PICK (game-plan/GAME-PLAN-exact-rules.md l.145, I3 "locked entries show what
- * opens them"; no table of the data names the kind of a lock): of the rows that name a land the cell's first
- * words tell a found weapon's reveal from a lord's set, and of the rows that name none a thing owned from the
- * start from a thing for sale from the start; the cell's forms are the catalogue's own.
+ * What opens a row: the data's own value of it (`unlockOf`, work/OWED.md O78): its kind, the land a lord's set
+ * names, the achievement by its id (game-plan/GAME-PLAN-exact-rules.md l.145, I3 "locked entries show what
+ * opens them"). No word of the plan's cell is read here.
  */
-function lockOf(row: DataTableRow): Lock {
-  const raw = row.cells[OPENED_BY]?.raw ?? '';
-  if (dataTableHas('achievements', raw)) return { kind: 'deed', deed: raw };
-  const land = levels.find((l) => l.code !== undefined && row.lands.includes(l.code));
-  if (land === undefined) return /^Owned from start/.test(raw) ? { kind: 'start' } : { kind: 'none' };
-  return /^Reveal in /.test(raw) ? { kind: 'reveal' } : { kind: 'lord', land };
+function lockOf(id: string): Lock {
+  const opens = unlockOf(id), kind = LOCK_KINDS[opens.kind];
+  if (kind === undefined) throw new Error(`the Store knows no lock for ${opens.kind} (${id})`);
+  if (kind === 'deed') { if (opens.achievement === null) throw new Error(`${id} names no achievement`); return { kind, deed: opens.achievement }; }
+  if (kind !== 'lord') return { kind };
+  const land = levels.find((l) => l.code !== undefined && l.code === opens.land);
+  if (land === undefined) throw new Error(`${id} names no land of the plan`);
+  return { kind, land };
 }
 const tabId = (group: string): string => group.toLowerCase().replace(/[^a-z0-9]+/g, '_');
 /** Every thing of the Store, in the plan's order: tab after tab, and within a tab row after row. */
 export const ITEMS: readonly Item[] = dataTableIds('store').map((id) => {
   const row = STORE.rows[id], cell = row.cells[PRICE_CELL];
-  return { id, tab: tabId(row.group ?? ''), price: cell?.kind === 'number' && typeof cell.value === 'number' ? cell.value : null, lock: lockOf(row) };
+  return { id, tab: tabId(row.group ?? ''), price: cell?.kind === 'number' && typeof cell.value === 'number' ? cell.value : null, lock: lockOf(id) };
 });
 /** The tabs, in the plan's order (the table's groups); the order a file shows is the file's. */
 export const TABS: readonly string[] = [...new Set(ITEMS.map((i) => i.tab))];

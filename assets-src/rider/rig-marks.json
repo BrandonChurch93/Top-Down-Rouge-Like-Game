@@ -367,6 +367,10 @@
    ]
   }
  },
+ "lance": {
+  "note": "where the lance's point is looked for on the knight's own key (work/OWED.md O1175; the lead's order of Dec 4, 2026, 8:40 PM MT): the painter's eye, no number of the game. The lance's point is the key's foremost paint (the lance looks ahead of him; nothing of the knight lies further ahead) and, down the picture, the middle of the paint in this many foremost columns, in pixels of the key: the tip of the blade.",
+  "frontCols": 4
+ },
  "muzzle": {
   "note": "where the horse's head is looked for on a key, to find the muzzle's point (BUILD-56 point 4: the frost breath is the mount's and leaves the muzzle): the painter's eye, no number of the game. headL: on the keys of the gallop and of the halt the head is the paint within this many L of the key's poll (the head, poll to nose, is 0.26 to 0.31 L; a fore hoof thrown forward under the head, gallop-3, lies further). rearRowsL: on the rearing keys the neck stands upright under the head and the chest lies within that circle, so there the head is the paint ahead of the poll in the rows from the first to the second of these, in L down from the poll. frontCols: the muzzle's point is the head's foremost column and, down the picture, the middle of the paint in this many foremost columns, in pixels of the key: the front of the nose.",
   "headL": 0.4,

@@ -31,12 +31,12 @@
 // - "any mark inside it is drawn on top of the haze" (l.140): the picture's.
 // - "Helpers can still reach you in the cloud" (l.139): the cloud is no solid and no hazard, so nothing of
 //   the enemies' reads it.
-import { kitCardNumber } from '../../data/index';
+import { kitCardNumber, soundCues } from '../../data/index';
 import type { BossFight, Json, Tick } from '../contract/index';
 import { sayMoment } from './beats';
 import { dist, laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
-import { skylordOwn } from './skylord';
+import { skylordBlink, skylordOwn } from './skylord';
 import type { SkylordSeams } from './skylord';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -68,12 +68,32 @@ export function dustOwn(fight: BossFight): DustOwn {
   return signOwn<DustOwn>(fight, LOST_IN_THE_DUST_KEY);
 }
 
+/** The signature's name, as its card writes it (l.136) and as the plan's sound list names its key poses by. */
+const NAME = 'Lost in the Dust';
+
+/**
+ * The key pose the plan's sound list names after a phrase in one of its rows (the data's `plays_when`:
+ * "... Lost in the Dust key 3", "the end of the Lost in the Dust window (key 4)"); 0 where no row holds the
+ * phrase with a whole number after it. The number is the list's, read here, typed nowhere.
+ */
+function keyAfter(phrase: string): number {
+  for (const row of Object.values(soundCues as Readonly<Record<string, Record<string, string | number | null>>>)) {
+    const after = String(row['plays_when'] ?? '').split(phrase)[1];
+    const n = after === undefined ? 0 : Number.parseInt(after, 10);
+    if (Number.isInteger(n) && n > 0) return n;
+  }
+  return 0;
+}
+
 /** Lost in the Dust, for the Skylord's role: `skylord(frame, [lostInTheDust()])`. */
 export function lostInTheDust(): Signature<SkylordSeams> {
+  // The key pose of the search the eye-spots flash at, and the search's last key pose: its count of keys.
+  const eyesKey = keyAfter(`${NAME} key `);
+  const lastKey = keyAfter(`${NAME} window (key `);
   return {
     land: 7,
     role: 'Skylord',
-    name: 'Lost in the Dust',
+    name: NAME,
     key: LOST_IN_THE_DUST_KEY,
     seams: {
       begin(_state, _ctx, fight) {
@@ -92,7 +112,8 @@ export function lostInTheDust(): Signature<SkylordSeams> {
         const tick = state.clock.tick;
         const hung = own.clouds.length > 0;
         const lost = own.lost;
-        if (lost && skylordOwn(fight).phase !== 'beat') {
+        const role = skylordOwn(fight);
+        if (lost && role.phase !== 'beat') {
           own.clouds = own.clouds.filter((c) => c.id !== lost.cloud);
           own.lost = null;
           // "moth_wings_fan ... the end of the Lost in the Dust window (key 4), just before the Swoop starts
@@ -103,6 +124,19 @@ export function lostInTheDust(): Signature<SkylordSeams> {
           // after the stand's last. A search broken off (a Rise again) ends the same way: the cloud goes
           // and the fan is said. To undo: the call.
           sayMoment(ctx, body, 'B317');
+        } else if (lost && tick === role.from + Math.floor(((role.until - role.from) * (eyesKey - 1)) / lastKey)) {
+          // "moth_eyes_blink ... Dread form look ...: wherever the plain form flashes its eye-spots (...
+          // Lost in the Dust key 3)" (the cue B319 of the plan's sound list; the card, l.141: "3, antennae
+          // sweep right, head turning, eye-spots flashing"). The role's one call says it, for the stronger
+          // form alone (skylord.ts, skylordBlink).
+          // PICK (l.141 numbers the search's four key poses and names no time of any; l.138 gives the whole
+          // search `deathshead.lost_open_s`; the role's stand holds no tick of a key): the keys share the
+          // open stand evenly, so a key begins when the shares of the keys before it have run, on a whole
+          // tick, rounded down, counted from the tick the stand opened (the role's `from` and `until`).
+          // Which key, and how many, are the sound list's own words (`keyAfter`). While the Moth still
+          // comes down to the cloud its stand has no length and no later tick is its first, so nothing is
+          // said then; a search broken off before the key's tick says none. To undo: this branch.
+          skylordBlink(ctx, fight, body);
         }
         const kept = own.lost ? own.lost.cloud : -1;
         if (own.clouds.some((c) => c.id !== kept && tick >= c.until)) own.clouds = own.clouds.filter((c) => c.id === kept || tick < c.until);

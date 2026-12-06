@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 // The entry of the page: reads the mode from the address. `live` runs the game from the Title by the
 // page's own clock. `capture` and `probe` show Phase 0's test scene through the frame interface, as before,
 // or make the game in the driven drive when the address asks for it (`scene=game`, src/app/mode.ts).
@@ -39,7 +40,17 @@ async function startGame(canvas: HTMLCanvasElement, address: Address, ask: GameA
     saves = createSaves({ door: store !== null ? webDoor(store, `${config.slug}.`) : refused, ...(tabs === null ? {} : { tabs }) });
     await saves.open();
   }
-  const game = createAppGame({ canvas, drive: ask.drive, ...(address.window !== null ? { window: address.window } : {}) }, saves, { standIns: ask.standIns === true });
+  // THE REVIEW DOOR OF THE PLAY COPY (the lead's order of Dec 5, 2026, 12:07 AM MT; row O1357): "one word given
+  // at the BUILD of the play copy (... an env word read by vite and folded to a constant so the plain build
+  // holds none of it; no fetch of a file that may be missing, no word in the address)". The word is
+  // VITE_REVIEW_COPY=1 in the environment of `npm run build` (src/app/review-door.ts `REVIEW_WORD`). Vite sets
+  // the value in this line when it builds; without the word the line is `false`, the branch and the door's
+  // file leave the build, and the game is the plain build's (tests/app/page-check.mjs, the case `review`,
+  // reads both builds).
+  // PICK (the order names "the play copy" and no page of it): every page of that build that makes the game
+  // holds the door, the live page and a still's alike. Undone by asking `ask.save` here as well.
+  const review = import.meta.env.VITE_REVIEW_COPY === '1' ? (await import('./review-door')).reviewDoor() : undefined;
+  const game = createAppGame({ canvas, drive: ask.drive, ...(address.window !== null ? { window: address.window } : {}) }, saves, { standIns: ask.standIns === true, ...(review === undefined ? {} : { review }) });
   const page = window as unknown as { game: AppGame; showcase: unknown };
   page.game = game;
   let drawn = 0;

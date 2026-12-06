@@ -1,0 +1,184 @@
+{
+ "main": "739c642a",
+ "tree": "The tree of the floor's stills: main 739c642a with the bodies' and the knight's branches of this night merged over it (822105f3).",
+ "cells": [
+  {
+   "key": "gore-tell-1",
+   "say": "Tell 1: the boar plants its forefeet"
+  },
+  {
+   "key": "gore-tell-2",
+   "say": "Tell 2: wheels round"
+  },
+  {
+   "key": "gore-tell-3",
+   "say": "Tell 3, HELD: head down, tusks forward, the fox clinging"
+  },
+  {
+   "key": "gore-strike-1",
+   "say": "Strike 1: the charge, travelling"
+  },
+  {
+   "key": "gore-strike-2",
+   "say": "Strike 2: the impact, the tusks hooking up"
+  },
+  {
+   "key": "gore-recovery-1",
+   "say": "Recovery 1: the skid"
+  },
+  {
+   "key": "gore-recovery-2",
+   "say": "Recovery 2: staggers"
+  },
+  {
+   "key": "gore-recovery-3",
+   "say": "Recovery 3: comes to a stand, into the opening pose"
+  }
+ ],
+ "seam": {},
+ "steel": null,
+ "windows": {
+  "wide": {
+   "pxPerL": 80.0,
+   "step": 59,
+   "seed": 0,
+   "level": "LA1.4",
+   "capRow": "computer",
+   "handedView": {
+    "w": 24,
+    "h": 13.5,
+    "hudTop": 2.59375,
+    "hudOver": [
+     {
+      "part": "weapons",
+      "x": 0.25,
+      "y": 1.4375,
+      "w": 5.775,
+      "h": 1.0625
+     },
+     {
+      "part": "relics",
+      "x": 0.25,
+      "y": 2.5875000000000004,
+      "w": 5.775,
+      "h": 0.9
+     }
+    ],
+    "hudTray": 3.4875000000000003
+   },
+   "replaySha256": "cef60ff79573a65920ccca364caa5409a4e378f9d19af4181a5aed3f048e07ec",
+   "secondRideEqual": true,
+   "cell": [
+    200,
+    220
+   ],
+   "drawn": [
+    [
+     145,
+     142
+    ],
+    [
+     123,
+     139
+    ],
+    [
+     139,
+     127
+    ],
+    [
+     154,
+     118
+    ],
+    [
+     123,
+     150
+    ],
+    [
+     141,
+     143
+    ],
+    [
+     141,
+     152
+    ],
+    [
+     134,
+     144
+    ]
+   ]
+  },
+  "phoneUpright": {
+   "pxPerL": 96.442,
+   "step": 59,
+   "seed": 0,
+   "level": "LA1.4",
+   "capRow": "phone",
+   "handedView": {
+    "w": 12.22500324030027,
+    "h": 26.503060459887607,
+    "hudTop": 5.956967227779902,
+    "hudOver": [
+     {
+      "part": "weapons",
+      "x": 0.49771005558474385,
+      "y": 3.515077267567253,
+      "w": 4.790459285003159,
+      "h": 0.9020994757473481
+     },
+     {
+      "part": "relics",
+      "x": 0.49771005558474385,
+      "y": 4.479390500262694,
+      "w": 4.790459285003159,
+      "h": 0.7465650833771157
+     }
+    ]
+   },
+   "replaySha256": "ba8f3816c157d54b2db9e260e97e5fc9523541b5651ac360ea923175397427a5",
+   "secondRideEqual": true,
+   "cell": [
+    241,
+    265
+   ],
+   "drawn": [
+    [
+     175,
+     170
+    ],
+    [
+     148,
+     166
+    ],
+    [
+     167,
+     152
+    ],
+    [
+     186,
+     141
+    ],
+    [
+     148,
+     180
+    ],
+    [
+     170,
+     172
+    ],
+    [
+     170,
+     183
+    ],
+    [
+     162,
+     172
+    ]
+   ]
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Fox Plunder-Rider, Wheel and Gore key by key, eight baked keys on land 1's floor, wide and upright phone at 100 percent and wide at 300 on main 739c642a - 4904x1719.jpg",
+  "bytes": 2084332
+ },
+ "quality": 92
+}

@@ -60,4 +60,22 @@ describe('picks', () => {
     expect(() => pickNumber(views.picks.order.join('+') + '+')).toThrow(/hold no value named/);
     expect(pickWord(word)).toBe(values[word]!.value);
   }, READS_MADE_DATA_MS);
+
+  // A colour the plan names in words and gives no figures (the marks' painter's ask of Dec 4, 2026, 10:36 PM MT,
+  // by the lead's yes of 10:32 PM: "a colour word of the aura own in the data, warm bone, read by name"): a pick
+  // whose name ends as the plan's colour settings end holds a colour as the plan writes one, and is no setting.
+  it('holds a colour as the plan writes its colours where a pick\'s name ends as a colour setting\'s does', () => {
+    const colourSettings = (Object.keys(settings) as SettingName[]).filter((n) => settings[n].kind === 'colour');
+    const ending = (n: string) => n.slice(n.lastIndexOf('_'));
+    const endings = new Set(colourSettings.map(ending));
+    const written = (v: string) => v.replace(/[0-9A-F]/g, 'F');
+    const shapes = new Set(colourSettings.map((n) => written(String(settings[n].raw))));
+    const colours = views.picks.order.filter((n) => endings.has(ending(n)) && !prov.values[n]!.read);
+    expect(colours.length).toBeGreaterThan(0);
+    for (const name of colours) {
+      expect(shapes.has(written(pickWord(name))), name + ' ' + pickWord(name)).toBe(true);
+      expect(name in settings).toBe(false);
+      expect(() => pickNumber(name)).toThrow(/is a word and no number/);
+    }
+  }, READS_MADE_DATA_MS);
 });

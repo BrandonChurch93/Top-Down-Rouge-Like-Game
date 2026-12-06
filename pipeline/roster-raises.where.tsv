@@ -1,0 +1,4 @@
+what	words	why
+line	Attack on this body	the label of the line of a roster body that says what its strike brings
+caster	Summoner	the behaviour of a roster body that raises bodies by the card Raise; a body of that behaviour alone, not one with a second behaviour (those are the elites, whose cast is the elite card's own)
+raised	Swarmer	the behaviour of the body of the caster's own land that it raises: the land's swarm body (ENEMIES-behaviours.md, Raise, When: local Fodder swarm bodies)

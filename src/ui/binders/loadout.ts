@@ -3,7 +3,7 @@
 // data. See src/ui/bind.ts for a binder's shape.
 import { buildData, firstRideStart } from '../../sim/contract/index';
 import type { RunStart } from '../../sim/contract/index';
-import { catalogue, levels } from '../../data/index';
+import { catalogue, levels, unlockOf } from '../../data/index';
 import { NO_VALUE, count, each, kids, named, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
@@ -138,9 +138,8 @@ export interface LoadoutView {
   turn?: number;
 }
 
-/** The starters of the Loadout: the weapons of the Store that are starters (the catalogue's "Opened by" says so), in the catalogue's order. */
-export const STARTERS: readonly string[] = (catalogue['Store and Outfitter / Weapons']?.order ?? [])
-  .filter((id) => /\bstarter\b/.test(catalogue['Store and Outfitter / Weapons']?.items[id]?.['Opened by']?.raw ?? ''));
+/** The starters of the Loadout: the weapons of the Store the data tells are starters (`unlockOf(id).starter`), in the catalogue's order. */
+export const STARTERS: readonly string[] = (catalogue['Store and Outfitter / Weapons']?.order ?? []).filter((id) => unlockOf(id).starter);
 /** The control of a tile: the id its name gives it (src/ui/compose.ts, controlId). */
 export const tileControl = (kind: 'mount' | 'starter', id: string): string => `tile ${kind} ${nameOf(id)}`.toLowerCase().replace(/[^a-z0-9]+/g, '_');
 export const RIDE_OUT = 'menu.loadout.ride_out';

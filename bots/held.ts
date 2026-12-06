@@ -86,7 +86,7 @@ export interface HeldPlan extends LevelsPlan {
  * PICK (the lead's ruling asks "about 64 rides" and names no window): the wide window alone when the words
  * name none (the riders' own window, bots/command.ts, WINDOW_NAME). To undo: --windows.
  */
-export function heldPlan(args: LevelsArgs, sim: SimApi, io: Pick<CommandIo, 'read'>, options: LevelsOptions = {}): HeldPlan {
+export function heldPlan(args: LevelsArgs, sim: SimApi, io: Pick<CommandIo, 'read'>, options: LevelsOptions): HeldPlan {
   if (args.holds === null) throw new Error('The second table rides with --holds');
   const data = sim.buildData();
   const base = levelsPlan({ ...args, levels: args.levels ?? heldLevels(data), windows: args.windows ?? [WINDOW_NAME] }, sim, io, options);
@@ -230,7 +230,7 @@ export interface HeldResult {
 }
 
 /** The table and the counts of the rides; the table is written where the words ask. */
-export function heldResult(plan: HeldPlan, rides: LevelRide[], args: LevelsArgs, io: Pick<CommandIo, 'write'>, options: LevelsOptions = {}): HeldResult {
+export function heldResult(plan: HeldPlan, rides: LevelRide[], args: LevelsArgs, io: Pick<CommandIo, 'write'>, options: Pick<LevelsOptions, 'buildCommit' | 'rules'> = {}): HeldResult {
   const text = printHeld({ rides, plan, args, buildCommit: options.buildCommit ?? '', rules: options.rules ?? '' });
   if (args.out !== null) io.write(args.out, text);
   return { text, rides, states: stateLines(rides), pass: rides.length > 0 && rides.every(heldWell) };

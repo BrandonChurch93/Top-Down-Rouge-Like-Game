@@ -4,14 +4,19 @@
 import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
 import { asWorldItem } from './kinds';
 import type { DrawItem } from './kinds';
+import { layItem } from './table';
+import type { PictureSink } from './table';
 
 /**
  * The share of a unit shape's scale that lies over its middle: a box is one wide and one tall, so half of
  * it; every other unit shape is of radius 1 (src/contracts/world.ts, WorldShape), so the whole of it.
  */
 function over(shape: WorldShape): number {
-  return shape === 'box' ? 0.5 : 1;
+  return shape === 'box' || DIGIT.test(shape) ? 0.5 : 1;
 }
+
+/** A stand-in's digit is a box one tall about its middle (shapes.ts, "A digit in a box 1 tall"). */
+const DIGIT = /^d[0-9]$/;
 
 class Top implements WorldSink {
   top = 0;
@@ -34,6 +39,39 @@ class Top implements WorldSink {
 }
 
 const sink = new Top();
+
+/** The same sink with the screen's two words a figure is sized by (table.ts, PartSink.pointL and numbersPt). */
+class FigureTop extends Top implements PictureSink {
+  pointL = 0;
+  numbersPt?: { readonly big: number; readonly plain: number };
+}
+
+const figure = new FigureTop();
+
+/**
+ * How far over its own place the highest part of a damage figure reaches as it is LAID at this moment of its
+ * rise, in L: by the painter registered for the row `number`, else by the stand-in (table.ts, layItem), sized
+ * as the picture sizes it (`pointL`: one point of the screen in L, 0 for no screen; `numbersPt`: the app's two
+ * sizes, null where it handed none). No sum of a painter is copied: the figure is laid into a sink that keeps
+ * no part. The item is left as it was handed.
+ */
+export function figureTopOver(it: DrawItem, pointL: number, numbersPt: { readonly big: number; readonly plain: number } | null): number {
+  const x = it.x;
+  const y = it.y;
+  it.x = 0;
+  it.y = 0;
+  figure.top = 0;
+  figure.pointL = pointL;
+  if (numbersPt) figure.numbersPt = numbersPt;
+  else delete figure.numbersPt;
+  try {
+    layItem(it, figure);
+  } finally {
+    it.x = x;
+    it.y = y;
+  }
+  return figure.top;
+}
 
 /**
  * How far over the item's place the highest part reaches that `painter` lays for it, in L; 0 where it lays

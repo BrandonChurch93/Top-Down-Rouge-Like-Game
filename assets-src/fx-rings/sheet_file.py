@@ -28,12 +28,14 @@ def _bands(im):
     return np.flatnonzero((a == a[0, 0]).all(axis=(1, 2)))
 
 
-def parts_of(im):
-    """The sheet as the fewest JPEG files that each hold the line: [(bytes, width, height)]."""
+def parts_of(im, ends=None):
+    """The sheet as the fewest JPEG files that each hold the line: [(bytes, width, height)]. `ends`: the heights at
+    which a row of the sheet ends (its words AND its stills); where they are given the sheet is parted at a row's end
+    alone (the lead, Dec 4, 2026, 5:25 PM MT: "cut a sheet at a row's end"), never between a row's words and its stills."""
     whole = _jpeg(im)
     if len(whole) <= MOST:
         return [(whole, im.width, im.height)]
-    free = _bands(im)
+    free = np.asarray(sorted(e for e in ends if 0 < e < im.height), dtype=int) if ends else _bands(im)
     for n in range(2, 40):
         cuts = [0]
         for i in range(1, n):
@@ -49,9 +51,10 @@ def parts_of(im):
     raise SystemExit('the sheet cannot be parted under the line')
 
 
-def write_sheet(im, folder, stem):
-    """Writes the sheet under `folder`, removes every older file of the same stem, and returns the names written."""
-    made = parts_of(im)
+def write_sheet(im, folder, stem, ends=None):
+    """Writes the sheet under `folder`, removes every older file of the same stem, and returns the names written.
+    `ends`: the rows' ends, for `parts_of`."""
+    made = parts_of(im, ends)
     names = [f'{stem}{f" part {i + 1} of {len(made)}" if len(made) > 1 else ""} - {w}x{h}.jpg' for i, (_, w, h) in enumerate(made)]
     for old in os.listdir(folder):
         if old.startswith(stem) and old not in names:

@@ -10,7 +10,7 @@ import { atan2, cos, hypot, sin } from '../../../core/math';
 import { proseNumber, settingNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { shapeBox } from '../../contract/index';
-import type { AnyShape, BoxShape, DamageClass, Enemy, HazardClip, Shape, State, Vec } from '../../contract/index';
+import type { AnyShape, BoxShape, DamageClass, Enemy, HazardClip, NeutralMarkKind, Shape, State, Vec } from '../../contract/index';
 import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
 
@@ -61,8 +61,8 @@ export interface Line { x: number; y: number; ux: number; uy: number; len: numbe
  * `line`: the lane of a rush, a lash or a strip as its card words it, kept so that ./play.ts can lay a strip no
  * farther than its first wall and can print the card's rectangle (`rect`) beside the shape that hurts. A shot
  * has none: its line is the ground its disk sweeps.
- * `shape` is an AnyShape so that a lane may be handed on as the contract's box the day the STAND-IN ends
- * (`lane` below); today every maker of this file gives a Shape.
+ * `shape` is an AnyShape: a lane, a lash and a strip are handed on as the contract's box (`lane` below; row
+ * O785), every other mark as a Shape.
  */
 export interface Laid { shape: AnyShape; motion: Motion; line?: Line }
 
@@ -99,6 +99,13 @@ export interface Mark {
    * second shape.
    */
   clip?: HazardClip;
+  /**
+   * The look of a mark that never hurts (`cls` null), a word of the contract's neutral families (R71,
+   * ../../contract/types.ts, NEUTRAL_MARK_KINDS: "the maker of a hazard with an effect writes `mark` with one
+   * of these words and the shape that is drawn"): ../play `lay` prints it as Hazard.mark beside the effect
+   * 'none'. Absent: the mark is laid with no word and is drawn "plain in the neutral family", as before.
+   */
+  neutral?: NeutralMarkKind;
   make(l: Lock): Laid;
 }
 
@@ -445,42 +452,38 @@ function unit(x: number, y: number, fx: number, fy: number): Vec {
 }
 
 /**
- * The shapes. A lane, a strip and a lash are capsules SET IN by half their width at both ends (a shot's line
- * is not a lane and is not set in: `flight`):
- * the round ends lie inside the card's length, so the shape reaches nothing behind its origin and nothing past
- * its length (the lead's pick of Dec 3, 2026, 6:22 AM MT, until the manager rules, as the module's own lanes,
- * ../charger.ts, ../crow.ts, ../splitter.ts; the cards' words: l.111, l.442 "hurtbox clipped inside lane",
- * l.521 "strictly inside the four bars", l.86, l.440 "anchored at his boots").
- * STAND-IN (the manager's BUILD-36 of Dec 3, 2026, 4:54 PM MT, "a lane hurts, is checked for a way out and is
- * painted as its card's rectangle, square at its two ends"; the lead's order of 5:27 PM MT, point 1: "UNTIL I
- * MAIL THAT THE TABLE READS RIGHT FOR EVERY READER, NO HAZARD THAT HURTS IS LAID AS A BOX ON MAIN ... what
- * hurts, what is told and what the way-out asks is a capsule as wide as the lane, drawn in at both ends so it
- * reaches past neither end of the card (the four corners short) ...; the card's rectangle is carried in the
- * hazard's mark as a box for the paint"): `lane` is that capsule and `rect` that rectangle. A round corner
- * cuts the lane short there and never reaches past it, so the paint shows no less than what hurts. To end the
- * stand-in: `lane` gives `rect`'s box (and a head's part of it), and nothing else of this folder changes
- * (./play.ts knows a lane by `long`, a capsule or a box). To undo: `lane`.
- * `from` and `to` take the part of the lane between two distances, for a head that moves along it: its front
- * edge is at `to`, and it is never less deep than it is wide, since a round head cannot be.
- * PICK (no card words a lane shorter than it is wide; one cut by a wall may be): such a lane is a round as
- * wide as it is long, between the origin and its end. To undo: the first line of `lane`.
+ * The shapes. A lane, a strip and a lash are their card's rectangle, the contract's box, square at its two
+ * ends: from the origin to the card's length, the card's width across (the manager's BUILD-36 of Dec 3, 2026,
+ * 4:54 PM MT, "a lane hurts, is checked for a way out and is painted as its card's rectangle, square at its
+ * two ends"; the cards' words: l.111, l.442 "hurtbox clipped inside lane", l.521 "strictly inside the four
+ * bars", l.86, l.440 "anchored at his boots"). The shape reaches nothing behind its origin and nothing past its
+ * length, and its four corners are in it. A shot's line is no lane: `flight`, round at its ends.
+ * THE STAND-IN HAS ENDED (the lead's order of Dec 4, 2026, 9:30 PM MT, row O785: "the boxes in the stand-ins
+ * place, as BUILD-36 rules (the box readers table reads right ...)"). Until then what hurt, what was told and
+ * what the way out asked was a capsule as wide as the lane, drawn in at both ends, the four corners short (the
+ * lead's order of Dec 3, 2026, 5:27 PM MT, point 1). `lane` is now the box that `rect` prints, and a head's
+ * part of it. To undo: `lane` (the capsule is in the history of this file, at 06c51521).
+ * `from` and `to` take the part of the lane between two distances, for a head that moves along it: its back
+ * edge is at `from` and its front edge at `to`, both kept inside the lane. A head is as deep as the two say:
+ * a box may be less deep than it is wide, as a round head could not.
+ * A lane of no length (a wall at its origin) is the contract's box of no length: its middle point.
  */
-export function lane(x: number, y: number, ux: number, uy: number, len: number, wide: number, from = 0, to = len): Shape {
-  const r = Math.max(0, Math.min(wide, len) / 2);
-  const inside = (d: number): number => Math.min(Math.max(d, r), Math.max(r, len - r));
-  const b = inside(to - r);
-  const a = Math.min(inside(from + r), b);
-  return { kind: 'capsule', x0: x + ux * a, y0: y + uy * a, x1: x + ux * b, y1: y + uy * b, r };
+export function lane(x: number, y: number, ux: number, uy: number, len: number, wide: number, from = 0, to = len): BoxShape {
+  const inside = (d: number): number => Math.min(Math.max(d, 0), Math.max(0, len));
+  const b = inside(to);
+  const a = Math.min(inside(from), b);
+  return shapeBox(x + ux * a, y + uy * a, x + ux * b, y + uy * b, wide / 2);
 }
 /**
  * A lane as its card draws it: the rectangle from its origin to its length, its width across, square at its two
- * ends, as the contract's box (BUILD-36). Printed in `Hazard.mark` beside the STAND-IN that hurts (`lane`).
+ * ends, as the contract's box (BUILD-36). Printed in `Hazard.mark`; the shape that hurts is the same box
+ * (`lane`), and a head's part of it while a head moves.
  * A lane of no length (a wall at its origin) is the contract's box of no length: its middle point.
  */
 export function rect(l: Line): BoxShape {
   return shapeBox(l.x, l.y, l.x + l.ux * l.len, l.y + l.uy * l.len, l.wide / 2);
 }
-/** A lane with a head that moves along it (a rush, a lash): the stand-in that is told, and the card's lane. */
+/** A lane with a head that moves along it (a rush, a lash): the rectangle that is told, and the card's lane. */
 function run(x: number, y: number, ux: number, uy: number, len: number, wide: number): Pick<Laid, 'shape' | 'line'> {
   return { shape: lane(x, y, ux, uy, len, wide), line: { x, y, ux, uy, len, wide } };
 }
@@ -518,6 +521,7 @@ interface MarkInit {
   ends?: number;
   asks?: boolean;
   clip?: HazardClip;
+  neutral?: NeutralMarkKind;
   make(l: Lock): Laid;
 }
 /** The one word of the walls' clip (the contract's HAZARD_CLIPS). */
@@ -525,7 +529,7 @@ const WALLS: HazardClip = 'walls';
 /** A mark's time of harm that is its impact alone: the hazard is live for the one step it lands on (../play `lay`). */
 const IMPACT = 0;
 function mark(m: MarkInit): Mark {
-  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, ends: m.ends ?? 0, ...(m.asks ? { asks: true } : {}), ...(m.clip ? { clip: m.clip } : {}), make: m.make };
+  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, ends: m.ends ?? 0, ...(m.asks ? { asks: true } : {}), ...(m.clip ? { clip: m.clip } : {}), ...(m.neutral ? { neutral: m.neutral } : {}), make: m.make };
 }
 
 /**
@@ -654,14 +658,18 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     };
   };
 
-  /** A rally: a neutral ring for the tell, the link at the strike's first tick. */
-  const rallyCard = (h: string, line: number, who: Whom, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[], zone = false, refreshKey = '', pushCap: number | null = null): void => {
+  /**
+   * A rally: a neutral ring for the tell, the link at the strike's first tick. `look`: the contract's word for
+   * the ring's printed footprint (`Mark.neutral`), where the card's ring is one of the plan's neutral looks;
+   * null: no word, the ring is drawn plain in the neutral family as before.
+   */
+  const rallyCard = (h: string, line: number, who: Whom, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[], zone = false, refreshKey = '', pushCap: number | null = null, look: NeutralMarkKind | null = null): void => {
     const n = (k: string): number => eliteNumber(h, k);
     add({
       heading: h, line, form: 'rally', forms, waits, stays: zone ? ticks(seconds) : 0,
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, ...(look ? { neutral: look } : {}), make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       rally: { who, reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly, refresh: refreshKey ? ticks(n(refreshKey)) : 0, pushCap },
       when: (look) => (look.regulars(n('range_L'), who).length > 0 && (other < 0 || look.cool(other)) ? look.lock() : null),
@@ -695,8 +703,13 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   // 1. Ironclad Captain (l.32). Both cards are read by name from the view.
   {
     const h = 'Shield-Wall Rally, Ironclad Captain';
+    // The ring of its tell is the plan's neutral aura: "No red danger mark. Broken warm bone-gold circle,
+    // radius 3.00 L" (l.43), "broken bone-gold aura ring locks at 3.00 L" (l.44), "Bone-gold aura 3.00 L, 0.90 s,
+    // buff" (l.568), and its base's "None; broken neutral aura" (ENEMIES-behaviours.md l.784, l.785). The
+    // contract's word for it is 'aura' (R71, NEUTRAL_MARK_KINDS: "ENEMIES-elites.md l.568, the Captain's rally
+    // aura"); the lead's order of Dec 5, 2026, 4:20 AM MT.
     rallyCard(h, 40, WALKERS, proseNumber('CaptainRallyTargets'), eliteNumber(h, 'CaptainRallyDuration_s'), false, -1, 'rally',
-      ['the link on the bodies it reaches (l.45): host.link, the module keeps it and the push cap it is handed'], false, '', proseNumber('CaptainBraceKnockback'));
+      ['the link on the bodies it reaches (l.45): host.link, the module keeps it and the push cap it is handed'], false, '', proseNumber('CaptainBraceKnockback'), 'aura');
     // "Level 6 veteran trim adds Backhand Follow-Through: if the rider remains inside 1.90 L at the end of S4 and
     // a safe route holds, Captain skips straight to a fresh 0.80 s tell ..., then sweeps a narrower 1.90 L,
     // 70-degree Cone (Hit once, 0.14 s, 4 Strike keys) before entering an extended 0.90 s unguarded Recovery" (l.60).

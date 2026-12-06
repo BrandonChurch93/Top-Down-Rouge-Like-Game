@@ -16,7 +16,8 @@ judged on the one sheet".
 
 The sheet has three columns, left to right: the picture AS BUILT; THE CURE, the pale line less its maker;
 the pale line WHOLE, as if nobody had made the mark (the earlier sheet's line, to hold the cut against).
-No letter and no number is drawn on a picture. The rows, a pair each: the cut about the mark at the page's
+No letter and no number is drawn on a picture: the three columns' names stand in a band on top and each of the
+four rows' names in a band above it (the lead's word of Dec 4, 2026, 6:52 PM MT). The rows, a pair each: the cut about the mark at the page's
 own size (100%); under it the maker's box with CLOSE_ABOUT px about it, each pixel CLOSE_BIG across.
   dense   the smallest mark under the densest pack: its strike under the free pack, its strike under the
           held pack (the ice).
@@ -213,20 +214,24 @@ def main(argv):
     out = sheet.arg("--out", argv)
     land = sheet.arg("--land", argv, "LA1")
     rows = []
+    said = []
+    under = f"; under it the maker's box at {CLOSE_BIG * 100} percent (the dev page's stand-in lays the game's own painter)"
     if "--dense" in argv:
         directory = sheet.arg("--dense", argv)
         for marks, pack in (("live", "free"), ("live", "held")):
             five = [sheet.load(os.path.join(directory, f"{land}-{window}-{marks}-{pack}{s}.png")) for s in SHOWS]
             rows += case(f"dense {land} {window} {marks} {pack}", five)
+            said += [f"the densest pack, {'free' if pack == 'free' else 'held under ice'}, the strike, at 100 percent{under}", None]
     if "--rides" in argv:
         directory = sheet.arg("--rides", argv)
         for phase, step in (("strike", sheet.arg("--strike", argv)), ("tell", sheet.arg("--tell", argv))):
             names = [f"marks-s{step}-{window}-painted.png"] + [f"marks-s{step}-{window}{s}.png" for s in ("-rim-pale", "-rim-pale-nomaker", "-rim-pale-box", "-rim-pale-bare")]
             five = [sheet.load(os.path.join(directory, n)) for n in names]
             rows += case(f"ride {window} after {step} steps ({phase})", five)
+            said += [f"the ride's worst {phase} tick (step {step}), at 100 percent{under}", None]
     if not rows:
         fault("--dense or --rides is asked")
-    sheet.lay_sheet(rows, out)
+    sheet.lay_sheet(rows, out, COLUMNS, said)
 
 
 if __name__ == "__main__":

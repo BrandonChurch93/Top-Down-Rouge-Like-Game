@@ -1,0 +1,240 @@
+{
+ "strength": 0,
+ "rows": [
+  {
+   "key": "move-1",
+   "window": "the wide window",
+   "place": "the palest place",
+   "pxPerL": 80,
+   "factor": 0.1382716049382716,
+   "quarrelRedPx": {
+    "no edge": 8,
+    "the dark edge as it was": 3,
+    "the dark edge as baked": 5
+   },
+   "pxTheTwoDiffer": 13,
+   "theyDifferIn": [
+    80,
+    39,
+    86,
+    43
+   ],
+   "theQuarrelsBoxOnTheCell": [
+    79,
+    38,
+    87,
+    45
+   ],
+   "pxOffTheFloor": {
+    "asItWas": 1810,
+    "asBaked": 1810
+   }
+  },
+  {
+   "key": "move-1",
+   "window": "the wide window",
+   "place": "the darkest place",
+   "pxPerL": 80,
+   "factor": 0.1382716049382716,
+   "quarrelRedPx": {
+    "no edge": 8,
+    "the dark edge as it was": 3,
+    "the dark edge as baked": 5
+   },
+   "pxTheTwoDiffer": 13,
+   "theyDifferIn": [
+    80,
+    39,
+    86,
+    43
+   ],
+   "theQuarrelsBoxOnTheCell": [
+    79,
+    38,
+    87,
+    45
+   ],
+   "pxOffTheFloor": {
+    "asItWas": 1806,
+    "asBaked": 1806
+   }
+  },
+  {
+   "key": "move-1",
+   "window": "the iPad",
+   "place": "the palest place",
+   "pxPerL": 98.53444594169613,
+   "factor": 0.17030644977577108,
+   "quarrelRedPx": {
+    "no edge": 14,
+    "the dark edge as it was": 8,
+    "the dark edge as baked": 10
+   },
+   "pxTheTwoDiffer": 18,
+   "theyDifferIn": [
+    99,
+    49,
+    106,
+    53
+   ],
+   "theQuarrelsBoxOnTheCell": [
+    98,
+    47,
+    108,
+    55
+   ],
+   "pxOffTheFloor": {
+    "asItWas": 2721,
+    "asBaked": 2721
+   }
+  },
+  {
+   "key": "move-1",
+   "window": "the iPad",
+   "place": "the darkest place",
+   "pxPerL": 98.53444594169613,
+   "factor": 0.17030644977577108,
+   "quarrelRedPx": {
+    "no edge": 14,
+    "the dark edge as it was": 8,
+    "the dark edge as baked": 10
+   },
+   "pxTheTwoDiffer": 18,
+   "theyDifferIn": [
+    99,
+    49,
+    106,
+    53
+   ],
+   "theQuarrelsBoxOnTheCell": [
+    98,
+    47,
+    108,
+    55
+   ],
+   "pxOffTheFloor": {
+    "asItWas": 2713,
+    "asBaked": 2713
+   }
+  },
+  {
+   "key": "windup-3",
+   "window": "the wide window",
+   "place": "the palest place",
+   "pxPerL": 80,
+   "factor": 0.1382716049382716,
+   "quarrelRedPx": {
+    "no edge": 7,
+    "the dark edge as it was": 5,
+    "the dark edge as baked": 5
+   },
+   "pxTheTwoDiffer": 11,
+   "theyDifferIn": [
+    77,
+    53,
+    81,
+    56
+   ],
+   "theQuarrelsBoxOnTheCell": [
+    76,
+    51,
+    83,
+    58
+   ],
+   "pxOffTheFloor": {
+    "asItWas": 1278,
+    "asBaked": 1278
+   }
+  },
+  {
+   "key": "windup-3",
+   "window": "the wide window",
+   "place": "the darkest place",
+   "pxPerL": 80,
+   "factor": 0.1382716049382716,
+   "quarrelRedPx": {
+    "no edge": 6,
+    "the dark edge as it was": 5,
+    "the dark edge as baked": 5
+   },
+   "pxTheTwoDiffer": 11,
+   "theyDifferIn": [
+    77,
+    53,
+    81,
+    56
+   ],
+   "theQuarrelsBoxOnTheCell": [
+    76,
+    51,
+    83,
+    58
+   ],
+   "pxOffTheFloor": {
+    "asItWas": 1276,
+    "asBaked": 1276
+   }
+  },
+  {
+   "key": "windup-3",
+   "window": "the iPad",
+   "place": "the palest place",
+   "pxPerL": 98.53444594169613,
+   "factor": 0.17030644977577108,
+   "quarrelRedPx": {
+    "no edge": 12,
+    "the dark edge as it was": 6,
+    "the dark edge as baked": 9
+   },
+   "pxTheTwoDiffer": 15,
+   "theyDifferIn": [
+    95,
+    66,
+    101,
+    70
+   ],
+   "theQuarrelsBoxOnTheCell": [
+    94,
+    64,
+    103,
+    72
+   ],
+   "pxOffTheFloor": {
+    "asItWas": 1924,
+    "asBaked": 1924
+   }
+  },
+  {
+   "key": "windup-3",
+   "window": "the iPad",
+   "place": "the darkest place",
+   "pxPerL": 98.53444594169613,
+   "factor": 0.17030644977577108,
+   "quarrelRedPx": {
+    "no edge": 12,
+    "the dark edge as it was": 6,
+    "the dark edge as baked": 9
+   },
+   "pxTheTwoDiffer": 15,
+   "theyDifferIn": [
+    95,
+    66,
+    101,
+    70
+   ],
+   "theQuarrelsBoxOnTheCell": [
+    94,
+    64,
+    103,
+    72
+   ],
+   "pxOffTheFloor": {
+    "asItWas": 1919,
+    "asBaked": 1919
+   }
+  }
+ ],
+ "sheet": "Dusk Knight - The Brigand Crossbowman on main e72159e3, the quarrel's red point with no edge beside the dark edge as it was and as baked with no inner strip on its crimson, wide window and iPad - 1548x2984.jpg",
+ "bytes": 1354880,
+ "quality": 92
+}

@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ASKED, BASE, CHANNELS, HOLDS, HOLD_FIELD, KEPT, LEDGER, MENUS, OVER, PACK_FILE, PAGE_RECORD, PAGE_STATES, RUN, SHIPS, groupOf, holdsOf, landCodes, ledgerText, measure, pageRow, pictureSize, planLine, sum } from '../../src/app/doorways/picture-memory.mjs';
+import { ASKED, BASE, CHANNELS, HOLDS, HOLD_FIELD, KEPT, LEDGER, MENUS, OVER, PACK_FILE, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, RUN, SHIPS, TRIPWIRE, groupOf, holdsOf, landCodes, ledgerText, mb, measure, pageRecordText, pageRow, pictureSize, planLine, playedJudged, playedRow, sum } from '../../src/app/doorways/picture-memory.mjs';
 
 const root = resolve(__dirname, '..', '..');
 const plan = planLine();
@@ -252,6 +252,86 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     // A tree made for a test reads no record of the real tree.
     const dir = shipped({ 'ui/kit/bar.png': [4, 4] }, {});
     try { expect(measure({ dir, plan, codes }).page).toBeNull(); } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, READ_MS);
+
+  // RULED (the lead's mail of Dec 4, 2026, 8:33 PM MT): "the played check rides the heavy moments (a level up,
+  // a chest, Pause and Settings, Defeat) in each of the four windows and writes what stands BESIDE THE LAND at
+  // its highest count into the ledger as a measured row, as the row of the page is, judged against 290 MB on
+  // the iPad; the sum stays the ceiling and nothing is taken out of it by hand."
+  it('M12.8: the played row stands in the tree\'s ledger: what a ride held beside its land in its heavy moments, each judged window measured, the canvas named as not counted, the tripwire\'s window with the heaviest land under the tripwire', () => {
+    const m = measure();
+    expect(m.played, `${PAGE_RECORD} holds the row \`${PLAYED}\` (node tests/doorways/picture-memory-check.mjs --write makes it)`).not.toBeNull();
+    const judged = playedJudged(m);
+    expect(judged.faults).toEqual([]);
+    const windows = Object.keys(m.page!.windows);
+    expect(Object.keys(m.played!.windows), 'every window the page\'s row was measured in').toEqual(windows);
+    expect(windows).toContain(TRIPWIRE.window);
+    expect(judged.bytes!).toBeLessThan(judged.tripBytes);
+    const text = readFileSync(resolve(root, LEDGER), 'utf8');
+    const lines = text.split('\n').filter((l) => l.startsWith(`# ${PLAYED}\t`));
+    expect(lines.length, 'the row and its judging').toBe(2);
+    expect(lines[0]).toContain('NOT COUNTED: the canvas\'s own buffers');
+    for (const name of windows) expect(lines[0], name).toContain(`${name} ${m.played!.windows[name]!.canvas.width} by ${m.played!.windows[name]!.canvas.height} px`);
+    expect(lines[1]).toContain(`of the tripwire of ${TRIPWIRE.mb} MB`);
+  }, READ_MS);
+
+  it('M12.8: the played row moves no sum and no peak; it is judged of its own, the tripwire\'s window with the heaviest land, and red at the tripwire', () => {
+    const [first, second] = codes as [string, string];
+    const row = (group: string, file: string, bytes: number, hold: string | null = null) => ({ group, file, width: 1, height: 1, bytes, hold });
+    const rows = [row(BASE, 'kit.png', 10, RUN), row(first, 'a.png', 30), row(second, 'b.png', 50)];
+    const bare = sum(rows, plan, codes);
+    const canvas = { width: 4, height: 2 };
+    const made = (beside: number) => playedRow({ [PLAYED]: { [TRIPWIRE.window]: { [PLAYED_STATE]: beside, at: 'defeat/defeat_standard', canvas }, narrow: { [PLAYED_STATE]: beside + 5, at: 'chest/chest_lands', canvas } } })!;
+    const played = made(7);
+    expect(played.heaviest).toEqual({ window: 'narrow', bytes: 12, at: 'chest/chest_lands' });
+    const m = { ...bare, played };
+    // Judged: the tripwire's window, with the heaviest land (the second, not the first).
+    const judged = playedJudged(m, codes);
+    expect(judged.faults).toEqual([]);
+    expect(judged.land!.group).toBe(second);
+    expect(judged.bytes).toBe(7 + 50);
+    // The ledger's text: the row with every window and the canvas named as not counted, and the judging; the sums and the peak as they were.
+    const text = ledgerText(m);
+    expect(text).toContain(`# ${PLAYED}\t`);
+    expect(text).toContain(`${TRIPWIRE.window} 0.0 MB at defeat/defeat_standard, narrow 0.0 MB at chest/chest_lands`);
+    expect(text).toContain(`NOT COUNTED: the canvas's own buffers, the browser's (${TRIPWIRE.window} 4 by 2 px, ${mb(4 * 2 * pixel)} MB a buffer`);
+    expect(text).toContain(`\tof the tripwire of ${TRIPWIRE.mb} MB`);
+    expect(text.split('\n').filter((l) => !l.startsWith(`# ${PLAYED}\t`)).join('\n'), 'nothing else of the ledger moves').toBe(ledgerText(bare));
+    expect(ledgerText(bare), 'no row, no line of it').not.toContain(`# ${PLAYED}\t`);
+    // The red controls: no row; a row without the tripwire's window; the two at the tripwire (a byte under holds).
+    expect(playedJudged({ ...bare, played: null }, codes).faults.length).toBe(1);
+    expect(playedJudged({ ...bare, played: null }, codes).faults[0]).toContain(`holds no row \`${PLAYED}\``);
+    const other = playedRow({ [PLAYED]: { narrow: { [PLAYED_STATE]: 1, at: 'pause/pause_build', canvas } } })!;
+    expect(playedJudged({ ...bare, played: other }, codes).faults[0]).toContain(`names no window ${TRIPWIRE.window}`);
+    const room = judged.tripBytes - 50;
+    expect(playedJudged({ ...bare, played: made(room - 1) }, codes).faults).toEqual([]);
+    const at = playedJudged({ ...bare, played: made(room) }, codes);
+    expect(at.faults.length).toBe(1);
+    expect(at.faults[0]).toContain(`at or over the tripwire of ${TRIPWIRE.mb} MB`);
+    // A record without the row reads as none; a row that names no window, or a window without its bytes, its moment or its canvas, is refused aloud.
+    expect(playedRow({ windows: {} })).toBeNull();
+    expect(() => playedRow({ [PLAYED]: {} })).toThrow('window');
+    expect(() => playedRow({ [PLAYED]: { narrow: { at: 'a/b', canvas } } })).toThrow(PLAYED_STATE);
+    expect(() => playedRow({ [PLAYED]: { narrow: { [PLAYED_STATE]: 1, canvas } } })).toThrow('moment');
+    expect(() => playedRow({ [PLAYED]: { narrow: { [PLAYED_STATE]: 1, at: 'a/b' } } })).toThrow('canvas');
+    // The record's text carries the row beside the page's and reads back the same; without it the text is the page's alone.
+    const page = { narrow: { shown: 3, ride: 2 } };
+    const record = JSON.parse(pageRecordText(page, { narrow: { [PLAYED_STATE]: 9, at: 'a/b', canvas } }));
+    expect(playedRow(record)!.windows.narrow).toEqual({ [PLAYED_STATE]: 9, at: 'a/b', canvas });
+    expect(pageRow(record).windows.narrow).toEqual({ shown: 3, ride: 2 });
+    expect(record[`${PLAYED}_what`]).toContain('NOT in the count');
+    expect(Object.keys(JSON.parse(pageRecordText(page)))).toEqual(['what', 'windows']);
+    // A tree made for a test reads no record of the real tree.
+    const dir = shipped({ 'ui/kit/bar.png': [4, 4] }, {});
+    try { expect(measure({ dir, plan, codes }).played).toBeNull(); } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, READ_MS);
+
+  // RULED (the lead's mail of Dec 4, 2026, 7:14 PM MT, QUESTION 2): "the row's line judges in tenths of a MB".
+  it('the grain the page\'s row is judged by is the last digit the ledger prints: a tenth of its MB, a whole number of bytes', () => {
+    expect(Number.isInteger(PAGE_GRAIN_BYTES)).toBe(true);
+    expect(mb(0)).toBe('0.0');
+    expect(mb(PAGE_GRAIN_BYTES)).toBe('0.1');
+    expect(mb(PAGE_GRAIN_BYTES * 10)).toBe('1.0');
   }, READ_MS);
 
   it('M12.8, the red control: a picture marked menus and counted beside a land goes red, and so does every hold that is no hold', () => {

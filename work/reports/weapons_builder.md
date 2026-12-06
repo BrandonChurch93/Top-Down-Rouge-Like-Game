@@ -2,6 +2,278 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T48: the wall's own bed of the Steel Pulse, the pure forms of the recipes, the Charge's armed shape (Dec 5, 2026)
+
+Written at 11:23 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. The orders: the lead's mails of 6:50 AM (the Charge), 8:11 AM and 8:44 AM (the bed), 9:46 AM and 9:54 AM MT (the pure forms; the landing). THE ONE SHA: 3f61f36f55bfa9f80b63912620c45ae068913e35 on agent/weapons. It holds main 1fe21cdc332245c9fd7e1812825e96689e230025 (T47 landed) by a merge (a9724548), and by two more merges the bed (cb95f9d11b242758aeeefde1b888d03ab1ee1f83, its red first be472dfa88dfab669de2332245fdd682e823635c) and the pure child (ef8ca186dbd75953e1788e1221e783443635f272); the Charge is 3bec868c (red first) and 976ea981 (the mend) of this branch. Every merge commit carries the trailer. No rebase, no force.
+
+- WHAT DIFFERS FROM MAIN (MEASURED, `git diff --name-only origin/main HEAD`): src/sim/weapons/recipes.ts, src/sim/weapons/unbroken_charge.ts, tests/sim/weapons/charge_armed.test.ts, tests/sim/weapons/recipes_pure.test.ts, tests/sim/weapons/steel_pulse_loop.test.ts, this report. Nothing else.
+- THE WHOLE RUN, MEASURED on 3f61f36f, ALONE (nothing beside it on my machine: no test, no build, no git; only the wait's own polls of the end file and three reads of the clock and the log's tail): `npm test`, exit 0, 1,288 of 1,288 files, 21,189 passed, 0 failed, 6 expected fail, 91 skipped, 16 todo, 10:16:30 to 11:21:25 MT (vitest's duration 3,878.09 s); `npm run build`, exit 0, 11:21:25 to 11:21:49 MT. tsc is the run's second step: 0. No ENOSPC in the log (0 lines). Free disk: 6.0 GB before and after (one scratch tree of T47 removed before the run).
+  - In that run: steel_pulse_loop.test.ts 11 of 11 in 743.0 s against its limit of 900 s; charge_armed.test.ts 9 of 9; recipes_pure.test.ts 110 of 110.
+
+### 1. The wall's own bed (cb95f9d1; red first be472dfa; tests/sim/weapons/steel_pulse_loop.test.ts alone)
+
+- THE FAULT IT CURES: the wall's witness of R114 stood on ONE body of one ride (16 pushed in the ring, 1 stopped at its wall).
+- THE BED: `RingHand`, a rider of the test: the bed's own rider until a boss's ring locks, then steered outward on his own bearing from the ring's centre at full tilt, so he stands pressed on the wall. Only the input is the test's: the real loop, the real ring, the real births, every rule the game's. The level is the last level of the first ride's land (`theHandsLevel()`, read from the data), one ride for each of `BED_SEEDS`. Three tests; the wall is asked of the rides together.
+- RED FIRST, MEASURED (be472dfa: the hand a pulse's reach inside the wall, the ruling's first words): 1 red of 3; LA2.10, seed 20261202: 26 pushed in the ring, 0 at the wall; seed 20261203: 22, 0.
+- THE MEND, MEASURED: the file alone on cb95f9d1's tree, 11 of 11, 09:43:35 to 09:55:35 MT, 717.9 s, tsc 0; and in the whole run above. The hand's rides: seed 20261202: 50 in the ring, 8 stopped at the wall (8 bodies, 4 of them moved by a part of their push); seed 20261203: 184, 70 (62 bodies, every one moved). 0 capsules whose end is not the body's place.
+- PICK (in the file; no line of the plan names a place): PRESSED ON THE WALL, not a pulse's reach inside it. Why: a pulse goes off where the knight is hurt, it pushes the bodies about him, and the push (0.375 to 0.75 L asked on these rides) is shorter than the reach (2.43 L), so a body pushed from a reach inside does not come to the wall. Ruled YES by the lead at 10:01 AM MT. To undo: the stand of be472dfa.
+- THIN, said: it is still a ride's fact and no made case (the made clause of the wall is mutation.test.ts's). STATED, probes of mine not kept: of five pressed rides tried, three showed a body at the wall (LA2.10 on both seeds, LA7.10: 10) and two showed none (LA1.10, LA3.10); other hands (herding, standing by a birth place, toward the nearest body) showed 0 to 2.
+- The second describe's first test now asks of the kiter's ride what that ride is for: bodies pushed in the locked ring, and a body in the air; its wall count is printed, not asked (the wall's asking moved to the bed above, where it stands on 78 shoves). This is my own test; the asking of the wall is not dropped, it stands on more.
+
+### 2. The pure forms of the recipes (ef8ca186, ONE child of 1fe21cdc; src/sim/weapons/recipes.ts and the new tests/sim/weapons/recipes_pure.test.ts)
+
+- FOR WHOM: the cards' builder's read-only door (the lead's ask of 9:46 AM MT).
+- THE FORMS, exported from recipes.ts: `readyIn(build): Recipe[]`; `mutationAfter(build): { build, events }`; `recipeAfter(build, now, recipe): { build, events }` (`BuildAfter`). Each works on its own `structuredClone` of the build: the build given is not written. `events` are `SimEventBody` in order, with no tick (ctx.emit stamps it). `recipeAfter` refuses a recipe that is not ready in applyRecipe's words. As applyRecipe, it does not raise the stages: `mutationAfter` of its build does.
+- TWO THINGS BEYOND THE BUILD (said to the lead before building, ruled YES at 10:01 AM MT): a fusion's `since` is the tick, so the tick goes in (`now`); `stats.firstEvolutionTick` is the state's and stays with the emitting form.
+- NOTHING OF A RIDE MOVES: the emitting forms (`readyRecipes`, `updateMutation`, `applyRecipe`) are made of the same two cores (`reachStages`, `makeRecipe`), which write the state's own build in place (no slot of a ride is a new object) and return the events, emitted in the same order. ctx.emit reads nothing of the build (STATED, src/sim/contract/ctx.ts l.45), so writing the build whole before the emits changes nothing.
+- RED FIRST, MEASURED at 09:59:40 MT: the test on the parent's recipes.ts, 110 red of 110. It is a red of absence (`mutationAfter is not a function`, `readyIn ...`, `recipeAfter ...`): the forms were not there. It is ONE commit, as asked, so the red is no commit of its own.
+- GREEN, MEASURED: 110 of 110 with the forms; with recipes.test.ts, tests/no-clock.test.ts and tests/engine-math.test.ts 159 of 159; tsc exit 0; and in the whole run above.
+- WHAT THE TEST HOLDS (the made cases of recipes.test.ts): every weapon of the pool at the first rank, the rank of the second stage and evolved, and every fusion carried: mutationAfter and updateMutation give the same build and the same events; a stage that stands is told by neither. Every weapon evolved and every fusion fused: recipeAfter and applyRecipe give the same build and the same events, readyIn and readyRecipes the same list before and after; the fusion's slot is stamped with the tick given. The build handed to a pure form is FROZEN through and through, so a write to it throws. The refusal in the same words. The first evolution's tick not written by the pure form. And a pick as the door asks it: recipeAfter then mutationAfter tell what weapons.applyRecipe tells (its `evolved`, `fused` and `mutationStage` events) and leave its slots, closed list and stages.
+- THE NINE STORED RIDES, MEASURED on ef8ca186 (`node tools/replay.mjs --json /tmp/replay_pure.json`): 9 of 9 equal at every checkpoint and at the end, 10:00:27 to 10:08:23 MT, 476 s. Beside it: git merges of mine in the other clone, no test. No hash, no stored ride, no checkpoint moves.
+- `FILE_MS` of the new file: 60,000 ms, a named limit of the test.
+- `FIRST_RANK` in the test is a count named in the file (the rank a thing is first carried at, as recipes.test.ts types it), no setting of the data: there is no setting for it (STATED: src/data/views.ts holds none).
+- A THING SEEN AND NOT MOVED: recipes.ts asks a relic's `rank >= 1` with the 1 typed (it stood before this rev; I carried it into readyIn unchanged so nothing moves). It is the same count. Not cured here.
+
+### 3. The Unbroken Charge says its armed shape (3bec868c red first, 976ea981 the mend; ruled YES for T48 at 6:50 AM MT)
+
+- WHAT: while the Charge is couched, a shape `couched@<since>`, phase 'armed', the lane the couched thrust will be, `from` the tick the couch filled, `until` the tick it is said on. No rule reads it; no word of the contract added. THE KNIGHT'S LANCE is NOT in this (the lead's word).
+- MEASURED: red first 7 red of 9 (3bec868c); the mend 9 of 9, tsc 0; the weapons folder alone on 976ea981's tree, 80 of 80 files, 2,271 passed, 1 skipped, 08:41:53 to about 08:55 MT, 793.9 s; and in the whole run above.
+- THE STORED RIDES IT MOVES: 0 of 9. MEASURED on the merged tree 3f61f36f (`node tools/replay.mjs --json /tmp/replay_m.json`), 9 of 9 equal at every checkpoint and at the end, 10:08:32 to 10:16:15 MT, 463 s, nothing beside it.
+- WHY 0, where I said at 6:47 AM that it moves the rides in which the Charge is couched: NO STORED RIDE CARRIES THE CHARGE. The shape is laid inside the hash (state.shapes is hashed when it holds a shape: hash.ts l.154, STATED), so a ride that couches the Charge would move. STATED, a probe of mine (not kept; the nine played once more through tools/lib/replay-run.mjs with the weapons' fire wrapped to read the build after each step, three processes side by side, 11:22 to 11:25 MT, every end hash the stored one): ticks with unbroken_charge carried, 0 in each of the nine; one ride carries a fusion at all (judged/la1-1-none-seed-20261203-phone-upright.json, comet_flail, 9,144 ticks). The nine are all rides of LA1.1. My word of 6:47 AM stands as a rule (a ride that couches it moves); of the nine stored today it touches none.
+- TWO PICKs, in the code (unbroken_charge.ts l.54 and l.57): "couched" is the clock the beat `couched` tells (WPN l.1099, l.193), not the shield's ride clock, so the shape is not said on the tick a couched thrust starts; `until` is the tick it is said on, as a shot in flight says it (types.ts, WeaponShape; the plan has no line).
+
+### PICKs of this rev
+
+1. The bed: pressed on the wall (steel_pulse_loop.test.ts, `RingHand`). Ruled YES.
+2. The bed: the level of the hand's rides is the last level of the first ride's land (`theHandsLevel()`); no line of the plan names a level.
+3. The Charge: the two above.
+4. The pure forms: `readyIn` beside the two asked (a door that asks "is a recipe ready after this pick" asks it of a build); the names `mutationAfter`, `recipeAfter`, `BuildAfter`.
+
+### Faults of the plan or the data
+
+None new.
+
+### NOT DONE
+
+- The door `WeaponsModule.shapeHits` (the contract's 461e781b, mailed 10:02 AM, handed in 11:10 AM MT): for T49, red first, after this hand-in. Ruled YES by the lead at 10:18 AM MT.
+- NOT RUN: the whole run on ef8ca186 alone or on cb95f9d1 alone (they rode it inside 3f61f36f); the weapons folder alone on 3f61f36f (it rode in the whole run).
+
+## A red of mine on T47's join, cured in the test: the second ride of R114 takes another land (Dec 5, 2026)
+
+Written at 08:41 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. The orders: the lead's mails of 7:55 AM, 8:11 AM (the cure ruled YES) and 8:26 AM MT (the limit ruled YES). ONE commit, 5e234620268dce755ecac6aa78cd31c4432005a7, its one parent the join 11bc7acd50621b4051ab46a0148687c158743d02, pushed as branch agent/weapons-t47-cure (MEASURED: `git ls-remote`); it moves tests/sim/weapons/steel_pulse_loop.test.ts alone (MEASURED: `git show --name-only`); no line of src. This section lives on agent/weapons, in a commit that moves this file alone.
+
+- THE RED (MEASURED by the tools' builder in its whole run on 11bc7acd, told by the lead): steel_pulse_loop.test.ts, 1 red of 8, "the ride has what is asked: a body its owner stopped at the wall of the locked ring, and a body in the air"; the file's line: LA2.10, seed 20261202: pulses 45; capsules 25; took the push 25 (whole 25); in a locked ring 21, stopped at its wall 0; in the air 0; capsules whose end is not the body's place 0.
+- IT IS THE RIDE THAT MOVED, NOT A RULE. MEASURED on 11bc7acd at 07:55 MT: tests/sim/weapons/mutation.test.ts and steel_pulse_landed.test.ts, 68 of 68; the made clauses of the rule are mutation.test.ts l.429 (the wall of a locked ring stops it short), l.440 (a ring that is not locked stops nothing), l.448 and l.457 (a body in the air). And every ride below ends every capsule at the body's place. What went was the bed's two witnesses: each stood on ONE body of that seed's ride on the rules before (named thin in my hand-in for T47), and the round's rules (the pack, the elites) move every ride.
+- THE SEARCH, MEASURED on 11bc7acd: eleven rides of mine, and the red's own line beside them as told (STATED) (a scratch copy of the file's own ride, one ride a process, three and four at a time, so no time of them counts; the scratch is not kept). Each line: level, seed: capsules; in a locked ring; stopped at its wall; in the air. Every ride: 0 capsules whose end is not the body's place, no throw.
+  - LA2.10, 20261202: 25; 21; 0; 0 (the red's own line).
+  - LA2.10, 20261203: 41; 34; 0; 0.
+  - LA2.10, 20261204: 35; 12; 0; 0.
+  - LA2.10, 20261205: 93; 10; 0; 1.
+  - LA1.10, 20261202: 41; 12; 0; 0.
+  - LA3.10, 20261202: 68; 7; 0; 2.
+  - LA3.10, 20261203: 0 capsules (56 pulses pushed no body).
+  - LA4.10, 20261202: 56; 0; 0; 0.
+  - LA5.10, 20261202: 172; 1; 0; 2.
+  - LA6.10, 20261202: 101; 0; 0; 2.
+  - LA7.10, 20261202: 315; 16; 1 (a helper Light Pack Flanker); 6 (six Light Fliers). THE ONE THAT SHOWS BOTH.
+  - LA8.10, 20261202: 132; 6; 0; 0.
+- THE CURE, TEST ONLY: `RING_LAND`, a named PICK of the bed (the land whose last level the second ride takes: 7, found by the search above; where the test rides, as the seed is, no number of a rule). `theLastLevel()` reads that land's last level from the data. The asking is word for word as it was: both witnesses are demanded of the real loop's ride, and every capsule's end is asked to the last bit. To undo: the land of the first ride.
+- MEASURED, the file alone on the commit's tree, nothing beside it:
+  - (a) with `GIT_NO_LAZY_FETCH=1` exported: `npx vitest run tests/sim/weapons/steel_pulse_loop.test.ts`, 8 of 8, 08:25:17 to 08:32:51 MT, 452.3 s.
+  - (b) without it: the same command, 8 of 8, 08:32:51 to 08:40:30 MT, 457.1 s.
+  - Both print the same two lines. LA2.5, seed 20261202: pulses 31; capsules 76; took the push 76 (whole 73, stopped short 3, not moved at all 0); gone before their move 0; ends off the body's place 0. LA7.10, seed 20261202: pulses 72; capsules 315; took the push 315 (whole 312); in a locked ring 16, stopped at its wall 1; in the air 6; ends off the body's place 0.
+  - `npx tsc --noEmit` on the tree: 0 (08:40 MT, alone).
+  - THROWN AWAY: one run before these, 8 of 8 in 457.3 s, on the words before the limit moved; its clock times were not kept. It is no proof of the commit.
+- THE LIMIT, a limit of the test and no asking of the game: `FILE_MS` 480,000 -> 900,000 ms, in the same commit, the reason in the file. MEASURED: the LA7.10 ride's test takes 258.9 s and 261.2 s where the file as a whole takes 452 to 457 s, so 480,000 left under 30 s to spare.
+- WHAT IS THIN, said again: the wall's witness stands on ONE body of one ride (1 body in 12 rides on these rules); a later round that moves this ride may take it away, and then the test goes red though no rule failed. RULED by the lead at 8:11 AM MT, for T48, early, as a child of the landed main: the knight steered by the test's hand to a pulse's reach inside the locked ring's wall, on the real loop (no rule stubbed, the real ring, the real births; only the input is the test's), so the witness does not hang on one body of one seed. NOT BUILT yet.
+- WHY NOT SEEN BEFORE THE JOIN: this file was in no quick list of mine ridden on the union; I rode it on main's rules and on the trial head of T46.
+- NOT RUN: the whole `npm test` on 5e234620; the weapons folder on it; `npm run build`; no other file of the tree.
+
+## A finding run down for the lead: one ride of the riders' table, main against the join of T47 (Dec 5, 2026)
+
+Written at 07:51 MT (24-hour clock, read at the writing). The order: the lead's mails of 7:40 AM and 7:48 AM MT. Nothing was cured and nothing was written in either tree. No file of mine moved; src/data/MANIFEST.json NOT moved by me.
+
+- THE TREES: main 5c6048991dc6201c6fff1fdd63265e876e0c529c and the join 11bc7acd50621b4051ab46a0148687c158743d02 (trial/t47), two scratch worktrees. Free disk 5.1G before the checkouts, 3.3G after (MEASURED, `df -h`). `npm ci` NOT run: package.json and package-lock.json do not differ between the two (MEASURED by name), both stand on a link to my clone's node_modules. bots/ and tools/load-ts.mjs do not differ between the two (MEASURED by name).
+- THE COMMAND (taken from bots/run.mjs and bots/command.ts; the riders' builder said after that it is the right one): `node bots/run.mjs --level LA1.1 --seeds 1 --rider none --out FILE` (seed 0).
+- WALL TIMES, MEASURED, alone, one after the other: main 07:41:47 to 07:43:32, 102.2 s a run (105.2 s the process); the join 07:43:36 to 07:45:39, 115.2 s (123.1 s): 1.13 times. Not twice: the riders' builder took its "twice" back at 7:48 AM (a misread of its own print).
+- THE PROFILES, MEASURED (`node --cpu-prof`, same command): main 07:46:11 to 07:47:57, 103.2 s a run, 106.1 s sampled; the join 07:47:57 to 07:49:59, 118.4 s, 120.9 s sampled: +14.8 s. Each holds the ride and its replay check; worldTick 93.0 s -> 106.9 s inclusive.
+- EIGHT HEAVIEST BY OWN TIME, MAIN: enterShape (src/sim/contract/solids.ts) 6.4 s 6.0%; move (src/sim/enemies/index.ts) 5.3 s 5.0%; the garbage collector 3.6 s 3.4%; separate (enemies/index.ts) 3.6 s 3.3%; worldTick (src/sim/loop/sim.ts) 3.5 s 3.3%; pursue (enemies/index.ts) 3.1 s 2.9%; get (node_modules/vite/dist/node/module-runner.js) 3.0 s 2.8%; bodyDef (src/sim/enemies/bodies.ts) 2.8 s 2.7%.
+- EIGHT HEAVIEST BY OWN TIME, THE JOIN: pursue 8.3 s 6.9%; enterShape 5.6 s 4.6%; packStep (src/sim/enemies/pack.ts; two rows of the profile, 2.7 s and 2.5 s) 5.3 s 4.4%; move 5.2 s 4.3%; the garbage collector 4.8 s 4.0%; get (module-runner.js) 4.1 s 3.4%; worldTick 3.5 s 2.9%; separate 3.0 s 2.5%.
+- WHAT GREW, own seconds: pursue 3.09 -> 8.31; packStep 0 -> 5.28; the garbage collector +1.26; get of the module runner +1.10; outOfCrowd (pack.ts) 0 -> 1.00; openPack and addTo (pack.ts) 0 -> 0.60; the hands' `plays` (crow, plunderer, sapper, burrower, banner, skirmisher, elites/play.ts) +0.17 to +0.35 each. Inclusive: pursue 19.3 s -> 34.7 s (+15.4 s), outOfCrowd 3.9 s. What fell: enterShape -0.80, separate -0.53, begin -0.32, plainZeros -0.24 (in my mail I wrote "about 2 s" for enterShape, separate and moveRound together; by these rows it is about 1.3 s, moveRound's two rows cancel). 14 functions grew by 0.2 s or more; mutation.ts (mine) +0.19 s over its whole file.
+- THE HAND-IN: D PACK. src/sim/enemies/pack.ts is new in the round (`git diff --name-status`: A); `git log 5c604899..11bc7acd -- src/sim/enemies/pack.ts`: 59fec0a22, 1648b7e0c, bf631cd75, on agent/enemies-pack.
+- WHY, STATED from a read: packStep (pack.ts l.122) runs for each pursuing body each step over the grid's bodies near its stride and calls outOfCrowd for each neighbour; outOfCrowd (l.111) calls handOf (hands.ts l.36, a find over every hand's plays(e)) before it asks underground.
+- THE PLAYER'S GAME: yes, each step (src/sim/enemies inside worldTick). Of the bots alone: the module runner's get and bots/policy.ts, bots/bar-view.ts (not grown).
+- MY PICK, mailed: a small cure of outOfCrowd alone in the round after, by the enemies' builder; the pack's own search stays until the prober shows a step over its budget.
+- NOT DONE: one sample a tree, no second ride for noise; no ride of rider `all` (dropped by the lead); no later level; nothing measured on a player's machine. The profiles and the two small readers of them lie in /tmp on my machine, not in the repo.
+
+## isBig after the ruling (O1229), and R114 further on the real loop, on T46's joined head (Dec 5, 2026)
+
+Written at 06:48 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME (MEASURED: `git diff --name-only origin/main 8d85fa18` names four files of src/sim/weapons, four of tests/sim/weapons, tests/sim/boss/warlord-la1.test.ts and this report; no other path). The orders: the lead's mails of 3:53 AM (isBig ruled; "also yours when you pass it: R114 on the real loop"), 3:59 AM (O580), 4:24 AM and 4:30 AM (the red of T46's join), 4:39 AM MT ("the isBig rev on the round's new head when I mail it").
+
+### The sha
+
+- THE SHA, MEASURED: the merge commit 8d85fa18cfd82fcc669a7def915b36c70c6019cf (parents f5d29d99850cb61f3e9f4c84bfd2f82f2f9c0c01 and main 5c6048991dc6201c6fff1fdd63265e876e0c529c, T46 landed). f5d29d99 is itself the merge of mine, 7e5f46f96ff161a0273b34c0ff7a191f7299939f, with 130256077b006790456778c0d7035a30b09d9dc3, the trial's head (the join 7e959ab6 with the enemies' builder's cure of the Plunderer 029efd63e and the helper's rev d f3a2399ae). Two merges, no rebase, no force; each message carries the trailer once. No conflict in either. The commit that carries this section is the one over 8d85fa18 and moves this file alone.
+- WHY TWO MERGES: the head was not yet named to me when the run had to start (05:43), so I merged origin/trial/t46 as it stood on a head of my own, not pushed, and ran on it; the lead's mail of 6:08 AM named main 5c604899, whose second parent is that same trial head and whose tree is its tree. Nothing was pushed before the main was named.
+- Mine over that head, in order: 32630d46c (red first, isBig), 2ca535da7 (isBig, the mend), 6041e5d32 (R114, the second ride; tests alone), d5afa5326 (red first, a landed Flier), 7e5f46f96 (the mend of it).
+- tsc --noEmit: exit 0, MEASURED on the merge.
+
+### isBig (the ruling of 3:53 AM: "a part that is a THING is NOT big")
+
+- RED FIRST, MEASURED on 32630d46c: tests/sim/weapons/part_aim.test.ts (new, 21 tests), 11 red of 21.
+- THE MEND, 2ca535da7: frame.ts `isBig(e, state?)`: a part is big only when it is of the fight's bar (`ofTheBar`); `smites` follows; `crowdCount` (below, a PICK). The callers that had the state now pass it: mutation.ts l.556, longbow.ts l.94 and the helper's storm_falcons.ts l.71 and l.76 (the helper was told and has read them: its mail of 4:43 AM).
+- AN EXPECT OF ANOTHER OWNER MOVED, WITH ITS YES: tests/sim/boss/warlord-la1.test.ts l.183 and its words (title, the comment l.165 to l.168): `expect(isBig(part)).toBe(false)` and `expect(isBig(part, f.state)).toBe(false)`. The boss roles' builder's bounded yes, 4:01 AM MT; the lead's YES, 4:14 AM MT. No other line of that file.
+- O580 (3:59 AM): the picks stand; tests/sim/weapons/contract3.test.ts l.3 reworded, no expect moved.
+- STORED RIDES MOVED BY THE WHOLE REV (isBig and the R114 mend together): 0 of 9, MEASURED ALONE on 130256077 (`node tools/replay.mjs --json`, the 3 of replays/ and the 6 of judged/): the head alone 05:35:58 to 05:42:20 MT, 9 of 9 equal at every checkpoint and at the end; the head with 7e5f46f96 merged 05:29:37 to 05:35:49 MT, 9 of 9 equal, the nine end hashes the same on both. (The first count, on 7e959ab6 with the isBig commits alone, 04:34 to 04:47 MT: 9 of 9 on both.)
+
+### The red of T46's join (made_7e_grid.test.ts, 2 of 624), read and measured: not mine
+
+- STATED at 4:27 AM, then MEASURED on a scratch tree at 7e959ab6, the grid's file alone: with frame.ts and mutation.ts turned back to main 739c642a's, 04:27:57 to 04:31:00 MT, still 2 red of 624; with the join whole and `plunderer_burst_s` and `plunderer_burst_rest_s` taken out of settings.json, 04:31:09 to 04:34:08 MT, 625 of 625. So e557b2eb is cleared and the piece is the data's DV55 waking the Looter's burst, whose clocks a Freeze's hold did not shift (plunderer.ts). The cure was the enemies' builder's (029efd63e); it is in the head I merged. The scratch's edits were not kept.
+
+### R114 further (named not done in the last hand-in)
+
+- A SECOND RIDE, 6041e5d32 (tests alone): steel_pulse_loop.test.ts rides also the last level of the same land (LA2.10 by the data), 3 tests more (8 now). MEASURED on the merge among the six files below: LA2.5: pulses 29, capsules 25, 25 bodies took the push (24 whole, 1 stopped short), capsules whose end is not the body's place 0; LA2.10: pulses 50, capsules 47, 47 took the push (46 whole), in a locked ring 24, of them stopped at its wall 1, in the air 1, capsules whose end is not the body's place 0.
+  - WHAT IS THIN: the wall of a locked ring and a body in the air are each met by ONE body on that ride; the second level has no twin ride without the probe.
+- A LANDED FLIER, a made case on the real loop (tests/sim/weapons/steel_pulse_landed.test.ts, new, 3 tests, its limit its own 240,000 ms): the Flier of LA1.4 lands by its own card on the rider; a barrier is raised a hair past it; a made Graze lets the pulse out. RED FIRST, MEASURED on d5afa5326: 1 red of 3 (the capsule ended at the barrier; the owner moved the Flier the whole push). THE MEND, 7e5f46f96: frame.ts `pushEnd` reads a body as flying by its pose 'air' OR its role Flier (ENEMIES-behaviours.md l.434), as its owner does (src/sim/enemies/index.ts solidsFor reads def.flies, STATED). MEASURED on the merge: 3 of 3, the capsule ends 0 L from the place its owner put it.
+- MEASURED on the scratch merge of 130256077 and 7e5f46f96, the six files alone (steel_pulse_landed, part_aim, warlord-la1, mutation, contract3, steel_pulse_loop), 05:23:29 to 05:29:24 MT: 6 files of 6, 383 passed, exit 0.
+
+### PICKs (each marked in the code with the plan's file and line and how to undo)
+
+- frame.ts `crowdCount`: a boss's THING counts as one foe in the search for the densest place (the ruling says a thing is not big; it does not name the crowd count). To undo: drop `&& !thing(state, e)`.
+- The Longbow's bonus and the Storm Falcons' pick of the big follow the ruling by the same `isBig(e, state)`; no number moved.
+- frame.ts `pushEnd`, rewritten: a landed Flier is clipped as a flier (now MEASURED, above). STILL UNKNOWN: the escaping Plunderer at its gate; his clock is in his owner's bag and the contract has no word for it. On him the capsule may end short of his place. To undo the Flier's part: drop the role from `flies`.
+
+### MEASURED: the whole run, alone
+
+- `npm test` then `npm run build` on f5d29d99850cb61f3e9f4c84bfd2f82f2f9c0c01 (my 7e5f46f96 merged with the trial's head 130256077), whose TREE 648e9a64fe6edab645b82ebf4ad24d40d5e23a6d is the tree of the handed merge 8d85fa18 (MEASURED: `git rev-parse` of both trees; main 5c604899 has the tree of the trial's head's child, so the second merge moved no file). Started 05:43:08 MT, tests ended 06:47:37, build ended 06:47:57.
+  - plan-values equal; tsc 0; vitest 1,233 files passed of 1,233; 20,370 tests passed, 6 expected fail, 80 skipped, 17 todo (20,473); 3,858.2 s; test exit 0. In it: steel_pulse_loop.test.ts 8 of 8 (351.5 s), part_aim.test.ts 21 of 21, steel_pulse_landed.test.ts 3 of 3, made_7e_grid.test.ts 641 of 641, warlord-la1.test.ts green. The last file to end was tests/sound/deaf.test.ts (not mine; it rode alone for some 18 minutes at the end, green).
+  - build exit 0.
+- ALONE, AND WHAT STOOD BESIDE IT, said whole: no test, no tsc, no build, no ride and no git fetch ran beside it. What I did run while it went: the clock, `ps`, greps of the run's own log, one `git ls-files` (GIT_NO_LAZY_FETCH=1) and a read of tests/sound/deaf.test.ts at 06:33 to 06:41 to learn which file was still riding, and the writing of this section's draft in /tmp. No time limit went red.
+- Free space of the disk at the hand-in: 5.1G (`df -h`, MEASURED).
+- The nine stored rides are in the whole run's tree as they stood; T47 records them anew by design (the lead's mail of 6:08 AM).
+
+### NOT DONE, NOT RUN
+
+- The hit-box reader through the contract's door (ruled at 4:39 AM for the round after T47): not built, by the order.
+- The escaping Plunderer at its gate in `pushEnd`: not measured, not mended (needs a word of the contract).
+- A landed Flier or a Plunderer met on a plain real ride: not met on scratch rides of LA1.4, LA1.6, LA1.10 and LA2.6 (STATED: the scratch was not kept); the landed Flier is held by the made case alone.
+- The body's own step of the next tick is not in the capsule's end (the PICK taken with the lead's yes).
+- No bots ride and no play proof was run. Nothing was looked at on a screen.
+
+## The merge of the main of T45 (739c642a) into agent/weapons (Dec 5, 2026)
+
+Written at 02:30 MT (24-hour clock, read at the writing). The order: the lead's mail of 2:20 AM MT, "merge this main and say whether a file of yours moved".
+
+- THE SHA, MEASURED: the merge commit fcc6136ea2538a2568f076df8418b7ce3bb5a9e4 (parents b2073ed18e097c34f75119ba00c090e4a7310153, the hand-in taken for T46, and main 739c642a341e7e1b8c9d7a00e1d868af4a47ebbf); a merge, no rebase, no force; its message carries the trailer once. The commit that carries this section is the one over it and moves this file alone.
+- NO CONFLICT, MEASURED. Mine over this main (`git diff --name-only origin/main HEAD`): src/sim/weapons/frame.ts, src/sim/weapons/mutation.ts, tests/sim/weapons/mutation.test.ts, tests/sim/weapons/steel_pulse_loop.test.ts and this report; no other path.
+- WHAT THE MAIN MOVED UNDER MY FOLDERS, MEASURED (`git diff --name-only b2073ed18 HEAD -- src/sim/weapons tests/sim/weapons`): no file of src/sim/weapons; in tests/sim/weapons the helper's seven files (made_7a_root_mid_travel, made_7b_under_ground, made_7c_freeze_under_ground, made_7d_share_zero, made_7e_grid, made_7e_hard_slow .test.ts and made_loop.ts), none written by me. src/data/MANIFEST.json is moved by the main, not by me.
+- WHAT THE MAIN MOVED THAT MY MEND READS: src/sim/enemies/clip.ts is not moved (MEASURED by name); src/sim/enemies/index.ts is moved in `separate` alone (a Burrower under the soil is out of the separation, STATED from the diff), not in the taking of a push.
+- tsc --noEmit: exit 0, MEASURED on the merge.
+- `npx vitest run tests/sim/weapons`, ALONE (nothing beside it on my machine), 02:21:06 to 02:30:11 MT, MEASURED: 77 files of 77, 2,106 passed, 1 skipped, exit 0. The real loop's file of R114 (steel_pulse_loop.test.ts) is among them and green on this main.
+- NOT RUN at this writing: the whole `npm test` and `npm run build` on the merge. The last whole run of my code is that of e557b2eb on the main before (01:14:19 to 01:53:55 MT, green); no line of src was written by me since. A whole run of the merge is started alone after this push and its outcome goes to the lead in one line.
+- THE WHOLE RUN OF THE MERGE, MEASURED after the hand-in mail (written at 03:16 MT, read): 30d6c02bf4de64cfb4afdc3b726105605d456085, ALONE (nothing beside it on my machine), 02:30:51 to 03:15:47 MT: `npm test` plan-values equal, tsc 0, vitest 1,201 files of 1,201, 19,688 passed, 6 expected fail, 81 skipped, 15 todo, exit 0 (ended 03:15:29); `npm run build` exit 0. Logs /tmp/w15.log, /tmp/w15.build. The commit that carries this line is over 30d6c02b and moves this file alone.
+- Free disk: 6.0G, MEASURED (`df -h`).
+
+## R114 on the real loop: the Steel pulse's capsule ends where the body's owner puts it by the push (Dec 5, 2026)
+
+Written at 01:54 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED (MEASURED: `git diff --name-only origin/main HEAD` names five files of src/sim/weapons and tests/sim/weapons and this report). The order: the lead's mail of 12:41 AM MT, "NEXT: R114, the capsules end on the real loop".
+
+### The sha
+
+- CODE, MEASURED: e557b2ebcc46fdff0557b31a25d87bfa8501c451 = the hand-in 7f81d802 (taken for T45) + two commits. It holds main f66c178ee9f7fc7c641195aee51167059aedc21a by ancestry (no merge commit; `git fetch` at 01:54 MT: main unmoved). The commit that carries this report is the one over it and moves this file alone.
+  - 79bd458fd: RED FIRST. tests/sim/weapons/steel_pulse_loop.test.ts (new, 5 tests); mutation.ts exports the capsule's name (`pulsedName`), no rule moved.
+  - e557b2ebc: the mend. frame.ts `pushEnd`; mutation.ts `showPulsed` lists the capsule to that place; 7 tests of the clauses in tests/sim/weapons/mutation.test.ts (58 before, 65 now).
+
+### What was asked, and what the real loop showed
+
+- The capsule of R114 ends at "the body's place after its push". As built it ended at the body's place plus the push that stood on it; the body's owner clips that push in its next move (BALANCE-build.md l.112, "then clip displacement along the line away from the source against terrain or arena edges"; src/sim/enemies/clip.ts, STATED), and the weapons did not read the clip (the PICK of the section of Dec 4 said so).
+- THE RIDE: the real loop with every real module, the level the first on which a Burrower is met (LA2.5 by the data), seed the bed's first, the knight carrying the Steel line's weapon alone at the cap of the ranks, evolved (the line at stage 3), steered by the bed's rider, his health made whole on every step. Every pulse is let out by a real hit.
+- THE PROBE: each pushed body is watched for the one tick after the pulse; the place its owner writes while the push still waits on it is its place after the push. A twin ride without the probe lists the same capsules and ends in the same state hash (a test of the file).
+- MEASURED on the red commit 79bd458fd (`npx vitest run tests/sim/weapons/steel_pulse_loop.test.ts`): 1 red of 5. The ride: 37 pulses, 68 capsules, 68 bodies took the push in their next move; the owner moved 61 whole and stopped 7 short (4 of them not moved at all). On those 7 the capsule ended past the body's place, by 0.08 L to 0.75 L (two Burrowers, an elite Pack Flanker in its recovery, a Heavy Shieldbearer, two Skirmishers, a Splitter). On the 61 the end equalled the place exactly.
+- WHY THE 7 (MEASURED in a scratch that is not kept: the enemies' own clipShare over the field's solids, asked on the pulse's tick, gave the share the owner applied, on each of them): a solid of the field on the body's way. No fault of the enemies' code was found.
+
+### The mend
+
+- frame.ts `pushEnd(f, e)`: the body's place plus what the clip leaves of the push that stands on it: the least of what a solid on its way leaves and what the wall of a locked ring leaves. Read with the contract's tools (firstHit, solidsOf, fliersSolids, state.boss.ring); it moves nothing, the push is still the owner's to apply.
+- MEASURED on e557b2ebc: the file 5 of 5, "capsules whose end is not the body's place 0" of 68, to the last bit (the test asks equality, not nearness).
+- The clauses, 7 tests in mutation.test.ts, each with its teeth MEASURED by a rule turned off in a scratch of frame.ts and taken back (`cmp` equal): no solid stops: 3 red of 65 (a solid on the way; a body in a solid pushed into it; a body in the air at a wall); no ring: 1 red (the wall of a locked ring); a solid the body leaves still stops: 1 red; the air not read: 1 red (a body in the air at a pillar); an unlocked ring stops: 1 red.
+
+### PICKs (each marked in the code with the plan's file and line and how to undo)
+
+- PICK 1, frame.ts `pushEnd` (BALANCE-build.md l.112 names the clip; the contract has no door that tells its outcome, and it is frozen): the weapons read the clip as the enemies' clip.ts applies it, place for place, with its two picks (the body stops where its circle first meets a solid and does not slide, and a solid it touches and leaves does not stop it; a body outside a locked ring's wall may be pushed inward only). Kept equal to the owner's move by steel_pulse_loop.test.ts on the real loop. To undo: the unclipped place.
+- PICK 2, frame.ts `pushEnd` (the contract shows a body in the air by Enemy.pose and by no other word): a body whose pose is 'air' is stopped by the solids that stop a flier, every other body by all. TWO THINGS THE OWNER KNOWS AND THE WEAPONS DO NOT: a flier that has landed (its owner still clips it as a flier), and the escaping Plunderer at its gate. On those the capsule may end short of the body's place. Not met on the ride (NOT MEASURED).
+- PICK 3, mutation.ts `showPulsed` (the order's "A body the rule does not push gets none" names the rule, not the clip): a body the pulse pushed and the clip leaves nothing of keeps its capsule, to its own place. To undo: no capsule where the end is the body's place.
+
+### MEASURED: the whole run, alone
+
+- `npm test` then `npm run build` on e557b2ebc, nothing beside them on my machine from start to end: started 01:14:19 MT, tests ended 01:53:41, build ended 01:53:55.
+  - plan-values equal; tsc 0; vitest 1,153 files passed of 1,153; 18,387 tests passed, 6 expected fail, 78 skipped, 15 todo (18,486); 2,354.2 s; test exit 0. steel_pulse_loop.test.ts in it: 5 of 5, 177.5 s (its limit is its own 480,000 ms a test: the first test rides the level twice, whole).
+  - build exit 0.
+- Free space of the disk at the hand-in: 6.4G.
+- No ride (bots, play proof) was run.
+
+### What may move outside my folder
+
+- state.shapes is hashed while it holds a shape (STATED: src/sim/contract/hash.ts l.153). So the state's hash differs from before on a tick on which a pulse's capsule is clipped, and on no other tick; no rule reads the list, no event and no draw moved. A stored ride moves only if a hash of it was taken on such a tick. No test of the tree went red by it (MEASURED: the whole run above).
+- The effects' painter (src/world/effects/mutations.ts, not mine) reads the capsule as before; its far end now lies at the body's real place where a solid or a ring stops it (STATED, not looked at on a screen).
+
+### NOT DONE
+
+- The body's own step of the tick after the pulse is not in the capsule's end (by the order: the place after its push). On the ride the body's place at the end of that tick lay a median of 0.04 L from the unclipped end (MEASURED in the scratch, before the mend, over all the bodies of the ride's capsules, the 7 stopped short among them; not measured again after the mend).
+- A locked ring and a flier were not met on the ride: the ring's wall and the air are kept by the made cases of mutation.test.ts alone.
+- A landed flier and the Plunderer at its gate: PICK 2 above.
+- `isBig` on a thing: the lead's open point, unchanged.
+
+## The Holy flash's Smite shown on its body (a mend, red first); three picks marked where they stand; my word on the helper's findings 2, 3, 5, 6, 8 (Dec 5, 2026)
+
+Written at 00:40 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED (MEASURED: `git diff --name-only origin/main HEAD` names four files: src/sim/weapons/frame.ts, src/sim/weapons/mutation.ts, tests/sim/weapons/mutation.test.ts, tests/sim/weapons/push_share.test.ts).
+
+### The sha
+
+- CODE, MEASURED: 9fd294fcceb43a77468dc618c952ac4c42eb7ce0 (tree 71f9c862) = main f66c178ee9f7fc7c641195aee51167059aedc21a (T44 landed) + three commits of mine. agent/weapons (9cf1099e) was an ancestor of that main, so the sha holds main by ancestry (a fast-forward, no merge commit). `git fetch` at 00:39 MT: main is still f66c178e. The commit that carries this report is the one over it; it moves no file but this one.
+- The three commits, each with the trailer once as its last line:
+  - 1a0f6663e: three PICK comments in src/sim/weapons/frame.ts and one keeping test in tests/sim/weapons/push_share.test.ts (8 tests before, 9 now). No rule moved.
+  - b67b4ee24: RED FIRST, one test in tests/sim/weapons/mutation.test.ts (57 before, 58 now): "stage 3: a big body the flash strikes with Smite shows `smite` on the tick of that strike".
+  - 9fd294fcc: the mend. frame.ts exports `noteSmite(e)` (the mark `hit` already wrote for a weapon's Smite); mutation.ts `strike` calls it when its hit took Smite.
+
+### The mend: the Holy flash's Smite was not shown on its body
+
+- THE FAULT (carried in my NOT DONE since the section below): a weapon's hit that takes Smite marks the body so that Enemy.shown holds `smite` on that tick (frame.ts, the PICK on BALANCE-build.md l.89, "Flag of this hit, not a debuff"). The Holy flash of the mutations (mutation.ts `strike`) deals its damage by its own road and did not write that mark, so a big body the flash struck with Smite showed nothing.
+- RED, MEASURED on b67b4ee24: `npx vitest run tests/sim/weapons/mutation.test.ts`: 1 red of 58, "expected [] to deeply equal [ 600 ]" (the ticks on which the body shows `smite`, against the ticks of the flash's strikes read from the events).
+- GREEN, MEASURED on 9fd294fcc: the same file 58 of 58; with part_smite, contract3 and part_thing: 366 of 366.
+- WHAT MAY MOVE, NOT MEASURED: a stored ride in which the Holy flash takes Smite on an elite, a giant, a boss or a lord now holds `smite` in that body's Enemy.shown on that tick. No rule of damage, no event and no draw of a stream moved (STATED by the diff: one call that writes a tick on the body). No ride was run by me.
+
+### The three picks marked (rule 5: a thing the plan does not settle is marked where it stands)
+
+Each stood as built and unmarked; the helper's rows 7 found them (work/reports/weapons_helper.md at agent/helper-rows2 acaedeff, findings 2, 3 and 8, STATED by its report). Nothing of the rules moved; the comments name the plan's file and line and how to undo.
+
+- PICK A, frame.ts `push`, `if (len === 0) return false` (BALANCE-build.md l.112, "clip displacement along the line away from the source", names no way for a body that stands on the source's very point): no push. Easiest to undo: give the line a way there. KEPT BY A TEST (push_share.test.ts, "a push from the very point the body stands on"): MEASURED with the guard taken out in a scratch, 1 red of 9, "expected { x: NaN, y: NaN, tick: 6 } to be undefined"; put back by `git checkout`.
+- PICK B, frame.ts, the doc of `tickStatuses` (BALANCE-build.md l.94, l.108 "A root lasts its full authored time", l.110; the plan counts seconds, not the tick a length is read on): a control of L ticks laid in the weapons' step of tick N stands until N + L and is read `until > tick`, so a Freeze holds the L - 1 moves of the ticks N+1 to N+L-1 (the bodies move before the weapons in a tick: src/sim/loop/sim.ts l.341 to l.374, STATED). MEASURED by the helper, not by me: 119 moves of 120. To undo: lay `until` one tick later.
+- PICK C, the same doc: a root, a Chill or a slow is written to slowMult by the statuses' turn of tick N+1 (the turn runs before the weapons of that tick) and is read by a walk from N+2; it leaves one tick late by the same order. To undo: write slowMult in the call that lays the control.
+
+### My word on the helper's findings (its picks were each "as built")
+
+- 2 (a root or Chill laid on tick N stops or slows the walk from N+2): AS BUILT, PICK C above.
+- 3 (a Freeze or root of L ticks holds L - 1 moves): AS BUILT, PICK B above; ASKED of the lead with that pick, because work/manager/BUILD-53.md point 7c says the body "comes up later by the Freeze's length" and as built it is the length less one tick. Laying `until` a tick later would move every stored ride that holds a Freeze or a root (NOT MEASURED).
+- 5 (a push on a Frozen body moves it; 26 cells of the Maelstrom's fire ring on its own Freeze): AS BUILT, and it is the plan's letter (STATED): BALANCE-weapons.md l.1115, "The fire ring pushes 0.8 L, leaves Burn, and a foe still Frozen when it is hit shatters"; the table of BALANCE-build.md l.98 to l.106 has no row or word that a Frozen body takes no push. The code that moves it is the enemies' (enemies/index.ts, `takePush` before `if (tick < e.stunUntil)`, STATED); not mine to move, and no fault in it by this reading.
+- 6 (the mutations' turn does nothing while no weapon is carried, mutation.ts `tickMutations`): a FACT, no pick: a mutation is a stage of a carried weapon, and the knight always carries one in the game (STATED). A made case without a weapon is a bed's matter.
+- 8 (a push from the body's own point is none): AS BUILT, PICK A above, now kept by a test.
+
+### MEASURED: the whole run, alone
+
+- `npm test` then `npm run build` on 9fd294fcc, nothing beside them on my machine from start to end (I waited and read only the clock and the log): started 00:00:16 MT, tests ended 00:39:07, build ended 00:39:21.
+  - plan-values: both lines equal. tsc --noEmit: 0 (the run goes on to vitest only past it).
+  - vitest: 1,152 files passed of 1,152; 18,375 tests passed, 6 expected fail, 78 skipped, 15 todo (18,474); 2,322.6 s. test exit 0.
+  - build exit 0.
+- Free space of the disk at the hand-in: 6.4G (`df -h /home/user`).
+- No ride (bots, play proof) was run.
+
+### NOT DONE
+
+- `isBig` reads a thing as big for the aim and the flash's order: the lead's open point, unchanged.
+- The capsule's end (R114) against the body's real end on the real loop: not measured.
+- The length of a control (finding 3) stands as built until the lead says otherwise.
+- The helper's rows 7 (acaedeff, tests only) are not in this sha; they are the helper's hand-in.
+
 ## Row O1196: a Bleed and a Burn on a Burrower under the soil, the real loop (the elite, the Burn's death, what it shows); row O1174 sent (Dec 4, 2026)
 
 Written at 21:58 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED (MEASURED: `git diff --name-only e72159e3 ac6dbcd1` names one file, tests/sim/weapons/burrower_loop.test.ts).

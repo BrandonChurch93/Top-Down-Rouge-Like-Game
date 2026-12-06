@@ -1,0 +1,134 @@
+{
+ "file": "knight-plinth.png",
+ "width": 710,
+ "height": 501,
+ "sha256": "b9c9bcc033380b8408b31a43585ca8b0a06eda01370ed18bff39f0984066fbe0",
+ "pxPerL": 337.0,
+ "state": "halt-1",
+ "capeHangs": true,
+ "outlinePair": false,
+ "looks": "right",
+ "hoovesRow": 492,
+ "hoovesRows": 14,
+ "hoovesMiddleX": 355.0,
+ "hoovesSolid": {
+  "row": 488,
+  "middleX": 354.0
+ },
+ "shade": {
+  "laid": true,
+  "middle": [
+   355.0,
+   485.61875
+  ],
+  "widthPx": 252.75,
+  "heightPx": 28.400801622005638,
+  "box": [
+   229,
+   471,
+   481,
+   500
+  ],
+  "horseColumns": [
+   215,
+   558
+  ]
+ },
+ "keys": {
+  "assets-src/mount-destrier/keys/tail-1.png": "d07b73c1e56b06ff8ca1762680206fbd0cfa76b7a42d9a8608d118b31d57c038",
+  "assets-src/mount-destrier/keys/horse-halt-1.png": "e3188ab6ec3cb0849b4be5c4d0b5f55558d793e610150a3d3204322b32aa09d6",
+  "assets-src/mount-destrier/keys/mane-1.png": "3c102002ca4ad42ddee266a17349077a1fea8aa1df67cfe9636263060b4d53ba",
+  "assets-src/rider/keys/cape-hang-1.png": "2ca44150d42a8ff9c5092b1f2d18a51ce68f71ceb0db256dc5db846537dd390d",
+  "assets-src/rider/keys/knight.png": "1b72ac8e7f3c582f33074b7a131adc901125a700fff68b065b74ce08ea699b6c"
+ },
+ "windows": {
+  "computer": {
+   "layout": "src/ui/layouts/loadout/save_a_computer.json",
+   "window": "wide screen",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "boxPx": [
+    134.5,
+    192.5,
+    628.5,
+    431.0
+   ],
+   "plinthPx": [
+    190.0,
+    585.0,
+    517.0,
+    125.0
+   ],
+   "scale": 0.8602794411177644,
+   "shadeOffTheStone": 0
+  },
+  "ipad": {
+   "layout": "src/ui/layouts/loadout/save_a_ipad.json",
+   "window": "iPad",
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "boxPx": [
+    80.0,
+    381.0,
+    792.0,
+    543.0
+   ],
+   "plinthPx": [
+    134.0,
+    873.0,
+    684.0,
+    165.0
+   ],
+   "scale": 1,
+   "shadeOffTheStone": 0
+  },
+  "upright_phone": {
+   "layout": "src/ui/layouts/loadout/save_a_upright_phone.json",
+   "window": "upright phone",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "boxPx": [
+    316.5,
+    459.0,
+    547.5,
+    375.0
+   ],
+   "plinthPx": [
+    364.5,
+    801.0,
+    450.0,
+    108.0
+   ],
+   "scale": 0.7485029940119761,
+   "shadeOffTheStone": 0
+  },
+  "sideways_phone": {
+   "layout": "src/ui/layouts/loadout/save_a_sideways_phone.json",
+   "window": "sideways phone",
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "boxPx": [
+    186.0,
+    342.0,
+    571.5,
+    391.5
+   ],
+   "plinthPx": [
+    235.5,
+    699.0,
+    471.0,
+    114.0
+   ],
+   "scale": 0.781437125748503,
+   "shadeOffTheStone": 0
+  }
+ }
+}

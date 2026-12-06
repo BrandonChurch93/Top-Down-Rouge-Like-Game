@@ -35,6 +35,13 @@ import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
 import { pageRowOf } from './rows.mjs';
 
+// THE LAY BOTH IS BUILT (../ice.ts: clusterOf, GLASS.wash; the lead's pick of Dec 4, 2026, 2:20 PM MT): the game lays the tall
+// cluster and the wash at half itself, so the columns `cut`, `tall` and `half` cannot be made from the game's picture any more.
+// The sheets of the lays and of the probe stand as they were made (assets-src/body-ice/proof/); this script is kept as their record
+// and stops. The stills of the ice over a danger mark: ice-mark-still.mjs.
+console.error("bodies ice lays: THE LAY BOTH IS BUILT: the columns as cut, tall and half cannot be made from the game's picture any more; the sheets stand as made. See ice-mark-still.mjs");
+process.exit(1);
+// eslint-disable-next-line no-unreachable
 const a = args();
 const cfg = config();
 const OUT = a.probe ? 'out/work/bodies/iceprobe' : 'out/work/bodies/icelays';

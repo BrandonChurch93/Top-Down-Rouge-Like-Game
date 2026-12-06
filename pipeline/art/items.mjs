@@ -18,10 +18,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decodePng } from './lib/png.mjs';
 import { crop, resize } from './lib/image.mjs';
 import { encodeWebpAlpha } from './lib/webp.mjs';
+import { ASKED, HOLD_FIELD } from '../../src/app/doorways/picture-memory.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 /** Where the part lies and what its pack.json says of its packer (a word: the pack leaves the folder alone). */
-export const ITEMS = { part: 'assets-src/items', recipe: 'assets-src/items/recipe.json', out: 'public/assets/items', folder: 'items', packer: 'items', json: 'pack.json' };
+// THE WORD OF THE ITEMS' PICTURES (the lead's order of Dec 4, 2026, 12:57 PM MT, point 2; the packs' builder's
+// line of 1:16 PM MT, point 5): each row of sheets[] carries the ledger's field `hold` with the ledger's word
+// `asked`: a single picture held only while something that can show it stands. Both names are the ledger's
+// own (src/app/doorways/picture-memory.mjs), read here and typed nowhere else in the pack.
+export const ITEMS = { part: 'assets-src/items', recipe: 'assets-src/items/recipe.json', out: 'public/assets/items', folder: 'items', packer: 'items', json: 'pack.json', hold: ASKED };
 const CHANNELS = 4;
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
@@ -165,7 +170,7 @@ export function buildItems(root = ROOT) {
     const file = `${it.id}.webp`;
     files.set(file, bytes);
     json.frames[`${it.id}/whole`] = { sheet: json.sheets.length, from: [rel(it.original)] };
-    json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes) });
+    json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), [HOLD_FIELD]: ITEMS.hold });
     json.memoryBytes += img.width * img.height * CHANNELS;
     facts.push({ id: it.id, file, width: img.width, height: img.height, bytes: bytes.length, cut: cutSize, scaled, cleared, pieces });
   }
@@ -230,6 +235,7 @@ export function checkItems({ root = ROOT, out = join(root, ITEMS.out) } = {}) {
     const b = readFileSync(path);
     files += 1; bytes += b.length;
     if (sha256(b) !== s.sha256) faults.push(`${where}/${s.file} is not the file pack.json names (sha256 differs)`);
+    if (s[HOLD_FIELD] !== ITEMS.hold) faults.push(`${where}/${s.file}: its row carries ${HOLD_FIELD} ${JSON.stringify(s[HOLD_FIELD] ?? null)}, not "${ITEMS.hold}"; run npm run art`);
     try {
       const [w, h] = webpSize(b, `${where}/${s.file}`);
       if (w !== s.width || h !== s.height) faults.push(`${where}/${s.file} is ${w} by ${h}; pack.json says ${s.width} by ${s.height}`);

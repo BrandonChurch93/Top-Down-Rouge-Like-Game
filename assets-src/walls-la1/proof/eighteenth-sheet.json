@@ -1,0 +1,501 @@
+{
+  "made": "python3 assets-src/walls-la1/proof17.py",
+  "trees": {
+    "t43": "e19d8229b12ffb97d7d5cd726feb5cdfbeaec1f9",
+    "main": "d45fe8dc611af1ea67b7b7bef1cdad44a11a66a1"
+  },
+  "pairs": {
+    "gate-wide": {
+      "px_that_differ": 199142,
+      "of_px": 2073600,
+      "t43": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --name gate --out out/sheet18",
+        "file": "game-LA1.3-gate-wide.png",
+        "sha256": "e55095cdcc7ac468658da64b1b2ef9ab429903c57ed02c69b4ed695cf3fae5c1",
+        "tick": 254,
+        "end": "reached",
+        "knight": {
+          "x": 0,
+          "y": -16.7573333333333
+        },
+        "view": {
+          "x": 0,
+          "y": -16.238,
+          "w": 24,
+          "h": 13.5,
+          "zoom": 1,
+          "hudTop": 2.594
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 12,
+        "box": [
+          370,
+          249,
+          1550,
+          479
+        ],
+        "cut": [
+          905,
+          294,
+          1195,
+          444
+        ]
+      },
+      "main": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --name gate --out out/sheet18",
+        "file": "game-LA1.3-gate-wide.png",
+        "sha256": "7d7203f97542e94b6b3264055f7950477066c50ca9230b464401f03094c106c9",
+        "tick": 254,
+        "end": "reached",
+        "knight": {
+          "x": 0,
+          "y": -16.7573333333333
+        },
+        "view": {
+          "x": 0,
+          "y": -16.238,
+          "w": 24,
+          "h": 13.5,
+          "zoom": 1,
+          "hudTop": 2.594
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 12,
+        "box": [
+          370,
+          249,
+          1550,
+          479
+        ],
+        "cut": [
+          905,
+          294,
+          1195,
+          444
+        ]
+      }
+    },
+    "gate-phoneUpright": {
+      "px_that_differ": 131532,
+      "of_px": 3013524,
+      "t43": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --name gate --out out/sheet18",
+        "file": "game-LA1.3-gate-phoneUpright.png",
+        "sha256": "668b146740036ee0467f6a49b8094c8e6367a6e4efdade89dc09667cd018cc79",
+        "tick": 253,
+        "end": "reached",
+        "knight": {
+          "x": 0,
+          "y": -16.733333333333295
+        },
+        "view": {
+          "x": 0,
+          "y": -12.2055,
+          "w": 12.225,
+          "h": 26.503,
+          "zoom": 1,
+          "hudTop": 5.957
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 12,
+        "box": [
+          0,
+          569,
+          1179,
+          799
+        ],
+        "cut": [
+          534,
+          614,
+          824,
+          764
+        ]
+      },
+      "main": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --name gate --out out/sheet18",
+        "file": "game-LA1.3-gate-phoneUpright.png",
+        "sha256": "f9f4c6d4157e50bf8262c8de10a7beaf278a9d4a8f56cf8171bcf9cc04fc18ef",
+        "tick": 253,
+        "end": "reached",
+        "knight": {
+          "x": 0,
+          "y": -16.733333333333295
+        },
+        "view": {
+          "x": 0,
+          "y": -12.2055,
+          "w": 12.225,
+          "h": 26.503,
+          "zoom": 1,
+          "hudTop": 5.957
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 12,
+        "box": [
+          0,
+          569,
+          1179,
+          799
+        ],
+        "cut": [
+          534,
+          614,
+          824,
+          764
+        ]
+      }
+    },
+    "side-wide": {
+      "px_that_differ": 72009,
+      "of_px": 2073600,
+      "t43": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --side --name side --out out/sheet18s",
+        "file": "game-LA1.3-side-wide.png",
+        "sha256": "c191a643248258af67e330faf17558495f1efc4b7d1fe9d74883bf204af3d248",
+        "tick": 253,
+        "end": "reached",
+        "knight": {
+          "x": -16.727999999999962,
+          "y": 0
+        },
+        "view": {
+          "x": -7.5,
+          "y": -0.5400000000152506,
+          "w": 24,
+          "h": 13.5,
+          "zoom": 1,
+          "hudTop": 2.594
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 11,
+        "box": [
+          0,
+          423,
+          530,
+          743
+        ],
+        "cut": [
+          0,
+          448,
+          290,
+          598
+        ]
+      },
+      "main": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --side --name side --out out/sheet18s",
+        "file": "game-LA1.3-side-wide.png",
+        "sha256": "6477f50acd4c1f9e24f0b03b03d9f650fb7f74489e263196368cdfe55649c64a",
+        "tick": 253,
+        "end": "reached",
+        "knight": {
+          "x": -16.727999999999962,
+          "y": 0
+        },
+        "view": {
+          "x": -7.5,
+          "y": -0.5400000000152506,
+          "w": 24,
+          "h": 13.5,
+          "zoom": 1,
+          "hudTop": 2.594
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 11,
+        "box": [
+          0,
+          423,
+          530,
+          743
+        ],
+        "cut": [
+          0,
+          448,
+          290,
+          598
+        ]
+      }
+    },
+    "side-phoneUpright": {
+      "px_that_differ": 248494,
+      "of_px": 3013524,
+      "t43": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --side --name side --out out/sheet18s",
+        "file": "game-LA1.3-side-phoneUpright.png",
+        "sha256": "f9e41625f611c2dadc02a34e144fa26511f09c9180f3e5879d897446fb2a9646",
+        "tick": 253,
+        "end": "reached",
+        "knight": {
+          "x": -16.72266666666663,
+          "y": 0
+        },
+        "view": {
+          "x": -13.3875,
+          "y": 0.7950899998716413,
+          "w": 12.225,
+          "h": 26.503,
+          "zoom": 1,
+          "hudTop": 5.957
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 12,
+        "box": [
+          0,
+          1041,
+          530,
+          1361
+        ],
+        "cut": [
+          0,
+          1066,
+          290,
+          1216
+        ]
+      },
+      "main": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --side --name side --out out/sheet18s",
+        "file": "game-LA1.3-side-phoneUpright.png",
+        "sha256": "80349a459bbce7dfa25e61e500e26d746696a9dab3328e591ff89057c4e2d416",
+        "tick": 253,
+        "end": "reached",
+        "knight": {
+          "x": -16.72266666666663,
+          "y": 0
+        },
+        "view": {
+          "x": -13.3875,
+          "y": 0.7950899998716413,
+          "w": 12.225,
+          "h": 26.503,
+          "zoom": 1,
+          "hudTop": 5.957
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 12,
+        "box": [
+          0,
+          1041,
+          530,
+          1361
+        ],
+        "cut": [
+          0,
+          1066,
+          290,
+          1216
+        ]
+      }
+    },
+    "rail-wide": {
+      "px_that_differ": 995831,
+      "of_px": 2073600,
+      "t43": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.5 --windows wide,phoneUpright --along 6 --in 1 --name rail --out out/sheet18r",
+        "file": "game-LA1.5-rail-wide.png",
+        "sha256": "085c8a346d5605747b39f5bc686507a9d9010c9e69cffe2101d48fab8a78d6f8",
+        "tick": 173,
+        "end": "reached",
+        "knight": {
+          "x": 5.865240912173315,
+          "y": -9.775424582409924
+        },
+        "view": {
+          "x": 6.0224378188260035,
+          "y": -9.238,
+          "w": 24,
+          "h": 13.5,
+          "zoom": 1,
+          "hudTop": 2.594
+        },
+        "bounds": {
+          "x0": null,
+          "y0": -11,
+          "x1": null,
+          "y1": 11
+        },
+        "enemies": 8,
+        "box": [
+          357,
+          249,
+          1537,
+          479
+        ],
+        "cut": [
+          802,
+          294,
+          1092,
+          444
+        ]
+      },
+      "main": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.5 --windows wide,phoneUpright --along 6 --in 1 --name rail --out out/sheet18r",
+        "file": "game-LA1.5-rail-wide.png",
+        "sha256": "6cf5087bde93b674219c4bde9cedd8e542a27d0a3686f7c9995884ea49217829",
+        "tick": 173,
+        "end": "reached",
+        "knight": {
+          "x": 5.865240912173315,
+          "y": -9.775424582409924
+        },
+        "view": {
+          "x": 6.0224378188260035,
+          "y": -9.238,
+          "w": 24,
+          "h": 13.5,
+          "zoom": 1,
+          "hudTop": 2.594
+        },
+        "bounds": {
+          "x0": null,
+          "y0": -11,
+          "x1": null,
+          "y1": 11
+        },
+        "enemies": 8,
+        "box": [
+          357,
+          249,
+          1537,
+          479
+        ],
+        "cut": [
+          802,
+          294,
+          1092,
+          444
+        ]
+      }
+    },
+    "rail-phoneUpright": {
+      "px_that_differ": 1521379,
+      "of_px": 3013524,
+      "t43": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.5 --windows wide,phoneUpright --along 6 --in 1 --name rail --out out/sheet18r",
+        "file": "game-LA1.5-rail-phoneUpright.png",
+        "sha256": "45d989c97781fd6fd3b85b3adaada9e6cce4060a6ed864c07c04eac859cb5553",
+        "tick": 173,
+        "end": "reached",
+        "knight": {
+          "x": 5.865240912173315,
+          "y": -9.775424582409924
+        },
+        "view": {
+          "x": 6.0224378188260035,
+          "y": -5.2055,
+          "w": 12.225,
+          "h": 26.503,
+          "zoom": 1,
+          "hudTop": 5.957
+        },
+        "bounds": {
+          "x0": null,
+          "y0": -11,
+          "x1": null,
+          "y1": 11
+        },
+        "enemies": 8,
+        "box": [
+          0,
+          569,
+          1179,
+          799
+        ],
+        "cut": [
+          429,
+          614,
+          719,
+          764
+        ]
+      },
+      "main": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.5 --windows wide,phoneUpright --along 6 --in 1 --name rail --out out/sheet18r",
+        "file": "game-LA1.5-rail-phoneUpright.png",
+        "sha256": "78631b6c45af78429a028e6181176f7ca2e4f4b82b00aae0638205ff5c7c660a",
+        "tick": 173,
+        "end": "reached",
+        "knight": {
+          "x": 5.865240912173315,
+          "y": -9.775424582409924
+        },
+        "view": {
+          "x": 6.0224378188260035,
+          "y": -5.2055,
+          "w": 12.225,
+          "h": 26.503,
+          "zoom": 1,
+          "hudTop": 5.957
+        },
+        "bounds": {
+          "x0": null,
+          "y0": -11,
+          "x1": null,
+          "y1": 11
+        },
+        "enemies": 8,
+        "box": [
+          0,
+          569,
+          1179,
+          799
+        ],
+        "cut": [
+          429,
+          614,
+          719,
+          764
+        ]
+      }
+    }
+  },
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "each_pair_one_tick_and_place": true,
+  "sheet": {
+    "file": "Dusk Knight - Working - The walls without their foot in the game, t43 beside main - eighteenth sheet - 2440x4504.jpg",
+    "bytes": 2963796,
+    "quality": 92,
+    "size": [
+      2440,
+      4504
+    ]
+  }
+}

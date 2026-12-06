@@ -165,7 +165,12 @@ BODY = {
             ('ram-recovery-2', "Recovery two, the shake: standing, the head turned and tilted hard to one side in a "
                                "shake so that one horn is high and the other low, one fore hoof stepping back."),
             ('ram-recovery-3', "Recovery three: the broad rest stance of image 1, the horns level.")),
-          pick='three keys, the card\'s three poses.'),
+          pick='three keys, the card\'s three poses.',
+          again={2: "Mind this above all, since the last try got it wrong: in the last try the shaking head was turned toward "
+                    "the camera and one horn was drawn uncoiled, a long thick club hanging off a small head. In every "
+                    "pose here the head is seen from the side as in image 1, the same size as in image 1, and both horns "
+                    "keep exactly the tight coil, the size and the bands of image 1. The shake of recovery two is small: "
+                    "the head is tipped a little, nose down and to the near side, and nothing more."}),
         P('breaker-tell-a', 'the wind-up of Wall Breaker, its first two keys', [(209, BREAKER_TELL)],
           B("These two are the first half of the wind-up of its great charge; it stays in one place, and each is a "
             "clearly different silhouette from the wind-up of its plain charge.",

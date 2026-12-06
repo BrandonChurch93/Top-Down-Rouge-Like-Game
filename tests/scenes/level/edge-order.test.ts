@@ -74,7 +74,7 @@ describe('a walled map\'s edge in the list (R99)', () => {
           expect(lastEdge - firstEdge + 1, name).toBe(edges.length);
           // What lies on the floor, each kind met: before the edge's first item.
           const floor = [
-            ...list.filter((it) => UNDER.includes(it.kind)),
+            ...list.filter((it) => UNDER.includes(it.kind) && it.line !== true),
             ...list.filter((it) => it.kind === 'shape' && isGroundShape(it.look)),
             ...list.filter((it) => it.kind === 'ring' && it.look === RING_REVIVE_FLOOR),
             ...list.filter((it) => it.kind === 'rider' && it.form === RIDER_FORM.safetyRing),

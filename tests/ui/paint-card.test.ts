@@ -85,14 +85,16 @@ describe('the card\'s copy of what a going ride never draws is freed at the ride
     }
   });
 
-  it('a ride told with its list: the card\'s copy of every single picture of the list is freed, those held before and those that came with the telling', async () => {
+  // Turned by the lead's ruling of Dec 4, 2026, 9:22 PM MT ("the ride's held kit pictures are sent through card
+  // at the telling"; src/ui/paint.ts `Kit.card`, tests/ui/paint-sent.test.ts): the list's pictures are the ride's.
+  it('a ride told with its list: the card\'s copy of the single pictures of the list is NOT freed, those held before and those that came with the telling', async () => {
     const freed: string[] = [];
     const kit = await kitOf(freed);
     kit.ask!(ONE);
     await kit.asked!();
     const one = kit.texture(ONE);
     await kit.hold!(RUN, [ONE, TWO]);
-    expect(sorted(freed)).toEqual([ONE, TWO]);
+    expect(freed).toEqual([]);
     expect(kit.texture(ONE)).toBe(one);
     expect(kit.texture(TWO)).toBeDefined();
   });

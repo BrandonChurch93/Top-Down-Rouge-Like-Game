@@ -22,10 +22,11 @@
 //
 // No number of the game is typed here.
 import { TAU, atan2, cos, hypot, sin } from '../../core/math';
-import { kitCard, proseNumber } from '../../data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, kitCard, proseNumber, soundCues, soundTriggers } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
 import { addEnemy, firstHit, moveRound, placeFree, shapeBox, solidGap, solidNormal, solidsOf } from '../contract/index';
-import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, EnemyForm, EnemyHit, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, DataId, Enemy, EnemyForm, EnemyHit, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import { sayMoment } from './beats';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
 export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier' | 'Breaker';
@@ -73,6 +74,13 @@ export interface Role<K extends RoleKit = RoleKit> {
   bodySize(data: SimData, land: number): { bodyR: number; hurtR: number };
   begin(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   move(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  /**
+   * A tick of the entry, before the role's loop is played: for the frame to call on every tick from the one
+   * `begin` was called on until the entry ends (ENEMIES-bosses.md l.227), so that a role can say a moment its
+   * plan names by an entry key. ASKED of the frame (index.ts, the boss builder's): until it calls this, a
+   * moment of an entry key is not said in a fight.
+   */
+  entry?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   rest(state: State, ctx: Ctx, fight: BossFight, body: Enemy, seconds: number): void;
   /**
    * A hit that lowered the health of a body of the fight (the boss's own, or a part's) and left the boss
@@ -300,33 +308,10 @@ export function strongerForm(state: State, ctx: Ctx, fight: BossFight): boolean 
 // The card's words
 
 /**
- * The one measure of a unit in a field of a kit card, for a length the plan's words give and the data does
- * not name yet (asked of the data agent Dec 3, 2026; WAITS for a name). Throws when the field holds none of
- * that unit, or several: a reading must be one number.
- */
-export function cardMeasure(code: KitCardCode, field: string, unit: string): number {
-  const found = (kitCard(code).fields[field]?.measures ?? []).filter((m) => m.unit === unit);
-  if (found.length !== 1) throw new Error(`the card ${code} holds ${found.length} measures in ${unit} in ${field}`);
-  return found[0]!.value;
-}
-
-/**
- * A number the plan's words give in a field of a kit card and the data does not name yet, read off the
- * card's own words in the data: the number that stands where the pattern's one group is ("in steps of 0.5 L").
- * WAITS for a name of the data.
- */
-export function cardWords(code: KitCardCode, field: string, pattern: RegExp): number {
-  const raw = kitCard(code).fields[field]?.raw ?? '';
-  const found = raw.match(pattern)?.[1];
-  const value = found === undefined ? NaN : Number(found);
-  if (!Number.isFinite(value)) throw new Error(`the card ${code} names no number in ${field} by ${pattern}`);
-  return value;
-}
-
-/**
- * A number of a role's own words in the plan (not of a card) that the data may name later: its value when
- * a setting of that name stands in the data, null while none does. What needs it stays off until then
- * (WAITS for the data agent; no stand-in is typed).
+ * A number of a role's own words in the plan (not of a card), read by its name: its value when a setting
+ * of that name stands in the data, null on a data set that holds none. What needs it is off there; no
+ * stand-in is typed. The names the five roles' own files read so (`bombardier.*`, `warlord.*`) are all
+ * in src/data/settings.json on main 739c642a; a signature's file answers for the names it reads.
  */
 export function namedOrNull(data: SimData, name: string): number | null {
   try {
@@ -341,15 +326,88 @@ export function namedOrNull(data: SimData, name: string): number | null {
 const COUNT_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
 /**
- * A count the plan writes as a word in a field of a kit card ("Up to three Fliers"), read off the card's own
- * words in the data: the word that stands where the pattern's one group is. WAITS for a name of the data.
+ * A count the plan writes as a word in the name of a sound cue ("last five seconds"), read off the cue's own
+ * name in the data: of the cue the data keys to this moment of every body, the word that stands where the
+ * pattern's one group is. Nothing (0) where the data holds no such cue or its name no such word.
  */
-export function cardCount(code: KitCardCode, field: string, pattern: RegExp): number {
-  const raw = kitCard(code).fields[field]?.raw ?? '';
-  const word = raw.match(pattern)?.[1]?.toLowerCase();
-  const at = word === undefined ? -1 : COUNT_WORDS.indexOf(word);
-  if (at < 0) throw new Error(`the card ${code} names no count in ${field} by ${pattern}`);
-  return at + 1;
+export function momentCount(moment: string, pattern: RegExp): number {
+  for (const [cue, lines] of Object.entries(soundTriggers.cues)) {
+    if (!lines.some((l) => l.trigger === 'bossBeat' && l.key === SOUND_KEY_ANY + SOUND_KEY_JOIN + moment)) continue;
+    const name = String((soundCues as Record<string, Record<string, string | number | null>>)[cue]?.['name'] ?? '');
+    const at = COUNT_WORDS.indexOf(name.match(pattern)?.[1]?.toLowerCase() ?? '');
+    if (at >= 0) return at + 1;
+  }
+  return 0;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The moments of a family's cue whose bodies more than one role plays (beats.ts, sayMoment: a cue is named at
+// one place of the folder; the lead's ruling of Dec 4, 2026, 8:58 PM MT). Each is sent for a body the data
+// keys the cue to, for no other; the roles call these where the moment is theirs.
+
+/**
+ * The family caltrop (game-plan/sound/cues.tsv: "small spikes scattered on the ground (Marksman Fall Back,
+ * Runner Caltrop Spill)", "the patch is thrown and lands"): said on the tick the caltrops land in their rings.
+ */
+export function sayCaltrops(ctx: Ctx, body: { id: number; body: DataId }): void {
+  sayMoment(ctx, body, 'B428');
+}
+
+/** The words the plan counts a key pose by ("third entry pose"). */
+const ORDER_WORDS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+
+/**
+ * The entry key a cue of the plan's sound list plays on, read off the cue's own row in the data ("third entry
+ * pose", "Entry key 3"); 0 where the list holds no such cue or its row names no entry key.
+ */
+export function entryKeyOf(cue: string): number {
+  const when = String((soundCues as Record<string, Record<string, string | number | null>>)[cue]?.['plays_when'] ?? '');
+  const word = when.match(/(\w+) entry pose/i)?.[1]?.toLowerCase() ?? '';
+  if (ORDER_WORDS.includes(word)) return ORDER_WORDS.indexOf(word) + 1;
+  const n = Number(when.match(/entry key (\d+)/i)?.[1] ?? 0);
+  return Number.isInteger(n) && n > 0 ? n : 0;
+}
+
+/**
+ * Whether this tick is the first of the entry key the cue's row names, of an entry begun on `from`: "each
+ * entry key is held `boss_entry_key_s`" (ENEMIES-bosses.md l.227), one after another from the tick the ring
+ * locks.
+ */
+export function entryKeyBegins(ctx: Ctx, cue: string, tick: Tick, from: Tick): boolean {
+  const key = entryKeyOf(cue);
+  return key > 0 && tick === from + ctx.ticks((key - 1) * ctx.data.number('boss_entry_key_s'));
+}
+
+/** The ticks a cue of the plan's sound list plays, by its own length there; 0 where the list holds no such cue or names no length. */
+export function cueTicks(ctx: Ctx, cue: string): number {
+  const s = Number((soundCues as Record<string, Record<string, string | number | null>>)[cue]?.['length_s'] ?? 0);
+  return Number.isFinite(s) && s > 0 ? ctx.ticks(s) : 0;
+}
+
+/**
+ * Whether this tick is the one on which the cue of a thing that falls begins: of a thing thrown or let go
+ * on `from` that lands on `landsAt` (`from` null on a tick after the throw's, where the asker keeps no tick
+ * of the throw: the throw's own tick was asked with it).
+ * PICK (game-plan/sound/cues.tsv, the cues of a falling thing, "between the throw or drop and the landing",
+ * name no tick between the two; the cues' own rows: "ending just before it lands", "cut just before it
+ * lands"): the cue begins its own length before the thing lands, so that it ends as the thing lands; on
+ * the tick of the throw where the fall is shorter than the cue.
+ */
+export function fallBegins(ctx: Ctx, cue: string, tick: Tick, from: Tick | null, landsAt: Tick): boolean {
+  const at = landsAt - cueTicks(ctx, cue);
+  return tick === (from === null ? at : Math.max(from, at));
+}
+
+/** The family falling_whistle's own word. */
+const FALL = 'B437';
+
+/**
+ * The family falling_whistle (game-plan/sound/cues.tsv: "a thrown or dropped thing falls toward its mark",
+ * "between the throw or drop and the landing"): said on the tick its fall's cue begins (`fallBegins`), of a
+ * thing thrown or let go on `from` that lands on `landsAt`. A role calls it on every tick of the fall.
+ */
+export function sayFall(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, from: Tick | null, landsAt: Tick): void {
+  if (fallBegins(ctx, FALL, tick, from, landsAt)) sayMoment(ctx, body, FALL);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -613,6 +671,11 @@ export function stepToward(body: Enemy, to: Vec, stride: number): boolean {
 
 /** No measure of the game: the rounding two bodies that touch may differ by (as the frame's own EDGE). */
 const EDGE = 1 / (1 << 30);
+
+/** True where two places are one, to the rounding two bodies that touch may differ by. */
+export function samePlace(a: Vec, b: Vec): boolean {
+  return dist(a, b) <= EDGE;
+}
 
 /** No measure of the game: how many times a place is put clear of a solid and back inside the wall (freeSpot). */
 const FREE_TRIES = 8;
@@ -1341,8 +1404,10 @@ export type { Beat, BeatEnd, BeatMark, BeatNow, BeatSeams, Ground, Joint } from 
  * frame's `boss.damage` lowers its health by the hit and never removes it; its role reads what it lost.
  * Its form is the contract's word `'part'` (CONTRACT 3, B15; src/sim/contract/types.ts, EnemyForm: "a boss's
  * part that is a target and is neither the boss nor a helper ... A reader that sorts by form treats a part as
- * the boss's: aimed at and hit like the boss, drawn by its `body`"). So the weapons read it as a hard body
- * and a big one for their aim, as they read its boss (src/sim/weapons/frame.ts, `isBig`: no push moves it).
+ * the boss's: aimed at and hit like the boss, drawn by its `body`"). So the weapons read it as a hard body,
+ * as they read its boss (src/sim/weapons/frame.ts, `hardBody`), and no hold and no push moves it (`thing`).
+ * It is NOT big (the lead's ruling of Dec 5, 2026, 3:53 AM MT, O1229; src/sim/weapons/frame.ts, `isBig`): the
+ * big-first weapons and the flash's order read bodies, and a part is big only as a body of the fight's one bar.
  * A part that is a thing is not its boss in two things, by the lead's rulings of Dec 4, 2026: it pays no
  * kill effect by a bar of its own (1:01 PM MT; the weapons' `stepped`), and it takes no Smite (4:28 PM MT,
  * on BALANCE-build.md l.89; the weapons' `smites`): "a part says for itself whether it takes Smite, and the

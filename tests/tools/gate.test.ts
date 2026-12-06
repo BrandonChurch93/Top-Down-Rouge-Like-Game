@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import * as gate from '../../tools/gate.mjs';
 import * as playproof from '../../tools/playproof.mjs';
+import { config } from '../../tools/lib.mjs';
 import { distSum, sameDist, sumLines, sumOfLines } from '../../tools/lib/dist-sum.mjs';
 
 /**
@@ -17,7 +18,7 @@ const FILE_LIMIT_MS = 60 * 1000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 // Every record below is made up in the test: made-up hashes, made-up names of levels, riders and ends.
-// No value of the game is typed; the nine pairs are the gate's own (the capture's WINDOWS and INPUTS).
+// No value of the game is typed; the pairs are the gate's own (the capture's WINDOWS and INPUTS), however many.
 /**
  * The limit of the one test that runs tools/gate.mjs as a process of its own, in ms: a loaded machine's, no number of
  * the game. The start of node and the gate's imports cost 647 ms in a whole npm test that ran alone (Dec 3, 2026, on
@@ -313,7 +314,7 @@ describe('npm run gate, M5 read from the records', () => {
   });
 });
 
-describe('npm run gate, PLAY read from the record of the nine pairs', () => {
+describe('npm run gate, PLAY read from the record of the pairs', () => {
   const expected = gate.expectedPairs();
   const fresh = { files: 3, bytes: 30, sha256: H1 };
   const path = gate.PLAY_RECORD;
@@ -326,8 +327,16 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
     path, fresh: fresh as typeof fresh | null, expected, exists: (_: string) => true, command: gate.PLAY_COMMAND,
   });
 
-  it('asks for nine pairs with nine different names, by the capture\'s own lists', () => {
-    expect(expected.length).toBe(9);
+  it('asks for a pair of every window with every input of the capture\'s own lists, each under a name of its own', () => {
+    // The count is the lists' own: nine while the capture played three windows, twelve with the sideways
+    // phone (the lead's ruling of Dec 4, 2026, 9:53 PM MT); no count is typed here.
+    const { WINDOWS, INPUTS } = playproof;
+    expect(WINDOWS.length).toBeGreaterThan(0);
+    expect(INPUTS.length).toBeGreaterThan(0);
+    expect(expected.length).toBe(WINDOWS.length * INPUTS.length);
+    for (const window of WINDOWS) for (const input of INPUTS) expect(expected).toContain(`${window}-${input}`);
+    // Every window the capture plays is a judged window of the config.
+    for (const window of WINDOWS) expect(Object.keys(config().windows)).toContain(window);
     expect(new Set(expected).size).toBe(expected.length);
     expect(gate.expectedPairs(['a', 'b'], ['x'])).toEqual(['a-x', 'b-x']);
   });
@@ -374,7 +383,7 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
     expect(gate.readPlay(broken).state).toBe('NOT GREEN');
   });
 
-  it('passes on nine pairs of this build, and names them and the folder of the stills', () => {
+  it('passes on every pair of this build, and names them and the folder of the stills', () => {
     const read = gate.readPlay(good());
     expect(read.state).toBe('PASS');
     expect(read.text).toContain(`${expected.length} of ${expected.length} pairs passed`);

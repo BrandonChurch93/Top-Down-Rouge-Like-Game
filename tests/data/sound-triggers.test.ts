@@ -1,7 +1,7 @@
 // What fires each sound cue, as code reads it. Every expected value is read from the made data or its
 // provenance; none is typed here.
 import { describe, expect, it } from 'vitest';
-import { SOUND_KEY_ANY, SOUND_KEY_JOIN, soundCues, soundCueIsLoose, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, soundCues, soundCueIsLoose, soundEnds, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
 import provenance from '../../src/data/provenance/sound-triggers.json';
 import views from '../../src/data/views.json';
 
@@ -28,6 +28,18 @@ describe('the sound triggers', () => {
     }
     expect(soundTriggers.counts.lines).toBe(lines);
     for (const t of soundTriggers.triggers) expect(prov.triggers[t.name]!.file).toBe(prov.where);
+  }, READS_MADE_DATA_MS);
+
+  it('lists no trigger that waits: each is named by a line that starts a cue or by an end of a loop, and each says who tells it (O1324)', () => {
+    // The lead's ruling of Dec 4, 2026, 11:03 PM MT (said by the mapper, row O1324): the word of the contract
+    // not yet written leaves the data. A trigger no line names is told by no one: it is a row that waits.
+    const named = new Set<string>();
+    for (const lines of Object.values(soundTriggers.cues)) for (const l of lines) named.add(l.trigger);
+    for (const lines of Object.values(soundEnds.ends)) for (const l of lines) named.add(l.trigger);
+    expect(soundTriggers.triggers.map((t) => t.name as string).filter((name) => !named.has(name))).toEqual([]);
+    // who tells a trigger is who tells some line of a cue: the counts by source are of the lines, part by part
+    const tellers = new Set(Object.keys(soundTriggers.counts.bySource).flatMap((s) => s.split('+')));
+    for (const t of soundTriggers.triggers) expect(tellers.has(t.source), `${t.name}: ${t.source}`).toBe(true);
   }, READS_MADE_DATA_MS);
 
   it('throws on a cue or a trigger the data does not hold, and says which cues are keyed by their own words', () => {

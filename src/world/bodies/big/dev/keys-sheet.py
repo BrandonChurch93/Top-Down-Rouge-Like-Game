@@ -4,6 +4,10 @@ same scale, on a dark ground; the ground line and the anchor's column are drawn 
 is seen. Writes proof/Dusk Knight - Work In Progress - <name> every cut key beside the approved painting ... .jpg
 
   python3 src/world/bodies/big/dev/keys-sheet.py assets-src/body-la1-giant-gargoyle-hound [share of the size, 0.5]
+                                                 [words for the file's name, as "keys of the branch on main aad6367d"]
+
+A sheet that shows a body of the game names the main it was made from (the lead's word of Dec 4, 2026, 10:32 PM MT):
+the third word is laid into the file's name before its size.
 
 Nothing is repainted: the keys are pasted as they are cut, scaled by one factor for the sheet (named in the file)."""
 import json, os, sys
@@ -18,6 +22,7 @@ REF = 'the approved painting'   # what the first cell of every row is: said in t
 def main():
     folder = sys.argv[1]
     share = float(sys.argv[2]) if len(sys.argv) > 2 else 0.5
+    made = ', ' + sys.argv[3] if len(sys.argv) > 3 else ''
     plan = json.load(open(os.path.join(folder, 'prepared.json'), encoding='utf8'))
     part = json.load(open(os.path.join(folder, 'part.json'), encoding='utf8'))
     index = json.load(open(os.path.join(folder, 'keys', 'index.json'), encoding='utf8'))
@@ -61,7 +66,7 @@ def main():
         if ' every cut key beside the ' in old:
             os.remove(os.path.join(folder, 'proof', old))
     name = (f"Dusk Knight - Work In Progress - {plan['name']} every cut key beside {REF} at {round(share * 100)} percent "
-            f"of the painting's size - {sheet.width}x{sheet.height}.jpg")
+            f"of the painting's size{made} - {sheet.width}x{sheet.height}.jpg")
     sheet.save(os.path.join(folder, 'proof', name), quality=92)
     print(name, os.path.getsize(os.path.join(folder, 'proof', name)))
 

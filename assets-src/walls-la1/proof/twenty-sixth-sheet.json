@@ -1,0 +1,1478 @@
+{
+  "made": "python3 assets-src/walls-la1/proof24.py",
+  "pick": {
+    "boar": {
+      "wide": 2,
+      "phoneUpright": 6
+    },
+    "box_L": {
+      "side": 0.36,
+      "over": 0.75,
+      "under": 0.25
+    },
+    "panel": {
+      "w_L": 3.4,
+      "over_L": 1.45,
+      "under_L": 0.7
+    },
+    "zoom": 3,
+    "clear_L": 0.3,
+    "differ": 6,
+    "min_px": 40,
+    "ground_pct": 95
+  },
+  "windows": {
+    "wide": {
+      "ticks": [
+        214,
+        215,
+        216,
+        217,
+        218,
+        219
+      ],
+      "knight": {
+        "x": 5.833333333333332,
+        "y": 0
+      },
+      "view": {
+        "x": 5.833336728283949,
+        "y": -0.5400000000000009,
+        "w": 24,
+        "h": 13.5
+      },
+      "px_per_L": 80.0,
+      "box": [
+        253,
+        523,
+        326,
+        603
+      ],
+      "panel": [
+        154,
+        467,
+        426,
+        639
+      ],
+      "bodies_of_the_rules": 11,
+      "px_of_the_first_bare_still_that_differ_between_a_and_c": 1368440,
+      "the_shake": [
+        {
+          "tick": 214,
+          "x": 0,
+          "y": 0,
+          "roll": 0,
+          "amplitudeL": 0
+        },
+        {
+          "tick": 215,
+          "x": 0,
+          "y": 0,
+          "roll": 0,
+          "amplitudeL": 0
+        },
+        {
+          "tick": 216,
+          "x": 0,
+          "y": 0,
+          "roll": 0,
+          "amplitudeL": 0
+        },
+        {
+          "tick": 217,
+          "x": 0,
+          "y": 0,
+          "roll": 0,
+          "amplitudeL": 0
+        },
+        {
+          "tick": 218,
+          "x": 0,
+          "y": 0,
+          "roll": 0,
+          "amplitudeL": 0
+        },
+        {
+          "tick": 219,
+          "x": 0,
+          "y": 0,
+          "roll": 0,
+          "amplitudeL": 0
+        }
+      ],
+      "the_shake_moves_the_picture_px": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "the_shake_rolls_the_picture_rad": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "paving_of_the_box": 0.525,
+      "the_boar_in_the_state_L": [
+        [
+          -2.6461,
+          -0.0046
+        ],
+        [
+          -2.6061,
+          -0.0046
+        ],
+        [
+          -2.5661,
+          -0.0045
+        ],
+        [
+          -2.5261,
+          -0.0045
+        ],
+        [
+          -2.4861,
+          -0.0045
+        ],
+        [
+          -2.4461,
+          -0.0045
+        ]
+      ],
+      "the_boar": 2,
+      "the_boar_from_the_knight_L": [
+        -8.48,
+        0.0
+      ],
+      "the_boar_moves_in_the_state_px": 16.0,
+      "the_boar_moves_in_the_state_px_across_and_down": [
+        16.0,
+        0.01
+      ],
+      "ways": {
+        "a": {
+          "ticks": [
+            {
+              "tick": 214,
+              "file": "out/work/floors/walk/a/walls-wide-bridge-deck-walk-0.png",
+              "sha256": "c97f4bc1118566e7f602f46fe19677a243cb4f80522d0333c238667b471d57b8",
+              "px": 1395,
+              "drawn_box": [
+                261,
+                539,
+                303,
+                590
+              ],
+              "drawn_middle": [
+                283.64,
+                565.73
+              ],
+              "apart": 36.33,
+              "ground_spread": 8.71,
+              "out": 0.829,
+              "paving_under_the_body": 0.573,
+              "bare": {
+                "file": "out/work/floors/walk/a/walls-wide-bridge-deck-walk-0-bare.png",
+                "sha256": "7d964f27c263f174d56aaf0cc666548289f42463d777244d6ad00176e59b61d5"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 15660,
+              "drawn_middle_less_the_shake": [
+                283.64,
+                565.73
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                2.0,
+                -17.1
+              ]
+            },
+            {
+              "tick": 215,
+              "file": "out/work/floors/walk/a/walls-wide-bridge-deck-walk-1.png",
+              "sha256": "ffa70d2a46ae6eef2871eaf520518f3c66ec67821233f77f5d246f4b6464cd80",
+              "px": 1410,
+              "drawn_box": [
+                264,
+                539,
+                307,
+                590
+              ],
+              "drawn_middle": [
+                286.96,
+                565.44
+              ],
+              "apart": 36.02,
+              "ground_spread": 8.7,
+              "out": 0.821,
+              "paving_under_the_body": 0.578,
+              "bare": {
+                "file": "out/work/floors/walk/a/walls-wide-bridge-deck-walk-1-bare.png",
+                "sha256": "fba6e803cd1471946be098e629bb70ae244fd94cf492a704ba4e6a5ba472a22b"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 16281,
+              "drawn_middle_less_the_shake": [
+                286.96,
+                565.44
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                2.12,
+                -17.4
+              ]
+            },
+            {
+              "tick": 216,
+              "file": "out/work/floors/walk/a/walls-wide-bridge-deck-walk-2.png",
+              "sha256": "60a11dd3857fa49e44f0a9b6b437e9382af220523f95974f2d5b433f52f2e174",
+              "px": 1419,
+              "drawn_box": [
+                267,
+                538,
+                310,
+                590
+              ],
+              "drawn_middle": [
+                290.22,
+                565.17
+              ],
+              "apart": 35.94,
+              "ground_spread": 8.6,
+              "out": 0.829,
+              "paving_under_the_body": 0.594,
+              "bare": {
+                "file": "out/work/floors/walk/a/walls-wide-bridge-deck-walk-2-bare.png",
+                "sha256": "c184cb695bdb2488525306b03b62a81fc7c584a5f52ca1944a4792fbd1095c51"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 16498,
+              "drawn_middle_less_the_shake": [
+                290.22,
+                565.17
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                2.18,
+                -17.67
+              ]
+            },
+            {
+              "tick": 217,
+              "file": "out/work/floors/walk/a/walls-wide-bridge-deck-walk-3.png",
+              "sha256": "bed9b15206201519cc627b8008667a0f417d61944f7fa27add9ea1e6ea70533f",
+              "px": 1563,
+              "drawn_box": [
+                270,
+                537,
+                312,
+                590
+              ],
+              "drawn_middle": [
+                291.34,
+                565.12
+              ],
+              "apart": 37.64,
+              "ground_spread": 8.68,
+              "out": 0.869,
+              "paving_under_the_body": 0.627,
+              "bare": {
+                "file": "out/work/floors/walk/a/walls-wide-bridge-deck-walk-3-bare.png",
+                "sha256": "513da4677f386f986b8cba80ddf18ce96ae08d02c38c0311597681a8f904ed50"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 16630,
+              "drawn_middle_less_the_shake": [
+                291.34,
+                565.12
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                0.1,
+                -17.72
+              ]
+            },
+            {
+              "tick": 218,
+              "file": "out/work/floors/walk/a/walls-wide-bridge-deck-walk-4.png",
+              "sha256": "9f5f0260938b2d3773c0d3cd8cce6457051d7e28627bafc1d68c53645ead0e5f",
+              "px": 1586,
+              "drawn_box": [
+                274,
+                537,
+                315,
+                590
+              ],
+              "drawn_middle": [
+                294.52,
+                564.79
+              ],
+              "apart": 37.52,
+              "ground_spread": 8.67,
+              "out": 0.866,
+              "paving_under_the_body": 0.647,
+              "bare": {
+                "file": "out/work/floors/walk/a/walls-wide-bridge-deck-walk-4-bare.png",
+                "sha256": "84cfa07b51142fe06726483ebec1613f50c773acf0549d99583193b954086518"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 16745,
+              "drawn_middle_less_the_shake": [
+                294.52,
+                564.79
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                0.08,
+                -18.05
+              ]
+            },
+            {
+              "tick": 219,
+              "file": "out/work/floors/walk/a/walls-wide-bridge-deck-walk-5.png",
+              "sha256": "370d86156611405d800b6ba1526d6d1c4c94529b7d5608ae0dbaf880c12352b8",
+              "px": 1608,
+              "drawn_box": [
+                277,
+                536,
+                319,
+                590
+              ],
+              "drawn_middle": [
+                297.82,
+                564.43
+              ],
+              "apart": 37.6,
+              "ground_spread": 8.61,
+              "out": 0.863,
+              "paving_under_the_body": 0.672,
+              "bare": {
+                "file": "out/work/floors/walk/a/walls-wide-bridge-deck-walk-5-bare.png",
+                "sha256": "29b1b1b3bd3ea558f658f851db871681e57d123d57c0c89fc69b40b5681aadc8"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 16634,
+              "drawn_middle_less_the_shake": [
+                297.82,
+                564.43
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                0.18,
+                -18.41
+              ]
+            }
+          ],
+          "the_boar_moves_in_the_drawn_picture_px": 14.18,
+          "the_drawn_boar_strays_from_the_state_and_the_shake_px": [
+            1.92,
+            1.31
+          ],
+          "and_from_the_state_alone_px": [
+            1.92,
+            1.31
+          ],
+          "mean_of_six": {
+            "apart": 36.842,
+            "ground_spread": 8.662,
+            "out": 0.846
+          },
+          "the_deck_from_tick_to_tick": {
+            "each": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "px_of_the_panel_that_move": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "c": {
+          "ticks": [
+            {
+              "tick": 214,
+              "file": "out/work/floors/walk/c/walls-wide-bridge-deck-walk-0.png",
+              "sha256": "4e4d0505c05b038e501a9e7a5dad8abd08af0be95e1360d480af03117ef43770",
+              "px": 1394,
+              "drawn_box": [
+                261,
+                539,
+                303,
+                590
+              ],
+              "drawn_middle": [
+                283.63,
+                565.73
+              ],
+              "apart": 36.41,
+              "ground_spread": 9.14,
+              "out": 0.811,
+              "paving_under_the_body": 0.573,
+              "bare": {
+                "file": "out/work/floors/walk/c/walls-wide-bridge-deck-walk-0-bare.png",
+                "sha256": "46fc0bc2361915d999547bf6ccb0c6def77458f41499d4ccd747af65f8b8747f"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 15659,
+              "drawn_middle_less_the_shake": [
+                283.63,
+                565.73
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                1.99,
+                -17.1
+              ]
+            },
+            {
+              "tick": 215,
+              "file": "out/work/floors/walk/c/walls-wide-bridge-deck-walk-1.png",
+              "sha256": "fb3525eedb7ed5924e660ae912939527bd5d86b90fb14a12481a810d767362e2",
+              "px": 1409,
+              "drawn_box": [
+                264,
+                539,
+                307,
+                590
+              ],
+              "drawn_middle": [
+                286.95,
+                565.45
+              ],
+              "apart": 36.1,
+              "ground_spread": 9.13,
+              "out": 0.799,
+              "paving_under_the_body": 0.578,
+              "bare": {
+                "file": "out/work/floors/walk/c/walls-wide-bridge-deck-walk-1-bare.png",
+                "sha256": "896d0c012408b90b58099c0d6d272fdbc9d8f36cc370d9bc22ce1c37b8ef7018"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 16283,
+              "drawn_middle_less_the_shake": [
+                286.95,
+                565.45
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                2.11,
+                -17.39
+              ]
+            },
+            {
+              "tick": 216,
+              "file": "out/work/floors/walk/c/walls-wide-bridge-deck-walk-2.png",
+              "sha256": "a75ce6579d1989a735caf14912d165165bdf77d9a8a04dbf3426876fd1eaf3fa",
+              "px": 1419,
+              "drawn_box": [
+                267,
+                538,
+                310,
+                590
+              ],
+              "drawn_middle": [
+                290.22,
+                565.17
+              ],
+              "apart": 36.02,
+              "ground_spread": 9.0,
+              "out": 0.811,
+              "paving_under_the_body": 0.594,
+              "bare": {
+                "file": "out/work/floors/walk/c/walls-wide-bridge-deck-walk-2-bare.png",
+                "sha256": "90ec3941dcbb89733578cf3462937b575bc624f9b21268bec2026f9ca3c5910c"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 16493,
+              "drawn_middle_less_the_shake": [
+                290.22,
+                565.17
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                2.18,
+                -17.67
+              ]
+            },
+            {
+              "tick": 217,
+              "file": "out/work/floors/walk/c/walls-wide-bridge-deck-walk-3.png",
+              "sha256": "514f542c05afbd21394efc4e1e555f6ebf99bb134de78a2aa5677310ef6a627f",
+              "px": 1564,
+              "drawn_box": [
+                270,
+                537,
+                312,
+                590
+              ],
+              "drawn_middle": [
+                291.33,
+                565.11
+              ],
+              "apart": 37.67,
+              "ground_spread": 9.08,
+              "out": 0.854,
+              "paving_under_the_body": 0.627,
+              "bare": {
+                "file": "out/work/floors/walk/c/walls-wide-bridge-deck-walk-3-bare.png",
+                "sha256": "e90df39d54b95750f83ac233eab3dcd73c2d7bb4c6c7ae3d89e5e59499016b98"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 16629,
+              "drawn_middle_less_the_shake": [
+                291.33,
+                565.11
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                0.09,
+                -17.73
+              ]
+            },
+            {
+              "tick": 218,
+              "file": "out/work/floors/walk/c/walls-wide-bridge-deck-walk-4.png",
+              "sha256": "65747b4454f484c5ebbf090ce41dd2d3fa22718efa5139af6e4b785f30c423b0",
+              "px": 1587,
+              "drawn_box": [
+                274,
+                537,
+                315,
+                590
+              ],
+              "drawn_middle": [
+                294.52,
+                564.79
+              ],
+              "apart": 37.54,
+              "ground_spread": 9.05,
+              "out": 0.855,
+              "paving_under_the_body": 0.647,
+              "bare": {
+                "file": "out/work/floors/walk/c/walls-wide-bridge-deck-walk-4-bare.png",
+                "sha256": "c4cca8493ebfcaeeaa58276dba40790a2ebec3c05fffc8d9b500fd026c463f23"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 16743,
+              "drawn_middle_less_the_shake": [
+                294.52,
+                564.79
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                0.08,
+                -18.05
+              ]
+            },
+            {
+              "tick": 219,
+              "file": "out/work/floors/walk/c/walls-wide-bridge-deck-walk-5.png",
+              "sha256": "37111e4a76451ed4fe934f31e1b0569eec185ca9e06fac87fa372f3c1d3e4928",
+              "px": 1608,
+              "drawn_box": [
+                277,
+                536,
+                319,
+                590
+              ],
+              "drawn_middle": [
+                297.82,
+                564.43
+              ],
+              "apart": 37.68,
+              "ground_spread": 8.96,
+              "out": 0.853,
+              "paving_under_the_body": 0.672,
+              "bare": {
+                "file": "out/work/floors/walk/c/walls-wide-bridge-deck-walk-5-bare.png",
+                "sha256": "99af4c457f50170d1ea3692a312fb868e6d18eab7fb541a0497d472cafc48cbe"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 16633,
+              "drawn_middle_less_the_shake": [
+                297.82,
+                564.43
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                0.18,
+                -18.41
+              ]
+            }
+          ],
+          "the_boar_moves_in_the_drawn_picture_px": 14.19,
+          "the_drawn_boar_strays_from_the_state_and_the_shake_px": [
+            1.91,
+            1.31
+          ],
+          "and_from_the_state_alone_px": [
+            1.91,
+            1.31
+          ],
+          "mean_of_six": {
+            "apart": 36.903,
+            "ground_spread": 9.06,
+            "out": 0.831
+          },
+          "the_deck_from_tick_to_tick": {
+            "each": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "px_of_the_panel_that_move": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "a_from_c": [
+        {
+          "tick": 214,
+          "px_that_differ_in_the_still": 1362238,
+          "px_that_differ_in_the_panel": 29890
+        },
+        {
+          "tick": 215,
+          "px_that_differ_in_the_still": 1361999,
+          "px_that_differ_in_the_panel": 29914
+        },
+        {
+          "tick": 216,
+          "px_that_differ_in_the_still": 1361877,
+          "px_that_differ_in_the_panel": 29903
+        },
+        {
+          "tick": 217,
+          "px_that_differ_in_the_still": 1361640,
+          "px_that_differ_in_the_panel": 29834
+        },
+        {
+          "tick": 218,
+          "px_that_differ_in_the_still": 1361391,
+          "px_that_differ_in_the_panel": 29794
+        },
+        {
+          "tick": 219,
+          "px_that_differ_in_the_still": 1361354,
+          "px_that_differ_in_the_panel": 29775
+        }
+      ],
+      "under_the_shake": {
+        "ticks": [
+          300,
+          301,
+          302
+        ],
+        "the_shake_moves_the_picture_px": [
+          [
+            1.83,
+            -2.61
+          ],
+          [
+            -3.56,
+            4.81
+          ],
+          [
+            -3.79,
+            1.61
+          ]
+        ],
+        "ways": {
+          "a": {
+            "each": [
+              14.892,
+              13.036
+            ],
+            "mean": 13.964,
+            "files": [
+              {
+                "file": "out/work/floors/walk/a/walls-wide-bridge-deck-then-0-bare.png",
+                "sha256": "62930ecd4cf6d9f25c29e95836b5cb20cd8d8d24c2f691a9c602249d02f58d35"
+              },
+              {
+                "file": "out/work/floors/walk/a/walls-wide-bridge-deck-then-1-bare.png",
+                "sha256": "20b3e69ccb623920cd569a68cf3db19edbca13796a3c68eb39c52bdbdd45ca25"
+              },
+              {
+                "file": "out/work/floors/walk/a/walls-wide-bridge-deck-then-2-bare.png",
+                "sha256": "9b6e76789b88cd08a213e1cd9bd909ac36247cb5b45950e83d4842d330115b04"
+              }
+            ]
+          },
+          "c": {
+            "each": [
+              17.963,
+              16.437
+            ],
+            "mean": 17.2,
+            "files": [
+              {
+                "file": "out/work/floors/walk/c/walls-wide-bridge-deck-then-0-bare.png",
+                "sha256": "966cdedc64bf63647a13fd12c7b59a9c708f141aaeffc35e2417429a0ed4565e"
+              },
+              {
+                "file": "out/work/floors/walk/c/walls-wide-bridge-deck-then-1-bare.png",
+                "sha256": "d03e4a59d4aa92b55584410a80abd05f3ec94bb3b2155de271c56e623585a20e"
+              },
+              {
+                "file": "out/work/floors/walk/c/walls-wide-bridge-deck-then-2-bare.png",
+                "sha256": "2bd763f6e4e1450ec94d1ad94947e2c6abb5cfef46bb3ddeb4f246e7bc1ad155"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "phoneUpright": {
+      "ticks": [
+        214,
+        215,
+        216,
+        217,
+        218,
+        219
+      ],
+      "knight": {
+        "x": 5.833333333333332,
+        "y": 0
+      },
+      "view": {
+        "x": 5.833336728283949,
+        "y": -0.7515302299438034,
+        "w": 12.22500324030027,
+        "h": 26.503060459887607
+      },
+      "px_per_L": 96.442,
+      "box": [
+        854,
+        1247,
+        943,
+        1346
+      ],
+      "panel": [
+        734,
+        1180,
+        1062,
+        1387
+      ],
+      "bodies_of_the_rules": 10,
+      "px_of_the_first_bare_still_that_differ_between_a_and_c": 1602238,
+      "the_shake": [
+        {
+          "tick": 214,
+          "x": 0,
+          "y": 0,
+          "roll": 0,
+          "amplitudeL": 0
+        },
+        {
+          "tick": 215,
+          "x": 0,
+          "y": 0,
+          "roll": 0,
+          "amplitudeL": 0
+        },
+        {
+          "tick": 216,
+          "x": 0,
+          "y": 0,
+          "roll": 0,
+          "amplitudeL": 0
+        },
+        {
+          "tick": 217,
+          "x": 0,
+          "y": 0,
+          "roll": 0,
+          "amplitudeL": 0
+        },
+        {
+          "tick": 218,
+          "x": 0,
+          "y": 0,
+          "roll": 0,
+          "amplitudeL": 0
+        },
+        {
+          "tick": 219,
+          "x": 0,
+          "y": 0,
+          "roll": 0,
+          "amplitudeL": 0
+        }
+      ],
+      "the_shake_moves_the_picture_px": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "the_shake_rolls_the_picture_rad": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "paving_of_the_box": 0.759,
+      "the_boar_in_the_state_L": [
+        [
+          9.1342,
+          -0.3205
+        ],
+        [
+          9.0944,
+          -0.3167
+        ],
+        [
+          9.0546,
+          -0.3128
+        ],
+        [
+          9.0147,
+          -0.3089
+        ],
+        [
+          8.9749,
+          -0.3051
+        ],
+        [
+          8.9351,
+          -0.3012
+        ]
+      ],
+      "the_boar": 6,
+      "the_boar_from_the_knight_L": [
+        3.3,
+        -0.32
+      ],
+      "the_boar_moves_in_the_state_px": 19.29,
+      "the_boar_moves_in_the_state_px_across_and_down": [
+        -19.2,
+        1.86
+      ],
+      "ways": {
+        "a": {
+          "ticks": [
+            {
+              "tick": 214,
+              "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-walk-0.png",
+              "sha256": "06c45c14dff81a4cf5b393de894bcc2fd9b708891cbd7332cd589384ee82bc53",
+              "px": 2017,
+              "drawn_box": [
+                883,
+                1267,
+                933,
+                1328
+              ],
+              "drawn_middle": [
+                905.92,
+                1298.56
+              ],
+              "apart": 34.99,
+              "ground_spread": 7.6,
+              "out": 0.884,
+              "paving_under_the_body": 0.797,
+              "bare": {
+                "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-walk-0-bare.png",
+                "sha256": "29b1087cb7a73ed5ed95de8b662f71c3689323475e206bfa3cc76d6d74d3c11e"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 19455,
+              "drawn_middle_less_the_shake": [
+                905.92,
+                1298.56
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                -1.92,
+                -21.01
+              ]
+            },
+            {
+              "tick": 215,
+              "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-walk-1.png",
+              "sha256": "5a371094613a61beaca5f0485f3292f3310d696bc64c6c80884870e840f0a74c",
+              "px": 2019,
+              "drawn_box": [
+                879,
+                1267,
+                929,
+                1328
+              ],
+              "drawn_middle": [
+                902.0,
+                1298.8
+              ],
+              "apart": 35.38,
+              "ground_spread": 7.54,
+              "out": 0.885,
+              "paving_under_the_body": 0.784,
+              "bare": {
+                "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-walk-1-bare.png",
+                "sha256": "7189e191482c81ca17eb9af3511c1219c39f1185d132b5ad1ca0cf8b972d633d"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 20056,
+              "drawn_middle_less_the_shake": [
+                902.0,
+                1298.8
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                -2.0,
+                -21.14
+              ]
+            },
+            {
+              "tick": 216,
+              "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-walk-2.png",
+              "sha256": "3181df8673c0c69a7cc2a45a886ec3f893142e8d03a65d9f7a7debca9381fa20",
+              "px": 2030,
+              "drawn_box": [
+                875,
+                1267,
+                925,
+                1328
+              ],
+              "drawn_middle": [
+                898.13,
+                1298.85
+              ],
+              "apart": 35.57,
+              "ground_spread": 7.52,
+              "out": 0.893,
+              "paving_under_the_body": 0.755,
+              "bare": {
+                "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-walk-2-bare.png",
+                "sha256": "46ad17c852c29c772d773c3757252f3d0e3243809c50a90c6e870a1d86af9171"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 20288,
+              "drawn_middle_less_the_shake": [
+                898.13,
+                1298.85
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                -2.03,
+                -21.46
+              ]
+            },
+            {
+              "tick": 217,
+              "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-walk-3.png",
+              "sha256": "e9e13ef78be98335fbebfe4b9217cb17760c091def2ee1909c72757dc4c893a5",
+              "px": 2058,
+              "drawn_box": [
+                871,
+                1266,
+                921,
+                1329
+              ],
+              "drawn_middle": [
+                894.29,
+                1298.92
+              ],
+              "apart": 35.57,
+              "ground_spread": 7.49,
+              "out": 0.889,
+              "paving_under_the_body": 0.726,
+              "bare": {
+                "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-walk-3-bare.png",
+                "sha256": "654cdee7c484af630b5a552682b4c289ccc99d9f263c411276e524adef2fd847"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 20803,
+              "drawn_middle_less_the_shake": [
+                894.29,
+                1298.92
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                -2.03,
+                -21.76
+              ]
+            },
+            {
+              "tick": 218,
+              "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-walk-4.png",
+              "sha256": "6c40b6908c71a53f24d1a3bab3eb2ac4b9c25cd0fea48e3df9d3cfd94cf3eb11",
+              "px": 2267,
+              "drawn_box": [
+                867,
+                1266,
+                918,
+                1329
+              ],
+              "drawn_middle": [
+                891.66,
+                1299.72
+              ],
+              "apart": 36.91,
+              "ground_spread": 7.42,
+              "out": 0.899,
+              "paving_under_the_body": 0.733,
+              "bare": {
+                "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-walk-4-bare.png",
+                "sha256": "1f439629543d0f5c36ae966bfb35b7c26b3c58b335483bae2ba00750c7262dfc"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 20700,
+              "drawn_middle_less_the_shake": [
+                891.66,
+                1299.72
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                -0.82,
+                -21.34
+              ]
+            },
+            {
+              "tick": 219,
+              "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-walk-5.png",
+              "sha256": "fb4ed3f7bcc292c9f7f851f525f2f8593dbaa5a23f836ad61a6cd9eef535a3ec",
+              "px": 2311,
+              "drawn_box": [
+                863,
+                1266,
+                914,
+                1330
+              ],
+              "drawn_middle": [
+                887.83,
+                1299.71
+              ],
+              "apart": 36.75,
+              "ground_spread": 7.39,
+              "out": 0.895,
+              "paving_under_the_body": 0.73,
+              "bare": {
+                "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-walk-5-bare.png",
+                "sha256": "5745a309176bd13ec642bf1f97c786c31fc97d57bcd0970fc716d1d52ac55e24"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 20549,
+              "drawn_middle_less_the_shake": [
+                887.83,
+                1299.71
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                -0.81,
+                -21.72
+              ]
+            }
+          ],
+          "the_boar_moves_in_the_drawn_picture_px": 18.12,
+          "the_drawn_boar_strays_from_the_state_and_the_shake_px": [
+            1.11,
+            0.75
+          ],
+          "and_from_the_state_alone_px": [
+            1.11,
+            0.76
+          ],
+          "mean_of_six": {
+            "apart": 35.862,
+            "ground_spread": 7.493,
+            "out": 0.891
+          },
+          "the_deck_from_tick_to_tick": {
+            "each": [
+              0.817,
+              1.844,
+              1.232,
+              1.09,
+              0.586
+            ],
+            "mean": 1.114,
+            "px_of_the_panel_that_move": [
+              4772,
+              10177,
+              9865,
+              9356,
+              8157
+            ]
+          }
+        },
+        "c": {
+          "ticks": [
+            {
+              "tick": 214,
+              "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-walk-0.png",
+              "sha256": "59e146c0f54ccf11cb6dd5223b04dacac733f5340f509e58bbece170c30f8cc8",
+              "px": 2015,
+              "drawn_box": [
+                883,
+                1267,
+                933,
+                1328
+              ],
+              "drawn_middle": [
+                905.91,
+                1298.53
+              ],
+              "apart": 35.14,
+              "ground_spread": 8.54,
+              "out": 0.848,
+              "paving_under_the_body": 0.797,
+              "bare": {
+                "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-walk-0-bare.png",
+                "sha256": "37d85ab3728ed98fa61d33d6f095c260ccac1330977c800cd1bfec67e90d9a0a"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 19445,
+              "drawn_middle_less_the_shake": [
+                905.91,
+                1298.53
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                -1.93,
+                -21.04
+              ]
+            },
+            {
+              "tick": 215,
+              "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-walk-1.png",
+              "sha256": "348378ff78b0c9c73d09e5306a6ea1a5f2fdd25fbb6f9770d81a651a7a673f0d",
+              "px": 2018,
+              "drawn_box": [
+                879,
+                1267,
+                929,
+                1328
+              ],
+              "drawn_middle": [
+                901.99,
+                1298.79
+              ],
+              "apart": 35.6,
+              "ground_spread": 8.48,
+              "out": 0.852,
+              "paving_under_the_body": 0.784,
+              "bare": {
+                "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-walk-1-bare.png",
+                "sha256": "1cf75460814a72959c859fa4f5049fe0b11feafe1e1dc460931ff86254f71e39"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 20052,
+              "drawn_middle_less_the_shake": [
+                901.99,
+                1298.79
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                -2.01,
+                -21.15
+              ]
+            },
+            {
+              "tick": 216,
+              "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-walk-2.png",
+              "sha256": "8dab03e935e24d0feaec5d23479e8c6e0c38cddd63601aa2e724fd1028d56e6b",
+              "px": 2030,
+              "drawn_box": [
+                875,
+                1267,
+                925,
+                1328
+              ],
+              "drawn_middle": [
+                898.13,
+                1298.85
+              ],
+              "apart": 35.79,
+              "ground_spread": 8.46,
+              "out": 0.857,
+              "paving_under_the_body": 0.755,
+              "bare": {
+                "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-walk-2-bare.png",
+                "sha256": "437aedde8705271d0613ba63ebd43a5d81c111171a65e94b0bd2e4deb0575130"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 20284,
+              "drawn_middle_less_the_shake": [
+                898.13,
+                1298.85
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                -2.03,
+                -21.46
+              ]
+            },
+            {
+              "tick": 217,
+              "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-walk-3.png",
+              "sha256": "41bcd1181e1181c8589373ed166baad1777593c498897003f7bce566340a4c5c",
+              "px": 2061,
+              "drawn_box": [
+                871,
+                1266,
+                921,
+                1329
+              ],
+              "drawn_middle": [
+                894.29,
+                1298.94
+              ],
+              "apart": 35.68,
+              "ground_spread": 8.46,
+              "out": 0.855,
+              "paving_under_the_body": 0.726,
+              "bare": {
+                "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-walk-3-bare.png",
+                "sha256": "c9f856e84a36adf211123a91661c236a15fe78a9804ebc0465c39191cbee4590"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 20792,
+              "drawn_middle_less_the_shake": [
+                894.29,
+                1298.94
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                -2.03,
+                -21.74
+              ]
+            },
+            {
+              "tick": 218,
+              "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-walk-4.png",
+              "sha256": "8a260eec65aa119ec8d19f742e7a74f33dc975fe4532501ae99db4db869c8bba",
+              "px": 2267,
+              "drawn_box": [
+                867,
+                1266,
+                917,
+                1329
+              ],
+              "drawn_middle": [
+                891.64,
+                1299.72
+              ],
+              "apart": 37.09,
+              "ground_spread": 8.39,
+              "out": 0.87,
+              "paving_under_the_body": 0.733,
+              "bare": {
+                "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-walk-4-bare.png",
+                "sha256": "0122f7e39e8af9f203c853c1c97760873c3ac83d740fa50d6be8d844eca9e9ca"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 20696,
+              "drawn_middle_less_the_shake": [
+                891.64,
+                1299.72
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                -0.84,
+                -21.34
+              ]
+            },
+            {
+              "tick": 219,
+              "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-walk-5.png",
+              "sha256": "69337d2df02c4ebbeabfd0a44d0b49e191d77b678ec101bc81dfd48aea3d64b3",
+              "px": 2311,
+              "drawn_box": [
+                863,
+                1266,
+                914,
+                1330
+              ],
+              "drawn_middle": [
+                887.84,
+                1299.71
+              ],
+              "apart": 36.9,
+              "ground_spread": 8.4,
+              "out": 0.861,
+              "paving_under_the_body": 0.73,
+              "bare": {
+                "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-walk-5-bare.png",
+                "sha256": "a5937b97d99e91e5fffc056243f75e37cd890f2f29d45aebedd83a0b3d08c0d6"
+              },
+              "px_that_differ_from_the_bare_still_outside_the_box": 20547,
+              "drawn_middle_less_the_shake": [
+                887.84,
+                1299.71
+              ],
+              "drawn_less_the_shake_less_the_state": [
+                -0.8,
+                -21.72
+              ]
+            }
+          ],
+          "the_boar_moves_in_the_drawn_picture_px": 18.1,
+          "the_drawn_boar_strays_from_the_state_and_the_shake_px": [
+            1.13,
+            0.7
+          ],
+          "and_from_the_state_alone_px": [
+            1.13,
+            0.71
+          ],
+          "mean_of_six": {
+            "apart": 36.033,
+            "ground_spread": 8.455,
+            "out": 0.857
+          },
+          "the_deck_from_tick_to_tick": {
+            "each": [
+              0.812,
+              1.837,
+              1.228,
+              1.089,
+              0.586
+            ],
+            "mean": 1.11,
+            "px_of_the_panel_that_move": [
+              4771,
+              10178,
+              9850,
+              9353,
+              8153
+            ]
+          }
+        }
+      },
+      "a_from_c": [
+        {
+          "tick": 214,
+          "px_that_differ_in_the_still": 1594182,
+          "px_that_differ_in_the_panel": 48461
+        },
+        {
+          "tick": 215,
+          "px_that_differ_in_the_still": 1593813,
+          "px_that_differ_in_the_panel": 48489
+        },
+        {
+          "tick": 216,
+          "px_that_differ_in_the_still": 1593843,
+          "px_that_differ_in_the_panel": 48525
+        },
+        {
+          "tick": 217,
+          "px_that_differ_in_the_still": 1593834,
+          "px_that_differ_in_the_panel": 48528
+        },
+        {
+          "tick": 218,
+          "px_that_differ_in_the_still": 1593875,
+          "px_that_differ_in_the_panel": 48420
+        },
+        {
+          "tick": 219,
+          "px_that_differ_in_the_still": 1594310,
+          "px_that_differ_in_the_panel": 48370
+        }
+      ],
+      "under_the_shake": {
+        "ticks": [
+          300,
+          301,
+          302
+        ],
+        "the_shake_moves_the_picture_px": [
+          [
+            2.97,
+            -4.23
+          ],
+          [
+            -5.77,
+            7.8
+          ],
+          [
+            -6.15,
+            2.61
+          ]
+        ],
+        "ways": {
+          "a": {
+            "each": [
+              15.393,
+              14.147
+            ],
+            "mean": 14.77,
+            "files": [
+              {
+                "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-then-0-bare.png",
+                "sha256": "ce3bbfdba2f7276ebb608a7f0f39bb54d0b6d27eb901be0b8e5569b0952f4460"
+              },
+              {
+                "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-then-1-bare.png",
+                "sha256": "84210fa8ede2cf3574a22153f0558166fae6842d1f21ae161fd632634dafe4e7"
+              },
+              {
+                "file": "out/work/floors/walk/a/walls-phoneUpright-bridge-deck-then-2-bare.png",
+                "sha256": "7dd55d28181367032ba3bf57fc2259c670f1553e1d31cf9e45690b0b926b8bac"
+              }
+            ]
+          },
+          "c": {
+            "each": [
+              18.904,
+              18.039
+            ],
+            "mean": 18.471,
+            "files": [
+              {
+                "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-then-0-bare.png",
+                "sha256": "78f529060a768b2a7b28de4a46af4029c776e847a859c57e2401e20fe537ebc5"
+              },
+              {
+                "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-then-1-bare.png",
+                "sha256": "54db293bbbdf9cceb7e0801b75c683dc15758b6ccd32b4fa89925282028df0db"
+              },
+              {
+                "file": "out/work/floors/walk/c/walls-phoneUpright-bridge-deck-then-2-bare.png",
+                "sha256": "d37234159bee64f03c36bce379840332a81c18e566cbbbcaf736c845d30fcb34"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "tree": "9fe9c3ccdb629933a764f44f8c879b789dd85512",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "made_stills": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 0,11 --near 0.3 --seconds 40 --seed 20261202 --bridge --along 6 --deck --own-view --wait 2 --feet --packed --walk 6 --walk-from 214 --walk-then 300,3",
+  "files": {
+    "a_from": "out/work/floors/pave/ruled",
+    "px_of_the_six_twins_that_differ_between_a_and_c": 76597,
+    "quiet": 0.5,
+    "fine_px": 1.5
+  },
+  "the_sheet_is_made_on": "9fe9c3ccdb629933a764f44f8c879b789dd85512",
+  "moved_between_the_stills_tree_and_this_one": [],
+  "the_tree_holds_main": "739c642a341e7e1b8c9d7a00e1d868af4a47ebbf",
+  "sheet": {
+    "file": "Dusk Knight - Working - A Boar Raider walking over the Bridge's paving, way (c) beside way (a), six ticks, the tree holds main 739c642a - twenty-sixth sheet - 1282x7465.jpg",
+    "bytes": 2867028,
+    "quality": 92,
+    "size": [
+      1282,
+      7465
+    ]
+  }
+}

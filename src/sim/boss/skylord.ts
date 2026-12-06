@@ -14,14 +14,18 @@
 // LA4-scorched-wastes.md l.123, l.128, l.131) the block of S2 rolls on after it landed (`drop.roll`,
 // `rollOn`). It is the role's, not a signature's (the lead's word to SIGNS A, Dec 3, 2026, 4:25 AM MT).
 //
-// WAITS FOR CONTRACT 3 (asked of the mapper Dec 3, 2026):
+// WAITS FOR THE CONTRACT (asked of the mapper Dec 3, 2026; CONTRACT 3 carries no height):
 // - A boss in the air. Today the body carries `targetable` alone: it is false while the Skylord is out of the
 //   view (the Swoop's wind-up, l.433) and true otherwise (l.421 "It can be hit whenever it is on screen").
 //   Where it is (on the ground, in the air, out of the view) stands in this role's bag as `air`, for the
 //   scene's shadow, until the contract carries a height.
+// ON CONTRACT 3:
 // - The fallen block as a solid (l.444): a barrier of the field (field.raise of CONTRACT 3), from the tick
 //   it lies to the tick it crumbles away, taken off where a signature shatters or takes it. The blocks stand
 //   in this role's bag too (`blocks`: where, how wide, until when, the barrier's id).
+// - For the block's picture (the scene's; no rule reads them): the first tick a lane ended at a block
+//   (`Block.lanedAt`), and every block that went off the floor with the tick and the kind of its end (the
+//   bag's `gone`: `shattered`, `spent`, `taken`).
 // - The second lane of the Cross Swoop as a preview (l.465, `mark_state` = `preview`). Its hazard stands in
 //   the phase `tell` from the first moment; it says the contract's `mark.preview` (H7) until its fill starts,
 //   and `mark_state` in its own bag beside it.
@@ -33,11 +37,12 @@ import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kit
 import { addHazard, enemyById, wholeOf } from '../contract/index';
 import type { BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
+import { sayChain, sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
 import { angleTo, chord, dist, flownPart, held, holdInRing, inBounds, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, fadePart, isTick, seamsOf } from './role';
+import { addPart, cueTicks, entryKeyBegins, fadePart, fallBegins, isTick, sayFall, seamsOf } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -45,6 +50,41 @@ export const SKYLORD_KEY = 'skylord';
 
 /** The land's regular the Skylord calls (l.421 "the land's Fliers"), by the roster's word for its behaviour. */
 const HELPER_BEHAVIOUR = 'Flier';
+
+// The moments of the Skylord that no attack's beat carries (beats.ts, sayMoment), each named here once by
+// its cue of the plan's sound list; each is said for a body the data keys it to, for no other.
+/** The Battlement Gargoyle's block falls toward its ring. */
+const BLOCK_FALL = 'B543';
+/** The rest after a Block Drop: the Battlement Gargoyle tears a new block free; the Hollowmoon Owl strips a new log free. */
+const NEW_BLOCK = 'B544';
+const NEW_LOG = 'B642';
+/** The flight of the stronger form's body, a loop: the Battlement Gargoyle's four wings, the Seraph's eight. */
+const FOUR_WINGS = 'B045';
+const EIGHT_WINGS = 'B391';
+/** The Great Roc's scream on its entry (LA4). */
+const ENTRY_SCREAM = 'B179';
+/** The Great Roc's drum rolls along its lane after it lands (LA4). */
+const DRUM_ROLL = 'B182';
+/** The Death's-Head Moth's eye-spots blink (LA7), the stronger form's. */
+const EYES = 'B319';
+
+/**
+ * The Death's-Head Moth's eye-spots blink (game-plan/sound/cues.tsv, moth_eyes_blink: "Dread form look, not
+ * S4: wherever the plain form flashes its eye-spots (Entry key 3, the held pose of the S2 tell, the S3
+ * tell, Lost in the Dust key 3)"): the stronger form's alone (nothing is said for the plain form), and said
+ * for no body the data does not key the cue to. The moment is named here, at ONE place of the folder: the role calls it on the tells' ticks
+ * and on the entry's key, and the land's signature (skylord-la7.ts, Lost in the Dust) calls it on its own
+ * key's tick, which stands in that file.
+ * PICK (LA7-gloaming-glade.md l.132, the Dust Ball's tell, "held, ball raised, eye-spots flashing", its
+ * last pose, names no tick the held pose begins on): the blink begins its own cue's length before the
+ * tell ends, so that it ends as the held pose does; on the tell's first tick where the tell is shorter.
+ * PICK (l.133, the Rookery Call's tell, "it raises the forewings straight up, hindwings open, eye-spots
+ * blazing", names no tick of that pose; the cue's row says "the S3 tell"): the tick that tell begins.
+ */
+export function skylordBlink(ctx: Ctx, fight: BossFight, body: Enemy): void {
+  // The two forms are one body of the data, so the form is asked of the bag (`strong`), not of the pairing.
+  if (skylordOwn(fight).strong) sayMoment(ctx, body, EYES);
+}
 
 export type SkylordAttack = 'drop' | 'swoop' | 'call' | 'cross';
 
@@ -207,8 +247,25 @@ export type Lane = { x0: number; y0: number; x1: number; y1: number; length: num
  * A land's block that is longer than it is across (the kit's `drop.logL`) says `hx`, `hy` too: from its middle
  * to the middle of one of its round ends. A round block says neither. `solid` is the field's id of the
  * barrier that makes it a solid (field.raise of CONTRACT 3); absent where the field has no such call.
+ * `lanedAt` is the first tick a lane ended at it (`holdBlock`); absent while none has.
  */
-export type Block = { id: number; x: number; y: number; r: number; until: Tick; hx?: number; hy?: number; solid?: number; part?: number };
+export type Block = { id: number; x: number; y: number; r: number; until: Tick; hx?: number; hy?: number; solid?: number; part?: number; lanedAt?: Tick };
+
+/**
+ * How a fallen block went off the floor, for its picture: `shattered`, a dive ended against it
+ * (SkylordSeams.crashed; LA1-borderland-keep.md l.122 "It crashes into it, the block shatters") or a weapon
+ * broke it (SkylordSeams.struck, `breaks`; LA6-ashen-citadel.md l.107 "The cracked slab breaks"); `spent`,
+ * its life ran out (l.444 "for 6.0 s"); `taken`, its signature took it off the floor before an attack
+ * (SkylordSeams.before, `take`).
+ */
+export type BlockEnd = 'shattered' | 'spent' | 'taken';
+
+/**
+ * A block that is off the floor, as the bag keeps it for the scene (`SkylordOwn.gone`): its number, where it
+ * lay and how wide (`hx`, `hy` of a long block), the first tick a lane ended at it (`lanedAt`, absent where
+ * none did), the tick it went (`at`) and how (`ended`).
+ */
+export type GoneBlock = { id: number; x: number; y: number; r: number; hx?: number; hy?: number; lanedAt?: Tick; at: Tick; ended: BlockEnd };
 
 /**
  * The word of a fallen block's body, as a part of the Skylord (role.ts, partName): the target a signature
@@ -231,11 +288,27 @@ function raiseBlock(state: State, ctx: Ctx, body: Enemy, block: Block, until: Ti
   else block.solid = id;
 }
 
-/** The blocks of the bag that stay; the solid of each that goes is taken off the field, and its target with it. */
-function keepBlocks(state: State, ctx: Ctx, own: { blocks: Block[] }, stays: (block: Block) => boolean): void {
+/**
+ * The blocks of the bag that stay; the solid of each that goes is taken off the field, and its target with
+ * it. Each that goes is written to the bag's `gone` on this tick, with how it ended, for its picture (the
+ * floors' ask of Dec 5, 2026, 5:20 AM MT, by the lead's ruling 4 of 5:15 AM MT on WALLS 10).
+ * PICK (ENEMIES-bosses.md l.444 "stays where it fell as a solid obstacle 1 L across for 6.0 s" and
+ * LA1-borderland-keep.md l.122 "the block shatters" name no time a block's end is shown): `gone` keeps every
+ * block that went for the fight's length, in the order they went, so the scene reads the tick of each end at
+ * whatever pace it draws and no time of the art's is typed here. To undo: drop the entries older than the
+ * time the art names.
+ */
+function keepBlocks(state: State, ctx: Ctx, own: { blocks: Block[]; gone?: GoneBlock[] }, stays: (block: Block) => boolean, ended: BlockEnd): void {
   if (own.blocks.every(stays)) return;
   for (const block of own.blocks) {
     if (stays(block)) continue;
+    const went: GoneBlock = { id: block.id, x: block.x, y: block.y, r: block.r, at: state.clock.tick, ended };
+    if (block.hx !== undefined && block.hy !== undefined) {
+      went.hx = block.hx;
+      went.hy = block.hy;
+    }
+    if (block.lanedAt !== undefined) went.lanedAt = block.lanedAt;
+    (own.gone ??= []).push(went);
     if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid);
     // Its target goes with it, with no kill and no reward.
     const part = block.part === undefined ? undefined : enemyById(state, block.part);
@@ -248,10 +321,15 @@ function keepBlocks(state: State, ctx: Ctx, own: { blocks: Block[] }, stays: (bl
  * A block a lane ends at lies until that dive has ended (SkylordSeams.lane): its solid with it. The field
  * alone writes a barrier, so the block's solid is taken off and laid again to the dive's end; the block's own
  * `until` stands, and a block whose lane is given up crumbles as it would have (`keepBlocks`).
+ * The block keeps the first tick a lane ended at it (`lanedAt`), for its picture (LA1-borderland-keep.md
+ * l.121 "a Swoop lane drawn through a fallen block ends at the block"): written once, at that lane's lock,
+ * and it stands though the lane is given up (a Rise again).
  */
 function holdBlock(state: State, ctx: Ctx, body: Enemy, own: { blocks: Block[] }, id: number, until: Tick): void {
   const block = id < 0 ? undefined : own.blocks.find((b) => b.id === id);
-  if (!block || block.until >= until) return;
+  if (!block) return;
+  if (block.lanedAt === undefined) block.lanedAt = state.clock.tick;
+  if (block.until >= until) return;
   if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid);
   raiseBlock(state, ctx, body, block, until);
 }
@@ -324,7 +402,8 @@ export interface SkylordSeams extends BeatSeams {
    * and is not told (BUILD-57 point 4). `breaks`: the role takes the block off the
    * floor. `openS` not null: the Skylord drops where it hovers and stands open that long, its marks that are
    * not yet live cleared; a dive under way is flown out first.
-   * WAITS for the frame: a block has no body of its own yet, so no weapon reaches it.
+   * A weapon reaches a block only where `landed` named it a `target`: it is then a part of the Skylord
+   * named BLOCK_PART, and the frame asks this seam for a hit on that part.
    */
   struck?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, block: Block, dealt: number): { breaks: boolean; openS: number | null } | null;
   /**
@@ -380,6 +459,11 @@ export type SkylordOwn = LoopOwn & BeatsOwn & {
   /** The fallen blocks, and how many have fallen in this fight (the next one's number). */
   blocks: Block[];
   fallen: number;
+  /**
+   * The blocks of this fight that are off the floor, in the order they went, each with the tick and the
+   * kind of its end (`keepBlocks`); absent while none has gone. For the scene alone: no rule reads it.
+   */
+  gone?: GoneBlock[];
   /** The roll of the block of the Block Drop under way, or of the one that rolls now; null: none. */
   roll: Roll | null;
   /** How the long block of the Block Drop under way, or of the last one, lies (`Block.hx`, `hy`); null: round. */
@@ -1065,7 +1149,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     // The land's signature may put a stand before the attack, once, or take a block off the floor.
     const before = own.asked ? null : seamsFor(state)?.before?.(state, ctx, fight, body, attack) ?? null;
     if (before && 'take' in before) {
-      keepBlocks(state, ctx, own, (b) => b.id !== before.take);
+      keepBlocks(state, ctx, own, (b) => b.id !== before.take, 'taken');
     } else if (before) {
       own.asked = true;
       bt.cut(state, ctx, fight, body);
@@ -1091,7 +1175,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const block = own.blocks.find((b) => b.id === own.stop);
     const crash = block ? seamsFor(state)?.crashed?.(state, ctx, fight, body, own.lane, block) ?? null : null;
     if (block && crash) {
-      keepBlocks(state, ctx, own, (b) => b.id !== block.id);
+      keepBlocks(state, ctx, own, (b) => b.id !== block.id, 'shattered');
       at = crash.at;
       openS = crash.openS;
     }
@@ -1164,6 +1248,24 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     hazard.shape = flownPart(rollLine(roll), wide, rollAlong(roll, tick - 1), rollAlong(roll, tick));
   }
 
+  /**
+   * "then a falling whoosh" (l.442): of the block of a Block Drop that has locked, the body's own cue of its
+   * fall and the family's of a dropped thing (role.ts, sayFall), each on the tick its fall's cue begins
+   * (role.ts, fallBegins): the block is over the ring from the lock ("the block's shadow grows inside it as
+   * the fill closes") and "lands" at the strike's end (l.444). A drop whose mark is gone before it lands (a
+   * Rise again) says nothing more.
+   */
+  function blockFalls(state: State, ctx: Ctx, own: SkylordOwn, body: Enemy): void {
+    if (own.attack !== 'drop' || (own.phase !== 'tell' && own.phase !== 'strike')) return;
+    const hazard = state.hazards.find((h) => h.id === own.hazard);
+    if (!hazard) return;
+    const tick = state.clock.tick;
+    // The lock's tick is the tell's first (own.from); in the strike it is past, and was asked in the tell.
+    const from = own.phase === 'tell' ? own.from : null;
+    if (fallBegins(ctx, BLOCK_FALL, tick, from, hazard.endAt)) sayMoment(ctx, body, BLOCK_FALL);
+    sayFall(ctx, body, tick, from, hazard.endAt);
+  }
+
   /** The drum halts where it is on this tick, the kit's block from here; the lane of a block that has not landed is taken off. */
   function haltRoll(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = skylordOwn(fight);
@@ -1175,6 +1277,28 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
   }
 
   /** After a Block Drop: the flight to the ring wall for a new block, counted once, in the rest's place (l.425, l.445). */
+  /**
+   * The loose chain worn on the body (beats.ts, `sayChain`: the family chain_body, "the body coils, steps or
+   * flies"; the Ember Wyrm's collar chains). The moment is named in beats.ts alone; this is where a Skylord
+   * calls it.
+   * PICK (the family's row names no tick of a body that flies the whole fight; LA6-ashen-citadel.md l.101,
+   * the rest after its Slab Drop, "Hovers briefly at the wall rim with collar chains swaying"): the tick a
+   * flight of its own begins that the rider sees: a dive (the first tick of the strike of a Swoop or of a
+   * Cross Swoop's dive) and the flight to the ring wall after a Block Drop.
+   */
+  function chain(ctx: Ctx, body: Enemy): void {
+    sayChain(ctx, body);
+  }
+
+  /** The eye-spots of the tells, on their ticks (`skylordBlink`, its picks). */
+  function eyes(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = skylordOwn(fight);
+    if (own.phase !== 'tell') return;
+    const tick = state.clock.tick;
+    if (own.attack === 'call' && tick === own.from) skylordBlink(ctx, fight, body);
+    if (own.attack === 'drop' && tick === Math.max(own.from, own.until - cueTicks(ctx, EYES))) skylordBlink(ctx, fight, body);
+  }
+
   function flightNow(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = skylordOwn(fight);
     const tick = state.clock.tick;
@@ -1183,6 +1307,10 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.phase = 'flight';
     own.from = tick;
     own.until = tick + ctx.ticks(kitFor(state, ctx).drop.flightS);
+    // PICK (l.425 "rest (it flies to the ring wall and tears a new block from it, 1.2 s ...)" and the cues'
+    // "the rest after S2 Block Drop (1.2 s, every loop)" name no tick of the rest): the tick the rest begins.
+    sayMoment(ctx, body, NEW_BLOCK, NEW_LOG);
+    chain(ctx, body);
     // The place of the ring's wall, or the place inside the map's walls nearest it (inWalls).
     own.goal = { ...inWalls(state, wallNear(fight, body, own.aim), body.radius) };
   }
@@ -1205,6 +1333,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           // The dive: it is in the view again, and can be hit (l.421).
           aloft(own, body, 'air');
           body.targetable = true;
+          chain(ctx, body);
         }
         if (own.attack === 'call') callFliers(state, ctx, fight);
         return;
@@ -1224,6 +1353,9 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
             roll.from = tick;
             roll.until = told.endAt;
             told.phase = 'live';
+            // "the drum rolls along its 3.0 L lane after it lands" (game-plan/sound/cues.tsv, the Great Roc's
+            // drum roll; LA4-scorched-wastes.md l.123): the tick the roll begins.
+            sayMoment(ctx, body, DRUM_ROLL);
             told.shape = flownPart(rollLine(roll), kit.drop.roll?.wideL ?? 0, 0, 0);
           } else {
             haltRoll(state, ctx, fight, body);
@@ -1420,7 +1552,24 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       });
       // It comes in flying (l.417), and its body says so from the fight's first moment (aloft).
       aloft(skylordOwn(fight), body, 'air');
+      // The stronger form's flight is its own loop, "the whole fight ... in place of" the plain form's
+      // (game-plan/sound/cues.tsv, gargoyle_second_wings; seraph_eight_wings "while the Dread form flies and
+      // rests"): said once, as the fight begins.
+      if (skylordOwn(fight).strong) sayMoment(ctx, body, FOUR_WINGS, EIGHT_WINGS);
       seamsFor(state)?.begin?.(state, ctx, fight, body);
+    },
+
+    /**
+     * A tick of the entry (role.ts, `entry`): the moments the plan names by an entry key. "third entry pose,
+     * after the glide down: wings flare and the bird screams" (game-plan/sound/cues.tsv, the Great Roc's
+     * entry scream; LA4-scorched-wastes.md l.114); the Moth's eye-spots on its "Entry key 3", the stronger
+     * form's alone. Each on the first tick of its key.
+     */
+    entry(state, ctx, fight, body) {
+      const own = skylordOwn(fight);
+      const tick = state.clock.tick;
+      if (entryKeyBegins(ctx, ENTRY_SCREAM, tick, own.from)) sayMoment(ctx, body, ENTRY_SCREAM);
+      if (entryKeyBegins(ctx, EYES, tick, own.from)) skylordBlink(ctx, fight, body);
     },
 
     move(state, ctx, fight, body) {
@@ -1431,7 +1580,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         // A block crumbles away when its time is over (skylord.block_life_s); a block a lane under way ends at
         // lies until that dive has ended (SkylordSeams.lane).
         const lies = (b: Block): boolean => tick < b.until || b.id === own.stop || b.id === own.secondStop;
-        keepBlocks(state, ctx, own, lies);
+        keepBlocks(state, ctx, own, lies, 'spent');
         // The land's block that rolls rolls on its own clock, a held tick too.
         rollOn(state, ctx, fight, body);
         // A Freeze holds its flight, its rest, its perch and its opening, and no tell and no dive (LR67).
@@ -1444,6 +1593,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         }
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
         else if (own.phase !== 'toMiddle' && tick >= own.until) next(state, ctx, fight, body);
+        blockFalls(state, ctx, own, body);
+        eyes(state, ctx, fight, body);
         act(state, ctx, fight, body);
       });
     },
@@ -1508,7 +1659,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       if (isTick(hit)) return;
       const struck = seamsFor(state)?.struck?.(state, ctx, fight, mine, block, dealt) ?? null;
       if (!struck) return;
-      if (struck.breaks) keepBlocks(state, ctx, own, (b) => b.id !== block.id);
+      if (struck.breaks) keepBlocks(state, ctx, own, (b) => b.id !== block.id, 'shattered');
       if (struck.openS === null || own.phase === 'beat') return;
       // "dropping it onto the basalt floor in a ... open grounded stagger" (LA6 l.107): it drops where it
       // hovers. A dive under way is flown out first: the stand is played at the loop's next joint.

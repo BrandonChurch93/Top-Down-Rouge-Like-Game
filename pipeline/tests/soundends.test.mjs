@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadData, recordText } from './helpers.mjs';
-import { readSoundEnds, SoundEndError } from '../lib/soundends.mjs';
+import { readSoundEnds, SoundEndError, triggersThatWait } from '../lib/soundends.mjs';
 
 const made = loadData('sound-ends.json'), prov = loadData('provenance/sound-ends.json');
 const sound = loadData('sound.json'), soundProv = loadData('provenance/sound.json'), triggers = loadData('sound-triggers.json'), kitCards = loadData('kit-cards.json');
@@ -139,3 +139,15 @@ function soundProvLine(cue) {
   assert.ok(at >= 0, cue);
   return at + 1;
 }
+
+test('sound ends: no trigger of the list waits (each is named by a line that starts a cue or by an end of a loop), and one that does is named with its row', () => {
+  assert.deepEqual(triggersThatWait(triggers, made), []);
+  // a trigger no line names: the build stops on it by its name and its row of the where file
+  const idle = { name: 'a trigger that waits', source: triggers.triggers[0].source, key: '' };
+  const withIdle = { ...triggers, triggers: [...triggers.triggers, idle] };
+  assert.deepEqual(triggersThatWait(withIdle, made), [idle.name]);
+  // a trigger only an end names does not wait
+  const onlyEnds = triggers.triggers.map((t) => t.name).filter((n) => !(n in triggers.counts.byTrigger));
+  assert.ok(onlyEnds.length > 0);
+  for (const n of onlyEnds) assert.ok(n in made.counts.byTrigger, n);
+});

@@ -5,6 +5,9 @@
 //
 // The shape is the one the owner of src/world/index.ts mailed (Q1, Dec 3, 2026): `install(base?)` gives a door
 // with `ready`, `enter(level)`, `leave(level)` and `faults()`; enter never rejects; twice is one load.
+import type { Texture } from 'pixi.js';
+import { asksOver } from '../ui/kit-register';
+import type { Hold, KitRegister } from '../ui/kit-register';
 import * as world from '../world/index';
 
 export interface WorldDoor {
@@ -20,7 +23,27 @@ export interface WorldDoor {
    * there is none (its pictures are owed: the plan's stand-ins). Absent on a door that names none.
    */
   missing?(level: string): readonly string[];
+  /**
+   * The sheets of a level that stand, the shared pack's first (src/world/index.ts, the sheets builder's word of
+   * Dec 4, 2026, 7:34 PM MT: "for the one who holds the renderer to send to the card after `enter(level)` and
+   * before the land's first step, so that no sheet goes there in mid play"). The door sends nothing itself.
+   * Absent on a door that names none (the door before that word): nothing is sent then, as before.
+   */
+  sheets?(level: string): readonly Texture[];
+  /**
+   * The level that follows the one BEING PLAYED is fetched ahead (the sheets builder's word of Dec 5, 2026,
+   * 3:57 AM MT: "the door itself names what follows it (the same land's next level; nothing after a land's
+   * last) and asks the net for the sheet files of that level's groups that do not stand: a plain fetch into
+   * the browser's own cache, NOT decoded, no texture made, nothing for the card. It returns nothing, never
+   * throws, never rejects, writes no fault"). Absent on a door that fetches nothing ahead.
+   */
+  ahead?(level: string): void;
 }
+/**
+ * The renderer's own call that lays a picture on the card now (PixiJS 8: `renderer.texture.initSource` of the
+ * picture's source), given by the page that holds the renderer (`WorldBoot.card`).
+ */
+export type ToCard = (sheet: Texture) => void;
 export type Install = (base?: string) => WorldDoor;
 
 /** No painted world: every answer is false, nothing is loaded and the scene draws its stand-ins. */
@@ -70,14 +93,24 @@ export interface NamesCued { cuedBodies?(): readonly number[] }
 export const cuedOf = (scene: NamesCued): number[] => [...(scene.cuedBodies?.() ?? [])];
 
 /**
- * The part of the screens' kit that holds its pictures by the time (src/ui/paint.ts `Kit.hold`, the painter's
- * mail of Dec 3, 2026, 1:50 PM MT: `run` where the land is begun, `menus` where it is ended; not awaited, a part
- * whose picture is away is its stand-in). Absent on a kit that loads nothing of its own.
+ * The part of the screens' kit that holds its pictures by the time (src/ui/paint.ts `Kit.hold`): `run` where a
+ * ride begins, with the ride's list of single pictures; `over` before a screen of the time over a ride;
+ * `menus` where the ride is left. Absent on a kit that loads nothing of its own.
  */
-export interface TakesHold { hold?(word: 'run' | 'menus'): Promise<void> }
+export interface TakesHold { hold?(word: Hold, asked?: readonly string[]): Promise<void> }
+
+/**
+ * The time a drawing is of (the three times of src/ui/kit-register.ts): the menus' outside a ride; in one, the
+ * time over it where the screen that stands asks it (the register's own list, `asksOver`: Defeat, Victory, the
+ * screens behind a pause), the ride's on every other. No screen is named here.
+ */
+export function timeOf(register: KitRegister, riding: boolean, screen: string): Hold {
+  if (!riding) return 'menus';
+  return asksOver(register, screen) ? 'over' : 'run';
+}
 
 /** What the door did, for the page's check and a log. */
-export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; flashing: string | null; guideArrows: boolean | null; held: 'run' | 'menus'; holding: boolean; faults: readonly string[] }
+export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; flashing: string | null; guideArrows: boolean | null; held: Hold; holding: boolean; faults: readonly string[] }
 
 /**
  * The lines of the page's stand-ins list for packs that did not load: one a fault, none where all stands. A
@@ -98,15 +131,65 @@ export class WorldBoot {
   private flash: string | null = null;
   private arrows: boolean | null = null;
   /** The time the kit was last told: outside a ride at boot, where it holds every picture. */
-  private held: 'run' | 'menus' = 'menus';
+  private held: Hold = 'menus';
   private coming: Promise<void> | null = null;
+  /** The ride's list as it was last told, and its coming while a ride that begins waits for it. */
+  private listed: string | null = null;
+  /**
+   * The family of the window the page last said (src/ui/paint.ts `WindowTeller`: the kit reads the family at its
+   * first use and at every telling); null until the page first says one.
+   */
+  private family: string | null = null;
+  private listing: Promise<void> | null = null;
   /** The land asked for has answered. */
   private entered = false;
   /** The askings of a press that have not answered yet (R119): while one runs the land is not let go. */
   private asks = 0;
+  /** The renderer's call that lays a sheet on the card (`card`); none in Node and in a test. */
+  private toCard: ToCard | null = null;
 
   /** Boot: the one install, once. */
   constructor(install: Install = installOfWorld()) { this.door = install(); }
+
+  /**
+   * EACH SHEET OF A PACK IS SENT TO THE CARD BEFORE THE LAND'S FIRST STEP (the lead's ruling of Dec 4, 2026,
+   * 4:56 PM MT, cure (b) of the 2048 px packs, as the sheets builder names it, 7:34 PM MT: a land lies on
+   * several sheets and the library lays a sheet on the card only in the frame that first draws it, which is a
+   * wait in mid play; NO WAIT INSIDE A RIDE, the lead's order of 12:57 PM MT). The page gives the renderer's
+   * call here once, when its stage is made. From then `begin` sends every sheet the door names for the level
+   * (`WorldDoor.sheets`) when the door has answered and before its own promise settles: the page waits for
+   * that promise before the scene shows and before the rules step, so the wait holds the sending. Nothing is
+   * sent on a door without the word, and nothing where no call was given (Node, a test).
+   */
+  card(send: ToCard): void {
+    this.toCard = send;
+    // A land that answered before the page had its renderer is sent now.
+    if (this.entered && this.level !== null) this.send(this.level);
+  }
+  /** Every sheet the door names for the level, in the door's order; a sheet that cannot be sent goes to the card at its first drawing, as before. */
+  private send(level: string): void {
+    if (this.toCard === null) return;
+    for (const sheet of this.door.sheets?.(level) ?? []) {
+      try { this.toCard(sheet); } catch { /* the library lays it in the frame that first draws it */ }
+    }
+  }
+
+  /**
+   * THE LEVEL AFTER THE ONE PLAYED IS FETCHED AHEAD (the lead's order of Dec 5, 2026, 3:51 AM MT, for the
+   * level that loads its own bodies): the door's `ahead` is called ONCE a level that begins, when its land has
+   * answered and its sheets went to the card. Nothing waits for it: the word returns nothing, and what it
+   * fetches is decoded and sent to the card at that next level's own `enter` and `sheets`, not here (NO WAIT
+   * INSIDE A RIDE). Nothing on a door without the word. A word that throws all the same stops nothing.
+   * PICK (the order names the call and the settled word names "ONCE a level"; neither names a level that does
+   * not start): a level a pack of which exists and does not stand (`missing`, R119) asks nothing ahead, since
+   * the press asks its land twice and the level is not played. Easiest to undo: the one `refused` line.
+   */
+  private ahead(level: string): void {
+    if (this.door.ahead === undefined) return;
+    const refused = (this.door.missing?.(level).length ?? 0) > 0;
+    if (refused) return;
+    try { this.door.ahead(level); } catch { /* the level's own `enter` asks for what did not come */ }
+  }
 
   /**
    * A level begins. The same level again (Retry, Restart) keeps its pictures; another level leaves the one
@@ -122,6 +205,9 @@ export class WorldBoot {
       if (this.waiting !== mine) return false;
       this.stands = painted;
       this.entered = true;
+      // What stands is sent to the card before this answers (`card`): the shared pack's sheets too where the land's do not stand.
+      this.send(level);
+      this.ahead(level);
       return painted;
     });
     this.entered = false;
@@ -169,8 +255,11 @@ export class WorldBoot {
 
   /** The level whose land is entered or asked for; null between levels. */
   at(): string | null { return this.level; }
-  /** True from a level's begin until its land has answered: the scene is not shown yet. */
-  entering(): boolean { return this.level !== null && !this.entered; }
+  /**
+   * True from a level's begin until its land has answered, and until the ride's list of single pictures has
+   * come (`holds`): the scene is not shown yet and no step is taken.
+   */
+  entering(): boolean { return (this.level !== null && !this.entered) || this.listing !== null; }
   /** True while the land's pictures stand. */
   painted(): boolean { return this.stands; }
 
@@ -203,27 +292,58 @@ export class WorldBoot {
   }
 
   /**
-   * The screens' kit is told the time of its pictures: `run` at a ride's beginning, `menus` when the ride is
-   * left, each once at the change and not between (a Retry inside a ride tells nothing). The kit's own queue
-   * keeps the order; a call that fails is the kit's stand-ins and no fault of the ride.
-   * Answers the kit's answer to `menus` for the caller to wait for, never one that fails; null where nothing new
-   * was told, where the kit takes no such word, and for `run`.
+   * The screens' kit is told the time of its pictures: `run` at a ride's beginning with the ride's list, `over`
+   * before a screen of the time over a ride, `menus` when the ride is left; each once at the change and not
+   * between (a Retry inside a ride tells nothing; a ride whose list is another list is told). The kit's own
+   * queue keeps the order; a call that fails is the kit's stand-ins and no fault of the ride.
+   * Answers the kit's answer for the caller to wait for, never one that fails; null where nothing new was told,
+   * where the kit takes no such word, and where nothing is waited for.
+   * WHAT IS WAITED FOR. `menus` and `over`: the first frame of a screen of that time (`holding`; the lead's
+   * order of Dec 4, 2026, 12:57 PM MT: such a screen "asks the loader for its pictures and shows its first frame
+   * only when they are there"). `run` with a list, from the menus or with another list than the last: the
+   * ride's first step, as its land is waited for (`entering`).
+   * PICK (the lead's ruling of Dec 4, 2026, 6:25 PM MT, "that is a wait inside a ride and it goes"; the order of
+   * 12:57 PM MT, "NO WAIT INSIDE A RIDE"; game-plan/BALANCE-feel.md l.412, the land's first drawing is no stall
+   * of the ride): the ride's list is waited for BEFORE the ride, with its land, so the HUD's first frame holds
+   * its slot's picture and no hand waits. Easiest to undo: `listing` out of `entering`.
+   * `run` after `over` with the same list (a screen behind the pause is shut): the ride's pictures never went,
+   * nothing is waited for. `run` with no list is the telling of a kit that speaks none: as before, not waited.
+   * THE WINDOW'S FAMILY (`family`; kit/REQUESTS.md R132, the helper's word of Dec 5, 2026, 4:13 AM MT: "tell
+   * `hold('menus')` again when the window's family changes (a turn)"): a row of the kit may be one family's alone
+   * (the Title's painting), and the kit reads the family at each telling. The page says the family with every
+   * asking; where it is another than the last and the menus stand, the menus are told AGAIN and waited for as
+   * at their first telling (the kit lets the old family's painting go and takes the new). The first family said
+   * is the one the kit loaded in: nothing is told. Inside a ride and at the time over one a change tells
+   * nothing: no row of those times is a family's alone, and the menus told after it read the family then.
+   * A caller that says no family is as before.
    */
-  holds(kit: TakesHold, word: 'run' | 'menus'): Promise<void> | null {
-    if (word === this.held) return null;
+  holds(kit: TakesHold, word: Hold, asked?: readonly string[], family: string | null = null): Promise<void> | null {
+    const list = word !== 'run' || asked === undefined ? null : asked.join('\n');
+    // A TURN AT THE MENUS (`family`, above): the window's family is another than the one last said.
+    const turned = family !== null && this.family !== null && family !== this.family;
+    if (family !== null) this.family = family;
+    if (word === this.held && (word !== 'run' || list === this.listed) && !(turned && word === 'menus')) return null;
+    const from = this.held;
+    const fresh = list !== this.listed;
     this.held = word;
-    const asked = kit.hold?.(word);
+    if (word === 'run') this.listed = list;
+    const told = kit.hold?.(word, word === 'run' ? asked : undefined);
     this.coming = null;
-    if (asked === undefined) return null;
-    const settled: Promise<void> = asked.catch(() => undefined).then(() => { if (this.coming === settled) this.coming = null; });
-    // The menus' pictures are waited for (holding); the ride's are not: it is told and goes on.
-    if (word !== 'menus') return null;
-    this.coming = settled;
+    this.listing = null;
+    if (told === undefined) return null;
+    const settled: Promise<void> = told.catch(() => undefined).then(() => {
+      if (this.coming === settled) this.coming = null;
+      if (this.listing === settled) this.listing = null;
+    });
+    if (word !== 'run') { this.coming = settled; return settled; }
+    // The ride's list: waited for where the ride begins (from the menus) or its list is new; told and gone on with otherwise.
+    if (list === null || (from === 'over' && !fresh)) return null;
+    this.listing = settled;
     return settled;
   }
   /**
-   * True from the telling of `menus` until the kit has answered it, well or not: the menus' pictures are being
-   * made again, and no menu is laid until they have come (src/app/game.ts, refresh). The lead's ruling of Dec
+   * True from the telling of `menus` or of `over` until the kit has answered it, well or not: the pictures of
+   * that time are being made again, and no screen of it is laid until they have come (src/app/game.ts, refresh). The lead's ruling of Dec
    * 3, 2026, 3:30 PM MT (O732): "the menu's first frame waits with the loading look". It ends at once where the
    * ride is told before the answer.
    */

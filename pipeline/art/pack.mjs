@@ -12,17 +12,56 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decodePng, encodePng } from './lib/png.mjs';
-import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, shelves } from './lib/image.mjs';
+import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, together } from './lib/image.mjs';
 import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs';
 import { ITEMS, buildItems, checkItems, writeItems } from './items.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-/** The largest side of a sheet (game-plan/STORES.md l.175: sprite sheets are 4096 px a side at most). */
-export const MAX_SIDE = 4096;
+/** A named number of src/data/settings.json (the made data; the packer types no number of the plan). */
+const named = (name) => {
+  const row = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8'))[name];
+  if (!row || row.kind !== 'number' || !Number.isFinite(row.value)) throw new Error(`pack: src/data/settings.json holds no number ${name}`);
+  return row.value;
+};
+/** The plan's ceiling for a sheet's side (game-plan/STORES.md l.175: sprite sheets are 4096 px a side at most), read by name. */
+export const PLAN_SIDE = named('sprite_sheet_side_max_px');
+/**
+ * The largest side of a sheet the packer lays: the data's `shipped_picture_side_max_px`, read by name
+ * (kit/addenda/028, the lead's ruling of Dec 4, 2026, 2:32 PM MT: 2048 px for every pack, the shared one and
+ * the lands' alike; until the value stood on main it was the packer's own marked constant, the lead's word of
+ * 3:05 PM MT). It is the largest picture WebGL 2 promises every device (the least MAX_TEXTURE_SIZE of OpenGL
+ * ES 3.0; the plan names WebGL 2 as the base, STORES.md l.174), so that no device that keeps the promise is
+ * turned away at the door (src/world/sheets/load.ts refuses a pack with a sheet over the device's own side).
+ * It stands under the plan's ceiling.
+ */
+export const MAX_SIDE = named('shipped_picture_side_max_px');
+/**
+ * The layers of a key: a frame `<part>/<layer><key>` is drawn with, over or under `<part>/<key>` in one body
+ * (the dark edge and the white shape of the baking scripts, a painted rim, the travelling head's pair of
+ * src/world/bodies/regular.ts). The lay keeps a key and its layers on one sheet (setOf, together).
+ */
+export const LAYERS = ['edge-', 'flash-', 'rim-', 'head-', 'nohead-'];
+/**
+ * The set a frame is laid with: the name of the key it is a layer of, itself where it is no layer. A name is
+ * taken for a layer only where what is left of it is a frame of the same part (`names`: every frame of the
+ * pack), so that a key that merely begins with a layer's word stays a key.
+ */
+export function setOf(key, names) {
+  const cut = key.indexOf('/');
+  const part = key.slice(0, cut + 1);
+  let name = key.slice(cut + 1);
+  for (let again = true; again;) {
+    again = false;
+    for (const layer of LAYERS) if (name.startsWith(layer) && names.has(part + name.slice(layer.length))) { name = name.slice(layer.length); again = true; break; }
+  }
+  return part + name;
+}
 /** Clear pixels around every frame, filled with the frame's own border, so no neighbour shows under a filter (pack_atlas.py: PAD). */
 export const PAD = 4;
 /** The shape of the JSON. Raised when a reader of an older JSON would read it wrong. */
 export const PACKER = 1;
+/** The pack every level draws from (src/world/index.ts, SHARED): it is never cut into groups. */
+export const SHARED_PACK = 'common';
 const KINDS = ['ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider', 'shot', 'trace', 'spark', 'burst', 'ring', 'number'];
 const NAME = /^[a-z0-9][a-z0-9_-]*$/;
 
@@ -172,7 +211,7 @@ export function readPart(dir, root = ROOT) {
       sets[set] = list.map((n) => `${name}/${n}`);
     }
     if (!Object.keys(sets).length) say(`the look ${l.look} names no set of frames`);
-    looks.push({ kind: l.kind, look: l.look, form: l.form, part: name, sets, ...(l.ticksPerFrame > 0 ? { ticksPerFrame: l.ticksPerFrame } : {}), ...(l.faces === 'left' ? { faces: 'left' } : {}) });
+    looks.push({ kind: l.kind, look: l.look, form: l.form, part: name, sets, ...(l.ticksPerFrame > 0 ? { ticksPerFrame: l.ticksPerFrame } : {}), ...(l.faces === 'left' ? { faces: 'left' } : {}), ...(Number.isInteger(l.picture) && l.picture > 1 ? { picture: l.picture } : {}) });
   }
   // a picture drawn larger than its stated size (an elite of the same look) keeps the pixels for it
   let upTo = 1;
@@ -278,12 +317,26 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
     if (!r.faults.length) parts.push(r.part);
   }
   const packs = new Map();
+  // TOLD BY ITS SIZE: the played check (tests/doorways/picture-memory-check.mjs, land-held.mjs) tells a land's
+  // sheets on the card by the sizes that are theirs and no other picture's. So a sheet laid here never takes
+  // the size of a sheet of a pack made before it: it is made a clear row taller until its size is free. Two
+  // sheets of ONE pack may share a size. A sheet at the full side and a file that stands alone cannot be made
+  // taller: such a pair is named as a warning, and the check is then the one to be cured.
+  const sizesOfOthers = new Map();
+  const told = (pack, width, height, grows) => {
+    let h = height;
+    while (grows && sizesOfOthers.has(`${width}x${h}`) && h < MAX_SIDE) h += 1;
+    if (sizesOfOthers.has(`${width}x${h}`)) warnings.push(`${pack}: a sheet of ${width} by ${h} has the size of a sheet of ${sizesOfOthers.get(`${width}x${h}`)}; the played check cannot tell the two by size`);
+    return h;
+  };
   if (faults.length) return { packs, faults, warnings, parts, target };
   const encode = format === 'png' ? encodePng : encodeWebp;
   for (const name of [...new Set(parts.map((p) => p.pack))].sort()) {
     const json = { pack: name, packer: PACKER, format, pxPerL: round(target.pxPerL), sheets: [], parts: {}, frames: {}, looks: [], sources: {}, originals: {} };
     const files = new Map();
     const packed = [], alone = [];
+    /** The groups of this pack by name (groupOf): each one's parts, then its sheets and what they take loaded. */
+    const groups = {};
     for (const part of parts.filter((p) => p.pack === name)) {
       let built;
       try { built = buildPart(part, target.pxPerL, root); } catch (e) { faults.push(`${part.folder}: ${e.message}`); continue; }
@@ -293,39 +346,66 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
       if (part.held.length) (json.held ??= []).push(...part.held);
       Object.assign(json.sources, built.sources);
       Object.assign(json.originals, built.originals);
-      for (const f of built.frames) (f.alone ? alone : packed).push(f);
+      const group = groupOf(part);
+      if (group !== null) (groups[group] ??= { parts: [], sheets: [], memoryBytes: 0 }).parts.push(part.name);
+      for (const f of built.frames) { f.group = group; (f.alone ? alone : packed).push(f); }
     }
     const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), ...(f.from.length ? { from: f.from } : {}), ...(f.lies !== undefined ? { lies: f.lies } : {}), ...(f.top !== undefined ? { top: f.top } : {}) }; };
-    const addSheet = (img, lossy = 0, repeat = false) => {
+    const addSheet = (img, group, lossy = 0, repeat = false) => {
       const file = `${name}-${json.sheets.length}.${format}`;
       const bytes = lossy && format === 'webp' ? encodeWebpLossy(img, lossy) : encode(img);
       files.set(file, bytes);
-      json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), ...(lossy && format === 'webp' ? { lossy } : {}), ...(repeat ? { repeat } : {}) });
+      json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), ...(lossy && format === 'webp' ? { lossy } : {}), ...(repeat ? { repeat } : {}), ...(group !== null ? { group } : {}) });
+      if (group !== null) { groups[group].sheets.push(json.sheets.length - 1); groups[group].memoryBytes += img.width * img.height * 4; }
       return json.sheets.length - 1;
     };
     try {
-      const laid = packed.length ? shelves(packed.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height })), PAD, MAX_SIDE) : [];
-      const byKey = new Map(packed.map((f) => [f.key, f]));
-      for (const s of laid) {
-        const sheet = blank(s.width, s.height);
-        const index = json.sheets.length;
-        for (const [key, [x, y]] of [...s.at].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { place(sheet, byKey.get(key).img, x, y, PAD); info(byKey.get(key), index, x, y); }
-        addSheet(sheet);
-      }
-      for (const f of alone.sort((a, b) => (a.key < b.key ? -1 : 1))) {
-        if (f.img.width > MAX_SIDE || f.img.height > MAX_SIDE) throw new Error(`the frame ${f.key} is ${f.img.width} by ${f.img.height}, over ${MAX_SIDE} a side`);
-        info(f, addSheet(f.img, f.lossy, f.repeat), 0, 0);
+      // THE GROUPS (PACK.md, The groups): the base's frames are laid first, as before the groups, then each
+      // group's on sheets of its own, the groups by name. No frame of a group shares a sheet with a frame
+      // of the base or of another group, so a group's sheets can be loaded and let go alone.
+      for (const group of [null, ...Object.keys(groups).sort()]) {
+        const mine = packed.filter((f) => f.group === group);
+        const names = new Set(mine.map((f) => f.key));
+        const laid = mine.length ? together(mine.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height, kind: f.key.slice(0, f.key.indexOf('/')), set: setOf(f.key, names) })), PAD, MAX_SIDE) : [];
+        const byKey = new Map(mine.map((f) => [f.key, f]));
+        for (const s of laid) {
+          const sheet = blank(s.width, told(name, s.width, s.height, true));
+          const index = json.sheets.length;
+          for (const [key, [x, y]] of [...s.at].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { place(sheet, byKey.get(key).img, x, y, PAD); info(byKey.get(key), index, x, y); }
+          addSheet(sheet, group);
+        }
+        for (const f of alone.filter((o) => o.group === group).sort((a, b) => (a.key < b.key ? -1 : 1))) {
+          if (f.img.width > MAX_SIDE || f.img.height > MAX_SIDE) throw new Error(`the frame ${f.key} is ${f.img.width} by ${f.img.height}, over ${MAX_SIDE} a side`);
+          told(name, f.img.width, f.img.height, false);
+          info(f, addSheet(f.img, group, f.lossy, f.repeat), 0, 0);
+        }
       }
     } catch (e) { faults.push(`${name}: ${e.message}`); continue; }
+    if (Object.keys(groups).length) json.groups = Object.fromEntries(Object.entries(groups).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
     json.frames = Object.fromEntries(Object.entries(json.frames).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
     json.sources = Object.fromEntries(Object.entries(json.sources).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
     json.originals = Object.fromEntries(Object.entries(json.originals).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
     // what the sheets take once loaded, 4 bytes a pixel and no mipmaps: a line for the ledger of picture memory (game-plan/STORES.md l.175)
     json.memoryBytes = json.sheets.reduce((n, sh) => n + sh.width * sh.height * 4, 0);
     files.set('pack.json', Buffer.from(JSON.stringify(json, null, 1) + '\n'));
+    for (const sh of json.sheets) sizesOfOthers.set(`${sh.width}x${sh.height}`, name);
     packs.set(name, { files, json });
   }
   return { packs, faults, warnings, parts, target };
+}
+
+/**
+ * The group of a part (PACK.md, The groups): a part all of whose looks are bodies of the field (the kind
+ * `enemy`) is a group of its own, by the part's name; every other part is of its pack's base. The shared
+ * pack has no group: it is loaded whole at the game's start, and what it holds every level draws.
+ * PICK (the lead's ruling of Dec 5, 2026, 3:51 AM MT: "a part's group on sheets of its own, ONE pack.json a
+ * land"; every body a group of its own, the measure (b) of the same night). To undo: answer null here.
+ */
+export function groupOf(part) {
+  if (part.pack === SHARED_PACK) return null;
+  // a look held back (pipeline/art/held.json) is still the part's: a body whose look waits is no part of the base
+  const looks = [...part.looks, ...part.held];
+  return looks.length > 0 && looks.every((l) => l.kind === 'enemy') ? part.name : null;
 }
 
 /** The list of the packs on disk, read by the game at build time (src/world/sheets/load.ts): it asks for no file that is not there. */
@@ -379,7 +459,7 @@ function dimensions(bytes, file) {
 }
 
 /**
- * --check. Every frame a manifest names exists; no sheet over 4096 a side; no file of the file limit of
+ * --check. Every frame a manifest names exists; no sheet over the packer's side (MAX_SIDE); no file of the file limit of
  * config/showcase.json (repo.maxFileMb) or more; every packed file is the one its JSON names (by sha256) and
  * every source's hash in the JSON is the source's hash now; nothing else lies in the folder.
  * With `list` (the game's own check): the list of the packs the game reads names the packs on disk.

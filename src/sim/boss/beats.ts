@@ -154,6 +154,18 @@ export function sayMoment(ctx: Ctx, body: { id: number; body: DataId }, ...momen
 }
 
 /**
+ * The loose chain worn on a body (game-plan/sound/cues.tsv, B429, the family chain_body: "the body coils,
+ * steps or flies"; game-plan/SOUND.md l.1947: the Ogre's chain rattle, the Gargoyle Hound's chain clatter,
+ * the Iron Juggernaut's waist chain, the Ember Wyrm's collar chains). The family's bodies are played by
+ * more than one file (the frame plays a Breaker's and a giant's, skylord-la6.ts the Ember Wyrm's), so the
+ * moment is named here, at one place, and each file calls this where its body coils, steps or flies (the
+ * lead's ruling of Dec 4, 2026, 8:58 PM MT). Said for a body the data keys the cue to, for no other.
+ */
+export function sayChain(ctx: Ctx, body: { id: number; body: DataId }): void {
+  sayMoment(ctx, body, 'B429');
+}
+
+/**
  * The look at the marks: what changed since the last one is said, and the memory is set to what stands.
  * `silent` are hazards that are pieces of another's mark (the Quake's band, laid as pieces until a hazard's
  * shape may hold a hole): they say nothing of their own. `hit` is what `hazardEnded` says of a mark found

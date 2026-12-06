@@ -1,18 +1,18 @@
-// THE FLASH MADE AT THE DRAW, the knight's side (the lead's order of Dec 4, 2026, 6:56 PM MT: `lay sink.shapeOf
-// where the sink has it and your stored flash frame where it has not, red first. Your 10 frost-horse flash frames
-// stay stored. Both ways stand this round`; the word: src/contracts/world.ts, `WorldSink.shapeOf`, a frame's own
-// alpha in one colour laid where and as `picture` lays the frame). The white shape of a whole key is that key's
-// own alpha, so a sink that has the word is given the key's name and makes the shape; a sink without it is given
-// the stored `flash-` frame, as before the word. The frost's white shape is NOT its frost frame's alpha (it is the
-// horse-with-frost's shape less the horse's own, assets-src/mount-destrier/frostcut.py), so it stays stored.
+// THE FLASH MADE AT THE DRAW, the knight's side (the word: src/contracts/world.ts, `WorldSink.shapeOf`, a frame's
+// own alpha in one colour laid where and as `picture` lays the frame; the lead's order of Dec 4, 2026, 6:56 PM MT,
+// and its ruling of 11:03 PM MT: the 25 `flash-` frames of the whole keys are OUT OF THE PACK, their files kept in
+// assets-src). The white shape of a whole key is that key's own alpha, so a sink that has the word is given the
+// key's name and makes the shape; a sink without it is laid none, for no register holds such a frame. The frost's
+// white shape is NOT its frost frame's alpha (it is the horse-with-frost's shape less the horse's own,
+// assets-src/mount-destrier/frostcut.py), so it stays a stored frame of the pack, laid by `picture`.
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/world/index';
-import { CAPE, FLASH_LINE, FROST, KNIGHT, MOUNT, riderPainter } from '../../../src/world/rider/index';
-import type { FrameBook, Proof } from '../../../src/world/rider/index';
+import { FROST, KNIGHT, MOUNT, riderPainter } from '../../../src/world/rider/index';
+import type { FrameBook } from '../../../src/world/rider/index';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
 // vitest's. This file's tests read carried files and ride no loop.
@@ -33,7 +33,7 @@ const book: FrameBook = (name) => {
 };
 type Word = 'has' | 'none' | 'cannot';
 /** What the painter lays for an item: `has` a sink with the word, `none` one without, `cannot` one that names it undefined (the scene's sink that cuts a picture, src/scenes/level/table.ts, `cutBy`). */
-const paint = (over: Partial<WorldItem>, now: number, word: Word, sinceEnd?: number, proof?: Proof): Laid[] => {
+const paint = (over: Partial<WorldItem>, now: number, word: Word, sinceEnd?: number, register: FrameBook = book): Laid[] => {
   const laid: Laid[] = [];
   const sink: WorldSink = {
     now,
@@ -42,13 +42,11 @@ const paint = (over: Partial<WorldItem>, now: number, word: Word, sinceEnd?: num
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { laid.push({ by: 'picture', frame, x, y, sx, sy, rot, colour: tint, alpha, ax, ay, add: add === true }); },
     ...(word === 'none' ? {} : word === 'cannot' ? { shapeOf: undefined } : { shapeOf: (frame, x, y, sx, sy, rot, colour, alpha, ax, ay, add) => { laid.push({ by: 'shapeOf', frame, x, y, sx, sy, rot, colour, alpha, ax, ay, add: add === true }); } }),
   } as WorldSink;
-  (proof ? riderPainter(book, CAPE, true, FLASH_LINE, proof) : riderPainter(book))(item(over), sink);
+  riderPainter(register)(item(over), sink);
   return laid;
 };
 const frost = (l: Laid): boolean => l.frame.split('/')[1]!.startsWith(`${FLASH}${FROST}-`);
 const stored = (l: Laid): boolean => l.by === 'picture' && l.frame.split('/')[1]!.startsWith(FLASH);
-/** A shape read as the stored frame it stands for: `<part>/<key>` by `shapeOf` is `<part>/flash-<key>` by `picture`. */
-const asStored = (l: Laid): Laid => (l.by === 'shapeOf' ? { ...l, by: 'picture', frame: l.frame.replace('/', `/${FLASH}`) } : l);
 
 // Every way the painter lays a white shape: the hit's (the scene's bit), the hurt's outline (the ticks after a
 // hit), both, facing left, at a halt, and the fall's own flash by the sink's ticks since the end.
@@ -80,11 +78,16 @@ describe('the white shapes of the knight and the Destrier, made at the draw wher
     }
   });
 
-  it('lays each shape with the numbers and in the place of the order of the stored frame it stands for: read as stored frames, the lays are those of a sink without the word', () => {
+  it('lays each shape with the key\'s own numbers of the register, and beside the shapes what a sink without the word is laid: that sink is laid no white shape of a whole key', () => {
     for (const w of WAYS) {
       for (const look of ['', COLD]) {
         const over = { ...w.over, look };
-        expect(paint(over, w.now, 'has', w.sinceEnd).map(asStored), `${w.name} ${look}`).toEqual(paint(over, w.now, 'none', w.sinceEnd));
+        const got = paint(over, w.now, 'has', w.sinceEnd);
+        for (const s of got.filter((l) => l.by === 'shapeOf')) {
+          const f = book(s.frame)!;
+          expect([Math.abs(s.sx), s.sy, s.ax, s.ay], `${w.name} ${look}: ${s.frame}`).toEqual([f.wL, f.hL, f.ax, f.ay]);
+        }
+        expect(got.filter((l) => l.by !== 'shapeOf'), `${w.name} ${look}`).toEqual(paint(over, w.now, 'none', w.sinceEnd));
       }
     }
   });
@@ -99,39 +102,66 @@ describe('the white shapes of the knight and the Destrier, made at the draw wher
     }
   });
 
-  it('lays the stored frames for a sink that names the word and cannot (undefined, as the scene\'s sink that cuts a picture)', () => {
-    for (const w of WAYS) {
-      const got = paint({ ...w.over, look: COLD }, w.now, 'cannot', w.sinceEnd);
-      expect(got.filter((l) => l.by === 'shapeOf'), w.name).toEqual([]);
-      expect(got, w.name).toEqual(paint({ ...w.over, look: COLD }, w.now, 'none', w.sinceEnd));
+  // THE 25 FRAMES OUT OF THE PACK (the lead's ruling of Dec 4, 2026, 11:03 PM MT: `THE 25 FLASH FRAMES: YES. Out of
+  // the PACK, the files kept in assets-src, red first`; 11:50 PM: in one change with the bodies'). No register holds
+  // a whole key's `flash-` frame any more, so the painter names none, under any sink and to its register.
+  it('names no `flash-` frame of a whole key under any sink, by `picture` or to its register: the frost\'s stored shapes alone carry the name', () => {
+    for (const word of ['has', 'none', 'cannot'] as Word[]) {
+      for (const w of WAYS) {
+        for (const look of ['', COLD]) {
+          const asked: string[] = [];
+          const got = paint({ ...w.over, look }, w.now, word, w.sinceEnd, (name) => { asked.push(name); return book(name); });
+          const named = [...asked, ...got.map((l) => l.frame)].filter((n) => n.split('/')[1]!.startsWith(FLASH));
+          expect(named.filter((n) => !n.split('/')[1]!.startsWith(`${FLASH}${FROST}-`)), `${word}, ${w.name} ${look}`).toEqual([]);
+          if (word !== 'has') expect(got.filter((l) => l.by === 'shapeOf'), `${word}, ${w.name}`).toEqual([]);
+        }
+      }
     }
   });
 
-  it('lays the stored frames under a sink that has the word when a proof page asks for them (Proof, `stored`: the two ways side by side on one page); the game asks for none', () => {
-    for (const w of WAYS) {
-      const got = paint({ ...w.over, look: COLD }, w.now, 'has', w.sinceEnd, { stored: true });
-      expect(got.filter((l) => l.by === 'shapeOf'), w.name).toEqual([]);
-      expect(got, w.name).toEqual(paint({ ...w.over, look: COLD }, w.now, 'none', w.sinceEnd));
-    }
+  it('lays a sink that names the word and cannot (undefined, as the scene\'s sink that cuts a picture) what it lays one without the word', () => {
+    for (const w of WAYS) expect(paint({ ...w.over, look: COLD }, w.now, 'cannot', w.sinceEnd), w.name).toEqual(paint({ ...w.over, look: COLD }, w.now, 'none', w.sinceEnd));
   });
 });
 
 describe('the carried white shapes against their keys (assets-src/rider/proof/flash-shape.json, made by build-rig.py)', () => {
-  type Row = { part: string; name: string; file: string; sha256: string; key: string; keyFile: string; keySha256: string; sameSize: boolean; sameAnchor: boolean; alphaMostApart: number };
+  type Row = { part: string; name: string; file: string; sha256: string; key: string; keyFile: string; keySha256: string; stored: boolean; sameSize: boolean; sameAnchor: boolean | null; alphaMostApart: number };
   const sha = (rel: string): string => createHash('sha256').update(readFileSync(join(ROOT, rel))).digest('hex');
   const partOf = (folder: string): { name: string; frames: { name: string; file: string }[] } => JSON.parse(readFileSync(join(ROOT, 'assets-src', folder, 'part.json'), 'utf8'));
 
-  it('is of the files carried, names every `flash-` frame of both parts, and says every whole key\'s white shape is its key\'s size, alpha and anchor exactly, the frost\'s not', () => {
+  it('is of the files carried, names the white shape of every key of both parts and every stored `flash-` frame, and says every whole key\'s white shape is its key\'s size and alpha exactly, the frost\'s not', () => {
     const proof = JSON.parse(readFileSync(join(ROOT, 'assets-src/rider/proof/flash-shape.json'), 'utf8')) as { frames: Row[] };
     const want: string[] = [];
-    for (const folder of [KNIGHT, MOUNT]) for (const f of partOf(folder).frames) if (f.name.startsWith(FLASH)) want.push(`${folder}/${f.name}`);
+    for (const folder of [KNIGHT, MOUNT]) {
+      for (const f of partOf(folder).frames) {
+        if (f.file.startsWith('keys/')) want.push(`${folder}/${FLASH}${f.name}`);
+        if (f.name.startsWith(FLASH)) want.push(`${folder}/${f.name}`);
+      }
+    }
     expect(proof.frames.map((r) => `${r.part}/${r.name}`).sort()).toEqual(want.sort());
     for (const r of proof.frames) {
       expect(sha(`assets-src/${r.part}/${r.file}`), r.name).toBe(r.sha256);
       expect(sha(`assets-src/${r.part}/${r.keyFile}`), r.name).toBe(r.keySha256);
-      const exact = r.sameSize && r.sameAnchor && r.alphaMostApart === 0;
-      // what the painter gives to `shapeOf` is exact; what is not exact is the frost's, which it keeps stored
-      expect(exact, r.name).toBe(!r.name.startsWith(`${FLASH}${FROST}-`));
+      const cold = r.name.startsWith(`${FLASH}${FROST}-`);
+      // what the painter gives to `shapeOf` is exact and no frame of the pack; what is not exact is the frost's, stored
+      expect(r.sameSize && r.alphaMostApart === 0, r.name).toBe(!cold);
+      expect(r.stored, r.name).toBe(cold);
+      if (r.stored) expect(typeof r.sameAnchor, r.name).toBe('boolean');
     }
+  });
+
+  it('holds the 25 white shapes of the whole keys out of the pack: neither part.json names a `flash-` frame but the frost\'s, and each key\'s white shape is still a file of assets-src', () => {
+    let kept = 0;
+    for (const folder of [KNIGHT, MOUNT]) {
+      const frames = partOf(folder).frames;
+      expect(frames.filter((f) => f.name.startsWith(FLASH) && !f.name.startsWith(`${FLASH}${FROST}-`)).map((f) => f.name), folder).toEqual([]);
+      expect(frames.filter((f) => f.file.startsWith('flash/')).map((f) => f.file), folder).toEqual([]);
+      for (const f of frames.filter((x) => x.file.startsWith('keys/'))) {
+        expect(existsSync(join(ROOT, 'assets-src', folder, 'flash', `${f.name}.png`)), `${folder}/flash/${f.name}.png`).toBe(true);
+        kept++;
+      }
+    }
+    const proof = JSON.parse(readFileSync(join(ROOT, 'assets-src/rider/proof/flash-shape.json'), 'utf8')) as { frames: Row[] };
+    expect(proof.frames.filter((r) => !r.stored)).toHaveLength(kept);
   });
 });

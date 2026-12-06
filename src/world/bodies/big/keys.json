@@ -288,7 +288,6 @@
     "move": 4,
     "rest": 2,
     "open": 2,
-    "flinch": 2,
     "shove-tell": 3,
     "shove-strike": 1,
     "shove-recovery": 3,
@@ -296,7 +295,110 @@
     "slam-strike": 1,
     "slam-recovery": 3,
     "death": 6,
-    "entry": 3
+    "entry": 3,
+    "flinch": 2
+   }
+  },
+  "body-la5-giant-frost-draugr": {
+   "pack": "la5",
+   "look": "enemy_la5_giant_frost_draugr",
+   "form": "giant",
+   "clips": {
+    "rest": 2,
+    "move": 3,
+    "entry": 3,
+    "open": 2,
+    "flinch": 2,
+    "hook-tell": 3,
+    "hook-strike": 1,
+    "hook-recovery": 3,
+    "death": 3,
+    "cry-tell": 3,
+    "cry-strike": 1,
+    "cry-recovery": 3
+   }
+  },
+  "body-la5-giant-snow-stalker": {
+   "pack": "la5",
+   "look": "enemy_la5_giant_snow_stalker",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "pace": 3,
+    "entry": 3,
+    "rest": 2,
+    "open": 2,
+    "cutin-tell": 3,
+    "cutin-strike": 2,
+    "pounce-tell": 3,
+    "pounce-travel": 1,
+    "pounce-strike": 1,
+    "pounce-crouch": 1,
+    "pounce-recovery": 3,
+    "death": 3,
+    "flinch": 2,
+    "cutin-recovery": 3
+   }
+  },
+  "body-la5-giant-glacial-ram": {
+   "pack": "la5",
+   "look": "enemy_la5_giant_glacial_ram",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "entry": 3,
+    "rest": 2,
+    "open": 2,
+    "flinch": 2,
+    "ram-tell": 3,
+    "ram-strike": 2,
+    "breaker-tell": 4,
+    "breaker-strike": 2,
+    "breaker-recovery": 3,
+    "death": 3,
+    "ram-recovery": 3
+   }
+  },
+  "body-la1-brigand-quarrelmaster": {
+   "pack": "la1",
+   "look": "enemy_la1_brigand_quarrelmaster",
+   "form": "boss",
+   "clips": {
+    "move": 4,
+    "rest": 3,
+    "flinch": 1,
+    "entry": 3,
+    "death": 3,
+    "open": 2,
+    "brace": 1,
+    "bow": 4,
+    "bowdown": 1,
+    "hood": 1
+   }
+  },
+  "body-la1-powder-badger": {
+   "pack": "la1",
+   "look": "enemy_la1_powder_badger",
+   "form": "boss",
+   "clips": {
+    "move": 4,
+    "rest": 3,
+    "open": 1,
+    "entry": 4,
+    "flinch": 3,
+    "death": 3,
+    "lob-tell": 3,
+    "lob-strike": 1,
+    "lob-rec": 2,
+    "hold": 3,
+    "roll-tell": 3,
+    "roll-strike": 1,
+    "watch": 1,
+    "clap": 1,
+    "soot": 1,
+    "ring-tell": 3,
+    "cough": 1,
+    "blast": 4
    }
   }
  }

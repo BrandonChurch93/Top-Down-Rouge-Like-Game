@@ -6,6 +6,11 @@
 // card's length in the card's time. The shot's line is the ground that disk sweeps: as wide as the disk, round
 // at both ends, half a disk past the length and half a disk behind the origin" (l.286 "travelling exactly
 // 3.00 L over 0.62 s along the drawn line").
+// BUILD-36 (the manager, Dec 3, 2026, 4:54 PM MT: "a lane hurts, is checked for a way out and is painted as its
+// card's rectangle, square at its two ends"; the lead's order of Dec 4, 2026, 9:30 PM MT, row O785: "the boxes
+// in the stand-ins place"): a lane, a lash and a strip are the contract's box, in their tell the card's whole
+// rectangle, the very shape they print; the four corners of that rectangle are in the mark and hurt. A shot
+// stays the ground its disk sweeps, round at its ends.
 // Asked of every card of the sixteen that lays such a mark, in its tell and on every tick it is live: the
 // rider standing on the far point at the card's length is touched; one standing clear of the mark's end by
 // less than the mark's own half width is not, nor one standing as far clear of its beginning. Every place is
@@ -48,6 +53,10 @@ interface Line {
   shape: NonNullable<Hazard['mark']>['shape'] | null;
   /** The farthest the shape that hurts or is told stood out of the lane's rectangle, on any tick: along its line past either end, and across it. */
   out: { along: number; across: number };
+  /** The kinds the shape that is told and hurts had, of every tick it was seen. */
+  kinds: string[];
+  /** The corners of the rectangle, each a little inside it: whether the mark on the ground held the two far ones and the two near ones, and whether the shape that hurts ever did. */
+  corners: { tell: { far: boolean; near: boolean } | null; live: { far: boolean; near: boolean } };
 }
 
 /**
@@ -83,17 +92,19 @@ const rectOf = (l: Line): ReturnType<typeof shapeBox> => shapeBox(l.o.x, l.o.y, 
  */
 function lineOf(bed: EliteBed, heading: string, h: Hazard): Line | null {
   const form = FORMS.find((f) => f === h.own['form']);
-  if (!form || h.shape.kind !== 'capsule') return null;
+  if (!form || (h.shape.kind !== 'capsule' && h.shape.kind !== 'box')) return null;
   const m = h.own['m'] as { k: string; x?: number; y?: number; ox?: number; oy?: number; ux?: number; uy?: number; len?: number; r?: number };
-  const blank = { tell: null, live: { far: false, past: false, behind: false, ticks: 0 }, caps: { tell: null, live: { far: false, behind: false } }, marked: null, printed: null, shape: null, out: { along: 0, across: 0 } };
+  const blank = { tell: null, live: { far: false, past: false, behind: false, ticks: 0 }, caps: { tell: null, live: { far: false, behind: false } }, marked: null, printed: null, shape: null, out: { along: 0, across: 0 }, kinds: [], corners: { tell: null, live: { far: false, near: false } } };
   // A lash and a rush go their card's reach, by name; a shot's length is its card's travel or, for the shots a
   // card lays after its first (the Split-Orb's pair, the Cleave's splinters), the length its motion says.
   if (form === 'lash' || form === 'rush') expect(m.len, `${heading}: the ${form}'s length`).toBe(eliteNumber(heading, 'reach_L'));
   if (m.k === 'sweep') return { form, o: { x: m.x!, y: m.y! }, u: { x: m.ux!, y: m.uy! }, len: m.len!, r: m.r!, wide: m.r!, ...blank };
   if (m.k === 'body') return { form, o: { x: m.ox!, y: m.oy! }, u: { x: m.ux!, y: m.uy! }, len: m.len!, r: m.r!, wide: half(eliteNumber(heading, 'laneWidth_L')), ...blank };
+  // A strip that stands lies along its shape: a box's half vector, a capsule's two points.
   const c = h.shape;
-  const d = Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
-  return { form, o: { ...bed.e.pos }, u: { x: (c.x1 - c.x0) / d, y: (c.y1 - c.y0) / d }, len: eliteNumber(heading, 'reach_L'), r: half(eliteNumber(heading, 'laneWidth_L')), wide: half(eliteNumber(heading, 'laneWidth_L')), ...blank };
+  const way = c.kind === 'box' ? { x: c.hx, y: c.hy } : { x: c.x1 - c.x0, y: c.y1 - c.y0 };
+  const d = Math.hypot(way.x, way.y);
+  return { form, o: { ...bed.e.pos }, u: { x: way.x / d, y: way.y / d }, len: eliteNumber(heading, 'reach_L'), r: half(eliteNumber(heading, 'laneWidth_L')), wide: half(eliteNumber(heading, 'laneWidth_L')), ...blank };
 }
 
 /** Play the card once on an open floor from the first of its places that begins it. */
@@ -130,17 +141,31 @@ function ride(card: Card): Line[] {
         const now = { far: touches(h, at(line, line.len)), past: touches(h, at(line, line.len + clear)), behind: touches(h, at(line, -clear)) };
         const caps = { far: holds(h, at(line, line.len + half(line.r))), behind: holds(h, at(line, -half(line.r))) };
         // How far the shape of this tick stands out of the lane's rectangle: its two points and its half width.
-        if (h.shape.kind === 'capsule' && h.phase !== 'spent') {
-          for (const p of [{ x: h.shape.x0, y: h.shape.y0 }, { x: h.shape.x1, y: h.shape.y1 }]) {
+        if (h.phase !== 'spent') {
+          // A capsule reaches its radius past each of its two points; a box ends square at its two ends.
+          const s = h.shape;
+          const ends = s.kind === 'capsule' ? [{ x: s.x0, y: s.y0 }, { x: s.x1, y: s.y1 }] : s.kind === 'box' ? [{ x: s.x - s.hx, y: s.y - s.hy }, { x: s.x + s.hx, y: s.y + s.hy }] : [];
+          const round = s.kind === 'capsule' ? s.r : 0;
+          const side = s.kind === 'capsule' ? s.r : s.kind === 'box' ? s.w : 0;
+          for (const p of ends) {
             const d = (p.x - line.o.x) * line.u.x + (p.y - line.o.y) * line.u.y;
             const off = Math.abs((p.x - line.o.x) * line.u.y - (p.y - line.o.y) * line.u.x);
-            line.out.along = Math.max(line.out.along, h.shape.r - d, d + h.shape.r - line.len);
-            line.out.across = Math.max(line.out.across, off + h.shape.r - line.wide);
+            line.out.along = Math.max(line.out.along, round - d, d + round - line.len);
+            line.out.across = Math.max(line.out.across, off + side - line.wide);
           }
+          if (!line.kinds.includes(s.kind)) line.kinds.push(s.kind);
         }
+        // The corners of the rectangle, each drawn in along and across by an eighth of the half width: inside
+        // the rectangle, and outside a round end that lies in it (a round end leaves a corner short by more).
+        const nook = (along: number, wide: number): boolean => {
+          const in8 = half(half(half(wide)));
+          const d = along === 0 ? in8 : along - in8;
+          return [1, -1].every((sign) => holds(h, { x: line!.o.x + line!.u.x * d - line!.u.y * sign * (wide - in8), y: line!.o.y + line!.u.y * d + line!.u.x * sign * (wide - in8) }));
+        };
         if (h.phase === 'tell' && line.tell === null) {
           line.tell = now;
           line.caps.tell = caps;
+          line.corners.tell = { far: nook(line.len, line.wide), near: nook(0, line.wide) };
         }
         if (h.phase === 'live') {
           line.live.ticks += 1;
@@ -149,6 +174,8 @@ function ride(card: Card): Line[] {
           line.live.behind ||= now.behind;
           line.caps.live.far ||= caps.far;
           line.caps.live.behind ||= caps.behind;
+          line.corners.live.far ||= nook(line.len, line.r);
+          line.corners.live.near ||= nook(0, line.r);
         }
       }
     };
@@ -164,7 +191,7 @@ describe('the elites\' lanes reach their length and no farther, and nothing behi
     for (const f of FORMS) expect(cards.some((c) => formsOf(c).includes(f)), f).toBe(true);
   });
 
-  it('a mark whose shape is no capsule prints no footprint of its own: a cone, a disk, a ring', () => {
+  it('a mark whose shape is no capsule and no box prints no footprint of its own: a cone, a disk, a ring', () => {
     let seen = 0;
     for (const card of all.filter((c) => formsOf(c).length === 0 && c.acts.some((a) => a.marks.some((m) => m.cls !== null)))) {
       for (const spot of riderSpots(card.heading)) {
@@ -178,7 +205,7 @@ describe('the elites\' lanes reach their length and no farther, and nothing behi
         bag.cds = bag.cds.map(() => NEVER);
         runOut(bed, index, () => {
           for (const h of bed.hazards()) {
-            if (h.shape.kind === 'capsule') continue;
+            if (h.shape.kind === 'capsule' || h.shape.kind === 'box') continue;
             seen += 1;
             expect(h.mark, `${card.heading}: a ${h.shape.kind}`).toBeUndefined();
           }
@@ -209,18 +236,22 @@ describe('the elites\' lanes reach their length and no farther, and nothing behi
         // from the tick the tell began, and it stands as laid while the shape that hurts moves (open floor).
         expect(l.marked, `${what}: Hazard.mark`).toBe(PRINTS[l.form]);
         // A shot prints the ground its disk sweeps, the very shape of its tell. A lane, a lash and a strip
-        // print the card's rectangle as the contract's box (the lead's order of Dec 3, 2026, 5:27 PM MT, point
-        // 1: "the card's rectangle is carried in the hazard's mark as a box for the paint"), while what is told
-        // and what hurts is the STAND-IN, a capsule that stands out of that rectangle nowhere: not past either
-        // end, not across either side.
-        expect(l.printed, `${what}: the printed footprint`).toMatchObject({ asLaid: l.form === 'shot', kept: true });
+        // print the card's rectangle as the contract's box, and that rectangle is the very shape they are told
+        // with (BUILD-36; row O785: no stand-in inside it). So every mark is printed as it was laid.
+        expect(l.printed, `${what}: the printed footprint`).toMatchObject({ asLaid: true, kept: true });
+        // What is told and what hurts is a box for a lane, a lash and a strip on every tick, a capsule for a shot.
+        expect(l.kinds, `${what}: the kind of the shape that is told and hurts`).toEqual([l.form === 'shot' ? 'capsule' : 'box']);
         if (l.form !== 'shot') {
           const want = rectOf(l);
           expect(l.shape!.kind, `${what}: the printed footprint is a box`).toBe(want.kind);
           const got = l.shape as typeof want;
           for (const k of ['x', 'y', 'hx', 'hy', 'w'] as const) expect(got[k], `${what}: the box's ${k}`).toBeCloseTo(want[k]);
-          expect(Math.max(l.out.along, 0), `${what}: the stand-in past an end of the rectangle`).toBeCloseTo(0);
-          expect(Math.max(l.out.across, 0), `${what}: the stand-in across a side of the rectangle`).toBeCloseTo(0);
+          // It stands out of the card's rectangle nowhere: not past either end, not across either side.
+          expect(Math.max(l.out.along, 0), `${what}: the shape past an end of the rectangle`).toBeCloseTo(0);
+          expect(Math.max(l.out.across, 0), `${what}: the shape across a side of the rectangle`).toBeCloseTo(0);
+          // Square at its two ends: the rectangle's corners are in the mark on the ground, and they hurt.
+          expect(l.corners.tell, `${what}: the corners of the mark on the ground`).toEqual({ far: true, near: true });
+          expect(l.corners.live, `${what}: the corners while it hurts`).toEqual({ far: true, near: true });
         }
         expect(l.printed!.from, `${what}: shown from the tick its tell began`).toBe(l.printed!.began);
       });

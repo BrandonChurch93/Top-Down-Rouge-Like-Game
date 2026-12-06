@@ -45,9 +45,9 @@ import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { windowNames, windowsAsked } from './lib/game-page.mjs';
 import { committedReplayFiles, configWindows, isCommitted, CONFIG } from './lib/views-read.mjs';
 import { countLine, judgedRows, judgedText } from './lib/judged-list.mjs';
-import { JUDGED_DIR, isRefusal, openRules, readReplay } from './lib/replay-run.mjs';
+import { JUDGED_DIR, isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
 import { rideReadings } from './lib/judged-ride.mjs';
-import { encoderFound, headlessHashes, main as unitViews, writeWindow } from './views.mjs';
+import { WORDS as VIEWS_WORDS, encoderFound, headlessHashes, main as unitViews, writeWindow } from './views.mjs';
 
 export const OUT = 'out/work/view';
 export const CLOCKS = ['step', 'world', 'wave'];
@@ -155,12 +155,34 @@ export async function list(a) {
   return faults.length === 0 ? 0 : 1;
 }
 
+/** The words of a still or a clip of a replay: the ones that take a value, and the ones that are said alone. */
+const REPLAY_WORDS = {
+  replay: 'value', tick: 'value', second: 'value', clock: 'value', window: 'value', clip: 'value', 'no-still': 'alone', fps: 'value',
+  diagnostic: 'value', flashing: 'value', interface: 'value', out: 'value', 'keep-frames': 'alone', gpu: 'alone',
+};
+/** The words that go with `--unit`: the ones tools/views.mjs takes for a unit's views (not its `--moments`). */
+const UNIT_WORDS = { unit: 'value', ...Object.fromEntries(Object.entries(VIEWS_WORDS).filter(([word]) => word !== 'moments')) };
+/** The words that go with `--list`. */
+const LIST_WORDS = { list: 'alone', out: 'value' };
+/** Every word of the command. */
+export const WORDS = { ...REPLAY_WORDS, ...UNIT_WORDS, ...LIST_WORDS };
+
+/** The command. @param {{ _?: string[], [word: string]: unknown }} [a] the words of the command line (tools/lib.mjs, args) */
 export async function main(a = args()) {
-  if (a.list !== undefined) return list(a);
-  if (a.unit !== undefined) {
-    if (typeof a.unit !== 'string') throw new Error('--unit takes a unit\'s id.');
-    return unitViews({ ...a, _: [a.unit] });
+  // Before anything is read or built: a word that is not the command's is refused (tools/lib/replay-run.mjs,
+  // knownWords), then a word that does not go with what was asked (the list, a unit's views, a replay's still).
+  const head = 'tools/view.mjs';
+  knownWords(a, WORDS, { tool: 'npm run view', head });
+  if (a.list !== undefined) {
+    knownWords(a, LIST_WORDS, { tool: 'npm run view -- --list', head });
+    return list(a);
   }
+  if (a.unit !== undefined) {
+    knownWords(a, UNIT_WORDS, { tool: 'npm run view -- --unit <id>', head });
+    const { unit, ...rest } = a;
+    return unitViews({ ...rest, _: [unit] });
+  }
+  knownWords(a, REPLAY_WORDS, { tool: 'npm run view -- --replay <file>', head });
   const cfg = readJson(CONFIG);
   const ask = askOf(a, windowNames(cfg));
   const startedAt = process.hrtime.bigint();

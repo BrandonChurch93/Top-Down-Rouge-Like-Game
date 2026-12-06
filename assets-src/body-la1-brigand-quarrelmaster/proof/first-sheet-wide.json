@@ -1,0 +1,66 @@
+{
+ "window": "wide",
+ "pxPerL": 64.91815476190476,
+ "drawnL": 1.85,
+ "planPx": 120.1,
+ "approvedPx": 120,
+ "cellPx": [
+  132,
+  156
+ ],
+ "still": {
+  "file": "out/work/giants/edge-zero/fight0-wide-rules.png",
+  "sha256": "d51e6830285579c804ab72d8bf5a9bd41e68b3837ff6f3710f0ceae64f31da99",
+  "said": "the wide window as the game drew it pulled back in the first fight of level LA1.1, my ride out/work/giants/ride-zero-seed-0.json at tick 18396"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    0,
+    715
+   ],
+   "luminance": 0.25929034118756084
+  },
+  "darkest": {
+   "atPx": [
+    1755,
+    559
+   ],
+   "luminance": 0.196899760788724
+  }
+ },
+ "cutsSearched": 402,
+ "keysPx": {
+  "rest-1": [
+   84,
+   131
+  ],
+  "rest-2": [
+   87,
+   130
+  ],
+  "rest-3": [
+   83,
+   127
+  ],
+  "move-1": [
+   103,
+   117
+  ],
+  "move-2": [
+   97,
+   123
+  ],
+  "move-3": [
+   101,
+   116
+  ],
+  "move-4": [
+   95,
+   123
+  ]
+ },
+ "tree": "TREE: aa5f55245525b93c2086501a2491cea0e54edb5d, with 1 uncommitted file(s) of src/ or assets-src/",
+ "sheet": "Dusk Knight - Work In Progress - Brigand Quarrelmaster rest and walk, first sheet, wide window, at the game size on land 1's painted floor beside EN4-2, 100 percent and 300 - 1634x2628.jpg",
+ "bytes": 1541209
+}

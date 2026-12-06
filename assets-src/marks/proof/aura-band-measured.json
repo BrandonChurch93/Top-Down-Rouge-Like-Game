@@ -1,0 +1,87 @@
+{
+ "word": "#CABA9C",
+ "name": "neutral_aura_inner_rgb",
+ "from": "src/data/views.json, the pick",
+ "graphite": "#30343C",
+ "band": [
+  1.5,
+  2.5
+ ],
+ "steps": [
+  {
+   "step": 5745,
+   "size": [
+    1920,
+    1080
+   ],
+   "changedPx": 5578,
+   "wordPx": 1472,
+   "graphitePx": 3768,
+   "floorLightUnderWord": {
+    "median": 0.2428,
+    "p10": 0.1571,
+    "p90": 0.3325
+   },
+   "wordAgainstMedianFloor": 1.881,
+   "wordAgainstFloorEachPixel": {
+    "least": 1.012,
+    "p10": 1.44,
+    "median": 1.881,
+    "p90": 2.659,
+    "most": 4.931,
+    "shareInsideBand": 0.714
+   },
+   "floorAgainstGraphiteMedian": 3.396
+  },
+  {
+   "step": 6198,
+   "size": [
+    1920,
+    1080
+   ],
+   "changedPx": 11808,
+   "wordPx": 3197,
+   "graphitePx": 7986,
+   "floorLightUnderWord": {
+    "median": 0.2157,
+    "p10": 0.1417,
+    "p90": 0.2933
+   },
+   "wordAgainstMedianFloor": 2.073,
+   "wordAgainstFloorEachPixel": {
+    "least": 1.084,
+    "p10": 1.604,
+    "median": 2.073,
+    "p90": 2.873,
+    "most": 7.326,
+    "shareInsideBand": 0.7441
+   },
+   "floorAgainstGraphiteMedian": 3.204
+  },
+  {
+   "step": 6671,
+   "size": [
+    1920,
+    1080
+   ],
+   "changedPx": 11789,
+   "wordPx": 2958,
+   "graphitePx": 7485,
+   "floorLightUnderWord": {
+    "median": 0.2477,
+    "p10": 0.1601,
+    "p90": 0.3221
+   },
+   "wordAgainstMedianFloor": 1.85,
+   "wordAgainstFloorEachPixel": {
+    "least": 1.03,
+    "p10": 1.48,
+    "median": 1.85,
+    "p90": 2.621,
+    "most": 4.947,
+    "shareInsideBand": 0.7535
+   },
+   "floorAgainstGraphiteMedian": 3.443
+  }
+ ]
+}

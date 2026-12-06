@@ -1,8 +1,9 @@
 // A giant of the Pack Flanker (game-plan/ENEMIES-bosses.md, the giants' table and card G2): the Giant Gargoyle
 // Hound of LA1.1 (game-plan/boss-cards/LA1-borderland-keep.md l.198 to l.209; the approved picture is EN3's
 // hound, bottom left), the Giant Dire Wolf of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.194 to
-// l.201), the Giant Marsh Leech of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.196 to l.201) and the Giant
-// Jackal Raider of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.222 to l.238). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
+// l.201), the Giant Marsh Leech of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.196 to l.201), the Giant
+// Jackal Raider of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.222 to l.238) and the Giant Snow Stalker of
+// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.184 to l.196). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
@@ -18,6 +19,7 @@ export const GIANT_HOUND_PART: PartName = 'body-la1-giant-gargoyle-hound';
 export const GIANT_WOLF_PART: PartName = 'body-la2-giant-dire-wolf';
 export const GIANT_LEECH_PART: PartName = 'body-la3-giant-marsh-leech';
 export const GIANT_JACKAL_PART: PartName = 'body-la4-giant-jackal-raider';
+export const GIANT_STALKER_PART: PartName = 'body-la5-giant-snow-stalker';
 
 /** The names the boss module gives a giant Pack Flanker's two attacks and the state between two lunges (src/sim/boss/index.ts). */
 const CUT_IN = 'cutin';

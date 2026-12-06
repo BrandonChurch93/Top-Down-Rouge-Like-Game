@@ -469,7 +469,9 @@ for (const [LOOK, INNER, title] of BROKEN) describe(title, () => {
 // The item carries the word in `mark` (src/contracts/world.ts), as it carries every footprint's kind.
 describe('the neutral families of the contract (spark, aura, spot, bracket): each a form of the broken mark', () => {
   const n = paintNumbers();
-  const cue = new Set<number>([NEUTRAL.outer, NEUTRAL.inner]);
+  // The aura's pale inside is a word of its own once the data holds it (numbers.ts, PICK 33); till then the cue's.
+  const cue = new Set<number>([NEUTRAL.outer, NEUTRAL.inner, NEUTRAL.aura]);
+  const paleOf = (word: string): number => (word === 'aura' ? NEUTRAL.aura : NEUTRAL.inner);
   const dangers = new Set<number>([n.edge, ...Object.values(n.palette), ...Object.values(dangerPalette('default'))]);
   // The test's own circle; it reaches no picture of the game.
   const AT = { shape: 'circle', x: 1, y: -1, size: 3 } as const;
@@ -511,9 +513,10 @@ describe('the neutral families of the contract (spark, aura, spot, bracket): eac
           expect(p.shape).toBe('box');
           // not grown (GAME-PLAN-settings.md l.138): a chord's corners stand off the rim by less than a hair of the line
           expect(far(p)).toBeLessThanOrEqual(AT.size + widths(n, 1 / 32, false).dark * CUE.widthInDarks / 4);
-          if (p.colour === NEUTRAL.inner) expect(count(dark, p.x, p.y)).toBeGreaterThan(0);
+          expect([NEUTRAL.outer, paleOf(word)]).toContain(p.colour);
+          if (p.colour === paleOf(word)) expect(count(dark, p.x, p.y)).toBeGreaterThan(0);
         }
-        expect(parts.some((p) => p.colour === NEUTRAL.inner)).toBe(true);
+        expect(parts.some((p) => p.colour === paleOf(word))).toBe(true);
       }
     });
 

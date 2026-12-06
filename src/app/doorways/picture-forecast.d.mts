@@ -21,5 +21,5 @@ export function lookOf(code: string, name: string): string;
 export function eliteFormNames(code: string, slots: unknown): string[];
 export function planOfLand(code: string, data: { rosters: unknown; levels: unknown; table: unknown; slots: unknown }): LandPlan;
 export function forecastOfLand(pack: unknown, plan: LandPlan): LandForecast;
-export function forecastLines(f: LandForecast, beside: { besideBytes: number; dangerMb: number }): string[];
+export function forecastLines(f: LandForecast, beside: { besideBytes: number; dangerMb: number; played?: { bytes: number; window: string; tripwireMb: number } | null }): string[];
 export function forecastsOf(root?: string, codes?: string[]): LandForecast[];

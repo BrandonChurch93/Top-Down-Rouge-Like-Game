@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LEDGER, ledgerText, measure } from '../../src/app/doorways/picture-memory.mjs';
-import { FORECAST, MEASURED, UNKNOWN, forecastLines, forecastOfLand, lookOf, planOfLand } from '../../src/app/doorways/picture-forecast.mjs';
+import { FORECAST, KINDS, MEASURED, UNKNOWN, forecastLines, forecastOfLand, lookOf, planOfLand } from '../../src/app/doorways/picture-forecast.mjs';
 
 // The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on
 // the runner's default): this file reads a pack and the carried data.
@@ -74,6 +74,21 @@ describe('the forecast of a land whole in the ledger of picture memory', () => {
     expect(of('Lord Zed', 'lord')).toMatchObject({ label: FORECAST, frames: 2, low: 19200, high: 19200, like: ['Ox'] });
   }, OWN_MS);
 
+  it('a lord the pack holds is found by his look, which carries the form of a boss (as the Siege-Breaker Ogre is found), and is MEASURED', () => {
+    // The sheets' builder's mail of Dec 5, 2026, 9:26 AM MT: Castellan Vane's row of the pack reads the form `boss`.
+    const lorded = structuredClone(pack) as typeof pack & { parts: Record<string, { sizeL: number }>; frames: Record<string, unknown> };
+    lorded.parts['body-zz-lord-zed'] = { sizeL: 6 };
+    lorded.frames['body-zz-lord-zed/move-1'] = frame(60, 40);
+    lorded.frames['body-zz-lord-zed/flash-move-1'] = frame(60, 40);
+    lorded.looks.push({ kind: 'enemy', look: lookOf('ZZ', 'Lord Zed'), form: KINDS.boss, part: 'body-zz-lord-zed' });
+    const g = forecastOfLand(lorded, plan);
+    expect(KINDS.lord).toBe(KINDS.boss);
+    expect(g.bodies.find((b) => b.name === 'Lord Zed' && b.kind === 'lord')).toMatchObject({ label: MEASURED, part: 'body-zz-lord-zed', frames: 2, low: 19200, high: 19200, flashLow: 9600, flashHigh: 9600, packLengthL: 6 });
+    // The bosses stay as they were: the lord is no boss of the plan's list, and a boss the pack lacks is still forecast from the bosses alone.
+    expect(g.bodies.find((b) => b.name === 'Yak' && b.kind === 'boss')).toMatchObject({ label: FORECAST, like: ['Ox'] });
+    expect(g.bodies.filter((b) => b.label === MEASURED)).toHaveLength(lorded.looks.filter((l) => l.kind === 'enemy').length);
+  }, OWN_MS);
+
   it('where the pack holds two of a kind, the forecast is a span: from the least share of its square to the most, at the mean of the frames', () => {
     const two = structuredClone(pack) as typeof pack & { parts: Record<string, { sizeL: number }>; frames: Record<string, unknown> };
     two.parts['body-zz-cat'] = { sizeL: 1 };
@@ -124,6 +139,23 @@ describe('the forecast of a land whole in the ledger of picture memory', () => {
     expect(lines.some((l) => l.includes(`\t${UNKNOWN}\t`) && l.includes('Giant Ant'))).toBe(true);
     // Beside a land the ledger counts what its peak holds less the land: the heaviest level stands beside it.
     expect(lines.some((l) => l.includes('beside') && l.includes('of 300 MB'))).toBe(true);
+  }, OWN_MS);
+
+  // RULED (the lead's mail of Dec 4, 2026, 8:33 PM MT): the played check "writes what stands BESIDE THE LAND
+  // at its highest count into the ledger as a measured row ... judged against 290 MB on the iPad". The forecast
+  // says where the heaviest level would stand beside that measured number; it judges nothing, as every line of it.
+  it('with the played row, one line more: the heaviest level beside what the played ride held beside its land, of the tripwire; without the row, the lines as they were', () => {
+    const bare = forecastLines(f, { besideBytes: 1000, dangerMb: 300 });
+    const held = 2_000_000;
+    const lines = forecastLines(f, { besideBytes: 1000, dangerMb: 300, played: { bytes: held, window: 'slate', tripwireMb: 290 } });
+    expect(lines.slice(0, bare.length)).toEqual(bare);
+    expect(lines.length).toBe(bare.length + 1);
+    const last = lines.at(-1)!;
+    const tenths = (bytes: number) => (bytes / 1_000_000).toFixed(1);
+    expect(last.startsWith(`# forecast\t${f.code}\t${FORECAST}\t`), last).toBe(true);
+    expect(last).toContain(`the heaviest level, ${f.heaviest.level}, beside the ${tenths(held)} MB the played ride held beside its land (slate)`);
+    expect(last).toContain(`${tenths(f.heaviest.sheets.high + held)} MB of the tripwire of 290 MB\twith the flash made at the draw `);
+    expect(last.endsWith(`${tenths(f.heaviest.noFlash.high + held)} MB of the tripwire of 290 MB`), last).toBe(true);
   }, OWN_MS);
 
   it('the plan\'s list of a land is read from the carried data: every body of its roster, an elite form of the regulars the plan\'s elite slots name and of no other, every giant and boss its levels name, and its lord', () => {

@@ -29,6 +29,11 @@ export interface MapView {
   picked: number;
   /** The land whose fog is lifting now, after its neighbour's lord fell (GAME-PLAN-exact-rules.md l.89, F6); else null. */
   lifting: number | null;
+  /**
+   * Lands held open whatever was cleared, by their numbers: the mark of the review door of the play copy
+   * (src/app/review-door.ts; the lead's order of Dec 5, 2026, 12:07 AM MT). No view of the plain build holds it.
+   */
+  open?: readonly number[];
 }
 
 /** The lands in the order of the plan, each with the code the layouts name it by. */
@@ -50,6 +55,7 @@ export const clearedIn = (view: MapView, n: number): number => Math.max(0, Math.
 export function isOpen(view: MapView, n: number): boolean {
   const prev = before(n);
   if (landOf(n) === undefined) return false;
+  if (view.open?.includes(n) === true) return true;
   return prev === undefined || (isOpen(view, prev.number) && clearedIn(view, prev.number) >= prev.levels.length);
 }
 

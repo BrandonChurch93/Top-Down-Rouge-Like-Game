@@ -6,7 +6,8 @@
 //     --still <step>                            the step of the stills, one a window of config/showcase.json
 //     --clip <step> --seconds 5                 the first step of the clip (the wide window), its length
 //     --out assets-src/rider/proof
-//     --scan <step>                             no picture: the steps of his hits and turns up to that step
+//     --scan <step> [--window <key>]            no picture: the steps of his hits and turns up to that step, in that window (default wide;
+//                                               a replay recorded in another window's shape rides another ride here: scan it in its own)
 //     --strip <step> --ticks 12                 a picture a step from that step on (the wide window), into out/work/rider/strip/
 //     --stop <at>,<again> --from <step> --to <step>   no still: MY OWN RIDE WITH A STOP (the replay holds none): the stick let go at <at>, the
 //                                               replay's last steering before it given anew at <again>; a picture a step of the wide window
@@ -17,8 +18,6 @@
 //                                               ride runs to its end, <limit> steps at most: the picture of him down. Into out/work/rider/states/.
 //     --frost <rank>                            with any of the others: THE FROST BY THE PAGE'S HAND: his item made to say that rank of the frost in its
 //                                               `look` (level.ts; index.ts `frostRank`); the states then go to out/work/rider/states-frost<rank>/
-//     --flash stored                            with any of the others: THE WHITE SHAPES AS THEIR STORED FRAMES though the scene's sink makes them at the
-//                                               draw (index.ts, Proof `stored`); with --states or --death the pictures go to <folder>-stored/.
 //                                               --tag <word> with --states or --death: into <folder>-<word>/ (a second base of packs beside the first)
 //     --hurt off                                with any of the others: no outline of the hurt (the flash as it was before rule 7 of addendum 012)
 //     --reduce on                               with any of the others: Reduce Motion on, as the app sets it (the scene told, the rules given
@@ -43,10 +42,11 @@
 //                                               Revive: the stick let go for good at <step>; pictures under the revive prompt at those steps of
 //                                               the gate, the prompt answered Rise again, pictures over the rise's safety, and with --ages the
 //                                               death that follows and its fall; into out/work/rider/revive/
-//     --lord <level> --replay replays/la1-1-all-seed-0.json [--after 3] [--reduce on] [--flashing reduced]
+//     --lord <level> --replay replays/la1-1-all-seed-0.json [--after 3] [--reduce on] [--flashing reduced] [--window <key>] [--hurt off]
 //                                               no still: THE OUTLINE AFTER A LORD'S HIT, the wide window, MY OWN RIDE begun at that level's lord
 //                                               (riderLevel.lordStart), the stick never touched: a picture a tick of the safety that hit began,
-//                                               then the same after another body's hit; into out/work/rider/lord/ (lord-reduce/ with --reduce on)
+//                                               then the same after another body's hit; into out/work/rider/lord/ (lord-reduce/ with --reduce on;
+//                                               lord-<key>/ in another window; ...-plain/ with --hurt off: the sheet of assets-src/rider/lord-windows.py)
 //     --revive <step> ... --film <lead>,<tail> [--on yes]   no sheet's pictures: a clip of the rise at the game's own speed, into --out
 //     --revive <step> ... --near <L>               who stands within <L> of him by the rules on each picture, into revive.json
 //     --floor <step> [--place "dx,dy;dx,dy" --after 30]   no still: the field at <step>; with --place his picture alone on those pieces of it, plain and with the aura
@@ -61,6 +61,13 @@
 //     --only                                    with --strip: the strip alone, no still of the four windows
 //     --movie <step> --ticks 240 --words "<what>"   no still: a clip of the wide window at the game's own speed, a picture a step from that step
 //                                               on, into --out as `Dusk Knight - <what> - <W>x<H>.mp4` (BUILD-31 (d): the hit judged in motion)
+//     --lance <step> [--limit 240] [--few] [--window <key>]   no still: THE LANCE'S POINT ON EVERY KEY HE RIDES AND ON BOTH SIDES, the wide window
+//                                               (or --window's), MY OWN RIDE: from <step> on, a step at a time, his item made to say the gallop,
+//                                               then the halt, looking right, then left, by the page's hand (level.ts, `pose`), he where the rules
+//                                               have him; a picture of each key and side when first laid, and of the same step with him laid off
+//                                               the picture (level.ts, `away`): the field without him. With each picture the point the painter's
+//                                               reader names for it (index.ts, `lanceAt`), in pixels. Into out/work/rider/lance[-<key>]/ for
+//                                               assets-src/rider/lance-measure.py. --few: one key of the gallop and one of the halt, both sides
 //     --pair <step>,<step> --cape edged|bare    no still: the wide window at those steps with that cape (src/world/rider/index.ts, CapeLook),
 //                                               into out/work/rider/pair/<cape>-<step>.png, for assets-src/rider/cape-pair.py
 // The files say `own ride of <replay>`: the replay's rider, seed and inputs on this tree's rules, which is the
@@ -89,7 +96,7 @@ const stillStep = Number(a.still);
 const only = typeof a.window === 'string' ? a.window : 'wide';
 const clipStep = a.clip === undefined ? null : Number(a.clip);
 const clipSeconds = typeof a.seconds === 'string' ? Number(a.seconds) : 5;
-if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !(a.strip !== undefined && a.only) && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
+if (a.scan === undefined && a.lance === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !(a.strip !== undefined && a.only) && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
@@ -106,7 +113,7 @@ const gilts = typeof a.gold !== 'string' ? [] : a.gold.split(';').map((one) => {
   return [name, how];
 });
 const capeLook = a.cape === 'bare' ? 'bare' : 'edged';
-const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : '', a.frost === undefined ? '' : `frost=${Number(a.frost)}`, a.flash === 'stored' ? 'flash=stored' : ''].filter(Boolean).join('&');
+const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : '', a.frost === undefined ? '' : `frost=${Number(a.frost)}`].filter(Boolean).join('&');
 const LEVEL = `/src/world/rider/dev/level.html${asked ? `?${asked}` : ''}`;
 
 const server = await createServer({
@@ -145,6 +152,9 @@ try {
     const world = await page.evaluate((b) => window.riderLevel.world(b), packBase);
     if (!world.ready || !world.stood || !world.rider) throw new Error(`the world did not stand with a painter for the rider: ${JSON.stringify(world)}`);
     if (a.scan !== undefined) {
+      // --window <key>: the scan in that window (default wide). A replay rides its own recorded ride only in a window of its
+      // own shape (level.ts, `load`): a phone's replay scanned in the wide window names the steps of another ride.
+      if (key !== only) { await context.close(); continue; }
       // no picture: where the rider is hit and where he turns, for the choice of --clip and --still
       const got = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.scan));
       console.log(`proof: scan to step ${got.step}: end ${got.end}; hits at ${got.hits.join(', ')}; turns at ${got.turns.join(', ')}; halts at ${got.halts.join(', ')}; starts at ${got.starts.join(', ')}`);
@@ -152,7 +162,7 @@ try {
       break;
     }
     if (a.states !== undefined) {
-      const dir = (a.frost === undefined ? 'out/work/rider/states' : `out/work/rider/states-frost${Number(a.frost)}`) + (a.flash === 'stored' ? '-stored' : '') + (typeof a.tag === 'string' ? `-${a.tag}` : '');
+      const dir = (a.frost === undefined ? 'out/work/rider/states' : `out/work/rider/states-frost${Number(a.frost)}`) + (typeof a.tag === 'string' ? `-${a.tag}` : '');
       mkdirSync(at(dir), { recursive: true });
       const haltStep = Number(a.states), after = Number(a.after ?? 100), limit = Number(a.limit ?? 6000);
       const shots = {};
@@ -232,22 +242,24 @@ try {
     if (a.lord !== undefined) {
       // no still: the hurt's outline after a lord's hit, each tick of the safety that hit began and --after ticks more; then the
       // same after the next hit of another body, if one lands within the limit (the pictures never committed)
-      if (key !== 'wide') { await context.close(); continue; }
-      const dir = a.reduce === 'on' ? 'out/work/rider/lord-reduce' : 'out/work/rider/lord';
+      // --window <key>: in that window (O366: the lord's hit in the three other windows), into lord-<key>/; with --hurt off the
+      // same ride with no outline, into ...-plain/, for a sheet that proves the outline on the stills themselves
+      if (key !== only) { await context.close(); continue; }
+      const dir = `out/work/rider/lord${key === 'wide' ? '' : `-${key}`}${a.reduce === 'on' ? '-reduce' : ''}${a.hurt === 'off' ? '-plain' : ''}`;
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
       const limit = Number(a.limit ?? 8000), more = Number(a.after ?? 3);
-      const fact = { made: `node src/world/rider/dev/proof.mjs --lord ${a.lord} --replay ${replay}`, replay, ownRide: "the replay's start with the level changed and keptAlive on, none of its inputs; the fights before the lord's said done and the wave clock put one tick before the lord's time by hand, as tests/sim/boss/lords/ride-suite.ts begins its fight; the stick never touched", width, height, hz: loaded.hz, treeData: loaded.treeData, start: lordRide, reduce: a.reduce ?? null, flashing: a.flashing ?? null, hits: [] };
+      const fact = { made: `node src/world/rider/dev/proof.mjs --lord ${a.lord} --replay ${replay}${key === 'wide' ? '' : ` --window ${key}`}${a.reduce === 'on' ? ' --reduce on' : ''}${typeof a.flashing === 'string' ? ` --flashing ${a.flashing}` : ''}${a.hurt === 'off' ? ' --hurt off' : ''}`, window: key, hurt: a.hurt === 'off' ? 'off' : 'on', replay, ownRide: "the replay's start with the level changed and keptAlive on, none of its inputs; the fights before the lord's said done and the wave clock put one tick before the lord's time by hand, as tests/sim/boss/lords/ride-suite.ts begins its fight; the stick never touched", width, height, hz: loaded.hz, treeData: loaded.treeData, start: lordRide, reduce: a.reduce ?? null, flashing: a.flashing ?? null, hits: [] };
       for (const lord of [true, false]) {
         const hit = await page.evaluate(([l, n]) => window.riderLevel.toHitBy(l, n), [lord, limit]);
         if (!hit.found) { if (lord) throw new Error(`no hit of a lord's within the limit: ${JSON.stringify(hit)}`); fact.other = hit; break; }
         const life = hit.safetyUntil - hit.tick;
-        const row = { lord, ...hit, life, ticks: [], rider: null, hitsInside: null };
+        const row = { lord, ...hit, life, ticks: [], rider: null, riders: [], hitsInside: null };
         for (let t = 0; t <= life + more; t++) {
           if (t > 0) { const went = await page.evaluate(() => window.riderLevel.on(1)); if (went.tick !== hit.tick + t) throw new Error(`the world did not reach tick ${hit.tick + t} (an overlay stands: ${went.overlay})`); row.hitsInside = went.hits.filter((s) => s > hit.step); }
           const got = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { rider: counts.rider, standIns: counts.standIns, url: window.riderLevel.png(0) }; });
           writeFileSync(at(`${dir}/${lord ? 'lord' : 'other'}-${String(t).padStart(3, '0')}.png`), pngBytes(got.url));
-          row.ticks.push(t); row.rider = got.rider; row.standIns = got.standIns;
+          row.ticks.push(t); row.rider = got.rider; row.riders.push(got.rider); row.standIns = got.standIns;
         }
         fact.hits.push(row);
         console.log(`proof: ${lord ? "a lord's hit" : "another body's hit"} at step ${hit.step}, tick ${hit.tick}: ${hit.attack} of ${hit.by}; safety until ${hit.safetyUntil} (${life} ticks); later hits inside the pictures at steps ${(row.hitsInside ?? []).join(', ') || 'none'}`);
@@ -371,7 +383,7 @@ try {
     if (a.death !== undefined) {
       // no still: the fall by the rules' own death (the pictures never committed)
       if (key !== only) { await context.close(); continue; }
-      const dir = `out/work/rider/fall${key === 'wide' ? '' : `-${key}`}` + (a.flash === 'stored' ? '-stored' : '') + (a.death !== undefined && typeof a.tag === 'string' ? `-${a.tag}` : '');
+      const dir = `out/work/rider/fall${key === 'wide' ? '' : `-${key}`}` + (a.death !== undefined && typeof a.tag === 'string' ? `-${a.tag}` : '');
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
       const from = Number(a.death);
@@ -398,6 +410,51 @@ try {
       }
       console.log(`proof: death at step ${end.step} (route ${end.end}, health ${end.hp}); ${ages.length} pictures after it over ${ticks} ticks in ${dir}; the world's tick at the last ${stood.tick}, the gate's ${stood.gateTick}`);
       if (errors.length || outside.length) { failed = true; console.error(`proof: FAULT in the death: ${errors.join(' | ')}`); }
+      await context.close();
+      break;
+    }
+    if (a.lance !== undefined) {
+      // no still: the lance's point on every key he rides and on both sides (see the head of this file). The rules are stepped and
+      // never touched; the keys and the sides are the page's hand in his item, and each picture's twin is the same step without him.
+      if (key !== only) { await context.close(); continue; }
+      const dir = `out/work/rider/lance${only === 'wide' ? '' : `-${only}`}`;
+      mkdirSync(at(dir), { recursive: true });
+      const rig = JSON.parse(readFileSync(at('src/world/rider/rig.json'), 'utf8'));
+      const want = { gallop: a.few ? 1 : rig.gallop.length, halt: a.few ? 1 : rig.halt.length };
+      const limit = Number(a.limit ?? 240);
+      const seen = { gallop: new Set(), halt: new Set() };
+      const fact = { made: `node src/world/rider/dev/proof.mjs --lance ${a.lance}${a.few ? ' --few' : ''}${only === 'wide' ? '' : ` --window ${only}`}`, replay, ownRide: "the replay's inputs; the keys and the sides by the page's hand in his item", window: only, width, height, hz: loaded.hz, treeData: loaded.treeData, sameData: loaded.sameData, shots: [] };
+      for (let step = Number(a.lance); step < Number(a.lance) + limit && (seen.gallop.size < want.gallop || seen.halt.size < want.halt); step++) {
+        const stood = await page.evaluate((s) => window.riderLevel.stepTo(s), step);
+        let bare = null;
+        for (const how of ['gallop', 'halt']) {
+          if (seen[how].size >= want[how]) continue;
+          await page.evaluate((h) => window.riderLevel.pose(h, 1), how);
+          const laid = (await page.evaluate(() => window.riderLevel.show(0))).lance;
+          if (laid === null || seen[how].has(laid.key) || !rig[how].includes(laid.key)) continue;
+          seen[how].add(laid.key);
+          if (bare === null) {
+            // the same step, he laid off the picture: the field as it is under him
+            await page.evaluate(() => window.riderLevel.away(2));
+            bare = `bare-${stood.step}.png`;
+            const got = await page.evaluate(() => window.riderLevel.png(0));
+            writeFileSync(at(`${dir}/${bare}`), pngBytes(got));
+            await page.evaluate(() => window.riderLevel.place(null, 0));
+          }
+          for (const facing of [1, -1]) {
+            await page.evaluate(([h, f]) => window.riderLevel.pose(h, f), [how, facing]);
+            const got = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { rider: counts.rider, lance: counts.lance, url: window.riderLevel.png(0) }; });
+            const name = `${got.lance.key}-${facing > 0 ? 'right' : 'left'}.png`;
+            writeFileSync(at(`${dir}/${name}`), pngBytes(got.url));
+            fact.shots.push({ file: name, bare, step: stood.step, tick: stood.tick, enemies: stood.enemies, how, facing, key: got.lance.key, rider: got.rider, lance: got.lance });
+          }
+        }
+        await page.evaluate(() => window.riderLevel.pose(null, null));
+      }
+      writeFileSync(at(`${dir}/lance.json`), JSON.stringify(fact, null, 2) + '\n');
+      console.log(`proof: the lance's point on ${seen.gallop.size} keys of the gallop and ${seen.halt.size} of the halt, both sides, from step ${a.lance}, in ${dir}`);
+      if (seen.gallop.size < want.gallop || seen.halt.size < want.halt) { failed = true; console.error(`proof: FAULT: not every key was laid within ${limit} steps`); }
+      if (errors.length || outside.length) { failed = true; console.error(`proof: FAULT on the lance's page: ${errors.join(' | ')}`); }
       await context.close();
       break;
     }
@@ -586,7 +643,7 @@ try {
     if (got.step !== stillStep || after.includes('level.rider') || !before.includes('level.rider') || errors.length || outside.length) { failed = true; console.error(`proof: FAULT in ${key}: ${errors.join(' | ')} ${got.end ?? ''}`); }
     await context.close();
   }
-  if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !a.only) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
+  if (a.scan === undefined && a.lance === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !a.only) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
 } catch (e) {
   failed = true;
   console.error(`proof: ${e.message}`);

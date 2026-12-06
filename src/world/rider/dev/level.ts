@@ -10,18 +10,21 @@
 // recorded ride. No part of the built site.
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
-import { buildData, buildModules, createSim, viewOf } from '../../../sim/index';
+import { buildData, buildModules, createSim } from '../../../sim/index';
 import { enemyById } from '../../../sim/index';
-import type { InputEvent, LevelId, ReplayFile, Sim } from '../../../sim/index';
+import type { InputBody, InputEvent, LevelId, ReplayFile, Sim } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import { stepHz } from '../../../sim/contract/ticks';
 import { FLAG, install, lookFor, packOf } from '../../index';
 import type { WorldDoor } from '../../index';
-import { CAPE, FLASH_LINE, FROST, installRider, riderPlan } from '../index';
+import { CAPE, FLASH_LINE, FROST, SAFETY_RING, installRider, lanceAt, riderPlan } from '../index';
 import type { Look, Proof } from '../index';
+import type { WorldItem } from '../../../contracts/world';
 import { settingNumber } from '../../../data/index';
+import { pageViewOf } from './page-view';
+import type { PageTeller } from './page-view';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -39,6 +42,8 @@ let inputs = new Map<number, InputEvent[]>();
 let played = 0;
 let steps = 0;
 let door: WorldDoor | null = null;
+/** The word of the next bar's view before each step of a ride of my own (page-view.ts: the app's rule); null where the replay's own start and inputs are played. */
+let telling: PageTeller | null = null;
 /**
  * My own ride with a stop in it (the replay holds none): from the step `at` on, the replay's steering is left
  * out; at `at` the stick is let go, at `again` the replay's last steering before `at` is given anew. Every
@@ -69,7 +74,9 @@ scene.setReduceMotion(reduceScene);
  * the game's world stands still in the death moment.
  * ?flashing=reduced|off: the setting, on a tree whose scene raises `flash` under every value (Proof).
  */
-const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null, follow: null as number | null, gallop: false };
+const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null, follow: null as number | null, gallop: false, halt: false, facing: null as 1 | -1 | null };
+/** The rider's own item as the painter was last given it, and the sink's tick then: what `show` asks the lance's point with. */
+let given: { item: WorldItem; now: number } | null = null;
 const flashingAsked = new URLSearchParams(window.location.search).get('flashing');
 // Where the scene of the tree takes the word itself (src/contracts/level-scene.ts, setFlashing), it is told, as
 // the app tells it, and the knight's flags are the scene's own; where it does not, the painter is shown the
@@ -82,37 +89,51 @@ if (flashingWord !== null && typeof tell === 'function') tell.call(scene, flashi
 // yet; asked for kit/REQUESTS.md): his item is made to say the frost rank in its `look`, as index.ts `frostRank` reads it.
 const frostAsked = Number(new URLSearchParams(window.location.search).get('frost'));
 const frostWord = Number.isInteger(frostAsked) && frostAsked > 0 ? `${FROST}${frostAsked}` : '';
-// `?flash=stored`: THE WHITE SHAPES AS THEIR STORED FRAMES though the scene's sink can make them at the draw (index.ts,
-// Proof `stored`): the two ways side by side on this page (the lead's order of Dec 4, 2026, 6:56 PM MT).
-const flashStored = new URLSearchParams(window.location.search).get('flash') === 'stored';
 const proof: Proof = {
   ...(flashingWord !== null && typeof tell !== 'function' ? { flashing: flashingWord } : {}),
-  ...(flashStored ? { stored: true } : {}),
-  alter: (given, now) => {
-    // `place`: his picture alone is laid at another place of the field (the rules' rider stays where he is)
-    let item = moment.at === null ? given : { ...given, x: moment.at.x, y: moment.at.y };
-    // `follow`: AN OFFER'S SHEET, NOT THE GAME (BUILD-38 3 (d)): for that many ticks after a turn the item's speed is said
-    // lower by the page's hand, so the painter's own fall of the cape and the tail (index.ts, `haltTurn`) lets them drop on
-    // the tick of the turn and stream out again. No line of the painter is changed for it and the rules are not touched.
-    if (moment.follow !== null && item.since !== undefined && item.speed !== undefined && now - item.since >= 0 && now - item.since < moment.follow) {
-      const left = 1 - (now - item.since) / moment.follow;
-      // never none: at no speed the painter lays the standing horse, and the offer is of the loose parts alone
-      item = { ...item, speed: item.speed * Math.max(1 - left * left, 1 / 1024) };
-    }
-    if (frostWord !== '') item = { ...item, look: frostWord };
-    // `gallop`: A SHEET'S POSE BY THE PAGE'S HAND: his item made to say the whole riding speed, so the painter lays the
-    // gallop of this tick where the rules have him stand. The rules are not touched.
-    if (moment.gallop) item = { ...item, speed: riderPlan().rideSpeed };
-    if (moment.fall !== null) return { ...item, state: 'down', stateSince: now, flags: item.flags | FLAG.down };
-    const until = moment.rise === null ? 0 : moment.rise + settingNumber('revive_safety_s') * stepHz();
-    return moment.rise !== null && now >= moment.rise && now < until ? { ...item, state: 'risen', stateSince: moment.rise, until } : item;
+  alter: (from, now) => {
+    const out = altered(from, now);
+    if (from.form !== SAFETY_RING) given = { item: out, now };
+    return out;
   },
   sinceEnd: () => moment.fall ?? undefined,
 };
+function altered(from: WorldItem, now: number): WorldItem {
+  // `place`: his picture alone is laid at another place of the field (the rules' rider stays where he is)
+  let item = moment.at === null ? from : { ...from, x: moment.at.x, y: moment.at.y };
+  // `follow`: AN OFFER'S SHEET, NOT THE GAME (BUILD-38 3 (d)): for that many ticks after a turn the item's speed is said
+  // lower by the page's hand, so the painter's own fall of the cape and the tail (index.ts, `haltTurn`) lets them drop on
+  // the tick of the turn and stream out again. No line of the painter is changed for it and the rules are not touched.
+  if (moment.follow !== null && item.since !== undefined && item.speed !== undefined && now - item.since >= 0 && now - item.since < moment.follow) {
+    const left = 1 - (now - item.since) / moment.follow;
+    // never none: at no speed the painter lays the standing horse, and the offer is of the loose parts alone
+    item = { ...item, speed: item.speed * Math.max(1 - left * left, 1 / 1024) };
+  }
+  if (frostWord !== '') item = { ...item, look: frostWord };
+  // `gallop`: A SHEET'S POSE BY THE PAGE'S HAND: his item made to say the whole riding speed, so the painter lays the
+  // gallop of this tick where the rules have him stand. The rules are not touched.
+  if (moment.gallop) item = { ...item, speed: riderPlan().rideSpeed };
+  // `halt`, `facing`: A SHEET'S POSE BY THE PAGE'S HAND (the lance's point on every key and side, proof.mjs --lance): his
+  // item made to say no speed (the halt's key of this tick) or that facing. The rules are not touched.
+  if (moment.halt) item = { ...item, speed: 0 };
+  if (moment.facing !== null) item = { ...item, facing: moment.facing };
+  if (moment.fall !== null) return { ...item, state: 'down', stateSince: now, flags: item.flags | FLAG.down };
+  const until = moment.rise === null ? 0 : moment.rise + settingNumber('revive_safety_s') * stepHz();
+  return moment.rise !== null && now >= moment.rise && now < until ? { ...item, state: 'risen', stateSince: moment.rise, until } : item;
+}
 
 function need(): Sim {
   if (!run) throw new Error('No replay is loaded: call riderLevel.load first');
   return run;
+}
+
+/**
+ * THE ONE PLACE OF THIS PAGE THAT STEPS THE RULES: before the step a ride of my own is told the view of the bar
+ * newly ahead, as the app's step() tells a player's run (src/app/core.ts; page-view.ts).
+ */
+function stepped(sim: Sim, given: readonly InputBody[]): ReturnType<Sim['step']> {
+  const told = telling?.(sim.state) ?? null;
+  return sim.step(told === null ? given : [told, ...given]);
 }
 
 const riderLevel = {
@@ -131,8 +152,14 @@ const riderLevel = {
     // this window has that shape, the file's own start is played. Where it has another, the same inputs are
     // played with this window's own field (`viewOf`), so that the picture has the game's own pixels a L in this
     // window; the ride is then these inputs in this field, not the recorded one, and `field` says so.
+    // THE VIEW OF A RIDE OF MY OWN IS THE APP'S (page-view.ts, tests/world/rider/page-view.test.ts; the lead's order of
+    // Dec 5, 2026, 1:10 AM MT): windowView of this window, the tray's foot and the parts over the field with it, and
+    // the app's word of the next bar before each step. The file's own inputs of a view are another window's: left out.
     const own = Math.abs(file.start.view.w / file.start.view.h - width / height) > SAME_SHAPE;
-    const start = own ? { ...file.start, view: viewOf(width / height, data) } : file.start;
+    const mine = own ? pageViewOf(data, file.start.level, width, height) : null;
+    const start = mine ? { ...file.start, view: mine.start } : file.start;
+    telling = mine ? mine.teller : null;
+    if (own) for (const [tick, list] of inputs) inputs.set(tick, list.filter((i) => i.type !== 'view'));
     run = createSim(start, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
     played = 0;
     steps = file.steps;
@@ -143,7 +170,7 @@ const riderLevel = {
     seen.starts.length = 0;
     scene.reset();
     scene.setReduceMotion(reduceScene);
-    return { level: levelId(run.state.meta.level), steps, hz: stepHz(), sameData: file.dataHash === data.hash, fileData: file.dataHash, treeData: data.hash, field: own ? "the window's own (viewOf)" : "the replay's", viewW: start.view.w, viewH: start.view.h };
+    return { level: levelId(run.state.meta.level), steps, hz: stepHz(), sameData: file.dataHash === data.hash, fileData: file.dataHash, treeData: data.hash, field: own ? "the window's own (the app's windowView)" : "the replay's", viewW: start.view.w, viewH: start.view.h };
   },
   /** Step the rules to the step `to` of the replay, the scene ticked with every step's events, as the app ticks it. */
   stepTo(to: number): { step: number; tick: number; end: string | null; enemies: number; hits: number[]; turns: number[]; halts: number[]; starts: number[] } {
@@ -157,7 +184,7 @@ const riderLevel = {
         ...whole.filter((i) => i.type !== 'steer'),
         ...(played === stop.at ? [{ type: 'steer', x: 0, y: 0 } as InputEvent] : played === stop.again && stop.last ? [stop.last] : []),
       ];
-      const report = sim.step(given);
+      const report = stepped(sim, given);
       scene.tick(sim.state, report.events);
       played += 1;
       if (report.events.some((e) => e.type === 'riderHit')) seen.hits.push(played);
@@ -178,8 +205,10 @@ const riderLevel = {
    */
   lordStart(file: ReplayFile, level: string): { level: string; lordAtS: number; wave: number; sameData: boolean } {
     const data = buildData();
-    const own = Math.abs(file.start.view.w / file.start.view.h - width / height) > SAME_SHAPE;
-    const start = { ...file.start, level: level as LevelId, keptAlive: true, firstRun: false, view: own ? viewOf(width / height, data) : file.start.view };
+    // the view: the app's under the first bar of THIS level, in every window (page-view.ts); the file's is another level's
+    const mine = pageViewOf(data, level as LevelId, width, height);
+    const start = { ...file.start, level: level as LevelId, keptAlive: true, firstRun: false, view: mine.start };
+    telling = mine.teller;
     run = createSim(start, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
     inputs = new Map();
     const row = data.level(level as LevelId);
@@ -210,7 +239,7 @@ const riderLevel = {
       const due = overlay !== null && sim.state.run.gateTick >= overlay.inputFrom;
       const given: InputEvent[] = !due ? [] : overlay.kind === 'hand' ? [{ type: 'pick', position: 0 } as InputEvent]
         : overlay.kind === 'chest' ? [{ type: 'prompt', prompt: 'chestCollect' } as InputEvent] : [];
-      const report = sim.step(given);
+      const report = stepped(sim, given);
       scene.tick(sim.state, report.events);
       played += 1;
       for (const e of report.events) {
@@ -227,7 +256,7 @@ const riderLevel = {
   on(n: number): { tick: number; overlay: string | null; hits: number[] } {
     const sim = need();
     for (let i = 0; i < n; i++) {
-      const report = sim.step([]);
+      const report = stepped(sim, []);
       scene.tick(sim.state, report.events);
       played += 1;
       if (report.events.some((e) => e.type === 'riderHit')) seen.hits.push(played);
@@ -281,7 +310,7 @@ const riderLevel = {
   after(n: number): { tick: number; gateTick: number; end: string | null; flashingBy: string } {
     const sim = need();
     if (sim.state.run.end === null) throw new Error('the run has not ended: after() steps past an end only');
-    for (let i = 0; i < n; i++) scene.tick(sim.state, sim.step([]).events);
+    for (let i = 0; i < n; i++) scene.tick(sim.state, stepped(sim, []).events);
     return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, end: String(sim.state.run.end.route ?? 'ended'), flashingBy };
   },
   /**
@@ -298,7 +327,7 @@ const riderLevel = {
   /** `n` steps of the rules with no input (a prompt standing, or a run ended), the scene ticked with each. */
   idle(n: number): { tick: number; gateTick: number; overlay: string | null } {
     const sim = need();
-    for (let i = 0; i < n; i++) scene.tick(sim.state, sim.step([]).events);
+    for (let i = 0; i < n; i++) scene.tick(sim.state, stepped(sim, []).events);
     return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, overlay: sim.state.run.overlay === null ? null : sim.state.run.overlay.kind };
   },
   /**
@@ -311,8 +340,8 @@ const riderLevel = {
     const overlay = sim.state.run.overlay;
     if (overlay === null || overlay.kind !== 'revive') throw new Error('no revive prompt stands');
     let waited = 0;
-    while (sim.state.run.gateTick < overlay.inputFrom) { scene.tick(sim.state, sim.step([]).events); waited += 1; }
-    const report = sim.step([{ type: 'prompt', prompt: 'revive', rise } as InputEvent]);
+    while (sim.state.run.gateTick < overlay.inputFrom) { scene.tick(sim.state, stepped(sim, []).events); waited += 1; }
+    const report = stepped(sim, [{ type: 'prompt', prompt: 'revive', rise } as InputEvent]);
     scene.tick(sim.state, report.events);
     return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, waited, revived: report.events.some((e) => e.type === 'revived'), ended: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), safetyUntil: sim.state.rider.reviveSafetyUntil, hp: sim.state.rider.hp };
   },
@@ -357,6 +386,20 @@ const riderLevel = {
   gallop(on: boolean): void {
     moment.gallop = on;
   },
+  /**
+   * A sheet's pose by the page's hand: `how` 'gallop' (his item says the whole riding speed), 'halt' (no speed) or null (what
+   * the rules say); `facing` 1, -1 or null (the rules' own). For the sheet of the lance's point on every key and side.
+   */
+  pose(how: 'gallop' | 'halt' | null, facing: 1 | -1 | null): void {
+    moment.gallop = how === 'gallop';
+    moment.halt = how === 'halt';
+    moment.facing = facing;
+  },
+  /** His picture alone laid `widths` widths of the view off to the side: no part of him on the picture, the field as it is. */
+  away(widths: number): void {
+    const sim = need();
+    moment.at = { x: sim.state.rider.pos.x + sim.state.view.w * widths, y: sim.state.rider.pos.y };
+  },
   /** The offer's sheet of a turn whose cape and tail follow for `ticks` ticks (null: none); see `moment.follow` above. */
   follow(ticks: number | null): void {
     moment.follow = ticks;
@@ -381,7 +424,7 @@ const riderLevel = {
     return { x: r.x, y: r.y };
   },
   /** One picture on the canvas; what the scene's view counted for it, and where the rider stands on it in pixels (where he is placed, if he is). */
-  show(alpha: number): { parts: number; pictures: number; standIns: string[]; rider: { x: number; y: number; pxPerL: number } } {
+  show(alpha: number): { parts: number; pictures: number; standIns: string[]; rider: { x: number; y: number; pxPerL: number }; lance: { x: number; y: number; side: number; key: string } | null } {
     const sim = need();
     scene.setDiagnostic('none');
     scene.draw(sim.state, alpha);
@@ -390,7 +433,10 @@ const riderLevel = {
     const counts = (scene as LevelView).counts();
     const v = sim.state.view;
     const pxPerL = Math.max(width / v.w, height / v.h);
-    return { parts: counts.parts, pictures: counts.pictures, standIns: scene.standIns().map((s) => s.id).sort(), rider: { x: width / 2 + ((moment.at ?? sim.state.rider.pos).x - v.x) * pxPerL, y: height / 2 + ((moment.at ?? sim.state.rider.pos).y - v.y) * pxPerL, pxPerL } };
+    // the lance's point as the painter's reader says it for the item and the tick this picture was drawn with, in pixels of the picture
+    const point = given === null ? null : lanceAt(given.item, given.now, moment.fall ?? undefined);
+    const lance = point === null ? null : { x: width / 2 + (point.x - v.x) * pxPerL, y: height / 2 + (point.y - v.y) * pxPerL, side: point.side, key: point.key };
+    return { parts: counts.parts, pictures: counts.pictures, standIns: scene.standIns().map((s) => s.id).sort(), rider: { x: width / 2 + ((moment.at ?? sim.state.rider.pos).x - v.x) * pxPerL, y: height / 2 + ((moment.at ?? sim.state.rider.pos).y - v.y) * pxPerL, pxPerL }, lance };
   },
   /** Who stands within `reach` L of the rider by the rules, nearest first: so a shape beside him on a picture can be named. */
   near(reach: number): { tick: number; foes: { id: number; body: string; dx: number; dy: number; hp: number }[] } {

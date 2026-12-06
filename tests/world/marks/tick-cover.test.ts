@@ -9,6 +9,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { SceneModel } from '../../../src/scenes/level/model';
 import type { State } from '../../../src/sim/contract/index';
+import type { WorldItem } from '../../../src/contracts/world';
 import type { PackJson } from '../../../src/world/sheets/pack';
 import type { Mask } from '../../../src/world/marks/dev/cover';
 import { packState, placeBoar } from '../../../src/world/marks/dev/pack-state';
@@ -26,7 +27,7 @@ const POINT_L = 1 / 80;
 const CLEAR: Mask = { w: 1, h: 1, bits: Uint8Array.from([0]) };
 
 /** The picture of the page's still: its state after the page's own two ticks, read between two ticks. */
-function read(asked: Asked, masks: (frame: string) => Mask | null, more?: (state: State) => void) {
+function read(asked: Asked, masks: (frame: string) => Mask | null, more?: (state: State) => void, lists: (model: SceneModel) => SceneModel = (m) => m) {
   const { state, tick } = packState(asked, WIDE);
   more?.(state);
   const model = new SceneModel();
@@ -37,7 +38,7 @@ function read(asked: Asked, masks: (frame: string) => Mask | null, more?: (state
   state.clock.wave = tick;
   state.run.gateTick = tick;
   model.tick(state, []);
-  return tickCover(model, state, masks, STEP, POINT_L, 0.5);
+  return tickCover(lists(model), state, masks, STEP, POINT_L, 0.5);
 }
 
 describe('a tick as the rides\' measure reads it', () => {
@@ -78,6 +79,42 @@ describe('a tick as the rides\' measure reads it', () => {
     const got = read({ land: 'LA1', pack: 'free', marks: 'none', lay: 'dense', cap: 'cap_computer' }, () => null);
     expect(got.marks).toHaveLength(0);
     expect(got.bodies).toBe(settingNumber('cap_computer'));
+  });
+});
+
+// THE SECOND LISTING OF A MARK (addendum 029; the scene's R123, its builder's mail of Dec 4, 2026, 10:33 PM
+// MT: "A mark of the kind hazard whose Hazard.owner is 'enemies' is listed a SECOND time, the same item with
+// `line: true` ..., after every body"): it is the mark's pale line above the bodies and no mark more. The
+// measure counts a mark once, and its paint under the bodies is the first listing's alone.
+describe('a mark the scene lists a second time for its pale line is one mark', () => {
+  /** The scene's own list with every hazard listed once more after it, `line: true`, unless the scene has done so itself. */
+  const twice = (model: SceneModel): SceneModel => {
+    const two = Object.create(model) as SceneModel;
+    two.list = (state: State, alpha: number) => {
+      const rows = model.list(state, alpha);
+      if (rows.some((r) => (r as unknown as WorldItem).line === true)) return rows;
+      return [...rows, ...rows.filter((r) => r.kind === 'hazard').map((r) => ({ ...r, line: true }))] as typeof rows;
+    };
+    return two;
+  };
+  for (const marks of ['tell', 'live'] as const) {
+    it(`the densest pack over the smallest mark, ${marks}: one mark, and the same cover as with the one listing`, () => {
+      const asked: Asked = { land: 'LA1', pack: 'free', marks, lay: 'dense', cap: 'cap_computer' };
+      const once = read(asked, () => null);
+      const got = read(asked, () => null, undefined, twice);
+      expect(got.marks).toHaveLength(1);
+      expect(got).toEqual(once);
+    });
+  }
+  it('RED CONTROL: the list the test hands does hold the mark twice, the second with `line`', () => {
+    const { state, tick } = packState({ land: 'LA1', pack: 'free', marks: 'tell', lay: 'dense', cap: 'cap_computer' }, WIDE);
+    const model = new SceneModel();
+    model.reset();
+    state.clock.tick = tick;
+    model.tick(state, []);
+    const rows = twice(model).list(state, 0.5).filter((r) => r.kind === 'hazard') as unknown as WorldItem[];
+    expect(rows).toHaveLength(2);
+    expect(rows.map((r) => r.line === true)).toEqual([false, true]);
   });
 });
 

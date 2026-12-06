@@ -3,7 +3,7 @@
 // mutation lines previewed stage by stage. A menu: no run is on hand (state is null). The mounts, the
 // lines and their stages are the rows of the data's own tables (src/data/tables.ts).
 // See src/ui/bind.ts for a binder's shape.
-import { dataTable, dataTableIds, levels } from '../../data/index';
+import { dataTable, dataTableIds, levels, unlockOf } from '../../data/index';
 import type { LandLevels } from '../../data/index';
 import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
@@ -55,14 +55,14 @@ export const CLOTH = `${KEY}cloth`;
 
 /**
  * A mount and the land whose lord holds it: the mounts' table of the data (`dataTable('mounts')`,
- * game-plan/GAME-PLAN-catalogue.md, Stable) in the plan's order, each with the land its row names
- * (game-plan/GAME-PLAN-exact-rules.md l.145, I3 "locked entries show what opens them"); a mount whose row
- * names no land is owned from the start.
+ * game-plan/GAME-PLAN-catalogue.md, Stable) in the plan's order, each with the land the data tells opens it
+ * (`unlockOf(id).land`, work/OWED.md O78; game-plan/GAME-PLAN-exact-rules.md l.145, I3 "locked entries show
+ * what opens them"); a mount the data gives no land is owned from the start.
  */
 export interface Mount { id: string; land: LandLevels | null }
 export const MOUNTS: readonly Mount[] = dataTableIds('mounts').map((id) => {
-  const [code] = dataTable('mounts').rows[id].lands;
-  return { id, land: code === undefined ? null : levels.find((l) => l.code === code) ?? null };
+  const code = unlockOf(id).land;
+  return { id, land: code === null ? null : levels.find((l) => l.code === code) ?? null };
 });
 export const mountOf = (id: string | null | undefined): Mount | undefined => MOUNTS.find((m) => m.id === id);
 

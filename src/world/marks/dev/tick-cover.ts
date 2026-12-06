@@ -75,7 +75,9 @@ export function tickCover(model: SceneModel, state: State, masks: Masks, step: n
       else { standIns++; const d = { x: item.x, y: item.y, r: item.size }; discs.push(d); own.discs.add(d); }
       for (const p of bodies.pictures.slice(from)) own.pictures.add(p);
       laid.set(item.id, own);
-    } else if (row.kind === 'hazard') {
+    } else if (row.kind === 'hazard' && item.line !== true) {
+      // A mark's second listing (addendum 029, the scene's R123: the same item with `line: true`, above the
+      // bodies) is its pale line and no mark more: the measure counts the mark once, by its first listing.
       const painter = lookFor('hazard', item.look, item.form);
       if (!painter) throw new Error(`No painter of the marks answers for the hazard "${item.look}", ${item.form}`);
       const rec = bothRecorder(pointL, now);

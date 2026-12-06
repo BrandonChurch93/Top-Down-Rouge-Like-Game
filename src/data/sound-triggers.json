@@ -12093,26 +12093,6 @@
       "source": "rules"
     },
     {
-      "key": "beat",
-      "name": "runnerBeat",
-      "source": "contract3"
-    },
-    {
-      "key": "card",
-      "name": "runnerEscaped",
-      "source": "contract3"
-    },
-    {
-      "key": "card",
-      "name": "lordWarning",
-      "source": "contract3"
-    },
-    {
-      "key": "card",
-      "name": "lordRingLocked",
-      "source": "contract3"
-    },
-    {
       "event": "lordPhase",
       "key": "card|phase",
       "name": "lordPhase",
@@ -12123,11 +12103,6 @@
       "key": "card",
       "name": "lordKilled",
       "source": "rules"
-    },
-    {
-      "key": "body|moment",
-      "name": "bossBeatEnded",
-      "source": "contract3"
     },
     {
       "event": "weaponFired",

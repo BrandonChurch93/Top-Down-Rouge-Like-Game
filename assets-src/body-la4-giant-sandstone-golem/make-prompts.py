@@ -117,6 +117,13 @@ BODY = {
                          "head knocked back."),
             ('flinch-2', "Flinch two, the stance locks: both feet stamped down flat and wide on the ground line, "
                          "the knees bent, the torso upright again, the shield coming back to its front.")),
+          again={2: "Mind this above all, since the last try got it wrong: in the last try the rocked-back figure was drawn "
+                    "leaner than image 1 and built of small rounded rubble, with a smaller head, a smaller shield and "
+                    "smaller feet. In every pose of this sheet it is the same massive body as image 1, built of the same "
+                    "few LARGE square-cut sandstone blocks: its head is as broad as in image 1, its domed shield as long "
+                    "and as broad as in image 1, its feet as broad as in image 1, and its limbs as thick and as short as "
+                    "in image 1. There is no rubble and there are no small round stones anywhere on it; its chest is of "
+                    "large cut blocks behind the indigo cloth. Only the pose changes, never the build."},
           pick='two keys, the card\'s two poses; the puff of mortar dust is the effects\'.'),
         P('shove-tell', 'the wind-up of the inherited Giant Shield Shove, here Sandstone Bulwark Shove', [(254, 'Tell (3 poses): wide stone heels grind into the floor, shield dipping enough to reveal the glowing teal eyes; upper iron rim tilts forward as torso rocks onto the back heel; bare right fist braces behind the lower shield rim while chin tucks low')],
           B("These three are the wind-up of a shove with the shield toward the right; it stays in one place, and each "

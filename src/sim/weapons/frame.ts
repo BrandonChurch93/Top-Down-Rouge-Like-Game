@@ -7,9 +7,9 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import { firstHit, LAID_STATUSES, leftOf, SHOWN_STATUSES } from '../contract/index';
+import { firstHit, fliersSolids, LAID_STATUSES, leftOf, SHOWN_STATUSES, solidsOf } from '../contract/index';
 import type {
-  AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, SolidHit, State, Tick, Vec,
+  AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, Solid, SolidHit, State, Tick, Vec,
   WeaponBeat, WeaponShape,
 } from '../contract/index';
 
@@ -334,8 +334,14 @@ export function nearest(list: Enemy[], from: Vec, reach: number, skip: readonly 
  * (ENEMIES-bosses.md l.176), and for a giant as a boss (l.601, "They run every boss rule of section 1"; the
  * lead's ruling of Dec 2, 2026, 8:19 PM MT).
  */
-function crowdCount(e: Enemy): number {
-  return hardBody(e) ? num('boss_crowd_count') : 1;
+function crowdCount(state: State, e: Enemy): number {
+  // The lead's ruling of Dec 5, 2026, 3:53 AM MT (O1229): "a thing is aimed at only by a weapon's plain rule".
+  // PICK (the ruling names the big-first weapons and the flash; BALANCE-weapons.md l.94, "Nearest and Densest
+  // treat them as ordinary bodies, except that a boss counts as `boss_crowd_count` 5 foes", names a boss): a
+  // boss's part that is a thing (the standard, the slab, the clapper) is no boss and counts as one foe centre,
+  // as the planted Chime-Staff did already; a part of the fight's one bar counts as its boss. To undo: drop
+  // `&& !thing(state, e)`.
+  return hardBody(e) && !thing(state, e) ? num('boss_crowd_count') : 1;
 }
 
 /**
@@ -362,7 +368,7 @@ export function densestSpot(f: Fire, radius: number, skipSpots: readonly Vec[] =
       let oldId = Infinity;
       for (const e of list) {
         if (dist(e.pos, spot) > radius) continue;
-        count += crowdCount(e);
+        count += crowdCount(f.state, e);
         if (e.spawnTick < old || (e.spawnTick === old && e.id < oldId)) {
           old = e.spawnTick;
           oldId = e.id;
@@ -498,10 +504,22 @@ export interface HitResult {
   crit: boolean;
 }
 
-/** The forms Smite acts on (BALANCE-build.md l.89 and its recipient table, l.98 to l.106). */
-export function isBig(e: Enemy): boolean {
-  // Contract 3 (B15, types.ts, EnemyForm): "A reader that sorts by form treats a part as the boss's".
-  return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss' || e.form === 'part';
+/**
+ * The big: an elite, a giant, a boss or a lord (BALANCE-build.md l.89 and its recipient table, l.98 to l.106;
+ * BALANCE-weapons.md l.73, `aim_strongest_rule`, "elites, giants, bosses and lords first"; l.94; l.289).
+ * The lead's ruling of Dec 5, 2026, 3:53 AM MT (O1229): "a part that is a THING is NOT big: the big-first
+ * weapons and the flash's order read bodies (the plan's bosses, Giants and elites); a thing is aimed at only
+ * by a weapon's plain rule where it may be hit at all." A part is big only as a body of the fight's one bar
+ * (`ofTheBar`: the Hammer Warden's second body), where it is its boss (contract 3, B15, types.ts, EnemyForm:
+ * "A reader that sorts by form treats a part as the boss's"); every other part is a thing (the planted
+ * Chime-Staff, the Warchief's standard, the Ember Wyrm's slab, the Bell Captain's clapper) and is read as an
+ * ordinary body by every reader of this: the Storm Falcons' aim and their falcons a round, the order of the
+ * Holy line's flash, the Longbow's bonus on the big, Smite (`smites`). `state` is where the fight's one bar
+ * is read: without it no part is of a bar, so a part is not big.
+ */
+export function isBig(e: Enemy, state?: State): boolean {
+  if (e.form === 'part') return ofTheBar(state, e);
+  return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss';
 }
 
 /**
@@ -519,12 +537,11 @@ export function isBig(e: Enemy): boolean {
  * one bar (the contract's B10, BossFight.enemyIds: the Hammer Warden's second body), where it is its boss;
  * every other part is a thing and takes none, whatever class word it carries and whoever owns it. Nothing is
  * written where a part is made. To undo: a word of the contract's on Enemy, read here alone.
- * Every other form is as it was (`isBig`). `isBig` stands for its other readers (the aim of the weapons that
- * take the big first, the shares of a hold): no order moves them.
+ * Every other form is as it was (`isBig`). Since the lead's ruling of Dec 5, 2026, 3:53 AM MT (O1229) the
+ * big are read so by every reader (`isBig`), and this is that one reading under Smite's own name.
  */
 export function smites(state: State | undefined, e: Enemy): boolean {
-  if (e.form === 'part') return ofTheBar(state, e);
-  return isBig(e);
+  return isBig(e, state);
 }
 
 /**
@@ -651,7 +668,7 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit, ...guardFacts(f.state, options) };
   if (smote) {
     sent.smite = true;
-    if (!smitten.includes(e.id)) smitten.push(e.id);
+    noteSmite(e);
   }
   if (options.plain) {
     const rotted = rotOn(f.state, e) > 0;
@@ -793,8 +810,9 @@ function alive(e: Enemy): boolean {
  * True for a giant or a boss: the hard bodies of the recipient table. A boss's part is the boss's (B15).
  * Contract 3A3 (src/sim/contract/types.ts, EnemyForm 'part': "A reader that sorts by form reads `owner`
  * beside it"; its pick: "an enemies' part is aimed at and hit like the elite that holds it"): a part whose
- * owner is 'enemies' (the Chime Caller's planted Chime-Staff) is no hard body; it is big, as an elite is
- * (isBig), and so takes a control, a push and a place in a crowd as an elite does.
+ * owner is 'enemies' (the Chime Caller's planted Chime-Staff) is no hard body. A part that is a thing,
+ * whoever owns it, takes no hold and no push at all (`thing`) and is not big (`isBig`, the lead's ruling of
+ * Dec 5, 2026, 3:53 AM MT): of the readers of this only the densest-group search meets one (`crowdCount`).
  */
 function hardBody(e: Enemy): boolean {
   return e.form === 'giant' || e.form === 'boss' || (e.form === 'part' && e.owner === 'boss');
@@ -830,6 +848,14 @@ function laid(f: Layer, e: Enemy, status: LaidStatus): void {
 
 /** The bodies a hit took the Smite bonus on in this call of fire: Smite is a flag of the hit (BLD l.89), shown on its tick. */
 let smitten: number[] = [];
+
+/**
+ * A hit of this call of fire took the Smite bonus on the body: it shows `smite` on this tick (showStatuses).
+ * For a hit that is not the frame's own `hit`: the Holy line's flash (mutation.ts, strike).
+ */
+export function noteSmite(e: Enemy): void {
+  if (!smitten.includes(e.id)) smitten.push(e.id);
+}
 
 /**
  * Bleed: `stacks` entries, each with its own timer. At the full count the stack earliest to expire is
@@ -967,8 +993,8 @@ function takeShock(state: State, e: Enemy): Charge | null {
 }
 
 /** The share of a control's length a body takes (boss_freeze_resistance for elites, giants and bosses). */
-function controlShare(e: Enemy): number {
-  return isBig(e) ? num('boss_freeze_resistance') : 1;
+function controlShare(state: State, e: Enemy): number {
+  return isBig(e, state) ? num('boss_freeze_resistance') : 1;
 }
 
 /**
@@ -994,7 +1020,7 @@ export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number
     slow(c, e, hardSlow, c.now + c.ctx.ticks(hardSlowS));
     return;
   }
-  const until = c.now + c.ctx.ticks(freezeS * controlShare(e));
+  const until = c.now + c.ctx.ticks(freezeS * controlShare(c.state, e));
   // A Freeze that stands longer is not cut short.
   if ((s.frozenUntil ?? 0) >= until) return;
   if (!((s.frozenUntil ?? 0) > c.now)) laid(c, e, 'freeze');
@@ -1025,7 +1051,7 @@ export function freeze(f: Clock, e: Enemy, control?: Control): void {
   const s = bag(e);
   if ((s.frozenUntil ?? 0) > f.now || (s.freezeImmuneUntil ?? 0) > f.now) return;
   const length = Math.min(num('status_freeze_s') * (control?.share ?? 1), control?.freezeMaxS ?? Number.POSITIVE_INFINITY);
-  const until = f.now + f.ctx.ticks(length * controlShare(e));
+  const until = f.now + f.ctx.ticks(length * controlShare(f.state, e));
   s.chill = [];
   delete s.chillShare;
   s.freezeImmuneUntil = until + f.ctx.ticks(num('status_freeze_immunity_s'));
@@ -1061,7 +1087,7 @@ export function addChill(f: Fire, e: Enemy, stacks = 1, control?: Control): void
   const per = num('status_chill_slow_per_stack');
   const share = control ? Math.min(per * control.share, control.slowMax ?? Number.POSITIVE_INFINITY) / per : 1;
   const immune = (s.freezeImmuneUntil ?? 0) > f.now;
-  const until = f.now + f.ctx.ticks(num('status_chill_s') * controlShare(e));
+  const until = f.now + f.ctx.ticks(num('status_chill_s') * controlShare(f.state, e));
   const toFreeze = num('status_chill_stacks_to_freeze');
   for (let i = 0; i < stacks; i++) {
     list.push(until);
@@ -1101,7 +1127,7 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
     slow(f, e, num('hard_body_control_slow'), f.now + f.ctx.ticks(seconds * share));
     return;
   }
-  const until = f.now + f.ctx.ticks(seconds * (isBig(e) ? share : 1));
+  const until = f.now + f.ctx.ticks(seconds * (isBig(e, f.state) ? share : 1));
   const s = bag(e);
   if (!((s.rootUntil ?? 0) > f.now)) laid(f, e, 'root');
   s.rootUntil = Math.max(s.rootUntil ?? 0, until);
@@ -1126,13 +1152,17 @@ export function push(f: Fire, e: Enemy, from: Vec, distance: number): boolean {
   if (!alive(e) || hardBody(e) || thing(f.state, e) || distance === 0) return false;
   // The call is the contract's (EnemiesModule.pushShare; the lead's ruling of Dec 2, 2026, 8:01 PM MT).
   // Contract 2: the place the push comes from goes with it, for a card that splits the share by side.
-  const share = f.ctx.modules.enemies.pushShare?.(f.state, f.ctx, e, { x: from.x, y: from.y }) ?? (isBig(e) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1);
+  const share = f.ctx.modules.enemies.pushShare?.(f.state, f.ctx, e, { x: from.x, y: from.y }) ?? (isBig(e, f.state) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1);
   if (share <= 0) return false;
   const cap = num('control_push_cap_L');
   const d = Math.max(-cap, Math.min(cap, distance * share));
   const dx = e.pos.x - from.x;
   const dy = e.pos.y - from.y;
   const len = hypot(dx, dy);
+  // PICK (game-plan/BALANCE-build.md l.112, "clip displacement along the line away from the source", names no
+  // way for a body that stands on the source's very point): there is no such line, so no push is asked of it
+  // and none stands (the weapons' helper's finding 8 of Dec 4, 2026: a Burrower that comes up on the standing
+  // knight's point under the Pyre). To undo: give a way here in place of the return.
   if (len === 0) return false;
   const s = bag(e);
   const asked = { x: (dx / len) * d, y: (dy / len) * d, tick: f.now };
@@ -1146,6 +1176,73 @@ export function push(f: Fire, e: Enemy, from: Vec, distance: number): boolean {
 export function pushed(f: Pick<Fire, 'now'>, e: Enemy): Vec | undefined {
   const asked = bag(e).push;
   return asked && asked.tick === f.now ? { x: asked.x, y: asked.y } : undefined;
+}
+
+/** The plan's word of the behaviour whose bodies fly and land (ENEMIES-behaviours.md l.434; Enemy.role). */
+const FLIER_ROLE = 'Flier';
+
+/**
+ * The place a body's owner puts it by the push that stands on it on this tick, or none: the body's place
+ * plus what the clip leaves of the push (BALANCE-build.md l.112, "then clip displacement along the line away
+ * from the source against terrain or arena edges"). For a rule that shows where a pushed body goes (R114).
+ * The clip is the owner's to apply, in its next move (SharedStatus.push): this reads what it will leave, with
+ * the contract's own tools (firstHit, solidsOf, fliersSolids, the fight's ring) and moves nothing. It is kept
+ * equal to the owner's move by tests/sim/weapons/steel_pulse_loop.test.ts, on the real loop.
+ * PICK (BALANCE-build.md l.112 names the clip and no door of the contract tells its outcome; the contract is
+ * frozen): the reading is the enemies' own, place for place (src/sim/enemies/clip.ts, clipShare, with its
+ * two PICKs: the body stops where its circle first meets a solid and does not slide, and a solid it touches
+ * and leaves does not stop it; the wall of a locked ring holds its centre within the ring's radius less its
+ * own, while the fight is not dead, and a body outside the wall may be pushed inward only). To undo: the
+ * unclipped place, `e.pos` plus `pushed`.
+ * PICK (the contract shows a body in the air by Enemy.pose and no other word that a body flies): a body
+ * whose pose is 'air' is stopped by the solids that stop a flier, and so is a body of the plan's role Flier
+ * that has landed (Enemy.role; ENEMIES-behaviours.md l.434): its owner clips it as a flier on the ground
+ * too, by the body's kind and not its pose (src/sim/enemies/index.ts, solidsFor), MEASURED on the real loop
+ * (tests/sim/weapons/steel_pulse_landed.test.ts: its owner carried a landed Flier over a barrier by the
+ * whole push, where this stopped the capsule). Every other body is stopped by all of them. One thing the
+ * owner knows and this does not: the escaping Plunderer at its gate (his clock is his owner's). To undo:
+ * drop the role, or a word of the contract for either.
+ */
+export function pushEnd(f: Pick<Fire, 'now' | 'state'>, e: Enemy): Vec | undefined {
+  const asked = pushed(f, e);
+  if (!asked) return undefined;
+  const flies = e.pose === 'air' || e.role === FLIER_ROLE;
+  const share = Math.min(ringLeaves(f.state, e, asked), solidsLeave(flies ? fliersSolids(solidsOf(f.state)) : solidsOf(f.state), e, asked));
+  return { x: e.pos.x + asked.x * share, y: e.pos.y + asked.y * share };
+}
+
+/** The share of a push a body may take before its circle meets a solid on the push's line (pushEnd). */
+function solidsLeave(solids: readonly Solid[], e: Enemy, asked: Vec): number {
+  if (solids.length === 0 || (asked.x === 0 && asked.y === 0)) return 1;
+  let left = solids;
+  // Each pass sets one solid aside (the one the body stands against and leaves), so the passes end.
+  for (let pass = 0; pass <= solids.length; pass++) {
+    const met = firstHit(left, e.pos.x, e.pos.y, e.pos.x + asked.x, e.pos.y + asked.y, e.radius);
+    if (met === null) return 1;
+    if (met.t > 0 || !(met.nx * asked.x + met.ny * asked.y > 0)) return met.t;
+    const leaving = met.solid;
+    left = left.filter((s) => s !== leaving);
+  }
+  return 1;
+}
+
+/** The share of a push a body may take before it meets the wall of a locked ring (pushEnd). */
+function ringLeaves(state: State, e: Enemy, asked: Vec): number {
+  const fight = state.boss;
+  if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return 1;
+  const ring = fight.ring;
+  const most = Math.max(0, ring.r - e.radius);
+  const px = e.pos.x - ring.x;
+  const py = e.pos.y - ring.y;
+  // |p + t d| = most: a t^2 + 2 b t + c = 0.
+  const a = asked.x * asked.x + asked.y * asked.y;
+  if (a === 0) return 1;
+  const b = px * asked.x + py * asked.y;
+  const c = px * px + py * py - most * most;
+  if (c > 0 && b >= 0) return 0;
+  const disc = b * b - a * c;
+  if (disc < 0) return Math.min(1, -b / a);
+  return Math.max(0, Math.min(1, (-b + Math.sqrt(disc)) / a));
 }
 
 /**
@@ -1170,6 +1267,15 @@ function dotTick(state: State, ctx: Ctx, e: Enemy, d: Pick<Dot, 'basis' | 'weapo
  * The statuses of every body for this tick: the ticks of Bleed and Burn (a tick at the expiry is paid before
  * the mark ends), the ends of the marks, and the two fields the contract gives the weapons: slowMult (the
  * greatest single slow; Chill's own stacks add) and stunUntil.
+ * PICK (game-plan/BALANCE-build.md l.94, l.108 "A root lasts its full authored time", l.110; the plan counts
+ * seconds and names no tick; the weapons' helper's findings 2 and 3 of Dec 4, 2026): a control of L ticks
+ * that a weapon lays in step 7 of tick N stands until tick N + L, read as every clock of the build is
+ * (`until > tick`). The bodies' move of tick N is made before step 7, so a Freeze holds the L - 1 moves of
+ * the ticks N + 1 to N + L - 1, and the next move is L ticks after the last. This turn stands before the
+ * weapons' in step 7, so a root, a Chill or a slow laid on tick N is written to slowMult by the turn of
+ * N + 1 and a walk reads it from N + 2; it leaves slowMult a tick late the same way, so it holds L - 1 walks
+ * as a Freeze does, one tick later. To undo: lay `until` a tick later where a control is laid; write slowMult
+ * again after the weapons' turn (src/sim/weapons/index.ts, fire).
  */
 export function tickStatuses(state: State, ctx: Ctx): void {
   const now = state.clock.tick;

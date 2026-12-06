@@ -14,7 +14,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { MAP_WALL, MAP_WALL_IDS, blankItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import type { Bounds } from '../../../src/sim/contract/types';
-import { WALL_LOOK } from '../../../src/world/floors/look';
+import { FALLEN_BLOCK, RING_WALL, WALL_LOOK } from '../../../src/world/floors/look';
 import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
 import { FOOT_FRAMES, MAP_WALL_FOOT, RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
 import { lookFor } from '../../../src/world/index';
@@ -350,6 +350,15 @@ describe('the map wall is IN the game: the switch', () => {
       for (const n of [...named]) if (n.startsWith(`${run}_`)) named.push(`${n}${FOOT_FRAMES.foot}`);
     }
     for (const corner of WALL_FRAMES.corner.y0) named.push(`${corner}${FOOT_FRAMES.foot}`);
+    // THE WALL OF A BOSS'S RING (the lead's word of Dec 5, 2026, 4:59 AM MT; ring-wall.ts, ring-wall.test.ts): its
+    // stakes, its four blue banners, the gate barred and unbarred, the three pictures of a broken stake.
+    const ring = RING_WALL.frames;
+    for (let k = 0; k < RING_WALL.stakes; k++) named.push(`${ring.stake}${k}`);
+    for (let k = 0; k < RING_WALL.blues; k++) named.push(`${ring.blue}${k}`);
+    named.push(ring.barred, ring.openLeft, ring.openRight, ...ring.broken);
+    // THE GARGOYLE'S FALLEN BLOCK (the lead's ruling of Dec 5, 2026, 9:02 AM MT: "the five pictures in land 1's
+    // pack"; raised.ts, raised.test.ts): the chunk whole and cracked, and its three heaps.
+    named.push(FALLEN_BLOCK.whole, FALLEN_BLOCK.cracked, ...FALLEN_BLOCK.heaps);
     expect([...names].sort()).toEqual([...named].sort());
     for (const f of part.frames) {
       expect(existsSync(join(dir, f.file)), f.file).toBe(true);
@@ -357,11 +366,11 @@ describe('the map wall is IN the game: the switch', () => {
     }
   });
 
-  it('each side wall\'s run holds its gate (O1121): as wide as the plan\'s gate, in the run\'s middle, a pier at each end, iron and its shade', { timeout: READ_MS }, () => {
+  it('each side wall\'s run holds its gate (O1121): as wide as the plan\'s gate, in the run\'s middle, a pier at each end, and iron', { timeout: READ_MS }, () => {
     // game-plan/BALANCE-feel.md l.307: the Walled Courtyard's gates stand "centred on its four walls", each
     // escape_gate_width_L wide. The gate is painted into the run by assets-src/walls-la1/make.py, whose facts
     // (make.json) are read here; `make.py --check` holds the pictures to those facts.
-    type Gate = { setting: SettingName; x_l: number; x_r: number; piers: { side: string }[]; bars: number; shade_lines: number };
+    type Gate = { setting: SettingName; x_l: number; x_r: number; piers: { side: string }[]; bars: number };
     type Run = { gate?: Gate; scale: number; wall_px: [number, number] };
     const made = JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { px_per_L: number; run_left: Run; run_right: Run };
     for (const [name, run] of [['run_left', made.run_left], ['run_right', made.run_right]] as const) {
@@ -373,8 +382,59 @@ describe('the map wall is IN the game: the switch', () => {
       expect(Math.abs((gate.x_l + gate.x_r) / 2 * run.scale - run.wall_px[1] / 2), `${name}: in the run's middle, in px`).toBeLessThanOrEqual(1);
       expect(gate.piers.map((p) => p.side)).toEqual(['first', 'last']);
       expect(gate.bars).toBeGreaterThan(0);
-      expect(gate.shade_lines).toBeGreaterThan(gate.bars);
     }
+  });
+
+  it('a side wall\'s gate throws ONE soft shade in the ladder\'s place: no line of it in make.json, and no row of the ladder left on the grass at the left wall\'s foot', { timeout: READ_MS }, () => {
+    // The lead's ruling of Dec 5, 2026, 1:06 AM MT, on the twenty-fifth sheet (row O1121): "THE LESSER OFFER IS CUT
+    // (one soft shade in the ladder's place, nothing else); the far end's side is NOT cut", "red first where a test
+    // can hold it (no row of the ladder left on the grass: your own measure of the darker runs)". Before it the
+    // shade was a line for each bar, stile and rail (this test held `shade_lines` above the bars' count).
+    // THE MEASURE, the test's own: on the feet of the left run (the pieces the game loads, joined along the run;
+    // the right wall throws its shade off the field), a px is DARKER where its alpha stands RUNG.step above the
+    // px RUNG.reach before it AND the px RUNG.reach after it; a run of such px along the wall is a rung (a bar's
+    // or a stile's line); px that are darker ACROSS the wall, standing in one column for more than RUNG.rail px
+    // along it, are a rail's line (the leaning end of a stub's own shade is darker across the wall for a few
+    // rows where it runs out into the bay's light, and is no rail). One soft shade has neither: it falls one way
+    // and has no second side. The wall's own shade under a stub is wider than twice the reach and is no rung.
+    const RUNG = { reach: 6, step: 20, rail: 12 } as const;
+    type Gate = { bars: number; shade_lines: number; shade_stripes?: number };
+    type Run = { gate: Gate; pieces: { count: number } };
+    const dir = join(ROOT, 'assets-src', WALLS_PART);
+    const made = JSON.parse(readFileSync(join(dir, 'make.json'), 'utf8')) as Record<string, Run>;
+    for (const name of [WALL_FRAMES.run.x0, WALL_FRAMES.run.x1]) {
+      expect(made[name]!.gate.shade_lines, `${name}: the lines of its gate's shade`).toBe(0);
+      expect(made[name]!.gate.shade_stripes, `${name}: the stripes read back on its sill`).toBe(0);
+    }
+    const run = WALL_FRAMES.run.x0;
+    const feet = Array.from({ length: made[run]!.pieces.count }, (_, k) => decodePng(readFileSync(join(dir, `${run}_${k}${FOOT_FRAMES.foot}.png`))) as { width: number; height: number; data: Uint8Array });
+    const wide = feet[0]!.width;
+    const alpha: Uint8Array[] = [];
+    for (const f of feet) {
+      expect(f.width).toBe(wide);
+      for (let y = 0; y < f.height; y++) alpha.push(Uint8Array.from({ length: wide }, (_, x) => f.data[(y * wide + x) * 4 + 3]!));
+    }
+    const high = alpha.length;
+    const at = (x: number, y: number): number => alpha[y]![x]!;
+    let rungs = 0, rails = 0;
+    for (let x = 0; x < wide; x++) {
+      let was = false;
+      for (let y = RUNG.reach; y < high - RUNG.reach; y++) {
+        const is = at(x, y) - at(x, y - RUNG.reach) > RUNG.step && at(x, y) - at(x, y + RUNG.reach) > RUNG.step;
+        if (is && !was) rungs++;
+        was = is;
+      }
+    }
+    for (let x = RUNG.reach; x < wide - RUNG.reach; x++) {
+      let long = 0;
+      for (let y = 0; y <= high; y++) {
+        const is = y < high && at(x, y) - at(x - RUNG.reach, y) > RUNG.step && at(x, y) - at(x + RUNG.reach, y) > RUNG.step;
+        if (is) long++;
+        else { if (long > RUNG.rail) rails++; long = 0; }
+      }
+    }
+    expect(high).toBeGreaterThan(wide);
+    expect({ rungs, rails }, 'the ladder on the grass').toEqual({ rungs: 0, rails: 0 });
   });
 
   it('the lower wall\'s gate stands in the wall\'s outer face: a sill through the walk\'s depth, and no iron over the lower parapet\'s tops', { timeout: READ_MS }, () => {
@@ -412,6 +472,44 @@ describe('the map wall is IN the game: the switch', () => {
     expect(joint?.columns_as_the_run_px).toBe(joint?.of_px);
     // no new piece: the lower run is cut into as many pieces as GATES 1 had
     expect(made.run_low.pieces.count).toBe(4);
+  });
+
+  it('each of the map wall\'s two gates is a way through the wall: a threshold as deep as the lower wall\'s walk, a side of each pier, the upper\'s iron at the far side and the lower\'s in the near face', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 9:45 PM MT, on the nineteenth sheet: "OFFER 2 ALONE is cut, for the upper and
+    // the lower wall's gate in one hand-in", after one pass: "(a) the threshold reads as a top that is walked on ...;
+    // lay it as the lower wall's walk is laid ...; (b) ... one soft shade falling from the iron toward the viewer,
+    // not stripes; (c) its two ends are the piers' sides, not straight uprights". Read from make.json, which
+    // make.py writes from the made runs (way_through; rows and columns of the take, 0 at the run's first).
+    type Way = { threshold_rows_src_px: [number, number]; deep_src_px: number; iron_columns_src_px: [number, number]; iron_foot_row_src_px: number; iron_at: string;
+      sides: { side: string; columns_src_px: [number, number] }[]; shade: { stripes: number; deepest_row_src_px: number; least_row_src_px: number } };
+    type Run = { rows_src_px?: { walk: number }; gate: { x_l: number; x_r: number; way?: Way } };
+    const made = JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as Record<string, Run>;
+    const walk = made.run_low!.rows_src_px!.walk;
+    for (const [name, at] of [[WALL_FRAMES.run.y0, 'the far side'], [WALL_FRAMES.run.y1, 'the near face']] as const) {
+      const gate = made[name]!.gate;
+      const way = gate.way;
+      expect(way, `${name}: make.json reads the way back`).toBeDefined();
+      if (way === undefined) continue;
+      expect(way.deep_src_px, `${name}: as deep as the lower wall's walk`).toBe(walk);
+      expect(way.threshold_rows_src_px[1] - way.threshold_rows_src_px[0]).toBe(way.deep_src_px);
+      expect(way.iron_at, `${name}: where the iron hangs`).toBe(at);
+      // a side of each pier, inside the gate's own width: the two ends are the piers' sides
+      expect(way.sides.map((s) => s.side)).toEqual(['left', 'right']);
+      expect(way.sides[0]!.columns_src_px[0]).toBe(gate.x_l);
+      expect(way.sides[1]!.columns_src_px[1]).toBe(gate.x_r);
+      if (at === 'the far side') {
+        // the iron between the piers' sides, its foot at the threshold's far edge
+        expect(way.iron_columns_src_px).toEqual([way.sides[0]!.columns_src_px[1], way.sides[1]!.columns_src_px[0]]);
+        expect(Math.abs(way.iron_foot_row_src_px - way.threshold_rows_src_px[0])).toBeLessThanOrEqual(1);
+      } else {
+        // the iron over the gate's whole width, its foot at the wall's foot: the way is seen through it
+        expect(way.iron_columns_src_px).toEqual([gate.x_l, gate.x_r]);
+        expect(Math.abs(way.iron_foot_row_src_px - way.threshold_rows_src_px[1])).toBeLessThanOrEqual(1);
+      }
+      // one soft shade, read back from the made threshold: no stripes, deepest at the far edge
+      expect(way.shade.stripes, `${name}: the shade's stripes`).toBe(0);
+      expect(way.shade.deepest_row_src_px).toBeLessThan(way.shade.least_row_src_px);
+    }
   });
 
   it('no dark upright line stands on the upper wall\'s face beside its gate, nor on the lower\'s: the run\'s own stones pass under the piers, and the count on the pieces the game loads is 0', { timeout: READ_MS }, () => {

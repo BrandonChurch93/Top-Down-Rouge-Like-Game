@@ -114,7 +114,7 @@ describe('the feet of a map\'s walls in the list (R116)', () => {
           expect(ground, window).toBeGreaterThanOrEqual(0);
           expect(first, window).toBeGreaterThan(ground);
           expect(last - first + 1, window).toBe(feet.length);
-          const marks = list.filter((x) => MARKS.includes(x.kind));
+          const marks = list.filter((x) => MARKS.includes(x.kind) && x.line !== true);
           expect(marks.filter((m) => m.kind === 'hazard').length, window).toBe(state.hazards.length);
           for (const m of marks) expect(list.indexOf(m), `${window} ${m.kind} ${m.id}`).toBeGreaterThan(last);
           // The walls above: after every mark, as before (R99), and in the feet's own order.

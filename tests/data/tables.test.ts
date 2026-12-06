@@ -147,8 +147,10 @@ describe('the settings the saves and the host check read by name', () => {
       if ((s.kind as string) === 'word' && prov.wordInCodeMarks) { expect(s.value, name).toBe(raw); expect(prov.words, name).toBe('`' + name + ' = ' + raw + '`'); continue; }
       if ((s.kind as string) === 'word') { expect(s.value, name).toBe(raw); expect(Object.hasOwn(settings, raw.toLowerCase()), name).toBe(true); continue; }
       if (prov.numberInAWord) { expect(raw, name).toMatch(/^[A-Za-z]+$/); expect(Number.isInteger(settingNumber(name)), name).toBe(true); continue; }
-      expect(settingNumber(name), name).toBe(Number(number.replace(/,/g, '')));
-      if (s.unitInValue) expect(settingsProv[name]!.words).toContain(`${number} ${s.unitInValue}`);
+      // a share the plan writes in hundredths bears its sign on the number ("8%"); every other unit stands after a space
+      const signed = s.unitInValue === '%' && number.endsWith('%');
+      expect(settingNumber(name), name).toBe(Number((signed ? number.slice(0, -1) : number).replace(/,/g, '')));
+      if (s.unitInValue && !signed) expect(settingsProv[name]!.words).toContain(`${number} ${s.unitInValue}`);
     }
     expect(fromWords).toContain('wallet_gold_max');
     // the wallet's bound is as long as the plan says in words: the count of its digits stands beside it

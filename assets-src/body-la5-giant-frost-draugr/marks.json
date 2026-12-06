@@ -1,0 +1,355 @@
+{
+ "made_by": [
+  "src/world/bodies/big/dev/build.py"
+ ],
+ "files": {
+  "assets-src/body-la5-giant-frost-draugr/keys/rest-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_rest.png",
+   "sha256": "7e9c342179239e87b7e609ce6f17cacab0710be68d5e1aa3c01116b899a1aaed"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/rest-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_rest.png",
+   "sha256": "7e9c342179239e87b7e609ce6f17cacab0710be68d5e1aa3c01116b899a1aaed"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/rest-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_rest.png",
+   "sha256": "7e9c342179239e87b7e609ce6f17cacab0710be68d5e1aa3c01116b899a1aaed"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/rest-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_rest.png",
+   "sha256": "7e9c342179239e87b7e609ce6f17cacab0710be68d5e1aa3c01116b899a1aaed"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/rest-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_rest.png",
+   "sha256": "7e9c342179239e87b7e609ce6f17cacab0710be68d5e1aa3c01116b899a1aaed"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/rest-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_rest.png",
+   "sha256": "7e9c342179239e87b7e609ce6f17cacab0710be68d5e1aa3c01116b899a1aaed"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/move-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_move.png",
+   "sha256": "42bc013c44d03cbe36fff640350f9ba494771a4cddac79d4a89a0860ea21daa4"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/move-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_move.png",
+   "sha256": "42bc013c44d03cbe36fff640350f9ba494771a4cddac79d4a89a0860ea21daa4"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/move-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_move.png",
+   "sha256": "42bc013c44d03cbe36fff640350f9ba494771a4cddac79d4a89a0860ea21daa4"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/move-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_move.png",
+   "sha256": "42bc013c44d03cbe36fff640350f9ba494771a4cddac79d4a89a0860ea21daa4"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/move-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_move.png",
+   "sha256": "42bc013c44d03cbe36fff640350f9ba494771a4cddac79d4a89a0860ea21daa4"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/move-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_move.png",
+   "sha256": "42bc013c44d03cbe36fff640350f9ba494771a4cddac79d4a89a0860ea21daa4"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/move-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_move.png",
+   "sha256": "42bc013c44d03cbe36fff640350f9ba494771a4cddac79d4a89a0860ea21daa4"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/move-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_move.png",
+   "sha256": "42bc013c44d03cbe36fff640350f9ba494771a4cddac79d4a89a0860ea21daa4"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/move-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_move.png",
+   "sha256": "42bc013c44d03cbe36fff640350f9ba494771a4cddac79d4a89a0860ea21daa4"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/entry-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_entry.png",
+   "sha256": "14d91309bcf93c545e030b910ac0d0d6be916aed64069d3987a3fba3f8631b4f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/entry-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_entry.png",
+   "sha256": "14d91309bcf93c545e030b910ac0d0d6be916aed64069d3987a3fba3f8631b4f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/entry-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_entry.png",
+   "sha256": "14d91309bcf93c545e030b910ac0d0d6be916aed64069d3987a3fba3f8631b4f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/entry-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_entry.png",
+   "sha256": "14d91309bcf93c545e030b910ac0d0d6be916aed64069d3987a3fba3f8631b4f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/entry-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_entry.png",
+   "sha256": "14d91309bcf93c545e030b910ac0d0d6be916aed64069d3987a3fba3f8631b4f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/entry-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_entry.png",
+   "sha256": "14d91309bcf93c545e030b910ac0d0d6be916aed64069d3987a3fba3f8631b4f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/entry-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_entry.png",
+   "sha256": "14d91309bcf93c545e030b910ac0d0d6be916aed64069d3987a3fba3f8631b4f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/entry-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_entry.png",
+   "sha256": "14d91309bcf93c545e030b910ac0d0d6be916aed64069d3987a3fba3f8631b4f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/entry-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_entry.png",
+   "sha256": "14d91309bcf93c545e030b910ac0d0d6be916aed64069d3987a3fba3f8631b4f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/open-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_opening.png",
+   "sha256": "49b79f06eed00c22d62a231cf2d5e0208961c9d5d2a2a0ba8bd0761e9e1a46b0"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/open-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_opening.png",
+   "sha256": "49b79f06eed00c22d62a231cf2d5e0208961c9d5d2a2a0ba8bd0761e9e1a46b0"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/open-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_opening.png",
+   "sha256": "49b79f06eed00c22d62a231cf2d5e0208961c9d5d2a2a0ba8bd0761e9e1a46b0"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/open-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_opening.png",
+   "sha256": "49b79f06eed00c22d62a231cf2d5e0208961c9d5d2a2a0ba8bd0761e9e1a46b0"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/open-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_opening.png",
+   "sha256": "49b79f06eed00c22d62a231cf2d5e0208961c9d5d2a2a0ba8bd0761e9e1a46b0"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/open-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_opening.png",
+   "sha256": "49b79f06eed00c22d62a231cf2d5e0208961c9d5d2a2a0ba8bd0761e9e1a46b0"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/flinch-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_flinch.png",
+   "sha256": "791ea6176ef4b3b6f23993202304a9ccd043825607b4872af879a06368db8ca5"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/flinch-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_flinch.png",
+   "sha256": "791ea6176ef4b3b6f23993202304a9ccd043825607b4872af879a06368db8ca5"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/flinch-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_flinch.png",
+   "sha256": "791ea6176ef4b3b6f23993202304a9ccd043825607b4872af879a06368db8ca5"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/flinch-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_flinch.png",
+   "sha256": "791ea6176ef4b3b6f23993202304a9ccd043825607b4872af879a06368db8ca5"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/flinch-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_flinch.png",
+   "sha256": "791ea6176ef4b3b6f23993202304a9ccd043825607b4872af879a06368db8ca5"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/flinch-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_flinch.png",
+   "sha256": "791ea6176ef4b3b6f23993202304a9ccd043825607b4872af879a06368db8ca5"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/hook-tell-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hooktell.png",
+   "sha256": "40b32ae1b71aad3486f2e06e5e50794b41b5d2f3224bf07148f3a73452cc24bf"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/hook-tell-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hooktell.png",
+   "sha256": "40b32ae1b71aad3486f2e06e5e50794b41b5d2f3224bf07148f3a73452cc24bf"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/hook-tell-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hooktell.png",
+   "sha256": "40b32ae1b71aad3486f2e06e5e50794b41b5d2f3224bf07148f3a73452cc24bf"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/hook-tell-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hooktell.png",
+   "sha256": "40b32ae1b71aad3486f2e06e5e50794b41b5d2f3224bf07148f3a73452cc24bf"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/hook-tell-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hooktell.png",
+   "sha256": "40b32ae1b71aad3486f2e06e5e50794b41b5d2f3224bf07148f3a73452cc24bf"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/hook-tell-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hooktell.png",
+   "sha256": "40b32ae1b71aad3486f2e06e5e50794b41b5d2f3224bf07148f3a73452cc24bf"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/hook-tell-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hooktell.png",
+   "sha256": "40b32ae1b71aad3486f2e06e5e50794b41b5d2f3224bf07148f3a73452cc24bf"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/hook-tell-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hooktell.png",
+   "sha256": "40b32ae1b71aad3486f2e06e5e50794b41b5d2f3224bf07148f3a73452cc24bf"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/hook-tell-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hooktell.png",
+   "sha256": "40b32ae1b71aad3486f2e06e5e50794b41b5d2f3224bf07148f3a73452cc24bf"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/hook-strike-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hookstrike.png",
+   "sha256": "e7fa041a0e8e28488e1bdaad09f0525ded83a57205379b232ddfedc5f6316175"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/hook-strike-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hookstrike.png",
+   "sha256": "e7fa041a0e8e28488e1bdaad09f0525ded83a57205379b232ddfedc5f6316175"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/hook-strike-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hookstrike.png",
+   "sha256": "e7fa041a0e8e28488e1bdaad09f0525ded83a57205379b232ddfedc5f6316175"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/hook-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hookrecovery.png",
+   "sha256": "6957ab536bc6f2549a97cde63feae92886d94135dc7ef5f59c31fe389f9a972f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/hook-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hookrecovery.png",
+   "sha256": "6957ab536bc6f2549a97cde63feae92886d94135dc7ef5f59c31fe389f9a972f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/hook-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hookrecovery.png",
+   "sha256": "6957ab536bc6f2549a97cde63feae92886d94135dc7ef5f59c31fe389f9a972f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/hook-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hookrecovery.png",
+   "sha256": "6957ab536bc6f2549a97cde63feae92886d94135dc7ef5f59c31fe389f9a972f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/hook-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hookrecovery.png",
+   "sha256": "6957ab536bc6f2549a97cde63feae92886d94135dc7ef5f59c31fe389f9a972f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/hook-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hookrecovery.png",
+   "sha256": "6957ab536bc6f2549a97cde63feae92886d94135dc7ef5f59c31fe389f9a972f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/hook-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hookrecovery.png",
+   "sha256": "6957ab536bc6f2549a97cde63feae92886d94135dc7ef5f59c31fe389f9a972f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/hook-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hookrecovery.png",
+   "sha256": "6957ab536bc6f2549a97cde63feae92886d94135dc7ef5f59c31fe389f9a972f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/hook-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_hookrecovery.png",
+   "sha256": "6957ab536bc6f2549a97cde63feae92886d94135dc7ef5f59c31fe389f9a972f"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/death-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_death.png",
+   "sha256": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/death-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_death.png",
+   "sha256": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/death-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_death.png",
+   "sha256": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/death-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_death.png",
+   "sha256": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/death-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_death.png",
+   "sha256": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/death-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_death.png",
+   "sha256": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/death-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_death.png",
+   "sha256": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/death-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_death.png",
+   "sha256": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/death-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t1_death.png",
+   "sha256": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/cry-tell-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_crytell.png",
+   "sha256": "9c185168427f37e4cd6315601a9ed852307d42a246a13044f4a5892626d248be"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/cry-tell-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_crytell.png",
+   "sha256": "9c185168427f37e4cd6315601a9ed852307d42a246a13044f4a5892626d248be"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/cry-tell-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_crytell.png",
+   "sha256": "9c185168427f37e4cd6315601a9ed852307d42a246a13044f4a5892626d248be"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/cry-tell-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_crytell.png",
+   "sha256": "9c185168427f37e4cd6315601a9ed852307d42a246a13044f4a5892626d248be"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/cry-tell-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_crytell.png",
+   "sha256": "9c185168427f37e4cd6315601a9ed852307d42a246a13044f4a5892626d248be"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/cry-tell-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_crytell.png",
+   "sha256": "9c185168427f37e4cd6315601a9ed852307d42a246a13044f4a5892626d248be"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/cry-tell-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_crytell.png",
+   "sha256": "9c185168427f37e4cd6315601a9ed852307d42a246a13044f4a5892626d248be"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/cry-tell-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_crytell.png",
+   "sha256": "9c185168427f37e4cd6315601a9ed852307d42a246a13044f4a5892626d248be"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/cry-tell-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_crytell.png",
+   "sha256": "9c185168427f37e4cd6315601a9ed852307d42a246a13044f4a5892626d248be"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/cry-strike-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_crystrike.png",
+   "sha256": "e139fcf23a149ac88b27b0b20144197b04489aa9627268c7b5933712df7114a9"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/cry-strike-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_crystrike.png",
+   "sha256": "e139fcf23a149ac88b27b0b20144197b04489aa9627268c7b5933712df7114a9"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/cry-strike-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_crystrike.png",
+   "sha256": "e139fcf23a149ac88b27b0b20144197b04489aa9627268c7b5933712df7114a9"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/cry-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_cryrecovery.png",
+   "sha256": "6cbce59fb7d5cd74ef1c0ab5f8ae86e15bdd88609fd05765fd4b24288f7a7d01"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/cry-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_cryrecovery.png",
+   "sha256": "6cbce59fb7d5cd74ef1c0ab5f8ae86e15bdd88609fd05765fd4b24288f7a7d01"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/cry-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_cryrecovery.png",
+   "sha256": "6cbce59fb7d5cd74ef1c0ab5f8ae86e15bdd88609fd05765fd4b24288f7a7d01"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/cry-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_cryrecovery.png",
+   "sha256": "6cbce59fb7d5cd74ef1c0ab5f8ae86e15bdd88609fd05765fd4b24288f7a7d01"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/cry-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_cryrecovery.png",
+   "sha256": "6cbce59fb7d5cd74ef1c0ab5f8ae86e15bdd88609fd05765fd4b24288f7a7d01"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/cry-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_cryrecovery.png",
+   "sha256": "6cbce59fb7d5cd74ef1c0ab5f8ae86e15bdd88609fd05765fd4b24288f7a7d01"
+  },
+  "assets-src/body-la5-giant-frost-draugr/keys/cry-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_cryrecovery.png",
+   "sha256": "6cbce59fb7d5cd74ef1c0ab5f8ae86e15bdd88609fd05765fd4b24288f7a7d01"
+  },
+  "assets-src/body-la5-giant-frost-draugr/edge/cry-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_cryrecovery.png",
+   "sha256": "6cbce59fb7d5cd74ef1c0ab5f8ae86e15bdd88609fd05765fd4b24288f7a7d01"
+  },
+  "assets-src/body-la5-giant-frost-draugr/flash/cry-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-frost-draugr/original/t2_cryrecovery.png",
+   "sha256": "6cbce59fb7d5cd74ef1c0ab5f8ae86e15bdd88609fd05765fd4b24288f7a7d01"
+  }
+ }
+}

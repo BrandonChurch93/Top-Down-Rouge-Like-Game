@@ -59,6 +59,26 @@ test('picks: the reader stops by name', () => {
   fails((a) => { a.plan = new Map(); }, /0 files of the plan are named/);
 });
 
+test('picks: a pick named as a colour holds a colour as the plan writes one; the reader stops by name', () => {
+  const colourOf = (n) => settings[n]?.kind === 'colour';
+  const ending = (n) => n.slice(n.lastIndexOf('_'));
+  const endings = new Set(Object.keys(settings).filter(colourOf).map(ending));
+  assert.equal(endings.size, 1);
+  const colours = view.order.filter((n) => endings.has(ending(n)));
+  assert.ok(colours.length > 0);
+  const written = (v) => v.replace(/[0-9A-F]/g, 'F');
+  const shapes = new Set(Object.keys(settings).filter(colourOf).map((n) => written(settings[n].raw)));
+  for (const name of colours) {
+    assert.ok(shapes.has(written(view.values[name].value)), name);
+    // another value under the same name: small letters, a figure short, a word
+    const row = rows.find((l) => l.startsWith(name + '\t')), cells = row.split('\t');
+    const withValue = (v) => (a) => { a.where = [rows[0], [cells[0], v, ...cells.slice(2)].join('\t')].join('\n') + '\n'; };
+    fails(withValue(cells[1].toLowerCase() === cells[1] ? cells[1].slice(0, -1) + 'g' : cells[1].toLowerCase()), /is named as a colour and .* is no colour/);
+    fails(withValue(cells[1].slice(0, -1)), /is named as a colour and .* is no colour/);
+    fails(withValue(view.values[view.order.find((n) => !endings.has(ending(n)) && !prov.values[n].read)].value), /is named as a colour and .* is no colour/);
+  }
+});
+
 test('picks: a number the plan lends is the plan\'s own value of the setting its row names, read from the plan\'s line and never typed; the reader stops by name', () => {
   const lent = view.order.filter((n) => prov.values[n].read);
   assert.ok(lent.length > 0);

@@ -1,0 +1,1095 @@
+{
+ "tree": "TREE: c3dd895d14d439470515d91368a8b8e985022cbb, no uncommitted file of src/ or assets-src/",
+ "marksTree": "9c51315812a863c4b717be8dbd0432e835c03371",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "near": 8,
+ "sources": {
+  "src/world/bodies/ice.ts": "5d2495053dcaca4332653f6edd42dddfb8d5b5dcc35fba4e468b50895f360e26",
+  "src/world/bodies/regular.ts": "908c1e5fd15bb82cfeac92a65273163348cb3e55a223cb2ac3c025e26dfd5f1b",
+  "assets-src/body-ice/pieces/index.json": "fecd422237251abbc26527c9bf1bc8271c5bf0a8d60ed8e6aebd28f37acbbf73",
+  "assets-src/body-ice/part.json": "b8a1973ad93323deea5ecfcd535b6869394236e0a7142895051e39f51bc96de6"
+ },
+ "lays": {
+  "box": {
+   "cases": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 680,
+     "shown": 31,
+     "hidden": 0,
+     "both": 587,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 38,
+     "bodies": 300
+    },
+    "LA2 wide tell": {
+     "patches": 33,
+     "seenFree": 704,
+     "shown": 33,
+     "hidden": 0,
+     "both": 617,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 38,
+     "bodies": 300
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 30,
+     "seenFree": 992,
+     "shown": 30,
+     "hidden": 0,
+     "both": 860,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 38,
+     "bodies": 150
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 41,
+     "seenFree": 1017,
+     "shown": 41,
+     "hidden": 0,
+     "both": 885,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 38,
+     "bodies": 150
+    },
+    "LA5 wide live": {
+     "patches": 33,
+     "seenFree": 713,
+     "shown": 33,
+     "hidden": 0,
+     "both": 614,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 38,
+     "bodies": 300
+    },
+    "LA2 wide live": {
+     "patches": 37,
+     "seenFree": 731,
+     "shown": 37,
+     "hidden": 0,
+     "both": 645,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 38,
+     "bodies": 300
+    },
+    "LA5 phoneUpright live": {
+     "patches": 35,
+     "seenFree": 1036,
+     "shown": 35,
+     "hidden": 0,
+     "both": 903,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 38,
+     "bodies": 150
+    },
+    "LA2 phoneUpright live": {
+     "patches": 45,
+     "seenFree": 1060,
+     "shown": 45,
+     "hidden": 0,
+     "both": 935,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 38,
+     "bodies": 150
+    }
+   },
+   "hidden": 0,
+   "patches": 285,
+   "holds": 8
+  },
+  "places": {
+   "cases": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 680,
+     "shown": 31,
+     "hidden": 0,
+     "both": 587,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 36,
+     "bodies": 300
+    },
+    "LA2 wide tell": {
+     "patches": 33,
+     "seenFree": 704,
+     "shown": 33,
+     "hidden": 0,
+     "both": 617,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 36,
+     "bodies": 300
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 30,
+     "seenFree": 992,
+     "shown": 30,
+     "hidden": 0,
+     "both": 860,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 36,
+     "bodies": 150
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 41,
+     "seenFree": 1017,
+     "shown": 41,
+     "hidden": 0,
+     "both": 885,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 36,
+     "bodies": 150
+    },
+    "LA5 wide live": {
+     "patches": 33,
+     "seenFree": 713,
+     "shown": 33,
+     "hidden": 0,
+     "both": 614,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 36,
+     "bodies": 300
+    },
+    "LA2 wide live": {
+     "patches": 37,
+     "seenFree": 731,
+     "shown": 37,
+     "hidden": 0,
+     "both": 645,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 36,
+     "bodies": 300
+    },
+    "LA5 phoneUpright live": {
+     "patches": 35,
+     "seenFree": 1036,
+     "shown": 35,
+     "hidden": 0,
+     "both": 903,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 36,
+     "bodies": 150
+    },
+    "LA2 phoneUpright live": {
+     "patches": 45,
+     "seenFree": 1060,
+     "shown": 45,
+     "hidden": 0,
+     "both": 935,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 36,
+     "bodies": 150
+    }
+   },
+   "hidden": 0,
+   "patches": 285,
+   "holds": 8
+  },
+  "washhalf": {
+   "cases": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 680,
+     "shown": 31,
+     "hidden": 0,
+     "both": 610,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 38,
+     "bodies": 300
+    },
+    "LA2 wide tell": {
+     "patches": 33,
+     "seenFree": 704,
+     "shown": 33,
+     "hidden": 0,
+     "both": 644,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 38,
+     "bodies": 300
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 30,
+     "seenFree": 992,
+     "shown": 30,
+     "hidden": 0,
+     "both": 898,
+     "heldOnly": 1,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 38,
+     "bodies": 150
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 41,
+     "seenFree": 1017,
+     "shown": 41,
+     "hidden": 0,
+     "both": 923,
+     "heldOnly": 1,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 38,
+     "bodies": 150
+    },
+    "LA5 wide live": {
+     "patches": 33,
+     "seenFree": 713,
+     "shown": 33,
+     "hidden": 0,
+     "both": 647,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 38,
+     "bodies": 300
+    },
+    "LA2 wide live": {
+     "patches": 37,
+     "seenFree": 731,
+     "shown": 37,
+     "hidden": 0,
+     "both": 675,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 38,
+     "bodies": 300
+    },
+    "LA5 phoneUpright live": {
+     "patches": 35,
+     "seenFree": 1036,
+     "shown": 35,
+     "hidden": 0,
+     "both": 947,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 38,
+     "bodies": 150
+    },
+    "LA2 phoneUpright live": {
+     "patches": 45,
+     "seenFree": 1060,
+     "shown": 45,
+     "hidden": 0,
+     "both": 979,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 38,
+     "bodies": 150
+    }
+   },
+   "hidden": 0,
+   "patches": 285,
+   "holds": 8
+  },
+  "shown": {
+   "cases": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 680,
+     "shown": 28,
+     "hidden": 3,
+     "both": 233,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide tell": {
+     "patches": 33,
+     "seenFree": 704,
+     "shown": 27,
+     "hidden": 6,
+     "both": 248,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 30,
+     "seenFree": 992,
+     "shown": 27,
+     "hidden": 3,
+     "both": 370,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 41,
+     "seenFree": 1017,
+     "shown": 24,
+     "hidden": 17,
+     "both": 376,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA5 wide live": {
+     "patches": 33,
+     "seenFree": 713,
+     "shown": 30,
+     "hidden": 3,
+     "both": 259,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide live": {
+     "patches": 37,
+     "seenFree": 731,
+     "shown": 28,
+     "hidden": 9,
+     "both": 275,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright live": {
+     "patches": 35,
+     "seenFree": 1036,
+     "shown": 30,
+     "hidden": 5,
+     "both": 395,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright live": {
+     "patches": 45,
+     "seenFree": 1060,
+     "shown": 27,
+     "hidden": 18,
+     "both": 412,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    }
+   },
+   "hidden": 64,
+   "patches": 285,
+   "holds": 0
+  },
+  "nocluster": {
+   "cases": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 680,
+     "shown": 31,
+     "hidden": 0,
+     "both": 592,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide tell": {
+     "patches": 33,
+     "seenFree": 704,
+     "shown": 30,
+     "hidden": 3,
+     "both": 603,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 30,
+     "seenFree": 992,
+     "shown": 30,
+     "hidden": 0,
+     "both": 872,
+     "heldOnly": 1,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 41,
+     "seenFree": 1017,
+     "shown": 39,
+     "hidden": 2,
+     "both": 877,
+     "heldOnly": 1,
+     "holds": false,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA5 wide live": {
+     "patches": 33,
+     "seenFree": 713,
+     "shown": 32,
+     "hidden": 1,
+     "both": 619,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide live": {
+     "patches": 37,
+     "seenFree": 731,
+     "shown": 36,
+     "hidden": 1,
+     "both": 639,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright live": {
+     "patches": 35,
+     "seenFree": 1036,
+     "shown": 34,
+     "hidden": 1,
+     "both": 914,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright live": {
+     "patches": 45,
+     "seenFree": 1060,
+     "shown": 44,
+     "hidden": 1,
+     "both": 934,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    }
+   },
+   "hidden": 9,
+   "patches": 285,
+   "holds": 2
+  },
+  "norow": {
+   "cases": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 680,
+     "shown": 31,
+     "hidden": 0,
+     "both": 630,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide tell": {
+     "patches": 33,
+     "seenFree": 704,
+     "shown": 33,
+     "hidden": 0,
+     "both": 659,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 30,
+     "seenFree": 992,
+     "shown": 30,
+     "hidden": 0,
+     "both": 924,
+     "heldOnly": 1,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 41,
+     "seenFree": 1017,
+     "shown": 41,
+     "hidden": 0,
+     "both": 947,
+     "heldOnly": 1,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA5 wide live": {
+     "patches": 33,
+     "seenFree": 713,
+     "shown": 33,
+     "hidden": 0,
+     "both": 662,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide live": {
+     "patches": 37,
+     "seenFree": 731,
+     "shown": 37,
+     "hidden": 0,
+     "both": 690,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright live": {
+     "patches": 35,
+     "seenFree": 1036,
+     "shown": 35,
+     "hidden": 0,
+     "both": 972,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright live": {
+     "patches": 45,
+     "seenFree": 1060,
+     "shown": 45,
+     "hidden": 0,
+     "both": 1001,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    }
+   },
+   "hidden": 0,
+   "patches": 285,
+   "holds": 8
+  },
+  "nopane": {
+   "cases": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 680,
+     "shown": 31,
+     "hidden": 0,
+     "both": 611,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide tell": {
+     "patches": 33,
+     "seenFree": 704,
+     "shown": 30,
+     "hidden": 3,
+     "both": 616,
+     "heldOnly": 1,
+     "holds": false,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 30,
+     "seenFree": 992,
+     "shown": 30,
+     "hidden": 0,
+     "both": 888,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 41,
+     "seenFree": 1017,
+     "shown": 39,
+     "hidden": 2,
+     "both": 894,
+     "heldOnly": 1,
+     "holds": false,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA5 wide live": {
+     "patches": 33,
+     "seenFree": 713,
+     "shown": 32,
+     "hidden": 1,
+     "both": 635,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide live": {
+     "patches": 37,
+     "seenFree": 731,
+     "shown": 36,
+     "hidden": 1,
+     "both": 651,
+     "heldOnly": 1,
+     "holds": false,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright live": {
+     "patches": 35,
+     "seenFree": 1036,
+     "shown": 34,
+     "hidden": 1,
+     "both": 931,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright live": {
+     "patches": 45,
+     "seenFree": 1060,
+     "shown": 44,
+     "hidden": 1,
+     "both": 946,
+     "heldOnly": 0,
+     "holds": false,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    }
+   },
+   "hidden": 9,
+   "patches": 285,
+   "holds": 2
+  },
+  "row50": {
+   "cases": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 680,
+     "shown": 31,
+     "hidden": 0,
+     "both": 610,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide tell": {
+     "patches": 33,
+     "seenFree": 704,
+     "shown": 33,
+     "hidden": 0,
+     "both": 644,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 30,
+     "seenFree": 992,
+     "shown": 30,
+     "hidden": 0,
+     "both": 898,
+     "heldOnly": 1,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 41,
+     "seenFree": 1017,
+     "shown": 41,
+     "hidden": 0,
+     "both": 923,
+     "heldOnly": 1,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA5 wide live": {
+     "patches": 33,
+     "seenFree": 713,
+     "shown": 33,
+     "hidden": 0,
+     "both": 647,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide live": {
+     "patches": 37,
+     "seenFree": 731,
+     "shown": 37,
+     "hidden": 0,
+     "both": 675,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright live": {
+     "patches": 35,
+     "seenFree": 1036,
+     "shown": 35,
+     "hidden": 0,
+     "both": 947,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright live": {
+     "patches": 45,
+     "seenFree": 1060,
+     "shown": 45,
+     "hidden": 0,
+     "both": 979,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    }
+   },
+   "hidden": 0,
+   "patches": 285,
+   "holds": 8
+  },
+  "row25": {
+   "cases": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 680,
+     "shown": 31,
+     "hidden": 0,
+     "both": 621,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide tell": {
+     "patches": 33,
+     "seenFree": 704,
+     "shown": 33,
+     "hidden": 0,
+     "both": 652,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 30,
+     "seenFree": 992,
+     "shown": 30,
+     "hidden": 0,
+     "both": 912,
+     "heldOnly": 1,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 41,
+     "seenFree": 1017,
+     "shown": 41,
+     "hidden": 0,
+     "both": 936,
+     "heldOnly": 1,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA5 wide live": {
+     "patches": 33,
+     "seenFree": 713,
+     "shown": 33,
+     "hidden": 0,
+     "both": 654,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide live": {
+     "patches": 37,
+     "seenFree": 731,
+     "shown": 37,
+     "hidden": 0,
+     "both": 685,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright live": {
+     "patches": 35,
+     "seenFree": 1036,
+     "shown": 35,
+     "hidden": 0,
+     "both": 961,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright live": {
+     "patches": 45,
+     "seenFree": 1060,
+     "shown": 45,
+     "hidden": 0,
+     "both": 992,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    }
+   },
+   "hidden": 0,
+   "patches": 285,
+   "holds": 8
+  },
+  "wash": {
+   "cases": {
+    "LA5 wide tell": {
+     "patches": 31,
+     "seenFree": 680,
+     "shown": 31,
+     "hidden": 0,
+     "both": 649,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide tell": {
+     "patches": 33,
+     "seenFree": 704,
+     "shown": 33,
+     "hidden": 0,
+     "both": 669,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright tell": {
+     "patches": 30,
+     "seenFree": 992,
+     "shown": 30,
+     "hidden": 0,
+     "both": 943,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright tell": {
+     "patches": 41,
+     "seenFree": 1017,
+     "shown": 41,
+     "hidden": 0,
+     "both": 958,
+     "heldOnly": 1,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA5 wide live": {
+     "patches": 33,
+     "seenFree": 713,
+     "shown": 33,
+     "hidden": 0,
+     "both": 678,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA2 wide live": {
+     "patches": 37,
+     "seenFree": 731,
+     "shown": 37,
+     "hidden": 0,
+     "both": 698,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 12823,
+     "gaveWay": 0,
+     "bodies": 300
+    },
+    "LA5 phoneUpright live": {
+     "patches": 35,
+     "seenFree": 1036,
+     "shown": 35,
+     "hidden": 0,
+     "both": 991,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    },
+    "LA2 phoneUpright live": {
+     "patches": 45,
+     "seenFree": 1060,
+     "shown": 45,
+     "hidden": 0,
+     "both": 1007,
+     "heldOnly": 0,
+     "holds": true,
+     "markPx": 18634,
+     "gaveWay": 0,
+     "bodies": 150
+    }
+   },
+   "hidden": 0,
+   "patches": 285,
+   "holds": 8
+  }
+ },
+ "a": {
+  "box": {
+   "LA5 wide tell": 0,
+   "LA2 wide tell": -3,
+   "LA5 phoneUpright tell": 0,
+   "LA2 phoneUpright tell": -2,
+   "LA5 wide live": -1,
+   "LA2 wide live": -1,
+   "LA5 phoneUpright live": -1,
+   "LA2 phoneUpright live": -1
+  },
+  "places": {
+   "LA5 wide tell": 0,
+   "LA2 wide tell": -3,
+   "LA5 phoneUpright tell": 0,
+   "LA2 phoneUpright tell": -2,
+   "LA5 wide live": -1,
+   "LA2 wide live": -1,
+   "LA5 phoneUpright live": -1,
+   "LA2 phoneUpright live": -1
+  }
+ },
+ "rowOnMark": 0.5,
+ "washOnMark": 1.0,
+ "twelve": {
+  "pairs": 40,
+  "pairsLeastPx": 1619,
+  "overMark": [
+   6,
+   6,
+   6,
+   6
+  ],
+  "upL": [
+   1.05
+  ],
+  "pressed": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "clusters": [
+   12,
+   12,
+   12,
+   12
+  ]
+ },
+ "sheet": "Dusk Knight - Ice of a Freeze over a danger mark, no cluster and the wash whole (as built, wash at half, row kept, fallback, every cluster), twelve held Boar Raiders half over a lane in its tell, wide and upright phone, main f66c178e - 4040x1815.jpg"
+}

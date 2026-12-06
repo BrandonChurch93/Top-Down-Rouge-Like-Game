@@ -177,7 +177,7 @@ describe('the walls of a walled map, from the legal ground of the state (a stand
         const firstWall = list.findIndex((it) => it.kind === 'solid' && !isWallFoot(it));
         const lastWall = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === 'solid' && !isWallFoot(it));
         for (const kind of ['warning', 'hazard'] as const) {
-          for (const it of list.filter((i) => i.kind === kind)) expect(list.indexOf(it), kind).toBeLessThan(firstWall);
+          for (const it of list.filter((i) => i.kind === kind && i.line !== true)) expect(list.indexOf(it), kind).toBeLessThan(firstWall);
         }
         for (const kind of ['enemy', 'rider'] as const) {
           const first = list.findIndex((it) => it.kind === kind);

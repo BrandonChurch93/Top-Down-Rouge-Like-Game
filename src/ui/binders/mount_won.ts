@@ -2,7 +2,7 @@
 // no run is on hand (state is null). The painting, the land behind it and the rules beside the name are the
 // composed moment's own (one moment a mount), so the app shows the moment of the mount won (momentOf) and the
 // binder says its name from the data. See src/ui/bind.ts for a binder's shape.
-import { catalogue } from '../../data/index';
+import { dataTableIds, unlockOf } from '../../data/index';
 import { find, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
@@ -17,15 +17,10 @@ export const screens = ['mount_won'] as const;
 /** What Mount won shows: the mount won, by its id in the Stable's table. */
 export interface MountWonView { mount: string }
 
-const STABLE = catalogue['Stable'];
-/** The mounts in the Stable's order (game-plan/GAME-PLAN-catalogue.md, Stable). */
-export const MOUNTS: readonly string[] = STABLE?.order ?? [];
-const LAND = /\bLA\d+\b/;
-/** The land whose lord gives a mount, by its code, read from the table's "Opened by"; null for the mount of the start. */
-export function landOfMount(mount: string): string | null {
-  const opened = (STABLE?.items[mount]?.['Opened by'] as { raw?: string } | undefined)?.raw;
-  return opened === undefined ? null : LAND.exec(opened)?.[0] ?? null;
-}
+/** The mounts in the Stable's order (the mounts' table of the data; game-plan/GAME-PLAN-catalogue.md, Stable). */
+export const MOUNTS: readonly string[] = dataTableIds('mounts');
+/** The land whose lord gives a mount, by its code, as the data tells it (`unlockOf(id).land`, work/OWED.md O78); null for the mount of the start. */
+export const landOfMount = (mount: string): string | null => (MOUNTS.includes(mount) ? unlockOf(mount).land : null);
 /** The mounts a lord gives, in the order of their lands. */
 export const WON: readonly string[] = MOUNTS.filter((m) => landOfMount(m) !== null);
 

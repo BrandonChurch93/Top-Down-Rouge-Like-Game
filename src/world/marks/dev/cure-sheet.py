@@ -62,13 +62,15 @@ import sys
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 from differ import refuse_equal
 
 GROUND = (38, 38, 42)
 GUTTER = 12
 MOST = 3_000_000
+# The height of a band of words (a column's names on top, a row's name above it), in px: the sheet's own.
+WORDS = 22
 # Two colours are one where every channel lies this near: an edge pixel that the line shares with what lies
 # beside it is not counted.
 WITHIN = 24
@@ -164,13 +166,36 @@ def widths(thin_dir, land, window, pale, dark):
     return d, p, f"{land}-{window}-live-none.png, row {cy}, from x {first}"
 
 
-def lay_sheet(rows, out):
-    """`rows`: each a list of pictures laid left to right; rows stand one under another."""
+def font(size):
+    for path in ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/dejavu/DejaVuSans.ttf"):
+        if os.path.exists(path):
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
+
+
+def lay_sheet(rows, out, columns=None, names=None):
+    """`rows`: each a list of pictures laid left to right; rows stand one under another.
+    `columns`: the columns' names, laid in a band on top, each over its column (the lead's word of Dec 4,
+    2026, 6:52 PM MT: "when you make it again, lay the three column names and the four row names on it").
+    `names`: a name for each row, or None for a row that has none: laid in a band of its own above the row.
+    No word is laid on a picture."""
+    names = names or [None] * len(rows)
+    band = WORDS if columns else 0
     wide = max(sum(c.shape[1] for c in r) + GUTTER * (len(r) - 1) for r in rows)
-    high = sum(max(c.shape[0] for c in r) for r in rows) + GUTTER * (len(rows) - 1)
+    high = band + sum(max(c.shape[0] for c in r) + (WORDS if n else 0) for r, n in zip(rows, names)) + GUTTER * (len(rows) - 1)
     sheet = Image.new("RGB", (wide, high), GROUND)
-    y = 0
-    for r in rows:
+    draw = ImageDraw.Draw(sheet)
+    f = font(WORDS - 7)
+    if columns:
+        x = 0
+        for c, words in zip(rows[0], columns):
+            draw.text((x + 4, 3), words, font=f, fill=(255, 255, 255))
+            x += c.shape[1] + GUTTER
+    y = band
+    for r, n in zip(rows, names):
+        if n:
+            draw.text((4, y + 3), n, font=f, fill=(255, 214, 120))
+            y += WORDS
         x = 0
         for c in r:
             sheet.paste(Image.fromarray(c), (x, y))
@@ -344,6 +369,8 @@ def main(argv):
             rows.append(padded)
     elif kind == "bar":
         rows = bar_rows(directory, arg("--land", argv, "LA1"), window)
+        lay_sheet(rows, out, ("as built", "the pale line"), ["the line under a health mark, at 100 percent (dev page's stand-in)", f"the health mark at {BAR_BIG * 100} percent"])
+        return
     else:
         land = arg("--land", argv, "LA1")
         facts = json.load(open(os.path.join(directory, "FACTS.json")))["stills"]

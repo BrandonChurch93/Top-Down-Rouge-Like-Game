@@ -1,0 +1,8 @@
+{
+ "part": "body-la1-battering-rammer",
+ "topL": 1.1527,
+ "at": "body-la1-battering-rammer/edge-idle-1 idle tick 15",
+ "posesL": 1.1527,
+ "framesL": 1.1443,
+ "made": "BODIES_WRITE=1 npx vitest run tests/world/bodies/top.test.ts, from public/assets/la1/pack.json (npm run art) and the painter's poses; never typed by hand"
+}

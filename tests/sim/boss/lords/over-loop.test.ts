@@ -36,7 +36,8 @@
 // land shows a lock, or say after how many rides none came"). The ride above comes to such a lock on lands 1
 // and 2 alone. On lands 3 to 8 a list of other riders is ridden in its order (RIDERS, below) until a ride
 // shows such a lock; the rule is then held at every such lock of that ride, clause for clause as above. Where
-// the whole list shows none, the count of rides is printed with the nearest it came. Which land shows a lock,
+// the whole list shows none, the count of rides is printed with the nearest it came. The last of the list is
+// the one rider who times his hit to the next tell ('timed', below). Which land shows a lock,
 // and on which ride, is a measure, printed, and not held: a card moved by its owner moves it.
 // PICK (the order names "seeds and riders"; the seed is no part of a lord's ride as these are ridden: the
 // rider of union-ride.ts takes his way from the test on every tick): the rides differ by their rider alone.
@@ -100,7 +101,7 @@ interface Lock {
 }
 
 /** How a rider is steered outside a tell he answers: the place he rides at on a tick. */
-type Thumb = 'at' | 'seek' | 'late' | 'wall';
+type Thumb = 'at' | 'seek' | 'late' | 'wall' | 'timed';
 
 /**
  * A rider of a ride from the lord's lock: steered by `first` to the ride's tick `from`, by `then` after it;
@@ -111,9 +112,11 @@ interface Rider {
   then: Thumb;
   from: number;
   gate: number;
+  /** Of a 'timed' rider: the ticks before the end of the lord's step in which he seeks his hit. */
+  window?: number;
 }
 
-const nameOf = (x: Rider): string => `${x.from > 0 ? `'${x.first}' to tick ${x.from}, then ` : ''}'${x.then}', a gate every ${x.gate}`;
+const nameOf = (x: Rider): string => `${x.from > 0 ? `'${x.first}' to tick ${x.from}, then ` : ''}'${x.then}'${x.window === undefined ? '' : ` in the last ${x.window} ticks of a step`}, a gate every ${x.gate}`;
 
 /** The rider of shove.test.ts's 'ridden in, hurt': at the lord's middle on every tick. */
 const AT: Rider = { first: 'at', then: 'at', from: 0, gate: GATE_EVERY };
@@ -125,7 +128,7 @@ const AT: Rider = { first: 'at', then: 'at', from: 0, gate: GATE_EVERY };
 const SEEK = { rings: 12, places: 24, rimShare: 0.9 };
 
 /**
- * The place a rider rides at on a tick of the ride (no thumb reads a tell: a rider of these rides to be hit).
+ * The place a rider rides at on a tick of the ride (a rider of these rides to be hit; he answers no tell).
  *  - 'at': the lord's middle (the rider of LORD 35).
  *  - 'seek': the lord's middle while he is in the grace of a hit, while no mark of the lord's is live, and
  *    while he stands in one; else the place in a live mark of the lord's, of those looked at round the lord,
@@ -133,8 +136,14 @@ const SEEK = { rings: 12, places: 24, rimShare: 0.9 };
  *    grace of a hit: the shove puts him out. So he seeks the hit near the body.)
  *  - 'late': as 'seek', and at the lord's middle while the lord's step is a tell or a strike.
  *  - 'wall': as 'seek', the lord's middle taken as the place under his rim on the side of the ring's wall.
+ *  - 'timed': he takes his hit shortly before a tell. Outside a grace he keeps off every mark of the lord's
+ *    and of his helpers that can hurt, warned or live, at the nearest such place by the lord's rim; in the
+ *    rider's `window`, the last ticks of a step of the lord's that is no tell, strike or break, he rides into a
+ *    live one as 'seek' does. (The lord's step and its end are read from his own record, LordOwn: a rider of a
+ *    test, who knows the fight.)
  */
-function placeFor(thumb: Thumb, r: LordRide, b: { id: number; pos: Vec; radius: number }): Vec {
+function placeFor(thumb: Thumb, r: LordRide, b: { id: number; pos: Vec; radius: number }, window = 0): Vec | 'still' {
+  if (thumb === 'timed') return timedFor(r, b, window);
   let mid: Vec = { x: b.pos.x, y: b.pos.y };
   const ring = r.state.boss!.ring;
   if (thumb === 'wall' && ring) {
@@ -146,6 +155,11 @@ function placeFor(thumb: Thumb, r: LordRide, b: { id: number; pos: Vec; radius: 
   const live = r.state.hazards.filter((h) => h.ownerId === b.id && h.phase === 'live' && h.effect === undefined);
   const me = r.state.rider.pos;
   if (live.length === 0 || live.some((h) => inside(h.shape, me))) return mid;
+  return nearestIn(live, me, b) ?? mid;
+}
+
+/** The nearest place in a live one of the marks, of those looked at on the rings round the lord's middle: the shortest way from the knight to it and from it to the lord's middle. */
+function nearestIn(live: readonly { shape: Parameters<typeof inside>[0] }[], me: Vec, b: { pos: Vec; radius: number }): Vec | null {
   let best: Vec | null = null;
   let least = Infinity;
   for (let ringOf = 1; ringOf <= SEEK.rings; ringOf++) {
@@ -161,7 +175,45 @@ function placeFor(thumb: Thumb, r: LordRide, b: { id: number; pos: Vec; radius: 
       }
     }
   }
-  return best ?? mid;
+  return best;
+}
+
+/** The 'timed' thumb (placeFor). */
+function timedFor(r: LordRide, b: { id: number; pos: Vec; radius: number }, window: number): Vec | 'still' {
+  const mid: Vec = { x: b.pos.x, y: b.pos.y };
+  if (phasing(r.state)) return mid;
+  const o = r.own();
+  const me = r.state.rider.pos;
+  const theirs = new Set<number>([b.id, ...o.helpers.map((h) => h.id)]);
+  const marks = r.state.hazards.filter((h) => theirs.has(h.ownerId) && h.phase !== 'spent' && h.effect === undefined && h.mark?.preview !== true);
+  const waits = o.step !== 'tell' && o.step !== 'strike' && o.step !== 'break' && o.step !== 'warning';
+  if (waits && o.until - r.state.clock.tick <= window) {
+    const live = marks.filter((h) => h.phase === 'live');
+    if (live.some((h) => inside(h.shape, me))) return mid;
+    const into = nearestIn(live, me, b);
+    if (into) return into;
+  }
+  // Off every mark, by the rim: the rings out from his rim, half a knight apart; the first ring that holds a clear place, its nearest.
+  const ring = r.state.boss!.ring!;
+  const reach = riderR * 2;
+  for (let n = 0; n < SEEK.rings; n++) {
+    const rad = b.radius + riderR * (1 + SEEK.rimShare / SEEK.rings) + n * riderR;
+    let best: Vec | null = null;
+    let least = Infinity;
+    for (let i = 0; i < SEEK.places; i++) {
+      // His own bearing from the lord first, then round.
+      const a = Math.atan2(me.y - b.pos.y, me.x - b.pos.x) + (Math.PI * 2 * i) / SEEK.places;
+      const p = { x: b.pos.x + Math.cos(a) * rad, y: b.pos.y + Math.sin(a) * rad };
+      if (away(p, ring) > ring.r - reach || !clearOf(marks, p, reach)) continue;
+      const d = away(p, me);
+      if (d < least) {
+        least = d;
+        best = p;
+      }
+    }
+    if (best) return least <= EDGE ? 'still' : best;
+  }
+  return mid;
 }
 
 /**
@@ -177,7 +229,7 @@ function riddenIn(land: number, upTo: number, seen: (r: LordRide, tick: number) 
   for (let t = 0; t < upTo; t++) {
     const b = r.state.enemies.find((e) => e.id === lordId && !e.gone);
     if (!b || r.state.boss === null) break;
-    r.step(placeFor(t < rider.from ? rider.first : rider.then, r, b));
+    r.step(placeFor(t < rider.from ? rider.first : rider.then, r, b, rider.window));
     if (r.state.boss === null) break;
     each?.(r, t);
     const step = r.own().step;
@@ -384,15 +436,24 @@ describe('addendum 008, rule 6, in the real loop: from every lock that passed th
 const GATES = [GATE_EVERY, 1_000, 4_000];
 const CHANGE_EVERY = 1_000;
 const SEEKERS: readonly Thumb[] = ['seek', 'late', 'wall'];
+/**
+ * The window of the one 'timed' rider, in ticks (the lead's ruling of Dec 4, 2026, 10:11 PM MT: "ONE timed
+ * rider (his hit timed to the next tell) on lands 3, 5 and 6 ... if no lock shows, O1289 closes for Phase 2
+ * with the count of rides and the word UNKNOWN whether such a lock can be reached there, and no further
+ * riders"). The tests' own.
+ */
+const WINDOW = 15;
 
 /**
  * The other riders, in the order they are ridden: each seeker from the lock at each gate, then each seeker
- * after the rider of LORD 35 ('at') to a tick of the ride, a change every CHANGE_EVERY ticks.
+ * after the rider of LORD 35 ('at') to a tick of the ride, a change every CHANGE_EVERY ticks, then the one
+ * 'timed' rider, the last.
  */
 const RIDERS: readonly Rider[] = [
   ...GATES.flatMap((gate) => SEEKERS.map((then): Rider => ({ first: then, then, from: 0, gate }))),
   ...Array.from({ length: Math.ceil(RIDE_TICKS / CHANGE_EVERY) - 1 }, (_, i) => (i + 1) * CHANGE_EVERY)
     .flatMap((from) => SEEKERS.map((then): Rider => ({ first: 'at', then, from, gate: GATE_EVERY }))),
+  { first: 'timed', then: 'timed', from: 0, gate: GATE_EVERY, window: WINDOW },
 ];
 
 /** The lands the rider of LORD 35 comes to no such lock on: read from that ride, not typed. */

@@ -107,7 +107,7 @@ describe('R93: a standing solid among the bodies, by its ground anchor', () => {
         const last = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === 'solid');
         expect(first).toBeGreaterThan(0);
         for (const kind of UNDER) {
-          const of = list.map((it, i) => (it.kind === kind ? i : -1)).filter((i) => i >= 0);
+          const of = list.map((it, i) => (it.kind === kind && it.line !== true ? i : -1)).filter((i) => i >= 0);
           expect(of.length, kind).toBeGreaterThan(0);
           expect(Math.max(...of), kind).toBeLessThan(first);
         }

@@ -114,6 +114,7 @@ Same bytes on every run: no clock, no random number, a fixed order (by size, the
 | `sources{}` | every file the pack read (manifests and pictures) with its sha256 |
 | `originals{}` | the mark: every original a frame was made from, by its path in the repo, with its sha256. From a sheet's frames to their `from` to this line, each shipped file is traced to its marked original. |
 | `memoryBytes` | the sheets once loaded, 4 bytes a pixel: a line for the ledger of picture memory (game-plan/STORES.md l.175) |
+| `sheets[].group`, `groups{}` | THE GROUPS (below): a sheet's group by name, absent on a sheet of the pack's base; and by the group's name its `parts`, its `sheets` (their places in `sheets[]`) and its `memoryBytes`. `memoryBytes` of the pack is still the whole: the base and every group. Absent on a pack with no group (the shared pack). |
 
 ## In the game
 
@@ -137,6 +138,32 @@ What a painter owes (ruling 7 as corrected at 1:18 AM MT): the body, its shadow,
 
 The pack reads `assets-src/` and writes only under `public/assets/` (or `--out`). It never writes in a part's folder and never saves the tool's file again: it reads only the files a manifest names, and a packed sheet is a new file.
 
+## The groups: a level loads its own bodies
+
+The lead's rulings of Dec 5, 2026, 2:05 and 3:51 AM MT: "a part's group on sheets of its own, ONE pack.json a land, a level loading its own groups, the same level again loading nothing and the slowing re-ask", and the fetch ahead. Why: a land with every body painted is over the plan's 300 MB as one pack (FORECAST in work/reports/sheets_builder.md), and a level shows a share of its land's bodies.
+
+| What | How | Where |
+| --- | --- | --- |
+| A group | a part all of whose looks are bodies of the field (the kind `enemy`; a look held back counts) is a group of its own, by the part's name. Every other part (the floor, the walls, the props) is the pack's base. The shared pack has no group. PICK: every body a group of its own. | `groupOf` of `pipeline/art/pack.mjs` |
+| The lay | the base is laid first, as before; then each group on sheets of its own, the groups by name. No frame of a group shares a sheet with the base or with another group. A painter's line still says `pack: 'la1'`; a frame's name does not change. | `buildAll` |
+| What a level shows | read from the made data: the roster's regulars first met on that level or an earlier one; the body of each elite slot of the level, a named one in every form and a regular one as `elite`; the level's fights by their card, and the lord where a fight is his. | `needsOf`, `groupsOf` of `src/world/sheets/levels.ts` |
+| A body's form | the list names a body by three words: the look, the form, and the picture of its Bestiary entry (`Need` of `levels.ts`; the picture is the one the scene hands a painter, `picture` of src/contracts/world.ts). A regular's TOUGHER FORM (the lead's line of Dec 5, 2026, 4:20 AM MT; game-plan/GAME-PLAN-systems.md l.453) is the form `regular` in the picture 2, on a level from the setting `tier2_from_level` on. Its painter makes it a part of its own, so a group of its own, whose look in `part.json` says `"picture": 2`; the pack carries the word. From that level on the level loads the tougher form's group and not the plain one's; where none is painted it loads the plain one's, which the painter draws. None is painted today. | `needsOf`, `pictured`; `picture` of a row of `looks` |
+| A line's group | the row of the pack's `looks` with the line's kind, look and form names the part, the part its group; a form the pack names no row for (`event`, `helper`) wears the look's `regular` row. | `groupOfLine` of `src/world/sheets/pack.ts` |
+| The load | `enter('LA1.1')` of the door loads the base and that level's groups together. A sheet of the base that does not come fails the land, as before. `enter('LA1')`, the land's code alone, loads the land whole (a dev page, a measure). | `loadPack(pack, base, mipmaps, pick)` of `src/world/sheets/load.ts`; `enter(pack, base, mipmaps, level)` |
+| The same level again | asks for no file and makes no texture: what stands is what the level names. A land that stands and is entered for another level keeps what both show, lets go what the new one does not, loads what it adds. | `bring` of `src/world/index.ts` |
+| A frame of a group that does not stand | is not known: `frame(name)` and `frameInfo(name)` answer null, its lines are out of the register, the scene lays its stand-in. | `hold(json, groups)`, `holdGroup`, `dropGroup` |
+| A body the list did not name | (a rule that births a body of no roster row, slot or fight of that level) is asked for at its first sight: the first `lookFor` that finds its line waiting loads its group. The stand-in shows until the sheet is decoded. Each such asking is kept in `askedLate()`. A KNOWN GAP: that sheet goes to the card in the picture that first draws it, not before the land's first step. | `sight` |
+| A group that does not come | is no failed land: `enter` answers true, `missing(level)` is empty, `faults()` names it (`la1/<group>: why`), its bodies are stand-ins. It is asked again on a slowing clock: after `ASK_AGAIN_AFTER` askings of `lookFor` that found its line waiting, then after twice as many each time it fails again. src/ holds no clock, so the clock is the sight of the body. Never every picture. | `ask`, `ASK_AGAIN_AFTER` |
+| The level ahead | `door.ahead(level)`, called by the app once when `level` is entered: the files of the groups the next level of the same land adds are asked of the net and dropped, so the browser's own store holds them. Nothing is decoded and no texture is made; the decode stays at that level's `enter`. Nothing after a land's last level. STATED, not measured on a host: whether the later load is served from that store is the host's cache headers'. | `fetchAhead` of `load.ts` |
+
+What each level loads is kept in `pipeline/art/LEVELS.tsv` (a row a level: the bytes by the ledger's own count, the base, the groups, the land whole, the groups' names), made by `node pipeline/art/dev/levels.mjs --write` after `npm run art`; tests/world/sheets/groups.test.ts holds the file to the packs on disk and the made data. The game reads none of it: it is for the ledger and the played check.
+
+T48's PACKING (Dec 5, 2026, written 10:23 AM MT; the lead's rulings of 9:17, 9:54, 10:04 and 10:21 AM MT). Land 1 takes six parts more: Castellan Vane (186 frames, 3 sheets, 36,503,552 B once loaded) with his pike wall (7 frames of the kind `solid`, so in the base, which grows by 65,536 B), the regular Battering Rammer without his 27 flash frames (54 frames, 2,539,520 B), the Brigand Quarrelmaster (46 frames, 4,947,968 B), the elite Ogre-Knight (171 frames, 10,518,528 B), the elite Brigand Crossbowman (62 frames, 5,111,808 B) and the Siege Sapper (34 frames, 724,992 B): 1,833 frames on 24 sheets, 31,015,192 B in files, 173,522,064 B whole. The heaviest level is LA1.10, Vane's own, with 135,543,952 B. The ledger counts a land by its heaviest level (the prober's row, `src/app/doorways/level-table.mjs`, from `LEVELS.tsv`): its peak is 280.6 MB of 300 and the iPad's played row 246.3 MB of 290 (MEASURED by `node src/app/doorways/picture-memory.mjs`; by the land whole the same pack would stand over the line). The Powder-Badger and the Fox Plunder-Rider are passed by (`held.json`, `passed`); each is packed on the lead's word, with a scratch pack's figures first. If the played check fails on a union, the lead's order of leaving is the Quarrelmaster first, then the Rammer.
+
+NOT DONE: a painter's line is named by kind, look and form, with no picture, so the door finds ONE group for a line (`groupOfLine`: the first row of that look and form). When the first tougher form is painted its painter's line needs the picture in its name, or the two groups of one look stand and fall together: the bodies' builder's word.
+
+NOT DONE: the app leaves a level before it enters the next (`WorldBoot.begin` of src/app/world.ts), so between two levels of one land the base and the shared groups are decoded again, as before the groups; `bring` keeps them where the app enters the next level without leaving.
+
 ## The device's largest picture
 
 The plan cuts a sheet to 4096 px a side at most and names WebGL 2 as the base (game-plan/STORES.md l.175, l.174). STATED: WebGL 2 itself promises 2048 px and no more ([OpenGL ES 3.0](https://registry.khronos.org/OpenGL/specs/es/3.0/es_spec_3.0.pdf), the least MAX_TEXTURE_SIZE); the survey of devices names none under 4096 today ([Web3D Survey](https://web3dsurvey.com/webgl2/parameters/MAX_TEXTURE_SIZE)). A texture over a device's side is not drawn, or is drawn black, and says nothing. So the loader asks the device (the lead's ruling of Dec 3, 2026, 5:52 AM MT, on WORLD 4's pick 1):
@@ -150,6 +177,34 @@ MEASURED (`node src/world/sheets/dev/side.mjs --box 743,77,983,347`, facts in `p
 
 What it does not do: it does not cut a land's sheets smaller for such a device (one set of sheets, work/SAMPLE-MAP.md l.216), and it shows the player no word; `faults()` is the app's to read.
 
+## The lay
+
+RULED (the lead, Dec 4, 2026, 2:32 PM MT; kit/addenda/028): a sheet is 2048 px a side at most in EVERY pack, the shared one and the lands' alike, and a body's layers lie on ONE sheet, a kind's keys together. `MAX_SIDE` of `pipeline/art/pack.mjs` is the data's `shipped_picture_side_max_px`, read by name from `src/data/settings.json`; `PLAN_SIDE` is the plan's ceiling `sprite_sheet_side_max_px` (game-plan/STORES.md l.175), read by name too. The packer types neither (`tests/world/sheets/lay.test.ts`, red first on the two typed lines).
+
+How the frames are laid (`together` of `pipeline/art/lib/image.mjs`, `setOf` and `LAYERS` of `pack.mjs`):
+
+- A SET is a key and its layers: `<part>/<key>` with `<part>/edge-<key>`, `flash-`, `rim-`, `head-` and `nohead-` where such frames stand. A name is taken for a layer only where what is left of it is a frame of the same part.
+- A set is never cut: when a sheet is full, the next set goes to the next sheet with every frame of it.
+- A KIND is a part (the text before the `/`). A kind's sets follow each other, so its sheets are a row and no sheet begins a kind before the kind before it is ended.
+- Inside a sheet every frame is placed in a free rectangle, the lowest first and then the leftmost, the tallest frames first (`fill`): tighter than shelves where the frames of one sheet are of many heights.
+- A tile that joins itself (`repeat`) keeps a sheet of its own, as before.
+- TOLD BY ITS SIZE: no sheet takes the size of a sheet of a pack made before it (`told` of `pack.mjs`). The played check (`tests/doorways/picture-memory-check.mjs`, `land-held.mjs`) tells a land's sheets on the card by the sizes that are theirs and no other picture's; where two packs would lay a sheet of one size, the later one is made a clear row taller until its size is free. Two sheets of ONE pack may share a size. A sheet at the full side and a tile of its own cannot be made taller: such a pair is printed as a warning and the check is the one to be cured. MEASURED Dec 4, 2026, 8:50 PM MT: `la1-2` and `la4-0` were both 2048x2040 and the check was red in each window (8 of land 1's 9 sheets told); `la4-0` is now 2048x2041 (8,192 B more loaded, 4 B more in files) and `lay.test.ts` holds it (red first, 1 of 7).
+
+`tests/world/sheets/lay.test.ts` holds it on the packed files (7 tests, red first each): the packer at the data's named side, under WebGL 2's promise and under the plan's ceiling; no sheet of the game's packs over the promise; the layers' names; no frame of any pack with a layer of its key on another sheet; a kind's sheets a row; sets whole.
+
+MEASURED on the join's packs of trial/t43 (24523517, `npm run art`): `common` 255 frames on one sheet of 2048x1788 (3,732,162 B in files, 14,647,296 B loaded; at 4096: one sheet of 4096x1260, 20,643,840 B); `la1` 1,368 frames on 9 sheets (2048x2024, 2048x2048, 2048x2040, 2048x2028, 2048x2024, 2048x2032, 2048x2012, 1024x80 and the floor's repeating base 1094x1094; 20,987,428 B in files, 121,506,960 B loaded; at 4096: 3 sheets, 120,130,704 B); `la4` 309 frames on 3 sheets (2048x2040, 2048x2000, 1024x632; 4,602,982 B in files, 35,684,352 B loaded; at 4096: one sheet, 34,013,184 B). Frames with a layer on another sheet: 0 (the first cut at 2048 by shelves: 32 in `la1`).
+
+### A sheet and the card
+
+A sheet goes to the card the first time a picture is drawn from it, and PixiJS lets the card's copy go again when nothing drew from it for a minute of the machine's clock (`GCSystem`, `gcMaxUnusedTime`). With a land on eight sheets a sheet is first used, or used again, in mid play. Two things hold against it:
+
+- (a) A sheet is never let go while its pack stands. `loadPack` sets `autoGarbageCollect` false on each sheet's source after the load (a picture made from an image answers true whatever `data` asks: `ImageSource` writes it after its options). `release()` lets the sheet go with its pack. `tests/world/sheets/keep.test.ts`, red first.
+- (b) The door names the sheets that stand: `sheets(level)` of `install()`, the shared pack's first. The loader holds no renderer and sends nothing; the one who holds it sends each sheet after `enter(level)` and before the land's first step. `missing(level)` names the packs of a level that are on the door's list and do not stand.
+
+### The cost of the drawing
+
+`node pipeline/art/dev/draws.mjs --replay <stored ride> --from <step> --pictures 100 --blind [--packs <folder>] --label <name>` plays a stored ride on the built page in a window of `config/showcase.json` and reads, a picture: the draw calls and the time. The way to the step is not drawn (`--blind`: a draw call to the window is counted and not handed on) but for its last 120 steps. After each picture the tool waits for the card itself (the context's `finish` and one pixel read back). `--finish-only` is the clock as it was first built: on a software card `finish` returns before the picture is drawn, the page runs ahead of the card, and the wait for the whole queue falls on one later call (`msOwedAfterTheLast` of the record names what the card still owed). Every upload, every picture let go and every program made is logged with its step (`toTheCard`); every picture of the way and of the measure over 50 ms is named with the calls that held it. `--packs` answers `common` and `la1` from another folder, so that two lays are measured under one build. Records in `out/work/draws/` (not committed).
+
 ## The check
 
 `npm run art -- --check` exits 0 only when all of these hold. It reads; it encodes nothing.
@@ -159,7 +214,7 @@ What it does not do: it does not cut a land's sheets smaller for such a device (
 3. Every source's sha256 in `pack.json` is the source's sha256 now, and `pack.json` names no source that no manifest names.
 4. Every original a manifest names stands in `pack.json` with its sha256 of now (an original that has changed is named: it is never changed), and `pack.json` names no other.
 5. Every packed file is the one `pack.json` names (sha256), with the size it says.
-6. No sheet is over 4096 a side.
+6. No sheet is over the packer's side (`MAX_SIDE`, the data's `shipped_picture_side_max_px`: 2048 px).
 7. No file is of the limit of `config/showcase.json` `repo.maxFileMb` (50 MB) or more.
 8. No file lies in a pack's folder that `pack.json` does not name, and no pack is left that no part goes to.
 
@@ -318,6 +373,8 @@ MEASURED on WORLD 15 (`npm run art`; `node pipeline/art/items.mjs --report`):
 | long side | at most 432 px: 41 scaled down, 13 as cut (their source is smaller) |
 | the time of `npm run art` | 86 s with them (17 s are theirs) |
 
+THE TWO PICK-UP PICTURES (OWED O1456, Dec 5, 2026; the screens' ask of 8:50 AM MT, built on the sheets builder's own pick, the lead not yet having ruled): `pickup_heal` (283 by 375, as cut, 41,798 bytes) and `pickup_gold` (432 by 293, scaled down from 434 by 294, 47,642 bytes), cut as the 54 are from sheets PA4 and PA3 of round 3 by the planning's index's own boxes; 61 places of `src/ui/layouts/level_up` name them. MEASURED on trial/t47 dea696f3 (`npm run art`; `node src/app/doorways/picture-memory.mjs`): 56 files, 3,476,308 bytes (89,440 more); picture memory if all 56 are held at once 36,341,620 bytes (930,804 more); 33 originals; the four packs are byte for byte as they were; the ledger's peak 259.2 MB of 300 MB (258.1 before); the iPad's played peak as the record has it, 223.9 MB of 290 MB (the record was made before the two and no screen binds them yet: what a ride holds with them is UNKNOWN until the played check is run on the binding). THE FIRST LOAD is not changed by them: no code asks for a file of `public/assets/items/` at the first load. The table below is as it was measured on WORLD 15, before the two.
+
 The word of cost mailed on Dec 3, 2026, 6:45 PM MT named 35,196,544 bytes: that trial cut each icon to its paint. The files are cut to the planning's box (or are the whole picture) with no trim, so that a layout's box holds an icon as the composed screens do; that is 214,272 bytes more.
 
 What a layout draws (MEASURED over the 10,419 places where a layout of `src/ui/layouts` names an item; `tests/world/sheets/items.test.ts` holds it): the longest side drawn is 351 px on the computer, 430 px on the iPad, 429.7 px on the upright phone, 414 px on the sideways phone; no file that was scaled down is drawn larger than it is. Three files that are as large as their source are drawn above it somewhere: `rune_stones` (315 by 351; 1.20 times), `pyre_nova` (365 by 358; 1.18 times), `fireball` (338 by 356; 1.07 times). The source holds no more pixels.
@@ -327,7 +384,7 @@ What a layout draws (MEASURED over the 10,419 places where a layout of `src/ui/l
 | Pick | Rests on |
 | --- | --- |
 | Sheets are packed a land (`pack`), loaded and released as one | kit/05-ARCHITECTURE.md l.90; game-plan/STORES.md l.175 |
-| At most 4096 a side | game-plan/STORES.md l.175 |
+| At most 2048 px a side in every pack (`shipped_picture_side_max_px`, read by name), under the plan's 4096 (`sprite_sheet_side_max_px`) | kit/addenda/028 l.11; game-plan/STORES.md l.175 |
 | A pack with a sheet over the device's MAX_TEXTURE_SIZE is refused by name before a sheet is fetched; the device is asked on a context of the loader's own | game-plan/STORES.md l.174, l.175; the lead's ruling of Dec 3, 2026, 5:52 AM MT (WORLD 4, pick 1) |
 | Lossless WebP, one set | work/SAMPLE-MAP.md l.216 (D7); the measure above |
 | The pack scales down to the sharpest judged window (98.53 px a L) and never up | the four windows of config/showcase.json; the camera only zooms out (`boss_camera_max_zoom_out`, src/data/settings.json) |

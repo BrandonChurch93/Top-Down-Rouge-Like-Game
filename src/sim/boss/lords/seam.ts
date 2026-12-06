@@ -17,9 +17,10 @@
 //   a field that has no such call clears nothing;
 // - the shove's way out of his body (R12: RiderModule.shoveWay?), read guarded in frame.ts.
 //
+// - the stages 'break' and 'dying' (B2): written by `shows` behind the switch
+//   LORD_WRITES_BREAK_AND_DYING_STAGES, on since LORD 36, with its readers named at the switch.
+//
 // WHAT STILL WAITS HERE:
-// - the stages 'break' and 'dying' (B2): behind the switch LORD_WRITES_BREAK_AND_DYING_STAGES, off, with its
-//   reason at the switch;
 // - the shield (the break's, l.38 and l.42, and a card's own, the manager's ruling C.3): the contract has no
 //   field for it. A reader outside tells it from the contract alone: after the lock, the lord's body is not
 //   targetable and the pose is not 'dying'. `lordView(...).shield` says the same (tests: contract3.test.ts);
@@ -116,14 +117,20 @@ export const LORD_ROLE = 'lord';
 
 /**
  * Contract 3 (B2): `BossStage` has 'break' and 'dying' for a lord. The frame writes them behind this switch.
- * OFF TODAY, A QUESTION TO THE LEAD (work/reports/lords_builder.md, "LORD C3"): on the tree of trial t24 the
- * readers outside this folder read `stage === 'fight'` alone for "the fight is on" (src/ui/binders/boss_bar.ts
- * l.24, src/ui/flow.ts l.27 and l.74, src/ui/edge-marker.ts l.19 and l.109, src/scenes/level/model.ts l.267,
- * src/sim/field/index.ts l.597), so with it on the bar and the ring's mark would go for the two seconds of a
- * break and through the death. Off, the stage stays 'fight' through both and a reader tells the break and the
- * dying by `BossFight.pose` ('break', 'dying'), which is written either way.
+ * ON SINCE LORD 36 (the lead's rulings of Dec 4, 2026: O1182, "the switch is not put on by the lords alone",
+ * and the two readers' shas named at 10:11 PM and 10:14 PM MT). It was off while the readers outside this
+ * folder read `stage === 'fight'` alone for "the fight is on": with it on, the bar and the ring's mark would
+ * have gone for the length of a break and through the death. The readers that now read the three stages of a
+ * fight that is on, each with its own test that names this switch:
+ *  - the field and the rider (8b81c94a: tests/sim/field/receipt-stages.test.ts);
+ *  - the scene (78a66a82: `drawnStage`, src/scenes/level/kinds.ts; tests/scenes/level/lord-stages.test.ts);
+ *  - the screens (src/ui/flow.ts; tests/ui/bar-kinds.test.ts).
+ * On: the stage is 'break' from the tick of the hit that reaches a gate to the tick the next phase's first
+ * tell begins, 'dying' from the killing hit to the tick the ring breaks ('dead'), and 'fight' otherwise after
+ * the lock; `BossFight.pose` ('break', 'dying') says the same, as it did with the switch off. Off, the stage
+ * stays 'fight' through both. Tests: tests/sim/boss/lords/contract3.test.ts ("the stage says 'break' ...").
  */
-export const LORD_WRITES_BREAK_AND_DYING_STAGES: boolean = false;
+export const LORD_WRITES_BREAK_AND_DYING_STAGES: boolean = true;
 
 /**
  * Contract 3 (B11): "the role's pose, a named word for the scene, so that it need not read `own` ... a lord's

@@ -1,0 +1,689 @@
+{
+ "note": "MADE BY assets-src/rider/hit-flashing.py. The three values of the setting Flashing on the stills of the game's page, the cut and the steps of hit-main-record.json. `equalToOn`: the still's box is the box of Flashing on at the same step, pixel for pixel. `shapeMean`: the mean of the three channels over the pixels that are near-white on the still of Flashing on at the same step, on the ticks of the flash. The other readings are hit-main.py's.",
+ "main": "f66c178e",
+ "tree": "The tree: main f66c178e alone, checked out as it stands, after npm run art.",
+ "safetyTicks": 30,
+ "flashTicks": 3,
+ "windows": {
+  "wide": {
+   "size": [
+    1920,
+    1080
+   ],
+   "replay": "replays/la1-1-none-seed-0.json",
+   "hit": 4685,
+   "box": [
+    871,
+    446,
+    1081,
+    632
+   ],
+   "states": {
+    "on": [
+     {
+      "step": 4684,
+      "afterHit": -1,
+      "stillSha256": "01ecffe18c69e747f4f9505a738e3195d16efb777a5e907fa80246a59e21e30c",
+      "nearWhitePx": 104,
+      "palePx": 1,
+      "bandRunPx": 1,
+      "equalToOn": true
+     },
+     {
+      "step": 4685,
+      "afterHit": 0,
+      "stillSha256": "52e17300b4dbe8922c7c927cd0b73bf7269dff727c580589bb80c89642996554",
+      "nearWhitePx": 5162,
+      "palePx": 1206,
+      "bandRunPx": 3,
+      "equalToOn": true,
+      "shapeMean": 254.4
+     },
+     {
+      "step": 4686,
+      "afterHit": 1,
+      "stillSha256": "338110c027d5559134419fd3f0610b741faa794524a4ab694c19e83cb8f295cd",
+      "nearWhitePx": 5208,
+      "palePx": 1159,
+      "bandRunPx": 3,
+      "equalToOn": true,
+      "shapeMean": 254.4
+     },
+     {
+      "step": 4687,
+      "afterHit": 2,
+      "stillSha256": "5100bc2ca71190ae3965af4c19d4b9af68dfe11f1f40228bd78cb9c07ef2a1c5",
+      "nearWhitePx": 5215,
+      "palePx": 1080,
+      "bandRunPx": 3,
+      "equalToOn": true,
+      "shapeMean": 254.4
+     },
+     {
+      "step": 4688,
+      "afterHit": 3,
+      "stillSha256": "83bcfda0d1bb0cf0471eec6e6e8dfb674b6c9db9fba89dcae7f31e6822be94b8",
+      "nearWhitePx": 20,
+      "palePx": 1117,
+      "bandRunPx": 3,
+      "equalToOn": true
+     },
+     {
+      "step": 4690,
+      "afterHit": 5,
+      "stillSha256": "1989db2c33c64da9e4f2c52ec4516c4d2c21d3bbfb56eb9517446bdafc872480",
+      "nearWhitePx": 19,
+      "palePx": 860,
+      "bandRunPx": 3,
+      "equalToOn": true
+     },
+     {
+      "step": 4693,
+      "afterHit": 8,
+      "stillSha256": "6ba699489cb6a6818d29fcba4e85da96d8f44d385fd0a578c6b4872e7e013a53",
+      "nearWhitePx": 2336,
+      "palePx": 590,
+      "bandRunPx": 2,
+      "equalToOn": true
+     },
+     {
+      "step": 4700,
+      "afterHit": 15,
+      "stillSha256": "db556aba95501221c52515751b4c8fbdc845f843f9852b016edccdd2a77afd46",
+      "nearWhitePx": 434,
+      "palePx": 203,
+      "bandRunPx": 1,
+      "equalToOn": true
+     },
+     {
+      "step": 4708,
+      "afterHit": 23,
+      "stillSha256": "ab2929449b696cf9dd71e1b2b5c98262817a4fd186e38c813c0ac3e38b571a64",
+      "nearWhitePx": 562,
+      "palePx": 93,
+      "bandRunPx": 1,
+      "equalToOn": true
+     },
+     {
+      "step": 4714,
+      "afterHit": 29,
+      "stillSha256": "9225914d3012174dde45a97c07eace0c3089742156eafc1f612acbe729bd008b",
+      "nearWhitePx": 100,
+      "palePx": 0,
+      "bandRunPx": 1,
+      "equalToOn": true
+     },
+     {
+      "step": 4715,
+      "afterHit": 30,
+      "stillSha256": "283d03878eb8fb4cdba88ec3ca33e778a030eb77015c65a288e82f813f4c4592",
+      "nearWhitePx": 4950,
+      "palePx": 1279,
+      "bandRunPx": 3,
+      "equalToOn": true
+     }
+    ],
+    "reduced": [
+     {
+      "step": 4684,
+      "afterHit": -1,
+      "stillSha256": "01ecffe18c69e747f4f9505a738e3195d16efb777a5e907fa80246a59e21e30c",
+      "nearWhitePx": 104,
+      "palePx": 1,
+      "bandRunPx": 1,
+      "equalToOn": true,
+      "equalToOff": true
+     },
+     {
+      "step": 4685,
+      "afterHit": 0,
+      "stillSha256": "d70f0f290142a10bf4a1a2102046d27fc478be52b28cb1c856e60fa786f2aa00",
+      "nearWhitePx": 51,
+      "palePx": 1205,
+      "bandRunPx": 3,
+      "equalToOn": false,
+      "shapeMean": 156.6,
+      "equalToOff": false
+     },
+     {
+      "step": 4686,
+      "afterHit": 1,
+      "stillSha256": "eef5f34602049835f88f1640694db7cd8b7b9c12cb0bde95369c17e2248627e4",
+      "nearWhitePx": 41,
+      "palePx": 1159,
+      "bandRunPx": 3,
+      "equalToOn": false,
+      "shapeMean": 155.8,
+      "equalToOff": false
+     },
+     {
+      "step": 4687,
+      "afterHit": 2,
+      "stillSha256": "04cf80c74de5ce41b1e6a2e262a2381eacb567238e9290feaf2ec202967cc9eb",
+      "nearWhitePx": 47,
+      "palePx": 1081,
+      "bandRunPx": 3,
+      "equalToOn": false,
+      "shapeMean": 155.8,
+      "equalToOff": false
+     },
+     {
+      "step": 4688,
+      "afterHit": 3,
+      "stillSha256": "83bcfda0d1bb0cf0471eec6e6e8dfb674b6c9db9fba89dcae7f31e6822be94b8",
+      "nearWhitePx": 20,
+      "palePx": 1117,
+      "bandRunPx": 3,
+      "equalToOn": true,
+      "equalToOff": true
+     },
+     {
+      "step": 4690,
+      "afterHit": 5,
+      "stillSha256": "1989db2c33c64da9e4f2c52ec4516c4d2c21d3bbfb56eb9517446bdafc872480",
+      "nearWhitePx": 19,
+      "palePx": 860,
+      "bandRunPx": 3,
+      "equalToOn": true,
+      "equalToOff": true
+     },
+     {
+      "step": 4693,
+      "afterHit": 8,
+      "stillSha256": "e7864beb4956d67aeb53cec1336dcc1d4708d7f962c9b594d6df93ab8ed6d9c4",
+      "nearWhitePx": 562,
+      "palePx": 590,
+      "bandRunPx": 2,
+      "equalToOn": false,
+      "equalToOff": false
+     },
+     {
+      "step": 4700,
+      "afterHit": 15,
+      "stillSha256": "db556aba95501221c52515751b4c8fbdc845f843f9852b016edccdd2a77afd46",
+      "nearWhitePx": 434,
+      "palePx": 203,
+      "bandRunPx": 1,
+      "equalToOn": true,
+      "equalToOff": true
+     },
+     {
+      "step": 4708,
+      "afterHit": 23,
+      "stillSha256": "ab2929449b696cf9dd71e1b2b5c98262817a4fd186e38c813c0ac3e38b571a64",
+      "nearWhitePx": 562,
+      "palePx": 93,
+      "bandRunPx": 1,
+      "equalToOn": true,
+      "equalToOff": true
+     },
+     {
+      "step": 4714,
+      "afterHit": 29,
+      "stillSha256": "9225914d3012174dde45a97c07eace0c3089742156eafc1f612acbe729bd008b",
+      "nearWhitePx": 100,
+      "palePx": 0,
+      "bandRunPx": 1,
+      "equalToOn": true,
+      "equalToOff": true
+     },
+     {
+      "step": 4715,
+      "afterHit": 30,
+      "stillSha256": "967c2d0ba5504d0e2514d428bc24959275e08fdb6a14d1698a21389a2823f279",
+      "nearWhitePx": 84,
+      "palePx": 1280,
+      "bandRunPx": 3,
+      "equalToOn": false,
+      "equalToOff": false
+     }
+    ],
+    "off": [
+     {
+      "step": 4684,
+      "afterHit": -1,
+      "stillSha256": "01ecffe18c69e747f4f9505a738e3195d16efb777a5e907fa80246a59e21e30c",
+      "nearWhitePx": 104,
+      "palePx": 1,
+      "bandRunPx": 1,
+      "equalToOn": true
+     },
+     {
+      "step": 4685,
+      "afterHit": 0,
+      "stillSha256": "6a11585e84a26b72c32d8335d602491401c51b2bec8f47cdb3ecd2f9e2cc3486",
+      "nearWhitePx": 24,
+      "palePx": 1205,
+      "bandRunPx": 3,
+      "equalToOn": false,
+      "shapeMean": 66.3
+     },
+     {
+      "step": 4686,
+      "afterHit": 1,
+      "stillSha256": "baa33765c1b23f79833a0ba26eeaa22a2fa4aac01639ba75732698f0cdd01132",
+      "nearWhitePx": 18,
+      "palePx": 1159,
+      "bandRunPx": 3,
+      "equalToOn": false,
+      "shapeMean": 66.0
+     },
+     {
+      "step": 4687,
+      "afterHit": 2,
+      "stillSha256": "ef95695a497363f554fd3ff945fd9d6a5cfa26146abf0a7c13486d5307b9019b",
+      "nearWhitePx": 21,
+      "palePx": 1080,
+      "bandRunPx": 3,
+      "equalToOn": false,
+      "shapeMean": 66.3
+     },
+     {
+      "step": 4688,
+      "afterHit": 3,
+      "stillSha256": "83bcfda0d1bb0cf0471eec6e6e8dfb674b6c9db9fba89dcae7f31e6822be94b8",
+      "nearWhitePx": 20,
+      "palePx": 1117,
+      "bandRunPx": 3,
+      "equalToOn": true
+     },
+     {
+      "step": 4690,
+      "afterHit": 5,
+      "stillSha256": "1989db2c33c64da9e4f2c52ec4516c4d2c21d3bbfb56eb9517446bdafc872480",
+      "nearWhitePx": 19,
+      "palePx": 860,
+      "bandRunPx": 3,
+      "equalToOn": true
+     },
+     {
+      "step": 4693,
+      "afterHit": 8,
+      "stillSha256": "bc0582ecaaffe8251e0445c31c899a7e68ff374afb1369c89aaa9caaa7c73895",
+      "nearWhitePx": 475,
+      "palePx": 590,
+      "bandRunPx": 2,
+      "equalToOn": false
+     },
+     {
+      "step": 4700,
+      "afterHit": 15,
+      "stillSha256": "db556aba95501221c52515751b4c8fbdc845f843f9852b016edccdd2a77afd46",
+      "nearWhitePx": 434,
+      "palePx": 203,
+      "bandRunPx": 1,
+      "equalToOn": true
+     },
+     {
+      "step": 4708,
+      "afterHit": 23,
+      "stillSha256": "ab2929449b696cf9dd71e1b2b5c98262817a4fd186e38c813c0ac3e38b571a64",
+      "nearWhitePx": 562,
+      "palePx": 93,
+      "bandRunPx": 1,
+      "equalToOn": true
+     },
+     {
+      "step": 4714,
+      "afterHit": 29,
+      "stillSha256": "9225914d3012174dde45a97c07eace0c3089742156eafc1f612acbe729bd008b",
+      "nearWhitePx": 100,
+      "palePx": 0,
+      "bandRunPx": 1,
+      "equalToOn": true
+     },
+     {
+      "step": 4715,
+      "afterHit": 30,
+      "stillSha256": "e93a72e8bd18742189c8f414b8dd11e2c79a697d830549a5bea216f63762c256",
+      "nearWhitePx": 53,
+      "palePx": 1277,
+      "bandRunPx": 3,
+      "equalToOn": false
+     }
+    ]
+   },
+   "sheet": "assets-src/rider/proof/Dusk Knight - Knight at a hit with Flashing on, reduced and off, wide window, the game's own stills on main f66c178e - 1900x3300.jpg"
+  },
+  "phoneUpright": {
+   "size": [
+    1179,
+    2556
+   ],
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "hit": 3893,
+   "box": [
+    505,
+    1026,
+    770,
+    1257
+   ],
+   "states": {
+    "on": [
+     {
+      "step": 3892,
+      "afterHit": -1,
+      "stillSha256": "5516a2cf3093b6ed00c266ed7a098f4200aa829762a5d5a3ea2a8bd3f258e758",
+      "nearWhitePx": 20,
+      "palePx": 1,
+      "bandRunPx": 1,
+      "equalToOn": true
+     },
+     {
+      "step": 3893,
+      "afterHit": 0,
+      "stillSha256": "9b7e9f7073be39d85a518e404fce6bf83669af130e48f6de7055ad38b916b713",
+      "nearWhitePx": 7717,
+      "palePx": 1796,
+      "bandRunPx": 4,
+      "equalToOn": true,
+      "shapeMean": 254.4
+     },
+     {
+      "step": 3894,
+      "afterHit": 1,
+      "stillSha256": "7a6701ac35619fc3fbc5e963a9745aa88976c277fead96ec72c987b945d52828",
+      "nearWhitePx": 7897,
+      "palePx": 1752,
+      "bandRunPx": 4,
+      "equalToOn": true,
+      "shapeMean": 254.4
+     },
+     {
+      "step": 3895,
+      "afterHit": 2,
+      "stillSha256": "ddcff9c1733ece5955ca6e3fcd8e0c77de40073d69392eea74f1a8bdf9a6b5fc",
+      "nearWhitePx": 7842,
+      "palePx": 1713,
+      "bandRunPx": 4,
+      "equalToOn": true,
+      "shapeMean": 254.4
+     },
+     {
+      "step": 3896,
+      "afterHit": 3,
+      "stillSha256": "593993cbbc845027f332a1af1a17a559ba0437478748c96b4c8afdb3db5f2ca5",
+      "nearWhitePx": 195,
+      "palePx": 1571,
+      "bandRunPx": 4,
+      "equalToOn": true
+     },
+     {
+      "step": 3898,
+      "afterHit": 5,
+      "stillSha256": "06ab5b87607d0b77df31c0e5bae6ad963282243c1b17ccf9d780e3aa0f4d0b6d",
+      "nearWhitePx": 82,
+      "palePx": 1162,
+      "bandRunPx": 3,
+      "equalToOn": true
+     },
+     {
+      "step": 3901,
+      "afterHit": 8,
+      "stillSha256": "5a7af05f92a8f74d1995afd373697923f64230eb0b27a3de224cb0dedb24d0dd",
+      "nearWhitePx": 31,
+      "palePx": 905,
+      "bandRunPx": 3,
+      "equalToOn": true
+     },
+     {
+      "step": 3908,
+      "afterHit": 15,
+      "stillSha256": "6155b8c6b0073747a7828431981c2b05f4b861729287eaab41272a5dd0c8a117",
+      "nearWhitePx": 105,
+      "palePx": 349,
+      "bandRunPx": 2,
+      "equalToOn": true
+     },
+     {
+      "step": 3916,
+      "afterHit": 23,
+      "stillSha256": "a5d2e7173ff351ad044b54943375b1c5c0d1ad16e96793eb31f87f4ea792033f",
+      "nearWhitePx": 18,
+      "palePx": 189,
+      "bandRunPx": 2,
+      "equalToOn": true
+     },
+     {
+      "step": 3922,
+      "afterHit": 29,
+      "stillSha256": "e8e99b3550eb01fc58a586deec0d99d5200e4f2b949a5e36179f80a8384c89e8",
+      "nearWhitePx": 697,
+      "palePx": 0,
+      "bandRunPx": 1,
+      "equalToOn": true
+     },
+     {
+      "step": 3923,
+      "afterHit": 30,
+      "stillSha256": "9e33ac5f0ca32a8fdef33ea5c3e3be9d95bbd7e5bcb0f1be95f83874cd7fec03",
+      "nearWhitePx": 519,
+      "palePx": 0,
+      "bandRunPx": 1,
+      "equalToOn": true
+     }
+    ],
+    "reduced": [
+     {
+      "step": 3892,
+      "afterHit": -1,
+      "stillSha256": "5516a2cf3093b6ed00c266ed7a098f4200aa829762a5d5a3ea2a8bd3f258e758",
+      "nearWhitePx": 20,
+      "palePx": 1,
+      "bandRunPx": 1,
+      "equalToOn": true,
+      "equalToOff": true
+     },
+     {
+      "step": 3893,
+      "afterHit": 0,
+      "stillSha256": "0f950e979cf68576c89502e5a2e92f98eb5775fda09d465e9b17a44fd967e555",
+      "nearWhitePx": 62,
+      "palePx": 1798,
+      "bandRunPx": 4,
+      "equalToOn": false,
+      "shapeMean": 154.5,
+      "equalToOff": false
+     },
+     {
+      "step": 3894,
+      "afterHit": 1,
+      "stillSha256": "6026258fe4a2b5a8ad97e03a4d373414052c229a05f669aaf411beb2c5e0805a",
+      "nearWhitePx": 173,
+      "palePx": 1752,
+      "bandRunPx": 4,
+      "equalToOn": false,
+      "shapeMean": 156.3,
+      "equalToOff": false
+     },
+     {
+      "step": 3895,
+      "afterHit": 2,
+      "stillSha256": "0047ca0dfc8a7d1bd1fa7f6662038d2e572cd7bdf386f684af819cab2b3af80d",
+      "nearWhitePx": 168,
+      "palePx": 1713,
+      "bandRunPx": 4,
+      "equalToOn": false,
+      "shapeMean": 156.8,
+      "equalToOff": false
+     },
+     {
+      "step": 3896,
+      "afterHit": 3,
+      "stillSha256": "6e8dc841847e96af437a8c76dd248c931e111035bc4c4b279d67bea90de7b4a9",
+      "nearWhitePx": 112,
+      "palePx": 1571,
+      "bandRunPx": 4,
+      "equalToOn": false,
+      "equalToOff": true
+     },
+     {
+      "step": 3898,
+      "afterHit": 5,
+      "stillSha256": "06ab5b87607d0b77df31c0e5bae6ad963282243c1b17ccf9d780e3aa0f4d0b6d",
+      "nearWhitePx": 82,
+      "palePx": 1162,
+      "bandRunPx": 3,
+      "equalToOn": true,
+      "equalToOff": true
+     },
+     {
+      "step": 3901,
+      "afterHit": 8,
+      "stillSha256": "5a7af05f92a8f74d1995afd373697923f64230eb0b27a3de224cb0dedb24d0dd",
+      "nearWhitePx": 31,
+      "palePx": 905,
+      "bandRunPx": 3,
+      "equalToOn": true,
+      "equalToOff": true
+     },
+     {
+      "step": 3908,
+      "afterHit": 15,
+      "stillSha256": "6155b8c6b0073747a7828431981c2b05f4b861729287eaab41272a5dd0c8a117",
+      "nearWhitePx": 105,
+      "palePx": 349,
+      "bandRunPx": 2,
+      "equalToOn": true,
+      "equalToOff": true
+     },
+     {
+      "step": 3916,
+      "afterHit": 23,
+      "stillSha256": "a5d2e7173ff351ad044b54943375b1c5c0d1ad16e96793eb31f87f4ea792033f",
+      "nearWhitePx": 18,
+      "palePx": 189,
+      "bandRunPx": 2,
+      "equalToOn": true,
+      "equalToOff": true
+     },
+     {
+      "step": 3922,
+      "afterHit": 29,
+      "stillSha256": "8875b4033eff457091170bc6072e4dfc6f591209a1008c704b3d968e5d5d8910",
+      "nearWhitePx": 107,
+      "palePx": 0,
+      "bandRunPx": 1,
+      "equalToOn": false,
+      "equalToOff": false
+     },
+     {
+      "step": 3923,
+      "afterHit": 30,
+      "stillSha256": "6bb6ff1d8e8d0be3fab7c7ef9695381d9ee8cce9fea750df56f9d56b6b2c1659",
+      "nearWhitePx": 112,
+      "palePx": 0,
+      "bandRunPx": 1,
+      "equalToOn": false,
+      "equalToOff": false
+     }
+    ],
+    "off": [
+     {
+      "step": 3892,
+      "afterHit": -1,
+      "stillSha256": "5516a2cf3093b6ed00c266ed7a098f4200aa829762a5d5a3ea2a8bd3f258e758",
+      "nearWhitePx": 20,
+      "palePx": 1,
+      "bandRunPx": 1,
+      "equalToOn": true
+     },
+     {
+      "step": 3893,
+      "afterHit": 0,
+      "stillSha256": "64d7fa4183954d6aeeab6e297298cedd7137160e84378a58f0b2bc4f0cc7cbc3",
+      "nearWhitePx": 22,
+      "palePx": 1797,
+      "bandRunPx": 4,
+      "equalToOn": false,
+      "shapeMean": 64.1
+     },
+     {
+      "step": 3894,
+      "afterHit": 1,
+      "stillSha256": "9d58b70a80f9b9d4afc919be71e8effedf28414e8dbbb7efe8a7fb81f66d4361",
+      "nearWhitePx": 107,
+      "palePx": 1750,
+      "bandRunPx": 4,
+      "equalToOn": false,
+      "shapeMean": 69.7
+     },
+     {
+      "step": 3895,
+      "afterHit": 2,
+      "stillSha256": "1c40ddfe28e4eb0d4c1118696c0bbe8711635012548e186a6b0456cebdc04972",
+      "nearWhitePx": 115,
+      "palePx": 1710,
+      "bandRunPx": 4,
+      "equalToOn": false,
+      "shapeMean": 70.1
+     },
+     {
+      "step": 3896,
+      "afterHit": 3,
+      "stillSha256": "6e8dc841847e96af437a8c76dd248c931e111035bc4c4b279d67bea90de7b4a9",
+      "nearWhitePx": 112,
+      "palePx": 1571,
+      "bandRunPx": 4,
+      "equalToOn": false
+     },
+     {
+      "step": 3898,
+      "afterHit": 5,
+      "stillSha256": "06ab5b87607d0b77df31c0e5bae6ad963282243c1b17ccf9d780e3aa0f4d0b6d",
+      "nearWhitePx": 82,
+      "palePx": 1162,
+      "bandRunPx": 3,
+      "equalToOn": true
+     },
+     {
+      "step": 3901,
+      "afterHit": 8,
+      "stillSha256": "5a7af05f92a8f74d1995afd373697923f64230eb0b27a3de224cb0dedb24d0dd",
+      "nearWhitePx": 31,
+      "palePx": 905,
+      "bandRunPx": 3,
+      "equalToOn": true
+     },
+     {
+      "step": 3908,
+      "afterHit": 15,
+      "stillSha256": "6155b8c6b0073747a7828431981c2b05f4b861729287eaab41272a5dd0c8a117",
+      "nearWhitePx": 105,
+      "palePx": 349,
+      "bandRunPx": 2,
+      "equalToOn": true
+     },
+     {
+      "step": 3916,
+      "afterHit": 23,
+      "stillSha256": "a5d2e7173ff351ad044b54943375b1c5c0d1ad16e96793eb31f87f4ea792033f",
+      "nearWhitePx": 18,
+      "palePx": 189,
+      "bandRunPx": 2,
+      "equalToOn": true
+     },
+     {
+      "step": 3922,
+      "afterHit": 29,
+      "stillSha256": "f4c876a525cd2048fb8d9775e331fcd84906a24cdb16224afb0bc21a84b94bdb",
+      "nearWhitePx": 82,
+      "palePx": 0,
+      "bandRunPx": 1,
+      "equalToOn": false
+     },
+     {
+      "step": 3923,
+      "afterHit": 30,
+      "stillSha256": "acc51fa494b179c077e2f091934bbda2b5c9938cd617c7ffe78c5bc66cc8298f",
+      "nearWhitePx": 80,
+      "palePx": 0,
+      "bandRunPx": 1,
+      "equalToOn": false
+     }
+    ]
+   },
+   "sheet": "assets-src/rider/proof/Dusk Knight - Knight at a hit with Flashing on, reduced and off, upright phone, the game's own stills on main f66c178e - 2231x3815.jpg"
+  }
+ }
+}

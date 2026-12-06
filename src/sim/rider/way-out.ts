@@ -21,6 +21,10 @@
 //    diskAt (the widths), strideAt (the slow); a patch stops no travel.
 //  - a solid to be (a hazard of effect 'solid' in its tell, the Sand Ridges, l.561, l.562; not of the line):
 //    gather (solidToBe), diskAt (the widths), rides and stays (the swept travel, from the tick it stands).
+//  - a barrier alone (l.564, the Sand Ridge's strike, "at least one complete reachable route stays open
+//    through the full 2.00 s solid window", names no danger; OWED O611, the lead's order of Dec 5, 2026,
+//    3:53 AM MT; not of the line): where nothing hurts and nothing is laid but a solid to be is warned, the
+//    same probe is ridden through that solid's whole window: wayOut, "A barrier alone".
 //  - the walls' clip (`Hazard.clip`, the elites' line and the lead's order of Dec 3, 2026, 5:31 PM MT; not of
 //    the line): a hazard that carries it "is no danger to the way out, at a place whose line of no width
 //    from the shape's centre ... is cut by a solid of class 'wall'", read "from the shape's centre to the
@@ -640,6 +644,31 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick): Vec | null {
  * PICK (the same sentence; LR471 (1), point 4, "A gap or pocket that does not count may still be ... ridden
  * and survived. No attack may rest on it"): so a knight who would stand in a tight gap until its two shapes
  * end has no way out by standing. To undo: ask the disk again for every point that stands, at each step.
+ *
+ * A barrier alone (ENEMIES-behaviours.md l.564, the Sand Ridge's strike: "At tell end recheck no rider or
+ * ground body overlaps and at least one complete reachable route stays open through the full 2.00 s solid
+ * window. If either fails, go straight to harmless crumble"; the lead's order of Dec 5, 2026, 3:53 AM MT,
+ * OWED O611: "names no danger, so the route is asked of a knight nothing threatens too ... a ridge that
+ * would pen a knight nothing threatens goes to the harmless crumble"). Where nothing hurts and nothing is
+ * laid, and no solid to be is warned either, there is nothing to get out of and he is where he is. Where a
+ * solid to be is warned, the same two askings are made as before a danger: the standstill answer, with the
+ * solid to be counted for the widths; then the probe, the solid to be a wall to his travel from the tick
+ * it stands, to the latest end among the solids to be. Null is the pen: the asker sends the ridge to the
+ * crumble (src/sim/enemies/ridges.ts, routeOpen; and at a lay, src/sim/enemies/index.ts, followUp).
+ * PICK (l.564 names "one complete reachable route" and not where a route leads): a route is a way to a
+ * place that counts as a way out by l.39, a clear disk `way_out_clear_L` across in reach of his pivot; so a
+ * knight shut in ground that holds such a disk is not penned, and one with no such disk in reach is. To
+ * undo: the first return of wayOut, for no damage whatever the solids to be.
+ * PICK (the same words, "stays open through the full 2.00 s solid window"): the probe ends with the solid's
+ * window, and a place his pivot comes to only when the window is over is no route through it (the bound
+ * of "The end" above, kept). To undo: the latest end among the solids to be, taken a step later.
+ * PICK (the same words name the route that "stays open" and no rule for a knight who had none before the
+ * ridge, walled in by the map alone): the ridge is not asked whether it is the cause; where he has no clear
+ * disk in reach through the window the answer is null, and the ridge crumbles. It errs to the harmless
+ * crumble and never to a pen. To undo: ask a second time with the solids to be left out, and answer null
+ * only where that asking finds a way.
+ * Before a danger nothing moves: with a shape that hurts laid or standing the probe ends with the latest
+ * hit as it did, whatever the solids to be.
  */
 export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | null {
   // While a carry stands (the contract's Rider.carry, OWED O885; game-plan/boss-cards/LA7-gloaming-glade.md
@@ -652,8 +681,9 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
   const g = gather(state, ctx, laid);
   const now = state.clock.tick;
   const spot: Vec = { x: 0, y: 0 };
-  // Nothing is laid and nothing hurts: there is nothing to get out of, and he is where he is.
-  if (g.damage.length === 0) return { place: { x: state.rider.pos.x, y: state.rider.pos.y }, at: now, still: true };
+  // Nothing is laid, nothing hurts and no solid is to be: there is nothing to get out of, and he is where
+  // he is. A solid to be alone is asked of below ("A barrier alone", l.564).
+  if (g.damage.length === 0 && g.ridges.length === 0) return { place: { x: state.rider.pos.x, y: state.rider.pos.y }, at: now, still: true };
   // He lies over a body that blocks (startOf): the probe starts on its rim, where his step will put him;
   // and there is no way out where that place is not free for his bare body.
   if (g.moved && !(inWalls(g, g.at.x, g.at.y, g.body - HAIR) && placeFree(g.solids, g.at.x, g.at.y, g.body, -HAIR))) return null;
@@ -662,6 +692,8 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
 
   let last = now;
   for (const s of g.damage) if (s.to > last) last = s.to;
+  // A barrier alone: the route is asked through the whole window of the solids to be.
+  if (g.damage.length === 0) for (const s of g.ridges) if (s.to > last) last = s.to;
   // A clipped shape no wall can cut at any place he can come to counts whole from here on: it is read as
   // the same shape with no key is, to the bit, and the probe's two prunings hold for it again (the cost:
   // such a shape that floods his ground had the whole probe ridden; the report of Dec 3, 2026, has the

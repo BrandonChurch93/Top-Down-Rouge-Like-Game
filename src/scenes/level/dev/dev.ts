@@ -2,24 +2,24 @@
 // with the dev rider (ride.ts), shows it through the scene on
 // the one render path of the build, and gives dev/still.mjs a small interface on `window.sceneDev`.
 // It reads no clock: the still script times the draws from outside the page.
-import { Container } from 'pixi.js';
+import { Container, Point } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber, settingNumbers } from '../../../data/index';
 import { addHazard, solidCapsule, solidCircle } from '../../../sim/contract/index';
-import type { AnyShape, Hazard, Shape, WeaponShape } from '../../../sim/contract/index';
+import type { AnyShape, Hazard, InputBody, ReplayFile, Shape, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { referenceWindow, textScales } from '../../../ui/window-rule';
 import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
-import { GROUND_LAYER, setGroundCapped } from '../view';
+import { dimFacts, GROUND_LAYER, setGroundCapped, setInMarkDim } from '../view';
 import type { LevelView } from '../view';
 import { install as installWorld, lookFor, register, unregister } from '../../../world/index';
 import type { WorldPainter } from '../../../contracts/world';
-import { MAP_WALL } from '../kinds';
+import { MAP_GATE, MAP_WALL, shotLiftL } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
-import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
+import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
@@ -452,17 +452,19 @@ const UNDER_ROWS = [...SHAPES_UNDER_THE_KNIGHT];
  * before R124. Gives the knight's place and the two reaches in px of the canvas, and whether a painter of
  * src/world/ answers for each look now.
  */
-function loadUnderKnight(row: string, age: number, shapes: boolean, under: boolean): Record<string, number | boolean> {
+function loadUnderKnight(row: string, age: number, shapes: boolean, under: boolean, which = 'demo'): Record<string, number | boolean> {
   const list = SHAPES_UNDER_THE_KNIGHT as (typeof UNDER_ROWS)[number][];
   list.length = 0;
   if (under) list.push(...UNDER_ROWS);
-  load('demo', row, 0);
+  load(which, row, 0);
   const state = need();
   const tick = state.clock.tick;
   const { x, y } = state.rider.pos;
   const [, radius] = settingNumbers('mutation_steel_ironclad');
   const [, length, angle] = settingNumbers('mutation_frost_winter_crown');
-  state.hazards = [];
+  // The demo's stills show the knight with no danger near; the crowd at the cap (under-knight-calls.mjs, the
+  // draw calls of a picture) keeps its marks, as a picture of play holds them.
+  if (which === 'demo') state.hazards = [];
   state.shapes = [];
   if (shapes) {
     state.shapes.push({ id: 1, slot: 0, weapon: UNDER_ROWS[0]![0], form: 'base', from: tick, until: tick, phase: 'live', shape: { kind: 'circle', x, y, r: radius! } });
@@ -665,15 +667,358 @@ function groundOpacity(over: number): Record<string, number> {
   return out;
 }
 
+/**
+ * The demo state with two RAISED solids laid by hand as the field lays them (src/sim/field/barriers.ts; kinds.ts,
+ * BARRIER; the lead's order of Dec 5, 2026, 3:56 AM MT): a round one, as the Battlement Gargoyle's fallen
+ * block is, and a long one, as a row of Castellan Vane's pikes is, right and left of the knight. Their
+ * lengths are the page's own, in the knight's radii, no number of the game. Gives their places in px.
+ */
+function loadBarriers(row: string): Record<string, number> {
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const r = settingNumber('rider_body_radius_L');
+  const { x, y } = state.rider.pos;
+  const until = state.clock.tick + devMarkTicks();
+  const round = { x: x + r * BARRIER_AT.away, y: y - r * BARRIER_AT.up, r: r * BARRIER_AT.round };
+  const long = { x: x - r * BARRIER_AT.away, y: y - r * BARRIER_AT.up, hx: r * BARRIER_AT.spine, hy: 0, r: r * BARRIER_AT.thick };
+  state.field.barriers = [
+    { id: -2, class: 'barrier', shape: { kind: 'capsule', ...long }, until, owner: 'boss' },
+    { id: -1, class: 'barrier', shape: { kind: 'circle', ...round }, until, owner: 'boss' },
+  ];
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / v.w, height / v.h);
+  const sx = (n: number): number => width / 2 + (n - v.x) * px;
+  const sy = (n: number): number => height / 2 + (n - v.y) * px;
+  return { roundX: sx(round.x), roundY: sy(round.y), roundPx: round.r * px, longX: sx(long.x), longY: sy(long.y), longHalfPx: (long.hx + long.r) * px, longThickPx: long.r * px, barriers: state.field.barriers.length };
+}
+/**
+ * The demo state with one enemy SHOT in flight laid by hand, as a Skirmisher's bolt is (a live capsule spent
+ * by its first hit, from where it was to where it is: model.ts lists it as a missile), flying level toward
+ * the knight from his right, a little above him. Its lengths are the page's own, in the knight's radii, no
+ * number of the game. Gives its ground point, the place its missile is drawn (the plan's flight height up
+ * the screen: kinds.ts, shotLiftL) and its radius, in px, in the picture laid at the tick's start.
+ */
+function loadShot(row: string): Record<string, number> {
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const r = settingNumber('rider_body_radius_L');
+  const { x, y } = state.rider.pos;
+  const tick = state.clock.tick;
+  const at = { x: x + r * SHOT_AT.away, y: y - r * SHOT_AT.up, r: r * SHOT_AT.round };
+  const shot = addHazard(state, {
+    ownerId: -1, owner: 'enemies', attack: 'a shot of the dev page', class: 'Hit', phase: 'live',
+    // The page's still is laid at the tick's start (png(0)): the missile is drawn where it was, `at`.
+    shape: { kind: 'capsule', x0: at.x, y0: at.y, x1: at.x - r * SHOT_AT.step, y1: at.y, r: at.r },
+    liveAt: tick, endAt: tick + devMarkTicks(), once: true, raw: 1, own: {},
+  });
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / v.w, height / v.h);
+  const sx = (n: number): number => width / 2 + (n - v.x) * px;
+  const sy = (n: number): number => height / 2 + (n - v.y) * px;
+  return { hazard: shot.id, groundX: sx(at.x), groundY: sy(at.y), drawnY: sy(at.y - shotLiftL()), radiusPx: at.r * px, liftPx: shotLiftL() * px };
+}
+/**
+ * The demo state as a walled field with ONE gate in its upper wall and a gold-carrying body in the gate's
+ * opening, running out (O1082; gate-leaving.ts): `steps` 0, the tick before the escape beat, the body alive
+ * where the rules had it; `steps` n >= 1, the beat as the rules send it (the body out of the list on that
+ * tick; plunderer.ts, escapes) and n - 1 ticks more. It is no ride of the rules: the wall stands a quarter
+ * of the view's height over the middle and the gate a sixth of its width right of it, the page's own shares,
+ * no number of the game; the gate is laid as the field lays one (a capsule whose flat inner face lies on the
+ * bound's line; its width and its depth are the plan's). Gives, in px of the canvas, the line, the gate and
+ * the place the body stood at on the tick before the beat.
+ */
+function loadGateLeaving(row: string, steps: number): Record<string, number> {
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const half = settingNumber('courtyard_size_L') / 2;
+  const depth = settingNumber('camera_wall_overscan_L') / 2;
+  const gateHalf = settingNumber('escape_gate_width_L') / 2 + depth;
+  const run = settingNumber('speed_run') * settingNumber('knight_ride_speed_L_s');
+  const y0 = v.y - v.h * GATE_AT.wallUp;
+  const gx = v.x + v.w * GATE_AT.right;
+  const b = { x0: v.x - half, x1: v.x + half, y0, y1: y0 + half * 2 };
+  state.field.bounds = b;
+  state.field.solids = [{ id: GATE_AT.id, class: MAP_GATE, shape: { kind: 'capsule', x: gx, y: y0 - depth, hx: gateHalf, hy: 0, r: depth } }];
+  const on = (q: { x: number; y: number }): boolean => q.x >= b.x0 && q.x <= b.x1 && q.y >= b.y0 && q.y <= b.y1;
+  const e = state.enemies.find((o) => o.carriesGold && o.form === 'regular')!;
+  state.enemies = state.enemies.filter((o) => o === e || (on(o.pos) && Math.hypot(o.pos.x - gx, o.pos.y - y0) > gateHalf * GATE_AT.clear));
+  state.field.props = state.field.props.filter((q) => on(q.pos));
+  state.field.chests = state.field.chests.filter((q) => on(q.pos));
+  state.field.gems = state.field.gems.filter((q) => on(q.pos));
+  state.field.coins = state.field.coins.filter((q) => on(q.pos));
+  state.field.pickups = state.field.pickups.filter((q) => on(q.pos));
+  state.hazards = state.hazards.filter((h) => !('y' in h.shape) || h.shape.y > y0 + gateHalf * GATE_AT.clear);
+  e.pos = { x: gx, y: y0 + e.radius * GATE_AT.inside };
+  e.prev = { ...e.pos };
+  e.vel = { x: 0, y: -run };
+  state.clock.tick++;
+  scene.tick(state, []);
+  for (let i = 1; i <= steps; i++) {
+    state.clock.tick++;
+    if (i === 1) {
+      state.enemies = state.enemies.filter((o) => o !== e);
+      scene.tick(state, [{ type: 'enemyBeat', tick: state.clock.tick, id: e.id, body: e.body, beat: 'escape' }]);
+    } else scene.tick(state, []);
+  }
+  const px = Math.max(width / v.w, height / v.h);
+  const sx = (n: number): number => width / 2 + (n - v.x) * px;
+  const sy = (n: number): number => height / 2 + (n - v.y) * px;
+  return {
+    lineY: sy(y0), gateX: sx(gx), gateHalfPx: gateHalf * px, depthPx: depth * 2 * px, radiusPx: e.radius * px,
+    x: sx(e.pos.x), y: sy(e.pos.y), id: e.id,
+  };
+}
+/** Where the page's gate stands, in shares of the view, and how the body stands in it, in shares of its radius and of the gate's half length: the page's own. */
+const GATE_AT = { wallUp: 1 / 4, right: 1 / 6, inside: 0.25, clear: 1.5, id: -7 } as const;
+
+/**
+ * The demo state with a RALLY's ring laid by hand about the demo's named elite, as the elites' Shield-Wall
+ * Rally lays it (a hazard with the effect none, a whole circle; game-plan/ENEMIES-elites.md l.43), in its tell
+ * or live, and a danger's tell that lies over its edge. `word`: the hazard prints the contract's neutral
+ * mark `aura` with its own shape from its tell's first tick (R71), as the elites' rev of Dec 5, 2026 does;
+ * false: no mark, as before that rev. It is no ride of the rules; the lengths are the page's own, in the
+ * knight's radii, no number of the game (the card's reach is not read). Gives the places in px.
+ */
+function loadAura(row: string, word: boolean, live: boolean): Record<string, number> {
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const r = settingNumber('rider_body_radius_L');
+  const tick = state.clock.tick;
+  const span = devMarkTicks();
+  const elite = state.enemies.find((e) => e.form === 'namedElite' && !e.gone)!;
+  elite.pos = { x: state.rider.pos.x + r * AURA_AT.away, y: state.rider.pos.y - r * AURA_AT.up };
+  elite.prev = { ...elite.pos };
+  elite.vel = { x: 0, y: 0 };
+  const shape = { kind: 'circle' as const, x: elite.pos.x, y: elite.pos.y, r: r * AURA_AT.reach };
+  const ring = addHazard(state, {
+    ownerId: elite.id, owner: 'enemies', attack: 'a rally of the dev page', class: 'Hit', effect: 'none', phase: live ? 'live' : 'tell',
+    shape, liveAt: live ? tick : tick + span, endAt: tick + span * 2, once: false, own: {}, tellAt: tick - span,
+    ...(word ? { mark: { kind: 'aura' as const, shape: { ...shape }, from: tick - span } } : {}),
+  });
+  const danger = addHazard(state, {
+    ownerId: -1, owner: 'enemies', attack: 'a danger of the dev page', class: 'Hit', phase: 'tell',
+    shape: { kind: 'circle', x: shape.x - shape.r, y: shape.y, r: r * AURA_AT.danger }, liveAt: tick + span, endAt: tick + span * 2, once: false, own: {}, tellAt: tick - span,
+  });
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / v.w, height / v.h);
+  return { ring: ring.id, danger: danger.id, x: width / 2 + (shape.x - v.x) * px, y: height / 2 + (shape.y - v.y) * px, reachPx: shape.r * px, dangerPx: r * AURA_AT.danger * px };
+}
+/** Where the page's rally lies and how large it and its danger mark are, in the knight's radii: the page's own. */
+const AURA_AT = { away: 8, up: 2, reach: 6, danger: 2.5 } as const;
+/**
+ * The demo state with TWO danger marks in their tell laid by hand and bodies stood on their pale edges, for
+ * the stills of the line over the bodies (R123; kit/addenda/029-the-pale-line-of-a-danger-mark.md): left, a
+ * round mark no body made (the enemies' module's, of the field: its line whole) with three bodies on its
+ * edge; right, a round mark a body made, that body on its edge (its line less the maker's laid box, rule 4)
+ * and one other body on it. Each body stands with its feet a little past the edge, its picture across it. It is no ride of the rules; the lengths are the page's own, in the knight's
+ * radii, no number of the game. Gives the two marks' places and reach in px. The switch is the page's
+ * view's (sceneDev.markLine).
+ */
+function loadLined(row: string): Record<string, number> {
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const r = settingNumber('rider_body_radius_L');
+  const tick = state.clock.tick;
+  const span = devMarkTicks();
+  state.hazards = [];
+  const reach = r * LINE_AT.reach;
+  const left = { x: state.rider.pos.x - r * LINE_AT.away, y: state.rider.pos.y - r * LINE_AT.up };
+  const right = { x: state.rider.pos.x + r * LINE_AT.away, y: state.rider.pos.y - r * LINE_AT.up };
+  const bodies = state.enemies.filter((e) => e.form === 'regular' && !e.gone).slice(0, LINE_AT.leftTurns.length + LINE_AT.rightTurns.length);
+  const stand = (e: (typeof bodies)[number], c: { x: number; y: number }, turn: number): void => {
+    // Its feet a little lower down the screen than the edge, so that its picture, which stands up from its feet, crosses the edge.
+    const far = reach + Math.sign(Math.sin(turn * Math.PI * 2)) * e.radius * LINE_AT.past;
+    e.pos = { x: c.x + Math.cos(turn * Math.PI * 2) * far, y: c.y + Math.sin(turn * Math.PI * 2) * far };
+    e.prev = { ...e.pos };
+    e.vel = { x: 0, y: 0 };
+  };
+  LINE_AT.leftTurns.forEach((turn, i) => stand(bodies[i]!, left, turn));
+  LINE_AT.rightTurns.forEach((turn, i) => stand(bodies[LINE_AT.leftTurns.length + i]!, right, turn));
+  const maker = bodies[LINE_AT.leftTurns.length]!;
+  const mark = (c: { x: number; y: number }, ownerId: number): Hazard => addHazard(state, {
+    ownerId, owner: 'enemies', attack: 'a mark of the dev page', class: 'Hit', phase: 'tell',
+    shape: { kind: 'circle', x: c.x, y: c.y, r: reach }, liveAt: tick + span, endAt: tick + span * 2, once: false, own: {}, tellAt: tick - span,
+  });
+  const a = mark(left, -1);
+  const b = mark(right, maker.id);
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / v.w, height / v.h);
+  const sx = (n: number): number => width / 2 + (n - v.x) * px;
+  const sy = (n: number): number => height / 2 + (n - v.y) * px;
+  return { leftId: a.id, rightId: b.id, maker: maker.id, leftX: sx(left.x), leftY: sy(left.y), rightX: sx(right.x), rightY: sy(right.y), reachPx: reach * px, bodies: bodies.length };
+}
+/** Where the page's two lined marks lie about the knight and how large they are, in the knight's radii, where on each edge a body stands, in turns from the right, and how far past the edge its feet are, in its own radii: the page's own. */
+const LINE_AT = { away: 7, up: 1, reach: 5, past: 1.5, leftTurns: [0.25, 0.15, 0.75], rightTurns: [0.25, 0.37] } as const;
+
+/**
+ * The demo state with a danger mark in its tell laid by hand AT EACH STANDING SOLID of the view (the nearest
+ * to its middle first, LINE_SOLIDS.most at the most), so that the mark's pale edge runs through the solid's
+ * foot and up across its picture: for the stills of the line's cut where a solid stands (stood-cut.ts; the
+ * lead's ruling of Dec 5, 2026, 7:43 AM MT). It is no ride of the rules; the lengths are the page's own, in
+ * the knight's radii, no number of the game. The state is then ticked until every solid has given way to
+ * its mark as far as it will. Gives how many marks were laid and the first one's solid in px.
+ * The switches are the page's view's (sceneDev.markLine, sceneDev.lineCut).
+ */
+function loadLinedSolids(row: string): Record<string, number> {
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  const r = settingNumber('rider_body_radius_L');
+  const tick = state.clock.tick;
+  // As many ticks as a solid takes to give way whole, and one more (model.ts, decideGives): the picture a player has once the fade is over.
+  const settle = ticksOf(solidGivesS()) + 1;
+  const span = devMarkTicks() + settle;
+  state.hazards = [];
+  const reach = r * LINE_SOLIDS.reach;
+  const stood = (state.field.solids ?? [])
+    .filter((so) => so.class !== MAP_WALL && so.class !== MAP_GATE && Math.abs(so.shape.x - v.x) < v.w / 2 && Math.abs(so.shape.y - v.y) < v.h / 2)
+    .sort((a, b) => Math.hypot(a.shape.x - v.x, a.shape.y - v.y) - Math.hypot(b.shape.x - v.x, b.shape.y - v.y) || a.id - b.id)
+    .slice(0, LINE_SOLIDS.most);
+  for (const so of stood) {
+    addHazard(state, {
+      ownerId: -1, owner: 'enemies', attack: 'a mark of the dev page', class: 'Hit', phase: 'tell',
+      shape: { kind: 'circle', x: so.shape.x - reach, y: so.shape.y, r: reach }, liveAt: tick + span, endAt: tick + span * 2, once: false, own: {}, tellAt: tick - span,
+    });
+  }
+  for (let i = 0; i < settle; i++) {
+    state.clock.tick++;
+    scene.tick(state, []);
+  }
+  const px = Math.max(width / v.w, height / v.h);
+  const first = stood[0];
+  return { marks: stood.length, reachPx: reach * px, firstX: first ? width / 2 + (first.shape.x - v.x) * px : -1, firstY: first ? height / 2 + (first.shape.y - v.y) * px : -1 };
+}
+/** How many solids of the view the page lays a lined mark at, and the mark's reach in the knight's radii: the page's own. */
+const LINE_SOLIDS = { most: 4, reach: 4 } as const;
+
+/** Where the page's shot lies and how large it is, in the knight's radii: the page's own. */
+const SHOT_AT = { away: 6, up: 3, round: 0.3, step: 1.5 } as const;
+
+/** Where the page's two barriers lie and how large they are, in the knight's radii: the page's own. */
+const BARRIER_AT = { away: 9, up: 5, round: 2, spine: 3, thick: 0.75 } as const;
+
+/** The look of the dim's probe (dimProbe): no weapon of the game bears it. */
+const DIM_PROBE = 'the dim\'s probe';
+/** The probe's colour, full in two channels and empty in one: no picture of the game lays it whole. */
+const PROBE_RGB = [255, 0, 255] as const;
+const PROBE_COLOUR = (PROBE_RGB[0] << 16) | (PROBE_RGB[1] << 8) | PROBE_RGB[2];
+
+/** The loaded state drawn with the dim off or on (view.ts, setInMarkDim), and every pixel of the canvas read from the card. */
+function readDim(on: boolean): Uint8Array {
+  setInMarkDim(on);
+  scene.draw(need(), 0);
+  stage.renderer.render(top);
+  finish(stage);
+  const px = new Uint8Array(width * height * 4);
+  stage.gl.readPixels(0, 0, width, height, stage.gl.RGBA, stage.gl.UNSIGNED_BYTE, px);
+  return px;
+}
+
+/** Whether the middle of a pixel of the canvas lies in a mark as `sink.inMark` answered the last picture's painters (view.ts, inMarkOf). */
+function pixelInMark(box: Container, at: Point, x: number, y: number): boolean {
+  at.set(x + 1 / 2, y + 1 / 2);
+  const l = box.toLocal(at, top);
+  return (scene as LevelView).inMarkOf(l.x, l.y);
+}
+
+/**
+ * R88's measure on the loaded state (dev/dim-proof.mjs): the picture with the dim off and with it on, pixel
+ * by pixel. `differIn`, `differOut`: the pixels that differ, inside a mark as `sink.inMark` answers and
+ * outside one; `sameIn`: the pixels inside a mark that are the same (no listed look lies there);
+ * `darkerIn`, `brighterIn`: of those that differ inside, the ones where the sum of the three channels fell
+ * and rose; `most`: the greatest change of a channel. The dim is left on, as the game has it.
+ */
+function dimCompare(): Record<string, number> {
+  const off = readDim(false);
+  const on = readDim(true);
+  const box = scene.root.children[0] as Container;
+  const at = new Point();
+  const out = { pixels: width * height, inAll: 0, differIn: 0, differOut: 0, sameIn: 0, darkerIn: 0, brighterIn: 0, most: 0 };
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    // The graphics card counts the rows from the bottom.
+    const i = ((height - 1 - y) * width + x) * 4;
+    const d = Math.max(Math.abs(off[i]! - on[i]!), Math.abs(off[i + 1]! - on[i + 1]!), Math.abs(off[i + 2]! - on[i + 2]!));
+    const inside = pixelInMark(box, at, x, y);
+    if (inside) out.inAll++;
+    if (d === 0) { if (inside) out.sameIn++; continue; }
+    if (d > out.most) out.most = d;
+    if (!inside) { out.differOut++; continue; }
+    out.differIn++;
+    const fell = off[i]! + off[i + 1]! + off[i + 2]! - on[i]! - on[i + 1]! - on[i + 2]!;
+    if (fell > 0) out.darkerIn++;
+    else if (fell < 0) out.brighterIn++;
+  }
+  return out;
+}
+
+/**
+ * R88's probe on the loaded state (dev/dim-proof.mjs): one more shape of the knight's weapons, of a look
+ * of the page's own whose painter says the word (WorldPainter.dimInMark) and lays one flat round of the
+ * probe's colour, whole, over the whole window. With the dim off every pixel the probe shows on is the
+ * probe's colour; with the dim on such a pixel is dimmed where the card's stencil says "in a mark". That is
+ * set against `sink.inMark`'s answer for the pixel's middle (R87): `bothIn`, `bothOut` where the two agree,
+ * `stencilOnly` and `inMarkOnly` where they do not, `notProbe` where something lies over the probe.
+ * `png`: the picture with the probe and the dim on. The probe is taken away after, the dim left on.
+ */
+function dimProbe(): Record<string, number | string> {
+  const state = need();
+  const painter: WorldPainter = Object.assign((it: Parameters<WorldPainter>[0], sink: Parameters<WorldPainter>[1]) => {
+    const r = state.view.w + state.view.h;
+    sink.add('discBig', it.x, it.y, r, r, 0, PROBE_COLOUR, 1);
+  }, { dimInMark: true as const });
+  register('shape', DIM_PROBE, 'base', painter);
+  const tick = state.clock.tick;
+  const kept = state.shapes;
+  const probe: WeaponShape = {
+    id: kept.reduce((most, s) => Math.max(most, s.id), 0) + 1, slot: 0, weapon: DIM_PROBE, form: 'base', from: tick, until: tick + 1, phase: 'live',
+    shape: { kind: 'circle', x: state.view.x, y: state.view.y, r: state.view.w + state.view.h },
+  };
+  state.shapes = [...kept, probe];
+  scene.tick(state, []);
+  const off = readDim(false);
+  const on = readDim(true);
+  const png = canvas.toDataURL('image/png');
+  const box = scene.root.children[0] as Container;
+  const at = new Point();
+  const out = { pixels: width * height, bothIn: 0, bothOut: 0, stencilOnly: 0, inMarkOnly: 0, notProbe: 0 };
+  const isProbe = (px: Uint8Array, i: number): boolean => px[i] === PROBE_RGB[0] && px[i + 1] === PROBE_RGB[1] && px[i + 2] === PROBE_RGB[2];
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const i = ((height - 1 - y) * width + x) * 4;
+    if (!isProbe(off, i)) { out.notProbe++; continue; }
+    const dimmed = !isProbe(on, i);
+    const inside = pixelInMark(box, at, x, y);
+    if (dimmed && inside) out.bothIn++;
+    else if (!dimmed && !inside) out.bothOut++;
+    else if (dimmed) out.stencilOnly++;
+    else out.inMarkOnly++;
+  }
+  state.shapes = kept;
+  unregister('shape', DIM_PROBE, 'base');
+  scene.tick(state, []);
+  return { ...out, png };
+}
+
 function need(): State {
   if (!shown) throw new Error('No dev scene is loaded: call sceneDev.load or sceneDev.startRun first');
   return shown;
 }
 
 /** Start a run of the real rules (the loop and the modules of the registry) in this window's view, for the dev rider (ride.ts). */
-function startRun(row: string, seed: number, hudTopShare = 0): { view: { w: number; h: number } } {
+function startRun(row: string, seed: number, hudTopShare = 0, keptAlive = false): { view: { w: number; h: number } } {
   // The top HUD strip's share of the window's height, for the camera at a ring (work/CAMERA.md); 0 is none.
-  run = createSim({ ...firstRideStart(), view: viewOf(width / height, undefined, hudTopShare) }, seed, capRow(row), buildModules());
+  // `keptAlive`: the contract's switch of a test (RunStart.keptAlive: the knight's health never falls under 1),
+  // for a ride that must last its level; a script that asks it says so.
+  replayInputs = null;
+  run = createSim({ ...firstRideStart(), view: viewOf(width / height, undefined, hudTopShare), ...(keptAlive ? { keptAlive: true } : {}) }, seed, capRow(row), buildModules());
   scene.reset();
   shown = run.state;
   return { view: { w: run.state.view.w, h: run.state.view.h } };
@@ -867,6 +1212,18 @@ function windStep(): Record<string, number | string | boolean> {
   return windNow(run.state);
 }
 
+/**
+ * `n` more ticks of the run in hand, the dev rider riding (ride.ts) and the scene ticked with each step's
+ * events as the app ticks it; no picture is drawn. For the times of a real ride step by step (flash-ride.mjs):
+ * what stood after them.
+ */
+function rideSteps(n: number): Record<string, number | string> {
+  if (!run) throw new Error('rideSteps: no run is started');
+  const out = rideUntil(run, settingNumber('sim_step_hz'), n, () => false, (state, events) => scene.tick(state, events));
+  const st = run.state;
+  return { end: out.end, tick: st.clock.tick, enemies: st.enemies.filter((e) => !e.gone).length, hazards: st.hazards.length, overlay: st.run.overlay ? st.run.overlay.kind : 'none' };
+}
+
 function windNow(st: State): Record<string, number | string | boolean> {
   const e = st.enemies.find((o) => o.id === windId);
   const tick = st.clock.tick;
@@ -880,6 +1237,71 @@ function windNow(st: State): Record<string, number | string | boolean> {
     riderDx: st.rider.pos.x - e.pos.x, riderDy: st.rider.pos.y - e.pos.y,
     hazardsOfIt: st.hazards.filter((h) => h.owner === 'enemies' && h.ownerId === e.id).length,
   };
+}
+
+/** The inputs of the stored ride in hand by the tick the rules read them at (the run's gate tick); null where the dev rider rides. */
+let replayInputs: Map<number, InputBody[]> | null = null;
+
+/**
+ * Start a stored ride (a replay file of judged/ or replays/) on the real rules, with the file's own start, seed
+ * and row: the picture of a tick of a ride the count read (turn-strip.mjs). The page's window must be the ride's.
+ */
+function startReplay(file: ReplayFile): { view: { w: number; h: number }; steps: number } {
+  run = createSim(file.start, file.seed, file.capRow, buildModules());
+  replayInputs = new Map();
+  for (const input of file.inputs) {
+    const list = replayInputs.get(input.tick);
+    if (list) list.push(input as unknown as InputBody);
+    else replayInputs.set(input.tick, [input as unknown as InputBody]);
+  }
+  scene.reset();
+  shown = run.state;
+  return { view: { w: run.state.view.w, h: run.state.view.h }, steps: file.steps };
+}
+
+/** One step of the stored ride in hand with the file's inputs, the scene ticked with its events; nothing of the state is written. */
+function replayOne(sim: Sim): void {
+  if (!replayInputs) throw new Error('No stored ride is started: call sceneDev.startReplay first');
+  const report = sim.step(replayInputs.get(sim.state.run.gateTick) ?? []);
+  scene.tick(sim.state, report.events);
+}
+
+/**
+ * The stored ride on to the first step whose tick is `tick` or later (or its end), then the body `id` followed as
+ * `windNow` tells it. From the tick `drawFrom` on every step is DRAWN too (the scene's own draw, nothing sent to
+ * the canvas): what the view keeps from picture to picture (the kept box of a mark's maker, laid-box.ts) holds
+ * only what was drawn, so a strip of a mark begins its pictures before the mark stood. `drawn`: how many.
+ */
+function replayTo(tick: number, id: number, drawFrom: number = Infinity): Record<string, number | string | boolean> {
+  if (!run) throw new Error('replayTo: no stored ride is started');
+  let steps = 0;
+  let drawn = 0;
+  while (run.state.clock.tick < tick && run.state.run.end === null) {
+    replayOne(run);
+    steps++;
+    if (run.state.clock.tick >= drawFrom) { scene.draw(run.state, 0); drawn++; }
+  }
+  windId = id;
+  return { ...windNow(run.state), steps, drawn, ...turnFacts(run.state) };
+}
+
+/** One more step of the stored ride, then the followed body. */
+function replayStep(): Record<string, number | string | boolean> {
+  if (!run) throw new Error('replayStep: no stored ride is started');
+  replayOne(run);
+  return { ...windNow(run.state), ...turnFacts(run.state) };
+}
+
+/** What the rules hold of the followed body's aim and way at this tick (the state's words, not the picture's). */
+function turnFacts(st: State): Record<string, number | string | boolean> {
+  const e = st.enemies.find((o) => o.id === windId);
+  if (!e || e.gone) return {};
+  const px = Math.max(width / st.view.w, height / st.view.h);
+  // The box a painter is answered for this body in the last picture drawn (view.ts: the kept box of a mark's maker
+  // where the view keeps one, else the box of that picture alone), in px; 0 where the body laid nothing.
+  const kept = (scene as unknown as { grown?: { of(id: number): { x0: number; y0: number; x1: number; y1: number } | null } }).grown;
+  const box = kept?.of(e.id) ?? (scene as LevelView).laidBox(e.id);
+  return { boxW: box ? (box.x1 - box.x0) * px : 0, boxH: box ? (box.y1 - box.y0) * px : 0, body: e.body, form: e.form, radiusL: e.radius, pxPerL: px, card: e.act ? e.act.card : '', dirX: e.act ? e.act.dir.x : 0, dirY: e.act ? e.act.dir.y : 0, velX: e.vel.x, velY: e.vel.y, riderX: width / 2 + (st.rider.prev.x - st.view.x) * px, riderY: height / 2 + (st.rider.prev.y - st.view.y) * px };
 }
 
 /** The zoom the rules hold in the view, 1 where the view carries none. */
@@ -966,8 +1388,19 @@ const sceneDev = {
     state.hazards = state.hazards.filter((h) => h.id !== id);
   },
   loadGround,
+  loadBarriers,
+  loadShot,
+  loadAura,
+  loadGateLeaving,
+  loadLined,
+  loadLinedSolids,
   enterWorld,
   loadGroundCap,
+  /** R88: the dim of the listed looks inside a mark, on (the game's) or off (view.ts, setInMarkDim), and what it did in the last picture. */
+  setInMarkDim,
+  dimFacts: (): typeof dimFacts => ({ ...dimFacts }),
+  dimCompare,
+  dimProbe,
   groundOpacity,
   setGroundCapped,
   zoom,
@@ -1015,7 +1448,21 @@ const sceneDev = {
   },
   load,
   startRun,
+  startReplay,
+  replayTo,
+  replayStep,
+  /** The pale line's switch of the page's view (view.ts, LevelView.markLine; kinds.ts, MARK_LINE_LISTED): the game's own stays as it is. */
+  markLine(on: boolean): boolean {
+    (scene as LevelView).markLine = on;
+    return (scene as LevelView).markLine;
+  },
+  /** The switch of the line's cut where a solid stands (view.ts, LevelView.lineCut): for a still with and without it. */
+  lineCut(on: boolean): boolean {
+    (scene as LevelView).lineCut = on;
+    return (scene as LevelView).lineCut;
+  },
   rideTo,
+  rideSteps,
   /** The body whose wind-up `rideTo('windUp', ...)` waits for, by its data id; '' for any. */
   windUpOf(body: string, first = false, unhurt = false): void {
     windBody = body;

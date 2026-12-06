@@ -98,12 +98,29 @@ export function even(keys: number, ticks: number, loop = false): Clip {
 }
 
 /**
+ * The code's own, no number of the game: how near a whole number a quotient of two of the plan's times must
+ * stand to be that whole number. The plan's times are decimals and the machine's are not: a tell that is a whole
+ * count of key times by the plan can stand a hair over it by the machine, whose ceiling then asked one key more
+ * than any card paints, and the body was not drawn while that key was asked (found by /root/bodies_builder on the
+ * Siege Sapper's Lit Fuse; tests/world/bodies/big/tell-keys.test.ts). THE SAME ROUNDING as the regular bodies'
+ * (../clip.ts, `wholeKeys`, his sha 07e3dc2f6484291528af14db3c13f765866692c3), so the two files do not round two
+ * ways.
+ */
+const WHOLE_WITHIN = 1e-9;
+
+/** The plan's `ceil` of a count of keys: the whole number it stands at, or the next one up. */
+function wholeKeys(count: number): number {
+  const near = Math.round(count);
+  return Math.abs(count - near) < WHOLE_WITHIN ? near : Math.ceil(count);
+}
+
+/**
  * The keys of a boss's tell of `tellS` seconds (ENEMIES-bosses.md l.216: one key for every boss_tell_pose_every_s,
  * never fewer than boss_tell_pose_min; the painted count wins if larger): key k of n at
  * lastShare x T x (k - 1) / (n - 1), the last held to the tell's end (ENEMIES-animation.md l.47, l.48).
  */
 export function bigTell(tellS: number, tellTicks: number, painted: number, t: BigTimes): Clip {
-  const n = Math.max(t.tellKeysMin, Math.ceil(tellS / t.tellKeyEveryS), painted);
+  const n = Math.max(t.tellKeysMin, wholeKeys(tellS / t.tellKeyEveryS), painted);
   return { name: 'windup', starts: Array.from({ length: n }, (_, k) => (t.tellLastKeyShare * tellTicks * k) / (n - 1)), ticks: tellTicks, loop: false };
 }
 
@@ -204,6 +221,8 @@ const TREMBLES_A_HOLD = 3;
 const HUNCH_SHARE = 1 / 2;
 /** The recoil of a hit, where the flinch keys do not show: half the limit, gone by the flinch's end. */
 const RECOIL_SHARE = 1 / 2;
+/** The shares that say how far off its painting a key is ever drawn: src/world/bodies/big/top.ts reads them for a body's one top. */
+export const BIG_SHARES = { breath: BREATH_SHARE, walkLean: WALK_LEAN_SHARE, load: LOAD_SHARE, tremble: TREMBLE_SHARE, recoil: RECOIL_SHARE } as const;
 /**
  * Longest holds in one breath of a body that holds one key (the opening; a strike of one key). PICK
  * (ENEMIES-bosses.md l.219: "Every hold has small motion (breath ...), so no picture stands frozen longer than"

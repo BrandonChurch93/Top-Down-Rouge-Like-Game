@@ -1,6 +1,7 @@
 {
- "note": "MADE BY assets-src/rider/build-rig.py. Each `flash-` frame of the two parts beside the key it is named after, read back from the files as written: whether the two have one size and one anchor, and `alphaMostApart`, the most any pixel's alpha differs between them (0 to 255). A frame with one size, one anchor and 0 is its key's own shape, and the painter may ask the sink to make it at the draw from the key (src/contracts/world.ts, `WorldSink.shapeOf`); any other is laid as the stored frame. tests/world/rider/flash-shape.test.ts holds it.",
+ "note": "MADE BY assets-src/rider/build-rig.py. Each white shape of the two parts beside the key it is named after, read back from the files as written: `stored`, whether it is a frame of the part (part.json) and so of the pack; whether the two have one size; `sameAnchor` of a stored frame (null where the shape is no frame and so has no anchor of its own: it is laid by its key's); and `alphaMostApart`, the most any pixel's alpha differs between them (0 to 255). A shape with one size and 0 is its key's own shape: the sink makes it at the draw from the key (src/contracts/world.ts, `WorldSink.shapeOf`) and it is out of the pack, its file kept (the lead's ruling of Dec 4, 2026, 11:03 PM MT); any other is the frost's, a stored frame. tests/world/rider/flash-shape.test.ts holds it.",
  "exact": 25,
+ "stored": 30,
  "frames": [
   {
    "part": "rider",
@@ -10,8 +11,9 @@
    "key": "cape-1",
    "keyFile": "keys/cape-1.png",
    "keySha256": "80be5879c88a53352ef83f5adbaa522bbfdc00a0c96e234b6657e3697f883e82",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -22,8 +24,9 @@
    "key": "cape-2",
    "keyFile": "keys/cape-2.png",
    "keySha256": "15d62b5574b9ce703fef4536adc9a2f6a368d60283006c09dd366765df270555",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -34,8 +37,9 @@
    "key": "cape-3",
    "keyFile": "keys/cape-3.png",
    "keySha256": "b0d86b1ce0cb12eaa3b8b1f3d5713a67d3861841bafb9590232b95604cc8acd9",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -46,8 +50,9 @@
    "key": "cape-hang-1",
    "keyFile": "keys/cape-hang-1.png",
    "keySha256": "2ca44150d42a8ff9c5092b1f2d18a51ce68f71ceb0db256dc5db846537dd390d",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -58,8 +63,9 @@
    "key": "cape-hang-2",
    "keyFile": "keys/cape-hang-2.png",
    "keySha256": "8c3866cc0962992c981dc1dd6ec8022d84cbaef1774646f9c10576c3c353d486",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -70,8 +76,9 @@
    "key": "cape-hang-3",
    "keyFile": "keys/cape-hang-3.png",
    "keySha256": "2c347b00aca6069e57d9ede8ed9f96f50cc9a512aec90965ed5439eebdf55fa6",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -82,8 +89,9 @@
    "key": "fall-1",
    "keyFile": "keys/fall-1.png",
    "keySha256": "c39cd82cc0131e7eade7683cb9c1b3e8dcb207766e5aae3f87e3d8180813af1e",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -94,8 +102,9 @@
    "key": "fall-2",
    "keyFile": "keys/fall-2.png",
    "keySha256": "9c49c3ebcf6de560b8fbf125e859883e186e121e5d5a910bdcfe7208ee40e1d4",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -106,8 +115,9 @@
    "key": "knight",
    "keyFile": "keys/knight.png",
    "keySha256": "1b72ac8e7f3c582f33074b7a131adc901125a700fff68b065b74ce08ea699b6c",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -118,6 +128,7 @@
    "key": "frost-1-horse-gallop-1",
    "keyFile": "frost/1-horse-gallop-1.png",
    "keySha256": "c63210f231bcef33f3f66eccdbd263a4aed609d79d6fcf0fa1f48d308e00af2a",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -130,6 +141,7 @@
    "key": "frost-1-horse-gallop-2",
    "keyFile": "frost/1-horse-gallop-2.png",
    "keySha256": "3ceac2dad3604371959bf448b3d51f19cceb0ed0ec60d3dcedc86ef49ff91232",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -142,6 +154,7 @@
    "key": "frost-1-horse-gallop-3",
    "keyFile": "frost/1-horse-gallop-3.png",
    "keySha256": "e570134c89429c661b51dfe0a7f56125af89c10ba7a415247684548341d78fac",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -154,6 +167,7 @@
    "key": "frost-1-horse-gallop-4",
    "keyFile": "frost/1-horse-gallop-4.png",
    "keySha256": "4fb78ea3c7aadc4bdd6c7c9e27b8a521194eb0461e0fcdfa8acee92016768701",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -166,6 +180,7 @@
    "key": "frost-1-horse-gallop-5",
    "keyFile": "frost/1-horse-gallop-5.png",
    "keySha256": "f9913e12b81d1770d602504680c3086dfbb9ff8ef8c5de1deb1e7e20b4a2f908",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -178,6 +193,7 @@
    "key": "frost-1-horse-gallop-6",
    "keyFile": "frost/1-horse-gallop-6.png",
    "keySha256": "8a640da86d867bfb14f8078b383f70e6b6ffaa6272164d954cbec9df2fe3faa5",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -190,6 +206,7 @@
    "key": "frost-1-horse-halt-1",
    "keyFile": "frost/1-horse-halt-1.png",
    "keySha256": "fb97af1c6fa3f9f55a85a0deb472c126f7bfd0ae9697872147bd745804807366",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -202,6 +219,7 @@
    "key": "frost-1-horse-halt-2",
    "keyFile": "frost/1-horse-halt-2.png",
    "keySha256": "e96fe7604f0f836e5f793ad01266e2f745f3f93bcf34d3930e3243c518d29aaf",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -214,6 +232,7 @@
    "key": "frost-1-horse-rear-1",
    "keyFile": "frost/1-horse-rear-1.png",
    "keySha256": "5b3223d5d3f2520e8e50b63c7b879ea8ffae083492aef810c16edfdf6a1586c7",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -226,6 +245,7 @@
    "key": "frost-1-horse-rear-2",
    "keyFile": "frost/1-horse-rear-2.png",
    "keySha256": "9200a833bc0146f6369d7157db48c4a086fb79e82c8fe046f80b13caa0934a16",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -238,6 +258,7 @@
    "key": "frost-2-horse-gallop-1",
    "keyFile": "frost/2-horse-gallop-1.png",
    "keySha256": "f80e60c671ebff33a94290cb89eb1cddf7c9fca7bf2c869154fe45b2478b3d93",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -250,6 +271,7 @@
    "key": "frost-2-horse-gallop-2",
    "keyFile": "frost/2-horse-gallop-2.png",
    "keySha256": "f20f7a83e03a4f9e701047fbf1c5d05852957ae78ac3fee03f4c8c868abb7303",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -262,6 +284,7 @@
    "key": "frost-2-horse-gallop-3",
    "keyFile": "frost/2-horse-gallop-3.png",
    "keySha256": "eafa7432a9337ba2f2de58286aa36d3bcbf843012ec6f33dddbf7dfa5d260bfa",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -274,6 +297,7 @@
    "key": "frost-2-horse-gallop-4",
    "keyFile": "frost/2-horse-gallop-4.png",
    "keySha256": "c6bd366559e09d71011c9906803dd2a085d495e3f9e39952db7e56bda23ed3ba",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -286,6 +310,7 @@
    "key": "frost-2-horse-gallop-5",
    "keyFile": "frost/2-horse-gallop-5.png",
    "keySha256": "43f0bc1d003242c41b42e94c3cb4ef442577e35cd855282a9149b77e0940dfc8",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -298,6 +323,7 @@
    "key": "frost-2-horse-gallop-6",
    "keyFile": "frost/2-horse-gallop-6.png",
    "keySha256": "dd111b262c9a3678b865dc714ab6da0c104ab2c9991c346987683e59e55bd58d",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -310,6 +336,7 @@
    "key": "frost-2-horse-halt-1",
    "keyFile": "frost/2-horse-halt-1.png",
    "keySha256": "75c5dffb30f075e0006b7b91bfc2a76f62d6c4cff2ade1b1f42c893f1bc0b4b7",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -322,6 +349,7 @@
    "key": "frost-2-horse-halt-2",
    "keyFile": "frost/2-horse-halt-2.png",
    "keySha256": "339f43aa8c8c7be77cf9197b02c12b00f1576d6324eb1eed9a92b5218f7a430c",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -334,6 +362,7 @@
    "key": "frost-2-horse-rear-1",
    "keyFile": "frost/2-horse-rear-1.png",
    "keySha256": "0f92353c65abd5b7f4215a2e5c6110a1f77dff80ed3a4640228e060508bd2560",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -346,6 +375,7 @@
    "key": "frost-2-horse-rear-2",
    "keyFile": "frost/2-horse-rear-2.png",
    "keySha256": "0553ca2269807b7661e45b25c901ab38fc8e75da8b44b19d83a33a45d47a8c1b",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -358,6 +388,7 @@
    "key": "frost-3-horse-gallop-1",
    "keyFile": "frost/3-horse-gallop-1.png",
    "keySha256": "4b97debba5b27e8c6ec5550c304f5899be570db2a69d858564494f209c32a001",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -370,6 +401,7 @@
    "key": "frost-3-horse-gallop-2",
    "keyFile": "frost/3-horse-gallop-2.png",
    "keySha256": "f3448b475939954d6533c01c0d518d775e33d3bd41ec5eed74a624885f02cb9a",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -382,6 +414,7 @@
    "key": "frost-3-horse-gallop-3",
    "keyFile": "frost/3-horse-gallop-3.png",
    "keySha256": "8dede74b09c67af7a961ad54bb61b53180bc5fecfc88dd0a2489f3dde9ffa6d3",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -394,6 +427,7 @@
    "key": "frost-3-horse-gallop-4",
    "keyFile": "frost/3-horse-gallop-4.png",
    "keySha256": "50eeefabf471ac1fc050ba18556b9372811f237eb45b940b03c242dece05f058",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -406,6 +440,7 @@
    "key": "frost-3-horse-gallop-5",
    "keyFile": "frost/3-horse-gallop-5.png",
    "keySha256": "99b78bea490df9444e714ac56c23b74bd33009b2eaf99e1d3219ef6a52ae2e34",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -418,6 +453,7 @@
    "key": "frost-3-horse-gallop-6",
    "keyFile": "frost/3-horse-gallop-6.png",
    "keySha256": "498c5e79b7bdb989d144503dc9347602012a701e3d1f928b8a08d8ea06dd9828",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -430,6 +466,7 @@
    "key": "frost-3-horse-halt-1",
    "keyFile": "frost/3-horse-halt-1.png",
    "keySha256": "3aa429a7ec0482d3c3166e6308aab83fb8207971afdc9ff2b50c9558cdd3f7a0",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -442,6 +479,7 @@
    "key": "frost-3-horse-halt-2",
    "keyFile": "frost/3-horse-halt-2.png",
    "keySha256": "2e0ec590e36b968320250058c2afa619a95380869a982d1b0b23fed8ff26bcf8",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -454,6 +492,7 @@
    "key": "frost-3-horse-rear-1",
    "keyFile": "frost/3-horse-rear-1.png",
    "keySha256": "7c5b719ff95f0e567753ee8f8b44fb8ee50b7f129241a039be5951ca2a07b92c",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -466,6 +505,7 @@
    "key": "frost-3-horse-rear-2",
    "keyFile": "frost/3-horse-rear-2.png",
    "keySha256": "b9fe847f27df495b7f266fdeadbd750f478c56e545d385a6163392a8a0bd1e28",
+   "stored": true,
    "sameSize": true,
    "sameAnchor": true,
    "alphaMostApart": 255
@@ -478,8 +518,9 @@
    "key": "horse-gallop-1",
    "keyFile": "keys/horse-gallop-1.png",
    "keySha256": "55e0a1eb6d7da7ccd6f01a829becd84f61afe0e5ef2d7ecb8b54876d41b62903",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -490,8 +531,9 @@
    "key": "horse-gallop-2",
    "keyFile": "keys/horse-gallop-2.png",
    "keySha256": "9dbe33634ae6b0b85c1c0b87728c8c26132fb2177960ee8d4b0ee916ba3bd32a",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -502,8 +544,9 @@
    "key": "horse-gallop-3",
    "keyFile": "keys/horse-gallop-3.png",
    "keySha256": "de266123cd191b7dee93585fc88bc9c948befc9a1ac901215a22411df62a84d1",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -514,8 +557,9 @@
    "key": "horse-gallop-4",
    "keyFile": "keys/horse-gallop-4.png",
    "keySha256": "4b273205b70262c9d654faf5b14d0904a5669b42aaf9604abeb1d1df4b244f87",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -526,8 +570,9 @@
    "key": "horse-gallop-5",
    "keyFile": "keys/horse-gallop-5.png",
    "keySha256": "81782908bf27067bdbb97faeb6751a9840b3a48f43c2f9f884220b94aff65132",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -538,8 +583,9 @@
    "key": "horse-gallop-6",
    "keyFile": "keys/horse-gallop-6.png",
    "keySha256": "d7b140b4c5e883e02a3ef6e75dd01d70daa5ac168270cfe964ee8ae94879457f",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -550,8 +596,9 @@
    "key": "horse-halt-1",
    "keyFile": "keys/horse-halt-1.png",
    "keySha256": "e3188ab6ec3cb0849b4be5c4d0b5f55558d793e610150a3d3204322b32aa09d6",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -562,8 +609,9 @@
    "key": "horse-halt-2",
    "keyFile": "keys/horse-halt-2.png",
    "keySha256": "54263f9f57a1bb0d6ebe6a1b469b4718db72c9d7d1e765a12cd6ee7355955287",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -574,8 +622,9 @@
    "key": "horse-rear-1",
    "keyFile": "keys/horse-rear-1.png",
    "keySha256": "5e15ec414ecf4c5b8fa541e2855ee3a05e5814a9ddb0dc20d180edda1dc25324",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -586,8 +635,9 @@
    "key": "horse-rear-2",
    "keyFile": "keys/horse-rear-2.png",
    "keySha256": "6fdefe35849641e7f3a477e36e3b7067785a43fe04067a5eecbebabd60aa04bf",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -598,8 +648,9 @@
    "key": "mane-1",
    "keyFile": "keys/mane-1.png",
    "keySha256": "3c102002ca4ad42ddee266a17349077a1fea8aa1df67cfe9636263060b4d53ba",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -610,8 +661,9 @@
    "key": "mane-2",
    "keyFile": "keys/mane-2.png",
    "keySha256": "0b9a2e57e01e5d4b7280acc607029a13859e35ec7aaf67707bff7553c9532e20",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -622,8 +674,9 @@
    "key": "mane-3",
    "keyFile": "keys/mane-3.png",
    "keySha256": "11bae239821691bd94fe57578597a2935c38ddbbcec2b212b09fb069a084cb84",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -634,8 +687,9 @@
    "key": "tail-1",
    "keyFile": "keys/tail-1.png",
    "keySha256": "d07b73c1e56b06ff8ca1762680206fbd0cfa76b7a42d9a8608d118b31d57c038",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -646,8 +700,9 @@
    "key": "tail-2",
    "keyFile": "keys/tail-2.png",
    "keySha256": "adb21e5d59c7adef586d12d64b9c4c26b0b210bb2057fe7edf79c6e8f2972d63",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   },
   {
@@ -658,8 +713,9 @@
    "key": "tail-3",
    "keyFile": "keys/tail-3.png",
    "keySha256": "7bd7fc355b72d587b1b1b69c71567b6ac3054de5ccefd783fd591d258aeb404e",
+   "stored": false,
    "sameSize": true,
-   "sameAnchor": true,
+   "sameAnchor": null,
    "alphaMostApart": 0
   }
  ]

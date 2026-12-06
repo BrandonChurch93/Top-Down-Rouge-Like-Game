@@ -2,6 +2,324 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 33, the Shield-Wall Rally's ring prints the contract's neutral mark 'aura' (Dec 5, 2026, 5:52 AM MT), branch agent/elites, code rev badd43f10df898b03878bb4c76dee96e5f2a84b0
+
+THE ORDER (the lead, Dec 5, 2026, 4:20 AM MT): "the Rally's footprint names its mark 'aura' through the contract's
+own field, as frame.ts writes 'spot'. Read the plan's lines and the contract's comment first; if the plan and the
+contract differ, say so and build the plan. RED FIRST ... Any other elite's move of lands 1 to 8 whose card names a
+neutral aura, spark or bracket: LIST them in your report with file and line; build none but land 1's in this sha."
+
+THE PLAN AND THE CONTRACT AGREE. The plan (game-plan/ENEMIES-elites.md): "No red danger mark. Broken warm
+bone-gold circle, radius 3.00 L, expands with notched shield-rim ticks under all danger marks for 0.90 s" (l.43);
+"broken bone-gold aura ring locks at 3.00 L" (l.44); "Bone-gold aura 3.00 L, 0.90 s, buff" (l.568); its base's
+"None; broken neutral aura" (ENEMIES-behaviours.md l.784, l.785). The contract (src/sim/contract/types.ts, R71,
+NEUTRAL_MARK_KINDS): "'aura': a broken neutral aura about a body (... ENEMIES-elites.md l.568, the Captain's rally
+aura)"; "a neutral kind stands only on a hazard that has an effect"; "the maker of a hazard with an effect writes
+`mark` with one of these words and the shape that is drawn".
+
+THIS SHA HOLDS ELITES 32 (85e245a6, the Cadence's rallyRefreshedAt) and main 739c642a by ELITES 32's merge. No
+file of mine moved in T46's join (MEASURED: git diff 739c642a origin/trial/t46 over my two folders, empty, at
+4:21 AM MT), so it stands off main 739c642a as ordered.
+
+THE CHAIN, on ELITES 32 (abca9f98):
+- b46c8fd9529dccf3cb49f59a562fbd0330bf6950: the test alone. MEASURED on it: ironclad-captain.test.ts 1 failed
+  ("expected undefined to deeply equal { kind: 'aura', ... }": the ring carries no mark), 2 passed.
+- badd43f10df898b03878bb4c76dee96e5f2a84b0: the rule. MEASURED: ironclad-captain.test.ts 3 passed; tsc 0. THE CODE
+  REV of whole run 42.
+
+WHAT CHANGED (src/sim/enemies/elites/, two files):
+- cards.ts: `Mark.neutral`, the look of a mark that never hurts, a word of the contract's NeutralMarkKind;
+  `rallyCard` takes it as its last word (`look`, null by default); the Captain's card names 'aura'.
+- play.ts `lay`: a mark with no class and a word writes Hazard.mark { kind: the word, shape: a copy of its own
+  shape, from: the tick its tell began }, beside effect 'none'. A neutral mark with no word is laid as before,
+  with no mark.
+- WHO WROTE THE TWO FILES LAST before this (git log -1 on b46c8fd9): cards.ts ea3d1872 (mine, ELITES 31, O785);
+  play.ts 85e245a6 (mine, ELITES 32). Both are this builder's commits.
+
+THE TEST (tests/sim/enemies/elites/ironclad-captain.test.ts, one new case): on the tell's first tick the Rally's
+one hazard is in its tell with effect 'none', the card's circle about his feet, the tell as long as the card says;
+its mark is { 'aura', the ring's shape (a copy, not the same object), from the tell's first tick }; the contract's
+isNeutralMarkKind says yes and neutralMarkStrays says no; on the tell's last tick the mark stands as written.
+
+FOCUSED RUNS, MEASURED on badd43f1:
+- The quick list (tests/sim/enemies and five files beside): 142 files passed, 3,729 passed, 1 skipped, exit 0.
+  A first run of it is THROWN AWAY: 141 of 142 files, a worker ended by SIGTERM in sapper-boss-wave.test.ts
+  when my shell stopped the detached job; run again in the foreground, green as above.
+- tsc 0 (in npm test). npm run build exit 0.
+
+STORED AND JUDGED RIDES: ALL NINE MOVE, and each plays to the same end.
+- Where the Captain stands: he is the first elite slot of LA1.1 (a scratch read of the director's
+  eliteSlotBodies('LA1', 1): Ironclad Captain first; a probe's read, STATED), and all nine stored rides are of
+  LA1.1: replays/ (3) and judged/ (6).
+- MEASURED 4:36 AM MT, the rules of ELITES 32 (85e245a6) under `node tools/replay.mjs replays/*.json
+  judged/*.json`: 9 of 9 equal at every checkpoint and at the end. So ELITES 32 alone moves none of the nine.
+- MEASURED 4:42 AM MT, badd43f1, the same command: 0 of 9 equal. Each fails at one checkpoint named by the
+  tool (the first that differs): replays all-seed-0 checkpoint 24 of 128; none-seed-0 22 of 117; none-seed-3 21
+  of 48; judged 20261202 ipad 23 of 121, phone-sideways 17 of 121, phone-upright 32 of 118, wide 26 of 125;
+  20261203 phone-upright 19 of 125; 20261205 wide 21 of 122. Each of the nine plays to the same steps, the same
+  end tick, the same end (route, gold, level, kills) and the SAME END HASH as on 85e245a6: the ride itself does
+  not change, the state's text does while a Rally's ring stands (its hazard now carries a mark).
+- They are not mine to record (replays/, judged/): the capture's builder's, once a round.
+
+WHOLE RUN 42, alone and niced (nothing beside it on my machine but the clock and the log's tail), on badd43f1,
+4:48:44 to 5:43:11 AM MT, MEASURED:
+- npm test EXIT 1: plan-values --check ok, tsc 0; test files 1,200: 1,198 passed, 2 FAILED; tests 19,780:
+  19,677 passed, 2 failed, 6 expected fail, 80 skipped, 15 todo; vitest's own time 3,229 s.
+- THE TWO RED, both readers of the stored ride replays/la1-1-none-seed-3.json:
+  tests/sim/integration/stored-rides.test.ts ("the shortest stored ride of this tree's data set, played anew,
+  meets every checkpoint of its file with the same hash") and tests/sim/director/walls-ride.test.ts ("WALLS: the
+  stored ride replays/la1-1-none-seed-3.json of LA1.1 plays equal at every checkpoint and at its end").
+- npm run build exit 0. Free disk after it: 9.9 G. src/data/MANIFEST.json: not moved by me.
+- THE PROOF THAT THE TWO ARE THE STORED RIDE AND NOTHING ELSE (MEASURED 5:43 to 5:51 AM MT, a scratch, NOT
+  committed, restored after by git checkout): `node bots/run.mjs --record replays` on badd43f1 recorded 3 of 3
+  (each ends as its line says: the same steps and end tick as before); with those files the two red files and
+  tests/bots/replays.test.ts: 3 files passed, 11 tests passed. The judged six were not recorded anew by me
+  (tools/judged.mjs rides in a window; not mine).
+
+THE OTHER NEUTRAL LOOKS OF THE NAMED ELITES, lands 1 to 8, NONE BUILT in this sha (line numbers on badd43f1):
+- AURA, two cards whose plan says aura:
+  - LA3 Coven Mire-Witch, Drowned Toll: "one broken bone-green aura circle (3.00 L radius)" (ENEMIES-elites.md
+    l.207; l.573 "3.00 L bone-green aura"). cards.ts l.923 (its neutral mark, laid by play.ts `lay`).
+  - LA8 Chime Caller, Harmonic Cadence: "Crisp geometric octagonal broken bone-gold aura, radius 3.40 L" (l.552).
+    cards.ts l.1391 (rallyCard; one word more).
+- A RING THE PLAN DOES NOT CALL AN AURA, two rally cards (which word, if any, is not mine to pick):
+  - LA2 Alpha Dire Wolf, Pack Snarl: "Broken warm-ivory howl ring, radius 3.20 L" (l.120; l.570 "Warm-ivory
+    ring"). cards.ts l.804.
+  - LA4 Sun-Priestess, Solar Standard: "Broken warm bone-gold sunburst ring, radius 3.20 L, unfolds radially
+    around her planted staff point" (l.273); the zone after it is "a fixed ground aura zone" (l.275). cards.ts
+    l.1022.
+- BRACKET, one: the Sand Ridge an LA4 elite seeds, the land's rule's "0.70 s neutral broken tan bracket bounds a
+  1.50 L ridge" (ENEMIES-behaviours.md l.562; ENEMIES-elites.md l.26 "with the exact mark"; l.243, l.254 the
+  Obsidian Scarab Guard's two cards). play.ts l.1318 to l.1323: a hazard of effect 'solid' with no mark.
+- SPARK: none. No card of ENEMIES-elites.md names a neutral spark (the one hit of the word, l.479, is a
+  wind-up key of the Countess's rim, no ground mark).
+- BESIDE THE THREE WORDS ASKED, the contract's fourth, SPOT ("a neutral broken circle where a body will stand"):
+  every summon's circles are laid with no word at play.ts l.755 (one place for all): LA1 Houndmaster, Kennel
+  Call (l.75; cards.ts l.736); LA2 Elder Briar Witch, Briar Ring Call (l.152; cards.ts l.850); LA3 Coven
+  Mire-Witch, Drowned Toll (l.207; cards.ts l.918); LA5 Blizzard Caller, Drift Summon (l.350; cards.ts l.1133);
+  LA6 Brimstone Warlock, Cinder Muster (l.416; cards.ts l.1204); LA7 Armillary Countess (l.473, "one neutral
+  broken spawn circle per clamped Redcap"; cards.ts l.1251). The Kennel Call is land 1's: NOT built, since the order names the
+  aura, the spark and the bracket and the Rally alone (my pick; a question to the lead).
+- Not of the four words: the slow patches (Briar Snag, the Hex-Cross Root Glyph), hazards of effect 'slow' with
+  no mark (play.ts l.1463): the plan's "Neutral broken amber circle" (ENEMIES-behaviours.md l.791) has no word in
+  NEUTRAL_MARK_KINDS.
+
+PICKS: none new. 81 lines say PICK in my folder as before.
+
+NOT DONE:
+- No picture looked at: the marks' painter looks at the aura after this sha (the lead's word).
+- The judged six not recorded anew; the riders' nine replays' own check not run beyond tools/replay.mjs above.
+- The other cards of the list above.
+
+QUESTIONS:
+- The summons' circles as 'spot' (one line at play.ts l.755 for six elites, land 1's Kennel Call among them):
+  my pick: a rev of their own, red first, with the two auras of LA3 and LA8, in the round the capture's builder
+  records the rides anew (they move the rides again).
+
+## ELITES 32, R130: the Chime Caller's Cadence writes the contract's Enemy.rallyRefreshedAt on the tick of its pulse (Dec 5, 2026, 3:10 AM MT), branch agent/elites, code rev 85e245a644f7a01888c7d69ff18578e68b62c79d
+
+THE ORDER (the lead, Dec 4, 2026, 11:03 PM MT): "the contract has a new word, Enemy.rallyRefreshedAt ... Your play.ts
+l.904 to l.907 holds a refresh of its own (a named elites rally by host.link): write the word there too, red first,
+in the same round as the enemies builders fill, so that the stored rides move once." The enemies' builder named
+the line (its mail of Dec 5, 1:25 AM MT). T45 landed at 2:20 AM MT (main 739c642a); this rev holds that main by
+the merge 4c490be1. THE ROUND: T47, beside the enemies' builder's pack rev (the lead's mail of 2:24 AM MT).
+
+THE CHAIN, on ELITES 31 (bd13a3ce):
+- 4c490be11d0fd6c8a5f50ceeac29848d7da9af78: the merge of main 739c642a (T45).
+- 88af37a7dda0c9f349e3e1726668605135737e95: the test alone. MEASURED on it: chime-caller.test.ts 1 failed
+  ("expected undefined to be 147", the pulse's tick as the bed read it, typed nowhere), 13 passed.
+- 85e245a644f7a01888c7d69ff18578e68b62c79d: the rule. MEASURED: chime-caller.test.ts 14 passed; tsc 0. THE CODE
+  REV of whole run 41. Against main 739c642a it differs in two files: play.ts (5 lines) and the test (43 lines).
+
+WHAT CHANGED (src/sim/enemies/elites/play.ts, `refresh`, right after `host.link(e, live, bag.rallyUntil, false);`):
+`for (const o of live) o.rallyRefreshedAt = state.clock.tick;` and its comment. `live` is the list the pulse links
+again: the bodies the rally linked that still live and still stand linked. Nothing else of my folder changed.
+
+THE TEST (tests/sim/enemies/elites/chime-caller.test.ts, one new case, on my bed): three regulars linked by the
+Cadence, a fourth that comes after the link, one of the three fallen before the pulse. Before the pulse none says
+a refresh; on the pulse's tick the two living linked ones say that tick, the fallen one and the one never linked
+say none; as long again later the tick stands as written (one pulse only); a Caller that leaves before its pulse
+writes none. No number of the game is typed.
+
+WHAT THIS SHA DOES NOT HOLD, by reading (rg over src and tests on 85e245a6):
+- Nobody takes the word off on this sha: the enemies' builder's side (its `unlink` deletes it beside rallyUntil,
+  its host.link deletes it where a link is laid anew; STATED by its mail) is on its own branch, not on main
+  739c642a. My test does not ask the taking off: the bed's stand-in unlink is not the real host's.
+- Nobody of src reads the word on this sha (the only hits outside my folder: the contract's types.ts, its README
+  and tests/sim/contract/rally-refreshed.test.ts).
+- So the two revs are meant for one round, as ordered.
+
+STORED RIDES: the order says this moves them. MEASURED in whole run 41: no test failed, so no stored ride that a
+test of the whole run holds moved on this sha alone. Whether one moves beside the enemies' builder's fill:
+UNKNOWN, not run by me (its rev is not in my tree). The riders' nine replays: not run by me.
+
+WHOLE RUN 41, alone and niced (nothing beside it on my machine but the clock and the log's tail), on 85e245a6,
+2:21:47 to 3:09:40 AM MT, MEASURED:
+- npm test exit 0: plan-values --check ok, tsc 0; test files 1,200 passed, 0 failed; tests 19,779: 19,678
+  passed, 0 failed, 6 expected fail, 80 skipped, 15 todo; vitest's own time 2,834 s.
+- npm run build exit 0.
+- Free disk after it: 9.9 G. src/data/MANIFEST.json: not moved by me (equal to main 739c642a's).
+
+PICKS: none new. 81 lines say PICK in my folder as in ELITES 31 (play.ts 56, cards.ts 24, reads.ts 1).
+
+MEASURED AFTER ELITES 31 WAS HANDED IN (mailed then, written here now):
+- THE CORNERS' PAINT (the lead's hold of 12:38 AM MT; measured about 1:09 AM MT on bd13a3ce by a scratch test,
+  not committed, so every figure here is a probe's: STATED until a test holds it). 9 cards (6 rushes, the Lash,
+  2 strips), 76 rides, 72,120 corners of the hurting box: the scene's `inPaintedMark` says in for 72,120; the
+  painter's parts drawn in by 1/1024 of the outset 72,120, drawn out by as much 72,120, half an outset past
+  72,120, one and a half outsets past (in the tell) 0; the exact corner point 69,202 (the 2,918 misses read as
+  rounding on the seam; the cause was not traced). No fault found.
+- THE COUNT BY CARD on main f66c178e (T44), 12:37 to 1:06 AM MT, 32 rides, a probe's figures: 703 starts, 621 on
+  a tell's first tick, 82 later (74 in a recover, 4 in a strike, 3 in none, 1 in a tell), 0 hidden; equal line
+  for line to T43's.
+
+NOT DONE:
+- The count by card on the boxes' tree (ELITES 31 and later): offered to the lead for the next hand-in; it is
+  run after this hand-in, never beside a whole run, and mailed low.
+- The riders' nine replays: not run.
+- No look at a played game: nothing of this rev is painted.
+
+ROWS: O1088 (a mark of mine leaving the list between two steps): nothing is left to build by my reading (no path
+of the game does it; STATED, ELITES 30's block); the mapper is told, to put its closing to the lead.
+
+## ELITES 31, O785: the stand-in ends; a lane, a lash and a strip hurt, are told and ask their way out as their card's rectangle, the contract's box (Dec 5, 2026, 12:37 AM MT), branch agent/elites, code rev eb4b040471dfcb9848281d2dee1dab9d8f63b8e6
+
+THE ORDER (the lead, Dec 4, 2026, 9:30 PM MT, item 4): "row O785, a rev of its own after T44, red first: the boxes
+in the stand-ins place, as BUILD-36 rules (the box readers table reads right: tests/sim/integration/box-readers.test.ts
+is green in the whole run of the landed tree); it moves stored rides: say so in the hand-in." T44 landed at
+11:49 PM MT (main f66c178e, the lead's mail of 11:50 PM MT); this rev holds that main by the merge eb4b0404.
+
+THE CHAIN, on ELITES 30 (06c51521):
+- 0f4c7b295d160a732341258b37df3fa05404e0d7: the tests alone. MEASURED on it (the four files below): 24 failed,
+  443 passed.
+- ea3d187235415b82563fb75780ce6051c771c962: the rules. MEASURED: the four files 467 passed.
+- eb4b040471dfcb9848281d2dee1dab9d8f63b8e6: the merge of main f66c178e (T44). Nothing of my folders differs
+  from ea3d1872. THE CODE REV of whole run 40.
+
+WHAT CHANGED IN THE RULES (two places, src/sim/enemies/elites/):
+- cards.ts `lane`: gives the contract's box (shapeBox) from the lane's origin to its length, the card's width
+  across, square at both ends: the very box `rect` prints in Hazard.mark. With `from` and `to` it gives a
+  head's part of that box, its back edge at `from` and its front at `to`, both kept inside the lane.
+- play.ts `moved`: its return type takes the box (AnyShape). Nothing else of play.ts changed but its words:
+  `long`, `placeOf`, `boxRound` and `shown` knew a box already.
+- The PICK "a lane shorter than it is wide is a round as wide as it is long" FELL with the round end: a box is
+  as long as it is open. A lane of no length (a wall at its origin) is the contract's box of no length, its
+  middle point (src/sim/contract/shapes.ts), as the capsule of no radius was.
+- A shot stays the ground its disk sweeps, a capsule (`flight`): untouched.
+
+WHAT A PLAYER MEETS (STATED from the shapes, not looked at in a played game): the four corners of a Charge
+lane, of the Houndmaster's lash and of a Fissure strip now hurt and are told, where the round ends left them
+out; the head of a rush is as deep as its card's leading box says and no longer at least as deep as it is wide.
+The painted mark is the same rectangle as before.
+
+THE TESTS (tests/sim/enemies/elites/):
+- lanes.test.ts: the shape that is told and hurts is a box on every tick for a rush, a lash and a strip, a
+  capsule for a shot; the printed footprint is the shape as laid; nothing stands out of the rectangle; and the
+  rectangle's four corners, each drawn in by an eighth of the half width, are in the mark in its tell and
+  while it hurts (a round end leaves them out).
+- cards-window.test.ts: the cases of one card are one function (`windowCases`), asked of every card along the
+  ground's axes as before and of every card that prints a rectangle on a slant of an eighth of a turn; on the
+  slant the shape of the tell equals the box it prints and no print lies past what the way out is asked for.
+  The cases that laid the window between the stand-in's paint and the rectangle's are gone with the stand-in.
+- machine.test.ts, walls.test.ts: a lane's far end and a strip's line are read off the box.
+
+MEASURED, whole run 40 on eb4b0404, ALONE (nothing beside it but reads of the clock and of the log's tail),
+Dec 4, 11:53 PM to Dec 5, 12:36 AM MT: npm test exit 0; files 1,153 passed, 0 failed; tests 18,501: 18,403
+passed, 0 failed, 6 expected fail, 77 skipped, 15 todo (2,524.84 s); tsc 0 (in npm test); npm run build exit 0.
+Free disk after it: 11 G. MANIFEST: not moved by me (as main f66c178e holds it).
+MEASURED before the merge, whole run 39 on ea3d1872 (main aad6367d), alone, 11:11 to 11:52 PM MT: npm test exit
+0; files 1,127 passed, 0 failed; tests 18,165: 18,067 passed, 0 failed, 6 expected fail, 77 skipped, 15 todo;
+build 0.
+MEASURED, the quick list on ea3d1872: 138 files, 3,665 passed, 1 skipped.
+
+THE STORED RIDES: STATED by the order: it moves them. MEASURED: no test of either whole run that holds a stored
+ride or a hash went red. UNKNOWN: the nine stored rides of the riders builder's replay; I did not run it. A ride
+moves where a rider or a body stands in a corner of a named elite's lane, lash or strip, or in the ground a
+rush's round head held past its box.
+
+PICKS, `rg -c PICK` of src/sim/enemies/elites: 81 lines (play.ts 56, cards.ts 24, reads.ts 1); one fewer than
+ELITES 30 (the lane shorter than it is wide).
+
+NOT DONE: the count by card on the joined tree (32 rides), owed as one low line: it follows this hand-in. The
+refresh by Enemy.rallyRefreshedAt (play.ts l.904 to l.907): ordered for the round after T45, nothing before.
+The enemies' own lanes (../hand.ts `laneStandIn`) are D's and stand as they are.
+
+## ELITES 30, a living elite who withdraws at a warning lets go what his cards left on the ground; O958 and O1088 as one test; O1227 and O136 read (Dec 4, 2026, 10:58 PM MT), branch agent/elites, code rev 01d5fc3e1bea838bf462f58c65eebe89c0a721d7
+
+THE ORDER (the lead, Dec 4, 2026, 9:30 PM MT): "(1) row O1227: your keeper: no root and no Freeze on the planted
+staff; (2) rows O958 and O1088 as ONE test of yours: ... a Sand Ridge standing when the field is cleared: its
+crest falls with its mark; and a cleared shot of an elite is told as ended; red first where either fails; (3) row
+O136: the other veteran trims numbers, the rows mailed to the pipeline builder; (4) row O785, a rev of its own
+after T44, red first".
+
+WHAT THIS REV HOLDS (two commits over 495ca0f2, which holds main e72159e3):
+- 663fb055 the test alone, red: tests/sim/enemies/elites/field-cleared.test.ts, 7 tests on the real loop.
+- 01d5fc3e the mend: src/sim/enemies/elites/play.ts, `leave`, one block.
+
+THE FAULT, FOUND BY THE TEST (MEASURED red on 663fb055, 10:15 PM MT: 7 tests, 5 failed, 2 passed):
+ENEMIES-elites.md l.19 says of the warning "every living elite halts, cancels any in-progress attack tell, active
+ground hazard, rally link or pending summon, and withdraws", and the elites' own lines name the things (l.235
+"any active Sand Ridge", l.169 "active trail puddles", l.103 "clears marks"). My `leave` spent what the card
+under way held and left what a card had given to the ground to outlive its body (`own.stays`). So on the
+warning's first tick, with the elite gone:
+- a Scarab-Guard's Sand Ridge stood on, live under its crest (red 1) or still a bracket (red 2);
+- a Troll's pool of his wake lay live (red 3);
+- a Dire Wolf's snag lay live (red 4);
+- a Briar Witch's glyph, warned where her two bolts cross, lay in its tell (red 5; the two bolts were gone).
+Green before the mend: the Sun-Priestess's orb (gone on the first tick, no end told, never splits); the ridge of
+a Scarab-Guard KILLED before the warning (it stands through the clearing with its crest, no crest a tick without
+its live mark, both gone on the tick of the mark's own end).
+
+THE MEND: a body with health that leaves while a boss's warning runs (state.boss.stage 'warning'; the frame's
+`leave` names no way of leaving) has every hazard of his with `own.stays` spent on that tick, and a ridge's crest
+lowered with its mark. No end is told of any of it. After it: 7 of 7 green (MEASURED).
+Two PICKS, marked in play.ts at the block:
+1. l.19 "active ground hazard" names no kind: the patches that only slow (a snag, the Root Glyph) go too.
+2. l.19 speaks of a living elite: what a DEAD elite left stands to its own end (ENEMIES-behaviours.md l.517, "not
+   merely because their source gets hit"); the boss's clearing takes what of it harms, a ridge is left to its clock.
+
+IT MOVES RIDES (STATED by reading, not counted): any ride in which an elite withdraws with a ridge, a pool, a
+snag or a glyph of his on the field differs from that tick on. No stored ride of the tree moved: the whole run
+below holds every stored hash and has 0 failed.
+
+HOW THE TEST RIDES, said plainly (the file's header holds each line): the real loop and modules; the level's
+first elite is made due on tick 1 by the loop's own word (State.due.elites), so the director brings him and
+holds him for the withdrawal; the knight stands still (the bed's every-tick rider keeps away and no card begins)
+and rides off a ridge's bracket; his health is kept whole; in the two cases where a ridge must stand the director
+brings nobody after the elite (MEASURED with the regulars: a Sand Skitterer stood on the bracket at tick 306 and
+the ridge crumbled). These are stagings of a state, not rides a player made.
+
+THE FOUR ROWS:
+- O1088 (a mark of mine leaving the list between two steps): still no path of the game does it, STATED by reading
+  (boss/index.ts clearField spares a hazard with an effect; lords/frame.ts spares 'solid'; nothing of the rider,
+  the weapons or the director spends a mark of mine). What the order names is MEASURED by the test: at a middle
+  boss's warning a living elite's ridge falls with its crest on the first tick, a second before the clearing; a
+  dead elite's ridge is not taken by the clearing and its crest and mark go on one tick.
+- O958 (a cleared shot of an elite told as ended): no shot of an elite is on the field at the clearing in the
+  game: a living elite's are cancelled on the warning's first tick, a dead elite's went with him. The test holds
+  that no `hazardEnded` is said in his name on the first tick or on any tick to the lock. My hand sends no
+  `hazardEnded` for any shot and calls no `host.ended`; D's readers of an ended shot read D's own shots only
+  (STATED by reading skirmisher.ts). So "told as ended" is not built and not red: there is nothing to tell.
+- O1227: nothing to build. The keeper stands since d51fcf49: tests/sim/enemies/elites/module.test.ts l.336 to
+  l.392, "no root and no Freeze is laid on it, and it is never told held". MEASURED green on 495ca0f2
+  (`npx vitest run tests/sim/enemies/elites/module.test.ts -t "planted"`: 16 passed, 32 skipped) and in the
+  whole run below.
+- O136: no row to mail. MEASURED on this tree: `views.eliteTrimNumbers` holds all 16 named elites' trims and 46
+  names of numbers, and my reads.ts reads them (`eliteTrimNumber`, `eliteTrimClass`). Two holes that are the
+  plan's own, each a marked PICK, not a data row: cards.ts l.931 (ENEMIES-elites.md l.224 names no class for
+  Ring 3) and l.1315 (l.525 names no strike time for the star).
+- O785: NOT DONE, a rev of its own after T44 lands, as ordered.
+
+MEASURED, whole run 38 on 01d5fc3e, alone (10:16 to 10:57 PM MT; beside it I read the clock and the log's tail,
+nothing else): npm test exit 0; files 1,127: 1,127 passed, 0 failed; tests 18,143: 18,045 passed, 0 failed, 6
+expected fail, 77 skipped, 15 todo; vitest 2,418 s; tsc 0 (inside npm test); npm run build exit 0. Free disk 9.7 G.
+Quick list before it (my folders and five neighbours): 138 files, 3,643 passed, 1 skipped.
+PICKS: `rg -c PICK` 82 lines (play.ts 56, cards.ts 25, reads.ts 1); 2 new, both in play.ts `leave`.
+MANIFEST not moved.
+
+QUESTION, with my pick: should an elite's shot that ends at its reach or at a wall say `hazardEnded`, as a
+skirmisher's does? Today none does. My pick: nothing built until D or the sound's owner names a reader of it.
+
 ## ELITES 29 b, the measure of marks that leave the window after their tell began (Dec 4, 2026, 9:44 PM MT), branch agent/elites, the script 043a2d01f911b61dfc9a5fa568f19bb9dd808041 over ELITES 29 a2e29efa03afbd31b85a8191d8c420b5bcd6c646 (no file of src changed; nothing built)
 
 THE ORDER (the lead, Dec 4, 2026, 8:57 PM MT, point 4 of his ruling on ELITES 29): "A mark that leaves the window

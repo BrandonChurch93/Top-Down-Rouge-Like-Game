@@ -157,42 +157,6 @@
    ],
    "stance": 191.0
   },
-  "flinch-1": {
-   "sheet": "original/t1_flinch.png",
-   "sheetSha256": "e0f0b0012ac42d54a64b38fa8936543d87ea868be3b807966741c24cd59ba878",
-   "sheetBox": [
-    759,
-    44,
-    1475,
-    669
-   ],
-   "factor": 0.6233,
-   "box": [
-    228,
-    350,
-    446,
-    390
-   ],
-   "stance": 284.0
-  },
-  "flinch-2": {
-   "sheet": "original/t1_flinch.png",
-   "sheetSha256": "e0f0b0012ac42d54a64b38fa8936543d87ea868be3b807966741c24cd59ba878",
-   "sheetBox": [
-    1531,
-    72,
-    2160,
-    671
-   ],
-   "factor": 0.6233,
-   "box": [
-    326,
-    367,
-    392,
-    373
-   ],
-   "stance": 185.5
-  },
   "shove-tell-1": {
    "sheet": "original/t1_shovetell.png",
    "sheetSha256": "178eff123feaba0cf0407c03b24524a7648f682f8da31f96f9bdeeac28dbf767",
@@ -606,6 +570,44 @@
     459
    ],
    "stance": 197.5
+  },
+  "flinch-1": {
+   "sheet": "original/t2_flinch.png",
+   "sheetSha256": "18a52418b5bef3fb4b5b29cacfecb8cce500e7ff22c7ea13c1368050bcc60d7b",
+   "sheetBox": [
+    747,
+    52,
+    1457,
+    659
+   ],
+   "factor": 0.63482,
+   "own": 1.1,
+   "box": [
+    270,
+    316,
+    496,
+    424
+   ],
+   "stance": 242.5
+  },
+  "flinch-2": {
+   "sheet": "original/t2_flinch.png",
+   "sheetSha256": "18a52418b5bef3fb4b5b29cacfecb8cce500e7ff22c7ea13c1368050bcc60d7b",
+   "sheetBox": [
+    1505,
+    70,
+    2156,
+    665
+   ],
+   "factor": 0.63482,
+   "own": 0.98,
+   "box": [
+    326,
+    370,
+    405,
+    370
+   ],
+   "stance": 185.5
   }
  }
 }

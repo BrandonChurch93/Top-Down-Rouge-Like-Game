@@ -7,6 +7,7 @@
 //   --in 2           how far inside the wall the goal lies, in L        --lower   the wall of the greater y
 //   --near 0.3       how near the goal the ride ends, in L              --seconds 40   the most seconds of the rules' clock
 //   --wait 0         then stand for so many seconds of the rules' clock (what falls lies where it fell)
+//   --side           the wall of the least x: the goal lies --in inside it, --along from the start along y
 //   --name <word>    a word in the files' names (two rides of one level)
 //   --seed 20261202  --row computer   --out out/work/floors/game-still   --interface off (the field alone, too)
 // THE RIDE IS THIS SCRIPT'S OWN (no committed replay): from the level's start the rider steers straight at
@@ -32,12 +33,13 @@ const inside = typeof a.in === 'string' ? Number(a.in) : 2;
 const near = typeof a.near === 'string' ? Number(a.near) : 0.3;
 const seconds = typeof a.seconds === 'string' ? Number(a.seconds) : 40;
 const lower = Boolean(a.lower);
+const side = Boolean(a.side);
 const wait = typeof a.wait === 'string' ? Number(a.wait) : 0;
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/game-still';
 const NEEDS = ['startRun', 'gameState', 'queueInputs', 'advance', 'gamePng', 'run', 'layout'];
 
 /** The ride, in the page: steer at the goal, a step at a time; the same answers to an open reward as the walls' dev page gives. */
-const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS]) => {
+const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS, sideWall]) => {
   const show = window.showcase;
   const answer = (state, overlay) => {
     if (state.run.gateTick < overlay.inputFrom) return [];
@@ -50,7 +52,7 @@ const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS]) => {
   const first = show.gameState();
   const bound = low ? first.field.bounds.y1 : first.field.bounds.y0;
   if (bound === null) throw new Error('the legal ground has no such wall');
-  const goal = { x: first.rider.pos.x + alongX, y: low ? bound - inY : bound + inY };
+  const goal = sideWall ? { x: first.field.bounds.x0 + inY, y: first.rider.pos.y + alongX } : { x: first.rider.pos.x + alongX, y: low ? bound - inY : bound + inY };
   let end = 'stepCap';
   for (let steps = 0; steps < 2 * maxS * hz; steps++) {
     const state = show.gameState();
@@ -107,7 +109,7 @@ try {
       // (setWindow: the run rests, then the app sends its `view` input with the strip's depth). Without it the
       // camera holds a square at the wall and a wide window never shows the wall at all (MEASURED, Dec 4).
       await p.page.evaluate((name) => window.game.setWindow(name), win.name);
-      const ride = await p.page.evaluate(RIDE, [along, inside, near, seconds, lower, grid, hz, wait]);
+      const ride = await p.page.evaluate(RIDE, [along, inside, near, seconds, lower, grid, hz, wait, side]);
       for (const on of a.interface === 'off' ? [true, false] : [true]) {
         const bytes = pngBytes(await p.page.evaluate((o) => window.showcase.gamePng({ interface: o }), on));
         const name = `game-${level}-${typeof a.name === 'string' ? `${a.name}-` : ''}${lower ? 'lower-' : ''}${win.name}${on ? '' : '-plain'}.png`;

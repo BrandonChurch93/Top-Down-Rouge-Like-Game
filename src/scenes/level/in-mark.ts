@@ -22,7 +22,7 @@
 //    item of the kind `shot`, which is an enemy's alone (model.ts, isShot: a hazard of the state).
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settingNumber } from '../../data/index';
-import { hazardLookParts } from './kinds';
+import { hazardLookParts, shotLiftL } from './kinds';
 import type { DrawItem } from './kinds';
 import { inCut } from './wall-clip';
 import { paintNumbers } from '../../world/marks/numbers';
@@ -194,11 +194,16 @@ const RIM_HAIR = 1e-9;
  */
 export function inMark(list: readonly DrawItem[], x: number, y: number, clearL: number = shotClearL()): boolean {
   const outset = markOutsetL();
+  const lift = shotLiftL();
   for (const it of list) {
     if (it.kind === 'hazard') {
+      // A mark's second item (kinds.ts, DrawItem.line) is the mark the first already said.
+      if (it.line === true) continue;
       if (inPaintedMark(it, x, y, outset)) return true;
     } else if (it.kind === 'shot') {
-      if (hypot(x - it.x, y - it.y) <= clearL) return true;
+      // About the DRAWN missile (game-plan/BALANCE-feel.md l.206): the item says its ground point, and it is
+      // drawn the flight height up the screen from there (kinds.ts, shotLiftL).
+      if (hypot(x - it.x, y - (it.y - lift)) <= clearL) return true;
     }
   }
   return false;
@@ -333,14 +338,17 @@ export function markOver(list: readonly DrawItem[], x0: number, y0: number, x1: 
   const hx = Math.abs(x1 - x0) / 2;
   const hy = Math.abs(y1 - y0) / 2;
   for (const it of list) {
-    if (it.kind === 'hazard' && boxTouches(it, cx, cy, hx, hy, outset)) return true;
+    if (it.kind === 'hazard' && it.line !== true && boxTouches(it, cx, cy, hx, hy, outset)) return true;
   }
   return false;
 }
 
-/** The danger marks of a picture's list, into `out` (emptied first): what markOver asks. */
+/**
+ * The danger marks of a picture's list, into `out` (emptied first): what markOver asks. Each mark once: its
+ * second item (kinds.ts, DrawItem.line; R123) is the same mark and is left out.
+ */
 export function hazardsOf(list: readonly DrawItem[], out: DrawItem[]): DrawItem[] {
   out.length = 0;
-  for (const it of list) if (it.kind === 'hazard') out.push(it);
+  for (const it of list) if (it.kind === 'hazard' && it.line !== true) out.push(it);
   return out;
 }

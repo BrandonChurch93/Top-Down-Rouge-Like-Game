@@ -71,6 +71,539 @@ SHA: the Skylord says 'air' while its bag's `air` is 'air', 'out' while it is 'o
 `Beat.under` says 'under' from the tick the body goes under to the tick it comes up, and then what the body
 said before. A signature never writes `Enemy.pose`.
 
+`skylordBlink(ctx, fight, body)` (`skylord.ts`; THE SENDERS OF LANDS 3 TO 8, below): the eye-spots' one call, for a
+signature's own key (SIGNS B's Lost in the Dust key 3); it says the moment for the stronger form alone and
+types the cue at one place of the folder. `Role.entry?(state, ctx, fight, body)` (`role.ts`): a tick of the
+entry, optional, called by the frame (the boss builder's one line) on every tick of the entry.
+
+## THE ROLLING KEG'S TWO FACTS; inLiveMark skips a harmless hazard; the checkpoint reading; ONE sha on T47's main, for T48 (Dec 5, 2026, 11:01 AM MT)
+
+Branch agent/boss-2. THE CODE'S SHA: 9123f012656e98cb8a70bee90eda8abe5e2826a7; the hand-in is the commit of
+this report over it (words of work/reports alone). It holds main 1fe21cdc332245c9fd7e1812825e96689e230025
+(T47 landed) by the merge 2e3d46d5. Against that main it moves seven files: src/sim/boss/bombardier.ts,
+role.ts (words), warlord-la8.ts; tests/sim/boss/bombardier-roll-place.test.ts and
+warlord-la8-live-mark.test.ts (new), lands-moments.test.ts; this report.
+
+**MEASURED on 9123f012, the whole run ALONE (nothing beside it on this machine), nice 15.**
+- `npm test`, 9:56:00 to 10:59:04 AM MT, exit 0: 1,288 files, 1,288 passed, 0 failed; 21,194 tests: 21,083
+  passed, 0 failed, 6 expected fail, 90 skipped, 15 todo. tsc --noEmit inside it and alone before it: 0 errors.
+  Against the lead's figure for main (1,286 files, 21,180 tests): two files more (mine), 15 tests more, one
+  todo less (below).
+- `npm run build`, after it, alone: exit 0, ended 10:59:21 AM MT; dist 3,683 files.
+- The disk's two minutes at nought (10:08 to 10:10 AM MT, the lead's mail of 10:14 AM MT) fell inside this
+  run: it shows no red, no ENOSPC and no "No space" (rg on the log: none).
+- After it: picks 2,111 in 448 files (work/PICKS.md put back); the sound's owed tool (SOUND_OWED_WRITE=1): 4
+  passed of 4 and tests/sound/owed.json NOT moved (git status clean: this rev builds no sender); the probe
+  (never committed): 7 errors, none in src/sim/boss; the trailer once on each of my seven commits.
+- Free disk at the hand-in: 7.6G of 25 G.
+- THROWN AWAY: a quick list on 9aa2ac68 (before the merge), begun 9:37:21 AM MT, killed by me at 9:54:30 AM MT
+  when main landed (the tree was to move under it); 305 files had passed and none had failed.
+- NOT RUN: `npm run replay` on this sha (the nine stored rides are all LA1.1, a Giant and the Breaker: no
+  Bombardier, no Hierarch, so by reading none moves; UNKNOWN by a run); the riders' table; the captures; the
+  played check; the whole gate. The quick list was not run apart: the whole run holds its files.
+
+**TWO SMALL THINGS MORE in 9123f012.**
+- src/sim/boss/role.ts, PART_FORM's comment (words only): a part that is a thing is a hard body for the
+  weapons and is NOT big since the lead's ruling of 3:53 AM MT (O1229; src/sim/weapons/frame.ts `isBig`,
+  `hardBody`, `thing`, on main since T47). The old words said it was big.
+- tests/sim/boss/lands-moments.test.ts: the todo "the frame calls a role's `entry` on every tick of the
+  entry" is met on main (the boss builder's 2cd8a1a0; tests/sim/boss/entry-call.test.ts holds it on the real
+  loop with a moment of an entry key said through the frame) and is now a comment. No check taken away: a
+  todo held nothing. MEASURED: that file 40 passed, 0 failed, 1 todo.
+
+**A CORRECTION of the section below.** The quick list on 7425e608 was still running when that section was
+written. It ended green at 7:01:25 AM MT: MEASURED 318 files, 6,470 passed, 0 failed, 11 skipped, 12 todo of
+6,493.
+
+**THE REPLAY ON T47's HEAD (the lead's ask of 8:36 and 8:47 AM MT).** MEASURED: `nice -n 15 npm run replay`
+on e540cad43e974fe3707873db992d507f640df081 (tree 95ec2ed75f66872c2250c07b6f375c576c431ebf), alone,
+8:48:03 to 9:26:52 AM MT: PASS 9 of 9, exit 0.
+
+**THE CHECKPOINT READING (asked before the build, the lead's word of 8:49 AM MT). By reading, STATED.**
+- A checkpoint DOES read fight.own. `hashState` (src/sim/contract/hash.ts l.158 to l.167) walks every key of
+  the state but the ones left out; src/sim/contract/README.md l.137: "covers the whole state but `log`".
+  `state.boss` is the fight (src/sim/contract/types.ts l.1671, `boss: BossFight | null`), and `own` is in it.
+  Checkpoints are made by `ctx.checkpoint`: src/sim/loop/sim.ts l.397 ('livePlay', by the clock) and l.128,
+  l.213 to l.325 (end, pause, background, before a chest or a hand); src/sim/boss/index.ts l.3691
+  ('bossWarning'), l.3311 and l.3331 ('bossDeath'), l.3186 ('runnerExit').
+- So: with `heading`, `fx`, `fy` in the bag from the fight's first tick, EVERY checkpoint taken inside a
+  Bombardier's fight hashes otherwise than one recorded before this rev, whether a keg rolls or not.
+- The recorded rides of the repo (`git ls-tree -r origin/main`, replays/ and judged/): replays/
+  la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3; judged/ la1-1-none-seed-20261202 (ipad,
+  phone-sideways, phone-upright, wide), la1-1-none-seed-20261203-phone-upright, la1-1-none-seed-20261205-wide.
+  All nine are LA1.1: its fights are a Giant and the Breaker (ENEMIES-bosses.md l.910 to l.921 and
+  src/data/levels.json; the Bombardier's first is L3). NONE meets a Fuse Roll or a Bombardier.
+- The riders' table (bots/out/levels.md, bots/out/LA1.1.md): `rg -ci hash` on both is 0. It holds ends,
+  ticks and counts and no state hash; no rule reads the three fields, so no count of it moves.
+- No test types a state hash of a Bombardier's ride (`rg` for a quoted hex of 16 or more in tests/: none in
+  tests/sim). One test holds the whole KIT's roll by toEqual (tests/sim/boss/bombardier.test.ts l.192,
+  `k.roll`, the kit and not the bag): it does not move. MEASURED: tests/sim/boss/bombardier*, 13 files, 297
+  passed, 0 failed.
+- MEASURED by the whole run above: no test outside tests/sim/boss reddens with the three fields in the bag.
+
+**THE ROLLING KEG'S TWO FACTS (the lead's ruling of 8:49 AM MT on the scene builder's ask).**
+- src/sim/boss/bombardier.ts, the bag `fight.own.bombardier.roll` gains `heading`, `fx`, `fy` (its words at
+  l.363 to l.376). `heading`: the lane's way, an angle, written ONCE at the lock (`startRoll`); it is the
+  lane's and not `aim`, the body's facing, where a signature throws from another place. `fx`, `fy`: the point
+  of the keg's FRONT edge (ENEMIES-bosses.md l.155): the lane's start while the keg waits, then written on
+  each live tick in `clocks` from the same sum that places the band that hurts; the lane's end on the last
+  live tick. Once the keg is spent or cleared (`id` -1) the three stand as last written.
+- No rule reads them, no rule moved, no number typed. ONE PICK (l.155): the point is the front, the painter
+  sets his picture's middle back by his own drawn radius.
+- RED FIRST: 09f587dc, tests/sim/boss/bombardier-roll-place.test.ts, MEASURED 7 failed of 7. MEND: 6fde56c8,
+  MEASURED 7 passed of 7. The seven: the lock and the tell; each live tick against the front rim of the
+  hazard that hurts; a lane the ring wall cuts short; a signature's throwing place; a waiting keg cleared by a
+  stagger; a rolling keg that rolls on through a stagger (l.160); a keg a Rise again spends (LR34).
+- NOT a case: a keg stopped by a prop. A prop stops no keg (bombardier.ts l.31 to l.32; LR71, role.ts
+  toFirstWall): the lane ends at the first wall and at no prop. A stun clears only a waiting keg.
+- TOLD: the scene builder, the three names, 9:34 AM MT, at 6fde56c8.
+
+**inLiveMark SKIPS A HAZARD WHOSE EFFECT IS none (the lead's ruling of 9:09 AM MT; LA8-dawnreach-terrace.md
+l.173; src/sim/contract/types.ts l.1002 to l.1003).**
+- WHAT I CHANGED IN A FILE THAT WAS SIGNS B's (taken for this one child on the lead's word of 9:29 AM MT;
+  his YES of 9:31 AM MT; he takes the file back as it now stands): src/sim/boss/warlord-la8.ts, the function
+  `inLiveMark`, now at l.225 to l.235: its one line of rule gains `h.effect !== 'none'` (l.234) and its comment says
+  why. Nothing else of that file moved. A slow patch and a solid's ground go on holding the side.
+- RED FIRST: a67d0041, tests/sim/boss/warlord-la8-live-mark.test.ts (mine, new), MEASURED 2
+  failed and 6 passed of 8: the harmless ring held the side at a call and at a chime. MEND: cfbca15d,
+  MEASURED tests/sim/boss/warlord-la8*: 3 files, 138 passed, 0 failed.
+- It rides T48 only together with ELITES 34 (5da759ce) and the enemies' clearAt (fbc8af8b): neither is in
+  this branch; alone it changes no fight of today (no maker lays a live hazard of effect none in that fight
+  before ELITES 34: STATED by the lead's and the boss builder's reading, UNKNOWN by a run of mine).
+
+## THE HART'S WALL IS A SOLID; O1407's stale words; the fallen block's two facts; main 5c604899 joined, for T47 (Dec 5, 2026, 6:53 AM MT)
+
+Shas, oldest first, all on `agent/boss-2` over 68eb324e (TAKEN for T47 at 4:14 AM MT):
+red bd11d0b6907de266661649880754b6951b3e3b90, mend 1f9224f229db25ed594489aa614273cf6afa6eab (the wall, the time out
+of reach, O1407); red 44f2eff6ab8a11606b72173a2a9b164e0328087f, mend 7e76c0122c33e43f1ef266c78b5e9a304a03a4e9 (the
+block's two facts); merge of main 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46 landed): 7425e60875157d01a4b9644c7593bdf9e843ec17;
+this report's commit over it is the hand-in.
+
+### What it holds
+
+1. THE HART'S BRAMBLE WALL IS A SOLID (found while reading for O1407; not a row of OWED; LA2's Runner, so not a
+   fault of the first ten minutes). `game-plan/boss-cards/LA2-blackwood-weald.md` l.168: "they are solid to both
+   riders while live, for `hart.bramble.life_s`". Before: the role kept the rings in its bag (`solids`) and raised
+   nothing, so the wall stopped nobody. Now `raiseWall` (runner.ts) raises each ring as a barrier of the field
+   (`field.raise`, CONTRACT 3, S1; `passUntilClear`, owner the boss) on the first tick at or past the end of its
+   tell, to the wall's time; `rest()` lowers them. Everybody reads it through `solidsOf` (the contract's one
+   reader), so the Runner's own footing rounds it too. Proof: `tests/sim/boss/runner-wall.test.ts` (6 tests).
+   PICK (l.168 names no fate of a wall whose Runner dies or is through its gate): it stands to its time, as a
+   fallen block of the Skylord. UNKNOWN: whether the scene draws a barrier of the boss's (not read by me).
+   STATED, not mine to edit: `src/sim/boss/runner-la2.ts` l.44 to l.46 (SIGNS A's) still says the wall "stops
+   nobody until the role does"; told to SIGNS A.
+2. EVERY RUNNER'S TIME OUT OF REACH BY ITS NAME (LR63): `unreachableMaxS` was null for lands 2 and 3 (their cards
+   write no setting's name) and is now read for every land as `<runner>.unreachable_max_s`, `<runner>` from the
+   data's view `runnerLand`; the data holds all eight. One PICK gone with it. Proof: tests/sim/boss/runner.test.ts,
+   "the Runner's time out of reach, land by land (LR63)". STATED: nothing of src reads `kit.unreachableMaxS` yet.
+3. O1407, STALE WORDS (comments alone, each read against the code first): warlord.ts (the three names the data
+   holds since DV16; what `writeGuards` writes; what stands in the bag alone), runner.ts (the gate beyond a wall
+   is RULED, Dec 4, 10:11 PM MT; the weapon point still waits), runner-la1.ts (`runner.burst_s` named since DV15),
+   skylord.ts and skylord-la1.ts (the block is a solid, a block has a body where its signature asks a target),
+   bombardier.ts (the four names of DV17), role.ts (`namedOrNull`).
+   NOT in this sha: role.ts's comment on `isBig` (l.1408), which waits for the weapons' mend on main.
+4. THREE READERS WITH NO CALLER REMOVED from role.ts: `cardMeasure`, `cardWords`, `cardCount`. MEASURED by
+   `git grep` over src/sim/boss and tests/sim/boss: none on this branch, none on origin's agent/lords-ride,
+   agent/signs-b-b319, agent/boss-39, agent/signs-a-b093, agent/signs-a, agent/signs-a-needle, agent/signs-a-guard,
+   agent/signs-b, trial/t46 (at 4:53 AM MT); tsc 0 on the merge with main 5c604899.
+5. THE FALLEN BLOCK'S TWO FACTS FOR ITS PICTURE (the floors' ask of 5:20 AM MT, by the lead's ruling 4 of 5:15 AM
+   MT on WALLS 10). In the Skylord's bag, for the scene alone, no rule reads them:
+   - `Block.lanedAt?: Tick`: the first tick a lane locked that ends at the block; absent while none has.
+   - the bag's `gone?: GoneBlock[]`: `{ id, x, y, r, hx?, hy?, lanedAt?, at, ended }`, `ended` one of `shattered`
+     (a dive ended against it, or a weapon broke it), `spent` (its life ran out), `taken` (its signature took it
+     before an attack); absent while none went.
+   PICK (l.444 and LA1 l.122 name no time an end is shown): `gone` is kept for the fight's length.
+   Proof: `tests/sim/boss/skylord-block-ends.test.ts` (10 tests). One expect of mine moved with it, no check taken
+   away: tests/sim/boss/skylord-la1.test.ts, "the block never moves", now holds the block as it fell with
+   `lanedAt` of the lock.
+   THE HASH: both fields are state, so a fight of a Skylord hashes anew from the first lane that ends at a block
+   or the first block that goes. Level 1-1 holds a Giant and the Breaker (src/data/levels.json), so the nine
+   stored rides do not meet it (STATED by that read; the rides were not ridden on this sha).
+
+### The seams' list
+
+No seam added or changed. `RunnerSeams.spill`'s answer `{ neutral, solidS }` now makes real barriers.
+
+### MEASURED
+
+- On 7e76c0122c33e43f1ef266c78b5e9a304a03a4e9 (before the merge), ALONE, nothing beside it: `nice -n 15 npm test`
+  5:37:30 to 6:27:05 AM MT, EXIT 0: plan-values --check passed, tsc 0, vitest 1,206 files passed of 1,206;
+  19,755 passed, 0 failed, 6 expected fail, 80 skipped, 16 todo of 19,857. Then `nice -n 15 npm run build`,
+  EXIT 0 at 6:27:19 AM MT: dist 3,671 files, 122,565,906 bytes. Free disk before: 8.2 G.
+- On 7e76c012: the probe (never committed) 7 errors, 0 in src/sim/boss less lords/; picks 2,033 in 422 files
+  (2,032 before: one PICK gone with the time out of reach, one new at `raiseWall`, one new at `keepBlocks`);
+  tests/sound/owed.json by the sound's tool (`SOUND_OWED_WRITE=1`): unmoved (git status empty).
+- On the merge 7425e60875157d01a4b9644c7593bdf9e843ec17 (main 5c604899 joined; no conflict; the four files of
+  src/sim/boss and tests/sim/boss it moved are none of mine: skylord-la3.ts, skylord-la7.ts,
+  tests/sim/boss/lords/ipad-lord-camera.test.ts, tests/sim/boss/skylord-la7.test.ts): `npx tsc --noEmit` 0;
+  picks 2,063 in 433 files; the quick list (tests/sim/boss, tests/sim/weapons, tests/engine-math.test.ts,
+  tests/no-clock.test.ts, tests/sound; 318 files) begun 6:28:14 AM MT: 317 files passed and none failed when
+  this was written at 6:53 AM MT; tests/sound/deaf.test.ts (the sound's) was still running.
+- Reds before mends: bd11d0b6 (runner-wall.test.ts 3 failed, 3 passed; runner.test.ts 2 failed; tsc 4 errors);
+  44f2eff6 (skylord-block-ends.test.ts 7 failed, 3 passed of 10; tsc 14 errors, all in that file).
+
+### NOT RUN
+
+- A whole `npm test` and `npm run build` on the merge 7425e608 (the whole run stands on 7e76c012, its first parent).
+- The end of the quick list on the merge (tests/sound/deaf.test.ts), the probe and the sound's tool on the merge.
+- `npm run replay` on any sha of this rev (T47 records every ride anew at the join).
+- No scene, no picture, no sound was looked at or heard: the wall and the block's facts are rules alone.
+
+### For the lead, on other shas (mailed at the time)
+
+- The nine stored rides on T46's join 7e959ab6 (tree b7081901): PASS 9 of 9, EXIT 0, 4:15:27 to 4:47:21 AM MT.
+- The nine stored rides on T46's child 958ffeb0 (tree d93120f2): PASS 9 of 9, EXIT 0, 4:59:34 to 5:31:07 AM MT.
+  Log kept at /tmp/replay-t46child.log on my machine.
+
+## CART_COINS THROUGH THE DATA'S VIEW; with O895 and the real-frame tick, for T47 (Dec 5, 2026, 3:38 AM MT)
+
+On the branch's head, which holds main `739c642a` (T45 landed) by the merge `6db476f4`. The code measured
+is `ff2b34e5b1be60b2380acbaae2258fb1ccad1196`; this commit adds the report alone.
+
+1. **The stronger Runner's cart spills what each land's own card names** (red `9bed8103`, mend `ff2b34e5`).
+   Card R4, Recovery (ENEMIES-bosses.md l.593 "then thumps down, spilling extra coins"). runner.ts's typed
+   table `CART_COINS` (the Keep alone) is gone; `runnerKit`'s cart reads pouches and coins by the names the
+   data's view `runnerStrongerSpill` (DV47) gives for the land. What a player now meets, from level 7 of
+   land 2 on: lands 4 to 8 spill their own named coins at the thump (before: nothing); lands 2 and 3 spill
+   the kit health spill, pouches and coins both ("Shrine Swing recovery uses the same spill",
+   LA2-blackwood-weald.md l.172; before: nothing). The Keep is as it was. Each is one coin event, counted
+   against `runner.trail_gold_cap` as every spill is, and says the land's coin sound as every spill does.
+   The test: tests/sim/boss/runner.test.ts, one case a land (8), the expected counts read from the data by the
+   view's names, never from the kit. RED MEASURED 2:44 AM: 7 failed (lands 2 to 8), 58 passed, 1 todo of 66.
+2. **The mapper's O895** (red `eb21cf8d`, tsc 1 error; mend `e4ec3c9e`): `WarlordSeams.marksOf`'s `neutral`
+   and the bag's `trails.shapes` are `HazardShape`. Types and one comment; no motion.
+3. **A tick is no hit, on the real frame** (`73f6773f`, tests alone): the slab and the clapper.
+
+### MEASURED on ff2b34e5
+
+- THE WHOLE RUN, ALONE: 2:49:26 to 3:37:40 AM MT, 2,886.96 s. `npm test` EXIT 0 (plan-values --check, tsc
+  --noEmit, vitest): 1,204 files passed of 1,204, 0 failed; 19,731 passed, 0 failed, 6 expected fail, 80 skipped,
+  16 todo of 19,833. `npm run build` EXIT 0 (3:37:54 AM). Beside it on my machine: the loop that waited on its
+  log and three reads of that log (date, sed, rg); no other run, no edit, no mail.
+- Before it: tsc 0; tests/sim/boss/runner* with lands-moments and still-knight, 18 files, 499 passed, 5 todo of
+  504 (2:45:20 to 2:47:52 AM); tests/sound/owed.json unmoved by the sound's own tool (4 of 4, `git status`
+  empty); THE PROBE (never committed) 7 errors, 0 in src/sim/boss less lords/; `node tools/picks.mjs` 2,032
+  picks in 422 files, none new of mine (work/PICKS.md put back).
+- Free disk after the whole run: 8.3 G of 25 G (`df -h`, 3:38 AM).
+- THE RIDES, after the whole run and alone: `npm run replay` (tools/replay.mjs --twice --all-rates) on
+  ff2b34e5's tree, 3:38:57 to 4:10:05 AM MT, EXIT 0: PASS 9 of 9 (replays/ three, judged/ six), each equal at
+  every checkpoint and at the end, played twice, and at 30, 60 and 120 pictures a second. Beside it: reads of
+  files and of its log, one `git fetch` of the mapper's branch, two mails; no test, no build, no edit of src.
+- A YES OF MINE, a PICK on the lead's word of 10:32 PM ("where a wrong pick costs little you build on your pick
+  and say so"), 4:01 AM MT to the weapons' builder: it may move ONE expect of tests/sim/boss/warlord-la1.test.ts
+  (l.183, `isBig` of the standard, to false) and the words of l.165 to l.168 and the title, in ITS rev, with the
+  lead's ruling of 3:53 AM MT on O1229 as the weapons' builder STATED it ("a part that is a THING is NOT big").
+  No other line of mine; I leave l.158 to l.196 alone until its sha is on main. MEASURED by rg on ff2b34e5:
+  nothing of src/sim/boss less lords/ calls `isBig`; the one hit is the comment at role.ts l.1443, which goes
+  stale with that mend and is mine to mend after it lands. To undo: say no, and I move the expect over its sha.
+- NOT RUN: the gate; any ride in a browser. No stored ride was made again by me. Every stored and judged ride is
+  of LA1.1 (MEASURED by the files' names: replays/ three, judged/ six), where the Keep's cart spills as before
+  and no cart of lands 2 to 8 is met.
+
+### NOT DONE
+
+- The todo at tests/sim/boss/lands-moments.test.ts l.365 (the frame calls `entry`): turns when J's `2cd8a1a0`
+  (STATED by J, not handed in at 2:28 AM) is main.
+- "Faster as the bar empties" (the escape bar's ticks): todo, the plan names no rate.
+- SIGNS A's A2 and A3: not built, by my judgement in the section below.
+- B051, B052 (the sound's ride), B668 (the scene's), B319 key 3 (SIGNS B's): as they stood.
+
+## FOR T46: main 739c642a (T45 landed) joined to 058b9cc9, ONE sha (Dec 5, 2026, 2:43 AM MT)
+
+By the lead's mail of 2:20 AM MT. No code of mine is new in this sha: it is `058b9cc9` (taken for T46 at 1:43 AM)
+with main by a merge, `f26da33b40f0a9851cbfe9ce1d6a3a19f5d0d9a3`, no rebase, no force, no conflict.
+
+- WHAT MOVED: no file of mine. Of src/sim/boss, tests/sim/boss and tests/sound the merge brings
+  src/sim/boss/lords/seam.ts, five files of tests/sim/boss/lords/ and tests/sim/boss/giant-heavy-level.test.ts alone
+  (MEASURED by `git diff --name-only 058b9cc9 HEAD`). package.json and package-lock.json: unmoved.
+- MEASURED on the merge: `npx tsc --noEmit` EXIT 0 (2:21 AM). The quick list (tests/sim/boss, tests/sim/weapons,
+  tests/engine-math.test.ts, tests/no-clock.test.ts, tests/sound), 2:21:18 to 2:41:09 AM MT, 1,188.69 s, EXIT 0:
+  311 files passed of 311; 6,273 passed, 0 failed, 11 skipped, 13 todo of 6,297. `npm run build` EXIT 0 (2:41:27 AM).
+  Beside it on my machine: one mail of mine and reads of files (git show, rg), no other run.
+- NOT RUN: the whole `npm test` on this merge. The last whole run of mine is on `23015719` (the code of 058b9cc9),
+  alone, green, 12:55:08 to 1:39:12 AM; no line of src of mine moved since. The lead's rule asks one where the rev
+  touched src since its owner's last whole run: it did not.
+- tests/sound/owed.json: the same file as in 058b9cc9 (the diff of tests/sound is empty), and the sound's own tool
+  (`SOUND_OWED_WRITE=1`) on the joined tree leaves it unmoved (4 of 4, `git status` empty).
+- THE PROBE (never committed): 7 errors, 0 in src/sim/boss less lords/. `node tools/picks.mjs`: 2,032 picks in 422
+  files (work/PICKS.md put back, not committed). Free disk: 8.3 G of 25 G (`df -h`, 2:42 AM).
+
+### ON THE BRANCH, NOT IN THIS SHA (for T47, with a whole run of their own)
+
+- `73f6773f`: the real-frame case of "a tick is no hit" (tests/sim/boss/tick-no-hit-frame.test.ts, the slab and the
+  clapper on the real module; tests alone). MEASURED: 10 passed with tick-no-hit.test.ts; a scratch copy with a
+  weapon's hit in the tick's place failed 2 of 2 (scratch deleted).
+- `eb21cf8d` (red: tsc 1 error TS2322) and `e4ec3c9e` (mend): THE MAPPER'S ROW O895. `WarlordSeams.marksOf`'s
+  `neutral` and the bag's `trails.shapes` are `HazardShape`, any shape of the contract; types and one comment,
+  no motion (tests/sim/boss/warlord-trails.test.ts: a box and a holed shape ride as handed, plain values, no hazard
+  laid of them). MEASURED on e4ec3c9e before the merge: tsc 0; the quick list 1:50:17 to 2:09:32 AM, EXIT 0, 306
+  files passed, 5,726 passed, 11 skipped, 12 todo of 5,749. No whole run yet.
+- NEXT, red first: runner.ts's `CART_COINS` through the data's `runnerStrongerSpill` (DV47, on main now). What
+  it will change, STATED from the view read on the data's 8eec938b: the stronger Runner's Cart recovery spills the
+  land's own named coins in lands 4 to 8 (today nothing), and in lands 2 and 3 the kit health spill ("Shrine Swing
+  recovery uses the same spill", LA2-blackwood-weald.md l.172; today nothing). Met first at level 7 of land 2.
+
+### CLOSED SINCE 1:40 AM
+
+- Whether a test of mine reads J's order on the killing tick (`82600c95`): CLOSED, MEASURED. The commit is an
+  ancestor of 23015719 and the whole run on it was green.
+- The pipeline's optional ask of 5:48 PM, Dec 4 (a lawful range for whatever my roles divide by): CLOSED. Read by me
+  against pipeline/LAWFUL.tsv of the data's 8eec938b: every such setting is on it; the one kit card's measure (R3,
+  Tell, long_L) stands in pipeline/LAWFUL.cards.tsv l.11, STATED by the pipeline at 2:00 AM.
+- SIGNS A's A2 and A3 (O857): NOT BUILT, and my judgement is to leave them. A2 costs the Ferryman's pocket warning
+  the length of a blast's strike (the role tells `burst` when the strike is over, not at the touch); A3 loses a
+  string-mend stagger only when a shard reaches the Draugr inside an opening, a beat or a Fall Back's leap. Neither
+  is asked again by its owner; either is one seam, red first, on a word.
+- Rows sent to owners, no edit of mine: to SIGNS B, the crack of breaker-la6.ts is laid without the shared clock
+  of lingering ground though `lingering_ground_every_s` and role.ts's `lingering` stand (the pipeline's find;
+  my pick: one call, red first); to SIGNS B, D's word by J that the todo at warlord-la6.test.ts l.524 can turn.
+- J's `2cd8a1a0` (agent/boss-39, not handed in, STATED by J at 2:28 AM) asks `role.entry` on every tick of the
+  entry and on the tick of `begin`; my todo at lands-moments.test.ts l.365 turns once that is main.
+
+### FAULTS OF MINE
+
+- My mail to the pipeline stamped "1:58 AM MT (clock read)" was sent at about 1:56 AM: the clock was not read for it.
+- The worktree dk-senders and its local branch senders-wip are removed (never pushed; both were in agent/boss-2).
+
+## THE SENDERS OF LANDS 3 TO 8 (17 moments), the Powder Ring's recovery, `skylordBlink` exported (Dec 5, 2026, 1:40 AM MT)
+
+Code 23015719399a61b9f5545c7c4d5248f37c58b850 (agent/boss-2), on f0048930 (main f66c178e and SOUND 30 by merges). Commits: red 864de1e4 (lands-moments:
+18 failed, 5 passed, 2 todo of 25; tsc 1 error), merge d8e31918, mend 65d86b17; red d20067cf (17 failed, 23 passed, 2 todo of 42; tsc 1 error) and red
+d7f30d64 (the real module: 2 failed, 1 passed of 3), mend 23015719.
+
+### MEASURED on 23015719
+
+- THE WHOLE RUN, ALONE (12:55:08 to 1:39:12 AM MT, 2,636.23 s; nothing ran beside it on my machine: one text file written under /tmp in its first
+  minute, three mails, and the wait): `npm test` EXIT 0 (plan-values --check, tsc --noEmit, vitest): 1,157 files passed, 0 failed; 18,554 passed, 0 failed,
+  6 expected fail, 77 skipped, 18 todo of 18,655. `npm run build` EXIT 0 (1:39:25 AM). Free disk 8.5 G of 25 G before and after.
+- Before it, nothing beside (12:35:46 to 12:54:55 AM): tsc 0; tests/sim/boss, tests/sim/weapons, tests/sound, engine-math, no-clock: 304 files passed,
+  0 failed; 5,723 passed, 0 failed, 11 skipped, 13 todo of 5,747. The probe (never committed): 7 errors, 0 in src/sim/boss less lords/.
+- tests/sound/owed.json by the sound's own tool, twice, MEASURED by reading the files before and after: 28 lines to 12 (16 removed: B132, B136, B148,
+  B150, B153, B182, B201, B233, B319, B320, B321, B324, B368, B429, B559, B660), then 12 to 10 (B031, B306); none added. Of the 10 left, mine by the
+  order: B051, B052, B179, B668 (each under NOT DONE); not mine: B114, B247, B347, B611, B613.
+- PICKS: 1,983 in 410 files (tools/picks.mjs; work/PICKS.md not committed). New marked picks of this rev: nine (bombardier.ts 3, runner.ts 2,
+  warlord.ts 1, skylord.ts 3), each with its plan line.
+
+By the lead's order of 8:58 PM (the 46 senders, red first, a land at a time) and his words of 11:50 PM and 12:15 AM. With land 1 and every body's six (83192418)
+this ends my part of the order but for the four lines named under NOT DONE.
+
+### What is said, and on which tick (each cue's id typed once, in one call; no number of the game typed)
+
+| cue | body | file | tick |
+|---|---|---|---|
+| B132 | LA3 Marsh-Gas Ferryman | bombardier.ts `jar` | each Bo1 throw; in the Bo3 tell the card's count of jars, the first on its first tick, evenly through it (PICK, l.397/l.398); in the Bo4 tell the card's count of marks, each the card's time before the next, the last as the barrel bursts (PICK, l.409) |
+| B136 | LA3 Ferryman, stronger | bombardier.ts | first tick of the Great Barrel's tell (PICK: the cue's row names the added attack, no tick) |
+| B150 | LA3 Toadback Smuggler | runner.ts `throat` | the tick a rest begins and the tick an opening begins (PICK: the row names no tick of either) |
+| B153 | LA3 Smuggler, stronger | runner.ts | first tick of the R4 tell (PICK, as B136) |
+| B559, B660 | LA3 Smuggler, LA4 Gold-Thief | runner.ts `spill` | the tick a hit pays a spill |
+| B201 | LA4 Gold-Thief | runner.ts | the tick the body is through its gate |
+| B233, B320, B324 | LA5 Mammoth Bull, LA7 Hollow Herald | warlord.ts | the tick the Call to Arms calls its guards (W1; LA5-frostpeak-pass.md l.126, LA7-gloaming-glade.md l.159) |
+| B321 | LA7 Hollow Herald | warlord.ts | first tick of the W2 strike |
+| B148 | LA3 Drowned Bell-Captain, stronger | warlord.ts | first tick of the W4 strike, as the row begins to march (PICK, LA3-blighted-mire.md l.137) |
+| B182 | LA4 Great Roc | skylord.ts | the tick the roll along the lane begins |
+| B429 | LA6 Ember Wyrm | skylord.ts `chain`, through J's `sayChain` | as each dive's strike begins and as each flight to the ring wall begins (PICK, LA6-ashen-citadel.md l.101); no second sender |
+| B319 | LA7 Death's-Head Moth, stronger | skylord.ts `skylordBlink` (exported) | the S3 tell's first tick (PICK, l.133); the S2 tell a cue's length before it ends (PICK, l.132); Entry key 3 through `entry` |
+| B179 | LA4 Great Roc | skylord.ts, the role's new word `entry` | first tick of its third entry pose; SAID ONLY ONCE THE FRAME CALLS `entry` (J's one line, agreed) |
+| B368 | LA8 Arbiter of Rays | marksman.ts | the tick the Fall Back's patches lie |
+| B031, B306 (attackBeat) | LA1 Powder-Badger, LA7 Spore Duchess | bombardier.ts `recover`, through J's `sayBeat` | the tick a Powder Ring's strike ends, once, the card's own class, no hazard (agreed with J 11:59 PM); the Great Barrel says none (l.412) |
+
+### Seams asked (added to the list at the top when they land)
+
+- role.ts, `Role.entry?(state, ctx, fight, body)`: OPTIONAL, "a tick of the entry, before the role's loop is played"; with `entryKeyOf(cue)` and
+  `entryKeyBegins(ctx, cue, tick, from)` (a key begins at from + ticks((key - 1) * boss_entry_key_s)). ASKED OF THE FRAME: one line in index.ts runLoop's
+  entry branch, J's, answered YES at 11:59 PM, built red first after this sha. Until then B179 and the Moth's entry key are silent in a real fight
+  (the role's own test calls `entry` itself; the frame's case is a todo).
+- skylord.ts, `skylordBlink(ctx, fight, body)`: exported for SIGNS B's key (Lost in the Dust key 3, skylord-la7.ts). It asks the form of the bag:
+  the Moth's two forms are ONE body of the data, so the pairing alone would sound the plain form (MEASURED: the red of it failed for exactly that).
+
+### Corrections and faults of mine
+
+- The senders' first mend 65d86b17 was committed on a narrow measure (lands-moments, beats, moments, tests/sound) and broke tests/sim/boss/bombardier.test.ts
+  (the kit's exact expectation: the Great Barrel gained `marks` and `markS`). Found by the next run, mended in 23015719: the expectation GAINS the two
+  fields, read by name; nothing taken away. No sha between them was handed in.
+- Two commit messages of this stretch (the reds d20067cf and d7f30d64) had their counts typed before the run's line was read; each
+  was read after and each matches (17 failed, 23 passed, 2 todo of 42; 2 failed, 1 passed of 3). Said so that the order of things is not misread.
+- My mails of 12:56 AM to J and to SIGNS B were written when the clock stood at 12:55 AM (read just before, not at sending).
+- The red's call of `skylordBlink` gained the fight between red and mend; what the red expects (once on the stronger form, nothing on the plain) stands.
+
+### NOT DONE
+
+- B179 in a real fight, and the Moth's entry key: wait on J's one line (owed.json keeps B179 for J's sha).
+- B051, B052 (LA1 Skull-Banner Warchief): sent since 83192418; their line waits on a ride of the sound's that reaches the standard.
+- B668: the scene's (the lead's word of 11:50 PM; row sent 11:52 PM). B319 on Lost in the Dust key 3: SIGNS B's, through `skylordBlink`.
+- The pipeline's CART_COINS gap (runner.ts) through `runnerStrongerSpill`, once DV47 is on main. The other rows of the list below stand as they were.
+
+## FOR T45: the main f66c178e (T44) and SOUND 30 fde4f47d joined to fe1d565e, ONE sha (Dec 5, 2026, 12:12 AM MT)
+
+By the lead's mails of 11:50 PM and 11:57 PM. No code of mine is new here: the lands' 17 senders are not in this sha.
+
+- MERGES (no rebase, no force): 3bba5804344cda12cd69013bfb99ea67e414b5f6 = fe1d565e + main f66c178ee9f7fc7c641195aee51167059aedc21a, no conflict;
+  a14fd7140a8beef736ad9cab7cae34c9057a8074 = 3bba5804 + SOUND 30 fde4f47d90bfd127dbe8b0de371137c1d2075eaa, ONE conflict.
+- WHAT MOVED (MEASURED by `git diff --stat` / `--name-only`). By main: 417 files; of src/sim/boss NONE; of tests/sim/boss and tests/sound six,
+  none mine: escape-gems-ride, lords/over-loop, signs-la1-loop (new), skylord-la6-ride (new), sound/count, sound/ends. By SOUND 30: tests/sound/acts.ts,
+  arms.ts, deaf.json (new), deaf.test.ts (new), owed.json, and the sound's report. No file of mine moved by either merge.
+- THE CONFLICT, tests/sound/owed.json, the block LA4 Jackal Sun-Archer: mine took B428 out, the sound's took B172 out. Both removals stand. The file was
+  written by the sound's own tool on the joined tree (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`, 4 passed), then read by the plain run
+  (6 passed). MEASURED by reading the three files' lines: joined 28, mine (fe1d565e) 31, the sound's 57; none added against either parent; against mine
+  B172, B261, B590 go (the sound's own); the joined set is exactly the lines both parents hold.
+- MEASURED on a14fd714, nothing beside it (12:03:03 to 12:11:50 AM MT): tsc --noEmit EXIT 0; `vitest run tests/sim/boss tests/sound
+  tests/engine-math.test.ts tests/no-clock.test.ts` EXIT 0: 232 files passed, 0 failed; 4,135 passed, 0 failed, 10 skipped, 11 todo of 4,156 (519.23 s).
+  No whole run and no build on this sha (the lead's word: none where the merge moves no file of mine); the last whole run alone is the one on 83192418.
+- THROWN AWAY: a first run on 3bba5804 (tsc EXIT 0 at 11:51:11 PM; vitest begun 11:51:11 PM, killed at 12:00:59 AM unfinished) when the order of 11:57 PM
+  asked for the second merge; nothing is claimed from it but the tsc.
+- Free disk 8.6 G of 25 G (12:03 AM).
+- CORRECTIONS to the section below. (a) Its Q6 is ruled (11:50 PM): a sender whose tick stands in a signature's file is ONE ROW to that file's owner, no
+  edit of mine. (b) My mails of last night to the sound and to the mapper carried "11:50 PM MT" without a fresh read of the clock; the clock stood at 11:49 PM.
+- ROWS SENT at 11:52 PM (low): to J (runnerGateShut; the one call `role.entry?.(...)` in runLoop, answered YES at 11:59 PM, built after my sha that holds
+  the word; the Powder Ring's 'recovery' through `sayBeat` from bombardier.ts, answered YES with the card's own class and a test of exactly once);
+  to the scene (B668 is the scene's); to the mapper (the re-supply, l.370 against the cue B010's row); to SIGNS B (B319 on Lost in the Dust key 3; answered at
+  midnight: export `blink` from skylord.ts, they call it).
+- NOT DONE, next: the lands' 17 senders (red 864de1e4 on a side branch, 18 failed of 25 with src stashed; the mend unmeasured, in no handed sha), the
+  Powder Ring's recovery (B031, B306), the export of `blink`, the pipeline's CART_COINS gap once DV47 is on main.
+
+## THE OTHER GATE UNBARS (the ruling of 10:11 PM) and THE SENDERS, land 1 and every body's six (the order of 8:58 PM) (Dec 4, 2026, 11:48 PM MT)
+
+Code sha `83192418289755c0210532c8cbd805fa721cdefe` (the whole run and the build are of it); the hand-in is the
+sha of this report's commit, which moves this file alone. Built on 5efc5370 (handed 10:06 PM, taken for T44);
+main is not merged in (T44 had not landed when the whole run began).
+
+### What it holds
+
+1. **THE OTHER GATE UNBARS** (3d18c8df red, 936b73f9 the mend; `src/sim/boss/runner.ts`, `toGate`). Where the
+   gate farthest from the knight is shut on the tick the bar empties and the other is not, the other unbars,
+   `ring.gates` says it and the Runner rides for it. Where both are shut the farthest unbars as l.542 has it
+   (MEASURED 0 such locks in the whole hunt). A marked PICK on ENEMIES-bosses.md l.542 with the ruling's words.
+   `runnerGateShut(g, ring, r, gate)` is exported from runner.ts: the word the lock may ask which gate is
+   shut (told to the boss builder by a low mail). `samePlace` is new in role.ts.
+2. **THE SENDERS** (cb79ff4d red, 83192418 the mend). Every moment goes out through `sayMoment` of beats.ts;
+   no file of mine builds an event by hand. By body and tick:
+   - The Runner (`runner.ts`): `gate` (B439, U004) on the tick the bar empties and the gate unbars;
+     `lastSeconds` (B007) on the tick the bar comes to each whole second left, within the count the cue's own
+     name gives ("last five seconds", read by `momentCount`); `sprint` (B008) and the Gold-Thief's hiss (B196)
+     on the tick a burst begins; `coins` (B430) on each paid spill; the caltrops (B428) on the tick they land.
+   - The Bombardier (`bombardier.ts`): a keg's fall (B437) and the Smoke-Chain Bearer's cast (B669), the
+     cue's own length before the keg lands; the re-supply (B010), a clink a keg thrown, spread over the rest
+     or the opening.
+   - The Skylord (`skylord.ts`): the block's fall (B543, B437), the cue's own length before it lands; the new
+     block or log (B544, B642) on the tick the rest after the Block Drop begins; the stronger form's wings
+     (B045, B391) once as the fight begins.
+   - Land 1's signatures: the Gargoyle's crash (B043, `skylord-la1.ts`); the Warchief's topple (B051,
+     `warlord-la1.ts`) and heave (B052, `warlord.ts`, where the phase `raise` begins).
+   - The Marksman (`marksman.ts`): the caltrops (B428) on the tick the Fall Back's tell ends and they lie.
+   - `role.ts`: `momentCount`, `sayCaltrops`, `cueTicks`, `fallBegins`, `FALL`, `sayFall` (a family's cue is
+     named at one place for every role, as J's reading of beats.test.ts wants).
+3. **tests/sound/owed.json lowered by the sound's own tool** (`SOUND_OWED_WRITE=1 npx vitest run
+   tests/sound/owed.test.ts`), in the sha that builds the senders. MEASURED by the file read as JSON at both
+   shas: 57 lines before, 31 after, 26 removed, 0 added (`git diff --numstat`: 5 added, 51 removed; the 5 are
+   the last line of a list written again without its comma). The 26: B428 at eight bodies, B437 at four,
+   B043, B045, B543, B544, B642, B196, B391, B669, and every body's six (B007, B008, B010, B430, B439, U004).
+4. `tests/sim/boss/bombardier-la1.test.ts`: its exact lists of the Badger's moments now leave out the kit's
+   own two (the keg's fall, the kegs coming back), whose ticks `bombardier.test.ts` proves. No check taken away.
+
+### MEASURED
+
+- **Whole run, alone**, on 83192418 (`nice -n 15 npm test`, 11:08:43 PM to 11:48:07 PM MT, 2,356 s): EXIT 0;
+  plan-values --check passed, tsc --noEmit passed; **1,129 files passed of 1,129, 0 failed; 17,804 tests
+  passed, 0 failed, 77 skipped, 7 expected fail, 16 todo, of 17,904**. Beside it on my machine: no test, no
+  tsc, no build; only reads and text edits in my other worktree (the next lands' senders, unmeasured, not in
+  this sha). One fault of mine: one `git show origin/main:` of one plan file at about 11:15 PM went without
+  GIT_NO_LAZY_FETCH=1 (the lead's rule of 8:57 PM); the next carried it.
+- **Build**: `nice -n 15 npm run build` after it, alone: EXIT 0, "built in 5.32s", ended 11:48:21 PM MT.
+- **Free disk**: 8.7 G of 25 G (`df -h /home/user`, 11:48 PM MT, after the run).
+- **tsc** 0 errors (11:08 PM, before the whole run). **The probe** (never committed): 7 errors, 0 in
+  `sim/boss` less `lords/`. **Picks**: 1,963 in 406 files (`node tools/picks.mjs`; work/PICKS.md put back).
+- **Red first, the senders** (cb79ff4d, tests alone, 10:56 PM): the six files 25 failed, 254 passed, 1 todo of
+  280: runner.test.ts 6, bombardier.test.ts 8, skylord.test.ts 6, marksman.test.ts 3, skylord-la1.test.ts 1,
+  warlord-la1.test.ts 1. tsc 2 errors there, both the Bombardier's bag field (`kegs`) the tests read.
+  After the mend (11:07 PM): those six, bombardier-la1, J's beats.test.ts and moments.test.ts and
+  tests/sound/owed.test.ts: 10 files, 334 passed, 1 todo, 0 failed. Both measured in a second worktree
+  beside the Runner's hunt in the main clone: a measure, not a whole run.
+- **Red first, the other gate** (3d18c8df): runner-other-gate.test.ts 32 failed of 65; the hunt's suite 1
+  failed (8 faults in 15,360 rides). After the mend (10:29 to 10:31 PM): runner-other-gate 65 of 65;
+  runner.test.ts 50 of 50; runner-gate-prop "the made case" 9 of 9; runner-ring, runner-lock* and
+  runner-la*, 12 files, 274 passed, 1 todo.
+- **The whole hunt on 936b73f9** (`RUNNER_HUNT=all`, 10:40:56 to 11:06:14 PM, 1,516 s): 3 passed. On the
+  levels' own fields: Walled Courtyard 38,504 locks, a gate shut at 1,696; Open Field 22,581, 0; Bridge
+  14,737, 77; both gates shut at 0. THE ROLE'S OWN CHOICE with the knight where he stands at the lock: the
+  nearer gate unbarred at 0 of the Courtyard's, 0 of the Open Field's, 77 of the Bridge's; a shut gate
+  unbarred with the other open at 0; through an open gate a part of the Runner outside the gap at 0.
+
+### THE OWED MEASURE (the ruling's "240 rides ... with the count of escapes by the nearer gate")
+
+- **The 240 rides of the real loop** (tests/sim/boss/runner-ring.test.ts; before on 3d18c8df, after on
+  936b73f9 10:38:11 to 10:40:56 PM, 3 passed): 240 escapes both times (Courtyard 80, Open Field 90, Bridge
+  70); **0 by the nearer gate**, and 0 far gates shut at the unbarring in these 240, before and after. The
+  240 hold no case, so there is no number of theirs to give.
+- So I rode **1,200 fights** (the same test, 50 a level by `RUNNER_RING_RIDES`; a measure of mine, the kept
+  test stays at its 240). Before (73a7aadd, 10:23:42 to 10:29:31 PM): 1,200 escapes; 37 by a shut gate with
+  the other open (Courtyard 35 of 400, Bridge 2 of 350, Open Field 0 of 450). After (936b73f9, 10:31:51 to
+  10:37:52 PM): the same 37 rides leave by the nearer gate, 0 shut gates unbarred; the other 1,163 rides are
+  the same to the tick.
+- **Ticks from the unbarring to the wall, the 37** (60 ticks a second):
+
+  | Shape | Rides | Far gate (before): least, median, most | Nearer gate (after): least, median, most | After less before: least, most |
+  | --- | --- | --- | --- | --- |
+  | Walled Courtyard | 35 | 45, 149, 314 | 159, 236, 364 | -155, +246 (median +87) |
+  | Bridge | 2 | 27, 140 (mean 83.5) | 246, 290 (mean 268) | +106, +263 |
+
+  The rider's last chance is **shorter in 7 of the 37 and longer in 30**. Why longer, STATED from the rides'
+  lines, not proved apart: before the mend the Runner rode for a gate it could not reach and was gone at the
+  nearest free place to it on the wall, often close by; now it crosses the ring to the open gate. By level:
+  LA2.3 5, LA3.3 5, LA5.3 5, LA6.3 5, LA7.3 5, LA8.3 4, LA1.3 3, LA1.6 3, LA2.5 1, LA4.5 1.
+- runner-gate-prop.test.ts: one test became two by the ruling (a prop on the far gate's place: the other
+  unbars; a prop on both: the far one, as before). No check taken away.
+
+### PICKS of this rev (each marked in the code with its plan line)
+
+- runner.ts `toGate`, `runnerGateShut`: the ruling of 10:11 PM on ENEMIES-bosses.md l.542 (above).
+- role.ts `fallBegins`: a falling thing's cue begins its own length (the cue's `length_s`) before the thing
+  lands, or on the throw's tick where the fall is shorter; the cues' rows say "between the throw or drop and
+  the landing" and name no tick. So a Rise again that takes the thing says nothing.
+- skylord.ts: B544 and B642 on the tick the rest after the Block Drop begins (l.425 and the cues' "the rest
+  after S2 Block Drop" name no tick of the rest).
+- bombardier.ts `kegsBack`: the re-supply plays in the rest or the opening (l.370), against the cue's row "in
+  the recovery"; a clink a keg thrown in the loop, spread evenly (l.370 "one at a time" names no spacing).
+- runner.ts: the Sprint's moment is silent while a signature's `pace` holds the gait (l.541 names no burst
+  there); `lastSeconds` once a whole second left (the cue's "each time the bar's clock steps" names no step);
+  `coins` on a paid spill alone (l.545 names no sound of a fifth past the cap).
+
+### NOT DONE
+
+- **B051 and B052 stay on the owed list**: the Warchief's topple and heave have their senders here (proved in
+  warlord-la1.test.ts), and no ride of tests/sound strikes the standard. The acted ride is the sound's
+  (tests/sound/acts.ts); told to the sound's builder by a low mail. UNKNOWN whether the real module's ride
+  can strike the standard today.
+- **The other lands' senders, 18 lines**: LA3 B132 B136 B150 B153 B559 B148; LA4 B201 B660 B179 B182; LA5
+  B233; LA6 B429 (through `sayChain`, last); LA7 B319 B320 B321 B324; LA8 B668 B368. A land at a time, next.
+- `lastSeconds` "faster as the bar empties": the cue's row names no rate; a test marked todo, one tick a
+  second stands.
+- The pipeline's `runnerStrongerSpill(land)` (DV47 b548b68e) in place of runner.ts's `CART_COINS`: waits
+  for DV47 on main.
+- As before: the real-frame case of a tick (tick-no-hit.test.ts, todo); O895; SIGNS A's A2 and A3 (O857); the
+  pipeline's optional asks of 5:48 PM; whether my tests read J's killing-tick order (82600c95) UNKNOWN.
+- A fault of mine, small: my low mails of about 10:06 to 10:07 PM carried "10:08 PM MT" with no clock read.
+
+### QUESTIONS, each with my pick (built on the pick)
+
+1. A falling cue begins its own length before the landing (above). Pick: as built.
+2. B544/B642 on the rest's first tick. Pick: as built.
+3. The re-supply in the rest or the opening, evenly spread. Pick: as built; the cue's row "in the recovery"
+   is the plan's to mend (l.370 names the rest or the opening).
+4. B430 is keyed to every body (`*|coins`); B559 (the Smuggler: "two pouches ... no coins") and B660 (the
+   Gold-Thief) are keyed to their bodies for the same moment. Pick: when I build those two, each body says
+   what the data keys to it, so the Smuggler would sound B430 and B559 together. A row of the plan could
+   key B430 off the Smuggler; that is the sound's or Brandon's, not mine.
+5. A gate drawn wider than the Runner's body needs the room handed to `runnerGateShut`. Pick: no room, the
+   frame's stand-in (half the gap is the body's radius), until the data names the width.
+6. Senders whose tick stands in a signature's file of lands 2 to 8 (SIGNS A's and SIGNS B's files; the
+   order calls the lines mine). Pick: I say them from my role's file through a seam the signature already
+   answers where one fits; where none fits I add the one call to the signature's file and name the file in
+   the mail.
+
+### To the mapper (Q2 of 10:11 PM)
+
+One row: `fleeStep` is not held to a start in a room no way leads into; nothing is built for it.
+
 ## THE HUNT WITH THE DRAWN GAP: three mends of the ride, the whole hunt at 0; a gate left shut leaves one open and the knight comes to it; no Smite on the standard (Dec 4, 2026, 10:06 PM MT)
 
 The lead's order of 6:52 PM MT (BUILD-57 1 (d), `work/manager/BUILD-57.md` l.11) and his word of 7:34 PM MT

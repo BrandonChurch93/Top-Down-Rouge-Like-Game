@@ -595,73 +595,73 @@
     }
    },
    {
-    "patch": "paving f",
+    "patch": "paving f quiet",
     "worstKey": "gallop-2",
-    "after": 3.32,
+    "after": 3.4,
     "before": 3.14,
     "passes": true,
     "keys": {
      "gallop-1": {
-      "before": 3.19,
-      "after": 3.45,
-      "median": 4.83,
-      "shareAtPass": 0.964,
+      "before": 3.21,
+      "after": 3.72,
+      "median": 4.85,
+      "shareAtPass": 0.97,
       "contourPx": 702,
       "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
-      "before": 3.23,
-      "after": 3.32,
-      "median": 4.63,
-      "shareAtPass": 0.922,
+      "before": 3.27,
+      "after": 3.4,
+      "median": 4.65,
+      "shareAtPass": 0.948,
       "contourPx": 709,
       "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
-      "before": 3.25,
-      "after": 3.61,
-      "median": 4.79,
-      "shareAtPass": 0.968,
+      "before": 3.27,
+      "after": 3.66,
+      "median": 4.8,
+      "shareAtPass": 0.971,
       "contourPx": 729,
       "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
-      "before": 3.26,
-      "after": 3.53,
-      "median": 4.65,
-      "shareAtPass": 0.955,
+      "before": 3.27,
+      "after": 3.51,
+      "median": 4.66,
+      "shareAtPass": 0.958,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.14,
-      "after": 3.55,
-      "median": 4.78,
-      "shareAtPass": 0.964,
+      "after": 3.59,
+      "median": 4.8,
+      "shareAtPass": 0.965,
       "contourPx": 690,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
-      "before": 3.21,
-      "after": 3.41,
-      "median": 4.74,
-      "shareAtPass": 0.957,
+      "before": 3.25,
+      "after": 3.58,
+      "median": 4.75,
+      "shareAtPass": 0.967,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
-      "before": 3.23,
-      "after": 3.38,
-      "median": 5.09,
-      "shareAtPass": 0.947,
+      "before": 3.43,
+      "after": 3.77,
+      "median": 5.04,
+      "shareAtPass": 0.967,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
-      "before": 3.35,
-      "after": 3.54,
+      "before": 3.36,
+      "after": 3.69,
       "median": 5.12,
-      "shareAtPass": 0.955,
+      "shareAtPass": 0.972,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -1409,13 +1409,13 @@
      "bare": 3.37
     },
     {
-     "patch": "paving f",
+     "patch": "paving f quiet",
      "worstKey": "gallop-5",
-     "after": 2.8,
-     "before": 3.37,
+     "after": 2.85,
+     "before": 3.42,
      "passes": false,
-     "band": 2.8,
-     "bare": 3.37
+     "band": 2.85,
+     "bare": 3.42
     }
    ]
   },
@@ -1495,13 +1495,13 @@
      "bare": 3.39
     },
     {
-     "patch": "paving f",
+     "patch": "paving f quiet",
      "worstKey": "halt-2",
-     "after": 2.98,
-     "before": 3.39,
-     "passes": false,
-     "band": 2.98,
-     "bare": 3.39
+     "after": 3.08,
+     "before": 3.44,
+     "passes": true,
+     "band": 3.08,
+     "bare": 3.44
     }
    ]
   },
@@ -1581,13 +1581,13 @@
      "bare": 3.39
     },
     {
-     "patch": "paving f",
+     "patch": "paving f quiet",
      "worstKey": "halt-2",
-     "after": 2.98,
-     "before": 3.39,
-     "passes": false,
-     "band": 2.98,
-     "bare": 3.39
+     "after": 3.08,
+     "before": 3.44,
+     "passes": true,
+     "band": 3.08,
+     "bare": 3.44
     }
    ]
   },
@@ -1667,13 +1667,13 @@
      "bare": 3.08
     },
     {
-     "patch": "paving f",
-     "worstKey": "halt-1",
-     "after": 3.1,
-     "before": 3.08,
+     "patch": "paving f quiet",
+     "worstKey": "gallop-2",
+     "after": 3.36,
+     "before": 3.13,
      "passes": true,
-     "band": 3.1,
-     "bare": 3.08
+     "band": 3.36,
+     "bare": 3.13
     }
    ]
   }
@@ -1702,12 +1702,12 @@
    },
    "sideways phone": {
     "patches": 9,
-    "passing": 5,
+    "passing": 6,
     "least": 2.73
    },
    "upright phone": {
     "patches": 9,
-    "passing": 5,
+    "passing": 6,
     "least": 2.73
    },
    "wide screen": {
@@ -1719,6 +1719,6 @@
  },
  "madeFrom": {
   "note": "sha256 over the sorted lines `<path> <sha256>` of every file of keys/ and edge/ of both folders and of src/world/rider/rig.json: the rig this was measured on (tests/world/rider/contrast.test.ts holds that it is the rig that stands)",
-  "sha256": "46b82443a065dc5c1a33d904ce5dd3290023ae3c301f44744680464cdeb5af23"
+  "sha256": "4d03faf255fae4bc8ea7256b153034ac0a6ecabd32a299669b0498eba93d2690"
  }
 }

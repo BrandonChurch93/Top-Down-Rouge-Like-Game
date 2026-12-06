@@ -244,7 +244,10 @@ describe('the made case: a medium prop stands a lawful way_out_clear_L from the 
     });
   }
 
-  it('the whole fight with the prop standing from the start: chased, it leaves for its gate and is through within the bound of its leaving', () => {
+  // The lead's ruling of Dec 4, 2026, 10:11 PM MT (ENEMIES-bosses.md l.542): a gate with a solid on its place
+  // stays barred where the other one is open. Until then this one test held that the farther gate unbarred
+  // with the prop on it; it is now two, and the ride for a gate with the prop on it is kept in the second.
+  it('the whole fight with the prop standing before the farther gate from the start: chased, THE OTHER GATE UNBARS and it is through within the bound of its leaving', () => {
     const f = roleFixture(runner, 'Runner', false);
     const ring = f.fight.ring!;
     const prop = madeProp(f, 'bottom');
@@ -252,8 +255,21 @@ describe('the made case: a medium prop stands a lawful way_out_clear_L from the 
     // The rider keeps toward the top: the bottom gate is the farther.
     rideTo(f, { x: ring.x, y: ring.y - ring.r / 2 });
     until(f, () => own(f).phase === 'gate', 'the ride for the gate');
+    expect(own(f).gate).toEqual(gatePoint(f, 'top'));
+    through(f, [prop], 'the whole fight, the other gate');
+    expect(far(f.body.pos, gatePlace(f, 'top'))).toBeLessThanOrEqual(TOUCH);
+  });
+
+  it('the whole fight with a prop standing before each gate from the start: chased, the farther gate unbars as l.542 has it, and it is through within the bound of its leaving', () => {
+    const f = roleFixture(runner, 'Runner', false);
+    const ring = f.fight.ring!;
+    const props = [madeProp(f, 'bottom'), { ...madeProp(f, 'top'), id: 2 }];
+    f.state.field.solids = props;
+    // The rider keeps toward the top: the bottom gate is the farther.
+    rideTo(f, { x: ring.x, y: ring.y - ring.r / 2 });
+    until(f, () => own(f).phase === 'gate', 'the ride for the gate');
     expect(own(f).gate).toEqual(gatePoint(f, 'bottom'));
-    through(f, [prop], 'the whole fight');
+    through(f, props, 'the whole fight, both gates shut');
   });
 });
 

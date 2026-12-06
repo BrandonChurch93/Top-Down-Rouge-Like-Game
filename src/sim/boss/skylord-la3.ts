@@ -36,8 +36,11 @@
 // WAITS:
 // - "no Plague Mosquito attack tells ... may overlap it" (l.110; l.96 "may not attack during it"): the role's
 //   hold of its helpers (`Enemy.holdAttackUntil`, skylord.ts, WAITS FOR CONTRACT 3).
-// - The needle's point (l.112 "from her needle"): the body card's weapon point waits for the data; see the
-//   PICK at `beat`.
+//
+// The needle's point (l.112 "from her needle") is the plan's own rule, no choice of this file and nothing owed
+// (the lead's ruling of Dec 4, 2026, 9:22 PM MT; the mapper's row O1305): `game-plan/ENEMIES-bosses.md` l.153,
+// "a lane, cone or line starts at the front edge of the boss's body"; the weapon point of a body card is for a
+// shot, and the Blood Meal is a cone.
 import { hypot } from '../../core/math';
 import type { SettingName } from '../../data/index';
 import type { BossFight, Json } from '../contract/index';
@@ -82,8 +85,8 @@ export function feedingReach(): Signature<SkylordSeams> {
        * Sees (l.112), Happens (l.113), the loop (l.110): once after each Swarm Whine, before what follows it.
        * PICK (l.110 "after S3 recovery and before the next S1" names no place beside the role's rest): at
        * the first joint after the Swarm Whine, before the rest, "in place" (l.112) where the Whine left her.
-       * PICK (l.112 "from her needle" names no point; ENEMIES-bosses.md l.153 "a shot leaves from the weapon
-       * point the body card names", and the body card's point WAITS for the data): the cone's point is on
+       * The cone's point (l.112 "from her needle"; `game-plan/ENEMIES-bosses.md` l.153: "a lane, cone or line
+       * starts at the front edge of the boss's body", and the weapon point of a body card is for a shot): on
        * her body's edge toward the rider, as the Owl's quills leave its body's edge.
        * The rim is about her middle. "the rider can reach clear floor beyond the rim during the tell"
        * (l.115): the way-out check runs on the rim and the cone together; with no way out the role plays no

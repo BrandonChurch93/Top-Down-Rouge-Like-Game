@@ -1,8 +1,9 @@
 // A giant of the Swarmer (game-plan/ENEMIES-bosses.md, the giants' table and card G1): the Giant Boar Raider, the
 // giant of 5:00 of LA1.1 (game-plan/boss-cards/LA1-borderland-keep.md l.185 to l.196; the approved picture is
 // EN3's giant), the Giant Briar Thrall of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.184 to l.192) and
-// the Giant Bog Drowned of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.187 to l.191) and the Giant Sand
-// Skitterer of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.201 to l.217).
+// the Giant Bog Drowned of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.187 to l.191), the Giant Sand
+// Skitterer of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.201 to l.217) and the Giant Frost Draugr of
+// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.170 to l.182).
 // Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { stepHz } from '../plan';
 import type { BigClips } from './big';
@@ -17,6 +18,7 @@ export const GIANT_BOAR_PART: PartName = 'body-la1-giant-boar-raider';
 export const GIANT_THRALL_PART: PartName = 'body-la2-giant-briar-thrall';
 export const GIANT_DROWNED_PART: PartName = 'body-la3-giant-bog-drowned';
 export const GIANT_SKITTERER_PART: PartName = 'body-la4-giant-sand-skitterer';
+export const GIANT_DRAUGR_PART: PartName = 'body-la5-giant-frost-draugr';
 
 /** The names the boss module gives a giant's two attacks (src/sim/boss/index.ts, AttackName). */
 const HOOK = 'hook';

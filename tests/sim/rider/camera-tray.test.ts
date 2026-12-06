@@ -96,6 +96,12 @@ function stand(f: Fixture, x: number, y: number): void {
 const footTop = (f: Fixture): number => f.state.view.y - f.state.view.h / TWO + hudFoot(f.state) * f.state.view.zoom;
 const stripTop = (f: Fixture): number => f.state.view.y - f.state.view.h / TWO + f.state.view.base.hudTop * f.state.view.zoom;
 const bottom = (f: Fixture): number => f.state.view.y + f.state.view.h / TWO;
+/**
+ * The foot of these tests' own tray on the ground in a window, whatever the rules were told: what the knight's
+ * paint is counted against (the lead's word of Dec 5, 2026, 1:23 AM MT: "the foot counted from the window's own
+ * layout and never from what the rules were told"), so that a view handed short of the tray shows.
+ */
+const ownFootTop = (f: Fixture, w: Window): number => f.state.view.y - f.state.view.h / TWO + viewIn(w, true).hudTray! * f.state.view.zoom;
 /** The height of the rectangle under the tray's foot. */
 const underFootH = (f: Fixture): number => f.state.view.h - hudFoot(f.state) * f.state.view.zoom;
 /** The most the top wall's face may stand under the tray's foot: the overscan, or the middle line's share where the rectangle is taller than the map. */
@@ -336,7 +342,7 @@ describe('R96 (e): no part of the painted knight above the tray\'s foot: a short
           steer(f, x, y);
           for (let i = 0; i < STRETCH; i++) {
             tick(f);
-            least = Math.min(least, f.state.rider.pos.y - footTop(f));
+            least = Math.min(least, f.state.rider.pos.y - ownFootTop(f, w));
             if (Math.abs(f.state.rider.pos.y - (-half + BODY)) <= SMALL) atWall += 1;
           }
         }

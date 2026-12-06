@@ -6,7 +6,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, bossSignature, kitCards, levels, soundEnds, soundTriggers } from '../../../src/data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, bossSignature, kitCards, levels, soundCues, soundEnds, soundTriggers } from '../../../src/data/index';
+import * as beatsFile from '../../../src/sim/boss/beats';
 import { beatsBegin, kitNameOf, laysNoMark, sayAct, sayBeat, sayMarks, sayMoment } from '../../../src/sim/boss/beats';
 import type { BeatsOwn, Playing } from '../../../src/sim/boss/beats';
 import { boss } from '../../../src/sim/boss/index';
@@ -531,6 +532,23 @@ describe('sayBeat and sayMoment, the calls of a file whose beat or moment has no
       { type: 'bossBeat', id: 5, body: others[1], moment: family.moment },
     ]);
   });
+
+  it('the loose chain worn on a body, a family\'s cue whose bodies more than one file plays, is said through one call that beats.ts exports (sayChain): the moment for each body the data keys it to, nothing for another', () => {
+    // The lead's ruling of Dec 4, 2026, 8:58 PM MT, (c): "one call exported by beats.ts, the moment named at
+    // that one place", so that the frame says it for a Breaker's and a giant's body and a role's file for its own.
+    const say = (beatsFile as Record<string, unknown>)['sayChain'] as ((ctx: Ctx, body: { id: number; body: DataId }) => void) | undefined;
+    expect(typeof say).toBe('function');
+    // The family's lines, known by the plan's own words of its cue (game-plan/sound/cues.tsv, when it plays).
+    const chain = /the body coils, steps or flies/;
+    const lines = momentLines().filter((l) => chain.test(String((soundCues as Record<string, Record<string, string | number | null>>)[l.cue]?.['plays_when'] ?? '')));
+    expect(lines.length).toBeGreaterThan([say].length);
+    expect(new Set(lines.map((l) => l.moment)).size).toBe([say].length);
+    const stranger = momentLines().find((l) => l.body !== SOUND_KEY_ANY && !lines.some((o) => o.body === l.body))!.body;
+    const { ctx, events } = bareCtx();
+    lines.forEach((l, i) => say!(ctx, { id: i, body: l.body as DataId }));
+    say!(ctx, { id: lines.length, body: stranger as DataId });
+    expect(events).toEqual(lines.map((l, i) => ({ type: 'bossBeat', id: i, body: l.body, moment: l.moment })));
+  });
 });
 
 describe('one sender, each cue named at one place', () => {
@@ -568,28 +586,96 @@ describe('one sender, each cue named at one place', () => {
     const bodies = middleBodies(f);
     expect(bodies).toHaveLength(attackCards.counts.bosses.cards);
     const known = new Set(lines.map((l) => l.moment));
+    // `named`: the files that say a moment. `typed`: the places its word is typed at.
     const named = new Map<string, string[]>();
+    const typed = new Map<string, string[]>();
+    // A moment is named in a call of sayMoment by its word, or by a word of the file's own that stands for
+    // it (`const SNIFF = 'B033';` and `sayMoment(ctx, body, SNIFF)`): both are read. A thing given to the
+    // call that is neither is told, so that no sender goes unread.
+    const unread: string[] = [];
+    const givenOf = (n: string, text: string, inner: string): string[] => {
+      const words = new Map<string, string>();
+      for (const made of text.matchAll(/^(?:export )?const ([A-Z][A-Z0-9_]*) = '([^']+)';/gm)) words.set(made[1]!, made[2]!);
+      const out: string[] = [];
+      // What the call is given after the two it always is: the ctx and the body.
+      for (const g of inner.split(',').map((x) => x.trim()).slice(['ctx', 'body'].length)) {
+        const word = /^'([^']+)'$/.exec(g)?.[1] ?? words.get(g);
+        if (word === undefined) {
+          unread.push(`${n}: ${g}`);
+          continue;
+        }
+        expect(known.has(word), `${n} names the moment ${word}, which the data's sound triggers do not hold`).toBe(true);
+        out.push(word);
+      }
+      return out;
+    };
+    // beats.ts itself types a moment only in a call it exports for a family's cue whose bodies more than one
+    // file plays (`export function sayChain(ctx, body): void { sayMoment(ctx, body, '...'); }`): the word
+    // is typed there, and the files that call it are the ones that say it.
+    const own = readFileSync(join(folder, 'beats.ts'), 'utf8');
+    const shared = [...own.matchAll(/export function (\w+)\([^)]*\): void \{\s*sayMoment\(([^;]*?)\);\s*\}/g)]
+      .map((m) => ({ call: m[1]!, moments: givenOf('beats.ts', own, m[2]!) }));
+    expect([...own.matchAll(/sayMoment\(([^;]*?)\);/g)]).toHaveLength(shared.length);
+    for (const call of shared) for (const word of call.moments) typed.set(word, [...(typed.get(word) ?? []), 'beats.ts']);
     for (const n of files) {
       if (n === 'beats.ts') continue;
       const text = readFileSync(join(folder, n), 'utf8');
       for (const call of text.matchAll(/sayMoment\(([^;]*?)\);/g)) {
-        for (const word of call[1]!.matchAll(/'([^']+)'/g)) {
-          expect(known.has(word[1]!), `${n} names the moment ${word[1]}, which the data's sound triggers do not hold`).toBe(true);
-          named.set(word[1]!, [...(named.get(word[1]!) ?? []), n]);
+        for (const word of givenOf(n, text, call[1]!)) {
+          named.set(word, [...(named.get(word) ?? []), n]);
+          typed.set(word, [...(typed.get(word) ?? []), n]);
+        }
+      }
+      for (const call of shared) {
+        if (!new RegExp(`\\b${call.call}\\(`).test(text)) continue;
+        for (const word of call.moments) named.set(word, [...(named.get(word) ?? []), n]);
+      }
+    }
+    expect(unread).toEqual([]);
+    for (const [moment, where] of typed) expect(where, `the moment ${moment} is named at more than one place`).toHaveLength(1);
+    // The lines of the 72 middle bosses, and of every body: named, or owed by the body's owner.
+    const mine = lines.filter((l) => l.body === SOUND_KEY_ANY || bodies.some((b) => b.id === l.body));
+    // A file says a moment for the bodies it plays alone: a role's file (`<role>.ts`, `<role>-la<land>.ts`)
+    // for that role's, the frame (index.ts) for a Breaker's and a giant's, whose kits it plays itself. So a
+    // family's cue that one file names is still owed for its bodies of another file's (the chain worn on a
+    // body: the frame says it, and the Ember Wyrm is a Skylord).
+    const plays = (file: string, role: string): boolean => {
+      const word = /^([a-z]+)(?:-la[0-9]+)?\.ts$/.exec(file)?.[1] ?? '';
+      const roles = [...new Set(bodies.map((x) => x.role).filter((r) => !r.startsWith('giant')))];
+      const own = roles.find((r) => r.toLowerCase() === word);
+      if (own !== undefined) return role === own;
+      if (file === 'index.ts') return role === 'Breaker' || role.startsWith('giant');
+      return true;
+    };
+    const sent = (l: { body: string; moment: string }): boolean => {
+      const b = bodies.find((x) => x.id === l.body);
+      return (named.get(l.moment) ?? []).some((file) => b === undefined || plays(file, b.role));
+    };
+    const owedLines = mine.filter((l) => !sent(l));
+    // A file types a moment only for bodies it plays: a cue the data keys to a body of another file's is
+    // typed in beats.ts, in a call that both files use (the lead's ruling of Dec 4, 2026, 8:58 PM MT, (c)).
+    const astray: string[] = [];
+    for (const [moment, where] of typed) {
+      for (const file of where) {
+        if (file === 'beats.ts') continue;
+        for (const l of mine.filter((x) => x.moment === moment)) {
+          const b = bodies.find((x) => x.id === l.body);
+          if (b !== undefined && !plays(file, b.role)) astray.push(`${file} types ${moment}, keyed to ${b.name} too, a ${b.role}'s`);
         }
       }
     }
-    for (const [moment, where] of named) expect(where, `the moment ${moment} is named at more than one place`).toHaveLength(1);
-    // The lines of the 72 middle bosses, and of every body: named, or owed by the body's owner.
-    const mine = lines.filter((l) => l.body === SOUND_KEY_ANY || bodies.some((b) => b.id === l.body));
-    const owedLines = mine.filter((l) => !named.has(l.moment));
+    expect(astray).toEqual([]);
     const by = new Map<string, string[]>();
+    const byLand = new Map<string, number>();
     for (const l of owedLines) {
       const b = bodies.find((x) => x.id === l.body);
-      const key = b ? `LA${b.land} ${b.role}` : 'every body';
+      const key = b ? `LA${b.land} ${b.role} (${b.name})` : 'every body';
       by.set(key, [...(by.get(key) ?? []), l.moment]);
+      const land = b ? `land ${b.land}` : 'every body';
+      byLand.set(land, (byLand.get(land) ?? 0) + 1);
     }
-    console.log(`READING bossBeat lines of the middle bosses: ${mine.length} lines (${new Set(mine.map((l) => l.moment)).size} moments), ${mine.length - owedLines.length} named, ${owedLines.length} OWED\n` +
+    console.log(`READING bossBeat lines of the middle bosses: ${mine.length} lines (${new Set(mine.map((l) => l.moment)).size} moments), ${mine.length - owedLines.length} named, ${owedLines.length} OWED (no sender)\n` +
+      `  BY LAND: ${[...byLand].sort().map(([k, v]) => `${k} ${v}`).join(', ')}\n` +
       [...by].sort().map(([k, v]) => `  ${k}: ${v.join(' ')}`).join('\n'));
     expect(mine.length).toBeGreaterThan(0);
   });

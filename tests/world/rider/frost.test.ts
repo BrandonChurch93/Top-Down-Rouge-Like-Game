@@ -31,9 +31,12 @@ const LEAST = RANKS[0]!;
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'rider', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 1, flags: 0, speed: 5, ...over });
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number };
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
+// THE WHITE SHAPE OF A WHOLE KEY IS MADE AT THE DRAW (the sink's `shapeOf`, src/contracts/world.ts; no pack holds its
+// `flash-` frame since the lead's ruling of Dec 4, 2026, 11:03 PM MT): this file's sink has the word and reads a shape
+// under the name `<part>/flash-<key>`, the name its stored frame had, so every expect stands as written.
 const paint = (over: Partial<WorldItem>, now: number, frames: FrameBook = every): Laid[] => {
   const laid: Laid[] = [];
-  const sink: WorldSink = { now, add: () => { throw new Error('the painted rider lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha }); } };
+  const sink: WorldSink = { now, add: () => { throw new Error('the painted rider lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha }); }, shapeOf: (frame, x, y, sx, sy, rot, tint, alpha) => { laid.push({ frame: frame.replace('/', '/flash-'), x, y, sx, sy, rot, tint, alpha }); } };
   riderPainter(frames)(item(over), sink);
   return laid;
 };

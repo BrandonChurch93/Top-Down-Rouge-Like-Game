@@ -10,7 +10,7 @@
 // by trying places round the rider (the ring wall its only solid, as main's), the damage of a class from the
 // settings, a helper as the stub of the enemies puts it. No number of the game is typed here.
 import { expect } from 'vitest';
-import { levels, rosters } from '../../../src/data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, levels, rosters, soundCues, soundTriggers } from '../../../src/data/index';
 import { addEnemy, isHoled, makeFixture, shapeBox, stubModules, touchesHoled, wholeOf } from '../../../src/sim/contract/index';
 import type { AnyShape, BossFight, DamageClass, Enemy, Fixture, Hazard, HazardShape, LevelId, Modules, SimEvent, SolidShape, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { ownOf } from '../../../src/sim/boss/role';
@@ -381,6 +381,70 @@ export function rideTo(f: RoleFixture, pos: Vec): void {
 export function events(f: RoleFixture, type: SimEvent['type']): SimEvent[] {
   return f.ctx.events.filter((e) => e.type === type);
 }
+
+// ---------------------------------------------------------------------------------------------------
+// The moments of a boss (the contract's `bossBeat`; src/sim/boss/beats.ts, sayMoment)
+
+/** A row of the plan's sound list as the data holds it (game-plan/sound/cues.tsv). */
+const cueRow = (cue: string): Record<string, string | number | null> =>
+  (soundCues as Record<string, Record<string, string | number | null>>)[cue] ?? {};
+
+/**
+ * The cues of the plan's sound list whose own name or whose words of when it plays hold a phrase
+ * (game-plan/sound/cues.tsv, the columns `name` and `plays_when`), with the moment the data's sound triggers
+ * key each by to a body, or to every body, under `bossBeat`. A test names a moment by the plan's words, and
+ * types no cue's id.
+ */
+export function cuesNamed(body: string, words: RegExp): { cue: string; moment: string; row: Record<string, string | number | null> }[] {
+  const out: { cue: string; moment: string; row: Record<string, string | number | null> }[] = [];
+  for (const [cue, lines] of Object.entries(soundTriggers.cues)) {
+    const row = cueRow(cue);
+    if (!words.test(`${String(row['name'] ?? '')} | ${String(row['plays_when'] ?? '')}`)) continue;
+    for (const l of lines) {
+      const [who, moment] = l.key.split(SOUND_KEY_JOIN);
+      if (l.trigger === 'bossBeat' && (who === body || who === SOUND_KEY_ANY)) out.push({ cue, moment: moment!, row });
+    }
+  }
+  return out;
+}
+
+/** The moments of a phrase that the data keys to a body, or to every body: each word once. */
+export function momentsNamed(body: string, words: RegExp): string[] {
+  return [...new Set(cuesNamed(body, words).map((c) => c.moment))];
+}
+
+/** The one moment of a phrase that the data keys to a body: the test fails where it keys none, or more than one. */
+export function momentNamed(body: string, words: RegExp): string {
+  const found = momentsNamed(body, words);
+  expect(found, `the moments of ${body} named ${String(words)}`).toHaveLength([words].length);
+  return found[0]!;
+}
+
+/** The ticks the one cue of a phrase plays that the data keys to a body, by the length the plan's sound list gives it. */
+export function cueTicksNamed(f: RoleFixture, body: string, words: RegExp): number {
+  const cues = cuesNamed(body, words);
+  expect(cues, `the cues of ${body} named ${String(words)}`).toHaveLength([words].length);
+  const s = Number(cues[0]!.row['length_s']);
+  expect(s).toBeGreaterThan(0);
+  return f.ctx.ticks(s);
+}
+
+/** The moments of the boss said since a count of events, in the order said. */
+export function momentsSince(f: RoleFixture, from: number): string[] {
+  return (f.ctx.events.slice(from).filter((e) => e.type === 'bossBeat') as Extract<SimEvent, { type: 'bossBeat' }>[])
+    .filter((e) => e.id === f.body.id && e.body === f.body.body)
+    .map((e) => e.moment);
+}
+
+/** One tick, and the moments of the boss said in it. */
+export function tickSaid(f: RoleFixture): string[] {
+  const from = f.ctx.events.length;
+  tick(f);
+  return momentsSince(f, from);
+}
+
+/** How often a moment was said in a list of moments. */
+export const timesSaid = (said: readonly string[], moment: string): number => said.filter((m) => m === moment).length;
 
 /**
  * True when a point lies in a shape, read the way step 10 reads it (as helpers.ts). "Does this place

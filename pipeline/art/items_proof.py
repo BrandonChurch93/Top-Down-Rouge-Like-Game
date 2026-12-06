@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The proof sheet of the item icons as they ship (public/assets/items/), for a person to look at.
     python3 pipeline/art/items_proof.py
-writes assets-src/items/proof/Dusk Knight - Item icons 54 working picks not approved yet - <W>x<H>.jpg
+writes assets-src/items/proof/Dusk Knight - Item icons <count> working picks not approved yet - <W>x<H>.jpg
 (JPEG of quality 92). It reads the files and the recipe, draws each at its own size (never larger), and
 writes on the sheet that none is approved. It is no part of the game and of no pack."""
 import glob, json, os
@@ -11,7 +11,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PART, OUT = os.path.join(ROOT, 'assets-src/items'), os.path.join(ROOT, 'public/assets/items')
 COLS, CELL, ART, PAD, HEAD, BAND, LABEL = 9, 208, 180, 16, 96, 40, 44
 GROUND, TILE, INK, DIM, WARN = (24, 26, 30), (52, 56, 64), (236, 232, 220), (160, 160, 150), (255, 196, 64)
-KINDS = [('weapon icon', 'WEAPONS'), ('evolved icon', 'EVOLVED WEAPONS'), ('fused icon', 'FUSED WEAPONS'), ('relic icon', 'RELICS')]
+KINDS = [('weapon icon', 'WEAPONS'), ('evolved icon', 'EVOLVED WEAPONS'), ('fused icon', 'FUSED WEAPONS'), ('relic icon', 'RELICS'), ('pickup', 'PICK-UPS')]
 
 def font(px):
     for f in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'):

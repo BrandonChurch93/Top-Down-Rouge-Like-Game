@@ -41,6 +41,18 @@ export function holeOf(it: WorldItem): Hole | null {
   return { x, y, ux, uy, half: b.size2, wide: b.size };
 }
 
+/**
+ * A box on the ground by its lesser corner and its greater, as a hole to cut by (the contract's LaidBox,
+ * kit/REQUESTS.md R123: the box about a maker's pictures, which a mark's pale line never enters), or null
+ * where it holds no ground: no width or no height.
+ */
+export function boxHole(x0: number, y0: number, x1: number, y1: number): Hole | null {
+  const half = (x1 - x0) / 2;
+  const wide = (y1 - y0) / 2;
+  if (!(half > 0) || !(wide > 0)) return null;
+  return { x: x0 + half, y: y0 + wide, ux: 1, uy: 0, half, wide };
+}
+
 /** A flat list of corners, x then y, in order round a shape with no dent. */
 export type Poly = number[];
 
@@ -243,7 +255,7 @@ function parted(lay: Lay, px: number, py: number, qx: number, qy: number, rx: nu
 }
 
 /** A triangle with its right corner at f: two with two equal sides, their points at the middle of the side from a to b. */
-function right(lay: Lay, fx: number, fy: number, ax: number, ay: number, bx: number, by: number, least: number): void {
+export function right(lay: Lay, fx: number, fy: number, ax: number, ay: number, bx: number, by: number, least: number): void {
   if (Math.abs((ax - fx) * (by - fy) - (bx - fx) * (ay - fy)) / 2 <= least) return;
   const mx = (ax + bx) / 2;
   const my = (ay + by) / 2;
@@ -252,7 +264,7 @@ function right(lay: Lay, fx: number, fy: number, ax: number, ay: number, bx: num
 }
 
 /** A triangle with two equal sides, its point at p. */
-function equalSided(lay: Lay, px: number, py: number, qx: number, qy: number, rx: number, ry: number): void {
+export function equalSided(lay: Lay, px: number, py: number, qx: number, qy: number, rx: number, ry: number): void {
   const mx = (qx + rx) / 2;
   const my = (qy + ry) / 2;
   const high = Math.hypot(px - mx, py - my);

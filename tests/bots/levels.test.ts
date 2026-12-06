@@ -8,6 +8,7 @@ import * as simIndex from '../../src/sim/index';
 import { CAP_ROW_NAMES, levelId, parseLevelId } from '../../src/sim/contract/index';
 import type { CapRowName, LevelId, RunStart, SimData, State } from '../../src/sim/contract/index';
 import * as botsIndex from '../../bots/index';
+import { NO_APP_VIEW } from '../../bots/bar-view';
 import { SHOWCASE_FILE, parseArgs } from '../../bots/command';
 import type { SimApi } from '../../bots/command';
 import { MODEL_FILE, RIDER_NAMES, S_PER_MIN, readModelSeeds } from '../../bots/plan';
@@ -21,7 +22,7 @@ import {
   cueSums, soundRecordFresh, soundRecordOf, soundSaid,
 } from '../../bots/levels-ride';
 import type { AliveCount, CueMap, LevelLine, LevelsIo, LevelRide, WindowRule } from '../../bots/levels-ride';
-import { DoubleSim } from './doubles';
+import { DoubleSim, appRule } from './doubles';
 import type { DoubleScript } from './doubles';
 import { data, read } from './files';
 import { LOOP_MS } from './limits';
@@ -38,11 +39,14 @@ const seedFrom = readModelSeeds(read(MODEL_FILE)).value.from;
 /** The line of this file a marked throw stands on, read from the file's own text. */
 const lineOfMark = (mark: string): number => read('tests/bots/levels.test.ts').split('\n').findIndex((l) => l.includes(`// ${mark}`)) + 1;
 
-/** A made-up window rule: a window whose name holds "phone" is a phone's, "ipad" the iPad's, any other the computer's. */
+/**
+ * The window rule of these tests: the app's own share, view and rule of the bar (tests/bots/doubles.ts; a ride
+ * without them throws), with a made-up family: a window whose name holds "phone" is a phone's, "ipad" the
+ * iPad's, any other the computer's.
+ */
 const rule: WindowRule = {
-  shareOf: () => 0,
+  ...appRule(),
   familyOf: (name) => (/phone/i.test(name) ? 'upright_phone' : /ipad/i.test(name) ? FAMILY_IPAD : FAMILY_COMPUTER),
-  from: 'the test',
 };
 
 /** A made-up run of a few seconds with a body or two, one of them an event's for a while. */
@@ -176,8 +180,26 @@ describe('the windows of the ride', () => {
     for (const family of [FAMILY_COMPUTER, FAMILY_IPAD, 'upright_phone']) expect(CAP_ROW_NAMES).toContain(capRowOfFamily(family));
   }, LOOP_MS);
 
-  it('rides the row Computer in every window when no window rule is handed in', () => {
-    for (const w of rideWindows(simIndex, { read }, data)) expect(w.capRow).toBe(capRowOfFamily(FAMILY_COMPUTER));
+  it('refuses to make the windows, a setup or a plan when no window rule is handed in, or one without the app\'s view and its rule of the bar', () => {
+    // Before, such a ride fell without a word to the row Computer and the ground under the plan's share.
+    const none = undefined as unknown as WindowRule;
+    const { viewOf: _view, bar: _bar, ...bare } = rule;
+    void _view;
+    void _bar;
+    const { bar: _barAlone, ...noBar } = rule;
+    void _barAlone;
+    for (const handed of [none, bare as WindowRule, noBar as WindowRule]) {
+      expect(() => rideWindows(simIndex, { read }, data, handed)).toThrow(NO_APP_VIEW);
+      expect(() => levelsSetup(sims, { read }, LEVELS_RIDER, cues, '', handed)).toThrow(NO_APP_VIEW);
+      expect(() => levelsPlan(parseLevelsArgs(['--levels', first]), sims, { read }, { windowRule: handed })).toThrow(NO_APP_VIEW);
+      expect(() => levelsCommand(parseLevelsArgs(['--levels', first]), sims, io().made, { windowRule: handed, cues })).toThrow(NO_APP_VIEW);
+    }
+    expect(() => levelsPlan(parseLevelsArgs(['--levels', first]), sims, { read }, undefined as unknown as { windowRule: WindowRule })).toThrow(NO_APP_VIEW);
+    // A setup that lost its rule after it was made: the ride names it as its throw, and steps no run.
+    const whole = levelsSetup(sims, { read }, LEVELS_RIDER, cues, '', rule);
+    const lost = levelRide({ ...whole, windowRule: none }, first, rideWindows(simIndex, { read }, data, rule)[0]!, seedFrom);
+    expect(lost.thrown!.message).toContain(NO_APP_VIEW);
+    expect(lost.end).toBeNull();
   }, LOOP_MS);
 });
 
@@ -203,7 +225,7 @@ describe('a throw', () => {
 });
 
 describe('one ride', () => {
-  const setup = levelsSetup(sims, { read }, LEVELS_RIDER, cues, 'abc1234');
+  const setup = levelsSetup(sims, { read }, LEVELS_RIDER, cues, 'abc1234', rule);
   const window = rideWindows(simIndex, { read }, data, rule)[0]!;
 
   it('rides a level to its end: the end, the counts, the cues and the highest count beside each cap', () => {
@@ -236,15 +258,15 @@ describe('one ride', () => {
         return sims.createSim!(start, ...rest);
       },
     };
-    levelRide(levelsSetup(spy, { read }, LEVELS_RIDER, cues), first, window, seedFrom);
-    levelRide(levelsSetup(spy, { read }, TEST_RIDER_AS, cues), first, window, seedFrom);
+    levelRide(levelsSetup(spy, { read }, LEVELS_RIDER, cues, '', rule), first, window, seedFrom);
+    levelRide(levelsSetup(spy, { read }, TEST_RIDER_AS, cues, '', rule), first, window, seedFrom);
     expect(starts.length).toBe(2);
     expect(starts[0]!.keptAlive).toBe(true);
     expect('keptAlive' in starts[1]!).toBe(false);
   }, LOOP_MS);
 
   it('keeps the test rider alive through a run that kills a rider of the plan, and names that throw of the double', () => {
-    const plain = levelRide(levelsSetup(sims, { read }, TEST_RIDER_AS, cues), first, window, seedFrom);
+    const plain = levelRide(levelsSetup(sims, { read }, TEST_RIDER_AS, cues, '', rule), first, window, seedFrom);
     expect(plain.thrown!.message).toBe('the made-up knight is dead');
     expect(plain.ticks).toBeLessThan(TICKS);
     expect(levelRide(setup, first, window, seedFrom).end!.route).toBe(OWN_END);
@@ -267,7 +289,7 @@ describe('one ride', () => {
   it('says so when the tree gives no loop', () => {
     const { createSim: _none, ...bare } = sims;
     void _none;
-    expect(levelRide(levelsSetup(bare, { read }, LEVELS_RIDER), first, window, seedFrom).thrown!.message).toMatch(/no createSim/);
+    expect(levelRide(levelsSetup(bare, { read }, LEVELS_RIDER, undefined, '', rule), first, window, seedFrom).thrown!.message).toMatch(/no createSim/);
   }, LOOP_MS);
 });
 
@@ -380,7 +402,7 @@ describe('the ride of the levels', () => {
     expect(none.every((c) => capHolds(c) === 'not measured')).toBe(true);
     const row = CAP_ROW_NAMES[0];
     const over: LevelRide = { ...result.rides[0]!, capRow: row, most: { ordinary: data.capRow(row).ordinary + 1, event: null }, mostDirector: { ordinary: data.capRow(row).ordinary + 1, event: null } };
-    const text = printLevels({ rides: [over], levels: [over.level], windows: rideWindows(simIndex, { read }, data, rule).filter((w) => w.name === over.window), data, rider: LEVELS_RIDER, seedFrom, seeds: 1, buildCommit: '', rules: '', eventTypes: [] });
+    const text = printLevels({ rides: [over], levels: [over.level], windows: rideWindows(simIndex, { read }, data, rule).filter((w) => w.name === over.window), data, rider: LEVELS_RIDER, seedFrom, seeds: 1, buildCommit: '', rules: '', eventTypes: [], windowRule: rule });
     expect(text).toContain(`| ${row} | cap_${row} | ${data.capRow(row).ordinary} | ${data.capRow(row).ordinary + 1} | ${over.level}, ${over.window} | 0 | ${data.capRow(row).ordinary + 1} | ${over.level}, ${over.window} | FAIL |`);
     expect(text).toContain(`| ${row} | cap_event_${row} | ${data.capRow(row).event} | not seen | - | - | not seen | - | not measured |`);
     expect(text).toContain('No map of the sound cues was handed to the ride');
@@ -406,9 +428,9 @@ describe('the ride of the levels', () => {
         },
         each() {},
       }), d));
-      const ride = levelRide(levelsSetup(made, { read }, LEVELS_RIDER, undefined, 'abc1234'), first, window, seedFrom);
+      const ride = levelRide(levelsSetup(made, { read }, LEVELS_RIDER, undefined, 'abc1234', rule), first, window, seedFrom);
       const line = capLines([ride], data).find((c) => c.row === window.capRow && c.kind === 'ordinary')!;
-      const text = printLevels({ rides: [ride], levels: [ride.level], windows: [window], data, rider: LEVELS_RIDER, seedFrom, seeds: 1, buildCommit: '', rules: '', eventTypes: [] });
+      const text = printLevels({ rides: [ride], levels: [ride.level], windows: [window], data, rider: LEVELS_RIDER, seedFrom, seeds: 1, buildCommit: '', rules: '', eventTypes: [], windowRule: rule });
       return { ride, counted: seen[0]!, line, text };
     };
     const regulars = (state: State, n: number) => {
@@ -614,7 +636,7 @@ describe('the ride of the levels', () => {
   }, LOOP_MS);
 
   it('refuses a window config/showcase.json does not hold', () => {
-    expect(() => levelsCommand(parseLevelsArgs(['--levels', first, '--windows', 'porthole']), sims, io().made)).toThrow(/holds no window "porthole"/);
+    expect(() => levelsCommand(parseLevelsArgs(['--levels', first, '--windows', 'porthole']), sims, io().made, { windowRule: rule })).toThrow(/holds no window "porthole"/);
   }, LOOP_MS);
 });
 

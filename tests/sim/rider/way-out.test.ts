@@ -538,7 +538,9 @@ describe('a solid to be: a hazard of effect `solid` in its tell (the Sand Ridges
     expect((wide.out!.place.x - wide.o.x) * WAYS[0]!.x + (wide.out!.place.y - wide.o.y) * WAYS[0]!.y).toBeGreaterThan(wide.inner);
   });
 
-  it('with nothing laid and nothing that hurts a solid to be is nothing to get out of: he is where he is', () => {
+  // The way out of a barrier alone (OWED O611, l.564) has its own file, way-out-barrier.test.ts: a solid to be
+  // is asked of where nothing hurts too, and here it stands beside open ground.
+  it('with nothing laid and nothing that hurts, a solid to be beside open ground: he need not move, he is where he is', () => {
     const { f } = scene(1, N * N, TWO);
     expect(wayOut(f.state, f.ctx, [])).toEqual({ place: at(f), at: now(f), still: true });
   });

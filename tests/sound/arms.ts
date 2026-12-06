@@ -79,7 +79,7 @@ function carrying(arm: Arm): WeaponsModule {
  * The rider who rides at the nearest body, at full tilt, and so into its hit. Under an overlay (a hand, a
  * chest, the revive's prompt) and on an empty field he is the bed's rider.
  */
-class AtRider {
+export class AtRider {
   private readonly kiter: EveryTickRider;
 
   constructor(seed: number) {

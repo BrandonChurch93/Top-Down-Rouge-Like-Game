@@ -236,21 +236,33 @@ interface Tally {
   propGaveWay: number;
   propNoKeep: number;
   propInside: number;
+  /**
+   * Of the gates left shut: the places where NO gate stays open (both are shut), by the same four kinds (the
+   * lead's ruling of Dec 4, 2026, 8:21 PM MT, as his mail of 8:31 PM MT words it: "a gate at a pillar or prop
+   * stays shut so long as one gate stays open"), and where they are.
+   */
+  both: { byWall: number; propGaveWay: number; propNoKeep: number; propInside: number };
+  bothAt: string[];
 }
-const noTally = (): Tally => ({ places: 0, shutBefore: 0, slid: 0, slides: [], none: 0, shutLeft: 0, byWall: 0, pocketLeft: 0, propGaveWay: 0, propNoKeep: 0, propInside: 0 });
+const noTally = (): Tally => ({
+  places: 0, shutBefore: 0, slid: 0, slides: [], none: 0, shutLeft: 0, byWall: 0, pocketLeft: 0, propGaveWay: 0, propNoKeep: 0, propInside: 0,
+  both: { byWall: 0, propGaveWay: 0, propNoKeep: 0, propInside: 0 }, bothAt: [],
+});
 
 /** A gate left shut at `spot` for a knight at `knight` is written down by what left it shut. */
-function leftShut(t: Tally, gates: RingGates, ground: RingGround | null, knight: Vec, spot: Vec, left: number): 'the wall' | 'a solid' {
+function leftShut(t: Tally, gates: RingGates, ground: RingGround | null, knight: Vec, spot: Vec, left: number, where: string): 'the wall' | 'a solid' {
   t.shutLeft += 1;
-  if (shut(gates, [], spot) >= left) {
-    t.byWall += 1;
-    return 'the wall';
+  const kind = shut(gates, [], spot) >= left ? 'byWall' : overWall(ground, spot) > EDGE ? 'propGaveWay' : fromRoom(ground, knight) > R - KEEP + EDGE ? 'propNoKeep' : 'propInside';
+  t[kind] += 1;
+  if (left >= passes(gates, [], spot).length) {
+    t.both[kind] += 1;
+    t.bothAt.push(`${where} (${kind}; the ring at ${spot.x.toFixed(3)}, ${spot.y.toFixed(3)})`);
   }
-  if (overWall(ground, spot) > EDGE) t.propGaveWay += 1;
-  else if (fromRoom(ground, knight) > R - KEEP + EDGE) t.propNoKeep += 1;
-  else t.propInside += 1;
-  return 'a solid';
+  return kind === 'byWall' ? 'the wall' : 'a solid';
 }
+const bothWord = (t: Tally): string =>
+  `NO gate stays open at ${t.bothAt.length}: by a map's wall alone at ${t.both.byWall}; with a solid that stands at ${t.both.propGaveWay} where rule 5 has given way, ${t.both.propNoKeep} where it has given the keep-inside up, ${t.both.propInside} where it has given nothing up`
+  + (t.bothAt.length === 0 ? '' : `; the first: ${t.bothAt.slice(0, 6).join('; ')}`);
 const leftWord = (t: Tally): string =>
   `a gate is left shut at ${t.shutLeft}: by a map's wall alone at ${t.byWall}; with a solid that stands at ${t.propGaveWay + t.propNoKeep + t.propInside}: ${t.propGaveWay} where rule 5 has given way (the ring's edge beyond a wall), ${t.propNoKeep} at a spot whole inside the walls where it has given the keep-inside up, ${t.propInside} at one where it has given nothing up (rule 4's way)`;
 
@@ -308,7 +320,7 @@ describe('BUILD-57 1 (d): the locks of a Runner\'s ring that find no spot with b
           }
           if (after[0] > 0 || after[1] > 0) {
             tally.none += 1;
-            if (after[1] > 0) leftShut(tally, gates, ground, knight, spot, after[1]);
+            if (after[1] > 0) leftShut(tally, gates, ground, knight, spot, after[1], where);
             if (after[0] > 0) tally.pocketLeft += 1;
           }
         }
@@ -335,7 +347,7 @@ describe('BUILD-57 1 (d): the locks of a Runner\'s ring that find no spot with b
         const left = shut(huntGates, props, spot);
         if (left === 0) continue;
         t.none += 1;
-        if (leftShut(t, huntGates, groundOf(at), knight, spot, left) === 'the wall') continue;
+        if (leftShut(t, huntGates, groundOf(at), knight, spot, left, where) === 'the wall') continue;
         const over = overWall(groundOf(at), spot);
         // One line a place where a solid that stands has a part in the shut gate: what the hunt read, and the solid.
         const alone = passes(huntGates, props, spot, 'no wall');
@@ -362,11 +374,11 @@ describe('BUILD-57 1 (d): the locks of a Runner\'s ring that find no spot with b
     for (const [shape, t] of hunt) {
       console.log(
         `RUNNER LOCK THE HUNT'S PLACES (the hunt's seeds ${(HUNT_SEEDS[shape] ?? []).join(', ')} on every Runner level of the shape, the knight's place of the lock's tick), ${shape}: ${t.places} locks`
-        + `; ${leftWord(t)}`,
+        + `; ${leftWord(t)}; ${bothWord(t)}`,
       );
     }
     for (const [shape, t] of byShape) {
-      console.log(`RUNNER LOCK THE SWEEP, the gates left shut on the lattice, ${shape}: ${leftWord(t)}`);
+      console.log(`RUNNER LOCK THE SWEEP, the gates left shut on the lattice, ${shape}: ${leftWord(t)}; ${bothWord(t)}`);
     }
     expect(asked).toBeGreaterThan(0);
     // What the rulings on a gate left shut rest on (the lead, Dec 4, 2026, 6:52 PM MT: "A gate left shut by a
@@ -387,6 +399,10 @@ describe('BUILD-57 1 (d): the locks of a Runner\'s ring that find no spot with b
     expect(yard?.places ?? 0, 'the data holds a Runner on a Walled Courtyard').toBeGreaterThan(0);
     expect(open!.none, 'Open Field: places with no free spot').toBe(0);
     expect(yard!.shutLeft, 'Walled Courtyard: a gate is left shut somewhere, or the pin holds nothing').toBeGreaterThan(0);
+    // - and what the ruling of 8:21 PM MT rests on (the lead's mail of 8:31 PM MT: "a gate at a pillar or prop
+    //   stays shut so long as one gate stays open"): at no place, of the lattice or of the hunt, on any map
+    //   shape, are both gates left shut.
+    for (const [shape, t] of [...byShape, ...hunt]) expect(t.bothAt, `${shape}: the places where no gate stays open`).toEqual([]);
     expect(yard!.propNoKeep + yard!.propInside, 'Walled Courtyard, the lattice: gates left shut with a solid that stands at a spot whole inside the walls').toBe(0);
     for (const shape of [WALLED_COURTYARD, BRIDGE]) {
       const found = hunt.get(shape);
