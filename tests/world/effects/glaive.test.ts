@@ -169,18 +169,21 @@ describe('the glaive on its lane', () => {
   // THE WORD OF THE CLOSER CUT (`"closer": "field_zoom_start"` in this part's manifest) and the lead's ruling of
   // Dec 6, 2026, 5:29 AM MT: see the same two tests of the hatchet (hatchets.test.ts).
   const PX_AT_START = sharpest().pxPerL / settingNumber('field_zoom_start');
+  // The pack's frame is whole pixels: the packer rounds the cut to the nearest (pipeline/art/pack.mjs, `Math.round(c.img.width * k)`),
+  // so a frame may be drawn up to half a pixel larger than its file by that rounding alone, and by no more.
+  const ROUNDED = 0.5;
 
   it('is never drawn larger than the frame the pack makes of it, at the game\'s own start of the view (field_zoom_start) in the sharpest window, with the Area a knight starts with', () => {
     const p = body(lay(item(FAR)));
-    expect(p.sx * PX_AT_START).toBeLessThanOrEqual(F!.wPx);
-    expect(p.sy * PX_AT_START).toBeLessThanOrEqual(F!.hPx);
+    expect(p.sx * PX_AT_START).toBeLessThanOrEqual(F!.wPx + ROUNDED);
+    expect(p.sy * PX_AT_START).toBeLessThanOrEqual(F!.hPx + ROUNDED);
     expect(CLOSEST).toBeLessThanOrEqual(settingNumber('field_zoom_start'));
   });
 
   it.fails('EXPECTED FAIL until Brandon picks a start under field_zoom_start: is never drawn larger than the frame the pack makes of it at the least of field_zoom_start_choices in the sharpest window, with the Area a knight starts with', () => {
     const p = body(lay(item(FAR)));
-    expect(p.sx * PX_AT_CLOSEST).toBeLessThanOrEqual(F!.wPx);
-    expect(p.sy * PX_AT_CLOSEST).toBeLessThanOrEqual(F!.hPx);
+    expect(p.sx * PX_AT_CLOSEST).toBeLessThanOrEqual(F!.wPx + ROUNDED);
+    expect(p.sy * PX_AT_CLOSEST).toBeLessThanOrEqual(F!.hPx + ROUNDED);
   });
 
   it('turns with the clock by the rules\' ticks from the tick it was thrown, the pick\'s turns a second, and by nothing else; it is not mirrored on the knight\'s left (the scene hands no way of the throw, and a mirror by the side of him it is on would flip in mid flight as he rides past it)', () => {

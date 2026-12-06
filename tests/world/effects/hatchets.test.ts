@@ -181,11 +181,14 @@ describe('the hatchet on its lane', () => {
   // is held at field_zoom_start (0.75, the game's own start) ... the 0.67 test stays an expected fail under its
   // name until Brandon picks a start under 0.75."
   const PX_AT_START = sharpest().pxPerL / settingNumber('field_zoom_start');
+  // The pack's frame is whole pixels: the packer rounds the cut to the nearest (pipeline/art/pack.mjs, `Math.round(c.img.width * k)`),
+  // so a frame may be drawn up to half a pixel larger than its file by that rounding alone, and by no more.
+  const ROUNDED = 0.5;
 
   it('is never drawn larger than the frame the pack makes of it, at the game\'s own start of the view (field_zoom_start) in the sharpest window, with the Area a knight starts with', () => {
     const p = body(lay(ON_LANE));
-    expect(p.sx * PX_AT_START).toBeLessThanOrEqual(F!.wPx);
-    expect(Math.abs(p.sy) * PX_AT_START).toBeLessThanOrEqual(F!.hPx);
+    expect(p.sx * PX_AT_START).toBeLessThanOrEqual(F!.wPx + ROUNDED);
+    expect(Math.abs(p.sy) * PX_AT_START).toBeLessThanOrEqual(F!.hPx + ROUNDED);
     expect(CLOSEST).toBeLessThanOrEqual(settingNumber('field_zoom_start'));
   });
 
@@ -194,8 +197,8 @@ describe('the hatchet on its lane', () => {
   // field_zoom_start's, the part's word names it, this passes, `it.fails` turns red, and the word `fails` goes.
   it.fails('EXPECTED FAIL until Brandon picks a start under field_zoom_start: is never drawn larger than the frame the pack makes of it at the least of field_zoom_start_choices in the sharpest window, with the Area a knight starts with', () => {
     const p = body(lay(ON_LANE));
-    expect(p.sx * PX_AT_CLOSEST).toBeLessThanOrEqual(F!.wPx);
-    expect(Math.abs(p.sy) * PX_AT_CLOSEST).toBeLessThanOrEqual(F!.hPx);
+    expect(p.sx * PX_AT_CLOSEST).toBeLessThanOrEqual(F!.wPx + ROUNDED);
+    expect(Math.abs(p.sy) * PX_AT_CLOSEST).toBeLessThanOrEqual(F!.hPx + ROUNDED);
   });
 
   it('turns by the rules\' ticks from the tick it was loosed, the pick\'s turns a second, and by nothing else: the same item at the same tick is the same picture', () => {

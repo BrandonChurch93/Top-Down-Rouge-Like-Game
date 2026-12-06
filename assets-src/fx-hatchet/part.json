@@ -3,7 +3,8 @@
   "pack": "common",
   "size": {
     "px": 214.39,
-    "setting": "w_hatchets_radius_L"
+    "setting": "w_hatchets_radius_L",
+    "closer": "field_zoom_start"
   },
   "anchor": "centre",
   "alpha": "asis",

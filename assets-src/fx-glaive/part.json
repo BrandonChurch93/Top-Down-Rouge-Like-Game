@@ -3,7 +3,8 @@
   "pack": "common",
   "size": {
     "px": 246.87,
-    "setting": "w_glaive_radius_L"
+    "setting": "w_glaive_radius_L",
+    "closer": "field_zoom_start"
   },
   "anchor": "centre",
   "alpha": "asis",
