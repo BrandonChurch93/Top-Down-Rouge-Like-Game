@@ -709,6 +709,28 @@ export interface WorldItem {
   readonly from?: { readonly x: number; readonly y: number } | undefined;
   readonly flown?: number | undefined;
   /**
+   * The path of a bolt of several pieces (the round after T53; the lead's ruling of Dec 6, 2026, 1:00 PM
+   * MT, point 5, the file lent by name at 1:04 PM MT for this one word; the scene builder's sentence of
+   * 1:00 PM MT and his (A) of 1:05 PM MT): the middle line of the one drawn thing as places on the ground
+   * in L (the measure and the axes of `x` and `y`), x then y, in the order the bolt flies it: the bow's
+   * mouth (the item's `from`), then each joint once, then the bolt's far tip (n pieces: n + 1 places,
+   * 2n + 2 numbers, never fewer than four). The same whole list on every picture of the thing's tell and
+   * of its flight, even after its first pieces are over; a list the reader neither keeps nor changes. The
+   * half breadth stays the item's `size`, the head's place and way stay `x`, `y`, `angle`, and the way
+   * flown ALONG the path from its first place to the head of the picture stays `flown`. Absent: a thing
+   * of one piece, as today.
+   * Where it comes from: the rules lay the thing as pieces that name one first piece (Hazard.pieceOf of
+   * src/sim/contract/types.ts; thingOf and piecesOf of pieces.ts) and whose joints meet in their tell
+   * (pieceStrays). The raw list is piecePathOf there: the pieces' own ends, each joint once. The scene
+   * keeps it from the tell (the first piece may be over and out of the state before the rest) and moves
+   * its two outer places out by the half breadth along the outer pieces' own ways, to the mouth and to
+   * the tip: a capsule's round ends reach half its breadth past its middle line's ends, and the rules'
+   * Hazard.flown counts from the mouth.
+   * The name: not `path`, which the fox's dust trail already reads off the type as another list, the
+   * places { x, y } the Runner will stand on (src/world/marks/trail.ts); that word stays as it was.
+   */
+  readonly boltPath?: readonly number[] | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
    * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
