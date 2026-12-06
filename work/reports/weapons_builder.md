@@ -4,7 +4,20 @@ Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. 
 
 ## THE WAY FORWARD HAS ONE DOOR, THE CONTRACT'S: facingDir is gone, the weapons read wayForward (the second row, T51; Dec 6, 2026)
 
-Written at 03:21 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. THIS IS THE ROW BEFORE THE LANDING: origin agent/weapons-t51 (code 74b9a8a92f769bb8fcb4ab0d568fa4681c5979c0), NOT HANDED IN. It holds by merge the T50 child 0c536d6e (so the trial head b3531f06) and the contract's T51 branch at 6b6654e58b3ff7ca7f362ac1cdbada96622773c6. The lead's word of 1:48 AM MT: the row is handed in as its own sha cut from the main the round lands as, after his landing mail; main stood at 054cb0ea when this was written. What is owed then is named under NOT DONE.
+Written at 04:02 MT (24-hour clock, read at the writing; first written 03:21 before the landing). src/data/MANIFEST.json: NOT MOVED BY ME (the merges of main and of the contract's head bring what they bring). THE T51 HAND-IN: origin agent/weapons-t51, code 104ef4a9e0d371b7ad43e33daa395ad338548e46 and this report on it. It holds by merge, never rebased or forced: the landed main 06f459f606e86668a4520d2e1f8d8023a53359e4, the contract's T51 head c01226708c6fbcbedde59e87f0283aa4197ed1d3, and the row as it stood before the landing (af223624, code 74b9a8a9). No line of src or of a test moved between 74b9a8a9 and 104ef4a9 but by the two merges.
+
+### MEASURED ON THE HAND-IN'S CODE 104ef4a9 (each run ALONE on its machine)
+
+| what | the data | by | began to ended (MT) | files (red) | tests | passed | failed | skipped |
+|---|---|---|---|---|---|---|---|---|
+| tests/sim/weapons and the quick list (the 11 test files outside it that name the way forward) | as it stands, 0.75 | me | 03:42:39 to 03:57:36 | 102 (0) | 2,811 | 2,810 | 0 | 1 |
+| of that, tests/sim/weapons | 0.75 | me | the same run | 91 (0) | 2,726 | 2,725 | 0 | 1 |
+| tests/sim/weapons | the ONE line 1.00 laid over settings.json, committed nowhere, put back | the weapons helper, his machine (his mail) | 03:49:56 to 04:02:14 | 91 (0) | 2,726 | 2,725 | 0 | 1 |
+
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0, 03:57:49 to 03:58:12, alone.
+- THE WHOLE npm test: NOT RUN on 104ef4a9 (the lead's ruling of 3:31 AM MT: no owner runs it before the hand-in; the readers run it on the cut's head). The whole run of before the landing is below.
+- The quick list by name: tests/app/face, tests/bots/aim, tests/scenes/level/aim-way and weapon-shapes, tests/sim/contract/rider-dir and way-forward, tests/sim/loop/face-dir and face, tests/sim/rider/dir and face-told, tests/world/rider/aim.
+- Free disk: 2.8 GB of 25 on my machine (under 3 GB, said; no new tree; my old JSONs of /tmp and dist cleared); 5.8 GB of 25 on the helper's.
 
 ### What it does
 
@@ -19,7 +32,7 @@ Written at 03:21 MT (24-hour clock, read at the writing). src/data/MANIFEST.json
 - tests/sim/weapons/facing_turned.test.ts, "a told DIRECTION stands over the told side and the direction ridden": 1 of 1 red before the weapons read wayForward (the field stayed level by the told side); green after.
 - tests/sim/weapons/facing_door.test.ts (new, 3 tests; it reads the folder's code, a named limit of 60,000 ms): on the T50 child's src (0c536d6e) 2 of 3 red, 15 lines of code named (frame.ts l.398 to l.406 and the five readers); on this rev 3 of 3. `rg -n "facingDir|faceTold|\.dir\b" src/sim/weapons`: two lines, both comments of frame.ts.
 
-### MEASURED
+### MEASURED BEFORE THE LANDING
 
 All on 74b9a8a9, as the data stands (field_zoom_start 0.75), each run ALONE on my machine (beside the whole run: three mails written, and two reads of src/sim/weapons/rune_stones.ts and the plan by rg for the lead's ask of 2:48 AM, under a second each; I name them and do not call the run thrown away, the lead may).
 
@@ -32,8 +45,7 @@ All on 74b9a8a9, as the data stands (field_zoom_start 0.75), each run ALONE on m
 
 - THE 32 REDS ARE NOT THIS REV'S, MEASURED: the same 32 by file and by name stand with the weapons' src of the T50 child under them (the two lists compared by a script: equal). None is in tests/sim/weapons. By file: tests/capture/players-ride.test.ts 19 of 22; tests/ui/ride-list.test.ts 4 of 20; tests/ui/words-made.test.ts 4 of 4; tests/scenes/level/marks-under-rider.test.ts 2 of 7; tests/bots/table-data.test.ts 1 of 2; tests/world/bodies/outline-judge.test.ts 1 of 21; tests/ui/binders/results-line-row.test.ts 1 of 2. STATED (read from their words, not run down): the stored and judged rides, the bots' table and the judge's bake are of the data set before DV70 ("is of another data set than src/data", ReplayDataSetError, "baked after the judge's run"): the trial's recording, their owners'.
 - `npx tsc --noEmit`: exit 0 (alone, and again inside the whole run).
-- The folder with the ONE line 1.00 laid over: NOT RUN on this sha (owed on the final one; the helper has said yes).
-- `npm run build`: NOT RUN on this sha.
+- The folder at 1.00 and the build were not run on 74b9a8a9; they are run on the hand-in's code (above).
 - Free disk: 2.8 GB of 25 (under the floor of 3 GB; no new tree was started; dist and the old JSONs of /tmp were cleared before).
 - A stamp of mine at fault, owned: my line to the lead on the Rune Stones' box said 2:59 AM; it was written near 2:50 (the clock read 02:51:01 just after). It was reckoned, not read.
 
@@ -44,9 +56,9 @@ All on 74b9a8a9, as the data stands (field_zoom_start 0.75), each run ALONE on m
 
 ### NOT DONE, NOT RUN
 
-- THE HAND-IN: after the lead's landing mail, the landed main and the contract's newest T51 head (03962d7b by his mail of 3:01 AM) are merged in, then tsc, the folder at 0.75 and at 1.00, a whole run alone, the build, ONE sha.
-- The whole run's 32 reds: not mine, not cured here (above).
-- THE WORD `show` on WeaponShape (the contract builder's mail of 3:01 AM, the lead's of 2:10 AM): the row after this one; nothing built.
+- The whole npm test on the hand-in's code: NOT RUN (above).
+- The 32 reds of the whole run before the landing: not mine, not cured here; the landed main records the rides anew (STATED from the landing mail: 0 red on its head).
+- THE WORD `show` on WeaponShape (the contract builder's mail of 3:01 AM, the lead's of 2:10 AM): the row after this one, NOT in this sha; built on origin agent/weapons-show, handed in on its own.
 - THE RUNE STONES' BOX on the upright phone (the lead's ask of 2:48 AM; RULED at 2:51 AM: the smaller of the plan's box and the view on each axis, in the helper's file): answered STATED; nothing built by me.
 - `npm run bots`, the play proof: not ordered, not run.
 
