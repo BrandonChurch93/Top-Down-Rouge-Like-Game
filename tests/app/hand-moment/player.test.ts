@@ -618,6 +618,16 @@ describe.each(SHAPES)('the player of the Level Up moment, $word', (s) => {
     expect(sinceOf(pageStep(page))).toBe(stood + 1);
   });
 
+  it('goes on counting since the hand\'s first step where the rules refuse the press a choice sent: a stored press before the guard', () => {
+    const page = pageOf(s, {}, { stored: true });
+    gain(page);
+    let last = pageStep(page, [pick(FIRST)]);
+    for (let k = 1; k <= c.choice; k++) last = pageStep(page);
+    // The rules' guard had not run out, so they refused the press: the hand stands, and its count was not begun again.
+    expect(page.rules.closed).toEqual([]);
+    expect(last.moment).toEqual({ name: 'rest', since: 1 + c.choice });
+  });
+
   it('lets go where the hand is gone from under it, and sends what it kept', () => {
     const page = pageOf(s);
     gain(page);
