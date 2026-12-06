@@ -1,0 +1,90 @@
+// THE FIFTH WAY'S COST, MEASURED IN THE REAL LEVEL AT A PHIAL'S FREEZE (the lead's order of Dec 6, 2026, 8:18 AM MT:
+// "(1) the draws MEASURED, not read: ... on a real level with a Freeze at its fullest (139 held at once if a ride
+// gives it), frame at the 95th and draw calls a frame before and after; if it costs more than a tenth of the frame,
+// the added lay only over a mark"; and "(4) ONE trial beside it ...: the added lay in the ice's colour and not the
+// body's own"). The measure is a browser's (src/world/bodies/dev/ice-phial.mjs, assets-src/body-ice/phial-proof.py),
+// kept in assets-src/body-ice/proof/phial-measures.json. This file holds the figures of that measure, and that
+// nothing the measure stands on has changed since: a change of the ice or of the bodies' painter after the measure is
+// red here until it is measured again. THE TIMES ARE OF A SOFTWARE DRAWING on the builders' machine: what a phone's
+// own chip makes of the same draws is UNKNOWN here.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+type Calls = { draws: number; indices: number; frost: number };
+type Time = { pictures: number; median: number; ninetyFifth: number; worst: number };
+type Share = { median: number; ninetyFifth: number };
+type Figures = Record<'tint' | 'all' | 'shape', { luminance: number; blueLessRed: number }>;
+type Case = {
+  window: string; ride: string; step: number; freeze: string; inView: number; held: { all: number; inView: number; bakedInView: number };
+  drawCalls: Record<'game' | 'built' | 'tint' | 'all' | 'shape', Calls>;
+  timeMs: Record<'game' | 'built' | 'tint' | 'all' | 'shape', Time> & Record<'builtOverTint' | 'allOverTint' | 'shapeOverTint', Share>;
+  builtNotTintPx?: number; bodies?: Record<'palest' | 'darkest', { part: string; touchedPx: number; pairsLeastPx: number; figures: Figures }>; sheet?: string;
+};
+const M = JSON.parse(readFileSync(resolve('assets-src/body-ice/proof/phial-measures.json'), 'utf8')) as {
+  tree: string; drawing: string; picturesTimed: number; sources: Record<string, string>; cases: Record<string, Case>;
+};
+/** The order's own word: "more than a tenth of the frame". PICK (bodies builder): read as the time of one picture of the level against the same picture with the colour alone. No number of the game. */
+const TENTH = 1.1;
+/** The draw calls an added picture costs: it ends a batch before it and after it. */
+const A_BODY = 2;
+/** The real Freezes (the rules' own, by a Stillwater Phial of a stored ride) and the page's stand-in for a fuller screen than any stored ride gives. */
+const REAL = ['wide', 'phoneUpright'] as const;
+const STAND_IN = 'cap';
+const ALL = [...REAL, STAND_IN];
+
+describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED (assets-src/body-ice/proof/phial-measures.json)', () => {
+  it('the measure is of this ice and this painter: nothing it stands on has changed since (else: ice-phial.mjs and phial-proof.py again)', () => {
+    expect(Object.keys(M.sources).sort()).toEqual(['src/world/bodies/ice.ts', 'src/world/bodies/regular.ts']);
+    for (const [path, sum] of Object.entries(M.sources)) {
+      expect(`${path} ${createHash('sha256').update(readFileSync(resolve(path))).digest('hex')}`).toBe(`${path} ${sum}`);
+    }
+    expect(M.tree).toMatch(/^[0-9a-f]{40}, no uncommitted file of src\/ or assets-src\/$/);
+  });
+
+  it('the Freezes: the rules\' own on the computer and the upright phone, every held body in view of a baked part or nearly; the fuller screen is the page\'s stand-in and is said so', () => {
+    expect(Object.keys(M.cases).sort()).toEqual([...ALL].sort());
+    for (const name of REAL) {
+      const c = M.cases[name]!;
+      expect(c.freeze.startsWith('the rules\' own: the Stillwater Phial touched')).toBe(true);
+      expect(c.held.bakedInView).toBeGreaterThan(0);
+      expect(c.held.inView).toBeLessThanOrEqual(c.inView);
+    }
+    const cap = M.cases[STAND_IN]!;
+    expect(cap.freeze.startsWith('A STAND-IN OF THE PAGE')).toBe(true);
+    // fuller than either real Freeze: every body in view held
+    expect(cap.held.inView).toBe(cap.inView);
+    for (const name of REAL) expect(cap.held.bakedInView).toBeGreaterThan(M.cases[name]!.held.bakedInView);
+  });
+
+  it('THE DRAW CALLS: the fifth way on every held body adds one picture a held baked body and two draw calls a picture; the trial costs the same', () => {
+    for (const name of ALL) {
+      const d = M.cases[name]!.drawCalls;
+      // the added pictures the page counts are those of every painter's call: of the bodies in view, of those a little
+      // outside it, and of a call the scene makes to MEASURE a body (which draws nothing): so the draw calls added lie
+      // between two a held baked body in view and two an added picture counted
+      const held = M.cases[name]!.held.bakedInView, added = d.all.draws - d.tint.draws;
+      expect(d.all.frost).toBeGreaterThanOrEqual(held);
+      expect(added).toBeGreaterThanOrEqual(A_BODY * held);
+      expect(added).toBeLessThanOrEqual(A_BODY * d.all.frost);
+      expect([d.shape.draws, d.shape.frost]).toEqual([d.all.draws, d.all.frost]);
+      expect(d.tint.frost).toBe(0);
+    }
+  });
+
+  it('THE REASON OF THE ORDER\'S SECOND HALF: laid on every held body the added picture costs more than a tenth of the picture\'s time at the median, on the computer in the rules\' own Freeze and in the stand-in', () => {
+    for (const name of ['wide', STAND_IN]) expect(M.cases[name]!.timeMs.allOverTint.median).toBeGreaterThan(TENTH);
+    expect(M.picturesTimed).toBeGreaterThanOrEqual(100);
+  });
+
+  it('THE GAME AS BUILT (the added picture over a danger mark alone): its draw calls are the game\'s with no wrap, two a held body over a mark and none for any other, and its picture costs less than a tenth more than the colour alone in every case', () => {
+    for (const name of ALL) {
+      const c = M.cases[name]!, d = c.drawCalls;
+      expect(d.built.draws).toBe(d.game.draws);
+      expect(d.built.draws - d.tint.draws).toBeLessThanOrEqual(A_BODY * d.built.frost);
+      expect(d.built.frost).toBeLessThan(d.all.frost);
+      expect(c.timeMs.builtOverTint.median).toBeLessThan(TENTH);
+    }
+  });
+});

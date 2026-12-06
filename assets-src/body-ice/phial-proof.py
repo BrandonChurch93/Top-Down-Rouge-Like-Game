@@ -12,12 +12,13 @@ the shield's gold; your word which reads colder and still as held." No picture i
   python3 assets-src/body-ice/phial-proof.py
 
 Reads out/work/bodies/phial/PHIAL.json and its stills (the real level of land 1 at the tick of a stored ride at which
-the rules hold the screen by the Stillwater Phial; the three ways of the veil and the floor alone, each the whole
-window). In each window THE BODY ON THE PALEST AND ON THE DARKEST FLOOR is found, not picked by eye: of the held
+the rules hold the screen by the Stillwater Phial; the game's own picture `built`, the three ways of the veil and the
+floor alone, each the whole window). The game lays the fifth way's added picture over a danger mark alone
+(src/world/bodies/regular.ts), by the measure this script records: `all` and `shape` are the page's levers. In each window THE BODY ON THE PALEST AND ON THE DARKEST FLOOR is found, not picked by eye: of the held
 bodies of a baked part whose cut lies whole inside the still, the one over the palest and the one over the darkest
 floor (the mean luminance of the floor's own still in the square FOOT_L a side about its ground point). Each is cut
 by ONE box in the three ways, shown at 100 percent and at 300 (nearest pixel). The script STOPS where two cuts set side
-by side are one picture. MEASURED on the cuts, in the pixels the added lay changes (where `built` differs from `tint`):
+by side are one picture. MEASURED on the cuts, in the pixels the added lay changes (where `all` differs from `tint`):
 the mean luminance and how cold the pixels are (the mean of blue less red, of 255) in each way.
 Writes assets-src/body-ice/proof/phial-measures.json (tests/world/bodies/ice-phial.test.ts holds it) and a sheet a window.
 The sizes below are the sheet's own, none a number of the game.
@@ -41,7 +42,7 @@ LP = module('lays_proof', 'lays-proof.py')
 S, P = LP.S, LP.P
 OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'phial')
 PROOF = os.path.join(HERE, 'proof')
-STEM = "Dusk Knight - Ice of a Freeze by the Stillwater Phial in the real level, the veil three ways (the colour alone, the fifth way, the trial)"
+STEM = "Dusk Knight - Ice of a Freeze by the Stillwater Phial in the real level, the veil three ways (the colour alone, the fifth way on every held body, the trial)"
 # what the measure stands on: a change of any of these after the measure makes its test red
 SOURCES = ['src/world/bodies/ice.ts', 'src/world/bodies/regular.ts']
 CUT_L = 2.4     # a cut is this many L a side
@@ -49,9 +50,9 @@ UP_L = 0.5      # and its middle this many L above the body's ground point
 FOOT_L = 1.0    # the floor under a body: the square this many L a side about its ground point
 ZOOM = 3
 WAYS = {
-    'tint': "THE COLOUR ALONE (the way of T52): the body's own picture in the ice's colour",
-    'built': "THE FIFTH WAY (as built): the same, and the body's own picture ADDED at the wash's strength",
-    'shape': "THE TRIAL (not built): the same, and the body's SHAPE in the ice's colour added at that strength",
+    'tint': "THE COLOUR ALONE (the game, clear of a mark): the body's own picture in the ice's colour",
+    'all': "THE FIFTH WAY ON EVERY HELD BODY: the same, and the body's own picture ADDED at the wash's strength",
+    'shape': "THE TRIAL: the same, and the body's SHAPE in the ice's colour added at that strength",
 }
 FLOORS = {'palest': 'THE PALEST FLOOR under a held body', 'darkest': 'THE DARKEST FLOOR under a held body'}
 CASES = ['wide', 'phoneUpright']
@@ -83,13 +84,15 @@ def main():
         if name not in CASES:
             continue
         pics = {}
-        for what in list(WAYS) + ['floor']:
+        for what in list(WAYS) + ['built', 'floor']:
             st = c['stills'][what]
             path = os.path.join(ROOT, st['file'])
             if sha(path) != st['sha256']:
                 sys.exit(f"STOPPED: {st['file']} is not the still the facts name")
             pics[what] = np.asarray(Image.open(path).convert('RGB'))
         rec['stills'] = {what: {'sha256': c['stills'][what]['sha256'], 'addedPictures': c['stills'][what]['addedPictures'], 'drawCalls': c['stills'][what]['drawCalls']} for what in pics}
+        # where the game's own picture is not the colour alone: its held bodies over a danger mark
+        rec['builtNotTintPx'] = int((np.abs(pics['built'].astype(np.int16) - pics['tint'].astype(np.int16)).max(axis=2) > 0).sum())
         H, W = pics['floor'].shape[:2]
         k = c['pxPerL']
         side, foot = round(CUT_L * k), round(FOOT_L * k)
@@ -119,7 +122,7 @@ def main():
                     if not (d > 0).any():
                         sys.exit(f'STOPPED, no sheet: two cuts set side by side are one picture: {name}, {floor}: {a} and {bb}')
                     least = int((d > 0).sum()) if least is None else min(least, int((d > 0).sum()))
-            touched = np.abs(cuts['built'].astype(np.int16) - cuts['tint'].astype(np.int16)).max(axis=2) > 0
+            touched = np.abs(cuts['all'].astype(np.int16) - cuts['tint'].astype(np.int16)).max(axis=2) > 0
             fig = {w: {'luminance': round(float(lum(cuts[w])[touched].mean()), 4), 'blueLessRed': round(float((cuts[w][..., 2].astype(np.float64) - cuts[w][..., 0])[touched].mean()), 2)} for w in WAYS}
             rec['bodies'][floor] = {'id': b['id'], 'look': b['look'], 'form': b['form'], 'part': b['part'], 'floorLuminance': round(f[0], 4), 'cutPx': [x0, y0, side, side], 'pairsLeastPx': least, 'touchedPx': int(touched.sum()), 'figures': fig}
             cells = []
@@ -133,12 +136,14 @@ def main():
         t = c['timeMs']
         d = c['drawCalls']
         cap = said['cases'].get('cap')
+        r = lambda way: f"{t[way]['median']} / {t[way]['ninetyFifth']}"
+        o = lambda way: f"{t[way + 'OverTint']['median']:.3f} / {t[way + 'OverTint']['ninetyFifth']:.3f}"
         lines = [
-            f"A REAL LEVEL WITH A FREEZE (the lead's order of Dec 6, 2026, 8:18 AM MT): land 1's own level as the game draws it (its painted floor, marks, effects, knight and bodies; the page of the bodies plays a stored ride of the repo step for step). THE FREEZE IS THE RULES' OWN: {c['freeze']}; drawn at step {c['step']} of {c['ride']} (seed {c['seed']}), {S.WINDOWS[c['window']]} {c['width']}x{c['height']}, {k:.2f} px a L: {c['held']['inView']} bodies held in view of {c['inView']} ({c['held']['bakedInView']} of baked parts).",
-            "THE THREE WAYS differ in ONE picture a held baked body: " + '; '.join(f'{w.upper()}: {WAYS[w]}' for w in WAYS) + ". BUILT is the tree's painter (src/world/bodies/regular.ts); the other two are the page's levers on the same tick (dev.ts, veilWay), nothing of them is in the game.",
-            f"MEASURED, THE DRAW CALLS of one picture of this tick: the colour alone {d['tint']['draws']}, the fifth way {d['built']['draws']} ({d['built']['frost']} added pictures), the trial {d['shape']['draws']}; the game with no wrap of the page {d['game']['draws']}.",
-            f"MEASURED, THE TIME of one picture ({said['picturesTimed']} pictures a way, the ways in turns of ten, each timed from outside the page; {said['drawing']}, {said['page']}): median / 95th ms: the colour alone {t['tint']['median']} / {t['tint']['ninetyFifth']}; the fifth way {t['built']['median']} / {t['built']['ninetyFifth']} ({t['builtOverTint']['median']:.3f} / {t['builtOverTint']['ninetyFifth']:.3f} of the colour alone); the trial {t['shape']['median']} / {t['shape']['ninetyFifth']} ({t['shapeOverTint']['median']:.3f} / {t['shapeOverTint']['ninetyFifth']:.3f}); no wrap {t['game']['median']} / {t['game']['ninetyFifth']}."
-            + ('' if cap is None else f" NO STORED RIDE GIVES 139 HELD AT ONCE; A STAND-IN OF THE PAGE (every living body of the judged ride's fullest view shown frozen in a copy of the state: {cap['held']['inView']} held in view, {cap['held']['bakedInView']} of baked parts; computer): draw calls {cap['drawCalls']['tint']['draws']} and {cap['drawCalls']['built']['draws']}; median / 95th ms {cap['timeMs']['tint']['median']} / {cap['timeMs']['tint']['ninetyFifth']} and {cap['timeMs']['built']['median']} / {cap['timeMs']['built']['ninetyFifth']} ({cap['timeMs']['builtOverTint']['median']:.3f} / {cap['timeMs']['builtOverTint']['ninetyFifth']:.3f})."),
+            f"A REAL LEVEL WITH A FREEZE (the lead's order of Dec 6, 2026, 8:18 AM MT): land 1's own level as the game draws it (its painted floor, marks, effects, knight and bodies; the page of the bodies plays a stored ride of the repo step for step). THE FREEZE IS THE RULES' OWN: {c['freeze']}; drawn at step {c['step']} of {c['ride']} (seed {c['seed']}), {S.WINDOWS[c['window']]} {c['width']}x{c['height']}, {k:.2f} px a L; {c['held']['inView']} bodies held in view ({c['held']['bakedInView']} of baked parts) of {c['inView']} in view.",
+            "THE THREE WAYS differ in ONE picture a held baked body: " + '; '.join(f'{w.upper()}: {WAYS[w]}' for w in WAYS) + ". ALL and SHAPE are the page's levers on the same tick (dev.ts, veilWay). THE GAME of this tree (src/world/bodies/regular.ts) lays the added picture OVER A DANGER MARK ALONE, by the measure below: clear of a mark it is the colour alone" + (f" (its own still of this tick differs from the colour alone in {rec['builtNotTintPx']} px)." if rec['builtNotTintPx'] else " (its own still of this tick is the colour alone's, pixel for pixel: no held body stands over a mark)."),
+            f"MEASURED, THE DRAW CALLS of one picture of this tick: the colour alone {d['tint']['draws']}; the fifth way on every held body {d['all']['draws']} ({d['all']['frost']} added pictures); the trial {d['shape']['draws']}; the game as built {d['built']['draws']} ({d['built']['frost']} added pictures), with no wrap of the page {d['game']['draws']}.",
+            f"MEASURED, THE TIME of one picture ({said['picturesTimed']} pictures a way, the ways in turns of ten, each timed from outside the page; {said['drawing']}, {said['page']}; A SOFTWARE DRAWING: on a phone's own chip UNKNOWN): median / 95th ms: the colour alone {r('tint')}; the fifth way on every held body {r('all')} ({o('all')} of the colour alone); the trial {r('shape')} ({o('shape')}); the game as built {r('built')} ({o('built')}), with no wrap {r('game')}."
+            + ('' if cap is None or 'timeMs' not in cap else f" NO STORED RIDE GIVES 139 HELD AT ONCE; A STAND-IN OF THE PAGE (every living body of the judged ride's fullest view shown frozen in a copy of the state: {cap['held']['inView']} held in view, {cap['held']['bakedInView']} of baked parts; computer): draw calls: the colour alone {cap['drawCalls']['tint']['draws']}, the fifth way on every held body {cap['drawCalls']['all']['draws']}, the game as built {cap['drawCalls']['built']['draws']}; median / 95th ms {cap['timeMs']['tint']['median']} / {cap['timeMs']['tint']['ninetyFifth']}, {cap['timeMs']['all']['median']} / {cap['timeMs']['all']['ninetyFifth']} ({cap['timeMs']['allOverTint']['median']:.3f} / {cap['timeMs']['allOverTint']['ninetyFifth']:.3f}) and {cap['timeMs']['built']['median']} / {cap['timeMs']['built']['ninetyFifth']}."),
             f"THE SHEET'S FLOOR is land 1's painted floor as the game draws it. Every two cuts of a row set side by side differ (the script stops where two are one picture). No comparison set holds an approved key of a held crowd: no picture here carries a number of the look.",
             LP.STATUS,
         ]
@@ -151,7 +156,7 @@ def main():
     json.dump(M, open(os.path.join(PROOF, 'phial-measures.json'), 'w'), indent=1)
     for name, c in M['cases'].items():
         t, d = c['timeMs'], c['drawCalls']
-        print(f"MEASURED {name}: {c['held']['inView']} held in view ({c['held']['bakedInView']} baked) of {c['inView']}; draws tint {d['tint']['draws']}, built {d['built']['draws']}, shape {d['shape']['draws']}, game {d['game']['draws']}; ms median/95th tint {t['tint']['median']}/{t['tint']['ninetyFifth']}, built {t['built']['median']}/{t['built']['ninetyFifth']}, shape {t['shape']['median']}/{t['shape']['ninetyFifth']}; built over tint {t['builtOverTint']['median']}/{t['builtOverTint']['ninetyFifth']}")
+        print(f"MEASURED {name}: {c['held']['inView']} held in view ({c['held']['bakedInView']} baked) of {c['inView']}; draws " + ', '.join(f"{w} {d[w]['draws']}" for w in d) + '; ms median/95th ' + ', '.join(f"{w} {t[w]['median']}/{t[w]['ninetyFifth']}" for w in d) + '; over tint ' + ', '.join(f"{w} {t[w + 'OverTint']['median']}/{t[w + 'OverTint']['ninetyFifth']}" for w in ('built', 'all', 'shape')))
 
 
 if __name__ == '__main__':
