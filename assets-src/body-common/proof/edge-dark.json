@@ -1,0 +1,2318 @@
+{
+ "what": "A trial of the page: a hit and the ice's veil on a baked body with the key added onto itself, beside the two ways that stand. Levels of 0 to 255.",
+ "main": "06f459f6",
+ "trees": {
+  "two": "8af86d1820b88eeaf11bd3a4e91d28124b6f20f4, with these files not of that tree: ssets-src/body-la1-boar-raider-elite/baked/arrival-1.png, assets-src/body-la1-boar-raider-elite/baked/arrival-2.png, assets-src/body-la1-boar-raider-elite/baked/arrival-3.png, assets-src/body-la1-boar-raider-elite/baked/arrival-4.png, assets-src/body-la1-boar-raider-elite/baked/death-1.png, assets-src/body-la1-boar-raider-elite/baked/death-2.png, assets-src/body-la1-boar-raider-elite/baked/death-3.png, assets-src/body-la1-boar-raider-elite/baked/death-4.png, assets-src/body-la1-boar-raider-elite/baked/hit-1.png, assets-src/body-la1-boar-raider-elite/baked/hit-2.png, assets-src/body-la1-boar-raider-elite/baked/hit-3.png, assets-src/body-la1-boar-raider-elite/baked/idle-1.png, assets-src/body-la1-boar-raider-elite/baked/idle-2.png, assets-src/body-la1-boar-raider-elite/baked/idle-3.png, assets-src/body-la1-boar-raider-elite/baked/move-1.png, assets-src/body-la1-boar-raider-elite/baked/move-2.png, assets-src/body-la1-boar-raider-elite/baked/move-3.png, assets-src/body-la1-boar-raider-elite/baked/move-4.png, assets-src/body-la1-boar-raider-elite/baked/move-5.png, assets-src/body-la1-boar-raider-elite/baked/move-6.png, assets-src/body-la1-boar-raider-elite/baked/recovery-1.png, assets-src/body-la1-boar-raider-elite/baked/recovery-2.png, assets-src/body-la1-boar-raider-elite/baked/recovery-3.png, assets-src/body-la1-boar-raider-elite/baked/strike-1.png, assets-src/body-la1-boar-raider-elite/baked/strike-2.png, assets-src/body-la1-boar-raider-elite/baked/strike-3.png, assets-src/body-la1-boar-raider-elite/baked/strike-4.png, assets-src/body-la1-boar-raider-elite/baked/windup-1.png, assets-src/body-la1-boar-raider-elite/baked/windup-2.png, assets-src/body-la1-boar-raider-elite/baked/windup-3.png, assets-src/body-la1-boar-raider-elite/baked/windup-4.png, assets-src/body-la1-boar-raider-elite/marks.json, assets-src/body-la1-boar-raider-elite/part.json, assets-src/body-la1-boar-raider/baked/arrival-1.png, assets-src/body-la1-boar-raider/baked/arrival-2.png, assets-src/body-la1-boar-raider/baked/arrival-3.png, assets-src/body-la1-boar-raider/baked/death-1.png, assets-src/body-la1-boar-raider/baked/death-2.png, assets-src/body-la1-boar-raider/baked/death-3.png, assets-src/body-la1-boar-raider/baked/hit-1.png, assets-src/body-la1-boar-raider/baked/hit-2.png, assets-src/body-la1-boar-raider/baked/idle-1.png, assets-src/body-la1-boar-raider/baked/idle-2.png, assets-src/body-la1-boar-raider/baked/move-1.png, assets-src/body-la1-boar-raider/baked/move-2.png, assets-src/body-la1-boar-raider/baked/move-3.png, assets-src/body-la1-boar-raider/baked/move-4.png, assets-src/body-la1-boar-raider/baked/recovery-1.png, assets-src/body-la1-boar-raider/baked/recovery-2.png, assets-src/body-la1-boar-raider/baked/recovery-3.png, assets-src/body-la1-boar-raider/baked/strike-1.png, assets-src/body-la1-boar-raider/baked/strike-2.png, assets-src/body-la1-boar-raider/baked/strike-3.png, assets-src/body-la1-boar-raider/baked/windup-1.png, assets-src/body-la1-boar-raider/baked/windup-2.png, assets-src/body-la1-boar-raider/baked/windup-3.png, assets-src/body-la1-boar-raider/marks.json, assets-src/body-la1-boar-raider/part.json",
+  "baked": "cb1f067bf56f5f09513985c0bedced87156115ac, no uncommitted file of src/ or assets-src/"
+ },
+ "seed": 20261202,
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "sheetsOf": [
+  "wide"
+ ],
+ "ways": {
+  "two": "TWO-LAYERED (as main: the key, its edge frame over it, the white shape between)",
+  "baked": "BAKED, THE WHITE SHAPE (step 2 as it stands: the shape covers the edge)",
+  "add1": "BAKED, THE KEY ADDED ONCE (the trial)",
+  "add2": "BAKED, THE KEY ADDED TWICE (the trial)"
+ },
+ "veilWays": {
+  "two": "TWO-LAYERED (as main)",
+  "baked": "BAKED, THE WASH AS BUILT (the body's shape in the wash's colour, edge and all)",
+  "add1": "BAKED, THE KEY ADDED ONCE in the wash's colour at the wash's opacity (the trial as asked)",
+  "tint": "BAKED, THE BODY IN THE WASH'S COLOUR AS ITS TINT (no wash laid: the colour times the key)",
+  "tintadd": "BAKED, THE TINT AND THE KEY ADDED at the wash's opacity"
+ },
+ "darkUnder": 50,
+ "sheets": [
+  "Dusk Knight - A trial, a baked edge kept dark at a hit, the Boar Raider's elite, with its rim, four ways at 100 and 600 percent, computer, palest floor of land 1, main 06f459f6 - 4739x2092.jpg",
+  "Dusk Knight - A trial, a baked edge kept dark at a hit, the Boar Raider, four ways at 100 and 600 percent, computer, palest floor of land 1, main 06f459f6 - 2709x1236.jpg",
+  "Dusk Knight - A trial, a baked edge kept dark under the ice's veil, five ways at 100 and 600 percent, computer, palest floor of land 1, main 06f459f6 - 5089x2386.jpg",
+  "Dusk Knight - A trial, a baked edge kept dark at a hit, the Boar Raider's elite, with its rim, four ways at 100 and 600 percent, computer, darkest floor of land 1, main 06f459f6 - 4739x2092.jpg",
+  "Dusk Knight - A trial, a baked edge kept dark at a hit, the Boar Raider, four ways at 100 and 600 percent, computer, darkest floor of land 1, main 06f459f6 - 2709x1236.jpg",
+  "Dusk Knight - A trial, a baked edge kept dark under the ice's veil, five ways at 100 and 600 percent, computer, darkest floor of land 1, main 06f459f6 - 5089x2386.jpg"
+ ],
+ "cells": [
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    66,
+    86,
+    197,
+    234
+   ],
+   "edge": {
+    "two": [
+     68,
+     43.3,
+     43.3
+    ],
+    "baked": [
+     68,
+     43.3,
+     57.6
+    ],
+    "add1": [
+     68,
+     43.3,
+     48.0
+    ],
+    "add2": [
+     68,
+     43.3,
+     49.0
+    ]
+   },
+   "body": {
+    "two": 190.6,
+    "baked": 202.1,
+    "add1": 101.9,
+    "add2": 127.1
+   },
+   "differ": {
+    "two and baked": [
+     4630,
+     1979
+    ],
+    "baked and add1": [
+     9384,
+     8560
+    ],
+    "add1 and add2": [
+     8792,
+     7716
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    66,
+    86,
+    197,
+    234
+   ],
+   "edge": {
+    "two": [
+     70,
+     43.1,
+     43.1
+    ],
+    "baked": [
+     70,
+     43.1,
+     55.1
+    ],
+    "add1": [
+     70,
+     43.1,
+     45.7
+    ],
+    "add2": [
+     70,
+     43.1,
+     46.8
+    ]
+   },
+   "body": {
+    "two": 190.6,
+    "baked": 202.1,
+    "add1": 101.9,
+    "add2": 127.1
+   },
+   "differ": {
+    "two and baked": [
+     4567,
+     1940
+    ],
+    "baked and add1": [
+     9387,
+     8560
+    ],
+    "add1 and add2": [
+     8792,
+     7716
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    66,
+    86,
+    197,
+    234
+   ],
+   "edge": {
+    "two": [
+     142,
+     44.6,
+     44.6
+    ],
+    "baked": [
+     142,
+     44.6,
+     78.5
+    ],
+    "add1": [
+     142,
+     44.6,
+     42.9
+    ],
+    "add2": [
+     142,
+     44.6,
+     46.6
+    ]
+   },
+   "body": {
+    "two": 106.9,
+    "baked": 111.9,
+    "add1": 78.5,
+    "add2": 91.8
+   },
+   "differ": {
+    "two and baked": [
+     10528,
+     1746
+    ],
+    "baked and add1": [
+     9402,
+     8675
+    ],
+    "add1 and add2": [
+     8975,
+     5933
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    66,
+    86,
+    197,
+    234
+   ],
+   "edge": {
+    "two": [
+     144,
+     44.4,
+     44.4
+    ],
+    "baked": [
+     144,
+     44.4,
+     77.0
+    ],
+    "add1": [
+     144,
+     44.4,
+     41.8
+    ],
+    "add2": [
+     144,
+     44.4,
+     45.5
+    ]
+   },
+   "body": {
+    "two": 106.9,
+    "baked": 111.9,
+    "add1": 78.5,
+    "add2": 91.8
+   },
+   "differ": {
+    "two and baked": [
+     10465,
+     1710
+    ],
+    "baked and add1": [
+     9404,
+     8675
+    ],
+    "add1 and add2": [
+     8975,
+     5933
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    66,
+    86,
+    197,
+    234
+   ],
+   "edge": {
+    "two": [
+     4182,
+     28.8,
+     28.8
+    ],
+    "baked": [
+     4182,
+     28.8,
+     29.9
+    ],
+    "add1": [
+     4182,
+     28.8,
+     29.9
+    ],
+    "add2": [
+     4182,
+     28.8,
+     29.9
+    ]
+   },
+   "body": {
+    "two": 62.0,
+    "baked": 63.6,
+    "add1": 63.6,
+    "add2": 63.6
+   },
+   "differ": {
+    "two and baked": [
+     10758,
+     686
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    66,
+    86,
+    197,
+    234
+   ],
+   "edge": {
+    "two": [
+     4184,
+     28.8,
+     28.8
+    ],
+    "baked": [
+     4184,
+     28.8,
+     29.9
+    ],
+    "add1": [
+     4184,
+     28.8,
+     29.9
+    ],
+    "add2": [
+     4184,
+     28.8,
+     29.9
+    ]
+   },
+   "body": {
+    "two": 62.0,
+    "baked": 63.6,
+    "add1": 63.6,
+    "add2": 63.6
+   },
+   "differ": {
+    "two and baked": [
+     10695,
+     649
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "frozen",
+   "box": [
+    72,
+    6,
+    213,
+    246
+   ],
+   "edge": {
+    "two": [
+     245,
+     42.6,
+     42.6
+    ],
+    "baked": [
+     245,
+     42.6,
+     74.5
+    ],
+    "add1": [
+     245,
+     42.6,
+     40.0
+    ],
+    "tint": [
+     245,
+     42.6,
+     26.8
+    ],
+    "tintadd": [
+     245,
+     42.6,
+     30.4
+    ]
+   },
+   "body": {
+    "two": 103.1,
+    "baked": 107.9,
+    "add1": 94.8,
+    "tint": 81.9,
+    "tintadd": 88.2
+   },
+   "differ": {
+    "two and baked": [
+     18728,
+     4474
+    ],
+    "baked and add1": [
+     10681,
+     9814
+    ],
+    "add1 and tint": [
+     11047,
+     8854
+    ],
+    "tint and tintadd": [
+     10371,
+     3755
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "frozen",
+   "box": [
+    72,
+    6,
+    213,
+    246
+   ],
+   "edge": {
+    "two": [
+     243,
+     42.4,
+     42.4
+    ],
+    "baked": [
+     243,
+     42.4,
+     74.2
+    ],
+    "add1": [
+     243,
+     42.4,
+     39.5
+    ],
+    "tint": [
+     243,
+     42.4,
+     26.1
+    ],
+    "tintadd": [
+     243,
+     42.4,
+     29.8
+    ]
+   },
+   "body": {
+    "two": 103.1,
+    "baked": 107.9,
+    "add1": 94.8,
+    "tint": 81.9,
+    "tintadd": 88.2
+   },
+   "differ": {
+    "two and baked": [
+     18734,
+     4489
+    ],
+    "baked and add1": [
+     10683,
+     9814
+    ],
+    "add1 and tint": [
+     11044,
+     8854
+    ],
+    "tint and tintadd": [
+     10371,
+     3755
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    63,
+    138,
+    235,
+    234
+   ],
+   "edge": {
+    "two": [
+     3300,
+     30.0,
+     30.0
+    ],
+    "baked": [
+     3300,
+     30.0,
+     31.7
+    ],
+    "add1": [
+     3300,
+     30.0,
+     31.7
+    ],
+    "add2": [
+     3300,
+     30.0,
+     31.7
+    ]
+   },
+   "body": {
+    "two": 57.5,
+    "baked": 57.8,
+    "add1": 57.8,
+    "add2": 57.8
+   },
+   "differ": {
+    "two and baked": [
+     8598,
+     181
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    63,
+    138,
+    235,
+    234
+   ],
+   "edge": {
+    "two": [
+     3394,
+     29.8,
+     29.8
+    ],
+    "baked": [
+     3394,
+     29.8,
+     31.3
+    ],
+    "add1": [
+     3394,
+     29.8,
+     31.3
+    ],
+    "add2": [
+     3394,
+     29.8,
+     31.3
+    ]
+   },
+   "body": {
+    "two": 57.5,
+    "baked": 57.8,
+    "add1": 57.8,
+    "add2": 57.8
+   },
+   "differ": {
+    "two and baked": [
+     8523,
+     163
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    20,
+    28,
+    93,
+    103
+   ],
+   "edge": {
+    "two": [
+     26,
+     37.0,
+     37.0
+    ],
+    "baked": [
+     26,
+     37.0,
+     228.5
+    ],
+    "add1": [
+     26,
+     37.0,
+     51.1
+    ],
+    "add2": [
+     26,
+     37.0,
+     69.7
+    ]
+   },
+   "body": {
+    "two": 151.7,
+    "baked": 175.3,
+    "add1": 77.9,
+    "add2": 103.0
+   },
+   "differ": {
+    "two and baked": [
+     1289,
+     634
+    ],
+    "baked and add1": [
+     2185,
+     1933
+    ],
+    "add1 and add2": [
+     2004,
+     1657
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    20,
+    28,
+    93,
+    103
+   ],
+   "edge": {
+    "two": [
+     40,
+     39.7,
+     39.7
+    ],
+    "baked": [
+     40,
+     39.7,
+     221.0
+    ],
+    "add1": [
+     40,
+     39.7,
+     51.8
+    ],
+    "add2": [
+     40,
+     39.7,
+     69.7
+    ]
+   },
+   "body": {
+    "two": 151.7,
+    "baked": 175.3,
+    "add1": 77.9,
+    "add2": 103.0
+   },
+   "differ": {
+    "two and baked": [
+     1288,
+     635
+    ],
+    "baked and add1": [
+     2194,
+     1935
+    ],
+    "add1 and add2": [
+     2004,
+     1657
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    20,
+    28,
+    93,
+    103
+   ],
+   "edge": {
+    "two": [
+     67,
+     41.6,
+     41.6
+    ],
+    "baked": [
+     67,
+     41.6,
+     101.4
+    ],
+    "add1": [
+     67,
+     41.6,
+     39.8
+    ],
+    "add2": [
+     67,
+     41.6,
+     46.4
+    ]
+   },
+   "body": {
+    "two": 80.4,
+    "baked": 88.8,
+    "add1": 55.5,
+    "add2": 68.6
+   },
+   "differ": {
+    "two and baked": [
+     2034,
+     508
+    ],
+    "baked and add1": [
+     2113,
+     1892
+    ],
+    "add1 and add2": [
+     1999,
+     1138
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    20,
+    28,
+    93,
+    103
+   ],
+   "edge": {
+    "two": [
+     97,
+     42.2,
+     42.2
+    ],
+    "baked": [
+     97,
+     42.2,
+     99.4
+    ],
+    "add1": [
+     97,
+     42.2,
+     40.1
+    ],
+    "add2": [
+     97,
+     42.2,
+     46.4
+    ]
+   },
+   "body": {
+    "two": 80.4,
+    "baked": 88.8,
+    "add1": 55.5,
+    "add2": 68.6
+   },
+   "differ": {
+    "two and baked": [
+     2046,
+     511
+    ],
+    "baked and add1": [
+     2136,
+     1899
+    ],
+    "add1 and add2": [
+     1999,
+     1138
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    22,
+    28,
+    93,
+    103
+   ],
+   "edge": {
+    "two": [
+     858,
+     32.5,
+     32.5
+    ],
+    "baked": [
+     858,
+     32.5,
+     34.2
+    ],
+    "add1": [
+     858,
+     32.5,
+     34.2
+    ],
+    "add2": [
+     858,
+     32.5,
+     34.2
+    ]
+   },
+   "body": {
+    "two": 41.4,
+    "baked": 41.6,
+    "add1": 41.6,
+    "add2": 41.6
+   },
+   "differ": {
+    "two and baked": [
+     1949,
+     53
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    22,
+    28,
+    93,
+    103
+   ],
+   "edge": {
+    "two": [
+     884,
+     32.3,
+     32.3
+    ],
+    "baked": [
+     884,
+     32.3,
+     33.9
+    ],
+    "add1": [
+     884,
+     32.3,
+     33.9
+    ],
+    "add2": [
+     884,
+     32.3,
+     33.9
+    ]
+   },
+   "body": {
+    "two": 41.4,
+    "baked": 41.6,
+    "add1": 41.6,
+    "add2": 41.6
+   },
+   "differ": {
+    "two and baked": [
+     1910,
+     39
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "frozen",
+   "box": [
+    24,
+    0,
+    93,
+    105
+   ],
+   "edge": {
+    "two": [
+     88,
+     42.6,
+     42.6
+    ],
+    "baked": [
+     88,
+     42.6,
+     77.6
+    ],
+    "add1": [
+     88,
+     42.6,
+     40.5
+    ],
+    "tint": [
+     88,
+     42.6,
+     23.7
+    ],
+    "tintadd": [
+     88,
+     42.6,
+     27.7
+    ]
+   },
+   "body": {
+    "two": 93.9,
+    "baked": 101.4,
+    "add1": 88.1,
+    "tint": 75.2,
+    "tintadd": 81.8
+   },
+   "differ": {
+    "two and baked": [
+     3269,
+     1194
+    ],
+    "baked and add1": [
+     2095,
+     1853
+    ],
+    "add1 and tint": [
+     2262,
+     1754
+    ],
+    "tint and tintadd": [
+     2017,
+     674
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "frozen",
+   "box": [
+    24,
+    0,
+    93,
+    105
+   ],
+   "edge": {
+    "two": [
+     101,
+     42.0,
+     42.0
+    ],
+    "baked": [
+     101,
+     42.0,
+     76.8
+    ],
+    "add1": [
+     101,
+     42.0,
+     40.5
+    ],
+    "tint": [
+     101,
+     42.0,
+     24.0
+    ],
+    "tintadd": [
+     101,
+     42.0,
+     27.9
+    ]
+   },
+   "body": {
+    "two": 93.9,
+    "baked": 101.4,
+    "add1": 88.1,
+    "tint": 75.2,
+    "tintadd": 81.8
+   },
+   "differ": {
+    "two and baked": [
+     3280,
+     1197
+    ],
+    "baked and add1": [
+     2111,
+     1861
+    ],
+    "add1 and tint": [
+     2243,
+     1722
+    ],
+    "tint and tintadd": [
+     2016,
+     674
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    14,
+    57,
+    93,
+    102
+   ],
+   "edge": {
+    "two": [
+     2,
+     46.2,
+     46.2
+    ],
+    "baked": [
+     2,
+     46.2,
+     65.5
+    ],
+    "add1": [
+     2,
+     46.2,
+     65.5
+    ],
+    "add2": [
+     2,
+     46.2,
+     65.5
+    ]
+   },
+   "body": {
+    "two": 20.1,
+    "baked": 19.1,
+    "add1": 19.1,
+    "add2": 19.1
+   },
+   "differ": {
+    "two and baked": [
+     1204,
+     224
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    14,
+    57,
+    93,
+    102
+   ],
+   "edge": {
+    "two": [
+     24,
+     47.1,
+     47.1
+    ],
+    "baked": [
+     24,
+     47.1,
+     62.4
+    ],
+    "add1": [
+     24,
+     47.1,
+     62.4
+    ],
+    "add2": [
+     24,
+     47.1,
+     62.4
+    ]
+   },
+   "body": {
+    "two": 20.1,
+    "baked": 19.1,
+    "add1": 19.1,
+    "add2": 19.1
+   },
+   "differ": {
+    "two and baked": [
+     1201,
+     145
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    81,
+    105,
+    236,
+    280
+   ],
+   "edge": {
+    "two": [
+     39,
+     39.4,
+     39.4
+    ],
+    "baked": [
+     39,
+     39.4,
+     105.0
+    ],
+    "add1": [
+     39,
+     39.4,
+     48.2
+    ],
+    "add2": [
+     39,
+     39.4,
+     54.5
+    ]
+   },
+   "body": {
+    "two": 190.8,
+    "baked": 202.7,
+    "add1": 100.9,
+    "add2": 126.6
+   },
+   "differ": {
+    "two and baked": [
+     6421,
+     2895
+    ],
+    "baked and add1": [
+     13677,
+     12472
+    ],
+    "add1 and add2": [
+     12801,
+     11236
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    81,
+    105,
+    236,
+    280
+   ],
+   "edge": {
+    "two": [
+     64,
+     40.8,
+     40.8
+    ],
+    "baked": [
+     64,
+     40.8,
+     82.0
+    ],
+    "add1": [
+     64,
+     40.8,
+     47.3
+    ],
+    "add2": [
+     64,
+     40.8,
+     51.1
+    ]
+   },
+   "body": {
+    "two": 190.8,
+    "baked": 202.7,
+    "add1": 100.9,
+    "add2": 126.6
+   },
+   "differ": {
+    "two and baked": [
+     6314,
+     2850
+    ],
+    "baked and add1": [
+     13686,
+     12472
+    ],
+    "add1 and add2": [
+     12801,
+     11236
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    81,
+    105,
+    236,
+    280
+   ],
+   "edge": {
+    "two": [
+     154,
+     43.8,
+     43.8
+    ],
+    "baked": [
+     154,
+     43.8,
+     93.9
+    ],
+    "add1": [
+     154,
+     43.8,
+     39.4
+    ],
+    "add2": [
+     154,
+     43.8,
+     45.1
+    ]
+   },
+   "body": {
+    "two": 105.9,
+    "baked": 111.2,
+    "add1": 77.2,
+    "add2": 90.7
+   },
+   "differ": {
+    "two and baked": [
+     14958,
+     2502
+    ],
+    "baked and add1": [
+     13685,
+     12588
+    ],
+    "add1 and add2": [
+     13055,
+     8595
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    81,
+    105,
+    236,
+    280
+   ],
+   "edge": {
+    "two": [
+     179,
+     43.7,
+     43.7
+    ],
+    "baked": [
+     179,
+     43.7,
+     87.2
+    ],
+    "add1": [
+     179,
+     43.7,
+     40.3
+    ],
+    "add2": [
+     179,
+     43.7,
+     45.2
+    ]
+   },
+   "body": {
+    "two": 105.9,
+    "baked": 111.2,
+    "add1": 77.2,
+    "add2": 90.7
+   },
+   "differ": {
+    "two and baked": [
+     14846,
+     2455
+    ],
+    "baked and add1": [
+     13689,
+     12588
+    ],
+    "add1 and add2": [
+     13055,
+     8595
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    81,
+    105,
+    236,
+    280
+   ],
+   "edge": {
+    "two": [
+     6012,
+     28.6,
+     28.6
+    ],
+    "baked": [
+     6012,
+     28.6,
+     29.7
+    ],
+    "add1": [
+     6012,
+     28.6,
+     29.7
+    ],
+    "add2": [
+     6012,
+     28.6,
+     29.7
+    ]
+   },
+   "body": {
+    "two": 60.4,
+    "baked": 62.1,
+    "add1": 62.1,
+    "add2": 62.1
+   },
+   "differ": {
+    "two and baked": [
+     15334,
+     971
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    81,
+    105,
+    236,
+    280
+   ],
+   "edge": {
+    "two": [
+     6037,
+     28.7,
+     28.7
+    ],
+    "baked": [
+     6037,
+     28.7,
+     29.7
+    ],
+    "add1": [
+     6037,
+     28.7,
+     29.7
+    ],
+    "add2": [
+     6037,
+     28.7,
+     29.7
+    ]
+   },
+   "body": {
+    "two": 60.4,
+    "baked": 62.1,
+    "add1": 62.1,
+    "add2": 62.1
+   },
+   "differ": {
+    "two and baked": [
+     15223,
+     928
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "frozen",
+   "box": [
+    88,
+    8,
+    256,
+    295
+   ],
+   "edge": {
+    "two": [
+     330,
+     43.9,
+     43.9
+    ],
+    "baked": [
+     330,
+     43.9,
+     72.3
+    ],
+    "add1": [
+     330,
+     43.9,
+     35.1
+    ],
+    "tint": [
+     330,
+     43.9,
+     20.5
+    ],
+    "tintadd": [
+     330,
+     43.9,
+     24.4
+    ]
+   },
+   "body": {
+    "two": 102.7,
+    "baked": 107.4,
+    "add1": 94.3,
+    "tint": 81.4,
+    "tintadd": 87.7
+   },
+   "differ": {
+    "two and baked": [
+     27085,
+     6598
+    ],
+    "baked and add1": [
+     15528,
+     14238
+    ],
+    "add1 and tint": [
+     15965,
+     12824
+    ],
+    "tint and tintadd": [
+     15022,
+     5443
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "frozen",
+   "box": [
+    88,
+    8,
+    256,
+    295
+   ],
+   "edge": {
+    "two": [
+     328,
+     43.9,
+     43.9
+    ],
+    "baked": [
+     328,
+     43.9,
+     72.5
+    ],
+    "add1": [
+     328,
+     43.9,
+     35.1
+    ],
+    "tint": [
+     328,
+     43.9,
+     20.4
+    ],
+    "tintadd": [
+     328,
+     43.9,
+     24.3
+    ]
+   },
+   "body": {
+    "two": 102.7,
+    "baked": 107.4,
+    "add1": 94.3,
+    "tint": 81.4,
+    "tintadd": 87.7
+   },
+   "differ": {
+    "two and baked": [
+     27131,
+     6607
+    ],
+    "baked and add1": [
+     15539,
+     14238
+    ],
+    "add1 and tint": [
+     15942,
+     12824
+    ],
+    "tint and tintadd": [
+     15022,
+     5443
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    77,
+    168,
+    283,
+    280
+   ],
+   "edge": {
+    "two": [
+     4788,
+     29.9,
+     29.9
+    ],
+    "baked": [
+     4788,
+     29.9,
+     31.5
+    ],
+    "add1": [
+     4788,
+     29.9,
+     31.5
+    ],
+    "add2": [
+     4788,
+     29.9,
+     31.5
+    ]
+   },
+   "body": {
+    "two": 57.7,
+    "baked": 58.0,
+    "add1": 58.0,
+    "add2": 58.0
+   },
+   "differ": {
+    "two and baked": [
+     12490,
+     257
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    77,
+    168,
+    283,
+    280
+   ],
+   "edge": {
+    "two": [
+     4895,
+     29.8,
+     29.8
+    ],
+    "baked": [
+     4895,
+     29.8,
+     31.3
+    ],
+    "add1": [
+     4895,
+     29.8,
+     31.3
+    ],
+    "add2": [
+     4895,
+     29.8,
+     31.3
+    ]
+   },
+   "body": {
+    "two": 57.7,
+    "baked": 58.0,
+    "add1": 58.0,
+    "add2": 58.0
+   },
+   "differ": {
+    "two and baked": [
+     12413,
+     251
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    26,
+    35,
+    111,
+    123
+   ],
+   "edge": {
+    "two": [
+     43,
+     36.7,
+     36.7
+    ],
+    "baked": [
+     43,
+     36.7,
+     221.7
+    ],
+    "add1": [
+     43,
+     36.7,
+     51.2
+    ],
+    "add2": [
+     43,
+     36.7,
+     68.9
+    ]
+   },
+   "body": {
+    "two": 151.6,
+    "baked": 175.2,
+    "add1": 77.8,
+    "add2": 102.8
+   },
+   "differ": {
+    "two and baked": [
+     1882,
+     913
+    ],
+    "baked and add1": [
+     3169,
+     2792
+    ],
+    "add1 and add2": [
+     2893,
+     2396
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    26,
+    35,
+    111,
+    123
+   ],
+   "edge": {
+    "two": [
+     50,
+     37.5,
+     37.5
+    ],
+    "baked": [
+     50,
+     37.5,
+     217.1
+    ],
+    "add1": [
+     50,
+     37.5,
+     51.6
+    ],
+    "add2": [
+     50,
+     37.5,
+     68.9
+    ]
+   },
+   "body": {
+    "two": 151.6,
+    "baked": 175.2,
+    "add1": 77.8,
+    "add2": 102.8
+   },
+   "differ": {
+    "two and baked": [
+     1884,
+     920
+    ],
+    "baked and add1": [
+     3180,
+     2800
+    ],
+    "add1 and add2": [
+     2893,
+     2396
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    26,
+    35,
+    111,
+    123
+   ],
+   "edge": {
+    "two": [
+     120,
+     41.0,
+     41.0
+    ],
+    "baked": [
+     120,
+     41.0,
+     99.9
+    ],
+    "add1": [
+     120,
+     41.0,
+     38.8
+    ],
+    "add2": [
+     120,
+     41.0,
+     45.2
+    ]
+   },
+   "body": {
+    "two": 80.3,
+    "baked": 88.8,
+    "add1": 55.5,
+    "add2": 68.6
+   },
+   "differ": {
+    "two and baked": [
+     2925,
+     733
+    ],
+    "baked and add1": [
+     3094,
+     2747
+    ],
+    "add1 and add2": [
+     2899,
+     1654
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    26,
+    35,
+    111,
+    123
+   ],
+   "edge": {
+    "two": [
+     142,
+     41.5,
+     41.5
+    ],
+    "baked": [
+     142,
+     41.5,
+     98.8
+    ],
+    "add1": [
+     142,
+     41.5,
+     39.4
+    ],
+    "add2": [
+     142,
+     41.5,
+     45.7
+    ]
+   },
+   "body": {
+    "two": 80.3,
+    "baked": 88.8,
+    "add1": 55.5,
+    "add2": 68.6
+   },
+   "differ": {
+    "two and baked": [
+     2927,
+     731
+    ],
+    "baked and add1": [
+     3108,
+     2755
+    ],
+    "add1 and add2": [
+     2899,
+     1654
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    27,
+    35,
+    111,
+    123
+   ],
+   "edge": {
+    "two": [
+     1229,
+     31.9,
+     31.9
+    ],
+    "baked": [
+     1229,
+     31.9,
+     33.5
+    ],
+    "add1": [
+     1229,
+     31.9,
+     33.5
+    ],
+    "add2": [
+     1229,
+     31.9,
+     33.5
+    ]
+   },
+   "body": {
+    "two": 41.5,
+    "baked": 41.7,
+    "add1": 41.7,
+    "add2": 41.7
+   },
+   "differ": {
+    "two and baked": [
+     2804,
+     69
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    27,
+    35,
+    111,
+    123
+   ],
+   "edge": {
+    "two": [
+     1254,
+     31.8,
+     31.8
+    ],
+    "baked": [
+     1254,
+     31.8,
+     33.3
+    ],
+    "add1": [
+     1254,
+     31.8,
+     33.3
+    ],
+    "add2": [
+     1254,
+     31.8,
+     33.3
+    ]
+   },
+   "body": {
+    "two": 41.5,
+    "baked": 41.7,
+    "add1": 41.7,
+    "add2": 41.7
+   },
+   "differ": {
+    "two and baked": [
+     2770,
+     49
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "frozen",
+   "box": [
+    31,
+    0,
+    111,
+    125
+   ],
+   "edge": {
+    "two": [
+     127,
+     42.7,
+     42.7
+    ],
+    "baked": [
+     127,
+     42.7,
+     77.0
+    ],
+    "add1": [
+     127,
+     42.7,
+     40.2
+    ],
+    "tint": [
+     127,
+     42.7,
+     23.5
+    ],
+    "tintadd": [
+     127,
+     42.7,
+     27.5
+    ]
+   },
+   "body": {
+    "two": 93.8,
+    "baked": 101.3,
+    "add1": 88.0,
+    "tint": 75.2,
+    "tintadd": 81.7
+   },
+   "differ": {
+    "two and baked": [
+     4689,
+     1736
+    ],
+    "baked and add1": [
+     3058,
+     2686
+    ],
+    "add1 and tint": [
+     3300,
+     2530
+    ],
+    "tint and tintadd": [
+     2946,
+     990
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "frozen",
+   "box": [
+    31,
+    0,
+    111,
+    125
+   ],
+   "edge": {
+    "two": [
+     142,
+     42.1,
+     42.1
+    ],
+    "baked": [
+     142,
+     42.1,
+     76.1
+    ],
+    "add1": [
+     142,
+     42.1,
+     39.9
+    ],
+    "tint": [
+     142,
+     42.1,
+     23.8
+    ],
+    "tintadd": [
+     142,
+     42.1,
+     27.7
+    ]
+   },
+   "body": {
+    "two": 93.8,
+    "baked": 101.3,
+    "add1": 88.0,
+    "tint": 75.2,
+    "tintadd": 81.7
+   },
+   "differ": {
+    "two and baked": [
+     4693,
+     1753
+    ],
+    "baked and add1": [
+     3070,
+     2695
+    ],
+    "add1 and tint": [
+     3278,
+     2497
+    ],
+    "tint and tintadd": [
+     2946,
+     990
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    18,
+    70,
+    111,
+    122
+   ],
+   "edge": {
+    "two": [
+     28,
+     47.2,
+     47.2
+    ],
+    "baked": [
+     28,
+     47.2,
+     59.6
+    ],
+    "add1": [
+     28,
+     47.2,
+     59.6
+    ],
+    "add2": [
+     28,
+     47.2,
+     59.6
+    ]
+   },
+   "body": {
+    "two": 20.1,
+    "baked": 19.1,
+    "add1": 19.1,
+    "add2": 19.1
+   },
+   "differ": {
+    "two and baked": [
+     1790,
+     272
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    18,
+    70,
+    111,
+    122
+   ],
+   "edge": {
+    "two": [
+     67,
+     47.0,
+     47.0
+    ],
+    "baked": [
+     67,
+     47.0,
+     58.2
+    ],
+    "add1": [
+     67,
+     47.0,
+     58.2
+    ],
+    "add2": [
+     67,
+     47.0,
+     58.2
+    ]
+   },
+   "body": {
+    "two": 20.1,
+    "baked": 19.1,
+    "add1": 19.1,
+    "add2": 19.1
+   },
+   "differ": {
+    "two and baked": [
+     1796,
+     173
+    ],
+    "baked and add1": [
+     0,
+     0
+    ],
+    "add1 and add2": [
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}
