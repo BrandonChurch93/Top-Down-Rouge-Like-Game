@@ -189,18 +189,56 @@ describe('S2, the grit (l.305: "smoke and grit in separated puffs"), on the grou
     }
   });
 
-  it('flies out through the strike, its middle never past the pop\'s radius, lies whole for the pick\'s share of the recovery and thins to nothing with it', () => {
+  it('flies out through the strike, its middle never past the pop\'s radius, and lies where it fell through the recovery', () => {
     const far = (ago: number): number[] => lay(GROUND, ago).pics.map((p) => Math.hypot(p.x - AT.x, (p.y - AT.y) / DEAD_FUSE.flashFlat));
     for (let ago = 2; ago <= STRIKE; ago++) far(ago).forEach((d, i) => expect(d).toBeGreaterThan(far(ago - 1)[i]!));
-    for (let ago = STRIKE; ago < LIFE; ago++) {
-      far(ago).forEach((d, i) => { expect(d).toBeCloseTo(far(STRIKE)[i]!, 12); expect(d).toBeLessThan(R); });
-      const rec = (ago - STRIKE) / RECOVER;
-      for (const p of lay(GROUND, ago).pics) {
-        if (rec <= DEAD_FUSE.gritStays) expect(p.alpha).toBe(1);
-        else expect(p.alpha).toBeCloseTo(1 - (rec - DEAD_FUSE.gritStays) / (1 - DEAD_FUSE.gritStays), 12);
+    for (let ago = STRIKE; ago < LIFE; ago++) far(ago).forEach((d, i) => { expect(d).toBeCloseTo(far(STRIKE)[i]!, 12); expect(d).toBeLessThan(R); });
+  });
+
+  // THE LEAD'S ORDER of Dec 6, 2026, 8:37 AM MT on the lone pop's sheets (assets-src/fx-keg/lone_sheet.py; "from the thirteenth tick the grit's
+  // speckled streaks are the strongest thing left and read as insects or scratches"): "the grit fades with the smoke: no streak is drawn after
+  // the smoke's last drawn tick, and from the thirteenth tick on no streak is stronger than the smoke at the same tick (a test on the drawn
+  // strength by tick, no picture taken anew)". The thirteenth tick is the sheet's own count: 13 ticks after the pop went off.
+  const THIRTEENTH = 13;
+  const gritAt = (ago: number, book: FrameBook = land1, pct?: number): number[] => lay(GROUND, ago, {}, book, undefined, pct).pics.filter((p) => p.frame === DEAD_FUSE_GRIT).map((p) => p.alpha);
+  const smokeAt = (ago: number, pct?: number): number[] => lay(SMOKE, ago, {}, land1, undefined, pct).pics.map((p) => p.alpha);
+
+  it('THE GRIT FADES WITH THE SMOKE: no streak is drawn after the smoke\'s last drawn tick', () => {
+    const drawn = (a: number[]): boolean => a.some((v) => v > 0);
+    const lastSmoke = Math.max(...Array.from({ length: LIFE + 8 }, (_, ago) => ago).filter((ago) => drawn(smokeAt(ago))));
+    expect(lastSmoke).toBeLessThan(LIFE);
+    expect(drawn(gritAt(lastSmoke))).toBe(true);
+    for (let ago = lastSmoke + 1; ago < LIFE + 8; ago++) expect(drawn(gritAt(ago))).toBe(false);
+  });
+
+  it('THE GRIT FADES WITH THE SMOKE: from the thirteenth tick on no streak is stronger than the smoke at the same tick, at every brightness, and no streak ever grows', () => {
+    expect(THIRTEENTH).toBeGreaterThan(STRIKE);
+    expect(THIRTEENTH).toBeLessThan(LIFE);
+    for (const pct of [undefined, 100, 40]) {
+      for (let ago = THIRTEENTH; ago < LIFE; ago++) {
+        const smoke = Math.min(...smokeAt(ago, pct));
+        for (const g of gritAt(ago, land1, pct)) expect(g).toBeLessThanOrEqual(smoke + 1e-12);
       }
+      for (let ago = 2; ago < LIFE; ago++) gritAt(ago, land1, pct).forEach((g, i) => expect(g).toBeLessThanOrEqual(gritAt(ago - 1, land1, pct)[i]! + 1e-12));
     }
-    expect(Math.max(...lay(GROUND, LIFE - 1).pics.map((p) => p.alpha))).toBeLessThan(0.15);
+  });
+
+  it('the grit is whole through the strike, falls evenly to the smoke\'s strength by the pick\'s share of the recovery, and from there on is as strong as the smoke', () => {
+    for (let ago = 1; ago <= STRIKE; ago++) for (const g of gritAt(ago)) expect(g).toBe(1);
+    const smokeOf = (rec: number): number => DEAD_FUSE.puffPeak * Math.pow(1 - rec, DEAD_FUSE.puffThins);
+    for (let ago = STRIKE; ago < LIFE; ago++) {
+      const rec = (ago - STRIKE) / RECOVER;
+      const want = rec >= DEAD_FUSE.gritMeets ? smokeOf(rec) : 1 + (smokeOf(DEAD_FUSE.gritMeets) - 1) * (rec / DEAD_FUSE.gritMeets);
+      for (const g of gritAt(ago)) expect(g).toBeCloseTo(want, 12);
+      if (rec >= DEAD_FUSE.gritMeets) for (const g of gritAt(ago)) expect(g).toBeCloseTo(Math.min(...smokeAt(ago)), 12);
+    }
+    // the pick meets the ruling's tick on the card's own two times
+    expect(STRIKE + DEAD_FUSE.gritMeets * RECOVER).toBeLessThanOrEqual(THIRTEENTH + 1e-9);
+    expect(Math.max(...gritAt(LIFE - 1))).toBeLessThan(0.15);
+  });
+
+  it('lands 2 to 8 (no puff in the pack): the grit fades as it does where the smoke is drawn, tick for tick', () => {
+    for (let ago = 0; ago < LIFE + 2; ago++) expect(gritAt(ago, otherLand)).toEqual(gritAt(ago));
   });
 });
 
