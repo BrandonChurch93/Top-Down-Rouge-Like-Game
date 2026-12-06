@@ -57,8 +57,12 @@ export const HATCHETS = {
   shadowDiscs: 3,
   /** PICK, on the ruled sheet ("the fan born at the saddle"): a hatchet born at the saddle is on its lane, its shadow whole, after this many L of flight. */
   easeL: 1,
-  /** PICK, on the ruled sheet: the tongue's length as a multiple of the hit radius (the plan's draft: "a short deep-orange tongue off its heel"). */
-  tongue: 1.5,
+  /**
+   * RULED by the lead on the built sheet (Dec 6, 2026, 5:22 AM MT): the tongue's length as a multiple of the hit
+   * radius, two thirds of the 1.5 it was first built at, "so the head's outline reads first" (the plan's draft:
+   * "a short deep-orange tongue off its heel"). It is laid before the hatchet, so it lies under it.
+   */
+  tongue: 1,
   /** PICK, on the ruled sheet: the sparks behind a hatchet at one time. */
   sparks: 3,
   /** PICK, on the ruled sheet: the ticks between two sparks shed from the heel. */
