@@ -43,6 +43,7 @@ import { actedRides } from './acts';
 import { bossRide, middleBosses } from './bosses';
 import type { BossRide } from './bosses';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { undoneLine, undoneOf } from './undone';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
@@ -183,6 +184,12 @@ describe('the middle bosses, ridden', () => {
       }
       if (boss.lines.length === 0) faults.push(`${boss.name}: no line of the pairing is its own`);
     }
+    expect(faults, faults.join('\n')).toEqual([]);
+  });
+
+  it('no end of a loop finds it not sounding and is followed by its start on that tick, on any ride (tests/sound/undone.ts)', () => {
+    const faults = bosses.flatMap((boss) => boss.rides.flatMap((ride) =>
+      undoneOf(ride.events, ride.start).map((fault) => undoneLine(`${boss.name} (${ride.level}, ${ride.rider}${ride.act === undefined ? '' : ` ${ride.act}`}, ${ride.end})`, fault))));
     expect(faults, faults.join('\n')).toEqual([]);
   });
 
