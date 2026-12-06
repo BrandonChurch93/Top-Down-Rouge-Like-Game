@@ -45,7 +45,7 @@ const PAGE = '/src/scenes/level/dev/index.html';
 // word their shapes carry. `form`: the form the slot is laid in. `line`: a line of the mount's mutation, its
 // stage `stage` (the script's ask: the breath is the frost line's first stage, src/sim/weapons/mutation.ts LINES).
 // `phase`: the phase asked of the shape the ride stops on; live where none is said, '' for any (a snare lies armed).
-// `kind`: the kind of shape asked (the Cathedral's beam is its capsule; its smoke, a circle, points no way).
+// `kind`: the kind of shape asked (the Cathedral's beam is its box; its smoke, a circle, points no way).
 const WEAPONS = [
   { weapon: 'greatsword', form: 'base' },
   { weapon: 'knight_lance', form: 'base' },
@@ -57,7 +57,7 @@ const WEAPONS = [
   { weapon: 'storm_falcons', form: 'base' },
   { weapon: 'fireball', form: 'base' },
   { weapon: 'cinder_hatchets', form: 'base' },
-  { weapon: 'cathedral_of_dawn', form: 'fusion', kind: 'capsule' },
+  { weapon: 'cathedral_of_dawn', form: 'fusion', kind: 'box' },
   { weapon: 'unbroken_charge', form: 'fusion' },
   { weapon: 'mutation_frost', form: 'base', line: 'frost', stage: 1 },
 ];
