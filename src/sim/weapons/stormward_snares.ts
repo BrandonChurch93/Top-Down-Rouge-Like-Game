@@ -155,4 +155,7 @@ function tick(f: Fire): void {
   f.own['bolts'] = bolts.filter((b) => f.now + 1 < b.until || b.nextAt >= 0) as Json;
 }
 
-export const stormwardSnares: WeaponDef = { id: 'stormward_snares', key: 'stormward', prefix: 'f', tick };
+export const stormwardSnares: WeaponDef = {
+  id: 'stormward_snares', key: 'stormward', prefix: 'f', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'durationMult'],
+};

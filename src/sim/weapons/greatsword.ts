@@ -81,4 +81,7 @@ function tick(f: Fire): void {
   f.own['circle'] = round as Json;
 }
 
-export const greatsword: WeaponDef = { id: 'greatsword', key: 'greatsword', prefix: 'w', tick };
+export const greatsword: WeaponDef = {
+  id: 'greatsword', key: 'greatsword', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
+};

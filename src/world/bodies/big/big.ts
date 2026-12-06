@@ -174,6 +174,11 @@ export interface BigMoment {
   readonly open: boolean;
   /** Which picture of its entry the item asks (WorldItem.picture). Absent: the first. */
   readonly picture?: number | undefined;
+  /**
+   * The rules hold it (the item's bit of a stun: a Freeze, game-plan/GAME-PLAN-systems.md l.175, "it cannot move
+   * or attack"): it stands in one key with no motion of the code's (`alive`, below). Absent: it is not held.
+   */
+  readonly held?: boolean | undefined;
 }
 
 /**
@@ -184,7 +189,7 @@ export interface BigMoment {
  */
 export const STRONGER_PICTURE = 2;
 
-export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
+export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): BigMoment {
   const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown };
   return {
     id: item.id,
@@ -197,6 +202,8 @@ export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
     since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt,
     open: (item.flags & openFlag) !== 0,
     picture: item.picture,
+    // a caller that names no bit of a hold asks none (the Captain of ../battlement.ts): its body plays as before
+    held: (item.flags & heldFlag) !== 0,
   };
 }
 
@@ -330,11 +337,45 @@ function extraTellOf(clips: BigClips, a: BigAttack, at: BigMoment): number {
   return clamp(at.until - at.stateSince - a.tell.ticks, 0, clips.times.extraTell);
 }
 
-/** The pose of a living body. */
+/**
+ * The words of a state a hold stops nothing of (src/sim/boss/index.ts, `frozen`: "During a tell or a strike ...
+ * the attack's timing does not change"; a signature's beat, a Pounce Chain's crouch and a Wall Breaker's slam stand
+ * inside their attack; "the entry walk of LR108 is not held; its keys keep their time").
+ */
+const FREE_OF_A_HOLD: readonly string[] = ['entry', 'tell', 'strike', 'sign', 'crouch', 'slam'];
+
+/**
+ * The pose of a living body.
+ * RULED Dec 6, 2026 (the lead, 7:48 AM MT, on PICK 2 of the report of 7:43 AM MT): "A HELD GIANT HOLDS HIS KEY as
+ * a regular does" (../clip.ts: a held body "stands in one key with no motion of the code's until it thaws or
+ * dies"). SEEN BEFORE IT, counted over the judged and stored rides of main fe55e8f6 (dev/flinch-count.mjs): the
+ * Giant Boar Raider named a flinch key in 10 held steps of his walk and the Ogre in 82 held steps of his rest,
+ * and a giant held in his walk walked on in place (the walk's keys run by the picture's clock).
+ * A body is held here where the item's bit says so, the speed told is not above 0 (the rules stand a held body;
+ * one that travels is not held by them, and no key is pinned under a body that travels) and its state is none of
+ * FREE_OF_A_HOLD. Then: no hit is read (no flinch key, no recoil); every clock of the rules is read at the whole
+ * tick (the rules move a held state's end on by one each tick, so the time left stands, and the share between
+ * two ticks would shake it); and a clip that runs by the picture's own clock stands at its first key.
+ * PICK (no line of the plan names the key of a frozen giant; a regular stands in its idle's first key): where the
+ * rules' own clock names the key (a rest, a recovery, a state of its own) it is the key he stood in as the ice
+ * closed; a walk stands in the walk's first key, a rest with no end in the rest's first, the opening in its
+ * first. To undo: `held` false in bigMomentOf.
+ */
 function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
+  return holds(at) ? posed(clips, { ...at, hitAt: undefined }, Math.floor(now), true) : posed(clips, at, now, false);
+}
+
+/** Whether the body of this moment is drawn held: the one rule of `alive`, for a body that poses by code of its own (./fox.ts). */
+export function holds(at: BigMoment): boolean {
+  return at.held === true && !(at.speed !== undefined && at.speed > 0) && !(at.state !== undefined && FREE_OF_A_HOLD.includes(at.state));
+}
+
+/** The pose of a living body at `now`; `still`: the clips that run by the picture's own clock stand at their first key. */
+function posed(clips: BigClips, at: BigMoment, now: number, still: boolean): BigPose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad, times = clips.times;
   const state = at.state !== undefined ? STATES[at.state] : undefined;
   const left = at.until !== undefined ? at.until - now : undefined;
+  const clock = (ticks: number): number => (still ? 0 : phased(now, at.id, ticks));
   if ((state === 'tell' || state === 'strike' || state === 'recovery') && left !== undefined) {
     const a = attackOf(clips, at.card);
     if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0, at.run), at, now);
@@ -349,12 +390,12 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
     // one held pose, breathing hard: the pose the rider reads as his opening (ENEMIES-bosses.md l.229). A body
     // painted breathing in and breathing out shows each key through its half of the code's breath: the breath in
     // while the code draws it taller, the breath out while it sinks.
-    const breath = HOLDS_A_BREATH * times.hold, t = phased(now, at.id, breath);
+    const breath = HOLDS_A_BREATH * times.hold, t = clock(breath);
     const key = (clips.openKeys ?? 1) > 1 && t >= breath / 2 ? 1 : 0;
     return recoiled(clips, { frame: `open-${key + 1}`, clip: 'open', key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / breath), tilt: 0, alpha: 1 }, at, now);
   }
   // the entry: by the fight's own clock where the item says it, else from the tick the body came on screen
-  const entered = state === 'entry' && left !== undefined ? clips.entry.ticks - left : state === undefined && at.since !== undefined ? now - at.since : -1;
+  const entered = state === 'entry' && left !== undefined ? clips.entry.ticks - left : state === undefined && at.since !== undefined && !still ? now - at.since : -1;
   if (state === 'entry' || (entered >= 0 && entered < clips.entry.ticks)) {
     const c = clips.entry, t = clamp(entered, 0, c.ticks), key = keyAt(c, t);
     // each key lands with weight: tall on its first tick and settled by its end
@@ -380,16 +421,16 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
   if (state === 'rest' || (state === undefined && at.speed !== undefined && at.speed <= 0)) {
     // the rest's keys spread evenly over the land's rest (l.229); a rest the rules make longer plays them again
     const c = clips.rest;
-    const t = state === 'rest' && left !== undefined ? (((c.ticks - left) % c.ticks) + c.ticks) % c.ticks : phased(now, at.id, c.ticks);
+    const t = state === 'rest' && left !== undefined ? (((c.ticks - left) % c.ticks) + c.ticks) % c.ticks : clock(c.ticks);
     return recoiled(clips, { frame: `rest-${keyAt(c, t) + 1}`, clip: 'rest', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 }, at, now);
   }
   // the walk: two bobs to a stride of two steps, leaning where it goes
   const pace = clips.pace;
   if (pace && (at.speed === undefined || at.speed <= pace.maxLs)) {
-    const c = pace.clip, t = phased(now, at.id, c.ticks), shown = keyAt(c, t), key = pace.keys?.[shown] ?? shown;
+    const c = pace.clip, t = clock(c.ticks), shown = keyAt(c, t), key = pace.keys?.[shown] ?? shown;
     return recoiled(clips, { frame: `${pace.prefix}-${key + 1}`, clip: pace.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 }, at, now);
   }
-  const c = clips.move, t = phased(now, at.id, c.ticks);
+  const c = clips.move, t = clock(c.ticks);
   return recoiled(clips, { frame: `move-${keyAt(c, t) + 1}`, clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 }, at, now);
 }
 

@@ -31,7 +31,8 @@
 //               A gate by records closes no phase until it has once been proved equal to a whole-length gate
 //               of the same tree: `node tools/gate-record.mjs equal <whole phase-2.json> <by records phase-2.json>`.
 //
-// A line reads PASS, FAIL, NOT CHECKED (M1: this clone could not check the approved pictures), NOT GREEN
+// A line reads PASS, FAIL, NOT CHECKED (M1: this clone could not check the approved pictures), NOT MEASURED ON
+// THIS HOST (M1, DEEP: a test says this host does not hold what it reads; red, tools/lib/gate-host.mjs), NOT GREEN
 // (nothing is proven yet: no committed replay, no record of this build), and in phase 2 also NOT BUILT (the
 // proof does not exist yet) or NOT DUE (a later phase owns it; not red). The exit code is 0 only when no line
 // is red. The log and the record go to out/work/gate/phase-N.log and phase-N.json.
@@ -51,7 +52,7 @@ import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { entriesOf, gitReadList, holdBlobs, holdShas, layBlobs, namedNotWritten, offTheList, redsOfTheClone, tracedReads } from './lib/git-hold.mjs';
-import { endWords, freeMbOf, hostOf, hostWords, redWords } from './lib/gate-host.mjs';
+import { boundOf, endWords, freeMbOf, hostOf, hostWords, NOT_MEASURED, printCounts, redWords, tailOf } from './lib/gate-host.mjs';
 import { RECORD_KINDS, RIDDEN_WITH, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 import { MARKS } from './marks.mjs';
 import { pictureFacts } from './lib/png.mjs';
@@ -1095,14 +1096,17 @@ export function summary(phase, lines) {
   const unchecked = ids('NOT CHECKED');
   const notGreen = ids('NOT GREEN');
   const notRun = ids(PLAY_NOT_RUN);
+  // A line this host could not measure truthfully: red, and named apart (tools/lib/gate-host.mjs).
+  const unfit = ids(NOT_MEASURED);
   const green = ids('PASS');
   const words = PHASE_WORDS[phase];
-  const line = `gate: phase ${phase}, ${words.checks}: ${failed.length ? `FAIL (${failed.join(', ')})` : unchecked.length || notGreen.length || notRun.length ? 'NOT GREEN' : 'PASS'}` +
+  const line = `gate: phase ${phase}, ${words.checks}: ${failed.length ? `FAIL (${failed.join(', ')})` : unchecked.length || notGreen.length || notRun.length || unfit.length ? 'NOT GREEN' : 'PASS'}` +
     `; pass: ${green.join(', ') || 'none'}; fail: ${failed.join(', ') || 'none'}; not checked: ${unchecked.join(', ') || 'none'}` +
+    `${unfit.length ? `; not measured on this host: ${unfit.join(', ')}` : ''}` +
     `${phase === '0' ? '' : `; not green: ${notGreen.join(', ') || 'none'}`}` +
     `${notRun.length ? `; not run: ${notRun.join(', ')}` : ''}` +
     `; ${words.rest}`;
-  return { line, code: failed.length || unchecked.length || notGreen.length || notRun.length ? 1 : 0 };
+  return { line, code: failed.length || unchecked.length || notGreen.length || notRun.length || unfit.length ? 1 : 0 };
 }
 
 // ===================================================================================================
@@ -1173,6 +1177,8 @@ const first = { m7: null, marks: null, listing: null, reads: /** @type {any[]} *
 // gate, said in the first minutes; the free disk after every step, of which the least is kept; the kind of
 // every red run of tests (a time limit alone, a full disk, otherwise). A note judges nothing and changes no
 // line, and whatever goes wrong in making one is said and costs the gate nothing.
+// ONE BOUND (the lead, Dec 6, 2026, 3:48 AM MT): an unfit host never turns a step green: boundOf under M1 and
+// DEEP, and the notes again as the record's last lines (tailOf).
 const hostNotes = { first: /** @type {ReturnType<typeof hostOf> | null} */ (null), least: /** @type {{ mb: number, after: string } | null} */ (null), end: /** @type {number | null} */ (null), reds: /** @type {string[]} */ ([]) };
 const redNote = (of, code, report, root, out) => {
   let text;
@@ -1351,12 +1357,16 @@ let freshNote = '';
     configFault = String(e.message ?? e).split('\n').filter(Boolean).join(' ');
   }
   log.push(`===== the config and the approved pictures, ${mt()}`, configFault ?? approvedNote);
-  const state = m1State({ buildCode: build.code, testCode: test.code, configFault, approvedNotChecked: notChecked });
-  say('M1', state,
+  // The bound of the host's notes (tools/lib/gate-host.mjs): a PASS over a test that says this host could
+  // not ride it is NOT MEASURED ON THIS HOST; what did not run is said in the line whatever its state.
+  const bound = boundOf(m1State({ buildCode: build.code, testCode: test.code, configFault, approvedNotChecked: notChecked }), two && testReport && !testReport.fault ? p2.tests : null);
+  // Where no report by name was read (phases 0 and 1 write none), the count of the run's own print.
+  const counted = two && testReport && !testReport.fault ? null : printCounts(test.out);
+  say('M1', bound.state,
     `npm run build exit code ${build.code} (${build.seconds.toFixed(1)} s); npm test exit code ${test.code} (${test.seconds.toFixed(1)} s` +
     `${count ? `, ${count[1]} tests passed` : ''}${failedTests ? `, ${failedTests[1]} failed` : ''}); at commit ${head}` +
     `${dirty ? `, with ${dirty} uncommitted paths in the working tree (not a clean clone)` : ', working tree clean'}; ` +
-    `${configFault ? `the config is not valid: ${configFault}` : approvedNote}; log out/work/gate/phase-${phase}.log`);
+    `${configFault ? `the config is not valid: ${configFault}` : approvedNote}; ${bound.words}${counted ? `; the run's print counts ${counted.skipped} skipped and ${counted.todo} todo` : ''}; log out/work/gate/phase-${phase}.log`);
   // A red run of the tests, by the kind of its reds: a note under the line, which stands as it reads. A run
   // that was not ridden (a record that does not stand) has no exit code and no note.
   if (typeof test.code === 'number' && test.code !== 0) redNote('npm test', test.code, testReport, testRoot, test.out);
@@ -1373,7 +1383,9 @@ let freshNote = '';
       return { built: n >= 0, file: D.file, of: D.of, owner: D.owner, command: D.command, code: ran?.code ?? null, seconds: ran?.seconds ?? null, report: D.report, tests, fault: !ran ? null : report?.fault ?? (report ? null : 'no report was written') };
     });
     const read = readDeep({ steps });
-    say('DEEP', read.state, read.text);
+    // The same bound: a deep ride that reads PASS over a test that says this host could not ride it.
+    const bound = boundOf(read.state, steps.flatMap((s) => s.tests));
+    say('DEEP', bound.state, bound.state === read.state ? read.text : `${read.text}; ${bound.words}`);
     // Each deep ride that is red, by the kind of its reds: a note of its own under the line.
     PHASE2.deep.forEach((D) => {
       const n = built.indexOf(D);
@@ -1881,9 +1893,14 @@ if (two) {
   log.push(`===== the end, ${mt()}: ${text}`);
 }
 
+// ---- The host's notes again, as the record's last lines, with the lines this host could not measure (the
+// lead's ruling of Dec 6, 2026, 3:48 AM MT: "the host notes stand in the record's last lines").
+const tail = tailOf(hostNotes, lines);
+console.log(`gate: (the host, ${mt()}) ${tail[tail.length - 1]}`);
+
 mkdirSync(at('out/work/gate'), { recursive: true });
-writeFileSync(at(`out/work/gate/phase-${phase}.log`), [`gate, phase ${phase}, ${mt()}`, ...lines.map((l) => `gate: ${l.id} ${l.state} ${l.text}`), '', ...log].join('\n') + '\n');
-writeFileSync(at(`out/work/gate/phase-${phase}.json`), JSON.stringify(record({ made: mt(), phase: Number(phase), ...(phase === '0' ? {} : { dist: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256 } }), lines, ...(gitReads ? { gitReads } : {}), host: hostNotes }), null, 2) + '\n');
+writeFileSync(at(`out/work/gate/phase-${phase}.log`), [`gate, phase ${phase}, ${mt()}`, ...lines.map((l) => `gate: ${l.id} ${l.state} ${l.text}`), '', ...log, '', '===== the host\'s notes, the record\'s last lines:', ...tail].join('\n') + '\n');
+writeFileSync(at(`out/work/gate/phase-${phase}.json`), JSON.stringify(record({ made: mt(), phase: Number(phase), ...(phase === '0' ? {} : { dist: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256 } }), lines, ...(gitReads ? { gitReads } : {}), host: { ...hostNotes, words: tail } }), null, 2) + '\n');
 const end = two ? summary2(lines, PHASE_WORDS[phase]) : summary(phase, lines);
 // The last line of phase 2 counts the lines the gate rode or read itself and the lines it held by a record.
 if (two) end.line = `${end.line}; ${countsWords(lines)}`;

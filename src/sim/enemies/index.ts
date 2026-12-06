@@ -1845,7 +1845,11 @@ export function hostOf(state: State, ctx: Ctx): Host {
       }
     },
     unlink: (by: Enemy, targets?: readonly Enemy[]): void => unlink(state, by.id, targets),
-    spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild): Enemy | null {
+    spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild, hpClass?: string): Enemy | null {
+      // A Small Child is given its class by its own word (frame.ts, Host.spawnChild): the two together are a
+      // caller's fault, and so is a class the data holds no health for; both are said before anything is born.
+      if (small && hpClass !== undefined) throw new Error('Host.spawnChild: a Small Child names its class by `small`; `hpClass` is given with it');
+      const classHp = hpClass === undefined ? null : ctx.data.number(`hp_${hpClass.toLowerCase()}` as SettingName);
       // A child of a fight's helper is a helper (ENEMIES-behaviours.md l.699: "including anything those
       // helpers spawn"); any other is a body of the waves.
       const form = childForm(parent);
@@ -1906,6 +1910,17 @@ export function hostOf(state: State, ctx: Ctx): Host {
         child.contactClass = 'Graze';
         child.carriesGold = false;
         ai.small = 1;
+      } else if (hpClass !== undefined && classHp !== null && hpClass !== child.hpClass) {
+        // A child of a class the caller names (ENEMIES-elites.md l.77, "Kennel Call raises Fodder Gargoyle
+        // Hounds at Run speed with Pack Flanker pursuit and Cut-in").
+        // PICK (ENEMIES-elites.md l.77 says "Fodder" of the hounds and, of their speed, pursuit and card, the
+        // Gargoyle Hound's own; it names no size, and l.78 draws them by "reusing Gargoyle Hound arrival
+        // frames"): the class is the health class alone: its word and its health, by the share a plain
+        // child takes. The body's size, gait, touch and card stay the roster's (a Small Child, l.343, takes
+        // its class's size: it is another thing). To undo: this branch; the roster's class then stands.
+        child.hpClass = hpClass;
+        child.maxHp = classHp * hpMult;
+        child.hp = child.maxHp;
       }
       return child;
     },

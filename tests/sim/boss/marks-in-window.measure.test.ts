@@ -88,8 +88,16 @@
  * held to ringFit's at the built cap on every ride; nothing of the rules is run at the other cap.
  * WHAT IS HELD, a ride's test red where it fails (the lead's clause of Dec 6, 2026, 7:06 AM MT; marks-seen.ts,
  * owedFaults): (1) no strike that reached the knight or passed within the near length given came with a
- * warning shorter than its tell; (2) no mark with no part in the window lay within MARKER_REACH_L of him
- * ("If (2) ever fails, THAT is the row for a marker"). Every other figure is printed and held by nothing.
+ * warning shorter than its tell; (2) no mark with no part in the window lay within the reach of addendum
+ * 041's marker of him ("If (2) ever fails, THAT is the row for a marker"). Every other figure is printed and
+ * held by nothing.
+ * THE MARKER OF A HIDDEN DANGER MARK (kit/addenda/041; MEASURE-MARKER): its two settings are read from the
+ * ride's own data (marks-seen.ts, hiddenMarker: hidden_hazard_marker_share, hidden_hazard_marker_reach_L).
+ * The reach holds clause (2), from his body's rim, the harder reading (a mark within the reach of his place
+ * is within it of his rim). Printed beside it, a card: the steps its marks were hidden by the share or more,
+ * and those on which the addendum's rule 4 says the marker shows (within the reach of his place, no chevron
+ * of its own). Hidden HERE is out of the window under the whole strip (the pick below); the addendum counts
+ * the strip's drawn pieces alone (rule 3), so these steps are at least the scene's and may be more.
  *
  * PICK (the lead's words name "the top strip" and no foot): the strip is base.hudTop, the block as it stands
  * in a ring fight, on every step a fight stands, the warning's steps too. To undo: one line of
@@ -113,9 +121,8 @@ import { layoutWindow, referenceWindow } from '../../../src/ui/window-rule';
 import type { WindowLayout } from '../../../src/ui/window-rule';
 import { layoutFile } from '../../app/helpers';
 import { BED_SEEDS, EveryTickRider } from '../integration/bed';
-import { Seen } from './marks-seen';
-import { owedFaults } from './marks-seen';
-import type { AttackSeen, Unwarned } from './marks-seen';
+import { Seen, hiddenMarker, owedFaults } from './marks-seen';
+import type { AttackSeen, Marker, Unwarned } from './marks-seen';
 import { extentOf, holds, outBy, shown, warningMark, wayOut, windowUnderStrip, within, zoomToHold } from './marks-window';
 import type { Rect } from './marks-window';
 
@@ -138,16 +145,6 @@ const NEAR_L = asked('BOSS_MARKS_NEAR_L');
 const CAP_WHATIF = asked('BOSS_MARKS_CAP_WHATIF');
 
 /**
- * THE REACH OF A HIDDEN MARK'S EDGE MARKER, in L from the knight (the lead's mail of Dec 6, 2026, 7:06 AM MT:
- * "addendum 041 ... gives a hidden danger mark an edge marker when a third or more of its paint is hidden AND
- * its nearest paint lies within 3.5 L of the knight"; "read from the data when the data builder's row
- * stands; 3.5 L until then, named, not typed twice"). A STAND-IN BY THE LEAD'S WORD: no row of the data
- * says it yet; when one stands this line reads it. Measured here from his body's rim, the harder reading:
- * a mark within the reach of his place is within it of his rim.
- */
-const MARKER_REACH_L = 3.5;
-
-/**
  * A hair, in L and in zoom: the measure's own closeness, no number of the game. The rule's zoom lays the outer
  * ring and the knight's room flush in the window's height, so that a rim stands on the window's side to the
  * last place of a float; a rim out by less than this is in. The most it lay out by is printed beside it.
@@ -166,18 +163,30 @@ const NAMED = /-seed-(\d+)-(.+)\.json$/;
 
 interface Judged { name: string; start: RunStart; capRow: CapRowName; seed: number }
 
-/** The judged rides of the least seed that has any: a window each, by its name. */
+/**
+ * The judged rides of the least seed that has any: a window each, by its name. Where the folder holds more
+ * rides than one of a name (a second level's), the first by its file's name is the window's, and the others
+ * must say the same window and cap row: the measure rides its own levels from the ride's start, so a second
+ * ride of a name would ride every boss a second time to the same figures.
+ */
 function judgedWindows(): Judged[] {
-  const files = readdirSync(DIR).filter((f) => NAMED.test(f));
+  const files = readdirSync(DIR).filter((f) => NAMED.test(f)).sort();
   if (files.length === 0) throw new Error(`no judged ride under ${DIR}/`);
   const least = Math.min(...files.map((f) => Number(NAMED.exec(f)![1])));
-  return files
-    .filter((f) => Number(NAMED.exec(f)![1]) === least)
-    .map((f) => {
-      const ride = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as ReplayFile;
-      return { name: NAMED.exec(f)![2]!, start: ride.start, capRow: ride.capRow, seed: ride.seed };
-    })
-    .sort((a, b) => (a.name < b.name ? -1 : 1));
+  const byName = new Map<string, Judged>();
+  for (const f of files) {
+    if (Number(NAMED.exec(f)![1]) !== least) continue;
+    const ride = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as ReplayFile;
+    const j: Judged = { name: NAMED.exec(f)![2]!, start: ride.start, capRow: ride.capRow, seed: ride.seed };
+    const first = byName.get(j.name);
+    if (first === undefined) {
+      byName.set(j.name, j);
+      continue;
+    }
+    const same = first.capRow === j.capRow && JSON.stringify(first.start.view) === JSON.stringify(j.start.view);
+    if (!same) throw new Error(`two judged rides of the window ${j.name} say two windows or cap rows: ${f}`);
+  }
+  return [...byName.values()].sort((a, b) => (a.name < b.name ? -1 : 1));
 }
 
 /**
@@ -321,11 +330,13 @@ function newTell(): Tell {
 }
 
 /** One ride of a level on a window by a seed: the count of each fight of the list it came to, and how it ended. */
-function ride(level: LevelId, list: readonly Want[], j: Judged, lay: WindowLayout, seed: number): { counts: Map<number, Count>; steps: number; cap: number; ended: string; zoomStart: string } {
+function ride(level: LevelId, list: readonly Want[], j: Judged, lay: WindowLayout, seed: number): { counts: Map<number, Count>; steps: number; cap: number; ended: string; zoomStart: string; marker: Marker } {
   const sim = createSim({ ...j.start, level, firstRun: false, keptAlive: true }, seed, j.capRow, buildModules());
   const state = sim.state;
   const rider = new EveryTickRider(seed);
   const bodyR = sim.data.number('rider_body_radius_L');
+  // When the edge marker of a hidden danger mark shows (addendum 041): the data's two settings.
+  const marker = hiddenMarker(sim.data);
   const band = proseNumber('boss_arena_band_L');
   const last = Math.max(...list.map((w) => w.fight));
   const counts = new Map<number, Count>();
@@ -357,7 +368,7 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, lay: WindowLayou
       c = {
         steps: 0, inside: 0, marks: 0, closer: 0, closerOut: 0, worst: null, zoomLeast: state.view.zoom, zoomMost: state.view.zoom, card: fight.card, body: '', from: tick, killed: -1, over: -1,
         tells: new Map(), ringR: 0, ringSteps: 0, ringInside: 0, ringZoom: 0, apart: [], apartAll: [],
-        outerInside: 0, outerWould: 0, outerWorst: 0, ringZooms: [], fit: '', zoomWould: null, fightSteps: 0, knightOut: 0, knightPartOut: 0, seen: new Seen(bodyR, NEAR_L),
+        outerInside: 0, outerWould: 0, outerWorst: 0, ringZooms: [], fit: '', zoomWould: null, fightSteps: 0, knightOut: 0, knightPartOut: 0, seen: new Seen(bodyR, NEAR_L, marker),
       };
       counts.set(fight.fight, c);
     }
@@ -459,7 +470,7 @@ function ride(level: LevelId, list: readonly Want[], j: Judged, lay: WindowLayou
   const how = state.run.end !== null ? `the run ended (${state.run.end.route}) at tick ${state.clock.tick}` : done ? `its last fight over at tick ${state.clock.tick}` : `the cap of ${cap} steps`;
   const fights = [...stood].map(([n, from]) => `fight ${n} from tick ${from}`).join(', ');
   const ended = `${how}; the fights that stood: ${fights === '' ? 'none' : fights}${state.boss !== null ? `; fight ${state.boss.fight} still stood at the end` : ''}`;
-  return { counts, steps, cap, ended, zoomStart: String(sim.data.number('field_zoom_start')) };
+  return { counts, steps, cap, ended, zoomStart: String(sim.data.number('field_zoom_start')), marker };
 }
 
 const PLACES = 1 + 1;
@@ -537,10 +548,11 @@ describe.runIf(ASKED.length > 0)('a measure: the warning marks of the bosses of 
         console.log(`MEASURE-KNIGHT ${where} | steps of the fight ${c.fightSteps} | the knight's place out of the window under the strip ${c.knightOut} (${percent(c.knightOut, c.fightSteps)}) | some part of his body out of it ${c.knightPartOut} (${percent(c.knightPartOut, c.fightSteps)})`);
         console.log(`MEASURE-OUTER ${where} | ring ${c.ringR.toFixed(PLACES)} L | ${c.fit === '' ? 'no ring locked' : c.fit} | steps locked ${c.ringSteps} | the whole outer ring in the window ${c.outerInside} (${percent(c.outerInside, c.ringSteps)}; at its worst out by ${c.outerWorst.toFixed(PLACES + 1)} L) | the zoom on those steps: ${stood.length === 0 ? 'none' : `least ${leastOf(stood).toFixed(PLACES + 1)}, middle ${middleOf(stood).toFixed(PLACES + 1)}, most ${mostOf(stood).toFixed(PLACES + 1)}`} | ${would}`);
         for (const [attack, a] of c.seen.attacks) {
-          for (const fault of owedFaults(a, MARKER_REACH_L)) owed.push(`${where} | ${attack}: ${fault}`);
+          for (const fault of owedFaults(a, r.marker.reachL)) owed.push(`${where} | ${attack}: ${fault}`);
           console.log(`MEASURE-STRIKE ${where} | ${attack} | ${strikeLine(a)}`);
           for (const u of a.unwarned.slice(0, UNWARNED_SHOWN)) console.log(`MEASURE-UNWARNED ${where} | ${attack} | ${unwarnedLine(u)}`);
           console.log(`MEASURE-UNSEEN ${where} | ${attack} | its marks' steps ${a.markSteps} | no part of the mark in the window ${a.unseen} (${percent(a.unseen, a.markSteps)}) | of those: an attack-entry chevron stood for it ${a.unseenChevron}, the boss's marker stood ${a.unseenBoss}, neither ${a.unseenNeither} | the nearest such mark to his body ${farOf(a.unseenGap)}, with neither ${farOf(a.neitherGap)} | of all its marks' steps an attack-entry chevron stood for it on ${a.chevronSteps} | steps of its tells with no mark shown ${a.bareSteps}`);
+          console.log(`MEASURE-MARKER ${where} | ${attack} | its marks' steps ${a.markSteps} | hidden by ${r.marker.share} or more of its paint ${a.hidden} (${percent(a.hidden, a.markSteps)}) | of those within ${r.marker.reachL} L of his place: with no chevron of its own, the marker's steps ${a.markerSteps} (${percent(a.markerSteps, a.markSteps)}); with its own chevron ${a.markerChevron}`);
         }
         for (const [attack, t] of c.tells) {
           const outs = t.out > 0

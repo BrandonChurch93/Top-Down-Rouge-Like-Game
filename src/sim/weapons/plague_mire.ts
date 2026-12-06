@@ -116,4 +116,7 @@ function tick(f: Fire): void {
   f.own['pools'] = kept as Json;
 }
 
-export const plagueMire: WeaponDef = { id: 'plague_mire', key: 'mire', prefix: 'w', tick };
+export const plagueMire: WeaponDef = {
+  id: 'plague_mire', key: 'mire', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'durationMult'],
+};

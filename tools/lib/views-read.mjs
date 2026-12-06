@@ -17,6 +17,12 @@ export const CLIP = 'clip';
 export const kindOf = (name) => (name === CLIP ? 'clip' : 'still');
 
 /**
+ * The words a still of a ride may ask of its list (`scroll`): turned to its end as a player's wheel turns it
+ * (tools/lib/game-page.mjs, turnToEnd; the lead's row for T53, Dec 6, 2026, 8:51 AM MT).
+ */
+export const SCROLLS = ['end'];
+
+/**
  * How near a replay's own view (RunStart.view, the camera's rectangle) must lie to a window's shape to be
  * that window's, as a share of the window's width over its height.
  * PICK (kit/07-QUALITY-BAR.md l.97 names a view's window and replay and not how the two are held together;
@@ -60,6 +66,19 @@ export function viewLacks(entry, windows) {
   const lacks = [];
   if (typeof view.window !== 'string') lacks.push('window');
   else if (!windows.includes(view.window)) lacks.push(`a window of the config (it names "${view.window}"; the windows are ${windows.join(', ')})`);
+  // A list turned (`scroll`) and a place some calls of the loop after the ride's end (`afterEnd`) are of a still
+  // of a ride, and never both: a view that asks either otherwise is not whole.
+  const ofARide = kind === 'still' && typeof view.screen !== 'string';
+  const notOfARide = kind === 'clip' ? 'a clip is the ride as it runs' : 'a screen opened at a fixed moment is laid as its file stands';
+  if (view.scroll !== undefined) {
+    if (!ofARide) lacks.push(`no scroll (a list turned is of a still of a ride: ${notOfARide})`);
+    else if (!SCROLLS.includes(view.scroll)) lacks.push(`a word of scroll (it names "${String(view.scroll)}"; the words are ${SCROLLS.join(', ')})`);
+  }
+  if (view.afterEnd !== undefined) {
+    if (!ofARide) lacks.push(`no afterEnd (calls after the end are of a still of a ride: ${notOfARide})`);
+    else if (!Number.isInteger(view.afterEnd) || view.afterEnd < 0) lacks.push('afterEnd as a whole number of calls, none or more');
+    else if (view.scroll !== undefined) lacks.push('afterEnd or scroll, not both (in the death moment no list stands to be turned)');
+  }
   if (kind === 'still' && typeof view.screen === 'string') {
     if (view.moment !== undefined && typeof view.moment !== 'string') lacks.push('moment as a word');
     return lacks;

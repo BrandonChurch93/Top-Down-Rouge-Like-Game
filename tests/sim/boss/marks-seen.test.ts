@@ -4,10 +4,11 @@
  * warning he had, and which steps of a tell are counted unseen. The numbers here are a test's own steps and
  * lengths on a made-up ground, none of the game.
  */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { AnyShape, Hazard, SimEvent, State } from '../../../src/sim/index';
-import { owedFaults, Seen } from './marks-seen';
-import type { AttackSeen } from './marks-seen';
+import { hiddenMarker, owedFaults, Seen } from './marks-seen';
+import type { AttackSeen, Marker } from './marks-seen';
 import type { Rect } from './marks-window';
 
 /** The knight at the middle of the ground, a body of radius 1; the window about him; a strike passes near within 2. */
@@ -25,8 +26,8 @@ const stateOf = (hazards: Hazard[]): State => ({ rider: { pos: { x: 0, y: 0 } },
 const hit = (attack: string, tick: number): SimEvent => ({ type: 'riderHit', class: 'Heavy', raw: 1, taken: 1, attack, from: 0, tick }) as SimEvent;
 
 /** Walks a list of steps, each the hazards that stand on it (and the step's events), from tick 1; then one empty step. */
-function walk(steps: readonly { hazards: Hazard[]; events?: SimEvent[]; chevron?: boolean; boss?: boolean }[], near: number | null = NEAR): Map<string, AttackSeen> {
-  const seen = new Seen(BODY, near);
+function walk(steps: readonly { hazards: Hazard[]; events?: SimEvent[]; chevron?: boolean; boss?: boolean }[], near: number | null = NEAR, marker: Marker | null = null): Map<string, AttackSeen> {
+  const seen = new Seen(BODY, near, marker);
   let tick = 0;
   for (const s of steps) {
     tick += 1;
@@ -192,5 +193,59 @@ describe('whether a warning can be seen before its strike', () => {
       { hazards: [hazard({ id: 1, attack: 'Wave', phase: 'live', shape: disc(0), liveAt: 1, owner: 'enemies' }), hazard({ id: 2, attack: 'Slow', phase: 'live', shape: disc(0), liveAt: 1, effect: { kind: 'slow' } as unknown as Hazard['effect'] })] },
     ]);
     expect(a.size).toBe(0);
+  });
+});
+
+describe('the edge marker of a hidden danger mark (addendum 041): when it would show', () => {
+  /** A made-up marker: a mark hidden by a quarter or more, its nearest paint within 9 of his place. */
+  const MARKER: Marker = { share: 1 / 4, reachL: 9 };
+  const tell = (shape: AnyShape): Hazard => hazard({ id: 3, attack: 'Blow', phase: 'tell', shape, liveAt: 9, tellAt: 1 });
+
+  it('its two settings are read from the data by their names, and the measure types neither', () => {
+    const asked: string[] = [];
+    const data = { number: (key: string): number => { asked.push(key); return key === 'hidden_hazard_marker_reach_L' ? 7 : 1 / 2; } };
+    expect(hiddenMarker(data)).toEqual({ share: 1 / 2, reachL: 7 });
+    expect(asked.sort()).toEqual(['hidden_hazard_marker_reach_L', 'hidden_hazard_marker_share']);
+    // The measure reads them so, of the ride's own data, and holds no reach of its own.
+    const measure = readFileSync(new URL('./marks-in-window.measure.test.ts', import.meta.url), 'utf8');
+    expect(measure).toContain('hiddenMarker(sim.data)');
+    expect(measure).not.toMatch(/MARKER_REACH_L/);
+    expect(measure).not.toMatch(/REACH\w*\s*=\s*[0-9]/);
+  });
+
+  it('a step counts when the mark is hidden by the share or more and its nearest paint lies within the reach of his place', () => {
+    // A disc of radius 1 about x 10.5, the window's side at 10: most of it out; its rim 9.5 from his place.
+    const far = walk([{ hazards: [tell(disc(10.5))] }], NEAR, MARKER).get('Blow')!;
+    expect(far.markSteps).toBe(1);
+    expect(far.unseen).toBe(0);
+    expect(far.hidden).toBe(1);
+    expect(far.markerSteps).toBe(0);
+    // The same with a longer reach: the marker would show.
+    const near = walk([{ hazards: [tell(disc(10.5))] }], NEAR, { ...MARKER, reachL: 9.5 }).get('Blow')!;
+    expect(near.hidden).toBe(1);
+    expect(near.markerSteps).toBe(1);
+    expect(near.markerChevron).toBe(0);
+    // A disc about x 9.5: a small part of it out, under the share: no marker at any reach.
+    const little = walk([{ hazards: [tell(disc(9.5))] }], NEAR, { ...MARKER, reachL: 20 }).get('Blow')!;
+    expect(little.hidden).toBe(0);
+    expect(little.markerSteps).toBe(0);
+    // A mark with no part in the window is hidden whole: counted with them, and still with the unseen.
+    const whole = walk([{ hazards: [tell(OUT)] }], NEAR, { ...MARKER, reachL: 20 }).get('Blow')!;
+    expect(whole.unseen).toBe(1);
+    expect(whole.hidden).toBe(1);
+    expect(whole.markerSteps).toBe(1);
+  });
+
+  it('a lane with an entry chevron of its own gets no second marker: counted apart', () => {
+    const a = walk([{ hazards: [tell(disc(10.5))], chevron: true }, { hazards: [tell(disc(10.5))] }], NEAR, { ...MARKER, reachL: 20 }).get('Blow')!;
+    expect(a.hidden).toBe(2);
+    expect(a.markerSteps).toBe(1);
+    expect(a.markerChevron).toBe(1);
+  });
+
+  it('with no marker given nothing of it is counted', () => {
+    const a = walk([{ hazards: [tell(disc(10.5))] }]).get('Blow')!;
+    expect(a.hidden).toBe(0);
+    expect(a.markerSteps).toBe(0);
   });
 });
