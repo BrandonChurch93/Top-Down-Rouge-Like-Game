@@ -10,9 +10,9 @@ import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
   EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
-  partStandStrays, resumeSim, riderDirStrays, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
+  partStandStrays, resumeSim, riderDirStrays, shapeShowStrays, shotStrays, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
-import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
+import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
 import type { FillFacts } from './fills';
 import { markFaults, markLine, newMarkFacts, newMarkWatch } from './marks';
@@ -247,10 +247,12 @@ interface Watch {
   /** The view's zoom after the last call, and whether a fight has stood in the ride. */
   zoom: number;
   fought: boolean;
+  /** The weapons' shapes as they stood after the last call, each a copy of its own. */
+  shapes: WeaponShape[];
 }
 
 function newWatch(state: State): Watch {
-  return { far: new Map(), nextId: { ...state.nextId }, kills: state.stats.kills, tick: state.clock.tick, wave: state.clock.wave, gateTick: state.run.gateTick, zoom: state.view.zoom, fought: state.boss !== null };
+  return { far: new Map(), nextId: { ...state.nextId }, kills: state.stats.kills, tick: state.clock.tick, wave: state.clock.wave, gateTick: state.run.gateTick, zoom: state.view.zoom, fought: state.boss !== null, shapes: state.shapes.map((shape) => ({ ...shape })) };
 }
 
 /** Every fault of the state after one call of step(). */
@@ -315,6 +317,9 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   if (faceToldStrays(state)) faults.push(`the rider's told direction strays: ${JSON.stringify(state.rider.faceToldDir)} beside the told side ${String(state.rider.faceTold)}`);
   // T51, Enemy.stand: a part alone says how it stands, by a word of the three, since a tick not ahead; a lying one alone says when it stands again, a tick ahead.
   if (partStandStrays(state)) faults.push(`a body's word of how it stands strays at the world tick ${state.clock.tick}: ${JSON.stringify(state.enemies.filter((body) => body.stand !== undefined).map((body) => ({ id: body.id, form: body.form, stand: body.stand })))}`);
+  // T51, WeaponShape.show: a show is never listed again with a later last tick, says the word on every tick it is listed, and is no flight.
+  if (shapeShowStrays(watch.shapes, state.shapes)) faults.push(`a weapon's shape strays in its word \`show\` at the world tick ${state.clock.tick}: ${JSON.stringify(state.shapes.filter((shape) => 'show' in shape).map((shape) => [shape.id, shape.weapon, shape.from, shape.until, shape.flight ?? false]))}`);
+  watch.shapes = state.shapes.map((shape) => ({ ...shape }));
   // The contract's revision 1: state.departed holds the last tick's leavings and this one's, in the order they left.
   let leftAt = state.clock.tick - 1;
   for (const d of state.departed) {
@@ -669,6 +674,25 @@ class Answers {
   }
 }
 
+/** The share of the view's narrower side the bed's rider looks: one part in so many, a count of the bed. */
+const LOOK_PARTS = 4;
+
+/**
+ * HOW FAR THE BED'S RIDER LOOKS, in L: a quarter of the NARROWER side of the view as the state holds it,
+ * after the zoom (the lead's ruling of Dec 6, 2026, 1:58 AM MT on the boss builder's finding). The one
+ * function of that share: the kiter turns from the bodies within it (EveryTickRider) and looks that far
+ * round a solid (clearSteer); a test or a probe that needs the share reads it here and keeps no copy.
+ * Before the ruling it was a quarter of the view's WIDTH. On the bed's own start that is the same length
+ * (the view is a square, firstRideStart), and on a view taller than wide; on a window wider than tall it
+ * reached past the screen's top and foot (on a sideways phone in a ring a quarter of the width is more
+ * than half the height), so the rider turned from bodies the screen does not show and stood off a boss
+ * beyond his own reach. It reads the view after the zoom, as a player reads the screen: at a closer start
+ * he looks less far, in a ring farther.
+ */
+export function lookOf(state: State): number {
+  return Math.min(state.view.w, state.view.h) / LOOK_PARTS;
+}
+
 /** The steers a rider who looks for a way weighs: sixteen, even round the compass. */
 export const COMPASS: readonly (readonly [number, number])[] = Array.from({ length: 16 }, (_, k) => [cos((k * TAU) / 16), sin((k * TAU) / 16)] as const);
 
@@ -715,8 +739,8 @@ export function rideOn(state: State, about: readonly Solid[], cx: number, cy: nu
  * and he goes round a solid by the side that keeps most of his way.
  */
 export function clearSteer(state: State, x: number, y: number): readonly [number, number] | null {
-  // A look: a quarter of the view's width, as far as the kiter sees the bodies he turns from.
-  const look = state.view.w / 4;
+  // A look: as far as the kiter sees the bodies he turns from (lookOf).
+  const look = lookOf(state);
   const about = solidsAbout(state, look);
   if (about.length === 0) return null;
   const p = state.rider.pos;
@@ -732,6 +756,27 @@ export function clearSteer(state: State, x: number, y: number): readonly [number
     const dy = at.y - p.y;
     const score = dx * x + dy * y - (look - hypot(dx, dy));
     if (score > bestScore) { bestScore = score; best = [cx, cy]; }
+  }
+  return best;
+}
+
+/**
+ * The way to the nearest gem the knight can reach, a steer of length 1 (the gatherer's, EveryTickRider): of
+ * the gems on the ground, inside the wall of a ring that holds him, the one nearest him; null where there
+ * is none or he stands on it.
+ * A rider's reckoning and no rule: it reads the state and writes nothing.
+ */
+function gemWay(state: State): readonly [number, number] | null {
+  const p = state.rider.pos;
+  const wall = wallOf(state);
+  let best: readonly [number, number] | null = null;
+  let least = Number.POSITIVE_INFINITY;
+  for (const gem of state.field.gems) {
+    if (wall !== null && hypot(gem.pos.x - wall.x, gem.pos.y - wall.y) > Math.max(0, wall.r - BODY_L)) continue;
+    const dx = gem.pos.x - p.x;
+    const dy = gem.pos.y - p.y;
+    const d = hypot(dx, dy);
+    if (d > 0 && d < least) { least = d; best = [dx / d, dy / d]; }
   }
   return best;
 }
@@ -772,7 +817,15 @@ export class EveryTickRider implements BedRider {
   private readonly stream: Stream;
   private heading = 0;
 
-  constructor(seed: number) {
+  /**
+   * `gathers` (the lead's ruling of Dec 6, 2026, 3:36 AM MT: "one more rider of the bed, the kiter who turns
+   * to the nearest gem when no body stands within lookOf, used by the ONE named ride alone"): false, the
+   * bed's kiter as he always rode, who seeks no gem and takes what he rides over; true, the gatherer, who
+   * rides to the nearest gem he can reach, at full tilt, while no body stands within his look, and is the
+   * kiter again while one does. The draws of his stream are the same in both, so a kiter rides as before
+   * the word, and a gatherer with no gem on the ground rides as the kiter.
+   */
+  constructor(seed: number, private readonly gathers = false) {
     this.stream = new Stream(seed, 'bed.rider');
   }
 
@@ -784,8 +837,10 @@ export class EveryTickRider implements BedRider {
     let tilt = this.stream.next();
     let x = cos(this.heading);
     let y = sin(this.heading);
-    // Away from every body within a quarter of the view's width, the nearer the stronger.
-    const near = state.view.w / 4;
+    // The kiter's wanted way is his drawn heading; the gatherer's, where a gem lies, is to the nearest one.
+    const gem = this.gathers ? gemWay(state) : null;
+    // Away from every body within a look (lookOf: a quarter of the view's narrower side), the nearer the stronger.
+    const near = lookOf(state);
     let awayX = 0;
     let awayY = 0;
     for (const enemy of state.enemies) {
@@ -803,6 +858,10 @@ export class EveryTickRider implements BedRider {
       const n = hypot(x, y);
       x /= n;
       y /= n;
+      tilt = 1;
+    } else if (gem !== null) {
+      // No body within his look: the gatherer rides to the gem at full tilt.
+      [x, y] = gem;
       tilt = 1;
     }
     // Round a solid that stands in the way, and out of a pocket between a solid and a ring's wall.

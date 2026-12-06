@@ -25,3 +25,24 @@ export function isNeutralMarkKind(kind: HazardMarkKind): kind is NeutralMarkKind
 export function neutralMarkStrays(hazard: Hazard): boolean {
   return hazard.mark !== undefined && isNeutralMarkKind(hazard.mark.kind) && hazard.effect === undefined;
 }
+
+/** The word of a swept fan whose blade crosses with the state's growing angle, and of one that crosses against it. */
+const SWEEP_WITH = 'sweep' satisfies DangerMarkKind;
+const SWEEP_AGAINST = 'sweep.against' satisfies DangerMarkKind;
+
+/**
+ * T52: the word a maker prints on a swept fan (DANGER_MARK_KINDS of types.ts, 'sweep' and 'sweep.against'),
+ * by the turn his blade holds: 1 with the state's growing angle, -1 against it. The one place a turn becomes
+ * a word; a maker keeps no copy of the two.
+ */
+export function sweepWordOf(turn: 1 | -1): 'sweep' | 'sweep.against' {
+  return turn === 1 ? SWEEP_WITH : SWEEP_AGAINST;
+}
+
+/**
+ * The turn a mark's word says: 1 for 'sweep', -1 for 'sweep.against', 0 for every other word and for a word
+ * of no list. The one place a word becomes a turn; it undoes sweepWordOf.
+ */
+export function sweepTurnOf(kind: string): 1 | -1 | 0 {
+  return kind === SWEEP_WITH ? 1 : kind === SWEEP_AGAINST ? -1 : 0;
+}

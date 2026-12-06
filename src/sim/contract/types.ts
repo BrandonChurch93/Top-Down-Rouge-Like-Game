@@ -532,6 +532,18 @@ export interface Build {
  *  - `from`, `until`: the tick it began and the last tick it is live.
  *  - `phase`: 'tell' before it can hit, 'armed' while it waits, 'live' while it hits.
  *  - `flight`: true on a shot in flight; absent on anything else.
+ *  - `show` (T51; the lead's rulings of Dec 6, 2026, 2:10 and 2:34 AM MT on the scene builder's finding):
+ *    true on a shape that is a SHOW, the picture of a thing that happened on its ticks (a burst, a thread,
+ *    a beam's flash); absent on a thing that STANDS in the world (a zone, an aura, a tell, a shot in
+ *    flight), which the rules may list again with a later `until`. A show is never listed again with a
+ *    later `until`; it says the word on every tick it is listed; it is no `flight`. Why the word: while the
+ *    world stands (a hand, a pause, a chest) the scene runs a short show out on its own clock, and a show
+ *    of ONE step (`from` and `until` both the tick it was made) could not be told from a standing thing's
+ *    first step by its ticks alone, so it hung through the stand. Absent on every shape reads as before the
+ *    word: the scene tells a show by its ticks. The weapons fill it; no rule reads it. The guard is
+ *    shapeShowStrays of shapes.ts, which the bed asks of every state of every ride. The word is hashed
+ *    with its shape (hash.ts, rule 9: no word of the state is left out of the hash for a look's sake), so
+ *    the rev that fills it moves the end hash of every ride that lays such a shape.
  *  - `shape`: the shapes a hazard carries and the box (AnyShape); every angle in radians, a sector's `dir`
  *    and `halfAngle` as there, a sweep running from dir - halfAngle to dir + halfAngle.
  * PICK (work/CONTRACT-3-ASKS.md, section 4, "One habit for a box and a capsule in Shape, SolidShape and
@@ -549,6 +561,7 @@ export interface WeaponShape {
   until: Tick;
   phase: 'tell' | 'armed' | 'live';
   flight?: true;
+  show?: true;
   shape: AnyShape;
 }
 
@@ -992,8 +1005,26 @@ export type HazardShape = AnyShape | HoledShape;
  *    lane's. A reader that asks a mark whether it is a lane takes 'chevrons' with 'lane'
  *    (src/scenes/level/footprint.ts, CUT_BEHIND): the scene's line, in the round the word rides.
  * Nobody writes it in this cut: each maker writes it in his own rev, and the hash moves with it there.
+ * T52 (the lead's ruling of Dec 6, 2026, 3:15 AM MT on the swept cone and his word of 3:29 AM MT; the marks'
+ * painter's lines of 3:24 and 3:48 AM MT, written as sent):
+ *  - 'sweep' and 'sweep.against': a cone whose tell a bright edge crosses (game-plan/ENEMIES-lords.md l.64,
+ *    "A bright edge sweeps through the fill in the blade's direction"; l.108, "A pale stripe sweeps in the
+ *    opposite direction to V1"). 'sweep': through the TELL the edge crosses the cone from its side at dir
+ *    less halfAngle to its side at dir plus halfAngle, WITH the state's growing angle (atan2 on the state's
+ *    ground, y down the screen: clockwise on the screen), evenly with the tell's share, and the fill follows
+ *    behind it. 'sweep.against': the same from dir plus halfAngle to dir less halfAngle, against the growing
+ *    angle. The word says the way and nothing of the look: fill, breadth and steps are the painter's. Its
+ *    MAKER writes it, as 'patch' and 'chevrons', by the turn his blade holds (sweepWordOf of marks.ts; a
+ *    reader asks sweepTurnOf), with mark.shape the WHOLE fan as laid at the lock and mark.from the tell's
+ *    tick; he does not move mark.shape in the strike, and the part that hurts on a live tick stays
+ *    Hazard.shape, as before the words (the picture's seam hands it on: src/contracts/world.ts,
+ *    WorldItem.part). The second word is the first, a point and one word more: a painter splits it there.
+ *    The two stand right behind 'cone', whose swept kind they are, and 'chevrons' stays the list's last word:
+ *    no reader of src reads a word's place, and three tests read 'chevrons' at the end.
+ * Nobody writes them in this cut: the maker writes them in his own rev (src/sim/boss/lords/cards.ts,
+ * fanCard), and the hash moves with it there.
  */
-export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'patch', 'fuse', 'chevrons'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede', 'patch', 'fuse', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**
