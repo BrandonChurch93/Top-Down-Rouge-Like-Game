@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { CLOCKS, DIAGNOSTICS, FLASHINGS, OUT, askOf, fileNames } from '../../tools/view.mjs';
 import { headlessHashes } from '../../tools/views.mjs';
-import { windowNames } from '../../tools/lib/game-page.mjs';
+import { SCROLLS, windowNames } from '../../tools/lib/game-page.mjs';
 import type { SceneDiagnostic } from '../../src/contracts/level-scene';
 import type { TickClock } from '../../src/capture/game-interface';
 import { settingRow } from '../../src/ui/settings-rows';
@@ -73,9 +73,23 @@ describe('what npm run view is asked', () => {
     expect(() => ask({ tick: '0', flashing: 'bright' })).toThrow(new RegExp(`no Flashing "bright".*${FLASHINGS.join(', ')}`));
     expect(() => ask({ tick: '0', flashing: true })).toThrow(/no Flashing/);
   });
+
+  it('takes the word of a list turned to its end, for the still alone', () => {
+    expect(ask({ tick: '0' }).scroll).toBeNull();
+    for (const word of SCROLLS) expect(ask({ tick: '0', scroll: word }).scroll).toBe(word);
+    expect(() => ask({ tick: '0', scroll: 'middle' })).toThrow(new RegExp(`--scroll takes ${SCROLLS.join(', ')}`));
+    expect(() => ask({ tick: '0', scroll: true })).toThrow(/--scroll takes/);
+    // A clip is the ride as it runs: the wheel is no part of it, and the word without a still asks nothing.
+    expect(() => ask({ tick: '0', scroll: SCROLLS[0], clip: '1', 'no-still': true })).toThrow(/--scroll is of the still/);
+  });
 });
 
 describe('the names of the files', () => {
+  it('say a list turned to its end in the still\'s name and not in the clip\'s', () => {
+    const turned = ask({ tick: '7', scroll: SCROLLS[0], clip: '5' });
+    expect(fileNames('la.json', turned.place, firstWindow, turned)).toEqual({ still: `la-s7-${firstWindow}-scroll-${SCROLLS[0]}.png`, clip: `la-s7-${firstWindow}-5s.mp4` });
+  });
+
   it('hold the replay, the place, the window, and what differs from the plain picture', () => {
     const still = fileNames('replays/la.json', ask({ tick: '7' }).place, firstWindow, ask({ tick: '7' }));
     expect(still).toEqual({ still: `la-s7-${firstWindow}.png`, clip: null });
