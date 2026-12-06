@@ -1,6 +1,6 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
-## Dec 5, 2026, 6:59 PM MT (clock read 6:58 PM before this was written): THE WHOLE RUN OF VANE CURE 1 51cb4b49, and the pack's memory line; NO TAKE
+## Dec 5, 2026, 6:58 PM MT (clock read 6:57:34 PM as this was written): THE WHOLE RUN OF VANE CURE 1 51cb4b49, and the pack's memory line; NO TAKE
 
 ### THE WHOLE RUN OF VANE CURE 1 51cb4b49d6385294333688f8ef4da952493cbb98 (`agent/vane-head`), MEASURED, alone on this machine (nothing beside it but reads of its own logs), 5:53:09 to 6:56:52 PM MT, in a thrown-away tree after `npm run art`
 - npm test 1378 files, 1370 passed, 8 failed; 22518 tests, 22386 passed, 10 failed, 101 skipped, 15 todo, 6 expected fail; tsc 0; build 0; the plan-values check 0; `git status` after: `public/assets/` and `packs.json` alone (20 lines, none other); free 5.2 GB after it (5.7 GB before).
