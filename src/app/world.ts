@@ -8,12 +8,35 @@
 import type { Texture } from 'pixi.js';
 import { asksOver } from '../ui/kit-register';
 import type { Hold, KitRegister } from '../ui/kit-register';
+import { levelLooks } from '../scenes/level/level-looks';
 import * as world from '../world/index';
+
+/**
+ * A body a level can show, as the scene will say it on a body's item: the look, the form and the picture
+ * (absent: the first). The door's own shape (src/world/sheets/levels.ts `Shown`), said here so that a door made
+ * up by a test needs nothing of src/world/.
+ */
+export interface ShownBody { readonly look: string; readonly form: string; readonly picture?: number | undefined }
+/** The bodies a level can show; nothing where the rules do not know the level. */
+export type LooksOf = (level: string) => readonly ShownBody[] | undefined;
+/**
+ * The scene's own list of a level (src/scenes/level/level-looks.ts `levelLooks`: every body the level can
+ * bear, an event's and a helper's with them). A level the rules do not know (a made-up one of a test) has
+ * none: the door then loads the level's own groups, as it did before the list.
+ */
+export const sceneLooks: LooksOf = (level) => {
+  try { return levelLooks(level); } catch { return undefined; }
+};
 
 export interface WorldDoor {
   readonly ready: Promise<boolean>;
   /** true: the land's pictures stand. false: no pack for that land, a failed load, or Node. */
-  enter(level: string): Promise<boolean>;
+  /**
+   * `shown` (the door's word, src/world/index.ts: "the bodies the level can show [...] Their groups are joined
+   * to the level's own, so that a body of an event, a helper or a body a rule births stands at the level's
+   * start. The list takes nothing away"): the scene's list of the level, handed by `WorldBoot.begin`.
+   */
+  enter(level: string, shown?: readonly ShownBody[]): Promise<boolean>;
   leave(level: string): void;
   /** One line a failed load; empty where all stands. */
   faults(): readonly string[];
@@ -73,7 +96,7 @@ export const installOfWorld = (): Install => (base) => {
   if (SHARED === undefined || packOf === undefined || entered === undefined) return door;
   const missing = (level: string): readonly string[] =>
     [...new Set([SHARED, packOf(level)])].filter((pack) => !entered(pack) && door.faults().some((line) => line.startsWith(`${pack}: `)));
-  return { ready: door.ready, enter: (level) => door.enter(level), leave: (level) => door.leave(level), faults: () => door.faults(), missing };
+  return { ready: door.ready, enter: (level, shown) => door.enter(level, shown), leave: (level) => door.leave(level), faults: () => door.faults(), missing };
 };
 
 /** The part of a scene that takes the player's graphics quality (the level's view; absent on a scene that has none). */
@@ -158,8 +181,13 @@ export class WorldBoot {
   /** The renderer's call that lays a sheet on the card (`card`); none in Node and in a test. */
   private toCard: ToCard | null = null;
 
-  /** Boot: the one install, once. */
-  constructor(install: Install = installOfWorld()) { this.door = install(); }
+  /**
+   * Boot: the one install, once. `looks`: the bodies a level can show, handed to the door at each `begin`
+   * (the lead's order of Dec 6, 2026, 1:25 AM MT, on the packs checker's measure: without the list the page
+   * never asked for the sheet of an event's body, so the Warhorn Herald had no sheet at the start of LA1.6 to
+   * LA1.10); the scene's own unless a test hands another.
+   */
+  constructor(install: Install = installOfWorld(), private readonly looks: LooksOf = sceneLooks) { this.door = install(); }
 
   /**
    * EACH SHEET OF A PACK IS SENT TO THE CARD BEFORE THE LAND'S FIRST STEP (the lead's ruling of Dec 4, 2026,
@@ -212,7 +240,7 @@ export class WorldBoot {
     if (this.level !== null) this.door.leave(this.level);
     this.level = level;
     this.stands = false;
-    const mine: Promise<boolean> = this.door.enter(level).then((painted) => {
+    const mine: Promise<boolean> = this.door.enter(level, this.looks(level)).then((painted) => {
       // An answer that comes after the level was left, or after another began, is no answer for what shows.
       if (this.waiting !== mine) return false;
       this.stands = painted;

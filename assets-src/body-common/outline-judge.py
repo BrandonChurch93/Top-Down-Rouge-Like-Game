@@ -136,6 +136,17 @@ def edge_files(part):
     return sorted(files)
 
 
+def cut_of(part):
+    """THE CUT A BODY WAS MEASURED AT: the size the pack cuts its part at (its length in L and the pack's px a L for it), and
+    whether its edge is baked into its key, as the still-maker's own pack says them (out/work/bodies/pack, made of this tree's
+    assets-src by the sheets' packer at the start of outline-still.mjs). The stills are the page's own drawing from that pack,
+    so a part cut closer (part.json's `size.closer`, the sheets builder's word) is measured at its larger cut with no change
+    here; the record says which cut it was, and the judge's test is red where the game's pack cuts the part otherwise."""
+    said = json.load(open(os.path.join(ROOT, 'assets-src', part, 'part.json')))
+    pack = json.load(open(os.path.join(ROOT, 'out', 'work', 'bodies', 'pack', said['pack'], 'pack.json')))['parts'][part]
+    return {'pack': said['pack'], 'sizeL': pack['sizeL'], 'pxPerL': pack['pxPerL'], 'baked': pack.get('edge') == 'baked'}
+
+
 def edges_sha(part):
     """One sha256 over the files edge_files names: each file's path in its part and its bytes, by path."""
     files = edge_files(part)
@@ -247,7 +258,7 @@ def main():
         parts = sorted({f.split('/')[0] for f in b.get('frames', [])})
         if len(parts) != 1:
             sys.exit(f'STOPPED: {body}: its pictures come from {len(parts)} parts ({", ".join(parts)}); the judge wants one')
-        rec = {'part': parts[0], 'edges': edges_sha(parts[0]), 'frames': b.get('frames', []), 'check': 0.0, 'windows': {}}
+        rec = {'part': parts[0], 'cut': cut_of(parts[0]), 'edges': edges_sha(parts[0]), 'frames': b.get('frames', []), 'check': 0.0, 'windows': {}}
         for window in said['windows']:
             k0, a0 = cover(body, 'none', 'b', window)
             art = a0 >= half

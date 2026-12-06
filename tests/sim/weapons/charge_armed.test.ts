@@ -13,7 +13,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import type { Fixture, SimEvent, WeaponShape } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
-import { fusionRow, rideStraight, still, weaponFixture } from './helper';
+import { forward, fusionRow, rideStraight, still, weaponFixture } from './helper';
 import type { WeaponFixture } from './helper';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: none
@@ -47,7 +47,7 @@ function watch(fx: WeaponFixture, ticks: number, each?: (fx: Fixture) => void): 
     out.push({
       tick: fx.state.clock.tick,
       at: { ...fx.state.rider.pos },
-      facing: fx.state.rider.facing,
+      facing: forward(fx).x,
       beats: fx.ctx.takeEvents().flatMap((e) => (e.type === 'weaponFired' ? [e.beat] : [])),
       shapes: fx.state.shapes.map((s) => ({ ...s, shape: { ...s.shape } })),
       hits: fx.hits.slice(before).map((h) => h.amount),
@@ -65,7 +65,7 @@ function riding(): { fx: WeaponFixture; seen: Tick[] } {
   const r = fusionRow(ID);
   const fx = weaponFixture(ID, r.rank, r.form);
   // A body on the facing, half the couched reach ahead: it rides with the knight (helper.ts, rideStraight).
-  still(fx, (settingNumber('f_unbroken_couch_length_L') / 2) * fx.state.rider.facing, 0);
+  still(fx, (settingNumber('f_unbroken_couch_length_L') / 2) * forward(fx).x, 0);
   // Long enough for the couch to fill, a couched thrust to start and the couch to fill again, twice over.
   const span = fx.ctx.ticks(settingNumber('f_unbroken_couch_s')) + fx.ctx.ticks(settingNumber('f_unbroken_cooldown_s'));
   return { fx, seen: watch(fx, span + span + span, rideStraight) };
@@ -172,7 +172,7 @@ describe('the Unbroken Charge while it is armed: a shape of its own for the scen
   it('a knight who stands is never couched: no armed shape in a whole cooldown and couch of jabs', () => {
     const r = fusionRow(ID);
     const fx = weaponFixture(ID, r.rank, r.form);
-    still(fx, (settingNumber('f_unbroken_couch_length_L') / 2) * fx.state.rider.facing, 0);
+    still(fx, (settingNumber('f_unbroken_couch_length_L') / 2) * forward(fx).x, 0);
     const seen = watch(fx, fx.ctx.ticks(settingNumber('f_unbroken_couch_s')) + fx.ctx.ticks(settingNumber('f_unbroken_cooldown_s')));
     expect(seen.some((t) => said(t, 'fire'))).toBe(true);
     for (const t of seen) expect(armedOf(t), `tick ${t.tick}`).toEqual([]);

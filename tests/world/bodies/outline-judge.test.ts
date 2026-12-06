@@ -52,7 +52,7 @@ interface Judge {
   tick: number; besideL: number; cuts: Record<string, Record<string, Cut>>; underGateWhole: string[]; forbidden: number; forbiddenUnder: number;
   solids: Record<string, { tick: number; solids: { id: number; class: string; cleared: boolean }[] }>;
   cutsBeside: Record<string, Record<string, { sideL: number; sidePx: number; palest: [number, number]; darkest: [number, number] }>>;
-  bodies: Record<string, { part: string; edges: string | null; windows: Record<string, InWindow> }>;
+  bodies: Record<string, { part: string; cut: { pack: string; sizeL: number; pxPerL: number; baked: boolean }; edges: string | null; windows: Record<string, InWindow> }>;
 }
 /**
  * THE PLACES OF THE WHOLE FLOOR UNDER THE GATE THAT THE RULES ALLOW A BODY TO STAND AT, as named to the lead on Dec 5,
@@ -322,6 +322,27 @@ describe('the judge of the outline as baked', () => {
       const t = judge!.bodies[name]!.windows[w]!.touching;
       expect({ at: n.at, p10: t.worst!.toFixed(2), was: t.at2px.worst!.toFixed(2), px: t.atPx, solid: `${t.solid!.class} ${t.solid!.id}`, still: t.solid!.still }).toEqual(n);
     }
+  });
+
+  // THE CUT (the lead, Dec 6, 2026, 2:03 AM MT: "whether the outline's judge then measures them at the larger cut"): the
+  // judge reads the page's own stills, drawn from the pack the still-maker makes of the tree, so a part cut closer is
+  // measured at its larger cut; the record says each body's cut, and this is red where the game's pack cuts a part at
+  // another size than the judge measured it at, or where a part was baked or unbaked since.
+  it('measured every body at the cut the game\'s pack holds it at, and baked where its part says the word', () => {
+    const packs = new Map<string, { parts: Record<string, { sizeL: number; pxPerL: number }> }>();
+    let held = 0;
+    for (const [name, b] of Object.entries(judge!.bodies)) {
+      const file = join(ROOT, 'public/assets', b.cut.pack, 'pack.json');
+      if (!packs.has(b.cut.pack)) packs.set(b.cut.pack, JSON.parse(readFileSync(file, 'utf8')) as { parts: Record<string, { sizeL: number; pxPerL: number }> });
+      const said = packs.get(b.cut.pack)!.parts[b.part]!;
+      expect(`${name} ${b.cut.sizeL} L at ${b.cut.pxPerL} px a L`).toBe(`${name} ${said.sizeL} L at ${said.pxPerL} px a L`);
+      // a part of another owner may be outside a sparse tree: only a part.json that is here is asked
+      const part = join(ROOT, 'assets-src', b.part, 'part.json');
+      if (!existsSync(part)) continue;
+      expect(`${name} baked ${b.cut.baked}`).toBe(`${name} baked ${(JSON.parse(readFileSync(part, 'utf8')) as { edge?: string }).edge === 'baked'}`);
+      held++;
+    }
+    expect(held).toBeGreaterThan(0);
   });
 
   it('names no body under the gate, the giants\' painter\'s among them, and measured each one\'s edge frames as they lie', () => {

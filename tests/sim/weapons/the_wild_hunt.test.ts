@@ -9,7 +9,7 @@ import { fusions, settingNumber, settingNumbers } from '../../../src/data/index'
 import { stepSeconds } from '../../../src/sim/contract/index';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { DEG, PERCENT, TURN, wrap } from '../../../src/sim/weapons/frame';
-import { bound, checkTolerance, crowdReads, dps, fusionRow, liftMarks, run, runWhile, still, weaponFixture } from './helper';
+import { bound, checkTolerance, crowdReads, dps, forward, fusionRow, liftMarks, run, runWhile, still, weaponFixture } from './helper';
 import type { WeaponFixture } from './helper';
 
 const ID = 'the_wild_hunt';
@@ -51,8 +51,17 @@ const volleys = (fx: WeaponFixture) => (fx.slot.own['attackNo'] as number | unde
 /** The tick a volley's arrows leave: the Longbow's wind-up, scaled when the volley's cooldown is shorter than its attack. */
 const looseAt = (fx: WeaponFixture, period = volleyS) =>
   fx.ctx.ticks(settingNumber('w_longbow_windup_s') * Math.min(1, period / settingNumber('w_longbow_anim_s')));
+/**
+ * Where a body stands `far` L ahead of the knight on his way forward (helper.ts, `forward`: the direction last
+ * ridden, to the right at a run's start; GAME-PLAN-systems.md l.92) and `side` L across it: an offset from him.
+ * The side his picture shows (rider.facing) is not read: no weapon reads it.
+ */
+const off = (fx: WeaponFixture, far: number, side = 0): [number, number] => {
+  const way = forward(fx);
+  return [way.x * far - way.y * side, way.y * far + way.x * side];
+};
 /** A still body on the facing's line, `far` L from the knight. */
-const ahead = (fx: WeaponFixture, far: number, form: Enemy['form'] = 'regular') => still(fx, fx.state.rider.facing * far, 0, form);
+const ahead = (fx: WeaponFixture, far: number, form: Enemy['form'] = 'regular') => still(fx, ...off(fx, far), form);
 /** The foes each volley was loosed at, by volley, over `ticks` ticks; and the tick each volley was loosed. */
 function loosed(fx: WeaponFixture, ticks: number, each?: () => void): Map<number, { tick: number; targets: number[] }> {
   const seen = new Map<number, { tick: number; targets: number[] }>();
@@ -255,7 +264,9 @@ describe('The Wild Hunt: the mark', () => {
     runWhile(fx, () => marks(fx).length === 0, liftMarks);
     // The elite leaves reach: the falcons and the arrows turn to the foe that is left. The dives already on
     // the wing follow it and mark it again as they land.
-    elite.pos.x -= fx.state.rider.facing * (reach + reach);
+    const [dx, dy] = off(fx, reach + reach);
+    elite.pos.x -= dx;
+    elite.pos.y -= dy;
     runWhile(fx, () => (flockOf(fx).dives ?? []).some((d) => d.target === elite.id), liftMarks);
     const until = marks(fx).find((m) => m[0] === elite.id)![1];
     const seen = loosed(fx, until - fx.state.clock.tick);
@@ -375,7 +386,7 @@ describe('The Wild Hunt and the build', () => {
       const fx = hunt();
       fx.state.build.derived.areaMult = mult;
       const target = ahead(fx, orbit);
-      const foe = still(fx, fx.state.rider.facing * orbit, side);
+      const foe = still(fx, ...off(fx, orbit, side));
       // A nearer body behind the knight takes the volley's other arrow: the body beside the target is aimed
       // at by none. The target is the strongest, every dive of the run.
       const decoy = ahead(fx, -orbit / 2);
