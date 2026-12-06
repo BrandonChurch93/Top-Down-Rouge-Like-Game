@@ -1179,6 +1179,39 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     return from < foot ? 1 : -1;
   }
 
+  /**
+   * The Warlord's own way through the heave (the contract's Enemy.facing, E4, "its owner writes it"; the
+   * lead's ruling of Dec 6, 2026, 3:56 PM MT, on the giants painter's still: with the pole fallen away from
+   * the rider and the Warchief drawn facing the rider, he stood on the pole that lay behind him: "the rules
+   * write body.facing through the raise in warlord.ts so that he faces the side the standard fell to (the
+   * pole before him, never under him)"; LA1 l.149 "While it heaves the pole upright it stands with its back
+   * to the rider", l.152, key pose 3). Through the phase `raise` his body is told the level way to the side
+   * the standard's part says it fell to (`stand.fall`, `fallSide`), wherever the rider rides then. The
+   * tick the heave is over (`heaved`: the step began in the heave and left it; a Rise again broke it off)
+   * the way goes again: he is told no way, as before (a reader takes the way it moves). On every other
+   * tick the role leaves his way as it stands, so a way another hand told him is kept (`tend` reads one).
+   * Asked after the role's step and before the standard's body is tended, so that the standard that stands
+   * again on the heave's last tick takes its side as before (`tend`: his own `facing` where one is told,
+   * else the rider's side), not the way the heave told.
+   * PICK (the ruling names the side the standard fell to; l.149's "its back to the rider" is all the card
+   * says where no side is named, the rider and the Warlord both on the pole's line on the topple tick, or
+   * no body of the standard left): there his way is the bag's `aim`, the way from the rider to him on the
+   * tick he came to the pole. To undo: untold there.
+   * PICK (the ruling says "through the raise"; the giants painter's word of 3:48 PM MT: "`toBanner`: leave
+   * it untold"): the run to the pole is not told. A Warlord that dies in the heave keeps the way it faced
+   * (`died` has no step after it). To undo: the run's last ticks told too.
+   */
+  function sayFacing(state: State, own: WarlordOwn, body: Enemy, heaved: boolean): void {
+    if (own.phase !== 'raise') {
+      if (heaved) delete body.facing;
+      return;
+    }
+    const part = own.standard < 0 ? undefined : enemyById(state, own.standard);
+    const fall = part?.stand?.fall;
+    const way = fall !== undefined ? { x: fall, y: 0 } : unitOf(own.aim);
+    body.facing = { x: way.x + 0, y: way.y + 0 };
+  }
+
   /** T51: a standard's body that leaves the field says no tick it stands again (`sayStand`). */
   function standLeft(part: Enemy | undefined): void {
     if (part?.stand) delete part.stand.until;
@@ -1585,6 +1618,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     move(state, ctx, fight, body) {
       const own = warlordOwn(fight);
       const tick = state.clock.tick;
+      const heaving = own.phase === 'raise';
       stepBody(ctx, body, () => {
         bt.pre(state, ctx, fight, body);
         tidy(state, own);
@@ -1610,6 +1644,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         else if (own.phase !== 'back' && own.phase !== 'toBanner' && own.phase !== 'toPlace' && tick >= own.until) next(state, ctx, fight, body);
         act(state, ctx, fight, body);
       });
+      // His own way: told through the heave alone, before the standard takes its side from it (`sayFacing`).
+      sayFacing(state, own, body, heaving);
       // The standard's body, as the tick left the standard.
       tend(state, ctx, fight, body, true);
       hangClapper(state, ctx, fight, body);
@@ -1638,6 +1674,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       // the walk in does (the line above): no loop has begun that a rest could begin again, and no mark of
       // its own stands to be spent.
       if (own.phase === 'toPlace') return;
+      const heaving = own.phase === 'raise';
       for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
       own.hazards = [];
       own.gust = 0;
@@ -1669,6 +1706,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       own.rose = true;
       body.vel.x = 0;
       body.vel.y = 0;
+      // A heave the Rise again broke off tells his way no more (`sayFacing`).
+      sayFacing(state, own, body, heaving);
       tend(state, ctx, fight, body, true);
       hangClapper(state, ctx, fight, body);
       sendGuards(state, own);
