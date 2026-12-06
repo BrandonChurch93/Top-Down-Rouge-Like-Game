@@ -310,3 +310,84 @@ describe('the check says what differs, and a slip of the hand writes nothing', (
     }
   });
 });
+
+// Dec 6, 2026 (the lead's ruling of 1:03 AM MT, (2), and his next row): from T50 on a landing makes the file
+// again in two steps, a bare run and then the check, and the miss since Dec 3 was a step forgotten. One
+// command does both on a tree and prints the three figures, so no landing forgets it: `--land`.
+describe('the landing: one command writes the file, checks what it wrote and says three figures', () => {
+  const tree = (): { root: string, file: string, said: string[], run: (argv: string[]) => number } => {
+    const root = mkdtempSync(join(tmpdir(), 'picks-land-'));
+    const said: string[] = [];
+    return { root, file: join(root, tool.PICKS_FILE), said, run: (argv) => { said.length = 0; return tool.run({ argv, root, say: (l: string) => said.push(l) }); } };
+  };
+  const one = '// PICK (a made-up line): a made-up reading\n';
+
+  it('knows the landing as a third way of running, alone', () => {
+    expect(tool.modeOf(['--land'])).toEqual({ mode: 'land' });
+    for (const slip of [['--land', '--check'], ['--check', '--land'], ['--land', '--land'], ['--landing'], ['land']]) {
+      expect(tool.modeOf(slip).mode).toBeUndefined();
+      expect(tool.modeOf(slip).fault).toContain('nothing was written');
+    }
+    expect(tool.modeOf(['--chek']).fault).toContain('--land');
+  });
+
+  it('writes the file, checks it and ends on one line of picks, files and the exit of the check', () => {
+    const t = tree();
+    try {
+      mkdirSync(join(t.root, 'src'), { recursive: true });
+      mkdirSync(join(t.root, 'tools'), { recursive: true });
+      writeFileSync(join(t.root, 'src/a.ts'), one + '// PICK (another): a second\n');
+      writeFileSync(join(t.root, 'tools/b.mjs'), one);
+      expect(t.run(['--land'])).toBe(0);
+      expect(t.said.at(-1)).toBe('picks: landing: 3 picks, 2 files, check exit 0; work/PICKS.md was made anew and is not committed: the commit is the lead\'s');
+      expect(tool.landingOf(t.said.at(-1) ?? '')).toEqual({ picks: 3, files: 2, exit: 0 });
+      // The check's own line stands above it, and the file is what a bare run writes.
+      expect(t.said).toContain('picks: work/PICKS.md equals a fresh writing, 3 picks in 2 files');
+      const landed = readFileSync(t.file, 'utf8');
+      expect(t.run(['--check'])).toBe(0);
+      expect(t.run([])).toBe(0);
+      expect(readFileSync(t.file, 'utf8')).toBe(landed);
+      // A second landing on the same tree: the same figures, and it says there is nothing to commit.
+      expect(t.run(['--land'])).toBe(0);
+      expect(t.said.at(-1)).toBe('picks: landing: 3 picks, 2 files, check exit 0; work/PICKS.md was equal already: nothing to commit');
+      expect(readFileSync(t.file, 'utf8')).toBe(landed);
+      // The code moves on: the landing makes the file anew and is green again.
+      writeFileSync(join(t.root, 'tools/b.mjs'), '// no reading here\n');
+      expect(t.run(['--check'])).toBe(1);
+      expect(t.run(['--land'])).toBe(0);
+      expect(tool.landingOf(t.said.at(-1) ?? '')).toEqual({ picks: 2, files: 1, exit: 0 });
+      expect(t.said.at(-1)).toContain('was made anew');
+    } finally {
+      rmSync(t.root, { recursive: true, force: true });
+    }
+  });
+
+  it('takes its figures from the file on the disk, and is red where the file is not what the tree gives', () => {
+    const t = tree();
+    try {
+      mkdirSync(join(t.root, 'src'), { recursive: true });
+      writeFileSync(join(t.root, 'src/a.ts'), one);
+      // A writing that does not reach the disk whole (a full disk, a file cut short): the check reads the
+      // disk, so the landing is red and its figures are the file's, not the tree's.
+      const cut = (file: string, text: string): void => writeFileSync(file, text.replace(/^- `src\/a\.ts`.*\n/m, ''));
+      const said: string[] = [];
+      expect(tool.run({ argv: ['--land'], root: t.root, say: (l: string) => said.push(l), write: cut })).toBe(1);
+      expect(said.at(-1)).toMatch(/^picks: landing: 0 picks, 0 files, check exit 1; /);
+      expect(tool.landingOf(said.at(-1) ?? '')).toEqual({ picks: 0, files: 0, exit: 1 });
+      expect(said.join('\n')).toContain('it holds 0 picks in 0 files, this tree 1 picks in 1 files');
+      // A file that cannot be written at all: said with the fault's own words, red, three figures still.
+      rmSync(t.file, { force: true });
+      mkdirSync(t.file, { recursive: true });
+      expect(t.run(['--land'])).toBe(1);
+      expect(t.said.join('\n')).toContain('could not be written');
+      expect(t.said.at(-1)).toMatch(/^picks: landing: 0 picks, 0 files, check exit 1; /);
+    } finally {
+      rmSync(t.root, { recursive: true, force: true });
+    }
+  });
+
+  it('reads no figures out of a line that is not the landing\'s', () => {
+    expect(tool.landingOf('picks: work/PICKS.md written, 3 picks in 2 files')).toBeNull();
+    expect(tool.landingOf('picks: landing: 2317 picks, 494 files, check exit 0; x')).toEqual({ picks: 2317, files: 494, exit: 0 });
+  });
+});

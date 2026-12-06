@@ -2,6 +2,9 @@
 //   npm run picks              writes work/PICKS.md
 //   npm run picks -- --check   exits 1 when work/PICKS.md is not what a fresh writing gives, and says what
 //                              the file holds, what the tree gives and which files differ; writes nothing
+//   npm run picks -- --land    the lead's, on the tree to land: writes work/PICKS.md, reads it back from the
+//                              disk, checks it against the tree read a second time, and ends on one line,
+//                              "picks: landing: N picks, M files, check exit X"; exits X; commits nothing
 //   any other argument         exits 2 and writes nothing (a slip of the hand is no order to write)
 // The file is the lead's: made again on main after each landing, never by an agent (kit/PROGRESS.md). So the
 // check is red on a branch that adds, moves or words a pick anew, and there it names the branch's own picks.
@@ -255,22 +258,36 @@ export function checkWords(held, fresh, file = PICKS_FILE) {
   if (d.gone.length) out.push(`picks: in the file and no more in the code, by file: ${byFile(d.gone)}`);
   if (d.moved + d.added.length + d.gone.length === 0) out.push('picks: every row is equal: the lines beside the rows differ (the first lines, a heading or a count)');
   out.push(
-    `picks: ${file} is the lead's and is made again on main after each landing (npm run picks, a bare run), never by an agent (kit/PROGRESS.md). ` +
+    `picks: ${file} is the lead's and is made again on main after each landing (npm run picks -- --land), never by an agent (kit/PROGRESS.md). ` +
       'On a branch this red names the branch\'s own picks and is not the branch\'s fault; on main it says the file was not made again since a landing',
   );
   return out;
 }
 
 /**
- * The way of running the arguments ask for: none writes, `--check` alone compares. Any other argument is a
- * fault and writes nothing: before Dec 6, 2026 every argument but `--check` wrote the file.
+ * The way of running the arguments ask for: none writes, `--check` alone compares, `--land` alone writes
+ * and then compares. Any other argument, and two ways asked at once, is a fault and writes nothing: before
+ * Dec 6, 2026 every argument but `--check` wrote the file.
  * @param {string[]} argv the arguments after the script's name
- * @returns {{ mode: 'write' | 'check', fault?: undefined } | { mode?: undefined, fault: string }}
+ * @returns {{ mode: 'write' | 'check' | 'land', fault?: undefined } | { mode?: undefined, fault: string }}
  */
 export function modeOf(argv) {
-  const other = argv.filter((a) => a !== '--check');
-  if (other.length) return { fault: `picks: ${other.length === 1 ? 'an argument' : 'arguments'} this tool does not know: ${other.join(' ')}; nothing was written. A bare run writes ${PICKS_FILE}; --check compares it with a fresh writing and writes nothing` };
-  return { mode: argv.length ? 'check' : 'write' };
+  const ways = `A bare run writes ${PICKS_FILE}; --check compares it with a fresh writing and writes nothing; --land writes it, checks what it wrote and says the three figures of a landing`;
+  const other = argv.filter((a) => a !== '--check' && a !== '--land');
+  if (other.length) return { fault: `picks: ${other.length === 1 ? 'an argument' : 'arguments'} this tool does not know: ${other.join(' ')}; nothing was written. ${ways}` };
+  if (argv.length > 1 && new Set(argv).size > 1) return { fault: `picks: two ways of running asked at once: ${argv.join(' ')}; nothing was written. ${ways}` };
+  if (argv.length > 1) return { fault: `picks: the same argument twice: ${argv.join(' ')}; nothing was written. ${ways}` };
+  return { mode: argv.length === 0 ? 'write' : argv[0] === '--land' ? 'land' : 'check' };
+}
+
+/**
+ * The three figures of a landing read back out of its last line: the picks and the files of the file on
+ * the disk and the exit of the check. Null for any other line.
+ * @param {string} line @returns {{ picks: number, files: number, exit: number } | null}
+ */
+export function landingOf(line) {
+  const m = /^picks: landing: (\d+) picks, (\d+) files, check exit (\d+);/.exec(String(line ?? ''));
+  return m ? { picks: Number(m[1]), files: Number(m[2]), exit: Number(m[3]) } : null;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -310,23 +327,67 @@ export function gather(root = ROOT) {
   return files;
 }
 
+/** The file's text as the disk holds it; null where there is no file, or none that can be read. */
+function heldAt(file) {
+  try {
+    return statSync(file).isFile() ? readFileSync(file, 'utf8') : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The landing (the lead's ruling of Dec 6, 2026, 1:03 AM MT: on the tree to land, a bare run, the commit of
+ * the file, then the check at exit 0; the file went unwritten from Dec 3 because a step was forgotten).
+ * The two steps of the tool in one: the file is written, read back from the disk, and checked against the
+ * tree read a SECOND time, so the check is the one `--check` would make and not the writing asked about
+ * itself. The last line holds the three figures, and they are the file's on the disk: a writing that did
+ * not reach the disk whole is red here. It runs no git: the commit is the lead's.
+ * @returns {number} the exit of the check
+ */
+function land({ root, file, say, write }) {
+  const before = heldAt(file);
+  const fresh = render(gather(root));
+  try {
+    mkdirSync(dirname(file), { recursive: true });
+    write(file, fresh);
+    say(`picks: ${PICKS_FILE} written, ${/^(\d+ picks in \d+ files)\.$/m.exec(fresh)?.[1] ?? ''}`);
+  } catch (e) {
+    say(`picks: ${PICKS_FILE} could not be written: ${e instanceof Error ? e.message : String(e)}`);
+  }
+  const held = heldAt(file);
+  const again = render(gather(root));
+  for (const line of checkWords(held, again)) say(line);
+  const exit = held === again ? 0 : 1;
+  const on = compare(held ?? '', again).held;
+  const end = exit !== 0
+    ? `${PICKS_FILE} is not what this tree gives: do not commit it; run the command again alone`
+    : before === held
+      ? `${PICKS_FILE} was equal already: nothing to commit`
+      : `${PICKS_FILE} was made anew and is not committed: the commit is the lead's`;
+  say(`picks: landing: ${on.picks} picks, ${on.files} files, check exit ${exit}; ${end}`);
+  return exit;
+}
+
 /**
  * One run of the tool under a root (the repo's, or a folder a test made).
- * @param {{ argv: string[], root?: string, say?: (line: string) => void }} o
+ * @param {{ argv: string[], root?: string, say?: (line: string) => void, write?: (file: string, text: string) => void }} o
+ *   `write` puts the text on the disk (a test hands one that cuts it short)
  * @returns {number} the exit code: 0; 1 where the check is red; 2 for an argument the tool does not know
  */
-export function run({ argv, root = ROOT, say = console.log }) {
+export function run({ argv, root = ROOT, say = console.log, write = writeFileSync }) {
   const asked = modeOf(argv);
   if (asked.fault) { say(asked.fault); return 2; }
-  const fresh = render(gather(root));
   const file = join(root, PICKS_FILE);
+  if (asked.mode === 'land') return land({ root, file, say, write });
+  const fresh = render(gather(root));
   if (asked.mode === 'check') {
     const held = existsSync(file) ? readFileSync(file, 'utf8') : null;
     for (const line of checkWords(held, fresh)) say(line);
     return held === fresh ? 0 : 1;
   }
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, fresh);
+  write(file, fresh);
   say(`picks: ${PICKS_FILE} written, ${/^(\d+ picks in \d+ files)\.$/m.exec(fresh)?.[1] ?? ''}`);
   return 0;
 }
