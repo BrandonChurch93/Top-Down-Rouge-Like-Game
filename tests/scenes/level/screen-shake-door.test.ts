@@ -7,7 +7,8 @@
 // No number of the game is typed: the slider's values are shares of the setting's start, the amounts the
 // plan's, read as the scene reads them.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { settingNumber, settingNumbers } from '../../../src/data/index';
+import { ZOOM_NONE } from '../../../src/sim/contract/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { shakeNumbers } from '../../../src/scenes/level/kinds';
@@ -31,8 +32,9 @@ const SHARES = [0, 1 / 4, 1 / 2, 1];
 type Shake = { x: number; y: number; roll: number; amplitudeL: number };
 
 /** The shake of the picture of the tick the knight is hit in, under a slider (undefined: never told). */
-function shaken(pct: number | null | undefined, reduce = false, resetAfter = false): Shake {
-  const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+function shaken(pct: number | null | undefined, reduce = false, resetAfter = false, zoom: number = ZOOM_NONE): Shake {
+  // The plan's amounts are in L of the window itself: the bed is laid there by name, or at the zoom a test of the view gives.
+  const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]), undefined, zoom);
   const state = dev.state;
   const model = new SceneModel();
   if (pct !== undefined) model.setScreenShake(pct);
@@ -50,7 +52,7 @@ describe('the player\'s Screen shake slider is taken by the scene and scales the
     expect(n.riderHitL * n.share).toBeGreaterThan(0);
     for (const pct of [undefined, null]) expect(shaken(pct).amplitudeL, String(pct)).toBeCloseTo(n.riderHitL * n.share);
     // Told and taken back.
-    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]), undefined, ZOOM_NONE);
     const model = new SceneModel();
     model.setScreenShake(0);
     model.setScreenShake(null);
@@ -109,6 +111,25 @@ describe('the player\'s Screen shake slider is taken by the scene and scales the
       expect(got[1], name).toBeCloseTo(full / 2);
       expect(got[2], name).toBe(0);
       expect(got[3], name).toBeCloseTo(full);
+    }
+  }, TEST_MS);
+
+  it('AT A CLOSER VIEW (every row of the data\'s field_zoom_start_choices under the window itself): the move is the plan\'s amount times the zoom, the same share of the window; the roll is the same angle, the picture rolls no more', () => {
+    const n = shakeNumbers();
+    const whole = shaken(START);
+    const closer = settingNumbers('field_zoom_start_choices').filter((z) => z < ZOOM_NONE);
+    // The test bites: the data holds a closer row, and the window itself shakes.
+    expect(closer.length).toBeGreaterThan(0);
+    expect(whole.amplitudeL).toBeGreaterThan(0);
+    expect(whole.roll).not.toBe(0);
+    for (const zoom of closer) {
+      const s = shaken(START, false, false, zoom);
+      expect(s.amplitudeL, `zoom ${zoom}`).toBeCloseTo(n.riderHitL * n.share * zoom);
+      expect(s.x, `zoom ${zoom}: across`).toBeCloseTo(whole.x * zoom);
+      expect(s.y, `zoom ${zoom}: down`).toBeCloseTo(whole.y * zoom);
+      expect(s.roll, `zoom ${zoom}: the roll`).toBe(whole.roll);
+      // The roll stays inside what the jolt allows of the plan's most angle, at any view.
+      expect(Math.abs(s.roll), `zoom ${zoom}`).toBeLessThanOrEqual((whole.amplitudeL / n.maxL) * n.maxRad + Number.EPSILON);
     }
   }, TEST_MS);
 });

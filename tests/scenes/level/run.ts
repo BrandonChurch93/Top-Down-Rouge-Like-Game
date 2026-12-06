@@ -76,6 +76,16 @@ export function layRow(it: DrawItem, sink: PictureSink): void {
   rowOf(it.kind).parts(it, sink);
 }
 
+/**
+ * The knight turned to a side as the rider's step turns him when he rides level: the side his picture shows
+ * (`rider.facing`) AND State's word of the direction last ridden (`rider.dir`), which is what his forward
+ * weapons and the scene's aim go by (kit/addenda/036, rules 1, 2 and 4; src/scenes/level/aim.ts).
+ */
+export function rideLevel(state: State, side: 1 | -1): void {
+  state.rider.facing = side;
+  state.rider.dir = { x: side, y: 0 };
+}
+
 /** A copy of a list of the model: the model uses its items again at the next call. */
 export function copy(list: readonly DrawItem[]): DrawItem[] {
   return list.map((it) => ({ ...it }));

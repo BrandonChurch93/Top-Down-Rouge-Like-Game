@@ -12,7 +12,7 @@ import { riderFlipS } from '../../../src/scenes/level/bodies';
 import { FLAG, RING_LOOKS, riderFlashS, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, rideLevel } from './run';
 
 // The turn's length in this file is given by the file's own hand, above no time, whatever the data holds (the
 // lead's ruling of Dec 3, 2026, 11:20 PM MT, point 4: "green with the row AND with a flip above 0 given by the
@@ -105,7 +105,7 @@ describe('the rider\'s moments on his item', () => {
     ];
     for (const from of cases) {
       for (const facing of [1, -1] as const) {
-        r.facing = facing;
+        rideLevel(state, facing);
         const it = step(model, state, [hit(state, from())]);
         expect(it.hitAt).toBe(state.clock.tick);
         // Against his facing: the way's sideways part is opposite to the side he looks to, and it has no other part.

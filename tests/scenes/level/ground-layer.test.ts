@@ -9,7 +9,7 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Container } from 'pixi.js';
 import { settingNumber } from '../../../src/data/index';
-import { ticksOf } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, State, WeaponShape } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { GROUND_SHAPE_LOOKS, groundAlphaMax, groundShownAt, isGroundShape, riderRadius } from '../../../src/scenes/level/kinds';
@@ -49,7 +49,8 @@ function laid(state: State, id: number, weapon: string, shape: AnyShape): Weapon
 /** The demo scene with the given shapes of the knight's weapons and no other. */
 function bed(shapes: (state: State, x: number, y: number) => void) {
   const name = PHASE_1_WINDOWS[0];
-  const dev = demoScene(aspectOf(name));
+  // Not about the view: the bed is laid at the window itself, by name.
+  const dev = demoScene(aspectOf(name), undefined, ZOOM_NONE);
   dev.state.shapes = [];
   shapes(dev.state, dev.state.rider.pos.x, dev.state.rider.pos.y);
   const size = windowPx(name);
