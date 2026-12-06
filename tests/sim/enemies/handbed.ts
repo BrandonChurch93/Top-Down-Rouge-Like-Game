@@ -55,8 +55,9 @@ export interface HandBed extends Fixture {
   rider(pos: Vec): void;
 }
 
-export function makeHandBed(hands: readonly Hand[], seed?: number): HandBed {
-  const f = makeFixture(seed === undefined ? {} : { seed });
+/** `view`: the zoom the bed's field starts at (the driver's VIEW_OF_ONE, or a row of its closerViews); the data's setting when not given. */
+export function makeHandBed(hands: readonly Hand[], seed?: number, view?: number): HandBed {
+  const f = makeFixture({ ...(seed === undefined ? {} : { seed }), ...(view === undefined ? {} : { start: { fieldZoomStart: view } }) });
   const { state, ctx, data } = f;
   const dt = 1 / data.stepHz;
   const bed: HandBed = {

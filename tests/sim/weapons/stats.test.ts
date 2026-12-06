@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { makeFixture } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
-import { readPlan } from './helper';
+import { BED_VIEW, readPlan } from './helper';
 
 const script = readPlan('model/check_build.py');
 const output = readPlan('model/check_build_output.txt');
@@ -37,7 +37,7 @@ function printed(pattern: RegExp): { text: string; digits: number } {
 const reads = (got: number, want: { text: string; digits: number }) => expect(got.toFixed(want.digits)).toBe(want.text);
 
 function loadout(upgrades: string[], relics: string[], from: string) {
-  const fx = makeFixture({ modules: { weapons } });
+  const fx = makeFixture({ start: { fieldZoomStart: BED_VIEW }, modules: { weapons } });
   for (const u of upgrades) fx.state.meta.start.permanentRanks[u] = rankIn(from, u);
   fx.state.build.relics = relics.map((r) => ({ item: r, rank: rankIn(from, r), form: 'base' as const, since: fx.state.clock.tick, own: {} }));
   weapons.rebuild(fx.state, fx.ctx);
@@ -71,7 +71,7 @@ describe('the stat order: the separate fixtures of the worked test', () => {
     const want = /speed ([\d.]+)\/([\d.]+)\/([\d.]+)L\/s/.exec(output)!;
     expect(pairs.length).toBe(want.length - 1);
     pairs.forEach((pair, i) => {
-      const fx = makeFixture({ modules: { weapons } });
+      const fx = makeFixture({ start: { fieldZoomStart: BED_VIEW }, modules: { weapons } });
       fx.state.meta.start.permanentRanks['up_mount_speed'] = Number(pair[1]);
       if (Number(pair[2]) > 0) fx.state.build.relics = [{ item: 'relic_gilded_spurs', rank: Number(pair[2]), form: 'base', since: fx.state.clock.tick, own: {} }];
       weapons.rebuild(fx.state, fx.ctx);

@@ -101,6 +101,8 @@ function ride(effect: HazardEffect | undefined | 'bare'): Tick[] {
   }
   const out: Tick[] = [];
   while (state.clock.tick < endAt) {
+    // The bound of this loop: every call is a world tick here, so the ticks to the end are the most calls.
+    if (out.length >= endAt) throw new Error(`The ride did not come to tick ${endAt} in ${endAt} calls`);
     const phase: Hazard['phase'] = state.clock.tick + 1 >= liveAt ? 'live' : 'tell';
     if (h !== undefined) {
       h.phase = phase;

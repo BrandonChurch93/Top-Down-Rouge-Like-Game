@@ -63,6 +63,16 @@
         "layout": "controller_lost/ctrl_lost_over_overlay_ipad",
         "how": "composed"
       }
+    },
+    "icon.guide_arrow.elite": {
+      "high": 112,
+      "as": "marker.chest",
+      "scale": 1.2435897435897436,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "hud/hud_chest_arrow_computer",
+        "how": "composed"
+      }
     }
   },
   "redrawn": {

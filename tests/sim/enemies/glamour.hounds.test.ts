@@ -19,7 +19,7 @@ import { boss } from '../../../src/sim/boss/index';
 import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
 import { COPY, GLAMOUR_CARRIERS, copyOf, copyOffset, formed, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
 import { ruleCap } from '../../../src/sim/enemies/landrule';
-import { makeBed } from './driver';
+import { VIEW_OF_ONE, makeBed } from './driver';
 import type { Bed } from './driver';
 
 /**
@@ -56,7 +56,7 @@ const copies = (bed: Bed, e: Enemy): Hazard[] => bed.state.hazards.filter((h) =>
 
 /** A bed on a land at the first level where the rule's own cap holds (l.523: levels 4 to 10), or at the first level. */
 function bedAt(later = true, land = LAND): Bed {
-  const bed = makeBed();
+  const bed = makeBed(undefined, VIEW_OF_ONE);
   bed.state.meta.level = { ...bed.state.meta.level, land: landNumber(land), level: 1 };
   if (!later) return bed;
   const own = bed.data.number(CAP);

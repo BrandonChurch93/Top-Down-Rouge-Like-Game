@@ -8,7 +8,7 @@ import { eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/eli
 import { restSite, ruleCap, ruleInPlay } from '../../../../src/sim/enemies/landrule';
 import { NEUTRAL_CLASS } from '../../../../src/sim/enemies/reads';
 import { RIDGE, RIDGE_RULE } from '../../../../src/sim/enemies/ridges';
-import { half, makeEliteBed, NEVER, prove, runOut, start } from './bed';
+import { half, makeEliteBed, NEVER, prove, runOut, start, stepWhile } from './bed';
 import type { EliteBed } from './bed';
 
 /** A ridge of the rule's, standing, as ../ridges.ts lays it (its `ended`): a disc at `x` on the bed's line. */
@@ -98,7 +98,7 @@ describe('Obsidian Scarab-Guard: the Sand Ridge (ENEMIES-elites.md l.243, l.254)
         o.each?.();
       };
       if (o.early) {
-        while (bed.bag().card >= 0) bed.step(1, each);
+        stepWhile(bed, () => bed.bag().card >= 0, () => bed.step(1, each), 'his card over');
         for (let i = bed.ctx.ticks(n('ridgeTell_s')); i > 0 && brackets(bed).some((h) => h.phase === 'tell'); i--) bed.step(1, each);
       } else {
         runOut(bed, at, each);

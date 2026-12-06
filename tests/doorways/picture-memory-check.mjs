@@ -538,10 +538,13 @@ try {
       const fresh = async (ride, ask, what) => {
         const one = await context.newPage();
         const errors = [];
+        // The files this very page asks for, as the ledger's rows name them (tests/doorways/land-held.mjs, `asked`).
+        const asked = [];
         one.on('pageerror', (e) => errors.push(String(e.message)));
+        one.on('request', (q) => { try { asked.push(decodeURIComponent(new URL(q.url()).pathname).replace(/^\//, '')); } catch { /* no address of a file */ } });
         try {
           await one.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
-          const got = await within(one.evaluate(ride, ask), what);
+          const got = { ...(await within(one.evaluate(ride, ask), what)), asked };
           return errors.length > 0 ? { ...got, fault: got.fault ?? errors.join(' | ').slice(0, 300) } : got;
         } catch (e) { return { fault: String(e.message ?? e) }; } finally { await one.close(); }
       };
@@ -553,9 +556,13 @@ try {
         let its = null;
         try { its = levelFiles({ land: landWhole, level: counted.level, levels: LEVELS_TABLE, groupOf: sheetGroup }); } catch (e) { say(false, `${name}: ${String(e.message ?? e)}`); }
         if (its !== null) {
-          const [mine, all] = [heldOfFiles(r, its.files, rows), ofLand(r)];
+          // A sheet of the list in the very size of a sheet of the land that is not of the list is told by the
+          // files the page asked for (Dec 6, 2026: la1-15.webp of LA1.10's list and la1-7.webp are both 512x508).
+          const [mine, all] = [heldOfFiles(r, its.files, rows, r.asked), ofLand(r)];
           const told = mine.told === its.files.length && all.told === landWhole.length;
-          say(told && r.level === counted.level && mine.textures === its.files.length && mine.bytes === counted.bytes && all.bytes === counted.bytes, `${name}: the level the ledger counts of ${counted.land}, its heaviest by ${LEVELS} (${counted.level}), holds of its land what the ledger counts and no sheet more (${mine.textures} textures of its ${its.files.length} files, ${mine.bytes} bytes; of the land's ${landWhole.length} files ${all.bytes} bytes held; the ledger counts ${counted.bytes} bytes, ${mb(counted.bytes)} MB of the land's ${mb(counted.whole)} MB; the run names ${r.level} on ${r.screen}${told ? '' : `; the count tells ${all.told} of the land's ${landWhole.length} files`})`);
+          const fetched = new Set(r.asked);
+          const [notAsked, beyond] = [its.files.filter((f) => !fetched.has(f.file)).map((f) => f.file), its.rest.filter((f) => fetched.has(f.file)).map((f) => f.file)];
+          say(told && r.level === counted.level && mine.textures === its.files.length && mine.bytes === counted.bytes && all.bytes === counted.bytes, `${name}: the level the ledger counts of ${counted.land}, its heaviest by ${LEVELS} (${counted.level}), holds of its land what the ledger counts and no sheet more (${mine.textures} textures of its ${its.files.length} files, ${mine.bytes} bytes; of the land's ${landWhole.length} files ${all.bytes} bytes held; the ledger counts ${counted.bytes} bytes, ${mb(counted.bytes)} MB of the land's ${mb(counted.whole)} MB; the run names ${r.level} on ${r.screen}${told ? '' : `; the count tells ${mine.told} of the list's ${its.files.length} files and ${all.told} of the land's ${landWhole.length}`}${notAsked.length > 0 ? `; of its list the page did not ask for ${notAsked.join(', ')}` : ''}${beyond.length > 0 ? `; beyond its list the page asked for ${beyond.join(', ')}` : ''})`);
           say(r.peakBytes <= cardPeak && r.peakBytes < plan.dangerBytes, `${name}: the ride of ${counted.level} holds ${mb(r.liveBytes)} MB in all and ${mb(r.peakBytes)} MB at its peak, no more than the ledger's peak says (${mb(written.peakBytes)} MB, of which ${mb(written.keptBytes)} MB are kept files and no textures)`);
           measures[measures.length - 1].heaviest = { level: counted.level, bytes: counted.bytes, liveBytes: r.liveBytes, peakBytes: r.peakBytes, land: all.bytes, screen: r.screen };
         }

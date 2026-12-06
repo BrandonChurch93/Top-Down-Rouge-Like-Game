@@ -85,6 +85,92 @@
     164
    ],
    "stance": 9.3
+  },
+  "dreadstand-1": {
+   "sheet": "original/t2_dreadstandard.png",
+   "sheetSha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1",
+   "sheetBox": [
+    473,
+    133,
+    676,
+    787
+   ],
+   "factor": 1.33333,
+   "calBodyPx": 384,
+   "calPx": 657,
+   "box": [
+    555,
+    28,
+    271,
+    872
+   ],
+   "stance": 145.0
+  },
+  "dreadstand-2": {
+   "sheet": "original/t2_dreadstandard.png",
+   "sheetSha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1",
+   "sheetBox": [
+    717,
+    133,
+    916,
+    787
+   ],
+   "factor": 1.33333,
+   "calBodyPx": 384,
+   "calPx": 657,
+   "box": [
+    557,
+    28,
+    265,
+    872
+   ],
+   "stance": 143.0
+  },
+  "dreadstand-3": {
+   "sheet": "original/t2_dreadstandard.png",
+   "sheetSha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1",
+   "sheetBox": [
+    950,
+    133,
+    1173,
+    787
+   ],
+   "factor": 1.33333,
+   "calBodyPx": 384,
+   "calPx": 657,
+   "box": [
+    537,
+    28,
+    297,
+    872
+   ],
+   "stance": 163.0
+  },
+  "dreadlie-1": {
+   "sheet": "original/t2_dreadstandard.png",
+   "sheetSha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1",
+   "sheetBox": [
+    1176,
+    667,
+    1646,
+    800
+   ],
+   "factor": 1.33333,
+   "calBodyPx": 384,
+   "calPx": 657,
+   "box": [
+    991,
+    723,
+    627,
+    177
+   ],
+   "stance": -290.7,
+   "canvas": {
+    "width": 1700,
+    "height": 1000,
+    "footX": 700,
+    "footY": 900
+   }
   }
  }
 }

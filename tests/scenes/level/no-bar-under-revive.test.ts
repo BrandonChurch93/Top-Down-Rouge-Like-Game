@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Enemy, Overlay, SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FORMS_WITH_HEALTH } from '../../../src/scenes/level/kinds';
+import { FACING_MARK_LOOK, FORMS_WITH_HEALTH } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf } from './run';
 
@@ -69,7 +69,8 @@ describe('no enemy\'s small bar while the Revive prompt is up', () => {
     // Under an overlay the world stands and the list is laid at the world's own tick, so the list under the
     // prompt is held against the list under a hand, the same state but for the overlay's kind.
     const b = bed(PHASE_1_WINDOWS[0]);
-    const strip = (): string[] => b.model.list(b.state, 0).filter((o) => o.kind !== 'health').map((o) => `${o.kind} ${o.id} ${o.look} ${o.form} ${o.x} ${o.y} ${o.size} ${o.flags}`);
+    // The quiet mark of his facing goes with the bar under his mount, and so under the prompt too (kit/addenda/036, rule 8; tests/scenes/level/aim-way.test.ts): it is no part of this holding.
+    const strip = (): string[] => b.model.list(b.state, 0).filter((o) => o.kind !== 'health' && !(o.kind === 'warning' && o.look === FACING_MARK_LOOK)).map((o) => `${o.kind} ${o.id} ${o.look} ${o.form} ${o.x} ${o.y} ${o.size} ${o.flags}`);
     b.state.run.overlay = { kind: 'hand', inputFrom: b.state.run.gateTick } as unknown as Overlay;
     const underHand = strip();
     expect(bars(b.model, b.state)).toEqual(b.all);

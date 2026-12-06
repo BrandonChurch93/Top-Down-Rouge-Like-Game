@@ -18,11 +18,8 @@ import { TEST_LIMIT_MS } from './ride-limit';
 vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const NAME = 'field_zoom_start_choices';
-/** The made data less its list. */
-const LISTLESS: SimData = {
-  ...MADE,
-  tables: { ...MADE.tables, settings: Object.fromEntries(Object.entries(MADE.tables.settings).filter(([name]) => name !== NAME)) as SimData['tables']['settings'] },
-};
+/** The made data less its list, at both of the data's doors (the settings' table and the reader of a list). */
+const LISTLESS: SimData = withFieldZoom({ lacking: [NAME] }, MADE);
 const made = fieldZoomChoices(MADE);
 
 describe('the values a ride may be offered: the door\'s one fact is held to what the level files ride (addendum 032, rule 7)', () => {
@@ -49,9 +46,10 @@ describe('the values a ride may be offered: the door\'s one fact is held to what
     expect(fieldZoomRidden(MADE).some((row) => row < ZOOM_NONE)).toBe(true);
   });
 
-  it('a data that holds no list gives nothing', () => {
-    expect(fieldZoomChoices(LISTLESS)).toEqual([]);
-    expect(fieldZoomRidden(LISTLESS)).toEqual([]);
+  it('a data that holds no list is refused where the list is read, by the contract\'s reader and so by the door\'s fact: no list stands in for it', () => {
+    expect(NAME in LISTLESS.tables.settings).toBe(false);
+    expect(() => fieldZoomChoices(LISTLESS)).toThrow(NAME);
+    expect(() => fieldZoomRidden(LISTLESS)).toThrow(NAME);
   });
 
   it('a list laid over the data: a row the made list does not hold is not given, a row it holds is, in the laid list\'s order', () => {
