@@ -18,12 +18,22 @@
 // stand whole at the tell's end (the head ends beyond the lane's far end, and the last tooth stands half a
 // step short of it; where a lane's paint ends too near its far end for both, the teeth come up sooner).
 // It reads no clock: the head stands at the tell's share alone, where paint.ts, laneFront lays the fill's.
+// A SOFT EDGE (the fault of the teeth's first sheet: the slanting sides a stair of whole px at 300 percent):
+// on a sink that names its px each of a tooth's two triangles is laid as the blade's leaves are (facing.ts,
+// `leaf`, FACING.tones: the lead's ruling of Dec 6, 2026, 12:32 AM MT for the blade; for the teeth my pick):
+// the same triangle about its own inner middle, its sides one after another across one px about the true
+// side. A tooth still so low that its innermost leaf would be no shape is one `tri` a colour.
 // It never throws.
+import type { WorldSink } from '../../contracts/world';
+import { FACING, leaf, leafFits } from './facing';
 import { TEETH, chevronStep } from './numbers';
 import { laneFrame, type Card, type Lay } from './shapes';
 
 /** How a lane's tell wears its teeth: `stepped`, Reduce Motion: those stand that are whole at the step the tell has reached. */
 export interface TeethAsk { readonly stepped: boolean }
+
+/** Where the teeth are laid with a soft edge: the sink (it names its px), and the two colours as 0xRRGGBB. */
+export interface TeethSoft { readonly sink: WorldSink; readonly dark: number; readonly pale: number }
 
 /** How the word of an item's `mark` asks the teeth, or null where it asks none (a word with a part after it that is not known asks none). */
 export function teethAsk(mark: string | undefined, reduce: boolean): TeethAsk | null {
@@ -45,11 +55,12 @@ function fromLine(x: number, y: number, ux: number, uy: number, len: number): nu
  * strength) and `pale` (the bright colour at full strength). `under`: how far the lane's fill is grown past
  * the card (paint.ts, laneFront: the head's travel is read with it); `inside`: how far from the lane's
  * middle line the paint inside its two edge lines reaches; `surround`: the dark's breadth about a tooth;
- * `behind`: how far behind the head the rear of its line's surround lies.
+ * `behind`: how far behind the head the rear of its line's surround lies; `soft`: where the two triangles
+ * are laid with a soft edge (none: one `tri` each through `dark` and `pale`).
  * False, and nothing laid, where the lane can hold no teeth: no breadth, no whole step, a place that is no
  * number, or a whole tooth with its surround that would not lie inside the two edge lines.
  */
-export function laneTeeth(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale: Lay, under: number, inside: number, surround: number, behind: number, ask: TeethAsk): boolean {
+export function laneTeeth(card: Extract<Card, { kind: 'lane' }>, p: number, dark: Lay, pale: Lay, under: number, inside: number, surround: number, behind: number, ask: TeethAsk, soft: TeethSoft | null = null): boolean {
   const { x, y, x2, y2, r } = card;
   if (!(r > 0) || !Number.isFinite(r) || !Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(x2) || !Number.isFinite(y2)) return false;
   if (!(surround >= 0) || !(behind >= 0) || !Number.isFinite(under) || !Number.isFinite(inside)) return false;
@@ -106,8 +117,15 @@ export function laneTeeth(card: Extract<Card, { kind: 'lane' }>, p: number, dark
     const mx = x + ux * at;
     const foot = y + uy * at + whole / 2;
     const tall = high * scale;
-    dark('tri', mx, foot + surround - tall / 2, tall, high * base * scale, UP);
-    pale('tri', mx, foot - high / 2, high, high * base, UP);
+    const px = soft ? soft.sink.pixelL : undefined;
+    // The pale one is the smaller: where its innermost leaf is a shape, the dark one's is.
+    if (soft && leafFits(high, high * base, FACING.tones, px)) {
+      leaf(soft.sink, mx, foot + surround - tall / 2, UP, tall, high * base * scale, soft.dark, 1, FACING.tones, px);
+      leaf(soft.sink, mx, foot - high / 2, UP, high, high * base, soft.pale, 1, FACING.tones, px);
+    } else {
+      dark('tri', mx, foot + surround - tall / 2, tall, high * base * scale, UP);
+      pale('tri', mx, foot - high / 2, high, high * base, UP);
+    }
   }
   return true;
 }
