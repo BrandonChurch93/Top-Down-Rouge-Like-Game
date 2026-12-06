@@ -69,7 +69,14 @@ function bogGates(code: string, heading: string): LordCard {
       const dir = causewayAxes(c)[0]!;
       c.own.mem['gap'] = dir;
       // "Show the complete path between radii 5.5 L and 2.0 L."
-      lay(c, this, gapped(c.fight.ring!, inner, outer, dir, gap), strikeAt, of);
+      const h = lay(c, this, gapped(c.fight.ring!, inner, outer, dir, gap), strikeAt, of);
+      // The path is PRINTED, whole, from this tick to the wall's last live tick (l.28 "Marks never track after
+      // lock"; l.31 "Marks that outlast the wind-up remain as an active outline until the last damaging
+      // frame"; the lead's ruling of Dec 6, 2026, 10:16 AM MT): the strike rewrites the hazard's own shape into
+      // the travelling wall, and a hazard with no printed footprint is drawn from the shape that hurts, so the
+      // told path left the ground the tick the wall rose (LORD 59, MEASURED). The word is the contract's of a
+      // fan whose front travels inside it (T53, DANGER_MARK_KINDS): the path is a sector, the wedge left out.
+      h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
       return of;
     },
     strike(c, t, of) {
