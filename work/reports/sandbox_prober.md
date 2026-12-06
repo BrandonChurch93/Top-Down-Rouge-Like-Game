@@ -2,6 +2,52 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 9:51 AM MT: T52, THE HEAVY RIDE'S ROW WRITTEN ON THE JOINED HEAD (the lead's order of 8:56 AM), and my own list on that head
+
+THIS COMMIT is one child of the capture builder's 5acd51850df8567647224eaded7e64407a3242e2 (branch
+agent/capture-t52-join, tree eb232b581ff44ecef8220c943ed8e43103143db0: the judged rides made anew), itself one commit
+over the joined head trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06, whose tree I read back as
+810cb2678973854ca7ef8126934790d49d2be636, the lead's word. Joined by fast-forward, no rebase. It moves
+pipeline/PICTURE-MEMORY.page.json (the row's file, written by the ride: four figures), pipeline/PICTURE-MEMORY.tsv
+(the ledger made again from it by `node src/app/doorways/picture-memory.mjs`: its two "played" lines and three
+"forecast" lines, no row of a picture) and this report. Nothing else; no hand's edit; no file of another.
+
+THE --write RIDE, MEASURED: `npm run build` (exit 0, 9:26:37 to 9:27:06 AM) then
+`node tests/doorways/picture-memory-check.mjs --write` on 5acd5185, alone, niced, 9:27:06 to 9:49:55 AM (22 min 49
+s), exit 0, last line "picture-memory: PASS": 110 PASS, 0 FAIL. The level-change clauses are ridden on the judged
+rides made anew (by Retry the peak 182.0 MB); a lord's Victory by Retry and by Continue: 250.8 MB at most in a
+picture, under the tripwire. Whole output /tmp/pm-t52.log on my machine.
+
+THE ROW, MEASURED, bytes held beside the land at the highest count of the heavy moments (T51's row before it):
+wide 106,206,240 (109,918,640), on end_run_confirm; iPad 112,706,596 (116,418,996), on chest/chest_lands; upright
+phone 117,478,420 (121,190,820), on leave_prompt; sideways phone 114,562,068 (118,274,468), on end_run_confirm.
+Each window 3,712,400 B less than on T51: the base's fall in the ledger (75.4 to 71.7 MB), by the sheets made anew.
+The most held in all on the ridden level LA1.1: wide 177.3, iPad 183.8, upright 188.5, sideways 185.6 MB.
+
+THE LEDGER after it, MEASURED by `--check`, exit 0: PASS; 326 pictures; PEAK 291.4 MB of 300 (the base 71.7, kept
+19.7, over 22.2, asked 36.3, the page 2.2, LA1.10 139.3), 5.6 MB under the lead's working line 297.0; PLAYED iPad
+112.7 MB beside its land, with LA1.10 252.0 MB of the tripwire 290 (T51: 259.8). The forecast line of LA1 reads
+267.2 to 269.1 MB of 290. The peak is one figure, of the heaviest window's menus (the iPad's); by window, the
+played figure beside LA1.10 (the row's bytes and the ledger's 139.3 MB, a sum of mine, STATED: the tripwire judges
+the iPad's alone): wide 245.5, iPad 252.0, upright 256.8, sideways 253.9 MB of 290.
+
+MY OWN LIST ON THE JOINED HEAD 797e7172 before the capture builder's sha came, MEASURED, each alone:
+- quick list 8:56:36 to 8:56:59 AM: 33 files, 218 passed, 3 expected fail, 0 failed, 0 skipped; tsc exit 0; build
+  exit 0 (dist 3785 files, 145,953,573 B); the ledger `--check` PASS at 291.4 of 300 with T51's row (255.7 of 290).
+- lost-context check 8:58:00 to 8:58:56 AM: exit 0, 21 PASS, 0 FAIL.
+- stand-in check 8:59:39 to 9:02:00 AM: exit 0, 54 PASS, 0 FAIL.
+- hand-paint check 8:58:56 to 8:59:38 AM: exit 1, 6 PASS, 3 FAIL, the three lines OWED to the new Level Up and
+  no other (pictures worked out in script 2 to 4 of 0; textures made 38 to 44 of 20; texts written 186 to 218 of
+  100). THE JOIN RISK I NAMED DID NOT SHOW: no window read "Ride started no run."; every window reached its hand
+  (steps 471, 539, 474, 473). The stored row tests/doorways/hand-paint.row.json is of Dec 5's tree 2ced2aef and
+  is stale by the data set (it holds steps 603, 674, 473, 603 and one texture more a window); NOT rewritten: the
+  lead's ruling is that --write waits for the new Level Up.
+
+NOT RUN on this sha, by name: the whole npm test, the whole page check, the draw-cost check (owed on the landed
+main, since packs moved), the played check WITHOUT --write. Tests that read the stored rides or the riders' table:
+not in my list, not run. Free disk 4.0 GB of 25 (the touch rides' frames of row 2 deleted from my machine; the
+stills of F1 to F17 kept).
+
 ## Dec 6, 2026, 8:11 AM MT: T52 CUT: the draw cost on the landed main of T51 (the owed row), where the 65,536 B sit, and a ride that pauses itself on T50's build too
 
 THIS COMMIT is one child of main fe55e8f662cc799016622cd89effe24964f967b4 (T51 as landed, tree
