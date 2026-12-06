@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 6:52 PM MT, Dec 5: T50, THE WHOLE RUN AND THE HAND-IN AS ONE SHA (the lead's order of 5:23 PM MT).
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHAT THE HAND-IN HOLDS over the main c2535c667522c30a533a7c697ab913909764f26d (main read again at 6:51 PM MT: not moved; no merge was needed), since my last whole run (c4ed69c2): eb299c5d (the falling block's shadow under every body from the tell, the block whole from the fall's first tick: `src/world/floors/raised.ts`, `look.ts`, the test); f35dc3a3 (the ring's banners fall with their stakes: `src/world/floors/ring-wall.ts`, `look.ts`, the test); the dev tools of the sheets 40 to 41 (`tests/world/floors/dev/`: `fight().ended`, `--before`, `--leave`); the sheets 40, 41 and 41's added pages with their scripts.
+- THE WHOLE RUN, ALONE (nothing beside it on my machine; MEASURED on the tree 81d8d55664908fa8b836e14be0ec6376c37f5fd9, 5:44 PM to 6:51 PM MT): `npm run art` 0; `nice -n 15 npm test`: 1,374 files passed, 0 failed; 22,378 tests passed, 0 failed, 101 skipped, 6 expected fail, 15 todo; 3,798 s; `nice -n 15 npm run build` 0 (dist/ 3,720 files, 0 outside addresses that could be loaded); then `nice -n 10 npx tsc --noEmit -p .` 0. `public/assets/la1` restored by `git checkout`. Free space after it: 4.2 GB.
+- THE SCENE'S SIDE: the painter of the foot's shadow draws from the scene's item (form `foot`, state `falling`), which is on agent/scene-t50, not on main: on this sha alone the game lays no shadow through the tell (the tests hold the painter; the sheets 40 and 42 are made on a join).
+- NO FRAME ADDED to a pack: the land's room does not move; no count was asked of the sheets builder.
+- TAKES: none. PICKS: 11 (as the block below).
+- NOT DONE: sheet 42 (next: its stills are made, its script is written and not yet run); O1671 (the scene's rev is not on main); the forty-first sheet's Runner made again on the main that holds the scene's fade at `ringFell`; the Gargoyle lifted (his picture); the iPad and the sideways phone.
+
 ## 5:43 PM MT, Dec 5: T50, THE FORTY-FIRST SHEET'S ADDED PAGES 3 AND 4: the ring's banners fall with their stakes (the cure of that sheet's fault 3, by code, no take).
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
