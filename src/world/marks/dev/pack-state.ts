@@ -18,6 +18,8 @@ import type { EntryHow } from './entry-hand';
 import { layRoar } from './gust-lay';
 import { laneCardOf, layLane } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
+import { laySweep, sweepCardOf } from './sweep-lay';
+import type { SweepWhich } from './sweep-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -87,7 +89,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -180,7 +182,25 @@ export interface Asked {
    * painter as the game hands it today (way B's band); else with the word of the chevrons.
    */
   lane?: LaneWhich;
+  /**
+   * Of the lay `sweep` alone (dev/sweep-lay.ts: one of Castellan Vane's two swept cones, V1 or V5, with
+   * nothing else of danger and no lord: the apex up the fan's aim from the rider, who stands inside it;
+   * `marks` 'tell' at the `share` of its tell run, or 'live': its strike with `spent` of the strike's time
+   * run, the fan the rules hold live then). `edge`, read by the page and not the state (dev/sweep-hand.ts):
+   * the look of the swept edge the page hands the cone in its tell, `bare` or `filled`; left out, the lever's.
+   * With `word` false the cone is handed as the game hands it today (the crescent).
+   */
+  sweep?: SweepWhich;
+  edge?: 'bare' | 'filled';
 }
+
+/**
+ * The lay `sweep`, the page's own and no number of the game: the fan's aim in a wide and in an upright
+ * window, in turns from 3 o'clock clockwise on the screen; how far down the aim from the apex the rider
+ * stands and where the window looks, each a share of the fan's reach; how far beside the aim the rider
+ * stands, a share of the reach too.
+ */
+const SWEEP_LAY = { aimWide: 0.06, aimTall: 0.2, rider: 0.62, look: 0.5, aside: 0.18 } as const;
 
 /**
  * The lay `lane`, the page's own and no number of the game: the way of the lane's length in a wide and in an
@@ -414,6 +434,20 @@ export function packState(asked: Asked, aspect: number): PackState {
     }
     // The lane's middle, its first end, the rider's place, then every body on it: the sheet reads the picture there.
     return { state, tick, at: [mid, from, rider, ...bodies] };
+  } else if (asked.lay === 'sweep') {
+    const card = sweepCardOf(asked.sweep ?? 'V1');
+    const aim = (v.w >= v.h ? SWEEP_LAY.aimWide : SWEEP_LAY.aimTall) * Math.PI * 2;
+    const u = { x: Math.cos(aim), y: Math.sin(aim) };
+    // The rider stays where the fixture put him, and the fan is laid over him: its apex up the aim from him.
+    const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
+    const apex = { x: rider.x - u.x * card.reach * SWEEP_LAY.rider + u.y * card.reach * SWEEP_LAY.aside, y: rider.y - u.y * card.reach * SWEEP_LAY.rider - u.x * card.reach * SWEEP_LAY.aside };
+    state.view.x = apex.x + u.x * card.reach * SWEEP_LAY.look;
+    state.view.y = apex.y + u.y * card.reach * SWEEP_LAY.look;
+    if (asked.marks !== 'none') laySweep(state, card, { at: apex, aim, tick, live: asked.marks === 'live', share: asked.share ?? 0, spent: asked.spent ?? 0 });
+    // The apex, the rider's place, then the far end of the fan's middle line and of its two sides (the side
+    // the blade enters at first): the sheet reads the picture there.
+    const end = (a: number): { x: number; y: number } => ({ x: apex.x + Math.cos(a) * card.reach, y: apex.y + Math.sin(a) * card.reach });
+    return { state, tick, at: [apex, rider, end(aim), end(aim - card.turn * card.full / 2), end(aim + card.turn * card.full / 2)] };
   } else if (asked.lay === 'trail') {
     const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
     // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.
