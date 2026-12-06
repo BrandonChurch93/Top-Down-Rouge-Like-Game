@@ -235,19 +235,24 @@ describe('(3) to (5) the lever on: the top of the ring is held at the foot', () 
       }));
     }
 
-    it(`${w.name} ${w.kind}: he at the floor's foot stands on the line where the thumb zone begins, the top of the outer ring under the foot by what the line asks and no more, the whole outer ring's foot in the window`, () => on(() => {
-      const f = fight(w);
-      toFoot(f);
-      expect(f.state.rider.pos.y).toBeCloseTo(f.state.boss!.ring!.y + RING_R - BODY, 9);
-      expect(share(f)).toBeCloseTo(LINE, 9);
-      // What lies under the foot: his reach across the floor, the outer ring above its middle and the foot,
-      // less the line's depth in the window. With no give-way he would stand that much inside the zone.
-      const foot = hudFoot(f.state) * f.state.view.zoom;
-      const under = RING_R - BODY + RING_R + BAND + foot - LINE * f.state.view.h;
-      expect(under).toBeGreaterThan(0);
-      expect(hidden(f)).toBeCloseTo(under, 9);
-      expect(bottom(f.state.view)).toBeGreaterThan(ringFoot(f));
-    }));
+    for (const [r, ring] of [[RING_R, 'the standard ring'], [LORD_R, 'a lord\'s ring']] as const) {
+      it(`${w.name} ${w.kind}, ${ring}: he at the floor's foot stands on the line where the thumb zone begins, the top of the outer ring under the foot by what the line asks and no more, the whole outer ring's foot in the window`, () => on(() => {
+        const f = fight(w, r);
+        toFoot(f);
+        expect(f.state.rider.pos.y).toBeCloseTo(f.state.boss!.ring!.y + r - BODY, 9);
+        expect(share(f)).toBeCloseTo(LINE, 9);
+        // What lies under the foot: his reach across the floor, the outer ring above its middle and the foot,
+        // less the line's depth in the window. With no give-way he would stand that much inside the zone.
+        const foot = hudFoot(f.state) * f.state.view.zoom;
+        const under = r - BODY + r + BAND + foot - LINE * f.state.view.h;
+        expect(under).toBeGreaterThan(0);
+        expect(hidden(f)).toBeCloseTo(under, 9);
+        expect(bottom(f.state.view)).toBeGreaterThan(ringFoot(f));
+        // THE MEASURE (printed; the lead's question of Dec 6, 2026, 4:46 PM MT, the stop in a lord's ring):
+        // the give-way bears where he stands lower than this above the floor's foot, and nowhere else.
+        if (r !== RING_R) console.log(`RING TOP ${w.name} ${w.kind}, ${ring} (${r.toFixed(1)} L): at the floor's foot the top of the outer ring lies ${hidden(f).toFixed(3)} L under the foot (the standard ring: ${(under - (r - RING_R) * TWO).toFixed(3)} L); the stop holds it on the foot wherever he stands more than that above the floor's foot, of ${((r - BODY) * TWO).toFixed(3)} L of floor`);
+      }));
+    }
 
     it(`${w.name} ${w.kind}: he as low in the floor as the line lets the stop hold, the top of the outer ring lies on the foot`, () => on(() => {
       const f = fight(w);
