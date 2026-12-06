@@ -2183,13 +2183,13 @@
     "card.frame.evolved": {
       "file": "kit/card.frame.evolved.webp",
       "size": [
-        1297,
+        410,
         382
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1297,
+        "w": 410,
         "h": 382
       },
       "kind": "frame",
@@ -2204,7 +2204,7 @@
       "floor_inset_pt": 4.4,
       "inner_shadow_pt": 9.9,
       "run": [
-        951,
+        64,
         36
       ],
       "status": "fault",
@@ -2233,6 +2233,7 @@
           "layout": "evolution/evolution_m3_upright_phone",
           "how": "composed"
         },
+        "short": 64,
         "before": {
           "slice": {
             "left": 273,
@@ -2251,7 +2252,7 @@
             56
           ]
         },
-        "says": "made of 2046 x 602 px at 1297 x 382: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 2046 x 602 px at 410 x 382: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/card.frame.evolved.frame_t5.webp",
       "asked_by": [
