@@ -365,24 +365,49 @@ describe('Shatter Shards on the real loop: the first fifth of LA5.1 ridden (l.57
 describe('Sand Ridges on the real loop: a crest stops the knight\'s arrow (l.564; O547)', () => {
   /** The first third of the level: the ride's length is the test's, no rule's. */
   const PART = 3;
-  let kept: Ride | null = null;
-  const run = (): Ride => (kept ??= ride('LA4.1' as LevelId, PART, RIDGE, RIDGE_RULE, 'LandRule.SandRidgesCap', new Behind(SEED), { starter: longbow.id }));
+  /**
+   * The seeds this block rides, in this order, until an arrow has ended on a crest: the file's own and the two
+   * after it (a seed is no number of the game). Whether an arrow meets a crest in a third of a level is the
+   * ride's luck: where the ridges rise, the camera's edge and the bodies' places with them, are the draw's
+   * and the view's. The lead's ruling of Dec 5, 2026, 8:06 PM MT: "the test must not hang on one seeds luck:
+   * it counts over the seeds you named or lays its rider so that a crest is met". PICK (the ruling leaves
+   * the two open; no line of the plan): the count over seeds, the rider as he was, so that the ride at the
+   * view of 1 is the one it was (its first seed stops arrows there, and no second is ridden). STATED, a
+   * probe of Dec 5, 2026, with `field_zoom_start` laid at 0.75 over the data: the first seed 0 arrows on a
+   * crest of 5,097 stretches, the second 4, the third 0. What must hold on every tick is asked of every ride
+   * ridden. To undo: one seed in this list.
+   */
+  const SEEDS: readonly number[] = [SEED, SEED + 1, SEED + 2];
+  let kept: Ride[] | null = null;
+  const runs = (): Ride[] => {
+    if (kept) return kept;
+    kept = [];
+    for (const seed of SEEDS) {
+      const r = ride('LA4.1' as LevelId, PART, RIDGE, RIDGE_RULE, 'LandRule.SandRidgesCap', new Behind(seed), { seed, starter: longbow.id });
+      kept.push(r);
+      const stood = [...r.lives.values()].filter((l) => l.stood).length;
+      console.log(line(seed, r, stood));
+      if (r.shots.stopped > 0) break;
+    }
+    return kept;
+  };
+  const line = (seed: number, r: Ride, stood: number): string => (
+    `SAND RIDGES AND THE ARROWS, LA4.1 on the real loop (seed ${seed}, the first ${r.seconds} s, the Longbow, the rider behind the ridges): ridges that stood ${stood}; ticks a crest stood ${r.crestTicks} (the rule's ${r.ruleCrestTicks}, an elite's ${r.eliteCrestTicks}, nobody's ${r.orphans}); arrows' stretches ${r.shots.flights}, ended on a crest's face ${r.shots.stopped} (the first on tick ${r.shots.firstStop}), stood in a crest as it rose ${r.shots.caught}, ended inside one ${r.shots.inside}, passed through one ${r.shots.through}, flew on after a stop ${r.shots.wentOn}`
+  );
 
   it('with the Longbow from the start and a rider who stands behind the ridges, arrows end on a crest\'s near face', () => {
-    const r = run();
-    const stood = [...r.lives.values()].filter((l) => l.stood).length;
-    console.log(`SAND RIDGES AND THE ARROWS, LA4.1 on the real loop (seed ${SEED}, the first ${r.seconds} s, the Longbow, the rider behind the ridges): ridges that stood ${stood}; ticks a crest stood ${r.crestTicks} (the rule's ${r.ruleCrestTicks}, an elite's ${r.eliteCrestTicks}, nobody's ${r.orphans}); arrows' stretches ${r.shots.flights}, ended on a crest's face ${r.shots.stopped} (the first on tick ${r.shots.firstStop}), stood in a crest as it rose ${r.shots.caught}, ended inside one ${r.shots.inside}, passed through one ${r.shots.through}, flew on after a stop ${r.shots.wentOn}`);
-    expect(stood).toBeGreaterThan(0);
-    expect(r.shots.stopped).toBeGreaterThan(0);
-  }, RIDE_MS);
+    const all = runs();
+    for (const r of all) expect([...r.lives.values()].filter((l) => l.stood).length).toBeGreaterThan(0);
+    expect(all.reduce((sum, r) => sum + r.shots.stopped, 0)).toBeGreaterThan(0);
+  }, RIDE_MS * SEEDS.length);
 
   it('"no bounce or penetration": no arrow ends inside a crest it flew into, none passes through one, none flies on after its stop', () => {
-    expect([run().shots.inside, run().shots.through, run().shots.wentOn]).toEqual([0, 0, 0]);
-  }, RIDE_MS);
+    for (const r of runs()) expect([r.shots.inside, r.shots.through, r.shots.wentOn]).toEqual([0, 0, 0]);
+  }, RIDE_MS * SEEDS.length);
 
   it('the rule holds under this rider as under the other: the watch, the crests\' marks, the caps, nobody inside a crest', () => {
-    expect(broken(run())).toEqual([]);
-  }, RIDE_MS);
+    for (const r of runs()) expect(broken(r)).toEqual([]);
+  }, RIDE_MS * SEEDS.length);
 });
 
 describe('Shatter Shards on the real loop: a shard hits a knight who stands in its line (l.575; O547)', () => {

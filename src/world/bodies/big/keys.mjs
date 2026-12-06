@@ -7,6 +7,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { wholePart } from './whole-part.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 const OUT = 'src/world/bodies/big/keys.json';
@@ -27,7 +28,7 @@ export function read(root = ROOT) {
   for (const name of PARTS) {
     const file = join(root, 'assets-src', name, 'part.json');
     if (!existsSync(file)) continue;
-    const part = JSON.parse(readFileSync(file, 'utf8'));
+    const part = wholePart(name, root);   // with the frames of a further picture, which stand beside part.json (whole-part.mjs)
     if (part.looks.length !== 1) throw new Error(`keys: ${name} holds ${part.looks.length} looks; one is read`);
     const look = part.looks[0];
     const names = new Set(part.frames.map((f) => f.name));

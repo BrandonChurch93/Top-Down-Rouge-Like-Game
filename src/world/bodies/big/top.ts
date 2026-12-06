@@ -185,11 +185,22 @@ export function keyTopL(part: PartName, key: string): number | undefined {
  * The highest any key of a part stands with BOTH of the plan's limits whole, in L above its ground point: the
  * top of a body whose painter shows a key outside its own clip (./badger.ts: the entry's grin in a recovery, a
  * rest key in another), so that the motion `keyMotion` gives a key by its clip's name is not what the key is
- * drawn with. Never under `partTopL`.
+ * drawn with. Never under `partTopL` of the same keys. `keep`, where given, says which keys count: a part that
+ * holds the keys of a stronger form beside the plain form's gives the plain form's top by it (./index.ts).
  */
-export function partWholeTopL(part: PartName): number {
+export function partWholeTopL(part: PartName, keep: (key: string) => boolean = () => true): number {
   let top = 0;
-  for (const corners of Object.values(partReach(part).keys)) top = Math.max(top, topOf(corners, [{ up: 1, lean: 1 }]));
+  for (const [key, corners] of Object.entries(partReach(part).keys)) if (keep(key)) top = Math.max(top, topOf(corners, [{ up: 1, lean: 1 }]));
+  return top;
+}
+
+/**
+ * The highest the kept keys of a part are painted, with no motion of the code, in L above its ground point: the
+ * top of a thing the code neither stretches nor leans (./standard.ts). Over every key it is the part's `topL`.
+ */
+export function partPaintedTopL(part: PartName, keep: (key: string) => boolean = () => true): number {
+  let top = 0;
+  for (const [key, corners] of Object.entries(partReach(part).keys)) if (keep(key)) for (const corner of corners) top = Math.max(top, corner[0]!);
   return top;
 }
 

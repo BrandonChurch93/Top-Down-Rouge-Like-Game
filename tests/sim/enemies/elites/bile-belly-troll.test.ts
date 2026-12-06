@@ -6,7 +6,7 @@ import { addHazard, isDangerMarkKind, neutralMarkStrays } from '../../../../src/
 import type { Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { restSite } from '../../../../src/sim/enemies/landrule';
-import { half, makeEliteBed, NEVER, prove, runOut, start } from './bed';
+import { half, loopBound, makeEliteBed, NEVER, prove, runOut, start, stepWhile } from './bed';
 import type { EliteBed } from './bed';
 
 describe('Bile-Belly Troll (ENEMIES-elites.md l.164)', () => {
@@ -208,7 +208,7 @@ describe('Bile-Belly Troll: the Troll Bile Pools (ENEMIES-elites.md l.177)', () 
     const at = start(bed, heading);
     bed.bag().cds = bed.bag().cds.map(() => NEVER);
     void at;
-    while (pools(bed).length === 0) bed.step();
+    stepWhile(bed, () => pools(bed).length === 0, () => bed.step(), 'a pool of his laid');
     const pool = pools(bed)[0]!;
     const liveAt = pool.liveAt;
     bed.e.stunUntil = bed.state.clock.tick + bed.ctx.ticks(n('poolTell_s'));
@@ -227,7 +227,7 @@ describe('Bile-Belly Troll: the Troll Bile Pools (ENEMIES-elites.md l.177)', () 
     const bed = bedAt(level);
     const at = start(bed, heading);
     bed.bag().cds = bed.bag().cds.map(() => NEVER);
-    while (pools(bed).length === 0) bed.step();
+    stepWhile(bed, () => pools(bed).length === 0, () => bed.step(), 'a pool of his laid');
     const first = pools(bed).map((h) => h.id);
     const end = Math.max(...pools(bed).map((h) => h.endAt));
     const begin = end + after - bed.ctx.ticks(n('tell_s')) - bed.ctx.ticks(n('strike_s'));
@@ -293,11 +293,11 @@ describe('Bile-Belly Troll: the Troll Bile Pools (ENEMIES-elites.md l.177)', () 
     const bed = bedAt(early());
     const at = start(bed, heading);
     bed.bag().cds = bed.bag().cds.map(() => NEVER);
-    while (pools(bed).length === 0) bed.step();
+    stepWhile(bed, () => pools(bed).length === 0, () => bed.step(), 'a pool of his laid');
     const first = pools(bed)[0]!;
     // The next cast as soon as the first is over, from where he stands, on along the lane: its stop is a
     // lane's length past the first pool.
-    while (bed.bag().card >= 0) bed.step();
+    stepWhile(bed, () => bed.bag().card >= 0, () => bed.step(), 'his card over');
     const from = bed.e.pos.x;
     bed.rider(from + half(n('rangeFrom_L') + n('range_L')), 0);
     bed.bag().cds[at] = 0;
@@ -306,7 +306,9 @@ describe('Bile-Belly Troll: the Troll Bile Pools (ENEMIES-elites.md l.177)', () 
     bed.bag().cds = bed.bag().cds.map(() => NEVER);
     let most = 0;
     let stillLive = false;
+    const turn = loopBound(bed, 'his second Stampede over');
     while (bed.bag().st === 'tell' || bed.bag().st === 'strike') {
+      turn();
       bed.step();
       most = Math.max(most, pools(bed).length);
     }

@@ -11,7 +11,7 @@ import { SNAG, SNAG_CARRIERS, SNAG_RULE, carriesSnags, leaveSnag, ruleCap, ruleI
 import { warningBudget } from '../../../src/sim/enemies/plan';
 import { num } from '../../../src/sim/enemies/reads';
 import { slowShare } from '../../../src/sim/rider/words';
-import { makeBed } from './driver';
+import { VIEW_OF_ONE, makeBed } from './driver';
 import type { Bed } from './driver';
 
 const CARD = 'Briar Snags, LA2 Swarmer, Skirmisher and Splitter';
@@ -421,7 +421,9 @@ describe('Briar Snags: the cap, the site and the land\'s place (the shared place
   });
 
   it('no snag over the mark of an attack in its tell, nor where the field gives no free floor', () => {
-    const bed = makeBed();
+    // The view of 1 by name: the elite stands a typed way down the field, in sight at that view alone, and
+    // a body out of sight begins no tell (the gate's own test at the closer views: closer-view.test.ts).
+    const bed = makeBed(undefined, VIEW_OF_ONE);
     const e = idle(bed);
     const elite = thrall(bed, 'elite', 8);
     const card = bodyDef(bed.data, elite.body, elite.form).cards[0]!;
