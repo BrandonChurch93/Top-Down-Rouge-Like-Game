@@ -19,6 +19,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { COMMITTED, lay } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { lineMeasure } from '../../src/ui/own-words';
 import edges from '../../src/ui/part-edges.json';
@@ -104,8 +105,14 @@ beforeAll(async () => {
         const ink = wordInk(word.text, word.sizePx, word.weight);
         if (measure === null || ink === null) { offAcross.push(`${told}: no measure of the word`); return; }
         groups += 1;
-        const lefts = [word.rect.x + ink.left, ...members.map((p) => p.rect.x + litEnds(partOf(p))[0] * p.rect.width)];
-        const rights = [word.rect.x + measure(word.text, word.sizePx) - ink.right, ...members.map((p) => p.rect.x + p.rect.width - litEnds(partOf(p))[1] * p.rect.width)];
+        // A piece's paint AS THE REGISTER LAYS ITS PICTURE in its box (the lead's ruling (C) of Dec 6, 2026, 10:35 AM MT on the sixth reader's sixteenth table: the
+        // mouse plates on the computer stood 2.0 px right, room from inner rim to inner rim; the mouse is a tall picture in a square box and does not fill it across).
+        const drawnOf = (p: Thing): { x: number; width: number } => {
+          const drawn = p.kind !== 'text' && p.piece !== undefined ? lay(COMMITTED, p.piece, p.rect) : null;
+          return drawn !== null && drawn.kind === 'whole' ? { x: drawn.x, width: drawn.width } : p.rect;
+        };
+        const lefts = [word.rect.x + ink.left, ...members.map((p) => drawnOf(p).x + litEnds(partOf(p))[0] * drawnOf(p).width)];
+        const rights = [word.rect.x + measure(word.text, word.sizePx) - ink.right, ...members.map((p) => drawnOf(p).x + drawnOf(p).width - litEnds(partOf(p))[1] * drawnOf(p).width)];
         const off = (Math.min(...lefts) + Math.max(...rights)) / HALF - midX(frame.rect);
         if (Math.abs(off) > WHOLE_PX) offAcross.push(`${told}: the group's ink stands ${Math.abs(off).toFixed(1)} px ${off < 0 ? 'left' : 'right'} of the frame's middle`);
       });
