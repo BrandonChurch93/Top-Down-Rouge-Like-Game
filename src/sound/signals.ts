@@ -57,16 +57,12 @@ const STATUS_TICK: HitKind = 'status';
 
 /**
  * Whether a hit the rules tell is a tick of a status: "a status sound only when the status takes hold; no
- * sound for a tick of damage" (game-plan/SOUND.md l.166).
- * PICK (game-plan/SOUND.md l.166; src/sim/contract/events.ts, enemyHit, which carries no word of the hit's
- * kind, so a tick of a Bleed or a Burn is told as a blow is): the event is read for the request's own word,
- * `kind` (EnemyHit.kind of modules.ts), and is a tick when that says 'status'. No sender sets it today, so the
- * line reads nothing and no cue moves until the contract carries it (the ask is the lead's, the sound's mail
- * of Dec 5, 2026, 9:00 PM MT). To undo: this function returns false. Should the contract name it otherwise,
- * the name changes here and nowhere else.
+ * sound for a tick of damage" (game-plan/SOUND.md l.166). The contract's `enemyHit` carries the hit's kind
+ * where it is a tick (src/sim/contract/events.ts, enemyHit, `kind?: 'status'`), and its three senders (the
+ * enemies', the boss's, the lords') say it; tests/sound/ticks.ts rides each. A hit that says nothing is a blow.
  */
 export function isTick(event: SimEvent): boolean {
-  return event.type === 'enemyHit' && (event as { kind?: unknown }).kind === STATUS_TICK;
+  return event.type === 'enemyHit' && event.kind === STATUS_TICK;
 }
 
 /** A weapon the knight carries for the first time: its loop starts. */

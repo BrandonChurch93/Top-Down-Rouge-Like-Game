@@ -4,6 +4,7 @@
   "size": {
     "px": 468,
     "L": 1.05,
+    "closer": "field_zoom_start",
     "pick": "game-plan/BALANCE-feel.md l.238: Heavy, drawn length 1.05 L (a `Size: 1.4x` regular uses the Heavy row, l.244), and no setting holds it; 468 px is EN2-2's LENGTH on the approved sheet, rear heel to the helmet's point in its lunge (its paint is 468x416: longer than tall), to which cut-keys.py scales every key by ONE factor (the lead's ruling of Dec 4, 2026, 9:21 AM MT). Standing in his walk he is 479 to 487 px tall at that scale: 3 to 4 percent over the plan's length. tests/world/bodies/big/regular.test.ts reads the plan's table in src/data and fails if this number parts from it."
   },
   "anchor": [

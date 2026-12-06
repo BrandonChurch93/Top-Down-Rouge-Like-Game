@@ -48,30 +48,30 @@
     },
     "section.strip": {
       "file": "kit/section.strip.iron.webp",
-      "sha256": "88f150898d11d26433c76b752bbad91849f2b95ca9f68d3c1ad8b54873e76a5e",
+      "sha256": "39cf6be3157451552524ebe91ed22f3421937dd204a799b6121fee78a07dcd16",
       "size": [
-        1523,
-        159
+        1896,
+        198
       ],
       "face": [
-        78,
-        18,
-        78,
-        19
+        97,
+        22,
+        97,
+        24
       ]
     },
     "section.strip.iron": {
       "file": "kit/section.strip.iron.webp",
-      "sha256": "88f150898d11d26433c76b752bbad91849f2b95ca9f68d3c1ad8b54873e76a5e",
+      "sha256": "39cf6be3157451552524ebe91ed22f3421937dd204a799b6121fee78a07dcd16",
       "size": [
-        1523,
-        159
+        1896,
+        198
       ],
       "face": [
-        78,
-        18,
-        78,
-        19
+        97,
+        22,
+        97,
+        24
       ]
     },
     "section.strip.gold": {

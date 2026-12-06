@@ -8,7 +8,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { BoxShape, DangerMarkKind, Hazard, Shape } from '../../../../src/sim/contract/index';
 import { enter, kit, lordFixture, rideRound, tick, toPhase } from './helpers';
-import { takeWords } from './plan-lords';
+import { planCard, takeWords } from './plan-lords';
 
 /**
  * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
@@ -34,7 +34,14 @@ const LANES: readonly (readonly [number, string])[] = [
 ];
 /** The plan's word for a lane's family in a Tell, and the contract's word for it (types.ts, DANGER_MARK_KINDS). */
 const WORDS: Record<string, DangerMarkKind> = { 'Charge lane': 'lane', Stampede: 'stampede', Bolt: 'boltLine', Fissure: 'fissure' };
-const familyOf = (heading: string): DangerMarkKind => WORDS[takeWords(heading, 'Tell', `(${Object.keys(WORDS).join('|')})`)[0]!]!;
+/**
+ * T52 (the lead's row of Dec 6, 2026, 5:23 AM MT; types.ts, DANGER_MARK_KINDS): a lane in whose Tell the plan
+ * names teeth says 'teeth' in place of its own word. Of these lanes the plan names them in the Pike Wall's
+ * alone (l.86), which a test below holds.
+ */
+const TEETH: DangerMarkKind = 'teeth';
+const namesTeeth = (heading: string): boolean => /\bteeth\b/.test(planCard(heading)['Tell']!.text);
+const familyOf = (heading: string): DangerMarkKind => namesTeeth(heading) ? TEETH : WORDS[takeWords(heading, 'Tell', `(${Object.keys(WORDS).join('|')})`)[0]!]!;
 const nameOf = (heading: string): string => heading.slice(heading.indexOf('. ') + 2, heading.indexOf(','));
 
 /** The rides: how far from the lord the rider circles, in parts of the ring, and his turn a tick, in parts of a turn. */
@@ -60,6 +67,12 @@ function inBox(c: Capsule, b: BoxShape): { back: number; front: number; side: nu
     half,
   };
 }
+
+describe('the lanes in whose Tell the plan names teeth', () => {
+  it('of the lanes of lands 1 to 4: the Pike Wall alone', () => {
+    expect(LANES.filter(([, heading]) => namesTeeth(heading)).map(([, heading]) => nameOf(heading))).toEqual(['Pike Wall']);
+  });
+});
 
 describe('a lord\'s lane carries its card\'s rectangle in its mark, and what is told or hurts lies inside it (BUILD-36)', () => {
   for (const land of [1, 2, 3, 4]) {
