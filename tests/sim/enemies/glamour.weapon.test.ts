@@ -639,6 +639,99 @@ async function ride(weapon: DataId | null): Promise<Ride> {
   return { out: h === undefined ? null : ((h.own['out'] as string | undefined) ?? null), showed: h !== undefined, touched };
 }
 
+/** The weapon of the map's row O1506: it hits by the way its ball went in the tick and shows the ball where it is. */
+const FLAIL = 'spiked_flail';
+
+interface Strip {
+  /** What ended the copy, or null. */
+  out: string | null;
+  /** Whether the copy stood after the tick on which the ball reached each end of the way (it touched neither end). */
+  stoodAtEnds: boolean;
+  /** The ball's reach and the copy's, together. */
+  reach: number;
+  /** How far the copy's middle lay from the ball's middle at each end of the way, and from the way itself. */
+  fromFirst: number;
+  fromLast: number;
+  fromWay: number;
+  /** Whether the ball kept one id over the way and the weapons called it a hit at both ends. */
+  oneBall: boolean;
+}
+
+/**
+ * The real loop with the Spiked Flail carried: a hound stands (held, as the bed's `brace` holds it) with its
+ * copy whole; the knight is set down, with no ride between, where the ball's next way but one will pass the
+ * copy in the thin strip between its two places: nearer the way than the ball's reach and the copy's
+ * together, farther than that from both ends. The list is emptied at the setting down, as if the weapons
+ * had written none, so that the rule holds no place of the ball from before it. Every place is read from
+ * the weapons' own list; the turn of the ball in a tick is measured from two ticks of it.
+ */
+async function strip(): Promise<Strip> {
+  const real = buildModules();
+  const modules: Modules = { ...real, director: stubModules().director, enemies: { ...real.enemies, damage: () => ({ dealt: 0, killed: false }) } };
+  const sim = createSim({ ...firstRideStart(data), level: laterLevel(), firstRun: false }, SEED, 'computer', modules);
+  const { state, ctx } = sim;
+  state.build.weapons = [{ item: FLAIL, rank: FIRST_RANK, form: 'base', since: state.clock.tick, own: {} }];
+  modules.weapons.rebuild(state, ctx);
+  const body = bodyId(data, LAND, HOUND);
+  const far = (bodyDef(data, body, 'regular').cards[0]?.rangeL ?? 0) + state.view.w / 6;
+  const e = modules.enemies.spawn(state, ctx, { body, form: 'regular', pos: { x: state.rider.pos.x + far, y: state.rider.pos.y }, hpMult: 1, hp: null, slot: NO_SLOT });
+  const limit = ctx.ticks(data.number('arrival_grace_s')) * 8;
+  const go = (): void => {
+    state.rider.hp = state.rider.maxHp;
+    sim.step();
+  };
+  let h: Hazard | undefined;
+  for (let i = 0; i < limit && !(h && formed(state, h)); i++) {
+    go();
+    h = copyOf(state, e);
+  }
+  if (!h || h.shape.kind !== 'circle') throw new Error('no whole copy');
+  e.stunUntil = Number.MAX_SAFE_INTEGER;
+  const ballOf = (): WeaponShape & { shape: Extract<AnyShape, { kind: 'circle' }> } => {
+    const sh = state.shapes.find((s) => s.weapon === FLAIL && s.shape.kind === 'circle');
+    if (!sh) throw new Error('no ball in the list');
+    return sh as WeaponShape & { shape: Extract<AnyShape, { kind: 'circle' }> };
+  };
+  go();
+  const first = ballOf();
+  const a = Math.atan2(first.shape.y - state.rider.pos.y, first.shape.x - state.rider.pos.x);
+  go();
+  const second = ballOf();
+  const b = Math.atan2(second.shape.y - state.rider.pos.y, second.shape.x - state.rider.pos.x);
+  const turn = Math.atan2(Math.sin(b - a), Math.cos(b - a));
+  const chain = gap(second.shape, state.rider.pos);
+  const c = at(h);
+  const reach = second.shape.r + radius(h);
+  const chord = 2 * chain * Math.abs(Math.sin(turn / 2));
+  const inner = Math.sqrt(reach * reach - (chord * chord) / 4);
+  // The way meant: from the ball's place after one more tick to its place after two. Its middle bearing
+  // from the knight, and the knight's place that lays the copy in the strip beyond the way's middle.
+  const mid = b + turn + turn / 2;
+  const off = (reach + inner) / 2 + chain * Math.cos(turn / 2);
+  const q = { x: c.x - Math.cos(mid) * off, y: c.y - Math.sin(mid) * off };
+  state.rider.pos = { ...q };
+  state.rider.prev = { ...q };
+  state.shapes = [];
+  go();
+  const from = ballOf();
+  const fromAt = { x: from.shape.x, y: from.shape.y };
+  const hitFrom = hitbox(state, ctx, from);
+  go();
+  const stoodAfterFirst = h.own['out'] === undefined;
+  const to = ballOf();
+  const toAt = { x: to.shape.x, y: to.shape.y };
+  const hitTo = hitbox(state, ctx, to);
+  const dx = toAt.x - fromAt.x;
+  const dy = toAt.y - fromAt.y;
+  const t = Math.min(Math.max(((c.x - fromAt.x) * dx + (c.y - fromAt.y) * dy) / (dx * dx + dy * dy), 0), 1);
+  const fromWay = gap(c, { x: fromAt.x + dx * t, y: fromAt.y + dy * t });
+  go();
+  return {
+    out: (h.own['out'] as string | undefined) ?? null, stoodAtEnds: stoodAfterFirst && gap(at(h), c) === 0, reach,
+    fromFirst: gap(c, fromAt), fromLast: gap(c, toAt), fromWay, oneBall: from.id === to.id && hitFrom && hitTo,
+  };
+}
+
 describe('Fae Glamour, a weapon\'s touch: in the real loop', () => {
   it('a knight who carries no weapon pops no copy standing still (the measure\'s ground)', async () => {
     const r = await ride(null);
@@ -656,5 +749,15 @@ describe('Fae Glamour, a weapon\'s touch: in the real loop', () => {
       expect(r.touched, id).toBe(true);
     }
     expect(popped.length).toBeGreaterThan(0);
+  });
+
+  it('the Spiked Flail\'s ball passes a standing copy in the strip between its two places of one tick: the copy lies nearer the way than the two reaches and farther from both ends, and it pops (the map\'s row O1506; l.597, "a swept rider weapon hitbox")', async () => {
+    const s = await strip();
+    expect(s.oneBall).toBe(true);
+    expect(s.fromFirst).toBeGreaterThan(s.reach);
+    expect(s.fromLast).toBeGreaterThan(s.reach);
+    expect(s.fromWay).toBeLessThan(s.reach);
+    expect(s.stoodAtEnds).toBe(true);
+    expect(s.out).toBe('pop');
   });
 });
