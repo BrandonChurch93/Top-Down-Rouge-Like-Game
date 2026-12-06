@@ -4,6 +4,31 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 47b (THE TEETH'S SIDES SOFT: the blade's cure on the teeth; the two sheets and the two films made anew; nothing wired) (Dec 6, 2026, 5:21 AM MT)
+
+The first fault I named on the teeth's sheet (MARKS 47: the slanting sides stepped at 300 percent), cured red first.
+Branch `agent/world-marks-vane`, head f5cfcf6eb9a644ee515e4e90b41ea246ecca6205 before this report's commit.
+- RED 423ac366b: tests/world/marks/teeth-soft.test.ts, 36 failed of 40. GREEN c7e7dbb264b2f063284fc98124712380641264d2.
+- WHAT IS BUILT: on a sink that names its px each of a tooth's two triangles (the dark, the pale over it) is laid
+  through the blade's own `leaf` (facing.ts, now exported, with `leafFits`): FACING.tones (4) leaves about the
+  tooth's inner middle, their sides one after another across one px about the true side, strengths in even shares.
+  A tooth still so low as it comes up that its innermost leaf would be no shape, and every tooth on a sink that
+  names no px: one `tri` a colour, as before. paint.ts hands the sink and the two colours.
+- PICK (the lead's ruling of 12:32 AM MT Dec 6 was for the blade: "RULED: your pick, 4 tones"; for the teeth it is
+  my pick, not ruled): the same cure, the same number of tones (one number of the look, FACING.tones).
+- COST (STATED, counted from the code, no test of the cost): a whole tooth is 8 of the seam's `tri` and not 2; V3's
+  two rows at the tell's end on the computer: 14 teeth, 112 `tri` and not 28.
+- MEASURED on c7e7dbb26 alone, niced, 5:13 to 5:15 AM MT: tsc 0; the marks' list 64 files, 1,808 passed, 0 failed,
+  0 skipped. NOT RUN: the whole npm test (ruled), npm run build, the gate, any ride.
+- THE SHEETS, the same two names, made anew on c7e7dbb26 (f5cfcf6eb): 2,405,156 B and 2,763,264 B. MEASURED by the
+  script: 25 pairs of cells differ on each (the least 1,216 of 240,903 px on the computer, 1,755 of 207,913 px on
+  the phone). The sheet's tool now counts the teeth whole in a cell apart from those the cell's edge cuts (on the
+  phone the left row's first tooth has a corner in the cell).
+- THE FILMS made anew on the same tree (not committed): 811,766 B and 880,413 B, 141 pictures at 60 a second.
+- A FRESH EYE WOULD STILL FAULT: every fault of MARKS 47 but the stepped sides; at 300 percent the sides read clean
+  on both windows (looked at: the four closes of each sheet).
+- Disk 1.2 GB free at 5:21 AM MT. Takes 0 made, 0 kept.
+
 ## MARKS 47 (A LANE'S TEETH, Castellan Vane's V3 Pike Wall: by code, HAND-SET on a dev lay, a sheet first; nothing wired) (Dec 6, 2026, 5:09 AM MT)
 
 The lead's word of 4:36 AM MT: "V3's teeth green is the right next row", under his rule of 3:56 AM Dec 5 (red first
