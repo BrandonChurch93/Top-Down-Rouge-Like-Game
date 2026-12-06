@@ -8,7 +8,7 @@ import { LOOSE_DRUM_KEY, drumShape, looseDrum, looseDrumOwn } from '../../../src
 import type { Drum } from '../../../src/sim/boss/breaker-la8';
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { solidGap } from '../../../src/sim/contract/index';
-import type { Barrier, LevelId, Vec } from '../../../src/sim/contract/index';
+import type { Barrier, BarrierWhat, LevelId, Vec } from '../../../src/sim/contract/index';
 import { NEAR, body, bossBody, bossFixture, enter, events, hazard, hit, momentOf, moments, own, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -41,6 +41,9 @@ function titan(strong = false, land = LAND): BossFixture {
 function d(f: BossFixture) {
   return looseDrumOwn(f.state.boss!);
 }
+
+/** T49: the drum's word of the contract's closed list (types.ts, BARRIER_WHATS); tsc holds the name. */
+const DRUM: BarrierWhat = 'drum';
 
 function barriers(f: BossFixture): Barrier[] {
   return f.state.field.barriers ?? [];
@@ -209,6 +212,8 @@ describe('Loose Drum: the drum each Overhead Smash leaves (l.56)', () => {
     expect(barriers(f)).toHaveLength(1);
     const b = barriers(f)[0]!;
     expect(b.id).toBe(dr.solid);
+    // T49: the maker says what it raises (the contract's BARRIER_WHATS), and the field copies the word.
+    expect(b.what).toBe(DRUM);
     expect(b.owner).toBe('boss');
     expect(b.ownerId).toBe(bossBody(f).id);
     expect(b.passUntilClear).toBe(true);

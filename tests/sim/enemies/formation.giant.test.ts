@@ -7,7 +7,7 @@
 // 'boss', form 'giant', an empty bag), the rule's `aim` asked as the door asks it, and a tell of the boss's
 // own laid by the test. Every number is read from the data.
 import { describe, expect, it, vi } from 'vitest';
-import { addEnemy, addHazard, solidCircle } from '../../../src/sim/contract/index';
+import { addEnemy, addHazard, shapeBox, solidCircle } from '../../../src/sim/contract/index';
 import type { DataId, Enemy, Hazard, Vec } from '../../../src/sim/contract/index';
 import { proseNumber } from '../../../src/data/index';
 import { hostOf } from '../../../src/sim/enemies/index';
@@ -86,6 +86,18 @@ function tell(bed: Bed, e: Enemy): Hazard {
     ownerId: e.id, owner: 'boss', attack: 'Giant Ram', card: RAM, class: 'Heavy', phase: 'tell',
     shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.radius }, liveAt: never, endAt: never, once: true, raw: 0, own: {}, tellAt: bed.state.clock.tick,
   });
+}
+
+/**
+ * A Giant Ram as the boss lays it (src/sim/boss/index.ts, layLunge): the tell's hazard with its printed lane,
+ * a box from the feet down `dir` (Hazard.mark, kind 'lane'). The lane's length and width are the bed's own
+ * (the far end of the Ram's range, the body's radius): the rule reads which way the lane runs and no more.
+ */
+function ram(bed: Bed, e: Enemy, dir: Vec): Hazard {
+  const h = tell(bed, e);
+  const run = reach().hi;
+  h.mark = { kind: 'lane', shape: shapeBox(e.pos.x, e.pos.y, e.pos.x + dir.x * run, e.pos.y + dir.y * run, e.radius), from: bed.state.clock.tick };
+  return h;
 }
 
 /** One tick of the rule's own, as the module calls it once a tick before any body thinks (LandRule.tick). */
@@ -275,14 +287,16 @@ describe('Geometric Formation on the giants of LA8: the giant\'s Ram in the rule
     }
   });
 
-  it('a card told on a later tick than the axis was given is no pattern left open: its hazard gone, it counts for nothing', () => {
+  it('a card told on a later tick than the axis was given is not the Ram of that axis: the start was refused, the axis is closed, and the later card counts for nothing (l.605, "each announced or travelling axis Bolt or Ram")', () => {
     const bed = bedOn();
     const e = giant(bed, LANCER, onRow());
     aim(bed, e);
     ruleTick(bed);
     const h = tell(bed, e);
+    expect(inPattern(bed.state, e)).toBe(false);
     ruleTick(bed);
-    expect(inPattern(bed.state, e)).toBe(true);
+    expect(inPattern(bed.state, e)).toBe(false);
+    expect(formationInPlay(bed.state)).toBe(0);
     h.phase = 'spent';
     expect(inPattern(bed.state, e)).toBe(false);
   });
@@ -404,5 +418,134 @@ describe('Geometric Formation on the giants of LA8: the Giant Marble Acolyte', (
     }
     expect(bed.state.hazards.filter((h) => h.own['hand'] === BRACKET)).toHaveLength(0);
     expect(Object.keys(e.ai)).toEqual([]);
+  });
+});
+
+// THE PLAIN RAM IN THE TURNED ONE'S PLACE (the map's row O1509). The boss asks the rule where its Ram is aimed
+// and checks the answer for its run and its way out; where the turned aim fails, it tells the PLAIN Ram on
+// the same tick (src/sim/boss/index.ts, ruledAim; ENEMIES-behaviours.md l.609, "a denied formation may fall
+// back to the fully warned plain parent move"). The rule had noted its axis as given. What is held: a Ram
+// that does not run down the rule's axis is no place of the rule's count and no lane of it (l.605, "each
+// announced or travelling axis Bolt or Ram"), read from the lane the boss printed (Hazard.mark).
+describe('Geometric Formation on the giants of LA8: the plain Ram told in the turned one\'s place', () => {
+  it('a Ram told down the rule\'s axis, its printed lane along it, is a place of the count from its tell', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    const axis = aim(bed, e)!;
+    expect(axis).toEqual({ x: -1, y: 0 });
+    const h = ram(bed, e, axis);
+    expect(inPattern(bed.state, e)).toBe(true);
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(true);
+    h.phase = 'spent';
+    expect(inPattern(bed.state, e)).toBe(true);
+    expect(formationInPlay(bed.state)).toBe(1);
+  });
+
+  it('a printed lane off the axis by no more than the rounding of the boss\'s own turn of it is on the axis (the boss takes the bearing through an angle: ruledAim)', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    const axis = aim(bed, e)!;
+    const angle = Math.atan2(axis.y, axis.x);
+    const turned = { x: Math.cos(angle), y: Math.sin(angle) };
+    expect(turned).not.toEqual(axis);
+    const h = ram(bed, e, turned);
+    expect(inPattern(bed.state, e)).toBe(true);
+    ruleTick(bed);
+    h.phase = 'spent';
+    expect(inPattern(bed.state, e)).toBe(true);
+  });
+
+  it('the plain Ram told on the tick the axis was given counts for nothing on that tick', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    const plain = plainOf(bed, e);
+    expect(aim(bed, e, RAM, plain)).not.toBe(plain);
+    ram(bed, e, plain);
+    expect(inPattern(bed.state, e)).toBe(false);
+    expect(formationInPlay(bed.state)).toBe(0);
+  });
+
+  it('nor on the ticks after, while its hazard stands and once it is spent', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    const plain = plainOf(bed, e);
+    aim(bed, e, RAM, plain);
+    const h = ram(bed, e, plain);
+    for (let i = 0; i < 3; i++) {
+      ruleTick(bed);
+      expect(inPattern(bed.state, e)).toBe(false);
+      expect(formationInPlay(bed.state)).toBe(0);
+    }
+    h.phase = 'spent';
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(false);
+    expect(formationInPlay(bed.state)).toBe(0);
+  });
+
+  it('a second giant\'s Ram across the axis that was given and not run takes its own axis: no lane of the rule lies there (l.605, "No second crossing direction")', () => {
+    const bed = bedOn();
+    expect(ruleCap(bed.state, bed.ctx, CAP)).toBeGreaterThan(1);
+    const at = onRow();
+    const first = giant(bed, LANCER, at);
+    const plain = plainOf(bed, first);
+    aim(bed, first, RAM, plain);
+    ram(bed, first, plain);
+    ruleTick(bed);
+    const e = giant(bed, LANCER, { x: at.y, y: at.x });
+    expect(aim(bed, e)).toEqual({ x: 0, y: -1 });
+  });
+
+  it('with the cap at one place, the plain Ram of one giant leaves the place to the next (l.523)', () => {
+    const bed = bedOn(false);
+    const cap = ruleCap(bed.state, bed.ctx, CAP);
+    const at = onRow();
+    for (let i = 0; i < cap; i++) {
+      const o = giant(bed, LANCER, { x: at.x, y: at.y / (i + 2) });
+      const plain = plainOf(bed, o);
+      aim(bed, o, RAM, plain);
+      ram(bed, o, plain);
+    }
+    ruleTick(bed);
+    const e = giant(bed, LANCER, at);
+    expect(aim(bed, e)).toEqual({ x: -1, y: 0 });
+  });
+});
+
+// THE AXIS IS CLOSED AT THE END (MEASURED in the real loop, formation.giant.loop.test.ts: after the boss said
+// the end of a ruled Ram, the giant's next card of its own, told later, stood in the rule's count for as long
+// as its hazards stood: the note kept the tick of the axis, and any later card of the giant's read as its Ram).
+describe('Geometric Formation on the giants of LA8: a later card of the giant\'s own is no Ram of the axis', () => {
+  it('once the boss says the end, a card the giant tells later counts for nothing and bars no lane', () => {
+    const bed = bedOn();
+    expect(ruleCap(bed.state, bed.ctx, CAP)).toBeGreaterThan(1);
+    const at = onRow();
+    const e = giant(bed, LANCER, at);
+    const h = ram(bed, e, aim(bed, e)!);
+    ruleTick(bed);
+    h.phase = 'spent';
+    formation.ended!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e, endOf(e));
+    ruleTick(bed);
+    tell(bed, e);
+    expect(inPattern(bed.state, e)).toBe(false);
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(false);
+    expect(formationInPlay(bed.state)).toBe(0);
+    const o = giant(bed, LANCER, { x: at.y, y: at.x });
+    expect(aim(bed, o)).toEqual({ x: 0, y: -1 });
+  });
+
+  it('an end said while the Ram\'s hazard stood: once that hazard is spent and the rule has looked, a later card counts for nothing', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    const h = ram(bed, e, aim(bed, e)!);
+    ruleTick(bed);
+    formation.ended!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e, endOf(e));
+    expect(inPattern(bed.state, e)).toBe(true);
+    h.phase = 'spent';
+    ruleTick(bed);
+    tell(bed, e);
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(false);
   });
 });

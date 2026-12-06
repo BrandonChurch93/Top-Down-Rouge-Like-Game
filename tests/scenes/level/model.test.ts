@@ -699,7 +699,8 @@ describe('the model of a level\'s scene', () => {
     expect(n.slamMaxL).toBeLessThanOrEqual(n.maxL);
     const decay = ticksOf(settingNumber('camera_shake_decay_s'));
 
-    const dev = demoScene(aspectOf('wide'));
+    // The plan's amounts are in L of the window itself: the bed is laid there, by name. What a closer view does to them: screen-shake-door.test.ts.
+    const dev = demoScene(aspectOf('wide'), undefined, ZOOM_NONE);
     const state = dev.state;
     const weapon = state.meta.start.loadout.starter;
     const body = state.enemies.find((e) => e.form === 'regular')!;
@@ -784,7 +785,8 @@ describe('the model of a level\'s scene', () => {
     expect(pickupSize()).toBe(settingNumber('pickup_collect_radius_L'));
     expect(riderRadius()).toBe(settingNumber('rider_body_radius_L'));
     expect(gemTiers()).toBe(settingNumbers('gem_tier_breaks').length + 1);
-    const dev = demoScene(aspectOf('ipad'));
+    // The window itself, by name: the view's sides are the window's.
+    const dev = demoScene(aspectOf('ipad'), undefined, ZOOM_NONE);
     expect({ w: dev.state.view.w, h: dev.state.view.h }).toEqual(viewOf(aspectOf('ipad')));
     const model = new SceneModel();
     const list = copy(model.list(dev.state, 1));

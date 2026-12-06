@@ -19,7 +19,7 @@ import { weapons } from '../../../src/sim/weapons/index';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
-import { checkRows, liftMarks, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, forward, liftMarks, rowSetting, run, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: none
@@ -79,8 +79,8 @@ describe('the Storm Falcons\' Strongest reads bodies (BALANCE-weapons.md l.73, l
   it.each(THINGS)('%s with less health left than an ordinary foe in reach is not chosen before it: the dives go at the foe', (kind) => {
     const fx = weaponFixture(ID, r.rank, r.form);
     fight(fx);
-    const ordinary = still(fx, (fx.state.rider.facing * orbit) / 2, 0);
-    const thing = thingAt(fx, kind, -fx.state.rider.facing * (reach / 2), 0);
+    const ordinary = still(fx, (forward(fx).x * orbit) / 2, 0);
+    const thing = thingAt(fx, kind, -forward(fx).x * (reach / 2), 0);
     thing.hp = ordinary.hp / 2;
     run(fx, fx.ctx.ticks(period(r)) * rounds);
     expect(of(fx, ordinary).length).toBe(rounds);
@@ -89,8 +89,8 @@ describe('the Storm Falcons\' Strongest reads bodies (BALANCE-weapons.md l.73, l
 
   it('a part of the fight\'s one bar is its boss: chosen before an ordinary foe with more health left', () => {
     const fx = weaponFixture(ID, r.rank, r.form);
-    const ordinary = still(fx, (fx.state.rider.facing * orbit) / 2, 0);
-    const twin = twinAt(fx, -fx.state.rider.facing * (reach / 2), 0);
+    const ordinary = still(fx, (forward(fx).x * orbit) / 2, 0);
+    const twin = twinAt(fx, -forward(fx).x * (reach / 2), 0);
     twin.hp = ordinary.hp / 2;
     run(fx, fx.ctx.ticks(period(r)) * rounds);
     expect(of(fx, twin).length).toBe(rounds);
@@ -106,9 +106,9 @@ describe('the Storm Falcons\' Strongest reads bodies (BALANCE-weapons.md l.73, l
     it.each(THINGS)(`${row.label}: %s takes at most w_falcons_max_per_target falcons a round when another foe is in reach, as an ordinary foe does (l.769)`, (kind) => {
       const fx = weaponFixture(ID, row.rank, row.form);
       fight(fx);
-      const thing = thingAt(fx, kind, (fx.state.rider.facing * orbit) / 2, 0);
+      const thing = thingAt(fx, kind, (forward(fx).x * orbit) / 2, 0);
       // The other stands as near on the knight's other side, past the strike and the lightning of the first.
-      const other = still(fx, (-fx.state.rider.facing * orbit) / 2, 0);
+      const other = still(fx, (-forward(fx).x * orbit) / 2, 0);
       other.hp = thing.hp / 2;
       run(fx, fx.ctx.ticks(period(row)) * rounds, liftMarks);
       const dives = (e: Enemy) => of(fx, e).filter((h) => h.amount === damage(row)).length;
@@ -118,8 +118,8 @@ describe('the Storm Falcons\' Strongest reads bodies (BALANCE-weapons.md l.73, l
 
     it(`${row.label}: a part of the fight's one bar takes every falcon of a round, as its boss does`, () => {
       const fx = weaponFixture(ID, row.rank, row.form);
-      const twin = twinAt(fx, (fx.state.rider.facing * orbit) / 2, 0);
-      const other = still(fx, (-fx.state.rider.facing * orbit) / 2, 0);
+      const twin = twinAt(fx, (forward(fx).x * orbit) / 2, 0);
+      const other = still(fx, (-forward(fx).x * orbit) / 2, 0);
       run(fx, fx.ctx.ticks(period(row)) * rounds, liftMarks);
       expect(of(fx, twin).filter((h) => h.amount === damage(row)).length).toBe(rounds * count(row));
       expect(of(fx, other).length).toBe(0);
@@ -181,7 +181,7 @@ describe('the Longbow\'s extra damage on elites, giants, bosses and lords (BALAN
   /** The first arrow's hit on one body alone in reach, made by `make`. */
   function first(make: (fx: WeaponFixture, dx: number) => Enemy): number {
     const fx = weaponFixture(ID, r.rank, r.form);
-    const e = make(fx, (fx.state.rider.facing * reach) / 2);
+    const e = make(fx, (forward(fx).x * reach) / 2);
     run(fx, fx.ctx.ticks(rowSetting('w_longbow_cooldown_s', r)));
     return of(fx, e)[0]!.amount;
   }

@@ -10,14 +10,19 @@
  * has its size; only the told sizes are counted, every texture held in one (a second copy is counted, not
  * capped), each at its file's bytes. `told` beside `files` says whether the count sees the whole group: a
  * caller that needs the whole group judges `told === files`.
+ * `asked` (optional) are the names of the files that very page asked for, as the ledger's rows name them: a
+ * picture the page never asked for is no texture of it, so its size hides no file of `files`. Without the
+ * list every other row's size hides, as before. (Dec 6, 2026, the trial of T50: a sheet of LA1.10's list and a
+ * sheet of its land that is not of the list are of one size since the packs were made anew.)
  * A count without its sizes, a row without its bytes and a file that is no row are a throw: what was not
  * counted is not what is not held.
  */
-export function heldOfFiles(snap, files, rows) {
+export function heldOfFiles(snap, files, rows, asked = null) {
   if (snap?.held === null || typeof snap?.held !== 'object') throw new Error('The page\'s count holds no sizes of the textures held (`held`).');
   const names = new Set(rows.map((r) => r.file));
   const mine = new Set(files.map((r) => r.file));
-  const others = new Set(rows.filter((r) => !mine.has(r.file)).map((r) => r.size));
+  const fetched = asked === null ? null : new Set(asked);
+  const others = new Set(rows.filter((r) => !mine.has(r.file) && (fetched === null || fetched.has(r.file))).map((r) => r.size));
   const own = new Map();
   let told = 0;
   for (const r of files) {

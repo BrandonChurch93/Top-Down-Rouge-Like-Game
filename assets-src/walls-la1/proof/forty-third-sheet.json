@@ -1,0 +1,313 @@
+{
+ "made": "python3 assets-src/walls-la1/proof43.py",
+ "tree": "5935b3c2600f5dc9b22811b2f83ca6572b655d5f",
+ "main": "c2535c667522c30a533a7c697ab913909764f26d",
+ "mine": "1f75382ddcaaf351ae28938c7de3139e23578bd6",
+ "scene": "1de7166e8fcb1c1603d4fdb831abdd19fcc1dcb7",
+ "windows": {
+  "wide": {
+   "level": "LA1.6",
+   "the_fight": "Fox Plunder-Rider fight",
+   "stills": 24,
+   "the_ring_as_the_rules_held_it": {
+    "x": 0,
+    "y": 0,
+    "r": 9
+   },
+   "the_fight_ended_at_tick": 14858,
+   "how_it_ended_by_the_rules_own_list": "got away",
+   "the_bands_fade_ticks": 48,
+   "the_wall_standing": {
+    "px_that_differ_from_the_bare_still": 76292,
+    "px_per_L": 64,
+    "the_mean_of_the_px_greatest_difference_of_255": 60.0,
+    "from_the_rings_line_L": [
+     0.09,
+     1.52
+    ]
+   },
+   "after_the_fights_end": {
+    "+0": {
+     "px_that_differ_from_the_bare_still": 73097,
+     "px_per_L": 64,
+     "the_mean_of_the_px_greatest_difference_of_255": 62.3,
+     "from_the_rings_line_L": [
+      0.08,
+      1.61
+     ]
+    },
+    "+6": {
+     "px_that_differ_from_the_bare_still": 68796,
+     "px_per_L": 64.163,
+     "the_mean_of_the_px_greatest_difference_of_255": 57.8,
+     "from_the_rings_line_L": [
+      0.02,
+      1.61
+     ]
+    },
+    "+12": {
+     "px_that_differ_from_the_bare_still": 60742,
+     "px_per_L": 64.628,
+     "the_mean_of_the_px_greatest_difference_of_255": 51.4,
+     "from_the_rings_line_L": [
+      0.01,
+      1.61
+     ]
+    },
+    "+18": {
+     "px_that_differ_from_the_bare_still": 49638,
+     "px_per_L": 65.359,
+     "the_mean_of_the_px_greatest_difference_of_255": 46.4,
+     "from_the_rings_line_L": [
+      0.01,
+      1.61
+     ]
+    },
+    "+24": {
+     "px_that_differ_from_the_bare_still": 48742,
+     "px_per_L": 66.327,
+     "the_mean_of_the_px_greatest_difference_of_255": 43.7,
+     "from_the_rings_line_L": [
+      0.01,
+      1.6
+     ]
+    },
+    "+30": {
+     "px_that_differ_from_the_bare_still": 49346,
+     "px_per_L": 67.5,
+     "the_mean_of_the_px_greatest_difference_of_255": 34.4,
+     "from_the_rings_line_L": [
+      0.02,
+      1.61
+     ]
+    },
+    "+36": {
+     "px_that_differ_from_the_bare_still": 50287,
+     "px_per_L": 68.847,
+     "the_mean_of_the_px_greatest_difference_of_255": 24.1,
+     "from_the_rings_line_L": [
+      0.01,
+      1.61
+     ]
+    },
+    "+42": {
+     "px_that_differ_from_the_bare_still": 50745,
+     "px_per_L": 70.331,
+     "the_mean_of_the_px_greatest_difference_of_255": 12.2,
+     "from_the_rings_line_L": [
+      0.02,
+      1.6
+     ]
+    },
+    "+48": {
+     "px_that_differ_from_the_bare_still": 0,
+     "px_per_L": 71.909
+    },
+    "+49": {
+     "px_that_differ_from_the_bare_still": 0,
+     "px_per_L": 72.178
+    },
+    "+78": {
+     "px_that_differ_from_the_bare_still": 0,
+     "px_per_L": 79.04
+    }
+   },
+   "one_tick_before_the_end": {
+    "px_that_differ_from_the_bare_still": 73764,
+    "px_per_L": 64,
+    "the_mean_of_the_px_greatest_difference_of_255": 62.8,
+    "from_the_rings_line_L": [
+     0.08,
+     1.61
+    ]
+   },
+   "was_on_the_forty_first_sheet": {
+    "tree": "f7d806798122829fd01394581e26c3257c6f1617",
+    "the_fight_ended_at_tick": 14858,
+    "one_tick_before_the_end_px": 73764,
+    "after_the_fights_end_px": {
+     "+0": 0,
+     "+12": 0,
+     "+24": 0,
+     "+36": 0,
+     "+48": 0,
+     "+49": 0,
+     "+78": 0
+    }
+   },
+   "the_panels_place": {
+    "x": -0.8045893734011941,
+    "y": 8.963963182667023,
+    "the_knight_from_the_rings_middle_L": 7.73
+   },
+   "the_tripled_panels_place": {
+    "x": -3.3249675690459632,
+    "y": 8.363288268665176,
+    "along_the_rings_line_from_the_panels_place_L": 2.6
+   }
+  },
+  "phoneUpright": {
+   "level": "LA1.6",
+   "the_fight": "Fox Plunder-Rider fight",
+   "stills": 24,
+   "the_ring_as_the_rules_held_it": {
+    "x": 0,
+    "y": 0,
+    "r": 9
+   },
+   "the_fight_ended_at_tick": 14858,
+   "how_it_ended_by_the_rules_own_list": "got away",
+   "the_bands_fade_ticks": 48,
+   "the_wall_standing": {
+    "px_that_differ_from_the_bare_still": 119309,
+    "px_per_L": 96.442,
+    "the_mean_of_the_px_greatest_difference_of_255": 57.4,
+    "from_the_rings_line_L": [
+     0.09,
+     1.51
+    ]
+   },
+   "after_the_fights_end": {
+    "+0": {
+     "px_that_differ_from_the_bare_still": 83254,
+     "px_per_L": 96.442,
+     "the_mean_of_the_px_greatest_difference_of_255": 61.5,
+     "from_the_rings_line_L": [
+      0.09,
+      1.62
+     ]
+    },
+    "+6": {
+     "px_that_differ_from_the_bare_still": 70837,
+     "px_per_L": 96.442,
+     "the_mean_of_the_px_greatest_difference_of_255": 51.4,
+     "from_the_rings_line_L": [
+      0.04,
+      1.62
+     ]
+    },
+    "+12": {
+     "px_that_differ_from_the_bare_still": 61970,
+     "px_per_L": 96.442,
+     "the_mean_of_the_px_greatest_difference_of_255": 49.1,
+     "from_the_rings_line_L": [
+      0.03,
+      1.62
+     ]
+    },
+    "+18": {
+     "px_that_differ_from_the_bare_still": 47155,
+     "px_per_L": 96.442,
+     "the_mean_of_the_px_greatest_difference_of_255": 46.1,
+     "from_the_rings_line_L": [
+      0.03,
+      1.62
+     ]
+    },
+    "+24": {
+     "px_that_differ_from_the_bare_still": 45690,
+     "px_per_L": 96.442,
+     "the_mean_of_the_px_greatest_difference_of_255": 44.0,
+     "from_the_rings_line_L": [
+      0.03,
+      1.62
+     ]
+    },
+    "+30": {
+     "px_that_differ_from_the_bare_still": 45220,
+     "px_per_L": 96.442,
+     "the_mean_of_the_px_greatest_difference_of_255": 34.0,
+     "from_the_rings_line_L": [
+      0.03,
+      1.62
+     ]
+    },
+    "+36": {
+     "px_that_differ_from_the_bare_still": 44590,
+     "px_per_L": 96.442,
+     "the_mean_of_the_px_greatest_difference_of_255": 23.2,
+     "from_the_rings_line_L": [
+      0.03,
+      1.61
+     ]
+    },
+    "+42": {
+     "px_that_differ_from_the_bare_still": 43783,
+     "px_per_L": 96.442,
+     "the_mean_of_the_px_greatest_difference_of_255": 11.3,
+     "from_the_rings_line_L": [
+      0.03,
+      1.61
+     ]
+    },
+    "+48": {
+     "px_that_differ_from_the_bare_still": 0,
+     "px_per_L": 96.442
+    },
+    "+49": {
+     "px_that_differ_from_the_bare_still": 0,
+     "px_per_L": 96.442
+    },
+    "+78": {
+     "px_that_differ_from_the_bare_still": 0,
+     "px_per_L": 96.442
+    }
+   },
+   "one_tick_before_the_end": {
+    "px_that_differ_from_the_bare_still": 84330,
+    "px_per_L": 96.442,
+    "the_mean_of_the_px_greatest_difference_of_255": 61.8,
+    "from_the_rings_line_L": [
+     0.09,
+     1.62
+    ]
+   },
+   "was_on_the_forty_first_sheet": {
+    "tree": "f7d806798122829fd01394581e26c3257c6f1617",
+    "the_fight_ended_at_tick": 14858,
+    "one_tick_before_the_end_px": 84330,
+    "after_the_fights_end_px": {
+     "+0": 0,
+     "+12": 0,
+     "+24": 0,
+     "+36": 0,
+     "+48": 0,
+     "+49": 0,
+     "+78": 0
+    }
+   },
+   "the_panels_place": {
+    "x": -0.8047305643443537,
+    "y": 8.963950508498472,
+    "the_knight_from_the_rings_middle_L": 7.73
+   },
+   "the_tripled_panels_place": {
+    "x": -3.3250992984687677,
+    "y": 8.363235896190094,
+    "along_the_rings_line_from_the_panels_place_L": 2.6
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The ring's wall where a Runner gets away breaks and fades, laid by the game, main c2535c66 with the scene's T50 branch - forty-third sheet, page 1 of 2 - 2690x2657.jpg",
+   "bytes": 2109077,
+   "quality": 92,
+   "size": [
+    2690,
+    2657
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The ring's wall where a Runner gets away breaks and fades, laid by the game, main c2535c66 with the scene's T50 branch - forty-third sheet, page 2 of 2 - 2400x2805.jpg",
+   "bytes": 1882083,
+   "quality": 92,
+   "size": [
+    2400,
+    2805
+   ]
+  }
+ ],
+ "fault": "(1) THE FORTY-FIRST SHEET'S FAULT 1 (FLICKER OR POP: where a Runner gets away the wall was gone at one tick) IS NOT SEEN ANY MORE: the wall stands on at the end's tick, breaks and fades over the band's fade, as at a boss's death. What a fresh eye would still fault, the same as at a death and no cure made on this sheet: (2) FLAT OR PLASTIC, ONE THING READS AS ANOTHER: the gate's two towers do not fall; they stand whole to about the fade's half and then thin where they stand, see-through posts over the grass at the last stills, while every stake beside them lies. (3) VISIBLE SEAM OR EDGE: a banner on its way down ends in a level cut at its foot (the forty-first sheet's added pages, my own named fault there; Phase 3 look-list). (4) MOTION THAT STUTTERS (read from stills six ticks apart, not from motion): a stake is seen standing, then a splintered stub with its top lying beside it; no still shows one leaning; whether the eye reads a fall or a swap is not judged here. (5) ONE THING READS AS ANOTHER, NOT MINE: from the sixth tick after the end a red lane of the game's marks lies over part of the ring and tints the wall under it red (the lead's Phase 3 look row); the Runner's purple round stand-in covers the gate one tick before the end. (6) The gems lie on the ring's line from the end's tick while the stakes still stand on the near side of it: on these stills no gem is covered by a stake, but only the near part of the ring by the knight is shown; the far side was not looked at. (7) One ride, one level (LA1.6), two windows of four; the iPad and the sideways phone are not made; nothing was looked at in motion; the scene's cure is on its branch, not yet handed in or on main.",
+ "seen": "One tick before the end the wall stands whole about the open gate: the stakes, a blue banner, the gate's two towers, the Runner's round stand-in in the gateway. At the end's tick the Runner is gone, purple gems lie on the ring's line and the wall stands as it stood. Six ticks on the stakes begin to break and the game's red lane comes over the gate. Twelve ticks on some stakes are splintered stubs with their tops lying by them, others still stand, the banner is partly down (the tripled panel). Eighteen ticks on the banner is gone and all but one or two stakes lie along the line; thirty ticks on every stake lies; the gate's towers still stand. The lying stakes and the towers then thin over the grass, fainter at each still, and at the tick the band's fade has run nothing of the wall is left; the gems stay."
+}

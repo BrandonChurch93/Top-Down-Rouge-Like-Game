@@ -3,8 +3,8 @@
 import { vi } from 'vitest';
 import { enemyCards, proseNumbers } from '../../../src/data/index';
 import type { EnemyCard } from '../../../src/data/index';
-import { makeFixture, stubModules } from '../../../src/sim/contract/index';
-import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, fieldZoomChoices, makeFixture, stubModules } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, Hazard, SimData, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { eliteSlots, taughtBodies } from '../../../src/sim/director/index';
 import { attacking, enemies } from '../../../src/sim/enemies/index';
 
@@ -32,11 +32,30 @@ export interface Bed extends Fixture {
   put(body: DataId, form: EnemyForm, pos: Vec, hpMult?: number, heading?: Vec): Enemy;
 }
 
-export function makeBed(seed?: number): Bed {
+/**
+ * The view of 1 by name (the lead's rule of Dec 5, 2026, 7:55 PM MT, (ii): "A test that is not about the view
+ * lays its bed at a view of 1 BY NAME, so that it says which view it stands on"): the field shown whole, the
+ * contract's ZOOM_NONE, a row of the setting `field_zoom_start_choices`. A bed made with it stands on that
+ * view whatever the setting `field_zoom_start` holds; a bed made with none stands on the setting.
+ */
+export const VIEW_OF_ONE = ZOOM_NONE;
+
+/**
+ * The closer views the data names: every row of `field_zoom_start_choices` under the view of 1, the closest
+ * first. The one test of a rule that reads the view rides each (the same rule, "add ONE test of that rule at
+ * the closer view"); no row is typed here.
+ */
+export function closerViews(data: SimData): number[] {
+  return fieldZoomChoices(data).filter((zoom) => zoom < VIEW_OF_ONE).sort((a, b) => a - b);
+}
+
+/** `view`: the zoom the bed's field starts at (VIEW_OF_ONE, or a row of closerViews); the data's setting when not given. */
+export function makeBed(seed?: number, view?: number): Bed {
   const calls: Calls = { drops: [], chests: [], bossHits: [] };
   const stubs = stubModules();
   const f = makeFixture({
     ...(seed === undefined ? {} : { seed }),
+    ...(view === undefined ? {} : { start: { fieldZoomStart: view } }),
     modules: {
       enemies,
       field: { ...stubs.field, drop: (_s, _c, from, credit) => void calls.drops.push({ id: from.id, credit }) },

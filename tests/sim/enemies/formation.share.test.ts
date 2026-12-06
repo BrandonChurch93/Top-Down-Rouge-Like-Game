@@ -16,6 +16,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import { ZOOM_NONE } from '../../../src/sim/contract/index';
 import { fileMost } from '../../../src/sim/enemies/formation';
 import { BED_SEEDS, data } from '../integration/bed';
 import { LAND, SECONDS_A_MINUTE, arrive, begun, bracketsMostAMinute, close, lowLevel, perMinute, planRow, rideShare, sampleLevels, shareLine, spanOf, stretch } from './formation.share';
@@ -225,8 +226,14 @@ describe('Geometric Formation: the share of file requests that enter as files (l
       expect(low.drought.bracketS).toBeLessThanOrEqual(low.longestGapS);
       // THE HOOKS, on the same level with the new save's build (its bodies live to strike; the ride ends
       // with the rider): Hooks were completed, some of them the first Hook of a body that came in a
-      // visible file and some not.
-      const hooked = rideShare(lowLevel(), BED_SEEDS[0], 'new', MINUTE);
+      // visible file and some not. This ride is laid at the view of 1 BY NAME (the lead's rule of Dec 5, 2026,
+      // 7:55 PM MT, (ii)): a Hook completed within the minute is the luck of the bed's rider, who keeps off
+      // every body within a quarter of the view's width (tests/sim/integration/bed.ts, EveryTickRider) and so
+      // rides another ride at each view. STATED, a probe of the same ride with `field_zoom_start` laid at
+      // 0.75 over the data, no test holds it: no Hook begun in the minute (8 at a view of 1), 2 in three
+      // minutes (12); no gate of the rules held one (78 of 79 Swarmers on screen, none under the HUD, no start
+      // held for a way out). The two rides above stand on the data's own start: files come at either view.
+      const hooked = rideShare(lowLevel(), BED_SEEDS[0], 'new', MINUTE, ZOOM_NONE);
       sound(hooked);
       expect(hooked.hooks.all).toBeGreaterThan(0);
       expect(hooked.hooks.filed).toBeGreaterThan(0);
