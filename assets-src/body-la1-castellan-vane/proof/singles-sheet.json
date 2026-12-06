@@ -1,13 +1,20 @@
 {
  "made_by": "singles-sheet.py",
  "stillsBy": "clip-stills.mjs --clips singles.json",
- "tree": "abe73522",
+ "tree": "9bdf9760",
  "single": [
   "p2-v2-tell-3",
   "p2-v3-tell-1",
   "p2-v3-strike-1",
   "p3-v2-rec-1"
  ],
+ "cutBy": {
+  "p2-v2-tell-3": 1.101,
+  "p2-v3-tell-1": 1.086,
+  "p2-v3-strike-1": 1.081,
+  "p3-v2-rec-1": 1.102
+ },
+ "was": "cabd2998f49023946f96ae948e99c562b81051bc",
  "tablesLine": 1.08,
  "helmOverTheGuard": {
   "p2-v2-tell-3": 1.101,
@@ -29,8 +36,8 @@
      "key": "p2-guard-1",
      "single": false,
      "helmOverTheGuard": 1.0,
-     "tick": 66663,
-     "keyFirstTick": 66663,
+     "tick": 64241,
+     "keyFirstTick": 64241,
      "feetPx": [
       960,
       286.4
@@ -52,8 +59,8 @@
      "key": "p2-v2-tell-2",
      "single": false,
      "helmOverTheGuard": 1.003,
-     "tick": 66534,
-     "keyFirstTick": 66534,
+     "tick": 64089,
+     "keyFirstTick": 64089,
      "feetPx": [
       960,
       286.4
@@ -75,8 +82,9 @@
      "key": "p2-v2-tell-3",
      "single": true,
      "helmOverTheGuard": 1.101,
-     "tick": 66559,
-     "keyFirstTick": 66559,
+     "cutBy": 1.101,
+     "tick": 64114,
+     "keyFirstTick": 64114,
      "feetPx": [
       960,
       286.4
@@ -85,9 +93,9 @@
      "facing": 1,
      "state": "tell",
      "cell": [
-      901,
-      140,
-      1096,
+      905,
+      153,
+      1085,
       315
      ],
      "cellMeetsTheWindowsEdge": false,
@@ -98,8 +106,8 @@
      "key": "p2-v2-strike-1",
      "single": false,
      "helmOverTheGuard": 1.031,
-     "tick": 66571,
-     "keyFirstTick": 66571,
+     "tick": 64126,
+     "keyFirstTick": 64126,
      "feetPx": [
       960,
       286.4
@@ -121,8 +129,8 @@
      "key": "p2-guard-1",
      "single": false,
      "helmOverTheGuard": 1.0,
-     "tick": 66185,
-     "keyFirstTick": 66185,
+     "tick": 63740,
+     "keyFirstTick": 63740,
      "feetPx": [
       960,
       286.4
@@ -144,8 +152,9 @@
      "key": "p2-v3-tell-1",
      "single": true,
      "helmOverTheGuard": 1.086,
-     "tick": 66039,
-     "keyFirstTick": 66036,
+     "cutBy": 1.086,
+     "tick": 63594,
+     "keyFirstTick": 63591,
      "feetPx": [
       960,
       286.4
@@ -154,9 +163,9 @@
      "facing": 1,
      "state": "tell",
      "cell": [
-      888,
-      89,
-      1054,
+      893,
+      104,
+      1048,
       315
      ],
      "cellMeetsTheWindowsEdge": false,
@@ -167,8 +176,8 @@
      "key": "p2-v3-tell-2",
      "single": false,
      "helmOverTheGuard": null,
-     "tick": 66056,
-     "keyFirstTick": 66056,
+     "tick": 63611,
+     "keyFirstTick": 63611,
      "feetPx": [
       960,
       286.4
@@ -190,8 +199,9 @@
      "key": "p2-v3-strike-1",
      "single": true,
      "helmOverTheGuard": 1.081,
-     "tick": 66111,
-     "keyFirstTick": 66111,
+     "cutBy": 1.081,
+     "tick": 63666,
+     "keyFirstTick": 63666,
      "feetPx": [
       960,
       286.4
@@ -200,9 +210,9 @@
      "facing": 1,
      "state": "strike",
      "cell": [
-      897,
-      92,
-      1044,
+      901,
+      105,
+      1039,
       315
      ],
      "cellMeetsTheWindowsEdge": false,
@@ -213,8 +223,8 @@
      "key": "p2-v3-rec-1",
      "single": false,
      "helmOverTheGuard": 1.043,
-     "tick": 66132,
-     "keyFirstTick": 66132,
+     "tick": 63687,
+     "keyFirstTick": 63687,
      "feetPx": [
       960,
       286.4
@@ -236,8 +246,8 @@
      "key": "p3-guard-1",
      "single": false,
      "helmOverTheGuard": 1.0,
-     "tick": 71629,
-     "keyFirstTick": 71629,
+     "tick": 66924,
+     "keyFirstTick": 66923,
      "feetPx": [
       960,
       286.4
@@ -259,8 +269,8 @@
      "key": "p3-v2-strike-2",
      "single": false,
      "helmOverTheGuard": 1.018,
-     "tick": 71569,
-     "keyFirstTick": 71569,
+     "tick": 66841,
+     "keyFirstTick": 66841,
      "feetPx": [
       960,
       286.4
@@ -282,8 +292,9 @@
      "key": "p3-v2-rec-1",
      "single": true,
      "helmOverTheGuard": 1.102,
-     "tick": 71578,
-     "keyFirstTick": 71578,
+     "cutBy": 1.102,
+     "tick": 66850,
+     "keyFirstTick": 66850,
      "feetPx": [
       960,
       286.4
@@ -292,9 +303,9 @@
      "facing": 1,
      "state": "recovery",
      "cell": [
-      912,
-      156,
-      1053,
+      915,
+      167,
+      1046,
       315
      ],
      "cellMeetsTheWindowsEdge": false,
@@ -315,8 +326,8 @@
      "key": "p2-guard-1",
      "single": false,
      "helmOverTheGuard": 1.0,
-     "tick": 68041,
-     "keyFirstTick": 68038,
+     "tick": 66525,
+     "keyFirstTick": 66525,
      "feetPx": [
       589.5,
       1305.48
@@ -338,8 +349,8 @@
      "key": "p2-v2-tell-2",
      "single": false,
      "helmOverTheGuard": 1.003,
-     "tick": 67909,
-     "keyFirstTick": 67909,
+     "tick": 66396,
+     "keyFirstTick": 66396,
      "feetPx": [
       589.5,
       1215.42
@@ -361,8 +372,9 @@
      "key": "p2-v2-tell-3",
      "single": true,
      "helmOverTheGuard": 1.101,
-     "tick": 67934,
-     "keyFirstTick": 67934,
+     "cutBy": 1.101,
+     "tick": 66421,
+     "keyFirstTick": 66421,
      "feetPx": [
       589.5,
       1284.64
@@ -371,9 +383,9 @@
      "facing": 1,
      "state": "tell",
      "cell": [
-      501,
-      1065,
-      794,
+      507,
+      1083,
+      777,
       1328
      ],
      "cellMeetsTheWindowsEdge": false,
@@ -384,8 +396,8 @@
      "key": "p2-v2-strike-1",
      "single": false,
      "helmOverTheGuard": 1.031,
-     "tick": 67946,
-     "keyFirstTick": 67946,
+     "tick": 66433,
+     "keyFirstTick": 66433,
      "feetPx": [
       589.5,
       1298.54
@@ -407,8 +419,8 @@
      "key": "p2-guard-1",
      "single": false,
      "helmOverTheGuard": 1.0,
-     "tick": 67560,
-     "keyFirstTick": 67560,
+     "tick": 66047,
+     "keyFirstTick": 66047,
      "feetPx": [
       589.5,
       1097.16
@@ -430,8 +442,9 @@
      "key": "p2-v3-tell-1",
      "single": true,
      "helmOverTheGuard": 1.086,
-     "tick": 67414,
-     "keyFirstTick": 67411,
+     "cutBy": 1.086,
+     "tick": 65901,
+     "keyFirstTick": 65898,
      "feetPx": [
       589.5,
       1098.62
@@ -440,9 +453,9 @@
      "facing": 1,
      "state": "tell",
      "cell": [
-      482,
-      802,
-      731,
+      489,
+      824,
+      722,
       1142
      ],
      "cellMeetsTheWindowsEdge": false,
@@ -453,8 +466,8 @@
      "key": "p2-v3-tell-2",
      "single": false,
      "helmOverTheGuard": null,
-     "tick": 67431,
-     "keyFirstTick": 67431,
+     "tick": 65918,
+     "keyFirstTick": 65918,
      "feetPx": [
       589.5,
       1097.47
@@ -476,8 +489,9 @@
      "key": "p2-v3-strike-1",
      "single": true,
      "helmOverTheGuard": 1.081,
-     "tick": 67486,
-     "keyFirstTick": 67486,
+     "cutBy": 1.081,
+     "tick": 65973,
+     "keyFirstTick": 65973,
      "feetPx": [
       589.5,
       1097.16
@@ -486,9 +500,9 @@
      "facing": 1,
      "state": "strike",
      "cell": [
-      495,
-      804,
-      716,
+      501,
+      824,
+      708,
       1141
      ],
      "cellMeetsTheWindowsEdge": false,
@@ -499,8 +513,8 @@
      "key": "p2-v3-rec-1",
      "single": false,
      "helmOverTheGuard": 1.043,
-     "tick": 67507,
-     "keyFirstTick": 67507,
+     "tick": 65994,
+     "keyFirstTick": 65994,
      "feetPx": [
       589.5,
       1097.16
@@ -522,20 +536,20 @@
      "key": "p3-guard-1",
      "single": false,
      "helmOverTheGuard": 1.0,
-     "tick": 74291,
-     "keyFirstTick": 74291,
+     "tick": 71568,
+     "keyFirstTick": 71566,
      "feetPx": [
       589.5,
-      1274.58
+      1122.88
      ],
      "pxPerL": 96.442,
      "facing": 1,
      "state": "recovery",
      "cell": [
       502,
-      1101,
+      949,
       695,
-      1318
+      1166
      ],
      "cellMeetsTheWindowsEdge": false,
      "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-3-1-p3-guard-1.png"
@@ -545,20 +559,20 @@
      "key": "p3-v2-strike-2",
      "single": false,
      "helmOverTheGuard": 1.018,
-     "tick": 74231,
-     "keyFirstTick": 74231,
+     "tick": 71506,
+     "keyFirstTick": 71506,
      "feetPx": [
       589.5,
-      1231.06
+      1171.58
      ],
      "pxPerL": 96.442,
      "facing": 1,
      "state": "strike",
      "cell": [
       489,
-      1066,
+      1006,
       819,
-      1274
+      1215
      ],
      "cellMeetsTheWindowsEdge": false,
      "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-3-3-p3-v2-strike-2.png"
@@ -568,20 +582,21 @@
      "key": "p3-v2-rec-1",
      "single": true,
      "helmOverTheGuard": 1.102,
-     "tick": 74240,
-     "keyFirstTick": 74240,
+     "cutBy": 1.102,
+     "tick": 71515,
+     "keyFirstTick": 71515,
      "feetPx": [
       589.5,
-      1183.96
+      1218.68
      ],
      "pxPerL": 96.442,
      "facing": 1,
      "state": "recovery",
      "cell": [
-      517,
-      988,
-      730,
-      1227
+      521,
+      1039,
+      719,
+      1262
      ],
      "cellMeetsTheWindowsEdge": false,
      "file": "out/work/bodies-q4/vane-singles/phoneUpright/clip-phoneUpright-3-2-p3-v2-rec-1.png"
@@ -591,43 +606,43 @@
  },
  "sheets": [
   {
-   "file": "proof/Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase, wide window at 100 percent - 1500x2148.jpg",
-   "bytes": 606486,
+   "file": "proof/Dusk Knight - Castellan Vane, four single keys cut smaller by code to the guard's helm, the game's own stills beside the guard of their phase, wide window at 100 percent - 1500x3006.jpg",
+   "bytes": 830104,
    "window": "wide",
    "percent": 100,
    "rows": "the game and bare"
   },
   {
-   "file": "proof/Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase, wide window at 300 percent, the game - 2355x2366.jpg",
-   "bytes": 1385250,
+   "file": "proof/Dusk Knight - Castellan Vane, four single keys cut smaller by code to the guard's helm, the game's own stills beside the guard of their phase, wide window at 300 percent, the game - 2295x2354.jpg",
+   "bytes": 1364364,
    "window": "wide",
    "percent": 300,
    "rows": "the game"
   },
   {
-   "file": "proof/Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase, wide window at 300 percent, bare - 2355x2306.jpg",
-   "bytes": 743777,
+   "file": "proof/Dusk Knight - Castellan Vane, four single keys cut smaller by code to the guard's helm, the game's own stills beside the guard of their phase, wide window at 300 percent, bare - 2355x4304.jpg",
+   "bytes": 1319632,
    "window": "wide",
    "percent": 300,
    "rows": "bare"
   },
   {
-   "file": "proof/Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase, upright phone at 100 percent - 1500x2712.jpg",
-   "bytes": 848685,
+   "file": "proof/Dusk Knight - Castellan Vane, four single keys cut smaller by code to the guard's helm, the game's own stills beside the guard of their phase, upright phone at 100 percent - 1500x3847.jpg",
+   "bytes": 1151432,
    "window": "phoneUpright",
    "percent": 100,
    "rows": "the game and bare"
   },
   {
-   "file": "proof/Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase, upright phone at 300 percent, the game - 3480x3174.jpg",
-   "bytes": 2231329,
+   "file": "proof/Dusk Knight - Castellan Vane, four single keys cut smaller by code to the guard's helm, the game's own stills beside the guard of their phase, upright phone at 300 percent, the game - 3390x3093.jpg",
+   "bytes": 2158715,
    "window": "phoneUpright",
    "percent": 300,
    "rows": "the game"
   },
   {
-   "file": "proof/Dusk Knight - Castellan Vane, four single keys whose helm stands over the guard's, the game's own stills beside the guard of their phase, upright phone at 300 percent, bare - 3480x3114.jpg",
-   "bytes": 1236167,
+   "file": "proof/Dusk Knight - Castellan Vane, four single keys cut smaller by code to the guard's helm, the game's own stills beside the guard of their phase, upright phone at 300 percent, bare - 3480x5916.jpg",
+   "bytes": 2301500,
    "window": "phoneUpright",
    "percent": 300,
    "rows": "bare"
