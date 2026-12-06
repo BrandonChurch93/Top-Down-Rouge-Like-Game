@@ -6,6 +6,8 @@
 // (b) LANCE: YES, the held light as a pale band of the lane's own width, with this BOUND ...: the band lies in
 // the world where the thrust was live at its last live step and does NOT turn or travel with him afterwards;
 // it fades over the kept steps; no stronger than the Greatsword's fill. (c) HATCHETS: YES, leave as today."
+// AND OF 2:14 PM MT the same day, on the sheet of the palest paving: the fill at 0.5 (REACH.alpha), the band
+// rising with it, the sides softened near him (REACH.softNear).
 //
 // WHO LISTS WHAT. The scene lists the Greatsword's sector a second time, on the ground under the marks, with
 // the word `reach` for its state and every other number the cut's own (the scene builder's mail of Dec 6,
@@ -26,10 +28,15 @@ export const REACH_STATE = 'reach';
 export const REACH = {
   /** The fill's colour: the cut's own pale steel, no red in it (the ruling: "no rim, no red, the cut's own pale steel"). */
   colour: 0xe4ecf6,
-  /** The fill's strength where its layers lie over each other (the ruling: "the stronger fill 0.32"). */
-  alpha: 0.32,
-  /** The fill is laid in this many thin layers of one strength, so that no step of it is a line; fewer where it fades (`least`). */
-  layers: 16,
+  /**
+   * The fill's strength where its layers lie over each other. RULED Dec 6, 2026, 2:14 PM MT on the sheet of the palest paving
+   * (assets-src/fx-greatsword/proof/, "Greatsword reach on the palest paving"): "YOUR PICK YES: the fill at 0.5, one setting, no line. Today I find
+   * the wedge only by knowing where it lies; at 0.5 the far arc is found at the first step and the stones read through it; 0.64 is past the bound".
+   * Before: 0.32 (the ruling of 10:35 AM). The Lance's band rises with it (`band` stays 1).
+   */
+  alpha: 0.5,
+  /** The fill is laid in this many thin layers of one strength, so that no step of it is a line (none stronger than a thirtieth: at 0.5 that asks 21 or more; 16 before); fewer where it fades (`least`). */
+  layers: 24,
   /**
    * No layer is laid weaker than this: where the fill or the band fades it wears fewer layers, down to one. MEASURED on the stills of Dec 6, 2026
    * (step 10 of a cut, the computer and the upright phone, the darkest floor): sixteen layers of a fill at two fifths of its strength lifted the
@@ -42,13 +49,21 @@ export const REACH = {
   /** The two sides: each layer is the wedge narrowed by this angle and turned, evenly from this angle one way to this angle the other; so each side comes up over twice this angle, inside the rules' wedge. */
   softRad: 0.06,
   /**
+   * The two sides NEAR HIM: the layers' points are set forward along the wedge's middle line, evenly from the rules' own point to this share of the
+   * rules' radius, so that each side comes up over a band of ONE width from his feet to the rim (this share of the radius by the sine of the half
+   * angle), and the fill begins softly before him. A softening by an angle alone is no softening at the point: its band is as wide as the angle by
+   * the distance from him, nothing at his feet (MEASURED on the stills of Dec 6, 2026, the fill at 0.5: with `softRad` at 0.12, 0.2 and 0.3 and no
+   * `softNear` a ruled corner stood beside the horse each time).
+   */
+  softNear: 0.1,
+  /**
    * The Lance's band at its strongest, as a share of the fill's strength (the ruling: "no stronger than the Greatsword's fill"). RULED Dec 6, 2026,
    * 12:03 PM MT on the build's sheet and films: at three quarters the band is found on the darkest floor and "NOT found by my eye" on the palest
    * paving, "SO ... REACH.band 1 (the fill s own strength), one setting, inside the bound, no rule moved". Before: 0.75 (my pick).
    */
   band: 1,
-  /** The band's layers. */
-  bandLayers: 12,
+  /** The band's layers (none stronger than a thirtieth, as the fill's; 12 before the fill stood at 0.5). */
+  bandLayers: 24,
   /** The band's two sides and its far end: the layers go evenly from the lane's whole width down to this share less of it, and each is shorter at the far end by the same share of the lane's half width. */
   bandSoft: 0.5,
 } as const;
@@ -68,10 +83,23 @@ function dealOrder(n: number): number[] {
   const shares = (a: number, b: number): boolean => { while (b) { const r = a % b; a = b; b = r; } return a !== 1; };
   let stride = Math.floor(n / 2) + 1;
   while (stride < n && shares(stride, n)) stride++;
+  // two places have no such stride: they are dealt in their own order
+  if (stride >= n) return Array.from({ length: n }, (_, i) => i);
   return Array.from({ length: n }, (_, i) => (i * stride) % n);
 }
 /** The orders by the count of layers, made once: DEALT[n] deals n radii. */
 const DEALT: readonly (readonly number[])[] = Array.from({ length: Math.max(REACH.layers, REACH.bandLayers) + 1 }, (_, n) => dealOrder(n));
+/**
+ * The places the points set forward are dealt in: the two layers turned as far one way as the other (the first and the last, the second and the last
+ * but one) stand next to each other, so that neither side of the wedge is set further in than the other by more than one place; the pairs among
+ * themselves are dealt as the radii are.
+ */
+function nearOrder(n: number): number[] {
+  const pairs = Math.ceil(n / 2);
+  const dealt = dealOrder(pairs);
+  return Array.from({ length: n }, (_, i) => { const j = Math.min(i, n - 1 - i); return 2 * dealt[j]! + (i > n - 1 - i ? 1 : 0); });
+}
+const DEALT_NEAR: readonly (readonly number[])[] = Array.from({ length: REACH.layers + 1 }, (_, n) => nearOrder(n));
 
 /** How many layers a strength wears: as many as `most`, fewer where each would be weaker than `least`, one at the least. */
 function layersOf(whole: number, most: number): number {
@@ -83,10 +111,12 @@ function layersOf(whole: number, most: number): number {
 /**
  * The rules' own wedge of a Greatsword's cut, filled: the item's sector (x, y, size, angle, arc), whole from
  * its first live tick, going out with the cut's light and never laid after it (`left`: weapons.ts, lightLeft).
- * Every layer lies INSIDE the rules' wedge; the outermost reaches its rim and both its sides (one layer alone,
- * of a fill all but gone, stands on the wedge's middle and reaches its rim). The layers of a
- * wedge wear ONE half angle (the scene makes a shape for each half angle asked: view.ts, dynamicShape), turned
- * a little each way. A cut all the way round (the evolved third cut) has no side: its rim alone is softened.
+ * Every layer lies INSIDE the rules' wedge; the outermost reaches its rim, its point and both its sides (one
+ * layer alone, of a fill all but gone, stands on the rules' point and its middle and reaches its rim). The
+ * layers of a wedge wear ONE half angle (the scene makes a shape for each half angle asked: view.ts,
+ * dynamicShape), turned a little each way (`softRad`) and their points set forward along the middle line
+ * (`softNear`), each as much shorter as its point is forward. A cut all the way round (the evolved third cut)
+ * has no side and no way: its rim alone is softened.
  * It reads no setting of the player: it says where the blow lands, and the cut's light is what Effect
  * brightness dims (my PICK, on the sheet of Dec 6, 2026).
  */
@@ -101,10 +131,14 @@ export function greatswordReach(left: (item: WorldItem, sink: WorldSink) => numb
     const soft = round ? 0 : Math.min(REACH.softRad, item.arc / 2);
     const half = round ? Math.PI : item.arc - soft;
     const dealt = DEALT[n]!;
+    const near = DEALT_NEAR[n]!;
+    const ax = Math.cos(item.angle), ay = Math.sin(item.angle);
     for (let i = 0; i < n; i++) {
       const turn = n > 1 ? soft * ((2 * i) / (n - 1) - 1) : 0;
-      const r = n > 1 ? item.size * (1 - (REACH.softR * dealt[i]!) / (n - 1)) : item.size;
-      sink.add('sector', item.x, item.y, r, r, item.angle + turn, REACH.colour, a, half, 0);
+      // the point set forward by `d` along the middle line; the radius shorter by the same, so the layer's rim on the middle line lies where it lay
+      const d = n > 1 && !round ? (item.size * REACH.softNear * near[i]!) / (2 * Math.ceil(n / 2) - 1) : 0;
+      const r = (n > 1 ? item.size * (1 - (REACH.softR * dealt[i]!) / (n - 1)) : item.size) - d;
+      sink.add('sector', item.x + ax * d, item.y + ay * d, r, r, item.angle + turn, REACH.colour, a, half, 0);
     }
   };
 }
