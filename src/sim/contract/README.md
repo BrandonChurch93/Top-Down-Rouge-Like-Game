@@ -1276,3 +1276,12 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - THE PICTURE'S SEAM (`src/contracts/world.ts`, lent by the lead by name for this ONE key): `WorldItem.stand` carries `fall?: 1 | -1`, the rules' key handed on as it is; a dead part's item keeps it with the rest of its last word.
 - Who: the second boss roles' builder writes it (`src/sim/boss/warlord.ts`: away from the rider, his own rule); the scene's builder hands it on; the giants' painter reads it. No line of theirs is moved here.
 - Held by `tests/sim/contract/part-stand.test.ts` (4 tests more) and `tests/sim/contract/world-part-stand.test.ts` (2 tests more). Red first: 3 of 20 and tsc 18 lines (2fb234e8).
+
+### The bolt's two numbers on the picture's seam: `WorldItem.boltTold` and `WorldItem.boltOver` (the round after the round after T53; Dec 6, 2026, 3:39 PM MT; the marks painter's R-BOLT-1 and R-BOLT-2 of MARKS 72; the lead's yes of 2:25 PM MT and his lend of 2:51 PM MT)
+
+- The fault a fresh eye meets (the marks painter's report): a bolt of three pieces is filled three times, each fill from its own piece's start with its own head line; and with the first piece flown the next ends flat at the cut with no outline.
+- `boltTold?: number` (`src/contracts/world.ts`, after `boltPath`): on an item that carries `boltPath` alone, how far the tell of the thing's FIRST piece has run, a share from 0 to 1; 1 from the tick that piece is live and after it is over. The same on every item of the thing in one picture. For ONE fill along the whole line.
+- `boltOver?: number` (after `boltTold`): how many of the first places of `boltPath` lie behind pieces that are over, counted from the first with no piece skipped; a whole number from 0 to the list's places less one. For the end toward the mouth closed round.
+- Absent, both: an item with no `boltPath`, and an item of a scene that does not write them yet; a painter then lays each piece as before.
+- Who: the scene's builder writes them (`src/scenes/level/model.ts`); the marks' painter reads them. No line of `src/sim` is moved: the rules say neither number, the scene counts them from what it kept of the tell.
+- Held by `tests/sim/contract/world-bolt-told.test.ts` (4 tests). Red first: 3 of 4 and tsc 9 lines (f4443890).
