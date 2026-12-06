@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
-import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -1101,6 +1101,24 @@ export const WARNING_SOLID = 'solid';
  * `neutral` is one look for all of them, as before.
  */
 export const WARNING_NEUTRAL = 'neutral';
+
+/** The contract's word of a broken neutral aura about a body (src/sim/contract/types.ts, NEUTRAL_MARK_KINDS), as the item's `mark` carries it. */
+export const AURA_MARK = 'aura' satisfies NeutralMarkKind;
+
+/**
+ * THE GAP BETWEEN AN AURA'S LINE, WHERE IT BEGINS, AND THE SMALL BAR OF THE BODY IT STANDS ABOUT, in L (the
+ * lead's rulings of Dec 6, 2026, 9:58 AM MT: "the Rally's aura rim begins clear of the boss's bar by a named
+ * gap; the bar stays", and of 10:23 AM MT on the sheet of both ways: "THE GAP 0.10 L: YOUR PICK YES, as a
+ * NAMED value of the scene's in one place with its PICK line (not typed where it is used), the same in L in
+ * every window"). The scene writes the bar's farthest corner from the aura's middle and this gap as the
+ * item's `size2` (model.ts, auraBegins; src/contracts/world.ts, WorldItem.size2 on an aura: the radius the
+ * whole of the line stands outside when it begins); the line's breadth is the painter's alone.
+ * PICK (no line of the plan names a gap between a harmless cue and a body's bar; game-plan/ENEMIES-elites.md
+ * l.43 gives the aura its radius and its time alone): a tenth of a L, the gap of way A on that sheet (MEASURED
+ * there from the drawn pictures: 9, 10 and 13 px on the computer, the upright phone and the iPad). To undo:
+ * this one value; 0 lays the line against the bar's corner.
+ */
+export const AURA_BAR_GAP_L = 0.1;
 
 /**
  * Every look of the row `warning`: the four shapes of an event's mark, the entry mark, a solid's mark, the
