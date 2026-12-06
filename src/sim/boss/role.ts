@@ -306,6 +306,49 @@ export function spend(state: State, id: number): void {
   if (h) h.phase = 'spent';
 }
 
+/**
+ * T49, a role's call in the contract's word (src/sim/contract/types.ts, BossFight.entryMarks; card S3,
+ * game-plan/ENEMIES-bosses.md l.453 "Edge markers show where the helpers will enter", and the Warlord's W1,
+ * l.490): the role calls this on the tick its call's tell starts, with the marks its bag keeps, the tick
+ * and the tick the tell ends. The key's marks are a list and points of its own, in the bag's order, the
+ * order the helpers take them; a role's call has no strike of its own (the helpers step in as the tell
+ * ends), so the marks' end is the tell's. No marks: no key ("never empty").
+ * The frame writes a giant's call and takes every fight's key off at the fight's end (index.ts, keepMarks,
+ * clearMade); a role's is the role's own to write and to take off (`keepEntryMarks`).
+ * PICK (types.ts, BossFight.entryMarks: "written ... on the tick the call's tell starts"; l.107 "through the
+ * ring wall or on an entry mark" lets helpers come with no mark): helpers that come with no tell of their
+ * own write no key, there is no tick to write it on. Those are the Bombardier's, "called at the start of
+ * each loop in through the ring wall" (l.362; bombardier.ts, loopStart), and a signature's beat that brings
+ * helpers at its strike's end (Beat.helpers; skylord-la5.ts, the breath in place of S3, which lays one
+ * danger mark, the cone, and no entry mark). Undo: call this where such a tell begins, with its points.
+ */
+export function tellEntryMarks(fight: BossFight, marks: readonly Vec[], from: Tick, liveAt: Tick): void {
+  if (marks.length === 0) {
+    delete fight.entryMarks;
+    return;
+  }
+  fight.entryMarks = { marks: marks.map((p) => ({ x: p.x + 0, y: p.y + 0 })), from, liveAt, endAt: liveAt };
+}
+
+/**
+ * T49, the same: the role calls this last on every tick of its own (and with `telling` false where a call is
+ * given up outside its tick: a Rise again, the death). `telling`: its bag says the tell of a call is under
+ * way; `liveAt`: the tick that tell ends. The key goes, deleted, on the tick the tell ends, the tick the
+ * helpers step in ("A role's call ... loses it on the tick its helpers step in": the state of the tick
+ * `endAt` is the first without it, entryMarksStray of state.ts asked with the tick), and at once where the
+ * tell was broken off (a stagger, a beat, a stand); while the tell runs the key keeps the tell's end.
+ */
+export function keepEntryMarks(fight: BossFight, telling: boolean, liveAt: Tick, tick: Tick): void {
+  const told = fight.entryMarks;
+  if (!told) return;
+  if (!telling || tick >= liveAt) {
+    delete fight.entryMarks;
+    return;
+  }
+  told.liveAt = liveAt;
+  told.endAt = liveAt;
+}
+
 /** True for a fight of the stronger form (the level's row says it). */
 export function strongerForm(state: State, ctx: Ctx, fight: BossFight): boolean {
   return ctx.data.level(state.meta.start.level).fights[fight.fight]?.row.strongerForm === true;
