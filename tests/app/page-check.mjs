@@ -2897,10 +2897,14 @@ try {
           // lead's order of Dec 6, 2026, 2:05 AM MT: "a hand that stands is answered, then the 30 steps"). The hand
           // takes no press before its cards have stood their moment (card_input_delay_s, the game's own number).
           const deaf = Math.ceil(g.core.data.number('card_input_delay_s') * g.core.data.stepHz);
+          // THE HAND MAY OPEN INSIDE THE 30 STEPS (MEASURED on the landed main 06f459f6, `only=net`: "hands":0,
+          // ticks [935, 935]: no hand stood before the steps, the level came at the first of them): a hand is
+          // answered wherever it stands, before the steps and between them.
           let hands = 0;
-          for (; hands < most && g.screen().id === 'level_up'; hands++) { g.advance(deaf + 1); g.pressControl('card:0'); g.advance(2); await g.draw(); }
+          const answer = async () => { for (; hands < most && g.screen().id === 'level_up'; hands++) { g.advance(deaf + 1); g.pressControl('card:0'); g.advance(2); await g.draw(); } };
+          await answer();
           const from = g.state().clock.tick;
-          g.advance(30);
+          for (let i = 0; i < 30; i++) { g.advance(1); await answer(); }
           await g.draw();
           return { pictures: n, family: g.layout().family, hands, ticks: [from, g.state().clock.tick], laid: g.laid() };
         }, [other, CHUNK * 8, HANDS_MOST]);
