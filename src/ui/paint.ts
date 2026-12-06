@@ -582,12 +582,17 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // THE MENUS TOLD AT THE MENUS, or first (a window that turned to another family): what the family left
       // held stays until the new family's has come, so the screen that stands is never drawn without its painting.
       const stays = left || (word === MENUS && (at === null || at === MENUS));
+      // THE REST CUT SHORT (`Kit.short`): the menus told after a ride end the cut, and every row of the window
+      // is loaded, as before; told first or at the menus while it stands (the boot's telling, answered when
+      // the short rest has come) they ask for none of the rows left.
+      if (turned && word === MENUS && at !== null) { cut = false; skipped = []; }
+      const shortened = cut && word === MENUS;
       at = word;
       if (turned) turns += 1;
       if (io === null) { if (turned) spillAll(); return; }
       // A ride told with no list keeps the pictures of the time over it (the pick at `Kit.hold`).
       const mine = family();
-      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine));
+      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
@@ -660,8 +665,6 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
  * from one site at once over the older protocol; a number of the loading, none of the game.
  */
 export const REST_AT_ONCE = 6;
-/** The mark of a rest that was told: its coming is not begun a second time. */
-const NOT_AGAIN = (): void => undefined;
 
 /**
  * THE PICTURES A SCREEN ASKS THE KIT FOR (the kit in two parts, `Kit.take`): every address a painting of

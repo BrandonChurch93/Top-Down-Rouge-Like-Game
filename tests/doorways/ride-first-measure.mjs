@@ -50,6 +50,7 @@ const PATIENCE_MS = Number(arg('patience', '600000'));
 const REST_MS = 20;
 const RIDDEN_MS = 2000;
 const SETTLE_MS = 1500;
+const AGAIN_MS = 2000;
 const BYTES_A_MB = 1000000;
 const mb = (bytes) => (bytes / BYTES_A_MB).toFixed(1);
 if (!existsSync(join(dir, 'index.html'))) { console.log(`ride-first: no built site at ${dir}`); process.exit(1); }
@@ -162,12 +163,24 @@ try {
       const r = stage.getBoundingClientRect();
       return { x: r.left + r.width * (k.x + k.width / 2) / stage.width, y: r.top + r.height * (k.y + k.height / 2) / stage.height };
     }, id);
-    const press = async (screens, id) => {
+    // `leaves`: the press is made again while the screen it was made on still stands (a press that fell in a frame
+    // that took none is no player's road ended); the time answered is the last press's.
+    const press = async (screens, id, leaves = true) => {
       const until = Date.now() + PATIENCE_MS;
+      const mine = [screens].flat();
+      let last = null;
       while (Date.now() < until) {
         const on = await page.evaluate(() => window.game.screen().id);
-        const box = [screens].flat().includes(on) ? await boxOf(id) : null;
-        if (box !== null) { const t = Date.now(); await page.mouse.click(box.x, box.y); return t; }
+        if (last !== null && !mine.includes(on)) return last;
+        const box = mine.includes(on) ? await boxOf(id) : null;
+        if (box !== null) {
+          last = Date.now();
+          await page.mouse.click(box.x, box.y);
+          if (!leaves) return last;
+          const turned = Date.now() + AGAIN_MS;
+          while (Date.now() < turned && mine.includes(await page.evaluate(() => window.game.screen().id))) await page.waitForTimeout(REST_MS);
+          continue;
+        }
         await page.waitForTimeout(REST_MS);
       }
       return null;
@@ -181,7 +194,7 @@ try {
     if (READ_MS > 0) await page.waitForTimeout(READ_MS);
     const said = (word) => { if (arg('loud') !== null) console.log(`ride-first: ${TAG}: ${name}: ${word} at ${Date.now() - from} ms`); };
     said('the Title stood');
-    const pressed = await press('title', TITLE_RIDE);
+    const pressed = await press('title', TITLE_RIDE, false);
     said('RIDE pressed');
     const step = pressed === null ? null : await wait(() => { const s = window.game.state(); return s !== null && s.clock.tick > 0 ? Date.now() : null; });
     if (step === null) { console.log(`ride-first: ${TAG}: ${name}: the ride did not begin (RIDE pressed: ${pressed !== null}); faults ${JSON.stringify(faults)}`); await context.close(); continue; }
@@ -190,7 +203,7 @@ try {
     let walked = true;
     for (const [screens, id] of END) { if (await press(screens, id) === null) { walked = false; break; } said(`pressed ${id}`); }
     const result = walked ? await wait((id) => (window.game.screen().id === id && window.game.controls().some((k) => k.enabled) ? Date.now() : null), RESULT) : null;
-    const back = result === null ? null : await press(RESULT, WAY_BACK);
+    const back = result === null ? null : await press(RESULT, WAY_BACK, false);
     if (back !== null && SHOT !== null) { mkdirSync(SHOT, { recursive: true }); await page.screenshot({ path: join(SHOT, `${TAG}--${RATE}--${name}--after-the-press-on-the-way-back.png`) }).catch(() => undefined); }
     const menu = back === null ? null : await wait((id) => ((window.game.laid ? window.game.laid().startsWith(`${id}/`) : window.game.screen().id === id) && window.game.controls().some((k) => k.enabled) ? Date.now() : null), MENU);
     if (menu !== null && SHOT !== null) await page.screenshot({ path: join(SHOT, `${TAG}--${RATE}--${name}--the-menu-laid.png`) }).catch(() => undefined);
