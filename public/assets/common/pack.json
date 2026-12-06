@@ -8,8 +8,8 @@
    "file": "common-0.webp",
    "width": 2048,
    "height": 1608,
-   "bytes": 3686208,
-   "sha256": "c5b9006b7ac16b7b79c014bc22efa3fc5f061ef90a7f317aa733c68ecf399ad6"
+   "bytes": 3691554,
+   "sha256": "8b6ba1fa0a0160f1aaf3729aaceb780bba74baa22ac5f228503a09409d4ef959"
   }
  ],
  "parts": {
@@ -71,6 +71,12 @@
    "sizeL": 3.2,
    "unitL": 3.2,
    "setting": "w_horn_length_L_evolved",
+   "pxPerL": 98.534446
+  },
+  "fx-knife": {
+   "sizeL": 0.5,
+   "unitL": 0.5,
+   "setting": "shot_body_max_len_L",
    "pxPerL": 98.534446
   },
   "fx-lance": {
@@ -766,6 +772,20 @@
     "assets-src/fx-horn/original/t1_horn.png"
    ]
   },
+  "fx-knife/knife": {
+   "sheet": 0,
+   "x": 515,
+   "y": 1358,
+   "w": 49,
+   "h": 10,
+   "wL": 0.500266,
+   "hL": 0.097977,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-knife/original/t1_knife_leaf.png"
+   ]
+  },
   "fx-lance/after": {
    "sheet": 0,
    "x": 1022,
@@ -894,8 +914,8 @@
   },
   "fx-quarrel/quarrel": {
    "sheet": 0,
-   "x": 649,
-   "y": 1436,
+   "x": 1704,
+   "y": 1453,
    "w": 49,
    "h": 9,
    "wL": 0.5005,
@@ -2756,8 +2776,8 @@
   },
   "mount-destrier/rim-tail-2": {
    "sheet": 0,
-   "x": 515,
-   "y": 1358,
+   "x": 649,
+   "y": 1436,
    "w": 45,
    "h": 10,
    "wL": 0.456973,
@@ -3410,6 +3430,8 @@
   "assets-src/fx-horn/pieces/after-80.png": "bdc4ce1679e4868c820249ec1dcadbb3e00590a7a1d10fb14d07e9645bf278d2",
   "assets-src/fx-horn/pieces/gust-60.png": "62107fa5e06a08c9046e7390807f57499e6a7aaa3881914fb5757bc4c85ca136",
   "assets-src/fx-horn/pieces/gust-80.png": "d0b3a1b664fa02490155597187b12df9bd8ace0eeb897d6e5b3a4c7dacbdd90f",
+  "assets-src/fx-knife/part.json": "67623ead02cb4e2046ca16d5255b97ad85c2934abd788c5842f3a60892b09354",
+  "assets-src/fx-knife/pieces/knife.png": "7fb6360f0bf69d747aa8584a5ba9eb0da16e419c328c78c00eea3d89109ce03f",
   "assets-src/fx-lance/part.json": "f4f8a2c5e3c96ba62605d1277942001244a3c89be7919a65fb67aae2bd9dd1b5",
   "assets-src/fx-lance/pieces/after.png": "bf2a328bbc279bb165b48e3d487590951119f564f386b824b0d413c0625fe627",
   "assets-src/fx-lance/pieces/thrust-body.png": "3b67d7008a6cf5c94fa1e8af58db2acc403833e9bfb6a01d69ab82dbcb29ccbd",
@@ -3621,6 +3643,7 @@
   "assets-src/fx-frost/original/t2_frost.png": "c59bb04036d8761b172edeb37d277cfa8e820baef90ae470731136ecfb918139",
   "assets-src/fx-greatsword/original/t1_swing.png": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
   "assets-src/fx-horn/original/t1_horn.png": "21ccbb6322f5c0efb67c0b9de922a6eee9452d6b779955899f0321511c635685",
+  "assets-src/fx-knife/original/t1_knife_leaf.png": "5aea710d63fa374113b52608679f248d19821be95f89c124343dcf65d05d675b",
   "assets-src/fx-lance/original/t2_lance.png": "78eaaa52d616b343a4e2888c1891fd08af1449510ff69353afc3fcd8a7e6015c",
   "assets-src/fx-longbow/original/t1_arrow.png": "dcecb5671b498b0edf8c4efcaa88d9f26e2ad29b1e71f05f3eba5590a432def9",
   "assets-src/fx-pulse/original/t2_pulse.png": "244b999d66f0fbd9250a976b1704465b74115874ab3129f013a325bebd685e06",

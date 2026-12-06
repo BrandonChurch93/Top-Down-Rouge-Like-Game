@@ -16,7 +16,21 @@ const FILE = /^kit\/addenda\/031-[^/]+\.md$/;
 const prov = settingsProvenance as unknown as Record<string, { file: string; line: number; source: string; heading?: string } | undefined>;
 const held = settings as unknown as Record<string, { kind: string; raw: string; value: unknown; unit?: string; unitInValue?: string } | undefined>;
 const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
-const ofFile = Object.keys(prov).filter((n) => FILE.test(prov[n]!.file));
+// The settings of the addendum: the names of its list's lines, read from its file. A line a NEWER addendum set anew
+// (step 2 of addendum 031: the start value; the lead's order of Dec 5, 2026, 10:01 PM MT) is still a setting of
+// this addendum's rule: the data then holds the newer line's number, and its provenance names the newer file.
+const fileOf031 = [...new Set(Object.values(prov).map((p) => p!.file))].filter((f) => FILE.test(f));
+const headingOf031 = Object.values(prov).find((p) => FILE.test(p!.file))?.heading;
+const listOf031 = (): { name: string; number: string; unit?: string; line: number }[] => {
+  const text = lines(fileOf031[0]!), start = text.findIndex((l) => l.trim() === headingOf031);
+  const out: { name: string; number: string; unit?: string; line: number }[] = [];
+  for (let i = start + 1; start >= 0 && i < text.length && !/^#{1,6} /.test(text[i]!); i++) {
+    const m = /^- `([^`]+)` = (\S+)(?: (\S+))?$/.exec(text[i]!);
+    if (m) out.push({ name: m[1]!, number: m[2]!, unit: m[3], line: i + 1 });
+  }
+  return out;
+};
+const ofFile = fileOf031.length === 1 ? listOf031().map((l) => l.name) : [];
 const num = (name: string): number => settingNumber(name as SettingName);
 /** The one setting of the addendum whose name ends so; a name that stands twice or not at all fails by name. */
 const named = (end: string): string => {
@@ -31,7 +45,8 @@ const READS_CARRIED_FILES_MS = 60_000;
 describe('the settings of the field\'s view (addendum 031)', () => {
   it('holds every line of the addendum\'s list as one number of the data, at the line\'s number and unit, and no other setting of that file', () => {
     expect(ofFile.length).toBeGreaterThan(0);
-    const file = prov[ofFile[0]!]!.file, heading = prov[ofFile[0]!]!.heading!;
+    expect(fileOf031, 'the one file of addendum 031 the data reads').toHaveLength(1);
+    const file = fileOf031[0]!, heading = headingOf031!;
     const text = lines(file);
     const start = text.findIndex((l) => l.trim() === heading);
     expect(start, heading).toBeGreaterThanOrEqual(0);
@@ -44,15 +59,26 @@ describe('the settings of the field\'s view (addendum 031)', () => {
       listed.push(name!);
       expect(prov[name!], name).toBeDefined();
       expect(prov[name!]!.source, name).toBe('addendum');
-      expect(prov[name!]!.file, name).toBe(file);
-      expect(prov[name!]!.line, name).toBe(i + 1);
       expect(held[name!]!.kind, name).toBe('number');
-      expect(num(name!), name).toBe(Number(number));
       expect(held[name!]!.unitInValue, name).toBe(unit);
+      if (prov[name!]!.file !== file) {
+        // set anew by a newer addendum: the data holds that addendum's line, of the same name, and not this one
+        const at = prov[name!]!;
+        expect(Number(/(\d+)-[^/]+$/.exec(at.file)![1]), `${name}: ${at.file} is newer than ${file}`).toBeGreaterThan(Number(/(\d+)-[^/]+$/.exec(file)![1]));
+        const newer = /^- `([^`]+)` = (\S+)(?: (\S+))?$/.exec(lines(at.file)[at.line - 1]!);
+        expect(newer?.[1], `${at.file} line ${at.line}`).toBe(name);
+        expect(num(name!), name).toBe(Number(newer![2]));
+        expect(newer![3], name).toBe(unit);
+      } else {
+        expect(prov[name!]!.line, name).toBe(i + 1);
+        expect(num(name!), name).toBe(Number(number));
+      }
       // a length carries its unit in its value, as the name says; no other line carries one
       expect(unit, name).toBe(name!.endsWith('_s') && !name!.endsWith('_per_s') ? 's' : undefined);
     }
     expect([...ofFile].sort()).toEqual([...listed].sort());
+    // no setting of the data names this file but a line of its list
+    for (const n of Object.keys(prov)) if (prov[n]!.file === file) expect(listed, n).toContain(n);
     // every one of them is named by a numbered rule of the addendum, in code marks
     const rules = text.filter((l) => /^\d+\. /.test(l));
     for (const name of listed) expect(rules.some((l) => l.includes(`\`${name}\``)), `${file}: a rule that names ${name}`).toBe(true);
@@ -70,7 +96,7 @@ describe('the settings of the field\'s view (addendum 031)', () => {
     expect(share).toBeGreaterThan(0);
     expect(share).toBeLessThanOrEqual(1);
     // the two lengths rule 3 names, the plan's own settings
-    const text = lines(prov[ofFile[0]!]!.file);
+    const text = lines(fileOf031[0]!);
     const rule = text.find((l) => /^\d+\. /.test(l) && l.includes(`\`${named('_full_share')}\``) && l.includes(`\`${named('_hold_s')}\``));
     expect(rule, 'the rule that names the hold and the share').toBeDefined();
     const lengths = [...rule!.matchAll(/`([a-z_]*level_length_s)`/g)].map((m) => m[1]!);
@@ -141,5 +167,42 @@ describe('the start values a ride may carry for the field\'s view (addendum 032)
     const shown = rules.map((l) => /hundredths[^:]*: ((?:\d+, )+\d+) \(today\)/.exec(l)).find((x) => x !== null);
     expect(shown, `${at.file}: the rule that shows the values as hundredths`).toBeDefined();
     expect(shown![1]!.split(',').map((s) => Number(s.trim())), name).toEqual(written.map((v) => Math.round(v * 100)));
+  }, READS_CARRIED_FILES_MS);
+});
+
+// The start value the review copy carries before Brandon has picked (kit/addenda/034; the lead's order of Dec 5,
+// 2026, 5:35 PM MT): one setting, one number, read from the addendum's own line by its row of
+// pipeline/addenda.where.tsv. Neither its name nor its number nor the list's name is typed here: the name and the
+// number are the line's, and the list it must be a row of is the setting the addendum's own paragraph under the
+// heading names in code marks ("a share of today's view ... and a row of" that list).
+describe('the start value the review copy carries (addendum 034)', () => {
+  const FILE_OF_REVIEW = /^kit\/addenda\/034-[^/]+\.md$/;
+
+  it('holds the addendum\'s one line as one number: a share of today\'s view and a row of the list its own paragraph names; a numbered rule names it', () => {
+    const of = Object.keys(prov).filter((n) => FILE_OF_REVIEW.test(prov[n]!.file));
+    expect(of, 'the settings of addendum 034').toHaveLength(1);
+    const name = of[0]!, at = prov[name]!;
+    expect(at.source, name).toBe('addendum');
+    const text = lines(at.file);
+    const m = /^- `([^`]+)` = (\S+)$/.exec(text[at.line - 1]!);
+    expect(m, text[at.line - 1]).not.toBeNull();
+    expect(m![1], name).toBe(name);
+    const h = held[name]!;
+    expect(h.kind, name).toBe('number');
+    expect(h.raw, name).toBe(m![2]);
+    expect(num(name), name).toBe(Number(m![2]));
+    // a share of today's view: above 0 and not over the whole
+    expect(num(name) > 0 && num(name) <= 1, `${name}: ${num(name)}`).toBe(true);
+    // the paragraph between the heading and the line: the settings it names in code marks, other than itself
+    const start = text.findIndex((l) => l.trim() === at.heading);
+    expect(start, at.heading).toBeGreaterThanOrEqual(0);
+    const above = text.slice(start + 1, at.line - 1).join('\n');
+    const lists = [...above.matchAll(/`([^`]+)`/g)].map((x) => x[1]!).filter((n) => n !== name && held[n]?.kind === 'list');
+    expect(lists, `${at.file}: the list the paragraph under ${at.heading} names`).toHaveLength(1);
+    expect(prov[lists[0]!]!.source, lists[0]).toBe('addendum');
+    expect(held[lists[0]!]!.value, `${name} a row of ${lists[0]!}`).toContain(num(name));
+    // a numbered rule names the setting in code marks
+    const rules = text.filter((l) => /^\d+\. /.test(l));
+    expect(rules.some((l) => l.includes(`\`${name}\``)), `${at.file}: a rule that names ${name}`).toBe(true);
   }, READS_CARRIED_FILES_MS);
 });

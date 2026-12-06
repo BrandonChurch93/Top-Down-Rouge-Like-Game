@@ -34,7 +34,7 @@ import { RIDGE, RIDGE_CARRIERS, RIDGE_RULE, ridgeMeasures, ridges } from '../../
 import { barriersStep, lowerBarrier, raiseBarrier } from '../../../../src/sim/field/barriers';
 import { tellWayOut, wayOut, wayOutCounts } from '../../../../src/sim/rider/way-out';
 import { makeBed } from '../ridges-bed';
-import { beatsOf, half, makeEliteBed, NEVER, start } from './bed';
+import { atWindowItself, beatsOf, half, makeEliteBed, NEVER, start } from './bed';
 import type { EliteBed } from './bed';
 
 /** The clock's limit of each test (two beds, not the real loop). No rule reads it. */
@@ -207,7 +207,7 @@ function regulars(shut: boolean): Answer {
   const LAND = 'LA4';
   const CUT = 'Cut-in, Pack Flanker';
   const m = ridgeMeasures();
-  const b = makeBed();
+  const b = atWindowItself(makeBed());
   b.step();
   reader(b.ctx.modules.rider);
   const source: Enemy = b.put(bodyId(b.data, LAND, RIDGE_CARRIERS[0]!), 'regular', { x: b.state.rider.pos.x - b.state.view.w * TWO * TWO, y: b.state.rider.pos.y });

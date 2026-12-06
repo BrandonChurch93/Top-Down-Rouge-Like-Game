@@ -41,6 +41,17 @@
    "cal",
    "open-1",
    "open-2"
+  ],
+  "t1_dread_death.png": [
+   "cal",
+   "dreaddeath-1",
+   "dreaddeath-2",
+   "dreaddeath-3"
+  ],
+  "t1_dread_open.png": [
+   "cal",
+   "dreadopen-1",
+   "dreadopen-2"
   ]
  },
  "steady": [
@@ -51,6 +62,32 @@
  },
  "whole": [
   "death",
-  "open"
- ]
+  "open",
+  "dreaddeath",
+  "dreadopen"
+ ],
+ "hoodScale": {
+  "said": "The sheets of his stronger form (EN9-2, the doubled crossbow): on the approved EN9-2 the doubled bow's upper limb stands above his hood, so the scale figure's whole paint is taller than the man. On these sheets the scale figure is measured from the hood's top (the highest paint in its left `share`, where the hood stands and the bow does not) to its boots, and that height is set to reference.heightPx as the plain sheets' whole height is.",
+  "share": 0.45,
+  "sheets": [
+   "t1_dread_death.png",
+   "t1_dread_open.png",
+   "t3_dread_arms.png",
+   "t1_dread_aim_down.png"
+  ]
+ },
+ "joins": {
+  "said": "A thing painted apart from the pose that holds it (the doubled bow as it leaves his hands): the island of paint that lies inside `box` on the sheet belongs to the key `to`, and is no body of its own.",
+  "t1_dread_death.png": [
+   {
+    "box": [
+     690,
+     395,
+     860,
+     620
+    ],
+    "to": "dreaddeath-1"
+   }
+  ]
+ }
 }

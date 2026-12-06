@@ -3,6 +3,13 @@
 // (./painter.ts), its clips timed by the rules' own kit of a Bombardier's fight (src/sim/boss/bombardier.ts)
 // and by his signature, Hold Still (bombardier-la1.ts).
 //
+// HIS STRONGER FORM (the card, l.75: "Stronger form EN9-3, drawn: one great barrel on its back with three lit
+// fuses on the lid"; l.99: "Added attack Bo4 Great Barrel"): the item says it by its picture (src/contracts/
+// world.ts, WorldItem.picture; ./big.ts, STRONGER_PICTURE). His arrival and the Great Barrel are painted with
+// the great barrel; every other clip of the stronger form is the plain form's, the frame of kegs on his back.
+// STRONGER and PLAIN say which. WOULD FAULT, and is said in the part's RECIPE.md: in the stronger form he walks
+// in under one great barrel and then rests, lobs and rolls with the frame of three kegs on his back.
+//
 // The item says (src/scenes/level/model.ts): `state`, the word of the role's bag (start, windup, tell, strike,
 // recovery, rest, opening, beat) or the fight's (entry); `stateSince`, `until`; `card`, the code of the card
 // played. A pose of his is not always a key of its own clip: the card gives more poses than keys were painted
@@ -15,6 +22,11 @@
 //    the word the role's stand already carries, bombardier.ts selfBlast), which no item says today.
 //  - Whether a keg of a Keg Lob was thrown: a throw the rider lost him at (Hold Still, a later throw) and a
 //    throw the way-out check cancelled still show the throw's poses, on the kit's own ticks.
+//  - That he has lost the rider (Hold Still, l.94: "It holds the lit keg, sniffing, until the fuse burns its
+//    paw"; l.97, poses 1 and 2). The rules keep the tick (bombardier-la1.ts, HoldStillOwn.lost) and the bag's
+//    phase stays the Keg Lob's tell and strike, so the item says a throw. The three keys of the hunt are in the
+//    part and play under a word of their own (`lost`, asked of the lead for kit/REQUESTS.md on Dec 5, 2026: the
+//    bag's pose from the tick it loses him, `until` the tick the keg drops), which no item says today.
 import { settingNumber } from '../../../data/index';
 import { bombardierKit } from '../../../sim/boss/bombardier';
 import { buildData } from '../../../sim/contract/data';
@@ -23,31 +35,47 @@ import type { Clip } from '../clip';
 import { easeOut } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, attackOf, bigPoseAt, even } from './big';
+import { BIG_SHARES, STRONGER_PICTURE, attackOf, bigPoseAt, even } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
-import { bigTimes, bossMovePoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from './plan';
+import { bigTimes, bossMovePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from './plan';
 
 /** The part of assets-src/ that holds his keys. Its id, pack and form are the part's own (keys.json). */
 export const BADGER_PART: PartName = 'body-la1-powder-badger';
 
-/** The words the Bombardier's bag gives the regular form's three attacks, and each one's kit card (src/sim/boss/bombardier.ts). */
+/**
+ * The words the Bombardier's bag gives the regular form's three attacks and the Great Barrel the stronger form's
+ * loop adds, and each one's kit card (src/sim/boss/bombardier.ts).
+ */
 const LOB = 'lob';
 const ROLL = 'roll';
 const RING = 'ring';
-const CODES = { [LOB]: 'Bo1', [ROLL]: 'Bo2', [RING]: 'Bo3' } as const;
+const BARREL = 'barrel';
+const CODES = { [LOB]: 'Bo1', [ROLL]: 'Bo2', [RING]: 'Bo3', [BARREL]: 'Bo4' } as const;
 /** The bag's words for the tick before its first attack, for the Keg Lob's wind-up and for a stand (bombardier.ts, BombardierPhase; beat.ts). */
 const START = 'start';
 const WINDUP = 'windup';
 const BEAT = 'beat';
 /** The word the role's stand carries for the stun of a blast of his own (bombardier.ts, selfBlast): no item says it today. */
 const BLASTED = 'blasted';
+/** The word asked for the time he has lost the rider and hunts for him, the lit keg in his paw (Hold Still): no item says it today. */
+const LOST = 'lost';
 /** The clips of his own poses: the throws of a Keg Lob, the singed paw, the first poses of the opening, the sniff. */
 const THROWS = 'lob-throw';
 const SINGED = 'singed';
 const COUGH = 'open-first';
 const SNIFF = 'sniff';
+/**
+ * The clips of the Great Barrel's tell (the card, l.90, "7: unshoulders the barrel with both arms; sets it down;
+ * slaps the lid; first fuse burning; turns to run; running (walk cycle at Run); looks back over its shoulder
+ * (held as the last fuse burns)"): the four keys of the wind-up, in which the barrel is painted; the turn; the
+ * run's four; the look back.
+ */
+const SET = 'barrel-tell';
+const TURN_TO_RUN = 'barrel-turn';
+const RUN = 'barrel-run';
+const LOOK = 'barrel-look';
 
 /**
  * Which key a pose shows where it is not the key of its own clip and number (the card's lines, l.85 to l.87,
@@ -63,6 +91,10 @@ const SNIFF = 'sniff';
  *  - Hold Still, "3, the yelp, paw flung open, the keg falling; 4, shaking the singed paw, held and breathing
  *    as the opening pose; 5, it relights the match": the relight is the entry's third, where he blows on the match.
  *  - The throws of a Keg Lob: the follow-through of the keg just thrown, then the three poses of the next keg's tell.
+ *  - Great Barrel (the stronger form), strike, "1: the barrel bursts as the damage starts". PICK (the card names
+ *    the barrel and no pose of his): the look back over his shoulder, a paw before his face, the pose the tell
+ *    ends on. Its recovery, "3: wherever it stands, into the opening pose": the first poses of the opening, as
+ *    the Powder Ring's three. To undo: other keys here.
  */
 const SHOWN: Readonly<Record<string, readonly string[]>> = {
   'lob-recovery': ['lob-rec-1', 'lob-rec-2', 'entry-4'],
@@ -74,7 +106,36 @@ const SHOWN: Readonly<Record<string, readonly string[]>> = {
   [SINGED]: ['hold-2', 'hold-3', 'entry-3'],
   [COUGH]: ['cough-1', 'soot-1'],
   [SNIFF]: ['hold-1'],
+  'barrel-strike': ['barrel-look-1'],
+  'barrel-recovery': ['cough-1', 'soot-1', 'open-1'],
+  [SET]: ['barrel-tell-1', 'barrel-tell-2', 'barrel-tell-3', 'barrel-tell-4'],
+  [TURN_TO_RUN]: ['barrel-turn-1'],
+  [RUN]: ['barrel-run-1', 'barrel-run-2', 'barrel-run-3', 'barrel-run-4'],
+  [LOOK]: ['barrel-look-1'],
 };
+
+/**
+ * THE STRONGER FORM'S KEYS, clip by clip: the plain clip and the clip that shows in its place while the item
+ * says the stronger picture, key for key. The arrival: he comes in backside first under the one great barrel
+ * of EN9-3.
+ */
+export const STRONGER: Readonly<Record<string, string>> = { entry: 'dreadentry' };
+
+/**
+ * THE CLIPS THE STRONGER FORM ALONE PLAYS, and the plain clip each falls back to, FRAME BY FRAME ("A painter
+ * that has no further picture of a body draws its first", src/contracts/world.ts): each such pose names its
+ * plain key (BigPose.plain) and the painter shows it where the book holds no frame of the stronger one. PICK
+ * (the plain form has no Great Barrel): the wind-up falls back to the Powder Ring's tell, where he hoists a keg,
+ * sets it down and crouches; the turn and the run to his walk; the look back to the watch of a Fuse Roll, a paw
+ * shading his eyes. To undo: another clip here.
+ */
+export const PLAIN: Readonly<Record<string, string>> = { [SET]: 'ring-tell', [TURN_TO_RUN]: 'move', [RUN]: 'move', [LOOK]: 'watch' };
+
+/** A key of the part that the stronger form alone shows (`dreadentry-2`, `barrel-tell-1`): no key of the plain form. */
+export function strongerBadgerKey(key: string): boolean {
+  const clip = key.slice(0, key.lastIndexOf('-'));
+  return Object.values(STRONGER).includes(clip) || clip in PLAIN;
+}
 
 /** Longest holds in one breath of a held pose, as the opening breathes (./big.ts, HOLDS_A_BREATH: the code's own). */
 const HOLDS_A_BREATH = 4;
@@ -112,12 +173,26 @@ export function badgerBody(part: PartName = BADGER_PART): BigBody {
       if (!(nth >= 1 && nth <= n(of))) throw new Error(`The part ${part} holds no key ${frame}; the Powder-Badger's pose ${clip} stands on it`);
     }
   }
+  // his stronger form: a key for every key of the plain clip it stands for, and a plain clip under every clip of its own
+  for (const [plain, strong] of Object.entries(STRONGER)) {
+    if (n(strong) !== n(plain)) throw new Error(`The part ${part} holds ${n(strong)} keys of the clip ${strong}; the stronger form stands on the plain form's ${n(plain)} of ${plain}`);
+  }
+  for (const [strong, plain] of Object.entries(PLAIN)) { n(strong); n(plain); }
   /** The poses of a clip: the card's where SHOWN names them, else the part's painted keys. */
   const poses = (clip: string): number => SHOWN[clip]?.length ?? n(clip);
   const card = (word: keyof typeof CODES, c: { name: string; tellS: number; recoveryS: number }, strikeS: number): BigAttack =>
     cardAttack(word, word, { name: c.name, code: CODES[word], tellS: c.tellS, strikeS, recoveryS: c.recoveryS }, poses, times);
   const gap = ticksOf(kit.lob.gapS), kegs = kit.lob.count, quick = ticksOf(settingNumber('boss_flinch_s'));
   const singed = ticksOf(settingNumber('badger.singed_paw_open_s'));
+  // THE HUNT'S LENGTH, by the rules (bombardier.ts, lobOn and `next`; bombardier-la1.ts, `rings` and `recovers`):
+  // he loses the rider on the tick of a later throw, a gap after the throw before it, and drops the keg when
+  // the ring of that throw before has burst, its tell and its strike after it was thrown.
+  const hunt = Math.max(ticksOf(kit.lob.tellS) + Math.max(1, ticksOf(kit.lob.strikeS)) - gap, 1);
+  // THE GREAT BARREL'S TIMES, by the rules (bombardier.ts, `act`: "it unshoulders the great barrel ..., sets it
+  // down and slaps the lid; then it runs away", from the tick the wind-up ends): the wind-up, and the run's cycle
+  // at the gait Run (./plan.ts, bossRunPoseRate).
+  const windup = Math.max(ticksOf(kit.barrel.windupS), 1);
+  const stride = even(n(RUN), (n(RUN) * stepHz()) / bossRunPoseRate(), true);
   const clips: BigClips = {
     entry: even(n('entry'), n('entry') * times.entryKey),
     move: even(n('move'), (n('move') * stepHz()) / bossMovePoseRate(), true),
@@ -132,6 +207,8 @@ export function badgerBody(part: PartName = BADGER_PART): BigBody {
       // clip is the longest roll, and a shorter one begins further into it.
       card(ROLL, kit.roll, kit.roll.longL / kit.runLs),
       card(RING, kit.ring, kit.ring.strikeS),
+      // Great Barrel (the stronger form's loop alone plays it): the tell's poses are his own (`own`, below)
+      card(BARREL, kit.barrel, kit.barrel.strikeS),
     ],
     own: {
       // The wind-up before the first throw (card Bo1): the three poses of a throw's tell, split evenly.
@@ -142,6 +219,12 @@ export function badgerBody(part: PartName = BADGER_PART): BigBody {
       [BEAT]: { prefix: SINGED, clip: singedClip(singed, quick) },
       // PICK (the card, l.98, orders the self-blast's four keys and times none): they split the stun evenly.
       [BLASTED]: { prefix: 'blast', clip: even(n('blast'), Math.max(1, ticksOf(kit.stunS ?? 0))) },
+      // HOLD STILL, THE HUNT (l.93 "the Badger's ears swing about, hunting"; l.97 "sniffing left and right, the
+      // fuse burning short"): he listens, sniffs to the left, sniffs to the right, and the keg's fuse is long,
+      // half and a stub. PICK (the card orders the poses and times none): they split the hunt evenly and end
+      // on the tick the keg drops (`until`), so the stub is what he holds as he yelps; a hunt the first loop's
+      // longer tell made longer holds its first key for the more. To undo: other starts here.
+      [LOST]: { prefix: 'hunt', clip: even(n('hunt'), hunt) },
     },
     times,
     motion: m,
@@ -179,14 +262,43 @@ export function badgerBody(part: PartName = BADGER_PART): BigBody {
       const tilt = key === 0 ? m.tiltRad * (1 - easeOut(share)) : key === parts - 1 ? -m.tiltRad * easeOut(share) : 0;
       return shown({ frame: '', clip: THROWS, key, t: run, squash: 0, tilt, alpha: 1 });
     }
-    if (at.state === 'recovery' && attackOf(clips, at.card)?.prefix === RING) {
-      // "Recovery: straight into the opening" (the kit's card Bo3): no time of its own; the tick it may show is the opening's first pose
+    if (at.state === 'tell' && attackOf(clips, at.card)?.prefix === BARREL) {
+      // THE GREAT BARREL (card Bo4; the card, l.90, orders the seven poses and times none but by the rules: the
+      // wind-up, then "it runs away at Run", then "there it stands", bombardier.ts `act`).
+      //  - Through the wind-up the four keys that hold the barrel: unshoulders, sets it down, slaps the lid, the
+      //    fuse takes. PICK (no line times the four): they split the wind-up evenly. The barrel is painted in
+      //    these keys with its base on the key's ground point from the second on, where the ring's middle is (the
+      //    rules set it "where the Bombardier stands when the tell starts"); from the tick the wind-up ends the
+      //    set barrel is the effects' painter's piece (body-la1-great-barrel) on the same point.
+      //  - From the tick the wind-up ends: the turn, for as long as one key of the run stands; then the run's
+      //    cycle while the rules move him; where they stand him (the ring's wall, a wall of the map, a prop),
+      //    the look back over his shoulder, held and breathing. PICK ("looks back over its shoulder (held as
+      //    the last fuse burns)"; the rules run him as far as his way is open, which may be to the burst): the
+      //    look back is shown where he stands, not while the rules still move him, so no held key slides over
+      //    the ground. To undo: the look back from the tick the last fuse begins to burn, here.
+      const tell = attackOf(clips, at.card)!.tell;
+      const run = since ?? (left !== undefined ? clamp(tell.ticks + (at.first === true ? times.extraTell : 0) - left, 0, Number.MAX_SAFE_INTEGER) : 0);
+      if (run < windup) {
+        const parts = SHOWN[SET]!.length, key = clamp(Math.floor((run * parts) / windup), 0, parts - 1);
+        return shown({ frame: '', clip: SET, key, t: run, squash: 0, tilt: 0, alpha: 1 });
+      }
+      const after = run - windup, each = stride.ticks / SHOWN[RUN]!.length;
+      if (after < each) return shown({ frame: '', clip: TURN_TO_RUN, key: 0, t: after, squash: 0, tilt: 0, alpha: 1 });
+      if (at.speed !== undefined && at.speed > 0) {
+        const into = (after - each) % stride.ticks;
+        return shown({ frame: '', clip: RUN, key: clamp(Math.floor(into / each), 0, SHOWN[RUN]!.length - 1), t: into, squash: 0, tilt: m.tiltRad * BIG_SHARES.walkLean, alpha: 1 });
+      }
+      return shown({ frame: '', clip: LOOK, key: 0, t: after, squash: breathing(after), tilt: 0, alpha: 1 });
+    }
+    if (at.state === 'recovery' && (attackOf(clips, at.card)?.prefix === RING || attackOf(clips, at.card)?.prefix === BARREL)) {
+      // "Recovery: straight into the opening" (the kit's card Bo3), "Recovery: none for the barrel" (Bo4): no time of its own; the tick it may show is the opening's first pose
       return shown({ frame: '', clip: COUGH, key: 0, t: 0, squash: 0, tilt: 0, alpha: 1 });
     }
     if (at.state === 'opening' || at.state === 'open') {
       // THE OPENING BEGINS WITH THE COUGH AND THE SOOT (l.87: "straight into the opening pose, first a cough,
       // then soot shaken off, then the sit"): the regular form's opening always follows its Powder Ring
-      // (bombardier.ts, orderOf). PICK (no line times the two): each stands one key of the entry
+      // (bombardier.ts, orderOf), the stronger form's its Great Barrel, whose three poses of a recovery are
+      // not named (SHOWN, above). PICK (no line times the two): each stands one key of the entry
       // (`boss_entry_key_s`); the sit holds what is left. To undo: another time here.
       const run = since ?? (left !== undefined ? times.opening - left : undefined);
       const each = times.entryKey, first = SHOWN[COUGH]!.length;
@@ -202,7 +314,19 @@ export function badgerBody(part: PartName = BADGER_PART): BigBody {
     return undefined;
   };
 
-  const living = (at: BigMoment, now: number): BigPose => own(at, now) ?? shown(bigPoseAt(clips, at, now));
+  /** The pose of the form the item asks (STRONGER, PLAIN): `strong`, the item says the stronger picture. */
+  const formed = (pose: BigPose, strong: boolean): BigPose => {
+    const [of, nth] = keyOf(pose.frame);
+    // a key of the arrival shown in another clip (the grin after a Keg Lob, the match relit in Hold Still) stays
+    // the plain form's: its neighbours in that clip are, and the great barrel would come and go on his back
+    const further = pose.clip === of ? STRONGER[of] : undefined;
+    if (further !== undefined) return strong ? { ...pose, frame: `${further}-${nth}`, plain: pose.frame } : pose;
+    const first = PLAIN[of];
+    if (first === undefined) return pose;
+    const plain = `${first}-${Math.min(nth, keys.clips[first]!)}`;
+    return strong ? { ...pose, plain } : { ...pose, frame: plain };
+  };
+  const living = (at: BigMoment, now: number): BigPose => formed(own(at, now) ?? shown(bigPoseAt(clips, at, now)), at.picture === STRONGER_PICTURE);
   const poseAt = (item: BigMoment, now: number): BigPose => {
     const at = momentOf(item);
     if (at.deadAt === undefined) return living(at, now);

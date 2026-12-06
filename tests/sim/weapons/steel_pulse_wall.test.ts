@@ -33,7 +33,7 @@ import { mutationId, pulsedName } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { checkRows } from './helper';
-import { LOOP_MS, carry, firstOf, holdDrops, made, put } from './made_loop';
+import { LOOP_MS, carry, firstOf, holdDrops, levelTicks, made, put } from './made_loop';
 import type { Made } from './made_loop';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
@@ -191,7 +191,9 @@ let found: Case | undefined;
 function theCase(): Case {
   if (found !== undefined) return found;
   let last: Vec | undefined;
-  for (let rode = 1; ; rode++) {
+  // The loop's bound: the level's own length in ticks (a ride of the case is no longer).
+  const most = levelTicks(firstOf(ROLE).level);
+  for (let rode = 1; rode <= most; rode++) {
     const c = walled(rode, null);
     if (c === null) continue;
     if (c.asked !== null) return (found = c);
@@ -199,6 +201,7 @@ function theCase(): Case {
     if (last !== undefined && last.x === c.knight.x && last.y === c.knight.y) throw new Error(`no pulse laid a push on the body by the wall: the knight stood after ${rode} ticks`);
     last = c.knight;
   }
+  throw new Error(`no pulse laid a push on the body by the wall in the ${most} ticks of its level`);
 }
 
 let twinned: Case | undefined;

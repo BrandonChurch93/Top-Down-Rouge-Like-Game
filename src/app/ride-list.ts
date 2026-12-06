@@ -21,7 +21,7 @@
 import { fusions } from '../data/index';
 import { poolOf } from '../sim/cards/hand';
 import { fusionParents, kindOf } from '../sim/cards/pool';
-import type { Slot, State } from '../sim/contract/index';
+import type { RunStart, Slot, State } from '../sim/contract/index';
 import { partnerItems } from '../ui/card-lines';
 import { itemAddress, shownItem } from '../ui/item-art';
 
@@ -38,4 +38,15 @@ export function ridePictures(state: State): string[] {
   const evolved = pool.map((item) => shownItem({ item, form: EVOLVED }));
   const fused = Object.keys(fusions).filter((id) => { const parents = fusionParents(id); return parents.length > 0 && parents.every((parent) => open.has(parent)); });
   return [...new Set([...pool, ...partners, ...evolved, ...fused].map(itemAddress))].sort();
+}
+
+/**
+ * The same list from a ride's START, before the ride is begun: the page asks for the pictures at the press,
+ * beside the land (the lead's ruling of Dec 5, 2026, 9:10 PM MT: "the icons are asked at the press beside the
+ * land"), when no state of the ride stands yet. The pool is the start's own (`poolOf` reads the starter, the
+ * bought unlocks and the loan of `state.meta.start` and nothing else of the state), so the list is the one the
+ * ride is told when it begins; tests/app/ride-at-press.test.ts holds the two equal on a ride begun.
+ */
+export function startPictures(start: RunStart): string[] {
+  return ridePictures({ meta: { start } } as unknown as State);
 }

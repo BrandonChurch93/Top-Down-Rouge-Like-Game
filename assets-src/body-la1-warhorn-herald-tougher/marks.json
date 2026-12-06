@@ -1,0 +1,286 @@
+{
+ "made_by": [
+  "make.py",
+  "assets-src/body-la1-warhorn-herald/cut-keys.py",
+  "assets-src/body-la1-warhorn-herald/danger.py",
+  "assets-src/body-la1-warhorn-herald/derive.py"
+ ],
+ "files": {
+  "assets-src/body-la1-warhorn-herald-tougher/keys/arrival-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_arrival.png",
+   "sha256": "65b9503a13fd6b173a3e564c33d8315df1eb94115e007ee0e337ce4ebb84923a"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/arrival-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_arrival.png",
+   "sha256": "65b9503a13fd6b173a3e564c33d8315df1eb94115e007ee0e337ce4ebb84923a"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/arrival-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_arrival.png",
+   "sha256": "65b9503a13fd6b173a3e564c33d8315df1eb94115e007ee0e337ce4ebb84923a"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/arrival-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_arrival.png",
+   "sha256": "65b9503a13fd6b173a3e564c33d8315df1eb94115e007ee0e337ce4ebb84923a"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/arrival-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_arrival.png",
+   "sha256": "65b9503a13fd6b173a3e564c33d8315df1eb94115e007ee0e337ce4ebb84923a"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/arrival-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_arrival.png",
+   "sha256": "65b9503a13fd6b173a3e564c33d8315df1eb94115e007ee0e337ce4ebb84923a"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/arrival-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_arrival.png",
+   "sha256": "65b9503a13fd6b173a3e564c33d8315df1eb94115e007ee0e337ce4ebb84923a"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/arrival-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_arrival.png",
+   "sha256": "65b9503a13fd6b173a3e564c33d8315df1eb94115e007ee0e337ce4ebb84923a"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/arrival-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_arrival.png",
+   "sha256": "65b9503a13fd6b173a3e564c33d8315df1eb94115e007ee0e337ce4ebb84923a"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/death-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_death.png",
+   "sha256": "8ef659dee79b015c80958b313190bdd96b50b4d9dc7bec4d7399018d9ee518f8"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/death-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_death.png",
+   "sha256": "8ef659dee79b015c80958b313190bdd96b50b4d9dc7bec4d7399018d9ee518f8"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/death-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_death.png",
+   "sha256": "8ef659dee79b015c80958b313190bdd96b50b4d9dc7bec4d7399018d9ee518f8"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/death-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_death.png",
+   "sha256": "8ef659dee79b015c80958b313190bdd96b50b4d9dc7bec4d7399018d9ee518f8"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/death-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_death.png",
+   "sha256": "8ef659dee79b015c80958b313190bdd96b50b4d9dc7bec4d7399018d9ee518f8"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/death-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_death.png",
+   "sha256": "8ef659dee79b015c80958b313190bdd96b50b4d9dc7bec4d7399018d9ee518f8"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/death-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_death.png",
+   "sha256": "8ef659dee79b015c80958b313190bdd96b50b4d9dc7bec4d7399018d9ee518f8"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/death-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_death.png",
+   "sha256": "8ef659dee79b015c80958b313190bdd96b50b4d9dc7bec4d7399018d9ee518f8"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/death-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_death.png",
+   "sha256": "8ef659dee79b015c80958b313190bdd96b50b4d9dc7bec4d7399018d9ee518f8"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/hit-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png",
+   "sha256": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/hit-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png",
+   "sha256": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/hit-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png",
+   "sha256": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/hit-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png",
+   "sha256": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/hit-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png",
+   "sha256": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/hit-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png",
+   "sha256": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/idle-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png",
+   "sha256": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/idle-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png",
+   "sha256": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/idle-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png",
+   "sha256": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/idle-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png",
+   "sha256": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/idle-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png",
+   "sha256": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/idle-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png",
+   "sha256": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/move-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t2_move.png",
+   "sha256": "e2a283e5237d498dfd153b01e89aa6cb3a0a156ff121d6d56c1ddf61362f3a77"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/move-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t2_move.png",
+   "sha256": "e2a283e5237d498dfd153b01e89aa6cb3a0a156ff121d6d56c1ddf61362f3a77"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/move-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t2_move.png",
+   "sha256": "e2a283e5237d498dfd153b01e89aa6cb3a0a156ff121d6d56c1ddf61362f3a77"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/move-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t2_move.png",
+   "sha256": "e2a283e5237d498dfd153b01e89aa6cb3a0a156ff121d6d56c1ddf61362f3a77"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/move-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t2_move.png",
+   "sha256": "e2a283e5237d498dfd153b01e89aa6cb3a0a156ff121d6d56c1ddf61362f3a77"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/move-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t2_move.png",
+   "sha256": "e2a283e5237d498dfd153b01e89aa6cb3a0a156ff121d6d56c1ddf61362f3a77"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/move-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t2_move.png",
+   "sha256": "e2a283e5237d498dfd153b01e89aa6cb3a0a156ff121d6d56c1ddf61362f3a77"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/move-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t2_move.png",
+   "sha256": "e2a283e5237d498dfd153b01e89aa6cb3a0a156ff121d6d56c1ddf61362f3a77"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/move-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t2_move.png",
+   "sha256": "e2a283e5237d498dfd153b01e89aa6cb3a0a156ff121d6d56c1ddf61362f3a77"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/move-4.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t2_move.png",
+   "sha256": "e2a283e5237d498dfd153b01e89aa6cb3a0a156ff121d6d56c1ddf61362f3a77"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/move-4.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t2_move.png",
+   "sha256": "e2a283e5237d498dfd153b01e89aa6cb3a0a156ff121d6d56c1ddf61362f3a77"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/move-4.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t2_move.png",
+   "sha256": "e2a283e5237d498dfd153b01e89aa6cb3a0a156ff121d6d56c1ddf61362f3a77"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/recovery-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_recovery.png",
+   "sha256": "cf2ce6bc463f2499fb0d1ed7aaac09d2d6357cdf1a2fe837c9f6d39dbdbbcb61"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/recovery-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_recovery.png",
+   "sha256": "cf2ce6bc463f2499fb0d1ed7aaac09d2d6357cdf1a2fe837c9f6d39dbdbbcb61"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/recovery-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_recovery.png",
+   "sha256": "cf2ce6bc463f2499fb0d1ed7aaac09d2d6357cdf1a2fe837c9f6d39dbdbbcb61"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/recovery-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_recovery.png",
+   "sha256": "cf2ce6bc463f2499fb0d1ed7aaac09d2d6357cdf1a2fe837c9f6d39dbdbbcb61"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/recovery-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_recovery.png",
+   "sha256": "cf2ce6bc463f2499fb0d1ed7aaac09d2d6357cdf1a2fe837c9f6d39dbdbbcb61"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/recovery-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_recovery.png",
+   "sha256": "cf2ce6bc463f2499fb0d1ed7aaac09d2d6357cdf1a2fe837c9f6d39dbdbbcb61"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/recovery-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_recovery.png",
+   "sha256": "cf2ce6bc463f2499fb0d1ed7aaac09d2d6357cdf1a2fe837c9f6d39dbdbbcb61"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/recovery-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_recovery.png",
+   "sha256": "cf2ce6bc463f2499fb0d1ed7aaac09d2d6357cdf1a2fe837c9f6d39dbdbbcb61"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/recovery-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_recovery.png",
+   "sha256": "cf2ce6bc463f2499fb0d1ed7aaac09d2d6357cdf1a2fe837c9f6d39dbdbbcb61"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/strike-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_strike.png",
+   "sha256": "6ead44e29731ad68bb0b8457f1d040dccf90f9df4f418c0b3b2c6a98b4a15510"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/strike-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_strike.png",
+   "sha256": "6ead44e29731ad68bb0b8457f1d040dccf90f9df4f418c0b3b2c6a98b4a15510"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/strike-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_strike.png",
+   "sha256": "6ead44e29731ad68bb0b8457f1d040dccf90f9df4f418c0b3b2c6a98b4a15510"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/strike-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_strike.png",
+   "sha256": "6ead44e29731ad68bb0b8457f1d040dccf90f9df4f418c0b3b2c6a98b4a15510"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/strike-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_strike.png",
+   "sha256": "6ead44e29731ad68bb0b8457f1d040dccf90f9df4f418c0b3b2c6a98b4a15510"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/strike-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_strike.png",
+   "sha256": "6ead44e29731ad68bb0b8457f1d040dccf90f9df4f418c0b3b2c6a98b4a15510"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/strike-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_strike.png",
+   "sha256": "6ead44e29731ad68bb0b8457f1d040dccf90f9df4f418c0b3b2c6a98b4a15510"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/strike-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_strike.png",
+   "sha256": "6ead44e29731ad68bb0b8457f1d040dccf90f9df4f418c0b3b2c6a98b4a15510"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/strike-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_strike.png",
+   "sha256": "6ead44e29731ad68bb0b8457f1d040dccf90f9df4f418c0b3b2c6a98b4a15510"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/windup-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_windup.png",
+   "sha256": "c14cee612c723ea1b46ab17f2dfed86287df0d5e500c781b014bdf4d7fac8990"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/windup-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_windup.png",
+   "sha256": "c14cee612c723ea1b46ab17f2dfed86287df0d5e500c781b014bdf4d7fac8990"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/windup-1.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_windup.png",
+   "sha256": "c14cee612c723ea1b46ab17f2dfed86287df0d5e500c781b014bdf4d7fac8990"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/windup-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_windup.png",
+   "sha256": "c14cee612c723ea1b46ab17f2dfed86287df0d5e500c781b014bdf4d7fac8990"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/windup-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_windup.png",
+   "sha256": "c14cee612c723ea1b46ab17f2dfed86287df0d5e500c781b014bdf4d7fac8990"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/windup-2.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_windup.png",
+   "sha256": "c14cee612c723ea1b46ab17f2dfed86287df0d5e500c781b014bdf4d7fac8990"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/keys/windup-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_windup.png",
+   "sha256": "c14cee612c723ea1b46ab17f2dfed86287df0d5e500c781b014bdf4d7fac8990"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/edge/windup-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_windup.png",
+   "sha256": "c14cee612c723ea1b46ab17f2dfed86287df0d5e500c781b014bdf4d7fac8990"
+  },
+  "assets-src/body-la1-warhorn-herald-tougher/flash/windup-3.png": {
+   "original": "assets-src/body-la1-warhorn-herald-tougher/original/t1_windup.png",
+   "sha256": "c14cee612c723ea1b46ab17f2dfed86287df0d5e500c781b014bdf4d7fac8990"
+  }
+ }
+}

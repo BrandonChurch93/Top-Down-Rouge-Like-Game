@@ -35,8 +35,12 @@ describe('the bed\'s riders among the solids', () => {
   it('with no solid within a look the steer is left as it is, toward a ring\'s wall too', () => {
     expect(clearSteer(among([]), 1, 0)).toBe(null);
     expect(clearSteer(among([], true), 1, 0)).toBe(null);
+    // A solid clearly beyond a look: its edge a look and a body's breadth from the knight's body. With its
+    // edge at the look itself the sum stands on a tangent of two rounded lengths, and which side it falls
+    // on turns with the view's width (null at a view 18 L wide, the wanted steer at one 13.5 L wide: the
+    // lead's row of Dec 5, 2026, 7:56 PM MT); that was this test's place and no rule.
     const far = among([]);
-    far.field.solids = [round(far, 1, 0, lookOf(far))];
+    far.field.solids = [round(far, 1, 0, lookOf(far) + BODY_L)];
     expect(clearSteer(far, 1, 0)).toBe(null);
   });
 
