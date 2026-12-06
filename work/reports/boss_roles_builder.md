@@ -13,7 +13,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed` (answers `target?: { radiusL }`: the hot slab's part, `BLOCK_PART`), `struck`, `before`, `laneOf` |
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill` (may answer `what?`, the contract's word of the wall, since T50's child 97ef27f6; none named: `bramble`), `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
-| `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2); the answer of `lines` may hold `pieceOf?: number[]` (THE LURE BOLTS' ARC, below: the bolt each answered line is a piece of; consecutive lines of one number are ONE bolt) |
+| `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2); the answer of `lines` may hold `pieceOf?: number[]` (THE LURE BOLTS' ARC, below: the bolt each answered line is a piece of; consecutive lines of one number are ONE bolt; the role writes the contract's `Hazard.pieceOf`, the first piece's id, on every further piece it lays: FOR T54, below) |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, A1 BY THE CARD'S READING below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where the marks alone leave a counted way out and the solids would take it) |
 
 The ground (ROLES SOLIDS, below), all in `src/sim/boss/role.ts`: `footingOf(state)` gives a `Footing` (the
@@ -145,6 +145,109 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
 - **CLOSED BY THE SAME RULING: THE BOMBARDIER'S LOOP-START HELPERS**: "no mark and no key: the plan names
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
+
+## J2: FOR T54: a bent bolt says the contract's word `Hazard.pieceOf`; the head holds the contract's e3661a3b, MARKS 67 and J2b's measure and comment (the lead's order of Dec 6, 2026, 12:49 PM MT; written 1:08 PM MT)
+
+Signed J2. The lead's order: "Your next sha for T54 holds 9de0889c, the measure of J2b (b2dd399c) and
+Hazard.pieceOf beside own[PIECE_OF], red first; replay, the quick list and the build run on THAT sha itself,
+not stated from a parent." The join of the Lure Bolts (the one line of `marksman-la7.ts`) is NOT in this
+head: it is SIGNS B's, on his branch, handed in only together with the scene's row (the lead, 12:29 PM MT).
+
+**WHAT THIS HEAD HOLDS, in the order it was put together** (every sha fetched by its full name, never a branch):
+
+| What | Sha | How |
+| --- | --- | --- |
+| The seat's head handed in for T54 | `9de0889cf357088b5aef5fd10c9b223d1e2247ca` | the parent |
+| J2b's measure of the Runner (LR63) | `b2dd399c7927bbc258bf60fa6abadd9e2538e449` | fast-forward (it held 9de0889c by his merge 9a103409) |
+| The contract's `Hazard.pieceOf` (agent/contract-t54, a child of 6b6c6664) | `e3661a3b11a3d98860d8d40b6147f8101d5c400f` | merge `4996361b16aacb6e13ebf263a68ed659042c0c1b`, no conflict |
+| RED: the bent bolt's word | `97831f0af1f0980e73889889717aea12d8ebcd53` | tests alone |
+| The cure, and the comment of `startCross` | `3c7a852dd562a51b767d98c6e59c1754806cd4fe` | `marksman.ts`, `skylord.ts` (a comment) |
+| MARKS 67 (agent/world-marks-t53, TAKEN for T53) | `53f92b12b37a737718528bb884295e61abe4da33` | merge `94240f2b5cba2188fc4df2d362ae1425f4996079`, 77 paths, none of this branch's, no conflict |
+| J2b's comment in the doc of `laneLocks` | `8d92ba9074bebccf941505d15d83a528afc2463c` | merge, no conflict |
+| The comment of `startCross` shortened | `c09e4c73c4b2fa1d534b5d747c747f6d0a42615d` | a comment alone |
+
+Of J, as before: agent/boss-39 up to `61912407117f861425a55075ef00645635da9afa` (`PIECE_OF`).
+
+**WHY MARKS 67 IS IN IT.** The contract's e3661a3b left `tsc --noEmit` at 1 with ONE line, not of this
+seat: `tests/world/marks/footprints.test.ts(44,7)` TS2322, the marks painter's row of the kinds (MEASURED
+12:50 PM MT on 4996361b). A red rev is never mailed. The marks painter's word (12:55 PM MT): the cure is
+his 7dd7d16c, "no hand-in of its own"; the smallest handed sha that holds it and is taken is MARKS 67.
+MEASURED on the merge: tsc 0. STATED by him, NOT RUN by me: on 53f92b12 his own list has 3 reds that wait
+the scene's wiring (`tests/world/marks/ring-fence-wired.test.ts` 2, `sweep-beam-wired.test.ts` 1; "green on
+a join with the scene's 383f3d58"). They are in no folder this seat measures (not `tests/sim/boss`, not the
+quick list); a whole `npm test` on this head would show them, and I did not run one (the lead's T51 word).
+
+**THE WORD.** `src/sim/boss/marksman.ts`, the lock of a bent bolt: every FURTHER piece carries
+`hazard.pieceOf`, the id of the piece laid first, beside `own[PIECE_OF]` (which J's `beats.ts` reads for the
+one tell, strike and end); the first piece says none. The contract builder's pick, which stands by the
+lead (12:49 PM MT): "the first piece may say its own id or none; a reader joins pieces by the number, never
+by looking the first piece up". The seam's own `pieceOf` (the answer of `lines`: a bolt's number among the
+answered lines) keeps its name; its doc says the two apart. No number of the game typed; no PICK of the plan.
+
+**RED FIRST** (`97831f0a`, MEASURED 12:52 PM MT): three tests more in
+`tests/sim/boss/marksman-la7-lure.test.ts`, a describe of their own, "the picture of a bent bolt": 2 failed
+("piece 1 of the bolt of hazard 6: expected undefined to be 6"), 23 passed, 1 todo of 26.
+- plain and stronger, one test each: every further piece's `pieceOf` is the first piece's id and equals
+  `own[PIECE_OF]`; the contract's `thingOf` says the first piece's id of every piece, the first too;
+  `piecesOf(state.hazards, id)` gives the bolt's pieces in the order they join; the contract's guard
+  `pieceStrays(state.hazards)` is empty on EVERY tick of the tell and of the flight of all the bolts, to the
+  tick after the last one's end.
+- a straight line of the kit (the bare fixture) says no such word.
+
+**THE CURE** (`3c7a852d`, MEASURED 12:52 PM MT): the eleven marksman files, `beats.test.ts`,
+`skylord-swoop-lock.test.ts` and the contract's `tests/sim/contract/hazard-piece.test.ts`: 14 files, 346
+passed, 1 todo, 0 failed.
+
+**IT BITES** (MEASURED 1:05 to 1:06 PM MT, by mutation of `marksman.ts`, each set back; the lure file and
+`tests/sim/contract` together, 620 tests):
+| Mutation | Red |
+| --- | --- |
+| a further piece says its OWN id | 2 ("piece 1 …: expected 7 to be 6") |
+| the first piece says the word too | 2 ("piece 0 …: expected 6 to be undefined") |
+| a further piece names the piece BEFORE it | 2 ("piece 2 …: expected 7 to be 6") |
+(The word left out is the red commit itself.)
+
+**THE CROSS SWOOP'S SECOND LOCK** (the lead's ruling (2) of 12:49 PM MT: "IT STANDS, YES … one line of
+comment in startCross says so with the two sources"). Two comments, no code: J2b's in the doc of
+`laneLocks` (8d92ba90, his row's file) and mine at the place in `startCross`: both lanes are laid and locked
+there from the first moment (ENEMIES-bosses.md l.465, the Tell); the beat is the moment of the sound, not
+of the geometry: the second lane's 'lock' is said when its own fill starts (game-plan/SOUND.md l.720, row
+B137; ENEMIES-bosses.md l.465 "Sound: as S1, twice"). I wrote in J2b's row's file for that comment alone
+and told him.
+
+**MY LINE ON J2b's b2dd399c AND 8d92ba90** (the lead: "his hand-ins carry your line").
+- READ: b2dd399c is `tests/sim/boss/runner-chase.measure.test.ts` (+54/−1) and his block below; a measure,
+  run only with `RUNNER_CHASE` set, no new expect, no file of src. 8d92ba90 is one comment line.
+- RUN by me, alone, 12:53:29 to 12:57:00 PM MT on 3c7a852d: `RUNNER_CHASE=LA6.7`, 2 passed of 2; four
+  rides (seeds 0 and 1, rides and chases), each line `MEASURE-RUNNER-HIT … could not be hit on 0 ticks its
+  body stood | the bar ran on 0 of them`. So of his twelve rides, the four of LA6.7 are MEASURED by me too
+  and say what he says; the eight of LA7.7 and LA8.7 are STATED by him, not run by me.
+- His O734 (the Warchief's measure, 9 of 10; the one held for ever in LA1.6's second fight, the stronger
+  Marksman) is with the lead with his pick; `warlord-ride.ts` is not under my hand now.
+
+**FOR THE CONTRACT BUILDER AND THE SCENE BUILDER** (his question of 1:02 PM MT: a clause of `pieceStrays`,
+"the joints meet"). My answers, and a probe of mine, not committed, so STATED until his clause's test holds
+it (both forms alike; every tick of the tell and the flight of the three bolts; pairs id and id + 1 of one
+thing): both in their tell, 1,935 pairs, the gap at most 1.2e-16 L, to the bit on 1,386; one live and the
+next in its tell, 39 pairs, up to 0.82 L (a live piece's shape is the part flown on that tick,
+`flownPart`); both live, 26 pairs, at most 4.6e-16 L; spent pieces keep the shape of their last tick, up to
+0.84 L. MY PICK, said to him: the clause is asked of two pieces both in phase 'tell' alone. Every live
+piece already carries `Hazard.mouth` and `Hazard.flown` (the way along the bent path, T49).
+
+**MEASURED on `94240f2b`** (a parent of this block's commit; the two differ by comments of `skylord.ts`
+and this file): `nice -n 10 npx vitest run tests/sim/boss`, 12:58:13 to 1:04:54 PM MT: exit 0; 276 files
+(273 passed, 3 skipped); 4,696 tests: 4,653 passed, 0 failed, 31 skipped, 12 todo. Beside it on my machine:
+reads of files and two mails, no other run.
+
+**THE MEASURE OF THE HANDED SHA ITSELF** (tsc, the folder again, the quick list of work/INTEGRATION.md,
+`npm run replay`, `npm run build`) is run on the commit that holds this block, each alone, one after
+another, and is said in the hand-in mail; it is written here in the next block, since writing it here
+would make another sha.
+
+**NOT RUN**: the whole `npm test` (the lead's T51 word); the 3 reds of the marks painter's list named
+above; the Courtier's fight by the riders with the arc joined (the join is not in this head).
+
+**MANIFEST**: `src/data/MANIFEST.json` is not moved by this seat (no diff against main 7e5612b0).
 
 ## J2b: THE RUNNER DID NOT GET AWAY WHILE IT COULD NOT BE HIT (LR63); today's twelve rides beside the table (Dec 6, 2026, 12:43 PM MT)
 
