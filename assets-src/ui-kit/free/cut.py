@@ -10,7 +10,7 @@ its weights carry no licence of their own that I could read, so it was dropped: 
   piece(box, with_sword, ...)     a box of the picture under that alpha, over his shadow, over a pool if asked
 
 THE SHADOW is no px of the picture: the outline itself, blurred, dropped a few px and laid dark under him.
-THE POOL (a trial of KIT 77, in no piece of the game unless the lead says so) is a soft dark field as broad as
+THE POOL (KIT 77's trial; in the piece with the sword since KIT 78, at POOL_DARK) is a soft dark field as broad as
 the box: whole inside, to nothing at the box's four sides over POOL_RIM of its shorter side, corners round.
 
 Reads no clock and no random number. Needs Pillow and numpy.
@@ -32,6 +32,9 @@ SHADOW_DARK = 0.80          # its alpha where it is darkest (KIT 75 drew 0.55; t
 SHADOW_INK = (14, 10, 8)
 EDGE = 6                    # px at a piece's four sides over which the shadow goes to nothing
 POOL_RIM = 0.30             # the share of the box's shorter side over which the pool goes to nothing
+POOL_DARK = 0.45            # the pool's alpha where it is whole, in the piece the game ships (the lead's ruling of
+                            # Dec 6, 2026, 1:15 PM MT, after the sheet of KIT 77: "the hand outline, the shadow at 0.80,
+                            # the pool at 0.45; at 0.65 I too read a dark plate on open ground")
 
 
 def picked():
